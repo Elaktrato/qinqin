@@ -1,0 +1,1594 @@
+{
+  "level": {
+    "id": "a2"
+  },
+  "rows": [
+    {
+      "row": 11,
+      "label": "副词：quickly, well, hard",
+      "lesson": {
+        "id": "a2-adverbs",
+        "level": "a2",
+        "title": "副词 quickly, well, hard：说明怎样做一件事",
+        "summary": "副词说明怎样做一件事。大多数副词是在形容词后面加 -ly（slow, slowly）；good 的副词是 well，fast、hard 和 late 形式不变。但在 look、sound、feel、taste、smell 和 seem 后面要用形容词：You look tired.",
+        "pattern": [
+          "形容词 + -ly：slow → slowly, careful → carefully, easy → easily",
+          "good → well；fast, hard, late 形式不变（hardly = 几乎不，lately = 最近）",
+          "look, sound, feel, taste, smell, seem + 形容词：You look tired."
+        ],
+        "body": [
+          "形容词修饰名词：a slow train（一列慢车）。副词修饰动词，说明一个人怎样做事：The train moved slowly（火车开得很慢）。中文常用“地”和“得”来表示这种区别（慢慢地走，说得很好），英语则靠词形：副词一般以 -ly 结尾。slow, slowly；quick, quickly（快）；careful, carefully（小心，仔细）；quiet, quietly（安静，小声）。形容词以“辅音字母 + y”结尾时，y 变成 i：easy, easily（容易，轻松）；happy, happily（高兴，快乐）。以 -le 结尾的变成 -ly：gentle, gently（轻柔）。常见错误是在该用副词的地方用了形容词：He drives careful 是错的，要说 He drives carefully（他开车很小心）。另外，中文把“怎样做”放在动词前面（他仔细地看），英语的副词一般放在动词和宾语的后面，不能插在两者中间：She speaks English very well（她英语说得很好），不说 She speaks very well English。",
+          "有些副词不规则。good（好）的副词是 well：She's a good singer, she sings well（她是个好歌手，唱得很好）。口语里有时会听到 She sings good，但这在规范英语里是错的，你自己不要这样说。fast（快）、hard（努力，辛苦）和 late（晚）作副词时和形容词同形：a fast car（一辆快车），he drives fast（他开车很快）；a hard job（一份辛苦的工作），she works hard（她工作很努力）；a late train（一趟很晚的火车），the train arrived late（火车到晚了）。没有 fastly 这个词。注意 hardly 和 lately：它们是另外两个词，意思不一样。hardly 意思是“几乎不”（I hardly know him，我几乎不认识他），lately 意思是“最近”（Have you seen her lately? 你最近见过她吗？）。所以 She hardly works 不是说她工作努力，而是几乎正好相反：她几乎不干活。",
+          "有几个动词后面不用副词，而用形容词，因为这个词描述的是主语本身，不是动作：look（看起来）、sound（听起来）、feel（感觉）、taste（尝起来）、smell（闻起来）和 seem（似乎），和 be 后面一样。You look tired（你看起来很累），不说 You look tiredly，也不说 You look like tired（look like 后面接名词：You look like your mum，你长得像你妈妈）。中文“你看起来很累”里的“很”不一定是“非常”的意思，英语里不需要对应的词，look 后面直接跟形容词就行。That sounds great（听起来很棒），This soup tastes good（这汤味道很好），I feel bad about it（这件事我心里过意不去）。问问自己：这个词是说某人或某物怎么样吗？那就用形容词。是说某人怎样做事吗？那就用副词。比较：She looked angry（她看起来很生气）和 She looked at me angrily（她生气地看着我）。还有一个特殊情况：I'm well（我身体很好）说的是健康，这里的 well 是形容词。"
+        ],
+        "words": [
+          "slowly",
+          "well",
+          "hard",
+          "carefully",
+          "easily",
+          "hardly",
+          "lately",
+          "look",
+          "taste"
+        ],
+        "examples": [
+          {
+            "id": "a2-adverbs-1",
+            "text": "Could you speak more slowly, please?",
+            "translation": "请您说慢一点，好吗？",
+            "focus": "slowly",
+            "distractors": [
+              "slow",
+              "slowlier",
+              "slowed"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adverbs-2",
+            "text": "She sings really well.",
+            "translation": "她唱得真好。",
+            "focus": "well",
+            "distractors": [
+              "good",
+              "goodly",
+              "nice"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adverbs-3",
+            "text": "He works hard and he never complains.",
+            "translation": "他工作很努力，而且从不抱怨。",
+            "focus": "hard",
+            "distractors": [
+              "hardly",
+              "heavy"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adverbs-4",
+            "text": "You look tired. Did you sleep badly?",
+            "translation": "你看起来很累。没睡好吗？",
+            "focus": "tired",
+            "distractors": [
+              "tiredly",
+              "tiring"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adverbs-5",
+            "text": "Please drive carefully. The roads are icy.",
+            "translation": "开车请小心，路面结冰了。",
+            "focus": "carefully",
+            "distractors": [
+              "careful",
+              "carefuly",
+              "care"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adverbs-6",
+            "text": "The soup tastes good.",
+            "translation": "这汤味道很好。",
+            "focus": "good",
+            "distractors": [
+              "well",
+              "goodly"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adverbs-7",
+            "text": "I haven't seen Tom lately. Is he all right?",
+            "translation": "我最近没见到汤姆。他还好吗？",
+            "focus": "lately",
+            "distractors": [
+              "late",
+              "latest"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adverbs-8",
+            "text": "She answered all the questions easily.",
+            "translation": "她轻松地回答了所有问题。",
+            "focus": "easily",
+            "distractors": [
+              "easy",
+              "easyly"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 12,
+      "label": "must, have to 和 don't have to",
+      "lesson": {
+        "id": "a2-must-have-to",
+        "level": "a2",
+        "title": "must, have to 和 don't have to：必须和不必",
+        "summary": "must 和 have to 都表示“必须”：你自己认为有必要时用 must，义务来自规定或老板等外部时用 have to。mustn't 意思是“不准，不可以”；“不必”要说 don't have to 或 needn't。过去和将来：had to, will have to。",
+        "pattern": [
+          "must / have to + 动词原形：I must go. I have to work on Saturdays.",
+          "过去：had to；将来：will have to",
+          "mustn't = 不准；don't have to, don't need to, needn't = 不必"
+        ],
+        "body": [
+          "must 和 have to 表示义务，也就是“必须，得”。两者后面都接动词原形，must 后面不加 to：I must go（我得走了），I have to go。must 没有词尾变化（she must，不是 she musts），构成疑问句和否定句时也不用 do。have to 是普通动词：she has to, does she have to?, she doesn't have to。在英式英语里，两者常有一点区别。你自己觉得某件事重要时，用 must：I must call my mum, it's her birthday（我得给我妈打个电话，今天是她生日）；You must try this cake（你一定要尝尝这个蛋糕）。义务来自外部，比如规定、法律或老板时，用 have to：I have to wear a uniform at work（我上班得穿制服）；You have to show your passport（必须出示护照）。不过书面规定里也用 must：Passengers must wear seat belts（乘客必须系好安全带）。日常对话中 have to 要常用得多，也常说 have got to：I've got to go（我得走了）。",
+          "must 没有过去时，也没有将来时。表示过去要用 had to：I had to wait for an hour（我不得不等了一个小时），不说 I musted。中文的“得，必须”没有时态变化，时间要靠“昨天”这样的词来表示；英语则一定要把 have 变成 had。表示将来用 will have to：You'll have to book a table（你得提前订位）。在其他动词后面也要用 have to：I don't want to have to ask again（我可不想还得再问一次）。",
+          "最大的陷阱是否定。mustn't（must not）不是“不必”，而是“不准，不可以”：这件事是禁止的。You mustn't smoke here（这里不准抽烟）；You mustn't tell anyone（你不可以告诉任何人）。中文的“不必，不用”在英语里是 don't have to：You don't have to come（你不用来；没有必要，但你想来也可以）。如果说 You mustn't come，就等于禁止对方来。所以不要把“不必”直接译成 mustn't，记住：mustn't = 不准，don't have to = 不必。表示过去“不必”要说 didn't have to：We didn't have to pay（我们不用付钱）。",
+          "need to（需要）和 have to 一样是普通动词，表示某事有必要：I need to buy some milk（我得买点牛奶）。否定 don't need to 和 don't have to 意思一样：You don't need to bring anything（你什么都不用带）。英式英语里还可以用 needn't，后面接不带 to 的动词原形：You needn't worry（你不必担心）。needn't 听起来稍正式一些，但很常听到；在美式英语里很少用。"
+        ],
+        "words": [
+          "must",
+          "have",
+          "need"
+        ],
+        "examples": [
+          {
+            "id": "a2-must-have-to-1",
+            "text": "You mustn't park here. It's for ambulances only.",
+            "translation": "你不可以在这里停车。这里只供救护车使用。",
+            "focus": "mustn't",
+            "distractors": [
+              "don't have to",
+              "needn't",
+              "don't need to"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-must-have-to-2",
+            "text": "It's Sunday tomorrow, so I don't have to get up early.",
+            "translation": "明天是星期天，所以我不用早起。",
+            "focus": "don't have to",
+            "distractors": [
+              "mustn't",
+              "haven't to",
+              "don't must"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-must-have-to-3",
+            "text": "Last night I had to take a taxi home.",
+            "translation": "昨晚我只好坐出租车回家。",
+            "focus": "had to",
+            "distractors": [
+              "must",
+              "musted",
+              "have to"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-must-have-to-4",
+            "text": "At this school, students have to wear a uniform.",
+            "translation": "这所学校的学生必须穿校服。",
+            "focus": "have to",
+            "distractors": [
+              "has to",
+              "must to",
+              "have"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-must-have-to-5",
+            "text": "She has to work on Saturdays.",
+            "translation": "她每个星期六都得上班。",
+            "focus": "has to",
+            "distractors": [
+              "have to",
+              "must to",
+              "musts"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-must-have-to-6",
+            "text": "The bank is closed now, so you will have to come back tomorrow.",
+            "translation": "银行现在已经关门了，所以你得明天再来。",
+            "focus": "will have to",
+            "distractors": [
+              "will must",
+              "must have to",
+              "musted"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-must-have-to-7",
+            "text": "You needn't bring anything. We've got plenty of food.",
+            "translation": "你什么都不用带。我们有很多吃的。",
+            "focus": "needn't",
+            "distractors": [
+              "mustn't",
+              "needn't to",
+              "don't need"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-must-have-to-8",
+            "text": "I must call my sister. It's her birthday today.",
+            "translation": "我得给我姐姐打个电话。今天是她的生日。",
+            "focus": "must",
+            "distractors": [
+              "must to",
+              "musts",
+              "mustn't"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 13,
+      "label": "should：提建议",
+      "lesson": {
+        "id": "a2-should",
+        "level": "a2",
+        "title": "should：提建议（You should see a doctor）",
+        "summary": "用 should 和 shouldn't + 动词原形提建议，说什么是对的：You should see a doctor. 征求建议用 What should I do? 这样的问句。ought to 意思一样，但更正式。与其说 I think you shouldn't，不如说 I don't think you should。",
+        "pattern": [
+          "should / shouldn't + 动词原形：You should rest. You shouldn't work so hard.",
+          "疑问句：Should I...? What should I do?",
+          "I don't think you should go.（比 I think you shouldn't go 更自然）"
+        ],
+        "body": [
+          "should 相当于中文的“应该”：You should see a doctor（你应该去看医生）。用 should 可以提建议，或者说什么是对的、合理的：We should leave now, it's getting late（我们该走了，天晚了）；People should be kind to animals（人应该善待动物）。should 用于所有人称，形式都不变（he should，不是 he shoulds），后面接不带 to 的动词原形：You should go，不说 You should to go。否定是 shouldn't（should not）：You shouldn't drink so much coffee（你不应该喝这么多咖啡）。should 比 must 语气弱：must 表示有必要，should 只表示这样做比较好。",
+          "征求建议时，把 should 放在主语前面，不用 do：Should I call him?（我该给他打电话吗？），What should I do?（我该怎么办？），Where should we park?（我们该把车停在哪儿？）。中文疑问句的词序和陈述句一样（我该怎么办？），英语却要把 should 提到主语前面：What should I do?，不说 What I should do?。注意：中文的“要不要……？”有时是在征求建议，有时是在主动帮忙。征求建议，比如“我要不要给他打电话？”，用 should。主动提出帮忙，比如“要不要我把窗户打开？”，英式英语一般说 Shall I open the window?（这个在“提议”一课里会学到）。",
+          "ought to（应该）和 should 意思一样，但听起来稍正式一些，也没那么常用：You ought to apologise（你应该道歉）。这里有 to：ought to go，不说 ought go。否定形式 oughtn't to 很少听到，用 shouldn't 就行。英语里人们喜欢用 I think（我觉得）让建议听起来委婉一些：I think you should take a break（我觉得你应该休息一下）。但如果建议是否定的，英语更习惯否定 think，而不是否定 should：I don't think you should drive（我觉得你不应该开车）。中文自然的说法是“我觉得你不应该……”，直译成 I think you shouldn't drive 并不算错，但不如前者自然。同样，“我觉得不会下雨”英语一般说 I don't think it will rain。"
+        ],
+        "words": [
+          "should",
+          "advice",
+          "think"
+        ],
+        "examples": [
+          {
+            "id": "a2-should-1",
+            "text": "You've got a bad cough. You should see a doctor.",
+            "translation": "你咳嗽得很厉害。你应该去看医生。",
+            "focus": "should",
+            "distractors": [
+              "should to",
+              "shoulds",
+              "must to"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-should-2",
+            "text": "You shouldn't eat so many sweets.",
+            "translation": "你不应该吃这么多甜食。",
+            "focus": "shouldn't",
+            "distractors": [
+              "don't should",
+              "shouldn't to",
+              "not should"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-should-3",
+            "text": "I've lost my passport. What should I do?",
+            "translation": "我的护照丢了。我该怎么办？",
+            "focus": "should I",
+            "distractors": [
+              "I should",
+              "do I should",
+              "should I to"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-should-4",
+            "text": "You ought to apologise to her.",
+            "translation": "你应该向她道歉。",
+            "focus": "ought to",
+            "distractors": [
+              "ought",
+              "should to",
+              "must to"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-should-5",
+            "text": "I don't think you should go out in this weather.",
+            "translation": "我觉得这种天气你不应该出门。",
+            "focus": "don't think",
+            "distractors": [
+              "not think",
+              "think not",
+              "doesn't think"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-should-6",
+            "text": "Should we take an umbrella?",
+            "translation": "我们要不要带把伞？",
+            "focus": "Should",
+            "distractors": [
+              "Shoulds",
+              "Ought to",
+              "Does"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-should-7",
+            "text": "It's a great film. You should watch it.",
+            "translation": "这部电影很棒。你应该去看看。",
+            "focus": "should",
+            "distractors": [
+              "should to",
+              "ought",
+              "shoulds"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 14,
+      "label": "礼貌请求：could, may, would",
+      "lesson": {
+        "id": "a2-requests",
+        "level": "a2",
+        "title": "礼貌地请求：Could you...?, May I...?, Would you mind...?",
+        "summary": "请别人做事用 Could you...?，比 Can you...? 更客气。请求允许用 Can I、Could I，正式场合用 May I...? Would you mind + -ing 非常客气；回答 Not at all 意思是“一点也不介意，没问题”。",
+        "pattern": [
+          "请求：Can you / Could you / Would you + 动词原形...?",
+          "请求允许：Can I / Could I / May I + 动词原形...?",
+          "Would you mind + -ing...? 回答：No, not at all.（= 没问题）"
+        ],
+        "body": [
+          "在英语里，直接提要求很容易显得不礼貌，所以人们几乎总是用问句的形式来请求。朋友之间用 Can you...?（你能……吗？）就可以：Can you pass the salt?（你能把盐递给我吗？）。更客气的是 Could you...?（你可以……吗？您能不能……？）：Could you help me with this bag?（您能帮我拿一下这个包吗？）。Would you...? 也差不多客气：Would you close the door, please?（请你把门关上好吗？）。can、could 和 would 后面接不带 to 的动词原形。please（请）几乎总要加上，放在句末或主语后面：Could you please wait here? 中文用“请”加祈使句（请把账单给我）已经很礼貌，但直译成 Give me the bill, please 在英语里往往太直接；英国人会说 Could I have the bill, please?（可以给我账单吗？）。",
+          "请求允许时，主语用 I：Can I open the window?（我可以开窗吗？），Could I use your phone?（我可以用一下你的手机吗？），May I come in?（我可以进来吗？）。may 正式而礼貌，在和陌生人说话、在商店里或在学校里常常听到；朋友之间用 can 就够了。注意：没有 May you...? 这种说法；请求允许时，may 只和 I 或 we 连用。别人问 Could I...? 时，回答 Yes, of course（当然可以）或 Sure，不说 Yes, you could：这里的 could 只是客气的问法，不表示过去。",
+          "非常客气的说法是 Would you mind + -ing（您介意……吗？）：Would you mind opening the window?（您介意把窗户打开吗？）。mind 后面一定用 -ing 形式，不用 to：Would you mind waiting a moment?，不说 Would you mind to wait。回答时要注意：mind 的意思是“介意，反对”。愿意帮忙，就说 No, not at all（不，一点也不介意）或 Of course not（当然不介意）。这和中文“不介意”的逻辑一样，但很多人会顺口说 Yes 或 OK，意思是“好的”，而在这里 Yes 的意思是“是的，我介意”，等于拒绝。更委婉的说法是 I was wondering if you could...（我想问一下，你能不能……）：I was wondering if you could lend me your car. 这种说法你暂时只需要听懂；英国人请别人帮比较大的忙时常这样说。"
+        ],
+        "words": [
+          "could",
+          "may",
+          "would",
+          "mind",
+          "please",
+          "wonder"
+        ],
+        "examples": [
+          {
+            "id": "a2-requests-1",
+            "text": "Could you tell me the way to the station, please?",
+            "translation": "请问您能告诉我去火车站怎么走吗？",
+            "focus": "Could",
+            "distractors": [
+              "May",
+              "Shall"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-requests-2",
+            "text": "May I use your bathroom, please?",
+            "translation": "请问我可以用一下您的洗手间吗？",
+            "focus": "May",
+            "distractors": [
+              "Would",
+              "Will"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-requests-3",
+            "text": "Would you mind opening the window?",
+            "translation": "您介意把窗户打开吗？",
+            "focus": "opening",
+            "distractors": [
+              "to open",
+              "open",
+              "opened"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-requests-4",
+            "text": "– Would you mind closing the door? – Not at all, I'll do it now.",
+            "translation": "“你介意把门关上吗？”“一点也不介意，我这就关。”",
+            "focus": "Not at all",
+            "distractors": [
+              "Yes, I mind",
+              "Yes, a lot",
+              "Yes, please"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-requests-5",
+            "text": "Could I have the bill, please?",
+            "translation": "可以给我账单吗？",
+            "focus": "have",
+            "distractors": [
+              "to have",
+              "having",
+              "had"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-requests-6",
+            "text": "Would you help me carry these boxes?",
+            "translation": "你能帮我搬这些箱子吗？",
+            "focus": "help",
+            "distractors": [
+              "to help",
+              "helping",
+              "helped"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-requests-7",
+            "text": "I was wondering if you could lend me twenty pounds.",
+            "translation": "我想问一下，你能不能借我二十英镑。",
+            "focus": "if",
+            "distractors": [
+              "that",
+              "what",
+              "because"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 15,
+      "label": "双宾语：give me the book, give it to me",
+      "lesson": {
+        "id": "a2-two-objects",
+        "level": "a2",
+        "title": "双宾语：give me the book, give it to me",
+        "summary": "give、send、show、tell、buy、bring 和 lend 这类动词常带两个宾语：She gave me a present 或 She gave a present to me。如果“物”是代词，要说 give it to me。explain、describe 和 say 在“人”前面一定要加 to：Explain it to me.",
+        "pattern": [
+          "动词 + 人 + 物：She gave me a present.",
+          "动词 + 物 + to / for + 人：She gave a present to me. Give it to me.",
+          "explain, describe, say + 物 + to + 人：Explain it to me.（不说：Explain me）"
+        ],
+        "body": [
+          "有些动词带两个宾语，和中文的“给，送”一样：一个是接受东西的人，一个是物。英语有两种词序。一种是人在前，不加介词：She gave me a present（她送了我一份礼物），这和中文“给我一本书”的词序相同。另一种是物在前，人用 to 引出：She gave a present to me。give（给）、send（寄，发）、show（给……看）、tell（告诉，讲）、bring（带来）、lend（借给）、pay（付钱给）、offer（提供）和 write（写给）都是这样：Can you lend me your pen? 或 Can you lend your pen to me?（你能把笔借给我吗？）。buy（买）、get（弄到，买到）、make（做）和 cook（做饭）用 for 而不用 to：He bought me a coffee 或 He bought a coffee for me（他给我买了杯咖啡）。人在动词后面时要用宾格代词 me、him、her、us、them：gave me，不说 gave I；中文的“我”不变形，英语要变。人放在后面的说法主要用在强调这个人或者这部分比较长的时候：I sent the photos to everyone in the family（我把照片发给了家里的每一个人）。",
+          "如果“物”是代词 it 或 them，标准英式英语把它放在动词后面，人用 to 引出（buy、get、make 和 cook 用 for：Buy it for me）：Give it to me（把它给我），I'll send them to you tomorrow（我明天把它们发给你）。在英格兰的一些地区能听到 Give me it，但在标准英语和考试中要说 give it to me。比较：Can you give me the keys?（你能把钥匙给我吗？），但是 Can you give them to me?（你能把它们给我吗？）。还要注意“借”：中文一个“借”字两个方向都能用，英语要分开。lend 是“借给别人”（Can you lend me your umbrella? 你能把伞借给我吗？），borrow 是“向别人借”（Can I borrow your umbrella? 我能借用一下你的伞吗？）。",
+          "有些动词只能用带 to 的词序：explain（解释）、describe（描述）、say（说）和 suggest（建议）。Can you explain the rule to me?（你能给我解释一下这条规则吗？），不说 Can you explain me the rule；Explain it to me，不说 Explain me it。中文“给我解释”“跟我说”和“告诉我”看起来差不多，但在这几个和“说、讲”有关的动词里，只有 tell 能直接跟人，explain 和 say 不行，这是很常见的错误。tell 和 say 都可以译成“说”，它们的区别也很重要。tell 像“告诉”，后面直接跟人：She told me the news（她告诉了我这个消息），Tell me your name（告诉我你的名字）。say 后面跟说的内容，要提到人的话用 to：She said hello to me（她跟我打了声招呼），What did he say?（他说了什么？）。所以不说 She said me，而说 She told me 或 She said to me。"
+        ],
+        "words": [
+          "give",
+          "send",
+          "show",
+          "tell",
+          "lend",
+          "explain",
+          "describe",
+          "say"
+        ],
+        "examples": [
+          {
+            "id": "a2-two-objects-1",
+            "text": "My grandmother gave me a lovely scarf for my birthday.",
+            "translation": "我奶奶在我生日时送了我一条漂亮的围巾。",
+            "focus": "me",
+            "distractors": [
+              "to me",
+              "for me",
+              "I"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-two-objects-2",
+            "text": "Those are my keys. Can you give them to me, please?",
+            "translation": "那是我的钥匙。请你把它们给我好吗？",
+            "focus": "them to me",
+            "distractors": [
+              "to me them",
+              "they to me",
+              "them at me"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-two-objects-3",
+            "text": "Could you explain this word to me?",
+            "translation": "你能给我解释一下这个词吗？",
+            "focus": "to me",
+            "distractors": [
+              "me",
+              "at me",
+              "with me"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-two-objects-4",
+            "text": "She told me a funny story about her dog.",
+            "translation": "她给我讲了一个关于她家狗的有趣故事。",
+            "focus": "told",
+            "distractors": [
+              "said",
+              "explained",
+              "described"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-two-objects-5",
+            "text": "He said goodbye to everyone and left.",
+            "translation": "他跟大家道了别就走了。",
+            "focus": "said",
+            "distractors": [
+              "told",
+              "spoke",
+              "talked"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-two-objects-6",
+            "text": "I'll send you the photos tonight.",
+            "translation": "我今晚把照片发给你。",
+            "focus": "you",
+            "distractors": [
+              "to you",
+              "for you",
+              "your"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-two-objects-7",
+            "text": "Dad bought a new bike for my brother.",
+            "translation": "爸爸给我弟弟买了一辆新自行车。",
+            "focus": "for",
+            "distractors": [
+              "to",
+              "at"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-two-objects-8",
+            "text": "Can you lend me your umbrella?",
+            "translation": "你能把伞借给我吗？",
+            "focus": "lend",
+            "distractors": [
+              "borrow",
+              "explain",
+              "describe"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 16,
+      "label": "动词 + -ing 或 to：enjoy doing, want to do",
+      "lesson": {
+        "id": "a2-ing-or-to",
+        "level": "a2",
+        "title": "动词后面接 -ing 还是 to：enjoy doing, want to do",
+        "summary": "有些动词后面接 -ing 形式（enjoy, finish, mind, stop, suggest, avoid, keep），有些接 to + 动词原形（want, decide, hope, plan, need, learn, agree, promise, refuse）。like 和 love 两种都可以。表示目的用 to，介词后面用 -ing。",
+        "pattern": [
+          "enjoy, finish, mind, stop, suggest, avoid, keep + -ing：I enjoy cooking.",
+          "want, decide, hope, plan, need, learn, agree, promise, refuse + to：I want to go.",
+          "目的：to（I came to learn）；介词后：-ing（interested in learning）"
+        ],
+        "body": [
+          "一个动词后面跟着第二个动词时，由第一个动词决定第二个动词用什么形式。中文的动词没有形式变化：我喜欢做饭、我决定留下、我不想去，第二个动词直接跟在后面。英语则不同：有的动词后面接 to + 动词原形，有的接 -ing 形式，最好和动词一起记。接 -ing 的有 enjoy（喜欢，享受）、finish（做完）、mind（介意）、stop（停止）、suggest（建议）、avoid（避免）和 keep（一直，不断）：I enjoy cooking（我喜欢做饭），Have you finished eating?（你吃完了吗？），He keeps calling me（他不停地给我打电话），She suggested going by train（她建议坐火车去）。典型错误是 I enjoy to cook 和 She suggested to go。stop + to 意思不同，是“停下来去做另一件事”：We stopped to buy petrol（我们停下来加油）。",
+          "接 to + 动词原形的有 want（想要）、decide（决定）、hope（希望）、plan（打算）、need（需要）、learn（学）、agree（同意）、promise（答应）和 refuse（拒绝）：We decided to stay at home（我们决定待在家里），I'm learning to drive（我在学开车），He refused to pay（他拒绝付钱），She promised to call（她答应会打电话）。英式英语里 like（喜欢）和 love（爱，很喜欢）两种形式都可以，几乎没有区别：I like swimming 和 I like to swim 都是“我喜欢游泳”。但 would like（想要）后面总是接 to：I'd like to book a table（我想订个位子）。",
+          "还有两条规则。说明做某事的目的时，直接用 to，相当于中文的“为了，来”：I came to London to learn English（我来伦敦是为了学英语）。中文说“为了学英语”，很多人会说成 for learn 或 for to learn，这都不对，也不说 for learning。表示目的时，for 只能放在名词前面：I came here for a holiday（我来这里度假）。在 in、at、of、about、for、without、before 或 after 这样的介词后面，一定用 -ing 形式：I'm interested in learning Spanish（我对学西班牙语感兴趣），She's good at drawing（她很擅长画画），Thanks for helping（谢谢你帮忙），He left without saying goodbye（他没说再见就走了）。"
+        ],
+        "words": [
+          "enjoy",
+          "finish",
+          "avoid",
+          "keep",
+          "suggest",
+          "want",
+          "decide",
+          "hope",
+          "promise",
+          "refuse"
+        ],
+        "examples": [
+          {
+            "id": "a2-ing-or-to-1",
+            "text": "I really enjoy walking in the countryside.",
+            "translation": "我非常喜欢在乡间散步。",
+            "focus": "walking",
+            "distractors": [
+              "to walk",
+              "walk",
+              "walked"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-ing-or-to-2",
+            "text": "We've decided to sell our car.",
+            "translation": "我们已经决定把车卖了。",
+            "focus": "to sell",
+            "distractors": [
+              "selling",
+              "sell",
+              "for selling"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-ing-or-to-3",
+            "text": "Have you finished cleaning the kitchen?",
+            "translation": "你把厨房打扫完了吗？",
+            "focus": "cleaning",
+            "distractors": [
+              "to clean",
+              "clean",
+              "cleaned"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-ing-or-to-4",
+            "text": "I came to Britain to improve my English.",
+            "translation": "我来英国是为了提高我的英语水平。",
+            "focus": "to improve",
+            "distractors": [
+              "for improve",
+              "for to improve",
+              "for improving"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-ing-or-to-5",
+            "text": "She's interested in learning Japanese.",
+            "translation": "她对学日语很感兴趣。",
+            "focus": "learning",
+            "distractors": [
+              "to learn",
+              "learn",
+              "learned"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-ing-or-to-6",
+            "text": "He promised to phone me after the meeting.",
+            "translation": "他答应开完会给我打电话。",
+            "focus": "to phone",
+            "distractors": [
+              "phoning",
+              "phone",
+              "for phoning"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-ing-or-to-7",
+            "text": "She keeps forgetting her keys.",
+            "translation": "她老是忘带钥匙。",
+            "focus": "forgetting",
+            "distractors": [
+              "to forget",
+              "forget",
+              "forgot"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-ing-or-to-8",
+            "text": "Try to avoid driving in the rush hour.",
+            "translation": "尽量避免在高峰时段开车。",
+            "focus": "driving",
+            "distractors": [
+              "to drive",
+              "drive",
+              "drove"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 17,
+      "label": "something, anybody, nobody",
+      "lesson": {
+        "id": "a2-somebody-nobody",
+        "level": "a2",
+        "title": "something, anybody, nobody：由 some-、any-、no- 和 every- 构成的词",
+        "summary": "some-、any-、no- 和 every- 与 -body 或 -one（人）、-thing（物）和 -where（地点）组合。一个英语句子只有一个否定：I didn't see anybody 或 I saw nobody。everybody 后面的动词用单数，形容词放在这些词后面：something nice。",
+        "pattern": [
+          "some- / any- / no- / every- + body, one, thing, where",
+          "I didn't see anybody. = I saw nobody.（绝不说：I didn't see nobody）",
+          "Everybody is here. Something nice."
+        ],
+        "body": [
+          "这些词由两部分组成。前一部分是 some（某）、any（任何，用在疑问句和否定句中）、no（没有）或 every（每个，所有）；后一部分是 -body 或 -one（指人）、-thing（指物）和 -where（指地点）。somebody 和 someone 都是“某人，有人”，anything 是“任何东西”，在 not 后面是“什么也（不）”，nowhere 是“哪儿都不，任何地方都没有”，everything 是“一切”，everywhere 是“到处”。-body 和 -one 意思一样。规则和 some、any 相同：肯定句用 some-（There's somebody at the door，门口有人），疑问句和 not 后面用 any-：Is anybody there?（有人吗？）；I can't find my glasses anywhere（我哪儿都找不到我的眼镜）。提供东西和提出请求时一般用 some-：Would you like something to drink?（你想喝点什么吗？）。",
+          "一个英语句子只有一个否定。要么用 not 否定动词，再用 any-：I didn't see anybody（我谁也没看见）；要么动词保持肯定，用 no-：I saw nobody。两种说法意思一样，口语中带 not 和 any- 的更常见。I didn't see nobody 是错的，虽然在歌曲和方言中能听到。中文“我谁也没看见”里只有一个“没”，这和 not + anybody 很像。容易出错的是否定的词作主语、放在句首的时候：这时一定用 no-。Nobody called（没人打过电话），不说 Anybody didn't call。中文“任何人都不知道”直译成 Anybody doesn't know 也是错的，要说 Nobody knows。",
+          "everybody 和 everyone（每个人，大家）后面的动词用单数：Everybody is here（大家都到了），Everyone knows that（这个人人都知道）。中文“大家”听起来像复数，但英语不说 Everybody are here。somebody、nobody 和 everything 也一样：Everything is ready（一切都准备好了），Nobody likes him（没人喜欢他）。形容词放在这些词的后面，而不是前面：something nice（好东西，好事），somewhere warm（暖和的地方），nothing new（没有新鲜事）。这和中文的词序相反：中文“暖和的地方”形容词在前，英语是 somewhere warm。else（别的，其他）也一样：somebody else（别人），nothing else（没有别的了）。"
+        ],
+        "words": [
+          "something",
+          "anybody",
+          "nobody",
+          "everybody",
+          "somewhere",
+          "everywhere",
+          "nothing",
+          "anything"
+        ],
+        "examples": [
+          {
+            "id": "a2-somebody-nobody-1",
+            "text": "I knocked, but nobody opened the door.",
+            "translation": "我敲了门，但没人开。",
+            "focus": "nobody",
+            "distractors": [
+              "anybody",
+              "not anybody"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-somebody-nobody-2",
+            "text": "I didn't see anybody at the party.",
+            "translation": "我在聚会上谁也没看见。",
+            "focus": "anybody",
+            "distractors": [
+              "nobody",
+              "no one"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-somebody-nobody-3",
+            "text": "Everybody is waiting for you.",
+            "translation": "大家都在等你。",
+            "focus": "is",
+            "distractors": [
+              "are",
+              "were",
+              "am"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-somebody-nobody-4",
+            "text": "Let's go somewhere warm for our holiday this year.",
+            "translation": "今年我们去个暖和的地方度假吧。",
+            "focus": "somewhere warm",
+            "distractors": [
+              "warm somewhere",
+              "somewhere warmly",
+              "warm anywhere"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-somebody-nobody-5",
+            "text": "I'm hungry. I'd like something to eat.",
+            "translation": "我饿了。我想吃点东西。",
+            "focus": "something",
+            "distractors": [
+              "anything",
+              "nothing",
+              "somewhere"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-somebody-nobody-6",
+            "text": "I've looked everywhere, but I can't find my phone.",
+            "translation": "我到处都找过了，可就是找不到我的手机。",
+            "focus": "everywhere",
+            "distractors": [
+              "anywhere",
+              "everything",
+              "nowhere"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-somebody-nobody-7",
+            "text": "There's nothing interesting on TV tonight.",
+            "translation": "今晚电视上没什么有意思的节目。",
+            "focus": "nothing interesting",
+            "distractors": [
+              "interesting nothing",
+              "nothing interested",
+              "anything interesting"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 18,
+      "label": "myself, yourself 和 each other",
+      "lesson": {
+        "id": "a2-reflexive",
+        "level": "a2",
+        "title": "myself, yourself 和 each other：反身代词",
+        "summary": "myself、yourself、himself 等用在主语和宾语是同一个人的时候（I cut myself），或用来强调（I did it myself）；by myself 意思是“独自”。each other 意思是“互相”。有些动词在英语里不加反身代词：relax, meet, remember, hurry。",
+        "pattern": [
+          "myself, yourself, himself, herself, itself, ourselves, yourselves, themselves",
+          "I cut myself. I did it myself. I live by myself（= 一个人）. They love each other.",
+          "不加代词：relax, feel, meet, remember, hurry, sit down, get dressed"
+        ],
+        "body": [
+          "反身代词单数以 -self 结尾，复数以 -selves 结尾：myself, yourself（你自己）, himself, herself, itself, ourselves, yourselves（你们自己）, themselves。中文只要在代词后面加“自己”（我自己，他自己，他们自己），英语则每个人称都有自己的一个词，你要选对。宾语和主语是同一个人时需要用反身代词：I cut myself（我把自己割伤了），She taught herself Italian（她自学了意大利语），Help yourselves!（大家随便吃！），Enjoy yourself!（玩得开心！）。中文“玩得开心”里没有“自己”，但英语的 enjoy 一般要带宾语：We enjoyed ourselves，不说 We enjoyed。没有 hisself 和 theirselves，正确的是 himself 和 themselves。",
+          "反身代词还可以强调某人亲自做某事，没有别人帮忙：I painted the kitchen myself（厨房是我自己刷的），Did you make this cake yourself?（这个蛋糕是你自己做的吗？）。这和中文“自己”的强调用法很像。by myself、by yourself 等意思是“独自，一个人”：She lives by herself（她一个人住），I don't like eating by myself（我不喜欢一个人吃饭）。each other 意思是“互相，彼此”，指两个或更多的人对对方做同一件事：They love each other（他们彼此相爱），We write to each other every week（我们每周都互相写信）。比较：They looked at themselves in the mirror（他们在镜子里看着自己，每个人看自己）和 They looked at each other（他们互相看着对方）。中文分“自己”和“互相”，英语也一样，不要把 themselves 和 each other 混淆。",
+          "中文有些说法带“自己”，比如“放松自己”，但英语里很多动词一般不加反身代词：relax（放松）、feel（感觉）、meet（见面）、remember（记得）、hurry（赶快）、sit down（坐下）、get dressed（穿衣服）、change（换衣服）、worry（担心）和 concentrate（集中精神）。所以说 Relax!（放松点！），不说 Relax yourself；I feel tired（我觉得累），不说 I feel myself tired；Let's meet at six（我们六点见吧），不说 Let's meet us；Hurry up!（快点！）；Do you remember me?（你还记得我吗？）。remember 是“记得”，remind 是“提醒”，不要混淆。洗漱、刮胡子一般也只说 wash 和 shave：I washed and got dressed（我洗漱完，穿好了衣服）。在这些动词后面加反身代词，听起来是错的，至少是特别强调。"
+        ],
+        "words": [
+          "myself",
+          "yourself",
+          "himself",
+          "ourselves",
+          "themselves",
+          "relax",
+          "meet",
+          "remember",
+          "hurry"
+        ],
+        "examples": [
+          {
+            "id": "a2-reflexive-1",
+            "text": "Be careful with that knife. Don't cut yourself!",
+            "translation": "小心那把刀。别割到自己！",
+            "focus": "yourself",
+            "distractors": [
+              "you",
+              "your",
+              "itself"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reflexive-2",
+            "text": "My son is only five, but he can get dressed by himself.",
+            "translation": "我儿子才五岁，但他已经能自己穿衣服了。",
+            "focus": "himself",
+            "distractors": [
+              "hisself",
+              "him",
+              "itself"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reflexive-3",
+            "text": "Let's meet outside the cinema at eight.",
+            "translation": "我们八点在电影院门口见吧。",
+            "focus": "meet",
+            "distractors": [
+              "meet us",
+              "meet ourselves"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reflexive-4",
+            "text": "Anna and Tom phone each other every evening.",
+            "translation": "安娜和汤姆每天晚上都互相打电话。",
+            "focus": "each other",
+            "distractors": [
+              "themselves",
+              "theirselves"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reflexive-5",
+            "text": "Did you make this cake yourself? It's delicious!",
+            "translation": "这个蛋糕是你自己做的吗？太好吃了！",
+            "focus": "yourself",
+            "distractors": [
+              "you",
+              "by you",
+              "your"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reflexive-6",
+            "text": "We really enjoyed ourselves at the wedding.",
+            "translation": "我们在婚礼上玩得很开心。",
+            "focus": "ourselves",
+            "distractors": [
+              "us",
+              "ourself",
+              "ourselfs"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reflexive-7",
+            "text": "Hurry up, or we'll miss the train!",
+            "translation": "快点，不然我们要赶不上火车了！",
+            "focus": "Hurry up",
+            "distractors": [
+              "Hurry you up",
+              "Hurry yourself up"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reflexive-8",
+            "text": "I can't remember his name.",
+            "translation": "我想不起来他的名字了。",
+            "focus": "remember",
+            "distractors": [
+              "remember me",
+              "remember myself",
+              "remind"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 19,
+      "label": "Who called you? Who did you call?",
+      "lesson": {
+        "id": "a2-subject-questions",
+        "level": "a2",
+        "title": "Who called you? Who did you call? 对主语提问和对宾语提问",
+        "summary": "who 或 what 对主语提问时不用 do，动词形式不变：Who lives here? What happened? 对宾语提问时要用 do、does 或 did：Who do you know here? which 和 how many 也是这样。",
+        "pattern": [
+          "主语：Who / What + 动词...? Who lives here? What happened?",
+          "宾语：Who / What + do / does / did + 主语 + 动词原形...? Who did you call?",
+          "Which / How many 同样：How many people came? How many people did you invite?"
+        ],
+        "body": [
+          "英语一般现在时和一般过去时的疑问句通常需要 do、does 或 did：What do you want?（你想要什么？），Where did she go?（她去哪儿了？）。但有一个重要的例外：如果 who（谁）或 what（什么）本身就是主语，也就是问“谁做了某事”或“发生了什么”，就不用 do。这时词序和陈述句一样，动词用正常形式：Who lives here?（谁住在这儿？），回答 Sarah lives here。What happened?（发生什么事了？），回答 Something terrible happened。Who wants a cup of tea?（谁要喝杯茶？）。who 和 what 作主语时，动词用单数，一般现在时要加 -s：Who knows the answer?，不说 Who know。中文动词没有 -s，所以这一点特别容易忘。Who does live here? 和 What did happen? 是错的，除非特别强调 does 或 did。",
+          "who 或 what 对宾语提问，也就是问动作的对象是谁或是什么时，和平常一样要用 do、does 或 did：Who did you call?（你给谁打电话了？），回答 I called my brother。What did you see?（你看见什么了？），Who do you know here?（你在这儿认识谁？）。比较：Who called you?（谁给你打电话了？），回答 Anna called me；Who did you call?（你给谁打电话了？），回答 I called Anna。中文的疑问词留在原来的位置：“谁认识你？”里的“谁”是主语，在句首；“你认识谁？”里的“谁”是宾语，在动词后面。英语不管是主语还是宾语，who 都放在句首，所以只能靠 did 和词序来区分。正式的 whom 在日常生活中很少听到。",
+          "which（哪个）+ 名词和 how many（多少）+ 名词也是这样。作主语时不用 do：Which bus goes to the airport?（哪路公交车去机场？），How many people came to the party?（有多少人来参加聚会了？）。作宾语时用 do：Which bus do you take?（你坐哪路公交车？），How many people did you invite?（你邀请了多少人？）。所以每次都问问自己：这个疑问词是不是做事的人或物？如果是，就不用 do。"
+        ],
+        "words": [
+          "who",
+          "what",
+          "which",
+          "happen",
+          "live",
+          "call"
+        ],
+        "examples": [
+          {
+            "id": "a2-subject-questions-1",
+            "text": "Who lives in that big house on the corner?",
+            "translation": "拐角那栋大房子里住的是谁？",
+            "focus": "lives",
+            "distractors": [
+              "does live",
+              "live",
+              "living"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-subject-questions-2",
+            "text": "What happened to your arm?",
+            "translation": "你的胳膊怎么了？",
+            "focus": "happened",
+            "distractors": [
+              "did happen",
+              "did it happen",
+              "happen"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-subject-questions-3",
+            "text": "Who did you invite to your party?",
+            "translation": "你邀请了谁来参加你的聚会？",
+            "focus": "did you invite",
+            "distractors": [
+              "you invited",
+              "did you invited",
+              "you did invite"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-subject-questions-4",
+            "text": "Who told you about the new restaurant?",
+            "translation": "谁跟你说起那家新餐馆的？",
+            "focus": "told",
+            "distractors": [
+              "did tell",
+              "did you tell",
+              "tell"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-subject-questions-5",
+            "text": "Which train goes to Manchester?",
+            "translation": "哪趟火车去曼彻斯特？",
+            "focus": "goes",
+            "distractors": [
+              "does go",
+              "go",
+              "does it go"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-subject-questions-6",
+            "text": "How many people came to the meeting?",
+            "translation": "有多少人来开会了？",
+            "focus": "came",
+            "distractors": [
+              "did come",
+              "did they come",
+              "comes"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-subject-questions-7",
+            "text": "What do you usually have for breakfast?",
+            "translation": "你早饭一般吃什么？",
+            "focus": "do",
+            "distractors": [
+              "does",
+              "are",
+              "is"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-subject-questions-8",
+            "text": "Who knows the answer?",
+            "translation": "谁知道答案？",
+            "focus": "knows",
+            "distractors": [
+              "know",
+              "does know",
+              "do know"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 20,
+      "label": "too, enough 和 very",
+      "lesson": {
+        "id": "a2-too-enough",
+        "level": "a2",
+        "title": "too, enough 和 very：太、足够和很",
+        "summary": "too 意思是“太”，表示有问题（too expensive），very 只是“很”。enough 放在形容词后面（old enough），但放在名词前面（enough money）。too much 和 too many 放在名词前面。too 和 enough 后面可以接 for + 人或 to + 动词原形。",
+        "pattern": [
+          "too + 形容词：too hot（有问题）；very + 形容词：very hot（只是很）",
+          "形容词 + enough：old enough；enough + 名词：enough money",
+          "too much + 不可数名词，too many + 复数名词；too heavy for me to carry"
+        ],
+        "body": [
+          "too 意思是“太”，也就是超过了合适的程度，几乎总是表示有问题：This coffee is too hot（这咖啡太烫了），我没法喝。very 意思是“很，非常”，只说程度高，不表示有问题：This coffee is very hot（这咖啡很烫），也许正合适。这两个词不要混淆，夸奖别人时尤其要注意。中文常说“太好了”“太漂亮了”来称赞，但英语的 too 没有这种用法：It was very nice（真不错），不说 It was too nice，因为它的意思是“好过头了”，听起来很奇怪。放在句末的 too 是另一个词，意思是“也”：I'm tired too（我也累了）。",
+          "enough（足够）放在形容词或副词后面，但放在名词前面：She isn't old enough to drive（她年纪还不够大，不能开车），不说 enough old。中文说“够大”“够快”，“够”在形容词前面，所以很容易说成 enough old，要特别注意。You aren't speaking loudly enough（你说话声音不够大）。在名词前面：We haven't got enough money（我们的钱不够），Are there enough chairs?（椅子够吗？）。用 not enough 常常比用 too 更客气：说 The room isn't big enough（这个房间不够大），而不说 The room is too small（这个房间太小了）。",
+          "在名词前面，“太多”要说 too much 或 too many，和 much、many 的用法一样。中文“太多”不分可数和不可数，英语要分：too much sugar（太多糖），too much noise（太吵了），但是 too many people（人太多），too many mistakes（错误太多）。没有名词时：You eat too much（你吃得太多了）。too 和 enough 后面可以说明对谁来说是个问题，以及能不能做某事：for + 人和 to + 动词原形。The box is too heavy to carry（这箱子太重了，搬不动），This bag is too heavy for me to carry（这个包太重了，我拿不动），The water is warm enough to swim in（水够暖和，可以游泳）。句末不再用 it 重复主语：The tea is too hot to drink，不说 too hot to drink it。"
+        ],
+        "words": [
+          "too",
+          "enough",
+          "very",
+          "much",
+          "many"
+        ],
+        "examples": [
+          {
+            "id": "a2-too-enough-1",
+            "text": "I can't drink this tea. It's too hot.",
+            "translation": "我喝不了这杯茶。太烫了。",
+            "focus": "too",
+            "distractors": [
+              "too much",
+              "enough",
+              "much"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-too-enough-2",
+            "text": "Thank you for dinner. It was very good.",
+            "translation": "谢谢你请我吃晚饭。非常好吃。",
+            "focus": "very",
+            "distractors": [
+              "too",
+              "enough",
+              "too much"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-too-enough-3",
+            "text": "My little brother isn't old enough to go to school.",
+            "translation": "我弟弟年纪还不够大，还不能上学。",
+            "focus": "old enough",
+            "distractors": [
+              "enough old",
+              "old too",
+              "very old"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-too-enough-4",
+            "text": "We haven't got enough chairs for everyone.",
+            "translation": "我们的椅子不够大家坐。",
+            "focus": "enough chairs",
+            "distractors": [
+              "chairs enough",
+              "too chairs",
+              "very chairs"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-too-enough-5",
+            "text": "There were too many people on the bus.",
+            "translation": "公交车上人太多了。",
+            "focus": "many",
+            "distractors": [
+              "much",
+              "more",
+              "lot"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-too-enough-6",
+            "text": "Don't put too much salt in the soup.",
+            "translation": "汤里别放太多盐。",
+            "focus": "much",
+            "distractors": [
+              "many",
+              "lot",
+              "more"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-too-enough-7",
+            "text": "This suitcase is too heavy for me to carry.",
+            "translation": "这个行李箱太重了，我提不动。",
+            "focus": "for me",
+            "distractors": [
+              "me",
+              "to me",
+              "for I"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

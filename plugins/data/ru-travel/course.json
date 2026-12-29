@@ -25,7 +25,10 @@
  },
  "grammarLanguages": {
   "ru-grammar": {
-   "de": "ru-grammar-de"
+   "de": "ru-grammar-de",
+   "hr": "ru-grammar-hr",
+   "lt": "ru-grammar-lt",
+   "zh": "ru-grammar-zh"
   }
  },
  "sections": [

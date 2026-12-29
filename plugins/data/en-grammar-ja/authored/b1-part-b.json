@@ -1,0 +1,1448 @@
+{
+  "level": {
+    "id": "b1"
+  },
+  "rows": [
+    {
+      "row": 10,
+      "label": "疑問文・依頼・命令の伝え方",
+      "lesson": {
+        "id": "b1-reported-questions",
+        "level": "b1",
+        "title": "疑問文と命令文を伝える：She asked where I lived",
+        "summary": "人の質問を伝える文は平叙文の語順になり、doを使いません：She asked where I lived. Yes/No疑問文はifかwhetherで始めます。依頼や命令はasked/told somebody (not) to + 動詞で伝えます。",
+        "pattern": [
+          "asked + 疑問詞 + 主語 + 動詞：She asked where I lived.",
+          "asked + if/whether + 主語 + 動詞：He asked if I was coming.",
+          "told/asked + 人 + (not) to + 動詞の原形：She told me not to be late."
+        ],
+        "body": [
+          "人の質問を伝えるとき（間接話法）、疑問文は平叙文（ふつうの文）の形になります。直接の質問Where do you live?（どこに住んでいますか？）は、She asked me where I lived（彼女は私に、どこに住んでいるのかと尋ねました）になります。変わる点は三つです。主語が動詞の前に戻ること、助動詞のdo、does、didが消えること、そして最後に疑問符（?）が付かないことです。さらに、間接話法のレッスンで学んだ時制の一致（backshift）も加わります。asked（尋ねた）の後では時制がふつう一つ過去にずれ、liveはlivedに、have seenはhad seenに、willはwouldになります。日本語では「どこに住んでいるのか尋ねた」と元の時制のまま言うので、このずれを忘れやすいところです。もっと多い落とし穴は語順です。She asked me where did I liveは、会話で時々耳にしますが、誤りです。英語の従属節（文の中に入った文）では、いつも主語、動詞、目的語のふつうの順番になります。",
+          "what、where、when、why、how、whoなどの疑問詞で始まる疑問文では、疑問詞がそのまま残ります：They asked us what time the train left（彼らは私たちに、電車が何時に出るのかと尋ねました）。Yes/Noで答える疑問文には疑問詞がないので、ifかwhetherを入れます。どちらも日本語の「～かどうか」に当たります：Are you coming to the party?（パーティーに来ますか？）は、He asked if I was coming to the partyまたはHe asked whether I was comingになります。whetherのほうが少し改まった響きです。that（～ということ）は平叙文を導く語なので、ここでは決して使えません。",
+          "依頼や命令はthatではなく、told（言った、命じた）またはasked（頼んだ）+ 人 + to + 動詞の原形で伝えます：Please close the windowはShe asked me to close the window（彼女は私に、窓を閉めてほしいと頼みました）に、Rest for a few daysはThe doctor told me to rest for a few daysになります。否定はnot toです：Don't be lateはMy mum told me not to be late（母は私に、遅れないようにと言いました）になります。注意：sayの後には「人 + to」を置けません。She said me to close the windowは誤りです。日本語では「言う」一つで済みますが、英語では相手に向かって指示するときはtellを使います。ほかにも、人の発言をまとめる動詞がto + 動詞の原形をとります：offer（申し出る：He offered to carry my bag）、promise（約束する：She promised to call）、refuse（断る：They refused to pay）。advise（助言する）はtellと同じく人が必要です：He advised me to wait."
+        ],
+        "examples": [
+          {
+            "id": "b1-reported-questions-1",
+            "text": "She asked me where I lived.",
+            "translation": "彼女は私に、どこに住んでいるのかと尋ねました。",
+            "focus": "where I lived",
+            "distractors": [
+              "where did I live",
+              "where I did live",
+              "where do I live"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-reported-questions-2",
+            "text": "He asked if I was coming to the party.",
+            "translation": "彼は、私がパーティーに来るかどうか尋ねました。",
+            "focus": "if",
+            "distractors": [
+              "that",
+              "what",
+              "do"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-reported-questions-3",
+            "text": "They asked us what time the train left.",
+            "translation": "彼らは私たちに、電車が何時に出るのかと尋ねました。",
+            "focus": "the train left",
+            "distractors": [
+              "did the train leave",
+              "left the train"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-reported-questions-4",
+            "text": "I asked her whether she had seen the film.",
+            "translation": "私は彼女に、その映画を見たかどうか尋ねました。",
+            "focus": "she had seen",
+            "distractors": [
+              "had she seen",
+              "did she see"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-reported-questions-5",
+            "text": "The doctor told me to rest for a few days.",
+            "translation": "医者は私に、数日間休むようにと言いました。",
+            "focus": "to rest",
+            "distractors": [
+              "rest",
+              "resting",
+              "that I rest"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-reported-questions-6",
+            "text": "My mum told me not to be late.",
+            "translation": "母は私に、遅れないようにと言いました。",
+            "focus": "not to be",
+            "distractors": [
+              "don't be",
+              "not be",
+              "to be not"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-reported-questions-7",
+            "text": "She asked me to close the window.",
+            "translation": "彼女は私に、窓を閉めてほしいと頼みました。",
+            "focus": "asked",
+            "distractors": [
+              "said",
+              "suggested"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-reported-questions-8",
+            "text": "He offered to carry my bag.",
+            "translation": "彼は私のかばんを持とうと申し出てくれました。",
+            "focus": "to carry",
+            "distractors": [
+              "carrying",
+              "that he carries",
+              "carry"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "ask",
+          "tell",
+          "whether",
+          "if",
+          "offer",
+          "promise",
+          "refuse",
+          "advise"
+        ]
+      }
+    },
+    {
+      "row": 11,
+      "label": "Could you tell me where the station is?",
+      "lesson": {
+        "id": "b1-indirect-questions",
+        "level": "b1",
+        "title": "丁寧な間接疑問文：Could you tell me where the station is?",
+        "summary": "Could you tell me...?、Do you know...?、I wonder...を前に付けると、質問が丁寧になります。その後ろは平叙文の語順で、doを使いません：Do you know what time it is? Yes/No疑問文はifかwhetherで始めます。",
+        "pattern": [
+          "Could you tell me / Do you know + 疑問詞 + 主語 + 動詞?",
+          "Do you know + if/whether + 主語 + 動詞?",
+          "I wonder / I'd like to know + ...：疑問符ではなくピリオド"
+        ],
+        "body": [
+          "Where is the station?（駅はどこですか？）のような直接の質問は正しい英語ですが、知らない人に対してはかなりぶっきらぼうに聞こえます。そこでイギリス人は、質問を前置きで包むのを好みます：Could you tell me...?（～を教えていただけますか？）、Do you know...?（～をご存じですか？）、Have you any idea...?（～か見当がつきますか？）、Do you happen to know...?（ひょっとして～をご存じですか？）。これを間接疑問文（indirect question）と言います。本来の質問は従属節になり、従属節の中では平叙文の語順になります。つまり主語が動詞の前に来て、do、does、didは使いません。Where is the station?はCould you tell me where the station is?に、How much does this jacket cost?はCan you tell me how much this jacket costs?（このジャケットがいくらか教えてもらえますか？）になります。助動詞がなくなるので、動詞には再び三人称単数の-sや過去形が付きます。なお、日本語では「教えて」「教えていただけますか」のように動詞の形で丁寧さを変えますが、英語では動詞の形はそのままで、丁寧さはcouldなどの助動詞や前置きの表現が担います。",
+          "ここで一番多い間違いは、Do you know what time is it?やCan you tell me where does she live?です。質問であることはすでにDo you knowやCan you tell meが示しているので、後ろの部分をもう一度疑問文の語順にはしません。正しくはDo you know what time it is?（今何時かわかりますか？）です。日本語では「駅はどこですか」が「駅がどこか教えて」となり、「か」が間接疑問の目印になりますが、英語では語順が目印です。is the stationではなく、the station isです。Yes/No疑問文には疑問詞がないので、ifかwhether（～かどうか）を入れます：Is the bank open on Saturdays?はDo you know if the bank is open on Saturdays?になります。",
+          "疑問符（?）を付けるのは、文全体が質問のときだけです。Do you know where she lives?は質問ですが、I don't know where she lives（彼女がどこに住んでいるか知りません）やI wonder if she's coming（彼女は来るのかな）は平叙文なので、ピリオドで終わります。I'd like to know why the flight was cancelled（なぜその便が欠航になったのか知りたいのですが）も同じです。I wonderやI'd like to knowを使った文は遠回しな質問であることが多く、相手に答えを直接迫らないので、特に丁寧に響きます。日本語の「～かな」「～のですが」に近い感覚です。"
+        ],
+        "examples": [
+          {
+            "id": "b1-indirect-questions-1",
+            "text": "Could you tell me where the station is?",
+            "translation": "駅がどこにあるか教えていただけますか？",
+            "focus": "the station is",
+            "distractors": [
+              "is the station",
+              "does the station"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-indirect-questions-2",
+            "text": "Do you know what time it is?",
+            "translation": "今何時かわかりますか？",
+            "focus": "it is",
+            "distractors": [
+              "is it",
+              "it does"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-indirect-questions-3",
+            "text": "I wonder if she's coming tonight.",
+            "translation": "彼女は今夜来るのかな。",
+            "focus": "if",
+            "distractors": [
+              "what",
+              "is"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-indirect-questions-4",
+            "text": "Can you tell me how much this jacket costs?",
+            "translation": "このジャケットがいくらか教えてもらえますか？",
+            "focus": "this jacket costs",
+            "distractors": [
+              "does this jacket cost",
+              "costs this jacket"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-indirect-questions-5",
+            "text": "Do you know if the bank is open on Saturdays?",
+            "translation": "銀行が土曜日に開いているかご存じですか？",
+            "focus": "the bank is",
+            "distractors": [
+              "is the bank",
+              "does the bank"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-indirect-questions-6",
+            "text": "I'd like to know why the flight was cancelled.",
+            "translation": "なぜその便が欠航になったのか知りたいのですが。",
+            "focus": "the flight was",
+            "distractors": [
+              "was the flight",
+              "did the flight"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-indirect-questions-7",
+            "text": "Where does Tom live? – Sorry, I don't know where he lives.",
+            "translation": "「トムはどこに住んでいるの？」「ごめん、どこに住んでいるかは知らないんだ」",
+            "focus": "he lives",
+            "distractors": [
+              "does he live",
+              "lives he"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-indirect-questions-8",
+            "text": "I wonder where I left my keys.",
+            "translation": "鍵をどこに置いたんだろう。",
+            "focus": "I left",
+            "distractors": [
+              "did I leave",
+              "left I"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "wonder",
+          "know",
+          "idea",
+          "whether",
+          "if",
+          "tell"
+        ]
+      }
+    },
+    {
+      "row": 12,
+      "label": "付加疑問文：It's cold, isn't it?",
+      "lesson": {
+        "id": "b1-question-tags",
+        "level": "b1",
+        "title": "付加疑問文：It's cold, isn't it?",
+        "summary": "付加疑問文（question tag）は、文末の「～よね」「～でしょう？」に当たる短い部分です。肯定文には否定の、否定文には肯定のtagを付け、文のbe動詞か助動詞を繰り返すか、do/does/didを使います：You're coming, aren't you? She doesn't eat meat, does she?",
+        "pattern": [
+          "肯定文 + 否定のtag：It's cold, isn't it? You've got a car, haven't you?",
+          "否定文 + 肯定のtag：She doesn't eat meat, does she?",
+          "特別な形：I'm late, aren't I? Let's go, shall we?"
+        ],
+        "body": [
+          "日本語では文末に「～よね」「～でしょう？」を付けるだけですが、英語では付加疑問文（question tag）を使います。特にイギリス英語では、とてもよく使われます。決まった表現ではなく、毎回もとの文から作ります。文の中のbe動詞か助動詞（have、can、will、shouldなど）と、主語に合った代名詞を使います。文が肯定なら、tagは否定です：You're coming tomorrow, aren't you?（明日来ますよね？）、You can swim, can't you?（泳げますよね？）、You've got a car, haven't you?（車を持っていますよね？）。文が否定なら、tagは肯定です：She doesn't eat meat, does she?（彼女は肉を食べませんよね？）、Tom isn't here yet, is he?（トムはまだ来ていませんよね？）。よくある間違いは、「よね」のつもりでisn't it?やno?を何にでも付けることで、英語ではこれは誤りに聞こえます。tagの代名詞は主語に合わせます。物ならit、人ならhe、she、theyなど、主語に合う人称代名詞です。",
+          "文にbe動詞も助動詞もない場合、つまり一般動詞の現在形（present simple）と過去形（past simple）の文では、do、does、didを使います：You live near here, don't you?（この近くにお住まいですよね？）、They went to Spain last summer, didn't they?（彼らは去年の夏、スペインに行ったんですよね？）。特別な形が二つあるので覚えておきましょう。I amにはam not Iではなく、aren't Iを使います：I'm late, aren't I?（私、遅刻ですよね？）。また、Let's（～しよう）の後はshall weです：Let's go for a walk, shall we?（散歩に行きましょうか？）。",
+          "意味はイントネーションで決まります。下がり調子なら相手の同意を期待していて、本当の質問というより会話のきっかけです：It's cold today, isn't it?（今日は寒いですね）。イギリス人はこの一言で天気の話を始めるのが好きで、期待される返事はYes, it's freezing.のようなものです。上がり調子なら、自信がなくて本当に尋ねています。You've got a car, haven't you?を上がり調子で言うと、「車、持ってたよね？違ったっけ？」という感じです。tagにはYes, I haveやNo, I haven'tのような短い答えで返します。英語のYesとNoは相手の言い方ではなく事実に合わせることにも注意しましょう。She doesn't eat meat, does she?に「うん、食べないよ」と答えるなら、No, she doesn't.です。日本語の「うん」につられてYesと言うと、「食べる」という意味になってしまいます。"
+        ],
+        "examples": [
+          {
+            "id": "b1-question-tags-1",
+            "text": "It's cold today, isn't it?",
+            "translation": "今日は寒いですね。",
+            "focus": "isn't it",
+            "distractors": [
+              "doesn't it",
+              "isn't this",
+              "no"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-question-tags-2",
+            "text": "You're coming tomorrow, aren't you?",
+            "translation": "明日来ますよね？",
+            "focus": "aren't you",
+            "distractors": [
+              "don't you",
+              "isn't it"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-question-tags-3",
+            "text": "She doesn't eat meat, does she?",
+            "translation": "彼女は肉を食べませんよね？",
+            "focus": "does she",
+            "distractors": [
+              "doesn't she",
+              "is she",
+              "isn't it"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-question-tags-4",
+            "text": "I'm late, aren't I?",
+            "translation": "私、遅刻ですよね？",
+            "focus": "aren't I",
+            "distractors": [
+              "am not I",
+              "isn't I",
+              "don't I"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-question-tags-5",
+            "text": "Let's go for a walk, shall we?",
+            "translation": "散歩に行きましょうか？",
+            "focus": "shall we",
+            "distractors": [
+              "will we",
+              "do we",
+              "don't we"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-question-tags-6",
+            "text": "You've got a car, haven't you?",
+            "translation": "車を持っていますよね？",
+            "focus": "haven't you",
+            "distractors": [
+              "don't you",
+              "isn't it"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-question-tags-7",
+            "text": "They went to Spain last summer, didn't they?",
+            "translation": "彼らは去年の夏、スペインに行ったんですよね？",
+            "focus": "didn't they",
+            "distractors": [
+              "weren't they",
+              "haven't they",
+              "don't they"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-question-tags-8",
+            "text": "You can swim, can't you?",
+            "translation": "泳げますよね？",
+            "focus": "can't you",
+            "distractors": [
+              "don't you",
+              "isn't it"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "tag",
+          "do",
+          "be",
+          "have",
+          "shall"
+        ]
+      }
+    },
+    {
+      "row": 13,
+      "label": "So do I, neither can she",
+      "lesson": {
+        "id": "b1-so-neither",
+        "level": "b1",
+        "title": "So do IとNeither have Iで同意する",
+        "summary": "「私も」はso + be動詞/助動詞 + 主語（So do I、So was she）、「私も～ない」はneitherまたはnor + be動詞/助動詞 + 主語（Neither have I）で言います。動詞は最初の文に合わせます。くだけた会話ではMe tooやMe neitherも使えます。",
+        "pattern": [
+          "肯定：so + be動詞/助動詞 + 主語：I'm tired. – So am I.",
+          "否定：neither/nor + be動詞/助動詞 + 主語：I haven't. – Neither have I.",
+          "反対する：Oh, I am. / Oh, I don't."
+        ],
+        "body": [
+          "相手の言ったことが自分やほかの人にも当てはまると言いたいとき、日本語では「私も」で済みます。英語では小さな倒置（語順の入れ替え）を作ります：so + be動詞か助動詞 + 主語。I'm really tired. – So am I（「本当に疲れた」「私も」）。We were at the concert last night. – So was I（「昨夜はコンサートに行ってたんだ」「私も」）。最初の文にbe動詞も助動詞もなければ、do、does、didを使います：I love Italian food. – So do I（「イタリア料理が大好き」「私も」）。My parents live in the country. – So does my sister（「両親は田舎に住んでいます」「姉もです」）。つまりsoの後の動詞は、最初の文と新しい主語の両方に合わせます。So does my sisterですが、So do Iです。語順は逆で、主語は最後に来ます。So am Iであり、So I amではありません（So I amは「あ、本当だ、確かにそうだ」と驚いて認める、別の意味になります）。",
+          "「私も～ない」には、neither（発音はˈnaɪðəまたはˈniːðə）か、少し改まったnorを、やはりbe動詞か助動詞 + 主語と一緒に使います：I haven't seen that film. – Neither have I（「その映画は見ていない」「私も」）。She can't drive, and neither can her sister（彼女は車の運転ができず、妹もできません）。ðは濁ったthの音で、舌先を上下の歯の間に軽くはさんで出します。日本語の「ザ」や「ダ」とは違う音です。neitherの後の動詞は肯定です。neitherにすでに否定の意味が入っているからで、Neither haven't Iは二重否定で誤りです。日本語の「も」は肯定にも否定にも使えますが、英語では肯定の文の後ならso、否定の文の後ならneitherと使い分けます。否定の文の後にSo have Iと言うのは、よくある間違いです。",
+          "話し言葉では、短いMe too（私も）やMe neither（私も～ない）もよく耳にします：I don't like coffee. – Me neither. 否定の文の後のMe tooは誤りで、日本語の「私も」につられやすいので注意しましょう。また、返事としてMe alsoとは言いません。アメリカ英語のくだけた会話ではMe eitherも聞かれます。同意しないときは、主語 + be動詞か助動詞で反論します。ふつうはOhを前に付け、その動詞を強く言います：I'm not hungry. – Oh, I am（「おなかすいてない」「私はすいてるよ」）。I love horror films. – Oh, I don't. 文末のbe動詞や助動詞は短縮できません。Oh, I amであり、Oh, I'mとは決して言いません。"
+        ],
+        "examples": [
+          {
+            "id": "b1-so-neither-1",
+            "text": "I love Italian food. – So do I.",
+            "translation": "「イタリア料理が大好き」「私も」",
+            "focus": "do",
+            "distractors": [
+              "am",
+              "love",
+              "does"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-so-neither-2",
+            "text": "I'm really tired. – So am I.",
+            "translation": "「本当に疲れた」「私も」",
+            "focus": "am",
+            "distractors": [
+              "do",
+              "have",
+              "is"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-so-neither-3",
+            "text": "I haven't seen that film. – Neither have I.",
+            "translation": "「その映画は見ていない」「私も」",
+            "focus": "Neither have I",
+            "distractors": [
+              "So have I",
+              "Neither I have",
+              "Neither do I"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-so-neither-4",
+            "text": "She can't drive, and neither can her sister.",
+            "translation": "彼女は車の運転ができず、妹もできません。",
+            "focus": "neither can her sister",
+            "distractors": [
+              "neither her sister can",
+              "so can her sister",
+              "neither does her sister"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-so-neither-5",
+            "text": "We were at the concert last night. – So was I.",
+            "translation": "「昨夜はコンサートに行ってたんだ」「私も」",
+            "focus": "was",
+            "distractors": [
+              "were",
+              "did",
+              "am"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-so-neither-6",
+            "text": "I don't like coffee. – Me neither.",
+            "translation": "「コーヒーは好きじゃない」「私も」",
+            "focus": "neither",
+            "distractors": [
+              "too",
+              "also"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-so-neither-7",
+            "text": "I'm not hungry. – Oh, I am. I'm starving.",
+            "translation": "「おなかすいてない」「私はすいてるよ。もうぺこぺこ」",
+            "focus": "I am",
+            "distractors": [
+              "I'm",
+              "so am I",
+              "neither am I"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-so-neither-8",
+            "text": "My parents live in the country. – So does my sister.",
+            "translation": "「両親は田舎に住んでいます」「姉もです」",
+            "focus": "does",
+            "distractors": [
+              "do",
+              "lives",
+              "is"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "so",
+          "neither",
+          "nor",
+          "too"
+        ]
+      }
+    },
+    {
+      "row": 14,
+      "label": "非制限用法：my brother, who lives in Leeds",
+      "lesson": {
+        "id": "b1-relative-non-defining",
+        "level": "b1",
+        "title": "関係詞の非制限用法：my brother, who lives in Leeds",
+        "summary": "非制限用法の関係詞節（non-defining relative clause）は補足の情報を加え、コンマで区切ります。who、which、whose、where、whenで始め、thatは使えません。関係詞は省略できません。whichは前の文全体を指すこともできます。",
+        "pattern": [
+          "名詞 + , who/which/whose/where/when + 補足 + , ...：My brother, who lives in Leeds, is a nurse.",
+          "文 + , which + ...：He passed, which surprised everybody.",
+          "改まった形：前置詞 + whom/which：the manager, to whom I spoke"
+        ],
+        "body": [
+          "英語の関係詞節（relative clause）には二種類あります。制限用法（defining relative clause）はもう学びました。the man who lives next door（隣に住んでいる男性）のように、誰のこと、何のことかを特定します。非制限用法（non-defining relative clause、継続用法とも言います）は、すでにはっきりしている人や物に補足の情報を加えるだけです：My brother, who lives in Leeds, is a nurse（兄はリーズに住んでいて、看護師です）。関係詞節を取り去っても、文は完全で意味が通じます。この関係詞節はいつもコンマで区切り（文末なら一つで十分です）、話すときは軽く間を置きます。日本語では「リーズに住んでいる兄」のように修飾する部分が名詞の前に来て、特定なのか補足なのかを形では区別しません。英語ではコンマが意味を変えます。コンマなしのMy sister who lives in Spainは、姉妹が何人かいて、そのうちスペインに住んでいる人を指します。コンマありのMy sister, who lives in Spain,は、姉妹は一人だけで、ついでに住んでいる場所を言っています。",
+          "関係代名詞は、人にはwho、物や動物にはwhich、持ち主を表すにはwhose（その人の、その物の）を使い、関係副詞は場所にはwhere、時にはwhenを使います：We stayed at the Grand Hotel, which was right by the sea. Anna, whose husband is a chef, runs a small café. We went back to York, where we first met. I'll see you on Friday, when I'm back from Paris. 制限用法との違いは二つです。ここではthatは使えません。また、関係代名詞が目的語であっても省略できません：Mr Hall, who I met yesterday, teaches maths. whoseと、同じ発音のwho's（who isの短縮形）を混同しないようにしましょう。",
+          "whichは前の文全体を指すこともでき、日本語の「そのことが」「それが」に当たります：He passed his driving test, which surprised everybody（彼は運転免許の試験に合格し、それにはみんなが驚きました）。ここでwhatを使うのは誤りです。改まった英語では、人が目的語のとき、whoの代わりにwhomを使います。特に前置詞のすぐ後ではwhomです：The manager, to whom I spoke on Monday, was very helpful. 日常会話では、前置詞を後ろに回してwhoを使うほうが好まれます：The manager, who I spoke to on Monday, was very helpful. 前置詞の直後に置けるのはwhomかwhich（またはwhose + 名詞：in whose house）だけで、whoやthatは置けません。"
+        ],
+        "examples": [
+          {
+            "id": "b1-relative-non-defining-1",
+            "text": "My brother, who lives in Leeds, is a nurse.",
+            "translation": "兄はリーズに住んでいて、看護師です。",
+            "focus": "who",
+            "distractors": [
+              "that",
+              "which",
+              "what"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-relative-non-defining-2",
+            "text": "We stayed at the Grand Hotel, which was right by the sea.",
+            "translation": "私たちはグランドホテルに泊まりましたが、そこは海のすぐそばでした。",
+            "focus": "which",
+            "distractors": [
+              "that",
+              "what",
+              "where"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-relative-non-defining-3",
+            "text": "He passed his driving test, which surprised everybody.",
+            "translation": "彼は運転免許の試験に合格し、それにはみんなが驚きました。",
+            "focus": "which",
+            "distractors": [
+              "what",
+              "that",
+              "it"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-relative-non-defining-4",
+            "text": "Anna, whose husband is a chef, runs a small café.",
+            "translation": "アナは小さなカフェを経営していて、夫はシェフです。",
+            "focus": "whose",
+            "distractors": [
+              "who's",
+              "who",
+              "her"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-relative-non-defining-5",
+            "text": "We went back to York, where we first met.",
+            "translation": "私たちはヨークに戻りました。そこは私たちが初めて出会った場所です。",
+            "focus": "where",
+            "distractors": [
+              "which",
+              "that",
+              "when"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-relative-non-defining-6",
+            "text": "I'll see you on Friday, when I'm back from Paris.",
+            "translation": "金曜日に会いましょう。その頃にはパリから戻っていますから。",
+            "focus": "when",
+            "distractors": [
+              "that",
+              "which",
+              "where"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-relative-non-defining-7",
+            "text": "Mr Hall, who I met yesterday, teaches maths.",
+            "translation": "ホールさんは、昨日知り合った人ですが、数学を教えています。",
+            "focus": "who",
+            "distractors": [
+              "that",
+              "what"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-relative-non-defining-8",
+            "text": "The manager, to whom I spoke on Monday, was very helpful.",
+            "translation": "店長とは月曜日に話をしたのですが、とても親切に対応してくれました。",
+            "focus": "whom",
+            "distractors": [
+              "who",
+              "that",
+              "which"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "who",
+          "which",
+          "whose",
+          "where",
+          "when",
+          "whom"
+        ]
+      }
+    },
+    {
+      "row": 15,
+      "label": "must be, might be, can't be",
+      "lesson": {
+        "id": "b1-deduction-present",
+        "level": "b1",
+        "title": "現在についての推量：must be, might be, can't be",
+        "summary": "mustは「～に違いない」、can'tは「～のはずがない」と確信していることを表します（mustn'tではありません）。might、may、couldは「～かもしれない」です。後ろは動詞の原形で、beやbe + -ingがよく来ます：He must be working.",
+        "pattern": [
+          "must + 動詞の原形：きっとそうだ：You must be tired.",
+          "can't + 動詞の原形：そんなはずはない：That can't be Tom.",
+          "might/may/could + 動詞の原形、be + -ingも：He might be at the gym. He must be working."
+        ],
+        "body": [
+          "助動詞（modal verbs）のmust、can't、might、may、couldは、義務や能力だけでなく、推量でどのくらい確信しているかも表します。mustは「状況から考えて、そうに違いない」という意味です：You've been travelling all day. You must be tired（一日中移動していたのですから、疲れているに違いありません）。He's got a huge house. He must earn a lot of money（大きな家を持っています。かなり稼いでいるに違いありません）。学校ではまず「must＝～しなければならない」と習いますが、推量では「～に違いない」の意味になります。一方、might、may、couldは「～かもしれない」です：Someone's at the door. It might be the postman（誰か玄関に来ています。郵便屋さんかもしれません）。She could be in the garden. この意味ではcanは使えません。It can be the postmanは誤りです。",
+          "ここでのmustの反対は、mustn'tではなくcan't（～のはずがない）です：That can't be Tom. He's in Australia this week（トムのはずがありません。彼は今週オーストラリアにいるのですから）。She can't be hungry. She's just had lunch. mustn'tは「～してはいけない」という禁止の意味なので、推量には合いません。何かが本当ではないと確信しているときは、日本語の「～のはずがない」「～わけがない」と同じつもりで、can'tを使いましょう。確信がないだけなら、might notやmay not（～ではないかもしれない）を使います：He might not be at home.",
+          "助動詞の後は動詞の原形で、多くはbeです。今まさに進行中のことを推量するときは、be + -ingを使います：Don't phone him now. He must be working（今は彼に電話しないでください。きっと仕事中ですから）。ここでHe must workと言うと、「働かなければならない」という義務の意味に取られます。She might be sleeping、They can't be waiting for usも同じ形です。一方、状態や習慣についての推量には、原形をそのまま使います：He must earn a lot of money. 過去についての推量（must have been）は別のレッスンで学びます。"
+        ],
+        "examples": [
+          {
+            "id": "b1-deduction-present-1",
+            "text": "You've been travelling all day. You must be tired.",
+            "translation": "一日中移動していたのですから、疲れているに違いありません。",
+            "focus": "must",
+            "distractors": [
+              "mustn't",
+              "can't"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-deduction-present-2",
+            "text": "That can't be Tom. He's in Australia this week.",
+            "translation": "トムのはずがありません。彼は今週オーストラリアにいるのですから。",
+            "focus": "can't",
+            "distractors": [
+              "mustn't",
+              "must",
+              "doesn't have to"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-deduction-present-3",
+            "text": "Someone's at the door. I'm not sure, but it might be the postman.",
+            "translation": "誰か玄関に来ています。はっきりわかりませんが、郵便屋さんかもしれません。",
+            "focus": "might",
+            "distractors": [
+              "must",
+              "can",
+              "mustn't"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-deduction-present-4",
+            "text": "Don't phone him now. He must be working.",
+            "translation": "今は彼に電話しないでください。きっと仕事中ですから。",
+            "focus": "be working",
+            "distractors": [
+              "be work",
+              "working",
+              "is working"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-deduction-present-5",
+            "text": "I don't know where Lisa is. She could be in the garden.",
+            "translation": "リサがどこにいるかわかりません。庭にいるかもしれません。",
+            "focus": "could",
+            "distractors": [
+              "can",
+              "mustn't"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-deduction-present-6",
+            "text": "He's got a huge house and three cars. He must earn a lot of money.",
+            "translation": "彼は大きな家と車を3台持っています。かなり稼いでいるに違いありません。",
+            "focus": "must",
+            "distractors": [
+              "can't",
+              "mustn't"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-deduction-present-7",
+            "text": "She can't be hungry. She's just had lunch.",
+            "translation": "彼女はおなかがすいているはずがありません。昼ごはんを食べたばかりですから。",
+            "focus": "can't",
+            "distractors": [
+              "mustn't",
+              "must not to",
+              "doesn't must"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "must",
+          "might",
+          "may",
+          "could",
+          "can"
+        ]
+      }
+    },
+    {
+      "row": 16,
+      "label": "must have, should have, could have",
+      "lesson": {
+        "id": "b1-modals-past",
+        "level": "b1",
+        "title": "助動詞 + have + 過去分詞：must have, should have, could have",
+        "summary": "助動詞 + have + 過去分詞は過去を振り返ります。must have、can't have、might have、could haveは過去についての推量（She must have forgotten）、should haveとshouldn't haveは批判や後悔（You should have told me）、could haveは「できたのに、しなかった」ことも表します。",
+        "pattern": [
+          "must/can't/might/could have + 過去分詞：過去についての推量",
+          "should/shouldn't have + 過去分詞：批判や後悔",
+          "could have + 過去分詞：できたのにしなかったこと。話すときはcould've、should've（could of、should ofは誤り）"
+        ],
+        "body": [
+          "推量の助動詞は、そのままでは過去のことを表せません（couldやmightにしても過去の推量にはなりません）。過去について推量するときは、助動詞の後にhaveと過去分詞（past participle：gone、seen、forgottenなど）を置きます。確信の度合いは現在の場合と同じです。must haveは「きっとそうだった」です：Emma isn't here yet. She must have got lost（エマがまだ来ていません。きっと道に迷ったのでしょう）。can't haveは「そんなことがあったはずはない」です：He can't have seen us. He didn't even say hello（彼が私たちを見たはずがありません）。might have、may have、could haveは「～したかもしれない」です：They might have missed the train（電車に乗り遅れたのかもしれません）。日本語では「～したに違いない」「～したはずがない」「～したかもしれない」と文末で確信の度合いを表しますが、英語では確信の度合いを助動詞が、過去であることをhave + 過去分詞が表します。現在と同じく、ここでもmustn't haveは誤りで、must haveの反対はcan't haveです。なお、got lostのgotはイギリス英語の過去分詞で、アメリカ英語ではgottenも使います。",
+          "should have + 過去分詞は、そうするのが正しかったのに、実際にはしなかったことを表します。他人への批判や、自分についての後悔です：You should have told me you were ill（具合が悪かったなら、言ってくれればよかったのに）。I shouldn't have eaten so much cake（ケーキをあんなに食べるんじゃなかった）。日本語の「～すべきだった」「～すればよかったのに」「～しなければよかった」に当たります。大事なのは過去分詞の形で、should have eatenが正しく、should have eatやshould have ateは誤りです。",
+          "could have + 過去分詞は、できたのに実際にはしなかったことも表します：We could have walked, but we took a taxi（歩いて行くこともできましたが、タクシーに乗りました）。日本語の「～できたのに」「～することもできた」に当たります。話すときは、haveはほとんどいつも短くなります：should've、could've、must've。発音はおおよそˈʃʊdəv、ˈkʊdəv、ˈmʌstəvです。should ofのように聞こえるので、英語を母語とする人でさえshould ofと書くことがありますが、これは常に誤りです。書くときはshould haveかshould'veです。"
+        ],
+        "examples": [
+          {
+            "id": "b1-modals-past-1",
+            "text": "Emma isn't here yet. She must have got lost.",
+            "translation": "エマがまだ来ていません。きっと道に迷ったのでしょう。",
+            "focus": "must have got",
+            "distractors": [
+              "must got",
+              "must have get",
+              "must be got"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-modals-past-2",
+            "text": "You should have told me you were ill.",
+            "translation": "具合が悪かったなら、言ってくれればよかったのに。",
+            "focus": "should have",
+            "distractors": [
+              "should of",
+              "should had",
+              "had should"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-modals-past-3",
+            "text": "He can't have seen us. He didn't even say hello.",
+            "translation": "彼が私たちを見たはずがありません。あいさつもしなかったのですから。",
+            "focus": "can't have seen",
+            "distractors": [
+              "can't saw",
+              "can't seen",
+              "can't had seen"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-modals-past-4",
+            "text": "We could have walked, but we took a taxi.",
+            "translation": "歩いて行くこともできましたが、タクシーに乗りました。",
+            "focus": "could have walked",
+            "distractors": [
+              "could walked",
+              "can have walked",
+              "could has walked"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-modals-past-5",
+            "text": "I shouldn't have eaten so much cake.",
+            "translation": "ケーキをあんなに食べるんじゃなかった。",
+            "focus": "shouldn't have eaten",
+            "distractors": [
+              "shouldn't have ate",
+              "shouldn't had eaten",
+              "mustn't have eaten"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-modals-past-6",
+            "text": "They might have missed the train. Let's wait a bit longer.",
+            "translation": "電車に乗り遅れたのかもしれません。もう少し待ってみましょう。",
+            "focus": "might have missed",
+            "distractors": [
+              "might missed",
+              "might have miss",
+              "may missed"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-modals-past-7",
+            "text": "The lights are on. Somebody must have forgotten to switch them off.",
+            "translation": "電気がついています。誰かが消し忘れたに違いありません。",
+            "focus": "must have",
+            "distractors": [
+              "must",
+              "can have",
+              "must has"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "must",
+          "should",
+          "could",
+          "might",
+          "have"
+        ]
+      }
+    },
+    {
+      "row": 17,
+      "label": "I wish I had more time",
+      "lesson": {
+        "id": "b1-wish",
+        "level": "b1",
+        "title": "願望と後悔：I wish I had more time",
+        "summary": "I wishやIf onlyの後では、時制が一つ過去にずれます。現在の願望は過去形（I wish I knew）、過去への後悔は過去完了形（I wish I hadn't said that）、他人へのいら立ちはwould（I wish you would stop）です。I wish I could...は「～できたらいいのに」です。",
+        "pattern": [
+          "現在：I wish / If only + 過去形：I wish I knew. I wish I could swim.",
+          "過去：I wish / If only + 過去完了形：I wish I hadn't said that.",
+          "他人へのいら立ち：I wish + 人 + would：I wish you would stop."
+        ],
+        "body": [
+          "I wish（～ならいいのに）や、より強いIf only（～でさえあれば）は、現実が違っていてほしいという気持ちを表します。これは仮定法と呼ばれる使い方で、時制が一つ過去にずれます。現在のことなら過去形を使います（仮定法過去）：I wish I knew the answer（答えがわかればいいのに）。If only we had more time!（もっと時間があればなあ！）。能力にはcouldを使います：I wish I could speak Japanese（日本語が話せたらいいのに）。日本語では「わかればいいのに」と過去形を使わずに言うので、I wish I knowのように現在形を使う間違いがよく起こります。今についての願望では、wishの後は必ず過去の形です。Iやhe/she/itの後では、きちんとした英語ではwereを使います：I wish I were taller（もっと背が高ければいいのに）。日常会話ではwasも同じくらいよく聞きます：I wish I was taller.",
+          "すでに起こったことを後悔するときは、時制がさらに過去にずれて、過去完了形（had + 過去分詞）になります（仮定法過去完了）：I wish I hadn't said that（あんなこと言わなければよかった）。If only I had listened to my mother!（母の言うことを聞いておけばよかった！）。日本語の「～すればよかった」「～しなければよかった」に当たり、英語ではwould haveではなくhadを使います。I wish I would have listenedという言い方も耳にしますが、誤りとされています。",
+          "I wish + 人 + wouldは、他人の行動が気に入らず、変えてほしいときに使います：I wish you would stop interrupting me（話の邪魔をするのをやめてくれたらいいのに）。かなりいら立った響きになることが多いです。天気にも使えます：I wish it would stop raining. 主語がI自身のときは、wouldは合いません。自分の行動は自分で変えられるからで、その場合はI wish I couldと言います。また、相手のこれからのことを願うときはhopeを使います：I hope you have a good time（楽しんできてね）。I wish you have a good timeとは言いません。"
+        ],
+        "examples": [
+          {
+            "id": "b1-wish-1",
+            "text": "I wish I knew the answer.",
+            "translation": "答えがわかればいいのに。",
+            "focus": "knew",
+            "distractors": [
+              "know",
+              "would know",
+              "will know"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-wish-2",
+            "text": "I wish I hadn't said that.",
+            "translation": "あんなこと言わなければよかった。",
+            "focus": "hadn't said",
+            "distractors": [
+              "didn't say",
+              "wouldn't say",
+              "haven't said"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-wish-3",
+            "text": "I wish you would stop interrupting me.",
+            "translation": "話の邪魔をするのをやめてくれたらいいのに。",
+            "focus": "would stop",
+            "distractors": [
+              "will stop",
+              "stop",
+              "are stopping"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-wish-4",
+            "text": "If only we had more time!",
+            "translation": "もっと時間があればなあ！",
+            "focus": "had",
+            "distractors": [
+              "have",
+              "would have",
+              "will have"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-wish-5",
+            "text": "I wish I could speak Japanese.",
+            "translation": "日本語が話せたらいいのに。",
+            "focus": "could",
+            "distractors": [
+              "can",
+              "would can",
+              "will"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-wish-6",
+            "text": "I wish I were taller.",
+            "translation": "もっと背が高ければいいのに。",
+            "focus": "were",
+            "distractors": [
+              "am",
+              "will be",
+              "would be"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-wish-7",
+            "text": "If only I had listened to my mother!",
+            "translation": "母の言うことを聞いておけばよかった！",
+            "focus": "had listened",
+            "distractors": [
+              "have listened",
+              "would have listened",
+              "will listen"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-wish-8",
+            "text": "I wish it wasn't raining.",
+            "translation": "雨が降っていなければいいのに。",
+            "focus": "wasn't raining",
+            "distractors": [
+              "isn't raining",
+              "won't rain",
+              "doesn't rain"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "wish",
+          "if",
+          "only",
+          "would",
+          "could"
+        ]
+      }
+    },
+    {
+      "row": 18,
+      "label": "I want you to come",
+      "lesson": {
+        "id": "b1-verb-object-to",
+        "level": "b1",
+        "title": "動詞 + 目的語 + to：I want you to come",
+        "summary": "want、ask、tell、expect、would like、allow、advise、remindの後は、目的語 + to + 動詞の原形です：I want you to help me（I want that you help meではありません）。makeとletはtoなしの原形をとり（She made me laugh）、helpはtoがあってもなくても使えます。",
+        "pattern": [
+          "want/ask/tell/expect/allow/advise/remind/would like + 目的語 + to + 動詞の原形",
+          "make/let + 目的語 + 動詞の原形：She made me laugh. They let us go.",
+          "help + 目的語 + (to) + 動詞の原形、be allowed to + 動詞の原形"
+        ],
+        "body": [
+          "ほかの人に何かをしてほしいとき、日本語では「あなたに手伝ってほしい」と言います。英語ではthat節を使わず、want + 人 + to + 動詞の原形という短い形にします：I want you to help me（手伝ってほしいんです）。Would you like me to open the window?（窓を開けましょうか？直訳すると「私に窓を開けてほしいですか？」）。I want that you help meは学習者にとても多い間違いで、イギリス人にはすぐに不自然に聞こえます。人の部分は目的語なので、me、him、her、us、themのような目的格を使い、Iやheのような主格は使いません。",
+          "人に何かをするよう働きかける多くの動詞が、同じ形をとります：ask（頼む：She asked me to lock the door）、tell（言う、指示する：He told us to wait）、expect（期待する：We expect you to be on time）、allow（許す：They don't allow people to smoke here）、advise（助言する：The doctor advised me to drink more water）、remind（思い出させる：Can you remind me to buy some milk?、牛乳を買うのを忘れないように言ってもらえますか？）。allowの受け身はbe allowed toです：We aren't allowed to use our mobiles in class（授業中は携帯電話を使ってはいけないことになっています）。許可について「～してもよい」「～してはいけない」と言うときの、ふつうの言い方です。mobile（携帯電話）はイギリス英語で、アメリカ英語ではcell phoneと言います。",
+          "大事な動詞が二つ、toをとりません。make（無理に～させる、～な気持ちにさせる）とlet（～させてあげる、許す）で、使役動詞と呼ばれます：The film made me cry（その映画を見て泣いてしまいました）。My parents didn't let me stay out late（両親は私が夜遅くまで出歩くのを許してくれませんでした）。made me to cryやlet me to stayは誤りです。日本語の「～させる」は強制にも許可にも使いますが、英語では強制ならmake、許可ならletと使い分けます。helpの後はtoを付けても付けなくてもよく、日常ではtoなしのほうがよく使われます：Could you help me carry these bags?またはhelp me to carry。なお、美容院で髪を切ってもらうときのような「（人に）～してもらう」には、haveを使った別の形があり、それは別のレッスンで学びます。"
+        ],
+        "examples": [
+          {
+            "id": "b1-verb-object-to-1",
+            "text": "I want you to help me.",
+            "translation": "手伝ってほしいんです。",
+            "focus": "you to help",
+            "distractors": [
+              "that you help",
+              "you help",
+              "you helping"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-verb-object-to-2",
+            "text": "My parents didn't let me stay out late.",
+            "translation": "両親は私が夜遅くまで出歩くのを許してくれませんでした。",
+            "focus": "let me stay",
+            "distractors": [
+              "let me to stay",
+              "let me staying",
+              "let that I stay"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-verb-object-to-3",
+            "text": "The film made me cry.",
+            "translation": "その映画を見て泣いてしまいました。",
+            "focus": "made me cry",
+            "distractors": [
+              "made me to cry",
+              "made me crying",
+              "made that I cry"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-verb-object-to-4",
+            "text": "She asked me to lock the door.",
+            "translation": "彼女は私に、ドアに鍵をかけるよう頼みました。",
+            "focus": "to lock",
+            "distractors": [
+              "lock",
+              "that I lock",
+              "locking"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-verb-object-to-5",
+            "text": "Can you remind me to buy some milk?",
+            "translation": "牛乳を買うのを忘れないように言ってもらえますか？",
+            "focus": "to buy",
+            "distractors": [
+              "buy",
+              "buying",
+              "that I buy"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-verb-object-to-6",
+            "text": "Would you like me to open the window?",
+            "translation": "窓を開けましょうか？",
+            "focus": "me to open",
+            "distractors": [
+              "that I open",
+              "me open",
+              "I open"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-verb-object-to-7",
+            "text": "We aren't allowed to use our mobiles in class.",
+            "translation": "授業中は携帯電話を使ってはいけないことになっています。",
+            "focus": "allowed to use",
+            "distractors": [
+              "allowed use",
+              "allowed using",
+              "let to use"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-verb-object-to-8",
+            "text": "Could you help me carry these bags?",
+            "translation": "このかばんを運ぶのを手伝ってもらえますか？",
+            "focus": "carry",
+            "distractors": [
+              "carrying",
+              "carried",
+              "for carry"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "want",
+          "ask",
+          "tell",
+          "expect",
+          "allow",
+          "advise",
+          "remind",
+          "make",
+          "let",
+          "help"
+        ]
+      }
+    }
+  ]
+}

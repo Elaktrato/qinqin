@@ -1,0 +1,1013 @@
+{
+  "level": {
+    "id": "sounds"
+  },
+  "rows": [
+    {
+      "row": 1,
+      "label": "读马来语：字母和读音",
+      "lesson": {
+        "id": "sounds-letters",
+        "level": "sounds",
+        "tags": [
+          "pronunciation"
+        ],
+        "title": "读马来语：字母和读音",
+        "summary": "马来语用 Rumi（拉丁字母）书写，几乎怎么读就怎么写。这一课讲几个要特别注意的字母，如 c、j、y 和 sy，讲本应用里国际音标（IPA）怎么看，以及为什么马来语没有声调，也没有长元音。",
+        "pattern": [
+          "c → /t͡ʃ/：cari、kucing；j → /d͡ʒ/：jalan、baju；y → /j/：saya、ayam；sy → /ʃ/：syukur",
+          "ng → /ŋ/：bunga；ny → /ɲ/：banyak；词尾 k → /ʔ/：anak；ai、au → /aj/、/aw/：pantai、pulau",
+          "没有声调，没有长元音；词尾 -a 常读 /ə/：saya /ˈsajə/；ˈ 标在重读音节前"
+        ],
+        "body": [
+          "马来语有两种文字：一种是 Rumi，即日常生活中使用的拉丁字母；另一种是 Jawi，以阿拉伯字母为基础，你会在招牌上和宗教书籍里看到它。本应用使用 Rumi。Rumi 的拼写非常规则：只要知道每个字母代表什么音，几乎任何词你都能读出来，听到的词也几乎都能写下来。这一点和汉语拼音很像，但同一个字母在马来语和拼音里的读音常常不同。对中国学习者来说，最重要的一点是：马来语没有声调。声音的高低从不改变词义，所以不要给音节加上四声。另外，马来语没有长元音：a、e、i、o、u 五个元音都是短而纯的单元音，o 不要读成拼音的 ou，拼写里两个相同的元音字母也从来不表示一个长元音。",
+          "大多数辅音的读法和拼音或英语差不多，但有几个字母要特别注意。c 的发音部位和英语 church 里的 ch 一样，但不送气，所以听起来介于拼音 zh 和 j 之间，不像拼音 ch 和 q 那样送气：cari（找）/ˈt͡ʃari/、kucing（猫）/ˈkut͡ʃiŋ/。它绝不是拼音的 c（“次”的声母），也从不读 k 或 s。j 读作英语 jam 里的 j，发音时声带振动，不是拼音 j（“鸡”的声母）那样的清音：jalan（路；走）/ˈd͡ʒalan/、baju（衣服，上衣）/ˈbad͡ʒu/。y 和拼音的 y 一样：saya（我）/ˈsajə/、ayam（鸡）/ˈajam/。sy 读作英语 shoe 里的 sh：syukur（感恩）/ˈʃukur/。马来语的 p、t、k 不送气，听起来很像拼音的 b、d、g；而马来语的 b、d、g 是浊音，发音时声带振动，把手放在喉咙上能感到，如 guru（老师）/ˈɡuru/。所以不要用拼音 p、t、k 那样的送气音，也要让 b、d、g 带上振动，否则马来人容易把你的 b 听成 p。r 是舌尖轻轻一弹或稍微颤动，不是拼音的 r（“日”），也不是 l。ai 和 au 读得像拼音的 ai 和 ao：pantai（海滩）/ˈpantaj/、pulau（岛）/ˈpulaw/。",
+          "这一级的每个例句都用国际音标（IPA）标出读音，写在两条斜线之间。大多数符号就是普通字母，但有几个值得记住。/t͡ʃ/ 和 /d͡ʒ/ 就是上面讲的 c 和 j；音标 /j/ 是拼音 y 的音，不是拼音或英语的 j。/ʃ/ 是 sy 的音，/ŋ/ 是拼音 ang、ing 末尾的 ng（马来语也写作 ng），/ɲ/ 是 ny 的音。/ʔ/ 是喉咙里短促的一卡，就像把“啊！”突然收住，词尾的 k 就这样读：anak（孩子）/ˈanaʔ/。/ə/ 是又短又弱的含糊元音，和普通话轻声“的”（de）里的元音很像；/e/ 像拼音 ei 里的 e，但不滑向 i。字母 e 可以代表这两个音，“两个 e 音”那一课会讲。注意，拼音 e（“鹅”）的音这两个都不是。小竖线 ˈ 放在重读音节前面，但马来语的重音很轻，也不是声调，不要读得太重。",
+          "音标标的是马来西亚的读音，就是你在吉隆坡听到的那种。马来西亚口语里有一个习惯随处可见：词尾的 a 通常读成轻轻的 /ə/，所以 saya 听起来像 sa-yə，apa（什么）读 /ˈapə/。在认真或正式的场合、某些地区以及印度尼西亚，你会听到完整的 /a/；两种读法到处都听得懂。很多人还会把词尾辅音前的 i 或 u 读得有点像 e 或 o，所以 cantik（漂亮）听起来几乎像 cantek，结尾仍然是喉塞音 /ʔ/；本应用的音标保留 /i/ 和 /u/，两种读法都可以。请把音标和朗读按钮配合起来使用。"
+        ],
+        "examples": [
+          {
+            "id": "sounds-letters-1",
+            "text": "Saya cari kunci.",
+            "reading": "/ˈsajə ˈt͡ʃari ˈkunt͡ʃi/",
+            "translation": "我在找钥匙。",
+            "focus": "cari",
+            "distractors": [
+              "kari",
+              "chari"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-letters-2",
+            "text": "Jalan ini sesak.",
+            "reading": "/ˈd͡ʒalan ˈini səˈsaʔ/",
+            "translation": "这条路很堵。",
+            "focus": "Jalan",
+            "distractors": [
+              "Yalan",
+              "Djalan"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-letters-3",
+            "text": "Kucing saya gemuk.",
+            "reading": "/ˈkut͡ʃiŋ ˈsajə ɡəˈmuʔ/",
+            "translation": "我的猫很胖。",
+            "focus": "Kucing",
+            "distractors": [
+              "Kuching",
+              "Kusing"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-letters-4",
+            "text": "Saya suka baju ini.",
+            "reading": "/ˈsajə ˈsukə ˈbad͡ʒu ˈini/",
+            "translation": "我喜欢这件衣服。",
+            "focus": "baju",
+            "distractors": [
+              "badju",
+              "bachu"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-letters-5",
+            "text": "Anak saya suka ayam.",
+            "reading": "/ˈanaʔ ˈsajə ˈsukə ˈajam/",
+            "translation": "我的孩子喜欢吃鸡肉。",
+            "focus": "ayam",
+            "distractors": [
+              "ajam",
+              "aiam"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-letters-6",
+            "text": "Kami bersyukur kepada Tuhan.",
+            "reading": "/ˈkami bərˈʃukur kəˈpadə ˈtuhan/",
+            "translation": "我们感恩上天。",
+            "focus": "bersyukur",
+            "distractors": [
+              "bershukur",
+              "bersjukur"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-letters-7",
+            "text": "Kami bercuti di sebuah pulau.",
+            "reading": "/ˈkami bərˈt͡ʃuti di səˈbuah ˈpulaw/",
+            "translation": "我们在一个岛上度假。",
+            "focus": "pulau",
+            "distractors": [
+              "pulaw",
+              "pulao"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "cari",
+          "jalan",
+          "kucing",
+          "baju",
+          "saya",
+          "ayam",
+          "syukur",
+          "pulau",
+          "pantai"
+        ]
+      }
+    },
+    {
+      "row": 2,
+      "label": "两个 e 音：pepet 和 taling",
+      "lesson": {
+        "id": "sounds-two-e",
+        "level": "sounds",
+        "tags": [
+          "pronunciation"
+        ],
+        "title": "两个 e 音：pepet /ə/ 和 taling /e/",
+        "summary": "字母 e 代表两个不同的音：弱的 e pepet /ə/，如 besar；清晰的 e taling /e/，如 meja。拼写看不出一个词用的是哪一个，但几条窍门和音标能帮你。",
+        "pattern": [
+          "e pepet → /ə/，最常见：emak /əˈmaʔ/、besar /bəˈsar/、sebab /səˈbab/；前缀里的 e 都是 pepet：ber-、me-、se-",
+          "e taling → /e/：enak /ˈenaʔ/、meja /ˈmed͡ʒə/、sewa /ˈsewə/、merah /ˈmerah/",
+          "一个词里两个都有：kereta /kəˈretə/；词尾的 -e 是 taling：sate /ˈsate/、tempe /ˈtempe/（但 ke 读 /kə/）"
+        ],
+        "body": [
+          "马来语只有一个字母 e，却有两个 e 音，这是马来语拼写里唯一真正的陷阱。第一个叫 e pepet，是一个又短又弱的元音，和普通话轻声“的”（de）、“了”（le）里的元音很像，音标写作 /ə/。它比另一个常见得多：emak（妈妈）/əˈmaʔ/、besar（大）/bəˈsar/、sebab（因为）/səˈbab/。第二个叫 e taling，是一个清晰的元音，像拼音 ei 里的 e，但不滑向 i，音标写作 /e/：enak（好吃；稍正式，口语常说 sedap）/ˈenaʔ/、meja（桌子）/ˈmed͡ʒə/、sewa（租金）/ˈsewə/。有些学习词典把 taling 写成 é，但平常书写时两者都是普通的 e，所以 besar 和 meja 在纸上看不出区别。还要注意，这两个音都不是拼音 e（“鹅”）的音。",
+          "既然拼写不告诉你，每学一个词就要把它的 e 一起记住，就像多音字要按词记读音一样。有几条窍门能让这件事容易些。第一，前缀里的 e 永远是 pepet：ber-、me-、mem-、men-、pe-、per-、se-、ke- 和 ter- 都读 /ə/，所以 bermain（玩）和 sebuah（一个，用于物品）分别以 /bə/ 和 /sə/ 开头。前缀非常常用，所以你读到的 e 有很大一部分属于这种情况。第二，遇到新词时，先按 pepet 读，猜对的时候比猜错的多。第三，一个词里可以两个都有：kereta（汽车）读 /kəˈretə/，先是 pepet，后是 taling。",
+          "以字母 e 结尾的词是一小组，很好记：它们都读 taling，大多是外来词或食物名称，如 sate（沙爹）/ˈsate/、tempe（天贝）/ˈtempe/ 和 kafe（咖啡馆）/ˈkafe/。唯一常见的例外是小词 ke（到，往），读 /kə/，是 pepet。不要把这和 saya、meja 的结尾混淆：那里的字母是 a，你听到的弱 /ə/ 是马来西亚人读词尾 a 的习惯，“读马来语”那一课讲过。",
+          "为什么要分清？pepet 还决定轻重音落在哪里：倒数第二个音节如果是 pepet，重音就跳过它，所以 besar 的重音在最后一个音节，/bəˈsar/；meja 是 taling，重音在第一个音节，/ˈmed͡ʒə/。把两个 e 弄混，一般不会让人听不懂，但读对它们，是马来语口音地道的最明显标志之一。拿不准时，看看音标，或者用朗读按钮听一听。"
+        ],
+        "examples": [
+          {
+            "id": "sounds-two-e-1",
+            "text": "Rumah itu besar.",
+            "reading": "/ˈrumah ˈitu bəˈsar/",
+            "translation": "那栋房子很大。",
+            "focus": "besar",
+            "distractors": [
+              "basar",
+              "bisar"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-two-e-2",
+            "text": "Emak saya di dapur.",
+            "reading": "/əˈmaʔ ˈsajə di ˈdapur/",
+            "translation": "我妈妈在厨房。",
+            "focus": "Emak",
+            "distractors": [
+              "Amak",
+              "Imak"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-two-e-3",
+            "text": "Saya lambat sebab hujan.",
+            "reading": "/ˈsajə ˈlambat səˈbab ˈhud͡ʒan/",
+            "translation": "我迟到了，因为下雨了。",
+            "focus": "sebab",
+            "distractors": [
+              "sabab",
+              "sibab"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-two-e-4",
+            "text": "Nasi lemak di kedai itu sangat enak.",
+            "reading": "/ˈnasi ləˈmaʔ di kəˈdaj ˈitu ˈsaŋat ˈenaʔ/",
+            "translation": "那家店的椰浆饭非常好吃。",
+            "focus": "enak",
+            "distractors": [
+              "inak",
+              "einak"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-two-e-5",
+            "text": "Buku itu di atas meja.",
+            "reading": "/ˈbuku ˈitu di ˈatas ˈmed͡ʒə/",
+            "translation": "书在桌子上。",
+            "focus": "meja",
+            "distractors": [
+              "mija",
+              "meija"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-two-e-6",
+            "text": "Sewa rumah ini mahal.",
+            "reading": "/ˈsewə ˈrumah ˈini ˈmahal/",
+            "translation": "这栋房子的租金很贵。",
+            "focus": "Sewa",
+            "distractors": [
+              "Sowa",
+              "Seiwa"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-two-e-7",
+            "text": "Saya suka sate ayam.",
+            "reading": "/ˈsajə ˈsukə ˈsate ˈajam/",
+            "translation": "我喜欢吃鸡肉沙爹。",
+            "focus": "sate",
+            "distractors": [
+              "satay",
+              "sati"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-two-e-8",
+            "text": "Kereta saya merah.",
+            "reading": "/kəˈretə ˈsajə ˈmerah/",
+            "translation": "我的车是红色的。",
+            "focus": "merah",
+            "distractors": [
+              "mirah",
+              "meirah"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "emak",
+          "besar",
+          "sebab",
+          "enak",
+          "meja",
+          "sewa",
+          "kereta",
+          "merah",
+          "sate",
+          "tempe"
+        ]
+      }
+    },
+    {
+      "row": 3,
+      "label": "ng、ny、kh、gh 和 sy",
+      "lesson": {
+        "id": "sounds-ng-ny",
+        "level": "sounds",
+        "tags": [
+          "pronunciation"
+        ],
+        "title": "ng、ny、kh、gh 和 sy：两个字母，一个音",
+        "summary": "有些字母组合只代表一个音：ng /ŋ/ 就是拼音 ang 末尾的 ng，ny /ɲ/ 是一个音而不是 n 加 y，外来词里还有 kh /x/、gh /ɣ/ 和 sy /ʃ/。要学会把 bunga、bungkus 和 tangga 区分开。",
+        "pattern": [
+          "ng → 只有 /ŋ/，在元音之间也一样：bunga /ˈbuŋə/（bu-nga）；ngg → /ŋɡ/：tangga /ˈtaŋɡə/",
+          "ngk → /ŋk/：bungkus /ˈbuŋkus/；ny → /ɲ/，也可以在词首：nyanyi /ˈɲaɲi/、banyak /ˈbaɲaʔ/",
+          "kh → /x/，像拼音 h：khabar /ˈxabar/；gh → /ɣ/：loghat /ˈloɣat/；sy → /ʃ/：syarikat /ʃaˈrikat/"
+        ],
+        "body": [
+          "ng 是一个音 /ŋ/，就是拼音 ang、ing、ong 末尾的 ng。普通话里 ng 只出现在音节末尾；马来语里它在词中间也只是一个音，后面不带 g，而且常常是下一个音节的开头。所以 bunga（花）读 /ˈbuŋə/，分成 bu-nga，不是 bung-ga。ng 甚至可以出现在词首，一开始会觉得别扭。普通话能帮你：“唱啊”口语里常读成 chàng nga，后面那个 nga 就是马来语 nga 的音。马来语要在 ng 后面再带一个 g 音时，写作 ngg：tangga（楼梯）/ˈtaŋɡə/、minggu（星期）/ˈmiŋɡu/。k 前面写 ngk，读 /ŋk/，不额外加 g 音：bungkus（包起来；打包外带）/ˈbuŋkus/。所以 bunga、bungkus 和 tangga 正好代表三种情况：只有 ng，ng 加 k，ng 加 g。",
+          "ny 也是一个音 /ɲ/，像西班牙语的 ñ。发音时舌面中部贴住上腭，不是 n 后面再跟一个 y。它和拼音 ni 开头的 n 很接近，但 nya 是一个音节，不要读成 ni-a 两个音节。它常出现在词中间，如 banyak（多）/ˈbaɲaʔ/、tanya（问）/ˈtaɲə/，也可以出现在词首，如 nyanyi（唱）/ˈɲaɲi/、nyamuk（蚊子）/ˈɲamuʔ/。动词前缀 meN-（后面的课会讲）经常带出这个音，把词根开头的 s 变成 ny：sapu（扫）→ menyapu /məˈɲapu/；词根本来就以 ny 开头时，只加 me-：menyanyi（唱歌）/məˈɲaɲi/。",
+          "另外三组主要出现在来自阿拉伯语的词里。kh 读 /x/，和拼音的 h（如“喝”“好”）几乎一样，这个音你已经会发了：khabar（消息）/ˈxabar/，如问候语 Apa khabar?（你好吗？），还有 akhir（结束）/ˈaxir/。gh 读 /ɣ/，发音部位和 kh 相同，但声带振动，听起来有点像漱口的声音：loghat（口音，方言）/ˈloɣat/、ghaib（消失；看不见的）/ˈɣa.ib/。日常口语里，很多马来西亚人把 kh 读成 k 或 h，把 gh 读成 g，这样说别人也都听得懂。印度尼西亚语常把这些词写成普通的 k 和 g（kabar、logat），所以写马来西亚马来语时要保留 h。最后，sy 读 /ʃ/，像英语 shoe 里的 sh，介于拼音 sh 和 x 之间：syarikat（公司）/ʃaˈrikat/、masyarakat（社会）/maʃaˈrakat/。"
+        ],
+        "examples": [
+          {
+            "id": "sounds-ng-ny-1",
+            "text": "Bunga ini cantik.",
+            "reading": "/ˈbuŋə ˈini ˈt͡ʃantiʔ/",
+            "translation": "这朵花很漂亮。",
+            "focus": "Bunga",
+            "distractors": [
+              "Bungga",
+              "Buna"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-ng-ny-2",
+            "text": "Hati-hati di tangga.",
+            "reading": "/ˈhati ˈhati di ˈtaŋɡə/",
+            "translation": "小心楼梯。",
+            "focus": "tangga",
+            "distractors": [
+              "tanga",
+              "tangka"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-ng-ny-3",
+            "text": "Tolong bungkus nasi ini.",
+            "reading": "/ˈtoloŋ ˈbuŋkus ˈnasi ˈini/",
+            "translation": "请把这份饭打包。",
+            "focus": "bungkus",
+            "distractors": [
+              "bunggus",
+              "bungus"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-ng-ny-4",
+            "text": "Adik saya suka menyanyi.",
+            "reading": "/ˈadiʔ ˈsajə ˈsukə məˈɲaɲi/",
+            "translation": "我弟弟喜欢唱歌。",
+            "focus": "menyanyi",
+            "distractors": [
+              "meniani",
+              "menyani"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-ng-ny-5",
+            "text": "Ada banyak nyamuk di sini.",
+            "reading": "/ˈadə ˈbaɲaʔ ˈɲamuʔ di ˈsini/",
+            "translation": "这里蚊子很多。",
+            "focus": "nyamuk",
+            "distractors": [
+              "niamuk",
+              "namuk"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-ng-ny-6",
+            "text": "Apa khabar, Encik Ali?",
+            "reading": "/ˈapə ˈxabar ənˈt͡ʃiʔ ˈali/",
+            "translation": "阿里先生，您好吗？",
+            "focus": "khabar",
+            "distractors": [
+              "kabar",
+              "habar"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-ng-ny-7",
+            "text": "Abang saya ada syarikat sendiri.",
+            "reading": "/ˈabaŋ ˈsajə ˈadə ʃaˈrikat sənˈdiri/",
+            "translation": "我哥哥有自己的公司。",
+            "focus": "syarikat",
+            "distractors": [
+              "sharikat",
+              "siarikat"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-ng-ny-8",
+            "text": "Loghat Kelantan susah difahami.",
+            "reading": "/ˈloɣat kəˈlantan ˈsusah difaˈhami/",
+            "translation": "吉兰丹口音很难听懂。",
+            "focus": "Loghat",
+            "distractors": [
+              "Lokhat",
+              "Lohat"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "bunga",
+          "tangga",
+          "bungkus",
+          "nyanyi",
+          "banyak",
+          "nyamuk",
+          "khabar",
+          "ghaib",
+          "loghat",
+          "syarikat"
+        ]
+      }
+    },
+    {
+      "row": 4,
+      "label": "词尾的 k、h 和 r",
+      "lesson": {
+        "id": "sounds-final-k",
+        "level": "sounds",
+        "tags": [
+          "pronunciation"
+        ],
+        "title": "词尾的 k、h 和 r：词怎样收尾",
+        "summary": "词尾的 k 是喉塞音，就像把“啊！”突然收住：anak /ˈanaʔ/。词尾的 h 一定要轻轻呼气，所以 muda 和 mudah 是两个词。马来西亚口语里词尾的 r 很弱。Jumaat 这类阿拉伯语外来词里，两个相同的元音之间藏着一个喉塞音。",
+        "pattern": [
+          "词尾 k → 喉塞音 /ʔ/：anak /ˈanaʔ/、budak、tidak；后面接元音时 k 恢复：masak /ˈmasaʔ/、masakan",
+          "词尾 h 要呼气，从不省略：rumah /ˈrumah/、murah；muda（年轻）≠ mudah（容易）",
+          "词尾 r 很轻或不发：pasar、besar；外来词里的 aa → /aʔa/：Jumaat /d͡ʒuˈmaʔat/、maaf /ˈmaʔaf/"
+        ],
+        "body": [
+          "词尾的 k 不是完整的 k，而是喉塞音，写作 /ʔ/：喉咙里短促地一卡，就像把“啊！”突然收住。如果你会说上海话等吴语，入声字末尾那个短促的收音就是这个音。所以 anak（孩子）读 /ˈanaʔ/，budak（小孩）读 /ˈbudaʔ/，tidak（不）读 /ˈtidaʔ/。词中间位于音节末尾的 k 也一样，如 rakyat（人民）/ˈraʔjat/。把 k 完整读出来别人也听得懂，但听起来像外国口音；也不要把它完全丢掉，读成 ana 或 tida。加上后缀、k 后面跟了元音时，k 就不在音节末尾了，会恢复成真正的 k：masak（煮）读 /ˈmasaʔ/，masakan（烹饪；菜肴）读 /maˈsakan/。词尾的 p 和 t 也很轻：嘴唇或舌头闭合，但不送气，后面也不要加一个元音。",
+          "词尾的 h 一定要读出来：元音后面轻轻呼一口气。普通话的音节从不以 h 结尾，所以中国学习者很容易把它丢掉。rumah（房子）读 /ˈrumah/，murah（便宜）读 /ˈmurah/。不要省掉它，因为它可能是两个词唯一的区别：muda（年轻）/ˈmudə/ 和 mudah（容易）/ˈmudah/，tua（老）和 tuah（运气）。马来语的 h 比拼音的 h 轻，只是呼气，舌根不摩擦。还要注意，词尾 h 前面的 a 保持完整的 /a/；只有位于词最末尾的 a 才弱化成 /ə/。",
+          "词尾的 r 正好相反：认真说话时它是舌尖轻轻一弹，但在马来西亚的日常口语里常常很弱，甚至完全不发，前面的元音可能稍微拉长。所以 pasar（市场）常听起来像 pasa，besar（大）像 besa。不要把它换成 l：pasal（条款；关于）是另一个词。本应用的音标和拼写一样保留 r，你可以轻轻地读出来；听不到它时也不必奇怪。书写时千万不要漏掉。",
+          "有些来自阿拉伯语的词里有两个相同的元音字母，如 Jumaat（星期五）/d͡ʒuˈmaʔat/、saat（秒）/ˈsaʔat/ 和 maaf（对不起）/ˈmaʔaf/。它们不是长元音，而是两个短元音，中间有一个喉塞音：ma-af。旧拼写用撇号表示这个停顿（ma'af、Juma'at），今天的马来西亚拼写只写两个元音。印度尼西亚语有些词写法不同，如 Jumat。"
+        ],
+        "examples": [
+          {
+            "id": "sounds-final-k-1",
+            "text": "Anak saya tidur.",
+            "reading": "/ˈanaʔ ˈsajə ˈtidur/",
+            "translation": "我的孩子在睡觉。",
+            "focus": "Anak",
+            "distractors": [
+              "Ana",
+              "Anag"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-final-k-2",
+            "text": "Saya tidak tahu.",
+            "reading": "/ˈsajə ˈtidaʔ ˈtahu/",
+            "translation": "我不知道。",
+            "focus": "tidak",
+            "distractors": [
+              "tida",
+              "tidag"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-final-k-3",
+            "text": "Budak itu pandai.",
+            "reading": "/ˈbudaʔ ˈitu ˈpandaj/",
+            "translation": "那个孩子很聪明。",
+            "focus": "Budak",
+            "distractors": [
+              "Buda",
+              "Budag"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-final-k-4",
+            "text": "Rumah ini murah.",
+            "reading": "/ˈrumah ˈini ˈmurah/",
+            "translation": "这栋房子很便宜。",
+            "focus": "murah",
+            "distractors": [
+              "mura",
+              "murak"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-final-k-5",
+            "text": "Soalan ini mudah.",
+            "reading": "/soˈalan ˈini ˈmudah/",
+            "translation": "这个问题很容易。",
+            "focus": "mudah",
+            "distractors": [
+              "muda",
+              "mudak"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-final-k-6",
+            "text": "Kami ke pasar setiap pagi.",
+            "reading": "/ˈkami kə ˈpasar səˈtiap ˈpaɡi/",
+            "translation": "我们每天早上去市场。",
+            "focus": "pasar",
+            "distractors": [
+              "pasa",
+              "pasal"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-final-k-7",
+            "text": "Kedai itu tutup pada hari Jumaat.",
+            "reading": "/kəˈdaj ˈitu ˈtutup ˈpadə ˈhari d͡ʒuˈmaʔat/",
+            "translation": "那家店星期五不开门。",
+            "focus": "Jumaat",
+            "distractors": [
+              "Jumat",
+              "Juma'at"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-final-k-8",
+            "text": "Maaf, saya lambat.",
+            "reading": "/ˈmaʔaf ˈsajə ˈlambat/",
+            "translation": "对不起，我迟到了。",
+            "focus": "Maaf",
+            "distractors": [
+              "Ma'af",
+              "Maf"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "anak",
+          "budak",
+          "tidak",
+          "masak",
+          "rumah",
+          "murah",
+          "muda",
+          "mudah",
+          "pasar",
+          "saat",
+          "maaf"
+        ]
+      }
+    },
+    {
+      "row": 5,
+      "label": "重音和节奏",
+      "lesson": {
+        "id": "sounds-stress",
+        "level": "sounds",
+        "tags": [
+          "pronunciation"
+        ],
+        "title": "重音和节奏：轻而均匀",
+        "summary": "马来语的重音很轻，通常落在倒数第二个音节；如果倒数第二个音节是 /ə/，就落在最后一个音节。重音从不区别词义，前缀从不重读，是非问句句末上扬。",
+        "pattern": [
+          "轻微的重音通常在倒数第二个音节：makan /ˈmakan/、rumah /ˈrumah/、kereta /kəˈretə/",
+          "倒数第二个音节是 /ə/ → 重音在最后一个音节：besar /bəˈsar/、sedap /səˈdap/；前缀从不重读",
+          "后缀让重音后移：makan /ˈmakan/ → makanan /maˈkanan/；是非问句句末上扬：Awak sudah makan?"
+        ],
+        "body": [
+          "马来语听起来均匀而流畅：重音很轻，每个音节占的时间差不多，也没有哪个元音被吞掉。对中国学习者来说，常见的问题不是重音太重，而是不自觉地给每个音节加上声调，比如把 makan 读得像“妈看”，一个第一声，一个第四声。马来语没有声调，所以要让音节平平地、均匀地连在一起。如果你已经学过英语，也不要把英语那种很重的重音带进来。音标用 ˈ 标出重读音节，只是一个参考：把它当成轻轻抬高一点，而不是用力强调。",
+          "教科书里的规则很简单，但它只是参考，不是定律，因为马来语的重音很弱，连语音学家的描述都不一致。重音通常在倒数第二个音节：makan（吃）/ˈmakan/、rumah（房子）/ˈrumah/、kereta（汽车）/kəˈretə/。但如果这个音节是弱元音 /ə/，也就是 e pepet，重音就移到最后一个音节，因为 pepet 太弱，承担不了重音：besar（大）/bəˈsar/、sedap（好吃）/səˈdap/、emak（妈妈）/əˈmaʔ/。重音从不改变词义：汉语的 mā（妈）和 mǎ（马）靠声调区分，马来语里却没有只靠重音或音高区分的两个词。重音放错会让你听起来有外国口音，但绝不会让人误解。",
+          "me-、ber-、di- 这类前缀从不重读，重音留在词根里：memasak（做饭）/məˈmasaʔ/。像 -an 这样的后缀让词多出一个音节，重音也跟着后移，仍然落在倒数第二个音节：makan（吃）/ˈmakan/，makanan（食物）/maˈkanan/。后缀本身不重读。",
+          "语调比词重音更重要。陈述句末尾轻轻下降。日常口语里的是非问句常常就是陈述句加上句末上扬，不用加“吗”这样的词，就像汉语说“你吃了？”时把句尾往上扬一样：Awak sudah makan?（你吃饭了吗？）在最后一个词上扬，而 Saya sudah makan.（我已经吃了。）是下降的。正式的马来语可以改用语气词 -kah，讲疑问句的那一课会介绍。带疑问词的问句，如用 apa（什么）或 mana（哪里）的问句，一般不需要上扬。"
+        ],
+        "examples": [
+          {
+            "id": "sounds-stress-1",
+            "text": "Saya makan nasi.",
+            "reading": "/ˈsajə ˈmakan ˈnasi/",
+            "translation": "我吃米饭。",
+            "focus": "makan",
+            "distractors": [
+              "makkan",
+              "maakan"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-stress-2",
+            "text": "Makanan di sini sedap.",
+            "reading": "/maˈkanan di ˈsini səˈdap/",
+            "translation": "这里的食物很好吃。",
+            "focus": "Makanan",
+            "distractors": [
+              "Makkanan",
+              "Makaanan"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-stress-3",
+            "text": "Kereta itu besar.",
+            "reading": "/kəˈretə ˈitu bəˈsar/",
+            "translation": "那辆车很大。",
+            "focus": "besar",
+            "distractors": [
+              "bessar",
+              "besaar"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-stress-4",
+            "text": "Emak sedang memasak.",
+            "reading": "/əˈmaʔ səˈdaŋ məˈmasaʔ/",
+            "translation": "妈妈正在做饭。",
+            "focus": "memasak",
+            "distractors": [
+              "memmasak",
+              "memasaak"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-stress-5",
+            "text": "Awak sudah makan?",
+            "reading": "/ˈawaʔ ˈsudah ˈmakan/",
+            "translation": "你吃饭了吗？",
+            "focus": "sudah",
+            "distractors": [
+              "suddah",
+              "sudaah"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-stress-6",
+            "text": "Ya, saya sudah makan.",
+            "reading": "/ja ˈsajə ˈsudah ˈmakan/",
+            "translation": "是的，我已经吃了。",
+            "focus": "sudah",
+            "distractors": [
+              "suda",
+              "suddah"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-stress-7",
+            "text": "Ini rumah kami.",
+            "reading": "/ˈini ˈrumah ˈkami/",
+            "translation": "这是我们的家。",
+            "focus": "rumah",
+            "distractors": [
+              "rummah",
+              "rumaah"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "makan",
+          "rumah",
+          "kereta",
+          "besar",
+          "sedap",
+          "emak",
+          "masak",
+          "sudah"
+        ]
+      }
+    },
+    {
+      "row": 6,
+      "label": "拼写：1972 年的拼写系统、外来词、马来西亚与印度尼西亚的拼写",
+      "lesson": {
+        "id": "sounds-spelling",
+        "level": "sounds",
+        "tags": [
+          "pronunciation"
+        ],
+        "title": "拼写：1972 年的拼写系统、外来词、马来西亚与印度尼西亚",
+        "summary": "马来西亚和印度尼西亚从 1972 年起使用同一套拼写系统，但有些词至今写法不同。这一课讲英语外来词怎样改写，wang、baharu 等马来西亚拼法，大写字母，重叠词的连字符，以及 di 分写还是连写。",
+        "pattern": [
+          "1972 年的 ejaan baharu，与印度尼西亚共用：c、j、y、sy、ny、kh；旧的 ch、sh、dj、tj 已不再使用",
+          "外来词按读音拼写：teksi、polis、stesen、universiti、kualiti；马来西亚写 wang（不写 uang）、baharu",
+          "buku-buku 用连字符；di rumah 分写（在家），dijual 连写（出售）；大写：Isnin、Melaka"
+        ],
+        "body": [
+          "马来语和印度尼西亚语使用同一套拼写系统，它在 1972 年商定，在马来西亚叫作 ejaan baharu（新拼写）。在此之前，马来西亚用 ch 表示 c，用 sh 表示 sy（chakap 即 cakap，说话），印度尼西亚则用 tj、dj 和 j 表示 c、j 和 y（tjari、djalan、saja）。旧写法今天还能在地名、人名和旧书里看到，如 Johor Bahru（新山）、Kota Bharu（哥打巴鲁）和 Kuching（古晋），所以城市名写 Kuching，“猫”却写 kucing。普通的词今天千万不要再用旧写法。",
+          "英语外来词按马来语的方式、根据读音来拼写：teksi（出租车）、polis（警察）、bas（公共汽车）、stesen（车站）、televisyen（电视）。英语词尾 -ty 和 -tion 通常变成 -ti 和 -si：universiti（大学）、kualiti（质量）、organisasi（组织）。在这一点上，马来西亚和印度尼西亚常常各走各的路，因为印度尼西亚语的很多词是通过荷兰语借来的：印度尼西亚语写 taksi、stasiun、televisi、universitas 和 kualitas。两边都用 -isasi 对应英语的 -isation，但词基不同：马来西亚写 modenisasi，印度尼西亚写 modernisasi（现代化）。有几个本土词也不同：马来西亚的 wang（钱）在印度尼西亚语里是 uang；马来西亚的正式书面语用 baharu（新），印度尼西亚语用 baru；在马来西亚，baru 是日常用词，在正式书面语里表示“刚刚，最近”。polisi 的差别甚至改变了意思：在印度尼西亚它指警察，在马来西亚却指政策，警察叫 polis。",
+          "汉字没有大小写，马来语却有，规则和英语差不多：句首，以及人名、地名、星期、月份、称号、宗教和民族的名称，首字母都要大写。但名称前面的通用词仍然小写：hari Isnin（星期一）、bulan Mei（五月）、bahasa Melayu（马来语）。和名字连用的称呼要大写：Encik Ali（阿里先生）、Puan Siti（西蒂女士）。saya（我）在句中从不大写，这一点和英语的 I 不同。",
+          "重叠词一律用连字符连接：buku-buku（书，复数）、kanak-kanak（孩子们）。在随手发的短信里你可能会看到 buku2，但那只是非正式写法。小词 di 有两种写法。作介词、表示“在”时，要分开写：di rumah（在家）、di Melaka（在马六甲）。作被动前缀时，要和动词连写：dijual（被卖，出售）、dimakan（被吃）。马来语的 di- 被动句很常用，语气中性，不像汉语的“被”那样常带不如意的意味。快速判断法：后面是地点就分写，后面是动词就连写。介词 ke（到，往）和前缀 ke- 也一样：ke sekolah（去学校），但 kedua（第二）。"
+        ],
+        "examples": [
+          {
+            "id": "sounds-spelling-1",
+            "text": "Saya naik teksi ke pejabat.",
+            "reading": "/ˈsajə ˈna.iʔ ˈteksi kə pəˈd͡ʒabat/",
+            "translation": "我坐出租车去了办公室。",
+            "focus": "teksi",
+            "distractors": [
+              "taksi",
+              "taxi"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-spelling-2",
+            "text": "Cepat, panggil polis!",
+            "reading": "/t͡ʃəˈpat ˈpaŋɡil ˈpolis/",
+            "translation": "快，叫警察！",
+            "focus": "polis",
+            "distractors": [
+              "polisi",
+              "polic"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-spelling-3",
+            "text": "Saya tidak ada wang tunai.",
+            "reading": "/ˈsajə ˈtidaʔ ˈadə ˈwaŋ ˈtunaj/",
+            "translation": "我身上没有现金。",
+            "focus": "wang",
+            "distractors": [
+              "uang",
+              "wan"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-spelling-4",
+            "text": "Selamat Tahun Baharu!",
+            "reading": "/səˈlamat ˈtahun baˈharu/",
+            "translation": "新年快乐！",
+            "focus": "Baharu",
+            "distractors": [
+              "Bahru",
+              "Bharu"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-spelling-5",
+            "text": "Kanak-kanak bermain di taman.",
+            "reading": "/ˈkanaʔ ˈkanaʔ bərˈma.in di ˈtaman/",
+            "translation": "孩子们在公园里玩。",
+            "focus": "Kanak-kanak",
+            "distractors": [
+              "Kanak kanak",
+              "Kanak2"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-spelling-6",
+            "text": "Rumah itu dijual.",
+            "reading": "/ˈrumah ˈitu diˈd͡ʒual/",
+            "translation": "那栋房子在出售。",
+            "focus": "dijual",
+            "distractors": [
+              "di jual",
+              "di-jual"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-spelling-7",
+            "text": "Kakak saya tinggal di Melaka.",
+            "reading": "/ˈkakaʔ ˈsajə ˈtiŋɡal di məˈlakə/",
+            "translation": "我姐姐住在马六甲。",
+            "focus": "Melaka",
+            "distractors": [
+              "melaka",
+              "Malacca"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-spelling-8",
+            "text": "Saya belajar bahasa Melayu pada hari Isnin.",
+            "reading": "/ˈsajə bəˈlad͡ʒar baˈhasə məˈlaju ˈpadə ˈhari ˈisnin/",
+            "translation": "我星期一学马来语。",
+            "focus": "Isnin",
+            "distractors": [
+              "isnin",
+              "Isnen"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "teksi",
+          "polis",
+          "wang",
+          "baharu",
+          "baru",
+          "buku",
+          "kanak-kanak",
+          "jual",
+          "bahasa"
+        ]
+      }
+    }
+  ]
+}

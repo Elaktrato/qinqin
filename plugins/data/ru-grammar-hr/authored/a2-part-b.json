@@ -1,0 +1,2155 @@
+{
+  "level": {
+    "id": "a2"
+  },
+  "rows": [
+    {
+      "row": 16,
+      "label": "Glagolski vid: nesvršeni i svršeni",
+      "lesson": {
+        "id": "a2-aspect",
+        "level": "a2",
+        "title": "Glagolski vid: nesvršeni i svršeni (де́лать / сде́лать)",
+        "summary": "Ruski glagoli, kao i hrvatski, uglavnom dolaze u parovima. Nesvršeni glagol (де́лать) izriče radnju u tijeku, naviku ili samu radnju, a svršeni (сде́лать) jednu dovršenu radnju s rezultatom. Svršeni glagol u ruskom nema sadašnjeg vremena.",
+        "pattern": [
+          "nesvršeni vid: де́лать, чита́ть, писа́ть (radnja u tijeku, ponavljanje, sama radnja)",
+          "svršeni vid: сде́лать, прочита́ть, написа́ть (jedna dovršena radnja s rezultatom)",
+          "я пишу́ (pišem) / я напишу́ (napisat ću): ruski svršeni glagoli nemaju prezenta"
+        ],
+        "body": [
+          "Glagolski vid poznaješ iz hrvatskog: pisati / napisati, čitati / pročitati. Ruski radi gotovo isto. Gotovo svaki ruski glagol je nesvršen ili svršen, a većina dolazi u parovima s istim osnovnim značenjem: де́лать / сде́лать (raditi / napraviti), чита́ть / прочита́ть (čitati / pročitati), писа́ть / написа́ть (pisati / napisati), смотре́ть / посмотре́ть (gledati / pogledati). Svršeni glagol vrlo je često nesvršeni s prefiksom, ali prefiks nije uvijek isti kao u hrvatskom: učiti daje naučiti, a учи́ть daje вы́учить. Ponekad se umjesto prefiksa mijenja sufiks (реша́ть / реши́ть, rješavati / riješiti, odlučivati / odlučiti), a neke vrlo česte parove čine posve različiti glagoli koje treba jednostavno naučiti: покупа́ть / купи́ть (kupovati / kupiti), говори́ть / сказа́ть (govoriti / reći; говори́ть u značenju „govoriti, razgovarati“ nema takvog para), брать / взять (uzimati / uzeti). Rječnici obično najprije navode nesvršeni glagol. Od sada nove glagole uči u parovima, jer će ti trebati oba.",
+          "Nesvršeni vid uzimaš za radnju u tijeku, za nešto što se ponavlja ili je navika i za samu radnju kad rezultat nije važan: Я чита́ю (čitam), Ка́ждый ве́чер я смотрю́ но́вости, Я люблю́ писа́ть пи́сьма. Svršeni vid uzimaš za jednu radnju koja je dovršena i ima rezultat: Я хочу́ прочита́ть э́ту кни́гу за неде́лю (do kraja, za tjedan dana). Pazi: неде́ля je „tjedan“, a ne nedjelja (nedjelja je воскресе́нье). Nakon хоте́ть, мочь, на́до ili ну́жно biraš prema značenju: Мне на́до ка́ждый день чита́ть (navika), ali Мне на́до прочита́ть э́тот текст (jedan tekst, do kraja). Nakon люби́ть, koji govori o navikama i samoj djelatnosti, dolazi nesvršeni glagol: Я люблю́ писа́ть, a ne написа́ть. Nakon начина́ть / нача́ть (počinjati / početi) i конча́ть / ко́нчить (završavati / završiti) uvijek dolazi nesvršeni infinitiv, kao i u hrvatskom: Я на́чал чита́ть (počeo sam čitati), a ne прочита́ть.",
+          "Najveća razlika u odnosu na hrvatski je u sadašnjem vremenu. Hrvatski svršeni glagol ima prezent (napišem, pročitam), ali ga uglavnom koristiš u zavisnim rečenicama (kad napišem, ako pročitam). U ruskom su oblici svršenog glagola s nastavcima prezenta budućnost: я сде́лаю (napravit ću), я напишу́ (napisat ću), она́ прочита́ет (pročitat će). To objašnjava kontrastni primjer. Na pitanje Что ты сейча́с де́лаешь? (Što sada radiš?) odgovaraš nesvršenim glagolom: Я пишу́ письмо́ (Pišem pismo). Я напишу́ письмо́ znači „Napisat ću pismo“, pa nije odgovor na to pitanje. Isto vrijedi za radnju koja još traje: А́нна уже́ час чита́ет кни́гу traži nesvršeni glagol, a i hrvatski tu ima prezent (već sat vremena čita). Nesvršeni glagol ima i budućnost, s бу́ду: я бу́ду писа́ть (pisat ću: radnja kao proces ili navika). Hrvatski futur s ću ide uz oba vida (pisat ću, napisat ću), ali ruski бу́ду nikad ne stoji ispred svršenog glagola: я напишу́ ili я бу́ду писа́ть, ali ne я бу́ду написа́ть."
+        ],
+        "examples": [
+          {
+            "id": "a2-aspect-1",
+            "text": "Я люблю писать письма.",
+            "reading": "Я люблю́ писа́ть пи́сьма.",
+            "translation": "Volim pisati pisma.",
+            "focus": "писать",
+            "distractors": [
+              "написать",
+              "пишу",
+              "напишу"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-aspect-2",
+            "text": "Каждый вечер я смотрю новости.",
+            "reading": "Ка́ждый ве́чер я смотрю́ но́вости.",
+            "translation": "Svaku večer gledam vijesti.",
+            "focus": "смотрю",
+            "distractors": [
+              "посмотрю",
+              "посмотреть",
+              "смотреть"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-aspect-3",
+            "text": "Анна уже час читает книгу.",
+            "reading": "А́нна уже́ час чита́ет кни́гу.",
+            "translation": "Anna već sat vremena čita knjigu.",
+            "focus": "читает",
+            "distractors": [
+              "прочитает",
+              "прочитать",
+              "читать"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-aspect-4",
+            "text": "Я хочу прочитать эту книгу за неделю.",
+            "reading": "Я хочу́ прочита́ть э́ту кни́гу за неде́лю.",
+            "translation": "Želim pročitati ovu knjigu za tjedan dana.",
+            "focus": "прочитать",
+            "distractors": [
+              "читать",
+              "прочитаю",
+              "прочитал"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-aspect-5",
+            "text": "Я напишу тебе завтра.",
+            "reading": "Я напишу́ тебе́ за́втра.",
+            "translation": "Napisat ću ti sutra.",
+            "focus": "напишу",
+            "distractors": [
+              "буду написать",
+              "написал",
+              "написать"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-aspect-6",
+            "text": "— Что ты сейчас делаешь? — Я пишу письмо.",
+            "reading": "— Что ты сейча́с де́лаешь? — Я пишу́ письмо́.",
+            "translation": "— Što sada radiš? — Pišem pismo.",
+            "focus": "пишу",
+            "distractors": [
+              "напишу",
+              "написать"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 17,
+      "label": "Glagolski vid u prošlom vremenu",
+      "lesson": {
+        "id": "a2-aspect-past",
+        "level": "a2",
+        "title": "Glagolski vid u prošlom vremenu: чита́л ili прочита́л",
+        "summary": "U prošlom vremenu nesvršeni glagol (чита́л) imenuje radnju, proces ili naviku, a svršeni (прочита́л) kaže da je jedna radnja dovršena i ima rezultat. Riječi poput ка́ждый день ili за час pomažu ti izabrati.",
+        "pattern": [
+          "Я чита́л кни́гу. (čitao sam knjigu, bavio sam se time) / Я прочита́л кни́гу. (pročitao sam je do kraja)",
+          "ка́ждый день, ча́сто, до́лго, весь ве́чер → nesvršeni vid; за час, наконе́ц → svršeni vid (za jedan put)",
+          "Она́ прочита́ла письмо́ и позвони́ла ма́ме. (jedan događaj za drugim: svršeni vid)"
+        ],
+        "body": [
+          "Oba vida tvore prošlo vrijeme na isti način, s -л, -ла, -ло, -ли: чита́л i прочита́л, де́лала i сде́лала. Ruski tu nema pomoćnog glagola: я чита́л je „čitao sam“, a oblik se mijenja samo po rodu i broju, ne po licu (я чита́л, ты чита́л, он чита́л). Razlika između vidova je u značenju i uglavnom je ista kao u hrvatskom. Я чита́л кни́гу kaže čime si se bavio, ili samo da si knjigu nekad čitao, ali ne kaže jesi li stigao do kraja. Я прочита́л кни́гу kaže da je radnja dovršena: knjiga je pročitana. Kad pitaš o samoj djelatnosti, uzmi nesvršeni glagol: Что ты де́лал вчера́? (Što si radio jučer?). U odgovoru uzmi svršeni za ono što si dovršio: Я написа́л письмо́ (Napisao sam pismo, gotovo je).",
+          "Neke riječi upućuju na nesvršeni vid. Ponavljanje: ка́ждый день, ча́сто, обы́чно, всегда́, иногда́ (В де́тстве я ча́сто чита́л ска́зки). Trajanje, koliko je nešto trajalo: до́лго, весь ве́чер, два часа́ (Мы весь ве́чер смотре́ли фи́льмы). Druge riječi upućuju na svršeni vid: за час ili за два дня (koliko je vremena trebalo do kraja, kao hrvatski za sat vremena) i наконе́ц (napokon). Ali ako se radnja ponavljala, ponavljanje pobjeđuje, čak i uz за час: Ка́ждый день он де́лал э́ту рабо́ту за час. Uz jedan određeni trenutak, poput вчера́ ili в суббо́ту, pitaj se misliš li na rezultat: Вчера́ я прочита́л статью́ (pročitao sam je do kraja), ali Вчера́ я чита́л статью́ (time sam se bavio, možda je nisam dovršio).",
+          "U priči niz događaja koji slijede jedan za drugim ide sa svršenim glagolima, jer je svaka radnja gotova prije nego što počne sljedeća: Макси́м поза́втракал и позвони́л дру́гу. Dvije radnje koje se odvijaju u isto vrijeme idu s nesvršenim glagolima: Ма́ма гото́вила у́жин, а па́па чита́л. Kontrastni primjer pokazuje čestu pogrešku hrvatskih govornika. Hrvatski za ponovljenu radnju s rezultatom često dopušta i svršeni glagol („Svaki dan je taj posao napravio za sat vremena“, „Svaki dan bi napisala zadaću“), pa se nameće сде́лала. Ruski to ne dopušta: ка́ждый день znači da se radnja ponavljala, a ponavljanje u ruskom uvijek traži nesvršeni vid: Ка́ждый день А́нна де́лала уро́ки (Anna je svaki dan pisala zadaću). Svršeni vid ostavi za jedan određeni put s rezultatom: Вчера́ А́нна сде́лала уро́ки за час."
+        ],
+        "examples": [
+          {
+            "id": "a2-aspect-past-1",
+            "text": "Вчера Иван сделал эту работу за час.",
+            "reading": "Вчера́ Ива́н сде́лал э́ту рабо́ту за час.",
+            "translation": "Ivan je jučer napravio ovaj posao za sat vremena.",
+            "focus": "сделал",
+            "distractors": [
+              "делал",
+              "сделать",
+              "сделала"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-aspect-past-2",
+            "text": "В детстве я часто читал сказки.",
+            "reading": "В де́тстве я ча́сто чита́л ска́зки.",
+            "translation": "U djetinjstvu sam često čitao bajke.",
+            "focus": "читал",
+            "distractors": [
+              "прочитал",
+              "прочитать",
+              "читаю"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-aspect-past-3",
+            "text": "Вчера мы весь вечер смотрели фильмы.",
+            "reading": "Вчера́ мы весь ве́чер смотре́ли фи́льмы.",
+            "translation": "Jučer smo cijelu večer gledali filmove.",
+            "focus": "смотрели",
+            "distractors": [
+              "посмотрели",
+              "смотреть",
+              "смотрел"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-aspect-past-4",
+            "text": "Максим позавтракал и сразу позвонил другу.",
+            "reading": "Макси́м поза́втракал и сра́зу позвони́л дру́гу.",
+            "translation": "Maksim je doručkovao i odmah nazvao prijatelja.",
+            "focus": "позвонил",
+            "distractors": [
+              "звонил",
+              "позвонить",
+              "позвонила"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-aspect-past-5",
+            "text": "Мария долго писала письмо и наконец его написала.",
+            "reading": "Мари́я до́лго писа́ла письмо́ и наконе́ц его́ написа́ла.",
+            "translation": "Marija je dugo pisala pismo i napokon ga napisala.",
+            "focus": "написала",
+            "distractors": [
+              "писала",
+              "написать",
+              "написал"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-aspect-past-6",
+            "text": "Каждый день Анна делала уроки.",
+            "reading": "Ка́ждый день А́нна де́лала уро́ки.",
+            "translation": "Anna je svaki dan pisala domaću zadaću.",
+            "focus": "делала",
+            "distractors": [
+              "сделала",
+              "сделать",
+              "сделал"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 18,
+      "label": "Glagolski vid u budućem vremenu",
+      "lesson": {
+        "id": "a2-aspect-future",
+        "level": "a2",
+        "title": "Glagolski vid u budućem vremenu: бу́ду чита́ть i прочита́ю",
+        "summary": "Ruski ima dva načina za budućnost. Бу́ду + nesvršeni infinitiv opisuje radnju kao proces ili naviku (бу́ду чита́ть, čitat ću), a svršeni glagol s nastavcima prezenta jednu dovršenu radnju: прочита́ю (pročitat ću).",
+        "pattern": [
+          "бу́ду, бу́дешь, бу́дет… + nesvršeni infinitiv: я бу́ду чита́ть",
+          "svršeni glagol s nastavcima prezenta = budućnost: я прочита́ю, ты прочита́ешь",
+          "nikad бу́ду + svršeni glagol: прочита́ю, ne бу́ду прочита́ть"
+        ],
+        "body": [
+          "Budućnost s бу́ду već poznaješ: я бу́ду рабо́тать (radit ću). Ona ide samo uz nesvršene glagole. Svršeni glagol nema sadašnjeg vremena, pa mu nastavci koje drugi glagoli imaju u prezentu daju značenje budućnosti: я прочита́ю, ты прочита́ешь, они́ прочита́ют (pročitat ću, pročitat ćeš, pročitat će). To su nastavci koje znaš iz prezenta: сде́лать (napraviti) daje я сде́лаю, мы сде́лаем; написа́ть daje я напишу́, ты напи́шешь; позвони́ть daje я позвоню́, ты позвони́шь; купи́ть daje я куплю́, ты ку́пишь.",
+          "Бу́ду + nesvršeni glagol izaberi kad radnju vidiš kao proces, kao nešto što će neko vrijeme trajati ili što ćeš raditi opet i opet: За́втра я бу́ду весь день отдыха́ть (Sutra ću se cijeli dan odmarati). Ле́том я бу́ду ка́ждый день пла́вать (Ljeti ću plivati svaki dan). Uzmi ga i kad samo kažeš što ćeš raditi, ne misleći na rezultat: Что ты бу́дешь де́лать ве́чером? — Бу́ду смотре́ть фильм (Što ćeš raditi navečer? Gledat ću film). Svršeni glagol izaberi kad obećavaš ili planiraš jednu dovršenu radnju s rezultatom: Я позвоню́ тебе́ ве́чером (Nazvat ću te navečer). Я куплю́ хлеб (Kupit ću kruh). Pitanja o tome kad će nešto biti gotovo obično traže svršeni vid: Когда́ ты сде́лаешь дома́шнее зада́ние? (Kad ćeš napraviti domaću zadaću?)",
+          "Hrvatski futur s ću stoji uz oba vida (čitat ću, pročitat ću), pa hrvatski govornici lako kažu бу́ду прочита́ть ili бу́ду сказа́ть, prema pročitat ću i reći ću. Zavarava i futur II (kad budem pročitao): бу́ду zvuči kao budem, ali ruski uz njega nikad ne stavlja svršeni glagol, pa je „kad pročitam“ когда́ я прочита́ю. To je uvijek pogrešno: бу́ду nikad ne ide sa svršenim infinitivom. Oblik svršenog glagola s nastavcima prezenta već je budućnost: pročitat ću je прочита́ю, reći ću je скажу́. Druga zamka: прочита́ю izgleda kao prezent (kao hrvatski pročitam), ali znači „pročitat ću“; za ono što radiš sada treba ti nesvršeni glagol, я чита́ю. Usporedi kontrastni par: Весь ве́чер я бу́ду писа́ть письмо́ (Cijelu ću večer pisati pismo: proces, možda bez završetka) i За́втра я напишу́ тебе́ письмо́ (Sutra ću ti napisati pismo, i bit će gotovo). Obje rečenice su točne, ali odgovaraju na različita pitanja: što ćeš raditi? i hoće li biti gotovo?"
+        ],
+        "examples": [
+          {
+            "id": "a2-aspect-future-1",
+            "text": "Я прочитаю эту книгу в субботу.",
+            "reading": "Я прочита́ю э́ту кни́гу в суббо́ту.",
+            "translation": "Pročitat ću ovu knjigu u subotu.",
+            "focus": "прочитаю",
+            "distractors": [
+              "прочитать",
+              "прочитаешь",
+              "буду прочитать"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-aspect-future-2",
+            "text": "Вечером я буду смотреть фильм.",
+            "reading": "Ве́чером я бу́ду смотре́ть фильм.",
+            "translation": "Navečer ću gledati film.",
+            "focus": "смотреть",
+            "distractors": [
+              "посмотреть",
+              "смотрю",
+              "смотрел"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-aspect-future-3",
+            "text": "Я позвоню тебе завтра.",
+            "reading": "Я позвоню́ тебе́ за́втра.",
+            "translation": "Nazvat ću te sutra.",
+            "focus": "позвоню",
+            "distractors": [
+              "позвонить",
+              "позвонил",
+              "буду позвонить"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-aspect-future-4",
+            "text": "Когда ты сделаешь домашнее задание?",
+            "reading": "Когда́ ты сде́лаешь дома́шнее зада́ние?",
+            "translation": "Kad ćeš napraviti domaću zadaću?",
+            "focus": "сделаешь",
+            "distractors": [
+              "сделаю",
+              "будешь сделать",
+              "сделать"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-aspect-future-5",
+            "text": "Летом мы будем жить на даче.",
+            "reading": "Ле́том мы бу́дем жить на да́че.",
+            "translation": "Ljeti ćemo živjeti na vikendici.",
+            "focus": "жить",
+            "distractors": [
+              "пожить",
+              "живём",
+              "жили"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-aspect-future-6",
+            "text": "Весь вечер я буду писать письмо.",
+            "reading": "Весь ве́чер я бу́ду писа́ть письмо́.",
+            "translation": "Cijelu ću večer pisati pismo.",
+            "focus": "писать",
+            "distractors": [
+              "написать",
+              "пишу",
+              "писал"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-aspect-future-7",
+            "text": "Завтра я напишу тебе письмо.",
+            "reading": "За́втра я напишу́ тебе́ письмо́.",
+            "translation": "Sutra ću ti napisati pismo.",
+            "focus": "напишу",
+            "distractors": [
+              "написать",
+              "написал",
+              "буду написать"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 19,
+      "label": "Kako nastaju vidski parovi",
+      "lesson": {
+        "id": "a2-aspect-pairs",
+        "level": "a2",
+        "title": "Kako nastaju vidski parovi: писа́ть — написа́ть, дава́ть — дать, брать — взять",
+        "summary": "Većina ruskih glagola dolazi u parovima s jednim značenjem: nesvršeni i svršeni glagol. Svršeni može dobiti prefiks (написа́ть), par se može razlikovati u sufiksu (дава́ть / дать) ili to mogu biti dva različita glagola (брать / взять).",
+        "pattern": [
+          "prefiks: писа́ть — написа́ть, чита́ть — прочита́ть, де́лать — сде́лать",
+          "drukčiji sufiks: дава́ть — дать, встава́ть — встать, расска́зывать — рассказа́ть, покупа́ть — купи́ть (nepravilno)",
+          "različiti glagoli: брать — взять, говори́ть — сказа́ть, класть — положи́ть"
+        ],
+        "body": [
+          "Vidski par čine dva glagola s jednim značenjem: nesvršeni za proces ili radnju koja se ponavlja, svršeni za jednu dovršenu radnju. Kao u hrvatskom, svršeni glagol najčešće nastaje dodavanjem prefiksa: писа́ть / написа́ть (pisati / napisati), чита́ть / прочита́ть (čitati / pročitati), де́лать / сде́лать (raditi / napraviti), смотре́ть / посмотре́ть (gledati / pogledati), звони́ть / позвони́ть (zvati / nazvati), гото́вить / пригото́вить (kuhati / skuhati). Nema pravila koje kaže koji prefiks glagol dobiva, a hrvatski ti tu ne pomaže uvijek (zvati daje nazvati, a звони́ть daje позвони́ть). Zato uči oba glagola zajedno, kao jednu natuknicu u rječniku. Ali ne stvara svaki prefiks samo svršeni par: переписа́ть znači „prepisati, napisati ponovno“, a подписа́ть „potpisati“. To su novi glagoli, a ne parovi glagola писа́ть, baš kao prepisati i potpisati u hrvatskom.",
+          "Kod drugog tipa dva se glagola razlikuju u dijelu ispred -ть (sufiksu), a nesvršeni je obično duži, kao u hrvatskom davati / dati: дава́ть / дать (davati / dati), встава́ть / встать (ustajati / ustati), расска́зывать / рассказа́ть (pričati / ispričati), пока́зывать / показа́ть (pokazivati / pokazati). U prezentu дава́ть i встава́ть gube -ва-, baš kao hrvatski davati u dajem: я даю́, ты даёшь, они́ даю́т; я встаю́, ты встаёшь, они́ встаю́т. Često je svršeni glagol onaj s и: реша́ть / реши́ть (rješavati / riješiti), отвеча́ть / отве́тить (odgovarati / odgovoriti). Покупа́ть / купи́ть (kupovati / kupiti) je nepravilan par. Pazi: покупа́ть počinje s по-, kao посмотре́ть, ali ovdje по- nije prefiks svršenog vida. Покупа́ть je nesvršeni glagol, a njegov svršeni par je купи́ть, točno kao kupovati / kupiti. Neki su parovi jednostavno dva različita glagola: брать / взять (uzimati / uzeti), говори́ть / сказа́ть (govoriti / reći, i u hrvatskom dva različita glagola; говори́ть u značenju „govoriti, razgovarati“ nema para сказа́ть), класть / положи́ть (stavljati / staviti). Neki svršeni glagoli imaju vlastite oblike: дать daje я дам, ты дашь; взять daje я возьму́, ты возьмёшь.",
+          "Pazi na naglasak, koji se unutar para može pomaknuti: расска́зывать, ali рассказа́ть, пока́зывать, ali показа́ть, отвеча́ть, ali отве́тить. Zatim pazi koji član para biraš: dva glagola para nisu zamjenjiva, a uz обы́чно, ча́сто ili ка́ждый день treba ti nesvršeni glagol: Обы́чно я покупа́ю проду́кты по суббо́там (Obično kupujem namirnice subotom). Ovdje je zamka za hrvatske govornike: hrvatski za naviku može uzeti i svršeni prezent (Subotom obično kupim namirnice). Ruski to ne dopušta. Куплю́ je budućnost svršenog glagola, „kupit ću“, i ne odgovara navici. Nakon начина́ть / нача́ть (počinjati / početi), зака́нчивать / зако́нчить (završavati / završiti) i перестава́ть / переста́ть (prestajati / prestati) također treba nesvršeni infinitiv, kao u hrvatskom: Я на́чал писа́ть письмо́ (Počeo sam pisati pismo), nikad на́чал написа́ть; Я зако́нчил рабо́тать в шесть (Završio sam s poslom u šest)."
+        ],
+        "examples": [
+          {
+            "id": "a2-aspect-pairs-1",
+            "text": "Завтра я дам тебе книгу.",
+            "reading": "За́втра я дам тебе́ кни́гу.",
+            "translation": "Sutra ću ti dati knjigu.",
+            "focus": "дам",
+            "distractors": [
+              "дать",
+              "давать",
+              "дал"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-aspect-pairs-2",
+            "text": "Каждое утро я встаю в семь часов.",
+            "reading": "Ка́ждое у́тро я встаю́ в семь часо́в.",
+            "translation": "Svako jutro ustajem u sedam sati.",
+            "focus": "встаю",
+            "distractors": [
+              "встать",
+              "вставать",
+              "встал"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-aspect-pairs-3",
+            "text": "Он взял мою ручку.",
+            "reading": "Он взял мою́ ру́чку.",
+            "translation": "Uzeo je moju olovku.",
+            "focus": "взял",
+            "distractors": [
+              "взять",
+              "брать",
+              "взяла"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-aspect-pairs-4",
+            "text": "Мама рассказала нам интересную историю.",
+            "reading": "Ма́ма рассказа́ла нам интере́сную исто́рию.",
+            "translation": "Mama nam je ispričala zanimljivu priču.",
+            "focus": "рассказала",
+            "distractors": [
+              "рассказать",
+              "рассказал",
+              "рассказывать"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-aspect-pairs-5",
+            "text": "Я хочу купить новый телефон.",
+            "reading": "Я хочу́ купи́ть но́вый телефо́н.",
+            "translation": "Želim kupiti novi mobitel.",
+            "focus": "купить",
+            "distractors": [
+              "куплю",
+              "покупаю",
+              "купил"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-aspect-pairs-6",
+            "text": "Я начал писать письмо.",
+            "reading": "Я на́чал писа́ть письмо́.",
+            "translation": "Počeo sam pisati pismo.",
+            "focus": "писать",
+            "distractors": [
+              "написать",
+              "пишу",
+              "написал"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-aspect-pairs-7",
+            "text": "Обычно я покупаю продукты по субботам.",
+            "reading": "Обы́чно я покупа́ю проду́кты по суббо́там.",
+            "translation": "Obično kupujem namirnice subotom.",
+            "focus": "покупаю",
+            "distractors": [
+              "куплю",
+              "купил",
+              "покупать"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 20,
+      "label": "Imperativ",
+      "lesson": {
+        "id": "a2-imperative",
+        "level": "a2",
+        "title": "Imperativ: чита́й(те), говори́(те), сядь(те)",
+        "summary": "Imperativ je oblik za molbe, savjete i pozive. Tvoriš ga od oblika za они́ (prezent, a kod svršenih glagola jednostavna budućnost), dodaješ -те kad se obraćaš s vi ili većem broju ljudi, a vid biraš prema vrsti molbe.",
+        "pattern": [
+          "osnova oblika они́ na samoglasnik → + й: чита́ют → чита́й, чита́йте",
+          "suglasnik + и ako je oblik я naglašen na nastavku: говоря́т (говорю́) → говори́(те); ку́пят (куплю́) → купи́(те)",
+          "suglasnik + ь ako je oblik я naglašen na osnovi: ся́дут (ся́ду) → сядь, ся́дьте"
+        ],
+        "body": [
+          "Uzmi oblik glagola za они́ i makni nastavak. Ako osnova sada završava samoglasnikom, dodaj й: чита́ют → чита́й (čitaj), де́лают → де́лай (radi), отдыха́ют → отдыха́й (odmaraj se). Ako završava suglasnikom, a oblik я je naglašen na nastavku, dodaj и: говоря́т → говори́ (govori), пи́шут (я пишу́) → пиши́ (piši), смо́трят (я смотрю́) → смотри́ (gledaj), ку́пят (я куплю́) → купи́ (kupi). Ako završava suglasnikom, a oblik я je naglašen na osnovi, dodaj ь: ся́дут (я ся́ду) → сядь (sjedni), гото́вят (я гото́влю) → гото́вь (kuhaj). Zatim dodaj -те kad se obraćaš nekome s vi ili većem broju ljudi, kao hrvatski -te: чита́йте, говори́те, ся́дьте. Pazi: говори́те znači i „govorite!“ i „vi govorite“, kao u hrvatskom. Ponekad ih razlikuje samo naglasak: купи́те (kupite!), ali вы ку́пите (kupit ćete), смотри́те (gledajte!), ali вы смо́трите (gledate). Glagoli na -ся završavaju na -сь iza samoglasnika: сади́сь, сади́тесь (sjedni, sjednite); iza й ili ь zadržavaju -ся: одева́йся (obuci se), не волну́йся (ne brini se), гото́вься (pripremi se). Glagoli na -ава́ть u imperativu vraćaju -ва-, iako ga u prezentu gube: встава́ть (встаю́т) → встава́й (ustaj), дава́ть (даю́т) → дава́й (daj). Iza dva suglasnika nastavak je и čak i kad je osnova naglašena: по́мнят (я по́мню) → по́мни (pamti). Neke oblike nauči napamet: дай (daj, od svršenog дать), ешь (jedi), пей (pij, od пить), будь, бу́дьте (budi, budite), kao u Бу́дьте добры́… (Budite tako dobri…).",
+          "Koji vid? Za jednu konkretnu molbu ili savjet o jednoj konkretnoj radnji uzmi svršeni: Позвони́ мне, пожа́луйста, ве́чером (Nazovi me, molim te, navečer). Купи́те, пожа́луйста, молоко́ (Kupite, molim vas, mlijeko). Посмотри́те э́тот фильм (Pogledajte taj film). Nesvršeni uzmi za opće savjete o navikama (Чита́йте ка́ждый день, Čitajte svaki dan), za to kako netko treba raditi ono što već radi (Говори́те, пожа́луйста, поме́дленнее) i za uljudne pozive: Сади́тесь! (Sjednite!) Проходи́те! (Uđite!) Раздева́йтесь! (Skinite kaput!). Uz не se obično uzima nesvršeni: Не опа́здывайте! (Ne kasnite!) Česta iznimka je upozorenje na nešto što se može dogoditi slučajno: Не забу́дьте па́спорт! (Ne zaboravite putovnicu!) Dodaj molbi пожа́луйста (molim te, molim vas) i zvučat će uljudno, a ne zapovjednički.",
+          "Сади́тесь dolazi od сади́ться (nesvršeni), ся́дьте od njegova svršenog para сесть (я ся́ду); скажи́те dolazi od сказа́ть, svršenog para glagola говори́ть. Ovdje je zamka za hrvatske govornike. Hrvatski gosta najčešće poziva svršenim glagolom (Sjednite, molim vas!), pa se nameće ся́дьте. Ali kad Rus poziva gosta, radnja je očekivana i dobrodošla, pa uzima nesvršeni vid: Сади́тесь, пожа́луйста! (Sjednite, molim vas!) Ся́дьте! je jednokratna uputa: od liječnika ili nastavnika zvuči normalno, ali gostu zvuči kao naredba. Kod jedne molbe vrijedi obrnuto, i tu se hrvatski i ruski slažu: nepoznatu osobu pitaš Скажи́те, пожа́луйста, где здесь метро́? (Recite mi, molim vas, gdje je ovdje metro?) Говори́те znači „govorite“ ili „nastavite govoriti“ i tu ne odgovara."
+        ],
+        "examples": [
+          {
+            "id": "a2-imperative-1",
+            "text": "Говорите, пожалуйста, помедленнее.",
+            "reading": "Говори́те, пожа́луйста, поме́дленнее.",
+            "translation": "Govorite, molim vas, sporije.",
+            "focus": "Говорите",
+            "distractors": [
+              "Говорят",
+              "Говорил",
+              "Говоришь"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-imperative-2",
+            "text": "Позвони мне, пожалуйста, вечером.",
+            "reading": "Позвони́ мне, пожа́луйста, ве́чером.",
+            "translation": "Nazovi me, molim te, navečer.",
+            "focus": "Позвони",
+            "distractors": [
+              "Позвонить",
+              "Позвоню",
+              "Позвонил"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-imperative-3",
+            "text": "Дай мне, пожалуйста, ручку.",
+            "reading": "Дай мне, пожа́луйста, ру́чку.",
+            "translation": "Daj mi, molim te, olovku.",
+            "focus": "Дай",
+            "distractors": [
+              "Дать",
+              "Даю",
+              "Дам"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-imperative-4",
+            "text": "Купите, пожалуйста, молоко.",
+            "reading": "Купи́те, пожа́луйста, молоко́.",
+            "translation": "Kupite, molim vas, mlijeko.",
+            "focus": "Купите",
+            "distractors": [
+              "Купить",
+              "Куплю",
+              "Купили"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-imperative-5",
+            "text": "Садитесь, пожалуйста!",
+            "reading": "Сади́тесь, пожа́луйста!",
+            "translation": "Sjednite, molim vas!",
+            "focus": "Садитесь",
+            "distractors": [
+              "Садятся",
+              "Садишься",
+              "Садились"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-imperative-6",
+            "text": "Скажите, пожалуйста, где здесь метро?",
+            "reading": "Скажи́те, пожа́луйста, где здесь метро́?",
+            "translation": "Recite mi, molim vas, gdje je ovdje metro?",
+            "focus": "Скажите",
+            "distractors": [
+              "Говорите",
+              "Скажу",
+              "Сказать"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 21,
+      "label": "Kretanje pješice: идти i ходить",
+      "lesson": {
+        "id": "a2-idti-hodit",
+        "level": "a2",
+        "title": "Kretanje pješice: идти́ i ходи́ть",
+        "summary": "Za kretanje pješice ruski ima dva glagola. Идти́ je jedan put u jednom smjeru, obično upravo sada; ходи́ть je redovito odlaženje negdje ili hodanje općenito, a njegovo prošlo vrijeme ходи́л može značiti jedan odlazak i povratak.",
+        "pattern": [
+          "идти́: иду́, идёшь, идёт, идём, идёте, иду́т; prošlo vrijeme шёл, шла, шли",
+          "ходи́ть: хожу́, хо́дишь, хо́дит, хо́дим, хо́дите, хо́дят; prošlo vrijeme ходи́л, ходи́ла",
+          "Я иду́ в магази́н (sada) / Я хожу́ в спортза́л (redovito)"
+        ],
+        "body": [
+          "Oba glagola znače „ići pješice“ ili „hodati“ i oba uz mjesto kamo ideš (куда́?) traže в/на + akuzativ, kao hrvatski u/na + akuzativ: в магази́н (u trgovinu), на рабо́ту (na posao). Идти́ ima pravilan prezent s naglašenim nastavcima, većinom s ё (я иду́, ты идёшь, они́ иду́т), ali nepravilno prošlo vrijeme: он шёл, она́ шла, они́ шли. Ходи́ть je glagol druge konjugacije, a д u obliku я prelazi u ж: я хожу́, ты хо́дишь, они́ хо́дят; prošlo vrijeme ходи́л, ходи́ла, ходи́ли. Pazi na naglasak: хожу́, ali хо́дишь, хо́дит. Kad se kreću ljudi, oba glagola obično znače hodanje; za put prijevozom Rusi kažu е́хать i е́здить, koji dolaze u sljedećoj lekciji. Jedna iznimka koju ćeš često čuti: kad govoriš o planu ili redovitom odlasku na mjesto kamo ideš zbog nekog događaja ili aktivnosti (в кино́, в теа́тр, в го́сти, в шко́лу, в спортза́л), Rusi obično kažu идти́ / ходи́ть čak i ako idu autobusom ili metroom, jer je važan posjet, a ne način na koji stižeš: Сего́дня мы идём в теа́тр. Я хожу́ в шко́лу. Ali čim navedeš prijevoz ili kad si upravo u autobusu, uzmi е́хать: Я е́ду в теа́тр на метро́. Идти́ ima i stalne izraze koje već znaš: Идёт дождь (Pada kiša), Авто́бус идёт (Autobus dolazi).",
+          "Идти́ uzmi za jedno kretanje u jednom smjeru, koje se događa sada ili u trenutku koji opisuješ, a i za plan u bliskoj budućnosti: Я иду́ домо́й (Idem kući, na putu sam). Куда́ ты идёшь? (Kamo ideš?) Сего́дня ве́чером мы идём в кино́ (Večeras idemo u kino). Ходи́ть uzmi za kretanje koje se ponavlja i za hodanje kao sposobnost ili aktivnost: Я хожу́ в спортза́л три ра́за в неде́лю (Idem u teretanu tri puta tjedno). Наш сын уже́ хо́дит (Naš sin već hoda). Мы мно́го хо́дим (Puno hodamo). Riječi poput ка́ждый день, ча́сто, обы́чно i иногда́ upućuju na ходи́ть.",
+          "Hrvatski ima jedan glagol, ići, i za jedan put i za navike: idem u trgovinu, ali i idem u teretanu tri puta tjedno. Hodati se poklapa s ходи́ть samo za hodanje kao takvo (sin već hoda). Zato hrvatski govornici lako kažu Я иду́ в спортза́л три ра́за в неде́лю, a to je pogrešno; reci Я хожу́ в спортза́л три ра́за в неде́лю. Иду́ je samo za jedan put, onaj na kojem si sada ili koji upravo planiraš. U prošlom vremenu шёл i шла opisuju da je netko bio na putu, kao hrvatski išao sam, išla sam: Вчера́ я шла домо́й и встре́тила О́льгу (Jučer sam išla kući i srela Olgu). Za jedan dovršen odlazak i povratak u prošlosti Rusi kažu ходи́л: Вчера́ я ходи́л в кино́ (Jučer sam bio u kinu). To ćeš vježbati u jednoj od sljedećih lekcija."
+        ],
+        "examples": [
+          {
+            "id": "a2-idti-hodit-1",
+            "text": "Не могу говорить, я иду на работу.",
+            "reading": "Не могу́ говори́ть, я иду́ на рабо́ту.",
+            "translation": "Ne mogu razgovarati, idem na posao.",
+            "focus": "иду",
+            "distractors": [
+              "хожу",
+              "идёт",
+              "идти"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-idti-hodit-2",
+            "text": "Куда ты идёшь?",
+            "reading": "Куда́ ты идёшь?",
+            "translation": "Kamo ideš?",
+            "focus": "идёшь",
+            "distractors": [
+              "иду",
+              "идёт",
+              "идёте"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-idti-hodit-3",
+            "text": "Я хожу в спортзал три раза в неделю.",
+            "reading": "Я хожу́ в спортза́л три ра́за в неде́лю.",
+            "translation": "Idem u teretanu tri puta tjedno.",
+            "focus": "хожу",
+            "distractors": [
+              "иду",
+              "ходит",
+              "ходишь"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-idti-hodit-4",
+            "text": "Наш сын уже ходит.",
+            "reading": "Наш сын уже́ хо́дит.",
+            "translation": "Naš sin već hoda.",
+            "focus": "ходит",
+            "distractors": [
+              "хожу",
+              "ходишь",
+              "ходят"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-idti-hodit-5",
+            "text": "Вчера я шла домой и встретила Ольгу.",
+            "reading": "Вчера́ я шла домо́й и встре́тила О́льгу.",
+            "translation": "Jučer sam išla kući i srela Olgu.",
+            "focus": "шла",
+            "distractors": [
+              "шёл",
+              "шли",
+              "иду"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-idti-hodit-6",
+            "text": "Мы часто ходим в парк.",
+            "reading": "Мы ча́сто хо́дим в парк.",
+            "translation": "Često idemo u park.",
+            "focus": "ходим",
+            "distractors": [
+              "хожу",
+              "ходят",
+              "идём"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "идти",
+          "ходить"
+        ]
+      }
+    },
+    {
+      "row": 22,
+      "label": "Kretanje prijevozom: ехать i ездить",
+      "lesson": {
+        "id": "a2-ehat-ezdit",
+        "level": "a2",
+        "title": "Kretanje prijevozom: е́хать i е́здить",
+        "summary": "е́хать i е́здить služe za putovanje autobusom, automobilom, vlakom ili biciklom: е́хать je jedan put u jednom smjeru, sada ili u dogovoreno vrijeme. е́здить je za redovite putove i putovanje općenito, a u prošlom vremenu (е́здил) i za jedan odlazak i povratak.",
+        "pattern": [
+          "е́хать: я е́ду, ты е́дешь, они́ е́дут — е́здить: я е́зжу, ты е́здишь, они́ е́здят",
+          "куда́? в/на + akuzativ: е́ду на рабо́ту, е́здим на мо́ре",
+          "на чём? на + prijedložni padež: на авто́бусе, на по́езде, на маши́не"
+        ],
+        "body": [
+          "Za putovanje prijevozom ruski ima dva glagola, baš kao što su идти́ i ходи́ть dva glagola za kretanje pješice. е́хать (biti na putu, u jednom smjeru) ima prezentsku osnovu ед-: я е́ду, ты е́дешь, он е́дет, мы е́дем, вы е́дете, они́ е́дут. е́здить (putovati redovito ili tamo i natrag) je glagol druge konjugacije, a д u obliku я prelazi u ж: я е́зжу, ты е́здишь, он е́здит, мы е́здим, вы е́здите, они́ е́здят. Ove glagole uzimaš za putovanje kopnom: autobusom, automobilom, vlakom, tramvajem ili biciklom. Trebaju ti i za put u drugi grad, jer onamo nitko ne ide pješice. Letenje ima vlastiti par, лете́ть i лета́ть: Я лечу́ в Москву́ (Letim u Moskvu). Ali kad misliš na putovanje kao cjelinu, a ne na sam let, Rusi uzimaju е́хать i е́здить, bez obzira na prijevoz: Ле́том мы е́здили в Ита́лию; Ка́ждый год мы е́здим в Испа́нию; За́втра мы е́дем в о́тпуск в Ту́рцию.",
+          "е́хать izaberi za jedan put u jednom smjeru. To može biti nešto što se događa sada (Я е́ду домо́й, Vozim se kući) ili planirani put (За́втра мы е́дем на да́чу, Sutra idemo na vikendicu; да́ча je kuća za odmor izvan grada). е́здить izaberi za putove koji se ponavljaju, za navike i za putovanje općenito: Ка́ждое ле́то мы е́здим на мо́ре (Svako ljeto idemo na more), Она́ мно́го е́здит (Ona puno putuje). U prošlom vremenu е́здил može značiti i jedan odlazak i povratak: Вчера́ я е́здил в Москву́ (Jučer sam bio u Moskvi i vratio se). Mjesto kamo ideš odgovara na pitanje куда́? i traži в/на + akuzativ: в Москву́, на рабо́ту. домо́й (kući) ne treba prijedlog: Я е́ду домо́й. Kad ideš k nekoj osobi, uzmi к + dativ, kao hrvatski k + dativ: Я е́ду к ба́бушке (Idem k baki). Prijevozno sredstvo odgovara na pitanje на чём? Hrvatski tu ima instrumental (autobusom, vlakom), a ruski najčešće на + prijedložni padež (on odgovara hrvatskom lokativu): на авто́бусе, на по́езде, на маши́не, на велосипе́де. метро́ i такси́ se ne sklanjaju, oblik je uvijek isti: на метро́, на такси́. Ako kažeš gdje si u ovom trenutku, a ne kako putuješ, uzmi в: Я в авто́бусе (U autobusu sam).",
+          "Hrvatski govornici griješe na dva mjesta. Prvo, hrvatski ići vrijedi za svaki prijevoz (idem autobusom u Split), a ruski идти́ ne. Ako putuješ autobusom, vlakom ili automobilom, reci Мы е́дем в Петербу́рг на авто́бусе. Nikad ne uzimaj идём ili хо́дим, jer zvuče kao da ste cijelim putem hodali. Ali kad samo kažeš kamo redovito ideš u svom gradu (na posao, u školu, u trgovinu) i ne navodiš vozilo, Rusi često ipak kažu ходи́ть: Я хожу́ на рабо́ту к девяти́. Čim navedeš vozilo (на авто́бусе) ili napustiš grad, treba ti е́хать ili е́здить. Sve to vrijedi za ljude. Kad je subjekt autobus, tramvaj ili vlak, Rusi često kažu идти́, osobito za liniju ili dolazak: Вот идёт наш авто́бус, Э́тот авто́бус идёт в центр. Čut ćeš i е́дет. Automobil ide s е́хать: Маши́на е́дет. Drugo, „ona puno putuje“ ili „on često ide onamo“ opisuje naviku, pa treba е́здить: Моя́ сестра́ мно́го е́здит. е́дет bi opisivao jedan put koji se događa upravo sada, a to ne ide uz мно́го. Riječi poput ча́сто, обы́чно, ка́ждый год i мно́го dobar su znak da ti treba е́здить."
+        ],
+        "examples": [
+          {
+            "id": "a2-ehat-ezdit-1",
+            "text": "Мама, я в автобусе, еду домой.",
+            "reading": "Ма́ма, я в авто́бусе, е́ду домо́й.",
+            "translation": "Mama, u autobusu sam, vozim se kući.",
+            "focus": "еду",
+            "distractors": [
+              "езжу",
+              "едет",
+              "едут"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-ehat-ezdit-2",
+            "text": "Завтра мы едем на дачу.",
+            "reading": "За́втра мы е́дем на да́чу.",
+            "translation": "Sutra idemo na vikendicu.",
+            "focus": "едем",
+            "distractors": [
+              "ездим",
+              "едут",
+              "едете"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-ehat-ezdit-3",
+            "text": "Каждое лето мы ездим на море.",
+            "reading": "Ка́ждое ле́то мы е́здим на мо́ре.",
+            "translation": "Svako ljeto idemo na more.",
+            "focus": "ездим",
+            "distractors": [
+              "ездите",
+              "ездят",
+              "ездит"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-ehat-ezdit-4",
+            "text": "Отец ездит на работу на машине.",
+            "reading": "Оте́ц е́здит на рабо́ту на маши́не.",
+            "translation": "Otac na posao ide automobilom.",
+            "focus": "машине",
+            "distractors": [
+              "машину",
+              "машины",
+              "машина"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-ehat-ezdit-5",
+            "text": "Анна едет в Москву на поезде.",
+            "reading": "А́нна е́дет в Москву́ на по́езде.",
+            "translation": "Anna putuje u Moskvu vlakom.",
+            "focus": "поезде",
+            "distractors": [
+              "поезд",
+              "поезду",
+              "поезда"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-ehat-ezdit-6",
+            "text": "Мы едем в Петербург на автобусе.",
+            "reading": "Мы е́дем в Петербу́рг на авто́бусе.",
+            "translation": "Idemo autobusom u Sankt Peterburg.",
+            "focus": "едем",
+            "distractors": [
+              "идём",
+              "ходим",
+              "едут"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-ehat-ezdit-7",
+            "text": "Моя сестра много ездит.",
+            "reading": "Моя́ сестра́ мно́го е́здит.",
+            "translation": "Moja sestra puno putuje.",
+            "focus": "ездит",
+            "distractors": [
+              "едет",
+              "ездят",
+              "ездишь"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "ехать",
+          "ездить"
+        ]
+      }
+    },
+    {
+      "row": 23,
+      "label": "Otišao i vratio se: ходил i был",
+      "lesson": {
+        "id": "a2-hodil-byl",
+        "level": "a2",
+        "title": "Otišao i vratio se: ходи́л i был",
+        "summary": "Kad kažeš da si negdje otišao i vratio se, uzmi prošlo vrijeme od ходи́ть ili е́здить, ili jednostavno был: Вчера́ я ходи́л в теа́тр = Вчера́ я был в теа́тре. Za nekoga tko je bio na putu kažeš шёл ili е́хал.",
+        "pattern": [
+          "Вчера́ я ходи́л в теа́тр = Вчера́ я был в теа́тре",
+          "ходи́л, е́здил + куда́? (в/на + akuzativ) — был + где? (в/на + prijedložni padež)",
+          "шёл, шла, шли; е́хал, е́хала, е́хали = bio je, bila je, bili su na putu"
+        ],
+        "body": [
+          "Prošlo vrijeme od ходи́ть i е́здить opisuje put tamo i natrag: otišao si negdje i sada si se vratio. Вчера́ я ходи́л в кино́ znači „Jučer sam bio u kinu“ (i vratio sam se kući). Opisuje i putove koji su se ponavljali: Ра́ньше я ча́сто ходи́л в бассе́йн (Prije sam često išao na bazen). Oblici su pravilni: ходи́л, ходи́ла, ходи́ли; е́здил, е́здила, е́здили. е́здить uzmi kad je prijevoz dio puta, osobito izvan grada (на мо́ре, на да́чу, в друго́й го́род): Ле́том мы е́здили на мо́ре (Ljetos smo išli na more). Za mjesta u svom gradu, poput kina, kazališta, liječnika ili trgovine, Rusi obično kažu ходи́л čak i ako su išli autobusom ili metroom, jer je važan posjet, a ne način na koji su onamo stigli: Вчера́ я ходи́л в теа́тр. Isto to ruski vrlo često kaže s был, kao što i hrvatski kaže „bio sam u kazalištu“: Вчера́ я был в теа́тре. Za jedan odlazak obje rečenice znače isto i stalno ćeš čuti obje. Za naviku, uz riječi poput ча́сто, ка́ждый день ili ра́ньше, zadrži ходи́л ili е́здил, kao u rečenici o bazenu, i ne zamjenjuj ih s был. Kad brojiš odlaske, i был je u redu: Я был в Москве́ два ра́за (Bio sam u Moskvi dva puta).",
+          "Ta dva načina traže različita pitanja i različite padeže, kao i u hrvatskom (išao sam u kazalište, ali bio sam u kazalištu). ходи́л i е́здил su glagoli kretanja, pa odgovaraju na куда́? i traže в/на + akuzativ: ходи́л в теа́тр, е́здила на да́чу. был samo kaže gdje si bio, pa odgovara na где? i traži в/на + prijedložni padež: был в теа́тре, была́ на да́че. Zapamti oblike: он был, она́ была́, оно́ бы́ло, они́ бы́ли, i uvijek вы бы́ли. Pomoćnog glagola nema: я был je „bio sam“. Uz не naglasak skače na не u muškom i srednjem rodu i u množini: я не был в Москве́ izgovara se kao jedna riječ s naglaskom na не (u rječnicima не́ был), a isto tako не́ было i не́ были. Ženski rod zadržava naglasak na nastavku: она́ не была́ там. I pitati možeš na oba načina: Где ты был? ili Куда́ ты ходи́л? S osobom se mijenjaju i prijedlozi: ходи́л к врачу́ (к + dativ, kao hrvatski išao sam k liječniku), ali был у врача́ (у + genitiv, bio sam kod liječnika). Za dom postoje dvije riječi, kao hrvatski kući i kod kuće: домо́й odgovara na куда́? (Я иду́ домо́й), a до́ма na где? (Я был до́ма). Pazi: Вчера́ я был до́ма znači „Jučer sam bio kod kuće“, a ne „Jučer sam otišao kući i vratio se“.",
+          "Prošlo vrijeme od идти́ i е́хать radi drukčije. шёл, шла, шли i е́хал, е́хала, е́хали opisuju put koji je još trajao, često kao pozadinu nečemu drugom: Ива́н шёл домо́й и слу́шал му́зыку (Ivan je išao kući i slušao glazbu). Ti oblici ne kažu da se osoba vratila. Hrvatski „išao je“ može značiti različite stvari, pa se pitaj što misliš. Dovršen put tamo i natrag je ходи́л, е́здил ili был, a put u tijeku je шёл ili е́хал. Ako je osoba krenula i nije se vratila (možda je još na putu ili je već stigla), ruski kaže пошёл ili пое́хал, kao hrvatski otišao je: Он пое́хал в Москву́ (otišao je u Moskvu, otputovao je u Moskvu). Te glagole učiš u sljedećoj lekciji. Najčešća pogreška je miješanje padeža: Вчера́ Макси́м ходи́л в теа́тр, ali Вчера́ А́нна была́ в теа́тре. Nikad ne reci был в теа́тр, jer был traži где? i prijedložni padež."
+        ],
+        "examples": [
+          {
+            "id": "a2-hodil-byl-1",
+            "text": "Летом мы ездили на море.",
+            "reading": "Ле́том мы е́здили на мо́ре.",
+            "translation": "Ljetos smo išli na more.",
+            "focus": "ездили",
+            "distractors": [
+              "ездил",
+              "ездила",
+              "ездят"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-hodil-byl-2",
+            "text": "Вчера Ольга ездила на дачу.",
+            "reading": "Вчера́ О́льга е́здила на да́чу.",
+            "translation": "Olga je jučer išla na vikendicu.",
+            "focus": "ездила",
+            "distractors": [
+              "была",
+              "ездил",
+              "ездит"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-hodil-byl-3",
+            "text": "Иван шёл домой и слушал музыку.",
+            "reading": "Ива́н шёл домо́й и слу́шал му́зыку.",
+            "translation": "Ivan je išao kući i slušao glazbu.",
+            "focus": "шёл",
+            "distractors": [
+              "шла",
+              "шли",
+              "идёт"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-hodil-byl-4",
+            "text": "Мы ехали в Москву и смотрели в окно.",
+            "reading": "Мы е́хали в Москву́ и смотре́ли в окно́.",
+            "translation": "Vozili smo se u Moskvu i gledali kroz prozor.",
+            "focus": "ехали",
+            "distractors": [
+              "ехал",
+              "ехала",
+              "едем"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-hodil-byl-5",
+            "text": "Вчера Максим ходил в театр.",
+            "reading": "Вчера́ Макси́м ходи́л в теа́тр.",
+            "translation": "Maksim je jučer išao u kazalište.",
+            "focus": "ходил",
+            "distractors": [
+              "был",
+              "ходила",
+              "ходит"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-hodil-byl-6",
+            "text": "Вчера Анна была в театре.",
+            "reading": "Вчера́ А́нна была́ в теа́тре.",
+            "translation": "Anna je jučer bila u kazalištu.",
+            "focus": "театре",
+            "distractors": [
+              "театр",
+              "театра",
+              "театру"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "ходить",
+          "ездить"
+        ]
+      }
+    },
+    {
+      "row": 24,
+      "label": "Polazak i dolazak: пойти, прийти, уйти",
+      "lesson": {
+        "id": "a2-motion-prefixes",
+        "level": "a2",
+        "title": "Polazak i dolazak: пойти́, прийти́, уйти́",
+        "summary": "Prefiksi na идти́ i е́хать daju svršene glagole za jedno dovršeno kretanje: по- krenuti, при- doći, у- otići, в(о)- ući, вы- izaći. Nemaju prezenta; njihovi oblici znače budućnost: я пойду́, он придёт.",
+        "pattern": [
+          "пойти́ (я пойду́), пое́хать (я пое́ду): krenuti, poći",
+          "прийти́ (я приду́): doći; уйти́ (я уйду́): otići",
+          "войти́ (я войду́): ući; вы́йти (я вы́йду): izaći"
+        ],
+        "body": [
+          "Stavi prefiks ispred идти́ (postaje -йти, a в- postaje во-) i dobit ćeš svršeni glagol za jedno dovršeno kretanje pješice: пойти́ (krenuti, poći), прийти́ (doći), уйти́ (otići), войти́ (ući) i вы́йти (izaći). To ti je poznato iz hrvatskog, gdje doći, otići, ući i izaći također nastaju od ići. Isti prefiksi idu i na е́хать za prijevoz: пое́хать, прие́хать, уе́хать. U svakodnevnom govoru прийти́ i уйти́ uzimaju se i za dolazak na posao, u školu ili kući i za odlazak odande u svom gradu, čak i kad putuješ autobusom ili metroom: Я пришёл на рабо́ту в де́вять. Kao svi svršeni glagoli, nemaju prezenta. Oblici koje konjugiraš znače budućnost: Я пойду́ домо́й (Krenut ću kući), Макси́м придёт в семь (Maksim će doći u sedam), За́втра мы пое́дем на да́чу (Sutra ćemo ići na vikendicu). Vidio si i За́втра мы е́дем на да́чу. I to je točno: prezent od е́хать vrijedi za put koji je već dogovoren, kao hrvatski sutra idemo, dok пое́дем jednostavno kaže što će se dogoditi.",
+          "Nastavci su isti kao kod идти́: приду́, придёшь, придёт, приду́т; уйду́, уйдёшь; войду́, войдёшь. Kod svršenog вы́йти naglasak uvijek ostaje na вы-, pa ё postaje е: вы́йду, вы́йдешь, вы́йдет, вы́шел. Nesvršeni выходи́ть naglašen je kao ходи́ть: выхожу́, выхо́дишь. Pazi na pravopis: прийти́ ima й, a приду́ ga nema. U prošlom vremenu glagoli od идти́ grade se na шёл: пошёл, пошла́, пошли́; пришёл, пришла́; ушёл, ушла́; вошёл, вошла́; вы́шел, вы́шла. Glagoli od е́хать su pravilni: пое́хал, прие́хала, уе́хали. Svi ti glagoli mogu reći kamo (куда́?) s в/на + akuzativ: пойти́ в кино́, прийти́ на рабо́ту, войти́ в класс, вы́йти на у́лицу; домо́й ne treba prijedlog: уйти́ домо́й. Kad ideš k osobi, uzmi к + dativ: прийти́ к дру́гу. уйти́ i вы́йти često kažu i odakle (отку́да?), s из ili с + genitiv: Дми́трий вы́шел из до́ма в во́семь, ушла́ с конце́рта. Kad odlaziš od osobe, uzmi от + genitiv: ушла́ от подру́ги. Za kretanja koja se ponavljaju postoje nesvršeni parovi: приходи́ть, уходи́ть, входи́ть, выходи́ть, a za prijevoz приезжа́ть, уезжа́ть (piše se -езжа́ть, nikad -е́здить). пойти́ i пое́хать nemaju takav par.",
+          "Najopasnija lažna sličnost za hrvatske govornike je уйти́. Hrvatski u- znači „unutra“ (ući), a ruski у- znači „odlazak“: уйти́ je „otići“, a „ući“ je войти́. Ni ostali prefiksi ne odgovaraju uvijek hrvatskima, pa razmisli o kojem dijelu puta govoriš. пойти́ je početak puta, a прийти́ kraj. Он пошёл домо́й znači da je krenuo kući i možda je još na putu. Он пришёл домо́й znači da je stigao. Zato Ива́н уже́ пришёл, он сейча́с до́ма traži пришёл: s пошёл bi rečenica značila da je tek krenuo. уйти́ i вы́йти također se razlikuju. вы́йти znači izaći iz sobe ili zgrade, često nakratko. To je i glagol za izlazak iz autobusa ili vlaka, kao u hrvatskom: Я вы́йду на сле́дующей остано́вке (Izaći ću na sljedećoj stanici). вы́йти из до́ма uobičajeno je i za „izaći iz kuće“ ujutro: Дми́трий вы́шел из до́ма в во́семь. Opisuje trenutak izlaska, a ne gdje je sada. уйти́ znači otići i više ne biti tu, kao u А́нны нет: она́ ушла́."
+        ],
+        "examples": [
+          {
+            "id": "a2-motion-prefixes-1",
+            "text": "Уже поздно, я пойду домой.",
+            "reading": "Уже́ по́здно, я пойду́ домо́й.",
+            "translation": "Već je kasno, krenut ću kući.",
+            "focus": "пойду",
+            "distractors": [
+              "пойдёт",
+              "пойдут",
+              "пойдёшь"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-motion-prefixes-2",
+            "text": "Завтра мы поедем на дачу.",
+            "reading": "За́втра мы пое́дем на да́чу.",
+            "translation": "Sutra ćemo ići na vikendicu.",
+            "focus": "поедем",
+            "distractors": [
+              "поедут",
+              "поедешь",
+              "поедет"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-motion-prefixes-3",
+            "text": "Максим придёт в семь часов.",
+            "reading": "Макси́м придёт в семь часо́в.",
+            "translation": "Maksim će doći u sedam sati.",
+            "focus": "придёт",
+            "distractors": [
+              "приду",
+              "придут",
+              "прийти"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-motion-prefixes-4",
+            "text": "Учитель вошёл в класс.",
+            "reading": "Учи́тель вошёл в класс.",
+            "translation": "Učitelj je ušao u učionicu.",
+            "focus": "вошёл",
+            "distractors": [
+              "вошли",
+              "войти",
+              "войду"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-motion-prefixes-5",
+            "text": "Дмитрий вышел из дома в восемь.",
+            "reading": "Дми́трий вы́шел из до́ма в во́семь.",
+            "translation": "Dmitrij je izašao iz kuće u osam.",
+            "focus": "вышел",
+            "distractors": [
+              "вышла",
+              "вышли",
+              "вошёл"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-motion-prefixes-6",
+            "text": "Анны нет: она ушла.",
+            "reading": "А́нны нет: она́ ушла́.",
+            "translation": "Anne nema, otišla je.",
+            "focus": "ушла",
+            "distractors": [
+              "пришла",
+              "ушёл",
+              "ушли"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-motion-prefixes-7",
+            "text": "Иван уже пришёл, он сейчас дома.",
+            "reading": "Ива́н уже́ пришёл, он сейча́с до́ма.",
+            "translation": "Ivan je već došao, sada je kod kuće.",
+            "focus": "пришёл",
+            "distractors": [
+              "пошёл",
+              "пришла",
+              "пришли"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "пойти",
+          "поехать",
+          "прийти",
+          "уйти",
+          "войти",
+          "выйти"
+        ]
+      }
+    },
+    {
+      "row": 25,
+      "label": "Kratki pridjevi: рад, готов, занят, должен",
+      "lesson": {
+        "id": "a2-short-adj",
+        "level": "a2",
+        "title": "Kratki pridjevi: рад, гото́в, за́нят, до́лжен",
+        "summary": "Kratki pridjevi poput рад, гото́в, за́нят i до́лжен stoje samo u predikatu (Ма́ма занята́), nikad uz imenicu. Mijenjaju se po rodu i broju, ali ne po padežima.",
+        "pattern": [
+          "рад, ра́да, ра́ды; гото́в, гото́ва, гото́вы; за́нят, занята́, за́няты",
+          "бо́лен, больна́, больны́; согла́сен, согла́сна, согла́сны",
+          "до́лжен, должна́, должны́ + infinitiv: Я до́лжен рабо́тать."
+        ],
+        "body": [
+          "Kratki pridjevi imaju vrlo kratke nastavke: u muškom rodu nemaju nastavka, u ženskom imaju -а, u množini -ы (-и iza к, г, х, ж, ш, ч, щ, kao u хороши́), a u srednjem rodu -о. Podsjećaju na hrvatske neodređene pridjeve (bolestan, bolesna), ali se upotrebljavaju mnogo uže. Česti su рад (drago mi je, radostan sam), гото́в (spreman), за́нят (zauzet), бо́лен (bolestan), согла́сен (suglasan; Я согла́сен = slažem se) i до́лжен (morati). Pazi na značenje: гото́в za osobu znači „spreman“ (Ты гото́ва? Jesi li spremna?), a до́лжен uz infinitiv znači „morati“ i u ruskom je mnogo običniji nego hrvatski dužan. Nauči naglasak zajedno s oblicima, jer se u nekim riječima pomiče na nastavak: за́нят, занята́, за́няты; бо́лен, больна́, больны́; до́лжен, должна́, должны́. Zapamti i da se е u бо́лен, согла́сен i до́лжен javlja samo u muškom rodu, slično nepostojanom a u hrvatskom bolestan / bolesna: больна́, согла́сна, должна́.",
+          "Kratki pridjev slaže se sa subjektom u rodu i broju. Uz я i ты oblik ovisi o tome tko govori ili sluša, kao i u hrvatskom: muškarac kaže Я рад, a žena Я ра́да. Вы uvijek traži množinu, i kad se obraćaš jednoj osobi: Вы гото́вы? U prezentu nema glagola (hrvatski Mama je zauzeta, ruski Ма́ма занята́), ali u prošlom i budućem vremenu dodaješ быть: Мари́я была́ больна́, За́втра я бу́ду за́нят. Iza до́лжен dolazi infinitiv: Ива́н до́лжен рабо́тать (Ivan mora raditi). Uz до́лжен oblik glagola быть obično dolazi iza njega: Я до́лжен был рабо́тать (Morao sam raditi), Она́ должна́ была́ позвони́ть (Trebala je nazvati), Я до́лжен бу́ду рабо́тать (Morat ću raditi). Uz рад često dolazi infinitiv: Мы ра́ды вас ви́деть (Drago nam je što vas vidimo). Ide i s dativom onoga čemu se raduješ, kao hrvatski radovati se nečemu (a ne kao drago mi je, gdje je u dativu osoba koja se raduje, pa nikad „мне рад“): Я рад тебе́ (Drago mi je što te vidim), Мы ра́ды пода́рку (Drago nam je zbog poklona). согла́сен traži с + instrumental, kao hrvatski slagati se s nekim: Мы согла́сны с ва́ми (Slažemo se s vama).",
+          "Kratki pridjev je uvijek predikat: kaže kakav je subjekt (Ма́ма больна́ = Mama je bolesna). U ustaljenim izrazima subjekt se često izostavlja: Рад вас ви́деть! Рад познако́миться! (Drago mi je!) Tu je razlika u odnosu na hrvatski. Hrvatski neodređeni pridjev može stajati i uz imenicu (bolestan čovjek), a ruski kratki pridjev ne može i nema padežnih nastavaka. Zato je больна́ ма́ма u značenju „bolesna mama“ pogrešno, a isto tako i для больна́ ма́мы. Kad opisuješ imenicu, i u svakom padežu osim nominativa, treba ti puni pridjev: О́льга купи́ла лека́рство для больно́й ма́мы (Olga je kupila lijek za bolesnu mamu). Usporedi Ма́ма больна́ (Mama je bolesna) i больна́я ма́ма (bolesna mama). Pazi kod за́нят: osoba koja uvijek ima puno posla je занято́й челове́к, a за́нятый se kaže za ono što je zauzeto, kao за́нятое ме́сто (zauzeto mjesto). рад i до́лжен u ovim značenjima uopće nemaju puni oblik, pa se javljaju samo kao predikat."
+        ],
+        "examples": [
+          {
+            "id": "a2-short-adj-1",
+            "text": "Мы очень рады вас видеть.",
+            "reading": "Мы о́чень ра́ды вас ви́деть.",
+            "translation": "Jako nam je drago što vas vidimo.",
+            "focus": "рады",
+            "distractors": [
+              "рад",
+              "рада"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-short-adj-2",
+            "text": "Мама сегодня занята.",
+            "reading": "Ма́ма сего́дня занята́.",
+            "translation": "Mama je danas zauzeta.",
+            "focus": "занята",
+            "distractors": [
+              "занят",
+              "заняты",
+              "занято"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-short-adj-3",
+            "text": "Анна, ты готова?",
+            "reading": "А́нна, ты гото́ва?",
+            "translation": "Anna, jesi li spremna?",
+            "focus": "готова",
+            "distractors": [
+              "готов",
+              "готовы",
+              "готово"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-short-adj-4",
+            "text": "Завтра Иван должен работать.",
+            "reading": "За́втра Ива́н до́лжен рабо́тать.",
+            "translation": "Ivan sutra mora raditi.",
+            "focus": "должен",
+            "distractors": [
+              "должна",
+              "должны",
+              "должно"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-short-adj-5",
+            "text": "Вчера Мария была больна.",
+            "reading": "Вчера́ Мари́я была́ больна́.",
+            "translation": "Marija je jučer bila bolesna.",
+            "focus": "больна",
+            "distractors": [
+              "болен",
+              "больны",
+              "больно"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-short-adj-6",
+            "text": "Мы согласны с вами.",
+            "reading": "Мы согла́сны с ва́ми.",
+            "translation": "Slažemo se s vama.",
+            "focus": "согласны",
+            "distractors": [
+              "согласен",
+              "согласна"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-short-adj-7",
+            "text": "Ольга купила лекарство для больной мамы.",
+            "reading": "О́льга купи́ла лека́рство для больно́й ма́мы.",
+            "translation": "Olga je kupila lijek za bolesnu mamu.",
+            "focus": "больной",
+            "distractors": [
+              "больна",
+              "больная",
+              "болен"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "рад",
+          "готов",
+          "занят",
+          "должен",
+          "болен",
+          "согласен"
+        ]
+      }
+    },
+    {
+      "row": 26,
+      "label": "Komparativ: больше, лучше, интереснее",
+      "lesson": {
+        "id": "a2-comparative",
+        "level": "a2",
+        "title": "Komparativ: бо́льше, лу́чше, интере́снее",
+        "summary": "Komparativ kaže da je nešto veće, bolje ili zanimljivije od nečega drugog. Uzimaš ga kad god uspoređuješ dvije osobe, stvari ili mjesta.",
+        "pattern": [
+          "интере́сный → интере́снее, бы́стрый → быстре́е",
+          "Москва́ бо́льше, чем Петербу́рг. / Москва́ бо́льше Петербу́рга.",
+          "гора́здо лу́чше, намно́го доро́же (mnogo bolje, mnogo skuplje)"
+        ],
+        "body": [
+          "Većina pridjeva tvori komparativ dodavanjem -ее osnovi: интере́сный (zanimljiv) → интере́снее, бы́стрый (brz) → быстре́е, тёплый (topao) → тепле́е, ме́дленный (spor) → ме́дленнее. U svakodnevnom govoru čut ćeš i -ей (быстре́й), ali -ее je uobičajeni pisani oblik. Kod mnogih dvosložnih pridjeva naglasak prelazi na nastavak (быстре́е, тепле́е, нове́е). Duži obično zadržavaju naglasak gdje je bio (интере́снее, краси́вее), ali neki vrlo česti ga također pomiču: холо́дный → холодне́е, весёлый → веселе́е, тяжёлый → тяжеле́е. Za razliku od hrvatskog komparativa (zanimljiviji, zanimljivija, zanimljivije), ovaj ruski komparativ nikad ne mijenja nastavak. Isti je za он, она́, оно́ i они́, a ista riječ služi i kao prilog, kao hrvatski brže: Он говори́т быстре́е (On govori brže). Taj kratki komparativ ne stoji ispred imenice. Njime kažeš nešto o imenici, obično iza nje: Э́тот фильм интере́снее (Ovaj film je zanimljiviji). Za „zanimljiviji film“ uzmi бо́лее + obični pridjev: бо́лее интере́сный фильм.",
+          "Nekoliko vrlo čestih pridjeva ima vlastite oblike koje jednostavno naučiš, kao hrvatski bolji, gori, veći: хоро́ший → лу́чше (bolji, bolje), плохо́й → ху́же (gori, gore), большо́й → бо́льше (veći, više), ма́ленький → ме́ньше (manji, manje), дешёвый → деше́вле (jeftiniji), дорого́й → доро́же (skuplji), ста́рый → ста́рше (stariji), молодо́й → моло́же (mlađi). Neki drugi mijenjaju zadnji suglasnik i također završavaju na -е: бли́зкий → бли́же (bliži), далёкий → да́льше (dalji), высо́кий → вы́ше (viši), лёгкий → ле́гче (lakši), просто́й → про́ще (jednostavniji), коро́ткий → коро́че (kraći). Uz imenicu бо́льше i ме́ньше znače „više“ i „manje“, a imenica je u genitivu, kao u hrvatskom: бо́льше вре́мени (više vremena), ме́ньше книг (manje knjiga). ста́рше uzmi za dob, i za ljude i za zgrade ili gradove: Э́тот дом ста́рше того́. Za „mlađi“ možeš reći моло́же ili мла́дше: Оле́г мла́дше А́нны. Za stvari je „noviji“ нове́е, a ne моло́же: Мой телефо́н нове́е, чем твой. Kad „stariji“ znači istrošen ili korišten, a ne dob, reci старе́е: Э́то пальто́ старе́е, чем то. Za „mnogo“ bolje ili „mnogo“ jeftinije stavi гора́здо ili намно́го ispred komparativa: гора́здо лу́чше, намно́го деше́вле. Ne uzimaj ovdje о́чень. „О́чень лу́чше“ je u ruskom pogrešno, baš kao „vrlo bolje“ u hrvatskom.",
+          "Za hrvatski nego ili od imaš dvije mogućnosti. Prva je чем, kao hrvatski nego, ali u ruskom uvijek sa zarezom ispred (hrvatski ispred nego u usporedbi ne piše zarez). Iza чем je drugi član u istom padežu kao prvi, pa kad uspoređuješ dva subjekta, oba su u nominativu: А́нна ста́рше, чем Оле́г (Anna je starija nego Oleg). Isto tako: У А́нны бо́льше книг, чем у Оле́га. Druga mogućnost je izostaviti чем i staviti drugi član u genitiv (кого́? чего́?), ali bez prijedloga: hrvatski kaže starija od Olega, a ruski А́нна ста́рше Оле́га, Москва́ бо́льше Петербу́рга, мой брат ста́рше меня́. Zato hrvatski govornici lako dodaju от, a to je pogrešno: ста́рше меня́, ne „ста́рше от меня́“. Genitiv je kratak i vrlo čest kad uspoređuješ dvije stvari u nominativu. Ako uspoređeni članovi imaju prijedlog (у Оле́га, в Москве́), moraš uzeti чем: reci У А́нны бо́льше книг, чем у Оле́га, a ne „У А́нны бо́льше книг Оле́га“ (to zvuči kao „Anna ima više Olegovih knjiga“). чем ti treba i iza бо́лее + pridjev: Э́то бо́лее интере́сный фильм, чем тот. Uz riječi koje nemaju genitiv, poput вчера́ ili здесь, možeš uzeti samo чем: Сего́дня пого́да лу́чше, чем вчера́. Učenici ponekad pomiješaju ta dva načina i kažu „чем Оле́га“. Nemoj tako: reci ili ста́рше, чем Оле́г, ili ста́рше Оле́га."
+        ],
+        "examples": [
+          {
+            "id": "a2-comparative-1",
+            "text": "Этот фильм интереснее, чем книга.",
+            "reading": "Э́тот фильм интере́снее, чем кни́га.",
+            "translation": "Ovaj film je zanimljiviji od knjige.",
+            "focus": "интереснее",
+            "distractors": [
+              "интересный",
+              "интересно"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-comparative-2",
+            "text": "Сегодня погода лучше, чем вчера.",
+            "reading": "Сего́дня пого́да лу́чше, чем вчера́.",
+            "translation": "Danas je vrijeme bolje nego jučer.",
+            "focus": "лучше",
+            "distractors": [
+              "хорошая",
+              "хороший",
+              "хорошо"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-comparative-3",
+            "text": "Мой брат старше меня.",
+            "reading": "Мой брат ста́рше меня́.",
+            "translation": "Moj brat je stariji od mene.",
+            "focus": "меня",
+            "distractors": [
+              "я",
+              "мне",
+              "мной"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-comparative-4",
+            "text": "Такси гораздо дороже автобуса.",
+            "reading": "Такси́ гора́здо доро́же авто́буса.",
+            "translation": "Taksi je mnogo skuplji od autobusa.",
+            "focus": "гораздо",
+            "distractors": [
+              "очень",
+              "такой"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-comparative-5",
+            "text": "Москва больше Петербурга.",
+            "reading": "Москва́ бо́льше Петербу́рга.",
+            "translation": "Moskva je veća od Sankt Peterburga.",
+            "focus": "Петербурга",
+            "distractors": [
+              "Петербург",
+              "Петербурге"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-comparative-6",
+            "text": "Говорите, пожалуйста, медленнее.",
+            "reading": "Говори́те, пожа́луйста, ме́дленнее.",
+            "translation": "Govorite, molim vas, sporije.",
+            "focus": "медленнее",
+            "distractors": [
+              "медленный",
+              "медленная"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-comparative-7",
+            "text": "Анна старше, чем Олег.",
+            "reading": "А́нна ста́рше, чем Оле́г.",
+            "translation": "Anna je starija nego Oleg.",
+            "focus": "Олег",
+            "distractors": [
+              "Олега",
+              "Олегу"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "чем",
+          "гораздо",
+          "намного"
+        ]
+      }
+    },
+    {
+      "row": 27,
+      "label": "Superlativ: самый",
+      "lesson": {
+        "id": "a2-superlative",
+        "level": "a2",
+        "title": "Superlativ: са́мый + pridjev",
+        "summary": "Za „najveći“ ili „najljepši“ stavi са́мый ispred pridjeva. Obje se riječi slažu s imenicom u rodu, broju i padežu.",
+        "pattern": [
+          "са́мый большо́й го́род / са́мая краси́вая у́лица",
+          "са́мое ста́рое зда́ние / са́мые интере́сные кни́ги",
+          "… в ми́ре, в го́роде, в Росси́и"
+        ],
+        "body": [
+          "Hrvatski superlativ tvori se prefiksom naj- i komparativom (najveći, najljepši). Ruski ga najlakše tvori drukčije: ispred običnog pridjeva stavi са́мый. Са́мый je i sam pridjev s istim nastavcima kao но́вый, pa se slaže s imenicom baš kao i drugi pridjev: са́мый большо́й го́род (najveći grad), са́мая краси́вая у́лица (najljepša ulica), са́мое ста́рое зда́ние (najstarija zgrada), са́мые интере́сные кни́ги (najzanimljivije knjige). Sam pridjev zadržava svoj obični puni oblik, a ne komparativ. Nema posebnog nastavka, samo dva pridjeva jedan uz drugoga u istom rodu, broju i padežu (pisanje nastavka može se razlikovati, kao u са́мый большо́й).",
+          "Dvije riječi zajedno mijenjaju i padež, pa ćeš са́мый sresti u svim padežima: Мы живём в са́мом ста́ром до́ме (Živimo u najstarijoj kući), Я покажу́ тебе́ са́мую краси́вую у́лицу (Pokazat ću ti najljepšu ulicu). Kad hoćeš reći gdje je nešto najveće, najbolje i slično, dodaj в ili на + prijedložni padež: в ми́ре (na svijetu), в го́роде (u gradu), в Росси́и (u Rusiji), в на́шей семье́ (u našoj obitelji), на на́шей у́лице (u našoj ulici). Na primjer: Байка́л — са́мое глубо́кое о́зеро в ми́ре. Pazi: hrvatski kaže na svijetu, a ruski в ми́ре. Kad izdvajaš jednoga iz skupine, možeš uzeti i из + genitiv, gdje hrvatski ima od: са́мый высо́кий из нас (najviši od nas). Pridjev лу́чший već sam znači „najbolji“: мой лу́чший друг (moj najbolji prijatelj). U svakodnevnom govoru čut ćeš i са́мый лу́чший друг. Ne miješaj лу́чший (najbolji, običan pridjev) s komparativom лу́чше (bolji, bolje): „са́мый лу́чше“ je pogrešno.",
+          "Ne miješaj superlativ s komparativom. Kad uspoređuješ dvije stvari, uzmi komparativ i чем: Мой дом бо́льше, чем твой (Moja kuća je veća od tvoje). Kad se jedna stvar ističe u cijeloj skupini, uzmi са́мый: Мой дом са́мый большо́й на на́шей у́лице (Moja kuća je najveća u našoj ulici). Dakle са́мый nikad ne ide s чем, a nikad ni s komparativom. Hrvatski najveći u sebi ima komparativ veći, pa se lako potkrade „са́мый бо́льше“, a to je pogrešno. Са́мый ide samo uz pridjeve, nikad uz glagol ili prilog. Za hrvatske priloge poput najbolje ili najviše uzmi komparativ + всех (od svih) ili всего́ (od svega): Она́ поёт лу́чше всех (Ona pjeva najbolje od svih), Я бо́льше всего́ люблю́ чай (Najviše volim čaj)."
+        ],
+        "examples": [
+          {
+            "id": "a2-superlative-1",
+            "text": "Это самый большой город в стране.",
+            "reading": "Э́то са́мый большо́й го́род в стране́.",
+            "translation": "Ovo je najveći grad u zemlji.",
+            "focus": "самый",
+            "distractors": [
+              "самая",
+              "самое",
+              "самые"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-superlative-2",
+            "text": "Это самая красивая улица в городе.",
+            "reading": "Э́то са́мая краси́вая у́лица в го́роде.",
+            "translation": "Ovo je najljepša ulica u gradu.",
+            "focus": "красивая",
+            "distractors": [
+              "красивый",
+              "красивое",
+              "красивее"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-superlative-3",
+            "text": "Байкал — самое глубокое озеро в мире.",
+            "reading": "Байка́л — са́мое глубо́кое о́зеро в ми́ре.",
+            "translation": "Bajkal je najdublje jezero na svijetu.",
+            "focus": "самое",
+            "distractors": [
+              "самый",
+              "самая",
+              "самые"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-superlative-4",
+            "text": "Мы живём в самом старом доме на нашей улице.",
+            "reading": "Мы живём в са́мом ста́ром до́ме на на́шей у́лице.",
+            "translation": "Živimo u najstarijoj kući u našoj ulici.",
+            "focus": "самом",
+            "distractors": [
+              "самый",
+              "самого",
+              "самым"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-superlative-5",
+            "text": "Анна — самая умная студентка в группе.",
+            "reading": "А́нна — са́мая у́мная студе́нтка в гру́ппе.",
+            "translation": "Anna je najpametnija studentica u grupi.",
+            "focus": "умная",
+            "distractors": [
+              "умный",
+              "умнее",
+              "умное"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-superlative-6",
+            "text": "Какие самые интересные места в Москве?",
+            "reading": "Каки́е са́мые интере́сные места́ в Москве́?",
+            "translation": "Koja su najzanimljivija mjesta u Moskvi?",
+            "focus": "самые",
+            "distractors": [
+              "самый",
+              "самая",
+              "самое"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-superlative-7",
+            "text": "Мой дом больше, чем твой.",
+            "reading": "Мой дом бо́льше, чем твой.",
+            "translation": "Moja kuća je veća od tvoje.",
+            "focus": "больше",
+            "distractors": [
+              "самый большой",
+              "большой"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "самый"
+        ]
+      }
+    },
+    {
+      "row": 28,
+      "label": "Odnosne rečenice: который",
+      "lesson": {
+        "id": "a2-kotoryi",
+        "level": "a2",
+        "title": "Odnosne rečenice: кото́рый (koji, koja, koje)",
+        "summary": "Кото́рый povezuje dvije rečenice i znači „koji“. Rod i broj uzima od imenice na koju se odnosi, a padež od svoje rečenice, isto kao hrvatski koji.",
+        "pattern": [
+          "дом, кото́рый стои́т в це́нтре",
+          "де́вушка, кото́рую я ви́жу",
+          "друг, с кото́рым я рабо́таю"
+        ],
+        "body": [
+          "Кото́рый radi kao hrvatski koji: uvodi novu rečenicu koja govori nešto više o imenici. Ima nastavke običnog pridjeva kao но́вый: кото́рый (muški rod), кото́рая (ženski), кото́рое (srednji), кото́рые (množina). Rod i broj uvijek dolaze od ruske imenice na koju se odnosi, a ne od hrvatske riječi: дом je muškog roda (kuća je u hrvatskom ženskog), pa kažeš дом, кото́рый…; isto tako у́лица, кото́рая…, письмо́, кото́рое…, кни́ги, кото́рые… Zarezi su drukčiji nego u hrvatskom. Ruski uvijek stavlja zarez ispred rečenice s кото́рый (ispred prijedloga, ako ga ima: друг, с кото́рым…) i još jedan iza nje ako se rečenica nastavlja, i onda kad ga hrvatski ne piše: Дом, кото́рый стои́т в це́нтре, о́чень ста́рый (Kuća koja stoji u centru vrlo je stara).",
+          "Padež od кото́рый posebno je pitanje i tu treba razmisliti, ali hrvatski koji radi isto, pa ti jako pomaže. Pitaj kakvu ulogu кото́рый ima u svojoj rečenici. Ako je subjekt, u nominativu je: де́вушка, кото́рая живёт здесь (djevojka koja ovdje živi). Ako je objekt, u akuzativu je: де́вушка, кото́рую я ви́жу (djevojka koju vidim). Kao kod pridjeva, akuzativ muškog roda i množine za stvari izgleda kao nominativ (дом, кото́рый я купи́л; кни́ги, кото́рые ты купи́л), a za ljude i životinje kao genitiv (друг, кото́рого я зна́ю; друзья́, кото́рых я зна́ю). Hrvatski to radi samo u muškom rodu jednine (prijatelj kojeg znam), a ruski i u množini (prijatelji koje znam, ali друзья́, кото́рых я зна́ю). Neki glagoli traže drugi padež, i кото́рый ga uzima: друг, кото́рому я звоню́ (prijatelj kojeg zovem). Pazi: hrvatski zvati traži akuzativ, a ruski звони́ть dativ. Iza prijedloga кото́рый ima padež koji prijedlog traži: друг, с кото́рым я рабо́таю (prijatelj s kojim radim), го́род, в кото́ром я живу́ (grad u kojem živim). Kao i u hrvatskom, prijedlog uvijek dolazi odmah ispred кото́рый, a кото́рый se nikad ne izostavlja.",
+          "Najčešća pogreška je prepisati padež glavne imenice. U Я зна́ю де́вушку, кото́рая живёт здесь riječ де́вушку je u akuzativu jer je objekt glagola зна́ю. Ali u drugoj rečenici djevojka je ta koja ovdje živi, subjekt, pa je кото́рая u nominativu. Vrijedi i obrnuto: u Вот де́вушка, кото́рую я ви́жу glavna imenica je u nominativu, a кото́рую u akuzativu. U hrvatskom to radiš sam od sebe (Znam djevojku koja ovdje živi), pa se osloni na taj osjećaj. Ako nisi siguran, nađi glagol druge rečenice i ponovno postavi pitanje: кто? что? кого́? кому́? с кем? в чём? Odgovor ti kaže padež od кото́рый."
+        ],
+        "examples": [
+          {
+            "id": "a2-kotoryi-1",
+            "text": "Я живу в доме, который стоит в центре.",
+            "reading": "Я живу́ в до́ме, кото́рый стои́т в це́нтре.",
+            "translation": "Živim u kući koja se nalazi u centru.",
+            "focus": "который",
+            "distractors": [
+              "котором",
+              "которая",
+              "которого"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-kotoryi-2",
+            "text": "Вот девушка, которую я вижу каждый день.",
+            "reading": "Вот де́вушка, кото́рую я ви́жу ка́ждый день.",
+            "translation": "To je djevojka koju vidim svaki dan.",
+            "focus": "которую",
+            "distractors": [
+              "которая",
+              "которой",
+              "который"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-kotoryi-3",
+            "text": "Это мой друг, с которым я работаю.",
+            "reading": "Э́то мой друг, с кото́рым я рабо́таю.",
+            "translation": "Ovo je moj prijatelj s kojim radim.",
+            "focus": "которым",
+            "distractors": [
+              "который",
+              "которого",
+              "которой"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-kotoryi-4",
+            "text": "Город, в котором я живу, очень красивый.",
+            "reading": "Го́род, в кото́ром я живу́, о́чень краси́вый.",
+            "translation": "Grad u kojem živim vrlo je lijep.",
+            "focus": "котором",
+            "distractors": [
+              "который",
+              "которой",
+              "которым"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-kotoryi-5",
+            "text": "Где книги, которые ты купил?",
+            "reading": "Где кни́ги, кото́рые ты купи́л?",
+            "translation": "Gdje su knjige koje si kupio?",
+            "focus": "которые",
+            "distractors": [
+              "которая",
+              "которую",
+              "который"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-kotoryi-6",
+            "text": "Я знаю девушку, которая живёт здесь.",
+            "reading": "Я зна́ю де́вушку, кото́рая живёт здесь.",
+            "translation": "Znam djevojku koja ovdje živi.",
+            "focus": "которая",
+            "distractors": [
+              "которую",
+              "которой"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-kotoryi-7",
+            "text": "Это письмо, которое пришло вчера.",
+            "reading": "Э́то письмо́, кото́рое пришло́ вчера́.",
+            "translation": "Ovo je pismo koje je stiglo jučer.",
+            "focus": "которое",
+            "distractors": [
+              "который",
+              "которая",
+              "которого"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "который"
+        ]
+      }
+    },
+    {
+      "row": 29,
+      "label": "Redni brojevi i datumi",
+      "lesson": {
+        "id": "a2-dates",
+        "level": "a2",
+        "title": "Redni brojevi i datumi: пе́рвое ма́я, пе́рвого ма́я",
+        "summary": "Redni brojevi (prvi, drugi, treći) u ruskom su pridjevi, kao i u hrvatskom. Uzimaš ih za datume: Сего́дня пе́рвое ма́я (danas je prvi svibnja), ali пе́рвого ма́я (prvog svibnja).",
+        "pattern": [
+          "пе́рвый, второ́й, тре́тий, четвёртый, пя́тый…",
+          "Како́е сего́дня число́? — Сего́дня пе́рвое ма́я.",
+          "пе́рвого ма́я (prvog svibnja) / в две ты́сячи два́дцать четвёртом году́ (2024. godine)"
+        ],
+        "body": [
+          "Redni brojevi su pridjevi i imaju obične pridjevske nastavke: пе́рвый (prvi), второ́й (drugi), тре́тий (treći), четвёртый (četvrti), пя́тый (peti), шесто́й (šesti), седьмо́й (sedmi), восьмо́й (osmi), девя́тый (deveti), деся́тый (deseti). Slažu se sa svojom imenicom: второ́й день (drugi dan), пе́рвая неде́ля (prvi tjedan; неде́ля je ženskog roda), тре́тье упражне́ние (treća vježba). Тре́тий je malo nepravilan: svi ostali oblici imaju ь ispred nastavka: тре́тья, тре́тье, тре́тьи, тре́тьего, тре́тьему, тре́тьем (на тре́тьем ку́рсе, na trećoj godini studija). U složenom broju samo je zadnja riječ redni broj, kao i u hrvatskom: два́дцать пе́рвый (dvadeset prvi), две ты́сячи два́дцать четвёртый. Za datume trebaju ti i brojevi od 11. do 20. te 30.: оди́ннадцатый, двена́дцатый, трина́дцатый, четы́рнадцатый, пятна́дцатый, шестна́дцатый, семна́дцатый, восемна́дцатый, девятна́дцатый, двадца́тый, тридца́тый. Pazi na naglasak: два́дцать, ali двадца́тый, три́дцать, ali тридца́тый. Rusi katove broje od tla: пе́рвый эта́ж je prizemlje, pa je тре́тий эта́ж hrvatski drugi kat.",
+          "Datum je redni broj srednjeg roda (slaže se s riječju число́, „datum“), a iza njega mjesec u genitivu: Сего́дня пе́рвое ма́я (Danas je prvi svibnja), Сего́дня двена́дцатое ию́ня. Hrvatski tu kaže prvi, u muškom rodu, jer misli na dan, a ruski пе́рвое, u srednjem. Ruski mjeseci imaju latinske nazive (март, май), a ne hrvatske (ožujak, svibanj). Za pitanje o datumu reci Како́е сего́дня число́? (Koji je danas datum?) Kad se nešto događa na neki datum, cijeli datum ide u genitiv, bez prijedloga, točno kao u hrvatskom: пе́рвого ма́я (prvog svibnja), Мой день рожде́ния восьмо́го ма́рта (Rođendan mi je osmog ožujka). Kad pitaš kojeg datuma, reci Како́го числа́? (Kojeg datuma?) Mjeseci u genitivu su: января́, февраля́, ма́рта, апре́ля, ма́я, ию́ня, ию́ля, а́вгуста, сентября́, октября́, ноября́, декабря́.",
+          "Za godinu uzmi в + prijedložni padež, a hrvatski tu ima genitiv bez prijedloga (2024. godine). Opet je samo zadnja riječ redni broj, sada u prijedložnom padežu: в две ты́сячи два́дцать четвёртом году́ (2024. godine). Zapamti poseban oblik году́ iza в. Godine prije 2000. idu isto, a ты́сяча se ne mijenja: в ты́сяча девятьсо́т девяно́сто пя́том году́ (1995. godine). Puni datum s godinom stavlja godinu u genitiv, kao u hrvatskom: пе́рвого ма́я две ты́сячи два́дцать четвёртого го́да (prvog svibnja 2024. godine). U pisanju možeš jednostavno uzeti brojke: в 2024 году́. Ruski pritom ne piše točku iza rednog broja kao hrvatski: 5 ма́рта, a ne 5. ма́рта.",
+          "Kao i u hrvatskom, datum mijenja padež: nominativ kad imenuješ datum, genitiv kad kažeš kad se nešto događa. Kad imenuješ datum, uzmi nominativ srednjeg roda: Сего́дня пя́тое ма́рта, Како́е сего́дня число́? (U govoru ćeš čuti i Сего́дня пя́того ма́рта, ali nauči nominativ.) Kad kažeš kad se nešto događa, uzmi genitiv: Мы встре́тимся пя́того ма́рта (Naći ćemo se petog ožujka). Ne stavljaj в ili на ispred datuma s brojem dana: пя́того ма́рта samo po sebi znači „petog ožujka“. Ako navodiš samo mjesec, uzmi в + prijedložni padež, kao hrvatski u + lokativ: в ма́рте (u ožujku), в сентябре́ (u rujnu)."
+        ],
+        "examples": [
+          {
+            "id": "a2-dates-1",
+            "text": "Я учусь на третьем курсе.",
+            "reading": "Я учу́сь на тре́тьем ку́рсе.",
+            "translation": "Na trećoj sam godini studija.",
+            "focus": "третьем",
+            "distractors": [
+              "третий",
+              "третьего",
+              "третья"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dates-2",
+            "text": "Анна приедет восьмого марта.",
+            "reading": "А́нна прие́дет восьмо́го ма́рта.",
+            "translation": "Anna će doći osmog ožujka.",
+            "focus": "восьмого",
+            "distractors": [
+              "восьмое",
+              "восьмой",
+              "восьмом"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dates-3",
+            "text": "Сегодня пятое марта.",
+            "reading": "Сего́дня пя́тое ма́рта.",
+            "translation": "Danas je peti ožujka.",
+            "focus": "пятое",
+            "distractors": [
+              "пятый",
+              "пятая",
+              "пятым"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dates-4",
+            "text": "Занятия начинаются первого сентября.",
+            "reading": "Заня́тия начина́ются пе́рвого сентября́.",
+            "translation": "Nastava počinje prvog rujna.",
+            "focus": "первого",
+            "distractors": [
+              "первое",
+              "первый",
+              "первом"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dates-5",
+            "text": "Мы познакомились в две тысячи двадцатом году.",
+            "reading": "Мы познако́мились в две ты́сячи двадца́том году́.",
+            "translation": "Upoznali smo se 2020. godine.",
+            "focus": "двадцатом",
+            "distractors": [
+              "двадцатый",
+              "двадцатого",
+              "двадцать"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dates-6",
+            "text": "Это мой первый урок русского языка.",
+            "reading": "Э́то мой пе́рвый уро́к ру́сского языка́.",
+            "translation": "Ovo je moj prvi sat ruskog jezika.",
+            "focus": "первый",
+            "distractors": [
+              "первая",
+              "первое",
+              "первого"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 30,
+      "label": "Izrazi za vrijeme: через, назад, на, с … до",
+      "lesson": {
+        "id": "a2-time-expr",
+        "level": "a2",
+        "title": "Izrazi za vrijeme: че́рез, наза́д, на, с … до",
+        "summary": "Kratki izrazi koji smještaju radnju u vrijeme: че́рез час (za sat vremena), два го́да наза́д (prije dvije godine), на неде́лю (na tjedan dana, unaprijed planirano), с девяти́ до пяти́ (od devet do pet), в тече́ние дня (tijekom dana) i ка́ждый день (svaki dan).",
+        "pattern": [
+          "че́рез + akuzativ: че́рез час, че́рез неде́лю; akuzativ + наза́д: год наза́д",
+          "на + akuzativ za planirano vrijeme: на неде́лю, на ме́сяц; ка́ждый день (akuzativ, bez prijedloga)",
+          "с + genitiv … до + genitiv: с девяти́ до пяти́; в тече́ние + genitiv: в тече́ние дня"
+        ],
+        "body": [
+          "Че́рез + akuzativ odgovara hrvatskom „za“ kad računaš unaprijed od sada: че́рез час (za sat vremena), че́рез мину́ту (za minutu), че́рез неде́лю (za tjedan dana), че́рез два го́да (za dvije godine). U priči че́рез može računati i od nekog trenutka u njoj, kao hrvatski nakon ili poslije: Он уе́хал и че́рез неде́лю верну́лся (Otputovao je i vratio se nakon tjedan dana). Наза́д znači „prije“, ali za razliku od hrvatskog prije stoji iza izraza za vrijeme: неде́лю наза́д (prije tjedan dana), два го́да наза́д (prije dvije godine), пять лет наза́д (prije pet godina). I uz че́рез i uz наза́д izraz za vrijeme je u akuzativu, a to vidiš samo kod riječi na -а ili -я i kod pridjeva uz njih: мину́та postaje мину́ту, неде́ля postaje неде́лю, ка́ждая неде́ля postaje ка́ждую неде́лю, dok se riječi poput час ili год ne mijenjaju (че́рез час, че́рез год). S brojevima uzimaš oblike koje već znaš: два дня, две неде́ли, пять мину́т. Pazi s че́рез день: može značiti „dan kasnije“, ali vrlo često znači „svaki drugi dan“ (Я хожу́ в бассе́йн че́рез день, Idem na bazen svaki drugi dan). Za „za jedan dan“ od sada Rusi obično jednostavno kažu за́втра (sutra). Hrvatski „za“ ima i drugo značenje, a tu ruski ne uzima че́рез: kad „za“ kaže koliko je trebalo da se nešto dovrši, ruski uzima за, kao hrvatski: Я прочита́л кни́гу за неде́лю (Pročitao sam knjigu za tjedan dana). I ne prevodi „za tjedan“ s в: в неде́лю znači „tjedno“, kao u раз в неде́лю (jednom tjedno).",
+          "На + akuzativ daje trajanje koje planiraš ili dogovaraš unaprijed, obično uz glagole poput е́хать, приходи́ть, брать ili дава́ть, baš kao hrvatski na: Мы е́дем на да́чу на неде́лю (Idemo na vikendicu na tjedan dana), Да́йте мне кни́гу на ме́сяц (Dajte mi knjigu na mjesec dana). Za početak i kraj uzmi с i до, oba s genitivom, kao hrvatski od … do: с девяти́ до пяти́ (od devet do pet), с утра́ до ве́чера (od jutra do večeri), с понеде́льника до пя́тницы (od ponedjeljka do petka). Uz dane i datume često ćeš vidjeti i по + akuzativ, koji uključuje zadnji dan: с понеде́льника по пя́тницу (od ponedjeljka do petka, uključujući petak). В тече́ние + genitiv znači „tijekom“ ili „u roku od“ i zvuči malo službeno, tipično za posao, vremensku prognozu i službene tekstove: в тече́ние дня (tijekom dana), в тече́ние неде́ли (u roku od tjedan dana). Piše se s -е na kraju, ne s -и. U svakodnevnom govoru Rusi za „nekad tijekom dana“ često kažu samo днём (danju) ili сего́дня (danas): Я позвоню́ вам сего́дня (Nazvat ću vas danas). Ne miješaj в тече́ние дня s весь день, koji znači „cijeli dan“: Он рабо́тал весь день (Radio je cijeli dan). Napokon, „svaki“ je ка́ждый, a cijeli izraz ide u akuzativ bez ikakvog prijedloga: ка́ждый день (svaki dan), ка́ждое у́тро (svako jutro), ка́ждую суббо́ту (svake subote). Hrvatski tu ima genitiv (svake subote), a ruski akuzativ: ка́ждую суббо́ту, a ne „ка́ждой суббо́ты“.",
+          "Ovdje ti hrvatski pomaže, jer razlikuje isto što i ruski. Kad kažeš koliko je nešto stvarno trajalo ili traje, uzmi akuzativ bez prijedloga, kao hrvatski godinu dana: А́нна жила́ в Ло́ндоне год (Anna je godinu dana živjela u Londonu), Мы жда́ли час (Čekali smo sat vremena). На je samo za vrijeme koje nešto treba trajati, odlučeno na početku, obično uz glagol odlaska, davanja ili uzimanja: А́нна е́дет в Ло́ндон на ме́сяц (Anna ide u London na mjesec dana). Zato nikad ne stavljaj на iza жить ili ждать da kažeš koliko dugo: samo uzmi izraz za vrijeme. Ali оста́ться (ostati) može uzeti на kad je boravak planiran: Я оста́нусь у вас на неде́лю (Ostat ću kod vas tjedan dana). Brzi test: ako izraz kaže koliko je trajala sama radnja, ne treba prijedlog; to je obično nesvršeni glagol: жил, ждал, рабо́тал. Ako kaže koliko je trebao trajati rezultat, uzmi на. Uz glagole poput уе́хать, дать ili взять uvijek je на: Он уе́хал на год (Otišao je na godinu dana), nikad Он уе́хал год."
+        ],
+        "examples": [
+          {
+            "id": "a2-time-expr-1",
+            "text": "Я позвоню тебе через минуту.",
+            "reading": "Я позвоню́ тебе́ че́рез мину́ту.",
+            "translation": "Nazvat ću te za minutu.",
+            "focus": "минуту",
+            "distractors": [
+              "минута",
+              "минуты",
+              "минутой"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-time-expr-2",
+            "text": "Иван приехал в Москву три года назад.",
+            "reading": "Ива́н прие́хал в Москву́ три го́да наза́д.",
+            "translation": "Ivan je došao u Moskvu prije tri godine.",
+            "focus": "назад",
+            "distractors": [
+              "через",
+              "после",
+              "до"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-time-expr-3",
+            "text": "Мама дала мне машину на неделю.",
+            "reading": "Ма́ма дала́ мне маши́ну на неде́лю.",
+            "translation": "Mama mi je posudila auto na tjedan dana.",
+            "focus": "на неделю",
+            "distractors": [
+              "неделю",
+              "в неделю",
+              "неделей"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-time-expr-4",
+            "text": "Я работаю с девяти до пяти.",
+            "reading": "Я рабо́таю с девяти́ до пяти́.",
+            "translation": "Radim od devet do pet.",
+            "focus": "девяти",
+            "distractors": [
+              "девять",
+              "девятью",
+              "девятом"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-time-expr-5",
+            "text": "Я позвоню вам в течение дня.",
+            "reading": "Я позвоню́ вам в тече́ние дня.",
+            "translation": "Nazvat ću vas tijekom dana.",
+            "focus": "дня",
+            "distractors": [
+              "день",
+              "днём",
+              "дню"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-time-expr-6",
+            "text": "Каждую субботу мы ходим в бассейн.",
+            "reading": "Ка́ждую суббо́ту мы хо́дим в бассе́йн.",
+            "translation": "Svake subote idemo na bazen.",
+            "focus": "Каждую",
+            "distractors": [
+              "Каждая",
+              "Каждой",
+              "Каждый"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-time-expr-7",
+            "text": "Анна жила в Лондоне год.",
+            "reading": "А́нна жила́ в Ло́ндоне год.",
+            "translation": "Anna je godinu dana živjela u Londonu.",
+            "focus": "год",
+            "distractors": [
+              "на год",
+              "года",
+              "годом"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "через",
+          "назад",
+          "в течение",
+          "каждый"
+        ]
+      }
+    }
+  ]
+}

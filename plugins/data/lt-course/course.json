@@ -20,6 +20,12 @@
    "passPercent": 75
   }
  },
+ "grammarLanguages": {
+  "lt-grammar": {
+   "de": "lt-grammar-de",
+   "hr": "lt-grammar-hr"
+  }
+ },
  "skip": [
   "bomba",
   "fainas",

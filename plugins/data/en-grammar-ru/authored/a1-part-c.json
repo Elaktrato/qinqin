@@ -1,0 +1,1696 @@
+{
+  "level": {
+    "id": "a1"
+  },
+  "rows": [
+    {
+      "row": 21,
+      "label": "in, on, at: когда что происходит",
+      "lesson": {
+        "id": "a1-prepositions-time",
+        "level": "a1",
+        "title": "Предлоги времени: at, on, in",
+        "summary": "Для времени на часах берите at (at eight), для дней и дат – on (on Monday, on 3 May), для месяцев, лет, времён года и частей дня – in (in July, in 2024, in the morning). Перед next, last, this, every, today и tomorrow предлога нет.",
+        "pattern": [
+          "at + время на часах, at night, at the weekend, at Christmas",
+          "on + день или дата: on Monday, on 3 May, on Christmas Day",
+          "in + месяц, год, время года, часть дня: in July, in 2024, in the morning"
+        ],
+        "body": [
+          "В русском почти везде стоит предлог «в»: «в восемь», «в понедельник», «в июле». В английском для этого три предлога, и у каждого своя область, поэтому дословный перевод in eight или in Monday будет ошибкой. At стоит перед точным моментом, прежде всего перед временем на часах: at eight o'clock (в восемь часов), at half past six (в половине седьмого). Кроме того, говорят at night (ночью), at the weekend (в выходные) и at Christmas (на Рождество, в рождественские дни). At the weekend говорят в Британии; в американском английском это on the weekend, его часто слышно в фильмах. On стоит перед конкретным днём или датой: on Monday (в понедельник), on Friday evening (в пятницу вечером), on 3 May (третьего мая), on Christmas Day (в день Рождества, 25 декабря), on my birthday (в мой день рождения). Названия дней недели и месяцев в английском пишутся с заглавной буквы: Monday, May, а не monday, may.",
+          "In стоит перед более длинными периодами: месяцами, годами, временами года и веками, то есть in July (в июле), in 2024 (в 2024 году), in summer или in the summer (летом). Перед частями дня тоже ставят in: in the morning (утром), in the afternoon (днём, после обеда), in the evening (вечером). Здесь ловушка: русские «утром», «вечером», «летом» обходятся без предлога, а в английском нужны и предлог, и артикль the: in the morning, а не in morning, on the morning или at the morning. Исключение составляет ночь: at night. Перед годом предлог тоже обязателен: in 2024.",
+          "Перед next (следующий), last (прошлый), this (этот), every (каждый), а также перед today (сегодня), tomorrow (завтра) и yesterday (вчера) предлога нет: next summer (следующим летом), last week (на прошлой неделе), this morning (сегодня утром), every Sunday (каждое воскресенье). Русские «в следующий понедельник» и «в прошлом году» подталкивают к on next Monday и in last year, но правильно только next Monday и last year. Так же see you tomorrow (до завтра) обходится без at и on. Если сомневаетесь, спросите себя: время на часах, значит at; день или дата, значит on; всё более длинное и части дня, значит in."
+        ],
+        "examples": [
+          {
+            "id": "a1-prepositions-time-1",
+            "text": "The film starts at eight o'clock.",
+            "translation": "Фильм начинается в восемь часов.",
+            "focus": "at eight",
+            "distractors": [
+              "in eight",
+              "on eight"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-prepositions-time-2",
+            "text": "We usually visit my grandparents at the weekend.",
+            "translation": "По выходным мы обычно навещаем бабушку и дедушку.",
+            "focus": "at the weekend",
+            "distractors": [
+              "in the weekend",
+              "on weekend"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-prepositions-time-3",
+            "text": "My birthday is on 3 May.",
+            "translation": "Мой день рождения третьего мая.",
+            "focus": "on 3 May",
+            "distractors": [
+              "in 3 May",
+              "at 3 May"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-prepositions-time-4",
+            "text": "I'll see you on Monday.",
+            "translation": "Увидимся в понедельник.",
+            "focus": "on Monday",
+            "distractors": [
+              "in Monday",
+              "at Monday"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-prepositions-time-5",
+            "text": "It's very cold here in January.",
+            "translation": "В январе здесь очень холодно.",
+            "focus": "in January",
+            "distractors": [
+              "on January",
+              "at January"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-prepositions-time-6",
+            "text": "I always drink a coffee in the morning.",
+            "translation": "Утром я всегда пью кофе.",
+            "focus": "in the morning",
+            "distractors": [
+              "on the morning",
+              "at the morning"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-prepositions-time-7",
+            "text": "I don't like walking home alone at night.",
+            "translation": "Не люблю ночью одна идти домой пешком.",
+            "focus": "at night",
+            "distractors": [
+              "in night",
+              "on night"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-prepositions-time-8",
+            "text": "We're going to Italy next summer.",
+            "translation": "Следующим летом мы едем в Италию.",
+            "focus": "next summer",
+            "distractors": [
+              "in next summer",
+              "on next summer"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "at",
+          "on",
+          "in",
+          "weekend",
+          "night",
+          "morning",
+          "next"
+        ]
+      }
+    },
+    {
+      "row": 22,
+      "label": "Числа, даты и время",
+      "lesson": {
+        "id": "a1-numbers-time",
+        "level": "a1",
+        "title": "Числа, дата и время: the third of May, half past two",
+        "summary": "Порядковые числительные обычно оканчиваются на -th, кроме first, second, third. Британская дата: 3 May, читается the third of May; 03/05 означает 3 мая. Время: half past two (половина третьего), quarter to six, ten past nine. Числа: two hundred and fifty, годы: nineteen ninety-nine.",
+        "pattern": [
+          "порядковые: first, second, third, fourth ... twenty-first, twenty-second",
+          "дата: 3 May, читается the third of May; время: ten past nine, half past two, quarter to six",
+          "число: two hundred and fifty; год: nineteen ninety-nine, twenty twenty-four"
+        ],
+        "body": [
+          "Количественные числительные (cardinal numbers) вы уже знаете: one, two, three ... twenty, twenty-one. Как и в русском, сначала идут десятки, но число пишется через дефис: twenty-one (двадцать один), ninety-nine (девяносто девять). В больших числах британский английский ставит and после hundred: two hundred and fifty (двести пятьдесят), three thousand four hundred and twelve (три тысячи четыреста двенадцать). После числа hundred и thousand не получают окончания -s: two hundred, а не two hundreds. Обратите внимание и на знаки: в английском дробную часть отделяют точкой, а тысячи запятой, то есть 3.5 (три целых пять десятых) и 2,500 (две тысячи пятьсот), не так, как в русском. Большинство порядковых числительных (ordinal numbers) образуется с -th: fourth (четвёртый), seventh, tenth, twentieth. Неправильные формы у first (первый), second (второй) и third (третий), в том числе в составных числах: twenty-first (двадцать первый), thirty-second, forty-third. Этажи считают порядковыми числительными: on the third floor. Но в Британии этаж на уровне земли называется ground floor, а first floor находится над ним, то есть по-нашему это второй этаж. Поэтому британский third floor по-русски называется четвёртым этажом. В американском английском first floor и есть наш первый этаж, так что там счёт совпадает с русским.",
+          "Дату в Великобритании обычно пишут 3 May или 3rd May, а читают the third of May (третье мая) или May the third. Не забывайте the и of, которых в русском нет. Порядок в цифрах как в русском: день, месяц, год, только вместо точки обычно ставят косую черту, так что 03/05 означает 3 мая. В американском английском месяц идёт первым, там 03/05 означает 5 марта; будьте внимательны с американскими анкетами. Годы читают по две цифры: 1999 читается nineteen ninety-nine, 1984 как nineteen eighty-four, 2024 как twenty twenty-four; для лет с 2000 по 2009 говорят two thousand, two thousand and five и так далее.",
+          "Для ровного часа говорят o'clock: at five o'clock (в пять часов). Минуты после часа считают с past (после), минуты до часа с to (до): ten past nine (десять минут десятого), quarter past four (четверть пятого), quarter to six (без четверти шесть), twenty to eight (без двадцати восемь). Обратите внимание: русское «десять минут десятого» смотрит вперёд, на следующий час, а английское ten past nine – назад, на прошедший (дословно десять после девяти). То же с половиной: «половина третьего» по-английски будет half past two (дословно половина после двух). В Британии часто слышно сокращение half two, и оно тоже означает 14:30, а не 13:30. Поэтому никогда не говорите half three, если имеете в виду половину третьего. Расписания и электронные часы читают просто как числа: 14:30 читается fourteen thirty."
+        ],
+        "examples": [
+          {
+            "id": "a1-numbers-time-1",
+            "text": "The train leaves at half past two.",
+            "translation": "Поезд отправляется в половине третьего.",
+            "focus": "half past",
+            "distractors": [
+              "half to",
+              "half before"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-numbers-time-2",
+            "text": "It's quarter to six.",
+            "translation": "Без четверти шесть.",
+            "focus": "quarter to",
+            "distractors": [
+              "quarter before",
+              "a quarter for"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-numbers-time-3",
+            "text": "The meeting is at ten past nine.",
+            "translation": "Совещание в десять минут десятого.",
+            "focus": "ten past nine",
+            "distractors": [
+              "ten over nine",
+              "nine and ten"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-numbers-time-4",
+            "text": "The shop closes at five o'clock.",
+            "translation": "Магазин закрывается в пять часов.",
+            "focus": "o'clock",
+            "distractors": [
+              "hours",
+              "clock",
+              "o'clocks"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-numbers-time-5",
+            "text": "My flat is on the third floor.",
+            "translation": "Моя квартира на четвёртом этаже (по британскому счёту на третьем).",
+            "focus": "third",
+            "distractors": [
+              "three",
+              "threeth",
+              "thirdth"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-numbers-time-6",
+            "text": "Her birthday is on the twenty-first of June.",
+            "translation": "У неё день рождения двадцать первого июня.",
+            "focus": "twenty-first",
+            "distractors": [
+              "twenty-one",
+              "twenty-oneth",
+              "twenty-firsth"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-numbers-time-7",
+            "text": "The tickets cost two hundred and fifty pounds.",
+            "translation": "Билеты стоят двести пятьдесят фунтов.",
+            "focus": "hundred and fifty",
+            "distractors": [
+              "hundreds and fifty",
+              "hundreds fifty"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-numbers-time-8",
+            "text": "In Britain, 03/05 is the third of May.",
+            "translation": "В Великобритании 03/05 означает третье мая.",
+            "focus": "third of May",
+            "distractors": [
+              "fifth of March",
+              "third of March"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "hundred",
+          "first",
+          "third",
+          "half",
+          "past",
+          "quarter",
+          "o'clock"
+        ]
+      }
+    },
+    {
+      "row": 23,
+      "label": "Исчисляемые и неисчисляемые существительные",
+      "lesson": {
+        "id": "a1-countable",
+        "level": "a1",
+        "title": "Исчисляемые и неисчисляемые существительные: some advice, а не an advice",
+        "summary": "У исчисляемых существительных есть a и множественное число (a chair, two chairs). У неисчисляемых, как water, money, information, advice, news, furniture, luggage, homework и bread, нет ни a, ни множественного числа: some advice, a piece of advice. News идёт с глаголом в единственном числе.",
+        "pattern": [
+          "исчисляемые: a chair, two chairs; неисчисляемые: water, some information (не an information, informations)",
+          "единица или порция: a piece of advice, a cup of tea, a bottle of water",
+          "news + единственное число: The news is good."
+        ],
+        "body": [
+          "Английские существительные бывают исчисляемыми (countable) и неисчисляемыми (uncountable); некоторые, например coffee, бывают и теми и другими (coffee, кофе как напиток; a coffee, чашка кофе). Исчисляемые обозначают то, что можно пересчитать по штукам; у них есть артикль a или an и множественное число: a chair (стул), two chairs (два стула), an apple, three apples. Артиклей в русском нет, поэтому про a легко забыть, но исчисляемое существительное в единственном числе не употребляется без определителя: перед ним нужен a, the или слово вроде my. Неисчисляемые обозначают вещества, жидкости и отвлечённые понятия: water (вода), money (деньги), music (музыка), milk (молоко). У них нет a и нет множественного числа, а глагол стоит в единственном числе: The water is cold (вода холодная). Обратите внимание на money: «деньги» по-русски во множественном числе, а по-английски The money is on the table (деньги на столе). Перед неисчисляемыми ставят some (немного, сколько-то), a lot of (много) или ничего.",
+          "Трудность представляют слова, которые по-русски можно посчитать, а по-английски нельзя. Главные из них: advice (совет, советы), news (новость, новости), homework (домашнее задание, задания), bread (хлеб; батон, буханка), work (работа) и travel (путешествия как занятие; одна поездка называется a trip или a journey, а не a travel). Поэтому говорят some good advice (несколько хороших советов), а не an advice или advices, и a lot of homework (много домашних заданий), а не homeworks. Information (информация, сведения) тоже неисчисляемое: some information, а не an information или informations. С furniture (мебель) и luggage (багаж) русский помогает: у этих слов и у нас нет множественного числа, так что some new furniture (новая мебель), а не furnitures; отдельные места багажа называются pieces of luggage или bags, а не luggages. А если в магазине вы покупаете «один хлеб», по-английски это a loaf of bread или просто some bread, но не a bread.",
+          "Чтобы назвать одну единицу или порцию, перед неисчисляемым словом ставят исчисляемое: a piece of advice (один совет), a piece of information (одно сообщение, один факт), a piece of furniture (предмет мебели), a cup of tea (чашка чая), a glass of water (стакан воды), a bottle of milk (бутылка молока). Будьте особенно внимательны с news: слово оканчивается на -s, но оно в единственном числе и неисчисляемое. Слово «новости» в русском стоит во множественном числе, а по-английски The news is good (новости хорошие) и The news isn't good, никогда не The news are. Багаж тоже в единственном числе: My luggage is heavy (мой багаж тяжёлый)."
+        ],
+        "examples": [
+          {
+            "id": "a1-countable-1",
+            "text": "Can you give me some information about the trains?",
+            "translation": "Не могли бы вы дать мне информацию о поездах?",
+            "focus": "some information",
+            "distractors": [
+              "an information",
+              "some informations"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-countable-2",
+            "text": "My dad gave me a good piece of advice.",
+            "translation": "Папа дал мне хороший совет.",
+            "focus": "piece of advice",
+            "distractors": [
+              "advice",
+              "advices"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-countable-3",
+            "text": "I'm afraid the news isn't good.",
+            "translation": "Боюсь, новости не очень хорошие.",
+            "focus": "news isn't",
+            "distractors": [
+              "news aren't",
+              "newses aren't"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-countable-4",
+            "text": "We need some new furniture for the living room.",
+            "translation": "Нам нужна новая мебель для гостиной.",
+            "focus": "some new furniture",
+            "distractors": [
+              "a new furniture",
+              "some new furnitures"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-countable-5",
+            "text": "My luggage is very heavy.",
+            "translation": "Мой багаж очень тяжёлый.",
+            "focus": "luggage is",
+            "distractors": [
+              "luggages are",
+              "luggage are"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-countable-6",
+            "text": "Can you get some bread on the way home?",
+            "translation": "Купишь хлеба по дороге домой?",
+            "focus": "some bread",
+            "distractors": [
+              "a bread",
+              "some breads"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-countable-7",
+            "text": "We've got a lot of homework this week.",
+            "translation": "На этой неделе у нас много домашних заданий.",
+            "focus": "homework",
+            "distractors": [
+              "homeworks",
+              "a homework"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-countable-8",
+            "text": "There are three chairs in the kitchen.",
+            "translation": "На кухне три стула.",
+            "focus": "chairs",
+            "distractors": [
+              "chair",
+              "chair's"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "information",
+          "advice",
+          "news",
+          "furniture",
+          "luggage",
+          "homework",
+          "bread",
+          "piece"
+        ]
+      }
+    },
+    {
+      "row": 24,
+      "label": "some и any",
+      "lesson": {
+        "id": "a1-some-any",
+        "level": "a1",
+        "title": "some и any: I've got some eggs, I haven't got any milk",
+        "summary": "Some стоит в утвердительных предложениях, any – в отрицательных и в вопросах: I've got some eggs, I haven't got any milk, Have you got any brothers? Когда что-то предлагают или просят, some стоит и в вопросе: Would you like some tea? Оба слова ставят перед множественным числом и неисчисляемыми.",
+        "pattern": [
+          "утверждение: some + множ. число или неисчисляемое: I've got some eggs. There's some cheese.",
+          "отрицание и вопрос: any: I haven't got any milk. Have you got any brothers?",
+          "предложение и просьба: some: Would you like some tea? Can I have some water?"
+        ],
+        "body": [
+          "Some и any стоят перед множественным числом или неисчисляемым существительным и обозначают неопределённое количество: немного, несколько, сколько-то. По-русски такое слово часто не произносят («у меня в холодильнике есть яйца»), а в английском обычно стоит some или any. В утвердительных предложениях берите some: I've got some eggs (у меня есть яйца), There's some cheese on the table (на столе есть сыр). В отрицательных предложениях и в вопросах берите any: I haven't got any milk (у меня нет молока), There aren't any shops (магазинов нет), Have you got any brothers or sisters? (у тебя есть братья или сёстры?). В этом значении ни some, ни any не ставят перед исчисляемым существительным в единственном числе; там нужен a: I've got a sister.",
+          "Важное исключение: когда что-то предлагают или просят, some стоит и в вопросе, потому что говорящий ждёт ответа «да». Would you like some tea? (хочешь чаю?) звучит как предложение, а Can I have some water, please? (можно мне воды, пожалуйста?) как просьба. Русские «чаю», «воды» в родительном падеже здесь хорошо передают смысл some: немного, сколько-то. С any вопрос звучал бы так, будто вы ждёте ответа «нет».",
+          "Главная ловушка для русскоговорящих: в русском в одном предложении может быть несколько отрицаний («у меня нет никакого молока», «я ничего не знаю»), а в английском на одно предложение хватает одного отрицания. Русское «нет никакого» передают через not + any: I haven't got any milk. Если вы используете no (никакой, нет), глагол остаётся утвердительным: There's no sugar in my coffee (в моём кофе нет сахара). Фраза I haven't got no milk ошибочна, потому что в ней два отрицания. None (ни одного, нисколько) стоит самостоятельно, без существительного после него: Have you got any milk? No, none at all. Подробнее о no и none будет в одном из следующих уроков о словах количества."
+        ],
+        "examples": [
+          {
+            "id": "a1-some-any-1",
+            "text": "I've got some eggs in the fridge.",
+            "translation": "У меня в холодильнике есть яйца.",
+            "focus": "some",
+            "distractors": [
+              "any",
+              "a"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-some-any-2",
+            "text": "I haven't got any milk.",
+            "translation": "У меня нет молока.",
+            "focus": "any",
+            "distractors": [
+              "some",
+              "no"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-some-any-3",
+            "text": "Have you got any brothers or sisters?",
+            "translation": "У тебя есть братья или сёстры?",
+            "focus": "any",
+            "distractors": [
+              "a",
+              "one"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-some-any-4",
+            "text": "There aren't any shops in our village.",
+            "translation": "В нашей деревне нет магазинов.",
+            "focus": "any",
+            "distractors": [
+              "some",
+              "no"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-some-any-5",
+            "text": "There's some cheese on the table.",
+            "translation": "На столе есть сыр.",
+            "focus": "some",
+            "distractors": [
+              "any",
+              "many"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-some-any-6",
+            "text": "Would you like some tea?",
+            "translation": "Хочешь чаю?",
+            "focus": "some",
+            "distractors": [
+              "many",
+              "an"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-some-any-7",
+            "text": "Can I have some water, please?",
+            "translation": "Можно мне воды, пожалуйста?",
+            "focus": "some",
+            "distractors": [
+              "an",
+              "many"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-some-any-8",
+            "text": "There's no sugar in my coffee.",
+            "translation": "В моём кофе нет сахара.",
+            "focus": "no",
+            "distractors": [
+              "not",
+              "none"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "some",
+          "any",
+          "no",
+          "none"
+        ]
+      }
+    },
+    {
+      "row": 25,
+      "label": "much, many и a lot of",
+      "lesson": {
+        "id": "a1-much-many",
+        "level": "a1",
+        "title": "Количество: much, many и a lot of",
+        "summary": "Many стоит перед множественным числом, much – перед неисчисляемыми, оба – в основном в вопросах и отрицаниях: How many children? I don't drink much coffee. В утвердительных предложениях говорят a lot of или lots of: We've got a lot of time. A lot бывает и отдельно: I like it a lot.",
+        "pattern": [
+          "many + множ. число, much + неисчисляемое: How many children? How much money? not many people, not much coffee",
+          "утверждение: a lot of / lots of + множ. число или неисчисляемое: We've got a lot of time.",
+          "отдельно в конце: I like it a lot."
+        ],
+        "body": [
+          "Русскому «много» в английском соответствуют три слова. Many (много, многие) стоит перед исчисляемыми существительными во множественном числе: many people (много людей), many children. Much (много) стоит перед неисчисляемыми: much time (много времени), much money. Помните, что money неисчисляемое, поэтому much money, хотя «деньги» по-русски во множественном числе. Для вопросов о количестве есть готовые формы: How many children have they got? (сколько у них детей?) и How much money do you need? (сколько денег тебе нужно?). По-русски в обоих случаях «сколько», а в английском выбор зависит от существительного. С How much спрашивают и о цене: How much is it? (сколько это стоит?).",
+          "Much и many употребляют в основном в вопросах и отрицаниях: I don't drink much coffee (я не пью много кофе), There aren't many people here (людей здесь немного). В утвердительных предложениях особенно much звучит натянуто или неправильно; там говорят a lot of или, разговорнее, lots of (много), одинаково перед множественным числом и неисчисляемыми: We've got a lot of time (у нас много времени), а не We've got much time; She's got lots of friends (у неё много друзей). Не забывайте of: a lot of coffee, а не a lot coffee.",
+          "Без существительного a lot стоит отдельно, обычно в конце предложения: I like this song a lot (мне очень нравится эта песня). Русское «очень» здесь не переводят словом very: дословное I very like it («я очень люблю») неправильно, а правильно I like it a lot или I like it very much. Too much и too many значат «слишком много»: too much sugar (слишком много сахара), too many sweets (слишком много конфет). Подробнее об этом будет в одном из следующих уроков."
+        ],
+        "examples": [
+          {
+            "id": "a1-much-many-1",
+            "text": "How many children have they got?",
+            "translation": "Сколько у них детей?",
+            "focus": "many",
+            "distractors": [
+              "much",
+              "lot"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-much-many-2",
+            "text": "How much money do you need?",
+            "translation": "Сколько денег тебе нужно?",
+            "focus": "much",
+            "distractors": [
+              "many",
+              "lot"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-much-many-3",
+            "text": "We've got a lot of time.",
+            "translation": "У нас много времени.",
+            "focus": "a lot of",
+            "distractors": [
+              "much",
+              "many"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-much-many-4",
+            "text": "I don't drink much coffee.",
+            "translation": "Я не пью много кофе.",
+            "focus": "much",
+            "distractors": [
+              "many",
+              "a lot"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-much-many-5",
+            "text": "There aren't many people here today.",
+            "translation": "Сегодня здесь немного людей.",
+            "focus": "many",
+            "distractors": [
+              "much",
+              "a lot"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-much-many-6",
+            "text": "She's got lots of friends in London.",
+            "translation": "У неё много друзей в Лондоне.",
+            "focus": "lots of",
+            "distractors": [
+              "much",
+              "lot of"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-much-many-7",
+            "text": "I like this song a lot.",
+            "translation": "Мне очень нравится эта песня.",
+            "focus": "a lot",
+            "distractors": [
+              "much",
+              "very"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-much-many-8",
+            "text": "Don't eat too many sweets.",
+            "translation": "Не ешь слишком много конфет.",
+            "focus": "too many",
+            "distractors": [
+              "too much",
+              "to many"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "much",
+          "many",
+          "lot"
+        ]
+      }
+    },
+    {
+      "row": 26,
+      "label": "I like и I would like",
+      "lesson": {
+        "id": "a1-like-would-like",
+        "level": "a1",
+        "title": "Что нравится и чего хочется: I like swimming, I'd like a coffee",
+        "summary": "С like, love, hate и enjoy + -ing говорят, что вообще любят или не любят делать: I like swimming. С would like, кратко I'd like, говорят, чего хочется сейчас: I'd like a coffee, I'd like to go. Would you like...? предлагает, Do you like...? спрашивает о вкусах.",
+        "pattern": [
+          "вообще: like, love, hate, enjoy + -ing или существительное: I like swimming. Do you like football?",
+          "желание сейчас: would like (I'd like) + существительное или to + глагол: I'd like a coffee. I'd like to go.",
+          "предложение: Would you like a biscuit?"
+        ],
+        "body": [
+          "С like (любить, нравиться), love (очень любить), hate (ненавидеть, терпеть не мочь) и enjoy (получать удовольствие от чего-то) говорят о том, что человек вообще, постоянно любит или не любит делать. После них стоит существительное или глагол с -ing: I like football (я люблю футбол), I like swimming (я люблю плавать), My brother hates getting up early (мой брат терпеть не может рано вставать). Где в русском инфинитив («люблю плавать»), в английском обычно форма на -ing. После like, love и hate возможно и to + глагол (I like to swim), но после enjoy только -ing: We enjoy cooking (мы любим готовить), а не enjoy to cook.",
+          "Would like, обычно сокращённо I'd like, звучит вежливо и значит «я бы хотел(а)», «мне хотелось бы»; для мужчины и для женщины форма одна. Речь идёт о желании сейчас, в этот момент; would здесь похоже на русское «бы». После него стоит существительное или to + начальная форма глагола: I'd like a coffee, please (мне кофе, пожалуйста), I'd like to go home (я бы хотел пойти домой). Поэтому в кафе никогда не говорят I like a coffee: это значило бы «я люблю кофе вообще». I want (я хочу) тоже возможно, но в просьбе по-английски часто звучит слишком прямо.",
+          "В вопросах разница так же важна. Do you like football? (ты любишь футбол?) спрашивает о вкусах, и отвечают на него Yes, I do или No, I don't. Would you like a biscuit? (хочешь печенья?) звучит как предложение, и отвечают на него Yes, please или No, thank you. Русские «хочешь...?» или «не хотите...?», когда вы что-то предлагаете, переводят через Would you like, а «любишь...?» и «нравится...?» – через Do you like. Поэтому «Хочешь кофе?» по-английски будет Would you like a coffee?, а не Do you like a coffee? И помните, что русский вопрос «Ты любишь футбол?» обходится без вспомогательного глагола, а английский без do нельзя: Do you like football?, а не Like you football? или You like football?"
+        ],
+        "examples": [
+          {
+            "id": "a1-like-would-like-1",
+            "text": "I like swimming in the sea.",
+            "translation": "Я люблю плавать в море.",
+            "focus": "swimming",
+            "distractors": [
+              "swim",
+              "to swimming"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-like-would-like-2",
+            "text": "I'd like a coffee, please.",
+            "translation": "Мне кофе, пожалуйста.",
+            "focus": "I'd like",
+            "distractors": [
+              "I like",
+              "I'm like"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-like-would-like-3",
+            "text": "I'd like to go home now.",
+            "translation": "Мне хотелось бы уже пойти домой.",
+            "focus": "to go",
+            "distractors": [
+              "go",
+              "going"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-like-would-like-4",
+            "text": "Would you like a biscuit?",
+            "translation": "Хочешь печенья?",
+            "focus": "Would you like",
+            "distractors": [
+              "Will you like",
+              "Are you like"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-like-would-like-5",
+            "text": "Do you like football?",
+            "translation": "Ты любишь футбол?",
+            "focus": "Do you like",
+            "distractors": [
+              "Are you like",
+              "Like you"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-like-would-like-6",
+            "text": "My brother hates getting up early.",
+            "translation": "Мой брат терпеть не может рано вставать.",
+            "focus": "getting",
+            "distractors": [
+              "get",
+              "to getting"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-like-would-like-7",
+            "text": "We really enjoy cooking together.",
+            "translation": "Мы очень любим готовить вместе.",
+            "focus": "cooking",
+            "distractors": [
+              "to cook",
+              "cook"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-like-would-like-8",
+            "text": "She loves reading in bed.",
+            "translation": "Она очень любит читать в постели.",
+            "focus": "reading",
+            "distractors": [
+              "read",
+              "reads"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "like",
+          "love",
+          "hate",
+          "enjoy",
+          "would"
+        ]
+      }
+    },
+    {
+      "row": 27,
+      "label": "Прошедшее время be: was и were",
+      "lesson": {
+        "id": "a1-past-be",
+        "level": "a1",
+        "title": "Прошедшее время глагола be: was и were",
+        "summary": "Прошедшее время be: was при I, he, she, it и were при you, we, they. Отрицание: wasn't, weren't. В вопросе was или were идёт вперёд: Were you at home? Yes, I was. Сюда же относятся there was, there were и Where were you born?",
+        "pattern": [
+          "I, he, she, it was / wasn't; you, we, they were / weren't",
+          "вопрос: Were you at home? Yes, I was. / No, I wasn't.",
+          "there was + ед. число, there were + множ. число; Where were you born? I was born in Leeds."
+        ],
+        "body": [
+          "Глагол be (быть) в Past Simple, простом прошедшем времени, имеет две формы: was при I, he, she и it, were при you, we и they. I was at home (я был дома), She was ill (она была больна), We were tired (мы устали), They were in London (они были в Лондоне). В настоящем времени русский обходится без «быть» (я дома), а в прошедшем у нас есть «был», «была», «было», «были», и они меняются по роду и числу. Английский меняет форму по лицу и числу, а род не показывает: I was значит и «я был», и «я была». Подлежащее опускать нельзя: «была дома» по-английски будет I was at home, а не Was at home. Заметьте и We were tired: русское «устали» является глаголом, а в английском tired (усталый) требует were. В отрицании добавляется not, в речи почти всегда сокращённо: wasn't, weren't. The shops weren't open (магазины не работали), It wasn't my fault (это была не моя вина).",
+          "В вопросе подлежащее и глагол меняются местами, do не нужен: Were you at the party? (ты был на вечеринке?), Was it expensive? (это было дорого?). По-русски вопрос часто отличается только интонацией, а в английском нужен этот порядок слов. Краткий ответ повторяет was или were, как русское «да, был»: Yes, I was. No, it wasn't. Для русских «был», «была», «было» в значении «имелся», «находился» берут there was перед единственным числом или неисчисляемым и there were перед множественным: There was a problem (была проблема), There were twenty people (было двадцать человек). По-русски «было двадцать человек» стоит в единственном числе, а английский требует здесь множественного were. It was или It were в этом значении не говорят.",
+          "Родиться по-английски выражают через be (to be born), и раз рождение уже произошло, be стоит в прошедшем времени: I was born in Leeds (я родился в Лидсе), Where were you born? (где ты родился?). Здесь русский помогает: «родился» тоже стоит в прошедшем времени, поэтому Where are you born? неправильно. Но и did сюда не подходит: born употребляется только с be, поэтому сказать Where did you born? нельзя."
+        ],
+        "examples": [
+          {
+            "id": "a1-past-be-1",
+            "text": "I was at home yesterday.",
+            "translation": "Вчера я был дома.",
+            "focus": "was",
+            "distractors": [
+              "were",
+              "am"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-past-be-2",
+            "text": "We were very tired after the trip.",
+            "translation": "После поездки мы очень устали.",
+            "focus": "were",
+            "distractors": [
+              "was",
+              "been"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-past-be-3",
+            "text": "The shops weren't open on Sunday.",
+            "translation": "В воскресенье магазины не работали.",
+            "focus": "weren't",
+            "distractors": [
+              "wasn't",
+              "not were"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-past-be-4",
+            "text": "Were you at the party last night? Yes, I was.",
+            "translation": "Ты был вчера вечером на вечеринке? Да, был.",
+            "focus": "Were",
+            "distractors": [
+              "Was",
+              "Did"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-past-be-5",
+            "text": "There were twenty people at the meeting.",
+            "translation": "На собрании было двадцать человек.",
+            "focus": "There were",
+            "distractors": [
+              "There was",
+              "It were"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-past-be-6",
+            "text": "Where were you born?",
+            "translation": "Где ты родился?",
+            "focus": "were you born",
+            "distractors": [
+              "did you born",
+              "are you born"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-past-be-7",
+            "text": "It wasn't my fault.",
+            "translation": "Это была не моя вина.",
+            "focus": "wasn't",
+            "distractors": [
+              "weren't",
+              "didn't"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "be",
+          "born",
+          "there"
+        ]
+      }
+    },
+    {
+      "row": 28,
+      "label": "Past Simple: I worked",
+      "lesson": {
+        "id": "a1-past-simple-regular",
+        "level": "a1",
+        "title": "Past Simple правильных глаголов: I worked",
+        "summary": "Past Simple правильных глаголов оканчивается на -ed во всех лицах: I worked, she lived, we stopped, they studied. Он стоит, когда время в прошлом закончено (yesterday, last week, in 2010, two days ago), и это обычное время для рассказа о прошлом.",
+        "pattern": [
+          "глагол + -ed во всех лицах: I worked, she worked, they worked",
+          "написание: live → lived, stop → stopped, study → studied, play → played",
+          "с yesterday, last week, in 2010, two days ago: I worked late yesterday."
+        ],
+        "body": [
+          "Past Simple (простое прошедшее время) служит обычным временем для событий в прошлом. У правильных глаголов к основе добавляется -ed, и форма одинакова для всех лиц: I worked (я работал), she worked, they worked. Окончания -s для he, she, it, как в настоящем времени, здесь нет, и рода, как в русском «работал», «работала», тоже нет. Есть несколько правил написания. Если глагол оканчивается на -e, добавляется только -d: live (жить) превращается в lived, move (переезжать) в moved. Если глагол оканчивается на одну ударную гласную и одну согласную, согласная удваивается: stop (останавливаться) превращается в stopped, plan (планировать) в planned. В британском английском удваивается и l после безударной гласной: travel (путешествовать) превращается в travelled, по-американски traveled. После согласной -y меняется на -ied: study (учиться, изучать) превращается в studied. После гласной -y остаётся: play (играть) превращается в played.",
+          "Произношение: -ed звучит отдельным слогом только после t и d (wanted, needed); в остальных случаях слышен только звук t или d, и worked состоит из одного слога. После звонких звуков окончание звонкое: played, lived. Не оглушайте его, как привыкли в конце русских слов: played не должно звучать как plate (тарелка).",
+          "Past Simple стоит, когда действие произошло в законченный период времени в прошлом. Типичные слова-сигналы: yesterday (вчера), last week (на прошлой неделе), last night (вчера вечером), in 2010 (в 2010 году) и ago (назад): two days ago (два дня назад), a year ago (год назад). Ago стоит после указания времени, точно как русское назад.",
+          "В русском одно прошедшее время, зато есть вид: «работал» и «поработал», «переезжали» и «переехали». Английские времена не совпадают с русским видом: совершенный вид (сделал, переехал) вовсе не означает Present Perfect. В английском главный вопрос другой: закончено ли время? С yesterday, last week или ago никогда не ставят Present Perfect (I have worked), только Past Simple: I worked late yesterday (вчера я допоздна работал), а не I have worked late yesterday. То же самое с совершенным видом: «они переехали два года назад» по-английски будет They moved two years ago, а не They have moved. И когда вы рассказываете историю, каждое предложение идёт в Past Simple: I phoned my mum and we talked for an hour (я позвонил маме, и мы проговорили час). Когда нужен Present Perfect, вы узнаете в одном из следующих уроков."
+        ],
+        "examples": [
+          {
+            "id": "a1-past-simple-regular-1",
+            "text": "I worked late yesterday.",
+            "translation": "Вчера я допоздна работал.",
+            "focus": "worked",
+            "distractors": [
+              "work",
+              "have worked"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-past-simple-regular-2",
+            "text": "We lived in Manchester for five years.",
+            "translation": "Мы пять лет прожили в Манчестере.",
+            "focus": "lived",
+            "distractors": [
+              "liveed",
+              "livd"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-past-simple-regular-3",
+            "text": "The bus stopped outside the station.",
+            "translation": "Автобус остановился перед вокзалом.",
+            "focus": "stopped",
+            "distractors": [
+              "stoped",
+              "stopt"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-past-simple-regular-4",
+            "text": "She studied French at university.",
+            "translation": "Она изучала французский в университете.",
+            "focus": "studied",
+            "distractors": [
+              "studyed",
+              "studed"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-past-simple-regular-5",
+            "text": "The children played in the garden all afternoon.",
+            "translation": "Дети всю вторую половину дня играли в саду.",
+            "focus": "played",
+            "distractors": [
+              "plaied",
+              "plaid"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-past-simple-regular-6",
+            "text": "My grandparents moved to Spain two years ago.",
+            "translation": "Мои бабушка и дедушка переехали в Испанию два года назад.",
+            "focus": "moved",
+            "distractors": [
+              "have moved",
+              "move"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-past-simple-regular-7",
+            "text": "I phoned my mum last night and we talked for an hour.",
+            "translation": "Вчера вечером я позвонил маме, и мы проговорили целый час.",
+            "focus": "talked",
+            "distractors": [
+              "have talked",
+              "talk"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "work",
+          "live",
+          "stop",
+          "study",
+          "play",
+          "ago",
+          "yesterday"
+        ]
+      }
+    },
+    {
+      "row": 29,
+      "label": "Past Simple: went, saw, did",
+      "lesson": {
+        "id": "a1-past-simple-irregular",
+        "level": "a1",
+        "title": "Past Simple неправильных глаголов: went, saw, did",
+        "summary": "У многих частых глаголов неправильное прошедшее время: go/went, have/had, see/saw, do/did, make/made, get/got, come/came, take/took, say/said, buy/bought. В вопросах и отрицаниях стоит did или didn't с начальной формой: Did you go? I didn't see her.",
+        "pattern": [
+          "неправильные: go → went, see → saw, buy → bought, take → took, say → said",
+          "вопрос: Did + подлежащее + начальная форма: Did you buy any bread? Yes, I did.",
+          "отрицание: didn't + начальная форма: I didn't see her (не I didn't saw her)."
+        ],
+        "body": [
+          "Большинство глаголов образует Past Simple с -ed, но как раз у самых частых глаголов прошедшее время неправильное, и его нужно выучить. Главные: go (идти, ехать) превращается в went, have (иметь) в had, see (видеть) в saw, do (делать) в did, make (делать, изготавливать) в made, get (получать) в got, come (приходить) в came, take (брать) в took, say (говорить, сказать) в said и buy (покупать) в bought. Эти формы тоже одинаковы для всех лиц: I went, she went, they went. We went to the beach on Saturday (в субботу мы ездили на пляж). Как и у правильных глаголов, с указанием законченного времени стоит Past Simple, а не Present Perfect: we have gone to the beach on Saturday неправильно.",
+          "Вопросы и отрицания образуют с did (прошедшее время от do) и начальной формой, то есть инфинитивом без to. Did здесь вспомогательный глагол: в русском такого слова нет, вопрос у нас задают интонацией (ты купил хлеб?), а в английском без did не обойтись. Прошедшее время уже заключено в did, поэтому смысловой глагол не меняется: Did you buy any bread? (ты купил хлеба?), а не Did you bought. I didn't see her (я её не видел), а не I didn't saw her. С правильными глаголами так же: Did you work? I didn't work. Двойное прошедшее время (did и bought в одном предложении) – самая частая ошибка в этом уроке; после did и didn't всегда проверяйте, стоит ли начальная форма.",
+          "Краткий ответ повторяет только did или didn't, а по-русски в таком ответе повторяют сам глагол («да, купил»): Did you have a nice weekend? Yes, I did (хорошо провёл выходные? Да). No, I didn't. Просто Yes возможно, но звучит сухо; Yes, I had неправильно."
+        ],
+        "examples": [
+          {
+            "id": "a1-past-simple-irregular-1",
+            "text": "We went to the beach on Saturday.",
+            "translation": "В субботу мы ездили на пляж.",
+            "focus": "went",
+            "distractors": [
+              "goed",
+              "have gone"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-past-simple-irregular-2",
+            "text": "I saw your sister in town yesterday.",
+            "translation": "Вчера я видел твою сестру в городе.",
+            "focus": "saw",
+            "distractors": [
+              "seed",
+              "seen"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-past-simple-irregular-3",
+            "text": "Did you buy any bread?",
+            "translation": "Ты купил хлеба?",
+            "focus": "buy",
+            "distractors": [
+              "bought",
+              "buyed"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-past-simple-irregular-4",
+            "text": "I didn't see her at the party.",
+            "translation": "Я не видел её на вечеринке.",
+            "focus": "see",
+            "distractors": [
+              "saw",
+              "seen"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-past-simple-irregular-5",
+            "text": "He made a cake for her birthday.",
+            "translation": "Он испёк торт к её дню рождения.",
+            "focus": "made",
+            "distractors": [
+              "maked",
+              "make"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-past-simple-irregular-6",
+            "text": "She took the train to Glasgow.",
+            "translation": "Она поехала в Глазго на поезде.",
+            "focus": "took",
+            "distractors": [
+              "taked",
+              "take"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-past-simple-irregular-7",
+            "text": "Did you have a nice weekend? Yes, I did.",
+            "translation": "Хорошо провёл выходные? Да.",
+            "focus": "did",
+            "distractors": [
+              "had",
+              "do"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-past-simple-irregular-8",
+            "text": "They came home late and said nothing.",
+            "translation": "Они поздно пришли домой и ничего не сказали.",
+            "focus": "said",
+            "distractors": [
+              "sayed",
+              "sayd"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "go",
+          "see",
+          "buy",
+          "do",
+          "make",
+          "take",
+          "have",
+          "get",
+          "come",
+          "say"
+        ]
+      }
+    },
+    {
+      "row": 30,
+      "label": "Порядок слов: подлежащее, глагол, дополнение",
+      "lesson": {
+        "id": "a1-word-order",
+        "level": "a1",
+        "title": "Порядок слов: подлежащее, глагол, дополнение",
+        "summary": "Порядок слов в английском предложении твёрдый (подлежащее, глагол, дополнение): The dog bit the man. Подлежащее не опускают и ставят перед глаголом, даже после указания времени в начале (Yesterday I went home), и в придаточном (because I was tired). Образ действия, место и время обычно – в конце.",
+        "pattern": [
+          "подлежащее + глагол + дополнение: She speaks English very well.",
+          "время в начале без перестановки: Yesterday I went home early.",
+          "придаточное как главное: because I was tired; that he lives in Cardiff"
+        ],
+        "body": [
+          "В русском падежи показывают, кто что делает, поэтому члены предложения можно переставлять: «собака укусила человека» и «человека укусила собака» значат одно и то же. В английском таких окончаний нет, и смысл несёт порядок слов: The dog bit the man (собака укусила человека) и The man bit the dog (человек укусил собаку) говорят разное. Основной порядок твёрдый: подлежащее (subject), глагол (verb), дополнение (object). Нельзя вынести дополнение вперёд только для того, чтобы его выделить: «в теннис мы играем по воскресеньям» по-английски будет We play tennis on Sundays, а не Tennis we play. Между глаголом и дополнением не вставляют слова вроде very well или very much, и перед глаголом им тоже не место, хотя по-русски они стоят именно там: She speaks English very well (она очень хорошо говорит по-английски), а не She very well speaks English и не She speaks very well English; I like football very much (я очень люблю футбол), а не I like very much football.",
+          "В русском подлежащее часто опускают (знаю, что живёт в Кардиффе), а в настоящем времени нет глагола «быть» (она дома). В английском у предложения всегда есть подлежащее и глагол: I know that he lives in Cardiff (я знаю, что он живёт в Кардиффе), She is at home (она дома). Подлежащее стоит перед глаголом и тогда, когда предложение начинается с указания времени: Yesterday I went home early (вчера я рано ушёл домой), а не Yesterday went I home. Так же и после on Saturday (в субботу), then (потом) или in the evening (вечером): On Saturday we visited my aunt (в субботу мы навестили мою тётю). Перестановка подлежащего и глагола в английском бывает прежде всего в вопросах.",
+          "Обстоятельства образа действия, места и времени обычно стоят в конце предложения, именно в таком порядке: She sings well at home every day (она каждый день хорошо поёт дома). Указание времени можно поставить и в самое начало. В придаточном предложении, например после because (потому что) или that (что), порядок тот же, что в главном: подлежащее, глагол, остальное. I didn't go out because I was tired (я никуда не пошёл, потому что устал). Русское «потому что устал» обходится без подлежащего и без «быть», а английский требует и то и другое: because I was tired, а не because tired или because I tired. Предложения вроде because I tired was или that he in Cardiff lives по-английски невозможны."
+        ],
+        "examples": [
+          {
+            "id": "a1-word-order-1",
+            "text": "Yesterday I went home early.",
+            "translation": "Вчера я рано ушёл домой.",
+            "focus": "I went",
+            "distractors": [
+              "went I",
+              "I gone"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-word-order-2",
+            "text": "She speaks English very well.",
+            "translation": "Она очень хорошо говорит по-английски.",
+            "focus": "English very well",
+            "distractors": [
+              "very well English",
+              "well English very"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-word-order-3",
+            "text": "I like football very much.",
+            "translation": "Я очень люблю футбол.",
+            "focus": "football very much",
+            "distractors": [
+              "very much football",
+              "very football much"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-word-order-4",
+            "text": "I didn't go out because I was tired.",
+            "translation": "Я никуда не пошёл, потому что устал.",
+            "focus": "because I was tired",
+            "distractors": [
+              "because I tired was",
+              "because tired I was"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-word-order-5",
+            "text": "We play tennis in the park every Sunday.",
+            "translation": "Каждое воскресенье мы играем в теннис в парке.",
+            "focus": "We play tennis",
+            "distractors": [
+              "Tennis play we",
+              "We tennis play"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-word-order-6",
+            "text": "On Saturday we visited my aunt.",
+            "translation": "В субботу мы навестили мою тётю.",
+            "focus": "we visited",
+            "distractors": [
+              "visited we",
+              "did we visit"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-word-order-7",
+            "text": "I know that he lives in Cardiff.",
+            "translation": "Я знаю, что он живёт в Кардиффе.",
+            "focus": "he lives in Cardiff",
+            "distractors": [
+              "he in Cardiff lives",
+              "lives he in Cardiff"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "because",
+          "well"
+        ]
+      }
+    },
+    {
+      "row": 31,
+      "label": "and, but, or, because, so",
+      "lesson": {
+        "id": "a1-and-but-because",
+        "level": "a1",
+        "title": "Как связать предложения: and, but, or, because, so",
+        "summary": "С and, but, or и so соединяют два предложения; so называет следствие, because – причину: I was hungry, so I made a sandwich. I made a sandwich because I was hungry. Also стоит перед смысловым глаголом, too – в конце предложения.",
+        "pattern": [
+          "предложение + and / but / or / so + предложение: It's cold today, but it's sunny.",
+          "следствие: I was hungry, so I made a sandwich. Причина: I made a sandwich because I was hungry.",
+          "also перед смысловым глаголом, too в конце: She also speaks Italian. I like coffee too."
+        ],
+        "body": [
+          "С and (и), but (но) и or (или) соединяют два предложения так же, как в русском: She opened the door and said hello (она открыла дверь и поздоровалась), It's cold today, but it's sunny (сегодня холодно, но солнечно), Would you like tea or coffee? (хочешь чаю или кофе?). Для русского «а» отдельного слова нет: в зависимости от смысла это обычно and или but. So (поэтому, так что) называет следствие, because (потому что) – причину. Одну и ту же ситуацию можно описать обоими способами: I was hungry, so I made a sandwich (я хотел есть, поэтому сделал себе бутерброд) и I made a sandwich because I was hungry (я сделал себе бутерброд, потому что хотел есть). После so и because идёт полное предложение с подлежащим и глаголом: because I was hungry, а не because hungry.",
+          "Запятых в английском меньше, чем в русском. Перед but и so запятая обычно стоит, перед and и or в коротких предложениях её можно не ставить, а перед because её, как правило, нет, хотя по-русски перед «потому что» запятая обязательна: I made a sandwich because I was hungry. Because соединяет целое предложение с подлежащим и глаголом. Перед одним существительным стоит because of (из-за): We stayed at home because of the rain (мы остались дома из-за дождя). Подробнее об этом позже.",
+          "Русским «тоже» и «также» соответствуют два частых слова. Too стоит в конце предложения: I like tea, and I like coffee too (я люблю чай, и кофе тоже люблю). Also стоит перед смысловым глаголом, но после be: She also speaks Italian (она также говорит по-итальянски), She is also a teacher (она тоже учительница). Ставить also после глагола, как в She speaks also Italian, неправильно. В отрицательных предложениях русское «тоже» не передают ни too, ни also: там нужно either (I don't like coffee either, я тоже не люблю кофе), об этом позже."
+        ],
+        "examples": [
+          {
+            "id": "a1-and-but-because-1",
+            "text": "I was hungry, so I made a sandwich.",
+            "translation": "Я хотел есть, поэтому сделал себе бутерброд.",
+            "focus": "so",
+            "distractors": [
+              "because",
+              "also"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-and-but-because-2",
+            "text": "I made a sandwich because I was hungry.",
+            "translation": "Я сделал себе бутерброд, потому что хотел есть.",
+            "focus": "because",
+            "distractors": [
+              "so",
+              "because of"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-and-but-because-3",
+            "text": "It's cold today, but it's sunny.",
+            "translation": "Сегодня холодно, но солнечно.",
+            "focus": "but",
+            "distractors": [
+              "so",
+              "or"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-and-but-because-4",
+            "text": "Would you like tea or coffee?",
+            "translation": "Хочешь чаю или кофе?",
+            "focus": "or",
+            "distractors": [
+              "but",
+              "so"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-and-but-because-5",
+            "text": "She opened the door and said hello.",
+            "translation": "Она открыла дверь и поздоровалась.",
+            "focus": "and",
+            "distractors": [
+              "so",
+              "because"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-and-but-because-6",
+            "text": "We stayed at home because of the rain.",
+            "translation": "Мы остались дома из-за дождя.",
+            "focus": "because of",
+            "distractors": [
+              "because",
+              "so"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-and-but-because-7",
+            "text": "I like tea, and I like coffee too.",
+            "translation": "Я люблю чай, и кофе тоже люблю.",
+            "focus": "too",
+            "distractors": [
+              "either",
+              "neither"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-and-but-because-8",
+            "text": "She also speaks Italian.",
+            "translation": "Она также говорит по-итальянски.",
+            "focus": "also speaks",
+            "distractors": [
+              "speaks also",
+              "speaks too"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "and",
+          "but",
+          "or",
+          "because",
+          "so",
+          "also",
+          "too"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,1696 @@
+{
+  "level": {
+    "id": "a1"
+  },
+  "rows": [
+    {
+      "row": 21,
+      "label": "in, on, at: quando succedono le cose",
+      "lesson": {
+        "id": "a1-prepositions-time",
+        "level": "a1",
+        "title": "Preposizioni di tempo: at, on, in",
+        "summary": "Per l’ora usi at (at eight), per giorni e date on (on Monday, on 3 May), per mesi, anni, stagioni e parti del giorno in (in July, in 2024, in the morning). Davanti a next, last, this, every, today e tomorrow non va nessuna preposizione.",
+        "pattern": [
+          "at + ora, at night, at the weekend, at Christmas",
+          "on + giorno o data: on Monday, on 3 May, on Christmas Day",
+          "in + mese, anno, stagione, parte del giorno: in July, in 2024, in the morning"
+        ],
+        "body": [
+          "In italiano dici «alle otto», «lunedì», «a luglio». L’inglese ha per questo tre preposizioni, e ognuna ha il suo ambito preciso. At va davanti a un momento preciso, soprattutto davanti all’ora: at eight o'clock (alle otto), at half past six (alle sei e mezza). Si dice anche at night (di notte), at the weekend (nel fine settimana) e at Christmas (a Natale). At the weekend è britannico; nell’inglese americano si dice on the weekend, e lo sentirai nei film. On va davanti a un giorno o a una data precisi: on Monday (lunedì), on Friday evening (venerdì sera), on 3 May (il 3 maggio), on Christmas Day (il giorno di Natale), on my birthday (il giorno del mio compleanno). Dove l’italiano non mette niente (ci vediamo lunedì) o solo l’articolo (il 3 maggio), l’inglese vuole on. Nota anche che in inglese giorni e mesi si scrivono con la maiuscola: Monday, May.",
+          "In va davanti a periodi più lunghi: mesi, anni, stagioni e secoli, quindi in July (a luglio), in 2024 (nel 2024), in summer o in the summer (d’estate, in estate). Attenzione all’anno: l’italiano dice «nel 2024», con l’articolo, ma in inglese l’articolo non c’è: in 2024, non in the 2024. Anche le parti del giorno vogliono in: in the morning (la mattina, di mattina), in the afternoon (il pomeriggio), in the evening (la sera). Dove l’italiano dice solo «la mattina», senza preposizione, l’inglese vuole in e the: in the morning, non the morning né in morning. L’eccezione è la notte: at night, non in the night per dire «di notte».",
+          "Davanti a next (prossimo), last (scorso), this (questo), every (ogni) e davanti a today (oggi), tomorrow (domani) e yesterday (ieri) non va nessuna preposizione e nessun articolo: next summer (la prossima estate), last week (la settimana scorsa), this morning (stamattina), every Sunday (ogni domenica). L’italiano «la prossima estate» porta facilmente a the next summer o in the next summer, ma si dice solo next summer; allo stesso modo «lunedì prossimo» è next Monday, non on next Monday. Anche see you tomorrow (a domani) non ha né at né on. Se hai un dubbio, chiediti: ora? at; giorno o data? on; qualcosa di più lungo o una parte del giorno? in."
+        ],
+        "examples": [
+          {
+            "id": "a1-prepositions-time-1",
+            "text": "The film starts at eight o'clock.",
+            "translation": "Il film comincia alle otto.",
+            "focus": "at eight",
+            "distractors": [
+              "in eight",
+              "on eight"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-prepositions-time-2",
+            "text": "We usually visit my grandparents at the weekend.",
+            "translation": "Di solito andiamo a trovare i miei nonni nel fine settimana.",
+            "focus": "at the weekend",
+            "distractors": [
+              "in the weekend",
+              "on weekend"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-prepositions-time-3",
+            "text": "My birthday is on 3 May.",
+            "translation": "Il mio compleanno è il 3 maggio.",
+            "focus": "on 3 May",
+            "distractors": [
+              "in 3 May",
+              "at 3 May"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-prepositions-time-4",
+            "text": "I'll see you on Monday.",
+            "translation": "Ci vediamo lunedì.",
+            "focus": "on Monday",
+            "distractors": [
+              "in Monday",
+              "at Monday"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-prepositions-time-5",
+            "text": "It's very cold here in January.",
+            "translation": "Qui a gennaio fa molto freddo.",
+            "focus": "in January",
+            "distractors": [
+              "on January",
+              "at January"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-prepositions-time-6",
+            "text": "I always drink a coffee in the morning.",
+            "translation": "La mattina bevo sempre un caffè.",
+            "focus": "in the morning",
+            "distractors": [
+              "on the morning",
+              "at the morning"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-prepositions-time-7",
+            "text": "I don't like walking home alone at night.",
+            "translation": "Non mi piace tornare a casa a piedi da solo di notte.",
+            "focus": "at night",
+            "distractors": [
+              "in night",
+              "on night"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-prepositions-time-8",
+            "text": "We're going to Italy next summer.",
+            "translation": "La prossima estate andiamo in Italia.",
+            "focus": "next summer",
+            "distractors": [
+              "in next summer",
+              "on next summer"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "at",
+          "on",
+          "in",
+          "weekend",
+          "night",
+          "morning",
+          "next"
+        ]
+      }
+    },
+    {
+      "row": 22,
+      "label": "Numeri, date e ore",
+      "lesson": {
+        "id": "a1-numbers-time",
+        "level": "a1",
+        "title": "Numeri, date e ore: the third of May, half past two",
+        "summary": "Gli ordinali finiscono quasi tutti in -th, tranne first, second, third. La data britannica: 3 May, che si legge the third of May; 03/05 è il 3 maggio. L’ora: half past two (le due e mezza), quarter to six, ten past nine. Numeri: two hundred and fifty; anni: nineteen ninety-nine.",
+        "pattern": [
+          "ordinale: first, second, third, fourth ... twenty-first, twenty-second",
+          "data: 3 May, si legge the third of May; ora: ten past nine, half past two, quarter to six",
+          "numero: two hundred and fifty; anno: nineteen ninety-nine, twenty twenty-four"
+        ],
+        "body": [
+          "I numeri cardinali (cardinal numbers) li conosci già: one, two, three ... twenty, twenty-one. Come in italiano, le decine vengono prima delle unità, ma l’inglese le separa con un trattino: twenty-one (ventuno), ninety-nine (novantanove). Nei numeri grandi l’inglese britannico mette and dopo hundred: two hundred and fifty (duecentocinquanta), three thousand four hundred and twelve (tremilaquattrocentododici). Hundred e thousand non prendono la -s dopo un numero: two hundred, non two hundreds. Attenzione anche alla punteggiatura, che è al contrario dell’italiano: l’inglese usa il punto per i decimali e la virgola per le migliaia, quindi 3.5 (in italiano 3,5; si legge three point five) e 2,500 (in italiano 2.500). La maggior parte degli ordinali (ordinal numbers) si forma con -th: fourth (quarto), seventh, tenth, twentieth. Sono irregolari first (primo), second (secondo) e third (terzo), anche nei numeri composti: twenty-first (ventunesimo), thirty-second, forty-third. I piani si contano con gli ordinali: on the third floor (al terzo piano).",
+          "Nel Regno Unito la data si scrive di solito 3 May o 3rd May e si legge the third of May o May the third. Qui c’è una differenza con l’italiano: tu dici «il tre maggio» con il numero cardinale (solo per il primo del mese usi l’ordinale, «il primo maggio»), l’inglese invece usa sempre l’ordinale: the third of May. L’ordine in cifre è come in Italia: giorno, mese, anno, quindi 03/05 è il 3 maggio. Nell’inglese americano il mese viene prima, e lì 03/05 è il 5 marzo: fai attenzione ai moduli americani. Gli anni si leggono a coppie di cifre: 1999 è nineteen ninety-nine, 1984 nineteen eighty-four, 2024 twenty twenty-four, non come l’italiano «millenovecentonovantanove». Per gli anni dal 2000 al 2009 si dice two thousand, two thousand and five e così via.",
+          "Per l’ora esatta dici o'clock: at five o'clock (alle cinque in punto). I minuti dopo l’ora si contano con past (e), quelli prima con to (meno): ten past nine (le nove e dieci), quarter past four (le quattro e un quarto), quarter to six (le sei meno un quarto), twenty to eight (le otto meno venti). Nota l’ordine: l’inglese dice prima i minuti e poi l’ora, quindi «le nove e dieci» non è nine and ten. E dove l’italiano dice «sono le sei», al plurale, l’inglese dice it's: It's quarter to six. La mezz’ora per te è facile: half past two (letteralmente mezza dopo le due) è le due e mezza, come in italiano. Nel Regno Unito sentirai spesso la forma breve half two, che vuol dire anche lei le due e mezza. Gli orari dei treni e gli orologi digitali si leggono come numeri: 14.30 è fourteen thirty."
+        ],
+        "examples": [
+          {
+            "id": "a1-numbers-time-1",
+            "text": "The train leaves at half past two.",
+            "translation": "Il treno parte alle due e mezza.",
+            "focus": "half past",
+            "distractors": [
+              "half to",
+              "half before"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-numbers-time-2",
+            "text": "It's quarter to six.",
+            "translation": "Sono le sei meno un quarto.",
+            "focus": "quarter to",
+            "distractors": [
+              "quarter before",
+              "a quarter for"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-numbers-time-3",
+            "text": "The meeting is at ten past nine.",
+            "translation": "La riunione è alle nove e dieci.",
+            "focus": "ten past nine",
+            "distractors": [
+              "ten over nine",
+              "nine and ten"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-numbers-time-4",
+            "text": "The shop closes at five o'clock.",
+            "translation": "Il negozio chiude alle cinque.",
+            "focus": "o'clock",
+            "distractors": [
+              "hours",
+              "clock",
+              "o'clocks"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-numbers-time-5",
+            "text": "My flat is on the third floor.",
+            "translation": "Il mio appartamento è al terzo piano.",
+            "focus": "third",
+            "distractors": [
+              "three",
+              "threeth",
+              "thirdth"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-numbers-time-6",
+            "text": "Her birthday is on the twenty-first of June.",
+            "translation": "Il suo compleanno è il ventuno giugno.",
+            "focus": "twenty-first",
+            "distractors": [
+              "twenty-one",
+              "twenty-oneth",
+              "twenty-firsth"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-numbers-time-7",
+            "text": "The tickets cost two hundred and fifty pounds.",
+            "translation": "I biglietti costano duecentocinquanta sterline.",
+            "focus": "hundred and fifty",
+            "distractors": [
+              "hundreds and fifty",
+              "hundreds fifty"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-numbers-time-8",
+            "text": "In Britain, 03/05 is the third of May.",
+            "translation": "Nel Regno Unito, 03/05 è il tre maggio.",
+            "focus": "third of May",
+            "distractors": [
+              "fifth of March",
+              "third of March"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "hundred",
+          "first",
+          "third",
+          "half",
+          "past",
+          "quarter",
+          "o'clock"
+        ]
+      }
+    },
+    {
+      "row": 23,
+      "label": "Nomi numerabili e non numerabili",
+      "lesson": {
+        "id": "a1-countable",
+        "level": "a1",
+        "title": "Nomi numerabili e non numerabili: some advice, not an advice",
+        "summary": "I nomi numerabili hanno a e il plurale (a chair, two chairs). I non numerabili come water, money, information, advice, news, furniture, luggage, homework e bread non hanno né a né plurale: some advice, a piece of advice. News vuole il verbo al singolare.",
+        "pattern": [
+          "numerabile: a chair, two chairs; non numerabile: water, some information (non an information, informations)",
+          "quantità: a piece of advice, a cup of tea, a bottle of water",
+          "news + singolare: The news is good."
+        ],
+        "body": [
+          "I nomi inglesi sono numerabili (countable) o non numerabili (uncountable); alcuni, come coffee, possono essere tutte e due le cose (coffee, il caffè come bevanda; a coffee, un caffè, una tazzina). I numerabili indicano cose che si contano una per una; hanno a o an e il plurale: a chair (una sedia), two chairs (due sedie), an apple (una mela), three apples. I non numerabili indicano sostanze, liquidi e cose astratte che non si contano: water (acqua), money (denaro, soldi), music (musica), milk (latte). Non hanno a né plurale, e il verbo va al singolare: The water is cold (l’acqua è fredda). Attenzione a money: «i soldi» in italiano è plurale, ma money vuole il singolare: The money is on the table (i soldi sono sul tavolo), non The money are. Davanti a loro vanno parole come some (un po’ di, del), a lot of (molto) oppure niente.",
+          "Il difficile sono le parole che in italiano si contano e in inglese no. Le più importanti: information (informazione, informazioni), advice (consiglio, consigli), news (notizia, notizie), furniture (mobili), homework (compiti), bread (pane), work (lavoro) e travel (il viaggiare in generale; un singolo viaggio è a trip o a journey, non a travel). Quindi dici some information (delle informazioni), non an information né informations, e some good advice (dei buoni consigli), non an advice né advices. Furniture è una trappola per te, perché in italiano dici «i mobili», al plurale: some new furniture (dei mobili nuovi), non furnitures. Lo stesso vale per i compiti: a lot of homework (tanti compiti), senza -s. E se in panetteria compri «un pane», in inglese compri a loaf of bread o semplicemente some bread, non a bread. Anche luggage (bagagli) non ha plurale, anche se in italiano dici spesso «i bagagli»: le singole valigie sono pieces of luggage o bags, non luggages.",
+          "Quando vuoi contare un’unità, metti davanti una parola numerabile: a piece of advice (un consiglio), a piece of information (un’informazione), a piece of furniture (un mobile), a cup of tea (una tazza di tè), a glass of water (un bicchiere d’acqua), a bottle of milk (una bottiglia di latte). Fai particolare attenzione a news. In italiano dici «le notizie», al plurale, ma news, anche se finisce in -s, è singolare e non numerabile. Si dice The news is good (le notizie sono buone) e The news isn't good, mai The news are. Anche luggage vuole il verbo al singolare: My luggage is heavy (i miei bagagli sono pesanti)."
+        ],
+        "examples": [
+          {
+            "id": "a1-countable-1",
+            "text": "Can you give me some information about the trains?",
+            "translation": "Mi puoi dare qualche informazione sui treni?",
+            "focus": "some information",
+            "distractors": [
+              "an information",
+              "some informations"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-countable-2",
+            "text": "My dad gave me a good piece of advice.",
+            "translation": "Mio padre mi ha dato un buon consiglio.",
+            "focus": "piece of advice",
+            "distractors": [
+              "advice",
+              "advices"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-countable-3",
+            "text": "I'm afraid the news isn't good.",
+            "translation": "Purtroppo le notizie non sono buone.",
+            "focus": "news isn't",
+            "distractors": [
+              "news aren't",
+              "newses aren't"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-countable-4",
+            "text": "We need some new furniture for the living room.",
+            "translation": "Ci servono dei mobili nuovi per il soggiorno.",
+            "focus": "some new furniture",
+            "distractors": [
+              "a new furniture",
+              "some new furnitures"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-countable-5",
+            "text": "My luggage is very heavy.",
+            "translation": "I miei bagagli sono molto pesanti.",
+            "focus": "luggage is",
+            "distractors": [
+              "luggages are",
+              "luggage are"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-countable-6",
+            "text": "Can you get some bread on the way home?",
+            "translation": "Puoi prendere del pane tornando a casa?",
+            "focus": "some bread",
+            "distractors": [
+              "a bread",
+              "some breads"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-countable-7",
+            "text": "We've got a lot of homework this week.",
+            "translation": "Questa settimana abbiamo un sacco di compiti.",
+            "focus": "homework",
+            "distractors": [
+              "homeworks",
+              "a homework"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-countable-8",
+            "text": "There are three chairs in the kitchen.",
+            "translation": "In cucina ci sono tre sedie.",
+            "focus": "chairs",
+            "distractors": [
+              "chair",
+              "chair's"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "information",
+          "advice",
+          "news",
+          "furniture",
+          "luggage",
+          "homework",
+          "bread",
+          "piece"
+        ]
+      }
+    },
+    {
+      "row": 24,
+      "label": "some e any",
+      "lesson": {
+        "id": "a1-some-any",
+        "level": "a1",
+        "title": "some e any: I've got some eggs, I haven't got any milk",
+        "summary": "Some va nelle frasi affermative, any nelle negative e nelle domande: I've got some eggs, I haven't got any milk, Have you got any brothers? Nelle offerte e nelle richieste anche la domanda vuole some: Would you like some tea? Tutti e due vanno davanti a plurali e non numerabili.",
+        "pattern": [
+          "affermativa: some + plurale o non numerabile: I've got some eggs. There's some cheese.",
+          "negativa e domanda: any: I haven't got any milk. Have you got any brothers?",
+          "offerta e richiesta: some: Would you like some tea? Can I have some water?"
+        ],
+        "body": [
+          "Some e any vanno davanti a un plurale o a un nome non numerabile e indicano una quantità non precisa, come il partitivo italiano (del, della, dei, delle) o un po’ di, qualche. In italiano spesso non metti niente (c’è formaggio, non ho latte, hai fratelli?), in inglese di solito ci va some o any. Nelle frasi affermative usi some: I've got some eggs (ho delle uova), There's some cheese on the table (c’è del formaggio sul tavolo). Nelle negative e nelle domande usi any: I haven't got any milk (non ho latte), There aren't any shops (non ci sono negozi), Have you got any brothers or sisters? (hai fratelli o sorelle?). Con questo significato nessuno dei due va davanti a un numerabile singolare; lì ti serve a: I've got a sister (ho una sorella).",
+          "Un’eccezione importante: nelle offerte e nelle richieste some va anche nella domanda, perché ti aspetti o speri un sì. Would you like some tea? (vuoi del tè?) è un’offerta, Can I have some water, please? (posso avere un po’ d’acqua, per favore?) è una richiesta. Con any sembrerebbe che tu ti aspettassi un no.",
+          "La grande trappola per chi parla italiano è la doppia negazione. L’italiano la usa normalmente: non ho niente, non vedo nessuno, non c’è nessun problema. In inglese standard basta una sola negazione per frase. «Non ho latte» si dice con not + any: I haven't got any milk. Se usi no (nessun, nessuna), il verbo resta affermativo: There's no sugar in my coffee (nel mio caffè non c’è zucchero). I haven't got no milk è sbagliato, perché contiene due negazioni. None (nessuno, niente) sta da solo, senza un nome dopo: Have you got any milk? No, none at all (hai del latte? No, per niente). Di no e none si parlerà ancora in una lezione successiva sulle parole di quantità."
+        ],
+        "examples": [
+          {
+            "id": "a1-some-any-1",
+            "text": "I've got some eggs in the fridge.",
+            "translation": "Ho delle uova in frigo.",
+            "focus": "some",
+            "distractors": [
+              "any",
+              "a"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-some-any-2",
+            "text": "I haven't got any milk.",
+            "translation": "Non ho latte.",
+            "focus": "any",
+            "distractors": [
+              "some",
+              "no"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-some-any-3",
+            "text": "Have you got any brothers or sisters?",
+            "translation": "Hai fratelli o sorelle?",
+            "focus": "any",
+            "distractors": [
+              "a",
+              "one"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-some-any-4",
+            "text": "There aren't any shops in our village.",
+            "translation": "Nel nostro paese non ci sono negozi.",
+            "focus": "any",
+            "distractors": [
+              "some",
+              "no"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-some-any-5",
+            "text": "There's some cheese on the table.",
+            "translation": "C’è del formaggio sul tavolo.",
+            "focus": "some",
+            "distractors": [
+              "any",
+              "many"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-some-any-6",
+            "text": "Would you like some tea?",
+            "translation": "Vuoi del tè?",
+            "focus": "some",
+            "distractors": [
+              "many",
+              "an"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-some-any-7",
+            "text": "Can I have some water, please?",
+            "translation": "Posso avere un po’ d’acqua, per favore?",
+            "focus": "some",
+            "distractors": [
+              "an",
+              "many"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-some-any-8",
+            "text": "There's no sugar in my coffee.",
+            "translation": "Nel mio caffè non c’è zucchero.",
+            "focus": "no",
+            "distractors": [
+              "not",
+              "none"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "some",
+          "any",
+          "no",
+          "none"
+        ]
+      }
+    },
+    {
+      "row": 25,
+      "label": "much, many e a lot of",
+      "lesson": {
+        "id": "a1-much-many",
+        "level": "a1",
+        "title": "Quantità: much, many e a lot of",
+        "summary": "Many va davanti al plurale, much davanti ai non numerabili, soprattutto nelle domande e nelle negative: How many children? I don't drink much coffee. Nelle affermative dici a lot of o lots of: We've got a lot of time. A lot sta anche da solo: I like it a lot.",
+        "pattern": [
+          "many + plurale, much + non numerabile: How many children? How much money? not many people, not much coffee",
+          "affermativa: a lot of / lots of + plurale o non numerabile: We've got a lot of time.",
+          "da solo, alla fine: I like it a lot."
+        ],
+        "body": [
+          "L’italiano molto, molta, molti, molte ha in inglese tre equivalenti, che non cambiano per genere. Many (molti, molte) va davanti ai nomi numerabili al plurale: many people (molta gente), many children (molti bambini). Much (molto, molta) va davanti ai nomi non numerabili: much time (molto tempo), much money (molti soldi). Quello che decide non è il genere, ma se la cosa si conta o no. Nota che people è plurale: many people, There aren't many people, anche se in italiano dici «molta gente», al singolare. Per chiedere la quantità ci sono forme fisse, e tutte e due corrispondono all’italiano quanto: How many children have they got? (quanti figli hanno?) e How much money do you need? (quanti soldi ti servono?). Con How much chiedi anche il prezzo: How much is it? (quanto costa?).",
+          "Much e many si usano soprattutto nelle domande e nelle frasi negative: I don't drink much coffee (non bevo molto caffè), There aren't many people here (qui non c’è molta gente). Nelle affermative, soprattutto much suona rigido o sbagliato, anche se in italiano dici «molto» senza problemi; lì dici a lot of o, in modo più colloquiale, lots of (molto, tanti), sia davanti al plurale sia davanti ai non numerabili: We've got a lot of time (abbiamo molto tempo), non We've got much time; She's got lots of friends (ha tanti amici). Non dimenticare of: a lot of coffee, non a lot coffee.",
+          "Senza nome, a lot sta da solo, di solito alla fine della frase: I like this song a lot (questa canzone mi piace molto). L’italiano «mi piace molto» non si traduce con very, che va solo davanti ad aggettivi e avverbi: I very like it è sbagliato, mentre I like it very much è corretto. Too much e too many significano troppo e troppi: too much sugar (troppo zucchero), too many sweets (troppe caramelle). Ne riparleremo in una lezione successiva."
+        ],
+        "examples": [
+          {
+            "id": "a1-much-many-1",
+            "text": "How many children have they got?",
+            "translation": "Quanti figli hanno?",
+            "focus": "many",
+            "distractors": [
+              "much",
+              "lot"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-much-many-2",
+            "text": "How much money do you need?",
+            "translation": "Quanti soldi ti servono?",
+            "focus": "much",
+            "distractors": [
+              "many",
+              "lot"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-much-many-3",
+            "text": "We've got a lot of time.",
+            "translation": "Abbiamo molto tempo.",
+            "focus": "a lot of",
+            "distractors": [
+              "much",
+              "many"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-much-many-4",
+            "text": "I don't drink much coffee.",
+            "translation": "Non bevo molto caffè.",
+            "focus": "much",
+            "distractors": [
+              "many",
+              "a lot"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-much-many-5",
+            "text": "There aren't many people here today.",
+            "translation": "Oggi qui non c’è molta gente.",
+            "focus": "many",
+            "distractors": [
+              "much",
+              "a lot"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-much-many-6",
+            "text": "She's got lots of friends in London.",
+            "translation": "Ha tanti amici a Londra.",
+            "focus": "lots of",
+            "distractors": [
+              "much",
+              "lot of"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-much-many-7",
+            "text": "I like this song a lot.",
+            "translation": "Questa canzone mi piace molto.",
+            "focus": "a lot",
+            "distractors": [
+              "much",
+              "very"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-much-many-8",
+            "text": "Don't eat too many sweets.",
+            "translation": "Non mangiare troppe caramelle.",
+            "focus": "too many",
+            "distractors": [
+              "too much",
+              "to many"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "much",
+          "many",
+          "lot"
+        ]
+      }
+    },
+    {
+      "row": 26,
+      "label": "I like e I would like",
+      "lesson": {
+        "id": "a1-like-would-like",
+        "level": "a1",
+        "title": "Gusti e desideri: I like swimming, I'd like a coffee",
+        "summary": "Con like, love, hate ed enjoy + -ing dici che cosa ti piace o non ti piace fare in generale: I like swimming. Con would like, abbreviato I'd like, dici che cosa vuoi adesso: I'd like a coffee, I'd like to go. Would you like...? è un’offerta, Do you like...? chiede i gusti.",
+        "pattern": [
+          "in generale: like, love, hate, enjoy + -ing o nome: I like swimming. Do you like football?",
+          "desiderio adesso: would like (I'd like) + nome o to + verbo: I'd like a coffee. I'd like to go.",
+          "offerta: Would you like a biscuit?"
+        ],
+        "body": [
+          "Con like (piacere), love (amare, piacere moltissimo), hate (odiare, detestare) ed enjoy (godersi, divertirsi a) dici che cosa ti piace o non ti piace in generale, sempre o spesso. Attenzione alla costruzione: in italiano la cosa è il soggetto (il calcio mi piace), in inglese il soggetto è la persona: I like football (mi piace il calcio), non Football likes me. Dopo viene un nome o un verbo in -ing: I like swimming (mi piace nuotare), My brother hates getting up early (mio fratello odia alzarsi presto). Dove l’italiano mette l’infinito (nuotare, alzarsi), l’inglese mette quasi sempre la forma in -ing. Dopo like, love e hate è possibile anche to + verbo (I like to swim), dopo enjoy invece solo -ing: We enjoy cooking (ci piace cucinare), non enjoy to cook.",
+          "Would like, quasi sempre abbreviato in I'd like, è cortese e corrisponde al condizionale italiano vorrei o mi piacerebbe. Indica un desiderio adesso, in questo momento. Dopo viene un nome o to + forma base del verbo: I'd like a coffee, please (vorrei un caffè, per favore), I'd like to go home (vorrei andare a casa). Al bar non dire mai I like a coffee, perché vuol dire «mi piace il caffè» in generale. Anche I want (voglio) è possibile, ma come in italiano spesso suona troppo diretto.",
+          "Nelle domande la differenza è altrettanto importante. Do you like football? (ti piace il calcio?) chiede un gusto, e la risposta è Yes, I do o No, I don't. Would you like a biscuit? (vuoi un biscotto?) è un’offerta, e la risposta è Yes, please o No, thank you. L’italiano «vuoi...?» per offrire qualcosa si dice quindi Would you like...?, non Do you like...?; Do you want...? si sente tra amici, ma Would you like...? è la forma normale e più gentile. E siccome la domanda inglese ha bisogno di do, non dire You like football? né Like you football?"
+        ],
+        "examples": [
+          {
+            "id": "a1-like-would-like-1",
+            "text": "I like swimming in the sea.",
+            "translation": "Mi piace nuotare in mare.",
+            "focus": "swimming",
+            "distractors": [
+              "swim",
+              "to swimming"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-like-would-like-2",
+            "text": "I'd like a coffee, please.",
+            "translation": "Vorrei un caffè, per favore.",
+            "focus": "I'd like",
+            "distractors": [
+              "I like",
+              "I'm like"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-like-would-like-3",
+            "text": "I'd like to go home now.",
+            "translation": "Adesso vorrei andare a casa.",
+            "focus": "to go",
+            "distractors": [
+              "go",
+              "going"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-like-would-like-4",
+            "text": "Would you like a biscuit?",
+            "translation": "Vuoi un biscotto?",
+            "focus": "Would you like",
+            "distractors": [
+              "Will you like",
+              "Are you like"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-like-would-like-5",
+            "text": "Do you like football?",
+            "translation": "Ti piace il calcio?",
+            "focus": "Do you like",
+            "distractors": [
+              "Are you like",
+              "Like you"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-like-would-like-6",
+            "text": "My brother hates getting up early.",
+            "translation": "Mio fratello odia alzarsi presto.",
+            "focus": "getting",
+            "distractors": [
+              "get",
+              "to getting"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-like-would-like-7",
+            "text": "We really enjoy cooking together.",
+            "translation": "Ci piace davvero tanto cucinare insieme.",
+            "focus": "cooking",
+            "distractors": [
+              "to cook",
+              "cook"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-like-would-like-8",
+            "text": "She loves reading in bed.",
+            "translation": "Adora leggere a letto.",
+            "focus": "reading",
+            "distractors": [
+              "read",
+              "reads"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "like",
+          "love",
+          "hate",
+          "enjoy",
+          "would"
+        ]
+      }
+    },
+    {
+      "row": 27,
+      "label": "Passato di be: was e were",
+      "lesson": {
+        "id": "a1-past-be",
+        "level": "a1",
+        "title": "Il passato di be: was e were",
+        "summary": "Il passato di be è was con I, he, she, it e were con you, we, they. Negativo: wasn't, weren't. Nella domanda was o were va davanti: Were you at home? Yes, I was. In più there was, there were e Where were you born?",
+        "pattern": [
+          "I, he, she, it was / wasn't; you, we, they were / weren't",
+          "domanda: Were you at home? Yes, I was. / No, I wasn't.",
+          "there was + singolare, there were + plurale; Where were you born? I was born in Leeds."
+        ],
+        "body": [
+          "Il verbo be (essere) ha nel past simple (passato semplice) due forme: was con I, he, she e it, were con you, we e they. I was at home (ero a casa, sono stato a casa), She was ill (era malata), We were tired (eravamo stanchi), They were in London (erano a Londra). Dove l’italiano sceglie tra imperfetto e passato prossimo (ero, sono stato), l’inglese usa sempre was o were quando il fatto appartiene a un momento concluso del passato, per esempio con yesterday (ieri) o last night (ieri sera). Il soggetto non si può omettere: «ero stanco» è I was tired, non Was tired. La negazione prende not, nel parlato quasi sempre in forma breve: wasn't, weren't. The shops weren't open (i negozi non erano aperti), It wasn't my fault (non è stata colpa mia).",
+          "Nella domanda soggetto e verbo si scambiano di posto, e do non serve: Were you at the party? (eri alla festa?), Was it expensive? (era caro?). In italiano la domanda si riconosce dall’intonazione, in inglese dall’ordine delle parole. La risposta breve ripete was o were: Yes, I was. No, it wasn't. Per «c’era» e «c’erano» usi there was davanti a un singolare o a un non numerabile e there were davanti a un plurale: There was a problem (c’era un problema), There were twenty people (c’erano venti persone). Qui l’inglese funziona come l’italiano, che distingue anche lui c’era e c’erano.",
+          "Nascere in inglese si dice con be (to be born), e siccome la nascita è già avvenuta va al passato: I was born in Leeds (sono nato a Leeds), Where were you born? (dove sei nato?). L’italiano «sono nato» contiene sono, il presente di essere, e per questo chi parla italiano dice spesso I am born o Where are you born?: sono errori tipici. Anche did qui non va: Where did you born? è sbagliato."
+        ],
+        "examples": [
+          {
+            "id": "a1-past-be-1",
+            "text": "I was at home yesterday.",
+            "translation": "Ieri ero a casa.",
+            "focus": "was",
+            "distractors": [
+              "were",
+              "am"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-past-be-2",
+            "text": "We were very tired after the trip.",
+            "translation": "Dopo il viaggio eravamo molto stanchi.",
+            "focus": "were",
+            "distractors": [
+              "was",
+              "been"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-past-be-3",
+            "text": "The shops weren't open on Sunday.",
+            "translation": "Domenica i negozi non erano aperti.",
+            "focus": "weren't",
+            "distractors": [
+              "wasn't",
+              "not were"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-past-be-4",
+            "text": "Were you at the party last night? Yes, I was.",
+            "translation": "Eri alla festa ieri sera? Sì, c’ero.",
+            "focus": "Were",
+            "distractors": [
+              "Was",
+              "Did"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-past-be-5",
+            "text": "There were twenty people at the meeting.",
+            "translation": "Alla riunione c’erano venti persone.",
+            "focus": "There were",
+            "distractors": [
+              "There was",
+              "It were"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-past-be-6",
+            "text": "Where were you born?",
+            "translation": "Dove sei nato?",
+            "focus": "were you born",
+            "distractors": [
+              "did you born",
+              "are you born"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-past-be-7",
+            "text": "It wasn't my fault.",
+            "translation": "Non è stata colpa mia.",
+            "focus": "wasn't",
+            "distractors": [
+              "weren't",
+              "didn't"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "be",
+          "born",
+          "there"
+        ]
+      }
+    },
+    {
+      "row": 28,
+      "label": "Past simple: I worked",
+      "lesson": {
+        "id": "a1-past-simple-regular",
+        "level": "a1",
+        "title": "Il past simple dei verbi regolari: I worked",
+        "summary": "Il past simple dei verbi regolari finisce in -ed per tutte le persone: I worked, she lived, we stopped, they studied. Si usa per un momento concluso del passato (yesterday, last week, in 2010, two days ago), anche dove in italiano usi il passato prossimo.",
+        "pattern": [
+          "verbo + -ed per tutte le persone: I worked, she worked, they worked",
+          "ortografia: live → lived, stop → stopped, study → studied, play → played",
+          "con yesterday, last week, in 2010, two days ago: I worked late yesterday."
+        ],
+        "body": [
+          "Il past simple (passato semplice) è il tempo normale per parlare del passato in inglese. Ai verbi regolari aggiungi -ed, e la forma è uguale per tutte le persone: I worked (ho lavorato, lavorai), she worked, they worked. Dove l’italiano ha sei forme diverse (ho lavorato, hai lavorato, ha lavorato...), l’inglese ne ha una sola, e per questo il soggetto non si può omettere. Non c’è nemmeno la -s di he, she, it del presente. Per l’ortografia ci sono poche regole. Se il verbo finisce in -e, aggiungi solo -d: live (abitare, vivere) diventa lived, move (trasferirsi) diventa moved. Se finisce con una sola vocale accentata più una sola consonante, la consonante raddoppia: stop (fermarsi) diventa stopped, plan (pianificare) diventa planned. Nell’inglese britannico raddoppia anche la l dopo una vocale non accentata: travel (viaggiare) diventa travelled, in americano traveled. Dopo consonante + -y, la -y diventa -ied: study (studiare) diventa studied. Dopo vocale + -y, la -y resta: play (giocare) diventa played.",
+          "Attenzione alla pronuncia: -ed è una sillaba a parte solo dopo t e d (wanted, needed). Negli altri casi si sente solo una t o una d, quindi worked ha una sola sillaba, come workt, e non si dice work-ed né workeda, con una vocale aggiunta alla fine.",
+          "Il past simple si usa quando l’azione è avvenuta in un momento concluso del passato. Le parole tipiche sono yesterday (ieri), last week (la settimana scorsa), last night (ieri sera), in 2010 (nel 2010) e ago (fa): two days ago (due giorni fa), a year ago (un anno fa). Ago va dopo l’espressione di tempo, proprio come «fa» in italiano: due giorni fa.",
+          "Qui c’è l’errore più frequente di chi parla italiano. Nell’italiano parlato racconti quasi sempre con il passato prossimo: «Ieri ho lavorato fino a tardi». Il present perfect inglese (I have worked) somiglia al passato prossimo nella forma, ma non può stare con un’indicazione di tempo concluso. Con yesterday, last week o ago non va mai il present perfect, ma il past simple: I worked late yesterday, non I have worked late yesterday. Anche quando racconti una storia usi il past simple frase dopo frase: I phoned my mum and we talked for an hour (ho telefonato a mia madre e abbiamo parlato per un’ora). Quando il present perfect è giusto lo vedrai in una lezione successiva."
+        ],
+        "examples": [
+          {
+            "id": "a1-past-simple-regular-1",
+            "text": "I worked late yesterday.",
+            "translation": "Ieri ho lavorato fino a tardi.",
+            "focus": "worked",
+            "distractors": [
+              "work",
+              "have worked"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-past-simple-regular-2",
+            "text": "We lived in Manchester for five years.",
+            "translation": "Abbiamo abitato a Manchester per cinque anni.",
+            "focus": "lived",
+            "distractors": [
+              "liveed",
+              "livd"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-past-simple-regular-3",
+            "text": "The bus stopped outside the station.",
+            "translation": "L’autobus si è fermato davanti alla stazione.",
+            "focus": "stopped",
+            "distractors": [
+              "stoped",
+              "stopt"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-past-simple-regular-4",
+            "text": "She studied French at university.",
+            "translation": "Ha studiato francese all’università.",
+            "focus": "studied",
+            "distractors": [
+              "studyed",
+              "studed"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-past-simple-regular-5",
+            "text": "The children played in the garden all afternoon.",
+            "translation": "I bambini hanno giocato in giardino tutto il pomeriggio.",
+            "focus": "played",
+            "distractors": [
+              "plaied",
+              "plaid"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-past-simple-regular-6",
+            "text": "My grandparents moved to Spain two years ago.",
+            "translation": "I miei nonni si sono trasferiti in Spagna due anni fa.",
+            "focus": "moved",
+            "distractors": [
+              "have moved",
+              "move"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-past-simple-regular-7",
+            "text": "I phoned my mum last night and we talked for an hour.",
+            "translation": "Ieri sera ho telefonato a mia madre e abbiamo parlato per un’ora.",
+            "focus": "talked",
+            "distractors": [
+              "have talked",
+              "talk"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "work",
+          "live",
+          "stop",
+          "study",
+          "play",
+          "ago",
+          "yesterday"
+        ]
+      }
+    },
+    {
+      "row": 29,
+      "label": "Past simple: went, saw, did",
+      "lesson": {
+        "id": "a1-past-simple-irregular",
+        "level": "a1",
+        "title": "Il past simple dei verbi irregolari: went, saw, did",
+        "summary": "Molti verbi frequenti hanno un passato irregolare: go/went, have/had, see/saw, do/did, make/made, get/got, come/came, take/took, say/said, buy/bought. Nelle domande e nelle negative va did o didn't con la forma base: Did you go? I didn't see her.",
+        "pattern": [
+          "irregolare: go → went, see → saw, buy → bought, take → took, say → said",
+          "domanda: Did + soggetto + forma base: Did you buy any bread? Yes, I did.",
+          "negativa: didn't + forma base: I didn't see her (non I didn't saw her)."
+        ],
+        "body": [
+          "La maggior parte dei verbi forma il past simple con -ed, ma proprio i più frequenti sono irregolari e vanno imparati a memoria, come in italiano essere, fui. I più importanti: go (andare) diventa went, have (avere) had, see (vedere) saw, do (fare) did, make (fare, fabbricare) made, get (prendere, ricevere, ottenere) got, come (venire) came, take (prendere) took, say (dire) said e buy (comprare) bought. Nota che l’italiano fare si divide tra do e make. Anche queste forme sono uguali per tutte le persone: I went, she went, they went. We went to the beach on Saturday (sabato siamo andati al mare). Come per i verbi regolari, con un momento concluso del passato va il past simple, non il present perfect: We have gone to the beach on Saturday è sbagliato.",
+          "Le domande e le negative si formano con did (il passato di do) e la forma base, cioè l’infinito senza to. Il passato c’è già in did, quindi il verbo principale non cambia: Did you buy any bread? (hai comprato il pane?), non Did you bought. I didn't see her (non l’ho vista), non I didn't saw her. Lo stesso vale per i verbi regolari: Did you work? I didn't work. In italiano basta l’intonazione (hai comprato il pane?), quindi è facile dimenticare did o mettere il passato due volte, in did e nel verbo principale. Questo doppio passato è l’errore più frequente di questa lezione: dopo did e didn't controlla sempre che ci sia la forma base.",
+          "La risposta breve ripete solo did o didn't: Did you have a nice weekend? Yes, I did (hai passato un bel fine settimana? Sì). No, I didn't. Un Yes da solo è possibile, ma suona brusco; Yes, I had è sbagliato."
+        ],
+        "examples": [
+          {
+            "id": "a1-past-simple-irregular-1",
+            "text": "We went to the beach on Saturday.",
+            "translation": "Sabato siamo andati al mare.",
+            "focus": "went",
+            "distractors": [
+              "goed",
+              "have gone"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-past-simple-irregular-2",
+            "text": "I saw your sister in town yesterday.",
+            "translation": "Ieri ho visto tua sorella in centro.",
+            "focus": "saw",
+            "distractors": [
+              "seed",
+              "seen"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-past-simple-irregular-3",
+            "text": "Did you buy any bread?",
+            "translation": "Hai comprato il pane?",
+            "focus": "buy",
+            "distractors": [
+              "bought",
+              "buyed"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-past-simple-irregular-4",
+            "text": "I didn't see her at the party.",
+            "translation": "Non l’ho vista alla festa.",
+            "focus": "see",
+            "distractors": [
+              "saw",
+              "seen"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-past-simple-irregular-5",
+            "text": "He made a cake for her birthday.",
+            "translation": "Ha fatto una torta per il suo compleanno.",
+            "focus": "made",
+            "distractors": [
+              "maked",
+              "make"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-past-simple-irregular-6",
+            "text": "She took the train to Glasgow.",
+            "translation": "Ha preso il treno per Glasgow.",
+            "focus": "took",
+            "distractors": [
+              "taked",
+              "take"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-past-simple-irregular-7",
+            "text": "Did you have a nice weekend? Yes, I did.",
+            "translation": "Hai passato un bel fine settimana? Sì.",
+            "focus": "did",
+            "distractors": [
+              "had",
+              "do"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-past-simple-irregular-8",
+            "text": "They came home late and said nothing.",
+            "translation": "Sono tornati a casa tardi e non hanno detto niente.",
+            "focus": "said",
+            "distractors": [
+              "sayed",
+              "sayd"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "go",
+          "see",
+          "buy",
+          "do",
+          "make",
+          "take",
+          "have",
+          "get",
+          "come",
+          "say"
+        ]
+      }
+    },
+    {
+      "row": 30,
+      "label": "Ordine delle parole: soggetto, verbo, oggetto",
+      "lesson": {
+        "id": "a1-word-order",
+        "level": "a1",
+        "title": "L’ordine delle parole: soggetto, verbo, oggetto",
+        "summary": "La frase inglese ha un ordine fisso (soggetto, verbo, oggetto): The dog bit the man. Il soggetto non si omette e sta davanti al verbo, anche dopo un’espressione di tempo (Yesterday I went home) e nella subordinata (because I was tired). Modo, luogo e tempo vanno di solito alla fine.",
+        "pattern": [
+          "soggetto + verbo + oggetto: She speaks English very well.",
+          "tempo all’inizio, ordine invariato: Yesterday I went home early.",
+          "subordinata come la principale: because I was tired; that he lives in Cardiff"
+        ],
+        "body": [
+          "In italiano puoi spostare abbastanza liberamente le parti della frase, per esempio per mettere in risalto qualcosa: il calcio non mi piace, l’ha morso il cane. In inglese l’ordine porta il significato: The dog bit the man (il cane ha morso l’uomo) e The man bit the dog (l’uomo ha morso il cane) dicono cose diverse. L’ordine di base è fisso: soggetto (subject), verbo (verb), complemento oggetto (object). Non spostare l’oggetto all’inizio per dargli risalto: si dice We play tennis on Sundays, non Tennis we play on Sundays. E tra verbo e oggetto non inserire espressioni come very well o very much, anche se in italiano lo fai: She speaks English very well (parla molto bene l’inglese), non She speaks very well English; I like football very much (mi piace molto il calcio), non I like very much football. È uno degli errori più tipici di chi parla italiano.",
+          "L’italiano spesso omette il soggetto, perché la desinenza del verbo lo indica già: giochiamo a tennis, so che abita a Cardiff. La frase inglese ha sempre bisogno di un soggetto, e dove non ce n’è uno vero ci va un it formale: We play tennis (giochiamo a tennis), It's raining (piove), I know that he lives in Cardiff (so che abita a Cardiff), non I know that lives in Cardiff. Il soggetto sta davanti al verbo, anche quando in italiano lo metti dopo: «è arrivato il treno» è The train has arrived, non Has arrived the train. E resta davanti al verbo anche quando la frase comincia con un’espressione di tempo: Yesterday I went home early (ieri sono tornato a casa presto), non Yesterday went I home. Lo stesso vale dopo on Saturday (sabato), then (poi) o in the evening (la sera): On Saturday we visited my aunt (sabato siamo andati a trovare mia zia). In inglese soggetto e verbo si scambiano di posto soprattutto nelle domande.",
+          "Le espressioni di modo, luogo e tempo vanno di solito alla fine della frase, in quest’ordine: She sings well at home every day (canta bene a casa tutti i giorni). Un’espressione di tempo può stare anche all’inizio. Nella subordinata, per esempio dopo because (perché) o that (che), l’ordine è lo stesso della principale, come in italiano: soggetto, verbo, il resto. I didn't go out because I was tired (non sono uscito perché ero stanco), anche qui con il soggetto, non because was tired."
+        ],
+        "examples": [
+          {
+            "id": "a1-word-order-1",
+            "text": "Yesterday I went home early.",
+            "translation": "Ieri sono tornato a casa presto.",
+            "focus": "I went",
+            "distractors": [
+              "went I",
+              "I gone"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-word-order-2",
+            "text": "She speaks English very well.",
+            "translation": "Parla molto bene l’inglese.",
+            "focus": "English very well",
+            "distractors": [
+              "very well English",
+              "well English very"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-word-order-3",
+            "text": "I like football very much.",
+            "translation": "Mi piace molto il calcio.",
+            "focus": "football very much",
+            "distractors": [
+              "very much football",
+              "very football much"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-word-order-4",
+            "text": "I didn't go out because I was tired.",
+            "translation": "Non sono uscito perché ero stanco.",
+            "focus": "because I was tired",
+            "distractors": [
+              "because I tired was",
+              "because tired I was"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-word-order-5",
+            "text": "We play tennis in the park every Sunday.",
+            "translation": "Ogni domenica giochiamo a tennis al parco.",
+            "focus": "We play tennis",
+            "distractors": [
+              "Tennis play we",
+              "We tennis play"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-word-order-6",
+            "text": "On Saturday we visited my aunt.",
+            "translation": "Sabato siamo andati a trovare mia zia.",
+            "focus": "we visited",
+            "distractors": [
+              "visited we",
+              "did we visit"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-word-order-7",
+            "text": "I know that he lives in Cardiff.",
+            "translation": "So che abita a Cardiff.",
+            "focus": "he lives in Cardiff",
+            "distractors": [
+              "he in Cardiff lives",
+              "lives he in Cardiff"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "because",
+          "well"
+        ]
+      }
+    },
+    {
+      "row": 31,
+      "label": "and, but, or, because, so",
+      "lesson": {
+        "id": "a1-and-but-because",
+        "level": "a1",
+        "title": "Unire le frasi: and, but, or, because, so",
+        "summary": "Con and, but, or e so unisci due frasi; so indica la conseguenza, because la causa: I was hungry, so I made a sandwich. I made a sandwich because I was hungry. Also va davanti al verbo principale, too alla fine della frase.",
+        "pattern": [
+          "frase + and / but / or / so + frase: It's cold today, but it's sunny.",
+          "conseguenza: I was hungry, so I made a sandwich. Causa: I made a sandwich because I was hungry.",
+          "also davanti al verbo principale, too alla fine: She also speaks Italian. I like coffee too."
+        ],
+        "body": [
+          "Con and (e), but (ma) e or (o) unisci due frasi come in italiano: She opened the door and said hello (ha aperto la porta e ha salutato), It's cold today, but it's sunny (oggi fa freddo, ma c’è il sole), Would you like tea or coffee? (vuoi un tè o un caffè?). So (quindi, così) indica una conseguenza, because (perché) una causa. La stessa situazione si può dire nei due modi: I was hungry, so I made a sandwich (avevo fame, quindi mi sono fatto un panino) e I made a sandwich because I was hungry (mi sono fatto un panino perché avevo fame). Dopo so e because la frase ha il suo soggetto: because I was hungry, non because was hungry.",
+          "Attenzione: l’italiano perché ha due traduzioni. Nella domanda è why, nella risposta e nelle frasi che spiegano una causa è because: Why are you late? Because I missed the bus. Prima di but e so di solito va una virgola, prima di and e or è facoltativa nelle frasi brevi, e prima di because di norma non va: I made a sandwich because I was hungry. Because unisce una frase intera, con soggetto e verbo. Davanti a un semplice nome va because of (a causa di, per): We stayed at home because of the rain (siamo rimasti a casa a causa della pioggia), non because the rain. Ne riparleremo più avanti.",
+          "L’italiano anche ha in inglese due equivalenti frequenti. Too va alla fine della frase: I like tea, and I like coffee too (mi piace il tè, e mi piace anche il caffè). Also va davanti al verbo principale, ma dopo be: She also speaks Italian (parla anche l’italiano), She is also a teacher (è anche insegnante). Siccome in italiano dici «parla anche l’italiano», con anche dopo il verbo, è facile sbagliare con She speaks also Italian: è un errore tipico."
+        ],
+        "examples": [
+          {
+            "id": "a1-and-but-because-1",
+            "text": "I was hungry, so I made a sandwich.",
+            "translation": "Avevo fame, quindi mi sono fatto un panino.",
+            "focus": "so",
+            "distractors": [
+              "because",
+              "also"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-and-but-because-2",
+            "text": "I made a sandwich because I was hungry.",
+            "translation": "Mi sono fatto un panino perché avevo fame.",
+            "focus": "because",
+            "distractors": [
+              "so",
+              "because of"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-and-but-because-3",
+            "text": "It's cold today, but it's sunny.",
+            "translation": "Oggi fa freddo, ma c’è il sole.",
+            "focus": "but",
+            "distractors": [
+              "so",
+              "or"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-and-but-because-4",
+            "text": "Would you like tea or coffee?",
+            "translation": "Vuoi un tè o un caffè?",
+            "focus": "or",
+            "distractors": [
+              "but",
+              "so"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-and-but-because-5",
+            "text": "She opened the door and said hello.",
+            "translation": "Ha aperto la porta e ha salutato.",
+            "focus": "and",
+            "distractors": [
+              "so",
+              "because"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-and-but-because-6",
+            "text": "We stayed at home because of the rain.",
+            "translation": "Siamo rimasti a casa a causa della pioggia.",
+            "focus": "because of",
+            "distractors": [
+              "because",
+              "so"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-and-but-because-7",
+            "text": "I like tea, and I like coffee too.",
+            "translation": "Mi piace il tè, e mi piace anche il caffè.",
+            "focus": "too",
+            "distractors": [
+              "either",
+              "neither"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-and-but-because-8",
+            "text": "She also speaks Italian.",
+            "translation": "Parla anche l’italiano.",
+            "focus": "also speaks",
+            "distractors": [
+              "speaks also",
+              "speaks too"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "and",
+          "but",
+          "or",
+          "because",
+          "so",
+          "also",
+          "too"
+        ]
+      }
+    }
+  ]
+}

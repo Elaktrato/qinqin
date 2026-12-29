@@ -1,0 +1,2194 @@
+{
+  "level": {
+    "id": "a1"
+  },
+  "rows": [
+    {
+      "row": 1,
+      "label": "Rod imenica: он, она, оно",
+      "lesson": {
+        "id": "a1-gender",
+        "level": "a1",
+        "title": "Rod imenica: он, она́, оно́",
+        "summary": "Kao u hrvatskom, svaka ruska imenica koja ima jedninu muškog je, ženskog ili srednjeg roda, a rod obično prepoznaješ po završetku. O rodu ovisi kažeš li он, она́ ili оно́, i za ljude i za stvari.",
+        "pattern": [
+          "он: стол, музе́й (suglasnik, -й)",
+          "она́: ма́ма, ку́хня (-а, -я); оно́: окно́, мо́ре (-о, -е)",
+          "-ь: слова́рь (он), тетра́дь (она́); па́па, дя́дя: он"
+        ],
+        "body": [
+          "Ruski ima tri roda kao hrvatski: muški, ženski i srednji. Rod određuje koju zamjenicu upotrebljavaš (он, она́, оно́), a kasnije i nastavke pridjeva i glagola u prošlom vremenu. Rod obično vidiš po zadnjem slovu osnovnog oblika (nominativa jednine), gotovo kao u hrvatskom. Suglasnik ili -й znači muški rod: стол (stol), дом (kuća), музе́й (muzej). Završetak -а ili -я znači ženski rod: ма́ма (mama), кни́га (knjiga), ку́хня (kuhinja). Završetak -о ili -е znači srednji rod: окно́ (prozor), мо́ре (more), пла́тье (haljina). Ako znaš srpsku ćirilicu, pazi: ruski glas j na kraju sloga piše se й (музе́й), a slova ј u ruskom nema. Zapamti odmah tri česte iznimke: и́мя (ime) i вре́мя (vrijeme) završavaju na -я, ali su srednjeg roda (оно́), kao i u hrvatskom, a ко́фе (kava) u standardnom je ruskom muškog roda (он), iako je hrvatska kava ženskog. Znak iznad samoglasnika (а́) u ovom tečaju pokazuje naglasak; u običnim ruskim tekstovima ga nema. Ruski nema tonove kao hrvatski, a naglasak može pasti na bilo koji slog, i na zadnji (окно́), što u hrvatskom standardu gotovo nikad nije. Nenaglašeno о izgovara se gotovo kao а: окно́ zvuči otprilike kao akno.",
+          "Imenice na -ь (meki znak) mogu biti muškog ili ženskog roda, a završetak ti ne kaže kojeg. Meki znak nema vlastiti glas, nego omekšava suglasnik ispred sebe. Svaku takvu imenicu uči zajedno sa zamjenicom: слова́рь (rječnik) je он, a тетра́дь (bilježnica) i дверь (vrata) su она́. Kao u hrvatskom, zamjenica za stvar ide po rodu imenice: stol je on, a i стол je он. Ipak ne prenosi hrvatski rod na ruske riječi: дверь je imenica ženskog roda u jednini, a hrvatska vrata su množina; пла́тье je оно́, iako je haljina ona. Где стол? Вот он. (Gdje je stol? Evo ga.)",
+          "Kad imenica označava muškarca, značenje je važnije od završetka. Па́па (tata), дя́дя (stric, ujak) i skraćeni oblici muških imena od milja, kao Ми́ша (od Михаи́л) i Ко́ля (od Никола́й), završavaju na -а ili -я, ali su muškog roda, pa kažeš он: Где па́па? Вот он. (Gdje je tata? Eno ga.) Isto vrijedi za мужчи́на (muškarac). To poznaješ iz hrvatskog: i tata, Nikola i Luka završavaju na -a, a muškog su roda. Na ovaj primjer posebno pazi: završetak izgleda ženski, ali tata je muškarac, pa bi она́ bilo pogrešno."
+        ],
+        "examples": [
+          {
+            "id": "a1-gender-1",
+            "text": "Где стол? Вот он.",
+            "reading": "Где стол? Вот он.",
+            "translation": "Gdje je stol? Evo ga.",
+            "focus": "он",
+            "distractors": [
+              "она",
+              "оно"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-gender-2",
+            "text": "Где мама? Вот она.",
+            "reading": "Где ма́ма? Вот она́.",
+            "translation": "Gdje je mama? Eno je.",
+            "focus": "она",
+            "distractors": [
+              "он",
+              "оно"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-gender-3",
+            "text": "Где окно? Вот оно.",
+            "reading": "Где окно́? Вот оно́.",
+            "translation": "Gdje je prozor? Eno ga.",
+            "focus": "оно",
+            "distractors": [
+              "он",
+              "она"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-gender-4",
+            "text": "Где словарь? Вот он.",
+            "reading": "Где слова́рь? Вот он.",
+            "translation": "Gdje je rječnik? Evo ga.",
+            "focus": "он",
+            "distractors": [
+              "она",
+              "оно"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-gender-5",
+            "text": "Где тетрадь? Вот она.",
+            "reading": "Где тетра́дь? Вот она́.",
+            "translation": "Gdje je bilježnica? Evo je.",
+            "focus": "она",
+            "distractors": [
+              "он",
+              "оно"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-gender-6",
+            "text": "Где платье? Вот оно.",
+            "reading": "Где пла́тье? Вот оно́.",
+            "translation": "Gdje je haljina? Evo je.",
+            "focus": "оно",
+            "distractors": [
+              "он",
+              "она"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-gender-7",
+            "text": "Где папа? Вот он.",
+            "reading": "Где па́па? Вот он.",
+            "translation": "Gdje je tata? Eno ga.",
+            "focus": "он",
+            "distractors": [
+              "она",
+              "оно"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 2,
+      "label": "Это i izostavljeni glagol biti",
+      "lesson": {
+        "id": "a1-eto",
+        "level": "a1",
+        "title": "Э́то i izostavljeni glagol biti: Э́то мой брат",
+        "summary": "S э́то pokazuješ na nekoga ili nešto: Э́то мой брат (Ovo je moj brat). U prezentu ruski obično izostavlja glagol biti (je, su), a člana nema, kao ni u hrvatskom, pa riječi jednostavno staviš jednu do druge.",
+        "pattern": [
+          "Э́то + imenica: Э́то дом. Э́то кни́ги.",
+          "Кто э́то? (ljudi, životinje) Что э́то? (stvari)",
+          "imenica — imenica: Москва́ — столи́ца. zamjenica + imenica: Он врач."
+        ],
+        "body": [
+          "Э́то pokazuje na nešto i imenuje ga, kao hrvatsko ovo je, to je ili ovo su. U toj upotrebi э́то se nikad ne mijenja: Э́то стол. (Ovo je stol.) Э́то ма́ма. (Ovo je mama.) Э́то кни́ги. (Ovo su knjige.) Ni hrvatsko to se ovdje ne mijenja: To su knjige. (Kasnije ćeš upoznati э́тот, э́та, э́то, э́ти u značenju ovaj, ova, ovo, ovi ispred imenice, kao u э́та кни́га, ova knjiga. To je druga upotreba.) Za pitanje staviš кто (tko) ili что (što; izgovara se upravo što) ispred э́то: Кто э́то? (Tko je to?) Что э́то? (Što je to?) Odgovor opet počinje s э́то: Что э́то? Э́то слова́рь. (Što je to? To je rječnik.)",
+          "U prezentu ruski izostavlja glagol biti. To je velika zamka za Hrvate: u hrvatskom je ili su ne smije nedostajati, a u ruskom ga gotovo nikad nema. Он врач znači On je liječnik, a Я студе́нт znači Ja sam student. Člana nema, kao ni u hrvatskom: дом je jednostavno kuća. Zato ne traži rusku riječ za je, nego dva dijela stavi jedan do drugoga. Oblik есть (od быть, biti) ne ide u takve rečenice: Он есть врач je pogrešno. Kad su oba dijela imenice, u pisanju na mjestu glagola biti stoji crtica: Москва́ — столи́ца. (Moskva je glavni grad.) Мой брат — врач. (Moj brat je liječnik.) Iza zamjenice i iza э́то crtice obično nema: Он врач. Э́то мой брат.",
+          "Pazi na кто i что. Кто se u ruskom upotrebljava za ljude, ali i za životinje, a что samo za stvari. Za osobu pitaš kao u hrvatskom: Кто э́то? Э́то Ива́н. (Tko je to? To je Ivan.) To je prvi primjer na koji trebaš paziti: Что э́то? zvučalo bi kao da je Ivan predmet. Za životinje se hrvatski i ruski razlikuju: u hrvatskom za životinju često pitaš Što je to?, a u ruskom i za mačku ili psa pitaš Кто э́то?: Кто э́то? Э́то Му́рка, на́ша ко́шка. (Tko je to? To je Murka, naša mačka.) To je drugi primjer na koji trebaš paziti."
+        ],
+        "examples": [
+          {
+            "id": "a1-eto-1",
+            "text": "Что это? Это книга.",
+            "reading": "Что э́то? Э́то кни́га.",
+            "translation": "Što je to? To je knjiga.",
+            "focus": "Что",
+            "distractors": [
+              "Кто",
+              "Где"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-eto-2",
+            "text": "Кто это? Это Мурка, наша кошка.",
+            "reading": "Кто э́то? Э́то Му́рка, на́ша ко́шка.",
+            "translation": "Tko je to? To je Murka, naša mačka.",
+            "focus": "Кто",
+            "distractors": [
+              "Что",
+              "Где"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-eto-3",
+            "text": "Это мой брат. Он студент.",
+            "reading": "Э́то мой брат. Он студе́нт.",
+            "translation": "Ovo je moj brat. Student je.",
+            "focus": "Это",
+            "distractors": [
+              "Эта",
+              "Эти"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-eto-4",
+            "text": "Мама, кто это? Это Ольга.",
+            "reading": "Ма́ма, кто э́то? Э́то О́льга.",
+            "translation": "Mama, tko je to? To je Olga.",
+            "focus": "кто",
+            "distractors": [
+              "что",
+              "где"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-eto-5",
+            "text": "Папа, что это? Это словарь.",
+            "reading": "Па́па, что э́то? Э́то слова́рь.",
+            "translation": "Tata, što je ovo? To je rječnik.",
+            "focus": "что",
+            "distractors": [
+              "кто",
+              "где"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-eto-6",
+            "text": "Кто это? Это Иван.",
+            "reading": "Кто э́то? Э́то Ива́н.",
+            "translation": "Tko je ovo? Ovo je Ivan.",
+            "focus": "Кто",
+            "distractors": [
+              "Что",
+              "Где"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "это",
+          "кто",
+          "что"
+        ]
+      }
+    },
+    {
+      "row": 3,
+      "label": "Osobne zamjenice; ты i Вы",
+      "lesson": {
+        "id": "a1-pronouns",
+        "level": "a1",
+        "title": "Osobne zamjenice: я, ты, он, она́, оно́, мы, вы, они́; ты i Вы",
+        "summary": "Ruski ima osam osobnih zamjenica (я, ты, он, она́, оно́, мы, вы, они́). Ты i Вы upotrebljavaš gotovo kao hrvatsko ti i Vi: ты za jednu blisku osobu, Вы za jednu osobu kojoj se obraćaš pristojno (u ovom tečaju pišemo ga velikim slovom), a вы i za dvije ili više osoba.",
+        "pattern": [
+          "я, ты, он, она́, оно́ / мы, вы, они́",
+          "ты: jedna bliska osoba; Вы: jedna osoba, pristojno",
+          "вы: dvije ili više osoba"
+        ],
+        "body": [
+          "Ruske osobne zamjenice su я (ja), ты (ti), он (on), она́ (ona), оно́ (ono, za imenicu srednjeg roda kao окно́), мы (mi), вы (vi, i pristojno Vi), они́ (oni, one, ona). Я se piše malim slovom, osim na početku rečenice. Kao u hrvatskom, он i она́ stoje i za stvari muškog ili ženskog roda: Где кни́га? Вот она́. (Gdje je knjiga? Evo je.) Jedna razlika: hrvatski u množini ima oni, one i ona, a ruski samo они́, za sve rodove, za ljude i za stvari. Druga razlika: u hrvatskom zamjenicu često izostavljaš jer glagol pokazuje osobu (Jesi li student?). U ruskom u takvoj rečenici glagola nema, pa zamjenica mora stajati: Ты студе́нт?",
+          "Ты i Вы upotrebljavaš gotovo kao hrvatsko ti i Vi. Ты kažeš jednoj osobi koju dobro poznaješ: obitelji, prijateljima, djeci i vršnjacima kad i oni tebi kažu ты. Вы kažeš jednoj osobi koju ne poznaješ dobro, starijoj osobi, nadređenom, učitelju, liječniku, prodavaču ili kolegi kojem se obraćaš imenom i očevim imenom, na primjer А́нна Петро́вна. Očevo ime (о́тчество) hrvatski nema; takvo je obraćanje pristojno, otprilike kao gospođo ili gospodine s prezimenom. Prerano ты zvuči nepristojno, pa kad nisi siguran, počni s Вы i pričekaj da ti druga osoba ponudi ты. Uz izbor obično ide i pozdrav: Приве́т (bok) uz ты, Здра́вствуйте (dobar dan; prvo в se ne izgovara) uz Вы. U pismima i porukama jednoj osobi Rusi često pišu Вы velikim slovom, iz poštovanja, kao i Hrvati; u službenim pismima to se očekuje, a u svakodnevnim porukama mnogi pišu malo вы. U ovom tečaju i u dijalozima pišemo Вы velikim slovom, da odmah vidiš da je riječ o jednoj osobi kojoj se obraćaš pristojno; u knjigama dijalozi obično imaju malo вы. Uz Вы glagol je uvijek u množini, i kad govoriš jednoj osobi, kao u hrvatskom: Вы зна́ете? (Znate li?) Imenica uz Вы ostaje u jednini kad govoriš jednoj osobi: Вы врач? (Jeste li Vi liječnik?)",
+          "Вы ima i drugu ulogu: to je i množinsko vi, za dvije ili više osoba, pa i za bliske prijatelje ili vlastitu djecu, točno kao u hrvatskom. Tada se piše malim slovom. U rečenici Ма́ша, Ива́н, вы брат и сестра́? (Maša, Ivane, jeste li vi brat i sestra?) govoriš dvjema osobama, pa je ты pogrešno, koliko god ih dobro poznavao. Usput: standardni ruski nema vokativ, pa ime u obraćanju ostaje u nominativu, Ива́н, gdje hrvatski kaže Ivane. Zapamti pravilo: jedan prijatelj, ты; jedna nepoznata osoba, Вы; dvoje ili više ljudi, вы."
+        ],
+        "examples": [
+          {
+            "id": "a1-pronouns-1",
+            "text": "Где Анна и Иван? Вот они.",
+            "reading": "Где А́нна и Ива́н? Вот они́.",
+            "translation": "Gdje su Ana i Ivan? Eno ih.",
+            "focus": "они",
+            "distractors": [
+              "он",
+              "она"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-pronouns-2",
+            "text": "Где книга? Вот она.",
+            "reading": "Где кни́га? Вот она́.",
+            "translation": "Gdje je knjiga? Evo je.",
+            "focus": "она",
+            "distractors": [
+              "оно",
+              "они"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-pronouns-3",
+            "text": "Привет, Максим! Ты студент?",
+            "reading": "Приве́т, Макси́м! Ты студе́нт?",
+            "translation": "Bok, Maksime! Jesi li student?",
+            "focus": "Ты",
+            "distractors": [
+              "Мы",
+              "Они"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-pronouns-4",
+            "text": "Здравствуйте, Анна Петровна! Вы врач?",
+            "reading": "Здра́вствуйте, А́нна Петро́вна! Вы врач?",
+            "translation": "Dobar dan, Ana Petrovna! Jeste li Vi liječnica?",
+            "focus": "Вы",
+            "distractors": [
+              "Ты",
+              "Они"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-pronouns-5",
+            "text": "Где письмо? Вот оно.",
+            "reading": "Где письмо́? Вот оно́.",
+            "translation": "Gdje je pismo? Evo ga.",
+            "focus": "оно",
+            "distractors": [
+              "она",
+              "они"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-pronouns-6",
+            "text": "Маша, Иван, вы брат и сестра?",
+            "reading": "Ма́ша, Ива́н, вы брат и сестра́?",
+            "translation": "Maša, Ivane, jeste li vi brat i sestra?",
+            "focus": "вы",
+            "distractors": [
+              "ты",
+              "он"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 4,
+      "label": "Pitanja: intonacija i upitne riječi",
+      "lesson": {
+        "id": "a1-questions",
+        "level": "a1",
+        "title": "Pitanja: intonacija i кто, что, где, как, когда́, почему́",
+        "summary": "Za pitanje na koje se odgovara s da ili ne zadržiš riječi izjavne rečenice i podigneš glas na ključnoj riječi: Э́то твой дом? Ostala pitanja počinju upitnom riječi kao кто, что, где, как, когда́ ili почему́.",
+        "pattern": [
+          "Э́то твой дом. → Э́то твой дом? → Да. / Нет.",
+          "кто, что, где, как, когда́, почему́ + ono što pitaš"
+        ],
+        "body": [
+          "Pitanje na koje se odgovara s da ili ne ima iste riječi istim redom kao izjava. Hrvatski u takvo pitanje obično dodaje li ili je li (Je li to tvoja kuća?), a ruski ništa ne dodaje i ništa ne premješta: Э́то твой дом. (To je tvoja kuća.) Э́то твой дом? (Je li to tvoja kuća?) Mijenja se samo glas: naglo se digne na naglašenom slogu riječi za koju pitaš i odmah zatim padne. Ako se glas digne na твой, Э́то твой дом? znači Je li to TVOJA kuća?; ako se digne na дом, znači Je li to tvoja KUĆA? U pisanju to pokazuje samo upitnik. Odgovaraš s да (da) ili нет (ne), a Rusi obično ponove riječ ili dvije: Ива́н — врач? Да, врач. (Je li Ivan liječnik? Da, jest. Doslovno: Da, liječnik.)",
+          "Ostala pitanja počinju upitnom riječi: кто (tko), что (što), где (gdje), как (kako), когда́ (kada; nenaglašeno о zvuči kao а, pa se izgovara otprilike kagda), почему́ (zašto). Iza nje dolazi ono što pitaš, opet bez glagola biti: Где Ива́н? (Gdje je Ivan?) Когда́ уро́к? (Kada je sat?) Почему́ ты до́ма? (Zašto si kod kuće?) Ovdje upitna riječ nosi glavni naglasak, a glas zatim pada; sama upitna riječ već pokazuje da je to pitanje. Кто он? može pitati za ime ili za zanimanje: Кто он? Он врач. (Tko je on? Liječnik je.)",
+          "Za ime ruski pita s как (kako), kao i hrvatski, ali drukčijom rečenicom: Как тебя́ зову́т? (Kako se zoveš? Doslovno: Kako tebe zovu?) Osobi kojoj kažeš Вы: Как Вас зову́т? (Kako se zovete?) Odgovor je Меня́ зову́т А́нна. (Zovem se Ana. Doslovno: Mene zovu Ana.) Povratni glagol kao hrvatsko zvati se ovdje ne trebaš. Isto tako s как pitaš kako se nešto kaže: Как по-ру́сски „stol“? (Kako se na ruskom kaže stol?) Česta pogreška početnika je pitati sa что, kao u Что тебя́ зову́т? ili Что твоё и́мя? (doslovno Što je tvoje ime?). Oboje je pogrešno; pitaj s как. Na ovaj primjer posebno pazi."
+        ],
+        "examples": [
+          {
+            "id": "a1-questions-1",
+            "text": "Где Иван? Вот он.",
+            "reading": "Где Ива́н? Вот он.",
+            "translation": "Gdje je Ivan? Eno ga.",
+            "focus": "Где",
+            "distractors": [
+              "Когда",
+              "Почему"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-questions-2",
+            "text": "Кто он? Он врач.",
+            "reading": "Кто он? Он врач.",
+            "translation": "Tko je on? Liječnik je.",
+            "focus": "Кто",
+            "distractors": [
+              "Где",
+              "Когда"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-questions-3",
+            "text": "Когда урок? Урок завтра.",
+            "reading": "Когда́ уро́к? Уро́к за́втра.",
+            "translation": "Kada je sat? Sat je sutra.",
+            "focus": "Когда",
+            "distractors": [
+              "Где",
+              "Кто"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-questions-4",
+            "text": "Почему ты дома? Сегодня суббота.",
+            "reading": "Почему́ ты до́ма? Сего́дня суббо́та.",
+            "translation": "Zašto si kod kuće? Danas je subota.",
+            "focus": "Почему",
+            "distractors": [
+              "Кто",
+              "Где"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-questions-5",
+            "text": "Иван — врач? Да, он врач.",
+            "reading": "Ива́н — врач? Да, он врач.",
+            "translation": "Je li Ivan liječnik? Da, jest.",
+            "focus": "Да",
+            "distractors": [
+              "Нет",
+              "Где"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-questions-6",
+            "text": "Как тебя зовут? Меня зовут Анна.",
+            "reading": "Как тебя́ зову́т? Меня́ зову́т А́нна.",
+            "translation": "Kako se zoveš? Zovem se Ana.",
+            "focus": "Как",
+            "distractors": [
+              "Что",
+              "Кто"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 5,
+      "label": "Nominativ množine imenica",
+      "lesson": {
+        "id": "a1-plural",
+        "level": "a1",
+        "title": "Množina imenica: столы́, кни́ги, о́кна, города́",
+        "summary": "U množini ruska imenica mijenja završetak: imenice muškog i ženskog roda obično dobivaju -ы ili -и, a srednjeg roda -а ili -я (kao i nekoliko imenica muškog roda, na primjer города́). To je nominativ množine, oblik za subjekt i iza э́то.",
+        "pattern": [
+          "студе́нт — студе́нты, ко́мната — ко́мнаты",
+          "музе́й — музе́и, неде́ля — неде́ли, кни́га — кни́ги",
+          "окно́ — о́кна, мо́ре — моря́"
+        ],
+        "body": [
+          "U množini ruske imenice mijenjaju završetak. Većina imenica muškog roda koje završavaju na suglasnik dodaje -ы: студе́нт (student) postaje студе́нты, журна́л (časopis) postaje журна́лы. Imenice ženskog roda na -а mijenjaju ga u -ы: ко́мната (soba) postaje ко́мнаты, ка́рта (karta, zemljovid) postaje ка́рты. Tu Hrvati često griješe, jer hrvatska ženska množina završava na -e (knjige, sobe): ruski nastavak je -ы ili -и, nikad -е. Ni muška množina nema hrvatski umetak -ov- ili -ev-: stolovi, ali столы́. Ako imenica završava mekim glasom (-й, -ь ili -я), nastavak je -и: музе́й postaje музе́и, слова́рь (rječnik) postaje словари́, дверь (vrata) postaje две́ри, неде́ля (tjedan) postaje неде́ли. Pazi na lažnog prijatelja: неде́ля znači tjedan, a ne nedjelja (nedjelja je воскресе́нье). Imenice srednjeg roda dobivaju -а ili -я, kao u hrvatskom: окно́ (prozor) postaje о́кна, письмо́ (pismo) postaje пи́сьма, мо́ре (more) postaje моря́, зда́ние (zgrada) postaje зда́ния. Te oblike upotrebljavaš kad je imenica subjekt ili stoji iza э́то. Э́то se pritom ne mijenja: Э́то кни́ги (Ovo su knjige).",
+          "Pazi na pravopisno pravilo. Iza г, к, х, ж, ш, щ i ч ruski nikad ne piše ы, nego samo и. (Ы je glas kojeg hrvatski nema: sličan je glasu i, ali se izgovara dublje u ustima.) Zato кни́га postaje кни́ги, язы́к (jezik) postaje языки́, ру́чка (kemijska olovka) postaje ру́чки, врач (liječnik) postaje врачи́, a каранда́ш (olovka) postaje карандаши́. Naglasak se u množini može pomaknuti, pa množinu uči zajedno s riječju: стол (stol) postaje столы́, сестра́ (sestra) postaje сёстры, окно́ postaje о́кна. Nekoliko čestih imenica je nepravilno, a neke ćeš prepoznati iz hrvatskog: челове́к (čovjek) postaje лю́ди (ljudi), ребёнок (dijete) postaje де́ти (djeca), брат (brat) postaje бра́тья (usporedi braća), a друг (prijatelj) postaje друзья́. Neke imenice gube samoglasnik zadnjeg sloga čim dobiju nastavak, slično hrvatskom nepostojanom a (otac, oca): оте́ц (otac) postaje отцы́, пода́рок (poklon) postaje пода́рки. Мать (majka) i дочь (kći) postaju ма́тери i до́чери. Neke posuđenice nikad se ne mijenjaju, iako hrvatski slične riječi mijenja (taksiji, radiji): кафе́, метро́, пальто́ (kaput), ра́дио, такси́. Э́то кафе́ može značiti Ovo je kafić ili Ovo su kafići.",
+          "Kad nauče -ы, učenici ga lako stave na svaku imenicu muškog roda, ali jedna mala skupina imenica muškog roda dobiva naglašeno -а ili -я: го́род (grad) postaje города́, дом (kuća) postaje дома́, по́езд (vlak) postaje поезда́, учи́тель (učitelj) postaje учителя́. Naglasak je uvijek na tom novom nastavku. Zato kažeš Москва́ и Каза́нь — города́ (Moskva i Kazan su gradovi), nikad oblik na -ы. Pazi na naglasak kod дома́: дома́ znači kuće, a до́ма kod kuće. Nijedno pravilo ne kaže koje imenice to rade, pa ih uči kako ih susrećeš."
+        ],
+        "examples": [
+          {
+            "id": "a1-plural-1",
+            "text": "Это книги и ручки.",
+            "reading": "Э́то кни́ги и ру́чки.",
+            "translation": "Ovo su knjige i kemijske olovke.",
+            "focus": "книги",
+            "distractors": [
+              "книгы",
+              "книгу"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-plural-2",
+            "text": "Это окна, а это двери.",
+            "reading": "Э́то о́кна, а э́то две́ри.",
+            "translation": "Ovo su prozori, a ovo vrata.",
+            "focus": "окна",
+            "distractors": [
+              "окны",
+              "окне"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-plural-3",
+            "text": "Где карандаши и ручки?",
+            "reading": "Где карандаши́ и ру́чки?",
+            "translation": "Gdje su olovke i kemijske olovke?",
+            "focus": "карандаши",
+            "distractors": [
+              "карандашы",
+              "карандаша"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-plural-4",
+            "text": "Это Иван и Максим. Они друзья.",
+            "reading": "Э́то Ива́н и Макси́м. Они́ друзья́.",
+            "translation": "Ovo su Ivan i Maksim. Prijatelji su.",
+            "focus": "друзья",
+            "distractors": [
+              "други",
+              "друга"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-plural-5",
+            "text": "Там люди и машины.",
+            "reading": "Там лю́ди и маши́ны.",
+            "translation": "Ondje su ljudi i automobili.",
+            "focus": "люди",
+            "distractors": [
+              "человеки",
+              "человека"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-plural-6",
+            "text": "Москва и Казань — города.",
+            "reading": "Москва́ и Каза́нь — города́.",
+            "translation": "Moskva i Kazan su gradovi.",
+            "focus": "города",
+            "distractors": [
+              "городы",
+              "городе"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 6,
+      "label": "Posvojne zamjenice: мой, твой, наш, ваш; его, её, их",
+      "lesson": {
+        "id": "a1-possessives",
+        "level": "a1",
+        "title": "Posvojne zamjenice: мой, моя́, моё, мои́; его́, её, их",
+        "summary": "Мой (moj), твой (tvoj), наш (naš) i ваш (vaš) slažu se sa stvari koju netko posjeduje, kao u hrvatskom. Ali его́ (njegov), её (njezin) i их (njihov) nikad se ne mijenjaju. Za vlasnika pitaš s чей, чья, чьё ili чьи.",
+        "pattern": [
+          "мой дом / моя́ ко́мната / моё окно́ / мои́ кни́ги",
+          "твой, твоя́, твоё, твои́; наш, на́ша, на́ше, на́ши; ваш, ва́ша, ва́ше, ва́ши",
+          "его́, её, их se ne mijenjaju; Чей? Чья? Чьё? Чьи?"
+        ],
+        "body": [
+          "Ruske posvojne zamjenice slažu se s imenicom uz koju stoje, dakle sa stvari koja se posjeduje, točno kao hrvatske. Ako je stvar muškog roda, kažeš мой (moj): мой брат. Ako je ženskog roda, моя́: моя́ сестра́. Uz srednji rod je моё: моё окно́. U množini je мои́ za sve rodove: мои́ друзья́, мои́ кни́ги, gdje hrvatski razlikuje moji, moje i moja. Твой (tvoj) ide isto: твой, твоя́, твоё, твои́. Наш (naš) i ваш (vaš, i pristojno Vaš) dobivaju nastavke -а, -е i -и: на́ша кварти́ра (stan), ва́ше письмо́, на́ши де́ти.",
+          "Njegov, njezin i njihov rade drukčije, i tu Hrvati najčešće griješe. Hrvatski njegov mijenja se po stvari (njegov brat, njegova sestra), a ruski его́ (njegov), её (njezin) i их (njihov) nikad se ne mijenjaju, kakva god imenica bila: его́ брат, его́ сестра́, его́ кни́ги; её дом, её ма́ма; их сын, их дочь. Nastavaka kao u njegova ovdje nema. Г u его́ izgovara se kao v, a cijela riječ otprilike kao jivo. Za vlasnika pitaš s чей? uz imenicu muškog roda, чья? uz imenicu ženskog roda, чьё? uz imenicu srednjeg roda i чьи? u množini, kao hrvatsko čiji, čija, čije: Чей э́то телефо́н? (Čiji je ovo telefon?) Чья э́то су́мка? (Čija je ovo torba?)",
+          "Kod мой, твой, наш i ваш odlučuje samo rod stvari, nikad vlasnik, a to već znaš iz hrvatskog: i žena kaže moj brat. Ana zato kaže мой брат, jer je брат muškog roda: Я А́нна, а э́то мой брат. Isto tako muškarac kaže моя́ сестра́ (moja sestra). Pazi samo kad se ruski i hrvatski rod razlikuju: мой ко́фе, ali moja kava. Kod его́, её i их je obrnuto: biraš ih samo po vlasniku, nikad po stvari: Ива́н и его́ ма́ма, А́нна и её па́па. Kasnije ćeš upoznati i свой, koji se upotrebljava slično kao hrvatsko svoj."
+        ],
+        "examples": [
+          {
+            "id": "a1-possessives-1",
+            "text": "Это моя книга.",
+            "reading": "Э́то моя́ кни́га.",
+            "translation": "Ovo je moja knjiga.",
+            "focus": "моя",
+            "distractors": [
+              "мой",
+              "моё",
+              "мои"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessives-2",
+            "text": "Где твои ключи?",
+            "reading": "Где твои́ ключи́?",
+            "translation": "Gdje su tvoji ključevi?",
+            "focus": "твои",
+            "distractors": [
+              "твой",
+              "твоя",
+              "твоё"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessives-3",
+            "text": "Вот наша квартира.",
+            "reading": "Вот на́ша кварти́ра.",
+            "translation": "Evo našeg stana.",
+            "focus": "наша",
+            "distractors": [
+              "наш",
+              "наше",
+              "наши"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessives-4",
+            "text": "Это ваши дети?",
+            "reading": "Э́то ва́ши де́ти?",
+            "translation": "Jesu li ovo vaša djeca?",
+            "focus": "ваши",
+            "distractors": [
+              "ваш",
+              "ваша",
+              "ваше"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessives-5",
+            "text": "Это Мария, а это её сын.",
+            "reading": "Э́то Мари́я, а э́то её сын.",
+            "translation": "Ovo je Marija, a ovo je njezin sin.",
+            "focus": "её",
+            "distractors": [
+              "его",
+              "она"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessives-6",
+            "text": "Чья это сумка?",
+            "reading": "Чья э́то су́мка?",
+            "translation": "Čija je ovo torba?",
+            "focus": "Чья",
+            "distractors": [
+              "Чей",
+              "Чьё",
+              "Чьи"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessives-7",
+            "text": "Я Анна, а это мой брат.",
+            "reading": "Я А́нна, а э́то мой брат.",
+            "translation": "Ja sam Ana, a ovo je moj brat.",
+            "focus": "мой",
+            "distractors": [
+              "моя",
+              "моё"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 7,
+      "label": "Pridjevi u nominativu",
+      "lesson": {
+        "id": "a1-adjectives",
+        "level": "a1",
+        "title": "Pridjevi: но́вый, но́вая, но́вое, но́вые",
+        "summary": "Ruski pridjevi slažu se s imenicom u rodu i broju, kao hrvatski: но́вый дом, но́вая кни́га, но́вое окно́, но́вые дома́. Za njih pitaš s како́й? кака́я? како́е? каки́е?",
+        "pattern": [
+          "но́вый дом / но́вая ко́мната / но́вое окно́ / но́вые кни́ги",
+          "большо́й, больша́я, большо́е, больши́е; си́ний, си́няя, си́нее, си́ние",
+          "ру́сский, ру́сская, ру́сское, ру́сские; хоро́ший, хоро́шая, хоро́шее, хоро́шие"
+        ],
+        "body": [
+          "Pridjev preuzima rod i broj svoje imenice, kao u hrvatskom. Osnovni nastavci su -ый za muški, -ая za ženski, -ое za srednji rod i -ые za množinu svih rodova: но́вый телефо́н, но́вая маши́на, но́вое пальто́, но́вые ту́фли. Hrvatski u množini razlikuje novi, nove i nova, a ruski ima samo но́вые. U rječniku stoji oblik muškog roda. Pridjev obično stoji ispred imenice, kao u hrvatskom: хоро́ший слова́рь (dobar rječnik). Kad stoji iza imenice i kaže kakva je ona, hrvatski upotrebljava glagol biti i neodređeni oblik pridjeva (Rječnik je dobar), a ruski u takvoj rečenici nema glagola i obično zadržava puni oblik: Слова́рь хоро́ший. Za osobinu pitaš upitnom riječi s odgovarajućim nastavkom: како́й? (muški rod), кака́я? (ženski), како́е? (srednji), каки́е? (množina). Znači kakav ili koji: Кака́я э́то у́лица? (Koja je ovo ulica?)",
+          "Neki pridjevi imaju naglašen nastavak. Njihov oblik muškog roda završava na -ой umjesto -ый: большо́й (velik), молодо́й (mlad), друго́й (drugi). Drugi su meki i imaju и, я ili е gdje osnovni tip ima ы, а ili о: си́ний (plav), си́няя, си́нее, си́ние; tako i ле́тний (ljetni) i после́дний (posljednji). Hrvatsko plav ruski dijeli na dvije riječi: си́ний je plav i tamnoplav, a голубо́й svijetloplav, plav kao nebo. Pravopisno pravilo iz množine vrijedi i ovdje: iza г, к, х, ж, ш, щ i ч pišeš и, ne ы, pa dobivaš ру́сский, ру́сские, хоро́ший, хоро́шие. A iza ж, ш, щ i ч nenaglašeno о postaje е, pa je srednji rod od хоро́ший хоро́шее.",
+          "Slaganje ide po rodu imenice, a ne po njezinu zadnjem slovu. Imenice na -ь mogu biti muškog ili ženskog roda, pa rod uči zajedno s riječju: хоро́ший слова́рь (dobar rječnik), ali но́вая дверь (nova vrata). Pazi da je дверь u ruskom jednina ženskog roda, a hrvatska vrata su množina. Nekoliko imenica za muškarce završava na -а ili -я, a muškog su roda: па́па (tata), дя́дя (stric, ujak), мужчи́на (muškarac) i skraćena muška imena kao Ми́ша i Ва́ня. Uz njih je i pridjev muškog roda, kao u hrvatskom (naš dobri tata): Мой па́па до́брый (Moj tata je dobar)."
+        ],
+        "examples": [
+          {
+            "id": "a1-adjectives-1",
+            "text": "Это новая машина.",
+            "reading": "Э́то но́вая маши́на.",
+            "translation": "Ovo je novi automobil.",
+            "focus": "новая",
+            "distractors": [
+              "новый",
+              "новое",
+              "новые"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-adjectives-2",
+            "text": "Москва — большой город.",
+            "reading": "Москва́ — большо́й го́род.",
+            "translation": "Moskva je velik grad.",
+            "focus": "большой",
+            "distractors": [
+              "большая",
+              "большое",
+              "большие"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-adjectives-3",
+            "text": "Какая это улица?",
+            "reading": "Кака́я э́то у́лица?",
+            "translation": "Koja je ovo ulica?",
+            "focus": "Какая",
+            "distractors": [
+              "Какой",
+              "Какое",
+              "Какие"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-adjectives-4",
+            "text": "Это русские слова.",
+            "reading": "Э́то ру́сские слова́.",
+            "translation": "Ovo su ruske riječi.",
+            "focus": "русские",
+            "distractors": [
+              "русскые",
+              "русская",
+              "русский"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-adjectives-5",
+            "text": "Где моя синяя ручка?",
+            "reading": "Где моя́ си́няя ру́чка?",
+            "translation": "Gdje je moja plava kemijska olovka?",
+            "focus": "синяя",
+            "distractors": [
+              "синая",
+              "синий",
+              "синие"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-adjectives-6",
+            "text": "Папа очень добрый.",
+            "reading": "Па́па о́чень до́брый.",
+            "translation": "Tata je jako dobar.",
+            "focus": "добрый",
+            "distractors": [
+              "добрая",
+              "доброе",
+              "добрые"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-adjectives-7",
+            "text": "Это хороший словарь.",
+            "reading": "Э́то хоро́ший слова́рь.",
+            "translation": "Ovo je dobar rječnik.",
+            "focus": "хороший",
+            "distractors": [
+              "хорошая",
+              "хорошее",
+              "хорошие"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 8,
+      "label": "Prezent: prva konjugacija (читать)",
+      "lesson": {
+        "id": "a1-present-1",
+        "level": "a1",
+        "title": "Prezent, prva konjugacija: чита́ю, чита́ешь, чита́ют",
+        "summary": "Glagoli kao чита́ть (čitati) odbace -ть i dobiju nastavke -ю, -ешь, -ет, -ем, -ете, -ют. Kao u hrvatskom, postoji samo jedan prezent: я чита́ю znači čitam, i upravo sada i općenito.",
+        "pattern": [
+          "я чита́ю, ты чита́ешь, он/она́ чита́ет",
+          "мы чита́ем, вы чита́ете, они́ чита́ют",
+          "знать: зна́ю, зна́ешь, зна́ют; де́лать: де́лаю, де́лаешь, де́лают"
+        ],
+        "body": [
+          "Mnogi ruski glagoli s infinitivom na -ать ili -ять, kao чита́ть, tvore prezent na isti način. Odbaciš -ть i dodaš osobne nastavke: я чита́ю, ты чита́ешь, он ili она́ чита́ет, мы чита́ем, вы чита́ете, они́ чита́ют. Usporedi s hrvatskim čitam, čitaš, čita, čitamo, čitate, čitaju: nastavci su srodni, ali ruski u prvom licu ima -ю (ne -m), a u trećem licu jednine -т (он чита́ет, a hrvatski samo čita). Kod tih glagola naglasak ostaje gdje je u infinitivu. Ne ide svaki glagol na -ать tako (писа́ть daje я пишу́, ты пи́шешь; спать daje я сплю, ты спишь), pa uz svaki novi glagol uči oblike za я i ты. Mnogi svakodnevni glagoli idu točno po uzoru na чита́ть: знать (znati), де́лать (raditi, činiti), рабо́тать (raditi, biti zaposlen), понима́ть (razumjeti), слу́шать (slušati), гуля́ть (šetati). Na primjer: Я рабо́таю, а ты? (Ja radim, a ti?)",
+          "Ruski, kao i hrvatski, ima samo jedan prezent. Я чита́ю znači čitam, bilo da čitaš upravo sada ili općenito. Pitanje tvoriš intonacijom ili upitnom riječi: Что ты де́лаешь? (Što radiš?) Вы понима́ете? (Razumijete li?) Pazi na glagol raditi: hrvatski ima jedan glagol, a ruski dva. Де́лать je raditi nešto, činiti (Что ты де́лаешь?), a рабо́тать je raditi na poslu (Где рабо́тает А́нна?). Nastavak već pokazuje tko radi, ali za razliku od hrvatskog ruski u prezentu obično ipak izgovori zamjenicu: Я зна́ю (Znam).",
+          "Uz вы je uvijek nastavak -ете, i kad se pristojno obraćaš jednoj osobi, kao u hrvatskom Vi razumijete: О́льга Ива́новна, Вы понима́ете? (Olga Ivanovna, razumijete li?) Nastavak -ешь pripada samo zamjenici ты. Pazi i da jedninu он i она́ (-ет) razlikuješ od množine они́ (-ют): он чита́ет (on čita), ali они́ чита́ют (oni čitaju). Tu ti pomaže hrvatski: i čitaju i чита́ют imaju ju, a ruski na kraju još dodaje т."
+        ],
+        "examples": [
+          {
+            "id": "a1-present-1-1",
+            "text": "Я читаю журнал.",
+            "reading": "Я чита́ю журна́л.",
+            "translation": "Čitam časopis.",
+            "focus": "читаю",
+            "distractors": [
+              "читаешь",
+              "читает",
+              "читают"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-1-2",
+            "text": "Что ты делаешь?",
+            "reading": "Что ты де́лаешь?",
+            "translation": "Što radiš?",
+            "focus": "делаешь",
+            "distractors": [
+              "делаю",
+              "делает",
+              "делаете"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-1-3",
+            "text": "Где работает Анна?",
+            "reading": "Где рабо́тает А́нна?",
+            "translation": "Gdje Ana radi?",
+            "focus": "работает",
+            "distractors": [
+              "работаю",
+              "работаешь",
+              "работают"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-1-4",
+            "text": "Мы слушаем радио.",
+            "reading": "Мы слу́шаем ра́дио.",
+            "translation": "Slušamo radio.",
+            "focus": "слушаем",
+            "distractors": [
+              "слушаю",
+              "слушает",
+              "слушаете"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-1-5",
+            "text": "Они знают ответ.",
+            "reading": "Они́ зна́ют отве́т.",
+            "translation": "Znaju odgovor.",
+            "focus": "знают",
+            "distractors": [
+              "знает",
+              "знаешь",
+              "знаем"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-1-6",
+            "text": "Ольга Ивановна, Вы понимаете?",
+            "reading": "О́льга Ива́новна, Вы понима́ете?",
+            "translation": "Olga Ivanovna, razumijete li?",
+            "focus": "понимаете",
+            "distractors": [
+              "понимаешь",
+              "понимает",
+              "понимаем"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 9,
+      "label": "Prezent: druga konjugacija (говорить)",
+      "lesson": {
+        "id": "a1-present-2",
+        "level": "a1",
+        "title": "Prezent: druga konjugacija (говори́ть — говорю́, говори́шь)",
+        "summary": "Glagoli kao говори́ть (govoriti) imaju и u većini nastavaka (ты говори́шь, он говори́т, мы говори́м), slično hrvatskom govoriš, govori, govorimo, a я u obliku za они́: они́ говоря́т. Neki od njih samo u obliku za я mijenjaju ili dodaju suglasnik: люби́ть — люблю́, ви́деть — ви́жу.",
+        "pattern": [
+          "я говорю́ · ты говори́шь · он, она́ говори́т",
+          "мы говори́м · вы говори́те · они́ говоря́т",
+          "люби́ть — люблю́, лю́бишь · ви́деть — ви́жу, ви́дишь"
+        ],
+        "body": [
+          "U drugu konjugaciju idu većina glagola na -ить (ali ne жить i пить, koje ćeš upoznati u sljedećoj lekciji), nekoliko glagola na -еть i nekoliko na -ать iza ж, ш ili ч, kao лежа́ть (ležati) i слы́шать (čuti). Pazi: слу́шать (slušati) nije među njima, nego ide kao чита́ть: я слу́шаю. Odbaciš zadnja tri slova infinitiva i dodaš nastavke: я говорю́, ты говори́шь, он говори́т, мы говори́м, вы говори́те, они́ говоря́т. Hrvatski govoriti ide slično (govoriš, govori, govorimo, govorite), ali ruski ima -ю u prvom licu, -т u trećem licu jednine i -ят u trećem licu množine, gdje hrvatski kaže govore. Usporedi i чита́ть iz prošle lekcije: ondje je е u чита́ешь i чита́ет i ю u чита́ют, a ovdje и u говори́шь i говори́т i я u говоря́т. Iste nastavke imaju смотре́ть (gledati) i звони́ть (zvoniti, zvati telefonom): я звоню́, ты звони́шь, они́ звоня́т.",
+          "Pogledaj naglasak u смотре́ть. U смотрю́ je na nastavku, a zatim se vraća na osnovu: смо́тришь, смо́трит, смо́трят. Zato je korisno učiti oblike za я i ты zajedno. Neki glagoli mijenjaju i zadnji suglasnik osnove, ali samo u obliku za я. Slične promjene poznaješ iz hrvatskog (ljubiti, ljubljen; vidjeti, viđen), samo se u ruskom događaju u prezentu i to samo u prvom licu jednine. Iza б, в, м ili п pojavljuje se dodatno л: люби́ть (voljeti) — люблю́, гото́вить (kuhati) — гото́влю. Pazi: люби́ть znači voljeti, ali nikad ljubiti u značenju davati poljupce (to je целова́ть). Д prelazi u ж: ви́деть (vidjeti) — ви́жу, сиде́ть (sjediti) — сижу́, ходи́ть (hodati, ići) — хожу́. Na isti način с prelazi u ш, kao u проси́ть (moliti, tražiti) — прошу́, т u ч, kao u плати́ть (platiti) — плачу́, i ст u щ, kao u чи́стить (čistiti) — чи́щу. Ne brkaj плачу́ (plaćam) i пла́чу (plačem). Svi ostali oblici zadržavaju suglasnik infinitiva: лю́бишь, гото́вит, ви́дят, сиди́м, хо́дишь. Pogledaj i nastavak: iza ж, ш, ч ili щ piše se у umjesto ю, kao u ви́жу, хожу́, прошу́, плачу́ i чи́щу. Glagol čija osnova u svim oblicima završava jednim od tih slova ima u obliku za они́ а umjesto я: учи́ть (učiti, poučavati) — учу́, у́чишь, у́чат.",
+          "Kad naučiš ви́жу, lako je ж prenijeti i u ostale oblike. Nemoj: ta promjena pripada samo obliku za я. Kažeš Я ви́жу авто́бус (Vidim autobus), ali Ты ви́дишь авто́бус? (Vidiš li autobus?), Мы ви́дим, Они́ ви́дят. Ostali oblici imaju isti suglasnik kao hrvatski vidiš, vidimo. Isto tako je я люблю́, ali ты лю́бишь i они́ лю́бят: dodatno л pojavljuje se samo jednom."
+        ],
+        "examples": [
+          {
+            "id": "a1-present-2-1",
+            "text": "Я говорю по-русски.",
+            "reading": "Я говорю́ по-ру́сски.",
+            "translation": "Govorim ruski.",
+            "focus": "говорю",
+            "distractors": [
+              "говорит",
+              "говоришь",
+              "говорят"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-2-2",
+            "text": "Ты говоришь по-английски?",
+            "reading": "Ты говори́шь по-англи́йски?",
+            "translation": "Govoriš li engleski?",
+            "focus": "говоришь",
+            "distractors": [
+              "говорю",
+              "говорит",
+              "говорите"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-2-3",
+            "text": "Они смотрят фильм.",
+            "reading": "Они́ смо́трят фильм.",
+            "translation": "Gledaju film.",
+            "focus": "смотрят",
+            "distractors": [
+              "смотрит",
+              "смотрим",
+              "смотрю"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-2-4",
+            "text": "Телефон звонит.",
+            "reading": "Телефо́н звони́т.",
+            "translation": "Telefon zvoni.",
+            "focus": "звонит",
+            "distractors": [
+              "звонят",
+              "звоню",
+              "звоним"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-2-5",
+            "text": "Я люблю чай.",
+            "reading": "Я люблю́ чай.",
+            "translation": "Volim čaj.",
+            "focus": "люблю",
+            "distractors": [
+              "любю",
+              "любит",
+              "любишь"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-2-6",
+            "text": "Я вижу твой дом.",
+            "reading": "Я ви́жу твой дом.",
+            "translation": "Vidim tvoju kuću.",
+            "focus": "вижу",
+            "distractors": [
+              "видю",
+              "видит",
+              "видишь"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-2-7",
+            "text": "Ты видишь автобус?",
+            "reading": "Ты ви́дишь авто́бус?",
+            "translation": "Vidiš li autobus?",
+            "focus": "видишь",
+            "distractors": [
+              "вижишь",
+              "вижу",
+              "видят"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 10,
+      "label": "Glagoli s posebnom osnovom prezenta",
+      "lesson": {
+        "id": "a1-present-stems",
+        "level": "a1",
+        "title": "Glagoli s posebnom osnovom prezenta: живу́, пишу́, пью, даю́, иду́",
+        "summary": "Neki glagoli tvore prezent od osnove koju ne vidiš u infinitivu: жить — живу́, писа́ть — пишу́. Nastavci su oni od чита́ть, samo iza suglasnika stoji у umjesto ю: живу́, пи́шут. Uz svaki novi glagol uči oblike za я i ты.",
+        "pattern": [
+          "жить: я живу́, ты живёшь, они́ живу́т",
+          "писа́ть: я пишу́, ты пи́шешь, они́ пи́шут",
+          "пить: я пью, ты пьёшь · дава́ть: я даю́, ты даёшь · идти́: я иду́, ты идёшь"
+        ],
+        "body": [
+          "Ne tvori svaki glagol prezent od infinitiva. Neki imaju posebnu osnovu prezenta koju ne možeš pogoditi, kao što ni u hrvatskom iz piti ne vidiš pijem. Жить (živjeti, stanovati) ima osnovu жив-, pa kažeš я живу́, ты живёшь, он живёт, мы живём, вы живёте, они́ живу́т. Nastavci su oni koje znaš od чита́ть, s jednom pravopisnom razlikom: iza suglasnika oblici za я i они́ imaju у umjesto ю, kao u живу́ i живу́т (usporedi чита́ю, чита́ют). Iza samoglasnika ili ь ostaje ю: пью, даю́. Nova je samo osnova. Kad je nastavak naglašen, njegovo е piše se ё (izgovara se jo i uvijek je naglašeno), kao u живёшь i живёт. Zato se isplati uz svaki novi glagol učiti dva oblika: oblik za я pokazuje ti osnovu, a oblik za ты samoglasnik i naglasak.",
+          "Evo najkorisnijih glagola te vrste. Писа́ть (pisati): я пишу́, ты пи́шешь, они́ пи́шут. С prelazi u ш u svim oblicima, baš kao u hrvatskom pisati, pišem. Naglasak je na nastavku samo u пишу́, a zatim skače na osnovu. Пить (piti): я пью, ты пьёшь, они́ пьют, s mekim znakom ispred nastavka. Идти́ (ići pješice, biti na putu): я иду́, ты идёшь, они́ иду́т, vrlo slično hrvatskom idem, ideš. Ali hrvatsko ići pokriva i vožnju, a идти́ znači ići pješice; tko se vozi, kaže е́хать. Glagol ходи́ть iz prošle lekcije upotrebljavaš za redovito odlaženje ili za put tamo i natrag. Дава́ть (davati): я даю́, ты даёшь, они́ даю́т.",
+          "Дава́ть izgleda kao чита́ть, pa učenici u prezentu često zadrže -ва-. Taj -ва- u prezentu zapravo otpada: Вы даёте уро́ки? (Dajete li poduke?), я даю́, они́ даю́т. Hrvatski ovdje radi isto (davati, dajem), pa se osloni na taj osjećaj. Isto je i sa встава́ть (ustajati): я встаю́, ты встаёшь. Ako uz svaki novi glagol naučiš oblike za я i ты, nikad nećeš morati pogađati."
+        ],
+        "examples": [
+          {
+            "id": "a1-present-stems-1",
+            "text": "Анна пишет письмо.",
+            "reading": "А́нна пи́шет письмо́.",
+            "translation": "Ana piše pismo.",
+            "focus": "пишет",
+            "distractors": [
+              "пишу",
+              "пишешь",
+              "пишут"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-stems-2",
+            "text": "Что ты пишешь?",
+            "reading": "Что ты пи́шешь?",
+            "translation": "Što pišeš?",
+            "focus": "пишешь",
+            "distractors": [
+              "пишу",
+              "пишет",
+              "пишем"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-stems-3",
+            "text": "Я пью чай.",
+            "reading": "Я пью чай.",
+            "translation": "Pijem čaj.",
+            "focus": "пью",
+            "distractors": [
+              "пьёт",
+              "пьют",
+              "пьёшь"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-stems-4",
+            "text": "Я живу здесь.",
+            "reading": "Я живу́ здесь.",
+            "translation": "Živim ovdje.",
+            "focus": "живу",
+            "distractors": [
+              "живёт",
+              "живёшь",
+              "живут"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-stems-5",
+            "text": "Они живут там.",
+            "reading": "Они́ живу́т там.",
+            "translation": "Oni žive ondje.",
+            "focus": "живут",
+            "distractors": [
+              "живёт",
+              "живём",
+              "живу"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-stems-6",
+            "text": "Куда ты идёшь?",
+            "reading": "Куда́ ты идёшь?",
+            "translation": "Kamo ideš?",
+            "focus": "идёшь",
+            "distractors": [
+              "иду",
+              "идёт",
+              "идут"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-stems-7",
+            "text": "Вы даёте уроки?",
+            "reading": "Вы даёте уро́ки?",
+            "translation": "Dajete li poduke?",
+            "focus": "даёте",
+            "distractors": [
+              "даваете",
+              "даём",
+              "дают"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 11,
+      "label": "Nijekanje s не i нет",
+      "lesson": {
+        "id": "a1-negation",
+        "level": "a1",
+        "title": "Nijekanje: не (ne) i нет (ne kao odgovor)",
+        "summary": "Не staviš neposredno ispred riječi koju niječeš: Я не зна́ю. Нет je ne kao odgovor na pitanje, često zajedno s не: Нет, не зна́ю. Hrvatski za oboje ima jednu riječ ne, a ruski dvije.",
+        "pattern": [
+          "не + riječ koju niječeš: Я не зна́ю. Э́то не мой дом.",
+          "Нет, + tvoj odgovor: Нет, я врач.",
+          "Нет, не + glagol: Нет, не чита́ю."
+        ],
+        "body": [
+          "Da rečenicu zaniječeš, stavi не (ne) neposredno ispred riječi koju niječeš. Obično je to glagol, kao u hrvatskom: Я не зна́ю (Ne znam), Он не говори́т по-англи́йски (On ne govori engleski). A budući da u prezentu nema glagola biti, не jednostavno stoji ispred imenice ili riječi koju niječeš. Hrvatski ovdje niječe glagol (nisam, nije), a ruski niječe samu riječ: Я не студе́нт (Nisam student), Э́то не мой дом (Ovo nije moja kuća).",
+          "Нет znači ne kao odgovor na pitanje na koje se odgovara s da ili ne. Stoji sam na početku odgovora, a iza njega je zarez: Ты студе́нт? — Нет, я врач (Jesi li student? Ne, liječnik sam). Vrlo često kažeš oboje: najprije нет kao odgovor, a zatim не da u rečenici ponoviš nijekanje: Ты чита́ешь? — Нет, не чита́ю (Čitaš li? Ne, ne čitam). Нет, не хочу́ (Ne, neću). To udvostručenje poznaješ iz hrvatskog (Ne, ne znam), samo što ruski za prvo i drugo ne ima različite riječi. Samo Нет također je u redu, ali cijeli odgovor zvuči potpunije i manje grubo.",
+          "Budući da hrvatski i za odgovor i za nijekanje kaže ne, Hrvati lako zamijene не i нет, osobito na početku odgovora: Не, я врач je pogrešno, treba Нет, я врач. I obrnuto, нет nikad ne niječe glagol: nikad ne kažeš Я нет зна́ю, nego uvijek Я не зна́ю. Brzi test: ako je tvoje ne cijeli odgovor na pitanje, treba ti нет; ako stoji ispred glagola ili druge riječi u rečenici, treba ti не. Kasnije ćeš нет upoznati i u drugoj ulozi, u značenju nema: Здесь нет ли́фта (Ovdje nema dizala). Kao u hrvatskom, iza njega dolazi genitiv. To je druga upotreba, s vlastitom lekcijom."
+        ],
+        "examples": [
+          {
+            "id": "a1-negation-1",
+            "text": "Я не знаю.",
+            "reading": "Я не зна́ю.",
+            "translation": "Ne znam.",
+            "focus": "не",
+            "distractors": [
+              "нет",
+              "ни"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-negation-2",
+            "text": "Ты студент? — Нет, я врач.",
+            "reading": "Ты студе́нт? — Нет, я врач.",
+            "translation": "Jesi li student? – Ne, liječnik sam.",
+            "focus": "Нет",
+            "distractors": [
+              "Ни",
+              "Но"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-negation-3",
+            "text": "Это не мой дом.",
+            "reading": "Э́то не мой дом.",
+            "translation": "Ovo nije moja kuća.",
+            "focus": "не",
+            "distractors": [
+              "нет",
+              "ни"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-negation-4",
+            "text": "Мы не смотрим телевизор.",
+            "reading": "Мы не смо́трим телеви́зор.",
+            "translation": "Ne gledamo televiziju.",
+            "focus": "не",
+            "distractors": [
+              "нет",
+              "но"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-negation-5",
+            "text": "Он не говорит по-английски.",
+            "reading": "Он не говори́т по-англи́йски.",
+            "translation": "On ne govori engleski.",
+            "focus": "не",
+            "distractors": [
+              "нет",
+              "ни",
+              "но"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-negation-6",
+            "text": "Ты читаешь? — Нет, не читаю.",
+            "reading": "Ты чита́ешь? — Нет, не чита́ю.",
+            "translation": "Čitaš li? – Ne, ne čitam.",
+            "focus": "не",
+            "distractors": [
+              "нет",
+              "ни"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "не",
+          "нет"
+        ]
+      }
+    },
+    {
+      "row": 12,
+      "label": "Gdje? Prijedložni padež (в/на + -е)",
+      "lesson": {
+        "id": "a1-prep-location",
+        "level": "a1",
+        "title": "Gdje? Prijedložni padež: в Москве́, на рабо́те",
+        "summary": "Kad kažeš gdje je netko ili nešto, kao odgovor na pitanje Где? (gdje?), mjesto staviš iza в ili на u prijedložni padež, koji odgovara hrvatskom lokativu. Većina imenica jednostavno završava na -е: в па́рке, на рабо́те.",
+        "pattern": [
+          "Где? — в / на + imenica na -е: в па́рке, в Москве́, на рабо́те",
+          "Росси́я — в Росси́и · тетра́дь — в тетра́ди",
+          "сад — в саду́ · лес — в лесу́ · пол — на полу́"
+        ],
+        "body": [
+          "Kad kažeš gdje je netko ili nešto, kao odgovor na pitanje Где? (gdje?), mjesto staviš iza в (u) ili на (na) i u prijedložni padež. To je ruski lokativ. Ruski ima šest padeža, a hrvatski sedam, jer ruski nema vokativ. Za većinu imenica prijedložni padež znači nastavak -е, i u muškom i u ženskom rodu, dok hrvatski ima u parku i u Moskvi. Tipična hrvatska pogreška zato je в па́рку ili в Москви, a pravilno je в па́рке i в Москве́. Imenice muškog roda koje završavaju na suglasnik dodaju -е: парк — в па́рке, го́род — в го́роде. Neke izgube о ili е zadnjeg sloga: ры́нок — на ры́нке (na tržnici). Imenice ženskog roda na -а ili -я (osim onih na -ия, vidi niže) i srednjeg roda na -о mijenjaju zadnje slovo u -е: Москва́ — в Москве́, рабо́та — на рабо́те, окно́ — в окне́. Isto rade imenice muškog roda na -й ili -ь (osim onih na -ий, vidi niže): музе́й — в музе́е, слова́рь — в словаре́ (u rječniku). Imenice srednjeg roda na -е zadržavaju ga (osim onih na -ие, vidi niže): мо́ре — на мо́ре (na moru). Koja mjesta idu s в, a koja s на, tema je sljedeće lekcije; zasad svako mjesto uči zajedno s prijedlogom, kao на рабо́те (na poslu).",
+          "Tri skupine trebaju drugi nastavak. Imenice kojima je -я, -е ili -й odmah iza и mijenjaju to zadnje slovo u -и: Росси́я — в Росси́и (u Rusiji), зда́ние — в зда́нии (u zgradi), санато́рий — в санато́рии (u lječilištu). Imenice ženskog roda na -ь također dobivaju -и: тетра́дь — в тетра́ди (u bilježnici), пло́щадь — на пло́щади (na trgu). I kratak popis imenica muškog roda, uglavnom jednosložnih, dobiva iza в i на naglašeno у: сад — в саду́ (u vrtu), лес — в лесу́ (u šumi), пол — на полу́ (na podu), шкаф — в шкафу́ (u ormaru), аэропо́рт — в аэропорту́ (u zračnoj luci). Takvih je samo nekoliko desetaka, pa ih uči jednu po jednu kako ih susrećeš.",
+          "Naglašeno у lako previdiš, jer bi po običnom pravilu bilo -е. Kod tih imenica iza в i на uvijek je у, a naglasak prelazi na njega: Мы гуля́ем в лесу́ (Šećemo u šumi), Ко́шка лежи́т на полу́ (Mačka leži na podu). Oblik na -е ovdje Rusu zvuči pogrešno, a на по́ле čak znači na polju. Hrvatu ovo у zvuči poznato (u vrtu, na podu), ali pazi da ga ne preneseš na ostale imenice: в па́рке, ne в па́рку. Samo iza о (o) te imenice imaju obično -е: о ле́се, о са́де. Zato uz сад, лес i пол odmah nauči в саду́, в лесу́ i на полу́."
+        ],
+        "examples": [
+          {
+            "id": "a1-prep-location-1",
+            "text": "Анна живёт в Москве.",
+            "reading": "А́нна живёт в Москве́.",
+            "translation": "Ana živi u Moskvi.",
+            "focus": "Москве",
+            "distractors": [
+              "Москва",
+              "Москву",
+              "Москвы"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-prep-location-2",
+            "text": "Папа сейчас на работе.",
+            "reading": "Па́па сейча́с на рабо́те.",
+            "translation": "Tata je sada na poslu.",
+            "focus": "работе",
+            "distractors": [
+              "работа",
+              "работой",
+              "работы"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-prep-location-3",
+            "text": "Дети играют в парке.",
+            "reading": "Де́ти игра́ют в па́рке.",
+            "translation": "Djeca se igraju u parku.",
+            "focus": "парке",
+            "distractors": [
+              "парк",
+              "парка",
+              "парку"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-prep-location-4",
+            "text": "Мой брат живёт в России.",
+            "reading": "Мой брат живёт в Росси́и.",
+            "translation": "Moj brat živi u Rusiji.",
+            "focus": "России",
+            "distractors": [
+              "Россие",
+              "Россия",
+              "Россию"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-prep-location-5",
+            "text": "Твой номер у меня в тетради.",
+            "reading": "Твой но́мер у меня́ в тетра́ди.",
+            "translation": "Tvoj broj imam u bilježnici.",
+            "focus": "тетради",
+            "distractors": [
+              "тетраде",
+              "тетрадь",
+              "тетрадью"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-prep-location-6",
+            "text": "Кошка лежит на полу.",
+            "reading": "Ко́шка лежи́т на полу́.",
+            "translation": "Mačka leži na podu.",
+            "focus": "полу",
+            "distractors": [
+              "пол",
+              "пола"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-prep-location-7",
+            "text": "Мы гуляем в лесу.",
+            "reading": "Мы гуля́ем в лесу́.",
+            "translation": "Šećemo u šumi.",
+            "focus": "лесу",
+            "distractors": [
+              "лесе",
+              "лес",
+              "леса"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 13,
+      "label": "в ili на za mjesta",
+      "lesson": {
+        "id": "a1-v-or-na",
+        "level": "a1",
+        "title": "в ili на za mjesta: в шко́ле, на рабо́те",
+        "summary": "Prijedloge в (u) i на (na) s prijedložnim padežom biraš uglavnom kao u hrvatskom: в za unutrašnjost prostora (zgrada, grad, zemlja), на za površinu, otvoren prostor, događaj ili djelatnost (на столе́, на рабо́те). Neke stalne riječi idu s на i gdje hrvatski kaže u: на ку́хне.",
+        "pattern": [
+          "в + unutrašnjost prostora: в до́ме, в ко́мнате, в Москве́",
+          "на + površina, otvoren prostor, događaj ili djelatnost: на столе́, на у́лице, на пло́щади, на конце́рте, на рабо́те",
+          "stalne riječi s на: на по́чте, на вокза́ле, на заво́де, на ку́хне, на ры́нке"
+        ],
+        "body": [
+          "I в i на odgovaraju na pitanje где? (gdje?) i oba idu s prijedložnim padežom. Osnovna ideja ista je kao u hrvatskom: в (u) je za unutrašnjost prostora sa zidovima ili granicama, a на (na) za površinu ili otvoren prostor. Zato kažeš в до́ме (u kući), в ко́мнате (u sobi), в магази́не (u trgovini), в па́рке (u parku: park ima granice, pa si u njemu), в го́роде (u gradu) i в Росси́и (u Rusiji). Ali на у́лице (na ulici, vani), на пло́щади (na trgu) i на столе́ (na stolu). Pazi na lažnog prijatelja: магази́н je trgovina, a ne časopis.",
+          "Prijedlog на stoji i uz događaje i djelatnosti, dakle uz nešto što se događa, a ne uz zgradu u kojoj si: на конце́рте (na koncertu), на уро́ке (na satu), на ле́кции (na predavanju), на рабо́те (na poslu). Ali mnoge zgrade u koje ideš nešto gledati idu s в: в теа́тре (u kazalištu), в кино́ (u kinu), в музе́е (u muzeju). Sve je to kao u hrvatskom. Zatim postoji skupina mjesta koja jednostavno idu s на i koja učiš kao stalne izraze: на по́чте (na pošti), на вокза́ле (na kolodvoru), на заво́де (u tvornici), на ку́хне (u kuhinji), на ры́нке (na tržnici), на стадио́не (na stadionu), на да́че (na vikendici), на мо́ре (na moru). Dobra je navika svaku riječ za mjesto učiti zajedno s prijedlogom: ne samo по́чта, nego на по́чте.",
+          "Hrvatski ti ovdje češće pomaže nego smeta: na poslu i u školi, na koncertu i u kazalištu idu jednako kao на рабо́те i в шко́ле, на конце́рте i в теа́тре. To pokazuje i kontrastni primjer Днём де́ти в шко́ле: škola je zgrada u kojoj si, a posao je djelatnost. Ali ne oslanjaj se na hrvatski posve. Posebno pazi na dvije riječi: hrvatski kaže u kuhinji i u tvornici, a ruski на ку́хне i на заво́де, iako je soba i u ruskom в ко́мнате. Zato ne prevodi iz hrvatskog, nego provjeri koji prijedlog riječ za mjesto traži i uvijek upotrijebi taj."
+        ],
+        "examples": [
+          {
+            "id": "a1-v-or-na-1",
+            "text": "Мой брат сейчас на работе.",
+            "reading": "Мой брат сейча́с на рабо́те.",
+            "translation": "Moj brat je sada na poslu.",
+            "focus": "на работе",
+            "distractors": [
+              "в работе",
+              "на работа"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-v-or-na-2",
+            "text": "Мы гуляем на улице.",
+            "reading": "Мы гуля́ем на у́лице.",
+            "translation": "Šećemo vani.",
+            "focus": "на улице",
+            "distractors": [
+              "в улице",
+              "на улица"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-v-or-na-3",
+            "text": "Мама в магазине.",
+            "reading": "Ма́ма в магази́не.",
+            "translation": "Mama je u trgovini.",
+            "focus": "в магазине",
+            "distractors": [
+              "на магазине",
+              "в магазина"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-v-or-na-4",
+            "text": "Отец работает на заводе.",
+            "reading": "Оте́ц рабо́тает на заво́де.",
+            "translation": "Otac radi u tvornici.",
+            "focus": "на заводе",
+            "distractors": [
+              "в заводе",
+              "на завода"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-v-or-na-5",
+            "text": "Сейчас мы на концерте.",
+            "reading": "Сейча́с мы на конце́рте.",
+            "translation": "Sada smo na koncertu.",
+            "focus": "на концерте",
+            "distractors": [
+              "в концерте",
+              "на концерта"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-v-or-na-6",
+            "text": "Днём дети в школе.",
+            "reading": "Днём де́ти в шко́ле.",
+            "translation": "Danju su djeca u školi.",
+            "focus": "в школе",
+            "distractors": [
+              "на школе",
+              "в школа"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "в",
+          "на"
+        ]
+      }
+    },
+    {
+      "row": 14,
+      "label": "Govoriti o nečemu: о + prijedložni padež",
+      "lesson": {
+        "id": "a1-prep-about",
+        "level": "a1",
+        "title": "Govoriti o nečemu: о + prijedložni padež (о бра́те, об А́нне, обо мне)",
+        "summary": "Kad kažeš o čemu ili o kome govoriš, misliš, čitaš ili pišeš, upotrijebiš о (об, обо) s prijedložnim padežom, kao hrvatsko o s lokativom: Мы говори́м о Москве́. Pitanja su о ком? (o kome?) i о чём? (o čemu?).",
+        "pattern": [
+          "о + prijedložni padež: о бра́те, о Москве́, о письме́",
+          "об ispred samoglasnika: об А́нне, об Ива́не, об отце́",
+          "обо мне, о тебе́, о нём, о ней, о нас, о вас, о них"
+        ],
+        "body": [
+          "Prijedlog о znači o, a iza njega imenica stoji u prijedložnom padežu, kao u hrvatskom o s lokativom. Nastavci su isti kao uz где?: о бра́те (o bratu), о Москве́ (o Moskvi), о письме́ (o pismu). I ovdje pazi na nastavak -е: hrvatski kaže o bratu, a ruski о бра́те, ne о бра́ту. Riječi kao лес i сад, koje iza в i на imaju naglašeno -у (в лесу́, в саду́), iza о dobivaju obično -е: о ле́се, о са́де. О upotrebljavaš uz glagole govorenja i mišljenja: говори́ть о (govoriti o), ду́мать о (misliti o, misliti na), чита́ть о (čitati o), писа́ть о (pisati o), знать о (znati o). Pazi na ду́мать: hrvatski često kaže misliti na nekoga, a ruski i tada kaže ду́мать о: Я ча́сто ду́маю о тебе́ (Često mislim na tebe). О stoji i uz imenice: фильм о Москве́ (film o Moskvi). Pitanja su о ком? (o kome?) za ljude i životinje i о чём? (o čemu?) za stvari i pojmove: О чём ты ду́маешь? (O čemu razmišljaš?)",
+          "О ima još dva oblika, kojih hrvatski nema. Ispred riječi koja počinje samoglasničkim glasom kažeš об: об А́нне (o Ani), об Ива́не (o Ivanu), об отце́ (o ocu), об уро́ке (o satu), об э́том (o tome). Duži oblik обо stoji ispred мне i ispred oblika od весь (обо всём, o svemu); sada ti treba обо мне (o meni). Naglasak je na мне, a обо je nenaglašen. Osobne zamjenice imaju svoje oblike prijedložnog padeža: обо мне, о тебе́, о нём, о ней, о нас, о вас, о них. Usporedi hrvatsko o meni, o tebi, o njemu, o njoj, o nama, o vama, o njima: i ruski za njega, nju i njih ima н. Zato kažeš о нём, о ней, о них, a ne о его́ ili о её: ti oblici znače njegov i njezin, kao u о его́ бра́те (o njegovu bratu).",
+          "Pazi na об: stoji ispred samoglasničkog glasa, a ne ispred svakog samoglasničkog slova. Е, ё, ю i я na početku riječi počinju glasom j, koji se ovdje računa kao suglasnik. Еле́на se izgovara Jelena, kao hrvatsko ime, pa kažeš о Еле́не (o Jeleni), a ne об Еле́не. To je kontrastni primjer, Мы говори́м о Еле́не, uz об А́нне i об Ива́не. Zapamti i da je iza о u značenju o padež uvijek prijedložni, kakav god bio glagol: možda znaš тебя́ iz Я люблю́ тебя́, ali o tebi je о тебе́, ne о тебя́."
+        ],
+        "examples": [
+          {
+            "id": "a1-prep-about-1",
+            "text": "Это фильм о Москве.",
+            "reading": "Э́то фильм о Москве́.",
+            "translation": "Ovo je film o Moskvi.",
+            "focus": "о Москве",
+            "distractors": [
+              "о Москва",
+              "об Москве"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-prep-about-2",
+            "text": "Я часто думаю о тебе.",
+            "reading": "Я ча́сто ду́маю о тебе́.",
+            "translation": "Često mislim na tebe.",
+            "focus": "о тебе",
+            "distractors": [
+              "о тебя",
+              "о ты",
+              "об тебе"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-prep-about-3",
+            "text": "Анна пишет об отце.",
+            "reading": "А́нна пи́шет об отце́.",
+            "translation": "Ana piše o ocu.",
+            "focus": "об отце",
+            "distractors": [
+              "о отце",
+              "об отец",
+              "об отца"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-prep-about-4",
+            "text": "О чём ты думаешь?",
+            "reading": "О чём ты ду́маешь?",
+            "translation": "O čemu razmišljaš?",
+            "focus": "О чём",
+            "distractors": [
+              "О что",
+              "Об чём"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-prep-about-5",
+            "text": "Ольга не знает о нём.",
+            "reading": "О́льга не зна́ет о нём.",
+            "translation": "Olga ne zna za njega.",
+            "focus": "о нём",
+            "distractors": [
+              "о его",
+              "о он",
+              "о ним"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-prep-about-6",
+            "text": "Мы говорим о Елене.",
+            "reading": "Мы говори́м о Еле́не.",
+            "translation": "Govorimo o Jeleni.",
+            "focus": "о Елене",
+            "distractors": [
+              "об Елене",
+              "о Елена"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "о",
+          "об",
+          "обо"
+        ]
+      }
+    },
+    {
+      "row": 15,
+      "label": "Akuzativ: izravni objekt (stvari)",
+      "lesson": {
+        "id": "a1-acc-things",
+        "level": "a1",
+        "title": "Akuzativ za stvari: кни́гу, пе́сню",
+        "summary": "Ono što čitaš, vidiš, voliš ili kupuješ izravni je objekt, i ruski ga, kao i hrvatski, stavlja u akuzativ (что?). Kod stvari se mijenjaju samo imenice ženskog roda na -а i -я: кни́га → кни́гу, пе́сня → пе́сню; sve ostale ostaju iste.",
+        "pattern": [
+          "-а → -у, -я → -ю: кни́га → кни́гу, пе́сня → пе́сню",
+          "muški rod, srednji rod i ženski rod na -ь bez promjene: журна́л, письмо́, тетра́дь",
+          "Я чита́ю кни́гу. Я ви́жу дом. Я люблю́ му́зыку."
+        ],
+        "body": [
+          "U Я чита́ю кни́гу (Čitam knjigu) кни́гу je izravni objekt: stvar na koju radnja prelazi. Ruski izravni objekt stavlja u akuzativ, koji za stvari odgovara na pitanje что? (što?), isto kao u hrvatskom. Mnogi svakodnevni glagoli imaju izravni objekt: чита́ть (čitati), ви́деть (vidjeti), люби́ть (voljeti), покупа́ть (kupovati), знать (znati), писа́ть (pisati), слу́шать (slušati), смотре́ть (gledati). Kao u hrvatskom, слу́шать i смотре́ть ne traže prijedlog: слу́шать му́зыку je slušati glazbu, смотре́ть фильм je gledati film.",
+          "Kod stvari se mijenja samo jedna skupina imenica, ista kao u hrvatskom. Imenice ženskog roda na -а mijenjaju ga u -у, kao knjiga u knjigu, a one na -я u -ю: кни́га → кни́гу, газе́та → газе́ту, ры́ба → ры́бу, пе́сня → пе́сню. Stvari muškog i srednjeg roda zadržavaju oblik nominativa, kao i u hrvatskom: Я покупа́ю хлеб (Kupujem kruh), Он пи́шет письмо́ (Piše pismo), Мы смо́трим фильм (Gledamo film). Ne mijenjaju se ni imenice ženskog roda na -ь, kao ni hrvatske imenice tipa stvar ili noć: Она́ покупа́ет тетра́дь (Kupuje bilježnicu), iako hrvatska bilježnica postaje bilježnicu. Riječi и́мя (ime) i вре́мя (vrijeme) završavaju na -я, ali su srednjeg roda, pa se ne mijenjaju: Я зна́ю его́ и́мя (Znam njegovo ime). Stvari u množini također zadržavaju oblik nominativa: Я люблю́ цветы́ (Volim cvijeće), Я ви́жу столы́ (Vidim stolove). Tu hrvatski ne pomaže: stolovi u akuzativu postaju stolove, a столы́ ostaje столы́. Ljudi i životinje ponašaju se drukčije u muškom rodu jednine, kao u hrvatskom vidim brata (Я ви́жу бра́та), ali i u množini, gdje hrvatski ne razlikuje ljude i životinje od stvari. To je posebna lekcija.",
+          "Akuzativ označava objekt, nikad subjekt; njegova druga upotreba, za smjer (в шко́лу), dolazi u drugoj lekciji. Kad je ista imenica subjekt rečenice ili stoji iza э́то, ostaje u nominativu: Э́то но́вая газе́та (Ovo su nove novine), ali Я чита́ю газе́ту (Čitam novine). To je kontrastni primjer. Zato se pitaj prima li riječ radnju; ako je subjekt ili stoji iza э́то, ostavi oblik iz rječnika. Pazi i na dvije konstrukcije. U Мне нра́вится кни́га (Sviđa mi se knjiga) кни́га je subjekt, kao i u hrvatskom, pa tu nema zamke. Ali za У меня́ есть кни́га hrvatski kaže Imam knjigu, s akuzativom, a u ruskom je кни́га subjekt, pa ostaje u nominativu: У меня́ есть кни́гу je pogrešno."
+        ],
+        "examples": [
+          {
+            "id": "a1-acc-things-1",
+            "text": "Вечером я читаю книгу.",
+            "reading": "Ве́чером я чита́ю кни́гу.",
+            "translation": "Navečer čitam knjigu.",
+            "focus": "книгу",
+            "distractors": [
+              "книга",
+              "книге"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-acc-things-2",
+            "text": "Анна слушает музыку.",
+            "reading": "А́нна слу́шает му́зыку.",
+            "translation": "Ana sluša glazbu.",
+            "focus": "музыку",
+            "distractors": [
+              "музыка",
+              "музыке"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-acc-things-3",
+            "text": "Иван пишет письмо.",
+            "reading": "Ива́н пи́шет письмо́.",
+            "translation": "Ivan piše pismo.",
+            "focus": "письмо",
+            "distractors": [
+              "письму",
+              "письме"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-acc-things-4",
+            "text": "Сегодня мы смотрим фильм.",
+            "reading": "Сего́дня мы смо́трим фильм.",
+            "translation": "Danas gledamo film.",
+            "focus": "фильм",
+            "distractors": [
+              "фильма",
+              "фильму",
+              "фильме"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-acc-things-5",
+            "text": "Я пишу песню.",
+            "reading": "Я пишу́ пе́сню.",
+            "translation": "Pišem pjesmu.",
+            "focus": "песню",
+            "distractors": [
+              "песня",
+              "песне"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-acc-things-6",
+            "text": "Мама покупает тетрадь.",
+            "reading": "Ма́ма покупа́ет тетра́дь.",
+            "translation": "Mama kupuje bilježnicu.",
+            "focus": "тетрадь",
+            "distractors": [
+              "тетрадю",
+              "тетраду"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-acc-things-7",
+            "text": "Это новая газета.",
+            "reading": "Э́то но́вая газе́та.",
+            "translation": "Ovo su nove novine.",
+            "focus": "газета",
+            "distractors": [
+              "газету",
+              "газете"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 16,
+      "label": "Kamo? в/на + akuzativ",
+      "lesson": {
+        "id": "a1-acc-direction",
+        "level": "a1",
+        "title": "Kamo? в/на + akuzativ: в шко́лу, на рабо́ту",
+        "summary": "Kad kažeš kamo ideš, upotrijebiš в ili на s akuzativom: Я иду́ в шко́лу. To odgovara na pitanje куда́? (kamo?), a где? (gdje?) traži prijedložni padež: в шко́ле. Sustav je isti kao u hrvatskom: u školu, u školi.",
+        "pattern": [
+          "куда́? в/на + akuzativ: в шко́лу, на рабо́ту, в парк, в кино́",
+          "где? в/на + prijedložni padež: в шко́ле, на рабо́те, в па́рке",
+          "Я иду́ в шко́лу. Я в шко́ле."
+        ],
+        "body": [
+          "Ruski, kao i hrvatski, ima dva pitanja za mjesto. Где? (gdje?) pita gdje netko ili nešto jest. Куда́? (kamo?) pita za smjer, kamo netko ide. Za где? već upotrebljavaš в ili на s prijedložnim padežom: в шко́ле. Za куда́? prijedlozi su isti, ali imenica ide u akuzativ: Я иду́ в шко́лу (Idem u školu), Она́ е́дет на рабо́ту (Vozi se na posao). Куда́? trebaš uz glagole kretanja kao идти́ (ići pješice) i е́хать (ići prijevozom, voziti se). Hrvatsko ići pokriva oboje, a ruski bira glagol prema tome hodaš li ili se voziš.",
+          "Nastavci akuzativa su oni koje znaš od izravnog objekta: -а postaje -у, -я postaje -ю, a ostale imenice ostaju iste. Zato kažeš в шко́лу, на по́чту, на ку́хню, в Москву́, в Росси́ю, ali в парк, в теа́тр, на вокза́л, в кино́. Prijedlog в ili на biraš točno kao za где?: ako mjesto uz где? traži на, traži ga i za smjer: на рабо́те → на рабо́ту, на конце́рте → на конце́рт, в магази́не → в магази́н. Zato je i u kuhinju u ruskom на ку́хню. Nauči jedno i imaš oboje. Jedna važna iznimka: kod kuće je до́ма, a kući kao smjer je домо́й, oboje bez prijedloga, kao u hrvatskom idem kući: Я до́ма (Kod kuće sam), Я иду́ домо́й (Idem kući). Я иду́ в дом znači Ulazim u kuću, u samu zgradu. Kad ideš k osobi, ruski upotrebljava к s drugim padežom (Я иду́ к врачу́, Idem k liječniku), kao hrvatsko k s dativom; to ćeš učiti kasnije. Uz osobu ne upotrebljavaj в ili на.",
+          "Ovdje ti hrvatski jako pomaže: i on razlikuje u školi (gdje?) i u školu (kamo?) samo padežom, s istim prijedlogom. Usporedi kontrastni primjer А́нна рабо́тает в шко́ле (Ana radi u školi) sa Сейча́с я иду́ в шко́лу (Sada idem u školu). Uz glagole bivanja ili djelovanja na nekom mjestu, kao жить, рабо́тать i гуля́ть, pitaj где? i upotrijebi prijedložni padež. Uz идти́ i е́хать pitaj куда́? i upotrijebi akuzativ. Osim kod imenica na -а i -я, akuzativ izgleda kao nominativ, pa pazi na nastavak: Мы гуля́ем в па́рке (u parku), ali Мы идём в парк (u park). Neke riječi, kao кино́, nikad se ne mijenjaju: в кино́ odgovara i na где? i na куда́?, a samo glagol pokazuje što misliš."
+        ],
+        "examples": [
+          {
+            "id": "a1-acc-direction-1",
+            "text": "Сейчас я иду в школу.",
+            "reading": "Сейча́с я иду́ в шко́лу.",
+            "translation": "Sada idem u školu.",
+            "focus": "в школу",
+            "distractors": [
+              "в школе",
+              "на школу",
+              "в школа"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-acc-direction-2",
+            "text": "Мама едет на работу.",
+            "reading": "Ма́ма е́дет на рабо́ту.",
+            "translation": "Mama se vozi na posao.",
+            "focus": "на работу",
+            "distractors": [
+              "на работе",
+              "в работу"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-acc-direction-3",
+            "text": "Вечером мы идём в театр.",
+            "reading": "Ве́чером мы идём в теа́тр.",
+            "translation": "Večeras idemo u kazalište.",
+            "focus": "в театр",
+            "distractors": [
+              "в театре",
+              "на театр",
+              "в театра"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-acc-direction-4",
+            "text": "— Куда вы едете? — Мы едем в Москву.",
+            "reading": "— Куда́ вы е́дете? — Мы е́дем в Москву́.",
+            "translation": "Kamo putujete? – Putujemo u Moskvu.",
+            "focus": "в Москву",
+            "distractors": [
+              "в Москве",
+              "в Москва"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-acc-direction-5",
+            "text": "Иван идёт на почту.",
+            "reading": "Ива́н идёт на по́чту.",
+            "translation": "Ivan ide na poštu.",
+            "focus": "на почту",
+            "distractors": [
+              "на почте",
+              "в почту",
+              "на почта"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-acc-direction-6",
+            "text": "Папа идёт на кухню.",
+            "reading": "Па́па идёт на ку́хню.",
+            "translation": "Tata ide u kuhinju.",
+            "focus": "на кухню",
+            "distractors": [
+              "на кухне",
+              "на кухня"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-acc-direction-7",
+            "text": "Анна работает в школе.",
+            "reading": "А́нна рабо́тает в шко́ле.",
+            "translation": "Ana radi u školi.",
+            "focus": "в школе",
+            "distractors": [
+              "в школу",
+              "на школе"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "куда",
+          "где"
+        ]
+      }
+    }
+  ]
+}

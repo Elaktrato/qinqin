@@ -1,0 +1,2165 @@
+{
+  "level": {
+    "id": "a1"
+  },
+  "rows": [
+    {
+      "row": 1,
+      "label": "人称代名詞とsein（ich bin, du bist）",
+      "lesson": {
+        "id": "a1-sein",
+        "level": "a1",
+        "title": "人称代名詞と動詞sein：ich bin, du bist",
+        "summary": "主語になる人称代名詞（ich, du, er, sie, es, wir, ihr, sie, Sie）と動詞sein（～である、～にいる）の現在形です。seinは完全な不規則動詞なので、形はそのまま覚えます。ドイツ語では主語の代名詞をほとんど省けません。",
+        "pattern": [
+          "ich bin / du bist / er, sie, es ist",
+          "wir sind / ihr seid / sie, Sie sind"
+        ],
+        "body": [
+          "動詞seinは「～です」「～にいる」にあたる、ドイツ語でいちばん大切な動詞の一つです。完全な不規則動詞なので、形はそのまま覚えましょう：ich bin、du bist、er, sie, es ist、wir sind、ihr seid、sie sind、Sie sind。日本語の「です」は誰のことでも同じですが、ドイツ語のseinは主語（文の中で「～は」「～が」にあたる人や物）によって形が変わります。seinの後ろにはよく名詞や形容詞が来ます：Ich bin Lehrerin（私は教師です。話し手は女性）、Das ist gut（それはいいですね）。日本語では「疲れた」「眠い」のように形容詞や動詞だけで言えますが、ドイツ語ではseinが必要です：Ich bin müde。wir、sie（彼ら）、Sie（あなた、丁寧）の形はどれも同じsindです。",
+          "人称代名詞はich（私）、du（君、あなた：家族や友達など親しい一人に）、er（彼）、sie（彼女）、es（それ）、wir（私たち）、ihr（君たち：親しい何人かに）、sie（彼ら、彼女ら、それら）、Sie（あなた、あなた方：丁寧な呼びかけで、一人にも何人にも使います）です。日本語では「疲れました」のように主語をよく省きますが、ドイツ語では主語の代名詞をほとんど省けません。Bin müdeとだけ言うのはくだけた話し言葉だけで、普通はIch bin müdeです。duとSieの使い分けは日本語のため口と敬語に少し似ていますが、ドイツ語では「あなた」にあたる代名詞そのものが変わり、それに合わせて動詞の形も変わります。また、Sieは目上の人だけでなく、店員や初めて会う大人など、親しくない相手には誰にでも使います。丁寧なSieはいつも大文字のSで書き、文法上は3人称複数なので、動詞はsie（彼ら）と同じ形になります：Sind Sie Frau Horvat?（ホルヴァトさんでいらっしゃいますか？）小文字のsieは「彼女」にも「彼ら」にもなりますが、動詞を見れば分かります：sie ist（彼女は～です）、sie sind（彼らは～です）。",
+          "対比の例文はihr seidです。ihr seid、Sie sind、sie sindは形が似ているので混同しやすいです。ihr seidは友達や家族の何人かに「君たちは～だ」と言うとき（Ihr seid sehr pünktlich：みんな時間に正確だね）、Sie sindは丁寧な「あなた（方）は～です」、sie sindは「彼らは～です」です。日本語では相手の人数に関係なく「です・ます」で丁寧さを表しますが、ドイツ語では親しい相手ならduかihr（一人か何人か）、丁寧に話す相手なら人数に関係なくSieを選びます。つづりにも注意しましょう：seidはseinの形、seitは「～以来」という意味の前置詞で、発音はまったく同じです。"
+        ],
+        "examples": [
+          {
+            "id": "a1-sein-1",
+            "text": "Ich bin müde.",
+            "translation": "疲れています。",
+            "focus": "bin",
+            "distractors": [
+              "bist",
+              "ist",
+              "sind"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-sein-2",
+            "text": "Du bist sehr nett.",
+            "translation": "とても優しいね。",
+            "focus": "bist",
+            "distractors": [
+              "bin",
+              "ist",
+              "seid"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-sein-3",
+            "text": "Marko ist aus Kroatien.",
+            "translation": "マルコはクロアチア出身です。",
+            "focus": "ist",
+            "distractors": [
+              "bist",
+              "sind",
+              "bin"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-sein-4",
+            "text": "Wir sind in Berlin.",
+            "translation": "私たちはベルリンにいます。",
+            "focus": "sind",
+            "distractors": [
+              "seid",
+              "ist",
+              "bin"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-sein-5",
+            "text": "Ihr seid sehr pünktlich.",
+            "translation": "みんな、時間に正確だね（何人かの友達に向かって）。",
+            "focus": "seid",
+            "distractors": [
+              "sind",
+              "bist",
+              "ist"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-sein-6",
+            "text": "Sind Sie Frau Horvat?",
+            "translation": "ホルヴァトさんでいらっしゃいますか？",
+            "focus": "Sind",
+            "distractors": [
+              "Seid",
+              "Ist",
+              "Bist"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "sein",
+          "ich",
+          "du",
+          "er",
+          "sie",
+          "es",
+          "wir",
+          "ihr"
+        ]
+      }
+    },
+    {
+      "row": 2,
+      "label": "規則動詞の現在形（wohnen：ich wohne, du wohnst, er wohnt）",
+      "lesson": {
+        "id": "a1-present-regular",
+        "level": "a1",
+        "title": "規則動詞の現在形：ich wohne, du wohnst, er wohnt",
+        "summary": "規則動詞の現在形は、不定詞から-enを取り、人称ごとの語尾（-e, -st, -t, -en, -t, -en）を付けて作ります。ドイツ語の現在形は「～している」も表し、時を表す語があれば未来のことにも使います。",
+        "pattern": [
+          "ich wohn-e / du wohn-st / er, sie, es wohn-t",
+          "wir wohn-en / ihr wohn-t / sie, Sie wohn-en",
+          "arbeiten: du arbeit-est, er arbeit-et, ihr arbeit-et"
+        ],
+        "body": [
+          "ドイツ語の不定詞（辞書に載っている形）はほとんど-enで終わります：wohnen（住む）、lernen（学ぶ）、kommen（来る）。-enを取ると語幹（wohn-）が残り、そこに主語に合った人称語尾を付けます：ich wohne、du wohnst、er, sie, es wohnt、wir wohnen、ihr wohnt、sie wohnen、Sie wohnen。wir、sie、Sieの形は不定詞と同じで、erとihrはどちらも語尾が-tです。",
+          "日本語の動詞は「私が住む」「彼が住む」のように誰が主語でも同じ形ですが、ドイツ語ではほぼすべての人称に別の語尾があり、省くことはできません。du wohnやdu wohntではなく、du wohnstです。主語の代名詞も省けません：Lerne Deutschではなく、Ich lerne Deutschです。ドイツ語の現在形は一つだけで、日本語の「～する」も「～している」も表します：Anna lernt Deutsch（アンナはドイツ語を勉強しています）。「～ている」のための特別な形はありません。また、日本語で「明日働きます」と言うのと同じように、時を表す語があれば現在形で未来のことも言えます：Morgen arbeite ich（明日は仕事です）。",
+          "対比の例文ではarbeitenを使っています。語幹が-tか-dで終わる動詞（arbeiten, finden, warten）では、発音しやすくするために語尾の前に-e-を入れます：du arbeitest、er arbeitet、ihr arbeitet。er wohntとer arbeitetを比べてみましょう。語幹が-s、-ß、-zで終わる動詞（heißen, tanzen）では、duの語尾は-tだけになります：du heißt、du tanzt。"
+        ],
+        "examples": [
+          {
+            "id": "a1-present-regular-1",
+            "text": "Ich wohne in Zagreb.",
+            "translation": "私はザグレブに住んでいます。",
+            "focus": "wohne",
+            "distractors": [
+              "wohnst",
+              "wohnt",
+              "wohnen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-regular-2",
+            "text": "Wo wohnst du?",
+            "translation": "どこに住んでるの？",
+            "focus": "wohnst",
+            "distractors": [
+              "wohnt",
+              "wohne",
+              "wohnen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-regular-3",
+            "text": "Anna lernt Deutsch.",
+            "translation": "アンナはドイツ語を勉強しています。",
+            "focus": "lernt",
+            "distractors": [
+              "lernst",
+              "lerne",
+              "lernen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-regular-4",
+            "text": "Wir kommen aus Split.",
+            "translation": "私たちはスプリト出身です。",
+            "focus": "kommen",
+            "distractors": [
+              "kommt",
+              "kommst",
+              "komme"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-regular-5",
+            "text": "Ihr spielt gut Fußball.",
+            "translation": "みんな、サッカーが上手だね（何人かに向かって）。",
+            "focus": "spielt",
+            "distractors": [
+              "spielen",
+              "spielst",
+              "spiele"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-regular-6",
+            "text": "Die Lehrerin heißt Petra.",
+            "translation": "先生の名前はペトラです。",
+            "focus": "heißt",
+            "distractors": [
+              "heiße",
+              "heißen",
+              "heißst"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-regular-7",
+            "text": "Er arbeitet heute lange.",
+            "translation": "彼は今日、遅くまで働きます。",
+            "focus": "arbeitet",
+            "distractors": [
+              "arbeitt",
+              "arbeiten",
+              "arbeitest"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "wohnen",
+          "lernen",
+          "kommen",
+          "arbeiten",
+          "heißen"
+        ]
+      }
+    },
+    {
+      "row": 3,
+      "label": "habenの現在形（ich habe, du hast）",
+      "lesson": {
+        "id": "a1-haben",
+        "level": "a1",
+        "title": "habenの現在形：ich habe, du hast",
+        "summary": "動詞haben（持っている）は、du hastとer hatの二つの形だけが不規則です。ドイツ語ではIch habe Hunger（おなかがすいています）のように、日本語なら形容詞や別の動詞で言うこともhabenで表します。",
+        "pattern": [
+          "ich habe / du hast / er, sie, es hat",
+          "wir haben / ihr habt / sie, Sie haben"
+        ],
+        "body": [
+          "habenは「持っている」「～がある」という意味です。ほとんどの形は規則的ですが（ich habe、wir haben、ihr habt、sie haben、Sie haben）、du hastとer, sie, es hatの二つではbが消えます。habenの後ろには持っているものが来ます：Ich habe einen Bruder（私には兄がいます）。日本語では「兄がいます」と「いる」を使いますが、ドイツ語ではhabenです。einenは4格（対格）の形で、後の課で学びます。habenは、後で学ぶ現在完了形（Perfekt）を作るときにも使います。",
+          "ドイツ語ではhabenを使い、日本語では別の言い方をする決まった表現に注意しましょう：Ich habe Hunger（おなかがすいています。直訳は「空腹を持っている」）、Ich habe Durst（のどが渇いています）、Ich habe Angst（怖いです）、Ich habe heute Geburtstag（今日は私の誕生日です）。Hunger、Durst、Angstは名詞なので、habenで「持つ」のです。Ich bin Hungerのようにseinを使うのは誤りです。また、寒いときはMir ist kaltと言います。Ich bin kaltと言うと、「私は冷たい人間です」という意味に聞こえます。",
+          "対比の例文は年齢の言い方です。年齢はhabenではなくseinで言います：Ich bin zwanzig Jahre alt（私は20歳です）。日本語の「20歳です」と同じく、「です」にあたるseinを使うと覚えましょう。上のhabenの表現につられてIch habe zwanzig Jahreと言わないようにしてください。これは誤りです。"
+        ],
+        "examples": [
+          {
+            "id": "a1-haben-1",
+            "text": "Ich habe einen Bruder.",
+            "translation": "私には兄がいます。",
+            "focus": "habe",
+            "distractors": [
+              "hast",
+              "hat",
+              "haben"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-haben-2",
+            "text": "Hast du heute Zeit?",
+            "translation": "今日、時間ある？",
+            "focus": "Hast",
+            "distractors": [
+              "Hat",
+              "Habt",
+              "Habe"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-haben-3",
+            "text": "Ivana hat zwei Kinder.",
+            "translation": "イヴァナには子どもが二人います。",
+            "focus": "hat",
+            "distractors": [
+              "hast",
+              "habt",
+              "haben"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-haben-4",
+            "text": "Wir haben Hunger.",
+            "translation": "私たちはおなかがすいています。",
+            "focus": "haben",
+            "distractors": [
+              "habt",
+              "hat",
+              "sind"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-haben-5",
+            "text": "Habt ihr ein Auto?",
+            "translation": "君たち、車を持ってる？（何人かに向かって）",
+            "focus": "Habt",
+            "distractors": [
+              "Haben",
+              "Hat",
+              "Hast"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-haben-6",
+            "text": "Ich bin zwanzig Jahre alt.",
+            "translation": "私は20歳です。",
+            "focus": "bin",
+            "distractors": [
+              "habe",
+              "hat",
+              "bist"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "haben"
+        ]
+      }
+    },
+    {
+      "row": 4,
+      "label": "語順：平叙文では動詞が2番目（Heute lerne ich ...）",
+      "lesson": {
+        "id": "a1-v2-statement",
+        "level": "a1",
+        "title": "語順：平叙文では動詞が2番目",
+        "summary": "ドイツ語の平叙文では、定動詞（人称語尾の付いた動詞）がいつも2番目に来ます。heuteやam Montagなど主語以外の語で文を始めると、主語は動詞のすぐ後ろに移ります：Heute lerne ich Deutsch。",
+        "pattern": [
+          "主語 + 定動詞（2番目）+ ...",
+          "時 / 場所 + 定動詞（2番目）+ 主語 + ..."
+        ],
+        "body": [
+          "ドイツ語の語順でいちばん大切な規則です。平叙文（普通の文）では、定動詞（主語に合わせて人称語尾の付いた動詞）が2番目の位置に来ます。2番目とは2番目の単語ではなく、文の2番目の成分のことです。1番目にはHeute、Ichのような一語も、Am Montag、Um acht Uhr、Meine Schwesterのような意味のまとまりも置けます。何が1番目に来ても、そのすぐ後ろに動詞が来ます。",
+          "日本語では動詞は文の最後に来ますが、それ以外の語順はかなり自由です（「今日私は勉強します」「私は今日勉強します」）。ドイツ語でも1番目に何を置くかは比較的自由ですが、動詞の位置は2番目に決まっています。主語で文を始めないときは、主語が動詞の後ろに移ります：Heute lerne ich Deutsch、Morgen fahren wir nach Wien、Um acht Uhr beginnt der Kurs。英語を習った人は英語の語順（Today I learn German）につられてHeute ich lerne Deutschと言いがちですが、これは誤りです。時や場所などが1番目に来たら、すぐ後ろに動詞を置き、主語はその後に続けます。",
+          "対比の例文は主語で始まっています：Ich trinke morgens Kaffee。ここでも動詞は2番目で、ただ主語が1番目に来ているだけです。つまり、動詞の位置はいつも同じで、動くのは主語だけです。主語は動詞のすぐ前か、すぐ後ろに来ます。Ich trinke morgens KaffeeとMorgens trinke ich Kaffeeを比べてみましょう。"
+        ],
+        "examples": [
+          {
+            "id": "a1-v2-statement-1",
+            "text": "Heute lerne ich Deutsch.",
+            "translation": "今日はドイツ語を勉強します。",
+            "focus": "lerne ich",
+            "distractors": [
+              "ich lerne",
+              "ich lernen",
+              "lernst ich"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-v2-statement-2",
+            "text": "Am Montag arbeitet Petra lange.",
+            "translation": "月曜日、ペトラは遅くまで働きます。",
+            "focus": "arbeitet Petra",
+            "distractors": [
+              "Petra arbeitet",
+              "Petra arbeiten",
+              "arbeite Petra"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-v2-statement-3",
+            "text": "Morgen fahren wir nach Wien.",
+            "translation": "明日、私たちはウィーンへ行きます。",
+            "focus": "fahren wir",
+            "distractors": [
+              "wir fahren",
+              "wir fahrt",
+              "fahrt wir"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-v2-statement-4",
+            "text": "Jetzt habe ich Zeit.",
+            "translation": "今は時間があります。",
+            "focus": "habe ich",
+            "distractors": [
+              "ich habe",
+              "ich hat",
+              "hast ich"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-v2-statement-5",
+            "text": "Um acht Uhr beginnt der Kurs.",
+            "translation": "講座は8時に始まります。",
+            "focus": "beginnt der Kurs",
+            "distractors": [
+              "der Kurs beginnt",
+              "der Kurs beginnen",
+              "beginnen der Kurs"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-v2-statement-6",
+            "text": "Ich trinke morgens Kaffee.",
+            "translation": "私は朝、コーヒーを飲みます。",
+            "focus": "Ich trinke",
+            "distractors": [
+              "Trinke ich",
+              "Ich trinken",
+              "Ich trinkt"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 5,
+      "label": "疑問詞のある疑問文（wer, was, wo, woher, wohin, wann, wie）",
+      "lesson": {
+        "id": "a1-w-questions",
+        "level": "a1",
+        "title": "疑問詞のある疑問文：wer, was, wo, woher, wohin, wann, wie",
+        "summary": "疑問詞のある疑問文（W-Frage）は、疑問詞、定動詞、主語の順に並べます：Wo wohnst du? ここでも動詞は2番目です。日本語のように文末に「か」を付けることはありません。",
+        "pattern": [
+          "疑問詞 + 定動詞 + 主語 + ...?",
+          "wo?（どこで）/ woher?（どこから）/ wohin?（どこへ）"
+        ],
+        "body": [
+          "ドイツ語の疑問詞はほとんどwで始まるので、これらの疑問文はW-Fragenと呼ばれます：wer（誰）、was（何）、wo（どこで、どこに）、woher（どこから）、wohin（どこへ）、wann（いつ）、wie（どのように）。語順はいつも同じで、疑問詞、定動詞、主語、残りの部分の順です：Wann beginnt der Kurs? Was machst du heute? 日本語では「今日は何をするの？」のように疑問詞を文の中に置いたまま、文末に「か」や「の」を付けますが、ドイツ語では疑問詞を文頭に出し、動詞を2番目に置きます。例外はwerで、werそのものが主語なので、動詞のすぐ後ろに残りの部分が続きます：Wer spricht hier Kroatisch?",
+          "werに注意しましょう。英語のwhereに似ていますが、意味は「誰」です。「どこ」はwoです。また、wasは「何」です。日本語の「どこで」「どこへ」「どこから」と同じように、ドイツ語にも三つの言い方があります：woは場所（どこにいるか）、wohinは行き先（どこへ行くか）、woherは出身や出発点（どこから来たか）を尋ねます。wieはよく使う決まった表現にも出てきます：Wie heißt du?（名前は何ていうの？）、Wie alt bist du?（何歳？）。日本語の「何ていうの」につられてWas heißt du?と言わないようにしましょう。名前を尋ねるときはwieです。",
+          "対比の例文ではwoではなくwohinを使っています。gehenやfahrenのような移動の動詞では、行き先を知りたいのでwohinで尋ねます：Wohin gehst du jetzt? 日本語では「どこに住んでいるの？」も「どこに行くの？」も同じ「どこに」で言えるので、Wo gehst du?と言ってしまいがちですが、これは誤りです。「どこへ」と言い換えられるならwohinと覚えましょう。移動していないときはwoで尋ねます：Wo wohnst du?"
+        ],
+        "examples": [
+          {
+            "id": "a1-w-questions-1",
+            "text": "Wo wohnst du?",
+            "translation": "どこに住んでるの？",
+            "focus": "Wo",
+            "distractors": [
+              "Wohin",
+              "Woher",
+              "Wer"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-w-questions-2",
+            "text": "Woher kommt Ana?",
+            "translation": "アナはどこの出身ですか？",
+            "focus": "Woher",
+            "distractors": [
+              "Wer",
+              "Was",
+              "Wo"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-w-questions-3",
+            "text": "Wohin gehst du jetzt?",
+            "translation": "今からどこへ行くの？",
+            "focus": "Wohin",
+            "distractors": [
+              "Wo",
+              "Wer",
+              "Was"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-w-questions-4",
+            "text": "Wer spricht hier Kroatisch?",
+            "translation": "ここでクロアチア語を話すのは誰ですか？",
+            "focus": "Wer",
+            "distractors": [
+              "Wo",
+              "Wie",
+              "Wann"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-w-questions-5",
+            "text": "Was machst du heute?",
+            "translation": "今日は何するの？",
+            "focus": "Was",
+            "distractors": [
+              "Wer",
+              "Wo",
+              "Woher"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-w-questions-6",
+            "text": "Wann beginnt der Kurs?",
+            "translation": "講座はいつ始まりますか？",
+            "focus": "Wann",
+            "distractors": [
+              "Wer",
+              "Woher",
+              "Was"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-w-questions-7",
+            "text": "Wie heißt du?",
+            "translation": "名前は何ていうの？",
+            "focus": "Wie",
+            "distractors": [
+              "Was",
+              "Wer",
+              "Wo"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "wer",
+          "was",
+          "wo",
+          "woher",
+          "wohin",
+          "wann",
+          "wie"
+        ]
+      }
+    },
+    {
+      "row": 6,
+      "label": "決定疑問文：動詞が文頭に来る；ja, nein, dochで答える",
+      "lesson": {
+        "id": "a1-yes-no-questions",
+        "level": "a1",
+        "title": "決定疑問文：動詞が文頭に来る；ja, nein, dochで答える",
+        "summary": "はい・いいえで答える疑問文（決定疑問文）では、動詞が文頭に来ます：Kommst du heute? 否定の疑問文を打ち消して「いや、～だよ」と肯定で答えるときは、jaではなくdochを使います。",
+        "pattern": [
+          "定動詞 + 主語 + ...?",
+          "Hast du keine Zeit? – Doch, ich habe Zeit."
+        ],
+        "body": [
+          "ja（はい）かnein（いいえ）で答える疑問文は、定動詞で始め、すぐ後ろに主語を置きます：Kommst du heute? Sprechen Sie Deutsch? Wohnt Luka in Graz? 日本語では文末に「か」を付けて疑問文にしますが、ドイツ語には「か」にあたる語はなく、動詞を文頭に出すだけで疑問文になります。英語のdoのような助動詞も要りません。どんな動詞でも、そのまま文頭に出します。",
+          "普通の肯定の疑問文にはjaかneinで答えます：Hat Petra Kinder? Ja, zwei. Nein, sie hat keine Kinder. jaやneinの後ろにはコンマを打ち、大事な情報だけ（Ja, zwei）か、動詞が2番目に来る普通の平叙文を続けます。",
+          "対比の例文にはdochが出てきます。nichtやkeinを含む否定の疑問文に対して、それを打ち消して「いや、～だよ」と答えるときは、jaではなくdochを使います：Hast du keine Zeit? Doch, ich habe Zeit.（「時間ないの？」「ううん、あるよ。」）否定の疑問文にそのとおりだと同意するときはneinです：Hast du keine Zeit? Nein, ich habe keine Zeit.（「時間ないの？」「うん、ない。」）日本語では相手の言ったことに同意するなら「うん」、打ち消すなら「ううん」と答えますが、ドイツ語では否定の疑問文に対して、答えの内容が肯定ならdoch、否定ならneinで答えます。日本語の「はい、ありません」の感覚で、時間がないという意味でJaと答えたり、「いや、あるよ」という意味でJa, ich habe Zeitと答えたりすると、どちらの意味なのかドイツ人には分かりにくく聞こえます。"
+        ],
+        "examples": [
+          {
+            "id": "a1-yes-no-questions-1",
+            "text": "Kommst du heute?",
+            "translation": "今日、来る？",
+            "focus": "Kommst",
+            "distractors": [
+              "Kommt",
+              "Komme",
+              "Kommen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-yes-no-questions-2",
+            "text": "Sprechen Sie Deutsch?",
+            "translation": "ドイツ語をお話しになりますか？",
+            "focus": "Sprechen",
+            "distractors": [
+              "Sprichst",
+              "Spricht",
+              "Sprecht"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-yes-no-questions-3",
+            "text": "Ist das dein Auto?",
+            "translation": "それ、君の車？",
+            "focus": "Ist",
+            "distractors": [
+              "Bist",
+              "Sind",
+              "Seid"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-yes-no-questions-4",
+            "text": "Wohnt Luka in Graz?",
+            "translation": "ルカはグラーツに住んでいますか？",
+            "focus": "Wohnt",
+            "distractors": [
+              "Wohnst",
+              "Wohne",
+              "Wohnen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-yes-no-questions-5",
+            "text": "Hat Petra Kinder? Ja, zwei.",
+            "translation": "「ペトラには子どもがいますか？」「はい、二人います。」",
+            "focus": "Ja",
+            "distractors": [
+              "Doch",
+              "Nein"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-yes-no-questions-6",
+            "text": "Hast du keine Zeit? Doch, ich habe Zeit.",
+            "translation": "「時間ないの？」「ううん、あるよ。」",
+            "focus": "Doch",
+            "distractors": [
+              "Ja",
+              "Nein"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "ja",
+          "nein",
+          "doch"
+        ]
+      }
+    },
+    {
+      "row": 7,
+      "label": "名詞の性と定冠詞der, die, das（1格）",
+      "lesson": {
+        "id": "a1-gender-definite",
+        "level": "a1",
+        "title": "名詞の性と定冠詞der, die, das（1格）",
+        "summary": "ドイツ語の名詞にはすべて性があります：男性（der）、女性（die）、中性（das）。日本語には冠詞も名詞の性もないので、名詞はいつも冠詞と一緒に覚えます。名詞は文の途中でも大文字で書き始めます。",
+        "pattern": [
+          "der + 男性名詞：der Tisch, der Mann",
+          "die + 女性名詞：die Lampe, die Frau",
+          "das + 中性名詞：das Buch, das Kind"
+        ],
+        "body": [
+          "日本語には冠詞がありませんが、ドイツ語の名詞の前にはよく冠詞が付きます。定冠詞は三つあり、どれを使うかは名詞の性で決まります：男性名詞にはder（der Tisch、机）、女性名詞にはdie（die Lampe、ランプ）、中性名詞にはdas（das Buch、本）。定冠詞は、どの物の話か分かっているときに使います。日本語の「その」に少し似ていますが、ずっとよく使います。この課の形は1格（主格）、つまり主語の形です。ドイツ語の名詞はすべて、文の途中でも大文字で書き始めます。",
+          "名詞の性は文法上の区別で、意味とはあまり関係がありません。机が男性、ランプが女性、本が中性である理由はありません。ですから名詞は単独ではなく、Tischではなくder Tischのように冠詞と一緒に覚えましょう。語尾が手がかりになることもあります：-ung、-heit、-keit、-ionで終わる名詞は女性（die Zeitung）、小さいものを表す縮小名詞の語尾-chen、-leinは中性（das Brötchen。der Kuchenは縮小名詞ではないので男性）、曜日と月は男性です（der Montag、der Mai）。性は代名詞の選び方も決めます。日本語なら物はすべて「それ」ですが、ドイツ語ではder Tischはer、die Lampeはsie、das Buchはesで受けます。",
+          "対比の例文はdas Mädchen（女の子）です。女の子は女性ですが、この名詞は縮小の語尾-chenで終わるので中性で、-chenはいつもdasを取ります。dieと言いたくなりますが、-chenの付く名詞では、人の性別ではなく語尾が性を決めます。"
+        ],
+        "examples": [
+          {
+            "id": "a1-gender-definite-1",
+            "text": "Der Tisch ist neu.",
+            "translation": "その机は新しいです。",
+            "focus": "Der",
+            "distractors": [
+              "Die",
+              "Das"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-gender-definite-2",
+            "text": "Die Lampe ist kaputt.",
+            "translation": "ランプが壊れています。",
+            "focus": "Die",
+            "distractors": [
+              "Der",
+              "Das"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-gender-definite-3",
+            "text": "Das Buch ist interessant.",
+            "translation": "その本はおもしろいです。",
+            "focus": "Das",
+            "distractors": [
+              "Der",
+              "Die"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-gender-definite-4",
+            "text": "Wo ist die Zeitung?",
+            "translation": "新聞はどこですか？",
+            "focus": "die",
+            "distractors": [
+              "der",
+              "das"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-gender-definite-5",
+            "text": "Die Stadt ist sehr schön.",
+            "translation": "その町はとてもきれいです。",
+            "focus": "Die",
+            "distractors": [
+              "Der",
+              "Das"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-gender-definite-6",
+            "text": "Der Kaffee ist heiß.",
+            "translation": "コーヒーが熱いです。",
+            "focus": "Der",
+            "distractors": [
+              "Die",
+              "Das"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-gender-definite-7",
+            "text": "Das Mädchen heißt Lena.",
+            "translation": "その女の子はレーナという名前です。",
+            "focus": "Das",
+            "distractors": [
+              "Die",
+              "Der"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "der"
+        ]
+      }
+    },
+    {
+      "row": 8,
+      "label": "不定冠詞ein, eine（1格）",
+      "lesson": {
+        "id": "a1-indefinite",
+        "level": "a1",
+        "title": "不定冠詞ein, eine（1格）",
+        "summary": "不定冠詞ein（男性・中性）とeine（女性）は、初めて話題にするものや、どれでもよいものに付けます。日本語には冠詞がないので忘れやすいですが、数えられる単数の名詞には普通必要です。複数形には不定冠詞はありません。",
+        "pattern": [
+          "ein Tisch（男性）/ eine Lampe（女性）/ ein Buch（中性）",
+          "複数形：Bücher（冠詞なし）"
+        ],
+        "body": [
+          "不定冠詞は、会話に初めて出てくるものや、どれでもかまわないものに付けます：Das ist ein Tisch（これは机です）、Hier ist eine Apotheke（ここに薬局があります）。日本語には冠詞がなく、「一つの」とわざわざ言うこともほとんどありませんが、ドイツ語では数えられる単数の名詞に普通、何かの冠詞が必要です。冠詞を抜いたDas ist Tischは誤りで、Das ist ein Tischと言います。",
+          "この課で学ぶのは1格（主格）、つまり主語やseinの後ろの名詞の形です。形は名詞の性で決まります：男性名詞と中性名詞にはein（ein Tisch、ein Kind）、女性名詞にはeine（eine Lampe、eine Familie）。複数形には不定冠詞がありません：Das sind Kinder（あれは子どもたちです）。seinと一緒に職業や国籍を言うときは、普通冠詞を付けません：Ich bin Lehrer（私は教師です）、Ana ist Kroatin（アナはクロアチア人です）。ここは日本語の「私は教師です」と同じ感覚で言えます。",
+          "対比の例文では、同じものを2回目に話題にするときに冠詞が変わります：Das ist ein Hund. Der Hund heißt Rex. 1回目は犬が会話に初めて出てくるのでein、2回目はどの犬のことか分かっているので定冠詞derになります。日本語でも2回目には「その犬」と言うことがあるのと少し似ています。あとは名詞の性に合った冠詞を選ぶだけです。"
+        ],
+        "examples": [
+          {
+            "id": "a1-indefinite-1",
+            "text": "Das ist ein Tisch.",
+            "translation": "これは机です。",
+            "focus": "ein",
+            "distractors": [
+              "eine",
+              "einen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-indefinite-2",
+            "text": "Hier ist eine Apotheke.",
+            "translation": "ここに薬局があります。",
+            "focus": "eine",
+            "distractors": [
+              "ein",
+              "einen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-indefinite-3",
+            "text": "Ein Kind spielt draußen.",
+            "translation": "外で子どもが遊んでいます。",
+            "focus": "Ein",
+            "distractors": [
+              "Eine",
+              "Einen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-indefinite-4",
+            "text": "Dort wohnt eine Familie aus Kroatien.",
+            "translation": "あそこにはクロアチアから来た家族が住んでいます。",
+            "focus": "eine",
+            "distractors": [
+              "ein",
+              "einen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-indefinite-5",
+            "text": "Dort ist ein Supermarkt.",
+            "translation": "あそこにスーパーがあります。",
+            "focus": "ein",
+            "distractors": [
+              "eine",
+              "einen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-indefinite-6",
+            "text": "Wo ist hier eine Bank?",
+            "translation": "この辺に銀行はありますか？",
+            "focus": "eine",
+            "distractors": [
+              "ein",
+              "einen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-indefinite-7",
+            "text": "Das ist ein Hund. Der Hund heißt Rex.",
+            "translation": "これは犬です。その犬はレックスという名前です。",
+            "focus": "Der",
+            "distractors": [
+              "Die",
+              "Das",
+              "Eine"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "ein"
+        ]
+      }
+    },
+    {
+      "row": 9,
+      "label": "nichtによる否定とその位置",
+      "lesson": {
+        "id": "a1-nicht",
+        "level": "a1",
+        "title": "nichtによる否定とその位置",
+        "summary": "nichtは動詞、形容詞、文全体を否定します。文全体を否定するときは文末に、形容詞や場所などを否定するときはその前に置きます。不定冠詞の付く名詞や無冠詞の名詞は、nichtではなくkeinで否定します。",
+        "pattern": [
+          "主語 + 定動詞 + ... + nicht.",
+          "... nicht + 形容詞 / nicht + in, aus, nach ...",
+          "Ich arbeite heute nicht."
+        ],
+        "body": [
+          "日本語では「働きません」のように、否定は動詞の最後に付きます。ドイツ語のnichtも、文全体を否定するときは文の最後に来ますが、定動詞はいつもどおり2番目に残ります：Ich arbeite heute nicht、Lena kommt heute nicht。主文ではnichtを定動詞の前に置くことはありません。Ich nicht arbeite heuteは誤りで、Ich arbeite heute nichtが正しい文です。Ich arbeite nicht heuteは別の意味になり、「今日ではなく、別の日に働く」ということです。",
+          "nichtは定動詞の後ろ、特定の目的語の後ろ、heuteのような時を表す語の後ろに来ます（Ich kenne den Mann nicht、Er kommt heute nicht）。一方、形容詞の前（Das ist nicht teuer）、場所や前置詞の付いた句の前（Wir wohnen nicht in München）、gutのような副詞の前（Er spricht nicht gut Deutsch）に置きます。文末に不定詞があるときは、nichtはそのすぐ前に来ます。これは話法の助動詞の課で詳しく見ます。疑問文でも規則は同じです：Warum kommst du nicht?",
+          "対比の例文ではnichtではなくkeinを使っています。本来ならeinが付く名詞や、冠詞の付かない名詞は、nichtではなくkeinで否定します：Das ist ein Problem、しかしDas ist kein Problem。Das ist nicht ein Problemは普通のドイツ語ではありません。日本語ではどちらも「～ない」ですが、ドイツ語では二つを使い分けます。まとめると、nichtは動詞、形容詞、der, die, dasやmeinのような所有冠詞の付いた名詞を否定し、keinはeinが付く名詞や無冠詞の名詞を否定します。"
+        ],
+        "examples": [
+          {
+            "id": "a1-nicht-1",
+            "text": "Ich arbeite heute nicht.",
+            "translation": "今日は働きません。",
+            "focus": "nicht",
+            "distractors": [
+              "kein",
+              "nein",
+              "keine"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-nicht-2",
+            "text": "Das ist nicht teuer.",
+            "translation": "それは高くありません。",
+            "focus": "nicht",
+            "distractors": [
+              "kein",
+              "nein",
+              "keine"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-nicht-3",
+            "text": "Wir wohnen nicht in München.",
+            "translation": "私たちはミュンヘンには住んでいません。",
+            "focus": "nicht",
+            "distractors": [
+              "kein",
+              "nein",
+              "keine"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-nicht-4",
+            "text": "Ich kenne den Mann nicht.",
+            "translation": "私はその男の人を知りません。",
+            "focus": "nicht",
+            "distractors": [
+              "kein",
+              "keinen",
+              "nein"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-nicht-5",
+            "text": "Er spricht nicht gut Deutsch.",
+            "translation": "彼はドイツ語が上手ではありません。",
+            "focus": "nicht",
+            "distractors": [
+              "kein",
+              "nein",
+              "keine"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-nicht-6",
+            "text": "Warum kommst du nicht?",
+            "translation": "どうして来ないの？",
+            "focus": "nicht",
+            "distractors": [
+              "kein",
+              "nein",
+              "keine"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-nicht-7",
+            "text": "Das ist kein Problem.",
+            "translation": "それは問題ありません。",
+            "focus": "kein",
+            "distractors": [
+              "nicht",
+              "keine",
+              "nichts"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "nicht"
+        ]
+      }
+    },
+    {
+      "row": 10,
+      "label": "keinによる否定（kein, keine, keinen）",
+      "lesson": {
+        "id": "a1-kein",
+        "level": "a1",
+        "title": "keinによる否定：kein, keine, keinen",
+        "summary": "keinは、不定冠詞が付く名詞や冠詞の付かない名詞を否定します：Ich habe kein Auto。名詞を否定して「～がない」「～ではない」を表す否定冠詞で、einと同じ語尾を取り、複数形keineもあります。",
+        "pattern": [
+          "ein Auto → kein Auto / eine Idee → keine Idee",
+          "4格・男性：einen Bruder → keinen Bruder",
+          "複数形と無冠詞：Kinder → keine Kinder, Zeit → keine Zeit"
+        ],
+        "body": [
+          "keinは否定冠詞で、名詞を否定して「～がない」「～ではない」という意味を表します：Ich habe kein Auto（車を持っていません）、Wir haben keine Zeit（時間がありません）。einの代わりに使い、Zeit、Geld、Hungerや複数形のように、普段冠詞を付けない名詞にも使います。日本語ではどちらも「ない」なので、Ich habe nicht AutoやIch habe nicht Zeitと言ってしまいがちですが、どちらも誤りです。ここではkeinを使います。",
+          "keinの語尾はeinと同じです：男性名詞と中性名詞にはkein（kein Bruder、kein Auto）、女性名詞にはkeine（keine Idee）。einと違って、keinには複数形もあります：keine Kinder（子どもがいない）。動詞の目的語の形である4格（対格）では、男性名詞のときに-enが付きます：Er hat keinen Bruder。それ以外の4格の形は1格（主格）と同じです（4格については別の課で詳しく学びます）。",
+          "対比の例文ではnichtを使っています。定冠詞の付いた名詞（den Schlüssel）、人名、meinのような所有冠詞の付いた名詞は、keinではなくnichtで否定します：Ich finde den Schlüssel nicht、Das ist nicht mein Schlüssel。Ich habe keinen Schlüssel（鍵を一つも持っていない）とIch finde den Schlüssel nicht（その決まった鍵が見つからない）を比べてみましょう。"
+        ],
+        "examples": [
+          {
+            "id": "a1-kein-1",
+            "text": "Ich habe kein Auto.",
+            "translation": "私は車を持っていません。",
+            "focus": "kein",
+            "distractors": [
+              "keine",
+              "keinen",
+              "nicht"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-kein-2",
+            "text": "Wir haben keine Zeit.",
+            "translation": "私たちには時間がありません。",
+            "focus": "keine",
+            "distractors": [
+              "kein",
+              "keinen",
+              "nicht"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-kein-3",
+            "text": "Er hat keinen Bruder.",
+            "translation": "彼には兄がいません。",
+            "focus": "keinen",
+            "distractors": [
+              "kein",
+              "keine",
+              "nicht"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-kein-4",
+            "text": "Das ist keine gute Idee.",
+            "translation": "それはいい考えではありません。",
+            "focus": "keine",
+            "distractors": [
+              "kein",
+              "keinen",
+              "nicht"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-kein-5",
+            "text": "Petra hat keine Kinder.",
+            "translation": "ペトラには子どもがいません。",
+            "focus": "keine",
+            "distractors": [
+              "kein",
+              "keinen",
+              "nicht"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-kein-6",
+            "text": "Heute ist kein Unterricht.",
+            "translation": "今日は授業がありません。",
+            "focus": "kein",
+            "distractors": [
+              "keine",
+              "keinen",
+              "nicht"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-kein-7",
+            "text": "Ich finde den Schlüssel nicht.",
+            "translation": "鍵が見つかりません。",
+            "focus": "nicht",
+            "distractors": [
+              "kein",
+              "keinen"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "kein"
+        ]
+      }
+    },
+    {
+      "row": 11,
+      "label": "名詞の複数形（die Kinder, die Autos, die Frauen）",
+      "lesson": {
+        "id": "a1-plural",
+        "level": "a1",
+        "title": "名詞の複数形：die Kinder, die Autos, die Frauen",
+        "summary": "ドイツ語の複数形の語尾には-e、-er、-nまたは-en、-s、語尾なしがあり、ウムラウト（a → ä）を伴うこともあります。複数形の定冠詞は性に関係なくdieです。名詞ごとに複数形も一緒に覚えましょう。",
+        "pattern": [
+          "der Tag → die Tage / das Kind → die Kinder / die Frau → die Frauen",
+          "das Auto → die Autos / der Lehrer → die Lehrer",
+          "ウムラウト：der Apfel → die Äpfel, das Buch → die Bücher"
+        ],
+        "body": [
+          "日本語では「本」は一冊でも何冊でも同じ形で、「たち」も主に人にしか付けず、よく省きます。ドイツ語では二つ以上なら必ず複数形にします。複数形では、名詞の性に関係なくすべてに定冠詞dieが付きます：der Tisch、die Tische、das Kind、die Kinder、die Frau、die Frauen。複数形の語尾は名詞によって違うので、das Buch、die Bücherのように、名詞と冠詞と複数形を一緒に覚えましょう。辞書にはふつう複数形も載っています。",
+          "いくつかの目安があります。女性名詞の多くは-nか-enを付けます（die Lampen、die Frauen）。男性名詞の多くは-eを付け、ウムラウト（a、o、uの上に点が二つ付くこと：ä、ö、ü）を伴うこともあります（die Tage、die Hunde、die Stühle）。短い中性名詞は-erを付けることが多く、ウムラウトできる母音があればウムラウトもします（die Kinder、die Bücher、die Häuser）。-er、-el、-enで終わる男性名詞と中性名詞は多くの場合語尾が付かず、ウムラウトだけすることがあります（die Lehrer、die Äpfel）。外来語や-a、-i、-o、-uで終わる名詞には-sが付くことがよくあります（die Autos、die Hotels、die Omas）。よくある間違いは、英語のようにどこにでも-sを付けることと、単数の冠詞をそのまま使うことです：der Kinderやdas Bücherは誤りです。",
+          "対比の例文は単数のdie Frauです。女性名詞では単数でも複数でも冠詞がdieなので、数は名詞の形と動詞から判断します：Die Frau arbeitet hier（女性が一人）、Die Frauen arbeiten hier（女性が何人か）。動詞の語尾もいつも確かめましょう。"
+        ],
+        "examples": [
+          {
+            "id": "a1-plural-1",
+            "text": "Die Kinder spielen im Garten.",
+            "translation": "子どもたちが庭で遊んでいます。",
+            "focus": "Kinder",
+            "distractors": [
+              "Kind",
+              "Kinds",
+              "Kindes"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-plural-2",
+            "text": "Wir haben zwei Autos.",
+            "translation": "うちには車が2台あります。",
+            "focus": "Autos",
+            "distractors": [
+              "Auto",
+              "Autoe",
+              "Auten"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-plural-3",
+            "text": "Die Frauen trinken Tee.",
+            "translation": "女性たちがお茶を飲んでいます。",
+            "focus": "Frauen",
+            "distractors": [
+              "Frau",
+              "Fraus",
+              "Fräue"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-plural-4",
+            "text": "Ich kaufe drei Äpfel.",
+            "translation": "りんごを三つ買います。",
+            "focus": "Äpfel",
+            "distractors": [
+              "Apfel",
+              "Apfels",
+              "Äpfeln"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-plural-5",
+            "text": "Die Bücher sind teuer.",
+            "translation": "その本はどれも高いです。",
+            "focus": "Bücher",
+            "distractors": [
+              "Buch",
+              "Buchs",
+              "Büche"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-plural-6",
+            "text": "Meine Eltern haben zwei Hunde.",
+            "translation": "両親は犬を2匹飼っています。",
+            "focus": "Hunde",
+            "distractors": [
+              "Hund",
+              "Hunds",
+              "Hünde"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-plural-7",
+            "text": "Die Frau arbeitet hier.",
+            "translation": "その女性はここで働いています。",
+            "focus": "Frau",
+            "distractors": [
+              "Frauen",
+              "Fraus"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 12,
+      "label": "4格：den, einen, keinen（変わるのは男性だけ）",
+      "lesson": {
+        "id": "a1-accusative-articles",
+        "level": "a1",
+        "title": "4格（対格）：den, einen, keinen（変わるのは男性だけ）",
+        "summary": "直接目的語（動詞の動作を受ける人や物）は4格（対格）になります。形が変わるのは男性だけです：der → den、ein → einen、kein → keinen。女性、中性、複数は1格（主格）と同じ形です。",
+        "pattern": [
+          "男性：der, ein, kein → den, einen, keinen",
+          "女性：die, eine, keine / 中性：das, ein, kein / 複数：die, keine（変化なし）",
+          "Ich sehe den Bus. Ich habe einen Bruder."
+        ],
+        "body": [
+          "ドイツ語では、名詞が文の中でどんな役割をするかを格で表します。主語は1格（主格）で、これまで使ってきた基本の形です。直接目的語、つまり動詞の動作を受ける人や物は4格（対格）になり、wen?（誰を）やwas?（何を）という問いに答えます：Ich sehe den Bus（バスが見えます）、Ich habe einen Bruder（私には兄がいます）。haben、sehen、kaufen、brauchen、suchen、kennen、trinken、essen、besuchenなど、よく使う動詞の多くが4格の目的語を取ります。",
+          "日本語は名詞の後ろの助詞で役割を示します。1格はおおよそ「が」、4格はおおよそ「を」にあたりますが、一対一ではありません。「兄がいます」「バスが見えます」「机は要りません」のように日本語で「が」や「は」を使うところでも、ドイツ語では4格です。ドイツ語では助詞の代わりに冠詞の形が変わり、しかも変わるのは男性だけです：der Bus → den Bus、ein Bruder → einen Bruder、kein Tisch → keinen Tisch。der Herr → den Herrnのように名詞にも語尾が付く男性名詞もありますが、それは後で学びます。女性（die, eine Jacke）、中性（das, ein Buch）、複数（die Kinder）は、4格でも1格とまったく同じ形です。よくある間違いは-enを忘れることで、Ich habe ein Bruderは誤りです。冠詞が目的語であることを示すので、目的語で文を始めることもできます：Den Bus sehe ich。",
+          "対比の例文はseinの後ろの1格です：Das ist der Bahnhof。seinは目的語を取らず、二つのものが同じだと言う動詞なので、後ろの名詞は1格のままです。日本語の「あれが駅です」に「を」が出てこないのと同じです。istの後ろにdenやeinenを置くことはありません。"
+        ],
+        "examples": [
+          {
+            "id": "a1-accusative-articles-1",
+            "text": "Ich sehe den Bus.",
+            "translation": "バスが見えます。",
+            "focus": "den",
+            "distractors": [
+              "der",
+              "dem",
+              "die"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-accusative-articles-2",
+            "text": "Ich habe einen Bruder.",
+            "translation": "私には兄がいます。",
+            "focus": "einen",
+            "distractors": [
+              "ein",
+              "eine",
+              "einem"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-accusative-articles-3",
+            "text": "Wir brauchen keinen Tisch.",
+            "translation": "私たちは机は要りません。",
+            "focus": "keinen",
+            "distractors": [
+              "kein",
+              "keine",
+              "keinem"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-accusative-articles-4",
+            "text": "Marko kauft eine Jacke.",
+            "translation": "マルコは上着を買います。",
+            "focus": "eine",
+            "distractors": [
+              "einen",
+              "ein"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-accusative-articles-5",
+            "text": "Kennst du den Lehrer?",
+            "translation": "その先生、知ってる？",
+            "focus": "den",
+            "distractors": [
+              "der",
+              "dem"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-accusative-articles-6",
+            "text": "Lena kauft das Buch.",
+            "translation": "レーナはその本を買います。",
+            "focus": "das",
+            "distractors": [
+              "den",
+              "dem"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-accusative-articles-7",
+            "text": "Das ist der Bahnhof.",
+            "translation": "あれが駅です。",
+            "focus": "der",
+            "distractors": [
+              "den",
+              "dem"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "der",
+          "ein",
+          "kein"
+        ]
+      }
+    },
+    {
+      "row": 13,
+      "label": "人称代名詞の4格（mich, dich, ihn, uns, euch, sie）",
+      "lesson": {
+        "id": "a1-accusative-pronouns",
+        "level": "a1",
+        "title": "人称代名詞の4格：mich, dich, ihn, uns, euch, sie",
+        "summary": "人や物が直接目的語のときは、人称代名詞も4格（対格）になります：Ich liebe dich. Ich besuche ihn. 新しく覚える形はmich、dich、ihn、uns、euchで、sie、es、Sieは1格（主格）と同じです。",
+        "pattern": [
+          "ich → mich / du → dich / er → ihn / sie → sie / es → es",
+          "wir → uns / ihr → euch / sie → sie / Sie → Sie"
+        ],
+        "body": [
+          "日本語では「私が」「私を」のように代名詞の後ろの助詞を替えますが、ドイツ語では代名詞の形そのものが変わります。4格（対格）の形はmich（私を）、dich（君を）、ihn（彼を）、uns（私たちを）、euch（君たちを）です：Ich liebe dich（愛してる）、Siehst du mich?（私のこと、見える？）。sie（彼女を、彼らを）、es（それを）、丁寧なSie（あなたを）は1格（主格）と同じ形です。",
+          "4格の代名詞は普通、動詞のすぐ後ろに来ます。主語が動詞の後ろにあるときは、主語のすぐ後ろです：Ich besuche ihn morgen、Morgen besuche ich ihn。morgenのような時を表す語よりも前に置き（Ich besuche morgen ihnとは普通言いません）、主語と定動詞の間には決して置きません（Ich ihn besucheは誤りです）。また、日本語のように目的語を言わずに済ませることもできません。日本語なら「鍵はどこ？見つからない」で済みますが、ドイツ語では目的語の代名詞が必要です：Wo ist der Schlüssel? Ich finde ihn nicht. ihnは人だけでなく男性名詞の物も指します。日本語なら物はすべて「それ」ですが、ドイツ語では名詞の性に合わせて、男性の物はihn、女性の物はsie、中性の物はesで受けます。",
+          "対比の例文には1格のerが出てきます：Kennst du Marko? Ja, er ist nett. 2番目の文ではマルコが主語（誰が感じがいい？）なので、ihnではなくerを使います。その人が主語（「が」）なのか目的語（「を」）なのかを考えましょう：er sieht mich（彼が私を見る）、しかしich sehe ihn（私が彼を見る）。"
+        ],
+        "examples": [
+          {
+            "id": "a1-accusative-pronouns-1",
+            "text": "Ich liebe dich.",
+            "translation": "愛してる。",
+            "focus": "dich",
+            "distractors": [
+              "du",
+              "dir",
+              "dein"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-accusative-pronouns-2",
+            "text": "Siehst du mich?",
+            "translation": "私のこと、見える？",
+            "focus": "mich",
+            "distractors": [
+              "ich",
+              "mir",
+              "mein"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-accusative-pronouns-3",
+            "text": "Ich besuche ihn morgen.",
+            "translation": "明日、彼を訪ねます。",
+            "focus": "ihn",
+            "distractors": [
+              "er",
+              "ihm"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-accusative-pronouns-4",
+            "text": "Wo ist der Schlüssel? Ich finde ihn nicht.",
+            "translation": "鍵はどこ？見つからない。",
+            "focus": "ihn",
+            "distractors": [
+              "er",
+              "ihm",
+              "es"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-accusative-pronouns-5",
+            "text": "Wir besuchen euch am Sonntag.",
+            "translation": "日曜日に君たちのところへ行くね（何人かに向かって）。",
+            "focus": "euch",
+            "distractors": [
+              "ihr",
+              "euer",
+              "eure"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-accusative-pronouns-6",
+            "text": "Hörst du uns?",
+            "translation": "私たちの声、聞こえる？",
+            "focus": "uns",
+            "distractors": [
+              "wir",
+              "unser"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-accusative-pronouns-7",
+            "text": "Ich kenne sie gut.",
+            "translation": "私は彼女をよく知っています。",
+            "focus": "sie",
+            "distractors": [
+              "ihr",
+              "ihnen",
+              "ihre"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-accusative-pronouns-8",
+            "text": "Kennst du Marko? Ja, er ist nett.",
+            "translation": "「マルコを知ってる？」「うん、感じのいい人だよ。」",
+            "focus": "er",
+            "distractors": [
+              "ihn",
+              "ihm"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "ich",
+          "du",
+          "er",
+          "sie",
+          "wir",
+          "ihr"
+        ]
+      }
+    },
+    {
+      "row": 14,
+      "label": "所有冠詞mein, dein, sein, ihr, unser, euer, Ihr（1格と4格）",
+      "lesson": {
+        "id": "a1-possessives",
+        "level": "a1",
+        "title": "所有冠詞：mein, dein, sein, ihr, unser, euer, Ihr",
+        "summary": "所有冠詞（「私の」「君の」「彼の」など）はeinと同じ語尾を取ります：mein Vater、meine Mutter、mein Kind、meine Eltern。4格（対格）の男性では-enが付きます：Ich besuche meinen Vater。",
+        "pattern": [
+          "ich → mein / du → dein / er, es → sein / sie → ihr",
+          "wir → unser / ihr → euer / sie → ihr / Sie → Ihr",
+          "meine Mutter, mein Kind, meinen Vater（4格・男性）"
+        ],
+        "body": [
+          "所有冠詞は持ち主によって選びます：mein（私の）、dein（君の：親しい一人に）、sein（彼の、それの）、ihr（彼女の）、unser（私たちの）、euer（君たちの：親しい何人かに）、ihr（彼らの）、Ihr（あなたの、あなた方の：丁寧、いつも大文字のI）。日本語では「の」を付けるだけですが、ドイツ語では「あなたの」にあたる語がdein、euer、Ihrの三つあり、ihrは「彼女の」「彼らの」、大文字なら丁寧な「あなたの」にもなります。",
+          "さらに、所有冠詞の語尾は後ろに来る名詞によって変わります。ein、keinとまったく同じです：mein Vater、meine Mutter、mein Kind、meine Eltern。4格（対格）の男性では-enを付けます：Ich besuche meinen Vater。euerに語尾が付くと、2番目のeが落ちます：eure Kinder。よくある間違いは語尾を忘れることです。Mutterは女性名詞なので、mein Mutterではなくmeine Mutterです。日本語の「自分の」にあたる特別な語はなく、いつも持ち主で選びます。Marko besucht seine Schwester（マルコは自分の姉を訪ねる）では、持ち主がマルコ（er）なのでseinです。",
+          "対比の例文では、男性名詞の前でihrenを使っています：Petra liebt ihren Hund。der Hundが男性名詞なので、ここでseinを選んでしまう人がいます。しかし、ihrかseinかという語の選択はいつも持ち主で決まります。持ち主はペトラ（女性）なのでihr（彼女の）です。名詞が決めるのは語尾だけです：Hundは男性名詞で動詞の目的語なので、ihrに-enが付きます。"
+        ],
+        "examples": [
+          {
+            "id": "a1-possessives-1",
+            "text": "Das ist mein Vater.",
+            "translation": "こちらは私の父です。",
+            "focus": "mein",
+            "distractors": [
+              "meine",
+              "meinen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessives-2",
+            "text": "Meine Mutter ist Ärztin.",
+            "translation": "私の母は医者です。",
+            "focus": "Meine",
+            "distractors": [
+              "Mein",
+              "Meinen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessives-3",
+            "text": "Wo ist dein Handy?",
+            "translation": "君の携帯、どこ？",
+            "focus": "dein",
+            "distractors": [
+              "deine",
+              "deinen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessives-4",
+            "text": "Marko besucht seine Schwester.",
+            "translation": "マルコは姉を訪ねます。",
+            "focus": "seine",
+            "distractors": [
+              "sein",
+              "seinen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessives-5",
+            "text": "Wir besuchen unsere Großeltern.",
+            "translation": "私たちは祖父母を訪ねます。",
+            "focus": "unsere",
+            "distractors": [
+              "unser",
+              "unseren"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessives-6",
+            "text": "Ist das euer Auto?",
+            "translation": "これ、君たちの車？（何人かに向かって）",
+            "focus": "euer",
+            "distractors": [
+              "eure",
+              "euren"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessives-7",
+            "text": "Ist das Ihr Koffer, Herr Novak?",
+            "translation": "ノヴァクさん、これはあなたのスーツケースですか？",
+            "focus": "Ihr",
+            "distractors": [
+              "Ihre",
+              "Ihren"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessives-8",
+            "text": "Petra liebt ihren Hund.",
+            "translation": "ペトラは自分の犬が大好きです。",
+            "focus": "ihren",
+            "distractors": [
+              "ihr",
+              "ihre"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "mein",
+          "dein",
+          "sein",
+          "ihr",
+          "unser",
+          "euer"
+        ]
+      }
+    },
+    {
+      "row": 15,
+      "label": "現在形で母音が変わる動詞（fahren：fährt、essen：isst、lesen：liest）",
+      "lesson": {
+        "id": "a1-stem-change",
+        "level": "a1",
+        "title": "現在形で母音が変わる動詞：fährt, isst, liest",
+        "summary": "いくつかの動詞は、duとer, sie, esのときだけ語幹の母音が変わります：a → ä（du fährst, er fährt）、e → i（du isst, er spricht）、e → ie（du liest, er sieht）。それ以外の形は規則的です。",
+        "pattern": [
+          "a → ä：fahren → du fährst, er fährt（schlafen, tragen）",
+          "e → i：essen → du isst, er isst（sprechen, nehmen, geben）",
+          "e → ie：lesen → du liest, er liest（sehen）"
+        ],
+        "body": [
+          "よく使う動詞の中には、現在形で語幹の母音が変わるものがあります。ただし変わるのはduとer, sie, esのときだけです。三つのグループがあります：aがäになるもの（fahren：du fährst、er fährt。ほかにschlafen、tragen）、eがiになるもの（essen：du isst、er isst。sprechen：du sprichst。nehmen：du nimmst、er nimmt）、eがieになるもの（lesen：du liest、er liest。sehen：du siehst）。語尾は規則動詞と同じです。",
+          "ほかの形は規則的なままです：ich fahre、wir fahren、ihr fahrt、sie fahren。よくある間違いはichのときにも母音を変えることで、ich fähreやich spricheではなく、ich fahre、ich sprecheが正しい形です。essenとlesenは語幹がsで終わるので、duには-tだけを付けます：du isst、du liest。nehmenはつづりも変わり、hが消えてmが二つになります：du nimmst、er nimmt。どの動詞の母音が変わるかは不定詞からは分からないので、fahren、fährtのようにerの形と一緒に覚えましょう。",
+          "対比の例文はihrの形です：Fahrt ihr morgen nach Zagreb? ihrでは母音は変わらないので、ihr fährtではなくihr fahrtです。ihrとerは語尾が同じ-tなので間違えやすいですが、母音が変わるのはerだけです：er fährt、ihr fahrt。"
+        ],
+        "examples": [
+          {
+            "id": "a1-stem-change-1",
+            "text": "Er fährt mit dem Bus.",
+            "translation": "彼はバスで行きます。",
+            "focus": "fährt",
+            "distractors": [
+              "fahrt",
+              "fährst",
+              "fahren"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-stem-change-2",
+            "text": "Was isst du heute?",
+            "translation": "今日は何を食べるの？",
+            "focus": "isst",
+            "distractors": [
+              "esst",
+              "esse",
+              "essen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-stem-change-3",
+            "text": "Anna liest ein Buch.",
+            "translation": "アンナは本を読んでいます。",
+            "focus": "liest",
+            "distractors": [
+              "lest",
+              "lese",
+              "lesen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-stem-change-4",
+            "text": "Sprichst du Kroatisch?",
+            "translation": "クロアチア語、話せる？",
+            "focus": "Sprichst",
+            "distractors": [
+              "Sprechst",
+              "Spricht",
+              "Sprecht"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-stem-change-5",
+            "text": "Das Baby schläft noch.",
+            "translation": "赤ちゃんはまだ寝ています。",
+            "focus": "schläft",
+            "distractors": [
+              "schlaft",
+              "schläfst",
+              "schlafen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-stem-change-6",
+            "text": "Nimmst du den Zug?",
+            "translation": "電車で行くの？",
+            "focus": "Nimmst",
+            "distractors": [
+              "Nehmst",
+              "Nimmt",
+              "Nehmt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-stem-change-7",
+            "text": "Fahrt ihr morgen nach Zagreb?",
+            "translation": "君たち、明日ザグレブへ行くの？（何人かに向かって）",
+            "focus": "Fahrt",
+            "distractors": [
+              "Fährt",
+              "Fährst",
+              "Fahren"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "fahren",
+          "essen",
+          "lesen",
+          "sprechen",
+          "schlafen",
+          "nehmen",
+          "sehen"
+        ]
+      }
+    },
+    {
+      "row": 16,
+      "label": "話法の助動詞können, müssen, wollenと枠構造（不定詞は文末）",
+      "lesson": {
+        "id": "a1-modal-koennen-muessen",
+        "level": "a1",
+        "title": "話法の助動詞können, müssen, wollenと枠構造",
+        "summary": "話法の助動詞が人称語尾を取って2番目に立ち、本動詞は不定詞の形で文末に置かれます：Ich kann gut schwimmen。二つの動詞が残りの部分をはさむこの形を枠構造（Satzklammer）といいます。",
+        "pattern": [
+          "主語 + 話法の助動詞（2番目）+ ... + 不定詞（文末）",
+          "können: ich kann, du kannst, er kann, wir können, ihr könnt",
+          "müssen: ich muss, du musst / wollen: ich will, du willst"
+        ],
+        "body": [
+          "話法の助動詞は、能力、必要、願望などを表します：können（～できる）、müssen（～しなければならない）、wollen（～したい、～するつもりだ）。単数では不規則で、母音が変わります：ich kann、du kannst、er kann、ich muss、du musst、er muss、ich will、du willst、er will。ichとerが同じ形で、語尾が付かないことに注意しましょう。複数は規則的です：wir können、ihr könnt、sie können、wir müssen、ihr müsst、wir wollen、ihr wollt。",
+          "大事なのは語順です。人称語尾の付いた話法の助動詞が2番目に立ち、本動詞は不定詞のまま文のいちばん最後に置かれます。二つの動詞が残りの部分をはさんで枠（Satzklammer）を作ります：Ich muss heute lange arbeiten。日本語でも「今日は遅くまで働かなければならない」のように動詞は後ろに来るので、文末の不定詞はなじみやすいでしょう。ただし話法の助動詞は2番目に出します。Ich muss arbeiten heuteのように不定詞の後ろに語を続けるのは誤りで、不定詞はいつも文末です。決定疑問文では話法の助動詞が文頭に（疑問詞のある疑問文では疑問詞の後ろの2番目に）来て、不定詞はやはり文末に残ります：Kannst du heute kommen? ich willは英語のI willのような未来ではなく、「～したい」という意味です：Luka will ein Auto kaufen（ルカは車を買いたいと思っています）。",
+          "対比の例文はnicht müssenです：Morgen muss ich nicht arbeiten。これは「明日は働かなくてもいい」、つまりその必要がないという意味で、「働いてはいけない」という禁止ではありません（禁止にはnicht dürfenを使います。後で学びます）。日本語の「～しなくてもいい」と「～してはいけない」の違いと同じです。語順も見てみましょう：文がMorgenで始まるので、話法の助動詞は2番目のまま、その後ろに主語が来て、nichtは不定詞の前に立ち、不定詞はやはり文末です。"
+        ],
+        "examples": [
+          {
+            "id": "a1-modal-koennen-muessen-1",
+            "text": "Ich kann gut schwimmen.",
+            "translation": "私は上手に泳げます。",
+            "focus": "kann",
+            "distractors": [
+              "kannst",
+              "können",
+              "könnt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-modal-koennen-muessen-2",
+            "text": "Kannst du heute kommen?",
+            "translation": "今日、来られる？",
+            "focus": "Kannst",
+            "distractors": [
+              "Kann",
+              "Könnt",
+              "Können"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-modal-koennen-muessen-3",
+            "text": "Wir müssen jetzt gehen.",
+            "translation": "私たちはもう行かなければなりません。",
+            "focus": "müssen",
+            "distractors": [
+              "muss",
+              "müsst",
+              "musst"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-modal-koennen-muessen-4",
+            "text": "Luka will ein Auto kaufen.",
+            "translation": "ルカは車を買いたいと思っています。",
+            "focus": "will",
+            "distractors": [
+              "willst",
+              "wollt",
+              "wollen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-modal-koennen-muessen-5",
+            "text": "Ihr müsst die Hausaufgaben machen.",
+            "translation": "みんな、宿題をやらなきゃだめだよ（何人かに向かって）。",
+            "focus": "müsst",
+            "distractors": [
+              "müssen",
+              "muss",
+              "musst"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-modal-koennen-muessen-6",
+            "text": "Am Samstag wollen wir Fußball spielen.",
+            "translation": "土曜日、私たちはサッカーをしたいと思っています。",
+            "focus": "spielen",
+            "distractors": [
+              "spielt",
+              "spielst",
+              "gespielt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-modal-koennen-muessen-7",
+            "text": "Morgen muss ich nicht arbeiten.",
+            "translation": "明日は働かなくてもいいです。",
+            "focus": "muss",
+            "distractors": [
+              "musst",
+              "müssen",
+              "müsst"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "können",
+          "müssen",
+          "wollen"
+        ]
+      }
+    }
+  ]
+}

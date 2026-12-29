@@ -1,0 +1,1660 @@
+{
+  "level": {
+    "id": "a1"
+  },
+  "rows": [
+    {
+      "row": 11,
+      "label": "Present simple : I work, she works",
+      "lesson": {
+        "id": "a1-present-simple",
+        "level": "a1",
+        "title": "Le present simple : I work, she works",
+        "summary": "Le present simple (présent simple) est le présent de base de l’anglais. Vous l’employez pour les habitudes, les routines et les faits. Avec he, she et it seulement, le verbe prend un -s : I work, mais she works. En général, il n’exprime pas ce qui se passe en ce moment.",
+        "pattern": [
+          "I / you / we / they work – he / she / it works",
+          "-es après s, x, sh, ch et o (watches, goes) ; consonne + y devient -ies (studies) ; have devient has",
+          "habitudes et faits : She works in a bank. Water boils at a hundred degrees."
+        ],
+        "body": [
+          "Le present simple (présent simple) se forme avec la base verbale, c’est-à-dire le verbe sans to : I work (je travaille), you work (tu travailles, vous travaillez), we work (nous travaillons), they work (ils travaillent, elles travaillent). En français, la terminaison change à l’écrit selon la personne, même si on ne l’entend pas toujours (je travaille, tu travailles, ils travaillent se prononcent pareil). En anglais, il n’y a qu’un seul changement, et il s’entend : à la troisième personne du singulier, donc avec he (il), she (elle) et it (il, elle pour une chose ou un animal), le verbe prend un -s : she works (elle travaille). C’est aussi le cas après un prénom ou un nom au singulier : Tom works (Tom travaille), my sister lives in Leeds (ma sœur habite à Leeds). C’est ce -s que l’on oublie le plus souvent (she work), ou que l’on met à la mauvaise personne (they works). Retenez : he, she, it, le -s est obligatoire, et il se prononce.",
+          "Orthographe : après s, ss, x, sh et ch, on écrit -es : watch devient watches (regarde), wash devient washes (lave), fix devient fixes (répare), miss devient misses (manque, rate). De même, go devient goes (va) et do devient does (fait). Si le y final suit une consonne, il devient -ies : study devient studies (étudie), carry devient carries (porte). S’il suit une voyelle, on ajoute seulement -s : play devient plays (joue), buy devient buys (achète). Have (avoir) est irrégulier : he has (il a). Prononciation : après un son sourd comme p, t, k, f, la terminaison se prononce s (works, stops, likes) ; après un son sonore ou une voyelle, elle se prononce z, comme dans « zéro » (lives, plays, goes) ; après un son sifflant ou chuintant, elle forme une syllabe de plus, iz (watches, washes, closes). Does se prononce avec une voyelle brève et un z à la fin, et says (dit) a un e bref, comme dans « sept » : sez. Il ne rime donc pas avec days.",
+          "Vous employez le present simple pour les habitudes et les routines (I get up at seven, je me lève à sept heures ; she goes to the gym twice a week, elle va à la salle de sport deux fois par semaine), pour ce qui est durable (He lives in Bristol, il habite à Bristol ; my brother works in a hospital, mon frère travaille dans un hôpital) et pour les faits généraux (Water boils at a hundred degrees, l’eau bout à cent degrés). Notez au passage : quand on parle d’une chose en général, l’anglais ne met pas the, là où le français dit « l’eau » : water, et non the water. Important : en français, « je travaille » peut vouloir dire deux choses, je travaille en général ou je suis en train de travailler. L’anglais sépare strictement les deux. I work in a shop (je travaille dans un magasin) décrit votre emploi, pas ce que vous faites en ce moment. Ce qui se passe maintenant se dit avec le present continuous, I'm working (je suis en train de travailler), que vous verrez dans une leçon à part. Les questions et la négation avec do et does viennent dans la leçon suivante."
+        ],
+        "examples": [
+          {
+            "id": "a1-present-simple-1",
+            "text": "My brother works in a hospital.",
+            "translation": "Mon frère travaille dans un hôpital.",
+            "focus": "works",
+            "distractors": [
+              "work",
+              "working",
+              "is work"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-simple-2",
+            "text": "She watches the news every evening.",
+            "translation": "Elle regarde les informations tous les soirs.",
+            "focus": "watches",
+            "distractors": [
+              "watchs",
+              "watch",
+              "is watch"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-simple-3",
+            "text": "Tom studies French at university.",
+            "translation": "Tom étudie le français à l’université.",
+            "focus": "studies",
+            "distractors": [
+              "studys",
+              "study",
+              "studyes"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-simple-4",
+            "text": "We live in a small flat near the station.",
+            "translation": "Nous habitons dans un petit appartement près de la gare.",
+            "focus": "live",
+            "distractors": [
+              "lives",
+              "living",
+              "are live"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-simple-5",
+            "text": "I usually walk to work, but today I'm taking the bus.",
+            "translation": "D’habitude, je vais au travail à pied, mais aujourd’hui je prends le bus.",
+            "focus": "walk",
+            "distractors": [
+              "walks",
+              "am walk",
+              "walking"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-simple-6",
+            "text": "My sister has two children.",
+            "translation": "Ma sœur a deux enfants.",
+            "focus": "has",
+            "distractors": [
+              "have",
+              "haves",
+              "is have"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-simple-7",
+            "text": "The shop opens at nine and closes at six.",
+            "translation": "Le magasin ouvre à neuf heures et ferme à dix-huit heures.",
+            "focus": "opens",
+            "distractors": [
+              "open",
+              "opening",
+              "to open"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-simple-8",
+            "text": "He goes to the gym twice a week.",
+            "translation": "Il va à la salle de sport deux fois par semaine.",
+            "focus": "goes",
+            "distractors": [
+              "go",
+              "gos",
+              "is go"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "work",
+          "go",
+          "watch",
+          "study",
+          "have",
+          "live"
+        ]
+      }
+    },
+    {
+      "row": 12,
+      "label": "Questions et négation au present simple : do et does",
+      "lesson": {
+        "id": "a1-present-simple-questions",
+        "level": "a1",
+        "title": "Questions et négation au present simple : do et does",
+        "summary": "Au present simple, la question se forme avec do ou does devant le sujet, la négation avec don't ou doesn't devant le verbe. Le verbe qui suit est toujours à la base verbale : Does she work here? She doesn't work here. Be et can n’ont pas besoin de do (have got non plus).",
+        "pattern": [
+          "Do I / you / we / they + base verbale...? – Does he / she / it + base verbale...?",
+          "I / you / we / they don't + base verbale – he / she / it doesn't + base verbale",
+          "réponses courtes : Yes, I do. / No, she doesn't. – mais : Are you...? Yes, I am. Can you...? No, I can't."
+        ],
+        "body": [
+          "En français, on peut poser une question en inversant le sujet et le verbe (Travaillez-vous ici ?). En anglais, ce n’est pas possible avec les verbes ordinaires : Work you here? est faux. Il faut l’auxiliaire do (avec he, she et it : does) devant le sujet : Do you work here? (Vous travaillez ici ?), Does she like coffee? (Est-ce qu’elle aime le café ?). Do n’a ici aucun sens propre, c’est seulement le signal de la question, un peu comme « est-ce que » en français. La simple intonation, très courante en français (Vous travaillez ici ?), ne suffit pas non plus : You work here? n’est pas la forme normale de la question en anglais. Avec un mot interrogatif, c’est pareil : Where do you live? (Où habitez-vous ?). Les mots interrogatifs ont leur propre leçon.",
+          "Pour la négation, le français entoure le verbe de ne... pas : je ne travaille pas. L’anglais met don't (do not) ou doesn't (does not) devant le verbe : I don't work on Fridays (je ne travaille pas le vendredi), he doesn't eat meat (il ne mange pas de viande). I work not est faux. À l’oral, on dit presque toujours don't et doesn't ; do not et does not sont formels ou insistants. Remarquez aussi que l’article ne change pas à la négation. Le français passe de « une » à « de » (ils ont une voiture, ils n’ont pas de voiture), l’anglais garde a : My parents don't have a car (mes parents n’ont pas de voiture), et non My parents don't have car. Devant un indénombrable comme meat, il n’y a pas d’article, ni à l’affirmative ni à la négative : he eats meat, he doesn't eat meat.",
+          "Le -s de la troisième personne se déplace : dès que does ou doesn't apparaît dans la phrase, c’est does qui porte le -s, et le verbe principal reste à la base verbale. On dit donc Does he live here? (Il habite ici ?), et non Does he lives here?, et She doesn't know (elle ne sait pas), et non She doesn't knows. Has redevient aussi have : Does she have a car? (Elle a une voiture ?), She doesn't have time (elle n’a pas le temps). C’est l’une des fautes les plus fréquentes : après chaque does, vérifiez que le verbe n’a pas de -s.",
+          "À une question fermée (réponse oui ou non), on répond brièvement avec l’auxiliaire, pas avec le verbe principal : Do you speak English? – Yes, I do. (Vous parlez anglais ? – Oui.) Does she work here? – No, she doesn't. (Elle travaille ici ? – Non.) Yes, I speak est faux comme réponse courte, et un simple Yes ou No sonne souvent sec en anglais. Be (être) et can (pouvoir) n’ont pas besoin de do, have got non plus (Have you got a car?, voir la leçon sur have got). Avec eux, on inverse simplement, comme dans « Êtes-vous fatigué ? » : Are you tired? – Yes, I am. Can you swim? (Vous savez nager ?) – No, I can't. Do you are tired? et Do you can swim? sont faux, et la négation est isn't, aren't ou can't, pas doesn't be ni don't can."
+        ],
+        "examples": [
+          {
+            "id": "a1-present-simple-questions-1",
+            "text": "Do you like spicy food?",
+            "translation": "Tu aimes les plats épicés ?",
+            "focus": "Do",
+            "distractors": [
+              "Does",
+              "Are",
+              "Have"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-simple-questions-2",
+            "text": "Does your sister live in Manchester?",
+            "translation": "Ta sœur habite à Manchester ?",
+            "focus": "live",
+            "distractors": [
+              "lives",
+              "living",
+              "lived"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-simple-questions-3",
+            "text": "He doesn't eat meat.",
+            "translation": "Il ne mange pas de viande.",
+            "focus": "doesn't",
+            "distractors": [
+              "don't",
+              "isn't",
+              "not"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-simple-questions-4",
+            "text": "I don't work on Fridays.",
+            "translation": "Je ne travaille pas le vendredi.",
+            "focus": "don't",
+            "distractors": [
+              "doesn't",
+              "not",
+              "am not"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-simple-questions-5",
+            "text": "My parents don't have a car.",
+            "translation": "Mes parents n’ont pas de voiture.",
+            "focus": "have",
+            "distractors": [
+              "has",
+              "haves",
+              "having"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-simple-questions-6",
+            "text": "Do you speak English? – Yes, I do.",
+            "translation": "Tu parles anglais ? – Oui.",
+            "focus": "do",
+            "distractors": [
+              "am",
+              "does",
+              "have"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-simple-questions-7",
+            "text": "Does she work here? – No, she doesn't.",
+            "translation": "Elle travaille ici ? – Non.",
+            "focus": "doesn't",
+            "distractors": [
+              "don't",
+              "isn't",
+              "not work"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-simple-questions-8",
+            "text": "Are you tired? – Yes, I am.",
+            "translation": "Tu es fatigué ? – Oui.",
+            "focus": "Are",
+            "distractors": [
+              "Do",
+              "Does",
+              "Have"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "do",
+          "not"
+        ]
+      }
+    },
+    {
+      "row": 13,
+      "label": "Questions avec what, where, who et how",
+      "lesson": {
+        "id": "a1-question-words",
+        "level": "a1",
+        "title": "Les mots interrogatifs : what, where, who, how et les autres",
+        "summary": "Les mots interrogatifs servent à demander une information. Ensuite vient en général le même ordre que dans une question fermée : mot interrogatif + auxiliaire + sujet + verbe (Where do you live?). La préposition va à la fin : Where are you from? Who are you waiting for?",
+        "pattern": [
+          "mot interrogatif + do / does / am / is / are / can + sujet + verbe...?",
+          "Where do you live? What time does the film start? How old are you?",
+          "préposition à la fin : Where are you from? Who are you waiting for?"
+        ],
+        "body": [
+          "Les principaux mots interrogatifs sont what (que, quoi, quel), where (où), when (quand), who (qui), why (pourquoi), how (comment), which (quel, lequel, parmi un choix) et whose (à qui, de qui) : Whose bag is this? (À qui est ce sac ?). Avec how, on forme d’autres questions : how old (quel âge), how often (combien de fois, à quelle fréquence), how much (combien, pour l’indénombrable et pour le prix : How much is this jacket?, Combien coûte cette veste ?) et how many (combien, pour le dénombrable au pluriel : How many brothers and sisters have you got?, Combien de frères et sœurs avez-vous ?). L’heure se demande avec what time (à quelle heure). Et pour le nom, on dit What's your name? (Comment vous appelez-vous ?), et non How is your name? ni How do you call yourself?",
+          "Après le mot interrogatif vient le même ordre que dans une question fermée : d’abord l’auxiliaire, puis le sujet, puis le verbe principal. Avec les verbes ordinaires au present simple, l’auxiliaire est do ou does : Where do you live? (Où habitez-vous ?), What does she do? (Que fait-elle dans la vie ?), What time does the film start? (À quelle heure commence le film ?). Ne calquez pas le français : Where you live? vient de « Où vous habitez ? », Where live you? de « Où habitez-vous ? ». Les deux sont faux. Avec be et can, on inverse simplement : Where is the station? (Où est la gare ?), How old are you? (Quel âge avez-vous ?), How can I help? (Comment puis-je vous aider ?). Attention à How old are you? : pour l’âge, l’anglais emploie be, pas have. On dit I'm twenty (j’ai vingt ans), et non I have twenty years. Exception : quand who ou what est lui-même le sujet, il n’y a pas de do : Who lives here? (Qui habite ici ?), What happened? (Que s’est-il passé ?).",
+          "What ou which ? Les deux se traduisent souvent par « quel ». What pose une question ouverte, sans choix précis : What music do you like? (Quelle musique aimez-vous ?). Which s’emploie quand le choix est petit et connu, comme « lequel » : Which colour do you want, red or blue? (Quelle couleur voulez-vous, le rouge ou le bleu ?). Devant un choix donné, what est souvent possible aussi, mais which y est la forme normale.",
+          "Si la question contient une préposition, l’anglais la place à la fin de la phrase, et non au début comme le français : Where are you from? (D’où venez-vous ?), Who are you waiting for? (Qui attendez-vous ?), What are you looking at? (Qu’est-ce que vous regardez ?). From where are you? est faux, et For whom are you waiting? sonne très guindé et vieilli. Notez aussi que wait se construit avec for (wait for someone), alors que « attendre » n’a pas de préposition, et que look at correspond à « regarder »."
+        ],
+        "examples": [
+          {
+            "id": "a1-question-words-1",
+            "text": "Where do you live? – In Leeds.",
+            "translation": "Où est-ce que tu habites ? – À Leeds.",
+            "focus": "Where",
+            "distractors": [
+              "Who",
+              "What",
+              "Which"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-question-words-2",
+            "text": "Who are you waiting for?",
+            "translation": "Qui est-ce que tu attends ?",
+            "focus": "Who",
+            "distractors": [
+              "Where",
+              "How",
+              "Whose"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-question-words-3",
+            "text": "How many brothers and sisters have you got?",
+            "translation": "Combien de frères et sœurs as-tu ?",
+            "focus": "many",
+            "distractors": [
+              "much",
+              "often",
+              "old"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-question-words-4",
+            "text": "How much is this jacket?",
+            "translation": "Combien coûte cette veste ?",
+            "focus": "much",
+            "distractors": [
+              "many",
+              "price",
+              "cost"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-question-words-5",
+            "text": "What time does the film start?",
+            "translation": "À quelle heure commence le film ?",
+            "focus": "does the film start",
+            "distractors": [
+              "the film starts",
+              "does the film starts",
+              "the film does start"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-question-words-6",
+            "text": "Where are you from? – I'm from Glasgow.",
+            "translation": "D’où viens-tu ? – Je viens de Glasgow.",
+            "focus": "Where are you from",
+            "distractors": [
+              "From where are you",
+              "Where from are you",
+              "Where you are from"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-question-words-7",
+            "text": "Which colour do you want, red or blue?",
+            "translation": "Quelle couleur veux-tu, le rouge ou le bleu ?",
+            "focus": "Which",
+            "distractors": [
+              "Who",
+              "Whose",
+              "How"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-question-words-8",
+            "text": "How often do you go swimming?",
+            "translation": "Tu vas nager à quelle fréquence ?",
+            "focus": "often",
+            "distractors": [
+              "many",
+              "time",
+              "old"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "what",
+          "where",
+          "when",
+          "who",
+          "why",
+          "how",
+          "which",
+          "whose",
+          "much",
+          "many"
+        ]
+      }
+    },
+    {
+      "row": 14,
+      "label": "always, usually, often, never",
+      "lesson": {
+        "id": "a1-frequency-adverbs",
+        "level": "a1",
+        "title": "À quelle fréquence ? always, usually, often, sometimes, never",
+        "summary": "Les adverbes de fréquence comme always, usually, often, sometimes, rarely et never se placent devant le verbe principal (I often walk to work), mais après be (She is always late). Never est déjà négatif. Les expressions comme once a week ou every day vont en général en fin de phrase.",
+        "pattern": [
+          "always, usually, often, sometimes, rarely, never + verbe principal : I often walk to work.",
+          "après am / is / are : She is always late. They are never at home.",
+          "once a week, twice a month, every day en général en fin de phrase : I go swimming twice a week."
+        ],
+        "body": [
+          "Ces adverbes disent à quelle fréquence une chose se produit : always (toujours), usually (d’habitude, généralement), often (souvent), sometimes (parfois), rarely (rarement) et never (jamais). On les emploie surtout avec le present simple, puisqu’il s’agit d’habitudes : I usually get up at seven (d’habitude, je me lève à sept heures).",
+          "Leur place normale est devant le verbe principal : I often walk to work (je vais souvent au travail à pied), we usually have dinner at seven (nous dînons d’habitude à sept heures). En français, l’adverbe se met après le verbe (je vais souvent) ; d’où la faute fréquente I walk often to work. En revanche, si le verbe est une forme de be (am, is, are), l’adverbe se place après, comme en français : She is always late (elle est toujours en retard), they are never at home (ils ne sont jamais chez eux). Dans les questions et les phrases négatives, il se met après le sujet et devant le verbe principal : Do you usually walk? (Vous y allez à pied, d’habitude ?), I don't often eat meat (je ne mange pas souvent de viande).",
+          "Never est déjà une négation. Le français dit ne... jamais, avec deux mots, mais l’anglais n’en veut qu’un : He never drinks coffee (il ne boit jamais de café), sans not. He doesn't never drink coffee est considéré comme faux en anglais standard. De même, I never have time (je n’ai jamais le temps), et non I never have no time. À la place de never, on peut dire not ever, un peu plus insistant : I don't ever drink coffee. Dans les questions, on utilise ever (au sens de « il vous arrive de ») : Do you ever go to the cinema? (Il vous arrive d’aller au cinéma ?).",
+          "Sometimes et usually peuvent aussi commencer la phrase : Sometimes I take the bus (parfois, je prends le bus), Usually we eat at seven (d’habitude, nous mangeons à sept heures). Always et never, en revanche, ne se mettent pas en tête dans une phrase affirmative : Always I take the bus est faux. À l’impératif, c’est possible : Never give up (n’abandonnez jamais). Les indications précises comme once a week (une fois par semaine), twice a month (deux fois par mois), three times a year (trois fois par an) et every day (tous les jours) vont en général en fin de phrase : I go swimming twice a week (je vais nager deux fois par semaine). Pour les demander, on dit How often...? (À quelle fréquence... ? ou, plus familier, Tous les combien... ?)."
+        ],
+        "examples": [
+          {
+            "id": "a1-frequency-adverbs-1",
+            "text": "I often walk to work.",
+            "translation": "Je vais souvent au travail à pied.",
+            "focus": "often walk",
+            "distractors": [
+              "walk often",
+              "often am walking",
+              "am often walk"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-frequency-adverbs-2",
+            "text": "She is always late for meetings.",
+            "translation": "Elle est toujours en retard aux réunions.",
+            "focus": "is always",
+            "distractors": [
+              "always be",
+              "are always",
+              "does always"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-frequency-adverbs-3",
+            "text": "We usually have dinner at seven.",
+            "translation": "D’habitude, nous dînons à sept heures.",
+            "focus": "usually have",
+            "distractors": [
+              "have usually",
+              "are usually have",
+              "usually having"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-frequency-adverbs-4",
+            "text": "He never drinks coffee.",
+            "translation": "Il ne boit jamais de café.",
+            "focus": "never drinks",
+            "distractors": [
+              "doesn't never drink",
+              "never drink",
+              "drinks never"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-frequency-adverbs-5",
+            "text": "Do you ever go to the cinema?",
+            "translation": "Il t’arrive d’aller au cinéma ?",
+            "focus": "ever",
+            "distractors": [
+              "every",
+              "once",
+              "yet"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-frequency-adverbs-6",
+            "text": "Sometimes I take the bus, but I usually cycle.",
+            "translation": "Parfois je prends le bus, mais d’habitude je vais à vélo.",
+            "focus": "Sometimes",
+            "distractors": [
+              "Always",
+              "Never",
+              "Ever"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-frequency-adverbs-7",
+            "text": "I go swimming twice a week.",
+            "translation": "Je vais nager deux fois par semaine.",
+            "focus": "twice a week",
+            "distractors": [
+              "two times in week",
+              "twice in the week",
+              "twice the week"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-frequency-adverbs-8",
+            "text": "How often do you visit your parents? – Every Sunday.",
+            "translation": "Tu vas voir tes parents à quelle fréquence ? – Tous les dimanches.",
+            "focus": "Every",
+            "distractors": [
+              "All",
+              "The every",
+              "Any"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "always",
+          "usually",
+          "often",
+          "sometimes",
+          "rarely",
+          "never",
+          "ever",
+          "once",
+          "twice",
+          "every"
+        ]
+      }
+    },
+    {
+      "row": 15,
+      "label": "can et can't",
+      "lesson": {
+        "id": "a1-can",
+        "level": "a1",
+        "title": "can et can't : savoir, pouvoir et avoir le droit",
+        "summary": "Can exprime la capacité (I can swim), la permission (Can I sit here?) et sert à demander quelque chose (Can you help me?). Il a la même forme à toutes les personnes, sans -s ni to : She can drive. La négation est can't ou cannot. En anglais britannique : can faible kən, can't kɑːnt.",
+        "pattern": [
+          "sujet + can / can't + base verbale : I can swim. She can't drive.",
+          "Can + sujet + base verbale...? Can I sit here? Can you help me? – Yes, I can. / No, I can't.",
+          "prononciation : can faible kən, can't britannique kɑːnt (a long comme dans car)"
+        ],
+        "body": [
+          "Can correspond à plusieurs verbes français. Pour une capacité apprise, il se traduit souvent par savoir : I can swim (je sais nager), my grandmother can speak three languages (ma grand-mère parle trois langues). Pour une possibilité, c’est pouvoir : I'm sorry, I can't come to your party on Saturday (désolé, je ne peux pas venir à ta fête samedi). Et pour une permission, c’est pouvoir ou avoir le droit de : Can I sit here? (Je peux m’asseoir ici ?), we can't park here (nous n’avons pas le droit de nous garer ici). L’anglais n’a qu’un mot là où le français choisit entre savoir et pouvoir : ne traduisez pas ce « savoir » par know : « je sais nager » se dit I can swim, et non I know swim ni I know to swim.",
+          "Can est un verbe modal et ne se comporte pas comme les verbes ordinaires. Il a la même forme à toutes les personnes, sans -s même avec he, she et it : She can drive (elle sait conduire), et non She cans drive. Il est suivi de la base verbale sans to : She can drive, et non She can to drive ni She can drives. Can n’a pas non plus besoin de do : la question se forme par inversion, Can you swim? (Vous savez nager ?), et non Do you can swim?, et la négation est can't, I can't swim (je ne sais pas nager), et non I don't can swim. À l’écrit et dans un registre formel, la négation est cannot, en un seul mot. Réponses courtes : Yes, I can. No, I can't.",
+          "Avec Can you...?, vous demandez à quelqu’un de faire quelque chose : Can you help me with this bag, please? (Vous pouvez m’aider avec ce sac, s’il vous plaît ?), Can you open the window? (Vous pouvez ouvrir la fenêtre ?). Avec Can I...?, vous demandez une permission ou vous commandez : Can I have a coffee, please? (Je peux avoir un café, s’il vous plaît ?). Avec please, c’est aimable et tout à fait normal.",
+          "Attention à la prononciation. Dans la phrase, can n’est pas accentué et se prononce faiblement, kən, avec une voyelle brève et neutre, proche du e de « le » : I can swim. Can't, au contraire, est toujours accentué et, en anglais britannique, a un a long comme dans car : kɑːnt. Le t final s’entend souvent à peine ; c’est donc la voyelle longue et accentuée qui permet de reconnaître can't. En anglais américain, can't se prononce avec le a bref de cat, kænt ; c’est ce que vous entendez dans les films. Dans la réponse courte Yes, I can, can est accentué lui aussi et prend la voyelle pleine de cat."
+        ],
+        "examples": [
+          {
+            "id": "a1-can-1",
+            "text": "My daughter can swim, but she can't ride a bike yet.",
+            "translation": "Ma fille sait nager, mais elle ne sait pas encore faire du vélo.",
+            "focus": "can't ride",
+            "distractors": [
+              "doesn't can ride",
+              "can't to ride",
+              "can't rides"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-can-2",
+            "text": "My grandmother can speak three languages.",
+            "translation": "Ma grand-mère parle trois langues.",
+            "focus": "can speak",
+            "distractors": [
+              "cans speak",
+              "can to speak",
+              "can speaks"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-can-3",
+            "text": "Can I sit here? – Yes, of course.",
+            "translation": "Je peux m’asseoir ici ? – Oui, bien sûr.",
+            "focus": "Can I sit",
+            "distractors": [
+              "Do I can sit",
+              "Can I to sit",
+              "Can sit I"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-can-4",
+            "text": "Can you help me with this bag, please?",
+            "translation": "Tu peux m’aider avec ce sac, s’il te plaît ?",
+            "focus": "Can you help",
+            "distractors": [
+              "Do you can help",
+              "Can help you",
+              "Can you to help"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-can-5",
+            "text": "I'm sorry, I can't come to your party on Saturday.",
+            "translation": "Désolé, je ne peux pas venir à ta fête samedi.",
+            "focus": "can't come",
+            "distractors": [
+              "don't can come",
+              "can't to come",
+              "can't coming"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-can-6",
+            "text": "Can he play the piano? – Yes, he can.",
+            "translation": "Il sait jouer du piano ? – Oui.",
+            "focus": "can",
+            "distractors": [
+              "does",
+              "is",
+              "cans"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-can-7",
+            "text": "We cannot park here. It's a bus stop.",
+            "translation": "Nous n’avons pas le droit de nous garer ici. C’est un arrêt de bus.",
+            "focus": "cannot",
+            "distractors": [
+              "can not to",
+              "don't can",
+              "not can"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "can",
+          "cannot"
+        ]
+      }
+    },
+    {
+      "row": 16,
+      "label": "Consignes : Open the door, Let's go",
+      "lesson": {
+        "id": "a1-imperatives",
+        "level": "a1",
+        "title": "L’impératif : Open the door, Don't worry, Let's go",
+        "summary": "Pour une consigne ou une invitation, on utilise la base verbale sans sujet : Sit down, Come in. À la forme négative, avec Don't : Don't worry. Please rend la phrase plus polie. Let's + base verbale fait une proposition : Let's go, Let's not wait.",
+        "pattern": [
+          "base verbale sans sujet : Sit down. Come in. Open the window, please.",
+          "négation : Don't + base verbale : Don't worry. Don't be late.",
+          "proposition : Let's + base verbale : Let's go. Let's not wait."
+        ],
+        "body": [
+          "En anglais, l’impératif est simplement la base verbale, sans sujet : Sit down (assieds-toi, asseyez-vous), Come in (entre, entrez). Le français a trois formes (entre, entrez, entrons) ; l’anglais n’en a qu’une, que l’on parle à une personne, à plusieurs, en tutoyant ou en vouvoyant. On l’utilise pour les consignes, les itinéraires et les recettes (Turn left at the traffic lights, tournez à gauche au feu) et pour les invitations (Help yourself, servez-vous).",
+          "La négation se forme avec Don't + base verbale : Don't worry (ne vous inquiétez pas), Don't touch that (ne touchez pas à ça). C’est vrai aussi pour be (être) : Be careful (faites attention, soyez prudent), mais Don't be late (ne soyez pas en retard). Not touch, Touch not et Be not late sont faux. Do not s’écrit sur les panneaux et dans les consignes formelles : Do not enter (défense d’entrer).",
+          "En anglais, un impératif tout seul sonne vite comme un ordre. Please (s’il vous plaît, s’il te plaît), au début ou à la fin, le rend plus poli : Please sit down, Sit down, please. Avec des inconnus ou des collègues, on préfère souvent une question avec Can you...? (Vous pouvez... ?), que vous verrez dans la leçon sur can. Les invitations et les vœux, en revanche, sont aimables même sans please : Come in (entrez), Have a nice weekend (bon week-end).",
+          "Avec Let's (forme courte de let us) + base verbale, vous faites une proposition qui vous inclut, comme l’impératif en -ons ou « on y va » en français : Let's go (allons-y), Let's have a coffee (prenons un café). La négation est Let's not + base verbale : Let's not wait (n’attendons pas). Après Let's, il n’y a ni to ni forme en -ing : Let's to go et Let's going sont faux. Pour accepter, dites Yes, let's (oui, d’accord) ou Good idea (bonne idée)."
+        ],
+        "examples": [
+          {
+            "id": "a1-imperatives-1",
+            "text": "Come in and sit down.",
+            "translation": "Entre et assieds-toi.",
+            "focus": "sit",
+            "distractors": [
+              "sits",
+              "sitting",
+              "you sit"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-imperatives-2",
+            "text": "Don't worry, it's not your fault.",
+            "translation": "Ne t’inquiète pas, ce n’est pas ta faute.",
+            "focus": "Don't",
+            "distractors": [
+              "Not",
+              "No",
+              "Doesn't"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-imperatives-3",
+            "text": "Don't be late tomorrow.",
+            "translation": "Ne sois pas en retard demain.",
+            "focus": "Don't be",
+            "distractors": [
+              "Be not",
+              "Not be",
+              "Don't are"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-imperatives-4",
+            "text": "Let's have a coffee before the meeting.",
+            "translation": "Prenons un café avant la réunion.",
+            "focus": "Let's have",
+            "distractors": [
+              "Let's to have",
+              "Let's having",
+              "Let us to have"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-imperatives-5",
+            "text": "It's raining. Let's not go for a walk today.",
+            "translation": "Il pleut. N’allons pas nous promener aujourd’hui.",
+            "focus": "Let's not go",
+            "distractors": [
+              "Let's no go",
+              "Not let's go",
+              "Let's not to go"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-imperatives-6",
+            "text": "Turn left at the traffic lights.",
+            "translation": "Tournez à gauche au feu.",
+            "focus": "Turn",
+            "distractors": [
+              "Turns",
+              "Turning",
+              "You turning"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-imperatives-7",
+            "text": "Please close the window, children.",
+            "translation": "Les enfants, fermez la fenêtre, s’il vous plaît.",
+            "focus": "close",
+            "distractors": [
+              "closes",
+              "to close",
+              "closing"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-imperatives-8",
+            "text": "Be careful, the plate is hot.",
+            "translation": "Attention, l’assiette est chaude.",
+            "focus": "Be",
+            "distractors": [
+              "Are",
+              "Is",
+              "You are"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "let",
+          "please",
+          "do"
+        ]
+      }
+    },
+    {
+      "row": 17,
+      "label": "Present continuous : I am working",
+      "lesson": {
+        "id": "a1-present-continuous",
+        "level": "a1",
+        "title": "Le present continuous : I am working",
+        "summary": "Le present continuous (am, is, are + verbe en -ing) décrit ce qui se passe maintenant ou pendant la période actuelle : She's working, I'm reading a good book. La question se forme avec am, is, are devant le sujet, sans do. Le français dit « être en train de » ou un simple présent.",
+        "pattern": [
+          "am / is / are + verbe en -ing : I'm working. She's reading. They're watching TV.",
+          "Are you working? Is it raining? – I'm not working. He isn't listening.",
+          "-ing : work → working, make → making, run → running, lie → lying"
+        ],
+        "body": [
+          "Le present continuous (présent progressif) se forme avec am, is ou are et le verbe en -ing : I am working (je suis en train de travailler), you are working, he, she ou it is working, we are working, they are working. À l’oral, on contracte presque toujours : I'm, you're, he's, she's, it's, we're, they're. La forme de be ne doit jamais manquer : She working est faux, il faut dire She's working.",
+          "Vous employez le present continuous pour ce qui se passe à cet instant précis (Look, it's snowing!, regarde, il neige !) et pour ce qui est en cours en ce moment, même si vous ne le faites pas exactement maintenant : I'm reading a good book at the moment (je lis un bon livre en ce moment). Il ressemble à « être en train de », mais il est bien plus fréquent : le français se contente souvent du présent ordinaire (je lis), l’anglais jamais dans ce cas. C’est pourquoi on entend Sorry, I can't talk, I drive ; il faut dire I'm driving (je suis au volant). Les signaux typiques sont now (maintenant), at the moment (en ce moment), Look! (Regarde !) et Listen! (Écoute !).",
+          "Orthographe de la forme en -ing : en général, on ajoute simplement -ing, work devient working, read devient reading. Un e muet final disparaît : make devient making (faire), write devient writing (écrire) ; mais be devient being et see devient seeing. Si un verbe court se termine par une voyelle brève accentuée suivie d’une seule consonne, la consonne est doublée : run devient running (courir), sit devient sitting (être assis), swim devient swimming (nager), stop devient stopping. Après x, on ne double jamais : fix devient fixing (réparer). En anglais britannique, on double aussi le l de travel, travelling (voyager) ; en anglais américain, on écrit traveling. Le groupe ie devient y : lie devient lying (être allongé), die devient dying (mourir).",
+          "Pour la question, on place am, is ou are devant le sujet, sans do : Are you listening? (Tu écoutes ?), Is it raining? (Il pleut ?), What are you doing? (Qu’est-ce que tu fais ?). Réponses courtes : Yes, I am. No, it isn't. La négation se forme avec not après be : I'm not working (je ne travaille pas en ce moment), he isn't working (il ne travaille pas en ce moment), they aren't coming (ils ne viennent pas). Do you working? et I don't working sont faux."
+        ],
+        "examples": [
+          {
+            "id": "a1-present-continuous-1",
+            "text": "Look! It's snowing.",
+            "translation": "Regarde ! Il neige.",
+            "focus": "snowing",
+            "distractors": [
+              "snows",
+              "to snow",
+              "snowwing"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-continuous-2",
+            "text": "Sorry, I can't talk now. I'm driving.",
+            "translation": "Désolé, je ne peux pas parler maintenant. Je suis au volant.",
+            "focus": "I'm driving",
+            "distractors": [
+              "I drive",
+              "I driving",
+              "I'm driveing"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-continuous-3",
+            "text": "She's making dinner at the moment.",
+            "translation": "Elle est en train de préparer le dîner.",
+            "focus": "making",
+            "distractors": [
+              "makeing",
+              "make",
+              "makes"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-continuous-4",
+            "text": "The children are running in the garden.",
+            "translation": "Les enfants courent dans le jardin.",
+            "focus": "running",
+            "distractors": [
+              "runing",
+              "run",
+              "runs"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-continuous-5",
+            "text": "Are you listening to me?",
+            "translation": "Tu m’écoutes ?",
+            "focus": "Are",
+            "distractors": [
+              "Do",
+              "Is",
+              "Does"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-continuous-6",
+            "text": "He isn't working today. He's at home with a cold.",
+            "translation": "Il ne travaille pas aujourd’hui. Il est chez lui, il a un rhume.",
+            "focus": "isn't working",
+            "distractors": [
+              "doesn't working",
+              "not working",
+              "isn't work"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-continuous-7",
+            "text": "What are you reading at the moment?",
+            "translation": "Qu’est-ce que tu lis en ce moment ?",
+            "focus": "are you reading",
+            "distractors": [
+              "do you reading",
+              "you are reading",
+              "are you read"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-continuous-8",
+            "text": "I'm lying on the sofa and watching TV.",
+            "translation": "Je suis allongé sur le canapé et je regarde la télé.",
+            "focus": "lying",
+            "distractors": [
+              "lieing",
+              "lie",
+              "lyeing"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "be",
+          "now",
+          "moment"
+        ]
+      }
+    },
+    {
+      "row": 18,
+      "label": "I work ou I am working ?",
+      "lesson": {
+        "id": "a1-simple-or-continuous",
+        "level": "a1",
+        "title": "I work ou I am working ? Present simple ou present continuous",
+        "summary": "Le present simple décrit les habitudes et les faits durables (I live in Zagreb), le present continuous ce qui se passe maintenant ou pour un temps limité (I'm staying with friends this week). Des verbes comme know, like, want et need ne se mettent normalement pas au continuous.",
+        "pattern": [
+          "simple : habitude, durable : I live in Zagreb. I usually walk to work.",
+          "continuous : maintenant, temporaire : I'm staying with friends this week. Listen! Someone is knocking.",
+          "rarement au continuous : know, like, want, need, believe, understand, belong (I know, pas I'm knowing)"
+        ],
+        "body": [
+          "Pour le présent, le français a une seule forme courante, j’habite, je travaille, et ajoute « en ce moment » ou « être en train de » quand c’est utile. L’anglais, lui, choisit pour chaque verbe entre deux formes. Le present simple sert pour les habitudes et ce qui est durable ; le present continuous pour ce qui se passe maintenant ou seulement pendant une période limitée. I live in Zagreb, but I'm staying with friends this week (j’habite à Zagreb, mais cette semaine je loge chez des amis) : Zagreb est votre domicile fixe, la semaine chez des amis est temporaire.",
+          "Certains mots vont plutôt avec l’une des deux formes. Avec le present simple : always (toujours), usually (d’habitude), often (souvent), never (jamais), every day (tous les jours) et on Mondays (le lundi) : I usually walk to work (d’habitude, je vais au travail à pied). Avec le present continuous : now (maintenant), at the moment (en ce moment), today (aujourd’hui), this week (cette semaine), Look! (Regarde !) et Listen! (Écoute !) : Listen! Someone is knocking at the door (écoute, quelqu’un frappe à la porte). Ces mots aident, mais c’est le sens qui décide : s’agit-il de l’habituel ou de ce qui est en cours ?",
+          "Certains verbes ne décrivent pas une action, mais un état : know (savoir, connaître), like (aimer bien), want (vouloir), need (avoir besoin de), believe (croire), understand (comprendre) et belong (appartenir, être à). Ils restent normalement au present simple, même quand on parle de l’instant présent : I know the answer (je connais la réponse), et non I'm knowing ; Do you understand? (Vous comprenez ?) ; This umbrella belongs to my sister (ce parapluie est à ma sœur) ; I don't need a bag (je n’ai pas besoin de sac). Si vous pensez « en ce moment », vous direz facilement I'm needing, qui est faux.",
+          "Une paire classique : What do you do? (Qu’est-ce que vous faites dans la vie ?) demande votre métier, et on répond au present simple, par exemple I'm a nurse (je suis infirmier, je suis infirmière) ou I work in a bank. Notez le a devant le métier : le français dit « je suis infirmière » sans article, l’anglais ne peut pas s’en passer. What are you doing? (Qu’est-ce que vous êtes en train de faire ?) demande ce qui vous occupe à cet instant : I'm cooking (je suis en train de cuisiner)."
+        ],
+        "examples": [
+          {
+            "id": "a1-simple-or-continuous-1",
+            "text": "I live in Zagreb, but I'm staying with friends this week.",
+            "translation": "J’habite à Zagreb, mais cette semaine je loge chez des amis.",
+            "focus": "I'm staying",
+            "distractors": [
+              "I stay",
+              "I'm stay",
+              "I staying"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-simple-or-continuous-2",
+            "text": "What do you do? – I'm a nurse.",
+            "translation": "Qu’est-ce que tu fais dans la vie ? – Je suis infirmière.",
+            "focus": "do you do",
+            "distractors": [
+              "are you doing",
+              "you do",
+              "do you doing"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-simple-or-continuous-3",
+            "text": "Listen! Someone is knocking at the door.",
+            "translation": "Écoute ! Quelqu’un frappe à la porte.",
+            "focus": "is knocking",
+            "distractors": [
+              "knocks",
+              "knock",
+              "is knock"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-simple-or-continuous-4",
+            "text": "Do you know the answer?",
+            "translation": "Tu connais la réponse ?",
+            "focus": "Do you know",
+            "distractors": [
+              "Are you knowing",
+              "Do you knowing",
+              "Know you"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-simple-or-continuous-5",
+            "text": "This umbrella belongs to my sister.",
+            "translation": "Ce parapluie est à ma sœur.",
+            "focus": "belongs",
+            "distractors": [
+              "is belonging",
+              "belong",
+              "belonging"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-simple-or-continuous-6",
+            "text": "She doesn't like coffee, but she loves tea.",
+            "translation": "Elle n’aime pas le café, mais elle adore le thé.",
+            "focus": "doesn't like",
+            "distractors": [
+              "isn't liking",
+              "doesn't likes",
+              "not like"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-simple-or-continuous-7",
+            "text": "It's raining, so take an umbrella.",
+            "translation": "Il pleut, alors prends un parapluie.",
+            "focus": "It's raining",
+            "distractors": [
+              "It rains",
+              "It raining",
+              "It's rain"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-simple-or-continuous-8",
+            "text": "I don't need a bag, thanks.",
+            "translation": "Je n’ai pas besoin de sac, merci.",
+            "focus": "I don't need",
+            "distractors": [
+              "I'm not needing",
+              "I not need",
+              "I don't needing"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "know",
+          "like",
+          "want",
+          "need",
+          "believe",
+          "understand",
+          "belong"
+        ]
+      }
+    },
+    {
+      "row": 19,
+      "label": "Les adjectifs : a big house",
+      "lesson": {
+        "id": "a1-adjectives",
+        "level": "a1",
+        "title": "Les adjectifs : a big house, the house is big",
+        "summary": "L’adjectif anglais ne change jamais, ni en genre ni en nombre : a big house, big houses, in a big house. Il se place devant le nom ou après be (The house is big). Very et really le renforcent. Il ne s’emploie pas seul à la place d’un nom : the red one.",
+        "pattern": [
+          "une seule forme : a big house, a big dog, big houses, in a big house",
+          "devant le nom ou après be : an old car – The car is old.",
+          "very / really + adjectif : a very good film, It's really cold."
+        ],
+        "body": [
+          "En français, l’adjectif s’accorde en genre et en nombre : un grand chien, une grande maison, de grandes maisons. En anglais, il ne change jamais : a big house (une grande maison), a big dog (un grand chien), big houses (de grandes maisons), in a big house (dans une grande maison). Il n’y a pas de féminin en -e, et l’adjectif ne prend pas de -s au pluriel : new shoes (de nouvelles chaussures), et non news shoes. C’est une vraie simplification ; pensez seulement à ne pas ajouter de -s par réflexe.",
+          "L’adjectif se place soit juste devant le nom, an old car (une vieille voiture), soit après une forme de be : The car is old (la voiture est vieille). Il ne se met jamais après le nom, même pour les couleurs ou les nationalités, que le français place après (une voiture rouge, a red car) : a car old est faux. Plusieurs adjectifs se suivent devant le nom : She's got long dark hair (elle a de longs cheveux bruns). Attention : hair (les cheveux) est un singulier en anglais, alors que le français dit les cheveux au pluriel : on dit Her hair is long (elle a les cheveux longs), et non Her hairs are long.",
+          "Very (très) et really (vraiment) renforcent un adjectif : a very good film (un très bon film), It's really cold today (il fait vraiment froid aujourd’hui). Really est un peu plus familier que very. Much (beaucoup) ne convient pas ici : much good et much cold sont faux.",
+          "En anglais, un adjectif ne peut pas remplacer seul un nom. Là où le français dit « je prends la rouge » ou « je préfère la rouge » (en parlant d’une chemise), l’anglais a besoin du mot one (un, une) : I'll take the red one, I prefer the red one (je préfère la rouge). Vous en apprendrez plus sur one dans une leçon ultérieure."
+        ],
+        "examples": [
+          {
+            "id": "a1-adjectives-1",
+            "text": "They live in a big house near the sea.",
+            "translation": "Ils habitent dans une grande maison près de la mer.",
+            "focus": "a big house",
+            "distractors": [
+              "a house big",
+              "a bigs house",
+              "big a house"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-adjectives-2",
+            "text": "I need some new shoes.",
+            "translation": "J’ai besoin de nouvelles chaussures.",
+            "focus": "new",
+            "distractors": [
+              "news",
+              "newes",
+              "new's"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-adjectives-3",
+            "text": "The coffee here is very good.",
+            "translation": "Le café est très bon ici.",
+            "focus": "very good",
+            "distractors": [
+              "much good",
+              "very much good",
+              "good very"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-adjectives-4",
+            "text": "Their garden is beautiful in summer.",
+            "translation": "Leur jardin est magnifique en été.",
+            "focus": "beautiful",
+            "distractors": [
+              "beautifully",
+              "beautifuls",
+              "beauty"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-adjectives-5",
+            "text": "She's got long dark hair.",
+            "translation": "Elle a de longs cheveux bruns.",
+            "focus": "long dark",
+            "distractors": [
+              "longe dark",
+              "longs darks",
+              "dark longs"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-adjectives-6",
+            "text": "It's really cold today.",
+            "translation": "Il fait vraiment froid aujourd’hui.",
+            "focus": "really cold",
+            "distractors": [
+              "really colds",
+              "much cold",
+              "cold really"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-adjectives-7",
+            "text": "My grandparents have got two old cats.",
+            "translation": "Mes grands-parents ont deux vieux chats.",
+            "focus": "old",
+            "distractors": [
+              "olds",
+              "olde",
+              "old's"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-adjectives-8",
+            "text": "I don't like the blue shirt. I prefer the red one.",
+            "translation": "Je n’aime pas la chemise bleue. Je préfère la rouge.",
+            "focus": "one",
+            "distractors": [
+              "this",
+              "it",
+              "that"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "big",
+          "small",
+          "old",
+          "new",
+          "very",
+          "really"
+        ]
+      }
+    },
+    {
+      "row": 20,
+      "label": "in, on, at : où sont les choses",
+      "lesson": {
+        "id": "a1-prepositions-place",
+        "level": "a1",
+        "title": "in, on, at et les autres prépositions : où se trouve quelque chose",
+        "summary": "In indique l’intérieur (in the box, in London), on une surface (on the table, on the wall) et aussi le bus et le train, at un point ou le lieu d’une activité (at the door, at home, at work). S’y ajoutent under, next to, between, behind, in front of, opposite et near.",
+        "pattern": [
+          "in : intérieur, ville et pays (in the box, in London) ; on : sur une surface (on the table, on the wall, on the bus)",
+          "at : à un point ou un lieu (at the door, at home, at work, at school)",
+          "under, next to, between, behind, in front of, opposite, near"
+        ],
+        "body": [
+          "In (dans, à, en) s’emploie pour ce qui se trouve à l’intérieur de quelque chose : in the box (dans la boîte), in the kitchen (dans la cuisine), in the car (dans la voiture), et aussi pour les villes et les pays, là où le français hésite entre à et en : in London (à Londres), in Germany (en Allemagne). On (sur, à) indique une surface, même verticale : on the table (sur la table), on the floor (par terre), on the wall (au mur). Attention : un tableau accroché au mur est on the wall, et non at the wall. Pour le bus, le train et l’avion, on dit aussi on : on the bus (dans le bus), on the train (dans le train), on the plane (dans l’avion). Pour la voiture et le taxi, on garde in : in the car, in a taxi. Le français dit « dans le bus », d’où la faute fréquente in the bus ; la bonne forme est on the bus.",
+          "At (à, chez) indique un point ou un lieu où l’on fait quelque chose : at the door (à la porte), at the bus stop (à l’arrêt de bus), at a party (à une fête). Sans article : at home (à la maison, chez soi), at work (au travail) et at school (à l’école) : She's at work (elle est au travail). Le français met un article (au travail, à l’école), l’anglais non : In home, at the work et on work sont faux.",
+          "Autres prépositions de lieu : under (sous), next to (à côté de), between (entre), behind (derrière), in front of (devant), opposite (en face de) et near (près de). Devant se dit in front of, et non before, qui correspond à « avant » (dans le temps) : Let's meet in front of the station (retrouvons-nous devant la gare). Après opposite et near, il n’y a pas de of, même si le français dit « en face de » et « près de » : The bank is opposite the post office (la banque est en face de la poste), We live near York (nous habitons près de York). Next to, en revanche, prend toujours to, et non of : next to the window (à côté de la fenêtre).",
+          "Quelques expressions figées s’emploient sans the : in bed (au lit), at school, at work, at home et, en anglais britannique, in hospital (à l’hôpital, comme patient). My grandmother is in hospital veut donc dire que votre grand-mère y est hospitalisée. En anglais américain, on dit in the hospital."
+        ],
+        "examples": [
+          {
+            "id": "a1-prepositions-place-1",
+            "text": "The chemist's is between the bank and the café.",
+            "translation": "La pharmacie est entre la banque et le café.",
+            "focus": "between",
+            "distractors": [
+              "among",
+              "next",
+              "from"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-prepositions-place-2",
+            "text": "There's a picture of my grandparents on the wall.",
+            "translation": "Il y a une photo de mes grands-parents au mur.",
+            "focus": "on",
+            "distractors": [
+              "in",
+              "at",
+              "onto"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-prepositions-place-3",
+            "text": "I'm sorry, she isn't here. She's at work.",
+            "translation": "Désolé, elle n’est pas là. Elle est au travail.",
+            "focus": "at work",
+            "distractors": [
+              "on work",
+              "at the work",
+              "by work"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-prepositions-place-4",
+            "text": "We live in a small village near York.",
+            "translation": "Nous habitons dans un petit village près de York.",
+            "focus": "in",
+            "distractors": [
+              "at",
+              "on",
+              "to"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-prepositions-place-5",
+            "text": "Let's meet in front of the station at eight.",
+            "translation": "Retrouvons-nous devant la gare à huit heures.",
+            "focus": "in front of",
+            "distractors": [
+              "before",
+              "in front",
+              "in the front of"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-prepositions-place-6",
+            "text": "My grandmother is in hospital with a broken leg.",
+            "translation": "Ma grand-mère est à l’hôpital, elle s’est cassé la jambe.",
+            "focus": "in hospital",
+            "distractors": [
+              "at hospital",
+              "on hospital",
+              "by hospital"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-prepositions-place-7",
+            "text": "The bank is opposite the post office.",
+            "translation": "La banque est en face de la poste.",
+            "focus": "opposite",
+            "distractors": [
+              "opposite of",
+              "in front",
+              "against"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-prepositions-place-8",
+            "text": "Sorry, I can't hear you. I'm on the bus.",
+            "translation": "Désolé, je ne t’entends pas. Je suis dans le bus.",
+            "focus": "on",
+            "distractors": [
+              "at",
+              "of",
+              "to"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "in",
+          "on",
+          "at",
+          "under",
+          "next",
+          "between",
+          "behind",
+          "front",
+          "opposite",
+          "near",
+          "hospital",
+          "bed"
+        ]
+      }
+    }
+  ]
+}

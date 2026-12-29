@@ -1,0 +1,1502 @@
+{
+  "level": {
+    "id": "b1"
+  },
+  "rows": [
+    {
+      "row": 1,
+      "label": "Present perfect continuous: I have been waiting for an hour",
+      "lesson": {
+        "id": "b1-perfect-continuous",
+        "level": "b1",
+        "title": "O present perfect continuous: I have been waiting",
+        "summary": "have/has been + -ing descreve uma atividade que começou no passado e continua até agora, ou que acabou de terminar e deixou marcas. Com for, since e How long...? usa-se onde o português diz «espero há uma hora» ou «estou à espera desde...», no presente.",
+        "pattern": [
+          "have/has + been + verbo-ing: I've been waiting, she's been working",
+          "for + duração (for an hour), since + momento (since ten o'clock); How long have you been...?",
+          "quanto fizeste: I've written ten emails; quanto tempo: I've been writing emails all morning"
+        ],
+        "body": [
+          "O present perfect continuous (a forma contínua do present perfect) forma-se com have ou has, depois been e o verbo com -ing: I have been waiting, na forma curta I've been waiting (estou à espera há algum tempo); she has been working, na forma curta she's been working (ela está a trabalhar há algum tempo). Usa-lo para uma atividade que começou no passado e continua até agora. É aqui que os falantes de português mais erram: em português dizes «espero desde as dez» ou «estou à espera há uma hora», no presente, mas o inglês não aceita o presente neste caso. I'm waiting since ten o'clock ou I wait since ten o'clock estão errados; o correto é I've been waiting since ten o'clock. Assim que um período de tempo chega até agora, o inglês precisa de uma forma de perfect.",
+          "Aqui o português ajuda: tal como «há» e «desde», o inglês tem duas palavras. for (há, durante) vem antes de uma duração: for twenty minutes, for two years, for ages (há imenso tempo). since (desde) vem antes do momento em que a ação começou: since ten o'clock, since 2019, since Monday, since I was a child (desde criança). Portanto, We've been living in Bristol for two years (vivemos em Bristol há dois anos), e não since two years, erro típico de quem traduz «desde há dois anos» palavra a palavra, nem from two years. A pergunta correspondente é How long...? (há quanto tempo...?, desde quando...?): How long have you been learning English? (há quanto tempo estás a aprender inglês?). Não How long do you learn English?, que é uma tradução literal do presente português.",
+          "A forma também serve quando a atividade acabou de terminar e ainda se vê ou se sente o resultado: I'm hot. I've been running. (estou com calor, estive a correr), My hands are dirty because I've been working in the garden (tenho as mãos sujas porque estive a trabalhar no jardim). O que conta aqui é a atividade em si, não um resultado acabado. Se, pelo contrário, queres dizer quanto fizeste ou quantas vezes, usas o present perfect simples: I've written ten emails this morning (escrevi dez e-mails esta manhã), mas I've been writing emails all morning (passei a manhã toda a escrever e-mails). Com um número ou uma quantidade, have + particípio; com uma duração (all morning, for hours), a forma contínua.",
+          "Os verbos de estado (stative verbs), como know (saber, conhecer), like (gostar), belong (pertencer), believe (acreditar), own (possuir) e understand (perceber, compreender), não têm forma contínua, e este tempo não é exceção. Diz-se I've known Sarah for ten years (conheço a Sarah há dez anos), nunca I've been knowing Sarah, e muito menos I know Sarah since ten years, apesar de em português usares o presente."
+        ],
+        "examples": [
+          {
+            "id": "b1-perfect-continuous-1",
+            "text": "I've been waiting for the bus since ten o'clock.",
+            "translation": "Estou à espera do autocarro desde as dez.",
+            "focus": "I've been waiting",
+            "distractors": [
+              "I'm waiting",
+              "I wait",
+              "I was waiting"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-perfect-continuous-2",
+            "text": "How long have you been learning English?",
+            "translation": "Há quanto tempo estás a aprender inglês?",
+            "focus": "have you been learning",
+            "distractors": [
+              "do you learn",
+              "you have been learning",
+              "have you learning"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-perfect-continuous-3",
+            "text": "We've been living in Bristol for two years.",
+            "translation": "Vivemos em Bristol há dois anos.",
+            "focus": "for",
+            "distractors": [
+              "since",
+              "from",
+              "during"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-perfect-continuous-4",
+            "text": "She's been working at the hospital since 2019.",
+            "translation": "Ela trabalha no hospital desde 2019.",
+            "focus": "since",
+            "distractors": [
+              "for",
+              "from",
+              "in"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-perfect-continuous-5",
+            "text": "It's been raining since lunchtime, so the grass is wet.",
+            "translation": "Está a chover desde a hora de almoço, por isso a relva está molhada.",
+            "focus": "It's been raining",
+            "distractors": [
+              "It's raining",
+              "It rains",
+              "It was raining"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-perfect-continuous-6",
+            "text": "I've written ten emails this morning.",
+            "translation": "Escrevi dez e-mails esta manhã.",
+            "focus": "written",
+            "distractors": [
+              "been writing",
+              "wrote",
+              "writing"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-perfect-continuous-7",
+            "text": "How many cups of coffee have you drunk today?",
+            "translation": "Quantas chávenas de café bebeste hoje?",
+            "focus": "have you drunk",
+            "distractors": [
+              "have you been drinking",
+              "do you drink",
+              "have you drank"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-perfect-continuous-8",
+            "text": "I've known Sarah for ten years.",
+            "translation": "Conheço a Sarah há dez anos.",
+            "focus": "I've known",
+            "distractors": [
+              "I know",
+              "I've been knowing",
+              "I'm knowing"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "wait",
+          "since",
+          "for",
+          "how",
+          "long",
+          "rain",
+          "know"
+        ]
+      }
+    },
+    {
+      "row": 2,
+      "label": "Past perfect: I had already left",
+      "lesson": {
+        "id": "b1-past-perfect",
+        "level": "b1",
+        "title": "O past perfect: I had already left",
+        "summary": "had + particípio (o pretérito mais-que-perfeito) mostra que algo aconteceu antes de outro momento do passado: When we arrived, the film had started. Se contas as ações pela ordem em que aconteceram, basta o past simple.",
+        "pattern": [
+          "had + particípio: I had left, she had already eaten, they hadn't seen it",
+          "When we arrived, the film had already started. By the time..., before, after, already",
+          "had been + -ing (para reconhecer): She was tired because she had been working all day."
+        ],
+        "body": [
+          "O past perfect forma-se com had e o particípio (past participle, a terceira forma do verbo): I had left (eu tinha saído), she had eaten (ela tinha comido), na forma curta I'd left, she'd eaten; na negativa hadn't, na pergunta Had you...? had é igual para todas as pessoas. Corresponde muito bem ao pretérito mais-que-perfeito composto português (tinha comido, tinha saído), e tal como em português precisas dele quando já estás a contar algo no passado e olhas para algo ainda anterior: When we got to the cinema, the film had already started (quando chegámos ao cinema, o filme já tinha começado). Primeiro começou o filme, depois chegámos nós. Tal como o português usa sempre «ter» (tinha ido, tinha comido), o inglês usa sempre had: Had you ever been to London before you moved there? (já alguma vez tinhas estado em Londres antes de te mudares para lá?).",
+          "Compara: When we got to the cinema, the film started (quando chegámos, o filme começou, precisamente nesse momento) e the film had started (já tinha começado). Costuma aparecer com already (já), by the time (quando, até ao momento em que), before (antes de) e after (depois de): By the time the police arrived, the thieves had escaped (quando a polícia chegou, os ladrões já tinham fugido); I didn't recognise him because he had grown a beard (não o reconheci porque ele tinha deixado crescer a barba).",
+          "Se contas as ações simplesmente pela ordem em que aconteceram, não precisas do past perfect: basta o past simple. I got up, had a shower and left the house (levantei-me, tomei banho e saí de casa). Além disso, o past perfect não serve para fazer algo soar mais distante no tempo. Sem um segundo momento posterior no passado, não digas I had gone to Spain last summer, mas simplesmente I went to Spain last summer (no verão passado fui a Espanha).",
+          "Existe também o past perfect continuous, had been + -ing, para uma atividade que durou até um momento do passado, como o português «tinha estado a + infinitivo»: She was tired because she had been working all day (ela estava cansada porque tinha estado a trabalhar o dia todo); I had been waiting for an hour when the bus finally came (já estava à espera havia uma hora quando o autocarro finalmente chegou). Basta que reconheças e compreendas esta forma."
+        ],
+        "examples": [
+          {
+            "id": "b1-past-perfect-1",
+            "text": "When we got to the cinema, the film had already started.",
+            "translation": "Quando chegámos ao cinema, o filme já tinha começado.",
+            "focus": "had",
+            "distractors": [
+              "has",
+              "have",
+              "is"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-past-perfect-2",
+            "text": "I got up, had a shower and left the house.",
+            "translation": "Levantei-me, tomei banho e saí de casa.",
+            "focus": "left",
+            "distractors": [
+              "had left",
+              "have left",
+              "leave"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-past-perfect-3",
+            "text": "By the time the police arrived, the thieves had escaped.",
+            "translation": "Quando a polícia chegou, os ladrões já tinham fugido.",
+            "focus": "had escaped",
+            "distractors": [
+              "have escaped",
+              "has escaped",
+              "escape"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-past-perfect-4",
+            "text": "I didn't recognise him because he had grown a beard.",
+            "translation": "Não o reconheci porque ele tinha deixado crescer a barba.",
+            "focus": "had grown",
+            "distractors": [
+              "had grew",
+              "have grown",
+              "grows"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-past-perfect-5",
+            "text": "I wasn't hungry because I had already eaten.",
+            "translation": "Não tinha fome porque já tinha comido.",
+            "focus": "eaten",
+            "distractors": [
+              "ate",
+              "eat",
+              "eating"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-past-perfect-6",
+            "text": "Had you ever been to London before you moved there?",
+            "translation": "Já alguma vez tinhas estado em Londres antes de te mudares para lá?",
+            "focus": "Had",
+            "distractors": [
+              "Have",
+              "Did",
+              "Were"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-past-perfect-7",
+            "text": "She was tired because she had been working all day.",
+            "translation": "Ela estava cansada porque tinha estado a trabalhar o dia todo.",
+            "focus": "had been working",
+            "distractors": [
+              "has been working",
+              "have been working",
+              "is working"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-past-perfect-8",
+            "text": "I went to Spain last summer.",
+            "translation": "No verão passado fui a Espanha.",
+            "focus": "went",
+            "distractors": [
+              "had gone",
+              "have gone",
+              "had been"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "already",
+          "before",
+          "after",
+          "time",
+          "arrive",
+          "start",
+          "escape"
+        ]
+      }
+    },
+    {
+      "row": 3,
+      "label": "will be doing e will have done",
+      "lesson": {
+        "id": "b1-future-forms",
+        "level": "b1",
+        "title": "Future continuous e future perfect: I'll be flying, I'll have finished",
+        "summary": "will be + -ing (future continuous) descreve o que vai estar a decorrer num momento do futuro e serve para perguntar com delicadeza por planos. will have + particípio (future perfect) diz o que vai estar terminado até um momento do futuro, quase sempre com by.",
+        "pattern": [
+          "will be + verbo-ing: This time tomorrow I'll be flying. Will you be using the car?",
+          "will have + particípio: By June I'll have finished my course.",
+          "by + momento (até, o mais tardar) em contraste com until + momento (até, durante todo o tempo)"
+        ],
+        "body": [
+          "O future continuous forma-se com will be e o verbo com -ing: I'll be flying (vou estar a voar), we'll be having dinner (vamos estar a jantar). Descreve uma atividade que vai estar a decorrer num momento concreto do futuro: This time tomorrow I'll be lying on a beach (amanhã a esta hora vou estar deitado numa praia); Don't phone at eight, we'll be having dinner (não ligues às oito, que vamos estar a jantar). Aqui o português ajuda-te: «vou estar a + infinitivo» ou «estarei a + infinitivo» é quase a mesma construção. Também serve para períodos mais longos: In ten years' time we'll be living in the countryside (daqui a dez anos vamos estar a viver no campo).",
+          "O future continuous é muito frequente como pergunta delicada sobre planos: Will you be using the car this evening? (vais usar o carro hoje à noite?). Esta pergunta soa neutra, porque só quer saber o que já tens previsto. Will you use the car?, pelo contrário, pode soar a pedido ou a ordem. É assim que perguntam também empregados de loja e de mesa: Will you be paying by card? (vai pagar com cartão?).",
+          "O future perfect forma-se com will have e o particípio: I'll have finished (terei terminado). Corresponde ao futuro composto português (terei terminado), que na conversa muitas vezes se diz «vou ter terminado»: algo vai estar terminado antes de um momento do futuro, ou o mais tardar nesse momento. By June I'll have finished my course (até junho terei terminado o curso); The film will have started by the time we get there (quando lá chegarmos, o filme já terá começado). Quase sempre vem com by + momento (até, o mais tardar): by Friday, by the end of the year, by the time we get there.",
+          "Cuidado com «até»: o português tem uma palavra, o inglês tem duas. by quer dizer «até, o mais tardar», ou seja, quando algo vai estar pronto: I'll have saved enough money by the end of the year (até ao fim do ano terei poupado dinheiro suficiente). until (ou till) quer dizer «até» no sentido de quanto tempo algo dura: I'll be working until six (vou estar a trabalhar até às seis). Se traduzires «até ao fim do ano» com until numa frase que fala de um prazo, como I'll have saved enough money until the end of the year, a frase fica errada."
+        ],
+        "examples": [
+          {
+            "id": "b1-future-forms-1",
+            "text": "This time tomorrow I'll be lying on a beach.",
+            "translation": "Amanhã a esta hora vou estar deitado numa praia.",
+            "focus": "I'll be lying",
+            "distractors": [
+              "I lie",
+              "I'll lying",
+              "I'll be lie"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-future-forms-2",
+            "text": "Don't phone at eight – we'll be having dinner.",
+            "translation": "Não ligues às oito, que vamos estar a jantar.",
+            "focus": "be having",
+            "distractors": [
+              "having",
+              "be have",
+              "been having"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-future-forms-3",
+            "text": "Will you be using the car this evening?",
+            "translation": "Vais usar o carro hoje à noite?",
+            "focus": "Will you be using",
+            "distractors": [
+              "Will you using",
+              "Do you use",
+              "Will you be use"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-future-forms-4",
+            "text": "By June I'll have finished my course.",
+            "translation": "Até junho terei terminado o meu curso.",
+            "focus": "have finished",
+            "distractors": [
+              "has finished",
+              "finished",
+              "have finish"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-future-forms-5",
+            "text": "The film will have started by the time we get there.",
+            "translation": "Quando lá chegarmos, o filme já terá começado.",
+            "focus": "will have started",
+            "distractors": [
+              "has started",
+              "had started",
+              "will has started"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-future-forms-6",
+            "text": "I'll have saved enough money by the end of the year.",
+            "translation": "Até ao fim do ano terei poupado dinheiro suficiente.",
+            "focus": "by",
+            "distractors": [
+              "until",
+              "till",
+              "since"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-future-forms-7",
+            "text": "I'll be working until six, so let's meet at seven.",
+            "translation": "Vou estar a trabalhar até às seis, por isso encontramo-nos às sete.",
+            "focus": "until",
+            "distractors": [
+              "by",
+              "since"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-future-forms-8",
+            "text": "In ten years' time, we'll be living in the countryside.",
+            "translation": "Daqui a dez anos, vamos estar a viver no campo.",
+            "focus": "we'll be living",
+            "distractors": [
+              "we live",
+              "we'll living",
+              "we're living"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "tomorrow",
+          "by",
+          "until",
+          "finish",
+          "use"
+        ]
+      }
+    },
+    {
+      "row": 4,
+      "label": "Second conditional: If I had more time, I would...",
+      "lesson": {
+        "id": "b1-second-conditional",
+        "level": "b1",
+        "title": "O second conditional: If I had more time, I would...",
+        "summary": "if + past simple e depois would + forma base: assim falas de situações que agora não são reais ou que são pouco prováveis. If I won the lottery, I'd travel. Tal como em português não se diz «se teria», na parte com if nunca vem would.",
+        "pattern": [
+          "If + past simple, would + forma base: If I had more time, I would learn the piano.",
+          "If I were you, I'd... (se eu fosse a ti...); could/might em vez de would",
+          "provável: If it rains, we'll stay. pouco provável: If I won, I'd buy..."
+        ],
+        "body": [
+          "O second conditional (a segunda condicional) fala de situações que não são reais no presente ou que são pouco prováveis no futuro. Tem duas partes: a oração com if (se) no past simple e a oração principal com would e a forma base (o infinitivo sem to). would corresponde ao condicional português (compraria, viajaria): If I won the lottery, I'd buy a house by the sea (se ganhasse a lotaria, comprava uma casa à beira-mar). I'd é a forma curta de I would. Embora o verbo da parte com if pareça um passado (won, had, knew), fala-se do presente ou do futuro, tal como «se eu tivesse» em português não se refere ao passado: If she had more time, she would learn to play the piano (se ela tivesse mais tempo, aprenderia a tocar piano; mas não tem).",
+          "O português usa aqui o pretérito imperfeito do conjuntivo (se tivesse, se soubesse) e o inglês o past simple, mas a regra principal é a mesma: o condicional não vem depois de «se». Tal como «se eu teria» está errado em português, If I would have more time está errado em inglês. would vai na oração principal; só em fórmulas de cortesia como if you would like (se quiseres) aparece depois de if. Portanto, I'd help you if I knew the answer (ajudava-te, se soubesse a resposta), e não if I would know. Na fala, o português usa muitas vezes o imperfeito em vez do condicional (comprava, ajudava); em inglês, a oração principal não aceita o past simple: I'd buy, e não I bought. A ordem das duas partes é livre; se a parte com if vem primeiro, costuma levar vírgula. Em vez de would, a oração principal pode ter could (podia, poderia) ou might (talvez...): If we lived nearer, we could visit you more often (se vivêssemos mais perto, podíamos visitar-vos mais vezes).",
+          "Para dar conselhos diz-se If I were you, I'd... (se eu fosse a ti..., no teu lugar...): If I were you, I'd take the job (se eu fosse a ti, aceitava o emprego). Aqui were serve para todas as pessoas, também depois de I, he, she e it; no inglês falado também ouves If I was you, mas aprende were. Como escolhes entre first e second conditional? Pela probabilidade. If it rains tomorrow, we'll stay at home (se amanhã chover, ficamos em casa) é bem possível: if + presente e will. If I won the lottery, I'd travel não é de esperar: if + past simple e would."
+        ],
+        "examples": [
+          {
+            "id": "b1-second-conditional-1",
+            "text": "If I won the lottery, I'd buy a house by the sea.",
+            "translation": "Se ganhasse a lotaria, comprava uma casa à beira-mar.",
+            "focus": "won",
+            "distractors": [
+              "would win",
+              "win",
+              "will win"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-second-conditional-2",
+            "text": "If I were you, I'd take the job.",
+            "translation": "Se eu fosse a ti, aceitava o emprego.",
+            "focus": "were",
+            "distractors": [
+              "am",
+              "would be",
+              "will be"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-second-conditional-3",
+            "text": "If she had more time, she would learn to play the piano.",
+            "translation": "Se ela tivesse mais tempo, aprenderia a tocar piano.",
+            "focus": "had",
+            "distractors": [
+              "would have",
+              "has",
+              "will have"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-second-conditional-4",
+            "text": "If we lived nearer, we could visit you more often.",
+            "translation": "Se vivêssemos mais perto, podíamos visitar-vos mais vezes.",
+            "focus": "could",
+            "distractors": [
+              "can",
+              "will"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-second-conditional-5",
+            "text": "What would you do if you lost your job?",
+            "translation": "O que farias se perdesses o emprego?",
+            "focus": "would you do",
+            "distractors": [
+              "will you do",
+              "do you do",
+              "you would do"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-second-conditional-6",
+            "text": "I'd help you if I knew the answer.",
+            "translation": "Ajudava-te, se soubesse a resposta.",
+            "focus": "knew",
+            "distractors": [
+              "would know",
+              "know",
+              "will know"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-second-conditional-7",
+            "text": "They'd be happier if they didn't work so much.",
+            "translation": "Seriam mais felizes se não trabalhassem tanto.",
+            "focus": "didn't work",
+            "distractors": [
+              "wouldn't work",
+              "don't work",
+              "won't work"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-second-conditional-8",
+            "text": "If it rains tomorrow, we'll stay at home.",
+            "translation": "Se amanhã chover, ficamos em casa.",
+            "focus": "we'll stay",
+            "distractors": [
+              "we'd stay",
+              "we stayed",
+              "we would have stayed"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "if",
+          "would",
+          "could",
+          "might",
+          "lottery",
+          "win"
+        ]
+      }
+    },
+    {
+      "row": 5,
+      "label": "Third conditional: If I had known, I would have come",
+      "lesson": {
+        "id": "b1-third-conditional",
+        "level": "b1",
+        "title": "O third conditional: If I had known, I would have come",
+        "summary": "if + past perfect e depois would have + particípio: assim falas de um passado que podia ter sido diferente, muitas vezes com pena. If I had left earlier, I wouldn't have missed the train. Na parte com if nunca vem would have.",
+        "pattern": [
+          "If + had + particípio, would have + particípio: If I had known, I would have come.",
+          "could have / might have em vez de would have: She might have passed if she had studied.",
+          "falado: If I'd known, I'd have come (I'd = I had com if, I would na principal)"
+        ],
+        "body": [
+          "O third conditional (a terceira condicional) fala do passado, e mais concretamente de algo que não aconteceu: imaginas como teria sido se as coisas tivessem corrido de outra maneira. Por isso exprime muitas vezes pena ou censura. Na parte com if vem o past perfect (had + particípio) e na oração principal would have + particípio: If I had left earlier, I wouldn't have missed the train (se tivesse saído mais cedo, não teria perdido o comboio). Na realidade, saí tarde e perdi o comboio. A estrutura é muito parecida com a portuguesa: «se tivesse...» corresponde a if I had..., e «teria...» a I would have...: would have gone (teria ido), would have helped (teria ajudado).",
+          "Tal como no second conditional, would não vai na parte com if: If he wouldn't have called me está errado. O correto é If he hadn't called me, I would have forgotten (se ele não me tivesse ligado, ter-me-ia esquecido). Cuidado também com o caminho inverso: na fala, o português diz muitas vezes «se eu soubesse, tinha vindo», com «tinha» na oração principal, mas em inglês a oração principal não aceita had: If I had known, I had come está errado; tem de ser I would have come. Em vez de would have, a oração principal pode ter could have (podia ter...) ou might have (talvez tivesse...): We could have gone to the beach if it hadn't rained (podíamos ter ido à praia se não tivesse chovido); She might have passed the exam if she had studied harder (talvez ela tivesse passado no exame, se tivesse estudado mais).",
+          "No inglês falado quase tudo se contrai: If I'd known you were coming, I'd have baked a cake (se eu tivesse sabido que vinhas, teria feito um bolo). O primeiro I'd é I had e o segundo é I would; a palavra seguinte diz-te qual é: depois de I had vem o particípio (known), depois de I would vem have. Compara com o second conditional, que fala do presente: If I had more money, I would travel more (se eu tivesse mais dinheiro, viajaria mais; mas não tenho) em contraste com If I had had more money, I would have travelled more (se eu tivesse tido mais dinheiro nessa altura, teria viajado mais)."
+        ],
+        "examples": [
+          {
+            "id": "b1-third-conditional-1",
+            "text": "If I had left earlier, I wouldn't have missed the train.",
+            "translation": "Se tivesse saído mais cedo, não teria perdido o comboio.",
+            "focus": "had left",
+            "distractors": [
+              "would have left",
+              "have left",
+              "left"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-third-conditional-2",
+            "text": "If you'd told me, I would have helped you.",
+            "translation": "Se me tivesses dito, ter-te-ia ajudado.",
+            "focus": "would have helped",
+            "distractors": [
+              "will have helped",
+              "had helped",
+              "would helped"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-third-conditional-3",
+            "text": "We could have gone to the beach if it hadn't rained.",
+            "translation": "Podíamos ter ido à praia se não tivesse chovido.",
+            "focus": "hadn't rained",
+            "distractors": [
+              "wouldn't have rained",
+              "didn't rain",
+              "hasn't rained"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-third-conditional-4",
+            "text": "If I'd known you were coming, I'd have baked a cake.",
+            "translation": "Se eu tivesse sabido que vinhas, teria feito um bolo.",
+            "focus": "I'd known",
+            "distractors": [
+              "I would have known",
+              "I'd know",
+              "I've known"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-third-conditional-5",
+            "text": "She might have passed the exam if she had studied harder.",
+            "translation": "Talvez ela tivesse passado no exame, se tivesse estudado mais.",
+            "focus": "might have passed",
+            "distractors": [
+              "might had passed",
+              "might passed",
+              "may passed"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-third-conditional-6",
+            "text": "If he hadn't called me, I would have forgotten.",
+            "translation": "Se ele não me tivesse ligado, ter-me-ia esquecido.",
+            "focus": "hadn't",
+            "distractors": [
+              "wouldn't have",
+              "didn't",
+              "hasn't"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-third-conditional-7",
+            "text": "What would you have done if you had lost your passport?",
+            "translation": "O que terias feito se tivesses perdido o passaporte?",
+            "focus": "would you have done",
+            "distractors": [
+              "will you have done",
+              "did you do",
+              "had you done"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-third-conditional-8",
+            "text": "If I had more money, I would travel more.",
+            "translation": "Se eu tivesse mais dinheiro, viajaria mais.",
+            "focus": "would travel",
+            "distractors": [
+              "will travel",
+              "travel",
+              "would travelled"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "if",
+          "would",
+          "could",
+          "might",
+          "know",
+          "miss"
+        ]
+      }
+    },
+    {
+      "row": 6,
+      "label": "unless, in case e o zero conditional",
+      "lesson": {
+        "id": "b1-zero-conditional-unless",
+        "level": "b1",
+        "title": "Zero conditional, unless e in case",
+        "summary": "if + presente simples, presente simples (zero conditional) para verdades gerais: If you heat ice, it melts. unless quer dizer «a não ser que», in case quer dizer «para o caso de» (como precaução), e as long as e provided that querem dizer «desde que».",
+        "pattern": [
+          "If/When + presente simples, presente simples: If you heat ice, it melts.",
+          "unless = if not: I won't go unless you come. in case = por precaução: in case it rains",
+          "as long as / provided (that) = desde que, contanto que: as long as you bring it back"
+        ],
+        "body": [
+          "O zero conditional (a condicional zero) descreve verdades gerais, leis da natureza e coisas que acontecem sempre assim: se acontece uma coisa, acontece a outra. As duas partes vão no presente simples: If you heat ice, it melts (se aqueceres gelo, ele derrete). Em vez de if também podes dizer when (quando, sempre que) sem que o sentido mude: When you mix red and yellow, you get orange (quando misturas vermelho e amarelo, obténs laranja). Com «quando» o português faz o mesmo (quando misturas..., obténs...); com «se» usa muitas vezes o futuro do conjuntivo (se aqueceres), mas em inglês as duas partes ficam no presente simples, sem will. A diferença em relação ao first conditional é que não se trata de uma situação concreta, mas de algo que é sempre válido.",
+          "unless quer dizer if not (a não ser que, a menos que, se não): I won't go unless you come with me (não vou, a não ser que venhas comigo). Depois de unless o verbo vai na afirmativa, porque o «não» já está dentro de unless: You can't come in unless you have a ticket (não podes entrar se não tiveres bilhete). E onde o português usa o conjuntivo («a não ser que venhas», «se não tiveres»), o inglês usa o presente normal (unless you come), nunca will.",
+          "in case não é o mesmo que if, e atenção ao falso amigo: em português, «caso chova» quer dizer «se chover», mas in case quer dizer «para o caso de» ou «não vá». in case indica uma precaução: fazes algo já, para estares preparado se outra coisa acontecer. Take an umbrella in case it rains (leva um guarda-chuva, para o caso de chover) quer dizer: leva-o de qualquer maneira, já. if, pelo contrário, quer dizer: só se acontecer. I'll call you if I hear anything (ligo-te se souber alguma coisa) quer dizer: só nesse caso te ligo. Repara também na forma: in case + oração (in case it rains), mas in case of + nome (in case of fire, em caso de incêndio), nunca in case of it rains.",
+          "as long as e provided (that) querem dizer «desde que» ou «contanto que»: indicas uma condição que tem de se cumprir. You can borrow my bike as long as you bring it back tomorrow (podes levar a minha bicicleta emprestada, desde que ma devolvas amanhã); We'll do the walk provided that the weather is good (fazemos a caminhada, desde que esteja bom tempo). Atenção: borrow quer dizer «pedir emprestado» ou «levar emprestado»; «emprestar» a alguém é lend (I can lend you my bike). provided that soa um pouco mais formal; as long as é mais frequente no dia a dia. Também aqui vem o presente, embora em português uses o conjuntivo."
+        ],
+        "examples": [
+          {
+            "id": "b1-zero-conditional-unless-1",
+            "text": "If you heat ice, it melts.",
+            "translation": "Se aqueceres gelo, ele derrete.",
+            "focus": "melts",
+            "distractors": [
+              "melted",
+              "would melt",
+              "melting"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-zero-conditional-unless-2",
+            "text": "When you mix red and yellow, you get orange.",
+            "translation": "Quando misturas vermelho e amarelo, obténs laranja.",
+            "focus": "get",
+            "distractors": [
+              "got",
+              "would get",
+              "getting"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-zero-conditional-unless-3",
+            "text": "I won't go unless you come with me.",
+            "translation": "Não vou, a não ser que venhas comigo.",
+            "focus": "unless",
+            "distractors": [
+              "except",
+              "without",
+              "if not"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-zero-conditional-unless-4",
+            "text": "You can't come in unless you have a ticket.",
+            "translation": "Não podes entrar se não tiveres bilhete.",
+            "focus": "unless",
+            "distractors": [
+              "without",
+              "except",
+              "in case"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-zero-conditional-unless-5",
+            "text": "Take an umbrella in case it rains.",
+            "translation": "Leva um guarda-chuva, para o caso de chover.",
+            "focus": "in case",
+            "distractors": [
+              "in case of",
+              "unless",
+              "so that"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-zero-conditional-unless-6",
+            "text": "I'll call you if I hear anything.",
+            "translation": "Ligo-te se souber alguma coisa.",
+            "focus": "if",
+            "distractors": [
+              "in case",
+              "in case of",
+              "as long"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-zero-conditional-unless-7",
+            "text": "You can borrow my bike as long as you bring it back tomorrow.",
+            "translation": "Podes levar a minha bicicleta emprestada, desde que ma devolvas amanhã.",
+            "focus": "as long as",
+            "distractors": [
+              "unless",
+              "in case",
+              "as soon"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-zero-conditional-unless-8",
+            "text": "We'll do the walk provided that the weather is good.",
+            "translation": "Fazemos a caminhada, desde que esteja bom tempo.",
+            "focus": "provided that",
+            "distractors": [
+              "unless",
+              "in case",
+              "in case of"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "unless",
+          "case",
+          "provided",
+          "long",
+          "heat",
+          "melt",
+          "umbrella"
+        ]
+      }
+    },
+    {
+      "row": 7,
+      "label": "A voz passiva: It was built in 1900",
+      "lesson": {
+        "id": "b1-passive",
+        "level": "b1",
+        "title": "A voz passiva: It was built in 1900",
+        "summary": "A passiva forma-se com be + particípio: English is spoken here, The bridge was built in 1900. Usa-se quando quem faz a ação é desconhecido, evidente ou pouco importante; by só o nomeia quando interessa.",
+        "pattern": [
+          "am/is/are + particípio: English is spoken here. was/were + particípio: It was built in 1900.",
+          "by + quem faz, só se importar: This picture was painted by my grandmother.",
+          "perguntas: Where was it made? Are these vegetables grown locally?"
+        ],
+        "body": [
+          "A voz passiva (the passive) forma-se com uma forma de be e o particípio (past participle): English is spoken here (aqui fala-se inglês), The bridge was built in 1900 (a ponte foi construída em 1900). Tal como o português diz «foi construída» com «ser», o inglês usa be. Mas o português diz muitas destas frases com «se» (fala-se inglês, vendem-se casas); o inglês não tem essa construção e usa be + particípio. Here speaks English ou It is spoken English here são erros típicos de quem traduz o «se». O tempo verbal está em be: na ativa dizes People speak English here (present simple), e na passiva English is spoken here, também no present simple; They built the bridge in 1900 (past simple) passa a The bridge was built in 1900. Ao contrário do português (foi construída, foram construídos), o particípio inglês nunca muda.",
+          "Quando usas a passiva? Quando importa mais o que acontece do que quem o faz: porque não se sabe quem foi (My car was stolen last night, roubaram-me o carro ontem à noite), porque é evidente (Breakfast is served from seven to ten, o pequeno-almoço é servido das sete às dez; pelo hotel, claro) ou porque não interessa. Se quiseres nomear quem faz a ação, usas by (por, pelo, pela): This picture was painted by my grandmother (este quadro foi pintado pela minha avó). Não uses from nem of, mesmo que em português digas «um quadro da minha avó». Se quem age é o mais importante, a ativa é mais natural: My grandmother painted this picture.",
+          "Para fazer perguntas pões a forma de be antes do sujeito, sem do: Where was your jacket made? (onde foi feito o teu casaco?), Are these vegetables grown locally? (estes legumes são cultivados na região?). Na negativa, not vem depois de be: It wasn't built in 1900. A passiva com outros tempos e com verbos modais vem na próxima lição."
+        ],
+        "examples": [
+          {
+            "id": "b1-passive-1",
+            "text": "English is spoken all over the world.",
+            "translation": "O inglês é falado em todo o mundo.",
+            "focus": "is spoken",
+            "distractors": [
+              "speaks",
+              "is speaking",
+              "spoke"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-2",
+            "text": "The bridge was built in 1900.",
+            "translation": "A ponte foi construída em 1900.",
+            "focus": "was built",
+            "distractors": [
+              "built",
+              "is built",
+              "was build"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-3",
+            "text": "Where was your jacket made?",
+            "translation": "Onde foi feito o teu casaco?",
+            "focus": "was",
+            "distractors": [
+              "did",
+              "has",
+              "were"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-4",
+            "text": "This picture was painted by my grandmother.",
+            "translation": "Este quadro foi pintado pela minha avó.",
+            "focus": "by",
+            "distractors": [
+              "from",
+              "of",
+              "through"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-5",
+            "text": "My grandmother painted this picture.",
+            "translation": "A minha avó pintou este quadro.",
+            "focus": "painted",
+            "distractors": [
+              "was painted",
+              "is painted",
+              "painting"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-6",
+            "text": "My car was stolen last night.",
+            "translation": "O meu carro foi roubado ontem à noite.",
+            "focus": "was stolen",
+            "distractors": [
+              "stole",
+              "was stealing",
+              "is stolen"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-7",
+            "text": "Breakfast is served from seven to ten.",
+            "translation": "O pequeno-almoço é servido das sete às dez.",
+            "focus": "is served",
+            "distractors": [
+              "serves",
+              "is serving",
+              "was serve"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-8",
+            "text": "Are these vegetables grown locally?",
+            "translation": "Estes legumes são cultivados na região?",
+            "focus": "grown",
+            "distractors": [
+              "grow",
+              "growed",
+              "grew"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "build",
+          "speak",
+          "by",
+          "make",
+          "steal",
+          "serve"
+        ]
+      }
+    },
+    {
+      "row": 8,
+      "label": "A passiva com outros tempos e com modais",
+      "lesson": {
+        "id": "b1-passive-forms",
+        "level": "b1",
+        "title": "A passiva com outros tempos e com verbos modais",
+        "summary": "A passiva funciona com todos os tempos: has been sold, is being repaired, will be finished, must be done, can be seen. Com dois objetos, a pessoa costuma ser o sujeito: I was given a prize. Na conversa, também get: got stolen. E: I was born, nunca I born.",
+        "pattern": [
+          "has been sold, is being repaired, will be finished, must be done, can be seen",
+          "dois objetos: They gave me a prize. passa a I was given a prize.",
+          "falado: My bike got stolen. Nascimento: I was born in 1990."
+        ],
+        "body": [
+          "Na passiva, o tempo está sempre em be, e depois vem o particípio. Assim obténs qualquer tempo: present perfect com has/have been + particípio (Our house has been sold, a nossa casa foi vendida), present continuous com am/is/are being + particípio (My car is being repaired, o meu carro está a ser reparado, tal como o português «estar a ser»), futuro com will be + particípio (The work will be finished by Friday, o trabalho vai estar terminado até sexta-feira). Depois de um verbo modal, be fica no infinitivo: must be signed (tem de ser assinado), can be seen (pode ser visto, vê-se), should be done (devia ser feito). Repara bem nestes pormenores: is being repaired com being, has been sold com been; is been repaired ou has being sold não existem.",
+          "Os verbos com dois objetos, como give (dar), send (enviar), offer (oferecer), show (mostrar) e tell (dizer, contar), têm uma particularidade em inglês: o normal é a pessoa passar a ser o sujeito da passiva. They gave me a prize passa a I was given a prize (deram-me um prémio). Em português isto é impossível: não se pode dizer «eu fui dado um prémio», mas sim «deram-me um prémio» ou «foi-me dado um prémio». Em inglês, pelo contrário, I was given... é perfeitamente normal, tal como She was offered the job (ofereceram-lhe o emprego). A prize was given to me também é possível, mas soa mais formal.",
+          "No inglês falado ouves muitas vezes get em vez de be, sobretudo com coisas inesperadas ou desagradáveis: My bike got stolen (roubaram-me a bicicleta), He got hurt (ele magoou-se). Por escrito, usa de preferência be. E uma forma que os falantes de português erram muitas vezes: em português «nascer» é um verbo ativo (nasci em 1990), mas em inglês o nascimento exprime-se com a passiva no passado: I was born in 1990. I born in 1990 está errado, e I am born também, porque o nascimento é algo que já aconteceu. Da mesma forma: Where were you born? (onde nasceste?)."
+        ],
+        "examples": [
+          {
+            "id": "b1-passive-forms-1",
+            "text": "Our house has been sold.",
+            "translation": "A nossa casa foi vendida.",
+            "focus": "has been sold",
+            "distractors": [
+              "is been sold",
+              "has being sold",
+              "have been sold"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-forms-2",
+            "text": "My car is being repaired at the moment.",
+            "translation": "O meu carro está a ser reparado neste momento.",
+            "focus": "is being repaired",
+            "distractors": [
+              "is repairing",
+              "is been repaired",
+              "being repaired"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-forms-3",
+            "text": "The work will be finished by Friday.",
+            "translation": "O trabalho vai estar terminado até sexta-feira.",
+            "focus": "will be finished",
+            "distractors": [
+              "will finished",
+              "will being finished",
+              "will be finish"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-forms-4",
+            "text": "This form must be signed by both parents.",
+            "translation": "Este formulário tem de ser assinado por ambos os pais.",
+            "focus": "must be signed",
+            "distractors": [
+              "must signed",
+              "must sign",
+              "must be sign"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-forms-5",
+            "text": "The castle can be seen from the motorway.",
+            "translation": "O castelo vê-se da autoestrada.",
+            "focus": "can be seen",
+            "distractors": [
+              "can see",
+              "can be see",
+              "can seen"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-forms-6",
+            "text": "I was given a prize for my essay.",
+            "translation": "Deram-me um prémio pela minha redação.",
+            "focus": "was given",
+            "distractors": [
+              "was gave",
+              "was give",
+              "is given"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-forms-7",
+            "text": "My bike got stolen outside the station.",
+            "translation": "Roubaram-me a bicicleta à frente da estação.",
+            "focus": "got stolen",
+            "distractors": [
+              "got stole",
+              "got stealing",
+              "was steal"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-forms-8",
+            "text": "I was born in 1990.",
+            "translation": "Nasci em 1990.",
+            "focus": "was born",
+            "distractors": [
+              "am born",
+              "have been born",
+              "born"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "sell",
+          "repair",
+          "give",
+          "born",
+          "get",
+          "must"
+        ]
+      }
+    },
+    {
+      "row": 9,
+      "label": "O discurso indireto: She said she was tired",
+      "lesson": {
+        "id": "b1-reported-statements",
+        "level": "b1",
+        "title": "O discurso indireto: She said she was tired",
+        "summary": "No discurso indireto, depois de um verbo no passado o tempo recua um passo: am passa a was, will a would, have done a had done, can a could. say vai sem pessoa e tell com pessoa: She said that..., She told me that...",
+        "pattern": [
+          "She said (that) she was tired. She told me (that) she was tired.",
+          "am/is passa a was, will passa a would, can passa a could, have done/did passa a had done",
+          "today passa a that day, tomorrow a the next day, here a there, this a that"
+        ],
+        "body": [
+          "Com o discurso indireto (reported speech) contas o que outra pessoa disse. Os dois verbos mais importantes são say e tell; os dois traduzem-se por «dizer», mas constroem-se de maneira diferente. say vai sem pessoa: She said (that) she was tired (ela disse que estava cansada). tell, neste uso, leva sempre a pessoa a quem se diz algo: She told me (that) she was tired (ela disse-me que estava cansada). She said me, decalque direto de «disse-me», é um erro muito típico dos falantes de português, tal como She told that. Se quiseres nomear a pessoa com say, precisas de to: She said to me..., mas é menos frequente. that (que) pode omitir-se depois de say e tell, e na conversa omite-se quase sempre, coisa que em português não se pode fazer com «que».",
+          "Aqui o português ajuda-te muito, porque faz quase o mesmo: se o verbo de dizer está no passado (said, told), o tempo do que foi dito recua um passo para o passado (backshift). I'm tired passa a she said she was tired (ela disse que estava cansada), I will call you a she said she would call me (ela disse que me ligaria), I can't come a he said he couldn't come (ele disse que não podia vir), e tanto I have lost my keys como I lost my keys passam a he said he had lost his keys (ele disse que tinha perdido as chaves). Se o que foi dito continua a ser verdade, podes manter o tempo, sobretudo com verdades gerais, também como em português: The teacher told us that the Earth goes round the Sun (a professora disse-nos que a Terra gira à volta do Sol).",
+          "Como o momento e o lugar mudaram, mudam também as palavras que os indicam, tal como em português: today (hoje) passa a that day (nesse dia), tomorrow (amanhã) a the next day ou the following day (no dia seguinte), next week a the following week (na semana seguinte), yesterday a the day before (no dia anterior), here (aqui) a there (ali, lá), this (este) a that (esse, aquele), now (agora) a then (então, nessa altura). Assim, a frase do Jack I'm starting a new job next week, contada um mês mais tarde, fica Jack said he was starting a new job the following week."
+        ],
+        "examples": [
+          {
+            "id": "b1-reported-statements-1",
+            "text": "She said that she was tired.",
+            "translation": "Ela disse que estava cansada.",
+            "focus": "said",
+            "distractors": [
+              "told",
+              "say",
+              "said me"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-reported-statements-2",
+            "text": "He told me he was leaving the next morning.",
+            "translation": "Ele disse-me que se ia embora na manhã seguinte.",
+            "focus": "was",
+            "distractors": [
+              "is",
+              "were",
+              "has"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-reported-statements-3",
+            "text": "Anna said she would call me, but she never did.",
+            "translation": "A Anna disse que me ligaria, mas nunca o fez.",
+            "focus": "would",
+            "distractors": [
+              "will",
+              "shall",
+              "can"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-reported-statements-4",
+            "text": "Tom said he had lost his keys the day before.",
+            "translation": "O Tom disse que tinha perdido as chaves no dia anterior.",
+            "focus": "had lost",
+            "distractors": [
+              "has lost",
+              "have lost",
+              "loses"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-reported-statements-5",
+            "text": "Last week Mark told me he couldn't come to the party, but in the end he came.",
+            "translation": "Na semana passada, o Mark disse-me que não podia vir à festa, mas afinal veio.",
+            "focus": "couldn't",
+            "distractors": [
+              "can't",
+              "won't",
+              "doesn't"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-reported-statements-6",
+            "text": "The teacher told us that the Earth goes round the Sun.",
+            "translation": "A professora disse-nos que a Terra gira à volta do Sol.",
+            "focus": "goes",
+            "distractors": [
+              "go",
+              "going",
+              "gone"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-reported-statements-7",
+            "text": "Last year Jack said he was starting a new job the following week.",
+            "translation": "No ano passado, o Jack disse que ia começar um emprego novo na semana seguinte.",
+            "focus": "the following week",
+            "distractors": [
+              "next week",
+              "last week"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-reported-statements-8",
+            "text": "Yesterday Lucy told me that she was moving to Edinburgh.",
+            "translation": "Ontem a Lucy disse-me que se ia mudar para Edimburgo.",
+            "focus": "told me",
+            "distractors": [
+              "said me",
+              "told to me"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "say",
+          "tell",
+          "that",
+          "next",
+          "following"
+        ]
+      }
+    }
+  ]
+}

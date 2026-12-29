@@ -1,0 +1,1448 @@
+{
+  "level": {
+    "id": "b1"
+  },
+  "rows": [
+    {
+      "row": 10,
+      "label": "Вопросы и просьбы в косвенной речи",
+      "lesson": {
+        "id": "b1-reported-questions",
+        "level": "b1",
+        "title": "Вопросы и просьбы в косвенной речи: She asked where I lived",
+        "summary": "В косвенном вопросе порядок слов как в утвердительном предложении и нет do: She asked where I lived. Общие вопросы (да или нет) вводятся словами if или whether. Просьбы и приказы передаются через asked/told somebody (not) to + инфинитив.",
+        "pattern": [
+          "asked + вопросительное слово + подлежащее + глагол: She asked where I lived.",
+          "asked + if/whether + подлежащее + глагол: He asked if I was coming.",
+          "told/asked + человек + (not) to + инфинитив: She told me not to be late."
+        ],
+        "body": [
+          "Когда вопрос передают в косвенной речи, он превращается в обычное утвердительное предложение. Прямой вопрос Where do you live? (Где вы живёте?) становится She asked me where I lived (Она спросила меня, где я живу). Меняются три вещи: подлежащее снова стоит перед глаголом, вспомогательный глагол do, does или did исчезает, а в конце нет вопросительного знака. К этому добавляется согласование времён (backshift), знакомое по косвенной речи с утверждениями: после asked (спросил) время обычно сдвигается на шаг в прошлое, live становится lived, have seen становится had seen, will становится would. По-русски время не сдвигается (спросила, где я живу), поэтому здесь легко забыть lived. Но главная ловушка в порядке слов: She asked me where did I live неправильно, хотя в разговорной речи такое иногда слышно. В русском порядок слов в вопросе и в придаточном почти одинаков, а в английском в придаточном всегда обычный порядок: подлежащее, глагол, дополнение.",
+          "В вопросах с вопросительным словом (what, where, when, why, how, who) это слово остаётся: They asked us what time the train left (Они спросили нас, во сколько отходит поезд). В общих вопросах (ответ да или нет) вопросительного слова нет; тогда ставят if или whether, оба значат «ли»: Are you coming to the party? становится He asked if I was coming to the party или He asked whether I was coming. Русское «ли» обычно стоит после глагола (приду ли я), а if и whether всегда в начале придаточного. Whether звучит чуть официальнее. That (что) здесь никогда не подходит: оно вводит утверждения, а не вопросы.",
+          "Просьбы и приказы передаются не через that, а через told (сказал, велел) или asked (попросил) + человек + to + инфинитив: Please close the window становится She asked me to close the window (Она попросила меня закрыть окно), Rest for a few days становится The doctor told me to rest for a few days. Отрицание: not to. Don't be late становится My mum told me not to be late. По-русски часто говорят «сказала, чтобы я закрыл окно», но конструкции с «чтобы» в английском здесь нет: She told me that I close the window неправильно. Осторожно: после say человек с to не ставится; She said me to close the window неправильно. Другие глаголы тоже кратко передают сказанное и употребляются с to + инфинитив: offer (предложить: He offered to carry my bag), promise (обещать: She promised to call), refuse (отказаться: They refused to pay). Advise (советовать), как и tell, требует человека: He advised me to wait."
+        ],
+        "examples": [
+          {
+            "id": "b1-reported-questions-1",
+            "text": "She asked me where I lived.",
+            "translation": "Она спросила меня, где я живу.",
+            "focus": "where I lived",
+            "distractors": [
+              "where did I live",
+              "where I did live",
+              "where do I live"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-reported-questions-2",
+            "text": "He asked if I was coming to the party.",
+            "translation": "Он спросил, приду ли я на вечеринку.",
+            "focus": "if",
+            "distractors": [
+              "that",
+              "what",
+              "do"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-reported-questions-3",
+            "text": "They asked us what time the train left.",
+            "translation": "Они спросили нас, во сколько отходит поезд.",
+            "focus": "the train left",
+            "distractors": [
+              "did the train leave",
+              "left the train"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-reported-questions-4",
+            "text": "I asked her whether she had seen the film.",
+            "translation": "Я спросил её, смотрела ли она этот фильм.",
+            "focus": "she had seen",
+            "distractors": [
+              "had she seen",
+              "did she see"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-reported-questions-5",
+            "text": "The doctor told me to rest for a few days.",
+            "translation": "Врач велел мне несколько дней отдохнуть.",
+            "focus": "to rest",
+            "distractors": [
+              "rest",
+              "resting",
+              "that I rest"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-reported-questions-6",
+            "text": "My mum told me not to be late.",
+            "translation": "Мама сказала мне не опаздывать.",
+            "focus": "not to be",
+            "distractors": [
+              "don't be",
+              "not be",
+              "to be not"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-reported-questions-7",
+            "text": "She asked me to close the window.",
+            "translation": "Она попросила меня закрыть окно.",
+            "focus": "asked",
+            "distractors": [
+              "said",
+              "suggested"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-reported-questions-8",
+            "text": "He offered to carry my bag.",
+            "translation": "Он предложил донести мою сумку.",
+            "focus": "to carry",
+            "distractors": [
+              "carrying",
+              "that he carries",
+              "carry"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "ask",
+          "tell",
+          "whether",
+          "if",
+          "offer",
+          "promise",
+          "refuse",
+          "advise"
+        ]
+      }
+    },
+    {
+      "row": 11,
+      "label": "Could you tell me where the station is?",
+      "lesson": {
+        "id": "b1-indirect-questions",
+        "level": "b1",
+        "title": "Вежливые косвенные вопросы: Could you tell me where the station is?",
+        "summary": "С Could you tell me...?, Do you know...? или I wonder... вопрос звучит вежливее. После них порядок слов как в утвердительном предложении, без do: Do you know what time it is? Общие вопросы вводятся словами if или whether.",
+        "pattern": [
+          "Could you tell me / Do you know + вопросительное слово + подлежащее + глагол?",
+          "Do you know + if/whether + подлежащее + глагол?",
+          "I wonder / I'd like to know + ... + точка вместо вопросительного знака"
+        ],
+        "body": [
+          "Прямой вопрос Where is the station? (Где вокзал?) правилен, но с незнакомыми людьми звучит довольно резко. Поэтому британцы охотно начинают вопрос с вежливой вводной фразы: Could you tell me...? (Не могли бы вы сказать...?), Do you know...? (Вы не знаете...?), Have you any idea...? (Вы не в курсе...?) или Do you happen to know...? (Вы случайно не знаете...?). Это называется косвенным вопросом (indirect question). Сам вопрос становится придаточным, а в придаточном порядок слов как в утвердительном предложении: подлежащее перед глаголом, без do, does или did. Where is the station? превращается в Could you tell me where the station is?, а How much does this jacket cost? – в Can you tell me how much this jacket costs? (Вы не подскажете, сколько стоит эта куртка?). Глагол снова получает своё -s или форму прошедшего времени, потому что вспомогательного глагола больше нет.",
+          "Здесь самая частая ошибка: Do you know what time is it? или Can you tell me where does she live? Вопрос уже заключён в Do you know или Can you tell me; второй раз порядок слов не меняют. Правильно: Do you know what time it is? (Ты не знаешь, который час?). В русском порядок слов в таком придаточном часто тот же, что в прямом вопросе (где вокзал, сколько стоит куртка), поэтому английский вопросительный порядок легко перенести в придаточное. В английском после вопросительного слова сразу идут подлежащее и глагол. В общих вопросах вопросительного слова нет, тогда ставят if или whether (ли): Is the bank open on Saturdays? превращается в Do you know if the bank is open on Saturdays?",
+          "Вопросительный знак ставят, только если всё предложение – вопрос. Do you know where she lives? – вопрос, а I don't know where she lives (Я не знаю, где она живёт) и I wonder if she's coming (Интересно, придёт ли она) – утверждения, и в конце у них стоит точка. То же относится к I'd like to know why the flight was cancelled (Я хотел бы знать, почему отменили рейс). Предложения с I wonder или I'd like to know часто скрытые вопросы и звучат особенно вежливо, потому что ни на кого не давят. По-русски похоже работает «Интересно, ...»: тоже утверждение с точкой, которое приглашает ответить."
+        ],
+        "examples": [
+          {
+            "id": "b1-indirect-questions-1",
+            "text": "Could you tell me where the station is?",
+            "translation": "Не могли бы вы сказать, где вокзал?",
+            "focus": "the station is",
+            "distractors": [
+              "is the station",
+              "does the station"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-indirect-questions-2",
+            "text": "Do you know what time it is?",
+            "translation": "Ты не знаешь, который час?",
+            "focus": "it is",
+            "distractors": [
+              "is it",
+              "it does"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-indirect-questions-3",
+            "text": "I wonder if she's coming tonight.",
+            "translation": "Интересно, придёт ли она сегодня вечером.",
+            "focus": "if",
+            "distractors": [
+              "what",
+              "is"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-indirect-questions-4",
+            "text": "Can you tell me how much this jacket costs?",
+            "translation": "Вы не подскажете, сколько стоит эта куртка?",
+            "focus": "this jacket costs",
+            "distractors": [
+              "does this jacket cost",
+              "costs this jacket"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-indirect-questions-5",
+            "text": "Do you know if the bank is open on Saturdays?",
+            "translation": "Вы не знаете, работает ли банк по субботам?",
+            "focus": "the bank is",
+            "distractors": [
+              "is the bank",
+              "does the bank"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-indirect-questions-6",
+            "text": "I'd like to know why the flight was cancelled.",
+            "translation": "Я хотел бы знать, почему отменили рейс.",
+            "focus": "the flight was",
+            "distractors": [
+              "was the flight",
+              "did the flight"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-indirect-questions-7",
+            "text": "Where does Tom live? – Sorry, I don't know where he lives.",
+            "translation": "Где живёт Том? – Извини, я не знаю, где он живёт.",
+            "focus": "he lives",
+            "distractors": [
+              "does he live",
+              "lives he"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-indirect-questions-8",
+            "text": "I wonder where I left my keys.",
+            "translation": "Интересно, где я оставил ключи.",
+            "focus": "I left",
+            "distractors": [
+              "did I leave",
+              "left I"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "wonder",
+          "know",
+          "idea",
+          "whether",
+          "if",
+          "tell"
+        ]
+      }
+    },
+    {
+      "row": 12,
+      "label": "Разделительные вопросы: It's cold, isn't it?",
+      "lesson": {
+        "id": "b1-question-tags",
+        "level": "b1",
+        "title": "Разделительные вопросы: It's cold, isn't it?",
+        "summary": "Question tag (хвостик) – это короткое «да?» или «правда?» в конце фразы. После утвердительного предложения хвостик отрицательный, после отрицательного утвердительный; он повторяет вспомогательный глагол или берёт do/does/did: You're coming, aren't you? She doesn't eat meat, does she?",
+        "pattern": [
+          "утвердительное предложение + отрицательный tag: It's cold, isn't it? You've got a car, haven't you?",
+          "отрицательное предложение + утвердительный tag: She doesn't eat meat, does she?",
+          "особые случаи: I'm late, aren't I? Let's go, shall we?"
+        ],
+        "body": [
+          "Там, где по-русски добавляют «да?», «правда?» или «не так ли?», в английском ставят question tag (разделительный вопрос, или хвостик), причём очень часто, особенно в британском английском. Это не готовая формула: хвостик каждый раз строится из самого предложения. Берут вспомогательный глагол предложения (be, have, can, will, should...) и подходящее местоимение. Если предложение утвердительное, хвостик отрицательный: You're coming tomorrow, aren't you? (Ты ведь придёшь завтра?), You can swim, can't you? (Ты ведь умеешь плавать?), You've got a car, haven't you? (У тебя ведь есть машина?). Если предложение отрицательное, хвостик утвердительный: She doesn't eat meat, does she? (Она ведь не ест мясо?), Tom isn't here yet, is he? Типичная ошибка русскоговорящих: один хвостик на все случаи, например isn't it? (по образцу «не так ли?») или yes? По-английски так не говорят.",
+          "Если вспомогательного глагола нет, то есть со смысловыми глаголами в Present Simple и Past Simple, берут do, does или did: You live near here, don't you? They went to Spain last summer, didn't they? (Прошлым летом они ведь были в Испании?). Два особых случая нужно запомнить. К I am относится aren't I, а не am not I: I'm late, aren't I? (Я опоздал, да?). А после Let's (давай) ставят shall we: Let's go for a walk, shall we? (Давай погуляем, хорошо?).",
+          "Смысл определяет интонация. С понижением голоса вы ждёте согласия; это скорее не вопрос, а приглашение к разговору: It's cold today, isn't it? (Сегодня холодно, правда?). С этой фразы британцы любят начинать разговор о погоде, и ожидаемый ответ Yes, it's freezing. С повышением голоса вы действительно спрашиваете, потому что не уверены: You've got a car, haven't you? с восходящим тоном значит примерно «У тебя ведь есть машина, или я ошибаюсь?». Отвечают на хвостик кратким ответом: Yes, I have или No, I haven't. Yes и no выбирают по факту, а не по форме вопроса: на She doesn't eat meat, does she? отвечают No, she doesn't, хотя по-русски часто говорят «Да, не ест»."
+        ],
+        "examples": [
+          {
+            "id": "b1-question-tags-1",
+            "text": "It's cold today, isn't it?",
+            "translation": "Сегодня холодно, правда?",
+            "focus": "isn't it",
+            "distractors": [
+              "doesn't it",
+              "isn't this",
+              "no"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-question-tags-2",
+            "text": "You're coming tomorrow, aren't you?",
+            "translation": "Ты ведь придёшь завтра?",
+            "focus": "aren't you",
+            "distractors": [
+              "don't you",
+              "isn't it"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-question-tags-3",
+            "text": "She doesn't eat meat, does she?",
+            "translation": "Она ведь не ест мясо?",
+            "focus": "does she",
+            "distractors": [
+              "doesn't she",
+              "is she",
+              "isn't it"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-question-tags-4",
+            "text": "I'm late, aren't I?",
+            "translation": "Я опоздал, да?",
+            "focus": "aren't I",
+            "distractors": [
+              "am not I",
+              "isn't I",
+              "don't I"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-question-tags-5",
+            "text": "Let's go for a walk, shall we?",
+            "translation": "Давай погуляем, хорошо?",
+            "focus": "shall we",
+            "distractors": [
+              "will we",
+              "do we",
+              "don't we"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-question-tags-6",
+            "text": "You've got a car, haven't you?",
+            "translation": "У тебя ведь есть машина?",
+            "focus": "haven't you",
+            "distractors": [
+              "don't you",
+              "isn't it"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-question-tags-7",
+            "text": "They went to Spain last summer, didn't they?",
+            "translation": "Прошлым летом они ведь были в Испании?",
+            "focus": "didn't they",
+            "distractors": [
+              "weren't they",
+              "haven't they",
+              "don't they"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-question-tags-8",
+            "text": "You can swim, can't you?",
+            "translation": "Ты ведь умеешь плавать?",
+            "focus": "can't you",
+            "distractors": [
+              "don't you",
+              "isn't it"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "tag",
+          "do",
+          "be",
+          "have",
+          "shall"
+        ]
+      }
+    },
+    {
+      "row": 13,
+      "label": "So do I, neither can she",
+      "lesson": {
+        "id": "b1-so-neither",
+        "level": "b1",
+        "title": "Согласие с помощью So do I и Neither have I",
+        "summary": "«Я тоже» после утверждения: so + вспомогательный глагол + подлежащее (So do I, So was she). «Я тоже не» после отрицания: neither или nor + вспомогательный глагол + подлежащее (Neither have I). Вспомогательный глагол выбирают по первой фразе. В разговоре также Me too и Me neither.",
+        "pattern": [
+          "утверждение: so + вспомогательный глагол + подлежащее: I'm tired. – So am I.",
+          "отрицание: neither/nor + вспомогательный глагол + подлежащее: I haven't. – Neither have I.",
+          "возражение: Oh, I am. / Oh, I don't."
+        ],
+        "body": [
+          "Если вы соглашаетесь с фразой и хотите сказать, что она верна и для вас или для кого-то ещё, по-русски достаточно сказать «я тоже». В английском для этого есть короткая конструкция с обратным порядком слов: so + вспомогательный глагол + подлежащее. I'm really tired. – So am I (Я ужасно устал. – Я тоже). We were at the concert last night. – So was I. Если в первой фразе нет вспомогательного глагола, берут do, does или did: I love Italian food. – So do I (Я обожаю итальянскую кухню. – Я тоже). My parents live in the country. – So does my sister (Мои родители живут за городом. – Моя сестра тоже). Значит, вспомогательный глагол должен подходить и к первой фразе, и к новому подлежащему: So does my sister, но So do I. Подлежащее стоит в конце: So am I, а не So I am (это значит другое, удивление: «и правда, точно»).",
+          "Для «я тоже не» берут neither (произносится ˈnaɪðə или ˈniːðə, со звонким th, а не з) или чуть официальнее nor, снова со вспомогательным глаголом и подлежащим: I haven't seen that film. – Neither have I (Я не смотрел этот фильм. – Я тоже не смотрел). She can't drive, and neither can her sister. Глагол после neither утвердительный, потому что отрицание уже в самом neither; Neither haven't I содержит двойное отрицание и неправилен. В русском «я тоже не смотрел» отрицание «не» стоит при глаголе, и его хочется перенести в английский, но в английском отрицание уже есть в neither. Частая ошибка: So have I после отрицательной фразы. Русское «я тоже» годится и после утверждения, и после отрицания, а so подходит только после утверждения.",
+          "В разговорной речи часто звучат краткие формы Me too (я тоже) и Me neither (я тоже нет): I don't like coffee. – Me neither. Me too после отрицательной фразы неправильно, а Me also (по образцу «я также») в ответ не говорят никогда. В американском английском в разговоре слышно и Me either. Чтобы возразить, используют подлежащее + вспомогательный глагол, обычно с Oh в начале и с ударением на глаголе: I'm not hungry. – Oh, I am (Я не хочу есть. – А я хочу). I love horror films. – Oh, I don't. В конце фразы вспомогательный глагол не сокращается: Oh, I am, а не Oh, I'm."
+        ],
+        "examples": [
+          {
+            "id": "b1-so-neither-1",
+            "text": "I love Italian food. – So do I.",
+            "translation": "Я обожаю итальянскую кухню. – Я тоже.",
+            "focus": "do",
+            "distractors": [
+              "am",
+              "love",
+              "does"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-so-neither-2",
+            "text": "I'm really tired. – So am I.",
+            "translation": "Я ужасно устал. – Я тоже.",
+            "focus": "am",
+            "distractors": [
+              "do",
+              "have",
+              "is"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-so-neither-3",
+            "text": "I haven't seen that film. – Neither have I.",
+            "translation": "Я не смотрел этот фильм. – Я тоже не смотрел.",
+            "focus": "Neither have I",
+            "distractors": [
+              "So have I",
+              "Neither I have",
+              "Neither do I"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-so-neither-4",
+            "text": "She can't drive, and neither can her sister.",
+            "translation": "Она не умеет водить машину, и её сестра тоже.",
+            "focus": "neither can her sister",
+            "distractors": [
+              "neither her sister can",
+              "so can her sister",
+              "neither does her sister"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-so-neither-5",
+            "text": "We were at the concert last night. – So was I.",
+            "translation": "Мы вчера вечером были на концерте. – Я тоже.",
+            "focus": "was",
+            "distractors": [
+              "were",
+              "did",
+              "am"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-so-neither-6",
+            "text": "I don't like coffee. – Me neither.",
+            "translation": "Я не люблю кофе. – Я тоже нет.",
+            "focus": "neither",
+            "distractors": [
+              "too",
+              "also"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-so-neither-7",
+            "text": "I'm not hungry. – Oh, I am. I'm starving.",
+            "translation": "Я не хочу есть. – А я хочу. Умираю с голоду.",
+            "focus": "I am",
+            "distractors": [
+              "I'm",
+              "so am I",
+              "neither am I"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-so-neither-8",
+            "text": "My parents live in the country. – So does my sister.",
+            "translation": "Мои родители живут за городом. – Моя сестра тоже.",
+            "focus": "does",
+            "distractors": [
+              "do",
+              "lives",
+              "is"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "so",
+          "neither",
+          "nor",
+          "too"
+        ]
+      }
+    },
+    {
+      "row": 14,
+      "label": "Неограничительные придаточные: my brother, who lives in Leeds",
+      "lesson": {
+        "id": "b1-relative-non-defining",
+        "level": "b1",
+        "title": "Неограничительные придаточные: my brother, who lives in Leeds",
+        "summary": "Неограничительное придаточное (non-defining relative clause) сообщает дополнительные сведения и выделяется запятыми. Оно начинается с who, which, whose, where или when, никогда с that, и относительное местоимение нельзя опустить. Which может относиться ко всему предложению.",
+        "pattern": [
+          "существительное + , who/which/whose/where/when + пояснение + , ...: My brother, who lives in Leeds, is a nurse.",
+          "предложение + , which + ...: He passed, which surprised everybody.",
+          "в официальном стиле: предлог + whom/which: the manager, to whom I spoke"
+        ],
+        "body": [
+          "В английском есть два вида определительных придаточных. Ограничительные (defining relative clauses) вы уже знаете: они показывают, кого или что вы имеете в виду, как в the man who lives next door. Неограничительные (non-defining relative clauses) только добавляют сведения о том, кто и так понятен: My brother, who lives in Leeds, is a nurse (Мой брат, который живёт в Лидсе, работает медбратом). Если убрать такое придаточное, предложение останется полным и понятным. Оно всегда выделяется запятыми (в конце предложения достаточно одной), а в речи вокруг него делают небольшие паузы. В русском запятая стоит перед любым «который»; в английском запятые есть только у этого вида придаточных, и они меняют смысл. My sister who lives in Spain без запятых значит, что у вас несколько сестёр и вы говорите о той, что в Испании; My sister, who lives in Spain, с запятыми значит, что сестра одна и вы мимоходом сообщаете, где она живёт.",
+          "Относительные слова: who для людей, which для вещей и животных, whose (чей, у которого) для принадлежности, where (где) для мест и when (когда) для времени: We stayed at the Grand Hotel, which was right by the sea. Anna, whose husband is a chef, runs a small café. We went back to York, where we first met. I'll see you on Friday, when I'm back from Paris. Два правила отличают эти придаточные от ограничительных: that здесь невозможно, и относительное слово никогда не опускается, даже если оно дополнение: Mr Hall, who I met yesterday, teaches maths. Не путайте whose с who's (who is): они звучат одинаково.",
+          "Which может относиться и ко всему предыдущему предложению, там, где по-русски говорят «что»: He passed his driving test, which surprised everybody (Он сдал на права, что всех удивило). Русское «что» подталкивает к what, но по-английски это неправильно. В официальном английском для людей в роли дополнения вместо who ставят whom, особенно сразу после предлога: The manager, to whom I spoke on Monday, was very helpful. Это похоже на русское «с которым», где предлог тоже стоит перед местоимением. В повседневной речи предлог лучше перенести в конец и взять who: The manager, who I spoke to on Monday, was very helpful. После предлога возможны только whom или which (или whose + существительное: in whose house), но никогда who или that."
+        ],
+        "examples": [
+          {
+            "id": "b1-relative-non-defining-1",
+            "text": "My brother, who lives in Leeds, is a nurse.",
+            "translation": "Мой брат, который живёт в Лидсе, работает медбратом.",
+            "focus": "who",
+            "distractors": [
+              "that",
+              "which",
+              "what"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-relative-non-defining-2",
+            "text": "We stayed at the Grand Hotel, which was right by the sea.",
+            "translation": "Мы останавливались в «Гранд-отеле», который стоял прямо у моря.",
+            "focus": "which",
+            "distractors": [
+              "that",
+              "what",
+              "where"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-relative-non-defining-3",
+            "text": "He passed his driving test, which surprised everybody.",
+            "translation": "Он сдал на права, что всех удивило.",
+            "focus": "which",
+            "distractors": [
+              "what",
+              "that",
+              "it"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-relative-non-defining-4",
+            "text": "Anna, whose husband is a chef, runs a small café.",
+            "translation": "Анна, у которой муж повар, держит небольшое кафе.",
+            "focus": "whose",
+            "distractors": [
+              "who's",
+              "who",
+              "her"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-relative-non-defining-5",
+            "text": "We went back to York, where we first met.",
+            "translation": "Мы вернулись в Йорк, где когда-то познакомились.",
+            "focus": "where",
+            "distractors": [
+              "which",
+              "that",
+              "when"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-relative-non-defining-6",
+            "text": "I'll see you on Friday, when I'm back from Paris.",
+            "translation": "Увидимся в пятницу, когда я вернусь из Парижа.",
+            "focus": "when",
+            "distractors": [
+              "that",
+              "which",
+              "where"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-relative-non-defining-7",
+            "text": "Mr Hall, who I met yesterday, teaches maths.",
+            "translation": "Мистер Холл, с которым я вчера познакомился, преподаёт математику.",
+            "focus": "who",
+            "distractors": [
+              "that",
+              "what"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-relative-non-defining-8",
+            "text": "The manager, to whom I spoke on Monday, was very helpful.",
+            "translation": "Управляющий, с которым я говорил в понедельник, очень мне помог.",
+            "focus": "whom",
+            "distractors": [
+              "who",
+              "that",
+              "which"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "who",
+          "which",
+          "whose",
+          "where",
+          "when",
+          "whom"
+        ]
+      }
+    },
+    {
+      "row": 15,
+      "label": "must be, might be, can't be",
+      "lesson": {
+        "id": "b1-deduction-present",
+        "level": "b1",
+        "title": "Предположения о настоящем: must be, might be, can't be",
+        "summary": "Must значит, что вы уверены: так и есть; can't значит, что вы уверены: так быть не может (не mustn't). Might, may и could значат «может быть». После них стоит начальная форма глагола, часто be или be + -ing: He must be working.",
+        "pattern": [
+          "must + начальная форма: точно правда: You must be tired.",
+          "can't + начальная форма: точно неправда: That can't be Tom.",
+          "might/may/could + начальная форма, также be + -ing: He might be at the gym. He must be working."
+        ],
+        "body": [
+          "Модальные глаголы (modal verbs) must, can't, might, may и could выражают не только долг или умение, но и то, насколько вы уверены в предположении. Must значит: по обстоятельствам я делаю вывод, что это так. You've been travelling all day. You must be tired (Ты весь день в дороге. Ты, должно быть, устал). He's got a huge house. He must earn a lot of money (Он, должно быть, много зарабатывает). Это соответствует русским «должно быть», «наверняка». Might, may и could, напротив, значат «может быть, возможно»: Someone's at the door. It might be the postman (Может быть, это почтальон). She could be in the garden. В этом значении can не подходит, хотя по-русски так и говорят: «это может быть почтальон». It can be the postman неправильно.",
+          "Противоположность must здесь не mustn't, а can't (не может быть): That can't be Tom. He's in Australia this week (Это не может быть Том. Он на этой неделе в Австралии). She can't be hungry. She's just had lunch. Mustn't значит «нельзя», это запрет, и для предположения он не подходит. Не переводите русское «он не должен быть дома» дословно через mustn't: если вы уверены, что его нет дома, говорят He can't be at home. Если вы уверены, что что-то неправда, просто скажите can't, как по-русски «не может быть». Если вы просто не уверены, берите might not или may not (может быть, не): He might not be at home.",
+          "После модального глагола стоит начальная форма, чаще всего be. Если речь о том, что происходит прямо сейчас, берут be + -ing: Don't phone him now. He must be working (Не звони ему сейчас. Он наверняка работает). В русском для этого хватает простого «работает», а He must work поняли бы здесь как обязанность (он должен работать). Так же: She might be sleeping, They can't be waiting for us. Начальная форма без be + -ing подходит для предположений о состояниях и привычках: He must earn a lot of money. Предположения о прошлом (must have been) будут в отдельном уроке."
+        ],
+        "examples": [
+          {
+            "id": "b1-deduction-present-1",
+            "text": "You've been travelling all day. You must be tired.",
+            "translation": "Ты весь день в дороге. Ты, должно быть, устал.",
+            "focus": "must",
+            "distractors": [
+              "mustn't",
+              "can't"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-deduction-present-2",
+            "text": "That can't be Tom. He's in Australia this week.",
+            "translation": "Это не может быть Том. Он на этой неделе в Австралии.",
+            "focus": "can't",
+            "distractors": [
+              "mustn't",
+              "must",
+              "doesn't have to"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-deduction-present-3",
+            "text": "Someone's at the door. I'm not sure, but it might be the postman.",
+            "translation": "Кто-то пришёл. Я не уверен, но, может быть, это почтальон.",
+            "focus": "might",
+            "distractors": [
+              "must",
+              "can",
+              "mustn't"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-deduction-present-4",
+            "text": "Don't phone him now. He must be working.",
+            "translation": "Не звони ему сейчас. Он наверняка работает.",
+            "focus": "be working",
+            "distractors": [
+              "be work",
+              "working",
+              "is working"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-deduction-present-5",
+            "text": "I don't know where Lisa is. She could be in the garden.",
+            "translation": "Не знаю, где Лиза. Может быть, она в саду.",
+            "focus": "could",
+            "distractors": [
+              "can",
+              "mustn't"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-deduction-present-6",
+            "text": "He's got a huge house and three cars. He must earn a lot of money.",
+            "translation": "У него огромный дом и три машины. Он, должно быть, много зарабатывает.",
+            "focus": "must",
+            "distractors": [
+              "can't",
+              "mustn't"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-deduction-present-7",
+            "text": "She can't be hungry. She's just had lunch.",
+            "translation": "Не может быть, чтобы она была голодна. Она только что пообедала.",
+            "focus": "can't",
+            "distractors": [
+              "mustn't",
+              "must not to",
+              "doesn't must"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "must",
+          "might",
+          "may",
+          "could",
+          "can"
+        ]
+      }
+    },
+    {
+      "row": 16,
+      "label": "must have, should have, could have",
+      "lesson": {
+        "id": "b1-modals-past",
+        "level": "b1",
+        "title": "Модальные глаголы о прошлом: must have, should have, could have",
+        "summary": "Модальный глагол + have + причастие прошедшего времени говорит о прошлом: must, can't, might и could have для предположений (She must have forgotten), should и shouldn't have для упрёка и сожаления (You should have told me), could have ещё и о том, что было возможно, но не случилось.",
+        "pattern": [
+          "must/can't/might/could have + причастие прошедшего времени: предположение о прошлом",
+          "should/shouldn't have + причастие прошедшего времени: упрёк или сожаление",
+          "could have + причастие: было возможно, но не случилось; в речи could've, should've, никогда could of, should of"
+        ],
+        "body": [
+          "У модальных глаголов нет своего прошедшего времени для предположений. Чтобы говорить о прошлом, после модального глагола ставят have и причастие прошедшего времени (past participle, например gone, seen, forgotten). В русском прошлое показывает сам смысловой глагол (должно быть, заблудилась), а в английском модальный глагол остаётся прежним, и на прошлое указывает have + причастие прошедшего времени. Степени уверенности те же, что и в настоящем. Must have значит: я уверен, что так было. Emma isn't here yet. She must have got lost (Эммы ещё нет. Она, должно быть, заблудилась). Can't have значит: так быть не могло. He can't have seen us. He didn't even say hello (Он не мог нас видеть). Might have, may have и could have значат: может быть, это случилось. They might have missed the train (Может быть, они опоздали на поезд). Как и в настоящем, mustn't have здесь неправильно; противоположность must have – can't have.",
+          "Should have + причастие прошедшего времени говорит, что было бы правильно что-то сделать, но этого не случилось. Это упрёк другим или сожаление о себе: You should have told me you were ill (Надо было сказать мне, что ты болеешь). I shouldn't have eaten so much cake (Не надо было мне есть столько торта). По-русски для этого говорят «надо было», «следовало бы» или «зря я...»; в английском хватает should have, но главное здесь – правильное причастие: should have eaten, а не should have eat или should have ate.",
+          "Could have + причастие прошедшего времени может также означать, что что-то было возможно, но не произошло: We could have walked, but we took a taxi (Мы могли бы пойти пешком, но взяли такси). Русское «мог бы» о прошлом как раз и передаётся через could have. В речи have почти всегда сокращается: should've, could've, must've, произносится примерно ˈʃʊdəv, ˈkʊdəv, ˈmʌstəv. Поскольку это звучит как should of, даже носители языка иногда так и пишут; но это всегда ошибка. Пишут should have или should've."
+        ],
+        "examples": [
+          {
+            "id": "b1-modals-past-1",
+            "text": "Emma isn't here yet. She must have got lost.",
+            "translation": "Эммы ещё нет. Она, должно быть, заблудилась.",
+            "focus": "must have got",
+            "distractors": [
+              "must got",
+              "must have get",
+              "must be got"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-modals-past-2",
+            "text": "You should have told me you were ill.",
+            "translation": "Надо было сказать мне, что ты болеешь.",
+            "focus": "should have",
+            "distractors": [
+              "should of",
+              "should had",
+              "had should"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-modals-past-3",
+            "text": "He can't have seen us. He didn't even say hello.",
+            "translation": "Он не мог нас видеть. Он даже не поздоровался.",
+            "focus": "can't have seen",
+            "distractors": [
+              "can't saw",
+              "can't seen",
+              "can't had seen"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-modals-past-4",
+            "text": "We could have walked, but we took a taxi.",
+            "translation": "Мы могли бы пойти пешком, но взяли такси.",
+            "focus": "could have walked",
+            "distractors": [
+              "could walked",
+              "can have walked",
+              "could has walked"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-modals-past-5",
+            "text": "I shouldn't have eaten so much cake.",
+            "translation": "Не надо было мне есть столько торта.",
+            "focus": "shouldn't have eaten",
+            "distractors": [
+              "shouldn't have ate",
+              "shouldn't had eaten",
+              "mustn't have eaten"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-modals-past-6",
+            "text": "They might have missed the train. Let's wait a bit longer.",
+            "translation": "Может быть, они опоздали на поезд. Давай подождём ещё немного.",
+            "focus": "might have missed",
+            "distractors": [
+              "might missed",
+              "might have miss",
+              "may missed"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-modals-past-7",
+            "text": "The lights are on. Somebody must have forgotten to switch them off.",
+            "translation": "Свет горит. Должно быть, кто-то забыл его выключить.",
+            "focus": "must have",
+            "distractors": [
+              "must",
+              "can have",
+              "must has"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "must",
+          "should",
+          "could",
+          "might",
+          "have"
+        ]
+      }
+    },
+    {
+      "row": 17,
+      "label": "I wish I had more time",
+      "lesson": {
+        "id": "b1-wish",
+        "level": "b1",
+        "title": "Желания и сожаления: I wish I had more time",
+        "summary": "После I wish или If only время сдвигается назад: Past Simple для желаний о настоящем (I wish I knew), Past Perfect для сожалений о прошлом (I wish I hadn't said that), would для недовольства другими (I wish you would stop). I wish I could... значит «жаль, что я не могу».",
+        "pattern": [
+          "настоящее: I wish / If only + Past Simple: I wish I knew. I wish I could swim.",
+          "прошлое: I wish / If only + Past Perfect: I wish I hadn't said that.",
+          "недовольство другими: I wish + человек + would: I wish you would stop."
+        ],
+        "body": [
+          "С I wish или более сильным If only (если бы только) вы говорите, что действительность должна быть другой. По-русски это обычно «жаль, что...» или «если бы...» с частицей «бы» и формой прошедшего времени (если бы у нас было больше времени). В английском тоже берут прошедшую форму: время сдвигается на шаг назад. Если речь о настоящем, ставят Past Simple: I wish I knew the answer (Жаль, что я не знаю ответа). If only we had more time! (Если бы только у нас было больше времени!). Обратите внимание: «жаль, что не знаю» с отрицанием соответствует утвердительному I wish I knew. Для умений берут could: I wish I could speak Japanese (Жаль, что я не говорю по-японски). Типичная ошибка: настоящее время, как в I wish I know; после wish в желаниях о настоящем всегда стоит прошедшая форма. После I и he/she/it в строгом литературном английском ставят were: I wish I were taller (Жаль, что я не выше ростом). В повседневной речи так же часто слышно was: I wish I was taller.",
+          "Если вы жалеете о том, что уже случилось, время сдвигается ещё дальше, в Past Perfect (had + причастие прошедшего времени): I wish I hadn't said that (Зря я это сказал). If only I had listened to my mother! (Если бы я только послушался маму!). В русском «если бы я послушался» может относиться и к настоящему, и к прошлому; в английском прошлое всегда выражают через had, а не через would have. I wish I would have listened иногда слышно, но это считается ошибкой.",
+          "I wish + человек + would говорят, когда вас раздражает чужое поведение и вы хотите, чтобы человек изменился: I wish you would stop interrupting me (Хоть бы ты перестал меня перебивать). Звучит это часто заметно раздражённо. Можно сказать так и о погоде: I wish it would stop raining. С I в роли подлежащего would не подходит, ведь своё поведение вы можете изменить сами; тогда говорят I wish I could. А пожелания кому-то на будущее, русское «желаю», выражают через hope: I hope you have a good time (Желаю хорошо провести время), а не I wish you have a good time. Русское «желаю тебе...» подталкивает к wish, но после wish в таком пожелании стоит существительное: I wish you a happy birthday (Желаю тебе счастливого дня рождения)."
+        ],
+        "examples": [
+          {
+            "id": "b1-wish-1",
+            "text": "I wish I knew the answer.",
+            "translation": "Жаль, что я не знаю ответа.",
+            "focus": "knew",
+            "distractors": [
+              "know",
+              "would know",
+              "will know"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-wish-2",
+            "text": "I wish I hadn't said that.",
+            "translation": "Зря я это сказал.",
+            "focus": "hadn't said",
+            "distractors": [
+              "didn't say",
+              "wouldn't say",
+              "haven't said"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-wish-3",
+            "text": "I wish you would stop interrupting me.",
+            "translation": "Хоть бы ты перестал меня перебивать.",
+            "focus": "would stop",
+            "distractors": [
+              "will stop",
+              "stop",
+              "are stopping"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-wish-4",
+            "text": "If only we had more time!",
+            "translation": "Если бы только у нас было больше времени!",
+            "focus": "had",
+            "distractors": [
+              "have",
+              "would have",
+              "will have"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-wish-5",
+            "text": "I wish I could speak Japanese.",
+            "translation": "Жаль, что я не говорю по-японски.",
+            "focus": "could",
+            "distractors": [
+              "can",
+              "would can",
+              "will"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-wish-6",
+            "text": "I wish I were taller.",
+            "translation": "Жаль, что я не выше ростом.",
+            "focus": "were",
+            "distractors": [
+              "am",
+              "will be",
+              "would be"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-wish-7",
+            "text": "If only I had listened to my mother!",
+            "translation": "Если бы я только послушался маму!",
+            "focus": "had listened",
+            "distractors": [
+              "have listened",
+              "would have listened",
+              "will listen"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-wish-8",
+            "text": "I wish it wasn't raining.",
+            "translation": "Жаль, что идёт дождь.",
+            "focus": "wasn't raining",
+            "distractors": [
+              "isn't raining",
+              "won't rain",
+              "doesn't rain"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "wish",
+          "if",
+          "only",
+          "would",
+          "could"
+        ]
+      }
+    },
+    {
+      "row": 18,
+      "label": "I want you to come",
+      "lesson": {
+        "id": "b1-verb-object-to",
+        "level": "b1",
+        "title": "Глагол + дополнение + to: I want you to come",
+        "summary": "После want, ask, tell, expect, would like, allow, advise и remind идёт дополнение + to + инфинитив: I want you to help me, а не I want that you help me. После make и let идёт начальная форма без to (She made me laugh), help бывает и с to, и без него.",
+        "pattern": [
+          "want/ask/tell/expect/allow/advise/remind/would like + дополнение + to + инфинитив",
+          "make/let + дополнение + начальная форма без to: She made me laugh. They let us go.",
+          "help + дополнение + (to) + инфинитив; be allowed to + инфинитив"
+        ],
+        "body": [
+          "Если вы хотите, чтобы что-то сделал другой человек, по-русски говорят «я хочу, чтобы ты мне помог». В английском придаточного с that здесь нет, есть короткая конструкция: want + человек + to + инфинитив. I want you to help me (Я хочу, чтобы ты мне помог). Would you like me to open the window? (Хочешь, я открою окно? Дословно: «Хочешь, чтобы я открыл окно?»). I want that you help me – одна из самых частых ошибок русскоговорящих, и британцу она сразу режет слух. Человек стоит в роли дополнения, поэтому me, him, her, us, them, а не I или he.",
+          "Так же устроены многие глаголы, которыми побуждают кого-то к действию: ask (просить: She asked me to lock the door), tell (велеть: He told us to wait), expect (ожидать: We expect you to be on time), allow (разрешать: They don't allow people to smoke here), advise (советовать: The doctor advised me to drink more water) и remind (напоминать): Can you remind me to buy some milk? (Можешь напомнить мне купить молока?) В страдательном залоге «разрешать» превращается в be allowed to: We aren't allowed to use our mobiles in class (Нам нельзя пользоваться мобильниками на уроках). Это обычный перевод русских «можно» и «нельзя», когда речь идёт о разрешении.",
+          "У двух важных глаголов нет to: make (заставлять, вызывать) и let (позволять, отпускать). The film made me cry (Этот фильм довёл меня до слёз). My parents didn't let me stay out late (Родители не разрешали мне гулять допоздна). Made me to cry и let me to stay неправильно. После help to можно поставить или опустить; без to в повседневной речи чаще: Could you help me carry these bags? или help me to carry. Обратите внимание: let значит «разрешать»; для «попросить кого-то сделать что-то для вас», например в парикмахерской, есть отдельная конструкция с have, о ней пойдёт речь в другом уроке."
+        ],
+        "examples": [
+          {
+            "id": "b1-verb-object-to-1",
+            "text": "I want you to help me.",
+            "translation": "Я хочу, чтобы ты мне помог.",
+            "focus": "you to help",
+            "distractors": [
+              "that you help",
+              "you help",
+              "you helping"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-verb-object-to-2",
+            "text": "My parents didn't let me stay out late.",
+            "translation": "Родители не разрешали мне гулять допоздна.",
+            "focus": "let me stay",
+            "distractors": [
+              "let me to stay",
+              "let me staying",
+              "let that I stay"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-verb-object-to-3",
+            "text": "The film made me cry.",
+            "translation": "Этот фильм довёл меня до слёз.",
+            "focus": "made me cry",
+            "distractors": [
+              "made me to cry",
+              "made me crying",
+              "made that I cry"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-verb-object-to-4",
+            "text": "She asked me to lock the door.",
+            "translation": "Она попросила меня запереть дверь.",
+            "focus": "to lock",
+            "distractors": [
+              "lock",
+              "that I lock",
+              "locking"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-verb-object-to-5",
+            "text": "Can you remind me to buy some milk?",
+            "translation": "Можешь напомнить мне купить молока?",
+            "focus": "to buy",
+            "distractors": [
+              "buy",
+              "buying",
+              "that I buy"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-verb-object-to-6",
+            "text": "Would you like me to open the window?",
+            "translation": "Хочешь, я открою окно?",
+            "focus": "me to open",
+            "distractors": [
+              "that I open",
+              "me open",
+              "I open"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-verb-object-to-7",
+            "text": "We aren't allowed to use our mobiles in class.",
+            "translation": "Нам нельзя пользоваться мобильниками на уроках.",
+            "focus": "allowed to use",
+            "distractors": [
+              "allowed use",
+              "allowed using",
+              "let to use"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-verb-object-to-8",
+            "text": "Could you help me carry these bags?",
+            "translation": "Не мог бы ты помочь мне донести эти сумки?",
+            "focus": "carry",
+            "distractors": [
+              "carrying",
+              "carried",
+              "for carry"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "want",
+          "ask",
+          "tell",
+          "expect",
+          "allow",
+          "advise",
+          "remind",
+          "make",
+          "let",
+          "help"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,1444 @@
+{
+  "level": {
+    "id": "b2"
+  },
+  "rows": [
+    {
+      "row": 1,
+      "label": "A passiva de estado com sein (Die Tür ist geöffnet.) e a passiva de processo com werden",
+      "lesson": {
+        "id": "b2-zustandspassiv",
+        "level": "b2",
+        "title": "A passiva de estado: Die Tür ist geöffnet",
+        "summary": "A passiva de estado (Zustandspassiv) forma-se com sein e o particípio passado e descreve o resultado de uma ação, como «estar» + particípio em português. A passiva de processo com werden descreve a própria ação.",
+        "pattern": [
+          "Subjekt + sein + ... + Partizip II",
+          "Die Tür ist geöffnet. / Die Tür wird geöffnet."
+        ],
+        "body": [
+          "O alemão tem dois tipos de voz passiva. A passiva de processo (Vorgangspassiv) forma-se com werden e descreve algo que está a acontecer: Die Tür wird geöffnet quer dizer que alguém está a abrir a porta neste momento. A passiva de estado (Zustandspassiv) forma-se com sein e o particípio passado (Partizip II): Die Tür ist geöffnet quer dizer que a porta está aberta, como resultado de algo que se fez antes. A forma de sein fica em segunda posição e o particípio vai para o fim, como em qualquer frase alemã com um verbo em duas partes.",
+          "A passiva de estado usa-se sobretudo em dois tempos: o presente (ist geöffnet) e o Präteritum, o passado simples alemão (war geöffnet). Palavras como schon, noch ou seit acht Uhr são típicas, porque descrevem um estado. Só funciona com verbos cuja ação deixa um resultado duradouro: öffnen, schließen, reparieren, reservieren, putzen, kochen. Aqui o particípio não leva terminação, porque faz parte do predicado, tal como o adjetivo em Die Tür ist offen. Atenção: em português o particípio concorda («as janelas estão limpas»), em alemão não (Die Fenster sind schon geputzt).",
+          "A diferença entre «ser» e «estar» ajuda-te: onde dirias «a loja está aberta», o alemão usa sein; onde dirias «a estrada está a ser reparada» ou uma passiva com «ser», usa werden. Não te deixes enganar pela forma: ist parece «é», mas aqui corresponde a «está». O agente com von (o «por» da passiva portuguesa) vai quase sempre com a passiva de werden, como no exemplo de contraste Die Straße wird von einer Baufirma repariert: as obras ainda estão a decorrer.",
+          "No segundo exemplo de contraste, Das Auto ist gestern repariert worden, vês a passiva de werden no Perfekt (o passado composto alemão, formado com haben ou sein): ist ... repariert worden. Aqui ist pertence ao Perfekt, e worden mostra que se trata de uma ação que aconteceu ontem, como «foi reparado» em português. Sem worden, a frase só descreveria um estado. Cuidado: na passiva escreve-se worden, não geworden."
+        ],
+        "examples": [
+          {
+            "id": "b2-zustandspassiv-1",
+            "text": "Das Geschäft ist seit acht Uhr geöffnet.",
+            "translation": "A loja está aberta desde as oito horas.",
+            "focus": "ist",
+            "distractors": [
+              "sind",
+              "werden",
+              "bist"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-zustandspassiv-2",
+            "text": "Die Fenster sind schon geputzt.",
+            "translation": "As janelas já estão limpas.",
+            "focus": "sind",
+            "distractors": [
+              "haben",
+              "ist",
+              "seid"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-zustandspassiv-3",
+            "text": "Der Tisch ist für zwei Personen reserviert.",
+            "translation": "A mesa está reservada para duas pessoas.",
+            "focus": "reserviert",
+            "distractors": [
+              "reservieren",
+              "reservierte",
+              "reservierst"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-zustandspassiv-4",
+            "text": "Die Straße wird von einer Baufirma repariert.",
+            "translation": "A estrada está a ser reparada por uma empresa de construção.",
+            "focus": "wird",
+            "distractors": [
+              "werden",
+              "hat",
+              "wirst"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-zustandspassiv-5",
+            "text": "Als wir ankamen, war das Essen schon gekocht.",
+            "translation": "Quando chegámos, a comida já estava feita.",
+            "focus": "war",
+            "distractors": [
+              "wart",
+              "waren",
+              "ist"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-zustandspassiv-6",
+            "text": "Das Auto ist gestern repariert worden.",
+            "translation": "O carro foi reparado ontem.",
+            "focus": "worden",
+            "distractors": [
+              "geworden",
+              "wurde",
+              "werden"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "sein",
+          "werden"
+        ]
+      }
+    },
+    {
+      "row": 2,
+      "label": "Alternativas à passiva: man, sich lassen, -bar, sein + zu",
+      "lesson": {
+        "id": "b2-passive-alternatives",
+        "level": "b2",
+        "title": "Alternativas à passiva: man, sich lassen, -bar, sein + zu",
+        "summary": "Em vez da passiva com werden, o alemão usa muitas vezes man, sich lassen + infinitivo, adjetivos em -bar ou sein + zu + infinitivo.",
+        "pattern": [
+          "man + Verb (3.ª pessoa do singular)",
+          "Subjekt + lässt sich + ... + Infinitiv",
+          "Subjekt + ist + ... + zu + Infinitiv"
+        ],
+        "body": [
+          "A passiva com werden soa muitas vezes formal, por isso o alemão usa alternativas, tanto na fala como na escrita. A mais simples é man com um verbo na ativa: Hier spricht man Deutsch (Aqui fala-se alemão). Man faz o papel do «se» impessoal português, ou da 3.ª pessoa do plural («dizem», «vendem»). Está sempre no nominativo e o verbo vai na 3.ª pessoa do singular. Como o alemão não pode omitir o sujeito, man não pode desaparecer: «fala-se alemão» nunca é só spricht Deutsch.",
+          "Para dizer que algo se pode fazer, tens três opções. Sich lassen + infinitivo: Das Fenster lässt sich leicht öffnen (A janela abre-se facilmente). Um adjetivo em -bar, formado a partir de verbos transitivos (verbos com complemento direto, no acusativo): lesbar, trinkbar, machbar (Diese Schrift ist kaum lesbar). Funciona como o sufixo português -vel: legível, potável, realizável. Sein + zu + infinitivo: Das Problem ist leicht zu lösen (O problema é fácil de resolver). As três querem dizer mais ou menos kann ... werden, «pode ser + particípio».",
+          "Sein + zu + infinitivo tem um segundo sentido: algo deve ou tem de ser feito. Der Antrag ist bis Freitag abzugeben quer dizer que o requerimento tem de ser entregue até sexta-feira. É o contexto que diz qual é o sentido; em instruções, regras e avisos costuma exprimir obrigação, como «é para + infinitivo» ou «deve ser + particípio» em português. Com os verbos separáveis, zu fica entre o prefixo e a raiz e escreve-se tudo junto: abzugeben, anzumelden. Um erro frequente é zu abgeben.",
+          "No exemplo de contraste Ich lasse das Fahrrad reparieren não há sich. Aqui lassen quer dizer pôr outra pessoa a fazer algo, como «mandar arranjar» em português: não sou eu que arranjo a bicicleta. Lässt sich, sem ninguém a encarregar outra pessoa do trabalho, só diz que algo é possível: Das Fahrrad lässt sich reparieren (A bicicleta pode ser arranjada)."
+        ],
+        "examples": [
+          {
+            "id": "b2-passive-alternatives-1",
+            "text": "Hier spricht man Deutsch.",
+            "translation": "Aqui fala-se alemão.",
+            "focus": "man",
+            "distractors": [
+              "es",
+              "sich",
+              "wird"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-passive-alternatives-2",
+            "text": "Das Fenster lässt sich leicht öffnen.",
+            "translation": "A janela abre-se facilmente.",
+            "focus": "lässt sich",
+            "distractors": [
+              "lässt es",
+              "wird sich",
+              "ist sich"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-passive-alternatives-3",
+            "text": "Diese Schrift ist kaum lesbar.",
+            "translation": "Esta letra é quase ilegível.",
+            "focus": "lesbar",
+            "distractors": [
+              "lesend",
+              "lesbaren",
+              "lesen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-passive-alternatives-4",
+            "text": "Der Antrag ist bis Freitag abzugeben.",
+            "translation": "O requerimento tem de ser entregue até sexta-feira.",
+            "focus": "abzugeben",
+            "distractors": [
+              "zu abgeben",
+              "abgeben",
+              "abgibt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-passive-alternatives-5",
+            "text": "Die Rechnung ist sofort zu bezahlen.",
+            "translation": "A fatura deve ser paga de imediato.",
+            "focus": "zu bezahlen",
+            "distractors": [
+              "bezahlen",
+              "zu bezahlt",
+              "bezahlt zu"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-passive-alternatives-6",
+            "text": "Ich lasse das Fahrrad reparieren.",
+            "translation": "Mando arranjar a bicicleta.",
+            "focus": "lasse",
+            "distractors": [
+              "lässt",
+              "lassen",
+              "lasst"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "man",
+          "lassen",
+          "sich",
+          "sein",
+          "zu"
+        ]
+      }
+    },
+    {
+      "row": 3,
+      "label": "Konjunktiv I no discurso indireto (Er sagt, er sei krank / habe keine Zeit)",
+      "lesson": {
+        "id": "b2-konjunktiv-i",
+        "level": "b2",
+        "title": "Konjunktiv I no discurso indireto: er sei, er habe",
+        "summary": "Com o Konjunktiv I contas o que outra pessoa disse sem garantir que é verdade. É típico das notícias e dos textos oficiais: Er sagt, er sei krank.",
+        "pattern": [
+          "Er sagt, er sei / habe / komme ...",
+          "Er sagt, dass er krank sei.",
+          "Sie sagen, sie hätten ... (quando Konjunktiv I = indicativo)"
+        ],
+        "body": [
+          "O Konjunktiv I usa-se no discurso indireto (indirekte Rede): permite transmitir o que outra pessoa disse sem afirmar que é verdade. Encontra-lo nos noticiários, nos jornais e nos textos oficiais. Er sagt, er sei krank quer dizer que ele diz que está doente, mas quem o conta não o garante. O português não tem uma forma verbal própria para isto; usa expressões como «alegadamente» ou «segundo ele», ou o futuro composto que a imprensa usa para factos não confirmados («o condutor terá ido depressa demais»).",
+          "O Konjunktiv I forma-se com a raiz do infinitivo e as terminações -e, -est, -e, -en, -et, -en. Na prática, a 3.ª pessoa do singular é de longe a mais frequente: er habe, er komme, er könne, er werde. Sein é irregular: ich sei, du seist, er sei, wir seien, ihr seiet, sie seien. A conjunção dass («que») pode ser omitida, o que em português não se faz; nesse caso o verbo fica em segunda posição (Er sagt, er sei krank). Com dass, vai para o fim (Er sagt, dass er krank sei).",
+          "Quando a forma do Konjunktiv I é igual à do presente normal, o que acontece muitas vezes no plural (sie haben, wir kommen), usa-se o Konjunktiv II: Die Nachbarn behaupten, sie hätten nichts gehört. Para o passado usa-se sei ou habe com o particípio: Der Fahrer sei zu schnell gefahren. Os verbos que formam o Perfekt com sein mantêm sei, não habe. Para o futuro usa-se werde: Die Firma werde neue Stellen schaffen. Repara que o alemão não muda o tempo verbal como o português: «disse que estava doente» é er sagte, er sei krank, e não er war.",
+          "O exemplo de contraste mostra o discurso direto: Er sagte: „Ich bin heute krank.“ As palavras são citadas tal como foram ditas, entre aspas, por isso usa-se a forma normal bin. O Konjunktiv I só aparece quando relatas a frase: Er sagte, er sei heute krank. Na conversa do dia a dia, os alemães usam muitas vezes o indicativo ou o Konjunktiv II no discurso indireto, mas na escrita e nas notícias espera-se o Konjunktiv I."
+        ],
+        "examples": [
+          {
+            "id": "b2-konjunktiv-i-1",
+            "text": "Er sagt, er sei krank.",
+            "translation": "Ele diz que está doente.",
+            "focus": "sei",
+            "distractors": [
+              "seie",
+              "sein",
+              "seist"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-konjunktiv-i-2",
+            "text": "Die Ministerin erklärte, sie habe keine Zeit für Interviews.",
+            "translation": "A ministra declarou que não tinha tempo para entrevistas.",
+            "focus": "habe",
+            "distractors": [
+              "habest",
+              "habt",
+              "hättest"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-konjunktiv-i-3",
+            "text": "Der Sprecher sagte, die Firma werde bald neue Stellen schaffen.",
+            "translation": "O porta-voz disse que a empresa ia criar em breve novos postos de trabalho.",
+            "focus": "werde",
+            "distractors": [
+              "werden",
+              "wirst",
+              "würden"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-konjunktiv-i-4",
+            "text": "Die Nachbarn behaupten, sie hätten nichts gehört.",
+            "translation": "Os vizinhos afirmam que não ouviram nada.",
+            "focus": "hätten",
+            "distractors": [
+              "hättest",
+              "hättet",
+              "habt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-konjunktiv-i-5",
+            "text": "Marko meint, er könne morgen nicht kommen.",
+            "translation": "O Marko diz que amanhã não vai poder vir.",
+            "focus": "könne",
+            "distractors": [
+              "können",
+              "könnest",
+              "konnte"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-konjunktiv-i-6",
+            "text": "Die Polizei teilte mit, der Fahrer sei zu schnell gefahren.",
+            "translation": "A polícia informou que o condutor ia depressa demais.",
+            "focus": "sei",
+            "distractors": [
+              "habe",
+              "seien",
+              "sein"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-konjunktiv-i-7",
+            "text": "Er sagte: „Ich bin heute krank.“",
+            "translation": "Ele disse: «Hoje estou doente.»",
+            "focus": "bin",
+            "distractors": [
+              "sei",
+              "ist",
+              "bist"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "sein",
+          "haben",
+          "werden",
+          "können"
+        ]
+      }
+    },
+    {
+      "row": 4,
+      "label": "Particípios como adjetivos (das schlafende Kind, das gekochte Ei)",
+      "lesson": {
+        "id": "b2-participle-adjectives",
+        "level": "b2",
+        "title": "Particípios como adjetivos: das schlafende Kind, das gekochte Ei",
+        "summary": "O particípio presente (schlafend) tem sentido ativo; o particípio passado (gekocht), normalmente passivo. Antes de um nome, os dois levam as terminações do adjetivo.",
+        "pattern": [
+          "Artikel + Infinitiv + d + Endung + Nomen (das schlafende Kind)",
+          "Artikel + Partizip II + Endung + Nomen (das gekochte Ei)"
+        ],
+        "body": [
+          "O particípio presente (Partizip I) é o infinitivo mais -d: schlafen, schlafend; lachen, lachend. Tem sentido ativo e descreve algo que acontece ao mesmo tempo: das schlafende Kind é a criança que está a dormir. Lembra os adjetivos portugueses em -nte («crescente», «seguinte»), mas em alemão pode formar-se com quase todos os verbos. Em português, o normal é traduzi-lo com uma oração relativa («a criança que está a dormir»), e não com um gerúndio.",
+          "O particípio passado (Partizip II) usado como adjetivo tem normalmente um sentido passivo e concluído: das gekochte Ei é o ovo cozido, das gestohlene Fahrrad a bicicleta roubada. Funciona tal como em português. Com os verbos que formam o Perfekt com sein e descrevem uma mudança de estado ou um movimento concluído, o particípio tem sentido ativo: der angekommene Zug é o comboio que chegou.",
+          "Quando um particípio está antes de um nome, leva terminações como qualquer adjetivo: das schlafende Kind, ein schlafendes Kind, mit dem schlafenden Kind, die steigenden Preise. O português também faz concordar o particípio («ovo cozido», «bicicletas roubadas»), mas em alemão a terminação depende também do artigo e do caso, por isso o erro mais frequente é escolher a terminação errada. Lembra-te também de que o particípio presente tem sempre d: schlafende, e não schlafene.",
+          "No exemplo de contraste Das Ei ist schon gekocht, o particípio vem depois de sein, como parte do predicado. Nesse caso não leva terminação, tal como o adjetivo em Das Ei ist weich, embora em português concorde («os ovos já estão cozidos»). Só o particípio que está antes de um nome leva terminação: das gekochte Ei."
+        ],
+        "examples": [
+          {
+            "id": "b2-participle-adjectives-1",
+            "text": "Weck das schlafende Kind nicht auf!",
+            "translation": "Não acordes a criança que está a dormir!",
+            "focus": "schlafende",
+            "distractors": [
+              "geschlafene",
+              "schlafenden",
+              "schlafend"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-participle-adjectives-2",
+            "text": "Zum Frühstück esse ich gern ein gekochtes Ei.",
+            "translation": "Ao pequeno-almoço gosto de comer um ovo cozido.",
+            "focus": "gekochtes",
+            "distractors": [
+              "gekochte",
+              "gekochten",
+              "kochen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-participle-adjectives-3",
+            "text": "Die steigenden Preise machen vielen Familien Sorgen.",
+            "translation": "Os preços crescentes preocupam muitas famílias.",
+            "focus": "steigenden",
+            "distractors": [
+              "gestiegene",
+              "steigende",
+              "steigend"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-participle-adjectives-4",
+            "text": "Das gestohlene Fahrrad wurde im Park gefunden.",
+            "translation": "A bicicleta roubada foi encontrada no parque.",
+            "focus": "gestohlene",
+            "distractors": [
+              "stehlende",
+              "gestohlenen",
+              "gestohlen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-participle-adjectives-5",
+            "text": "Das Ei ist schon gekocht.",
+            "translation": "O ovo já está cozido.",
+            "focus": "gekocht",
+            "distractors": [
+              "gekochte",
+              "gekochtes",
+              "gekochten"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-participle-adjectives-6",
+            "text": "Wir sprachen mit den streikenden Arbeitern.",
+            "translation": "Falámos com os trabalhadores em greve.",
+            "focus": "streikenden",
+            "distractors": [
+              "gestreikten",
+              "streikende",
+              "streikend"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 5,
+      "label": "Grupos participiais alargados (der seit Jahren geplante Bau)",
+      "lesson": {
+        "id": "b2-extended-attribute",
+        "level": "b2",
+        "title": "Grupos participiais alargados: der seit Jahren geplante Bau",
+        "summary": "No alemão escrito, um grupo inteiro de palavras que termina num particípio pode ficar antes do nome. O mais fácil é lê-lo como uma oração relativa abreviada.",
+        "pattern": [
+          "Artikel + (Ergänzungen) + Partizip + Endung + Nomen",
+          "der seit Jahren geplante Bau = der Bau, der seit Jahren geplant ist"
+        ],
+        "body": [
+          "No alemão escrito, sobretudo nos jornais e nos textos técnicos, um grupo inteiro de palavras que descreve um nome pode ficar antes dele: der seit Jahren geplante Bau. É um grupo participial alargado (erweitertes Partizipialattribut). Entre o artigo e o nome ficam os complementos e, no fim, mesmo antes do nome, o particípio com terminação de adjetivo. O português põe toda esta informação depois do nome («a obra planeada há anos»), por isso é a ordem alemã que custa mais ao início.",
+          "A forma mais fácil de perceber estes grupos é transformá-los numa oração relativa: der seit Jahren geplante Bau equivale a der Bau, der seit Jahren geplant ist (a obra que está planeada há anos). O particípio passado costuma dar um sentido passivo (die von der Regierung beschlossenen Maßnahmen, as medidas aprovadas pelo Governo), o particípio presente um sentido ativo (der seit einer Stunde wartende Kunde, o cliente que está à espera há uma hora). Uma regra útil para ler: se depois do artigo não vem um adjetivo nem um nome, mas outras palavras (seit Jahren, von der Regierung), procura mais à frente o particípio e o nome e liga-os primeiro ao artigo.",
+          "Ao traduzir para português, o normal é pôr a informação depois do nome, com um particípio («as medidas aprovadas pelo Governo») ou com uma oração relativa («o cliente que está à espera há uma hora»). Repara na terminação do particípio: depende do artigo, do caso e do número, exatamente como nos adjetivos: der geplante Bau, mit dem wartenden Kunden, die beschlossenen Maßnahmen.",
+          "O exemplo de contraste diz o mesmo com uma oração relativa: Der Bau, der seit Jahren geplant ist, beginnt im Mai. Na oração relativa, o particípio está com sein, como parte do predicado, e não leva terminação. Na fala, a oração relativa é muito mais frequente; o grupo participial alargado é típico do alemão escrito."
+        ],
+        "examples": [
+          {
+            "id": "b2-extended-attribute-1",
+            "text": "Der seit Jahren geplante Bau beginnt im Mai.",
+            "translation": "A obra planeada há anos começa em maio.",
+            "focus": "geplante",
+            "distractors": [
+              "planende",
+              "geplanten",
+              "geplant"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-extended-attribute-2",
+            "text": "Die von der Regierung beschlossenen Maßnahmen gelten ab Montag.",
+            "translation": "As medidas aprovadas pelo Governo aplicam-se a partir de segunda-feira.",
+            "focus": "beschlossenen",
+            "distractors": [
+              "beschlossene",
+              "beschließenden",
+              "beschlossen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-extended-attribute-3",
+            "text": "Wir sprechen mit dem seit einer Stunde wartenden Kunden.",
+            "translation": "Estamos a falar com o cliente que está à espera há uma hora.",
+            "focus": "wartenden",
+            "distractors": [
+              "gewarteten",
+              "wartende",
+              "wartend"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-extended-attribute-4",
+            "text": "Das gestern im Bundestag diskutierte Gesetz ist umstritten.",
+            "translation": "A lei debatida ontem no Bundestag é polémica.",
+            "focus": "diskutierte",
+            "distractors": [
+              "diskutierende",
+              "diskutierten",
+              "diskutiert"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-extended-attribute-5",
+            "text": "Die immer stärker steigenden Mieten sind ein großes Problem.",
+            "translation": "As rendas que sobem cada vez mais depressa são um grande problema.",
+            "focus": "steigenden",
+            "distractors": [
+              "gestiegene",
+              "steigende",
+              "steigend"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-extended-attribute-6",
+            "text": "Der Bau, der seit Jahren geplant ist, beginnt im Mai.",
+            "translation": "A obra que está planeada há anos começa em maio.",
+            "focus": "geplant",
+            "distractors": [
+              "geplante",
+              "geplanten",
+              "planende"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 6,
+      "label": "Estilo nominal: transformar verbos em nomes (bei der Ankunft = als wir ankamen)",
+      "lesson": {
+        "id": "b2-nominalisation",
+        "level": "b2",
+        "title": "Estilo nominal: bei der Ankunft em vez de als wir ankamen",
+        "summary": "No alemão formal e escrito, uma oração subordinada transforma-se muitas vezes num nome com preposição: als wir ankamen passa a bei der Ankunft.",
+        "pattern": [
+          "als / wenn ... → bei + Dativ",
+          "nachdem ... → nach + Dativ, während ... → während + Genitiv",
+          "Verb + Subjekt → Nomen + Genitiv (die Ankunft des Zuges)"
+        ],
+        "body": [
+          "No alemão formal e escrito, um nome com preposição substitui muitas vezes uma oração subordinada. Chama-se a isto estilo nominal (Nominalstil): Als wir ankamen, war es dunkel passa a Bei der Ankunft war es dunkel. A frase fica mais curta, mas mais densa, por isso é típica das notícias, das cartas oficiais e dos textos técnicos. O português faz algo parecido («à chegada do comboio», «após a refeição»), embora na fala prefira «quando chegámos» ou «ao chegarmos».",
+          "Os nomes formam-se a partir dos verbos de várias maneiras. O infinitivo usado como nome é sempre neutro e escreve-se com maiúscula: das Essen, das Lesen. A terminação -ung dá nomes femininos: erhöhen, die Erhöhung; entscheiden, die Entscheidung. Outros formam-se de outra maneira e têm de ser aprendidos: ankommen, die Ankunft; abfahren, die Abfahrt; beginnen, der Beginn. O sujeito ou o complemento do verbo passa normalmente para o genitivo: der Zug kommt an transforma-se em die Ankunft des Zuges, como «a chegada do comboio» em português.",
+          "As conjunções são substituídas por preposições: als e wenn passam a bei, nachdem passa a nach, bevor passa a vor, während continua während mas pede genitivo, e weil passa a wegen. Atenção ao caso que cada preposição pede: nach dem Essen (dativo), während des Studiums (genitivo; während dem Studium ouve-se na fala, mas não é norma).",
+          "O exemplo de contraste Als wir ankamen, war es schon dunkel mostra o estilo verbal, com uma oração subordinada. Als é uma conjunção e manda o verbo para o fim da oração, enquanto bei é uma preposição seguida apenas de um nome. Não os mistures: nem als der Ankunft nem bei wir ankamen são possíveis."
+        ],
+        "examples": [
+          {
+            "id": "b2-nominalisation-1",
+            "text": "Bei der Ankunft des Zuges war es schon dunkel.",
+            "translation": "À chegada do comboio, já estava escuro.",
+            "focus": "der Ankunft",
+            "distractors": [
+              "die Ankunft",
+              "dem Ankunft",
+              "der Ankommen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-nominalisation-2",
+            "text": "Nach dem Essen machen wir einen Spaziergang.",
+            "translation": "Depois da refeição, vamos dar um passeio.",
+            "focus": "dem Essen",
+            "distractors": [
+              "der Essen",
+              "das Essen",
+              "den Essen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-nominalisation-3",
+            "text": "Wegen der Erhöhung der Preise kaufen viele Leute weniger.",
+            "translation": "Devido ao aumento dos preços, muitas pessoas compram menos.",
+            "focus": "Erhöhung",
+            "distractors": [
+              "Erhöhen",
+              "Erhöhte",
+              "Erhöhheit"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-nominalisation-4",
+            "text": "Die Entscheidung des Gerichts wird morgen erwartet.",
+            "translation": "A decisão do tribunal é esperada amanhã.",
+            "focus": "Entscheidung",
+            "distractors": [
+              "Entscheiden",
+              "Entschied",
+              "Entscheidungen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-nominalisation-5",
+            "text": "Während des Studiums arbeitete Ivana in einem Café.",
+            "translation": "Durante os estudos, a Ivana trabalhou num café.",
+            "focus": "des Studiums",
+            "distractors": [
+              "der Studium",
+              "das Studium",
+              "des Studium"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-nominalisation-6",
+            "text": "Als wir ankamen, war es schon dunkel.",
+            "translation": "Quando chegámos, já estava escuro.",
+            "focus": "Als",
+            "distractors": [
+              "Wann",
+              "Bei",
+              "Nach"
+            ],
+            "contrast": true,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "bei",
+          "nach",
+          "Ankunft",
+          "Entscheidung",
+          "Erhöhung"
+        ]
+      }
+    },
+    {
+      "row": 7,
+      "label": "Futur II e werden para suposições (Er wird schon angekommen sein.)",
+      "lesson": {
+        "id": "b2-futur-ii",
+        "level": "b2",
+        "title": "Futur II e werden para suposições: Er wird schon angekommen sein",
+        "summary": "O Futur II (werden + particípio passado + haben/sein) exprime sobretudo uma suposição sobre o passado e, menos vezes, uma ação que estará concluída num momento do futuro. Corresponde ao futuro composto português: «terá chegado».",
+        "pattern": [
+          "werden (2.ª posição) + ... + Partizip II + haben/sein",
+          "Er wird schon angekommen sein.",
+          "Sie wird wohl zu Hause sein. (Futur I)"
+        ],
+        "body": [
+          "O Futur II forma-se com uma forma de werden, o particípio passado e o infinitivo haben ou sein: Er wird angekommen sein, Ich werde den Bericht geschrieben haben. Werden fica em segunda posição; o particípio e haben ou sein vão para o fim. Escolhes haben ou sein tal como no Perfekt: angekommen sein, geschrieben haben.",
+          "Na prática, o Futur II usa-se sobretudo para uma suposição sobre o passado: Er wird schon angekommen sein quer dizer «ele já terá chegado», «provavelmente já chegou». Aqui o português facilita-te a vida, porque o futuro composto tem o mesmo valor de probabilidade. Aparece muitas vezes com wohl, schon, sicher ou bestimmt. Menos vezes, o Futur II descreve uma ação que estará concluída num certo momento do futuro: Bis Freitag werde ich den Bericht geschrieben haben (Até sexta-feira terei escrito o relatório). Na fala, os alemães preferem muitas vezes a forma mais simples Bis Freitag habe ich den Bericht geschrieben.",
+          "Um erro frequente é o verbo auxiliar errado no fim: angekommen haben em vez de angekommen sein. Verifica o Perfekt: ist angekommen, portanto angekommen sein; hat gelesen, portanto gelesen haben. O português usa sempre «ter» («terá chegado», «terá lido»), por isso esta escolha é nova para ti.",
+          "O exemplo de contraste Sie wird jetzt wohl zu Hause sein mostra o Futur I com o mesmo valor de suposição, mas sobre o presente, tal como o futuro simples português: «agora ela estará em casa». O Futur I tem só o infinitivo (sein); o Futur II tem o particípio mais um infinitivo (gewesen sein, gelesen haben). Pergunta-te: estou a supor algo sobre o presente ou sobre algo que já aconteceu?"
+        ],
+        "examples": [
+          {
+            "id": "b2-futur-ii-1",
+            "text": "Er wird schon angekommen sein.",
+            "translation": "Ele já terá chegado.",
+            "focus": "angekommen sein",
+            "distractors": [
+              "angekommen haben",
+              "ankommen sein",
+              "angekommen werden"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-futur-ii-2",
+            "text": "Bis Freitag werde ich den Bericht geschrieben haben.",
+            "translation": "Até sexta-feira terei escrito o relatório.",
+            "focus": "geschrieben haben",
+            "distractors": [
+              "geschrieben sein",
+              "schreiben haben",
+              "geschrieben werden"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-futur-ii-3",
+            "text": "Ana wird den Zug verpasst haben.",
+            "translation": "A Ana terá perdido o comboio.",
+            "focus": "haben",
+            "distractors": [
+              "sein",
+              "werden",
+              "hat"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-futur-ii-4",
+            "text": "In zwei Jahren werden wir das Haus abbezahlt haben.",
+            "translation": "Daqui a dois anos teremos acabado de pagar a casa.",
+            "focus": "werden",
+            "distractors": [
+              "werde",
+              "wird",
+              "sind"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-futur-ii-5",
+            "text": "Sie wird jetzt wohl zu Hause sein.",
+            "translation": "Agora ela estará em casa.",
+            "focus": "sein",
+            "distractors": [
+              "ist",
+              "seien",
+              "sind"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-futur-ii-6",
+            "text": "Der Chef wird die E-Mail wohl schon gelesen haben.",
+            "translation": "O chefe já terá lido o e-mail.",
+            "focus": "gelesen haben",
+            "distractors": [
+              "gelesen sein",
+              "lesen haben",
+              "gelesen hat"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "werden",
+          "haben",
+          "sein",
+          "wohl"
+        ]
+      }
+    },
+    {
+      "row": 8,
+      "label": "Verbos modais para suposições e afirmações de outros (Er muss krank sein. Sie soll reich sein.)",
+      "lesson": {
+        "id": "b2-subjective-modals",
+        "level": "b2",
+        "title": "Verbos modais para suposições e afirmações de outros: Er muss krank sein",
+        "summary": "Com os verbos modais, quem fala pode mostrar até que ponto tem a certeza (muss, dürfte, kann) ou transmitir o que outra pessoa afirma (soll, will).",
+        "pattern": [
+          "muss / dürfte / kann / könnte + ... + Infinitiv",
+          "soll / will + ... + Infinitiv (afirmação de outros)",
+          "muss + ... + Partizip II + haben/sein (passado)"
+        ],
+        "body": [
+          "Além do sentido básico, os verbos modais têm um segundo uso, subjetivo: quem fala mostra até que ponto tem a certeza de algo ou transmite o que outra pessoa afirma. Er muss krank sein não quer dizer que ele é obrigado a estar doente, mas sim «ele deve estar doente». É a mesma diferença que o português faz com «dever»: «deves estudar» (obrigação) e «ele deve estar doente» (suposição). A estrutura é a de sempre: o verbo modal em segunda posição e o infinitivo no fim.",
+          "Os graus de certeza são: muss (tenho quase a certeza), dürfte (provavelmente; é uma forma de Konjunktiv II, parecida com o futuro de probabilidade português: «terá uns quarenta anos»), kann (é possível), kann nicht (é impossível: Das kann nicht stimmen, isso não pode estar certo) e könnte (talvez). Sollen e wollen transmitem afirmações: Sie soll reich sein quer dizer «dizem que ela é rica», e Der Minister will nichts gewusst haben quer dizer que o ministro afirma que não sabia nada, mas quem fala não acredita totalmente nele. Com wollen, quem faz a afirmação é o sujeito; com sollen, são outras pessoas. Cuidado: «ele deve estar doente» é Er muss krank sein (ou Er dürfte krank sein), e não Er soll krank sein, que quer dizer «dizem que ele está doente».",
+          "Para uma suposição sobre o passado, o verbo modal é seguido do infinitivo passado, ou seja, o particípio mais haben ou sein: Petra muss den Schlüssel verloren haben (A Petra deve ter perdido a chave). O português funciona da mesma maneira («deve ter perdido»), mas lembra-te de escolher entre haben e sein, como no Perfekt. O verbo modal fica no presente porque a suposição é feita agora; o passado é expresso pelo infinitivo.",
+          "No exemplo de contraste Ich muss heute länger arbeiten, müssen tem o seu sentido básico: é uma obrigação, não uma suposição, como «tenho de» em português. É o contexto que indica qual é o sentido. O sentido subjetivo aparece muitas vezes com sein ou com um infinitivo passado; o sentido básico, com ações que alguém tem de, pode ou quer fazer."
+        ],
+        "examples": [
+          {
+            "id": "b2-subjective-modals-1",
+            "text": "Er muss krank sein, er hustet die ganze Zeit.",
+            "translation": "Ele deve estar doente, está sempre a tossir.",
+            "focus": "muss",
+            "distractors": [
+              "müsst",
+              "müssen",
+              "sollt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-subjective-modals-2",
+            "text": "Sie soll sehr reich sein.",
+            "translation": "Dizem que ela é muito rica.",
+            "focus": "soll",
+            "distractors": [
+              "sollt",
+              "sollst",
+              "solltest"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-subjective-modals-3",
+            "text": "Das kann nicht stimmen.",
+            "translation": "Isso não pode estar certo.",
+            "focus": "kann",
+            "distractors": [
+              "könnt",
+              "können",
+              "kannst"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-subjective-modals-4",
+            "text": "Er dürfte etwa vierzig Jahre alt sein.",
+            "translation": "Ele deve ter uns quarenta anos.",
+            "focus": "dürfte",
+            "distractors": [
+              "dürftet",
+              "dürften",
+              "durfte"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-subjective-modals-5",
+            "text": "Der Minister will vom Skandal nichts gewusst haben.",
+            "translation": "O ministro afirma que não sabia nada do escândalo.",
+            "focus": "will",
+            "distractors": [
+              "willst",
+              "wollen",
+              "wollt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-subjective-modals-6",
+            "text": "Petra muss den Schlüssel verloren haben.",
+            "translation": "A Petra deve ter perdido a chave.",
+            "focus": "verloren haben",
+            "distractors": [
+              "verloren sein",
+              "verlieren haben",
+              "verloren hat"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-subjective-modals-7",
+            "text": "Ich muss heute länger arbeiten.",
+            "translation": "Hoje tenho de trabalhar até mais tarde.",
+            "focus": "muss",
+            "distractors": [
+              "müsst",
+              "müssen",
+              "musst"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "müssen",
+          "sollen",
+          "können",
+          "dürfen",
+          "wollen"
+        ]
+      }
+    },
+    {
+      "row": 9,
+      "label": "als ob / als wenn com Konjunktiv II",
+      "lesson": {
+        "id": "b2-als-ob",
+        "level": "b2",
+        "title": "als ob e als wenn com Konjunktiv II: como se",
+        "summary": "Als ob e als wenn introduzem uma comparação irreal, com Konjunktiv II e o verbo no fim; a forma curta als põe o verbo logo a seguir a als.",
+        "pattern": [
+          "..., als ob / als wenn + ... + Verb (Konjunktiv II, no fim)",
+          "..., als + Verb (Konjunktiv II) + Subjekt + ..."
+        ],
+        "body": [
+          "Als ob e als wenn querem dizer «como se» e introduzem uma comparação irreal: algo parece ser assim, mas não é, ou quem fala não sabe se é. Er tut so, als ob er nichts wüsste quer dizer que ele faz de conta que não sabe nada. O verbo vai para o fim, como em todas as orações subordinadas, e normalmente está no Konjunktiv II: wüsste, wäre, hätte, ginge ou würde + infinitivo.",
+          "Há também uma forma mais curta, só com als: o verbo vem então logo a seguir a als, seguido do sujeito. Sie spricht Deutsch, als wäre sie in Berlin aufgewachsen quer dizer o mesmo que als ob sie in Berlin aufgewachsen wäre. Para algo que aconteceu antes, usa-se o Konjunktiv II do passado: als hättest du nicht geschlafen. Os verbos típicos da oração principal são so tun, aussehen, sich fühlen, klingen e es scheint.",
+          "Aqui o português ajuda-te muito: depois de «como se» usas sempre o pretérito imperfeito ou o mais-que-perfeito do conjuntivo («como se não soubesse nada», «como se tivesse crescido em Berlim»), e o alemão pede no mesmo lugar o Konjunktiv II: wüsste, wäre aufgewachsen. No alemão coloquial ouve-se às vezes o indicativo, mas a norma espera o Konjunktiv II. Repara na ordem das palavras: com als ob o verbo vai para o fim; só com als, vem logo a seguir a als. Na escrita, também é possível o Konjunktiv I (als ob er nichts wisse).",
+          "No exemplo de contraste Er arbeitet so schnell wie sein Kollege, a comparação é real: os dois trabalham mesmo depressa. Nesse caso usa-se wie («tão ... como»), sem oração subordinada e sem Konjunktiv. Usa als ob só quando a comparação é imaginada ou irreal."
+        ],
+        "examples": [
+          {
+            "id": "b2-als-ob-1",
+            "text": "Er tut so, als ob er nichts wüsste.",
+            "translation": "Ele faz de conta que não sabe nada.",
+            "focus": "wüsste",
+            "distractors": [
+              "wüsstest",
+              "wissen",
+              "weißt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-als-ob-2",
+            "text": "Sie spricht Deutsch, als wäre sie in Berlin aufgewachsen.",
+            "translation": "Ela fala alemão como se tivesse crescido em Berlim.",
+            "focus": "wäre",
+            "distractors": [
+              "hätte",
+              "würde",
+              "ist"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-als-ob-3",
+            "text": "Du siehst aus, als hättest du nicht geschlafen.",
+            "translation": "Estás com cara de quem não dormiu.",
+            "focus": "hättest",
+            "distractors": [
+              "hast",
+              "wärst",
+              "hätte"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-als-ob-4",
+            "text": "Marko lief, als ob es um sein Leben ginge.",
+            "translation": "O Marko correu como se a vida dele dependesse disso.",
+            "focus": "ginge",
+            "distractors": [
+              "gingen",
+              "gingest",
+              "gegangen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-als-ob-5",
+            "text": "Es sieht so aus, als würde es gleich regnen.",
+            "translation": "Parece que vai chover a qualquer momento.",
+            "focus": "würde",
+            "distractors": [
+              "wird",
+              "würden",
+              "wurde"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-als-ob-6",
+            "text": "Lena tut so, als wenn sie krank wäre.",
+            "translation": "A Lena finge que está doente.",
+            "focus": "als wenn",
+            "distractors": [
+              "als dass",
+              "ob als",
+              "als wann"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-als-ob-7",
+            "text": "Er arbeitet so schnell wie sein Kollege.",
+            "translation": "Ele trabalha tão depressa como o colega.",
+            "focus": "wie",
+            "distractors": [
+              "als ob",
+              "wenn",
+              "dass"
+            ],
+            "contrast": true,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "als",
+          "ob",
+          "wenn"
+        ]
+      }
+    },
+    {
+      "row": 10,
+      "label": "Mais preposições com genitivo (aufgrund, innerhalb, außerhalb, statt, anhand, bezüglich)",
+      "lesson": {
+        "id": "b2-genitive-prepositions",
+        "level": "b2",
+        "title": "Mais preposições com genitivo: aufgrund, innerhalb, außerhalb, statt",
+        "summary": "Aufgrund, innerhalb, außerhalb, statt, anhand e bezüglich pedem o genitivo e são típicas do alemão escrito e formal.",
+        "pattern": [
+          "aufgrund / innerhalb / außerhalb + Genitiv",
+          "statt / anhand / bezüglich + Genitiv",
+          "außer + Dativ"
+        ],
+        "body": [
+          "Além de wegen, trotz e während, há várias outras preposições que pedem o genitivo, típicas do alemão escrito e formal. Aufgrund quer dizer «devido a», «por causa de», e também «com base em» (aufgrund des Regens). Innerhalb e außerhalb querem dizer «dentro de» e «fora de», tanto para o espaço como para o tempo (innerhalb einer Woche, außerhalb der Stadt). Statt ou anstatt quer dizer «em vez de», anhand quer dizer «com base em», «a partir de» (anhand der Daten), e bezüglich quer dizer «relativamente a», «no que diz respeito a» (bezüglich Ihrer Anfrage).",
+          "Depois destas preposições, o artigo e o adjetivo vão para o genitivo: des starken Regens, einer Woche, der Stadt, eines Autos. A maioria dos nomes masculinos e neutros acrescenta -s ou -es no singular: des Regens, eines Autos. Muitas destas preposições traduzem-se em português com «de» («dentro de», «fora de», «em vez de»), mas em alemão não há nenhum «de»: é o caso genitivo, com as suas terminações, que faz esse trabalho, e são essas terminações que tens de aprender.",
+          "Na língua falada, os alemães usam às vezes o dativo depois de algumas preposições com genitivo, sobretudo statt e wegen, mas na escrita o correto é o genitivo. Se no plural o genitivo não se vê, porque não há artigo nem adjetivo, usa-se von com dativo: innerhalb von zwei Wochen.",
+          "O exemplo de contraste Außer meinem Bruder waren alle da mostra a preposição außer. Quer dizer «exceto», «menos», e pede o dativo, embora se pareça com außerhalb. Außerhalb («fora de») pede o genitivo: außerhalb der Stadt; außer pede o dativo: außer meinem Bruder."
+        ],
+        "examples": [
+          {
+            "id": "b2-genitive-prepositions-1",
+            "text": "Aufgrund des starken Regens wurde das Spiel abgesagt.",
+            "translation": "Devido à chuva forte, o jogo foi cancelado.",
+            "focus": "des starken Regens",
+            "distractors": [
+              "dem starken Regen",
+              "der starke Regen",
+              "des starken Regen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-genitive-prepositions-2",
+            "text": "Bitte bezahlen Sie die Rechnung innerhalb einer Woche.",
+            "translation": "Por favor, pague a fatura no prazo de uma semana.",
+            "focus": "einer Woche",
+            "distractors": [
+              "eine Woche",
+              "einem Woche",
+              "einen Woche"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-genitive-prepositions-3",
+            "text": "Außerhalb der Stadt sind die Mieten niedriger.",
+            "translation": "Fora da cidade, as rendas são mais baixas.",
+            "focus": "der Stadt",
+            "distractors": [
+              "die Stadt",
+              "den Stadt",
+              "dem Stadt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-genitive-prepositions-4",
+            "text": "Statt eines Autos kaufte Luka ein Fahrrad.",
+            "translation": "Em vez de um carro, o Luka comprou uma bicicleta.",
+            "focus": "eines Autos",
+            "distractors": [
+              "eines Auto",
+              "einen Autos",
+              "ein Autos"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-genitive-prepositions-5",
+            "text": "Anhand der Daten kann man den Trend gut erkennen.",
+            "translation": "Com base nos dados, vê-se bem a tendência.",
+            "focus": "der Daten",
+            "distractors": [
+              "den Daten",
+              "die Daten",
+              "dem Daten"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-genitive-prepositions-6",
+            "text": "Bezüglich Ihrer Anfrage melden wir uns morgen.",
+            "translation": "Relativamente ao seu pedido, entraremos em contacto amanhã.",
+            "focus": "Ihrer Anfrage",
+            "distractors": [
+              "Ihre Anfrage",
+              "Ihren Anfrage",
+              "Ihrem Anfrage"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-genitive-prepositions-7",
+            "text": "Außer meinem Bruder waren alle da.",
+            "translation": "Estavam todos, exceto o meu irmão.",
+            "focus": "meinem Bruder",
+            "distractors": [
+              "meines Bruders",
+              "meinen Bruder",
+              "meines Bruder"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "aufgrund",
+          "innerhalb",
+          "außerhalb",
+          "statt",
+          "anhand",
+          "bezüglich",
+          "außer"
+        ]
+      }
+    },
+    {
+      "row": 11,
+      "label": "Conectores de condição e de tempo: falls, sofern, solange, sobald, sooft",
+      "lesson": {
+        "id": "b2-falls-sobald",
+        "level": "b2",
+        "title": "Conectores de condição e de tempo: falls, sofern, solange, sobald, sooft",
+        "summary": "Falls e sofern introduzem uma condição; sobald («assim que»), solange («enquanto») e sooft («sempre que») exprimem tempo. Todas são conjunções subordinativas, com o verbo no fim.",
+        "pattern": [
+          "falls / sofern / sobald / solange / sooft + ... + Verb (no fim)",
+          "Falls es regnet, bleiben wir zu Hause."
+        ],
+        "body": [
+          "Falls e sofern introduzem uma condição, de forma parecida com wenn. Falls sublinha que a condição é só uma possibilidade, como «se» ou «caso»: Falls es regnet, bleiben wir zu Hause (Se chover, ficamos em casa). Sofern é mais formal e quer dizer «desde que», «contanto que»: Sofern das Wetter mitspielt, findet das Konzert draußen statt.",
+          "Sobald, solange e sooft são conjunções de tempo. Sobald quer dizer «assim que», «logo que»: Ruf mich an, sobald du in Zagreb bist. Solange quer dizer «enquanto»: Solange du Fieber hast, solltest du nicht arbeiten. Sooft quer dizer «sempre que», «todas as vezes que»: Sooft ich in Wien bin, besuche ich meine Tante. Repara que o português pede aqui o conjuntivo para o que ainda não aconteceu («assim que estiveres», «enquanto tiveres»), e o alemão usa o indicativo normal (du bist, du hast). Todas são conjunções subordinativas, por isso o verbo vai para o fim da oração, e os verbos separáveis ficam juntos: sofern das Wetter mitspielt.",
+          "Quando a oração subordinada vem primeiro, ocupa a primeira posição, e por isso a oração principal começa pelo verbo: Falls es regnet, bleiben wir zu Hause. Em português, o sujeito costuma ser omitido («ficamos») e, quando aparece, fica antes do verbo («nós ficamos»); por isso é fácil esquecer o pronome ou pô-lo antes do verbo (wir bleiben). Em alemão, o sujeito é obrigatório e fica depois do verbo. Lembra-te: subordinada, vírgula, verbo, sujeito.",
+          "O exemplo de contraste Ich rufe dich sofort an usa o advérbio sofort («imediatamente»), e não a conjunção sobald. Sofort não introduz nenhuma oração nem muda a ordem das palavras, enquanto sobald introduz uma subordinada com o verbo no fim. Passa-se algo parecido com so oft escrito em duas palavras: é um advérbio («tantas vezes»), enquanto sooft numa só palavra é uma conjunção."
+        ],
+        "examples": [
+          {
+            "id": "b2-falls-sobald-1",
+            "text": "Falls es regnet, bleiben wir zu Hause.",
+            "translation": "Se chover, ficamos em casa.",
+            "focus": "bleiben wir",
+            "distractors": [
+              "wir bleiben",
+              "bleiben uns",
+              "wir bleibt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-falls-sobald-2",
+            "text": "Ruf mich an, sobald du in Zagreb bist.",
+            "translation": "Liga-me assim que estiveres em Zagreb.",
+            "focus": "du in Zagreb bist",
+            "distractors": [
+              "bist du in Zagreb",
+              "du bist in Zagreb",
+              "in Zagreb du bist"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-falls-sobald-3",
+            "text": "Solange du Fieber hast, solltest du nicht arbeiten.",
+            "translation": "Enquanto tiveres febre, não devias trabalhar.",
+            "focus": "solltest du",
+            "distractors": [
+              "du solltest",
+              "du sollst",
+              "sollt du"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-falls-sobald-4",
+            "text": "Sooft ich in Wien bin, besuche ich meine Tante.",
+            "translation": "Sempre que estou em Viena, visito a minha tia.",
+            "focus": "Sooft",
+            "distractors": [
+              "Sofort",
+              "Wie oft",
+              "Oft"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-falls-sobald-5",
+            "text": "Sofern das Wetter mitspielt, findet das Konzert draußen statt.",
+            "translation": "Se o tempo o permitir, o concerto realiza-se ao ar livre.",
+            "focus": "mitspielt",
+            "distractors": [
+              "spielt mit",
+              "mitspielen",
+              "mit spielt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-falls-sobald-6",
+            "text": "Ich rufe dich sofort an.",
+            "translation": "Ligo-te imediatamente.",
+            "focus": "sofort",
+            "distractors": [
+              "sobald",
+              "sofern",
+              "falls"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "falls",
+          "sofern",
+          "solange",
+          "sobald",
+          "sooft"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,1507 @@
+{
+  "level": {
+    "id": "a2"
+  },
+  "rows": [
+    {
+      "row": 1,
+      "label": "과거진행형: I was working",
+      "lesson": {
+        "id": "a2-past-continuous",
+        "level": "a2",
+        "title": "과거진행형: I was working",
+        "summary": "과거진행형(was/were + -ing)은 과거의 어느 시점에 한창 하고 있던 일을 말해요: At eight I was having dinner. 단순과거와 함께 쓰면 진행 중이던 일이 중간에 끊긴 것을 나타내요: I was cooking when the phone rang.",
+        "pattern": [
+          "I / he / she / it was + -ing; you / we / they were + -ing",
+          "부정문: wasn't / weren't + -ing; 의문문: Was she working? Were you sleeping?",
+          "I was cooking (배경) when the phone rang (짧은 사건)."
+        ],
+        "body": [
+          "과거진행형은 was나 were 뒤에 동사의 -ing 형태를 붙여 만들어요: I was working (일하고 있었어요), they were sleeping (그들은 자고 있었어요). I, he, she, it에는 was를, you, we, they에는 were를 써요. 부정문은 wasn't나 weren't예요: I wasn't listening (안 듣고 있었어요). 의문문에서는 주어와 was/were의 자리가 바뀌어요: What were you doing at ten last night? (어젯밤 열 시에 뭐 하고 있었어요?). 뜻은 한국어의 ‘-고 있었어요’와 잘 맞아요. 영어에서는 어느 시점에 진행 중이었다는 것을 말하려면 이 형태를 꼭 써야 해요: At eight o'clock I was having dinner (여덟 시에 저는 저녁을 먹고 있었어요). 반면 I had dinner at eight (여덟 시에 저녁을 먹었어요)라고 하면 여덟 시에 식사를 시작했다는 뜻이 돼요.",
+          "과거진행형은 단순과거(I cooked, the phone rang)와 함께 자주 나와요. 이미 진행 중이던 긴 행동은 과거진행형으로, 그것을 끊은 짧은 사건은 단순과거로 써요: I was cooking when the phone rang (요리하고 있는데 전화가 울렸어요). 한국어의 ‘-고 있는데’가 배경을 깔아 주는 것과 비슷해요. when(~할 때) 뒤에는 보통 짧은 사건이 단순과거로, while(~하는 동안) 뒤에는 긴 행동이 과거진행형으로 와요: While we were walking home, it started to rain (집에 걸어가는 동안 비가 오기 시작했어요). I cooked when the phone rang이라고 하면 전화가 울린 뒤에 요리를 시작했다는 뜻으로 들려요.",
+          "이야기에서 과거진행형은 본격적인 사건이 시작되기 전의 배경, 즉 장면을 그려요: The sun was shining and the children were playing in the garden (해가 비치고 있었고 아이들은 정원에서 놀고 있었어요). 그다음 이야기는 단순과거로 이어져요: Suddenly a dog ran into the garden (갑자기 개 한 마리가 정원으로 뛰어들었어요). know(알다), like(좋아하다), want(원하다)처럼 상태를 나타내는 동사는 보통 -ing 형태로 쓰지 않아요. 한국어로는 ‘답을 알고 있었어요’라고 자연스럽게 말하지만, 영어로는 I knew the answer라고 해야 하고 I was knowing the answer는 틀려요."
+        ],
+        "examples": [
+          {
+            "id": "a2-past-continuous-1",
+            "text": "At eight o'clock I was having dinner with my family.",
+            "translation": "여덟 시에 저는 가족과 저녁을 먹고 있었어요.",
+            "focus": "was having",
+            "distractors": [
+              "were having",
+              "was have",
+              "am having"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-past-continuous-2",
+            "text": "I was cooking when the phone rang.",
+            "translation": "요리하고 있는데 전화가 울렸어요.",
+            "focus": "rang",
+            "distractors": [
+              "ringed",
+              "rings",
+              "has rung"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-past-continuous-3",
+            "text": "While we were walking home, it started to rain.",
+            "translation": "집에 걸어가는 동안 비가 오기 시작했어요.",
+            "focus": "were walking",
+            "distractors": [
+              "was walking",
+              "are walking",
+              "have walked"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-past-continuous-4",
+            "text": "What were you doing at ten last night?",
+            "translation": "어젯밤 열 시에 뭐 하고 있었어요?",
+            "focus": "were you doing",
+            "distractors": [
+              "was you doing",
+              "you were doing",
+              "are you doing"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-past-continuous-5",
+            "text": "Sorry, I wasn't listening. Can you say that again?",
+            "translation": "미안해요, 잘 안 듣고 있었어요. 다시 말해 줄래요?",
+            "focus": "wasn't listening",
+            "distractors": [
+              "weren't listening",
+              "wasn't listen",
+              "not was listening"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-past-continuous-6",
+            "text": "The sun was shining and the children were playing in the garden.",
+            "translation": "해가 비치고 있었고 아이들은 정원에서 놀고 있었어요.",
+            "focus": "were playing",
+            "distractors": [
+              "was playing",
+              "were play",
+              "are playing"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-past-continuous-7",
+            "text": "Were you working yesterday afternoon?",
+            "translation": "어제 오후에 일하고 있었어요?",
+            "focus": "Were",
+            "distractors": [
+              "Was",
+              "Did",
+              "Are"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "be",
+          "while",
+          "when"
+        ]
+      }
+    },
+    {
+      "row": 2,
+      "label": "현재완료: I have seen",
+      "lesson": {
+        "id": "a2-present-perfect",
+        "level": "a2",
+        "title": "현재완료: I have seen",
+        "summary": "현재완료(have/has + 과거분사)는 언제인지 밝히지 않고 지금까지 살면서 해 본 일을 말해요: Have you ever been to Scotland? I've never eaten sushi. 자주 쓰는 불규칙 과거분사와 been과 gone의 차이도 함께 배워요.",
+        "pattern": [
+          "I / you / we / they have ('ve) + 과거분사; he / she / it has ('s) + 과거분사",
+          "Have you ever been to ...? I've never eaten ... She hasn't seen it.",
+          "He's been to Spain (갔다가 돌아옴) / He's gone to Spain (지금 거기 있음)"
+        ],
+        "body": [
+          "현재완료는 have나 has에 과거분사(동사의 세 번째 형태)를 붙여 만들어요: I have seen (봤어요, 본 적이 있어요), she has worked (그녀는 일했어요). he, she, it에는 has를, 나머지에는 모두 have를 써요. 말할 때는 거의 언제나 줄여서 I've, you've, we've, they've, he's, she's, it's라고 하고, 부정은 haven't와 hasn't예요: I haven't done my homework (숙제를 안 했어요). 주의하세요: he's는 he is일 수도 있고 he has일 수도 있어요. 뒤에 오는 동사를 보면 알 수 있어요: he's working (그는 일하고 있어요), he's worked (그는 일했어요). 현재완료는 언제나 have/has로 만들어요. ‘도착해 있어요’ 같은 한국어에 이끌려 be를 쓰기 쉬운데, arrive처럼 이동을 나타내는 동사도 have를 써요: She has arrived (그녀가 도착했어요)가 맞고 she is arrived는 틀려요.",
+          "규칙동사의 과거분사는 단순과거처럼 -ed를 붙여요: work, worked; play, played. 가장 자주 쓰는 불규칙동사는 세 가지 형태를 한꺼번에 외워 두는 게 좋아요: be, was/were, been (이다, 있다); do, did, done (하다); see, saw, seen (보다); go, went, gone (가다); make, made, made (만들다); write, wrote, written (쓰다); eat, ate, eaten (먹다). 두 번째 형태를 쓰는 것이 흔한 실수예요: I've never ate sushi는 틀리고, I've never eaten sushi (초밥을 한 번도 먹어 본 적이 없어요)가 맞아요.",
+          "현재완료는 지금까지 살면서 해 본 경험을 말할 때 써요. 정확히 언제였는지는 중요하지 않아요. 의문문에 쓰는 ever(한 번이라도), 그리고 never(한 번도 ~ 않다)가 현재완료와 잘 어울려요: Have you ever been to Scotland? (스코틀랜드에 가 본 적 있어요?) We've seen that film three times (우리는 그 영화를 세 번 봤어요). 한국어의 ‘-(으)ㄴ 적이 있어요’와 아주 비슷해요. 하지만 yesterday나 last year처럼 이미 끝난 때를 말하면 단순과거를 써야 해요. 이것은 다음 과에서 다뤄요.",
+          "go의 현재완료에는 뜻이 다른 두 가지 형태가 있어요: gone, 그리고 be의 과거분사인 been이에요. been은 어딘가에 갔다가 이미 돌아왔다는 뜻이에요: She's been to Spain (그녀는 스페인에 가 본 적이 있어요). gone은 가서 지금도 거기 있다는 뜻이에요: She's gone to Spain. She'll be back next week (그녀는 스페인에 갔어요. 다음 주에 돌아와요). 한국어로 나누면 been은 ‘다녀왔어요, 가 본 적이 있어요’, gone은 ‘가 있어요, 가고 없어요’에 가까워요. 둘 다 ‘갔어요’라고 옮길 수 있어서 헷갈리기 쉬워요. 그래서 여행 경험을 물을 때는 gone이 아니라 Have you ever been to ...?라고 해요."
+        ],
+        "examples": [
+          {
+            "id": "a2-present-perfect-1",
+            "text": "Have you ever been to Scotland?",
+            "translation": "스코틀랜드에 가 본 적 있어요?",
+            "focus": "been",
+            "distractors": [
+              "was",
+              "go",
+              "went"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-present-perfect-2",
+            "text": "I've never eaten sushi.",
+            "translation": "저는 초밥을 한 번도 먹어 본 적이 없어요.",
+            "focus": "eaten",
+            "distractors": [
+              "ate",
+              "eat",
+              "eated"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-present-perfect-3",
+            "text": "She's gone to Spain. She'll be back next week.",
+            "translation": "그녀는 스페인에 갔어요. 다음 주에 돌아와요.",
+            "focus": "gone",
+            "distractors": [
+              "been",
+              "went",
+              "go"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-present-perfect-4",
+            "text": "We've seen that film three times.",
+            "translation": "우리는 그 영화를 세 번 봤어요.",
+            "focus": "seen",
+            "distractors": [
+              "saw",
+              "see",
+              "seed"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-present-perfect-5",
+            "text": "My brother has written two books.",
+            "translation": "제 남동생은 책을 두 권 썼어요.",
+            "focus": "has written",
+            "distractors": [
+              "have written",
+              "has wrote",
+              "is written"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-present-perfect-6",
+            "text": "I haven't done my homework.",
+            "translation": "저는 숙제를 안 했어요.",
+            "focus": "haven't done",
+            "distractors": [
+              "haven't did",
+              "hasn't done",
+              "don't have done"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-present-perfect-7",
+            "text": "They've made a cake for your birthday.",
+            "translation": "걔네가 네 생일이라고 케이크를 만들었어.",
+            "focus": "made",
+            "distractors": [
+              "maked",
+              "make",
+              "makes"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "have",
+          "ever",
+          "never",
+          "be",
+          "go"
+        ]
+      }
+    },
+    {
+      "row": 3,
+      "label": "I have seen일까, I saw일까?",
+      "lesson": {
+        "id": "a2-perfect-or-past",
+        "level": "a2",
+        "title": "I have seen일까, I saw일까? 현재완료와 단순과거",
+        "summary": "현재완료는 과거를 지금과 연결하고, 이미 끝난 때를 말하지 않아요(Have you ever met ...? So far we have had three tests). 끝난 때를 말하거나 when으로 묻는 의문문에는 단순과거를 써요: I saw Anna yesterday. When did you arrive?",
+        "pattern": [
+          "끝난 때 없음, 지금과 연결: Have you ever ...? I've lost my keys. so far this term",
+          "끝난 때: I saw it yesterday / last week / in 2019 / two days ago. When did you ...?",
+          "틀린 예: I have seen him yesterday."
+        ],
+        "body": [
+          "한국어는 ‘어제 열쇠를 잃어버렸어요’에도, 지금 열쇠가 없다는 뜻의 ‘열쇠를 잃어버렸어요’에도 똑같이 과거를 나타내는 -았/었-을 써요. 그래서 -았/었-만 보고 늘 단순과거를 고르기 쉬운데, 영어는 여기서 두 형태 중 하나를 골라야 해요. 현재완료는 이미 끝난 때를 나타내는 말과 함께 쓸 수 없어요: I have seen Anna yesterday는 틀려요. yesterday(어제), last week(지난주), in 2019(2019년에), two days ago(이틀 전에), at the weekend(주말에, 주말이 이미 지났을 때)처럼 언제였는지 말하는 순간 단순과거가 필요해요: I saw Anna yesterday (어제 안나를 봤어요). when(언제)으로 묻는 의문문도 끝난 시점을 묻기 때문에 마찬가지예요: When did you arrive? (언제 도착했어요?)가 맞고 When have you arrived?는 틀려요.",
+          "현재완료는 과거의 일이 지금과 이어져 있고 끝난 때를 말하지 않을 때 써요. 첫째, 지금까지의 인생 경험이에요: Have you ever met a famous person? (유명한 사람을 만나 본 적 있어요?). 둘째, 지금도 중요한 결과예요: I've lost my keys (열쇠를 잃어버렸어요. 그래서 지금도 없어요). 한국어 ‘잃어버렸어요’는 형태가 과거지만 영어로는 현재완료가 자연스러워요. 셋째, today, this week, so far(지금까지)처럼 아직 끝나지 않은 기간이에요: So far we have had three tests this term (이번 학기에 지금까지 시험을 세 번 봤어요).",
+          "단순과거는 끝난 이야기, 그리고 지금은 없는 사람이나 사물에도 써요: Shakespeare wrote Hamlet (셰익스피어가 햄릿을 썼어요). 셰익스피어의 삶은 이미 끝났으니까요. 대화는 현재완료로 시작했다가 자세한 이야기로 넘어가면 단순과거로 이어지는 경우가 많아요: Have you ever been to Paris? Yes, we went there last summer (파리에 가 본 적 있어요? 네, 지난여름에 갔어요). 그러니 스스로 물어보세요. 언제였는지 말하나요, 아니면 이미 끝난 일인가요? 그러면 단순과거예요. 지금까지의 일을 말하나요? 그러면 현재완료예요."
+        ],
+        "examples": [
+          {
+            "id": "a2-perfect-or-past-1",
+            "text": "I saw Anna yesterday.",
+            "translation": "어제 안나를 봤어요.",
+            "focus": "saw",
+            "distractors": [
+              "have seen",
+              "see",
+              "am seeing"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-perfect-or-past-2",
+            "text": "When did you arrive?",
+            "translation": "언제 도착했어요?",
+            "focus": "did you arrive",
+            "distractors": [
+              "have you arrived",
+              "you arrived",
+              "did you arrived"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-perfect-or-past-3",
+            "text": "Have you ever met a famous person?",
+            "translation": "유명한 사람을 만나 본 적 있어요?",
+            "focus": "Have",
+            "distractors": [
+              "Do",
+              "Are",
+              "Has"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-perfect-or-past-4",
+            "text": "We went to Paris last summer.",
+            "translation": "우리는 지난여름에 파리에 갔어요.",
+            "focus": "went",
+            "distractors": [
+              "have gone",
+              "have been",
+              "go"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-perfect-or-past-5",
+            "text": "Shakespeare wrote Hamlet.",
+            "translation": "셰익스피어가 햄릿을 썼어요.",
+            "focus": "wrote",
+            "distractors": [
+              "has written",
+              "has wrote",
+              "was write"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-perfect-or-past-6",
+            "text": "So far we have had three tests this term.",
+            "translation": "이번 학기에 지금까지 시험을 세 번 봤어요.",
+            "focus": "have had",
+            "distractors": [
+              "had",
+              "were having",
+              "has had"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-perfect-or-past-7",
+            "text": "Did you see the match last night?",
+            "translation": "어젯밤에 그 경기 봤어요?",
+            "focus": "Did",
+            "distractors": [
+              "Have",
+              "Do",
+              "Has"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "yesterday",
+          "when",
+          "ever",
+          "last"
+        ]
+      }
+    },
+    {
+      "row": 4,
+      "label": "just, already, yet",
+      "lesson": {
+        "id": "a2-just-already-yet",
+        "level": "a2",
+        "title": "현재완료와 함께 쓰는 just, already, yet",
+        "summary": "영국 영어에서는 just(방금), already(벌써, 이미), yet(의문문에서는 따로 옮기지 않을 때가 많고, 부정문에서는 ‘아직’)을 현재완료와 함께 써요. just와 already는 보통 과거분사 앞에, yet은 의문문과 부정문의 끝에 와요: Have you eaten yet? I haven't finished yet. I still haven't ...",
+        "pattern": [
+          "I've just arrived. We've already booked. (have와 과거분사 사이)",
+          "Have you eaten yet? I haven't finished yet. (yet은 끝에)",
+          "I still haven't found it. (still은 haven't 앞에)"
+        ],
+        "body": [
+          "영국 영어에서는 just, already, yet과 함께 현재완료를 써요. 지금까지 일어난 일, 또는 아직 일어나지 않은 일을 말하기 때문이에요. just는 ‘방금, 막’이라는 뜻이에요: I've just arrived at the station (방금 역에 도착했어요). already는 ‘벌써, 이미’, 즉 생각보다 일찍이라는 뜻이에요: We've already booked the tickets (우리는 벌써 표를 예매했어요). 둘 다 보통 have/has와 과거분사 사이에 오고, already는 문장 끝에 오기도 해요: I've done it already (벌써 했어요). 한국어로는 ‘도착했어요’, ‘예매했어요’처럼 과거형으로 말하지만, 영어에서는 이런 말과 함께 현재완료를 써요. 미국 영어에서는 I just arrived, did you eat yet?처럼 단순과거도 자주 들리지만, 영국 영어에서는 현재완료가 표준이에요.",
+          "yet은 의문문과 부정문에 쓰고, 문장 맨 끝에 와요. 의문문에서는 일이 이미 일어났는지 그냥 묻는 말이라서, 한국어로는 따로 옮기지 않을 때가 많아요: Have you eaten yet? (밥 먹었어요?). 부정문에서는 haven't와 함께 ‘아직 ~ 않았다’라는 뜻이에요: I haven't finished yet (아직 안 끝났어요). 한국어 ‘아직’은 문장 앞쪽에 오지만 yet은 끝에 온다는 점을 기억하세요. 여기서 자주 하는 실수가 있어요: 평범하게 묻는 질문에는 already가 아니라 yet을 써요. ‘벌써 먹었어요?’라는 한국어를 떠올려 already를 넣기 쉬운데, 의문문의 already는 한국어 ‘벌써?’처럼 놀라움을 나타내요: Have you already finished? That was quick! (벌써 다 했어요? 빠르네요!).",
+          "still(아직도)은 부정문에서 haven't나 hasn't 앞에 와서, 진작 일어났어야 할 일이 아직 안 일어났다는 것을 강조해요: I still haven't found my passport (여권을 아직도 못 찾았어요). 비교해 보세요: I haven't found it yet은 중립적인 ‘아직 못 찾았어요’이고, I still haven't found it은 ‘아직도’처럼 답답하거나 걱정하는 느낌이에요. 대답에서도 yet은 끝에 와요: Is Tom here? No, he hasn't arrived yet (톰 여기 있어요? 아니요, 아직 안 왔어요)."
+        ],
+        "examples": [
+          {
+            "id": "a2-just-already-yet-1",
+            "text": "I've just arrived at the station.",
+            "translation": "방금 역에 도착했어요.",
+            "focus": "just",
+            "distractors": [
+              "yet",
+              "still",
+              "ever"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-just-already-yet-2",
+            "text": "Have you eaten yet?",
+            "translation": "밥 먹었어요?",
+            "focus": "yet",
+            "distractors": [
+              "still",
+              "ever"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-just-already-yet-3",
+            "text": "I haven't finished yet.",
+            "translation": "아직 안 끝났어요.",
+            "focus": "yet",
+            "distractors": [
+              "already",
+              "still",
+              "since"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-just-already-yet-4",
+            "text": "We've already booked the tickets.",
+            "translation": "우리는 벌써 표를 예매했어요.",
+            "focus": "already",
+            "distractors": [
+              "yet",
+              "still",
+              "ever"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-just-already-yet-5",
+            "text": "I still haven't found my passport.",
+            "translation": "여권을 아직도 못 찾았어요.",
+            "focus": "still",
+            "distractors": [
+              "yet",
+              "already",
+              "since"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-just-already-yet-6",
+            "text": "Is Tom here? No, he hasn't arrived yet.",
+            "translation": "톰 여기 있어요? 아니요, 아직 안 왔어요.",
+            "focus": "hasn't arrived",
+            "distractors": [
+              "has arrived",
+              "hasn't arrive",
+              "isn't arrived"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-just-already-yet-7",
+            "text": "Have you already finished? That was quick!",
+            "translation": "벌써 다 했어요? 빠르네요!",
+            "focus": "already",
+            "distractors": [
+              "yet",
+              "still"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "just",
+          "already",
+          "yet",
+          "still"
+        ]
+      }
+    },
+    {
+      "row": 5,
+      "label": "for, since, How long have you...?",
+      "lesson": {
+        "id": "a2-for-since",
+        "level": "a2",
+        "title": "for, since, How long have you ...?",
+        "summary": "과거에 시작해서 지금까지 이어지는 일에는 현재완료를 써요. 한국어처럼 현재형으로 말하면 안 돼요: I've lived here for three years / since 2021. for는 기간 앞에, since는 시작 시점 앞에 오고, ago는 언제 일어났는지 말해요.",
+        "pattern": [
+          "I've lived here for three years. (for + 기간)",
+          "I've lived here since 2021 / since I was a child. (since + 시점)",
+          "How long have you known her? / I met him ten years ago. (단순과거)"
+        ],
+        "body": [
+          "한국어로는 ‘여기 3년째 살고 있어요’처럼 현재형으로 말할 수 있어요. 하지만 영어로 I live here for three years나 I'm living here for three years라고 하면 틀려요. 과거에 시작해서 지금도 이어지는 상태에는 현재완료가 필요해요: I've lived here for three years (여기 산 지 3년 됐어요). 현재형 I live here는 지금 어디 사는지만 말해요. 그때부터 지금까지 이어진다는 연결은 영어에서는 시제가 나타내요.",
+          "영어에서는 기간과 시작 시점을 서로 다른 말로 나타내요. 한국어 ‘동안’, ‘-째’에 가까운 것은 for이고, ‘-부터’에 가까운 것은 since예요. for는 기간, 즉 얼마 동안인지를 나타내는 말 앞에 와요: for three years (3년 동안), for two weeks (2주 동안), for ages (아주 오랫동안). since는 시작한 시점 앞에 와요: since 2021 (2021년부터), since Monday (월요일부터), since last June, since I was a child (어렸을 때부터). ‘부터’를 from으로 옮기기 쉬운데, 지금까지 이어지는 일에는 from이 아니라 since를 써요: She's worked at the hospital since 2021이 맞고 from 2021은 틀려요. 이렇게 물어보세요. 얼마 동안? 그러면 for. 언제부터? 그러면 since. 기간을 묻는 의문문은 How long have you ...?예요: How long have you known her? (그 사람을 안 지 얼마나 됐어요?). How long do you know her?는 틀려요.",
+          "ago는 다른 말이에요. 시간 표현 뒤에 와서, 오늘부터 거꾸로 세어 끝난 일이 언제 일어났는지 말해요. 한국어 ‘전에’와 같아요. 그래서 단순과거와 함께 써요: I met him ten years ago (그 사람을 10년 전에 만났어요). 비교해 보세요: I've known him for ten years (그 사람을 안 지 10년 됐어요)는 지금까지의 상태를 말하고, I met him ten years ago는 그 상태가 시작된 순간을 말해요. for는 부정문에서도 써요: I haven't seen Mark for ages (마크를 못 본 지 한참 됐어요)."
+        ],
+        "examples": [
+          {
+            "id": "a2-for-since-1",
+            "text": "I've lived here for three years.",
+            "translation": "여기 산 지 3년 됐어요.",
+            "focus": "for",
+            "distractors": [
+              "since",
+              "during",
+              "ago"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-for-since-2",
+            "text": "She's worked at the hospital since 2021.",
+            "translation": "그녀는 2021년부터 그 병원에서 일하고 있어요.",
+            "focus": "since",
+            "distractors": [
+              "for",
+              "from",
+              "ago"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-for-since-3",
+            "text": "How long have you known her?",
+            "translation": "그 사람을 안 지 얼마나 됐어요?",
+            "focus": "have you known",
+            "distractors": [
+              "do you know",
+              "are you knowing",
+              "you have known"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-for-since-4",
+            "text": "They have had their dog since Christmas.",
+            "translation": "그 사람들은 크리스마스 때부터 강아지를 키우고 있어요.",
+            "focus": "have had",
+            "distractors": [
+              "have",
+              "are having",
+              "had"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-for-since-5",
+            "text": "I met him ten years ago.",
+            "translation": "그 사람을 10년 전에 만났어요.",
+            "focus": "ago",
+            "distractors": [
+              "for",
+              "since"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-for-since-6",
+            "text": "I haven't seen Mark for ages.",
+            "translation": "마크를 못 본 지 한참 됐어요.",
+            "focus": "for",
+            "distractors": [
+              "since",
+              "ago",
+              "during"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-for-since-7",
+            "text": "I've lived in London since I was a child.",
+            "translation": "저는 어렸을 때부터 런던에 살고 있어요.",
+            "focus": "I've lived",
+            "distractors": [
+              "I live",
+              "I'm living",
+              "I lived"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "for",
+          "since",
+          "ago",
+          "long"
+        ]
+      }
+    },
+    {
+      "row": 6,
+      "label": "going to: 계획과 예측",
+      "lesson": {
+        "id": "a2-going-to",
+        "level": "a2",
+        "title": "going to: 계획과 예측",
+        "summary": "be going to + 동사원형은 이미 정해 둔 계획(I'm going to study medicine)과, 지금 보이는 근거가 있는 예측(Look at those clouds, it's going to rain)을 나타내요. going to go도 맞는 표현이고, gonna는 말할 때만 들려요.",
+        "pattern": [
+          "am / is / are + going to + 동사원형: I'm going to study medicine.",
+          "부정문: I'm not / she isn't / we aren't going to ...; 의문문: Are you going to ...?",
+          "Look at those clouds. It's going to rain."
+        ],
+        "body": [
+          "going to는 be의 알맞은 형태(am, is, are)에 going to와 동사원형을 붙여 만들어요: I'm going to study medicine (의학을 공부할 거예요). 부정문은 We aren't going to move house this year (올해는 이사 안 할 거예요), 의문문은 Are you going to watch the match tonight? (오늘 밤에 경기 볼 거예요?)예요. to 뒤에는 언제나 동사원형이 오고 -ing 형태는 오지 않아요: going to study가 맞고 going to studying은 틀려요. be도 빠뜨리면 안 돼요: I'm going to가 맞고 I going to는 틀려요. 한국어 ‘-(으)ㄹ 거예요’에는 be에 해당하는 말이 따로 없어서 빠뜨리기 쉬워요.",
+          "going to는 말하기 전에 이미 정해 둔 계획에 써요: I've decided. I'm going to learn to drive (결심했어요. 운전을 배울 거예요). 한국어의 ‘-(으)려고 해요’, ‘-(으)ㄹ 거예요’와 비슷해요. 지금 눈에 보이는 근거가 있는 예측에도 going to를 써요: Look at those clouds. It's going to rain (저 구름 좀 봐요. 비가 오겠어요). Be careful! You're going to fall (조심해요! 넘어지겠어요). 이때는 한국어 ‘-겠어요’에 가까워요.",
+          "going to go는 같은 말이 두 번 나오는 것 같지만 아주 자연스러운 표현이에요: She's going to go to Italy in the summer (그녀는 여름에 이탈리아에 갈 거예요). 정해진 약속이라면 현재진행형을 써서 She's going to Italy in the summer라고 짧게 말하는 사람도 많아요. gonna는 going to를 빨리 말할 때의 발음이에요(I'm gonna call her). 영화나 노래에서 자주 들리지만 보통 글에는 쓰지 않아요."
+        ],
+        "examples": [
+          {
+            "id": "a2-going-to-1",
+            "text": "I'm going to study medicine next year.",
+            "translation": "저는 내년에 의학을 공부할 거예요.",
+            "focus": "going to study",
+            "distractors": [
+              "going study",
+              "going to studying",
+              "go to study"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-going-to-2",
+            "text": "Look at those clouds. It's going to rain.",
+            "translation": "저 구름 좀 봐요. 비가 오겠어요.",
+            "focus": "going to rain",
+            "distractors": [
+              "going to raining",
+              "going rain",
+              "go to rain"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-going-to-3",
+            "text": "Are you going to watch the match tonight?",
+            "translation": "오늘 밤에 경기 볼 거예요?",
+            "focus": "going to watch",
+            "distractors": [
+              "going watch",
+              "go to watch",
+              "going to watched"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-going-to-4",
+            "text": "We aren't going to move house this year.",
+            "translation": "우리는 올해 이사 안 할 거예요.",
+            "focus": "aren't",
+            "distractors": [
+              "don't",
+              "isn't",
+              "won't"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-going-to-5",
+            "text": "She's going to go to Italy in the summer.",
+            "translation": "그녀는 여름에 이탈리아에 갈 거예요.",
+            "focus": "going to go",
+            "distractors": [
+              "going go",
+              "going to going",
+              "go to go"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-going-to-6",
+            "text": "Be careful! You're going to fall.",
+            "translation": "조심해요! 넘어지겠어요.",
+            "focus": "going to fall",
+            "distractors": [
+              "going to falling",
+              "going fall",
+              "go to fall"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-going-to-7",
+            "text": "I've decided. I'm going to learn to drive.",
+            "translation": "결심했어요. 운전을 배울 거예요.",
+            "focus": "I'm going to learn",
+            "distractors": [
+              "I going to learn",
+              "I'm go to learn",
+              "I'm going learn"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "go",
+          "rain"
+        ]
+      }
+    },
+    {
+      "row": 7,
+      "label": "will과 shall",
+      "lesson": {
+        "id": "a2-will",
+        "level": "a2",
+        "title": "will과 shall: I'll help you, Shall I ...?",
+        "summary": "will('ll)은 말하는 순간 내린 결정(I'll take the green one), 제안과 약속(I'll phone you tomorrow), 자기 생각에 따른 예측(I think she'll win)에 써요. Shall I ...?와 Shall we ...?는 영국 영어에서 해 주겠다고 하거나 같이 하자고 권할 때 쓰는 표현이에요.",
+        "pattern": [
+          "will ('ll) + 동사원형; 부정 won't + 동사원형",
+          "I'll take the green one. I think she'll win. He won't eat his vegetables.",
+          "Shall I open the window? Shall we go for a walk?"
+        ],
+        "body": [
+          "will은 모든 인칭에서 형태가 같고 동사원형 앞에 와요: I will help, she will help. will은 조동사라서 뒤에 to를 붙이지 않고, 3인칭 단수 주어 뒤에서도 동사에 -s가 붙지 않아요: she will to win, she'll wins는 틀려요. 말할 때는 거의 언제나 'll로 줄여서 I'll, you'll, she'll, we'll이라고 해요. 부정은 won't(will not)예요: I won't tell anyone, I promise (아무한테도 말 안 할게요, 약속해요). willn't라는 형태는 없어요.",
+          "will은 말하는 바로 그 순간에 내리는 결정에 써요: The green one or the blue one? I'll take the green one (초록색이요, 파란색이요? 초록색으로 할게요). 미리 정해 두었다면 going to를 써요(going to 과를 보세요). 이 쓰임은 한국어 ‘-(으)ㄹ게요’와 잘 맞아요. will은 제안과 약속에도 써요: I'll phone you tomorrow (내일 전화할게요). 자기 생각에 따른 예측에도 쓰는데, 흔히 I think와 함께 와요: I think she'll win the race (그녀가 경주에서 이길 것 같아요). won't는 누가 무언가를 하려고 하지 않고 버틴다는 뜻도 돼요: He won't eat his vegetables (그 애는 채소를 안 먹으려고 해요).",
+          "shall은 영국 영어에서 주로 I와 we가 주어인 의문문에 써서, 무언가를 해 주겠다고 하거나 같이 하자고 권해요: Shall I open the window? (창문 열까요?) Shall we go for a walk after lunch? (점심 먹고 산책할까요?). ‘창문 열까요?’, ‘산책할까요?’처럼 제안할 때 쓰는 한국어 ‘-(으)ㄹ까요?’가 Shall I ...?와 Shall we ...?에 해당해요. 하지만 ‘비가 올까요?’처럼 궁금해하는 ‘-(으)ㄹ까요?’에는 shall을 쓰지 않아요. 미국 영어에서는 대신 Should I ...?나 Do you want me to ...?를 더 많이 써요."
+        ],
+        "examples": [
+          {
+            "id": "a2-will-1",
+            "text": "The green one or the blue one? I'll take the green one.",
+            "translation": "초록색이요, 파란색이요? 초록색으로 할게요.",
+            "focus": "I'll take",
+            "distractors": [
+              "I will to take",
+              "I taking",
+              "I'll taking"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-will-2",
+            "text": "I won't tell anyone, I promise.",
+            "translation": "아무한테도 말 안 할게요, 약속해요.",
+            "focus": "won't",
+            "distractors": [
+              "willn't",
+              "not will",
+              "don't will"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-will-3",
+            "text": "I think she'll win the race.",
+            "translation": "그녀가 경주에서 이길 것 같아요.",
+            "focus": "she'll win",
+            "distractors": [
+              "she will to win",
+              "she'll wins",
+              "she going to win"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-will-4",
+            "text": "Shall I make you a cup of tea?",
+            "translation": "차 한 잔 타 드릴까요?",
+            "focus": "Shall",
+            "distractors": [
+              "Let",
+              "Am"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-will-5",
+            "text": "Shall we go for a walk after lunch?",
+            "translation": "점심 먹고 산책할까요?",
+            "focus": "Shall we",
+            "distractors": [
+              "Shall us",
+              "Let we",
+              "Will we to"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-will-6",
+            "text": "I'll phone you tomorrow, I promise.",
+            "translation": "내일 전화할게요, 약속해요.",
+            "focus": "I'll phone",
+            "distractors": [
+              "I phone",
+              "I'm phone",
+              "I will phoning"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-will-7",
+            "text": "He won't eat his vegetables.",
+            "translation": "그 애는 채소를 안 먹으려고 해요.",
+            "focus": "won't",
+            "distractors": [
+              "willn't",
+              "not will",
+              "don't"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "will",
+          "shall",
+          "promise"
+        ]
+      }
+    },
+    {
+      "row": 8,
+      "label": "현재시제로 미래 말하기",
+      "lesson": {
+        "id": "a2-future-present",
+        "level": "a2",
+        "title": "현재시제로 미래 말하기: I'm meeting Tom, the train leaves",
+        "summary": "정해진 약속은 현재진행형(I'm meeting Tom on Friday), 시간표와 프로그램은 단순현재(The train leaves at six)로 말해요. when, if, as soon as, before, after가 이끄는 시간과 조건의 절에는 will을 쓰지 않아요: When I get home, I'll call you.",
+        "pattern": [
+          "약속: I'm meeting Tom on Friday. 시간표: The train leaves at six.",
+          "정리: going to = 계획, will = 지금 내린 결정, 생각, 약속",
+          "When / If / As soon as / Before / After + 현재시제, ... will: When I get home, I'll call you."
+        ],
+        "body": [
+          "시간이나 요일, 장소를 정해 둔 다른 사람과의 약속에는 현재진행형(am/is/are + -ing)을 써요: I'm meeting Tom on Friday (금요일에 톰을 만나요). We're flying to Rome on Saturday morning (토요일 아침에 비행기로 로마에 가요. 표는 이미 샀어요). 한국어는 여기서 ‘만나요’처럼 그냥 현재형을 쓰지만, 영어로 I meet Tom on Friday라고 하면 틀린 것처럼 들려요.",
+          "내가 정하는 게 아닌 시간표, 일정, 프로그램에는 단순현재를 써요: The train leaves at six (기차는 여섯 시에 떠나요). The film starts at half past eight (영화는 여덟 시 반에 시작해요). 이 경우는 한국어 현재형과 똑같아요. 영국에서는 일상 대화에서 짧게 half eight라고도 하는데, 이것도 8시 30분, 즉 여덟 시 반이에요. 미래를 말하는 방법을 정리해 볼게요: 약속은 현재진행형, 시간표는 단순현재, 계획과 눈에 보이는 예측은 going to, 그 자리에서 내린 결정, 제안, 약속, 생각은 will이에요.",
+          "중요한 규칙이 있어요: 시간이나 조건을 나타내는 when(~하면, ~할 때), if(만약 ~하면), as soon as(~하자마자), before(~하기 전에), after(~한 후에) 뒤의 종속절에는 미래 이야기라도 현재시제를 써요. will은 주절에만 와요: When I get home, I'll call you (집에 도착하면 전화할게요). when I will get home은 틀려요. 마찬가지로 If it rains tomorrow, we'll stay at home (내일 비가 오면 집에 있을 거예요), I'll text you as soon as I arrive (도착하자마자 문자할게요)라고 해요. 한국어도 ‘도착하면’, ‘비가 오면’에 미래를 나타내는 ‘-(으)ㄹ 거’를 넣지 않으니까, 그 느낌대로 현재시제를 쓰면 돼요."
+        ],
+        "examples": [
+          {
+            "id": "a2-future-present-1",
+            "text": "I'm meeting Tom on Friday.",
+            "translation": "금요일에 톰을 만나요.",
+            "focus": "I'm meeting",
+            "distractors": [
+              "I meet",
+              "I'm meet",
+              "I meeting"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-future-present-2",
+            "text": "The train leaves at six.",
+            "translation": "기차는 여섯 시에 떠나요.",
+            "focus": "leaves",
+            "distractors": [
+              "leave",
+              "will leaving",
+              "leaving"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-future-present-3",
+            "text": "When I get home, I'll call you.",
+            "translation": "집에 도착하면 전화할게요.",
+            "focus": "get",
+            "distractors": [
+              "will get",
+              "got",
+              "getting"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-future-present-4",
+            "text": "We're flying to Rome on Saturday morning.",
+            "translation": "우리는 토요일 아침에 비행기로 로마에 가요.",
+            "focus": "We're flying",
+            "distractors": [
+              "We flying",
+              "We're fly",
+              "We'll flying"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-future-present-5",
+            "text": "If it rains tomorrow, we'll stay at home.",
+            "translation": "내일 비가 오면 집에 있을 거예요.",
+            "focus": "rains",
+            "distractors": [
+              "will rain",
+              "rain",
+              "raining"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-future-present-6",
+            "text": "The film starts at half past eight.",
+            "translation": "영화는 여덟 시 반에 시작해요.",
+            "focus": "starts",
+            "distractors": [
+              "start",
+              "is start",
+              "starting"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-future-present-7",
+            "text": "I'll text you as soon as I arrive.",
+            "translation": "도착하자마자 문자할게요.",
+            "focus": "arrive",
+            "distractors": [
+              "will arrive",
+              "arrived",
+              "arriving"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "when",
+          "if",
+          "soon",
+          "before",
+          "after"
+        ]
+      }
+    },
+    {
+      "row": 9,
+      "label": "비교급: bigger, more expensive",
+      "lesson": {
+        "id": "a2-comparatives",
+        "level": "a2",
+        "title": "비교하기: bigger, more expensive, as ... as",
+        "summary": "짧은 형용사에는 -er을 붙이고(bigger, nicer, happier), 긴 형용사 앞에는 more를 써요(more expensive). better, worse, further/farther는 불규칙이에요. 비교 대상 앞에는 than(taller than me, than I am), 같음은 as ... as, 같지 않음은 not as ... as로 나타내요.",
+        "pattern": [
+          "짧은 형용사: tall, taller; big, bigger; nice, nicer; happy, happier. 긴 형용사: more expensive",
+          "good, better; bad, worse; far, further / farther. much / a bit + 비교급",
+          "taller than me / than I am; as heavy as; not as heavy as"
+        ],
+        "body": [
+          "1음절 형용사는 비교급에서 -er을 붙여요: tall, taller (키가 큰, 더 큰), cheap, cheaper (싼, 더 싼). 이때 철자가 바뀌기도 해요. -e로 끝나면 -r만 붙여요: nice, nicer (좋은, 더 좋은). 모음 하나와 자음 하나로 끝나면 자음을 겹쳐 써요: big, bigger (큰, 더 큰), hot, hotter (더운, 더 더운). 하지만 cheap, cheaper나 new, newer (새로운, 더 새로운)는 겹쳐 쓰지 않아요. -y로 끝나는 2음절 형용사는 -ier가 돼요: happy, happier (행복한, 더 행복한), easy, easier. 그 밖의 2음절 형용사는 대부분, 3음절 이상의 형용사는 모두 more를 써요: more expensive (더 비싼), more interesting (더 재미있는). 한국어는 ‘더’ 하나로 다 되니까 more tall처럼 말하기 쉬운데, 짧은 형용사는 -er이에요. 반대로 expensiver라는 형태도 없어요.",
+          "자주 쓰는 형용사 세 개는 불규칙이에요: good, better (좋은, 더 좋은), bad, worse (나쁜, 더 나쁜), far, further 또는 farther (먼, 더 먼). 영국 영어에서는 further가 보통 쓰는 형태예요. much(훨씬)나 a bit(조금)으로 비교급을 꾸밀 수 있어요: She feels much better now (그녀는 이제 훨씬 나아졌어요). The flat is a bit smaller than our old one (그 집은 우리가 전에 살던 집보다 조금 작아요).",
+          "비교 대상 앞에는 than을 써요. as나 then이 아니에요. then과 than은 발음이 비슷해서 특히 헷갈리기 쉬워요: My brother is taller than me (제 남동생은 저보다 키가 커요). 한국어 ‘-보다’는 비교 대상 뒤에 붙지만 than은 그 앞에 와요. 일상 대화에서는 than 뒤에 me, him, her, us, them 같은 목적격 대명사가 오거나 절 전체가 와요: taller than I am. 같다는 것은 as ... as(~만큼 ...한)로 나타내요: Tom is as tall as his dad (톰은 아빠만큼 키가 커요). 부정은 not as ... as예요: My bag isn't as heavy as yours (내 가방은 네 가방만큼 무겁지 않아). as heavy than이나 heavier as는 흔한 실수예요."
+        ],
+        "examples": [
+          {
+            "id": "a2-comparatives-1",
+            "text": "My brother is taller than me.",
+            "translation": "제 남동생은 저보다 키가 커요.",
+            "focus": "taller",
+            "distractors": [
+              "more tall",
+              "tall",
+              "tallest"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-comparatives-2",
+            "text": "This hotel is more expensive than the other one.",
+            "translation": "이 호텔이 다른 호텔보다 더 비싸요.",
+            "focus": "more expensive",
+            "distractors": [
+              "expensiver",
+              "most expensive",
+              "more expensiver"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-comparatives-3",
+            "text": "It's hotter today than yesterday.",
+            "translation": "오늘이 어제보다 더 더워요.",
+            "focus": "hotter",
+            "distractors": [
+              "hoter",
+              "more hot",
+              "hottest"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-comparatives-4",
+            "text": "She feels much better now.",
+            "translation": "그녀는 이제 훨씬 나아졌어요.",
+            "focus": "better",
+            "distractors": [
+              "gooder",
+              "more good",
+              "well"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-comparatives-5",
+            "text": "The flat is a bit smaller than our old one.",
+            "translation": "그 집은 우리가 전에 살던 집보다 조금 작아요.",
+            "focus": "than",
+            "distractors": [
+              "as",
+              "then",
+              "like"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-comparatives-6",
+            "text": "My bag isn't as heavy as yours.",
+            "translation": "내 가방은 네 가방만큼 무겁지 않아.",
+            "focus": "as heavy as",
+            "distractors": [
+              "as heavy than",
+              "so heavy like",
+              "heavier as"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-comparatives-7",
+            "text": "Is it further to Leeds or to York?",
+            "translation": "리즈가 더 멀어요, 요크가 더 멀어요?",
+            "focus": "further",
+            "distractors": [
+              "farer",
+              "more far",
+              "furthest"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-comparatives-8",
+            "text": "You're happier than you were last year.",
+            "translation": "작년보다 더 행복하네요.",
+            "focus": "happier",
+            "distractors": [
+              "happyer",
+              "happiest",
+              "more happier"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "than",
+          "more",
+          "good",
+          "bad",
+          "far",
+          "much"
+        ]
+      }
+    },
+    {
+      "row": 10,
+      "label": "최상급: the best, the most expensive",
+      "lesson": {
+        "id": "a2-superlatives",
+        "level": "a2",
+        "title": "최상급: the tallest, the most expensive, the best",
+        "summary": "최상급은 the + -est(the tallest)나 the most(the most expensive)로 만들고, the best, the worst, the furthest는 불규칙이에요. 장소와 집단에는 in(the biggest city in the world), 그 밖에는 흔히 of(the youngest of the three)를 써요. the second biggest와 the best film I've ever seen도 배워요.",
+        "pattern": [
+          "the tallest, the biggest, the happiest; the most expensive; the best, the worst, the furthest",
+          "in + 장소, 집단: the best in the team; of + 수, 기간: the youngest of the three",
+          "the second biggest; the best film I've ever seen"
+        ],
+        "body": [
+          "최상급은 비교급과 같은 방식으로 만들어요. 짧은 형용사에는 -est를 붙이고 긴 형용사 앞에는 most를 쓰며, 둘 다 앞에 거의 언제나 the가 와요: tall, the tallest (가장 높은, 가장 키가 큰), big, the biggest (자음을 겹쳐 써요), happy, the happiest; expensive, the most expensive (가장 비싼). 불규칙인 것은 good, the best (가장 좋은), bad, the worst (가장 나쁜), far, the furthest (가장 먼, farthest라고도 하지만 드물어요)예요. 한국어는 ‘가장’이나 ‘제일’ 하나로 다 되지만, 영어에 expensivest라는 말은 없고 the most tall이나 the baddest도 틀려요. 한국어에는 관사가 없으니 the를 빠뜨리지 않게 조심하세요.",
+          "최상급 뒤에는 무엇이 올까요? 장소나 집단에는 in을 써요: It's the tallest building in the city (그건 도시에서 가장 높은 건물이에요), the biggest city in the world (세계에서 가장 큰 도시), the best player in the team. 한국어 ‘세계의’를 떠올려 of를 쓰기 쉬운데, ‘-에서’라고 생각하고 in을 쓰세요. 반면 수나 기간을 말할 때는 그 앞에 of를 써요: She was the youngest of the three sisters (그녀는 세 자매 중에서 막내였어요), the worst day of the year (일 년 중 최악의 날). 한국어로 ‘가족 중에서’, ‘팀 중에서’라고 해도 장소나 집단이면 in이에요: the tallest in my family (가족 중에서 가장 키가 큰 사람). of는 the three sisters처럼 수가 나오거나 the year처럼 기간일 때 써요.",
+          "서수를 쓰면 몇 번째인지 말할 수 있어요: Birmingham is the second biggest city in the UK (버밍엄은 영국에서 두 번째로 큰 도시예요). 한국어 ‘두 번째로 큰’처럼 the second biggest라고 하고, two biggest나 second bigger는 틀려요. 최상급 뒤에는 ever(지금까지, 한 번이라도)와 현재완료가 오는 문장이 아주 많아요: That was the best film I've ever seen (그건 제가 지금까지 본 영화 중에서 최고였어요). 한국어는 ‘제가 본 영화’처럼 꾸미는 말이 명사 앞에 오지만, 영어는 the best film 뒤에 I've ever seen이 와요. 여기서 ever는 ‘지금까지’라는 뜻이고, never는 이 자리에 쓸 수 없어요."
+        ],
+        "examples": [
+          {
+            "id": "a2-superlatives-1",
+            "text": "It's the tallest building in the city.",
+            "translation": "그건 도시에서 가장 높은 건물이에요.",
+            "focus": "tallest",
+            "distractors": [
+              "taller",
+              "most tall",
+              "tallst"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-superlatives-2",
+            "text": "This is the most expensive restaurant in town.",
+            "translation": "여기가 이 동네에서 가장 비싼 식당이에요.",
+            "focus": "most expensive",
+            "distractors": [
+              "expensivest",
+              "more expensive",
+              "most expensivest"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-superlatives-3",
+            "text": "It's the biggest city in the world.",
+            "translation": "그곳은 세계에서 가장 큰 도시예요.",
+            "focus": "in",
+            "distractors": [
+              "of",
+              "at"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-superlatives-4",
+            "text": "That was the best film I've ever seen.",
+            "translation": "그건 제가 지금까지 본 영화 중에서 최고였어요.",
+            "focus": "ever",
+            "distractors": [
+              "never",
+              "still"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-superlatives-5",
+            "text": "Yesterday was the worst day of the year.",
+            "translation": "어제는 일 년 중 최악의 날이었어요.",
+            "focus": "worst",
+            "distractors": [
+              "baddest",
+              "worse",
+              "most bad"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-superlatives-6",
+            "text": "Birmingham is the second biggest city in the UK.",
+            "translation": "버밍엄은 영국에서 두 번째로 큰 도시예요.",
+            "focus": "second biggest",
+            "distractors": [
+              "second bigger",
+              "biggest second",
+              "two biggest"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-superlatives-7",
+            "text": "Which is the furthest planet from the sun?",
+            "translation": "태양에서 가장 먼 행성은 어느 거예요?",
+            "focus": "furthest",
+            "distractors": [
+              "farest",
+              "further",
+              "most far"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-superlatives-8",
+            "text": "She was the youngest of the three sisters.",
+            "translation": "그녀는 세 자매 중에서 막내였어요.",
+            "focus": "of",
+            "distractors": [
+              "in",
+              "from",
+              "than"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "most",
+          "good",
+          "bad",
+          "far",
+          "ever"
+        ]
+      }
+    }
+  ]
+}

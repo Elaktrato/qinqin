@@ -1,0 +1,1572 @@
+{
+  "level": {
+    "id": "a1"
+  },
+  "rows": [
+    {
+      "row": 1,
+      "label": "be 动词：I am, you are, she is",
+      "lesson": {
+        "id": "a1-be",
+        "level": "a1",
+        "title": "be 动词：I am, you are, she is",
+        "summary": "be（是）在一般现在时有三种形式：am、are、is，口语里几乎总是缩写（I'm, you're, she's）。否定加 not，疑问句把 be 提到主语前面（Are you tired?）。中文形容词前不用“是”，英语却必须有 be；年龄、饿、冷、说得对也用 be 来表达。",
+        "pattern": [
+          "I am (I'm), you / we / they are (you're...), he / she / it is (he's, she's, it's)",
+          "否定：I'm not, you aren't, she isn't；疑问：Are you tired? Is she at home?",
+          "肯定的简略回答不缩写：Yes, I am.（不说 Yes, I'm.）"
+        ],
+        "body": [
+          "be 是英语里最重要的动词，而且是不规则动词。它在一般现在时只有三种形式：I am（我是），he is, she is, it is（他是、她是、它是），其余的都用 are：you are（你是、你们是），we are（我们是），they are（他们是）。中文的“是”永远不变，英语的 be 却要跟着主语（句子里做动作或被描述的人或物）变化，这一点中国学生很容易忘。口语和随意的文字里几乎总是用缩写：I'm, you're, he's, she's, it's, we're, they're，撇号（'）表示这里省掉了字母。所以 I am tired（我累了）听起来带强调或比较正式，日常说 I'm tired 就行。注意拼写：they're（他们是）和 their（他们的）、there（那里）读音一样，意思却完全不同。",
+          "否定句在 be 后面直接加 not（不）：I'm not hungry（我不饿）。is 和 are 还有缩写 isn't 和 aren't：She isn't at home（她不在家），We aren't ready（我们还没准备好）。I am 没有这样的缩写，只能说 I'm not。一般疑问句（用 yes 或 no 回答的问题）只要把 be 放到主语前面：You are tired 变成 Are you tired?（你累了吗？），She is a teacher 变成 Is she a teacher?（她是老师吗？）。中文在句末加“吗”，语序不变；英语不加词，而是调换语序。be 的疑问句和否定句不需要 do 这样的助动词，Do you be tired? 是错的。只有在祈使句（让别人做或不做某事的句子）里才用 do：Don't be late!（别迟到！）",
+          "回答一般疑问句时，英语常用简略回答，把 be 重复一遍：Are you tired? Yes, I am.（累。）或 No, I'm not.（不累。）Is it cold? Yes, it is. 这和中文用原来的词回答（“累吗？”“累。”）有点像。肯定的简略回答里 be 不能缩写，因为它在句末要重读：说 Yes, I am，不说 Yes, I'm；说 Yes, she is，不说 Yes, she's。否定的简略回答里用缩写却很正常：No, she isn't。只回答 Yes 或 No 常常显得生硬，甚至有点不礼貌。",
+          "中文里很多意思不用“是”，英语却要用 be。中文说“她很漂亮”“我很累”，形容词前不用“是”；英语必须有 be：She's very beautiful，I'm tired，不能说 She very beautiful。年龄：I'm thirty（我三十岁）或 I'm thirty years old，中文“我三十岁”没有“是”，英语却不能说 I thirty，也不能说 I have thirty。饿和渴：I'm hungry（我饿了），I'm thirsty（我渴了）。冷和热：I'm cold（我冷），I'm hot（我热），不说 I have cold。对和错：You're right（你说得对），You're wrong（你错了），没有 You have right 这种说法。I'm afraid（我害怕）也属于这一类。把这些当作带 be 的固定说法来记。"
+        ],
+        "examples": [
+          {
+            "id": "a1-be-1",
+            "text": "My daughter is six.",
+            "translation": "我女儿六岁了。",
+            "focus": "is",
+            "distractors": [
+              "has",
+              "are",
+              "am"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-be-2",
+            "text": "Are you tired? – Yes, I am.",
+            "translation": "“你累了吗？”“是的，累了。”",
+            "focus": "I am",
+            "distractors": [
+              "I'm",
+              "I are",
+              "I is"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-be-3",
+            "text": "We aren't hungry, thanks.",
+            "translation": "我们不饿，谢谢。",
+            "focus": "aren't",
+            "distractors": [
+              "isn't",
+              "don't",
+              "not"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-be-4",
+            "text": "I'm cold. Can you close the window?",
+            "translation": "我好冷。你能把窗户关上吗？",
+            "focus": "I'm",
+            "distractors": [
+              "I have",
+              "I've",
+              "Me is"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-be-5",
+            "text": "She isn't at home. She's at work.",
+            "translation": "她不在家，她在上班。",
+            "focus": "isn't",
+            "distractors": [
+              "not",
+              "doesn't",
+              "aren't"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-be-6",
+            "text": "Is your sister a teacher?",
+            "translation": "你姐姐是老师吗？",
+            "focus": "Is",
+            "distractors": [
+              "Does",
+              "Are",
+              "Am"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-be-7",
+            "text": "You're right, the shop is closed on Sundays.",
+            "translation": "你说得对，那家店星期天不开门。",
+            "focus": "You're right",
+            "distractors": [
+              "You have right",
+              "You've right",
+              "Your right"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-be-8",
+            "text": "They're from Manchester.",
+            "translation": "他们是曼彻斯特人。",
+            "focus": "They're",
+            "distractors": [
+              "Their",
+              "They",
+              "There"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "be"
+        ]
+      }
+    },
+    {
+      "row": 2,
+      "label": "人称代词：I 和 me，she 和 her",
+      "lesson": {
+        "id": "a1-pronouns",
+        "level": "a1",
+        "title": "人称代词：I 和 me，she 和 her",
+        "summary": "英语有主格代词（I, you, he, she, it, we, they）和宾格代词（me, you, him, her, it, us, them）。除了祈使句（Sit down!），句子总要有主语，It's raining 也不例外。you 既是“你”也是“你们”和“您”，it 指东西和动物，I 永远大写。",
+        "pattern": [
+          "主格（作主语）：I, you, he, she, it, we, they",
+          "宾格（作宾语）：me, you, him, her, it, us, them（She likes him. Can you help me?）",
+          "东西和动物：it（Where's my key? I can't find it.）"
+        ],
+        "body": [
+          "做动作的人是主语，放在动词前面，用主格：I（我），you（你、你们），he（他），she（她），it（它），we（我们），they（他们、她们、它们）。如果这个人是宾语（动作的对象，通常在动词后面），或者跟在 with（和）、for（为）这样的介词后面，就要用宾格：me（我），you（你、你们），him（他），her（她），it（它），us（我们），them（他们、她们、它们）。中文的“我”做主语、做宾语都一样（我帮他，他帮我），英语却要变：Can you help me?（你能帮我吗？），不能说 Can you help I?；I like Anna, but I don't know her very well，不能说 know she。I（我）在句子中间也永远大写：Can I sit here?（我可以坐这儿吗？）",
+          "英语句子一定要有主语，只有 Sit down!（坐下！）这样的祈使句可以没有。中文常常省略主语，比如“下雨了”“累了”，英语却必须补上。说天气和时间时用 it 做主语：It's raining（下雨了），It's late（不早了）；说自己累了要说 I'm tired。英语的动词形式几乎看不出是谁，所以 Is raining 或 Am tired 都是错的。",
+          "you 是英语里唯一用来称呼对方的代词：既是“你”，也是“你们”，也是“您”。中文用“您”表示客气，英语则靠 please（请）、Mr（先生）这样的词或直接叫名字来表示礼貌或亲近，代词本身不变。Children, are you ready?（孩子们，你们准备好了吗？）和 Are you Mrs Brown?（您是布朗太太吗？）用的是同一个 you。动词也一样，都是 you are，不管是一个人还是二十个人。",
+          "东西永远用 it：Where's my key? I can't find it.（我的钥匙在哪儿？我找不到了。）中文常常不说出这个“它”，英语的宾语却不能省，不能只说 I can't find。几样东西或几个人一起时用 they 和 them。he（他）和 she（她）只用于人；动物一般用 it，只有说起自己家的宠物时常用 he 或 she。还要注意：中文口语里“他”和“她”都读 tā，所以很多中国学生说英语时会把 he 和 she 弄混。说女性用 she 和 her，说男性用 he 和 him。"
+        ],
+        "examples": [
+          {
+            "id": "a1-pronouns-1",
+            "text": "Can you help me, please?",
+            "translation": "你能帮我一下吗？",
+            "focus": "me",
+            "distractors": [
+              "I",
+              "my",
+              "mine"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-pronouns-2",
+            "text": "It's raining again.",
+            "translation": "又下雨了。",
+            "focus": "It's",
+            "distractors": [
+              "Is",
+              "There's"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-pronouns-3",
+            "text": "Where's my key? I can't find it.",
+            "translation": "我的钥匙在哪儿？我找不到了。",
+            "focus": "it",
+            "distractors": [
+              "him",
+              "he",
+              "them"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-pronouns-4",
+            "text": "This is my sister. She works in a hospital.",
+            "translation": "这是我姐姐，她在医院工作。",
+            "focus": "She",
+            "distractors": [
+              "Her",
+              "It",
+              "He"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-pronouns-5",
+            "text": "Our neighbours are nice. We often see them in the garden.",
+            "translation": "我们的邻居人很好，我们经常在花园里看到他们。",
+            "focus": "them",
+            "distractors": [
+              "they",
+              "their",
+              "us"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-pronouns-6",
+            "text": "Can I sit here?",
+            "translation": "我可以坐这儿吗？",
+            "focus": "I",
+            "distractors": [
+              "i",
+              "me",
+              "my"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-pronouns-7",
+            "text": "Children, are you ready?",
+            "translation": "孩子们，你们准备好了吗？",
+            "focus": "you",
+            "distractors": [
+              "your",
+              "you're",
+              "yours"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-pronouns-8",
+            "text": "I like Anna, but I don't know her very well.",
+            "translation": "我喜欢安娜，但我跟她不太熟。",
+            "focus": "her",
+            "distractors": [
+              "she",
+              "hers"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "I",
+          "me",
+          "you",
+          "he",
+          "him",
+          "she",
+          "her",
+          "it",
+          "we",
+          "us",
+          "they",
+          "them"
+        ]
+      }
+    },
+    {
+      "row": 3,
+      "label": "a 和 an",
+      "lesson": {
+        "id": "a1-a-an",
+        "level": "a1",
+        "title": "不定冠词：a 和 an",
+        "summary": "a 和 an 是不定冠词，大致相当于“一个”。a 用在辅音音素前，an 用在元音音素前；看的是读音，不是字母（an hour, a university）。中文说“她是医生”，英语在职业前却要加 a（She's a doctor）。复数前不用 a（cats）。",
+        "pattern": [
+          "a + 辅音音素：a car, a university, a European；an + 元音音素：an apple, an hour",
+          "职业和描述要用 a：She's a doctor. He's a nice man.",
+          "复数不加冠词：a cat，但 cats（不说 a cats）"
+        ],
+        "body": [
+          "不定冠词 a 或 an 大致相当于“一个”。中文没有冠词，所以 a、an 和 the 对中国学生来说是全新的东西，最常见的错误就是漏掉它们。英语里单数可数名词（能一个一个数的东西）前面一般都要有冠词：a car（一辆车），a house（一座房子），a woman（一个女人）。中文要换不同的量词（辆、座、个），英语只有一个 a。a 几乎总是弱读，读成很短的 ə。要强调数量时用 one：one coffee, not two（一杯咖啡，不是两杯）。",
+          "用 a 还是 an，取决于后面那个词的第一个音，而不是第一个字母。辅音音素前用 a，元音音素前用 an：an apple（一个苹果），an old house（一座老房子），an egg（一个鸡蛋）。有些词的拼写会骗人。hour（小时）开头的 h 不发音，所以是 an hour；an honest man（一个诚实的人）也一样。university（大学）和 European（欧洲的）开头读 /j/ 的音，就是 yes 开头的音，接近拼音的 y（不是拼音的 j），所以是 a university、a European city。a one-way ticket（一张单程票）开头读 w 的音。永远只看冠词后面紧挨着的那个词：an apple，但 a big apple。",
+          "说职业或描述一个人、一样东西时，英语要用 a，中文却不说“一个”：She's a doctor（她是医生），I'm a student（我是学生），My brother is an engineer（我哥哥是工程师）。所以中文的“一个”和英语的 a 并不总是对应。She's doctor 是典型的错误。带形容词的描述也一样：He's a nice man（他是个好人），It's an old house（这是一座老房子）。",
+          "复数前没有不定冠词：a cat（一只猫），但 two cats（两只猫），或者只说 cats。a cats 是错的，因为 a 的意思就是“一个”。还要记住名词复数要加 -s：中文“两只猫”的“猫”不变，英语却必须说 two cats，不能说 two cat。要表达不确定的数量，就用 some（一些），后面的课会讲到。"
+        ],
+        "examples": [
+          {
+            "id": "a1-a-an-1",
+            "text": "I'll be back in an hour.",
+            "translation": "我一小时后回来。",
+            "focus": "an hour",
+            "distractors": [
+              "a hour",
+              "hour"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-a-an-2",
+            "text": "She's a doctor.",
+            "translation": "她是医生。",
+            "focus": "a doctor",
+            "distractors": [
+              "doctor",
+              "an doctor"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-a-an-3",
+            "text": "Would you like an apple?",
+            "translation": "你想吃个苹果吗？",
+            "focus": "an apple",
+            "distractors": [
+              "a apple",
+              "an apples"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-a-an-4",
+            "text": "Oxford is a university town.",
+            "translation": "牛津是一座大学城。",
+            "focus": "a university",
+            "distractors": [
+              "an university",
+              "university"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-a-an-5",
+            "text": "He's a nice man.",
+            "translation": "他是个好人。",
+            "focus": "a nice man",
+            "distractors": [
+              "nice man",
+              "an nice man",
+              "a nice men"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-a-an-6",
+            "text": "My aunt has two cats and a dog.",
+            "translation": "我姑姑养了两只猫和一条狗。",
+            "focus": "two cats",
+            "distractors": [
+              "two cat",
+              "two a cats"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-a-an-7",
+            "text": "It's an old house, but I love it.",
+            "translation": "这是一座老房子，但我很喜欢它。",
+            "focus": "an old house",
+            "distractors": [
+              "a old house",
+              "old house"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-a-an-8",
+            "text": "She works for a European company.",
+            "translation": "她在一家欧洲公司工作。",
+            "focus": "a European",
+            "distractors": [
+              "an European",
+              "European"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "a",
+          "an"
+        ]
+      }
+    },
+    {
+      "row": 4,
+      "label": "the：双方都知道的东西",
+      "lesson": {
+        "id": "a1-the",
+        "level": "a1",
+        "title": "定冠词 the：双方都知道的东西",
+        "summary": "the 是定冠词，单数、复数都用这一个形式。双方都知道指的是哪一个时就用 the：因为前面已经提到过，因为它是唯一的（the sun），或者因为情境让人一看就明白。第一次提到时用 a。",
+        "pattern": [
+          "the + 双方都知道的名词：the sun, the kitchen, the salt",
+          "先用 a，再用 the：There's a café in my street. The café is very small.",
+          "读音：辅音音素前读 ðə（the car），元音音素前读 ði（the apple）"
+        ],
+        "body": [
+          "the 是定冠词，只有这一个形式，单数、复数都一样：the man（那个男人），the woman（那个女人），the house（那座房子），the children（那些孩子）。中文没有冠词，要指明是哪一个时会说“这个”“那个”，很多时候什么也不加；英语却要用 the 表示“你我都知道是哪一个”。所以翻译成中文时，the 常常不用译出来，但说英语时不能漏掉。",
+          "说话人和听话人都知道指的是哪一样东西时，就用 the。比如世上只有一个：the sun（太阳），the sky（天空）。或者情境让人一听就明白：Is your mother in the kitchen?（你妈妈在厨房吗？），因为一个家只有一个厨房；Can you pass the salt?（你能把盐递给我吗？），因为盐就在桌上。或者后面的修饰语把它说清楚了：the man in the blue coat（穿蓝外套的那个男人）。注意英语的修饰语 in the blue coat 放在名词后面，中文的“穿蓝外套的”却放在前面。",
+          "第一次提到某样东西时用 a，之后大家都知道了，就用 the：There's a café in my street. The café is very small.（我家那条街上有一家咖啡馆。那家咖啡馆很小。）中文也是第一次说“一家”，后面说“那家”，道理差不多。英语的单数可数名词前几乎总要有冠词或 my（我的）这样的词；Sun is hot 或 I can't find key 都是错的。中国学生最容易在这里漏掉冠词。",
+          "the 通常弱读。在辅音音素前读 ðə：the car, the university。在元音音素前读 ði，i 很短：the apple, the hour。th 在这里是浊辅音 ð，舌尖轻轻放在上下齿之间，声带振动发声；它既不是 d，也不是 z，中国学生常把它读成这两个音。"
+        ],
+        "examples": [
+          {
+            "id": "a1-the-1",
+            "text": "The sun is very hot today.",
+            "translation": "今天太阳特别晒。",
+            "focus": "The sun",
+            "distractors": [
+              "A sun",
+              "Sun"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-the-2",
+            "text": "There's a café in my street. The café is very small.",
+            "translation": "我家那条街上有一家咖啡馆。那家咖啡馆很小。",
+            "focus": "The café",
+            "distractors": [
+              "A café",
+              "Café"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-the-3",
+            "text": "Is your mother in the kitchen?",
+            "translation": "你妈妈在厨房吗？",
+            "focus": "the kitchen",
+            "distractors": [
+              "a kitchen",
+              "kitchen"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-the-4",
+            "text": "We saw a film last night. The film was really good.",
+            "translation": "我们昨晚看了一部电影。那部电影真不错。",
+            "focus": "The film",
+            "distractors": [
+              "A film",
+              "Film"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-the-5",
+            "text": "Who is the man in the blue coat?",
+            "translation": "穿蓝外套的那个男人是谁？",
+            "focus": "the man",
+            "distractors": [
+              "a man",
+              "man"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-the-6",
+            "text": "Can you pass the salt, please?",
+            "translation": "请把盐递给我好吗？",
+            "focus": "the salt",
+            "distractors": [
+              "a salt",
+              "salt"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "the"
+        ]
+      }
+    },
+    {
+      "row": 5,
+      "label": "名词复数",
+      "lesson": {
+        "id": "a1-plurals",
+        "level": "a1",
+        "title": "名词复数：cats, boxes, cities, children",
+        "summary": "大多数名词加 -s（cats）。以 s、x、sh、ch 结尾的加 -es（boxes, watches），辅音 + y 结尾的变成 -ies（cities，但 days），有些以 -f 结尾的词变成 -ves（knives）。有些是不规则的（children, feet, people），有些单复数同形（sheep, fish）。",
+        "pattern": [
+          "-s：cat, cats；s x sh ch 后加 -es：box, boxes；辅音 + y：city, cities（但 day, days）",
+          "-f / -fe 变成 -ves：knife, knives；leaf, leaves",
+          "不规则：man, men；child, children；foot, feet；person, people；单复数同形：sheep, fish"
+        ],
+        "body": [
+          "中文名词没有复数变化，“一本书”“三本书”里的“书”都一样，数量靠数词和量词表示。英语却要在名词上标出复数，中国学生最常见的错误就是忘了加 -s。几乎所有名词都直接加 -s：a car, two cars（两辆车）；a book, three books（三本书）。以 s、x、sh 或 ch 结尾的词加 -es，这样才读得出来，而且多出一个音节：bus, buses（公共汽车）；box, boxes（箱子）；dish, dishes（盘子、菜）；watch, watches（手表）。冠词 the 在复数前不变。",
+          "以辅音 + y 结尾的词，把 y 变成 -ies：city, cities（城市）；baby, babies（婴儿）；country, countries（国家）。y 前面是元音时，y 不变：day, days（天）；boy, boys（男孩）；key, keys（钥匙）。很多以 -f 或 -fe 结尾的词，复数变成 -ves：knife, knives（刀）；leaf, leaves（叶子）；wife, wives（妻子）；half, halves（一半）。这时 f 的音变成浊音 v。",
+          "有些常用词是不规则的，必须单独记：man, men（男人）；woman, women（女人），women 的读音像 wimin；child, children（孩子）；foot, feet（脚）；tooth, teeth（牙齿）；mouse, mice（老鼠）。childrens 或 feets 是在已经变过的复数上又加了 -s，是错的。有几种动物的名称单复数同形：one sheep, ten sheep（十只羊）；one fish, two fish（两条鱼）。",
+          "person（人）的复数通常用 people（人们）。people 本身就是复数，虽然没有 -s：The people here are very friendly（这里的人很友好），不能说 people is。中文的“人”没有单复数之分，所以要特别记住 people 后面用 are。"
+        ],
+        "examples": [
+          {
+            "id": "a1-plurals-1",
+            "text": "I need two boxes for my books.",
+            "translation": "我需要两个箱子装我的书。",
+            "focus": "boxes",
+            "distractors": [
+              "boxs",
+              "box",
+              "boxies"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-plurals-2",
+            "text": "There are three children in the park.",
+            "translation": "公园里有三个孩子。",
+            "focus": "children",
+            "distractors": [
+              "childs",
+              "childrens",
+              "child"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-plurals-3",
+            "text": "London and Paris are big cities.",
+            "translation": "伦敦和巴黎都是大城市。",
+            "focus": "cities",
+            "distractors": [
+              "citys",
+              "cityes",
+              "city"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-plurals-4",
+            "text": "I'm on holiday for ten days.",
+            "translation": "我要休假十天。",
+            "focus": "days",
+            "distractors": [
+              "daies",
+              "dayes",
+              "day"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-plurals-5",
+            "text": "Be careful, the knives are very sharp.",
+            "translation": "小心，这些刀很锋利。",
+            "focus": "knives",
+            "distractors": [
+              "knifes",
+              "knife"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-plurals-6",
+            "text": "My feet hurt after the long walk.",
+            "translation": "走了这么长的路，我的脚好疼。",
+            "focus": "feet",
+            "distractors": [
+              "foots",
+              "feets"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-plurals-7",
+            "text": "The people here are very friendly.",
+            "translation": "这里的人很友好。",
+            "focus": "are",
+            "distractors": [
+              "is",
+              "was",
+              "has"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-plurals-8",
+            "text": "We saw lots of sheep on the farm.",
+            "translation": "我们在农场看到了很多羊。",
+            "focus": "sheep",
+            "distractors": [
+              "sheeps",
+              "sheepes"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "child",
+          "man",
+          "woman",
+          "foot",
+          "knife",
+          "city",
+          "box",
+          "person",
+          "people",
+          "sheep"
+        ]
+      }
+    },
+    {
+      "row": 6,
+      "label": "this, that, these, those",
+      "lesson": {
+        "id": "a1-this-that",
+        "level": "a1",
+        "title": "指示代词：this, that, these, those",
+        "summary": "this（复数 these）指离你近的东西，that（复数 those）指离你远的东西。它们可以放在名词前（this book），也可以单独用（This is my sister）。打电话时说 This is Anna，回应别人说的话用 That's great。常和 here、there 搭配。",
+        "pattern": [
+          "近：this（单数），these（复数）；远：that（单数），those（复数）",
+          "名词前：this book, those shoes；单独用：This is my sister. That's great!",
+          "打电话：Hello, this is Anna.（不说 Here is Anna）"
+        ],
+        "body": [
+          "this 和 that 相当于中文的“这”和“那”：this（这个）指离你近的东西，that（那个）指离你远的东西。这和中文一样分远近，但英语还要分单复数，复数时变成 these（这些）和 those（那些）：this book（这本书），these books（这些书），that house（那座房子），those houses（那些房子）。它们常和 here（这里）、there（那里）搭配：Come here!（过来！），Look at those birds over there（看那边的那些鸟）。",
+          "这四个词都可以放在名词前，也可以单独用：Is this seat free?（这个座位有人吗？）或 This is my sister, Kate（这是我妹妹凯特）。中文说“这是我的孩子”，不管一个还是几个都可以用“这”；英语的指示代词却必须和复数一致：These are my children（这些是我的孩子），不能说 This are。this shoes 或 that birds 也是常见的错误，复数名词前要用 these 或 those。",
+          "打电话时用 this 介绍自己：Hello, this is Anna（喂，我是安娜）。中文说“我是安娜”，英语电话里却习惯说 this is Anna（也常说 it's Anna），照中文说 I'm Anna 不太地道；Here is Anna 或 Here speaks Anna 都是错的。that 还用来指刚刚说过或发生的事：I've passed my driving test! That's great!（我驾照考试通过了！太好了！）这里说的是对方已经讲过的事，所以用 that，不用 this。"
+        ],
+        "examples": [
+          {
+            "id": "a1-this-that-1",
+            "text": "Hello, this is Anna. Is Tom there?",
+            "translation": "喂，我是安娜。汤姆在吗？",
+            "focus": "this is Anna",
+            "distractors": [
+              "here is Anna",
+              "here speaks Anna"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-this-that-2",
+            "text": "These shoes are too small.",
+            "translation": "这双鞋太小了。",
+            "focus": "These",
+            "distractors": [
+              "This",
+              "That",
+              "Them"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-this-that-3",
+            "text": "Look at those birds over there!",
+            "translation": "快看那边那些鸟！",
+            "focus": "those",
+            "distractors": [
+              "that",
+              "this",
+              "them"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-this-that-4",
+            "text": "I've passed my driving test! – That's great!",
+            "translation": "“我驾照考试通过了！”“太好了！”",
+            "focus": "That's",
+            "distractors": [
+              "These are",
+              "Those are"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-this-that-5",
+            "text": "This is my sister, Kate.",
+            "translation": "这是我妹妹凯特。",
+            "focus": "This",
+            "distractors": [
+              "These",
+              "Those"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-this-that-6",
+            "text": "Is this seat free?",
+            "translation": "这个座位有人吗？",
+            "focus": "this",
+            "distractors": [
+              "these",
+              "those"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-this-that-7",
+            "text": "Come here, please.",
+            "translation": "请过来一下。",
+            "focus": "here",
+            "distractors": [
+              "there",
+              "this"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "this",
+          "that",
+          "here",
+          "there"
+        ]
+      }
+    },
+    {
+      "row": 7,
+      "label": "my, your, his, her, its",
+      "lesson": {
+        "id": "a1-possessives",
+        "level": "a1",
+        "title": "物主代词：my, your, his, her, its 和 mine, yours",
+        "summary": "名词前用 my, your, his, her, its, our, their；后面没有名词时用 mine, yours, his, hers, ours, theirs。用 his 还是 her，看主人是男是女，不看东西。its 不带撇号，是东西或动物的“它的”；it's 是 it is。my 前面从不加冠词。",
+        "pattern": [
+          "my, your, his, her, its, our, their + 名词：my car, her brother, their house",
+          "单独用：mine, yours, his, hers, ours, theirs（It's mine.）",
+          "its = 它的（The dog is eating its dinner.）；it's = it is"
+        ],
+        "body": [
+          "放在名词前的叫形容词性物主代词：my（我的），your（你的、你们的），his（他的），her（她的），its（它的），our（我们的），their（他们的、她们的、它们的）。它们相当于中文的“我的”“你的”，后面一定要跟名词，而且形式永远不变：my car（我的车），my keys（我的钥匙），with my mother（和我妈妈一起）。前面从不加冠词：说 my keys，不说 the my keys。中文常说“我妈妈”“我们公司”，可以省掉“的”；英语却不能用 I 或 me 代替 my：说 my keys，不说 me keys。",
+          "用 his 还是 her，只看主人是男是女：Anna lives with her dad（安娜和她爸爸住在一起），Tom is cooking for his wife（汤姆在给他妻子做饭）。东西本身是什么没有关系。中文口语里“他的”和“她的”读音相同，都是 tā de，所以要特别注意别把 his 和 her 弄混。东西或动物的“它的”用 its：The dog is eating its dinner（狗在吃它的饭）。只有说起自己家的宠物时，才常听到 his 或 her。别把 its 和 it's 搞混：its（不带撇号）是物主代词，it's 是 it is 或 it has 的缩写。",
+          "后面没有名词时，用名词性物主代词：mine（我的），yours（你的、你们的），his（他的），hers（她的），ours（我们的），theirs（他们的）。中文的“我的”既可以放在名词前，也可以单独用（“这是我的”），英语却要分开：my umbrella，但 it's mine。Is this your umbrella? No, it isn't mine.（这是你的伞吗？不，不是我的。）These seats are ours（这些座位是我们的）。这些词都不带撇号，our's 或 your's 是错的。their（他们的）、there（那里）和 they're（他们是）读音相同，但拼写不同。"
+        ],
+        "examples": [
+          {
+            "id": "a1-possessives-1",
+            "text": "Anna lives with her dad.",
+            "translation": "安娜和她爸爸住在一起。",
+            "focus": "her",
+            "distractors": [
+              "his",
+              "she",
+              "its"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessives-2",
+            "text": "Tom is cooking for his wife.",
+            "translation": "汤姆在给他妻子做饭。",
+            "focus": "his",
+            "distractors": [
+              "her",
+              "he's",
+              "him"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessives-3",
+            "text": "The dog is eating its dinner.",
+            "translation": "狗在吃它的饭。",
+            "focus": "its",
+            "distractors": [
+              "it's",
+              "it",
+              "its'"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessives-4",
+            "text": "Is this your umbrella? – No, it isn't mine.",
+            "translation": "“这是你的伞吗？”“不，不是我的。”",
+            "focus": "mine",
+            "distractors": [
+              "my",
+              "me",
+              "mine's"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessives-5",
+            "text": "We love our new flat.",
+            "translation": "我们很喜欢自己的新公寓。",
+            "focus": "our",
+            "distractors": [
+              "us",
+              "we",
+              "ours"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessives-6",
+            "text": "My parents are selling their car.",
+            "translation": "我父母打算把车卖掉。",
+            "focus": "their",
+            "distractors": [
+              "there",
+              "they're",
+              "them"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessives-7",
+            "text": "I can't find my keys.",
+            "translation": "我找不到钥匙了。",
+            "focus": "my keys",
+            "distractors": [
+              "the my keys",
+              "mine keys",
+              "me keys"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessives-8",
+            "text": "These seats are ours.",
+            "translation": "这些座位是我们的。",
+            "focus": "ours",
+            "distractors": [
+              "our",
+              "our's",
+              "us"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "my",
+          "your",
+          "his",
+          "her",
+          "its",
+          "our",
+          "their",
+          "mine",
+          "yours",
+          "hers",
+          "ours",
+          "theirs"
+        ]
+      }
+    },
+    {
+      "row": 8,
+      "label": "Tom's car：名词所有格 's",
+      "lesson": {
+        "id": "a1-possessive-s",
+        "level": "a1",
+        "title": "名词所有格 's：Tom's car, my parents' house",
+        "summary": "说某样东西是谁的，用 's：Tom's car, my sister's room，相当于中文的“的”。以 -s 结尾的复数只加撇号（my parents' house），其他复数加 's（the children's toys）。说东西的“的”一般用 of（the end of the film）。问“谁的”用 whose。",
+        "pattern": [
+          "人 + 's + 东西：Tom's car, my sister's room, the children's toys",
+          "以 -s 结尾的复数 + '：my parents' house；东西用 of：the end of the film",
+          "疑问：Whose bag is this?；a friend of mine（我的一个朋友）"
+        ],
+        "body": [
+          "要说某样东西是谁的，就在主人后面加 's，再说东西：Tom's car（汤姆的车），my sister's room（我妹妹的房间）。语序和中文的“的”一样，主人在前，东西在后。这适用于任何人，不只是名字：my boss's office（我老板的办公室）。这时东西前面不加冠词：说 Tom's car，不说 the car of Tom，也不说 the Tom's car。以 -s 结尾的复数只加撇号：my parents' house（我父母的房子），the students' books（学生们的书）。不以 -s 结尾的不规则复数仍然加 's：the children's toys（孩子们的玩具），the women's toilets（女厕所）。",
+          "说东西和地方的“的”，一般不用 's，而用 of：the end of the film（电影的结尾），the top of the page（这一页的顶部），the name of the street（这条街的名字）。注意语序和中文相反：中文说“电影的结尾”，英语是 the end of the film，先说“结尾”，再说“电影”。所以不能照中文语序说 the film end。of 在这里也不是“从”的意思，the end from the film 是错的。反过来，说人的时候用 of 就很别扭，the car of Tom 不自然，要用 's。",
+          "问东西是谁的，用 whose（谁的）：Whose bag is this?（这是谁的包？）whose 和 who's（who is 的缩写，谁是）读音完全一样，但拼写不同。要说某人是你的一个朋友，英语说 a friend of mine（我的一个朋友），类似的还有 a colleague of my sister's（我姐姐的一个同事）、a cousin of ours（我们的一个表亲）；a friend of me 是错的。"
+        ],
+        "examples": [
+          {
+            "id": "a1-possessive-s-1",
+            "text": "This is Tom's car.",
+            "translation": "这是汤姆的车。",
+            "focus": "Tom's",
+            "distractors": [
+              "Toms",
+              "Tom",
+              "Toms'"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessive-s-2",
+            "text": "My sister's room is always tidy.",
+            "translation": "我妹妹的房间总是很整齐。",
+            "focus": "sister's",
+            "distractors": [
+              "sisters",
+              "sister",
+              "sisters's"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessive-s-3",
+            "text": "We're having lunch at my parents' house.",
+            "translation": "我们在我父母家吃午饭。",
+            "focus": "parents' house",
+            "distractors": [
+              "parents's house",
+              "parents house",
+              "parent house"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessive-s-4",
+            "text": "The children's toys are everywhere.",
+            "translation": "孩子们的玩具到处都是。",
+            "focus": "children's",
+            "distractors": [
+              "childrens'",
+              "childrens",
+              "children"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessive-s-5",
+            "text": "I fell asleep before the end of the film.",
+            "translation": "电影还没结束我就睡着了。",
+            "focus": "the end of the film",
+            "distractors": [
+              "the films end",
+              "the end from the film",
+              "the film end"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessive-s-6",
+            "text": "Whose bag is this?",
+            "translation": "这是谁的包？",
+            "focus": "Whose",
+            "distractors": [
+              "Who's",
+              "Who",
+              "Whom"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessive-s-7",
+            "text": "Ben is a friend of mine.",
+            "translation": "本是我的一个朋友。",
+            "focus": "of mine",
+            "distractors": [
+              "of me",
+              "from me",
+              "of my"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "whose",
+          "of",
+          "mine"
+        ]
+      }
+    },
+    {
+      "row": 9,
+      "label": "there is 和 there are",
+      "lesson": {
+        "id": "a1-there-is",
+        "level": "a1",
+        "title": "There is 和 there are：表示存在的“有”",
+        "summary": "用 there is（单数、不可数）和 there are（复数）说某处有某物：There's a bank near here。它相当于表示存在的“有”，但不能用 have 或 has 来说。之后再谈到这样东西时，用 it 或 they。",
+        "pattern": [
+          "There's (There is) + 单数 / 不可数名词：There's a bank near here. There's some milk.",
+          "There are + 复数：There are two supermarkets in our street.",
+          "否定 / 疑问：There isn't, There aren't any；Is there...? Are there any...?"
+        ],
+        "body": [
+          "要说某处有某样东西，用 there is 或 there are。there is 用在单数名词前，或者 milk（牛奶）、bread（面包）这样的不可数名词（不能一个一个数的东西）前：There's a bank near here（这附近有一家银行），There's some bread on the table（桌上有面包）。there are 用在复数名词前：There are two supermarkets in our street（我们这条街上有两家超市）。口语里 there is 缩写成 there's。动词跟着后面的名词变。还要注意语序：中文把地点放在前面（“桌上有面包”），英语通常把地点放在句末：There's some bread on the table。",
+          "中文的“有”既表示“拥有”（我有一个姐姐），也表示“存在”（这附近有一家银行）。英语分得很清楚：拥有用 have，存在用 there is 或 there are。所以“这附近有一家银行”不能说 Here has a bank 或 It has a bank，也不能只说 Has a bank。中国学生还常说 There have two supermarkets，这也是错的：there 后面用 be 动词（is 或 are），不用 have。“厨房里没有椅子”是 There aren't any chairs in the kitchen。",
+          "否定是 there isn't（单数、不可数）和 there aren't（复数），意思是“没有”：There isn't a lift in this building（这栋楼没有电梯）。疑问句把 is 或 are 提到 there 前面：Is there any milk?（还有牛奶吗？），Are there any good restaurants here?（这里有好餐馆吗？）。there is 后面常用 a（一个）；肯定句里用 some（一些），疑问句和否定句里用 any（一些、任何）：There's some milk，但 Is there any milk? 和 There isn't any milk。",
+          "there is 用来引出新的东西。之后再谈到它时，用 it 或 they：There's a new café in town. It's very small.（城里有一家新开的咖啡馆，很小。）第一句说有这么一家咖啡馆，用 there's；第二句讲的是这家具体的咖啡馆，用 it。中文第二句往往直接说“很小”，不用主语，英语却一定要有 it。"
+        ],
+        "examples": [
+          {
+            "id": "a1-there-is-1",
+            "text": "There's a bank near here.",
+            "translation": "这附近有一家银行。",
+            "focus": "There's",
+            "distractors": [
+              "Has",
+              "It has",
+              "Is"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-there-is-2",
+            "text": "There are two supermarkets in our street.",
+            "translation": "我们这条街上有两家超市。",
+            "focus": "There are",
+            "distractors": [
+              "There is",
+              "It has",
+              "They are"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-there-is-3",
+            "text": "Is there any milk in the fridge?",
+            "translation": "冰箱里还有牛奶吗？",
+            "focus": "Is there",
+            "distractors": [
+              "Are there",
+              "Is it",
+              "Has it"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-there-is-4",
+            "text": "Are there any good restaurants here?",
+            "translation": "这里有好餐馆吗？",
+            "focus": "Are there",
+            "distractors": [
+              "Is there",
+              "Are they",
+              "Has it"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-there-is-5",
+            "text": "There isn't a lift in this building.",
+            "translation": "这栋楼没有电梯。",
+            "focus": "isn't",
+            "distractors": [
+              "aren't",
+              "doesn't",
+              "hasn't"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-there-is-6",
+            "text": "There's a new café in town. It's very small.",
+            "translation": "城里有一家新开的咖啡馆，很小。",
+            "focus": "It's",
+            "distractors": [
+              "There's",
+              "There is"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-there-is-7",
+            "text": "There's some bread on the table.",
+            "translation": "桌上有面包。",
+            "focus": "some",
+            "distractors": [
+              "a",
+              "any"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-there-is-8",
+            "text": "There aren't any chairs in the kitchen.",
+            "translation": "厨房里没有椅子。",
+            "focus": "aren't any",
+            "distractors": [
+              "isn't any",
+              "aren't some",
+              "aren't no"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "there",
+          "some",
+          "any"
+        ]
+      }
+    },
+    {
+      "row": 10,
+      "label": "have got 和 have",
+      "lesson": {
+        "id": "a1-have-got",
+        "level": "a1",
+        "title": "have got 和 have：英式英语里的“有”",
+        "summary": "英式英语表示拥有东西、有家人和生病时常用 have got：I've got a sister。疑问用 Have you got...?，否定用 haven't got；Do you have...? 同样正确。表示动作（have breakfast）和过去（I had）时不用 got。",
+        "pattern": [
+          "I've / you've / we've / they've got, he's / she's / it's got + 东西：I've got a sister.",
+          "Have you got a car? Yes, I have. / No, I haven't. She hasn't got a car.",
+          "不用 got：have breakfast, have a shower；过去：I had a dog."
+        ],
+        "body": [
+          "英国人日常说“有”（拥有）的时候，很常用 have got：I've got a sister（我有一个姐姐），We've got a big garden（我们有一个大花园），She's got a cold（她感冒了）。have got 几乎总是缩写：I've got, you've got, we've got, they've got，第三人称单数是 he's got, she's got, it's got，这里的 's 是 has，不是 is。中文的“有”不随人称变化，英语却要分 have 和 has：she has got 缩写成 she's got，不能说 She have got。这里的 got 没有自己的意思，have got 就是“有”。I got a sister 少了 have，是错的：I got 的意思是“我得到了”，不带 have 听起来像很随便的美式口语。",
+          "疑问句把 have 放到前面：Have you got a pen?（你有笔吗？），Has your flat got a balcony?（你的公寓有阳台吗？）。简略回答只重复 have，不带 got：Yes, I have（有）或 No, I haven't（没有）。否定是 haven't got 和 hasn't got：We haven't got a car（我们没有车）。",
+          "不带 got 的 have 也同样正确，英式英语也这样用，疑问句和否定句要借助 do：Do you have any children?（您有孩子吗？），I don't have a car（我没有车）。美式英语通常用这种形式。两种说法不能混在一起：Do you have got...? 或 I don't have got 都是错的。",
+          "have got 只表示状态上的“有”：拥有东西、有家人、有约会或生病（I've got a meeting at three，我三点有个会）。have 表示动作时，从不加 got：have breakfast（吃早饭），have a shower（洗澡），have a party（开派对）。这些说法在中文里用的动词各不相同（吃、洗、开），最好整体记住；have breakfast 一般也不加冠词。过去时也不用 got：When I was a child, I had a dog（我小时候养过一条狗）。中文靠“小时候”这样的时间词表示过去，“有”“养”这些动词本身不变（“了”“过”也不等于过去时）；英语却必须把动词变成过去式 had。"
+        ],
+        "examples": [
+          {
+            "id": "a1-have-got-1",
+            "text": "I've got a sister and two brothers.",
+            "translation": "我有一个姐姐和两个哥哥。",
+            "focus": "I've got",
+            "distractors": [
+              "I got",
+              "I'm got",
+              "I'm having"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-have-got-2",
+            "text": "She's got a cold, so she's staying at home.",
+            "translation": "她感冒了，所以待在家里。",
+            "focus": "She's got",
+            "distractors": [
+              "She's",
+              "She have got",
+              "She's having"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-have-got-3",
+            "text": "Have you got a pen? – Yes, I have.",
+            "translation": "“你有笔吗？”“有。”",
+            "focus": "I have",
+            "distractors": [
+              "I've",
+              "I've got",
+              "I got"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-have-got-4",
+            "text": "We haven't got a car.",
+            "translation": "我们没有车。",
+            "focus": "haven't got",
+            "distractors": [
+              "don't have got",
+              "hasn't got",
+              "not have got"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-have-got-5",
+            "text": "Do you have any children?",
+            "translation": "您有孩子吗？",
+            "focus": "Do",
+            "distractors": [
+              "Are",
+              "Is",
+              "Does"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-have-got-6",
+            "text": "I usually have breakfast at seven.",
+            "translation": "我通常七点吃早饭。",
+            "focus": "have breakfast",
+            "distractors": [
+              "have got breakfast",
+              "have a breakfast",
+              "have the breakfast"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-have-got-7",
+            "text": "When I was a child, I had a dog.",
+            "translation": "我小时候养过一条狗。",
+            "focus": "had",
+            "distractors": [
+              "have got",
+              "has got",
+              "having"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-have-got-8",
+            "text": "Has your flat got a balcony?",
+            "translation": "你的公寓有阳台吗？",
+            "focus": "Has",
+            "distractors": [
+              "Have",
+              "Does",
+              "Is"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "have",
+          "got",
+          "breakfast"
+        ]
+      }
+    }
+  ]
+}

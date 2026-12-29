@@ -1,0 +1,1366 @@
+{
+  "level": {
+    "id": "b2"
+  },
+  "rows": [
+    {
+      "row": 12,
+      "label": "機能動詞結合（Funktionsverbgefüge）：zur Verfügung stellen、in Frage kommen、eine Entscheidung treffen",
+      "lesson": {
+        "id": "b2-funktionsverben",
+        "level": "b2",
+        "title": "機能動詞結合：eine Entscheidung treffen、zur Verfügung stellen",
+        "summary": "機能動詞結合（Funktionsverbgefüge）は、名詞と動詞が組になって、おおよそ1つの動詞と同じ意味を表す決まった言い方です（eine Entscheidung treffen = entscheiden「決める」）。改まったドイツ語やビジネスのドイツ語でよく使われ、ひとまとまりで覚えるのがいちばんです。",
+        "pattern": [
+          "eine Entscheidung treffen = entscheiden",
+          "主語 + 機能動詞（2番目）+ ... + zur Verfügung / in Frage / in Kraft",
+          "etwas zur Verfügung stellen / zur Verfügung stehen"
+        ],
+        "body": [
+          "機能動詞結合（Funktionsverbgefüge）は、動詞が本来の意味をほとんど失い、名詞が中身を担う決まった組み合わせです。eine Entscheidung treffenはentscheiden（決める）と同じ意味ですが、treffenだけなら「会う」「当たる」という意味です。単純な動詞より改まって聞こえるので、新聞、職場、役所の手紙などでよく使われます。日本語にも「決定を下す」「質問をする」「考慮に入れる」のような言い方があり、「下す」「する」「入れる」の意味はとても軽くなっています。ただ、どの動詞を使うかはドイツ語と日本語でほとんど一致しないので、動詞を一語ずつ訳してはいけません。",
+          "種類は2つあります。1つ目は名詞が直接目的語になる型で、名詞は4格（対格、動作が向かうものを表す格）になります：eine Entscheidung treffen、eine Frage stellen、Kritik üben、Bescheid geben。2つ目は名詞が前置詞と一緒に使われる型です：zur Verfügung stellen（提供する）、in Frage kommen（考えられる、候補になる）、in Kraft treten（発効する）、zum Ausdruck bringen（表現する）。人称変化した動詞は2番目に置かれ、名詞の部分は分離動詞の前つづりと同じように文末に来ます：Die Firma stellt den Mitarbeitern neue Laptops zur Verfügung。こうしてドイツ語に典型的な枠構造（Satzklammer）ができます。否定するときはnichtを前置詞の部分の前に置きます（Das kommt nicht in Frage）。einがつくはずの名詞ならkeinを使います（keine Entscheidung treffen）。",
+          "よくある間違いは、日本語の動詞をそのまま持ち込むことです。「決定をする」からeine Entscheidung machenとは言えず、eine Entscheidung treffenです。「質問をする」にはstellenを使い、eine Frage fragenとは決して言いません。法律が「発効する」「施行される」も、kommenではなくtretenを使ってDas Gesetz tritt in Kraftと言います。ですから、どの言い方も名詞、動詞、前置詞をまとめて1つのかたまりとして覚えましょう。",
+          "対比の例文は、zur Verfügung stellenとzur Verfügung stehenの組を示しています。stellenは動作です：だれかが何かを使えるようにするので、動詞は4格の目的語をとります（Die Firma stellt neue Laptops zur Verfügung）。stehenは状態です：何かが使える状態にあり、だれが使えるのかは3格（与格）で表します（Der Raum steht Ihnen zur Verfügung）。これは、すでに知っているstellen（立てて置く）とstehen（立っている）の「動作と状態」の関係と同じで、日本語の「立てる」と「立つ」の関係に似ています。"
+        ],
+        "examples": [
+          {
+            "id": "b2-funktionsverben-1",
+            "text": "Die Firma stellt den Mitarbeitern neue Laptops zur Verfügung.",
+            "translation": "会社は社員に新しいノートパソコンを提供しています。",
+            "focus": "stellt",
+            "distractors": [
+              "steht",
+              "legt",
+              "macht"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-funktionsverben-2",
+            "text": "Wir müssen bis Freitag eine Entscheidung treffen.",
+            "translation": "金曜日までに決定を下さなければなりません。",
+            "focus": "treffen",
+            "distractors": [
+              "bringen",
+              "nehmen",
+              "geben"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-funktionsverben-3",
+            "text": "Das kommt nicht in Frage.",
+            "translation": "それは問題外です。",
+            "focus": "kommt",
+            "distractors": [
+              "geht",
+              "stellt",
+              "bringt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-funktionsverben-4",
+            "text": "Der Konferenzraum steht Ihnen ab Montag zur Verfügung.",
+            "translation": "会議室は月曜日からご利用いただけます。",
+            "focus": "steht",
+            "distractors": [
+              "stellt",
+              "kommt",
+              "bringt"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-funktionsverben-5",
+            "text": "Darf ich Ihnen eine Frage stellen?",
+            "translation": "ひとつ質問してもよろしいですか？",
+            "focus": "stellen",
+            "distractors": [
+              "fragen",
+              "machen",
+              "geben"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-funktionsverben-6",
+            "text": "Das neue Gesetz tritt im Januar in Kraft.",
+            "translation": "新しい法律は1月に施行されます。",
+            "focus": "tritt",
+            "distractors": [
+              "kommt",
+              "geht",
+              "stellt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "Verfügung",
+          "Entscheidung",
+          "Frage",
+          "Kraft",
+          "stellen",
+          "stehen",
+          "treffen",
+          "kommen",
+          "treten"
+        ]
+      }
+    },
+    {
+      "row": 13,
+      "label": "心態詞 doch、ja、mal、eben、halt、wohl",
+      "lesson": {
+        "id": "b2-modal-particles",
+        "level": "b2",
+        "title": "心態詞：doch、ja、mal、eben、halt、wohl",
+        "summary": "心態詞は文の内容を変えず、念押し、親しみ、あきらめ、推測といった話し手の気持ちを表します。話し言葉でとてもよく使われ、これがないとドイツ語はそっけなく聞こえることがあります。",
+        "pattern": [
+          "Komm doch vorbei! / Du weißt ja, ... / Hilf mir mal!",
+          "Das ist eben/halt so. / Er ist wohl krank.",
+          "Wo warst du denn?（dennは疑問文だけ）"
+        ],
+        "body": [
+          "心態詞（Modalpartikeln）は、doch、ja、mal、eben、halt、wohlのような短い語です。文の内容は変えず、驚き、いら立ち、親しみ、あきらめ、推測といった話し手の気持ちを添えます。心態詞のない文も文法的には正しいのですが、会話では冷たく、ぶっきらぼうに聞こえることがあります。働きは日本語の「よ」「ね」「でしょう」「ってば」「ちょっと」などによく似ているので、日本語話者にはなじみやすい語です。ただし一対一には対応しないので、典型的な場面と一緒に覚えましょう。心態詞は強く読まず、文頭ではなく文の中ほど、動詞の後ろで、たいてい代名詞の後ろに置きます。日本語の「よ」「ね」は文末に来ますが、ドイツ語の心態詞は文の真ん中に来る点に注意してください。",
+          "平叙文のdochは、相手も知っていることを思い出させたり、軽い非難を表したりします。命令文では誘いや助言を温かくします：Komm doch vorbei!（ぜひ寄ってよ）。jaは話し手と聞き手がすでに知っていることを示したり、驚きを表したりします：Du weißt ja, ...（知ってるよね、～）。malは頼みや命令をやわらげ、気軽な感じにします：Kannst du mir mal helfen?（ちょっと手伝ってくれる？）。ebenとhaltは、変えられないことを受け入れるしかないという気持ちを表し、日本語の「まあ、しかたない」に近い語です。haltはドイツ南部とオーストリアで、ebenは北部でよく使われます。wohlは推測を表し、「たぶん～だろう」に当たります：Sie wird wohl im Stau stehen。",
+          "文の種類に気をつけましょう。jaは平叙文に、ebenとhaltは平叙文と、ときどき命令文に使います（Dann frag halt!）。malは主に依頼と命令に、dochは平叙文と命令文に使い、ふつうの疑問文には使いません。学習者は心態詞をまったく使わないことが多く、そのため思っている以上にきつく聞こえてしまいます。答えの語とも混同しないでください。文頭のjaは「はい」という意味です。また、否定疑問文への返事のDoch!（Hast du keinen Hunger? Doch!）は「いや、すいてるよ」という意味です。日本語では「おなかすいてないの？」に「ううん、すいてる」と答えますが、ドイツ語ではこのときDoch!を使います。これらは心態詞ではありません。",
+          "対比の例文は、疑問文に使う心態詞dennを示しています：Wo warst du denn so lange? dennは疑問文をより自然にし、関心や驚きを表します。日本語の「一体」や「～の？」に近い働きです（一体どこにいたの？）。疑問文にja、eben、haltは入れられません。また、ふつうの平叙文のdennは心態詞ではなく、「というのは」という意味の接続詞です。"
+        ],
+        "examples": [
+          {
+            "id": "b2-modal-particles-1",
+            "text": "Komm doch heute Abend vorbei!",
+            "translation": "今晩ぜひ寄ってよ！",
+            "focus": "doch",
+            "distractors": [
+              "denn",
+              "wohl",
+              "nämlich"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-modal-particles-2",
+            "text": "Du weißt ja, dass ich kein Fleisch esse.",
+            "translation": "ほら、私が肉を食べないのは知ってるでしょ。",
+            "focus": "ja",
+            "distractors": [
+              "mal",
+              "denn",
+              "etwa"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-modal-particles-3",
+            "text": "Kannst du mir mal das Salz geben?",
+            "translation": "ちょっと塩を取ってくれる？",
+            "focus": "mal",
+            "distractors": [
+              "ja",
+              "halt",
+              "doch"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-modal-particles-4",
+            "text": "Dann nehmen wir eben den Bus.",
+            "translation": "じゃあ、バスで行くしかないね。",
+            "focus": "eben",
+            "distractors": [
+              "denn",
+              "etwa"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-modal-particles-5",
+            "text": "Er hat halt keine Lust.",
+            "translation": "彼はただ気が乗らないんですよ。",
+            "focus": "halt",
+            "distractors": [
+              "denn",
+              "etwa",
+              "bitte"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-modal-particles-6",
+            "text": "Sie wird wohl im Stau stehen.",
+            "translation": "彼女はたぶん渋滞にはまっているんでしょう。",
+            "focus": "wohl",
+            "distractors": [
+              "denn",
+              "etwa",
+              "bitte"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-modal-particles-7",
+            "text": "Wo warst du denn so lange?",
+            "translation": "こんなに長い間、一体どこにいたの？",
+            "focus": "denn",
+            "distractors": [
+              "ja",
+              "halt",
+              "nämlich"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "doch",
+          "ja",
+          "mal",
+          "eben",
+          "halt",
+          "wohl",
+          "denn"
+        ]
+      }
+    },
+    {
+      "row": 14,
+      "label": "wer、was、wo(r)-の関係文（Wer ..., der ...; alles, was ...）",
+      "lesson": {
+        "id": "b2-wer-was-relative",
+        "level": "b2",
+        "title": "wer、was、wo(r)-の関係文：Wer ..., der ...; alles, was ...",
+        "summary": "関係文が指す名詞がないとき、ドイツ語はwer（～する人はだれでも）やwas（～すること）を使います。wasはalles、nichts、etwas、名詞化した最上級、前の文全体のあとにも使い、前置詞と結びつくとwo(r) + 前置詞になります。",
+        "pattern": [
+          "Wer/Wem ... + 動詞（文末）, (der/dem) + 動詞 + ...",
+          "alles / nichts / etwas / das Beste, was ...",
+          "nichts, worüber / wofür / woran ..."
+        ],
+        "body": [
+          "関係文の前にそれが指す名詞がないとき、ドイツ語はder、die、dasではなく、wer（～する人）とwas（～すること、～もの）を使います（不定関係代名詞）。werは「～する人はだれでも」という意味です：Wer zu spät kommt, muss draußen warten（遅れて来た人は外で待たなければなりません）。この種の関係文はふつう文頭に置かれ、その動詞は文末に来ます。そのあとの主文は、動詞か、指示語のder、den、demで始まります。日本語の「遅れて来た人は」の「人」に当たる名詞が、ドイツ語ではwerの中に含まれていると考えるとわかりやすいでしょう。",
+          "werは格によって形が変わります：wer（1格、主格）、wen（4格、対格）、wem（3格、与格）、wessen（2格、属格）。格を決めるのは関係文の中の動詞です：Wem das Essen nicht schmeckt, ...（schmeckenは3格をとります。料理das Essenが主語で、口に合わない人が3格になります）。主文の指示語は、主文の動詞が求める格になります：Wer mir hilft, dem helfe ich auch（helfenは3格をとります）。日本語では「～を手伝う」と言いますが、helfenの相手は4格ではなく3格なので注意しましょう。両方が1格のときは、derはふつう省きます：Wer viel arbeitet, braucht Urlaub。",
+          "wasは、特定のものを指さない語のあとに使います：alles、nichts、etwas、vieles、das。また、名詞として使った最上級のあと（das Beste, was ...）や、前の文全体を受けるときにも使います：Er hat die Prüfung bestanden, was mich sehr freut（彼は試験に合格し、それが私にはとてもうれしいです）。wasに前置詞が必要になるときは、代わりにwo(r) + 前置詞を使います：nichts, worüber ich mich freue、alles, wofür er kämpft。母音で始まる前置詞の前にはrが入ります（worüber、woran、worauf）。よくある間違いは、allesやnichtsのあとにwasではなくdasやdassを使うことです。",
+          "対比の例文では、関係文が具体的な名詞のあとに来ます：Ich kenne den Mann, der dort wartet。このときはB1の課で学んだふつうの関係代名詞der、die、dasを使い、その名詞の性と数に合わせます。werとwasを使うのは、そういう名詞がないときか、alles、nichts、etwas、前の文全体のあとだけです。日本語の「あそこで待っている人」では説明が名詞の前に来ますが、ドイツ語の関係文は名詞のあとに来て、コンマで区切られます。"
+        ],
+        "examples": [
+          {
+            "id": "b2-wer-was-relative-1",
+            "text": "Wer zu spät kommt, muss draußen warten.",
+            "translation": "遅れて来た人は外で待たなければなりません。",
+            "focus": "Wer",
+            "distractors": [
+              "Der",
+              "Wen",
+              "Wem"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-wer-was-relative-2",
+            "text": "Wem das Essen nicht schmeckt, der kann etwas anderes bestellen.",
+            "translation": "料理が口に合わない人は、何か別のものを注文できます。",
+            "focus": "Wem",
+            "distractors": [
+              "Wer",
+              "Wen",
+              "Wessen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-wer-was-relative-3",
+            "text": "Wer mir hilft, dem helfe ich auch.",
+            "translation": "私を手伝ってくれる人のことは、私も手伝います。",
+            "focus": "dem",
+            "distractors": [
+              "der",
+              "den",
+              "wem"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-wer-was-relative-4",
+            "text": "Das ist alles, was ich weiß.",
+            "translation": "私が知っているのはそれで全部です。",
+            "focus": "was",
+            "distractors": [
+              "dass",
+              "der",
+              "wo"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-wer-was-relative-5",
+            "text": "Er hat die Prüfung bestanden, was mich sehr freut.",
+            "translation": "彼は試験に合格しました。それが私にはとてもうれしいです。",
+            "focus": "was",
+            "distractors": [
+              "das",
+              "dass",
+              "welche"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-wer-was-relative-6",
+            "text": "Das ist etwas, woran ich oft denke.",
+            "translation": "それは私がよく考えることです。",
+            "focus": "woran",
+            "distractors": [
+              "daran",
+              "wofür",
+              "wovon"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-wer-was-relative-7",
+            "text": "Ich kenne den Mann, der dort wartet.",
+            "translation": "あそこで待っている男の人を知っています。",
+            "focus": "der",
+            "distractors": [
+              "wer",
+              "was",
+              "den"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "wer",
+          "was",
+          "woran",
+          "worüber",
+          "alles",
+          "nichts",
+          "etwas"
+        ]
+      }
+    },
+    {
+      "row": 15,
+      "label": "後に来る文の代わりをするes（Es freut mich, dass ...; Ich finde es gut, dass ...）",
+      "lesson": {
+        "id": "b2-es-correlate",
+        "level": "b2",
+        "title": "後の文を予告するes：Es freut mich, dass ...; Ich finde es gut, dass ...",
+        "summary": "主語や目的語が後ろに来る文全体であるとき、主文ではよくesがその場所を埋めます。その文が先に来るときは、esは使いません。",
+        "pattern": [
+          "Es freut mich / Es ist wichtig, dass ... / ... zu ...",
+          "Ich finde es gut, dass ... / Mir fällt es schwer, ... zu ...",
+          "Dass ..., freut mich.（esなし）"
+        ],
+        "body": [
+          "ドイツ語の平叙文では、動詞の前の位置を空けておくことができません。また、目的語を実際に言わなければならない動詞もあります。本当の主語や目的語が後ろに来る文全体（dass文、ob文、zu不定詞句）であるとき、主文ではesがその場所を埋めます。Es freut mich, dass du gekommen bistは「来てくれてうれしい」という意味で、esそのものには意味がなく、後ろに続く文を予告しているだけです。日本語では「来てくれてうれしい」のように主語を言わないのがふつうなので、このesはつい忘れがちです。ドイツ語ではこの位置を空けられない、と覚えておきましょう。日本語に当たる語がなくても、ドイツ語ではesが必要です：Ich kann es kaum erwarten, ... zu ...（～するのが待ちきれない）。",
+          "よく使う型は次のとおりです：Es ist wichtig, ... zu ...（wichtigの代わりにschön、schwerなども使えます）、Es freut mich, dass ...、Es ärgert mich, dass ...、Mir fällt es schwer, ... zu ...（～するのはつらい、苦手だ）、Ich finde es gut, dass ...、Ich kann es kaum erwarten, ... zu ...。finden、schaffen、satt habenの場合、標準ドイツ語では目的語のesが必要です。esはいつも中性で、主語でも目的語でも形が変わらないので、er、ihn、ihmに置き換えてはいけません。",
+          "よくある間違いは、文頭に何もない文です：Ist wichtig, dass ...やFreut mich, dass ...。会話では短い返事としてFreut mich!（うれしいです）を耳にしますが、完全な平叙文を動詞で始めることはできません：Es ist wichtig, regelmäßig Sport zu treiben。esとdasの違いにも注意しましょう：dasはすでに言ったことを指し、esはこれから来ることを指します。",
+          "対比の例文では、副文（dassなどで始まり、動詞が文末に来る文）が先に来ています：Dass du gekommen bist, freut mich sehr。この場合は副文そのものが文頭の位置を埋めるので、esは使いません。Dass du gekommen bist, freut es michは間違いです。zu不定詞句も同じです：Regelmäßig Sport zu treiben ist wichtig。esは、後ろに来る文の代わりとしてだけ使います。"
+        ],
+        "examples": [
+          {
+            "id": "b2-es-correlate-1",
+            "text": "Es freut mich, dass du gekommen bist.",
+            "translation": "来てくれてうれしいよ。",
+            "focus": "Es",
+            "distractors": [
+              "Er",
+              "Ihn",
+              "Ihm"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-es-correlate-2",
+            "text": "Ich finde es gut, dass ihr zusammenarbeitet.",
+            "translation": "君たちが協力しているのはいいことだと思う。",
+            "focus": "es",
+            "distractors": [
+              "er",
+              "ihn",
+              "sie"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-es-correlate-3",
+            "text": "Es ist wichtig, regelmäßig Sport zu treiben.",
+            "translation": "定期的に運動することは大切です。",
+            "focus": "Es",
+            "distractors": [
+              "Er",
+              "Sie",
+              "Ihm"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-es-correlate-4",
+            "text": "Mir fällt es schwer, früh aufzustehen.",
+            "translation": "早起きするのはつらいです。",
+            "focus": "es",
+            "distractors": [
+              "er",
+              "ihn",
+              "ihm"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-es-correlate-5",
+            "text": "Ich kann es kaum erwarten, dich wiederzusehen.",
+            "translation": "また会えるのが待ちきれないよ。",
+            "focus": "es",
+            "distractors": [
+              "er",
+              "ihn",
+              "sich"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-es-correlate-6",
+            "text": "Dass du gekommen bist, freut mich sehr.",
+            "translation": "来てくれて本当にうれしいよ。",
+            "focus": "Dass",
+            "distractors": [
+              "Es",
+              "Das",
+              "Ob"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "es",
+          "dass",
+          "freuen",
+          "finden",
+          "wichtig"
+        ]
+      }
+    },
+    {
+      "row": 16,
+      "label": "話法の助動詞の現在完了形：二重不定詞（Ich habe arbeiten müssen.）と副文での語順",
+      "lesson": {
+        "id": "b2-double-infinitive",
+        "level": "b2",
+        "title": "話法の助動詞の現在完了形：Ich habe arbeiten müssen",
+        "summary": "話法の助動詞がほかの不定詞と一緒に現在完了形で使われるときは、過去分詞ではなく不定詞の形になります：habe arbeiten müssen。副文では、完了の助動詞が2つの不定詞の前に来ます：dass er hat kommen können。",
+        "pattern": [
+          "haben + ... + 不定詞 + 話法の助動詞（不定詞）",
+          "..., dass + 主語 + ... + hat + 不定詞 + 話法の助動詞",
+          "ほかの動詞がないとき：Das habe ich nicht gewollt."
+        ],
+        "body": [
+          "話法の助動詞（können、müssen、dürfen、wollen、sollen）をほかの動詞と一緒に現在完了形で使うとき、ドイツ語では過去分詞gekonntやgemusstではなく、話法の助動詞の不定詞を使います。こうしてできるのが二重不定詞（代替不定詞、Ersatzinfinitiv）です：Ich habe gestern lange arbeiten müssen（昨日は遅くまで働かなければなりませんでした）。完了の助動詞は、本動詞がふつうseinで現在完了形を作る場合でも、いつもhabenです：Wir haben nicht kommen können。lassenも同じで、sehenとhörenもよくこの形になります：Ich habe dich warten lassen。過去分詞gelassenもときどき耳にしますが、標準の形は不定詞です。",
+          "話し言葉では、話法の助動詞の過去には短い過去形（ich musste arbeiten、wir konnten nicht kommen）のほうがよく使われます。それでも、二重不定詞を使った現在完了形もよく聞いたり読んだりします。学習者によくある間違いは、ふつうの現在完了形の型にならって過去分詞を使い、habe arbeiten gemusstと言うことです。これは間違いです。",
+          "副文では、一般的な規則からすると完了の助動詞は文末に来るはずですが、実際には2つの不定詞の前に来ます：..., dass er gestern nicht hat kommen können。つまり語順は「完了の助動詞 + 本動詞 + 話法の助動詞」です。lassenも同じです：Es tut mir leid, dass ich dich habe warten lassen。kommen können hatという語順は、標準ドイツ語では間違いとされます。",
+          "対比の例文では、話法の助動詞がほかの不定詞なしで単独で使われています：Das habe ich nicht gewollt。このときは本当の過去分詞gewollt、gekonnt、gemusst、gedurftを使います。規則は簡単です：文の中にほかの不定詞があれば話法の助動詞も不定詞になり、なければ過去分詞になります。"
+        ],
+        "examples": [
+          {
+            "id": "b2-double-infinitive-1",
+            "text": "Ich habe gestern lange arbeiten müssen.",
+            "translation": "昨日は遅くまで働かなければなりませんでした。",
+            "focus": "müssen",
+            "distractors": [
+              "gemusst",
+              "muss",
+              "musste"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-double-infinitive-2",
+            "text": "Wir haben das Konzert nicht sehen können.",
+            "translation": "私たちはコンサートを見ることができませんでした。",
+            "focus": "können",
+            "distractors": [
+              "gekonnt",
+              "konnten",
+              "kann"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-double-infinitive-3",
+            "text": "Das habe ich nicht gewollt.",
+            "translation": "そんなつもりではなかったんです。",
+            "focus": "gewollt",
+            "distractors": [
+              "wollen",
+              "will",
+              "wollte"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-double-infinitive-4",
+            "text": "Er sagt, dass er gestern nicht hat kommen können.",
+            "translation": "彼は、昨日は来られなかったと言っています。",
+            "focus": "hat kommen können",
+            "distractors": [
+              "kommen können hat",
+              "hat kommen gekonnt",
+              "hat gekommen können"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-double-infinitive-5",
+            "text": "Es tut mir leid, dass ich dich habe warten lassen.",
+            "translation": "待たせてしまってごめんね。",
+            "focus": "habe warten lassen",
+            "distractors": [
+              "warten lassen habe",
+              "habe gewartet lassen",
+              "habe warten gelassen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-double-infinitive-6",
+            "text": "Leider haben wir den Vertrag noch nicht unterschreiben dürfen.",
+            "translation": "残念ながら、まだ契約書に署名することが許されていません。",
+            "focus": "dürfen",
+            "distractors": [
+              "gedurft",
+              "durften",
+              "darf"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "können",
+          "müssen",
+          "dürfen",
+          "wollen",
+          "lassen",
+          "haben"
+        ]
+      }
+    },
+    {
+      "row": 17,
+      "label": "認容文：auch wenn、selbst wenn、wenn auch、zwar ... aber",
+      "lesson": {
+        "id": "b2-concessive",
+        "level": "b2",
+        "title": "認容文：auch wenn、selbst wenn、wenn auch、zwar ... aber",
+        "summary": "auch wennとselbst wennは「たとえ～でも」という意味で、ありうる状況について言うことがよくあります。wenn auchは制限を加え（～とはいえ）、zwar ... aberは「確かに～だが」に当たります。",
+        "pattern": [
+          "Auch wenn / Selbst wenn + ... + 動詞（文末）, 動詞 + 主語 ...",
+          "..., wenn auch + ...",
+          "主語 + 動詞 + zwar ..., aber ..."
+        ],
+        "body": [
+          "認容文は、ある事情があるにもかかわらず何かが成り立つことを表します。B1でobwohl（～にもかかわらず、～けれども）を学びました。auch wennとselbst wennは「たとえ～でも」という意味です：Auch wenn es regnet, gehen wir spazieren。これらは副文を導くので、動詞は文末に来ます。現実の事実について言うobwohlと違い、auch wennとselbst wennはありうる状況や想像上の状況について言うことが多いので、接続法第2式も使えます：Selbst wenn ich Zeit hätte, würde ich nicht mitkommen（たとえ時間があったとしても、一緒には行かないでしょう）。selbst wennはauch wennより少し強い言い方です。日本語の「（たとえ）雨が降っても」がauch wenn、「雨が降ったのに」がobwohlに近いと考えるとよいでしょう。",
+          "認容文が先に来るとき、主文はふつう動詞で始まります（gehen wir spazieren）。auch wennとselbst wennのあとでは、主文が独立した発言のように感じられるため、ふつうの語順も可能です：Auch wenn es regnet, wir gehen spazieren。wenn auchはより改まった表現で、認容の部分を動詞のない短い語句に縮めることがよくあります：Er hat die Stelle bekommen, wenn auch mit etwas Glück（少し運もあったとはいえ）。2語の順番に注意しましょう：auch wennは文全体を導き、wenn auchはたいてい主文のあとに続いて制限を加えます。",
+          "zwar ... aberは2つの部分からなる接続表現です。前半のzwarで1つの事実を認め、後半のaber（またはdoch）で反対のことを述べます：Das Hotel war zwar teuer, aber sehr schön（そのホテルは確かに高かったけれど、とてもすてきでした）。日本語の「確かに～が」にとても近い言い方です。zwarは副詞なので語順を変えません。動詞のあとか文頭に置き、文頭に置くときはすぐあとに動詞が来ます（Zwar spricht sie gut Deutsch, ...）。よくある間違いは、aberの代わりにsondernを使うことです。sondern（そうではなくて）は否定のあとにだけ使います。",
+          "対比の例文はobwohlを使っています：Obwohl es geregnet hat, sind wir spazieren gegangen。obwohlは現実の、わかっている事実を導き（本当に雨が降りました）、主文は動詞で始まります。trotzは2格（属格）をとる前置詞（trotz des Regens、雨にもかかわらず）、trotzdemは主文で使う副詞（それでも）なので、どちらも副文を導くことはできません。"
+        ],
+        "examples": [
+          {
+            "id": "b2-concessive-1",
+            "text": "Auch wenn es regnet, gehen wir spazieren.",
+            "translation": "たとえ雨が降っても、私たちは散歩に行きます。",
+            "focus": "Auch wenn",
+            "distractors": [
+              "Trotz",
+              "Damit",
+              "Zwar"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-concessive-2",
+            "text": "Selbst wenn ich Zeit hätte, würde ich nicht mitkommen.",
+            "translation": "たとえ時間があったとしても、私は一緒には行かないでしょう。",
+            "focus": "Selbst wenn",
+            "distractors": [
+              "Selbst ob",
+              "Selbst dass",
+              "Trotz"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-concessive-3",
+            "text": "Das Hotel war zwar teuer, aber sehr schön.",
+            "translation": "そのホテルは確かに高かったけれど、とてもすてきでした。",
+            "focus": "zwar",
+            "distractors": [
+              "obwohl",
+              "sondern",
+              "weder"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-concessive-4",
+            "text": "Er hat die Stelle bekommen, wenn auch mit etwas Glück.",
+            "translation": "彼は、少し運もあったとはいえ、その仕事に就きました。",
+            "focus": "wenn auch",
+            "distractors": [
+              "zwar auch",
+              "als ob",
+              "ob auch"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-concessive-5",
+            "text": "Zwar spricht sie gut Deutsch, aber sie versteht keinen Dialekt.",
+            "translation": "彼女はドイツ語は確かに上手ですが、方言はまったくわかりません。",
+            "focus": "aber",
+            "distractors": [
+              "sondern",
+              "oder",
+              "sodass"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-concessive-6",
+            "text": "Obwohl es geregnet hat, sind wir spazieren gegangen.",
+            "translation": "雨が降ったにもかかわらず、私たちは散歩に行きました。",
+            "focus": "Obwohl",
+            "distractors": [
+              "Trotz",
+              "Trotzdem",
+              "Damit"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "auch",
+          "wenn",
+          "selbst",
+          "zwar",
+          "aber",
+          "obwohl"
+        ]
+      }
+    },
+    {
+      "row": 18,
+      "label": "原因と結果を表す改まった接続語：da、folglich、infolgedessen、somit、nämlich",
+      "lesson": {
+        "id": "b2-causal-connectors",
+        "level": "b2",
+        "title": "原因と結果：da、folglich、infolgedessen、somit、nämlich",
+        "summary": "daは原因を表す改まった接続詞で、動詞を文末に送ります。folglich、infolgedessen、somitは結果を表す副詞で文頭に置けますが、nämlichはあとから理由を加える語で、文頭には決して来ません。",
+        "pattern": [
+          "Da + ... + 動詞（文末）, 動詞 + 主語 ...",
+          "..., folglich / infolgedessen / somit + 動詞 + 主語 ...",
+          "..., 主語 + 動詞 + nämlich ..."
+        ],
+        "body": [
+          "書き言葉や公的なドイツ語では、原因と結果をより改まった接続詞や副詞で表すことがよくあります。da（～なので）はweilと同じく副文を導くので、動詞は文末に来ます：Da der Zug Verspätung hatte, kam ich zu spät。daは主に、理由がすでにわかっているときや、理由があまり重要でないときに使います。そのため、da文はふつう文頭に来ます。warum?（なぜ？）という質問に答えるときは、daではなくweilを使います。このdaを副詞のda（そこに、そのとき）と混同しないでください。動詞を文末に送るのは接続詞のdaだけです。",
+          "folglich（したがって）、infolgedessen（その結果）、somit（それで、つまり）は結果を導く副詞です。deshalbと同じように働き、主文の文頭に置いてすぐあとに動詞を続けるか（folglich müssen wir ...）、動詞のあとに置きます（wir müssen folglich ...）。接続詞ではないので、副文の語順にはなりません。日本語の「したがって」「その結果」は文頭に置いても後ろの語順に影響しませんが、ドイツ語ではfolglichが文頭の位置を占めるので、すぐあとに動詞が来て、主語はその後ろに回ります。infolgedessenはとても改まった語で、ニュースによく出てきます。somitは議論を締めくくるときによく使います：Alle Unterlagen liegen vor, somit können wir den Antrag prüfen。",
+          "nämlich（というのは、実は～なのです）は、直前に言ったことに理由を加えます。文頭には決して置かず、文の中ほど、ふつうは動詞と代名詞のあとに置きます：Ich kann heute nicht kommen, ich muss nämlich arbeiten（今日は行けません。実は仕事があるんです）。日本語の「実は～んです」に近い語ですが、Nämlich ...で文を始めるのは間違いです。",
+          "対比の例文はdennを使っています。dennはnämlichとほぼ同じ意味ですが、接続詞です。2つ目の主文の始めに置かれ、その文の中で位置を占めず、語順も変えません（denn ich bin krank）。..., denn ich bin krankと..., ich bin nämlich krankを比べてみましょう。denn文は必ず主文のあとに来て、前に来ることはありません。"
+        ],
+        "examples": [
+          {
+            "id": "b2-causal-connectors-1",
+            "text": "Da der Zug Verspätung hatte, kam ich zu spät zur Sitzung.",
+            "translation": "電車が遅れたので、会議に遅刻しました。",
+            "focus": "Da",
+            "distractors": [
+              "Denn",
+              "Deshalb",
+              "Nämlich"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-causal-connectors-2",
+            "text": "Die Kosten sind gestiegen, folglich müssen wir die Preise erhöhen.",
+            "translation": "コストが上がったので、価格を引き上げなければなりません。",
+            "focus": "folglich",
+            "distractors": [
+              "denn",
+              "weil",
+              "nämlich"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-causal-connectors-3",
+            "text": "Es hat stark geschneit, infolgedessen fielen viele Flüge aus.",
+            "translation": "大雪が降り、その結果多くの便が欠航しました。",
+            "focus": "infolgedessen",
+            "distractors": [
+              "weil",
+              "denn",
+              "nämlich"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-causal-connectors-4",
+            "text": "Alle Unterlagen liegen vor, somit können wir den Antrag prüfen.",
+            "translation": "書類はすべてそろっているので、申請を審査できます。",
+            "focus": "somit",
+            "distractors": [
+              "weil",
+              "denn",
+              "nämlich"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-causal-connectors-5",
+            "text": "Ich kann heute nicht kommen, ich muss nämlich arbeiten.",
+            "translation": "今日は行けません。実は仕事があるんです。",
+            "focus": "nämlich",
+            "distractors": [
+              "denn",
+              "weil",
+              "obwohl"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-causal-connectors-6",
+            "text": "Ich bleibe zu Hause, denn ich bin krank.",
+            "translation": "病気なので、家にいます。",
+            "focus": "denn",
+            "distractors": [
+              "nämlich",
+              "da",
+              "folglich"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "da",
+          "folglich",
+          "infolgedessen",
+          "somit",
+          "nämlich",
+          "denn"
+        ]
+      }
+    },
+    {
+      "row": 19,
+      "label": "haben/sein + zu不定詞（Du hast das zu erledigen. Das ist nicht zu ändern.）",
+      "lesson": {
+        "id": "b2-haben-zu",
+        "level": "b2",
+        "title": "haben/sein + zu不定詞：Du hast das zu erledigen. Das ist nicht zu ändern.",
+        "summary": "haben + zu不定詞はmüssenと同じように、人が何かをしなければならないことを表します。sein + zu不定詞は受動の意味で、何かがされなければならない、またはされうることを表します。",
+        "pattern": [
+          "人 + haben + ... + zu + 不定詞（= müssen）",
+          "もの + sein + ... + zu + 不定詞（= muss/kann ... werden）",
+          "abgeben → abzugeben, anrufen → anzurufen"
+        ],
+        "body": [
+          "haben + zu不定詞は義務を表し、だいたいmüssenと同じ意味です：Du hast das bis morgen zu erledigen（それは明日までに片づけなければならない）。müssenより厳しく事務的に聞こえ、指示、規則、命令によく出てきます。主語はそれをしなければならない人なので、意味は能動です。nichtやnichtsと一緒だと、その人にそうする権利や筋合いがないことを表すことがよくあります：Du hast hier nichts zu sagen（君にはここで口を出す権利はない）。Ich habe noch viel zu tunは日常の決まり文句で、「まだやることがたくさんある」という意味です。",
+          "sein + zu不定詞は受動の意味を持ち、müssenやkönnenを使った受動態に当たります。これは受動態の代わりになる表現の課ですでに学びました。Die Formulare sind bis Freitag abzugebenはDie Formulare müssen bis Freitag abgegeben werden（用紙は金曜日までに提出されなければならない）という意味です。Das ist nicht zu ändernはDas kann nicht geändert werden（それは変えられない）という意味です。「～ねばならない」か「～できる」かは文脈で決まります。分離動詞では、zuは前つづりと動詞の間に入ります：abzugeben、anzurufen。",
+          "学習者が間違えやすい点は2つあります。1つ目はhabenとseinの取り違えです：何かをしなければならない人にはhaben、処理されなければならない、または処理できるものにはseinを使います。2つ目はzuを落とすことで、おそらくmüssenからの類推です。この構文では、zuのない文は間違いです。",
+          "対比の例文は、ふつうの話法の助動詞を使っています：Du musst das bis morgen erledigen。müssen、könnenなどの話法の助動詞のあとでは不定詞にzuをつけませんが、この構文のhabenとseinにはいつもzuが必要です。Du musst das erledigenとDu hast das zu erledigenを比べてみましょう：意味は似ていますが、zuがあるのは2つ目だけです。"
+        ],
+        "examples": [
+          {
+            "id": "b2-haben-zu-1",
+            "text": "Du hast das bis morgen zu erledigen.",
+            "translation": "それは明日までに片づけなければならない。",
+            "focus": "zu erledigen",
+            "distractors": [
+              "erledigen",
+              "zu erledigt",
+              "um zu erledigen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-haben-zu-2",
+            "text": "Das ist leider nicht zu ändern.",
+            "translation": "残念ながら、それは変えられません。",
+            "focus": "zu ändern",
+            "distractors": [
+              "ändern",
+              "zu geändert",
+              "ändernd"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-haben-zu-3",
+            "text": "Die Formulare sind bis Freitag abzugeben.",
+            "translation": "用紙は金曜日までに提出することになっています。",
+            "focus": "abzugeben",
+            "distractors": [
+              "zu abgeben",
+              "abgeben",
+              "abgeben zu"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-haben-zu-4",
+            "text": "Die Mitarbeiter haben die Regeln zu beachten.",
+            "translation": "従業員は規則を守らなければなりません。",
+            "focus": "haben",
+            "distractors": [
+              "sind",
+              "werden",
+              "müssen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-haben-zu-5",
+            "text": "Ich habe noch viel zu tun.",
+            "translation": "まだやることがたくさんあります。",
+            "focus": "zu tun",
+            "distractors": [
+              "tun",
+              "zu getan",
+              "um zu tun"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-haben-zu-6",
+            "text": "Diese Aufgabe ist leicht zu lösen.",
+            "translation": "この課題は簡単に解けます。",
+            "focus": "ist",
+            "distractors": [
+              "hat",
+              "wird",
+              "muss"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-haben-zu-7",
+            "text": "Du musst das bis morgen erledigen.",
+            "translation": "それ、明日までに片づけなきゃだめだよ。",
+            "focus": "erledigen",
+            "distractors": [
+              "zu erledigen",
+              "erledigt",
+              "erledigst"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "haben",
+          "sein",
+          "zu",
+          "müssen"
+        ]
+      }
+    },
+    {
+      "row": 20,
+      "label": "je nachdem, ob/wieとob ... oder（～によって、～であれ～であれ）",
+      "lesson": {
+        "id": "b2-je-nachdem",
+        "level": "b2",
+        "title": "je nachdem, ob/wieとob ... oder：～によって、～であれ～であれ",
+        "summary": "je nachdem, ob/wie ...は「～かどうかによって」「どう～かによって」という意味です。ob ... oder (nicht)は、どちらであっても変わりがないことを表し、そのあとの主文はふつう通常の語順のままです。",
+        "pattern": [
+          "je nachdem, ob / wie / wann + ... + 動詞（文末）",
+          "Ob ... oder nicht, 主語 + 動詞 + ...",
+          "Ob jung oder alt, ..."
+        ],
+        "body": [
+          "je nachdemは「～によって、～次第で」という意味で、obやwie、その他の疑問詞（wann、wo、wie viel）で始まる副文を導きます：Je nachdem, wie das Wetter ist, fahren wir ans Meer oder bleiben zu Hause。je nachdemのあとにはふつうコンマを打ち、副文の動詞は文末に来ます。「はい」か「いいえ」の2つの選択肢があるときはob（～かどうか）を、やり方や程度が問題になるときはwie（どのように、どのくらい）を使います：je nachdem, ob genug Leute kommen、je nachdem, wie stark der Verkehr ist。",
+          "je nachdem文は文頭に置くこともでき、その場合、主文は動詞で始まります。主文のあとに置くこともできます。会話では、je nachdemだけを短い答えとして使うことがよくあります：Kommst du morgen? Je nachdem.（場合によるね）。je ... desto（～すればするほど）と混同しないでください。どちらもjeで始まりますが、je ... destoは比例を表します。",
+          "ob ... oder (nicht)は、どちらであっても変わりがないことを表し、日本語の「～しても～しなくても」「～であれ～であれ」に当たります：Ob du mitkommst oder nicht, wir fahren morgen los。この文はふつう主文の前に置かれ、そのあとの主文は通常の語順のまま、主語が先に来ます。動詞のない短い形も同じです：Ob jung oder alt, alle hatten Spaß（若い人もお年寄りも、みんな楽しみました）。よくある間違いは、obの代わりにwennやfallsを使うことです。日本語の「～ても」につられてwennにしがちですが、この構文ではobが必要です。",
+          "対比の例文は、jeのつかないnachdemだけを使っています：Nachdem wir gegessen hatten, gingen wir spazieren。これはB1で学んだ時を表す接続詞（～したあとで）で、「～によって」とはまったく関係ありません。je nachdemはいつも2語がそろっていて、文を導くときはobか疑問詞が続きます。一方、nachdemだけのときはふつう過去完了形と一緒に使い、先に起きたことを表します。"
+        ],
+        "examples": [
+          {
+            "id": "b2-je-nachdem-1",
+            "text": "Je nachdem, wie das Wetter ist, fahren wir ans Meer oder bleiben zu Hause.",
+            "translation": "天気次第で、海に行くか家にいるかします。",
+            "focus": "Je nachdem",
+            "distractors": [
+              "Je desto",
+              "Nachdem",
+              "Wie nachdem"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-je-nachdem-2",
+            "text": "Wir entscheiden das je nachdem, ob genug Leute kommen.",
+            "translation": "十分な人数が来るかどうかによって決めます。",
+            "focus": "ob",
+            "distractors": [
+              "dass",
+              "wenn",
+              "weil"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-je-nachdem-3",
+            "text": "Die Fahrt dauert zwei bis drei Stunden, je nachdem, wie stark der Verkehr ist.",
+            "translation": "道の混み具合によって、移動には2時間から3時間かかります。",
+            "focus": "wie",
+            "distractors": [
+              "ob",
+              "was",
+              "dass"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-je-nachdem-4",
+            "text": "Ob du mitkommst oder nicht, wir fahren morgen los.",
+            "translation": "君が一緒に来ても来なくても、私たちは明日出発するよ。",
+            "focus": "Ob",
+            "distractors": [
+              "Wenn",
+              "Dass",
+              "Falls"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-je-nachdem-5",
+            "text": "Ob es dir gefällt oder nicht, die Regeln gelten für alle.",
+            "translation": "気に入っても気に入らなくても、規則はみんなに当てはまるんだよ。",
+            "focus": "oder",
+            "distractors": [
+              "und",
+              "aber",
+              "noch"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-je-nachdem-6",
+            "text": "Nachdem wir gegessen hatten, gingen wir spazieren.",
+            "translation": "食事をしたあと、私たちは散歩に行きました。",
+            "focus": "Nachdem",
+            "distractors": [
+              "Je nachdem",
+              "Je",
+              "Ob"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "nachdem",
+          "je",
+          "ob",
+          "oder",
+          "wie"
+        ]
+      }
+    },
+    {
+      "row": 21,
+      "label": "前置詞と結びつく形容詞（stolz auf、zufrieden mit、abhängig von）",
+      "lesson": {
+        "id": "b2-adjective-prepositions",
+        "level": "b2",
+        "title": "前置詞と結びつく形容詞：stolz auf、zufrieden mit、abhängig von",
+        "summary": "多くの形容詞は決まった前置詞と格を必要とします（stolz auf + 4格、zufrieden mit + 3格、abhängig von + 3格）。前置詞は日本語の助詞からは推測できないことが多いので、形容詞と一緒に覚えましょう。",
+        "pattern": [
+          "sein + (前置詞 + 名詞) + 形容詞",
+          "stolz auf + 4格 / zufrieden mit + 3格 / abhängig von + 3格",
+          "Worauf bist du stolz? / Ich bin stolz darauf, dass ..."
+        ],
+        "body": [
+          "B1で学んだ前置詞と結びつく動詞（warten auf、denken an）と同じように、多くのドイツ語の形容詞は決まった前置詞を必要とします。前置詞も格も規則からは導けないので、形容詞と一緒に覚えましょう。とる格は4格（対格）か3格（与格）です：stolz auf + 4格（～を誇りに思う）、zufrieden mit + 3格（～に満足している）、abhängig von + 3格（～に依存している、～次第である）、interessiert an + 3格（～に興味がある）、bekannt für + 4格（～で知られている）、gespannt auf + 4格（これから起こることを楽しみにしている、どうなるか知りたい）、dankbar für + 4格（～に感謝している）。",
+          "前置詞句を伴う形容詞は、ふつうseinやwerdenと一緒に使います。前置詞句は形容詞の前にも（Ich bin mit meinem Job zufrieden）、後ろにも（Ich bin zufrieden mit meinem Job）置けます。前に置くほうが中立的で、後ろに置くのは話し言葉でとてもよく使われます。ものについて尋ねるときはwo(r) + 前置詞を使い（Worauf bist du gespannt? Wovon ist das abhängig?）、後ろに続く文はda(r) + 前置詞で予告します：Ich bin stolz darauf, dass ...",
+          "日本語の助詞や英語の前置詞から考えると間違えます。「～を誇りに思う」の「を」からはaufは出てきませんし、英語のproud ofにつられてstolz vonと言うのも間違いです。「～に興味がある」はan（英語のinterested inにつられてinにしないこと）、「～に満足している」はmit、「～次第である」はvonです。stolz von、abhängig auf、interessiert inはどれも間違いです。格にも注意しましょう：これらの形容詞では、mit、von、anは3格、aufとfürは4格をとります。",
+          "対比の例文は、再帰動詞sich interessieren fürを示しています：Ich interessiere mich sehr für moderne Kunst。動詞はfür + 4格をとりますが、形容詞interessiertはan + 3格をとります：Ich bin an moderner Kunst sehr interessiert。意味は同じでも前置詞と格が変わるので、両方の形を一緒に覚えましょう。"
+        ],
+        "examples": [
+          {
+            "id": "b2-adjective-prepositions-1",
+            "text": "Die Eltern sind sehr stolz auf ihre Tochter.",
+            "translation": "両親は娘をとても誇りに思っています。",
+            "focus": "auf",
+            "distractors": [
+              "von",
+              "an",
+              "mit"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-adjective-prepositions-2",
+            "text": "Bist du mit deinem neuen Job zufrieden?",
+            "translation": "新しい仕事には満足してる？",
+            "focus": "mit",
+            "distractors": [
+              "von",
+              "auf",
+              "an"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-adjective-prepositions-3",
+            "text": "Viele Regionen sind vom Tourismus abhängig.",
+            "translation": "多くの地域が観光に依存しています。",
+            "focus": "vom",
+            "distractors": [
+              "am",
+              "zum",
+              "beim"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-adjective-prepositions-4",
+            "text": "Ich bin an moderner Kunst sehr interessiert.",
+            "translation": "私は現代美術にとても興味があります。",
+            "focus": "an",
+            "distractors": [
+              "für",
+              "auf",
+              "über"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-adjective-prepositions-5",
+            "text": "Ich interessiere mich sehr für moderne Kunst.",
+            "translation": "私は現代美術にとても興味を持っています。",
+            "focus": "für",
+            "distractors": [
+              "an",
+              "auf",
+              "über"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-adjective-prepositions-6",
+            "text": "Worauf bist du so gespannt?",
+            "translation": "何をそんなに楽しみにしているの？",
+            "focus": "Worauf",
+            "distractors": [
+              "Wovon",
+              "Woran",
+              "Womit"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-adjective-prepositions-7",
+            "text": "Wovon ist der Preis abhängig?",
+            "translation": "値段は何によって決まりますか？",
+            "focus": "Wovon",
+            "distractors": [
+              "Worauf",
+              "Woran",
+              "Wofür"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "stolz",
+          "zufrieden",
+          "abhängig",
+          "interessiert",
+          "bekannt",
+          "gespannt"
+        ]
+      }
+    }
+  ]
+}

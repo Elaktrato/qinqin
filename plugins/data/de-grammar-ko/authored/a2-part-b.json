@@ -1,0 +1,1922 @@
+{
+  "level": {
+    "id": "a2"
+  },
+  "rows": [
+    {
+      "row": 16,
+      "label": "정관사 뒤 형용사 어미 (der neue Tisch, den neuen Tisch)",
+      "lesson": {
+        "id": "a2-adj-definite",
+        "level": "a2",
+        "title": "정관사 뒤의 형용사: der neue Tisch, den neuen Tisch",
+        "summary": "정관사(der, die, das) 뒤에서 형용사 어미는 -e와 -en 두 가지뿐이에요. 성과 격은 관사가 이미 보여 주니까 형용사가 할 일이 적어요.",
+        "pattern": [
+          "der/die/das + 형용사-e + 명사 (1격 단수)",
+          "den/dem/der/die (복수) + 형용사-en + 명사"
+        ],
+        "body": [
+          "한국어에서는 형용사가 명사 앞에서 모양이 바뀌지 않아요: ‘새 탁자가’, ‘새 탁자를’, ‘새 탁자와’처럼 바뀌는 것은 명사 뒤의 조사뿐이에요. 독일어에서는 명사 앞의 형용사에 언제나 어미가 붙어요. 정관사 der, die, das 뒤에서는 비교적 간단해요. 명사의 성(남성, 여성, 중성), 수(단수, 복수), 격에 대한 정보를 관사가 이미 모두 담고 있기 때문이에요. 그래서 형용사 어미는 -e나 -en, 두 가지뿐이에요.",
+          "-e는 세 성 모두의 1격(주격) 단수에 붙어요: der neue Tisch, die neue Lampe, das neue Auto. 여성 명사와 중성 명사의 4격(대격) 단수도 1격과 모양이 같아서 -e예요: die neue Lampe, das neue Auto. 나머지는 모두 -en이에요: 남성 4격(den neuen Tisch), 3격(여격) 전체(dem neuen Tisch, der alten Frau), 그리고 복수 전체(die roten Schuhe, den roten Schuhen)예요. 쓸모 있는 규칙이 하나 있어요: 관사가 den이나 dem으로 바뀐 곳에서는 형용사도 -en으로 끝나요.",
+          "흔한 실수는 der neuer Tisch, das neues Auto처럼 형용사에도 성을 보여 주는 어미를 붙이는 거예요. 이런 어미도 있기는 하지만, 앞에 성을 보여 주는 관사가 없을 때만 써요(다른 과에서 배워요). der, die, das 뒤에서는 성이 이미 드러나 있어요.",
+          "대조 예문은 여성 명사의 4격이에요: Siehst du die neue Lampe? die는 4격에서도 바뀌지 않으니까 형용사도 -e 그대로예요. 남성 명사와 비교해 보세요. 관사가 den으로 바뀌면 형용사는 -en을 받아요: Ich kaufe den neuen Tisch."
+        ],
+        "examples": [
+          {
+            "id": "a2-adj-definite-1",
+            "text": "Der neue Tisch ist sehr schön.",
+            "translation": "그 새 탁자는 아주 예뻐요.",
+            "focus": "neue",
+            "distractors": [
+              "neuen",
+              "neuer",
+              "neues"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adj-definite-2",
+            "text": "Ich kaufe den neuen Tisch.",
+            "translation": "저는 그 새 탁자를 사요.",
+            "focus": "neuen",
+            "distractors": [
+              "neue",
+              "neuer",
+              "neues"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adj-definite-3",
+            "text": "Ich helfe der alten Frau.",
+            "translation": "저는 그 할머니를 도와드리고 있어요.",
+            "focus": "alten",
+            "distractors": [
+              "alte",
+              "alter",
+              "altes"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adj-definite-4",
+            "text": "Das kleine Kind schläft.",
+            "translation": "그 어린아이가 자고 있어요.",
+            "focus": "kleine",
+            "distractors": [
+              "kleinen",
+              "kleines",
+              "kleiner"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adj-definite-5",
+            "text": "Die roten Schuhe sind teuer.",
+            "translation": "그 빨간 신발은 비싸요.",
+            "focus": "roten",
+            "distractors": [
+              "rote",
+              "roter",
+              "rotes"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adj-definite-6",
+            "text": "Siehst du die neue Lampe?",
+            "translation": "그 새 램프 보여요?",
+            "focus": "neue",
+            "distractors": [
+              "neuen",
+              "neuer",
+              "neues"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "der"
+        ]
+      }
+    },
+    {
+      "row": 17,
+      "label": "부정관사와 소유관사 뒤 형용사 어미 (ein neuer Tisch, mein neues Auto)",
+      "lesson": {
+        "id": "a2-adj-indefinite",
+        "level": "a2",
+        "title": "부정관사와 소유관사 뒤의 형용사: ein neuer Tisch, mein neues Auto",
+        "summary": "ein, kein과 소유관사(mein, dein, unser ...) 뒤에서는 세 자리에서 형용사가 직접 성을 보여 줘요: ein neuer Tisch, ein neues Auto. 나머지에서는 -e나 -en으로 끝나요.",
+        "pattern": [
+          "ein + 형용사-er (남성), eine + 형용사-e (여성), ein + 형용사-es (중성)",
+          "einen/einem/einer/meinen + 형용사-en + 명사"
+        ],
+        "body": [
+          "부정관사 ein은 남성 1격(주격), 그리고 중성 1격과 4격(대격)에서 어미가 없어요: ein Tisch, ein Auto. ein만 보고는 명사가 남성인지 중성인지 알 수 없어요. 그래서 이 일을 형용사가 맡아요: ein neuer Tisch (der Tisch), ein neues Auto (das Auto). 여성 명사는 정관사 뒤와 마찬가지로 -e를 받아요: eine schöne Jacke. kein과 소유관사 mein, dein, sein, ihr, unser, euer, Ihr도 똑같아요: mein neues Auto, kein alter Hund.",
+          "나머지 모든 형태에서 형용사는 -en으로 끝나요: 남성 4격(einen alten Hund), 3격(여격) 전체(in einem kleinen Haus, mit meiner neuen Jacke), 그리고 kein과 소유관사 뒤의 복수(meine neuen Schuhe, keine kleinen Kinder)예요. 편한 규칙이 있어요: 관사가 -en, -em, -er로 끝나면(einen, einem, einer, meinen) 형용사는 -en으로 끝나고, 복수 전체도 마찬가지예요(meine neuen Schuhe). 다만 unser와 euer는 조심하세요. 여기서 -er는 어미가 아니라 단어의 일부라서 unser neuer Tisch라고 해요.",
+          "가장 어려운 것은 -er와 -es 중 하나를 고르는 일이에요. 명사의 성을 알아야 하는데, 한국어 명사에는 문법적인 성이 없어서 기댈 곳이 없어요. 그러니 명사는 언제나 관사와 함께 외우세요(der Tisch, das Auto). 그러면 형용사 어미도 저절로 알게 돼요: der이면 -er, das이면 -es예요.",
+          "대조 예문에는 정관사가 있어요: Das neue Auto gehört meinem Bruder. das가 이미 중성이라는 것을 보여 주니까 형용사는 -e만 받아요. 비교해 보세요: ein neues Auto지만 das neue Auto, ein neuer Tisch지만 der neue Tisch."
+        ],
+        "examples": [
+          {
+            "id": "a2-adj-indefinite-1",
+            "text": "Das ist ein neuer Tisch.",
+            "translation": "이건 새 탁자예요.",
+            "focus": "neuer",
+            "distractors": [
+              "neue",
+              "neuen",
+              "neues"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adj-indefinite-2",
+            "text": "Mein neues Auto ist rot.",
+            "translation": "제 새 차는 빨간색이에요.",
+            "focus": "neues",
+            "distractors": [
+              "neue",
+              "neuer",
+              "neuen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adj-indefinite-3",
+            "text": "Ich habe einen alten Hund.",
+            "translation": "저는 나이 많은 개를 한 마리 키워요.",
+            "focus": "alten",
+            "distractors": [
+              "alte",
+              "alter",
+              "altes"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adj-indefinite-4",
+            "text": "Sie trägt eine schöne Jacke.",
+            "translation": "그녀는 예쁜 재킷을 입고 있어요.",
+            "focus": "schöne",
+            "distractors": [
+              "schönen",
+              "schöner",
+              "schönes"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adj-indefinite-5",
+            "text": "Wir wohnen in einem kleinen Haus.",
+            "translation": "우리는 작은 집에 살아요.",
+            "focus": "kleinen",
+            "distractors": [
+              "kleine",
+              "kleines",
+              "kleiner"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adj-indefinite-6",
+            "text": "Meine neuen Schuhe sind sehr bequem.",
+            "translation": "제 새 신발은 아주 편해요.",
+            "focus": "neuen",
+            "distractors": [
+              "neue",
+              "neuer",
+              "neues"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adj-indefinite-7",
+            "text": "Das neue Auto gehört meinem Bruder.",
+            "translation": "그 새 차는 제 남동생 거예요.",
+            "focus": "neue",
+            "distractors": [
+              "neues",
+              "neuen",
+              "neuer"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "ein",
+          "kein",
+          "mein"
+        ]
+      }
+    },
+    {
+      "row": 18,
+      "label": "화법조동사의 과거 (konnte, musste, wollte, durfte, sollte)",
+      "lesson": {
+        "id": "a2-modal-past",
+        "level": "a2",
+        "title": "화법조동사의 과거(Präteritum): konnte, musste, wollte, durfte, sollte",
+        "summary": "화법조동사로 과거를 말할 때 독일 사람들은 현재완료(Perfekt)보다 거의 언제나 과거(Präteritum)를 써요: Ich musste arbeiten. 움라우트가 없어지고 -te가 붙어요.",
+        "pattern": [
+          "können → konnte, müssen → musste, dürfen → durfte, wollen → wollte, sollen → sollte",
+          "ich/er konnte, du konntest, wir/sie konnten, ihr konntet"
+        ],
+        "body": [
+          "화법조동사(können, müssen, wollen, dürfen, sollen)로 과거의 일을 말할 때 독일어는 일상 대화에서도 단순 과거형인 Präteritum을 써요. Ich habe arbeiten müssen 같은 현재완료도 있지만 길고 훨씬 덜 쓰여요. 그냥 이렇게 말하세요: Gestern musste ich lange arbeiten (어제 늦게까지 일해야 했어요). 한국어로는 ‘-아야/어야 했어요’, ‘-(으)ㄹ 수 있었어요’, ‘-고 싶었어요’에 해당해요.",
+          "과거형은 동사 원형의 어간에서 움라우트를 빼고 -te를 붙여 만들어요: können은 konnte, müssen은 musste, dürfen은 durfte가 되고, wollen과 sollen은 그냥 -te만 붙어요(wollte, sollte). mögen은 mochte가 돼요. 인칭 어미는 ich konnte, du konntest, er konnte, wir konnten, ihr konntet, sie konnten이에요. ich와 er/sie/es 형태가 같고 끝에 -t가 없다는 점에 주의하세요(ich musste, er musste).",
+          "어순은 현재와 같아요: 화법조동사는 두 번째 자리에, 동사 원형은 문장 맨 끝에 와요. 본동사가 끝에 오는 점은 한국어와 비슷해서 익숙할 거예요. 자주 하는 실수는 움라우트를 그대로 두고 müsste나 könnte라고 쓰는 거예요. 이것은 전혀 다른 형태인 접속법 2식(Konjunktiv II)으로, ‘-아야 할 텐데’, ‘-(으)ㄹ 수 있을 텐데’에 가까운 뜻이고 과거를 가리키지 않아요.",
+          "대조 예문은 현재 시제예요: Morgen muss ich um sechs Uhr aufstehen. morgen(내일)이 미래를 가리키니까 여기서 musste는 틀려요. 비교해 보세요: heute나 morgen이면 muss ich, gestern이면 musste ich예요."
+        ],
+        "examples": [
+          {
+            "id": "a2-modal-past-1",
+            "text": "Gestern musste ich lange arbeiten.",
+            "translation": "어제 저는 늦게까지 일해야 했어요.",
+            "focus": "musste",
+            "distractors": [
+              "muss",
+              "musstest",
+              "mussten"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-modal-past-2",
+            "text": "Als Kind konnte ich gut schwimmen.",
+            "translation": "어렸을 때 저는 수영을 잘할 수 있었어요.",
+            "focus": "konnte",
+            "distractors": [
+              "kann",
+              "konntest",
+              "können"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-modal-past-3",
+            "text": "Warum wolltest du nicht mitkommen?",
+            "translation": "왜 같이 가고 싶지 않았어요?",
+            "focus": "wolltest",
+            "distractors": [
+              "wollte",
+              "wolltet",
+              "wollten"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-modal-past-4",
+            "text": "Wir durften im Park nicht Fußball spielen.",
+            "translation": "우리는 공원에서 축구를 하면 안 됐어요.",
+            "focus": "durften",
+            "distractors": [
+              "durfte",
+              "durftet",
+              "darfst"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-modal-past-5",
+            "text": "Ana sollte gestern ihre Mutter anrufen.",
+            "translation": "아나는 어제 어머니께 전화하기로 되어 있었어요.",
+            "focus": "sollte",
+            "distractors": [
+              "sollten",
+              "solltest",
+              "sollst"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-modal-past-6",
+            "text": "Morgen muss ich um sechs Uhr aufstehen.",
+            "translation": "내일 저는 여섯 시에 일어나야 해요.",
+            "focus": "muss",
+            "distractors": [
+              "musste",
+              "müssen",
+              "musst"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "können",
+          "müssen",
+          "wollen",
+          "dürfen",
+          "sollen"
+        ]
+      }
+    },
+    {
+      "row": 19,
+      "label": "sollen과 dürfen (조언, 규칙, 허락; nicht dürfen과 nicht müssen)",
+      "lesson": {
+        "id": "a2-sollen-duerfen",
+        "level": "a2",
+        "title": "sollen과 dürfen: 조언, 규칙, 허락",
+        "summary": "dürfen은 ‘-아도 되다’(허락), sollen은 다른 사람이 요구하거나 권해서 ‘-아야 하다’라는 뜻이에요. 조심하세요: nicht dürfen은 ‘-(으)면 안 되다’, nicht müssen은 ‘-지 않아도 되다’예요.",
+        "pattern": [
+          "ich/er darf, du darfst, wir/sie dürfen, ihr dürft",
+          "ich/er soll, du sollst, wir/sie sollen, ihr sollt"
+        ],
+        "body": [
+          "dürfen은 허락이나 금지를 나타내요: Darf ich das Fenster öffnen? (창문 열어도 돼요?), Hier darf man nicht rauchen (여기서는 담배를 피우면 안 돼요). 단수에서는 모음이 바뀌어요: ich darf, du darfst, er darf. 복수에서는 ü가 그대로예요: wir dürfen, ihr dürft, sie dürfen. 다른 화법조동사처럼 ich와 er/sie/es 형태에는 어미가 없어요.",
+          "sollen은 다른 사람이 나에게 무언가를 기대한다는 뜻이에요. 의사, 상사, 부모님, 규칙 같은 것이요: Der Arzt sagt, ich soll im Bett bleiben (의사 선생님이 침대에 누워 있으래요). Du sollst mehr Wasser trinken은 지시인데, 다른 사람의 말을 전할 때가 많아요(예를 들어 의사가 그렇게 말했을 때). 한국어의 ‘-(으)래요’, ‘-기로 되어 있어요’와 잘 통해요. 형태는 ich soll, du sollst, er soll, wir sollen, ihr sollt, sie sollen이에요. 말하는 사람이 직접 조언할 때는 보통 접속법 형태 sollte를 써요(Du solltest mehr schlafen, 잠을 더 자는 게 좋겠어요). 이것은 다른 과에서 다뤄요.",
+          "진짜 함정은 부정이에요. nicht dürfen은 ‘-(으)면 안 되다’, 즉 금지예요: Kinder dürfen diesen Film nicht sehen. nicht müssen은 ‘-지 않아도 되다’, 즉 의무가 없을 뿐이고 원하면 해도 돼요: Am Sonntag musst du nicht arbeiten. müssen이 ‘-아야 하다’라서 nicht müssen을 ‘하지 말아야 한다’, 곧 금지로 이해하기 쉬운데 그렇지 않아요. ‘하면 안 돼요’는 nicht dürfen, ‘안 해도 돼요’는 nicht müssen이에요. 영어를 배운 분은 특히 조심하세요: 영어 must not은 독일어 nicht dürfen이에요.",
+          "그래서 대조 예문에는 müssen과 nicht가 있어요: Am Sonntag musst du nicht arbeiten (일요일에는 일하지 않아도 돼요. 하고 싶으면 해도 돼요). 문장이 Am Sonntag darfst du nicht arbeiten이라면 일요일에 일하는 것이 금지되어 있다는 뜻이 돼요."
+        ],
+        "examples": [
+          {
+            "id": "a2-sollen-duerfen-1",
+            "text": "Du sollst mehr Wasser trinken.",
+            "translation": "물을 더 많이 마셔야 한대요.",
+            "focus": "sollst",
+            "distractors": [
+              "sollt",
+              "soll",
+              "sollen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-sollen-duerfen-2",
+            "text": "Hier darf man nicht rauchen.",
+            "translation": "여기서는 담배를 피우면 안 돼요.",
+            "focus": "darf",
+            "distractors": [
+              "dürfen",
+              "darfst",
+              "dürft"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-sollen-duerfen-3",
+            "text": "Darf ich das Fenster öffnen?",
+            "translation": "창문 열어도 될까요?",
+            "focus": "Darf",
+            "distractors": [
+              "Darfst",
+              "Dürfen",
+              "Dürft"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-sollen-duerfen-4",
+            "text": "Der Arzt sagt, ich soll im Bett bleiben.",
+            "translation": "의사 선생님이 저더러 침대에 누워 있으래요.",
+            "focus": "soll",
+            "distractors": [
+              "sollst",
+              "sollen",
+              "sollt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-sollen-duerfen-5",
+            "text": "Kinder dürfen diesen Film nicht sehen.",
+            "translation": "아이들은 이 영화를 보면 안 돼요.",
+            "focus": "dürfen",
+            "distractors": [
+              "darf",
+              "dürft",
+              "darfst"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-sollen-duerfen-6",
+            "text": "Am Sonntag musst du nicht arbeiten.",
+            "translation": "일요일에는 일하지 않아도 돼요.",
+            "focus": "musst",
+            "distractors": [
+              "muss",
+              "müssen",
+              "müsst"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "sollen",
+          "dürfen",
+          "müssen"
+        ]
+      }
+    },
+    {
+      "row": 20,
+      "label": "공손함과 소망의 접속법 2식 (würde, hätte, wäre, könnte)",
+      "lesson": {
+        "id": "a2-wuerde-polite",
+        "level": "a2",
+        "title": "공손함과 소망의 접속법 2식: würde, hätte, wäre, könnte",
+        "summary": "공손한 부탁과 소망은 접속법 2식(Konjunktiv II)으로 말해요: Könnten Sie mir helfen? Ich hätte gern einen Kaffee. Ich wäre gern am Meer. 한국어의 ‘-아/어 주시겠어요?’, ‘-(으)면 좋겠어요’와 비슷한 역할이에요.",
+        "pattern": [
+          "Könnten Sie / Könntest du / Würdest du ... bitte + 동사 원형?",
+          "Ich hätte gern + 4격. Ich wäre gern + 장소. Ich würde gern + 동사 원형."
+        ],
+        "body": [
+          "A2 단계에서 접속법 2식은 두 가지에 필요해요: 공손한 부탁과 소망이에요. Kannst du mir helfen? (도와줄 수 있어요?) 대신 Könntest du mir helfen? (도와줄 수 있을까요?)이나 Würdest du mir bitte helfen? (좀 도와주겠어요?)라고 하면 더 공손해요. 한국어에서 ‘도와줄 수 있어요?’보다 ‘도와줄 수 있을까요?’가 더 부드럽게 들리는 것과 비슷해요. 카페나 가게에서는 Ich hätte gern einen Kaffee (커피 한 잔 주세요)라고 해요. 다만 상대를 높이는지는 접속법이 아니라 Sie와 du로 정해져요. 한국어 ‘-시-’에 가까운 것은 Sie예요. Könnten Sie는 모르는 사람이나 윗사람에게, Könntest du는 친구나 가족에게 써요.",
+          "가장 중요한 형태는 hätte (haben에서), wäre (sein에서), könnte (können에서), würde (werden에서)예요. 모두 움라우트가 있고, 어미는 과거(Präteritum)와 같아요: ich hätte, du hättest, er hätte, wir hätten, ihr hättet, sie hätten. 과거형 war와 달리 wäre는 ich와 er/sie/es 형태에 -e가 있어요: ich wäre, er wäre (하지만 ich war, er war). 그리고 du wär(e)st, wir wären이에요. 다른 동사는 würde + 문장 끝의 동사 원형으로 말해요: Wir würden gern nach Split fahren (우리는 스플리트에 가고 싶어요). gern이 있으면 소망이라는 뜻이에요.",
+          "움라우트를 조심하세요. 빠지면 과거형이 돼요: hatte는 ‘가지고 있었다’, hätte는 ‘가지고 있으면 좋겠다, 가지고 있을 텐데’, war는 ‘-이었다’, wäre는 ‘-일 텐데’, konnte는 ‘할 수 있었다’, könnte는 ‘할 수 있을 텐데, 할 수 있을까’예요. 점 두 개만 빠져도 뜻이 달라져요. 자판에 ü나 ä가 없으면 ue, ae로 써요(wuerde, haette).",
+          "대조 예문에는 움라우트 없는 wurde가 있어요: Letztes Jahr wurde Marko Vater. 이것은 werden의 과거형으로 ‘되었다’라는 뜻이에요. 실제로 일어난 일을 말하니까 würde를 쓰면 말이 안 돼요."
+        ],
+        "examples": [
+          {
+            "id": "a2-wuerde-polite-1",
+            "text": "Ich hätte gern einen Kaffee.",
+            "translation": "커피 한 잔 주세요.",
+            "focus": "hätte",
+            "distractors": [
+              "hättest",
+              "hätten",
+              "haben"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-wuerde-polite-2",
+            "text": "Könnten Sie mir bitte helfen?",
+            "translation": "저 좀 도와주시겠어요? (공손한 표현)",
+            "focus": "Könnten",
+            "distractors": [
+              "Könntest",
+              "Konnten",
+              "Könnte"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-wuerde-polite-3",
+            "text": "Würdest du bitte das Fenster schließen?",
+            "translation": "창문 좀 닫아 줄래요?",
+            "focus": "Würdest",
+            "distractors": [
+              "Würde",
+              "Würden",
+              "Wurdest"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-wuerde-polite-4",
+            "text": "Ich wäre jetzt gern am Meer.",
+            "translation": "지금 바닷가에 있으면 좋겠어요.",
+            "focus": "wäre",
+            "distractors": [
+              "war",
+              "wären",
+              "wärst"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-wuerde-polite-5",
+            "text": "Wir würden gern nach Split fahren.",
+            "translation": "우리는 스플리트에 가고 싶어요.",
+            "focus": "würden",
+            "distractors": [
+              "würde",
+              "wurden",
+              "würdet"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-wuerde-polite-6",
+            "text": "Letztes Jahr wurde Marko Vater.",
+            "translation": "작년에 마르코는 아버지가 됐어요.",
+            "focus": "wurde",
+            "distractors": [
+              "würde",
+              "wurden",
+              "wird"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "werden",
+          "haben",
+          "sein",
+          "können"
+        ]
+      }
+    },
+    {
+      "row": 21,
+      "label": "werden 미래형 (그리고 미래를 나타내는 현재형)",
+      "lesson": {
+        "id": "a2-futur",
+        "level": "a2",
+        "title": "werden으로 만드는 미래, 그리고 미래를 나타내는 현재",
+        "summary": "미래 시제는 werden과 문장 끝의 동사 원형으로 만들어요: Ich werde dich anrufen. 미래라는 것이 문맥에서 이미 분명하면 독일 사람들은 보통 그냥 현재형을 써요.",
+        "pattern": [
+          "werden (두 번째 자리) + ... + 동사 원형 (맨 끝)",
+          "ich werde, du wirst, er wird, wir werden, ihr werdet, sie werden"
+        ],
+        "body": [
+          "미래 시제(Futur I)는 조동사 werden에 동사 원형을 더해 만들어요. werden은 두 번째 자리에, 동사 원형은 문장 맨 끝에 와요: Ich werde dich nächste Woche anrufen (다음 주에 전화할게요). 본동사가 끝에 오는 점은 한국어 어순과 닮았어요. werden의 형태는 불규칙해요: ich werde, du wirst, er wird, wir werden, ihr werdet, sie werden.",
+          "werden 미래형은 계획과 약속(Wir werden das Problem lösen), 예측(Morgen wird es regnen), 추측에 써요. 한국어의 ‘-(으)ㄹ 거예요’, ‘-겠어요’와 비슷해요. 하지만 일상 대화에서는 미래에도 현재형을 아주 자주 써요. 특히 morgen, nächste Woche, im Sommer 같은 말이 이미 때를 보여 줄 때 그래요: Ich fahre morgen nach Zagreb. 한국어에서도 ‘내일 자그레브에 가요’라고 현재형으로 말하는 것과 같아요.",
+          "동사 원형은 언제나 주문장의 맨 끝에 와요. 영어 I will call you에 이끌려 Ich werde anrufen dich라고 하면 틀리고, Ich werde dich anrufen이 맞아요. 헷갈리기 쉬운 말도 두 가지 있어요. werden이 혼자 쓰이면 ‘되다’라는 뜻이에요(Er wird Arzt, 그는 의사가 될 거예요, 직역하면 의사가 돼요). 그리고 독일어 will은 wollen의 형태로 ‘원하다’라는 뜻이에요. Ich will은 ‘하고 싶어요, 원해요’이고, 영어 will처럼 미래를 나타내지 않아요.",
+          "대조 예문은 미래를 현재형으로 나타내요: Ich fahre morgen nach Zagreb. 문장에 werden이 없지만 morgen이라는 말이 때를 보여 주니까 내일 일이에요. 계획을 말할 때 가장 흔한 방법이에요."
+        ],
+        "examples": [
+          {
+            "id": "a2-futur-1",
+            "text": "Morgen wird es regnen.",
+            "translation": "내일 비가 올 거예요.",
+            "focus": "wird",
+            "distractors": [
+              "werden",
+              "wirst",
+              "werde"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-futur-2",
+            "text": "Ich werde dich nächste Woche anrufen.",
+            "translation": "다음 주에 전화할게요.",
+            "focus": "werde",
+            "distractors": [
+              "wird",
+              "werden",
+              "wirst"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-futur-3",
+            "text": "Wirst du im Sommer nach Kroatien fahren?",
+            "translation": "여름에 크로아티아에 갈 거예요?",
+            "focus": "Wirst",
+            "distractors": [
+              "Wird",
+              "Werdet",
+              "Werde"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-futur-4",
+            "text": "Wir werden das Problem lösen.",
+            "translation": "우리가 그 문제를 해결할 거예요.",
+            "focus": "werden",
+            "distractors": [
+              "wird",
+              "werdet",
+              "wirst"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-futur-5",
+            "text": "Nach dem Studium werden Ana und Luka heiraten.",
+            "translation": "졸업하고 나서 아나와 루카는 결혼할 거예요.",
+            "focus": "werden",
+            "distractors": [
+              "wird",
+              "werdet",
+              "werde"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-futur-6",
+            "text": "Ich fahre morgen nach Zagreb.",
+            "translation": "저는 내일 자그레브에 가요.",
+            "focus": "fahre",
+            "distractors": [
+              "fahren",
+              "fährt",
+              "fährst"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "werden"
+        ]
+      }
+    },
+    {
+      "row": 22,
+      "label": "welcher, welche, welches와 was für ein",
+      "lesson": {
+        "id": "a2-welcher",
+        "level": "a2",
+        "title": "welcher, welche, welches와 was für ein",
+        "summary": "welcher(어느)는 정해진 것들 중 하나를 묻고, 정관사 der와 어미가 같아요. was für ein(어떤 종류의)은 종류를 묻고, 그 안의 ein은 부정관사처럼 바뀌어요.",
+        "pattern": [
+          "welcher (남성) / welche (여성, 복수) / welches (중성) + 명사?",
+          "Was für ein / eine / einen + 명사?"
+        ],
+        "body": [
+          "welcher는 ‘어느’라는 뜻으로, 알고 있는 것들 중에서 하나를 고르라고 물어요: Welcher Bus fährt zum Bahnhof? (어느 버스가 역에 가요?) 한국어 ‘어느’와 달리 어미가 바뀌는데, 그 어미는 정관사와 같아요: der Bus이면 welcher, die Farbe이면 welche, das Buch이면 welches예요. 남성 4격(대격)은 welchen(Welchen Film möchtest du sehen?), 3격(여격)은 welchem과 welcher(In welchem Hotel wohnt ihr?), 복수는 welche예요.",
+          "was für ein은 ‘어떤 (종류의)’라는 뜻으로, 고르는 것이 아니라 종류나 특징을 물어요: Was für ein Auto hast du? 대답은 예를 들어 Einen kleinen VW (작은 폭스바겐이요)예요. 여기서 für는 4격 전치사 역할을 하지 않아요. 그래서 ein의 격은 für가 아니라 문장 안에서의 역할로 정해져요. Was für eine Wohnung sucht ihr?에서는 Wohnung이 목적어라서 eine가 여성 4격이에요. 복수에서는 ein이 빠져요: Was für Bücher liest du?",
+          "한국어 ‘어떤’은 두 가지 뜻으로 다 쓰여서(어떤 버스? 어떤 차?) 헷갈리기 쉬워요. 고르는 것이면 welcher, 종류를 묻는 것이면 was für ein이에요. 흔한 실수는 모든 성에 welche를 쓰거나 남성 4격의 -en을 빠뜨리는 거예요. 관사와 비교해 보세요: den Film이니까 welchen Film이에요.",
+          "대조 예문은 welcher 대신 was für ein을 써요. Welches Auto는 ‘이 차들 중 어느 차’, was für ein Auto는 ‘어떤 종류의 차’라는 뜻이에요. 그래서 was für ein 질문에 대한 대답에는 형용사가 자주 들어가요."
+        ],
+        "examples": [
+          {
+            "id": "a2-welcher-1",
+            "text": "Welcher Bus fährt zum Bahnhof?",
+            "translation": "어느 버스가 역에 가요?",
+            "focus": "Welcher",
+            "distractors": [
+              "Welche",
+              "Welches",
+              "Welchen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-welcher-2",
+            "text": "Welche Farbe magst du?",
+            "translation": "어느 색을 좋아해요?",
+            "focus": "Welche",
+            "distractors": [
+              "Welcher",
+              "Welches",
+              "Welchen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-welcher-3",
+            "text": "Welches Buch liest du gerade?",
+            "translation": "지금 어느 책을 읽고 있어요?",
+            "focus": "Welches",
+            "distractors": [
+              "Welcher",
+              "Welche",
+              "Welchen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-welcher-4",
+            "text": "Welchen Film möchtest du sehen?",
+            "translation": "어느 영화를 보고 싶어요?",
+            "focus": "Welchen",
+            "distractors": [
+              "Welcher",
+              "Welches",
+              "Welchem"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-welcher-5",
+            "text": "In welchem Hotel wohnt ihr?",
+            "translation": "너희는 어느 호텔에 묵고 있어?(여러 사람에게)",
+            "focus": "welchem",
+            "distractors": [
+              "welchen",
+              "welcher",
+              "welches"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-welcher-6",
+            "text": "Was für ein Auto hast du?",
+            "translation": "어떤 차를 가지고 있어요?",
+            "focus": "ein",
+            "distractors": [
+              "einen",
+              "eine",
+              "einer"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-welcher-7",
+            "text": "Was für eine Wohnung sucht ihr?",
+            "translation": "너희는 어떤 집을 구하고 있어?(여러 사람에게)",
+            "focus": "eine",
+            "distractors": [
+              "einen",
+              "ein",
+              "einem"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "welcher",
+          "was",
+          "für"
+        ]
+      }
+    },
+    {
+      "row": 23,
+      "label": "부정대명사 jemand, niemand, etwas, nichts, alle, viele",
+      "lesson": {
+        "id": "a2-indefinite-pronouns",
+        "level": "a2",
+        "title": "부정대명사: jemand, niemand, etwas, nichts, alle, viele",
+        "summary": "jemand(누군가), niemand(아무도 ~ 않다), etwas(무언가), nichts(아무것도 ~ 않다), alle(모두), viele(많은 사람). 한국어와 달리 부정하는 말은 하나면 충분해요.",
+        "pattern": [
+          "jemand / niemand + 3인칭 단수 동사",
+          "alle / viele + 복수 동사; etwas / nichts는 바뀌지 않음"
+        ],
+        "body": [
+          "jemand는 ‘누군가, 누구’, niemand는 ‘아무도 (~ 않다)’라는 뜻이에요. 둘 다 3인칭 단수 동사와 함께 써요: Ist jemand zu Hause? Niemand hat mich angerufen. 4격(대격)과 3격(여격)에서는 어미가 붙을 수 있지만(jemanden, niemandem), 말할 때는 어미 없이 쓰는 경우가 많아요. etwas는 ‘무언가, 뭐’, nichts는 ‘아무것도 (~ 않다)’라는 뜻이에요. 이 둘은 절대 바뀌지 않아요: Hast du etwas zu trinken? Es gibt nichts zu essen.",
+          "alle는 ‘모두, 모든’, viele는 ‘많은 (사람들)’이라는 뜻이에요. 복수를 나타내는 말이라서 동사도 복수여야 해요: Alle sind schon da. 한국어 동사는 주어의 수에 따라 바뀌지 않지만, 독일어에서는 alle sind, jemand ist처럼 맞춰야 해요. 복수 명사 앞에도 올 수 있어요: alle Kinder, viele Leute. 단수 alles는 ‘모든 것’, vieles는 ‘많은 것’이에요.",
+          "한국어는 ‘아무도 전화 안 했어요’, ‘아무것도 없어요’처럼 ‘아무도’, ‘아무것도’ 뒤에 부정하는 말을 한 번 더 써요. 독일어에서는 그러면 안 돼요. 부정하는 말은 하나면 충분해요: Niemand hat mich nicht angerufen은 틀리고, Niemand hat mich angerufen이 맞아요. niemand와 nichts는 그 자체로 이미 문장을 부정해요.",
+          "대조 예문에는 nichts가 아니라 nicht가 있어요: Ich komme heute nicht. nicht는 ‘안, 않다’라는 뜻으로 동사나 문장 전체를 부정해요(오늘 안 가요). nichts는 ‘아무것도’라는 뜻의 대명사로, 명사가 올 자리, 흔히 목적어 자리에 와요: Ich esse nichts (아무것도 안 먹어요)."
+        ],
+        "examples": [
+          {
+            "id": "a2-indefinite-pronouns-1",
+            "text": "Ist jemand zu Hause?",
+            "translation": "집에 누구 있어요?",
+            "focus": "jemand",
+            "distractors": [
+              "jemanden",
+              "alle",
+              "viele"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-indefinite-pronouns-2",
+            "text": "Hast du etwas zu trinken?",
+            "translation": "마실 거 뭐 있어요?",
+            "focus": "etwas",
+            "distractors": [
+              "jemand",
+              "niemand",
+              "alle"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-indefinite-pronouns-3",
+            "text": "Es gibt nichts zu essen.",
+            "translation": "먹을 게 아무것도 없어요.",
+            "focus": "nichts",
+            "distractors": [
+              "niemand",
+              "nicht",
+              "jemand"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-indefinite-pronouns-4",
+            "text": "Niemand hat mich angerufen.",
+            "translation": "아무도 저한테 전화 안 했어요.",
+            "focus": "Niemand",
+            "distractors": [
+              "Niemanden",
+              "Nichts",
+              "Alle"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-indefinite-pronouns-5",
+            "text": "Alle sind schon da.",
+            "translation": "다들 벌써 와 있어요.",
+            "focus": "Alle",
+            "distractors": [
+              "Jeder",
+              "Jemand",
+              "Niemand"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-indefinite-pronouns-6",
+            "text": "Viele Leute wohnen in der Stadt.",
+            "translation": "많은 사람들이 도시에 살아요.",
+            "focus": "Viele",
+            "distractors": [
+              "Vieles",
+              "Jeder",
+              "Etwas"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-indefinite-pronouns-7",
+            "text": "Ich komme heute nicht.",
+            "translation": "저는 오늘 안 가요.",
+            "focus": "nicht",
+            "distractors": [
+              "nichts",
+              "niemand",
+              "kein"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "jemand",
+          "niemand",
+          "etwas",
+          "nichts",
+          "alle",
+          "viel"
+        ]
+      }
+    },
+    {
+      "row": 24,
+      "label": "seit, vor, für로 시간 말하기 (seit zwei Jahren, vor zwei Jahren)",
+      "lesson": {
+        "id": "a2-seit-vor",
+        "level": "a2",
+        "title": "seit, vor, für로 시간 말하기: seit zwei Jahren, vor zwei Jahren",
+        "summary": "seit(~ 전부터, ~째) + 3격은 지금도 계속되는 일에 현재형과 함께 써요. vor(~ 전에) + 3격은 끝난 과거의 일에 써요. für(~ 동안) + 4격은 예정된 기간을 말해요.",
+        "pattern": [
+          "seit + 3격 + 현재형: Ich wohne seit zwei Jahren hier.",
+          "vor + 3격 + 과거 시제; für + 4격: für eine Woche"
+        ],
+        "body": [
+          "seit는 과거에 시작해서 지금도 계속되는 일을 말해요. 이때 독일어는 현재형을 써요: Ich wohne seit zwei Jahren in Berlin (2년째 베를린에 살고 있어요, 베를린에 산 지 2년 됐어요). 한국어도 ‘2년 전부터 살고 있어요’처럼 현재로 말하니까 이해하기 쉬워요. seit는 3격(여격)과 함께 써서 복수에 -n이 붙어요: seit zwei Jahren, seit drei Tagen, seit einer Woche. 질문은 Seit wann ...? (언제부터 ...? 얼마나 오래 ...?)예요.",
+          "시간 표현 앞의 vor는 ‘~ 전에’라는 뜻으로, 어떤 일이 언제 일어났는지 말해요. 이미 끝난 일이니까 동사는 현재완료(Perfekt)나 과거(Präteritum)예요: Vor drei Tagen hat Ivana mich besucht. vor도 3격과 함께 써요: vor einer Stunde, vor zwei Jahren. 한국어 ‘2년 전에’와 순서가 반대로, vor가 시간 표현 앞에 와요: vor zwei Jahren = 2년 전에. seit와 헷갈리지 마세요: vor zwei Jahren은 ‘2년 전에’(한 번, 끝난 일), seit zwei Jahren은 ‘2년째, 2년 전부터’(지금도 계속)예요.",
+          "흔한 실수는 ‘2년 동안 살았어요’처럼 생각해서 seit와 현재완료를 함께 쓰는 거예요: Ich habe seit zwei Jahren in Berlin gewohnt가 아니라 Ich wohne seit zwei Jahren in Berlin이라고 해야 해요. 지금도 계속되는 일이면 현재형을 쓰세요. 또 지금까지 이어진 ‘2년 동안’을 für로 옮기지 마세요. 이때는 seit zwei Jahren이에요. 영어를 배운 분은 for two years에 이끌려 für를 쓰기 쉬우니 특히 조심하세요.",
+          "대조 예문에는 für가 있어요: Wir fahren für eine Woche nach Wien. für는 시작점을 나타내지 않고, 어떤 일이 얼마 동안 이어질 예정인지 말해요. 보통 미래의 일이에요(일주일 동안 가요). für는 4격(대격)과 함께 쓰니까 einer Woche가 아니라 eine Woche예요."
+        ],
+        "examples": [
+          {
+            "id": "a2-seit-vor-1",
+            "text": "Ich wohne seit zwei Jahren in Berlin.",
+            "translation": "저는 2년째 베를린에 살고 있어요.",
+            "focus": "seit",
+            "distractors": [
+              "vor",
+              "für",
+              "ab"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-seit-vor-2",
+            "text": "Vor drei Tagen hat Ivana mich besucht.",
+            "translation": "사흘 전에 이바나가 저를 찾아왔어요.",
+            "focus": "Vor",
+            "distractors": [
+              "Seit",
+              "Für"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-seit-vor-3",
+            "text": "Seit wann lernst du Deutsch?",
+            "translation": "독일어를 배운 지 얼마나 됐어요?",
+            "focus": "Seit",
+            "distractors": [
+              "Vor",
+              "Vom"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-seit-vor-4",
+            "text": "Der Film hat vor einer Stunde begonnen.",
+            "translation": "영화는 한 시간 전에 시작했어요.",
+            "focus": "vor",
+            "distractors": [
+              "seit",
+              "für"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-seit-vor-5",
+            "text": "Petra ist seit einer Woche im Urlaub.",
+            "translation": "페트라는 일주일째 휴가 중이에요.",
+            "focus": "seit",
+            "distractors": [
+              "vor",
+              "für"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-seit-vor-6",
+            "text": "Wir fahren für eine Woche nach Wien.",
+            "translation": "우리는 일주일 동안 빈에 가요.",
+            "focus": "für",
+            "distractors": [
+              "seit",
+              "vor"
+            ],
+            "contrast": true,
+            "kinds": [
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "seit",
+          "vor",
+          "für"
+        ]
+      }
+    },
+    {
+      "row": 25,
+      "label": "소유 표현: Annas Buch와 das Buch von meinem Bruder",
+      "lesson": {
+        "id": "a2-genitive-names",
+        "level": "a2",
+        "title": "소유 표현: Annas Buch와 das Buch von meinem Bruder",
+        "summary": "이름으로 소유를 나타낼 때는 아포스트로피 없이 -s를 붙여요: Annas Buch(안나의 책). 그 밖에는 말할 때 보통 von + 3격을 써요: das Auto von meinem Vater.",
+        "pattern": [
+          "이름 + s + 명사 (관사 없음): Annas Buch, Markos Wohnung",
+          "관사 + 명사 + von + 3격: das Auto von meinem Vater"
+        ],
+        "body": [
+          "주인이 이름을 가진 사람이면 이름에 -s를 붙여 명사 앞에 놓아요. 한국어 ‘안나의 책’처럼 주인이 먼저 와요: Annas Buch, Markos Wohnung, Lenas Bruder. 이때 명사에는 관사가 없어요: das Annas Buch가 아니라 Annas Buch예요. 표준 맞춤법에서는 아포스트로피를 쓰지 않아요: Anna's Buch가 아니라 Annas Buch예요. 이름이 s, ss, ß, z, tz, x로 끝날 때만 -s 대신 아포스트로피를 써요: Jonas' Fahrrad.",
+          "그 밖의 주인은 말할 때 보통 명사 뒤에 von + 3격(여격)으로 나타내요: das Auto von meinem Vater (우리 아버지 차), das Handy von meiner Schwester. 한국어와 달리 주인이 뒤에 와요. 이름에도 쓸 수 있어요: die Freundin von Luka. 글에서는 2격(속격)도 써요(das Auto meines Vaters). 이것은 더 높은 단계에서 자세히 배워요. Handy는 휴대폰이에요. 한국어 ‘핸드폰’처럼 영어 같아 보이지만 영어에서는 이렇게 쓰지 않는 말이에요.",
+          "흔한 실수는 von이 언제나 3격과 함께 온다는 것을 잊고 von mein Vater라고 하는 거예요. 기억하세요: von meinem Vater, von meiner Mutter, von meinen Eltern. 또 일반 명사에는 -s를 붙이지 마세요. ‘우리 아버지의 차’는 das Auto von meinem Vater (글에서는 das Auto meines Vaters)이고, mein Vaters Auto라고는 하지 않아요.",
+          "대조 예문에서 주인은 이름이 아니라 소유관사가 붙은 명사예요: Das ist das Auto von meinem Vater. 이름처럼 -s만 붙일 수 없으니 von과 3격 meinem을 써요."
+        ],
+        "examples": [
+          {
+            "id": "a2-genitive-names-1",
+            "text": "Das ist Annas Buch.",
+            "translation": "이건 안나의 책이에요.",
+            "focus": "Annas",
+            "distractors": [
+              "Anna",
+              "Annes",
+              "Annen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-genitive-names-2",
+            "text": "Markos Wohnung ist sehr groß.",
+            "translation": "마르코의 집은 아주 커요.",
+            "focus": "Markos",
+            "distractors": [
+              "Marko",
+              "Markoes",
+              "Markon"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-genitive-names-3",
+            "text": "Wo ist Ivanas Tasche?",
+            "translation": "이바나의 가방은 어디 있어요?",
+            "focus": "Ivanas",
+            "distractors": [
+              "Ivana",
+              "Ivanes",
+              "Ivanen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-genitive-names-4",
+            "text": "Das ist das Auto von meinem Vater.",
+            "translation": "저건 우리 아버지 차예요.",
+            "focus": "meinem",
+            "distractors": [
+              "meinen",
+              "meines",
+              "mein"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-genitive-names-5",
+            "text": "Hier ist das Handy von meiner Schwester.",
+            "translation": "여기 제 여동생 핸드폰이 있어요.",
+            "focus": "meiner",
+            "distractors": [
+              "meine",
+              "meinem",
+              "meinen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-genitive-names-6",
+            "text": "Die Freundin von Luka kommt aus Split.",
+            "translation": "루카의 여자 친구는 스플리트 출신이에요.",
+            "focus": "von",
+            "distractors": [
+              "aus",
+              "zum",
+              "der"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "von"
+        ]
+      }
+    },
+    {
+      "row": 26,
+      "label": "도치가 일어나는 접속부사: deshalb, trotzdem, dann, danach",
+      "lesson": {
+        "id": "a2-deshalb-trotzdem",
+        "level": "a2",
+        "title": "deshalb, trotzdem, dann, danach: 동사가 바로 뒤에 와요",
+        "summary": "deshalb(그래서), trotzdem(그래도), dann(그다음에), danach(그 후에)가 절의 맨 앞에 오면 첫 번째 자리를 차지해요. 그래서 동사가 바로 뒤에 오고 주어는 동사 뒤로 가요.",
+        "pattern": [
+          "..., deshalb / trotzdem + 동사 + 주어 + ...",
+          "Dann / Danach + 동사 + 주어 + ..."
+        ],
+        "body": [
+          "deshalb(그래서, 그 때문에), trotzdem(그래도, 그런데도), dann(그다음에, 그러면), danach(그 후에)는 두 절을 이어 주지만, 문법적으로는 접속사가 아니라 부사예요. 그래서 이 말들이 절의 맨 앞에 오면 첫 번째 자리를 차지하고, 동사는 두 번째 자리, 곧 바로 뒤에 와야 해요. 주어는 동사 뒤로 가요: Ich bin müde, deshalb gehe ich ins Bett. Es regnet, trotzdem fahren wir ans Meer.",
+          "Heute lerne ich와 같은 규칙이에요. 주어가 아닌 다른 것이 첫 번째 자리에 오면 그다음에 동사, 그다음에 주어가 와요(이것을 도치라고 해요). 나머지 문장은 그대로이고, 과거분사나 동사 원형은 끝으로 가요: Luka hat viel gelernt, deshalb hat er die Prüfung bestanden.",
+          "한국어 ‘그래서 저는 자러 가요’에서는 ‘그래서’ 뒤에도 주어가 먼저 오기 때문에 deshalb ich gehe라고 말하기 쉬워요. 하지만 이것은 틀려요. deshalb, trotzdem, dann, danach가 앞에 오면 언제나 동사가 바로 뒤따라요. 이 말들은 다른 부사처럼 동사 뒤에 올 수도 있어요: Ich bin müde, ich gehe deshalb ins Bett.",
+          "대조 예문에는 denn이 있어요: Ich bleibe zu Hause, denn ich bin krank. denn(왜냐하면, ~니까)은 진짜 접속사라서 자리 하나를 차지하지 않고 어순도 바꾸지 않아요. 그래서 평서문처럼 주어가 먼저, 그다음에 동사가 와요. und, aber, oder, sondern도 마찬가지예요."
+        ],
+        "examples": [
+          {
+            "id": "a2-deshalb-trotzdem-1",
+            "text": "Ich bin müde, deshalb gehe ich ins Bett.",
+            "translation": "저는 피곤해서 자러 가요.",
+            "focus": "gehe ich",
+            "distractors": [
+              "ich gehe",
+              "gehen ich",
+              "ich gehen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-deshalb-trotzdem-2",
+            "text": "Es regnet, trotzdem fahren wir ans Meer.",
+            "translation": "비가 오지만 그래도 우리는 바닷가에 가요.",
+            "focus": "fahren wir",
+            "distractors": [
+              "wir fahren",
+              "fährt wir",
+              "wir fährt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-deshalb-trotzdem-3",
+            "text": "Zuerst essen wir, dann gehen wir ins Kino.",
+            "translation": "우리는 먼저 밥을 먹고, 그다음에 영화관에 가요.",
+            "focus": "gehen wir",
+            "distractors": [
+              "wir gehen",
+              "wir geht",
+              "geht wir"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-deshalb-trotzdem-4",
+            "text": "Luka hat viel gelernt, deshalb hat er die Prüfung bestanden.",
+            "translation": "루카는 공부를 많이 해서 시험에 합격했어요.",
+            "focus": "hat er",
+            "distractors": [
+              "er hat",
+              "er haben",
+              "haben er"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-deshalb-trotzdem-5",
+            "text": "Danach trinken wir einen Kaffee.",
+            "translation": "그 후에 우리는 커피를 한 잔 마셔요.",
+            "focus": "trinken wir",
+            "distractors": [
+              "wir trinken",
+              "trinkt wir",
+              "wir trinkt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-deshalb-trotzdem-6",
+            "text": "Ich bleibe zu Hause, denn ich bin krank.",
+            "translation": "저는 아파서 집에 있어요.",
+            "focus": "ich bin",
+            "distractors": [
+              "bin ich",
+              "ich sind",
+              "sind ich"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "deshalb",
+          "trotzdem",
+          "dann",
+          "danach"
+        ]
+      }
+    },
+    {
+      "row": 27,
+      "label": "부사어의 순서: 시간, 이유, 방법, 장소 (temporal, kausal, modal, lokal)",
+      "lesson": {
+        "id": "a2-tekamolo",
+        "level": "a2",
+        "title": "부사어의 순서: 시간, 이유, 방법, 장소 (te-ka-mo-lo)",
+        "summary": "한 문장에 부사어가 여러 개 있으면 독일어는 보통 언제, 왜, 어떻게, 어디서 또는 어디로의 순서로 놓아요. 이 규칙은 te-ka-mo-lo로 외워요.",
+        "pattern": [
+          "temporal (wann? 언제) + kausal (warum? 왜) + modal (wie? 어떻게) + lokal (wo? wohin? 어디서, 어디로)",
+          "Ich fahre morgen wegen der Arbeit mit dem Zug nach Wien."
+        ],
+        "body": [
+          "부사어는 어떤 일이 언제, 왜, 어떻게, 어디서 일어나는지 말해 주는 문장 성분이에요. 독일어에는 부사어를 놓는 보통의, 중립적인 순서가 있어요. te-ka-mo-lo로 외우세요: 먼저 시간(temporal, wann?), 그다음 이유(kausal, warum?), 그다음 방법(modal, wie? womit?), 마지막으로 장소나 방향(lokal, wo? wohin?)이에요. 예를 들면 Ana bleibt heute wegen ihrer Erkältung zu Hause. Ich fahre morgen mit dem Zug nach Wien.",
+          "A2 단계에서 가장 중요한 것은 시간이 장소보다 앞에 온다는 점이에요: Wir gehen ins Kino heute가 아니라 Wir gehen heute ins Kino예요. 장소나 방향은, 특히 fahren, gehen, kommen 같은 이동 동사와 함께라면 동사와 긴밀하게 이어져서 문장 끝에 가장 가까이 와요. 네 가지가 한 문장에 모두 나오는 일은 드물지만, 두세 가지는 흔해요.",
+          "이 순서는 한국어 어순과 꽤 비슷해요. 한국어도 ‘저는 내일 일 때문에 기차로 빈에 가요’처럼 시간을 앞에, 장소를 동사 가까이에 두는 것이 자연스러워요. 차이는 동사의 자리예요. 한국어에서는 동사가 맨 끝에 오지만, 독일어 평서문에서는 동사가 두 번째 자리에 오고 부사어가 그 뒤에 이어져요. 이런 표현에 쓰는 전치사도 잘 보세요: ins Kino, zum Bäcker, in Graz, mit dem Zug. te-ka-mo-lo는 기본 순서예요. 강조하려고 무언가를 옮길 수도 있지만, 이것이 중립적인 순서예요.",
+          "대조 예문에서는 시간 표현이 첫 번째 자리에 있어요: Am Montag fahre ich mit dem Bus zur Arbeit. 그래도 동사는 두 번째 자리에 그대로 있고 주어가 그 뒤에 오며, 나머지 부사어는 te-ka-mo-lo 순서를 지켜요: 먼저 방법, 그다음 장소예요."
+        ],
+        "examples": [
+          {
+            "id": "a2-tekamolo-1",
+            "text": "Wir gehen heute ins Kino.",
+            "translation": "우리는 오늘 영화관에 가요.",
+            "focus": "ins",
+            "distractors": [
+              "im",
+              "in",
+              "am"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-tekamolo-2",
+            "text": "Ich wohne jetzt in Graz.",
+            "translation": "저는 지금 그라츠에 살아요.",
+            "focus": "in",
+            "distractors": [
+              "nach",
+              "zu",
+              "im"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-tekamolo-3",
+            "text": "Ich fahre morgen mit dem Zug nach Wien.",
+            "translation": "저는 내일 기차로 빈에 가요.",
+            "focus": "dem",
+            "distractors": [
+              "den",
+              "der",
+              "das"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-tekamolo-4",
+            "text": "Ana bleibt heute wegen ihrer Erkältung zu Hause.",
+            "translation": "아나는 감기 때문에 오늘 집에 있어요.",
+            "focus": "wegen",
+            "distractors": [
+              "weil",
+              "deshalb",
+              "denn"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-tekamolo-5",
+            "text": "Lena geht jeden Morgen schnell zum Bäcker.",
+            "translation": "레나는 매일 아침 빵집에 얼른 다녀와요.",
+            "focus": "zum",
+            "distractors": [
+              "zur",
+              "nach",
+              "im"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-tekamolo-6",
+            "text": "Am Montag fahre ich mit dem Bus zur Arbeit.",
+            "translation": "월요일에 저는 버스로 출근해요.",
+            "focus": "fahre ich",
+            "distractors": [
+              "ich fahre",
+              "fahren ich",
+              "ich fahren"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ]
+      }
+    },
+    {
+      "row": 28,
+      "label": "분리동사와 비분리동사의 현재완료 (aufgestanden, verstanden, eingekauft)",
+      "lesson": {
+        "id": "a2-partizip-separable",
+        "level": "a2",
+        "title": "분리동사와 비분리동사의 현재완료: aufgestanden, verstanden, eingekauft",
+        "summary": "분리동사는 전철과 어간 사이에 ge-가 들어가요: aufgestanden, eingekauft. 비분리동사(be-, ver-, er-, ge-, ent-, emp-, zer-, miss-)에는 ge-가 붙지 않아요: verstanden, bezahlt.",
+        "pattern": [
+          "분리동사: 전철 + ge + 어간: auf-ge-standen, ein-ge-kauft, an-ge-rufen",
+          "비분리동사: ge- 없음: verstanden, bezahlt, bekommen"
+        ],
+        "body": [
+          "aufstehen, einkaufen, ankommen, anrufen 같은 분리동사(trennbare Verben)는 현재형에서 전철(동사 앞에 붙는 말)이 떨어져 문장 끝으로 가요. 과거분사(Partizip II)에서는 전철이 앞에 그대로 있고, 전철과 나머지 동사 사이에 ge-가 끼어들어요: aufstehen은 aufgestanden, einkaufen은 eingekauft, ankommen은 angekommen, anrufen은 angerufen이 돼요. 나머지 부분은 기본 동사와 똑같이 만들어요: stehen, gestanden이니까 aufgestanden이에요.",
+          "비분리동사의 전철은 be-, ver-, er-, ge-, ent-, emp-, zer-, miss-예요. 이 전철은 절대 떨어지지 않고 보통 강세가 없어요(miss-는 예외로 강세가 있을 때가 많아요). 과거분사에 ge-가 붙지 않아요: verstehen은 verstanden, bezahlen은 bezahlt, bekommen은 bekommen이에요. bekommen은 ‘받다, 얻다’라는 뜻이고, 영어 become처럼 ‘되다’라는 뜻이 아니에요. 조동사는 늘 하던 규칙대로예요: 이동이나 상태 변화를 나타내는 동사는 sein(Ich bin aufgestanden, Der Zug ist angekommen), 나머지는 haben(Wir haben eingekauft)과 함께 써요.",
+          "흔한 실수는 ge-를 맨 앞에 붙인 geaufstanden, 그리고 필요 없는 ge-를 붙인 geverstanden이에요. 강세가 도움이 돼요: 분리동사는 전철에 강세가 있고(AUFstehen), 비분리동사는 어간에 강세가 있어요(verSTEhen).",
+          "대조 예문에는 비분리동사 verstehen과 bezahlen이 있어요. verstanden은 aufgestanden과 어간이 같지만, ver-가 비분리 전철이라서 ge-가 전혀 붙지 않아요. 비교해 보세요: aufgestanden, 하지만 verstanden."
+        ],
+        "examples": [
+          {
+            "id": "a2-partizip-separable-1",
+            "text": "Ich bin heute um sechs Uhr aufgestanden.",
+            "translation": "저는 오늘 여섯 시에 일어났어요.",
+            "focus": "aufgestanden",
+            "distractors": [
+              "geaufstanden",
+              "aufgesteht",
+              "aufstanden"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-partizip-separable-2",
+            "text": "Hast du alles verstanden?",
+            "translation": "다 이해했어요?",
+            "focus": "verstanden",
+            "distractors": [
+              "geverstanden",
+              "verstehen",
+              "verstandet"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-partizip-separable-3",
+            "text": "Wir haben im Supermarkt eingekauft.",
+            "translation": "우리는 슈퍼마켓에서 장을 봤어요.",
+            "focus": "eingekauft",
+            "distractors": [
+              "geeinkauft",
+              "eingekaufen",
+              "einkauft"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-partizip-separable-4",
+            "text": "Der Zug ist pünktlich angekommen.",
+            "translation": "기차가 제시간에 도착했어요.",
+            "focus": "angekommen",
+            "distractors": [
+              "geankommen",
+              "angekommt",
+              "ankommen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-partizip-separable-5",
+            "text": "Wer hat das Essen bezahlt?",
+            "translation": "누가 밥값을 냈어요?",
+            "focus": "bezahlt",
+            "distractors": [
+              "gebezahlt",
+              "bezahlen",
+              "bezahlte"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-partizip-separable-6",
+            "text": "Mein Bruder hat mich gestern angerufen.",
+            "translation": "제 남동생이 어제 저한테 전화했어요.",
+            "focus": "angerufen",
+            "distractors": [
+              "geanrufen",
+              "angeruft",
+              "anrufen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "aufstehen",
+          "verstehen",
+          "einkaufen",
+          "ankommen",
+          "bezahlen",
+          "anrufen"
+        ]
+      }
+    },
+    {
+      "row": 29,
+      "label": "dieser, jeder, alle (지시관사와 수량을 나타내는 관사)",
+      "lesson": {
+        "id": "a2-dieser-jeder",
+        "level": "a2",
+        "title": "dieser, jeder, alle",
+        "summary": "dieser(이)와 jeder(모든, 각각의)는 관사 der와 어미가 같아요: dieser Rock, diese Jacke, dieses Kleid. jeder는 단수로만 쓰고, 복수에는 alle를 써요.",
+        "pattern": [
+          "dieser / diese / dieses (der / die / das처럼), 남성 4격 diesen",
+          "jeder / jede / jedes + 단수; alle + 복수"
+        ],
+        "body": [
+          "dieser는 ‘이’라는 뜻으로 특정한 것을 가리켜요. 한국어 ‘이’와 달리 어미가 바뀌고, 그 어미는 정관사와 같아요: der Rock이면 dieser Rock, die Jacke이면 diese Jacke, das Kleid이면 dieses Kleid예요. 관사처럼 격에 따라서도 바뀌어요: 남성 4격(대격)은 diesen(Ich nehme diesen Rock), 3격(여격)은 diesem이나 dieser, 복수는 diese(이것들)예요.",
+          "jeder는 ‘모든, 각각의, 매’라는 뜻이고 어미가 같아요: jeder Tag, jede Woche, jedes Jahr, 그리고 남성 4격은 jeden이에요(Jeden Tag fahre ich mit dem Rad). jeder에는 복수가 없어요. ‘모두’라고 하려면 alle와 복수 명사를 써요: alle Kinder, alle Leute. dieser, jeder, alle 뒤의 형용사는 der 뒤와 같은 어미를 받아요(dieser neue Rock, alle neuen Bücher).",
+          "어려운 점은 성이에요. 뜻만 보고는 알아낼 수 없어요. ‘이 치마’는 dieser Rock(남성)이지만, ‘이 원피스’는 dieses Kleid(중성), ‘이 재킷’은 diese Jacke(여성)예요. 또 전치사 없이 jeder가 들어간 시간 표현은 4격이에요: jeden Tag(매일), jeden Morgen(매일 아침). 한국어 ‘매일’에는 조사가 붙지 않지만, 독일어에서는 4격 어미 -en이 필요해요.",
+          "대조 예문에서는 동사를 보세요: Jeder Schüler hat ein Heft. jeder는 ‘하나하나 모두’라는 뜻이라서 동사가 단수(hat)예요. alle와 함께라면 동사가 복수예요: Alle Schüler haben ein Heft. 한국어는 ‘모든 학생’이든 ‘학생마다’든 동사가 바뀌지 않지만, 독일어에서는 이 차이가 동사에 드러나요."
+        ],
+        "examples": [
+          {
+            "id": "a2-dieser-jeder-1",
+            "text": "Dieser Rock ist zu teuer.",
+            "translation": "이 치마는 너무 비싸요.",
+            "focus": "Dieser",
+            "distractors": [
+              "Diese",
+              "Dieses",
+              "Diesen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dieser-jeder-2",
+            "text": "Ich nehme diese Jacke.",
+            "translation": "이 재킷으로 할게요.",
+            "focus": "diese",
+            "distractors": [
+              "dieser",
+              "dieses",
+              "diesen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dieser-jeder-3",
+            "text": "Jeden Tag fahre ich mit dem Rad.",
+            "translation": "저는 매일 자전거를 타요.",
+            "focus": "Jeden",
+            "distractors": [
+              "Jeder",
+              "Jedes",
+              "Jedem"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dieser-jeder-4",
+            "text": "Jedes Kind bekommt ein Geschenk.",
+            "translation": "아이마다 선물을 받아요.",
+            "focus": "Jedes",
+            "distractors": [
+              "Jeder",
+              "Jede",
+              "Jeden"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dieser-jeder-5",
+            "text": "Alle Kinder spielen im Garten.",
+            "translation": "아이들이 모두 정원에서 놀고 있어요.",
+            "focus": "Alle",
+            "distractors": [
+              "Jedes",
+              "Jeder",
+              "Alles"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dieser-jeder-6",
+            "text": "Jeder Schüler hat ein Heft.",
+            "translation": "학생마다 공책이 한 권씩 있어요.",
+            "focus": "hat",
+            "distractors": [
+              "haben",
+              "habt",
+              "hast"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "dieser",
+          "jeder",
+          "alle"
+        ]
+      }
+    },
+    {
+      "row": 30,
+      "label": "관사 없는 형용사 어미 (kalter Kaffee, frisches Brot, mit kaltem Wasser)",
+      "lesson": {
+        "id": "a2-adj-no-article",
+        "level": "a2",
+        "title": "관사 없는 형용사: kalter Kaffee, frisches Brot, mit kaltem Wasser",
+        "summary": "형용사 앞에 관사가 없으면 관사가 가졌을 어미를 형용사가 받아요: der이면 kalter, das이면 frisches, dem이면 kaltem이에요.",
+        "pattern": [
+          "형용사 + 관사의 어미: kalter Kaffee (der), kalte Milch (die), frisches Brot (das)",
+          "남성, 중성 3격: 형용사-em (mit kaltem Wasser); 복수: deutsche Autos"
+        ],
+        "body": [
+          "관사가 없으면 성과 격을 보여 줄 말이 없으니, 그 일을 형용사가 맡아요. 이때 형용사 어미는 정관사의 마지막 글자와 거의 같아요: der Kaffee이니까 kalter Kaffee, die Milch이니까 kalte Milch, das Brot이니까 frisches Brot, den Fisch이니까 frischen Fisch, dem Wasser이니까 mit kaltem Wasser예요. 복수는 deutsche Autos(die Autos처럼)이고, 3격(여격) 복수는 mit deutschen Autos예요.",
+          "관사 없는 형용사는 셀 수 없는 명사(Kaffee, Milch, Wasser, Brot), 관사 없이 쓰는 복수(deutsche Autos, frische Eier), 그리고 메뉴판과 광고에서 자주 볼 수 있어요. 따로 외워야 할 예외는 남성과 중성의 2격(속격)뿐인데, 이 단계에서는 거의 필요하지 않아요.",
+          "흔한 실수는 여러 표현에서 익숙하게 들린다고 어디에나 -en을 붙여 mit kalten Wasser라고 하는 거예요. 표준 독일어에서는 틀려요. 중성 3격 관사가 dem이니까 형용사는 kaltem이에요. 간단히 확인하는 방법이 있어요: 관사를 떠올리고 그 어미를 형용사에 옮겨 붙이세요.",
+          "대조 예문에는 형용사 앞에 정관사가 있어요: Der kalte Kaffee steht auf dem Tisch. 관사 der가 이미 남성이라는 것을 보여 주니까 형용사는 -e만 받아요. 비교해 보세요: kalter Kaffee, 하지만 der kalte Kaffee."
+        ],
+        "examples": [
+          {
+            "id": "a2-adj-no-article-1",
+            "text": "Kalter Kaffee schmeckt nicht gut.",
+            "translation": "식은 커피는 맛이 없어요.",
+            "focus": "Kalter",
+            "distractors": [
+              "Kalte",
+              "Kaltes",
+              "Kalten"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adj-no-article-2",
+            "text": "Wir kaufen frisches Brot.",
+            "translation": "우리는 신선한 빵을 사요.",
+            "focus": "frisches",
+            "distractors": [
+              "frische",
+              "frischer",
+              "frischen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adj-no-article-3",
+            "text": "Ich trinke gern kalte Milch.",
+            "translation": "저는 차가운 우유를 즐겨 마셔요.",
+            "focus": "kalte",
+            "distractors": [
+              "kalter",
+              "kaltes",
+              "kalten"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-adj-no-article-4",
+            "text": "Wasch das Obst mit kaltem Wasser!",
+            "translation": "과일을 찬물로 씻어!",
+            "focus": "kaltem",
+            "distractors": [
+              "kalten",
+              "kaltes",
+              "kalter"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adj-no-article-5",
+            "text": "Deutsche Autos sind teuer.",
+            "translation": "독일 차는 비싸요.",
+            "focus": "Deutsche",
+            "distractors": [
+              "Deutschen",
+              "Deutscher",
+              "Deutsches"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adj-no-article-6",
+            "text": "Ich esse gern frischen Fisch.",
+            "translation": "저는 신선한 생선을 즐겨 먹어요.",
+            "focus": "frischen",
+            "distractors": [
+              "frischer",
+              "frisches",
+              "frischem"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-adj-no-article-7",
+            "text": "Der kalte Kaffee steht auf dem Tisch.",
+            "translation": "식은 커피가 탁자 위에 있어요.",
+            "focus": "kalte",
+            "distractors": [
+              "kalter",
+              "kalten",
+              "kaltes"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

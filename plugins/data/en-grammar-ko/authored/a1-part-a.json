@@ -1,0 +1,1572 @@
+{
+  "level": {
+    "id": "a1"
+  },
+  "rows": [
+    {
+      "row": 1,
+      "label": "be동사: I am, you are, she is",
+      "lesson": {
+        "id": "a1-be",
+        "level": "a1",
+        "title": "be동사: I am, you are, she is",
+        "summary": "be동사는 현재형이 am, are, is 세 가지예요. 말할 때는 거의 항상 줄여서 써요(I'm, you're, she's). 부정문은 not으로, 의문문은 주어와 be의 순서를 바꿔서 만들어요(Are you tired?). 나이, 배고픔, 추위, ‘맞다’도 영어에서는 be로 말해요.",
+        "pattern": [
+          "I am (I'm), you / we / they are (you're...), he / she / it is (he's, she's, it's)",
+          "부정: I'm not, you aren't, she isn't; 의문: Are you tired? Is she at home?",
+          "긍정의 짧은 대답은 줄이지 않아요: Yes, I am. (Yes, I'm.은 틀려요)"
+        ],
+        "body": [
+          "be는 영어에서 가장 중요한 동사이고 불규칙하게 변해요. 현재형은 세 가지뿐이에요: I am(나는 ~이다), he is, she is, it is(그는, 그녀는, 그것은 ~이다), 그리고 나머지 모두에 쓰는 are예요: you are(너는, 너희는 ~이다, 윗사람에게도 같아요), we are(우리는 ~이다), they are(그들은 ~이다). 한국어의 ‘이에요/예요’는 주어가 누구든 같지만, 영어의 be는 주어(문장에서 ‘~은/는’, ‘~이/가’에 해당하는 말)에 따라 형태가 바뀌어요. 말할 때나 편한 글에서는 거의 항상 줄여 써요: I'm, you're, he's, she's, it's, we're, they're. 아포스트로피(')는 글자가 빠진 자리를 나타내요. 그래서 I am tired(피곤해요)는 강조하거나 딱딱하게 들리고, 평소에는 I'm tired라고 해요. 철자에 주의하세요: they're(그들은 ~이다)는 their(그들의), there(거기에)와 발음이 같지만 다른 말이에요.",
+          "부정문은 be 바로 뒤에 not(~이 아니다, ~하지 않다)을 붙여 만들어요: I'm not hungry(배 안 고파요). is와 are에는 isn't, aren't라는 줄임말도 있어요: She isn't at home(그녀는 집에 없어요), We aren't ready(우리는 아직 준비가 안 됐어요). 이 예처럼 be는 ‘~이다’뿐 아니라 ‘(어디에) 있다’도 나타내요. I am에는 이런 줄임말이 없어서 항상 I'm not이라고 해요. 의문문은 주어와 be의 순서만 바꾸면 돼요: You are tired는 Are you tired?(피곤해요?)가 되고, She is a teacher는 Is she a teacher?(그녀는 선생님이에요?)가 돼요. 한국어는 어순을 그대로 두고 끝을 올리거나 ‘-요?’, ‘-까?’로 묻지만, 영어는 어순을 바꿔야 해요. be의 의문문과 부정문에는 do 같은 조동사가 필요 없어서 Do you be tired?는 틀려요. be와 do를 함께 쓰는 것은 명령문뿐이에요: Don't be late!(늦지 마세요!)",
+          "예/아니요로 답하는 질문에는 동사를 되풀이하는 짧은 대답을 자주 써요: Are you tired? Yes, I am.(네.) 또는 No, I'm not.(아니요.) Is it cold? Yes, it is. 긍정의 짧은 대답에서는 be를 줄일 수 없어요. 문장 끝에서 강하게 발음되기 때문이에요: Yes, I am이라고 하지 Yes, I'm이라고 하지 않고, Yes, she is라고 하지 Yes, she's라고 하지 않아요. 부정의 짧은 대답에서는 줄임말이 보통이에요: No, she isn't. Yes나 No만 말하면 퉁명스럽게, 거의 무례하게 들릴 수 있어요.",
+          "한국어에서는 ‘피곤해요’, ‘추워요’, ‘배고파요’처럼 형용사만으로 말할 수 있지만, 영어는 be가 꼭 필요해요. I tired나 I cold처럼 be를 빼면 틀려요. 나이: I'm thirty(서른 살이에요) 또는 I'm thirty years old라고 하고, I have thirty라고 하지 않아요. 배고픔과 목마름: I'm hungry(배고파요), I'm thirsty(목말라요). 추위와 더위: I'm cold(추워요), I'm hot(더워요). 한국어 ‘추워요’는 날씨에도 몸으로 느끼는 것에도 쓰지만, 영어에서 날씨는 It's cold, 내가 추운 것은 I'm cold예요. ‘맞다’: You're right(맞는 말이에요), You're wrong(틀렸어요, 잘못 알고 있어요); You have right라는 말은 없어요. I'm afraid(무서워요)도 여기에 속해요. 이 표현들은 be를 쓰는 고정된 표현으로 외워 두세요."
+        ],
+        "examples": [
+          {
+            "id": "a1-be-1",
+            "text": "My daughter is six.",
+            "translation": "제 딸은 여섯 살이에요.",
+            "focus": "is",
+            "distractors": [
+              "has",
+              "are",
+              "am"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-be-2",
+            "text": "Are you tired? – Yes, I am.",
+            "translation": "“피곤해요?” – “네, 피곤해요.”",
+            "focus": "I am",
+            "distractors": [
+              "I'm",
+              "I are",
+              "I is"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-be-3",
+            "text": "We aren't hungry, thanks.",
+            "translation": "고맙지만 저희는 배가 안 고파요.",
+            "focus": "aren't",
+            "distractors": [
+              "isn't",
+              "don't",
+              "not"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-be-4",
+            "text": "I'm cold. Can you close the window?",
+            "translation": "추워요. 창문 좀 닫아 줄래요?",
+            "focus": "I'm",
+            "distractors": [
+              "I have",
+              "I've",
+              "Me is"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-be-5",
+            "text": "She isn't at home. She's at work.",
+            "translation": "그녀는 집에 없어요. 회사에 있어요.",
+            "focus": "isn't",
+            "distractors": [
+              "not",
+              "doesn't",
+              "aren't"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-be-6",
+            "text": "Is your sister a teacher?",
+            "translation": "여자 형제분이 선생님이에요?",
+            "focus": "Is",
+            "distractors": [
+              "Does",
+              "Are",
+              "Am"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-be-7",
+            "text": "You're right, the shop is closed on Sundays.",
+            "translation": "맞아요, 그 가게는 일요일에는 문을 닫아요.",
+            "focus": "You're right",
+            "distractors": [
+              "You have right",
+              "You've right",
+              "Your right"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-be-8",
+            "text": "They're from Manchester.",
+            "translation": "그 사람들은 맨체스터 출신이에요.",
+            "focus": "They're",
+            "distractors": [
+              "Their",
+              "They",
+              "There"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "be"
+        ]
+      }
+    },
+    {
+      "row": 2,
+      "label": "인칭대명사: I와 me, she와 her",
+      "lesson": {
+        "id": "a1-pronouns",
+        "level": "a1",
+        "title": "인칭대명사: I와 me, she와 her",
+        "summary": "영어에는 주격 대명사(I, you, he, she, it, we, they)와 목적격 대명사(me, you, him, her, it, us, them)가 있어요. 명령문(Sit down!)을 빼면 주어를 꼭 쓰고, It's raining에도 주어 it이 있어요. you는 ‘너’, ‘너희’, ‘여러분’은 물론 윗사람을 가리킬 때도 쓰고, it은 사물과 동물을 가리키며, I는 항상 대문자로 써요.",
+        "pattern": [
+          "주격(주어): I, you, he, she, it, we, they",
+          "목적격(목적어): me, you, him, her, it, us, them (She likes him. Can you help me?)",
+          "사물과 동물: it (Where's my key? I can't find it.)"
+        ],
+        "body": [
+          "동작을 하는 사람은 주어로서 동사 앞에 오고, 주격을 써요: I(나), you(너, 너희, 듣는 사람), he(그), she(그녀), it(그것), we(우리), they(그들, 그것들). 그 사람이 목적어(동작을 받는 대상으로, 보통 동사 뒤에 와요)이거나 with(~와 함께), for(~를 위해) 같은 전치사 뒤에 오면 목적격을 써요: me(나를, 나에게), you(너를, 너에게), him(그를, 그에게), her(그녀를, 그녀에게), it(그것을, 그것에), us(우리를, 우리에게), them(그들을, 그들에게). 한국어는 ‘내가’, ‘나를’, ‘나에게’처럼 조사를 바꾸지만, 영어는 단어 자체의 형태가 바뀌어요. ‘을/를’과 ‘에게’의 구별도 없어서 She knows me(그녀는 저를 알아요)와 Call me tomorrow(내일 저에게 전화해요)는 둘 다 me예요. I(나)는 문장 가운데에서도 항상 대문자로 써요: Can I sit here?(여기 앉아도 돼요?)",
+          "영어 문장에는 주어가 꼭 있어야 해요. 주어 없이 쓸 수 있는 것은 Sit down!(앉으세요!) 같은 명령문뿐이에요. 한국어에서는 ‘피곤해요’, ‘늦었어요’처럼 주어를 자주 빼지만, 영어에서는 뺄 수 없어요. 그래서 Am tired나 Is raining은 틀리고, I'm tired, It's raining이라고 해야 해요. 날씨와 시간을 말할 때는 it을 주어로 써요: It's raining(비가 와요), It's late(늦었어요). 이 it에는 ‘그것’이라는 뜻이 없고, 주어 자리만 채워요.",
+          "you는 영어에서 상대를 가리키는 유일한 대명사로, ‘너’, ‘너희’, ‘여러분’을 모두 뜻해요. 한국어에서는 윗사람을 대명사로 가리키지 않고 ‘선생님’, ‘사장님’ 같은 호칭을 쓰거나 아예 말하지 않지만, 영어의 you는 누구에게 써도 무례하지 않아요. 공손함이나 친근함은 대명사가 아니라 please(부탁해요), Mr(남자의 성 앞에 붙이는 말) 같은 말이나 이름으로 부르는지 아닌지로 나타내요. Children, are you ready?(얘들아, 준비됐니?)와 Are you Mrs Brown?(브라운 부인이세요?)에는 같은 you가 쓰여요. 동사도 같아서 한 사람이든 스무 명이든 you are예요.",
+          "사물은 항상 it으로 가리켜요: Where's my key? I can't find it.(제 열쇠가 어디 있죠? 못 찾겠어요.) 한국어는 이럴 때 목적어를 빼는 것이 자연스럽지만, 영어는 목적어도 뺄 수 없어서 I can't find만 말하면 틀려요. 사물에는 he나 she도, him이나 her도 쓰지 않아요. 여러 사물이나 사람에게는 they와 them을 써요. he(그)와 she(그녀)는 사람에게 쓰고, 동물에게는 보통 it을 써요. 다만 자기 반려동물은 he나 she로 부르는 경우가 많아요."
+        ],
+        "examples": [
+          {
+            "id": "a1-pronouns-1",
+            "text": "Can you help me, please?",
+            "translation": "저 좀 도와줄 수 있어요?",
+            "focus": "me",
+            "distractors": [
+              "I",
+              "my",
+              "mine"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-pronouns-2",
+            "text": "It's raining again.",
+            "translation": "또 비가 와요.",
+            "focus": "It's",
+            "distractors": [
+              "Is",
+              "There's"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-pronouns-3",
+            "text": "Where's my key? I can't find it.",
+            "translation": "제 열쇠가 어디 있죠? 못 찾겠어요.",
+            "focus": "it",
+            "distractors": [
+              "him",
+              "he",
+              "them"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-pronouns-4",
+            "text": "This is my sister. She works in a hospital.",
+            "translation": "이쪽은 제 여자 형제예요. 병원에서 일해요.",
+            "focus": "She",
+            "distractors": [
+              "Her",
+              "It",
+              "He"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-pronouns-5",
+            "text": "Our neighbours are nice. We often see them in the garden.",
+            "translation": "저희 이웃들은 친절해요. 정원에서 그분들을 자주 봐요.",
+            "focus": "them",
+            "distractors": [
+              "they",
+              "their",
+              "us"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-pronouns-6",
+            "text": "Can I sit here?",
+            "translation": "여기 앉아도 돼요?",
+            "focus": "I",
+            "distractors": [
+              "i",
+              "me",
+              "my"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-pronouns-7",
+            "text": "Children, are you ready?",
+            "translation": "얘들아, 준비됐니?",
+            "focus": "you",
+            "distractors": [
+              "your",
+              "you're",
+              "yours"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-pronouns-8",
+            "text": "I like Anna, but I don't know her very well.",
+            "translation": "안나를 좋아하지만, 그렇게 잘 알지는 못해요.",
+            "focus": "her",
+            "distractors": [
+              "she",
+              "hers"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "I",
+          "me",
+          "you",
+          "he",
+          "him",
+          "she",
+          "her",
+          "it",
+          "we",
+          "us",
+          "they",
+          "them"
+        ]
+      }
+    },
+    {
+      "row": 3,
+      "label": "a와 an",
+      "lesson": {
+        "id": "a1-a-an",
+        "level": "a1",
+        "title": "부정관사: a와 an",
+        "summary": "a와 an은 ‘하나의’, ‘어떤’이라는 뜻의 부정관사예요. 자음 소리 앞에는 a, 모음 소리 앞에는 an을 써요. 철자가 아니라 소리가 기준이에요(an hour, a university). 직업을 말할 때도 a를 붙이고(She's a doctor), 복수형에는 붙이지 않아요(cats).",
+        "pattern": [
+          "a + 자음 소리: a car, a university, a European; an + 모음 소리: an apple, an hour",
+          "직업과 설명에도 a: She's a doctor. He's a nice man.",
+          "복수형에는 관사 없음: a cat, 하지만 cats (a cats는 틀려요)"
+        ],
+        "body": [
+          "부정관사는 a 또는 an이고, ‘하나의’, ‘어떤’이라는 뜻이에요. 한국어에는 관사가 없어서 처음에는 낯설지만, 영어에서는 셀 수 있는 명사가 하나일 때 그 앞에 보통 관사나 my(나의) 같은 말이 필요해요. 형태는 모든 명사에 똑같아요: a car(자동차), a house(집), a woman(여자). a는 ‘하나’를 뜻하지만 거의 항상 약하게, 짧고 흐린 ‘어’ 같은 소리 ə로 발음해요. 숫자를 강조하고 싶을 때는 one을 써요: one coffee, not two(커피 두 잔이 아니라 한 잔).",
+          "a를 쓸지 an을 쓸지는 다음 단어의 첫 글자가 아니라 첫 소리가 정해요. 자음 소리 앞에는 a, 모음 소리 앞에는 an이에요: an apple(사과 하나), an old house(오래된 집), an egg(달걀 하나). 철자에 속기 쉬운 단어도 있어요. hour(한 시간)는 h를 발음하지 않고 ‘아워’처럼 모음으로 시작해서 an hour이고, 마찬가지로 an honest man(정직한 남자)이에요. 반대로 university(대학)와 European(유럽의)은 ‘유’처럼 j 소리로 시작해서 a university, a European city(유럽의 도시)예요. a one-way ticket(편도 승차권)도 ‘원’처럼 w 소리로 시작해서 a예요. 기준은 항상 관사 바로 뒤의 단어예요: an apple이지만 a big apple(큰 사과)이에요.",
+          "직업이나 사람, 사물을 설명할 때도 영어는 관사가 필요해요: She's a doctor(그녀는 의사예요), I'm a student(저는 학생이에요), My brother is an engineer(제 남자 형제는 엔지니어예요). 한국어 ‘의사예요’에는 a에 해당하는 말이 없어서 She's doctor라고 하기 쉬운데, 한국어 화자가 자주 하는 실수예요. 형용사가 붙은 설명도 마찬가지예요: He's a nice man(그는 좋은 사람이에요), It's an old car(그건 오래된 차예요).",
+          "복수형에는 부정관사를 붙이지 않아요: a cat(고양이 한 마리)이지만 two cats(고양이 두 마리) 또는 그냥 cats예요. a는 ‘하나’라는 뜻이니까 a cats는 틀려요. 한국어는 ‘고양이 두 마리’처럼 마리, 권, 개 같은 단위를 쓰지만, 영어는 명사 뒤에 -s를 붙여 여럿임을 나타내요. 정해지지 않은 양을 말하고 싶으면 some(약간의, 몇몇의)을 쓰는데, 이건 나중 과에서 배워요."
+        ],
+        "examples": [
+          {
+            "id": "a1-a-an-1",
+            "text": "I'll be back in an hour.",
+            "translation": "한 시간 후에 돌아올게요.",
+            "focus": "an hour",
+            "distractors": [
+              "a hour",
+              "hour"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-a-an-2",
+            "text": "She's a doctor.",
+            "translation": "그녀는 의사예요.",
+            "focus": "a doctor",
+            "distractors": [
+              "doctor",
+              "an doctor"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-a-an-3",
+            "text": "Would you like an apple?",
+            "translation": "사과 하나 먹을래요?",
+            "focus": "an apple",
+            "distractors": [
+              "a apple",
+              "an apples"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-a-an-4",
+            "text": "Oxford is a university town.",
+            "translation": "옥스퍼드는 대학 도시예요.",
+            "focus": "a university",
+            "distractors": [
+              "an university",
+              "university"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-a-an-5",
+            "text": "He's a nice man.",
+            "translation": "그는 좋은 사람이에요.",
+            "focus": "a nice man",
+            "distractors": [
+              "nice man",
+              "an nice man",
+              "a nice men"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-a-an-6",
+            "text": "My aunt has two cats and a dog.",
+            "translation": "저희 이모는 고양이 두 마리와 개 한 마리를 키워요.",
+            "focus": "two cats",
+            "distractors": [
+              "two cat",
+              "two a cats"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-a-an-7",
+            "text": "It's an old house, but I love it.",
+            "translation": "오래된 집이지만, 저는 그 집이 정말 좋아요.",
+            "focus": "an old house",
+            "distractors": [
+              "a old house",
+              "old house"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-a-an-8",
+            "text": "She works for a European company.",
+            "translation": "그녀는 유럽의 한 회사에서 일해요.",
+            "focus": "a European",
+            "distractors": [
+              "an European",
+              "European"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "a",
+          "an"
+        ]
+      }
+    },
+    {
+      "row": 4,
+      "label": "the: 서로 아는 것",
+      "lesson": {
+        "id": "a1-the",
+        "level": "a1",
+        "title": "정관사 the: 서로 아는 것",
+        "summary": "the는 단수든 복수든 모든 명사 앞에 같은 형태로 써요. 말하는 사람과 듣는 사람이 둘 다 아는 것 앞에 붙여요: 이미 말한 것, 하나뿐인 것(the sun), 상황을 보면 분명한 것이에요. 처음 말할 때는 a를 써요.",
+        "pattern": [
+          "the + 서로 아는 명사: the sun, the kitchen, the salt",
+          "처음에는 a, 그다음에는 the: There's a café in my street. The café is very small.",
+          "발음: 자음 소리 앞 ðə (the car), 모음 소리 앞 ði (the apple)"
+        ],
+        "body": [
+          "the는 정관사예요. 한국어에는 관사가 없고, ‘그’라는 말을 쓸 때도 있지만 영어의 the만큼 자주 쓰지는 않아요. 그래서 한국어 화자는 the를 빠뜨리기 쉬워요. the는 형태가 하나뿐이라 단수인지 복수인지 따질 필요가 없어요: the man(그 남자), the woman(그 여자), the house(그 집), the children(그 아이들).",
+          "the는 말하는 사람과 듣는 사람이 둘 다 어떤 것인지 알 때 써요. 세상에 하나뿐인 것이 그래요: the sun(해), the sky(하늘). 상황을 보면 분명한 것도 그래요: Is your mother in the kitchen?(어머니께서 부엌에 계세요?)은 집에 부엌이 하나이기 때문이고, Can you pass the salt?(소금 좀 건네줄래요?)는 소금이 식탁 위에 있기 때문이에요. 뒤에 붙는 말이 어떤 것인지 정확히 정해 줄 때도 the를 써요: the man in the blue coat(파란 코트를 입은 남자).",
+          "어떤 것을 처음 말할 때는 a(하나의, 어떤)를 쓰고, 그다음부터는 이미 아는 것이 되니까 the를 써요: There's a café in my street. The café is very small.(제가 사는 거리에 카페가 하나 있어요. 그 카페는 아주 작아요.) 한국어로 ‘하나’나 ‘어떤’을 붙일 수 있는 자리에는 a가, ‘그’를 붙일 수 있는 자리에는 the가 오는 경우가 많아요. 영어에서 셀 수 있는 명사가 단수일 때는 거의 항상 관사나 my(나의) 같은 말이 필요해서 Sun is hot이나 I can't find key는 틀려요.",
+          "the는 보통 약하게 발음해요. 자음 소리 앞에서는 ðə로 소리 나요: the car, the university. 모음 소리 앞에서는 짧은 i를 넣어 ði라고 해요: the apple, the hour. th는 여기서 유성음 ð인데, 한국어에는 없는 소리예요. 혀끝을 윗니와 아랫니 사이에 살짝 대고 목을 울려서 내요. 한국어 화자는 흔히 ㄷ으로 바꿔 ‘더’, ‘디’라고 하는데, ㄷ과는 다른 소리이니 주의하세요."
+        ],
+        "examples": [
+          {
+            "id": "a1-the-1",
+            "text": "The sun is very hot today.",
+            "translation": "오늘은 햇볕이 아주 뜨거워요.",
+            "focus": "The sun",
+            "distractors": [
+              "A sun",
+              "Sun"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-the-2",
+            "text": "There's a café in my street. The café is very small.",
+            "translation": "제가 사는 거리에 카페가 하나 있어요. 그 카페는 아주 작아요.",
+            "focus": "The café",
+            "distractors": [
+              "A café",
+              "Café"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-the-3",
+            "text": "Is your mother in the kitchen?",
+            "translation": "어머니께서 부엌에 계세요?",
+            "focus": "the kitchen",
+            "distractors": [
+              "a kitchen",
+              "kitchen"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-the-4",
+            "text": "We saw a film last night. The film was really good.",
+            "translation": "어젯밤에 영화를 한 편 봤어요. 그 영화는 정말 좋았어요.",
+            "focus": "The film",
+            "distractors": [
+              "A film",
+              "Film"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-the-5",
+            "text": "Who is the man in the blue coat?",
+            "translation": "파란 코트를 입은 남자는 누구예요?",
+            "focus": "the man",
+            "distractors": [
+              "a man",
+              "man"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-the-6",
+            "text": "Can you pass the salt, please?",
+            "translation": "소금 좀 건네줄래요?",
+            "focus": "the salt",
+            "distractors": [
+              "a salt",
+              "salt"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "the"
+        ]
+      }
+    },
+    {
+      "row": 5,
+      "label": "명사의 복수형",
+      "lesson": {
+        "id": "a1-plurals",
+        "level": "a1",
+        "title": "명사의 복수형: cats, boxes, cities, children",
+        "summary": "대부분 -s를 붙여요(cats). s, x, sh, ch 뒤에는 -es(boxes, watches), 자음 + y는 -ies(cities, 하지만 days), -f로 끝나는 일부 단어는 -ves(knives)가 돼요. 불규칙한 단어(children, feet, people)도 있고, 형태가 그대로인 단어(sheep, fish)도 있어요.",
+        "pattern": [
+          "-s: cat, cats; s x sh ch 뒤 -es: box, boxes; 자음 + y: city, cities (하지만 day, days)",
+          "-f / -fe는 -ves로: knife, knives; leaf, leaves",
+          "불규칙: man, men; child, children; foot, feet; person, people; 그대로: sheep, fish"
+        ],
+        "body": [
+          "한국어는 ‘책’이라고만 해도 한 권일 수도 여러 권일 수도 있고, ‘-들’은 붙여도 되고 안 붙여도 돼요. 하지만 영어에서는 둘 이상이면 반드시 복수형을 써야 해요. ‘책 두 권’처럼 숫자가 있어도 마찬가지라서 two book이 아니라 two books예요. 거의 모든 명사는 -s만 붙이면 돼요: a car, two cars(자동차 두 대); a book, three books(책 세 권). s, x, sh, ch로 끝나는 단어는 발음할 수 있도록 -es를 붙이고, 음절이 하나 늘어나요: bus, buses(버스); box, boxes(상자); dish, dishes(접시, 요리); watch, watches(손목시계). 관사 the는 복수에서도 그대로예요.",
+          "자음 + y로 끝나는 단어는 y가 -ies로 바뀌어요: city, cities(도시); baby, babies(아기); country, countries(나라). y 앞이 모음이면 y는 그대로예요: day, days(날); boy, boys(소년); key, keys(열쇠). -f나 -fe로 끝나는 단어 중 많은 단어가 복수에서 -ves가 돼요: knife, knives(칼); leaf, leaves(나뭇잎); wife, wives(아내); half, halves(절반). 이때 f는 유성음 v로 바뀌어요. f와 v는 둘 다 한국어에 없는 소리로, 아랫입술을 윗니에 살짝 대고 내요. ㅍ이나 ㅂ으로 바꾸지 않도록 하세요.",
+          "자주 쓰는 단어 중 몇몇은 불규칙해서 따로 외워야 해요: man, men(남자); woman, women(여자), 여기서 women은 ‘위민’처럼 발음해요; child, children(아이); foot, feet(발); tooth, teeth(이); mouse, mice(쥐). childrens나 feets는 복수를 두 번 표시한 것이라 틀려요. 몇몇 동물 이름은 복수형이 따로 없어요: one sheep, ten sheep(양 열 마리); one fish, two fish(물고기 두 마리).",
+          "person(사람)의 복수는 보통 people(사람들)이에요. people은 -s가 없어도 항상 복수라서 The people here are very friendly(이곳 사람들은 아주 친절해요)처럼 are를 쓰고, people is라고 하지 않아요. 한국어 ‘사람들’처럼 이미 여러 명을 뜻하니까 ‘사람들’이라는 뜻으로 peoples라고 하지도 않아요. peoples는 ‘여러 민족’이라는 다른 뜻이에요."
+        ],
+        "examples": [
+          {
+            "id": "a1-plurals-1",
+            "text": "I need two boxes for my books.",
+            "translation": "책을 넣을 상자가 두 개 필요해요.",
+            "focus": "boxes",
+            "distractors": [
+              "boxs",
+              "box",
+              "boxies"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-plurals-2",
+            "text": "There are three children in the park.",
+            "translation": "공원에 아이들이 세 명 있어요.",
+            "focus": "children",
+            "distractors": [
+              "childs",
+              "childrens",
+              "child"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-plurals-3",
+            "text": "London and Paris are big cities.",
+            "translation": "런던과 파리는 큰 도시예요.",
+            "focus": "cities",
+            "distractors": [
+              "citys",
+              "cityes",
+              "city"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-plurals-4",
+            "text": "I'm on holiday for ten days.",
+            "translation": "저는 열흘 동안 휴가예요.",
+            "focus": "days",
+            "distractors": [
+              "daies",
+              "dayes",
+              "day"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-plurals-5",
+            "text": "Be careful, the knives are very sharp.",
+            "translation": "조심하세요, 칼이 아주 날카로워요.",
+            "focus": "knives",
+            "distractors": [
+              "knifes",
+              "knife"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-plurals-6",
+            "text": "My feet hurt after the long walk.",
+            "translation": "오래 걸었더니 발이 아파요.",
+            "focus": "feet",
+            "distractors": [
+              "foots",
+              "feets"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-plurals-7",
+            "text": "The people here are very friendly.",
+            "translation": "이곳 사람들은 아주 친절해요.",
+            "focus": "are",
+            "distractors": [
+              "is",
+              "was",
+              "has"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-plurals-8",
+            "text": "We saw lots of sheep on the farm.",
+            "translation": "농장에서 양을 많이 봤어요.",
+            "focus": "sheep",
+            "distractors": [
+              "sheeps",
+              "sheepes"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "child",
+          "man",
+          "woman",
+          "foot",
+          "knife",
+          "city",
+          "box",
+          "person",
+          "people",
+          "sheep"
+        ]
+      }
+    },
+    {
+      "row": 6,
+      "label": "this, that, these, those",
+      "lesson": {
+        "id": "a1-this-that",
+        "level": "a1",
+        "title": "지시어: this, that, these, those",
+        "summary": "this(복수 these)는 가까이 있는 것을, that(복수 those)은 좀 더 멀리 있는 것을 가리켜요. 명사 앞에 오기도 하고(this book) 혼자 쓰이기도 해요(This is my sister). 전화로는 This is Anna라고 하고, 상대가 한 말에는 That's great로 반응해요. here, there와 짝을 이뤄요.",
+        "pattern": [
+          "가까이: this (단수), these (복수); 멀리: that (단수), those (복수)",
+          "명사 앞: this book, those shoes; 혼자: This is my sister. That's great!",
+          "전화에서: Hello, this is Anna. (Here is Anna는 틀려요)"
+        ],
+        "body": [
+          "한국어에는 ‘이’, ‘그’, ‘저’ 세 가지가 있지만 영어에는 두 가지뿐이에요. this(이, 이것)는 말하는 사람 가까이 있는 것을, that(그, 저, 그것, 저것)은 그보다 멀리 있는 것을 가리켜요. 복수형은 these(이것들)와 those(그것들, 저것들)예요: this book(이 책), these books(이 책들), that house(저 집), those houses(저 집들). 함께 쓰는 말로 here(여기)와 there(거기, 저기)가 있어요: Come here!(이리 와!), Look at those birds over there(저기 저 새들 좀 봐요).",
+          "네 단어 모두 명사 앞에 오거나 혼자 쓸 수 있어요: Is this seat free?(이 자리 비어 있어요?), This is my sister, Kate(이쪽은 제 여자 형제 케이트예요). 한국어는 여러 개여도 ‘이 신발’처럼 ‘이’를 그대로 쓰지만, 영어는 지시어도 복수에 맞춰야 해요: These shoes are too small(이 신발은 너무 작아요), These are my children(이 아이들이 제 아이들이에요). This are나 this shoes, that birds는 자주 하는 실수예요. 복수에는 these나 those가 필요해요.",
+          "전화로 자기가 누구인지 밝힐 때는 this를 써요: Hello, this is Anna(여보세요, 저 안나예요). Here is Anna나 Here speaks Anna 같은 말은 틀리고, 한국어 ‘저 안나예요’를 옮긴 I'm Anna보다 This is Anna가 자연스러워요. that은 방금 들은 말이나 방금 일어난 일을 가리킬 때도 써요: I've passed my driving test! That's great!(운전면허 시험에 합격했어요! 정말 잘됐네요!) 한국어로 ‘그거 잘됐네요’라고 할 때처럼 상대가 이미 한 이야기를 가리키니까 this가 아니라 that을 써요."
+        ],
+        "examples": [
+          {
+            "id": "a1-this-that-1",
+            "text": "Hello, this is Anna. Is Tom there?",
+            "translation": "여보세요, 저 안나예요. 톰 있어요?",
+            "focus": "this is Anna",
+            "distractors": [
+              "here is Anna",
+              "here speaks Anna"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-this-that-2",
+            "text": "These shoes are too small.",
+            "translation": "이 신발은 너무 작아요.",
+            "focus": "These",
+            "distractors": [
+              "This",
+              "That",
+              "Them"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-this-that-3",
+            "text": "Look at those birds over there!",
+            "translation": "저기 저 새들 좀 봐요!",
+            "focus": "those",
+            "distractors": [
+              "that",
+              "this",
+              "them"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-this-that-4",
+            "text": "I've passed my driving test! – That's great!",
+            "translation": "“운전면허 시험에 합격했어요!” – “정말 잘됐네요!”",
+            "focus": "That's",
+            "distractors": [
+              "These are",
+              "Those are"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-this-that-5",
+            "text": "This is my sister, Kate.",
+            "translation": "이쪽은 제 여자 형제 케이트예요.",
+            "focus": "This",
+            "distractors": [
+              "These",
+              "Those"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-this-that-6",
+            "text": "Is this seat free?",
+            "translation": "이 자리 비어 있어요?",
+            "focus": "this",
+            "distractors": [
+              "these",
+              "those"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-this-that-7",
+            "text": "Come here, please.",
+            "translation": "이리 와 주세요.",
+            "focus": "here",
+            "distractors": [
+              "there",
+              "this"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "this",
+          "that",
+          "here",
+          "there"
+        ]
+      }
+    },
+    {
+      "row": 7,
+      "label": "my, your, his, her, its",
+      "lesson": {
+        "id": "a1-possessives",
+        "level": "a1",
+        "title": "소유격: my, your, his, her, its와 mine, yours",
+        "summary": "명사 앞에는 my, your, his, her, its, our, their를 쓰고, 명사 없이 혼자 쓸 때는 mine, yours, his, hers, ours, theirs를 써요. his와 her는 물건이 아니라 주인에 따라 정해요. 아포스트로피 없는 its는 사물이나 동물의 ‘그것의’, it's는 it is예요. my 앞에는 관사를 쓰지 않아요.",
+        "pattern": [
+          "my, your, his, her, its, our, their + 명사: my car, her brother, their house",
+          "혼자: mine, yours, his, hers, ours, theirs (It's mine.)",
+          "its = 그것의 (The dog is eating its dinner.); it's = it is"
+        ],
+        "body": [
+          "명사 앞에 오는 소유격은 my(나의), your(너의, 너희의, 듣는 사람의), his(그의, 남자), her(그녀의, 여자), its(그것의, 사물이나 동물), our(우리의), their(그들의)예요. 형태가 하나뿐이어서 my car(내 차), my keys(내 열쇠들), with my mother(우리 엄마와 함께)처럼 어디서나 같아요. 그 앞에는 관사를 쓰지 않아요: the my keys가 아니라 my keys예요. 한국어는 ‘열쇠를 못 찾겠어요’처럼 누구 것인지 말하지 않을 때가 많지만, 영어는 I can't find my keys처럼 소유격을 붙이는 것이 자연스러워요.",
+          "한국어에서는 한 사람이 자기 가족이나 집을 말할 때도 ‘우리 엄마’, ‘우리 집’이라고 하지만, 영어에서 한 사람이 자기 가족이나 집을 말할 때는 my mum, my house예요. our는 정말 여러 사람의 것일 때 써요: We love our new flat(저희는 새 집이 정말 좋아요). his와 her는 주인이 남자인지 여자인지로 정해요: Anna lives with her dad(안나는 아빠와 함께 살아요), Tom is cooking for his wife(톰은 아내를 위해 요리하고 있어요). 주인이 사물이나 동물이면 its를 써요: The dog is eating its dinner(개가 자기 밥을 먹고 있어요). 다만 자기 반려동물에는 his나 her를 쓰는 경우가 많아요. its와 it's를 헷갈리지 마세요. 아포스트로피가 없는 its는 소유격이고, it's는 it is나 it has의 줄임말이에요.",
+          "뒤에 명사가 없으면 소유대명사 mine(내 것), yours(너의 것, 너희의 것), his(그의 것), hers(그녀의 것), ours(우리의 것), theirs(그들의 것)를 써요: Is this your umbrella? No, it isn't mine.(이 우산 주인이세요? 아니요, 제 거 아니에요.) These seats are ours(이 자리는 저희 자리예요). 이 형태들은 아포스트로피 없이 써서 our's나 your's는 틀려요. their(그들의), there(거기에), they're(그들은 ~이다)는 발음이 같지만 철자가 달라요."
+        ],
+        "examples": [
+          {
+            "id": "a1-possessives-1",
+            "text": "Anna lives with her dad.",
+            "translation": "안나는 아빠와 함께 살아요.",
+            "focus": "her",
+            "distractors": [
+              "his",
+              "she",
+              "its"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessives-2",
+            "text": "Tom is cooking for his wife.",
+            "translation": "톰은 아내를 위해 요리하고 있어요.",
+            "focus": "his",
+            "distractors": [
+              "her",
+              "he's",
+              "him"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessives-3",
+            "text": "The dog is eating its dinner.",
+            "translation": "개가 자기 밥을 먹고 있어요.",
+            "focus": "its",
+            "distractors": [
+              "it's",
+              "it",
+              "its'"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessives-4",
+            "text": "Is this your umbrella? – No, it isn't mine.",
+            "translation": "“이 우산 주인이세요?” – “아니요, 제 거 아니에요.”",
+            "focus": "mine",
+            "distractors": [
+              "my",
+              "me",
+              "mine's"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessives-5",
+            "text": "We love our new flat.",
+            "translation": "저희는 새 집이 정말 좋아요.",
+            "focus": "our",
+            "distractors": [
+              "us",
+              "we",
+              "ours"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessives-6",
+            "text": "My parents are selling their car.",
+            "translation": "부모님이 차를 파시려고 해요.",
+            "focus": "their",
+            "distractors": [
+              "there",
+              "they're",
+              "them"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessives-7",
+            "text": "I can't find my keys.",
+            "translation": "제 열쇠를 못 찾겠어요.",
+            "focus": "my keys",
+            "distractors": [
+              "the my keys",
+              "mine keys",
+              "me keys"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessives-8",
+            "text": "These seats are ours.",
+            "translation": "이 자리는 저희 자리예요.",
+            "focus": "ours",
+            "distractors": [
+              "our",
+              "our's",
+              "us"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "my",
+          "your",
+          "his",
+          "her",
+          "its",
+          "our",
+          "their",
+          "mine",
+          "yours",
+          "hers",
+          "ours",
+          "theirs"
+        ]
+      }
+    },
+    {
+      "row": 8,
+      "label": "Tom's car: 소유를 나타내는 's",
+      "lesson": {
+        "id": "a1-possessive-s",
+        "level": "a1",
+        "title": "소유를 나타내는 's: Tom's car, my parents' house",
+        "summary": "누구의 것인지는 's로 말해요: Tom's car, my sister's room. -s로 끝나는 복수에는 아포스트로피만 붙이고(my parents' house), 다른 복수에는 's를 붙여요(the children's toys). 사물에는 주로 of를 써요(the end of the film). 주인을 물을 때는 whose를 써요.",
+        "pattern": [
+          "사람 + 's + 물건: Tom's car, my sister's room, the children's toys",
+          "-s로 끝나는 복수 + ': my parents' house; 사물은 of: the end of the film",
+          "의문: Whose bag is this?; a friend of mine (내 친구 중 한 명)"
+        ],
+        "body": [
+          "무엇이 누구의 것인지 말할 때는 주인에 's를 붙여 물건 앞에 놓아요: Tom's car(톰의 차), my sister's room(제 여자 형제의 방). 한국어 ‘톰의 차’와 순서가 같아서 ‘의’ 자리에 's가 온다고 생각하면 쉬워요. 이름뿐 아니라 모든 사람에게 쓸 수 있어요: my boss's office(제 상사의 사무실). 이때 물건 앞에는 관사를 쓰지 않아요: the car of Tom도, the Tom's car도 아니고 Tom's car예요. 복수가 -s로 끝나면 아포스트로피만 붙여요: my parents' house(부모님 댁), the students' books(학생들의 책). -s가 없는 불규칙 복수에는 다시 's를 붙여요: the children's toys(아이들의 장난감), the women's toilets(여자 화장실).",
+          "사물이나 장소에는 's 대신 주로 of를 써요: the end of the film(영화의 끝), the top of the page(페이지의 맨 위), the name of the street(거리 이름). of를 쓰면 한국어와 순서가 반대가 돼요. ‘영화의 끝’은 영어로 끝이 먼저 오고 영화가 뒤에 와서 the end of the film이에요. the film end나 the end from the film은 틀려요. 반대로 사람에게 the car of Tom이라고 하면 어색하고, 's를 써요.",
+          "주인을 물을 때는 whose(누구의)를 써요: Whose bag is this?(이거 누구 가방이에요?) whose는 who's(누가 ~이다, who is의 줄임말)와 발음이 같지만 철자가 달라요. 또 ‘내 친구 중 한 명’이라고 할 때는 a friend of mine이라고 해요. a colleague of my sister's(제 여자 형제의 동료 중 한 명), a cousin of ours(우리 사촌 중 한 명)도 같은 형태예요. a friend of me는 틀려요."
+        ],
+        "examples": [
+          {
+            "id": "a1-possessive-s-1",
+            "text": "This is Tom's car.",
+            "translation": "이건 톰의 차예요.",
+            "focus": "Tom's",
+            "distractors": [
+              "Toms",
+              "Tom",
+              "Toms'"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessive-s-2",
+            "text": "My sister's room is always tidy.",
+            "translation": "제 여자 형제의 방은 항상 깔끔해요.",
+            "focus": "sister's",
+            "distractors": [
+              "sisters",
+              "sister",
+              "sisters's"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessive-s-3",
+            "text": "We're having lunch at my parents' house.",
+            "translation": "저희는 부모님 댁에서 점심을 먹어요.",
+            "focus": "parents' house",
+            "distractors": [
+              "parents's house",
+              "parents house",
+              "parent house"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessive-s-4",
+            "text": "The children's toys are everywhere.",
+            "translation": "아이들 장난감이 여기저기 널려 있어요.",
+            "focus": "children's",
+            "distractors": [
+              "childrens'",
+              "childrens",
+              "children"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessive-s-5",
+            "text": "I fell asleep before the end of the film.",
+            "translation": "영화가 끝나기 전에 잠들었어요.",
+            "focus": "the end of the film",
+            "distractors": [
+              "the films end",
+              "the end from the film",
+              "the film end"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessive-s-6",
+            "text": "Whose bag is this?",
+            "translation": "이거 누구 가방이에요?",
+            "focus": "Whose",
+            "distractors": [
+              "Who's",
+              "Who",
+              "Whom"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessive-s-7",
+            "text": "Ben is a friend of mine.",
+            "translation": "벤은 제 친구 중 한 명이에요.",
+            "focus": "of mine",
+            "distractors": [
+              "of me",
+              "from me",
+              "of my"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "whose",
+          "of",
+          "mine"
+        ]
+      }
+    },
+    {
+      "row": 9,
+      "label": "there is와 there are",
+      "lesson": {
+        "id": "a1-there-is",
+        "level": "a1",
+        "title": "there is와 there are: ~이 있다",
+        "summary": "there is(단수, 셀 수 없는 것)와 there are(복수)는 무엇이 있다, 어디에 있다고 말할 때 써요: There's a bank near here. 한국어 ‘~이 있어요’에 해당하지만 직역하면 안 돼요. 그다음에 그것에 대해 말할 때는 it이나 they를 써요.",
+        "pattern": [
+          "There's (There is) + 단수 / 셀 수 없는 것: There's a bank near here. There's some milk.",
+          "There are + 복수: There are two supermarkets in our street.",
+          "부정 / 의문: There isn't, There aren't any; Is there...? Are there any...?"
+        ],
+        "body": [
+          "무엇이 있다고, 또는 어디에 있다고 말하고 싶으면 there is나 there are를 써요. there is는 단수 명사나 milk(우유), bread(빵)처럼 셀 수 없는 것 앞에 와요: There's a bank near here(이 근처에 은행이 있어요), There's some bread on the table(식탁 위에 빵이 좀 있어요). there are는 복수 앞에 와요: There are two supermarkets in our street(저희가 사는 거리에는 슈퍼마켓이 두 개 있어요). 말할 때는 there is를 there's로 줄여요. 동사는 뒤에 오는 명사에 맞춰요.",
+          "한국어 ‘있다’는 ‘돈이 있어요’처럼 have의 뜻도 되기 때문에, Has a bank near here나 It has a bank라고 하기 쉬워요. 하지만 이건 틀려요. 영어 문장에는 주어가 필요하고, 여기서는 there가 그 자리를 채워요. 이 there에는 ‘거기’라는 뜻이 없어요. 어순에도 주의하세요. 한국어는 ‘부엌에 의자가 없어요’처럼 장소를 앞에 두지만, 영어는 there로 시작하고 장소는 뒤에 와요: There aren't any chairs in the kitchen.",
+          "부정은 there isn't(단수, 셀 수 없는 것)와 there aren't(복수)이고, ‘~이 없다’는 뜻이에요: There isn't a lift in this building(이 건물에는 엘리베이터가 없어요). lift는 영국 영어이고, 미국 영어로는 elevator예요. 의문문은 순서를 바꿔요: Is there any milk?(우유 좀 있어요?), Are there any good restaurants here?(여기 괜찮은 식당 있어요?). 긍정문에는 a(하나의)나 some(약간의, 몇몇의), 의문문과 부정문에는 any(조금이라도, 아무)를 자주 함께 써요: There's some milk, 하지만 Is there any milk?, There isn't any milk. 한국어 ‘아무 의자도 없어요’의 ‘아무’가 any에 해당해요. 여기에 no를 더하면 부정이 두 번이 되어서 There aren't no chairs는 틀리고, There aren't any chairs라고 해야 해요.",
+          "there is는 새로운 것을 처음 소개할 때 써요. 그다음에 그것에 대해 말할 때는 it이나 they를 써요: There's a new café in town. It's very small.(시내에 새 카페가 있어요. 아주 작아요.) 한국어의 두 번째 문장에는 주어가 없지만, 영어에는 주어가 필요해요. 이제는 정해진 그 카페 이야기니까 there's가 아니라 it's예요."
+        ],
+        "examples": [
+          {
+            "id": "a1-there-is-1",
+            "text": "There's a bank near here.",
+            "translation": "이 근처에 은행이 있어요.",
+            "focus": "There's",
+            "distractors": [
+              "Has",
+              "It has",
+              "Is"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-there-is-2",
+            "text": "There are two supermarkets in our street.",
+            "translation": "저희가 사는 거리에는 슈퍼마켓이 두 개 있어요.",
+            "focus": "There are",
+            "distractors": [
+              "There is",
+              "It has",
+              "They are"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-there-is-3",
+            "text": "Is there any milk in the fridge?",
+            "translation": "냉장고에 우유 좀 있어요?",
+            "focus": "Is there",
+            "distractors": [
+              "Are there",
+              "Is it",
+              "Has it"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-there-is-4",
+            "text": "Are there any good restaurants here?",
+            "translation": "여기 괜찮은 식당 있어요?",
+            "focus": "Are there",
+            "distractors": [
+              "Is there",
+              "Are they",
+              "Has it"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-there-is-5",
+            "text": "There isn't a lift in this building.",
+            "translation": "이 건물에는 엘리베이터가 없어요.",
+            "focus": "isn't",
+            "distractors": [
+              "aren't",
+              "doesn't",
+              "hasn't"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-there-is-6",
+            "text": "There's a new café in town. It's very small.",
+            "translation": "시내에 새 카페가 있어요. 아주 작아요.",
+            "focus": "It's",
+            "distractors": [
+              "There's",
+              "There is"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-there-is-7",
+            "text": "There's some bread on the table.",
+            "translation": "식탁 위에 빵이 좀 있어요.",
+            "focus": "some",
+            "distractors": [
+              "a",
+              "any"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-there-is-8",
+            "text": "There aren't any chairs in the kitchen.",
+            "translation": "부엌에 의자가 하나도 없어요.",
+            "focus": "aren't any",
+            "distractors": [
+              "isn't any",
+              "aren't some",
+              "aren't no"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "there",
+          "some",
+          "any"
+        ]
+      }
+    },
+    {
+      "row": 10,
+      "label": "have got과 have",
+      "lesson": {
+        "id": "a1-have-got",
+        "level": "a1",
+        "title": "have got과 have: 영국 영어의 ‘가지고 있다’",
+        "summary": "영국 영어에서는 가진 것, 가족, 병을 말할 때 have got을 자주 써요: I've got a sister. 의문문은 Have you got...?, 부정문은 haven't got이고, Do you have...?도 똑같이 맞아요. 행동(have breakfast)과 과거(I had)에는 got을 쓰지 않아요.",
+        "pattern": [
+          "I've / you've / we've / they've got, he's / she's / it's got + 물건: I've got a sister.",
+          "Have you got a car? Yes, I have. / No, I haven't. She hasn't got a car.",
+          "got 없이: have breakfast, have a shower; 과거: I had a dog."
+        ],
+        "body": [
+          "‘가지고 있다’, ‘있다’라는 뜻으로 영국의 일상 영어에서는 have got을 아주 자주 써요: I've got a sister(여자 형제가 한 명 있어요), We've got a big garden(저희 집에는 큰 정원이 있어요), She's got a cold(그녀는 감기에 걸렸어요). 한국어 ‘감기에 걸렸어요’는 과거형처럼 보이지만 지금 감기 상태라는 뜻이라서, 영어에서는 현재의 She's got a cold예요. have got은 거의 항상 줄여 써요: I've got, you've got, we've got, they've got, 3인칭 단수는 he's got, she's got, it's got이고, 여기서 's는 is가 아니라 has예요. got에 따로 뜻은 없고, have got은 그냥 have(가지고 있다)와 같아요. have 없이 I got a sister라고 하면 틀려요. I got은 ‘받았다, 얻었다’라는 뜻이고, 이렇게 쓰면 아주 편한 미국식 구어처럼 들려요.",
+          "의문문은 have를 앞으로 보내요: Have you got a pen?(펜 있어요?), Has your flat got a balcony?(집에 발코니가 있어요?). 짧은 대답에서는 got 없이 have만 되풀이해요: Yes, I have(네, 있어요) 또는 No, I haven't(아니요, 없어요). 부정문은 haven't got과 hasn't got이에요: We haven't got a car(저희는 차가 없어요).",
+          "영국 영어에서도 got 없는 have가 똑같이 맞고, 이때는 의문문과 부정문에 do를 써요: Do you have any children?(자녀분이 있으세요?), I don't have a car(저는 차가 없어요). 미국 영어에서는 이쪽이 보통이에요. 두 가지를 섞지 마세요: Do you have got...?이나 I don't have got은 틀려요.",
+          "have got은 상태를 나타내는 ‘가지고 있다’에만 써요: 물건, 가족, 약속, 병 같은 것이에요(I've got a meeting at three, 3시에 회의가 있어요). have가 행동을 나타낼 때는 got을 절대 쓰지 않아요: have breakfast(아침을 먹다), have a shower(샤워하다), have a party(파티를 열다). 한국어로는 ‘먹다’, ‘하다’, ‘열다’처럼 동사가 제각각이니 표현 전체를 통째로 외워 두세요. breakfast 앞에는 관사를 쓰지 않아서 have a breakfast도 틀려요. 과거에도 got은 사라져요: When I was a child, I had a dog(어렸을 때 개를 키웠어요)."
+        ],
+        "examples": [
+          {
+            "id": "a1-have-got-1",
+            "text": "I've got a sister and two brothers.",
+            "translation": "저는 여자 형제가 한 명, 남자 형제가 두 명 있어요.",
+            "focus": "I've got",
+            "distractors": [
+              "I got",
+              "I'm got",
+              "I'm having"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-have-got-2",
+            "text": "She's got a cold, so she's staying at home.",
+            "translation": "그녀는 감기에 걸려서 집에 있어요.",
+            "focus": "She's got",
+            "distractors": [
+              "She's",
+              "She have got",
+              "She's having"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-have-got-3",
+            "text": "Have you got a pen? – Yes, I have.",
+            "translation": "“펜 있어요?” – “네, 있어요.”",
+            "focus": "I have",
+            "distractors": [
+              "I've",
+              "I've got",
+              "I got"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-have-got-4",
+            "text": "We haven't got a car.",
+            "translation": "저희는 차가 없어요.",
+            "focus": "haven't got",
+            "distractors": [
+              "don't have got",
+              "hasn't got",
+              "not have got"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-have-got-5",
+            "text": "Do you have any children?",
+            "translation": "자녀분이 있으세요?",
+            "focus": "Do",
+            "distractors": [
+              "Are",
+              "Is",
+              "Does"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-have-got-6",
+            "text": "I usually have breakfast at seven.",
+            "translation": "저는 보통 7시에 아침을 먹어요.",
+            "focus": "have breakfast",
+            "distractors": [
+              "have got breakfast",
+              "have a breakfast",
+              "have the breakfast"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-have-got-7",
+            "text": "When I was a child, I had a dog.",
+            "translation": "어렸을 때 개를 키웠어요.",
+            "focus": "had",
+            "distractors": [
+              "have got",
+              "has got",
+              "having"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-have-got-8",
+            "text": "Has your flat got a balcony?",
+            "translation": "집에 발코니가 있어요?",
+            "focus": "Has",
+            "distractors": [
+              "Have",
+              "Does",
+              "Is"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "have",
+          "got",
+          "breakfast"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,1572 @@
+{
+  "level": {
+    "id": "a1"
+  },
+  "rows": [
+    {
+      "row": 1,
+      "label": "be動詞：I am, you are, she is",
+      "lesson": {
+        "id": "a1-be",
+        "level": "a1",
+        "title": "be動詞：I am, you are, she is",
+        "summary": "be動詞は現在形でam、are、isの3つの形を持ちます。会話ではほとんどいつも短縮形（I'm, you're, she's）を使います。否定文はnotを付け、疑問文は主語とbeの順番を入れ替えて作ります（Are you tired?）。年齢、空腹、寒さ、「正しい」もbeで表します。",
+        "pattern": [
+          "I am (I'm), you / we / they are (you're...), he / she / it is (he's, she's, it's)",
+          "否定：I'm not, you aren't, she isn't；疑問：Are you tired? Is she at home?",
+          "肯定の短い答えでは短縮しない：Yes, I am.（Yes, I'm.とは言いません）"
+        ],
+        "body": [
+          "beは英語でいちばん大切な動詞で、不規則に変化します。現在形の形は3つだけです：I am（私は～です）、he is, she is, it is（彼は、彼女は、それは～です）、そしてそれ以外のすべてに使うareです：you are（あなたは、あなたたちは～です）、we are（私たちは～です）、they are（彼らは～です）。日本語の「です」は誰のことでも同じですが、英語のbeは主語（文の中で「～は」「～が」に当たる人や物）によって形が変わります。話し言葉やくだけた文では、ほとんどいつも短縮形を使います：I'm, you're, he's, she's, it's, we're, they're。アポストロフィ（'）は文字が省かれた場所を示します。短縮形が普通なので、I am tired（私は疲れています）は強調した感じか改まった感じに聞こえ、普段はI'm tiredと言います。つづりに注意しましょう：they're（彼らは～です）はtheir（彼らの）やthere（そこに）と同じ発音ですが、別の語です。",
+          "否定文はbeのすぐ後ろにnot（～ない）を置きます：I'm not hungry（おなかはすいていません）。isとareにはisn't、aren'tという短縮形もあります：She isn't at home（彼女は家にいません）、We aren't ready（私たちはまだ準備ができていません）。I amにはこの形がないので、いつもI'm notと言います。疑問文は主語とbeの順番を入れ替えるだけです：You are tiredはAre you tired?（疲れていますか？）に、She is a teacherはIs she a teacher?（彼女は先生ですか？）になります。日本語は文の最後に「か」を付けますが、英語は語を足さずに語順を変えます。beの疑問文と否定文にはdoのような助動詞は要りません。Do you be tired?は誤りです。beと一緒にdoを使うのは、否定の命令文だけです：Don't be late!（遅れないでね！）",
+          "Yes/Noで答える疑問文には、英語では動詞を繰り返す短い答えがよく使われます：Are you tired?にはYes, I am.（はい。）またはNo, I'm not.（いいえ。）、Is it cold?にはYes, it is.と答えます。肯定の短い答えではbeを短縮できません。文の最後で強く発音されるからです：Yes, I amと言い、Yes, I'mとは言いません。Yes, she isと言い、Yes, she'sとは言いません。否定の短い答えでは短縮形が普通です：No, she isn't。YesやNoだけだと、そっけなく、失礼に聞こえることがあります。",
+          "日本語では「疲れた」「寒い」のように形容詞や動詞だけで言えますが、英語ではbeが必要です。I tiredやI coldのようにbeを抜くのは誤りです。年齢：I'm thirty（私は30歳です）またはI'm thirty years old。I have thirtyとは言いません。空腹とのどの渇き：I'm hungry（おなかがすきました）、I'm thirsty（のどが渇きました）。寒さと暑さ：I'm cold（寒いです）、I'm hot（暑いです）。日本語の「寒い」は天気にも体の感じにも使いますが、英語では天気ならIt's cold、自分が寒いならI'm coldです。「正しい」：You're right（あなたの言うとおりです）、You're wrong（それは違います）。I'm afraid（怖いです）も同じ仲間です。これらはbeを使う決まった表現として覚えましょう。"
+        ],
+        "examples": [
+          {
+            "id": "a1-be-1",
+            "text": "My daughter is six.",
+            "translation": "娘は6歳です。",
+            "focus": "is",
+            "distractors": [
+              "has",
+              "are",
+              "am"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-be-2",
+            "text": "Are you tired? – Yes, I am.",
+            "translation": "「疲れていますか？」「はい、疲れています。」",
+            "focus": "I am",
+            "distractors": [
+              "I'm",
+              "I are",
+              "I is"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-be-3",
+            "text": "We aren't hungry, thanks.",
+            "translation": "おなかはすいていないので大丈夫です。ありがとうございます。",
+            "focus": "aren't",
+            "distractors": [
+              "isn't",
+              "don't",
+              "not"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-be-4",
+            "text": "I'm cold. Can you close the window?",
+            "translation": "寒いです。窓を閉めてもらえますか？",
+            "focus": "I'm",
+            "distractors": [
+              "I have",
+              "I've",
+              "Me is"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-be-5",
+            "text": "She isn't at home. She's at work.",
+            "translation": "彼女は家にいません。仕事に行っています。",
+            "focus": "isn't",
+            "distractors": [
+              "not",
+              "doesn't",
+              "aren't"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-be-6",
+            "text": "Is your sister a teacher?",
+            "translation": "お姉さんは先生ですか？",
+            "focus": "Is",
+            "distractors": [
+              "Does",
+              "Are",
+              "Am"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-be-7",
+            "text": "You're right, the shop is closed on Sundays.",
+            "translation": "あなたの言うとおりです。その店は日曜日は閉まっています。",
+            "focus": "You're right",
+            "distractors": [
+              "You have right",
+              "You've right",
+              "Your right"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-be-8",
+            "text": "They're from Manchester.",
+            "translation": "彼らはマンチェスター出身です。",
+            "focus": "They're",
+            "distractors": [
+              "Their",
+              "They",
+              "There"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "be"
+        ]
+      }
+    },
+    {
+      "row": 2,
+      "label": "人称代名詞：Iとme、sheとher",
+      "lesson": {
+        "id": "a1-pronouns",
+        "level": "a1",
+        "title": "人称代名詞：Iとme、sheとher",
+        "summary": "英語には主格の代名詞（I, you, he, she, it, we, they）と目的格の代名詞（me, you, him, her, it, us, them）があります。命令文（Sit down!）以外では、It's rainingのように必ず主語が入ります。youは「あなた」にも「あなたたち」にも使い、itは物と動物を指し、Iはいつも大文字で書きます。",
+        "pattern": [
+          "主格（主語）：I, you, he, she, it, we, they",
+          "目的格（目的語）：me, you, him, her, it, us, them（She likes him. Can you help me?）",
+          "物と動物：it（Where's my key? I can't find it.）"
+        ],
+        "body": [
+          "動作をする人は主語として動詞の前に置き、主格を使います：I（私）、you（あなた、あなたたち）、he（彼）、she（彼女）、it（それ）、we（私たち）、they（彼ら、それら）。その人が目的語（動作を受ける人や物で、ふつう動詞の後ろに来ます）のときや、with（～と一緒に）、for（～のために）のような前置詞の後ろに来るときは、目的格を使います：me（私を、私に）、you（あなたを、あなたに）、him（彼を、彼に）、her（彼女を、彼女に）、it（それを、それに）、us（私たちを、私たちに）、them（彼らを、彼らに）。日本語では「私が」「私を」「私に」のように助詞を替えますが、英語では語の形そのものが変わります。「を」と「に」の区別はなく、Can you help me?（手伝ってもらえますか？）もShe knows me（彼女は私を知っています）も同じmeです。I（私）は文の途中でもいつも大文字で書きます：Can I sit here?（ここに座ってもいいですか？）",
+          "英語の文には必ず主語が必要です。主語がなくてよいのはSit down!（座って！）のような命令文だけです。日本語では「疲れた」「もう遅い」のように主語をよく省きますが、英語では省けません。天気や時刻にはitを主語にします：It's raining（雨が降っています）、It's late（もう遅いです）。「雨が降っている」の「雨」は英語では動詞rainの中に入っていて、主語にはitを置きます。このitに「それ」という意味はありません。日本語と同じように英語の動詞の形も誰のことかをほとんど示しませんが、それでも主語は省けません。Is rainingやAm tiredは誤りです。疲れたときはI'm tiredと言います。",
+          "youは英語でただ一つの、相手を指す代名詞で、「あなた」「あなたたち」「君」のどれにも使います。日本語では目上の人に「あなた」と言うのを避けますが、英語のyouは誰に使っても失礼ではありません。丁寧さや親しさは、please（お願いします）やMr（～さん、男性に）のような語や、名前で呼ぶかどうかで表します。Children, are you ready?（子どもたち、準備はいい？）とAre you Mrs Brown?（ブラウンさんでいらっしゃいますか？）は同じyouです。動詞も同じで、一人でも二十人でもyou areです。",
+          "物はいつもitで指します：Where's my key? I can't find it.（鍵はどこ？見つからない。）日本語ではこの「それ」を言わないのが普通ですが、英語では目的語を省けないので、I can't findだけでは誤りです。複数の物や人にはtheyとthemを使います。he（彼）とshe（彼女）は人に使います。動物にはふつうitを使いますが、自分のペットはheやsheで呼ぶことがよくあります。"
+        ],
+        "examples": [
+          {
+            "id": "a1-pronouns-1",
+            "text": "Can you help me, please?",
+            "translation": "ちょっと手伝ってもらえますか？",
+            "focus": "me",
+            "distractors": [
+              "I",
+              "my",
+              "mine"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-pronouns-2",
+            "text": "It's raining again.",
+            "translation": "また雨が降っています。",
+            "focus": "It's",
+            "distractors": [
+              "Is",
+              "There's"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-pronouns-3",
+            "text": "Where's my key? I can't find it.",
+            "translation": "鍵はどこ？見つからない。",
+            "focus": "it",
+            "distractors": [
+              "him",
+              "he",
+              "them"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-pronouns-4",
+            "text": "This is my sister. She works in a hospital.",
+            "translation": "こちらは姉です。病院で働いています。",
+            "focus": "She",
+            "distractors": [
+              "Her",
+              "It",
+              "He"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-pronouns-5",
+            "text": "Our neighbours are nice. We often see them in the garden.",
+            "translation": "うちの近所の人たちは感じがいいです。庭でよく見かけます。",
+            "focus": "them",
+            "distractors": [
+              "they",
+              "their",
+              "us"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-pronouns-6",
+            "text": "Can I sit here?",
+            "translation": "ここに座ってもいいですか？",
+            "focus": "I",
+            "distractors": [
+              "i",
+              "me",
+              "my"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-pronouns-7",
+            "text": "Children, are you ready?",
+            "translation": "子どもたち、準備はいい？",
+            "focus": "you",
+            "distractors": [
+              "your",
+              "you're",
+              "yours"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-pronouns-8",
+            "text": "I like Anna, but I don't know her very well.",
+            "translation": "アンナのことは好きですが、あまりよく知りません。",
+            "focus": "her",
+            "distractors": [
+              "she",
+              "hers"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "I",
+          "me",
+          "you",
+          "he",
+          "him",
+          "she",
+          "her",
+          "it",
+          "we",
+          "us",
+          "they",
+          "them"
+        ]
+      }
+    },
+    {
+      "row": 3,
+      "label": "aとan",
+      "lesson": {
+        "id": "a1-a-an",
+        "level": "a1",
+        "title": "不定冠詞：aとan",
+        "summary": "aとanは「1つの」「ある」を表す不定冠詞です。子音の音の前ではa、母音の音の前ではanを使います。決め手はつづりではなく音です（an hour, a university）。職業を言うときにもaが付き（She's a doctor）、複数形では付きません（cats）。",
+        "pattern": [
+          "a＋子音の音：a car, a university, a European；an＋母音の音：an apple, an hour",
+          "職業や説明にもa：She's a doctor. He's a nice man.",
+          "複数形には付けない：a catだがcats（a catsは誤り）"
+        ],
+        "body": [
+          "不定冠詞はaまたはanで、「1つの」「ある」という意味です。日本語には冠詞がないので最初は慣れないかもしれませんが、英語では数えられる名詞が1つのとき、ふつう前に冠詞などの語が必要です。どんな名詞にも同じ形を使います：a car（車）、a house（家）、a woman（女性）。aは「1つ」を表しますが、ほとんどいつも弱く、あいまいな短い「ア」のような音əで発音します。数を強調したいときはoneを使います：one coffee, not two（コーヒーは1杯で、2杯ではありません）。",
+          "aかanかは、次の語の最初の文字ではなく、最初の音で決まります。子音の音の前ではa、母音の音の前ではanです：an apple（りんご1個）、an old house（古い家）、an egg（卵1個）。つづりにだまされる語もあります。hour（1時間）は最初のhを発音しないのでan hour、同じようにan honest man（正直な男性）です。反対にuniversity（大学）とEuropean（ヨーロッパの）は「ユ」のようなjの音で始まるので、a university、a European cityです。a one-way ticket（片道切符）もwの音で始まるのでaです。決め手はいつも冠詞のすぐ後ろの語です：an appleですが、a big appleです。",
+          "職業や、人や物の説明にも、英語では冠詞が要ります：She's a doctor（彼女は医者です）、I'm a student（私は学生です）、My brother is an engineer（兄はエンジニアです）。日本語の「医者です」にはaに当たる語がないので、She's doctorと言ってしまうのは日本語を話す人によくある間違いです。形容詞の付いた説明でも同じです：He's a nice man（彼はいい人です）、It's an old car（それは古い車です）。",
+          "複数形には不定冠詞を付けません：a cat（猫1匹）ですが、two cats（猫2匹）、または単にcatsです。aは「1つ」という意味なので、a catsは誤りです。日本語では「猫が2匹」と助数詞（「匹」「冊」など）を使いますが、英語では名詞の後ろに-sを付けて複数を表します。はっきりしない量を言いたいときはsome（いくつかの）を使います。これは後の課で学びます。"
+        ],
+        "examples": [
+          {
+            "id": "a1-a-an-1",
+            "text": "I'll be back in an hour.",
+            "translation": "1時間で戻ります。",
+            "focus": "an hour",
+            "distractors": [
+              "a hour",
+              "hour"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-a-an-2",
+            "text": "She's a doctor.",
+            "translation": "彼女は医者です。",
+            "focus": "a doctor",
+            "distractors": [
+              "doctor",
+              "an doctor"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-a-an-3",
+            "text": "Would you like an apple?",
+            "translation": "りんごはいかがですか？",
+            "focus": "an apple",
+            "distractors": [
+              "a apple",
+              "an apples"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-a-an-4",
+            "text": "Oxford is a university town.",
+            "translation": "オックスフォードは大学の町です。",
+            "focus": "a university",
+            "distractors": [
+              "an university",
+              "university"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-a-an-5",
+            "text": "He's a nice man.",
+            "translation": "彼はいい人です。",
+            "focus": "a nice man",
+            "distractors": [
+              "nice man",
+              "an nice man",
+              "a nice men"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-a-an-6",
+            "text": "My aunt has two cats and a dog.",
+            "translation": "おばは猫を2匹と犬を1匹飼っています。",
+            "focus": "two cats",
+            "distractors": [
+              "two cat",
+              "two a cats"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-a-an-7",
+            "text": "It's an old house, but I love it.",
+            "translation": "古い家ですが、とても気に入っています。",
+            "focus": "an old house",
+            "distractors": [
+              "a old house",
+              "old house"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-a-an-8",
+            "text": "She works for a European company.",
+            "translation": "彼女はヨーロッパの会社で働いています。",
+            "focus": "a European",
+            "distractors": [
+              "an European",
+              "European"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "a",
+          "an"
+        ]
+      }
+    },
+    {
+      "row": 4,
+      "label": "the：お互いに分かっているもの",
+      "lesson": {
+        "id": "a1-the",
+        "level": "a1",
+        "title": "定冠詞the：話し手と聞き手が分かっているもの",
+        "summary": "theはどんな名詞にも、単数にも複数にも使う定冠詞です。話し手と聞き手の両方がどれのことか分かっているときに使います：前に話に出たとき、1つしかないとき（the sun）、場面から分かるときです。初めて話に出るときはaを使います。",
+        "pattern": [
+          "the＋話し手と聞き手が分かっている名詞：the sun, the kitchen, the salt",
+          "最初はa、次からthe：There's a café in my street. The café is very small.",
+          "発音：子音の音の前はðə（the car）、母音の音の前はði（the apple）"
+        ],
+        "body": [
+          "theは定冠詞で、日本語の「その」に近いこともありますが、「その」よりずっとよく使います。the man（その男性）、the woman（その女性）、the house（その家）、the children（その子どもたち）のように、どんな名詞にも、単数にも複数にも同じ形を使います。日本語に訳すと何も言わないことが多いので、訳に出てこなくてもtheが必要な場面がたくさんあります。",
+          "theは、話し手と聞き手がどれのことか分かっているときに使います。まず、1つしかないもの：the sun（太陽）、the sky（空）。次に、場面から分かるもの：Is your mother in the kitchen?（お母さんは台所にいますか？）。家に台所は1つだからです。Can you pass the salt?（塩を取ってもらえますか？）。塩は目の前のテーブルにあるからです。また、後ろの説明で決まるもの：the man in the blue coat（青いコートを着た男性）。",
+          "初めて話に出るものにはa（1つの、ある）を使い、その後はもう分かっているものになるのでtheを使います：There's a café in my street. The café is very small.（うちの通りにカフェがあります。そのカフェはとても小さいです。）日本語の昔話でも、「おじいさんがいました。おじいさんは…」のように、初めて出すときは「が」、2回目からは「は」で話を続けます。aからtheへの流れは、これに少し似ています。英語では数えられる名詞が単数のとき、ほとんどいつも冠詞かmy（私の）のような語が必要です。Sun is hotやI can't find keyは誤りです。",
+          "theはふつう弱く発音します。子音の音の前ではðə：the car, the university。母音の音の前では短い「イ」でði：the apple, the hour。thの音ðは、舌先を上下の歯の間に軽くはさんで声を出す音で、dともzとも違います。カタカナの「ザ」で覚えないようにしましょう。"
+        ],
+        "examples": [
+          {
+            "id": "a1-the-1",
+            "text": "The sun is very hot today.",
+            "translation": "今日は日差しがとても強いです。",
+            "focus": "The sun",
+            "distractors": [
+              "A sun",
+              "Sun"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-the-2",
+            "text": "There's a café in my street. The café is very small.",
+            "translation": "うちの通りにカフェがあります。そのカフェはとても小さいです。",
+            "focus": "The café",
+            "distractors": [
+              "A café",
+              "Café"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-the-3",
+            "text": "Is your mother in the kitchen?",
+            "translation": "お母さんは台所にいますか？",
+            "focus": "the kitchen",
+            "distractors": [
+              "a kitchen",
+              "kitchen"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-the-4",
+            "text": "We saw a film last night. The film was really good.",
+            "translation": "ゆうべ映画を見ました。その映画は本当によかったです。",
+            "focus": "The film",
+            "distractors": [
+              "A film",
+              "Film"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-the-5",
+            "text": "Who is the man in the blue coat?",
+            "translation": "青いコートを着たあの男の人は誰ですか？",
+            "focus": "the man",
+            "distractors": [
+              "a man",
+              "man"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-the-6",
+            "text": "Can you pass the salt, please?",
+            "translation": "塩を取ってもらえますか？",
+            "focus": "the salt",
+            "distractors": [
+              "a salt",
+              "salt"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "the"
+        ]
+      }
+    },
+    {
+      "row": 5,
+      "label": "名詞の複数形",
+      "lesson": {
+        "id": "a1-plurals",
+        "level": "a1",
+        "title": "名詞の複数形：cats, boxes, cities, children",
+        "summary": "ふつうは-sを付けます（cats）。s、x、sh、chで終わる語は-es（boxes, watches）、子音＋yは-ies（cities、ただしdays）、-fで終わる語の一部は-ves（knives）です。不規則な語（children, feet, people）や、形が変わらない語（sheep, fish）もあります。",
+        "pattern": [
+          "-s：cat, cats；s x sh chの後は-es：box, boxes；子音＋y：city, cities（ただしday, days）",
+          "-f / -feは-vesに：knife, knives; leaf, leaves",
+          "不規則：man, men; child, children; foot, feet; person, people；変わらない：sheep, fish"
+        ],
+        "body": [
+          "日本語の名詞は1つでも2つ以上でも形が変わらず、「本」は1冊でもたくさんでも「本」です。英語では2つ以上のとき、名詞を複数形にしなければなりません：a book, three books（本3冊）、a car, two cars（車2台）。「たくさんの本」もmany booksで、manyがあっても-sは省けません。ほとんどの名詞は-sを付けるだけです。s、x、sh、chで終わる語には、発音しやすくするために-esを付け、音節が1つ増えます：bus, buses（バス）、box, boxes（箱）、dish, dishes（皿、料理）、watch, watches（腕時計）。複数形でもtheは同じです。",
+          "子音＋yで終わる語は、yを-iesに変えます：city, cities（都市）、baby, babies（赤ちゃん）、country, countries（国）。yの前が母音ならそのままです：day, days（日）、boy, boys（男の子）、key, keys（鍵）。-fや-feで終わる語の多くは、複数形で-vesになります：knife, knives（ナイフ）、leaf, leaves（葉）、wife, wives（妻）、half, halves（半分）。このときfの音は、声を出すvの音に変わります。",
+          "よく使う語のいくつかは不規則なので、覚えるしかありません：man, men（男性）、woman, women（女性。womenは「ウィミン」のように発音します）、child, children（子ども）、foot, feet（足。足首から下の部分で、脚全体はlegです）、tooth, teeth（歯）、mouse, mice（ねずみ）。childrensやfeetsは複数を二重に表すことになり、誤りです。動物の名前の中には、複数でも形が変わらないものがあります：one sheep, ten sheep（羊10頭）、one fish, two fish（魚2匹）。",
+          "person（人）の複数形はふつうpeople（人々）です。peopleは-sがなくても、いつも複数として扱います：The people here are very friendly（ここの人たちはとても親切です）。people isとは言いません。"
+        ],
+        "examples": [
+          {
+            "id": "a1-plurals-1",
+            "text": "I need two boxes for my books.",
+            "translation": "本を入れる箱が2つ必要です。",
+            "focus": "boxes",
+            "distractors": [
+              "boxs",
+              "box",
+              "boxies"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-plurals-2",
+            "text": "There are three children in the park.",
+            "translation": "公園に子どもが3人います。",
+            "focus": "children",
+            "distractors": [
+              "childs",
+              "childrens",
+              "child"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-plurals-3",
+            "text": "London and Paris are big cities.",
+            "translation": "ロンドンとパリは大都市です。",
+            "focus": "cities",
+            "distractors": [
+              "citys",
+              "cityes",
+              "city"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-plurals-4",
+            "text": "I'm on holiday for ten days.",
+            "translation": "10日間の休暇中です。",
+            "focus": "days",
+            "distractors": [
+              "daies",
+              "dayes",
+              "day"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-plurals-5",
+            "text": "Be careful, the knives are very sharp.",
+            "translation": "気をつけてください。ナイフはとてもよく切れます。",
+            "focus": "knives",
+            "distractors": [
+              "knifes",
+              "knife"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-plurals-6",
+            "text": "My feet hurt after the long walk.",
+            "translation": "長い散歩のあとで足が痛いです。",
+            "focus": "feet",
+            "distractors": [
+              "foots",
+              "feets"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-plurals-7",
+            "text": "The people here are very friendly.",
+            "translation": "ここの人たちはとても親切です。",
+            "focus": "are",
+            "distractors": [
+              "is",
+              "was",
+              "has"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-plurals-8",
+            "text": "We saw lots of sheep on the farm.",
+            "translation": "農場でたくさんの羊を見ました。",
+            "focus": "sheep",
+            "distractors": [
+              "sheeps",
+              "sheepes"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "child",
+          "man",
+          "woman",
+          "foot",
+          "knife",
+          "city",
+          "box",
+          "person",
+          "people",
+          "sheep"
+        ]
+      }
+    },
+    {
+      "row": 6,
+      "label": "this, that, these, those",
+      "lesson": {
+        "id": "a1-this-that",
+        "level": "a1",
+        "title": "指示語：this, that, these, those",
+        "summary": "this（複数these）は自分の近くのもの、that（複数those）は離れたものを指します。名詞の前（this book）にも、単独（This is my sister）でも使います。電話ではThis is Annaと名乗り、相手の話にはThat's greatと応じます。hereとthereも合わせて覚えましょう。",
+        "pattern": [
+          "近く：this（単数）、these（複数）；離れたところ：that（単数）、those（複数）",
+          "名詞の前：this book, those shoes；単独：This is my sister. That's great!",
+          "電話で：Hello, this is Anna.（Here is Annaとは言いません）"
+        ],
+        "body": [
+          "thisとthatは、日本語の「これ・この」「それ・その」「あれ・あの」に当たります。this（これ）は自分の近くにあるもの、that（それ、あれ）は離れたところにあるものを指します。日本語は「こ・そ・あ」の3つに分けますが、英語は近いか遠いかの2つだけで、相手の近くにあるものにもthatを使うことが多いです。複数ではthese（これら）とthose（あれら）になります：this book（この本）、these books（これらの本）、that house（あの家）、those houses（あの家々）。日本語では複数でも「この本」と言えますが、英語では名詞が複数ならtheseかthoseを使います。here（ここ）とthere（そこ、あそこ）も一緒に覚えましょう：Come here!（こっちに来て！）、Look at those birds over there（あそこの鳥を見て）。",
+          "4つの語はどれも、名詞の前にも単独でも使えます：Is this seat free?（この席は空いていますか？）、This is my sister, Kate（こちらは妹のケイトです）。人を紹介するときもthisを使い、日本語の「こちらは」に当たります。後ろが複数なら、それに合わせます：These are my children（こちらは私の子どもたちです）。This areとは言いません。this shoesやthat birdsもよくある間違いで、複数ではtheseかthoseが必要です。",
+          "電話では、thisを使って名乗ります：Hello, this is Anna（もしもし、アンナです）。日本語の「アンナです」をそのまま訳したI'm Annaより、this isを使うのが電話の決まった言い方で、Here is Annaとも言いません。thatは、今言われたことや今起きたことにも使います：I've passed my driving test! That's great!（運転免許の試験に受かったよ！それはすごいね！）。相手がもう話したことを指しているのでthatで、thisではありません。日本語で相手の話を「それ」で受けるのと似ています。"
+        ],
+        "examples": [
+          {
+            "id": "a1-this-that-1",
+            "text": "Hello, this is Anna. Is Tom there?",
+            "translation": "もしもし、アンナです。トムはいますか？",
+            "focus": "this is Anna",
+            "distractors": [
+              "here is Anna",
+              "here speaks Anna"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-this-that-2",
+            "text": "These shoes are too small.",
+            "translation": "この靴は小さすぎます。",
+            "focus": "These",
+            "distractors": [
+              "This",
+              "That",
+              "Them"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-this-that-3",
+            "text": "Look at those birds over there!",
+            "translation": "あそこの鳥を見て！",
+            "focus": "those",
+            "distractors": [
+              "that",
+              "this",
+              "them"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-this-that-4",
+            "text": "I've passed my driving test! – That's great!",
+            "translation": "「運転免許の試験に受かったよ！」「それはすごいね！」",
+            "focus": "That's",
+            "distractors": [
+              "These are",
+              "Those are"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-this-that-5",
+            "text": "This is my sister, Kate.",
+            "translation": "こちらは妹のケイトです。",
+            "focus": "This",
+            "distractors": [
+              "These",
+              "Those"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-this-that-6",
+            "text": "Is this seat free?",
+            "translation": "この席は空いていますか？",
+            "focus": "this",
+            "distractors": [
+              "these",
+              "those"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-this-that-7",
+            "text": "Come here, please.",
+            "translation": "こっちに来てください。",
+            "focus": "here",
+            "distractors": [
+              "there",
+              "this"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "this",
+          "that",
+          "here",
+          "there"
+        ]
+      }
+    },
+    {
+      "row": 7,
+      "label": "my, your, his, her, its",
+      "lesson": {
+        "id": "a1-possessives",
+        "level": "a1",
+        "title": "所有格と所有代名詞：my, your, his, her, itsとmine, yours",
+        "summary": "名詞の前にはmy, your, his, her, its, our, their、名詞なしではmine, yours, his, hers, ours, theirsを使います。hisかherかは持ち主で決まります。アポストロフィのないitsは「その、それの」（物や動物）、it'sはit isです。myの前に冠詞は付けません。",
+        "pattern": [
+          "my, your, his, her, its, our, their＋名詞：my car, her brother, their house",
+          "単独で：mine, yours, his, hers, ours, theirs（It's mine.）",
+          "its＝その、それの（The dog is eating its dinner.）；it's＝it is"
+        ],
+        "body": [
+          "名詞の前に置いて持ち主を表す語を所有格と言います：my（私の）、your（あなたの、あなたたちの）、his（彼の）、her（彼女の）、its（その、それの。物や動物に使います）、our（私たちの）、their（彼らの、それらの）。形は1つだけです：my car（私の車）、my keys（私の鍵）、with my mother（母と一緒に）。前に冠詞は付けません：my keysと言い、the my keysとは言いません。日本語では「母と一緒に」「鍵が見つからない」のように「私の」を言わないことが多いですが、英語では家族や持ち物にmyなどを付けるのが普通です。",
+          "hisかherかは、持ち主だけで決まります：Anna lives with her dad（アンナはお父さんと暮らしています）、Tom is cooking for his wife（トムは奥さんのために料理をしています）。持ち主が物や動物ならitsです：The dog is eating its dinner（犬がえさを食べています）。自分のペットの場合は、hisやherもよく聞きます。itsとit'sを混同しないようにしましょう：アポストロフィのないitsは所有格で、it'sはit isかit hasの短縮形です。",
+          "後ろに名詞がないときは所有代名詞を使います：mine（私のもの）、yours（あなたのもの）、his（彼のもの）、hers（彼女のもの）、ours（私たちのもの）、theirs（彼らのもの）。Is this your umbrella? No, it isn't mine.（これはあなたの傘ですか？いいえ、私のではありません。）These seats are ours（この席は私たちのです）。日本語の「私の」は「私の傘」にも「私のです」にも使えますが、英語ではmyとmineを使い分けます。これらはアポストロフィなしで書きます。our'sやyour'sは誤りです。their（彼らの）、there（そこに）、they're（彼らは～です）は同じ発音ですが、つづりが違います。"
+        ],
+        "examples": [
+          {
+            "id": "a1-possessives-1",
+            "text": "Anna lives with her dad.",
+            "translation": "アンナはお父さんと暮らしています。",
+            "focus": "her",
+            "distractors": [
+              "his",
+              "she",
+              "its"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessives-2",
+            "text": "Tom is cooking for his wife.",
+            "translation": "トムは奥さんのために料理をしています。",
+            "focus": "his",
+            "distractors": [
+              "her",
+              "he's",
+              "him"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessives-3",
+            "text": "The dog is eating its dinner.",
+            "translation": "犬が自分のえさを食べています。",
+            "focus": "its",
+            "distractors": [
+              "it's",
+              "it",
+              "its'"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessives-4",
+            "text": "Is this your umbrella? – No, it isn't mine.",
+            "translation": "「これはあなたの傘ですか？」「いいえ、私のではありません。」",
+            "focus": "mine",
+            "distractors": [
+              "my",
+              "me",
+              "mine's"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessives-5",
+            "text": "We love our new flat.",
+            "translation": "私たちは新しいアパートがとても気に入っています。",
+            "focus": "our",
+            "distractors": [
+              "us",
+              "we",
+              "ours"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessives-6",
+            "text": "My parents are selling their car.",
+            "translation": "両親は自分たちの車を売りに出しています。",
+            "focus": "their",
+            "distractors": [
+              "there",
+              "they're",
+              "them"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessives-7",
+            "text": "I can't find my keys.",
+            "translation": "鍵が見つかりません。",
+            "focus": "my keys",
+            "distractors": [
+              "the my keys",
+              "mine keys",
+              "me keys"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessives-8",
+            "text": "These seats are ours.",
+            "translation": "この席は私たちのです。",
+            "focus": "ours",
+            "distractors": [
+              "our",
+              "our's",
+              "us"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "my",
+          "your",
+          "his",
+          "her",
+          "its",
+          "our",
+          "their",
+          "mine",
+          "yours",
+          "hers",
+          "ours",
+          "theirs"
+        ]
+      }
+    },
+    {
+      "row": 8,
+      "label": "Tom's car：所有を表す's",
+      "lesson": {
+        "id": "a1-possessive-s",
+        "level": "a1",
+        "title": "'sで表す所有：Tom's car, my parents' house",
+        "summary": "誰のものかは'sで表します：Tom's car、my sister's room。-sで終わる複数形にはアポストロフィだけ（my parents' house）、それ以外の複数形には'sを付けます（the children's toys）。物にはふつうofを使い（the end of the film）、持ち主はwhoseで尋ねます。",
+        "pattern": [
+          "人＋'s＋物：Tom's car, my sister's room, the children's toys",
+          "-sで終わる複数形＋'：my parents' house；物にはof：the end of the film",
+          "疑問：Whose bag is this?；a friend of mine（私の友達の一人）"
+        ],
+        "body": [
+          "誰のものかを言うには、持ち主に'sを付けて物の前に置きます：Tom's car（トムの車）、my sister's room（姉の部屋）。日本語の「トムの車」と同じ順番なので、分かりやすい形です。名前だけでなく、どんな人にも使えます：my boss's office（上司のオフィス）。物の前には冠詞を付けません：Tom's carと言い、the car of Tomやthe Tom's carとは言いません。-sで終わる複数形にはアポストロフィだけを付けます：my parents' house（両親の家）、the students' books（生徒たちの本）。-sで終わらない不規則な複数形には'sを付けます：the children's toys（子どもたちのおもちゃ）、the women's toilets（女性用トイレ）。",
+          "物や場所には、'sではなくふつうof（～の）を使います：the end of the film（映画の終わり）、the top of the page（ページの上の部分）、the name of the street（通りの名前）。ofを使うと日本語と順番が逆になり、「映画の終わり」はthe end of the filmです。反対に、人にthe car of Tomを使うと不自然で、'sを使います。",
+          "持ち主を尋ねるときはwhose（誰の）を使います：Whose bag is this?（これは誰のかばんですか？）。whoseはwho's（who isまたはwho hasの短縮形）と同じ発音ですが、つづりが違います。また、誰かが自分の友達の一人だと言うときはa friend of mine（私の友達の一人）と言います。a colleague of my sister's（姉の同僚）、a cousin of ours（私たちのいとこ）も同じ形です。a friend of meは誤りです。"
+        ],
+        "examples": [
+          {
+            "id": "a1-possessive-s-1",
+            "text": "This is Tom's car.",
+            "translation": "これはトムの車です。",
+            "focus": "Tom's",
+            "distractors": [
+              "Toms",
+              "Tom",
+              "Toms'"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessive-s-2",
+            "text": "My sister's room is always tidy.",
+            "translation": "姉の部屋はいつも片づいています。",
+            "focus": "sister's",
+            "distractors": [
+              "sisters",
+              "sister",
+              "sisters's"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessive-s-3",
+            "text": "We're having lunch at my parents' house.",
+            "translation": "両親の家で昼ごはんを食べます。",
+            "focus": "parents' house",
+            "distractors": [
+              "parents's house",
+              "parents house",
+              "parent house"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessive-s-4",
+            "text": "The children's toys are everywhere.",
+            "translation": "子どもたちのおもちゃがあちこちに散らかっています。",
+            "focus": "children's",
+            "distractors": [
+              "childrens'",
+              "childrens",
+              "children"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessive-s-5",
+            "text": "I fell asleep before the end of the film.",
+            "translation": "映画が終わる前に寝てしまいました。",
+            "focus": "the end of the film",
+            "distractors": [
+              "the films end",
+              "the end from the film",
+              "the film end"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessive-s-6",
+            "text": "Whose bag is this?",
+            "translation": "これは誰のかばんですか？",
+            "focus": "Whose",
+            "distractors": [
+              "Who's",
+              "Who",
+              "Whom"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessive-s-7",
+            "text": "Ben is a friend of mine.",
+            "translation": "ベンは私の友達です。",
+            "focus": "of mine",
+            "distractors": [
+              "of me",
+              "from me",
+              "of my"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "whose",
+          "of",
+          "mine"
+        ]
+      }
+    },
+    {
+      "row": 9,
+      "label": "there isとthere are",
+      "lesson": {
+        "id": "a1-there-is",
+        "level": "a1",
+        "title": "There isとthere are：～がある、～がいる",
+        "summary": "there is（単数、数えられない名詞）とthere are（複数）で、何かがある、どこかにいることを表します：There's a bank near here。日本語の「～がある」「～がいる」に当たり、物にも人にも使います。その後でそのものについて話すときはitやtheyを使います。",
+        "pattern": [
+          "There's (There is)＋単数／数えられない名詞：There's a bank near here. There's some milk.",
+          "There are＋複数：There are two supermarkets in our street.",
+          "否定／疑問：There isn't, There aren't any；Is there...? Are there any...?"
+        ],
+        "body": [
+          "何かがあること、どこかに何かがいることを言うときは、there isかthere areを使います。there isは単数の名詞や、milk（牛乳）、bread（パン）のような数えられない名詞の前に使います：There's a bank near here（この近くに銀行があります）、There's some bread on the table（テーブルの上にパンがあります）。there areは複数の名詞の前に使います：There are two supermarkets in our street（うちの通りにはスーパーが2軒あります）。会話ではthere isをthere'sと短縮します。動詞は後ろに来る名詞に合わせます。",
+          "日本語では物には「ある」、人や動物には「いる」を使い分けますが、英語のthere is、there areはどちらにも使います：There are three children in the park（公園に子どもが3人います）。また日本語では場所を先に言うことが多いですが、英語ではthere isが文の最初に来て、場所はふつう最後です：「台所に椅子がない」はThere aren't any chairs in the kitchenです。このthereに「そこに」という意味はありません。「この近くに銀行がある」をそのまま訳したIs a bank near hereやIt has a bank near hereは誤りで、There's a bank near hereと言います。",
+          "否定文はthere isn't（単数、数えられない名詞）とthere aren't（複数）で、「～がない」という意味です：There isn't a lift in this building（この建物にはエレベーターがありません）。liftはイギリス英語で、アメリカ英語ではelevatorと言います。疑問文は順番を入れ替えます：Is there any milk?（牛乳はまだありますか？）、Are there any good restaurants here?（このあたりにいいレストランはありますか？）。there isと一緒によく使うのは、肯定文ではa（1つの）とsome（いくらかの）、疑問文と否定文ではany（少しでも、何か）です：There's some milkですが、Is there any milk?、There isn't any milkです。",
+          "there isは新しいものを話に出すときに使います。その後でそのものについて話すときは、itやtheyを使います：There's a new café in town. It's very small.（町に新しいカフェがあります。とても小さいです。）1つ目の文ではカフェを初めて紹介するのでthere's、2つ目の文は決まったそのカフェの話なのでitです。日本語では2つ目の文の主語を言わないことが多いですが、英語ではitが必要です。"
+        ],
+        "examples": [
+          {
+            "id": "a1-there-is-1",
+            "text": "There's a bank near here.",
+            "translation": "この近くに銀行があります。",
+            "focus": "There's",
+            "distractors": [
+              "Has",
+              "It has",
+              "Is"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-there-is-2",
+            "text": "There are two supermarkets in our street.",
+            "translation": "うちの通りにはスーパーが2軒あります。",
+            "focus": "There are",
+            "distractors": [
+              "There is",
+              "It has",
+              "They are"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-there-is-3",
+            "text": "Is there any milk in the fridge?",
+            "translation": "冷蔵庫に牛乳はまだありますか？",
+            "focus": "Is there",
+            "distractors": [
+              "Are there",
+              "Is it",
+              "Has it"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-there-is-4",
+            "text": "Are there any good restaurants here?",
+            "translation": "このあたりにいいレストランはありますか？",
+            "focus": "Are there",
+            "distractors": [
+              "Is there",
+              "Are they",
+              "Has it"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-there-is-5",
+            "text": "There isn't a lift in this building.",
+            "translation": "この建物にはエレベーターがありません。",
+            "focus": "isn't",
+            "distractors": [
+              "aren't",
+              "doesn't",
+              "hasn't"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-there-is-6",
+            "text": "There's a new café in town. It's very small.",
+            "translation": "町に新しいカフェがあります。とても小さいお店です。",
+            "focus": "It's",
+            "distractors": [
+              "There's",
+              "There is"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-there-is-7",
+            "text": "There's some bread on the table.",
+            "translation": "テーブルの上にパンがあります。",
+            "focus": "some",
+            "distractors": [
+              "a",
+              "any"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-there-is-8",
+            "text": "There aren't any chairs in the kitchen.",
+            "translation": "台所には椅子が一つもありません。",
+            "focus": "aren't any",
+            "distractors": [
+              "isn't any",
+              "aren't some",
+              "aren't no"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "there",
+          "some",
+          "any"
+        ]
+      }
+    },
+    {
+      "row": 10,
+      "label": "have gotとhave",
+      "lesson": {
+        "id": "a1-have-got",
+        "level": "a1",
+        "title": "have gotとhave：イギリス英語の「持っている」",
+        "summary": "イギリス英語では、持ち物、家族、病気について話すときにhave gotをよく使います：I've got a sister。疑問文はHave you got...?、否定文はhaven't gotです。Do you have...?も同じように正しい言い方です。動作（have breakfast）や過去（I had）にはgotを使いません。",
+        "pattern": [
+          "I've / you've / we've / they've got, he's / she's / it's got＋物：I've got a sister.",
+          "Have you got a car? Yes, I have. / No, I haven't. She hasn't got a car.",
+          "gotなし：have breakfast, have a shower；過去：I had a dog."
+        ],
+        "body": [
+          "「持っている」という意味のhaveを、イギリスの日常会話ではよくhave gotで言います：I've got a sister（姉が一人います）、We've got a big garden（うちには広い庭があります）、She's got a cold（彼女は風邪をひいています）。日本語では家族には「いる」、物には「ある」「持っている」を使いますが、英語ではどれもhave（have got）です。have gotはほとんどいつも短縮します：I've got, you've got, we've got, they've got。三人称単数ではhe's got, she's got, it's gotで、この'sはisではなくhasの短縮です。形は現在完了形と同じですが、意味は今「持っている」ということで、gotに特別な意味はありません。haveのないI got a sisterは標準的な英語では誤りです。I gotは「手に入れた、もらった」という過去の意味になり、haveなしではアメリカのくだけた言い方のように聞こえます。",
+          "疑問文はhaveを前に出します：Have you got a pen?（ペンを持っていますか？）、Has your flat got a balcony?（あなたのアパートにはバルコニーがありますか？）。短い答えではgotを付けず、haveだけを繰り返します：Yes, I have（はい）またはNo, I haven't（いいえ）。否定文はhaven't gotとhasn't gotです：We haven't got a car（うちには車がありません）。",
+          "gotのないhaveも、イギリス英語でも同じように正しい言い方です。この場合、疑問文と否定文にはdoを使います：Do you have any children?（お子さんはいらっしゃいますか？）、I don't have a car（私は車を持っていません）。アメリカ英語ではこちらが普通の形です。2つを混ぜないようにしましょう：Do you have got...?やI don't have gotは誤りです。",
+          "have gotは、状態としての「持っている」にだけ使います：持ち物、家族、予定、病気などです：I've got a meeting at three（3時に会議があります）。haveが動作を表すときはgotを付けません：have breakfast（朝ごはんを食べる）、have a shower（シャワーを浴びる）、have a party（パーティーを開く）。日本語では「食べる」「浴びる」「開く」と動詞が変わるので、まとまりとして覚えましょう。過去のこともgotなしで言います：When I was a child, I had a dog（子どものころ、犬を飼っていました）。"
+        ],
+        "examples": [
+          {
+            "id": "a1-have-got-1",
+            "text": "I've got a sister and two brothers.",
+            "translation": "姉が1人と弟が2人います。",
+            "focus": "I've got",
+            "distractors": [
+              "I got",
+              "I'm got",
+              "I'm having"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-have-got-2",
+            "text": "She's got a cold, so she's staying at home.",
+            "translation": "彼女は風邪をひいているので、家にいます。",
+            "focus": "She's got",
+            "distractors": [
+              "She's",
+              "She have got",
+              "She's having"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-have-got-3",
+            "text": "Have you got a pen? – Yes, I have.",
+            "translation": "「ペンを持っていますか？」「はい、持っています。」",
+            "focus": "I have",
+            "distractors": [
+              "I've",
+              "I've got",
+              "I got"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-have-got-4",
+            "text": "We haven't got a car.",
+            "translation": "うちには車がありません。",
+            "focus": "haven't got",
+            "distractors": [
+              "don't have got",
+              "hasn't got",
+              "not have got"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-have-got-5",
+            "text": "Do you have any children?",
+            "translation": "お子さんはいらっしゃいますか？",
+            "focus": "Do",
+            "distractors": [
+              "Are",
+              "Is",
+              "Does"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-have-got-6",
+            "text": "I usually have breakfast at seven.",
+            "translation": "私はたいてい7時に朝ごはんを食べます。",
+            "focus": "have breakfast",
+            "distractors": [
+              "have got breakfast",
+              "have a breakfast",
+              "have the breakfast"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-have-got-7",
+            "text": "When I was a child, I had a dog.",
+            "translation": "子どものころ、犬を飼っていました。",
+            "focus": "had",
+            "distractors": [
+              "have got",
+              "has got",
+              "having"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-have-got-8",
+            "text": "Has your flat got a balcony?",
+            "translation": "あなたのアパートにはバルコニーがありますか？",
+            "focus": "Has",
+            "distractors": [
+              "Have",
+              "Does",
+              "Is"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "have",
+          "got",
+          "breakfast"
+        ]
+      }
+    }
+  ]
+}

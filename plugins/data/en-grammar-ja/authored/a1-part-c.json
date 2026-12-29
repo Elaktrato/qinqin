@@ -1,0 +1,1695 @@
+{
+  "level": {
+    "id": "a1"
+  },
+  "rows": [
+    {
+      "row": 21,
+      "label": "時を表すin, on, at",
+      "lesson": {
+        "id": "a1-prepositions-time",
+        "level": "a1",
+        "title": "時の前置詞：at, on, in",
+        "summary": "時刻にはat（at eight）、曜日や日付にはon（on Monday, on 3 May）、月・年・季節・一日の時間帯にはin（in July, in 2024, in the morning）を使います。next, last, this, every, today, tomorrowの前には前置詞を付けません。",
+        "pattern": [
+          "at＋時刻、at night, at the weekend, at Christmas",
+          "on＋曜日・日付：on Monday, on 3 May, on Christmas Day",
+          "in＋月・年・季節・時間帯：in July, in 2024, in the morning"
+        ],
+        "body": [
+          "日本語では「8時に」「月曜日に」「7月に」と、どれも助詞「に」で表せます。英語ではこれを三つの前置詞（名詞の前に置く語）で使い分け、それぞれが受け持つ範囲が決まっています。atは時刻のような一点を表します：at eight o'clock（8時に）、at half past six（6時半に）。ほかにat night（夜に）、at the weekend（週末に）、at Christmas（クリスマスに、クリスマスの時期に）とも言います。at the weekendはイギリス英語の言い方で、アメリカ英語ではon the weekendと言います。映画などで耳にするでしょう。onは特定の日や日付を表します：on Monday（月曜日に）、on Friday evening（金曜日の夕方に）、on 3 May（5月3日に）、on Christmas Day（クリスマス当日に）、on my birthday（私の誕生日に）。",
+          "inはもっと長い期間を表します。月、年、季節、世紀などで、in July（7月に）、in 2024（2024年に）、in summerまたはin the summer（夏に）となります。一日の時間帯もinです：in the morning（朝に、午前中に）、in the afternoon（午後に）、in the evening（夕方に、晩に）。ここでよくある間違いがon the morningやat the morningです。「朝に」はin the morningと言います。ただし夜だけは例外で、at nightです。年（西暦）の前にも前置詞が必要で、「2024年に」はin 2024です。",
+          "next（次の）、last（この前の）、this（この）、every（毎～）、そしてtoday（今日）、tomorrow（明日）、yesterday（昨日）の前には前置詞を付けません：next summer（来年の夏に）、last week（先週）、this morning（今朝）、every Sunday（毎週日曜日に）。日本語では「来週の月曜日に」と「に」を付けるので、on next Mondayと言いがちですが、正しいのはnext Mondayだけです。同じようにsee you tomorrow（また明日）にもatやonは付きません。迷ったら、時刻ならat、日や日付ならon、それより長い期間と一日の時間帯ならin、と考えましょう。"
+        ],
+        "examples": [
+          {
+            "id": "a1-prepositions-time-1",
+            "text": "The film starts at eight o'clock.",
+            "translation": "映画は8時に始まります。",
+            "focus": "at eight",
+            "distractors": [
+              "in eight",
+              "on eight"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-prepositions-time-2",
+            "text": "We usually visit my grandparents at the weekend.",
+            "translation": "週末はたいてい祖父母に会いに行きます。",
+            "focus": "at the weekend",
+            "distractors": [
+              "in the weekend",
+              "on weekend"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-prepositions-time-3",
+            "text": "My birthday is on 3 May.",
+            "translation": "私の誕生日は5月3日です。",
+            "focus": "on 3 May",
+            "distractors": [
+              "in 3 May",
+              "at 3 May"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-prepositions-time-4",
+            "text": "I'll see you on Monday.",
+            "translation": "月曜日に会いましょう。",
+            "focus": "on Monday",
+            "distractors": [
+              "in Monday",
+              "at Monday"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-prepositions-time-5",
+            "text": "It's very cold here in January.",
+            "translation": "ここは1月はとても寒いです。",
+            "focus": "in January",
+            "distractors": [
+              "on January",
+              "at January"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-prepositions-time-6",
+            "text": "I always drink a coffee in the morning.",
+            "translation": "私は朝いつもコーヒーを1杯飲みます。",
+            "focus": "in the morning",
+            "distractors": [
+              "on the morning",
+              "at the morning"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-prepositions-time-7",
+            "text": "I don't like walking home alone at night.",
+            "translation": "夜、一人で歩いて家に帰るのは好きではありません。",
+            "focus": "at night",
+            "distractors": [
+              "in night",
+              "on night"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-prepositions-time-8",
+            "text": "We're going to Italy next summer.",
+            "translation": "来年の夏、私たちはイタリアに行きます。",
+            "focus": "next summer",
+            "distractors": [
+              "in next summer",
+              "on next summer"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "at",
+          "on",
+          "in",
+          "weekend",
+          "night",
+          "morning",
+          "next"
+        ]
+      }
+    },
+    {
+      "row": 22,
+      "label": "数・日付・時刻",
+      "lesson": {
+        "id": "a1-numbers-time",
+        "level": "a1",
+        "title": "数・日付・時刻：the third of May, half past two",
+        "summary": "序数はふつう-thで終わりますが、first, second, thirdは例外です。イギリス式の日付は3 Mayと書き、the third of Mayと読みます。03/05は5月3日です。時刻はhalf past two（2時半）、quarter to six、ten past nine。数はtwo hundred and fifty、年はnineteen ninety-nineと読みます。",
+        "pattern": [
+          "序数：first, second, third, fourth ... twenty-first, twenty-second",
+          "日付：3 May、読み方はthe third of May。時刻：ten past nine, half past two, quarter to six",
+          "数：two hundred and fifty。年：nineteen ninety-nine, twenty twenty-four"
+        ],
+        "body": [
+          "基数（cardinal numbers、ものの数を表す数）はone, two, three ... twenty, twenty-oneです。日本語の「二十一」と同じく十の位が先に来て、ハイフンでつなぎます：twenty-one（21）、ninety-nine（99）。大きな数では、イギリス英語ではhundredの後にandを入れます：two hundred and fifty（250）、three thousand four hundred and twelve（3412）。序数（ordinal numbers、「～番目」を表す数）は、たいてい-thを付けて作ります：fourth（4番目）、seventh、tenth、twentieth。first（1番目）、second（2番目）、third（3番目）は不規則で、大きな数の中でも同じです：twenty-first（21番目）、thirty-second、forty-third。建物の階も序数で数えます。ただしイギリスでは道路と同じ高さの階（日本の1階）をground floorと呼び、その上の階からfirst floorと数えるので、on the third floorは日本の数え方では4階です。",
+          "日付はイギリスではふつう3 Mayまたは3rd Mayと書き、the third of May（5月3日）またはMay the thirdと読みます。数字で書くときの順番は日、月、年で、日本の年・月・日とは逆です。つまり03/05は5月3日です。アメリカ英語では月が先に来るので、03/05は3月5日になります。アメリカの書類では注意しましょう。年は二けたずつ区切って読みます：1999はnineteen ninety-nine、1984はnineteen eighty-four、2024はtwenty twenty-fourです。2000年から2009年まではtwo thousand、two thousand and fiveのように言います。",
+          "時刻では、ちょうどの時間にo'clockを使います：at five o'clock（5時に）。正時を過ぎた分はpast（～過ぎ）、正時の前の分はto（～前）で表します：ten past nine（9時10分）、quarter past four（4時15分）、quarter to six（6時15分前、つまり5時45分）、twenty to eight（8時20分前、つまり7時40分）。quarterは15分のことです。30分はhalf past two（2時半、直訳すると「2時を半（30分）過ぎ」）と言い、日本語の「2時半」と同じく、過ぎた方の時間を基準にします。half toという言い方はありません。イギリスの話し言葉ではhalf twoという短い形もよく聞きますが、これも2時30分の意味です。時刻表やデジタル時計はそのまま数字で読みます：14.30はfourteen thirtyです。"
+        ],
+        "examples": [
+          {
+            "id": "a1-numbers-time-1",
+            "text": "The train leaves at half past two.",
+            "translation": "電車は2時半に出ます。",
+            "focus": "half past",
+            "distractors": [
+              "half to",
+              "half before"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-numbers-time-2",
+            "text": "It's quarter to six.",
+            "translation": "5時45分（6時15分前）です。",
+            "focus": "quarter to",
+            "distractors": [
+              "quarter before",
+              "a quarter for"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-numbers-time-3",
+            "text": "The meeting is at ten past nine.",
+            "translation": "会議は9時10分からです。",
+            "focus": "ten past nine",
+            "distractors": [
+              "ten over nine",
+              "nine and ten"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-numbers-time-4",
+            "text": "The shop closes at five o'clock.",
+            "translation": "その店は5時に閉まります。",
+            "focus": "o'clock",
+            "distractors": [
+              "hours",
+              "clock",
+              "o'clocks"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-numbers-time-5",
+            "text": "My flat is on the third floor.",
+            "translation": "私が住んでいる部屋は4階にあります（イギリス式の数え方ではthird floor）。",
+            "focus": "third",
+            "distractors": [
+              "three",
+              "threeth",
+              "thirdth"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-numbers-time-6",
+            "text": "Her birthday is on the twenty-first of June.",
+            "translation": "彼女の誕生日は6月21日です。",
+            "focus": "twenty-first",
+            "distractors": [
+              "twenty-one",
+              "twenty-oneth",
+              "twenty-firsth"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-numbers-time-7",
+            "text": "The tickets cost two hundred and fifty pounds.",
+            "translation": "チケットは250ポンドです。",
+            "focus": "hundred and fifty",
+            "distractors": [
+              "hundreds and fifty",
+              "hundreds fifty"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-numbers-time-8",
+            "text": "In Britain, 03/05 is the third of May.",
+            "translation": "イギリスでは、03/05は5月3日です。",
+            "focus": "third of May",
+            "distractors": [
+              "fifth of March",
+              "third of March"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "hundred",
+          "first",
+          "third",
+          "half",
+          "past",
+          "quarter",
+          "o'clock"
+        ]
+      }
+    },
+    {
+      "row": 23,
+      "label": "数えられる名詞と数えられない名詞",
+      "lesson": {
+        "id": "a1-countable",
+        "level": "a1",
+        "title": "可算名詞と不可算名詞：some advice（an adviceではない）",
+        "summary": "可算名詞にはaが付き、複数形があります（a chair, two chairs）。water, money, information, advice, news, furniture, luggage, homework, breadのような不可算名詞には、aも複数形もありません：some advice, a piece of advice。newsは単数の動詞と使います。",
+        "pattern": [
+          "可算：a chair, two chairs。不可算：water, some information（an information, informationsは誤り）",
+          "量：a piece of advice, a cup of tea, a bottle of water",
+          "news＋単数の動詞：The news is good."
+        ],
+        "body": [
+          "英語の名詞は、数えられる可算名詞（countable）と数えられない不可算名詞（uncountable）に分かれます。coffeeのように両方で使う語もあります（coffeeは飲み物としてのコーヒー、a coffeeはコーヒー1杯）。日本語の名詞には単数・複数の区別がなく、「いす」は1脚でも3脚でも「いす」ですが、英語の可算名詞は一つならaかanを付け、二つ以上なら複数形にします：a chair（いす1脚）、two chairs（いす2脚）、an apple、three apples。不可算名詞は物質、液体、抽象的なものなど、一つずつ数えないものを表します：water（水）、money（お金）、music（音楽）、milk。aも複数形もなく、動詞は単数の形です：The water is cold（その水は冷たいです）。前にはsome（いくらかの）、a lot of（たくさんの）などを置くか、何も付けません。",
+          "難しいのは、一つ二つと数えられそうなのに、英語では不可算名詞になる語です。主なものはinformation（情報）、advice（助言、アドバイス）、news（ニュース、知らせ）、furniture（家具）、homework（宿題）、bread（パン）、work（仕事）、travel（旅行すること。一回の旅行はa tripかa journeyで、a travelとは言いません）です。ですからsome information（いくつかの情報）と言い、an informationやinformationsとは言いません。some good advice（いくつかのよいアドバイス）であってan adviceやadvicesではなく、some new furniture（新しい家具）であってfurnituresではありません。宿題がたくさんあってもa lot of homeworkです。パンも、店で一斤買うならa loaf of bread、または単にsome breadと言い、a breadとは言いません。luggage（旅行の荷物）にも複数形はなく、一つ一つの荷物はpieces of luggageかbagsと言い、luggagesとは言いません。",
+          "不可算名詞を一つ、二つと数えたいときは、数えられる語を前に置きます：a piece of advice（一つの助言）、a piece of information（一つの情報）、a piece of furniture（家具一点）、a cup of tea（紅茶1杯）、a glass of water（水1杯）、a bottle of milk（牛乳1本）。日本語の「1杯」「1本」のような助数詞に少し似ています。特にnewsに注意しましょう。-sで終わりますが、単数扱いの不可算名詞です。The news is good（よい知らせです）、The news isn't goodと言い、The news areとは決して言いません。荷物も単数扱いです：My luggage is heavy（私の荷物は重いです）。"
+        ],
+        "examples": [
+          {
+            "id": "a1-countable-1",
+            "text": "Can you give me some information about the trains?",
+            "translation": "電車についての情報を教えてもらえますか？",
+            "focus": "some information",
+            "distractors": [
+              "an information",
+              "some informations"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-countable-2",
+            "text": "My dad gave me a good piece of advice.",
+            "translation": "父がひとつ、よいアドバイスをくれました。",
+            "focus": "piece of advice",
+            "distractors": [
+              "advice",
+              "advices"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-countable-3",
+            "text": "I'm afraid the news isn't good.",
+            "translation": "残念ながら、よい知らせではありません。",
+            "focus": "news isn't",
+            "distractors": [
+              "news aren't",
+              "newses aren't"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-countable-4",
+            "text": "We need some new furniture for the living room.",
+            "translation": "居間に新しい家具が必要です。",
+            "focus": "some new furniture",
+            "distractors": [
+              "a new furniture",
+              "some new furnitures"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-countable-5",
+            "text": "My luggage is very heavy.",
+            "translation": "私の荷物はとても重いです。",
+            "focus": "luggage is",
+            "distractors": [
+              "luggages are",
+              "luggage are"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-countable-6",
+            "text": "Can you get some bread on the way home?",
+            "translation": "帰りにパンを買ってきてくれますか？",
+            "focus": "some bread",
+            "distractors": [
+              "a bread",
+              "some breads"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-countable-7",
+            "text": "We've got a lot of homework this week.",
+            "translation": "今週は宿題がたくさんあります。",
+            "focus": "homework",
+            "distractors": [
+              "homeworks",
+              "a homework"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-countable-8",
+            "text": "There are three chairs in the kitchen.",
+            "translation": "台所にいすが3脚あります。",
+            "focus": "chairs",
+            "distractors": [
+              "chair",
+              "chair's"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "information",
+          "advice",
+          "news",
+          "furniture",
+          "luggage",
+          "homework",
+          "bread",
+          "piece"
+        ]
+      }
+    },
+    {
+      "row": 24,
+      "label": "someとany",
+      "lesson": {
+        "id": "a1-some-any",
+        "level": "a1",
+        "title": "someとany：I've got some eggs, I haven't got any milk",
+        "summary": "someは肯定文、anyは否定文と疑問文で使います：I've got some eggs. I haven't got any milk. Have you got any brothers? 何かを勧めたり頼んだりするときは、疑問文でもsomeです：Would you like some tea? どちらも複数形と不可算名詞の前に置きます。",
+        "pattern": [
+          "肯定文：some＋複数形または不可算名詞：I've got some eggs. There's some cheese.",
+          "否定文と疑問文：any：I haven't got any milk. Have you got any brothers?",
+          "勧誘と依頼：some：Would you like some tea? Can I have some water?"
+        ],
+        "body": [
+          "someとanyは複数形や不可算名詞の前に置き、はっきりしない量（いくらか、いくつか）を表します。日本語では「冷蔵庫に卵がある」と量の言葉を付けないことが多いですが、英語ではたいていsomeかanyを入れます。肯定文ではsomeを使います：I've got some eggs（卵がいくつかあります）、There's some cheese on the table（テーブルにチーズがあります）。否定文と疑問文ではanyを使います：I haven't got any milk（牛乳がありません）、There aren't any shops（店が一軒もありません）、Have you got any brothers or sisters?（きょうだいはいますか？）。この意味では、どちらも可算名詞の単数形の前には置けません。そこではaを使います：I've got a sister.",
+          "大事な例外があります。何かを勧めるときや頼むときは、疑問文でもsomeを使います。相手が「はい」と答えると思っている、または答えてほしいからです。Would you like some tea?（お茶はいかがですか？）は勧誘、Can I have some water, please?（お水をいただけますか？）は依頼です。ここでanyを使うと、「いいえ」という答えを予想しているように聞こえます。",
+          "英語では、一つの文に否定は一つで十分です。「ない」の意味はnot＋anyで表します：I haven't got any milk。no（一つも～ない）を使うときは、動詞は肯定の形にします：There's no sugar in my coffee（私のコーヒーには砂糖が入っていません）。I haven't got no milkは否定が二つ重なるので誤りです。none（一つもない、少しもない）は後ろに名詞を付けず、単独で使います：Have you got any milk? No, none at all.（牛乳はありますか？いいえ、全然ありません）。noとnoneについては、量を表す語の課で後ほど詳しく学びます。"
+        ],
+        "examples": [
+          {
+            "id": "a1-some-any-1",
+            "text": "I've got some eggs in the fridge.",
+            "translation": "冷蔵庫に卵がいくつかあります。",
+            "focus": "some",
+            "distractors": [
+              "any",
+              "a"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-some-any-2",
+            "text": "I haven't got any milk.",
+            "translation": "牛乳がありません。",
+            "focus": "any",
+            "distractors": [
+              "some",
+              "no"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-some-any-3",
+            "text": "Have you got any brothers or sisters?",
+            "translation": "きょうだいはいますか？",
+            "focus": "any",
+            "distractors": [
+              "a",
+              "one"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-some-any-4",
+            "text": "There aren't any shops in our village.",
+            "translation": "私たちの村には店が一軒もありません。",
+            "focus": "any",
+            "distractors": [
+              "some",
+              "no"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-some-any-5",
+            "text": "There's some cheese on the table.",
+            "translation": "テーブルの上にチーズがあります。",
+            "focus": "some",
+            "distractors": [
+              "any",
+              "many"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-some-any-6",
+            "text": "Would you like some tea?",
+            "translation": "お茶はいかがですか？",
+            "focus": "some",
+            "distractors": [
+              "many",
+              "an"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-some-any-7",
+            "text": "Can I have some water, please?",
+            "translation": "お水をいただけますか？",
+            "focus": "some",
+            "distractors": [
+              "an",
+              "many"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-some-any-8",
+            "text": "There's no sugar in my coffee.",
+            "translation": "私のコーヒーには砂糖が入っていません。",
+            "focus": "no",
+            "distractors": [
+              "not",
+              "none"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "some",
+          "any",
+          "no",
+          "none"
+        ]
+      }
+    },
+    {
+      "row": 25,
+      "label": "much, manyとa lot of",
+      "lesson": {
+        "id": "a1-much-many",
+        "level": "a1",
+        "title": "量を表す語：much, many, a lot of",
+        "summary": "manyは複数形の前、muchは不可算名詞の前に置き、主に疑問文と否定文で使います：How many children? I don't drink much coffee. 肯定文ではa lot ofかlots ofを使います：We've got a lot of time. a lotは単独でも使えます：I like it a lot.",
+        "pattern": [
+          "many＋複数形、much＋不可算名詞：How many children? How much money? not many people, not much coffee",
+          "肯定文：a lot of / lots of＋複数形または不可算名詞：We've got a lot of time.",
+          "単独で文末に：I like it a lot."
+        ],
+        "body": [
+          "日本語では人にもお金にも「たくさん」と言えますが、英語では名詞が数えられるかどうかで言い方が変わります。many（多くの）は可算名詞の複数形の前に置きます：many people（多くの人）、many children。much（多くの）は不可算名詞の前に置きます：much time（たくさんの時間）、much money。数や量を尋ねるには決まった形があります：How many children have they got?（子どもは何人いますか？）、How much money do you need?（お金はいくら必要ですか？）。How muchは値段を聞くときにも使います：How much is it?（いくらですか？）。",
+          "muchとmanyは主に疑問文と否定文で使います：I don't drink much coffee（コーヒーはあまり飲みません）、There aren't many people here（ここにはあまり人がいません）。日本語の「あまり～ない」にあたる使い方です。肯定文では、特にmuchは堅苦しく聞こえるか、不自然になります。肯定文ではa lot of、または少しくだけたlots of（たくさんの）を使い、複数形にも不可算名詞にも同じように使えます：We've got a lot of time（時間はたっぷりあります）で、We've got much timeとは言いません。She's got lots of friends（彼女は友達がたくさんいます）。ofを忘れないようにしましょう：a lot of coffeeで、a lot coffeeではありません。",
+          "名詞を付けないときはa lotを単独で、ふつう文末に置きます：I like this song a lot（この歌がすごく好きです）。日本語の「とても好き」につられてveryを使い、I very like itと言うのは誤りです。I like it very muchなら正しい言い方です。too muchとtoo manyは「多すぎる」という意味です：too much sugar（砂糖が多すぎる）、too many sweets（甘いお菓子が多すぎる）。これについては後の課で詳しく学びます。"
+        ],
+        "examples": [
+          {
+            "id": "a1-much-many-1",
+            "text": "How many children have they got?",
+            "translation": "あの人たちには子どもが何人いますか？",
+            "focus": "many",
+            "distractors": [
+              "much",
+              "lot"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-much-many-2",
+            "text": "How much money do you need?",
+            "translation": "お金はいくら必要ですか？",
+            "focus": "much",
+            "distractors": [
+              "many",
+              "lot"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-much-many-3",
+            "text": "We've got a lot of time.",
+            "translation": "時間はたっぷりあります。",
+            "focus": "a lot of",
+            "distractors": [
+              "much",
+              "many"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-much-many-4",
+            "text": "I don't drink much coffee.",
+            "translation": "私はコーヒーをあまり飲みません。",
+            "focus": "much",
+            "distractors": [
+              "many",
+              "a lot"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-much-many-5",
+            "text": "There aren't many people here today.",
+            "translation": "今日はここにあまり人がいません。",
+            "focus": "many",
+            "distractors": [
+              "much",
+              "a lot"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-much-many-6",
+            "text": "She's got lots of friends in London.",
+            "translation": "彼女はロンドンに友達がたくさんいます。",
+            "focus": "lots of",
+            "distractors": [
+              "much",
+              "lot of"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-much-many-7",
+            "text": "I like this song a lot.",
+            "translation": "私はこの歌がすごく好きです。",
+            "focus": "a lot",
+            "distractors": [
+              "much",
+              "very"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-much-many-8",
+            "text": "Don't eat too many sweets.",
+            "translation": "甘いお菓子を食べすぎないでね。",
+            "focus": "too many",
+            "distractors": [
+              "too much",
+              "to many"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "much",
+          "many",
+          "lot"
+        ]
+      }
+    },
+    {
+      "row": 26,
+      "label": "I likeとI would like",
+      "lesson": {
+        "id": "a1-like-would-like",
+        "level": "a1",
+        "title": "好みと希望：I like swimming, I'd like a coffee",
+        "summary": "like, love, hate, enjoy＋-ingで、ふだん好きなこと、嫌いなことを言います：I like swimming. would like（短縮形はI'd like）で、今したいことやほしいものを言います：I'd like a coffee, I'd like to go. Would you like...?は勧誘、Do you like...?は好みを尋ねる文です。",
+        "pattern": [
+          "一般的な好み：like, love, hate, enjoy＋-ingまたは名詞：I like swimming. Do you like football?",
+          "今の希望：would like（I'd like）＋名詞またはto＋動詞：I'd like a coffee. I'd like to go.",
+          "勧誘：Would you like a biscuit?"
+        ],
+        "body": [
+          "like（好きだ）、love（大好きだ）、hate（大嫌いだ）、enjoy（楽しむ）は、いつも、一般的に好きなことや嫌いなことを言うときに使います。後ろには名詞か、動詞の-ing形（動名詞）が来ます：I like football（サッカーが好きです。イギリスでfootballと言えばサッカーのことです）、I like swimming（泳ぐのが好きです）、My brother hates getting up early（兄は早起きが大嫌いです）。日本語の「泳ぐのが好き」の「泳ぐの」にあたるのが-ing形だと考えると分かりやすいでしょう。like, love, hateの後にはto＋動詞（不定詞）も使えますが（I like to swim）、enjoyの後は-ing形だけです：We enjoy cooking（私たちは料理を楽しみます）で、enjoy to cookとは言いません。",
+          "would likeは、ふつう短縮してI'd likeと言い、丁寧に「～がほしい」「～したい」を表します。今この場での希望です。後ろには名詞か、to＋動詞の原形が来ます：I'd like a coffee, please（コーヒーを一つお願いします）、I'd like to go home（家に帰りたいです）。カフェでI like a coffeeと言うと「コーヒー（というもの）が好き」という意味になってしまうので、注文には使いません。I wantも使えますが、直接的すぎるように聞こえることが多いです。",
+          "疑問文でもこの違いは大切です。Do you like football?（サッカーは好きですか？）は好みを尋ねる文で、答えはYes, I do.かNo, I don't.です。Would you like a biscuit?（ビスケットはいかがですか？）は勧める文で、答えはYes, please.かNo, thank you.です。biscuitはイギリス英語で、アメリカ英語ではcookieと言います。日本語の「～はいかがですか」はWould you like、「～は好きですか」はDo you likeにあたります。コーヒーを勧めるのにDo you like a coffee?と言うのは誤りで、Would you like a coffee?と言います。"
+        ],
+        "examples": [
+          {
+            "id": "a1-like-would-like-1",
+            "text": "I like swimming in the sea.",
+            "translation": "海で泳ぐのが好きです。",
+            "focus": "swimming",
+            "distractors": [
+              "swim",
+              "to swimming"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-like-would-like-2",
+            "text": "I'd like a coffee, please.",
+            "translation": "コーヒーを一つお願いします。",
+            "focus": "I'd like",
+            "distractors": [
+              "I like",
+              "I'm like"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-like-would-like-3",
+            "text": "I'd like to go home now.",
+            "translation": "もう家に帰りたいです。",
+            "focus": "to go",
+            "distractors": [
+              "go",
+              "going"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-like-would-like-4",
+            "text": "Would you like a biscuit?",
+            "translation": "ビスケットはいかがですか？",
+            "focus": "Would you like",
+            "distractors": [
+              "Will you like",
+              "Are you like"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-like-would-like-5",
+            "text": "Do you like football?",
+            "translation": "サッカーは好きですか？",
+            "focus": "Do you like",
+            "distractors": [
+              "Are you like",
+              "Like you"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-like-would-like-6",
+            "text": "My brother hates getting up early.",
+            "translation": "兄は早起きが大嫌いです。",
+            "focus": "getting",
+            "distractors": [
+              "get",
+              "to getting"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-like-would-like-7",
+            "text": "We really enjoy cooking together.",
+            "translation": "私たちは一緒に料理をするのが本当に好きです。",
+            "focus": "cooking",
+            "distractors": [
+              "to cook",
+              "cook"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-like-would-like-8",
+            "text": "She loves reading in bed.",
+            "translation": "彼女はベッドで本を読むのが大好きです。",
+            "focus": "reading",
+            "distractors": [
+              "read",
+              "reads"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "like",
+          "love",
+          "hate",
+          "enjoy",
+          "would"
+        ]
+      }
+    },
+    {
+      "row": 27,
+      "label": "beの過去形：wasとwere",
+      "lesson": {
+        "id": "a1-past-be",
+        "level": "a1",
+        "title": "beの過去形：wasとwere",
+        "summary": "beの過去形は、I, he, she, itではwas、you, we, theyではwereです。否定はwasn't, weren't。疑問文ではwasかwereを文頭に出します：Were you at home? Yes, I was. there was, there were、Where were you born?も覚えましょう。",
+        "pattern": [
+          "I, he, she, itはwas / wasn't、you, we, theyはwere / weren't",
+          "疑問文：Were you at home? Yes, I was. / No, I wasn't.",
+          "there was＋単数、there were＋複数。Where were you born? I was born in Leeds."
+        ],
+        "body": [
+          "be動詞（「～だ」「～にいる」）の過去形（past simple）には二つの形があります。I, he, she, itではwas、you, we, theyではwereです。youは一人でも複数でもwereです：I was at home（私は家にいました）、She was ill（彼女は病気でした）、We were tired（私たちは疲れていました）、They were in London。日本語の「～だった」「～にいた」と同じく、yesterday（昨日）やlast night（昨夜）のように、もう終わった時のことに使います。否定はnotを付け、話し言葉ではほとんどいつも短縮形wasn't, weren'tになります：The shops weren't open（店は開いていませんでした）、It wasn't my fault（私のせいではありませんでした）。",
+          "疑問文では主語と動詞の順番を入れ替えます。doは必要ありません：Were you at the party?（パーティーにいましたか？）、Was it expensive?（高かったですか？）。短い答えではwasかwereを繰り返します：Yes, I was. No, it wasn't. 「～があった」「～がいた」はthere wasかthere wereで表し、単数や不可算名詞の前ではthere was、複数の前ではthere wereです：There was a problem（問題がありました）、There were twenty people（20人いました）。",
+          "「生まれる」は英語ではbeを使ってbe bornと言い、生まれたのは過去のことなので過去形にします：I was born in Leeds（私はリーズで生まれました）、Where were you born?（どこで生まれたのですか？）。現在形でWhere are you born?と言ったり、didを使ってWhere did you born?と言ったりするのは、よくある間違いです。"
+        ],
+        "examples": [
+          {
+            "id": "a1-past-be-1",
+            "text": "I was at home yesterday.",
+            "translation": "昨日は家にいました。",
+            "focus": "was",
+            "distractors": [
+              "were",
+              "am"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-past-be-2",
+            "text": "We were very tired after the trip.",
+            "translation": "旅行の後、私たちはとても疲れていました。",
+            "focus": "were",
+            "distractors": [
+              "was",
+              "been"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-past-be-3",
+            "text": "The shops weren't open on Sunday.",
+            "translation": "日曜日はお店が開いていませんでした。",
+            "focus": "weren't",
+            "distractors": [
+              "wasn't",
+              "not were"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-past-be-4",
+            "text": "Were you at the party last night? Yes, I was.",
+            "translation": "昨夜、パーティーにいましたか？はい、いました。",
+            "focus": "Were",
+            "distractors": [
+              "Was",
+              "Did"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-past-be-5",
+            "text": "There were twenty people at the meeting.",
+            "translation": "会議には20人いました。",
+            "focus": "There were",
+            "distractors": [
+              "There was",
+              "It were"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-past-be-6",
+            "text": "Where were you born?",
+            "translation": "どこで生まれたのですか？",
+            "focus": "were you born",
+            "distractors": [
+              "did you born",
+              "are you born"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-past-be-7",
+            "text": "It wasn't my fault.",
+            "translation": "私のせいではありませんでした。",
+            "focus": "wasn't",
+            "distractors": [
+              "weren't",
+              "didn't"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "be",
+          "born",
+          "there"
+        ]
+      }
+    },
+    {
+      "row": 28,
+      "label": "過去形：I worked",
+      "lesson": {
+        "id": "a1-past-simple-regular",
+        "level": "a1",
+        "title": "規則動詞の過去形：I worked",
+        "summary": "規則動詞の過去形（past simple）は、どの人称でも-edで終わります：I worked, she lived, we stopped, they studied。yesterday, last week, in 2010, two days agoのように、終わった過去の時を表す語と一緒に使います。",
+        "pattern": [
+          "動詞＋-ed（すべての人称）：I worked, she worked, they worked",
+          "つづり：live → lived, stop → stopped, study → studied, play → played",
+          "yesterday, last week, in 2010, two days agoと一緒に：I worked late yesterday."
+        ],
+        "body": [
+          "過去形（past simple）は、英語で過去のことを言うときの基本の時制です。規則動詞では-edを付けるだけで、形はどの人称でも同じです：I worked（私は働きました）、she worked、they worked。現在形のようにhe, she, itで-sを付けることはありません。つづりにはいくつか規則があります。-eで終わる動詞には-dだけを付けます：live（住む）はlived、move（引っ越す）はmoved。アクセントのある母音一つと子音一つで終わる動詞は、子音を重ねます：stop（止まる）はstopped、plan（計画する）はplanned。イギリス英語では、アクセントのない母音の後のlも重ねます：travel（旅行する）はtravelledで、アメリカ英語ではtraveledです。子音＋yで終わる動詞は、yをiにしてedを付けます：study（勉強する）はstudied。母音＋yならyはそのままです：play（遊ぶ）はplayed。",
+          "過去形は、過去の終わった時点に起きたことに使います。よく一緒に使う語はyesterday（昨日）、last week（先週）、last night（昨夜）、in 2010（2010年に）、そしてago（～前）です：two days ago（2日前）、a year ago（1年前）。agoは日本語の「前」と同じく、期間を表す語の後ろに置きます。",
+          "日本語の「～した」は、いつも過去形にあたるわけではありません。「もう食べた」はI've already eatenのように現在完了形（present perfect、have＋過去分詞）になることがあります。ただし現在完了形は、終わった時を表す語と一緒には使えません。yesterday, last week, agoがあれば必ず過去形です：I worked late yesterday（昨日は遅くまで働きました）で、I have worked late yesterdayとは言いません。出来事を順に話すときも、一文ずつ過去形を使います：I phoned my mum and we talked for an hour（母に電話して、1時間話しました）。現在完了形をいつ使うかは、後の課で学びます。"
+        ],
+        "examples": [
+          {
+            "id": "a1-past-simple-regular-1",
+            "text": "I worked late yesterday.",
+            "translation": "昨日は遅くまで働きました。",
+            "focus": "worked",
+            "distractors": [
+              "work",
+              "have worked"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-past-simple-regular-2",
+            "text": "We lived in Manchester for five years.",
+            "translation": "私たちはマンチェスターに5年間住んでいました。",
+            "focus": "lived",
+            "distractors": [
+              "liveed",
+              "livd"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-past-simple-regular-3",
+            "text": "The bus stopped outside the station.",
+            "translation": "バスは駅の前で止まりました。",
+            "focus": "stopped",
+            "distractors": [
+              "stoped",
+              "stopt"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-past-simple-regular-4",
+            "text": "She studied French at university.",
+            "translation": "彼女は大学でフランス語を学びました。",
+            "focus": "studied",
+            "distractors": [
+              "studyed",
+              "studed"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-past-simple-regular-5",
+            "text": "The children played in the garden all afternoon.",
+            "translation": "子どもたちは午後ずっと庭で遊んでいました。",
+            "focus": "played",
+            "distractors": [
+              "plaied",
+              "plaid"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-past-simple-regular-6",
+            "text": "My grandparents moved to Spain two years ago.",
+            "translation": "祖父母は2年前にスペインに引っ越しました。",
+            "focus": "moved",
+            "distractors": [
+              "have moved",
+              "move"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-past-simple-regular-7",
+            "text": "I phoned my mum last night and we talked for an hour.",
+            "translation": "昨夜母に電話して、1時間話しました。",
+            "focus": "talked",
+            "distractors": [
+              "have talked",
+              "talk"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "work",
+          "live",
+          "stop",
+          "study",
+          "play",
+          "ago",
+          "yesterday"
+        ]
+      }
+    },
+    {
+      "row": 29,
+      "label": "過去形：went, saw, did",
+      "lesson": {
+        "id": "a1-past-simple-irregular",
+        "level": "a1",
+        "title": "不規則動詞の過去形：went, saw, did",
+        "summary": "よく使う動詞の多くは、過去形が不規則です：go/went, have/had, see/saw, do/did, make/made, get/got, come/came, take/took, say/said, buy/bought。疑問文と否定文では、didかdidn'tと動詞の原形を使います：Did you go? I didn't see her.",
+        "pattern": [
+          "不規則：go → went, see → saw, buy → bought, take → took, say → said",
+          "疑問文：Did＋主語＋原形：Did you buy any bread? Yes, I did.",
+          "否定文：didn't＋原形：I didn't see her（I didn't saw herは誤り）"
+        ],
+        "body": [
+          "ほとんどの動詞は-edで過去形を作りますが、いちばんよく使う動詞ほど不規則で、一つずつ覚える必要があります。主なものは、go（行く）がwent、have（持っている）がhad、see（見る、会う）がsaw、do（する）がdid、make（作る）がmade、get（手に入れる）がgot、come（来る）がcame、take（取る、乗る）がtook、say（言う）がsaid、buy（買う）がboughtです。これらの形もすべての人称で同じです：I went, she went, they went。We went to the beach on Saturday（土曜日に海辺に行きました）。規則動詞と同じく、終わった時を表す語があれば過去形を使います。we have gone to the beach on Saturdayは誤りです。",
+          "疑問文と否定文は、did（doの過去形）と動詞の原形（toの付かない不定詞）で作ります。過去の意味はすでにdidに入っているので、本動詞は形を変えません：Did you buy any bread?（パンは買いましたか？）で、Did you boughtではありません。I didn't see her（彼女を見かけませんでした）で、I didn't saw herではありません。規則動詞でも同じです：Did you work? I didn't work. 過去を二重に表してしまうこの間違いが、この課でいちばん多い間違いです。didやdidn'tの後に原形が来ているか、いつも確かめましょう。",
+          "短い答えではdidかdidn'tだけを繰り返します：Did you have a nice weekend? Yes, I did.（いい週末でしたか？はい）、No, I didn't. 日本語では「パン、買った？」「うん、買った」のように動詞を繰り返して答えますが、英語ではdidを使い、Yes, I boughtとは言いません。同じように、Did you have a nice weekend?にYes, I hadと答えるのも誤りです。ただのYesも使えますが、そっけなく聞こえます。"
+        ],
+        "examples": [
+          {
+            "id": "a1-past-simple-irregular-1",
+            "text": "We went to the beach on Saturday.",
+            "translation": "土曜日に私たちは海辺に行きました。",
+            "focus": "went",
+            "distractors": [
+              "goed",
+              "have gone"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-past-simple-irregular-2",
+            "text": "I saw your sister in town yesterday.",
+            "translation": "昨日、町であなたのお姉さんを見かけました。",
+            "focus": "saw",
+            "distractors": [
+              "seed",
+              "seen"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-past-simple-irregular-3",
+            "text": "Did you buy any bread?",
+            "translation": "パンは買いましたか？",
+            "focus": "buy",
+            "distractors": [
+              "bought",
+              "buyed"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-past-simple-irregular-4",
+            "text": "I didn't see her at the party.",
+            "translation": "パーティーで彼女を見かけませんでした。",
+            "focus": "see",
+            "distractors": [
+              "saw",
+              "seen"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-past-simple-irregular-5",
+            "text": "He made a cake for her birthday.",
+            "translation": "彼は彼女の誕生日にケーキを作りました。",
+            "focus": "made",
+            "distractors": [
+              "maked",
+              "make"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-past-simple-irregular-6",
+            "text": "She took the train to Glasgow.",
+            "translation": "彼女はグラスゴー行きの電車に乗りました。",
+            "focus": "took",
+            "distractors": [
+              "taked",
+              "take"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-past-simple-irregular-7",
+            "text": "Did you have a nice weekend? Yes, I did.",
+            "translation": "いい週末でしたか？はい。",
+            "focus": "did",
+            "distractors": [
+              "had",
+              "do"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-past-simple-irregular-8",
+            "text": "They came home late and said nothing.",
+            "translation": "彼らは遅くに帰ってきて、何も言いませんでした。",
+            "focus": "said",
+            "distractors": [
+              "sayed",
+              "sayd"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "go",
+          "see",
+          "buy",
+          "do",
+          "make",
+          "take",
+          "have",
+          "get",
+          "come",
+          "say"
+        ]
+      }
+    },
+    {
+      "row": 30,
+      "label": "語順：主語、動詞、目的語",
+      "lesson": {
+        "id": "a1-word-order",
+        "level": "a1",
+        "title": "語順：主語・動詞・目的語",
+        "summary": "英語の文は主語・動詞・目的語の順番が決まっています：The dog bit the man. 日本語と違い、動詞は主語のすぐ後に来ます。時を表す語が文頭に来ても順番は変わらず（Yesterday I went home）、becauseの後でも動詞は最後に行きません。様子・場所・時はふつう文末に置きます。",
+        "pattern": [
+          "主語＋動詞＋目的語：She speaks English very well.",
+          "時を表す語を文頭に置いても順番はそのまま：Yesterday I went home early.",
+          "because, thatの後もふつうの文と同じ順番：because I was tired, that he lives in Cardiff"
+        ],
+        "body": [
+          "日本語では「が」「を」などの助詞がだれが何をするかを示すので、「犬が男をかんだ」も「男を犬がかんだ」も同じ意味です。英語にはこうした助詞がないため、語順が意味を決めます：The dog bit the man（犬が男をかみました）とThe man bit the dog（男が犬をかみました）は、まったく違う意味です。基本の順番は主語（subject）、動詞（verb）、目的語（object）で、日本語の「主語・目的語・動詞」とは違い、動詞は主語のすぐ後に来ます。また、動詞と目的語の間にvery wellやvery muchのような語を入れてはいけません：She speaks English very well（彼女は英語をとても上手に話します）で、She speaks very well Englishではありません。I like football very much（サッカーが大好きです）で、I like very much footballではありません。",
+          "時を表す語で文を始めても、主語は動詞の前に置いたままです：Yesterday I went home early（昨日は早く家に帰りました）で、Yesterday went I homeではありません。on Saturday、then（それから）、in the eveningの後でも同じです：On Saturday we visited my aunt（土曜日におばを訪ねました）。英語で主語と動詞の順番が入れ替わるのは、主に疑問文です。",
+          "様子（どのように）、場所、時を表す語は、ふつう文の最後にこの順番で置きます：She sings well at home every day（彼女は毎日家で上手に歌います）。日本語の「毎日家で上手に」とはちょうど逆の順番です。時を表す語は文頭に置くこともできます。because（～なので）やthat（～ということ）の後の文も、ふつうの文と同じ順番で、動詞が最後に来ることはありません：I didn't go out because I was tired（疲れていたので出かけませんでした）、I know that he lives in Cardiff（彼がカーディフに住んでいることを知っています）。日本語の「疲れていた」「カーディフに住んでいる」の語順につられて、because I tired wasやthat he in Cardiff livesと言わないようにしましょう。"
+        ],
+        "examples": [
+          {
+            "id": "a1-word-order-1",
+            "text": "Yesterday I went home early.",
+            "translation": "昨日は早く家に帰りました。",
+            "focus": "I went",
+            "distractors": [
+              "went I",
+              "I gone"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-word-order-2",
+            "text": "She speaks English very well.",
+            "translation": "彼女は英語をとても上手に話します。",
+            "focus": "English very well",
+            "distractors": [
+              "very well English",
+              "well English very"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-word-order-3",
+            "text": "I like football very much.",
+            "translation": "私はサッカーが大好きです。",
+            "focus": "football very much",
+            "distractors": [
+              "very much football",
+              "very football much"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-word-order-4",
+            "text": "I didn't go out because I was tired.",
+            "translation": "疲れていたので、出かけませんでした。",
+            "focus": "because I was tired",
+            "distractors": [
+              "because I tired was",
+              "because tired I was"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-word-order-5",
+            "text": "We play tennis in the park every Sunday.",
+            "translation": "私たちは毎週日曜日に公園でテニスをします。",
+            "focus": "We play tennis",
+            "distractors": [
+              "Tennis play we",
+              "We tennis play"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-word-order-6",
+            "text": "On Saturday we visited my aunt.",
+            "translation": "土曜日に私たちはおばを訪ねました。",
+            "focus": "we visited",
+            "distractors": [
+              "visited we",
+              "did we visit"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-word-order-7",
+            "text": "I know that he lives in Cardiff.",
+            "translation": "彼がカーディフに住んでいることは知っています。",
+            "focus": "he lives in Cardiff",
+            "distractors": [
+              "he in Cardiff lives",
+              "lives he in Cardiff"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "because",
+          "well"
+        ]
+      }
+    },
+    {
+      "row": 31,
+      "label": "文をつなぐand, but, or, because, so",
+      "lesson": {
+        "id": "a1-and-but-because",
+        "level": "a1",
+        "title": "文をつなぐ：and, but, or, because, so",
+        "summary": "and, but, or, soで二つの文をつなぎます。soは結果、becauseは理由を表します：I was hungry, so I made a sandwich. I made a sandwich because I was hungry. alsoは一般動詞の前、tooは文末に置きます。",
+        "pattern": [
+          "文＋and / but / or / so＋文：It's cold today, but it's sunny.",
+          "結果：I was hungry, so I made a sandwich. 理由：I made a sandwich because I was hungry.",
+          "alsoは一般動詞の前、tooは文末：She also speaks Italian. I like coffee too."
+        ],
+        "body": [
+          "and（そして）、but（でも、しかし）、or（または）で二つの文をつなぎます：She opened the door and said hello（彼女はドアを開けて、こんにちはと言いました）、It's cold today, but it's sunny（今日は寒いですが、晴れています）、Would you like tea or coffee?（紅茶とコーヒー、どちらがいいですか？）。so（だから、それで）は結果を、because（～なので）は理由を表します。同じ場面をどちらでも言えます：I was hungry, so I made a sandwich（おなかがすいたので、サンドイッチを作りました）とI made a sandwich because I was hungry（サンドイッチを作ったのは、おなかがすいていたからです）。日本語の「～ので」と違い、becauseの文はふつう後ろに置きます。soやbecauseの後も、ふつうの語順（主語＋動詞）のままです。",
+          "コンマ（,）の使い方にも注意しましょう。butとsoの前にはふつうコンマを付け、andとorの前は、短い文なら付けても付けなくてもかまいません。becauseの前にはふつうコンマを付けません：I made a sandwich because I was hungry。becauseの後には、主語と動詞のある文が来ます。名詞だけが続くときはbecause of（～のせいで、～のために）を使います：We stayed at home because of the rain（雨のせいで家にいました）。これについては後でまた学びます。",
+          "日本語の「も」にあたる語として、よく使うものが二つあります。tooは文末に置きます：I like tea, and I like coffee too（紅茶が好きで、コーヒーも好きです）。alsoは一般動詞の前、be動詞の後に置きます：She also speaks Italian（彼女はイタリア語も話します）、She is also a teacher。日本語の「も」は「イタリア語も」のように付け加えたい語に直接付くので、alsoもその語のすぐ前に置いてShe speaks also Italianと言いがちですが、これは誤りです。alsoの位置は、何に「も」が付くかではなく動詞で決まります。"
+        ],
+        "examples": [
+          {
+            "id": "a1-and-but-because-1",
+            "text": "I was hungry, so I made a sandwich.",
+            "translation": "おなかがすいたので、サンドイッチを作りました。",
+            "focus": "so",
+            "distractors": [
+              "because",
+              "also"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-and-but-because-2",
+            "text": "I made a sandwich because I was hungry.",
+            "translation": "サンドイッチを作ったのは、おなかがすいていたからです。",
+            "focus": "because",
+            "distractors": [
+              "so",
+              "because of"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-and-but-because-3",
+            "text": "It's cold today, but it's sunny.",
+            "translation": "今日は寒いですが、晴れています。",
+            "focus": "but",
+            "distractors": [
+              "so",
+              "or"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-and-but-because-4",
+            "text": "Would you like tea or coffee?",
+            "translation": "紅茶とコーヒー、どちらがいいですか？",
+            "focus": "or",
+            "distractors": [
+              "but",
+              "so"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-and-but-because-5",
+            "text": "She opened the door and said hello.",
+            "translation": "彼女はドアを開けて、こんにちはと言いました。",
+            "focus": "and",
+            "distractors": [
+              "so",
+              "because"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-and-but-because-6",
+            "text": "We stayed at home because of the rain.",
+            "translation": "雨のせいで、私たちは家にいました。",
+            "focus": "because of",
+            "distractors": [
+              "because",
+              "so"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-and-but-because-7",
+            "text": "I like tea, and I like coffee too.",
+            "translation": "私は紅茶が好きですし、コーヒーも好きです。",
+            "focus": "too",
+            "distractors": [
+              "either",
+              "neither"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-and-but-because-8",
+            "text": "She also speaks Italian.",
+            "translation": "彼女はイタリア語も話します。",
+            "focus": "also speaks",
+            "distractors": [
+              "speaks also",
+              "speaks too"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "and",
+          "but",
+          "or",
+          "because",
+          "so",
+          "also",
+          "too"
+        ]
+      }
+    }
+  ]
+}
