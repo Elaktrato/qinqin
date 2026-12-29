@@ -1,0 +1,3220 @@
+{
+ "version": 1,
+ "language": "en",
+ "mark": "Phrasebook",
+ "translations": [
+  "en",
+  "de",
+  "hr"
+ ],
+ "situations": [
+  {
+   "id": "essentials",
+   "tip": {
+    "en": "Say please and thank you all the time: a request without please sounds rude in English. Sorry is said constantly, also to get past someone or when someone else bumps into you. 'You all right?' and 'How are you?' are greetings, not real questions.",
+    "de": "Sagen Sie ständig please und thank you: Eine Bitte ohne please klingt auf Englisch unhöflich. Sorry hört man dauernd, auch wenn man vorbei möchte oder wenn einen jemand anrempelt. 'You all right?' und 'How are you?' sind Grüße, keine echten Fragen.",
+    "hr": "Stalno govorite please i thank you: molba bez please na engleskom zvuči nepristojno. Sorry se govori neprestano, i kad želite proći pokraj nekoga ili kad se netko zaleti u vas. 'You all right?' i 'How are you?' pozdravi su, a ne prava pitanja."
+   },
+   "phrases": [
+    {
+     "text": "Hello!",
+     "reading": "",
+     "translation": {
+      "en": "Hello!",
+      "de": "Hallo!",
+      "hr": "Dobar dan!"
+     },
+     "note": {
+      "en": "Hi! is more casual; Good morning! is used until about midday.",
+      "de": "Hi! ist lockerer; Good morning! sagt man bis etwa mittags.",
+      "hr": "Hi! je opušteniji pozdrav; Good morning! govori se otprilike do podneva."
+     }
+    },
+    {
+     "text": "Thank you!",
+     "reading": "",
+     "translation": {
+      "en": "Thank you!",
+      "de": "Danke!",
+      "hr": "Hvala!"
+     },
+     "note": {
+      "en": "Thanks! and Cheers! are the casual forms.",
+      "de": "Locker: Thanks! oder Cheers!",
+      "hr": "Opuštenije: Thanks! ili Cheers!"
+     }
+    },
+    {
+     "text": "Please.",
+     "reading": "",
+     "translation": {
+      "en": "Please.",
+      "de": "Bitte.",
+      "hr": "Molim."
+     }
+    },
+    {
+     "text": "Sorry!",
+     "reading": "",
+     "translation": {
+      "en": "Sorry!",
+      "de": "Entschuldigung! / Tut mir leid!",
+      "hr": "Oprostite! / Žao mi je!"
+     }
+    },
+    {
+     "text": "Excuse me.",
+     "reading": "",
+     "translation": {
+      "en": "Excuse me.",
+      "de": "Entschuldigung.",
+      "hr": "Oprostite."
+     },
+     "note": {
+      "en": "To get someone's attention or to get past.",
+      "de": "Um jemanden anzusprechen oder um vorbeizukommen.",
+      "hr": "Kad nekoga oslovljavate ili želite proći."
+     }
+    },
+    {
+     "text": "Yes, please.",
+     "reading": "",
+     "translation": {
+      "en": "Yes, please.",
+      "de": "Ja, bitte.",
+      "hr": "Da, molim."
+     }
+    },
+    {
+     "text": "No, thank you.",
+     "reading": "",
+     "translation": {
+      "en": "No, thank you.",
+      "de": "Nein, danke.",
+      "hr": "Ne, hvala."
+     }
+    },
+    {
+     "text": "Thank you very much.",
+     "reading": "",
+     "translation": {
+      "en": "Thank you very much.",
+      "de": "Vielen Dank.",
+      "hr": "Hvala lijepa."
+     }
+    },
+    {
+     "text": "Sorry, I don't understand.",
+     "reading": "",
+     "translation": {
+      "en": "Sorry, I don't understand.",
+      "de": "Entschuldigung, ich verstehe das nicht.",
+      "hr": "Oprostite, ne razumijem."
+     }
+    },
+    {
+     "text": "Could you speak more slowly, please?",
+     "reading": "",
+     "translation": {
+      "en": "Could you speak more slowly, please?",
+      "de": "Könnten Sie bitte langsamer sprechen?",
+      "hr": "Možete li, molim vas, govoriti sporije?"
+     }
+    },
+    {
+     "text": "Sorry, could you say that again?",
+     "reading": "",
+     "translation": {
+      "en": "Sorry, could you say that again?",
+      "de": "Entschuldigung, könnten Sie das noch einmal sagen?",
+      "hr": "Oprostite, možete li to ponoviti?"
+     }
+    },
+    {
+     "text": "Could you write it down, please?",
+     "reading": "",
+     "translation": {
+      "en": "Could you write it down, please?",
+      "de": "Könnten Sie das bitte aufschreiben?",
+      "hr": "Možete li mi to zapisati, molim vas?"
+     }
+    },
+    {
+     "text": "How do you say this in English?",
+     "reading": "",
+     "translation": {
+      "en": "How do you say this in English?",
+      "de": "Wie sagt man das auf Englisch?",
+      "hr": "Kako se ovo kaže na engleskom?"
+     }
+    },
+    {
+     "text": "What does this mean?",
+     "reading": "",
+     "translation": {
+      "en": "What does this mean?",
+      "de": "Was bedeutet das?",
+      "hr": "Što ovo znači?"
+     }
+    },
+    {
+     "text": "Sorry, my English isn't very good.",
+     "reading": "",
+     "translation": {
+      "en": "Sorry, my English isn't very good.",
+      "de": "Entschuldigung, mein Englisch ist nicht sehr gut.",
+      "hr": "Oprostite, moj engleski nije baš dobar."
+     }
+    },
+    {
+     "text": "Do you speak German?",
+     "reading": "",
+     "translation": {
+      "en": "Do you speak German?",
+      "de": "Sprechen Sie Deutsch?",
+      "hr": "Govorite li njemački?"
+     },
+     "note": {
+      "en": "Or: Do you speak Croatian?",
+      "de": "Oder: Do you speak Croatian? (Kroatisch)",
+      "hr": "Ili: Do you speak Croatian? (hrvatski)"
+     }
+    },
+    {
+     "text": "Excuse me, where are the toilets?",
+     "reading": "",
+     "translation": {
+      "en": "Excuse me, where are the toilets?",
+      "de": "Entschuldigung, wo sind die Toiletten?",
+      "hr": "Oprostite, gdje su toaleti?"
+     },
+     "note": {
+      "en": "Casually: Where's the loo? Signs say Ladies and Gents.",
+      "de": "Umgangssprachlich: Where's the loo? Auf Schildern: Ladies (Damen) und Gents (Herren).",
+      "hr": "Kolokvijalno: Where's the loo? Na natpisima: Ladies (žene) i Gents (muškarci)."
+     }
+    },
+    {
+     "text": "Goodbye!",
+     "reading": "",
+     "translation": {
+      "en": "Goodbye!",
+      "de": "Auf Wiedersehen!",
+      "hr": "Doviđenja!"
+     },
+     "note": {
+      "en": "Bye! or See you! is more usual, even with strangers.",
+      "de": "Üblicher ist Bye! oder See you!, auch bei Fremden.",
+      "hr": "Uobičajenije je Bye! ili See you!, čak i s neznancima."
+     }
+    },
+    {
+     "text": "Sorry?",
+     "reading": "",
+     "translation": {
+      "en": "Sorry?",
+      "de": "Wie bitte?",
+      "hr": "Molim?"
+     },
+     "note": {
+      "en": "Said when someone didn't hear you; just repeat what you said.",
+      "de": "Man hat Sie nicht verstanden: Wiederholen Sie einfach.",
+      "hr": "Sugovornik vas nije čuo: jednostavno ponovite."
+     },
+     "hear": true
+    },
+    {
+     "text": "You all right?",
+     "reading": "",
+     "translation": {
+      "en": "You all right?",
+      "de": "Alles klar? / Wie geht's?",
+      "hr": "Kako ste? / Sve u redu?"
+     },
+     "note": {
+      "en": "A greeting. Answer: Yes, fine, thanks. You?",
+      "de": "Ein Gruß. Antwort: Yes, fine, thanks. You?",
+      "hr": "To je pozdrav. Odgovor: Yes, fine, thanks. You?"
+     },
+     "hear": true
+    },
+    {
+     "text": "No worries.",
+     "reading": "",
+     "translation": {
+      "en": "No worries.",
+      "de": "Kein Problem.",
+      "hr": "Nema problema."
+     },
+     "note": {
+      "en": "A common answer to thank you, like No problem or You're welcome.",
+      "de": "Übliche Antwort auf ein Danke, wie No problem oder You're welcome.",
+      "hr": "Čest odgovor na hvala, kao No problem ili You're welcome."
+     },
+     "hear": true
+    },
+    {
+     "text": "There you go.",
+     "reading": "",
+     "translation": {
+      "en": "There you go.",
+      "de": "Bitte schön.",
+      "hr": "Izvolite."
+     },
+     "note": {
+      "en": "Said when someone hands you something.",
+      "de": "Sagt man, wenn man Ihnen etwas reicht.",
+      "hr": "Kaže se kad vam netko nešto pruža."
+     },
+     "hear": true
+    },
+    {
+     "text": "Cheers!",
+     "reading": "",
+     "translation": {
+      "en": "Cheers!",
+      "de": "Danke! / Prost!",
+      "hr": "Hvala! / Živjeli!"
+     },
+     "note": {
+      "en": "In Britain also an everyday thank you.",
+      "de": "In Großbritannien auch ein alltägliches Danke.",
+      "hr": "U Britaniji i svakodnevni način da se kaže hvala."
+     },
+     "hear": true
+    }
+   ]
+  },
+  {
+   "id": "transport",
+   "tip": {
+    "en": "On the Tube and trains in London touch in and out with the same contactless card or phone on the yellow reader; on buses touch in only, and they take no cash. For trains elsewhere buy your ticket before you board (machine, ticket office or app): on many lines you can get a penalty fare without one. Off-peak tickets are much cheaper than travelling in the rush hour.",
+    "de": "In der Londoner U-Bahn und in Zügen halten Sie beim Ein- und Ausgang dieselbe kontaktlose Karte oder dasselbe Handy an das gelbe Lesegerät; im Bus nur beim Einsteigen, Bargeld nimmt er nicht. Für Züge kaufen Sie das Ticket vor dem Einsteigen (Automat, Schalter oder App): Ohne Ticket droht auf vielen Strecken ein Bußgeld (penalty fare). Off-Peak-Tickets sind viel günstiger als Fahrten im Berufsverkehr.",
+    "hr": "U londonskoj podzemnoj i vlakovima pri ulasku i izlasku prislonite istu beskontaktnu karticu ili mobitel na žuti čitač; u autobusu samo pri ulasku, a gotovinu ne primaju. Za vlakove kartu kupite prije ulaska (automat, blagajna ili aplikacija): bez nje na mnogim linijama plaćate kaznu (penalty fare). Off-peak karte znatno su jeftinije od vožnje u vršnim satima."
+   },
+   "phrases": [
+    {
+     "text": "A return to Oxford, please.",
+     "reading": "",
+     "translation": {
+      "en": "A return to Oxford, please.",
+      "de": "Eine Rückfahrkarte nach Oxford, bitte.",
+      "hr": "Povratnu kartu za Oxford, molim."
+     },
+     "note": {
+      "en": "A return is there and back; a single is one way.",
+      "de": "A return ist hin und zurück, a single nur die Hinfahrt.",
+      "hr": "A return je karta u oba smjera, a single u jednom smjeru."
+     }
+    },
+    {
+     "text": "A single to Brighton, please.",
+     "reading": "",
+     "translation": {
+      "en": "A single to Brighton, please.",
+      "de": "Einmal einfach nach Brighton, bitte.",
+      "hr": "Kartu u jednom smjeru za Brighton, molim."
+     }
+    },
+    {
+     "text": "Where can I buy a ticket?",
+     "reading": "",
+     "translation": {
+      "en": "Where can I buy a ticket?",
+      "de": "Wo kann ich eine Fahrkarte kaufen?",
+      "hr": "Gdje mogu kupiti kartu?"
+     }
+    },
+    {
+     "text": "Which platform does the train to Leeds leave from?",
+     "reading": "",
+     "translation": {
+      "en": "Which platform does the train to Leeds leave from?",
+      "de": "Von welchem Gleis fährt der Zug nach Leeds?",
+      "hr": "S kojeg perona polazi vlak za Leeds?"
+     },
+     "note": {
+      "en": "Departure boards often show the platform only a few minutes before.",
+      "de": "Die Anzeigetafeln zeigen das Gleis oft erst wenige Minuten vorher.",
+      "hr": "Na pločama polazaka peron se često pojavi tek nekoliko minuta prije polaska."
+     }
+    },
+    {
+     "text": "What time does the next train to London leave?",
+     "reading": "",
+     "translation": {
+      "en": "What time does the next train to London leave?",
+      "de": "Wann fährt der nächste Zug nach London?",
+      "hr": "U koliko sati polazi sljedeći vlak za London?"
+     }
+    },
+    {
+     "text": "Is this the train to Edinburgh?",
+     "reading": "",
+     "translation": {
+      "en": "Is this the train to Edinburgh?",
+      "de": "Ist das der Zug nach Edinburgh?",
+      "hr": "Je li ovo vlak za Edinburgh?"
+     }
+    },
+    {
+     "text": "Do I need to change?",
+     "reading": "",
+     "translation": {
+      "en": "Do I need to change?",
+      "de": "Muss ich umsteigen?",
+      "hr": "Moram li presjesti?"
+     }
+    },
+    {
+     "text": "Is there a cheaper off-peak ticket?",
+     "reading": "",
+     "translation": {
+      "en": "Is there a cheaper off-peak ticket?",
+      "de": "Gibt es ein günstigeres Off-Peak-Ticket?",
+      "hr": "Postoji li jeftinija off-peak karta?"
+     },
+     "note": {
+      "en": "Off-peak means outside the morning and evening rush hours.",
+      "de": "Off-Peak heißt außerhalb des morgendlichen und abendlichen Berufsverkehrs.",
+      "hr": "Off-peak znači izvan jutarnjih i večernjih vršnih sati."
+     }
+    },
+    {
+     "text": "Is this seat free?",
+     "reading": "",
+     "translation": {
+      "en": "Is this seat free?",
+      "de": "Ist dieser Platz frei?",
+      "hr": "Je li ovo mjesto slobodno?"
+     }
+    },
+    {
+     "text": "Does this bus go to the city centre?",
+     "reading": "",
+     "translation": {
+      "en": "Does this bus go to the city centre?",
+      "de": "Fährt dieser Bus ins Stadtzentrum?",
+      "hr": "Ide li ovaj autobus do centra grada?"
+     }
+    },
+    {
+     "text": "Could you tell me when to get off?",
+     "reading": "",
+     "translation": {
+      "en": "Could you tell me when to get off?",
+      "de": "Könnten Sie mir sagen, wann ich aussteigen muss?",
+      "hr": "Možete li mi reći kada trebam izaći?"
+     }
+    },
+    {
+     "text": "Can I pay by card on the bus?",
+     "reading": "",
+     "translation": {
+      "en": "Can I pay by card on the bus?",
+      "de": "Kann ich im Bus mit Karte zahlen?",
+      "hr": "Mogu li u autobusu platiti karticom?"
+     }
+    },
+    {
+     "text": "Which line goes to Victoria?",
+     "reading": "",
+     "translation": {
+      "en": "Which line goes to Victoria?",
+      "de": "Welche Linie fährt nach Victoria?",
+      "hr": "Koja linija ide do postaje Victoria?"
+     },
+     "note": {
+      "en": "In London the Underground is called the Tube.",
+      "de": "Die Londoner U-Bahn heißt the Underground, alle sagen the Tube.",
+      "hr": "Londonska podzemna željeznica zove se the Underground, a svi kažu the Tube."
+     }
+    },
+    {
+     "text": "Where's the taxi rank?",
+     "reading": "",
+     "translation": {
+      "en": "Where's the taxi rank?",
+      "de": "Wo ist der Taxistand?",
+      "hr": "Gdje je stajalište taksija?"
+     }
+    },
+    {
+     "text": "To this address, please.",
+     "reading": "",
+     "translation": {
+      "en": "To this address, please.",
+      "de": "Zu dieser Adresse, bitte.",
+      "hr": "Na ovu adresu, molim."
+     },
+     "note": {
+      "en": "Show the address on your phone.",
+      "de": "Zeigen Sie die Adresse auf dem Handy.",
+      "hr": "Pokažite adresu na mobitelu."
+     }
+    },
+    {
+     "text": "How much is it to the airport?",
+     "reading": "",
+     "translation": {
+      "en": "How much is it to the airport?",
+      "de": "Was kostet es bis zum Flughafen?",
+      "hr": "Koliko košta do zračne luke?"
+     }
+    },
+    {
+     "text": "Could you stop here, please?",
+     "reading": "",
+     "translation": {
+      "en": "Could you stop here, please?",
+      "de": "Könnten Sie bitte hier halten?",
+      "hr": "Možete li stati ovdje, molim vas?"
+     }
+    },
+    {
+     "text": "Where do I get the train to the city centre?",
+     "reading": "",
+     "translation": {
+      "en": "Where do I get the train to the city centre?",
+      "de": "Wo fährt der Zug ins Stadtzentrum ab?",
+      "hr": "Odakle polazi vlak za centar grada?"
+     }
+    },
+    {
+     "text": "Where do I check in?",
+     "reading": "",
+     "translation": {
+      "en": "Where do I check in?",
+      "de": "Wo kann ich einchecken?",
+      "hr": "Gdje se prijavljujem za let?"
+     }
+    },
+    {
+     "text": "Excuse me, where's baggage reclaim?",
+     "reading": "",
+     "translation": {
+      "en": "Excuse me, where's baggage reclaim?",
+      "de": "Entschuldigung, wo ist die Gepäckausgabe?",
+      "hr": "Oprostite, gdje se preuzima prtljaga?"
+     }
+    },
+    {
+     "text": "Single or return?",
+     "reading": "",
+     "translation": {
+      "en": "Single or return?",
+      "de": "Einfach oder hin und zurück?",
+      "hr": "U jednom smjeru ili povratnu?"
+     },
+     "hear": true
+    },
+    {
+     "text": "The next train to Leeds leaves from platform 4.",
+     "reading": "",
+     "translation": {
+      "en": "The next train to Leeds leaves from platform 4.",
+      "de": "Der nächste Zug nach Leeds fährt von Gleis 4.",
+      "hr": "Sljedeći vlak za Leeds polazi s perona 4."
+     },
+     "hear": true
+    },
+    {
+     "text": "You need to change at Birmingham.",
+     "reading": "",
+     "translation": {
+      "en": "You need to change at Birmingham.",
+      "de": "Sie müssen in Birmingham umsteigen.",
+      "hr": "Morate presjesti u Birminghamu."
+     },
+     "hear": true
+    },
+    {
+     "text": "Tickets, please.",
+     "reading": "",
+     "translation": {
+      "en": "Tickets, please.",
+      "de": "Die Fahrkarten, bitte.",
+      "hr": "Karte, molim."
+     },
+     "hear": true
+    },
+    {
+     "text": "Please mind the gap.",
+     "reading": "",
+     "translation": {
+      "en": "Please mind the gap.",
+      "de": "Bitte beachten Sie den Abstand zwischen Zug und Bahnsteig.",
+      "hr": "Pazite na razmak između vlaka i perona."
+     },
+     "hear": true
+    },
+    {
+     "text": "Can I see your passport, please?",
+     "reading": "",
+     "translation": {
+      "en": "Can I see your passport, please?",
+      "de": "Kann ich bitte Ihren Pass sehen?",
+      "hr": "Mogu li vidjeti vašu putovnicu, molim?"
+     },
+     "hear": true
+    }
+   ]
+  },
+  {
+   "id": "directions",
+   "tip": {
+    "en": "Traffic drives on the left: look right first when you cross (LOOK RIGHT is painted at many crossings in London). People give the way with landmarks, often pubs, and distances in minutes on foot or in miles (1 mile is about 1.6 km).",
+    "de": "Es herrscht Linksverkehr: Schauen Sie beim Überqueren zuerst nach rechts (in London steht LOOK RIGHT an vielen Übergängen auf der Straße). Man beschreibt den Weg mit Orientierungspunkten, oft Pubs, und Entfernungen in Gehminuten oder Meilen (1 Meile sind etwa 1,6 km).",
+    "hr": "Promet se odvija lijevom stranom: kad prelazite cestu, prvo pogledajte desno (u Londonu na mnogim prijelazima piše LOOK RIGHT). Put se opisuje prema orijentirima, često pubovima, a udaljenost u minutama hoda ili miljama (1 milja je oko 1,6 km)."
+   },
+   "phrases": [
+    {
+     "text": "Excuse me, how do I get to the station?",
+     "reading": "",
+     "translation": {
+      "en": "Excuse me, how do I get to the station?",
+      "de": "Entschuldigung, wie komme ich zum Bahnhof?",
+      "hr": "Oprostite, kako da dođem do kolodvora?"
+     }
+    },
+    {
+     "text": "Excuse me, where's the British Museum?",
+     "reading": "",
+     "translation": {
+      "en": "Excuse me, where's the British Museum?",
+      "de": "Entschuldigung, wo ist das British Museum?",
+      "hr": "Oprostite, gdje je British Museum?"
+     }
+    },
+    {
+     "text": "Is it far from here?",
+     "reading": "",
+     "translation": {
+      "en": "Is it far from here?",
+      "de": "Ist es weit von hier?",
+      "hr": "Je li daleko odavde?"
+     }
+    },
+    {
+     "text": "Can I walk there?",
+     "reading": "",
+     "translation": {
+      "en": "Can I walk there?",
+      "de": "Kann ich zu Fuß dorthin gehen?",
+      "hr": "Može li se onamo doći pješice?"
+     }
+    },
+    {
+     "text": "How long does it take on foot?",
+     "reading": "",
+     "translation": {
+      "en": "How long does it take on foot?",
+      "de": "Wie lange dauert es zu Fuß?",
+      "hr": "Koliko treba pješice?"
+     }
+    },
+    {
+     "text": "Can you show me on the map?",
+     "reading": "",
+     "translation": {
+      "en": "Can you show me on the map?",
+      "de": "Können Sie es mir auf der Karte zeigen?",
+      "hr": "Možete li mi pokazati na karti?"
+     }
+    },
+    {
+     "text": "Is there a cash machine near here?",
+     "reading": "",
+     "translation": {
+      "en": "Is there a cash machine near here?",
+      "de": "Gibt es hier in der Nähe einen Geldautomaten?",
+      "hr": "Ima li ovdje blizu bankomat?"
+     }
+    },
+    {
+     "text": "Is there a supermarket near here?",
+     "reading": "",
+     "translation": {
+      "en": "Is there a supermarket near here?",
+      "de": "Gibt es hier in der Nähe einen Supermarkt?",
+      "hr": "Ima li ovdje blizu supermarket?"
+     }
+    },
+    {
+     "text": "Where's the nearest Tube station?",
+     "reading": "",
+     "translation": {
+      "en": "Where's the nearest Tube station?",
+      "de": "Wo ist die nächste U-Bahn-Station?",
+      "hr": "Gdje je najbliža postaja podzemne željeznice?"
+     }
+    },
+    {
+     "text": "Is there a bus stop near here?",
+     "reading": "",
+     "translation": {
+      "en": "Is there a bus stop near here?",
+      "de": "Gibt es hier in der Nähe eine Bushaltestelle?",
+      "hr": "Ima li ovdje blizu autobusno stajalište?"
+     }
+    },
+    {
+     "text": "Is this the right way to the castle?",
+     "reading": "",
+     "translation": {
+      "en": "Is this the right way to the castle?",
+      "de": "Ist das der richtige Weg zur Burg?",
+      "hr": "Je li ovo pravi put do dvorca?"
+     }
+    },
+    {
+     "text": "Which way is the city centre?",
+     "reading": "",
+     "translation": {
+      "en": "Which way is the city centre?",
+      "de": "In welcher Richtung ist das Stadtzentrum?",
+      "hr": "U kojem je smjeru centar grada?"
+     }
+    },
+    {
+     "text": "Sorry, I'm lost. Where are we?",
+     "reading": "",
+     "translation": {
+      "en": "Sorry, I'm lost. Where are we?",
+      "de": "Entschuldigung, ich habe mich verlaufen. Wo sind wir hier?",
+      "hr": "Oprostite, izgubio/izgubila sam se. Gdje smo?"
+     }
+    },
+    {
+     "text": "What's this street called?",
+     "reading": "",
+     "translation": {
+      "en": "What's this street called?",
+      "de": "Wie heißt diese Straße?",
+      "hr": "Kako se zove ova ulica?"
+     }
+    },
+    {
+     "text": "Sorry, was that left or right?",
+     "reading": "",
+     "translation": {
+      "en": "Sorry, was that left or right?",
+      "de": "Entschuldigung, war das links oder rechts?",
+      "hr": "Oprostite, je li to bilo lijevo ili desno?"
+     }
+    },
+    {
+     "text": "Thanks, that's really helpful.",
+     "reading": "",
+     "translation": {
+      "en": "Thanks, that's really helpful.",
+      "de": "Danke, das hilft mir sehr.",
+      "hr": "Hvala, to mi je jako pomoglo."
+     }
+    },
+    {
+     "text": "Go straight on and turn left at the lights.",
+     "reading": "",
+     "translation": {
+      "en": "Go straight on and turn left at the lights.",
+      "de": "Gehen Sie geradeaus und an der Ampel links.",
+      "hr": "Idite ravno pa na semaforu skrenite lijevo."
+     },
+     "hear": true
+    },
+    {
+     "text": "Take the second turning on the right.",
+     "reading": "",
+     "translation": {
+      "en": "Take the second turning on the right.",
+      "de": "Nehmen Sie die zweite Straße rechts.",
+      "hr": "Skrenite u drugu ulicu desno."
+     },
+     "hear": true
+    },
+    {
+     "text": "Go past the church and cross the road.",
+     "reading": "",
+     "translation": {
+      "en": "Go past the church and cross the road.",
+      "de": "Gehen Sie an der Kirche vorbei und über die Straße.",
+      "hr": "Prođite pokraj crkve i prijeđite cestu."
+     },
+     "hear": true
+    },
+    {
+     "text": "It's opposite the post office.",
+     "reading": "",
+     "translation": {
+      "en": "It's opposite the post office.",
+      "de": "Es ist gegenüber der Post.",
+      "hr": "Nalazi se nasuprot pošti."
+     },
+     "hear": true
+    },
+    {
+     "text": "It's on your left.",
+     "reading": "",
+     "translation": {
+      "en": "It's on your left.",
+      "de": "Es ist auf der linken Seite.",
+      "hr": "Nalazi se s vaše lijeve strane."
+     },
+     "hear": true
+    },
+    {
+     "text": "It's about five minutes' walk.",
+     "reading": "",
+     "translation": {
+      "en": "It's about five minutes' walk.",
+      "de": "Es sind etwa fünf Minuten zu Fuß.",
+      "hr": "Otprilike pet minuta hoda."
+     },
+     "hear": true
+    }
+   ]
+  },
+  {
+   "id": "hotel",
+   "tip": {
+    "en": "Check-in is often from 3 pm and check-out by 11 am, but ask. Floors are counted as at home: the ground floor, then the first floor. Many rooms have a kettle with tea and coffee. A B&B is a small guesthouse with breakfast included.",
+    "de": "Check-in ist oft ab 15 Uhr, Check-out bis 11 Uhr, aber fragen Sie nach. Die Stockwerke zählt man wie bei uns: ground floor (Erdgeschoss), dann first floor. Viele Zimmer haben einen Wasserkocher mit Tee und Kaffee. Ein B&B ist eine kleine Pension mit Frühstück.",
+    "hr": "Prijava je često od 15 sati, a odjava do 11, ali pitajte. Katovi se broje kao kod nas: ground floor (prizemlje), pa first floor (prvi kat). Mnoge sobe imaju kuhalo za vodu s čajem i kavom. B&B je mali pansion s uključenim doručkom."
+   },
+   "phrases": [
+    {
+     "text": "Hi, I've got a booking for two nights.",
+     "reading": "",
+     "translation": {
+      "en": "Hi, I've got a booking for two nights.",
+      "de": "Hallo, ich habe eine Buchung für zwei Nächte.",
+      "hr": "Dobar dan, imam rezervaciju za dvije noći."
+     }
+    },
+    {
+     "text": "The booking's in the name of Horvat.",
+     "reading": "",
+     "translation": {
+      "en": "The booking's in the name of Horvat.",
+      "de": "Die Buchung läuft auf den Namen Horvat.",
+      "hr": "Rezervacija glasi na ime Horvat."
+     }
+    },
+    {
+     "text": "Have you got a room for tonight?",
+     "reading": "",
+     "translation": {
+      "en": "Have you got a room for tonight?",
+      "de": "Haben Sie ein Zimmer für heute Nacht?",
+      "hr": "Imate li sobu za večeras?"
+     }
+    },
+    {
+     "text": "Could I have a twin room, please?",
+     "reading": "",
+     "translation": {
+      "en": "Could I have a twin room, please?",
+      "de": "Könnte ich bitte ein Zweibettzimmer haben?",
+      "hr": "Mogu li dobiti sobu s dva odvojena kreveta, molim?"
+     },
+     "note": {
+      "en": "A twin room has two single beds, a double room one big bed.",
+      "de": "Twin: zwei Einzelbetten; double: ein großes Bett.",
+      "hr": "Twin: dva odvojena kreveta; double: jedan bračni krevet."
+     }
+    },
+    {
+     "text": "Could I have a double room, please?",
+     "reading": "",
+     "translation": {
+      "en": "Could I have a double room, please?",
+      "de": "Könnte ich bitte ein Doppelzimmer mit einem großen Bett haben?",
+      "hr": "Mogu li dobiti sobu s bračnim krevetom, molim?"
+     }
+    },
+    {
+     "text": "Is breakfast included?",
+     "reading": "",
+     "translation": {
+      "en": "Is breakfast included?",
+      "de": "Ist das Frühstück inbegriffen?",
+      "hr": "Je li doručak uključen?"
+     }
+    },
+    {
+     "text": "What time is breakfast?",
+     "reading": "",
+     "translation": {
+      "en": "What time is breakfast?",
+      "de": "Wann gibt es Frühstück?",
+      "hr": "U koliko je sati doručak?"
+     }
+    },
+    {
+     "text": "What's the Wi-Fi password?",
+     "reading": "",
+     "translation": {
+      "en": "What's the Wi-Fi password?",
+      "de": "Wie ist das WLAN-Passwort?",
+      "hr": "Koja je lozinka za Wi-Fi?"
+     }
+    },
+    {
+     "text": "Is there a lift?",
+     "reading": "",
+     "translation": {
+      "en": "Is there a lift?",
+      "de": "Gibt es einen Aufzug?",
+      "hr": "Ima li dizalo?"
+     }
+    },
+    {
+     "text": "My key card doesn't work.",
+     "reading": "",
+     "translation": {
+      "en": "My key card doesn't work.",
+      "de": "Meine Schlüsselkarte funktioniert nicht.",
+      "hr": "Moja kartica za sobu ne radi."
+     }
+    },
+    {
+     "text": "I'm afraid the shower doesn't work.",
+     "reading": "",
+     "translation": {
+      "en": "I'm afraid the shower doesn't work.",
+      "de": "Leider funktioniert die Dusche nicht.",
+      "hr": "Nažalost, tuš ne radi."
+     }
+    },
+    {
+     "text": "The heating isn't working.",
+     "reading": "",
+     "translation": {
+      "en": "The heating isn't working.",
+      "de": "Die Heizung funktioniert nicht.",
+      "hr": "Grijanje ne radi."
+     }
+    },
+    {
+     "text": "There aren't any towels in my room.",
+     "reading": "",
+     "translation": {
+      "en": "There aren't any towels in my room.",
+      "de": "In meinem Zimmer sind keine Handtücher.",
+      "hr": "U mojoj sobi nema ručnika."
+     }
+    },
+    {
+     "text": "Could someone have a look at it, please?",
+     "reading": "",
+     "translation": {
+      "en": "Could someone have a look at it, please?",
+      "de": "Könnte sich das bitte jemand ansehen?",
+      "hr": "Može li netko to pogledati, molim vas?"
+     }
+    },
+    {
+     "text": "Could I have an extra pillow, please?",
+     "reading": "",
+     "translation": {
+      "en": "Could I have an extra pillow, please?",
+      "de": "Könnte ich bitte noch ein Kopfkissen bekommen?",
+      "hr": "Mogu li dobiti još jedan jastuk, molim?"
+     }
+    },
+    {
+     "text": "Can I leave my luggage here until this afternoon?",
+     "reading": "",
+     "translation": {
+      "en": "Can I leave my luggage here until this afternoon?",
+      "de": "Kann ich mein Gepäck bis heute Nachmittag hier lassen?",
+      "hr": "Mogu li ostaviti prtljagu ovdje do poslijepodneva?"
+     }
+    },
+    {
+     "text": "What time do I have to check out?",
+     "reading": "",
+     "translation": {
+      "en": "What time do I have to check out?",
+      "de": "Bis wann muss ich auschecken?",
+      "hr": "Do kada se moram odjaviti?"
+     }
+    },
+    {
+     "text": "I'd like to check out, please.",
+     "reading": "",
+     "translation": {
+      "en": "I'd like to check out, please.",
+      "de": "Ich möchte bitte auschecken.",
+      "hr": "Htio/htjela bih se odjaviti, molim."
+     }
+    },
+    {
+     "text": "How do I get the key?",
+     "reading": "",
+     "translation": {
+      "en": "How do I get the key?",
+      "de": "Wie bekomme ich den Schlüssel?",
+      "hr": "Kako ću dobiti ključ?"
+     },
+     "note": {
+      "en": "For a rented flat: hosts often send a code for a key box.",
+      "de": "Bei einer Ferienwohnung schickt der Gastgeber oft einen Code für eine Schlüsselbox.",
+      "hr": "Kod iznajmljenog stana domaćin često pošalje kod za kutiju s ključem."
+     }
+    },
+    {
+     "text": "Can I have your name, please?",
+     "reading": "",
+     "translation": {
+      "en": "Can I have your name, please?",
+      "de": "Wie ist Ihr Name, bitte?",
+      "hr": "Kako se zovete, molim?"
+     },
+     "hear": true
+    },
+    {
+     "text": "We'll need a card for any extras.",
+     "reading": "",
+     "translation": {
+      "en": "We'll need a card for any extras.",
+      "de": "Wir brauchen eine Karte für zusätzliche Kosten.",
+      "hr": "Trebat ćemo karticu za dodatne troškove."
+     },
+     "hear": true
+    },
+    {
+     "text": "Your room's on the second floor.",
+     "reading": "",
+     "translation": {
+      "en": "Your room's on the second floor.",
+      "de": "Ihr Zimmer ist im zweiten Stock.",
+      "hr": "Vaša je soba na drugom katu."
+     },
+     "hear": true
+    },
+    {
+     "text": "Breakfast is from seven till ten.",
+     "reading": "",
+     "translation": {
+      "en": "Breakfast is from seven till ten.",
+      "de": "Frühstück gibt es von sieben bis zehn.",
+      "hr": "Doručak je od sedam do deset."
+     },
+     "hear": true
+    },
+    {
+     "text": "Check-out is by eleven.",
+     "reading": "",
+     "translation": {
+      "en": "Check-out is by eleven.",
+      "de": "Check-out ist bis elf Uhr.",
+      "hr": "Odjava je do jedanaest."
+     },
+     "hear": true
+    }
+   ]
+  },
+  {
+   "id": "eating",
+   "tip": {
+    "en": "Check the bill: many restaurants, especially in London, add an optional service charge of about 12.5 %; then you don't tip again. If not, leave about 10 % for good service. In a pub you order and pay at the bar and usually don't tip. Tap water is free: ask for it.",
+    "de": "Schauen Sie auf die Rechnung: Viele Restaurants, vor allem in London, schlagen freiwilliges Bedienungsgeld von etwa 12,5 % auf; dann gibt man kein Trinkgeld mehr. Sonst etwa 10 % bei gutem Service. Im Pub bestellt und zahlt man an der Bar, Trinkgeld ist dort unüblich. Leitungswasser ist kostenlos: Fragen Sie danach.",
+    "hr": "Pogledajte račun: mnogi restorani, osobito u Londonu, dodaju neobveznu naknadu za uslugu od oko 12,5 %; tada se napojnica više ne daje. Ako je nema, ostavite oko 10 % za dobru uslugu. U pubu se naručuje i plaća za šankom i napojnica se obično ne daje. Voda iz slavine je besplatna: zatražite je."
+   },
+   "phrases": [
+    {
+     "text": "Have you got a table for two?",
+     "reading": "",
+     "translation": {
+      "en": "Have you got a table for two?",
+      "de": "Haben Sie einen Tisch für zwei?",
+      "hr": "Imate li stol za dvoje?"
+     },
+     "note": {
+      "en": "If there's a sign Please wait to be seated, wait at the door.",
+      "de": "Steht Please wait to be seated am Eingang, warten Sie dort, bis man Sie platziert.",
+      "hr": "Ako na ulazu piše Please wait to be seated, pričekajte da vas smjeste."
+     }
+    },
+    {
+     "text": "Could we see the menu, please?",
+     "reading": "",
+     "translation": {
+      "en": "Could we see the menu, please?",
+      "de": "Könnten wir bitte die Karte sehen?",
+      "hr": "Možemo li dobiti jelovnik, molim?"
+     }
+    },
+    {
+     "text": "Excuse me, we'd like to order, please.",
+     "reading": "",
+     "translation": {
+      "en": "Excuse me, we'd like to order, please.",
+      "de": "Entschuldigung, wir würden gern bestellen.",
+      "hr": "Oprostite, htjeli bismo naručiti."
+     }
+    },
+    {
+     "text": "What would you recommend?",
+     "reading": "",
+     "translation": {
+      "en": "What would you recommend?",
+      "de": "Was würden Sie empfehlen?",
+      "hr": "Što biste preporučili?"
+     }
+    },
+    {
+     "text": "I'd like the fish and chips, please.",
+     "reading": "",
+     "translation": {
+      "en": "I'd like the fish and chips, please.",
+      "de": "Ich hätte gern Fish and Chips, bitte.",
+      "hr": "Htio/htjela bih fish and chips, molim."
+     },
+     "note": {
+      "en": "I'd like... or Could I have...? is polite; I want... sounds rude.",
+      "de": "I'd like... oder Could I have...? ist höflich; I want... klingt unhöflich.",
+      "hr": "I'd like... ili Could I have...? je pristojno; I want... zvuči nepristojno."
+     }
+    },
+    {
+     "text": "Could I have some tap water, please?",
+     "reading": "",
+     "translation": {
+      "en": "Could I have some tap water, please?",
+      "de": "Könnte ich bitte Leitungswasser haben?",
+      "hr": "Mogu li dobiti vode iz slavine, molim?"
+     }
+    },
+    {
+     "text": "Could I have a cup of tea, please?",
+     "reading": "",
+     "translation": {
+      "en": "Could I have a cup of tea, please?",
+      "de": "Könnte ich bitte eine Tasse Tee haben?",
+      "hr": "Mogu li dobiti šalicu čaja, molim?"
+     },
+     "note": {
+      "en": "British tea usually comes with milk; you may be asked Milk and sugar?",
+      "de": "Tee trinkt man meist mit Milch; man fragt Sie vielleicht Milk and sugar?",
+      "hr": "Čaj se obično pije s mlijekom; možda vas pitaju Milk and sugar?"
+     }
+    },
+    {
+     "text": "A pint of bitter and a lemonade, please.",
+     "reading": "",
+     "translation": {
+      "en": "A pint of bitter and a lemonade, please.",
+      "de": "Ein Pint Bitter und eine Limo, bitte.",
+      "hr": "Pintu bittera i gaziranu limunadu, molim."
+     },
+     "note": {
+      "en": "In a pub you order at the bar. A pint is 568 ml; you can also ask for a half. Lemonade is a clear fizzy soft drink.",
+      "de": "Im Pub bestellt man an der Bar. Ein Pint sind 568 ml; man kann auch a half bestellen. Lemonade ist eine klare Limonade mit Kohlensäure.",
+      "hr": "U pubu se naručuje za šankom. Pinta je 568 ml; možete naručiti i a half (pola pinte). Lemonade je bistro gazirano piće, a ne svježa limunada."
+     }
+    },
+    {
+     "text": "Are you still serving food?",
+     "reading": "",
+     "translation": {
+      "en": "Are you still serving food?",
+      "de": "Gibt es noch etwas zu essen?",
+      "hr": "Poslužujete li još hranu?"
+     }
+    },
+    {
+     "text": "To take away, please.",
+     "reading": "",
+     "translation": {
+      "en": "To take away, please.",
+      "de": "Zum Mitnehmen, bitte.",
+      "hr": "Za ponijeti, molim."
+     }
+    },
+    {
+     "text": "That was delicious, thank you.",
+     "reading": "",
+     "translation": {
+      "en": "That was delicious, thank you.",
+      "de": "Das war köstlich, danke.",
+      "hr": "Bilo je izvrsno, hvala."
+     }
+    },
+    {
+     "text": "Could we have the bill, please?",
+     "reading": "",
+     "translation": {
+      "en": "Could we have the bill, please?",
+      "de": "Könnten wir bitte die Rechnung haben?",
+      "hr": "Možemo li dobiti račun, molim?"
+     }
+    },
+    {
+     "text": "Is service included?",
+     "reading": "",
+     "translation": {
+      "en": "Is service included?",
+      "de": "Ist das Bedienungsgeld schon inbegriffen?",
+      "hr": "Je li usluga uključena?"
+     }
+    },
+    {
+     "text": "Can we pay separately?",
+     "reading": "",
+     "translation": {
+      "en": "Can we pay separately?",
+      "de": "Können wir getrennt zahlen?",
+      "hr": "Možemo li platiti odvojeno?"
+     }
+    },
+    {
+     "text": "Can I pay by card?",
+     "reading": "",
+     "translation": {
+      "en": "Can I pay by card?",
+      "de": "Kann ich mit Karte zahlen?",
+      "hr": "Mogu li platiti karticom?"
+     }
+    },
+    {
+     "text": "Keep the change.",
+     "reading": "",
+     "translation": {
+      "en": "Keep the change.",
+      "de": "Stimmt so.",
+      "hr": "Zadržite ostatak."
+     }
+    },
+    {
+     "text": "Are you ready to order?",
+     "reading": "",
+     "translation": {
+      "en": "Are you ready to order?",
+      "de": "Möchten Sie bestellen?",
+      "hr": "Jeste li spremni naručiti?"
+     },
+     "hear": true
+    },
+    {
+     "text": "What can I get you?",
+     "reading": "",
+     "translation": {
+      "en": "What can I get you?",
+      "de": "Was darf es sein?",
+      "hr": "Što vam mogu donijeti?"
+     },
+     "hear": true
+    },
+    {
+     "text": "Eat in or take away?",
+     "reading": "",
+     "translation": {
+      "en": "Eat in or take away?",
+      "de": "Zum Hieressen oder zum Mitnehmen?",
+      "hr": "Ovdje ili za ponijeti?"
+     },
+     "hear": true
+    },
+    {
+     "text": "Is everything all right with your meal?",
+     "reading": "",
+     "translation": {
+      "en": "Is everything all right with your meal?",
+      "de": "Ist alles in Ordnung mit dem Essen?",
+      "hr": "Je li sve u redu s jelom?"
+     },
+     "hear": true
+    },
+    {
+     "text": "Would you like to see the dessert menu?",
+     "reading": "",
+     "translation": {
+      "en": "Would you like to see the dessert menu?",
+      "de": "Möchten Sie die Dessertkarte sehen?",
+      "hr": "Želite li vidjeti jelovnik deserata?"
+     },
+     "hear": true
+    }
+   ]
+  },
+  {
+   "id": "diet",
+   "tip": {
+    "en": "Restaurants and cafés must be able to tell you which of the 14 main allergens a dish contains, and staff often ask 'Any allergies?' when you order. Peanuts and tree nuts are separate allergens: mention both if needed. With a serious allergy, show the phrase and ask them to check with the kitchen.",
+    "de": "Restaurants und Cafés müssen Ihnen sagen können, welche der 14 Hauptallergene ein Gericht enthält, und oft fragt das Personal schon beim Bestellen 'Any allergies?'. Erdnüsse und Nüsse sind getrennte Allergene: Nennen Sie bei Bedarf beide. Bei einer schweren Allergie zeigen Sie den Satz und bitten Sie, in der Küche nachzufragen.",
+    "hr": "Restorani i kafići moraju vam znati reći koje od 14 glavnih alergena jelo sadrži, a osoblje često već pri narudžbi pita 'Any allergies?'. Kikiriki i orašasti plodovi zasebni su alergeni: po potrebi spomenite oboje. Ako imate tešku alergiju, pokažite rečenicu i zamolite da provjere u kuhinji."
+   },
+   "phrases": [
+    {
+     "text": "I'm allergic to nuts.",
+     "reading": "",
+     "translation": {
+      "en": "I'm allergic to nuts.",
+      "de": "Ich bin allergisch gegen Nüsse.",
+      "hr": "Imam alergiju na orašaste plodove."
+     }
+    },
+    {
+     "text": "I'm allergic to peanuts.",
+     "reading": "",
+     "translation": {
+      "en": "I'm allergic to peanuts.",
+      "de": "Ich bin allergisch gegen Erdnüsse.",
+      "hr": "Imam alergiju na kikiriki."
+     }
+    },
+    {
+     "text": "I'm allergic to shellfish.",
+     "reading": "",
+     "translation": {
+      "en": "I'm allergic to shellfish.",
+      "de": "Ich bin allergisch gegen Schalentiere.",
+      "hr": "Imam alergiju na školjke i rakove."
+     },
+     "note": {
+      "en": "Shellfish means prawns, crab, lobster, mussels, oysters and the like, not fish. For fish: I'm allergic to fish.",
+      "de": "Shellfish sind Garnelen, Krabben, Hummer, Muscheln, Austern und Ähnliches, aber kein Fisch. Für Fisch: I'm allergic to fish.",
+      "hr": "Shellfish su škampi, rakovi, jastozi, dagnje, kamenice i slično, ali ne riba. Za ribu: I'm allergic to fish."
+     }
+    },
+    {
+     "text": "I'm allergic to fish.",
+     "reading": "",
+     "translation": {
+      "en": "I'm allergic to fish.",
+      "de": "Ich bin allergisch gegen Fisch.",
+      "hr": "Imam alergiju na ribu."
+     }
+    },
+    {
+     "text": "I'm allergic to milk.",
+     "reading": "",
+     "translation": {
+      "en": "I'm allergic to milk.",
+      "de": "Ich bin allergisch gegen Milch.",
+      "hr": "Imam alergiju na mlijeko."
+     }
+    },
+    {
+     "text": "I'm allergic to eggs.",
+     "reading": "",
+     "translation": {
+      "en": "I'm allergic to eggs.",
+      "de": "Ich bin allergisch gegen Eier.",
+      "hr": "Imam alergiju na jaja."
+     }
+    },
+    {
+     "text": "I have coeliac disease. I can't eat any gluten.",
+     "reading": "",
+     "translation": {
+      "en": "I have coeliac disease. I can't eat any gluten.",
+      "de": "Ich habe Zöliakie. Ich darf überhaupt kein Gluten essen.",
+      "hr": "Imam celijakiju. Ne smijem jesti nimalo glutena."
+     }
+    },
+    {
+     "text": "It's a serious allergy. Even a small amount is dangerous.",
+     "reading": "",
+     "translation": {
+      "en": "It's a serious allergy. Even a small amount is dangerous.",
+      "de": "Es ist eine schwere Allergie. Schon eine kleine Menge ist gefährlich.",
+      "hr": "To je teška alergija. Čak je i mala količina opasna."
+     }
+    },
+    {
+     "text": "I'm lactose intolerant.",
+     "reading": "",
+     "translation": {
+      "en": "I'm lactose intolerant.",
+      "de": "Ich vertrage keine Laktose.",
+      "hr": "Ne podnosim laktozu."
+     }
+    },
+    {
+     "text": "I'm vegetarian.",
+     "reading": "",
+     "translation": {
+      "en": "I'm vegetarian.",
+      "de": "Ich bin Vegetarier/Vegetarierin.",
+      "hr": "Vegetarijanac/vegetarijanka sam."
+     }
+    },
+    {
+     "text": "I'm vegan.",
+     "reading": "",
+     "translation": {
+      "en": "I'm vegan.",
+      "de": "Ich bin Veganer/Veganerin.",
+      "hr": "Vegan/veganka sam."
+     }
+    },
+    {
+     "text": "I don't eat meat.",
+     "reading": "",
+     "translation": {
+      "en": "I don't eat meat.",
+      "de": "Ich esse kein Fleisch.",
+      "hr": "Ne jedem meso."
+     }
+    },
+    {
+     "text": "I don't eat pork.",
+     "reading": "",
+     "translation": {
+      "en": "I don't eat pork.",
+      "de": "Ich esse kein Schweinefleisch.",
+      "hr": "Ne jedem svinjetinu."
+     }
+    },
+    {
+     "text": "I don't eat fish.",
+     "reading": "",
+     "translation": {
+      "en": "I don't eat fish.",
+      "de": "Ich esse keinen Fisch.",
+      "hr": "Ne jedem ribu."
+     }
+    },
+    {
+     "text": "Does this contain nuts?",
+     "reading": "",
+     "translation": {
+      "en": "Does this contain nuts?",
+      "de": "Sind da Nüsse drin?",
+      "hr": "Sadrži li ovo orašaste plodove?"
+     }
+    },
+    {
+     "text": "Is this gluten-free?",
+     "reading": "",
+     "translation": {
+      "en": "Is this gluten-free?",
+      "de": "Ist das glutenfrei?",
+      "hr": "Je li ovo bez glutena?"
+     }
+    },
+    {
+     "text": "Is this suitable for vegetarians?",
+     "reading": "",
+     "translation": {
+      "en": "Is this suitable for vegetarians?",
+      "de": "Ist das für Vegetarier geeignet?",
+      "hr": "Je li ovo prikladno za vegetarijance?"
+     },
+     "note": {
+      "en": "Gravy and some soups are often made with meat stock.",
+      "de": "Bratensoße (gravy) und manche Suppen werden oft mit Fleischbrühe gemacht.",
+      "hr": "Umak gravy i neke juhe često se rade s mesnim temeljcem."
+     }
+    },
+    {
+     "text": "Could you check with the kitchen, please?",
+     "reading": "",
+     "translation": {
+      "en": "Could you check with the kitchen, please?",
+      "de": "Könnten Sie bitte in der Küche nachfragen?",
+      "hr": "Možete li, molim vas, provjeriti u kuhinji?"
+     }
+    },
+    {
+     "text": "Have you got a list of the allergens?",
+     "reading": "",
+     "translation": {
+      "en": "Have you got a list of the allergens?",
+      "de": "Haben Sie eine Liste der Allergene?",
+      "hr": "Imate li popis alergena?"
+     }
+    },
+    {
+     "text": "Could I have it without cheese, please?",
+     "reading": "",
+     "translation": {
+      "en": "Could I have it without cheese, please?",
+      "de": "Könnte ich das bitte ohne Käse haben?",
+      "hr": "Mogu li to dobiti bez sira, molim?"
+     }
+    },
+    {
+     "text": "Do you have any allergies?",
+     "reading": "",
+     "translation": {
+      "en": "Do you have any allergies?",
+      "de": "Haben Sie Allergien?",
+      "hr": "Imate li kakvih alergija?"
+     },
+     "hear": true
+    },
+    {
+     "text": "I'll check with the chef.",
+     "reading": "",
+     "translation": {
+      "en": "I'll check with the chef.",
+      "de": "Ich frage beim Koch nach.",
+      "hr": "Provjerit ću s kuharom."
+     },
+     "hear": true
+    },
+    {
+     "text": "That one contains nuts.",
+     "reading": "",
+     "translation": {
+      "en": "That one contains nuts.",
+      "de": "Da sind Nüsse drin.",
+      "hr": "To jelo sadrži orašaste plodove."
+     },
+     "hear": true
+    },
+    {
+     "text": "I'm afraid we can't guarantee it's completely nut-free.",
+     "reading": "",
+     "translation": {
+      "en": "I'm afraid we can't guarantee it's completely nut-free.",
+      "de": "Leider können wir nicht garantieren, dass es ganz frei von Nüssen ist.",
+      "hr": "Nažalost, ne možemo jamčiti da je potpuno bez orašastih plodova."
+     },
+     "hear": true,
+     "note": {
+      "en": "Often said because of traces in the kitchen. With a serious allergy, take it as a no.",
+      "de": "Oft gesagt wegen Spuren in der Küche. Bei einer schweren Allergie verstehen Sie es als Nein.",
+      "hr": "Često se kaže zbog tragova u kuhinji. Ako imate tešku alergiju, shvatite to kao ne."
+     }
+    }
+   ]
+  },
+  {
+   "id": "shopping",
+   "tip": {
+    "en": "Contactless card and phone payments work almost everywhere, and some places take no cash. Carrier bags cost extra, so bring your own. Visitors can't get the VAT back on shopping in Great Britain: tax-free shopping ended in 2021. On Sundays large shops in England and Wales open for only six hours.",
+    "de": "Kontaktlos mit Karte oder Handy zahlen geht fast überall, manche Läden nehmen gar kein Bargeld. Tüten kosten extra, bringen Sie also eine eigene mit. Besucher bekommen in Großbritannien keine Mehrwertsteuer zurück: Tax-free Shopping gibt es seit 2021 nicht mehr. Sonntags haben große Geschäfte in England und Wales nur sechs Stunden geöffnet.",
+    "hr": "Beskontaktno plaćanje karticom ili mobitelom radi gotovo svugdje, a neka mjesta uopće ne primaju gotovinu. Vrećice se plaćaju, pa ponesite svoju. Posjetitelji u Velikoj Britaniji ne mogu dobiti povrat PDV-a: kupnja bez poreza ukinuta je 2021. Nedjeljom su velike trgovine u Engleskoj i Walesu otvorene samo šest sati."
+   },
+   "phrases": [
+    {
+     "text": "How much is this?",
+     "reading": "",
+     "translation": {
+      "en": "How much is this?",
+      "de": "Wie viel kostet das?",
+      "hr": "Koliko ovo košta?"
+     }
+    },
+    {
+     "text": "How much are these?",
+     "reading": "",
+     "translation": {
+      "en": "How much are these?",
+      "de": "Was kosten die hier?",
+      "hr": "Koliko koštaju ovi?"
+     }
+    },
+    {
+     "text": "I'm just looking, thanks.",
+     "reading": "",
+     "translation": {
+      "en": "I'm just looking, thanks.",
+      "de": "Ich schaue nur, danke.",
+      "hr": "Samo gledam, hvala."
+     }
+    },
+    {
+     "text": "Can I try it on?",
+     "reading": "",
+     "translation": {
+      "en": "Can I try it on?",
+      "de": "Kann ich das anprobieren?",
+      "hr": "Mogu li to isprobati?"
+     }
+    },
+    {
+     "text": "Where are the changing rooms?",
+     "reading": "",
+     "translation": {
+      "en": "Where are the changing rooms?",
+      "de": "Wo sind die Umkleidekabinen?",
+      "hr": "Gdje su kabine za presvlačenje?"
+     }
+    },
+    {
+     "text": "Have you got this in a bigger size?",
+     "reading": "",
+     "translation": {
+      "en": "Have you got this in a bigger size?",
+      "de": "Haben Sie das eine Nummer größer?",
+      "hr": "Imate li ovo u većoj veličini?"
+     },
+     "note": {
+      "en": "UK sizes differ: a women's 12 is about a European 40, shoe size 8 about 42.",
+      "de": "Britische Größen sind anders: Damengröße 12 entspricht etwa 40, Schuhgröße 8 etwa 42.",
+      "hr": "Britanske veličine su drukčije: ženska 12 otprilike je europska 40, a cipele broj 8 otprilike 42."
+     }
+    },
+    {
+     "text": "Have you got this in a smaller size?",
+     "reading": "",
+     "translation": {
+      "en": "Have you got this in a smaller size?",
+      "de": "Haben Sie das eine Nummer kleiner?",
+      "hr": "Imate li ovo u manjoj veličini?"
+     }
+    },
+    {
+     "text": "Have you got it in another colour?",
+     "reading": "",
+     "translation": {
+      "en": "Have you got it in another colour?",
+      "de": "Haben Sie das in einer anderen Farbe?",
+      "hr": "Imate li ovo u drugoj boji?"
+     }
+    },
+    {
+     "text": "I'll take it.",
+     "reading": "",
+     "translation": {
+      "en": "I'll take it.",
+      "de": "Ich nehme es.",
+      "hr": "Uzet ću to."
+     }
+    },
+    {
+     "text": "Can I pay by card?",
+     "reading": "",
+     "translation": {
+      "en": "Can I pay by card?",
+      "de": "Kann ich mit Karte zahlen?",
+      "hr": "Mogu li platiti karticom?"
+     }
+    },
+    {
+     "text": "Do you take cash?",
+     "reading": "",
+     "translation": {
+      "en": "Do you take cash?",
+      "de": "Nehmen Sie Bargeld?",
+      "hr": "Primate li gotovinu?"
+     }
+    },
+    {
+     "text": "Could I have a bag, please?",
+     "reading": "",
+     "translation": {
+      "en": "Could I have a bag, please?",
+      "de": "Könnte ich bitte eine Tüte haben?",
+      "hr": "Mogu li dobiti vrećicu, molim?"
+     }
+    },
+    {
+     "text": "No thanks, I've got a bag.",
+     "reading": "",
+     "translation": {
+      "en": "No thanks, I've got a bag.",
+      "de": "Nein danke, ich habe eine Tüte dabei.",
+      "hr": "Ne, hvala, imam vrećicu."
+     }
+    },
+    {
+     "text": "Could I have a receipt, please?",
+     "reading": "",
+     "translation": {
+      "en": "Could I have a receipt, please?",
+      "de": "Könnte ich bitte einen Kassenbon haben?",
+      "hr": "Mogu li dobiti račun, molim?"
+     }
+    },
+    {
+     "text": "Can I bring it back if it doesn't fit?",
+     "reading": "",
+     "translation": {
+      "en": "Can I bring it back if it doesn't fit?",
+      "de": "Kann ich es zurückbringen, wenn es nicht passt?",
+      "hr": "Mogu li to vratiti ako mi ne pristaje?"
+     }
+    },
+    {
+     "text": "What time do you close on Sunday?",
+     "reading": "",
+     "translation": {
+      "en": "What time do you close on Sunday?",
+      "de": "Wann schließen Sie am Sonntag?",
+      "hr": "U koliko sati zatvarate u nedjelju?"
+     }
+    },
+    {
+     "text": "Can I help you?",
+     "reading": "",
+     "translation": {
+      "en": "Can I help you?",
+      "de": "Kann ich Ihnen helfen?",
+      "hr": "Mogu li vam pomoći?"
+     },
+     "hear": true
+    },
+    {
+     "text": "That's twelve pounds fifty, please.",
+     "reading": "",
+     "translation": {
+      "en": "That's twelve pounds fifty, please.",
+      "de": "Das macht zwölf Pfund fünfzig, bitte.",
+      "hr": "To je dvanaest funti i pedeset penija, molim."
+     },
+     "hear": true
+    },
+    {
+     "text": "Do you need a bag?",
+     "reading": "",
+     "translation": {
+      "en": "Do you need a bag?",
+      "de": "Brauchen Sie eine Tüte?",
+      "hr": "Trebate li vrećicu?"
+     },
+     "hear": true
+    },
+    {
+     "text": "Are you paying by card?",
+     "reading": "",
+     "translation": {
+      "en": "Are you paying by card?",
+      "de": "Zahlen Sie mit Karte?",
+      "hr": "Plaćate li karticom?"
+     },
+     "hear": true
+    },
+    {
+     "text": "Would you like the receipt?",
+     "reading": "",
+     "translation": {
+      "en": "Would you like the receipt?",
+      "de": "Möchten Sie den Kassenbon?",
+      "hr": "Želite li račun?"
+     },
+     "hear": true
+    }
+   ]
+  },
+  {
+   "id": "sightseeing",
+   "tip": {
+    "en": "Many national museums and galleries are free, in London, Edinburgh and Cardiff for example; there is often a donation box, and special exhibitions cost extra. Castles, cathedrals and stately homes usually charge. Popular sights sell timed tickets online, and the last admission is often an hour before closing.",
+    "de": "Viele Nationalmuseen und -galerien sind kostenlos, zum Beispiel in London, Edinburgh und Cardiff; oft steht eine Spendenbox da, Sonderausstellungen kosten extra. Burgen, Kathedralen und Herrenhäuser kosten meist Eintritt. Beliebte Sehenswürdigkeiten verkaufen online Tickets mit Zeitfenster, und der letzte Einlass ist oft eine Stunde vor Schluss.",
+    "hr": "Mnogi nacionalni muzeji i galerije su besplatni, na primjer u Londonu, Edinburghu i Cardiffu; često postoji kutija za donacije, a posebne izložbe se plaćaju. Dvorci, katedrale i plemićke kurije obično naplaćuju ulaz. Popularne znamenitosti prodaju karte s terminom na internetu, a posljednji ulaz često je sat prije zatvaranja."
+   },
+   "phrases": [
+    {
+     "text": "How much is it to get in?",
+     "reading": "",
+     "translation": {
+      "en": "How much is it to get in?",
+      "de": "Was kostet der Eintritt?",
+      "hr": "Koliko košta ulaz?"
+     }
+    },
+    {
+     "text": "Two adults and one child, please.",
+     "reading": "",
+     "translation": {
+      "en": "Two adults and one child, please.",
+      "de": "Zwei Erwachsene und ein Kind, bitte.",
+      "hr": "Dvije odrasle osobe i jedno dijete, molim."
+     }
+    },
+    {
+     "text": "Is there a discount for students?",
+     "reading": "",
+     "translation": {
+      "en": "Is there a discount for students?",
+      "de": "Gibt es eine Ermäßigung für Studenten?",
+      "hr": "Ima li popust za studente?"
+     }
+    },
+    {
+     "text": "Is there a family ticket?",
+     "reading": "",
+     "translation": {
+      "en": "Is there a family ticket?",
+      "de": "Gibt es eine Familienkarte?",
+      "hr": "Postoji li obiteljska karta?"
+     }
+    },
+    {
+     "text": "Is the museum free?",
+     "reading": "",
+     "translation": {
+      "en": "Is the museum free?",
+      "de": "Ist das Museum kostenlos?",
+      "hr": "Je li muzej besplatan?"
+     }
+    },
+    {
+     "text": "What time do you close?",
+     "reading": "",
+     "translation": {
+      "en": "What time do you close?",
+      "de": "Wann schließen Sie?",
+      "hr": "U koliko sati zatvarate?"
+     }
+    },
+    {
+     "text": "Are you open on Mondays?",
+     "reading": "",
+     "translation": {
+      "en": "Are you open on Mondays?",
+      "de": "Haben Sie montags geöffnet?",
+      "hr": "Radite li ponedjeljkom?"
+     }
+    },
+    {
+     "text": "Do I need to book in advance?",
+     "reading": "",
+     "translation": {
+      "en": "Do I need to book in advance?",
+      "de": "Muss ich im Voraus buchen?",
+      "hr": "Moram li unaprijed rezervirati?"
+     }
+    },
+    {
+     "text": "Is there a guided tour in English?",
+     "reading": "",
+     "translation": {
+      "en": "Is there a guided tour in English?",
+      "de": "Gibt es eine Führung auf Englisch?",
+      "hr": "Ima li vođeni obilazak na engleskom?"
+     }
+    },
+    {
+     "text": "What time does the tour start?",
+     "reading": "",
+     "translation": {
+      "en": "What time does the tour start?",
+      "de": "Wann beginnt die Führung?",
+      "hr": "U koliko sati počinje obilazak?"
+     }
+    },
+    {
+     "text": "Have you got an audio guide in German?",
+     "reading": "",
+     "translation": {
+      "en": "Have you got an audio guide in German?",
+      "de": "Haben Sie einen Audioguide auf Deutsch?",
+      "hr": "Imate li audiovodič na njemačkom?"
+     },
+     "note": {
+      "en": "Or: in Croatian?",
+      "de": "Oder: in Croatian? (auf Kroatisch)",
+      "hr": "Ili: in Croatian? (na hrvatskom)"
+     }
+    },
+    {
+     "text": "Can I take photos in here?",
+     "reading": "",
+     "translation": {
+      "en": "Can I take photos in here?",
+      "de": "Darf ich hier drinnen fotografieren?",
+      "hr": "Smijem li ovdje fotografirati?"
+     }
+    },
+    {
+     "text": "Could you take a photo of us, please?",
+     "reading": "",
+     "translation": {
+      "en": "Could you take a photo of us, please?",
+      "de": "Könnten Sie bitte ein Foto von uns machen?",
+      "hr": "Možete li nas, molim vas, fotografirati?"
+     }
+    },
+    {
+     "text": "Where's the entrance?",
+     "reading": "",
+     "translation": {
+      "en": "Where's the entrance?",
+      "de": "Wo ist der Eingang?",
+      "hr": "Gdje je ulaz?"
+     }
+    },
+    {
+     "text": "Where's the cloakroom?",
+     "reading": "",
+     "translation": {
+      "en": "Where's the cloakroom?",
+      "de": "Wo ist die Garderobe?",
+      "hr": "Gdje je garderoba?"
+     }
+    },
+    {
+     "text": "Can we go up the tower?",
+     "reading": "",
+     "translation": {
+      "en": "Can we go up the tower?",
+      "de": "Können wir auf den Turm steigen?",
+      "hr": "Možemo li se popeti na toranj?"
+     }
+    },
+    {
+     "text": "What's worth seeing around here?",
+     "reading": "",
+     "translation": {
+      "en": "What's worth seeing around here?",
+      "de": "Was sollte man sich hier in der Gegend ansehen?",
+      "hr": "Što vrijedi vidjeti ovdje u blizini?"
+     }
+    },
+    {
+     "text": "Last admission is at four.",
+     "reading": "",
+     "translation": {
+      "en": "Last admission is at four.",
+      "de": "Letzter Einlass ist um vier.",
+      "hr": "Posljednji ulaz je u četiri."
+     },
+     "hear": true
+    },
+    {
+     "text": "Have you booked a time slot?",
+     "reading": "",
+     "translation": {
+      "en": "Have you booked a time slot?",
+      "de": "Haben Sie ein Zeitfenster gebucht?",
+      "hr": "Jeste li rezervirali termin?"
+     },
+     "hear": true
+    },
+    {
+     "text": "Sorry, you can't use a flash.",
+     "reading": "",
+     "translation": {
+      "en": "Sorry, you can't use a flash.",
+      "de": "Tut mir leid, Blitz ist nicht erlaubt.",
+      "hr": "Žao mi je, bljeskalica nije dopuštena."
+     },
+     "hear": true
+    },
+    {
+     "text": "The tour starts at eleven.",
+     "reading": "",
+     "translation": {
+      "en": "The tour starts at eleven.",
+      "de": "Die Führung beginnt um elf.",
+      "hr": "Obilazak počinje u jedanaest."
+     },
+     "hear": true
+    }
+   ]
+  },
+  {
+   "id": "smalltalk",
+   "tip": {
+    "en": "The weather opens almost any chat with a stranger, at a bus stop or in a queue: agree and add something small. 'How are you?' is a greeting; answer 'Fine, thanks, and you?'. British understatement: 'not bad' can mean very good.",
+    "de": "Das Wetter eröffnet fast jedes Gespräch mit Fremden, an der Haltestelle oder in der Schlange: Stimmen Sie zu und sagen Sie etwas Kleines dazu. 'How are you?' ist ein Gruß; antworten Sie 'Fine, thanks, and you?'. Britisches Understatement: 'not bad' kann sehr gut heißen.",
+    "hr": "Vrijeme otvara gotovo svaki razgovor s neznancem, na stajalištu ili u redu: složite se i dodajte nešto kratko. 'How are you?' je pozdrav; odgovorite 'Fine, thanks, and you?'. Britanska suzdržanost: 'not bad' može značiti vrlo dobro."
+   },
+   "phrases": [
+    {
+     "text": "Nice to meet you.",
+     "reading": "",
+     "translation": {
+      "en": "Nice to meet you.",
+      "de": "Freut mich, Sie kennenzulernen.",
+      "hr": "Drago mi je."
+     }
+    },
+    {
+     "text": "I'm from Split, in Croatia.",
+     "reading": "",
+     "translation": {
+      "en": "I'm from Split, in Croatia.",
+      "de": "Ich komme aus Split in Kroatien.",
+      "hr": "Ja sam iz Splita, u Hrvatskoj."
+     },
+     "note": {
+      "en": "Or: I'm from Munich, in Germany. / I'm from Austria.",
+      "de": "Oder: I'm from Munich, in Germany. / I'm from Austria.",
+      "hr": "Ili: I'm from Munich, in Germany. / I'm from Austria."
+     }
+    },
+    {
+     "text": "I'm learning English.",
+     "reading": "",
+     "translation": {
+      "en": "I'm learning English.",
+      "de": "Ich lerne Englisch.",
+      "hr": "Učim engleski."
+     }
+    },
+    {
+     "text": "Fine, thanks. And you?",
+     "reading": "",
+     "translation": {
+      "en": "Fine, thanks. And you?",
+      "de": "Gut, danke. Und Ihnen?",
+      "hr": "Dobro, hvala. A vama?"
+     }
+    },
+    {
+     "text": "Lovely day, isn't it?",
+     "reading": "",
+     "translation": {
+      "en": "Lovely day, isn't it?",
+      "de": "Schöner Tag, nicht wahr?",
+      "hr": "Lijep dan, zar ne?"
+     }
+    },
+    {
+     "text": "It's a bit chilly today.",
+     "reading": "",
+     "translation": {
+      "en": "It's a bit chilly today.",
+      "de": "Es ist heute ein bisschen frisch.",
+      "hr": "Danas je malo svježe."
+     }
+    },
+    {
+     "text": "Looks like rain.",
+     "reading": "",
+     "translation": {
+      "en": "Looks like rain.",
+      "de": "Sieht nach Regen aus.",
+      "hr": "Izgleda da će kiša."
+     }
+    },
+    {
+     "text": "It's really beautiful here.",
+     "reading": "",
+     "translation": {
+      "en": "It's really beautiful here.",
+      "de": "Es ist wirklich schön hier.",
+      "hr": "Ovdje je stvarno prekrasno."
+     }
+    },
+    {
+     "text": "We're here on holiday.",
+     "reading": "",
+     "translation": {
+      "en": "We're here on holiday.",
+      "de": "Wir sind hier im Urlaub.",
+      "hr": "Ovdje smo na odmoru."
+     }
+    },
+    {
+     "text": "It's my first time in London.",
+     "reading": "",
+     "translation": {
+      "en": "It's my first time in London.",
+      "de": "Ich bin zum ersten Mal in London.",
+      "hr": "Prvi put sam u Londonu."
+     }
+    },
+    {
+     "text": "Are you from here?",
+     "reading": "",
+     "translation": {
+      "en": "Are you from here?",
+      "de": "Sind Sie von hier?",
+      "hr": "Jeste li odavde?"
+     }
+    },
+    {
+     "text": "What do you do?",
+     "reading": "",
+     "translation": {
+      "en": "What do you do?",
+      "de": "Was machen Sie beruflich?",
+      "hr": "Čime se bavite?"
+     }
+    },
+    {
+     "text": "Can you recommend a good pub near here?",
+     "reading": "",
+     "translation": {
+      "en": "Can you recommend a good pub near here?",
+      "de": "Können Sie einen guten Pub hier in der Nähe empfehlen?",
+      "hr": "Možete li preporučiti neki dobar pub ovdje blizu?"
+     }
+    },
+    {
+     "text": "What would you recommend in the area?",
+     "reading": "",
+     "translation": {
+      "en": "What would you recommend in the area?",
+      "de": "Was würden Sie in der Gegend empfehlen?",
+      "hr": "Što biste preporučili u okolici?"
+     }
+    },
+    {
+     "text": "It was nice talking to you.",
+     "reading": "",
+     "translation": {
+      "en": "It was nice talking to you.",
+      "de": "Es war schön, mit Ihnen zu sprechen.",
+      "hr": "Bilo mi je drago razgovarati s vama."
+     }
+    },
+    {
+     "text": "Have a good day!",
+     "reading": "",
+     "translation": {
+      "en": "Have a good day!",
+      "de": "Einen schönen Tag noch!",
+      "hr": "Ugodan dan!"
+     }
+    },
+    {
+     "text": "Where are you from?",
+     "reading": "",
+     "translation": {
+      "en": "Where are you from?",
+      "de": "Woher kommen Sie?",
+      "hr": "Odakle ste?"
+     },
+     "hear": true
+    },
+    {
+     "text": "Are you on holiday?",
+     "reading": "",
+     "translation": {
+      "en": "Are you on holiday?",
+      "de": "Sind Sie im Urlaub?",
+      "hr": "Jeste li na odmoru?"
+     },
+     "hear": true
+    },
+    {
+     "text": "How are you finding London?",
+     "reading": "",
+     "translation": {
+      "en": "How are you finding London?",
+      "de": "Wie gefällt Ihnen London?",
+      "hr": "Kako vam se sviđa London?"
+     },
+     "hear": true
+    },
+    {
+     "text": "Your English is very good!",
+     "reading": "",
+     "translation": {
+      "en": "Your English is very good!",
+      "de": "Ihr Englisch ist sehr gut!",
+      "hr": "Vaš engleski je jako dobar!"
+     },
+     "hear": true
+    }
+   ]
+  },
+  {
+   "id": "pharmacy",
+   "tip": {
+    "en": "The chemist's (pharmacy) gives advice and sells medicine; it is often a counter in a larger chemist's shop or a supermarket. In England pharmacists can treat some common problems, such as a sore throat, without a GP appointment (Pharmacy First). Painkillers are also sold in supermarkets, but only in small packs.",
+    "de": "Die Apotheke heißt the chemist's oder pharmacy; sie berät und verkauft Medikamente, oft als Theke in einer Drogerie oder einem Supermarkt. In England dürfen Apotheker einige häufige Beschwerden wie Halsschmerzen ohne Arzttermin behandeln (Pharmacy First). Schmerzmittel gibt es auch im Supermarkt, aber nur in kleinen Packungen.",
+    "hr": "Ljekarna se zove the chemist's ili pharmacy; savjetuje i prodaje lijekove, često kao odjel u drogeriji ili supermarketu. U Engleskoj ljekarnici smiju liječiti neke česte tegobe, poput grlobolje, bez odlaska liječniku (Pharmacy First). Lijekovi protiv bolova prodaju se i u supermarketima, ali samo u malim pakiranjima."
+   },
+   "phrases": [
+    {
+     "text": "Is there a chemist's near here?",
+     "reading": "",
+     "translation": {
+      "en": "Is there a chemist's near here?",
+      "de": "Gibt es hier in der Nähe eine Apotheke?",
+      "hr": "Ima li ovdje blizu ljekarna?"
+     }
+    },
+    {
+     "text": "Have you got anything for a headache?",
+     "reading": "",
+     "translation": {
+      "en": "Have you got anything for a headache?",
+      "de": "Haben Sie etwas gegen Kopfschmerzen?",
+      "hr": "Imate li nešto protiv glavobolje?"
+     }
+    },
+    {
+     "text": "Have you got anything for a cold?",
+     "reading": "",
+     "translation": {
+      "en": "Have you got anything for a cold?",
+      "de": "Haben Sie etwas gegen Erkältung?",
+      "hr": "Imate li nešto protiv prehlade?"
+     }
+    },
+    {
+     "text": "Have you got anything for a cough?",
+     "reading": "",
+     "translation": {
+      "en": "Have you got anything for a cough?",
+      "de": "Haben Sie etwas gegen Husten?",
+      "hr": "Imate li nešto protiv kašlja?"
+     }
+    },
+    {
+     "text": "I've got a sore throat.",
+     "reading": "",
+     "translation": {
+      "en": "I've got a sore throat.",
+      "de": "Ich habe Halsschmerzen.",
+      "hr": "Boli me grlo."
+     }
+    },
+    {
+     "text": "I've got diarrhoea.",
+     "reading": "",
+     "translation": {
+      "en": "I've got diarrhoea.",
+      "de": "Ich habe Durchfall.",
+      "hr": "Imam proljev."
+     }
+    },
+    {
+     "text": "I feel sick.",
+     "reading": "",
+     "translation": {
+      "en": "I feel sick.",
+      "de": "Mir ist übel.",
+      "hr": "Muka mi je."
+     },
+     "note": {
+      "en": "In British English this means you want to vomit. Ill: I'm not well.",
+      "de": "Im britischen Englisch heißt das, dass Ihnen übel ist. Krank: I'm not well.",
+      "hr": "U britanskom engleskom to znači da vam je mučno. Bolestan: I'm not well."
+     }
+    },
+    {
+     "text": "I think it's hay fever.",
+     "reading": "",
+     "translation": {
+      "en": "I think it's hay fever.",
+      "de": "Ich glaube, es ist Heuschnupfen.",
+      "hr": "Mislim da je to alergija na pelud."
+     }
+    },
+    {
+     "text": "Have you got anything for insect bites?",
+     "reading": "",
+     "translation": {
+      "en": "Have you got anything for insect bites?",
+      "de": "Haben Sie etwas gegen Insektenstiche?",
+      "hr": "Imate li nešto protiv uboda insekata?"
+     }
+    },
+    {
+     "text": "I need some plasters.",
+     "reading": "",
+     "translation": {
+      "en": "I need some plasters.",
+      "de": "Ich brauche Pflaster.",
+      "hr": "Trebam flastere."
+     }
+    },
+    {
+     "text": "Do I need a prescription?",
+     "reading": "",
+     "translation": {
+      "en": "Do I need a prescription?",
+      "de": "Brauche ich ein Rezept?",
+      "hr": "Trebam li recept?"
+     }
+    },
+    {
+     "text": "How often should I take it?",
+     "reading": "",
+     "translation": {
+      "en": "How often should I take it?",
+      "de": "Wie oft soll ich das nehmen?",
+      "hr": "Koliko često to trebam uzimati?"
+     }
+    },
+    {
+     "text": "Is it suitable for children?",
+     "reading": "",
+     "translation": {
+      "en": "Is it suitable for children?",
+      "de": "Ist das auch für Kinder geeignet?",
+      "hr": "Je li prikladno i za djecu?"
+     }
+    },
+    {
+     "text": "Does it make you drowsy?",
+     "reading": "",
+     "translation": {
+      "en": "Does it make you drowsy?",
+      "de": "Macht das müde?",
+      "hr": "Izaziva li pospanost?"
+     }
+    },
+    {
+     "text": "I'm pregnant. Can I take this?",
+     "reading": "",
+     "translation": {
+      "en": "I'm pregnant. Can I take this?",
+      "de": "Ich bin schwanger. Darf ich das nehmen?",
+      "hr": "Trudna sam. Smijem li ovo uzimati?"
+     }
+    },
+    {
+     "text": "Could I speak to the pharmacist, please?",
+     "reading": "",
+     "translation": {
+      "en": "Could I speak to the pharmacist, please?",
+      "de": "Könnte ich bitte mit dem Apotheker sprechen?",
+      "hr": "Mogu li razgovarati s ljekarnikom, molim?"
+     }
+    },
+    {
+     "text": "How long have you had it?",
+     "reading": "",
+     "translation": {
+      "en": "How long have you had it?",
+      "de": "Seit wann haben Sie das?",
+      "hr": "Otkad to imate?"
+     },
+     "hear": true
+    },
+    {
+     "text": "Are you taking any other medication?",
+     "reading": "",
+     "translation": {
+      "en": "Are you taking any other medication?",
+      "de": "Nehmen Sie noch andere Medikamente?",
+      "hr": "Uzimate li neke druge lijekove?"
+     },
+     "hear": true
+    },
+    {
+     "text": "Take one tablet three times a day.",
+     "reading": "",
+     "translation": {
+      "en": "Take one tablet three times a day.",
+      "de": "Nehmen Sie dreimal täglich eine Tablette.",
+      "hr": "Uzimajte jednu tabletu tri puta na dan."
+     },
+     "hear": true
+    },
+    {
+     "text": "You should see a doctor.",
+     "reading": "",
+     "translation": {
+      "en": "You should see a doctor.",
+      "de": "Sie sollten zum Arzt gehen.",
+      "hr": "Trebali biste otići liječniku."
+     },
+     "hear": true
+    }
+   ]
+  },
+  {
+   "id": "doctor",
+   "tip": {
+    "en": "A family doctor is a GP and works at a surgery. For urgent medical advice that is not an emergency call 111 (the NHS, in England, Scotland and Wales); they tell you where to go. Emergencies go to A&E at a hospital, or call 999 or 112. EU visitors should bring their EHIC; travel insurance is still a good idea.",
+    "de": "Der Hausarzt heißt GP, seine Praxis surgery. Bei dringenden Fragen, die kein Notfall sind, rufen Sie 111 an (NHS, in England, Schottland und Wales); dort sagt man Ihnen, wohin Sie gehen sollen. Mit Notfällen geht man in die Notaufnahme (A&E) eines Krankenhauses, oder man ruft 999 oder 112. Besucher aus der EU bringen ihre Europäische Krankenversicherungskarte mit; eine Reiseversicherung ist trotzdem sinnvoll.",
+    "hr": "Obiteljski liječnik zove se GP, a njegova ordinacija surgery. Za hitan savjet kad nije riječ o hitnom slučaju nazovite 111 (NHS, u Engleskoj, Škotskoj i Walesu); reći će vam kamo otići. S hitnim slučajem idite na hitni prijem (A&E) u bolnici ili nazovite 999 ili 112. Posjetitelji iz EU-a neka ponesu europsku karticu zdravstvenog osiguranja; putno osiguranje i dalje je dobra ideja."
+   },
+   "phrases": [
+    {
+     "text": "I need a doctor.",
+     "reading": "",
+     "translation": {
+      "en": "I need a doctor.",
+      "de": "Ich brauche einen Arzt.",
+      "hr": "Trebam liječnika."
+     }
+    },
+    {
+     "text": "I'm a visitor. Can I see a doctor today?",
+     "reading": "",
+     "translation": {
+      "en": "I'm a visitor. Can I see a doctor today?",
+      "de": "Ich bin hier zu Besuch. Kann ich heute zu einem Arzt?",
+      "hr": "Ovdje sam u posjetu. Mogu li danas k liječniku?"
+     }
+    },
+    {
+     "text": "I'd like to make an appointment, please.",
+     "reading": "",
+     "translation": {
+      "en": "I'd like to make an appointment, please.",
+      "de": "Ich möchte bitte einen Termin vereinbaren.",
+      "hr": "Htio/htjela bih dogovoriti termin, molim."
+     }
+    },
+    {
+     "text": "It hurts here.",
+     "reading": "",
+     "translation": {
+      "en": "It hurts here.",
+      "de": "Es tut hier weh.",
+      "hr": "Ovdje me boli."
+     }
+    },
+    {
+     "text": "I've got a temperature.",
+     "reading": "",
+     "translation": {
+      "en": "I've got a temperature.",
+      "de": "Ich habe Fieber.",
+      "hr": "Imam temperaturu."
+     },
+     "note": {
+      "en": "This is how you say you have a fever.",
+      "de": "So sagt man, dass man Fieber hat.",
+      "hr": "Tako se kaže da imate povišenu temperaturu."
+     }
+    },
+    {
+     "text": "I've had it since yesterday.",
+     "reading": "",
+     "translation": {
+      "en": "I've had it since yesterday.",
+      "de": "Ich habe das seit gestern.",
+      "hr": "Imam to od jučer."
+     }
+    },
+    {
+     "text": "I've got a bad stomach ache.",
+     "reading": "",
+     "translation": {
+      "en": "I've got a bad stomach ache.",
+      "de": "Ich habe starke Bauchschmerzen.",
+      "hr": "Jako me boli trbuh."
+     }
+    },
+    {
+     "text": "I feel dizzy.",
+     "reading": "",
+     "translation": {
+      "en": "I feel dizzy.",
+      "de": "Mir ist schwindelig.",
+      "hr": "Vrti mi se u glavi."
+     }
+    },
+    {
+     "text": "I'm allergic to penicillin.",
+     "reading": "",
+     "translation": {
+      "en": "I'm allergic to penicillin.",
+      "de": "Ich bin allergisch gegen Penicillin.",
+      "hr": "Imam alergiju na penicilin."
+     }
+    },
+    {
+     "text": "I'm diabetic.",
+     "reading": "",
+     "translation": {
+      "en": "I'm diabetic.",
+      "de": "Ich bin Diabetiker/Diabetikerin.",
+      "hr": "Dijabetičar/dijabetičarka sam."
+     }
+    },
+    {
+     "text": "I'm pregnant.",
+     "reading": "",
+     "translation": {
+      "en": "I'm pregnant.",
+      "de": "Ich bin schwanger.",
+      "hr": "Trudna sam."
+     }
+    },
+    {
+     "text": "I've got asthma.",
+     "reading": "",
+     "translation": {
+      "en": "I've got asthma.",
+      "de": "Ich habe Asthma.",
+      "hr": "Imam astmu."
+     }
+    },
+    {
+     "text": "I take this medication.",
+     "reading": "",
+     "translation": {
+      "en": "I take this medication.",
+      "de": "Ich nehme diese Medikamente.",
+      "hr": "Uzimam ove lijekove."
+     },
+     "note": {
+      "en": "Show the packets or a list.",
+      "de": "Zeigen Sie die Packungen oder eine Liste.",
+      "hr": "Pokažite kutije ili popis lijekova."
+     }
+    },
+    {
+     "text": "I've got travel insurance.",
+     "reading": "",
+     "translation": {
+      "en": "I've got travel insurance.",
+      "de": "Ich habe eine Reiseversicherung.",
+      "hr": "Imam putno osiguranje."
+     }
+    },
+    {
+     "text": "Here's my European Health Insurance Card.",
+     "reading": "",
+     "translation": {
+      "en": "Here's my European Health Insurance Card.",
+      "de": "Hier ist meine Europäische Krankenversicherungskarte.",
+      "hr": "Izvolite moju europsku karticu zdravstvenog osiguranja."
+     }
+    },
+    {
+     "text": "Could I have a receipt for my insurance?",
+     "reading": "",
+     "translation": {
+      "en": "Could I have a receipt for my insurance?",
+      "de": "Könnte ich eine Rechnung für meine Versicherung bekommen?",
+      "hr": "Mogu li dobiti račun za osiguranje?"
+     }
+    },
+    {
+     "text": "Is it serious?",
+     "reading": "",
+     "translation": {
+      "en": "Is it serious?",
+      "de": "Ist es etwas Ernstes?",
+      "hr": "Je li to nešto ozbiljno?"
+     }
+    },
+    {
+     "text": "Where's the nearest hospital?",
+     "reading": "",
+     "translation": {
+      "en": "Where's the nearest hospital?",
+      "de": "Wo ist das nächste Krankenhaus?",
+      "hr": "Gdje je najbliža bolnica?"
+     }
+    },
+    {
+     "text": "What seems to be the problem?",
+     "reading": "",
+     "translation": {
+      "en": "What seems to be the problem?",
+      "de": "Was fehlt Ihnen denn?",
+      "hr": "Što vas muči?"
+     },
+     "hear": true
+    },
+    {
+     "text": "Where does it hurt?",
+     "reading": "",
+     "translation": {
+      "en": "Where does it hurt?",
+      "de": "Wo tut es weh?",
+      "hr": "Gdje vas boli?"
+     },
+     "hear": true
+    },
+    {
+     "text": "How long have you had these symptoms?",
+     "reading": "",
+     "translation": {
+      "en": "How long have you had these symptoms?",
+      "de": "Seit wann haben Sie diese Beschwerden?",
+      "hr": "Koliko dugo imate te simptome?"
+     },
+     "hear": true
+    },
+    {
+     "text": "Are you allergic to anything?",
+     "reading": "",
+     "translation": {
+      "en": "Are you allergic to anything?",
+      "de": "Sind Sie gegen etwas allergisch?",
+      "hr": "Jeste li na nešto alergični?"
+     },
+     "hear": true
+    },
+    {
+     "text": "You need to go to A&E.",
+     "reading": "",
+     "translation": {
+      "en": "You need to go to A&E.",
+      "de": "Sie müssen in die Notaufnahme.",
+      "hr": "Morate na hitni prijem."
+     },
+     "note": {
+      "en": "A&E (Accident and Emergency) is a hospital's emergency department.",
+      "de": "A&E (Accident and Emergency) ist die Notaufnahme eines Krankenhauses.",
+      "hr": "A&E (Accident and Emergency) je hitni prijem u bolnici."
+     },
+     "hear": true
+    }
+   ]
+  },
+  {
+   "id": "emergency",
+   "tip": {
+    "en": "Call 999 or 112 for the police, an ambulance, the fire brigade or the coastguard: both are free from any phone in the whole UK. For police matters that aren't urgent, such as a theft you notice later, call 101. 111 is the NHS number for urgent medical advice in England, Scotland and Wales.",
+    "de": "Rufen Sie 999 oder 112 für Polizei, Rettungswagen, Feuerwehr oder Küstenwache: Beide sind im ganzen Vereinigten Königreich von jedem Telefon aus kostenlos. Für Polizeisachen, die nicht dringend sind, etwa einen später bemerkten Diebstahl, wählen Sie 101. 111 ist die NHS-Nummer für dringende medizinische Beratung in England, Schottland und Wales.",
+    "hr": "Za policiju, hitnu pomoć, vatrogasce ili obalnu stražu nazovite 999 ili 112: oba broja besplatna su s bilo kojeg telefona u cijelom Ujedinjenom Kraljevstvu. Za policijske stvari koje nisu hitne, na primjer krađu koju ste primijetili kasnije, nazovite 101. 111 je broj NHS-a za hitan medicinski savjet u Engleskoj, Škotskoj i Walesu."
+   },
+   "phrases": [
+    {
+     "text": "Help!",
+     "reading": "",
+     "translation": {
+      "en": "Help!",
+      "de": "Hilfe!",
+      "hr": "Upomoć!"
+     }
+    },
+    {
+     "text": "Call an ambulance!",
+     "reading": "",
+     "translation": {
+      "en": "Call an ambulance!",
+      "de": "Rufen Sie einen Krankenwagen!",
+      "hr": "Zovite hitnu pomoć!"
+     }
+    },
+    {
+     "text": "Please call the police!",
+     "reading": "",
+     "translation": {
+      "en": "Please call the police!",
+      "de": "Bitte rufen Sie die Polizei!",
+      "hr": "Molim vas, zovite policiju!"
+     }
+    },
+    {
+     "text": "Fire!",
+     "reading": "",
+     "translation": {
+      "en": "Fire!",
+      "de": "Feuer!",
+      "hr": "Požar!"
+     }
+    },
+    {
+     "text": "Please call the fire brigade!",
+     "reading": "",
+     "translation": {
+      "en": "Please call the fire brigade!",
+      "de": "Bitte rufen Sie die Feuerwehr!",
+      "hr": "Molim vas, zovite vatrogasce!"
+     }
+    },
+    {
+     "text": "It's an emergency!",
+     "reading": "",
+     "translation": {
+      "en": "It's an emergency!",
+      "de": "Es ist ein Notfall!",
+      "hr": "Ovo je hitan slučaj!"
+     }
+    },
+    {
+     "text": "There's been an accident.",
+     "reading": "",
+     "translation": {
+      "en": "There's been an accident.",
+      "de": "Es hat einen Unfall gegeben.",
+      "hr": "Dogodila se nesreća."
+     }
+    },
+    {
+     "text": "Someone's hurt.",
+     "reading": "",
+     "translation": {
+      "en": "Someone's hurt.",
+      "de": "Jemand ist verletzt.",
+      "hr": "Netko je ozlijeđen."
+     }
+    },
+    {
+     "text": "I'm at 15 High Street.",
+     "reading": "",
+     "translation": {
+      "en": "I'm at 15 High Street.",
+      "de": "Ich bin in der High Street 15.",
+      "hr": "Nalazim se na adresi 15 High Street."
+     }
+    },
+    {
+     "text": "I've lost my passport.",
+     "reading": "",
+     "translation": {
+      "en": "I've lost my passport.",
+      "de": "Ich habe meinen Reisepass verloren.",
+      "hr": "Izgubio/izgubila sam putovnicu."
+     }
+    },
+    {
+     "text": "I've lost my phone.",
+     "reading": "",
+     "translation": {
+      "en": "I've lost my phone.",
+      "de": "Ich habe mein Handy verloren.",
+      "hr": "Izgubio/izgubila sam mobitel."
+     }
+    },
+    {
+     "text": "My bag has been stolen.",
+     "reading": "",
+     "translation": {
+      "en": "My bag has been stolen.",
+      "de": "Meine Tasche wurde gestohlen.",
+      "hr": "Ukrali su mi torbu."
+     }
+    },
+    {
+     "text": "Someone stole my wallet.",
+     "reading": "",
+     "translation": {
+      "en": "Someone stole my wallet.",
+      "de": "Jemand hat mir die Geldbörse gestohlen.",
+      "hr": "Netko mi je ukrao novčanik."
+     }
+    },
+    {
+     "text": "Where's the nearest police station?",
+     "reading": "",
+     "translation": {
+      "en": "Where's the nearest police station?",
+      "de": "Wo ist die nächste Polizeiwache?",
+      "hr": "Gdje je najbliža policijska postaja?"
+     }
+    },
+    {
+     "text": "I'd like to report a theft.",
+     "reading": "",
+     "translation": {
+      "en": "I'd like to report a theft.",
+      "de": "Ich möchte einen Diebstahl anzeigen.",
+      "hr": "Želim prijaviti krađu."
+     }
+    },
+    {
+     "text": "I left my bag on the train.",
+     "reading": "",
+     "translation": {
+      "en": "I left my bag on the train.",
+      "de": "Ich habe meine Tasche im Zug liegen lassen.",
+      "hr": "Ostavio/ostavila sam torbu u vlaku."
+     },
+     "note": {
+      "en": "Ask for lost property.",
+      "de": "Fragen Sie nach lost property (Fundbüro).",
+      "hr": "Pitajte za lost property (ured za izgubljene stvari)."
+     }
+    },
+    {
+     "text": "I need to cancel my bank card.",
+     "reading": "",
+     "translation": {
+      "en": "I need to cancel my bank card.",
+      "de": "Ich muss meine Bankkarte sperren lassen.",
+      "hr": "Moram blokirati bankovnu karticu."
+     }
+    },
+    {
+     "text": "Where's the Croatian embassy?",
+     "reading": "",
+     "translation": {
+      "en": "Where's the Croatian embassy?",
+      "de": "Wo ist die kroatische Botschaft?",
+      "hr": "Gdje je hrvatsko veleposlanstvo?"
+     },
+     "note": {
+      "en": "Or: the German embassy / the Austrian embassy.",
+      "de": "Oder: the German embassy (deutsche) / the Austrian embassy (österreichische).",
+      "hr": "Ili: the German embassy (njemačko) / the Austrian embassy (austrijsko)."
+     }
+    },
+    {
+     "text": "I need an interpreter.",
+     "reading": "",
+     "translation": {
+      "en": "I need an interpreter.",
+      "de": "Ich brauche einen Dolmetscher.",
+      "hr": "Trebam prevoditelja."
+     }
+    },
+    {
+     "text": "Leave me alone!",
+     "reading": "",
+     "translation": {
+      "en": "Leave me alone!",
+      "de": "Lassen Sie mich in Ruhe!",
+      "hr": "Ostavite me na miru!"
+     }
+    },
+    {
+     "text": "Emergency, which service?",
+     "reading": "",
+     "translation": {
+      "en": "Emergency, which service?",
+      "de": "Notruf, welcher Dienst?",
+      "hr": "Hitna služba, koju službu trebate?"
+     },
+     "note": {
+      "en": "Answer: police, ambulance, fire or coastguard.",
+      "de": "Antworten Sie: police, ambulance, fire oder coastguard.",
+      "hr": "Odgovorite: police, ambulance, fire ili coastguard."
+     },
+     "hear": true
+    },
+    {
+     "text": "What's happened?",
+     "reading": "",
+     "translation": {
+      "en": "What's happened?",
+      "de": "Was ist passiert?",
+      "hr": "Što se dogodilo?"
+     },
+     "hear": true
+    },
+    {
+     "text": "Where are you exactly?",
+     "reading": "",
+     "translation": {
+      "en": "Where are you exactly?",
+      "de": "Wo sind Sie genau?",
+      "hr": "Gdje se točno nalazite?"
+     },
+     "hear": true
+    },
+    {
+     "text": "Can you describe him?",
+     "reading": "",
+     "translation": {
+      "en": "Can you describe him?",
+      "de": "Können Sie ihn beschreiben?",
+      "hr": "Možete li ga opisati?"
+     },
+     "hear": true
+    },
+    {
+     "text": "When did you last have it?",
+     "reading": "",
+     "translation": {
+      "en": "When did you last have it?",
+      "de": "Wann hatten Sie es zuletzt?",
+      "hr": "Kad ste ga zadnji put imali?"
+     },
+     "hear": true
+    }
+   ]
+  },
+  {
+   "id": "phone",
+   "tip": {
+    "en": "The EU roaming rules don't cover the UK, so check your tariff before you go; a UK SIM or eSIM with data is cheap. Plugs have three rectangular pins (type G) and the voltage is 230 V, so an adapter is enough. Sockets have a small switch: turn it on, or your phone won't charge.",
+    "de": "Die EU-Roamingregeln gelten im Vereinigten Königreich nicht, prüfen Sie also vorher Ihren Tarif; eine britische SIM oder eSIM mit Daten ist günstig. Stecker haben drei rechteckige Stifte (Typ G), die Spannung ist 230 V, ein Adapter genügt. Steckdosen haben einen kleinen Schalter: Schalten Sie ihn ein, sonst lädt das Handy nicht.",
+    "hr": "Pravila EU-a o roamingu ne vrijede u Ujedinjenom Kraljevstvu, pa prije puta provjerite svoju tarifu; britanska SIM ili eSIM kartica s podacima je jeftina. Utikači imaju tri pravokutna zatika (tip G), a napon je 230 V, pa je dovoljan adapter. Utičnice imaju mali prekidač: uključite ga, inače se mobitel neće puniti."
+   },
+   "phrases": [
+    {
+     "text": "I'd like a SIM card with data, please.",
+     "reading": "",
+     "translation": {
+      "en": "I'd like a SIM card with data, please.",
+      "de": "Ich hätte gern eine SIM-Karte mit Daten, bitte.",
+      "hr": "Htio/htjela bih SIM karticu s podacima, molim."
+     }
+    },
+    {
+     "text": "Can I get an eSIM?",
+     "reading": "",
+     "translation": {
+      "en": "Can I get an eSIM?",
+      "de": "Kann ich eine eSIM bekommen?",
+      "hr": "Mogu li dobiti eSIM?"
+     }
+    },
+    {
+     "text": "How much data do I get?",
+     "reading": "",
+     "translation": {
+      "en": "How much data do I get?",
+      "de": "Wie viel Datenvolumen bekomme ich?",
+      "hr": "Koliko podataka dobivam?"
+     }
+    },
+    {
+     "text": "How long is it valid for?",
+     "reading": "",
+     "translation": {
+      "en": "How long is it valid for?",
+      "de": "Wie lange ist sie gültig?",
+      "hr": "Koliko dugo vrijedi?"
+     }
+    },
+    {
+     "text": "I'd like to top up my phone.",
+     "reading": "",
+     "translation": {
+      "en": "I'd like to top up my phone.",
+      "de": "Ich möchte mein Guthaben aufladen.",
+      "hr": "Htio/htjela bih nadoplatiti bon."
+     }
+    },
+    {
+     "text": "Is there Wi-Fi here?",
+     "reading": "",
+     "translation": {
+      "en": "Is there Wi-Fi here?",
+      "de": "Gibt es hier WLAN?",
+      "hr": "Ima li ovdje Wi-Fi?"
+     }
+    },
+    {
+     "text": "What's the Wi-Fi password?",
+     "reading": "",
+     "translation": {
+      "en": "What's the Wi-Fi password?",
+      "de": "Wie ist das WLAN-Passwort?",
+      "hr": "Koja je lozinka za Wi-Fi?"
+     }
+    },
+    {
+     "text": "The Wi-Fi isn't working.",
+     "reading": "",
+     "translation": {
+      "en": "The Wi-Fi isn't working.",
+      "de": "Das WLAN funktioniert nicht.",
+      "hr": "Wi-Fi ne radi."
+     }
+    },
+    {
+     "text": "Can I charge my phone here?",
+     "reading": "",
+     "translation": {
+      "en": "Can I charge my phone here?",
+      "de": "Kann ich hier mein Handy aufladen?",
+      "hr": "Mogu li ovdje napuniti mobitel?"
+     }
+    },
+    {
+     "text": "Have you got an adapter for a European plug?",
+     "reading": "",
+     "translation": {
+      "en": "Have you got an adapter for a European plug?",
+      "de": "Haben Sie einen Adapter für einen europäischen Stecker?",
+      "hr": "Imate li adapter za europski utikač?"
+     }
+    },
+    {
+     "text": "My phone's got no signal.",
+     "reading": "",
+     "translation": {
+      "en": "My phone's got no signal.",
+      "de": "Mein Handy hat keinen Empfang.",
+      "hr": "Mobitel mi nema signala."
+     }
+    },
+    {
+     "text": "My battery's nearly dead.",
+     "reading": "",
+     "translation": {
+      "en": "My battery's nearly dead.",
+      "de": "Mein Akku ist fast leer.",
+      "hr": "Baterija mi je skoro prazna."
+     }
+    },
+    {
+     "text": "Could you call a taxi for me, please?",
+     "reading": "",
+     "translation": {
+      "en": "Could you call a taxi for me, please?",
+      "de": "Könnten Sie mir bitte ein Taxi rufen?",
+      "hr": "Možete li mi pozvati taksi, molim vas?"
+     }
+    },
+    {
+     "text": "Could I use your phone, please? It's urgent.",
+     "reading": "",
+     "translation": {
+      "en": "Could I use your phone, please? It's urgent.",
+      "de": "Könnte ich bitte Ihr Telefon benutzen? Es ist dringend.",
+      "hr": "Mogu li se, molim vas, poslužiti vašim telefonom? Hitno je."
+     }
+    },
+    {
+     "text": "Hello, I'm calling about my booking for tonight.",
+     "reading": "",
+     "translation": {
+      "en": "Hello, I'm calling about my booking for tonight.",
+      "de": "Hallo, ich rufe wegen meiner Buchung für heute Abend an.",
+      "hr": "Dobar dan, zovem u vezi sa svojom rezervacijom za večeras."
+     }
+    },
+    {
+     "text": "Sorry, you're breaking up.",
+     "reading": "",
+     "translation": {
+      "en": "Sorry, you're breaking up.",
+      "de": "Entschuldigung, die Verbindung ist schlecht.",
+      "hr": "Oprostite, veza se prekida."
+     }
+    },
+    {
+     "text": "Could you spell that, please?",
+     "reading": "",
+     "translation": {
+      "en": "Could you spell that, please?",
+      "de": "Könnten Sie das bitte buchstabieren?",
+      "hr": "Možete li mi to reći slovo po slovo, molim?"
+     }
+    },
+    {
+     "text": "Shall I call you a taxi?",
+     "reading": "",
+     "translation": {
+      "en": "Shall I call you a taxi?",
+      "de": "Soll ich Ihnen ein Taxi rufen?",
+      "hr": "Da vam pozovem taksi?"
+     },
+     "hear": true
+    },
+    {
+     "text": "You have to switch the socket on.",
+     "reading": "",
+     "translation": {
+      "en": "You have to switch the socket on.",
+      "de": "Sie müssen die Steckdose einschalten.",
+      "hr": "Morate uključiti utičnicu."
+     },
+     "hear": true
+    },
+    {
+     "text": "The password's on the receipt.",
+     "reading": "",
+     "translation": {
+      "en": "The password's on the receipt.",
+      "de": "Das Passwort steht auf dem Kassenbon.",
+      "hr": "Lozinka je na računu."
+     },
+     "hear": true
+    },
+    {
+     "text": "Can I take a message?",
+     "reading": "",
+     "translation": {
+      "en": "Can I take a message?",
+      "de": "Kann ich etwas ausrichten?",
+      "hr": "Želite li ostaviti poruku?"
+     },
+     "hear": true
+    }
+   ]
+  },
+  {
+   "id": "problems",
+   "tip": {
+    "en": "Complain politely: start with 'Sorry' or 'I'm afraid', then ask with 'Could you...?'. If your train is late, you can claim part of the fare back online (Delay Repay), from 15 or 30 minutes, depending on the company. Keep the receipt: faulty goods can be returned for a refund within 30 days.",
+    "de": "Beschweren Sie sich höflich: Beginnen Sie mit 'Sorry' oder 'I'm afraid' und bitten Sie dann mit 'Could you...?'. Hat Ihr Zug Verspätung, bekommen Sie online einen Teil des Fahrpreises zurück (Delay Repay), je nach Unternehmen ab 15 oder 30 Minuten. Heben Sie den Kassenbon auf: Fehlerhafte Ware kann man innerhalb von 30 Tagen gegen Erstattung zurückgeben.",
+    "hr": "Žalite se pristojno: počnite sa 'Sorry' ili 'I'm afraid', a zatim zamolite s 'Could you...?'. Ako vam vlak kasni, dio cijene karte možete zatražiti natrag putem interneta (Delay Repay), ovisno o prijevozniku od 15 ili 30 minuta. Sačuvajte račun: neispravnu robu možete vratiti uz povrat novca u roku od 30 dana."
+   },
+   "phrases": [
+    {
+     "text": "Sorry to bother you, but this isn't what I ordered.",
+     "reading": "",
+     "translation": {
+      "en": "Sorry to bother you, but this isn't what I ordered.",
+      "de": "Entschuldigen Sie die Störung, aber das habe ich nicht bestellt.",
+      "hr": "Oprostite što smetam, ali ovo nisam naručio/naručila."
+     }
+    },
+    {
+     "text": "Sorry, my food is cold.",
+     "reading": "",
+     "translation": {
+      "en": "Sorry, my food is cold.",
+      "de": "Entschuldigung, mein Essen ist kalt.",
+      "hr": "Oprostite, jelo mi je hladno."
+     }
+    },
+    {
+     "text": "I'm afraid there's a mistake on the bill.",
+     "reading": "",
+     "translation": {
+      "en": "I'm afraid there's a mistake on the bill.",
+      "de": "Ich fürchte, auf der Rechnung ist ein Fehler.",
+      "hr": "Bojim se da je na računu pogreška."
+     }
+    },
+    {
+     "text": "Would you mind checking it again?",
+     "reading": "",
+     "translation": {
+      "en": "Would you mind checking it again?",
+      "de": "Würden Sie das bitte noch einmal prüfen?",
+      "hr": "Biste li to, molim vas, ponovno provjerili?"
+     }
+    },
+    {
+     "text": "Is the train to Leeds delayed?",
+     "reading": "",
+     "translation": {
+      "en": "Is the train to Leeds delayed?",
+      "de": "Hat der Zug nach Leeds Verspätung?",
+      "hr": "Kasni li vlak za Leeds?"
+     }
+    },
+    {
+     "text": "My train has been cancelled. What should I do?",
+     "reading": "",
+     "translation": {
+      "en": "My train has been cancelled. What should I do?",
+      "de": "Mein Zug ist ausgefallen. Was soll ich tun?",
+      "hr": "Vlak mi je otkazan. Što da radim?"
+     }
+    },
+    {
+     "text": "I missed my connection because of the delay.",
+     "reading": "",
+     "translation": {
+      "en": "I missed my connection because of the delay.",
+      "de": "Ich habe wegen der Verspätung meinen Anschluss verpasst.",
+      "hr": "Zbog kašnjenja sam propustio/propustila vezu."
+     }
+    },
+    {
+     "text": "Can I use this ticket on the next train?",
+     "reading": "",
+     "translation": {
+      "en": "Can I use this ticket on the next train?",
+      "de": "Kann ich mit dieser Fahrkarte den nächsten Zug nehmen?",
+      "hr": "Mogu li s ovom kartom ići sljedećim vlakom?"
+     }
+    },
+    {
+     "text": "My flight was cancelled.",
+     "reading": "",
+     "translation": {
+      "en": "My flight was cancelled.",
+      "de": "Mein Flug wurde gestrichen.",
+      "hr": "Moj let je otkazan."
+     }
+    },
+    {
+     "text": "The room is too noisy. Could I change rooms?",
+     "reading": "",
+     "translation": {
+      "en": "The room is too noisy. Could I change rooms?",
+      "de": "Das Zimmer ist zu laut. Könnte ich ein anderes Zimmer bekommen?",
+      "hr": "U sobi je prebučno. Mogu li dobiti drugu sobu?"
+     }
+    },
+    {
+     "text": "I'd like to change my booking.",
+     "reading": "",
+     "translation": {
+      "en": "I'd like to change my booking.",
+      "de": "Ich möchte meine Buchung ändern.",
+      "hr": "Htio/htjela bih promijeniti rezervaciju."
+     }
+    },
+    {
+     "text": "I'd like to cancel my booking.",
+     "reading": "",
+     "translation": {
+      "en": "I'd like to cancel my booking.",
+      "de": "Ich möchte meine Buchung stornieren.",
+      "hr": "Htio/htjela bih otkazati rezervaciju."
+     }
+    },
+    {
+     "text": "Would it be possible to stay one more night?",
+     "reading": "",
+     "translation": {
+      "en": "Would it be possible to stay one more night?",
+      "de": "Wäre es möglich, noch eine Nacht zu bleiben?",
+      "hr": "Bi li bilo moguće ostati još jednu noć?"
+     }
+    },
+    {
+     "text": "Could we have a late check-out?",
+     "reading": "",
+     "translation": {
+      "en": "Could we have a late check-out?",
+      "de": "Könnten wir später auschecken?",
+      "hr": "Možemo li se odjaviti kasnije?"
+     }
+    },
+    {
+     "text": "It was broken when I bought it.",
+     "reading": "",
+     "translation": {
+      "en": "It was broken when I bought it.",
+      "de": "Es war schon kaputt, als ich es gekauft habe.",
+      "hr": "Bilo je pokvareno već kad sam to kupio/kupila."
+     }
+    },
+    {
+     "text": "Could I have a refund, please?",
+     "reading": "",
+     "translation": {
+      "en": "Could I have a refund, please?",
+      "de": "Könnte ich bitte mein Geld zurückbekommen?",
+      "hr": "Mogu li dobiti povrat novca, molim?"
+     }
+    },
+    {
+     "text": "The ticket machine is out of order.",
+     "reading": "",
+     "translation": {
+      "en": "The ticket machine is out of order.",
+      "de": "Der Fahrkartenautomat ist außer Betrieb.",
+      "hr": "Automat za karte ne radi."
+     }
+    },
+    {
+     "text": "Could I speak to the manager, please?",
+     "reading": "",
+     "translation": {
+      "en": "Could I speak to the manager, please?",
+      "de": "Könnte ich bitte mit dem Geschäftsführer sprechen?",
+      "hr": "Mogu li razgovarati s voditeljem, molim?"
+     }
+    },
+    {
+     "text": "I do apologise.",
+     "reading": "",
+     "translation": {
+      "en": "I do apologise.",
+      "de": "Das tut mir wirklich leid.",
+      "hr": "Iskreno se ispričavam."
+     },
+     "hear": true
+    },
+    {
+     "text": "We apologise for the delay to this service.",
+     "reading": "",
+     "translation": {
+      "en": "We apologise for the delay to this service.",
+      "de": "Wir entschuldigen uns für die Verspätung dieses Zuges.",
+      "hr": "Ispričavamo se zbog kašnjenja ovog vlaka."
+     },
+     "hear": true
+    },
+    {
+     "text": "A replacement bus service is running.",
+     "reading": "",
+     "translation": {
+      "en": "A replacement bus service is running.",
+      "de": "Es fährt ein Ersatzbus.",
+      "hr": "Vozi zamjenski autobus."
+     },
+     "hear": true
+    },
+    {
+     "text": "Have you got the receipt?",
+     "reading": "",
+     "translation": {
+      "en": "Have you got the receipt?",
+      "de": "Haben Sie den Kassenbon?",
+      "hr": "Imate li račun?"
+     },
+     "hear": true
+    },
+    {
+     "text": "Sorry about that, I'll sort it out.",
+     "reading": "",
+     "translation": {
+      "en": "Sorry about that, I'll sort it out.",
+      "de": "Entschuldigung, ich kümmere mich darum.",
+      "hr": "Oprostite zbog toga, riješit ću to."
+     },
+     "hear": true
+    }
+   ]
+  }
+ ]
+}

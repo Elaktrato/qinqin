@@ -32,9 +32,9 @@ The server installs these beside the base courses (`<language>-<name>` packs, CC
 and reviewed by agents acting as native teachers, not yet by a person:
 
 - **Travel** (`zh-travel`, `ja-travel`, `de-travel`, `ru-travel`, `pt-travel`, `es-travel`, `ko-travel`, `lt-travel`,
-  `ms-travel`): 12 units from the airport and tickets to the café, shopping, small talk, the pharmacy, lost things and
+  `ms-travel`, `fr-travel`, `it-travel`, `en-travel`): 12 units from the airport and tickets to the café, shopping, small talk, the pharmacy, lost things and
   complaints, each with local tips, the words of the scene, sentences to build and a short dialogue.
-- **Culture** (A2–B1; the same nine languages): greetings and names, politeness, visiting a home, the table, family,
+- **Culture** (A2–B1; the same twelve languages): greetings and names, politeness, visiting a home, the table, family,
   school and work, gestures and superstitions, free time, the year, regions and dialects, things everyone knows and
   life today, each with notes, the words of the topic, sentences to build and a short reading text.
 - **Business and work** (A2–B1): **Business Chinese** (`zh-business`: meetings, WeChat and email, figures,
@@ -47,8 +47,8 @@ and reviewed by agents acting as native teachers, not yet by a person:
   tough guys talk in manga, anime and games, beside what a real person says) and **Number wordplay** (`ja-goroawase`,
   語呂合わせ: 4649 よろしく, phone numbers, pager codes and the mnemonics for history dates).
 
-They are explained in English; the Spanish, Korean, Portuguese and Russian ones also in German, the German ones also in
-Croatian. A specialised course can name the exact dictionary entry of a word and the meaning its lessons show
+They are explained in English; the Spanish, Korean, Portuguese, Russian, French and Italian ones also in German, the
+German ones also in Croatian, the English ones (British English, set in the United Kingdom) also in German and Croatian. A specialised course can name the exact dictionary entry of a word and the meaning its lessons show
 (Korean 약 is medicine, not anger; Portuguese *talão* is a receipt, not a heel).
 
 ## The phrasebook
@@ -60,7 +60,7 @@ a phrase in any situation by its text, its reading or its meaning.
 
 A situation shows a short local tip, the phrases **You say** and the phrases **You may hear** (the waiter's question,
 the pharmacist's answer). Each phrase has its reading (as your reading setting shows it), its meaning in your interface
-language (English where there is none), a play button and a **Show this** button. Show this fills the screen with the
+language (English where there is none; none in the English phrasebook unless your interface language is German or Croatian), a play button and a **Show this** button. Show this fills the screen with the
 phrase in large type for the person you talk to, keeps the screen awake, and steps through the situation with the
 arrows.
 
@@ -70,7 +70,7 @@ play with the read-aloud voices (the natural voice where the server offers it fo
 audio of its phrases on the device, so they play in that voice offline too; **Remove audio** deletes it again. The
 audio stays on the device when you sign out.
 
-There is one phrasebook for each of Chinese, Japanese, German, Russian, Portuguese, Spanish, Korean, Lithuanian and Malay (`<language>-phrasebook`, CC BY-SA 4.0), written for this project from the
+There is one phrasebook for each of Chinese, Japanese, German, Russian, Portuguese, Spanish, Korean, Lithuanian, Malay, French, Italian and English (`<language>-phrasebook`, CC BY-SA 4.0), written for this project from the
 travel courses' phrases and reviewed by agents acting as native-speaker teachers. Its format is in
 [Data pack format](Data-pack-format) and `docs/contracts/phrasebooks/`.
 
