@@ -95,7 +95,7 @@ func TestWords(t *testing.T) {
 	if s := words["sidewalk|noun"]; s.Attrs["variety"] != varietyUS || s.Readings[0].Value != "/ˈsaɪdwɔːk/" {
 		t.Errorf("sidewalk %+v", s)
 	}
-	// "(formal in US, Canada)" names the register there, not a word only America uses: no variety (good evening).
+	// "(generally formal in US, Canada)", tagged only "Canada" as on Wiktionary, names the register there, not a word only America uses: no variety (good evening).
 	if g := words["good evening|interjection"]; g.Attrs["variety"] != "" {
 		t.Errorf("good evening: a register label in the US is no American word: %+v", g)
 	}
