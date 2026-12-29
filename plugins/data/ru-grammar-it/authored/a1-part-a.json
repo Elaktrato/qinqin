@@ -1,0 +1,2194 @@
+{
+  "level": {
+    "id": "a1"
+  },
+  "rows": [
+    {
+      "row": 1,
+      "label": "Genere dei sostantivi: он, она, оно",
+      "lesson": {
+        "id": "a1-gender",
+        "level": "a1",
+        "title": "Il genere dei sostantivi: он, она́, оно́",
+        "summary": "Ogni sostantivo russo che ha un singolare è maschile, femminile o neutro, e di solito lo capisci dalla desinenza. Il genere ti serve per scegliere он, она́ o оно́, anche quando parli di cose.",
+        "pattern": [
+          "он: стол, музе́й (consonante, -й)",
+          "она́: ма́ма, ку́хня (-а, -я); оно́: окно́, мо́ре (-о, -е)",
+          "-ь: слова́рь (он), тетра́дь (она́); па́па, дя́дя: он"
+        ],
+        "body": [
+          "Ogni sostantivo russo che ha un singolare è maschile, femminile o neutro: oltre al maschile e al femminile che conosci dall’italiano, c’è un terzo genere, il neutro. Il genere decide quale pronome usi per «lui», «lei» o una cosa, e più avanti decide anche le desinenze degli aggettivi e dei verbi al passato. Il russo non ha articoli che mostrino il genere, ma di solito lo vedi dall’ultima lettera della forma del dizionario. Una consonante o -й indica il maschile: стол (tavolo), дом (casa), музе́й (museo). La desinenza -а o -я indica il femminile: ма́ма (mamma), кни́га (libro), ку́хня (cucina). La desinenza -о o -е indica il neutro: окно́ (finestra), мо́ре (mare), пла́тье (vestito). Attenzione: in italiano una parola in -o fa pensare al maschile, ma in russo -о è la desinenza tipica del neutro. Impara subito tre eccezioni frequenti: и́мя (nome) e вре́мя (tempo) finiscono in -я ma sono neutri (оно́), e ко́фе (caffè) nel russo standard è maschile (он).",
+          "I sostantivi in -ь (il segno molle) possono essere maschili o femminili, e la desinenza non ti dice quale. Imparali insieme al pronome: слова́рь (dizionario) è он, ma тетра́дь (quaderno) e дверь (porta) sono она́. In russo il pronome per una cosa segue il genere del sostantivo, come in italiano dici «eccolo» per il tavolo ed «eccola» per la porta. Però il genere russo spesso non coincide con quello italiano: кни́га è femminile anche se «libro» è maschile, e окно́ è neutro anche se «finestra» è femminile. Segui sempre la parola russa, mai quella italiana: стол è он, кни́га è она́, e solo un sostantivo neutro come окно́ è оно́. Где стол? Вот он. (Dov’è il tavolo? Eccolo.)",
+          "Quando un sostantivo indica un uomo, conta il significato, non la desinenza. Па́па (papà), дя́дя (zio) e i diminutivi di uso quotidiano dei nomi maschili, come Ми́ша (da Михаи́л) e Ко́ля (da Никола́й), finiscono in -а o -я, ma sono maschili, quindi dici он: Где па́па? Вот он. (Dov’è papà? Eccolo.) Lo stesso vale per мужчи́на (uomo). Succede anche in italiano con parole come «il poeta» o «il papa». Questo è l’esempio a cui fare attenzione: la desinenza sembra femminile, ma un papà è un uomo, quindi она́ sarebbe sbagliato."
+        ],
+        "examples": [
+          {
+            "id": "a1-gender-1",
+            "text": "Где стол? Вот он.",
+            "reading": "Где стол? Вот он.",
+            "translation": "Dov’è il tavolo? Eccolo.",
+            "focus": "он",
+            "distractors": [
+              "она",
+              "оно"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-gender-2",
+            "text": "Где мама? Вот она.",
+            "reading": "Где ма́ма? Вот она́.",
+            "translation": "Dov’è la mamma? Eccola.",
+            "focus": "она",
+            "distractors": [
+              "он",
+              "оно"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-gender-3",
+            "text": "Где окно? Вот оно.",
+            "reading": "Где окно́? Вот оно́.",
+            "translation": "Dov’è la finestra? Eccola.",
+            "focus": "оно",
+            "distractors": [
+              "он",
+              "она"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-gender-4",
+            "text": "Где словарь? Вот он.",
+            "reading": "Где слова́рь? Вот он.",
+            "translation": "Dov’è il dizionario? Eccolo.",
+            "focus": "он",
+            "distractors": [
+              "она",
+              "оно"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-gender-5",
+            "text": "Где тетрадь? Вот она.",
+            "reading": "Где тетра́дь? Вот она́.",
+            "translation": "Dov’è il quaderno? Eccolo.",
+            "focus": "она",
+            "distractors": [
+              "он",
+              "оно"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-gender-6",
+            "text": "Где платье? Вот оно.",
+            "reading": "Где пла́тье? Вот оно́.",
+            "translation": "Dov’è il vestito? Eccolo.",
+            "focus": "оно",
+            "distractors": [
+              "он",
+              "она"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-gender-7",
+            "text": "Где папа? Вот он.",
+            "reading": "Где па́па? Вот он.",
+            "translation": "Dov’è papà? Eccolo.",
+            "focus": "он",
+            "distractors": [
+              "она",
+              "оно"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 2,
+      "label": "Это e il verbo «essere» sottinteso",
+      "lesson": {
+        "id": "a1-eto",
+        "level": "a1",
+        "title": "Э́то e il verbo «essere» sottinteso: Э́то мой брат",
+        "summary": "Usa э́то per indicare qualcosa: Э́то мой брат (Questo è mio fratello). Al presente il russo di solito non usa il verbo «essere» e non ha articoli, quindi metti semplicemente le parole una accanto all’altra.",
+        "pattern": [
+          "Э́то + sostantivo: Э́то дом. Э́то кни́ги.",
+          "Кто э́то? (persone, animali) Что э́то? (cose)",
+          "sostantivo — sostantivo: Москва́ — столи́ца. pronome + sostantivo: Он врач."
+        ],
+        "body": [
+          "Э́то indica qualcosa e gli dà un nome. Significa «questo è», «quello è», «questi sono» o «quelli sono», e in questo uso non cambia mai: Э́то стол. (Questo è un tavolo.) Э́то ма́ма. (Questa è la mamma.) Э́то кни́ги. (Questi sono libri.) (Più avanti incontrerai э́тот, э́та, э́то, э́ти, che significano «questo», «questa», «questi» davanti a un sostantivo, come in э́та кни́га, «questo libro». È un altro uso.) Per fare una domanda metti davanti кто o что: Кто э́то? (Chi è?) Что э́то? (Che cos’è?) La risposta comincia di nuovo con э́то: Что э́то? Э́то слова́рь. (Che cos’è? È un dizionario.)",
+          "Al presente il russo non usa le forme di «essere» (sono, sei, è...). Он врач significa «È medico» e Я студе́нт significa «Sono studente». Nota che il russo dice il pronome (он, я), che in italiano di solito si omette. Non ci sono nemmeno articoli: né «il», né «un». Дом può essere «una casa» o «la casa», e lo capisci dalla situazione. Quindi non cercare una parola russa per «è»: metti le due parti una accanto all’altra. Nello scritto, quando tutte e due le parti sono sostantivi, al posto di «è» si mette una lineetta: Москва́ — столи́ца. (Mosca è la capitale.) Мой брат — врач. (Mio fratello è medico.) Dopo un pronome e dopo э́то di solito la lineetta non c’è: Он врач. Э́то мой брат.",
+          "Attenzione a кто e что. Il russo usa кто per le persone e anche per gli animali, e что solo per le cose. Quindi, se chiedi di una persona, devi dire Кто э́то? Э́то Ива́н. (Chi è? È Ivan.) Questo è il primo esempio a cui fare attenzione: Что э́то? farebbe pensare che Ivan sia un oggetto. Anche per un gatto o un cane si dice Кто э́то?, mentre in italiano per un animale si sente spesso «Che cos’è?»: Кто э́то? Э́то Му́рка, на́ша ко́шка. (Chi è? È Murka, la nostra gatta.) Questo è il secondo esempio a cui fare attenzione."
+        ],
+        "examples": [
+          {
+            "id": "a1-eto-1",
+            "text": "Что это? Это книга.",
+            "reading": "Что э́то? Э́то кни́га.",
+            "translation": "Che cos’è? È un libro.",
+            "focus": "Что",
+            "distractors": [
+              "Кто",
+              "Где"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-eto-2",
+            "text": "Кто это? Это Мурка, наша кошка.",
+            "reading": "Кто э́то? Э́то Му́рка, на́ша ко́шка.",
+            "translation": "Chi è? È Murka, la nostra gatta.",
+            "focus": "Кто",
+            "distractors": [
+              "Что",
+              "Где"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-eto-3",
+            "text": "Это мой брат. Он студент.",
+            "reading": "Э́то мой брат. Он студе́нт.",
+            "translation": "Questo è mio fratello. È studente.",
+            "focus": "Это",
+            "distractors": [
+              "Эта",
+              "Эти"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-eto-4",
+            "text": "Мама, кто это? Это Ольга.",
+            "reading": "Ма́ма, кто э́то? Э́то О́льга.",
+            "translation": "Mamma, chi è? È Olga.",
+            "focus": "кто",
+            "distractors": [
+              "что",
+              "где"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-eto-5",
+            "text": "Папа, что это? Это словарь.",
+            "reading": "Па́па, что э́то? Э́то слова́рь.",
+            "translation": "Papà, che cos’è? È un dizionario.",
+            "focus": "что",
+            "distractors": [
+              "кто",
+              "где"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-eto-6",
+            "text": "Кто это? Это Иван.",
+            "reading": "Кто э́то? Э́то Ива́н.",
+            "translation": "Chi è? È Ivan.",
+            "focus": "Кто",
+            "distractors": [
+              "Что",
+              "Где"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "это",
+          "кто",
+          "что"
+        ]
+      }
+    },
+    {
+      "row": 3,
+      "label": "Pronomi personali; ты e Вы",
+      "lesson": {
+        "id": "a1-pronouns",
+        "level": "a1",
+        "title": "I pronomi personali: я, ты, он, она́, оно́, мы, вы, они́; ты e Вы",
+        "summary": "Il russo ha otto pronomi personali (я, ты, он, она́, оно́, мы, вы, они́). Usa ты con una persona che conosci bene e вы con una persona a cui dai del Lei (in questo corso scritto Вы); вы è anche il «voi» per due o più persone.",
+        "pattern": [
+          "я, ты, он, она́, оно́ / мы, вы, они́",
+          "ты: una persona che conosci bene; Вы: una persona, in modo formale (come Lei)",
+          "вы: due o più persone (come voi)"
+        ],
+        "body": [
+          "Ecco i pronomi personali russi: я (io), ты (tu), он (lui), она́ (lei), оно́ (per un sostantivo neutro come окно́), мы (noi), вы (voi, oppure Lei di cortesia), они́ (loro). Я si scrive con la minuscola, tranne a inizio frase. Он e она́ si usano anche per le cose, quando sostituiscono un sostantivo maschile o femminile: Где кни́га? Вот она́. (Dov’è il libro? Eccolo.) Qui l’italiano dice «eccolo», perché «libro» è maschile, ma кни́га è femminile. Они́ vale per tutti i plurali, persone o cose, senza distinzione di genere. A differenza dell’italiano, in russo il pronome soggetto di solito si dice: Ты студе́нт? (Sei studente?)",
+          "Come in italiano, puoi dare del tu o del Lei. Usa ты con una persona che conosci bene: familiari, amici, bambini e coetanei, quando loro lo usano con te. Usa Вы con una persona che non conosci bene, con chi è più anziano o ha un ruolo più alto, con un insegnante, un medico, un commesso o un collega a cui ti rivolgi con nome e patronimico (un secondo nome formato dal nome del padre), come А́нна Петро́вна. Passare al ты troppo presto sembra scortese, quindi se non sei sicuro comincia con Вы e lascia che sia l’altro a proporre il ты. Di solito il saluto va con la scelta: Приве́т (ciao) con ты, Здра́вствуйте (buongiorno) con Вы. Nelle lettere e nelle e-mail a una sola persona i russi scrivono spesso Вы con la maiuscola come segno di rispetto; nelle lettere formali è d’obbligo, ma nelle chat molti scrivono вы minuscolo. In questo corso scriviamo Вы con la maiuscola anche nei dialoghi, così vedi subito che indica una persona sola, in modo formale. Nei libri i dialoghi hanno di solito вы minuscolo. Ecco la grande differenza con l’italiano: il Lei vuole il verbo alla terza persona singolare, mentre Вы vuole sempre il verbo alla seconda persona plurale, come il «voi» di cortesia di una volta, anche per una persona sola: Вы зна́ете? (Lei sa?) Però un sostantivo dopo Вы resta al singolare se parli con una persona: Вы врач? (Lei è medico?)",
+          "Вы ha un secondo compito: è anche il «voi» per due o più persone, anche amici stretti o i tuoi figli. In questo caso si scrive con la minuscola. In Ма́ша, Ива́н, вы брат и сестра́? (Maša, Ivan, siete fratello e sorella?) parli con due persone, quindi ты è sbagliato, per quanto bene tu le conosca. Ricorda la regola: un amico, ты; un estraneo, Вы; due o più persone, вы."
+        ],
+        "examples": [
+          {
+            "id": "a1-pronouns-1",
+            "text": "Где Анна и Иван? Вот они.",
+            "reading": "Где А́нна и Ива́н? Вот они́.",
+            "translation": "Dove sono Anna e Ivan? Eccoli.",
+            "focus": "они",
+            "distractors": [
+              "он",
+              "она"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-pronouns-2",
+            "text": "Где книга? Вот она.",
+            "reading": "Где кни́га? Вот она́.",
+            "translation": "Dov’è il libro? Eccolo.",
+            "focus": "она",
+            "distractors": [
+              "оно",
+              "они"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-pronouns-3",
+            "text": "Привет, Максим! Ты студент?",
+            "reading": "Приве́т, Макси́м! Ты студе́нт?",
+            "translation": "Ciao, Maksim! Sei studente?",
+            "focus": "Ты",
+            "distractors": [
+              "Мы",
+              "Они"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-pronouns-4",
+            "text": "Здравствуйте, Анна Петровна! Вы врач?",
+            "reading": "Здра́вствуйте, А́нна Петро́вна! Вы врач?",
+            "translation": "Buongiorno, Anna Petrovna! Lei è medico?",
+            "focus": "Вы",
+            "distractors": [
+              "Ты",
+              "Они"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-pronouns-5",
+            "text": "Где письмо? Вот оно.",
+            "reading": "Где письмо́? Вот оно́.",
+            "translation": "Dov’è la lettera? Eccola.",
+            "focus": "оно",
+            "distractors": [
+              "она",
+              "они"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-pronouns-6",
+            "text": "Маша, Иван, вы брат и сестра?",
+            "reading": "Ма́ша, Ива́н, вы брат и сестра́?",
+            "translation": "Maša, Ivan, siete fratello e sorella?",
+            "focus": "вы",
+            "distractors": [
+              "ты",
+              "он"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 4,
+      "label": "Domande: intonazione e parole interrogative",
+      "lesson": {
+        "id": "a1-questions",
+        "level": "a1",
+        "title": "Le domande: intonazione e кто, что, где, как, когда́, почему́",
+        "summary": "Per una domanda a cui si risponde sì o no tieni le parole dell’affermazione e alza la voce sulla parola chiave, come in italiano: Э́то твой дом? Le altre domande cominciano con una parola interrogativa come кто, что, где, как, когда́ o почему́.",
+        "pattern": [
+          "Э́то твой дом. → Э́то твой дом? → Да. / Нет.",
+          "кто, что, где, как, когда́, почему́ + ciò che chiedi"
+        ],
+        "body": [
+          "Una domanda a cui si risponde sì o no usa esattamente le stesse parole dell’affermazione, nello stesso ordine. Come in italiano, non si aggiunge nulla e non si sposta nulla: Э́то твой дом. (Questa è casa tua.) Э́то твой дом? (Questa è casa tua?) Cambia solo la voce, ma in modo più netto che in italiano: sale bruscamente sulla parola su cui chiedi e scende subito dopo. Con la salita su твой, Э́то твой дом? chiede «È casa TUA?»; con la salita su дом, chiede «È la tua CASA?». Nello scritto basta il punto interrogativo. Si risponde con да (sì) o нет (no), e di solito i russi ripetono una o due parole: Ива́н — врач? Да, врач. (Ivan è medico? Sì, è medico.)",
+          "Le altre domande cominciano con una parola interrogativa: кто (chi), что (che cosa; si pronuncia «što», con la ш che suona come sc di «scena»), где (dove), как (come), когда́ (quando), почему́ (perché). Dopo, aggiungi semplicemente ciò su cui chiedi, anche qui senza una parola per «è»: Где Ива́н? (Dov’è Ivan?) Когда́ уро́к? (Quando c’è la lezione?) Почему́ ты до́ма? (Perché sei a casa?) Qui l’accento principale cade sulla parola interrogativa e la voce scende: è la parola interrogativa stessa a mostrare che si tratta di una domanda. Кто он? può chiedere un nome o un mestiere: Кто он? Он врач. (Chi è? È medico.)",
+          "Qui l’italiano ti aiuta, perché anche il russo chiede il nome con как (come). «Come ti chiami?» è Как тебя́ зову́т? (alla lettera «Come ti chiamano?»), e a una persona a cui dai del Вы si dice Как Вас зову́т? La risposta è Меня́ зову́т А́нна. (Mi chiamo Anna.) «Come si dice “tavolo” in russo?» è Как по-ру́сски «tavolo»? (alla lettera «Come in russo...?»). L’errore tipico è tradurre parola per parola «Qual è il tuo nome?» o pensare a «che cosa»: Что тебя́ зову́т? e Что твоё и́мя? sono tutti e due sbagliati. Chiedi con как: questo è l’esempio a cui fare attenzione."
+        ],
+        "examples": [
+          {
+            "id": "a1-questions-1",
+            "text": "Где Иван? Вот он.",
+            "reading": "Где Ива́н? Вот он.",
+            "translation": "Dov’è Ivan? Eccolo.",
+            "focus": "Где",
+            "distractors": [
+              "Когда",
+              "Почему"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-questions-2",
+            "text": "Кто он? Он врач.",
+            "reading": "Кто он? Он врач.",
+            "translation": "Chi è? È medico.",
+            "focus": "Кто",
+            "distractors": [
+              "Где",
+              "Когда"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-questions-3",
+            "text": "Когда урок? Урок завтра.",
+            "reading": "Когда́ уро́к? Уро́к за́втра.",
+            "translation": "Quando c’è la lezione? Domani.",
+            "focus": "Когда",
+            "distractors": [
+              "Где",
+              "Кто"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-questions-4",
+            "text": "Почему ты дома? Сегодня суббота.",
+            "reading": "Почему́ ты до́ма? Сего́дня суббо́та.",
+            "translation": "Perché sei a casa? Oggi è sabato.",
+            "focus": "Почему",
+            "distractors": [
+              "Кто",
+              "Где"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-questions-5",
+            "text": "Иван — врач? Да, он врач.",
+            "reading": "Ива́н — врач? Да, он врач.",
+            "translation": "Ivan è medico? Sì, è medico.",
+            "focus": "Да",
+            "distractors": [
+              "Нет",
+              "Где"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-questions-6",
+            "text": "Как тебя зовут? Меня зовут Анна.",
+            "reading": "Как тебя́ зову́т? Меня́ зову́т А́нна.",
+            "translation": "Come ti chiami? Mi chiamo Anna.",
+            "focus": "Как",
+            "distractors": [
+              "Что",
+              "Кто"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 5,
+      "label": "Nominativo plurale dei sostantivi",
+      "lesson": {
+        "id": "a1-plural",
+        "level": "a1",
+        "title": "I sostantivi al plurale: столы́, кни́ги, о́кна, города́",
+        "summary": "Quando le cose sono più di una, il sostantivo russo cambia desinenza, come in italiano: di solito -ы o -и per i maschili e i femminili, -а o -я per i neutri (e per alcuni maschili, come города́). È il nominativo plurale, la forma del soggetto e quella che si usa dopo э́то.",
+        "pattern": [
+          "студе́нт — студе́нты, ко́мната — ко́мнаты",
+          "музе́й — музе́и, неде́ля — неде́ли, кни́га — кни́ги",
+          "окно́ — о́кна, мо́ре — моря́"
+        ],
+        "body": [
+          "Al plurale i sostantivi russi cambiano desinenza, come quelli italiani (libro, libri). La maggior parte dei maschili che finiscono in consonante aggiunge -ы: студе́нт (studente) diventa студе́нты, журна́л (rivista) diventa журна́лы. I femminili in -а la sostituiscono con -ы: ко́мната (stanza) diventa ко́мнаты, ка́рта (cartina) diventa ка́рты. Se il sostantivo finisce con un suono molle (-й, -ь o -я), la desinenza è -и: музе́й diventa музе́и, слова́рь (dizionario) diventa словари́, дверь (porta) diventa две́ри, неде́ля (settimana) diventa неде́ли. I neutri prendono -а o -я: окно́ (finestra) diventa о́кна, письмо́ (lettera) diventa пи́сьма, мо́ре (mare) diventa моря́, зда́ние (edificio) diventa зда́ния. Usi queste forme, che si chiamano nominativo plurale, quando il sostantivo è il soggetto della frase o viene dopo э́то. Э́то invece non cambia: Э́то кни́ги (Questi sono libri).",
+          "Attenzione alla regola ortografica. Dopo г, к, х, ж, ш, щ e ч il russo non scrive mai ы, solo и. Quindi кни́га diventa кни́ги, язы́к (lingua) diventa языки́, ру́чка (penna) diventa ру́чки, врач (medico) diventa врачи́ e каранда́ш (matita) diventa карандаши́. Al plurale l’accento può spostarsi, quindi impara il plurale insieme alla parola: стол (tavolo) diventa столы́, сестра́ (sorella) diventa сёстры, окно́ diventa о́кна. Alcuni sostantivi frequenti sono irregolari, un po’ come «uomo, uomini» in italiano: друг (amico) diventa друзья́, челове́к (persona) diventa лю́ди (persone, gente), ребёнок (bambino) diventa де́ти (bambini), брат (fratello) diventa бра́тья. Alcuni sostantivi perdono la vocale dell’ultima sillaba appena si aggiunge una desinenza, quindi anche al plurale: оте́ц (padre) diventa отцы́, пода́рок (regalo) diventa пода́рки. Мать (madre) e дочь (figlia) diventano ма́тери e до́чери. Alcune parole prese da altre lingue non cambiano mai, come in italiano «il taxi, i taxi»: кафе́, метро́, пальто́, ра́дио, такси́. Э́то кафе́ può significare «Questo è un bar» o «Questi sono bar».",
+          "Viene spontaneo aggiungere -ы a ogni sostantivo maschile, ma un piccolo gruppo di maschili prende invece una -а o -я accentata: го́род (città) diventa города́, дом (casa) diventa дома́, по́езд (treno) diventa поезда́, учи́тель (insegnante) diventa учителя́. L’accento cade sempre su questa nuova desinenza. Quindi si dice Москва́ и Каза́нь — города́ (Mosca e Kazan sono città), mai una forma in -ы. Non lasciarti ingannare dalla -а: го́род resta un sostantivo maschile. Nessuna regola ti dice quali sostantivi lo fanno, quindi impara questi pochi man mano che li incontri."
+        ],
+        "examples": [
+          {
+            "id": "a1-plural-1",
+            "text": "Это книги и ручки.",
+            "reading": "Э́то кни́ги и ру́чки.",
+            "translation": "Questi sono libri e penne.",
+            "focus": "книги",
+            "distractors": [
+              "книгы",
+              "книгу"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-plural-2",
+            "text": "Это окна, а это двери.",
+            "reading": "Э́то о́кна, а э́то две́ри.",
+            "translation": "Queste sono finestre e queste sono porte.",
+            "focus": "окна",
+            "distractors": [
+              "окны",
+              "окне"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-plural-3",
+            "text": "Где карандаши и ручки?",
+            "reading": "Где карандаши́ и ру́чки?",
+            "translation": "Dove sono le matite e le penne?",
+            "focus": "карандаши",
+            "distractors": [
+              "карандашы",
+              "карандаша"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-plural-4",
+            "text": "Это Иван и Максим. Они друзья.",
+            "reading": "Э́то Ива́н и Макси́м. Они́ друзья́.",
+            "translation": "Questi sono Ivan e Maksim. Sono amici.",
+            "focus": "друзья",
+            "distractors": [
+              "други",
+              "друга"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-plural-5",
+            "text": "Там люди и машины.",
+            "reading": "Там лю́ди и маши́ны.",
+            "translation": "Lì ci sono persone e macchine.",
+            "focus": "люди",
+            "distractors": [
+              "человеки",
+              "человека"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-plural-6",
+            "text": "Москва и Казань — города.",
+            "reading": "Москва́ и Каза́нь — города́.",
+            "translation": "Mosca e Kazan sono città.",
+            "focus": "города",
+            "distractors": [
+              "городы",
+              "городе"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 6,
+      "label": "Possessivi: мой, твой, наш, ваш; его, её, их",
+      "lesson": {
+        "id": "a1-possessives",
+        "level": "a1",
+        "title": "I possessivi: мой, моя́, моё, мои́; его́, её, их",
+        "summary": "Parole come мой (mio) e наш (nostro) concordano con la cosa posseduta, non con chi la possiede, come in italiano. Invece его́, её e их («suo» di lui, «suo» di lei, «loro») non cambiano mai. Per chiedere «di chi?» usi чей, чья, чьё o чьи.",
+        "pattern": [
+          "мой дом / моя́ ко́мната / моё окно́ / мои́ кни́ги",
+          "твой, твоя́, твоё, твои́; наш, на́ша, на́ше, на́ши; ваш, ва́ша, ва́ше, ва́ши",
+          "его́, её, их non cambiano mai; Чей? Чья? Чьё? Чьи?"
+        ],
+        "body": [
+          "I possessivi russi concordano con il sostantivo che accompagnano, cioè con la cosa posseduta, proprio come «mio, mia, miei, mie» in italiano. Se la cosa è maschile dici мой (mio): мой брат. Se è femminile dici моя́: моя́ сестра́. Con i neutri c’è моё: моё окно́. Al plurale è мои́ per tutti i generi: мои́ друзья́. Твой (tuo, a una persona a cui dai del tu) funziona allo stesso modo: твой, твоя́, твоё, твои́. Наш (nostro) e ваш (vostro, oppure Suo quando dai del Вы) prendono le desinenze -а, -е e -и: на́ша кварти́ра, ва́ше письмо́, на́ши де́ти. A differenza dell’italiano, davanti al possessivo non c’è articolo: моя́ кни́га è «il mio libro».",
+          "«Suo» e «loro» funzionano in un altro modo. Его́ (di lui), её (di lei) e их (di loro) non cambiano mai, qualunque sia il sostantivo: его́ брат, его́ сестра́, его́ кни́ги; её дом, её ма́ма; их сын, их дочь. Nota che la г di его́ si pronuncia «v». Per chiedere di chi è qualcosa usa чей? con un sostantivo maschile, чья? con un femminile, чьё? con un neutro e чьи? al plurale: Чей э́то телефо́н? (Di chi è questo telefono?) Чья э́то су́мка? (Di chi è questa borsa?) L’italiano «di chi» non cambia mai, il russo invece concorda con la cosa.",
+          "Per chi parla italiano la prima regola è facile: anche una donna, А́нна, dice мой брат (mio fratello), perché брат è maschile, esattamente come in italiano: Я А́нна, а э́то мой брат. Allo stesso modo un uomo dice моя́ сестра́ (mia sorella). La trappola per te è un’altra: l’italiano «suo, sua» concorda con la cosa e non dice se il possessore è un uomo o una donna. In russo è il contrario: la scelta tra его́ e её dipende solo dal possessore, mai dalla cosa posseduta. «Sua madre» è его́ ма́ма se parli di Ivan, ma её ма́ма se parli di Anna: Ива́н и его́ ма́ма, А́нна и её па́па. Quindi in Э́то Мари́я, а э́то её сын (Questa è Maria, e questo è suo figlio) ci vuole её, perché il figlio è di Maria."
+        ],
+        "examples": [
+          {
+            "id": "a1-possessives-1",
+            "text": "Это моя книга.",
+            "reading": "Э́то моя́ кни́га.",
+            "translation": "Questo è il mio libro.",
+            "focus": "моя",
+            "distractors": [
+              "мой",
+              "моё",
+              "мои"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessives-2",
+            "text": "Где твои ключи?",
+            "reading": "Где твои́ ключи́?",
+            "translation": "Dove sono le tue chiavi?",
+            "focus": "твои",
+            "distractors": [
+              "твой",
+              "твоя",
+              "твоё"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessives-3",
+            "text": "Вот наша квартира.",
+            "reading": "Вот на́ша кварти́ра.",
+            "translation": "Ecco il nostro appartamento.",
+            "focus": "наша",
+            "distractors": [
+              "наш",
+              "наше",
+              "наши"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessives-4",
+            "text": "Это ваши дети?",
+            "reading": "Э́то ва́ши де́ти?",
+            "translation": "Questi sono i vostri figli?",
+            "focus": "ваши",
+            "distractors": [
+              "ваш",
+              "ваша",
+              "ваше"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessives-5",
+            "text": "Это Мария, а это её сын.",
+            "reading": "Э́то Мари́я, а э́то её сын.",
+            "translation": "Questa è Maria, e questo è suo figlio.",
+            "focus": "её",
+            "distractors": [
+              "его",
+              "она"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessives-6",
+            "text": "Чья это сумка?",
+            "reading": "Чья э́то су́мка?",
+            "translation": "Di chi è questa borsa?",
+            "focus": "Чья",
+            "distractors": [
+              "Чей",
+              "Чьё",
+              "Чьи"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessives-7",
+            "text": "Я Анна, а это мой брат.",
+            "reading": "Я А́нна, а э́то мой брат.",
+            "translation": "Io sono Anna, e questo è mio fratello.",
+            "focus": "мой",
+            "distractors": [
+              "моя",
+              "моё"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 7,
+      "label": "Aggettivi al nominativo",
+      "lesson": {
+        "id": "a1-adjectives",
+        "level": "a1",
+        "title": "Gli aggettivi: но́вый, но́вая, но́вое, но́вые",
+        "summary": "Gli aggettivi russi concordano con il sostantivo nel genere e nel numero, come quelli italiani: но́вый дом, но́вая кни́га, но́вое окно́, но́вые дома́. Per chiedere com’è qualcosa usi како́й? кака́я? како́е? каки́е?",
+        "pattern": [
+          "но́вый дом / но́вая ко́мната / но́вое окно́ / но́вые кни́ги",
+          "большо́й, больша́я, большо́е, больши́е; си́ний, си́няя, си́нее, си́ние",
+          "ру́сский, ру́сская, ру́сское, ру́сские; хоро́ший, хоро́шая, хоро́шее, хоро́шие"
+        ],
+        "body": [
+          "L’aggettivo prende il genere e il numero del suo sostantivo, come in italiano (nuovo, nuova, nuovi, nuove). Le desinenze di base sono -ый per il maschile, -ая per il femminile, -ое per il neutro e -ые per tutti i plurali: но́вый телефо́н, но́вая маши́на, но́вое пальто́, но́вые ту́фли. Il dizionario ti dà la forma maschile. Di solito l’aggettivo russo va prima del sostantivo, mentre quello italiano viene spesso dopo: хоро́ший слова́рь (un buon dizionario), но́вая маши́на (una macchina nuova). Dopo il sostantivo, senza nessuna parola per «è», l’aggettivo dice com’è la cosa: Слова́рь хоро́ший (Il dizionario è buono). Per chiedere com’è qualcosa, o che tipo di cosa è, usa la parola interrogativa con la desinenza giusta: како́й? (maschile), кака́я? (femminile), како́е? (neutro), каки́е? (plurale). Кака́я э́то у́лица? (Che strada è questa?)",
+          "Alcuni aggettivi hanno la desinenza accentata. Al maschile finiscono in -ой invece di -ый: большо́й (grande), молодо́й (giovane), друго́й (altro). Altri sono molli e hanno и, я o е dove il tipo di base ha ы, а o о: си́ний (blu), си́няя, си́нее, си́ние; così anche ле́тний (estivo) e после́дний (ultimo). La regola ortografica che conosci dal plurale vale anche qui: dopo г, к, х, ж, ш, щ e ч si scrive и, non ы, quindi ру́сский, ру́сские, хоро́ший, хоро́шие. E dopo ж, ш, щ e ч una о non accentata diventa е, quindi il neutro di хоро́ший è хоро́шее.",
+          "La concordanza segue il genere del sostantivo, non la sua ultima lettera, e due gruppi di sostantivi sono insidiosi. I sostantivi in -ь possono essere maschili o femminili, quindi impara il genere con la parola: хоро́ший слова́рь (un buon dizionario), ma но́вая дверь (una porta nuova). E alcuni sostantivi che indicano uomini finiscono in -а o -я, ma sono maschili: па́па (papà), дя́дя (zio), мужчи́на (uomo) e i diminutivi dei nomi maschili come Ми́ша e Ва́ня. Con loro anche l’aggettivo è maschile, come in italiano «il poeta è bravo»: Мой па́па до́брый (Il mio papà è buono)."
+        ],
+        "examples": [
+          {
+            "id": "a1-adjectives-1",
+            "text": "Это новая машина.",
+            "reading": "Э́то но́вая маши́на.",
+            "translation": "Questa è una macchina nuova.",
+            "focus": "новая",
+            "distractors": [
+              "новый",
+              "новое",
+              "новые"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-adjectives-2",
+            "text": "Москва — большой город.",
+            "reading": "Москва́ — большо́й го́род.",
+            "translation": "Mosca è una grande città.",
+            "focus": "большой",
+            "distractors": [
+              "большая",
+              "большое",
+              "большие"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-adjectives-3",
+            "text": "Какая это улица?",
+            "reading": "Кака́я э́то у́лица?",
+            "translation": "Che strada è questa?",
+            "focus": "Какая",
+            "distractors": [
+              "Какой",
+              "Какое",
+              "Какие"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-adjectives-4",
+            "text": "Это русские слова.",
+            "reading": "Э́то ру́сские слова́.",
+            "translation": "Queste sono parole russe.",
+            "focus": "русские",
+            "distractors": [
+              "русскые",
+              "русская",
+              "русский"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-adjectives-5",
+            "text": "Где моя синяя ручка?",
+            "reading": "Где моя́ си́няя ру́чка?",
+            "translation": "Dov’è la mia penna blu?",
+            "focus": "синяя",
+            "distractors": [
+              "синая",
+              "синий",
+              "синие"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-adjectives-6",
+            "text": "Папа очень добрый.",
+            "reading": "Па́па о́чень до́брый.",
+            "translation": "Papà è molto buono.",
+            "focus": "добрый",
+            "distractors": [
+              "добрая",
+              "доброе",
+              "добрые"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-adjectives-7",
+            "text": "Это хороший словарь.",
+            "reading": "Э́то хоро́ший слова́рь.",
+            "translation": "Questo è un buon dizionario.",
+            "focus": "хороший",
+            "distractors": [
+              "хорошая",
+              "хорошее",
+              "хорошие"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 8,
+      "label": "Presente: prima coniugazione (читать)",
+      "lesson": {
+        "id": "a1-present-1",
+        "level": "a1",
+        "title": "Il presente, prima coniugazione: чита́ю, чита́ешь, чита́ют",
+        "summary": "I verbi come чита́ть (leggere) tolgono -ть e aggiungono le desinenze -ю, -ешь, -ет, -ем, -ете, -ют. Il russo ha un solo presente: я чита́ю vale sia per «leggo» sia per «sto leggendo».",
+        "pattern": [
+          "я чита́ю, ты чита́ешь, он/она́ чита́ет",
+          "мы чита́ем, вы чита́ете, они́ чита́ют",
+          "знать: зна́ю, зна́ешь, зна́ют; де́лать: де́лаю, де́лаешь, де́лают"
+        ],
+        "body": [
+          "Molti verbi russi con l’infinito in -ать o -ять, come чита́ть, formano il presente nello stesso modo. Togli -ть e aggiungi le desinenze delle persone, come fai in italiano con leggo, leggi, legge: я чита́ю, ты чита́ешь, он o она́ чита́ет, мы чита́ем, вы чита́ете, они́ чита́ют. In questi verbi l’accento resta dove si trova nell’infinito. Non tutti i verbi in -ать funzionano così (писа́ть dà я пишу́, ты пи́шешь; спать dà я сплю, ты спишь), quindi impara sempre le forme di я e di ты di un verbo nuovo. Molti verbi di tutti i giorni seguono esattamente il modello di чита́ть: знать (sapere, conoscere), де́лать (fare), рабо́тать (lavorare), понима́ть (capire), слу́шать (ascoltare), гуля́ть (passeggiare). Per esempio: Я рабо́таю, а ты? (Io lavoro, e tu?)",
+          "Il russo ha un solo presente. Я чита́ю può significare «leggo» o «sto leggendo», a seconda della situazione: non esiste una forma come «stare + gerundio». Le domande si fanno con l’intonazione o con una parola interrogativa, come in italiano: Что ты де́лаешь? (Che cosa fai? Che cosa stai facendo?) Вы понима́ете? (Capite? Capisce?) La desinenza mostra già chi fa l’azione, ma a differenza dell’italiano al presente di solito il pronome si dice lo stesso: Я зна́ю (Lo so).",
+          "Due punti richiedono attenzione. Primo: con вы la desinenza è sempre -ете, anche quando dai del Вы a una sola persona: О́льга Ива́новна, Вы понима́ете? (Olga Ivanovna, capisce?) Chi parla italiano è tentato di usare la terza persona singolare, come con il Lei («capisce»), ma понима́ет qui è sbagliato; e -ешь appartiene solo a ты. Secondo: tieni distinti il singolare он e она́ (-ет) e il plurale они́ (-ют): он чита́ет (legge), ma они́ чита́ют (leggono)."
+        ],
+        "examples": [
+          {
+            "id": "a1-present-1-1",
+            "text": "Я читаю журнал.",
+            "reading": "Я чита́ю журна́л.",
+            "translation": "Sto leggendo una rivista.",
+            "focus": "читаю",
+            "distractors": [
+              "читаешь",
+              "читает",
+              "читают"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-1-2",
+            "text": "Что ты делаешь?",
+            "reading": "Что ты де́лаешь?",
+            "translation": "Che cosa stai facendo?",
+            "focus": "делаешь",
+            "distractors": [
+              "делаю",
+              "делает",
+              "делаете"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-1-3",
+            "text": "Где работает Анна?",
+            "reading": "Где рабо́тает А́нна?",
+            "translation": "Dove lavora Anna?",
+            "focus": "работает",
+            "distractors": [
+              "работаю",
+              "работаешь",
+              "работают"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-1-4",
+            "text": "Мы слушаем радио.",
+            "reading": "Мы слу́шаем ра́дио.",
+            "translation": "Stiamo ascoltando la radio.",
+            "focus": "слушаем",
+            "distractors": [
+              "слушаю",
+              "слушает",
+              "слушаете"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-1-5",
+            "text": "Они знают ответ.",
+            "reading": "Они́ зна́ют отве́т.",
+            "translation": "Sanno la risposta.",
+            "focus": "знают",
+            "distractors": [
+              "знает",
+              "знаешь",
+              "знаем"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-1-6",
+            "text": "Ольга Ивановна, Вы понимаете?",
+            "reading": "О́льга Ива́новна, Вы понима́ете?",
+            "translation": "Olga Ivanovna, capisce?",
+            "focus": "понимаете",
+            "distractors": [
+              "понимаешь",
+              "понимает",
+              "понимаем"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 9,
+      "label": "Presente: seconda coniugazione (говорить)",
+      "lesson": {
+        "id": "a1-present-2",
+        "level": "a1",
+        "title": "Il presente, seconda coniugazione: говори́ть, говорю́, говори́шь",
+        "summary": "I verbi come говори́ть (parlare) hanno и nella maggior parte delle desinenze (ты говори́шь, он говори́т, мы говори́м) e я nella forma di они́: они́ говоря́т. Alcuni cambiano o aggiungono una consonante solo nella forma di я: люби́ть, люблю́; ви́деть, ви́жу.",
+        "pattern": [
+          "я говорю́ · ты говори́шь · он, она́ говори́т",
+          "мы говори́м · вы говори́те · они́ говоря́т",
+          "люби́ть — люблю́, лю́бишь · ви́деть — ви́жу, ви́дишь"
+        ],
+        "body": [
+          "Alla seconda coniugazione appartengono la maggior parte dei verbi con l’infinito in -ить (ma non жить e пить, che incontrerai nella prossima lezione), alcuni in -еть e alcuni in -ать dopo ж, ш o ч, come лежа́ть (essere sdraiato) e слы́шать (sentire). Attenzione: слу́шать (ascoltare) non è tra questi, si coniuga come чита́ть: я слу́шаю. È la stessa coppia dell’italiano «sentire» e «ascoltare». Togli le ultime tre lettere dell’infinito e aggiungi le desinenze: я говорю́, ты говори́шь, он говори́т, мы говори́м, вы говори́те, они́ говоря́т. Confronta con чита́ть della lezione precedente: lì avevi е in чита́ешь e чита́ет e ю in чита́ют. Qui hai и in говори́шь e говори́т, e я in говоря́т. Le stesse desinenze valgono per смотре́ть (guardare) e звони́ть (telefonare, squillare): я звоню́, ты звони́шь, они́ звоня́т.",
+          "Guarda l’accento di смотре́ть. Cade sulla desinenza in смотрю́ e poi torna indietro sulla radice: смо́тришь, смо́трит, смо́трят. Per questo conviene imparare insieme le forme di я e di ты. Alcuni verbi cambiano anche l’ultima consonante della radice, e lo fanno solo nella forma di я. Dopo б, в, м o п compare una л in più: люби́ть (amare; con le cose anche «piacere molto») fa люблю́, гото́вить (cucinare) fa гото́влю. La д diventa ж: ви́деть (vedere) fa ви́жу, сиде́ть (essere seduto) fa сижу́, ходи́ть (andare a piedi, camminare) fa хожу́. Allo stesso modo с diventa ш, come in проси́ть (chiedere) e прошу́, т diventa ч, come in плати́ть (pagare) e плачу́, e ст diventa щ, come in чи́стить (pulire) e чи́щу. Tutte le altre forme mantengono la consonante dell’infinito: лю́бишь, гото́вит, ви́дят, сиди́м, хо́дишь. Guarda anche la desinenza: dopo ж, ш, ч o щ si scrive у invece di ю, come in ви́жу, хожу́, прошу́, плачу́ e чи́щу. Un verbo la cui radice finisce con una di queste lettere in tutte le forme ha anche а invece di я nella forma di они́: учи́ть (imparare, insegnare) fa учу́, у́чишь, у́чат.",
+          "Una volta imparato ви́жу, viene la tentazione di portare la ж anche nelle altre forme. Non farlo: il cambiamento riguarda solo la forma di я. Si dice Я ви́жу авто́бус (Vedo l’autobus), ma Ты ви́дишь авто́бус? (Vedi l’autobus?), Мы ви́дим, Они́ ви́дят. Allo stesso modo si dice я люблю́, ma ты лю́бишь e они́ лю́бят: la л in più compare una volta sola."
+        ],
+        "examples": [
+          {
+            "id": "a1-present-2-1",
+            "text": "Я говорю по-русски.",
+            "reading": "Я говорю́ по-ру́сски.",
+            "translation": "Parlo russo.",
+            "focus": "говорю",
+            "distractors": [
+              "говорит",
+              "говоришь",
+              "говорят"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-2-2",
+            "text": "Ты говоришь по-английски?",
+            "reading": "Ты говори́шь по-англи́йски?",
+            "translation": "Parli inglese?",
+            "focus": "говоришь",
+            "distractors": [
+              "говорю",
+              "говорит",
+              "говорите"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-2-3",
+            "text": "Они смотрят фильм.",
+            "reading": "Они́ смо́трят фильм.",
+            "translation": "Stanno guardando un film.",
+            "focus": "смотрят",
+            "distractors": [
+              "смотрит",
+              "смотрим",
+              "смотрю"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-2-4",
+            "text": "Телефон звонит.",
+            "reading": "Телефо́н звони́т.",
+            "translation": "Sta squillando il telefono.",
+            "focus": "звонит",
+            "distractors": [
+              "звонят",
+              "звоню",
+              "звоним"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-2-5",
+            "text": "Я люблю чай.",
+            "reading": "Я люблю́ чай.",
+            "translation": "Mi piace il tè.",
+            "focus": "люблю",
+            "distractors": [
+              "любю",
+              "любит",
+              "любишь"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-2-6",
+            "text": "Я вижу твой дом.",
+            "reading": "Я ви́жу твой дом.",
+            "translation": "Vedo casa tua.",
+            "focus": "вижу",
+            "distractors": [
+              "видю",
+              "видит",
+              "видишь"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-2-7",
+            "text": "Ты видишь автобус?",
+            "reading": "Ты ви́дишь авто́бус?",
+            "translation": "Vedi l’autobus?",
+            "focus": "видишь",
+            "distractors": [
+              "вижишь",
+              "вижу",
+              "видят"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 10,
+      "label": "Verbi con una radice propria al presente",
+      "lesson": {
+        "id": "a1-present-stems",
+        "level": "a1",
+        "title": "Verbi con una radice propria al presente: живу́, пишу́, пью, даю́, иду́",
+        "summary": "Alcuni verbi formano il presente su una radice che non si vede nell’infinito: жить, живу́; писа́ть, пишу́. Le desinenze sono quelle di чита́ть, ma dopo una consonante hai у invece di ю: живу́, пи́шут. Impara le forme di я e di ты di ogni verbo nuovo.",
+        "pattern": [
+          "жить: я живу́, ты живёшь, они́ живу́т",
+          "писа́ть: я пишу́, ты пи́шешь, они́ пи́шут",
+          "пить: я пью, ты пьёшь · дава́ть: я даю́, ты даёшь · идти́: я иду́, ты идёшь"
+        ],
+        "body": [
+          "Non tutti i verbi formano il presente dall’infinito. Alcuni hanno una radice propria per il presente, che non si può indovinare, un po’ come l’italiano «bere» che fa «bevo». Жить (vivere, abitare) ha la radice жив-, quindi si dice я живу́, ты живёшь, он живёт, мы живём, вы живёте, они́ живу́т. Le desinenze sono quelle che conosci da чита́ть, con una differenza di ortografia: dopo una consonante le forme di я e di они́ hanno у invece di ю, come in живу́ e живу́т (confronta чита́ю, чита́ют). Dopo una vocale o dopo ь resta ю: пью, даю́. Nuova è solo la radice. Quando la desinenza è accentata, la sua е si scrive ё, come in живёшь e живёт. Ecco perché conviene imparare due forme di ogni verbo nuovo: la forma di я ti mostra la radice, quella di ты la vocale e l’accento.",
+          "Ecco i verbi più utili di questo tipo. Писа́ть (scrivere): я пишу́, ты пи́шешь, они́ пи́шут. La с diventa ш in tutte le forme, e l’accento sta sulla desinenza solo in пишу́, poi torna sulla radice. Пить (bere): я пью, ты пьёшь, они́ пьют, con un segno molle prima della desinenza. Идти́ (andare a piedi, essere in cammino verso un posto): я иду́, ты идёшь, они́ иду́т. Invece ходи́ть, della lezione precedente, indica l’andare abituale o l’andare e tornare; l’italiano usa «andare» per tutti e due, il russo no. Дава́ть (dare): я даю́, ты даёшь, они́ даю́т.",
+          "Дава́ть sembra proprio come чита́ть, quindi viene spontaneo tenere il -ва- anche al presente. In realtà cade: Вы даёте уро́ки? (Lei dà lezioni?), я даю́, они́ даю́т. Lo stesso succede con встава́ть (alzarsi): я встаю́, ты встаёшь. Se impari le forme di я e di ты di ogni verbo nuovo, non dovrai mai tirare a indovinare."
+        ],
+        "examples": [
+          {
+            "id": "a1-present-stems-1",
+            "text": "Анна пишет письмо.",
+            "reading": "А́нна пи́шет письмо́.",
+            "translation": "Anna sta scrivendo una lettera.",
+            "focus": "пишет",
+            "distractors": [
+              "пишу",
+              "пишешь",
+              "пишут"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-stems-2",
+            "text": "Что ты пишешь?",
+            "reading": "Что ты пи́шешь?",
+            "translation": "Che cosa stai scrivendo?",
+            "focus": "пишешь",
+            "distractors": [
+              "пишу",
+              "пишет",
+              "пишем"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-stems-3",
+            "text": "Я пью чай.",
+            "reading": "Я пью чай.",
+            "translation": "Sto bevendo il tè.",
+            "focus": "пью",
+            "distractors": [
+              "пьёт",
+              "пьют",
+              "пьёшь"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-stems-4",
+            "text": "Я живу здесь.",
+            "reading": "Я живу́ здесь.",
+            "translation": "Abito qui.",
+            "focus": "живу",
+            "distractors": [
+              "живёт",
+              "живёшь",
+              "живут"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-stems-5",
+            "text": "Они живут там.",
+            "reading": "Они́ живу́т там.",
+            "translation": "Abitano lì.",
+            "focus": "живут",
+            "distractors": [
+              "живёт",
+              "живём",
+              "живу"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-stems-6",
+            "text": "Куда ты идёшь?",
+            "reading": "Куда́ ты идёшь?",
+            "translation": "Dove vai?",
+            "focus": "идёшь",
+            "distractors": [
+              "иду",
+              "идёт",
+              "идут"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-stems-7",
+            "text": "Вы даёте уроки?",
+            "reading": "Вы даёте уро́ки?",
+            "translation": "Lei dà lezioni?",
+            "focus": "даёте",
+            "distractors": [
+              "даваете",
+              "даём",
+              "дают"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 11,
+      "label": "Negazione con не e нет",
+      "lesson": {
+        "id": "a1-negation",
+        "level": "a1",
+        "title": "La negazione: не (non) e нет (no)",
+        "summary": "Metti не subito prima della parola che neghi: Я не зна́ю. Usa нет per rispondere «no» a una domanda, spesso insieme a не: Нет, не зна́ю. Funzionano come «non» e «no» in italiano.",
+        "pattern": [
+          "не + la parola che neghi: Я не зна́ю. Э́то не мой дом.",
+          "Нет, + la tua risposta: Нет, я врач.",
+          "Нет, не + verbo: Нет, не чита́ю."
+        ],
+        "body": [
+          "Per rendere negativa una frase metti не (non) subito prima della parola che vuoi negare. Di solito è il verbo, come in italiano: Я не зна́ю (Non lo so), Он не говори́т по-англи́йски (Non parla inglese). E siccome al presente non c’è il verbo «essere», не va semplicemente davanti al sostantivo o alla parola che neghi: Я не студе́нт (Non sono studente), Э́то не мой дом (Questa non è casa mia). In italiano «non» sta davanti a «sono» o «è»; in russo questo verbo manca, quindi не sta davanti a ciò che neghi.",
+          "Нет significa «no», la risposta a una domanda. Sta da solo all’inizio della risposta, seguito da una virgola: Ты студе́нт? — Нет, я врач (Sei studente? No, sono medico). Molto spesso si dicono tutti e due, proprio come in italiano «No, non leggo»: prima нет per rispondere, poi не per ripetere la negazione nella frase. Ты чита́ешь? — Нет, не чита́ю (Stai leggendo? No, non sto leggendo). Нет, не хочу́ (No, non voglio). Questo raddoppio è del tutto normale in russo. Anche un semplice Нет va bene, ma la risposta intera suona più naturale e meno brusca.",
+          "Per chi parla italiano questa distinzione è facile, perché è la stessa che c’è tra «no» e «non». Нет non nega mai un verbo: non si dice mai Я нет зна́ю, ma sempre Я не зна́ю, così come in italiano non si dice «io no so». Una prova veloce: se rispondi a una domanda con «no», ti serve нет; se in italiano diresti «non», ti serve не. Più avanti incontrerai нет con un secondo compito, «non c’è»: Здесь нет ли́фта (Qui non c’è l’ascensore). È un altro uso, con una lezione tutta sua."
+        ],
+        "examples": [
+          {
+            "id": "a1-negation-1",
+            "text": "Я не знаю.",
+            "reading": "Я не зна́ю.",
+            "translation": "Non lo so.",
+            "focus": "не",
+            "distractors": [
+              "нет",
+              "ни"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-negation-2",
+            "text": "Ты студент? — Нет, я врач.",
+            "reading": "Ты студе́нт? — Нет, я врач.",
+            "translation": "«Sei studente?» «No, sono medico.»",
+            "focus": "Нет",
+            "distractors": [
+              "Ни",
+              "Но"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-negation-3",
+            "text": "Это не мой дом.",
+            "reading": "Э́то не мой дом.",
+            "translation": "Questa non è casa mia.",
+            "focus": "не",
+            "distractors": [
+              "нет",
+              "ни"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-negation-4",
+            "text": "Мы не смотрим телевизор.",
+            "reading": "Мы не смо́трим телеви́зор.",
+            "translation": "Non guardiamo la televisione.",
+            "focus": "не",
+            "distractors": [
+              "нет",
+              "но"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-negation-5",
+            "text": "Он не говорит по-английски.",
+            "reading": "Он не говори́т по-англи́йски.",
+            "translation": "Non parla inglese.",
+            "focus": "не",
+            "distractors": [
+              "нет",
+              "ни",
+              "но"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-negation-6",
+            "text": "Ты читаешь? — Нет, не читаю.",
+            "reading": "Ты чита́ешь? — Нет, не чита́ю.",
+            "translation": "«Stai leggendo?» «No, non sto leggendo.»",
+            "focus": "не",
+            "distractors": [
+              "нет",
+              "ни"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "не",
+          "нет"
+        ]
+      }
+    },
+    {
+      "row": 12,
+      "label": "Dove? Il caso prepositivo (в/на + -е)",
+      "lesson": {
+        "id": "a1-prep-location",
+        "level": "a1",
+        "title": "Dove? Il caso prepositivo: в Москве́, на рабо́те",
+        "summary": "Per dire dove si trova qualcuno o qualcosa, cioè per rispondere a Где? (dove?), metti il luogo dopo в o на al caso prepositivo. La maggior parte dei sostantivi finisce semplicemente in -е: в па́рке, на рабо́те.",
+        "pattern": [
+          "Где? — в / на + sostantivo in -е: в па́рке, в Москве́, на рабо́те",
+          "Росси́я — в Росси́и · тетра́дь — в тетра́ди",
+          "сад — в саду́ · лес — в лесу́ · пол — на полу́"
+        ],
+        "body": [
+          "Per dire dove si trova qualcuno o qualcosa, cioè per rispondere a Где? (dove?), metti il luogo dopo в (in, a) o на (su, a) e lo metti al caso prepositivo. L’italiano non ha casi: mostra il ruolo di una parola con le preposizioni e con l’ordine delle parole. Il russo invece cambia anche la desinenza del sostantivo, e ciascuna di queste forme si chiama caso; il prepositivo si chiama così perché si usa solo dopo una preposizione. Per la maggior parte dei sostantivi questo significa semplicemente la desinenza -е. I maschili che finiscono in consonante la aggiungono: парк, в па́рке; го́род, в го́роде. Alcuni perdono la о o la е dell’ultima sillaba: ры́нок, на ры́нке (al mercato). I femminili in -а o -я (tranne quelli in -ия, vedi sotto) e i neutri in -о sostituiscono l’ultima lettera con -е: Москва́, в Москве́; рабо́та, на рабо́те; окно́, в окне́. Lo stesso fanno i maschili in -й o -ь (tranne quelli in -ий, vedi sotto): музе́й, в музе́е; слова́рь, в словаре́ (nel dizionario). I neutri in -е la mantengono (tranne quelli in -ие, vedi sotto): мо́ре, на мо́ре (al mare). Nota anche che в vale sia per «a Mosca» sia per «in Russia»: il russo non distingue tra città e paesi come fa l’italiano con «a» e «in». Quali luoghi vogliono в e quali на è l’argomento della prossima lezione; per ora impara ogni luogo insieme alla sua preposizione, come на рабо́те (al lavoro).",
+          "Tre gruppi vogliono un’altra desinenza. I sostantivi che finiscono in -я, -е o -й subito dopo и cambiano quest’ultima lettera in -и: Росси́я, в Росси́и; зда́ние, в зда́нии (nell’edificio); санато́рий, в санато́рии (nel sanatorio). Anche i femminili in -ь prendono -и: тетра́дь, в тетра́ди (nel quaderno); пло́щадь, на пло́щади (in piazza). E una breve lista di maschili, per lo più di una sillaba, prende una у accentata dopo в e на: сад, в саду́; лес, в лесу́; пол, на полу́; шкаф, в шкафу́ (nell’armadio); аэропо́рт, в аэропорту́ (all’aeroporto). Sono solo qualche decina, quindi imparali uno alla volta, man mano che li incontri.",
+          "La у accentata è facile da dimenticare, perché la regola normale ti darebbe -е. Con questi sostantivi, dopo в e на, è sempre у, e l’accento si sposta su di essa: Мы гуля́ем в лесу́ (Passeggiamo nel bosco), Ко́шка лежи́т на полу́ (La gatta è sdraiata sul pavimento). A un orecchio russo una forma in -е qui suona sbagliata. Solo dopo о («di», come in «parlare di») questi sostantivi prendono la normale -е: о ле́се, о са́де. Quindi, quando impari сад, лес o пол, impara insieme в саду́, в лесу́ e на полу́."
+        ],
+        "examples": [
+          {
+            "id": "a1-prep-location-1",
+            "text": "Анна живёт в Москве.",
+            "reading": "А́нна живёт в Москве́.",
+            "translation": "Anna abita a Mosca.",
+            "focus": "Москве",
+            "distractors": [
+              "Москва",
+              "Москву",
+              "Москвы"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-prep-location-2",
+            "text": "Папа сейчас на работе.",
+            "reading": "Па́па сейча́с на рабо́те.",
+            "translation": "Papà adesso è al lavoro.",
+            "focus": "работе",
+            "distractors": [
+              "работа",
+              "работой",
+              "работы"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-prep-location-3",
+            "text": "Дети играют в парке.",
+            "reading": "Де́ти игра́ют в па́рке.",
+            "translation": "I bambini giocano al parco.",
+            "focus": "парке",
+            "distractors": [
+              "парк",
+              "парка",
+              "парку"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-prep-location-4",
+            "text": "Мой брат живёт в России.",
+            "reading": "Мой брат живёт в Росси́и.",
+            "translation": "Mio fratello abita in Russia.",
+            "focus": "России",
+            "distractors": [
+              "Россие",
+              "Россия",
+              "Россию"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-prep-location-5",
+            "text": "Твой номер у меня в тетради.",
+            "reading": "Твой но́мер у меня́ в тетра́ди.",
+            "translation": "Il tuo numero ce l’ho sul quaderno.",
+            "focus": "тетради",
+            "distractors": [
+              "тетраде",
+              "тетрадь",
+              "тетрадью"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-prep-location-6",
+            "text": "Кошка лежит на полу.",
+            "reading": "Ко́шка лежи́т на полу́.",
+            "translation": "La gatta è sdraiata sul pavimento.",
+            "focus": "полу",
+            "distractors": [
+              "пол",
+              "пола"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-prep-location-7",
+            "text": "Мы гуляем в лесу.",
+            "reading": "Мы гуля́ем в лесу́.",
+            "translation": "Stiamo passeggiando nel bosco.",
+            "focus": "лесу",
+            "distractors": [
+              "лесе",
+              "лес",
+              "леса"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 13,
+      "label": "в o на per i luoghi",
+      "lesson": {
+        "id": "a1-v-or-na",
+        "level": "a1",
+        "title": "в o на per i luoghi: в шко́ле, на рабо́те",
+        "summary": "Sia в sia на significano «in» o «a» (на anche «su») e vogliono il prepositivo. Usa в per l’interno di uno spazio (un edificio, una città, un paese) e на per una superficie, un luogo aperto, un evento o un’attività (на столе́, на рабо́те). Alcune parole fisse vogliono на: на по́чте, на ку́хне.",
+        "pattern": [
+          "в + interno di uno spazio: в до́ме, в ко́мнате, в Москве́",
+          "на + superficie, luogo aperto, evento o attività: на столе́, на у́лице, на пло́щади, на конце́рте, на рабо́те",
+          "parole fisse con на: на по́чте, на вокза́ле, на заво́де, на ку́хне, на ры́нке"
+        ],
+        "body": [
+          "Sia в sia на possono significare «in» o «a», e tutte e due vogliono il prepositivo quando rispondi a где? (dove?). L’idea di base è semplice: в indica l’interno di uno spazio con pareti o confini, на una superficie o un luogo aperto. Quindi si dice в до́ме (in casa), в ко́мнате (nella stanza), в магази́не (nel negozio), в па́рке (nel parco: un parco ha dei confini, quindi conta come uno spazio in cui ti trovi), в го́роде (in città) e в Росси́и (in Russia). Ma si dice на у́лице (per strada, fuori), на пло́щади (in piazza) e на столе́ (sul tavolo).",
+          "на si usa anche per gli eventi e le attività, cioè per cose che succedono e non per edifici in cui ti trovi: на конце́рте (al concerto), на уро́ке (a lezione), на ле́кции (a una lezione all’università), на рабо́те (al lavoro). Molti edifici dove si va a vedere qualcosa vogliono però в: в теа́тре (a teatro), в кино́ (al cinema), в музе́е (al museo). Poi c’è un gruppo di luoghi che vogliono semplicemente на, e li impari come parole fisse: на по́чте (alla posta), на вокза́ле (alla stazione), на заво́де (in fabbrica), на ку́хне (in cucina), на ры́нке (al mercato), на стадио́не (allo stadio), на да́че (alla dacia, la casa di campagna), на мо́ре (al mare). Una buona abitudine è imparare ogni parola di luogo insieme alla sua preposizione: non solo по́чта, ma на по́чте.",
+          "Le preposizioni italiane non ti dicono quale scegliere. In italiano si dice «a scuola» e «al lavoro» con la stessa preposizione, ma in russo si dice в шко́ле e на рабо́те: la scuola è un edificio in cui ti trovi, il lavoro è un’attività. È l’esempio di contrasto, Днём де́ти в шко́ле. Allo stesso modo «in cucina» è на ку́хне, anche se «nella stanza» è в ко́мнате, e «in piazza» è на пло́щади. Quindi non tradurre dall’italiano: controlla quale preposizione vuole la parola di luogo e usa sempre quella."
+        ],
+        "examples": [
+          {
+            "id": "a1-v-or-na-1",
+            "text": "Мой брат сейчас на работе.",
+            "reading": "Мой брат сейча́с на рабо́те.",
+            "translation": "Mio fratello adesso è al lavoro.",
+            "focus": "на работе",
+            "distractors": [
+              "в работе",
+              "на работа"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-v-or-na-2",
+            "text": "Мы гуляем на улице.",
+            "reading": "Мы гуля́ем на у́лице.",
+            "translation": "Siamo fuori a fare una passeggiata.",
+            "focus": "на улице",
+            "distractors": [
+              "в улице",
+              "на улица"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-v-or-na-3",
+            "text": "Мама в магазине.",
+            "reading": "Ма́ма в магази́не.",
+            "translation": "La mamma è al negozio.",
+            "focus": "в магазине",
+            "distractors": [
+              "на магазине",
+              "в магазина"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-v-or-na-4",
+            "text": "Отец работает на заводе.",
+            "reading": "Оте́ц рабо́тает на заво́де.",
+            "translation": "Mio padre lavora in fabbrica.",
+            "focus": "на заводе",
+            "distractors": [
+              "в заводе",
+              "на завода"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-v-or-na-5",
+            "text": "Сейчас мы на концерте.",
+            "reading": "Сейча́с мы на конце́рте.",
+            "translation": "Adesso siamo a un concerto.",
+            "focus": "на концерте",
+            "distractors": [
+              "в концерте",
+              "на концерта"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-v-or-na-6",
+            "text": "Днём дети в школе.",
+            "reading": "Днём де́ти в шко́ле.",
+            "translation": "Di giorno i bambini sono a scuola.",
+            "focus": "в школе",
+            "distractors": [
+              "на школе",
+              "в школа"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "в",
+          "на"
+        ]
+      }
+    },
+    {
+      "row": 14,
+      "label": "Parlare di: о + prepositivo",
+      "lesson": {
+        "id": "a1-prep-about",
+        "level": "a1",
+        "title": "Parlare di qualcosa: о + prepositivo (о бра́те, об А́нне, обо мне)",
+        "summary": "Per dire di che cosa o di chi parli, pensi, leggi o scrivi, usa о (об, обо) con il prepositivo: Мы говори́м о Москве́. Risponde alle domande о ком? (di chi?) e о чём? (di che cosa?).",
+        "pattern": [
+          "о + prepositivo: о бра́те, о Москве́, о письме́",
+          "об davanti a un suono vocalico: об А́нне, об Ива́не, об отце́",
+          "обо мне, о тебе́, о нём, о ней, о нас, о вас, о них"
+        ],
+        "body": [
+          "La preposizione о significa «di» o «su» nel senso di «a proposito di». Dopo di essa il sostantivo va al prepositivo, con le stesse desinenze che conosci da где?: о бра́те (di mio fratello), о Москве́ (di Mosca), о письме́ (della lettera). Le parole come лес e сад, che dopo в e на prendono una -у accentata (в лесу́, в саду́), dopo о prendono la normale -е: о ле́се, о са́де. Usi о dopo i verbi del dire e del pensare: говори́ть о (parlare di), ду́мать о (pensare a), чита́ть о (leggere di), писа́ть о (scrivere di), знать о (sapere di). Attenzione: l’italiano dice «pensare a qualcuno», ma il russo usa anche qui о: Я ча́сто ду́маю о тебе́ (Penso spesso a te). о si usa anche dopo i sostantivi: фильм о Москве́ (un film su Mosca). Le domande sono о ком? (di chi?) per persone e animali e о чём? (di che cosa?) per cose e idee: О чём ты ду́маешь? (A che cosa pensi?)",
+          "о ha altre due forme. Davanti a una parola che comincia con un suono vocalico si dice об, un po’ come la d eufonica dell’italiano «ad Anna», ma in russo è obbligatoria: об А́нне (di Anna), об Ива́не (di Ivan), об отце́ (di mio padre), об уро́ке (della lezione), об э́том (di questo). La forma più lunga обо si usa davanti a мне e davanti alle forme di весь (обо всём, di tutto); quella che ti serve ora è обо мне (di me). L’accento cade su мне, e обо stesso non è accentato. I pronomi personali hanno le loro forme di prepositivo: обо мне, о тебе́, о нём, о ней, о нас, о вас, о них. Per dire «di lui», «di lei» o «di loro» usa о нём, о ней, о них con la н, non о его́ o о её: quelle forme significano «suo» (di lui, di lei), come in о его́ бра́те (di suo fratello).",
+          "Attenzione con об: va davanti a un suono vocalico, non davanti a ogni lettera vocale. Le lettere е, ё, ю e я cominciano con un suono «i» breve, come la i di «ieri», che qui conta come consonante, quindi si dice о Еле́не (di Elena), non об Еле́не. È l’esempio di contrasto, Мы говори́м о Еле́не, accanto a об А́нне e об Ива́не. Ricorda anche che quando о significa «di» o «su», il caso dopo è sempre il prepositivo, qualunque sia il verbo: forse conosci тебя́ da Я люблю́ тебя́ (Ti amo), ma «di te» è о тебе́, non о тебя́."
+        ],
+        "examples": [
+          {
+            "id": "a1-prep-about-1",
+            "text": "Это фильм о Москве.",
+            "reading": "Э́то фильм о Москве́.",
+            "translation": "Questo è un film su Mosca.",
+            "focus": "о Москве",
+            "distractors": [
+              "о Москва",
+              "об Москве"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-prep-about-2",
+            "text": "Я часто думаю о тебе.",
+            "reading": "Я ча́сто ду́маю о тебе́.",
+            "translation": "Penso spesso a te.",
+            "focus": "о тебе",
+            "distractors": [
+              "о тебя",
+              "о ты",
+              "об тебе"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-prep-about-3",
+            "text": "Анна пишет об отце.",
+            "reading": "А́нна пи́шет об отце́.",
+            "translation": "Anna sta scrivendo di suo padre.",
+            "focus": "об отце",
+            "distractors": [
+              "о отце",
+              "об отец",
+              "об отца"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-prep-about-4",
+            "text": "О чём ты думаешь?",
+            "reading": "О чём ты ду́маешь?",
+            "translation": "A che cosa stai pensando?",
+            "focus": "О чём",
+            "distractors": [
+              "О что",
+              "Об чём"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-prep-about-5",
+            "text": "Ольга не знает о нём.",
+            "reading": "О́льга не зна́ет о нём.",
+            "translation": "Olga non sa niente di lui.",
+            "focus": "о нём",
+            "distractors": [
+              "о его",
+              "о он",
+              "о ним"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-prep-about-6",
+            "text": "Мы говорим о Елене.",
+            "reading": "Мы говори́м о Еле́не.",
+            "translation": "Stiamo parlando di Elena.",
+            "focus": "о Елене",
+            "distractors": [
+              "об Елене",
+              "о Елена"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "о",
+          "об",
+          "обо"
+        ]
+      }
+    },
+    {
+      "row": 15,
+      "label": "Accusativo: il complemento oggetto (cose)",
+      "lesson": {
+        "id": "a1-acc-things",
+        "level": "a1",
+        "title": "L’accusativo per le cose: кни́гу, пе́сню",
+        "summary": "La cosa che leggi, vedi, ami o compri è il complemento oggetto, e il russo la mette al caso accusativo (что?). Per le cose cambiano solo i femminili in -а e -я: кни́га → кни́гу, пе́сня → пе́сню; tutti gli altri restano come sono.",
+        "pattern": [
+          "-а → -у, -я → -ю: кни́га → кни́гу, пе́сня → пе́сню",
+          "maschili, neutri e femminili in -ь invariati: журна́л, письмо́, тетра́дь",
+          "Я чита́ю кни́гу. Я ви́жу дом. Я люблю́ му́зыку."
+        ],
+        "body": [
+          "In Я чита́ю кни́гу (Leggo un libro), кни́гу è il complemento oggetto: la cosa su cui ricade l’azione. Il russo mette il complemento oggetto al caso accusativo, che per le cose risponde alla domanda что? (che cosa?). In italiano il sostantivo non cambia forma (il libro è qui, leggo il libro); solo i pronomi lo mostrano (lo leggo). In russo invece cambia la desinenza del sostantivo. Molti verbi di tutti i giorni hanno un complemento oggetto: чита́ть (leggere), ви́деть (vedere), люби́ть (amare), покупа́ть (comprare), знать (sapere, conoscere), писа́ть (scrivere), слу́шать (ascoltare), смотре́ть (guardare). Come in italiano, слу́шать e смотре́ть non vogliono preposizione: слу́шать му́зыку è «ascoltare la musica», смотре́ть фильм è «guardare un film».",
+          "Per le cose cambia solo un gruppo di sostantivi. I femminili in -а la cambiano in -у, quelli in -я in -ю: кни́га → кни́гу, газе́та → газе́ту, ры́ба → ры́бу, пе́сня → пе́сню. Le cose maschili e neutre mantengono esattamente la forma del nominativo: Я покупа́ю хлеб (Compro il pane), Он пи́шет письмо́ (Scrive una lettera), Мы смо́трим фильм (Guardiamo un film). Nemmeno i femminili in -ь cambiano: Она́ покупа́ет тетра́дь (Compra un quaderno). Le parole и́мя (nome) e вре́мя (tempo) finiscono in -я, ma sono neutre, quindi non cambiano: Я зна́ю его́ и́мя (So il suo nome). Anche le cose al plurale mantengono la forma del nominativo: Я люблю́ цветы́ (Amo i fiori). Le persone e gli animali funzionano diversamente al maschile singolare e al plurale (Я ви́жу бра́та, vedo mio fratello); questo è l’argomento di un’altra lezione.",
+          "L’accusativo indica il complemento oggetto, mai il soggetto; il suo altro uso, per la direzione (в шко́лу), arriva in un’altra lezione. Quando lo stesso sostantivo è il soggetto della frase, o viene dopo э́то (questo è), resta al nominativo: Э́то но́вая газе́та (Questo è un giornale nuovo), ma Я чита́ю газе́ту (Leggo il giornale). È l’esempio di contrasto. Chi ha appena imparato la -у tende a cambiare ogni sostantivo in -а che vede; chiediti invece se la parola è la cosa su cui ricade l’azione. Se è il soggetto, o viene dopo э́то, tieni la forma del dizionario. Attenzione a нра́вится e a есть: in Мне нра́вится кни́га (Mi piace il libro) кни́га è il soggetto, proprio come «il libro» in italiano, quindi resta al nominativo. In У меня́ есть кни́га (Ho un libro) l’italiano ha un complemento oggetto, ma in russo кни́га è il soggetto (alla lettera «presso di me c’è un libro»), quindi anche qui resta al nominativo."
+        ],
+        "examples": [
+          {
+            "id": "a1-acc-things-1",
+            "text": "Вечером я читаю книгу.",
+            "reading": "Ве́чером я чита́ю кни́гу.",
+            "translation": "La sera leggo un libro.",
+            "focus": "книгу",
+            "distractors": [
+              "книга",
+              "книге"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-acc-things-2",
+            "text": "Анна слушает музыку.",
+            "reading": "А́нна слу́шает му́зыку.",
+            "translation": "Anna sta ascoltando musica.",
+            "focus": "музыку",
+            "distractors": [
+              "музыка",
+              "музыке"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-acc-things-3",
+            "text": "Иван пишет письмо.",
+            "reading": "Ива́н пи́шет письмо́.",
+            "translation": "Ivan sta scrivendo una lettera.",
+            "focus": "письмо",
+            "distractors": [
+              "письму",
+              "письме"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-acc-things-4",
+            "text": "Сегодня мы смотрим фильм.",
+            "reading": "Сего́дня мы смо́трим фильм.",
+            "translation": "Oggi guardiamo un film.",
+            "focus": "фильм",
+            "distractors": [
+              "фильма",
+              "фильму",
+              "фильме"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-acc-things-5",
+            "text": "Я пишу песню.",
+            "reading": "Я пишу́ пе́сню.",
+            "translation": "Sto scrivendo una canzone.",
+            "focus": "песню",
+            "distractors": [
+              "песня",
+              "песне"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-acc-things-6",
+            "text": "Мама покупает тетрадь.",
+            "reading": "Ма́ма покупа́ет тетра́дь.",
+            "translation": "La mamma compra un quaderno.",
+            "focus": "тетрадь",
+            "distractors": [
+              "тетрадю",
+              "тетраду"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-acc-things-7",
+            "text": "Это новая газета.",
+            "reading": "Э́то но́вая газе́та.",
+            "translation": "Questo è un giornale nuovo.",
+            "focus": "газета",
+            "distractors": [
+              "газету",
+              "газете"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 16,
+      "label": "Moto a luogo: в/на + accusativo",
+      "lesson": {
+        "id": "a1-acc-direction",
+        "level": "a1",
+        "title": "Moto a luogo: в/на + accusativo (в шко́лу, на рабо́ту)",
+        "summary": "Per dire dove vai usa в o на con l’accusativo: Я иду́ в шко́лу. Risponde a куда́? (dove, con movimento), mentre где? (dove, senza movimento) vuole il prepositivo: в шко́ле.",
+        "pattern": [
+          "куда́? в/на + accusativo: в шко́лу, на рабо́ту, в парк, в кино́",
+          "где? в/на + prepositivo: в шко́ле, на рабо́те, в па́рке",
+          "Я иду́ в шко́лу. Я в шко́ле."
+        ],
+        "body": [
+          "L’italiano ha una sola parola, «dove», sia per «dove sei?» sia per «dove vai?». Il russo ne ha due, che corrispondono a ciò che la grammatica italiana chiama stato in luogo e moto a luogo. Где? chiede il luogo in cui qualcuno o qualcosa si trova. Куда́? chiede la direzione, il luogo verso cui qualcuno va. Per где? usi già в o на con il prepositivo: в шко́ле. Per куда́? usi le stesse preposizioni, ma il sostantivo va all’accusativo: Я иду́ в шко́лу (Vado a scuola), Она́ е́дет на рабо́ту (Va al lavoro). Куда́? ti serve dopo i verbi di movimento come идти́ (andare a piedi) ed е́хать (andare con un mezzo). Quindi «Dove vai?» è Куда́ ты идёшь?, mai Где ты идёшь?",
+          "Le desinenze dell’accusativo sono quelle che conosci dal complemento oggetto: -а diventa -у, -я diventa -ю, e gli altri sostantivi restano uguali. Quindi si dice в шко́лу, на по́чту, на ку́хню, в Москву́, в Росси́ю, ma в парк, в теа́тр, на вокза́л, в кино́. Scegli в o на esattamente come per где?: un luogo che vuole на per lo stato in luogo vuole на anche per il moto a luogo. на рабо́те → на рабо́ту, на конце́рте → на конце́рт, в магази́не → в магази́н. Ne impari uno e hai tutti e due. Un’eccezione importante: «a casa» senza movimento è до́ма, e «a casa» con movimento è домо́й, tutti e due senza preposizione: Я до́ма (Sono a casa), Я иду́ домо́й (Vado a casa). Я иду́ в дом significa «Entro in casa», nell’edificio. Andare da una persona è diverso: il russo usa к con un altro caso (Я иду́ к врачу́, vado dal medico), che imparerai più avanti. Non usare в o на con una persona.",
+          "Come in italiano («sono a scuola», «vado a scuola»), la preposizione spesso è la stessa per lo stato e per il moto, e in russo di solito solo il caso li distingue. Confronta l’esempio di contrasto А́нна рабо́тает в шко́ле (Anna lavora in una scuola) con Сейча́с я иду́ в шко́лу (Adesso vado a scuola). Dopo i verbi che dicono dove si è o dove si fa qualcosa, come жить, рабо́тать e гуля́ть, chiedi где? e usa il prepositivo. Dopo идти́ ed е́хать chiedi куда́? e usa l’accusativo. A parte i sostantivi in -а e -я, l’accusativo è uguale al nominativo, quindi guarda bene la desinenza: Мы гуля́ем в па́рке, ma Мы идём в парк. Alcune parole, come кино́, non cambiano mai: в кино́ risponde sia a где? sia a куда́?, e solo il verbo mostra che cosa intendi, come in italiano «sono al cinema» e «vado al cinema»."
+        ],
+        "examples": [
+          {
+            "id": "a1-acc-direction-1",
+            "text": "Сейчас я иду в школу.",
+            "reading": "Сейча́с я иду́ в шко́лу.",
+            "translation": "Adesso vado a scuola.",
+            "focus": "в школу",
+            "distractors": [
+              "в школе",
+              "на школу",
+              "в школа"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-acc-direction-2",
+            "text": "Мама едет на работу.",
+            "reading": "Ма́ма е́дет на рабо́ту.",
+            "translation": "La mamma va al lavoro.",
+            "focus": "на работу",
+            "distractors": [
+              "на работе",
+              "в работу"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-acc-direction-3",
+            "text": "Вечером мы идём в театр.",
+            "reading": "Ве́чером мы идём в теа́тр.",
+            "translation": "Stasera andiamo a teatro.",
+            "focus": "в театр",
+            "distractors": [
+              "в театре",
+              "на театр",
+              "в театра"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-acc-direction-4",
+            "text": "— Куда вы едете? — Мы едем в Москву.",
+            "reading": "— Куда́ вы е́дете? — Мы е́дем в Москву́.",
+            "translation": "«Dove andate?» «Andiamo a Mosca.»",
+            "focus": "в Москву",
+            "distractors": [
+              "в Москве",
+              "в Москва"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-acc-direction-5",
+            "text": "Иван идёт на почту.",
+            "reading": "Ива́н идёт на по́чту.",
+            "translation": "Ivan va alla posta.",
+            "focus": "на почту",
+            "distractors": [
+              "на почте",
+              "в почту",
+              "на почта"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-acc-direction-6",
+            "text": "Папа идёт на кухню.",
+            "reading": "Па́па идёт на ку́хню.",
+            "translation": "Papà va in cucina.",
+            "focus": "на кухню",
+            "distractors": [
+              "на кухне",
+              "на кухня"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-acc-direction-7",
+            "text": "Анна работает в школе.",
+            "reading": "А́нна рабо́тает в шко́ле.",
+            "translation": "Anna lavora in una scuola.",
+            "focus": "в школе",
+            "distractors": [
+              "в школу",
+              "на школе"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "куда",
+          "где"
+        ]
+      }
+    }
+  ]
+}

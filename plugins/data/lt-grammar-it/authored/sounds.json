@@ -1,0 +1,317 @@
+{
+  "level": {
+    "id": "sounds"
+  },
+  "rows": [
+    {
+      "row": 1,
+      "label": "Leggere il lituano: lettere e suoni",
+      "lesson": {
+        "id": "sounds-letters",
+        "level": "sounds",
+        "title": "Leggere il lituano: lettere e suoni",
+        "summary": "Il lituano si scrive quasi come si pronuncia, proprio come l’italiano. Impara le lettere in più (ą ę į ų ė y ū č š ž), i gruppi ch, dz e dž, la c che si legge come la z di «pizza» e la i che serve solo ad ammorbidire la consonante precedente, come in ačiū.",
+        "pattern": [
+          "č = c di «cena», š = sc di «scena», ž = j del francese «jour», c = z di «pizza»",
+          "ą ę į ų ū y ė sono vocali lunghe; į e y si pronunciano uguali",
+          "consonante + i + altra vocale: la i serve solo ad ammorbidire (ačiū, šiuo, kiaušinis)"
+        ],
+        "body": [
+          "Il lituano usa l’alfabeto latino con alcune lettere in più, e la sua ortografia è molto regolare, come quella italiana: quando sai quale suono indica ogni lettera, puoi leggere ad alta voce quasi ogni parola. Molte consonanti suonano più o meno come in italiano. Quelle da imparare sono č, che suona come la c di «cena» (čia, qui), š, come il gruppo sc di «scena» (šuo, cane), e ž, che è lo stesso suono ma sonoro, come la j del francese «jour» (žmona, moglie). Attenzione alla c: non è mai la c di «casa» né quella di «cena», ma sempre il suono ts, come la z di «pizza» (centras, centro). Due lettere insieme possono indicare un solo suono: ch è un suono aspro che l’italiano non ha, come il ch del tedesco «Bach» o la jota spagnola (choras, coro); dz è la z sonora di «zero» (dzūkas, uomo della regione di Dzūkija); dž è la g di «gelato» (džiaugsmas, gioia). Alcune lettere un italiano le legge male senza accorgersene. La z non è mai la z di «pizza» né quella di «zero»: è una s sonora, come la s di «sbaglio» (zuikis, lepre). La s è sempre sorda, come in «sole», anche tra due vocali. La g è sempre dura, come in «gatto», anche davanti a e, i e y (geras, buono; gyventi, vivere). La j è la i di «ieri» (jis, lui). La r è vibrante come quella italiana (ranka, mano), e la h, che compare quasi solo in parole straniere, si pronuncia davvero, come un’aspirazione leggera.",
+          "Il lituano ha vocali brevi e lunghe, e la lunghezza può distinguere due parole. In italiano la lunghezza conta solo nelle consonanti («nono» e «nonno»), quindi in lituano devi fare attenzione alle vocali. Le lettere con un piccolo uncino sotto, ą, ę, į e ų, un tempo erano vocali nasali; oggi sono semplicemente a lunga, e lunga, i lunga e u lunga. La ą di knygą (il libro, come complemento oggetto) è una a lunga, senza niente di nasale. Anche la y è una i lunga, quindi la y di gyventi (vivere) e la į di įdomus (interessante) sono lo stesso suono. La ū è una u lunga, come in ačiū (grazie) e sūnus (figlio), mentre la u semplice è breve. La ė è una e lunga e chiusa, come la é di «perché» ma più lunga (upė, fiume). La e semplice invece è aperta, ancora più della è di «bene», e spesso si avvicina a una a (medis, albero). La o di solito è lunga, come la o chiusa di «sole» allungata (namo, a casa).",
+          "Ogni consonante ha una versione dura e una molle. Davanti a i, y, į, e, ę ed ė la consonante è molle: si pronuncia alzando la parte centrale della lingua verso il palato, un po’ come gn di «gnocchi» rispetto a n. Quasi mai devi sforzarti, perché è la vocale a portare con sé la mollezza. Quello che richiede attenzione è la grafia. Per rendere molle una consonante davanti ad a, o, u o ū, il lituano scrive una i che non è una vocale a sé, proprio come la i di «ciao» o di «giallo», che non si pronuncia ma cambia il suono della consonante. In ačiū (grazie) la i ammorbidisce soltanto la č: pronuncia la parola in due sillabe, a-čū (più o meno «a-ciù» con la u lunga), non a-či-ū. La stessa i compare in šiuo (con questo), in kiaušinis (uovo), che si dice più o meno «kiau-sci-nis», e in molte desinenze, come broliai (fratelli) e tikiu (credo).",
+          "A parte questa i, in lituano non ci sono lettere mute: pronuncia tutte le lettere che vedi. Laikraštis (giornale) ha tre sillabe e si sentono tutte le consonanti, anche quella finale: molte parole lituane finiscono in consonante, e non bisogna aggiungere una vocale alla fine. Le consonanti doppie come quelle italiane invece quasi non esistono. Alcune coppie di vocali si leggono in una sola sillaba: ai come in «mai» (laikas, tempo), ei come in «sei» ma con la e più aperta (eiti, andare), au come in «auto» (autobusas, autobus), ie, che parte da una i e scivola verso la e (pienas, latte), e uo, che parte da una u e scivola verso la o (duona, pane). Attenzione: ie e uo non sono come in «ieri» o «buono», dove la i e la u sono brevissime; in lituano la i e la u si sentono bene e la e e la o sono più deboli. Le lettere non mostrano quale sillaba è accentata: per questo c’è una lezione apposta."
+        ],
+        "examples": [
+          {
+            "id": "sounds-letters-1",
+            "text": "Ačiū, labai skanu.",
+            "translation": "Grazie, è buonissimo.",
+            "focus": "Ačiū",
+            "distractors": [
+              "Aciu",
+              "Ačių",
+              "Aču"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-letters-2",
+            "text": "Čia mano šuo.",
+            "translation": "Questo è il mio cane.",
+            "focus": "šuo",
+            "distractors": [
+              "suo",
+              "šiuo"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-letters-3",
+            "text": "Kiaušinis yra šaldytuve.",
+            "translation": "L’uovo è in frigo.",
+            "focus": "Kiaušinis",
+            "distractors": [
+              "Kaušinis",
+              "Kiausinis"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-letters-4",
+            "text": "Mano draugas gyvena Vilniuje.",
+            "translation": "Il mio amico vive a Vilnius.",
+            "focus": "gyvena",
+            "distractors": [
+              "givena",
+              "gyvęna"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-letters-5",
+            "text": "Mano žmona geria arbatą.",
+            "translation": "Mia moglie sta bevendo il tè.",
+            "focus": "žmona",
+            "distractors": [
+              "zmona",
+              "šmona"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-letters-6",
+            "text": "Vaikai žaidžia kieme.",
+            "translation": "I bambini giocano in cortile.",
+            "focus": "žaidžia",
+            "distractors": [
+              "žaidzia",
+              "žaidčia"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-letters-7",
+            "text": "Centras yra netoli.",
+            "translation": "Il centro non è lontano.",
+            "focus": "Centras",
+            "distractors": [
+              "Tsentras",
+              "Čentras",
+              "Kentras"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-letters-8",
+            "text": "Choras dainuoja bažnyčioje.",
+            "translation": "Il coro canta in chiesa.",
+            "focus": "Choras",
+            "distractors": [
+              "Koras",
+              "Horas"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "tags": [
+          "pronunciation"
+        ]
+      }
+    },
+    {
+      "row": 2,
+      "label": "L’accento e i suoi segni",
+      "lesson": {
+        "id": "sounds-accents",
+        "level": "sounds",
+        "title": "L’accento e i suoi segni",
+        "summary": "L’accento lituano è libero: può cadere su qualsiasi sillaba e spostarsi tra le forme di una stessa parola. I dizionari e questa app lo segnano con tre segni (accento acuto, accento grave e tilde); nella scrittura normale non si mettono.",
+        "pattern": [
+          "l’accento cade su qualsiasi sillaba: all’inizio, in mezzo o alla fine della parola",
+          "spesso cambia posto tra le forme di una stessa parola",
+          "i segni si trovano nei dizionari e in questa app, mai nella scrittura normale"
+        ],
+        "body": [
+          "Ogni parola lituana di più sillabe ha una sillaba tonica, pronunciata con più forza delle altre, ma la grafia normale non dice quale sia. L’accento è libero, come in italiano («àncora» e «ancóra», «càpito» e «capìto»): può cadere sulla prima sillaba, come in vyras (uomo), sull’ultima, come in ranka (mano), o in mezzo a una parola più lunga. In più è mobile: una stessa parola può spostarlo da una forma all’altra. Vaikas (bambino) ha l’accento sulla prima sillaba, ma il plurale vaikai (bambini) ce l’ha sull’ultima. In italiano l’accento di un sostantivo resta quasi sempre sulla stessa sillaba («bambino», «bambini»), quindi tenderai a mettere l’accento dove lo conosci dalla forma di base. Molti sostantivi e verbi lituani si comportano come vaikas, perciò l’accento di una forma non ti dice quello delle altre.",
+          "In italiano l’accento si scrive solo in fondo alla parola («città», «perché»); il testo lituano normale non lo mostra mai. Per questo i dizionari, i libri di testo e questa app segnano l’accento con tre segni. L’accento acuto (il segno di «perché») sta su una vocale lunga o su un dittongo tonici: výras (uomo). L’accento grave (il segno di «città») sta su una vocale breve tonica: rankà (mano), knygà (libro), žmogùs (persona). La tilde (~), il segno della ñ spagnola, indica anch’essa una sillaba lunga tonica, come in vaĩkas (bambino) e namõ (a casa, verso casa). Quando la vocale è seguita da l, m, n o r nella stessa sillaba, la tilde può stare su quella consonante: vil̃kas (lupo). Al plurale l’accento di vaĩkas passa alla fine: vaikaĩ (bambini). Attenzione: in italiano acuto e grave distinguono la e chiusa di «perché» dalla e aperta di «caffè»; in lituano non dicono nulla di aperto o chiuso, ma solo se la sillaba tonica è lunga o breve.",
+          "L’accento acuto e la tilde indicano entrambi che la sillaba è tonica e lunga. La differenza tra i due è di tono: con l’acuto la voce parte alta e scende, con la tilde sale. L’italiano non usa il tono in questo modo, ma solo la forza. Ai linguisti questa differenza interessa, e spiega alcuni cambiamenti nelle desinenze, ma chi impara la lingua viene capito benissimo anche senza. Quello che conta è accentare la sillaba giusta e tenere lunghe le vocali lunghe e brevi quelle brevi. Quando impari una parola nuova, guarda dove sta il segno e ripeti la parola ad alta voce qualche volta con quell’accento.",
+          "Nel lituano normale questi segni non si scrivono mai: né nei libri, né nei giornali, né sui cartelli o nei messaggi, quindi non aggiungerli quando scrivi. In questa app le frasi sono scritte nel modo normale, e l’app disegna per te i segni d’accento sopra le parole, prendendoli dai suoi dizionari. Usali come aiuto per la lettura, non come parte dell’ortografia."
+        ],
+        "examples": [
+          {
+            "id": "sounds-accents-1",
+            "text": "Tas vyras yra mano tėvas.",
+            "translation": "Quell’uomo è mio padre.",
+            "focus": "vyras",
+            "distractors": [
+              "vyrą",
+              "vyro"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-accents-2",
+            "text": "Mano ranka šalta.",
+            "translation": "Ho la mano fredda.",
+            "focus": "ranka",
+            "distractors": [
+              "ranką",
+              "rankos"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-accents-3",
+            "text": "Vaikas miega.",
+            "translation": "Il bambino dorme.",
+            "focus": "Vaikas",
+            "distractors": [
+              "Vaiką",
+              "Vaiko"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-accents-4",
+            "text": "Vaikai jau miega.",
+            "translation": "I bambini dormono già.",
+            "focus": "Vaikai",
+            "distractors": [
+              "Vaikų",
+              "Vaikus"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-accents-5",
+            "text": "Miške gyvena vilkas.",
+            "translation": "Nel bosco vive un lupo.",
+            "focus": "vilkas",
+            "distractors": [
+              "vilką",
+              "vilko"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-accents-6",
+            "text": "Vakare einu namo.",
+            "translation": "La sera vado a casa.",
+            "focus": "namo",
+            "distractors": [
+              "namuose",
+              "namas"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-accents-7",
+            "text": "Ši knyga labai įdomi.",
+            "translation": "Questo libro è molto interessante.",
+            "focus": "knyga",
+            "distractors": [
+              "knygą",
+              "knygos"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-accents-8",
+            "text": "Jis geras žmogus.",
+            "translation": "È una brava persona.",
+            "focus": "žmogus",
+            "distractors": [
+              "žmogų",
+              "žmonės"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "tags": [
+          "pronunciation"
+        ]
+      }
+    }
+  ]
+}
