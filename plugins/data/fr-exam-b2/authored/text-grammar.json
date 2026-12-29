@@ -1,0 +1,1559 @@
+[
+	{
+		"id": "b2-text-grammar-0001",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Chère Capucine,\n\nMe voici à Erquy pour une semaine de stage de voile ! Avant lundi, je n'étais jamais montée sur un bateau, et j'avoue que j'avais un peu peur. Notre moniteur, un ancien pêcheur [1] la patience m'impressionne, nous fait sortir chaque matin, à moins que le vent ne [2] trop fort. Dans ce cas, il nous apprend les nœuds sur la plage. Mardi, notre bateau s'est retourné et je suis tombée à l'eau avec Lisandro, un garçon de mon groupe. Bien que la Manche [3] froide même en juillet, ce bain imprévu nous a fait rire pendant une heure ! Hier, j'ai enfin réussi à diriger le bateau toute seule, et le moniteur m'a dit que j'[4] fait des progrès étonnants depuis lundi. Je regrette vraiment que tu n'aies pas pu venir. Si tu avais été là, tu [5] le coucher de soleil sur le cap Fréhel hier soir : le ciel était tout rose ! Il reste deux places pour le stage d'août, si ça te tente.\n\nJe t'embrasse,\nTifenn"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-text-grammar-0001-1",
+				"stem": "",
+				"choices": [
+					"dont",
+					"que",
+					"duquel"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“Dont” means “whose” here: the patience of the fisherman (“la patience de ce pêcheur”). “Que” would need a missing object, and “duquel” is not used this way.",
+					"de": "„Dont“ bedeutet hier „dessen“: die Geduld des Fischers („la patience de ce pêcheur“). „Que“ bräuchte ein fehlendes Objekt, und „duquel“ wird so nicht verwendet."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a2-relative-ou-dont"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0001-2",
+				"stem": "",
+				"choices": [
+					"soufflera",
+					"soufflait",
+					"souffle"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“À moins que” (unless) is always followed by the subjunctive: “à moins que le vent ne souffle”.",
+					"de": "Nach „à moins que“ (es sei denn) steht immer der Subjonctif: „à moins que le vent ne souffle“."
+				}
+			},
+			{
+				"id": "b2-text-grammar-0001-3",
+				"stem": "",
+				"choices": [
+					"sera",
+					"soit",
+					"est"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“Bien que” (although) takes the subjunctive: “bien que la Manche soit froide”. The indicative forms are wrong after it.",
+					"de": "„Bien que“ (obwohl) verlangt den Subjonctif: „bien que la Manche soit froide“. Der Indikativ ist danach falsch."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-contrast"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0001-4",
+				"stem": "",
+				"choices": [
+					"avais",
+					"aie",
+					"aurai"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "After a reporting verb in the past (“m'a dit que”), an earlier action is in the plus-que-parfait: “j'avais fait des progrès”.",
+					"de": "Nach einem Redeverb in der Vergangenheit („m'a dit que“) steht eine frühere Handlung im Plusquamperfekt: „j'avais fait des progrès“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-reported-speech"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0001-5",
+				"stem": "",
+				"choices": [
+					"aurais vu",
+					"verrais",
+					"avais vu"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“Si” + plus-que-parfait (“si tu avais été là”) about the past is followed by the conditionnel passé: “tu aurais vu”.",
+					"de": "Auf „si“ + Plusquamperfekt („si tu avais été là“) über die Vergangenheit folgt das Conditionnel passé: „tu aurais vu“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-conditionnel-passe"
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-text-grammar-0002",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Salut Walid,\n\nÇa y est, ta petite sœur est docteure en biologie ! Hier après-midi, j'ai soutenu ma thèse sur les vers de terre à l'université d'Amiens, devant un jury de cinq chercheurs. Je n'avais presque pas dormi, car je craignais que le jury ne me [1] des questions impossibles. Finalement, tout s'est bien passé : j'ai même su répondre à une question sur les champignons [2] je ne m'attendais pas du tout. Après une heure de discussion, ma thèse [3] à l'unanimité ! Papa et Maman étaient au premier rang, et Maman a pleuré pendant tout le discours de mon directeur. Il a raconté, en [4], que le premier jour, j'avais renversé un seau de terre dans son bureau. Ce soir, je suis épuisée, mais tellement heureuse. Tu m'as demandé un exemplaire de la thèse pour ta bibliothèque : je [5] enverrai dès que l'imprimeur me l'aura rendu. Je ne suis pas sûre que tu la lises en entier, mais ça me fait plaisir !\n\nJe t'embrasse fort,\nSelma"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-text-grammar-0002-1",
+				"stem": "",
+				"choices": [
+					"pose",
+					"posait",
+					"posera"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "A verb of fear (“je craignais que”) takes the subjunctive: “que le jury ne me pose”.",
+					"de": "Nach einem Verb der Befürchtung („je craignais que“) steht der Subjonctif: „que le jury ne me pose“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-subjonctif-uses"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0002-2",
+				"stem": "",
+				"choices": [
+					"dont",
+					"à laquelle",
+					"auquel"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“S'attendre à” takes “à”, and “question” is feminine: “à laquelle”. “Auquel” is masculine, and “dont” replaces “de”.",
+					"de": "„S'attendre à“ verlangt „à“, und „question“ ist feminin: „à laquelle“. „Auquel“ ist maskulin, „dont“ ersetzt „de“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-relative-lequel"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0002-3",
+				"stem": "",
+				"choices": [
+					"a été accepté",
+					"a accepté",
+					"a été acceptée"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The thesis is accepted by the jury: passive “a été acceptée”, with the participle agreeing with “ma thèse” (feminine).",
+					"de": "Die Doktorarbeit wird von der Jury angenommen: Passiv „a été acceptée“, das Partizip richtet sich nach „ma thèse“ (feminin)."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-passive"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0002-4",
+				"stem": "",
+				"choices": [
+					"sourire",
+					"souri",
+					"souriant"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“En” + present participle forms the gérondif: “en souriant” (while smiling).",
+					"de": "„En“ + Partizip Präsens bildet das Gérondif: „en souriant“ (lächelnd)."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-gerondif"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0002-5",
+				"stem": "",
+				"choices": [
+					"te l'",
+					"la te",
+					"te la"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Order: “te” before “le/la”, and “la” is elided before a vowel: “je te l'enverrai”.",
+					"de": "Reihenfolge: „te“ vor „le/la“, und „la“ wird vor Vokal elidiert: „je te l'enverrai“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a2-pronoun-order"
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-text-grammar-0003",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Samedi 14 mars 2026\n\nPremier jour de bénévolat au centre de soins pour animaux sauvages, près de Rodez ! Je m'étais inscrit dès janvier, mais il fallait d'abord que je [1] une formation de deux week-ends. Ce matin, la responsable, Honorine, m'a confié trois hérissons [2] des habitants avaient trouvés blessés dans leur jardin. Ils dorment dans des caisses remplies de papier journal, au chaud. Mon travail : les peser chaque matin, nettoyer leurs caisses et [3] donner à manger toutes les quatre heures. [4] le plus petit refusait sa nourriture, Honorine m'a appris à le nourrir avec une seringue, très doucement. Au bout de vingt minutes, il a enfin avalé quelques gouttes ! J'étais aussi fier que si j'avais gagné une médaille. Si tout va bien, les trois hérissons seront relâchés en avril, dans un bois tranquille. J'aurais volontiers continué jusqu'au soir si on ne m'[5] pas demandé de partir à dix-sept heures. Vivement samedi prochain !"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-text-grammar-0003-1",
+				"stem": "",
+				"choices": [
+					"suive",
+					"suivrai",
+					"suis"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“Il fallait que” takes the subjunctive: “que je suive” (from “suivre”).",
+					"de": "Nach „il fallait que“ steht der Subjonctif: „que je suive“ (von „suivre“)."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-subjonctif-uses"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0003-2",
+				"stem": "",
+				"choices": [
+					"qui",
+					"que",
+					"dont"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“Des habitants” is the subject of the relative clause, so the hedgehogs are its object: “que” (no elision before “des”). That is also why “trouvés” agrees.",
+					"de": "„Des habitants“ ist das Subjekt des Relativsatzes, die Igel sind das Objekt: „que“ (vor „des“ keine Elision). Deshalb ist „trouvés“ auch angeglichen."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a2-relative-qui-que"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0003-3",
+				"stem": "",
+				"choices": [
+					"leurs",
+					"les",
+					"leur"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“Donner à manger à quelqu'un” takes an indirect object: “leur donner” (to them). “Leurs” is a possessive.",
+					"de": "„Donner à manger à quelqu'un“ verlangt ein indirektes Objekt: „leur donner“ (ihnen). „Leurs“ ist ein Possessiv."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a2-indirect-object-pronouns"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0003-4",
+				"stem": "",
+				"choices": [
+					"Comme",
+					"Pourtant",
+					"Malgré"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“Comme” at the start of a sentence gives the cause: as the smallest one refused its food. “Malgré” needs a noun, and “pourtant” cannot introduce a subordinate clause.",
+					"de": "„Comme“ am Satzanfang nennt den Grund: Da der Kleinste nichts fraß. „Malgré“ braucht ein Nomen, „pourtant“ leitet keinen Nebensatz ein."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-cause-consequence"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0003-5",
+				"stem": "",
+				"choices": [
+					"ait",
+					"avait",
+					"aurait"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "After “si” about the past, French uses the plus-que-parfait, never the conditional: “si on ne m'avait pas demandé”.",
+					"de": "Nach „si“ über die Vergangenheit steht das Plusquamperfekt, nie das Conditionnel: „si on ne m'avait pas demandé“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-conditionnel-passe"
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-text-grammar-0004",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Chers Monsieur et Madame Quang,\n\nJe suis vraiment désolée pour la tache [1] est apparue au plafond de votre salle de bains. Vous aviez raison : l'eau venait bien de chez moi. Le plombier est passé ce matin et a découvert qu'un tuyau fuyait sous ma baignoire depuis plusieurs semaines, sans que je m'en [2] compte. Il l'a réparé tout de suite, donc la tache ne devrait plus grandir. Le plafond devra quand même sécher plusieurs semaines avant d'être repeint. J'ai aussi appelé mon assurance, qui m'a envoyé un constat amiable. J'ai déjà rempli ma partie, mais il faudrait que vous le [3] avant vendredi pour que le dossier puisse avancer. Pourriez-vous m'indiquer un moment où vous serez chez vous ? Je passerai [4] apporter, avec une petite boîte de chocolats pour me faire pardonner. Bien entendu, les travaux de peinture seront entièrement payés [5] mon assurance, et c'est vous qui choisirez le peintre.\n\nEncore pardon pour ce désagrément,\nLyna Benhamou\n3e étage"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-text-grammar-0004-1",
+				"stem": "",
+				"choices": [
+					"dont",
+					"que",
+					"qui"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The stain is the subject of “est apparue”, so the relative pronoun is “qui”.",
+					"de": "Der Fleck ist das Subjekt von „est apparue“, also steht das Relativpronomen „qui“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a2-relative-qui-que"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0004-2",
+				"stem": "",
+				"choices": [
+					"rende",
+					"rends",
+					"rendra"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“Sans que” (without) is always followed by the subjunctive: “sans que je m'en rende compte”.",
+					"de": "Nach „sans que“ (ohne dass) steht immer der Subjonctif: „sans que je m'en rende compte“."
+				}
+			},
+			{
+				"id": "b2-text-grammar-0004-3",
+				"stem": "",
+				"choices": [
+					"signez",
+					"signiez",
+					"signerez"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“Il faudrait que” takes the subjunctive: “que vous le signiez”.",
+					"de": "Nach „il faudrait que“ steht der Subjonctif: „que vous le signiez“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-subjonctif-uses"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0004-4",
+				"stem": "",
+				"choices": [
+					"vous l'",
+					"le vous",
+					"vous lui"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“Vous” comes before “le”, which is elided before a vowel: “vous l'apporter”. “Lui” replaces a person, not the form.",
+					"de": "„Vous“ steht vor „le“, das vor Vokal elidiert wird: „vous l'apporter“. „Lui“ ersetzt eine Person, nicht das Formular."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a2-pronoun-order"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0004-5",
+				"stem": "",
+				"choices": [
+					"pour",
+					"par",
+					"de"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "In the passive, the one who does the action is introduced by “par”: “payés par mon assurance”.",
+					"de": "Im Passiv wird der Handelnde mit „par“ eingeleitet: „payés par mon assurance“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-passive"
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-text-grammar-0005",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Bonjour à tous,\n\nJe m'appelle Gonçalo, j'ai vingt-neuf ans et je viens de Porto. Je suis arrivé en France il y a deux ans, après [1] mes études d'ingénieur à Coimbra, et je travaille aujourd'hui dans une entreprise de Nevers qui fabrique des pièces pour les trains. Je parle français tous les jours au bureau ; pourtant, je fais encore des erreurs [2] mes collègues se moquent gentiment, surtout avec le subjonctif ! Ce [3] j'ai le plus besoin, c'est de pratiquer l'oral en dehors du travail, dans des situations de tous les jours. Je cherche donc trois ou quatre personnes pour que nous [4] chaque semaine en français autour d'un jeu de société. De mon côté, j'apporterai des jeux portugais et je vous ferai découvrir notre musique. [5] dans le centre-ville, je peux facilement rejoindre le groupe dans un café, le mardi ou le jeudi soir.\n\nAu plaisir de vous lire,\nGonçalo"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-text-grammar-0005-1",
+				"stem": "",
+				"choices": [
+					"être terminé",
+					"avoir terminé",
+					"avoir terminer"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“Après” + past infinitive: “après avoir terminé” (after finishing). “Terminer” takes “avoir”.",
+					"de": "„Après“ + Infinitiv Perfekt: „après avoir terminé“ (nachdem ich … beendet hatte). „Terminer“ bildet das Perfekt mit „avoir“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a2-prepositions-more"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0005-2",
+				"stem": "",
+				"choices": [
+					"dont",
+					"que",
+					"auxquelles"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“Se moquer de” takes “de”, so the relative pronoun is “dont”. “Auxquelles” would need “à”.",
+					"de": "„Se moquer de“ verlangt „de“, also steht „dont“. „Auxquelles“ bräuchte „à“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a2-relative-ou-dont"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0005-3",
+				"stem": "",
+				"choices": [
+					"que",
+					"qui",
+					"dont"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“Avoir besoin de” takes “de”: “ce dont j'ai besoin” (what I need).",
+					"de": "„Avoir besoin de“ verlangt „de“: „ce dont j'ai besoin“ (was ich brauche)."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-ce-qui-ce-que"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0005-4",
+				"stem": "",
+				"choices": [
+					"parlerons",
+					"parlons",
+					"parlions"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“Pour que” (so that) is followed by the subjunctive: “pour que nous parlions chaque semaine en français”.",
+					"de": "Nach „pour que“ (damit) steht der Subjonctif: „pour que nous parlions chaque semaine en français“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-purpose"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0005-5",
+				"stem": "",
+				"choices": [
+					"Travaillant",
+					"Travailler",
+					"Travaillé"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The present participle “travaillant” gives the reason (as I work in the centre). The past participle and the infinitive cannot start the sentence like this.",
+					"de": "Das Partizip Präsens „travaillant“ nennt den Grund (da ich im Zentrum arbeite). Partizip Perfekt und Infinitiv passen so nicht an den Satzanfang."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-participe-present"
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-text-grammar-0006",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Un an dans notre camion\n\nIl y a un an, Boubacar et moi avons vendu presque tous nos meubles pour vivre dans un vieux camion de livraison, dans [1] nous avions installé un lit, une petite cuisine et un poêle à bois. Nos parents doutaient que nous [2] tenir plus d'un mois. Pourtant, nous sommes toujours là ! Nous travaillons tous les deux à distance : je suis traductrice et Boubacar dessine des plans pour des architectes. [3] réseau dans les montagnes, nous nous garons parfois devant une bibliothèque pour utiliser son wifi. Le plus difficile, c'est l'hiver. Le mois dernier, près de Barcelonnette, nous nous sommes réveillés avec de la glace sur les fenêtres : le poêle [4] au milieu de la nuit. Mais chaque matin, nous ouvrons la porte sur un paysage différent, et ça n'a pas de prix. Nous avons déjà traversé les Alpes, la Provence et une partie de l'Italie. Si on nous proposait aujourd'hui de revenir dans un appartement, nous [5] sans hésiter.\n\nSolveig"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-text-grammar-0006-1",
+				"stem": "",
+				"choices": [
+					"lequel",
+					"laquelle",
+					"quoi"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "After a preposition, a thing is taken up by “lequel”, agreeing with “camion” (masculine): “dans lequel”. “Quoi” is not used after a noun like this.",
+					"de": "Nach einer Präposition wird eine Sache mit „lequel“ aufgenommen, angeglichen an „camion“ (maskulin): „dans lequel“. „Quoi“ steht so nicht nach einem Nomen."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-relative-lequel"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0006-2",
+				"stem": "",
+				"choices": [
+					"puissions",
+					"pourrons",
+					"pouvons"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“Douter que” expresses doubt and takes the subjunctive: “que nous puissions”.",
+					"de": "„Douter que“ drückt Zweifel aus und verlangt den Subjonctif: „que nous puissions“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-subjonctif-opinion"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0006-3",
+				"stem": "",
+				"choices": [
+					"Grâce au",
+					"Faute de",
+					"Parce que"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“Faute de” + noun means “for lack of”: there is no signal, so they use the library's wifi. “Parce que” needs a whole clause.",
+					"de": "„Faute de“ + Nomen bedeutet „mangels“: Es gibt kein Netz, deshalb nutzen sie das WLAN der Bibliothek. „Parce que“ braucht einen ganzen Satz."
+				}
+			},
+			{
+				"id": "b2-text-grammar-0006-4",
+				"stem": "",
+				"choices": [
+					"s'avait éteint",
+					"s'était éteint",
+					"s'était éteinte"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The stove went out before they woke up: plus-que-parfait. A reflexive verb takes “être”, and “poêle” is masculine: “s'était éteint”.",
+					"de": "Der Ofen ging aus, bevor sie aufwachten: Plusquamperfekt. Reflexive Verben bilden es mit „être“, und „poêle“ ist maskulin: „s'était éteint“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-plus-que-parfait"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0006-5",
+				"stem": "",
+				"choices": [
+					"refuserions",
+					"refuserons",
+					"refusions"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“Si” + imparfait (“si on nous proposait”) is followed by the conditionnel présent: “nous refuserions”.",
+					"de": "Auf „si“ + Imparfait („si on nous proposait“) folgt das Conditionnel présent: „nous refuserions“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-si-imparfait"
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-text-grammar-0007",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Chère Carolina,\n\nTu vas sans doute être surprise de recevoir ce message après tant d'années ! C'est Violette, ta voisine de table en terminale au lycée de Castres. Tu te souviens de Mathéo, [1] tu prêtais toujours tes cahiers de maths ? C'est lui qui m'a donné ton adresse. Avec quelques anciens élèves, nous organisons des retrouvailles pour les vingt ans de notre bac, le samedi 17 octobre. Il serait vraiment dommage que tu ne [2] pas là, toi qui faisais rire toute la classe ! Mathéo m'a demandé [3] tu vivais toujours au Portugal : si c'est le cas, nous pourrions t'aider à payer le billet d'avion. Nous avons réservé la grande salle du restaurant Le Pastel, [4] la terrasse donne sur la rivière. Il y aura un buffet, de la musique des années 2000 et, bien sûr, les vieilles photos de classe. Je t'enverrai le programme détaillé dès que nous l'[5].\n\nJe t'embrasse en espérant te revoir bientôt,\nViolette"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-text-grammar-0007-1",
+				"stem": "",
+				"choices": [
+					"à qui",
+					"dont",
+					"qui"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“Prêter quelque chose à quelqu'un”: the person is introduced by “à”, so “à qui tu prêtais tes cahiers”.",
+					"de": "„Prêter quelque chose à quelqu'un“: Die Person wird mit „à“ angeschlossen, also „à qui tu prêtais tes cahiers“."
+				}
+			},
+			{
+				"id": "b2-text-grammar-0007-2",
+				"stem": "",
+				"choices": [
+					"serais",
+					"sois",
+					"es"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“Il serait dommage que” expresses a feeling and takes the subjunctive: “que tu ne sois pas là”.",
+					"de": "„Il serait dommage que“ drückt ein Gefühl aus und verlangt den Subjonctif: „que tu ne sois pas là“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-subjonctif-uses"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0007-3",
+				"stem": "",
+				"choices": [
+					"si",
+					"que",
+					"ce que"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "A reported yes/no question is introduced by “si”: “il m'a demandé si tu vivais…”.",
+					"de": "Eine indirekte Ja/Nein-Frage wird mit „si“ eingeleitet: „il m'a demandé si tu vivais…“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-reported-questions"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0007-4",
+				"stem": "",
+				"choices": [
+					"que",
+					"qui",
+					"dont"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“Dont” means “whose” here: the terrace of the restaurant (“la terrasse du restaurant”).",
+					"de": "„Dont“ bedeutet hier „dessen“: die Terrasse des Restaurants („la terrasse du restaurant“)."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a2-relative-ou-dont"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0007-5",
+				"stem": "",
+				"choices": [
+					"avions terminé",
+					"ayons terminé",
+					"aurons terminé"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "After “dès que” with a future main clause (“je t'enverrai”), French uses the futur antérieur: “dès que nous l'aurons terminé”.",
+					"de": "Nach „dès que“ mit Futur im Hauptsatz („je t'enverrai“) steht das Futur antérieur: „dès que nous l'aurons terminé“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-futur-anterieur"
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-text-grammar-0008",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Cher Papi,\n\nTu te souviens de la vieille horloge de ton père, celle qui ne marchait plus depuis des années au fond de mon garage ? Je l'ai enfin fait [1] par un horloger d'Auxerre ! Il a dû remplacer deux petites pièces en laiton [2] le mécanisme ne pouvait pas tourner, puis il a nettoyé le bois avec beaucoup de soin. Il m'a dit qu'il n'[3] jamais vu une horloge de ce genre aussi bien conservée et qu'elle avait sûrement été fabriquée dans le Jura. Depuis lundi, elle est accrochée dans mon salon et sonne toutes les heures. [4] ce bruit m'ait réveillé les deux premières nuits, je ne pourrais plus m'en passer : on dirait que la maison respire. Chaque fois que je l'entends, je repense aux histoires que tu me racontais sur ton enfance à la ferme. Si tu [5] d'accord, je l'apporterai chez toi à Pâques, pour que tu l'entendes sonner de nouveau.\n\nJe t'embrasse,\nFélicien"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-text-grammar-0008-1",
+				"stem": "",
+				"choices": [
+					"réparer",
+					"réparée",
+					"réparé"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“Faire” + infinitive means having something done by someone else: “je l'ai fait réparer”. The infinitive does not change.",
+					"de": "„Faire“ + Infinitiv bedeutet, etwas machen zu lassen: „je l'ai fait réparer“. Der Infinitiv bleibt unverändert."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-faire-causatif"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0008-2",
+				"stem": "",
+				"choices": [
+					"sans qui",
+					"sans lesquelles",
+					"sans lequel"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "After a preposition, “lequel” agrees with the noun it takes up: “pièces” is feminine plural, so “sans lesquelles”. “Qui” after a preposition is for people.",
+					"de": "Nach einer Präposition richtet sich „lequel“ nach dem Bezugsnomen: „pièces“ ist feminin Plural, also „sans lesquelles“. „Qui“ nach Präposition steht für Personen."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-relative-lequel"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0008-3",
+				"stem": "",
+				"choices": [
+					"avait",
+					"aura",
+					"ait"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "After “il m'a dit que”, an earlier experience is in the plus-que-parfait: “il n'avait jamais vu”.",
+					"de": "Nach „il m'a dit que“ steht eine frühere Erfahrung im Plusquamperfekt: „il n'avait jamais vu“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-reported-speech"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0008-4",
+				"stem": "",
+				"choices": [
+					"Puisque",
+					"Bien que",
+					"Même si"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Only “bien que” takes the subjunctive (“m'ait réveillé”). “Même si” and “puisque” are followed by the indicative.",
+					"de": "Nur „bien que“ verlangt den Subjonctif („m'ait réveillé“). Nach „même si“ und „puisque“ steht der Indikativ."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-contrast"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0008-5",
+				"stem": "",
+				"choices": [
+					"seras",
+					"serais",
+					"es"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "A real condition with a future main clause takes “si” + present: “si tu es d'accord, je l'apporterai”. Never the future or conditional after “si”.",
+					"de": "Eine reale Bedingung mit Futur im Hauptsatz verlangt „si“ + Präsens: „si tu es d'accord, je l'apporterai“. Nach „si“ nie Futur oder Conditionnel."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a2-si-present"
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-text-grammar-0009",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Retourner en classe à trente-cinq ans\n\nÀ dix-sept ans, j'ai quitté le lycée sans le bac pour aider ma mère dans son salon de coiffure, à Belfort. Pendant des années, j'ai regretté de ne pas [1] continué mes études. L'an dernier, je me suis enfin inscrite au DAEU, un diplôme grâce [2] les adultes sans bac peuvent entrer à l'université. Les cours ont lieu trois soirs par semaine, après le travail. Au début, j'avais peur que les autres étudiants [3] beaucoup plus jeunes que moi et que je me sente ridicule. En réalité, nous sommes douze, et la plupart [4] plus de trente ans : il y a un boulanger, une aide-soignante, un ancien cuisinier… Le plus dur, c'est l'organisation. Le soir, mes enfants et moi faisons nos devoirs ensemble autour de la table de la cuisine, et mon fils de douze ans me corrige parfois en maths ! Si j'obtiens le diplôme en juin, je [5] une licence d'histoire à la rentrée. Je n'ai jamais été aussi motivée.\n\nBérengère"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-text-grammar-0009-1",
+				"stem": "",
+				"choices": [
+					"avoir",
+					"être",
+					"avais"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“Continuer” forms its past with “avoir”, and after “de” the verb stays in the infinitive: “de ne pas avoir continué”.",
+					"de": "„Continuer“ bildet die Vergangenheit mit „avoir“, und nach „de“ steht der Infinitiv: „de ne pas avoir continué“."
+				}
+			},
+			{
+				"id": "b2-text-grammar-0009-2",
+				"stem": "",
+				"choices": [
+					"à laquelle",
+					"duquel",
+					"auquel"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“Grâce à” + “lequel” becomes “auquel”, agreeing with “diplôme” (masculine).",
+					"de": "„Grâce à“ + „lequel“ wird zu „auquel“, angeglichen an „diplôme“ (maskulin)."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-relative-lequel"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0009-3",
+				"stem": "",
+				"choices": [
+					"sont",
+					"seraient",
+					"soient"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“Avoir peur que” expresses a fear and takes the subjunctive: “que les autres soient”.",
+					"de": "„Avoir peur que“ drückt eine Befürchtung aus und verlangt den Subjonctif: „que les autres soient“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-subjonctif-uses"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0009-4",
+				"stem": "",
+				"choices": [
+					"aient",
+					"ont",
+					"a"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“La plupart” (most of them) takes a plural verb: “la plupart ont plus de trente ans”. It is a fact, so no subjunctive.",
+					"de": "„La plupart“ (die meisten) steht mit dem Verb im Plural: „la plupart ont plus de trente ans“. Es ist eine Tatsache, also kein Subjonctif."
+				}
+			},
+			{
+				"id": "b2-text-grammar-0009-5",
+				"stem": "",
+				"choices": [
+					"commencerais",
+					"aurais commencé",
+					"commencerai"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“Si” + present is followed by the future for a real plan: “si j'obtiens…, je commencerai”.",
+					"de": "Auf „si“ + Präsens folgt für einen realen Plan das Futur: „si j'obtiens…, je commencerai“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a2-si-present"
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-text-grammar-0010",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Salut Estève,\n\nJe t'écris de La Réunion, où je passe trois semaines chez mon cousin Quân. Avant que je [1], il m'avait prévenu : ici, on ne vient pas pour bronzer, on vient pour marcher ! Il avait raison. Depuis mon arrivée, nous avons déjà fait quatre randonnées dans les cirques. Hier, nous avons quitté la maison à trois heures du matin pour voir le lever du soleil au sommet du piton de la Fournaise. Il faisait à peine cinq degrés là-haut, [2] sur la plage de Saint-Gilles, en bas, il faisait presque trente degrés. Le cratère est immense, et la lumière du matin sur les roches noires était incroyable. Ce soir, Quân m'a demandé [3] je voulais faire demain, et j'ai répondu : « Dormir ! » Côté cuisine, je découvre les fruits tropicaux : il y [4] a des dizaines que je ne connaissais pas, et je goûte tout. Je rentre à Bordeaux le 22 août ; d'ici là, j'[5] sûrement trois kilos !\n\nÀ bientôt,\nMinh"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-text-grammar-0010-1",
+				"stem": "",
+				"choices": [
+					"partirai",
+					"parte",
+					"pars"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“Avant que” (before) is followed by the subjunctive: “avant que je parte”.",
+					"de": "Nach „avant que“ (bevor) steht der Subjonctif: „avant que je parte“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-time-clauses"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0010-2",
+				"stem": "",
+				"choices": [
+					"afin que",
+					"bien que",
+					"alors que"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“Alors que” (whereas) contrasts two facts and takes the indicative (“il faisait”). “Bien que” and “afin que” would need the subjunctive, and neither makes sense here.",
+					"de": "„Alors que“ (während, wohingegen) stellt zwei Tatsachen gegenüber und steht mit Indikativ („il faisait“). „Bien que“ und „afin que“ bräuchten den Subjonctif und ergeben hier keinen Sinn."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-contrast"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0010-3",
+				"stem": "",
+				"choices": [
+					"ce qui",
+					"ce que",
+					"qu'est-ce que"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "In a reported question, “qu'est-ce que” becomes “ce que”: “il m'a demandé ce que je voulais faire”. “Ce qui” would be the subject.",
+					"de": "In der indirekten Frage wird „qu'est-ce que“ zu „ce que“: „il m'a demandé ce que je voulais faire“. „Ce qui“ wäre Subjekt."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-reported-questions"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0010-4",
+				"stem": "",
+				"choices": [
+					"les",
+					"y",
+					"en"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "With a number or quantity (“des dizaines”), the noun is replaced by “en”: “il y en a des dizaines”.",
+					"de": "Bei einer Menge („des dizaines“) wird das Nomen durch „en“ ersetzt: „il y en a des dizaines“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a2-pronoun-en"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0010-5",
+				"stem": "",
+				"choices": [
+					"aurai pris",
+					"avais pris",
+					"aurais pris"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“D'ici là” (by then) points to a moment in the future: futur antérieur “j'aurai pris”.",
+					"de": "„D'ici là“ (bis dahin) verweist auf einen Zeitpunkt in der Zukunft: Futur antérieur „j'aurai pris“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-futur-anterieur"
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-text-grammar-0011",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Chère Mirèio,\n\nDevine quoi : j'ai gagné le concours de nouvelles de la médiathèque de Cognac ! Tu te souviens, c'est toi qui m'avais poussé à [1] participer, alors que je n'avais jamais montré mes textes à personne. J'ai raconté l'histoire d'un vieux gardien de phare qui reçoit chaque hiver une carte postale sans savoir qui [2] envoie. C'est en [3] les carnets de mon grand-père, qui travaillait sur un bateau de pêche, que j'ai eu cette idée. Samedi, pendant la remise des prix, la présidente du jury a annoncé que mon texte [4] parmi plus de deux cents nouvelles. J'étais tellement ému que j'ai oublié la moitié de mon petit discours ! Maman, elle, a filmé toute la cérémonie avec son téléphone. Les cinq meilleures nouvelles seront publiées dans un recueil au printemps. Je t'en garderai un exemplaire dédicacé, à condition que tu [5] le chercher toi-même à Cognac : ça fait trop longtemps qu'on ne s'est pas vus !\n\nJe t'embrasse,\nAdama"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-text-grammar-0011-1",
+				"stem": "",
+				"choices": [
+					"lui",
+					"y",
+					"en"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“Participer à quelque chose”: “à” + a thing is replaced by “y”: “m'avais poussé à y participer”.",
+					"de": "„Participer à quelque chose“: „à“ + Sache wird durch „y“ ersetzt: „m'avais poussé à y participer“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a2-pronoun-y"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0011-2",
+				"stem": "",
+				"choices": [
+					"lui la",
+					"la le",
+					"la lui"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Order: “la” (the card) before “lui” (to him): “qui la lui envoie”.",
+					"de": "Reihenfolge: „la“ (die Karte) vor „lui“ (ihm): „qui la lui envoie“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a2-pronoun-order"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0011-3",
+				"stem": "",
+				"choices": [
+					"lu",
+					"lire",
+					"lisant"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“En” + present participle forms the gérondif: “en lisant” (while reading, by reading).",
+					"de": "„En“ + Partizip Präsens bildet das Gérondif: „en lisant“ (beim Lesen)."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-gerondif"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0011-4",
+				"stem": "",
+				"choices": [
+					"avait choisi",
+					"avait été choisi",
+					"avait été choisie"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The text was chosen by the jury: passive in the plus-que-parfait after “a annoncé que”. “Texte” is masculine: “choisi”.",
+					"de": "Der Text wurde von der Jury ausgewählt: Passiv im Plusquamperfekt nach „a annoncé que“. „Texte“ ist maskulin: „choisi“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-passive"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0011-5",
+				"stem": "",
+				"choices": [
+					"viens",
+					"viennes",
+					"viendras"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“À condition que” (provided that) is followed by the subjunctive: “à condition que tu viennes”.",
+					"de": "Nach „à condition que“ (vorausgesetzt, dass) steht der Subjonctif: „à condition que tu viennes“."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-text-grammar-0012",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Samedi 21 novembre 2026\n\n« À la Sainte-Catherine, tout bois prend racine », répète toujours ma grand-mère. C'est donc ce week-end que nous avons planté le verger sur le terrain de mes parents, près de Figeac. Le pépiniériste nous avait prévenus : il fallait que les trous [1] assez larges pour que les racines ne soient pas serrées. [2] la pluie de mardi, la terre était souple et facile à creuser. Mon frère Gildas creusait pendant que je [3] les jeunes arbres et que Maman installait les tuteurs. À la fin de la journée, vingt arbres [4] : des pommiers, des poiriers, trois cerisiers et même un noyer pour les petits-enfants. Papa était tellement content qu'il a ouvert une bouteille de cidre au milieu du champ, dans le froid. Moi qui ne savais même pas tenir une pelle, j'ai les mains pleines d'ampoules, mais je suis fière. Si mes collègues de bureau m'avaient vue avec ma pelle, ils ne m'[5] pas reconnue !\n\nSylvaine"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-text-grammar-0012-1",
+				"stem": "",
+				"choices": [
+					"sont",
+					"soient",
+					"seraient"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“Il fallait que” takes the subjunctive: “que les trous soient assez larges”.",
+					"de": "Nach „il fallait que“ steht der Subjonctif: „que les trous soient assez larges“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-subjonctif-uses"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0012-2",
+				"stem": "",
+				"choices": [
+					"Parce que",
+					"Grâce à",
+					"Puisque"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“Grâce à” + noun gives a cause with a good result: thanks to the rain. “Parce que” and “puisque” need a whole clause with a verb.",
+					"de": "„Grâce à“ + Nomen nennt einen Grund mit gutem Ergebnis: dank des Regens. „Parce que“ und „puisque“ brauchen einen ganzen Satz mit Verb."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-cause-consequence"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0012-3",
+				"stem": "",
+				"choices": [
+					"prépare",
+					"préparerais",
+					"préparais"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Two actions going on at the same time in the past are both in the imparfait: “Gildas creusait pendant que je préparais”.",
+					"de": "Zwei gleichzeitig ablaufende Handlungen in der Vergangenheit stehen beide im Imparfait: „Gildas creusait pendant que je préparais“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a2-imparfait"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0012-4",
+				"stem": "",
+				"choices": [
+					"avaient été plantés",
+					"avaient planté",
+					"avaient été plantées"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The trees did not plant anything; they were planted: passive “avaient été plantés”, agreeing with “arbres” (masculine plural).",
+					"de": "Die Bäume pflanzen nicht, sie wurden gepflanzt: Passiv „avaient été plantés“, angeglichen an „arbres“ (maskulin Plural)."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-passive"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0012-5",
+				"stem": "",
+				"choices": [
+					"auraient",
+					"avaient",
+					"auront"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“Si” + plus-que-parfait (“si mes collègues m'avaient vue”) is followed by the conditionnel passé: “ils ne m'auraient pas reconnue”.",
+					"de": "Auf „si“ + Plusquamperfekt („si mes collègues m'avaient vue“) folgt das Conditionnel passé: „ils ne m'auraient pas reconnue“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-conditionnel-passe"
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-text-grammar-0013",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Coucou tout le monde,\n\nComme vous le savez, Papi et Mamie fêteront leurs cinquante ans de mariage le samedi 20 juin. Avec Inaya, nous voulons leur organiser une grande fête surprise, et il faudrait que tout soit prêt avant qu'ils ne [1] de leur croisière en Norvège, le 10 juin. Nous avons déjà réservé la salle des fêtes de Dole et un traiteur. Tante Nicole s'occupera des fleurs et de la décoration. C'est moi qui [2] les invitations aux cousins et aux amis du club de belote. De votre côté, pourriez-vous chercher une vieille photo de Papi et Mamie ? Si vous [3] des photos de leur mariage, en 1976, ce serait parfait pour le diaporama. Attention : je ne pense pas que Mamie [4] au courant pour l'instant, mais elle pose beaucoup de questions, alors restez discrets au téléphone ! Merci de nous répondre avant le 15 mai, pour que nous [5] commander le repas et le gâteau à temps.\n\nBises à tous,\nClovis"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-text-grammar-0013-1",
+				"stem": "",
+				"choices": [
+					"revenaient",
+					"reviennent",
+					"reviendront"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“Avant que” (before) is followed by the subjunctive: “avant qu'ils ne reviennent”.",
+					"de": "Nach „avant que“ (bevor) steht der Subjonctif: „avant qu'ils ne reviennent“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-time-clauses"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0013-2",
+				"stem": "",
+				"choices": [
+					"enverra",
+					"enverrais",
+					"enverrai"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "In “c'est moi qui…”, the verb agrees with “moi”: “c'est moi qui enverrai”, in the future like the rest of the plan.",
+					"de": "Bei „c'est moi qui…“ richtet sich das Verb nach „moi“: „c'est moi qui enverrai“, im Futur wie der übrige Plan."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-mise-en-relief"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0013-3",
+				"stem": "",
+				"choices": [
+					"aviez",
+					"auriez",
+					"aurez"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "With a conditional main clause (“ce serait parfait”), “si” takes the imparfait: “si vous aviez”. Never the conditional or future after “si”.",
+					"de": "Bei einem Hauptsatz im Conditionnel („ce serait parfait“) steht nach „si“ das Imparfait: „si vous aviez“. Nach „si“ nie Conditionnel oder Futur."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-si-imparfait"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0013-4",
+				"stem": "",
+				"choices": [
+					"est",
+					"soit",
+					"sera"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“Je ne pense pas que” expresses doubt and takes the subjunctive: “que Mamie soit au courant”.",
+					"de": "„Je ne pense pas que“ drückt Zweifel aus und verlangt den Subjonctif: „que Mamie soit au courant“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-subjonctif-opinion"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0013-5",
+				"stem": "",
+				"choices": [
+					"pouvons",
+					"puissions",
+					"pourrions"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“Pour que” (so that) is followed by the subjunctive: “pour que nous puissions”.",
+					"de": "Nach „pour que“ (damit) steht der Subjonctif: „pour que nous puissions“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-purpose"
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-text-grammar-0014",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Un hiver dans le Jura\n\nEn octobre, mon entreprise a accepté que je [1] en télétravail jusqu'au printemps. J'ai donc quitté mon studio parisien pour louer une vieille ferme dans un village près de Lons-le-Saunier. Mes collègues m'avaient dit que je [2] au bout de quinze jours. Ici, il n'y a ni boulangerie ni café, [3] m'a un peu inquiété au début : une camionnette passe seulement le mardi et le vendredi avec du pain et du fromage. Les premiers jours, je me sentais perdu dans ce silence. [4], au bout d'une semaine, mes voisins m'avaient déjà invité trois fois à dîner ! Mon plus proche voisin, Gérard, un ancien fromager [5] seul avec ses trois chiens, m'apprend à couper du bois pour le poêle. Je travaille mieux qu'à Paris, car personne ne me dérange, et le soir, je marche dans la neige sous les étoiles. Hier, j'ai même aperçu un renard au bord du chemin. Je rentre fin mars, mais je reviendrai, c'est sûr.\n\nWojtek"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-text-grammar-0014-1",
+				"stem": "",
+				"choices": [
+					"sois",
+					"suis",
+					"serai"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“Accepter que” expresses someone's will and takes the subjunctive: “a accepté que je sois”.",
+					"de": "„Accepter que“ drückt einen Willen aus und verlangt den Subjonctif: „a accepté que je sois“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-subjonctif-uses"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0014-2",
+				"stem": "",
+				"choices": [
+					"m'ennuierai",
+					"m'ennuie",
+					"m'ennuierais"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "After a reporting verb in the past, a future becomes the conditionnel présent: “ils m'avaient dit que je m'ennuierais”.",
+					"de": "Nach einem Redeverb in der Vergangenheit wird das Futur zum Conditionnel présent: „ils m'avaient dit que je m'ennuierais“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-reported-speech"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0014-3",
+				"stem": "",
+				"choices": [
+					"ce qui",
+					"ce que",
+					"qui"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“Ce qui” takes up the whole previous idea and is the subject of “m'a inquiété”. A bare “qui” cannot refer to a whole clause.",
+					"de": "„Ce qui“ nimmt den ganzen vorherigen Gedanken auf und ist Subjekt von „m'a inquiété“. Ein bloßes „qui“ kann sich nicht auf einen ganzen Satz beziehen."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-ce-qui-ce-que"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0014-4",
+				"stem": "",
+				"choices": [
+					"Puisque",
+					"Bien que",
+					"Pourtant"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“Pourtant” (yet) starts a new main clause and shows the contrast. “Puisque” and “bien que” introduce a subordinate clause and cannot stand alone before a comma.",
+					"de": "„Pourtant“ (trotzdem) leitet einen neuen Hauptsatz ein und zeigt den Gegensatz. „Puisque“ und „bien que“ leiten einen Nebensatz ein und stehen nicht allein vor einem Komma."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-contrast"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0014-5",
+				"stem": "",
+				"choices": [
+					"vivante",
+					"vivant",
+					"vécu"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The present participle “vivant” (= “qui vit”) describes the neighbour and does not change its form.",
+					"de": "Das Partizip Präsens „vivant“ (= „qui vit“) beschreibt den Nachbarn und bleibt unverändert."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-participe-present"
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-text-grammar-0015",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Salut Amine,\n\nTu te rappelles la boîte d'aquarelle que tu m'as offerte en septembre ? Je m'en suis servie chaque week-end, comme tu me l'avais conseillé, mais mes trois premiers tableaux ressemblaient à des flaques de boue. J'ai d'abord cru que mon papier [1] trop fin. Puis la vendeuse du magasin de beaux-arts m'a expliqué que je mettais beaucoup trop d'eau sur mon pinceau pour que les couleurs [2] rester nettes. Depuis, je laisse sécher chaque couche avant de passer à la suivante. J'ai aussi changé de papier, sur ses conseils. Hier, j'ai enfin terminé une vraie aquarelle : le port de Dieppe au coucher du soleil, avec des bateaux bien dessinés. Mes voisins l'ont vue et l'ont tout de suite adorée, alors je la [3] ai offerte pour leur anniversaire de mariage. Si j'avais plus de temps libre, je [4] tous les jours, mais je dois me contenter du dimanche. Je suis ravie que tu [5] me rendre visite à Dieppe en décembre : tu pourras juger toi-même !\n\nJe t'embrasse,\nMarta"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-text-grammar-0015-1",
+				"stem": "",
+				"choices": [
+					"était",
+					"soit",
+					"ait"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "After “croire que” in a positive sentence, French uses the indicative: “j'ai cru que mon papier était trop fin”.",
+					"de": "Nach „croire que“ im bejahten Satz steht der Indikativ: „j'ai cru que mon papier était trop fin“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-subjonctif-opinion"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0015-2",
+				"stem": "",
+				"choices": [
+					"pourront",
+					"peuvent",
+					"puissent"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“Trop … pour que” takes the subjunctive: “beaucoup trop d'eau pour que les couleurs puissent rester nettes”.",
+					"de": "„Trop … pour que“ verlangt den Subjonctif: „beaucoup trop d'eau pour que les couleurs puissent rester nettes“."
+				}
+			},
+			{
+				"id": "b2-text-grammar-0015-3",
+				"stem": "",
+				"choices": [
+					"lui",
+					"leurs",
+					"leur"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“Offrir quelque chose à quelqu'un”: the neighbours (plural) become “leur”, placed after “la”: “je la leur ai offerte”. “Leurs” is a possessive.",
+					"de": "„Offrir quelque chose à quelqu'un“: Die Nachbarn (Plural) werden zu „leur“, nach „la“: „je la leur ai offerte“. „Leurs“ ist ein Possessiv."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a2-pronoun-order"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0015-4",
+				"stem": "",
+				"choices": [
+					"peindrais",
+					"peignais",
+					"peindrai"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“Si” + imparfait (“si j'avais plus de temps libre”) is followed by the conditionnel présent: “je peindrais”.",
+					"de": "Auf „si“ + Imparfait („si j'avais plus de temps libre“) folgt das Conditionnel présent: „je peindrais“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-si-imparfait"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0015-5",
+				"stem": "",
+				"choices": [
+					"viendras",
+					"viennes",
+					"viens"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“Être ravi que” expresses a feeling and takes the subjunctive: “que tu viennes”.",
+					"de": "„Être ravi que“ drückt ein Gefühl aus und verlangt den Subjonctif: „que tu viennes“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-subjonctif-uses"
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-text-grammar-0016",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Chère famille Peyrolle,\n\nJe m'appelle Zuzanna, j'ai vingt ans et je viens de Gdańsk, en Pologne. Je suis très heureuse que vous m'[1] choisie pour passer l'année prochaine chez vous, à Millau, comme jeune fille au pair. J'apprends le français depuis six ans, et j'ai souvent gardé les enfants de mes voisins [2] mes années de lycée. Dans votre dernier message, vous m'avez écrit que Ninon [3] un peu peur de l'eau. L'été dernier, j'ai travaillé comme surveillante dans une piscine, alors je pourrais lui apprendre à nager doucement, à moins que vous ne [4] qu'elle prenne des cours avec un professeur. Je sais aussi faire des gâteaux polonais, et Timéo pourra m'aider en cuisine s'il le veut ! J'aime beaucoup marcher, et j'ai hâte de découvrir le viaduc et les causses autour de Millau. Pour la chambre, je n'ai aucune préférence : choisissez [5] vous convient le mieux. J'arriverai à la gare le dimanche 30 août vers dix-huit heures.\n\nÀ très bientôt,\nZuzanna"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-text-grammar-0016-1",
+				"stem": "",
+				"choices": [
+					"aurez",
+					"avez",
+					"ayez"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“Être heureux que” expresses a feeling and takes the subjunctive: “que vous m'ayez choisie”.",
+					"de": "„Être heureux que“ drückt ein Gefühl aus und verlangt den Subjonctif: „que vous m'ayez choisie“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-subjonctif-uses"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0016-2",
+				"stem": "",
+				"choices": [
+					"pendant",
+					"en",
+					"il y a"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“Pendant” gives a finished period in the past: “pendant mes années de lycée”. “En” is not used before “mes années”, and “il y a” needs a length of time.",
+					"de": "„Pendant“ nennt einen abgeschlossenen Zeitraum in der Vergangenheit: „pendant mes années de lycée“. „En“ steht nicht vor „mes années“, und „il y a“ braucht eine Zeitdauer."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a2-time-expressions"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0016-3",
+				"stem": "",
+				"choices": [
+					"ait",
+					"aie",
+					"avait"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "After “vous m'avez écrit que”, the present “a peur” becomes the imparfait: “que Ninon avait peur”. No subjunctive after “écrire que”.",
+					"de": "Nach „vous m'avez écrit que“ wird das Präsens „a peur“ zum Imparfait: „que Ninon avait peur“. Nach „écrire que“ kein Subjonctif."
+				},
+				"tests": {
+					"grammar": "fr-grammar:b1-reported-speech"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0016-4",
+				"stem": "",
+				"choices": [
+					"préférez",
+					"préfériez",
+					"préférerez"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“À moins que” (unless) is followed by the subjunctive: “à moins que vous ne préfériez”.",
+					"de": "Nach „à moins que“ (es sei denn) steht der Subjonctif: „à moins que vous ne préfériez“."
+				}
+			},
+			{
+				"id": "b2-text-grammar-0016-5",
+				"stem": "",
+				"choices": [
+					"celui qui",
+					"celle qui",
+					"celle que"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“Celle” takes up “la chambre” (feminine), and it is the subject of “vous convient”: “celle qui”.",
+					"de": "„Celle“ nimmt „la chambre“ (feminin) auf und ist Subjekt von „vous convient“: „celle qui“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a2-demonstrative-pronouns"
+				}
+			}
+		]
+	}
+]

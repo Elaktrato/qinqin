@@ -418,5 +418,929 @@
     }
    }
   ]
+ },
+ {
+  "id": "topik2-insert-sentence-0016",
+  "section": "reading",
+  "type": "insert-sentence",
+  "passage": {
+   "texts": [
+    {
+     "text": "잠이 부족한 다음 날이면 유난히 단 음식이나 기름진 음식이 당긴다는 사람이 많다. ( ㉠ ) 이는 의지가 약해서가 아니라 몸속 호르몬의 변화 때문이다. ( ㉡ ) 잠을 충분히 자지 못하면 배고픔을 느끼게 하는 호르몬은 늘어나고, 배가 부르다는 신호를 보내는 호르몬은 줄어든다. ( ㉢ ) 게다가 피곤한 뇌는 짧은 시간에 힘을 낼 수 있는 열량 높은 음식을 더 원하게 된다. ( ㉣ ) 따라서 체중 관리를 하고 있다면 식단만큼이나 잠자는 시간에도 신경을 써야 한다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-insert-sentence-0016-1",
+    "stem": "다음 문장이 들어갈 곳으로 가장 알맞은 것은 무엇입니까?\n<그 결과 이미 배가 찬 뒤에도 그만 먹으라는 신호가 제때 오지 않아 계속 먹게 된다.>",
+    "choices": [
+     "㉠",
+     "㉡",
+     "㉢",
+     "㉣"
+    ],
+    "answer": 2,
+    "explanation": {
+     "en": "'그만 먹으라는 신호가 제때 오지 않아' is the result of the drop in the hormone that signals fullness, described just before ㉢. At ㉣ the sentence before is about craving high-calorie food, not the fullness signal, and at ㉡ the hormones have not been explained yet."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-insert-sentence-0017",
+  "section": "reading",
+  "type": "insert-sentence",
+  "passage": {
+   "texts": [
+    {
+     "text": "요즘 전통 시장에서도 휴대 전화로 장을 보는 손님이 늘고 있다. ( ㉠ ) 이 서비스를 시작한 지 2년이 지난 지금, 시장 안 점포의 절반 가까이가 여기에 참여하고 있다. ( ㉡ ) 처음에는 상인들의 반응이 시큰둥했다. ( ㉢ ) 평생 손님과 얼굴을 마주하며 장사해 온 상인들에게 휴대 전화로 주문을 받고 물건을 포장하는 일은 낯설고 번거로웠다. ( ㉣ ) 그러나 시장 안에 배송 센터를 두고 직원들이 가게를 돌며 물건을 대신 모아 포장해 주자 참여하는 가게가 빠르게 늘었다. 상인들은 이제 비 오는 날이나 한여름에도 매출 걱정을 덜게 되었다고 말한다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-insert-sentence-0017-1",
+    "stem": "다음 문장이 들어갈 곳으로 가장 알맞은 것은 무엇입니까?\n<앱으로 시장 가게의 물건을 골라 주문하면 그날 안에 집까지 배달해 주는 서비스가 생겼기 때문이다.>",
+    "choices": [
+     "㉠",
+     "㉡",
+     "㉢",
+     "㉣"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "The sentence after ㉠ speaks of '이 서비스', so the service must be named first; the given sentence names it and gives the reason (-기 때문이다) why more people now shop at markets by phone. At ㉡ or later, '이 서비스' would have nothing to refer to."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-insert-sentence-0018",
+  "section": "reading",
+  "type": "insert-sentence",
+  "passage": {
+   "texts": [
+    {
+     "text": "『쓸모없는 발명의 역사』는 세상에 나왔다가 금방 사라진 발명품 50여 가지를 소개하는 교양서이다. ( ㉠ ) 바퀴 달린 우산, 물을 주면 노래하는 화분처럼 이름만 들어도 웃음이 나는 물건들이 차례로 등장한다. ( ㉡ ) 그러나 저자는 이 물건들을 비웃는 데서 멈추지 않는다. ( ㉢ ) 각 발명품이 왜 실패했는지를 당시 사람들의 생활과 기술 수준에 비추어 꼼꼼하게 따져 보는 것이다. ( ㉣ ) 실패를 감추기 바쁜 요즘, 실패에서 배울 것이 많다는 단순한 사실을 다시 떠올리게 하는 책이다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-insert-sentence-0018-1",
+    "stem": "다음 문장이 들어갈 곳으로 가장 알맞은 것은 무엇입니까?\n<그렇게 실패의 원인을 따라가다 보면 오늘날 우리가 당연하게 쓰는 물건 가운데 상당수가 이런 실패 위에서 만들어졌다는 것을 알게 된다.>",
+    "choices": [
+     "㉠",
+     "㉡",
+     "㉢",
+     "㉣"
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "'그렇게 실패의 원인을 따라가다 보면' needs the author's examination of why each invention failed, which is only given just before ㉣. At ㉢ the text has only said the author goes beyond laughing, and the failure causes have not come up yet."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-insert-sentence-0019",
+  "section": "reading",
+  "type": "insert-sentence",
+  "passage": {
+   "texts": [
+    {
+     "text": "우리는 흔히 유통 기한이 지난 식품을 상한 것으로 여겨 그대로 버린다. ( ㉠ ) 그런데 유통 기한은 식품을 먹어도 되는 마지막 날이 아니다. ( ㉡ ) 실제로 제대로 보관한 식품은 유통 기한이 지나고도 한동안 먹어도 문제가 없는 경우가 많다. ( ㉢ ) 이런 오해 때문에 버려지는 음식이 해마다 엄청난 양에 이른다. ( ㉣ ) 그래서 최근에는 유통 기한 대신 먹어도 안전한 기한을 표시하는 '소비 기한'을 도입하는 나라가 늘고 있다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-insert-sentence-0019-1",
+    "stem": "다음 문장이 들어갈 곳으로 가장 알맞은 것은 무엇입니까?\n<이것은 가게에서 그 식품을 팔 수 있는 기간을 뜻하는 것으로, 대개 실제로 먹을 수 있는 기간보다 꽤 짧게 정해진다.>",
+    "choices": [
+     "㉠",
+     "㉡",
+     "㉢",
+     "㉣"
+    ],
+    "answer": 1,
+    "explanation": {
+     "en": "After the text says what the sell-by date is not, the sentence says what it is (이것 = 유통 기한), and its point that the date is set short leads to 실제로 … 먹어도 문제가 없는 경우가 많다. At ㉢ the explanation would come after the example it is meant to support."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-insert-sentence-0020",
+  "section": "reading",
+  "type": "insert-sentence",
+  "passage": {
+   "texts": [
+    {
+     "text": "두 가지 언어를 함께 배우는 아이는 말이 늦게 트인다는 걱정을 듣곤 한다. ( ㉠ ) 실제로 이런 아이들은 한 언어만 놓고 보면 아는 단어 수가 또래보다 적은 경우가 있다. ( ㉡ ) 하지만 두 언어로 아는 단어를 모두 합하면 또래보다 많거나 비슷하다. ( ㉢ ) 또 두 언어를 오가며 생활하는 아이들은 상황과 상대에 맞게 언어를 골라 쓰는 능력이 자란다는 연구도 있다. ( ㉣ ) 그러므로 아이가 두 언어를 섞어 쓴다고 해서 서둘러 한 언어만 쓰게 할 필요는 없다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-insert-sentence-0020-1",
+    "stem": "다음 문장이 들어갈 곳으로 가장 알맞은 것은 무엇입니까?\n<어린아이가 한 문장 안에 두 언어를 섞어 쓰는 것도 혼란스러워서라기보다 이 능력을 익혀 가는 과정으로 볼 수 있다.>",
+    "choices": [
+     "㉠",
+     "㉡",
+     "㉢",
+     "㉣"
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "'이 능력' refers to the ability to choose a language to fit the situation, named only just before ㉣, and the point about mixing languages leads to the conclusion (그러므로 … 섞어 쓴다고 해서…). At ㉢ no ability has been mentioned yet."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-insert-sentence-0021",
+  "section": "reading",
+  "type": "insert-sentence",
+  "passage": {
+   "texts": [
+    {
+     "text": "영화 「골목의 불빛」은 가로등이 드문 오래된 산동네에서 주민들이 직접 꾸린 야간 순찰대의 이야기를 담은 작품이다. ( ㉠ ) 그 일이 있은 뒤 처음 순찰에 나선 사람은 동네 세탁소 주인과 퇴직한 버스 기사, 그리고 대학생 한 명뿐이다. ( ㉡ ) 손전등을 하나씩 들고 밤마다 골목을 도는 이들을 두고 이웃들은 처음에 괜한 일을 한다며 고개를 젓는다. ( ㉢ ) 그러나 순찰대가 고장 난 가로등을 구청에 알리고 늦게 퇴근하는 이웃을 집 앞까지 바래다주면서 함께하겠다는 사람이 하나둘 늘어난다. ( ㉣ ) 영화는 큰 사건 없이 잔잔하게 흘러가지만, 서로 모른 척 지내던 이웃들이 다시 인사를 나누게 되는 과정을 따뜻하게 보여 준다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-insert-sentence-0021-1",
+    "stem": "다음 문장이 들어갈 곳으로 가장 알맞은 것은 무엇입니까?\n<순찰대는 어느 겨울밤 일을 마치고 골목길을 올라가던 이웃 할머니가 넘어져 크게 다친 일을 계기로 만들어졌다.>",
+    "choices": [
+     "㉠",
+     "㉡",
+     "㉢",
+     "㉣"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "'그 일' at the start of the sentence after ㉠ needs an event told just before it, and only the given sentence supplies one: the neighbour's fall that led to the patrol. Anywhere else '그 일' would point to nothing."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-insert-sentence-0022",
+  "section": "reading",
+  "type": "insert-sentence",
+  "passage": {
+   "texts": [
+    {
+     "text": "냉장고가 없던 조선 시대에도 사람들은 한여름에 얼음을 사용했다. ( ㉠ ) 겨울에 강에서 두껍게 언 얼음을 잘라 '빙고'라고 부르는 얼음 창고에 보관해 두었기 때문이다. ( ㉡ ) 돌로 만든 빙고는 땅을 깊이 판 자리에 짓고 그 위를 흙으로 덮어 바깥의 열이 잘 들어오지 않게 했다. ( ㉢ ) 그러나 이런 구조만으로는 여름까지 얼음을 온전히 지키기 어려웠다. ( ㉣ ) 그래서 얼음 사이사이에 짚을 채워, 조금씩 녹아 나온 물이 다른 얼음까지 녹이지 않도록 했다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-insert-sentence-0022-1",
+    "stem": "다음 문장이 들어갈 곳으로 가장 알맞은 것은 무엇입니까?\n<또 천장에는 공기 구멍을 뚫어 안으로 들어온 더운 공기가 고이지 않고 빠져나가게 했다.>",
+    "choices": [
+     "㉠",
+     "㉡",
+     "㉢",
+     "㉣"
+    ],
+    "answer": 2,
+    "explanation": {
+     "en": "With 또 the sentence adds a second building feature to the description of how the ice house was built, just before ㉢, and '이런 구조만으로는' then sums up both features. At ㉣ 또 would follow a difficulty, not a measure, and '그래서' would wrongly make the vent the reason for the straw."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-insert-sentence-0023",
+  "section": "reading",
+  "type": "insert-sentence",
+  "passage": {
+   "texts": [
+    {
+     "text": "혼자 사는 사람이 늘면서 대형 마트의 진열대 풍경도 달라지고 있다. ( ㉠ ) 예전에는 몇 개씩 묶어 싸게 파는 묶음 상품이 가장 눈에 띄는 자리를 차지했다. ( ㉡ ) 요즘은 그 자리에 반 통짜리 수박이나 한 끼 분량으로 나눈 채소처럼 작게 포장한 상품이 놓여 있다. ( ㉢ ) 단위 가격으로 따지면 더 비싸지만 남기지 않고 다 먹을 수 있다는 점이 1인 가구의 마음을 끈 것이다. ( ㉣ ) 업체들은 앞으로 이런 상품의 종류를 더 늘릴 계획이다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-insert-sentence-0023-1",
+    "stem": "다음 문장이 들어갈 곳으로 가장 알맞은 것은 무엇입니까?\n<하지만 혼자 사는 사람에게는 양이 너무 많아 다 먹지 못하고 버리는 경우가 많았고, 싸게 산 것이 오히려 손해가 되기 일쑤였다.>",
+    "choices": [
+     "㉠",
+     "㉡",
+     "㉢",
+     "㉣"
+    ],
+    "answer": 1,
+    "explanation": {
+     "en": "The sentence, in the past tense, states the problem with the bundle packs described before ㉡ (예전에는…), and that problem explains the switch to small packs that follows. At ㉢ 하지만 would contrast with the small packs, which makes no sense, and at ㉠ the packs have not been mentioned."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-insert-sentence-0024",
+  "section": "reading",
+  "type": "insert-sentence",
+  "passage": {
+   "texts": [
+    {
+     "text": "○○미술관의 기획전 '다시, 쓸모'는 버려진 물건으로 만든 설치 작품 30여 점을 선보인다. ( ㉠ ) 이렇게 모은 재료 가운데 가장 많았던 것은 고장 난 우산이었고, 전시장 입구에서 관람객을 맞는 거대한 고래도 낡은 우산 수백 개를 엮어 만든 것이다. ( ㉡ ) 가까이 다가가면 우산마다 손잡이 색과 무늬가 달라 그 우산을 썼을 사람들의 모습을 떠올리게 된다. ( ㉢ ) 이 밖에도 깨진 휴대폰 화면으로 만든 모자이크, 헌 옷으로 짠 커다란 지도 등이 이어진다. ( ㉣ ) 다만 작품 설명이 지나치게 짧아 작가의 의도를 짐작하기 어려운 작품이 있다는 점은 아쉽다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-insert-sentence-0024-1",
+    "stem": "다음 문장이 들어갈 곳으로 가장 알맞은 것은 무엇입니까?\n<참여한 작가 다섯 명은 1년 동안 시내의 재활용 센터와 고물상을 돌며 작품에 쓸 재료를 직접 모았다.>",
+    "choices": [
+     "㉠",
+     "㉡",
+     "㉢",
+     "㉣"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "'이렇게 모은 재료' right after ㉠ needs a sentence about collecting materials, which only the given sentence supplies. At ㉣ the sentence could stand on its own, but then '이렇게 모은 재료' would point back to nothing."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-insert-sentence-0025",
+  "section": "reading",
+  "type": "insert-sentence",
+  "passage": {
+   "texts": [
+    {
+     "text": "마을 이름에는 그 땅의 옛 모습이 담겨 있는 경우가 많다. ( ㉠ ) 예를 들어 이름에 '나루'가 들어간 곳은 예전에 배를 타고 강을 건너던 곳이었고, '고개'가 들어간 곳은 넘어 다니던 언덕길이 있던 곳이다. ( ㉡ ) 또 '못'이나 '늪'이 들어간 이름은 그 자리에 물이 고인 낮은 땅이 있었다는 것을 알려 준다. ( ㉢ ) 그런데 도시가 커지면서 강에는 다리가 놓이고 언덕은 깎였으며 못과 늪은 메워져 이런 지형은 대부분 사라졌다. ( ㉣ ) 이 때문에 최근에는 옛 지명을 조사해 큰비가 올 때 물에 잠길 위험이 있는 곳을 미리 찾아내려는 노력도 이루어지고 있다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-insert-sentence-0025-1",
+    "stem": "다음 문장이 들어갈 곳으로 가장 알맞은 것은 무엇입니까?\n<그러나 겉모습이 바뀌었을 뿐, 옛날에 물이 고여 있던 땅은 지금도 큰비가 오면 물에 잠기기 쉽다.>",
+    "choices": [
+     "㉠",
+     "㉡",
+     "㉢",
+     "㉣"
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "'겉모습이 바뀌었을 뿐' needs the change of the land to be told first, which happens just before ㉣, and the last sentence's '이 때문에' needs the flood risk that only the given sentence names. At ㉢ the change has not yet been mentioned."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-insert-sentence-0026",
+  "section": "reading",
+  "type": "insert-sentence",
+  "passage": {
+   "texts": [
+    {
+     "text": "다리 위를 지나다 보면 도로를 가로질러 깔린 톱니 모양의 쇠붙이를 밟게 될 때가 있다. ( ㉠ ) 이것은 다리의 이음매로, 다리를 이루는 여러 토막 사이에 일부러 남겨 둔 좁은 틈을 덮고 있는 장치이다. ( ㉡ ) 만약 이 틈이 없다면 여름에 이렇게 늘어난 토막들이 서로 밀어내면서 다리가 갈라지거나 휘어 버릴 것이다. ( ㉢ ) 반대로 겨울에는 토막이 줄어들어 틈이 넓어지는데, 톱니 모양의 쇠붙이는 틈이 벌어지거나 좁아져도 차가 그 위를 부드럽게 지나갈 수 있게 해 준다. ( ㉣ ) 다리의 이음매는 평소에는 눈에 잘 띄지 않지만 다리를 오래 안전하게 쓰기 위해 꼭 필요한 장치인 셈이다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-insert-sentence-0026-1",
+    "stem": "다음 문장이 들어갈 곳으로 가장 알맞은 것은 무엇입니까?\n<다리를 만드는 콘크리트와 쇠는 기온이 오르면 늘어나고 기온이 내려가면 줄어든다.>",
+    "choices": [
+     "㉠",
+     "㉡",
+     "㉢",
+     "㉣"
+    ],
+    "answer": 1,
+    "explanation": {
+     "en": "'이렇게 늘어난 토막들' after ㉡ needs an earlier statement that the sections grow longer, and only the given sentence says the materials expand in heat. At ㉠ it would separate the metal plate from '이것은', and at ㉢ it would come after the expansion is already referred to."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-insert-sentence-0027",
+  "section": "reading",
+  "type": "insert-sentence",
+  "passage": {
+   "texts": [
+    {
+     "text": "『열한 번째 이사』는 아버지의 일 때문에 1~2년마다 이사를 다녀야 했던 열두 살 소녀 하은의 이야기이다. ( ㉠ ) 소설은 하은이 열한 번째로 전학을 간 학교에서 보내는 한 학기를 따라간다. ( ㉡ ) 어차피 곧 떠날 것이라고 생각하는 하은은 누구와도 친해지지 않으려고 일부러 말수를 줄인다. ( ㉢ ) 그 친구 덕분에 하은은 처음으로 떠나는 것이 두렵다는 마음을 갖게 된다. ( ㉣ ) 어린이의 눈으로 쓰였지만, 정든 곳을 떠나 본 적이 있는 어른 독자에게도 깊은 울림을 준다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-insert-sentence-0027-1",
+    "stem": "다음 문장이 들어갈 곳으로 가장 알맞은 것은 무엇입니까?\n<그런 하은에게 매일 아침 먼저 인사를 건네며 다가오는 짝꿍 민서가 있다.>",
+    "choices": [
+     "㉠",
+     "㉡",
+     "㉢",
+     "㉣"
+    ],
+    "answer": 2,
+    "explanation": {
+     "en": "'그 친구' right after ㉢ needs a friend who has just been introduced, and the given sentence introduces Minseo; '그런 하은' refers to Haeun keeping to herself, described just before ㉢. At ㉡ or ㉣ '그 친구' would have no antecedent."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-insert-sentence-0028",
+  "section": "reading",
+  "type": "insert-sentence",
+  "passage": {
+   "texts": [
+    {
+     "text": "스마트폰을 오래 보는 사람들 사이에서 목과 어깨의 통증을 호소하는 경우가 늘고 있다. ( ㉠ ) 실제로 사람의 머리 무게는 4~6kg 정도인데, 목을 앞으로 숙일수록 목이 받는 부담은 몇 배로 커진다. ( ㉡ ) 이런 자세가 오래 이어지면 목뼈가 원래의 곡선을 잃고 머리가 어깨보다 앞으로 나온 모양으로 굳어 버린다. ( ㉢ ) 이를 막으려면 화면을 눈높이까지 들어 올려 보고, 30분에 한 번쯤은 목을 뒤로 젖혀 풀어 주는 것이 좋다. ( ㉣ ) 무엇보다 중요한 것은 스마트폰을 보는 시간 자체를 줄이는 것이다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-insert-sentence-0028-1",
+    "stem": "다음 문장이 들어갈 곳으로 가장 알맞은 것은 무엇입니까?\n<고개를 숙이고 화면을 들여다보는 자세가 목에 생각보다 큰 부담을 주기 때문이다.>",
+    "choices": [
+     "㉠",
+     "㉡",
+     "㉢",
+     "㉣"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "The sentence gives the cause (-기 때문이다) of the rise in neck pain stated first, and '실제로' after ㉠ then backs up its claim with the weight of the head. At ㉡ it would only repeat what has just been shown, with nothing left for 때문이다 to explain."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-insert-sentence-0029",
+  "section": "reading",
+  "type": "insert-sentence",
+  "passage": {
+   "texts": [
+    {
+     "text": "여름철 지하철을 운영하는 기관에 가장 많이 들어오는 민원은 냉방에 관한 것이다. ( ㉠ ) 흥미로운 것은 같은 열차 안에서 '너무 덥다'는 민원과 '너무 춥다'는 민원이 동시에 들어온다는 점이다. ( ㉡ ) 같은 객차라도 승객이 몰리는 가운데와 바람이 바로 닿는 출입문 옆은 온도가 다르고, 사람마다 더위를 느끼는 정도도 다르다. ( ㉢ ) 그래서 일부 도시의 지하철은 객차 한두 칸을 다른 칸보다 1~2도 높게 맞춘 '약한 냉방 칸'으로 운영한다. ( ㉣ ) 추위를 많이 타는 승객은 이 칸을 찾아 타면 되는 것이다. 이 칸이 몇 번째 칸인지는 역의 안내판이나 열차 안의 안내 화면에서 확인할 수 있다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-insert-sentence-0029-1",
+    "stem": "다음 문장이 들어갈 곳으로 가장 알맞은 것은 무엇입니까?\n<이 두 가지 차이 때문에 한 사람에게 알맞은 온도가 다른 사람에게는 덥거나 추울 수밖에 없다.>",
+    "choices": [
+     "㉠",
+     "㉡",
+     "㉢",
+     "㉣"
+    ],
+    "answer": 2,
+    "explanation": {
+     "en": "'이 두 가지 차이' refers to the two differences named just before ㉢ (temperature by position and how people feel heat), and the sentence then leads to the warmer carriages (그래서). At ㉡ the differences have not been named yet."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-insert-sentence-0030",
+  "section": "reading",
+  "type": "insert-sentence",
+  "passage": {
+   "texts": [
+    {
+     "text": "영화 「마지막 한 바퀴」는 은퇴를 앞둔 마라톤 선수 정호가 마지막 대회를 준비하는 과정을 그린다. ( ㉠ ) 한때 국가 대표였던 정호는 이제 젊은 선수들을 따라가기도 벅차다. ( ㉡ ) 감독은 기록을 잃어 가는 선수의 초조함을 땀과 거친 숨소리로 가까이에서 담아낸다. ( ㉢ ) 그러던 중 정호는 동네 공원에서 매일 새벽 혼자 달리는 70대 노인을 우연히 만나게 된다. ( ㉣ ) 승리를 향해 달리던 영화가 달리는 이유를 묻는 영화로 바뀌는 순간이다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-insert-sentence-0030-1",
+    "stem": "다음 문장이 들어갈 곳으로 가장 알맞은 것은 무엇입니까?\n<기록도 상대도 없이 그저 달리는 것이 좋아서 달린다는 노인의 말에 정호는 처음으로 순위가 아닌 자신의 달리기를 돌아보게 된다.>",
+    "choices": [
+     "㉠",
+     "㉡",
+     "㉢",
+     "㉣"
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "'노인의 말' needs the old man, who is only introduced just before ㉣, and Jeongho's change of view is the turning point that '…바뀌는 순간이다' then names. At ㉢ the old man has not appeared yet."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-insert-sentence-0031",
+  "section": "reading",
+  "type": "insert-sentence",
+  "passage": {
+   "texts": [
+    {
+     "text": "추운 겨울날 차를 타고 조금만 달리다 보면 앞 유리 안쪽이 뿌옇게 흐려져 앞이 잘 보이지 않을 때가 있다. ( ㉠ ) 바깥의 찬 공기 때문에 유리는 차갑게 식어 있는데, 차 안의 공기는 타고 있는 사람들의 숨과 체온으로 따뜻하고 축축해지기 때문이다. ( ㉡ ) 이렇게 맺힌 물방울은 빛을 여러 방향으로 흩어 놓아 유리 너머가 흐릿하게 보이게 만든다. ( ㉢ ) 이럴 때 손이나 수건으로 유리를 닦으면 잠깐은 깨끗해지지만 얼룩이 남고 금세 다시 흐려진다. ( ㉣ ) 그보다는 에어컨을 켜서 차 안의 습기를 줄이거나 창문을 조금 열어 바깥의 마른 공기를 들여보내는 것이 효과적이다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-insert-sentence-0031-1",
+    "stem": "다음 문장이 들어갈 곳으로 가장 알맞은 것은 무엇입니까?\n<그 공기 속의 수증기가 차가운 유리에 닿아 식으면서 유리 표면에 작은 물방울로 맺히는 것이다.>",
+    "choices": [
+     "㉠",
+     "㉡",
+     "㉢",
+     "㉣"
+    ],
+    "answer": 1,
+    "explanation": {
+     "en": "'그 공기' needs the warm, damp air inside the car, which is described just before ㉡, and '이렇게 맺힌 물방울' after ㉡ needs the droplets that only the given sentence introduces. At ㉠ the warm air has not been mentioned yet, and at ㉢ or ㉣ the droplets would already have been referred to."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-insert-sentence-0032",
+  "section": "reading",
+  "type": "insert-sentence",
+  "passage": {
+   "texts": [
+    {
+     "text": "○○고등학교의 한 수학 교사는 올해부터 수업 방식을 완전히 바꾸었다. ( ㉠ ) 학생들은 수업 전날 집에서 10분 남짓한 강의 영상을 보고 개념을 먼저 익혀 온다. ( ㉡ ) 수업 시간에는 교사의 설명을 듣는 대신 모둠별로 문제를 풀고 서로 모르는 것을 묻고 가르친다. ( ㉢ ) 교사는 교실을 돌아다니며 막힌 학생에게 질문을 던져 스스로 답을 찾도록 돕는다. ( ㉣ ) 학생들은 처음에는 숙제가 늘었다며 불평했지만 지금은 수업 시간이 짧게 느껴질 정도라고 말한다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-insert-sentence-0032-1",
+    "stem": "다음 문장이 들어갈 곳으로 가장 알맞은 것은 무엇입니까?\n<교사의 질문을 받고 답을 찾아낸 학생은 같은 모둠 친구들에게 그 과정을 다시 설명하는 역할을 맡는다.>",
+    "choices": [
+     "㉠",
+     "㉡",
+     "㉢",
+     "㉣"
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "'교사의 질문을 받고' needs the teacher asking questions, which is only described just before ㉣. At ㉢ the students are asking each other, and the teacher's part has not been introduced yet."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-insert-sentence-0033",
+  "section": "reading",
+  "type": "insert-sentence",
+  "passage": {
+   "texts": [
+    {
+     "text": "○○디자인센터에서 열리는 '앉는 법의 100년' 전시는 지난 100년 동안 만들어진 의자 80여 점을 통해 생활의 변화를 보여 준다. ( ㉠ ) 전시는 나무로 짠 무거운 의자에서 시작해 철과 플라스틱으로 만든 가벼운 의자로 이어진다. ( ㉡ ) 재료가 바뀔 때마다 의자의 모양뿐 아니라 사람들이 의자를 쓰는 방식도 달라졌다는 것을 한눈에 알 수 있다. ( ㉢ ) 이 공간이 특히 인기를 끄는 것은 '작품에 손대지 마시오' 대신 '앉아 보세요'라는 안내문이 붙어 있기 때문이다. ( ㉣ ) 눈으로만 보는 전시에 익숙한 관람객에게는 디자인을 몸으로 느껴 보는 특별한 경험이 될 것이다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-insert-sentence-0033-1",
+    "stem": "다음 문장이 들어갈 곳으로 가장 알맞은 것은 무엇입니까?\n<마지막 전시실에는 시대별 대표 의자 20여 점을 똑같이 만들어 두어 관람객이 직접 앉아 볼 수 있게 했다.>",
+    "choices": [
+     "㉠",
+     "㉡",
+     "㉢",
+     "㉣"
+    ],
+    "answer": 2,
+    "explanation": {
+     "en": "'이 공간' right after ㉢ needs a particular room, and only the given sentence names one (마지막 전시실); the '앉아 보세요' sign also fits chairs visitors may sit on. At ㉠ or ㉡ the next sentences describe the whole exhibition, not one room."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-insert-sentence-0034",
+  "section": "reading",
+  "type": "insert-sentence",
+  "passage": {
+   "texts": [
+    {
+     "text": "운전자가 핸들을 잡지 않아도 스스로 달리는 자율 주행 자동차의 시대가 다가오고 있다. ( ㉠ ) 그러나 기술이 발전하는 속도만큼 해결해야 할 문제도 늘고 있다. ( ㉡ ) 그중 가장 어려운 것은 사고가 났을 때 누가 책임을 지느냐는 것이다. ( ㉢ ) 지금까지는 운전한 사람에게 책임을 묻는 것이 당연했지만, 자율 주행 차에서는 사람이 운전을 하지 않았기 때문이다. ( ㉣ ) 차를 만든 회사, 프로그램을 만든 회사, 차에 타고 있던 사람 가운데 누구의 잘못으로 볼지에 대해 아직 사회적 합의가 이루어지지 않았다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-insert-sentence-0034-1",
+    "stem": "다음 문장이 들어갈 곳으로 가장 알맞은 것은 무엇입니까?\n<이미 일부 도시에서는 운전자 없이 정해진 노선을 오가는 자율 주행 버스가 시험 운행을 하고 있다.>",
+    "choices": [
+     "㉠",
+     "㉡",
+     "㉢",
+     "㉣"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "The sentence is evidence that the age of self-driving cars is near, so it belongs with the first sentence, before 그러나 turns to the problems. At ㉡–㉣ it would break the discussion of who is responsible for an accident."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-insert-sentence-0035",
+  "section": "reading",
+  "type": "insert-sentence",
+  "passage": {
+   "texts": [
+    {
+     "text": "휴대폰이 널리 쓰이면서 길거리의 공중전화는 찾는 사람이 거의 없는 시설이 되었다. ( ㉠ ) 하지만 공중전화를 모두 없애기는 어렵다. ( ㉡ ) 이에 ○○시는 부스 안의 전화기는 그대로 두고 남는 공간을 다른 용도로 바꾸어 쓰기로 했다. ( ㉢ ) 일부 부스는 휴대폰 배터리를 충전하는 곳으로, 일부는 주민들이 책을 빌려 가는 작은 도서관으로 바뀌었다. ( ㉣ ) 위급할 때 몸을 피할 수 있도록 문이 안에서 잠기는 '안심 부스'도 생겼다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-insert-sentence-0035-1",
+    "stem": "다음 문장이 들어갈 곳으로 가장 알맞은 것은 무엇입니까?\n<재난으로 통신망이 끊기거나 휴대폰을 잃어버렸을 때 공중전화가 마지막 연락 수단이 될 수 있기 때문이다.>",
+    "choices": [
+     "㉠",
+     "㉡",
+     "㉢",
+     "㉣"
+    ],
+    "answer": 1,
+    "explanation": {
+     "en": "The sentence gives the reason (-기 때문이다) why payphones cannot all be removed, stated just before ㉡, and it explains why the city keeps the phones (전화기는 그대로 두고). At ㉠ it would explain why nobody uses payphones, which it does not."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-insert-sentence-0036",
+  "section": "reading",
+  "type": "insert-sentence",
+  "passage": {
+   "texts": [
+    {
+     "text": "『밥 냄새가 나는 문장들』은 30년 동안 식당을 운영해 온 요리사가 음식에 얽힌 기억을 적은 에세이집이다. ( ㉠ ) 책에는 화려한 요리법 대신 어머니가 끓여 주던 된장찌개, 첫 월급으로 사 먹은 짜장면처럼 평범한 음식들이 등장한다. ( ㉡ ) 저자에게 음식은 맛보다 그것을 함께 먹던 사람과 그날의 공기로 기억되는 것이다. ( ㉢ ) 문장은 짧고 담백하지만 읽다 보면 어느새 자신의 기억 속 음식을 떠올리게 된다. ( ㉣ ) 다만 뒤로 갈수록 비슷한 이야기가 반복되는 느낌이 있어 한꺼번에 읽기보다는 조금씩 나누어 읽는 것이 좋겠다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-insert-sentence-0036-1",
+    "stem": "다음 문장이 들어갈 곳으로 가장 알맞은 것은 무엇입니까?\n<그런데 요리사인 저자가 이 음식들을 이야기하면서도 정작 맛에 대한 설명은 거의 하지 않는다.>",
+    "choices": [
+     "㉠",
+     "㉡",
+     "㉢",
+     "㉣"
+    ],
+    "answer": 1,
+    "explanation": {
+     "en": "'이 음식들' needs the dishes listed just before ㉡, and the surprising lack of talk about taste is what the next sentence explains (맛보다 … 기억되는 것이다). At ㉢ the explanation would already have been given, so 그런데 would have nothing to turn on."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-insert-sentence-0037",
+  "section": "reading",
+  "type": "insert-sentence",
+  "passage": {
+   "texts": [
+    {
+     "text": "돌고래는 무리를 지어 생활하며 다양한 소리로 의사소통을 한다. ( ㉠ ) 그중에서도 학자들의 관심을 끄는 것은 돌고래마다 자기만의 고유한 휘파람 소리를 가지고 있다는 점이다. ( ㉡ ) 새끼 돌고래는 태어나서 몇 달 동안 이 소리를 만들어 내고, 평생 그것을 거의 바꾸지 않는다. ( ㉢ ) 한 연구팀이 바다에서 녹음해 둔 특정 돌고래의 휘파람 소리를 물속 스피커로 들려주자 그 돌고래가 곧바로 같은 소리로 대답했다. ( ㉣ ) 이 때문에 학자들은 이 소리가 사람의 이름과 비슷한 역할을 한다고 보고 있다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-insert-sentence-0037-1",
+    "stem": "다음 문장이 들어갈 곳으로 가장 알맞은 것은 무엇입니까?\n<반면 다른 돌고래의 소리를 들려주었을 때에는 아무런 반응도 보이지 않았다.>",
+    "choices": [
+     "㉠",
+     "㉡",
+     "㉢",
+     "㉣"
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "반면 contrasts with the dolphin answering its own recorded whistle, the experiment described just before ㉣; together they support the idea that the whistle works like a name. At ㉢ no sounds have been played to a dolphin yet."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-insert-sentence-0038",
+  "section": "reading",
+  "type": "insert-sentence",
+  "passage": {
+   "texts": [
+    {
+     "text": "최근 일부 아파트 단지가 출입구에 문을 달고 주민이 아닌 사람의 통행을 막으면서 갈등이 빚어지고 있다. ( ㉠ ) 그런데 이런 이유로 단지 안의 길이 막히자, 그 길을 지름길로 이용해 온 주변 주민과 학생들은 먼 길을 돌아가게 되었다. ( ㉡ ) 특히 단지 안의 길이 초등학교로 가는 가장 가까운 길인 곳에서는 아이들이 차가 많은 큰길을 따라 걸어야 해 안전 문제까지 생겼다. ( ㉢ ) 이에 대해 아파트 주민들은 단지 안의 길은 주민들이 관리비를 내서 관리하는 사유지라고 말한다. ( ㉣ ) 전문가들은 정해진 시간에는 길을 열어 두게 하고, 그 대가로 지방 자치 단체가 청소나 시설 관리 비용의 일부를 지원하는 방안을 함께 찾아야 한다고 제안한다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-insert-sentence-0038-1",
+    "stem": "다음 문장이 들어갈 곳으로 가장 알맞은 것은 무엇입니까?\n<외부인이 단지 안에 쓰레기를 버리거나 밤늦게 떠들어 불편하다는 주민들의 불만이 계속되었기 때문이다.>",
+    "choices": [
+     "㉠",
+     "㉡",
+     "㉢",
+     "㉣"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "'이런 이유로' at the start of the sentence after ㉠ needs a reason given just before it, and only the given sentence supplies the residents' reason for closing the gates. Later it would come after the effects it is meant to cause."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-insert-sentence-0039",
+  "section": "reading",
+  "type": "insert-sentence",
+  "passage": {
+   "texts": [
+    {
+     "text": "다큐멘터리 영화 「아파트 너구리」는 대도시 한복판의 아파트 단지에 자리를 잡은 너구리 가족을 1년 동안 따라간다. ( ㉠ ) 제작진은 너구리들이 놀라지 않도록 단지 곳곳에 작은 카메라를 숨겨 두고 그들의 생활을 기록했다. ( ㉡ ) 화면 속 너구리들은 밤이 되면 화단 사이를 오가며 먹이를 찾고, 낮에는 배수관 안에서 잠을 잔다. ( ㉢ ) 영화는 이처럼 너구리와 사람이 부딪치는 순간들을 통해 도시가 사람만의 공간이 아니라는 사실을 보여 준다. ( ㉣ ) 귀여운 동물 영상을 기대하고 간 관객이라면 다소 무겁게 느낄 수도 있지만, 도시에서 함께 사는 법을 생각해 보게 하는 의미 있는 작품이다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-insert-sentence-0039-1",
+    "stem": "다음 문장이 들어갈 곳으로 가장 알맞은 것은 무엇입니까?\n<하지만 새끼 한 마리가 단지 안 도로에서 차에 치이고, 주민들이 너구리를 쫓아내 달라고 관리 사무소에 항의하는 장면도 그대로 담겨 있다.>",
+    "choices": [
+     "㉠",
+     "㉡",
+     "㉢",
+     "㉣"
+    ],
+    "answer": 2,
+    "explanation": {
+     "en": "'이처럼 너구리와 사람이 부딪치는 순간들' right after ㉢ needs scenes of conflict, which only the given sentence (a cub hit by a car, residents complaining) supplies; before it the raccoons are just living quietly. At ㉣ '이처럼…' would point back to nothing."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-insert-sentence-0040",
+  "section": "reading",
+  "type": "insert-sentence",
+  "passage": {
+   "texts": [
+    {
+     "text": "대나무는 세상에서 가장 빨리 자라는 식물 가운데 하나이다. ( ㉠ ) 봄에 땅을 뚫고 올라온 죽순은 하루에 수십 센티미터씩 자라기도 한다. ( ㉡ ) 이렇게 빨리 자랄 수 있는 것은 대나무 줄기에 마디가 여러 개 있고 마디마다 자라는 부분이 있어서, 여러 곳이 한꺼번에 늘어나기 때문이다. ( ㉢ ) 그 뒤로 대나무는 몇 해에 걸쳐 줄기를 더 단단하고 질기게 만드는 데 힘을 쓴다. ( ㉣ ) 그래서 올해 나온 대나무는 키만 보면 오래된 대나무와 비슷하지만, 베어서 쓰려면 적어도 3년은 기다려야 한다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-insert-sentence-0040-1",
+    "stem": "다음 문장이 들어갈 곳으로 가장 알맞은 것은 무엇입니까?\n<그러나 이렇게 키가 크는 기간은 길지 않아서, 죽순은 두세 달이면 다 자라 더 이상 키가 크지 않는다.>",
+    "choices": [
+     "㉠",
+     "㉡",
+     "㉢",
+     "㉣"
+    ],
+    "answer": 2,
+    "explanation": {
+     "en": "'그 뒤로' after ㉢ needs the moment the bamboo stops growing taller, which only the given sentence names, and the given sentence's '이렇게' refers to the fast growth just explained. At ㉡ it would cut off the fast growth from its explanation (이렇게 빨리 자랄 수 있는 것은) and leave '그 뒤로' without a point in time."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-insert-sentence-0041",
+  "section": "reading",
+  "type": "insert-sentence",
+  "passage": {
+   "texts": [
+    {
+     "text": "쓰던 물건을 사고파는 중고 거래 앱의 이용자가 빠르게 늘고 있다. ( ㉠ ) 이처럼 거래 상대가 가까이 사는 덕분에 택배비 없이 직접 만나 물건을 주고받을 수 있다는 점이 인기의 이유이다. ( ㉡ ) 그러나 이용자가 늘면서 돈을 받고 물건을 보내지 않는 사기 피해도 함께 늘었다. ( ㉢ ) 이런 피해를 줄이려면 택배 거래보다 직접 만나 물건을 확인한 뒤 돈을 주고받는 것이 안전하다. ( ㉣ ) 또 지나치게 싼 가격에 올라온 물건이나 다른 앱으로 대화를 옮기자고 하는 상대는 의심해 볼 필요가 있다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-insert-sentence-0041-1",
+    "stem": "다음 문장이 들어갈 곳으로 가장 알맞은 것은 무엇입니까?\n<이런 앱들은 사용자의 위치를 확인해 같은 동네에 사는 사람들끼리만 거래할 수 있게 한다.>",
+    "choices": [
+     "㉠",
+     "㉡",
+     "㉢",
+     "㉣"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "'이처럼 거래 상대가 가까이 사는' right after ㉠ needs something saying the buyers and sellers live near each other, which only the given sentence (같은 동네에 사는 사람들끼리만) supplies. At the other places '이처럼…' would point back to nothing."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-insert-sentence-0042",
+  "section": "reading",
+  "type": "insert-sentence",
+  "passage": {
+   "texts": [
+    {
+     "text": "○○현대미술관의 '귀로 보는 그림' 전은 그림 대신 소리로 채워진 독특한 전시이다. ( ㉠ ) 관람객은 입구에서 안대와 헤드폰을 받아 들고 어두운 전시실로 들어간다. ( ㉡ ) 각 방에서는 비 오는 시장, 새벽의 항구, 아이들이 뛰노는 운동장 같은 장면을 소리만으로 들려준다. ( ㉢ ) 눈을 가리고 소리에만 집중하다 보면 머릿속에 저마다 다른 그림이 그려진다. ( ㉣ ) 보는 것에만 익숙한 우리에게 감각을 넓히는 경험을 선물하는 전시이다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-insert-sentence-0042-1",
+    "stem": "다음 문장이 들어갈 곳으로 가장 알맞은 것은 무엇입니까?\n<전시의 마지막 방에서는 관람객이 안대를 벗고 방금 머릿속에 떠올린 장면을 종이에 직접 그려 벽에 붙일 수 있다.>",
+    "choices": [
+     "㉠",
+     "㉡",
+     "㉢",
+     "㉣"
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "'방금 머릿속에 떠올린 장면' needs the pictures that form in visitors' minds, described just before ㉣, and taking off the blindfold must come after the listening. At ㉢ the visitors would take the blindfold off before the text says they listen with their eyes covered."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-insert-sentence-0043",
+  "section": "reading",
+  "type": "insert-sentence",
+  "passage": {
+   "texts": [
+    {
+     "text": "남극의 두꺼운 얼음은 과거의 기후를 알려 주는 기록 보관소와 같다. ( ㉠ ) 눈이 쌓여 얼음이 될 때 그 사이에 있던 공기가 작은 방울이 되어 함께 갇히기 때문이다. ( ㉡ ) 과학자들은 얼음에 구멍을 뚫어 깊이별로 얼음을 꺼낸 뒤, 그 속의 공기 방울을 분석해 각 시대의 대기 성분을 알아낸다. ( ㉢ ) 이를 통해 수십만 년 동안 지구의 이산화 탄소 농도가 어떻게 변해 왔는지가 밝혀졌다. ( ㉣ ) 이러한 자료는 오늘날의 기후 변화가 얼마나 빠르게 진행되고 있는지를 판단하는 중요한 근거가 된다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-insert-sentence-0043-1",
+    "stem": "다음 문장이 들어갈 곳으로 가장 알맞은 것은 무엇입니까?\n<또 눈은 해마다 그 위에 새로 쌓이기 때문에 깊이 들어갈수록 더 오래전의 공기가 들어 있다.>",
+    "choices": [
+     "㉠",
+     "㉡",
+     "㉢",
+     "㉣"
+    ],
+    "answer": 1,
+    "explanation": {
+     "en": "또 adds a second reason to why the ice is like an archive (갇히기 때문이다, just before ㉡), and the depth-age link it gives is why scientists take ice 깊이별로 to learn about 각 시대. At ㉢ it would follow the description of the scientists' method, which is not a reason it can add to."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-insert-sentence-0044",
+  "section": "reading",
+  "type": "insert-sentence",
+  "passage": {
+   "texts": [
+    {
+     "text": "최근 ○○시는 지하철역 이름에 기업이나 병원의 이름을 함께 붙일 수 있는 권리를 판매하기 시작했다. ( ㉠ ) 예를 들어 '시청역' 옆에 괄호를 치고 근처에 있는 병원 이름을 넣는 식이다. ( ㉡ ) 시는 이렇게 얻은 수입을 역 안의 낡은 승강기와 화장실을 고치는 데 쓸 계획이다. ( ㉢ ) 그러나 시민들의 반응이 모두 좋은 것은 아니다. ( ㉣ ) 공공시설인 지하철역이 특정 기업을 광고하는 수단이 되는 것은 바람직하지 않다는 지적도 나온다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-insert-sentence-0044-1",
+    "stem": "다음 문장이 들어갈 곳으로 가장 알맞은 것은 무엇입니까?\n<역 이름이 길어지거나 자주 바뀌면 오히려 길을 찾기 어려워진다며 불편을 호소하는 시민이 많다.>",
+    "choices": [
+     "㉠",
+     "㉡",
+     "㉢",
+     "㉣"
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "The complaint gives the first of the citizens' objections, announced by '반응이 모두 좋은 것은 아니다' just before ㉣, and the final sentence adds a second one with 도 (지적도 나온다). At ㉢ the complaint would come before the text turns to criticism with 그러나."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-insert-sentence-0045",
+  "section": "reading",
+  "type": "insert-sentence",
+  "passage": {
+   "texts": [
+    {
+     "text": "그림책 『할아버지의 벌통』은 산골에서 평생 벌을 길러 꿀을 따 온 할아버지와 도시에서 온 손자의 여름을 그린 작품이다. ( ㉠ ) 손자는 처음에 그 말의 뜻을 이해하지 못한다. ( ㉡ ) 그러나 할아버지를 따라 벌통을 돌보며 꿀을 남김없이 거두었다가 겨울에 벌을 모두 잃은 이웃의 이야기를 듣고 나서야 할아버지의 말이 무엇을 뜻하는지 알게 된다. ( ㉢ ) 노란색 하나로 꽃가루와 햇빛, 계절의 변화를 표현한 그림도 오래 눈길을 붙잡는다. ( ㉣ ) 아이와 함께 읽으며 자연에서 얻은 것을 나누는 법을 이야기해 보기에 좋은 책이다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-insert-sentence-0045-1",
+    "stem": "다음 문장이 들어갈 곳으로 가장 알맞은 것은 무엇입니까?\n<할아버지는 꿀을 더 많이 따자고 조르는 손자에게 늘 '꿀은 벌이 먹을 만큼 남겨 두어야 한다'고 말한다.>",
+    "choices": [
+     "㉠",
+     "㉡",
+     "㉢",
+     "㉣"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "'그 말' right after ㉠ needs words someone has said, and only the given sentence supplies the grandfather's saying. At the other places '그 말' in the second sentence would have nothing to refer to."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-insert-sentence-0046",
+  "section": "reading",
+  "type": "insert-sentence",
+  "passage": {
+   "texts": [
+    {
+     "text": "할아버지가 돌아가신 뒤 유품을 정리하다가 낡은 손목시계 하나를 발견했다. ( ㉠ ) 유리에는 잔금이 가득했고 가죽 줄은 닳아서 끊어지기 직전이었다. ( ㉡ ) 시계는 이미 오래전에 멈춰 있었다. ( ㉢ ) 수리점 주인은 부품을 구하기 어려워 시간이 꽤 걸릴 것이라고 했다. ( ㉣ ) 한 달 뒤 다시 째깍거리기 시작한 시계를 손목에 차자, 할아버지의 손을 잡고 걷던 어린 시절이 떠올랐다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-insert-sentence-0046-1",
+    "stem": "다음 문장이 들어갈 곳으로 가장 알맞은 것은 무엇입니까?\n<버리기에는 아까워서 동네 시계 수리점에 맡겨 보기로 했다.>",
+    "choices": [
+     "㉠",
+     "㉡",
+     "㉢",
+     "㉣"
+    ],
+    "answer": 2,
+    "explanation": {
+     "en": "Taking the watch to a repair shop must come after it is found broken (멈춰 있었다, before ㉢) and before '수리점 주인', who needs the shop the given sentence brings in. At ㉣ the shop owner would speak before the watch is taken there."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-insert-sentence-0047",
+  "section": "reading",
+  "type": "insert-sentence",
+  "passage": {
+   "texts": [
+    {
+     "text": "직급 대신 이름 뒤에 '님'을 붙여 서로를 부르는 회사가 늘고 있다. ( ㉠ ) 부장, 과장 같은 직급으로 부르면 윗사람에게 자유롭게 의견을 말하기 어렵다는 판단에서다. ( ㉡ ) 그러나 실제로 이 제도를 운영해 본 회사들의 반응은 엇갈린다. ( ㉢ ) 호칭만 바뀌었을 뿐 회의에서 윗사람의 말에 반대하기 어려운 분위기는 그대로라는 직원이 적지 않다. ( ㉣ ) 결국 중요한 것은 부르는 이름이 아니라 서로의 의견을 존중하는 문화를 만드는 것이다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-insert-sentence-0047-1",
+    "stem": "다음 문장이 들어갈 곳으로 가장 알맞은 것은 무엇입니까?\n<호칭에서 위아래를 지우면 직원들이 나이나 직급에 상관없이 더 활발하게 토론할 것이라는 기대도 담겨 있다.>",
+    "choices": [
+     "㉠",
+     "㉡",
+     "㉢",
+     "㉣"
+    ],
+    "answer": 1,
+    "explanation": {
+     "en": "'기대도' adds a second aim to the reason just given before ㉡ (…판단에서다), and these hopes are what 그러나 then sets the mixed results against. At ㉠ no reason has been given yet for 도 to add to."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-insert-sentence-0048",
+  "section": "reading",
+  "type": "insert-sentence",
+  "passage": {
+   "texts": [
+    {
+     "text": "영화 「안녕, 마루」는 홀로 사는 노인 기철의 집에 돌봄 로봇 '마루'가 오면서 벌어지는 이야기를 담았다. ( ㉠ ) 기철은 자식들이 보낸 이 로봇을 처음에는 귀찮은 기계로만 여기고 전원을 꺼 버리기 일쑤다. ( ㉡ ) 하지만 약 먹을 시간을 꼬박꼬박 알려 주고 옛날 노래를 함께 불러 주는 마루에게 기철은 조금씩 마음을 연다. ( ㉢ ) 그러던 어느 날 자식들은 더 좋은 새 모델이 나왔다며 마루를 바꾸자고 한다. ( ㉣ ) 영화는 이 장면을 통해 기계가 사람의 외로움을 채울 수 있는지, 그렇다면 그 빈자리를 만든 것은 누구인지를 조용히 묻는다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-insert-sentence-0048-1",
+    "stem": "다음 문장이 들어갈 곳으로 가장 알맞은 것은 무엇입니까?\n<기철이 자식들 앞에서 처음으로 목소리를 높이며 마루를 지키려는 장면은 영화에서 가장 가슴 아픈 순간이다.>",
+    "choices": [
+     "㉠",
+     "㉡",
+     "㉢",
+     "㉣"
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "Gicheol defends Maru only after his children propose replacing it, just before ㉣, and '이 장면' in the last sentence points back to this scene. At ㉢ there is nothing yet to defend Maru against."
+    }
+   }
+  ]
  }
 ]

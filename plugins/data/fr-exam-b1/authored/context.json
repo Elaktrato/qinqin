@@ -1,0 +1,2018 @@
+[
+	{
+		"id": "b1-context-0001",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Le plombier est passé ce matin et il a enfin （　　） le problème de la douche.",
+		"choices": [
+			"prévu",
+			"signé",
+			"réglé"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "The plumber finally \"réglé\" (solved, fixed) the problem. \"signé\" means signed.",
+			"de": "Der Klempner hat das Problem endlich „réglé“ (gelöst, in Ordnung gebracht). „signé“ heißt unterschrieben."
+		},
+		"tests": {
+			"word": {
+				"form": "régler"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0002",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Pas besoin d'acheter trois gâteaux pour six personnes : un seul （　　） largement.",
+		"choices": [
+			"restera",
+			"suffira",
+			"manquera"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"suffira largement\" means one cake will be more than enough. \"manquera\" would mean it will be missing.",
+			"de": "„suffira largement“ bedeutet, dass ein Kuchen völlig reicht. „manquera“ hieße, dass er fehlen wird."
+		},
+		"tests": {
+			"word": {
+				"form": "suffire"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0003",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Avant de prendre les clés de l'appartement, vous devez （　　） le contrat de location en bas de la page.",
+		"choices": [
+			"livrer",
+			"signer",
+			"effacer"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "At the bottom of the page you \"signer\" (sign) a contract. \"effacer\" means to erase.",
+			"de": "Unten auf der Seite muss man den Vertrag „signer“ (unterschreiben). „effacer“ heißt löschen, wegwischen."
+		},
+		"tests": {
+			"word": {
+				"form": "signer"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0004",
+		"section": "vocab",
+		"type": "context",
+		"stem": "A: Tu acceptes le poste à Rennes ?\nB: Je ne sais pas encore, je dois （　　） un peu avant de répondre.",
+		"choices": [
+			"réfléchir",
+			"reculer",
+			"réussir"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "B is not sure yet and needs to \"réfléchir\" (think it over). \"reculer\" means to move back.",
+			"de": "B ist noch unsicher und muss „réfléchir“ (nachdenken). „reculer“ heißt zurückweichen."
+		},
+		"tests": {
+			"word": {
+				"form": "réfléchir"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0005",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Après deux échecs à l'examen, Malik a enfin （　　） son permis de conduire.",
+		"choices": [
+			"rempli",
+			"prêté",
+			"obtenu"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "After failing twice, Malik finally \"obtenu\" (got) his driving licence. \"prêté\" means lent.",
+			"de": "Nach zwei Misserfolgen hat Malik seinen Führerschein endlich „obtenu“ (bekommen). „prêté“ heißt verliehen."
+		},
+		"tests": {
+			"word": {
+				"form": "obtenir"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0006",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Je n'avais pas vu Clémence depuis le lycée ; avec ses cheveux courts, je ne l'ai pas （　　） tout de suite.",
+		"choices": [
+			"remerciée",
+			"reconnue",
+			"invitée"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "With her new short hair, the speaker did not \"reconnue\" (recognise) Clémence at once.",
+			"de": "Mit den neuen kurzen Haaren hat die Sprecherin Clémence nicht sofort „reconnue“ (erkannt)."
+		},
+		"tests": {
+			"word": {
+				"form": "reconnaître"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0007",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Tu as travaillé tout l'été sur ce projet. Tu （　　） bien ces vacances !",
+		"choices": [
+			"mérites",
+			"empruntes",
+			"regrettes"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "After a summer of work you \"mérites\" (deserve) the holiday. \"regrettes\" would mean you are sorry about it.",
+			"de": "Nach einem Sommer voller Arbeit „mérites“ du (verdienst du) den Urlaub. „regrettes“ hieße, dass du ihn bedauerst."
+		},
+		"tests": {
+			"word": {
+				"form": "mériter"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0008",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Mes grands-parents （　　） beaucoup le calme de leur nouveau village près d'Albi.",
+		"choices": [
+			"traversent",
+			"dérangent",
+			"apprécient"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"apprécient beaucoup\" means they really like the quiet. \"dérangent\" means they disturb something.",
+			"de": "„apprécient beaucoup“ bedeutet, dass sie die Ruhe sehr schätzen. „dérangent“ heißt stören."
+		},
+		"tests": {
+			"word": {
+				"form": "apprécier"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0009",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Le bruit des travaux nous （　　） de dormir depuis lundi.",
+		"choices": [
+			"propose",
+			"empêche",
+			"permet"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"empêcher de\" means to stop someone from doing something: the noise keeps them from sleeping. \"permet\" would mean it allows it.",
+			"de": "„empêcher de“ heißt hindern: Der Lärm hindert sie am Schlafen. „permet“ hieße, er erlaubt es."
+		},
+		"tests": {
+			"word": {
+				"form": "empêcher"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0010",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ta veste est prête au pressing, tu peux la （　　） à partir de jeudi.",
+		"choices": [
+			"laver",
+			"déposer",
+			"récupérer"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "The jacket is ready, so you can pick it up (\"récupérer\"). \"déposer\" means to drop it off, which was done before.",
+			"de": "Die Jacke ist fertig, man kann sie „récupérer“ (abholen). „déposer“ heißt abgeben, das ist schon passiert."
+		},
+		"tests": {
+			"word": {
+				"form": "récupérer"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0011",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Si tu as du retard ce soir, （　　）-moi par texto, s'il te plaît.",
+		"choices": [
+			"attends",
+			"rappelle",
+			"préviens"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"préviens-moi\" means let me know in advance. \"rappelle-moi\" means call me back, which does not go with a text.",
+			"de": "„préviens-moi“ heißt sag mir vorher Bescheid. „rappelle-moi“ heißt ruf mich zurück, das passt nicht zu einer SMS."
+		},
+		"tests": {
+			"word": {
+				"form": "prévenir"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0012",
+		"section": "vocab",
+		"type": "context",
+		"stem": "On est déjà au restaurant près du port. Tu nous （　　） vers vingt heures ?",
+		"choices": [
+			"rejoins",
+			"accueilles",
+			"remplaces"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "The others are already there; \"tu nous rejoins\" means you come and join us. \"remplaces\" means replace.",
+			"de": "Die anderen sind schon da; „tu nous rejoins“ heißt du kommst zu uns. „remplaces“ heißt ersetzen."
+		},
+		"tests": {
+			"word": {
+				"form": "rejoindre"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0013",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Pour （　　） les bouchons, nous partirons à cinq heures du matin.",
+		"choices": [
+			"trouver",
+			"éviter",
+			"suivre"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "They leave very early to \"éviter\" (avoid) the traffic jams. \"trouver\" would mean to find them.",
+			"de": "Sie fahren sehr früh los, um die Staus zu „éviter“ (vermeiden). „trouver“ hieße finden."
+		},
+		"tests": {
+			"word": {
+				"form": "éviter"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0014",
+		"section": "vocab",
+		"type": "context",
+		"stem": "La météo （　　） du soleil pour tout le week-end en Bretagne.",
+		"choices": [
+			"prévoit",
+			"reçoit",
+			"attend"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "A weather forecast \"prévoit\" (forecasts) sunshine. \"reçoit\" means receives.",
+			"de": "Der Wetterbericht „prévoit“ (sagt voraus) Sonne. „reçoit“ heißt empfängt, bekommt."
+		},
+		"tests": {
+			"word": {
+				"form": "prévoir"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0015",
+		"section": "vocab",
+		"type": "context",
+		"stem": "A: Tu as （　　） quelque chose ? J'ai changé de lunettes.\nB: Ah oui, elles sont jolies !",
+		"choices": [
+			"perdu",
+			"oublié",
+			"remarqué"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "A asks if B \"remarqué\" (noticed) a change. \"perdu\" means lost.",
+			"de": "A fragt, ob B etwas „remarqué“ (bemerkt) hat. „perdu“ heißt verloren."
+		},
+		"tests": {
+			"word": {
+				"form": "remarquer"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0016",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Je n'arrive jamais à （　　） les noms des gens la première fois que je les rencontre.",
+		"choices": [
+			"retenir",
+			"remplacer",
+			"ranger"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"retenir un nom\" means to remember a name. \"ranger\" means to tidy away.",
+			"de": "„retenir un nom“ heißt sich einen Namen merken. „ranger“ heißt aufräumen."
+		},
+		"tests": {
+			"word": {
+				"form": "retenir"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0017",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Depuis l'an dernier, Yasmine （　　） seule la petite librairie de sa tante à Nîmes.",
+		"choices": [
+			"goûte",
+			"gère",
+			"pousse"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"gérer un magasin\" means to run or manage a shop. \"goûte\" means tastes.",
+			"de": "„gérer un magasin“ heißt ein Geschäft führen. „goûte“ heißt probiert, kostet."
+		},
+		"tests": {
+			"word": {
+				"form": "gérer"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0018",
+		"section": "vocab",
+		"type": "context",
+		"stem": "L'imprimante du bureau ne （　　） plus ; il faut appeler le technicien.",
+		"choices": [
+			"sonne",
+			"brille",
+			"fonctionne"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "A machine that \"ne fonctionne plus\" no longer works. \"sonne\" means rings.",
+			"de": "Ein Gerät, das „ne fonctionne plus“, funktioniert nicht mehr. „sonne“ heißt klingelt."
+		},
+		"tests": {
+			"word": {
+				"form": "fonctionner"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0019",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Il fait trop chaud dans la salle. Tu peux （　　） le chauffage, s'il te plaît ?",
+		"choices": [
+			"baisser",
+			"augmenter",
+			"allumer"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "When it is too hot you \"baisser\" (turn down) the heating. \"augmenter\" would make it warmer.",
+			"de": "Wenn es zu warm ist, muss man die Heizung „baisser“ (herunterdrehen). „augmenter“ würde es wärmer machen."
+		},
+		"tests": {
+			"word": {
+				"form": "baisser"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0020",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Lina ne voulait pas venir à la randonnée, mais j'ai réussi à la （　　）.",
+		"choices": [
+			"rembourser",
+			"convaincre",
+			"remplacer"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "She did not want to come, but the speaker managed to \"convaincre\" (persuade) her.",
+			"de": "Sie wollte nicht mitkommen, aber der Sprecher konnte sie „convaincre“ (überzeugen)."
+		},
+		"tests": {
+			"word": {
+				"form": "convaincre"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0021",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Le directeur va （　　） demain le nom du gagnant du concours de photos.",
+		"choices": [
+			"cacher",
+			"commander",
+			"annoncer"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "The name of the winner is made public: \"annoncer\" (announce). \"cacher\" means to hide.",
+			"de": "Der Name des Gewinners wird bekannt gegeben: „annoncer“ (ankündigen, bekannt geben). „cacher“ heißt verstecken."
+		},
+		"tests": {
+			"word": {
+				"form": "annoncer"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0022",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Je ne （　　） plus le bruit de la rue : je vais chercher un appartement plus calme.",
+		"choices": [
+			"fabrique",
+			"remarque",
+			"supporte"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"ne plus supporter\" means can no longer stand it, so the speaker moves. \"remarque\" would mean no longer notices it.",
+			"de": "„ne plus supporter“ heißt etwas nicht mehr aushalten, deshalb zieht der Sprecher um. „remarque“ hieße, er bemerkt ihn nicht mehr."
+		},
+		"tests": {
+			"word": {
+				"form": "supporter"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0023",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Il fait beau aujourd'hui, on devrait （　　） du soleil pour manger dehors.",
+		"choices": [
+			"parler",
+			"dépendre",
+			"profiter"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"profiter du soleil\" means to make the most of the sunshine. \"parler du soleil\" means to talk about it.",
+			"de": "„profiter du soleil“ heißt die Sonne genießen, nutzen. „parler du soleil“ heißt über die Sonne reden."
+		},
+		"tests": {
+			"word": {
+				"form": "profiter"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0024",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Je （　　） de ne pas être venue à la fête de Théo ; on m'a dit que c'était génial.",
+		"choices": [
+			"refuse",
+			"regrette",
+			"promets"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "She missed a great party and \"regrette\" (is sorry) not to have come. \"promets\" means promise.",
+			"de": "Sie hat ein tolles Fest verpasst und „regrette“ (bedauert), nicht gekommen zu sein. „promets“ heißt verspreche."
+		},
+		"tests": {
+			"word": {
+				"form": "regretter"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0025",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ce pull est trop petit. Je peux l'（　　） contre une taille au-dessus ?",
+		"choices": [
+			"enlever",
+			"échanger",
+			"imprimer"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "You \"échanger\" (exchange) a pullover for a bigger size. \"enlever\" means to take off.",
+			"de": "Man kann den Pullover gegen eine größere Größe „échanger“ (umtauschen). „enlever“ heißt ausziehen."
+		},
+		"tests": {
+			"word": {
+				"form": "échanger"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0026",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Mon frère vient samedi pour m'aider à （　　） les étagères dans le salon.",
+		"choices": [
+			"installer",
+			"effacer",
+			"avaler"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Shelves are put up: \"installer\" (install, put up). \"effacer\" means to erase.",
+			"de": "Regale werden angebracht: „installer“ (anbringen, aufbauen). „effacer“ heißt löschen."
+		},
+		"tests": {
+			"word": {
+				"form": "installer"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0027",
+		"section": "vocab",
+		"type": "context",
+		"stem": "A: La musique ne vous （　　） pas ? Je peux baisser le son.\nB: Non, non, c'est très bien.",
+		"choices": [
+			"manque",
+			"ressemble",
+			"gêne"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "A offers to turn the music down, so asks if it \"gêne\" (bothers) B. \"manque\" would mean B misses it.",
+			"de": "A bietet an, leiser zu machen, und fragt, ob die Musik B „gêne“ (stört). „manque“ hieße, B vermisst sie."
+		},
+		"tests": {
+			"word": {
+				"form": "gêner"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0028",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Il est （　　） de fumer dans le hall de l'immeuble.",
+		"choices": [
+			"interdit",
+			"nécessaire",
+			"gratuit"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"Il est interdit de\" means it is forbidden to. \"gratuit\" means free of charge.",
+			"de": "„Il est interdit de“ heißt es ist verboten. „gratuit“ heißt kostenlos."
+		},
+		"tests": {
+			"word": {
+				"form": "interdire"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0029",
+		"section": "vocab",
+		"type": "context",
+		"stem": "J'essaie de （　　） le cabinet du dentiste depuis ce matin, mais ça sonne toujours occupé.",
+		"choices": [
+			"ramener",
+			"rejoindre",
+			"joindre"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "On the phone you try to \"joindre\" (reach) someone. \"rejoindre\" means to go and meet people somewhere.",
+			"de": "Am Telefon versucht man, jemanden zu „joindre“ (erreichen). „rejoindre“ heißt zu jemandem hingehen, sich anschließen."
+		},
+		"tests": {
+			"word": {
+				"form": "joindre"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0030",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Le matin, je （　　） les enfants à l'école, puis je prends le métro.",
+		"choices": [
+			"ramasse",
+			"rencontre",
+			"dépose"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"déposer quelqu'un\" means to drop someone off. \"ramasse\" means pick up from the ground.",
+			"de": "„déposer quelqu'un“ heißt jemanden absetzen, hinbringen. „ramasse“ heißt vom Boden aufheben."
+		},
+		"tests": {
+			"word": {
+				"form": "déposer"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0031",
+		"section": "vocab",
+		"type": "context",
+		"stem": "A: Tu viens à la plage dimanche ?\nB: Ça （　　） du temps. S'il pleut, je reste à la maison.",
+		"choices": [
+			"dépend",
+			"profite",
+			"parle"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"Ça dépend du temps\" means it depends on the weather. \"profite\" means makes the most of.",
+			"de": "„Ça dépend du temps“ heißt das hängt vom Wetter ab. „profite“ heißt nutzt, genießt."
+		},
+		"tests": {
+			"word": {
+				"form": "dépendre"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0032",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Pouvez-vous （　　） votre rendez-vous de mardi en répondant oui à ce message ?",
+		"choices": [
+			"rapporter",
+			"deviner",
+			"confirmer"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Answering \"yes\" is a way to \"confirmer\" (confirm) an appointment. \"deviner\" means to guess.",
+			"de": "Mit „oui“ antwortet man, um einen Termin zu „confirmer“ (bestätigen). „deviner“ heißt raten."
+		},
+		"tests": {
+			"word": {
+				"form": "confirmer"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0033",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Après le travail, Hugo fait du yoga pour se （　　）.",
+		"choices": [
+			"détendre",
+			"plaindre",
+			"dépêcher"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Yoga after work helps Hugo \"se détendre\" (relax). \"se dépêcher\" means to hurry.",
+			"de": "Yoga nach der Arbeit hilft Hugo, sich zu „détendre“ (entspannen). „se dépêcher“ heißt sich beeilen."
+		},
+		"tests": {
+			"word": {
+				"form": "détendre"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0034",
+		"section": "vocab",
+		"type": "context",
+		"stem": "J'avais peur d'être malade, mais le médecin m'a （　　） : ce n'est qu'un petit rhume.",
+		"choices": [
+			"accusé",
+			"rassuré",
+			"effrayé"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Only a small cold: the doctor \"rassuré\" (reassured) the patient. \"effrayé\" means frightened.",
+			"de": "Nur ein kleiner Schnupfen: Der Arzt hat den Patienten „rassuré“ (beruhigt). „effrayé“ heißt erschreckt."
+		},
+		"tests": {
+			"word": {
+				"form": "rassurer"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0035",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Au restaurant, j'ai pris une pizza à （　　） pour la manger chez moi.",
+		"choices": [
+			"emporter",
+			"couper",
+			"goûter"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"à emporter\" means to take away. \"goûter\" means to taste.",
+			"de": "„à emporter“ heißt zum Mitnehmen. „goûter“ heißt probieren."
+		},
+		"tests": {
+			"word": {
+				"form": "emporter"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0036",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Mon travail a disparu ! J'ai oublié de l'（　　） avant de fermer l'ordinateur.",
+		"choices": [
+			"effacer",
+			"enregistrer",
+			"imprimer"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "The work is lost because the speaker forgot to \"enregistrer\" (save) it. \"effacer\" means to delete.",
+			"de": "Die Arbeit ist weg, weil der Sprecher vergessen hat, sie zu „enregistrer“ (speichern). „effacer“ heißt löschen."
+		},
+		"tests": {
+			"word": {
+				"form": "enregistrer"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0037",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Prenez ce sirop trois fois par jour et vous allez （　　） en quelques jours.",
+		"choices": [
+			"vieillir",
+			"guérir",
+			"tousser"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "The medicine helps you \"guérir\" (get better). \"tousser\" means to cough.",
+			"de": "Das Medikament hilft, zu „guérir“ (gesund werden). „tousser“ heißt husten."
+		},
+		"tests": {
+			"word": {
+				"form": "guérir"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0038",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Un camion en panne （　　） la rue, on ne peut pas passer.",
+		"choices": [
+			"répare",
+			"bloque",
+			"traverse"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Nobody can pass because the lorry \"bloque\" (blocks) the street. \"traverse\" means crosses.",
+			"de": "Niemand kommt vorbei, weil der Lkw die Straße „bloque“ (blockiert). „traverse“ heißt überquert."
+		},
+		"tests": {
+			"word": {
+				"form": "bloquer"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0039",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Excusez-moi, pouvez-vous m'（　　） le chemin de la gare routière ?",
+		"choices": [
+			"offrir",
+			"indiquer",
+			"annoncer"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"indiquer le chemin\" means to show someone the way. \"offrir\" means to give as a present.",
+			"de": "„indiquer le chemin“ heißt den Weg zeigen. „offrir“ heißt schenken."
+		},
+		"tests": {
+			"word": {
+				"form": "indiquer"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0040",
+		"section": "vocab",
+		"type": "context",
+		"stem": "À la fin du cours, la professeure demande à un élève d'（　　） le tableau.",
+		"choices": [
+			"avaler",
+			"effacer",
+			"épeler"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "You \"effacer\" (wipe) the board at the end of a lesson. \"épeler\" means to spell.",
+			"de": "Am Ende der Stunde muss man die Tafel „effacer“ (wischen). „épeler“ heißt buchstabieren."
+		},
+		"tests": {
+			"word": {
+				"form": "effacer"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0041",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Pour faire des économies, nous avons décidé de （　　） nos dépenses de chauffage.",
+		"choices": [
+			"produire",
+			"réduire",
+			"remplir"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "To save money you \"réduire\" (reduce) your costs. \"produire\" means to produce.",
+			"de": "Um zu sparen, muss man die Kosten „réduire“ (senken). „produire“ heißt herstellen."
+		},
+		"tests": {
+			"word": {
+				"form": "réduire"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0042",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Après le pique-nique, les enfants ont （　　） tous les papiers dans l'herbe.",
+		"choices": [
+			"ramassé",
+			"dessiné",
+			"cuisiné"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "The children \"ramassé\" (picked up) the papers from the grass. \"dessiné\" means drew.",
+			"de": "Die Kinder haben die Papiere im Gras „ramassé“ (aufgehoben). „dessiné“ heißt gezeichnet."
+		},
+		"tests": {
+			"word": {
+				"form": "ramasser"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0043",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Le prix du ticket de bus va （　　） de vingt centimes en janvier.",
+		"choices": [
+			"grandir",
+			"augmenter",
+			"coûter"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "A price \"augmente\" (goes up). \"grandir\" is used for people and children growing.",
+			"de": "Ein Preis „augmente“ (steigt). „grandir“ sagt man für Kinder, die wachsen."
+		},
+		"tests": {
+			"word": {
+				"form": "augmenter"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0044",
+		"section": "vocab",
+		"type": "context",
+		"stem": "A: On se retrouve mardi à 18 h ?\nB: Oui, ça me （　　） très bien.",
+		"choices": [
+			"dépend",
+			"ressemble",
+			"convient"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"Ça me convient\" means that suits me. \"ressemble\" means looks like.",
+			"de": "„Ça me convient“ heißt das passt mir. „ressemble“ heißt ähnelt."
+		},
+		"tests": {
+			"word": {
+				"form": "convenir"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0045",
+		"section": "vocab",
+		"type": "context",
+		"stem": "L'école （　　） les cahiers, mais les parents achètent les stylos.",
+		"choices": [
+			"écrit",
+			"fournit",
+			"apprend"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "The school \"fournit\" (provides) the exercise books. \"écrit\" means writes.",
+			"de": "Die Schule „fournit“ (stellt bereit) die Hefte. „écrit“ heißt schreibt."
+		},
+		"tests": {
+			"word": {
+				"form": "fournir"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0046",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Cette année, notre famille va （　　） une étudiante portugaise pendant trois mois.",
+		"choices": [
+			"remplacer",
+			"accueillir",
+			"visiter"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"accueillir quelqu'un\" means to host someone. \"visiter\" is used for places, not people.",
+			"de": "„accueillir quelqu'un“ heißt jemanden aufnehmen, beherbergen. „visiter“ benutzt man für Orte, nicht für Personen."
+		},
+		"tests": {
+			"word": {
+				"form": "accueillir"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0047",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Florent regarde des séries en anglais pour （　　） son accent.",
+		"choices": [
+			"réparer",
+			"améliorer",
+			"augmenter"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "You watch series to \"améliorer\" (improve) your accent. \"réparer\" is for broken things.",
+			"de": "Man schaut Serien, um seinen Akzent zu „améliorer“ (verbessern). „réparer“ sagt man für kaputte Dinge."
+		},
+		"tests": {
+			"word": {
+				"form": "améliorer"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0048",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Attention, il y a une école ici : les voitures doivent （　　）.",
+		"choices": [
+			"démarrer",
+			"reculer",
+			"ralentir"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Near a school, cars must \"ralentir\" (slow down). \"reculer\" means to reverse.",
+			"de": "Vor einer Schule müssen Autos „ralentir“ (langsamer fahren). „reculer“ heißt rückwärtsfahren."
+		},
+		"tests": {
+			"word": {
+				"form": "ralentir"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0049",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Il fait si froid ce matin que ma voiture ne veut pas （　　）.",
+		"choices": [
+			"freiner",
+			"démarrer",
+			"stationner"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "In the cold the car will not \"démarrer\" (start). \"freiner\" means to brake.",
+			"de": "Bei der Kälte will das Auto nicht „démarrer“ (anspringen). „freiner“ heißt bremsen."
+		},
+		"tests": {
+			"word": {
+				"form": "démarrer"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0050",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Mathis a longtemps （　　） entre deux appartements avant de choisir celui de Vannes.",
+		"choices": [
+			"déménagé",
+			"hésité",
+			"voyagé"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"hésiter entre\" means to hesitate between two options before choosing. \"déménagé\" means moved house.",
+			"de": "„hésiter entre“ heißt zwischen zwei Möglichkeiten schwanken. „déménagé“ heißt umgezogen."
+		},
+		"tests": {
+			"word": {
+				"form": "hésiter"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0051",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Désolé, je dois （　　） : mon bus arrive. Je te rappelle ce soir.",
+		"choices": [
+			"décrocher",
+			"raccrocher",
+			"recharger"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "The speaker ends the call: \"raccrocher\" (hang up). \"décrocher\" means to pick up the phone.",
+			"de": "Der Sprecher beendet das Gespräch: „raccrocher“ (auflegen). „décrocher“ heißt abheben."
+		},
+		"tests": {
+			"word": {
+				"form": "raccrocher"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0052",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Le concert a été annulé, donc le théâtre va nous （　　） les billets.",
+		"choices": [
+			"rembourser",
+			"réserver",
+			"vendre"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "After a cancellation the theatre will \"rembourser\" (refund) the tickets. \"réserver\" means to book.",
+			"de": "Nach der Absage wird das Theater die Karten „rembourser“ (erstatten). „réserver“ heißt reservieren."
+		},
+		"tests": {
+			"word": {
+				"form": "rembourser"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0053",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Avant le 15 septembre, il faut s'（　　） au club de natation sur le site de la mairie.",
+		"choices": [
+			"amuser",
+			"inscrire",
+			"approcher"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"s'inscrire\" means to sign up, enrol. \"s'amuser\" means to have fun.",
+			"de": "„s'inscrire“ heißt sich anmelden. „s'amuser“ heißt sich amüsieren."
+		},
+		"tests": {
+			"word": {
+				"form": "inscrire"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0054",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Si la fièvre ne baisse pas d'ici demain, il faudra （　　） un médecin.",
+		"choices": [
+			"remercier",
+			"soigner",
+			"consulter"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"consulter un médecin\" means to see a doctor. A doctor treats you; you do not \"soigner\" him.",
+			"de": "„consulter un médecin“ heißt zum Arzt gehen. „soigner“ macht der Arzt, nicht der Patient."
+		},
+		"tests": {
+			"word": {
+				"form": "consulter"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0055",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Pendant la course, toute la famille était au bord de la route pour （　　） Romane.",
+		"choices": [
+			"encourager",
+			"rattraper",
+			"dépasser"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "The family stands by the road to \"encourager\" (cheer on) Romane. \"dépasser\" means to overtake.",
+			"de": "Die Familie steht am Straßenrand, um Romane zu „encourager“ (anzufeuern). „dépasser“ heißt überholen."
+		},
+		"tests": {
+			"word": {
+				"form": "encourager"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0056",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Les anciens locataires partent fin février, donc nous pourrons （　　） dans l'appartement le premier mars.",
+		"choices": [
+			"atterrir",
+			"démissionner",
+			"emménager"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"emménager\" means to move in. \"démissionner\" means to resign from a job.",
+			"de": "„emménager“ heißt einziehen. „démissionner“ heißt kündigen (die Stelle)."
+		},
+		"tests": {
+			"word": {
+				"form": "emménager"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0057",
+		"section": "vocab",
+		"type": "context",
+		"stem": "A: Tu connais un bon restaurant à Lyon ?\nB: Je te （　　） « Chez Odette », près de la place Bellecour.",
+		"choices": [
+			"remercie",
+			"recommande",
+			"demande"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "B suggests a restaurant: \"je te recommande\" (I recommend you). \"remercie\" means thank.",
+			"de": "B schlägt ein Restaurant vor: „je te recommande“ (ich empfehle dir). „remercie“ heißt danke."
+		},
+		"tests": {
+			"word": {
+				"form": "recommander"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0058",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Le bébé de Maëlle （　　） déjà six kilos à trois mois.",
+		"choices": [
+			"coûte",
+			"mesure",
+			"pèse"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Kilos are about weight: \"peser\" (weigh). \"mesure\" is for height, in centimetres.",
+			"de": "Kilo gibt das Gewicht an: „peser“ (wiegen). „mesure“ sagt man für die Größe in Zentimetern."
+		},
+		"tests": {
+			"word": {
+				"form": "peser"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0059",
+		"section": "vocab",
+		"type": "context",
+		"stem": "（　　） bien la farine et les œufs, puis ajoutez le lait petit à petit.",
+		"choices": [
+			"Mélangez",
+			"Lavez",
+			"Coupez"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "In a recipe you \"mélanger\" (mix) flour and eggs. \"Coupez\" means cut.",
+			"de": "Im Rezept muss man Mehl und Eier „mélanger“ (verrühren, mischen). „Coupez“ heißt schneiden Sie."
+		},
+		"tests": {
+			"word": {
+				"form": "mélanger"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0060",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Au début, Kofi trouvait le climat breton difficile, mais il s'est vite （　　）.",
+		"choices": [
+			"habitué",
+			"ennuyé",
+			"inquiété"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"s'habituer\" means to get used to something. \"s'ennuyer\" means to get bored.",
+			"de": "„s'habituer“ heißt sich gewöhnen. „s'ennuyer“ heißt sich langweilen."
+		},
+		"tests": {
+			"word": {
+				"form": "habituer"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0061",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ça sent bon dans la cuisine ! Cette （　　） de chocolat me donne faim.",
+		"choices": [
+			"couleur",
+			"odeur",
+			"forme"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"Ça sent bon\" points to a smell: \"odeur\". \"couleur\" is a colour.",
+			"de": "„Ça sent bon“ deutet auf einen Geruch hin: „odeur“. „couleur“ ist eine Farbe."
+		},
+		"tests": {
+			"word": {
+				"form": "odeur"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0062",
+		"section": "vocab",
+		"type": "context",
+		"stem": "La bibliothèque se trouve dans le grand （　　） en briques, en face de la mairie.",
+		"choices": [
+			"bâtiment",
+			"quartier",
+			"jardin"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "A brick \"bâtiment\" is a building. \"quartier\" is a part of town.",
+			"de": "Ein „bâtiment“ aus Backstein ist ein Gebäude. „quartier“ ist ein Stadtviertel."
+		},
+		"tests": {
+			"word": {
+				"form": "bâtiment"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0063",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Je suis à Bordeaux pour le travail ; j'en profite pour voir mes cousins. C'est une bonne （　　）.",
+		"choices": [
+			"adresse",
+			"habitude",
+			"occasion"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"une bonne occasion\" means a good opportunity. \"habitude\" means a habit.",
+			"de": "„une bonne occasion“ heißt eine gute Gelegenheit. „habitude“ heißt Gewohnheit."
+		},
+		"tests": {
+			"word": {
+				"form": "occasion"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0064",
+		"section": "vocab",
+		"type": "context",
+		"stem": "A: Tu peux me déposer à la gare demain ?\nB: Pas de （　　）, je passe te prendre à huit heures.",
+		"choices": [
+			"bruit",
+			"chance",
+			"souci"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"Pas de souci\" means no problem. \"Pas de chance\" means bad luck, which does not fit a yes.",
+			"de": "„Pas de souci“ heißt kein Problem. „Pas de chance“ heißt Pech gehabt, das passt nicht zu einer Zusage."
+		},
+		"tests": {
+			"word": {
+				"form": "souci"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0065",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Nous sommes arrivés à Marseille samedi soir et nous avons visité le Vieux-Port le （　　）, dimanche matin.",
+		"choices": [
+			"surlendemain",
+			"soir",
+			"lendemain"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"le lendemain\" is the next day, Sunday; \"le surlendemain\" would be Monday.",
+			"de": "„le lendemain“ ist der nächste Tag, Sonntag; „le surlendemain“ wäre Montag."
+		},
+		"tests": {
+			"word": {
+				"form": "lendemain"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0066",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ma sœur est en （　　） de maternité jusqu'en juin.",
+		"choices": [
+			"pause",
+			"vacances",
+			"congé"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "The fixed term is \"congé de maternité\" (maternity leave). \"vacances\" is not used here.",
+			"de": "Der feste Ausdruck ist „congé de maternité“ (Mutterschaftsurlaub). „vacances“ passt hier nicht."
+		},
+		"tests": {
+			"word": {
+				"form": "congé"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0067",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Au bureau, ma première （　　） du matin, c'est de lire les courriels des clients.",
+		"choices": [
+			"tâche",
+			"place",
+			"question"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Reading the e-mails is a job to do: \"tâche\" (task). \"place\" means a seat or square.",
+			"de": "E-Mails lesen ist eine Aufgabe: „tâche“. „place“ heißt Platz."
+		},
+		"tests": {
+			"word": {
+				"form": "tâche"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0068",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ce matin, Inès chante dans la salle de bains : elle est de très bonne （　　）.",
+		"choices": [
+			"façon",
+			"taille",
+			"humeur"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"être de bonne humeur\" means to be in a good mood. \"façon\" means a way of doing something.",
+			"de": "„être de bonne humeur“ heißt gute Laune haben. „façon“ heißt Art und Weise."
+		},
+		"tests": {
+			"word": {
+				"form": "humeur"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0069",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Le serveur est seul ce soir, il faut avoir un peu de （　　）.",
+		"choices": [
+			"monnaie",
+			"sommeil",
+			"patience"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "With only one waiter you need \"patience\". \"monnaie\" means small change.",
+			"de": "Mit nur einem Kellner braucht man „patience“ (Geduld). „monnaie“ heißt Kleingeld."
+		},
+		"tests": {
+			"word": {
+				"form": "patience"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0070",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Sur cette route, la （　　） est limitée à 80 km/h.",
+		"choices": [
+			"distance",
+			"durée",
+			"vitesse"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "km/h measures \"vitesse\" (speed). \"distance\" is measured in kilometres.",
+			"de": "km/h misst die „vitesse“ (Geschwindigkeit). „distance“ (Entfernung) misst man in Kilometern."
+		},
+		"tests": {
+			"word": {
+				"form": "vitesse"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0071",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Avec la （　　） de cette nuit, plusieurs arbres sont tombés sur la route de Quimper.",
+		"choices": [
+			"fumée",
+			"chaleur",
+			"tempête"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Trees fall in a \"tempête\" (storm). \"chaleur\" means heat.",
+			"de": "Bäume fallen bei einem Sturm („tempête“) um. „chaleur“ heißt Hitze."
+		},
+		"tests": {
+			"word": {
+				"form": "tempête"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0072",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Joachim prépare un （　　） pour devenir pompier ; il s'entraîne tous les jours.",
+		"choices": [
+			"concours",
+			"match",
+			"congé"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "To become a firefighter you pass a \"concours\" (competitive entrance exam). \"match\" is a game.",
+			"de": "Um Feuerwehrmann zu werden, muss man einen „concours“ (Auswahlprüfung) bestehen. „match“ ist ein Spiel."
+		},
+		"tests": {
+			"word": {
+				"form": "concours"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0073",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Le docteur Mbaye n'a plus de rendez-vous aujourd'hui, sauf pour les cas （　　）.",
+		"choices": [
+			"urgents",
+			"gratuits",
+			"célèbres"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"les cas urgents\" are emergencies, which a doctor still sees. \"gratuits\" means free of charge.",
+			"de": "„les cas urgents“ sind Notfälle, die der Arzt trotzdem annimmt. „gratuits“ heißt kostenlos."
+		},
+		"tests": {
+			"word": {
+				"form": "urgent"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0074",
+		"section": "vocab",
+		"type": "context",
+		"stem": "A: Je voudrais une chambre pour deux nuits.\nB: Désolée, nous n'avons plus de chambre （　　） ce week-end.",
+		"choices": [
+			"disponible",
+			"occupée",
+			"fermée"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "The hotel has no \"chambre disponible\" (free room) left. \"occupée\" means taken, the opposite.",
+			"de": "Das Hotel hat kein „chambre disponible“ (freies Zimmer) mehr. „occupée“ heißt belegt, das Gegenteil."
+		},
+		"tests": {
+			"word": {
+				"form": "disponible"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0075",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ce studio est petit, mais le loyer est （　　） pour le centre de Toulouse.",
+		"choices": [
+			"profond",
+			"raisonnable",
+			"bruyant"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "A \"loyer raisonnable\" is a fair, not too high rent. \"bruyant\" means noisy and cannot describe a rent.",
+			"de": "Ein „loyer raisonnable“ ist eine angemessene Miete. „bruyant“ heißt laut und passt nicht zu einer Miete."
+		},
+		"tests": {
+			"word": {
+				"form": "raisonnable"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0076",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Je ne peux pas rester pour le café, je suis très （　　） : mon train part dans vingt minutes.",
+		"choices": [
+			"déçu",
+			"sensible",
+			"pressé"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"être pressé\" means to be in a hurry. \"déçu\" means disappointed.",
+			"de": "„être pressé“ heißt es eilig haben. „déçu“ heißt enttäuscht."
+		},
+		"tests": {
+			"word": {
+				"form": "pressé"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0077",
+		"section": "vocab",
+		"type": "context",
+		"stem": "La boulangerie a changé ses horaires : （　　）, elle ouvre à 7 h au lieu de 6 h 30.",
+		"choices": [
+			"pourtant",
+			"autrefois",
+			"désormais"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"désormais\" means from now on, after the change. \"autrefois\" means in the past and does not go with the present tense here.",
+			"de": "„désormais“ heißt von nun an, nach der Änderung. „autrefois“ heißt früher und passt nicht zum Präsens."
+		},
+		"tests": {
+			"word": {
+				"form": "désormais"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0078",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ce roman est écrit avec des mots simples : on le lit （　　）, même quand on apprend le français.",
+		"choices": [
+			"facilement",
+			"sérieusement",
+			"rarement"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Simple words mean you read it \"facilement\" (easily). \"rarement\" means rarely.",
+			"de": "Einfache Wörter: Man liest es „facilement“ (leicht). „rarement“ heißt selten."
+		},
+		"tests": {
+			"word": {
+				"form": "facilement"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0079",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Nous sommes allés au marché de Sarlat （　　） la pluie.",
+		"choices": [
+			"malgré",
+			"grâce à",
+			"sauf"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"malgré la pluie\" means despite the rain. \"grâce à\" means thanks to, which is for good causes.",
+			"de": "„malgré la pluie“ heißt trotz des Regens. „grâce à“ heißt dank, für positive Ursachen."
+		},
+		"tests": {
+			"word": {
+				"form": "malgré"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0080",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ce restaurant est complet ce soir. On va manger （　　） ?",
+		"choices": [
+			"partout",
+			"ailleurs",
+			"dedans"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "The restaurant is full, so they eat \"ailleurs\" (somewhere else). \"partout\" means everywhere.",
+			"de": "Das Restaurant ist voll, also isst man „ailleurs“ (woanders). „partout“ heißt überall."
+		},
+		"tests": {
+			"word": {
+				"form": "ailleurs"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0081",
+		"section": "vocab",
+		"type": "context",
+		"stem": "（　　） prendre la voiture, Gaëlle va au travail à vélo.",
+		"choices": [
+			"Afin de",
+			"Au lieu de",
+			"Avant de"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"Au lieu de\" means instead of: she cycles instead of driving. \"Afin de\" means in order to.",
+			"de": "„Au lieu de“ heißt anstatt: Sie fährt Rad, statt das Auto zu nehmen. „Afin de“ heißt um zu."
+		},
+		"tests": {
+			"word": {
+				"form": "au lieu de"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0082",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Le dentiste est avec un patient. Laissez votre numéro et il vous （　　） dans une heure.",
+		"choices": [
+			"prêtera",
+			"remplacera",
+			"rappellera"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "You leave your number so that he \"rappellera\" (will call back). \"prêtera\" means will lend.",
+			"de": "Man hinterlässt die Nummer, damit er „rappellera“ (zurückruft). „prêtera“ heißt wird leihen."
+		},
+		"tests": {
+			"word": {
+				"form": "rappeler"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0083",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Pour vous inscrire, vous devez （　　） ce formulaire et le rapporter à l'accueil.",
+		"choices": [
+			"cacher",
+			"remplir",
+			"vider"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "You \"remplir\" (fill in) a form. \"vider\" means to empty.",
+			"de": "Ein Formular muss man „remplir“ (ausfüllen). „vider“ heißt leeren."
+		},
+		"tests": {
+			"word": {
+				"form": "remplir"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0084",
+		"section": "vocab",
+		"type": "context",
+		"stem": "La soupe n'a pas beaucoup de goût. Tu peux （　　） un peu de sel ?",
+		"choices": [
+			"ajouter",
+			"enlever",
+			"ranger"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "A soup without taste needs you to \"ajouter\" (add) salt. \"enlever\" means to take away.",
+			"de": "Einer faden Suppe muss man Salz „ajouter“ (hinzufügen). „enlever“ heißt wegnehmen."
+		},
+		"tests": {
+			"word": {
+				"form": "ajouter"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0085",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Avant d'acheter un téléphone, Aminata （　　） toujours les prix sur plusieurs sites.",
+		"choices": [
+			"compare",
+			"partage",
+			"répare"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Looking at several websites, she \"compare\" (compares) the prices. \"répare\" means repairs.",
+			"de": "Auf mehreren Websites „compare“ sie (vergleicht sie) die Preise. „répare“ heißt repariert."
+		},
+		"tests": {
+			"word": {
+				"form": "comparer"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0086",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Il ne reste qu'une part de tarte. On la （　　） en deux ?",
+		"choices": [
+			"partage",
+			"prête",
+			"mélange"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"partager en deux\" means to share, split in two. \"mélange\" means mixes.",
+			"de": "„partager en deux“ heißt in zwei Teile teilen. „mélange“ heißt mischt."
+		},
+		"tests": {
+			"word": {
+				"form": "partager"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0087",
+		"section": "vocab",
+		"type": "context",
+		"stem": "A: Tu sais quel âge a notre professeur ?\nB: Non, mais je vais essayer de （　　） : quarante ans ?",
+		"choices": [
+			"deviner",
+			"décider",
+			"dessiner"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "B does not know and tries to \"deviner\" (guess). \"dessiner\" means to draw.",
+			"de": "B weiß es nicht und versucht zu „deviner“ (raten). „dessiner“ heißt zeichnen."
+		},
+		"tests": {
+			"word": {
+				"form": "deviner"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0088",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Le film était si （　　） que Bastien s'est endormi au bout de vingt minutes.",
+		"choices": [
+			"amusant",
+			"effrayant",
+			"ennuyeux"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "He fell asleep because the film was \"ennuyeux\" (boring). \"amusant\" means funny.",
+			"de": "Er ist eingeschlafen, weil der Film „ennuyeux“ (langweilig) war. „amusant“ heißt lustig."
+		},
+		"tests": {
+			"word": {
+				"form": "ennuyeux"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0089",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Notre chambre d'hôtel à Biarritz était très （　　）, avec un grand balcon sur la mer.",
+		"choices": [
+			"agréable",
+			"sombre",
+			"étroite"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "A room with a big sea-view balcony is \"agréable\" (pleasant). \"étroite\" means narrow.",
+			"de": "Ein Zimmer mit großem Balkon zum Meer ist „agréable“ (angenehm). „étroite“ heißt eng."
+		},
+		"tests": {
+			"word": {
+				"form": "agréable"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0090",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Le petit Elio pose des questions sur tout : il est très （　　）.",
+		"choices": [
+			"curieux",
+			"timide",
+			"paresseux"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "A child who asks about everything is \"curieux\" (curious). \"timide\" means shy.",
+			"de": "Ein Kind, das alles fragt, ist „curieux“ (neugierig). „timide“ heißt schüchtern."
+		},
+		"tests": {
+			"word": {
+				"form": "curieux"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0091",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Monsieur Kowalski est très （　　） : il nous donne souvent des légumes de son jardin.",
+		"choices": [
+			"jaloux",
+			"généreux",
+			"sérieux"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Someone who gives away vegetables is \"généreux\" (generous). \"jaloux\" means jealous.",
+			"de": "Wer Gemüse verschenkt, ist „généreux“ (großzügig). „jaloux“ heißt eifersüchtig."
+		},
+		"tests": {
+			"word": {
+				"form": "généreux"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0092",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Le code de la porte a quatre （　　） : 2, 7, 1 et 9.",
+		"choices": [
+			"mots",
+			"lettres",
+			"chiffres"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "A code made of numbers has four \"chiffres\" (digits). \"lettres\" are letters.",
+			"de": "Ein Code aus Zahlen hat vier „chiffres“ (Ziffern). „lettres“ sind Buchstaben."
+		},
+		"tests": {
+			"word": {
+				"form": "chiffre"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0093",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Le pharmacien m'a donné un bon （　　） : boire beaucoup d'eau.",
+		"choices": [
+			"conseil",
+			"souvenir",
+			"rendez-vous"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"Drink a lot of water\" is a \"conseil\" (piece of advice). \"souvenir\" is a memory.",
+			"de": "„Viel Wasser trinken“ ist ein „conseil“ (Rat, Tipp). „souvenir“ ist eine Erinnerung."
+		},
+		"tests": {
+			"word": {
+				"form": "conseil"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0094",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Le facteur passe vers onze heures ; je relève le （　　） en rentrant du marché.",
+		"choices": [
+			"trottoir",
+			"courrier",
+			"loyer"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "The postman brings the \"courrier\" (mail). \"loyer\" is the rent.",
+			"de": "Der Briefträger bringt den „courrier“ (die Post). „loyer“ ist die Miete."
+		},
+		"tests": {
+			"word": {
+				"form": "courrier"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0095",
+		"section": "vocab",
+		"type": "context",
+		"stem": "（　　）, je prends le bus, mais aujourd'hui je suis venu à pied.",
+		"choices": [
+			"D'habitude",
+			"Bientôt",
+			"Finalement"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"D'habitude\" means usually, in contrast to today. \"Bientôt\" means soon.",
+			"de": "„D'habitude“ heißt normalerweise, im Gegensatz zu heute. „Bientôt“ heißt bald."
+		},
+		"tests": {
+			"word": {
+				"form": "d'habitude"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0096",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Le trajet entre Nantes et Angers dure （　　） une heure en train.",
+		"choices": [
+			"environ",
+			"depuis",
+			"vers"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"environ une heure\" means about an hour. \"vers\" is used for a point in time (\"vers 8 h\"), not for a length. \"depuis une heure\" means for the last hour, not the length of the trip.",
+			"de": "„environ une heure“ heißt ungefähr eine Stunde. „vers“ benutzt man für einen Zeitpunkt („vers 8 h“), nicht für eine Dauer. „depuis une heure“ heißt seit einer Stunde, nicht die Dauer der Fahrt."
+		},
+		"tests": {
+			"word": {
+				"form": "environ"
+			}
+		}
+	}
+]

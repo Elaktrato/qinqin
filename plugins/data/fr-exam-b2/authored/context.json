@@ -1,0 +1,2018 @@
+[
+	{
+		"id": "b2-context-0001",
+		"section": "vocab",
+		"type": "context",
+		"stem": "La （　　） de notre nouvelle machine à laver est prévue jeudi entre 8 h et 12 h : il faudra que quelqu'un soit à la maison.",
+		"choices": [
+			"livraison",
+			"facture",
+			"garantie"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "The washing machine’s “livraison” (delivery) is planned for Thursday morning, so someone must be at home. A guarantee or an invoice does not need anyone at home.",
+			"de": "Die „livraison“ (Lieferung) der Waschmaschine ist für Donnerstagvormittag geplant, deshalb muss jemand zu Hause sein. Eine Garantie oder eine Rechnung braucht niemanden zu Hause."
+		},
+		"tests": {
+			"word": {
+				"form": "livraison"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0002",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ce sirop contre la toux est vraiment （　　） : au bout de deux jours, Malo ne toussait presque plus.",
+		"choices": [
+			"efficace",
+			"désagréable",
+			"épais"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "The syrup is “efficace” (effective): Malo hardly coughed after two days. “désagréable” (unpleasant) and “épais” (thick) do not explain the result.",
+			"de": "Der Sirup ist „efficace“ (wirksam): Nach zwei Tagen hustete Malo kaum noch. „désagréable“ (unangenehm) und „épais“ (dickflüssig) erklären das Ergebnis nicht."
+		},
+		"tests": {
+			"word": {
+				"form": "efficace"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0003",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Une fois ouvert, ce fromage se （　　） deux semaines au réfrigérateur dans sa boîte fermée.",
+		"choices": [
+			"découpe",
+			"mélange",
+			"conserve"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "“se conserve” means the cheese keeps for two weeks in the fridge. “se découpe” (is cut) and “se mélange” (is mixed) make no sense with a length of time.",
+			"de": "„se conserve“ bedeutet, dass sich der Käse zwei Wochen im Kühlschrank hält. „se découpe“ (wird geschnitten) und „se mélange“ (wird gemischt) passen nicht zu einer Zeitdauer."
+		},
+		"tests": {
+			"word": {
+				"form": "conserver"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0004",
+		"section": "vocab",
+		"type": "context",
+		"stem": "A: L'imprimante ne s'allume pas.\nB: Tu es sûr qu'elle est bien （　　） ? Le câble traîne par terre.",
+		"choices": [
+			"branchée",
+			"rangée",
+			"pliée"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "The cable is lying on the floor, so B asks whether the printer is “branchée” (plugged in).",
+			"de": "Das Kabel liegt auf dem Boden, also fragt B, ob der Drucker „branchée“ (eingesteckt, angeschlossen) ist."
+		},
+		"tests": {
+			"word": {
+				"form": "brancher"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0005",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Si vous voulez （　　） la date de votre réservation, connectez-vous sur le site au moins 48 heures avant le départ.",
+		"choices": [
+			"souligner",
+			"mesurer",
+			"modifier"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "You “modifier” (change) the date of a booking online. “mesurer” (measure) and “souligner” (underline) make no sense here.",
+			"de": "Das Datum einer Buchung kann man online „modifier“ (ändern). „mesurer“ (messen) und „souligner“ (unterstreichen) ergeben hier keinen Sinn."
+		},
+		"tests": {
+			"word": {
+				"form": "modifier"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0006",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Avant de choisir une école pour sa fille, Lucie s'est （　　） auprès d'autres parents du quartier.",
+		"choices": [
+			"reposée",
+			"réveillée",
+			"renseignée"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "“s'est renseignée auprès de” means she asked other parents for information.",
+			"de": "„s'est renseignée auprès de“ heißt, sie hat sich bei anderen Eltern erkundigt."
+		},
+		"tests": {
+			"word": {
+				"form": "renseigner"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0007",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Après six heures de route et deux heures d'embouteillages, Baptiste est arrivé à Montpellier complètement （　　）.",
+		"choices": [
+			"épuisé",
+			"reposé",
+			"détendu"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "After a long drive with traffic jams he was “épuisé” (exhausted). “reposé” (rested) and “détendu” (relaxed) say the opposite.",
+			"de": "Nach einer langen Fahrt mit Staus war er „épuisé“ (erschöpft). „reposé“ (ausgeruht) und „détendu“ (entspannt) sagen das Gegenteil."
+		},
+		"tests": {
+			"word": {
+				"form": "épuisé"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0008",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Cette année, mes grands-parents ont （　　） plus de vingt kilos de tomates dans leur jardin.",
+		"choices": [
+			"arrosé",
+			"récolté",
+			"semé"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Twenty kilos of tomatoes are what you “ont récolté” (harvested). You water plants and sow seeds, not kilos of tomatoes.",
+			"de": "Zwanzig Kilo Tomaten hat man „récolté“ (geerntet). Gießen und säen passt nicht zu kiloweise Tomaten."
+		},
+		"tests": {
+			"word": {
+				"form": "récolter"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0009",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Mets tes chaussures près du radiateur, elles sont encore toutes （　　） après la balade sous la pluie.",
+		"choices": [
+			"serrées",
+			"neuves",
+			"mouillées"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "After a walk in the rain the shoes are “mouillées” (wet), so they go next to the radiator to dry.",
+			"de": "Nach einem Spaziergang im Regen sind die Schuhe „mouillées“ (nass), deshalb kommen sie zum Trocknen an die Heizung."
+		},
+		"tests": {
+			"word": {
+				"form": "mouillé"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0010",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Le client n'était pas （　　） du résultat, alors le peintre est revenu refaire le mur du salon.",
+		"choices": [
+			"étonné",
+			"informé",
+			"satisfait"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "The painter came back because the client was not “satisfait” (satisfied) with the result.",
+			"de": "Der Maler kam zurück, weil der Kunde mit dem Ergebnis nicht „satisfait“ (zufrieden) war."
+		},
+		"tests": {
+			"word": {
+				"form": "satisfait"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0011",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Il n'y avait aucun （　　） à l'entrée du village, alors nous avons raté la route du camping.",
+		"choices": [
+			"trottoir",
+			"panneau",
+			"carnet"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "With no “panneau” (road sign) to show the way, they missed the road to the campsite.",
+			"de": "Ohne „panneau“ (Schild, Wegweiser) haben sie die Straße zum Campingplatz verpasst."
+		},
+		"tests": {
+			"word": {
+				"form": "panneau"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0012",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Je préfère une réponse （　　）, même si elle est désagréable, plutôt qu'un mensonge poli.",
+		"choices": [
+			"rapide",
+			"courte",
+			"sincère"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "The opposite of a polite lie is a “sincère” (honest) answer. Speed or length has nothing to do with lying.",
+			"de": "Das Gegenteil einer höflichen Lüge ist eine „sincère“ (ehrliche) Antwort. Schnelligkeit oder Länge haben nichts mit Lügen zu tun."
+		},
+		"tests": {
+			"word": {
+				"form": "sincère"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0013",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Nous avons dû nous arrêter au bord de la route : un （　　） de la voiture était à plat.",
+		"choices": [
+			"frein",
+			"siège",
+			"pneu"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "“à plat” (flat) describes a “pneu” (tyre). A brake or a seat cannot be flat.",
+			"de": "„à plat“ (platt) sagt man von einem „pneu“ (Reifen). Eine Bremse oder ein Sitz kann nicht platt sein."
+		},
+		"tests": {
+			"word": {
+				"form": "pneu"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0014",
+		"section": "vocab",
+		"type": "context",
+		"stem": "N'oublie pas de （　　） la porte du garage : il y a eu des vols dans la rue le mois dernier.",
+		"choices": [
+			"repeindre",
+			"mesurer",
+			"verrouiller"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Because of the thefts, you must “verrouiller” (lock) the garage door.",
+			"de": "Wegen der Diebstähle soll man die Garagentür „verrouiller“ (abschließen)."
+		},
+		"tests": {
+			"word": {
+				"form": "verrouiller"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0015",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Les vélos des habitants sont rangés au （　　） : on y descend par l'escalier derrière l'ascenseur.",
+		"choices": [
+			"grenier",
+			"sous-sol",
+			"dernier étage"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "“on y descend” (you go down to it) shows the bikes are in the “sous-sol” (basement). You go up to an attic.",
+			"de": "„on y descend“ (man geht hinunter) zeigt, dass die Fahrräder im „sous-sol“ (Untergeschoss, Keller) sind. Zum Dachboden geht man hinauf."
+		},
+		"tests": {
+			"word": {
+				"form": "sous-sol"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0016",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Tu peux me faire confiance, je suis très （　　） : je ne raconterai ton secret à personne.",
+		"choices": [
+			"célèbre",
+			"discret",
+			"bavard"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Someone who keeps a secret is “discret” (discreet). “bavard” (talkative) says the opposite.",
+			"de": "Wer ein Geheimnis für sich behält, ist „discret“ (verschwiegen). „bavard“ (geschwätzig) sagt das Gegenteil."
+		},
+		"tests": {
+			"word": {
+				"form": "discret"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0017",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ma grand-mère a un （　　） pour tout : du miel et du citron contre le mal de gorge, par exemple.",
+		"choices": [
+			"défaut",
+			"regret",
+			"remède"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Honey and lemon against a sore throat is a “remède” (remedy).",
+			"de": "Honig und Zitrone gegen Halsschmerzen sind ein „remède“ (Hausmittel, Heilmittel)."
+		},
+		"tests": {
+			"word": {
+				"form": "remède"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0018",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Cette semaine, les fruits de saison sont en （　　） : moins 30 % sur les fraises et les cerises.",
+		"choices": [
+			"promotion",
+			"location",
+			"réparation"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "“en promotion” means on special offer: 30 % off the strawberries.",
+			"de": "„en promotion“ heißt im Angebot: 30 % Rabatt auf die Erdbeeren."
+		},
+		"tests": {
+			"word": {
+				"form": "promotion"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0019",
+		"section": "vocab",
+		"type": "context",
+		"stem": "L'entreprise va （　　） trois nouveaux techniciens en septembre pour répondre à toutes les commandes.",
+		"choices": [
+			"embaucher",
+			"renvoyer",
+			"soigner"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "With many orders, the firm will “embaucher” (hire) new staff. “renvoyer” (dismiss) would not help with more work.",
+			"de": "Bei vielen Aufträgen wird die Firma neue Leute „embaucher“ (einstellen). „renvoyer“ (entlassen) hilft nicht bei mehr Arbeit."
+		},
+		"tests": {
+			"word": {
+				"form": "embaucher"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0020",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Le musée est ouvert tous les jours （　　） le mardi, jour de fermeture.",
+		"choices": [
+			"depuis",
+			"excepté",
+			"pendant"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "“excepté” means except: the museum is closed on Tuesdays.",
+			"de": "„excepté“ bedeutet außer: Dienstags ist das Museum geschlossen."
+		},
+		"tests": {
+			"word": {
+				"form": "excepté"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0021",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Amandine （　　） un peu d'argent chaque mois pour pouvoir partir au Portugal l'été prochain.",
+		"choices": [
+			"épargne",
+			"gaspille",
+			"prête"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "To pay for a trip, she “épargne” (saves) money. “gaspille” (wastes) and “prête” (lends) do not help her travel.",
+			"de": "Um die Reise zu bezahlen, „épargne“ (spart) sie Geld. „gaspille“ (verschwendet) und „prête“ (leiht aus) helfen ihr nicht beim Reisen."
+		},
+		"tests": {
+			"word": {
+				"form": "épargner"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0022",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Depuis sa chute à vélo, Enguerrand a le genou gonflé et très （　　） quand il monte les escaliers.",
+		"choices": [
+			"précieux",
+			"douloureux",
+			"timide"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "A swollen knee after a fall is “douloureux” (painful).",
+			"de": "Ein geschwollenes Knie nach einem Sturz ist „douloureux“ (schmerzhaft)."
+		},
+		"tests": {
+			"word": {
+				"form": "douloureux"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0023",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Le directeur a （　　） toute l'équipe pour l'excellente organisation du salon de Lyon.",
+		"choices": [
+			"critiqué",
+			"puni",
+			"félicité"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "For excellent work, the boss “a félicité” (congratulated) the team. Criticising or punishing does not fit “excellente”.",
+			"de": "Für ausgezeichnete Arbeit „a félicité“ (hat gratuliert, hat gelobt) der Chef das Team. Kritisieren oder bestrafen passt nicht zu „excellente“."
+		},
+		"tests": {
+			"word": {
+				"form": "féliciter"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0024",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Il est interdit de （　　） les tableaux avec un flash dans cette salle du château.",
+		"choices": [
+			"photographier",
+			"nettoyer",
+			"décrocher"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "“avec un flash” goes with “photographier” (take photos of).",
+			"de": "„avec un flash“ (mit Blitz) passt zu „photographier“ (fotografieren)."
+		},
+		"tests": {
+			"word": {
+				"form": "photographier"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0025",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Hervé paie ses （　　） en dix fois, un peu chaque mois, au lieu de tout régler en septembre.",
+		"choices": [
+			"impôts",
+			"pourboires",
+			"cadeaux"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Paying in ten monthly instalments instead of all in September describes “impôts” (taxes).",
+			"de": "In zehn Monatsraten statt alles im September zu zahlen beschreibt die „impôts“ (Steuern)."
+		},
+		"tests": {
+			"word": {
+				"form": "impôt"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0026",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Pour louer cet appartement, il faut verser une （　　） de 900 euros, qu'on vous rend quand vous partez.",
+		"choices": [
+			"caution",
+			"amende",
+			"facture"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Money you get back when you move out is a “caution” (deposit). An “amende” (fine) is never given back.",
+			"de": "Geld, das man beim Auszug zurückbekommt, ist eine „caution“ (Kaution). Eine „amende“ (Geldstrafe) bekommt man nicht zurück."
+		},
+		"tests": {
+			"word": {
+				"form": "caution"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0027",
+		"section": "vocab",
+		"type": "context",
+		"stem": "J'ai （　　） par erreur toutes les photos de mon téléphone et je ne peux plus les retrouver.",
+		"choices": [
+			"photographié",
+			"imprimé",
+			"supprimé"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "If you cannot find the photos any more, you have “supprimé” (deleted) them.",
+			"de": "Wenn man die Fotos nicht mehr findet, hat man sie „supprimé“ (gelöscht)."
+		},
+		"tests": {
+			"word": {
+				"form": "supprimer"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0028",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Depuis qu'il fait du sport trois fois par semaine, Nathan a un （　　） incroyable : il se ressert de tout.",
+		"choices": [
+			"appétit",
+			"caractère",
+			"accent"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "He takes second helpings of everything, so he has a big “appétit” (appetite).",
+			"de": "Er nimmt von allem nach, also hat er einen großen „appétit“ (Appetit)."
+		},
+		"tests": {
+			"word": {
+				"form": "appétit"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0029",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Attention, la soupe est brûlante : （　　） un peu dessus avant de la goûter.",
+		"choices": [
+			"tape",
+			"frappe",
+			"souffle"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "To cool hot soup you “souffle dessus” (blow on it).",
+			"de": "Um heiße Suppe abzukühlen, „souffle“ man darauf (pusten, blasen)."
+		},
+		"tests": {
+			"word": {
+				"form": "souffler"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0030",
+		"section": "vocab",
+		"type": "context",
+		"stem": "À la fin du concert, le public s'est levé pour （　　） les musiciens pendant cinq minutes.",
+		"choices": [
+			"applaudir",
+			"accompagner",
+			"remplacer"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "At the end of a concert the audience stands up to “applaudir” (applaud) the musicians.",
+			"de": "Am Ende eines Konzerts steht das Publikum auf, um die Musiker zu „applaudir“ (beklatschen, applaudieren)."
+		},
+		"tests": {
+			"word": {
+				"form": "applaudir"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0031",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ne mets pas ce pull en laine à 60 degrés, tu vas l'（　　）.",
+		"choices": [
+			"allumer",
+			"essuyer",
+			"abîmer"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Washing wool at 60 degrees will “abîmer” (damage) the pullover.",
+			"de": "Wolle bei 60 Grad zu waschen wird den Pullover „abîmer“ (beschädigen, kaputt machen)."
+		},
+		"tests": {
+			"word": {
+				"form": "abîmer"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0032",
+		"section": "vocab",
+		"type": "context",
+		"stem": "La pharmacienne a été très （　　） : elle a pris le temps de tout m'expliquer.",
+		"choices": [
+			"aimable",
+			"pressée",
+			"pénible"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Taking time to explain everything is “aimable” (kind). “pressée” (in a hurry) contradicts taking time.",
+			"de": "Sich Zeit für alle Erklärungen zu nehmen ist „aimable“ (freundlich). „pressée“ (in Eile) widerspricht dem Zeitnehmen."
+		},
+		"tests": {
+			"word": {
+				"form": "aimable"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0033",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Tu peux me donner la （　　） de ton gâteau aux noix ? Il était délicieux.",
+		"choices": [
+			"caution",
+			"recette",
+			"taille"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "To bake the same cake you need the “recette” (recipe).",
+			"de": "Um denselben Kuchen zu backen, braucht man die „recette“ (das Rezept)."
+		},
+		"tests": {
+			"word": {
+				"form": "recette"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0034",
+		"section": "vocab",
+		"type": "context",
+		"stem": "La chorale a sa dernière （　　） jeudi soir, deux jours avant le spectacle.",
+		"choices": [
+			"promotion",
+			"répétition",
+			"réparation"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "A choir has a “répétition” (rehearsal) before the show.",
+			"de": "Ein Chor hat vor der Aufführung eine „répétition“ (Probe)."
+		},
+		"tests": {
+			"word": {
+				"form": "répétition"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0035",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Pour douze personnes au lieu de six, il faut doubler la （　　） de farine indiquée dans la recette.",
+		"choices": [
+			"qualité",
+			"température",
+			"quantité"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "For twice as many people you double the “quantité” (amount) of flour, not its “qualité” (quality).",
+			"de": "Für doppelt so viele Personen verdoppelt man die „quantité“ (Menge) Mehl, nicht die „qualité“ (Qualität)."
+		},
+		"tests": {
+			"word": {
+				"form": "quantité"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0036",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Fais attention en portant ce carton, il y a des verres dedans : c'est （　　）.",
+		"choices": [
+			"transparent",
+			"fragile",
+			"solide"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "A box with glasses is “fragile” (breakable), so you must be careful.",
+			"de": "Ein Karton mit Gläsern ist „fragile“ (zerbrechlich), deshalb muss man vorsichtig sein."
+		},
+		"tests": {
+			"word": {
+				"form": "fragile"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0037",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Le ballon des enfants a cassé la （　　） de la cuisine des voisins.",
+		"choices": [
+			"nappe",
+			"vitre",
+			"moquette"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "A ball can break a “vitre” (window pane). A carpet or a tablecloth cannot be broken.",
+			"de": "Ein Ball kann eine „vitre“ (Fensterscheibe) zerbrechen. Teppich oder Tischdecke kann man nicht zerbrechen."
+		},
+		"tests": {
+			"word": {
+				"form": "vitre"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0038",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Tu peux me （　　） le film en deux phrases ? Je n'ai pas le temps de le regarder.",
+		"choices": [
+			"enregistrer",
+			"résumer",
+			"prêter"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "“en deux phrases” (in two sentences) shows you “résumer” (summarise) the film.",
+			"de": "„en deux phrases“ (in zwei Sätzen) zeigt, dass man den Film „résumer“ (zusammenfassen) soll."
+		},
+		"tests": {
+			"word": {
+				"form": "résumer"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0039",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Comme il y a beaucoup de voyageurs le vendredi soir, la SNCF a ajouté un train （　　）.",
+		"choices": [
+			"habituel",
+			"supplémentaire",
+			"ancien"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "An added train for the crowds is a “train supplémentaire” (extra train). “habituel” (usual) does not fit “ajouté”.",
+			"de": "Ein zusätzlich eingesetzter Zug heißt „train supplémentaire“ (Sonderzug, Zusatzzug). „habituel“ (üblich) passt nicht zu „ajouté“."
+		},
+		"tests": {
+			"word": {
+				"form": "supplémentaire"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0040",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Florian s'est tordu la （　　） en descendant du trottoir, et maintenant il boite.",
+		"choices": [
+			"joue",
+			"poitrine",
+			"cheville"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "When you step off a pavement badly you twist your “cheville” (ankle) and then limp.",
+			"de": "Wer unglücklich vom Bürgersteig tritt, verdreht sich die „cheville“ (den Knöchel) und hinkt dann."
+		},
+		"tests": {
+			"word": {
+				"form": "cheville"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0041",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Le samedi matin, la médiathèque propose un （　　） de couture pour les débutants.",
+		"choices": [
+			"chantier",
+			"atelier",
+			"comptoir"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "A sewing class for beginners is an “atelier” (workshop).",
+			"de": "Ein Nähkurs für Anfänger ist ein „atelier“ (Workshop, Kurs)."
+		},
+		"tests": {
+			"word": {
+				"form": "atelier"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0042",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Je ne jette jamais le pain dur : je déteste （　　） la nourriture.",
+		"choices": [
+			"économiser",
+			"gaspiller",
+			"partager"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Not throwing away bread means you hate to “gaspiller” (waste) food.",
+			"de": "Wer kein Brot wegwirft, hasst es, Essen zu „gaspiller“ (verschwenden)."
+		},
+		"tests": {
+			"word": {
+				"form": "gaspiller"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0043",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Il y a eu un （　　） : je croyais qu'on se retrouvait devant le cinéma, et Elsa m'attendait à l'intérieur.",
+		"choices": [
+			"malentendu",
+			"embouteillage",
+			"accident"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Two people understood the meeting place differently: that is a “malentendu” (misunderstanding).",
+			"de": "Beide haben den Treffpunkt anders verstanden: Das ist ein „malentendu“ (Missverständnis)."
+		},
+		"tests": {
+			"word": {
+				"form": "malentendu"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0044",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ne range pas le linge tout de suite, laisse-le （　　） encore une heure au soleil.",
+		"choices": [
+			"sécher",
+			"refroidir",
+			"tremper"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Washing is left in the sun to “sécher” (dry).",
+			"de": "Wäsche lässt man in der Sonne „sécher“ (trocknen)."
+		},
+		"tests": {
+			"word": {
+				"form": "sécher"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0045",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Les deux sœurs se ressemblent tellement que même leurs professeurs les （　　） souvent.",
+		"choices": [
+			"reconnaissent",
+			"confondent",
+			"remarquent"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Because they look so alike, people “confondent” (mix up) the sisters. “reconnaissent” (recognise) says the opposite.",
+			"de": "Weil sie sich so ähnlich sehen, „confondent“ (verwechseln) die Lehrer die Schwestern. „reconnaissent“ (erkennen) sagt das Gegenteil."
+		},
+		"tests": {
+			"word": {
+				"form": "confondre"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0046",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Le nouveau tramway va beaucoup （　　） la vie des habitants des quartiers nord.",
+		"choices": [
+			"décorer",
+			"prolonger",
+			"faciliter"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "A new tram line will “faciliter” (make easier) people’s lives.",
+			"de": "Eine neue Straßenbahn wird das Leben der Bewohner „faciliter“ (erleichtern)."
+		},
+		"tests": {
+			"word": {
+				"form": "faciliter"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0047",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Le vendeur a （　　） le vase dans du papier journal pour qu'il ne se casse pas.",
+		"choices": [
+			"peint",
+			"lavé",
+			"emballé"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "To protect it, the seller “a emballé” (wrapped) the vase in newspaper.",
+			"de": "Zum Schutz „a emballé“ (hat eingepackt) der Verkäufer die Vase in Zeitungspapier."
+		},
+		"tests": {
+			"word": {
+				"form": "emballer"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0048",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Mon ordinateur est trop lent, je vais demander au service （　　） de l'entreprise de le vérifier.",
+		"choices": [
+			"informatique",
+			"commercial",
+			"comptable"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Computers are checked by the “service informatique” (IT department).",
+			"de": "Computer prüft der „service informatique“ (IT-Abteilung)."
+		},
+		"tests": {
+			"word": {
+				"form": "informatique"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0049",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Pensez à （　　） votre billet ou à le garder sur votre téléphone pour le contrôle.",
+		"choices": [
+			"imprimer",
+			"déchirer",
+			"plier"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "The choice is a paper ticket or one on the phone, so you “imprimer” (print) it.",
+			"de": "Man hat die Wahl zwischen Papier und Handy, also soll man das Ticket „imprimer“ (ausdrucken)."
+		},
+		"tests": {
+			"word": {
+				"form": "imprimer"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0050",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Après le déjeuner du dimanche, mon père fait toujours une petite （　　） de vingt minutes sur le canapé.",
+		"choices": [
+			"course",
+			"sieste",
+			"visite"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "A twenty-minute rest on the sofa after lunch is a “sieste” (nap).",
+			"de": "Zwanzig Minuten Ruhe auf dem Sofa nach dem Mittagessen sind eine „sieste“ (Mittagsschlaf)."
+		},
+		"tests": {
+			"word": {
+				"form": "sieste"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0051",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Mon grille-pain est encore sous （　　）, le magasin doit donc le réparer gratuitement.",
+		"choices": [
+			"garantie",
+			"pression",
+			"contrôle"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "“sous garantie” means still under warranty, so the repair is free.",
+			"de": "„sous garantie“ heißt noch unter Garantie, deshalb ist die Reparatur kostenlos."
+		},
+		"tests": {
+			"word": {
+				"form": "garantie"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0052",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Demain, il n'y aura pas de cours à l'école : les professeurs font （　　）.",
+		"choices": [
+			"confiance",
+			"grève",
+			"attention"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "No lessons because the teachers “font grève” (are on strike).",
+			"de": "Kein Unterricht, weil die Lehrer „font grève“ (streiken)."
+		},
+		"tests": {
+			"word": {
+				"form": "grève"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0053",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Depuis que nous avons changé les fenêtres, nos factures de chauffage ont beaucoup （　　）.",
+		"choices": [
+			"augmenté",
+			"grossi",
+			"diminué"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "New windows keep the heat in, so the bills “ont diminué” (went down). “augmenté” (went up) is the opposite.",
+			"de": "Neue Fenster halten die Wärme, also „ont diminué“ (sind gesunken) die Heizkosten. „augmenté“ (gestiegen) ist das Gegenteil."
+		},
+		"tests": {
+			"word": {
+				"form": "diminuer"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0054",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Pour vous inscrire au club de tennis, remplissez ce （　　） et joignez une photo d'identité.",
+		"choices": [
+			"tiroir",
+			"panier",
+			"formulaire"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "You “remplir” (fill in) a “formulaire” (form).",
+			"de": "Ein „formulaire“ (Formular) füllt man aus („remplir“)."
+		},
+		"tests": {
+			"word": {
+				"form": "formulaire"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0055",
+		"section": "vocab",
+		"type": "context",
+		"stem": "C'est notre （　　） qui prépare les fiches de paie des employés à la fin du mois.",
+		"choices": [
+			"comptable",
+			"concierge",
+			"livreur"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Payslips are prepared by the “comptable” (accountant).",
+			"de": "Gehaltsabrechnungen macht der „comptable“ (Buchhalter)."
+		},
+		"tests": {
+			"word": {
+				"form": "comptable"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0056",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Le bruit du （　　） en face de chez nous commence à 7 h tous les matins : on y construit un immeuble.",
+		"choices": [
+			"carrefour",
+			"marché",
+			"chantier"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "A place where a building is being built is a “chantier” (building site).",
+			"de": "Ein Ort, an dem ein Gebäude gebaut wird, ist ein „chantier“ (Baustelle)."
+		},
+		"tests": {
+			"word": {
+				"form": "chantier"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0057",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Cette voiture a quinze ans, mais elle est très （　　） : elle n'est jamais tombée en panne.",
+		"choices": [
+			"fiable",
+			"bruyante",
+			"chère"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "A car that never breaks down is “fiable” (reliable).",
+			"de": "Ein Auto, das nie eine Panne hat, ist „fiable“ (zuverlässig)."
+		},
+		"tests": {
+			"word": {
+				"form": "fiable"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0058",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Excuse-moi, je n'ai pas entendu la （　　） de mon téléphone : il était au fond de mon sac.",
+		"choices": [
+			"sonnerie",
+			"caméra",
+			"batterie"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "What you hear when a phone rings is the “sonnerie” (ringtone).",
+			"de": "Was man hört, wenn das Telefon klingelt, ist die „sonnerie“ (Klingelton)."
+		},
+		"tests": {
+			"word": {
+				"form": "sonnerie"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0059",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ce voisin qui passe l'aspirateur à minuit est vraiment （　　）.",
+		"choices": [
+			"calme",
+			"pénible",
+			"modeste"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Vacuuming at midnight is annoying: the neighbour is “pénible” (a pain, tiresome). “calme” (quiet) says the opposite.",
+			"de": "Um Mitternacht staubsaugen nervt: Der Nachbar ist „pénible“ (lästig, anstrengend). „calme“ (ruhig) sagt das Gegenteil."
+		},
+		"tests": {
+			"word": {
+				"form": "pénible"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0060",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Le magasin est （　　） fermé pour travaux ; il rouvrira le lundi 2 mars.",
+		"choices": [
+			"définitivement",
+			"rarement",
+			"actuellement"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "It will open again, so it is “actuellement” (at the moment) closed. “définitivement” means for good, which contradicts the reopening.",
+			"de": "Es öffnet wieder, also ist es „actuellement“ (zurzeit) geschlossen. „définitivement“ heißt endgültig und widerspricht der Wiedereröffnung."
+		},
+		"tests": {
+			"word": {
+				"form": "actuellement"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0061",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Vous avez un （　　） de quatorze jours pour renvoyer l'article si vous changez d'avis.",
+		"choices": [
+			"retard",
+			"horaire",
+			"délai"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "A period of time you have to do something is a “délai” (time limit). A “retard” is a delay.",
+			"de": "Eine Zeitspanne, in der man etwas tun muss, ist ein „délai“ (Frist). Ein „retard“ ist eine Verspätung."
+		},
+		"tests": {
+			"word": {
+				"form": "délai"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0062",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ce n'est pas un poste fixe, juste un emploi （　　） pour l'été.",
+		"choices": [
+			"temporaire",
+			"définitif",
+			"permanent"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "A job just for the summer is “temporaire” (temporary). The other two mean permanent.",
+			"de": "Eine Stelle nur für den Sommer ist „temporaire“ (befristet). Die anderen beiden bedeuten dauerhaft."
+		},
+		"tests": {
+			"word": {
+				"form": "temporaire"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0063",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Depuis la naissance du bébé, toute la famille a changé de （　　） : on se couche à 21 h.",
+		"choices": [
+			"quartier",
+			"rythme",
+			"caractère"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Going to bed earlier is a change of “rythme” (daily rhythm).",
+			"de": "Früher ins Bett zu gehen ist eine Änderung des „rythme“ (Tagesrhythmus)."
+		},
+		"tests": {
+			"word": {
+				"form": "rythme"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0064",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Après la vaisselle, Kenza （　　） les verres avec un torchon propre.",
+		"choices": [
+			"essuie",
+			"plie",
+			"mouille"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "With a tea towel Kenza “essuie” (dries) the glasses.",
+			"de": "Mit einem Geschirrtuch „essuie“ (trocknet ab) Kenza die Gläser."
+		},
+		"tests": {
+			"word": {
+				"form": "essuyer"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0065",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Le （　　） entre Nantes et Rennes dure environ une heure et quart en train.",
+		"choices": [
+			"trajet",
+			"quai",
+			"tarif"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "What lasts an hour between two towns is the “trajet” (journey).",
+			"de": "Was zwischen zwei Städten eine Stunde dauert, ist der „trajet“ (Fahrt, Strecke)."
+		},
+		"tests": {
+			"word": {
+				"form": "trajet"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0066",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Avant la mise en vente de la maison, une agente immobilière est venue （　　） son prix.",
+		"choices": [
+			"évaluer",
+			"rembourser",
+			"payer"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Before selling, an estate agent comes to “évaluer” (estimate) the price.",
+			"de": "Vor dem Verkauf kommt eine Maklerin, um den Preis zu „évaluer“ (schätzen)."
+		},
+		"tests": {
+			"word": {
+				"form": "évaluer"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0067",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Je ne peux pas manger ce gâteau, je suis （　　） aux noisettes.",
+		"choices": [
+			"indifférent",
+			"habitué",
+			"allergique"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "You cannot eat hazelnuts when you are “allergique” (allergic) to them.",
+			"de": "Haselnüsse kann man nicht essen, wenn man „allergique“ (allergisch) dagegen ist."
+		},
+		"tests": {
+			"word": {
+				"form": "allergique"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0068",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Clervie s'est garée sur une place de livraison et elle a eu une （　　） de 35 euros.",
+		"choices": [
+			"caution",
+			"réduction",
+			"amende"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Parking in the wrong place costs an “amende” (fine).",
+			"de": "Falschparken kostet eine „amende“ (Bußgeld, Strafe)."
+		},
+		"tests": {
+			"word": {
+				"form": "amende"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0069",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Les Le Goff （　　） de quitter Paris pour s'installer en Bretagne, mais rien n'est encore décidé.",
+		"choices": [
+			"évitent",
+			"oublient",
+			"envisagent"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Nothing is decided yet, so they “envisagent” (are considering) moving. “oublient” (forget) makes no sense here.",
+			"de": "Noch ist nichts entschieden, also „envisagent“ (erwägen) sie den Umzug. „oublient“ (vergessen) ergibt hier keinen Sinn."
+		},
+		"tests": {
+			"word": {
+				"form": "envisager"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0070",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Le trajet en car était un peu long ; （　　）, nous sommes arrivés en pleine forme.",
+		"choices": [
+			"autrement dit",
+			"ensuite",
+			"néanmoins"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "“néanmoins” (nevertheless) links a negative point (a long trip) with a positive one.",
+			"de": "„néanmoins“ (trotzdem, dennoch) verbindet einen negativen Punkt (eine lange Fahrt) mit einem positiven."
+		},
+		"tests": {
+			"word": {
+				"form": "néanmoins"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0071",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Sur la navette pour Belle-Île, les enfants de moins de quatre ans voyagent （　　）.",
+		"choices": [
+			"lentement",
+			"gratuitement",
+			"prudemment"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Small children travel “gratuitement” (free of charge). Speed or care does not depend on age.",
+			"de": "Kleine Kinder fahren „gratuitement“ (kostenlos). Tempo oder Vorsicht hängen nicht vom Alter ab."
+		},
+		"tests": {
+			"word": {
+				"form": "gratuitement"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0072",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Les élèves ont （　　） la classe avec des guirlandes en papier pour la fête de fin d'année.",
+		"choices": [
+			"balayé",
+			"décoré",
+			"fermé"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "With paper garlands the pupils “ont décoré” (decorated) the classroom.",
+			"de": "Mit Papiergirlanden haben die Schüler das Klassenzimmer „décoré“ (geschmückt)."
+		},
+		"tests": {
+			"word": {
+				"form": "décorer"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0073",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Tu as changé de （　　） ? Les cheveux courts te vont très bien !",
+		"choices": [
+			"lunettes",
+			"coiffure",
+			"parfum"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Short hair is a new “coiffure” (hairstyle).",
+			"de": "Kurze Haare sind eine neue „coiffure“ (Frisur)."
+		},
+		"tests": {
+			"word": {
+				"form": "coiffure"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0074",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Regarde l'（　　） : cette veste ne passe pas au sèche-linge.",
+		"choices": [
+			"étiquette",
+			"ordonnance",
+			"addition"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Care instructions such as “ne passe pas au sèche-linge” are on the “étiquette” (label) of a garment.",
+			"de": "Pflegehinweise wie „ne passe pas au sèche-linge“ stehen auf der „étiquette“ (dem Etikett) eines Kleidungsstücks."
+		},
+		"tests": {
+			"word": {
+				"form": "étiquette"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0075",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Le magasin m'a fait payer deux fois le même article, je vais （　　） le remboursement à l'accueil.",
+		"choices": [
+			"réclamer",
+			"refuser",
+			"imaginer"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "When you paid twice, you go and “réclamer” (claim, demand) your money back.",
+			"de": "Wenn man doppelt bezahlt hat, geht man das Geld „réclamer“ (zurückfordern)."
+		},
+		"tests": {
+			"word": {
+				"form": "réclamer"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0076",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ce soir, c'est toi qui fais la （　　） : moi, j'ai déjà préparé tout le repas.",
+		"choices": [
+			"vaisselle",
+			"cuisine",
+			"sieste"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "The other person cooked, so you do the “vaisselle” (washing-up). “faire la cuisine” is cooking, which is already done.",
+			"de": "Die andere Person hat gekocht, also machst du die „vaisselle“ (den Abwasch). „faire la cuisine“ heißt kochen, und das ist schon erledigt."
+		},
+		"tests": {
+			"word": {
+				"form": "vaisselle"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0077",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Il n'a pas plu depuis trois semaines, il faut （　　） le potager tous les soirs.",
+		"choices": [
+			"tailler",
+			"décorer",
+			"arroser"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Without rain, you must “arroser” (water) the vegetable garden.",
+			"de": "Ohne Regen muss man den Gemüsegarten „arroser“ (gießen)."
+		},
+		"tests": {
+			"word": {
+				"form": "arroser"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0078",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Lina ne sort pas ce week-end : elle doit （　　） pour son examen de lundi.",
+		"choices": [
+			"danser",
+			"réviser",
+			"bronzer"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Before an exam you stay in to “réviser” (revise, study).",
+			"de": "Vor einer Prüfung bleibt man zu Hause, um zu „réviser“ (wiederholen, lernen)."
+		},
+		"tests": {
+			"word": {
+				"form": "réviser"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0079",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Il m'a fallu deux soirées entières pour （　　） ma lettre de motivation.",
+		"choices": [
+			"rédiger",
+			"signer",
+			"poster"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Writing a cover letter takes time: you “rédiger” (write, draft) it. Signing or posting takes a minute.",
+			"de": "Ein Bewerbungsschreiben zu „rédiger“ (verfassen) braucht Zeit. Unterschreiben oder abschicken dauert eine Minute."
+		},
+		"tests": {
+			"word": {
+				"form": "rédiger"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0080",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Tous nos conseillers sont occupés, merci de （　　） quelques instants.",
+		"choices": [
+			"patienter",
+			"sonner",
+			"raccrocher"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "On a hotline you are asked to “patienter” (wait patiently). “raccrocher” (hang up) is the opposite of what they want.",
+			"de": "In einer Warteschleife wird man gebeten zu „patienter“ (sich zu gedulden). „raccrocher“ (auflegen) ist das Gegenteil."
+		},
+		"tests": {
+			"word": {
+				"form": "patienter"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0081",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Pour faire mes montages vidéo, j'utilise un （　　） gratuit sur mon ordinateur.",
+		"choices": [
+			"clavier",
+			"câble",
+			"logiciel"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Free video-editing tools on a computer are a “logiciel” (software, program).",
+			"de": "Ein kostenloses Videoschnittprogramm ist ein „logiciel“ (Software, Programm)."
+		},
+		"tests": {
+			"word": {
+				"form": "logiciel"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0082",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ce médicament va （　　） ta douleur, mais il faut quand même voir un médecin.",
+		"choices": [
+			"soulager",
+			"augmenter",
+			"provoquer"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "A medicine is meant to “soulager” (relieve) pain, not to increase or cause it.",
+			"de": "Ein Medikament soll Schmerzen „soulager“ (lindern), nicht verstärken oder verursachen."
+		},
+		"tests": {
+			"word": {
+				"form": "soulager"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0083",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Si tu veux progresser au piano, il faudra t'entraîner （　　） : vingt minutes par semaine, ce n'est pas assez.",
+		"choices": [
+			"ailleurs",
+			"moins",
+			"davantage"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Twenty minutes is not enough, so you must practise “davantage” (more).",
+			"de": "Zwanzig Minuten reichen nicht, also muss man „davantage“ (mehr) üben."
+		},
+		"tests": {
+			"word": {
+				"form": "davantage"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0084",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Tu （　　） un peu : on n'a pas attendu trois heures, seulement quarante minutes.",
+		"choices": [
+			"recules",
+			"exagères",
+			"hésites"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Saying three hours instead of forty minutes means you “exagères” (exaggerate).",
+			"de": "Wer drei Stunden statt vierzig Minuten sagt, übertreibt: „tu exagères“."
+		},
+		"tests": {
+			"word": {
+				"form": "exagérer"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0085",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Lisez （　　） le contrat avant de le signer : certaines conditions sont écrites en tout petit.",
+		"choices": [
+			"rarement",
+			"attentivement",
+			"rapidement"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Small print must be read “attentivement” (carefully), not “rapidement” (quickly).",
+			"de": "Kleingedrucktes muss man „attentivement“ (aufmerksam) lesen, nicht „rapidement“ (schnell)."
+		},
+		"tests": {
+			"word": {
+				"form": "attentivement"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0086",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Le pantalon est （　　） trop long : il suffit de le raccourcir d'un centimètre.",
+		"choices": [
+			"beaucoup",
+			"bien",
+			"légèrement"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "One centimetre is a small difference, so it is “légèrement” (slightly) too long. “beaucoup” and “bien” trop long mean much too long.",
+			"de": "Ein Zentimeter ist wenig, also ist die Hose „légèrement“ (etwas, leicht) zu lang. „beaucoup“ und „bien“ trop long heißen viel zu lang."
+		},
+		"tests": {
+			"word": {
+				"form": "légèrement"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0087",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Il n'y a plus de （　　）, je ne peux pas laver le linge ce soir.",
+		"choices": [
+			"farine",
+			"confiture",
+			"lessive"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "To wash clothes you need “lessive” (washing powder).",
+			"de": "Zum Wäschewaschen braucht man „lessive“ (Waschmittel)."
+		},
+		"tests": {
+			"word": {
+				"form": "lessive"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0088",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Notre nouveau frigo （　　） beaucoup moins d'électricité que l'ancien.",
+		"choices": [
+			"produit",
+			"consomme",
+			"transporte"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "A fridge “consomme” (uses) electricity; it does not produce or carry it.",
+			"de": "Ein Kühlschrank „consomme“ (verbraucht) Strom; er erzeugt oder transportiert ihn nicht."
+		},
+		"tests": {
+			"word": {
+				"form": "consommer"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0089",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Le facteur a laissé un avis de passage : mon （　　） m'attend à la poste jusqu'à samedi.",
+		"choices": [
+			"reçu",
+			"colis",
+			"timbre"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "A parcel you collect at the post office is a “colis” (parcel).",
+			"de": "Ein Paket, das man auf der Post abholt, ist ein „colis“ (Paket)."
+		},
+		"tests": {
+			"word": {
+				"form": "colis"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0090",
+		"section": "vocab",
+		"type": "context",
+		"stem": "La lampe du couloir ne s'allume plus, il faut sans doute changer l'（　　）.",
+		"choices": [
+			"échelle",
+			"ampoule",
+			"horloge"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "When a lamp no longer lights, you change the “ampoule” (light bulb).",
+			"de": "Wenn eine Lampe nicht mehr leuchtet, wechselt man die „ampoule“ (Glühbirne)."
+		},
+		"tests": {
+			"word": {
+				"form": "ampoule"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0091",
+		"section": "vocab",
+		"type": "context",
+		"stem": "À cause de son genou, Corentin a dû （　　） au marathon de Bordeaux cette année.",
+		"choices": [
+			"participer",
+			"renoncer",
+			"s'inscrire"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "A bad knee means he had to “renoncer au marathon” (give up the marathon).",
+			"de": "Wegen seines Knies musste er auf den Marathon „renoncer“ (verzichten)."
+		},
+		"tests": {
+			"word": {
+				"form": "renoncer"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0092",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Au musée, les étudiants bénéficient d'un （　　） réduit sur présentation de leur carte.",
+		"choices": [
+			"accueil",
+			"tarif",
+			"horaire"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "“tarif réduit” is a reduced price for students.",
+			"de": "„tarif réduit“ ist ein ermäßigter Preis für Studierende."
+		},
+		"tests": {
+			"word": {
+				"form": "tarif"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0093",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Le festival a tellement de succès que la mairie a décidé de le （　　） d'une semaine.",
+		"choices": [
+			"réduire",
+			"raccourcir",
+			"prolonger"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Because it is a success, the town will “prolonger” (extend) the festival. The other two mean shorten it.",
+			"de": "Weil es ein Erfolg ist, will die Stadt das Festival „prolonger“ (verlängern). Die anderen beiden bedeuten verkürzen."
+		},
+		"tests": {
+			"word": {
+				"form": "prolonger"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0094",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Avec l'arrivée des jumeaux, Rémi et Anaïs veulent （　　） la maison en construisant une chambre de plus.",
+		"choices": [
+			"nettoyer",
+			"agrandir",
+			"louer"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Building an extra bedroom is how you “agrandir” (enlarge) a house.",
+			"de": "Mit einem zusätzlichen Zimmer kann man ein Haus „agrandir“ (vergrößern)."
+		},
+		"tests": {
+			"word": {
+				"form": "agrandir"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0095",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Il ne faut pas （　　） à réserver : il ne reste que quelques places pour le concert.",
+		"choices": [
+			"aider",
+			"tarder",
+			"penser"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Few seats are left, so you must not “tarder à” (wait too long to) book.",
+			"de": "Es gibt nur noch wenige Plätze, also sollte man mit dem Buchen nicht „tarder“ (zu lange warten)."
+		},
+		"tests": {
+			"word": {
+				"form": "tarder"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0096",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Quelle visite （　　） ! Je ne savais même pas que tu étais à Bordeaux.",
+		"choices": [
+			"inattendue",
+			"prévue",
+			"habituelle"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "The speaker did not know the visitor was in Bordeaux, so the visit is “inattendue” (unexpected).",
+			"de": "Man wusste nicht, dass die Person in Bordeaux ist, also ist der Besuch „inattendue“ (unerwartet)."
+		},
+		"tests": {
+			"word": {
+				"form": "inattendu"
+			}
+		}
+	}
+]

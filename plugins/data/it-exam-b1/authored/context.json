@@ -1,0 +1,2018 @@
+[
+	{
+		"id": "b1-context-0001",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Prima di uscire di casa, Rosaria （　　） sempre il gas e le finestre.",
+		"choices": [
+			"sostituisce",
+			"nasconde",
+			"controlla"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Before leaving you check the gas and the windows: \"controlla\" (checks). \"nasconde\" means hides, \"sostituisce\" replaces.",
+			"de": "Vor dem Weggehen prüft man Gas und Fenster: „controlla“ (kontrolliert). „nasconde“ bedeutet „versteckt“, „sostituisce“ „ersetzt“."
+		},
+		"tests": {
+			"word": {
+				"form": "controllare"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0002",
+		"section": "vocab",
+		"type": "context",
+		"stem": "A: Allora, chi paga la cena stasera?\nB: Abbiamo fatto un （　　）: oggi pago io e la prossima volta paghi tu.",
+		"choices": [
+			"dubbio",
+			"accordo",
+			"ricordo"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"fare un accordo\" means to make a deal, which is what B describes. A \"ricordo\" is a memory, a \"dubbio\" a doubt.",
+			"de": "„fare un accordo“ heißt „eine Abmachung treffen“, genau das beschreibt B. Ein „ricordo“ ist eine Erinnerung, ein „dubbio“ ein Zweifel."
+		},
+		"tests": {
+			"word": {
+				"form": "accordo"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0003",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Questa piccola tazza è un （　　） del nostro viaggio a Matera.",
+		"choices": [
+			"rischio",
+			"ricordo",
+			"sbaglio"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Something you bring home from a trip is a souvenir: \"ricordo\". \"sbaglio\" is a mistake, \"rischio\" a risk.",
+			"de": "Etwas, das man von einer Reise mitbringt, ist ein Andenken: „ricordo“. „sbaglio“ ist ein Fehler, „rischio“ ein Risiko."
+		},
+		"tests": {
+			"word": {
+				"form": "ricordo"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0004",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ho chiesto a Davide la sua （　　） sul mio progetto: secondo lui è ottimo.",
+		"choices": [
+			"opinione",
+			"occasione",
+			"attenzione"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"secondo lui\" shows that Davide gave his opinion: \"opinione\". \"occasione\" is an opportunity.",
+			"de": "„secondo lui“ zeigt, dass Davide seine Meinung sagt: „opinione“. „occasione“ ist eine Gelegenheit."
+		},
+		"tests": {
+			"word": {
+				"form": "opinione"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0005",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Dopo il trasloco abbiamo passato tutto il fine settimana a （　　） i libri nella libreria.",
+		"choices": [
+			"rifiutare",
+			"sprecare",
+			"sistemare"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "After a move you put the books in order: \"sistemare\" (to arrange). \"sprecare\" means to waste, \"rifiutare\" to refuse.",
+			"de": "Nach einem Umzug räumt man die Bücher ein: „sistemare“ (ordnen, einräumen). „sprecare“ heißt „verschwenden“, „rifiutare“ „ablehnen“."
+		},
+		"tests": {
+			"word": {
+				"form": "sistemare"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0006",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Questa riunione （　　） solo i genitori dei bambini della prima classe.",
+		"choices": [
+			"guadagna",
+			"riguarda",
+			"ottiene"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"riguardare\" means to concern: the meeting is only for these parents. \"ottiene\" means obtains, \"guadagna\" earns.",
+			"de": "„riguardare“ heißt „betreffen“: Die Versammlung geht nur diese Eltern an. „ottiene“ bedeutet „erhält“, „guadagna“ „verdient“."
+		},
+		"tests": {
+			"word": {
+				"form": "riguardare"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0007",
+		"section": "vocab",
+		"type": "context",
+		"stem": "A: Davvero hai vinto un viaggio alle Maldive?\nB: Ma no, （　　）! Ho vinto solo un buono per una pizza.",
+		"choices": [
+			"scherzavo",
+			"guarivo",
+			"accettavo"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "B did not really win the trip, so he was joking: \"scherzavo\". \"guarivo\" means I was getting well.",
+			"de": "B hat die Reise nicht wirklich gewonnen, er hat also gescherzt: „scherzavo“. „guarivo“ bedeutet „ich wurde gesund“."
+		},
+		"tests": {
+			"word": {
+				"form": "scherzare"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0008",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Per questo lavoro cercano una persona con almeno due anni di （　　） nelle vendite.",
+		"choices": [
+			"partenza",
+			"pazienza",
+			"esperienza"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Job ads ask for years of experience: \"esperienza\". \"pazienza\" is patience, \"partenza\" departure.",
+			"de": "Stellenanzeigen verlangen Jahre Berufserfahrung: „esperienza“. „pazienza“ ist Geduld, „partenza“ Abfahrt."
+		},
+		"tests": {
+			"word": {
+				"form": "esperienza"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0009",
+		"section": "vocab",
+		"type": "context",
+		"stem": "A Fabrizio hanno offerto un posto di lavoro a Trento e lui ha deciso di （　　） l'offerta.",
+		"choices": [
+			"coprire",
+			"accettare",
+			"nascondere"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "You accept an offer: \"accettare l'offerta\". \"nascondere\" means to hide, \"coprire\" to cover.",
+			"de": "Ein Angebot nimmt man an: „accettare l’offerta“. „nascondere“ heißt „verstecken“, „coprire“ „bedecken“."
+		},
+		"tests": {
+			"word": {
+				"form": "accettare"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0010",
+		"section": "vocab",
+		"type": "context",
+		"stem": "La mamma ha （　　） i regali sotto il letto, così i bambini non li trovano.",
+		"choices": [
+			"ridotto",
+			"sprecato",
+			"nascosto"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "So that the children do not find them, the presents were hidden: \"nascosto\". \"sprecato\" means wasted, \"ridotto\" reduced.",
+			"de": "Damit die Kinder sie nicht finden, wurden die Geschenke versteckt: „nascosto“. „sprecato“ bedeutet „verschwendet“, „ridotto“ „verringert“."
+		},
+		"tests": {
+			"word": {
+				"form": "nascondere"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0011",
+		"section": "vocab",
+		"type": "context",
+		"stem": "In questa scuola c'è la （　　） di fare uno stage all'estero durante l'estate.",
+		"choices": [
+			"distanza",
+			"pazienza",
+			"possibilità"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"c'è la possibilità di\" means there is the chance to do something. \"distanza\" is distance.",
+			"de": "„c’è la possibilità di“ heißt „es gibt die Möglichkeit zu“. „distanza“ ist die Entfernung."
+		},
+		"tests": {
+			"word": {
+				"form": "possibilità"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0012",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Non so quale telefono comprare: mi dai un （　　）?",
+		"choices": [
+			"consiglio",
+			"passaggio",
+			"saluto"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "When you cannot choose, you ask for advice: \"consiglio\". \"dare un passaggio\" means to give someone a lift.",
+			"de": "Wenn man sich nicht entscheiden kann, bittet man um einen Rat: „consiglio“. „dare un passaggio“ heißt „jemanden mitnehmen“."
+		},
+		"tests": {
+			"word": {
+				"form": "consiglio"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0013",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Per qualsiasi problema con l'ordine, potete （　　） il servizio clienti via email.",
+		"choices": [
+			"rovinare",
+			"contattare",
+			"sopportare"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "You get in touch with customer service: \"contattare\". \"sopportare\" means to bear, to put up with.",
+			"de": "Den Kundendienst kontaktiert man: „contattare“. „sopportare“ heißt „ertragen“."
+		},
+		"tests": {
+			"word": {
+				"form": "contattare"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0014",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Con la neve sull'autostrada, la （　　） del traffico è difficile da questa mattina.",
+		"choices": [
+			"situazione",
+			"conversazione",
+			"posizione"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"la situazione del traffico\" is the traffic situation. \"posizione\" is a position, \"conversazione\" a conversation.",
+			"de": "„la situazione del traffico“ ist die Verkehrslage. „posizione“ ist eine Position, „conversazione“ ein Gespräch."
+		},
+		"tests": {
+			"word": {
+				"form": "situazione"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0015",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Per la vostra （　　）, allacciate le cinture durante tutto il viaggio.",
+		"choices": [
+			"fiducia",
+			"pazienza",
+			"sicurezza"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Seat belts are for your safety: \"sicurezza\". \"fiducia\" means trust.",
+			"de": "Gurte dienen der Sicherheit: „sicurezza“. „fiducia“ bedeutet „Vertrauen“."
+		},
+		"tests": {
+			"word": {
+				"form": "sicurezza"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0016",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ho un （　　） dal dentista giovedì alle quattro.",
+		"choices": [
+			"appuntamento",
+			"allenamento",
+			"abbraccio"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "A fixed time at the dentist is an appointment: \"appuntamento\". \"abbraccio\" is a hug, \"allenamento\" a training session.",
+			"de": "Ein fester Termin beim Zahnarzt ist ein „appuntamento“. „abbraccio“ ist eine Umarmung, „allenamento“ ein Training."
+		},
+		"tests": {
+			"word": {
+				"form": "appuntamento"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0017",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Alla trattoria «Da Gualtiero» c'è una grande （　　） di piatti vegetariani.",
+		"choices": [
+			"partenza",
+			"scelta",
+			"guida"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"una grande scelta di\" means a wide choice of. \"partenza\" is a departure.",
+			"de": "„una grande scelta di“ heißt „eine große Auswahl an“. „partenza“ ist eine Abfahrt."
+		},
+		"tests": {
+			"word": {
+				"form": "scelta"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0018",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Dopo sei mesi di attesa, Bogdan è riuscito a （　　） il permesso di soggiorno.",
+		"choices": [
+			"offrire",
+			"scambiare",
+			"ottenere"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "After waiting, he finally got the permit: \"ottenere\" (to obtain). \"offrire\" means to offer, \"scambiare\" to exchange.",
+			"de": "Nach dem Warten hat er die Genehmigung endlich bekommen: „ottenere“ (erhalten). „offrire“ heißt „anbieten“, „scambiare“ „tauschen“."
+		},
+		"tests": {
+			"word": {
+				"form": "ottenere"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0019",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Scusa, non posso fermarmi a parlare: ho （　　）, il mio autobus parte tra due minuti.",
+		"choices": [
+			"fretta",
+			"ragione",
+			"fame"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "The bus leaves in two minutes, so you are in a hurry: \"avere fretta\". \"avere fame\" is to be hungry.",
+			"de": "Der Bus fährt in zwei Minuten, man hat es also eilig: „avere fretta“. „avere fame“ heißt „Hunger haben“."
+		},
+		"tests": {
+			"word": {
+				"form": "fretta"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0020",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Non ho （　　） che Ilaria si era tagliata i capelli finché non me l'ha detto lei.",
+		"choices": [
+			"promesso",
+			"notato",
+			"scommesso"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "You did not notice the new haircut until she told you: \"notato\". \"promesso\" means promised, \"scommesso\" bet.",
+			"de": "Man hat den neuen Haarschnitt nicht bemerkt, bis sie es gesagt hat: „notato“. „promesso“ bedeutet „versprochen“, „scommesso“ „gewettet“."
+		},
+		"tests": {
+			"word": {
+				"form": "notare"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0021",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Non ho nessuna （　　） di vendere la mia vecchia Vespa: mi piace troppo.",
+		"choices": [
+			"attenzione",
+			"pazienza",
+			"intenzione"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"non ho intenzione di\" means I do not intend to. \"attenzione\" is attention.",
+			"de": "„non ho intenzione di“ heißt „ich habe nicht vor“. „attenzione“ ist Aufmerksamkeit."
+		},
+		"tests": {
+			"word": {
+				"form": "intenzione"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0022",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Preferisco restare a casa （　　） che uscire con questo freddo.",
+		"choices": [
+			"inoltre",
+			"ormai",
+			"piuttosto"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"preferire … piuttosto che …\" means to prefer one thing rather than another. \"inoltre\" means moreover.",
+			"de": "„preferire … piuttosto che …“ heißt „lieber … als …“. „inoltre“ bedeutet „außerdem“."
+		},
+		"tests": {
+			"word": {
+				"form": "piuttosto"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0023",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Quest'anno tocca a noi （　　） la cena di fine corso: chi prenota il ristorante?",
+		"choices": [
+			"raccontare",
+			"assaggiare",
+			"organizzare"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Booking the restaurant is part of organising the dinner: \"organizzare\". \"assaggiare\" means to taste.",
+			"de": "Das Restaurant zu reservieren gehört zum Organisieren des Essens: „organizzare“. „assaggiare“ heißt „probieren“."
+		},
+		"tests": {
+			"word": {
+				"form": "organizzare"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0024",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Per （　　） la nuova carta d'identità bisogna prendere un appuntamento in Comune.",
+		"choices": [
+			"correggere",
+			"richiedere",
+			"rovinare"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "You apply for an identity card: \"richiedere\". \"correggere\" means to correct.",
+			"de": "Einen Personalausweis beantragt man: „richiedere“. „correggere“ heißt „korrigieren“."
+		},
+		"tests": {
+			"word": {
+				"form": "richiedere"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0025",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Voi andate pure avanti, io vi （　　） al bar tra dieci minuti.",
+		"choices": [
+			"avverto",
+			"raggiungo",
+			"sopporto"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "I will join you later at the bar: \"raggiungere\" (to catch up with, to join). \"avvertire\" means to warn.",
+			"de": "Ich komme später nach: „raggiungere“ (nachkommen, einholen). „avvertire“ heißt „warnen“."
+		},
+		"tests": {
+			"word": {
+				"form": "raggiungere"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0026",
+		"section": "vocab",
+		"type": "context",
+		"stem": "In biblioteca c'è una （　　） importante: i telefoni devono restare in silenzio.",
+		"choices": [
+			"regola",
+			"sorpresa",
+			"firma"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Phones must stay silent: that is a rule, \"regola\". \"firma\" is a signature.",
+			"de": "Handys müssen stumm bleiben: Das ist eine Regel, „regola“. „firma“ ist eine Unterschrift."
+		},
+		"tests": {
+			"word": {
+				"form": "regola"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0027",
+		"section": "vocab",
+		"type": "context",
+		"stem": "L'（　　） della lezione di oggi è la storia di Venezia.",
+		"choices": [
+			"ingresso",
+			"orario",
+			"argomento"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "The topic of a lesson is its \"argomento\". \"ingresso\" is the entrance, \"orario\" the timetable.",
+			"de": "Das Thema einer Stunde ist ihr „argomento“. „ingresso“ ist der Eingang, „orario“ der Stundenplan."
+		},
+		"tests": {
+			"word": {
+				"form": "argomento"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0028",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Per l'università, Ana Lucía sta facendo una （　　） sulle abitudini alimentari degli studenti.",
+		"choices": [
+			"ricerca",
+			"risposta",
+			"richiesta"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Studying students' eating habits is a piece of research: \"ricerca\". \"richiesta\" is a request.",
+			"de": "Die Essgewohnheiten von Studierenden zu untersuchen ist eine Studie: „ricerca“ (Forschung). „richiesta“ ist eine Anfrage."
+		},
+		"tests": {
+			"word": {
+				"form": "ricerca"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0029",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ti sei tagliato la barba! Non ti avevo （　　）.",
+		"choices": [
+			"perdonato",
+			"sopportato",
+			"riconosciuto"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Without his beard he looks different, so you did not recognise him: \"riconosciuto\". \"perdonato\" means forgiven.",
+			"de": "Ohne Bart sieht er anders aus, man hat ihn nicht erkannt: „riconosciuto“. „perdonato“ heißt „verziehen“."
+		},
+		"tests": {
+			"word": {
+				"form": "riconoscere"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0030",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Devo （　　） che avevi ragione tu: la strada di montagna era più veloce.",
+		"choices": [
+			"promettere",
+			"scommettere",
+			"ammettere"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "You admit that the other person was right: \"ammettere\". \"promettere\" means to promise.",
+			"de": "Man gibt zu, dass der andere recht hatte: „ammettere“ (zugeben). „promettere“ heißt „versprechen“."
+		},
+		"tests": {
+			"word": {
+				"form": "ammettere"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0031",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Stasera abbiamo degli （　　） a cena: puoi comprare il pane?",
+		"choices": [
+			"ospiti",
+			"alberi",
+			"esami"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "People invited to dinner are guests: \"ospiti\". \"alberi\" are trees.",
+			"de": "Menschen, die zum Abendessen kommen, sind Gäste: „ospiti“. „alberi“ sind Bäume."
+		},
+		"tests": {
+			"word": {
+				"form": "ospite"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0032",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Sono le undici di sera: （　　） il negozio è chiuso, ci andiamo domani.",
+		"choices": [
+			"appunto",
+			"finora",
+			"ormai"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"ormai\" means by now: at this hour the shop is already closed. \"finora\" means so far.",
+			"de": "„ormai“ heißt „inzwischen, mittlerweile“: Um diese Uhrzeit ist der Laden schon zu. „finora“ bedeutet „bisher“."
+		},
+		"tests": {
+			"word": {
+				"form": "ormai"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0033",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Prima della presentazione Yusuf era nervoso, ma ha deciso di （　　） la paura e parlare davanti a tutti.",
+		"choices": [
+			"affrontare",
+			"aggiustare",
+			"prestare"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "You face your fear: \"affrontare la paura\". \"aggiustare\" means to repair.",
+			"de": "Seiner Angst stellt man sich: „affrontare la paura“. „aggiustare“ heißt „reparieren“."
+		},
+		"tests": {
+			"word": {
+				"form": "affrontare"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0034",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Con il lavoro al ristorante d'estate, Lorenzo （　　） abbastanza per pagarsi il corso di inglese.",
+		"choices": [
+			"dimentica",
+			"guadagna",
+			"spreca"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "To pay for the course he earns money: \"guadagna\". \"spreca\" means wastes, \"dimentica\" forgets.",
+			"de": "Um den Kurs zu bezahlen, verdient er Geld: „guadagna“. „spreca“ heißt „verschwendet“, „dimentica“ „vergisst“."
+		},
+		"tests": {
+			"word": {
+				"form": "guadagnare"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0035",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Mi hanno invitato a cena, ma ho dovuto （　　） perché avevo già un impegno.",
+		"choices": [
+			"rifiutare",
+			"insistere",
+			"accettare"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "With another plan already, you have to say no: \"rifiutare\" (to decline). \"accettare\" would be the opposite.",
+			"de": "Wer schon etwas vorhat, muss absagen: „rifiutare“ (ablehnen). „accettare“ wäre das Gegenteil."
+		},
+		"tests": {
+			"word": {
+				"form": "rifiutare"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0036",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Fa così caldo che non ho （　　） di uscire.",
+		"choices": [
+			"ragione",
+			"voglia",
+			"colpa"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"non ho voglia di\" means I do not feel like. \"colpa\" means fault.",
+			"de": "„non ho voglia di“ heißt „ich habe keine Lust zu“. „colpa“ bedeutet „Schuld“."
+		},
+		"tests": {
+			"word": {
+				"form": "voglia"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0037",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Cambiare città per lavoro è una （　　） importante: ci devo pensare bene.",
+		"choices": [
+			"discussione",
+			"decisione",
+			"distanza"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Something you have to think about carefully is a decision: \"decisione\". \"discussione\" is a discussion.",
+			"de": "Worüber man gut nachdenken muss, ist eine Entscheidung: „decisione“. „discussione“ ist eine Diskussion."
+		},
+		"tests": {
+			"word": {
+				"form": "decisione"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0038",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Mi aiuti a （　　） il tavolo vicino alla finestra?",
+		"choices": [
+			"scambiare",
+			"spostare",
+			"sopportare"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Moving a table to another place is \"spostare\". \"scambiare\" means to swap.",
+			"de": "Einen Tisch an einen anderen Platz stellen heißt „spostare“ (verschieben). „scambiare“ bedeutet „tauschen“."
+		},
+		"tests": {
+			"word": {
+				"form": "spostare"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0039",
+		"section": "vocab",
+		"type": "context",
+		"stem": "La fabbrica di scarpe ha chiuso e hanno （　　） quaranta operai.",
+		"choices": [
+			"assunto",
+			"licenziato",
+			"invitato"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "When a factory closes, workers lose their jobs: \"licenziato\" (dismissed). \"assunto\" means hired, the opposite.",
+			"de": "Wenn eine Fabrik schließt, werden Arbeiter entlassen: „licenziato“. „assunto“ heißt „eingestellt“, das Gegenteil."
+		},
+		"tests": {
+			"word": {
+				"form": "licenziare"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0040",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ci vuole （　　） per cambiare lavoro a cinquant'anni.",
+		"choices": [
+			"riposo",
+			"coraggio",
+			"fastidio"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "A big change at fifty needs courage: \"coraggio\". \"fastidio\" means annoyance.",
+			"de": "Eine große Veränderung mit fünfzig braucht Mut: „coraggio“. „fastidio“ bedeutet „Ärger, Störung“."
+		},
+		"tests": {
+			"word": {
+				"form": "coraggio"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0041",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Più di duecento persone hanno （　　） alla corsa per le vie di Lecce.",
+		"choices": [
+			"risposto",
+			"partecipato",
+			"pensato"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"partecipare a\" means to take part in: two hundred people ran in the race. \"pensare a\" means to think of.",
+			"de": "„partecipare a“ heißt „teilnehmen an“: Zweihundert Leute sind mitgelaufen. „pensare a“ bedeutet „denken an“."
+		},
+		"tests": {
+			"word": {
+				"form": "partecipare"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0042",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Mi manca solo un pezzo per （　　） il puzzle.",
+		"choices": [
+			"completare",
+			"comprendere",
+			"convincere"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "With one piece missing, you want to finish the puzzle: \"completare\". \"convincere\" means to convince.",
+			"de": "Wenn ein Teil fehlt, will man das Puzzle fertig machen: „completare“. „convincere“ heißt „überzeugen“."
+		},
+		"tests": {
+			"word": {
+				"form": "completare"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0043",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Se non porti l'ombrello, corri il （　　） di bagnarti.",
+		"choices": [
+			"colpo",
+			"rischio",
+			"risparmio"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"correre il rischio di\" means to run the risk of. \"colpo\" is a blow.",
+			"de": "„correre il rischio di“ heißt „Gefahr laufen, zu“. „colpo“ ist ein Schlag."
+		},
+		"tests": {
+			"word": {
+				"form": "rischio"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0044",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Dopo tre tentativi, Jun ha finalmente （　　） l'esame di guida.",
+		"choices": [
+			"sprecato",
+			"bocciato",
+			"superato"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "You pass an exam: \"superare un esame\". \"bocciare\" is what the examiner does to someone who fails.",
+			"de": "Eine Prüfung besteht man: „superare un esame“. „bocciare“ macht der Prüfer mit jemandem, der durchfällt."
+		},
+		"tests": {
+			"word": {
+				"form": "superare"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0045",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Non ho capito l'esercizio: la professoressa può darmi una （　　）?",
+		"choices": [
+			"conversazione",
+			"spiegazione",
+			"prenotazione"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "If you have not understood, you need an explanation: \"spiegazione\". \"prenotazione\" is a booking.",
+			"de": "Wenn man etwas nicht verstanden hat, braucht man eine Erklärung: „spiegazione“. „prenotazione“ ist eine Reservierung."
+		},
+		"tests": {
+			"word": {
+				"form": "spiegazione"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0046",
+		"section": "vocab",
+		"type": "context",
+		"stem": "I saldi sono un'ottima （　　） per comprare un cappotto nuovo.",
+		"choices": [
+			"impressione",
+			"occasione",
+			"intenzione"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Sales are a good opportunity: \"occasione\". \"impressione\" is an impression.",
+			"de": "Der Schlussverkauf ist eine gute Gelegenheit: „occasione“. „impressione“ ist ein Eindruck."
+		},
+		"tests": {
+			"word": {
+				"form": "occasione"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0047",
+		"section": "vocab",
+		"type": "context",
+		"stem": "La signora Ferraro （　　） un piccolo albergo vicino al lago di Garda.",
+		"choices": [
+			"indovina",
+			"gestisce",
+			"festeggia"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Running a hotel is \"gestire\". \"festeggia\" means celebrates, \"indovina\" guesses.",
+			"de": "Ein Hotel führen heißt „gestire“. „festeggia“ bedeutet „feiert“, „indovina“ „errät“."
+		},
+		"tests": {
+			"word": {
+				"form": "gestire"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0048",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Porta una giacca pesante, （　　） hai freddo in montagna.",
+		"choices": [
+			"anzi",
+			"finalmente",
+			"altrimenti"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"altrimenti\" means otherwise: take a jacket, or you will be cold. \"anzi\" means on the contrary.",
+			"de": "„altrimenti“ heißt „sonst“: Nimm eine Jacke mit, sonst frierst du. „anzi“ bedeutet „im Gegenteil“."
+		},
+		"tests": {
+			"word": {
+				"form": "altrimenti"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0049",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Il nostro （　　） per l'estate è fare il giro della Sicilia in bicicletta.",
+		"choices": [
+			"processo",
+			"progetto",
+			"prodotto"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "A plan for the summer is a \"progetto\". \"processo\" is a process or a trial.",
+			"de": "Ein Vorhaben für den Sommer ist ein „progetto“ (Plan, Projekt). „processo“ ist ein Prozess oder Gerichtsverfahren."
+		},
+		"tests": {
+			"word": {
+				"form": "progetto"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0050",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Domani mattina （　　） mia madre all'ospedale per una visita.",
+		"choices": [
+			"informo",
+			"accompagno",
+			"ringrazio"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "You go with your mother to her appointment: \"accompagnare\". \"informo\" means I inform, \"ringrazio\" I thank.",
+			"de": "Man begleitet die Mutter zu ihrem Termin: „accompagnare“. „informo“ heißt „ich informiere“, „ringrazio“ „ich danke“."
+		},
+		"tests": {
+			"word": {
+				"form": "accompagnare"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0051",
+		"section": "vocab",
+		"type": "context",
+		"stem": "L'azienda di Cristina cerca personale: vogliono （　　） due nuovi ingegneri.",
+		"choices": [
+			"licenziare",
+			"assumere",
+			"accusare"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "A company looking for staff wants to hire: \"assumere\". \"licenziare\" means to dismiss, the opposite.",
+			"de": "Eine Firma, die Personal sucht, will einstellen: „assumere“. „licenziare“ heißt „entlassen“, das Gegenteil."
+		},
+		"tests": {
+			"word": {
+				"form": "assumere"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0052",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ho （　　） molto il tuo aiuto con il trasloco, grazie davvero!",
+		"choices": [
+			"apprezzato",
+			"ignorato",
+			"sprecato"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "You thank someone because you appreciated the help: \"apprezzato\". \"ignorato\" means ignored.",
+			"de": "Man bedankt sich, weil man die Hilfe geschätzt hat: „apprezzato“. „ignorato“ bedeutet „ignoriert“."
+		},
+		"tests": {
+			"word": {
+				"form": "apprezzare"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0053",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Il libro della biblioteca va restituito （　　） venerdì 15 maggio.",
+		"choices": [
+			"contro",
+			"entro",
+			"verso"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"entro\" means by, no later than a date. \"contro\" means against.",
+			"de": "„entro“ heißt „bis spätestens“. „contro“ bedeutet „gegen“."
+		},
+		"tests": {
+			"word": {
+				"form": "entro"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0054",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Al bar sotto casa ci fermiamo spesso a （　　） con il barista.",
+		"choices": [
+			"nuotare",
+			"viaggiare",
+			"chiacchierare"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "At the bar you stop for a chat with the barista: \"chiacchierare\". \"nuotare\" means to swim.",
+			"de": "In der Bar bleibt man für einen Plausch mit dem Barista stehen: „chiacchierare“. „nuotare“ heißt „schwimmen“."
+		},
+		"tests": {
+			"word": {
+				"form": "chiacchierare"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0055",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Se hai qualche （　　） sugli esercizi, scrivimi pure.",
+		"choices": [
+			"dubbio",
+			"sogno",
+			"ricordo"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "If you are unsure about the exercises, you have a question or doubt: \"dubbio\". \"sogno\" is a dream.",
+			"de": "Wenn man bei den Übungen unsicher ist, hat man einen Zweifel: „dubbio“. „sogno“ ist ein Traum."
+		},
+		"tests": {
+			"word": {
+				"form": "dubbio"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0056",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Il （　　） delle analisi del sangue arriva tra tre giorni.",
+		"choices": [
+			"riposo",
+			"ritorno",
+			"risultato"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Blood tests give a result: \"risultato\". \"ritorno\" is the return, \"riposo\" rest.",
+			"de": "Eine Blutuntersuchung hat ein Ergebnis: „risultato“. „ritorno“ ist die Rückkehr, „riposo“ die Ruhe."
+		},
+		"tests": {
+			"word": {
+				"form": "risultato"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0057",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Scusi, ho preso il Suo ombrello per （　　）: è uguale al mio.",
+		"choices": [
+			"piacere",
+			"sbaglio",
+			"forza"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"per sbaglio\" means by mistake: the umbrellas look the same. \"per forza\" means necessarily.",
+			"de": "„per sbaglio“ heißt „aus Versehen“: Die Schirme sehen gleich aus. „per forza“ bedeutet „zwangsläufig“."
+		},
+		"tests": {
+			"word": {
+				"form": "sbaglio"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0058",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ho cercato le chiavi （　　）: in cucina, in camera, perfino in macchina.",
+		"choices": [
+			"lentamente",
+			"raramente",
+			"ovunque"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "The list of places shows that you looked everywhere: \"ovunque\". \"raramente\" means rarely.",
+			"de": "Die Liste der Orte zeigt, dass man überall gesucht hat: „ovunque“. „raramente“ bedeutet „selten“."
+		},
+		"tests": {
+			"word": {
+				"form": "ovunque"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0059",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Solo ieri ho （　　） che la mia collega Antonella parla anche il portoghese.",
+		"choices": [
+			"scoperto",
+			"promesso",
+			"permesso"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "You found out something new about your colleague: \"scoperto\". \"permesso\" means allowed, \"promesso\" promised.",
+			"de": "Man hat etwas Neues über die Kollegin erfahren: „scoperto“ (entdeckt, herausgefunden). „permesso“ heißt „erlaubt“, „promesso“ „versprochen“."
+		},
+		"tests": {
+			"word": {
+				"form": "scoprire"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0060",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Per qualsiasi problema in negozio, chiedete al （　　） del reparto, il signor Gjoni.",
+		"choices": [
+			"responsabile",
+			"passeggero",
+			"sconosciuto"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "The person in charge of a department is the \"responsabile\". A \"passeggero\" is a passenger.",
+			"de": "Die Person, die eine Abteilung leitet, ist der „responsabile“. Ein „passeggero“ ist ein Fahrgast."
+		},
+		"tests": {
+			"word": {
+				"form": "responsabile"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0061",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Mia sorella non （　　） il caldo: d'estate va sempre in montagna.",
+		"choices": [
+			"sposta",
+			"sopporta",
+			"sostituisce"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"non sopportare il caldo\" means not to be able to stand the heat. \"sposta\" means moves.",
+			"de": "„non sopportare il caldo“ heißt „die Hitze nicht vertragen“. „sposta“ bedeutet „verschiebt“."
+		},
+		"tests": {
+			"word": {
+				"form": "sopportare"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0062",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Il negozio （　　） la lavastoviglie nuova a casa nostra sabato mattina.",
+		"choices": [
+			"consegna",
+			"consiglia",
+			"sveglia"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "A shop delivers what you bought to your home: \"consegna\". \"consiglia\" means recommends.",
+			"de": "Ein Geschäft liefert Gekauftes nach Hause: „consegna“. „consiglia“ heißt „empfiehlt“."
+		},
+		"tests": {
+			"word": {
+				"form": "consegnare"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0063",
+		"section": "vocab",
+		"type": "context",
+		"stem": "（　　） chi ho incontrato oggi al mercato? Il nostro vecchio professore di storia!",
+		"choices": [
+			"Scegli",
+			"Racconta",
+			"Indovina"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"Indovina chi…?\" means \"Guess who…?\". \"Scegli\" means choose.",
+			"de": "„Indovina chi…?“ heißt „Rate mal, wen…?“. „Scegli“ bedeutet „wähle“."
+		},
+		"tests": {
+			"word": {
+				"form": "indovinare"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0064",
+		"section": "vocab",
+		"type": "context",
+		"stem": "A: Vieni al mare domenica?\nB: Non lo so ancora, （　　） dal tempo.",
+		"choices": [
+			"esce",
+			"proviene",
+			"dipende"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"dipende da\" means it depends on. \"proviene da\" means comes from.",
+			"de": "„dipende da“ heißt „es hängt ab von“. „proviene da“ bedeutet „stammt aus“."
+		},
+		"tests": {
+			"word": {
+				"form": "dipendere"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0065",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Il film non mi è piaciuto （　　）: mi sono addormentato dopo mezz'ora.",
+		"choices": [
+			"presto",
+			"lentamente",
+			"affatto"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"non … affatto\" means not at all. \"lentamente\" means slowly.",
+			"de": "„non … affatto“ heißt „überhaupt nicht“. „lentamente“ bedeutet „langsam“."
+		},
+		"tests": {
+			"word": {
+				"form": "affatto"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0066",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Tra le due lavatrici c'è una （　　） di prezzo di cento euro.",
+		"choices": [
+			"pausa",
+			"distanza",
+			"differenza"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "One costs a hundred euros more: a price difference, \"differenza\". \"distanza\" is a distance.",
+			"de": "Eine kostet hundert Euro mehr: ein Preisunterschied, „differenza“. „distanza“ ist eine Entfernung."
+		},
+		"tests": {
+			"word": {
+				"form": "differenza"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0067",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Mio figlio è un po' （　　）: quando conosce persone nuove non parla molto.",
+		"choices": [
+			"timido",
+			"sereno",
+			"furbo"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "A child who says little with new people is shy: \"timido\". \"furbo\" means clever, sly.",
+			"de": "Ein Kind, das bei Fremden wenig spricht, ist schüchtern: „timido“. „furbo“ bedeutet „schlau“."
+		},
+		"tests": {
+			"word": {
+				"form": "timido"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0068",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Gentile cliente, Le scriviamo per （　　） la Sua prenotazione per il 12 giugno.",
+		"choices": [
+			"comprendere",
+			"convincere",
+			"confermare"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "A hotel writes to confirm a booking: \"confermare\". \"comprendere\" means to understand or include.",
+			"de": "Ein Hotel schreibt, um eine Buchung zu bestätigen: „confermare“. „comprendere“ heißt „verstehen“ oder „einschließen“."
+		},
+		"tests": {
+			"word": {
+				"form": "confermare"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0069",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Agosto è il （　　） migliore per vedere le stelle cadenti.",
+		"choices": [
+			"pericolo",
+			"prezzo",
+			"periodo"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "August is a period of time: \"periodo\". \"pericolo\" is danger.",
+			"de": "August ist ein Zeitraum: „periodo“. „pericolo“ ist die Gefahr."
+		},
+		"tests": {
+			"word": {
+				"form": "periodo"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0070",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ti （　　） subito il documento per email.",
+		"choices": [
+			"riconosco",
+			"sostituisco",
+			"invio"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "You send a document by email: \"inviare\". \"riconosco\" means I recognise.",
+			"de": "Ein Dokument schickt man per E-Mail: „inviare“ (senden). „riconosco“ heißt „ich erkenne“."
+		},
+		"tests": {
+			"word": {
+				"form": "inviare"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0071",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Prendi questa valigia: è più （　　） e la puoi portare sul treno senza fatica.",
+		"choices": [
+			"stretta",
+			"pesante",
+			"leggera"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "A suitcase you can carry without effort is light: \"leggera\". \"pesante\" means heavy, the opposite.",
+			"de": "Ein Koffer, den man mühelos tragen kann, ist leicht: „leggera“. „pesante“ heißt „schwer“, das Gegenteil."
+		},
+		"tests": {
+			"word": {
+				"form": "leggero"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0072",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Il bagaglio a mano non può superare un （　　） di otto chili.",
+		"choices": [
+			"peso",
+			"posto",
+			"passo"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Kilos measure weight: \"peso\". \"passo\" is a step.",
+			"de": "Kilo messen das Gewicht: „peso“. „passo“ ist ein Schritt."
+		},
+		"tests": {
+			"word": {
+				"form": "peso"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0073",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Per fortuna l'incidente non è stato （　　）: la macchina ha solo un piccolo danno.",
+		"choices": [
+			"grave",
+			"puntuale",
+			"sincero"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "An accident with only a small damage was not serious: \"grave\". \"sincero\" means sincere.",
+			"de": "Ein Unfall mit nur einem kleinen Schaden war nicht schlimm: „grave“ (schwer, ernst). „sincero“ bedeutet „ehrlich“."
+		},
+		"tests": {
+			"word": {
+				"form": "grave"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0074",
+		"section": "vocab",
+		"type": "context",
+		"stem": "È （　　） chiamare l'ufficio adesso: è chiuso fino a lunedì.",
+		"choices": [
+			"inutile",
+			"utile",
+			"urgente"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "If the office is closed, calling is pointless: \"inutile\". \"utile\" (useful) says the opposite.",
+			"de": "Wenn das Büro zu ist, ist Anrufen sinnlos: „inutile“. „utile“ (nützlich) sagt das Gegenteil."
+		},
+		"tests": {
+			"word": {
+				"form": "inutile"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0075",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Puoi （　　） gratis l'app del museo dal sito.",
+		"choices": [
+			"guarire",
+			"scaricare",
+			"caricare"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "You download an app from a website: \"scaricare\". \"caricare\" means to load or upload.",
+			"de": "Eine App lädt man von einer Website herunter: „scaricare“. „caricare“ heißt „laden, hochladen“."
+		},
+		"tests": {
+			"word": {
+				"form": "scaricare"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0076",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Sono stata malata una settimana e ora devo （　　） le lezioni perse.",
+		"choices": [
+			"rifiutare",
+			"rompere",
+			"recuperare"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "You catch up on missed lessons: \"recuperare\". \"rompere\" means to break.",
+			"de": "Verpassten Unterricht holt man nach: „recuperare“. „rompere“ heißt „zerbrechen“."
+		},
+		"tests": {
+			"word": {
+				"form": "recuperare"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0077",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Stasera in riunione dobbiamo （　　） del nuovo orario dei negozi.",
+		"choices": [
+			"ridere",
+			"sognare",
+			"discutere"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "At a meeting you talk about a topic: \"discutere di\". \"ridere di\" means to laugh at, and \"sognare di\" to dream of.",
+			"de": "In einer Sitzung bespricht man ein Thema: „discutere di“. „ridere di“ heißt „lachen über“, „sognare di“ „träumen von“."
+		},
+		"tests": {
+			"word": {
+				"form": "discutere"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0078",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Siamo in quattro: （　　） la torta in quattro pezzi uguali.",
+		"choices": [
+			"dividiamo",
+			"copriamo",
+			"riempiamo"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Cutting a cake into four pieces is \"dividere\" (to divide). \"riempiamo\" means we fill.",
+			"de": "Einen Kuchen in vier Stücke teilen heißt „dividere“. „riempiamo“ bedeutet „wir füllen“."
+		},
+		"tests": {
+			"word": {
+				"form": "dividere"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0079",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Questa app è molto （　　） per trovare parcheggio in centro.",
+		"choices": [
+			"utile",
+			"gentile",
+			"onesto"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "An app that helps you is useful: \"utile\". \"gentile\" (kind) and \"onesto\" (honest) describe people.",
+			"de": "Eine App, die hilft, ist nützlich: „utile“. „gentile“ (freundlich) und „onesto“ (ehrlich) beschreiben Menschen."
+		},
+		"tests": {
+			"word": {
+				"form": "utile"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0080",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Nella residenza universitaria, Mihaela （　　） la cucina con altre cinque ragazze.",
+		"choices": [
+			"conserva",
+			"condivide",
+			"consegna"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Using a kitchen together with others is \"condividere\" (to share). \"conserva\" means keeps.",
+			"de": "Eine Küche mit anderen gemeinsam nutzen heißt „condividere“ (teilen). „conserva“ bedeutet „bewahrt auf“."
+		},
+		"tests": {
+			"word": {
+				"form": "condividere"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0081",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Per chiamare l'ascensore basta （　　） il bottone verde.",
+		"choices": [
+			"prestare",
+			"premere",
+			"piegare"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "You press a button: \"premere\". \"piegare\" means to fold, \"prestare\" to lend.",
+			"de": "Einen Knopf drückt man: „premere“. „piegare“ heißt „falten“, „prestare“ „leihen“."
+		},
+		"tests": {
+			"word": {
+				"form": "premere"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0082",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Le istruzioni della stampante sono troppo （　　）: non capisco niente.",
+		"choices": [
+			"comode",
+			"morbide",
+			"complicate"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Instructions you cannot understand are complicated: \"complicate\". \"comode\" means comfortable.",
+			"de": "Eine Anleitung, die man nicht versteht, ist kompliziert: „complicate“. „comode“ bedeutet „bequem“."
+		},
+		"tests": {
+			"word": {
+				"form": "complicato"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0083",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Il Comune ha accettato la nostra （　　） di usare la sala per un concerto.",
+		"choices": [
+			"risposta",
+			"richiesta",
+			"ricerca"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "You ask the town hall for the room, so it is a request: \"richiesta\". \"ricerca\" is research.",
+			"de": "Man bittet die Gemeinde um den Saal, das ist ein Antrag: „richiesta“. „ricerca“ ist Forschung."
+		},
+		"tests": {
+			"word": {
+				"form": "richiesta"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0084",
+		"section": "vocab",
+		"type": "context",
+		"stem": "L'appartamento è luminoso e vicino alla metro; （　　） ha un bel terrazzo.",
+		"choices": [
+			"inoltre",
+			"invece",
+			"altrimenti"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"inoltre\" (moreover) adds another good point. \"invece\" would show a contrast.",
+			"de": "„inoltre“ (außerdem) fügt einen weiteren Vorteil hinzu. „invece“ würde einen Gegensatz zeigen."
+		},
+		"tests": {
+			"word": {
+				"form": "inoltre"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0085",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Mio zio è molto （　　）: ogni volta che viene a trovarci porta dei regali per tutti.",
+		"choices": [
+			"generoso",
+			"nervoso",
+			"pericoloso"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Someone who brings presents for everyone is generous: \"generoso\". \"nervoso\" means nervous.",
+			"de": "Wer allen Geschenke mitbringt, ist großzügig: „generoso“. „nervoso“ bedeutet „nervös“."
+		},
+		"tests": {
+			"word": {
+				"form": "generoso"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0086",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Durante la visita a Mantova, una （　　） ci ha spiegato la storia del palazzo.",
+		"choices": [
+			"guida",
+			"fila",
+			"firma"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "The person who explains things on a tour is a guide: \"guida\". \"fila\" is a queue.",
+			"de": "Die Person, die bei einer Besichtigung erklärt, ist eine Führerin: „guida“. „fila“ ist eine Schlange."
+		},
+		"tests": {
+			"word": {
+				"form": "guida"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0087",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Il prezzo della camera （　　） anche la colazione.",
+		"choices": [
+			"comprende",
+			"sospende",
+			"sorprende"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"comprendere\" here means to include: breakfast is in the price. \"sorprende\" means surprises.",
+			"de": "„comprendere“ bedeutet hier „einschließen“: Das Frühstück ist im Preis. „sorprende“ heißt „überrascht“."
+		},
+		"tests": {
+			"word": {
+				"form": "comprendere"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0088",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Puoi （　　） la musica? Sto cercando di studiare.",
+		"choices": [
+			"aumentare",
+			"avvisare",
+			"abbassare"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "To study in peace you turn the music down: \"abbassare\". \"avvisare\" means to inform.",
+			"de": "Zum Lernen dreht man die Musik leiser: „abbassare“. „avvisare“ heißt „benachrichtigen“."
+		},
+		"tests": {
+			"word": {
+				"form": "abbassare"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0089",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ho letto un （　　） sul giornale: cercano un cuoco per un ristorante a Rimini.",
+		"choices": [
+			"annuncio",
+			"abbraccio",
+			"augurio"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "A job offer in the paper is an ad: \"annuncio\". \"augurio\" is a wish, \"abbraccio\" a hug.",
+			"de": "Ein Stellenangebot in der Zeitung ist eine Anzeige: „annuncio“. „augurio“ ist ein Wunsch, „abbraccio“ eine Umarmung."
+		},
+		"tests": {
+			"word": {
+				"form": "annuncio"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0090",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Lascio le chiavi di casa a Chiara perché ho molta （　　） in lei.",
+		"choices": [
+			"fiducia",
+			"paura",
+			"pazienza"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"avere fiducia in qualcuno\" means to trust someone. \"paura\" is fear.",
+			"de": "„avere fiducia in qualcuno“ heißt „jemandem vertrauen“. „paura“ ist Angst."
+		},
+		"tests": {
+			"word": {
+				"form": "fiducia"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0091",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ti （　　） buona fortuna per il colloquio di domani!",
+		"choices": [
+			"presento",
+			"auguro",
+			"permetto"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "You wish someone good luck: \"augurare\". \"presento\" means I introduce.",
+			"de": "Viel Glück wünscht man: „augurare“. „presento“ heißt „ich stelle vor“."
+		},
+		"tests": {
+			"word": {
+				"form": "augurare"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0092",
+		"section": "vocab",
+		"type": "context",
+		"stem": "La segreteria （　　） gli studenti che la lezione di lunedì è annullata.",
+		"choices": [
+			"invita",
+			"interrompe",
+			"informa"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"informare qualcuno che\" means to let someone know that. \"invita\" means invites.",
+			"de": "„informare qualcuno che“ heißt „jemanden darüber informieren, dass“. „invita“ bedeutet „lädt ein“."
+		},
+		"tests": {
+			"word": {
+				"form": "informare"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0093",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Facciamo una （　　） di dieci minuti e poi continuiamo la riunione.",
+		"choices": [
+			"pausa",
+			"posta",
+			"pena"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Ten minutes off before going on is a break: \"pausa\". \"posta\" is mail.",
+			"de": "Zehn Minuten Unterbrechung sind eine Pause: „pausa“. „posta“ ist die Post."
+		},
+		"tests": {
+			"word": {
+				"form": "pausa"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0094",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Natasha （　　） un corso di ceramica il martedì sera.",
+		"choices": [
+			"festeggia",
+			"frequenta",
+			"fornisce"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "You attend a course: \"frequentare un corso\". \"fornisce\" means supplies.",
+			"de": "Einen Kurs besucht man: „frequentare un corso“. „fornisce“ bedeutet „liefert“."
+		},
+		"tests": {
+			"word": {
+				"form": "frequentare"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0095",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Non abbiamo abbastanza sedie per tutti: la （　　） è chiederne qualcuna ai vicini.",
+		"choices": [
+			"soluzione",
+			"sezione",
+			"sicurezza"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Asking the neighbours solves the problem: \"soluzione\". \"sezione\" is a section.",
+			"de": "Die Nachbarn zu fragen löst das Problem: „soluzione“ (Lösung). „sezione“ ist ein Abschnitt."
+		},
+		"tests": {
+			"word": {
+				"form": "soluzione"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0096",
+		"section": "vocab",
+		"type": "context",
+		"stem": "La pioggia di ieri ha （　　） la nostra grigliata in campagna.",
+		"choices": [
+			"rovinato",
+			"guadagnato",
+			"scaricato"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Rain spoils a barbecue: \"rovinato\". \"guadagnato\" means earned.",
+			"de": "Regen verdirbt ein Grillfest: „rovinato“. „guadagnato“ bedeutet „verdient“."
+		},
+		"tests": {
+			"word": {
+				"form": "rovinare"
+			}
+		}
+	}
+]

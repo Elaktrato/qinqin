@@ -1,0 +1,2018 @@
+[
+	{
+		"id": "b2-context-0001",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Da quando lavora da casa, Gianluca ha preso l'（　　） di fare una passeggiata dopo pranzo.",
+		"choices": [
+			"ambizione",
+			"impressione",
+			"abitudine"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "“abitudine” (habit) fits: you “take up the habit” of doing something regularly. “ambizione” means ambition, “impressione” impression.",
+			"de": "„abitudine“ (Gewohnheit) passt: „prendere l'abitudine di“ heißt, sich etwas regelmäßig angewöhnen. „ambizione“ bedeutet Ehrgeiz, „impressione“ Eindruck."
+		},
+		"tests": {
+			"word": {
+				"form": "abitudine"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0002",
+		"section": "vocab",
+		"type": "context",
+		"stem": "La prima domenica del mese il museo civico è gratuito, e Ilaria ne ha （　　） per portarci i nipoti.",
+		"choices": [
+			"discusso",
+			"dubitato",
+			"approfittato"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "“approfittato” (taken advantage) fits: she made use of the free entry (“approfittarne” = to take advantage of it). “dubitato” means doubted, “discusso” discussed.",
+			"de": "„approfittato“ (genutzt) passt: sie hat den freien Eintritt ausgenutzt („approfittarne“ = etwas nutzen). „dubitato“ bedeutet bezweifelt, „discusso“ diskutiert."
+		},
+		"tests": {
+			"word": {
+				"form": "approfittare"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0003",
+		"section": "vocab",
+		"type": "context",
+		"stem": "A: Posso offrirLe qualcosa da bere?\nB: （　　） volentieri un bicchiere d'acqua, grazie.",
+		"choices": [
+			"Ospiterei",
+			"Gradirei",
+			"Rifiuterei"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "“Gradirei” (I would like) fits: it is the polite way to accept an offer. “Ospiterei” means I would host, “Rifiuterei” I would refuse.",
+			"de": "„Gradirei“ (ich hätte gern) passt: so nimmt man höflich ein Angebot an. „Ospiterei“ bedeutet ich würde beherbergen, „Rifiuterei“ ich würde ablehnen."
+		},
+		"tests": {
+			"word": {
+				"form": "gradire"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0004",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Oggi il capo è di ottimo （　　）: ha persino offerto il caffè a tutto l'ufficio.",
+		"choices": [
+			"carattere",
+			"umore",
+			"gusto"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "“umore” (mood) fits: “oggi” shows a passing state, and “essere di ottimo umore” means to be in a very good mood. “carattere” means character, “gusto” taste.",
+			"de": "„umore“ (Laune) passt: „oggi“ zeigt einen vorübergehenden Zustand; „di ottimo umore“ heißt „bester Laune“. „carattere“ bedeutet Charakter, „gusto“ Geschmack."
+		},
+		"tests": {
+			"word": {
+				"form": "umore"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0005",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Il （　　） della maratona di quest'anno passa per il centro storico e finisce in piazza Maggiore.",
+		"choices": [
+			"percorso",
+			"traguardo",
+			"pubblico"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "“percorso” (route) fits: only a route can pass through the centre and end in a square. “traguardo” means finishing line, “pubblico” audience.",
+			"de": "„percorso“ (Strecke) passt: nur eine Strecke kann durch die Altstadt führen und auf einem Platz enden. „traguardo“ bedeutet Ziellinie, „pubblico“ Publikum."
+		},
+		"tests": {
+			"word": {
+				"form": "percorso"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0006",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Questa maglia è di lana molto （　　）: va lavata a mano in acqua fredda.",
+		"choices": [
+			"economica",
+			"delicata",
+			"robusta"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "“delicata” (delicate) fits: delicate wool is the reason for washing it by hand in cold water. “robusta” means sturdy, “economica” cheap.",
+			"de": "„delicata“ (empfindlich) passt: empfindliche Wolle ist der Grund, sie kalt von Hand zu waschen. „robusta“ bedeutet robust, „economica“ billig."
+		},
+		"tests": {
+			"word": {
+				"form": "delicato"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0007",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Il corriere ha provato a consegnarci il （　　）, ma non c'era nessuno e l'ha lasciato al vicino.",
+		"choices": [
+			"viaggio",
+			"conto",
+			"pacco"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "“pacco” (parcel) fits: a courier delivers parcels. “conto” means bill, “viaggio” journey.",
+			"de": "„pacco“ (Paket) passt: ein Kurier liefert Pakete aus. „conto“ bedeutet Rechnung, „viaggio“ Reise."
+		},
+		"tests": {
+			"word": {
+				"form": "pacco"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0008",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Leocadia （　　） moltissimo a sua nonna: hanno gli stessi occhi e lo stesso sorriso.",
+		"choices": [
+			"assiste",
+			"appartiene",
+			"somiglia"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "“somiglia” (looks like) fits: the same eyes and smile show that she resembles her grandmother. “appartiene” means belongs, “assiste” attends.",
+			"de": "„somiglia“ (ähnelt) passt: gleiche Augen und gleiches Lächeln zeigen, dass sie der Großmutter ähnelt. „appartiene“ bedeutet gehört, „assiste“ nimmt teil."
+		},
+		"tests": {
+			"word": {
+				"form": "somigliare"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0009",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Per riparare il tetto ci hanno chiesto una （　　） enorme, quindi chiederemo un altro preventivo.",
+		"choices": [
+			"distanza",
+			"pazienza",
+			"cifra"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "“cifra” (sum of money) fits: a huge sum is why they will ask for another quote. “distanza” means distance, “pazienza” patience.",
+			"de": "„cifra“ (Summe) passt: eine riesige Summe ist der Grund für einen weiteren Kostenvoranschlag. „distanza“ bedeutet Entfernung, „pazienza“ Geduld."
+		},
+		"tests": {
+			"word": {
+				"form": "cifra"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0010",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Durante la videochiamata il （　　） a internet si è interrotto due volte.",
+		"choices": [
+			"comportamento",
+			"collegamento",
+			"cambiamento"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "“collegamento” (connection) fits: an internet connection can break off during a video call. “comportamento” means behaviour, “cambiamento” change.",
+			"de": "„collegamento“ (Verbindung) passt: eine Internetverbindung kann bei einem Videoanruf abbrechen. „comportamento“ bedeutet Verhalten, „cambiamento“ Veränderung."
+		},
+		"tests": {
+			"word": {
+				"form": "collegamento"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0011",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Se vuoi correre la mezza maratona a ottobre, devi cominciare l'（　　） già adesso.",
+		"choices": [
+			"argomento",
+			"arredamento",
+			"allenamento"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "“allenamento” (training) fits: you have to start training early for a race. “arredamento” means furnishing, “argomento” topic.",
+			"de": "„allenamento“ (Training) passt: für einen Lauf muss man früh mit dem Training beginnen. „arredamento“ bedeutet Einrichtung, „argomento“ Thema."
+		},
+		"tests": {
+			"word": {
+				"form": "allenamento"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0012",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Il telefono ha （　　） proprio mentre stavo entrando in riunione.",
+		"choices": [
+			"squillato",
+			"gridato",
+			"bussato"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "“squillato” (rung) fits: a phone rings. “bussato” means knocked, “gridato” shouted.",
+			"de": "„squillato“ (geklingelt) passt: ein Telefon klingelt. „bussato“ bedeutet geklopft, „gridato“ geschrien."
+		},
+		"tests": {
+			"word": {
+				"form": "squillare"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0013",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ogni sabato mattina Nabil fa il （　　） in una mensa per persone senza casa.",
+		"choices": [
+			"volontario",
+			"viaggiatore",
+			"vincitore"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "“volontario” (volunteer) fits: “fare il volontario” means doing unpaid work to help others. “vincitore” means winner, “viaggiatore” traveller.",
+			"de": "„volontario“ (Ehrenamtlicher) passt: „fare il volontario“ heißt ehrenamtlich helfen. „vincitore“ bedeutet Sieger, „viaggiatore“ Reisender."
+		},
+		"tests": {
+			"word": {
+				"form": "volontario"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0014",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Quindici euro per un semplice panino? Mi sembra davvero （　　）!",
+		"choices": [
+			"leggero",
+			"gratuito",
+			"esagerato"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "“esagerato” (excessive) fits: the surprised question shows the price is too high. “gratuito” means free, “leggero” light.",
+			"de": "„esagerato“ (übertrieben) passt: die erstaunte Frage zeigt, dass der Preis zu hoch ist. „gratuito“ bedeutet kostenlos, „leggero“ leicht."
+		},
+		"tests": {
+			"word": {
+				"form": "esagerato"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0015",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Il treno delle 8 è stato cancellato e l'unica （　　） è prendere il pullman delle 9.",
+		"choices": [
+			"ricevuta",
+			"alternativa",
+			"eccezione"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "“alternativa” (alternative) fits: the coach is the other possible choice when the train is cancelled. “eccezione” means exception, “ricevuta” receipt.",
+			"de": "„alternativa“ (Alternative) passt: der Bus ist die andere Möglichkeit, wenn der Zug ausfällt. „eccezione“ bedeutet Ausnahme, „ricevuta“ Quittung."
+		},
+		"tests": {
+			"word": {
+				"form": "alternativa"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0016",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Per la notte di Ferragosto il museo resterà aperto fino a mezzanotte, in via （　　）.",
+		"choices": [
+			"normale",
+			"eccezionale",
+			"abituale"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "“eccezionale” (exceptional) fits: “in via eccezionale” means as an exception, only this once. “normale” means normal, “abituale” usual.",
+			"de": "„eccezionale“ (ausnahmsweise) passt: „in via eccezionale“ heißt „ausnahmsweise“, nur dieses eine Mal. „normale“ bedeutet normal, „abituale“ gewöhnlich."
+		},
+		"tests": {
+			"word": {
+				"form": "eccezionale"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0017",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ho fatto cadere il caffè sulla camicia bianca e adesso c'è una （　　） enorme.",
+		"choices": [
+			"piega",
+			"tasca",
+			"macchia"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "“macchia” (stain) fits: spilt coffee leaves a stain. “tasca” means pocket, “piega” crease.",
+			"de": "„macchia“ (Fleck) passt: verschütteter Kaffee hinterlässt einen Fleck. „tasca“ bedeutet Tasche, „piega“ Falte."
+		},
+		"tests": {
+			"word": {
+				"form": "macchia"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0018",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Il cliente era molto （　　） del lavoro e ci ha lasciato una recensione a cinque stelle.",
+		"choices": [
+			"deluso",
+			"soddisfatto",
+			"preoccupato"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "“soddisfatto” (satisfied) fits: a five-star review shows that he was satisfied. “deluso” means disappointed, “preoccupato” worried.",
+			"de": "„soddisfatto“ (zufrieden) passt: eine Fünf-Sterne-Bewertung zeigt, dass er zufrieden war. „deluso“ bedeutet enttäuscht, „preoccupato“ besorgt."
+		},
+		"tests": {
+			"word": {
+				"form": "soddisfatto"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0019",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Dopo la prenotazione riceverà un'e-mail di （　　） con il numero della camera.",
+		"choices": [
+			"conferma",
+			"consegna",
+			"ricerca"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "“conferma” (confirmation) fits: after booking you get a confirmation e-mail. “ricerca” means search, “consegna” delivery.",
+			"de": "„conferma“ (Bestätigung) passt: nach einer Buchung bekommt man eine Bestätigungsmail. „ricerca“ bedeutet Suche, „consegna“ Lieferung."
+		},
+		"tests": {
+			"word": {
+				"form": "conferma"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0020",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Il negozio apre alle 11 il lunedì perché arriva la （　　） nuova e bisogna sistemarla sugli scaffali.",
+		"choices": [
+			"moda",
+			"merce",
+			"folla"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "“merce” (goods) fits: goods are delivered and put on the shelves. “folla” means crowd, “moda” fashion.",
+			"de": "„merce“ (Ware) passt: Ware wird geliefert und in die Regale geräumt. „folla“ bedeutet Menschenmenge, „moda“ Mode."
+		},
+		"tests": {
+			"word": {
+				"form": "merce"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0021",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Il convegno si （　　） nella sala grande al secondo piano del municipio.",
+		"choices": [
+			"svolgerà",
+			"scioglierà",
+			"volterà"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "“svolgerà” (will take place) fits: “svolgersi” means an event takes place somewhere. “scioglierà” means will melt, “volterà” will turn round.",
+			"de": "„svolgerà“ (wird stattfinden) passt: „svolgersi“ heißt, dass eine Veranstaltung irgendwo stattfindet. „scioglierà“ bedeutet wird schmelzen, „volterà“ wird sich umdrehen."
+		},
+		"tests": {
+			"word": {
+				"form": "svolgere"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0022",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Durante il festival del cinema gli attori （　　） in un albergo vicino alla stazione, pagato dagli organizzatori.",
+		"choices": [
+			"alloggeranno",
+			"traslocheranno",
+			"atterreranno"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "“alloggeranno” (will stay) fits: “alloggiare” means to stay somewhere for a while. “traslocheranno” means will move house, “atterreranno” will land.",
+			"de": "„alloggeranno“ (werden übernachten) passt: „alloggiare“ heißt, irgendwo untergebracht sein. „traslocheranno“ bedeutet werden umziehen, „atterreranno“ werden landen."
+		},
+		"tests": {
+			"word": {
+				"form": "alloggiare"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0023",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Chi possiede un'auto deve pagare ogni anno una （　　） alla Regione, il cosiddetto bollo.",
+		"choices": [
+			"tassa",
+			"mancia",
+			"multa"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "“tassa” (tax) fits: the yearly “bollo” is a tax paid to the region. “multa” means fine, “mancia” tip.",
+			"de": "„tassa“ (Steuer) passt: der jährliche „bollo“ ist eine Steuer an die Region. „multa“ bedeutet Strafzettel, „mancia“ Trinkgeld."
+		},
+		"tests": {
+			"word": {
+				"form": "tassa"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0024",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Si prega di non （　　） l'autista durante la guida.",
+		"choices": [
+			"dimostrare",
+			"distribuire",
+			"distrarre"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "“distrarre” (distract) fits: you must not take the driver's attention off the road. “dimostrare” means show, “distribuire” hand out.",
+			"de": "„distrarre“ (ablenken) passt: man darf den Fahrer nicht vom Verkehr ablenken. „dimostrare“ bedeutet beweisen, „distribuire“ verteilen."
+		},
+		"tests": {
+			"word": {
+				"form": "distrarre"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0025",
+		"section": "vocab",
+		"type": "context",
+		"stem": "La febbre e il mal di gola sono spesso i primi （　　） dell'influenza.",
+		"choices": [
+			"rimedi",
+			"sintomi",
+			"farmaci"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "“sintomi” (symptoms) fits: fever and a sore throat are signs of the flu. “rimedi” means remedies, “farmaci” medicines.",
+			"de": "„sintomi“ (Symptome) passt: Fieber und Halsschmerzen sind Anzeichen der Grippe. „rimedi“ bedeutet Hausmittel, „farmaci“ Medikamente."
+		},
+		"tests": {
+			"word": {
+				"form": "sintomo"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0026",
+		"section": "vocab",
+		"type": "context",
+		"stem": "（　　）, altrimenti perdiamo l'ultimo autobus!",
+		"choices": [
+			"Sbrighiamoci",
+			"Calmiamoci",
+			"Fermiamoci"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "“Sbrighiamoci” (let us hurry) fits: you hurry so as not to miss the bus. “Calmiamoci” means let us calm down, “Fermiamoci” let us stop.",
+			"de": "„Sbrighiamoci“ (beeilen wir uns) passt: man beeilt sich, um den Bus nicht zu verpassen. „Calmiamoci“ bedeutet beruhigen wir uns, „Fermiamoci“ bleiben wir stehen."
+		},
+		"tests": {
+			"word": {
+				"form": "sbrigarsi"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0027",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Prima di accettare l'offerta di lavoro, Sofia vuole （　　） bene tutti i vantaggi e gli svantaggi.",
+		"choices": [
+			"ignorare",
+			"valutare",
+			"nascondere"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "“valutare” (weigh up) fits: before a decision you weigh up the pros and cons. “ignorare” means ignore, “nascondere” hide.",
+			"de": "„valutare“ (abwägen) passt: vor einer Entscheidung wägt man Vor- und Nachteile ab. „ignorare“ bedeutet ignorieren, „nascondere“ verstecken."
+		},
+		"tests": {
+			"word": {
+				"form": "valutare"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0028",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Per iscriversi al corso di ceramica bisogna compilare questo （　　） e firmarlo in fondo.",
+		"choices": [
+			"modulo",
+			"volantino",
+			"biglietto"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "“modulo” (form) fits: you fill in and sign a form. “volantino” means leaflet, “biglietto” ticket.",
+			"de": "„modulo“ (Formular) passt: ein Formular füllt man aus und unterschreibt es. „volantino“ bedeutet Flyer, „biglietto“ Fahrkarte."
+		},
+		"tests": {
+			"word": {
+				"form": "modulo"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0029",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Quando Federica ha ricevuto il diploma, i suoi genitori la guardavano pieni di （　　）.",
+		"choices": [
+			"rimorso",
+			"noia",
+			"orgoglio"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "“orgoglio” (pride) fits: parents are proud at a graduation. “rimorso” means remorse, “noia” boredom.",
+			"de": "„orgoglio“ (Stolz) passt: Eltern sind bei einem Abschluss stolz. „rimorso“ bedeutet Reue, „noia“ Langeweile."
+		},
+		"tests": {
+			"word": {
+				"form": "orgoglio"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0030",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Mi ha （　　） la sua gentilezza: non pensavo che un vicino così riservato mi avrebbe aiutato a traslocare.",
+		"choices": [
+			"stupito",
+			"annoiato",
+			"offeso"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "“stupito” (amazed) fits: “non pensavo” shows that the kindness was a surprise. “annoiato” means bored, “offeso” offended.",
+			"de": "„stupito“ (erstaunt) passt: „non pensavo“ zeigt, dass die Freundlichkeit überraschend war. „annoiato“ bedeutet gelangweilt, „offeso“ beleidigt."
+		},
+		"tests": {
+			"word": {
+				"form": "stupire"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0031",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Chiara （　　） alzarsi presto, per questo ha scelto un lavoro con il turno del pomeriggio.",
+		"choices": [
+			"detesta",
+			"adora",
+			"preferisce"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "“detesta” (hates) fits: she chose the afternoon shift because she hates getting up early. “adora” means loves, “preferisce” prefers.",
+			"de": "„detesta“ (hasst) passt: sie hat die Nachmittagsschicht gewählt, weil sie frühes Aufstehen hasst. „adora“ bedeutet liebt, „preferisce“ bevorzugt."
+		},
+		"tests": {
+			"word": {
+				"form": "detestare"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0032",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Il sabato mattina facciamo le （　　） di casa, così il pomeriggio siamo liberi.",
+		"choices": [
+			"pulizie",
+			"domande",
+			"visite"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "“pulizie” (cleaning) fits: “fare le pulizie” means to clean the house. “visite” means visits, “domande” questions.",
+			"de": "„pulizie“ (Hausputz) passt: „fare le pulizie“ heißt putzen. „visite“ bedeutet Besuche, „domande“ Fragen."
+		},
+		"tests": {
+			"word": {
+				"form": "pulizia"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0033",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Con il poco tempo che ho, la mia （　　） adesso è finire la tesi; il resto può aspettare.",
+		"choices": [
+			"pubblicità",
+			"curiosità",
+			"priorità"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "“priorità” (priority) fits: “il resto può aspettare” shows the thesis comes first. “pubblicità” means advertising, “curiosità” curiosity.",
+			"de": "„priorità“ (Priorität) passt: „il resto può aspettare“ zeigt, dass die Arbeit Vorrang hat. „pubblicità“ bedeutet Werbung, „curiosità“ Neugier."
+		},
+		"tests": {
+			"word": {
+				"form": "priorità"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0034",
+		"section": "vocab",
+		"type": "context",
+		"stem": "La stampante dell'ufficio è rotta, quindi oggi non posso （　　） i documenti per la riunione.",
+		"choices": [
+			"scaldare",
+			"stampare",
+			"pesare"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "“stampare” (print) fits: a printer is needed to print. “pesare” means weigh, “scaldare” warm up.",
+			"de": "„stampare“ (drucken) passt: zum Drucken braucht man einen Drucker. „pesare“ bedeutet wiegen, „scaldare“ aufwärmen."
+		},
+		"tests": {
+			"word": {
+				"form": "stampare"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0035",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Il vigile ha annotato il numero di （　　） dell'auto parcheggiata davanti al passo carrabile.",
+		"choices": [
+			"tessera",
+			"patente",
+			"targa"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "“targa” (number plate) fits: a car is identified by its number plate. “tessera” means membership card, “patente” driving licence.",
+			"de": "„targa“ (Nummernschild) passt: ein Auto erkennt man am Kennzeichen. „tessera“ bedeutet Ausweiskarte, „patente“ Führerschein."
+		},
+		"tests": {
+			"word": {
+				"form": "targa"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0036",
+		"section": "vocab",
+		"type": "context",
+		"stem": "In primavera abbiamo （　　） due giovani alberi di limone nel giardino dietro casa.",
+		"choices": [
+			"spremuto",
+			"piantato",
+			"assaggiato"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "“piantato” (planted) fits: you plant young trees in a garden. “spremuto” means squeezed, “assaggiato” tasted.",
+			"de": "„piantato“ (gepflanzt) passt: junge Bäume pflanzt man in den Garten. „spremuto“ bedeutet ausgepresst, „assaggiato“ probiert."
+		},
+		"tests": {
+			"word": {
+				"form": "piantare"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0037",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Aurora e Bianca sono gemelle e anche gli insegnanti le （　　） spesso.",
+		"choices": [
+			"invidiano",
+			"ospitano",
+			"confondono"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "“confondono” (mix up) fits: twins are often mixed up. “ospitano” means host, “invidiano” envy.",
+			"de": "„confondono“ (verwechseln) passt: Zwillinge werden oft verwechselt. „ospitano“ bedeutet beherbergen, „invidiano“ beneiden."
+		},
+		"tests": {
+			"word": {
+				"form": "confondere"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0038",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Scusa, non l'ho fatto （　　）: ho urtato il vaso senza vedere che era sul bordo.",
+		"choices": [
+			"presto",
+			"apposta",
+			"volentieri"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "“apposta” (on purpose) fits: he apologises because it was not intentional. “volentieri” means gladly, “presto” early.",
+			"de": "„apposta“ (absichtlich) passt: er entschuldigt sich, weil es keine Absicht war. „volentieri“ bedeutet gern, „presto“ früh."
+		},
+		"tests": {
+			"word": {
+				"form": "apposta"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0039",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Dopo una salita di tre ore siamo arrivati al rifugio con molta （　　）, ma il panorama valeva la pena.",
+		"choices": [
+			"fatica",
+			"fiducia",
+			"calma"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "“fatica” (effort) fits: a three-hour climb is tiring, and “ma” contrasts it with the view. “fiducia” means trust, “calma” calm.",
+			"de": "„fatica“ (Mühe) passt: ein dreistündiger Aufstieg ist anstrengend, „ma“ stellt ihn dem Ausblick gegenüber. „fiducia“ bedeutet Vertrauen, „calma“ Ruhe."
+		},
+		"tests": {
+			"word": {
+				"form": "fatica"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0040",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Per l'anniversario di （　　）, Paolo e Mirela torneranno a Taormina, dove si sono sposati.",
+		"choices": [
+			"laurea",
+			"nozze",
+			"nascita"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "“nozze” (wedding) fits: they married there, so it is their wedding anniversary. “nascita” means birth, “laurea” graduation.",
+			"de": "„nozze“ (Hochzeit) passt: sie haben dort geheiratet, also ist es ihr Hochzeitstag. „nascita“ bedeutet Geburt, „laurea“ Studienabschluss."
+		},
+		"tests": {
+			"word": {
+				"form": "nozze"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0041",
+		"section": "vocab",
+		"type": "context",
+		"stem": "L'（　　） preside della scuola andrà in pensione a giugno, e a settembre ne arriverà uno nuovo.",
+		"choices": [
+			"eventuale",
+			"attuale",
+			"antico"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "“attuale” (current) fits: the head teacher in office now will retire. “antico” means ancient, “eventuale” possible.",
+			"de": "„attuale“ (jetzige) passt: der Schulleiter, der jetzt im Amt ist, geht in Rente. „antico“ bedeutet antike, „eventuale“ eventuelle."
+		},
+		"tests": {
+			"word": {
+				"form": "attuale"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0042",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Il mio cognome è Nguyen ed è difficile da （　　）: anche qui in Italia lo dicono quasi sempre male.",
+		"choices": [
+			"pronunciare",
+			"firmare",
+			"tradurre"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "“pronunciare” (pronounce) fits: “lo dicono male” is about how the name is spoken. “tradurre” means translate, “firmare” sign.",
+			"de": "„pronunciare“ (aussprechen) passt: „lo dicono male“ betrifft die Aussprache des Namens. „tradurre“ bedeutet übersetzen, „firmare“ unterschreiben."
+		},
+		"tests": {
+			"word": {
+				"form": "pronunciare"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0043",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Per （　　） la lavatrice basta tenere premuto il pulsante verde per tre secondi.",
+		"choices": [
+			"svuotare",
+			"asciugare",
+			"avviare"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "“avviare” (start) fits: pressing the button starts the machine. “asciugare” means dry, “svuotare” empty.",
+			"de": "„avviare“ (starten) passt: mit dem Knopf startet man die Maschine. „asciugare“ bedeutet trocknen, „svuotare“ ausleeren."
+		},
+		"tests": {
+			"word": {
+				"form": "avviare"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0044",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Nel nostro quartiere la （　　） della carta passa il martedì sera, quindi i bidoni vanno messi fuori prima.",
+		"choices": [
+			"consegna",
+			"raccolta",
+			"ricevuta"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "“raccolta” (collection) fits: the waste paper is collected from the bins. “consegna” means delivery, “ricevuta” receipt.",
+			"de": "„raccolta“ (Abholung) passt: das Altpapier wird aus den Tonnen abgeholt. „consegna“ bedeutet Lieferung, „ricevuta“ Quittung."
+		},
+		"tests": {
+			"word": {
+				"form": "raccolta"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0045",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Non puoi （　　） che io finisca tutto entro stasera: mi hai dato il lavoro solo un'ora fa.",
+		"choices": [
+			"dubitare",
+			"pretendere",
+			"temere"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "“pretendere” (demand) fits: it is unfair to demand so much in one hour. “dubitare” means doubt, “temere” fear.",
+			"de": "„pretendere“ (verlangen) passt: es ist unfair, so viel in einer Stunde zu verlangen. „dubitare“ bedeutet bezweifeln, „temere“ befürchten."
+		},
+		"tests": {
+			"word": {
+				"form": "pretendere"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0046",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Il bambino ha （　　） il bicchiere di succo sulla tovaglia nuova, che adesso è tutta macchiata.",
+		"choices": [
+			"asciugato",
+			"rovesciato",
+			"riempito"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "“rovesciato” (knocked over) fits: the tablecloth is stained because the glass fell over. “riempito” means filled, “asciugato” dried.",
+			"de": "„rovesciato“ (umgestoßen) passt: die Tischdecke ist fleckig, weil das Glas umgekippt ist. „riempito“ bedeutet gefüllt, „asciugato“ abgetrocknet."
+		},
+		"tests": {
+			"word": {
+				"form": "rovesciare"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0047",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Che Duccio non avesse studiato era （　　）: non ha saputo rispondere a nessuna domanda.",
+		"choices": [
+			"vietato",
+			"gratuito",
+			"evidente"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "“evidente” (obvious) fits: not answering a single question made it clear to everyone. “vietato” means forbidden, “gratuito” free.",
+			"de": "„evidente“ (offensichtlich) passt: dass er keine einzige Frage beantworten konnte, machte es für alle klar. „vietato“ bedeutet verboten, „gratuito“ kostenlos."
+		},
+		"tests": {
+			"word": {
+				"form": "evidente"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0048",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Alla cena con i colleghi del marito, Rosa si sentiva un po' a （　　） perché non conosceva nessuno.",
+		"choices": [
+			"pezzi",
+			"casa",
+			"disagio"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "“disagio” (ill at ease) fits: not knowing anyone makes you feel uncomfortable (“a disagio”). “casa” means at home, “pezzi” worn out.",
+			"de": "„disagio“ (unwohl) passt: wer niemanden kennt, fühlt sich unwohl („a disagio“). „casa“ bedeutet zu Hause, „pezzi“ erschöpft."
+		},
+		"tests": {
+			"word": {
+				"form": "disagio"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0049",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Il prezzo dell'appartamento è （　　） per la zona: né troppo alto né troppo basso.",
+		"choices": [
+			"eccessivo",
+			"ragionevole",
+			"ridicolo"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "“ragionevole” (reasonable) fits: “né troppo alto né troppo basso” describes a reasonable price. “eccessivo” means excessive, “ridicolo” ridiculous.",
+			"de": "„ragionevole“ (angemessen) passt: „weder zu hoch noch zu niedrig“ beschreibt einen angemessenen Preis. „eccessivo“ bedeutet übertrieben, „ridicolo“ lächerlich."
+		},
+		"tests": {
+			"word": {
+				"form": "ragionevole"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0050",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Abbiamo （　　） nostra figlia a un corso di nuoto il mercoledì pomeriggio.",
+		"choices": [
+			"nascosto",
+			"iscritto",
+			"abituato"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "“iscritto” (enrolled) fits: you enrol a child in a course. “abituato” means accustomed, “nascosto” hidden.",
+			"de": "„iscritto“ (angemeldet) passt: ein Kind meldet man zu einem Kurs an. „abituato“ bedeutet gewöhnt, „nascosto“ versteckt."
+		},
+		"tests": {
+			"word": {
+				"form": "iscrivere"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0051",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Grazie ai pannelli solari, quest'anno abbiamo avuto un risparmio （　　） sulla bolletta della luce.",
+		"choices": [
+			"notevole",
+			"scarso",
+			"inutile"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "“notevole” (considerable) fits: “grazie a” points to a positive, large saving. “inutile” means useless, “scarso” meagre.",
+			"de": "„notevole“ (beachtlich) passt: „grazie a“ weist auf eine positive, große Ersparnis hin. „inutile“ bedeutet nutzlos, „scarso“ gering."
+		},
+		"tests": {
+			"word": {
+				"form": "notevole"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0052",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Nadia è （　　） del nuovo lavoro: dice che i colleghi sono simpatici e i compiti sempre vari.",
+		"choices": [
+			"delusa",
+			"entusiasta",
+			"stufa"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "“entusiasta” (thrilled) fits: she only says good things about the job. “stufa” means fed up, “delusa” disappointed.",
+			"de": "„entusiasta“ (begeistert) passt: sie sagt nur Gutes über die Arbeit. „stufa“ bedeutet es leid, „delusa“ enttäuscht."
+		},
+		"tests": {
+			"word": {
+				"form": "entusiasta"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0053",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Questo formaggio viene lasciato （　　） per almeno due anni in una grotta.",
+		"choices": [
+			"bollire",
+			"riscaldare",
+			"invecchiare"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "“invecchiare” (age) fits: cheese is left to mature for a long time. “riscaldare” means warm up, “bollire” boil.",
+			"de": "„invecchiare“ (reifen) passt: Käse lässt man lange reifen. „riscaldare“ bedeutet aufwärmen, „bollire“ kochen."
+		},
+		"tests": {
+			"word": {
+				"form": "invecchiare"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0054",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Quando gli hanno offerto il posto a Torino, Matteo ha accettato senza （　　） un attimo.",
+		"choices": [
+			"insistere",
+			"esagerare",
+			"esitare"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "“esitare” (hesitating) fits: “senza esitare un attimo” means without a moment's hesitation. “insistere” means insisting, “esagerare” exaggerating.",
+			"de": "„esitare“ (zu zögern) passt: „senza esitare un attimo“ heißt ohne einen Augenblick zu zögern. „insistere“ bedeutet zu bestehen, „esagerare“ zu übertreiben."
+		},
+		"tests": {
+			"word": {
+				"form": "esitare"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0055",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Se vuole （　　） la prenotazione, può farlo online fino a 48 ore prima dell'arrivo.",
+		"choices": [
+			"sospettare",
+			"dimenticare",
+			"modificare"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "“modificare” (change) fits: a booking can be changed online. “dimenticare” means forget, “sospettare” suspect.",
+			"de": "„modificare“ (ändern) passt: eine Buchung kann man online ändern. „dimenticare“ bedeutet vergessen, „sospettare“ verdächtigen."
+		},
+		"tests": {
+			"word": {
+				"form": "modificare"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0056",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ho la pelle molto （　　）, quindi uso solo creme senza profumo.",
+		"choices": [
+			"robusta",
+			"sensibile",
+			"sensata"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "“sensibile” (sensitive) fits: sensitive skin needs creams without perfume. “sensata” means sensible, “robusta” tough.",
+			"de": "„sensibile“ (empfindlich) passt: empfindliche Haut braucht parfümfreie Cremes. „sensata“ bedeutet vernünftig, „robusta“ robust."
+		},
+		"tests": {
+			"word": {
+				"form": "sensibile"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0057",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Il volo per Palermo è stato （　　） di due ore a causa della nebbia.",
+		"choices": [
+			"ritardato",
+			"anticipato",
+			"abbreviato"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "“ritardato” (delayed) fits: fog delays flights. “anticipato” means brought forward, “abbreviato” shortened.",
+			"de": "„ritardato“ (verspätet) passt: Nebel verzögert Flüge. „anticipato“ bedeutet vorverlegt, „abbreviato“ verkürzt."
+		},
+		"tests": {
+			"word": {
+				"form": "ritardare"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0058",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Wei ha chiesto un aumento di stipendio, ma ha ricevuto un （　　） secco.",
+		"choices": [
+			"consenso",
+			"premio",
+			"rifiuto"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "“rifiuto” (refusal) fits: “ma” and “secco” point to a flat no. “consenso” means consent, “premio” prize.",
+			"de": "„rifiuto“ (Absage) passt: „ma“ und „secco“ weisen auf ein klares Nein hin. „consenso“ bedeutet Zustimmung, „premio“ Preis."
+		},
+		"tests": {
+			"word": {
+				"form": "rifiuto"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0059",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Il nuovo allenatore ha un （　　） molto positivo: incoraggia sempre i ragazzi, anche quando perdono.",
+		"choices": [
+			"accento",
+			"aspetto",
+			"atteggiamento"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "“atteggiamento” (attitude) fits: encouraging the players shows a positive attitude. “aspetto” means appearance, “accento” accent.",
+			"de": "„atteggiamento“ (Einstellung) passt: das Ermutigen zeigt eine positive Einstellung. „aspetto“ bedeutet Aussehen, „accento“ Akzent."
+		},
+		"tests": {
+			"word": {
+				"form": "atteggiamento"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0060",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Con questa luce è difficile （　　） il blu scuro dal nero.",
+		"choices": [
+			"togliere",
+			"distinguere",
+			"cancellare"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "“distinguere” (tell apart) fits: “distinguere A da B” means telling two things apart. “cancellare” means delete, “togliere” take off.",
+			"de": "„distinguere“ (unterscheiden) passt: „distinguere A da B“ heißt, zwei Dinge unterscheiden. „cancellare“ bedeutet löschen, „togliere“ abnehmen."
+		},
+		"tests": {
+			"word": {
+				"form": "distinguere"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0061",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Sulla porta della farmacia c'è un （　　）: oggi, per inventario, chiude alle 13.",
+		"choices": [
+			"permesso",
+			"consiglio",
+			"avviso"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "“avviso” (notice) fits: a notice on a door informs customers about the opening hours. “consiglio” means piece of advice, “permesso” permit.",
+			"de": "„avviso“ (Aushang) passt: ein Aushang an der Tür informiert über die Öffnungszeiten. „consiglio“ bedeutet Ratschlag, „permesso“ Erlaubnis."
+		},
+		"tests": {
+			"word": {
+				"form": "avviso"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0062",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Per （　　）, potrebbe abbassare un po' la musica? Il bambino sta dormendo.",
+		"choices": [
+			"cortesia",
+			"sbaglio",
+			"fortuna"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "“cortesia” (courtesy) fits: “per cortesia” means please. “fortuna” means luck, “sbaglio” mistake.",
+			"de": "„cortesia“ (Höflichkeit) passt: „per cortesia“ heißt bitte. „fortuna“ bedeutet Glück, „sbaglio“ Versehen."
+		},
+		"tests": {
+			"word": {
+				"form": "cortesia"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0063",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Non preoccuparti per il pranzo della gita: （　　） io a portare panini e bibite per tutti.",
+		"choices": [
+			"provvedo",
+			"fatico",
+			"rinuncio"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "“provvedo” (I will see to it) fits: “provvedere a” means to take care of something. “rinuncio” means I give up, “fatico” I struggle.",
+			"de": "„provvedo“ (ich kümmere mich darum) passt: „provvedere a“ heißt, für etwas sorgen. „rinuncio“ bedeutet ich verzichte, „fatico“ ich tue mich schwer."
+		},
+		"tests": {
+			"word": {
+				"form": "provvedere"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0064",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Durante gli esami di maturità, il （　　） degli amici è stato fondamentale per Rodrigo.",
+		"choices": [
+			"sorpasso",
+			"sostegno",
+			"sospetto"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "“sostegno” (support) fits: friends give support in a hard time. “sospetto” means suspicion, “sorpasso” overtaking.",
+			"de": "„sostegno“ (Unterstützung) passt: Freunde geben in einer schweren Zeit Unterstützung. „sospetto“ bedeutet Verdacht, „sorpasso“ Überholen."
+		},
+		"tests": {
+			"word": {
+				"form": "sostegno"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0065",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Parla italiano benissimo, ma dall'（　　） si capisce subito che è cresciuta in Sicilia.",
+		"choices": [
+			"accento",
+			"indirizzo",
+			"abito"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "“accento” (accent) fits: where you grew up can be heard in your accent. “abito” means dress, “indirizzo” address.",
+			"de": "„accento“ (Akzent) passt: wo man aufgewachsen ist, hört man am Akzent. „abito“ bedeutet Kleid, „indirizzo“ Adresse."
+		},
+		"tests": {
+			"word": {
+				"form": "accento"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0066",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Per il trekking in Val d'Aosta abbiamo noleggiato tutta l'（　　）: tenda, sacchi a pelo e fornello.",
+		"choices": [
+			"attrezzatura",
+			"avventura",
+			"abitazione"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "“attrezzatura” (equipment) fits: tent, sleeping bags and stove are equipment. “abitazione” means dwelling, “avventura” adventure.",
+			"de": "„attrezzatura“ (Ausrüstung) passt: Zelt, Schlafsäcke und Kocher sind Ausrüstung. „abitazione“ bedeutet Wohnung, „avventura“ Abenteuer."
+		},
+		"tests": {
+			"word": {
+				"form": "attrezzatura"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0067",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Dopo il （　　） a Bari per lavoro, Elisa ha dovuto cercare un nuovo medico e una scuola per i figli.",
+		"choices": [
+			"fallimento",
+			"trasferimento",
+			"aumento"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "“trasferimento” (move) fits: moving to another city means finding a new doctor and school. “fallimento” means failure, “aumento” rise.",
+			"de": "„trasferimento“ (Umzug) passt: nach einem Umzug braucht man einen neuen Arzt und eine neue Schule. „fallimento“ bedeutet Pleite, „aumento“ Erhöhung."
+		},
+		"tests": {
+			"word": {
+				"form": "trasferimento"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0068",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Il rumore del cantiere sotto casa mi （　　） tantissimo quando lavoro da casa.",
+		"choices": [
+			"incoraggia",
+			"rassicura",
+			"infastidisce"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "“infastidisce” (annoys) fits: building-site noise is annoying. “incoraggia” means encourages, “rassicura” reassures.",
+			"de": "„infastidisce“ (stört) passt: Baustellenlärm ist störend. „incoraggia“ bedeutet ermutigt, „rassicura“ beruhigt."
+		},
+		"tests": {
+			"word": {
+				"form": "infastidire"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0069",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Dalila si è （　　） molto per preparare la presentazione, e il risultato si è visto.",
+		"choices": [
+			"annoiata",
+			"impegnata",
+			"pentita"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "“impegnata” (made an effort) fits: “impegnarsi” means to work hard at something. “annoiata” means got bored, “pentita” regretted.",
+			"de": "„impegnata“ (sich angestrengt) passt: „impegnarsi“ heißt sich anstrengen. „annoiata“ bedeutet sich gelangweilt, „pentita“ bereut."
+		},
+		"tests": {
+			"word": {
+				"form": "impegnarsi"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0070",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Con l'（　　） dei prezzi dell'energia, molte famiglie cercano di consumare meno.",
+		"choices": [
+			"accordo",
+			"arrivo",
+			"aumento"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "“aumento” (rise) fits: rising prices make people save. “arrivo” means arrival, “accordo” agreement.",
+			"de": "„aumento“ (Anstieg) passt: steigende Preise bringen die Leute zum Sparen. „arrivo“ bedeutet Ankunft, „accordo“ Einigung."
+		},
+		"tests": {
+			"word": {
+				"form": "aumento"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0071",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Non è caduta una （　　） di pioggia da tre settimane e il prato è tutto giallo.",
+		"choices": [
+			"fetta",
+			"goccia",
+			"briciola"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "“goccia” (drop) fits: rain falls in drops. “briciola” means crumb, “fetta” slice.",
+			"de": "„goccia“ (Tropfen) passt: Regen fällt in Tropfen. „briciola“ bedeutet Krümel, „fetta“ Scheibe."
+		},
+		"tests": {
+			"word": {
+				"form": "goccia"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0072",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Per iscriversi agli esami bisogna rivolgersi alla （　　） della facoltà, aperta dalle 9 alle 12.",
+		"choices": [
+			"lavanderia",
+			"pasticceria",
+			"segreteria"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "“segreteria” (administration office) fits: exam registration is done at the faculty office. “lavanderia” means laundry, “pasticceria” pastry shop.",
+			"de": "„segreteria“ (Sekretariat) passt: die Prüfungsanmeldung erfolgt im Sekretariat. „lavanderia“ bedeutet Wäscherei, „pasticceria“ Konditorei."
+		},
+		"tests": {
+			"word": {
+				"form": "segreteria"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0073",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Dal padre, Davide ha （　　） la passione per il jazz e la sua vecchia collezione di dischi.",
+		"choices": [
+			"promesso",
+			"prestato",
+			"ereditato"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "“ereditato” (inherited) fits: “da” plus a passion handed down means he inherited it. “prestato” means lent, “promesso” promised.",
+			"de": "„ereditato“ (geerbt) passt: „da“ und eine weitergegebene Leidenschaft bedeuten: er hat sie geerbt. „prestato“ bedeutet verliehen, „promesso“ versprochen."
+		},
+		"tests": {
+			"word": {
+				"form": "ereditare"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0074",
+		"section": "vocab",
+		"type": "context",
+		"stem": "L'insegnante ha （　　） Lin a partecipare al concorso di poesia, dicendole che i suoi testi erano bellissimi.",
+		"choices": [
+			"sorpreso",
+			"incoraggiato",
+			"abituato"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "“incoraggiato” (encouraged) fits: praising her texts is a way to encourage her. “abituato” means accustomed, “sorpreso” caught.",
+			"de": "„incoraggiato“ (ermutigt) passt: das Lob ihrer Texte ermutigt sie. „abituato“ bedeutet gewöhnt, „sorpreso“ ertappt."
+		},
+		"tests": {
+			"word": {
+				"form": "incoraggiare"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0075",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ricordati di （　　） l'app della banca, altrimenti da lunedì non funzionerà più.",
+		"choices": [
+			"aggiornare",
+			"avvisare",
+			"cancellare"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "“aggiornare” (update) fits: an old app version stops working unless updated. “cancellare” means delete, “avvisare” warn.",
+			"de": "„aggiornare“ (aktualisieren) passt: eine alte App-Version funktioniert ohne Update nicht mehr. „cancellare“ bedeutet löschen, „avvisare“ warnen."
+		},
+		"tests": {
+			"word": {
+				"form": "aggiornare"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0076",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Se notate un guasto all'ascensore, vi preghiamo di （　　） subito all'amministratore.",
+		"choices": [
+			"segnalarlo",
+			"dimenticarlo",
+			"ripararlo"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "“segnalarlo” (report it) fits: you report a fault to the building manager. “ripararlo” means repair it, “dimenticarlo” forget it.",
+			"de": "„segnalarlo“ (es melden) passt: einen Defekt meldet man der Hausverwaltung. „ripararlo“ bedeutet es reparieren, „dimenticarlo“ es vergessen."
+		},
+		"tests": {
+			"word": {
+				"form": "segnalare"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0077",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Non è （　　） che tutti gli invitati abbiano un'auto: per questo abbiamo organizzato anche una navetta.",
+		"choices": [
+			"scontato",
+			"vietato",
+			"gratuito"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "“scontato” (taken for granted) fits: “non è scontato” means you cannot assume it. “vietato” means forbidden, “gratuito” free.",
+			"de": "„scontato“ (selbstverständlich) passt: „non è scontato“ heißt, man kann es nicht voraussetzen. „vietato“ bedeutet verboten, „gratuito“ kostenlos."
+		},
+		"tests": {
+			"word": {
+				"form": "scontato"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0078",
+		"section": "vocab",
+		"type": "context",
+		"stem": "È （　　） vedere così tanta neve a Napoli: succede forse una volta ogni vent'anni.",
+		"choices": [
+			"frequente",
+			"insolito",
+			"normale"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "“insolito” (unusual) fits: once every twenty years is unusual. “normale” means normal, “frequente” frequent.",
+			"de": "„insolito“ (ungewöhnlich) passt: einmal in zwanzig Jahren ist ungewöhnlich. „normale“ bedeutet normal, „frequente“ häufig."
+		},
+		"tests": {
+			"word": {
+				"form": "insolito"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0079",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Quest'estate niente albergo: dormiremo in tenda in un （　　） vicino al lago di Garda.",
+		"choices": [
+			"condominio",
+			"convento",
+			"campeggio"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "“campeggio” (campsite) fits: you sleep in a tent at a campsite. “condominio” means block of flats, “convento” convent.",
+			"de": "„campeggio“ (Campingplatz) passt: im Zelt schläft man auf einem Campingplatz. „condominio“ bedeutet Wohnhaus, „convento“ Kloster."
+		},
+		"tests": {
+			"word": {
+				"form": "campeggio"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0080",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Puoi （　　） di Gabriele: se dice che arriva alle otto, arriva alle otto.",
+		"choices": [
+			"fidarti",
+			"vergognarti",
+			"lamentarti"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "“fidarti” (trust) fits: a punctual, reliable person can be trusted. “vergognarti” means be ashamed, “lamentarti” complain.",
+			"de": "„fidarti“ (ihm vertrauen) passt: einer zuverlässigen Person kann man vertrauen. „vergognarti“ bedeutet dich schämen, „lamentarti“ dich beschweren."
+		},
+		"tests": {
+			"word": {
+				"form": "fidarsi"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0081",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Prima del colloquio, Hamid aveva tanta （　　） che non è riuscito a fare colazione.",
+		"choices": [
+			"sete",
+			"ansia",
+			"calma"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "“ansia” (anxiety) fits: nerves before an interview can stop you from eating. “sete” means thirst, “calma” calm.",
+			"de": "„ansia“ (Angst) passt: Nervosität vor einem Gespräch kann einem den Appetit nehmen. „sete“ bedeutet Durst, „calma“ Ruhe."
+		},
+		"tests": {
+			"word": {
+				"form": "ansia"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0082",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Lavorare otto ore davanti al computer mi （　　） molto: la sera ho sempre mal di testa.",
+		"choices": [
+			"stanca",
+			"diverte",
+			"rilassa"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "“stanca” (tires) fits: the headache in the evening shows it is tiring. “rilassa” means relaxes, “diverte” amuses.",
+			"de": "„stanca“ (ermüdet) passt: die abendlichen Kopfschmerzen zeigen, dass es anstrengend ist. „rilassa“ bedeutet entspannt, „diverte“ unterhält."
+		},
+		"tests": {
+			"word": {
+				"form": "stancare"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0083",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Il mio portatile non si accende più: domani chiamo l'（　　） clienti.",
+		"choices": [
+			"assistenza",
+			"esperienza",
+			"apparenza"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "“assistenza” (service) fits: “assistenza clienti” is customer service, which helps with broken devices. “apparenza” means appearance, “esperienza” experience.",
+			"de": "„assistenza“ (Kundendienst) passt: „assistenza clienti“ ist der Kundendienst, der bei Defekten hilft. „apparenza“ bedeutet Anschein, „esperienza“ Erfahrung."
+		},
+		"tests": {
+			"word": {
+				"form": "assistenza"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0084",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Se non sai come montare la libreria, leggi il （　　） di istruzioni nella scatola.",
+		"choices": [
+			"manuale",
+			"menu",
+			"modulo"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "“manuale” (manual) fits: assembly instructions are in a manual. “modulo” means form, “menu” menu.",
+			"de": "„manuale“ (Handbuch) passt: die Montageanleitung steht im Handbuch. „modulo“ bedeutet Formular, „menu“ Speisekarte."
+		},
+		"tests": {
+			"word": {
+				"form": "manuale"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0085",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Questa pizzeria è piena fino alle dieci: proviamo a mangiare （　　）.",
+		"choices": [
+			"dentro",
+			"altrove",
+			"dovunque"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "“altrove” (somewhere else) fits: if one place is full you go somewhere else. “dovunque” means anywhere, “dentro” inside.",
+			"de": "„altrove“ (woanders) passt: wenn ein Lokal voll ist, geht man woandershin. „dovunque“ bedeutet überall, „dentro“ drinnen."
+		},
+		"tests": {
+			"word": {
+				"form": "altrove"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0086",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Non abbiamo ancora la （　　） che lo spettacolo all'aperto si faccia: dipende dal tempo.",
+		"choices": [
+			"abitudine",
+			"pazienza",
+			"certezza"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "“certezza” (certainty) fits: “dipende dal tempo” shows that it is not certain yet. “pazienza” means patience, “abitudine” habit.",
+			"de": "„certezza“ (Gewissheit) passt: „dipende dal tempo“ zeigt, dass es noch nicht sicher ist. „pazienza“ bedeutet Geduld, „abitudine“ Gewohnheit."
+		},
+		"tests": {
+			"word": {
+				"form": "certezza"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0087",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Il cameriere ci ha （　　） il vino e poi ha portato gli antipasti.",
+		"choices": [
+			"pagato",
+			"suonato",
+			"versato"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "“versato” (poured) fits: a waiter pours the wine. “pagato” means paid, “suonato” played.",
+			"de": "„versato“ (eingeschenkt) passt: ein Kellner schenkt den Wein ein. „pagato“ bedeutet bezahlt, „suonato“ gespielt."
+		},
+		"tests": {
+			"word": {
+				"form": "versare"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0088",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Un ritardo di un'ora non si può （　　） con il traffico: Lorenzo abita a cinque minuti da qui.",
+		"choices": [
+			"celebrare",
+			"misurare",
+			"giustificare"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "“giustificare” (justify) fits: traffic cannot excuse a late arrival from five minutes away. “celebrare” means celebrate, “misurare” measure.",
+			"de": "„giustificare“ (rechtfertigen) passt: Verkehr kann die Verspätung bei fünf Minuten Weg nicht rechtfertigen. „celebrare“ bedeutet feiern, „misurare“ messen."
+		},
+		"tests": {
+			"word": {
+				"form": "giustificare"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0089",
+		"section": "vocab",
+		"type": "context",
+		"stem": "La biblioteca comunale è aperta tutti i giorni （　　） la domenica.",
+		"choices": [
+			"eccetto",
+			"verso",
+			"entro"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "“eccetto” (except) fits: it is open every day but Sunday. “verso” means towards, “entro” by.",
+			"de": "„eccetto“ (außer) passt: sie hat jeden Tag außer sonntags geöffnet. „verso“ bedeutet gegen, „entro“ bis spätestens."
+		},
+		"tests": {
+			"word": {
+				"form": "eccetto"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0090",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Da giovane Valentina （　　） la scherma a livello agonistico.",
+		"choices": [
+			"praticava",
+			"prestava",
+			"indossava"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "“praticava” (did (a sport)) fits: “praticare uno sport” means to do a sport. “indossava” means wore, “prestava” lent.",
+			"de": "„praticava“ (betrieb) passt: „praticare uno sport“ heißt, einen Sport betreiben. „indossava“ bedeutet trug, „prestava“ lieh."
+		},
+		"tests": {
+			"word": {
+				"form": "praticare"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0091",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Per l'（　　） del nuovo negozio di biciclette, i primi cento clienti riceveranno un regalo.",
+		"choices": [
+			"apertura",
+			"altezza",
+			"assenza"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "“apertura” (opening) fits: shops give presents for their opening. “assenza” means absence, “altezza” height.",
+			"de": "„apertura“ (Eröffnung) passt: Geschäfte verschenken zur Eröffnung etwas. „assenza“ bedeutet Abwesenheit, „altezza“ Höhe."
+		},
+		"tests": {
+			"word": {
+				"form": "apertura"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0092",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Per festeggiare la promozione, Ana e Dorin si sono concessi una notte in un albergo di （　　）.",
+		"choices": [
+			"passaggio",
+			"riserva",
+			"lusso"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "“lusso” (luxury) fits: “albergo di lusso” is a luxury hotel, a treat for a celebration. “passaggio” means passage, “riserva” reserve.",
+			"de": "„lusso“ (Luxus) passt: „albergo di lusso“ ist ein Luxushotel, ein Genuss zum Feiern. „passaggio“ bedeutet Durchgang, „riserva“ Reserve."
+		},
+		"tests": {
+			"word": {
+				"form": "lusso"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0093",
+		"section": "vocab",
+		"type": "context",
+		"stem": "La sera ci sedevamo sugli scogli a guardare il （　　） dietro le isole Eolie.",
+		"choices": [
+			"tramonto",
+			"traguardo",
+			"trasloco"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "“tramonto” (sunset) fits: in the evening you watch the sun set. “traguardo” means finishing line, “trasloco” house move.",
+			"de": "„tramonto“ (Sonnenuntergang) passt: abends schaut man dem Sonnenuntergang zu. „traguardo“ bedeutet Ziel, „trasloco“ Umzug."
+		},
+		"tests": {
+			"word": {
+				"form": "tramonto"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0094",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ilenia è （　　） delle difficoltà del progetto, ma vuole provarci lo stesso.",
+		"choices": [
+			"gelosa",
+			"contenta",
+			"consapevole"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "“consapevole” (aware) fits: she knows about the difficulties (“ma”) and still wants to try. “contenta” means glad, “gelosa” jealous.",
+			"de": "„consapevole“ (bewusst) passt: sie kennt die Schwierigkeiten („ma“) und will es trotzdem versuchen. „contenta“ bedeutet froh, „gelosa“ eifersüchtig."
+		},
+		"tests": {
+			"word": {
+				"form": "consapevole"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0095",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Per （　　） informazioni potete scrivere all'indirizzo indicato qui sotto.",
+		"choices": [
+			"inferiori",
+			"ulteriori",
+			"anteriori"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "“ulteriori” (further) fits: “ulteriori informazioni” means more information. “inferiori” means lower, “anteriori” front.",
+			"de": "„ulteriori“ (weitere) passt: „ulteriori informazioni“ heißt weitere Informationen. „inferiori“ bedeutet niedrigere, „anteriori“ vordere."
+		},
+		"tests": {
+			"word": {
+				"form": "ulteriore"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0096",
+		"section": "vocab",
+		"type": "context",
+		"stem": "In ufficio è Marco che si （　　） degli ordini di cancelleria: se manca qualcosa, chiedete a lui.",
+		"choices": [
+			"occupa",
+			"accorge",
+			"vergogna"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "“occupa” (is in charge) fits: he is the one to ask, so he is responsible. “vergogna” means is ashamed, “accorge” notices.",
+			"de": "„occupa“ (kümmert sich) passt: man fragt ihn, also ist er dafür zuständig. „vergogna“ bedeutet schämt sich, „accorge“ bemerkt."
+		},
+		"tests": {
+			"word": {
+				"form": "occuparsi"
+			}
+		}
+	}
+]

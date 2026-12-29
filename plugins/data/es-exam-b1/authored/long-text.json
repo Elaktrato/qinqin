@@ -1,0 +1,1346 @@
+[
+	{
+		"id": "b1-long-text-0001",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Comer sin pantallas: el reto de cien familias de Gijón\n\nDurante el mes de febrero, cien familias de Gijón aceptaron un reto poco habitual: no usar el móvil, la tableta ni la televisión durante las comidas. La idea nació en el colegio público Atalaya, donde los profesores habían notado que muchos alumnos llegaban a clase cansados y con poca paciencia para escuchar a los demás.\n\n«No queríamos dar lecciones a nadie», explica Begoña Cifuentes, la directora del centro. «Solo pedimos a las familias que lo probaran durante cuatro semanas y que después nos contaran su experiencia». Para participar, cada casa recibió una caja de cartón decorada por los niños. Antes de sentarse a la mesa, todos tenían que dejar allí sus aparatos.\n\nLos primeros días no fueron fáciles. Según la encuesta que el colegio hizo al final, más de la mitad de los padres reconoció que le había costado más a ellos que a sus hijos. «Yo miraba el correo del trabajo mientras cenábamos sin darme cuenta», cuenta Rodrigo Méndez, padre de dos niñas. «La segunda semana mi hija pequeña me quitó el móvil de la mano y lo metió en la caja. Me dio un poco de vergüenza, la verdad».\n\nCon el tiempo, muchas familias descubrieron cosas que no esperaban. Las comidas duraban más, unos veinte minutos de media, y en muchas casas se hablaba más de lo que había pasado en el colegio. Algunas familias empezaron a jugar a las cartas después de cenar o a cocinar juntas los fines de semana.\n\nPero no todo el mundo está convencido. Leire Ochoa, madre de un niño de once años, cree que el reto es una buena idea, pero que no sirve para todas las casas. «Mi marido trabaja de noche y a veces solo podemos hablar con él por videollamada a la hora de comer. Para nosotros, en ese momento, la pantalla une a la familia».\n\nEl colegio quiere repetir la experiencia el próximo curso y abrirla a otros centros de la ciudad. Esta vez, además, los alumnos de sexto prepararán una pequeña guía con consejos e ideas para las familias que se apunten por primera vez."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-long-text-0001-1",
+				"stem": "¿Por qué empezó el colegio este proyecto?",
+				"choices": [
+					"Una encuesta mostró que los niños usaban mucho el móvil.",
+					"Varias familias habían pedido ayuda a la directora.",
+					"Muchos alumnos llegaban a clase sin energía."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The teachers had noticed that many pupils came to class \"cansados\" (tired). The survey was only done at the end of the challenge.",
+					"de": "Die Lehrer hatten bemerkt, dass viele Schüler „cansados“ (müde) in den Unterricht kamen. Die Umfrage gab es erst am Ende."
+				}
+			},
+			{
+				"id": "b1-long-text-0001-2",
+				"stem": "¿Para qué servía la caja de cartón?",
+				"choices": [
+					"Para dejar los aparatos antes de comer.",
+					"Para devolver la encuesta al colegio.",
+					"Para guardar los dibujos de los niños."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Before sitting down at the table, everyone had to \"dejar allí sus aparatos\" (leave their devices there). The children only decorated the box.",
+					"de": "Vor dem Essen mussten alle „dejar allí sus aparatos“ (ihre Geräte dort ablegen). Die Kinder haben die Schachtel nur bemalt."
+				}
+			},
+			{
+				"id": "b1-long-text-0001-3",
+				"stem": "Según la encuesta, muchos padres…",
+				"choices": [
+					"pensaron que cuatro semanas eran demasiadas.",
+					"tuvieron más dificultades que sus hijos.",
+					"no quisieron contar su experiencia."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "More than half of the parents admitted that \"le había costado más a ellos que a sus hijos\": it was harder for them than for their children.",
+					"de": "Mehr als die Hälfte der Eltern gab zu, dass es „le había costado más a ellos que a sus hijos“, also ihnen schwerer fiel als den Kindern."
+				}
+			},
+			{
+				"id": "b1-long-text-0001-4",
+				"stem": "¿Qué piensa Leire Ochoa del reto?",
+				"choices": [
+					"Le parece mal porque los niños hablan poco en la mesa.",
+					"Le parece bien, pero no para todas las familias.",
+					"Cree que su marido debería participar más en el reto."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "She thinks it is \"una buena idea\", but for her family a video call with her husband at mealtimes brings them together.",
+					"de": "Sie hält es für „una buena idea“, aber in ihrer Familie verbindet ein Videoanruf mit dem Mann beim Essen die Familie."
+				}
+			},
+			{
+				"id": "b1-long-text-0001-5",
+				"stem": "¿Qué será diferente el próximo curso?",
+				"choices": [
+					"Los profesores decorarán una caja nueva para cada una de las familias.",
+					"Las familias tendrán que comer juntas al menos veinte minutos.",
+					"Participarán más colegios y habrá consejos escritos por alumnos."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The school wants to open it \"a otros centros de la ciudad\", and sixth-year pupils will write a guide with tips. Twenty minutes was only the average length of the meals.",
+					"de": "Die Schule will es „a otros centros de la ciudad“ öffnen, und Schüler der sechsten Klasse schreiben einen Ratgeber. Zwanzig Minuten war nur die durchschnittliche Essensdauer."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-long-text-0002",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "«Las abejas me han enseñado a tener paciencia»\n\nNoelia Garrido tiene 31 años y desde hace cuatro vive en Bubión, un pueblo de la Alpujarra granadina. Antes trabajaba en una oficina de Málaga. Hoy tiene más de doscientas colmenas y vende su miel en mercados y por internet. Hemos hablado con ella.\n\n—¿Cómo llegó a las abejas?\n—Por casualidad. Mi abuelo tenía unas colmenas aquí, pero yo nunca les había prestado mucha atención. Cuando él se jubiló, nadie de la familia quería seguir con ellas y pensaban venderlas. Yo estaba un poco cansada de la ciudad y dije: «Esperad, dejadme probar un año». Ese año se ha convertido en cuatro.\n\n—¿Fue difícil empezar?\n—Muchísimo. Aunque había hecho un curso en Granada, en la práctica no sabía casi nada. El primer verano perdí casi la mitad de las colmenas porque hizo demasiado calor y no supe protegerlas. Lloré bastante, la verdad. Pero los apicultores mayores del pueblo me ayudaron mucho. Me explicaban cosas que no aparecen en ningún libro.\n\n—¿Cómo es un día normal para usted?\n—Depende de la estación. En primavera y en verano me levanto a las seis, porque es mejor trabajar antes de que haga calor. En invierno hay menos trabajo con las abejas y aprovecho para preparar los botes, las etiquetas y la página web.\n\n—Mucha gente tiene miedo de las abejas. ¿Y usted?\n—Miedo no, respeto. Me pican varias veces a la semana y ya casi no lo noto. Lo importante es moverse despacio y no ponerse nerviosa. Las abejas notan enseguida si alguien está tranquilo.\n\n—¿Se puede vivir de la miel?\n—Sí, pero no es fácil. Lo que mejor funciona es la venta directa: en el mercado los clientes prueban la miel, me hacen preguntas y casi siempre vuelven. Las tiendas grandes pagan muy poco, así que he decidido no venderles nada.\n\n—¿Qué planes tiene?\n—Me gustaría abrir una pequeña escuela para que los niños de la comarca conozcan las abejas. Muchos solo las ven como un peligro y no saben lo importantes que son para el campo."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-long-text-0002-1",
+				"stem": "¿Cómo empezó Noelia a trabajar con abejas?",
+				"choices": [
+					"Su abuelo le pidió que trabajara con él.",
+					"Encontró trabajo en un curso de Granada.",
+					"Su familia iba a vender las colmenas."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "When her grandfather retired, nobody wanted to continue and the family \"pensaban venderlas\" (were going to sell the hives), so she asked to try for a year.",
+					"de": "Als der Großvater in Rente ging, wollte niemand weitermachen, und die Familie „pensaban venderlas“ (wollte die Bienenstöcke verkaufen). Da bat sie, es ein Jahr zu versuchen."
+				}
+			},
+			{
+				"id": "b1-long-text-0002-2",
+				"stem": "¿Qué pasó el primer verano?",
+				"choices": [
+					"Noelia decidió volver a su trabajo en Málaga.",
+					"Muchas colmenas se perdieron por el calor.",
+					"Los apicultores del pueblo no quisieron ayudarla."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "She lost \"casi la mitad de las colmenas\" because it was too hot. The older beekeepers actually helped her a lot.",
+					"de": "Sie verlor „casi la mitad de las colmenas“, weil es zu heiß war. Die älteren Imker haben ihr sogar viel geholfen."
+				}
+			},
+			{
+				"id": "b1-long-text-0002-3",
+				"stem": "En invierno, Noelia…",
+				"choices": [
+					"empieza a trabajar a las seis de la mañana.",
+					"dedica más tiempo a preparar la venta.",
+					"pasa más horas que nunca con las abejas."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "In winter there is less work with the bees, so she prepares \"los botes, las etiquetas y la página web\". She gets up at six in spring and summer.",
+					"de": "Im Winter gibt es weniger Arbeit mit den Bienen, deshalb bereitet sie „los botes, las etiquetas y la página web“ vor. Um sechs steht sie im Frühling und Sommer auf."
+				}
+			},
+			{
+				"id": "b1-long-text-0002-4",
+				"stem": "¿Qué dice Noelia sobre las picaduras de abeja?",
+				"choices": [
+					"Casi no las nota porque está acostumbrada.",
+					"Todavía le dan mucho miedo.",
+					"Le ocurren muy pocas veces al año."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The bees sting her several times a week, but \"ya casi no lo noto\". She feels respect, not fear.",
+					"de": "Die Bienen stechen sie mehrmals pro Woche, aber „ya casi no lo noto“. Sie hat Respekt, keine Angst."
+				}
+			},
+			{
+				"id": "b1-long-text-0002-5",
+				"stem": "¿Por qué no vende su miel a las tiendas grandes?",
+				"choices": [
+					"Porque no produce bastante miel para ellas.",
+					"Porque le ofrecen muy poco dinero.",
+					"Porque allí los clientes nunca vuelven."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Las tiendas grandes pagan muy poco\", so she decided not to sell to them. Customers coming back is what she says about the market.",
+					"de": "„Las tiendas grandes pagan muy poco“, deshalb verkauft sie ihnen nichts. Dass Kunden wiederkommen, sagt sie über den Markt."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-long-text-0003",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Café de Reparación de Delicias (Zaragoza): ¿cómo funciona?\n\n¿Se te ha roto la tostadora, una lámpara o la mochila y no quieres tirarla? Antes de comprar una nueva, ven al Café de Reparación. Nos reunimos el primer sábado de cada mes, de 10:00 a 13:30, en el centro cívico del barrio. Allí te espera un grupo de voluntarios que saben arreglar pequeños aparatos eléctricos, ropa, juguetes y muebles pequeños.\n\nAntes de venir\nEs necesario que reserves un turno en nuestra página web o por teléfono antes del jueves anterior. Así sabemos cuántos voluntarios necesitamos y de qué tipo. Si vienes sin reserva, te atenderemos solo si queda tiempo al final de la mañana.\n\nQué puedes traer\nPuedes traer como máximo dos objetos por persona. Tienen que ser cosas que una persona pueda llevar en las manos: no reparamos lavadoras, frigoríficos ni otros electrodomésticos grandes. Tampoco arreglamos teléfonos móviles, porque necesitan herramientas especiales que no tenemos.\n\nDurante la reparación\nNo somos una tienda ni un taller. Aquí no dejas el objeto y te vas: te sientas con el voluntario y lo reparáis juntos. La idea es que aprendas a hacerlo tú la próxima vez. Mientras esperas tu turno, puedes tomar un café o un zumo en nuestra mesa.\n\n¿Cuánto cuesta?\nLa reparación es gratuita. Si hace falta una pieza nueva, por ejemplo un cable o una cremallera, tienes que pagarla tú. Muchas veces te diremos dónde puedes comprarla para volver con ella el mes siguiente. Al lado de la puerta hay una caja para donaciones: con ese dinero compramos herramientas y café.\n\n¿Y si no se puede arreglar?\nA veces no conseguimos reparar el objeto. En ese caso, te explicamos por qué y te ayudamos a llevarlo al punto limpio, para que se recicle bien.\n\n¿Quieres ser voluntario?\nNo hace falta ser profesional. Buscamos personas pacientes a las que les guste explicar las cosas. Escríbenos a través del centro cívico y te invitaremos a una mañana de prueba."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-long-text-0003-1",
+				"stem": "Una persona que llega sin reserva…",
+				"choices": [
+					"quizás pueda reparar algo al final de la mañana.",
+					"tiene que volver al mes siguiente con su objeto.",
+					"puede pedir un turno en la mesa del café."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Without a booking, \"te atenderemos solo si queda tiempo al final de la mañana\": maybe, if there is time left.",
+					"de": "Ohne Reservierung gilt: „te atenderemos solo si queda tiempo al final de la mañana“, also vielleicht, wenn am Ende Zeit bleibt."
+				}
+			},
+			{
+				"id": "b1-long-text-0003-2",
+				"stem": "Andrés quiere llevar su móvil roto. ¿Qué le dirán?",
+				"choices": [
+					"Que lo arreglarán si reserva antes del jueves.",
+					"Que puede traerlo, pero con un solo objeto más.",
+					"Que allí no reparan ese tipo de aparato."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The text says they do not repair mobile phones because they need \"herramientas especiales que no tenemos\".",
+					"de": "Im Text steht, dass Handys nicht repariert werden, weil man „herramientas especiales que no tenemos“ braucht."
+				}
+			},
+			{
+				"id": "b1-long-text-0003-3",
+				"stem": "¿Cómo se hace la reparación?",
+				"choices": [
+					"El visitante deja el objeto y lo recoge después.",
+					"El visitante y el voluntario trabajan juntos.",
+					"El voluntario lo arregla mientras el visitante espera."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Te sientas con el voluntario y lo reparáis juntos\", so that you can do it yourself next time. You do not leave the object there.",
+					"de": "„Te sientas con el voluntario y lo reparáis juntos“, damit man es nächstes Mal selbst kann. Man lässt den Gegenstand nicht dort."
+				}
+			},
+			{
+				"id": "b1-long-text-0003-4",
+				"stem": "¿Qué tiene que pagar el visitante?",
+				"choices": [
+					"Una pequeña cantidad por cada reparación.",
+					"Las herramientas que usan los voluntarios.",
+					"Las piezas nuevas que necesite su objeto."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The repair is free, but a new part such as a cable \"tienes que pagarla tú\". Tools are bought with voluntary donations.",
+					"de": "Die Reparatur ist kostenlos, aber ein neues Teil wie ein Kabel „tienes que pagarla tú“. Werkzeug wird von freiwilligen Spenden gekauft."
+				}
+			},
+			{
+				"id": "b1-long-text-0003-5",
+				"stem": "Para ser voluntario, lo más importante es…",
+				"choices": [
+					"haber trabajado en un taller.",
+					"venir todos los sábados del mes.",
+					"tener paciencia y saber explicar."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"No hace falta ser profesional\": they are looking for \"personas pacientes\" who like explaining things.",
+					"de": "„No hace falta ser profesional“: Gesucht werden „personas pacientes“, die gern Dinge erklären."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-long-text-0004",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Un año sin comprar ropa nueva\n\nHace exactamente un año, el 1 de enero, hice una promesa: durante doce meses no iba a comprar ni una prenda de ropa nueva. Mis amigas se rieron. «No vas a aguantar ni hasta las rebajas», me dijo mi hermana Yasmina. Hoy puedo decir que lo he conseguido, aunque no siempre ha sido fácil.\n\nLa idea no se me ocurrió por el dinero, sino al ordenar mi armario. Encontré catorce camisetas que no me había puesto nunca, algunas todavía con la etiqueta. Me pareció absurdo seguir comprando cosas que no necesitaba.\n\n¿Qué he hecho durante este año? Lo primero fue aprender a arreglar mi propia ropa. Mi vecina Encarna, que fue costurera muchos años, me enseñó a coser botones y a cambiar cremalleras. También he descubierto las tiendas de segunda mano de Sevilla. Al principio me daba un poco de vergüenza entrar, pero ahora voy casi todos los meses. Lo bueno es que encuentras ropa de calidad por muy poco dinero. Lo malo es que tienes que buscar mucho y no siempre hay tu talla.\n\nEl momento más difícil llegó en septiembre, cuando me invitaron a la boda de un compañero de trabajo. No tenía nada elegante y no encontraba ningún vestido de segunda mano que me gustara. Al final, una amiga me prestó uno precioso y nadie se dio cuenta de que no era mío.\n\nNo quiero decir que todos tengamos que dejar de comprar ropa. Sé que para muchas personas, por ejemplo para las familias con niños pequeños que crecen cada mes, es complicado. Pero creo que es importante que pensemos un poco antes de pagar: ¿de verdad lo necesito? ¿Cuántas veces me lo voy a poner?\n\n¿Y ahora qué? He decidido seguir, pero con una regla menos estricta: puedo comprar algo nuevo solo si antes regalo o vendo dos prendas que ya no uso. Mi hermana dice que esta vez tampoco voy a aguantar. Ya veremos.\n\nSamira Haddad"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-long-text-0004-1",
+				"stem": "¿Por qué decidió Samira no comprar ropa nueva?",
+				"choices": [
+					"Quería ahorrar para las rebajas.",
+					"Vio que tenía mucha ropa sin usar.",
+					"Su hermana le propuso hacerlo juntas."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Tidying her wardrobe she found \"catorce camisetas que no me había puesto nunca\". She says it was not about money.",
+					"de": "Beim Aufräumen fand sie „catorce camisetas que no me había puesto nunca“. Ums Geld ging es ihr nach eigener Aussage nicht."
+				}
+			},
+			{
+				"id": "b1-long-text-0004-2",
+				"stem": "¿Qué aprendió con su vecina Encarna?",
+				"choices": [
+					"A hacer pequeños arreglos en su ropa.",
+					"A buscar tiendas de segunda mano.",
+					"A coser vestidos elegantes para bodas."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Encarna taught her \"a coser botones y a cambiar cremalleras\", small repairs. She found the second-hand shops herself.",
+					"de": "Encarna brachte ihr „a coser botones y a cambiar cremalleras“ bei, also kleine Reparaturen. Die Secondhandläden entdeckte sie selbst."
+				}
+			},
+			{
+				"id": "b1-long-text-0004-3",
+				"stem": "Según Samira, un problema de las tiendas de segunda mano es que…",
+				"choices": [
+					"la ropa suele ser de poca calidad.",
+					"los precios son demasiado altos.",
+					"no siempre encuentras ropa de tu tamaño."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Lo malo es que ... no siempre hay tu talla\". She says the quality is good and the prices low.",
+					"de": "„Lo malo es que ... no siempre hay tu talla“. Qualität und Preise findet sie gut."
+				}
+			},
+			{
+				"id": "b1-long-text-0004-4",
+				"stem": "¿Qué llevó Samira a la boda?",
+				"choices": [
+					"Un vestido que no era suyo.",
+					"Un vestido de segunda mano.",
+					"Un vestido viejo arreglado por ella."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Una amiga me prestó uno\": she wore a borrowed dress. She found no second-hand dress she liked.",
+					"de": "„Una amiga me prestó uno“: Sie trug ein geliehenes Kleid. Ein Secondhandkleid, das ihr gefiel, fand sie nicht."
+				}
+			},
+			{
+				"id": "b1-long-text-0004-5",
+				"stem": "¿Qué regla quiere seguir Samira a partir de ahora?",
+				"choices": [
+					"Dar o vender dos prendas antes de comprar una.",
+					"Comprar ropa únicamente en tiendas de segunda mano.",
+					"Comprar como máximo una prenda nueva al mes."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "She can buy something new \"solo si antes regalo o vendo dos prendas\" she no longer wears.",
+					"de": "Sie darf etwas Neues kaufen, „solo si antes regalo o vendo dos prendas“, die sie nicht mehr trägt."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-long-text-0005",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Compañeros de piso con cincuenta años de diferencia\n\nCuando Iker Zubiri llegó a Valladolid para estudiar Ingeniería, buscó piso durante semanas. Todo lo que encontraba era demasiado caro o estaba muy lejos de la universidad. Al final, un compañero de clase le habló de Puerta Abierta, una asociación que pone en contacto a estudiantes con personas mayores que viven solas y tienen una habitación libre.\n\nDesde octubre, Iker, de 19 años, vive con Amparo Rueda, una profesora jubilada de 74. No paga alquiler; solo ayuda con los gastos de luz y agua, unos cuarenta euros al mes. A cambio, tiene que dormir en casa la mayoría de las noches y acompañar a Amparo algunas horas a la semana. «No soy su enfermero ni su cocinero», aclara Iker. «Hacemos la compra juntos los sábados y cenamos juntos casi todos los días, pero cada uno tiene su vida».\n\nPara Amparo, lo más importante no es la ayuda en casa. «Desde que mis hijos se fueron a vivir a Alemania, la casa estaba muy silenciosa. Ahora vuelvo a oír música y risas por el pasillo». Ella, además, le ha enseñado a cocinar algunos platos castellanos, y él le ha enseñado a usar el móvil para hacer videollamadas con sus nietos.\n\nLa asociación no junta a cualquiera. Antes, una psicóloga entrevista a las dos personas y les pregunta por sus costumbres: a qué hora se levantan, si fuman, si les gustan los animales... «Es como buscar pareja, pero sin romanticismo», bromea Marta Villalobos, la coordinadora. Después firman un acuerdo con las normas de la convivencia, y la asociación los visita cada dos meses para ver cómo va todo.\n\nNo siempre funciona. Este curso, de las treinta parejas que empezaron, cuatro decidieron terminar antes de Navidad, casi siempre por los horarios. «Hay estudiantes que vuelven muy tarde, y eso a una persona mayor le preocupa», explica Villalobos.\n\nIker y Amparo, de momento, quieren seguir el año que viene. «Mis amigos al principio no lo entendían», dice él. «Ahora alguno me pregunta si Amparo tiene una amiga con una habitación libre»."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-long-text-0005-1",
+				"stem": "¿Por qué no encontraba Iker un piso adecuado?",
+				"choices": [
+					"Ningún compañero de clase quería vivir con él.",
+					"Los que veía costaban mucho o estaban lejos.",
+					"La universidad solo ofrecía pisos para dos años."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Everything he found was \"demasiado caro o estaba muy lejos de la universidad\". A classmate only told him about the association.",
+					"de": "Alles, was er fand, war „demasiado caro o estaba muy lejos de la universidad“. Ein Mitstudent erzählte ihm nur von dem Verein."
+				}
+			},
+			{
+				"id": "b1-long-text-0005-2",
+				"stem": "¿Qué tiene que hacer Iker a cambio de la habitación?",
+				"choices": [
+					"Dormir casi siempre en casa y acompañar a Amparo.",
+					"Pagar un alquiler de unos cuarenta euros cada mes.",
+					"Preparar la cena para Amparo todos los días."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "He must \"dormir en casa la mayoría de las noches y acompañar a Amparo\". The forty euros are for electricity and water, not rent.",
+					"de": "Er muss „dormir en casa la mayoría de las noches y acompañar a Amparo“. Die vierzig Euro sind für Strom und Wasser, keine Miete."
+				}
+			},
+			{
+				"id": "b1-long-text-0005-3",
+				"stem": "Para Amparo, lo mejor de vivir con Iker es que…",
+				"choices": [
+					"su casa ya no está tan callada.",
+					"él la ayuda mucho con las tareas.",
+					"ella ha aprendido recetas nuevas."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "She says the most important thing is not the help: before, the house was \"muy silenciosa\", and now she hears music and laughter again. She taught him recipes, not the other way round.",
+					"de": "Ihr ist nicht die Hilfe am wichtigsten: Früher war das Haus „muy silenciosa“, jetzt hört sie wieder Musik und Lachen. Rezepte hat sie ihm beigebracht, nicht umgekehrt."
+				}
+			},
+			{
+				"id": "b1-long-text-0005-4",
+				"stem": "Antes de que dos personas empiecen a vivir juntas, la asociación…",
+				"choices": [
+					"va a visitarlas a casa cada dos meses.",
+					"les hace preguntas sobre su forma de vivir.",
+					"busca a alguien que estudie lo mismo."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "A psychologist interviews both and asks \"por sus costumbres\" (their habits). The visits every two months come afterwards.",
+					"de": "Eine Psychologin befragt beide „por sus costumbres“ (nach ihren Gewohnheiten). Die Besuche alle zwei Monate kommen erst danach."
+				}
+			},
+			{
+				"id": "b1-long-text-0005-5",
+				"stem": "¿Por qué terminaron antes algunas parejas?",
+				"choices": [
+					"Porque los estudiantes fumaban en casa.",
+					"Porque casi siempre tenían horarios distintos.",
+					"Porque los estudiantes se fueron por Navidad."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Four pairs stopped before Christmas \"casi siempre por los horarios\", for example students coming home very late.",
+					"de": "Vier Paare hörten vor Weihnachten auf, „casi siempre por los horarios“, zum Beispiel weil Studenten sehr spät heimkamen."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-long-text-0006",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Del ático en Barcelona a un pueblo de noventa vecinos\n\nHace dos años, Julia Ferrer y Dragoș Munteanu vivían en un ático pequeño en Barcelona y casi no conocían a sus vecinos. Ella es diseñadora gráfica; él, programador. Cuando sus empresas les permitieron trabajar desde casa, empezaron a preguntarse: «¿Y por qué no desde otra casa, lejos de aquí?».\n\nHoy viven en Arenillas del Monte, un pueblo de Soria con noventa habitantes, una plaza, un bar y ninguna tienda. Llegaron gracias a un programa del ayuntamiento, que ofrece casas a precios bajos a las familias que se comprometen a quedarse al menos tres años. Por una casa de piedra con jardín pagan 250 euros al mes, menos de la mitad que por su ático.\n\nEl ayuntamiento también ha convertido la antigua escuela en un espacio de trabajo compartido con una buena conexión a internet. Allí trabajan cada día ocho personas, casi todas llegadas de fuera. «Al principio pensé que lo usaría poco», cuenta Dragoș, «pero trabajar solo en casa todo el día no es bueno para mí. En la escuela tomamos café juntos y hablamos de algo más que de trabajo».\n\nPero la vida en el pueblo también tiene sus problemas. El médico solo viene dos mañanas por semana, y para hacer una compra grande hay que conducir cuarenta minutos hasta la capital. «En invierno, cuando nieva, a veces no podemos salir en dos o tres días», reconoce Julia. «Hay que organizarse mucho mejor que en la ciudad».\n\nPara la alcaldesa, Felisa Gómez, los nuevos vecinos son una buena noticia, pero no la solución a todo. «Lo que más necesitamos son niños. Si no llegan al menos cuatro, no podremos tener un aula propia y los pequeños seguirán yendo en autobús a otro pueblo». De momento, en Arenillas solo viven dos.\n\nJulia y Dragoș todavía no saben si se quedarán para siempre. «Echamos de menos el cine y a nuestros amigos», dice Julia. «Pero cuando abro la ventana y solo oigo los pájaros, pienso que hemos tomado la decisión correcta»."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-long-text-0006-1",
+				"stem": "¿Qué hizo posible que Julia y Dragoș dejaran Barcelona?",
+				"choices": [
+					"Sus empresas les dejaron trabajar a distancia.",
+					"Encontraron trabajo en el ayuntamiento del pueblo.",
+					"Vendieron su ático por un precio muy alto."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Their companies \"les permitieron trabajar desde casa\", so they could work from a house far away.",
+					"de": "Ihre Firmen „les permitieron trabajar desde casa“, also konnten sie auch von einem Haus weit weg arbeiten."
+				}
+			},
+			{
+				"id": "b1-long-text-0006-2",
+				"stem": "Para conseguir una casa barata, las familias tienen que…",
+				"choices": [
+					"pagar la mitad del precio antes de llegar.",
+					"vivir en el pueblo un mínimo de tres años.",
+					"trabajar en la antigua escuela del pueblo."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The programme is for families \"que se comprometen a quedarse al menos tres años\".",
+					"de": "Das Programm gilt für Familien, „que se comprometen a quedarse al menos tres años“."
+				}
+			},
+			{
+				"id": "b1-long-text-0006-3",
+				"stem": "¿Qué opina Dragoș del espacio de trabajo compartido?",
+				"choices": [
+					"Lo usa poco porque prefiere trabajar en casa.",
+					"Le gusta porque así no pasa el día solo.",
+					"Cree que la conexión a internet es lenta."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "He thought he would use it little, but working alone at home all day \"no es bueno para mí\"; there he has coffee and talks with others.",
+					"de": "Er dachte, er würde ihn wenig nutzen, aber den ganzen Tag allein zu Hause zu arbeiten „no es bueno para mí“; dort trinkt er Kaffee mit anderen."
+				}
+			},
+			{
+				"id": "b1-long-text-0006-4",
+				"stem": "Según Julia, vivir en el pueblo…",
+				"choices": [
+					"exige planificar las cosas con más cuidado.",
+					"es más complicado en verano por el calor.",
+					"significa ir al médico a la capital cada semana."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Julia says \"hay que organizarse mucho mejor que en la ciudad\", for example when snow keeps them at home in winter.",
+					"de": "Julia sagt: „hay que organizarse mucho mejor que en la ciudad“, zum Beispiel, wenn sie im Winter wegen Schnee nicht hinauskönnen."
+				}
+			},
+			{
+				"id": "b1-long-text-0006-5",
+				"stem": "¿Qué preocupa a la alcaldesa?",
+				"choices": [
+					"Que en el pueblo vivan muy pocos niños.",
+					"Que los nuevos vecinos se vayan pronto.",
+					"Que el autobús escolar cueste demasiado."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "She says \"lo que más necesitamos son niños\": without at least four there will be no classroom in the village, and now there are only two.",
+					"de": "Sie sagt: „lo que más necesitamos son niños“. Ohne mindestens vier gibt es kein eigenes Klassenzimmer, und jetzt sind es nur zwei."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-long-text-0007",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Nadia El Amrani, árbitra: «El partido más difícil se juega en la grada»\n\nNadia El Amrani tiene 24 años, estudia Magisterio en Huelva y todos los fines de semana arbitra partidos de fútbol de niños y jóvenes. Empezó con dieciséis años y esta temporada ha subido a la categoría regional. Hablamos con ella antes de un partido.\n\n—¿Por qué decidió ser árbitra y no jugadora?\n—Jugué varios años en el equipo de mi barrio, pero no era muy buena, la verdad. Un día no vino el árbitro y el entrenador me pidió que dirigiera yo el partido. Me sentí muy cómoda con el silbato. Al mes siguiente ya me había apuntado al curso de la federación.\n\n—¿Qué es lo más difícil de su trabajo?\n—No son las reglas ni correr noventa minutos. Lo más difícil es el público, sobre todo en los partidos de los más pequeños. Algunos padres gritan muchísimo, a los niños y a mí. Yo intento no escuchar, pero a veces paro el partido y hablo con el delegado del equipo.\n\n—¿Ha notado alguna diferencia por ser mujer?\n—Al principio sí. Había personas que me miraban como si yo no supiera nada de fútbol. Ahora pasa menos, porque cada vez hay más chicas arbitrando. En mi grupo de Huelva ya somos once.\n\n—¿Cómo se prepara para un partido?\n—Entreno cuatro días a la semana: dos de carrera y dos en el gimnasio. Además, cada lunes vemos vídeos de nuestros partidos con un instructor, que nos explica qué hemos hecho bien y qué podemos mejorar. Es duro ver tus errores en una pantalla, pero se aprende mucho.\n\n—¿Gana dinero arbitrando?\n—Algo, sí: entre veinte y cuarenta euros por partido, depende de la categoría. Me ayuda a pagar mis estudios, pero no lo hago por el dinero.\n\n—¿Qué consejo daría a quien quiere empezar?\n—Que no tenga miedo de equivocarse. Todos los árbitros cometemos errores; lo importante es tomar las decisiones con calma y explicarlas bien. Y que piense que, sin árbitros, los niños no pueden jugar."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-long-text-0007-1",
+				"stem": "¿Cómo empezó Nadia a arbitrar?",
+				"choices": [
+					"Su entrenador la apuntó a un curso de la federación.",
+					"Una vez sustituyó a un árbitro que no vino.",
+					"Quería jugar en un equipo de categoría regional."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The referee did not come and the coach asked her \"que dirigiera yo el partido\". She signed up for the course herself a month later.",
+					"de": "Der Schiedsrichter kam nicht, und der Trainer bat sie, „que dirigiera yo el partido“. Zum Kurs meldete sie sich einen Monat später selbst an."
+				}
+			},
+			{
+				"id": "b1-long-text-0007-2",
+				"stem": "Según Nadia, lo más difícil de arbitrar es…",
+				"choices": [
+					"la actitud de algunas personas del público.",
+					"aprender bien todas las reglas del fútbol.",
+					"correr sin parar durante todo el partido."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Lo más difícil es el público\": some parents shout a lot. She says it is not the rules or the running.",
+					"de": "„Lo más difícil es el público“: Manche Eltern schreien sehr. Die Regeln und das Laufen sind es laut ihr nicht."
+				}
+			},
+			{
+				"id": "b1-long-text-0007-3",
+				"stem": "Sobre ser mujer y árbitra, Nadia dice que…",
+				"choices": [
+					"es la única chica de su grupo de Huelva.",
+					"nunca ha notado ninguna diferencia.",
+					"hoy tiene menos problemas que al principio."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "At first some people looked at her as if she knew nothing, but \"ahora pasa menos\" because there are more women referees.",
+					"de": "Am Anfang sahen manche sie an, als verstehe sie nichts vom Fußball, aber „ahora pasa menos“, weil es mehr Schiedsrichterinnen gibt."
+				}
+			},
+			{
+				"id": "b1-long-text-0007-4",
+				"stem": "¿Qué hace Nadia los lunes?",
+				"choices": [
+					"Sale a correr con otros árbitros.",
+					"Va al gimnasio con su grupo.",
+					"Revisa sus partidos con un instructor."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Cada lunes vemos vídeos de nuestros partidos con un instructor\", who tells them what to improve.",
+					"de": "„Cada lunes vemos vídeos de nuestros partidos con un instructor“, der ihnen sagt, was sie verbessern können."
+				}
+			},
+			{
+				"id": "b1-long-text-0007-5",
+				"stem": "¿Qué consejo da Nadia a los nuevos árbitros?",
+				"choices": [
+					"Empezar siempre con partidos de niños pequeños.",
+					"Pensar en el dinero que pueden ganar.",
+					"Aceptar que alguna vez se van a equivocar."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "She says \"que no tenga miedo de equivocarse\": all referees make mistakes. She says she does not do it for the money.",
+					"de": "Sie sagt: „que no tenga miedo de equivocarse“, denn alle Schiedsrichter machen Fehler. Sie selbst macht es nicht wegen des Geldes."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-long-text-0008",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Universidad Popular de Alcorcón\nCurso de fotografía digital (nivel inicial): condiciones de participación\n\nFechas y horario\nEl curso empieza el martes 6 de octubre y termina el martes 15 de diciembre. Las clases son los martes de 18:30 a 20:30 en el aula 4. Además, habrá dos salidas para hacer fotos por la ciudad, los sábados 7 de noviembre y 12 de diciembre por la mañana.\n\nRequisitos\nEl curso está pensado para personas mayores de 16 años que quieren aprender a usar bien su cámara. No hace falta tener una cámara profesional: puedes venir con una cámara sencilla o incluso con el móvil, aunque para algunos ejercicios es mejor tener una cámara con modo manual. Si no tienes, el centro presta cuatro cámaras; resérvala con una semana de antelación.\n\nMatrícula y precio\nEl curso cuesta 85 euros. Las personas empadronadas en Alcorcón pagan 60 euros, y los estudiantes y los mayores de 65 años tienen además un descuento del 50 % sobre el precio que les corresponda. La matrícula se hace en la secretaría del centro o en nuestra página web del 1 al 25 de septiembre. Las plazas son limitadas (quince por grupo) y se dan por orden de inscripción.\n\nCancelaciones\nSi no puedes empezar el curso, avísanos antes del 30 de septiembre y te devolveremos todo el dinero. Después de esa fecha, solo devolvemos el dinero por razones médicas y con justificante. Si se inscriben menos de ocho alumnos, el centro cancelará el curso y devolverá el importe completo.\n\nAsistencia y certificado\nPara recibir el certificado tienes que venir como mínimo al 80 % de las clases y presentar al final una pequeña colección de diez fotos propias. Las mejores fotos de cada grupo se expondrán en el vestíbulo del centro durante el mes de enero.\n\nMás información\nPregunta en la secretaría, de lunes a jueves, de 10:00 a 13:00 y de 17:00 a 20:00, o escríbenos a través de la página web."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-long-text-0008-1",
+				"stem": "Para hacer el curso…",
+				"choices": [
+					"hace falta una cámara profesional.",
+					"se puede usar el teléfono móvil.",
+					"hay que comprar una cámara nueva."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "You can come \"con una cámara sencilla o incluso con el móvil\"; the centre also lends four cameras.",
+					"de": "Man kann „con una cámara sencilla o incluso con el móvil“ kommen; das Zentrum verleiht auch vier Kameras."
+				}
+			},
+			{
+				"id": "b1-long-text-0008-2",
+				"stem": "Lucía es estudiante y está empadronada en Alcorcón. ¿Cuánto paga?",
+				"choices": [
+					"42,50 euros.",
+					"60 euros.",
+					"30 euros."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Residents pay 60 euros, and students get 50 % off \"sobre el precio que les corresponda\": half of 60 is 30. Half of 85 would be for a student from elsewhere.",
+					"de": "Einwohner zahlen 60 Euro, Studenten bekommen 50 % „sobre el precio que les corresponda“: die Hälfte von 60 ist 30. Die Hälfte von 85 gilt für Studenten von außerhalb."
+				}
+			},
+			{
+				"id": "b1-long-text-0008-3",
+				"stem": "Hugo cancela su plaza el 5 de octubre porque tiene mucho trabajo. ¿Qué pasa?",
+				"choices": [
+					"Le devuelven la mitad del precio.",
+					"Puede pasar a otro grupo del curso.",
+					"No recupera lo que ha pagado."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "After 30 September money is returned \"solo ... por razones médicas\", and work is not a medical reason.",
+					"de": "Nach dem 30. September gibt es Geld „solo ... por razones médicas“ zurück, und Arbeit ist kein medizinischer Grund."
+				}
+			},
+			{
+				"id": "b1-long-text-0008-4",
+				"stem": "El centro no hará el curso si…",
+				"choices": [
+					"se apuntan más de quince personas.",
+					"no hay cámaras para todos los alumnos.",
+					"se apuntan menos de ocho personas."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Si se inscriben menos de ocho alumnos, el centro cancelará el curso\". Fifteen is the maximum per group.",
+					"de": "„Si se inscriben menos de ocho alumnos, el centro cancelará el curso“. Fünfzehn ist die Höchstzahl pro Gruppe."
+				}
+			},
+			{
+				"id": "b1-long-text-0008-5",
+				"stem": "Para recibir el certificado hay que…",
+				"choices": [
+					"tener una foto en la exposición de enero.",
+					"ir a casi todas las clases y entregar diez fotos.",
+					"participar en las dos salidas de los sábados."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "You need \"como mínimo al 80 % de las clases\" and a collection of ten of your own photos. Only the best photos go into the exhibition.",
+					"de": "Man braucht „como mínimo al 80 % de las clases“ und eine Sammlung von zehn eigenen Fotos. In die Ausstellung kommen nur die besten Fotos."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-long-text-0009",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "La semana de cuatro días, a prueba en una fábrica de Burgos\n\nDesde enero, los 62 trabajadores de Muebles Arlanza, una fábrica de muebles de cocina de Burgos, no trabajan los viernes. La empresa ha decidido probar durante un año la semana de cuatro días, una idea de la que se habla mucho, pero que todavía muy pocas empresas españolas han puesto en práctica.\n\nEl cambio no significa trabajar menos horas cada día. Antes, la plantilla trabajaba 40 horas semanales; ahora trabaja 36: nueve horas de lunes a jueves. Los sueldos no han bajado. «Sabíamos que era un riesgo», explica el director, Aurelio Santamaría. «Pero cada vez nos costaba más encontrar personal joven, y pensamos que esto podía hacer la empresa más atractiva».\n\nSeis meses después, los primeros datos son positivos. La fábrica produce casi lo mismo que antes, y los trabajadores faltan mucho menos. Según el director, la razón es sencilla: «Ahora la gente va al médico o al banco, o lleva a los niños al dentista, el viernes, y no tiene que pedir horas libres durante la semana».\n\nEntre los trabajadores, la opinión general es buena, aunque no todos lo viven igual. Wang Jun, que lleva diez años en el taller de montaje, está encantado: «Los viernes voy a la montaña con mi hija. Antes solo podíamos hacerlo uno o dos domingos al mes». En cambio, Sonia Arnáiz, del departamento de ventas, ve algunos problemas. «Muchos clientes llaman los viernes, y alguien tiene que contestar. Nos turnamos, pero eso significa que a veces yo libro un lunes, y no es lo mismo».\n\nLas jornadas de nueve horas también son más cansadas, sobre todo en verano. Por eso, la empresa ha puesto dos descansos de veinte minutos en lugar de uno.\n\nEl comité de empresa apoya la prueba, pero pide que se haga un estudio serio antes de decidir si el nuevo horario se queda para siempre. La decisión final se tomará en diciembre, después de una votación de toda la plantilla."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-long-text-0009-1",
+				"stem": "¿Por qué decidió la empresa probar este horario?",
+				"choices": [
+					"Porque la fábrica tenía menos pedidos que antes.",
+					"Porque los trabajadores ya lo habían votado.",
+					"Para que trabajar allí interese más a los jóvenes."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The director says it was getting harder to find \"personal joven\" and the change could make the company \"más atractiva\". The vote only comes in December.",
+					"de": "Der Direktor sagt, es wurde immer schwerer, „personal joven“ zu finden, und die Änderung könne die Firma „más atractiva“ machen. Die Abstimmung kommt erst im Dezember."
+				}
+			},
+			{
+				"id": "b1-long-text-0009-2",
+				"stem": "Con el nuevo horario, los trabajadores…",
+				"choices": [
+					"trabajan más horas al día, pero menos a la semana.",
+					"ganan un poco menos dinero que antes del cambio.",
+					"hacen en total las mismas horas semanales que antes."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "They now work nine hours a day from Monday to Thursday, 36 instead of 40 a week, and \"los sueldos no han bajado\".",
+					"de": "Sie arbeiten jetzt neun Stunden täglich von Montag bis Donnerstag, 36 statt 40 pro Woche, und „los sueldos no han bajado“."
+				}
+			},
+			{
+				"id": "b1-long-text-0009-3",
+				"stem": "Según el director, ¿por qué faltan menos los trabajadores?",
+				"choices": [
+					"Hacen sus citas y gestiones el día libre.",
+					"Tienen más descansos durante la jornada.",
+					"Trabajan menos horas en verano."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "He says people now go to the doctor or the bank \"el viernes\" and do not have to ask for time off during the week.",
+					"de": "Er sagt, die Leute gehen jetzt „el viernes“ zum Arzt oder zur Bank und müssen unter der Woche nicht freinehmen."
+				}
+			},
+			{
+				"id": "b1-long-text-0009-4",
+				"stem": "¿Qué piensa Sonia Arnáiz del cambio?",
+				"choices": [
+					"Prefiere librar los lunes en lugar de los viernes.",
+					"Los clientes deberían llamar solo de lunes a jueves.",
+					"En su departamento trae algunas complicaciones."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Clients call on Fridays, so sales staff take turns, and sometimes she has Monday off instead, which \"no es lo mismo\".",
+					"de": "Kunden rufen freitags an, deshalb wechselt sich der Verkauf ab, und manchmal hat sie stattdessen montags frei, was „no es lo mismo“ ist."
+				}
+			},
+			{
+				"id": "b1-long-text-0009-5",
+				"stem": "¿Cómo se decidirá si el horario continúa?",
+				"choices": [
+					"Lo decidirá el comité después de un estudio.",
+					"El director tomará la decisión en junio.",
+					"Lo votará toda la plantilla en diciembre."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"La decisión final se tomará en diciembre, después de una votación de toda la plantilla\". The committee only asks for a study.",
+					"de": "„La decisión final se tomará en diciembre, después de una votación de toda la plantilla“. Der Betriebsrat fordert nur eine Studie."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-long-text-0010",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Detectives de basura en la playa\n\nUna mañana de abril, una veintena de alumnos del instituto Mar Blava de Benicàssim (Castellón) camina despacio por la playa con guantes, bolsas y una libreta. No están solo limpiando: están investigando. Forman parte de un proyecto de Biología en el que cada grupo estudia los mismos cien metros de playa una vez al mes y apunta todo lo que encuentra.\n\nLa idea fue de su profesora, Inmaculada Ferrando. «Los chicos estaban cansados de oír hablar del plástico en el mar como de algo lejano», cuenta. «Quería que lo vieran con sus propios ojos y que trabajaran con datos reales, como hacen los científicos».\n\nDespués de seis meses, los resultados han sorprendido a todos. Lo que más encuentran no son botellas ni bolsas, sino restos de cigarrillos: casi la mitad de todos los objetos. En segundo lugar están los trozos de plástico duro, tan pequeños que a veces es difícil verlos. «Al principio pensaba que la playa estaba limpia», reconoce Alba, de 16 años. «Ahora no puedo ir sin mirar la arena».\n\nLos alumnos también han descubierto que la basura cambia con las estaciones. En verano hay más restos de comida y latas, que dejan los turistas; en invierno, después de las tormentas, el mar trae cosas de muy lejos. Una vez encontraron una botella con una etiqueta en griego.\n\nEl trabajo no se ha quedado en el instituto. En mayo, los alumnos presentaron sus datos en el ayuntamiento, y este ha decidido poner ceniceros gratuitos en la entrada de las playas este verano. Además, una universidad de Valencia ha pedido usar sus datos para un estudio más grande sobre la costa mediterránea.\n\nPara Inmaculada Ferrando, lo mejor no son los números. «Algunos alumnos que nunca habían mostrado interés por la ciencia ahora quieren estudiarla en la universidad. Eso no aparece en ningún examen, pero para mí es el mayor éxito del proyecto»."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-long-text-0010-1",
+				"stem": "¿Qué hacen los alumnos en la playa?",
+				"choices": [
+					"Recogen y anotan la basura de una zona fija.",
+					"Limpian toda la playa una vez a la semana.",
+					"Buscan animales marinos para la clase."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Each group studies \"los mismos cien metros de playa una vez al mes\" and writes down everything it finds.",
+					"de": "Jede Gruppe untersucht „los mismos cien metros de playa una vez al mes“ und notiert alles, was sie findet."
+				}
+			},
+			{
+				"id": "b1-long-text-0010-2",
+				"stem": "¿Por qué empezó la profesora este proyecto?",
+				"choices": [
+					"Los alumnos le habían pedido limpiar la playa.",
+					"El ayuntamiento necesitaba datos sobre la basura de la costa.",
+					"Quería que los alumnos vieran el problema de cerca."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "She wanted them to see it \"con sus propios ojos\" and work with real data, because for them plastic in the sea seemed far away.",
+					"de": "Sie wollte, dass sie es „con sus propios ojos“ sehen und mit echten Daten arbeiten, weil Plastik im Meer für sie weit weg schien."
+				}
+			},
+			{
+				"id": "b1-long-text-0010-3",
+				"stem": "¿Qué encuentran los alumnos con más frecuencia?",
+				"choices": [
+					"Botellas y bolsas de plástico.",
+					"Restos de cigarrillos.",
+					"Latas y restos de comida."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Not bottles or bags but \"restos de cigarrillos\", almost half of all objects. Cans and food are typical only in summer.",
+					"de": "Nicht Flaschen oder Tüten, sondern „restos de cigarrillos“, fast die Hälfte aller Gegenstände. Dosen und Essensreste gibt es vor allem im Sommer."
+				}
+			},
+			{
+				"id": "b1-long-text-0010-4",
+				"stem": "¿Qué ha hecho el ayuntamiento después de conocer los datos?",
+				"choices": [
+					"Ha decidido poner ceniceros gratis en las playas.",
+					"Ha pedido los datos para un estudio más grande.",
+					"Ha prohibido comer en la playa en verano."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "It decided to put \"ceniceros gratuitos\" at the beach entrances. It was a university that asked for the data.",
+					"de": "Sie hat beschlossen, „ceniceros gratuitos“ an den Stränden aufzustellen. Die Daten wollte eine Universität haben."
+				}
+			},
+			{
+				"id": "b1-long-text-0010-5",
+				"stem": "Para la profesora, lo más importante del proyecto es que…",
+				"choices": [
+					"los alumnos han sacado mejores notas en los exámenes.",
+					"una universidad va a usar los datos del instituto.",
+					"algunos alumnos ahora se interesan por la ciencia."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "She says \"lo mejor no son los números\": some pupils now want to study science, \"el mayor éxito del proyecto\".",
+					"de": "Sie sagt „lo mejor no son los números“: Manche Schüler wollen jetzt Naturwissenschaften studieren, „el mayor éxito del proyecto“."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-long-text-0011",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "¿Demasiado mayor para aprender un idioma? Yo creo que no\n\nTengo 58 años y hace dos empecé a estudiar coreano. Cuando lo cuento, la gente suele poner la misma cara: una mezcla de sorpresa y pena. «¿A tu edad? Con lo difícil que es...». Hoy quiero explicar por qué no estoy de acuerdo con esa idea tan extendida de que, a partir de cierta edad, ya no se puede aprender un idioma.\n\nEmpecé por una razón muy personal. Mi hija Leyre trabaja en Seúl desde hace tres años, y la primera vez que fui a visitarla me sentí como un niño perdido. No podía leer ni el nombre de una calle. Al volver a Córdoba me apunté a un curso en la escuela de idiomas.\n\nEs verdad que hay cosas que me cuestan más que a mis compañeros de veinte años. Tardo más en recordar las palabras nuevas y mi pronunciación, según mi profesora, es «muy cordobesa». Pero también tengo ventajas. Soy más constante: no he faltado a ninguna clase en dos años. Y sé organizarme: estudio media hora cada mañana, antes de desayunar, en lugar de intentar estudiar cuatro horas el domingo.\n\nLo que más me ha ayudado no han sido los libros, sino las conversaciones. Cada jueves hablo una hora por internet con Min-jun, un estudiante coreano que quiere mejorar su español. La primera media hora hablamos en coreano y la segunda, en español. Nos corregimos los errores y nos reímos mucho.\n\nNo digo que sea fácil ni que todo el mundo deba estudiar coreano. Lo que digo es que la edad no debería ser una excusa. Creo que el problema de muchos adultos no es la memoria, sino el miedo a hacer el ridículo. Los niños hablan sin pensar en los errores; nosotros, en cambio, preferimos callarnos.\n\nEl mes pasado volví a Seúl. Pedí la comida en un restaurante, pregunté por una calle y entendí la respuesta. Leyre me miró y me dijo: «Papá, ya no me necesitas como traductora». No sé si ella estaba contenta, pero yo, desde luego, sí.\n\nGonzalo Arteaga"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-long-text-0011-1",
+				"stem": "¿Por qué empezó Gonzalo a estudiar coreano?",
+				"choices": [
+					"Su hija le pidió que aprendiera el idioma.",
+					"Quería buscar trabajo en Seúl, como su hija.",
+					"En Corea no entendía casi nada."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "On his first visit to his daughter he felt \"como un niño perdido\" and could not even read a street name.",
+					"de": "Beim ersten Besuch bei seiner Tochter fühlte er sich „como un niño perdido“ und konnte nicht einmal einen Straßennamen lesen."
+				}
+			},
+			{
+				"id": "b1-long-text-0011-2",
+				"stem": "Según Gonzalo, una ventaja de aprender a su edad es que…",
+				"choices": [
+					"recuerda las palabras nuevas mejor que los jóvenes.",
+					"pronuncia mejor que sus compañeros.",
+					"estudia con más regularidad que los jóvenes."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "He says \"soy más constante\": he has not missed a class in two years. He finds new words harder to remember.",
+					"de": "Er sagt „soy más constante“: Er hat in zwei Jahren keine Stunde verpasst. Neue Wörter merkt er sich schwerer."
+				}
+			},
+			{
+				"id": "b1-long-text-0011-3",
+				"stem": "¿Cómo estudia Gonzalo normalmente?",
+				"choices": [
+					"Cuatro horas seguidas los domingos.",
+					"Un rato cada día, temprano por la mañana.",
+					"Media hora cada noche después de cenar."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "He studies \"media hora cada mañana, antes de desayunar\", instead of four hours on Sunday.",
+					"de": "Er lernt „media hora cada mañana, antes de desayunar“, statt vier Stunden am Sonntag."
+				}
+			},
+			{
+				"id": "b1-long-text-0011-4",
+				"stem": "¿Qué piensa Gonzalo de los adultos que aprenden idiomas?",
+				"choices": [
+					"Aprenden menos porque tienen peor memoria que los niños.",
+					"Deberían elegir idiomas más fáciles que el coreano.",
+					"Les frena más el miedo a equivocarse que la memoria."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "He believes the problem \"no es la memoria, sino el miedo a hacer el ridículo\".",
+					"de": "Er glaubt, das Problem sei „no es la memoria, sino el miedo a hacer el ridículo“."
+				}
+			},
+			{
+				"id": "b1-long-text-0011-5",
+				"stem": "¿Qué pasó en su último viaje a Seúl?",
+				"choices": [
+					"Su hija tuvo que traducirle todo en el restaurante.",
+					"Pudo hablar con la gente sin ayuda de su hija.",
+					"Conoció por fin en persona a Min-jun."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "He ordered food and asked the way himself, and his daughter said: \"ya no me necesitas como traductora\".",
+					"de": "Er bestellte selbst Essen und fragte nach dem Weg, und seine Tochter sagte: „ya no me necesitas como traductora“."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-long-text-0012",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Guía para visitar las Termas de Fonte Quente (Ourense)\n\nLas Termas de Fonte Quente, junto al río Miño, son unas piscinas de agua caliente natural al aire libre. Son gratuitas y están abiertas todo el año. Para que todos podamos disfrutarlas, te pedimos que leas estas normas y consejos antes de tu visita.\n\nHorario\nDe abril a septiembre, de 8:00 a 23:00. De octubre a marzo, de 9:00 a 21:00. Los lunes, hasta las 14:00, las termas están cerradas por limpieza.\n\nEl agua\nEl agua sale de la tierra a unos 60 grados y se enfría antes de llegar a las piscinas. Aun así, en la piscina pequeña puede estar a 42 grados. Los médicos recomiendan no estar dentro del agua más de veinte minutos seguidos: sal, descansa un rato y bebe agua fresca antes de volver a entrar. Las personas con problemas de corazón o de tensión deberían consultar a su médico antes de bañarse.\n\nNiños\nLos menores de 12 años solo pueden entrar acompañados por un adulto. A los bebés de menos de dos años no se les recomienda bañarse en la piscina pequeña, por la temperatura.\n\nQué traer y qué no\nEs obligatorio llevar chanclas en toda la zona de las piscinas. Puedes traer toalla, una botella de agua y ropa de abrigo para cuando salgas, sobre todo en invierno. No se permite entrar con comida, botellas de cristal ni altavoces. Tampoco se pueden usar jabón ni champú en las piscinas: hay duchas en la entrada.\n\nServicios\nHay vestuarios y taquillas gratuitas; trae tu propio candado. Cerca de la entrada hay una cafetería, abierta de miércoles a domingo.\n\nCómo llegar\nEl tren turístico sale de la plaza Mayor cada hora y para delante de las termas. También puedes ir andando por el paseo del río: son unos 45 minutos desde el centro. El aparcamiento es pequeño y los fines de semana suele estar lleno, así que te recomendamos no venir en coche.\n\nSi tienes dudas, pregunta al personal de las termas, que lleva un chaleco amarillo."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-long-text-0012-1",
+				"stem": "Si alguien quiere bañarse un lunes a las diez de la mañana…",
+				"choices": [
+					"no podrá, porque a esa hora están limpiando.",
+					"tendrá que esperar en la cafetería de la entrada.",
+					"solo podrá usar la piscina pequeña."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Los lunes, hasta las 14:00, las termas están cerradas por limpieza\". The baths are always free.",
+					"de": "„Los lunes, hasta las 14:00, las termas están cerradas por limpieza“. Die Thermen sind immer kostenlos."
+				}
+			},
+			{
+				"id": "b1-long-text-0012-2",
+				"stem": "¿Qué aconsejan hacer después de veinte minutos en el agua?",
+				"choices": [
+					"Pasar a la piscina más caliente.",
+					"Ducharse con jabón en la entrada.",
+					"Salir un rato y beber algo fresco."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The guide says: \"sal, descansa un rato y bebe agua fresca antes de volver a entrar\".",
+					"de": "In der Broschüre steht: „sal, descansa un rato y bebe agua fresca antes de volver a entrar“."
+				}
+			},
+			{
+				"id": "b1-long-text-0012-3",
+				"stem": "Un padre quiere ir con su hija de un año. ¿Qué dice la guía?",
+				"choices": [
+					"La niña no puede entrar en ninguna zona de las termas.",
+					"Es mejor que la niña no se bañe en la piscina pequeña.",
+					"Los niños pequeños no pueden ir a las termas en invierno."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "For babies under two, bathing in the small pool \"no se les recomienda\" because of the temperature. Children may come with an adult.",
+					"de": "Für Babys unter zwei Jahren wird das Baden im kleinen Becken „no se les recomienda“, wegen der Temperatur. Mit einem Erwachsenen dürfen Kinder kommen."
+				}
+			},
+			{
+				"id": "b1-long-text-0012-4",
+				"stem": "¿Qué se puede llevar a las termas?",
+				"choices": [
+					"Un bocadillo para comer junto al agua.",
+					"Una toalla y una botella de agua.",
+					"Un altavoz pequeño para oír música."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Puedes traer toalla, una botella de agua\" and warm clothes. Food and speakers are not allowed.",
+					"de": "„Puedes traer toalla, una botella de agua“ und warme Kleidung. Essen und Lautsprecher sind verboten."
+				}
+			},
+			{
+				"id": "b1-long-text-0012-5",
+				"stem": "¿Por qué recomiendan no ir en coche?",
+				"choices": [
+					"Porque hay pocas plazas para aparcar.",
+					"Porque el tren turístico es gratuito.",
+					"Porque el camino del río está cerrado."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"El aparcamiento es pequeño\" and is often full at weekends. The text says nothing about the train being free.",
+					"de": "„El aparcamiento es pequeño“ und am Wochenende oft voll. Dass der Zug kostenlos ist, steht nicht im Text."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-long-text-0013",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "En Jaén, los juguetes cambian de casa sin dinero\n\nEl segundo domingo de cada mes, una plaza del barrio de San Ildefonso, en Jaén, se llena de mantas con juguetes, cuentos y ropa infantil. Pero allí nadie paga ni un euro. Es el Mercado del Trueque, que organiza desde hace tres años un grupo de madres y padres del barrio.\n\nLa idea surgió en casa de Rocío Expósito. «Mi hijo tenía una habitación llena de juguetes con los que ya no jugaba, y en cada cumpleaños llegaban más», recuerda. «Me daba pena tirarlos, y venderlos por internet me parecía mucho trabajo para tan poco dinero». Habló con otras familias del colegio y, entre todas, organizaron el primer mercado en el patio de un centro cultural. Vinieron unas treinta personas.\n\nHoy son más de trescientas. El sistema es sencillo: al llegar, cada familia entrega lo que trae a los voluntarios, que comprueban que esté limpio y completo. A cambio reciben fichas de cartón: un puzle, un libro o unos pantalones valen una ficha; un juguete grande, dos. Con esas fichas pueden llevarse otros objetos del mismo valor. «No aceptamos nada roto ni juguetes de pilas que no funcionen», explica Rocío. «Si no se lo regalarías a un sobrino, no lo traigas».\n\nPara los niños, el mercado es también una lección. Muchos traen ellos mismos sus juguetes y deciden qué cambian. «Al principio mi hija no quería dar nada», cuenta Karim Ziani, padre de una niña de siete años. «Ahora prepara su bolsa una semana antes y le encanta explicar a otros niños cómo funciona cada juego».\n\nLo que nadie se lleva al final del día no vuelve a casa: los organizadores lo donan a una asociación que ayuda a familias con pocos recursos.\n\nEl éxito también trae problemas. La plaza se ha quedado pequeña y algunos vecinos se han quejado del ruido de los domingos por la mañana. Por eso, el grupo está hablando con el ayuntamiento para llevar el mercado a un parque más grande a partir de septiembre. «Lo importante no es dónde, sino que siga», dice Rocío."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-long-text-0013-1",
+				"stem": "¿Cómo nació la idea del mercado?",
+				"choices": [
+					"Rocío quería vender juguetes viejos por internet.",
+					"El colegio pidió a las familias una actividad nueva.",
+					"El hijo de Rocío tenía muchos juguetes olvidados."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Her son had a room full of toys \"con los que ya no jugaba\". Selling them online seemed too much work to her.",
+					"de": "Ihr Sohn hatte ein Zimmer voller Spielsachen, „con los que ya no jugaba“. Sie online zu verkaufen war ihr zu viel Arbeit."
+				}
+			},
+			{
+				"id": "b1-long-text-0013-2",
+				"stem": "¿Qué hacen los voluntarios cuando llega una familia?",
+				"choices": [
+					"Le venden fichas para pagar los juguetes.",
+					"Revisan lo que trae y le dan fichas.",
+					"Ponen sus juguetes en las mantas."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The volunteers check that everything is \"limpio y completo\" and give cardboard tokens in exchange.",
+					"de": "Die Freiwilligen prüfen, ob alles „limpio y completo“ ist, und geben dafür Pappmarken."
+				}
+			},
+			{
+				"id": "b1-long-text-0013-3",
+				"stem": "Una familia trae tres libros y un juguete grande. ¿Cuántas fichas recibe?",
+				"choices": [
+					"Cinco.",
+					"Cuatro.",
+					"Seis."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Each book is worth one token and a big toy \"dos\": 3 + 2 = 5.",
+					"de": "Jedes Buch ist eine Marke wert und ein großes Spielzeug „dos“: 3 + 2 = 5."
+				}
+			},
+			{
+				"id": "b1-long-text-0013-4",
+				"stem": "Según Karim Ziani, su hija…",
+				"choices": [
+					"todavía no quiere dar ninguno de sus juguetes.",
+					"ha cambiado mucho desde las primeras veces.",
+					"prefiere que su padre le prepare la bolsa."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "At first she did not want to give anything, but \"ahora prepara su bolsa una semana antes\".",
+					"de": "Am Anfang wollte sie nichts hergeben, aber „ahora prepara su bolsa una semana antes“."
+				}
+			},
+			{
+				"id": "b1-long-text-0013-5",
+				"stem": "¿Qué pasa con las cosas que nadie se lleva?",
+				"choices": [
+					"Se regalan a una asociación.",
+					"Vuelven a casa con sus dueños.",
+					"Se guardan para el mes siguiente."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "What nobody takes \"no vuelve a casa\": the organisers give it to an association that helps families.",
+					"de": "Was niemand nimmt, „no vuelve a casa“: Die Organisatoren spenden es einem Verein, der Familien hilft."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-long-text-0014",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Íñigo Aranburu, intérprete de lengua de signos: «En el trabajo, mis manos son mi voz»\n\nÍñigo Aranburu tiene 37 años y trabaja como intérprete de lengua de signos española en Donostia-San Sebastián. Traduce para personas sordas en hospitales, oficinas públicas, universidades y, últimamente, también en conciertos. Hablamos con él en una cafetería del barrio de Gros.\n\n—¿Cómo empezó a interesarse por la lengua de signos?\n—Mis padres no son sordos, pero mi mejor amigo del colegio, Unai, sí. Al principio nos comunicábamos con gestos inventados. A los doce años su madre me apuntó a un curso para niños, y allí descubrí que no era un juego, sino una lengua de verdad, con su gramática y todo.\n\n—Mucha gente piensa que la lengua de signos es igual en todo el mundo.\n—Es uno de los errores más comunes. Cada país tiene la suya, e incluso en España hay dos: la española y la catalana. Además, igual que en el castellano hablado, hay diferencias entre regiones. Un signo de Sevilla no siempre se entiende en Bilbao.\n\n—¿Qué es lo más difícil de su trabajo?\n—La velocidad. La gente habla rápido y yo tengo que entender, traducir y signar casi al mismo tiempo. Por eso, en las reuniones largas, siempre trabajamos dos intérpretes y cambiamos cada veinte minutos. Si no, la cabeza se cansa y empiezas a cometer errores.\n\n—Ahora le vemos también en conciertos. ¿Cómo se traduce la música?\n—Es lo que más me divierte. No traduzco solo la letra de las canciones: intento mostrar el ritmo y la emoción con el cuerpo y con la cara. Antes de cada concierto escucho las canciones muchas veces y hablo con el grupo para entender qué quieren decir.\n\n—¿Ha cambiado la situación de las personas sordas en los últimos años?\n—Ha mejorado, sin duda. Hay más intérpretes en la televisión y en los servicios públicos. Pero todavía faltan muchos. A veces una persona sorda tiene que esperar semanas para tener un intérprete en una cita importante.\n\n—¿Qué le diría a alguien que quiere aprender lengua de signos?\n—Que no lo haga solo con vídeos de internet. Lo mejor es practicar con personas sordas, por ejemplo en las asociaciones, que suelen organizar cursos y encuentros abiertos a todo el mundo."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-long-text-0014-1",
+				"stem": "¿Cómo empezó Íñigo a conocer la lengua de signos?",
+				"choices": [
+					"Porque en su casa sus padres la usaban.",
+					"Gracias a un amigo sordo de cuando era niño.",
+					"Por un curso que hizo en la universidad."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "His school friend Unai was deaf, and Unai's mother signed him up for a course at twelve. He says \"mis padres no son sordos\".",
+					"de": "Sein Schulfreund Unai war gehörlos, und Unais Mutter meldete ihn mit zwölf zu einem Kurs an. Er sagt: „mis padres no son sordos“."
+				}
+			},
+			{
+				"id": "b1-long-text-0014-2",
+				"stem": "Según Íñigo, es falso que…",
+				"choices": [
+					"los signos cambien de una región a otra.",
+					"cada país tenga su propia lengua de signos.",
+					"en España haya una sola lengua de signos."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "He says \"en España hay dos: la española y la catalana\", so there is not just one. That every country has its own and that signs differ between regions is what he says himself.",
+					"de": "Er sagt: „en España hay dos: la española y la catalana“, es gibt also nicht nur eine. Dass jedes Land seine eigene hat und Gebärden je nach Region verschieden sind, sagt er selbst."
+				}
+			},
+			{
+				"id": "b1-long-text-0014-3",
+				"stem": "En las reuniones largas, los dos intérpretes…",
+				"choices": [
+					"se turnan cada veinte minutos.",
+					"se turnan cada media hora.",
+					"traducen los dos a la vez."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "They \"cambiamos cada veinte minutos\", because otherwise the head gets tired.",
+					"de": "Sie wechseln sich ab: „cambiamos cada veinte minutos“, weil sonst der Kopf müde wird."
+				}
+			},
+			{
+				"id": "b1-long-text-0014-4",
+				"stem": "Según Íñigo, lo que más le divierte de su trabajo es…",
+				"choices": [
+					"traducir la música en los conciertos.",
+					"trabajar en hospitales y oficinas.",
+					"traducir en las reuniones largas."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "About concerts he says: \"Es lo que más me divierte\". The long meetings are where the speed makes the work hard.",
+					"de": "Über die Konzerte sagt er: „Es lo que más me divierte“. In langen Sitzungen ist das Tempo das Schwierigste."
+				}
+			},
+			{
+				"id": "b1-long-text-0014-5",
+				"stem": "Sobre la situación de las personas sordas, Íñigo dice que…",
+				"choices": [
+					"ya hay intérpretes suficientes en los servicios públicos.",
+					"a veces tienen que esperar semanas para tener un intérprete.",
+					"en la televisión todavía no hay intérpretes."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "It has improved, \"pero todavía faltan muchos\": sometimes a deaf person waits \"semanas\" for an interpreter. There are more interpreters on TV now.",
+					"de": "Es ist besser geworden, „pero todavía faltan muchos“: Manchmal wartet eine gehörlose Person „semanas“ auf einen Dolmetscher. Im Fernsehen gibt es jetzt mehr Dolmetscher."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-long-text-0015",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Los juegos de mesa vuelven a llenar los bares\n\nSon las ocho de la tarde de un miércoles y en El Dado Azul, un local del barrio de Ruzafa, en Valencia, no queda ninguna mesa libre. En unas, grupos de amigos discuten entre risas quién ha ganado; en otras, una pareja lee con atención las instrucciones de un juego nuevo. En las estanterías hay más de 700 juegos, y por tres euros por persona se puede jugar a cualquiera de ellos toda la tarde.\n\nHace diez años, locales como este casi no existían en España. Hoy hay más de cien, según una asociación de tiendas especializadas. Y sus clientes no son los que muchos imaginan. «La mayoría tiene entre 25 y 40 años», explica Quim Llorca, el dueño. «Vienen muchos grupos de compañeros de trabajo y muchas parejas en su primera o segunda cita. Un juego te ayuda a perder la vergüenza».\n\n¿Por qué este éxito? Para la socióloga Mirela Dumitru, que estudia el tiempo libre de los jóvenes, una de las razones es el cansancio de las pantallas. «Pasamos el día delante del ordenador y del móvil. Jugar en una mesa, mirando a la otra persona a la cara, se ha convertido casi en un lujo». Además, los juegos actuales son muy distintos de los de antes: duran menos, tienen reglas más claras y muchos son cooperativos, es decir, todos los jugadores ganan o pierden juntos.\n\nQuim cree que su trabajo es algo más que poner mesas y servir cafés. Él y sus dos empleados conocen todos los juegos y se los explican a los clientes. «Mucha gente llega y dice: \"Somos cuatro, tenemos una hora y no nos gustan los juegos de pensar mucho\". Y nosotros les buscamos el juego perfecto».\n\nNo todo son buenas noticias. Los juegos nuevos son caros, a menudo más de cincuenta euros, y se estropean con el uso. Quim calcula que cada año tiene que cambiar unos cien. Por eso, desde hace poco, también organiza torneos con inscripción y vende a sus clientes juegos de segunda mano.\n\nMirela Dumitru no cree que sea una moda de un par de años. «Es una forma barata de pasar tiempo con otras personas. Y eso nunca pasa de moda»."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-long-text-0015-1",
+				"stem": "¿Cómo funciona El Dado Azul?",
+				"choices": [
+					"Cada juego tiene un precio diferente según las horas.",
+					"Los clientes solo pueden jugar a los juegos más nuevos.",
+					"Se paga un precio fijo y se elige el juego."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Por tres euros por persona se puede jugar a cualquiera de ellos toda la tarde\".",
+					"de": "„Por tres euros por persona se puede jugar a cualquiera de ellos toda la tarde“."
+				}
+			},
+			{
+				"id": "b1-long-text-0015-2",
+				"stem": "Según Quim, muchos de sus clientes…",
+				"choices": [
+					"van con alguien a quien todavía conocen poco.",
+					"son estudiantes que tienen menos de 25 años.",
+					"vienen solos para conocer a otros jugadores."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Many are couples \"en su primera o segunda cita\", and a game helps them lose their shyness. Most are between 25 and 40.",
+					"de": "Viele sind Paare „en su primera o segunda cita“, und ein Spiel hilft gegen die Schüchternheit. Die meisten sind zwischen 25 und 40."
+				}
+			},
+			{
+				"id": "b1-long-text-0015-3",
+				"stem": "Para Mirela Dumitru, una razón del éxito de los juegos es que…",
+				"choices": [
+					"los juegos de ahora son más largos y más difíciles.",
+					"la gente está cansada de tantas pantallas.",
+					"en los juegos actuales siempre gana el mejor jugador."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "She names \"el cansancio de las pantallas\". She also says modern games are shorter, and in many all players win or lose together.",
+					"de": "Sie nennt „el cansancio de las pantallas“. Außerdem seien heutige Spiele kürzer, und bei vielen gewinnen oder verlieren alle zusammen."
+				}
+			},
+			{
+				"id": "b1-long-text-0015-4",
+				"stem": "¿Qué hacen Quim y sus empleados, además de servir?",
+				"choices": [
+					"Ayudan a cada grupo a elegir un juego.",
+					"Juegan con los clientes que llegan sin amigos.",
+					"Inventan juegos nuevos para el local."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "They know all the games and, from what a group wants, \"les buscamos el juego perfecto\".",
+					"de": "Sie kennen alle Spiele und „les buscamos el juego perfecto“, je nachdem, was eine Gruppe möchte."
+				}
+			},
+			{
+				"id": "b1-long-text-0015-5",
+				"stem": "¿Por qué organiza Quim torneos y vende juegos usados?",
+				"choices": [
+					"Porque los clientes ya no quieren jugar en el local.",
+					"Porque los juegos nuevos no se venden bien.",
+					"Para pagar los juegos que tiene que cambiar cada año."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "New games are expensive and wear out; he replaces about a hundred a year, \"por eso\" he started tournaments and second-hand sales.",
+					"de": "Neue Spiele sind teuer und gehen kaputt; er ersetzt etwa hundert im Jahr, „por eso“ gibt es Turniere und Gebrauchtverkauf."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-long-text-0016",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "MálagaCompartida: condiciones del servicio de coche compartido\n\nMálagaCompartida es un servicio de coches eléctricos que puedes usar por minutos, sin necesidad de tener coche propio. Los coches están aparcados en la calle, dentro de la zona de servicio (el centro y los barrios de alrededor), y se abren con la aplicación del móvil.\n\n¿Quién puede usarlo?\nPara darte de alta necesitas tener al menos 21 años y el carné de conducir desde hace dos años como mínimo. Al registrarte en la aplicación tienes que subir una foto de tu carné y de tu documento de identidad. Normalmente revisamos tus datos y activamos tu cuenta en 24 horas.\n\nPrecios\nEl alta es gratuita. Cada minuto de conducción cuesta 0,26 euros. Si haces una parada corta sin terminar el viaje, por ejemplo para entrar en una farmacia, el coche sigue reservado para ti y pagas 0,10 euros por minuto. También hay bonos: con el bono de 300 minutos, que cuesta 60 euros, el minuto sale a 0,20 euros.\n\nReservas\nDesde la aplicación puedes reservar un coche gratis durante 15 minutos antes de subir a él. Si no llegas en ese tiempo, la reserva se anula.\n\nAl terminar el viaje\nTienes que dejar el coche dentro de la zona de servicio, en un lugar donde esté permitido aparcar. Puedes aparcar gratis en las zonas azules del ayuntamiento, pero no en los aparcamientos privados ni en las plazas de carga y descarga. Si dejas el coche con menos del 15 % de batería, tienes que llevarlo a uno de nuestros puntos de carga; si lo haces, te regalamos 10 minutos.\n\nLimpieza y normas\nEstá prohibido fumar y comer dentro del coche. Puedes llevar a tu perro o a tu gato, pero siempre en un transportín. Si el siguiente cliente encuentra el coche sucio, te cobraremos 30 euros por la limpieza.\n\nProblemas\nSi el coche tiene algún golpe antes de empezar, hazle una foto y comunícalo desde la aplicación. Así no tendrás que pagar tú la reparación. Para cualquier otro problema, puedes llamar a nuestro teléfono de atención al cliente, abierto las 24 horas."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-long-text-0016-1",
+				"stem": "Marcos tiene 25 años y sacó el carné hace un año. ¿Puede usar el servicio?",
+				"choices": [
+					"No, porque necesita más tiempo con el carné.",
+					"No, porque todavía es demasiado joven.",
+					"Sí, si sube una foto de su carné a la aplicación."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "He is old enough (at least 21), but you need the licence \"desde hace dos años como mínimo\", and he has had it for one.",
+					"de": "Er ist alt genug (mindestens 21), aber man braucht den Führerschein „desde hace dos años como mínimo“, und er hat ihn seit einem Jahr."
+				}
+			},
+			{
+				"id": "b1-long-text-0016-2",
+				"stem": "Si alguien para el coche cinco minutos para comprar algo y luego sigue, …",
+				"choices": [
+					"esos minutos le salen más baratos.",
+					"no paga nada mientras el coche está parado.",
+					"tiene que reservar el coche otra vez."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "During a short stop the car stays reserved and you pay \"0,10 euros por minuto\" instead of 0.26.",
+					"de": "Bei einem kurzen Halt bleibt das Auto reserviert, und man zahlt „0,10 euros por minuto“ statt 0,26."
+				}
+			},
+			{
+				"id": "b1-long-text-0016-3",
+				"stem": "Una clienta reserva un coche y tarda veinte minutos en llegar. ¿Qué pasa?",
+				"choices": [
+					"Paga los cinco minutos de más.",
+					"Ya no tiene el coche reservado.",
+					"Tiene que pagar toda la reserva."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The free reservation lasts 15 minutes: \"si no llegas en ese tiempo, la reserva se anula\".",
+					"de": "Die kostenlose Reservierung gilt 15 Minuten: „si no llegas en ese tiempo, la reserva se anula“."
+				}
+			},
+			{
+				"id": "b1-long-text-0016-4",
+				"stem": "Al terminar el viaje, se puede dejar el coche…",
+				"choices": [
+					"en una zona azul sin pagar.",
+					"en un aparcamiento privado.",
+					"en una plaza de carga y descarga."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Puedes aparcar gratis en las zonas azules\", but not in private car parks or loading bays.",
+					"de": "„Puedes aparcar gratis en las zonas azules“, aber nicht in Privatparkhäusern oder Ladezonen."
+				}
+			},
+			{
+				"id": "b1-long-text-0016-5",
+				"stem": "¿Qué debe hacer un cliente si ve un golpe en el coche antes de usarlo?",
+				"choices": [
+					"Llevar el coche a un punto de carga.",
+					"Hacer una foto y avisar desde la aplicación.",
+					"Pagar la reparación y llamar por teléfono."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Hazle una foto y comunícalo desde la aplicación\"; then you do not have to pay for the repair.",
+					"de": "„Hazle una foto y comunícalo desde la aplicación“; dann muss man die Reparatur nicht bezahlen."
+				}
+			}
+		]
+	}
+]
