@@ -982,7 +982,7 @@
 					{
 						"id": "a1-possessives-8",
 						"text": "Tu as ton passeport ?",
-						"translation": "У тебя есть паспорт?",
+						"translation": "Паспорт у тебя с собой?",
 						"focus": "ton",
 						"distractors": [
 							"ta",

@@ -152,7 +152,7 @@
 				"id": "a2-ya-todavia",
 				"level": "a2",
 				"title": "Ya, todavía и todavía no: уже, ещё, ещё не",
-				"summary": "Ya значит «уже», todavía no и aún no — «ещё не», todavía и aún без no — «ещё, всё ещё», а ya no — «уже не, больше не». С perfecto они спрашивают и отвечают, произошло ли что-то: ¿Ya has terminado? — Todavía no.",
+				"summary": "Ya значит «уже», todavía no и aún no — «ещё не», todavía и aún без no — «ещё, всё ещё», а ya no — «уже не, больше не». С perfecto с их помощью спрашивают и отвечают, произошло ли уже что-то: ¿Ya has terminado? — Todavía no.",
 				"pattern": [
 					"ya + глагол = уже: Ya he comido. ¿Ya has terminado? / ¿Has terminado ya?",
 					"todavía no / aún no + глагол = ещё не; также no + глагол + todavía",
@@ -564,7 +564,7 @@
 				"id": "a2-indirect-object-pronouns",
 				"level": "a2",
 				"title": "Местоимения косвенного дополнения: me, te, le, nos, os, les",
-				"summary": "Местоимения косвенного дополнения говорят, кому или для кого что-то делается: me, te, le, nos, os, les. Испанский обычно сохраняет le или les, даже когда человек назван: Le doy el libro a mi madre. Они стоят там же, где местоимения прямого дополнения.",
+				"summary": "Местоимения косвенного дополнения показывают, кому или для кого что-то делается: me, te, le, nos, os, les. Испанский обычно сохраняет le или les, даже когда человек назван: Le doy el libro a mi madre. Они стоят там же, где местоимения прямого дополнения.",
 				"pattern": [
 					"me, te, le, nos, os, les",
 					"Le doy el libro a mi madre. A mis amigos les mando un mensaje.",
@@ -706,7 +706,7 @@
 				"id": "a2-double-pronouns",
 				"level": "a2",
 				"title": "Два местоимения вместе: me lo, te la, se lo",
-				"summary": "Когда у глагола есть местоимения косвенного и прямого дополнения, первым идёт косвенное: me lo das, te la compro, nos los traen. Le и les перед lo, la, los, las превращаются в se: se lo doy, никогда не le lo.",
+				"summary": "Когда у глагола есть местоимения косвенного и прямого дополнения, первым идёт косвенное: me lo das, te la compro, nos los traen. Le и les перед lo, la, los, las превращаются в se: se lo doy, и никогда — le lo.",
 				"pattern": [
 					"косвенное + прямое + глагол: ¿Me lo das? Te la compro. Nos los traen.",
 					"le / les + lo, la, los, las → se lo, se la, se los, se las",
@@ -1008,10 +1008,10 @@
 					"bueno → mejor, malo → peor, mayor / menor (возраст); más de / menos de + число"
 				],
 				"body": [
-					"Чтобы сказать «больше» и «меньше», поставьте más или menos перед прилагательным, существительным или наречием, а que — перед вторым членом сравнения: El AVE es más rápido que el coche (AVE быстрее машины), Tengo menos tiempo que tú (У меня меньше времени, чем у тебя), Vivo más lejos que Ana. После глагола más que и menos que стоят вместе: Mi hermano trabaja más que yo. В русском есть простая форма «быстрее», а в испанском почти всегда нужно más + прилагательное. После que используются местоимения подлежащего yo и tú, как в русском «выше, чем я»: más alto que yo, никогда не que mí.",
+					"Чтобы сказать «больше» и «меньше», поставьте más или menos перед прилагательным, существительным или наречием, а que — перед вторым членом сравнения: El AVE es más rápido que el coche (AVE быстрее машины), Tengo menos tiempo que tú (У меня меньше времени, чем у тебя), Vivo más lejos que Ana. После глагола más que и menos que стоят вместе: Mi hermano trabaja más que yo. В русском есть простая форма «быстрее», а в испанском почти всегда нужно más + прилагательное. После que используются местоимения подлежащего yo и tú, как в русском «выше, чем я»: más alto que yo, а не que mí.",
 					"Для «такой же..., как» есть три формы. С прилагательным или наречием — tan... como: Toledo es tan bonito como Segovia, Hablo tan rápido como tú. С существительным — tanto... como, причём tanto согласуется с существительным: tanto dinero, tanta gente, tantos amigos, tantas horas como. С глаголом — tanto como после глагола: Mi padre trabaja tanto como mi madre. Типичных ошибок две: tan gente como (правильно tanta gente como) и tan... que, которое значит «так..., что» (es tan caro que no lo compro).",
 					"Четыре сравнительные формы неправильные: bueno и bien → mejor (лучше), malo и mal → peor (хуже), а для возраста mayor (старше) и menor (младше): Este restaurante es mejor que el otro, Mi hermana es mayor que yo. Для размера говорят más grande и más pequeño: Mi piso es más grande que el de Ana. Mejor уже сравнительная форма, поэтому más mejor — всегда ошибка, как и «более лучше» по-русски. О качестве говорите mejor (este coche es mejor), а не más bueno; más bueno встречается только о добром человеке или вкусной еде (este pan está más bueno), а mejor всегда надёжен.",
-					"С числами «больше» и «меньше» — это más de и menos de: Hay más de veinte personas, Cuesta menos de diez euros. Здесь испанский похож на русский, где после числа тоже не нужно «чем»: «больше двадцати человек». А вот más que veinte в этом значении — ошибка. Превосходная степень (el más caro) — тема следующего урока."
+					"С числами «больше» и «меньше» — это más de и menos de: Hay más de veinte personas, Cuesta menos de diez euros. Это особое правило для чисел: в русском «больше двадцати» и «быстрее машины» строятся одинаково, а в испанском перед числом стоит de, а не que. Поэтому más que veinte в этом значении — ошибка. Превосходная степень (el más caro) — тема следующего урока."
 				],
 				"examples": [
 					{
@@ -1783,7 +1783,7 @@
 					"Глаголы на -ir, у которых меняется основа в настоящем времени, меняют её и в indefinido, но только в формах él и ellos, и по-другому: e становится i, а o становится u. Pedir: pedí, pediste, pidió, pedimos, pedisteis, pidieron. То же происходит с sentir (sintió), preferir (prefirió), repetir (repitió), servir (sirvió), seguir (siguió), dormir (durmió, durmieron) и morir (murió, murieron). Глаголы на -ar и -er, у которых основа меняется в настоящем времени, здесь правильные: pensar → pensé, pensó; volver → volví, volvió; empezar → empezó; jugar → jugó.",
 					"Когда основа оканчивается на гласную, как в leer, creer, caer, oír и construir, i в окончаниях -ió и -ieron превращается в y: leyó, leyeron, creyó, cayó, oyó, oyeron, construyó, construyeron. Остальные формы leer, creer и oír пишутся со знаком ударения на i: leí, leíste, leímos, leísteis; oí, oíste.",
 					"Некоторые глаголы меняют написание в форме yo, чтобы сохранить звук перед é: c становится qu (buscar → busqué, sacar → saqué, tocar → toqué), g становится gu (llegar → llegué, pagar → pagué, jugar → jugué), а z становится c (empezar → empecé, cruzar → crucé). Меняется только написание, звук остаётся прежним: busqué /busˈke/, llegué /ʝeˈɣe/. Остальные формы правильные: buscó, llegó, empezó.",
-					"Эти формы постоянно встречаются в биографиях: Lorca nació en Fuente Vaqueros y murió en 1936. Учащиеся переносят чередование настоящего времени в прошедшее (piensó, empiezó, vuelvió) или забывают y (leió); другие, наоборот, оставляют правильную основу там, где глаголам на -ir нужно изменение (pedió, dormió). Новых случаев употребления времени здесь нет, только эти формы."
+					"Эти формы постоянно встречаются в биографиях: Lorca nació en Fuente Vaqueros y murió en 1936. Учащиеся переносят чередование настоящего времени в прошедшее (piensó, empiezó, vuelvió) или забывают y (leió); другие, наоборот, оставляют неизменённую основу там, где глаголам на -ir нужно изменение (pedió, dormió). Новых случаев употребления времени здесь нет, только эти формы."
 				],
 				"examples": [
 					{
@@ -1933,7 +1933,7 @@
 				"id": "a2-past-time-markers",
 				"level": "a2",
 				"title": "Время в прошлом: hace, desde, desde hace, durante",
-				"summary": "Hace + отрезок времени значит «назад»: llegué hace tres años. С настоящим временем desde + дата и desde hace + отрезок говорят, как долго что-то длится до сих пор: vivo aquí desde 2020, desde hace seis años. Durante указывает длительность завершённого периода.",
+				"summary": "Hace + отрезок времени значит «назад»: llegué hace tres años. С настоящим временем desde + дата и desde hace + отрезок показывают, как долго что-то длится до сих пор: vivo aquí desde 2020, desde hace seis años. Durante указывает длительность завершённого периода.",
 				"pattern": [
 					"indefinido + hace + отрезок времени: Llegué a Madrid hace tres años.",
 					"настоящее время + desde + дата / desde hace + отрезок: Vivo aquí desde 2020. Vivo aquí desde hace seis años.",

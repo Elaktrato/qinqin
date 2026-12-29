@@ -1294,7 +1294,7 @@
 				"id": "a2-time-past",
 				"level": "a2",
 				"title": "Выражения времени: fa, da, per, durante (da tre anni с настоящим временем)",
-				"summary": "Fa ставится после отрезка времени и отсчитывает назад от сейчас: due anni fa (два года назад). Da + настоящее время говорит, как долго что-то длится: Studio italiano da tre anni. Per обозначает законченный срок (per due ore), durante — период, в который что-то происходит.",
+				"summary": "Fa ставится после отрезка времени и отсчитывает время назад от настоящего момента: due anni fa (два года назад). Da + настоящее время говорит, как долго что-то длится: Studio italiano da tre anni. Per обозначает законченный срок (per due ore), durante — период, в который что-то происходит.",
 				"pattern": [
 					"время + fa: sono arrivato tre giorni fa",
 					"настоящее время + da + срок или дата: abito qui da due anni, lavoro qui dal 2020",
@@ -1395,7 +1395,7 @@
 					{
 						"id": "a2-time-past-6",
 						"text": "Da quanto tempo aspetti?",
-						"translation": "Давно ждёшь?",
+						"translation": "Сколько ты уже ждёшь?",
 						"focus": "Da",
 						"distractors": [
 							"Fa",
