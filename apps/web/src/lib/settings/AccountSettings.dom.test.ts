@@ -12,6 +12,7 @@ import { ApiError, api } from '#lib/api/client.ts';
 import { primaryActions } from '#lib/ui/testing/primary.ts';
 import AccountPassword from './AccountPassword.svelte';
 import AccountSettings from './AccountSettings.svelte';
+import InterfaceLanguage from './InterfaceLanguage.svelte';
 import { reloadPage } from '#lib/i18n/reloadPage.ts';
 import { MIRROR_KEY } from '#lib/i18n/interfaceLanguage.ts';
 
@@ -256,16 +257,21 @@ describe('Settings → Account: signed in on', () => {
 	});
 });
 
-describe('Settings → Account: interface language', () => {
+describe('Settings → Language: interface language (moved off Account)', () => {
+	it('is not on the Account screen any more', () => {
+		render(AccountSettings, { context: ctx.context });
+		expect(screen.queryByLabelText('Interface language')).toBeNull();
+	});
+
 	it('a group that fixes the language hides the picker (#319)', async () => {
 		ctx.session.permissions.set({ changeLanguage: { allowed: false, reason: 'denied' } });
-		render(AccountSettings, { context: ctx.context });
+		render(InterfaceLanguage, { context: ctx.context });
 		expect(screen.queryByLabelText('Interface language')).toBeNull();
 		expect(screen.getByText(/Your group's settings set the interface language/)).toBeTruthy();
 	});
 
 	it('offers the browser default and each supported language by its own name', async () => {
-		render(AccountSettings, { context: ctx.context });
+		render(InterfaceLanguage, { context: ctx.context });
 		const select = screen.getByLabelText('Interface language') as HTMLSelectElement;
 		expect([...select.options].map((o) => o.textContent?.trim())).toEqual([
 			'Browser default (English)',
@@ -285,12 +291,12 @@ describe('Settings → Account: interface language', () => {
 
 	it('shows the stored setting', async () => {
 		ctx.app.auth.set({ token: 'tok', user: { ...me, interfaceLanguage: 'en' } });
-		render(AccountSettings, { context: ctx.context });
+		render(InterfaceLanguage, { context: ctx.context });
 		expect((screen.getByLabelText('Interface language') as HTMLSelectElement).value).toBe('en');
 	});
 
 	it('saving stores the setting on the server, mirrors it and reloads', async () => {
-		render(AccountSettings, { context: ctx.context });
+		render(InterfaceLanguage, { context: ctx.context });
 		await fireEvent.change(screen.getByLabelText('Interface language'), { target: { value: 'en' } });
 		await fireEvent.click(screen.getByRole('button', { name: 'Save language' }));
 		await waitFor(() => expect(reloadPage).toHaveBeenCalledTimes(1));
@@ -305,7 +311,7 @@ describe('Settings → Account: interface language', () => {
 			throw new Error('denied');
 		});
 		try {
-			render(AccountSettings, { context: ctx.context });
+			render(InterfaceLanguage, { context: ctx.context });
 			await fireEvent.change(screen.getByLabelText('Interface language'), { target: { value: 'en' } });
 			await fireEvent.click(screen.getByRole('button', { name: 'Save language' }));
 			expect((await screen.findByText(/This browser blocks site storage/)).textContent).toBeTruthy();
@@ -328,7 +334,7 @@ describe('Settings → Account: interface language', () => {
 			void opts;
 			throw new Error(`unexpected ${url}`);
 		}) as never);
-		render(AccountSettings, { context: ctx.context });
+		render(InterfaceLanguage, { context: ctx.context });
 		await fireEvent.change(screen.getByLabelText('Interface language'), { target: { value: 'en' } });
 		await fireEvent.click(screen.getByRole('button', { name: 'Save language' }));
 		expect((await screen.findByText(/interface language must be empty/)).textContent).toBeTruthy();

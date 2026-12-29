@@ -100,7 +100,8 @@ An entry is one dictionary headword, either a **word** or a **character** (kanji
   dictionaries it leaves out follow, those in your interface language first. **Use the default order** in Settings →
   Dictionaries and packs drops your own order and goes back to it.
 - **Your dictionary order wins everywhere** (#503). The order you set in Settings → Dictionaries and packs decides
-  which dictionary answers first in the Reader's lookup, the browser add-on, on the word page and on every card face.
+  which dictionary answers first in search (a word found by a meaning in your first dictionary comes before one found
+  as well in a later one; how well the meaning matches still comes first), in the Reader's lookup, the browser add-on, on the word page and on every card face.
   The lookup shows your first dictionary's meanings (at most three) and the others, in your order, after **Show n more
   senses**; once several dictionaries show, each one's first meaning starts with its name. Cards show every
   dictionary at once, in your order, each under its name (the back may scroll on a phone); only vulgar and
@@ -207,12 +208,14 @@ page says there are no sayings for the language yet and that an administrator ca
 
 ### Words that go together
 
-For Chinese, Japanese and German words the entry page shows **Words that go together**: the word's typical phrases,
+For Chinese, Japanese, German, Korean, Russian, English, French, Italian, Spanish, Lithuanian and Portuguese words
+the entry page shows **Words that go together**: the word's typical phrases,
 so you learn which words it is used with (*Entscheidung*: *eine Entscheidung treffen*, *eine falsche Entscheidung*;
 电话: 打电话, 接电话; 電話: 電話を切る, 電話をかける). The partner of each phrase is in bold, with the phrase's reading and
 meaning where the data has them; twelve show at first and up to 40 behind **Show n more**, with the count and the credit
-of the data. The phrases come from English Wiktionary's usage examples (Chinese), JMdict's expressions (Japanese) and
-German Wiktionary's "Charakteristische Wortkombinationen" (German) ([Data and licences](Data-and-licences#words-that-go-together-wiktionary-jmdict));
+of the data. The phrases come from English Wiktionary's usage examples (Chinese and the other word languages), JMdict's
+expressions (Japanese), German Wiktionary's "Charakteristische Wortkombinationen" (German) and the Basic Korean
+Dictionary's phrase examples (Korean) ([Data and licences](Data-and-licences#words-that-go-together-wiktionary-jmdict));
 they were picked by a program and may hold a stray idiom. The section needs a connection and a signed-in account, and
 shows nothing when the server has no collocation pack for the language. The [collocation drill](Practice-and-drills#words-that-go-together)
 practises them.

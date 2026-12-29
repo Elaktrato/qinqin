@@ -6,6 +6,8 @@ import { expect, test } from '../support/fixtures';
 
 test('tone colours show on a word page and switch off in Settings', async ({ page, learner }) => {
 	const id = await learner.entryId('zh', '你好');
+	// The Chinese workspace: Settings lists only the aids of the workspace's language, and tones are Chinese.
+	await page.addInitScript((ws) => localStorage.setItem('qinqin.workspace', String(ws)), learner.workspaces.zh);
 
 	await page.goto(`/entry/${id}`);
 	const syllables = page.locator('.syl');

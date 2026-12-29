@@ -314,7 +314,7 @@
 	}
 	.kicker {
 		margin: 0;
-		font-size: var(--font-size-section);
+		font-size: var(--font-size-xs);
 		font-weight: var(--weight-bold);
 		color: var(--readable-muted);
 	}

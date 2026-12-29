@@ -48,11 +48,20 @@ afterEach(() => {
 	vi.clearAllMocks();
 });
 
+/** Opens the picker (search, list, save): the screen shows only the zone and Change time zone until then. */
+async function openPicker(): Promise<void> {
+	await fireEvent.click(screen.getByRole('button', { name: 'Change time zone' }));
+}
+
 describe('StudyDaySettings', () => {
-	it('shows the current zone and the from-now-on sentence', () => {
+	it('shows the current zone and one button; the picker and the from-now-on sentence open on Change time zone', async () => {
 		setup([{ zone: 'Europe/Berlin', from: null }], 'Europe/Berlin');
 		expect(screen.getByText(/Europe\/Berlin \(UTC[+-]\d\d:\d\d\)/)).toBeTruthy();
+		expect(screen.queryByLabelText('Time zone')).toBeNull();
+		await openPicker();
 		expect(screen.getByText('Changes apply from now on; past days stay as they were.')).toBeTruthy();
+		await fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
+		expect(screen.queryByLabelText('Time zone')).toBeNull();
 		expect(screen.queryByRole('button', { name: /from now on$/ })).toBeNull();
 	});
 
@@ -77,31 +86,37 @@ describe('StudyDaySettings', () => {
 	it('changes the zone with the keyboard-operable select and a button', async () => {
 		z.changeZone.mockResolvedValue(studyDay([{ zone: 'America/New_York', from: null }]));
 		setup([{ zone: 'Europe/Berlin', from: null }], 'Europe/Berlin');
+		await openPicker();
 		const select = screen.getByLabelText('Time zone') as HTMLSelectElement;
 		expect(select.value).toBe('Europe/Berlin');
 		await fireEvent.change(select, { target: { value: 'America/New_York' } });
-		await fireEvent.click(screen.getByRole('button', { name: 'Change time zone' }));
+		await fireEvent.click(screen.getByRole('button', { name: 'Use this time zone' }));
 		expect(z.changeZone).toHaveBeenCalledWith('America/New_York');
 	});
 
 	it('filters the select by the search box', async () => {
 		setup([{ zone: 'Europe/Berlin', from: null }], 'Europe/Berlin');
+		await openPicker();
 		await fireEvent.input(screen.getByLabelText('Search time zones'), { target: { value: 'new york' } });
 		const options = [...(screen.getByLabelText('Time zone') as HTMLSelectElement).options].map((o) => o.value);
 		expect(options).toEqual(['Europe/Berlin', 'America/New_York']);
 	});
 
-	it('works without Intl.supportedValuesOf', () => {
+	it('works without Intl.supportedValuesOf', async () => {
 		(Intl as unknown as { supportedValuesOf: unknown }).supportedValuesOf = undefined;
 		setup([{ zone: 'Europe/Berlin', from: null }], 'Europe/Berlin');
+		await openPicker();
 		const options = [...(screen.getByLabelText('Time zone') as HTMLSelectElement).options].map((o) => o.value);
 		expect(options).toEqual(['Europe/Berlin']);
 	});
 
-	it('has no primary of its own (the Study screen’s is the goal’s Save); the search and zone are Field and Select underlines', async () => {
+	it('has no primary of its own; the search and zone are a Field and a Select', async () => {
 		setup([{ zone: 'Europe/Berlin', from: null }], 'Europe/Berlin');
 		expect(primaryActions(document.body)).toHaveLength(0);
 		expect(screen.getByRole('button', { name: 'Change time zone' }).className).toContain('secondary');
+		await openPicker();
+		expect(primaryActions(document.body)).toHaveLength(0);
+		expect(screen.getByRole('button', { name: 'Use this time zone' }).className).toContain('secondary');
 		expect(screen.getByRole('searchbox', { name: 'Search time zones' }).closest('.field')).toBeTruthy();
 		expect(screen.getByLabelText('Time zone').closest('.field')).toBeTruthy();
 	});
@@ -117,6 +132,7 @@ describe('StudyDaySettings', () => {
 		vi.useFakeTimers();
 		try {
 			setup([{ zone: 'Europe/Berlin', from: null }], 'Europe/Berlin');
+			await openPicker();
 			const box = screen.getByRole('searchbox', { name: 'Search time zones' });
 			const live = () => document.querySelector('[aria-live="polite"]');
 			await fireEvent.input(box, { target: { value: 'as' } });

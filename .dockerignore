@@ -31,6 +31,7 @@ plugins/data/dewiktionary-it-de
 plugins/data/dewiktionary-lt-de
 plugins/data/dewiktionary-pt-de
 plugins/data/dewiktionary-ru-de
+plugins/data/en-collocations
 plugins/data/en-forms
 plugins/data/en-frequency
 plugins/data/en-hr-ai
@@ -49,6 +50,7 @@ plugins/data/enwiktionary-lt-en
 plugins/data/enwiktionary-ms-en
 plugins/data/enwiktionary-pt-en
 plugins/data/enwiktionary-ru-en
+plugins/data/es-collocations
 plugins/data/es-families
 plugins/data/es-forms
 plugins/data/es-frequency
@@ -57,6 +59,7 @@ plugins/data/es-sayings
 plugins/data/es-sentences-tatoeba-de
 plugins/data/es-sentences-tatoeba-en
 plugins/data/es-words
+plugins/data/fr-collocations
 plugins/data/fr-forms
 plugins/data/fr-frequency
 plugins/data/fr-levels
@@ -65,6 +68,7 @@ plugins/data/fr-sentences-tatoeba-en
 plugins/data/fr-words
 plugins/data/glyph-forms
 plugins/data/handedict
+plugins/data/it-collocations
 plugins/data/it-forms
 plugins/data/it-frequency
 plugins/data/it-levels
@@ -82,6 +86,7 @@ plugins/data/jmdict-de
 plugins/data/jmdict-es
 plugins/data/kanjidic2
 plugins/data/kanjivg-components
+plugins/data/ko-collocations
 plugins/data/ko-de-ai
 plugins/data/ko-frequency
 plugins/data/ko-levels
@@ -92,6 +97,7 @@ plugins/data/ko-words
 plugins/data/ko-words-wiktionary
 plugins/data/krdict-en
 plugins/data/krdict-es
+plugins/data/lt-collocations
 plugins/data/lt-de-ai
 plugins/data/lt-en-ai
 plugins/data/lt-forms
@@ -109,6 +115,7 @@ plugins/data/ms-sayings
 plugins/data/ms-sentences-tatoeba-en
 plugins/data/openrussian-de
 plugins/data/openrussian-en
+plugins/data/pt-collocations
 plugins/data/pt-families
 plugins/data/pt-forms
 plugins/data/pt-frequency
@@ -117,6 +124,7 @@ plugins/data/pt-sayings
 plugins/data/pt-sentences-tatoeba-de
 plugins/data/pt-sentences-tatoeba-en
 plugins/data/pt-words
+plugins/data/ru-collocations
 plugins/data/ru-families
 plugins/data/ru-forms
 plugins/data/ru-frequency

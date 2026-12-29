@@ -338,6 +338,17 @@ func ForEntry(ctx context.Context, sqlDB *sql.DB, entryID int64) ([]model.Badge,
 // level of the scheme, in membership order. An unknown or uninstalled
 // scheme or level returns ErrNotFound.
 func EntryIDs(ctx context.Context, sqlDB *sql.DB, schemeID int64, levelName string) ([]int64, error) {
+	return levelEntryIDs(ctx, sqlDB, schemeID, levelName, false)
+}
+
+// DirectEntryIDs is EntryIDs without the derived memberships: only the
+// entries the pack lists, so a word scheme's level keeps its words and its
+// one-character words (HSK's 好) but not the characters of its longer words.
+func DirectEntryIDs(ctx context.Context, sqlDB *sql.DB, schemeID int64, levelName string) ([]int64, error) {
+	return levelEntryIDs(ctx, sqlDB, schemeID, levelName, true)
+}
+
+func levelEntryIDs(ctx context.Context, sqlDB *sql.DB, schemeID int64, levelName string, directOnly bool) ([]int64, error) {
 	var levelID int64
 	err := sqlDB.QueryRowContext(ctx, `
 		SELECT l.id FROM levels l
@@ -354,8 +365,8 @@ func EntryIDs(ctx context.Context, sqlDB *sql.DB, schemeID int64, levelName stri
 
 	rows, err := sqlDB.QueryContext(ctx, `
 		SELECT entry_id FROM level_members
-		WHERE level_id = ? AND deleted_at IS NULL
-		ORDER BY id`, levelID)
+		WHERE level_id = ? AND deleted_at IS NULL AND (? = 0 OR derived = 0)
+		ORDER BY id`, levelID, directOnly)
 	if err != nil {
 		return nil, fmt.Errorf("members of level %d: %w", levelID, err)
 	}

@@ -277,6 +277,12 @@ stops as soon as its result is clear. After a pass you take the next level's exa
 begin at the next level; the first exam you do not pass is where you start. Not passing the very first one starts you at
 the beginning of the course, nothing skipped. Everything you pass is skipped as above.
 
+If you already study with flashcards, **Continue course** on the home page also suggests a start before you begin a
+course: when your cards already know at least 80% of the words of the first level (mature cards and words you marked
+known count), it says how many of the words before the suggested level you know and offers **Start at …** for the
+first level you know less of. That skips the levels before it, as a placement does. **Start at the beginning** is
+beside it.
+
 ## Home and starting out
 
 - **Continue course** on the home page (first in the default home layout) shows where you are in your course and the

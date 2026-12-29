@@ -144,7 +144,7 @@
 				? setup.levelName
 				: null;
 		if (level === null || scheme === null) data.clearLevel();
-		else void data.loadLevel(scheme.id, level);
+		else void data.loadLevel(scheme.id, level, scheme.unit === 'character' ? 'character' : 'word');
 	});
 
 	// The scheme's characters per level (for "L of N learned"); optional decoration.
@@ -496,7 +496,10 @@
 		</Section>
 
 		<Section title={t('study.limitsSection.title')} headingId="limits-heading">
-			<p class="hint">{t('study.limitsSection.intro')}</p>
+			<p class="hint">
+				{t('study.limitsSection.intro')}
+				<a href="/settings?tab=study">{t('study.limitsSection.daily')}</a>
+			</p>
 			<div class="limits">
 				<Field
 					label={t('study.limitsSection.newCards')}

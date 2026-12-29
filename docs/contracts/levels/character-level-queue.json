@@ -460,7 +460,7 @@
       ]
     },
     {
-      "name": "word-unit scheme is unchanged",
+      "name": "word-unit scheme: its listed entries, a one-character word too, vocab only",
       "unit": "word",
       "kinds": [
         "vocab",
@@ -497,6 +497,12 @@
           "cardId": "level:1",
           "kind": "vocab",
           "entryId": 1,
+          "virtual": true
+        },
+        {
+          "cardId": "level:2",
+          "kind": "vocab",
+          "entryId": 2,
           "virtual": true
         },
         {

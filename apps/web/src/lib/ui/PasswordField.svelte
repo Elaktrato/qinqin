@@ -1,5 +1,5 @@
 <script lang="ts">
-	// A password field (v0.11.0 design §5, Login and SignUp boards; #368): the underline Field with a 44px eye button
+	// A password field (v0.11.0 design §5, Login and SignUp boards; #368): the boxed Field with a 44px eye button
 	// at its end that shows the typed password and hides it again. The button keeps one name ("Show password") and
 	// says its state with aria-pressed, so a screen reader hears "Show password, toggle button, pressed". Showing never
 	// changes the autocomplete hint or the field's name, so a password manager still fills and saves it.

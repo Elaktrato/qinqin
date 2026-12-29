@@ -1,35 +1,24 @@
-// Settings → Appearance, the pure part: which themes a slot offers (grouped
-// by family), which accents a theme offers (3:1 on panel), the draft's
+// Settings → Appearance, the pure part: which themes a slot offers and which
+// slots the mode shows, which accents a theme offers (3:1 on panel), the draft's
 // change, and what the live preview paints.
 
 import type { ListedTheme } from '#lib/api/themes.ts';
-import { PLAIN_MEMBERS, type Appearance, type AppearanceChange, type Slot } from '#lib/theme/appearance.ts';
+import { PLAIN_MEMBERS, type Appearance, type AppearanceChange, type Mode, type Slot } from '#lib/theme/appearance.ts';
 import { accentChoices } from '#lib/theme/derive.ts';
 import type { Theme } from '#lib/theme/types.ts';
 
-export interface ThemeGroup {
-	/** The family name ("" for a theme without one; "" for your themes too). */
-	family: string;
-	/** Your themes (#311): one group of their own, whatever family they name. */
-	own?: true;
-	themes: ListedTheme[];
+/**
+ * slotThemes: the themes a slot offers, in the server's order (the house themes first) with your own themes (#311) last, and the
+ * chosen one even if it is of the other scheme, so it never vanishes from the picker.
+ */
+export function slotThemes(themes: readonly ListedTheme[], slot: Slot, chosen: string): ListedTheme[] {
+	const offered = themes.filter((theme) => theme.scheme === slot || theme.id === chosen);
+	return [...offered.filter((theme) => theme.own !== true), ...offered.filter((theme) => theme.own === true)];
 }
 
-/**
- * slotThemeGroups: the themes of the slot's scheme, grouped by family in the
- * list's order; the chosen theme is kept even when it is of the other scheme
- * (a slot may hold either), so the choice stays visible and selected.
- */
-export function slotThemeGroups(themes: readonly ListedTheme[], slot: Slot, chosen: string): ThemeGroup[] {
-	const groups: ThemeGroup[] = [];
-	for (const theme of themes) {
-		if (theme.scheme !== slot && theme.id !== chosen) continue;
-		const own = theme.own === true;
-		const group = groups.find((g) => (own ? g.own === true : g.own !== true && g.family === theme.family));
-		if (group) group.themes.push(theme);
-		else groups.push(own ? { family: '', own: true, themes: [theme] } : { family: theme.family, themes: [theme] });
-	}
-	return groups;
+/** visibleSlotsFor: the theme slots the mode uses, so the picker shows only those (System: both, light first). */
+export function visibleSlotsFor(mode: Mode): Slot[] {
+	return mode === 'system' ? ['light', 'dark'] : [mode];
 }
 
 export interface AccentOption {

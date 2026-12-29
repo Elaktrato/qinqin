@@ -1,9 +1,7 @@
 package lexicon
 
 import (
-	"cmp"
 	"context"
-	"database/sql"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -52,6 +50,11 @@ type SearchQuery struct {
 	// Limit caps the hits returned; 0 means 50, and at most 200 are
 	// returned.
 	Limit int
+	// DictOrder is the caller's dictionary order (dictionary ids, first
+	// answers first: their own, else the server's default). Among the words
+	// the gloss tier finds equally well, those found in an earlier
+	// dictionary come first; the dictionaries it leaves out come after.
+	DictOrder []int64
 }
 
 // SearchHit is one search result: the matching entry, fully loaded, and
@@ -141,7 +144,7 @@ func (s Store) search(ctx context.Context, q SearchQuery) ([]SearchHit, error) {
 			return nil, fmt.Errorf("search: %w", err)
 		}
 		if t.meaning != "" {
-			found, err := rudeLast(rows, t.meaning)
+			found, err := rudeLast(rows, t.meaning, q.DictOrder)
 			if err != nil {
 				return nil, fmt.Errorf("search: %w", err)
 			}
@@ -207,8 +210,9 @@ type searchTier struct {
 	// (a spelling from before 1990 that may be no word: pacto gives pato).
 	fallback bool
 	// meaning, when set, is the text of the gloss tier: the query selects
-	// (entry id, sense tags, sense glosses) per matching sense, best ranked
-	// first, at most glossScan of them, and rudeLast orders the entries.
+	// (entry id, sense tags, sense glosses, dictionary id) per matching
+	// sense, best ranked first, at most glossScan of them, and rudeLast
+	// orders the entries.
 	meaning string
 }
 
@@ -233,86 +237,6 @@ func (t searchTier) rowLimit(want int) int {
 		return glossScan
 	}
 	return want
-}
-
-// meaningHit is an entry the gloss tier found and the rude mark of its
-// match ("" when a plain meaning matched).
-type meaningHit struct {
-	id   int64
-	mark string
-}
-
-// rudeLast reads the gloss tier's rows (entry id, sense tags, sense
-// glosses; best ranked first) and returns their entries in that order, those
-// found only by a rude meaning (GlossRudeMark: a slur, vulgar, obscene,
-// derogatory, offensive; #789) after all the others, each with the strongest
-// mark of its matching glosses. A gloss matches when it holds text, ASCII
-// letters compared without case as SQLite's LIKE does.
-func rudeLast(rows *sql.Rows, text string) ([]meaningHit, error) {
-	// match is what an entry's matching glosses say so far.
-	type match struct {
-		plain bool
-		rude  string
-		fit   int
-	}
-	var ids []int64
-	seen := map[int64]*match{}
-	want := text
-	err := eachRow(rows, func() error {
-		var (
-			id            int64
-			tags, glosses string
-			sense         Sense
-		)
-		if err := rows.Scan(&id, &tags, &glosses); err != nil {
-			return err
-		}
-		if err := decodeList(tags, &sense.Tags); err != nil {
-			return err
-		}
-		if err := decodeList(glosses, &sense.Glosses); err != nil {
-			return err
-		}
-		m := seen[id]
-		if m == nil {
-			m = &match{fit: fitPartial}
-			seen[id] = m
-			ids = append(ids, id)
-		}
-		for _, g := range sense.Glosses {
-			if !GlossHolds(g, want) {
-				continue
-			}
-			if r := GlossRudeMark(sense, g); r != "" {
-				m.rude = stronger(m.rude, r)
-			} else {
-				m.plain = true
-				m.fit = min(m.fit, glossFit(g, want))
-			}
-		}
-		return nil
-	})
-	if err != nil {
-		return nil, err
-	}
-	out := make([]meaningHit, 0, len(ids))
-	var rude []meaningHit
-	for _, id := range ids {
-		// A match only LIKE's folding finds (no gloss judged here) counts
-		// as plain.
-		if m := seen[id]; m.plain || m.rude == "" {
-			out = append(out, meaningHit{id: id})
-		} else {
-			rude = append(rude, meaningHit{id: id, mark: m.rude})
-		}
-	}
-	// A whole meaning before a labelled one before whole words before a mere
-	// substring (hola, "hello, hi, hey", before ese, "(Mexico, informal)
-	// hello", before sí, "hello? (used when answering a phone call)", before
-	// a word whose gloss only holds the letters, "othello"; for "eat", 먹다
-	// before 외식하다, "eat out", before 가열하다, "heat"); rank order within each.
-	slices.SortStableFunc(out, func(a, b meaningHit) int { return cmp.Compare(seen[a.id].fit, seen[b.id].fit) })
-	return append(out, rude...), nil
 }
 
 // GlossHolds reports whether gloss g holds text as the gloss tier matches
@@ -497,7 +421,7 @@ func glossTier(filter string, with func(...any) []any, text, local string) searc
 	if utf8.RuneCountInString(column) < trigram && caselessLetters(column) {
 		lo, hi := prefixRange(column)
 		return searchTier{
-			query: `SELECT e.id, s.tags, s.glosses FROM (
+			query: `SELECT e.id, s.tags, s.glosses, s.dictionary_id FROM (
 				SELECT rowid AS id FROM sense_glosses_fts WHERE sense_glosses_fts MATCH (
 					SELECT coalesce(group_concat('"' || replace(term, '"', '""') || '"', ' OR '), '""')
 					FROM sense_glosses_vocab WHERE term >= ? AND term < ?)
@@ -512,7 +436,7 @@ func glossTier(filter string, with func(...any) []any, text, local string) searc
 	}
 	if utf8.RuneCountInString(column) < trigram {
 		return searchTier{
-			query: `SELECT e.id, s.tags, s.glosses FROM entries e
+			query: `SELECT e.id, s.tags, s.glosses, s.dictionary_id FROM entries e
 			JOIN senses s ON s.entry_id = e.id AND s.deleted_at IS NULL
 			JOIN dictionaries d ON d.id = s.dictionary_id AND d.deleted_at IS NULL` + local + match + filter +
 				rankOrder + `, s.id`,
@@ -522,7 +446,7 @@ func glossTier(filter string, with func(...any) []any, text, local string) searc
 	}
 	// CROSS JOIN keeps the candidates the outer loop.
 	return searchTier{
-		query: `SELECT e.id, s.tags, s.glosses FROM (
+		query: `SELECT e.id, s.tags, s.glosses, s.dictionary_id FROM (
 				SELECT rowid AS id FROM sense_glosses_fts WHERE sense_glosses_fts MATCH ?
 				UNION ALL SELECT id FROM sense_glosses_pending) x
 			CROSS JOIN senses s ON s.id = x.id AND s.deleted_at IS NULL

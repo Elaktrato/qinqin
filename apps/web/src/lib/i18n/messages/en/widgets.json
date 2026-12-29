@@ -33,6 +33,8 @@
 	"widgets.characters.unresolved": "{count, plural, one {# card could not be resolved, so this may under-report.} other {# cards could not be resolved, so this may under-report.}}",
 	"widgets.course.description": "Your course's next lesson, one tap away, and how far along you are.",
 	"widgets.course.done": "You have finished the course.",
+	"widgets.course.fromBeginning": "Start at the beginning",
+	"widgets.course.fromCards": "Your cards already know {known} of the {total} words before {section}.",
 	"widgets.course.progress": "{done} of {units} units done · {met} of {words} words met",
 	"widgets.course.roadmap": "Roadmap",
 	"widgets.course.start": "Start at the very beginning, one short lesson at a time.",

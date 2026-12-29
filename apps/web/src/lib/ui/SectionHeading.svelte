@@ -1,7 +1,8 @@
 <script lang="ts">
-	// The section heading (v0.11.0 design §5, §9): 12px, weight 700, upper case, 0.06em letter spacing, muted, with
-	// a 1px --line rule under it. The only upper-case text in the interface (the restyle lint allows it here alone);
-	// the words stay sentence case in the catalogue, CSS raises them, so screen readers read them normally.
+	// The section heading (v0.11.0 design §5, §9; restyled in the settings clean-up): sentence case in the text colour,
+	// 17px weight 800 at level 2, 16px weight 700 at level 3 and 16px weight 600 at level 4, with a 1px --line rule under it. It
+	// stays clearly larger and heavier than a field's label (14px, 600) and the field itself is a filled box, so a
+	// heading, a label and an input never look alike.
 	//
 	// API: <SectionHeading text level? id? focusable? actions? />
 	//   text       the heading (t(…)), sentence case
@@ -46,11 +47,18 @@
 		min-width: 0;
 		margin: 0;
 		font-size: var(--font-size-section);
-		font-weight: var(--weight-bold);
+		font-weight: var(--weight-heavy);
 		line-height: var(--line-tight);
-		letter-spacing: var(--tracking-section);
-		text-transform: uppercase;
-		color: var(--readable-muted);
+		letter-spacing: var(--tracking-tight);
+		color: var(--text);
+	}
+	h3.text {
+		font-size: var(--font-size-m);
+		font-weight: var(--weight-bold);
+	}
+	h4.text {
+		font-size: var(--font-size-m);
+		font-weight: var(--weight-strong);
 	}
 	.text:focus-visible {
 		outline: var(--focus-ring);
