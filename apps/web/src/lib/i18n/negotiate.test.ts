@@ -15,8 +15,8 @@ describe('negotiate', () => {
 		expect(negotiate([], ['en'])).toBe('en');
 		expect(negotiate(['', '*', '---'], ['en', 'de'])).toBe('en');
 	});
-	it('the catalogues are en, de, es, hr, ja, ko, lt, ms and zh-Hans (#144, #145, #146, #206, #209, #210): a German, Spanish, Croatian, Japanese, Korean, Lithuanian, Malay or mainland Chinese browser gets its language, anything else en', () => {
-		expect(SUPPORTED_LANGUAGES).toEqual(['en', 'de', 'es', 'hr', 'ja', 'ko', 'lt', 'ms', 'zh-Hans']);
+	it('the catalogues are en, de, es, hr, ja, ko, lt, ms, zh-Hans and zh-Hant (#143, #144, #145, #146, #206, #209, #210): a German, Spanish, Croatian, Japanese, Korean, Lithuanian, Malay, mainland or Taiwan Chinese browser gets its language, anything else en', () => {
+		expect(SUPPORTED_LANGUAGES).toEqual(['en', 'de', 'es', 'hr', 'ja', 'ko', 'lt', 'ms', 'zh-Hans', 'zh-Hant']);
 		expect(negotiate(['lt-LT', 'en'], SUPPORTED_LANGUAGES)).toBe('lt');
 		expect(negotiate(['ko-KR', 'en'], SUPPORTED_LANGUAGES)).toBe('ko');
 		expect(negotiate(['ms-MY', 'en'], SUPPORTED_LANGUAGES)).toBe('ms');
@@ -27,7 +27,8 @@ describe('negotiate', () => {
 		expect(negotiate(['zh', 'en'], SUPPORTED_LANGUAGES)).toBe('zh-Hans');
 		expect(negotiate(['de-AT', 'en'], SUPPORTED_LANGUAGES)).toBe('de');
 		expect(negotiate(['ja-JP', 'en'], SUPPORTED_LANGUAGES)).toBe('ja');
-		expect(negotiate(['zh-TW', 'fr'], SUPPORTED_LANGUAGES)).toBe('en');
+		expect(negotiate(['zh-TW', 'fr'], SUPPORTED_LANGUAGES)).toBe('zh-Hant');
+		expect(negotiate(['zh-HK', 'en'], SUPPORTED_LANGUAGES)).toBe('zh-Hant');
 	});
 });
 

@@ -1,0 +1,9 @@
+{
+	"community.lately": "近期動態",
+	"community.shared.anonymous": "匿名",
+	"community.shared.byVotes": "{name} · ▲ {votes}",
+	"community.shared.decks": "牌組",
+	"community.shared.mnemonics": "你的詞語的助記",
+	"community.shared.noDecks": "此語言還沒有共享的牌組。",
+	"community.shared.words": "{count, plural, other {# 個詞}}"
+}

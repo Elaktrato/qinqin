@@ -150,8 +150,9 @@ npm run e2e -- --headed --debug    # watch and step through
   the API, no network but the local server (a request to any other host fails the test);
   `tests/conventions.spec.ts` checks the sleeps and the retries. `npm run check` type-checks the suite.
 - Accessibility (#369): `tests/axe.spec.ts` audits every route as it loads, `tests/axe-states.spec.ts` the states a
-  page load never shows (both sides of the cards, the study window, the lookup popup and sheet, menus), and
-  `tests/browser-addon.spec.ts` the add-on's pages. All use `support/axe.ts`: WCAG 2.0/2.1/2.2 A and AA, axe's best
+  page load never shows (both sides of the cards, the study window, the lookup popup and sheet, menus),
+  `tests/axe-packs.spec.ts` the screens that need a real bundled pack (courses overview, phrasebook, a practice exam
+  from start to report), and `tests/browser-addon.spec.ts` the add-on's pages. All use `support/axe.ts`: WCAG 2.0/2.1/2.2 A and AA, axe's best
   practices and label-in-name; any finding fails. A new route goes into `axe.spec.ts`'s list, a new dialog, sheet or
   card side into `axe-states.spec.ts`.
 - A failure's trace holds the learner's session token and, in the sign-in tests, the password typed: they
@@ -329,7 +330,7 @@ imports flashcards (`studyCoreImportFindings`); a new feature such as a drill re
 
 Interface text comes from the catalogue (`apps/web/src/lib/i18n/messages/`, [Translating qinqin](Translating-qinqin)),
 stored as one file per key area and language (#477): a new key `<area>.part.name` goes into `en/<area>.json`,
-`de/<area>.json`, `es/<area>.json`, `hr/<area>.json`, `ja/<area>.json`, `ko/<area>.json`, `lt/<area>.json`, `ms/<area>.json` and `zh-Hans/<area>.json` with its full name, keys sorted, and a translator note, if it needs one, into
+`de/<area>.json`, `es/<area>.json`, `hr/<area>.json`, `ja/<area>.json`, `ko/<area>.json`, `lt/<area>.json`, `ms/<area>.json`, `zh-Hans/<area>.json` and `zh-Hant/<area>.json` with its full name, keys sorted, and a translator note, if it needs one, into
 `notes/<area>.json`. A new key area is also added to the closed list in `docs/contracts/i18n/README.md` and
 `lib/i18n/keys.ts`, and its English file imported in `messages/en/index.ts`. `npx vitest run src/lib/i18n` checks the
 rest (the area of every key, parity with English, no retired key, every key used). Node tools read a whole language
