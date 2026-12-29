@@ -28,6 +28,18 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   `слово;Wort` or `Deutsch;njemački` stays a note. English, Chinese and Japanese names make a header from one cell as
   before. The answers' shape is unchanged.
 
+## The server's default dictionary order (contract 332)
+
+- **`GET /api/dictionaries`**: a server dictionary the administrator placed in its language's default order carries
+  `defaultRank` (1 first), and those come first in the list (by rank), then the rest in install order.
+- **`PUT /api/admin/dictionaries/default-order`** (admin): `{language, order}` sets one study language's default order
+  (its installed server dictionaries' ids; empty clears it) and answers the dictionary list; another language's, a group
+  or personal dictionary, an unknown id or one twice is 400 `bad_request`. Audited `settings_changed` (field
+  `dictionaryDefaultOrder`).
+- **`settings/dictionary-prefs.json`** (the web rule): without a `dictionaryOrder` of its own, a workspace's order is
+  the placed dictionaries by `defaultRank`, then the rest with the interface language's first, then English, then the
+  others. Setup's meaning choice starts on the meaning language of the first dictionary of that order.
+
 ## Kansai-ben: dialect tags, course and decks (contract 331)
 
 - **`senses/`** (`README.md`, "Dialect tags"): the JMdict import tags each sense with its `<dial>` entities as

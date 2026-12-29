@@ -95,6 +95,10 @@ An entry is one dictionary headword, either a **word** or a **character** (kanji
   call)", "eat out"), and last one that holds it only inside a longer word ("heat"): searching `hello` in Spanish
   finds hola first, and `eat` in Korean finds 먹다, then 외식하다 (eat out), then 가열하다 (heat), on the device too
   (the device finds no meaning inside a longer word).
+- **The server's default dictionary order**: a server admin can set, per study language, which server dictionary
+  answers first (Server admin → Packs → Default dictionary order). Everyone without an order of their own sees it;
+  dictionaries it leaves out follow, those in your interface language first. **Use the default order** in Settings →
+  Dictionaries and packs drops your own order and goes back to it.
 - **Your dictionary order wins everywhere** (#503). The order you set in Settings → Dictionaries and packs decides
   which dictionary answers first in the Reader's lookup, the browser add-on, on the word page and on every card face.
   The lookup shows your first dictionary's meanings (at most three) and the others, in your order, after **Show n more

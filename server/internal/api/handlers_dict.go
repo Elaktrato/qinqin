@@ -9,6 +9,7 @@ import (
 	"os"
 	"path/filepath"
 	"regexp"
+	"slices"
 	"strconv"
 	"strings"
 
@@ -46,6 +47,9 @@ type dictionaryBody struct {
 	Scope     string `json:"scope"`
 	GroupID   int64  `json:"groupId,omitempty"`
 	GroupName string `json:"groupName,omitempty"`
+	// DefaultRank: a server dictionary's place in the administrator's
+	// default order of its language (1 first); absent when it has none.
+	DefaultRank int `json:"defaultRank,omitempty"`
 }
 
 func toDictionaryBody(d dict.Installed) dictionaryBody {
@@ -56,16 +60,77 @@ func toDictionaryBody(d dict.Installed) dictionaryBody {
 
 // handleListDictionaries serves GET /api/dictionaries with every
 // installed dictionary the caller may see (#318: the server's, their own
-// and their groups'), in install order.
+// and their groups'): those the administrator placed in a language's
+// default order first (defaultRank), then the rest in install order.
 func (s *dictAPI) handleListDictionaries(w http.ResponseWriter, r *http.Request) {
-	installed, err := dict.List(r.Context(), s.db)
+	list, err := s.dictionaryList(r)
 	if err != nil {
 		writeInternal(w, r, err)
 		return
 	}
+	writeJSON(w, http.StatusOK, list)
+}
+
+// dictionaryList is the body of GET /api/dictionaries.
+func (s *dictAPI) dictionaryList(r *http.Request) ([]dictionaryBody, error) {
+	installed, err := dict.List(r.Context(), s.db)
+	if err != nil {
+		return nil, err
+	}
+	order, err := dict.DefaultOrder(r.Context(), s.db)
+	if err != nil {
+		return nil, err
+	}
+	ranks := dict.DefaultRanks(order, installed)
 	list := make([]dictionaryBody, 0, len(installed))
 	for _, d := range installed {
-		list = append(list, toDictionaryBody(d))
+		b := toDictionaryBody(d)
+		b.DefaultRank = ranks[d.ID]
+		list = append(list, b)
+	}
+	slices.SortStableFunc(list, func(a, b dictionaryBody) int {
+		if (a.DefaultRank == 0) != (b.DefaultRank == 0) {
+			if a.DefaultRank == 0 {
+				return 1
+			}
+			return -1
+		}
+		return a.DefaultRank - b.DefaultRank
+	})
+	return list, nil
+}
+
+// handlePutDictionaryDefaultOrder serves PUT
+// /api/admin/dictionaries/default-order: {language, order} sets the
+// default dictionary order of one study language (order: its installed
+// server dictionaries' ids, first answers first; empty clears it). People
+// without an order of their own see it; theirs always wins. The answer is
+// GET /api/dictionaries'.
+func (s *dictAPI) handlePutDictionaryDefaultOrder(w http.ResponseWriter, r *http.Request) {
+	var req struct {
+		Language string  `json:"language"`
+		Order    []int64 `json:"order"`
+	}
+	if !decodeBody(w, r, &req, 16<<10, true) {
+		return
+	}
+	if req.Language == "" || req.Order == nil {
+		writeError(w, http.StatusBadRequest, "bad_request", "Send language and order (dictionary ids).")
+		return
+	}
+	_, err := dict.SetDefaultOrder(context.WithoutCancel(r.Context()), s.db, req.Language, req.Order, userOf(r).ID)
+	if errors.Is(err, dict.ErrNotServerDictionary) {
+		writeError(w, http.StatusBadRequest, "bad_request", "The order names a dictionary that is not a server dictionary of the language, or one twice.")
+		return
+	}
+	if err != nil {
+		writeInternal(w, r, err)
+		return
+	}
+	list, err := s.dictionaryList(r)
+	if err != nil {
+		writeInternal(w, r, err)
+		return
 	}
 	writeJSON(w, http.StatusOK, list)
 }

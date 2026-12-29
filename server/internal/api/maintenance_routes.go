@@ -300,6 +300,7 @@ var maintenanceClasses = map[string]maintClass{
 	"GET /api/stats/activity":                                      mRead,
 	"GET /api/dictionaries":                                        mRead,
 	"POST /api/admin/dictionaries":                                 mWrite,
+	"PUT /api/admin/dictionaries/default-order":                    mWrite,
 	"GET /api/dictionaries/{id}/media":                             mRead,
 	"DELETE /api/admin/dictionaries/{id}":                          mWrite,
 	// Group and personal dictionaries (#318).
