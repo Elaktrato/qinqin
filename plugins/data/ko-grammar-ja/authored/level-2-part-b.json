@@ -1,0 +1,1308 @@
+{
+ "level": {
+  "id": "level-2"
+ },
+ "rows": [
+  {
+   "row": 14,
+   "label": "If: -(으)면",
+   "lesson": {
+    "id": "l2-myeon",
+    "level": "level-2",
+    "title": "「もし〜なら」「〜すると」：-(으)면",
+    "summary": "語幹 + -(으)면 は「〜なら・〜たら」や「〜するといつも」を表します：비가 오면 집에 있어요（雨が降ったら家にいます）。母音またはㄹで終わる語幹には -면、それ以外の子音（パッチム）で終わる語幹には -으면 が付きます。",
+    "pattern": [
+     "語幹（母音・ㄹ）+ 면：가면、살면、바쁘면",
+     "語幹（子音）+ 으면：먹으면、있으면",
+     "名詞（子音）이면 / 名詞（母音）면：학생이면、친구면"
+    ],
+    "body": [
+     "-(으)면 は条件を表し、日本語の「〜ば」「〜と」「〜たら」に当たる意味を幅広く担います：시간이 있으면 같이 가요（時間があれば一緒に行きましょう）、이 버튼을 누르면 문이 열려요（このボタンを押すとドアが開きます）。習慣について「〜するといつも」の意味でも使います：피곤하면 커피를 마셔요（疲れたらコーヒーを飲みます）。ㄹで終わる語幹はそのまま -면 を付けます（만들면、알면）。",
+     "想像上の条件や過去の条件には過去形を加えます：돈이 많았으면 좋겠어요（お金がたくさんあったらいいのに）。-(으)면 좋겠어요 は願いを言うときのとてもよく使われる言い方で、日本語の「〜といいな」「〜たらいいのに」に当たります：내일 날씨가 좋으면 좋겠어요（明日、天気がいいといいのですが）。話し言葉では、条件をはっきりさせるために文頭に 만약（もし）をよく置きます：만약 늦으면 전화하세요（もし遅れるなら電話してください）。"
+    ],
+    "examples": [
+     {
+      "id": "l2-myeon-1",
+      "text": "시간이 있으면 같이 가요.",
+      "reading": "시가니 이쓰면 가치 가요.",
+      "translation": "時間があれば一緒に行きましょう。",
+      "focus": "있으면",
+      "distractors": [
+       "있면",
+       "있어서"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-myeon-2",
+      "text": "비가 오면 집에 있어요.",
+      "reading": "비가 오면 지베 이써요.",
+      "translation": "雨が降ったら家にいます。",
+      "focus": "오면",
+      "distractors": [
+       "오으면",
+       "와면"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-myeon-3",
+      "text": "피곤하면 커피를 마셔요.",
+      "translation": "疲れたらコーヒーを飲みます。",
+      "focus": "피곤하면",
+      "distractors": [
+       "피곤해면",
+       "피곤하으면"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-myeon-4",
+      "text": "내일 날씨가 좋으면 좋겠어요.",
+      "reading": "내일 날씨가 조으면 조케써요.",
+      "translation": "明日、天気がいいといいのですが。",
+      "focus": "좋으면",
+      "distractors": [
+       "좋면",
+       "좋아서"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-myeon-5",
+      "text": "이 문제를 알면 말해 주세요.",
+      "translation": "この問題の答えを知っていたら、教えてください。",
+      "focus": "알면",
+      "distractors": [
+       "알으면",
+       "아면"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "-으면"
+    ]
+   }
+  },
+  {
+   "row": 15,
+   "label": "Can: -(으)ㄹ 수 있다",
+   "lesson": {
+    "id": "l2-l-su-itda",
+    "level": "level-2",
+    "title": "できる・できない：-(으)ㄹ 수 있어요/없어요",
+    "summary": "語幹 + -(으)ㄹ 수 있어요 は「〜できます」、-(으)ㄹ 수 없어요 は「〜できません」という意味です：한국어를 읽을 수 있어요（韓国語が読めます）。能力と可能性の両方を表します。",
+    "pattern": [
+     "語幹（母音）+ ㄹ 수 있어요：갈 수 있어요",
+     "語幹（子音）+ 을 수 있어요：먹을 수 있어요",
+     "ㄹ語幹：만들다 → 만들 수 있어요"
+    ],
+    "body": [
+     "수 は「方法、手段」という意味なので、-(으)ㄹ 수 있다 は直訳すると「〜するすべがある」です：저는 운전할 수 있어요（私は運転できます）、여기에서 사진을 찍을 수 있어요?（ここで写真を撮れますか）。否定は -(으)ㄹ 수 없다 です：지금은 갈 수 없어요（今は行けません）。活用は 있다/없다 の部分で行います：할 수 있었어요（できました）。",
+     "日常会話では、単に「できない」と言うなら 못 + 動詞 の短い形（못 가요）のほうが自然なことが多く、-(으)ㄹ 수 없다 はよりきっぱりした響きで、規則や事情でできない場合によく使われます。習って身につけた技能には -(으)ㄹ 줄 알다 も使います：수영할 줄 알아요（泳ぎ方を知っています＝泳げます）。発音は濃音化し、갈 수 は 갈 쑤 と発音します。"
+    ],
+    "examples": [
+     {
+      "id": "l2-l-su-itda-1",
+      "text": "저는 한국어를 읽을 수 있어요.",
+      "reading": "저는 한구거를 일글 쑤 이써요.",
+      "translation": "私は韓国語が読めます。",
+      "focus": "읽을",
+      "distractors": [
+       "읽ㄹ",
+       "읽는"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-l-su-itda-2",
+      "text": "지금은 갈 수 없어요.",
+      "reading": "지그믄 갈 쑤 업써요.",
+      "translation": "今は行けません。",
+      "focus": "없어요",
+      "distractors": [
+       "아니에요",
+       "못해요요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-l-su-itda-3",
+      "text": "여기에서 사진을 찍을 수 있어요?",
+      "reading": "여기에서 사지늘 찌글 쑤 이써요?",
+      "translation": "ここで写真を撮れますか。",
+      "focus": "찍을",
+      "distractors": [
+       "찍는",
+       "찍ㄹ"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-l-su-itda-4",
+      "text": "저는 김치를 만들 수 있어요.",
+      "reading": "저는 김치를 만들 쑤 이써요.",
+      "translation": "私はキムチが作れます。",
+      "focus": "만들",
+      "distractors": [
+       "만들을",
+       "만드는"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-l-su-itda-5",
+      "text": "저는 수영할 줄 알아요.",
+      "reading": "저는 수영할 쭐 아라요.",
+      "translation": "私は水泳ができます。",
+      "focus": "줄",
+      "distractors": [
+       "수",
+       "것"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 16,
+   "label": "Must: -아야/어야 하다",
+   "lesson": {
+    "id": "l2-aya-hada",
+    "level": "level-2",
+    "title": "〜しなければならない：-아야/-어야 해요",
+    "summary": "語幹 + -아야/-어야 해요（または 돼요）は「〜しなければなりません」という意味です：일찍 일어나야 해요（早く起きなければなりません）。-아/-어 の形に 야 を付けて作ります。",
+    "pattern": [
+     "ㅏ・ㅗ語幹 + 아야 해요：가야 해요、봐야 해요",
+     "その他の語幹 + 어야 해요：먹어야 해요；하다 → 해야 해요",
+     "해요 または 돼요：가야 돼요（話し言葉）"
+    ],
+    "body": [
+     "動詞の -아/-어 形（가、먹어、해）に 야 を付け、さらに 하다 か 되다 を続けます：내일 시험이 있어서 공부해야 해요（明日試験があるので、勉強しなければなりません）、약을 먹어야 돼요（薬を飲まなければなりません）。ここでの 해요 と 돼요 は同じ意味で、話し言葉では 돼요 がとてもよく使われます。過去形は -아야/어야 했어요（〜しなければなりませんでした）です。",
+     "「〜しなくてもいい」は、日本語と同じく「しなくても大丈夫だ」という言い方をします。-지 않아도 돼요 または 안 -아도 돼요 です：오늘은 안 와도 돼요（今日は来なくてもいいです）。「〜してはいけない」には、直訳すると「〜したらだめです」となる -(으)면 안 돼요 を使います：여기에서 담배를 피우면 안 돼요（ここでたばこを吸ってはいけません）。"
+    ],
+    "examples": [
+     {
+      "id": "l2-aya-hada-1",
+      "text": "내일 일찍 일어나야 해요.",
+      "reading": "내일 일찌기러나야 해요.",
+      "translation": "明日は早く起きなければなりません。",
+      "focus": "일어나야",
+      "distractors": [
+       "일어나아야",
+       "일어나서"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-aya-hada-2",
+      "text": "약을 먹어야 돼요.",
+      "reading": "야글 머거야 돼요.",
+      "translation": "薬を飲まなければなりません。",
+      "focus": "먹어야",
+      "distractors": [
+       "먹아야",
+       "먹으야"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-aya-hada-3",
+      "text": "시험이 있어서 공부해야 해요.",
+      "reading": "시허미 이써서 공부해야 해요.",
+      "translation": "試験があるので、勉強しなければなりません。",
+      "focus": "공부해야",
+      "distractors": [
+       "공부하야",
+       "공부해서"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-aya-hada-4",
+      "text": "오늘은 안 와도 돼요.",
+      "reading": "오느른 안 와도 돼요.",
+      "translation": "今日は来なくてもいいです。",
+      "focus": "와도",
+      "distractors": [
+       "와야",
+       "오면"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-aya-hada-5",
+      "text": "여기에서 담배를 피우면 안 돼요.",
+      "translation": "ここでたばこを吸ってはいけません。",
+      "focus": "피우면",
+      "distractors": [
+       "피워야",
+       "피워도"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "-어야"
+    ]
+   }
+  },
+  {
+   "row": 17,
+   "label": "Try: -아/어 보다",
+   "lesson": {
+    "id": "l2-a-boda",
+    "level": "level-2",
+    "title": "〜してみる：-아/-어 보다",
+    "summary": "-아/-어 形 + 보다 は「〜してみる」、過去形では「〜したことがある」という意味です：이거 먹어 보세요（これ、食べてみてください）、한국에 가 봤어요（韓国に行ったことがあります）。",
+    "pattern": [
+     "-아/어 보세요：〜してみてください（丁寧な勧め）",
+     "-아/어 봤어요：〜してみました、〜したことがあります",
+     "-아/어 보고 싶어요：〜してみたいです"
+    ],
+    "body": [
+     "ほかの動詞の -아/-어 形のあとに 보다（見る）を付けると、どんなものか試しにしてみることを表します。日本語の「〜てみる」とまったく同じ発想です：이 옷을 입어 보세요（この服を着てみてください）、한번 해 볼게요（一度やってみます）。-아/어 보세요 は、お店でも、丁寧に話すどんな相手に対しても使う、ごく普通の感じのよい勧め方です。",
+     "過去形では経験を表します：김치를 먹어 봤어요?（キムチを食べたことがありますか）– 네, 먹어 봤어요（はい、食べたことがあります）。가다 と 오다 では 가 보다、와 보다 の形になります：제주도에 가 봤어요（済州島に行ったことがあります）。「〜したことがない」は 안 -아/어 봤어요 か -아/어 본 적이 없어요（後の課で扱います）を使います。"
+    ],
+    "examples": [
+     {
+      "id": "l2-a-boda-1",
+      "text": "이 옷을 입어 보세요.",
+      "reading": "이 오슬 이버 보세요.",
+      "translation": "この服を着てみてください。",
+      "focus": "입어",
+      "distractors": [
+       "입고",
+       "입은"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-a-boda-2",
+      "text": "김치를 먹어 봤어요?",
+      "reading": "김치를 머거 봐써요?",
+      "translation": "キムチを食べたことがありますか。",
+      "focus": "봤어요",
+      "distractors": [
+       "봐요었",
+       "보았다요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-a-boda-3",
+      "text": "제주도에 가 봤어요.",
+      "reading": "제주도에 가 봐써요.",
+      "translation": "済州島に行ったことがあります。",
+      "focus": "가",
+      "distractors": [
+       "가아",
+       "가고"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-a-boda-4",
+      "text": "한번 해 볼게요.",
+      "reading": "한번 해 볼께요.",
+      "translation": "一度やってみます。",
+      "focus": "해",
+      "distractors": [
+       "하",
+       "하고"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-a-boda-5",
+      "text": "한복을 입어 보고 싶어요.",
+      "reading": "한보글 이버 보고 시퍼요.",
+      "translation": "韓服（ハンボク）を着てみたいです。",
+      "focus": "보고",
+      "distractors": [
+       "봐",
+       "보는"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 18,
+   "label": "Progressive: -고 있다",
+   "lesson": {
+    "id": "l2-go-itda",
+    "level": "level-2",
+    "title": "今〜している：-고 있어요",
+    "summary": "語幹 + -고 있어요 は、動作が進行中であることを表します：지금 밥을 먹고 있어요（今ご飯を食べています）。仕事や勉強など、続いている活動についても使います。",
+    "pattern": [
+     "語幹 + 고 있어요：자고 있어요、비가 오고 있어요",
+     "過去：공부하고 있었어요（勉強していました）",
+     "尊敬語：하고 계세요"
+    ],
+    "body": [
+     "現在形の 먹어요 だけでも「食べています」の意味になりますが、-고 있다 を使うと動作が進行中であることが強調されます。日本語の進行の「〜ている」に当たります：동생은 지금 자고 있어요（弟（妹）は今寝ています）、무엇을 하고 있어요?（何をしていますか）。より長く続いている状況にも使います：요즘 한국어를 배우고 있어요（最近、韓国語を習っています）。",
+     "過去形では、別の出来事の背景を表します：전화가 왔을 때 샤워하고 있었어요（電話がかかってきたとき、シャワーを浴びていました）。目上の人には 계시다 を使います：할머니는 주무시고 계세요（おばあさんはお休みになっています）。身に着けることを表す動詞と使うと、何を身に着けているかを表します：안경을 쓰고 있어요（眼鏡をかけています）。"
+    ],
+    "examples": [
+     {
+      "id": "l2-go-itda-1",
+      "text": "지금 밥을 먹고 있어요.",
+      "reading": "지금 바블 먹꼬 이써요.",
+      "translation": "今ご飯を食べています。",
+      "focus": "먹고",
+      "distractors": [
+       "먹어",
+       "먹는"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-go-itda-2",
+      "text": "동생은 자고 있어요.",
+      "reading": "동생은 자고 이써요.",
+      "translation": "弟（妹）は寝ています。",
+      "focus": "있어요",
+      "distractors": [
+       "이에요",
+       "해요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-go-itda-3",
+      "text": "요즘 한국어를 배우고 있어요.",
+      "reading": "요즘 한구거를 배우고 이써요.",
+      "translation": "最近、韓国語を習っています。",
+      "focus": "배우고",
+      "distractors": [
+       "배워",
+       "배운"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-go-itda-4",
+      "text": "전화가 왔을 때 샤워하고 있었어요.",
+      "reading": "전화가 와쓸 때 샤워하고 이써써요.",
+      "translation": "電話がかかってきたとき、シャワーを浴びていました。",
+      "focus": "있었어요",
+      "distractors": [
+       "있어요었",
+       "이었어요"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-go-itda-5",
+      "text": "할머니는 주무시고 계세요.",
+      "translation": "おばあさんはお休みになっています。",
+      "focus": "계세요",
+      "distractors": [
+       "있어요세",
+       "있으세요"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 19,
+   "label": "Honorific -(으)시-",
+   "lesson": {
+    "id": "l2-honorific-si",
+    "level": "level-2",
+    "title": "敬意を表す：尊敬の -(으)시-",
+    "summary": "語幹のあとに -(으)시- を付けると、先生・親・お客さまなど、動作をする人への敬意を表します：선생님이 오세요（先生がいらっしゃいます）。母音のあとでは -시-、子音のあとでは -으시- になります。",
+    "pattern": [
+     "現在：가세요、읽으세요（-(으)시 + 어요）",
+     "過去：가셨어요、읽으셨어요",
+     "かしこまった形（합니다체）：가십니다、계십니다"
+    ],
+    "body": [
+     "韓国語では、主語への敬意を動詞の中で表します。日本語の尊敬語「お〜になる」「〜れる・られる」に当たる仕組みです。母音で終わる語幹には -시-、子音で終わる語幹には -으시- を付けます：아버지가 신문을 읽으세요（お父さんが新聞を読んでいらっしゃいます）、사장님이 어제 오셨어요（社長が昨日いらっしゃいました）。해요체では -시 + 어요 が縮約して -세요 になり、過去形は -셨어요、かしこまった形は -십니다 です。自分自身には決して使いません。",
+     "尊敬語は聞き手ではなく、話題の人物に合わせて使います。友達と話しているときでも、先生のことなら尊敬語を使います。日本語では外の人に自分の家族のことを話すとき尊敬語を使いませんが、韓国語では自分の父や母にも使います。ㄹ語幹では ㄹ が落ちます：사시다（住む、尊敬）、아세요（ご存じです）。相手のことを丁寧に尋ねるときにも使います：어디 사세요?（どちらにお住まいですか）、뭐 하세요?（何をなさっていますか）。いくつかの動詞には、代わりに専用の尊敬語があります（次の課）。"
+    ],
+    "examples": [
+     {
+      "id": "l2-honorific-si-1",
+      "text": "아버지가 신문을 읽으세요.",
+      "reading": "아버지가 신무늘 일그세요.",
+      "translation": "お父さんが新聞を読んでいらっしゃいます。",
+      "focus": "읽으세요",
+      "distractors": [
+       "읽세요",
+       "읽어요세"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-honorific-si-2",
+      "text": "사장님이 어제 오셨어요.",
+      "reading": "사장니미 어제 오셔써요.",
+      "translation": "社長が昨日いらっしゃいました。",
+      "focus": "오셨어요",
+      "distractors": [
+       "오시었어요요",
+       "왔으셨어요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-honorific-si-3",
+      "text": "어디 사세요?",
+      "translation": "どちらにお住まいですか。",
+      "focus": "사세요",
+      "distractors": [
+       "살으세요",
+       "살세요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-honorific-si-4",
+      "text": "선생님은 지금 수업 중이십니다.",
+      "reading": "선생니믄 지금 수업 쭝이심니다.",
+      "translation": "先生はただいま授業中でいらっしゃいます。",
+      "focus": "중이십니다",
+      "distractors": [
+       "중입니다시",
+       "중이세요습"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-honorific-si-5",
+      "text": "저는 학생이에요.",
+      "reading": "저는 학쌩이에요.",
+      "translation": "私は学生です。",
+      "focus": "학생이에요",
+      "distractors": [
+       "학생이세요",
+       "학생이십니다"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 20,
+   "label": "Honorific words",
+   "lesson": {
+    "id": "l2-honorific-words",
+    "level": "level-2",
+    "title": "専用の尊敬語：께서、드시다、계시다、주무시다",
+    "summary": "いくつかの動詞・名詞・助詞には専用の尊敬語があります：먹다 → 드시다、있다 → 계시다、자다 → 주무시다、이/가 → 께서、집 → 댁、나이 → 연세、이름 → 성함。日本語の「食べる→召し上がる」「いる→いらっしゃる」と同じ考え方です。",
+    "pattern": [
+     "動詞：드시다（召し上がる）、계시다（いらっしゃる）、주무시다（お休みになる）、말씀하시다",
+     "助詞：께서（主語）、께（〜に）",
+     "名詞：댁、연세、성함、생신、분（方）"
+    ],
+    "body": [
+     "よく使う一部の語では、-(으)시- を付けるだけでは足りず、専用の尊敬語を使います：할머니께서 진지를 드세요（おばあさまがお食事を召し上がっています）、아버지는 집에 계세요（お父さんは家にいらっしゃいます）、안녕히 주무세요（おやすみなさい。目上の人に）。敬うべき主語には 이/가 の代わりに 께서 を、에게 の代わりに 께 を使います。있다 には尊敬語が二つある点に注意しましょう。人がどこかに「いる」ときは 계시다、何かを「持っている」ときは 있으시다 です：시간 있으세요?（お時間ありますか）。",
+     "謙譲語は逆に自分を低めます：저（わたくし）、드리다（目上の人に差し上げる。주다 の代わり）、여쭙다（伺う、お尋ねする）、뵙다（お目にかかる）。丁寧な質問では尊敬の名詞がよく使われます：성함이 어떻게 되세요?（お名前は何とおっしゃいますか）、연세가 어떻게 되세요?（おいくつでいらっしゃいますか。年上の人に）。"
+    ],
+    "examples": [
+     {
+      "id": "l2-honorific-words-1",
+      "text": "할머니께서 진지를 드세요.",
+      "translation": "おばあさまがお食事を召し上がっています。",
+      "focus": "할머니께서",
+      "distractors": [
+       "할머니가께서",
+       "할머니께가"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-honorific-words-2",
+      "text": "아버지는 지금 집에 계세요.",
+      "reading": "아버지는 지금 지베 게세요.",
+      "translation": "お父さんは今、家にいらっしゃいます。",
+      "focus": "계세요",
+      "distractors": [
+       "있으세요",
+       "있어요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-honorific-words-3",
+      "text": "안녕히 주무세요.",
+      "translation": "おやすみなさい（目上の人に）。",
+      "focus": "주무세요",
+      "distractors": [
+       "자세요",
+       "잘 자요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-honorific-words-4",
+      "text": "성함이 어떻게 되세요?",
+      "reading": "성하미 어떠케 되세요?",
+      "translation": "お名前は何とおっしゃいますか。",
+      "focus": "성함이",
+      "distractors": [
+       "이름이세요",
+       "성함을"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-honorific-words-5",
+      "text": "선생님께 선물을 드렸어요.",
+      "reading": "선생님께 선무를 드려써요.",
+      "translation": "先生にプレゼントを差し上げました。",
+      "focus": "드렸어요",
+      "distractors": [
+       "줬어요",
+       "주셨어요"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-honorific-words-6",
+      "text": "시간 있으세요?",
+      "reading": "시간 이쓰세요?",
+      "translation": "お時間ありますか。",
+      "focus": "있으세요",
+      "distractors": [
+       "계세요",
+       "있어요세"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "께서",
+     "주무시다"
+    ]
+   }
+  },
+  {
+   "row": 21,
+   "label": "In order to: -(으)려고",
+   "lesson": {
+    "id": "l2-ryeogo",
+    "level": "level-2",
+    "title": "〜しようと、〜するために：-(으)려고（하다）",
+    "summary": "-(으)려고 は目的を表します：한국어를 배우려고 학원에 다녀요（韓国語を習うために語学学校に通っています）。하다 を付けると「〜しようと思う、〜するつもりだ」という意味になります：내일 떠나려고 해요（明日発つつもりです）。",
+    "pattern": [
+     "語幹（母音・ㄹ）+ 려고：보려고、만들려고",
+     "語幹（子音）+ 으려고：먹으려고、읽으려고",
+     "-(으)려고 해요：〜しようと思っています；했어요：〜しようと思っていました"
+    ],
+    "body": [
+     "-(으)려고 は動作に目的をつなげる語尾で、日本語の「〜ようと」に近い表現です：살을 빼려고 매일 운동해요（やせるために毎日運動しています）、친구에게 주려고 케이크를 샀어요（友達にあげようと思ってケーキを買いました）。前後の節の主語は同じです。母音またはㄹのあとでは -려고、子音のあとでは -으려고 を使います。余計な ㄹ を入れるのはよくある間違いで、갈려고 ではなく 가려고 と書きます。",
+     "-(으)려고 해요 は意図を表します：이번 여름에 한국에 가려고 해요（今年の夏、韓国に行こうと思っています）。過去形では、するつもりだったのにしなかった、という意味になることがよくあります：전화하려고 했어요（電話しようと思っていたんです）。命令や勧誘の前には使えません。「〜しに行く」には 가다/오다 と一緒に -(으)러 を使います（次の課）。"
+    ],
+    "examples": [
+     {
+      "id": "l2-ryeogo-1",
+      "text": "한국어를 배우려고 학원에 다녀요.",
+      "reading": "한구거를 배우려고 하궈네 다녀요.",
+      "translation": "韓国語を習うために語学学校に通っています。",
+      "focus": "배우려고",
+      "distractors": [
+       "배워려고",
+       "배우으려고"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-ryeogo-2",
+      "text": "살을 빼려고 매일 운동해요.",
+      "reading": "사를 빼려고 매일 운동해요.",
+      "translation": "やせるために毎日運動しています。",
+      "focus": "빼려고",
+      "distractors": [
+       "빼으려고",
+       "빼러"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-ryeogo-3",
+      "text": "친구에게 주려고 케이크를 샀어요.",
+      "reading": "친구에게 주려고 케이크를 사써요.",
+      "translation": "友達にあげようと思ってケーキを買いました。",
+      "focus": "주려고",
+      "distractors": [
+       "줘려고",
+       "주으려고"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-ryeogo-4",
+      "text": "이번 여름에 한국에 가려고 해요.",
+      "reading": "이번 여르메 한구게 가려고 해요.",
+      "translation": "今年の夏、韓国に行こうと思っています。",
+      "focus": "가려고",
+      "distractors": [
+       "가러",
+       "가으려고"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-ryeogo-5",
+      "text": "점심을 먹으려고 했어요.",
+      "reading": "점시믈 머그려고 해써요.",
+      "translation": "お昼を食べようと思っていました。",
+      "focus": "먹으려고",
+      "distractors": [
+       "먹려고",
+       "먹으러"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "-으려고"
+    ]
+   }
+  },
+  {
+   "row": 22,
+   "label": "Go to do: -(으)러 가다",
+   "lesson": {
+    "id": "l2-reo",
+    "level": "level-2",
+    "title": "〜しに行く・来る：-(으)러 가다/오다",
+    "summary": "語幹 + -(으)러 + 가다/오다/다니다 は、行く・来る目的を表し、日本語の「〜しに行く」に当たります：밥 먹으러 가요（ご飯を食べに行きます）。移動を表す動詞とだけ使います。",
+    "pattern": [
+     "語幹（母音・ㄹ）+ 러：보러、놀러",
+     "語幹（子音）+ 으러：먹으러、찾으러",
+     "+ 가다、오다、다니다、나가다、들어오다"
+    ],
+    "body": [
+     "-(으)러 は移動の目的を表します：영화 보러 가요（映画を見に行きます）、친구가 놀러 왔어요（友達が遊びに来ました）、책을 빌리러 도서관에 가요（本を借りに図書館に行きます）。母音またはㄹのあとでは -러（놀다 → 놀러）、子音のあとでは -으러 を付けます。",
+     "-(으)려고 と違って、勧誘や命令の前にも使えます：같이 점심 먹으러 가요!（一緒にお昼を食べに行きましょう！）。ただし、後ろには必ず移動の動詞が来ます。それ以外の動詞には -(으)려고 を使い、한국어를 배우려고 책을 샀어요 と言います。배우러 샀어요 とは言えません。日本語でも「習いに買った」とは言わないのと同じです。"
+    ],
+    "examples": [
+     {
+      "id": "l2-reo-1",
+      "text": "영화 보러 가요.",
+      "translation": "映画を見に行きます。",
+      "focus": "보러",
+      "distractors": [
+       "보으러",
+       "봐러"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-reo-2",
+      "text": "친구가 놀러 왔어요.",
+      "reading": "친구가 놀러 와써요.",
+      "translation": "友達が遊びに来ました。",
+      "focus": "놀러",
+      "distractors": [
+       "놀으러",
+       "노러"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-reo-3",
+      "text": "책을 빌리러 도서관에 가요.",
+      "reading": "채글 빌리러 도서과네 가요.",
+      "translation": "本を借りに図書館に行きます。",
+      "focus": "빌리러",
+      "distractors": [
+       "빌려러",
+       "빌리으러"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-reo-4",
+      "text": "같이 점심 먹으러 가요!",
+      "reading": "가치 점심 머그러 가요!",
+      "translation": "一緒にお昼を食べに行きましょう！",
+      "focus": "먹으러",
+      "distractors": [
+       "먹러",
+       "먹으려고"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-reo-5",
+      "text": "한국어를 배우려고 책을 샀어요.",
+      "reading": "한구거를 배우려고 채글 사써요.",
+      "translation": "韓国語を習うために本を買いました。",
+      "focus": "배우려고",
+      "distractors": [
+       "배우러",
+       "배워러"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "-으러"
+    ]
+   }
+  },
+  {
+   "row": 23,
+   "label": "Shall we?: -(으)ㄹ까요?",
+   "lesson": {
+    "id": "l2-lkkayo",
+    "level": "level-2",
+    "title": "〜しましょうか・〜でしょうか：-(으)ㄹ까요?",
+    "summary": "-(으)ㄹ까요? は提案（같이 갈까요? 一緒に行きましょうか）、申し出（제가 도와드릴까요? お手伝いしましょうか）、推し量る問いかけ（내일 비가 올까요? 明日は雨が降るでしょうか）を表します。",
+    "pattern": [
+     "語幹（母音）+ ㄹ까요：갈까요、마실까요",
+     "語幹（子音）+ 을까요：먹을까요、앉을까요",
+     "ㄹ語幹：만들까요"
+    ],
+    "body": [
+     "主語が「私たち」のときや主語がないときは、-(으)ㄹ까요? はやわらかい提案や、相手の意見を求める表現になり、日本語の「〜ましょうか」によく似ています：뭐 먹을까요?（何を食べましょうか）、커피 한잔할까요?（コーヒーでも飲みましょうか）。主語が「私」なら申し出になります：창문을 열까요?（窓を開けましょうか）。答えはふつう -아요/어요（네, 그래요）か -(으)ㅂ시다 で返します。",
+     "第三者や状況について使うと「〜だろうか」という意味になり、聞き手に推測を求めます：그 사람이 올까요?（あの人、来ると思いますか）、이게 맞을까요?（これで合っているでしょうか）。반말（パンマル。親しい間柄で使うくだけた話し方）の形は -(으)ㄹ까? です。"
+    ],
+    "examples": [
+     {
+      "id": "l2-lkkayo-1",
+      "text": "같이 영화 볼까요?",
+      "reading": "가치 영화 볼까요?",
+      "translation": "一緒に映画を見ましょうか。",
+      "focus": "볼까요",
+      "distractors": [
+       "봐까요",
+       "보을까요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-lkkayo-2",
+      "text": "뭐 먹을까요?",
+      "reading": "뭐 머글까요?",
+      "translation": "何を食べましょうか。",
+      "focus": "먹을까요",
+      "distractors": [
+       "먹ㄹ까요",
+       "먹어까요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-lkkayo-3",
+      "text": "제가 도와드릴까요?",
+      "translation": "お手伝いしましょうか。",
+      "focus": "도와드릴까요",
+      "distractors": [
+       "도와드리을까요",
+       "도와드려까요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-lkkayo-4",
+      "text": "내일 비가 올까요?",
+      "translation": "明日は雨が降るでしょうか。",
+      "focus": "올까요",
+      "distractors": [
+       "오을까요",
+       "와까요"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-lkkayo-5",
+      "text": "네, 같이 가요.",
+      "reading": "네, 가치 가요.",
+      "translation": "はい、一緒に行きましょう。",
+      "focus": "가요",
+      "distractors": [
+       "갈까요",
+       "가읍시다"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "-을까"
+    ]
+   }
+  },
+  {
+   "row": 24,
+   "label": "Let's: -(으)ㅂ시다",
+   "lesson": {
+    "id": "l2-eupsida",
+    "level": "level-2",
+    "title": "〜しましょう：-(으)ㅂ시다 と -아요/어요",
+    "summary": "-(으)ㅂ시다 はかしこまった言い方の「〜しましょう」です：갑시다（行きましょう）、먹읍시다（食べましょう）。日常の丁寧な会話では、해요체の形が同じ役割を果たします：같이 가요!",
+    "pattern": [
+     "語幹（母音・ㄹ）+ ㅂ시다：갑시다、만듭시다",
+     "語幹（子音）+ 읍시다：먹읍시다、앉읍시다",
+     "日常の丁寧な形：가요! 먹어요!；否定：-지 맙시다"
+    ],
+    "body": [
+     "-(으)ㅂ시다 は話し手自身も含めた提案を表します：자, 시작합시다（さあ、始めましょう）、여기에서 잠깐 쉽시다（ここで少し休みましょう）。グループを率いる人の言い方に聞こえるため、明らかに年上や目上の人に対しては丁寧ではありません。そうした相手には -(으)시지요 か、-(으)ㄹ까요? を使った疑問の形で言います。日本語の「〜ましょう」より使える相手が限られる点に注意しましょう。",
+     "友達同士や日常の丁寧な会話では、下がり調子で誘うように言う 해요체 がふつうの「〜しましょう」です：우리 같이 가요!（一緒に行きましょう！）。ㄹ語幹では ㄹ が落ちます（만들다 → 만듭시다）。「〜しないようにしましょう」は -지 맙시다 です：늦지 맙시다。くだけた話し方（パンマル）の形は -자 です（後の課）。"
+    ],
+    "examples": [
+     {
+      "id": "l2-eupsida-1",
+      "text": "자, 시작합시다.",
+      "reading": "자, 시자캅씨다.",
+      "translation": "さあ、始めましょう。",
+      "focus": "시작합시다",
+      "distractors": [
+       "시작하읍시다",
+       "시작해습시다"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-eupsida-2",
+      "text": "여기에서 잠깐 쉽시다.",
+      "reading": "여기에서 잠깐 쉽씨다.",
+      "translation": "ここで少し休みましょう。",
+      "focus": "쉽시다",
+      "distractors": [
+       "쉬읍시다",
+       "쉬어습시다"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-eupsida-3",
+      "text": "점심을 먹읍시다.",
+      "reading": "점시믈 머급씨다.",
+      "translation": "お昼を食べましょう。",
+      "focus": "먹읍시다",
+      "distractors": [
+       "먹ㅂ시다",
+       "먹어읍시다"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-eupsida-4",
+      "text": "우리 같이 가요!",
+      "reading": "우리 가치 가요!",
+      "translation": "一緒に行きましょう！",
+      "focus": "가요",
+      "distractors": [
+       "갑시다요",
+       "가읍시다"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-eupsida-5",
+      "text": "내일은 늦지 맙시다.",
+      "reading": "내이른 늗찌 맙씨다.",
+      "translation": "明日は遅れないようにしましょう。",
+      "focus": "맙시다",
+      "distractors": [
+       "않읍시다",
+       "못합시다"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "-읍시다"
+    ]
+   }
+  },
+  {
+   "row": 25,
+   "label": "Before and after: -기 전에, -(으)ㄴ 후에",
+   "lesson": {
+    "id": "l2-before-after",
+    "level": "level-2",
+    "title": "〜する前に・〜した後で：-기 전에、-(으)ㄴ 후에",
+    "summary": "語幹 + -기 전에 は「〜する前に」です：자기 전에（寝る前に）。語幹 + -(으)ㄴ 후에（または 다음에）は「〜した後で」です：먹은 후에（食べた後で）。名詞には直接付けます：수업 전에、식사 후에。",
+    "pattern": [
+     "語幹 + 기 전에：가기 전에、먹기 전에",
+     "語幹（母音・ㄹ）+ ㄴ 후에、（子音）+ 은 후에：끝난 후에、먹은 후에",
+     "名詞 + 전에 / 후에：회의 전에、일주일 후에"
+    ],
+    "body": [
+     "-기 전에 はどんな語幹にも付きます：자기 전에 이를 닦아요（寝る前に歯を磨きます）、한국에 오기 전에 한국어를 공부했어요（韓国に来る前に韓国語を勉強しました）。전에 の前の動詞は決して過去形になりません。時制は文末の動詞が表します。日本語でも「来る前に」と言い、「来た前に」とは言わないのと同じです。",
+     "-(으)ㄴ 후에 は過去連체形を使います。母音またはㄹのあとでは -ㄴ（본 후에、만든 후에）、子音のあとでは -은（먹은 후에）です。日本語の「〜た後で」と同じく過去の形を使う、と覚えるとよいでしょう。다음에 と 뒤에 も同じ意味です：수업이 끝난 다음에 만나요（授業が終わった後で会いましょう）。名詞にはそのまま 전에 か 후에 を付けます：식사 후에（食事の後で）、3년 전에（3年前に）。"
+    ],
+    "examples": [
+     {
+      "id": "l2-before-after-1",
+      "text": "자기 전에 이를 닦아요.",
+      "reading": "자기 저네 이를 다까요.",
+      "translation": "寝る前に歯を磨きます。",
+      "focus": "자기",
+      "distractors": [
+       "잤기",
+       "자는"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-before-after-2",
+      "text": "한국에 오기 전에 한국어를 공부했어요.",
+      "reading": "한구게 오기 저네 한구거를 공부해써요.",
+      "translation": "韓国に来る前に韓国語を勉強しました。",
+      "focus": "오기",
+      "distractors": [
+       "왔기",
+       "온"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-before-after-3",
+      "text": "밥을 먹은 후에 산책해요.",
+      "reading": "바블 머근 후에 산채캐요.",
+      "translation": "ご飯を食べた後で散歩します。",
+      "focus": "먹은",
+      "distractors": [
+       "먹는",
+       "먹기"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-before-after-4",
+      "text": "수업이 끝난 다음에 만나요.",
+      "reading": "수어비 끈난 다으메 만나요.",
+      "translation": "授業が終わった後で会いましょう。",
+      "focus": "끝난",
+      "distractors": [
+       "끝나는",
+       "끝날"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-before-after-5",
+      "text": "3년 전에 서울에 왔어요.",
+      "reading": "삼년 저네 서우레 와써요.",
+      "translation": "3年前にソウルに来ました。",
+      "focus": "전에",
+      "distractors": [
+       "후에",
+       "동안"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,2026 @@
+{
+  "level": {
+    "id": "a2"
+  },
+  "rows": [
+    {
+      "row": 1,
+      "label": "Pasiv s di-",
+      "lesson": {
+        "id": "a2-di-passive",
+        "level": "a2",
+        "title": "Pasiv s di-",
+        "summary": "Malajski često stavlja na prvo mjesto ono na čemu se vrši radnja, a glagol dobiva prefiks di-: Buku itu dibaca oleh Ali (Knjigu je pročitao Ali). oleh uvodi vršitelja radnje. Pasiv s di- posvuda je u pisanom jeziku i u vijestima. Prefiks di- (spojeno) razlikuj od prijedloga di (u, na, odvojeno).",
+        "pattern": [
+          "ono na čemu se vrši radnja + di- + korijen (+ oleh + vršitelj)",
+          "Ali membaca buku itu. / Buku itu dibaca oleh Ali.",
+          "dibaca, ditulis (spojeno), ali di rumah, di pejabat (odvojeno)"
+        ],
+        "body": [
+          "U običnoj, aktivnoj rečenici vršitelj radnje stoji prvi, a glagol nosi meN-: Ali membaca buku itu (Ali čita tu knjigu). Hrvatski knjigu može jednostavno staviti na početak (Knjigu čita Ali), jer padežni nastavak pokazuje da je to objekt. Malajski nema padeža, pa preokreće cijelu rečenicu: objekt ide naprijed, glagol gubi meN- i umjesto njega dobiva di- na korijenu: Buku itu dibaca oleh Ali (Knjigu je pročitao Ali, doslovno: knjiga je pročitana od Alija). Korijen je rječnički oblik koji nalaziš pod glagolom s meN-: membaca (čitati) dolazi od baca, pa je pasiv dibaca; menulis (pisati) dolazi od tulis, pa je pasiv ditulis (napisan), a ne dinulis; memasak (kuhati) daje dimasak (skuhan); menghantar (slati) daje dihantar (poslan). Glasovne promjene koje donosi meN- u pasivu nestaju, zato se uvijek vrati na korijen.",
+          "Vršitelja radnje uvodi oleh (otprilike: od strane): Surat ini ditulis oleh pengurus (Ovo je pismo napisao upravitelj). Vrlo često vršitelj nije poznat ili nije važan, pa ga jednostavno izostaviš: Kereta saya dicuri (Ukraden mi je auto). Sam oblik s di- ne govori ništa o vremenu, pa po potrebi dodaš riječ za vrijeme ili za vid (je li radnja završena, u tijeku ili tek predstoji): Rumah itu akan dijual (Kuća će biti prodana), Kerja itu sudah disiapkan (Posao je završen). Pasiv s di- upotrebljava se kad je vršitelj ime, imenica, dia (on, ona) ili mereka (oni). Kad je vršitelj saya (ja), kami (mi) ili awak (ti), malajski ima drugi pasiv, o kojem govori lekcija o tome kako reći tko je što učinio.",
+          "Malajski se pasivom služi mnogo češće od hrvatskoga. Hrvatski za isto obično uzima aktiv s drukčijim redom riječi ili oblik sa se, a pasiv poput bio je priveden zvuči službeno. U malajskom pasiv nije ni krut ni knjiški. U novinama i televizijskim vijestima ima ga na svakom koraku: Seorang lelaki ditahan polis (Policija je privela jednog muškarca). I u govoru ga upotrebljavaš kad god je stvar ono o čemu se govori: Nasi sudah dimasak? (Je li riža skuhana?). Zato ga ne izbjegavaj.",
+          "Ne miješaj prefiks di- s prijedlogom di (u, na). Prefiks se piše spojeno s glagolom: dibaca, dijual, dibuka (otvoren). Prijedlog je zasebna riječ ispred mjesta: di rumah (kod kuće), di pejabat (u uredu), di kantin (u kantini), di mana (gdje). Brz test: ako slijedi radnja, piši spojeno; ako slijedi mjesto, piši odvojeno. Sličnu razliku poznaješ iz hrvatskoga, gdje se prefiks piše spojeno (dopisati), a prijedlog odvojeno (do kuće). I na natpisima trgovina to je često pogrešno, zato to nauči na vrijeme."
+        ],
+        "examples": [
+          {
+            "id": "a2-di-passive-1",
+            "text": "Buku itu dibaca oleh Ali.",
+            "translation": "Knjigu je pročitao Ali.",
+            "focus": "dibaca",
+            "distractors": [
+              "membaca",
+              "di baca",
+              "baca"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-di-passive-2",
+            "text": "Kereta saya dicuri semalam.",
+            "translation": "Jučer mi je ukraden auto.",
+            "focus": "dicuri",
+            "distractors": [
+              "mencuri",
+              "di curi"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-di-passive-3",
+            "text": "Surat ini ditulis oleh pengurus.",
+            "translation": "Ovo je pismo napisao upravitelj.",
+            "focus": "ditulis",
+            "distractors": [
+              "dinulis",
+              "menulis",
+              "di tulis"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-di-passive-4",
+            "text": "Rumah itu akan dijual tahun depan.",
+            "translation": "Kuća će biti prodana iduće godine.",
+            "focus": "dijual",
+            "distractors": [
+              "menjual",
+              "di jual"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-di-passive-5",
+            "text": "Seorang lelaki ditahan oleh polis malam tadi.",
+            "translation": "Sinoć je policija privela jednog muškarca.",
+            "focus": "oleh",
+            "distractors": [
+              "dari",
+              "untuk",
+              "dengan"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-di-passive-6",
+            "text": "Nasi lemak ini dimasak oleh ibu saya.",
+            "translation": "Ovaj nasi lemak skuhala je moja mama.",
+            "focus": "dimasak",
+            "distractors": [
+              "memasak",
+              "di masak"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-di-passive-7",
+            "text": "Kami makan tengah hari di kantin.",
+            "translation": "Ručamo u kantini.",
+            "focus": "di kantin",
+            "distractors": [
+              "dikantin",
+              "di-kantin"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-di-passive-8",
+            "text": "Ali membaca buku itu setiap malam.",
+            "translation": "Ali svaku večer čita tu knjigu.",
+            "focus": "membaca",
+            "distractors": [
+              "dibaca",
+              "di baca"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "baca",
+          "tulis",
+          "oleh",
+          "curi",
+          "jual",
+          "masak"
+        ]
+      }
+    },
+    {
+      "row": 2,
+      "label": "Tko je to učinio: buku itu saya baca",
+      "lesson": {
+        "id": "a2-object-focus",
+        "level": "a2",
+        "title": "Tko je to učinio: buku itu saya baca",
+        "summary": "Kad je vršitelj zamjenica kao saya, kami ili awak, malajski pasiv nema prefiksa: prvo dolazi objekt, zatim zamjenica, pa goli glagol: Buku itu saya baca (Tu sam knjigu pročitao). Riječi za vid stoje ispred zamjenice. Uz saya i kami nikad ne upotrebljavaj di-.",
+        "pattern": [
+          "objekt + (riječ za vid) + zamjenica + korijen glagola",
+          "Buku itu saya baca. / Surat itu sudah kami hantar.",
+          "ne: Buku itu dibaca oleh saya."
+        ],
+        "body": [
+          "U lekciji o pasivu s di- upoznao si Buku itu dibaca oleh Ali (Knjigu je pročitao Ali). Kad je vršitelj saya (ja), kami (mi, bez tebe), kita (mi, zajedno s tobom), awak ili kamu (ti) ili anda (ti ili vi, uljudno i neosobno: u natpisima, obrascima, reklamama i službenim obraćanjima; u razgovoru se Malezijci uljudno obraćaju titulom poput Encik ili Puan, a ne s anda), standardni malajski drukčije gradi pasiv. Objekt i dalje stoji prvi, ali iza njega dolazi zamjenica, a odmah za njom goli korijen glagola, bez ikakva prefiksa: Buku itu saya baca (Tu knjigu, nju sam pročitao; tu sam knjigu pročitao). Kereta ini kami beli tahun lepas (Ovaj smo auto kupili prošle godine). Red riječi podsjeća na hrvatsko Tu sam knjigu pročitao, s objektom naprijed, ali u malajskom zamjenica i glagol čine cjelinu i između njih ne smije stajati ništa.",
+          "Riječi za vid i nijekanje, poput sudah (već), telah (već, službeno), belum (još ne), akan (će), sedang (upravo, u tijeku) i tidak (ne), stoje ispred zamjenice: Surat itu sudah kami hantar (Pismo smo već poslali), Kerja rumah itu belum saya buat (Tu domaću zadaću još nisam napisao). U opuštenom govoru čut ćeš Surat itu kami dah hantar, s dah (razgovorni oblik od sudah) iza zamjenice, ali u pisanom i pažljivom govoru riječ za vid dolazi prva.",
+          "Čemu sve to kad postoji aktivna rečenica? Saya membaca buku itu (Čitam tu knjigu) posve je ispravno. Pasiv se bira kad je stvar već tema razgovora, na primjer u odgovoru: Mana kunci kereta? Kunci itu saya letakkan di atas meja (Gdje je ključ od auta? Stavio sam ga na stol). Malezijci ga upotrebljavaju stalno, u govoru i u pismu. Ono što ne smiješ jest miješati dva pasiva: dibaca oleh saya i dihantar oleh kami u standardnoj malajskoj gramatici smatraju se pogreškama. Kad je vršitelj ime ili imenica, upotrijebi di- s oleh: Surat itu dihantar oleh Encik Rahman (Pismo je poslao gospodin Rahman). Uz dia (on, ona) i mereka (oni) standardni je oblik s di-: Buku itu dibacanya ili Buku itu dibaca oleh mereka; Buku itu dia baca često se čuje u govoru."
+        ],
+        "examples": [
+          {
+            "id": "a2-object-focus-1",
+            "text": "Buku itu saya baca semalam.",
+            "translation": "Tu sam knjigu jučer pročitao.",
+            "focus": "baca",
+            "distractors": [
+              "dibaca",
+              "membaca"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-object-focus-2",
+            "text": "Surat itu sudah kami hantar.",
+            "translation": "Pismo smo već poslali.",
+            "focus": "hantar",
+            "distractors": [
+              "dihantar",
+              "menghantar"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-object-focus-3",
+            "text": "Kereta ini kami beli tahun lepas.",
+            "translation": "Ovaj smo auto kupili prošle godine.",
+            "focus": "beli",
+            "distractors": [
+              "dibeli",
+              "membeli"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-object-focus-4",
+            "text": "Kunci itu saya letakkan di atas meja.",
+            "translation": "Ključ sam stavio na stol.",
+            "focus": "letakkan",
+            "distractors": [
+              "diletakkan",
+              "meletakkan"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-object-focus-5",
+            "text": "Kerja rumah itu belum saya buat.",
+            "translation": "Tu domaću zadaću još nisam napisao.",
+            "focus": "saya buat",
+            "distractors": [
+              "dibuat oleh saya",
+              "saya dibuat"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-object-focus-6",
+            "text": "Rumah ini kami sewa.",
+            "translation": "Ovu kuću unajmljujemo.",
+            "focus": "sewa",
+            "distractors": [
+              "disewa",
+              "menyewa"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-object-focus-7",
+            "text": "Surat itu dihantar oleh Encik Rahman.",
+            "translation": "Pismo je poslao gospodin Rahman.",
+            "focus": "dihantar",
+            "distractors": [
+              "hantar",
+              "menghantar"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "baca",
+          "hantar",
+          "beli",
+          "letak",
+          "sudah",
+          "belum"
+        ]
+      }
+    },
+    {
+      "row": 3,
+      "label": "Sufiks -kan: učiniti da se nešto dogodi, učiniti nešto za nekoga",
+      "lesson": {
+        "id": "a2-kan",
+        "level": "a2",
+        "title": "Sufiks -kan: učiniti da se nešto dogodi, učiniti nešto za nekoga",
+        "summary": "Sufiks -kan tvori glagol koji nešto uzrokuje (membersihkan, očistiti; menghidupkan, upaliti), od glagola poput jatuh (pasti) čini glagol s objektom (menjatuhkan, ispustiti) ili kaže za koga nešto činiš (membelikan adik baju). Ide i uz di- i u uljudnim molbama.",
+        "pattern": [
+          "meN- + korijen + -kan: bersih, membersihkan; jatuh, menjatuhkan",
+          "Ibu membelikan adik baju. (kupila je mlađem bratu košulju)",
+          "dibersihkan / Tolong bukakan pintu."
+        ],
+        "body": [
+          "Prva je zadaća sufiksa -kan učiniti da se nešto dogodi. Dodaš ga pridjevu ili glagolu bez objekta i dobiješ glagol sa značenjem učiniti nešto takvim: bersih (čist) daje membersihkan (očistiti), hidup (živ, upaljen) daje menghidupkan (upaliti, pokrenuti), jatuh (pasti) daje menjatuhkan (ispustiti, oboriti), naik (penjati se, dizati se) daje menaikkan (podići). Usporedi Gelas itu jatuh (Čaša je pala) i Budak itu menjatuhkan gelas (Dijete je ispustilo čašu): prva rečenica nema objekta, druga ga ima, a to omogućuje upravo -kan. Hrvatski za to često ima posve drugi glagol (pasti, ali ispustiti; gorjeti, ali upaliti), a malajski zadržava isti korijen i samo dodaje -kan. Kad korijen završava na k, piše se kk: naikkan, masukkan (staviti unutra).",
+          "Druga je zadaća reći za koga se nešto čini. Osoba koja od toga ima koristi dolazi odmah iza glagola, a za njom stvar: Ibu membelikan adik baju baharu (Mama je kupila mlađem bratu novu košulju). Red riječi može biti isti kao u hrvatskom (kupila je bratu košulju), samo što hrvatski osobu označava dativom (bratu), a malajski sufiksom -kan na glagolu. Isto znači i Ibu membeli baju baharu untuk adik, s untuk (za). Bez -kan, Ibu membeli adik značilo bi da je mama kupila samoga brata, a ne nešto za njega, pa je sufiks važan. Česti su i membuatkan (napraviti nekome) i mengambilkan (donijeti nekome).",
+          "Glagol s -kan dobiva di- kao i svaki drugi: Bilik itu sudah dibersihkan (Soba je već očišćena), Enjin dihidupkan (Motor je pokrenut). U zapovijedima i molbama meN- otpada, a -kan ostaje: Bersihkan bilik awak! (Očisti svoju sobu!), Tolong hidupkan kipas (Molim te, upali ventilator). Uz tolong (molim te, doslovno: pomozi) -kan usmjerava molbu prema slušatelju i čini je prijaznom, otprilike kao hrvatsko otvori mi: Tolong bukakan pintu (Molim te, otvori mi vrata). Tolong buka pintu također je ispravno i malo je neutralnije."
+        ],
+        "examples": [
+          {
+            "id": "a2-kan-1",
+            "text": "Saya membersihkan dapur setiap pagi.",
+            "translation": "Svako jutro čistim kuhinju.",
+            "focus": "membersihkan",
+            "distractors": [
+              "membersih",
+              "dibersihkan"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-kan-2",
+            "text": "Tolong hidupkan kipas itu.",
+            "translation": "Molim te, upali ventilator.",
+            "focus": "hidupkan",
+            "distractors": [
+              "hidup",
+              "menghidup"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-kan-3",
+            "text": "Ibu membelikan adik baju baharu.",
+            "translation": "Mama je kupila mlađem bratu novu košulju.",
+            "focus": "membelikan",
+            "distractors": [
+              "membeli",
+              "dibeli"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-kan-4",
+            "text": "Budak itu menjatuhkan gelas.",
+            "translation": "Dijete je ispustilo čašu.",
+            "focus": "menjatuhkan",
+            "distractors": [
+              "menjatuh",
+              "jatuh"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-kan-5",
+            "text": "Gelas itu jatuh dari meja.",
+            "translation": "Čaša je pala sa stola.",
+            "focus": "jatuh",
+            "distractors": [
+              "menjatuhkan",
+              "dijatuh"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-kan-6",
+            "text": "Bilik mesyuarat sudah dibersihkan.",
+            "translation": "Soba za sastanke već je očišćena.",
+            "focus": "dibersihkan",
+            "distractors": [
+              "membersihkan",
+              "dibersih"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-kan-7",
+            "text": "Tolong bukakan pintu, tangan saya penuh.",
+            "translation": "Molim te, otvori mi vrata, ruke su mi pune.",
+            "focus": "bukakan",
+            "distractors": [
+              "bukaan",
+              "terbuka",
+              "pembuka"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-kan-8",
+            "text": "Lampu itu hidup sepanjang malam.",
+            "translation": "Svjetlo je gorjelo cijelu noć.",
+            "focus": "hidup",
+            "distractors": [
+              "hidupkan",
+              "menghidupkan"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "bersih",
+          "hidup",
+          "beli",
+          "jatuh",
+          "buka",
+          "tolong"
+        ]
+      }
+    },
+    {
+      "row": 4,
+      "label": "Sufiks -i: radnja usmjerena na mjesto ili osobu, ponavljanje",
+      "lesson": {
+        "id": "a2-i",
+        "level": "a2",
+        "title": "Sufiks -i: radnja usmjerena na mjesto ili osobu, ponavljanje",
+        "summary": "Sufiks -i od mjesta ili osobe čini izravni objekt: duduk di kerusi postaje menduduki, dekat postaje mendekati (približiti se). Označava osjećaje prema nekome (menyukai, mencintai) i, rijetko, ponovljenu radnju (memukuli). S di-: disukai.",
+        "pattern": [
+          "meN- + korijen + -i + mjesto ili osoba",
+          "hadir ke majlis / menghadiri majlis (prisustvovati svečanosti)",
+          "menyukai, menghormati / disukai, dihormati"
+        ],
+        "body": [
+          "Mnogi malajski glagoli traže prijedlog ispred mjesta: duduk di kerusi (sjediti na stolici), hadir ke majlis (doći na svečanost), masuk ke bilik (ući u sobu). Sufiks -i upija prijedlog, pa mjesto postaje izravni objekt: menduduki (zauzeti, sjediti na), menghadiri majlis (prisustvovati svečanosti), memasuki bilik (ući u sobu). Slično radi i hrvatski prefiks: ići oko kuće, ali obići kuću. naik bas (sjesti u autobus, ići autobusom) nema prijedloga, ali glagol s -i radi isto: menaiki bas (ukrcati se u autobus, putovati autobusom). Tako i dekat (blizu) daje mendekati (približiti se, prići): Kucing itu mendekati budak kecil itu (Mačka je prišla malom djetetu). Glagoli s -i zvuče malo službenije od običnog glagola s prijedlogom. Vrlo je malezijski izraz menduduki peperiksaan (polagati ispit): Adik saya akan menduduki peperiksaan SPM (Moj mlađi brat polagat će ispit SPM, završni ispit srednje škole).",
+          "Uz korijene za osjećaje -i usmjerava osjećaj prema nekome: suka (voljeti, rado imati) daje menyukai (voljeti, sviđati se), cinta (ljubav) daje mencintai (voljeti, ljubiti), hormat (poštovanje) daje menghormati (poštovati), sayang (drag) daje menyayangi (nježno voljeti, brižno voljeti nekoga). Pazi na ustroj rečenice: hrvatski kaže Sviđa mi se novi učitelj, s onim kome se sviđa u dativu, a u malajskom je onaj tko voli subjekt, a osoba objekt: Semua pelajar menyukai cikgu baharu itu. U svakodnevnom govoru ljudi često kažu samo suka ili sayang, ali u pisanom jeziku glagoli s -i uobičajen su izbor.",
+          "Uz neke glagole radnje -i dodaje ideju ponavljanja ili radnje na više stvari: memukul (udariti) i memukuli (tući, udarati više puta). U Maleziji je ta upotreba rijetka i susrećeš je uglavnom u indonezijskim knjigama i filmovima; Malezijci kažu memukul berkali-kali (udarati više puta). Prepoznaj je, ali je ne upotrebljavaj. Kao i glagoli s -kan, glagoli s -i u pasivu dobivaju di-: Lagu itu disukai ramai (Ta se pjesma sviđa mnogima), Majlis itu dihadiri oleh menteri (Svečanosti je prisustvovao ministar). Zapamti da uz -i objekt ostaje mjesto ili osoba; sljedeća lekcija pokazuje po čemu se to razlikuje od -kan."
+        ],
+        "examples": [
+          {
+            "id": "a2-i-1",
+            "text": "Ramai orang menghadiri majlis itu.",
+            "translation": "Svečanosti je prisustvovalo mnogo ljudi.",
+            "focus": "menghadiri",
+            "distractors": [
+              "menghadirkan",
+              "dihadiri"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-i-2",
+            "text": "Kucing itu mendekati budak kecil itu.",
+            "translation": "Mačka je prišla malom djetetu.",
+            "focus": "mendekati",
+            "distractors": [
+              "mendekat",
+              "pendekatan"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-i-3",
+            "text": "Semua pelajar menyukai cikgu baharu itu.",
+            "translation": "Svim se učenicima sviđa novi učitelj.",
+            "focus": "menyukai",
+            "distractors": [
+              "menyuka",
+              "bersuka"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-i-4",
+            "text": "Lagu itu disukai ramai.",
+            "translation": "Ta se pjesma sviđa mnogima.",
+            "focus": "disukai",
+            "distractors": [
+              "menyukai",
+              "suka"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-i-5",
+            "text": "Adik saya akan menduduki peperiksaan SPM tahun ini.",
+            "translation": "Moj mlađi brat ove će godine polagati ispit SPM.",
+            "focus": "menduduki",
+            "distractors": [
+              "diduduki",
+              "mendudukkan"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-i-6",
+            "text": "Dia duduk di kerusi dekat tingkap.",
+            "translation": "Sjela je na stolicu kraj prozora.",
+            "focus": "duduk",
+            "distractors": [
+              "menduduki",
+              "mendudukkan"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-i-7",
+            "text": "Kami sangat menghormati datuk.",
+            "translation": "Jako poštujemo djeda.",
+            "focus": "menghormati",
+            "distractors": [
+              "berhormat",
+              "kehormatan"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-i-8",
+            "text": "Setiap pagi saya menaiki bas ke tempat kerja.",
+            "translation": "Svako jutro idem autobusom na posao.",
+            "focus": "menaiki",
+            "distractors": [
+              "menaikkan",
+              "dinaiki"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "duduk",
+          "dekat",
+          "suka",
+          "cinta",
+          "hormat",
+          "hadir",
+          "naik"
+        ]
+      }
+    },
+    {
+      "row": 5,
+      "label": "-kan ili -i?",
+      "lesson": {
+        "id": "a2-kan-or-i",
+        "level": "a2",
+        "title": "-kan ili -i? Koja imenica postaje objekt",
+        "summary": "Neki korijeni uzimaju i -kan i -i, s različitim objektima. Uz -kan objekt je stvar koja se daje ili pomiče: menghadiahkan jam kepada isteri. Uz -i objekt je osoba ili mjesto koje to prima: menghadiahi isteri jam.",
+        "pattern": [
+          "-kan: glagol + stvar + kepada / di + osoba ili mjesto",
+          "-i: glagol + osoba ili mjesto + stvar (ili dengan + stvar)",
+          "menghadiahkan jam kepada isteri / menghadiahi isteri jam"
+        ],
+        "body": [
+          "Neki korijeni mogu uzeti -kan ili -i, a rečenica znači otprilike isto, samo imenice mijenjaju mjesta. Pravilo: uz -kan izravni je objekt stvar koja se pomiče ili daje, a osoba ili mjesto dolazi iza kepada (nekome, odgovara hrvatskom dativu) ili di (u, na). Uz -i izravni je objekt osoba ili mjesto koje to prima, a stvar dolazi iza nje, ponekad iza dengan (s, sa). Hrvatski poznaje istu igru: darovati nešto nekome, ali darovati (ili obdariti) nekoga nečim; dostaviti nešto nekome, ali opskrbiti nekoga nečim. I u hrvatskom se mijenja koja je imenica izravni objekt, samo što to pokazuju padeži (akuzativ, dativ, instrumental), a u malajskom sufiks i red riječi.",
+          "Uzmi hadiah (dar). Encik Lim menghadiahkan sebuah jam kepada isterinya (Gospodin Lim poklonio je supruzi sat): sat je objekt glagola menghadiahkan (darovati nešto). Encik Lim menghadiahi isterinya sebuah jam (Gospodin Lim obdario je suprugu satom): supruga je objekt glagola menghadiahi (obdariti nekoga). Isto vrijedi za bekal (zalihe, opskrba): Kerajaan membekalkan makanan kepada mangsa banjir (Vlada je dostavila hranu žrtvama poplave) stavlja naprijed hranu, a Kerajaan membekali mangsa banjir dengan makanan (Vlada je žrtve poplave opskrbila hranom) stavlja naprijed žrtve. Gramatike navode i tanam (saditi) i kirim (slati): menanamkan i menanami, mengirimkan i mengirimi. U Maleziji se ipak sadi običnim menanam (menanam padi, saditi rižu), menanamkan se čuva za ideje (menanamkan minat, usaditi zanimanje), a šalje se s menghantar ili mengirimkan; mengirimi većini Malezijaca zvuči indonezijski.",
+          "Savjet: pogledaj što dolazi odmah iza glagola. Ako je to stvar koja se pomiče, dar, hrana ili pismo, uzmi -kan. Ako je to osoba ili mjesto koje to dobiva, uzmi -i. Pasiv slijedi isto pravilo: Hadiah itu dikirimkan melalui pos (Dar je poslan poštom), ali Mangsa banjir dibekali makanan (Žrtve poplave opskrbljene su hranom). Ako iza glagola s -i staviš kepada ili ako osobu staviš odmah iza glagola davanja s -kan, rečenica je pogrešna. To pravilo vrijedi za glagole davanja i slanja; -kan kojim kažeš da nešto činiš za nekoga, kao u Ibu membelikan adik baju iz lekcije o -kan, druga je zadaća, i ondje osoba doista dolazi odmah iza glagola."
+        ],
+        "examples": [
+          {
+            "id": "a2-kan-or-i-1",
+            "text": "Encik Lim menghadiahkan sebuah jam kepada isterinya.",
+            "translation": "Gospodin Lim poklonio je supruzi sat.",
+            "focus": "menghadiahkan",
+            "distractors": [
+              "menghadiahi",
+              "menghadiah"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-kan-or-i-2",
+            "text": "Syarikat itu menghadiahi setiap pekerja sebuah hamper.",
+            "translation": "Tvrtka je svakog radnika darovala poklon-košarom.",
+            "focus": "menghadiahi",
+            "distractors": [
+              "menghadiahkan",
+              "menghadiah"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-kan-or-i-3",
+            "text": "Kerajaan membekalkan makanan kepada mangsa banjir.",
+            "translation": "Vlada je dostavila hranu žrtvama poplave.",
+            "focus": "membekalkan",
+            "distractors": [
+              "membekali",
+              "dibekali"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-kan-or-i-4",
+            "text": "Kerajaan membekali mangsa banjir dengan makanan dan selimut.",
+            "translation": "Vlada je žrtve poplave opskrbila hranom i dekama.",
+            "focus": "membekali",
+            "distractors": [
+              "membekalkan",
+              "dibekalkan"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-kan-or-i-5",
+            "text": "Saya mengirimkan gambar itu kepada kawan saya.",
+            "translation": "Poslao sam tu sliku prijatelju.",
+            "focus": "mengirimkan",
+            "distractors": [
+              "mengirimi",
+              "dikirimi"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-kan-or-i-6",
+            "text": "Pelajar terbaik dihadiahi sebuah komputer riba.",
+            "translation": "Najbolji je učenik nagrađen prijenosnim računalom.",
+            "focus": "dihadiahi",
+            "distractors": [
+              "dihadiahkan",
+              "menghadiahi"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-kan-or-i-7",
+            "text": "Hadiah itu dikirimkan melalui pos.",
+            "translation": "Dar je poslan poštom.",
+            "focus": "dikirimkan",
+            "distractors": [
+              "dikirimi",
+              "mengirimkan"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "hadiah",
+          "bekal",
+          "kirim",
+          "tanam"
+        ]
+      }
+    },
+    {
+      "row": 6,
+      "label": "Prefiks ter-: slučajno, stanje, najviše",
+      "lesson": {
+        "id": "a2-ter",
+        "level": "a2",
+        "title": "Prefiks ter-: slučajno, stanje, najviše",
+        "summary": "ter- ima četiri upotrebe: nešto učinjeno slučajno ili nehotice (tertidur, terlupa), stanje koje je rezultat radnje (terbuka, otvoren; terletak, smješten), s tidak ono što se ne može učiniti (tidak terangkat) i superlativ (terbaik, najbolji).",
+        "pattern": [
+          "ter- + korijen: tertidur, terjatuh, terlupa (slučajno)",
+          "terbuka, tertutup, terletak (stanje)",
+          "tidak terangkat (ne može se podići) / terbaik (najbolji)"
+        ],
+        "body": [
+          "Prefiks ter- često označava nešto što se dogodi a da to nitko nije htio: tertidur (zaspati, zadrijemati), terjatuh (pasti, spotaknuti se), terlupa (zaboraviti, smetnuti s uma), termakan (pojesti greškom), terambil (uzeti greškom). Saya tertidur di depan televisyen (Zaspao sam pred televizorom) kaže da nisi namjeravao spavati. Hrvatski to često kaže riječju slučajno ili oblikom sa se (razbila mi se čaša), a malajski prefiksom. Usporedi pasiv s di-, koji upućuje na to da je netko radio namjerno: Pintu itu dibuka oleh pengawal (Vrata je otvorio čuvar), dok Pintu itu terbuka (Vrata su otvorena, otvorila su se) ne govori ništa o tome je li ih tko otvorio.",
+          "ter- opisuje i stanje koje je rezultat radnje: terbuka (otvoren), tertutup (zatvoren), tertulis (napisan), terletak (smješten, koji se nalazi). Bangunan itu terletak di Jalan Ampang (Zgrada se nalazi u ulici Jalan Ampang). Takvi oblici rade kao pridjevi, slično hrvatskim otvoren i zatvoren, i vrlo su česti u opisima i obavijestima: Tingkap itu tertutup rapat (Prozor je čvrsto zatvoren).",
+          "S tidak (ne) ter- kaže da se nešto ne može učiniti: Beg itu terlalu berat sehingga tidak terangkat (Torba je tako teška da se ne može podići), tidak tertahan (nepodnošljiv), tidak terkira (bezbrojan). Na kraju, uz pridjeve ter- tvori superlativ, kao hrvatski naj-: baik (dobar) daje terbaik (najbolji), besar (velik) daje terbesar (najveći), cantik (lijep; c se čita kao hrvatsko č) daje tercantik (najljepši), mahal (skup) daje termahal (najskuplji). Znači isto što i paling (naj-, najviše) s pridjevom: terbaik i paling baik oba su ispravna, ali ih nikad ne stavljaj zajedno. Pazi: terlalu (previše, pre-) zasebna je riječ, a ne superlativ."
+        ],
+        "examples": [
+          {
+            "id": "a2-ter-1",
+            "text": "Saya tertidur di depan televisyen.",
+            "translation": "Zaspao sam pred televizorom.",
+            "focus": "tertidur",
+            "distractors": [
+              "ditidur",
+              "menidurkan"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-ter-2",
+            "text": "Maaf, saya terlupa membawa buku awak.",
+            "translation": "Oprosti, zaboravio sam donijeti tvoju knjigu.",
+            "focus": "terlupa",
+            "distractors": [
+              "dilupa",
+              "melupa"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-ter-3",
+            "text": "Pintu pejabat masih terbuka.",
+            "translation": "Vrata ureda još su otvorena.",
+            "focus": "terbuka",
+            "distractors": [
+              "membuka",
+              "berbuka"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-ter-4",
+            "text": "Bangunan itu terletak di Jalan Ampang.",
+            "translation": "Zgrada se nalazi u ulici Jalan Ampang.",
+            "focus": "terletak",
+            "distractors": [
+              "diletak",
+              "meletak"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-ter-5",
+            "text": "Beg itu terlalu berat sehingga tidak terangkat.",
+            "translation": "Torba je tako teška da se ne može podići.",
+            "focus": "terangkat",
+            "distractors": [
+              "berangkat",
+              "mengangkat"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-ter-6",
+            "text": "Inilah nasi lemak terbaik di Kuala Lumpur.",
+            "translation": "Ovo je najbolji nasi lemak u Kuala Lumpuru.",
+            "focus": "terbaik",
+            "distractors": [
+              "dibaik",
+              "berbaik"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-ter-7",
+            "text": "Dia terjatuh dari tangga semalam.",
+            "translation": "Jučer je pao niz stepenice.",
+            "focus": "terjatuh",
+            "distractors": [
+              "menjatuh",
+              "berjatuh"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-ter-8",
+            "text": "Pintu itu dibuka oleh pengawal pada pukul lapan.",
+            "translation": "Vrata je u osam sati otvorio čuvar.",
+            "focus": "dibuka",
+            "distractors": [
+              "membuka",
+              "berbuka"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "tidur",
+          "lupa",
+          "buka",
+          "letak",
+          "angkat",
+          "baik"
+        ]
+      }
+    },
+    {
+      "row": 7,
+      "label": "ke-...-an: što ti se dogodi",
+      "lesson": {
+        "id": "a2-ke-an",
+        "level": "a2",
+        "title": "ke-...-an: što ti se dogodi",
+        "summary": "Oko korijena, ke-...-an često opisuje nešto neugodno što ti se dogodi: kehujanan (pokisnuti), ketinggalan (zakasniti, zaostati), kecurian (biti okraden), kesejukan (smrzavati se). Tvori i apstraktne imenice poput kebersihan. Indonezijsko kebesaran (prevelik) nije malezijska upotreba.",
+        "pattern": [
+          "ke- + korijen + -an: kehujanan, ketinggalan, kecurian",
+          "Kami kehujanan. (Pokisli smo.)",
+          "kepanasan (patiti od vrućine) / kebersihan (čistoća)"
+        ],
+        "body": [
+          "Cirkumfiks ke-...-an (dodatak koji obuhvaća korijen s obje strane) stavlja se oko korijena: ke + hujan + an daje kehujanan. Jedna mu je od glavnih zadaća opisati nešto što se nekome dogodi, obično protiv njegove volje i obično neugodno. Subjekt je onaj koji trpi: Kami kehujanan (Pokisli smo, od hujan, kiša), Kita akan ketinggalan bas (Zakasnit ćemo na autobus, od tinggal, ostati), Rumah jiran saya kecurian (Kuća mog susjeda opljačkana je, od curi, krasti; c se čita kao hrvatsko č), Budak itu kesejukan (Djetetu je hladno, smrzava se, od sejuk, hladan). Često ćeš čuti i kepanasan (biti prevruće, patiti od vrućine), kelaparan (gladovati) i ketakutan (biti uplašen, od takut, bojati se). Hrvatski za neke od njih ima jedan glagol: kehujanan je upravo pokisnuti.",
+          "Usporedi običnu rečenicu s rečenicom o onome tko trpi: Pencuri itu mencuri telefon bimbit saya (Lopov mi je ukrao mobitel) govori o tome što je učinio lopov; Saya kecurian telefon bimbit (Ukraden mi je mobitel) govori o tome što se dogodilo meni. U rečenici s ke-...-an nema vršitelja radnje i nema oleh. Hrvatski takvu žrtvu često izražava dativom: ukraden mi je, hladno mi je.",
+          "U indonezijskom ke-...-an uz pridjev znači i pre-: baju itu kebesaran (košulja je prevelika). Malezijci ga tako ne upotrebljavaju; u Maleziji kebesaran znači veličanstvenost, sjaj (pakaian kebesaran, svečana odora). Reci terlalu besar (prevelik) ili u govoru besar sangat. Na kraju, ke-...-an tvori i apstraktne imenice od pridjeva: bersih (čist) daje kebersihan (čistoća), sihat (zdrav) daje kesihatan (zdravlje). Te imenice imaju svoju lekciju; zasad samo prepoznaj da je kebersihan stvar, a ne nešto što ti se dogodi."
+        ],
+        "examples": [
+          {
+            "id": "a2-ke-an-1",
+            "text": "Kami kehujanan dalam perjalanan pulang.",
+            "translation": "Pokisli smo na putu kući.",
+            "focus": "kehujanan",
+            "distractors": [
+              "menghujan",
+              "kehujankan"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-ke-an-2",
+            "text": "Cepat, nanti kita ketinggalan bas!",
+            "translation": "Brže, inače ćemo zakasniti na autobus!",
+            "focus": "ketinggalan",
+            "distractors": [
+              "ketinggalkan",
+              "bertinggal"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-ke-an-3",
+            "text": "Rumah jiran saya kecurian minggu lepas.",
+            "translation": "Kuća mog susjeda opljačkana je prošli tjedan.",
+            "focus": "kecurian",
+            "distractors": [
+              "mencuri",
+              "pencurian"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-ke-an-4",
+            "text": "Budak itu menggigil kesejukan.",
+            "translation": "Dijete je drhtalo od hladnoće.",
+            "focus": "kesejukan",
+            "distractors": [
+              "sejukan",
+              "menyejukkan"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-ke-an-5",
+            "text": "Kami kepanasan di dalam kereta kerana penghawa dingin rosak.",
+            "translation": "U autu smo se kuhali od vrućine jer je klima-uređaj bio pokvaren.",
+            "focus": "kepanasan",
+            "distractors": [
+              "memanaskan",
+              "pemanasan"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-ke-an-6",
+            "text": "Kebersihan tandas awam sangat penting.",
+            "translation": "Čistoća javnih zahoda vrlo je važna.",
+            "focus": "Kebersihan",
+            "distractors": [
+              "Bersihan",
+              "Berbersih"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-ke-an-7",
+            "text": "Pencuri itu mencuri telefon bimbit saya.",
+            "translation": "Lopov mi je ukrao mobitel.",
+            "focus": "mencuri",
+            "distractors": [
+              "kecurian",
+              "dicuri"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "hujan",
+          "tinggal",
+          "curi",
+          "sejuk",
+          "panas",
+          "bersih"
+        ]
+      }
+    },
+    {
+      "row": 8,
+      "label": "Imenice s -an: makanan, minuman",
+      "lesson": {
+        "id": "a2-an",
+        "level": "a2",
+        "title": "Imenice s -an: makanan, minuman",
+        "summary": "Dodaj -an korijenu glagola i dobiješ stvar: makan (jesti) daje makanan (hrana), minum (piti) daje minuman (piće), tulis (pisati) daje tulisan (rukopis). Uz riječi za vrijeme -an znači svaki: bulanan (mjesečni), tahunan (godišnji). S udvostručenjem i -an znači svakojaki: sayur-sayuran.",
+        "pattern": [
+          "korijen + -an = stvar: makanan, minuman, tulisan, bacaan, jualan",
+          "bulan + -an = bulanan (mjesečni), tahun + -an = tahunan (godišnji)",
+          "sayur-sayuran (svakojako povrće)"
+        ],
+        "body": [
+          "Sufiks -an od korijena glagola čini imenicu, obično stvar kojom se radnja bavi ili koju stvara: makan (jesti) daje makanan (hrana), minum (piti) daje minuman (piće), tulis (pisati) daje tulisan (pisanje, rukopis), baca (čitati) daje bacaan (štivo), jual (prodavati) daje jualan (prodaja, roba na prodaju; jualan murah je rasprodaja), pakai (nositi, odjenuti) daje pakaian (odjeća). Hrvatski radi slično, samo drugim nastavcima: jesti i jelo, piti i piće. -an dodaješ golom korijenu, nikad obliku s meN-: makanan, a ne memakanan. Te su imenice svakodnevne riječi: Makanan di gerai itu murah dan sedap (Hrana na tom štandu jeftina je i ukusna).",
+          "Uz riječi za vremenske jedinice -an tvori pridjev koji znači da se nešto događa svakih toliko: hari (dan) daje harian (dnevni), minggu (tjedan) daje mingguan (tjedni), bulan (mjesec) daje bulanan (mjesečni), tahun (godina) daje tahunan (godišnji). Dolaze iza imenice koju opisuju, kao i drugi malajski pridjevi, dakle obrnuto od hrvatskoga: gaji bulanan (mjesečna plaća), mesyuarat tahunan (godišnji sastanak), akhbar harian (dnevne novine). Ne mijenjaju se ni po rodu ni po broju, za razliku od hrvatskih mjesečni, mjesečna, mjesečno.",
+          "Udvostručen korijen s -an izražava raznolikost, mnogo stvari raznih vrsta: sayur (povrće) daje sayur-sayuran (svakojako povrće), buah (voće, plod) daje buah-buahan (svakojako voće). Više o tome naučit ćeš u lekciji o udvostručavanju riječi. Ne miješaj imenice s -an i imenice s peN-: tulisan je ono napisano, a penulis (pisac) osoba koja piše; taj obrazac ima svoju lekciju."
+        ],
+        "examples": [
+          {
+            "id": "a2-an-1",
+            "text": "Makanan di gerai itu murah dan sedap.",
+            "translation": "Hrana na tom štandu jeftina je i ukusna.",
+            "focus": "Makanan",
+            "distractors": [
+              "Memakan",
+              "Pemakan"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-an-2",
+            "text": "Minuman apa yang awak mahu?",
+            "translation": "Koje piće želiš?",
+            "focus": "Minuman",
+            "distractors": [
+              "Peminum",
+              "Meminum"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-an-3",
+            "text": "Tulisan budak itu sangat kemas.",
+            "translation": "Rukopis tog djeteta vrlo je uredan.",
+            "focus": "Tulisan",
+            "distractors": [
+              "Tulis",
+              "Penulis"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-an-4",
+            "text": "Gaji bulanan saya masuk pada hujung bulan.",
+            "translation": "Moja mjesečna plaća stiže krajem mjeseca.",
+            "focus": "bulanan",
+            "distractors": [
+              "bulan",
+              "berbulan"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-an-5",
+            "text": "Mesyuarat tahunan syarikat akan diadakan pada bulan Mac.",
+            "translation": "Godišnji sastanak tvrtke održat će se u ožujku.",
+            "focus": "tahunan",
+            "distractors": [
+              "tahun",
+              "bertahun"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-an-6",
+            "text": "Ibu membeli sayur-sayuran di pasar pagi.",
+            "translation": "Mama na jutarnjoj tržnici kupuje svakojako povrće.",
+            "focus": "sayur-sayuran",
+            "distractors": [
+              "sayuran-sayuran",
+              "bersayur-sayur"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-an-7",
+            "text": "Kedai itu ada jualan murah minggu ini.",
+            "translation": "Taj dućan ovaj tjedan ima rasprodaju.",
+            "focus": "jualan",
+            "distractors": [
+              "penjual",
+              "berjual"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-an-8",
+            "text": "Ali sedang menulis surat.",
+            "translation": "Ali upravo piše pismo.",
+            "focus": "menulis",
+            "distractors": [
+              "tulisan",
+              "penulis"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "makan",
+          "minum",
+          "tulis",
+          "baca",
+          "jual",
+          "bulan",
+          "tahun",
+          "sayur"
+        ]
+      }
+    },
+    {
+      "row": 9,
+      "label": "peN- i peN-...-an: vršitelji i procesi",
+      "lesson": {
+        "id": "a2-pen",
+        "level": "a2",
+        "title": "peN- i peN-...-an: vršitelji i procesi",
+        "summary": "peN- od glagola tvori osobu ili oruđe, s istim glasovnim promjenama kao meN-: penulis (pisac), pembaca (čitatelj), pemandu (vozač), penyapu (metla). peN-...-an tvori proces ili područje: pendidikan (obrazovanje). Glagoli s ber- obično uzimaju pe-: pelajar (učenik), petinju (boksač).",
+        "pattern": [
+          "menulis / penulis, memandu / pemandu, menyapu / penyapu, mengajar / pengajar",
+          "peN- + korijen + -an: penulisan, pembacaan, pendidikan",
+          "belajar / pelajar, bertinju / petinju"
+        ],
+        "body": [
+          "Ako znaš oblik glagola s meN-, znaš i oblik s peN-: zamijeni meN- s peN-, a glasovne su promjene iste. Dobiješ osobu koja radnju vrši ili oruđe koje je vrši. menulis (pisati) daje penulis (pisac); membaca (čitati) daje pembaca (čitatelj); memandu (voziti, od pandu) daje pemandu (vozač), bez p, kao i u memandu; menyapu (mesti, od sapu) daje penyapu (metla), gdje s postaje ny; mengajar (poučavati, od ajar) daje pengajar (predavač, nastavnik). Ispred t, d, c, j dolazi pen- (pencuri, lopov), ispred b, p pem-, ispred s peny-, ispred k, g, h i samoglasnika peng-, a ispred l, r, m, n, w, y samo pe- (pelukis, slikar). Kao i kod meN-, korijen koji počinje s t, p, s ili k gubi taj glas: tulis, penulis; pandu, pemandu; sapu, penyapu; karang, pengarang (autor). Za izgovor: ny je jedan glas, kao hrvatsko nj, a ng zvuči kao n u riječi banka, ali iza njega ne izgovaraš zaseban g: pengajar se ne čita peng-gajar.",
+          "Kad peN-...-an obuhvati korijen, dobiješ proces, djelatnost ili ponekad mjesto: penulisan (pisanje, čin pisanja), pembacaan (čitanje, čin čitanja), pendidikan (obrazovanje, od didik, odgajati), penerbangan (let, od terbang, letjeti). Dakle penulis je osoba, tulisan ono što je napisano, a penulisan djelatnost: Penulisan laporan itu mengambil masa dua minggu (Pisanje izvještaja trajalo je dva tjedna).",
+          "Glagoli koji umjesto meN- uzimaju ber- tvore vršitelja radnje obično samim pe-, bez glasovne promjene: belajar (učiti) daje pelajar (učenik), bertinju (boksati se) daje petinju (boksač), bekerja (raditi) daje pekerja (radnik), bertani (obrađivati zemlju) daje petani (seljak, poljoprivrednik). Zato je učenik pelajar, a nastavnik pengajar: dolaze od belajar i mengajar. I hrvatski od istog korijena ima dvije osobe, učenika i učitelja, ali razliku pravi drugim nastavcima."
+        ],
+        "examples": [
+          {
+            "id": "a2-pen-1",
+            "text": "Penulis buku ini berasal dari Pulau Pinang.",
+            "translation": "Pisac ove knjige rodom je iz Penanga.",
+            "focus": "Penulis",
+            "distractors": [
+              "Petulis",
+              "Pentulis"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-pen-2",
+            "text": "Pemandu bas itu sangat berhati-hati.",
+            "translation": "Vozač autobusa vrlo je oprezan.",
+            "focus": "Pemandu",
+            "distractors": [
+              "Pempandu",
+              "Pepandu"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-pen-3",
+            "text": "Tolong ambil penyapu di belakang pintu.",
+            "translation": "Molim te, uzmi metlu iza vrata.",
+            "focus": "penyapu",
+            "distractors": [
+              "pensapu",
+              "pesapu"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-pen-4",
+            "text": "Encik Ahmad ialah pengajar di kolej itu.",
+            "translation": "Gospodin Ahmad predavač je na tom učilištu.",
+            "focus": "pengajar",
+            "distractors": [
+              "penajar",
+              "pemajar"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-pen-5",
+            "text": "Semua pelajar mesti memakai kasut sekolah.",
+            "translation": "Svi učenici moraju nositi školske cipele.",
+            "focus": "pelajar",
+            "distractors": [
+              "pebelajar",
+              "penlajar"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-pen-6",
+            "text": "Pendidikan percuma penting untuk semua kanak-kanak.",
+            "translation": "Besplatno obrazovanje važno je za svu djecu.",
+            "focus": "Pendidikan",
+            "distractors": [
+              "Pendidik",
+              "Pedidikan"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-pen-7",
+            "text": "Penulisan laporan itu mengambil masa dua minggu.",
+            "translation": "Pisanje izvještaja trajalo je dva tjedna.",
+            "focus": "Penulisan",
+            "distractors": [
+              "Petulisan",
+              "Pentulisan"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-pen-8",
+            "text": "Petinju itu menang dalam pusingan ketiga.",
+            "translation": "Boksač je pobijedio u trećoj rundi.",
+            "focus": "Petinju",
+            "distractors": [
+              "Pentinju",
+              "Bertinju"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "tulis",
+          "baca",
+          "pandu",
+          "sapu",
+          "ajar",
+          "didik",
+          "belajar",
+          "tinju"
+        ]
+      }
+    },
+    {
+      "row": 10,
+      "label": "Imenice s per-...-an i ke-...-an",
+      "lesson": {
+        "id": "a2-per-an",
+        "level": "a2",
+        "title": "Imenice s per-...-an i ke-...-an",
+        "summary": "per-...-an tvori imenice od glagola s ber-: berjalan daje perjalanan (putovanje), berniaga daje perniagaan (posao, trgovina). ke-...-an tvori apstraktne imenice, uglavnom od pridjeva: sihat daje kesihatan (zdravlje), merdeka daje kemerdekaan (neovisnost).",
+        "pattern": [
+          "glagol s ber- postaje per-...-an: berjalan / perjalanan, berkahwin / perkahwinan",
+          "pridjev postaje ke-...-an: bersih / kebersihan, sihat / kesihatan",
+          "ada / keadaan (stanje, situacija)"
+        ],
+        "body": [
+          "Mnogi glagoli s ber- imaju imenicu s per-...-an: berjalan (hodati, putovati) daje perjalanan (put, putovanje), bertemu (sastati se) daje pertemuan (sastanak, susret), berniaga (trgovati, baviti se poslom) daje perniagaan (posao, trgovina), berkahwin (vjenčati se) daje perkahwinan (brak, vjenčanje), bermain (igrati se) daje permainan (igra), bersatu (ujediniti se) daje persatuan (udruga, društvo). Imenica imenuje djelatnost ili događaj: Perjalanan dari Kuala Lumpur ke Ipoh mengambil masa dua jam (Put od Kuala Lumpura do Ipoha traje dva sata).",
+          "ke-...-an tvori apstraktne imenice, uglavnom od pridjeva i drugih riječi za stanje: bersih (čist) daje kebersihan (čistoća), sihat (zdrav) daje kesihatan (zdravlje), merdeka (slobodan, neovisan) daje kemerdekaan (neovisnost), selamat (siguran) daje keselamatan (sigurnost), a ada (ima, postojati) daje keadaan (stanje, situacija). Tanah Melayu mencapai kemerdekaan pada tahun 1957 (Malaja je stekla neovisnost 1957. godine). To odgovara hrvatskim imenicama na -oća, -ost ili -lje: čistoća, sigurnost, zdravlje. U lekciji o tome što ti se dogodi ke-...-an opisivao je nevolju; ovdje samo imenuje svojstvo.",
+          "Kako odabrati? Pogledaj korijen. Ako se korijen upotrebljava kao glagol s ber- (berniaga, berkahwin), imenica je obično s per-...-an (ali berjaya, uspjeti, daje kejayaan, uspjeh). Ako je pridjev ili stanje (sihat, merdeka), imenica je s ke-...-an. Ako glagol uzima meN- (menulis, mendidik), imenica za proces je s peN-...-an, kao u prethodnoj lekciji: penulisan, pendidikan. Neki korijeni uzimaju više oblika različitih značenja: kebersihan je čistoća, svojstvo, a pembersihan čišćenje, djelatnost. Kad naučiš novu imenicu, zapiši i njezin glagol; to je najsigurniji putokaz."
+        ],
+        "examples": [
+          {
+            "id": "a2-per-an-1",
+            "text": "Perjalanan dari Kuala Lumpur ke Ipoh mengambil masa dua jam.",
+            "translation": "Put od Kuala Lumpura do Ipoha traje dva sata.",
+            "focus": "Perjalanan",
+            "distractors": [
+              "Kejalanan",
+              "Pejalanan"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-per-an-2",
+            "text": "Pertemuan kami dengan pengurus dibatalkan.",
+            "translation": "Naš sastanak s upraviteljem otkazan je.",
+            "focus": "Pertemuan",
+            "distractors": [
+              "Ketemuan",
+              "Penemuan"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-per-an-3",
+            "text": "Abang saya membuka perniagaan kecil di Shah Alam.",
+            "translation": "Moj stariji brat pokrenuo je mali posao u Shah Alamu.",
+            "focus": "perniagaan",
+            "distractors": [
+              "keniagaan",
+              "peniagaan"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-per-an-4",
+            "text": "Majlis perkahwinan mereka diadakan di dewan orang ramai.",
+            "translation": "Njihova svadba održana je u društvenom domu.",
+            "focus": "perkahwinan",
+            "distractors": [
+              "kekahwinan",
+              "pengahwinan"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-per-an-5",
+            "text": "Kesihatan ibu bapa saya semakin baik.",
+            "translation": "Zdravlje mojih roditelja sve je bolje.",
+            "focus": "Kesihatan",
+            "distractors": [
+              "Persihatan",
+              "Pensihatan"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-per-an-6",
+            "text": "Tanah Melayu mencapai kemerdekaan pada tahun 1957.",
+            "translation": "Malaja je stekla neovisnost 1957. godine.",
+            "focus": "kemerdekaan",
+            "distractors": [
+              "permerdekaan",
+              "pemerdekaan"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-per-an-7",
+            "text": "Bagaimana keadaan datuk awak sekarang?",
+            "translation": "Kako je sada tvoj djed?",
+            "focus": "keadaan",
+            "distractors": [
+              "peradaan",
+              "adaan"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-per-an-8",
+            "text": "Kebersihan kawasan rumah ialah tanggungjawab semua orang.",
+            "translation": "Održavanje čistoće oko kuće odgovornost je svih.",
+            "focus": "Kebersihan",
+            "distractors": [
+              "Perbersihan",
+              "Bersihan"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "jalan",
+          "temu",
+          "niaga",
+          "kahwin",
+          "sihat",
+          "merdeka",
+          "ada",
+          "bersih"
+        ]
+      }
+    },
+    {
+      "row": 11,
+      "label": "Udvostručavanje riječi: množina, vrste, jedni drugima",
+      "lesson": {
+        "id": "a2-doubling",
+        "level": "a2",
+        "title": "Udvostručavanje riječi: množina, vrste, jedni drugima",
+        "summary": "Udvostručena riječ može označavati množinu ili raznolikost (buku-buku, buah-buahan), od pridjeva napraviti prilog (cepat-cepat, perlahan-lahan), glagolu dati opušteno značenje (jalan-jalan) ili značiti jedni drugima (tolong-menolong). Neke riječi postoje samo udvostručene: rama-rama (leptir).",
+        "pattern": [
+          "buku-buku (knjige), buah-buahan (svakojako voće)",
+          "cepat-cepat (brzo), jalan-jalan (šetati se), tolong-menolong (pomagati jedni drugima)",
+          "rama-rama, labah-labah: jedan leptir, jedan pauk"
+        ],
+        "body": [
+          "Malajske imenice ne mijenjaju se u množini; množinu obično pokazuju kontekst ili broj. Hrvatski množinu uvijek označava nastavkom (knjiga, knjige), a malajsko buku može značiti i knjiga i knjige. Udvostručena imenica naglašava da ih je više, često različitih vrsta: buku-buku (knjige, razne knjige), rumah-rumah (kuće). Ne udvostručuj iza broja ili riječi poput banyak (mnogo) ili semua (svi), koje već pokazuju množinu: tiga buku (tri knjige), banyak rumah (mnogo kuća), a ne tiga buku-buku. Udvostručenje s -an naglašava raznolikost: buah-buahan (svakojako voće), sayur-sayuran (svakojako povrće).",
+          "Udvostručen pridjev često postaje prilog: cepat (brz; c se čita kao č) daje cepat-cepat (brzo, žurno), baik (dobar) daje baik-baik (pažljivo, kako treba), elok (lijep) daje elok-elok (pažljivo). Neki se udvostručuju samo djelomično: perlahan (spor) daje perlahan-lahan (polako). Udvostručen korijen glagola čini radnju opuštenom ili bez određenog cilja: jalan-jalan (prošetati se, izaći), duduk-duduk (sjediti bez posla), tengok-tengok (razgledavati, razgovorno). Petang Ahad kami suka jalan-jalan di taman (Nedjeljom poslijepodne volimo se šetati po parku).",
+          "Korijen glagola iza kojeg dolazi njegov oblik s meN- znači činiti to jedni drugima: pukul-memukul (tući se, udarati jedan drugoga), tolong-menolong (pomagati jedni drugima), kunjung-mengunjungi (posjećivati se). Hrvatski to često kaže povratnim se (tući se, posjećivati se) ili izrazom jedni drugima. Penduduk kampung itu selalu tolong-menolong (Stanovnici tog sela uvijek pomažu jedni drugima).",
+          "Na kraju, neke riječi postoje samo udvostručene, i udvostručenje tu ne znači više od jednoga: rama-rama (leptir), labah-labah (pauk), biri-biri (ovca), kura-kura (kornjača), kanak-kanak (dijete, djeca). Ada rama-rama kuning di dalam bilik (U sobi je žuti leptir) može se odnositi na jednog jedinog leptira. Rama ili labah sami po sebi ovdje ne znače ništa. Možeš pročitati i kupu-kupu (leptir), riječ koja se upotrebljava u Indoneziji; u Maleziji je svakodnevna riječ rama-rama."
+        ],
+        "examples": [
+          {
+            "id": "a2-doubling-1",
+            "text": "Saya ada tiga buku dalam beg.",
+            "translation": "U torbi imam tri knjige.",
+            "focus": "buku",
+            "distractors": [
+              "buku-buku",
+              "buku-bukuan"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-doubling-2",
+            "text": "Kanak-kanak suka makan buah-buahan.",
+            "translation": "Djeca vole jesti voće.",
+            "focus": "buah-buahan",
+            "distractors": [
+              "buahan-buahan",
+              "berbuah-buah"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-doubling-3",
+            "text": "Jalan perlahan-lahan, lantai licin.",
+            "translation": "Hodaj polako, pod je sklizak.",
+            "focus": "perlahan-lahan",
+            "distractors": [
+              "lahan-perlahan",
+              "berlahan-lahan"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-doubling-4",
+            "text": "Dia cepat-cepat menutup pintu.",
+            "translation": "Brzo je zatvorio vrata.",
+            "focus": "cepat-cepat",
+            "distractors": [
+              "kecepatan",
+              "cepatan"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-doubling-5",
+            "text": "Petang Ahad kami suka jalan-jalan di taman.",
+            "translation": "Nedjeljom poslijepodne volimo se šetati po parku.",
+            "focus": "jalan-jalan",
+            "distractors": [
+              "perjalanan-jalan",
+              "berjalanan"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-doubling-6",
+            "text": "Penduduk kampung itu selalu tolong-menolong.",
+            "translation": "Stanovnici tog sela uvijek pomažu jedni drugima.",
+            "focus": "tolong-menolong",
+            "distractors": [
+              "menolong-tolong",
+              "pertolongan"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-doubling-7",
+            "text": "Dua budak lelaki itu pukul-memukul di padang.",
+            "translation": "Dvojica dječaka tukla su se na igralištu.",
+            "focus": "pukul-memukul",
+            "distractors": [
+              "pukulan-memukul",
+              "memukul-pukulan"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-doubling-8",
+            "text": "Ada rama-rama kuning di dalam bilik.",
+            "translation": "U sobi je žuti leptir.",
+            "focus": "rama-rama",
+            "distractors": [
+              "rama",
+              "ramaan"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "buku",
+          "buah",
+          "cepat",
+          "perlahan",
+          "jalan",
+          "tolong",
+          "pukul",
+          "rama-rama",
+          "labah-labah"
+        ]
+      }
+    },
+    {
+      "row": 12,
+      "label": "yang: onaj koji, koji, koja, koje",
+      "lesson": {
+        "id": "a2-yang",
+        "level": "a2",
+        "title": "yang: onaj koji, koji, koja, koje",
+        "summary": "yang povezuje imenicu s opisom: orang yang tinggal di situ (čovjek koji ondje živi), baju yang merah (crvena košulja). Bez imenice znači onaj: Yang mana? (Koji?). Kad je imenica objekt glagola, glagol je u pasivu: buku yang saya beli.",
+        "pattern": [
+          "imenica + yang + glagol ili pridjev: orang yang tinggal di situ",
+          "yang + pridjev bez imenice: yang merah (onaj crveni), Yang mana? (Koji?)",
+          "buku yang saya beli / kek yang dibuat oleh ibu (pasiv)"
+        ],
+        "body": [
+          "yang (koji, koja, koje) povezuje imenicu s opisom koji dolazi iza nje. Vrijedi jednako za ljude i za stvari i nikad se ne mijenja: za razliku od hrvatske odnosne zamjenice koji, yang nema roda, broja ni padeža, pa su koji, koja, kojeg i kojima sve yang. Orang yang tinggal di situ seorang doktor (Čovjek koji ondje živi liječnik je), Pelajar yang paling rajin akan mendapat hadiah (Najmarljiviji učenik dobit će nagradu, doslovno: učenik koji je najmarljiviji). Za povezivanje opisa nikad ne upotrebljavaj siapa (tko?) ni di mana (gdje?); to su samo upitne riječi. Pazi na to, jer hrvatski može reći grad gdje živim, a malajski di mana u toj ulozi ne prihvaća: reci bandar tempat saya tinggal (grad u kojem živim, doslovno: grad mjesto ja živim).",
+          "Uz pridjev yang nije obavezan, ali dodaje naglasak ili izdvaja jedno od drugih: kereta besar (velik auto) neutralno je, a kereta yang besar (auto koji je velik, onaj veliki) suprotstavlja ga drugima. Bez imenice yang s opisom znači onaj: Yang merah itu milik saya (Onaj crveni je moj). Yang mana? ili Yang mana satu? pita koji. U pitanjima sa siapa i apa iza njih često dolazi yang da bi se jasno istaknulo ono za što se pita: Siapa yang datang tadi? (Tko je to maloprije došao?).",
+          "Ovo je točka na kojoj se mnogi spotaknu. yang može stajati samo umjesto subjekta glagola koji slijedi. Ako je imenica objekt, ono na čemu se radnja vrši, glagol mora biti u pasivu. Hrvatski to rješava padežem (knjiga koju sam kupio, s koju u akuzativu), a malajski, koji nema padeža, pasivom: Buku yang saya beli semalam sangat menarik (Knjiga koju sam jučer kupio vrlo je zanimljiva), s pasivom sa zamjenicom iz lekcije o tome kako reći tko je što učinio, i Kek yang dibuat oleh ibu habis dimakan (Kolač koji je mama ispekla sav je pojeden), s di-. Kek yang ibu membuat, doslovni prijevod hrvatskoga kolač koji je mama napravila, pogrešan je."
+        ],
+        "examples": [
+          {
+            "id": "a2-yang-1",
+            "text": "Orang yang tinggal di situ seorang doktor.",
+            "translation": "Čovjek koji ondje živi liječnik je.",
+            "focus": "yang",
+            "distractors": [
+              "siapa",
+              "di mana",
+              "itu"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-yang-2",
+            "text": "Saya mahu baju yang merah.",
+            "translation": "Želim onu crvenu košulju.",
+            "focus": "yang",
+            "distractors": [
+              "apa",
+              "siapa"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-yang-3",
+            "text": "Yang mana satu awak suka?",
+            "translation": "Koji ti se sviđa?",
+            "focus": "Yang mana",
+            "distractors": [
+              "Apa mana",
+              "Siapa mana"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-yang-4",
+            "text": "Buku yang saya beli semalam sangat menarik.",
+            "translation": "Knjiga koju sam jučer kupio vrlo je zanimljiva.",
+            "focus": "saya beli",
+            "distractors": [
+              "saya dibeli",
+              "dibeli saya"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-yang-5",
+            "text": "Pelajar yang paling rajin akan mendapat hadiah.",
+            "translation": "Najmarljiviji učenik dobit će nagradu.",
+            "focus": "yang",
+            "distractors": [
+              "siapa",
+              "mana"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-yang-6",
+            "text": "Siapa yang datang tadi?",
+            "translation": "Tko je to maloprije došao?",
+            "focus": "yang",
+            "distractors": [
+              "apa",
+              "mana"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-yang-7",
+            "text": "Yang merah itu milik saya.",
+            "translation": "Onaj crveni je moj.",
+            "focus": "Yang",
+            "distractors": [
+              "Siapa",
+              "Itu"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-yang-8",
+            "text": "Kek yang dibuat oleh ibu habis dimakan.",
+            "translation": "Kolač koji je mama ispekla sav je pojeden.",
+            "focus": "dibuat",
+            "distractors": [
+              "membuat",
+              "buat"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "yang",
+          "mana",
+          "tinggal",
+          "beli"
+        ]
+      }
+    },
+    {
+      "row": 13,
+      "label": "Vremenske rečenice: apabila, ketika, semasa, sebelum, selepas",
+      "lesson": {
+        "id": "a2-when",
+        "level": "a2",
+        "title": "Vremenske rečenice: apabila, ketika, semasa, sebelum, selepas",
+        "summary": "Malajski uvodi vremenske rečenice s apabila (kad, kad god), ketika i semasa (kad, dok), sebelum (prije), selepas (poslije), sejak (otkad), sehingga (dok ne, sve do) i sambil (dok istodobno radi nešto drugo). bila je razgovorni oblik od apabila, a ujedno i upitna riječ kada?",
+        "pattern": [
+          "apabila / bila, ketika, semasa / sewaktu, sebelum, selepas / sesudah / setelah",
+          "sejak (otkad), sehingga / hingga (dok ne, sve do), sambil (dok istodobno)",
+          "Dia makan sambil menonton televisyen."
+        ],
+        "body": [
+          "Malajski glagoli ne pokazuju vrijeme, pa vremenske rečenice nose velik dio značenja. apabila (kad, kad god) uvodi nešto što se događa, često ponovljeno: Apabila hujan turun, jalan ini selalu banjir (Kad pada kiša, ova je cesta uvijek poplavljena). U govoru se apabila skraćuje u bila; u pisanom i službenom jeziku za taj kad upotrebljavaj apabila. Pazi: bila je i upitna riječ kada?, kao u Bila awak balik ke kampung? (Kad se vraćaš u rodno mjesto?), ali apabila nikad nije upitna riječ. Hrvatski kad služi za oboje, pa ovdje moraš birati. ketika (kad, u trenutku kad) upućuje na jedan trenutak u prošlosti ili budućnosti: Ketika saya sampai, mereka sudah pulang (Kad sam stigao, oni su već bili otišli kući). semasa i sewaktu (dok, za vrijeme) obuhvaćaju razdoblje, a iza njih može doći i imenica ili mjesto, ne samo rečenica: Semasa di universiti, saya tinggal di asrama (Dok sam bio na fakultetu, živio sam u studentskom domu).",
+          "sebelum (prije) i selepas (poslije, nakon) rade kao hrvatsko prije i nakon: Basuh tangan sebelum makan (Operi ruke prije jela). Ispred cijele rečenice hrvatski treba prije nego što ili nakon što, a malajski ne dodaje ništa: sebelum saya makan (prije nego što jedem). selepas je svakodnevna riječ u Maleziji; sesudah i setelah znače isto i službeniji su ili književniji. sejak (otkad, od) daje početnu točku: Saya sudah tinggal di Johor Bahru sejak tahun 2015 (U gradu Johor Bahru živim od 2015.). sehingga ili hingga (dok ne, sve do) daje kraj: Tunggu di sini sehingga saya kembali (Čekaj ovdje dok se ne vratim). Hrvatski tu ima niječno ne (dok se ne vratim), a malajski nema nikakvog nijekanja: sehingga saya kembali.",
+          "sambil (dok, istodobno) posebna je riječ: povezuje dvije stvari koje ista osoba radi u isto vrijeme, a iza nje izravno dolazi glagol: Dia makan sambil menonton televisyen (Jede gledajući televiziju). Odgovara hrvatskom glagolskom prilogu sadašnjem (gledajući, slušajući), koji se također mora odnositi na subjekt rečenice. Kad se preklapaju radnje dviju različitih osoba ili dva različita događaja, upotrijebi semasa ili ketika, a ne sambil. Vremenska rečenica može doći prva ili druga; kad dođe prva, u pisanom jeziku iza nje stavi zarez."
+        ],
+        "examples": [
+          {
+            "id": "a2-when-1",
+            "text": "Basuh tangan sebelum makan.",
+            "translation": "Operi ruke prije jela.",
+            "focus": "sebelum",
+            "distractors": [
+              "hingga",
+              "sejak"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-when-2",
+            "text": "Dia makan sambil menonton televisyen.",
+            "translation": "Jede gledajući televiziju.",
+            "focus": "sambil",
+            "distractors": [
+              "sejak",
+              "hingga"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-when-3",
+            "text": "Saya sudah tinggal di Johor Bahru sejak tahun 2015.",
+            "translation": "U gradu Johor Bahru živim od 2015.",
+            "focus": "sejak",
+            "distractors": [
+              "sambil",
+              "apabila"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-when-4",
+            "text": "Ketika saya sampai, mereka sudah pulang.",
+            "translation": "Kad sam stigao, oni su već bili otišli kući.",
+            "focus": "Ketika",
+            "distractors": [
+              "Sambil",
+              "Sejak"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-when-5",
+            "text": "Tunggu di sini sehingga saya kembali.",
+            "translation": "Čekaj ovdje dok se ne vratim.",
+            "focus": "sehingga",
+            "distractors": [
+              "sejak",
+              "sambil"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-when-6",
+            "text": "Apabila hujan turun, jalan ini selalu banjir.",
+            "translation": "Kad pada kiša, ova je cesta uvijek poplavljena.",
+            "focus": "Apabila",
+            "distractors": [
+              "Sehingga",
+              "Sambil"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-when-7",
+            "text": "Bila awak balik ke kampung?",
+            "translation": "Kad se vraćaš u rodno mjesto?",
+            "focus": "Bila",
+            "distractors": [
+              "Apabila",
+              "Semasa"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-when-8",
+            "text": "Semasa di universiti, saya tinggal di asrama.",
+            "translation": "Dok sam bio na fakultetu, živio sam u studentskom domu.",
+            "focus": "Semasa",
+            "distractors": [
+              "Sambil",
+              "Sehingga"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "apabila",
+          "ketika",
+          "semasa",
+          "sebelum",
+          "selepas",
+          "sejak",
+          "hingga",
+          "sambil"
+        ]
+      }
+    }
+  ]
+}

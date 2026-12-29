@@ -25,7 +25,10 @@
  },
  "grammarLanguages": {
   "ko-grammar": {
-   "de": "ko-grammar-de"
+   "de": "ko-grammar-de",
+   "hr": "ko-grammar-hr",
+   "ja": "ko-grammar-ja",
+   "zh": "ko-grammar-zh"
   }
  },
  "sections": [

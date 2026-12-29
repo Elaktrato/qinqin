@@ -1,0 +1,1366 @@
+{
+  "level": {
+    "id": "b2"
+  },
+  "rows": [
+    {
+      "row": 12,
+      "label": "Construcciones con verbo de apoyo (Funktionsverbgefüge): zur Verfügung stellen, in Frage kommen, eine Entscheidung treffen",
+      "lesson": {
+        "id": "b2-funktionsverben",
+        "level": "b2",
+        "title": "Construcciones con verbo de apoyo: eine Entscheidung treffen, zur Verfügung stellen",
+        "summary": "Un Funktionsverbgefüge es una combinación fija de sustantivo y verbo que significa más o menos lo mismo que un solo verbo (eine Entscheidung treffen = entscheiden, decidir). Son frecuentes en el alemán formal y de empresa, y se aprenden como bloque.",
+        "pattern": [
+          "eine Entscheidung treffen = entscheiden",
+          "Subjekt + Funktionsverb (2.º lugar) + ... + zur Verfügung / in Frage / in Kraft",
+          "etwas zur Verfügung stellen / zur Verfügung stehen"
+        ],
+        "body": [
+          "Un Funktionsverbgefüge (construcción con verbo de apoyo) es una combinación fija en la que el verbo pierde casi todo su significado propio y el contenido lo lleva el sustantivo. Eine Entscheidung treffen significa lo mismo que entscheiden (decidir), aunque treffen por sí solo significa encontrarse con alguien o acertar. Estas construcciones están por todas partes en la prensa, en el trabajo y en las cartas oficiales, porque suenan más formales que el verbo simple. El español tiene muchísimas (tomar una decisión, poner a disposición, entrar en vigor, hacer una pregunta), pero el verbo casi nunca coincide con el alemán, así que no lo traduzcas palabra por palabra.",
+          "Hay dos tipos. En el primero, el sustantivo es el complemento directo, en acusativo: eine Entscheidung treffen, eine Frage stellen, Kritik üben, Bescheid geben. En el segundo, el sustantivo va con una preposición: zur Verfügung stellen (poner a disposición), in Frage kommen (entrar en consideración), in Kraft treten (entrar en vigor), zum Ausdruck bringen (expresar). El verbo se conjuga y va en segundo lugar, y la parte nominal se va al final de la oración, igual que el prefijo de un verbo separable: Die Firma stellt den Mitarbeitern neue Laptops zur Verfügung. Así se forma el típico marco de la oración alemana (Satzklammer). Para negar, pon nicht delante de la parte con preposición (Das kommt nicht in Frage); con un sustantivo que llevaría ein, usa kein (keine Entscheidung treffen).",
+          "El error típico es copiar el verbo español. «Tomar una decisión» no es eine Entscheidung nehmen, sino eine Entscheidung treffen. «Hacer una pregunta» no es eine Frage machen: la pregunta se «pone» con stellen, y nunca se dice eine Frage fragen. «Poner a disposición» tampoco es legen, sino stellen. Y una ley no kommt in Kraft, sino que tritt in Kraft. Por eso, aprende cada construcción como un bloque: sustantivo, verbo y preposición juntos.",
+          "En el ejemplo de contraste ves la pareja zur Verfügung stellen y zur Verfügung stehen. Stellen es una acción: alguien pone algo a disposición, así que el verbo lleva un complemento en acusativo (Die Firma stellt neue Laptops zur Verfügung). Stehen es un estado: algo está a disposición, y la persona a cuya disposición está va en dativo (Der Raum steht Ihnen zur Verfügung). En español pasa lo mismo con «poner a disposición» y «estar a disposición», y es la misma relación entre acción y estado que conoces de stellen (poner de pie) y stehen (estar de pie)."
+        ],
+        "examples": [
+          {
+            "id": "b2-funktionsverben-1",
+            "text": "Die Firma stellt den Mitarbeitern neue Laptops zur Verfügung.",
+            "translation": "La empresa pone portátiles nuevos a disposición de sus empleados.",
+            "focus": "stellt",
+            "distractors": [
+              "steht",
+              "legt",
+              "macht"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-funktionsverben-2",
+            "text": "Wir müssen bis Freitag eine Entscheidung treffen.",
+            "translation": "Tenemos que tomar una decisión antes del viernes.",
+            "focus": "treffen",
+            "distractors": [
+              "bringen",
+              "nehmen",
+              "geben"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-funktionsverben-3",
+            "text": "Das kommt nicht in Frage.",
+            "translation": "Eso está descartado.",
+            "focus": "kommt",
+            "distractors": [
+              "geht",
+              "stellt",
+              "bringt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-funktionsverben-4",
+            "text": "Der Konferenzraum steht Ihnen ab Montag zur Verfügung.",
+            "translation": "A partir del lunes, la sala de conferencias está a su disposición. (de usted)",
+            "focus": "steht",
+            "distractors": [
+              "stellt",
+              "kommt",
+              "bringt"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-funktionsverben-5",
+            "text": "Darf ich Ihnen eine Frage stellen?",
+            "translation": "¿Puedo hacerle una pregunta? (de usted)",
+            "focus": "stellen",
+            "distractors": [
+              "fragen",
+              "machen",
+              "geben"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-funktionsverben-6",
+            "text": "Das neue Gesetz tritt im Januar in Kraft.",
+            "translation": "La nueva ley entra en vigor en enero.",
+            "focus": "tritt",
+            "distractors": [
+              "kommt",
+              "geht",
+              "stellt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "Verfügung",
+          "Entscheidung",
+          "Frage",
+          "Kraft",
+          "stellen",
+          "stehen",
+          "treffen",
+          "kommen",
+          "treten"
+        ]
+      }
+    },
+    {
+      "row": 13,
+      "label": "Partículas modales doch, ja, mal, eben, halt, wohl",
+      "lesson": {
+        "id": "b2-modal-particles",
+        "level": "b2",
+        "title": "Partículas modales: doch, ja, mal, eben, halt, wohl",
+        "summary": "Las partículas modales no cambian lo que dice la oración: muestran la actitud de quien habla, como un recordatorio, amabilidad, resignación o una suposición. Son muy frecuentes al hablar, y sin ellas el alemán puede sonar seco.",
+        "pattern": [
+          "Komm doch vorbei! / Du weißt ja, ... / Hilf mir mal!",
+          "Das ist eben/halt so. / Er ist wohl krank.",
+          "Wo warst du denn? (denn solo en preguntas)"
+        ],
+        "body": [
+          "Las partículas modales (Modalpartikeln) son palabras cortas como doch, ja, mal, eben, halt y wohl. No cambian el contenido de la oración, sino que le dan el tono de quien habla: sorpresa, impaciencia, amabilidad, resignación o una suposición. Una frase sin ellas es correcta, pero en una conversación puede sonar fría o brusca. El español hace algo parecido con palabras como pues, ya, anda, venga, hombre, es que o supongo, pero ninguna equivale exactamente a una partícula alemana, así que apréndelas en situaciones típicas. Las partículas son átonas (no se acentúan al hablar) y van en medio de la oración, detrás del verbo y normalmente detrás de los pronombres, nunca en primer lugar.",
+          "En una afirmación, doch recuerda algo que el otro ya sabe o añade un ligero reproche; en una orden hace más cálida la invitación o el consejo: Komm doch vorbei! (¡Venga, pásate!). Ja marca algo que los dos ya saben, o expresa sorpresa: Du weißt ja ... se parece mucho al español «ya sabes ...». Mal suaviza una petición u orden y la hace más informal: Kannst du mir mal helfen? (¿Me echas una mano?). Eben y halt dicen que algo no se puede cambiar y hay que aceptarlo, como «pues nada» o «es lo que hay»; halt es más frecuente en el sur de Alemania y en Austria, y eben en el norte. Wohl expresa una suposición: Sie wird wohl im Stau stehen corresponde muy bien al futuro de probabilidad español, «estará en un atasco».",
+          "Fíjate en el tipo de oración. Ja va en afirmaciones; eben y halt, en afirmaciones y a veces en órdenes (Dann frag halt!); mal, sobre todo en peticiones y órdenes; doch, en afirmaciones y órdenes, pero no en preguntas normales. Quien aprende alemán suele omitir las partículas y suena más tajante de lo que quiere. No las confundas tampoco con las palabras de respuesta: ja al principio de la frase significa «sí», y Doch! como respuesta a una pregunta negativa (Hast du keinen Hunger? Doch!) significa «que sí, sí que tengo». Esas no son partículas modales.",
+          "El ejemplo de contraste muestra la partícula denn, que es propia de las preguntas: Wo warst du denn so lange? Denn hace que la pregunta suene más natural y muestra interés o sorpresa, algo así como el español «pero» o «y» al principio de una pregunta (¿Pero dónde has estado tanto tiempo?). En una pregunta no puedes poner ja, eben ni halt, y en una afirmación normal denn no es partícula, sino la conjunción «porque»."
+        ],
+        "examples": [
+          {
+            "id": "b2-modal-particles-1",
+            "text": "Komm doch heute Abend vorbei!",
+            "translation": "¡Venga, pásate esta noche!",
+            "focus": "doch",
+            "distractors": [
+              "denn",
+              "wohl",
+              "nämlich"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-modal-particles-2",
+            "text": "Du weißt ja, dass ich kein Fleisch esse.",
+            "translation": "Ya sabes que no como carne.",
+            "focus": "ja",
+            "distractors": [
+              "mal",
+              "denn",
+              "etwa"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-modal-particles-3",
+            "text": "Kannst du mir mal das Salz geben?",
+            "translation": "¿Me pasas la sal?",
+            "focus": "mal",
+            "distractors": [
+              "ja",
+              "halt",
+              "doch"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-modal-particles-4",
+            "text": "Dann nehmen wir eben den Bus.",
+            "translation": "Pues nada, cogemos el autobús.",
+            "focus": "eben",
+            "distractors": [
+              "denn",
+              "etwa"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-modal-particles-5",
+            "text": "Er hat halt keine Lust.",
+            "translation": "Simplemente, no le apetece.",
+            "focus": "halt",
+            "distractors": [
+              "denn",
+              "etwa",
+              "bitte"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-modal-particles-6",
+            "text": "Sie wird wohl im Stau stehen.",
+            "translation": "Estará en un atasco.",
+            "focus": "wohl",
+            "distractors": [
+              "denn",
+              "etwa",
+              "bitte"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-modal-particles-7",
+            "text": "Wo warst du denn so lange?",
+            "translation": "¿Pero dónde has estado tanto tiempo?",
+            "focus": "denn",
+            "distractors": [
+              "ja",
+              "halt",
+              "nämlich"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "doch",
+          "ja",
+          "mal",
+          "eben",
+          "halt",
+          "wohl",
+          "denn"
+        ]
+      }
+    },
+    {
+      "row": 14,
+      "label": "Oraciones de relativo con wer, was, wo(r)- (Wer ..., der ...; alles, was ...)",
+      "lesson": {
+        "id": "b2-wer-was-relative",
+        "level": "b2",
+        "title": "Oraciones de relativo con wer, was y wo(r)-: Wer ..., der ...; alles, was ...",
+        "summary": "Cuando una oración de relativo no tiene un sustantivo al que referirse, el alemán usa wer (quien) o was (lo que). Was va también detrás de alles, nichts, etwas, de un superlativo y de una oración entera, y con preposición se convierte en wo(r) + preposición.",
+        "pattern": [
+          "Wer/Wem ... + Verb (al final), (der/dem) + Verb + ...",
+          "alles / nichts / etwas / das Beste, was ...",
+          "nichts, worüber / wofür / woran ..."
+        ],
+        "body": [
+          "Cuando una oración de relativo no tiene delante un sustantivo al que referirse (un antecedente), el alemán no usa der, die, das, sino wer (quien) y was (lo que). Wer significa «quien» o «el que»: Wer zu spät kommt, muss draußen warten (Quien llega tarde tiene que esperar fuera). Esta oración suele ir al principio, su verbo va al final, y la oración principal empieza después con su verbo o con un pronombre demostrativo que remite a ella: der, den o dem. El español funciona de forma muy parecida («quien ..., ...»; «a quien ..., le ...»), así que la lógica te resultará conocida.",
+          "Wer se declina: wer, wen, wem, wessen. El caso depende del verbo de la oración de relativo: Wem das Essen nicht schmeckt, ... (schmecken pide dativo, igual que en español «a quien no le gusta la comida»). La palabra de la oración principal lleva el caso que pide su propio verbo: Wer mir hilft, dem helfe ich auch (helfen pide dativo). Cuando los dos están en nominativo, der normalmente se omite: Wer viel arbeitet, braucht Urlaub.",
+          "Was va detrás de palabras que no nombran una cosa concreta: alles, nichts, etwas, vieles, das; detrás de un superlativo usado como sustantivo (das Beste, was ...); y cuando se refiere a toda una oración anterior: Er hat die Prüfung bestanden, was mich sehr freut (..., lo que me alegra mucho). Es el «lo que» o «lo cual» del español. Donde el español pone una preposición delante de «lo que» («algo en lo que pienso»), el alemán usa wo(r) + preposición en una sola palabra: nichts, worüber ich mich freue; alles, wofür er kämpft. La r se añade delante de una preposición que empieza por vocal (worüber, woran, worauf). Un error frecuente es poner das o dass en lugar de was detrás de alles y nichts.",
+          "En el ejemplo de contraste la oración de relativo va detrás de un sustantivo concreto: Ich kenne den Mann, der dort wartet. Entonces se usa el pronombre relativo normal der, die, das, con el género y el número de ese sustantivo, como en las lecciones de B1. Wer y was solo se usan cuando no hay ese sustantivo, o detrás de alles, nichts, etwas o de una oración entera."
+        ],
+        "examples": [
+          {
+            "id": "b2-wer-was-relative-1",
+            "text": "Wer zu spät kommt, muss draußen warten.",
+            "translation": "Quien llega tarde tiene que esperar fuera.",
+            "focus": "Wer",
+            "distractors": [
+              "Der",
+              "Wen",
+              "Wem"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-wer-was-relative-2",
+            "text": "Wem das Essen nicht schmeckt, der kann etwas anderes bestellen.",
+            "translation": "Si a alguien no le gusta la comida, puede pedir otra cosa.",
+            "focus": "Wem",
+            "distractors": [
+              "Wer",
+              "Wen",
+              "Wessen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-wer-was-relative-3",
+            "text": "Wer mir hilft, dem helfe ich auch.",
+            "translation": "Yo también ayudo a quien me ayuda.",
+            "focus": "dem",
+            "distractors": [
+              "der",
+              "den",
+              "wem"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-wer-was-relative-4",
+            "text": "Das ist alles, was ich weiß.",
+            "translation": "Eso es todo lo que sé.",
+            "focus": "was",
+            "distractors": [
+              "dass",
+              "der",
+              "wo"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-wer-was-relative-5",
+            "text": "Er hat die Prüfung bestanden, was mich sehr freut.",
+            "translation": "Ha aprobado el examen, lo que me alegra mucho.",
+            "focus": "was",
+            "distractors": [
+              "das",
+              "dass",
+              "welche"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-wer-was-relative-6",
+            "text": "Das ist etwas, woran ich oft denke.",
+            "translation": "Es algo en lo que pienso a menudo.",
+            "focus": "woran",
+            "distractors": [
+              "daran",
+              "wofür",
+              "wovon"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-wer-was-relative-7",
+            "text": "Ich kenne den Mann, der dort wartet.",
+            "translation": "Conozco al hombre que está esperando allí.",
+            "focus": "der",
+            "distractors": [
+              "wer",
+              "was",
+              "den"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "wer",
+          "was",
+          "woran",
+          "worüber",
+          "alles",
+          "nichts",
+          "etwas"
+        ]
+      }
+    },
+    {
+      "row": 15,
+      "label": "El pronombre es anticipador (Es freut mich, dass ...; Ich finde es gut, dass ...)",
+      "lesson": {
+        "id": "b2-es-correlate",
+        "level": "b2",
+        "title": "El pronombre es anticipador: Es freut mich, dass ...; Ich finde es gut, dass ...",
+        "summary": "Cuando el sujeto o el complemento es una oración entera que viene después, es suele ocupar su lugar en la oración principal. Si esa oración va al principio, es desaparece.",
+        "pattern": [
+          "Es freut mich / Es ist wichtig, dass ... / ... zu ...",
+          "Ich finde es gut, dass ... / Mir fällt es schwer, ... zu ...",
+          "Dass ..., freut mich. (sin es)"
+        ],
+        "body": [
+          "En una oración enunciativa alemana, el lugar delante del verbo no puede quedar vacío, y algunos verbos necesitan además un complemento expreso. Cuando el sujeto o el complemento real es una oración entera (con dass, con ob o un infinitivo con zu) que solo llega después, es ocupa su lugar en la oración principal. Es freut mich, dass du gekommen bist significa «me alegro de que hayas venido»; es no significa nada aquí, solo anuncia la oración que viene. El español no necesita nada parecido: dice «es importante hacer deporte» o «me cuesta madrugar» sin ningún pronombre, porque puede dejar el sujeto sin expresar. Por eso a los hispanohablantes se les olvida es con mucha facilidad.",
+          "Los modelos más frecuentes son: Es ist wichtig, schön o schwer, ... zu ...; Es freut mich o Es ärgert mich, dass ...; Mir fällt es schwer, ... zu ... (me cuesta ...); Ich finde es gut, dass ... (me parece bien que ...); Ich kann es kaum erwarten, ... zu ... (estoy deseando ...). Con finden, schaffen y satt haben, el alemán estándar necesita es como complemento. El pronombre es tiene siempre género neutro y no cambia de forma, sea sujeto o complemento, así que no lo cambies por er, ihn o ihm.",
+          "El error típico es una oración sin nada en primer lugar: Ist wichtig, dass ... o Freut mich, dass ..., calcadas del español «es importante que ...» o «me alegra que ...». En una conversación oirás Freut mich! como respuesta breve («encantado»), pero una oración completa no puede empezar por el verbo: Es ist wichtig, regelmäßig Sport zu treiben. Y no confundas el es alemán con el «es» del verbo ser: Es wichtig, dass ... es incorrecto, porque falta el verbo (Es ist wichtig, dass ...). Fíjate también en la diferencia entre es y das: das señala algo que ya se ha dicho, mientras que es anuncia lo que viene.",
+          "En el ejemplo de contraste la oración subordinada va al principio: Dass du gekommen bist, freut mich sehr. Ahora es ella misma la que ocupa el primer lugar, así que no hay es; Dass du gekommen bist, freut es mich es incorrecto. Lo mismo pasa con un infinitivo con zu: Regelmäßig Sport zu treiben ist wichtig. El pronombre es solo ocupa el lugar de una oración que viene después."
+        ],
+        "examples": [
+          {
+            "id": "b2-es-correlate-1",
+            "text": "Es freut mich, dass du gekommen bist.",
+            "translation": "Me alegro de que hayas venido.",
+            "focus": "Es",
+            "distractors": [
+              "Er",
+              "Ihn",
+              "Ihm"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-es-correlate-2",
+            "text": "Ich finde es gut, dass ihr zusammenarbeitet.",
+            "translation": "Me parece bien que trabajéis juntos.",
+            "focus": "es",
+            "distractors": [
+              "er",
+              "ihn",
+              "sie"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-es-correlate-3",
+            "text": "Es ist wichtig, regelmäßig Sport zu treiben.",
+            "translation": "Es importante hacer deporte con regularidad.",
+            "focus": "Es",
+            "distractors": [
+              "Er",
+              "Sie",
+              "Ihm"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-es-correlate-4",
+            "text": "Mir fällt es schwer, früh aufzustehen.",
+            "translation": "Me cuesta levantarme temprano.",
+            "focus": "es",
+            "distractors": [
+              "er",
+              "ihn",
+              "ihm"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-es-correlate-5",
+            "text": "Ich kann es kaum erwarten, dich wiederzusehen.",
+            "translation": "Estoy deseando volver a verte.",
+            "focus": "es",
+            "distractors": [
+              "er",
+              "ihn",
+              "sich"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-es-correlate-6",
+            "text": "Dass du gekommen bist, freut mich sehr.",
+            "translation": "Me alegro mucho de que hayas venido.",
+            "focus": "Dass",
+            "distractors": [
+              "Es",
+              "Das",
+              "Ob"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "es",
+          "dass",
+          "freuen",
+          "finden",
+          "wichtig"
+        ]
+      }
+    },
+    {
+      "row": 16,
+      "label": "Verbos modales en Perfekt: el doble infinitivo (Ich habe arbeiten müssen.) y su orden en la oración subordinada",
+      "lesson": {
+        "id": "b2-double-infinitive",
+        "level": "b2",
+        "title": "Verbos modales en Perfekt: Ich habe arbeiten müssen",
+        "summary": "En el Perfekt, un verbo modal que acompaña a otro infinitivo no aparece como participio, sino como infinitivo: habe arbeiten müssen. En una oración subordinada, el auxiliar va delante de los dos infinitivos: dass er hat kommen können.",
+        "pattern": [
+          "haben + ... + Infinitiv + Modalverb (Infinitiv)",
+          "..., dass + Subjekt + ... + hat + Infinitiv + Modalverb",
+          "sin otro verbo: Das habe ich nicht gewollt."
+        ],
+        "body": [
+          "Cuando un verbo modal (können, müssen, dürfen, wollen, sollen) se usa en Perfekt junto con otro verbo, el alemán no usa el participio gekonnt o gemusst, sino el infinitivo del modal. Así resulta un doble infinitivo (Ersatzinfinitiv): Ich habe gestern lange arbeiten müssen (Ayer tuve que trabajar hasta tarde). El auxiliar es siempre haben, aunque el verbo principal forme normalmente el Perfekt con sein: Wir haben nicht kommen können. Lo mismo vale para lassen y, a menudo, para sehen y hören: Ich habe dich warten lassen. A veces se oye el participio gelassen, pero la forma estándar es el infinitivo.",
+          "Al hablar, para los modales en pasado es más frecuente el Präteritum (ich musste arbeiten, wir konnten nicht kommen), porque es más corto. Aun así, oirás y leerás a menudo el Perfekt con doble infinitivo. El error típico de los hispanohablantes viene del español, donde el tiempo compuesto siempre lleva participio («he tenido que trabajar», «no hemos podido venir»): por analogía dicen habe arbeiten gemusst, y eso está mal.",
+          "En una oración subordinada el auxiliar no va al final del todo, como haría esperar la regla general, sino delante de los dos infinitivos: ..., dass er gestern nicht hat kommen können. El orden es, por tanto, auxiliar + verbo principal + verbo modal. Lo mismo pasa con lassen: Es tut mir leid, dass ich dich habe warten lassen. El orden kommen können hat se considera un error en el alemán estándar.",
+          "En el ejemplo de contraste el modal va solo, sin otro infinitivo: Das habe ich nicht gewollt. Entonces se usa el participio de verdad: gewollt, gekonnt, gemusst, gedurft. La regla es sencilla: si en la oración hay otro infinitivo, el modal también va en infinitivo; si no lo hay, va en participio."
+        ],
+        "examples": [
+          {
+            "id": "b2-double-infinitive-1",
+            "text": "Ich habe gestern lange arbeiten müssen.",
+            "translation": "Ayer tuve que trabajar hasta tarde.",
+            "focus": "müssen",
+            "distractors": [
+              "gemusst",
+              "muss",
+              "musste"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-double-infinitive-2",
+            "text": "Wir haben das Konzert nicht sehen können.",
+            "translation": "No pudimos ver el concierto.",
+            "focus": "können",
+            "distractors": [
+              "gekonnt",
+              "konnten",
+              "kann"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-double-infinitive-3",
+            "text": "Das habe ich nicht gewollt.",
+            "translation": "No era eso lo que yo quería.",
+            "focus": "gewollt",
+            "distractors": [
+              "wollen",
+              "will",
+              "wollte"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-double-infinitive-4",
+            "text": "Er sagt, dass er gestern nicht hat kommen können.",
+            "translation": "Dice que ayer no pudo venir.",
+            "focus": "hat kommen können",
+            "distractors": [
+              "kommen können hat",
+              "hat kommen gekonnt",
+              "hat gekommen können"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-double-infinitive-5",
+            "text": "Es tut mir leid, dass ich dich habe warten lassen.",
+            "translation": "Siento haberte hecho esperar.",
+            "focus": "habe warten lassen",
+            "distractors": [
+              "warten lassen habe",
+              "habe gewartet lassen",
+              "habe warten gelassen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-double-infinitive-6",
+            "text": "Leider haben wir den Vertrag noch nicht unterschreiben dürfen.",
+            "translation": "Por desgracia, todavía no nos han permitido firmar el contrato.",
+            "focus": "dürfen",
+            "distractors": [
+              "gedurft",
+              "durften",
+              "darf"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "können",
+          "müssen",
+          "dürfen",
+          "wollen",
+          "lassen",
+          "haben"
+        ]
+      }
+    },
+    {
+      "row": 17,
+      "label": "Oraciones concesivas: auch wenn, selbst wenn, wenn auch, zwar ... aber",
+      "lesson": {
+        "id": "b2-concessive",
+        "level": "b2",
+        "title": "Oraciones concesivas: auch wenn, selbst wenn, wenn auch, zwar ... aber",
+        "summary": "Auch wenn y selbst wenn significan «aunque» o «incluso si» y suelen hablar de una situación posible; wenn auch añade una limitación breve («aunque con algo de suerte»); zwar ... aber equivale a «es verdad que ..., pero».",
+        "pattern": [
+          "Auch wenn / Selbst wenn + ... + Verb (al final), Verb + Subjekt ...",
+          "..., wenn auch + ...",
+          "Subjekt + Verb + zwar ..., aber ..."
+        ],
+        "body": [
+          "Las oraciones concesivas dicen que algo es cierto a pesar de una circunstancia. Obwohl (aunque) ya lo conoces de B1. Auch wenn y selbst wenn significan «aunque» o «incluso si»: Auch wenn es regnet, gehen wir spazieren. Introducen una oración subordinada, así que el verbo va al final. A diferencia de obwohl, que habla de un hecho real, auch wenn y selbst wenn suelen hablar de una situación posible o imaginada. El español marca esa misma diferencia con el modo: «aunque llovió» (hecho real, obwohl) frente a «aunque llueva» (posibilidad, auch wenn). Por eso, auch wenn y selbst wenn pueden llevar Konjunktiv II: Selbst wenn ich Zeit hätte, würde ich nicht mitkommen (Incluso si tuviera tiempo, no iría). Selbst wenn es algo más fuerte que auch wenn.",
+          "Cuando la oración concesiva va primero, la principal empieza normalmente por el verbo (gehen wir spazieren). Detrás de auch wenn y selbst wenn también se admite el orden normal en la principal, porque se siente como una afirmación aparte: Auch wenn es regnet, wir gehen spazieren. Wenn auch es más formal y a menudo reduce la parte concesiva a unas pocas palabras sin verbo: Er hat die Stelle bekommen, wenn auch mit etwas Glück (aunque con algo de suerte). Fíjate en el orden de las dos palabras: auch wenn introduce una oración completa, mientras que wenn auch suele ir detrás de la principal y añade una limitación.",
+          "Zwar ... aber es un conector de dos partes: zwar, en la primera, admite un hecho, y aber (o doch), en la segunda, trae el contraste: Das Hotel war zwar teuer, aber sehr schön (El hotel era caro, sí, pero muy bonito). En español se parece a «es verdad que ..., pero» o «si bien ..., ...». Zwar es un adverbio y no cambia el orden de las palabras: va detrás del verbo o en primer lugar, y entonces el verbo viene justo después (Zwar spricht sie gut Deutsch, ...). Un error típico es usar sondern en lugar de aber. La diferencia es la misma que entre «sino» y «pero» en español: sondern solo va después de una negación.",
+          "El ejemplo de contraste usa obwohl: Obwohl es geregnet hat, sind wir spazieren gegangen. Obwohl introduce un hecho real y conocido (de verdad llovió), y la oración principal empieza por el verbo. Trotz es una preposición con genitivo (trotz des Regens, a pesar de la lluvia), y trotzdem es un adverbio de la oración principal (aun así), de modo que ninguno de los dos puede introducir una oración subordinada."
+        ],
+        "examples": [
+          {
+            "id": "b2-concessive-1",
+            "text": "Auch wenn es regnet, gehen wir spazieren.",
+            "translation": "Aunque llueva, saldremos a pasear.",
+            "focus": "Auch wenn",
+            "distractors": [
+              "Trotz",
+              "Damit",
+              "Zwar"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-concessive-2",
+            "text": "Selbst wenn ich Zeit hätte, würde ich nicht mitkommen.",
+            "translation": "Incluso si tuviera tiempo, no iría con vosotros.",
+            "focus": "Selbst wenn",
+            "distractors": [
+              "Selbst ob",
+              "Selbst dass",
+              "Trotz"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-concessive-3",
+            "text": "Das Hotel war zwar teuer, aber sehr schön.",
+            "translation": "El hotel era caro, sí, pero muy bonito.",
+            "focus": "zwar",
+            "distractors": [
+              "obwohl",
+              "sondern",
+              "weder"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-concessive-4",
+            "text": "Er hat die Stelle bekommen, wenn auch mit etwas Glück.",
+            "translation": "Consiguió el puesto, aunque con algo de suerte.",
+            "focus": "wenn auch",
+            "distractors": [
+              "zwar auch",
+              "als ob",
+              "ob auch"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-concessive-5",
+            "text": "Zwar spricht sie gut Deutsch, aber sie versteht keinen Dialekt.",
+            "translation": "Es verdad que habla bien alemán, pero no entiende ningún dialecto.",
+            "focus": "aber",
+            "distractors": [
+              "sondern",
+              "oder",
+              "sodass"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-concessive-6",
+            "text": "Obwohl es geregnet hat, sind wir spazieren gegangen.",
+            "translation": "Aunque llovió, salimos a pasear.",
+            "focus": "Obwohl",
+            "distractors": [
+              "Trotz",
+              "Trotzdem",
+              "Damit"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "auch",
+          "wenn",
+          "selbst",
+          "zwar",
+          "aber",
+          "obwohl"
+        ]
+      }
+    },
+    {
+      "row": 18,
+      "label": "Conectores formales de causa y consecuencia: da, folglich, infolgedessen, somit, nämlich",
+      "lesson": {
+        "id": "b2-causal-connectors",
+        "level": "b2",
+        "title": "Causa y consecuencia: da, folglich, infolgedessen, somit, nämlich",
+        "summary": "Da es una conjunción causal formal que manda el verbo al final. Folglich, infolgedessen y somit son adverbios de consecuencia que pueden ir en primer lugar, y nämlich añade una razón después y nunca va al principio.",
+        "pattern": [
+          "Da + ... + Verb (al final), Verb + Subjekt ...",
+          "..., folglich / infolgedessen / somit + Verb + Subjekt ...",
+          "..., Subjekt + Verb + nämlich ..."
+        ],
+        "body": [
+          "En el alemán escrito y oficial, la causa y la consecuencia se expresan a menudo con conjunciones y adverbios más formales. Da (como, ya que, puesto que) introduce una oración subordinada como weil, así que el verbo va al final: Da der Zug Verspätung hatte, kam ich zu spät. Se usa sobre todo cuando la razón ya se conoce o importa menos, y por eso la oración con da suele ir al principio, igual que el «como» causal español: «Como el tren llevaba retraso, llegué tarde». Para responder a la pregunta warum? se usa weil, no da. No confundas este da con el adverbio da (ahí, entonces): solo la conjunción manda el verbo al final.",
+          "Folglich (por consiguiente), infolgedessen (como consecuencia) y somit (así pues, por tanto) son adverbios que introducen una consecuencia. Se comportan como deshalb: pueden ir en primer lugar en la oración principal, con el verbo justo detrás (folglich müssen wir ...), o detrás del verbo (wir müssen folglich ...). No son conjunciones, así que detrás no viene el orden de la oración subordinada. Ojo con el hábito del español: después de «por tanto» puedes poner el sujeto delante del verbo («por tanto, nosotros tenemos que ...»), pero en alemán el verbo va inmediatamente detrás de folglich. Infolgedessen es muy formal y frecuente en las noticias; somit suele cerrar un razonamiento: Alle Unterlagen liegen vor, somit können wir den Antrag prüfen.",
+          "Nämlich (es que, y es que) añade una razón para lo que se acaba de decir. Nunca va en primer lugar, sino en medio de la oración, normalmente detrás del verbo y de los pronombres: Ich kann heute nicht kommen, ich muss nämlich arbeiten (Hoy no puedo ir, es que tengo que trabajar). Como «es que» va al principio en español, es fácil empezar la frase alemana con Nämlich ..., pero eso es incorrecto.",
+          "El ejemplo de contraste usa denn, que significa casi lo mismo que nämlich, pero es una conjunción, como «pues» o «porque»: va al principio de la segunda oración principal, no ocupa ningún lugar en ella y no cambia el orden de las palabras (denn ich bin krank). Compara ..., denn ich bin krank con ..., ich bin nämlich krank. Una oración con denn siempre va detrás de la principal, nunca delante."
+        ],
+        "examples": [
+          {
+            "id": "b2-causal-connectors-1",
+            "text": "Da der Zug Verspätung hatte, kam ich zu spät zur Sitzung.",
+            "translation": "Como el tren llevaba retraso, llegué tarde a la reunión.",
+            "focus": "Da",
+            "distractors": [
+              "Denn",
+              "Deshalb",
+              "Nämlich"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-causal-connectors-2",
+            "text": "Die Kosten sind gestiegen, folglich müssen wir die Preise erhöhen.",
+            "translation": "Los costes han subido; por consiguiente, tenemos que aumentar los precios.",
+            "focus": "folglich",
+            "distractors": [
+              "denn",
+              "weil",
+              "nämlich"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-causal-connectors-3",
+            "text": "Es hat stark geschneit, infolgedessen fielen viele Flüge aus.",
+            "translation": "Nevó mucho y, como consecuencia, se cancelaron muchos vuelos.",
+            "focus": "infolgedessen",
+            "distractors": [
+              "weil",
+              "denn",
+              "nämlich"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-causal-connectors-4",
+            "text": "Alle Unterlagen liegen vor, somit können wir den Antrag prüfen.",
+            "translation": "Ya están todos los documentos, así que podemos revisar la solicitud.",
+            "focus": "somit",
+            "distractors": [
+              "weil",
+              "denn",
+              "nämlich"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-causal-connectors-5",
+            "text": "Ich kann heute nicht kommen, ich muss nämlich arbeiten.",
+            "translation": "Hoy no puedo ir, es que tengo que trabajar.",
+            "focus": "nämlich",
+            "distractors": [
+              "denn",
+              "weil",
+              "obwohl"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-causal-connectors-6",
+            "text": "Ich bleibe zu Hause, denn ich bin krank.",
+            "translation": "Me quedo en casa porque estoy enfermo.",
+            "focus": "denn",
+            "distractors": [
+              "nämlich",
+              "da",
+              "folglich"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "da",
+          "folglich",
+          "infolgedessen",
+          "somit",
+          "nämlich",
+          "denn"
+        ]
+      }
+    },
+    {
+      "row": 19,
+      "label": "haben/sein + zu + infinitivo (Du hast das zu erledigen. Das ist nicht zu ändern.)",
+      "lesson": {
+        "id": "b2-haben-zu",
+        "level": "b2",
+        "title": "haben/sein + zu + infinitivo: Du hast das zu erledigen. Das ist nicht zu ändern.",
+        "summary": "Haben + zu + infinitivo significa müssen: una persona tiene que hacer algo. Sein + zu + infinitivo tiene sentido pasivo: algo se tiene que hacer o se puede hacer.",
+        "pattern": [
+          "Person + haben + ... + zu + Infinitiv (= müssen)",
+          "Sache + sein + ... + zu + Infinitiv (= muss/kann ... werden)",
+          "abgeben → abzugeben, anrufen → anzurufen"
+        ],
+        "body": [
+          "Haben + zu + infinitivo expresa obligación y significa más o menos lo mismo que müssen: Du hast das bis morgen zu erledigen (Eso lo tienes que tener hecho para mañana). Suena más estricto y oficial que müssen y aparece mucho en instrucciones, normas y órdenes. El sujeto es la persona que tiene que hacer algo, así que el sentido es activo, como en el español «tener que». Con nicht o nichts suele decir que alguien no tiene derecho a hacer algo: Du hast hier nichts zu sagen (Tú aquí no tienes nada que decir). Ich habe noch viel zu tun es una expresión fija de todos los días, igual que en español: «todavía tengo mucho que hacer».",
+          "Sein + zu + infinitivo tiene sentido pasivo y corresponde a una pasiva con müssen o können, que conoces de la lección sobre las alternativas a la pasiva. Die Formulare sind bis Freitag abzugeben quiere decir Die Formulare müssen bis Freitag abgegeben werden (Los formularios deben entregarse a más tardar el viernes). Das ist nicht zu ändern quiere decir Das kann nicht geändert werden (Eso no se puede cambiar). Si significa «poder» o «deber», te lo dice el contexto. El español tiene algo parecido en «fácil de resolver» o «es de esperar»: Diese Aufgabe ist leicht zu lösen. Con los verbos separables, zu va entre el prefijo y el verbo: abzugeben, anzurufen.",
+          "Hay dos errores típicos. El primero es confundir haben y sein: la persona que tiene que hacer algo lleva haben; la cosa que se tiene que hacer o se puede hacer lleva sein. El segundo es olvidar zu, quizá por analogía con müssen; en esta construcción, una oración sin zu es incorrecta. Te puede ayudar pensar en el español: igual que «tener que» necesita el que, haben y sein necesitan aquí zu.",
+          "El ejemplo de contraste usa un verbo modal normal: Du musst das bis morgen erledigen. Detrás de müssen, können y los demás modales, el infinitivo va sin zu, mientras que haben y sein en esta construcción lo necesitan siempre. Compara Du musst das erledigen y Du hast das zu erledigen: el sentido es parecido, pero solo la segunda lleva zu, igual que en español «debes hacerlo» va sin nada y «tienes que hacerlo» lleva que."
+        ],
+        "examples": [
+          {
+            "id": "b2-haben-zu-1",
+            "text": "Du hast das bis morgen zu erledigen.",
+            "translation": "Eso lo tienes que tener hecho para mañana.",
+            "focus": "zu erledigen",
+            "distractors": [
+              "erledigen",
+              "zu erledigt",
+              "um zu erledigen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-haben-zu-2",
+            "text": "Das ist leider nicht zu ändern.",
+            "translation": "Por desgracia, eso no se puede cambiar.",
+            "focus": "zu ändern",
+            "distractors": [
+              "ändern",
+              "zu geändert",
+              "ändernd"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-haben-zu-3",
+            "text": "Die Formulare sind bis Freitag abzugeben.",
+            "translation": "Los formularios deben entregarse a más tardar el viernes.",
+            "focus": "abzugeben",
+            "distractors": [
+              "zu abgeben",
+              "abgeben",
+              "abgeben zu"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-haben-zu-4",
+            "text": "Die Mitarbeiter haben die Regeln zu beachten.",
+            "translation": "Los empleados deben respetar las normas.",
+            "focus": "haben",
+            "distractors": [
+              "sind",
+              "werden",
+              "müssen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-haben-zu-5",
+            "text": "Ich habe noch viel zu tun.",
+            "translation": "Todavía tengo mucho que hacer.",
+            "focus": "zu tun",
+            "distractors": [
+              "tun",
+              "zu getan",
+              "um zu tun"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-haben-zu-6",
+            "text": "Diese Aufgabe ist leicht zu lösen.",
+            "translation": "Esta tarea es fácil de resolver.",
+            "focus": "ist",
+            "distractors": [
+              "hat",
+              "wird",
+              "muss"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-haben-zu-7",
+            "text": "Du musst das bis morgen erledigen.",
+            "translation": "Tienes que terminar eso para mañana.",
+            "focus": "erledigen",
+            "distractors": [
+              "zu erledigen",
+              "erledigt",
+              "erledigst"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "haben",
+          "sein",
+          "zu",
+          "müssen"
+        ]
+      }
+    },
+    {
+      "row": 20,
+      "label": "je nachdem, ob/wie y ob ... oder (alternativas)",
+      "lesson": {
+        "id": "b2-je-nachdem",
+        "level": "b2",
+        "title": "je nachdem, ob/wie y ob ... oder: según, tanto si ... como si",
+        "summary": "Je nachdem, ob/wie ... significa «según si ...» o «dependiendo de cómo ...». Ob ... oder (nicht) dice que da igual qué opción sea cierta; la oración principal que va detrás suele mantener el orden normal.",
+        "pattern": [
+          "je nachdem, ob / wie / wann + ... + Verb (al final)",
+          "Ob ... oder nicht, Subjekt + Verb + ...",
+          "Ob jung oder alt, ..."
+        ],
+        "body": [
+          "Je nachdem significa «según» o «dependiendo de» e introduce una oración subordinada con ob, wie u otra palabra interrogativa (wann, wo, wie viel): Je nachdem, wie das Wetter ist, fahren wir ans Meer oder bleiben zu Hause. Detrás de je nachdem suele ir una coma, y el verbo de la subordinada va al final. Usa ob (si) cuando hay dos opciones, sí o no, y wie (cómo) cuando se trata del modo o del grado: je nachdem, ob genug Leute kommen; je nachdem, wie stark der Verkehr ist.",
+          "Una oración con je nachdem puede ir delante, y entonces la principal empieza por el verbo, o detrás de la principal. En una conversación, je nachdem se usa a menudo solo, como respuesta corta: Kommst du morgen? Je nachdem. (Depende.) No lo confundas con je ... desto, que expresa proporción (cuanto más, mejor), aunque los dos empiecen por je.",
+          "Ob ... oder (nicht) dice que da igual qué opción sea cierta, como el español «vengas o no» o «tanto si ... como si no»: Ob du mitkommst oder nicht, wir fahren morgen los. Esta oración suele ir delante de la principal, y la principal mantiene entonces el orden normal, con el sujeto primero. Lo mismo vale para las formas cortas sin verbo: Ob jung oder alt, alle hatten Spaß (Jóvenes o mayores, todos se lo pasaron bien). Un error típico es poner wenn o falls en lugar de ob, porque el español «si» sirve para las dos cosas: «si vienes» (condición, wenn) y «no sé si vienes» (pregunta indirecta, ob). En esta construcción el alemán necesita ob.",
+          "El ejemplo de contraste usa nachdem solo, sin je: Nachdem wir gegessen hatten, gingen wir spazieren. Es la conjunción temporal «después de que» de B1 y no tiene nada que ver con «según». Je nachdem siempre lleva las dos partes y, cuando introduce una oración, va seguido de ob o de una palabra interrogativa, mientras que nachdem, sin je, suele ir con el Plusquamperfekt y dice qué pasó primero."
+        ],
+        "examples": [
+          {
+            "id": "b2-je-nachdem-1",
+            "text": "Je nachdem, wie das Wetter ist, fahren wir ans Meer oder bleiben zu Hause.",
+            "translation": "Según el tiempo que haga, iremos a la playa o nos quedaremos en casa.",
+            "focus": "Je nachdem",
+            "distractors": [
+              "Je desto",
+              "Nachdem",
+              "Wie nachdem"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-je-nachdem-2",
+            "text": "Wir entscheiden das je nachdem, ob genug Leute kommen.",
+            "translation": "Lo decidiremos dependiendo de si viene suficiente gente.",
+            "focus": "ob",
+            "distractors": [
+              "dass",
+              "wenn",
+              "weil"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-je-nachdem-3",
+            "text": "Die Fahrt dauert zwei bis drei Stunden, je nachdem, wie stark der Verkehr ist.",
+            "translation": "El viaje dura entre dos y tres horas, según cómo esté el tráfico.",
+            "focus": "wie",
+            "distractors": [
+              "ob",
+              "was",
+              "dass"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-je-nachdem-4",
+            "text": "Ob du mitkommst oder nicht, wir fahren morgen los.",
+            "translation": "Vengas o no, nosotros nos vamos mañana.",
+            "focus": "Ob",
+            "distractors": [
+              "Wenn",
+              "Dass",
+              "Falls"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-je-nachdem-5",
+            "text": "Ob es dir gefällt oder nicht, die Regeln gelten für alle.",
+            "translation": "Te guste o no, las normas son para todos.",
+            "focus": "oder",
+            "distractors": [
+              "und",
+              "aber",
+              "noch"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-je-nachdem-6",
+            "text": "Nachdem wir gegessen hatten, gingen wir spazieren.",
+            "translation": "Después de comer, fuimos a dar un paseo.",
+            "focus": "Nachdem",
+            "distractors": [
+              "Je nachdem",
+              "Je",
+              "Ob"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "nachdem",
+          "je",
+          "ob",
+          "oder",
+          "wie"
+        ]
+      }
+    },
+    {
+      "row": 21,
+      "label": "Adjetivos con preposición fija (stolz auf, zufrieden mit, abhängig von)",
+      "lesson": {
+        "id": "b2-adjective-prepositions",
+        "level": "b2",
+        "title": "Adjetivos con preposición fija: stolz auf, zufrieden mit, abhängig von",
+        "summary": "Muchos adjetivos piden una preposición y un caso concretos (stolz auf + acusativo, zufrieden mit + dativo, abhängig von + dativo). A menudo la preposición no se puede traducir literalmente del español, así que apréndela junto con el adjetivo.",
+        "pattern": [
+          "sein + (Präposition + Nomen) + Adjektiv",
+          "stolz auf + Akk. / zufrieden mit + Dat. / abhängig von + Dat.",
+          "Worauf bist du stolz? / Ich bin stolz darauf, dass ..."
+        ],
+        "body": [
+          "Muchos adjetivos alemanes piden una preposición concreta, igual que los verbos con preposición de B1 (warten auf, denken an). Ni la preposición ni el caso se deducen de una regla, así que apréndelos con el adjetivo: stolz auf + acusativo (orgulloso de), zufrieden mit + dativo (contento con), abhängig von + dativo (dependiente de), interessiert an + dativo (interesado en), bekannt für + acusativo (conocido por), gespannt auf + acusativo (impaciente o con curiosidad por algo que va a pasar), dankbar für + acusativo (agradecido por).",
+          "Un adjetivo con complemento preposicional suele ir con sein o werden. El complemento puede ir delante del adjetivo (Ich bin mit meinem Job zufrieden) o detrás (Ich bin zufrieden mit meinem Job); lo primero es más neutro, lo segundo es muy frecuente al hablar. La pregunta sobre una cosa se forma con wo(r) + preposición, donde el español pone la preposición delante de qué (Worauf bist du gespannt? Wovon ist das abhängig? ¿De qué depende?), y una oración que viene detrás se anuncia con da(r) + preposición: Ich bin stolz darauf, dass ... (Estoy orgulloso de que ...).",
+          "Los hispanohablantes se equivocan al traducir la preposición española. «Contento con» sí coincide con zufrieden mit, y «dependiente de» con abhängig von, pero «orgulloso de» no es stolz von, sino stolz auf, e «interesado en» no es interessiert in, sino interessiert an. «Conocido por» coincide por casualidad: bekannt für. Fíjate también en el caso, que el español no marca en los sustantivos: con estos adjetivos, mit, von y an llevan dativo, y auf y für, acusativo.",
+          "El ejemplo de contraste muestra el verbo reflexivo sich interessieren für: Ich interessiere mich sehr für moderne Kunst. El verbo pide für con acusativo, como el español «interesarse por», mientras que el adjetivo interessiert pide an con dativo: Ich bin an moderner Kunst sehr interessiert. El significado es el mismo, pero cambian la preposición y el caso, así que aprende las dos formas juntas."
+        ],
+        "examples": [
+          {
+            "id": "b2-adjective-prepositions-1",
+            "text": "Die Eltern sind sehr stolz auf ihre Tochter.",
+            "translation": "Los padres están muy orgullosos de su hija.",
+            "focus": "auf",
+            "distractors": [
+              "von",
+              "an",
+              "mit"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-adjective-prepositions-2",
+            "text": "Bist du mit deinem neuen Job zufrieden?",
+            "translation": "¿Estás contento con tu nuevo trabajo?",
+            "focus": "mit",
+            "distractors": [
+              "von",
+              "auf",
+              "an"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-adjective-prepositions-3",
+            "text": "Viele Regionen sind vom Tourismus abhängig.",
+            "translation": "Muchas regiones dependen del turismo.",
+            "focus": "vom",
+            "distractors": [
+              "am",
+              "zum",
+              "beim"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-adjective-prepositions-4",
+            "text": "Ich bin an moderner Kunst sehr interessiert.",
+            "translation": "Estoy muy interesado en el arte moderno.",
+            "focus": "an",
+            "distractors": [
+              "für",
+              "auf",
+              "über"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-adjective-prepositions-5",
+            "text": "Ich interessiere mich sehr für moderne Kunst.",
+            "translation": "Me interesa mucho el arte moderno.",
+            "focus": "für",
+            "distractors": [
+              "an",
+              "auf",
+              "über"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-adjective-prepositions-6",
+            "text": "Worauf bist du so gespannt?",
+            "translation": "¿Qué es lo que esperas con tanta curiosidad?",
+            "focus": "Worauf",
+            "distractors": [
+              "Wovon",
+              "Woran",
+              "Womit"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-adjective-prepositions-7",
+            "text": "Wovon ist der Preis abhängig?",
+            "translation": "¿De qué depende el precio?",
+            "focus": "Wovon",
+            "distractors": [
+              "Worauf",
+              "Woran",
+              "Wofür"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "stolz",
+          "zufrieden",
+          "abhängig",
+          "interessiert",
+          "bekannt",
+          "gespannt"
+        ]
+      }
+    }
+  ]
+}

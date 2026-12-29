@@ -1,0 +1,1308 @@
+{
+ "level": {
+  "id": "level-2"
+ },
+ "rows": [
+  {
+   "row": 14,
+   "label": "If: -(으)면",
+   "lesson": {
+    "id": "l2-myeon",
+    "level": "level-2",
+    "title": "如果、一……就：-(으)면",
+    "summary": "词干 + -(으)면 表示“如果”或“每当”：비가 오면 집에 있어요（如果下雨，我就待在家里）。词干以元音或ㄹ结尾时用 -면，以其他辅音结尾时用 -으면。",
+    "pattern": [
+     "词干（元音/ㄹ结尾）+ 면：가면、살면、바쁘면",
+     "词干（辅音结尾）+ 으면：먹으면、있으면",
+     "名词（辅音结尾）이면 / 名词（元音结尾）면：학생이면、친구면"
+    ],
+    "body": [
+     "-(으)면 提出一个条件，相当于汉语的“如果……（的话）”“要是……就……”：시간이 있으면 같이 가요（你有时间的话，我们一起去吧），이 버튼을 누르면 문이 열려요（按这个按钮，门就会开）。它也可以表示习惯性的“每当……就……”：피곤하면 커피를 마셔요（我一累就喝咖啡）。汉语靠“如果”“就”这样的词来连接，韩语则用接在词干后面的词尾来表示条件。以ㄹ结尾的词干直接加 -면（만들면、알면）。",
+     "表示假想的或过去的条件时，要加上过去时：돈이 많았으면 좋겠어요（要是我有很多钱就好了）。-(으)면 좋겠어요 是表达愿望的常用说法，相当于“……就好了”“希望……”：내일 날씨가 좋으면 좋겠어요（希望明天天气好）。口语中常在句首加 만약（如果），让条件更清楚：만약 늦으면 전화하세요。"
+    ],
+    "examples": [
+     {
+      "id": "l2-myeon-1",
+      "text": "시간이 있으면 같이 가요.",
+      "reading": "시가니 이쓰면 가치 가요.",
+      "translation": "你有时间的话，我们一起去吧。",
+      "focus": "있으면",
+      "distractors": [
+       "있면",
+       "있어서"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-myeon-2",
+      "text": "비가 오면 집에 있어요.",
+      "reading": "비가 오면 지베 이써요.",
+      "translation": "如果下雨，我就待在家里。",
+      "focus": "오면",
+      "distractors": [
+       "오으면",
+       "와면"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-myeon-3",
+      "text": "피곤하면 커피를 마셔요.",
+      "translation": "我一累就喝咖啡。",
+      "focus": "피곤하면",
+      "distractors": [
+       "피곤해면",
+       "피곤하으면"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-myeon-4",
+      "text": "내일 날씨가 좋으면 좋겠어요.",
+      "reading": "내일 날씨가 조으면 조케써요.",
+      "translation": "希望明天天气好。",
+      "focus": "좋으면",
+      "distractors": [
+       "좋면",
+       "좋아서"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-myeon-5",
+      "text": "이 문제를 알면 말해 주세요.",
+      "translation": "如果你知道这道题的答案，请告诉我。",
+      "focus": "알면",
+      "distractors": [
+       "알으면",
+       "아면"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "-으면"
+    ]
+   }
+  },
+  {
+   "row": 15,
+   "label": "Can: -(으)ㄹ 수 있다",
+   "lesson": {
+    "id": "l2-l-su-itda",
+    "level": "level-2",
+    "title": "能和不能：-(으)ㄹ 수 있어요/없어요",
+    "summary": "词干 + -(으)ㄹ 수 있어요 表示“能、会、可以”，-(으)ㄹ 수 없어요 表示“不能”：한국어를 읽을 수 있어요（我能读韩语）。它既可以表示能力，也可以表示可能性。",
+    "pattern": [
+     "词干（元音结尾）+ ㄹ 수 있어요：갈 수 있어요",
+     "词干（辅音结尾）+ 을 수 있어요：먹을 수 있어요",
+     "ㄹ词干：만들다 → 만들 수 있어요"
+    ],
+    "body": [
+     "수 的意思是“办法、手段”，所以 -(으)ㄹ 수 있다 字面上就是“有办法做”，和汉语“有办法”“没办法”的说法很接近：저는 운전할 수 있어요（我会开车），여기에서 사진을 찍을 수 있어요?（这里可以拍照吗？）。否定形式是 -(으)ㄹ 수 없다：지금은 갈 수 없어요（我现在去不了）。时态变化体现在 있다/없다 上：할 수 있었어요（当时能做到）。",
+     "日常口语里，表示单纯的做不到时，常用更简短的 못 + 动词（못 가요），听起来更自然；-(으)ㄹ 수 없다 语气更坚决，多用于规定或客观情况。表示学会的技能时，还可以用 -(으)ㄹ 줄 알다，相当于汉语的“会”：수영할 줄 알아요（我会游泳）。注意发音要变成紧音：갈 수 读作 갈 쑤。"
+    ],
+    "examples": [
+     {
+      "id": "l2-l-su-itda-1",
+      "text": "저는 한국어를 읽을 수 있어요.",
+      "reading": "저는 한구거를 일글 쑤 이써요.",
+      "translation": "我能读韩语。",
+      "focus": "읽을",
+      "distractors": [
+       "읽ㄹ",
+       "읽는"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-l-su-itda-2",
+      "text": "지금은 갈 수 없어요.",
+      "reading": "지그믄 갈 쑤 업써요.",
+      "translation": "我现在去不了。",
+      "focus": "없어요",
+      "distractors": [
+       "아니에요",
+       "못해요요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-l-su-itda-3",
+      "text": "여기에서 사진을 찍을 수 있어요?",
+      "reading": "여기에서 사지늘 찌글 쑤 이써요?",
+      "translation": "这里可以拍照吗？",
+      "focus": "찍을",
+      "distractors": [
+       "찍는",
+       "찍ㄹ"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-l-su-itda-4",
+      "text": "저는 김치를 만들 수 있어요.",
+      "reading": "저는 김치를 만들 쑤 이써요.",
+      "translation": "我会做泡菜。",
+      "focus": "만들",
+      "distractors": [
+       "만들을",
+       "만드는"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-l-su-itda-5",
+      "text": "저는 수영할 줄 알아요.",
+      "reading": "저는 수영할 쭐 아라요.",
+      "translation": "我会游泳。",
+      "focus": "줄",
+      "distractors": [
+       "수",
+       "것"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 16,
+   "label": "Must: -아야/어야 하다",
+   "lesson": {
+    "id": "l2-aya-hada",
+    "level": "level-2",
+    "title": "必须、得：-아야/-어야 해요",
+    "summary": "词干 + -아야/-어야 해요（或 돼요）表示“必须、得”：일찍 일어나야 해요（我得早起）。它由 -아/-어 形加上 야 构成。",
+    "pattern": [
+     "ㅏ/ㅗ词干 + 아야 해요：가야 해요、봐야 해요",
+     "其他词干 + 어야 해요：먹어야 해요；하다 → 해야 해요",
+     "해요 或 돼요：가야 돼요（口语）"
+    ],
+    "body": [
+     "先把动词变成 -아/-어 形（가、먹어、해），再加 야，后面接 하다 或 되다：내일 시험이 있어서 공부해야 해요（明天有考试，所以我得学习），약을 먹어야 돼요（我得吃药）。这里的 해요 和 돼요 意思相同，口语中 돼요 非常常用。过去时是 -아야/어야 했어요（当时不得不……）。",
+     "表示“不必、不用”时，韩语的说法是“不做也可以”：-지 않아도 돼요 或 안 -아도 돼요，这和汉语的“不……也行”很像：오늘은 안 와도 돼요（你今天不用来）。表示“不许、不能”时用 -(으)면 안 돼요，字面意思是“做了就不行”：여기에서 담배를 피우면 안 돼요（这里不能吸烟）。"
+    ],
+    "examples": [
+     {
+      "id": "l2-aya-hada-1",
+      "text": "내일 일찍 일어나야 해요.",
+      "reading": "내일 일찌기러나야 해요.",
+      "translation": "我明天得早起。",
+      "focus": "일어나야",
+      "distractors": [
+       "일어나아야",
+       "일어나서"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-aya-hada-2",
+      "text": "약을 먹어야 돼요.",
+      "reading": "야글 머거야 돼요.",
+      "translation": "我得吃药。",
+      "focus": "먹어야",
+      "distractors": [
+       "먹아야",
+       "먹으야"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-aya-hada-3",
+      "text": "시험이 있어서 공부해야 해요.",
+      "reading": "시허미 이써서 공부해야 해요.",
+      "translation": "我有考试，所以得学习。",
+      "focus": "공부해야",
+      "distractors": [
+       "공부하야",
+       "공부해서"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-aya-hada-4",
+      "text": "오늘은 안 와도 돼요.",
+      "reading": "오느른 안 와도 돼요.",
+      "translation": "你今天不用来。",
+      "focus": "와도",
+      "distractors": [
+       "와야",
+       "오면"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-aya-hada-5",
+      "text": "여기에서 담배를 피우면 안 돼요.",
+      "translation": "这里不能吸烟。",
+      "focus": "피우면",
+      "distractors": [
+       "피워야",
+       "피워도"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "-어야"
+    ]
+   }
+  },
+  {
+   "row": 17,
+   "label": "Try: -아/어 보다",
+   "lesson": {
+    "id": "l2-a-boda",
+    "level": "level-2",
+    "title": "试着做：-아/-어 보다",
+    "summary": "-아/-어 形 + 보다 表示“试着做”，用过去时则表示“做过、去过”：이거 먹어 보세요（尝尝这个），한국에 가 봤어요（我去过韩国）。",
+    "pattern": [
+     "-아/어 보세요：试试看（礼貌的建议）",
+     "-아/어 봤어요：试过、去过",
+     "-아/어 보고 싶어요：想试试"
+    ],
+    "body": [
+     "보다（看）接在另一个动词的 -아/-어 形后面，表示做一做看看怎么样，正好相当于汉语的“……看”“试试”：이 옷을 입어 보세요（这件衣服您试穿一下），한번 해 볼게요（我来试一试）。-아/어 보세요 是在商店里或对需要礼貌相待的人提建议时最常用的友好说法。",
+     "用过去时表示经历，相当于汉语的“过”：김치를 먹어 봤어요?（你吃过泡菜吗？）– 네, 먹어 봤어요。가다 和 오다 的形式是 가 보다 和 와 보다：제주도에 가 봤어요（我去过济州岛）。表示“从来没……过”时，用 안 -아/어 봤어요 或 -아/어 본 적이 없어요（后面的课会讲）。"
+    ],
+    "examples": [
+     {
+      "id": "l2-a-boda-1",
+      "text": "이 옷을 입어 보세요.",
+      "reading": "이 오슬 이버 보세요.",
+      "translation": "这件衣服您试穿一下吧。",
+      "focus": "입어",
+      "distractors": [
+       "입고",
+       "입은"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-a-boda-2",
+      "text": "김치를 먹어 봤어요?",
+      "reading": "김치를 머거 봐써요?",
+      "translation": "你吃过泡菜吗？",
+      "focus": "봤어요",
+      "distractors": [
+       "봐요었",
+       "보았다요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-a-boda-3",
+      "text": "제주도에 가 봤어요.",
+      "reading": "제주도에 가 봐써요.",
+      "translation": "我去过济州岛。",
+      "focus": "가",
+      "distractors": [
+       "가아",
+       "가고"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-a-boda-4",
+      "text": "한번 해 볼게요.",
+      "reading": "한번 해 볼께요.",
+      "translation": "我来试一试。",
+      "focus": "해",
+      "distractors": [
+       "하",
+       "하고"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-a-boda-5",
+      "text": "한복을 입어 보고 싶어요.",
+      "reading": "한보글 이버 보고 시퍼요.",
+      "translation": "我想试穿一下韩服。",
+      "focus": "보고",
+      "distractors": [
+       "봐",
+       "보는"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 18,
+   "label": "Progressive: -고 있다",
+   "lesson": {
+    "id": "l2-go-itda",
+    "level": "level-2",
+    "title": "正在做：-고 있어요",
+    "summary": "词干 + -고 있어요 表示动作正在进行，相当于汉语的“正在……（呢）”：지금 밥을 먹고 있어요（我正在吃饭）。它也可以描述工作、学习等持续一段时间的活动。",
+    "pattern": [
+     "词干 + 고 있어요：자고 있어요、비가 오고 있어요",
+     "过去时：공부하고 있었어요（当时正在学习）",
+     "敬语：하고 계세요"
+    ],
+    "body": [
+     "现在时 먹어요 本身就可以表示“在吃”，而 -고 있다 则强调动作正在进行中：동생은 지금 자고 있어요（弟弟（妹妹）现在正在睡觉），무엇을 하고 있어요?（你在做什么？）。它也能描述一段时间内持续进行的活动：요즘 한국어를 배우고 있어요（我最近在学韩语）。",
+     "用过去时可以为另一件事提供背景，相当于“……的时候正在……”：전화가 왔을 때 샤워하고 있었어요（电话打来的时候，我正在洗澡）。说长辈时用 계시다：할머니는 주무시고 계세요。和穿戴类动词连用时，-고 있다 描述某人身上穿戴着什么，类似汉语的“着”：안경을 쓰고 있어요（她戴着眼镜）。"
+    ],
+    "examples": [
+     {
+      "id": "l2-go-itda-1",
+      "text": "지금 밥을 먹고 있어요.",
+      "reading": "지금 바블 먹꼬 이써요.",
+      "translation": "我正在吃饭。",
+      "focus": "먹고",
+      "distractors": [
+       "먹어",
+       "먹는"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-go-itda-2",
+      "text": "동생은 자고 있어요.",
+      "reading": "동생은 자고 이써요.",
+      "translation": "弟弟（妹妹）正在睡觉。",
+      "focus": "있어요",
+      "distractors": [
+       "이에요",
+       "해요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-go-itda-3",
+      "text": "요즘 한국어를 배우고 있어요.",
+      "reading": "요즘 한구거를 배우고 이써요.",
+      "translation": "我最近在学韩语。",
+      "focus": "배우고",
+      "distractors": [
+       "배워",
+       "배운"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-go-itda-4",
+      "text": "전화가 왔을 때 샤워하고 있었어요.",
+      "reading": "전화가 와쓸 때 샤워하고 이써써요.",
+      "translation": "电话打来的时候，我正在洗澡。",
+      "focus": "있었어요",
+      "distractors": [
+       "있어요었",
+       "이었어요"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-go-itda-5",
+      "text": "할머니는 주무시고 계세요.",
+      "translation": "奶奶正在睡觉。",
+      "focus": "계세요",
+      "distractors": [
+       "있어요세",
+       "있으세요"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 19,
+   "label": "Honorific -(으)시-",
+   "lesson": {
+    "id": "l2-honorific-si",
+    "level": "level-2",
+    "title": "表示尊敬：敬语词尾 -(으)시-",
+    "summary": "在词干后加 -(으)시-，表示对动作发出者（如老师、父母、顾客）的尊敬：선생님이 오세요（老师来了）。词干以元音结尾用 -시-，以辅音结尾用 -으시-。",
+    "pattern": [
+     "现在时：가세요、읽으세요（-(으)시 + 어요）",
+     "过去时：가셨어요、읽으셨어요",
+     "正式体：가십니다、계십니다"
+    ],
+    "body": [
+     "韩语把对主语的尊敬直接体现在动词里。汉语主要靠“您”或“光临”“用餐”之类的词来表示尊敬，动词本身不变；韩语则在词干后加 -시-（元音结尾）或 -으시-（辅音结尾）：아버지가 신문을 읽으세요（父亲在看报纸），사장님이 어제 오셨어요（老板昨天来了）。在해요体中，-시 + 어요 缩合为 -세요，过去时是 -셨어요，正式体是 -십니다。说自己时绝对不能用。",
+     "敬语针对的是动作的发出者，而不是听话人：即使在和朋友聊天，说到老师时也要用。以ㄹ结尾的词干遇到 -시- 时，ㄹ会脱落：사시다（住，敬语），아세요（您知道）。礼貌地询问对方的情况时也要用它：어디 사세요?（您住在哪儿？），뭐 하세요?（您是做什么的？）。有些动词另有专门的敬语词（见下一课）。"
+    ],
+    "examples": [
+     {
+      "id": "l2-honorific-si-1",
+      "text": "아버지가 신문을 읽으세요.",
+      "reading": "아버지가 신무늘 일그세요.",
+      "translation": "父亲在看报纸。",
+      "focus": "읽으세요",
+      "distractors": [
+       "읽세요",
+       "읽어요세"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-honorific-si-2",
+      "text": "사장님이 어제 오셨어요.",
+      "reading": "사장니미 어제 오셔써요.",
+      "translation": "老板昨天来了。",
+      "focus": "오셨어요",
+      "distractors": [
+       "오시었어요요",
+       "왔으셨어요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-honorific-si-3",
+      "text": "어디 사세요?",
+      "translation": "您住在哪儿？",
+      "focus": "사세요",
+      "distractors": [
+       "살으세요",
+       "살세요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-honorific-si-4",
+      "text": "선생님은 지금 수업 중이십니다.",
+      "reading": "선생니믄 지금 수업 쭝이심니다.",
+      "translation": "老师现在正在上课。",
+      "focus": "중이십니다",
+      "distractors": [
+       "중입니다시",
+       "중이세요습"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-honorific-si-5",
+      "text": "저는 학생이에요.",
+      "reading": "저는 학쌩이에요.",
+      "translation": "我是学生。",
+      "focus": "학생이에요",
+      "distractors": [
+       "학생이세요",
+       "학생이십니다"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 20,
+   "label": "Honorific words",
+   "lesson": {
+    "id": "l2-honorific-words",
+    "level": "level-2",
+    "title": "专用敬语词：께서、드시다、계시다、주무시다",
+    "summary": "有些动词、名词和助词有专门的敬语形式：먹다 → 드시다，있다 → 계시다，자다 → 주무시다，이/가 → 께서，집 → 댁，나이 → 연세，이름 → 성함。",
+    "pattern": [
+     "动词：드시다（吃）、계시다（在、待）、주무시다（睡）、말씀하시다",
+     "助词：께서（主语）、께（给、向）",
+     "名词：댁、연세、성함、생신、분（位、人）"
+    ],
+    "body": [
+     "少数常用词光加 -(으)시- 还不够，要换成专门的敬语词：할머니께서 진지를 드세요（奶奶在用餐），아버지는 집에 계세요（父亲在家），안녕히 주무세요（晚安，对长辈说）。께서 代替主格助词 이/가，用于受尊敬的主语；께 代替 에게。注意 있다 有两种敬语：表示人在某处时用 계시다，表示拥有某物时用 있으시다：시간 있으세요?（您有时间吗？）。",
+     "谦语则是降低自己：저（我）、드리다（给地位高的人，代替 주다）、여쭙다（请教、询问）、뵙다（拜见地位高的人）。这和汉语的“贵姓”“高寿”“府上”与“请教”“拜见”的用法很相似。礼貌的提问常用敬语名词：성함이 어떻게 되세요?（请问您叫什么名字？），연세가 어떻게 되세요?（您多大年纪了？对长辈说）。"
+    ],
+    "examples": [
+     {
+      "id": "l2-honorific-words-1",
+      "text": "할머니께서 진지를 드세요.",
+      "translation": "奶奶在用餐。",
+      "focus": "할머니께서",
+      "distractors": [
+       "할머니가께서",
+       "할머니께가"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-honorific-words-2",
+      "text": "아버지는 지금 집에 계세요.",
+      "reading": "아버지는 지금 지베 게세요.",
+      "translation": "父亲现在在家。",
+      "focus": "계세요",
+      "distractors": [
+       "있으세요",
+       "있어요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-honorific-words-3",
+      "text": "안녕히 주무세요.",
+      "translation": "晚安（对长辈说）。",
+      "focus": "주무세요",
+      "distractors": [
+       "자세요",
+       "잘 자요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-honorific-words-4",
+      "text": "성함이 어떻게 되세요?",
+      "reading": "성하미 어떠케 되세요?",
+      "translation": "请问您叫什么名字？",
+      "focus": "성함이",
+      "distractors": [
+       "이름이세요",
+       "성함을"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-honorific-words-5",
+      "text": "선생님께 선물을 드렸어요.",
+      "reading": "선생님께 선무를 드려써요.",
+      "translation": "我送了老师一份礼物。",
+      "focus": "드렸어요",
+      "distractors": [
+       "줬어요",
+       "주셨어요"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-honorific-words-6",
+      "text": "시간 있으세요?",
+      "reading": "시간 이쓰세요?",
+      "translation": "您有时间吗？",
+      "focus": "있으세요",
+      "distractors": [
+       "계세요",
+       "있어요세"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "께서",
+     "주무시다"
+    ]
+   }
+  },
+  {
+   "row": 21,
+   "label": "In order to: -(으)려고",
+   "lesson": {
+    "id": "l2-ryeogo",
+    "level": "level-2",
+    "title": "为了、打算：-(으)려고 (하다)",
+    "summary": "-(으)려고 表示目的，相当于“为了”：한국어를 배우려고 학원에 다녀요（为了学韩语，我在上语言培训班）。后接 하다 表示“打算、准备”：내일 떠나려고 해요。",
+    "pattern": [
+     "词干（元音/ㄹ结尾）+ 려고：보려고、만들려고",
+     "词干（辅音结尾）+ 으려고：먹으려고、읽으려고",
+     "-(으)려고 해요：打算……；했어요：本来想……"
+    ],
+    "body": [
+     "-(으)려고 把目的和动作连接起来：살을 빼려고 매일 운동해요（为了减肥，我每天运动），친구에게 주려고 케이크를 샀어요（我买了蛋糕，想送给朋友）。前后两个分句的主语必须相同。元音或ㄹ结尾的词干后用 -려고，辅音结尾的用 -으려고。常见的错误是多加一个ㄹ：要写 가려고，不要写 갈려고。",
+     "-(으)려고 해요 表示打算：이번 여름에 한국에 가려고 해요（我打算今年夏天去韩国）。用过去时常表示本来想做却没做成，相当于“本来想……”：전화하려고 했어요（我本来想给你打电话的）。它后面不能接命令句或建议句；表示“去做某事”时，要用 -(으)러 加 가다/오다（见下一课）。"
+    ],
+    "examples": [
+     {
+      "id": "l2-ryeogo-1",
+      "text": "한국어를 배우려고 학원에 다녀요.",
+      "reading": "한구거를 배우려고 하궈네 다녀요.",
+      "translation": "为了学韩语，我在上语言培训班。",
+      "focus": "배우려고",
+      "distractors": [
+       "배워려고",
+       "배우으려고"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-ryeogo-2",
+      "text": "살을 빼려고 매일 운동해요.",
+      "reading": "사를 빼려고 매일 운동해요.",
+      "translation": "为了减肥，我每天运动。",
+      "focus": "빼려고",
+      "distractors": [
+       "빼으려고",
+       "빼러"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-ryeogo-3",
+      "text": "친구에게 주려고 케이크를 샀어요.",
+      "reading": "친구에게 주려고 케이크를 사써요.",
+      "translation": "我买了蛋糕，想送给朋友。",
+      "focus": "주려고",
+      "distractors": [
+       "줘려고",
+       "주으려고"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-ryeogo-4",
+      "text": "이번 여름에 한국에 가려고 해요.",
+      "reading": "이번 여르메 한구게 가려고 해요.",
+      "translation": "我打算今年夏天去韩国。",
+      "focus": "가려고",
+      "distractors": [
+       "가러",
+       "가으려고"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-ryeogo-5",
+      "text": "점심을 먹으려고 했어요.",
+      "reading": "점시믈 머그려고 해써요.",
+      "translation": "我本来想吃午饭的。",
+      "focus": "먹으려고",
+      "distractors": [
+       "먹려고",
+       "먹으러"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "-으려고"
+    ]
+   }
+  },
+  {
+   "row": 22,
+   "label": "Go to do: -(으)러 가다",
+   "lesson": {
+    "id": "l2-reo",
+    "level": "level-2",
+    "title": "去（来）做某事：-(으)러 가다/오다",
+    "summary": "词干 + -(으)러 + 가다/오다/다니다 说明去或来的目的：밥 먹으러 가요（我去吃饭）。它只能和表示移动的动词连用。",
+    "pattern": [
+     "词干（元音/ㄹ结尾）+ 러：보러、놀러",
+     "词干（辅音结尾）+ 으러：먹으러、찾으러",
+     "+ 가다、오다、다니다、나가다、들어오다"
+    ],
+    "body": [
+     "-(으)러 表示移动的目的，相当于汉语“去看电影”“来玩儿”这类连动结构中的“去/来 + 做某事”，只是韩语的语序是先说目的，再说“去/来”：영화 보러 가요（我去看电影），친구가 놀러 왔어요（朋友来玩儿了），책을 빌리러 도서관에 가요（我去图书馆借书）。元音或ㄹ结尾的词干后加 -러（놀다 → 놀러），辅音结尾的加 -으러。",
+     "和 -(으)려고 不同，它后面可以接建议句或命令句：같이 점심 먹으러 가요!（我们一起去吃午饭吧！）。它后面必须是表示移动的动词；其他动词要用 -(으)려고：한국어를 배우려고 책을 샀어요，而不能说 배우러 샀어요。"
+    ],
+    "examples": [
+     {
+      "id": "l2-reo-1",
+      "text": "영화 보러 가요.",
+      "translation": "我去看电影。",
+      "focus": "보러",
+      "distractors": [
+       "보으러",
+       "봐러"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-reo-2",
+      "text": "친구가 놀러 왔어요.",
+      "reading": "친구가 놀러 와써요.",
+      "translation": "朋友来玩儿了。",
+      "focus": "놀러",
+      "distractors": [
+       "놀으러",
+       "노러"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-reo-3",
+      "text": "책을 빌리러 도서관에 가요.",
+      "reading": "채글 빌리러 도서과네 가요.",
+      "translation": "我去图书馆借书。",
+      "focus": "빌리러",
+      "distractors": [
+       "빌려러",
+       "빌리으러"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-reo-4",
+      "text": "같이 점심 먹으러 가요!",
+      "reading": "가치 점심 머그러 가요!",
+      "translation": "我们一起去吃午饭吧！",
+      "focus": "먹으러",
+      "distractors": [
+       "먹러",
+       "먹으려고"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-reo-5",
+      "text": "한국어를 배우려고 책을 샀어요.",
+      "reading": "한구거를 배우려고 채글 사써요.",
+      "translation": "为了学韩语，我买了一本书。",
+      "focus": "배우려고",
+      "distractors": [
+       "배우러",
+       "배워러"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "-으러"
+    ]
+   }
+  },
+  {
+   "row": 23,
+   "label": "Shall we?: -(으)ㄹ까요?",
+   "lesson": {
+    "id": "l2-lkkayo",
+    "level": "level-2",
+    "title": "……好吗？会……吗？：-(으)ㄹ까요?",
+    "summary": "-(으)ㄹ까요? 可以表示提议（같이 갈까요? 我们一起去好吗？）、主动提出帮忙（제가 도와드릴까요? 要我帮您吗？）或表示猜测（내일 비가 올까요? 明天会下雨吗？）。",
+    "pattern": [
+     "词干（元音结尾）+ ㄹ까요：갈까요、마실까요",
+     "词干（辅音结尾）+ 을까요：먹을까요、앉을까요",
+     "ㄹ词干：만들까요"
+    ],
+    "body": [
+     "主语是“我们”或没有主语时，-(으)ㄹ까요? 表示委婉的提议或征求对方意见，相当于汉语的“……吧？”“……好吗？”：뭐 먹을까요?（我们吃什么呢？），커피 한잔할까요?（我们喝杯咖啡吧？）。主语是“我”时，表示主动提出帮忙，相当于“要我……吗？”：창문을 열까요?（要我开窗吗？）。常见的回答是 -아요/어요（네, 그래요）或 -(으)ㅂ시다。",
+     "主语是第三人称或某种情况时，表示“不知道会不会……”，请对方推测：그 사람이 올까요?（你觉得他会来吗？），이게 맞을까요?（这个会是对的吗？）。它的半语形式是 -(으)ㄹ까?。半语（반말）是对朋友、晚辈等关系亲近的人使用的非敬语说法。"
+    ],
+    "examples": [
+     {
+      "id": "l2-lkkayo-1",
+      "text": "같이 영화 볼까요?",
+      "reading": "가치 영화 볼까요?",
+      "translation": "我们一起看电影好吗？",
+      "focus": "볼까요",
+      "distractors": [
+       "봐까요",
+       "보을까요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-lkkayo-2",
+      "text": "뭐 먹을까요?",
+      "reading": "뭐 머글까요?",
+      "translation": "我们吃什么呢？",
+      "focus": "먹을까요",
+      "distractors": [
+       "먹ㄹ까요",
+       "먹어까요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-lkkayo-3",
+      "text": "제가 도와드릴까요?",
+      "translation": "要我帮您吗？",
+      "focus": "도와드릴까요",
+      "distractors": [
+       "도와드리을까요",
+       "도와드려까요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-lkkayo-4",
+      "text": "내일 비가 올까요?",
+      "translation": "你觉得明天会下雨吗？",
+      "focus": "올까요",
+      "distractors": [
+       "오을까요",
+       "와까요"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-lkkayo-5",
+      "text": "네, 같이 가요.",
+      "reading": "네, 가치 가요.",
+      "translation": "好，我们一起去吧。",
+      "focus": "가요",
+      "distractors": [
+       "갈까요",
+       "가읍시다"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "-을까"
+    ]
+   }
+  },
+  {
+   "row": 24,
+   "label": "Let's: -(으)ㅂ시다",
+   "lesson": {
+    "id": "l2-eupsida",
+    "level": "level-2",
+    "title": "……吧：-(으)ㅂ시다 和 -아요/어요",
+    "summary": "-(으)ㅂ시다 是正式场合中表示“……吧”的说法：갑시다（走吧），먹읍시다（吃吧）。在日常的礼貌口语中，해요 形式也能起同样的作用：같이 가요!",
+    "pattern": [
+     "词干（元音/ㄹ结尾）+ ㅂ시다：갑시다、만듭시다",
+     "词干（辅音结尾）+ 읍시다：먹읍시다、앉읍시다",
+     "日常礼貌说法：가요! 먹어요!；否定：-지 맙시다"
+    ],
+    "body": [
+     "-(으)ㅂ시다 用来提出包括说话人在内的建议，相当于“我们……吧”：자, 시작합시다（好，我们开始吧），여기에서 잠깐 쉽시다（我们在这儿歇一会儿吧）。它听起来像是带领一群人的人在说话，所以对明显比自己年长或地位高的人不够礼貌；对他们要说 -(으)시지요，或者用 -(으)ㄹ까요? 来提问。",
+     "朋友之间以及日常礼貌口语中，用降调、带邀请语气的해요形式才是最常用的“……吧”：우리 같이 가요!（我们一起去吧！）。以ㄹ结尾的词干，ㄹ会脱落（만들다 → 만듭시다）。“我们别……吧”用 -지 맙시다：늦지 맙시다。半语形式是 -자（后面的课会讲）。半语（반말）是对朋友、晚辈等关系亲近的人使用的非敬语说法。"
+    ],
+    "examples": [
+     {
+      "id": "l2-eupsida-1",
+      "text": "자, 시작합시다.",
+      "reading": "자, 시자캅씨다.",
+      "translation": "好，我们开始吧。",
+      "focus": "시작합시다",
+      "distractors": [
+       "시작하읍시다",
+       "시작해습시다"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-eupsida-2",
+      "text": "여기에서 잠깐 쉽시다.",
+      "reading": "여기에서 잠깐 쉽씨다.",
+      "translation": "我们在这儿歇一会儿吧。",
+      "focus": "쉽시다",
+      "distractors": [
+       "쉬읍시다",
+       "쉬어습시다"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-eupsida-3",
+      "text": "점심을 먹읍시다.",
+      "reading": "점시믈 머급씨다.",
+      "translation": "我们吃午饭吧。",
+      "focus": "먹읍시다",
+      "distractors": [
+       "먹ㅂ시다",
+       "먹어읍시다"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-eupsida-4",
+      "text": "우리 같이 가요!",
+      "reading": "우리 가치 가요!",
+      "translation": "我们一起去吧！",
+      "focus": "가요",
+      "distractors": [
+       "갑시다요",
+       "가읍시다"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-eupsida-5",
+      "text": "내일은 늦지 맙시다.",
+      "reading": "내이른 늗찌 맙씨다.",
+      "translation": "明天我们别迟到了。",
+      "focus": "맙시다",
+      "distractors": [
+       "않읍시다",
+       "못합시다"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "-읍시다"
+    ]
+   }
+  },
+  {
+   "row": 25,
+   "label": "Before and after: -기 전에, -(으)ㄴ 후에",
+   "lesson": {
+    "id": "l2-before-after",
+    "level": "level-2",
+    "title": "之前和之后：-기 전에、-(으)ㄴ 후에",
+    "summary": "词干 + -기 전에 表示“做……之前”：자기 전에（睡觉前）。词干 + -(으)ㄴ 후에（或 다음에）表示“做……之后”：먹은 후에（吃完以后）。接名词时：수업 전에、식사 후에。",
+    "pattern": [
+     "词干 + 기 전에：가기 전에、먹기 전에",
+     "词干（元音/ㄹ结尾）+ ㄴ 후에，（辅音结尾）+ 은 후에：끝난 후에、먹은 후에",
+     "名词 + 전에 / 후에：회의 전에、일주일 후에"
+    ],
+    "body": [
+     "-기 전에 可以接在任何词干后面：자기 전에 이를 닦아요（我睡觉前刷牙），한국에 오기 전에 한국어를 공부했어요（来韩国之前，我学过韩语）。전에 前面的动词永远不用过去时，时态由主句的动词来表示，这一点和汉语“来韩国之前”中“来”不变的情况相同。",
+     "-(으)ㄴ 후에 使用过去时的定语形式（冠形词形）：元音或ㄹ结尾的词干加 -ㄴ（본 후에、만든 후에），辅音结尾的加 -은（먹은 후에）。다음에 和 뒤에 意思相同：수업이 끝난 다음에 만나요（下课以后见吧）。前面是名词时，直接加 전에 或 후에：식사 후에（饭后），3년 전에（三年前）。"
+    ],
+    "examples": [
+     {
+      "id": "l2-before-after-1",
+      "text": "자기 전에 이를 닦아요.",
+      "reading": "자기 저네 이를 다까요.",
+      "translation": "我睡觉前刷牙。",
+      "focus": "자기",
+      "distractors": [
+       "잤기",
+       "자는"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-before-after-2",
+      "text": "한국에 오기 전에 한국어를 공부했어요.",
+      "reading": "한구게 오기 저네 한구거를 공부해써요.",
+      "translation": "来韩国之前，我学过韩语。",
+      "focus": "오기",
+      "distractors": [
+       "왔기",
+       "온"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-before-after-3",
+      "text": "밥을 먹은 후에 산책해요.",
+      "reading": "바블 머근 후에 산채캐요.",
+      "translation": "我吃完饭以后去散步。",
+      "focus": "먹은",
+      "distractors": [
+       "먹는",
+       "먹기"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-before-after-4",
+      "text": "수업이 끝난 다음에 만나요.",
+      "reading": "수어비 끈난 다으메 만나요.",
+      "translation": "下课以后见吧。",
+      "focus": "끝난",
+      "distractors": [
+       "끝나는",
+       "끝날"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-before-after-5",
+      "text": "3년 전에 서울에 왔어요.",
+      "reading": "삼년 저네 서우레 와써요.",
+      "translation": "我三年前来到了首尔。",
+      "focus": "전에",
+      "distractors": [
+       "후에",
+       "동안"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,1508 @@
+{
+  "level": {
+    "id": "a2"
+  },
+  "rows": [
+    {
+      "row": 1,
+      "label": "過去進行形：I was working",
+      "lesson": {
+        "id": "a2-past-continuous",
+        "level": "a2",
+        "title": "過去進行形：I was working",
+        "summary": "過去進行形（was/were＋-ing）は、過去のある時点でちょうど進行中だった動作を表します：At eight I was having dinner. 過去形と組み合わせると、進行中の動作が何かに中断されたことを示します：I was cooking when the phone rang.",
+        "pattern": [
+          "I / he / she / it was + -ing；you / we / they were + -ing",
+          "否定：wasn't / weren't + -ing、疑問：Was she working? Were you sleeping?",
+          "I was cooking（背景）when the phone rang（短い出来事）."
+        ],
+        "body": [
+          "過去進行形は、wasまたはwereと動詞の-ing形で作ります：I was working（働いているところでした）、they were sleeping（彼らは眠っていました）。主語がI、he、she、itならwas、you、we、theyならwereです。否定はwasn'tまたはweren'tです：I wasn't listening（そのとき聞いていませんでした）。疑問文では主語とwas/wereの順番が入れ替わります：What were you doing at ten last night?（昨日の夜10時に何をしていましたか？）。過去のある時点で何かが進行中だったと言いたいときは、この形を使わなければなりません：At eight o'clock I was having dinner（8時には夕食を食べているところでした）。一方、I had dinner at eight（8時に夕食を食べました）は、8時に食事を始めたという意味になります。",
+          "日本語の「～ていた」は過去進行形とよく対応しますが、いつも同じではありません。「窓が開いていた」「結婚していた」のように、動作の結果の状態を表す「～ていた」もあるからです。また、know（知っている）、like（好きだ）、want（ほしい）のような状態を表す動詞は、ふつう-ing形にしません：I knew the answer（答えを知っていました）が正しく、I was knowing the answerとは言いません。日本語で「知っていた」と言うからといって、進行形にしないように注意しましょう。",
+          "過去進行形は、過去形（I cooked、the phone rang）といっしょによく使われます。すでに続いていた長い動作は過去進行形、それを中断した短い出来事は過去形です：I was cooking when the phone rang（料理をしていたら、電話が鳴りました）。when（～したとき）のあとにはふつう短い出来事が過去形で、while（～している間に）のあとには長い動作が過去進行形で来ます：While we were walking home, it started to rain（家に歩いて帰る途中で、雨が降り出しました）。日本語の「雨が降り出した」にはitにあたる言葉はいりませんが、英語では主語のitが必要です。I cooked when the phone rangと言うと、電話が鳴ってから料理を始めたように聞こえます。",
+          "物語では、過去進行形が本題の前の背景や場面を描きます：The sun was shining and the children were playing in the garden（日が照っていて、子どもたちは庭で遊んでいました）。そのあと話は過去形で進みます：Suddenly a dog ran into the garden（突然、犬が庭に駆け込んできました）。"
+        ],
+        "examples": [
+          {
+            "id": "a2-past-continuous-1",
+            "text": "At eight o'clock I was having dinner with my family.",
+            "translation": "8時には、家族と夕食を食べているところでした。",
+            "focus": "was having",
+            "distractors": [
+              "were having",
+              "was have",
+              "am having"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-past-continuous-2",
+            "text": "I was cooking when the phone rang.",
+            "translation": "料理をしていたら、電話が鳴りました。",
+            "focus": "rang",
+            "distractors": [
+              "ringed",
+              "rings",
+              "has rung"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-past-continuous-3",
+            "text": "While we were walking home, it started to rain.",
+            "translation": "家に歩いて帰る途中で、雨が降り出しました。",
+            "focus": "were walking",
+            "distractors": [
+              "was walking",
+              "are walking",
+              "have walked"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-past-continuous-4",
+            "text": "What were you doing at ten last night?",
+            "translation": "昨日の夜10時に何をしていましたか？",
+            "focus": "were you doing",
+            "distractors": [
+              "was you doing",
+              "you were doing",
+              "are you doing"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-past-continuous-5",
+            "text": "Sorry, I wasn't listening. Can you say that again?",
+            "translation": "ごめん、聞いていなかった。もう一度言ってくれる？",
+            "focus": "wasn't listening",
+            "distractors": [
+              "weren't listening",
+              "wasn't listen",
+              "not was listening"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-past-continuous-6",
+            "text": "The sun was shining and the children were playing in the garden.",
+            "translation": "日が照っていて、子どもたちは庭で遊んでいました。",
+            "focus": "were playing",
+            "distractors": [
+              "was playing",
+              "were play",
+              "are playing"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-past-continuous-7",
+            "text": "Were you working yesterday afternoon?",
+            "translation": "昨日の午後は仕事をしていましたか？",
+            "focus": "Were",
+            "distractors": [
+              "Was",
+              "Did",
+              "Are"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "be",
+          "while",
+          "when"
+        ]
+      }
+    },
+    {
+      "row": 2,
+      "label": "現在完了形：I have seen",
+      "lesson": {
+        "id": "a2-present-perfect",
+        "level": "a2",
+        "title": "現在完了形：I have seen",
+        "summary": "現在完了形（have/has＋過去分詞）は、時を言わずに、これまでの人生で経験したことを表します：Have you ever been to Scotland? I've never eaten sushi. よく使う不規則動詞の過去分詞と、beenとgoneの違いも学びます。",
+        "pattern": [
+          "I / you / we / they have ('ve) + 過去分詞；he / she / it has ('s) + 過去分詞",
+          "Have you ever been to ...? I've never eaten ... She hasn't seen it.",
+          "He's been to Spain（行ったことがある、もう戻った）/ He's gone to Spain（行ってしまい、今そこにいる）"
+        ],
+        "body": [
+          "現在完了形は、haveまたはhasと過去分詞（動詞の3番目の形）で作ります：I have seen（見たことがあります、見ました）、she has worked（彼女は働きました）。主語がhe、she、itならhas、それ以外はhaveです。会話ではほとんどいつも短縮します：I've、you've、we've、they've、he's、she's、it's。否定はhaven'tとhasn'tです：I haven't done my homework（宿題をしていません）。注意：he'sはhe isのこともhe hasのこともあります。あとに続く動詞の形で見分けます：he's working（彼は今働いています）、he's worked（彼は働いたことがあります）。また、arriveのような移動の動詞でもhaveを使います：She has arrived（彼女は到着しました）が正しく、she is arrivedとは言いません。",
+          "規則動詞の過去分詞は、過去形と同じく-edで作ります：work、worked；play、played。よく使う不規則動詞は、3つの形をまとめて覚えるのがいちばんです：be、was/were、been（いる、ある）；do、did、done（する）；see、saw、seen（見る）；go、went、gone（行く）；make、made、made（作る）；write、wrote、written（書く）；eat、ate、eaten（食べる）。2番目の形（過去形）を使ってしまうのがよくある間違いです：I've never ate sushiは誤りで、I've never eaten sushi（寿司を一度も食べたことがありません）が正しい形です。",
+          "現在完了形は、それがいつだったかは問題にせず、今までの人生の経験を言うときに使います。日本語の「～たことがある」に近い使い方です。疑問文ではever（今までに）、否定にはnever（一度も～ない）がよく合います：Have you ever been to Scotland?（スコットランドに行ったことはありますか？）We've seen that film three times（その映画を3回見たことがあります）。neverはそれだけで否定なので、notはいりません。yesterday（昨日）やlast year（去年）のような終わった時を言うときは過去形を使います。これは次の課で学びます。",
+          "goの現在完了形には、意味の違う2つの形があります：goneと、beの過去分詞のbeenです。beenは、どこかに行って、もう戻ってきたことを表します：She's been to Spain（彼女はスペインに行ったことがあります）。goneは、行ってしまって、今もそこにいることを表します：She's gone to Spain. She'll be back next week（彼女はスペインに行っています。来週戻ってきます）。日本の学校で習う「have been to＝行ったことがある」「have gone to＝行ってしまった（今ここにいない）」と同じ区別です。ですから、旅行の経験を聞くときは、goneではなくHave you ever been to ...?を使います。"
+        ],
+        "examples": [
+          {
+            "id": "a2-present-perfect-1",
+            "text": "Have you ever been to Scotland?",
+            "translation": "スコットランドに行ったことはありますか？",
+            "focus": "been",
+            "distractors": [
+              "was",
+              "go",
+              "went"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-present-perfect-2",
+            "text": "I've never eaten sushi.",
+            "translation": "寿司を一度も食べたことがありません。",
+            "focus": "eaten",
+            "distractors": [
+              "ate",
+              "eat",
+              "eated"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-present-perfect-3",
+            "text": "She's gone to Spain. She'll be back next week.",
+            "translation": "彼女はスペインに行っています。来週戻ってきます。",
+            "focus": "gone",
+            "distractors": [
+              "been",
+              "went",
+              "go"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-present-perfect-4",
+            "text": "We've seen that film three times.",
+            "translation": "私たちはその映画を3回見たことがあります。",
+            "focus": "seen",
+            "distractors": [
+              "saw",
+              "see",
+              "seed"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-present-perfect-5",
+            "text": "My brother has written two books.",
+            "translation": "兄は本を2冊書いています。",
+            "focus": "has written",
+            "distractors": [
+              "have written",
+              "has wrote",
+              "is written"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-present-perfect-6",
+            "text": "I haven't done my homework.",
+            "translation": "宿題をしていません。",
+            "focus": "haven't done",
+            "distractors": [
+              "haven't did",
+              "hasn't done",
+              "don't have done"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-present-perfect-7",
+            "text": "They've made a cake for your birthday.",
+            "translation": "あなたの誕生日のために、彼らがケーキを作ってくれました。",
+            "focus": "made",
+            "distractors": [
+              "maked",
+              "make",
+              "makes"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "have",
+          "ever",
+          "never",
+          "be",
+          "go"
+        ]
+      }
+    },
+    {
+      "row": 3,
+      "label": "I have seenかI sawか",
+      "lesson": {
+        "id": "a2-perfect-or-past",
+        "level": "a2",
+        "title": "I have seenかI sawか：現在完了形と過去形",
+        "summary": "現在完了形は過去のことを今と結びつけ、終わった時を言いません（Have you ever met ...? So far we have had three tests）。終わった時を言うときや、whenの疑問文では過去形を使います：I saw Anna yesterday. When did you arrive?",
+        "pattern": [
+          "終わった時を言わない、今とつながる：Have you ever ...? I've lost my keys. so far this term",
+          "終わった時：I saw it yesterday / last week / in 2019 / two days ago. When did you ...?",
+          "誤り：I have seen him yesterday."
+        ],
+        "body": [
+          "日本語では「昨日アンナに会った」も「もうアンナに会った」も同じ「～た」で言えます。英語はここで2つの形を使い分けます。現在完了形は、終わった時を表す言葉といっしょには使えません。I have seen Anna yesterdayは誤りです。yesterday（昨日）、last week（先週）、in 2019（2019年に）、two days ago（2日前に）、at the weekend（週末に、もう終わった週末のこと。アメリカ英語ではon the weekend）のように、いつだったかを言うときは過去形にします：I saw Anna yesterday（昨日アンナに会いました）。when（いつ）の疑問文も、終わった時を尋ねるので同じです：When did you arrive?（いつ着いたんですか？）が正しく、When have you arrived?とは言いません。",
+          "現在完了形を使うのは、過去のことが今とつながっていて、終わった時を言わないときです。まず、今までの人生の経験です：Have you ever met a famous person?（有名人に会ったことはありますか？）。次に、今も影響が残っている結果です：I've lost my keys（鍵をなくしてしまいました。今も見つかっていません）。そして、today（今日）、this week（今週）、so far（これまでに）のように、まだ終わっていない期間です：So far we have had three tests this term（今学期はこれまでにテストが3回ありました）。",
+          "過去形は、終わった話や、もういない人やもうない物にも使います：Shakespeare wrote Hamlet（シェイクスピアは「ハムレット」を書きました）。シェイクスピアの人生はもう終わっているからです。会話は現在完了形で始まり、詳しい話になると過去形に変わることがよくあります：Have you ever been to Paris? Yes, we went there last summer（パリに行ったことはありますか？はい、去年の夏に行きました）。迷ったら、自分に聞いてみましょう。いつのことかを言っていますか。もう終わったことですか。それなら過去形です。今までのことを言っていますか。それなら現在完了形です。"
+        ],
+        "examples": [
+          {
+            "id": "a2-perfect-or-past-1",
+            "text": "I saw Anna yesterday.",
+            "translation": "昨日アンナに会いました。",
+            "focus": "saw",
+            "distractors": [
+              "have seen",
+              "see",
+              "am seeing"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-perfect-or-past-2",
+            "text": "When did you arrive?",
+            "translation": "いつ着いたんですか？",
+            "focus": "did you arrive",
+            "distractors": [
+              "have you arrived",
+              "you arrived",
+              "did you arrived"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-perfect-or-past-3",
+            "text": "Have you ever met a famous person?",
+            "translation": "有名人に会ったことはありますか？",
+            "focus": "Have",
+            "distractors": [
+              "Do",
+              "Are",
+              "Has"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-perfect-or-past-4",
+            "text": "We went to Paris last summer.",
+            "translation": "私たちは去年の夏にパリに行きました。",
+            "focus": "went",
+            "distractors": [
+              "have gone",
+              "have been",
+              "go"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-perfect-or-past-5",
+            "text": "Shakespeare wrote Hamlet.",
+            "translation": "シェイクスピアは「ハムレット」を書きました。",
+            "focus": "wrote",
+            "distractors": [
+              "has written",
+              "has wrote",
+              "was write"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-perfect-or-past-6",
+            "text": "So far we have had three tests this term.",
+            "translation": "今学期はこれまでにテストが3回ありました。",
+            "focus": "have had",
+            "distractors": [
+              "had",
+              "were having",
+              "has had"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-perfect-or-past-7",
+            "text": "Did you see the match last night?",
+            "translation": "昨日の夜、試合を見ましたか？",
+            "focus": "Did",
+            "distractors": [
+              "Have",
+              "Do",
+              "Has"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "yesterday",
+          "when",
+          "ever",
+          "last"
+        ]
+      }
+    },
+    {
+      "row": 4,
+      "label": "just、already、yet",
+      "lesson": {
+        "id": "a2-just-already-yet",
+        "level": "a2",
+        "title": "現在完了形とjust、already、yet",
+        "summary": "イギリス英語では、just（ちょうど今）、already（もう、すでに）、yet（もう、まだ～ない）は現在完了形といっしょに使います。justとalreadyはふつう過去分詞の前、yetは疑問文と否定文の文末に置きます：Have you eaten yet? I haven't finished yet. I still haven't ...",
+        "pattern": [
+          "I've just arrived. We've already booked.（haveと過去分詞の間）",
+          "Have you eaten yet? I haven't finished yet.（yetは文末）",
+          "I still haven't found it.（stillはhaven'tの前）"
+        ],
+        "body": [
+          "イギリス英語では、just、already、yetといっしょに現在完了形を使います。今までに起きたこと、または起きていないことを話しているからです。justは「ちょうど今、たった今」という意味です：I've just arrived at the station（ちょうど駅に着いたところです）。alreadyは「もう、すでに」で、思ったより早く起きたことを表します：We've already booked the tickets（チケットはもう予約してあります）。どちらもふつうhave/hasと過去分詞の間に置きます。alreadyは文末に来ることもあります：I've done it already（それはもうやりました）。アメリカ英語ではI just arrived、did you eat yet?のように過去形もよく使いますが、イギリス英語では現在完了形が標準です。",
+          "yetは疑問文と否定文で使い、文末に置きます。疑問文では「もう」の意味です：Have you eaten yet?（もう食べましたか？）。否定文ではhaven'tといっしょに「まだ～ない」の意味になります：I haven't finished yet（まだ終わっていません）。日本語でも「まだ食べなかった」ではなく「まだ食べていない」と言うように、英語も過去形ではなく現在完了形を使います。ここでよくある落とし穴があります。日本語の「もう」は、疑問文ではふつうyetで、alreadyではありません。疑問文のalreadyは驚きを表します：Have you already finished? That was quick!（え、もう終わったの？早いね！）。",
+          "still（まだ、いまだに）は否定文ではhaven'tやhasn'tの前に置き、とっくに起きているはずのことがまだ起きていないと強調します：I still haven't found my passport（パスポートがいまだに見つかりません）。比べてみましょう：I haven't found it yetは「まだ見つかっていない」という中立的な言い方で、I still haven't found itはいらいらしていたり心配していたりするように聞こえます。日本語の「まだ」はyetにもstillにもなるので、位置と気持ちで使い分けましょう。答えの文でもyetは文末です：Is Tom here? No, he hasn't arrived yet（トムはいますか？いいえ、まだ来ていません）。"
+        ],
+        "examples": [
+          {
+            "id": "a2-just-already-yet-1",
+            "text": "I've just arrived at the station.",
+            "translation": "ちょうど駅に着いたところです。",
+            "focus": "just",
+            "distractors": [
+              "yet",
+              "still",
+              "ever"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-just-already-yet-2",
+            "text": "Have you eaten yet?",
+            "translation": "もう食べましたか？",
+            "focus": "yet",
+            "distractors": [
+              "still",
+              "ever"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-just-already-yet-3",
+            "text": "I haven't finished yet.",
+            "translation": "まだ終わっていません。",
+            "focus": "yet",
+            "distractors": [
+              "already",
+              "still",
+              "since"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-just-already-yet-4",
+            "text": "We've already booked the tickets.",
+            "translation": "チケットはもう予約してあります。",
+            "focus": "already",
+            "distractors": [
+              "yet",
+              "still",
+              "ever"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-just-already-yet-5",
+            "text": "I still haven't found my passport.",
+            "translation": "パスポートがいまだに見つかりません。",
+            "focus": "still",
+            "distractors": [
+              "yet",
+              "already",
+              "since"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-just-already-yet-6",
+            "text": "Is Tom here? No, he hasn't arrived yet.",
+            "translation": "トムはいますか？いいえ、まだ来ていません。",
+            "focus": "hasn't arrived",
+            "distractors": [
+              "has arrived",
+              "hasn't arrive",
+              "isn't arrived"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-just-already-yet-7",
+            "text": "Have you already finished? That was quick!",
+            "translation": "え、もう終わったの？早いね！",
+            "focus": "already",
+            "distractors": [
+              "yet",
+              "still"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "just",
+          "already",
+          "yet",
+          "still"
+        ]
+      }
+    },
+    {
+      "row": 5,
+      "label": "for、since、How long have you...?",
+      "lesson": {
+        "id": "a2-for-since",
+        "level": "a2",
+        "title": "for、since、How long have you ...?",
+        "summary": "過去に始まって今も続いていることには、英語では現在形ではなく現在完了形を使います：I've lived here for three years / since 2021. forは期間の前、sinceは始まった時点の前に置きます。agoはいつ起きたかを表します。",
+        "pattern": [
+          "I've lived here for three years.（for＋期間）",
+          "I've lived here since 2021 / since I was a child.（since＋時点）",
+          "How long have you known her? / I met him ten years ago.（過去形）"
+        ],
+        "body": [
+          "日本語では「3年前からここに住んでいる」「2021年からここに住んでいる」と、「～ている」の現在の形で言います。英語ではこれを現在形では言えません：I live here since 2021は誤りです。過去に始まって今も続いている状態には、現在完了形が必要です：I've lived here for three years（ここに住んで3年になります）。現在形のI live hereは、今どこに住んでいるかを言うだけです。「あの時から今まで」というつながりは、英語では動詞の時制が表します。",
+          "日本語の「～から」「～間」にあたる語が2つあります。forは期間、つまり長さの前に置きます：for three years（3年間）、for two weeks（2週間）、for ages（ずっと長い間）。sinceは、始まった時点の前に置きます：since 2021（2021年から）、since Monday（月曜日から）、since last June（去年の6月から）、since I was a child（子どものころから）。「どのくらいの間？」ならfor、「いつから？」ならsinceです。「3年前から」は英語ではふつうfor three yearsと言います。長さを尋ねる疑問文はHow long have you ...?です：How long have you known her?（彼女とは知り合ってどのくらいですか？）が正しく、How long do you know her?とは言いません。日本語の「知っている」は「～ている」の形ですが、knowは状態を表す動詞なので-ing形にはしません（Are you knowing her?は誤り）。知り合ってから今まで続いている期間を尋ねるので、現在完了形のhave you knownを使います。",
+          "agoは別物です。時間の長さのあとに置いて、終わった出来事がいつ起きたかを、今から数えて「～前に」と表します。そのため過去形といっしょに使います：I met him ten years ago（10年前に彼と知り合いました）。比べてみましょう：I've known him for ten years（彼とは10年来の知り合いです）は今までの状態を表し、I met him ten years agoはそれが始まった時点を表します。forは否定文でも使えます：I haven't seen Mark for ages（マークにはずっと会っていません）。"
+        ],
+        "examples": [
+          {
+            "id": "a2-for-since-1",
+            "text": "I've lived here for three years.",
+            "translation": "ここに住んで3年になります。",
+            "focus": "for",
+            "distractors": [
+              "since",
+              "during",
+              "ago"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-for-since-2",
+            "text": "She's worked at the hospital since 2021.",
+            "translation": "彼女は2021年からその病院で働いています。",
+            "focus": "since",
+            "distractors": [
+              "for",
+              "from",
+              "ago"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-for-since-3",
+            "text": "How long have you known her?",
+            "translation": "彼女とは知り合ってどのくらいですか？",
+            "focus": "have you known",
+            "distractors": [
+              "do you know",
+              "are you knowing",
+              "you have known"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-for-since-4",
+            "text": "They have had their dog since Christmas.",
+            "translation": "彼らはクリスマスから犬を飼っています。",
+            "focus": "have had",
+            "distractors": [
+              "have",
+              "are having",
+              "had"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-for-since-5",
+            "text": "I met him ten years ago.",
+            "translation": "10年前に彼と知り合いました。",
+            "focus": "ago",
+            "distractors": [
+              "for",
+              "since"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-for-since-6",
+            "text": "I haven't seen Mark for ages.",
+            "translation": "マークにはずっと会っていません。",
+            "focus": "for",
+            "distractors": [
+              "since",
+              "ago",
+              "during"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-for-since-7",
+            "text": "I've lived in London since I was a child.",
+            "translation": "子どものころからロンドンに住んでいます。",
+            "focus": "I've lived",
+            "distractors": [
+              "I live",
+              "I'm living",
+              "I lived"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "for",
+          "since",
+          "ago",
+          "long"
+        ]
+      }
+    },
+    {
+      "row": 6,
+      "label": "going to：予定と予測",
+      "lesson": {
+        "id": "a2-going-to",
+        "level": "a2",
+        "title": "going to：予定と予測",
+        "summary": "be going to＋動詞の原形は、すでに決めている予定（I'm going to study medicine）と、今もう見えている根拠からの予測（Look at those clouds, it's going to rain）を表します。going to goは正しい英語です。gonnaは話し言葉でだけ聞く形です。",
+        "pattern": [
+          "am / is / are + going to + 動詞の原形：I'm going to study medicine.",
+          "否定：I'm not / she isn't / we aren't going to ...、疑問：Are you going to ...?",
+          "Look at those clouds. It's going to rain."
+        ],
+        "body": [
+          "going toは、主語に合ったbeの形（am、is、are）とgoing to、そして動詞の原形で作ります：I'm going to study medicine（医学を勉強するつもりです）。否定はWe aren't going to move house this year（今年は引っ越しません）、疑問文はAre you going to watch the match tonight?（今夜、試合を見るつもりですか？）です。toのあとはいつも原形で、-ing形にはしません：going to studyが正しく、going to studyingは誤りです。beも省略できません：I going toではなくI'm going toです。日本語では「勉強するつもりだ」と主語を言わなくても通じますが、英語ではいつも主語のIが必要です。",
+          "going toは、話す前にもう決めていた予定に使います：I've decided. I'm going to learn to drive（決めました。車の運転を習います）。日本語の「～するつもりだ」「～する予定だ」に近い表現です。また、今もう目に見える根拠がある予測にもgoing toを使います：Look at those clouds. It's going to rain（あの雲を見て。雨が降りそうだ）。日本語の「雨が降りそうだ」では「雨」が主語ですが、英語では天気を表すitを主語にします。Be careful! You're going to fall（気をつけて！転ぶよ）。",
+          "going to goは同じ語をくり返しているようですが、まったく自然な英語です：She's going to go to Italy in the summer（彼女は夏にイタリアに行く予定です）。ただし、確定した予定には現在進行形を使って、短くShe's going to Italy in the summerと言う人も多いです。gonnaはgoing toを速く発音した形で（I'm gonna call her）、映画や歌でよく聞きますが、ふつうの文章では書きません。"
+        ],
+        "examples": [
+          {
+            "id": "a2-going-to-1",
+            "text": "I'm going to study medicine next year.",
+            "translation": "来年、医学を勉強するつもりです。",
+            "focus": "going to study",
+            "distractors": [
+              "going study",
+              "going to studying",
+              "go to study"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-going-to-2",
+            "text": "Look at those clouds. It's going to rain.",
+            "translation": "あの雲を見て。雨が降りそうだ。",
+            "focus": "going to rain",
+            "distractors": [
+              "going to raining",
+              "going rain",
+              "go to rain"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-going-to-3",
+            "text": "Are you going to watch the match tonight?",
+            "translation": "今夜、試合を見るつもりですか？",
+            "focus": "going to watch",
+            "distractors": [
+              "going watch",
+              "go to watch",
+              "going to watched"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-going-to-4",
+            "text": "We aren't going to move house this year.",
+            "translation": "私たちは今年は引っ越しません。",
+            "focus": "aren't",
+            "distractors": [
+              "don't",
+              "isn't",
+              "won't"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-going-to-5",
+            "text": "She's going to go to Italy in the summer.",
+            "translation": "彼女は夏にイタリアに行く予定です。",
+            "focus": "going to go",
+            "distractors": [
+              "going go",
+              "going to going",
+              "go to go"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-going-to-6",
+            "text": "Be careful! You're going to fall.",
+            "translation": "気をつけて！転ぶよ。",
+            "focus": "going to fall",
+            "distractors": [
+              "going to falling",
+              "going fall",
+              "go to fall"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-going-to-7",
+            "text": "I've decided. I'm going to learn to drive.",
+            "translation": "決めました。車の運転を習います。",
+            "focus": "I'm going to learn",
+            "distractors": [
+              "I going to learn",
+              "I'm go to learn",
+              "I'm going learn"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "go",
+          "rain"
+        ]
+      }
+    },
+    {
+      "row": 7,
+      "label": "willとshall",
+      "lesson": {
+        "id": "a2-will",
+        "level": "a2",
+        "title": "willとshall：I'll help you、Shall I ...?",
+        "summary": "will（'ll）は、話しているその場で決めたこと（I'll take the green one）、申し出や約束（I'll phone you tomorrow）、自分の考えにもとづく予測（I think she'll win）を表します。Shall I ...?とShall we ...?は、イギリス英語の申し出と提案の言い方です。",
+        "pattern": [
+          "will ('ll) + 動詞の原形；否定はwon't + 動詞の原形",
+          "I'll take the green one. I think she'll win. He won't eat his vegetables.",
+          "Shall I open the window? Shall we go for a walk?"
+        ],
+        "body": [
+          "willはどの主語でも形が変わらず、動詞の原形の前に置きます：I will help、she will help。she willsとは言わず、will to helpのようにtoも入れません。会話ではほとんどいつも'llと短縮します：I'll、you'll、she'll、we'll。否定はwon't（will not）です：I won't tell anyone, I promise（誰にも言わないよ、約束する）。日本語の「～します」「～しよう」は、willにもgoing toにもなります。どちらを使うかは、いつ決めたかで変わります（次の段落）。",
+          "willは、話しているその場で決めたことに使います：The green one or the blue one? I'll take the green one（緑のと青いの、どちらにしますか？では、緑のにします）。前から決めていたなら、going toを使います（going toの課を見てください）。willは申し出や約束にも使います：I'll phone you tomorrow（明日電話するね）。また、自分の考えにもとづく予測にも、よくI think（～と思う）といっしょに使います：I think she'll win the race（彼女がレースに勝つと思います）。won'tは、誰かが何かをどうしてもしようとしないことも表します：He won't eat his vegetables（彼は野菜を食べようとしません）。",
+          "shallはイギリス英語で、主にIとweの疑問文で、何かを申し出たり提案したりするときに使います：Shall I open the window?（窓を開けましょうか？）Shall we go for a walk after lunch?（昼ご飯のあと、散歩に行きましょうか？）。日本語の「～しましょうか？」は両方にあたるので、だれがするかで使い分けます。「（私が）窓を開けましょうか？」と申し出るときはShall I ...?、「（いっしょに）散歩に行きましょうか？」「～しませんか？」と誘うときはShall we ...?です。アメリカ英語では、代わりにShould I ...?やDo you want me to ...?をよく使います。"
+        ],
+        "examples": [
+          {
+            "id": "a2-will-1",
+            "text": "The green one or the blue one? I'll take the green one.",
+            "translation": "緑のと青いの、どちらにしますか？では、緑のにします。",
+            "focus": "I'll take",
+            "distractors": [
+              "I will to take",
+              "I taking",
+              "I'll taking"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-will-2",
+            "text": "I won't tell anyone, I promise.",
+            "translation": "誰にも言わないよ、約束する。",
+            "focus": "won't",
+            "distractors": [
+              "willn't",
+              "not will",
+              "don't will"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-will-3",
+            "text": "I think she'll win the race.",
+            "translation": "彼女がレースに勝つと思います。",
+            "focus": "she'll win",
+            "distractors": [
+              "she will to win",
+              "she'll wins",
+              "she going to win"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-will-4",
+            "text": "Shall I make you a cup of tea?",
+            "translation": "紅茶を1杯いれましょうか？",
+            "focus": "Shall",
+            "distractors": [
+              "Let",
+              "Am"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-will-5",
+            "text": "Shall we go for a walk after lunch?",
+            "translation": "昼ご飯のあと、散歩に行きましょうか？",
+            "focus": "Shall we",
+            "distractors": [
+              "Shall us",
+              "Let we",
+              "Will we to"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-will-6",
+            "text": "I'll phone you tomorrow, I promise.",
+            "translation": "明日電話するね、約束する。",
+            "focus": "I'll phone",
+            "distractors": [
+              "I phone",
+              "I'm phone",
+              "I will phoning"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-will-7",
+            "text": "He won't eat his vegetables.",
+            "translation": "彼は野菜を食べようとしません。",
+            "focus": "won't",
+            "distractors": [
+              "willn't",
+              "not will",
+              "don't"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "will",
+          "shall",
+          "promise"
+        ]
+      }
+    },
+    {
+      "row": 8,
+      "label": "現在形・現在進行形で未来を表す",
+      "lesson": {
+        "id": "a2-future-present",
+        "level": "a2",
+        "title": "現在形・現在進行形で未来を表す：I'm meeting Tom、the train leaves",
+        "summary": "確定した約束は現在進行形（I'm meeting Tom on Friday）、時刻表や番組の予定は現在形（The train leaves at six）で表します。when、if、as soon as、before、afterで始まる時や条件の節では、willを使いません：When I get home, I'll call you.",
+        "pattern": [
+          "約束：I'm meeting Tom on Friday. 時刻表：The train leaves at six.",
+          "まとめ：going to＝予定、will＝その場の決定・意見・約束",
+          "When / If / As soon as / Before / After + 現在形、... will：When I get home, I'll call you."
+        ],
+        "body": [
+          "日時や場所が決まっている、ほかの人との確定した約束には、現在進行形（am/is/are＋-ing）を使います：I'm meeting Tom on Friday（金曜日にトムと会います）。We're flying to Rome on Saturday morning（土曜日の朝、飛行機でローマに行きます。チケットはもう取ってあります）。日本語では「会う」「行く」のように現在の形で未来を言いますが、英語でI meet Tom on Fridayと言うと不自然に聞こえます。",
+          "自分では変えられない時刻表、時間割、番組の予定には現在形を使います：The train leaves at six（電車は6時に出ます）。The film starts at half past eight（映画は8時半に始まります）。イギリスの日常会話では、短くhalf eightとも言います。これも8時半のことです。未来の言い方をまとめておきましょう。約束には現在進行形、時刻表には現在形、予定と目に見える根拠がある予測にはgoing to、その場で決めたこと、申し出、約束、意見にはwillを使います。",
+          "大事な規則があります。時や条件を表すwhen（～したら、～するとき）、if（もし～なら）、as soon as（～したらすぐに）、before（～する前に）、after（～したあとで）の節では、未来のことでも現在形を使います。willは主節にだけ置きます：When I get home, I'll call you（家に着いたら電話します）が正しく、when I will get homeとは言いません。同じように、If it rains tomorrow, we'll stay at home（明日雨が降ったら、家にいます）、I'll text you as soon as I arrive（着いたらすぐメッセージを送るね）となります。日本語の「着いたら」は過去の「～た」に似た形ですが、英語ではgotではなく現在形のgetです。"
+        ],
+        "examples": [
+          {
+            "id": "a2-future-present-1",
+            "text": "I'm meeting Tom on Friday.",
+            "translation": "金曜日にトムと会います。",
+            "focus": "I'm meeting",
+            "distractors": [
+              "I meet",
+              "I'm meet",
+              "I meeting"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-future-present-2",
+            "text": "The train leaves at six.",
+            "translation": "電車は6時に出ます。",
+            "focus": "leaves",
+            "distractors": [
+              "leave",
+              "will leaving",
+              "leaving"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-future-present-3",
+            "text": "When I get home, I'll call you.",
+            "translation": "家に着いたら電話します。",
+            "focus": "get",
+            "distractors": [
+              "will get",
+              "got",
+              "getting"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-future-present-4",
+            "text": "We're flying to Rome on Saturday morning.",
+            "translation": "土曜日の朝、飛行機でローマに行きます。",
+            "focus": "We're flying",
+            "distractors": [
+              "We flying",
+              "We're fly",
+              "We'll flying"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-future-present-5",
+            "text": "If it rains tomorrow, we'll stay at home.",
+            "translation": "明日雨が降ったら、家にいます。",
+            "focus": "rains",
+            "distractors": [
+              "will rain",
+              "rain",
+              "raining"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-future-present-6",
+            "text": "The film starts at half past eight.",
+            "translation": "映画は8時半に始まります。",
+            "focus": "starts",
+            "distractors": [
+              "start",
+              "is start",
+              "starting"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-future-present-7",
+            "text": "I'll text you as soon as I arrive.",
+            "translation": "着いたらすぐメッセージを送るね。",
+            "focus": "arrive",
+            "distractors": [
+              "will arrive",
+              "arrived",
+              "arriving"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "when",
+          "if",
+          "soon",
+          "before",
+          "after"
+        ]
+      }
+    },
+    {
+      "row": 9,
+      "label": "比較級：bigger、more expensive",
+      "lesson": {
+        "id": "a2-comparatives",
+        "level": "a2",
+        "title": "比較級：bigger、more expensive、as ... as",
+        "summary": "短い形容詞には-erをつけ（bigger、nicer、happier）、長い形容詞にはmoreを使います（more expensive）。better、worse、further/fartherは不規則です。比べる相手の前にはthanを置き（taller than me、than I am）、同じ程度はas ... as、それより劣ることはnot as ... asで表します。",
+        "pattern": [
+          "短い：tall, taller; big, bigger; nice, nicer; happy, happier. 長い：more expensive",
+          "good, better; bad, worse; far, further / farther. much / a bit + 比較級",
+          "taller than me / than I am; as heavy as; not as heavy as"
+        ],
+        "body": [
+          "日本語では「より高い」のように形容詞の形は変わりませんが、英語では形容詞そのものが比較級（比べる形）に変わります。1音節の形容詞には-erをつけます：tall、taller（背が高い、より背が高い）、cheap、cheaper（安い、より安い）。つづりが変わることもあります。-eで終わる語には-rだけをつけます：nice、nicer（すてきな、よりすてきな）。1つの母音字と1つの子音字で終わる語は、子音字を重ねます：big、bigger（大きい、より大きい）、hot、hotter（暑い、より暑い）。ただしcheap、cheaperやnew、newer（新しい、より新しい）は重ねません。-yで終わる2音節の形容詞は-ierになります：happy、happier（幸せな、より幸せな）、easy、easier。そのほかの2音節の形容詞の多くと、3音節以上の形容詞はすべてmoreを使います：more expensive（より高価な）、more interesting（よりおもしろい）。expensiverやmore expensiverという形はありません。",
+          "よく使う3つの形容詞は不規則です：good、better（よい、よりよい）、bad、worse（悪い、より悪い）、far、furtherまたはfarther（遠い、より遠い）。イギリス英語ではfurtherがふつうの形です。much（ずっと、ずいぶん）やa bit（少し）で意味を強めたり弱めたりできます：She feels much better now（彼女は今はずいぶん具合がよくなりました）。The flat is a bit smaller than our old one（そのアパートは前の家より少し狭いです）。flatはイギリス英語で集合住宅の1戸、つまり日本語の「マンション」や「アパート」の部屋のことです。英語のmansionは「大邸宅」なので注意しましょう。",
+          "日本語の「～より」はthanで、asやthenではありません。日本語では「兄は私より背が高い」と比べる相手が先に来ますが、英語ではthanと相手は比較級のあとです：My brother is taller than me（兄は私より背が高いです）。thenは「それから」という別の語なので、つづりに気をつけましょう。thanのあとには、ふつうの会話ではme、him、her、us、themのような目的格の代名詞か、taller than I amのような文の形が来ます。同じ程度は、as ... as（AはBと同じくらい～）で表します：Tom is as tall as his dad（トムはお父さんと同じくらい背が高いです）。否定はnot as ... as（AはBほど～ない）です：My bag isn't as heavy as yours（私のかばんはあなたのほど重くありません）。as heavy thanやheavier asはよくある間違いです。"
+        ],
+        "examples": [
+          {
+            "id": "a2-comparatives-1",
+            "text": "My brother is taller than me.",
+            "translation": "兄は私より背が高いです。",
+            "focus": "taller",
+            "distractors": [
+              "more tall",
+              "tall",
+              "tallest"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-comparatives-2",
+            "text": "This hotel is more expensive than the other one.",
+            "translation": "このホテルはもう一つのホテルより値段が高いです。",
+            "focus": "more expensive",
+            "distractors": [
+              "expensiver",
+              "most expensive",
+              "more expensiver"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-comparatives-3",
+            "text": "It's hotter today than yesterday.",
+            "translation": "今日は昨日より暑いです。",
+            "focus": "hotter",
+            "distractors": [
+              "hoter",
+              "more hot",
+              "hottest"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-comparatives-4",
+            "text": "She feels much better now.",
+            "translation": "彼女は今はずいぶん具合がよくなりました。",
+            "focus": "better",
+            "distractors": [
+              "gooder",
+              "more good",
+              "well"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-comparatives-5",
+            "text": "The flat is a bit smaller than our old one.",
+            "translation": "そのアパートは前の家より少し狭いです。",
+            "focus": "than",
+            "distractors": [
+              "as",
+              "then",
+              "like"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-comparatives-6",
+            "text": "My bag isn't as heavy as yours.",
+            "translation": "私のかばんはあなたのほど重くありません。",
+            "focus": "as heavy as",
+            "distractors": [
+              "as heavy than",
+              "so heavy like",
+              "heavier as"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-comparatives-7",
+            "text": "Is it further to Leeds or to York?",
+            "translation": "リーズとヨーク、どちらのほうが遠いですか？",
+            "focus": "further",
+            "distractors": [
+              "farer",
+              "more far",
+              "furthest"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-comparatives-8",
+            "text": "You're happier than you were last year.",
+            "translation": "あなたは去年より幸せですね。",
+            "focus": "happier",
+            "distractors": [
+              "happyer",
+              "happiest",
+              "more happier"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "than",
+          "more",
+          "good",
+          "bad",
+          "far",
+          "much"
+        ]
+      }
+    },
+    {
+      "row": 10,
+      "label": "最上級：the best、the most expensive",
+      "lesson": {
+        "id": "a2-superlatives",
+        "level": "a2",
+        "title": "最上級：the tallest、the most expensive、the best",
+        "summary": "最上級は、the＋-est（the tallest）かthe most（the most expensive）で作ります。the best、the worst、the furthestは不規則です。場所や集団にはin（the biggest city in the world）、それ以外にはよくofを使います（the youngest of the three）。the second biggestやthe best film I've ever seenも学びます。",
+        "pattern": [
+          "the tallest, the biggest, the happiest; the most expensive; the best, the worst, the furthest",
+          "in＋場所・集団：the best in the team、of＋数・期間：the youngest of the three",
+          "the second biggest; the best film I've ever seen"
+        ],
+        "body": [
+          "最上級（いちばん～）の作り方は比較級と同じです。短い形容詞には-estをつけ、長い形容詞にはmostを使います。どちらの前にもほとんどいつもtheを置きます。日本語の「いちばん」「最も」にはtheにあたる言葉がないので、忘れないようにしましょう。tall、the tallest（いちばん背が高い）、big、the biggest（子音字を重ねる）、happy、the happiest、expensive、the most expensive（いちばん高価な）。good、the best（いちばんよい）、bad、the worst（いちばん悪い）、far、the furthest（いちばん遠い。the farthestもありますが、イギリス英語ではfurthestがふつうです）は不規則です。expensivest、the most tall、the baddestのような形は誤りです。",
+          "最上級のあとには何が来るでしょうか。場所や集団にはinを使います：It's the tallest building in the city（それは町でいちばん高い建物です）、the biggest city in the world（世界でいちばん大きい都市）、the best player in the team（チームでいちばんうまい選手）。日本語の「世界で」「チームで」のように、場所や集団を表す「で」はinになります。数や期間にはofを使います：She was the youngest of the three sisters（彼女は3姉妹の中でいちばん年下でした）、the worst day of the year（1年でいちばんひどい日）。日本語ではどちらも「～の中で」「～で」と言えるので、場所・集団ならin、数・期間ならofと覚えましょう。",
+          "序数（second、thirdなど）を使うと、何番目かを言えます：Birmingham is the second biggest city in the UK（バーミンガムはイギリスで2番目に大きい都市です）。日本語の「2番目に大きい」はthe second biggestになります。最上級のあとには、ever（今までに）と現在完了形を使った文がよく続きます：That was the best film I've ever seen（あれは今まで見た中でいちばんいい映画でした）。英語では、日本語の「今まで見た中で」にあたる部分が名詞のあとに来ます。ここでのeverは「今までに」の意味で、neverは使えません。"
+        ],
+        "examples": [
+          {
+            "id": "a2-superlatives-1",
+            "text": "It's the tallest building in the city.",
+            "translation": "それは町でいちばん高い建物です。",
+            "focus": "tallest",
+            "distractors": [
+              "taller",
+              "most tall",
+              "tallst"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-superlatives-2",
+            "text": "This is the most expensive restaurant in town.",
+            "translation": "ここは町でいちばん値段が高いレストランです。",
+            "focus": "most expensive",
+            "distractors": [
+              "expensivest",
+              "more expensive",
+              "most expensivest"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-superlatives-3",
+            "text": "It's the biggest city in the world.",
+            "translation": "それは世界でいちばん大きい都市です。",
+            "focus": "in",
+            "distractors": [
+              "of",
+              "at"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-superlatives-4",
+            "text": "That was the best film I've ever seen.",
+            "translation": "あれは今まで見た中でいちばんいい映画でした。",
+            "focus": "ever",
+            "distractors": [
+              "never",
+              "still"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-superlatives-5",
+            "text": "Yesterday was the worst day of the year.",
+            "translation": "昨日は1年でいちばんひどい日でした。",
+            "focus": "worst",
+            "distractors": [
+              "baddest",
+              "worse",
+              "most bad"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-superlatives-6",
+            "text": "Birmingham is the second biggest city in the UK.",
+            "translation": "バーミンガムはイギリスで2番目に大きい都市です。",
+            "focus": "second biggest",
+            "distractors": [
+              "second bigger",
+              "biggest second",
+              "two biggest"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-superlatives-7",
+            "text": "Which is the furthest planet from the sun?",
+            "translation": "太陽からいちばん遠い惑星はどれですか？",
+            "focus": "furthest",
+            "distractors": [
+              "farest",
+              "further",
+              "most far"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-superlatives-8",
+            "text": "She was the youngest of the three sisters.",
+            "translation": "彼女は3姉妹の中でいちばん年下でした。",
+            "focus": "of",
+            "distractors": [
+              "in",
+              "from",
+              "than"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "most",
+          "good",
+          "bad",
+          "far",
+          "ever"
+        ]
+      }
+    }
+  ]
+}

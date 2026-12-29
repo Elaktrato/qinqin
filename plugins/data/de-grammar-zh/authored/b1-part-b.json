@@ -1,0 +1,1674 @@
+{
+  "level": {
+    "id": "b1"
+  },
+  "rows": [
+    {
+      "row": 14,
+      "label": "第二虚拟式过去时（hätte gemacht, wäre gegangen）",
+      "lesson": {
+        "id": "b1-konjunktiv-past",
+        "level": "b1",
+        "title": "第二虚拟式过去时：hätte gemacht, wäre gegangen",
+        "summary": "第二虚拟式过去时（hätte 或 wäre + 第二分词）表示过去本来可能发生、实际上却没有发生的事：后悔、错过的机会和过去的非现实条件。相当于汉语的“本来会……”“要是当时……就好了”。",
+        "pattern": [
+          "hätte + ... + Partizip II: Ich hätte das gemacht.",
+          "wäre + ... + Partizip II: Ich wäre gegangen.",
+          "Wenn ... Partizip II + wäre/hätte, hätte/wäre ... Partizip II"
+        ],
+        "body": [
+          "第二虚拟式（Konjunktiv II）的过去时用来说过去本来可能发生、但没有成为现实的动作。汉语没有专门的动词形式，靠“本来”“要是……就……”“早知道……”这样的词和语境来表达。德语则用一个明确的形式：Ich hätte dir gern geholfen 意思是“我本来很想帮你”，说话人想帮忙，但帮忙并没有发生。典型的场合有后悔、错过的机会、事后的建议（Was hättest du an meiner Stelle gemacht?）和过去的非现实条件。",
+          "它的构成和现在完成时（Perfekt）一样，只是助动词换成第二虚拟式：用 hätte 代替 habe 或 hat，用 wäre 代替 bin 或 ist。用 haben 还是 sein，规则和现在完成时相同：表示位置移动和状态变化的动词（gehen, kommen, fahren, einschlafen）以及 bleiben, sein, werden 用 wäre，其他大多数动词用 hätte。变位是 ich hätte, du hättest, er hätte, wir hätten, ihr hättet, sie hätten 和 ich wäre, du wärst, er wäre, wir wären, ihr wärt, sie wären。第二分词（Partizip II）放在句末，和现在完成时一样。这里不需要 würde：Ich würde geholfen haben 虽然存在，但很少用，也很别扭，日常德语说 Ich hätte geholfen。",
+          "在过去的非现实条件句里，前后两部分都用这个形式：Wenn du früher gekommen wärst, hättest du ihn gesehen（要是你早点来，就能见到他了）。wenn 从句里助动词放在最后，在分词后面。愿望和后悔常常以动词开头，并带 doch：Wärst du doch mitgekommen! 意思是“你当时要是跟我们一起去就好了！”中国学生常犯的错误是用直陈式（Indikativ，即普通的陈述形式：Ich habe dir geholfen），因为汉语加上“本来”“要是”就够了，动词不用变。德语必须把助动词换成 hätte 或 wäre，否则意思就成了“我帮了你”。hätte 和 wäre 在德语里是很普通的口语形式。",
+          "对比例句用的是普通的现在完成时直陈式：Leider habe ich den Zug verpasst（可惜我没赶上火车）。这件事真的发生了，所以不用虚拟式。比较 Ich habe den Zug verpasst（我没赶上火车，这是事实）和 Ich hätte den Zug fast verpasst（我差点没赶上火车，但其实赶上了）。记住：habe 和 bin 说的是发生了的事，hätte 和 wäre 说的是没有发生的事。"
+        ],
+        "examples": [
+          {
+            "id": "b1-konjunktiv-past-1",
+            "text": "Ich hätte dir gern geholfen.",
+            "translation": "我本来很乐意帮你的。",
+            "focus": "hätte",
+            "distractors": [
+              "wäre",
+              "würde",
+              "hättest"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-konjunktiv-past-2",
+            "text": "Wenn du früher gekommen wärst, hättest du ihn gesehen.",
+            "translation": "要是你早点来，就能见到他了。",
+            "focus": "wärst",
+            "distractors": [
+              "hättest",
+              "warst",
+              "würdest"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-konjunktiv-past-3",
+            "text": "Wir wären gern länger am Meer geblieben.",
+            "translation": "我们本来很想在海边多待一段时间。",
+            "focus": "wären",
+            "distractors": [
+              "hätten",
+              "würden",
+              "wärt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-konjunktiv-past-4",
+            "text": "Wärst du doch mitgekommen!",
+            "translation": "你当时要是跟我们一起去就好了！",
+            "focus": "Wärst",
+            "distractors": [
+              "Hättest",
+              "Würdest",
+              "Wäre"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-konjunktiv-past-5",
+            "text": "Was hättest du an meiner Stelle gemacht?",
+            "translation": "要是你处在我的位置，你当时会怎么做？",
+            "focus": "hättest",
+            "distractors": [
+              "wärst",
+              "würdest",
+              "hätte"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-konjunktiv-past-6",
+            "text": "Leider habe ich den Zug verpasst.",
+            "translation": "可惜我没赶上火车。",
+            "focus": "habe",
+            "distractors": [
+              "bin",
+              "hat",
+              "haben"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "haben",
+          "sein"
+        ]
+      }
+    },
+    {
+      "row": 15,
+      "label": "非现实条件句：Wenn ich Zeit hätte, würde ich ...",
+      "lesson": {
+        "id": "b1-irreal-condition",
+        "level": "b1",
+        "title": "非现实条件句：Wenn ich Zeit hätte, würde ich ...",
+        "summary": "现在的非现实条件句用第二虚拟式：wenn + hätte、wäre 或 könnte，主句用 würde + 不定式。相当于汉语的“要是我有时间（可惜没有），我就会看书”。",
+        "pattern": [
+          "Wenn + Subjekt + ... + hätte/wäre, würde + Subjekt + ... + Infinitiv",
+          "Hätte ich ..., würde ich ...（省略 wenn）",
+          "Ich würde ..., wenn ich ... hätte."
+        ],
+        "body": [
+          "非现实条件句说的是一个现在并不存在的情况：Wenn ich mehr Zeit hätte, würde ich öfter lesen 的意思是我其实没有时间。汉语用“要是……就……”或“如果……就……”，动词不变，“如果我有时间”既可以是真实的条件，也可以是不现实的条件，要靠语境判断。德语则用动词形式来区分：前后两部分都用第二虚拟式（Konjunktiv II）。haben, sein、情态动词和几个常用动词有自己的虚拟式形式（hätte, wäre, könnte, müsste, wüsste），其他动词用 würde + 句末的不定式：ich würde lesen, wir würden essen。",
+          "语序：wenn 从句的动词放在句末（wenn ich ein Auto hätte）。如果从句在前，整个从句占据第一位，所以逗号后面紧接着是主句的动词：Wenn Luka hier wäre, könnte er uns helfen。汉语说“要是卢卡在这儿，他就能帮我们”，主语在前；德语这里是动词在前。如果主句在前，语序正常：Ich würde dich abholen, wenn ich ein Auto hätte。也可以省略 wenn，把动词放到句首：Hätte ich Geld, würde ich eine Weltreise machen。这种说法很常见，也很自然，书面语里尤其多。",
+          "典型错误是一半用直陈式（Indikativ）：Wenn ich Zeit habe, würde ich ...；或者两半都用 würde：Wenn ich Zeit haben würde ...。后一种在口语里能听到，但标准德语在 wenn 从句里用 hätte 和 wäre，不用 würde haben 或 würde sein。还要注意 wurde（werden 的过去时）和 würde 的区别：只有带变音的 würde 才表示“会、就会”。",
+          "对比例句里的条件是真实的：Wenn ich morgen Zeit habe, komme ich vorbei（如果我明天有时间，就过来一趟）。这个情况是可能的、还没有定下来的，所以用直陈式。比较 Wenn ich Zeit hätte, würde ich vorbeikommen（要是我有时间就过来了，可惜没有）。汉语这两句都可以用“如果……就……”，德语却必须选对形式：可能实现的条件用直陈式，不现实的条件用第二虚拟式。"
+        ],
+        "examples": [
+          {
+            "id": "b1-irreal-condition-1",
+            "text": "Wenn ich mehr Zeit hätte, würde ich öfter lesen.",
+            "translation": "要是我有更多时间，我就会更常看书。",
+            "focus": "hätte",
+            "distractors": [
+              "habe",
+              "hatte",
+              "wäre"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-irreal-condition-2",
+            "text": "Wenn es nicht so kalt wäre, würden wir im Garten essen.",
+            "translation": "要是天没这么冷，我们就在花园里吃饭了。",
+            "focus": "würden",
+            "distractors": [
+              "werden",
+              "wurden",
+              "würde"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-irreal-condition-3",
+            "text": "Ich würde dich abholen, wenn ich ein Auto hätte.",
+            "translation": "要是我有车，我就去接你了。",
+            "focus": "würde",
+            "distractors": [
+              "werde",
+              "wurde",
+              "wäre"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-irreal-condition-4",
+            "text": "Wenn Luka hier wäre, könnte er uns helfen.",
+            "translation": "要是卢卡在这儿，他就能帮我们了。",
+            "focus": "wäre",
+            "distractors": [
+              "war",
+              "hätte",
+              "würde"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-irreal-condition-5",
+            "text": "Hätte ich Geld, würde ich eine Weltreise machen.",
+            "translation": "要是我有钱，我就去环游世界。",
+            "focus": "Hätte",
+            "distractors": [
+              "Habe",
+              "Wäre",
+              "Würde"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-irreal-condition-6",
+            "text": "Wenn ich morgen Zeit habe, komme ich vorbei.",
+            "translation": "如果我明天有时间，就过来一趟。",
+            "focus": "habe",
+            "distractors": [
+              "hätte",
+              "hat",
+              "bin"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "wenn",
+          "haben",
+          "sein",
+          "werden"
+        ]
+      }
+    },
+    {
+      "row": 16,
+      "label": "带固定介词的动词（warten auf, denken an, sich freuen auf/über）",
+      "lesson": {
+        "id": "b1-verbs-prepositions",
+        "level": "b1",
+        "title": "带固定介词的动词：warten auf, denken an, sich freuen auf/über",
+        "summary": "很多德语动词要求一个固定的介词和格。这个介词常常和汉语的说法对不上，所以要和动词一起记。",
+        "pattern": [
+          "warten auf + Akk., denken an + Akk., sich ärgern über + Akk.",
+          "sich freuen auf + Akk.（还没到来的事）/ über + Akk.（已经发生的事）",
+          "träumen von + Dat., teilnehmen an + Dat."
+        ],
+        "body": [
+          "有些动词和一个固定的介词搭配，这个介词失去了原来的意思：warten auf den Bus 里的 auf 并不是“在……上面”，而是“等”这个动词的一部分。汉语里对应的动词大多直接带宾语，不需要介词（等公交车、想着假期、梦想有一栋房子、参加德语班）。所以动词要和介词、格一起记：warten auf + 第四格（宾格，Akk.），denken an + 第四格，träumen von + 第三格（与格，Dat.），teilnehmen an + 第三格，sich interessieren für + 第四格，sich ärgern über + 第四格。",
+          "格由介词和动词决定。von, mit, bei 和 zu 总是要求第三格，für 总是要求第四格。an, auf, über, in 这些介词本来既可以接第三格也可以接第四格，但在这类固定搭配里不用问 wo 还是 wohin，而是跟着动词记住格：和动词搭配时，auf 和 über 几乎总是接第四格（warten auf den Bus, sprechen über das Wetter），an 则要看动词：denken an + 第四格，但 teilnehmen an + 第三格。介词短语一般放在句子中间靠后的位置，在分词、不定式或可分动词分出去的前缀前面：Wir nehmen morgen an einem Deutschkurs teil。",
+          "常见错误有：受英语 wait for 的影响说 Ich warte für den Bus，而不是 auf；想念一个人时说 Ich denke über dich（正确的是 an dich，denken über 指对某事有看法）；还有 Ich träume über ... 而不是 von。中国学生也容易照汉语“等公交车”直接加宾语，说成 Ich warte den Bus，这也是错的。最好把整个短语列成表来记：auf den Bus warten, an den Urlaub denken, von einem Haus träumen。",
+          "对比例句里，同一个动词 sich freuen 用了另一个介词。sich freuen auf 表示期待还没到来的事：Die Kinder freuen sich schon auf Weihnachten。sich freuen über 表示为已经发生或已经存在的事感到高兴：Ana hat sich sehr über dein Geschenk gefreut。汉语正好也有两种说法：“盼着、期待”对应 auf，“为……高兴”对应 über。"
+        ],
+        "examples": [
+          {
+            "id": "b1-verbs-prepositions-1",
+            "text": "Ich warte seit einer Stunde auf den Bus.",
+            "translation": "我已经等公交车等了一个小时了。",
+            "focus": "auf",
+            "distractors": [
+              "für",
+              "an",
+              "nach"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-verbs-prepositions-2",
+            "text": "Denkst du noch an unseren Urlaub?",
+            "translation": "你还想着我们的假期吗？",
+            "focus": "an",
+            "distractors": [
+              "auf",
+              "über",
+              "von"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-verbs-prepositions-3",
+            "text": "Die Kinder freuen sich schon auf Weihnachten.",
+            "translation": "孩子们已经在盼着过圣诞节了。",
+            "focus": "auf",
+            "distractors": [
+              "von",
+              "für",
+              "mit"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-verbs-prepositions-4",
+            "text": "Wir nehmen morgen an einem Deutschkurs teil.",
+            "translation": "我们明天参加一个德语班。",
+            "focus": "an",
+            "distractors": [
+              "in",
+              "auf",
+              "zu"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-verbs-prepositions-5",
+            "text": "Ich träume von einem eigenen Haus.",
+            "translation": "我梦想有一栋自己的房子。",
+            "focus": "von",
+            "distractors": [
+              "über",
+              "auf",
+              "an"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-verbs-prepositions-6",
+            "text": "Ana hat sich sehr über dein Geschenk gefreut.",
+            "translation": "安娜收到你的礼物非常高兴。",
+            "focus": "über",
+            "distractors": [
+              "an",
+              "für",
+              "von"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "warten",
+          "denken",
+          "freuen",
+          "teilnehmen",
+          "träumen",
+          "auf",
+          "an",
+          "über",
+          "von"
+        ]
+      }
+    },
+    {
+      "row": 17,
+      "label": "代副词：darauf, daran, worauf, woran",
+      "lesson": {
+        "id": "b1-da-wo-compounds",
+        "level": "b1",
+        "title": "代副词：darauf, daran, worauf, woran",
+        "summary": "带固定介词的动词指物时，不用“介词 + 代词”，而用 da(r) + 介词（darauf, daran）；问句里用 wo(r) + 介词（worauf, woran）。",
+        "pattern": [
+          "da + 介词：damit, dafür, davon；dar + 元音：darauf, daran, darüber",
+          "问句里用 wo(r) + 介词：womit, worauf, woran, worüber",
+          "指人：an ihn, auf sie；An wen? Auf wen?"
+        ],
+        "body": [
+          "动词要求固定介词（warten auf, denken an, sprechen über），而你不想再重复那个东西时，德语不说 auf es 或 an es，而是把介词和 da 连成一个词：darauf, daran, darüber, damit, dafür, davon。如果介词以元音开头，中间加一个 r：dar-auf, dar-an, dar-über。这类词叫代副词（Pronominaladverb）。汉语这里用“这件事”“它”“这个”（我很期待这件事，这个问题我们谈了很久），德语只用一个词：Ich freue mich darauf。普通的介词也一样：Kannst du damit das Brot schneiden?（用它）。",
+          "问到某个东西时，同样用 wo(r) + 介词：Worauf wartet ihr? Woran denkst du? Worüber sprecht ihr? Womit schreibst du? 汉语的疑问词留在原来的位置（你在想什么？），德语的疑问词必须放在句首，动词紧跟在后面。口语里也会听到 Auf was wartest du?，但标准语和书面语用 worauf。注意介词要和动词要求的介词一致：denken an 得出 daran 和 woran，warten auf 得出 darauf 和 worauf。",
+          "代副词一般放在句子中间靠后的位置，和它所代替的介词短语一样：Wir haben lange darüber gesprochen。为了强调，也可以放在句首：Darauf freue ich mich。常见错误是介词用错（用 daran 代替 darauf），因为汉语里都只是“这件事”，所以一定要先确认动词要求哪个介词。",
+          "对比例句说的是人，而 da- 和 wo- 形式不能用来指人。这时保留“介词 + 代词”：Mein Bruder wohnt in Kanada. Ich denke oft an ihn。问句是 An wen denkst du? 或 Auf wen wartest du? 记住：指物用 daran 和 woran，指人用 an ihn 和 an wen。"
+        ],
+        "examples": [
+          {
+            "id": "b1-da-wo-compounds-1",
+            "text": "Der Urlaub? Ich freue mich schon sehr darauf.",
+            "translation": "假期？我已经非常期待了。",
+            "focus": "darauf",
+            "distractors": [
+              "davon",
+              "dafür",
+              "damit"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-da-wo-compounds-2",
+            "text": "Woran denkst du gerade?",
+            "translation": "你现在在想什么？",
+            "focus": "Woran",
+            "distractors": [
+              "Worauf",
+              "Wovon",
+              "Womit"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-da-wo-compounds-3",
+            "text": "Worauf wartet ihr noch?",
+            "translation": "你们还在等什么？",
+            "focus": "Worauf",
+            "distractors": [
+              "Woran",
+              "Wofür",
+              "Worüber"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-da-wo-compounds-4",
+            "text": "Wir haben lange darüber gesprochen.",
+            "translation": "这件事我们谈了很久。",
+            "focus": "darüber",
+            "distractors": [
+              "daran",
+              "darauf",
+              "damit"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-da-wo-compounds-5",
+            "text": "Hier ist ein Messer. Kannst du damit das Brot schneiden?",
+            "translation": "这儿有把刀。你能用它切面包吗？",
+            "focus": "damit",
+            "distractors": [
+              "darauf",
+              "daran",
+              "davon"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-da-wo-compounds-6",
+            "text": "Mein Bruder wohnt in Kanada. Ich denke oft an ihn.",
+            "translation": "我哥哥住在加拿大。我常常想念他。",
+            "focus": "an ihn",
+            "distractors": [
+              "an ihm",
+              "an er",
+              "woran"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "darauf",
+          "daran",
+          "darüber",
+          "damit",
+          "worauf",
+          "woran"
+        ]
+      }
+    },
+    {
+      "row": 18,
+      "label": "lassen（让别人做、允许、留下）",
+      "lesson": {
+        "id": "b1-lassen",
+        "level": "b1",
+        "title": "动词 lassen：让别人做某事、允许、留下",
+        "summary": "lassen 加不定式表示让别人替你做某事（Ich lasse mein Auto reparieren），或者允许某人做某事。不带其他动词时，lassen 表示“留下、放着”。",
+        "pattern": [
+          "lassen + ... + Infinitiv（放在句末）：Ich lasse mein Auto reparieren.",
+          "jemanden etwas tun lassen: Sie lassen mich allein reisen.",
+          "lassen = 留下：Ich lasse den Hund zu Hause."
+        ],
+        "body": [
+          "动词 lassen 有三个主要意思。第一，让别人做某事：Ich lasse mein Auto reparieren 意思是车由修车师傅修，不是说话人自己修，汉语说“我把车送去修”或“我找人修车”。第二，让、允许：Meine Eltern lassen mich nicht allein reisen（我父母不让我一个人旅行）。第三，不带其他动词时，lassen 表示“留下、放着”：Heute lasse ich den Hund zu Hause。",
+          "lassen 是不规则动词：ich lasse, du lässt, er lässt, wir lassen, ihr lasst, sie lassen；命令式是 lass!, lasst! 和 lassen Sie!。在前两个意思里，lassen 的用法像情态动词：另一个动词用不带 zu 的不定式，放在句末。做事或被允许做事的人用第四格（宾格），比如 lassen mich；说到身体和衣服时，常常还要加一个第三格（与格）的反身代词：Lässt du dir die Haare schneiden?",
+          "汉语说“我去剪头发了”“我修车去了”，不用说明大家也知道是理发师剪、修车厂修。如果照直说成 Ich schneide mir die Haare 或 Ich repariere mein Auto，德国人会按字面理解：你自己给自己剪头发，自己动手修车。只要活儿是别人干的，就要用 lassen。Lass mich in Ruhe!（别烦我！）和 Lass das!（别这样！）在日常口语里非常常用。",
+          "对比例句里没有 lassen，因为活儿是说话人自己干的：Ich repariere mein Fahrrad selbst。selbst（自己）更强调了这一点。比较 Ich lasse mein Fahrrad reparieren（别人帮我修自行车）和 Ich repariere mein Fahrrad selbst（我亲自修自行车）。"
+        ],
+        "examples": [
+          {
+            "id": "b1-lassen-1",
+            "text": "Ich lasse mein Auto in der Werkstatt reparieren.",
+            "translation": "我把车送到修车厂去修。",
+            "focus": "lasse",
+            "distractors": [
+              "lässt",
+              "habe",
+              "bin"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-lassen-2",
+            "text": "Lässt du dir die Haare schneiden?",
+            "translation": "你要去剪头发吗？",
+            "focus": "Lässt",
+            "distractors": [
+              "Lasst",
+              "Lasse",
+              "Hast"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-lassen-3",
+            "text": "Meine Eltern lassen mich nicht allein reisen.",
+            "translation": "我父母不让我一个人去旅行。",
+            "focus": "lassen",
+            "distractors": [
+              "lässt",
+              "lasst",
+              "sind"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-lassen-4",
+            "text": "Lass mich in Ruhe!",
+            "translation": "别烦我！",
+            "focus": "Lass",
+            "distractors": [
+              "Lässt",
+              "Lassen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-lassen-5",
+            "text": "Heute lasse ich den Hund zu Hause.",
+            "translation": "今天我把狗留在家里。",
+            "focus": "lasse",
+            "distractors": [
+              "lässt",
+              "lassen",
+              "bleibe"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-lassen-6",
+            "text": "Ich repariere mein Fahrrad selbst.",
+            "translation": "我自己修自行车。",
+            "focus": "repariere",
+            "distractors": [
+              "lasse",
+              "reparierst",
+              "reparieren"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "lassen"
+        ]
+      }
+    },
+    {
+      "row": 19,
+      "label": "名词弱变化（der Junge, den Jungen, dem Kunden）",
+      "lesson": {
+        "id": "b1-n-declension",
+        "level": "b1",
+        "title": "名词弱变化：der Junge, den Jungen, dem Kunden",
+        "summary": "一小部分阳性名词除了单数第一格（主格）以外，在其他格里都加词尾 -n 或 -en：der Junge, den Jungen, dem Jungen, des Jungen。",
+        "pattern": [
+          "der Junge – den Jungen – dem Jungen – des Jungen",
+          "der Student – den Studenten – dem Studenten – des Studenten",
+          "der Herr – den Herrn – dem Herrn – des Herrn"
+        ],
+        "body": [
+          "大多数阳性名词在单数第四格（宾格）和第三格（与格）里只有冠词变化，第二格（属格）加 -s 或 -es：der Mann, den Mann, dem Mann, des Mannes。但有一组阳性名词在单数第四格、第三格和第二格里都要加词尾 -n 或 -en，这叫名词弱变化（n-Deklination）。汉语名词根本没有格的变化，所以这个词尾很容易忘；好在三个格的词尾都一样。",
+          "哪些名词属于这一类？第一，以 -e 结尾、表示人和动物的阳性名词：der Junge, der Kunde, der Kollege, der Neffe, der Löwe，还有表示民族的名词：der Chinese, der Franzose。第二，表示人（以及个别动物）、以 -ent, -ant, -ist, -at 和 -oge 结尾的外来阳性名词：der Student, der Präsident, der Polizist, der Soldat, der Biologe。第三，几个短名词：der Mensch, der Herr, der Nachbar, der Bauer。Herr 在单数里只加 -n（den Herrn, dem Herrn），复数是 die Herren。这些名词的复数都以 -n 或 -en 结尾：die Jungen, die Kunden, die Studenten。",
+          "有几个名词在第二格里还要再加 -s：der Name, den Namen, dem Namen, des Namens；der Gedanke 和 der Glaube 也是这样。称呼和写信时注意 Herrn：Sehr geehrter Herr Müller，但 Ich habe mit Herrn Müller gesprochen。典型错误是 Ich kenne den neuen Kollege 或 mit dem Student；德国人能听懂，但听起来是错的。",
+          "对比例句里名词是单数第一格（主格），没有词尾：Der Junge spielt im Garten。只有名词用在别的格里时，才出现 -n：Ich sehe den Jungen, Ich gebe dem Jungen den Ball。所以先确定格，再确定词尾。"
+        ],
+        "examples": [
+          {
+            "id": "b1-n-declension-1",
+            "text": "Kennst du den neuen Kollegen?",
+            "translation": "你认识那位新同事吗？",
+            "focus": "Kollegen",
+            "distractors": [
+              "Kollege",
+              "Kolleges",
+              "Kollegens"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-n-declension-2",
+            "text": "Die Verkäuferin hilft dem Kunden.",
+            "translation": "女售货员在帮顾客。",
+            "focus": "Kunden",
+            "distractors": [
+              "Kunde",
+              "Kundes",
+              "Kundem"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-n-declension-3",
+            "text": "Ich habe gestern einen Studenten aus Zagreb kennengelernt.",
+            "translation": "我昨天认识了一个从萨格勒布来的大学生。",
+            "focus": "Studenten",
+            "distractors": [
+              "Student",
+              "Studentes",
+              "Studentem"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-n-declension-4",
+            "text": "Das ist das Fahrrad des Jungen.",
+            "translation": "这是那个男孩的自行车。",
+            "focus": "Jungen",
+            "distractors": [
+              "Junge",
+              "Junges",
+              "Jungens"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-n-declension-5",
+            "text": "Wir haben mit Herrn Müller gesprochen.",
+            "translation": "我们和米勒先生谈过了。",
+            "focus": "Herrn",
+            "distractors": [
+              "Herr",
+              "Herren",
+              "Herrem"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-n-declension-6",
+            "text": "Der Junge spielt im Garten.",
+            "translation": "男孩在花园里玩。",
+            "focus": "Junge",
+            "distractors": [
+              "Jungen",
+              "Junges",
+              "Jung"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "Junge",
+          "Kunde",
+          "Kollege",
+          "Student",
+          "Herr",
+          "Mensch"
+        ]
+      }
+    },
+    {
+      "row": 20,
+      "label": "形容词名词化（der Deutsche, ein Deutscher, die Bekannte）",
+      "lesson": {
+        "id": "b1-adjective-nouns",
+        "level": "b1",
+        "title": "形容词名词化：der Deutsche, ein Deutscher, die Bekannte",
+        "summary": "有些形容词和分词可以当名词用（der Kranke, die Bekannte, die Erwachsenen）。它们首字母大写，但按形容词变化，词尾取决于前面的冠词。",
+        "pattern": [
+          "der Deutsche / ein Deutscher; die Deutsche / eine Deutsche",
+          "die Deutschen / Deutsche（无冠词）",
+          "dem Bekannten, einem Bekannten, mit Bekannten"
+        ],
+        "body": [
+          "形容词和分词可以变成表示人的名词：deutsch 变成 der Deutsche（德国男人），krank 变成 der Kranke（病人），bekannt 变成 der Bekannte 和 die Bekannte（熟人），verwandt 变成 der Verwandte（亲戚），erwachsen 变成 der Erwachsene（成年人）。汉语也能用“的”把形容词当名词用（有钱的、生病的），所以这个思路并不陌生。在德语里这个词变成了名词，所以首字母大写，但仍然保留形容词词尾。阳性指男人，阴性指女人，中性指抽象的东西：das Gute（好的东西），das Neue（新的东西）。",
+          "词尾和名词前面的形容词词尾一样。带定冠词：der Deutsche, die Deutsche, den Deutschen, dem Deutschen，复数 die Deutschen。带不定冠词：ein Deutscher, eine Deutsche, einen Deutschen, einem Deutschen。不带冠词：Deutscher, Deutsche，复数 Deutsche。所以同一个词有不同的形式：Er ist Deutscher，但 Er ist der Deutsche aus dem Kurs。alle 后面的词尾是 -en：alle Erwachsenen。",
+          "最常见的错误是不管冠词是什么都用同一个词尾，例如 ein Deutsche 而不是 ein Deutscher，或者 eine Bekannter 而不是 eine Bekannte。一个好办法是在心里补上一个名词：ein deutscher Mann, eine bekannte Frau, einem verwandten Menschen；把名词去掉以后，词尾不变。der Beamte（公务员）也是这样：ein Beamter；阴性形式 die Beamtin 是例外，词尾是 -in。",
+          "对比例句里 krank 是普通形容词，放在名词 Mann 前面，所以小写：Der kranke Mann wartet beim Arzt。名词去掉以后，形容词就变成名词，首字母大写：Der Kranke wartet beim Arzt。两种情况下词尾一样，只是大小写不同。"
+        ],
+        "examples": [
+          {
+            "id": "b1-adjective-nouns-1",
+            "text": "Im Zug habe ich einen Deutschen kennengelernt.",
+            "translation": "我在火车上认识了一个德国人。",
+            "focus": "Deutschen",
+            "distractors": [
+              "Deutscher",
+              "Deutsche",
+              "Deutsches"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-adjective-nouns-2",
+            "text": "Der Kranke muss im Bett bleiben.",
+            "translation": "病人必须卧床休息。",
+            "focus": "Kranke",
+            "distractors": [
+              "Kranker",
+              "Kranken",
+              "Krankes"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-adjective-nouns-3",
+            "text": "Ivana ist eine Bekannte von mir.",
+            "translation": "伊万娜是我的一个熟人。",
+            "focus": "Bekannte",
+            "distractors": [
+              "Bekannter",
+              "Bekannten",
+              "Bekanntes"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-adjective-nouns-4",
+            "text": "Ich habe gestern mit einem Verwandten telefoniert.",
+            "translation": "我昨天和一个亲戚通了电话。",
+            "focus": "Verwandten",
+            "distractors": [
+              "Verwandter",
+              "Verwandte",
+              "Verwandtem"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-adjective-nouns-5",
+            "text": "Alle Erwachsenen zahlen zehn Euro.",
+            "translation": "所有成年人付十欧元。",
+            "focus": "Erwachsenen",
+            "distractors": [
+              "Erwachsene",
+              "Erwachsener",
+              "Erwachsenes"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-adjective-nouns-6",
+            "text": "Der kranke Mann wartet beim Arzt.",
+            "translation": "那个生病的男人在诊所里等着看病。",
+            "focus": "kranke",
+            "distractors": [
+              "Kranke",
+              "kranken",
+              "kranker"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "Deutsche",
+          "Kranke",
+          "Bekannte",
+          "Verwandte",
+          "Erwachsene"
+        ]
+      }
+    },
+    {
+      "row": 21,
+      "label": "je ... desto/umso",
+      "lesson": {
+        "id": "b1-je-desto",
+        "level": "b1",
+        "title": "je ... desto/umso：越……越……",
+        "summary": "je ... desto（或 umso）把两个变化连在一起：一方增加，另一方也随之增加或减少。相当于汉语的“越……越……”，两部分都用比较级。",
+        "pattern": [
+          "Je + Komparativ + ... + Verb（放在句末），",
+          "desto/umso + Komparativ + Verb + Subjekt ...",
+          "Je mehr du übst, desto besser sprichst du."
+        ],
+        "body": [
+          "je ... desto 表示两件事一起变化：Je mehr du übst, desto besser sprichst du（你练得越多，说得越好）。汉语的“越……越……”意思几乎一样，但汉语的形容词本身不变，德语两部分都必须用比较级（Komparativ）：mehr, besser。desto 也可以换成 umso，意思相同。",
+          "注意语序。带 je 的第一部分是从句：比较级（连同属于它的词）紧跟在 je 后面，动词放在句末：je mehr du übst, je länger ich in Berlin lebe。第二部分是主句：desto 或 umso 加比较级占第一位，接着马上是动词，然后才是主语：desto besser sprichst du, umso ruhiger ist er。汉语两部分都是主语在前（你练得越多，说得越好），所以中国学生常说 desto besser du sprichst，或者在第一部分把动词放在第二位（je mehr übst du），这两种都是错的。",
+          "比较级照常构成：mehr, weniger, besser, älter, früher, teurer（teuer 去掉一个 e），höher（hoch 去掉 c）。比较级也可以修饰名词：desto weniger Verkehr。注意两部分都要用比较级，不能用原级或最高级。",
+          "对比例句里没有“一起变化”，只是一个普通的条件：Wenn ich viel übe, spreche ich besser（如果我多练习，就说得更好）。这句话并没有说每多练一小时就进步更多。je 只和比较级连用，第二部分一定要有 desto 或 umso，而 wenn 可以引导任何条件。"
+        ],
+        "examples": [
+          {
+            "id": "b1-je-desto-1",
+            "text": "Je mehr du übst, desto besser sprichst du.",
+            "translation": "你练得越多，说得越好。",
+            "focus": "desto",
+            "distractors": [
+              "dann",
+              "so",
+              "als"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-je-desto-2",
+            "text": "Je älter er wird, umso ruhiger ist er.",
+            "translation": "他年纪越大，就越沉稳。",
+            "focus": "umso",
+            "distractors": [
+              "als",
+              "dann",
+              "wie"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-je-desto-3",
+            "text": "Je früher wir losfahren, desto weniger Verkehr gibt es.",
+            "translation": "我们出发得越早，路上的车就越少。",
+            "focus": "Je",
+            "distractors": [
+              "Wenn",
+              "Als",
+              "Wie"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-je-desto-4",
+            "text": "Je länger ich in Berlin lebe, desto besser gefällt mir die Stadt.",
+            "translation": "我在柏林住得越久，就越喜欢这座城市。",
+            "focus": "besser",
+            "distractors": [
+              "gut",
+              "am besten",
+              "gute"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-je-desto-5",
+            "text": "Je teurer das Hotel ist, desto höher sind die Erwartungen.",
+            "translation": "酒店越贵，人们的期望就越高。",
+            "focus": "teurer",
+            "distractors": [
+              "teuer",
+              "teuerste",
+              "am teuersten"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-je-desto-6",
+            "text": "Wenn ich viel übe, spreche ich besser.",
+            "translation": "如果我多练习，就说得更好。",
+            "focus": "Wenn",
+            "distractors": [
+              "Je",
+              "Als",
+              "Desto"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "je",
+          "desto",
+          "umso"
+        ]
+      }
+    },
+    {
+      "row": 22,
+      "label": "nicht brauchen ... zu（不必）和 nur brauchen ... zu（只需）",
+      "lesson": {
+        "id": "b1-brauchen-zu",
+        "level": "b1",
+        "title": "nicht brauchen ... zu 和 nur brauchen ... zu",
+        "summary": "nicht brauchen + zu + 不定式表示某事没有必要（不用、不必），nur brauchen + zu 表示只需要做这件事（只要……就行）。它可以代替 nicht müssen 和 nur müssen。",
+        "pattern": [
+          "nicht/kein ... brauchen + zu + Infinitiv = 不必",
+          "nur ... brauchen + zu + Infinitiv = 只需",
+          "Du brauchst nicht zu kommen. = Du musst nicht kommen."
+        ],
+        "body": [
+          "某事没有必要时，德语可以说 nicht müssen，也可以说 nicht brauchen zu：Du brauchst morgen nicht zu kommen 和 Du musst morgen nicht kommen 意思一样（你明天不用来）。这和汉语的“不需要”“不必”很接近，brauchen 本来就是“需要”的意思。加上 nur 就是“只需”：Du brauchst mich nur anzurufen（你只要给我打个电话就行）。没有 nicht, kein, nur 或类似的词（erst, bloß, kaum）时，标准德语不用这个结构；表示义务要用 müssen：Du musst kommen。",
+          "brauchen 是规则动词（ich brauche, du brauchst, er braucht, wir brauchen, ihr braucht），另一个动词用带 zu 的不定式，放在句末。可分动词的 zu 放在中间：anzurufen, mitzubringen, aufzuräumen。否定也可以用 kein：Ihr braucht keine Angst zu haben。注意：müssen 后面从来不加 zu（Du musst nicht kommen），而这个意思的 brauchen 后面要加。",
+          "口语里德国人常常省略 zu（Du brauchst nicht kommen），这时 brauchen 听起来像情态动词。但在书面语和标准语里还是要写 zu。常见错误是把两个动词混在一起：Du musst nicht zu kommen。记住这一对：musst 不带 zu，brauchst 带 zu。另外 nicht müssen 是“不必”，不是“不许”；表示禁止要用 nicht dürfen。",
+          "对比例句里 brauchen 是本义“需要某物”，后面接第四格（宾格）名词，不带 zu，也没有不定式：Ich brauche einen neuen Laptop。这个意思在肯定句里也能用，不需要 nicht 或 nur；而带 zu 的 brauchen 一定要有否定词或 nur。"
+        ],
+        "examples": [
+          {
+            "id": "b1-brauchen-zu-1",
+            "text": "Du brauchst morgen nicht zu kommen.",
+            "translation": "你明天不用来。",
+            "focus": "brauchst",
+            "distractors": [
+              "musst",
+              "brauchen",
+              "braucht"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-brauchen-zu-2",
+            "text": "Ihr braucht keine Angst zu haben.",
+            "translation": "你们不用害怕。",
+            "focus": "zu",
+            "distractors": [
+              "um",
+              "zum",
+              "für"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-brauchen-zu-3",
+            "text": "Sie brauchen hier nur zu unterschreiben.",
+            "translation": "您只需要在这里签个字。",
+            "focus": "brauchen",
+            "distractors": [
+              "müssen",
+              "brauchst",
+              "sollen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-brauchen-zu-4",
+            "text": "Du brauchst mich nur anzurufen.",
+            "translation": "你只要给我打个电话就行。",
+            "focus": "anzurufen",
+            "distractors": [
+              "zu anrufen",
+              "angerufen",
+              "anrufst"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-brauchen-zu-5",
+            "text": "Wir brauchen heute nicht zu arbeiten.",
+            "translation": "我们今天不用上班。",
+            "focus": "brauchen",
+            "distractors": [
+              "müssen",
+              "braucht",
+              "brauche"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-brauchen-zu-6",
+            "text": "Ich brauche einen neuen Laptop.",
+            "translation": "我需要一台新的笔记本电脑。",
+            "focus": "brauche",
+            "distractors": [
+              "brauchst",
+              "muss",
+              "brauchen"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "brauchen",
+          "zu",
+          "nicht",
+          "nur"
+        ]
+      }
+    },
+    {
+      "row": 23,
+      "label": "否定之后用 sondern 还是 aber",
+      "lesson": {
+        "id": "b1-sondern-aber",
+        "level": "b1",
+        "title": "否定之后：sondern 还是 aber",
+        "summary": "在 nicht 或 kein 后面，sondern 纠正被否定的内容（不是这个，而是那个），aber 则补充一个尽管有否定也成立的内容（不……，但是……）。",
+        "pattern": [
+          "nicht/kein ..., sondern ... = 不是……，而是……",
+          "nicht/kein ..., aber ... = 不……，但是……",
+          "sondern, aber：不改变后面的语序"
+        ],
+        "body": [
+          "汉语区分“而是”和“但是”，德语也有同样的一对。sondern 只用在否定（nicht, kein, nie）之后，用另一个内容替换被否定的部分：Das ist kein Tee, sondern Kaffee（这不是茶，而是咖啡）。Marko kommt nicht heute, sondern morgen（马尔科不是今天来，而是明天来）。sondern 后面的内容取代了被否定的内容。",
+          "aber 不纠正，而是补充一个对比：第一句话仍然成立，第二句话和它形成反差。快速判断：汉语能说“而是”的地方，德语用 sondern；只能说“但是”“可是”的地方，用 aber。很多中国学生先学了英语，英语一个 but 两种情况都能用，所以容易什么都用 aber，说出 Das ist kein Tee, aber Kaffee 这样的错句。",
+          "sondern 和 aber 作为连词放在分句前面，和 und, oder 一样，不改变后面的语序：..., aber ich bin glücklich。aber 也可以放在句子中间（Ich bin aber glücklich，不过我很幸福），sondern 不行。主语相同时可以省略：Wir fahren nicht mit dem Auto, sondern nehmen den Zug。重复的部分常常全部省略：Sie wohnt nicht in Zagreb, sondern in Split。sondern 和 aber 前面一定要加逗号。nicht nur ..., sondern auch 另有一课专门讲。",
+          "对比例句里没有纠正什么，所以用 aber：Ich habe nicht viel Geld, aber ich bin glücklich（我钱不多，但我很幸福）。钱和幸福并不互相替代，两句话都成立，所以这里用 sondern 是错的。"
+        ],
+        "examples": [
+          {
+            "id": "b1-sondern-aber-1",
+            "text": "Das ist kein Tee, sondern Kaffee.",
+            "translation": "这不是茶，而是咖啡。",
+            "focus": "sondern",
+            "distractors": [
+              "aber",
+              "oder",
+              "denn"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-sondern-aber-2",
+            "text": "Marko kommt nicht heute, sondern morgen.",
+            "translation": "马尔科不是今天来，而是明天来。",
+            "focus": "sondern",
+            "distractors": [
+              "denn",
+              "und",
+              "oder"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-sondern-aber-3",
+            "text": "Wir fahren nicht mit dem Auto, sondern nehmen den Zug.",
+            "translation": "我们不开车去，而是坐火车。",
+            "focus": "sondern",
+            "distractors": [
+              "aber",
+              "denn",
+              "oder"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-sondern-aber-4",
+            "text": "Ich trinke keinen Alkohol, sondern nur Wasser.",
+            "translation": "我不喝酒，只喝水。",
+            "focus": "sondern",
+            "distractors": [
+              "aber",
+              "denn",
+              "als"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-sondern-aber-5",
+            "text": "Sie wohnt nicht in Zagreb, sondern in Split.",
+            "translation": "她不是住在萨格勒布，而是住在斯普利特。",
+            "focus": "sondern",
+            "distractors": [
+              "aber",
+              "oder",
+              "als"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-sondern-aber-6",
+            "text": "Ich habe nicht viel Geld, aber ich bin glücklich.",
+            "translation": "我钱不多，但我很幸福。",
+            "focus": "aber",
+            "distractors": [
+              "sondern",
+              "als",
+              "wie"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "sondern",
+          "aber"
+        ]
+      }
+    },
+    {
+      "row": 24,
+      "label": "indem（通过……方式）和 sodass / so ..., dass（结果）",
+      "lesson": {
+        "id": "b1-indem-sodass",
+        "level": "b1",
+        "title": "indem（通过……）和 sodass / so ..., dass（结果）",
+        "summary": "indem 说明通过什么方式达到某个目的（通过……）。sodass 和 so ..., dass 说明某件事带来什么结果（所以、……得……）。两者都引导从句，动词放在句末。",
+        "pattern": [
+          "..., indem + Subjekt + ... + Verb（放在句末）",
+          "..., sodass + Subjekt + ... + Verb（放在句末）",
+          "so + Adjektiv ..., dass + ... + Verb（放在句末）"
+        ],
+        "body": [
+          "indem 回答“怎么做、用什么方式”：Man lernt eine Sprache am besten, indem man viel spricht（学语言最好的办法是多说）。汉语用“通过……”“靠……”，后面可以直接跟动词短语（通过多说来学）；德语必须用完整的从句，有自己的主语和动词。两个分句的主语通常相同。indem 是从属连词，所以动词放在句末，现在完成时的助动词放在最后：indem er jeden Tag Podcasts gehört hat。",
+          "sodass（也写作 so dass）表示结果：Es hat stark geregnet, sodass das Spiel abgesagt wurde（雨下得很大，所以比赛取消了）。sodass 从句总是在主句后面。如果想强调程度有多高，就在主句的形容词或副词前加 so，再用 dass 引导从句：Der Kaffee war so heiß, dass ich ihn nicht trinken konnte。这和汉语的“……得……”“那么……以至于……”很像（咖啡烫得我没法喝）。",
+          "典型错误是表示方式时用 weil 代替 indem，以及用 sehr 代替 so：Der Kaffee war sehr heiß, dass ... 是错的，dass 前面必须有 so。两种从句里动词都放在句末：dass ich sofort eingeschlafen bin。",
+          "对比例句用的是 damit，它表示目的，不表示结果：Sprich bitte lauter, damit dich alle hören（请说大声点，好让大家都听见）。汉语的“为了”“好让”对应 damit，“所以”“以致”对应 sodass。damit 说的是某人想达到什么，sodass 说的是实际产生了什么结果。比较 Er sprach laut, damit ihn alle hörten（他想让大家都听见）和 Er sprach laut, sodass ihn alle hörten（大家真的都听见了）。"
+        ],
+        "examples": [
+          {
+            "id": "b1-indem-sodass-1",
+            "text": "Man lernt eine Sprache am besten, indem man viel spricht.",
+            "translation": "学语言最好的办法是多说。",
+            "focus": "indem",
+            "distractors": [
+              "ohne",
+              "um",
+              "als"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-indem-sodass-2",
+            "text": "Er hat sein Deutsch verbessert, indem er jeden Tag Podcasts gehört hat.",
+            "translation": "他通过每天听播客提高了德语水平。",
+            "focus": "indem",
+            "distractors": [
+              "um",
+              "ohne",
+              "statt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-indem-sodass-3",
+            "text": "Es hat stark geregnet, sodass das Spiel abgesagt wurde.",
+            "translation": "雨下得很大，所以比赛取消了。",
+            "focus": "sodass",
+            "distractors": [
+              "indem",
+              "um",
+              "ohne"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-indem-sodass-4",
+            "text": "Der Kaffee war so heiß, dass ich ihn nicht trinken konnte.",
+            "translation": "咖啡烫得我没法喝。",
+            "focus": "so",
+            "distractors": [
+              "zu",
+              "sehr",
+              "als"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-indem-sodass-5",
+            "text": "Ich war so müde, dass ich sofort eingeschlafen bin.",
+            "translation": "我累得马上就睡着了。",
+            "focus": "dass",
+            "distractors": [
+              "damit",
+              "als",
+              "indem"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-indem-sodass-6",
+            "text": "Sprich bitte lauter, damit dich alle hören.",
+            "translation": "请说大声点，好让大家都能听见。",
+            "focus": "damit",
+            "distractors": [
+              "indem",
+              "ohne",
+              "um"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "indem",
+          "sodass",
+          "so",
+          "dass"
+        ]
+      }
+    },
+    {
+      "row": 25,
+      "label": "相互关系：sich 和 einander（Wir treffen uns. Sie helfen einander.）",
+      "lesson": {
+        "id": "b1-reciprocal",
+        "level": "b1",
+        "title": "相互关系：sich 和 einander（Wir treffen uns. Sie helfen einander.）",
+        "summary": "两个或更多的人互相对对方做某事时，德语用复数反身代词（uns, euch, sich）或 einander，相当于汉语的“互相”“彼此”。",
+        "pattern": [
+          "wir ... uns / ihr ... euch / sie ... sich: Wir treffen uns.",
+          "einander = 互相：Sie helfen einander.",
+          "介词 + einander：miteinander, voneinander, aufeinander"
+        ],
+        "body": [
+          "相互动作是指主语里的人互相对对方做某事：Ana und Marko kennen sich（安娜和马尔科互相认识）。德语用复数反身代词来表示：wir 用 uns，ihr 用 euch，sie 和 Sie 用 sich。汉语常常什么都不加（我们每周五见面），或者用“互相”“彼此”，但德语一定要有这个代词：要说 Wir treffen uns，不能说 Wir treffen。代词要和主语的人称一致：Wir treffen uns, Habt ihr euch gestritten?",
+          "也可以不用反身代词，而用 einander（互相、彼此）。einander 没有变化，所有人称都一样：Die Geschwister helfen einander。它听起来有点书面，所以口语里更常用 sich 或 uns。但动词带介词时要用 einander，并和介词连成一个词：miteinander sprechen（互相交谈），voneinander lernen（互相学习），sich aufeinander verlassen（互相依靠）。汉语的“互相”放在动词前面，德语则把介词直接连在 einander 前面。",
+          "注意：sich einander 是错的，要么用 sich，要么用 einander。同样，想说“互相之间”时不要说 mit uns，要说 miteinander：Wir haben lange miteinander gesprochen。复数的 sich 有时既可以指“自己”，也可以指“互相”（Sie waschen sich）；如果一定要说清楚是相互的，就用 einander，或者加上 gegenseitig。",
+          "对比例句的主语只有一个人，所以 sich 不表示相互，而是普通的反身代词：Luka freut sich auf die Ferien。动词 sich freuen 总是带反身代词，这里不能用 einander。只有主语至少包括两个人时，才可能有“互相”的意思。"
+        ],
+        "examples": [
+          {
+            "id": "b1-reciprocal-1",
+            "text": "Wir treffen uns jeden Freitag im Café.",
+            "translation": "我们每周五在咖啡馆见面。",
+            "focus": "uns",
+            "distractors": [
+              "sich",
+              "euch",
+              "unser"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-reciprocal-2",
+            "text": "Ana und Marko kennen sich seit der Schule.",
+            "translation": "安娜和马尔科从上学时就认识了。",
+            "focus": "sich",
+            "distractors": [
+              "uns",
+              "euch",
+              "ihnen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-reciprocal-3",
+            "text": "Die Geschwister helfen einander bei den Hausaufgaben.",
+            "translation": "兄弟姐妹们互相帮着做作业。",
+            "focus": "einander",
+            "distractors": [
+              "sich einander",
+              "aufeinander",
+              "voneinander"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-reciprocal-4",
+            "text": "Wir haben lange miteinander gesprochen.",
+            "translation": "我们聊了很久。",
+            "focus": "miteinander",
+            "distractors": [
+              "mit sich",
+              "aufeinander"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-reciprocal-5",
+            "text": "Habt ihr euch gestern gestritten?",
+            "translation": "你们昨天吵架了吗？",
+            "focus": "euch",
+            "distractors": [
+              "sich",
+              "uns",
+              "einander"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-reciprocal-6",
+            "text": "Luka freut sich auf die Ferien.",
+            "translation": "卢卡盼着放假。",
+            "focus": "sich",
+            "distractors": [
+              "einander",
+              "ihn",
+              "mich"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "sich",
+          "einander",
+          "miteinander"
+        ]
+      }
+    },
+    {
+      "row": 26,
+      "label": "ohne ... zu 和 (an)statt ... zu",
+      "lesson": {
+        "id": "b1-statt-ohne-zu",
+        "level": "b1",
+        "title": "ohne ... zu 和 (an)statt ... zu",
+        "summary": "ohne ... zu 表示“没有做……”（Er ging, ohne sich zu verabschieden）。(an)statt ... zu 表示“不做……，而是……”（Statt zu lernen, hat er gespielt）。两种结构里带 zu 的不定式都放在最后。",
+        "pattern": [
+          "..., ohne + ... + zu + Infinitiv = 没有……（就）……",
+          "(An)statt + ... + zu + Infinitiv, ... = 不……，而是……",
+          "ohne dass / statt dass + 从句（主语不同）"
+        ],
+        "body": [
+          "ohne ... zu 表示预期的事情没有发生：Er ist gegangen, ohne sich zu verabschieden（他没有告别就走了）。anstatt ... zu 或者更短的 statt ... zu 表示某人没有做预期的事，而是做了别的事：Statt zu lernen, hat Jonas den ganzen Abend gespielt（约纳斯没有学习，而是玩了一整晚）。anstatt 和 statt 意思一样，statt 更短，也更常用。汉语的“没……就……”“不……而是……”可以直接接动词，德语要用带 zu 的不定式。",
+          "结构和 um ... zu 一样：ohne 或 statt 开头，其他词放在中间，带 zu 的不定式放在最后。可分动词的 zu 插在动词中间：ohne den Fernseher auszuschalten。这个结构没有自己的主语，做这个动作的是主句的主语。它可以放在主句后面，也可以放在前面；放在前面时，它占据第一位，逗号后面紧接着是动词：Anstatt den Bus zu nehmen, gehen wir zu Fuß。",
+          "常见错误是忘了 zu（ohne sich verabschieden 是错的），或者按汉语“没犯错误”的顺序把宾语放在不定式后面。正确的语序是 ohne + 宾语 + zu + 不定式：ohne Fehler zu machen，而不是 ohne zu machen Fehler。还要记住：ohne 直接加名词时只是一个要求第四格（宾格）的介词：ohne Fehler, ohne meinen Bruder。",
+          "对比例句里两个分句的主语不同：伊万娜离开了房间，而别人没有注意到。这时不能用带 zu 的不定式，而要用 ohne dass（或 statt dass）引导的从句，动词放在句末：Ivana hat das Zimmer verlassen, ohne dass es jemand bemerkt hat。汉语两种情况都可以用“没……”来说，所以在德语里一定要先看两个主语是否相同。"
+        ],
+        "examples": [
+          {
+            "id": "b1-statt-ohne-zu-1",
+            "text": "Er ist gegangen, ohne sich zu verabschieden.",
+            "translation": "他没有告别就走了。",
+            "focus": "ohne",
+            "distractors": [
+              "damit",
+              "dass",
+              "sondern"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-statt-ohne-zu-2",
+            "text": "Statt zu lernen, hat Jonas den ganzen Abend gespielt.",
+            "translation": "约纳斯没有学习，而是玩了一整晚。",
+            "focus": "Statt",
+            "distractors": [
+              "Damit",
+              "Sondern",
+              "Dass"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-statt-ohne-zu-3",
+            "text": "Sie hat den Vertrag unterschrieben, ohne ihn zu lesen.",
+            "translation": "她没看合同就签了字。",
+            "focus": "zu",
+            "distractors": [
+              "um",
+              "für",
+              "zum"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-statt-ohne-zu-4",
+            "text": "Anstatt den Bus zu nehmen, gehen wir zu Fuß.",
+            "translation": "我们不坐公交车，而是走路去。",
+            "focus": "Anstatt",
+            "distractors": [
+              "Damit",
+              "Dass",
+              "Sondern"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-statt-ohne-zu-5",
+            "text": "Man kann keine Sprache lernen, ohne Fehler zu machen.",
+            "translation": "学语言不可能不犯错误。",
+            "focus": "zu",
+            "distractors": [
+              "um",
+              "zum",
+              "für"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-statt-ohne-zu-6",
+            "text": "Er ist eingeschlafen, ohne den Fernseher auszuschalten.",
+            "translation": "他没关电视就睡着了。",
+            "focus": "auszuschalten",
+            "distractors": [
+              "zu ausschalten",
+              "ausschalten",
+              "ausgeschaltet"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-statt-ohne-zu-7",
+            "text": "Ivana hat das Zimmer verlassen, ohne dass es jemand bemerkt hat.",
+            "translation": "伊万娜离开了房间，谁也没有注意到。",
+            "focus": "dass",
+            "distractors": [
+              "zu",
+              "um",
+              "damit"
+            ],
+            "contrast": true,
+            "kinds": [
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "ohne",
+          "statt",
+          "anstatt",
+          "zu"
+        ]
+      }
+    }
+  ]
+}

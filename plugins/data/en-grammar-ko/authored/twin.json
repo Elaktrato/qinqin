@@ -1,0 +1,12 @@
+{
+  "of": "en-de",
+  "heading": "# English grammar explained in Korean — coverage",
+  "source": "English grammar explained in Korean, for Korean speakers: the lessons of en-grammar-de under the same ids, with the same English examples. The CEFR describes what a learner can do, not which grammar to teach: the selection and order of grammar points per level are qinqin’s own, and the levels are estimates. Explanations, translations and exercises were written by an AI model (Claude, Anthropic) and reviewed by agents acting as Korean-speaking teachers of English, not yet by a person (REVIEW.md).",
+  "levels": {
+    "sounds": "소리와 발음",
+    "a1": "A1 단계 · 첫 문장",
+    "a2": "A2 단계 · 일상 영어",
+    "b1": "B1 단계 · 유창하게 말하기",
+    "b2": "B2 단계 · 미묘한 차이"
+  }
+}

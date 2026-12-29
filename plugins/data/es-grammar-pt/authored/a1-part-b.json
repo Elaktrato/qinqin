@@ -1,0 +1,2365 @@
+{
+	"level": {
+		"id": "a1"
+	},
+	"rows": [
+		{
+			"row": 18,
+			"label": "Dias, meses, datas e números grandes",
+			"lesson": {
+				"id": "a1-days-dates",
+				"level": "a1",
+				"title": "Dias, meses, datas e números até um milhão",
+				"summary": "Os dias e os meses escrevem-se com minúscula, como em português. El lunes é «na segunda-feira» e los lunes «às segundas». As datas dizem-se el 3 de mayo, os anos leem-se como um número inteiro (dos mil veintiséis) e as centenas concordam com o nome: doscientas personas.",
+				"pattern": [
+					"el lunes (na segunda-feira), los lunes (às segundas); hoy es lunes, tres de mayo",
+					"el + número + de + mês + de + ano: el doce de octubre de 2026; el uno (ou el primero) de enero",
+					"cien, ciento uno, doscientos/as, quinientos/as, setecientos/as, novecientos/as, mil, un millón de"
+				],
+				"body": [
+					"Os dias da semana são lunes, martes, miércoles, jueves, viernes, sábado e domingo. Ao contrário do português, o espanhol não conta feiras: os nomes vêm dos astros (lunes da Lua, martes de Marte, miércoles de Mercúrio), e só sábado e domingo coincidem com os portugueses. São masculinos e, tal como os meses, escrevem-se com minúscula, como no português de Portugal: enero, febrero, marzo, abril, mayo, junio, julio, agosto, septiembre, octubre, noviembre, diciembre. Para dizer «na segunda-feira», o espanhol usa só o artigo, sem preposição: El lunes tengo un examen. O artigo plural indica todas as semanas, como o português «às segundas»: Los lunes tengo clase de inglés. Os dias terminados em -s não mudam no plural (el martes, los martes), ao passo que sábado e domingo acrescentam -s (los sábados, los domingos). Para dizer que dia é, usa-se ser sem artigo: Hoy es viernes. O fim de semana é el fin de semana, em Espanha muitas vezes só el finde.",
+					"Uma data é el + número + «de» + mês: el tres de mayo, el veinticinco de diciembre. Repare-se no artigo el, onde o português diz «a 3 de maio» ou «no dia 3 de maio». Pergunta-se ¿Qué día es hoy? e responde-se Hoy es tres de mayo ou, muito frequentemente em Espanha, Estamos a tres de mayo. Só o primeiro dia do mês admite um ordinal: el uno de enero ou el primero de enero; em Espanha el uno é o mais comum, e primero também se ouve, sobretudo na América Latina. Para os outros dias diz-se o número simples: el dos, el tres, nunca el tercero de mayo. Os anos leem-se como um único número inteiro, tal como em português: 1970 é mil novecientos setenta, 2026 é dos mil veintiséis. Nunca se dividem em dois: diecinueve setenta não quer dizer nada em espanhol. Atenção à conjunção: o português diz «mil novecentos e setenta», mas o espanhol não põe «y» entre a centena e a dezena. O ano escreve-se sem ponto (2026) e a data completa leva «de» duas vezes: el doce de octubre de 2026.",
+					"Cien é cem sozinho e antes de um nome ou de mil: cien euros, cien mil personas. De 101 a 199 passa a ciento: ciento uno, ciento veinte euros (nunca cien veinte). É a mesma lógica do português cem e cento, mas sem conjunção: ciento veinte, e não ciento y veinte. As centenas de 200 a 900 concordam com o nome, como em português: doscientos libros, mas doscientas personas, trescientas casas. Há três irregulares: quinientos (500, não cincocientos), setecientos (700, não sietecientos) e novecientos (900, não nuevecientos); repare-se no i, que o português setecentos e novecentos não tem. Mil não leva un nem plural como número: mil euros, dos mil, tres mil quinientos (miles de, milhares de, é um nome: miles de personas). Millón é um nome: un millón, dos millones, e pede a preposição «de» antes de um nome, como em português: un millón de euros, tres millones de habitantes. A conjunção «y» só liga as dezenas às unidades: ciento treinta y dos, nunca ciento y treinta. Espanha usa vírgula nos decimais, como Portugal: 2,5 kilos. Nos milhares vê-se muitas vezes um ponto (1.500 euros), mas a RAE recomenda hoje não usar separador nos números de quatro algarismos e usar um espaço nos mais longos: 1500 euros, 25 000 habitantes.",
+					"O primeiro exemplo de contraste, El lunes tengo un examen, mostra a forma espanhola, só com o artigo: quem fala português tende a acrescentar uma preposição (en el lunes, decalcado de «na segunda-feira») ou a dizer en lunes. O segundo, doscientas personas, mostra uma armadilha que o português partilha: as centenas são adjetivos e concordam com um nome feminino, por isso doscientos personas está errado. O risco mais próprio de quem fala português é o «y» a mais nos números (mil novecientos y setenta, ciento y veinte), que o «e» português convida a pôr."
+				],
+				"examples": [
+					{
+						"id": "a1-days-dates-1",
+						"text": "El lunes tengo un examen.",
+						"translation": "Na segunda-feira tenho um exame.",
+						"focus": "El lunes",
+						"distractors": [
+							"En lunes",
+							"En el lunes",
+							"A lunes"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-days-dates-2",
+						"text": "Los sábados trabajo en un bar.",
+						"translation": "Aos sábados trabalho num bar.",
+						"focus": "Los sábados",
+						"distractors": [
+							"En sábados",
+							"Los sábado",
+							"En los sábados"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-days-dates-3",
+						"text": "Hoy es jueves, tres de mayo.",
+						"translation": "Hoje é quinta-feira, três de maio.",
+						"focus": "tres de mayo",
+						"distractors": [
+							"tres mayo",
+							"tercero de mayo",
+							"tres de Mayo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-days-dates-4",
+						"text": "Mi cumpleaños es el uno de enero.",
+						"translation": "O meu aniversário é no dia um de janeiro.",
+						"focus": "el uno de enero",
+						"distractors": [
+							"el un de enero",
+							"el uno enero",
+							"la una de enero"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-days-dates-5",
+						"text": "Mi piso es de mil novecientos setenta.",
+						"translation": "O meu apartamento é de 1970.",
+						"focus": "mil novecientos setenta",
+						"distractors": [
+							"diecinueve setenta",
+							"mil nuevecientos setenta",
+							"un mil novecientos setenta"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-days-dates-6",
+						"text": "En la boda hay doscientas personas.",
+						"translation": "No casamento há duzentas pessoas.",
+						"focus": "doscientas",
+						"distractors": [
+							"doscientos",
+							"dos cientas",
+							"doscientes"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-days-dates-7",
+						"text": "Son ciento veinte euros.",
+						"translation": "São cento e vinte euros.",
+						"focus": "ciento",
+						"distractors": [
+							"cien",
+							"cientos",
+							"un ciento"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-days-dates-8",
+						"text": "Madrid tiene más de tres millones de habitantes.",
+						"translation": "Madrid tem mais de três milhões de habitantes.",
+						"focus": "millones de",
+						"distractors": [
+							"millón de",
+							"millones",
+							"millón"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 19,
+			"label": "Verbos que ditongam: e > ie",
+			"lesson": {
+				"id": "a1-stem-e-ie",
+				"level": "a1",
+				"title": "Verbos que ditongam: e > ie (quiero, queremos)",
+				"summary": "Em alguns verbos, o «e» tónico do radical passa a ie: quiero, quieres, quiere, quieren. Nosotros e vosotros mantêm o «e», porque o acento recai na terminação: queremos, queréis. As terminações continuam regulares. O português não ditonga: quero, mas quiero.",
+				"pattern": [
+					"querer: quiero, quieres, quiere, queremos, queréis, quieren",
+					"igual: pensar (pienso), empezar (empiezo), cerrar (cierro), entender (entiendo), preferir (prefiero)",
+					"querer / preferir + infinitivo: quiero aprender español, prefiero ir en metro"
+				],
+				"body": [
+					"Num grupo de verbos muito usados, o último «e» do radical transforma-se em ie sempre que é tónico. No presente, isso acontece em quatro formas: yo, tú, él ou ella ou usted, e ellos ou ustedes. Em nosotros e vosotros o acento passa para a terminação e o «e» mantém-se: quiero, quieres, quiere, queremos, queréis, quieren. Escrevendo as seis formas em duas colunas (yo, tú, él à esquerda; nosotros, vosotros, ellos à direita) e contornando as quatro que mudam, obtém-se o desenho de uma bota, com nosotros e vosotros de fora; daí o nome de verbos bota. As terminações são as regulares de -ar, -er e -ir: pensar dá pienso, piensas, piensa, pensamos, pensáis, piensan; empezar dá empiezo, empezamos; cerrar dá cierro, cerramos; entender dá entiendo, entendemos; preferir dá prefiero, preferimos, preferís, prefieren.",
+					"Nada no infinitivo indica que um verbo muda, por isso convém aprender estes verbos com a forma de yo, ou com a marca (ie) que muitos dicionários usam. Querer significa querer e, com uma pessoa, amar: Te quiero (amo-te, gosto muito de ti). Querer e preferir levam o infinitivo diretamente, sem preposição, como em português: Quiero aprender español. Prefiero ir en metro. Pensar + infinitivo significa tencionar, planear: Pensamos ir a Sevilla en abril. Empezar leva «a» antes de um infinitivo, como começar a: Empiezo a trabajar a las nueve. Cerrar (fechar) é vocabulário de todos os dias no comércio: ¿A qué hora cierra la farmacia?",
+					"Há dois erros opostos. Uns levam a mudança também para vosotros ou nosotros: quieréis, empiezáis, piensamos. Outros esquecem-na no singular e dizem quero ou penso, como em português; é o erro mais típico de quem fala português, porque o verbo é quase igual mas não ditonga. Quem decide é o acento: em que-RÉIS e pen-SA-mos o acento está na terminação, por isso o «e» mantém-se. O exemplo de contraste ¿Queréis tomar algo? (Querem tomar alguma coisa?), dirigido a um grupo de amigos, mostra a forma de vosotros sem ie. Na América Latina não se usa vosotros; aí a pergunta a um grupo é ¿Quieren tomar algo?, com ustedes."
+				],
+				"examples": [
+					{
+						"id": "a1-stem-e-ie-1",
+						"text": "¿Queréis tomar algo?",
+						"translation": "Querem tomar alguma coisa? (a vários amigos)",
+						"focus": "Queréis",
+						"distractors": [
+							"Quieréis",
+							"Quierís",
+							"Querís"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stem-e-ie-2",
+						"text": "Mi hermana quiere estudiar Medicina.",
+						"translation": "A minha irmã quer estudar Medicina.",
+						"focus": "quiere",
+						"distractors": [
+							"quere",
+							"quiero",
+							"quieres"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stem-e-ie-3",
+						"text": "Pensamos ir a Sevilla en abril.",
+						"translation": "Estamos a pensar ir a Sevilha em abril.",
+						"focus": "Pensamos",
+						"distractors": [
+							"Piensamos",
+							"Piensáis",
+							"Pensimos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stem-e-ie-4",
+						"text": "La farmacia cierra a las nueve.",
+						"translation": "A farmácia fecha às nove.",
+						"focus": "cierra",
+						"distractors": [
+							"cerra",
+							"cierran",
+							"cierro"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stem-e-ie-5",
+						"text": "¿Empezáis a trabajar a las ocho?",
+						"translation": "Começam a trabalhar às oito? (a vários amigos)",
+						"focus": "Empezáis",
+						"distractors": [
+							"Empiezáis",
+							"Empiezís",
+							"Empezan"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stem-e-ie-6",
+						"text": "Yo no entiendo la pregunta.",
+						"translation": "Eu não percebo a pergunta.",
+						"focus": "entiendo",
+						"distractors": [
+							"entendo",
+							"entiendes",
+							"entiende"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stem-e-ie-7",
+						"text": "Prefiero ir en metro.",
+						"translation": "Prefiro ir de metro.",
+						"focus": "Prefiero ir",
+						"distractors": [
+							"Prefiero a ir",
+							"Prefero ir",
+							"Prefiero que ir"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 20,
+			"label": "Verbos que ditongam: o > ue",
+			"lesson": {
+				"id": "a1-stem-o-ue",
+				"level": "a1",
+				"title": "Verbos que ditongam: o > ue (puedo, podemos)",
+				"summary": "Em verbos como poder, volver, dormir e costar, o «o» tónico passa a ue: puedo, puedes, puede, pueden. Como em e > ie, nosotros e vosotros mantêm o «o»: podemos, podéis. Jugar é o único verbo que muda u em ue: juego. O português não ditonga: posso, volto, durmo.",
+				"pattern": [
+					"poder: puedo, puedes, puede, podemos, podéis, pueden",
+					"igual: volver, dormir, costar (cuesta, cuestan), encontrar, recordar; jugar: juego, jugamos",
+					"poder + infinitivo: ¿Puedo pagar con tarjeta? No puedo venir el sábado."
+				],
+				"body": [
+					"Estes verbos seguem a mesma bota de quiero e queremos, mas o «o» tónico do radical passa a ue: puedo, puedes, puede, podemos, podéis, pueden. O mesmo acontece em volver (vuelvo, volvemos), dormir (duermo, dormimos, dormís), encontrar (encuentro, encontramos) e recordar (recuerdo, recordamos). Volver é o verbo corrente para voltar, regressar; o português volver, raro e literário, não é uma boa referência. Costar (custar) usa-se quase só na terceira pessoa: ¿Cuánto cuesta? (Quanto custa?) ¿Cuánto cuestan las patatas? Jugar é o único verbo que muda u em ue: juego, juegas, juega, jugamos, jugáis, juegan. Nem todos os «o» mudam: comer, comprar, tomar e tocar são regulares (como, compro, tomo, toco), por isso os verbos bota aprendem-se um a um, ou procura-se a marca (ue) no dicionário.",
+					"Poder + infinitivo diz o que se consegue fazer ou o que é permitido, sem nada pelo meio, como em português: No puedo venir el sábado (Não posso vir no sábado). ¿Puedo pagar con tarjeta? (Posso pagar com cartão?) ¿Podéis venir el sábado? é um convite típico a um grupo de amigos. Em Espanha, jugar leva «a» e o artigo antes de um desporto ou de um jogo, e a + el junta-se em al: Juego al fútbol, Mi hijo juega al tenis, Jugamos a las cartas. Aqui o português engana: jogar futebol e jogar ténis levam a dizer juego fútbol. Em grande parte da América Latina o artigo e a preposição caem muitas vezes (juego fútbol), mas em Espanha mantêm-se.",
+					"Há dois erros típicos. O primeiro é mudar também vosotros ou nosotros: puedéis, puedemos, duermís. O acento está na terminação em po-DÉIS e dor-MÍS, por isso o «o» mantém-se. O segundo é pôr ue em todos os verbos com «o», como em cuempro ou cuemo; o segundo exemplo de contraste, Compro el pan en esta panadería, lembra que comprar é regular. O primeiro exemplo de contraste, ¿Podéis venir el sábado?, mostra a forma de vosotros sem ue. Quem fala português tende ainda ao erro contrário, esquecer o ditongo onde ele é obrigatório: pode em vez de puede, durmo em vez de duermo."
+				],
+				"examples": [
+					{
+						"id": "a1-stem-o-ue-1",
+						"text": "¿Puedo pagar con tarjeta?",
+						"translation": "Posso pagar com cartão?",
+						"focus": "Puedo",
+						"distractors": [
+							"Podo",
+							"Puedio",
+							"Podio"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stem-o-ue-2",
+						"text": "¿Podéis venir el sábado?",
+						"translation": "Podem vir no sábado? (a vários amigos)",
+						"focus": "Podéis",
+						"distractors": [
+							"Puedéis",
+							"Puedís",
+							"Podís"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stem-o-ue-3",
+						"text": "¿Cuánto cuestan estas patatas?",
+						"translation": "Quanto custam estas batatas?",
+						"focus": "cuestan",
+						"distractors": [
+							"costan",
+							"cuesta",
+							"cuestas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stem-o-ue-4",
+						"text": "Los niños duermen ocho horas.",
+						"translation": "As crianças dormem oito horas.",
+						"focus": "duermen",
+						"distractors": [
+							"dormen",
+							"duermon",
+							"durmen"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stem-o-ue-5",
+						"text": "Vuelvo a casa a las siete.",
+						"translation": "Volto para casa às sete.",
+						"focus": "Vuelvo",
+						"distractors": [
+							"Volvo",
+							"Vuelvio",
+							"Vuelbo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stem-o-ue-6",
+						"text": "Mi hijo juega al fútbol los sábados.",
+						"translation": "O meu filho joga futebol aos sábados.",
+						"focus": "juega al",
+						"distractors": [
+							"juga al",
+							"juega el",
+							"jugue al"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stem-o-ue-7",
+						"text": "No recuerdo su nombre.",
+						"translation": "Não me lembro do nome dele.",
+						"focus": "recuerdo",
+						"distractors": [
+							"recordo",
+							"ricuerdo",
+							"recuerdio"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stem-o-ue-8",
+						"text": "Compro el pan en esta panadería.",
+						"translation": "Compro o pão nesta padaria.",
+						"focus": "Compro",
+						"distractors": [
+							"Cuempro",
+							"Compruo",
+							"Cumpro"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 21,
+			"label": "Verbos com alternância: e > i",
+			"lesson": {
+				"id": "a1-stem-e-i",
+				"level": "a1",
+				"title": "Verbos com alternância: e > i (pido, pedimos)",
+				"summary": "Alguns verbos em -ir mudam o «e» tónico em «i»: pedir (pido, pides, pide, piden), repetir, servir e seguir (sigo). Nosotros e vosotros mantêm o «e»: pedimos, pedís. Pedir é pedir alguma coisa; preguntar é fazer uma pergunta, tal como em português.",
+				"pattern": [
+					"pedir: pido, pides, pide, pedimos, pedís, piden",
+					"igual: repetir (repito), servir (sirvo), seguir (sigo, sigues, seguimos)",
+					"pedir algo (pedir) ≠ preguntar (perguntar): pido la cuenta, pregunto dónde está"
+				],
+				"body": [
+					"O terceiro padrão de bota pertence só aos verbos em -ir: o «e» tónico do radical passa a «i», e nosotros e vosotros mantêm o «e». Pedir conjuga-se pido, pides, pide, pedimos, pedís, piden. Repetir muda só o último «e»: repito, repites, repite, repetimos, repetís, repiten. Servir dá sirvo, sirves, sirve. Seguir (seguir, continuar, ainda estar) junta uma mudança ortográfica: em sigo cai o u de gu, porque g antes de «o» já soa duro; logo, sigo, sigues, sigue, seguimos, seguís, siguen. Vestirse (me visto) funciona da mesma maneira; aparece com os verbos reflexos. Recorde-se que preferir muda «e» em ie (prefiero), por isso o infinitivo sozinho não diz que mudança tem um verbo.",
+					"O português conhece este i, mas só na primeira pessoa: repito, sirvo, sigo, visto, e depois repetes, serves, segues. Em espanhol o i continua em tú, él e ellos: repites, sirve, sigues, siguen. Pedir é o verbo para pedir num bar ou num restaurante. Entre amigos pergunta-se ¿Qué pedís? (O que vão pedir?), e alguém responde Pedimos unas cañas y unas bravas (pedimos umas imperiais e umas batatas bravas). Diz-se pedir la cuenta, pedir ayuda e pedir un taxi, sempre sem preposição: pido un café, e não pido por un café. Preguntar significa fazer uma pergunta: Pregunto dónde está el baño. Pregunto el precio. Perguntar por alguém é preguntar por: Mi madre pregunta por ti.",
+					"A divisão entre pedir e preguntar é a mesma que entre pedir e perguntar, e nisso o português ajuda. O risco está nas formas. O exemplo de contraste Cuando terminamos, pido la cuenta mostra o verbo certo com o i de pido, que não se parece com o português peço. No outro exemplo de contraste, ¿Qué pedís?, a forma de vosotros mantém o «e» (pedís, não pidís). E o i de pido nunca pode faltar: a forma de aspeto regular pedo é uma palavra espanhola real que significa peido."
+				],
+				"examples": [
+					{
+						"id": "a1-stem-e-i-1",
+						"text": "¿Qué pedís?",
+						"translation": "O que vão pedir? (a vários amigos)",
+						"focus": "pedís",
+						"distractors": [
+							"pidís",
+							"pedéis",
+							"pidéis"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stem-e-i-2",
+						"text": "Pedimos unas cañas y unas bravas.",
+						"translation": "Pedimos umas imperiais e umas batatas bravas.",
+						"focus": "Pedimos",
+						"distractors": [
+							"Pidimos",
+							"Pidemos",
+							"Pedemos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stem-e-i-3",
+						"text": "El profesor repite la pregunta.",
+						"translation": "O professor repete a pergunta.",
+						"focus": "repite",
+						"distractors": [
+							"repete",
+							"repiti",
+							"ripite"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stem-e-i-4",
+						"text": "Cuando terminamos, pido la cuenta.",
+						"translation": "Quando acabamos, peço a conta.",
+						"focus": "pido",
+						"distractors": [
+							"pregunto",
+							"pedo",
+							"pidio"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stem-e-i-5",
+						"text": "Pregunto dónde está el baño.",
+						"translation": "Pergunto onde é a casa de banho.",
+						"focus": "Pregunto",
+						"distractors": [
+							"Pido",
+							"Pido por",
+							"Pidio"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stem-e-i-6",
+						"text": "¿Sigues en Madrid?",
+						"translation": "Ainda estás em Madrid?",
+						"focus": "Sigues",
+						"distractors": [
+							"Siges",
+							"Segues",
+							"Siguis"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stem-e-i-7",
+						"text": "Yo sigo la receta de mi abuela.",
+						"reading": "/ʝo ˈsiɣo la reˈθeta ðe mi aˈβwela/",
+						"translation": "Eu sigo a receita da minha avó.",
+						"focus": "sigo",
+						"distractors": [
+							"siguo",
+							"sego",
+							"seguo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stem-e-i-8",
+						"text": "Este bar sirve tapas gratis.",
+						"translation": "Este bar serve tapas grátis.",
+						"focus": "sirve",
+						"distractors": [
+							"serve",
+							"sierve",
+							"servi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 22,
+			"label": "Verbos irregulares na forma yo",
+			"lesson": {
+				"id": "a1-yo-irregulars",
+				"level": "a1",
+				"title": "Verbos irregulares na forma yo: hago, pongo, salgo, conozco",
+				"summary": "Muitos verbos frequentes só são irregulares na forma yo: hago, pongo, salgo, traigo, veo, doy, sé, conozco. Tener, venir e decir mudam também o radical (tengo, vienes; digo, dices), e oír dá oigo, oyes. Saber é para factos e capacidades, conocer para pessoas e lugares.",
+				"pattern": [
+					"-go: hago, pongo, salgo, traigo; com alternância: tengo, vengo, digo; oír: oigo, oyes",
+					"-zco: conozco, conduzco, traduzco, parezco; e veo, doy, sé",
+					"saber + facto ou infinitivo (sé nadar); conocer + lugar, ou a + pessoa (conozco a Ana)"
+				],
+				"body": [
+					"Um punhado de verbos muito frequentes só é irregular na forma yo; as outras cinco formas são regulares. Hacer (fazer): hago, haces, hace, hacemos, hacéis, hacen. Poner (pôr): pongo, pones. Salir (sair): salgo, sales. Traer (trazer): traigo, traes. Ver: veo, ves, ve, vemos, veis, ven. Dar: doy, das, da, damos, dais, dan. Saber: sé, sabes, sabe; sé leva acento para se distinguir do pronome «se». A maior parte dos verbos em -cer e -cir depois de vogal faz -zco (hacer e decir são exceções): conocer (conozco, conoces), conducir (conduzco), traducir (traduzco), parecer (parezco). Três verbos têm um yo em -go e, além disso, a mudança de radical na bota: tener (tengo, tienes), venir (vengo, vienes, viene, venimos, venís, vienen) e decir (digo, dices, dice, decimos, decís, dicen). Oír (ouvir) dá oigo, e um y entre vogais em oyes, oye, oyen, com oímos e oís.",
+					"O espanhol distingue saber e conocer como o português distingue saber e conhecer, e a divisão é praticamente a mesma. Saber é para factos e informações (No sé dónde vive Marta, ¿Sabes a qué hora cierra?) e, com infinitivo, para capacidades: Sé nadar (sei nadar), ¿Sabes conducir? Conocer é conhecer um lugar ou uma pessoa: Conozco Barcelona. Com uma pessoa leva «a», a preposição que o espanhol põe antes de pessoas em função de complemento direto: Conozco a tu hermano. Este «a» pessoal não tem equivalente no português corrente (conheço o teu irmão) e é fácil esquecê-lo. Hacer serve também para o tempo atmosférico: hace frío (está frio, faz frio), hace calor, hace sol, hace viento, hace buen tiempo; ¿Qué tiempo hace? A chuva e a neve têm verbos próprios: llueve, nieva.",
+					"A tendência geral é regularizar estes verbos: hacio, poneo, salo, conoco. Convém aprender as formas de yo como uma lista, porque estão entre as palavras mais ditas. O português ajuda pouco, porque as suas formas são outras (faço, ponho, saio, trago, vejo, dou, sei, conheço, tenho, venho, ouço); só digo coincide. No exemplo de contraste No sé dónde vive Marta só serve saber, porque onde ela mora é um facto, exatamente como em português. A outra armadilha é o tempo: o português «está frio» leva a dizer «está frío» ou «es frío», mas o tempo atmosférico usa hacer, como mostra o segundo exemplo de contraste, Hoy hace mucho frío."
+				],
+				"examples": [
+					{
+						"id": "a1-yo-irregulars-1",
+						"text": "Los sábados hago la compra.",
+						"translation": "Aos sábados faço as compras.",
+						"focus": "hago",
+						"distractors": [
+							"hacio",
+							"hazo",
+							"haco"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-yo-irregulars-2",
+						"text": "¿Dónde pongo las llaves?",
+						"translation": "Onde ponho as chaves?",
+						"focus": "pongo",
+						"distractors": [
+							"poneo",
+							"pono",
+							"puengo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-yo-irregulars-3",
+						"text": "Salgo de casa a las ocho.",
+						"translation": "Saio de casa às oito.",
+						"focus": "Salgo",
+						"distractors": [
+							"Salo",
+							"Salgio",
+							"Saligo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-yo-irregulars-4",
+						"text": "No sé dónde vive Marta.",
+						"translation": "Não sei onde mora a Marta.",
+						"focus": "sé",
+						"distractors": [
+							"conozco",
+							"sabo",
+							"se"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-yo-irregulars-5",
+						"text": "Conozco a tu hermano.",
+						"reading": "/koˈnoθko a tu eɾˈmano/",
+						"translation": "Conheço o teu irmão.",
+						"focus": "Conozco a",
+						"distractors": [
+							"Sé a",
+							"Conozco",
+							"Conoco a"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-yo-irregulars-6",
+						"text": "Hoy hace mucho frío.",
+						"translation": "Hoje está muito frio.",
+						"focus": "hace",
+						"distractors": [
+							"es",
+							"está",
+							"hacen"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-yo-irregulars-7",
+						"text": "¿Oyes la música?",
+						"reading": "/ˈoʝes la ˈmusika/",
+						"translation": "Ouves a música?",
+						"focus": "Oyes",
+						"distractors": [
+							"Oigues",
+							"Oies",
+							"Oyés"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-yo-irregulars-8",
+						"text": "Yo traigo el vino y tú traes el postre.",
+						"translation": "Eu trago o vinho e tu trazes a sobremesa.",
+						"focus": "traigo",
+						"distractors": [
+							"traio",
+							"traego",
+							"traygo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 23,
+			"label": "Ir, a/al e de/del",
+			"lesson": {
+				"id": "a1-ir-contractions",
+				"level": "a1",
+				"title": "Ir, a/al e de/del: voy al cine, vengo del trabajo",
+				"summary": "Ir é irregular: voy, vas, va, vamos, vais, van. O destino leva «a», e a + el dá sempre al, como de + el dá del: voy al cine, vengo del trabajo. Ao contrário do português, só el se contrai. Os transportes levam en (en metro, en coche), mas a pé é «a pie».",
+				"pattern": [
+					"ir: voy, vas, va, vamos, vais, van; ir a + lugar: voy a Madrid, vamos a la playa",
+					"a + el = al (voy al cine); de + el = del (vengo del trabajo); a la, a los, de la, de los ficam separados",
+					"en coche, en metro, en tren, en autobús, en bici; mas a pie"
+				],
+				"body": [
+					"Ir é totalmente irregular no presente: voy, vas, va, vamos, vais, van. Cuidado com as semelhanças: «vais» é a forma de vosotros, não de tú (ao português «tu vais» corresponde tú vas), e va corresponde a «vai». O lugar para onde se vai vem depois de «a»: Voy a Madrid. Vamos a la playa. Van a casa (para casa, sem artigo). A pergunta é ¿Adónde vas? ou ¿A dónde vas? A origem leva «de»: Vengo de Sevilla. ¿De dónde venís?",
+					"Quando «a» ou «de» encontram o artigo el, juntam-se sempre, na fala e na escrita: a + el = al, de + el = del. Voy al cine, al médico, al trabajo; vengo del trabajo, del centro; la casa del vecino. É a mesma ideia do português ao e do, mas só el se contrai: a la, a los, a las, de la, de los e de las ficam como duas palavras, onde o português diz à, aos, às, da, dos, das: voy a la oficina, vengo de los Pirineos. Também não se contraem o pronome él (un regalo de él) nem El num nome: Vamos a El Escorial. E en não se junta ao artigo (en el, en la, onde o português diz no, na). Para os transportes usa-se en, e não «de» como em português: en coche, en metro, en tren, en autobús, en avión, en bici. A exceção é «a pie» (a pé); na fala do dia a dia diz-se também andando.",
+					"Vamos quer dizer também vamos embora ou vamos lá: ¡Vamos! No fim de uma noite alguém pergunta ¿Vamos? (Vamos?), e a resposta em Espanha é Vale (Está bem). ¿Vamos al cine? Vale. O primeiro exemplo de contraste, Esta tarde voy al cine, corrige «a el cine» e o decalque «ao cine». O segundo, Mis padres van a Madrid en tren, mostra «a» para o destino e en para o transporte, onde o português diria de comboio. En é para o sítio onde se está: Estoy en Madrid. Ir a + infinitivo, para planos, vem duas lições mais à frente."
+				],
+				"examples": [
+					{
+						"id": "a1-ir-contractions-1",
+						"text": "Esta tarde voy al cine.",
+						"translation": "Esta tarde vou ao cinema.",
+						"focus": "al",
+						"distractors": [
+							"a el",
+							"en el",
+							"el"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-contractions-2",
+						"text": "Vengo del trabajo.",
+						"translation": "Venho do trabalho.",
+						"focus": "del",
+						"distractors": [
+							"de el",
+							"de lo",
+							"dal"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-contractions-3",
+						"text": "¿Vais a la playa este fin de semana?",
+						"translation": "Vão à praia este fim de semana? (a vários amigos)",
+						"focus": "Vais",
+						"distractors": [
+							"Váis",
+							"Vayáis",
+							"Vaes"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-contractions-4",
+						"text": "Mis padres van a Madrid en tren.",
+						"translation": "Os meus pais vão a Madrid de comboio.",
+						"focus": "a Madrid",
+						"distractors": [
+							"en Madrid",
+							"al Madrid",
+							"a la Madrid"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-contractions-5",
+						"text": "Voy a la oficina a pie.",
+						"translation": "Vou a pé para o escritório.",
+						"focus": "a pie",
+						"distractors": [
+							"en pie",
+							"con pie",
+							"por pie"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-contractions-6",
+						"text": "Vamos al centro en metro.",
+						"translation": "Vamos ao centro de metro.",
+						"focus": "en metro",
+						"distractors": [
+							"con metro",
+							"con el metro",
+							"a metro"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-contractions-7",
+						"text": "Es tarde. ¿Vamos?",
+						"translation": "É tarde. Vamos?",
+						"focus": "Vamos",
+						"distractors": [
+							"Imos",
+							"Vayamos",
+							"Vamosnos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"ir",
+					"al",
+					"del"
+				]
+			}
+		},
+		{
+			"row": 24,
+			"label": "Preposições e advérbios de lugar",
+			"lesson": {
+				"id": "a1-prepositions-place",
+				"level": "a1",
+				"title": "Onde ficam as coisas: en, al lado de, enfrente de, entre",
+				"summary": "Estar diz onde está uma coisa conhecida e hay o que existe. A maioria das expressões de lugar termina em «de», que se junta a el em del: al lado del banco. En corresponde ao português em: en la mesa, en la pared. A estrutura é quase igual à portuguesa.",
+				"pattern": [
+					"estar / hay + en, entre, encima de, debajo de, delante de, detrás de, al lado de, enfrente de",
+					"cerca de, lejos de, a la derecha de, a la izquierda de; de + el = del: al lado del cine",
+					"aquí (aqui), ahí (aí, perto de quem ouve), allí (ali)"
+				],
+				"body": [
+					"Para dizer onde está alguma coisa, usa-se estar para uma coisa conhecida e hay para o que existe, como o português está e há: El metro está cerca de mi piso (A estação de metro fica perto do meu apartamento). Hay un bar enfrente de mi casa (Há um bar em frente da minha casa). A maioria das palavras de lugar são locuções terminadas em «de»: encima de (em cima de), debajo de (debaixo de), delante de (à frente de), detrás de (atrás de), al lado de (ao lado de), enfrente de (em frente de), cerca de (perto de), lejos de (longe de), a la derecha de (à direita de), a la izquierda de (à esquerda de). Entre não leva «de»: entre el banco y el bar. Sem um nome a seguir, a preposição cai: El metro está cerca. El baño está a la derecha. Vivo lejos.",
+					"O «de» destas locuções junta-se a el em del, como sempre: al lado del banco, detrás del autobús, enfrente del ayuntamiento; mas al lado de la farmacia, cerca de los bares. A preposição simples en corresponde ao português em, e o uso é o mesmo: Las llaves están en la mesa (na mesa), El cuadro está en la pared (na parede), Estoy en casa, en el trabajo, en el centro. Sobre la mesa também é correto, mas en é a palavra corrente, e «encima de» sublinha o em cima. Delante de é simplesmente à frente de; enfrente de quer dizer de frente para, muitas vezes do outro lado da rua, e escreve-se numa só palavra: Hay una panadería enfrente de mi piso. Na América Latina ouve-se também «adelante de» e «atrás de»; em Espanha diz-se delante de e detrás de.",
+					"Aquí, ahí e allí correspondem a este, ese e aquel, tal como aqui, aí e ali correspondem a este, esse e aquele: aquí é perto de quem fala, ahí perto de quem ouve, allí longe de ambos: Mi coche está allí. O primeiro exemplo de contraste, La farmacia está al lado del banco, mostra o «de» e a contração, que o português faz da mesma maneira (ao lado do banco). O segundo, Las llaves están en la mesa, mostra que en é a escolha normal em Espanha para em cima de uma mesa ou numa parede. Dois cuidados para quem fala português: o português atrás de leva a dizer «atrás de», que em Espanha soa latino-americano, quando a forma espanhola é detrás de; e cerca de, que em português só indica uma quantidade aproximada, aqui quer dizer perto de: Vivo cerca de la playa."
+				],
+				"examples": [
+					{
+						"id": "a1-prepositions-place-1",
+						"text": "La farmacia está al lado del banco.",
+						"translation": "A farmácia fica ao lado do banco.",
+						"focus": "al lado del",
+						"distractors": [
+							"al lado el",
+							"al lado de el",
+							"a lado del"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-place-2",
+						"text": "Hay un bar enfrente de mi piso.",
+						"translation": "Há um bar em frente do meu apartamento.",
+						"focus": "enfrente de",
+						"distractors": [
+							"enfrente",
+							"frente de",
+							"en frente del"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-place-3",
+						"text": "Las llaves están en la mesa.",
+						"translation": "As chaves estão em cima da mesa.",
+						"focus": "en la mesa",
+						"distractors": [
+							"a la mesa",
+							"de la mesa",
+							"entre la mesa"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-place-4",
+						"text": "El gato duerme debajo de la cama.",
+						"translation": "O gato dorme debaixo da cama.",
+						"focus": "debajo de",
+						"distractors": [
+							"debajo",
+							"bajo de",
+							"debajo a"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-place-5",
+						"text": "El metro está muy cerca de aquí.",
+						"translation": "A estação de metro fica muito perto daqui.",
+						"focus": "cerca de",
+						"distractors": [
+							"cerca",
+							"cercano de",
+							"en cerca de"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-place-6",
+						"text": "El baño está entre la cocina y el salón.",
+						"translation": "A casa de banho fica entre a cozinha e a sala.",
+						"focus": "entre",
+						"distractors": [
+							"entre de",
+							"en entre",
+							"dentro"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-place-7",
+						"text": "Mi coche está allí, detrás del autobús.",
+						"translation": "O meu carro está ali, atrás do autocarro.",
+						"focus": "detrás del",
+						"distractors": [
+							"detrás el",
+							"detrás de el",
+							"delante el"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 25,
+			"label": "Ir a + infinitivo: planos",
+			"lesson": {
+				"id": "a1-ir-a-infinitive",
+				"level": "a1",
+				"title": "Planos: ir a + infinitivo (voy a estudiar)",
+				"summary": "Ir a + infinitivo exprime planos e o que está para acontecer: esta tarde voy a estudiar (esta tarde vou estudar). Só ir muda, e o «a» está sempre lá, ao contrário do português vou estudar. O presente simples serve também para o que já está combinado: mañana trabajo.",
+				"pattern": [
+					"voy, vas, va, vamos, vais, van + a + infinitivo: voy a estudiar",
+					"mañana, esta tarde, esta noche, el fin de semana, la semana que viene, el próximo verano",
+					"o que já está combinado, no presente: mañana trabajo hasta las tres"
+				],
+				"body": [
+					"Ir a + infinitivo é a maneira corrente de falar do futuro em Espanha, tal como ir + infinitivo em português. Só ir muda, o «a» nunca cai e o infinitivo fica como está: voy a estudiar, vas a comer, vamos a salir, vais a ver. Serve para planos e intenções (Esta tarde voy a estudiar), para o futuro próximo e para previsões que já se veem chegar: Creo que va a llover. Uma pergunta típica de sexta-feira é ¿Qué vais a hacer el finde? (O que vão fazer no fim de semana?). Para um plano de ir a algum lado, ir pode aparecer duas vezes, Mañana vamos a ir a la playa, embora Mañana vamos a la playa seja igualmente natural. Na negativa, «no» vem antes de ir: No voy a salir esta noche.",
+					"Expressões de tempo úteis: mañana (amanhã), esta tarde (esta tarde, ao fim do dia), esta noche (esta noite), el fin de semana (no fim de semana), la semana que viene e el mes que viene (na próxima semana, no próximo mês), el próximo verano ou el verano que viene (no próximo verão). Tal como em português, o presente simples também fala do futuro quando algo está marcado, como um horário ou uma consulta: Mañana trabajo hasta las tres. El tren sale a las ocho. ¿Qué haces esta noche? O espanhol tem também um futuro simples, mas vem mais tarde, e na fala «ir a» e o presente são muito mais frequentes.",
+					"O erro típico de quem fala português é deixar cair o «a» e dizer voy estudiar, decalcado de vou estudar; o primeiro exemplo de contraste, Esta tarde voy a estudiar, mantém-no. O presente é correto para o que já está combinado, como mostra o segundo exemplo de contraste, Mañana trabajo hasta las tres, mas para planos e intenções os espanhóis recorrem a «ir a»."
+				],
+				"examples": [
+					{
+						"id": "a1-ir-a-infinitive-1",
+						"text": "Esta tarde voy a estudiar.",
+						"translation": "Esta tarde vou estudar.",
+						"focus": "voy a estudiar",
+						"distractors": [
+							"voy estudiar",
+							"voy a estudio",
+							"voy de estudiar"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-a-infinitive-2",
+						"text": "¿Qué vais a hacer el finde?",
+						"translation": "O que vão fazer no fim de semana? (a vários amigos)",
+						"focus": "a hacer",
+						"distractors": [
+							"hacer",
+							"de hacer",
+							"a hacemos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-a-infinitive-3",
+						"text": "Mañana vamos a ir a la playa.",
+						"translation": "Amanhã vamos à praia.",
+						"focus": "a ir",
+						"distractors": [
+							"ir",
+							"a vamos",
+							"a va"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-a-infinitive-4",
+						"text": "Creo que va a llover.",
+						"translation": "Acho que vai chover.",
+						"focus": "va a llover",
+						"distractors": [
+							"va llover",
+							"va a llueve",
+							"van a llover"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-a-infinitive-5",
+						"text": "La semana que viene mis padres van a visitar Toledo.",
+						"translation": "Na próxima semana os meus pais vão visitar Toledo.",
+						"focus": "van a visitar",
+						"distractors": [
+							"van visitar",
+							"va a visitar",
+							"van a visitan"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-a-infinitive-6",
+						"text": "El próximo verano voy a trabajar en un hotel.",
+						"translation": "No próximo verão vou trabalhar num hotel.",
+						"focus": "El próximo verano",
+						"distractors": [
+							"Próximo verano",
+							"Al próximo verano",
+							"Para próximo verano"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-a-infinitive-7",
+						"text": "Mañana trabajo hasta las tres.",
+						"translation": "Amanhã trabalho até às três.",
+						"focus": "trabajo",
+						"distractors": [
+							"trabajar",
+							"trabajado",
+							"voy trabajar"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 26,
+			"label": "Obrigação: tener que e hay que",
+			"lesson": {
+				"id": "a1-tener-que-hay-que",
+				"level": "a1",
+				"title": "Obrigação: tener que e hay que",
+				"summary": "Tener que + infinitivo diz o que alguém tem de fazer: tengo que trabajar el sábado. Hay que + infinitivo é uma regra geral, sem pessoa: hay que reservar. «No tener que» quer dizer que não é preciso; para proibir, diz-se «no se puede». Funciona como ter de e é preciso.",
+				"pattern": [
+					"tener que + infinitivo: tengo que trabajar, ¿tenéis que madrugar?",
+					"hay que + infinitivo (uma só forma, sem sujeito): hay que reservar mesa",
+					"necesitar + infinitivo; no tener que (não é preciso) ≠ no se puede (não é permitido)"
+				],
+				"body": [
+					"Tener que + infinitivo exprime uma obrigação pessoal: alguém tem de fazer alguma coisa. Tener conjuga-se como sempre (tengo, tienes, tiene, tenemos, tenéis, tienen), e o «que» está sempre presente: Tengo que trabajar el sábado. ¿Tenéis que madrugar mañana? (Têm de se levantar cedo amanhã?) Los niños tienen que hacer los deberes (As crianças têm de fazer os trabalhos de casa). Corresponde ao português ter de ou ter que, mas em espanhol a forma é só com «que»: tengo de trabajar não se diz. Necesitar + infinitivo tem um sentido próximo, precisar de, mas sem preposição: Necesito dormir más (preciso de dormir mais).",
+					"Hay que + infinitivo é uma obrigação geral e impessoal: o que é preciso fazer, o que toda a gente tem de fazer. É o mesmo hay de hay un bar, nunca muda e não tem sujeito, como o português é preciso ou há que: Para este restaurante hay que reservar. Hay que llevar el DNI (É preciso andar com o documento de identificação). Usa-se para regras, conselhos para todos e instruções; «tener que» usa-se quando se diz quem tem de o fazer.",
+					"Na negativa, «no tener que» significa que não é preciso: Mañana es fiesta, así que no tienes que ir a clase (não tens de ir às aulas). Não proíbe nada. Para dizer que algo não é permitido, usa-se «no se puede»: Aquí no se puede fumar. Nisto o espanhol funciona como o português (não tens de, não se pode), e pode confiar-se na intuição. O erro mais frequente é deixar cair o «que» ou trocá-lo pelo «de» português: tengo trabajar, tengo de trabajar; o exemplo de contraste Tengo que trabajar el sábado mantém-no. O segundo exemplo de contraste mostra «no tener que» com o sentido de não é preciso. Deber, para conselhos, vem no nível A2."
+				],
+				"examples": [
+					{
+						"id": "a1-tener-que-hay-que-1",
+						"text": "Tengo que trabajar el sábado.",
+						"translation": "Tenho de trabalhar no sábado.",
+						"focus": "Tengo que",
+						"distractors": [
+							"Tengo",
+							"Tengo de",
+							"Tengo a"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-tener-que-hay-que-2",
+						"text": "Para este restaurante hay que reservar.",
+						"translation": "Para este restaurante é preciso reservar.",
+						"focus": "hay que",
+						"distractors": [
+							"hay",
+							"hay de",
+							"hayan que"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-tener-que-hay-que-3",
+						"text": "¿Tenéis que madrugar mañana?",
+						"translation": "Têm de se levantar cedo amanhã? (a vários amigos)",
+						"focus": "Tenéis",
+						"distractors": [
+							"Tienéis",
+							"Tenís",
+							"Teneís"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-tener-que-hay-que-4",
+						"text": "Mañana es fiesta, así que no tienes que ir a clase.",
+						"translation": "Amanhã é feriado, por isso não tens de ir às aulas.",
+						"focus": "no tienes que ir",
+						"distractors": [
+							"no tienes ir",
+							"no tienes que vas",
+							"tienes no que ir"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-tener-que-hay-que-5",
+						"text": "Aquí no se puede fumar.",
+						"translation": "Aqui não se pode fumar.",
+						"focus": "se puede",
+						"distractors": [
+							"se pueden",
+							"puede se",
+							"se puedo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-tener-que-hay-que-6",
+						"text": "Necesito dormir más.",
+						"translation": "Preciso de dormir mais.",
+						"focus": "Necesito dormir",
+						"distractors": [
+							"Necesito que dormir",
+							"Necesito a dormir",
+							"Necesito dormo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-tener-que-hay-que-7",
+						"text": "Los niños tienen que hacer los deberes.",
+						"translation": "As crianças têm de fazer os trabalhos de casa.",
+						"focus": "tienen que",
+						"distractors": [
+							"tienen",
+							"tiene que",
+							"tenen que"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 27,
+			"label": "Verbos reflexos e rotina diária",
+			"lesson": {
+				"id": "a1-reflexive-verbs",
+				"level": "a1",
+				"title": "Verbos reflexos e rotina diária: me levanto, os acostáis",
+				"summary": "Os verbos reflexos levam um pronome que concorda com o sujeito: me levanto, te duchas, se viste, nos acostamos, os acostáis, se llaman. O pronome vai antes do verbo conjugado, ao contrário do português levanto-me, ou junta-se ao infinitivo sem hífen: voy a ducharme.",
+				"pattern": [
+					"me levanto, te levantas, se levanta, nos levantamos, os levantáis, se levantan",
+					"antes do verbo conjugado (me ducho) ou colado ao infinitivo, sem hífen (voy a ducharme)",
+					"as partes do corpo levam artigo: me lavo los dientes, não mis dientes"
+				],
+				"body": [
+					"Um verbo reflexo tem «-se» no fim do infinitivo e um pronome que remete para o sujeito: levantarse (levantar-se), ducharse (tomar duche), vestirse (vestir-se), acostarse (deitar-se), llamarse (chamar-se) e irse (ir-se embora). O pronome muda com a pessoa: me levanto, te levantas, se levanta, nos levantamos, os levantáis, se levantan. Repare-se que «os» é aqui o pronome de vosotros, e não um artigo. O verbo mantém as suas próprias mudanças, por isso vestirse dá «me visto» e acostarse dá «me acuesto», mas «nos acostamos» e «os acostáis». Llamarse é a forma de dizer o nome: Me llamo Lucía. ¿Cómo te llamas? Irse quer dizer ir-se embora: Es tarde, nos vamos. Com vosotros o pronome é sempre «os»: ¿A qué hora os acostáis? Na América Latina, onde ustedes substitui vosotros, a forma é «se acuestan».",
+					"Aqui está a grande diferença em relação ao português de Portugal. O pronome é uma palavra separada que vai antes do verbo conjugado, também numa frase afirmativa e no início da frase, e o «no» vai à frente dele: Me levanto a las siete (levanto-me às sete). No me levanto pronto. Com um infinitivo, junta-se ao fim, numa só palavra e sem hífen: Voy a ducharme. Tengo que levantarme pronto. Também se pode pôr antes do grupo todo, Me voy a duchar, com o mesmo sentido. Formas como levanto me, levanto-me ou duchar-me não existem em espanhol.",
+					"Muitos verbos existem com e sem pronome. Lavo el coche (lavo o carro) tem complemento; me lavo (lavo-me) significa que a ação recai sobre mim. Da mesma forma, levanto la mano (levanto a mão), mas me levanto (levanto-me). Com partes do corpo e peças de roupa, o espanhol usa o artigo, porque o pronome já diz de quem são, tal como o português: Me lavo los dientes (lavo os dentes), me pongo la chaqueta. Quem fala português acerta no artigo, mas tende a pôr o pronome depois do verbo; o primeiro exemplo de contraste, Me levanto a las siete, mostra a ordem espanhola. O segundo, Me lavo los dientes después de comer, mostra o artigo em vez de mis."
+				],
+				"examples": [
+					{
+						"id": "a1-reflexive-verbs-1",
+						"text": "Me levanto a las siete.",
+						"translation": "Levanto-me às sete.",
+						"focus": "Me levanto",
+						"distractors": [
+							"Levanto",
+							"Levanto me",
+							"Yo levanto"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-reflexive-verbs-2",
+						"text": "¿A qué hora os acostáis?",
+						"translation": "A que horas se deitam? (a vários amigos)",
+						"focus": "os acostáis",
+						"distractors": [
+							"se acostáis",
+							"os acuestáis",
+							"nos acostáis"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-reflexive-verbs-3",
+						"text": "Mi hermano se ducha por la noche.",
+						"translation": "O meu irmão toma duche à noite.",
+						"focus": "se ducha",
+						"distractors": [
+							"ducha",
+							"ducha se",
+							"se ducho"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-reflexive-verbs-4",
+						"text": "Voy a ducharme.",
+						"translation": "Vou tomar duche.",
+						"focus": "ducharme",
+						"distractors": [
+							"duchar",
+							"me duchar",
+							"ducharse"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-reflexive-verbs-5",
+						"text": "Me lavo los dientes después de comer.",
+						"translation": "Lavo os dentes depois de almoçar.",
+						"focus": "los",
+						"distractors": [
+							"mis",
+							"mi",
+							"míos"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-reflexive-verbs-6",
+						"text": "¿Cómo te llamas?",
+						"translation": "Como te chamas?",
+						"focus": "te llamas",
+						"distractors": [
+							"llamas",
+							"se llamas",
+							"tú llamas"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-reflexive-verbs-7",
+						"text": "Es tarde, nos vamos.",
+						"translation": "É tarde, vamo-nos embora.",
+						"focus": "nos vamos",
+						"distractors": [
+							"vamos nos",
+							"se vamos",
+							"os vamos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 28,
+			"label": "Com que frequência: expressões de frequência",
+			"lesson": {
+				"id": "a1-frequency-adverbs",
+				"level": "a1",
+				"title": "Com que frequência: siempre, a veces, todos los días",
+				"summary": "As palavras de frequência dizem quantas vezes algo acontece: siempre, normalmente, a menudo, a veces, de vez en cuando, casi nunca. Vão em geral no início ou depois do verbo, nunca entre um pronome como «me» e o seu verbo: siempre me levanto pronto.",
+				"pattern": [
+					"siempre, normalmente, a menudo, muchas veces, a veces, de vez en cuando, casi nunca",
+					"todos los días, los fines de semana, una vez a la semana, dos veces al mes",
+					"no início ou depois do verbo: siempre me levanto pronto, me levanto siempre pronto"
+				],
+				"body": [
+					"Da maior para a menor frequência: siempre (sempre), normalmente (normalmente, muito comum em Espanha), a menudo e muchas veces (muitas vezes, frequentemente), a veces (às vezes), de vez en cuando (de vez em quando), casi nunca (quase nunca). Expressões mais longas dizem com exatidão quantas vezes: todos los días (todos os dias), todas las semanas (todas as semanas), los fines de semana (aos fins de semana), los lunes (às segundas), una vez a la semana (uma vez por semana), dos veces al mes (duas vezes por mês), tres veces al año (três vezes por ano). Repare-se em «a la» e «al», onde o português diz por: dos veces a la semana. Todos concorda com o nome, como em português: todos los días, todas las semanas.",
+					"Advérbios curtos como siempre, normalmente e a menudo vão antes do verbo ou logo depois dele: Siempre desayuno en casa, ou Desayuno siempre en casa. As expressões mais longas vão geralmente no início ou no fim da frase: Los fines de semana me acuesto tarde. Voy al gimnasio dos veces a la semana. Seja qual for a posição, um pronome como «me», «te» ou «se» fica colado ao seu verbo, por isso o advérbio vai antes do pronome ou depois do verbo: Siempre me levanto a las siete, e nunca «me siempre levanto».",
+					"O primeiro exemplo de contraste, Siempre me levanto a las siete, mostra a ordem espanhola: advérbio, pronome, verbo. Pôr o advérbio entre o pronome e o verbo (me siempre levanto) é um erro frequente de principiante; quem fala português tem ainda a tentação de pôr o pronome depois do verbo, como em levanto-me sempre. Em espanhol o pronome vai antes do verbo conjugado: Me levanto siempre a las siete ou Siempre me levanto a las siete. O segundo exemplo de contraste, Todos los días desayuno en casa, mostra a concordância de «todos», que o português faz da mesma maneira. Nesta lição, «casi nunca» aparece antes do verbo; «nunca» como palavra negativa, com regras próprias, é a lição seguinte."
+				],
+				"examples": [
+					{
+						"id": "a1-frequency-adverbs-1",
+						"text": "Siempre me levanto a las siete.",
+						"translation": "Levanto-me sempre às sete.",
+						"focus": "Siempre me levanto",
+						"distractors": [
+							"Me siempre levanto",
+							"Siempre levanto me",
+							"Siempre levanto"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-frequency-adverbs-2",
+						"text": "Voy al gimnasio dos veces a la semana.",
+						"translation": "Vou ao ginásio duas vezes por semana.",
+						"focus": "a la semana",
+						"distractors": [
+							"a semana",
+							"al semana",
+							"de la semana"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-frequency-adverbs-3",
+						"text": "Todos los días desayuno en casa.",
+						"translation": "Todos os dias tomo o pequeno-almoço em casa.",
+						"focus": "Todos los días",
+						"distractors": [
+							"Todo los días",
+							"Todos días",
+							"Todo el días"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-frequency-adverbs-4",
+						"text": "De vez en cuando comemos en un restaurante.",
+						"translation": "De vez em quando comemos num restaurante.",
+						"focus": "De vez en cuando",
+						"distractors": [
+							"De vez a cuando",
+							"De una vez en cuando",
+							"De vez en cuanto"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-frequency-adverbs-5",
+						"text": "Los fines de semana me acuesto tarde.",
+						"translation": "Aos fins de semana deito-me tarde.",
+						"focus": "me acuesto",
+						"distractors": [
+							"me acosto",
+							"acuesto me",
+							"me acuestas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-frequency-adverbs-6",
+						"text": "A veces voy al trabajo en bici.",
+						"translation": "Às vezes vou de bicicleta para o trabalho.",
+						"focus": "A veces",
+						"distractors": [
+							"En veces",
+							"Algunas vez",
+							"A vez"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-frequency-adverbs-7",
+						"text": "Casi nunca veo la tele.",
+						"translation": "Quase nunca vejo televisão.",
+						"focus": "Casi nunca",
+						"distractors": [
+							"Casi no nunca",
+							"Casi ningún",
+							"Casi nunca no"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-frequency-adverbs-8",
+						"text": "Mis padres van a menudo al teatro.",
+						"translation": "Os meus pais vão muitas vezes ao teatro.",
+						"focus": "a menudo",
+						"distractors": [
+							"a menudos",
+							"de menudo",
+							"en menudo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 29,
+			"label": "Negação: nunca, nada, nadie, tampoco",
+			"lesson": {
+				"id": "a1-negative-words",
+				"level": "a1",
+				"title": "Negação: nada, nadie, nunca, tampoco",
+				"summary": "O espanhol usa a dupla negação, como o português: depois do verbo, nada, nadie e nunca precisam de «no» antes do verbo (no veo nada, no viene nadie). Antes do verbo ficam sozinhos: nunca voy, nadie sabe. Tampoco é a negativa de también.",
+				"pattern": [
+					"no + verbo + nada / nadie / nunca: no veo nada, no viene nadie, no voy nunca",
+					"nada / nadie / nunca / tampoco + verbo, sem no: nadie sabe, nunca voy, tampoco tengo coche",
+					"ni... ni: no bebo ni café ni té; yo también (eu também), yo tampoco (eu também não)"
+				],
+				"body": [
+					"As palavras negativas são nada (nada), nadie (ninguém), nunca (nunca), tampoco (também não) e ni... ni (nem... nem). Quando uma delas vem depois do verbo, o verbo continua a precisar de «no» à frente: No veo nada (Não vejo nada). No viene nadie (Não vem ninguém). No voy nunca a la playa. No bebo ni café ni té. As duas negações não se anulam; trabalham juntas e a frase continua negativa. É o mesmo sistema do português, e pode confiar-se nele. Como resposta curta, a palavra pode aparecer sozinha: ¿Quieres algo? No, nada, gracias.",
+					"Quando a palavra negativa vem antes do verbo, faz sozinha o papel de «no»: Nadie sabe la respuesta. Nunca voy al gimnasio. Tampoco tengo coche. Ni Ana ni Luis vienen. Aqui acrescentar «no» é um erro: «nadie no sabe» e «nunca no voy» estão errados, tal como ninguém não sabe em português. Há, portanto, dois padrões corretos com o mesmo sentido: No voy nunca al gimnasio e Nunca voy al gimnasio.",
+					"Para reagir ao que alguém diz, también concorda com uma frase afirmativa e tampoco com uma negativa: Tengo hambre. Yo también. No tengo coche. Yo tampoco. Para discordar diz-se yo sí ou yo no. Aqui está a diferença em relação ao português: onde se diz eu também não, o espanhol tem uma só palavra, tampoco, e «yo también no» está errado. O exemplo de contraste No veo nada mostra que o espanhol precisa das duas negações; não se diz «veo nada» nem «no veo algo». O segundo exemplo de contraste, Yo tampoco, mostra a reação a uma frase negativa; yo también só segue uma frase afirmativa, e para dizer que se tem carro responde-se yo sí. Algún e ningún antes de nomes vêm no nível A2."
+				],
+				"examples": [
+					{
+						"id": "a1-negative-words-1",
+						"text": "No veo nada.",
+						"translation": "Não vejo nada.",
+						"focus": "No veo nada",
+						"distractors": [
+							"Veo nada",
+							"Nada no veo",
+							"No veo nadie"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negative-words-2",
+						"text": "Nadie sabe la respuesta.",
+						"translation": "Ninguém sabe a resposta.",
+						"focus": "Nadie sabe",
+						"distractors": [
+							"Nadie no sabe",
+							"No nadie sabe",
+							"Ningún sabe"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negative-words-3",
+						"text": "Los domingos no viene nadie a la tienda.",
+						"translation": "Aos domingos não vem ninguém à loja.",
+						"focus": "nadie",
+						"distractors": [
+							"alguien",
+							"nadies",
+							"ningunos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negative-words-4",
+						"text": "Nunca voy al gimnasio.",
+						"translation": "Nunca vou ao ginásio.",
+						"focus": "Nunca voy",
+						"distractors": [
+							"Nunca no voy",
+							"No nunca voy",
+							"Voy nunca"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negative-words-5",
+						"text": "—No tengo coche. —Yo tampoco.",
+						"translation": "«Não tenho carro.» «Eu também não.»",
+						"focus": "tampoco",
+						"distractors": [
+							"también",
+							"también no",
+							"no también"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negative-words-6",
+						"text": "No bebo ni café ni té.",
+						"translation": "Não bebo café nem chá.",
+						"focus": "ni café ni té",
+						"distractors": [
+							"o café o té",
+							"ni café o té",
+							"no café no té"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negative-words-7",
+						"text": "—¿Quieres algo? —No, nada, gracias.",
+						"translation": "«Queres alguma coisa?» «Não, nada, obrigado.»",
+						"focus": "nada",
+						"distractors": [
+							"nadie",
+							"algo",
+							"ningún"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"nada",
+					"nadie",
+					"nunca",
+					"tampoco",
+					"ni"
+				]
+			}
+		},
+		{
+			"row": 30,
+			"label": "Gustar e encantar",
+			"lesson": {
+				"id": "a1-gustar",
+				"level": "a1",
+				"title": "Gustar e encantar: me gusta, me gustan",
+				"summary": "Com gustar, o que agrada é o sujeito e quem gosta é me, te, le, nos, os ou les: me gusta el café, me gustan las tapas. Usa-se gusta com uma coisa ou um infinitivo e gustan com plurais. É o contrário de gostar de: não se diz yo gusto del café. Encantar funciona igual.",
+				"pattern": [
+					"me, te, le, nos, os, les + gusta + nome singular ou infinitivo: me gusta el café, nos gusta bailar",
+					"me, te, le, nos, os, les + gustan + nome plural: me gustan las tapas",
+					"a mí me gusta, a ti te gusta, a ella le gusta, a Pedro le gusta; a mí también, a mí tampoco"
+				],
+				"body": [
+					"Gustar não funciona como gostar de, mas como o português agradar, ou como encantar em encanta-me: me gusta el café quer dizer, palavra a palavra, o café agrada-me. Por isso o verbo concorda com aquilo de que se gosta, e não com a pessoa: gusta para uma coisa ou um infinitivo, gustan para várias coisas. Me gusta el fútbol. Me gusta leer y bailar (dois infinitivos, continua gusta). Me gustan las tapas. Quem gosta é indicado por me, te, le, nos, os, les: ¿Os gusta Madrid? A mis padres les gusta el cine. Le serve para ele, ela e usted; les para eles e ustedes. Quando se fala de coisas em geral, o nome leva artigo, ao contrário do português gosto de cães: Me gustan los perros, e não me gustan perros. E não há preposição: me gusta el café, nunca «me gusta del café».",
+					"Para dar ênfase ou esclarecer quem é le ou les, acrescenta-se «a» + pronome ou «a» + nome: a mí me gusta, a ti te gusta, a él, a ella ou a usted le gusta, a nosotros nos gusta, a vosotros os gusta, a ellos les gusta; A mi hermana le gusta bailar. O pronome curto fica mesmo assim: a mí me gusta, nunca «a mí gusta». Encantar (adorar, para coisas e atividades) constrói-se da mesma maneira, como o português encantar: Me encanta el jamón. A mis padres les encantan los perros. Já é forte, por isso nunca leva muy: me encanta muy está errado.",
+					"Para reagir, mantém-se a forma com «a mí»: Me gusta el café. A mí también. No me gustan las aceitunas. A mí tampoco. Para discordar: A mí sí. A mí no. Quem fala português, habituado a eu gosto de, tende a dizer yo gusto el café ou yo gusto de las tapas, ou esquece o plural (me gusta los churros); o exemplo de contraste Me gustan las tapas precisa de gustan porque tapas é plural. O segundo exemplo de contraste, A mí me encanta el jamón, mantém tanto «a mí» como o pronome curto. Verbos semelhantes como doler, apetecer e parecer vêm no nível A2."
+				],
+				"examples": [
+					{
+						"id": "a1-gustar-1",
+						"text": "Me gustan las tapas.",
+						"translation": "Gosto de tapas.",
+						"focus": "gustan",
+						"distractors": [
+							"gusta",
+							"gusto",
+							"gustas"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gustar-2",
+						"text": "¿Os gusta Madrid?",
+						"translation": "Gostam de Madrid? (a vários amigos)",
+						"focus": "Os gusta",
+						"distractors": [
+							"Vosotros gustáis",
+							"Os gustan",
+							"Os gustáis"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gustar-3",
+						"text": "A mi hermana le gusta bailar.",
+						"translation": "A minha irmã gosta de dançar.",
+						"focus": "le gusta",
+						"distractors": [
+							"gusta",
+							"le gustan",
+							"se gusta"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gustar-4",
+						"text": "A mí me encanta el jamón.",
+						"translation": "Eu adoro presunto.",
+						"focus": "A mí me encanta",
+						"distractors": [
+							"A mí encanta",
+							"Yo encanto",
+							"A me encanta"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gustar-5",
+						"text": "—No me gustan las aceitunas. —A mí tampoco.",
+						"translation": "«Não gosto de azeitonas.» «Eu também não.»",
+						"focus": "A mí tampoco",
+						"distractors": [
+							"A mí también no",
+							"Me tampoco",
+							"A mí no tampoco"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gustar-6",
+						"text": "A mis padres les encantan los perros.",
+						"translation": "Os meus pais adoram cães.",
+						"focus": "les encantan",
+						"distractors": [
+							"les encanta",
+							"encantan",
+							"les encantas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gustar-7",
+						"text": "Nos gusta mucho cocinar.",
+						"translation": "Gostamos muito de cozinhar.",
+						"focus": "gusta",
+						"distractors": [
+							"gustan",
+							"gustamos",
+							"gusto"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"gustar",
+					"encantar"
+				]
+			}
+		},
+		{
+			"row": 31,
+			"label": "Ligar ideias: y, o, pero, porque",
+			"lesson": {
+				"id": "a1-connectors-basic",
+				"level": "a1",
+				"title": "Ligar ideias: y, o, pero, porque",
+				"summary": "A conjunção «y» passa a «e» antes de um som i, e «o» passa a «u» antes de um som o: padre e hijo, siete u ocho. Pero significa mas, e «porque» significa porque; a pergunta ¿por qué? escreve-se em duas palavras, com acento.",
+				"pattern": [
+					"y (e), mas «e» antes de i-, hi-: padre e hijo; o (ou), mas «u» antes de o-, ho-: siete u ocho",
+					"pero (mas), también (também), entonces (então), bueno (bem, pronto)",
+					"¿Por qué...? (porquê) Porque... (porque): ¿Por qué estudias español? Porque vivo en Madrid."
+				],
+				"body": [
+					"As conjunções «y» (e) e «o» (ou) mudam antes de certos sons, para que duas vogais iguais não se juntem. «Y» passa a «e» antes de uma palavra que começa pelo som i, escrito i- ou hi-: Juan e Isabel, padre e hijo, geografía e historia. Mantém-se «y» antes de hie- e hia-, que começam por outro som: agua y hielo. «O» passa a «u» antes de uma palavra que começa pelo som o, escrito o- ou ho-: siete u ocho, mujeres u hombres. Só a palavrinha muda, e só por causa do som da palavra seguinte. Atenção: este «e» espanhol tem a forma do «e» português, mas só aparece antes do som i; em todos os outros casos a conjunção é «y».",
+					"Pero (mas) liga duas ideias que se opõem: El piso es pequeño, pero es muy bonito. Atenção ao falso amigo: onde o português diz mas, o espanhol diz pero; em espanhol, «mas» sem acento é uma palavra literária e rara, e más, com acento, quer dizer mais. También quer dizer também: Hablo inglés y también un poco de francés. Para perguntar porquê, usa-se ¿por qué?, duas palavras com acento em qué; para responder usa-se «porque», uma palavra sem acento: ¿Por qué estudias español? Porque vivo en Madrid. Na fala, os espanhóis começam muitas vezes a frase com bueno (bem, pronto) e usam entonces para então: Bueno, entonces nos vemos a las ocho.",
+					"O exemplo de contraste ¿Por qué estudias español? Porque vivo en Madrid mostra as duas grafias: em português de Portugal a pergunta usa porque ou porquê, mas em espanhol a pergunta é sempre por qué, separado e com acento, e só a resposta leva porque. O outro exemplo de contraste, Juan e Isabel son hermanos, mostra «y» a passar a «e». Depois de uma negação, onde o português diz mas sim ou senão (não é vermelho, mas sim azul), o espanhol usa «sino» (no es rojo, sino azul), e não pero. «Sino» aparece numa lição posterior; por agora, pero usa-se só onde o português diria simplesmente mas. Aunque e sin embargo também vêm mais tarde."
+				],
+				"examples": [
+					{
+						"id": "a1-connectors-basic-1",
+						"text": "Juan e Isabel son hermanos.",
+						"reading": "/xwan e iˈsaβel son eɾˈmanos/",
+						"translation": "O Juan e a Isabel são irmãos.",
+						"focus": "e Isabel",
+						"distractors": [
+							"y Isabel",
+							"i Isabel",
+							"u Isabel"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-connectors-basic-2",
+						"text": "¿Quieres siete u ocho?",
+						"reading": "/ˈkjeɾes ˈsjete u ˈot͡ʃo/",
+						"translation": "Queres sete ou oito?",
+						"focus": "u ocho",
+						"distractors": [
+							"o ocho",
+							"e ocho",
+							"ou ocho"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-connectors-basic-3",
+						"text": "El piso es pequeño, pero es muy bonito.",
+						"translation": "O apartamento é pequeno, mas é muito bonito.",
+						"focus": "pero",
+						"distractors": [
+							"sino",
+							"si no"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-connectors-basic-4",
+						"text": "—¿Por qué estudias español? —Porque vivo en Madrid.",
+						"translation": "«Porque estudas espanhol?» «Porque moro em Madrid.»",
+						"focus": "Porque",
+						"distractors": [
+							"Por qué",
+							"Porqué",
+							"Por que"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-connectors-basic-5",
+						"text": "¿Por qué no vienes a la fiesta?",
+						"translation": "Porque não vens à festa?",
+						"focus": "Por qué",
+						"distractors": [
+							"Porqué",
+							"Por que"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-connectors-basic-6",
+						"text": "Hablo inglés y también un poco de francés.",
+						"translation": "Falo inglês e também um pouco de francês.",
+						"focus": "también",
+						"distractors": [
+							"tampoco",
+							"tan bien",
+							"también no"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"y",
+					"e",
+					"o",
+					"u",
+					"pero",
+					"porque",
+					"también",
+					"entonces"
+				]
+			}
+		},
+		{
+			"row": 32,
+			"label": "Estar + gerúndio: o que está a acontecer",
+			"lesson": {
+				"id": "a1-estar-gerund",
+				"level": "a1",
+				"title": "Estar + gerúndio: estoy leyendo",
+				"summary": "Estar + gerúndio descreve o que está a acontecer agora ou por estes dias: estoy leyendo, estamos viviendo en Madrid este año. Corresponde ao português estar a + infinitivo, mas estoy a leer não existe. O gerúndio termina em -ando (-ar) ou -iendo (-er, -ir) e nunca muda.",
+				"pattern": [
+					"estoy, estás, está, estamos, estáis, están + -ando / -iendo: estoy hablando, estás comiendo",
+					"leyendo, oyendo; durmiendo, pidiendo, diciendo",
+					"pronomes: me estoy duchando = estoy duchándome"
+				],
+				"body": [
+					"O gerúndio espanhol corresponde ao gerúndio português (falando, comendo), mas a terminação das segunda e terceira conjugações é -iendo. Os verbos em -ar fazem -ando (hablar, hablando; trabajar, trabajando) e os verbos em -er e -ir fazem -iendo (comer, comiendo; vivir, viviendo). Só estar muda com a pessoa: estoy, estás, está, estamos, estáis, están; o gerúndio fica sempre igual. Quando o radical termina em vogal, o i de -iendo passa a y: leer, leyendo; oír, oyendo; traer, trayendo. Os verbos em -ir com mudança de radical têm também uma pequena mudança no gerúndio: dormir, durmiendo; pedir, pidiendo; decir, diciendo; repetir, repitiendo.",
+					"Estar + gerúndio descreve uma ação em curso neste momento: ¿Qué estáis haciendo? Estoy cocinando. Serve também para uma situação temporária por estes dias: Este año estamos viviendo en Madrid. Estoy aprendiendo español. Em Portugal diz-se estou a cozinhar, com «a» e infinitivo, mas o espanhol só tem o gerúndio: estoy a cocinar está errado. Os pronomes vão antes de estar ou juntam-se ao fim do gerúndio, que então precisa de acento gráfico para manter a sílaba tónica: Me estoy duchando ou Estoy duchándome.",
+					"Não convém abusar da forma. Para o futuro, o espanhol usa o presente ou «ir a», e não estar + gerúndio: mañana trabajo, voy a cenar con Ana. E verbos de estado, como tener, querer, saber ou conocer, ficam no presente simples: Tengo dos hermanos, e não estoy teniendo, como mostra o primeiro exemplo de contraste; também em português se diz tenho dois irmãos. O presente simples serve muitas vezes (¿Qué haces? O que estás a fazer?), mas estar + gerúndio sublinha que a ação está a decorrer. O segundo exemplo de contraste, Los niños están durmiendo, mostra o gerúndio de um verbo com mudança de radical: durmiendo, e não dormiendo, nem o português dormindo."
+				],
+				"examples": [
+					{
+						"id": "a1-estar-gerund-1",
+						"text": "Ahora estoy leyendo un libro muy bueno.",
+						"reading": "/aˈoɾa esˈtoj leˈʝendo un ˈliβɾo muj ˈβweno/",
+						"translation": "Neste momento estou a ler um livro muito bom.",
+						"focus": "leyendo",
+						"distractors": [
+							"leiendo",
+							"leendo",
+							"leído"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-estar-gerund-2",
+						"text": "¿Qué estáis haciendo?",
+						"translation": "O que estão a fazer? (a vários amigos)",
+						"focus": "estáis haciendo",
+						"distractors": [
+							"estáis haciando",
+							"sois haciendo",
+							"estáis hacer"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-estar-gerund-3",
+						"text": "Los niños están durmiendo.",
+						"translation": "As crianças estão a dormir.",
+						"focus": "durmiendo",
+						"distractors": [
+							"dormiendo",
+							"duermiendo",
+							"dormindo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-estar-gerund-4",
+						"text": "Este año estamos viviendo en Madrid.",
+						"translation": "Este ano estamos a viver em Madrid.",
+						"focus": "estamos viviendo",
+						"distractors": [
+							"somos viviendo",
+							"estamos vivando",
+							"estamos vivir"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-estar-gerund-5",
+						"text": "Ahora no puedo, estoy duchándome.",
+						"translation": "Agora não posso, estou a tomar duche.",
+						"focus": "duchándome",
+						"distractors": [
+							"duchandome",
+							"duchándose",
+							"me duchando"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-estar-gerund-6",
+						"text": "Tengo dos hermanos.",
+						"translation": "Tenho dois irmãos.",
+						"focus": "Tengo",
+						"distractors": [
+							"Estoy teniendo",
+							"Estoy tengo",
+							"Teniendo"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-estar-gerund-7",
+						"text": "¿Qué está diciendo el profesor?",
+						"translation": "O que está o professor a dizer?",
+						"focus": "diciendo",
+						"distractors": [
+							"deciendo",
+							"diziendo",
+							"dicendo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 33,
+			"label": "Pretérito perfecto: o que se fez hoje",
+			"lesson": {
+				"id": "a1-preterito-perfecto",
+				"level": "a1",
+				"title": "Pretérito perfecto: hoy me he levantado a las siete",
+				"summary": "Em Espanha, haber + particípio exprime o passado num período que inclui o presente: hoy, esta mañana, esta semana, este año, ya, todavía no. Hoy me he levantado a las siete. Não equivale ao perfeito composto português. Particípios em -ado ou -ido; hecho, visto e dicho são irregulares.",
+				"pattern": [
+					"he, has, ha, hemos, habéis, han + particípio: he hablado, has comido, hemos vivido",
+					"hoy, esta mañana, esta semana, este año, ya, todavía no",
+					"irregulares: hecho (hacer), visto (ver), dicho (decir); nada entre haber e o particípio"
+				],
+				"body": [
+					"O pretérito perfecto (ou pretérito perfecto compuesto) forma-se com o presente de haber e um particípio: he, has, ha, hemos, habéis, han. O auxiliar é sempre haber, nunca tener: he comido, e não tengo comido. Os verbos em -ar fazem o particípio em -ado (hablar, hablado; trabajar, trabajado), os verbos em -er e -ir em -ido (comer, comido; vivir, vivido; ir, ido). Aqui o particípio nunca muda: Ana ha llegado, las chicas han llegado. Três verbos frequentes têm particípios irregulares que já são precisos: hacer, hecho; ver, visto; decir, dicho. Os outros particípios irregulares vêm no nível A2.",
+					"Em Espanha, e sobretudo em Madrid e no centro, este é o tempo do passado dentro de um período que inclui hoje ou agora: hoy, esta mañana (mesmo que a manhã já tenha acabado), esta tarde, esta semana, este mes, este año. Hoy me he levantado a las siete. Esta semana hemos trabajado mucho. Usa-se também com ya (já) e todavía no (ainda não): ¿Habéis comido ya? Todavía no he hecho los deberes. Na maior parte da América Latina, e em partes de Espanha como as Canárias e o noroeste, usa-se aqui o passado simples (hoy me levanté); esse tempo, o indefinido, aprende-se no nível A2, para tempos terminados como ayer.",
+					"Haber e o particípio formam um bloco que nada pode quebrar. Os pronomes e o «no» vão antes de haber: me he levantado, no se ha levantado. Nunca «he me levantado» nem «ha no comido». Para quem fala português, o maior risco é seguir o pretérito perfeito simples, como em hoje levantei-me às sete, e dizer «me levanté hoy», que é como se fala na América Latina mas não a norma de Madrid; o primeiro exemplo de contraste, Hoy me he levantado a las siete, é a escolha espanhola. O pretérito perfeito composto português (tenho trabalhado muito) também engana, porque indica uma ação repetida ou contínua até agora, e não um facto pontual de hoje. O segundo exemplo de contraste, Mi hijo no se ha levantado todavía, mostra «no» e «se» antes de ha."
+				],
+				"examples": [
+					{
+						"id": "a1-preterito-perfecto-1",
+						"text": "Hoy me he levantado a las siete.",
+						"translation": "Hoje levantei-me às sete.",
+						"focus": "me he levantado",
+						"distractors": [
+							"he me levantado",
+							"me he levantar",
+							"me levantado"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-preterito-perfecto-2",
+						"text": "¿Habéis comido ya?",
+						"translation": "Já comeram? (a vários amigos)",
+						"focus": "Habéis",
+						"distractors": [
+							"Habís",
+							"Hais",
+							"Hayáis"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-preterito-perfecto-3",
+						"text": "Esta semana hemos trabajado mucho.",
+						"translation": "Esta semana trabalhámos muito.",
+						"focus": "hemos trabajado",
+						"distractors": [
+							"habemos trabajado",
+							"hemos trabajando",
+							"hemos trabajada"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-preterito-perfecto-4",
+						"text": "Todavía no he hecho los deberes.",
+						"translation": "Ainda não fiz os trabalhos de casa.",
+						"focus": "hecho",
+						"distractors": [
+							"hacido",
+							"hechado",
+							"hecha"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-preterito-perfecto-5",
+						"text": "Esta mañana he visto a tu hermano en el metro.",
+						"translation": "Esta manhã vi o teu irmão no metro.",
+						"focus": "visto",
+						"distractors": [
+							"vido",
+							"veído",
+							"vista"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-preterito-perfecto-6",
+						"text": "Mi hijo no se ha levantado todavía.",
+						"translation": "O meu filho ainda não se levantou.",
+						"focus": "no se ha levantado",
+						"distractors": [
+							"no ha se levantado",
+							"se no ha levantado",
+							"no ha levantado se"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-preterito-perfecto-7",
+						"text": "¿Qué has dicho?",
+						"translation": "O que disseste?",
+						"focus": "dicho",
+						"distractors": [
+							"decido",
+							"dicido",
+							"dichado"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"haber"
+				]
+			}
+		}
+	]
+}

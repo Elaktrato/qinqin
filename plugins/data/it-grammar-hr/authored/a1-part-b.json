@@ -1,0 +1,2440 @@
+{
+	"level": {
+		"id": "a1"
+	},
+	"rows": [
+		{
+			"row": 18,
+			"label": "Modalni glagoli: potere, volere, dovere (+ sapere za vještine)",
+			"lesson": {
+				"id": "a1-modal-verbs",
+				"level": "a1",
+				"title": "Potere, volere, dovere i sapere: moći, htjeti, morati, znati",
+				"summary": "Potere (moći, smjeti), volere (htjeti) i dovere (morati) nepravilni su glagoli iza kojih dolazi infinitiv bez prijedloga: posso venire, voglio mangiare, devo studiare. Za naučenu vještinu talijanski koristi sapere, kao naše „znati“: so nuotare (znam plivati).",
+				"pattern": [
+					"posso, puoi, può, possiamo, potete, possono; voglio, vuoi, vuole, vogliamo, volete, vogliono",
+					"devo, devi, deve, dobbiamo, dovete, devono; so, sai, sa, sappiamo, sapete, sanno",
+					"modalni glagol + infinitiv, bez prijedloga: posso entrare? devo farlo ili lo devo fare; vorrei un caffè"
+				],
+				"body": [
+					"Tri modalna glagola nepravilna su u prezentu pa ih uči kao cjelinu. Potere: posso, puoi, può, possiamo, potete, possono. Volere: voglio, vuoi, vuole, vogliamo, volete, vogliono. Dovere: devo, devi, deve, dobbiamo, dovete, devono. Pazi na naglasni znak u può i na dvostruko b u dobbiamo. Iza sva tri glagola izravno dolazi infinitiv, bez ikakvog prijedloga između: Posso aprire la finestra? (Mogu li otvoriti prozor?), Voglio imparare il tedesco (Želim naučiti njemački), Domani dobbiamo partire presto (Sutra moramo rano krenuti). Ovdje se možeš osloniti na hrvatski, jer i mi kažemo „moram učiti“, „želim jesti“; oblici poput voglio di mangiare ili devo a studiare pogrešni su. Volere može imati i imenicu kao dopunu: Voglio un gelato. Potere ne može, pa je Posso una domanda? pogrešno; reci Posso fare una domanda?",
+					"Potere znači i moći i smjeti: Non posso venire stasera (Večeras ne mogu doći), Posso entrare? (Smijem li ući?); bezlični oblik Qui non si può fumare (Ovdje se ne smije pušiti) dolazi na razini A2. Kad nešto tražiš u trgovini ili kafiću, voglio zvuči grubo, kao „hoću“; Talijani kažu vorrei (htio bih, htjela bih), kondicional glagola volere: Vorrei un bicchiere d'acqua, per favore. Nikad ne tvori volerei, takav oblik ne postoji. Dovere znači morati; „morati“ se u standardnom talijanskom nikad ne izriče s avere a, pa je ho a lavorare pogrešno. (Avere da + infinitiv, kao u ho da fare, znači „imam posla“; za „moram raditi“ reci devo lavorare.)",
+					"Za naučenu vještinu, poput plivanja, vožnje ili sviranja, talijanski koristi sapere, a ne potere, baš kao što mi kažemo „znam plivati“: So nuotare (Znam plivati), Mia figlia sa già leggere (Moja kći već zna čitati). Pazi, jer u hrvatskom ponekad kažemo i „mogu plivati“ u tom smislu; u talijanskom Posso nuotare znači samo da te trenutno ništa ne sprječava, na primjer bazen je otvoren ili ti liječnik dopušta. I sapere je nepravilan: so, sai, sa, sappiamo, sapete, sanno. Ispred infinitiva nikad ne stavljaj conoscere (poznavati osobu ili mjesto): conosco nuotare je pogrešno. Razlika je ista kao između „znati“ i „poznavati“.",
+					"Nenaglašene zamjenice (objektne i povratne) mogu stajati ispred modalnog glagola ili se spojiti s krajem infinitiva, koji tada gubi završno -e: Lo devo fare oggi ili Devo farlo oggi (Moram to napraviti danas); Mi devo alzare ili Devo alzarmi. Oba su oblika jednako ispravna. Zamjenica nikad ne smije stajati između modalnog glagola i infinitiva: devo lo fare je pogrešno. Primjeri za usporedbu pokazuju dvije zamke: sapere za vještinu (Mia figlia sa già nuotare) i dovere, a ne avere, za „morati“ (Domani dobbiamo partire presto)."
+				],
+				"examples": [
+					{
+						"id": "a1-modal-verbs-1",
+						"text": "Io stasera non posso uscire.",
+						"translation": "Večeras ne mogu izaći.",
+						"focus": "posso",
+						"distractors": [
+							"puoi",
+							"poto",
+							"posso di"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-modal-verbs-2",
+						"text": "Mia figlia sa già nuotare.",
+						"translation": "Moja kći već zna plivati.",
+						"focus": "sa",
+						"distractors": [
+							"sape",
+							"conosce",
+							"sapa"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-modal-verbs-3",
+						"text": "Vuoi venire al cinema con noi?",
+						"translation": "Hoćeš li doći s nama u kino?",
+						"focus": "Vuoi",
+						"distractors": [
+							"Voi",
+							"Vuoli",
+							"Vuoi di"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-modal-verbs-4",
+						"text": "Domani dobbiamo partire presto.",
+						"translation": "Sutra moramo rano krenuti.",
+						"focus": "dobbiamo",
+						"distractors": [
+							"doviamo",
+							"abbiamo",
+							"dobbiamo di"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-modal-verbs-5",
+						"text": "I bambini non possono entrare.",
+						"translation": "Djeca ne smiju ući.",
+						"focus": "possono",
+						"distractors": [
+							"potono",
+							"può",
+							"possiamo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-modal-verbs-6",
+						"text": "Vorrei un bicchiere d'acqua, per favore.",
+						"translation": "Htio bih čašu vode, molim.",
+						"focus": "Vorrei",
+						"distractors": [
+							"Volerei",
+							"Volo",
+							"Voglio di"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-modal-verbs-7",
+						"text": "Devo farlo oggi.",
+						"translation": "Moram to napraviti danas.",
+						"focus": "farlo",
+						"distractors": [
+							"fare lo",
+							"lo fare",
+							"fallo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-modal-verbs-8",
+						"text": "Ragazzi, potete parlare più piano?",
+						"translation": "Ljudi, možete li govoriti sporije?",
+						"focus": "potete",
+						"distractors": [
+							"possete",
+							"potite",
+							"puoi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"potere",
+					"volere",
+					"dovere",
+					"sapere"
+				]
+			}
+		},
+		{
+			"row": 19,
+			"label": "Prijedlozi s članom: del, al, nel, sul, dal (i dell', all')",
+			"lesson": {
+				"id": "a1-articulated-prepositions",
+				"level": "a1",
+				"title": "Prijedlozi spojeni s članom: del, al, nel, sul, dal",
+				"summary": "Di, a, da, in i su spajaju se s određenim članom u jednu riječ: di + il = del, a + la = alla, in + il = nel, su + lo = sullo, da + l' = dall'. Član unutar spojenog oblika slijedi uobičajena pravila (il, lo, l', la, i, gli, le). Con, per i tra ostaju odvojeni.",
+				"pattern": [
+					"il: del, al, dal, nel, sul; lo: dello, allo, dallo, nello, sullo; l': dell', all', dall', nell', sull'",
+					"la: della, alla, dalla, nella, sulla; i: dei, ai, dai, nei, sui",
+					"gli: degli, agli, dagli, negli, sugli; le: delle, alle, dalle, nelle, sulle; con il (col), per il"
+				],
+				"body": [
+					"Kad se di, a, da, in ili su nađu ispred određenog člana, stapaju se s njim u jednu riječ, koja se zove preposizione articolata (prijedlog spojen s članom). In se pritom mijenja u ne-, a di u de-: di + il = del, in + il = nel, in + la = nella, di + i = dei. Član unutar spojenog oblika zadržava svoj uobičajeni oblik, pa najprije odaberi član koji bi imenica imala sama, a onda ga spoji: il tavolo, dakle sul tavolo (na stolu); lo studio, dakle nello studio; l'ufficio, dakle dall'ufficio; la borsa, dakle nella borsa; i nonni, dakle dei nonni; gli amici, dakle agli amici; le sei, dakle alle sei. Ispred la, lo i le l se udvostručuje: alla, dello, nelle. Ispred samoglasnika oblici se krate kao i sam član: all'università, dell'acqua, nell'armadio.",
+					"Pisati dva dijela odvojeno (a il, in la, di i) u suvremenom je talijanskom uvijek pogrešno; spojeni su oblici obvezni. Hrvatski nema člana pa ti je najveća opasnost da ga izostaviš i kažeš a cinema ili su tavolo, kao „u kino“, „na stol“. Ondje gdje imenica u talijanskom traži član, stoji spojeni oblik: Vado al cinema (Idem u kino), Il libro è sul tavolo. Ondje gdje talijanski ne koristi član, kao u a casa, in Italia, a Roma, nema se što spojiti; o tim slučajevima govori sljedeća lekcija.",
+					"Con se može spojiti s il u col (col treno), ali con il je danas češći i uvijek ispravan; oblici poput collo ili colla zastarjeli su i ne treba ih koristiti. Per, tra i fra nikad se ne spajaju: per il treno, tra le case. Spajanje nije stvar izbora: a il nikad ne može ostati odvojeno. Prvi primjer za usporedbu, Vado al cinema stasera, pokazuje zamku izostavljenog člana; drugi, Do il regalo agli amici di Luca, pokazuje da gli prelazi u agli, a nikad u ai, ispred samoglasnika."
+				],
+				"examples": [
+					{
+						"id": "a1-articulated-prepositions-1",
+						"text": "Il libro è sul tavolo.",
+						"translation": "Knjiga je na stolu.",
+						"focus": "sul",
+						"distractors": [
+							"su il",
+							"sullo",
+							"sulla"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-articulated-prepositions-2",
+						"text": "Vado al cinema stasera.",
+						"translation": "Večeras idem u kino.",
+						"focus": "al",
+						"distractors": [
+							"a il",
+							"allo",
+							"alla"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-articulated-prepositions-3",
+						"text": "Lavoro nello studio di un avvocato.",
+						"translation": "Radim u odvjetničkom uredu.",
+						"focus": "nello",
+						"distractors": [
+							"nel",
+							"in lo",
+							"nella"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-articulated-prepositions-4",
+						"text": "Torno dall'ufficio alle sei.",
+						"translation": "U šest se vraćam iz ureda.",
+						"focus": "dall'ufficio",
+						"distractors": [
+							"dal ufficio",
+							"da l'ufficio",
+							"dallo ufficio"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-articulated-prepositions-5",
+						"text": "Questa è la casa dei miei nonni.",
+						"translation": "Ovo je kuća mojih djeda i bake.",
+						"focus": "dei",
+						"distractors": [
+							"di i",
+							"degli",
+							"delle"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-articulated-prepositions-6",
+						"text": "Metto le chiavi nella borsa.",
+						"translation": "Stavljam ključeve u torbu.",
+						"focus": "nella",
+						"distractors": [
+							"in la",
+							"nelle",
+							"nel"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-articulated-prepositions-7",
+						"text": "Do il regalo agli amici di Luca.",
+						"translation": "Dajem poklon Lucinim prijateljima.",
+						"focus": "agli",
+						"distractors": [
+							"ai",
+							"a gli",
+							"alli"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-articulated-prepositions-8",
+						"text": "Parlo con il professore di storia.",
+						"translation": "Razgovaram s profesorom povijesti.",
+						"focus": "con il",
+						"distractors": [
+							"con lo",
+							"con la",
+							"col il"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 20,
+			"label": "Prijedlozi mjesta i smjera: a, in, da, di (a Roma, in Italia, a casa, da Maria)",
+			"lesson": {
+				"id": "a1-prepositions-place",
+				"level": "a1",
+				"title": "A, in, da i di uz mjesta: a Roma, in Italia, a casa, da Maria",
+				"summary": "Talijanski koristi isti prijedlog za mjesto gdje jesi i mjesto kamo ideš: a za gradove (a Roma), in za države i regije (in Italia), da za nečiji dom ili radno mjesto (da Maria) i di za podrijetlo (sono di Napoli). A casa, a scuola, in banca, in centro ustaljeni su izrazi.",
+				"pattern": [
+					"a + mjesto ili grad: vivo a Torino, vado a Parigi; in + država, regija, veliki otok: in Spagna, in Toscana",
+					"da + nečiji dom ili radno mjesto: vado da Maria, dal medico; di + rodni grad: sono di Napoli (ali vengo da Napoli)",
+					"a casa, a scuola, a teatro, a letto; in banca, in centro, in ufficio, in montagna, in macchina"
+				],
+				"body": [
+					"Talijanski ne razlikuje biti negdje i ići onamo: isti prijedlog odgovara i na pitanje dove? (gdje?) i na pitanje kamo. Hrvatski tu razliku izriče padežom („u Torinu“ prema „u Torino“), a talijanski ni prijedlogom ni oblikom riječi: Abito a Torino i Vado a Torino imaju isti a. Gradovi, mjesta i mali otoci dobivaju a: a Roma, a Firenze, a Capri. Države, regije, savezne države i veliki otoci dobivaju in: in Italia, in Germania, in Toscana, in Sicilia, in Sardegna. Kad država ima dodatak ili je u množini, pojavljuje se spojeni oblik: negli Stati Uniti, nell'Italia del Nord. Budući da u hrvatskom i za grad i za državu kažemo „u“, lako ćeš napisati in Roma; zapamti: a za grad, in za državu.",
+					"Da ispred osobe znači kod nje ili k njoj, u njezin dom ili na njezino radno mjesto, kao hrvatski „kod“: Stasera ceno da Maria (Večeras večeram kod Marije), Domani vado dal dentista (Sutra idem zubaru). Ni ovdje se ne razlikuje mjesto od smjera: da Maria je i „kod Marije“ i „Mariji“. U tom značenju nikad ne koristi a s osobom: vado a Maria je pogrešno. Di kaže odakle je netko: Di dove sei? Sono di Firenze (Ja sam iz Firence). Uz venire podrijetlo se izriče s da: Vengo da Firenze. Učenici često kažu sono da Firenze, prevodeći hrvatsko „iz“, ali to je pogrešno: sono di Firenze.",
+					"Mnoga svakodnevna mjesta dolaze s a ili in bez člana i jednostavno ih treba naučiti: a casa, a scuola, a teatro, a letto (ali al cinema, al mare, s članom); in banca, in centro, in ufficio, in palestra, in piscina, in biblioteca, in montagna, in campagna. Prijevozna sredstva dobivaju in: in macchina, in treno, in autobus, ali a piedi (pješice). Član dodaj samo kad je mjesto pobliže određeno: in banca, ali nella banca di mio zio. Postoji i in casa, sa značenjem „u kući, unutra“. Primjeri za usporedbu, L'estate prossima andiamo in Spagna i Dopo la lezione vado da Maria, pokazuju dvije najčešće zamke: a uz državu i a uz osobu."
+				],
+				"examples": [
+					{
+						"id": "a1-prepositions-place-1",
+						"text": "Sono di Napoli ma vivo a Torino.",
+						"translation": "Ja sam iz Napulja, ali živim u Torinu.",
+						"focus": "a Torino",
+						"distractors": [
+							"nel Torino",
+							"al Torino",
+							"da Torino"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-place-2",
+						"text": "L'estate prossima andiamo in Spagna.",
+						"translation": "Sljedećeg ljeta idemo u Španjolsku.",
+						"focus": "in Spagna",
+						"distractors": [
+							"a Spagna",
+							"nella Spagna",
+							"alla Spagna"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-place-3",
+						"text": "Stasera resto a casa.",
+						"translation": "Večeras ostajem kod kuće.",
+						"focus": "a casa",
+						"distractors": [
+							"alla casa",
+							"a la casa",
+							"casa"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-place-4",
+						"text": "Dopo la lezione vado da Maria.",
+						"translation": "Nakon sata idem Mariji.",
+						"focus": "da Maria",
+						"distractors": [
+							"a Maria",
+							"in Maria",
+							"alla Maria"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-place-5",
+						"text": "Mio padre lavora in banca.",
+						"translation": "Moj otac radi u banci.",
+						"focus": "in banca",
+						"distractors": [
+							"a banca",
+							"in la banca",
+							"nel banca"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-place-6",
+						"text": "Domani i bambini non vanno a scuola.",
+						"translation": "Sutra djeca ne idu u školu.",
+						"focus": "a scuola",
+						"distractors": [
+							"al scuola",
+							"in la scuola",
+							"da scuola"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-place-7",
+						"text": "Di dove sei? Sono di Firenze.",
+						"translation": "Odakle si? Iz Firence sam.",
+						"focus": "Sono di Firenze",
+						"distractors": [
+							"Sono da Firenze",
+							"Vengo di Firenze",
+							"Sono in Firenze"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-place-8",
+						"text": "Andiamo in centro in macchina.",
+						"translation": "Idemo autom u centar.",
+						"focus": "in centro",
+						"distractors": [
+							"a centro",
+							"da centro",
+							"per centro"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 21,
+			"label": "Posvojni pridjevi s članom (il mio libro) i bez njega za obitelj (mia madre)",
+			"lesson": {
+				"id": "a1-possessives",
+				"level": "a1",
+				"title": "Posvojni pridjevi: il mio libro, la tua casa, ali mia madre",
+				"summary": "Posvojni pridjevi slažu se sa stvari koja se posjeduje, a ne s posjednikom, i obično imaju član: il mio libro, la sua borsa, i nostri amici. Uz jednog člana obitelji član otpada: mia madre, suo fratello; loro ga uvijek zadržava: la loro figlia.",
+				"pattern": [
+					"il mio, la mia, i miei, le mie; il tuo, la tua, i tuoi, le tue; il suo, la sua, i suoi, le sue",
+					"il nostro, la nostra, i nostri, le nostre; il vostro...; il loro, la loro, i loro, le loro",
+					"obitelj, jednina, bez člana: mia madre, suo padre; ali i miei fratelli, la loro madre, la mia sorellina"
+				],
+				"body": [
+					"Talijanski posvojni pridjev slaže se u rodu i broju s imenicom uz koju stoji, kao i u hrvatskom (moja torba, moji prijatelji), ali obično dolazi iza člana: il mio telefono, la mia macchina, i miei libri, le mie scarpe. Oblici su mio, tuo, suo, nostro, vostro, s množinama miei, tuoi, suoi (pazi na -ei i -oi) i ženskim oblicima na -a i -e. Loro (njihov) se nikad ne mijenja: il loro cane, la loro casa, i loro figli. Hrvatski nema člana pa je najčešća pogreška izostaviti ga, kao u „ovo je moj auto“: reci Questa è la mia macchina, a ne questa è mia macchina. Uz pokaznu zamjenicu ili broj član otpada: questo mio amico, due miei colleghi.",
+					"Posvojni pridjev slaže se sa stvari koja se posjeduje, a ne s osobom koja je posjeduje. Zato suo i sua znače i „njegov“ i „njezin“: Marco cerca la sua borsa (Marco traži svoju torbu), Anna non trova il suo telefono (Anna ne može naći svoj mobitel). Iako misliš „njezin“, reći ćeš il suo telefono, jer je telefono muškog roda. Talijanski nema ni povratno-posvojnu zamjenicu „svoj“: i za „svoj“ i za „njegov“ ili „njezin“ stoji suo. U oslovljavanju s Vi isti oblici znače „Vaš“ i često se pišu velikim slovom: Signora, questo è il Suo ombrello?",
+					"Uz jednog člana obitelji član otpada: mia madre, mio padre, tuo fratello, sua moglie, nostro zio, vostra cugina. Član se vraća u množini (i miei fratelli, le tue sorelle), uz loro (la loro madre), uz umanjenicu ili pridjev (la mia sorellina, il mio fratello maggiore) i često uz mamma i papà (la mia mamma, iako je mia mamma također uobičajeno). Primjeri za usporedbu, Mia madre è insegnante i Anna non trova il suo telefono, pokazuju dva pravila koja su najteža: bez člana uz člana obitelji i slaganje sa stvari koja se posjeduje."
+				],
+				"examples": [
+					{
+						"id": "a1-possessives-1",
+						"text": "Questa è la mia macchina.",
+						"translation": "Ovo je moj auto.",
+						"focus": "la mia",
+						"distractors": [
+							"mia",
+							"il mio",
+							"la mio"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-2",
+						"text": "Mia madre è insegnante.",
+						"translation": "Moja majka je učiteljica.",
+						"focus": "Mia madre",
+						"distractors": [
+							"La mia madre",
+							"Il mio madre",
+							"Mio madre"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-3",
+						"text": "Marco viaggia sempre con sua moglie.",
+						"translation": "Marco uvijek putuje sa svojom ženom.",
+						"focus": "sua moglie",
+						"distractors": [
+							"la sua moglie",
+							"suo moglie",
+							"sue moglie"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-4",
+						"text": "Anna non trova il suo telefono.",
+						"translation": "Anna ne može naći svoj mobitel.",
+						"focus": "il suo",
+						"distractors": [
+							"la sua",
+							"il sua",
+							"suo"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-5",
+						"text": "I miei fratelli abitano a Bologna.",
+						"translation": "Moja braća žive u Bologni.",
+						"focus": "I miei",
+						"distractors": [
+							"Miei",
+							"I mii",
+							"Le mie"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-6",
+						"text": "Ragazzi, dove sono le vostre valigie?",
+						"translation": "Ljudi, gdje su vaši koferi?",
+						"focus": "le vostre",
+						"distractors": [
+							"le vostri",
+							"i vostri",
+							"vostre"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-7",
+						"text": "Paolo e Lucia vivono con la loro nonna.",
+						"translation": "Paolo i Lucia žive sa svojom bakom.",
+						"focus": "la loro",
+						"distractors": [
+							"loro",
+							"la lora",
+							"le loro"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-8",
+						"text": "Signora, questo è il Suo ombrello?",
+						"translation": "Gospođo, je li ovo Vaš kišobran?",
+						"focus": "il Suo",
+						"distractors": [
+							"la Sua",
+							"il Suoi",
+							"Suo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 22,
+			"label": "Questo i quello (quel, quello, quell', quei, quegli)",
+			"lesson": {
+				"id": "a1-demonstratives",
+				"level": "a1",
+				"title": "Questo i quello: ovaj, onaj i oblici quel, quello, quei, quegli",
+				"summary": "Questo (ovaj) ima četiri pravilna oblika: questo, questa, questi, queste. Quello (onaj, taj) ispred imenice mijenja se kao član: quel ragazzo, quello zaino, quell'albero, quei libri, quegli studenti, quella casa, quelle case.",
+				"pattern": [
+					"questo, questa, questi, queste (quest' ispred samoglasnika: quest'anno, quest'estate)",
+					"kao il, lo, l', i, gli: quel libro, quello zaino, quell'albero, quei libri, quegli zaini, quegli alberi",
+					"ženski rod: quella, quell', quelle; samostalno (onaj, taj): quello, quella, quelli, quelle"
+				],
+				"body": [
+					"Questo znači „ovaj“ i odnosi se na nešto blizu govornika. Pravilan je pridjev: questo libro, questa città, questi ragazzi, queste scarpe. Ispred samoglasnika jednina se često krati: quest'anno, quest'estate, quest'amica. Quello znači „onaj“ i odnosi se na nešto udaljenije. Ispred imenice ima iste završetke kao određeni član, pa najprije razmisli koji član imenica traži. Il libro postaje quel libro; lo zaino i lo studente postaju quello zaino i quello studente; l'albero postaje quell'albero; i libri postaje quei libri; gli studenti i gli alberi postaju quegli studenti i quegli alberi; la casa postaje quella casa, l'amica quell'amica, le case quelle case.",
+					"Kad questo ili quello stoji samostalno, bez imenice, znači „ovaj ovdje“ ili „onaj tamo“ i ima samo pravilne oblike: quello, quella, quelli, quelle. Quale borsa preferisci, questa o quella? I libri? Prendo quelli. Dakle, quelli je zamjenica, a quei i quegli dolaze samo ispred imenice: quei libri, ali quelli sono miei. Questo i quello mogu upućivati i na misli: Questo è vero (To je istina), Quello che dici è giusto. Hrvatski ima tri pokazne zamjenice (ovaj, taj, onaj), a standardni talijanski samo dvije, pa naše „taj“ prevodiš s questo ili quello, ovisno o tome je li stvar bliže ili dalje. U Toskani ćeš čuti i codesto, za nešto blizu sugovornika, otprilike kao naše „taj“; to je regionalno i ne treba ti.",
+					"Učenici lako upotrijebe quello svugdje, kao jedan oblik za „onaj“: quello ragazzo ili quelli studenti. Primjeri za usporedbu, Quel ragazzo è mio cugino i Vedi quegli studenti?, pokazuju da se quello mijenja točno onako kako bi se mijenjali il i gli. Brza provjera: gdje bi rekao il, reci quel; gdje gli, reci quegli; gdje i, reci quei."
+				],
+				"examples": [
+					{
+						"id": "a1-demonstratives-1",
+						"text": "Questa pizza è buonissima.",
+						"translation": "Ova je pizza izvrsna.",
+						"focus": "Questa",
+						"distractors": [
+							"Questo",
+							"Questi",
+							"Queste"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-demonstratives-2",
+						"text": "Quel ragazzo è mio cugino.",
+						"translation": "Onaj dečko je moj bratić.",
+						"focus": "Quel",
+						"distractors": [
+							"Quello",
+							"Quell'",
+							"Quei"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-demonstratives-3",
+						"text": "Ti piace quello zaino?",
+						"translation": "Sviđa li ti se onaj ruksak?",
+						"focus": "quello",
+						"distractors": [
+							"quel",
+							"quell'",
+							"quella"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-demonstratives-4",
+						"text": "Quell'albero è altissimo.",
+						"translation": "Ono je stablo jako visoko.",
+						"focus": "Quell'albero",
+						"distractors": [
+							"Quel albero",
+							"Quello albero",
+							"Quella albero"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-demonstratives-5",
+						"text": "Vedi quegli studenti?",
+						"translation": "Vidiš li one studente?",
+						"focus": "quegli",
+						"distractors": [
+							"quei",
+							"quelli",
+							"quelle"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-demonstratives-6",
+						"text": "Quei libri sono di Paolo.",
+						"translation": "One knjige su Paolove.",
+						"focus": "Quei",
+						"distractors": [
+							"Quegli",
+							"Quelli",
+							"Quelle"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-demonstratives-7",
+						"text": "Quale borsa preferisci, questa o quella?",
+						"translation": "Koju torbu više voliš, ovu ili onu?",
+						"focus": "quella",
+						"distractors": [
+							"quel",
+							"quell'",
+							"quelle"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-demonstratives-8",
+						"text": "Quest'estate andiamo al mare.",
+						"translation": "Ovog ljeta idemo na more.",
+						"focus": "Quest'estate",
+						"distractors": [
+							"Questo estate",
+							"Queste estate",
+							"Quello estate"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 23,
+			"label": "Koliko je sati? (che ore sono? sono le tre, è l'una, mezzogiorno)",
+			"lesson": {
+				"id": "a1-time",
+				"level": "a1",
+				"title": "Koliko je sati: che ore sono? sono le tre, è l'una",
+				"summary": "Pitaj che ore sono? ili che ora è? Odgovor je sono le + broj (sono le tre), ali è l'una, è mezzogiorno, è mezzanotte. Minute dodaješ s e, a oduzimaš s meno: le tre e un quarto, le otto meno dieci. „U“ neko vrijeme je alle: alle nove, all'una, a mezzogiorno.",
+				"pattern": [
+					"Che ore sono? / Che ora è? Sono le due, sono le tre e dieci; è l'una, è mezzogiorno, è mezzanotte",
+					"e un quarto, e mezza (ili e mezzo), meno un quarto, meno cinque: sono le sei meno un quarto",
+					"A che ora...? alle otto, all'una, a mezzogiorno; di mattina, del pomeriggio, di sera, di notte"
+				],
+				"body": [
+					"Za pitanje koliko je sati reci Che ore sono? ili Che ora è?; oba su standardna. U odgovoru stoji ženski član jer se podrazumijeva riječ ore (sati): Sono le due, sono le tre, sono le undici. Budući da su sati u množini, glagol je sono. Jedina je iznimka jedan sat, koji je u jednini: È l'una. Podne i ponoć nemaju člana: È mezzogiorno, è mezzanotte. Minute se dodaju s e i oduzimaju s meno: le tre e dieci (tri i deset), le otto meno venti (dvadeset do osam). Četvrt je un quarto, a pola e mezza ili e mezzo, oba su ispravna: sono le quattro e mezza. Iza broja nikad ne dodaj riječ ore, kao što bismo mi rekli „tri sata“: sono le tre ore je pogrešno.",
+					"„U“ određeno vrijeme izriče se s a spojenim s članom: alle nove, alle dieci e mezza, all'una, ali a mezzogiorno i a mezzanotte. Pitaš A che ora...? Il film comincia alle nove. Za jutro ili večer dodaj di mattina, del pomeriggio, di sera ili di notte: alle sei di mattina, alle quattro del pomeriggio. Vozni redovi, radio i uredi koriste 24-satno vrijeme, kao i kod nas: il treno parte alle 15.40, čita se le quindici e quaranta. Talijanski između sati i minuta piše točku ili dvotočku.",
+					"Najveća zamka za tebe je „pola“: hrvatsko „pola četiri“ znači 3.30, a talijanski e mezza uvijek je pola sata nakon sata koji izgovoriš. Zato je 3.30 le tre e mezza, nikad le quattro e mezza, što bi bilo 4.30. Pazi i da ne kažeš è le tre ili ne izostaviš član, kao u sono tre. Primjeri za usporedbu, Sono le tre e mezza i È l'una e dieci, pokazuju glagol u množini za sate i jedninu za jedan sat."
+				],
+				"examples": [
+					{
+						"id": "a1-time-1",
+						"text": "Sono le tre e mezza.",
+						"translation": "Pola četiri je.",
+						"focus": "Sono le tre",
+						"distractors": [
+							"È le tre",
+							"Sono tre",
+							"Sono le tre ore"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-time-2",
+						"text": "È l'una e dieci.",
+						"translation": "Jedan je i deset.",
+						"focus": "È l'una",
+						"distractors": [
+							"Sono l'una",
+							"È una",
+							"Sono le una"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-time-3",
+						"text": "Il film comincia alle nove.",
+						"translation": "Film počinje u devet.",
+						"focus": "alle nove",
+						"distractors": [
+							"a nove",
+							"alle nove ore",
+							"a le nove"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-time-4",
+						"text": "Pranziamo a mezzogiorno.",
+						"translation": "Ručamo u podne.",
+						"focus": "a mezzogiorno",
+						"distractors": [
+							"al mezzogiorno",
+							"alle mezzogiorno",
+							"alle dodici ore"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-time-5",
+						"text": "Sono le otto meno un quarto.",
+						"translation": "Četvrt je do osam.",
+						"focus": "meno un quarto",
+						"distractors": [
+							"meno quarto",
+							"meno una quarta",
+							"meno il quarto"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-time-6",
+						"text": "Ci vediamo all'una.",
+						"translation": "Vidimo se u jedan.",
+						"focus": "all'una",
+						"distractors": [
+							"alle una",
+							"a l'una",
+							"all'uno"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-time-7",
+						"text": "Mi alzo alle sei di mattina.",
+						"translation": "Ustajem u šest ujutro.",
+						"focus": "di mattina",
+						"distractors": [
+							"in mattina",
+							"per mattina",
+							"a mattina"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-time-8",
+						"text": "Scusi, che ore sono?",
+						"translation": "Oprostite, koliko je sati?",
+						"focus": "che ore sono",
+						"distractors": [
+							"che ora sono",
+							"quale ora è",
+							"che ore è"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 24,
+			"label": "Dani, mjeseci, datumi i godine (il 3 maggio, nel 2025)",
+			"lesson": {
+				"id": "a1-days-dates",
+				"level": "a1",
+				"title": "Dani, mjeseci, datumi i godine: lunedì, il 3 maggio, nel 2025",
+				"summary": "Dani i mjeseci pišu se malim slovom, kao i u hrvatskom. Lunedì sam znači „ovaj ponedjeljak“; il lunedì znači „ponedjeljkom“, svakog ponedjeljka. Datum je il + glavni broj + mjesec, bez di: il tre maggio, ali il primo za prvi dan. Godine imaju član: nel 1990, il 2025.",
+				"pattern": [
+					"lunedì, martedì, mercoledì, giovedì, venerdì, sabato, domenica; lunedì (u ponedjeljak), il lunedì (ponedjeljkom)",
+					"il + broj + mjesec: il tre maggio, l'otto marzo, l'undici settembre; il primo gennaio",
+					"in ili a + mjesec: in agosto, ad agosto; nel + godina: nel 1990, nel duemilaventicinque"
+				],
+				"body": [
+					"Dani u tjednu su lunedì, martedì, mercoledì, giovedì, venerdì (s naglašenim završnim ì), sabato i domenica. Muškog su roda, osim domenica. Dani na -ì ne mijenjaju se u množini (i lunedì, i venerdì), a sabato i domenica postaju i sabati i le domeniche. Kao i mjeseci, pišu se malim slovom, isto kao u hrvatskom: gennaio, febbraio, marzo, aprile, maggio, giugno, luglio, agosto, settembre, ottobre, novembre, dicembre. Za „u ponedjeljak“ upotrijebi samo ime dana, bez prijedloga: Lunedì ho un esame (U ponedjeljak imam ispit). S članom znači svaki tjedan, kao naše „ponedjeljkom“, „nedjeljom“: Il lunedì vado in palestra, La domenica dormo fino a tardi. Ogni lunedì i di lunedì također znače „ponedjeljkom“.",
+					"Datum je il + broj + mjesec, bez di između: il tre maggio, il venticinque dicembre. Ispred otto i undici član se krati: l'otto marzo, l'undici settembre. Ovdje je velika razlika od hrvatskoga: mi kažemo „treći svibnja“, rednim brojem, a talijanski redni broj koristi samo za prvi dan u mjesecu: il primo gennaio, il primo maggio. Svi ostali dani izriču se glavnim brojem, nikad il terzo maggio. Pitaj Che giorno è oggi? ili Quanti ne abbiamo oggi? i odgovori Oggi è martedì ili È il tre maggio. Uz mjesece kažeš in agosto ili ad agosto, oba su ispravna.",
+					"Godine imaju član: Il 2025 è un anno importante, a „godine 1990.“ izriče se s nel: Sono nato nel 1990. Godine se čitaju kao jedan broj i slovima se pišu kao jedna riječ: millenovecentonovanta, duemilaventicinque. Hrvatski govornici lako izostave član pa kažu in 1990, ili dodaju prijedlog uz dan, kao u „u ponedjeljak“. Primjeri za usporedbu, Lunedì ho un esame i Sono nato nel 1990, pokazuju dan bez prijedloga i član u nel."
+				],
+				"examples": [
+					{
+						"id": "a1-days-dates-1",
+						"text": "Lunedì ho un esame.",
+						"translation": "U ponedjeljak imam ispit.",
+						"focus": "Lunedì",
+						"distractors": [
+							"In lunedì",
+							"Nel lunedì",
+							"Su lunedì"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-days-dates-2",
+						"text": "La domenica dormo fino a tardi.",
+						"translation": "Nedjeljom spavam dugo.",
+						"focus": "La domenica",
+						"distractors": [
+							"Il domenica",
+							"In domenica",
+							"Nella domenica"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-days-dates-3",
+						"text": "Il mio compleanno è il tre maggio.",
+						"translation": "Rođendan mi je trećeg svibnja.",
+						"focus": "il tre maggio",
+						"distractors": [
+							"il terzo maggio",
+							"tre del maggio",
+							"il tre Maggio"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-days-dates-4",
+						"text": "Il primo gennaio tutti i negozi sono chiusi.",
+						"translation": "Prvog siječnja sve su trgovine zatvorene.",
+						"focus": "primo",
+						"distractors": [
+							"uno",
+							"una",
+							"prima"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-days-dates-5",
+						"text": "Sono nato nel 1990.",
+						"translation": "Rođen sam 1990. godine.",
+						"focus": "nel",
+						"distractors": [
+							"in",
+							"il",
+							"al"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-days-dates-6",
+						"text": "L'otto marzo è la festa della donna.",
+						"translation": "Osmi ožujka je Međunarodni dan žena.",
+						"focus": "L'otto marzo",
+						"distractors": [
+							"Il otto marzo",
+							"Lo otto marzo",
+							"L'ottavo marzo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-days-dates-7",
+						"text": "In agosto molti italiani vanno in vacanza.",
+						"translation": "U kolovozu mnogi Talijani idu na godišnji odmor.",
+						"focus": "In agosto",
+						"distractors": [
+							"Nel agosto",
+							"Il agosto",
+							"Su agosto"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-days-dates-8",
+						"text": "Che giorno è oggi?",
+						"translation": "Koji je danas dan?",
+						"focus": "Che giorno",
+						"distractors": [
+							"Cosa giorno",
+							"Quanto giorno",
+							"Chi giorno"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 25,
+			"label": "Piacere: mi piace, mi piacciono, ti piace?",
+			"lesson": {
+				"id": "a1-piacere",
+				"level": "a1",
+				"title": "Piacere: mi piace, mi piacciono, ti piace?",
+				"summary": "Uz piacere ono što ti se sviđa je subjekt, a osoba kojoj se sviđa izriče se s mi, ti, gli, le, Le, ci, vi, gli, točno kao hrvatsko „sviđa mi se“: mi piace il mare, mi piacciono i cani. Piace stoji uz jednu stvar ili infinitiv, piacciono uz množinu. „I meni“ je anche a me.",
+				"pattern": [
+					"mi, ti, gli, le, Le, ci, vi, gli + piace + jednina ili infinitiv: mi piace il caffè, ci piace ballare",
+					"mi, ti, gli, le, Le, ci, vi, gli + piacciono + množina: ti piacciono i film italiani?",
+					"a me piace, a te, a lui, a lei, a Marco piace; anche a me, neanche a me, a me sì, a me no"
+				],
+				"body": [
+					"Piacere znači „sviđati se“, pa mi piace il caffè doslovno znači „kava mi se sviđa“. Ovdje se možeš osloniti na hrvatski: glagol se slaže s onim što se sviđa, a ne s osobom, a osoba stoji u neizravnom obliku, kao naš dativ. Piace stoji uz jednu stvar ili infinitiv, piacciono uz više stvari: Mi piace la pizza. Mi piace leggere e cucinare (dva infinitiva, ipak piace). Mi piacciono le lasagne (Sviđaju mi se lazanje). Osoba se izriče neizravnim zamjenicama mi, ti, gli (njemu), le (njoj), Le (Vama, formalno), ci, vi i gli (njima; a loro je formalnije): Ti piace ballare? Signora, Le piace la cucina italiana? Uz imenicu ili ime stavi a: A Marco piace il calcio, Ai miei genitori piacciono i cani.",
+					"Za naglasak ili kontrast koristi naglašene oblike a me, a te, a lui, a lei, a noi, a voi, a loro, bez kratke zamjenice, kao naše „meni“, „tebi“: A me piace il mare, a lei la montagna. Ne koristi oba oblika zajedno: a me mi piace čest je u govoru, ali se u standardnom talijanskom izbjegava. Nikad ne koristi oblike subjekta: io piaccio znači „ja se (nekome) sviđam“, a mi piaccio „sviđam se sam sebi“. Kad reagiraš na tuđu rečenicu, zadrži oblik s a, kao u hrvatskom „i meni“: Mi piace questo film. Anche a me (I meni). Non mi piace. Neanche a me (Ni meni). Za neslaganje: A me sì, a me no. Anch'io je u tom značenju čest u govoru, ali nije ispravan u standardnom talijanskom, jer bi io bio subjekt.",
+					"Zamka nastaje kad misliš na „volim“, koje ima osobu kao subjekt: tada nastaju pogreške poput io piace. Druga je pogreška zaboraviti množinu, kao u mi piace le lasagne; prvi primjer za usporedbu, Mi piacciono le lasagne, traži piacciono jer je lasagne u množini. Drugi primjer, Anche a me, pokazuje pravi odgovor, koji odgovara hrvatskom „i meni“, a ne „i ja“. Piacere u prošlom vremenu (mi è piaciuto) i slični glagoli poput mancare dolaze na razini A2."
+				],
+				"examples": [
+					{
+						"id": "a1-piacere-1",
+						"text": "Mi piacciono le lasagne.",
+						"translation": "Sviđaju mi se lazanje.",
+						"focus": "piacciono",
+						"distractors": [
+							"piace",
+							"piaccio",
+							"piaci"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-piacere-2",
+						"text": "Ti piace ballare?",
+						"translation": "Voliš li plesati?",
+						"focus": "Ti piace",
+						"distractors": [
+							"Tu piaci",
+							"Ti piacciono",
+							"Tu piace"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-piacere-3",
+						"text": "A Marco piace molto il calcio.",
+						"translation": "Marco jako voli nogomet.",
+						"focus": "A Marco piace",
+						"distractors": [
+							"Marco piace",
+							"A Marco piacciono",
+							"A Marco piaci"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-piacere-4",
+						"text": "—Mi piace questo film. —Anche a me.",
+						"translation": "„Sviđa mi se ovaj film.“ „I meni.“",
+						"focus": "Anche a me",
+						"distractors": [
+							"Anche me",
+							"Anch'io mi",
+							"Me anche"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-piacere-5",
+						"text": "Ai miei genitori piacciono i cani.",
+						"translation": "Moji roditelji vole pse.",
+						"focus": "piacciono",
+						"distractors": [
+							"piace",
+							"piacciano",
+							"piaciono"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-piacere-6",
+						"text": "Non mi piace alzarmi presto.",
+						"translation": "Ne volim rano ustajati.",
+						"focus": "mi piace",
+						"distractors": [
+							"mi piaccio",
+							"io piaccio",
+							"mi piacciono"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-piacere-7",
+						"text": "Signora, Le piace la cucina italiana?",
+						"translation": "Gospođo, sviđa li Vam se talijanska kuhinja?",
+						"focus": "Le piace",
+						"distractors": [
+							"La piace",
+							"Lei piace",
+							"Le piacciono"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"piacere"
+				]
+			}
+		},
+		{
+			"row": 26,
+			"label": "Povratni glagoli i dnevna rutina (alzarsi, chiamarsi)",
+			"lesson": {
+				"id": "a1-reflexive-verbs",
+				"level": "a1",
+				"title": "Povratni glagoli i dnevna rutina: mi alzo, ti chiami",
+				"summary": "Povratni glagoli u infinitivu završavaju na -rsi (alzarsi, chiamarsi) i imaju ispred glagola mi, ti, si, ci, vi, si: mi alzo, ti chiami, si vestono. Uz modalni glagol zamjenica stoji ispred njega ili na kraju infinitiva: mi devo alzare, devo alzarmi.",
+				"pattern": [
+					"mi alzo, ti alzi, si alza, ci alziamo, vi alzate, si alzano",
+					"svegliarsi, alzarsi, lavarsi, vestirsi, chiamarsi, divertirsi, riposarsi, prepararsi",
+					"mi lavo i denti (ne i miei denti); devo svegliarmi ili mi devo svegliare"
+				],
+				"body": [
+					"Povratni glagol u rječniku ima završetak -rsi: alzarsi (ustati), svegliarsi (probuditi se), lavarsi (prati se), vestirsi (obući se), chiamarsi (zvati se), divertirsi (zabavljati se), riposarsi (odmarati se). Makni -rsi, glagol spreži kao obično i ispred njega stavi odgovarajuću zamjenicu: mi alzo, ti alzi, si alza, ci alziamo, vi alzate, si alzano. Zamjenica nije neobvezna: La mattina mi alzo alle sette, nikad alzo alle sette, jer alzare sam znači „podići nešto“. Niječnica stoji ispred zamjenice: Non mi sveglio mai prima delle otto. Ime se kaže s chiamarsi: Come ti chiami? Mi chiamo Giulia. Come si chiama? formalno je pitanje.",
+					"Mnogi su glagoli povratni i u talijanskom i u hrvatskom (lavarsi, prati se; vestirsi, obući se; chiamarsi, zvati se), pa se tu uglavnom možeš osloniti na osjećaj. Ipak, parovi se ne poklapaju uvijek (alzarsi je povratan, a „ustati“ nije), pa povratne glagole uči kao takve. Ključna razlika: hrvatsko „se“ isto je za sve osobe, a talijanska zamjenica mijenja se s osobom: mi lavo, ti lavi, si lava. Uz dijelove tijela i odjeću talijanski koristi povratnu zamjenicu i član, a ne posvojni pridjev: Mi lavo i denti, Ti metti la giacca? Mi lavo i miei denti Talijanima zvuči pogrešno, jer mi već govori čiji su zubi.",
+					"Uz potere, volere i dovere zamjenica stoji ispred modalnog glagola ili se spaja s krajem infinitiva, i tada se mora slagati sa subjektom: Domani mi devo svegliare presto ili Domani devo svegliarmi presto. Vrlo je česta pogreška zadržati rječnički oblik, osobito jer u hrvatskom kažemo „moram se probuditi“ sa „se“ za svaku osobu: devo svegliarsi je pogrešno za „ja“; treba svegliarmi, svegliarti, svegliarsi, svegliarci, svegliarvi, ovisno o osobi. Primjeri za usporedbu, Mi lavo i denti dopo colazione i Domani devo svegliarmi presto, pokazuju te dvije zamke. Povratni glagoli u passato prossimo (mi sono alzato) dolaze na razini A2."
+				],
+				"examples": [
+					{
+						"id": "a1-reflexive-verbs-1",
+						"text": "Come ti chiami?",
+						"translation": "Kako se zoveš?",
+						"focus": "ti chiami",
+						"distractors": [
+							"chiami",
+							"si chiami",
+							"tu chiami"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-reflexive-verbs-2",
+						"text": "La mattina mi alzo alle sette.",
+						"translation": "Ujutro ustajem u sedam.",
+						"focus": "mi alzo",
+						"distractors": [
+							"alzo",
+							"si alzo",
+							"mi alza"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-reflexive-verbs-3",
+						"text": "Mi lavo i denti dopo colazione.",
+						"translation": "Nakon doručka perem zube.",
+						"focus": "i denti",
+						"distractors": [
+							"i miei denti",
+							"miei denti",
+							"il mio denti"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-reflexive-verbs-4",
+						"text": "I bambini si divertono al parco.",
+						"translation": "Djeca se zabavljaju u parku.",
+						"focus": "si divertono",
+						"distractors": [
+							"divertono",
+							"si divertano",
+							"ci divertono"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-reflexive-verbs-5",
+						"text": "Domani devo svegliarmi presto.",
+						"translation": "Sutra se moram rano probuditi.",
+						"focus": "svegliarmi",
+						"distractors": [
+							"svegliarsi",
+							"svegliare",
+							"mi svegliare"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-reflexive-verbs-6",
+						"text": "Ci vestiamo e usciamo.",
+						"translation": "Obučemo se i izađemo.",
+						"focus": "Ci vestiamo",
+						"distractors": [
+							"Vestiamo",
+							"Si vestiamo",
+							"Ci vestimo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-reflexive-verbs-7",
+						"text": "Vi riposate un po' dopo pranzo?",
+						"translation": "Odmarate li se malo nakon ručka?",
+						"focus": "Vi riposate",
+						"distractors": [
+							"Si riposate",
+							"Vi riposiate",
+							"Ti riposate"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 27,
+			"label": "Koliko često: sempre, spesso, a volte, mai",
+			"lesson": {
+				"id": "a1-frequency-adverbs",
+				"level": "a1",
+				"title": "Koliko često: sempre, spesso, a volte, non... mai",
+				"summary": "Prilozi učestalosti obično dolaze odmah iza glagola: vado spesso in palestra, arriva sempre in ritardo. Mai traži non ispred glagola: non bevo mai il caffè. Di solito i a volte često stoje na početku rečenice. Una volta alla settimana kaže koliko puta.",
+				"pattern": [
+					"sempre, quasi sempre, di solito, spesso, a volte (qualche volta), raramente, quasi mai, non... mai",
+					"glagol + prilog: guardo spesso la TV; non + glagol + mai: non mangio mai la carne",
+					"ogni giorno, tutti i giorni, una volta alla settimana, due volte al mese, tre volte all'anno"
+				],
+				"body": [
+					"Od „uvijek“ do „nikad“ glavne su riječi sempre (uvijek), quasi sempre (gotovo uvijek), di solito (obično), spesso (često), a volte ili qualche volta (ponekad), raramente (rijetko), quasi mai (gotovo nikad) i mai (nikad). Uz jednostavni glagolski oblik obično dolaze odmah iza glagola: Vado spesso in palestra. Luca arriva sempre in ritardo. Di solito, a volte i qualche volta česti su i na početku rečenice: Di solito prendo l'autobus. A volte guardo un film la sera. I spesso može otvarati rečenicu, a sempre na početku zvuči naglašeno pa ga u početku radije izbjegavaj.",
+					"Mai se ponaša kao druge niječne riječi poput niente i nessuno: traži non ispred glagola, a sam dolazi iza njega. Non bevo mai il caffè (Nikad ne pijem kavu). Mia nonna non usa quasi mai il telefono. Dvostruka niječnost poznata ti je iz hrvatskoga („nikad ne pijem“), ali je red riječi drukčiji: mi stavljamo „nikad“ ispred glagola, a talijanski mai iza njega. Bez non rečenica je pogrešna, a mai sam ispred glagola pripada naglašenom ili književnom stilu ili jednorječnim odgovorima: Vai in discoteca? Mai! Zato ne prenosi hrvatski red riječi: mai non bevo nije standardni talijanski, a mai bevo bez non je samo naglašeni ili književni stil; primjer za usporedbu, Non bevo mai il caffè, pokazuje okvir non + glagol + mai.",
+					"Za brojanje koristi volta (put, puta) s a ili sa spojenim oblikom: una volta alla settimana ili una volta a settimana (jednom tjedno), due volte al mese, tre volte all'anno. Ovdje nikad ne koristi tempo: tempo je vrijeme kao trajanje ili vrijeme kao vremenske prilike, kao što ni u hrvatskom ne kažemo „dva vremena“ umjesto „dva puta“. „Svaki dan“ je ogni giorno ili tutti i giorni; pazi, jer tutto il giorno znači „cijeli dan“. Hrvatski govornici često stavljaju prilog ispred glagola, kao u „Luka uvijek kasni“, pa kažu Luca sempre arriva in ritardo; drugi primjer za usporedbu pokazuje uobičajeni talijanski red riječi, arriva sempre."
+				],
+				"examples": [
+					{
+						"id": "a1-frequency-adverbs-1",
+						"text": "Non bevo mai il caffè.",
+						"translation": "Nikad ne pijem kavu.",
+						"focus": "Non bevo mai",
+						"distractors": [
+							"Bevo mai",
+							"No bevo mai",
+							"Non mai bevo"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-frequency-adverbs-2",
+						"text": "Vado spesso in palestra.",
+						"translation": "Često idem u teretanu.",
+						"focus": "spesso",
+						"distractors": [
+							"spessa",
+							"sempre di",
+							"spessamente"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-frequency-adverbs-3",
+						"text": "Luca arriva sempre in ritardo.",
+						"translation": "Luca uvijek kasni.",
+						"focus": "sempre",
+						"distractors": [
+							"mai",
+							"sempra",
+							"sempremente"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-frequency-adverbs-4",
+						"text": "Ceniamo fuori una volta alla settimana.",
+						"translation": "Jednom tjedno večeramo vani.",
+						"focus": "una volta alla settimana",
+						"distractors": [
+							"un tempo alla settimana",
+							"una volte alla settimana",
+							"un volta alla settimana"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-frequency-adverbs-5",
+						"text": "Di solito prendo l'autobus.",
+						"translation": "Obično idem autobusom.",
+						"focus": "Di solito",
+						"distractors": [
+							"Del solito",
+							"Da solito",
+							"In solito"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-frequency-adverbs-6",
+						"text": "A volte guardo un film la sera.",
+						"translation": "Ponekad navečer pogledam film.",
+						"focus": "A volte",
+						"distractors": [
+							"A volta",
+							"Le volte",
+							"In volte"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-frequency-adverbs-7",
+						"text": "Mia nonna non usa quasi mai il telefono.",
+						"translation": "Moja baka gotovo nikad ne koristi telefon.",
+						"focus": "quasi mai",
+						"distractors": [
+							"mai quasi",
+							"qualche volta",
+							"spesso mai"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-frequency-adverbs-8",
+						"text": "Faccio la spesa tutti i giorni.",
+						"translation": "Svaki dan kupujem namirnice.",
+						"focus": "tutti i giorni",
+						"distractors": [
+							"tutti giorni",
+							"tutti le giorni",
+							"tutto i giorni"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 28,
+			"label": "Molto, tanto, poco, troppo: prilog ili pridjev",
+			"lesson": {
+				"id": "a1-molto-tanto-poco",
+				"level": "a1",
+				"title": "Molto, tanto, poco, troppo: prilog ili pridjev",
+				"summary": "Ispred imenice molto, tanto, poco i troppo su pridjevi i slažu se s njom: molti amici, troppa gente, poche ragazze. Uz glagol, pridjev ili prilog oni su prilozi i nikad se ne mijenjaju: lavoro troppo, è molto bella. „Malo nečega“ je un po' di.",
+				"pattern": [
+					"pridjev + imenica: molto tempo, molta gente, molti amici, molte persone; poco, troppo, tanto isto tako",
+					"prilog, bez promjene: mangio poco, lavori troppo, le scarpe sono molto care, ti voglio tanto bene",
+					"un po' di + imenica: un po' di zucchero, un po' di pazienza; samo un po': sono un po' stanco"
+				],
+				"body": [
+					"Molto (mnogo, puno, vrlo), tanto (toliko, jako mnogo), poco (malo, nedovoljno) i troppo (previše) imaju dvije uloge. Ispred imenice to su pridjevi i slažu se s njom kao svaki pridjev na -o: molto tempo, molta acqua, molti amici, molte persone; poco pane, poca pazienza, pochi soldi, poche ragazze (pazi na h u pochi i poche); troppo rumore, troppa gente, troppi turisti, troppe cose. U hrvatskom „mnogo“, „malo“ i „previše“ ne mijenjaju se i traže genitiv („mnogo prijatelja“), a talijanski ih mijenja kao pridjeve. Gente je ženskog roda i u jednini, za razliku od naših „ljudi“, pa je molta gente, troppa gente. Tanto je malo emotivniji i razgovorniji od molto i vrlo čest u govoru: Ho tanti amici.",
+					"Uz glagol, pridjev ili drugi prilog to su prilozi i nikad se ne mijenjaju: Lavori troppo. Mangio poco. Queste scarpe sono molto care. Parli troppo velocemente. Ti voglio tanto bene. Dakle, molto care (vrlo skupe, prilog ispred pridjeva), ali molte scarpe (mnogo cipela, pridjev ispred imenice). Molto stoji i iza glagola ondje gdje mi kažemo „jako“ ili „puno“: Mi piace molto. Ne gomilaj ga s drugim pojačivačem: tanto molto i molto troppo pogrešni su, a molto molto je samo naglašeno ponavljanje u govoru.",
+					"Hrvatski za to ima različite riječi (vrlo, jako, mnogo, puno), a talijanski jednu, pa učenici biraju pogrešan završetak: molto amici umjesto molti amici, ili molte care umjesto molto care. Primjeri za usporedbu, Ho molti amici a Roma i Queste scarpe sono molto care, pokazuju oba slučaja jedan uz drugi. I na kraju: naše „malo“ ima dva talijanska prijevoda. Poco znači „malo, nedovoljno“ i ima negativan prizvuk, a „malo, nešto“ je un po' (skraćeno od un poco), s di ispred imenice: Vorrei un po' di zucchero, Sono un po' stanco."
+				],
+				"examples": [
+					{
+						"id": "a1-molto-tanto-poco-1",
+						"text": "Ho molti amici a Roma.",
+						"translation": "U Rimu imam mnogo prijatelja.",
+						"focus": "molti",
+						"distractors": [
+							"molto",
+							"molte",
+							"tanto"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-molto-tanto-poco-2",
+						"text": "Queste scarpe sono molto care.",
+						"translation": "Ove su cipele jako skupe.",
+						"focus": "molto",
+						"distractors": [
+							"molte",
+							"molti",
+							"tante"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-molto-tanto-poco-3",
+						"text": "C'è troppa gente in centro.",
+						"translation": "U centru ima previše ljudi.",
+						"focus": "troppa",
+						"distractors": [
+							"troppo",
+							"troppi",
+							"troppe"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-molto-tanto-poco-4",
+						"text": "Lavori troppo, devi riposarti.",
+						"translation": "Previše radiš, moraš se odmoriti.",
+						"focus": "troppo",
+						"distractors": [
+							"troppi",
+							"troppa",
+							"molto troppo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-molto-tanto-poco-5",
+						"text": "Abbiamo poco tempo.",
+						"translation": "Nemamo mnogo vremena.",
+						"focus": "poco",
+						"distractors": [
+							"poca",
+							"pochi",
+							"un po'"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-molto-tanto-poco-6",
+						"text": "In questa classe ci sono poche ragazze.",
+						"translation": "U ovom razredu ima malo djevojaka.",
+						"focus": "poche",
+						"distractors": [
+							"poco",
+							"pochi",
+							"poca"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-molto-tanto-poco-7",
+						"text": "Ti voglio tanto bene.",
+						"translation": "Jako te volim.",
+						"focus": "tanto",
+						"distractors": [
+							"tanta",
+							"tanti",
+							"troppa"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-molto-tanto-poco-8",
+						"text": "Vorrei un po' di zucchero.",
+						"translation": "Htio bih malo šećera.",
+						"focus": "un po' di",
+						"distractors": [
+							"un poco zucchero",
+							"un po'",
+							"un po' del"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 29,
+			"label": "Stare + gerund: radnja upravo u tijeku (sto mangiando)",
+			"lesson": {
+				"id": "a1-stare-gerund",
+				"level": "a1",
+				"title": "Stare + gerund: sto mangiando, ono što se događa upravo sada",
+				"summary": "Kad želiš naglasiti da se radnja događa upravo u ovom trenutku, koristi stare + gerund (gerundio): sto mangiando, stai leggendo, stanno dormendo. Gerund završava na -ando (glagoli na -are) ili -endo (glagoli na -ere i -ire). Nikad se ne koristi za planove: domani parto, a ne domani sto partendo.",
+				"pattern": [
+					"sto, stai, sta, stiamo, state, stanno + gerund",
+					"-are: parlando, guidando; -ere, -ire: leggendo, dormendo, partendo; fare facendo, bere bevendo, dire dicendo",
+					"sada: sto lavorando; planovi i navike: obični prezent, domani parto, ogni giorno lavoro"
+				],
+				"body": [
+					"Trajni oblik tvori se od prezenta glagola stare i gerunda. Stare je nepravilan: sto, stai, sta, stiamo, state, stanno. Gerund glagola na -are završava na -ando (parlare, parlando; guidare, guidando), a glagola na -ere i -ire na -endo (leggere, leggendo; dormire, dormendo; finire, finendo). Tri česta glagola tvore ga od starije osnove: fare, facendo; bere, bevendo; dire, dicendo. Gerund se nikad ne mijenja: Mia sorella sta studiando, I bambini stanno dormendo. Zamjenice stoje ispred stare ili na kraju gerunda: Lo sto facendo ili Sto facendolo; prvi je oblik češći.",
+					"Hrvatski nema poseban trajni oblik: „Vozim“ znači i „vozim upravo sada“ i „vozim općenito“. Talijanski prezent radi isto: Cosa fai? Leggo un libro sasvim je prirodno. Stare + gerund samo naglašava da je radnja u tijeku baš u ovom trenutku, često kao objašnjenje: Non posso parlare, sto guidando. Nikad se ne tvori s essere: sono guidando je pogrešno. Kad nauče ovaj oblik, učenici ga lako počnu pretjerano koristiti; talijanski ga koristi samo za radnju koja je u tijeku upravo sada.",
+					"Za planove u budućnosti talijanski, kao i hrvatski, koristi obični prezent: Domani parto per Londra (Sutra putujem u London). Domani sto partendo Talijanima zvuči pogrešno. Isto vrijedi za stanja i navike: Abito a Roma (Živim u Rimu) i Ogni giorno lavoro fino alle sei. U središnjoj Italiji čut ćeš sto a guidare ili sto a mangià umjesto sto guidando; to je regionalno i nije standardno. Primjeri za usporedbu, Non posso parlare, sto guidando i Domani parto per Londra, pokazuju gdje je ovaj oblik ispravan, a gdje nije."
+				],
+				"examples": [
+					{
+						"id": "a1-stare-gerund-1",
+						"text": "Non posso parlare, sto guidando.",
+						"translation": "Ne mogu razgovarati, vozim.",
+						"focus": "sto guidando",
+						"distractors": [
+							"sono guidando",
+							"sto guidendo",
+							"sto guidare"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stare-gerund-2",
+						"text": "Cosa stai facendo?",
+						"translation": "Što to radiš?",
+						"focus": "facendo",
+						"distractors": [
+							"fando",
+							"faciendo",
+							"fare"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stare-gerund-3",
+						"text": "I bambini stanno dormendo.",
+						"translation": "Djeca spavaju.",
+						"focus": "stanno",
+						"distractors": [
+							"sono",
+							"stano",
+							"stiamo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stare-gerund-4",
+						"text": "Domani parto per Londra.",
+						"translation": "Sutra putujem u London.",
+						"focus": "parto",
+						"distractors": [
+							"sto partendo",
+							"sono partendo",
+							"partendo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stare-gerund-5",
+						"text": "Stiamo bevendo un caffè al bar.",
+						"translation": "Pijemo kavu u kafiću.",
+						"focus": "bevendo",
+						"distractors": [
+							"bendo",
+							"berendo",
+							"beviendo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stare-gerund-6",
+						"text": "Che cosa state leggendo?",
+						"translation": "Što to čitate?",
+						"focus": "state leggendo",
+						"distractors": [
+							"siete leggendo",
+							"state leggiando",
+							"state leggere"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stare-gerund-7",
+						"text": "Mia sorella sta studiando in camera sua.",
+						"translation": "Moja sestra uči u svojoj sobi.",
+						"focus": "sta studiando",
+						"distractors": [
+							"è studiando",
+							"sta studiendo",
+							"sta studiare"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 30,
+			"label": "Stare per i andare a: ono što će se upravo dogoditi",
+			"lesson": {
+				"id": "a1-stare-per",
+				"level": "a1",
+				"title": "Stare per i andare a: upravo će se dogoditi, ići nekamo nešto učiniti",
+				"summary": "Stare per + infinitiv znači da će se nešto upravo dogoditi: il treno sta per partire (vlak samo što nije krenuo). Andare a + infinitiv znači ići nekamo da bi se nešto učinilo: vado a prendere il pane. To nije futur; za planove talijanski koristi prezent: stasera guardiamo un film.",
+				"pattern": [
+					"sto, stai, sta, stiamo, state, stanno + per + infinitiv: sto per uscire (upravo izlazim, samo što nisam izašao)",
+					"andare a (ad ispred samoglasnika) + infinitiv, uz kretanje: vado a dormire, vado ad aprire",
+					"planovi: obični prezent, domani compro una bici (sutra kupujem bicikl)"
+				],
+				"body": [
+					"Stare per + infinitiv kaže da će se nešto dogoditi za koji trenutak, kao naše „samo što nije“ ili „upravo će“: Il treno sta per partire (Vlak samo što nije krenuo), Aspetta, sto per finire (Čekaj, skoro sam gotov). Stare se spreže (sto, stai, sta, stiamo, state, stanno), per se nikad ne mijenja, a iza njega dolazi infinitiv. Koristi se samo za neposrednu budućnost, pa ne ide uz domani ili l'anno prossimo. U središnjoj Italiji možeš čuti sto a partire umjesto stare per ili umjesto trajnog oblika; to je regionalno, a ne standardno.",
+					"Andare a + infinitiv znači ići nekamo da bi se nešto učinilo, dakle uvijek postoji stvarno kretanje: Vado a prendere il pane (Idem po kruh), Stasera andiamo a mangiare la pizza (Večeras idemo na pizzu), I miei amici vanno a vivere in Spagna. Ispred riječi koja počinje s a prijedlog se obično piše ad: Vado ad aprire la porta. Pazi: u hrvatskom kažemo „idem kupiti kruh“, bez prijedloga, ali u talijanskom prijedlog uvijek stoji, pa je vado prendere pogrešno. Venire a radi na isti način: Vieni a mangiare da noi?",
+					"Andare a nije futur i ne izriče predviđanje bez kretanja: va a piovere (za „past će kiša“) je pogrešno. Za planove koristi obični prezent, kao i u hrvatskom: Stasera guardiamo un film (Večeras gledamo film). Kad se nešto upravo sprema dogoditi, koristi stare per: Sta per piovere (Samo što nije počela kiša). Futuro (pioverà) dolazi na razini A2. Primjeri za usporedbu, Il treno sta per partire i Stasera guardiamo un film, pokazuju ta dva talijanska rješenja."
+				],
+				"examples": [
+					{
+						"id": "a1-stare-per-1",
+						"text": "Il treno sta per partire.",
+						"translation": "Vlak samo što nije krenuo.",
+						"focus": "sta per",
+						"distractors": [
+							"va a",
+							"sta a",
+							"sta di"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stare-per-2",
+						"text": "Stasera guardiamo un film.",
+						"translation": "Večeras gledamo film.",
+						"focus": "guardiamo",
+						"distractors": [
+							"andiamo guardare",
+							"guardando",
+							"andiamo a guardiamo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stare-per-3",
+						"text": "Vado a prendere il pane.",
+						"translation": "Idem po kruh.",
+						"focus": "Vado a prendere",
+						"distractors": [
+							"Vado prendere",
+							"Vado di prendere",
+							"Sto a prendere"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stare-per-4",
+						"text": "Aspetta, sto per finire.",
+						"translation": "Čekaj, skoro sam gotov.",
+						"focus": "sto per",
+						"distractors": [
+							"sto a",
+							"vado per",
+							"sto di"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stare-per-5",
+						"text": "Vado ad aprire la porta.",
+						"translation": "Idem otvoriti vrata.",
+						"focus": "ad aprire",
+						"distractors": [
+							"aprire",
+							"di aprire",
+							"ad aprendo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stare-per-6",
+						"text": "Presto, il film sta per cominciare!",
+						"translation": "Brzo, film samo što nije počeo!",
+						"focus": "sta per cominciare",
+						"distractors": [
+							"sta cominciare",
+							"va cominciare",
+							"sta di cominciare"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stare-per-7",
+						"text": "I miei amici vanno a vivere in Spagna.",
+						"translation": "Moji prijatelji odlaze živjeti u Španjolsku.",
+						"focus": "vanno a vivere",
+						"distractors": [
+							"vanno vivere",
+							"vanno di vivere",
+							"vanno a vivono"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 31,
+			"label": "Povezivanje misli: e, o, ma, perché, quindi, anche",
+			"lesson": {
+				"id": "a1-connectors-basic",
+				"level": "a1",
+				"title": "Povezivanje misli: e, o, ma, perché, quindi, anche",
+				"summary": "E (i), o ili oppure (ili), ma i però (ali), perché (jer, i zašto?), quindi (dakle, pa). Anche (i, također) stoji ispred riječi na koju se odnosi: anch'io, anche lui. U niječnoj rečenici koristi neanche: neanch'io (ni ja).",
+				"pattern": [
+					"e (ed često ispred e-: Paolo ed Elena), o / oppure, ma / però, perché, quindi / allora",
+					"anche + riječ na koju se odnosi: anch'io, anche a me, anche il fratello",
+					"niječno: neanche, nemmeno: neanch'io, non mangio carne e neanche pesce"
+				],
+				"body": [
+					"E povezuje riječi i rečenice: pane e burro, Mangio e vado. Ispred riječi koja počinje s e često postaje ed: Paolo ed Elena; danas se ed koristi uglavnom ispred e, a prihvaća se i e Elena. Talijanski nema poseban veznik za naše suprotno „a“: ovisno o smislu, koristi e (Io sono di Roma, e tu?) ili ma. O znači „ili“; oppure je malo jači „ili“: Vuoi un tè oppure un caffè? Ma znači „ali“ i najčešći je: Il ristorante è piccolo ma molto buono. I però znači „ali“, no za razliku od ma može se pomicati unutar rečenice: È piccolo, però è buono ili È piccolo, è buono però. Ma però čuje se u govoru, ali se u pisanju izbjegava. Quindi (dakle, stoga) uvodi posljedicu: Sono stanca, quindi vado a letto. U govoru je u istom značenju često allora, koje na početku rečenice znači i „onda“ ili „pa“.",
+					"Perché znači i „jer“ i „zašto“, a piše se s akutom: perché, nikad perchè ili per che. Perché non vieni? Perché sono stanco. Rečenica s perché obično dolazi iza glavne: Studio italiano perché lavoro a Roma. Ako želiš razlog staviti na početak, koristi siccome (budući da): Siccome lavoro a Roma, studio italiano. Ispred imenice „zbog“ je a causa di, a ne perché: a causa della pioggia (zbog kiše).",
+					"Anche (i, također, čak) stoji odmah ispred riječi na koju se odnosi, baš kao naše „i“ u „i ja“: Anch'io sono di Milano (I ja sam iz Milana), Parlo inglese e anche un po' di francese. Uz zamjenice je anch'io, anche tu, anche lui, a uz piacere anche a me („i meni“). Io anche je pogrešno, kao i anche me u ulozi subjekta (kao objekt je ispravno: hanno invitato anche me). U niječnoj rečenici talijanski koristi neanche ili nemmeno, kao naše „ni“: Non mangio carne e neanche pesce; —Non ho fame. —Neanch'io (Ni ja). Ne govori anche io non; primjeri za usporedbu, Anch'io sono di Milano i Neanch'io, pokazuju talijanske oblike, koji se lijepo poklapaju s hrvatskim „i ja“ i „ni ja“."
+				],
+				"examples": [
+					{
+						"id": "a1-connectors-basic-1",
+						"text": "Studio italiano perché lavoro a Roma.",
+						"translation": "Učim talijanski jer radim u Rimu.",
+						"focus": "perché",
+						"distractors": [
+							"per che",
+							"perchè",
+							"percè"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-connectors-basic-2",
+						"text": "Sono stanca, quindi vado a letto.",
+						"translation": "Umorna sam pa idem u krevet.",
+						"focus": "quindi",
+						"distractors": [
+							"quinde",
+							"quindi che",
+							"cuindi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-connectors-basic-3",
+						"text": "Anch'io sono di Milano.",
+						"translation": "I ja sam iz Milana.",
+						"focus": "Anch'io",
+						"distractors": [
+							"Io anche",
+							"Anche me",
+							"Pure me"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-connectors-basic-4",
+						"text": "Vuoi un tè oppure un caffè?",
+						"translation": "Hoćeš li čaj ili kavu?",
+						"focus": "oppure",
+						"distractors": [
+							"o pure",
+							"oppuro",
+							"e oppure"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-connectors-basic-5",
+						"text": "Il ristorante è piccolo ma molto buono.",
+						"translation": "Restoran je malen, ali jako dobar.",
+						"focus": "ma",
+						"distractors": [
+							"mà",
+							"mai",
+							"mah"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-connectors-basic-6",
+						"text": "—Non ho fame. —Neanch'io.",
+						"translation": "„Nisam gladan.“ „Ni ja.“",
+						"focus": "Neanch'io",
+						"distractors": [
+							"Anche io non",
+							"Neanche me",
+							"Io anche no"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-connectors-basic-7",
+						"text": "Abito a Torino, però lavoro a Milano.",
+						"translation": "Živim u Torinu, ali radim u Milanu.",
+						"focus": "però",
+						"distractors": [
+							"pero",
+							"però che",
+							"peró"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"e",
+					"o",
+					"ma",
+					"perché",
+					"quindi",
+					"anche",
+					"però",
+					"oppure"
+				]
+			}
+		},
+		{
+			"row": 32,
+			"label": "Passato prossimo s avere: pravilni participi",
+			"lesson": {
+				"id": "a1-passato-prossimo-avere",
+				"level": "a1",
+				"title": "Passato prossimo s avere: ho parlato, hai venduto, abbiamo dormito",
+				"summary": "Passato prossimo je svakodnevno prošlo vrijeme: prezent glagola avere + particip prošli. Pravilni participi završavaju na -ato, -uto, -ito: ho parlato, ho venduto, ho dormito. Uz avere particip se ne mijenja prema subjektu: Maria ha comprato.",
+				"pattern": [
+					"ho, hai, ha, abbiamo, avete, hanno + particip",
+					"-are: parlato, comprato; -ere: venduto, avuto; -ire: dormito, finito, capito",
+					"non + avere + particip: non ho dormito; objekt dolazi iza participa: ho finito il libro"
+				],
+				"body": [
+					"Passato prossimo vrijeme je koje Talijani najčešće koriste za završene radnje u prošlosti. Većina glagola tvori ga od prezenta glagola avere (ho, hai, ha, abbiamo, avete, hanno) i participa prošlog. Slično je hrvatskom perfektu („radio sam“), samo što pomoćni glagol nije „biti“, nego avere (imati). Pravilni participi su jednostavni: glagoli na -are dobivaju -ato (parlare, parlato; lavorare, lavorato), na -ere -uto (vendere, venduto; avere, avuto), a na -ire -ito (dormire, dormito; finire, finito; capire, capito). Ieri ho lavorato fino alle otto. Avete avuto problemi con il volo? Uz avere particip uvijek završava na -o, bez obzira na subjekt: Maria ha comprato, i ragazzi hanno giocato, nikad ha comprata. Ovo je velika zamka, jer se u hrvatskom perfektu glagolski pridjev radni slaže sa subjektom („Marija je kupila“). (Slaganje s prethodnim lo, la, li, le, kao u l'ha comprata, dolazi kasnije.) Mnogi česti glagoli imaju nepravilne participe (fatto, visto, preso), a neki se tvore s essere (sono andato); oboje dolazi na razini A2.",
+					"Passato prossimo koristi se kao hrvatski perfekt, i uz ieri, la settimana scorsa ili due anni fa: Ieri ho lavorato (Jučer sam radio). Hai capito la domanda? (Jesi li razumio pitanje?) Koristi ga za sve završeno u svakodnevnom govoru, bilo da se dogodilo danas ili davno; passato remoto iz knjiga i južnjačkoga govora dolazi mnogo kasnije.",
+					"Niječnica non stoji ispred avere: Stanotte non ho dormito bene. Particip dolazi odmah iza avere, a objekt iza njega: Ieri sera abbiamo mangiato una pizza. Hrvatski red riječi je slobodniji, ali talijanski ne dopušta abbiamo una pizza mangiato. Tipične su pogreške essere umjesto avere (sono lavorato, prema „radio sam“), particip koji se slaže sa subjektom (ho lavorata, prema „radila sam“) i particip pomaknut na kraj (abbiamo una pizza mangiato); sve tri su pogrešne. Primjeri za usporedbu, Ieri ho lavorato fino alle otto i Ieri sera abbiamo mangiato una pizza, pokazuju vrijeme za jučerašnje radnje i talijanski red riječi."
+				],
+				"examples": [
+					{
+						"id": "a1-passato-prossimo-avere-1",
+						"text": "Ieri ho lavorato fino alle otto.",
+						"translation": "Jučer sam radio do osam.",
+						"focus": "ho lavorato",
+						"distractors": [
+							"sono lavorato",
+							"ho lavorata",
+							"ho lavorare"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-passato-prossimo-avere-2",
+						"text": "Hai capito la domanda?",
+						"translation": "Jesi li razumio pitanje?",
+						"focus": "capito",
+						"distractors": [
+							"capisto",
+							"capiuto",
+							"capato"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-passato-prossimo-avere-3",
+						"text": "Abbiamo venduto la macchina vecchia.",
+						"translation": "Prodali smo stari auto.",
+						"focus": "venduto",
+						"distractors": [
+							"vendito",
+							"vendato",
+							"venduti"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-passato-prossimo-avere-4",
+						"text": "Stanotte non ho dormito bene.",
+						"translation": "Noćas nisam dobro spavao.",
+						"focus": "non ho dormito",
+						"distractors": [
+							"ho non dormito",
+							"non dormito ho",
+							"ho dormito non"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-passato-prossimo-avere-5",
+						"text": "Ieri sera abbiamo mangiato una pizza.",
+						"translation": "Sinoć smo jeli pizzu.",
+						"focus": "abbiamo mangiato una pizza",
+						"distractors": [
+							"abbiamo una pizza mangiato",
+							"abbiamo mangiare una pizza",
+							"siamo mangiato una pizza"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-passato-prossimo-avere-6",
+						"text": "Avete avuto problemi con il volo?",
+						"translation": "Jeste li imali problema s letom?",
+						"focus": "avuto",
+						"distractors": [
+							"avito",
+							"auto",
+							"avuti"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-passato-prossimo-avere-7",
+						"text": "I ragazzi hanno giocato a calcio tutto il pomeriggio.",
+						"translation": "Dečki su cijelo poslijepodne igrali nogomet.",
+						"focus": "hanno giocato",
+						"distractors": [
+							"sono giocati",
+							"hanno giocati",
+							"hanno giocare"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 33,
+			"label": "Ci za mjesta i ne za količine: prve uporabe (ci vado, ne voglio due)",
+			"lesson": {
+				"id": "a1-ne-ci-basics",
+				"level": "a1",
+				"title": "Ci za mjesta i ne za količine: ci vado, ne voglio due",
+				"summary": "Ci zamjenjuje već spomenuto mjesto: Vai a Roma? Sì, ci vado domani. Imenicu uz broj ili količinu zamjenjuje ne, a broj ili količina ostaje: Quanti caffè? Ne voglio due. Oboje stoji ispred glagola, iza non, a spaja se s krajem infinitiva: vado a comprarne.",
+				"pattern": [
+					"ci = tamo (već spomenuto mjesto): Vai in piscina? Sì, ci vado; Non ci vengo",
+					"ne + broj ili količina: ne ho due, ne prendo un chilo, ne voglio un po', non ne ho",
+					"ispred glagola, iza non: non ci vado, non ne ho; na infinitivu: devo andarci, vado a comprarne"
+				],
+				"body": [
+					"Ci zamjenjuje mjesto koje je upravo spomenuto, obično ono uvedeno s a, in ili da: Vai spesso in piscina? Sì, ci vado ogni martedì. Roma è bellissima, ci torno ogni anno. Stoji ispred sprezanog glagola i iza non: No, non ci vengo. Uz infinitiv se spaja s njegovim krajem, a infinitiv gubi -e: Devo andarci domani ili Ci devo andare domani. To je isti ci koji poznaješ iz c'è i ci sono. U hrvatskom možeš odgovoriti „Da, idem svakog utorka“ bez „tamo“, ali u talijanskom je ci u takvom odgovoru normalan.",
+					"Imenicu uz broj ili izraz količine zamjenjuje ne. Imenica otpada, a broj ostaje: Quanti fratelli hai? Ne ho due. Vorrei delle mele. Ne prendo un chilo. Quante pizze ordiniamo? Ne ordiniamo tre. U hrvatskom je dovoljno reći „imam dvoje“, ali u talijanskom je ho due bez ne pogrešno: ne je obvezan. Niječno, „nemam ih“ ili „nemam“, glasi non ne ho: Hai delle sigarette? No, non ne ho. Ovdje ne koristi lo, la, li ili le: oni znače cijelu poznatu stvar (Il caffè? Lo bevo amaro), a dio ili određeni broj od nje izriče se s ne, slično kao hrvatski dijelni genitiv („uzmi kruha“).",
+					"Za ne vrijede ista pravila položaja kao za ci: ispred glagola, iza non i spojeno s krajem infinitiva: Il pane è finito, vado a comprarne un po'. U razgovornom jeziku čut ćeš c'ho umjesto ho (c'ho fame); vrlo je često, ali se u standardnom talijanskom ne piše. Ci i ne imaju još mnogo uporaba (ci penso, ne parliamo, ce l'ho), koje dolaze na razinama A2 i B1. Primjeri za usporedbu, Ne ho due i No, non ne ho, pokazuju ne koji hrvatski govornici lako izostave."
+				],
+				"examples": [
+					{
+						"id": "a1-ne-ci-basics-1",
+						"text": "—Quanti fratelli hai? —Ne ho due.",
+						"translation": "„Koliko braće i sestara imaš?“ „Imam dvoje.“",
+						"focus": "Ne ho due",
+						"distractors": [
+							"Ho due",
+							"Li ho due",
+							"Ne ho di due"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ne-ci-basics-2",
+						"text": "—Vai spesso in piscina? —Sì, ci vado ogni martedì.",
+						"translation": "„Ideš li često na bazen?“ „Da, idem svakog utorka.“",
+						"focus": "ci vado",
+						"distractors": [
+							"vado ci",
+							"ne vado",
+							"lo vado"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ne-ci-basics-3",
+						"text": "Il pane è finito, vado a comprarne un po'.",
+						"translation": "Nestalo je kruha, idem kupiti malo.",
+						"focus": "comprarne",
+						"distractors": [
+							"ne comprare",
+							"comprare ne",
+							"comprarlo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ne-ci-basics-4",
+						"text": "Roma è bellissima, ci torno ogni anno.",
+						"translation": "Rim je predivan, vraćam se onamo svake godine.",
+						"focus": "ci torno",
+						"distractors": [
+							"torno ci",
+							"la torno",
+							"ci tornio"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ne-ci-basics-5",
+						"text": "—Hai delle sigarette? —No, non ne ho.",
+						"translation": "„Imaš li cigareta?“ „Ne, nemam.“",
+						"focus": "non ne ho",
+						"distractors": [
+							"non ho",
+							"ne non ho",
+							"non ho ne"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ne-ci-basics-6",
+						"text": "Quante pizze ordiniamo? Ne ordiniamo tre.",
+						"translation": "Koliko pizza da naručimo? Naručimo tri.",
+						"focus": "Ne ordiniamo",
+						"distractors": [
+							"Le ordiniamo",
+							"Ordiniamo ne",
+							"Ci ordiniamo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ne-ci-basics-7",
+						"text": "—Vieni al cinema? —No, non ci vengo, sono stanco.",
+						"translation": "„Ideš li u kino?“ „Ne, ne idem, umoran sam.“",
+						"focus": "non ci vengo",
+						"distractors": [
+							"ci non vengo",
+							"non vengo ci",
+							"non ne vengo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"ci",
+					"ne"
+				]
+			}
+		}
+	]
+}

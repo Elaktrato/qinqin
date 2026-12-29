@@ -1,0 +1,2184 @@
+{
+  "level": {
+    "id": "b1"
+  },
+  "rows": [
+    {
+      "row": 1,
+      "label": "Namjera: чтобы",
+      "lesson": {
+        "id": "b1-chtoby",
+        "level": "b1",
+        "title": "Namjera: что́бы + infinitiv ili oblik prošlog vremena; для + genitiv",
+        "summary": "Sa что́бы kažeš zašto nešto radiš (da, kako bi). Ako obje radnje vrši ista osoba, iza что́бы dolazi infinitiv; ako radnju vrši netko drugi, dolazi oblik prošlog vremena. Ispred imenice koristiš для + genitiv.",
+        "pattern": [
+          "Я учу́ ру́сский, что́бы чита́ть кни́ги. (ista osoba: infinitiv)",
+          "Я говорю́ ме́дленно, что́бы ты по́нял. (druga osoba: oblik prošlog vremena)",
+          "Я купи́л цветы́ для ма́мы. (для + genitiv)"
+        ],
+        "body": [
+          "Что́бы uvodi namjeru, kao hrvatski „da“ ili „kako bi“, i odgovara na pitanje заче́м? (čemu?, s kojom svrhom?). Kad obje radnje vrši ista osoba, iza что́бы dolazi infinitiv: Я учу́ ру́сский, что́бы чита́ть Толсто́го (Učim ruski da mogu čitati Tolstoja). А́нна встаёт ра́но, что́бы бе́гать в па́рке (Ana rano ustaje da bi trčala u parku). Novog subjekta iza что́бы tu nema, jer radnju vrši subjekt glavne rečenice. Pazi na zarez. Hrvatski namjernu rečenicu iza glavne ne odvaja zarezom (Učim ruski da mogu čitati Tolstoja), a ruski dio sa что́бы uvijek odvaja zarezom: ispred что́бы u sredini rečenice, a iza cijelog dijela sa что́бы kad stoji na početku: Что́бы чита́ть Толсто́го, я учу́ ру́сский. Iza glagola kretanja često je dovoljan sam infinitiv, kao u hrvatskom „došao sam pomoći“: Я пришёл помо́чь.",
+          "Kad radnju vrši netko drugi, iza что́бы dolaze novi subjekt i glagol u obliku prošlog vremena: Я говорю́ ме́дленно, что́бы ты по́нял (Govorim polako da me razumiješ). Tu ti hrvatski pomaže. I hrvatski u namjernoj rečenici često ima kondicional (da bi razumio, kako bi razumio), a on se gradi gotovo jednako: nenaglašeni oblik pomoćnog glagola biti (bi) i glagolski pridjev radni, koji odgovara ruskom obliku prošlog vremena (по́нял). Что́бы je zapravo что + бы. Zato taj oblik ovdje ne znači prošlost, nego namjeru ili želju. Glagol se slaže sa svojim subjektom: что́бы ты по́нял, что́бы она́ поняла́, что́бы они́ по́няли. Razlika je u tome što se hrvatski pomoćni glagol mijenja po licima (bih, bi, bismo), a что́бы se nikad ne mijenja; mijenja se samo glagol.",
+          "Za koga ili za što je nešto namijenjeno, kažeš sa для + genitiv (для кого́? для чего́?): Я купи́л пода́рок для бра́та (Kupio sam poklon za brata). Э́та кни́га для дете́й (Ova je knjiga za djecu). Pazi na padež: hrvatski „za“ traži akuzativ (za mamu), a для uvijek genitiv: для ма́мы, ne для ма́му. Kod бра́та se razlika ne vidi, jer su kod živih bića muškog roda akuzativ i genitiv isti, kao i u hrvatskom. Ne prevodi ni svako „za“ sa для. Kad ideš nešto donijeti, hrvatski kaže „po“ (idem po kruh), a ruski iza glagola kretanja за + instrumental: Я иду́ в магази́н за хле́бом (Idem u trgovinu po kruh).",
+          "Tipične pogreške hrvatskih govornika dolaze od rečenica s „da“ i prezentom. Iz „govorim polako da me razumiješ“ nastaje что́бы ты понима́ешь, a to je pogrešno. Pogrešan je i infinitiv kad radnju vrši druga osoba: что́бы ты поня́ть. Obrnuto, kad je osoba ista, ruski ne preuzima hrvatski kondicional (da bih čitao): kaže se что́бы чита́ть, ne что́бы я чита́л. Для stoji samo ispred imenica i zamjenica (для ма́мы, для тебя́), nikad ispred glagola. Ispred glagola trebaš что́бы ili duže для того́, что́бы: Я учу́ ру́сский для того́, что́бы чита́ть Толсто́го (Učim ruski s ciljem da čitam Tolstoja). Pogledaj kontrastni primjer: Мы говори́м ти́хо, что́бы ребёнок не просну́лся (Govorimo tiho da se dijete ne probudi). Probuditi bi se moglo dijete, ne mi, pa se kaže не просну́лся, a ne не просну́ться. Ne miješaj ni что́бы sa что, koje samo uvodi činjenicu: Я зна́ю, что он спит (Znam da spava). Hrvatski u oba slučaja kaže „da“, a ruski razlikuje что i что́бы."
+        ],
+        "examples": [
+          {
+            "id": "b1-chtoby-1",
+            "text": "Я учу русский, чтобы читать Толстого.",
+            "reading": "Я учу́ ру́сский, что́бы чита́ть Толсто́го.",
+            "translation": "Učim ruski da mogu čitati Tolstoja.",
+            "focus": "читать",
+            "distractors": [
+              "читал",
+              "читаю",
+              "читает"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-chtoby-2",
+            "text": "Я говорю медленно, чтобы ты понял.",
+            "reading": "Я говорю́ ме́дленно, что́бы ты по́нял.",
+            "translation": "Govorim polako da me razumiješ.",
+            "focus": "понял",
+            "distractors": [
+              "понять",
+              "понимаешь",
+              "поймёшь"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-chtoby-3",
+            "text": "Анна встаёт рано, чтобы бегать в парке.",
+            "reading": "А́нна встаёт ра́но, что́бы бе́гать в па́рке.",
+            "translation": "Ana rano ustaje da bi trčala u parku.",
+            "focus": "чтобы",
+            "distractors": [
+              "что",
+              "потому что",
+              "поэтому"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-chtoby-4",
+            "text": "Я купил подарок для брата.",
+            "reading": "Я купи́л пода́рок для бра́та.",
+            "translation": "Kupio sam poklon za brata.",
+            "focus": "для брата",
+            "distractors": [
+              "для брат",
+              "для брату",
+              "для братом"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-chtoby-5",
+            "text": "Папа купил машину, чтобы мы ездили на дачу.",
+            "reading": "Па́па купи́л маши́ну, что́бы мы е́здили на да́чу.",
+            "translation": "Tata je kupio auto kako bismo odlazili na vikendicu.",
+            "focus": "ездили",
+            "distractors": [
+              "ездить",
+              "ездим",
+              "поедем"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-chtoby-6",
+            "text": "Мы говорим тихо, чтобы ребёнок не проснулся.",
+            "reading": "Мы говори́м ти́хо, что́бы ребёнок не просну́лся.",
+            "translation": "Govorimo tiho da se dijete ne probudi.",
+            "focus": "проснулся",
+            "distractors": [
+              "проснуться",
+              "проснётся",
+              "просыпается"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "чтобы"
+        ]
+      }
+    },
+    {
+      "row": 2,
+      "label": "Kad želiš da netko drugi nešto učini: хочу, чтобы…",
+      "lesson": {
+        "id": "b1-chtoby-want",
+        "level": "b1",
+        "title": "Kad želiš da netko drugi nešto učini: хочу́, что́бы ты позвони́л",
+        "summary": "Kad želiš, moliš, kažeš ili savjetuješ da netko drugi nešto učini, koristiš хоте́ть, проси́ть, сказа́ть ili сове́товать + что́бы + oblik prošlog vremena. Za vlastitu radnju koristiš хоте́ть + infinitiv.",
+        "pattern": [
+          "Я хочу́ позвони́ть. (radim to sam)",
+          "Я хочу́, что́бы ты позвони́л. (radi to netko drugi)",
+          "Он сказа́л, что́бы я пришёл. (nalog) / Он сказа́л, что придёт. (prenošenje izjave)"
+        ],
+        "body": [
+          "Hrvatski kaže „Želim da me nazoveš“, sa zavisnom rečenicom s „da“ i prezentom. Ruski takvu rečenicu gradi slično, ali umjesto „da“ stoji что́бы, a glagol je u obliku prošlog vremena: Ма́ма хо́чет, что́бы я позвони́л (Mama želi da je nazovem). Glagol se slaže s novim subjektom: что́бы я позвони́л (govori muškarac), что́бы я позвони́ла (govori žena), что́бы вы позвони́ли. Kao i kod namjere, taj oblik ovdje nema veze s prošlošću. Usporedi: Я хочу́ позвони́ть (Želim nazvati, učinit ću to sam) i Я хочу́, что́бы ты позвони́л (Želim da ti nazoveš). Iza хоте́ть ne stavljaj что samo zato što hrvatski kaže „da“: Я хочу́, что ты позвони́л je pogrešno. Iza хочу́, что́бы ne dolazi ni infinitiv ni buduće vrijeme. Hrvatsko „da se odmoriš“ lako navodi na что́бы ты отдохнёшь, ali to je pogrešno, kao i что́бы ты отдохну́ть; točno je что́бы ты отдохну́л.",
+          "Isti obrazac vrijedi za glagole moljenja, govorenja i savjetovanja: проси́ть (moliti), сказа́ть (reći), сове́товать (savjetovati) te svršene parnjake попроси́ть i посове́товать. Сказа́ть je već svršen, a njegov nesvršeni parnjak je говори́ть: Ма́ма всегда́ говори́т, что́бы я надева́л ша́пку (Mama mi uvijek govori da stavim kapu). Учи́тель про́сит, что́бы мы говори́ли по-ру́сски (Učitelj traži da govorimo ruski). Врач посове́товал, что́бы он бо́льше гуля́л (Liječnik mu je savjetovao da više šeta).",
+          "Uz проси́ть, сове́товать i сказа́ть moguća je i osoba + infinitiv, a uz сове́товать to je čak češće. Padeži su tu uglavnom kao u hrvatskom: проси́ть кого́? (akuzativ, moliti koga): Я прошу́ тебя́ помо́чь; сове́товать кому́? (uvijek dativ, a hrvatski uz savjetovati ima i akuzativ: savjetovati koga): Врач посове́товал ему́ бо́льше гуля́ть; сказа́ть кому́? (dativ, reći kome): Он сказа́л мне прийти́ в во́семь. Uz хоте́ть to ne ide: nikad ne reci хочу́ тебя́ прийти́, nego Я хочу́, что́бы ты пришёл. Pazi: Я хочу́ тебе́ позвони́ть je točno, ali znači „Želim te nazvati“, dakle zoveš ti, kao i u hrvatskom. Usput: hrvatsko „nazvati koga“ traži akuzativ (te), a ruski звони́ть dativ (тебе́).",
+          "Kod сказа́ть dobro pazi, jer iza njega mogu doći dvije različite stvari, a hrvatski za obje kaže „da“. Сказа́ть, что + obično vrijeme prenosi što je netko rekao: А́нна сказа́ла, что придёт за́втра (Ana je rekla da će doći sutra). To je kontrastni primjer. Anine riječi bile su Я приду́ (Doći ću), a ruski, baš kao hrvatski, zadržava buduće vrijeme: придёт. Сказа́ть, что́бы + oblik prošlog vremena prenosi nalog ili molbu: Он сказа́л, что́бы я пришёл в во́семь (Rekao mi je da dođem u osam). U hrvatskom razliku vidiš po glagolu (da će doći, da dođem), a u ruskom po jednom slogu, zato slušaj ima li бы."
+        ],
+        "examples": [
+          {
+            "id": "b1-chtoby-want-1",
+            "text": "Мама хочет, чтобы я позвонил.",
+            "reading": "Ма́ма хо́чет, что́бы я позвони́л.",
+            "translation": "Mama želi da je nazovem.",
+            "focus": "позвонил",
+            "distractors": [
+              "позвонить",
+              "позвоню",
+              "позвонит"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-chtoby-want-2",
+            "text": "Я хочу отдохнуть в субботу.",
+            "reading": "Я хочу́ отдохну́ть в суббо́ту.",
+            "translation": "U subotu se želim odmoriti.",
+            "focus": "отдохнуть",
+            "distractors": [
+              "отдохнул",
+              "отдохну",
+              "отдохнёт"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-chtoby-want-3",
+            "text": "Учитель просит, чтобы мы говорили по-русски.",
+            "reading": "Учи́тель про́сит, что́бы мы говори́ли по-ру́сски.",
+            "translation": "Učitelj traži da govorimo ruski.",
+            "focus": "говорили",
+            "distractors": [
+              "говорить",
+              "говорим",
+              "говорят"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-chtoby-want-4",
+            "text": "Врач посоветовал, чтобы он больше гулял.",
+            "reading": "Врач посове́товал, что́бы он бо́льше гуля́л.",
+            "translation": "Liječnik mu je savjetovao da više šeta.",
+            "focus": "гулял",
+            "distractors": [
+              "гулять",
+              "гуляет",
+              "гуляли"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-chtoby-want-5",
+            "text": "Он сказал, чтобы я пришёл в восемь.",
+            "reading": "Он сказа́л, что́бы я пришёл в во́семь.",
+            "translation": "Rekao mi je da dođem u osam.",
+            "focus": "пришёл",
+            "distractors": [
+              "прийти",
+              "приду",
+              "придёт"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-chtoby-want-6",
+            "text": "Анна сказала, что придёт завтра.",
+            "reading": "А́нна сказа́ла, что придёт за́втра.",
+            "translation": "Ana je rekla da će doći sutra.",
+            "focus": "что придёт",
+            "distractors": [
+              "чтобы придёт",
+              "что прийти",
+              "что пришла"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-chtoby-want-7",
+            "text": "Я хочу, чтобы вы прочитали эту статью.",
+            "reading": "Я хочу́, что́бы вы прочита́ли э́ту статью́.",
+            "translation": "Želim da pročitate ovaj članak.",
+            "focus": "прочитали",
+            "distractors": [
+              "прочитать",
+              "прочитаете",
+              "прочитаю"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "чтобы"
+        ]
+      }
+    },
+    {
+      "row": 3,
+      "label": "Stvarni uvjet: если",
+      "lesson": {
+        "id": "b1-esli",
+        "level": "b1",
+        "title": "Stvarni uvjet: е́сли + buduće vrijeme",
+        "summary": "Sa е́сли (ako) izražavaš uvjet koji se stvarno može ispuniti. Ako je uvjet u budućnosti, iza е́сли dolazi buduće vrijeme, a u glavnoj rečenici buduće vrijeme ili imperativ; za opće istine, navike i ono što vrijedi upravo sada koristiš prezent.",
+        "pattern": [
+          "Е́сли бу́дет вре́мя, я приду́.",
+          "Е́сли ты позвони́шь, я тебе́ всё расскажу́.",
+          "Е́сли идёт дождь, (то) мы сиди́м до́ма."
+        ],
+        "body": [
+          "Е́сли (ako) uvodi uvjet koji se stvarno može ostvariti. Kad je uvjet u budućnosti, ruski i iza е́сли stavlja buduće vrijeme: Е́сли бу́дет вре́мя, я приду́ (Ako bude vremena, doći ću). To ti je poznato, jer hrvatski tu ima futur II (ako bude, ako budeš učio) ili prezent svršenog glagola (ako nazoveš): Е́сли ты позвони́шь, я тебе́ всё расскажу́ (Ako nazoveš, sve ću ti ispričati). Glagolski vid biraš kao inače: svršeni za jednu završenu radnju (позвони́шь, ку́пишь), бу́ду + nesvršeni infinitiv za proces ili naviku (е́сли ты бу́дешь занима́ться ка́ждый день, ako budeš učio svaki dan). Glavna rečenica može biti i imperativ: Е́сли уви́дишь А́нну, переда́й ей приве́т (Ako vidiš Anu, pozdravi je).",
+          "Za opće istine, ono što se redovito događa i ono što vrijedi upravo sada iza е́сли dolazi prezent. Kod općih istina i navika i glavna je rečenica u prezentu: Е́сли идёт дождь, мы сиди́м до́ма (Ako pada kiša, ostajemo kod kuće). Е́сли я пью ко́фе ве́чером, я пло́хо сплю (Ako navečer pijem kavu, loše spavam). Za nešto što vrijedi sada glavna je rečenica često imperativ: Е́сли у тебя́ есть вре́мя, помоги́ мне (Ako imaš vremena, pomozi mi). Dio sa е́сли može stajati na početku ili na kraju. Kad stoji na početku, glavna rečenica može početi sa то ili тогда́, kao hrvatsko „onda“: Е́сли ты не хо́чешь, то не ходи́ (Ako ne želiš, onda nemoj ići). Тогда́ se može odnositi i na cijelu prethodnu rečenicu ili pitanje: Ты уста́л? Тогда́ отдохни́ (Umoran si? Onda se odmori). Između dviju rečenica stavljaš zarez.",
+          "Najčešća pogreška kod uvjeta u budućnosti je prezent ili prošlo vrijeme iza е́сли. U razgovoru hrvatski ponekad kaže i „ako je sutra lijepo vrijeme“, ali ruski tu ne dopušta prezent. Pogledaj kontrastni primjer: Е́сли за́втра бу́дет хоро́шая пого́да, мы пое́дем на да́чу (Ako sutra bude lijepo vrijeme, ići ćemo na vikendicu). За́втра pokazuje budućnost, pa su oba glagola u budućem vremenu: бу́дет i пое́дем, nikako была́ ili есть. Za „ne znam hoće li doći“ ruski, kao i hrvatski, koristi česticu ли, nikad е́сли: Я не зна́ю, придёт ли он."
+        ],
+        "examples": [
+          {
+            "id": "b1-esli-1",
+            "text": "Если будет время, я приду.",
+            "reading": "Е́сли бу́дет вре́мя, я приду́.",
+            "translation": "Ako bude vremena, doći ću.",
+            "focus": "будет",
+            "distractors": [
+              "было",
+              "будут",
+              "будешь"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-esli-2",
+            "text": "Если ты позвонишь, я тебе всё расскажу.",
+            "reading": "Е́сли ты позвони́шь, я тебе́ всё расскажу́.",
+            "translation": "Ako nazoveš, sve ću ti ispričati.",
+            "focus": "позвонишь",
+            "distractors": [
+              "позвонить",
+              "позвоню",
+              "позвонит"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-esli-3",
+            "text": "Если идёт дождь, мы сидим дома.",
+            "reading": "Е́сли идёт дождь, мы сиди́м до́ма.",
+            "translation": "Ako pada kiša, ostajemo kod kuće.",
+            "focus": "сидим",
+            "distractors": [
+              "сидели",
+              "сидит",
+              "сиди"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-esli-4",
+            "text": "Если я завтра куплю билеты, мы пойдём в театр.",
+            "reading": "Е́сли я за́втра куплю́ биле́ты, мы пойдём в теа́тр.",
+            "translation": "Ako sutra kupim karte, ići ćemo u kazalište.",
+            "focus": "куплю",
+            "distractors": [
+              "купил",
+              "купить",
+              "купит"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-esli-5",
+            "text": "Если ты не хочешь, то не ходи.",
+            "reading": "Е́сли ты не хо́чешь, то не ходи́.",
+            "translation": "Ako ne želiš, onda nemoj ići.",
+            "focus": "то",
+            "distractors": [
+              "что",
+              "чтобы",
+              "потому"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-esli-6",
+            "text": "Ты устал? Тогда отдохни.",
+            "reading": "Ты уста́л? Тогда́ отдохни́.",
+            "translation": "Umoran si? Onda se odmori.",
+            "focus": "Тогда",
+            "distractors": [
+              "Если",
+              "Когда",
+              "Потому что"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-esli-7",
+            "text": "Если завтра будет хорошая погода, мы поедем на дачу.",
+            "reading": "Е́сли за́втра бу́дет хоро́шая пого́да, мы пое́дем на да́чу.",
+            "translation": "Ako sutra bude lijepo vrijeme, ići ćemo na vikendicu.",
+            "focus": "будет",
+            "distractors": [
+              "была",
+              "есть",
+              "будут"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "если"
+        ]
+      }
+    },
+    {
+      "row": 4,
+      "label": "Nestvarni uvjet: если бы",
+      "lesson": {
+        "id": "b1-by-unreal",
+        "level": "b1",
+        "title": "Nestvarni uvjet: е́сли бы + oblik prošlog vremena, бы u oba dijela",
+        "summary": "Sa е́сли бы izražavaš uvjete koji nisu stvarni: zamišljene sada ili propuštene u prošlosti. Oba dijela imaju oblik prošlog vremena s бы, a kako posebnog oblika za prošlost nema, ista rečenica može značiti „da imam“ i „da sam imao“.",
+        "pattern": [
+          "Е́сли бы + oblik prošlog vremena, (то) … бы + oblik prošlog vremena",
+          "Е́сли бы у меня́ бы́ло вре́мя, я бы пришёл.",
+          "Я бы пришёл, е́сли бы ты позвони́л."
+        ],
+        "body": [
+          "Za nešto što nije istina ili se nije dogodilo hrvatski u glavnoj rečenici koristi kondicional: „Da imam vremena, došao bih“ ili „Kad bih imao vremena, došao bih“. Ruski to gradi vrlo slično: е́сли бы u uvjetu, бы u glavnoj rečenici, a glagol je u oba dijela u obliku prošlog vremena: Е́сли бы у меня́ бы́ло вре́мя, я бы пришёл (Da imam vremena, došao bih). Я бы пришёл odgovara hrvatskom „došao bih“: ruska čestica бы i oblik na -л, kao hrvatski pomoćni glagol bih i glagolski pridjev radni. Glagol se slaže sa subjektom kao u prošlom vremenu: я бы пришёл, она́ бы пришла́, мы бы пришли́. Razlika je u tome što se hrvatski pomoćni glagol mijenja po licima (bih, bi, bismo, biste), a rusko бы nikad. Pazi i na у меня́ бы́ло вре́мя: subjekt je вре́мя (srednji rod), zato бы́ло. Taj spoj бы i oblika prošlog vremena poznaješ već iz что́бы, i to nije slučajno: что́бы je jednostavno что + бы.",
+          "Ruski ovdje nema poseban oblik za prošlost. Е́сли бы ты позвони́л, я бы тебе́ помо́г znači i „Kad bi nazvao, pomogao bih ti“ (sada, ali ne zoveš) i „Da si nazvao, pomogao bih ti“ (jučer, ali nisi nazvao). Ni hrvatski u glavnoj rečenici tu obično ne koristi kondicional prošli (bio bih pomogao), nego „pomogao bih ti“ u oba slučaja; razliku pokazuje samo uvjet (kad bi nazvao, da si nazvao). Ruski ni u uvjetu ne razlikuje ta dva slučaja. Razliku pokazuju kontekst ili riječ za vrijeme: Е́сли бы вчера́ была́ хоро́шая пого́да, мы бы погуля́ли (Da je jučer bilo lijepo vrijeme, prošetali bismo). Gdje stoji бы? U uvjetu dolazi odmah iza е́сли. U glavnoj rečenici obično stoji iza subjekta ili iza glagola: я бы пришёл ili я пришёл бы. Бы nikad ne stoji na početku rečenice. Ni hrvatski bih ne stoji na početku izjavne rečenice („Došao bih“, a nikako „Bih došao“), ali hrvatsko pitanje može početi njime (Bi li došao?), a rusko бы ni u pitanju: Ты бы пришёл? Бы dolazi i bez dijela sa е́сли, za želju, žaljenje ili uljudnu molbu: Я бы с удово́льствием пое́хал, но у меня́ нет де́нег (Rado bih išao, ali nemam novca). Я бы хоте́л ча́шку ко́фе (Htio bih šalicu kave; žena kaže хоте́ла) uljudan je način da nešto zatražiš.",
+          "Usporedi stvarni i nestvarni uvjet. Е́сли у меня́ бу́дет вре́мя, я приду́ (Ako budem imao vremena, doći ću) je kontrastni primjer: to je moguće, možda ću imati vremena. Е́сли бы у меня́ бы́ло вре́мя, я бы пришёл (Da imam vremena, došao bih) znači da vremena nemam, pa ne dolazim. To je ista razlika kao u hrvatskom između „ako budem imao“ i nestvarnog „da imam“ ili „kad bih imao“. Uz stvarni uvjet u budućnosti е́сли traži buduće vrijeme (бу́дет); е́сли бы uvijek traži oblik prošlog vremena (бы́ло). Ne miješaj ih: е́сли бы s budućim vremenom je pogreška, a u rečenici sa е́сли бы i glavni dio treba бы (е́сли бы… я бы пришёл, ne е́сли бы… я приду́)."
+        ],
+        "examples": [
+          {
+            "id": "b1-by-unreal-1",
+            "text": "Если бы у меня было время, я бы пришёл.",
+            "reading": "Е́сли бы у меня́ бы́ло вре́мя, я бы пришёл.",
+            "translation": "Da imam vremena, došao bih.",
+            "focus": "было",
+            "distractors": [
+              "будет",
+              "есть",
+              "была"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-by-unreal-2",
+            "text": "Если бы ты позвонил, я бы тебе помог.",
+            "reading": "Е́сли бы ты позвони́л, я бы тебе́ помо́г.",
+            "translation": "Da si nazvao, pomogao bih ti.",
+            "focus": "помог",
+            "distractors": [
+              "помогу",
+              "помогаю",
+              "помочь"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-by-unreal-3",
+            "text": "Если бы вчера была хорошая погода, мы бы погуляли.",
+            "reading": "Е́сли бы вчера́ была́ хоро́шая пого́да, мы бы погуля́ли.",
+            "translation": "Da je jučer bilo lijepo vrijeme, prošetali bismo.",
+            "focus": "погуляли",
+            "distractors": [
+              "погуляем",
+              "погулять",
+              "погулял"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-by-unreal-4",
+            "text": "Я бы с удовольствием поехал, но у меня нет денег.",
+            "reading": "Я бы с удово́льствием пое́хал, но у меня́ нет де́нег.",
+            "translation": "Rado bih išao, ali nemam novca.",
+            "focus": "поехал",
+            "distractors": [
+              "поеду",
+              "поехать",
+              "поедем"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-by-unreal-5",
+            "text": "Если бы Мария жила в Москве, мы бы часто встречались.",
+            "reading": "Е́сли бы Мари́я жила́ в Москве́, мы бы ча́сто встреча́лись.",
+            "translation": "Da Marija živi u Moskvi, često bismo se viđali.",
+            "focus": "жила",
+            "distractors": [
+              "живёт",
+              "будет жить",
+              "жил"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-by-unreal-6",
+            "text": "Если у меня будет время, я приду.",
+            "reading": "Е́сли у меня́ бу́дет вре́мя, я приду́.",
+            "translation": "Ako budem imao vremena, doći ću.",
+            "focus": "будет",
+            "distractors": [
+              "было",
+              "будут"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "если",
+          "бы"
+        ]
+      }
+    },
+    {
+      "row": 5,
+      "label": "Želje i uljudne molbe s бы",
+      "lesson": {
+        "id": "b1-by-wish",
+        "level": "b1",
+        "title": "Želje i uljudne molbe s бы: Я бы хоте́л…, Вы не могли́ бы…?",
+        "summary": "Бы s glagolom u obliku prošlog vremena čini želju, molbu ili savjet blažim i uljudnijim, kao hrvatski kondicional: Я бы хоте́л… (Htio bih…), Вы не могли́ бы…? (Biste li mogli…?). Хорошо́ бы + infinitiv znači „Bilo bi lijepo…“.",
+        "pattern": [
+          "я бы хоте́л / я бы хоте́ла / мы бы хоте́ли + infinitiv ili akuzativ",
+          "Вы не могли́ бы + infinitiv? / Ты не мог бы…? (muškarcu) / Ты не могла́ бы…? (ženi)",
+          "Хорошо́ бы + infinitiv / Я бы на твоём ме́сте + oblik prošlog vremena"
+        ],
+        "body": [
+          "Бы već poznaješ iz nestvarnih uvjeta (е́сли бы). Ista čestica s glagolom u obliku prošlog vremena čini i svakodnevnu želju ili molbu blažom, točno kao hrvatski kondicional: я бы хоте́л je „htio bih“. Glagol se slaže sa subjektom kao u svakom prošlom vremenu: muškarac kaže я бы хоте́л, žena я бы хоте́ла, skupina мы бы хоте́ли. Oblik je prošli, ali značenje se odnosi na sadašnjost ili budućnost. Бы je kratka čestica bez vlastitog naglaska i, za razliku od hrvatskog bih i bismo, ne mijenja se: я бы, мы бы, вы бы. Obično stoji iza prve riječi ili odmah iza glagola: Я бы хоте́л ко́фе i Я хоте́л бы ко́фе oba su točna.",
+          "Četiri izraza pokrivaju većinu situacija. Я бы хоте́л(а)… (Htio bih…, Htjela bih…) uljudan je način da u trgovini, kafiću ili hotelu kažeš što želiš; blaži je od я хочу́. Вы не могли́ бы…? (Biste li mogli…?) uobičajena je uljudna molba nepoznatoj osobi, a iza nje dolazi infinitiv: Вы не могли́ бы мне помо́чь? Jednako često čut ćeš i red riječi Не могли́ бы вы…? Uz Вы glagol je uvijek u množini (могли́), i kad se obraćaš jednom muškarcu ili jednoj ženi, kao u hrvatskom „Biste li mogli…?“. Не ovdje ne čini pitanje niječnim, samo dodaje uljudnost; hrvatski takvu molbu obično izriče bez „ne“. Prijatelju kažeš Ты не мог бы…?, prijateljici Ты не могла́ бы…? Glagol se slaže sa ты, dakle s osobom koju moliš, a ne s tvojim rodom, isto kao u hrvatskom „Bi li mogao…?“ i „Bi li mogla…?“. Хорошо́ бы… (Bilo bi lijepo…, Dobro bi bilo…) želja je bez subjekta, a iza nje dolazi infinitiv: Хорошо́ бы отдохну́ть. Я бы на твоём ме́сте… gotovo doslovno odgovara hrvatskom „Ja bih na tvom mjestu…“ i služi za savjet: Я бы на твоём ме́сте позвони́л ему́. Nekome s kim si na Vi reci на ва́шем ме́сте.",
+          "Česta je pogreška izostaviti бы i reći obični prezent. Я хочу́… i Вы мо́жете…? nisu pogrešni, ali Я хочу́… nepoznatoj osobi može zvučati grubo, kao hrvatsko „hoću“ umjesto „htio bih“. Я бы хоте́л… i Вы не могли́ бы…? zvuče blaže i uljudnije. Druga česta pogreška je oblik glagola: uz бы glagol je uvijek u obliku prošlog vremena (хоте́л, могли́, пошёл), nikad u prezentu, pa nikad ne reci я бы хочу́. Jedina iznimka je Хорошо́ бы…, iza kojeg dolazi infinitiv. Kontrastni primjer Я хочу́ ко́фе с молоко́м običan je prezent bez бы: izravno kažeš što želiš, što je među prijateljima i u obitelji sasvim u redu. Dodaj бы i prijeđi u oblik prošlog vremena, Я бы хоте́л ко́фе с молоко́м, i ista želja postaje uljudna molba. U kafiću ćeš često čuti i Мне, пожа́луйста, ко́фе с молоко́м."
+        ],
+        "examples": [
+          {
+            "id": "b1-by-wish-1",
+            "text": "Я бы хотел заказать столик на вечер.",
+            "reading": "Я бы хоте́л заказа́ть сто́лик на ве́чер.",
+            "translation": "Htio bih rezervirati stol za večeras.",
+            "focus": "хотел",
+            "distractors": [
+              "хочу",
+              "хотеть",
+              "хотим"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-by-wish-2",
+            "text": "Вы не могли бы закрыть окно?",
+            "reading": "Вы не могли́ бы закры́ть окно́?",
+            "translation": "Biste li mogli zatvoriti prozor?",
+            "focus": "могли",
+            "distractors": [
+              "можете",
+              "могут",
+              "мочь"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-by-wish-3",
+            "text": "Хорошо бы поехать летом на море.",
+            "reading": "Хорошо́ бы пое́хать ле́том на мо́ре.",
+            "translation": "Bilo bi lijepo ljeti otići na more.",
+            "focus": "поехать",
+            "distractors": [
+              "поеду",
+              "поедем",
+              "поедет"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-by-wish-4",
+            "text": "Я бы на твоём месте пошёл к врачу.",
+            "reading": "Я бы на твоём ме́сте пошёл к врачу́.",
+            "translation": "Ja bih na tvom mjestu otišao liječniku.",
+            "focus": "пошёл",
+            "distractors": [
+              "пойду",
+              "иду",
+              "пойдёшь"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-by-wish-5",
+            "text": "Мы бы хотели посмотреть эту квартиру.",
+            "reading": "Мы бы хоте́ли посмотре́ть э́ту кварти́ру.",
+            "translation": "Htjeli bismo pogledati ovaj stan.",
+            "focus": "хотели",
+            "distractors": [
+              "хотим",
+              "хотел",
+              "хотеть"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-by-wish-6",
+            "text": "Я хочу кофе с молоком.",
+            "reading": "Я хочу́ ко́фе с молоко́м.",
+            "translation": "Hoću kavu s mlijekom.",
+            "focus": "хочу",
+            "distractors": [
+              "хочет",
+              "хотим",
+              "хотеть"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "бы"
+        ]
+      }
+    },
+    {
+      "row": 6,
+      "label": "Neizravna pitanja s ли",
+      "lesson": {
+        "id": "b1-li",
+        "level": "b1",
+        "title": "Neizravna pitanja s ли: Я не зна́ю, придёт ли он",
+        "summary": "Da/ne pitanje unutar rečenice gradiš kao u hrvatskom, česticom ли: riječ za koju pitaš stavljaš na početak zavisne rečenice, a ли odmah iza nje: Я не зна́ю, придёт ли он (Ne znam hoće li doći). Е́сли se za to ne koristi.",
+        "pattern": [
+          "Я не зна́ю, + riječ za koju pitaš + ли + ostatak: …, придёт ли он",
+          "Спроси́, до́ма ли Ма́ша. / Спроси́, Ма́ша ли звони́ла.",
+          "Скажи́, где ты живёшь. (upitna riječ: bez ли)"
+        ],
+        "body": [
+          "Kad da/ne pitanje postane dio duže rečenice (Ne znam hoće li…, Pitaj je li…), ruski koristi česticu ли, kao hrvatski li. Uzmi izravno pitanje Он придёт? Da ga pretvoriš u neizravno, riječ za koju pitaš stavi na početak zavisne rečenice, a ли odmah iza nje: Я не зна́ю, придёт ли он. Hrvatski radi slično, samo u složenim vremenima na početak stavlja pomoćni glagol (hoće li doći, je li došao), a ruski sam glagol (придёт ли, пришёл ли). Ли je kratka čestica bez vlastitog naglaska; nikad ne stoji na početku svoje rečenice. Ispred zavisne rečenice ruski uvijek piše zarez, a hrvatski ne (Ne znam hoće li doći). Ruski nema spoj poput „da li“: ли uvijek dolazi iza riječi za koju pitaš. Česti glagoli ispred takve rečenice su знать, спра́шивать i спроси́ть, по́мнить, понима́ть te izraz Мне интере́сно (Zanima me).",
+          "Mjesto čestice ли pokazuje za što pitaš. Obično je to glagol: Спроси́, рабо́тает ли магази́н в воскресе́нье (Pitaj radi li trgovina u nedjelju). Ali naprijed može doći bilo koja riječ ako je baš ona srž pitanja: Я не по́мню, в воскресе́нье ли рабо́тает магази́н (Ne sjećam se radi li trgovina baš u nedjelju), ili Не зна́ю, Ива́н ли э́то сказа́л (Ne znam je li to rekao baš Ivan). Hrvatski tu obično zadržava „je li“ i ističe riječ sa „baš“, a ruski tu riječ stavlja ispred ли. Uz есть vrijedi isto pravilo: Спроси́, есть ли у них хлеб (Pitaj imaju li kruha). Pitanja s upitnom riječju (где, когда́, почему́, кто, что) samo zadržavaju tu riječ i nemaju ли: Скажи́, где ты живёшь. Скажи́, когда́ начина́ется фильм. Kao u hrvatskom, glagol ne prelazi u prošlo vrijeme samo zato što je glavni glagol u prošlosti: Мы не зна́ли, есть ли у них свобо́дные места́ (Nismo znali imaju li slobodnih mjesta). Pitanje je u tom trenutku glasilo u prezentu: Есть у них свобо́дные места́? U svakodnevnom govoru umjesto ли čut ćeš i и́ли нет: Я не зна́ю, придёт он и́ли нет (Ne znam hoće li doći ili ne).",
+          "Ne miješaj neizravno pitanje s uvjetom. Uvjet je е́сли: Е́сли он придёт, мы пойдём в кино́ (Ako dođe, ići ćemo u kino). Neizravno pitanje je ли: Я не зна́ю, придёт ли он. Я не зна́ю, е́сли он придёт je pogrešno, kao što je i „Ne znam ako će doći“ pogrešno u hrvatskom. Brzi test: ako u hrvatskom kažeš „je li“, „hoće li“ ili glagol s „li“, trebaš ли. Kontrastni primjer Е́сли бу́дет дождь, мы оста́немся до́ма stvarni je uvjet (Ako bude kiše, ostat ćemo kod kuće), pa je е́сли točno, a ли nemoguće."
+        ],
+        "examples": [
+          {
+            "id": "b1-li-1",
+            "text": "Я не знаю, придёт ли он сегодня.",
+            "reading": "Я не зна́ю, придёт ли он сего́дня.",
+            "translation": "Ne znam hoće li danas doći.",
+            "focus": "придёт ли",
+            "distractors": [
+              "если придёт",
+              "ли придёт",
+              "придёт бы"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-li-2",
+            "text": "Спроси, работает ли магазин в воскресенье.",
+            "reading": "Спроси́, рабо́тает ли магази́н в воскресе́нье.",
+            "translation": "Pitaj radi li trgovina u nedjelju.",
+            "focus": "ли",
+            "distractors": [
+              "если",
+              "что",
+              "бы"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-li-3",
+            "text": "Мы не знали, есть ли у них свободные места.",
+            "reading": "Мы не зна́ли, есть ли у них свобо́дные места́.",
+            "translation": "Nismo znali imaju li slobodnih mjesta.",
+            "focus": "есть ли",
+            "distractors": [
+              "если есть",
+              "ли есть"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-li-4",
+            "text": "Не помню, Анна ли звонила вчера.",
+            "reading": "Не по́мню, А́нна ли звони́ла вчера́.",
+            "translation": "Ne sjećam se je li jučer zvala baš Ana.",
+            "focus": "Анна ли",
+            "distractors": [
+              "ли Анна",
+              "если Анна"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-li-5",
+            "text": "Скажи, где ты живёшь.",
+            "reading": "Скажи́, где ты живёшь.",
+            "translation": "Reci mi gdje živiš.",
+            "focus": "где",
+            "distractors": [
+              "ли",
+              "где ли"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-li-6",
+            "text": "Если будет дождь, мы останемся дома.",
+            "reading": "Е́сли бу́дет дождь, мы оста́немся до́ма.",
+            "translation": "Ako bude kiše, ostat ćemo kod kuće.",
+            "focus": "Если",
+            "distractors": [
+              "Ли",
+              "Чтобы",
+              "Бы"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "ли"
+        ]
+      }
+    },
+    {
+      "row": 7,
+      "label": "Neupravni govor",
+      "lesson": {
+        "id": "b1-reported",
+        "level": "b1",
+        "title": "Neupravni govor: Он сказа́л, что уста́л",
+        "summary": "Kad prenosiš što je netko rekao ili pitao, za izjave koristiš что, za da/ne pitanja ли, a za molbe что́бы. Kao u hrvatskom, glagol zadržava vrijeme izvornih riječi: Она́ сказа́ла, что живёт в Москве́ (Rekla je da živi u Moskvi).",
+        "pattern": [
+          "Я уста́л. → Он сказа́л, что уста́л.",
+          "Ты придёшь? → Она́ спроси́ла, приду́ ли я.",
+          "Позвони́ мне! → Он попроси́л, что́бы я позвони́л ему́."
+        ],
+        "body": [
+          "Neupravni govor prepričava tuđe riječi: Rekao je da…, Pitala je…, Zamolili su me da… Ruski bira veznik ili česticu prema vrsti izvorne rečenice, a hrvatski i za izjavu i za molbu kaže „da“. Izjava dobiva что: Он сказа́л, что уста́л. Da/ne pitanje dobiva ли iza riječi za koju se pita: Она́ спроси́ла, приду́ ли я (Pitala je hoću li doći). Pitanje s upitnom riječju zadržava tu riječ: Он спроси́л, где я живу́. Molba ili zapovijed dobiva что́бы s oblikom prošlog vremena: Ма́ма попроси́ла, что́бы мы купи́ли хлеб. Između dvaju dijelova rečenice uvijek je zarez, i kad ga hrvatski ne piše (Rekao je da je umoran). Kad navedeš koga moliš, jednako je čest i infinitiv, bez druge rečenice: Ма́ма попроси́ла нас купи́ть хлеб. Что́бы dolazi i uz сказа́ть, i tu jedna riječ mijenja smisao: Он сказа́л, что́бы я позвони́л znači „Rekao je da nazovem“, a Он сказа́л, что я позвони́л znači „Rekao je da sam nazvao“. Hrvatski razliku pokazuje glagolom, a ruski veznikom.",
+          "S glagolskim vremenom nećeš imati problema, jer ruski radi kao hrvatski: zadržava vrijeme izvornih riječi, kao da ih citiraš. „Živim u Moskvi“ postaje „Rekla je da živi u Moskvi“: Она́ сказа́ла, что живёт в Москве́. Ako je rekla „Nazvat ću“, prenosiš Она́ сказа́ла, что позвони́т, a ne позвони́ла. Prošlo vrijeme u prenesenom dijelu obično znači da se radnja dogodila prije nego što su riječi izgovorene. Он сказа́л, что уста́л poseban je slučaj: samo ponavlja njegove riječi Я уста́л, oblik prošlog vremena kojim ruski kaže „umoran sam“, slično hrvatskom „umorio sam se“.",
+          "Mijenja se lice, kao i u hrvatskom: я postaje он ili она́, мой postaje его́ ili её, a ты često postaje я. Свой se ne mijenja, kao ni hrvatski „svoj“: Ива́н kaže Я люблю́ свою́ рабо́ту, a ti prenosiš Ива́н сказа́л, что лю́бит свою́ рабо́ту (Ivan je rekao da voli svoj posao). Da kažeš его́ рабо́ту, bio bi to tuđi posao, kao i hrvatsko „njegov posao“. Kontrastni primjer О́льга сказа́ла, что рабо́тает в больни́це prenosi njezine riječi Я рабо́таю в больни́це: radila je ondje kad je to rekla, pa i hrvatski kaže „rekla je da radi u bolnici“. Ako glagol pomakneš u prošlost, рабо́тала, mijenja se značenje: rekla je da je ondje nekad radila."
+        ],
+        "examples": [
+          {
+            "id": "b1-reported-1",
+            "text": "Максим сказал, что устал.",
+            "reading": "Макси́м сказа́л, что уста́л.",
+            "translation": "Maksim je rekao da je umoran.",
+            "focus": "что",
+            "distractors": [
+              "чтобы",
+              "ли",
+              "если"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-reported-2",
+            "text": "Она сказала, что живёт в Москве.",
+            "reading": "Она́ сказа́ла, что живёт в Москве́.",
+            "translation": "Rekla je da živi u Moskvi.",
+            "focus": "живёт",
+            "distractors": [
+              "жить",
+              "жил",
+              "живи"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-reported-3",
+            "text": "Дмитрий спросил, приду ли я на вечеринку.",
+            "reading": "Дми́трий спроси́л, приду́ ли я на вечери́нку.",
+            "translation": "Dmitrij je pitao hoću li doći na zabavu.",
+            "focus": "ли",
+            "distractors": [
+              "что",
+              "если",
+              "чтобы"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-reported-4",
+            "text": "Мама попросила, чтобы мы купили хлеб.",
+            "reading": "Ма́ма попроси́ла, что́бы мы купи́ли хлеб.",
+            "translation": "Mama nas je zamolila da kupimo kruh.",
+            "focus": "чтобы",
+            "distractors": [
+              "что",
+              "ли",
+              "если"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-reported-5",
+            "text": "Анна спросила меня, где я работаю.",
+            "reading": "А́нна спроси́ла меня́, где я рабо́таю.",
+            "translation": "Ana me je pitala gdje radim.",
+            "focus": "работаю",
+            "distractors": [
+              "работает",
+              "работаешь",
+              "работаем"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-reported-6",
+            "text": "Он обещал, что позвонит завтра.",
+            "reading": "Он обеща́л, что позвони́т за́втра.",
+            "translation": "Obećao je da će sutra nazvati.",
+            "focus": "позвонит",
+            "distractors": [
+              "позвонил",
+              "позвоню",
+              "позвонишь"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-reported-7",
+            "text": "Ольга сказала, что работает в больнице.",
+            "reading": "О́льга сказа́ла, что рабо́тает в больни́це.",
+            "translation": "Olga je rekla da radi u bolnici (njezine riječi: „Radim u bolnici“).",
+            "focus": "работает",
+            "distractors": [
+              "работать",
+              "работал",
+              "работай"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 8,
+      "label": "Nositi, voziti, voditi: нести, везти, вести",
+      "lesson": {
+        "id": "b1-carry",
+        "level": "b1",
+        "title": "Nositi, voziti, voditi: нести́, везти́, вести́",
+        "summary": "Нести́/носи́ть znači nositi pješice, везти́/вози́ть voziti nešto ili nekoga nekim vozilom, a вести́/води́ть voditi osobu pješice. Kao kod идти́ i ходи́ть, prvi glagol je jedan put u jednom smjeru, a drugi ponavljani putovi ili odlazak i povratak.",
+        "pattern": [
+          "нести́: несу́, несёшь, несу́т; нёс, несла́ / носи́ть: ношу́, но́сишь",
+          "везти́: везу́, везёшь; вёз, везла́ / вози́ть: вожу́, во́зишь",
+          "вести́: веду́, ведёшь; вёл, вела́ / води́ть: вожу́, во́дишь"
+        ],
+        "body": [
+          "Ova tri para rade točno kao идти́/ходи́ть i е́хать/е́здить, samo što sa sobom nosiš, voziš ili vodiš nešto ili nekoga. Glagoli zvuče poznato: нести́/носи́ть odgovaraju hrvatskom „nositi“, везти́/вози́ть „voziti“, a вести́/води́ть „voditi“. Razlika je u tome što hrvatski ima po jedan glagol, a ruski po dva, ovisno o smjeru. Нести́ i носи́ть znače nositi u rukama, pješice: Я несу́ су́мку. Носи́ть znači i nositi odjeću ili naočale, kao u hrvatskom: Она́ но́сит очки́ (Nosi naočale). U tom značenju nema parnjaka za jedan smjer. Везти́ i вози́ть znače voziti nešto ili nekoga autom, autobusom ili drugim vozilom: Па́па везёт нас на вокза́л. Вести́ i води́ть znače voditi osobu ili životinju pješice: Ма́ма ведёт сы́на в шко́лу. Ono što nosiš ili voziš stoji u akuzativu (что? кого́?), a cilj ide s в ili на + akuzativ, kao u hrvatskom (u školu, na kolodvor), ili, kad je cilj osoba, s к + dativ, kao hrvatsko „k liječniku“ (куда́? к кому́?): Я везу́ ба́бушку к врачу́.",
+          "Prvi glagol svakog para (нести́, везти́, вести́) jedan je put u jednom smjeru, sada ili u određenom trenutku: Я веду́ соба́ку в парк. Drugi (носи́ть, вози́ть, води́ть) služi za ponavljane putove, odlazak i povratak te navike: Ка́ждое у́тро я вожу́ дочь в де́тский сад. Pazi: вожу́ pripada i glagolu вози́ть i glagolu води́ть, pa ta rečenica može značiti i „vodim“ i „vozim“ kćer u vrtić; dodaj пешко́м ili на маши́не ako je važno. Ostali oblici se razlikuju: во́дишь / во́зишь, води́л / вози́л. U prezentu su glagoli za jedan smjer naglašeni na nastavku (несу́, несёшь, везу́, веду́). U prošlom vremenu muški oblici нёс i вёз nemaju -л, a вести́ daje вёл. Ženski rod i množina: несла́, несли́, везла́, везли́, вела́, вели́.",
+          "Za hrvatskog govornika najveća je zamka glagol „voziti“. Hrvatski kaže „vozim djecu u školu“, „vozim se u Zagreb“ i „vozim auto“, a ruski za to ima tri različita glagola. Kad sam putuješ negdje, za volanom ili kao putnik, to je е́хать/е́здить. Voziti nekoga je везти́ ili вози́ть: Па́па везёт нас на вокза́л (Tata nas vozi na kolodvor). A voziti auto, u smislu „znati voziti“ ili „redovito biti za volanom“, jest води́ть маши́ну, glagolom koji zvuči kao hrvatsko „voditi“: Он хорошо́ во́дит маши́ну (Dobro vozi). Вести́ маши́ну znači biti za volanom u određenom trenutku: Сейча́с маши́ну ведёт па́па (Sad vozi tata). Kao u hrvatskom (nositi, voziti, voditi), biraš prema tome putuješ li pješice ili vozilom i hoda li osoba koju vodiš sama; ruski uz to bira i glagol za jedan smjer ili za ponavljanje. Kontrastni primjer Ма́ма везёт сы́на в шко́лу на маши́не govori o vožnji autom, pa je везти́ točno. Ako idu pješice, kaže se Ма́ма ведёт сы́на в шко́лу, a dijete koje je premalo da bi hodalo nosi se: Па́па несёт сы́на на рука́х."
+        ],
+        "examples": [
+          {
+            "id": "b1-carry-1",
+            "text": "Я несу тяжёлую сумку домой.",
+            "reading": "Я несу́ тяжёлую су́мку домо́й.",
+            "translation": "Nosim tešku torbu kući.",
+            "focus": "несу",
+            "distractors": [
+              "несёт",
+              "несут",
+              "нести"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-carry-2",
+            "text": "Каждый день Иван возит детей в школу и обратно.",
+            "reading": "Ка́ждый день Ива́н во́зит дете́й в шко́лу и обра́тно.",
+            "translation": "Ivan svaki dan vozi djecu u školu i natrag.",
+            "focus": "возит",
+            "distractors": [
+              "везёт",
+              "возят",
+              "вожу"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-carry-3",
+            "text": "Смотри, Мария ведёт собаку в парк.",
+            "reading": "Смотри́, Мари́я ведёт соба́ку в парк.",
+            "translation": "Gle, Marija vodi psa u park.",
+            "focus": "ведёт",
+            "distractors": [
+              "водит",
+              "веду",
+              "ведут"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-carry-4",
+            "text": "Анна несла цветы, а Максим нёс торт.",
+            "reading": "А́нна несла́ цветы́, а Макси́м нёс торт.",
+            "translation": "Ana je nosila cvijeće, a Maksim tortu.",
+            "focus": "несла",
+            "distractors": [
+              "нёс",
+              "несли",
+              "нести"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-carry-5",
+            "text": "Мой брат хорошо водит машину.",
+            "reading": "Мой брат хорошо́ во́дит маши́ну.",
+            "translation": "Moj brat dobro vozi.",
+            "focus": "водит",
+            "distractors": [
+              "возит",
+              "носит",
+              "водят"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-carry-6",
+            "text": "Вчера я возил бабушку к врачу.",
+            "reading": "Вчера́ я вози́л ба́бушку к врачу́.",
+            "translation": "Jučer sam vozio baku liječniku.",
+            "focus": "возил",
+            "distractors": [
+              "возит",
+              "вожу",
+              "возили"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-carry-7",
+            "text": "Мама везёт сына в школу на машине.",
+            "reading": "Ма́ма везёт сы́на в шко́лу на маши́не.",
+            "translation": "Mama vozi sina autom u školu.",
+            "focus": "везёт",
+            "distractors": [
+              "ведёт",
+              "несёт",
+              "везу"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "нести",
+          "носить",
+          "везти",
+          "возить",
+          "вести",
+          "водить"
+        ]
+      }
+    },
+    {
+      "row": 9,
+      "label": "Još prefiksa uz glagole kretanja",
+      "lesson": {
+        "id": "b1-motion-prefixes-2",
+        "level": "b1",
+        "title": "Još prefiksa uz glagole kretanja: подойти́, отойти́, перейти́, пройти́, зайти́, дойти́, обойти́",
+        "summary": "Prefiksi dodani glagolima идти́ i е́хать daju kretanju smjer: prilaženje, udaljavanje, prelaženje, prolaženje, svraćanje, dolazak do neke točke, obilaženje. Većina tih glagola ide s određenim prijedlogom, pa ih uči zajedno: подойти́ к, отойти́ от, дойти́ до.",
+        "pattern": [
+          "подойти́ к + dativ; отойти́ от + genitiv; дойти́ до + genitiv",
+          "перейти́ (че́рез) + akuzativ; пройти́ ми́мо + genitiv; обойти́ + akuzativ",
+          "зайти́ в/на + akuzativ (mjesto); зайти́ к + dativ (osoba); зайти́ за + instrumental (po nekoga ili po nešto)"
+        ],
+        "body": [
+          "Već znaš при- (doći), у- (otići) i по- (krenuti). Ruski ima još takvih prefiksa i svaki daje glagolu идти́ (pješice) ili е́хать (vozilom) određeni smjer. Načelo ti je poznato iz hrvatskog (prići, prijeći, proći, obići), a ruski oblik na -йти često odgovara hrvatskom na -ići: подойти́, отойти́, перейти́, пройти́, зайти́, дойти́, обойти́. Iza под-, от- i об- ispred -йти dodaje se о: подойти́, отойти́, обойти́. Uz е́хать nema о; iza tih prefiksa piše se tvrdi znak ъ, slovo kojeg u srpskoj ćirilici nema: подъе́хать, отъе́хать, объе́хать, ali перее́хать, прое́хать, зае́хать, дое́хать. Oblici se grade kao kod идти́ s prefiksom: prošlo vrijeme подошёл, подошла́, подошли́; budućnost подойду́, подойдёшь, подойду́т. U budućnosti й ostaje: пройду́, зайду́, дойду́. Samo прийти́ ga gubi: приду́, придёшь, приду́т. Svi su ti glagoli svršeni; njihove nesvršene parnjake upoznat ćeš u sljedećoj lekciji.",
+          "Većina tih glagola ide s određenim prijedlogom. под- znači prilaženje sasvim blizu: подойти́ к окну́ (prići prozoru), sa к + dativ. от- je suprotno, malo se udaljiti: отойти́ от две́ри (odmaknuti se od vrata), sa от + genitiv, kao hrvatsko „od“. пере- znači preko: перейти́ у́лицу ili перейти́ че́рез у́лицу (prijeći ulicu, prijeći preko ulice); pazi, че́рез traži akuzativ, a hrvatsko „preko“ genitiv. перее́хать znači i preseliti se: Мы перее́хали в но́вую кварти́ру (Preselili smo se u novi stan). про- znači mimo ili kroz: пройти́ ми́мо шко́лы (proći mimo škole, s genitivom kao u hrvatskom), пройти́ че́рез парк (proći kroz park); прое́хать свою́ остано́вку znači propustiti svoju stanicu (ali прое́хать две остано́вки znači voziti se dvije stanice). за- znači svratiti usput: зайти́ в апте́ку, зайти́ на по́чту, зайти́ к дру́гу. Sa за + instrumental зайти́ znači doći po nekoga ili po nešto: Я зайду́ за тобо́й в семь (Doći ću po tebe u sedam). Hrvatsko „po“ + akuzativ tu odgovara ruskom за + instrumental. до- znači doći do neke točke: дойти́ до ста́нции (doći do stanice), sa до + genitiv, kao u hrvatskom. об- znači obilaziti nešto: обойти́ дом (obići kuću), объе́хать про́бку (zaobići gužvu), bez prijedloga, kao u hrvatskom.",
+          "Pazi na prijedlog. Kod от- i до- prijedlog je isti kao prefiks: отойти́ от, дойти́ до. Ostali glagoli uglavnom traže drugi prijedlog. под- traži к, ne под. за- traži в, на ili к; за samo u značenju „po nekoga, po nešto“ (зайти́ за дру́гом) ili kad ideš iza nečega (зайти́ за дом, s akuzativom: otići iza kuće). пере- u značenju „preko“ traži че́рез ili nijedan prijedlog (перейти́ у́лицу, перейти́ че́рез у́лицу), a в/на + akuzativ za mjesto gdje završiš (перейти́ на другу́ю сто́рону, перее́хать в но́вую кварти́ру). про- traži ми́мо, че́рез, по, в ili nijedan prijedlog (пройти́ по коридо́ру, пройти́ в ко́мнату). об- obično nema prijedloga (обойти́ дом; moguće je i обойти́ вокру́г до́ма). Ne izostavljaj prijedlog gdje je potreban, iako hrvatski može reći „prići kući“ bez prijedloga: kaže se подойти́ к до́му, ne подойти́ дом.",
+          "Neki od tih glagola lažni su prijatelji. Rusko прийти́ znači „doći“, a hrvatsko „prići“ na ruskom je подойти́. Rusko отойти́ nije „otići“ (to je уйти́), nego „odmaknuti se“, a зайти́ je najčešće „svratiti“. Rusko дойти́ до nije obično „doći“, nego „doći do, stići do“. Zato se lako zamijene подойти́ к i дойти́ до. подойти́ к znači prići nečemu sasvim blizu, tako da na kraju stojiš uz to: А́нна подошла́ к окну́ (Ana je prišla prozoru). дойти́ до znači na putu stići do neke točke: Дойди́ до угла́ и поверни́ напра́во (Idi do ugla i skreni desno). Мы дошли́ до реки́ то́лько ве́чером (Do rijeke smo stigli tek navečer). Udaljenost ne odlučuje: дойти́ до угла́ može biti nekoliko koraka, a nakon dugog hoda svejedno možeš reći Мы подошли́ к реке́. Razlikuje se i padež: к traži dativ (к реке́), до genitiv (до реки́). Svaki glagol zadržava svoj prijedlog: подошли́ к реке́, дошли́ до реки́; подошли́ до реки́ je pogrešno."
+        ],
+        "examples": [
+          {
+            "id": "b1-motion-prefixes-2-1",
+            "text": "Анна подошла к окну.",
+            "reading": "А́нна подошла́ к окну́.",
+            "translation": "Ana je prišla prozoru.",
+            "focus": "подошла к",
+            "distractors": [
+              "отошла от",
+              "дошла до",
+              "подошла от"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-motion-prefixes-2-2",
+            "text": "Отойди от двери, пожалуйста.",
+            "reading": "Отойди́ от две́ри, пожа́луйста.",
+            "translation": "Odmakni se od vrata, molim te.",
+            "focus": "от двери",
+            "distractors": [
+              "от дверь",
+              "от дверью",
+              "от двере"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-motion-prefixes-2-3",
+            "text": "Мы перешли улицу на зелёный свет.",
+            "reading": "Мы перешли́ у́лицу на зелёный свет.",
+            "translation": "Prešli smo ulicu na zeleno svjetlo.",
+            "focus": "перешли",
+            "distractors": [
+              "подошли",
+              "дошли",
+              "отошли"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-motion-prefixes-2-4",
+            "text": "Мы прошли мимо твоего дома.",
+            "reading": "Мы прошли́ ми́мо твоего́ до́ма.",
+            "translation": "Prošli smo pokraj tvoje kuće.",
+            "focus": "мимо",
+            "distractors": [
+              "через",
+              "к",
+              "по"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-motion-prefixes-2-5",
+            "text": "По дороге домой я зашёл в магазин.",
+            "reading": "По доро́ге домо́й я зашёл в магази́н.",
+            "translation": "Na putu kući svratio sam u trgovinu.",
+            "focus": "зашёл",
+            "distractors": [
+              "подошёл",
+              "дошёл",
+              "обошёл"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-motion-prefixes-2-6",
+            "text": "После работы Ольга зашла к подруге.",
+            "reading": "По́сле рабо́ты О́льга зашла́ к подру́ге.",
+            "translation": "Nakon posla Olga je svratila k prijateljici.",
+            "focus": "к подруге",
+            "distractors": [
+              "в подруге",
+              "в подругу",
+              "на подругу"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-motion-prefixes-2-7",
+            "text": "Мы дошли до реки только вечером.",
+            "reading": "Мы дошли́ до реки́ то́лько ве́чером.",
+            "translation": "Do rijeke smo stigli tek navečer.",
+            "focus": "дошли",
+            "distractors": [
+              "подошли",
+              "перешли",
+              "обошли"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-motion-prefixes-2-8",
+            "text": "Мы обошли дом и нашли вход.",
+            "reading": "Мы обошли́ дом и нашли́ вход.",
+            "translation": "Obišli smo kuću i našli ulaz.",
+            "focus": "обошли",
+            "distractors": [
+              "подошли",
+              "дошли",
+              "отошли"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "подойти",
+          "отойти",
+          "перейти",
+          "пройти",
+          "зайти",
+          "дойти",
+          "обойти"
+        ]
+      }
+    },
+    {
+      "row": 10,
+      "label": "Glagoli kretanja s prefiksom u vidskim parovima",
+      "lesson": {
+        "id": "b1-motion-pairs",
+        "level": "b1",
+        "title": "Glagoli kretanja s prefiksom u vidskim parovima: приходи́ть / прийти́, приезжа́ть / прие́хать",
+        "summary": "S prefiksom kao при-, у- ili пере- (ali ne по-) glagol kretanja tvori običan vidski par: -ходи́ть / -йти, -езжа́ть / -е́хать (nesvršeni / svršeni), kao hrvatsko dolaziti / doći. Nesvršeni koristiš za navike i procese, svršeni za jedan završen dolazak ili odlazak.",
+        "pattern": [
+          "приходи́ть / прийти́, уходи́ть / уйти́, переходи́ть / перейти́ (nesvršeni / svršeni)",
+          "приезжа́ть / прие́хать, уезжа́ть / уе́хать, переезжа́ть / перее́хать",
+          "Он ча́сто прихо́дит (često dolazi) / Он пришёл (došao je)"
+        ],
+        "body": [
+          "Bez prefiksa su идти́ i ходи́ть oba nesvršena: jedan je put u jednom smjeru, drugi kretanje općenito ili odlazak i povratak. Čim dodaš prefiks, oni postaju običan vidski par, kao hrvatski dolaziti / doći, odlaziti / otići, prelaziti / prijeći. Glagol na -ходи́ть je nesvršeni, glagol na -йти svršeni: приходи́ть / прийти́ (dolaziti / doći), уходи́ть / уйти́ (odlaziti / otići), подходи́ть / подойти́, переходи́ть / перейти́, заходи́ть / зайти́. To vrijedi za при-, у-, под-, от-, пере-, про-, за-, до-, об-, в-, вы-. Kod вы- svršeni glagol uvijek ima naglasak na prefiksu: вы́йти, вы́йду, вы́шел (ali выходи́ть, выхожу́). Jedna iznimka: по- ne tvori par. пойти́ i пое́хать nemaju nesvršeni parnjak, a походи́ть i пое́здить znače „malo se prošetati, malo se provozati“, ne „krenuti“. Pazi i na с-: сходи́ть u Сходи́ в магази́н svršeni je glagol sa značenjem „otići i vratiti se“ (Skokni do trgovine). Postoji i običan par сходи́ть / сойти́ sa značenjem „silaziti / sići“: Я схожу́ на сле́дующей (остано́вке) (Silazim na sljedećoj stanici).",
+          "Za vožnju se nesvršeni glagol ne gradi od е́здить, nego na -езжа́ть, a to je glagol prve konjugacije: приезжа́ть / прие́хать, уезжа́ть / уе́хать, заезжа́ть / зае́хать. Hrvatski i za dolazak vozilom obično kaže dolaziti / doći, a ruski razlikuje -ходи́ть i -езжа́ть. Pravopis: iza под-, от-, об- i в- glagol na -езжа́ть zadržava tvrdi znak (подъезжа́ть, отъезжа́ть, объезжа́ть, въезжа́ть), a dodatno о stoji samo u glagolu na -йти: подходи́ть / подойти́, отходи́ть / отойти́, обходи́ть / обойти́, входи́ть / войти́. Prezent: я прихожу́, ты прихо́дишь, они́ прихо́дят; я приезжа́ю, ты приезжа́ешь, они́ приезжа́ют. Budućnost svršenih glagola: я приду́, ты придёшь, они́ приду́т; я прие́ду, ты прие́дешь, они́ прие́дут.",
+          "Sad vrijede uobičajena pravila glagolskog vida, gotovo ista kao u hrvatskom. Nesvršeni vid koristiš za navike i ponavljane putove: Ка́ждый день я ухожу́ в во́семь (Svaki dan odlazim u osam). Он ча́сто прихо́дит к нам (Često nam dolazi). Koristiš ga i za radnju u tijeku: Я уже́ ухожу́ (Već odlazim). Svršeni vid koristiš za jedan završen dolazak ili odlazak s rezultatom i za jedan događaj u budućnosti: Он пришёл (Došao je, sad je ovdje), Ма́ма прие́дет за́втра (Mama će sutra doći). Za planiran dolazak ili odlazak po rasporedu ruski često koristi i nesvršeni prezent, kao hrvatsko „sutra dolazi“: За́втра ма́ма приезжа́ет (Mama dolazi sutra). Я уезжа́ю в пя́тницу (Odlazim u petak). Prefiks zadržava značenje u oba glagola: прихо́дит znači „dolazi“, ne „hoda okolo“. Glagol na -ходи́ть s prefiksom ne ponaša se kao ходи́ть (kretanje općenito). (U prošlom vremenu приходи́л ipak može značiti „došao je i opet otišao“; vidi dolje.)",
+          "Pazi na prošlo vrijeme. Ива́н пришёл (svršeni) znači da se dolazak dogodio i da njegov rezultat još traje: Ivan je sada kod nas, pa možeš reći Ива́н пришёл и ждёт тебя́ на ку́хне. Prošlo vrijeme nesvršenog glagola često znači posjet koji je već završio: Вчера́ к тебе́ приходи́л Ива́н znači da je Ivan došao i opet otišao, slično kao был, odnosno hrvatsko „Jučer je Ivan bio kod tebe“. I hrvatski nesvršeni glagol tu može imati isto značenje: „Jučer ti je dolazio Ivan“. Zato приходи́л ne ide s „i čeka te“: njega više nema. Isto tako Ле́том к нам приезжа́ла сестра́ znači da nas je sestra ljeti posjetila i onda se vratila kući."
+        ],
+        "examples": [
+          {
+            "id": "b1-motion-pairs-1",
+            "text": "Каждый день я ухожу из дома в восемь.",
+            "reading": "Ка́ждый день я ухожу́ из до́ма в во́семь.",
+            "translation": "Svaki dan odlazim iz kuće u osam.",
+            "focus": "ухожу",
+            "distractors": [
+              "ушёл",
+              "уйти",
+              "уйду"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-motion-pairs-2",
+            "text": "Он часто приходит к нам в гости.",
+            "reading": "Он ча́сто прихо́дит к нам в го́сти.",
+            "translation": "Često nam dolazi u goste.",
+            "focus": "приходит",
+            "distractors": [
+              "пришёл",
+              "прийти",
+              "приходят"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-motion-pairs-3",
+            "text": "Иван пришёл и ждёт тебя на кухне.",
+            "reading": "Ива́н пришёл и ждёт тебя́ на ку́хне.",
+            "translation": "Ivan je došao i čeka te u kuhinji.",
+            "focus": "пришёл",
+            "distractors": [
+              "приходил",
+              "пришла",
+              "пришли"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-motion-pairs-4",
+            "text": "Каждое лето к нам приезжают друзья из Казани.",
+            "reading": "Ка́ждое ле́то к нам приезжа́ют друзья́ из Каза́ни.",
+            "translation": "Svakog ljeta dolaze nam prijatelji iz Kazanja.",
+            "focus": "приезжают",
+            "distractors": [
+              "приехали",
+              "приехать",
+              "приезжает"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-motion-pairs-5",
+            "text": "Завтра мама приедет в семь часов.",
+            "reading": "За́втра ма́ма прие́дет в семь часо́в.",
+            "translation": "Mama će sutra stići u sedam sati.",
+            "focus": "приедет",
+            "distractors": [
+              "приезжала",
+              "приехала",
+              "приеду"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-motion-pairs-6",
+            "text": "Мы переехали в Москву два года назад.",
+            "reading": "Мы перее́хали в Москву́ два го́да наза́д.",
+            "translation": "Preselili smo se u Moskvu prije dvije godine.",
+            "focus": "переехали",
+            "distractors": [
+              "переезжаем",
+              "переедем",
+              "переехал"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "приходить",
+          "прийти",
+          "уходить",
+          "уйти",
+          "приезжать",
+          "приехать",
+          "уезжать",
+          "уехать"
+        ]
+      }
+    },
+    {
+      "row": 11,
+      "label": "Povratna zamjenica себя",
+      "lesson": {
+        "id": "b1-sebya",
+        "level": "b1",
+        "title": "Povratna zamjenica себя́: себе́, собо́й, о себе́",
+        "summary": "Себя́ odgovara hrvatskom „sebe“: uvijek se odnosi na onoga tko vrši radnju, obično na subjekt, u svim licima. Nema nominativa i ima iste oblike za svako lice: себя́, себе́, собо́й, о себе́.",
+        "pattern": [
+          "себя́ (genitiv, akuzativ) / себе́ (dativ, prijedložni padež) / собо́й (instrumental)",
+          "Я купи́л себе́ кни́гу. Он ду́мает то́лько о себе́.",
+          "у себя́ до́ма, взять с собо́й, чу́вствовать себя́"
+        ],
+        "body": [
+          "Себя́ je ruski „sebe“, a oblici su gotovo isti kao u hrvatskom: себя́ za genitiv i akuzativ (кого́?, hrvatski sebe), себе́ za dativ i prijedložni padež, koji odgovara hrvatskom lokativu (кому́? о ком?, hrvatski sebi, o sebi), собо́й za instrumental (с кем?, hrvatski sobom). Kao i hrvatsko „sebe“, uvijek se odnosi na onoga tko vrši radnju, obično na subjekt svoje rečenice, pa se ne mijenja ni po licu, ni po rodu, ni po broju, nego samo po padežu. Nema nominativa, jer nikad ne može biti subjekt. Dakle я, ты, она́ i они́ koriste istu riječ: Я ви́жу себя́ в зе́ркале, Они́ ви́дят себя́ в зе́ркале. Uz infinitiv ili imperativ себя́ se odnosi na onoga tko vrši tu radnju: Ма́ма попроси́ла сы́на взять с собо́й зонт (Mama je zamolila sina da uzme kišobran sa sobom; uzima ga sin). Расскажи́те о себе́ (Recite nam nešto o sebi).",
+          "Pazi na hrvatsko „se“. Hrvatski u akuzativu često ima kratki oblik „se“ (vidim se u ogledalu), a ruski tu ima punu zamjenicu: Я ви́жу себя́ в зе́ркале. Ruski -ся dio je glagola i dolazi uz mnoge glagole čija radnja djeluje na subjekt, baš kao hrvatsko „se“: умыва́ться (umivati se), одева́ться (oblačiti se). Ali nije svako hrvatsko „se“ rusko -ся: „osjećati se“ na ruskom je чу́вствовать себя́: Как вы себя́ чу́вствуете? (Kako se osjećate?). Isto tako hrvatski kratki dativ „si“ (kupila sam si haljinu) na ruskom je себе́. Neki izrazi gotovo su doslovno isti kao u hrvatskom: у себя́ до́ма (kod sebe doma), взять с собо́й (uzeti sa sobom). Pazi na prijedlog: hrvatski kaže „misliti na sebe“, a ruski ду́мать о себе́, sa о + prijedložni padež: Он ду́мает то́лько о себе́. „Sam“ u značenju „bez pomoći“ isti je kao u hrvatskom: Я сде́лал э́то сам (Učinio sam to sam).",
+          "Usporedi себя́ s osobnim zamjenicama. U trećem licu его́, ему́, её, им nikad se ne odnose na subjekt svoje rečenice, nego na nekoga drugog, kao hrvatski njega, njemu: Он ду́мает о себе́ znači da misli na sebe; Он ду́мает о нём znači da misli na nekog drugog. U prvom i drugom licu мне, тебе́, нам također se u pravilu ne odnose na subjekt; i tu koristiš себя́: reci Я купи́ла себе́ пла́тье, ne Я купи́ла мне пла́тье, kao što ni hrvatski ne kaže „kupila sam meni haljinu“. Ива́н купи́л себе́ часы́: sat je za samog Ivana; Ива́н купи́л ему́ часы́: sat je za nekog drugog. U kontrastnom primjeru Ива́н позвони́л Макси́му и пригласи́л его́ в кино́ pozvan je Maksim, pa je его́ točno, a себя́ bi značilo da je Ivan pozvao samoga sebe. Kao u hrvatskom „uzmi sa sobom“, ruski uvijek kaže с собо́й, tko god uzimao: Возьми́ с собо́й зонт (Uzmi kišobran sa sobom), ne с тобо́й."
+        ],
+        "examples": [
+          {
+            "id": "b1-sebya-1",
+            "text": "Он думает только о себе.",
+            "reading": "Он ду́мает то́лько о себе́.",
+            "translation": "Misli samo na sebe.",
+            "focus": "о себе",
+            "distractors": [
+              "о себя",
+              "о собой",
+              "о себой"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-sebya-2",
+            "text": "Я купила себе новое платье.",
+            "reading": "Я купи́ла себе́ но́вое пла́тье.",
+            "translation": "Kupila sam sebi novu haljinu.",
+            "focus": "себе",
+            "distractors": [
+              "себя",
+              "собой",
+              "мне"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-sebya-3",
+            "text": "Возьми с собой зонт: будет дождь.",
+            "reading": "Возьми́ с собо́й зонт: бу́дет дождь.",
+            "translation": "Uzmi kišobran sa sobom: padat će kiša.",
+            "focus": "с собой",
+            "distractors": [
+              "с себе",
+              "с себой",
+              "с тобой"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-sebya-4",
+            "text": "Вечером я буду у себя дома.",
+            "reading": "Ве́чером я бу́ду у себя́ до́ма.",
+            "translation": "Navečer ću biti kod sebe doma.",
+            "focus": "у себя",
+            "distractors": [
+              "у себе",
+              "у собой",
+              "у себой"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-sebya-5",
+            "text": "Как вы себя чувствуете?",
+            "reading": "Как вы себя́ чу́вствуете?",
+            "translation": "Kako se osjećate?",
+            "focus": "себя",
+            "distractors": [
+              "себе",
+              "собой",
+              "вас"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-sebya-6",
+            "text": "Иван позвонил Максиму и пригласил его в кино.",
+            "reading": "Ива́н позвони́л Макси́му и пригласи́л его́ в кино́.",
+            "translation": "Ivan je nazvao Maksima i pozvao ga u kino.",
+            "focus": "его",
+            "distractors": [
+              "себя",
+              "ему",
+              "себе"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "себя"
+        ]
+      }
+    },
+    {
+      "row": 12,
+      "label": "Jedan drugoga: друг друга",
+      "lesson": {
+        "id": "b1-each-other",
+        "level": "b1",
+        "title": "Jedan drugoga: друг дру́га, друг с дру́гом",
+        "summary": "Друг дру́га znači „jedan drugoga“ ili „međusobno“. Prva se riječ nikad ne mijenja; druga je u padežu koji traže glagol ili prijedlog, a prijedlog stoji između tih dviju riječi, kao u hrvatskom: друг дру́гу, друг с дру́гом, друг о дру́ге.",
+        "pattern": [
+          "друг дру́га / друг дру́гу / друг дру́гом: mijenja se samo druga riječ",
+          "друг с дру́гом, друг о дру́ге, друг без дру́га: prijedlog stoji u sredini",
+          "встреча́ться, целова́ться: -ся već znači „jedan drugoga“"
+        ],
+        "body": [
+          "Друг дру́га odgovara hrvatskom „jedan drugoga“. Sastoji se od dvaju oblika riječi друг (prijatelj), ali vrijedi za svakoga: roditelje, kolege, čak i mačke. Prva se riječ nikad ne mijenja, dok hrvatsko „jedan“ mijenja barem rod i broj (jedna drugu, jedni druge). Zato izraz ostaje u muškom rodu i kad je riječ o ženama: Ма́ша и А́нна лю́бят друг дру́га (ne подру́га подру́гу). Druga riječ je u padežu koji traži glagol, kao svaki objekt: Они́ лю́бят друг дру́га (akuzativ, люби́ть кого́?), Мы пи́шем друг дру́гу (dativ, писа́ть кому́?), Они́ интересу́ются друг дру́гом (instrumental). Izraz je isti za мы, вы i они́; traži barem dvije osobe, pa je glagol obično u množini (ali Вся семья́ помога́ет друг дру́гу, Svi u obitelji pomažu jedni drugima). Nominativa nema: друг дру́га nikad ne može biti subjekt.",
+          "Najveća zamka za hrvatskog govornika je „se“. Hrvatski uzajamnost najčešće izriče sa „se“ ili „si“: „Ana i Maksim se vole“, „Često si pišemo“. Ruski tu ne može uzeti ni -ся ni себя́, nego kaže А́нна и Макси́м лю́бят друг дру́га i Мы ча́сто пи́шем друг дру́гу. Они́ лю́бят себя́ značilo bi da svatko voli samoga sebe.",
+          "Kad glagol traži prijedlog, on stoji u sredini, između dviju riječi, baš kao u hrvatskom „jedan s drugim“: друг с дру́гом (jedan s drugim), друг о дру́ге (jedan o drugome), друг без дру́га (jedan bez drugoga), друг к дру́гу (jedan prema drugome), друг на дру́га (jedan na drugoga). Druga riječ je u padežu koji traži prijedlog. U pravilnom ruskom prijedlog nikad ne stoji ispred prvog друг; с друг дру́гом često ćeš čuti u nemarnom govoru, ali to je pogreška. Primjeri: Они́ до́лго говори́ли друг с дру́гом. Они́ не мо́гут жить друг без дру́га.",
+          "Neki glagoli sa -ся već znače „jedan drugoga“ i ne trebaju друг дру́га, kao i u hrvatskom: встреча́ться / встре́титься (sastajati se / sastati se), целова́ться (ljubiti se), обнима́ться (grliti se), знако́миться (upoznavati se), ссо́риться (svađati se). Uz neke možeš radi naglaska dodati друг с дру́гом (Они́ ча́сто ссо́рятся друг с дру́гом), ali obično je -ся dovoljno. Мы встре́тились у метро́ в шесть znači „Našli smo se kod metroa u šest“. Bez -ся встре́тили traži objekt: Мы встре́тили Ива́на (Sreli smo Ivana). Ako je subjekt samo jedna osoba, drugu navodiš sa с + instrumental, kao hrvatsko „s“: Я встре́тилась с подру́гой у метро́. Он поссо́рился с бра́том. Dakle, kad glagol nema oblik sa -ся koji znači „jedan drugoga“, kao люби́ть, писа́ть ili помога́ть, koristiš друг дру́га u padežu koji glagol traži (лю́бят друг дру́га, помога́ют друг дру́гу). Kad takav oblik postoji, on je u svakodnevnom govoru uobičajen izbor. Uz neke od tih glagola točan je, ali rjeđi, i oblik bez -ся s друг дру́га: Они́ обня́ли друг дру́га, Они́ поцелова́ли друг дру́га. To ne vrijedi za sve: ссо́рить i знако́мить bez -ся znače nešto drugo (posvađati druge, upoznati nekoga s nekim), pa reci Они́ ссо́рятся, a ne Они́ ссо́рят друг дру́га."
+        ],
+        "examples": [
+          {
+            "id": "b1-each-other-1",
+            "text": "Анна и Максим любят друг друга.",
+            "reading": "А́нна и Макси́м лю́бят друг дру́га.",
+            "translation": "Ana i Maksim se vole.",
+            "focus": "друг друга",
+            "distractors": [
+              "друга друг",
+              "друг другу",
+              "друзья друга"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-each-other-2",
+            "text": "Мы часто пишем друг другу.",
+            "reading": "Мы ча́сто пи́шем друг дру́гу.",
+            "translation": "Često si pišemo.",
+            "focus": "друг другу",
+            "distractors": [
+              "другу друг",
+              "друг другом",
+              "друга другу"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-each-other-3",
+            "text": "Они долго говорили друг с другом.",
+            "reading": "Они́ до́лго говори́ли друг с дру́гом.",
+            "translation": "Dugo su međusobno razgovarali.",
+            "focus": "друг с другом",
+            "distractors": [
+              "с друг другом",
+              "друг с друга",
+              "друг с другу"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-each-other-4",
+            "text": "Брат и сестра всё знают друг о друге.",
+            "reading": "Брат и сестра́ всё зна́ют друг о дру́ге.",
+            "translation": "Brat i sestra znaju sve jedno o drugome.",
+            "focus": "друг о друге",
+            "distractors": [
+              "о друг друге",
+              "друг о друга",
+              "друг о другу"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-each-other-5",
+            "text": "Они не могут жить друг без друга.",
+            "reading": "Они́ не мо́гут жить друг без дру́га.",
+            "translation": "Ne mogu živjeti jedno bez drugoga.",
+            "focus": "друг без друга",
+            "distractors": [
+              "без друг друга",
+              "друг без другу",
+              "друг без друге"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-each-other-6",
+            "text": "Мы встретились у метро в шесть.",
+            "reading": "Мы встре́тились у метро́ в шесть.",
+            "translation": "Našli smo se kod metroa u šest.",
+            "focus": "встретились",
+            "distractors": [
+              "встретили",
+              "встретилась",
+              "встретился"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "друг друга"
+        ]
+      }
+    },
+    {
+      "row": 13,
+      "label": "Netko, nešto: -то i -нибудь",
+      "lesson": {
+        "id": "b1-to-nibud",
+        "level": "b1",
+        "title": "Netko, nešto: кто́-то i кто́-нибудь",
+        "summary": "Ruski gradi „netko“, „nešto“ i „negdje“ od upitnih riječi. Кто́-то, что́-то, где́-то koristiš za određenu osobu, stvar ili mjesto koje ne znaš ili ne imenuješ; кто́-нибудь, что́-нибудь za bilo koga ili bilo što, u pitanjima, molbama i planovima.",
+        "pattern": [
+          "кто́-то, что́-то, где́-то, куда́-то: jedan određeni, ali nepoznat ili neimenovan",
+          "кто́-нибудь, что́-нибудь, где́-нибудь, куда́-нибудь: bilo koji, svejedno koji",
+          "Кто́-то звони́т. / Ты что́-нибудь ви́дел? / Спроси́ кого́-нибудь."
+        ],
+        "body": [
+          "Ruski gradi „netko“, „nešto“ i „negdje“ od upitnih riječi: кто (tko), что (što), где (gdje), куда́ (kamo), когда́ (kada), како́й (kakav). Dodaješ crticu i malu česticu: кто́-то i кто́-нибудь, что́-то i что́-нибудь, где́-то i где́-нибудь, куда́-то i куда́-нибудь. Čestica se nikad ne mijenja; samo upitna riječ dobiva padež koji trebaš: кого́-то (akuzativ, кого́?), кому́-нибудь (dativ, кому́?), с ке́м-то (instrumental). Naglasak ostaje na upitnoj riječi, kao u что́-то i когда́-нибудь. Hrvatski za oba ruska niza uglavnom ima jedan (netko, nešto, negdje), pa moraš naučiti kad koji.",
+          "Oblike na -то koristiš kad postoji jedna određena osoba, stvar ili mjesto, a ti je samo ne znaš ili ne imenuješ. Tipični su za obične izjavne rečenice: Кто́-то звони́т в дверь (Netko zvoni na vratima: zaista je netko ondje, samo ne znam tko), Он где́-то здесь (On je negdje ovdje). Oblike kao кто́-нибудь koristiš kad je svejedno koji, ili još nijedan nije izabran: u pitanjima (Ты что́-нибудь ви́дел? Jesi li išta vidio?), u molbama (Спроси́ кого́-нибудь, pitaj nekoga) i u planovima (Ле́том мы куда́-нибудь пое́дем, ljeti ćemo nekamo otići). Ali ako govornik već ima na umu jednu određenu osobu ili stvar, i u budućnosti dolazi -то: За́втра к нам кто́-то придёт (Sutra će nam netko doći), Я тебе́ что́-то скажу́ (Reći ću ti nešto). Dobar test: ako pristaje hrvatsko „bilo tko“, „bilo što“, ili u pitanju „itko“, „išta“, uzmi кто́-нибудь i njegove srodnike. U pitanjima когда́-нибудь znači „ikad“: Ты когда́-нибудь был в Москве́? (Jesi li ikad bio u Moskvi?)",
+          "Kod jednog stvarnog događaja, u prošlosti ili sada, oblik kao кто́-нибудь u izjavnoj rečenici je pogrešan: nešto se stvarno dogodilo, pa je postojala određena osoba ili stvar. Я где́-то забы́л зонт (Negdje sam zaboravio kišobran), Тебе́ вчера́ кто́-то звони́л (Jučer te je netko zvao). Usput: тебе́ je u dativu jer звони́ть traži dativ, a hrvatsko „zvati nekoga“ akuzativ. Usporedi pitanje Мне кто́-нибудь звони́л? (Je li me itko zvao?): govornik ne zna je li uopće itko zvao, pa кто́-нибудь pristaje. Te dvije rečenice su kontrastni primjeri. U pitanjima ćeš katkad čuti i кто́-то, kad govornik već misli da je netko zvao, ali u izjavi poput Я что́-нибудь купи́л oblik что́-нибудь jednostavno je pogreška: reci Я что́-то купи́л. Ponavljane radnje su drukčije: svaki put to može biti nešto drugo, pa je что́-нибудь točno: Он всегда́ что́-нибудь забыва́ет (Uvijek nešto zaboravi)."
+        ],
+        "examples": [
+          {
+            "id": "b1-to-nibud-1",
+            "text": "Кто-то звонит в дверь.",
+            "reading": "Кто́-то звони́т в дверь.",
+            "translation": "Netko zvoni na vratima.",
+            "focus": "Кто-то",
+            "distractors": [
+              "Кто-нибудь",
+              "Кого-то",
+              "Кому-то"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-to-nibud-2",
+            "text": "Ты что-нибудь видел?",
+            "reading": "Ты что́-нибудь ви́дел?",
+            "translation": "Jesi li išta vidio?",
+            "focus": "что-нибудь",
+            "distractors": [
+              "кто-нибудь",
+              "кому-нибудь"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-to-nibud-3",
+            "text": "Спроси кого-нибудь на улице.",
+            "reading": "Спроси́ кого́-нибудь на у́лице.",
+            "translation": "Pitaj nekoga na ulici.",
+            "focus": "кого-нибудь",
+            "distractors": [
+              "кем-нибудь",
+              "кому-нибудь"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-to-nibud-4",
+            "text": "Летом мы куда-нибудь поедем.",
+            "reading": "Ле́том мы куда́-нибудь пое́дем.",
+            "translation": "Ljeti ćemo nekamo otići.",
+            "focus": "куда-нибудь",
+            "distractors": [
+              "где-нибудь",
+              "где-то"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-to-nibud-5",
+            "text": "Я где-то забыл зонт.",
+            "reading": "Я где́-то забы́л зонт.",
+            "translation": "Negdje sam zaboravio kišobran.",
+            "focus": "где-то",
+            "distractors": [
+              "где-нибудь",
+              "когда-нибудь"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-to-nibud-6",
+            "text": "Тебе вчера кто-то звонил.",
+            "reading": "Тебе́ вчера́ кто́-то звони́л.",
+            "translation": "Jučer te je netko zvao.",
+            "focus": "кто-то",
+            "distractors": [
+              "кто-нибудь",
+              "кого-то"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-to-nibud-7",
+            "text": "Мне кто-нибудь звонил?",
+            "reading": "Мне кто́-нибудь звони́л?",
+            "translation": "Je li me itko zvao?",
+            "focus": "кто-нибудь",
+            "distractors": [
+              "кого-нибудь",
+              "кому-нибудь"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "кто-то",
+          "что-то",
+          "где-то",
+          "куда-то",
+          "кто-нибудь",
+          "что-нибудь",
+          "где-нибудь",
+          "куда-нибудь",
+          "когда-нибудь"
+        ]
+      }
+    },
+    {
+      "row": 14,
+      "label": "Nitko, ništa: никто не",
+      "lesson": {
+        "id": "b1-ni-ne",
+        "level": "b1",
+        "title": "Nitko, ništa: никто́ не, ничего́ не",
+        "summary": "Никто́ (nitko), ничего́ (ništa), никогда́ (nikad), нигде́ (nigdje) i slične riječi traže i не ispred glagola, kao u hrvatskom: Я никого́ не ви́жу (Nikoga ne vidim). Prijedlog stoji u sredini: ни с кем, ни о чём.",
+        "pattern": [
+          "никто́, ничего́, никогда́, нигде́, никуда́ + не + glagol",
+          "Я никого́ не ви́жу. Она́ ничего́ не зна́ет.",
+          "ни с кем, ни о чём, ни у кого́: prijedlog stoji u sredini"
+        ],
+        "body": [
+          "Za „nitko“, „ništa“, „nikad“ i slično ruski, kao i hrvatski, stavlja ни ispred upitne riječi: никто́ (nitko), ничего́ ili ничто́ (ništa), никогда́ (nikad), нигде́ (nigdje), никуда́ (nikamo, uz glagole kretanja: Я никуда́ не иду́), никако́й (nikakav). Kao i hrvatski, ruski razlikuje нигде́ (nigdje) i никуда́ (nikamo). Mijenjaju se po padežima kao upitna riječ: никого́ (akuzativ i genitiv, кого́?), никому́ (dativ, кому́?), нике́м (instrumental). Za „ništa“ svakodnevni ruski gotovo uvijek kaže ничего́, genitiv od ничто́ (kao чего́?), uobičajen oblik uz не: Я ничего́ не зна́ю (Ništa ne znam), Ничего́ не случи́лось (Ništa se nije dogodilo). Hrvatski tu ima „ništa“, a ruski genitiv; г se u ничего́ izgovara kao в, kao u его́. Ostali padeži idu prema что: ниче́м, ни о чём. Sam ничто́ mnogo je rjeđi; susrest ćeš ga uglavnom kao subjekt i zvuči formalnije: Ничто́ не помогло́ (Ništa nije pomoglo).",
+          "Glavno pravilo poznaješ iz hrvatskog: riječ s ни nikad ne stoji sama u rečenici s glagolom, nego i glagol dobiva не. Rečenica tako ima dvije niječnice, a može ih imati i više: Мне никто́ никогда́ ничего́ не говори́т (Nitko mi nikad ništa ne govori). To je, baš kao u hrvatskom, jedini pravilan način. Uz никто́ glagol je u jednini, a u prošlom vremenu u muškom rodu, i kad je riječ o ženama ili skupini: Никто́ не пришёл (ne пришли́), kao hrvatsko „Nitko nije došao“. Uz нет i нельзя́ ne dodaješ не: Ни у кого́ из нас нет маши́ны (Nitko od nas nema auto), Здесь никому́ нельзя́ кури́ть (Ovdje nitko ne smije pušiti). Hrvatski tu ima niječni glagol (nema, ne smije), a ruski нет i нельзя́ već sami nose nijekanje. U kratkom odgovoru bez glagola riječ s ни stoji sama: Кто там? — Никто́. Что ты де́лаешь? — Ничего́. Ne miješaj to sa stalnim izrazima Ничего́! (Ne smeta, nema veze) i Как дела́? — Ничего́ (Nije loše): tu ничего́ ne znači „ništa“.",
+          "Kad je potreban prijedlog, on stoji između ни i ostatka, i pišu se tri odvojene riječi, točno kao u hrvatskom: ни с кем (ni s kim), ни о чём (ni o čemu), ни у кого́ (uz нет: nitko nema). Dakle Я ни с кем не говори́л (Ni s kim nisam razgovarao) i Он ни о чём не ду́мает (Ni o čemu ne misli). Prijedlog nikad ne stoji ispred: с нике́м je pogrešno.",
+          "Dvije stvari ipak traže pažnju. Prvo, hrvatski u prošlom vremenu niječe pomoćni glagol (nisam vidio). Ruski prošli oblik nema pomoćnog glagola, pa не stoji izravno ispred glagola: Я никого́ не ви́дел. Drugo, u pitanju bez не ne koristiš riječ s ни, nego niz кто́-нибудь iz prošle lekcije, kao što ni hrvatski u takvom pitanju ne kaže „nikoga“, nego „ikoga“: Ты кого́-нибудь там ви́дел? (Jesi li ondje ikoga vidio?). Tek niječni odgovor prelazi na ни: Нет, я никого́ не ви́дел. To pitanje je kontrastni primjer."
+        ],
+        "examples": [
+          {
+            "id": "b1-ni-ne-1",
+            "text": "Я никого не вижу.",
+            "reading": "Я никого́ не ви́жу.",
+            "translation": "Nikoga ne vidim.",
+            "focus": "никого",
+            "distractors": [
+              "никто",
+              "никому",
+              "кого-нибудь"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-ni-ne-2",
+            "text": "Никто не знает, где Иван.",
+            "reading": "Никто́ не зна́ет, где Ива́н.",
+            "translation": "Nitko ne zna gdje je Ivan.",
+            "focus": "Никто",
+            "distractors": [
+              "Никого",
+              "Никому",
+              "Кто-нибудь"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-ni-ne-3",
+            "text": "Она ничего не сказала.",
+            "reading": "Она́ ничего́ не сказа́ла.",
+            "translation": "Ništa nije rekla.",
+            "focus": "ничего",
+            "distractors": [
+              "никто",
+              "ничем",
+              "что-нибудь"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-ni-ne-4",
+            "text": "Он никогда не опаздывает.",
+            "reading": "Он никогда́ не опа́здывает.",
+            "translation": "Nikad ne kasni.",
+            "focus": "никогда",
+            "distractors": [
+              "когда-нибудь",
+              "никто",
+              "никого"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-ni-ne-5",
+            "text": "Я ни с кем не говорил.",
+            "reading": "Я ни с кем не говори́л.",
+            "translation": "Ni s kim nisam razgovarao.",
+            "focus": "ни с кем",
+            "distractors": [
+              "с никем",
+              "никем",
+              "никого"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-ni-ne-6",
+            "text": "Ни у кого из нас нет машины.",
+            "reading": "Ни у кого́ из нас нет маши́ны.",
+            "translation": "Nitko od nas nema auto.",
+            "focus": "Ни у кого",
+            "distractors": [
+              "У никого",
+              "Никто",
+              "Никого"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-ni-ne-7",
+            "text": "Ты кого-нибудь там видел?",
+            "reading": "Ты кого́-нибудь там ви́дел?",
+            "translation": "Jesi li ondje ikoga vidio?",
+            "focus": "кого-нибудь",
+            "distractors": [
+              "никого",
+              "никто"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "никто",
+          "ничто",
+          "ничего",
+          "никогда",
+          "нигде",
+          "никуда",
+          "никакой"
+        ]
+      }
+    },
+    {
+      "row": 15,
+      "label": "Nemam koga, nemam što: некого, нечего, некогда",
+      "lesson": {
+        "id": "b1-nekogo",
+        "level": "b1",
+        "title": "Nemam koga, nemam što: не́кого, не́чего, не́когда",
+        "summary": "Не́кого, не́чего, не́где, не́куда i не́когда s infinitivom kažu da nema nikoga, ničega, nikakvog mjesta ili vremena za neku radnju, kao hrvatsko „nemam što raditi“. Osoba je u dativu: Мне не́когда (Nemam vremena), Ему́ не́чего де́лать (Nema što raditi).",
+        "pattern": [
+          "кому́? + не́кого, не́чего, не́где, не́куда, не́когда + infinitiv",
+          "Мне не́когда чита́ть. Ему́ не́чего де́лать. Нам не́куда идти́.",
+          "Он ничего́ не де́лает (ništa ne radi) / Ему́ не́чего де́лать (nema što raditi)"
+        ],
+        "body": [
+          "Te riječi izgledaju kao riječi s ни iz prošle lekcije, ali počinju s не, i to не je uvijek naglašeno: не́кого (nema koga), не́чего (nema što), не́где (nema gdje), не́куда (nema kamo), не́когда (nema kad, nema vremena). Hrvatski to izriče glagolom „nemati“ i upitnom riječju: nemam koga pitati, nemam što raditi, nemam kamo ići. Pazi na lažne prijatelje: hrvatsko „negdje“ i „nekad“ znače „na nekom mjestu“ i „u neko vrijeme“, a rusko не́где i не́когда znače upravo suprotno: nema gdje, nema kad. Не́кого i не́чего nemaju nominativ; mijenjaju se po padežima kao кто i что: не́кому (nema kome reći ili dati, nema koga nazvati), не́чем (nema čime). S prijedlogom se riječ rastavlja, kao kod ни, a не i dalje nosi naglasak iako se piše odvojeno: Мне не с кем поговори́ть (Nemam s kim razgovarati). Jedan takav izraz već znaš: Спаси́бо! — Не за что (Nema na čemu; doslovno „nema za što“). Pravopis: naglasak je na не, pa je zamjenica nenaglašena i piše se s е, ne s ё: Нам не о чем говори́ть (Nemamo o čemu razgovarati), ali ни о чём.",
+          "Takve rečenice nemaju subjekt u nominativu ni glagol s osobnim nastavkom. Uzmeš jednu od tih riječi i infinitiv, a osoba je u dativu (кому́?): Мне не́когда чита́ть (Nemam vremena čitati), Ему́ не́чего де́лать (Nema što raditi), Нам не́куда идти́ (Nemamo kamo ići), Ей не́кому позвони́ть (Nema koga nazvati). Hrvatsko „nemam“ se tu ne prevodi; umjesto njega stoji dativ, kao u „meni je hladno“. Pazi i na padež: hrvatski kaže „nema koga nazvati“ (akuzativ), a звони́ть traži dativ, pa je не́кому позвони́ть, ne не́кого. Kad je infinitiv jasan iz konteksta, možeš ga izostaviti: Извини́, мне не́когда (Oprosti, nemam vremena). Za prošlost dodaješ бы́ло, za budućnost бу́дет. Oni se nikad ne mijenjaju, bez obzira na to o kome je riječ (ne был, ne была́): Мне бы́ло не́где спать (Nisam imao gdje spavati), За́втра мне бу́дет не́когда обе́дать (Sutra neću imati vremena za ručak). Drugo не nikad ne dodaješ: dovoljno je jedno naglašeno не. Не́чего s nesvršenim infinitivom može značiti i „nema smisla, nema potrebe“: Не́чего пла́кать! (Nemaš zbog čega plakati, prestani!)",
+          "Te se riječi lako pomiješaju s riječima s ни, a i zvuče slično. Он ничего́ не де́лает obična je činjenica o njemu: ništa ne radi (možda je lijen). Ему́ не́чего де́лать znači da on nema što raditi, pa razlog nije u njemu, nego u okolnostima. Hrvatski razliku čuva na sličan način: „ništa ne radi“ prema „nema što raditi“. Rečenica s ни ima subjekt u nominativu (он) i не uz glagol; rečenica s naglašenim не ima osobu u dativu (ему́), infinitiv i nema drugog не. Slušaj i naglasak: ничего́ je naglašeno na kraju, не́чего na početku. To je ujedno pravopisno pravilo za te riječi: naglašeno se piše не, nenaglašeno ни. Kontrastni primjer pokazuje rečenicu s ни."
+        ],
+        "examples": [
+          {
+            "id": "b1-nekogo-1",
+            "text": "Мне некогда читать.",
+            "reading": "Мне не́когда чита́ть.",
+            "translation": "Nemam vremena čitati.",
+            "focus": "некогда",
+            "distractors": [
+              "никогда",
+              "некуда"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-nekogo-2",
+            "text": "Ему нечего делать.",
+            "reading": "Ему́ не́чего де́лать.",
+            "translation": "On nema što raditi.",
+            "focus": "нечего",
+            "distractors": [
+              "ничего",
+              "некого"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-nekogo-3",
+            "text": "Нам некуда идти.",
+            "reading": "Нам не́куда идти́.",
+            "translation": "Nemamo kamo ići.",
+            "focus": "некуда",
+            "distractors": [
+              "некого",
+              "никуда"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-nekogo-4",
+            "text": "Ей некому позвонить.",
+            "reading": "Ей не́кому позвони́ть.",
+            "translation": "Ona nema koga nazvati.",
+            "focus": "некому",
+            "distractors": [
+              "некого",
+              "никому"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-nekogo-5",
+            "text": "Анне негде жить.",
+            "reading": "А́нне не́где жить.",
+            "translation": "Ana nema gdje živjeti.",
+            "focus": "Анне",
+            "distractors": [
+              "Анна",
+              "Анну"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-nekogo-6",
+            "text": "Вчера мне было некогда обедать.",
+            "reading": "Вчера́ мне бы́ло не́когда обе́дать.",
+            "translation": "Jučer nisam imao vremena za ručak.",
+            "focus": "было",
+            "distractors": [
+              "был",
+              "была"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-nekogo-7",
+            "text": "Он ничего не делает.",
+            "reading": "Он ничего́ не де́лает.",
+            "translation": "On ništa ne radi.",
+            "focus": "ничего",
+            "distractors": [
+              "нечего",
+              "никто"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "некого",
+          "нечего",
+          "негде",
+          "некуда",
+          "некогда"
+        ]
+      }
+    }
+  ]
+}

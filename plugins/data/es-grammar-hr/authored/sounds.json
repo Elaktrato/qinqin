@@ -1,0 +1,1754 @@
+{
+	"level": {
+		"id": "sounds"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "Pet samoglasnika",
+			"lesson": {
+				"id": "sounds-vowels",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Pet samoglasnika: /a e i o u/",
+				"summary": "Španjolski ima pet samoglasnika, kao i hrvatski, i svaki uvijek zadržava svoj glas: kratak, jasan i čist, bio slog naglašen ili ne. Sve ih punim glasom čuješ u casa, mesa, piso, todo i luna te u svakom slogu riječi chocolate.",
+				"pattern": [
+					"a /a/: casa; e /e/: mesa; i /i/: piso; o /o/: todo; u /u/: luna",
+					"svaki samoglasnik kratak je i čist, bez klizanja i bez duljine: piso nije „piiso“",
+					"nenaglašeni samoglasnici zadržavaju puni glas: chocolate, Barcelona, noche"
+				],
+				"body": [
+					"Španjolski ima samo pet samoglasničkih glasova i svako slovo za samoglasnik ima jedan od njih. Zapis izgovora u ovoj aplikaciji prikazuje glasove Madrida u IPA-i između kosih crta, a znak ˈ stoji neposredno ispred naglašenog sloga. Za tebe je to dobra vijest: pet španjolskih samoglasnika vrlo je blizu pet hrvatskih, pa se ovdje možeš osloniti na svoj izgovor. /a/ je otvoreno a, kao u riječi mama: casa (kuća) /ˈkasa/. /e/ je blizu hrvatskog e u riječi selo: mesa (stol) /ˈmesa/. /i/ je kao hrvatsko i: piso (stan) /ˈpiso/. /o/ je blizu hrvatskog o, izgovorenog opuštenih usana: todo (sve) /ˈtoðo/ (/ð/ je meko d iz lekcije o b, v i d). /u/ je kao hrvatsko u: luna (mjesec) /ˈluna/. To je cijeli sustav: nema parova dugih i kratkih samoglasnika i nijedan samoglasnik ne mijenja boju kad se naglasak pomakne.",
+					"Na jedno ipak moraš paziti, a to je duljina. Hrvatski standardni jezik razlikuje duge i kratke slogove, pa hrvatski govornici lako produlje naglašeni samoglasnik. Španjolski samoglasnik ostaje kratak i pod naglaskom: piso nije „piiso“, a mesa nije „meesa“. Naglašeni slog izgovori malo jače, ali bez hrvatske duljine i bez uzlaznog ili silaznog tona kakav poznaješ iz hrvatskih naglasaka. Kao i u hrvatskom, jezik i usne miruju do kraja samoglasnika, bez klizanja prema drugom glasu.",
+					"Kao ni u hrvatskom, nenaglašeni samoglasnici u španjolskom ne slabe i ne gube boju: chocolate je /t͡ʃokoˈlate/ s četiri puna samoglasnika, a u riječi Barcelona /baɾθeˈlona/ nenaglašeni a, e i a jednako su jasni kao naglašeni o. Svaki slog traje otprilike jednako dugo, što španjolskom daje ujednačen, brz ritam. I završno e puni je /e/, kao u hrvatskom: noche (noć) /ˈnot͡ʃe/, nombre (ime) /ˈnombɾe/.",
+					"Jedno pravilo vrijedi za sve: svaki samoglasnik koji vidiš izgovara se, i na kraju riječi. U španjolskom nema nijemih samoglasnika kakve poznaješ iz engleskog ili francuskog pisanja. Nube (oblak) ima dva sloga, nu-be, a dva ima i calle (ulica). Ako ti se riječ čini duga, izgovori svaki samoglasnik, brzo i jasno, i zvučat će ispravno."
+				],
+				"examples": [
+					{
+						"id": "sounds-vowels-1",
+						"text": "la mesa",
+						"reading": "/la ˈmesa/",
+						"translation": "stol",
+						"focus": "mesa",
+						"distractors": [
+							"meisa",
+							"meesa"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-2",
+						"text": "el piso",
+						"reading": "/el ˈpiso/",
+						"translation": "stan",
+						"focus": "piso",
+						"distractors": [
+							"piiso",
+							"pisu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-3",
+						"text": "todo bien",
+						"reading": "/ˈtoðo βjen/",
+						"translation": "sve u redu",
+						"focus": "todo",
+						"distractors": [
+							"toudo",
+							"todu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-4",
+						"text": "la luna",
+						"reading": "/la ˈluna/",
+						"translation": "mjesec",
+						"focus": "luna",
+						"distractors": [
+							"loona",
+							"lunah"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-5",
+						"text": "el chocolate",
+						"reading": "/el t͡ʃokoˈlate/",
+						"translation": "čokolada",
+						"focus": "chocolate",
+						"distractors": [
+							"chocolat",
+							"chocolete"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-6",
+						"text": "Barcelona",
+						"reading": "/baɾθeˈlona/",
+						"translation": "Barcelona",
+						"focus": "Barcelona",
+						"distractors": [
+							"Barcelone",
+							"Barcilona"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-7",
+						"text": "la noche",
+						"reading": "/la ˈnot͡ʃe/",
+						"translation": "noć",
+						"focus": "noche",
+						"distractors": [
+							"noch",
+							"nochi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "Naglasak i naglasni znak",
+			"lesson": {
+				"id": "sounds-stress-accent",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Gdje pada naglasak i pisani naglasni znak",
+				"summary": "Dva jednostavna pravila kažu ti koji je slog španjolske riječi naglašen, a pisani naglasni znak (tilde) označava svaku riječ koja ih krši: café, árbol, música, canción. Tilde razlikuje i kratke riječi poput tú i tu.",
+				"pattern": [
+					"završava samoglasnikom, n ili s → naglasak na pretposljednjem slogu: casa, hablan, libros",
+					"završava drugim suglasnikom → naglasak na posljednjem slogu: hotel, Madrid, hablar",
+					"naglasni znak označava naglasak protivan tim pravilima: café, árbol, música, canción"
+				],
+				"body": [
+					"Svaka španjolska riječ od dva ili više slogova ima jedan naglašeni slog, koji se izgovara malo jače i dulje. Pravopis ti kaže koji je to slog. Riječ koja završava samoglasnikom, slovom n ili slovom s naglašena je na pretposljednjem slogu: casa (kuća) /ˈkasa/, hablan (oni govore) /ˈaβlan/, libros (knjige) /ˈliβɾos/. Riječ koja završava bilo kojim drugim suglasnikom naglašena je na posljednjem slogu: hotel /oˈtel/, Madrid /maˈðɾið/, hablar (govoriti) /aˈβlaɾ/. U zapisu izgovora znak ˈ stoji neposredno ispred naglašenog sloga.",
+					"Kad riječ krši ta pravila, na naglašenom samoglasniku nosi pisani naglasni znak, tilde (´). Café (kava) /kaˈfe/ i canción (pjesma) /kanˈθjon/ završavaju samoglasnikom odnosno slovom n, ali su naglašene na kraju; árbol (drvo) /ˈaɾβol/ i lápiz (olovka) /ˈlapiθ/ završavaju drugim suglasnicima, ali su naglašene na pretposljednjem slogu. Riječ naglašena na trećem slogu od kraja uvijek ima znak: música (glazba) /ˈmusika/, teléfono (telefon) /teˈlefono/, sábado (subota) /ˈsaβaðo/. Budući da pravila gledaju posljednje slovo, množina može izgubiti ili dobiti znak: canción, ali canciones, joven (mlad), ali jóvenes. Uz pomoć znaka možeš ispravno pročitati svaku riječ već kad je prvi put vidiš.",
+					"Znak može promijeniti značenje. El papa (papa) /ˈpapa/ nije papá (tata) /paˈpa/; hablo (govorim) /ˈaβlo/ nije habló (on je govorio, ona je govorila) /aˈβlo/; esta (ova) nije está (jest, nalazi se). Na nekoliko kratkih riječi znak razlikuje dvije riječi koje se jednako pišu: ona sa znakom naglašena je, a ona bez znaka izgovara se nenaglašeno i naslanja se na sljedeću riječ, kao hrvatske nenaglasnice. Tú (ti) i tu (tvoj), él (on) i el (određeni član, kojeg hrvatski nema), sí (da) i si (ako), más (više) i mas (ali, samo u književnim tekstovima): tú tienes, tu coche; sí, quiero, si quieres. Današnji pravopis piše solo (samo) i este (ovaj) bez znaka.",
+					"Hrvatski ne piše naglasne znakove, pa je tilde lako previdjeti. Osim toga, u hrvatskom standardnom jeziku naglasak gotovo nikad ne pada na posljednji slog, pa hrvatski govornici rado prebace naglasak naprijed: Madrid i hotel izgovaraju s naglaskom na prvom slogu, kao u hrvatskom, café zvuči kao „káfe“, a hablar kao „háblar“. U španjolskom su sve te riječi naglašene na kraju. Prije nego što progovoriš, potraži znak: on nikad nije ukras, a ako ga izostaviš u pisanju, to je pravopisna pogreška."
+				],
+				"examples": [
+					{
+						"id": "sounds-stress-accent-1",
+						"text": "el café",
+						"reading": "/el kaˈfe/",
+						"translation": "kava",
+						"focus": "café",
+						"distractors": [
+							"cafe",
+							"cáfe"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-accent-2",
+						"text": "el árbol",
+						"reading": "/el ˈaɾβol/",
+						"translation": "drvo",
+						"focus": "árbol",
+						"distractors": [
+							"arbol",
+							"arból"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-accent-3",
+						"text": "la música",
+						"reading": "/la ˈmusika/",
+						"translation": "glazba",
+						"focus": "música",
+						"distractors": [
+							"musica",
+							"musíca"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-accent-4",
+						"text": "la canción",
+						"reading": "/la kanˈθjon/",
+						"translation": "pjesma",
+						"focus": "canción",
+						"distractors": [
+							"cancion",
+							"cánción"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-accent-5",
+						"text": "el teléfono",
+						"reading": "/el teˈlefono/",
+						"translation": "telefon",
+						"focus": "teléfono",
+						"distractors": [
+							"telefono",
+							"télefono"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-accent-6",
+						"text": "Mi papá trabaja mucho.",
+						"reading": "/mi paˈpa tɾaˈβaxa ˈmut͡ʃo/",
+						"translation": "Moj tata puno radi.",
+						"focus": "papá",
+						"distractors": [
+							"papa",
+							"pápa"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-accent-7",
+						"text": "Ella habló con Ana.",
+						"reading": "/ˈeʝa aˈβlo kon ˈana/",
+						"translation": "Ona je razgovarala s Anom.",
+						"focus": "habló",
+						"distractors": [
+							"hablo",
+							"háblo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-accent-8",
+						"text": "¿Tú tienes coche?",
+						"reading": "/tu ˈtjenes ˈkot͡ʃe/",
+						"translation": "Imaš li ti auto?",
+						"focus": "Tú",
+						"distractors": [
+							"Tu",
+							"Te"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "b i v, d: jedan glas, mek između samoglasnika",
+			"lesson": {
+				"id": "sounds-b-v-d",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "b i v te d: tvrdo nakon stanke, meko između samoglasnika",
+				"summary": "U Španjolskoj b i v isti su glas. Nakon stanke ili nakon m i n to je puno b, a između samoglasnika mek, poluzatvoren glas. Slovo d ponaša se jednako, a na kraju riječi, kao u riječi Madrid, slabo je ili se uopće ne čuje.",
+				"pattern": [
+					"b i v → /b/ nakon stanke ili m, n: vino, ambos, un vaso; meko /β/ inače: la vaca, uva, el vino",
+					"d → /d/ nakon stanke, n ili l: donde, falda, el dedo; meko /ð/ inače: cada, nada, todo",
+					"završno d → vrlo slabo, u Madridu često nečujno: Madrid, usted, verdad"
+				],
+				"body": [
+					"Španjolski jedan glas piše dvama slovima: b i v zvuče potpuno isto. Baca (krovni nosač) i vaca (krava) izgovaraju se jednako, a koje slovo riječ ima, moraš učiti riječ po riječ. Taj glas ima dvije inačice. Nakon stanke te nakon m ili n to je puno b sa zatvorenim usnama, kao hrvatsko b: vino (vino) /ˈbino/, ambos (oba, obojica, oboje) /ˈambos/, un vaso (jedna čaša) /um ˈbaso/ (n ispred njega prelazi u m). Svugdje drugdje, a osobito između samoglasnika, usne se približe, ali se ne dodirnu sasvim i zrak i dalje struji: uva (grožđe) /ˈuβa/, Cuba /ˈkuβa/, la vaca /la ˈβaka/, el vino /el ˈβino/. Takvog glasa u hrvatskom nema; lekcije o izgovoru pišu ga /β/.",
+					"Slovo d slijedi isti obrazac. Nakon stanke, nakon n i nakon l to je puno d, s jezikom na stražnjoj strani gornjih zubi, kao hrvatsko d: donde (gdje) /ˈdonde/, falda (suknja) /ˈfalda/, el dedo (prst) /el ˈdeðo/. Inače je meko: vrh jezika samo se približi gornjim zubima, ne zatvara prolaz, a zrak struji, pa se čuje blago, zvučno trenje (glas kao engleski th u this, ako ga poznaješ). Hrvatski ga nema: cada (svaki) /ˈkaða/, nada (ništa) /ˈnaða/, todo /ˈtoðo/. Na kraju riječi d je još slabije. U Madridu se često jedva čuje ili se ne čuje, a neki Madriđani izgovaraju lagano /θ/: Madrid /maˈðɾið/, usted (vi, iz poštovanja) /usˈteð/, verdad (istina) /beɾˈðað/. U opuštenom govoru čut ćeš i cansao umjesto cansado (umoran); razumij to, ali izgovaraj i piši cansado.",
+					"Hrvatsko v izgovara se tako da se gornji zubi približe donjoj usni. Taj glas španjolski nema, pa vino počinje kao hrvatsko bilo, a ne kao hrvatsko vino: el vino ima meko /β/, a un vaso puno /b/, ali nikad hrvatsko v. Hrvatski govornici osim toga između samoglasnika izgovaraju puno, tvrdo b i d, kao u svom jeziku, pa uva i cada zvuče teško i sporo. Za /β/ opusti usne, a za /ð/ jezik, i pusti zrak da prolazi."
+				],
+				"examples": [
+					{
+						"id": "sounds-b-v-d-1",
+						"text": "el vino",
+						"reading": "/el ˈβino/",
+						"translation": "vino",
+						"focus": "vino",
+						"distractors": [
+							"bino",
+							"wino"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-b-v-d-2",
+						"text": "un vaso de agua",
+						"reading": "/um ˈbaso ðe ˈaɣwa/",
+						"translation": "čaša vode",
+						"focus": "vaso",
+						"distractors": [
+							"baso",
+							"fasso"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-b-v-d-3",
+						"text": "la uva",
+						"reading": "/la ˈuβa/",
+						"translation": "grožđe",
+						"focus": "uva",
+						"distractors": [
+							"uba",
+							"ufa"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-b-v-d-4",
+						"text": "¿Dónde está?",
+						"reading": "/ˈdonde esˈta/",
+						"translation": "Gdje je?",
+						"focus": "Dónde",
+						"distractors": [
+							"Donde",
+							"Tónde"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-b-v-d-5",
+						"text": "cada día",
+						"reading": "/ˈkaða ˈðia/",
+						"translation": "svaki dan",
+						"focus": "cada",
+						"distractors": [
+							"cara",
+							"kada"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-b-v-d-6",
+						"text": "¿Es usted de Madrid?",
+						"reading": "/es usˈteð ðe maˈðɾið/",
+						"translation": "Jeste li vi iz Madrida?",
+						"focus": "usted",
+						"distractors": [
+							"ustedd",
+							"ustet"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-b-v-d-7",
+						"text": "el dedo",
+						"reading": "/el ˈdeðo/",
+						"translation": "prst",
+						"focus": "dedo",
+						"distractors": [
+							"dedho",
+							"deddo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-b-v-d-8",
+						"text": "la verdad",
+						"reading": "/la βeɾˈðað/",
+						"translation": "istina",
+						"focus": "verdad",
+						"distractors": [
+							"verdat",
+							"berdad"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "c, z, s i qu: distinción",
+			"lesson": {
+				"id": "sounds-c-z-s",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "c, z, s i qu: španjolska distinción",
+				"summary": "U Španjolskoj se z te c ispred e ili i izgovaraju /θ/, s vrhom jezika među zubima, a nikad kao hrvatsko z ili c, dok je s uvijek s. Zato su casa i caza, coser i cocer različite riječi. Naučit ćeš i kako se piše glas /k/ i zašto lápiz postaje lápices.",
+				"pattern": [
+					"z te c ispred e ili i → /θ/ (vrh jezika među zubima): zapato, cine, cerveza, gracias",
+					"s → /s/, nikad zvučno z: casa, mesa, rosa; zato casa ≠ caza, coser ≠ cocer",
+					"/k/ → ca, que, qui, co, cu: casa, queso, aquí, cosa, cuna; z → c ispred e: lápiz, lápices"
+				],
+				"body": [
+					"Veći dio Španjolske razlikuje dva glasa na način koji učenicima zvuči neobično: z te c ispred e ili i izgovaraju se /θ/. Hrvatski taj glas nema. Stavi vrh jezika lagano između gornjih i donjih zubi i pusti zrak bezvučno, kao da izgovaraš s, ali s jezikom pomaknutim naprijed (to je engleski th u think): zapato (cipela) /θaˈpato/, cine (kino) /ˈθine/, cerveza (pivo) /θeɾˈβeθa/, gracias (hvala) /ˈɡɾaθjas/. Slovo s izgovara se /s/. U središnjoj i sjevernoj Španjolskoj tvori se vrhom jezika podignutim prema grebenu iza gornjih zubi, pa hrvatskom uhu može zvučati pomalo nalik na š; nemoj to pretjerati u pravo š. Budući da su /θ/ i /s/ različiti glasovi, casa (kuća) /ˈkasa/ i caza (lov) /ˈkaθa/ različite su riječi, kao i coser (šivati) /koˈseɾ/ i cocer (kuhati) /koˈθeɾ/.",
+					"To se zove distinción. U velikom dijelu Andaluzije, na Kanarskim otocima i u cijeloj Latinskoj Americi govornici upotrebljavaju seseo: z te c ispred e ili i izgovaraju /s/, pa casa i caza zvuče isto. Seseo je potpuno ispravan španjolski, ali ova aplikacija slijedi distinción središnje Španjolske. Nemoj glasove zamijeniti u suprotnom smjeru: s izgovoreno kao /θ/ zvuči kao šuškanje, osim u nekoliko područja Andaluzije.",
+					"Glas /k/ piše se c ispred a, o i u te qu ispred e i i, s nijemim u: casa, cosa (stvar), cuna (kolijevka), queso (sir) /ˈkeso/, aquí (ovdje) /aˈki/; k se javlja samo u nekoliko posuđenica, kao kilo. Glas /θ/ piše se z ispred a, o i u te c ispred e i i: zapato, azúcar (šećer), cena (večera), cine. Zato kad riječ koja završava na z dobije -es, z postaje c: lápiz (olovka), lápices; vez (put), veces; luz (svjetlo), luces.",
+					"Najveća zamka za hrvatske govornike jest to što slova čitaju po hrvatski. Z pročitaju kao hrvatsko z, pa zapato dobije zvučno z kao u zima, a c kao hrvatsko c, pa cine zvuči kao hrvatsko „cine“, a cerveza dobije i hrvatsko c i hrvatsko z. U španjolskom su z te c ispred e i i uvijek /θ/, nikad /z/ ni /ts/. Sa slovom s, naprotiv, nećeš imati problema: kao ni u hrvatskom, ono ne postaje zvučno između samoglasnika, pa casa i sopa (juha) izgovaraš s oštrim, bezvučnim /s/, kao u hrvatskom sat. Zadrži /θ/ za z, ce i ci, a jasno, bezvučno /s/ za s."
+				],
+				"examples": [
+					{
+						"id": "sounds-c-z-s-1",
+						"text": "el zapato",
+						"reading": "/el θaˈpato/",
+						"translation": "cipela",
+						"focus": "zapato",
+						"distractors": [
+							"sapato",
+							"tsapato"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-z-s-2",
+						"text": "el cine",
+						"reading": "/el ˈθine/",
+						"translation": "kino",
+						"focus": "cine",
+						"distractors": [
+							"sine",
+							"zine"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-z-s-3",
+						"text": "una cerveza",
+						"reading": "/ˈuna θeɾˈβeθa/",
+						"translation": "jedno pivo",
+						"focus": "cerveza",
+						"distractors": [
+							"serveza",
+							"cervesa"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-z-s-4",
+						"text": "Muchas gracias.",
+						"reading": "/ˈmut͡ʃas ˈɣɾaθjas/",
+						"translation": "Hvala lijepa.",
+						"focus": "gracias",
+						"distractors": [
+							"grasias",
+							"grazias"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-z-s-5",
+						"text": "Vivo en una casa.",
+						"reading": "/ˈbiβo en ˈuna ˈkasa/",
+						"translation": "Živim u kući.",
+						"focus": "casa",
+						"distractors": [
+							"caza",
+							"cassa"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-z-s-6",
+						"text": "Tengo que coser un botón.",
+						"reading": "/ˈtenɡo ke koˈseɾ um boˈton/",
+						"translation": "Moram prišiti gumb.",
+						"focus": "coser",
+						"distractors": [
+							"cocer",
+							"cozer"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-z-s-7",
+						"text": "el queso",
+						"reading": "/el ˈkeso/",
+						"translation": "sir",
+						"focus": "queso",
+						"distractors": [
+							"keso",
+							"cueso"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-z-s-8",
+						"text": "dos lápices",
+						"reading": "/dos ˈlapiθes/",
+						"translation": "dvije olovke",
+						"focus": "lápices",
+						"distractors": [
+							"lápizes",
+							"lapices"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "g, j te gu, gü",
+			"lesson": {
+				"id": "sounds-g-j",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "g i j: jota, meko g, gu i gü",
+				"summary": "Slovo j te g ispred e ili i jest jota: snažan glas iz stražnjeg dijela usta, blizak hrvatskom h, ali jači. Inače je g pravo g, tvrdo nakon stanke ili n, a meko između samoglasnika. Pisanje gue, gui i güe, güi kaže ti izgovara li se u.",
+				"pattern": [
+					"j te g ispred e ili i → /x/ (jače hrvatsko h): jamón, joven, gente, página",
+					"g + a, o, u ili suglasnik → tvrdo /ɡ/ nakon stanke ili n: gato, tengo; meko /ɣ/ inače: agua, lago",
+					"gue, gui: u se ne čita (guerra, guitarra); güe, güi: u se čita (pingüino, vergüenza)"
+				],
+				"body": [
+					"Slovo j te g ispred e ili i označavaju jotu, koja se piše /x/: jamón (šunka) /xaˈmon/, joven (mlad) /ˈxoβen/, gente (ljudi) /ˈxente/, página (stranica) /ˈpaxina/. U Španjolskoj se tvori sasvim straga u ustima, s jasnim trenjem. Blizu je hrvatskog h u riječima hrana ili kruh, ali se izgovara jače i dublje straga, s više šuma. Na Kanarima, u dijelovima Andaluzije i u velikom dijelu Latinske Amerike mekša je, više kao blag dah, ali aplikacija slijedi snažnu jotu središnje Španjolske. Ispred a, o i u jotu može pisati samo j (jamón, joven, jugar); ispred e i i upotrebljavaju se oba slova, pa ih učiš riječ po riječ: jefe (šef), ali gente, jirafa (žirafa), ali girar (okrenuti se, skrenuti).",
+					"Ispred a, o, u i ispred suglasnika g je pravo g. Nakon stanke i nakon n to je tvrdo /ɡ/, kao hrvatsko g u gora: gato (mačka) /ˈɡato/, tengo (imam) /ˈtenɡo/ (n ispred njega izgovara se straga u ustima, kao n u hrvatskom banka ili Engleska; zapis izgovora piše ga n). Svugdje drugdje, a osobito između samoglasnika, stražnji dio jezika približi se nepcu, ali ga ne zatvori, pa nastaje meko /ɣ/. Hrvatski taj glas nema: zvuči kao zvučno hrvatsko h ili kao g kod kojeg jezik ne dovrši zatvaranje: agua (voda) /ˈaɣwa/, lago (jezero) /ˈlaɣo/, algo (nešto) /ˈalɣo/, el gato /el ˈɣato/.",
+					"Da bi se tvrdi glas g napisao ispred e ili i, španjolski iza njega stavlja nijemo u: guerra (rat) /ˈɡera/, guitarra (gitara) /ɡiˈtara/, Miguel. Kad se u mora izgovoriti, dobiva dvije točkice, diéresis: pingüino (pingvin) /pinˈɡwino/, vergüenza (sram, neugoda) /beɾˈɣwenθa/. Dakle gui je /ɡi/, a güi je /ɡwi/.",
+					"Hrvatski govornici ovdje najčešće pogriješe zbog slova. J čitaju kao hrvatsko j, pa jamón počne kao ja, a joven kao jedan; u španjolskom je j uvijek jota. Isto tako g ispred e i i nije hrvatsko g: gente ne počinje kao gore, nego istim stražnjim glasom kao jamón. U gue i gui nemoj izgovarati u: guitarra nije „gu-itarra“. Dobra je vijest da jotu gotovo već imaš: kreni od hrvatskog h i izgovori ga jače, s više trenja. Pazi i da između samoglasnika ne zadržiš tvrdo g kao u hrvatskom: agua s punim g zvuči ukočeno, pa za /ɣ/ opusti jezik."
+				],
+				"examples": [
+					{
+						"id": "sounds-g-j-1",
+						"text": "el jamón",
+						"reading": "/el xaˈmon/",
+						"translation": "šunka",
+						"focus": "jamón",
+						"distractors": [
+							"hamón",
+							"yamón"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-g-j-2",
+						"text": "la gente",
+						"reading": "/la ˈxente/",
+						"translation": "ljudi",
+						"focus": "gente",
+						"distractors": [
+							"jente",
+							"guente"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-g-j-3",
+						"text": "la página",
+						"reading": "/la ˈpaxina/",
+						"translation": "stranica",
+						"focus": "página",
+						"distractors": [
+							"pájina",
+							"páguina"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-g-j-4",
+						"text": "el agua",
+						"reading": "/el ˈaɣwa/",
+						"translation": "voda",
+						"focus": "agua",
+						"distractors": [
+							"agwa",
+							"ahua"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-g-j-5",
+						"text": "Tengo un gato.",
+						"reading": "/ˈtenɡo un ˈɡato/",
+						"translation": "Imam mačku.",
+						"focus": "gato",
+						"distractors": [
+							"gatto",
+							"jato"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-g-j-6",
+						"text": "la guitarra",
+						"reading": "/la ɣiˈtara/",
+						"translation": "gitara",
+						"focus": "guitarra",
+						"distractors": [
+							"gitarra",
+							"güitarra"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-g-j-7",
+						"text": "el pingüino",
+						"reading": "/el pinˈɡwino/",
+						"translation": "pingvin",
+						"focus": "pingüino",
+						"distractors": [
+							"pinguino",
+							"pingüíno"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-g-j-8",
+						"text": "la guerra",
+						"reading": "/la ˈɣera/",
+						"translation": "rat",
+						"focus": "guerra",
+						"distractors": [
+							"gerra",
+							"güerra"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "ll i y: yeísmo",
+			"lesson": {
+				"id": "sounds-ll-y",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "ll i y: jedan glas (yeísmo)",
+				"summary": "U većem dijelu današnje Španjolske ll i y zvuče isto, kao hrvatsko j, ali s malo više trenja: calle, llamar, yo, playa. Samostalno, kao riječ „i“, y je samoglasnik i (tú y yo); na kraju riječi to je kratko j kao u hrvatskom moj: hoy, muy.",
+				"pattern": [
+					"ll te y ispred samoglasnika → isti glas /ʝ/ (yeísmo): calle, llamar, yo, playa",
+					"nakon n ili l, ili s naglaskom, /ʝ/ može zvučati gotovo kao hrvatsko đ: cónyuge, el yate, ¡yo!",
+					"y u značenju „i“ → samoglasnik /i/: tú y yo; y na kraju riječi → kratko /j/: hoy, rey, muy"
+				],
+				"body": [
+					"Većina govornika u današnjoj Španjolskoj izgovara ll i y ispred samoglasnika jednako. To se zove yeísmo, a zapis izgovora taj glas piše /ʝ/: calle (ulica) /ˈkaʝe/, llamar (zvati) /ʝaˈmaɾ/, me llamo (zovem se) /me ˈʝamo/, yo (ja) /ʝo/, playa (plaža) /ˈplaʝa/. Sličan je hrvatskom j u riječi jesen, ali se srednji dio jezika jače približi nepcu, pa se čuje malo trenja. Budući da oba slova zvuče isto, pollo (piletina) i poyo (kamena klupa) izgovaraju se jednako, a pisanje se mora učiti riječ po riječ.",
+					"Između samoglasnika glas je mek. Nakon n ili l, i kad riječ naglasiš, postaje jači i može zvučati gotovo kao hrvatsko đ: cónyuge (bračni drug) /ˈkonʝuxe/, el yate (jahta) /el ˈʝate/, naglašeno ¡Yo! Zapis izgovora u svim slučajevima piše /ʝ/. U Argentini i Urugvaju ista slova zvuče kao hrvatsko š ili ž, pa llamo zvuči kao „šamo“; to je latinskoamerički izgovor i ovdje nije uzor. Stari glas za ll, /ʎ/, gotovo isti kao hrvatsko lj u ljubav, još se čuje kod nekih govornika u seoskim krajevima sjeverne Španjolske i u dijelovima Južne Amerike, ali ova aplikacija slijedi yeísmo.",
+					"Riječ y (i) samo je samoglasnik /i/, isto kao hrvatski veznik i: tú y yo (ti i ja) /tu i ʝo/. I na kraju riječi y je samoglasnik: to je kratko i kojim završava diftong, kao hrvatsko j u moj ili kraj, a zapis izgovora piše ga /j/: hoy (danas) /oj/, rey (kralj) /rej/, muy (vrlo) /muj/, estoy (jesam, nalazim se) /esˈtoj/.",
+					"Hrvatski govornici /ʝ/ lako izgovore kao obično j; razumjet će te, ali dodaj malo trenja. Veća je opasnost pisanje: ll nije dvostruko l kao u nekim stranim imenima, a nije ni hrvatsko lj, nego isti glas kao y. Paella je /paˈeʝa/, a ne „pa-el-la“ ni „pa-elja“, a calle uopće nema glasa l. Ni y na kraju riječi ne čitaj kao zaseban slog: muy je jedan slog, kao da piše muj."
+				],
+				"examples": [
+					{
+						"id": "sounds-ll-y-1",
+						"text": "la calle",
+						"reading": "/la ˈkaʝe/",
+						"translation": "ulica",
+						"focus": "calle",
+						"distractors": [
+							"caye",
+							"calye"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ll-y-2",
+						"text": "Me llamo Ana.",
+						"reading": "/me ˈʝamo ˈana/",
+						"translation": "Zovem se Ana.",
+						"focus": "llamo",
+						"distractors": [
+							"yamo",
+							"lamo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ll-y-3",
+						"text": "la playa",
+						"reading": "/la ˈplaʝa/",
+						"translation": "plaža",
+						"focus": "playa",
+						"distractors": [
+							"plaia",
+							"plalla"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ll-y-4",
+						"text": "Yo soy de Madrid.",
+						"reading": "/ʝo soj ðe maˈðɾið/",
+						"translation": "Ja sam iz Madrida.",
+						"focus": "Yo",
+						"distractors": [
+							"Llo",
+							"Io"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ll-y-5",
+						"text": "café y té",
+						"reading": "/kaˈfe i te/",
+						"translation": "kava i čaj",
+						"focus": "y",
+						"distractors": [
+							"i",
+							"e"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ll-y-6",
+						"text": "muy bien",
+						"reading": "/muj βjen/",
+						"translation": "vrlo dobro",
+						"focus": "muy",
+						"distractors": [
+							"mui",
+							"muí"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ll-y-7",
+						"text": "el rey",
+						"reading": "/el rej/",
+						"translation": "kralj",
+						"focus": "rey",
+						"distractors": [
+							"rei",
+							"rell"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ll-y-8",
+						"text": "la paella",
+						"reading": "/la paˈeʝa/",
+						"translation": "paella",
+						"focus": "paella",
+						"distractors": [
+							"paela",
+							"paeya"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "r i rr: kratki i titrajni r",
+			"lesson": {
+				"id": "sounds-r-rr",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "r i rr: jedan dodir i titranje",
+				"summary": "Španjolski ima dva glasa r: jedan brzi dodir jezika, kao u pero i caro, i titrajni, kotrljani r, kao u perro, carro i rosa. Razlika mijenja riječ, pa pero (ali) i perro (pas) ne smiju zvučati isto.",
+				"pattern": [
+					"jedan r između samoglasnika, iza suglasnika u istom slogu ili na kraju → /ɾ/: pero, caro, tres, hablar",
+					"rr te r na početku riječi ili iza n, l, s → titrajni /r/: perro, rosa, Enrique, alrededor",
+					"pero ≠ perro, caro ≠ carro, coro ≠ corro: kratki ili titrajni r mijenja riječ"
+				],
+				"body": [
+					"Kratki r, koji se piše /ɾ/, jedan je vrlo brz dodir vrha jezika o greben odmah iza gornjih zubi. Blizak je hrvatskom r između samoglasnika, kao u more ili bura, kad ga izgovoriš lagano, s jednim jedinim dodirom. Jedan r između samoglasnika, iza suglasnika u istom slogu (tres, otro, libro) i na kraju riječi kratki je r: pero (ali) /ˈpeɾo/, caro (skup) /ˈkaɾo/, tres (tri) /tɾes/, hablar (govoriti) /aˈβlaɾ/. Završni r uvijek se izgovara.",
+					"Titrajni r, koji se piše /r/, kotrljani je r: vrh jezika dva, tri ili više puta zatitra o greben iza zubi. Između samoglasnika piše se rr: perro (pas) /ˈpero/, carro (kolica, kola) /ˈkaro/. Jedan r na početku riječi ili iza n, l ili s također je titrajni: rosa (ruža) /ˈrosa/, la rosa /la ˈrosa/, Enrique /enˈrike/, alrededor (okolo) /alreðeˈðoɾ/, Israel /israˈel/. Dvostruko rr nikad se ne piše iza suglasnika ni na početku riječi.",
+					"Budući da dva glasa tvore različite riječi, vrijedi vježbati parove: pero (ali) i perro (pas), caro (skup) i carro (kolica; automobil je u Španjolskoj el coche), coro (zbor) i corro (krug ljudi). Reci Es caro, pero me gusta (Skupo je, ali mi se sviđa) s dva brza dodira, a El perro come (Pas jede) s dugim titranjem.",
+					"Hrvatsko r dobra je polazna točka: tvori se na istom mjestu, vrhom jezika, a ne grlom. Problem je duljina. Hrvatsko r obično ima samo jedan ili dva dodira, pa hrvatski govornici perro izgovore prekratko i ono tada zvuči kao pero. Za rr i za početno r pusti jezik da zatitra tri ili više puta, osjetno dulje nego u hrvatskom. Obrnuto, u pero i caro neka bude samo jedan lagan dodir. Završni r izgovaraj kao u hrvatskom, uvijek: bez njega hablar postaje habla (on ili ona govori). Ako ti titranje još ne ide, kreni od tr ili dr, kao u tres, i produlji ga."
+				],
+				"examples": [
+					{
+						"id": "sounds-r-rr-1",
+						"text": "Es caro, pero me gusta.",
+						"reading": "/es ˈkaɾo ˈpeɾo me ˈɣusta/",
+						"translation": "Skupo je, ali mi se sviđa.",
+						"focus": "pero",
+						"distractors": [
+							"perro",
+							"pelo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-r-rr-2",
+						"text": "El perro come.",
+						"reading": "/el ˈpero ˈkome/",
+						"translation": "Pas jede.",
+						"focus": "perro",
+						"distractors": [
+							"pero",
+							"perru"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-r-rr-3",
+						"text": "tres",
+						"reading": "/tɾes/",
+						"translation": "tri",
+						"focus": "tres",
+						"distractors": [
+							"tress",
+							"trez"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-r-rr-4",
+						"text": "la rosa",
+						"reading": "/la ˈrosa/",
+						"translation": "ruža",
+						"focus": "rosa",
+						"distractors": [
+							"rrosa",
+							"hrosa"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-r-rr-5",
+						"text": "Enrique",
+						"reading": "/enˈrike/",
+						"translation": "Enrique (muško ime)",
+						"focus": "Enrique",
+						"distractors": [
+							"Enrrique",
+							"Enrike"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-r-rr-6",
+						"text": "Quiero hablar.",
+						"reading": "/ˈkjeɾo aˈβlaɾ/",
+						"translation": "Želim razgovarati.",
+						"focus": "hablar",
+						"distractors": [
+							"habla",
+							"hablarr"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-r-rr-7",
+						"text": "Este coche es muy caro.",
+						"reading": "/ˈeste ˈkot͡ʃe es muj ˈkaɾo/",
+						"translation": "Ovaj auto je jako skup.",
+						"focus": "caro",
+						"distractors": [
+							"carro",
+							"karo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "ch, ñ, h i x",
+			"lesson": {
+				"id": "sounds-ch-n-h",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "ch, ñ, h i x",
+				"summary": "ch je uvijek jedan glas, blizak hrvatskom č, ñ je jedan glas gotovo isti kao hrvatsko nj, a h se nikad ne izgovara. Slovo x obično je /ks/, ispred suglasnika često samo /s/, a u riječi México jota.",
+				"pattern": [
+					"ch → /t͡ʃ/ (blizu č): chico, coche, mucho; ñ → /ɲ/ (kao nj): año, España, mañana",
+					"h se nikad ne čita: hola, hay, ahora, zanahoria (vrijedi samo u ch; posuđenica hámster ima jotu)",
+					"x → /ks/ između samoglasnika: taxi, examen; često /s/ ispred suglasnika: extranjero; /x/ u riječi México"
+				],
+				"body": [
+					"Skup ch jedan je glas, /t͡ʃ/, vrlo blizak hrvatskom č, ali malo mekši, negdje između hrvatskog č i ć: chico (dječak) /ˈt͡ʃiko/, coche (automobil) /ˈkot͡ʃe/, mucho (mnogo) /ˈmut͡ʃo/. Nikad nije š ni h. Slovo ñ također je jedan glas, /ɲ/, gotovo isti kao hrvatsko nj u riječima konj ili njiva: srednji dio jezika pritisne se uz nepce u jednom kratkom pokretu, a ne kao n iza kojeg slijedi j: año (godina) /ˈaɲo/, España /esˈpaɲa/, mañana (sutra, jutro) /maˈɲana/. Ne ispuštaj valovitu crticu iznad n: bez nje año postaje druga riječ koju ne želiš reći.",
+					"Slovo h nikad se ne izgovara: hola (bok, zdravo) /ˈola/, hay (ima, postoji) /aj/, ahora (sada) /aˈoɾa/, zanahoria (mrkva) /θanaˈoɾja/, hablar /aˈβlaɾ/. Vrijedi samo kao dio skupa ch, a nekoliko posuđenica, kao hámster, izgovara se s jotom. Budući da je h nijemo, hola i ola (val) zvuče isto, kao i hay i ay (jao).",
+					"Slovo x između samoglasnika izgovara se /ks/: taxi /ˈtaksi/, examen (ispit) /ekˈsamen/. Ispred suglasnika većina ljudi u Španjolskoj u svakodnevnom govoru izgovara samo /s/: extranjero (stran, inozemstvo) /estɾanˈxeɾo/, explicar (objasniti) /espliˈkaɾ/; u njegovanom govoru zadržava se /ks/, i oboje je ispravno. U imenima México, Texas i Oaxaca te u nekoliko drugih starih imena x je ostatak starog pisanja za jotu: México /ˈmexiko/, mexicano.",
+					"Hrvatski govornici najčešće izgovore h, jer je u hrvatskom h uvijek glas. U španjolskom hola, hoy (danas) i hablar (govoriti) počinju izravno samoglasnikom. Ñ ti neće biti teško, jer je to tvoje nj, ali ga ne smiješ zamijeniti običnim n: España tada postaje „Espana“, a año ona druga riječ. Ch izgovaraj kao č, nikad kao hrvatsko c ili h: chico počinje kao hrvatsko čovjek."
+				],
+				"examples": [
+					{
+						"id": "sounds-ch-n-h-1",
+						"text": "el coche",
+						"reading": "/el ˈkot͡ʃe/",
+						"translation": "auto",
+						"focus": "coche",
+						"distractors": [
+							"coce",
+							"cotche"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ch-n-h-2",
+						"text": "el año",
+						"reading": "/el ˈaɲo/",
+						"translation": "godina",
+						"focus": "año",
+						"distractors": [
+							"anio",
+							"anyo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ch-n-h-3",
+						"text": "España",
+						"reading": "/esˈpaɲa/",
+						"translation": "Španjolska",
+						"focus": "España",
+						"distractors": [
+							"Espana",
+							"Españia"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ch-n-h-4",
+						"text": "Hola, ¿qué tal?",
+						"reading": "/ˈola ke tal/",
+						"translation": "Bok, kako si?",
+						"focus": "Hola",
+						"distractors": [
+							"Ola",
+							"Jola"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ch-n-h-5",
+						"text": "Ahora no.",
+						"reading": "/aˈoɾa no/",
+						"translation": "Ne sada.",
+						"focus": "Ahora",
+						"distractors": [
+							"Aora",
+							"Ajora"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ch-n-h-6",
+						"text": "el taxi",
+						"reading": "/el ˈtaksi/",
+						"translation": "taksi",
+						"focus": "taxi",
+						"distractors": [
+							"tasi",
+							"taksi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ch-n-h-7",
+						"text": "Vivo en el extranjero.",
+						"reading": "/ˈbiβo en el estɾanˈxeɾo/",
+						"translation": "Živim u inozemstvu.",
+						"focus": "extranjero",
+						"distractors": [
+							"estranjero",
+							"extrangero"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ch-n-h-8",
+						"text": "México",
+						"reading": "/ˈmexiko/",
+						"translation": "Meksiko",
+						"focus": "México",
+						"distractors": [
+							"Mexico",
+							"Méksico"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "Diftonzi i zijev",
+			"lesson": {
+				"id": "sounds-diphthongs",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Diftonzi i zijev: jedan slog ili dva",
+				"summary": "Slabi samoglasnici i i u spajaju se s jakim samoglasnikom u jedan slog, kao u bueno, tiene i aire. Dva jaka samoglasnika ostaju u odvojenim slogovima, kao u leer, a naglasni znak na i ili u također razdvaja par: día, país, Raúl.",
+				"pattern": [
+					"i ili u uz a, e, o, ili i i u zajedno → jedan slog: bueno, tiene, aire, ciudad, hoy",
+					"dva jaka samoglasnika (a, e, o) → dva sloga: le-er, ma-es-tro, pa-se-o",
+					"naglasni znak na i ili u razdvaja par: dí-a, pa-ís, rí-o, ba-úl; Ra-úl, ali cau-sa"
+				],
+				"body": [
+					"Španjolski ima tri jaka samoglasnika, a, e i o, i dva slaba, i i u. Kad slab samoglasnik stoji uz jak, ili kad i i u stoje zajedno, stapaju se u jedan slog, diftong. Slab samoglasnik tada postaje kratak prijelazni glas, koji zapis izgovora piše /j/ (kao hrvatsko j u ja) i /w/ (vrlo kratko u koje odmah klizi u sljedeći samoglasnik; hrvatski ga nema kao zaseban glas): bueno (dobar) /ˈbweno/, tiene (on ili ona ima) /ˈtjene/, aire (zrak) /ˈajɾe/, ciudad (grad) /θjuˈðað/, causa (uzrok) /ˈkawsa/, seis (šest) /sejs/, euro /ˈewɾo/, hoy (danas) /oj/. Diftong se za pravila naglaska broji kao jedan slog: bueno ima dva sloga, bue-no. Neki glagolski oblici čak stavljaju tri samoglasnika u jedan slog, kao estudiáis (vi učite, studirate) /estuˈðjajs/.",
+					"Unutar riječi, u pomnom izgovoru, dva jaka samoglasnika ne stapaju se: svaki zadržava svoj slog i svoj puni glas (u brzom govoru, i preko granice riječi, mogu se stopiti, kao što pokazuje lekcija o povezivanju). Leer (čitati) je le-er /leˈeɾ/, maestro (učitelj) je ma-es-tro /maˈestɾo/, paseo (šetnja) je pa-se-o /paˈseo/, a teatro (kazalište) je te-a-tro.",
+					"Naglasni znak na slabom samoglasniku razbija diftong: i ili u postaje pun, naglašen samoglasnik u vlastitom slogu. Día (dan) je dí-a /ˈdia/, país (zemlja) je pa-ís /paˈis/, río (rijeka) /ˈrio/, frío (hladno) /ˈfɾio/, baúl (škrinja) /baˈul/, tenía (imao sam, imao je) te-ní-a /teˈnia/. Taj se znak piše i ondje gdje ga obična pravila ne bi tražila, jer pokazuje da su samoglasnici razdvojeni. Usporedi Raúl, dva sloga s naglaskom na u /raˈul/, i causa, u kojoj je au jedan slog /ˈkawsa/.",
+					"Hrvatski govornici španjolske diftonge lako razvuku u dva sloga, pa bueno zvuči kao „bu-e-no“, tiene kao „ti-e-ne“, a causa kao „ka-u-sa“. To je jedan brz prijelaz u jednom slogu: /ˈbweno/, /ˈtjene/, /ˈkawsa/. Pazi i na suprotnu pogrešku: bueno ne smije postati „bono“, jer se kratko u mora čuti. Dobra je strana to što, kao i u hrvatskom, svako slovo zadržava svoj glas: u seis iza s dolazi jasno e, a za njim kratko j, kao u hrvatskom hej, a euro je e iza kojeg slijedi kratko u. Kod parova sa znakom, kao día i país, naprotiv, oba samoglasnika izgovori punim glasom, svaki u svom slogu."
+				],
+				"examples": [
+					{
+						"id": "sounds-diphthongs-1",
+						"text": "muy bueno",
+						"reading": "/muj ˈβweno/",
+						"translation": "jako dobro",
+						"focus": "bueno",
+						"distractors": [
+							"bweno",
+							"buweno"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-diphthongs-2",
+						"text": "Tiene seis años.",
+						"reading": "/ˈtjene sejs ˈaɲos/",
+						"translation": "Ima šest godina.",
+						"focus": "seis",
+						"distractors": [
+							"sais",
+							"seys"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-diphthongs-3",
+						"text": "el euro",
+						"reading": "/el ˈewɾo/",
+						"translation": "euro",
+						"focus": "euro",
+						"distractors": [
+							"oiro",
+							"euró"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-diphthongs-4",
+						"text": "el día",
+						"reading": "/el ˈdia/",
+						"translation": "dan",
+						"focus": "día",
+						"distractors": [
+							"dia",
+							"diá"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-diphthongs-5",
+						"text": "el país",
+						"reading": "/el paˈis/",
+						"translation": "zemlja",
+						"focus": "país",
+						"distractors": [
+							"pais",
+							"páis"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-diphthongs-6",
+						"text": "la ciudad",
+						"reading": "/la θjuˈðað/",
+						"translation": "grad",
+						"focus": "ciudad",
+						"distractors": [
+							"siudad",
+							"ciudád"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-diphthongs-7",
+						"text": "Raúl",
+						"reading": "/raˈul/",
+						"translation": "Raúl (muško ime)",
+						"focus": "Raúl",
+						"distractors": [
+							"Raul",
+							"Rául"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-diphthongs-8",
+						"text": "Quiero leer.",
+						"reading": "/ˈkjeɾo leˈeɾ/",
+						"translation": "Želim čitati.",
+						"focus": "leer",
+						"distractors": [
+							"ler",
+							"lér"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 10,
+			"label": "Povezivanje riječi u govoru",
+			"lesson": {
+				"id": "sounds-linking",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Povezivanje riječi u govoru",
+				"summary": "U španjolskom riječi jedne fraze teku jedna u drugu. Završni suglasnik spaja se sa samoglasnikom sljedeće riječi, samoglasnici se stapaju ili klize preko granice riječi, n prelazi u m ispred b, p i m, a meki b, d i g javljaju se i preko granica riječi.",
+				"pattern": [
+					"završni suglasnik + samoglasnik → jedan slog: los amigos (lo-sa-mi-gos), el agua, un euro",
+					"isti se samoglasnici stapaju, različiti klize: la amiga, de España; mi amigo, todo el día",
+					"n → /m/ ispred b, v, p, m: un poco, en Barcelona; meki /β ð ɣ/ iza samoglasnika: la boca, mi dedo"
+				],
+				"body": [
+					"U španjolskom riječi jedne fraze teku jedna u drugu bez prekida, kao da je fraza jedna duga riječ. Suglasnik na kraju riječi spaja se sa samoglasnikom na početku sljedeće: los amigos (prijatelji) /los‿aˈmiɣos/ zvuči kao lo-sa-mi-gos, el agua kao e-la-gua, un euro kao u-neu-ro. Zapis izgovora označava tu vezu znakom ‿. Hrvatski govornici, osobito kad govore polako i pažljivo, ponekad prije riječi koja počinje samoglasnikom naprave kratku stanku ili lagan prekid u grlu. U španjolskom to zvuči isprekidano i strano: pusti suglasnik da izravno sklizne u samoglasnik.",
+					"I samoglasnici se povezuju. Dva ista samoglasnika na granici riječi stapaju se u jedan, malo dulji: la amiga (prijateljica) /la‿aˈmiɣa/ zvuči gotovo kao „lamiga“, a de España /de‿esˈpaɲa/ kao „des-pa-nja“. Dva različita samoglasnika klize u jedan slog, slično kao u diftongu: mi amigo (moj prijatelj) /mi‿aˈmiɣo/, todo el día (cijeli dan) /ˈtoðo‿el ˈdia/, što zvuči kao to-doel-dí-a.",
+					"Pravila za b, v, d i g vrijede preko granice riječi jednako kao unutar riječi. Iza samoglasnika ti su glasovi meki: la boca (usta) /la ˈβoka/, mi dedo (moj prst) /mi ˈðeðo/, la gata (mačka) /la ˈɣata/. Iza n su tvrdi, a d je tvrdo i iza l: un dedo /un ˈdeðo/, el dedo /el ˈdeðo/, un gato /un ˈɡato/.",
+					"I n se mijenja prema sljedećem glasu. Ispred b, v, p i m postaje /m/, iako se piše n: un poco (malo) /um ˈpoko/, en Barcelona /em baɾθeˈlona/, un vaso /um ˈbaso/, con Pedro /kom ˈpeðɾo/. To ti je poznato iz hrvatskog, gdje se u govoru jedanput izgovara kao jedamput. Ispred /k/ u ca, co, cu i qu te ispred g i j pomiče se u stražnji dio usta, kao n u hrvatskom banka: tengo (imam), cinco (pet), un gato; zapis izgovora piše ga n. Te se promjene događaju same od sebe kad govoriš tečno, pa im se nemoj opirati."
+				],
+				"examples": [
+					{
+						"id": "sounds-linking-1",
+						"text": "los amigos",
+						"reading": "/los‿aˈmiɣos/",
+						"translation": "prijatelji",
+						"focus": "amigos",
+						"distractors": [
+							"amigo",
+							"hamigos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-linking-2",
+						"text": "Soy de España.",
+						"reading": "/soj ðe‿esˈpaɲa/",
+						"translation": "Ja sam iz Španjolske.",
+						"focus": "de",
+						"distractors": [
+							"del",
+							"d'"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-linking-3",
+						"text": "mi amigo",
+						"reading": "/mi‿aˈmiɣo/",
+						"translation": "moj prijatelj",
+						"focus": "amigo",
+						"distractors": [
+							"amigos",
+							"hamigo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-linking-4",
+						"text": "todo el día",
+						"reading": "/ˈtoðo‿el ˈdia/",
+						"translation": "cijeli dan",
+						"focus": "día",
+						"distractors": [
+							"dia",
+							"días"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-linking-5",
+						"text": "un poco",
+						"reading": "/um ˈpoko/",
+						"translation": "malo",
+						"focus": "un",
+						"distractors": [
+							"um",
+							"uno"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-linking-6",
+						"text": "Vivo en Barcelona.",
+						"reading": "/ˈbiβo em baɾθeˈlona/",
+						"translation": "Živim u Barceloni.",
+						"focus": "en",
+						"distractors": [
+							"em",
+							"a"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-linking-7",
+						"text": "Me duele el dedo.",
+						"reading": "/me ˈðwele‿el ˈdeðo/",
+						"translation": "Boli me prst.",
+						"focus": "dedo",
+						"distractors": [
+							"dedos",
+							"deddo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-linking-8",
+						"text": "la boca",
+						"reading": "/la ˈβoka/",
+						"translation": "usta",
+						"focus": "boca",
+						"distractors": [
+							"voca",
+							"boka"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 11,
+			"label": "Intonacija izjava i pitanja",
+			"lesson": {
+				"id": "sounds-intonation",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Intonacija: izjave i pitanja",
+				"summary": "Izjave i pitanja s upitnom riječi padaju na kraju; pitanja na koja se odgovara s da ili ne rastu i često imaju iste riječi kao izjava. Pisani španjolski pitanje otvara znakom ¿, a usklik znakom ¡, a u Španjolskoj mnoge rečenice završavaju s ¿verdad?, ¿no? ili ¿vale?",
+				"pattern": [
+					"izjave i pitanja s upitnom riječi padaju na kraju: Tienes hambre. ¿Dónde vives?",
+					"da/ne pitanja rastu na kraju, često s redom riječi izjave: ¿Tienes hambre?",
+					"¿ ? i ¡ ! otvaraju i zatvaraju; ¿verdad?, ¿no? rastu; ¿vale? zatvara prijedlog, raste malo ili pada"
+				],
+				"body": [
+					"Španjolska izjava na kraju pada: Tienes hambre (Gladan si), a glas se spušta na ham-bre. Pada i pitanje s upitnom riječi: ¿Dónde vives? (Gdje živiš?), ¿Cómo te llamas? (Kako se zoveš?). Upitna riječ nosi najviši ton, a glas se od nje spušta. To je slično hrvatskom Gdje živiš?, pa se ovdje možeš osloniti na svoj osjećaj. Nemoj samo podizati glas na kraju: u španjolskom to zvuči začuđeno ili kao da pitanje ponavljaš.",
+					"Pitanje na koje se odgovara s da ili ne često ima potpuno iste riječi kao izjava i samo ga melodija čini pitanjem: glas se malo spusti na posljednjem naglašenom slogu, a zatim raste do kraja. Tienes hambre pada; ¿Tienes hambre? (Jesi li gladan?) ide nisko na ham- i gore na -bre. Španjolskom ne treba čestica li ni je li, a ni promjena reda riječi: ¿Vives en Madrid? (Živiš li u Madridu?) samo je izjava Vives en Madrid izgovorena s podizanjem glasa na kraju. Hrvatski govornici traže riječ koja bi odgovarala našem li; u španjolskom sav posao obavlja melodija, kao kad u razgovoru kažeš Živiš u Madridu? s upitnom intonacijom. Gramatika upitnih riječi dolazi u lekciji A1 o pitanjima.",
+					"U pisanju pitanje počinje znakom ¿ i završava znakom ?, a usklik počinje znakom ¡ i završava znakom !: ¡Qué bien! (Super!). Hrvatski nema obrnutih znakova, pa ih je lako zaboraviti. Početni znak stoji ondje gdje pitanje ili usklik počinje, pa i usred rečenice: Y tú, ¿de dónde eres? (A ti, odakle si?).",
+					"U Španjolskoj se izjavi često dodaje kratak dodatak. ¿Verdad? i ¿no? traže od slušatelja potvrdu, kao hrvatsko zar ne? ili je li tako?, i rastu: Eres de Madrid, ¿verdad? (Ti si iz Madrida, zar ne?), Hace frío, ¿no? (Hladno je, ne?). ¿Vale? (U redu? Može?) zatvara prijedlog ili uputu; budući da očekuje da, raste tek malo ili čak pada, za razliku od pravog pitanja: Quedamos a las ocho, ¿vale? (Nađemo se u osam, može?). Odgovor, samo Vale, pada. Vale je vrlo tipičan za Španjolsku; u Latinskoj Americi rijedak je, pa ljudi umjesto njega kažu ¿está bien? ili ¿ok?"
+				],
+				"examples": [
+					{
+						"id": "sounds-intonation-1",
+						"text": "¿Dónde vives?",
+						"reading": "/ˈdonde ˈβiβes/",
+						"translation": "Gdje živiš?",
+						"focus": "Dónde",
+						"distractors": [
+							"Donde",
+							"Adónde"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-intonation-2",
+						"text": "¿Tienes hambre?",
+						"reading": "/ˈtjenes ˈambɾe/",
+						"translation": "Jesi li gladan?",
+						"focus": "hambre",
+						"distractors": [
+							"hambres",
+							"ambre"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-intonation-3",
+						"text": "Tienes hambre.",
+						"reading": "/ˈtjenes ˈambɾe/",
+						"translation": "Gladan si.",
+						"focus": "hambre",
+						"distractors": [
+							"hanbre",
+							"hambres"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-intonation-4",
+						"text": "¿Vives en Madrid?",
+						"reading": "/ˈbiβes em maˈðɾið/",
+						"translation": "Živiš li u Madridu?",
+						"focus": "Vives",
+						"distractors": [
+							"Bives",
+							"Vivis"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-intonation-5",
+						"text": "Eres de Madrid, ¿verdad?",
+						"reading": "/ˈeɾes ðe maˈðɾið beɾˈðað/",
+						"translation": "Ti si iz Madrida, zar ne?",
+						"focus": "verdad",
+						"distractors": [
+							"verdat",
+							"berdad"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-intonation-6",
+						"text": "Hace frío, ¿no?",
+						"reading": "/ˈaθe ˈfɾio no/",
+						"translation": "Hladno je, ne?",
+						"focus": "no",
+						"distractors": [
+							"ni",
+							"non"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-intonation-7",
+						"text": "Quedamos a las ocho, ¿vale?",
+						"reading": "/keˈðamos a las ˈot͡ʃo ˈbale/",
+						"translation": "Nađemo se u osam, može?",
+						"focus": "vale",
+						"distractors": [
+							"bale",
+							"valle"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-intonation-8",
+						"text": "¡Qué bien!",
+						"reading": "/ke βjen/",
+						"translation": "Super!",
+						"focus": "bien",
+						"distractors": [
+							"vien",
+							"bién"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		}
+	]
+}

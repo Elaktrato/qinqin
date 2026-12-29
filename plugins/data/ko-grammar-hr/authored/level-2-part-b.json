@@ -1,0 +1,1308 @@
+{
+ "level": {
+  "id": "level-2"
+ },
+ "rows": [
+  {
+   "row": 14,
+   "label": "If: -(으)면",
+   "lesson": {
+    "id": "l2-myeon",
+    "level": "level-2",
+    "title": "Ako i kad: -(으)면",
+    "summary": "Osnova + -(으)면 znači „ako“ ili „kad god“: 비가 오면 집에 있어요 (Ako pada kiša, ostajem kod kuće). Iza samoglasnika ili ㄹ dolazi -면, iza ostalih suglasnika -으면.",
+    "pattern": [
+     "osnova (samoglasnik/ㄹ) + 면: 가면, 살면, 바쁘면",
+     "osnova (suglasnik) + 으면: 먹으면, 있으면",
+     "imenica na suglasnik + 이면 / na samoglasnik + 면: 학생이면, 친구면"
+    ],
+    "body": [
+     "-(으)면 izriče uvjet: 시간이 있으면 같이 가요 (Ako imate vremena, idemo zajedno), 이 버튼을 누르면 문이 열려요 (Ako pritisnete ovaj gumb, vrata se otvore). Služi i za „kad god“ kod navika: 피곤하면 커피를 마셔요 (Kad sam umoran, pijem kavu). Osnove na ㄹ samo dobivaju -면 (만들면, 알면).",
+     "Za zamišljeni ili prošli uvjet dodaje se prošlo vrijeme: 돈이 많았으면 좋겠어요 (Kad bih barem imao puno novca). Izraz -(으)면 좋겠어요 vrlo je čest način da se izrazi želja: 내일 날씨가 좋으면 좋겠어요 (Nadam se da će sutra biti lijepo vrijeme). U govoru se na početak rečenice često stavlja 만약 (ako), da uvjet bude jasniji: 만약 늦으면 전화하세요."
+    ],
+    "examples": [
+     {
+      "id": "l2-myeon-1",
+      "text": "시간이 있으면 같이 가요.",
+      "reading": "시가니 이쓰면 가치 가요.",
+      "translation": "Ako imate vremena, idemo zajedno.",
+      "focus": "있으면",
+      "distractors": [
+       "있면",
+       "있어서"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-myeon-2",
+      "text": "비가 오면 집에 있어요.",
+      "reading": "비가 오면 지베 이써요.",
+      "translation": "Ako pada kiša, ostajem kod kuće.",
+      "focus": "오면",
+      "distractors": [
+       "오으면",
+       "와면"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-myeon-3",
+      "text": "피곤하면 커피를 마셔요.",
+      "translation": "Kad sam umoran, pijem kavu.",
+      "focus": "피곤하면",
+      "distractors": [
+       "피곤해면",
+       "피곤하으면"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-myeon-4",
+      "text": "내일 날씨가 좋으면 좋겠어요.",
+      "reading": "내일 날씨가 조으면 조케써요.",
+      "translation": "Nadam se da će sutra biti lijepo vrijeme.",
+      "focus": "좋으면",
+      "distractors": [
+       "좋면",
+       "좋아서"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-myeon-5",
+      "text": "이 문제를 알면 말해 주세요.",
+      "translation": "Ako znate odgovor na ovo pitanje, molim Vas, recite mi.",
+      "focus": "알면",
+      "distractors": [
+       "알으면",
+       "아면"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "-으면"
+    ]
+   }
+  },
+  {
+   "row": 15,
+   "label": "Can: -(으)ㄹ 수 있다",
+   "lesson": {
+    "id": "l2-l-su-itda",
+    "level": "level-2",
+    "title": "Moći i ne moći: -(으)ㄹ 수 있어요/없어요",
+    "summary": "Osnova + -(으)ㄹ 수 있어요 znači „mogu“, a -(으)ㄹ 수 없어요 „ne mogu“: 한국어를 읽을 수 있어요 (Mogu čitati korejski). Izriče i sposobnost i mogućnost.",
+    "pattern": [
+     "osnova (samoglasnik) + ㄹ 수 있어요: 갈 수 있어요",
+     "osnova (suglasnik) + 을 수 있어요: 먹을 수 있어요",
+     "osnove na ㄹ: 만들다 → 만들 수 있어요"
+    ],
+    "body": [
+     "수 znači „način, sredstvo“, pa -(으)ㄹ 수 있다 doslovno znači „postoji način da se to učini“: 저는 운전할 수 있어요 (Mogu voziti), 여기에서 사진을 찍을 수 있어요? (Mogu li ovdje fotografirati?). Niječni je oblik -(으)ㄹ 수 없다: 지금은 갈 수 없어요 (Sada ne mogu ići). Vrijeme se izriče preko 있다/없다: 할 수 있었어요 (Mogao sam, uspio sam).",
+     "U svakodnevnom govoru za jednostavnu nemogućnost često je prirodniji kratki 못 + glagol (못 가요), dok -(으)ㄹ 수 없다 zvuči odlučnije i često se odnosi na pravila ili okolnosti. Za vještinu koju si naučio upotrebljava se i -(으)ㄹ 줄 알다: 수영할 줄 알아요 (Znam plivati). To je slično hrvatskoj razlici između „mogu plivati“ i „znam plivati“. Izgovor je napet: 갈 수 (izgovara se 갈 쑤)."
+    ],
+    "examples": [
+     {
+      "id": "l2-l-su-itda-1",
+      "text": "저는 한국어를 읽을 수 있어요.",
+      "reading": "저는 한구거를 일글 쑤 이써요.",
+      "translation": "Mogu čitati korejski.",
+      "focus": "읽을",
+      "distractors": [
+       "읽ㄹ",
+       "읽는"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-l-su-itda-2",
+      "text": "지금은 갈 수 없어요.",
+      "reading": "지그믄 갈 쑤 업써요.",
+      "translation": "Sada ne mogu ići.",
+      "focus": "없어요",
+      "distractors": [
+       "아니에요",
+       "못해요요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-l-su-itda-3",
+      "text": "여기에서 사진을 찍을 수 있어요?",
+      "reading": "여기에서 사지늘 찌글 쑤 이써요?",
+      "translation": "Mogu li ovdje fotografirati?",
+      "focus": "찍을",
+      "distractors": [
+       "찍는",
+       "찍ㄹ"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-l-su-itda-4",
+      "text": "저는 김치를 만들 수 있어요.",
+      "reading": "저는 김치를 만들 쑤 이써요.",
+      "translation": "Mogu napraviti kimchi.",
+      "focus": "만들",
+      "distractors": [
+       "만들을",
+       "만드는"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-l-su-itda-5",
+      "text": "저는 수영할 줄 알아요.",
+      "reading": "저는 수영할 쭐 아라요.",
+      "translation": "Znam plivati.",
+      "focus": "줄",
+      "distractors": [
+       "수",
+       "것"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 16,
+   "label": "Must: -아야/어야 하다",
+   "lesson": {
+    "id": "l2-aya-hada",
+    "level": "level-2",
+    "title": "Morati: -아야/-어야 해요",
+    "summary": "Osnova + -아야/-어야 해요 (ili 돼요) znači „moram, trebam“: 일찍 일어나야 해요 (Moram rano ustati). Tvori se od oblika na -아/-어 i nastavka 야.",
+    "pattern": [
+     "osnove s ㅏ/ㅗ + 아야 해요: 가야 해요, 봐야 해요",
+     "ostale osnove + 어야 해요: 먹어야 해요; 하다 → 해야 해요",
+     "해요 ili 돼요: 가야 돼요 (u govoru)"
+    ],
+    "body": [
+     "Uzmi oblik glagola na -아/-어 (가, 먹어, 해), dodaj 야, a zatim 하다 ili 되다: 내일 시험이 있어서 공부해야 해요 (Sutra imam ispit, pa moram učiti), 약을 먹어야 돼요 (Moram uzeti lijek). 해요 i 돼요 ovdje znače isto; 돼요 je u govoru vrlo čest. Prošlo je vrijeme -아야/어야 했어요 (morao sam).",
+     "Za „ne moram“ korejski kaže „i ako ne učiniš, u redu je“: -지 않아도 돼요 ili 안 -아도 돼요: 오늘은 안 와도 돼요 (Danas ne morate doći). Za „ne smiješ“ upotrebljava se -(으)면 안 돼요: 여기에서 담배를 피우면 안 돼요 (Ovdje ne smijete pušiti). Korejski dakle ne niječe jednostavno -아야/-어야 해요, nego za „ne moram“ i „ne smiješ“ ima dva posebna izraza; ni u hrvatskom se „ne smiješ“ ne izriče nijekanjem glagola „morati“ („ne moraš“ znači nešto drugo)."
+    ],
+    "examples": [
+     {
+      "id": "l2-aya-hada-1",
+      "text": "내일 일찍 일어나야 해요.",
+      "reading": "내일 일찌기러나야 해요.",
+      "translation": "Sutra moram rano ustati.",
+      "focus": "일어나야",
+      "distractors": [
+       "일어나아야",
+       "일어나서"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-aya-hada-2",
+      "text": "약을 먹어야 돼요.",
+      "reading": "야글 머거야 돼요.",
+      "translation": "Moram uzeti lijek.",
+      "focus": "먹어야",
+      "distractors": [
+       "먹아야",
+       "먹으야"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-aya-hada-3",
+      "text": "시험이 있어서 공부해야 해요.",
+      "reading": "시허미 이써서 공부해야 해요.",
+      "translation": "Imam ispit, pa moram učiti.",
+      "focus": "공부해야",
+      "distractors": [
+       "공부하야",
+       "공부해서"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-aya-hada-4",
+      "text": "오늘은 안 와도 돼요.",
+      "reading": "오느른 안 와도 돼요.",
+      "translation": "Danas ne morate doći.",
+      "focus": "와도",
+      "distractors": [
+       "와야",
+       "오면"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-aya-hada-5",
+      "text": "여기에서 담배를 피우면 안 돼요.",
+      "translation": "Ovdje ne smijete pušiti.",
+      "focus": "피우면",
+      "distractors": [
+       "피워야",
+       "피워도"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "-어야"
+    ]
+   }
+  },
+  {
+   "row": 17,
+   "label": "Try: -아/어 보다",
+   "lesson": {
+    "id": "l2-a-boda",
+    "level": "level-2",
+    "title": "Probati nešto: -아/-어 보다",
+    "summary": "Oblik na -아/-어 + 보다 znači „probati nešto učiniti“, a u prošlom vremenu „već sam to radio“: 이거 먹어 보세요 (Probajte ovo), 한국에 가 봤어요 (Bio sam u Koreji).",
+    "pattern": [
+     "-아/어 보세요: probajte (pristojna preporuka)",
+     "-아/어 봤어요: probao sam, bio sam",
+     "-아/어 보고 싶어요: htio bih probati"
+    ],
+    "body": [
+     "보다 (vidjeti) iza oblika na -아/-어 nekog drugog glagola znači učiniti nešto da vidiš kako je: 이 옷을 입어 보세요 (Isprobajte ovu odjeću), 한번 해 볼게요 (Probat ću). -아/어 보세요 uobičajena je ljubazna preporuka u trgovinama i prema svakome s kim razgovaraš pristojno.",
+     "U prošlom vremenu govori o iskustvu: 김치를 먹어 봤어요? (Jeste li ikad jeli kimchi?) – 네, 먹어 봤어요. Uz 가다 i 오다 oblici su 가 보다 i 와 보다: 제주도에 가 봤어요 (Bio sam na Jejuu). Za „nikad nisam“ upotrebljava se 안 -아/어 봤어요 ili -아/어 본 적이 없어요 (u jednoj od sljedećih lekcija)."
+    ],
+    "examples": [
+     {
+      "id": "l2-a-boda-1",
+      "text": "이 옷을 입어 보세요.",
+      "reading": "이 오슬 이버 보세요.",
+      "translation": "Isprobajte ovu odjeću.",
+      "focus": "입어",
+      "distractors": [
+       "입고",
+       "입은"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-a-boda-2",
+      "text": "김치를 먹어 봤어요?",
+      "reading": "김치를 머거 봐써요?",
+      "translation": "Jeste li ikad jeli kimchi?",
+      "focus": "봤어요",
+      "distractors": [
+       "봐요었",
+       "보았다요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-a-boda-3",
+      "text": "제주도에 가 봤어요.",
+      "reading": "제주도에 가 봐써요.",
+      "translation": "Bio sam na otoku Jeju.",
+      "focus": "가",
+      "distractors": [
+       "가아",
+       "가고"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-a-boda-4",
+      "text": "한번 해 볼게요.",
+      "reading": "한번 해 볼께요.",
+      "translation": "Probat ću.",
+      "focus": "해",
+      "distractors": [
+       "하",
+       "하고"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-a-boda-5",
+      "text": "한복을 입어 보고 싶어요.",
+      "reading": "한보글 이버 보고 시퍼요.",
+      "translation": "Htio bih isprobati hanbok.",
+      "focus": "보고",
+      "distractors": [
+       "봐",
+       "보는"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 18,
+   "label": "Progressive: -고 있다",
+   "lesson": {
+    "id": "l2-go-itda",
+    "level": "level-2",
+    "title": "Upravo radim: -고 있어요",
+    "summary": "Osnova + -고 있어요 kaže da radnja upravo traje: 지금 밥을 먹고 있어요 (Upravo jedem). Opisuje i dulje aktivnosti koje traju, poput posla i studija.",
+    "pattern": [
+     "osnova + 고 있어요: 자고 있어요, 비가 오고 있어요",
+     "prošlo vrijeme: 공부하고 있었어요 (učio sam)",
+     "počasni oblik: 하고 계세요"
+    ],
+    "body": [
+     "Obični prezent 먹어요 već može značiti „upravo jedem“, ali -고 있다 naglašava da je radnja u tijeku: 동생은 지금 자고 있어요 (Mlađi brat sada spava), 무엇을 하고 있어요? (Što radite?). Opisuje i dulju situaciju koja traje: 요즘 한국어를 배우고 있어요 (Ovih dana učim korejski).",
+     "U prošlom vremenu daje pozadinu za neki drugi događaj: 전화가 왔을 때 샤워하고 있었어요 (Tuširao sam se kad je zazvonio telefon). Slično je hrvatskom nesvršenom vidu u rečenici „Tuširao sam se kad…“. Za stariju osobu upotrebljava se 계시다: 할머니는 주무시고 계세요. Uz glagole nošenja odjeće i dodataka -고 있다 opisuje što netko nosi: 안경을 쓰고 있어요 (Nosi naočale)."
+    ],
+    "examples": [
+     {
+      "id": "l2-go-itda-1",
+      "text": "지금 밥을 먹고 있어요.",
+      "reading": "지금 바블 먹꼬 이써요.",
+      "translation": "Upravo jedem.",
+      "focus": "먹고",
+      "distractors": [
+       "먹어",
+       "먹는"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-go-itda-2",
+      "text": "동생은 자고 있어요.",
+      "reading": "동생은 자고 이써요.",
+      "translation": "Mlađi brat spava.",
+      "focus": "있어요",
+      "distractors": [
+       "이에요",
+       "해요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-go-itda-3",
+      "text": "요즘 한국어를 배우고 있어요.",
+      "reading": "요즘 한구거를 배우고 이써요.",
+      "translation": "Ovih dana učim korejski.",
+      "focus": "배우고",
+      "distractors": [
+       "배워",
+       "배운"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-go-itda-4",
+      "text": "전화가 왔을 때 샤워하고 있었어요.",
+      "reading": "전화가 와쓸 때 샤워하고 이써써요.",
+      "translation": "Tuširao sam se kad je zazvonio telefon.",
+      "focus": "있었어요",
+      "distractors": [
+       "있어요었",
+       "이었어요"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-go-itda-5",
+      "text": "할머니는 주무시고 계세요.",
+      "translation": "Baka spava.",
+      "focus": "계세요",
+      "distractors": [
+       "있어요세",
+       "있으세요"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 19,
+   "label": "Honorific -(으)시-",
+   "lesson": {
+    "id": "l2-honorific-si",
+    "level": "level-2",
+    "title": "Iskazivanje poštovanja: počasni umetak -(으)시-",
+    "summary": "-(으)시- iza osnove iskazuje poštovanje prema osobi koja vrši radnju, npr. učitelju, roditelju ili kupcu: 선생님이 오세요 (Učitelj dolazi). Iza samoglasnika je -시-, iza suglasnika -으시-.",
+    "pattern": [
+     "prezent: 가세요, 읽으세요 (-(으)시 + 어요)",
+     "prošlo vrijeme: 가셨어요, 읽으셨어요",
+     "formalno: 가십니다, 계십니다"
+    ],
+    "body": [
+     "Korejski iskazuje poštovanje prema subjektu unutar samog glagola. Iza osnove koja završava samoglasnikom dodaje se -시-, a iza suglasnika -으시-: 아버지가 신문을 읽으세요 (Otac čita novine), 사장님이 어제 오셨어요 (Direktor je došao jučer). U stilu 해요 -시 + 어요 stapa se u -세요, prošlo je vrijeme -셨어요, a formalni oblik -십니다. Nikad ga ne upotrebljavaj za sebe.",
+     "Počasni oblik ide uz osobu o kojoj se govori, a ne uz sugovornika: upotrebljavaš ga kad govoriš o svom učitelju čak i kad razgovaraš s prijateljem. Po tome se razlikuje od hrvatskog persiranja, gdje se Vi odnosi na sugovornika. Osnove na ㄹ gube ㄹ: 사시다 (živjeti, počasno), 아세요 (znate). I pristojna pitanja o sugovorniku upotrebljavaju taj oblik: 어디 사세요? (Gdje živite?), 뭐 하세요? (Čime se bavite?). Neki glagoli umjesto toga imaju vlastite počasne riječi (sljedeća lekcija)."
+    ],
+    "examples": [
+     {
+      "id": "l2-honorific-si-1",
+      "text": "아버지가 신문을 읽으세요.",
+      "reading": "아버지가 신무늘 일그세요.",
+      "translation": "Otac čita novine.",
+      "focus": "읽으세요",
+      "distractors": [
+       "읽세요",
+       "읽어요세"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-honorific-si-2",
+      "text": "사장님이 어제 오셨어요.",
+      "reading": "사장니미 어제 오셔써요.",
+      "translation": "Direktor je došao jučer.",
+      "focus": "오셨어요",
+      "distractors": [
+       "오시었어요요",
+       "왔으셨어요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-honorific-si-3",
+      "text": "어디 사세요?",
+      "translation": "Gdje živite?",
+      "focus": "사세요",
+      "distractors": [
+       "살으세요",
+       "살세요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-honorific-si-4",
+      "text": "선생님은 지금 수업 중이십니다.",
+      "reading": "선생니믄 지금 수업 쭝이심니다.",
+      "translation": "Učitelj je sada na nastavi.",
+      "focus": "중이십니다",
+      "distractors": [
+       "중입니다시",
+       "중이세요습"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-honorific-si-5",
+      "text": "저는 학생이에요.",
+      "reading": "저는 학쌩이에요.",
+      "translation": "Ja sam student.",
+      "focus": "학생이에요",
+      "distractors": [
+       "학생이세요",
+       "학생이십니다"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 20,
+   "label": "Honorific words",
+   "lesson": {
+    "id": "l2-honorific-words",
+    "level": "level-2",
+    "title": "Posebne počasne riječi: 께서, 드시다, 계시다, 주무시다",
+    "summary": "Neki glagoli, imenice i čestice imaju vlastite počasne oblike: 먹다 → 드시다, 있다 → 계시다, 자다 → 주무시다, 이/가 → 께서, 집 → 댁, 나이 → 연세, 이름 → 성함.",
+    "pattern": [
+     "glagoli: 드시다 (jesti), 계시다 (biti, boraviti), 주무시다 (spavati), 말씀하시다",
+     "čestice: 께서 (subjekt), 께 (komu)",
+     "imenice: 댁, 연세, 성함, 생신, 분 (osoba)"
+    ],
+    "body": [
+     "Kod nekoliko čestih riječi -(으)시- nije dovoljan. Upotrebljava se posebna počasna riječ: 할머니께서 진지를 드세요 (Baka jede), 아버지는 집에 계세요 (Otac je kod kuće), 안녕히 주무세요 (Laku noć, starijoj osobi). 께서 zamjenjuje 이/가 kad je subjekt osoba kojoj iskazujemo poštovanje, a 께 zamjenjuje 에게. Pazi: 있다 ima dva počasna oblika: 계시다 kad je osoba negdje, a 있으시다 kad netko nešto ima: 시간 있으세요? (Imate li vremena?).",
+     "Skromnim riječima, naprotiv, sebe stavljaš niže: 저 (ja), 드리다 (dati nekome višem, umjesto 주다), 여쭙다 (pitati), 뵙다 (vidjeti nekoga višeg). U pristojnim se pitanjima često upotrebljavaju počasne imenice: 성함이 어떻게 되세요? (Kako se zovete?), 연세가 어떻게 되세요? (Koliko imate godina? – starijoj osobi)."
+    ],
+    "examples": [
+     {
+      "id": "l2-honorific-words-1",
+      "text": "할머니께서 진지를 드세요.",
+      "translation": "Baka jede.",
+      "focus": "할머니께서",
+      "distractors": [
+       "할머니가께서",
+       "할머니께가"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-honorific-words-2",
+      "text": "아버지는 지금 집에 계세요.",
+      "reading": "아버지는 지금 지베 게세요.",
+      "translation": "Otac je sada kod kuće.",
+      "focus": "계세요",
+      "distractors": [
+       "있으세요",
+       "있어요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-honorific-words-3",
+      "text": "안녕히 주무세요.",
+      "translation": "Laku noć (starijoj osobi).",
+      "focus": "주무세요",
+      "distractors": [
+       "자세요",
+       "잘 자요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-honorific-words-4",
+      "text": "성함이 어떻게 되세요?",
+      "reading": "성하미 어떠케 되세요?",
+      "translation": "Kako se zovete, molim Vas?",
+      "focus": "성함이",
+      "distractors": [
+       "이름이세요",
+       "성함을"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-honorific-words-5",
+      "text": "선생님께 선물을 드렸어요.",
+      "reading": "선생님께 선무를 드려써요.",
+      "translation": "Dao sam učitelju poklon.",
+      "focus": "드렸어요",
+      "distractors": [
+       "줬어요",
+       "주셨어요"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-honorific-words-6",
+      "text": "시간 있으세요?",
+      "reading": "시간 이쓰세요?",
+      "translation": "Imate li vremena?",
+      "focus": "있으세요",
+      "distractors": [
+       "계세요",
+       "있어요세"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "께서",
+     "주무시다"
+    ]
+   }
+  },
+  {
+   "row": 21,
+   "label": "In order to: -(으)려고",
+   "lesson": {
+    "id": "l2-ryeogo",
+    "level": "level-2",
+    "title": "Da bih, namjeravam: -(으)려고 (하다)",
+    "summary": "-(으)려고 izriče namjeru: 한국어를 배우려고 학원에 다녀요 (Idem u školu jezika da naučim korejski). S 하다 znači „namjeravam, planiram“: 내일 떠나려고 해요.",
+    "pattern": [
+     "osnova (samoglasnik/ㄹ) + 려고: 보려고, 만들려고",
+     "osnova (suglasnik) + 으려고: 먹으려고, 읽으려고",
+     "-(으)려고 해요: namjeravam; 했어요: htio sam"
+    ],
+    "body": [
+     "-(으)려고 povezuje namjeru s radnjom: 살을 빼려고 매일 운동해요 (Svaki dan vježbam da smršavim), 친구에게 주려고 케이크를 샀어요 (Kupio sam tortu da je dam prijatelju). Obje surečenice imaju isti subjekt (za razliku od hrvatskih namjernih rečenica, gdje subjekt može biti i različit: „Došao sam da mi pomogneš“). Iza samoglasnika ili ㄹ dolazi -려고, iza suglasnika -으려고. Česta je pogreška suvišno ㄹ: piše se 가려고, a ne 갈려고.",
+     "-(으)려고 해요 izriče namjeru: 이번 여름에 한국에 가려고 해요 (Ovoga ljeta namjeravam otići u Koreju). U prošlom vremenu često znači da si nešto namjeravao, ali nisi učinio: 전화하려고 했어요 (Htio sam te nazvati). Ne dolazi ispred zapovijedi ni poticaja („hajdemo…“); za „ići nešto učiniti“ upotrebljava se -(으)러 s 가다/오다 (sljedeća lekcija)."
+    ],
+    "examples": [
+     {
+      "id": "l2-ryeogo-1",
+      "text": "한국어를 배우려고 학원에 다녀요.",
+      "reading": "한구거를 배우려고 하궈네 다녀요.",
+      "translation": "Idem u školu jezika da naučim korejski.",
+      "focus": "배우려고",
+      "distractors": [
+       "배워려고",
+       "배우으려고"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-ryeogo-2",
+      "text": "살을 빼려고 매일 운동해요.",
+      "reading": "사를 빼려고 매일 운동해요.",
+      "translation": "Svaki dan vježbam da smršavim.",
+      "focus": "빼려고",
+      "distractors": [
+       "빼으려고",
+       "빼러"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-ryeogo-3",
+      "text": "친구에게 주려고 케이크를 샀어요.",
+      "reading": "친구에게 주려고 케이크를 사써요.",
+      "translation": "Kupio sam tortu da je dam prijatelju.",
+      "focus": "주려고",
+      "distractors": [
+       "줘려고",
+       "주으려고"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-ryeogo-4",
+      "text": "이번 여름에 한국에 가려고 해요.",
+      "reading": "이번 여르메 한구게 가려고 해요.",
+      "translation": "Ovoga ljeta namjeravam otići u Koreju.",
+      "focus": "가려고",
+      "distractors": [
+       "가러",
+       "가으려고"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-ryeogo-5",
+      "text": "점심을 먹으려고 했어요.",
+      "reading": "점시믈 머그려고 해써요.",
+      "translation": "Htio sam ručati.",
+      "focus": "먹으려고",
+      "distractors": [
+       "먹려고",
+       "먹으러"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "-으려고"
+    ]
+   }
+  },
+  {
+   "row": 22,
+   "label": "Go to do: -(으)러 가다",
+   "lesson": {
+    "id": "l2-reo",
+    "level": "level-2",
+    "title": "Ići nekamo nešto učiniti: -(으)러 가다/오다",
+    "summary": "Osnova + -(으)러 + 가다/오다/다니다 kaže zašto ideš ili dolaziš: 밥 먹으러 가요 (Idem jesti). Upotrebljava se samo s glagolima kretanja.",
+    "pattern": [
+     "osnova (samoglasnik/ㄹ) + 러: 보러, 놀러",
+     "osnova (suglasnik) + 으러: 먹으러, 찾으러",
+     "+ 가다, 오다, 다니다, 나가다, 들어오다"
+    ],
+    "body": [
+     "-(으)러 izriče svrhu kretanja: 영화 보러 가요 (Idem gledati film), 친구가 놀러 왔어요 (Prijatelj je došao da se družimo), 책을 빌리러 도서관에 가요 (Idem u knjižnicu posuditi knjige). To odgovara hrvatskom infinitivu iza glagola kretanja („idem gledati“). Iza samoglasnika ili ㄹ dodaje se -러 (놀다 → 놀러), iza suglasnika -으러.",
+     "Za razliku od -(으)려고, može stajati ispred poticaja („hajdemo…“) ili zapovijedi: 같이 점심 먹으러 가요! (Idemo zajedno na ručak!). Iza njega mora doći glagol kretanja; s ostalim glagolima upotrebljava se -(으)려고: 한국어를 배우려고 책을 샀어요, a ne 배우러 샀어요."
+    ],
+    "examples": [
+     {
+      "id": "l2-reo-1",
+      "text": "영화 보러 가요.",
+      "translation": "Idem gledati film.",
+      "focus": "보러",
+      "distractors": [
+       "보으러",
+       "봐러"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-reo-2",
+      "text": "친구가 놀러 왔어요.",
+      "reading": "친구가 놀러 와써요.",
+      "translation": "Prijatelj je došao da se družimo.",
+      "focus": "놀러",
+      "distractors": [
+       "놀으러",
+       "노러"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-reo-3",
+      "text": "책을 빌리러 도서관에 가요.",
+      "reading": "채글 빌리러 도서과네 가요.",
+      "translation": "Idem u knjižnicu posuditi knjige.",
+      "focus": "빌리러",
+      "distractors": [
+       "빌려러",
+       "빌리으러"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-reo-4",
+      "text": "같이 점심 먹으러 가요!",
+      "reading": "가치 점심 머그러 가요!",
+      "translation": "Idemo zajedno na ručak!",
+      "focus": "먹으러",
+      "distractors": [
+       "먹러",
+       "먹으려고"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-reo-5",
+      "text": "한국어를 배우려고 책을 샀어요.",
+      "reading": "한구거를 배우려고 채글 사써요.",
+      "translation": "Kupio sam knjigu da naučim korejski.",
+      "focus": "배우려고",
+      "distractors": [
+       "배우러",
+       "배워러"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "-으러"
+    ]
+   }
+  },
+  {
+   "row": 23,
+   "label": "Shall we?: -(으)ㄹ까요?",
+   "lesson": {
+    "id": "l2-lkkayo",
+    "level": "level-2",
+    "title": "Hoćemo li? Pitam se: -(으)ㄹ까요?",
+    "summary": "-(으)ㄹ까요? predlaže (같이 갈까요? Hoćemo li ići zajedno?), nudi (제가 도와드릴까요? Da Vam pomognem?) ili izriče nedoumicu (내일 비가 올까요? Hoće li sutra padati kiša, pitam se).",
+    "pattern": [
+     "osnova (samoglasnik) + ㄹ까요: 갈까요, 마실까요",
+     "osnova (suglasnik) + 을까요: 먹을까요, 앉을까요",
+     "osnove na ㄹ: 만들까요"
+    ],
+    "body": [
+     "Kad je subjekt „mi“ ili ga nema, -(으)ㄹ까요? blag je poticaj ili traženje sugovornikova mišljenja: 뭐 먹을까요? (Što ćemo jesti?), 커피 한잔할까요? (Hoćemo li na kavu?). Kad je subjekt „ja“, nudi pomoć, kao hrvatsko „da + prezent“: 창문을 열까요? (Da otvorim prozor?). Obično se odgovara oblikom -아요/어요 (네, 그래요) ili -(으)ㅂ시다.",
+     "S trećom osobom ili nekom situacijom znači „pitam se“ i traži od sugovornika da pogađa: 그 사람이 올까요? (Mislite li da će doći?), 이게 맞을까요? (Je li ovo možda točno?). Neformalni je oblik -(으)ㄹ까?."
+    ],
+    "examples": [
+     {
+      "id": "l2-lkkayo-1",
+      "text": "같이 영화 볼까요?",
+      "reading": "가치 영화 볼까요?",
+      "translation": "Hoćemo li zajedno pogledati film?",
+      "focus": "볼까요",
+      "distractors": [
+       "봐까요",
+       "보을까요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-lkkayo-2",
+      "text": "뭐 먹을까요?",
+      "reading": "뭐 머글까요?",
+      "translation": "Što ćemo jesti?",
+      "focus": "먹을까요",
+      "distractors": [
+       "먹ㄹ까요",
+       "먹어까요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-lkkayo-3",
+      "text": "제가 도와드릴까요?",
+      "translation": "Da Vam pomognem?",
+      "focus": "도와드릴까요",
+      "distractors": [
+       "도와드리을까요",
+       "도와드려까요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-lkkayo-4",
+      "text": "내일 비가 올까요?",
+      "translation": "Što mislite, hoće li sutra padati kiša?",
+      "focus": "올까요",
+      "distractors": [
+       "오을까요",
+       "와까요"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-lkkayo-5",
+      "text": "네, 같이 가요.",
+      "reading": "네, 가치 가요.",
+      "translation": "Da, idemo zajedno.",
+      "focus": "가요",
+      "distractors": [
+       "갈까요",
+       "가읍시다"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "-을까"
+    ]
+   }
+  },
+  {
+   "row": 24,
+   "label": "Let's: -(으)ㅂ시다",
+   "lesson": {
+    "id": "l2-eupsida",
+    "level": "level-2",
+    "title": "Hajdemo: -(으)ㅂ시다 i -아요/어요",
+    "summary": "-(으)ㅂ시다 u formalnom stilu znači „hajdemo“, poput hrvatskog imperativa u 1. licu množine: 갑시다 (idemo), 먹읍시다 (jedimo). U svakodnevnom pristojnom govoru istu ulogu ima oblik 해요: 같이 가요!",
+    "pattern": [
+     "osnova (samoglasnik/ㄹ) + ㅂ시다: 갑시다, 만듭시다",
+     "osnova (suglasnik) + 읍시다: 먹읍시다, 앉읍시다",
+     "svakodnevno pristojno: 가요! 먹어요!; nijekanje: -지 맙시다"
+    ],
+    "body": [
+     "-(으)ㅂ시다 izriče poticaj na radnju u kojoj sudjeluje i govornik: 자, 시작합시다 (Dakle, počnimo), 여기에서 잠깐 쉽시다 (Odmorimo se ovdje malo). Zvuči kao da netko vodi skupinu, pa nije pristojan prema nekome tko je očito stariji ili viši po položaju; takvoj osobi reci -(으)시지요 ili postavi pitanje s -(으)ㄹ까요?.",
+     "Među prijateljima i u svakodnevnom pristojnom govoru uobičajeni je način da se kaže „hajdemo“ oblik 해요 sa silaznom, pozivnom intonacijom: 우리 같이 가요! (Idemo zajedno!). Osnove na ㄹ gube ㄹ (만들다 → 만듭시다). „Nemojmo“ se kaže -지 맙시다: 늦지 맙시다. Neformalni je oblik -자 (u jednoj od sljedećih lekcija)."
+    ],
+    "examples": [
+     {
+      "id": "l2-eupsida-1",
+      "text": "자, 시작합시다.",
+      "reading": "자, 시자캅씨다.",
+      "translation": "Dakle, počnimo.",
+      "focus": "시작합시다",
+      "distractors": [
+       "시작하읍시다",
+       "시작해습시다"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-eupsida-2",
+      "text": "여기에서 잠깐 쉽시다.",
+      "reading": "여기에서 잠깐 쉽씨다.",
+      "translation": "Odmorimo se ovdje malo.",
+      "focus": "쉽시다",
+      "distractors": [
+       "쉬읍시다",
+       "쉬어습시다"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-eupsida-3",
+      "text": "점심을 먹읍시다.",
+      "reading": "점시믈 머급씨다.",
+      "translation": "Ručajmo.",
+      "focus": "먹읍시다",
+      "distractors": [
+       "먹ㅂ시다",
+       "먹어읍시다"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-eupsida-4",
+      "text": "우리 같이 가요!",
+      "reading": "우리 가치 가요!",
+      "translation": "Idemo zajedno!",
+      "focus": "가요",
+      "distractors": [
+       "갑시다요",
+       "가읍시다"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-eupsida-5",
+      "text": "내일은 늦지 맙시다.",
+      "reading": "내이른 늗찌 맙씨다.",
+      "translation": "Nemojmo sutra kasniti.",
+      "focus": "맙시다",
+      "distractors": [
+       "않읍시다",
+       "못합시다"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "-읍시다"
+    ]
+   }
+  },
+  {
+   "row": 25,
+   "label": "Before and after: -기 전에, -(으)ㄴ 후에",
+   "lesson": {
+    "id": "l2-before-after",
+    "level": "level-2",
+    "title": "Prije i poslije: -기 전에, -(으)ㄴ 후에",
+    "summary": "Osnova + -기 전에 znači „prije nego što“: 자기 전에 (prije spavanja). Osnova + -(으)ㄴ 후에 (ili 다음에) znači „nakon što“: 먹은 후에 (nakon jela). S imenicama: 수업 전에, 식사 후에.",
+    "pattern": [
+     "osnova + 기 전에: 가기 전에, 먹기 전에",
+     "osnova (samoglasnik/ㄹ) + ㄴ 후에, (suglasnik) + 은 후에: 끝난 후에, 먹은 후에",
+     "imenica + 전에 / 후에: 회의 전에, 일주일 후에"
+    ],
+    "body": [
+     "-기 전에 dolazi uz svaku osnovu: 자기 전에 이를 닦아요 (Perem zube prije spavanja), 한국에 오기 전에 한국어를 공부했어요 (Učio sam korejski prije nego što sam došao u Koreju). Glagol ispred 전에 nikad nije u prošlom vremenu; vrijeme izriče glavni glagol.",
+     "-(으)ㄴ 후에 upotrebljava prošli atributni oblik, tj. oblik kojim glagol postaje odredba imenice: iza samoglasnika ili ㄹ -ㄴ (본 후에, 만든 후에), iza suglasnika -은 (먹은 후에). 다음에 i 뒤에 znače isto: 수업이 끝난 다음에 만나요 (Nađimo se nakon što završi nastava). Uz imenicu samo dodaj 전에 ili 후에: 식사 후에 (nakon obroka), 3년 전에 (prije tri godine)."
+    ],
+    "examples": [
+     {
+      "id": "l2-before-after-1",
+      "text": "자기 전에 이를 닦아요.",
+      "reading": "자기 저네 이를 다까요.",
+      "translation": "Perem zube prije spavanja.",
+      "focus": "자기",
+      "distractors": [
+       "잤기",
+       "자는"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-before-after-2",
+      "text": "한국에 오기 전에 한국어를 공부했어요.",
+      "reading": "한구게 오기 저네 한구거를 공부해써요.",
+      "translation": "Učio sam korejski prije nego što sam došao u Koreju.",
+      "focus": "오기",
+      "distractors": [
+       "왔기",
+       "온"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-before-after-3",
+      "text": "밥을 먹은 후에 산책해요.",
+      "reading": "바블 머근 후에 산채캐요.",
+      "translation": "Nakon jela idem u šetnju.",
+      "focus": "먹은",
+      "distractors": [
+       "먹는",
+       "먹기"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-before-after-4",
+      "text": "수업이 끝난 다음에 만나요.",
+      "reading": "수어비 끈난 다으메 만나요.",
+      "translation": "Nađimo se nakon što završi nastava.",
+      "focus": "끝난",
+      "distractors": [
+       "끝나는",
+       "끝날"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-before-after-5",
+      "text": "3년 전에 서울에 왔어요.",
+      "reading": "삼년 저네 서우레 와써요.",
+      "translation": "Došao sam u Seul prije tri godine.",
+      "focus": "전에",
+      "distractors": [
+       "후에",
+       "동안"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

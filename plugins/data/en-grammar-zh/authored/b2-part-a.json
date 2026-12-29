@@ -1,0 +1,1393 @@
+{
+  "level": {
+    "id": "b2"
+  },
+  "rows": [
+    {
+      "row": 1,
+      "label": "混合条件句",
+      "lesson": {
+        "id": "b2-mixed-conditionals",
+        "level": "b2",
+        "title": "混合条件句：If I had studied, I would be...",
+        "summary": "混合条件句的两个部分属于不同的时间：过去的条件带来现在的结果，或者一直存在的（现在的）条件带来过去的结果。每个分句用哪种形式，由它自己所指的时间决定。",
+        "pattern": [
+          "If + 过去完成时，would + 动词原形：If I had taken the job, I would live in London now.",
+          "If + 一般过去时，would have + 过去分词：If I spoke French, I would have applied.",
+          "正式：If you were to / If you should + 动词原形：If you should need help, call me."
+        ],
+        "body": [
+          "你已经学过两种与事实相反的条件句（conditionals）：If I had more money, I would buy a car（要是我有更多的钱，我就会买辆车）说的是现在，If I had left earlier, I would have caught the train（要是我早点出发，就赶上那趟火车了）说的是过去。可在现实中，条件和结果常常属于不同的时间。这时你就把两种句型混在一起，每个分句各用符合它自己时间的形式。这种句子叫 mixed conditionals（混合条件句）；国内的语法书把它归入虚拟语气，叫“错综时间条件句”。",
+          "最常见的情况是：条件在过去，结果到今天还成立。If I had studied medicine, I would be a doctor now（要是我当年学了医，现在就是医生了）。if 分句用过去完成时（had + 过去分词），因为学医是过去的事；主句用 would + 动词原形，因为说的是现在。now（现在）、today（今天）这类词常常提示你主句说的是现在。反过来的情况是：条件一直成立（过去和现在都一样），结果却在过去：If I spoke French, I would have applied for the job（要是我会说法语，我就去申请那份工作了）。我不会说法语，以前不会，现在也不会，所以 if 分句用一般过去时，主句用 would have + 过去分词。",
+          "汉语的“要是……就……”本身不分时间：“要是我当年学了医，现在就是医生了”和“要是我会法语，就去申请了”用的是同一个结构，时间靠“当年”“现在”“了”这类词来表示。英语却必须用动词形式表明时间：would + 动词原形指现在，would have + 过去分词指过去。所以每个分句都要问自己：它说的是什么时候？还要注意两个典型错误。第一，if 分句里表示条件时不用 would：不说 If I would have known，而说 If I had known（要是我早知道）。if 后面用 would 只有特殊情况，比如礼貌的请求 If you would follow me（请您跟我来），或者表示结果的 If it would help, I can stay longer（如果有帮助的话，我可以多待一会儿）。第二，would have + 过去分词不能和 now 连用：If I had saved money, I would be rich now（要是我当初存了钱，现在就有钱了），不说 I would have been rich now。",
+          "在正式英语里，if 分句中还会出现 were to 和 should。If you were to lose your passport, what would you do?（万一你把护照丢了，你会怎么办？）有意把一种可能说成假设。If you should have any questions（如有任何疑问）让条件显得更委婉、更礼貌，后面常跟一个请求或祈使句。这些形式你主要需要认得，比如在信件和正式文件中。"
+        ],
+        "examples": [
+          {
+            "id": "b2-mixed-conditionals-1",
+            "text": "If I had studied medicine, I would be a doctor now.",
+            "translation": "要是我当年学了医，现在就是医生了。",
+            "focus": "would be",
+            "distractors": [
+              "will be",
+              "had been",
+              "am"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-mixed-conditionals-2",
+            "text": "If she weren't so shy, she would have spoken to him at the party last night.",
+            "translation": "要不是她那么害羞，昨晚在聚会上她就会跟他说话了。",
+            "focus": "would have spoken",
+            "distractors": [
+              "would speak",
+              "will have spoken",
+              "had spoken"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-mixed-conditionals-3",
+            "text": "If I spoke French, I would have applied for the job in Paris.",
+            "translation": "要是我会说法语，我就去申请巴黎的那份工作了。",
+            "focus": "spoke",
+            "distractors": [
+              "speak",
+              "would speak",
+              "will speak"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-mixed-conditionals-4",
+            "text": "If we had left earlier this morning, we wouldn't be stuck in this traffic now.",
+            "translation": "要是我们今天早上早点出发，现在就不会堵在路上了。",
+            "focus": "had left",
+            "distractors": [
+              "left",
+              "would have left",
+              "have left"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-mixed-conditionals-5",
+            "text": "If I had won the lottery last year, I wouldn't be working here now.",
+            "translation": "要是我去年中了彩票，现在就不会在这儿工作了。",
+            "focus": "wouldn't be working",
+            "distractors": [
+              "won't be working",
+              "wouldn't have worked",
+              "am not working"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-mixed-conditionals-6",
+            "text": "If you were to lose your passport, what would you do?",
+            "translation": "万一你把护照丢了，你会怎么办？",
+            "focus": "were to",
+            "distractors": [
+              "would",
+              "will"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-mixed-conditionals-7",
+            "text": "If you should have any questions, please contact our office.",
+            "translation": "如有任何疑问，请与我们办公室联系。",
+            "focus": "should",
+            "distractors": [
+              "would",
+              "shall"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "if",
+          "would",
+          "should",
+          "study",
+          "apply"
+        ]
+      }
+    },
+    {
+      "row": 2,
+      "label": "Never have I seen...：倒装",
+      "lesson": {
+        "id": "b2-inversion",
+        "level": "b2",
+        "title": "用于强调的倒装：Never have I seen...",
+        "summary": "否定或限制意义的副词如 never、rarely、not only 放在句首时，语序和疑问句一样：助动词放在主语前面。这样听起来语气强烈、比较正式。不用 if 的条件句也用这种倒装：Had I known...",
+        "pattern": [
+          "Never / Rarely / Seldom + 助动词 + 主语 + 动词：Never have I seen such a mess.",
+          "No sooner had I... than / Hardly had I... when / Not until... did I...",
+          "Had I known... / Should you need... / Were it not for...（不用 if 的条件句）"
+        ],
+        "body": [
+          "英语普通陈述句里主语在动词前面：I have never seen such a beautiful sunset（我从没见过这么美的日落）。如果你想特别强调 never（从不），可以把它放到句首。但这时主语和助动词要调换位置，就像疑问句一样：Never have I seen such a beautiful sunset。这种语序叫 inversion（倒装）；因为只把助动词提到主语前面，语法书上叫“部分倒装”。它听起来语气强烈、比较庄重，主要出现在书面英语、演讲和叙述中；日常对话里你更常说 I've never seen...。",
+          "如果句子里没有助动词，就像疑问句一样要用 do、does 或 did：Rarely does she complain（她很少抱怨），Not only did he forget my birthday（他不仅忘了我的生日）。会引起倒装的有 never、rarely（很少）、seldom（很少）、little（几乎不）、not only... but also（不仅……而且）、under no circumstances（无论如何都不）、only then（只有到那时）和 not until（直到……才）。用 not until 时，倒装的不是 until 引导的那部分，而是后面的主句：Not until I got home did I realise（直到回到家我才意识到）。有两组固定搭配要记住：No sooner had we arrived than it started to rain（我们刚到就下起雨来）用 than，而 Hardly had I sat down when the phone rang（我刚坐下电话就响了）用 when。",
+          "汉语强调“从来没有”时，只是加重语气，或者说“我从来就没见过”，语序不变。所以中国学生很容易写成 Never I have seen，忘了倒装。另外要注意，英语只把助动词提到主语前面，实义动词仍然留在主语后面：Never saw I such a thing 是错的，正确的是 Never did I see such a thing。像 yesterday（昨天）这样的普通副词放在句首则不倒装：Yesterday I saw Tom。",
+          "条件句也可以不用 if，而把 had、should 或 were 放到句首：Had I known about the strike（要是我早知道罢工的事）等于 If I had known about the strike。Should you need help（如需帮助）等于 If you should need help，Were it not for your help（要不是有你的帮助）等于 If it were not for your help。这种句子在正式信件和商务文本中很常见。"
+        ],
+        "examples": [
+          {
+            "id": "b2-inversion-1",
+            "text": "Never have I seen such a beautiful sunset.",
+            "translation": "我从来没见过这么美的日落。",
+            "focus": "have I",
+            "distractors": [
+              "I have",
+              "I did",
+              "I"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-inversion-2",
+            "text": "Rarely does she complain about her job.",
+            "translation": "她很少抱怨自己的工作。",
+            "focus": "does she",
+            "distractors": [
+              "she does",
+              "she",
+              "is she"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-inversion-3",
+            "text": "Not only did he forget my birthday, but he also lost the present I gave him.",
+            "translation": "他不仅忘了我的生日，还把我送给他的礼物弄丢了。",
+            "focus": "did he",
+            "distractors": [
+              "he",
+              "he did",
+              "has he"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-inversion-4",
+            "text": "No sooner had we arrived than it started to rain.",
+            "translation": "我们刚到就下起雨来了。",
+            "focus": "had we",
+            "distractors": [
+              "we had",
+              "we",
+              "did we"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-inversion-5",
+            "text": "Hardly had I sat down when the phone rang.",
+            "translation": "我刚坐下，电话就响了。",
+            "focus": "when",
+            "distractors": [
+              "than",
+              "then"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-inversion-6",
+            "text": "Under no circumstances should you open this door.",
+            "translation": "无论如何你都不要打开这扇门。",
+            "focus": "should you",
+            "distractors": [
+              "you should",
+              "you must",
+              "you"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-inversion-7",
+            "text": "Not until I got home did I realise I had lost my keys.",
+            "translation": "直到回到家，我才发现钥匙丢了。",
+            "focus": "did I realise",
+            "distractors": [
+              "I realised",
+              "I did realise",
+              "had I realise"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-inversion-8",
+            "text": "Had I known about the strike, I would have taken the train.",
+            "translation": "要是我早知道罢工的事，就坐火车去了。",
+            "focus": "Had I known",
+            "distractors": [
+              "I had known",
+              "Did I know",
+              "Would I know"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "never",
+          "rarely",
+          "seldom",
+          "hardly",
+          "circumstance"
+        ]
+      }
+    },
+    {
+      "row": 3,
+      "label": "It was Tom who...：强调句",
+      "lesson": {
+        "id": "b2-cleft-sentences",
+        "level": "b2",
+        "title": "强调句：It was Tom who...",
+        "summary": "用强调句（cleft sentence）可以突出句子的某一部分：It was Tom who broke it，What I need is a holiday，All I want is some sleep。汉语常用“是……的”或重读来强调，英语则要把句子拆开重组。",
+        "pattern": [
+          "It is / It was + 被强调部分 + who / that...：It was Tom who broke it.",
+          "What + 主语 + 动词 + is / was...：What I need is a holiday.",
+          "All I want is... / The reason why... / The place where..."
+        ],
+        "body": [
+          "汉语突出某个部分时，常用“是……的”或者重读：“是汤姆打破了窗户，不是安娜。”英语也有类似的办法：把句子拆成两部分，这叫 cleft sentence（强调句，也叫分裂句）。最简单的形式是 it is 或 it was + 被强调部分 + who 或 that：It was Tom who broke the window, not Anna（是汤姆打破了窗户，不是安娜）。注意不能省略 it：汉语说“是汤姆……”没有主语，英语句子却必须有主语，所以不能说 Was Tom who...。指人用 who 或 that，指其他一切用 that：It was in Paris that they first met（他们是在巴黎初次相遇的）。这里指物时很少用 which，在 in Paris 这样的地点或时间状语后面用 which 是错的；what 则任何时候都不行。",
+          "第二种形式以 what（……的东西）开头，把重要的信息放在句末：What I need is a long holiday（我需要的是一个长假）。What happened was that the car broke down（事情是这样的：车抛锚了）用来引出解释。what 引导的部分是单数主语，所以后面一般用 is 或 was。汉语说“我需要的是……”，开头没有对应的词，所以有的学习者会用 That 或 Which 开头，但英语在这个位置只能用 what。",
+          "all（所有……的）的用法类似：All I want is some sleep（我只想睡一会儿）。注意，这里永远不说 all what；正确的是 All I want 或 All that I want。the reason why（……的原因）和 the place where（……的地方）也能突出信息：The reason why I left was the noise（我离开的原因是噪音）。the reason 后面用 why 或 that，不用 because，尽管汉语常说“原因是因为……”。说话时要把强调的部分读重：It was TOM who broke it。这样对方马上就能听出重点在哪里。"
+        ],
+        "examples": [
+          {
+            "id": "b2-cleft-sentences-1",
+            "text": "It was Tom who broke the window, not Anna.",
+            "translation": "是汤姆打破了窗户，不是安娜。",
+            "focus": "who",
+            "distractors": [
+              "which",
+              "what"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-cleft-sentences-2",
+            "text": "What I need is a long holiday.",
+            "translation": "我需要的是一个长假。",
+            "focus": "What",
+            "distractors": [
+              "That",
+              "Which",
+              "It"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-cleft-sentences-3",
+            "text": "All I want is some sleep.",
+            "translation": "我只想睡一会儿。",
+            "focus": "All",
+            "distractors": [
+              "All what",
+              "Everything what",
+              "What all"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-cleft-sentences-4",
+            "text": "What happened was that the car broke down on the motorway.",
+            "translation": "事情是这样的：车在高速公路上抛锚了。",
+            "focus": "What happened",
+            "distractors": [
+              "That happened",
+              "It happened",
+              "Which happened"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-cleft-sentences-5",
+            "text": "It was in Paris that they first met.",
+            "translation": "他们是在巴黎初次相遇的。",
+            "focus": "that",
+            "distractors": [
+              "which",
+              "what",
+              "when"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-cleft-sentences-6",
+            "text": "The reason why I left was the noise.",
+            "translation": "我离开的原因是噪音。",
+            "focus": "why",
+            "distractors": [
+              "because",
+              "what",
+              "for"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-cleft-sentences-7",
+            "text": "The place where we stayed was right next to the beach.",
+            "translation": "我们住的地方就在海滩旁边。",
+            "focus": "where",
+            "distractors": [
+              "what",
+              "which",
+              "who"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "reason",
+          "place",
+          "need",
+          "happen",
+          "want"
+        ]
+      }
+    },
+    {
+      "row": 4,
+      "label": "分词短语：Having finished, she left",
+      "lesson": {
+        "id": "b2-participle-clauses",
+        "level": "b2",
+        "title": "分词短语：Walking home..., Having finished..., Built in 1890...",
+        "summary": "分词短语可以代替一个从句，让句子更紧凑：Walking home（我走回家时），Having finished the report（她写完报告后），Built in 1890（建于 1890 年）。它的逻辑主语必须和主句的主语相同。",
+        "pattern": [
+          "-ing：同时发生或原因：Walking home, I met Tom. Not knowing what to do, I waited.",
+          "Having + 过去分词：先发生：Having finished the report, she went home.",
+          "过去分词（被动）：Built in 1890, the house needs a new roof."
+        ],
+        "body": [
+          "When I was walking home, I met an old friend（我走回家的时候遇见了一个老朋友）可以说得更简短：Walking home, I met an old friend。这种没有主语、也没有谓语动词的句子成分叫 participle clause（分词短语，在句中作状语）。-ing 形式表示和主要动作同时发生的动作，或者表示原因：Feeling tired, he went to bed early（他觉得累，所以很早就睡了）。否定词放在最前面：Not knowing what to do, I waited（我不知道该怎么办，就等着），不能说 Don't knowing。这种句子带有书面色彩，常见于故事、报告和报纸。",
+          "如果这个动作发生在主要动作之前，就用 having + past participle（过去分词）：Having finished the report, she went home（她写完报告就回家了）。如果这部分有被动意义，就只用过去分词：Built in 1890, the house needs a new roof（这座房子建于 1890 年，需要换新屋顶了）。房子是被人建造的，它自己什么也没建，所以不说 Building in 1890，也不说 Having built。同样：Written in simple English, the book is ideal for beginners（这本书用浅显的英语写成，非常适合初学者）。",
+          "最重要的规则：分词短语的逻辑主语必须和主句的主语相同。Walking to the station, I was caught in the rain（我在去车站的路上被雨淋了）是对的，因为走路的是我，淋雨的也是我。Walking to the station, the rain started 是错的，因为那样就成了雨在走去车站。英语老师把这种错误叫 dangling participle（悬垂分词）。汉语说“走在去车站的路上，突然下起了雨”完全没问题，因为汉语不要求前后主语一致，所以中国学生特别容易犯这个错。主语不同时，就用普通的从句：While I was walking to the station, it started to rain（我走去车站的时候下起了雨）。"
+        ],
+        "examples": [
+          {
+            "id": "b2-participle-clauses-1",
+            "text": "Walking home, I met an old friend.",
+            "translation": "我走回家的时候，遇见了一个老朋友。",
+            "focus": "Walking",
+            "distractors": [
+              "Walk",
+              "Walked",
+              "To walk"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-participle-clauses-2",
+            "text": "Not knowing what to do, I waited by the phone.",
+            "translation": "我不知道该怎么办，就守在电话旁边等着。",
+            "focus": "Not knowing",
+            "distractors": [
+              "Knowing not",
+              "Don't knowing",
+              "No knowing"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-participle-clauses-3",
+            "text": "Having finished the report, she went home.",
+            "translation": "她写完报告后就回家了。",
+            "focus": "Having finished",
+            "distractors": [
+              "Have finished",
+              "Had finished",
+              "Having finish"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-participle-clauses-4",
+            "text": "Built in 1890, the house needs a new roof.",
+            "translation": "这座房子建于 1890 年，需要换新屋顶了。",
+            "focus": "Built",
+            "distractors": [
+              "Building",
+              "Having built",
+              "Builds"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-participle-clauses-5",
+            "text": "Feeling tired, he went to bed early.",
+            "translation": "他觉得很累，所以早早就睡了。",
+            "focus": "Feeling",
+            "distractors": [
+              "Felt",
+              "Feel",
+              "To feel"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-participle-clauses-6",
+            "text": "Walking to the station, I was caught in the rain.",
+            "translation": "我在去车站的路上被雨淋了。",
+            "focus": "I was caught in the rain",
+            "distractors": [
+              "the rain started",
+              "it started to rain",
+              "the rain caught"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-participle-clauses-7",
+            "text": "Written in simple English, the book is ideal for beginners.",
+            "translation": "这本书是用浅显的英语写的，非常适合初学者。",
+            "focus": "Written",
+            "distractors": [
+              "Writing",
+              "Wrote",
+              "Having written"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "walk",
+          "finish",
+          "build",
+          "write",
+          "feel"
+        ]
+      }
+    },
+    {
+      "row": 5,
+      "label": "简化定语从句：The man sitting there, the book written by",
+      "lesson": {
+        "id": "b2-reduced-relatives",
+        "level": "b2",
+        "title": "简化定语从句：the woman standing there, a book written in 1900",
+        "summary": "很多定语从句可以简化：the woman standing by the door（正站在门边的那个女人），a book written in 1900（一本写于 1900 年的书），the first person to arrive（第一个到的人）。但主动意义的、一次性且已完成的动作不能用 -ing 形式简化。",
+        "pattern": [
+          "名词 + -ing（主动）：the woman standing by the door = who is standing",
+          "名词 + 过去分词（被动）：a book written in 1900 = which was written",
+          "the first / the last / the only + 名词 + to 不定式：the first person to arrive"
+        ],
+        "body": [
+          "带 who 或 which 加 be 的定语从句常常可以简化。the woman who is standing by the door（站在门边的那个女人）可以变成 the woman standing by the door：去掉 who is，保留 -ing 形式。如果定语从句用的是普通动词，表示状态或持续的情况，也可以这样简化：a box containing old letters（一个装着旧信的盒子）等于 a box which contains old letters。同样，passengers travelling to Leeds（前往利兹的乘客）等于 passengers who are travelling to Leeds。如果定语从句是被动意义，就只留下 past participle（过去分词）：a book written in 1900（一本写于 1900 年的书）代替 a book which was written in 1900，又如 cars made in this factory（这家工厂生产的汽车）。",
+          "汉语的定语不管多长都放在名词前面：“站在门边的那个女人”“这家工厂生产的汽车”。英语正相反：带有其他成分的分词要放在名词后面，说 the woman standing by the door，不说 the by the door standing woman。只有单独一个分词，最多前面加一个简短的副词，才可以放在名词前面，比如 a broken window（一扇破窗户）或 a recently built house（一座新建的房子）。",
+          "在 the first（第一个）、the last（最后一个）、the only（唯一的）后面，以及常常在最高级后面，用 to 不定式：Neil Armstrong was the first person to walk on the moon（尼尔·阿姆斯特朗是第一个在月球上行走的人）。它代替了一个完整的定语从句 who walked on the moon。汉语说“第一个在月球上行走的人”，动词没有变化，所以容易说成 the first person walked；正确的是 to walk，或者用完整的从句 who walked。",
+          "如果定语从句是主动的、表示一次性的已完成动作，而且发生在主要动作之前，就不能用 -ing 形式简化。The man who stole my bike was arrested（偷我自行车的那个人被抓了）只能这样说；the man stealing my bike 的意思是他正在偷。关系代词作宾语时也没有分词形式：the film that I saw yesterday（我昨天看的那部电影）只能简化成 the film I saw yesterday。"
+        ],
+        "examples": [
+          {
+            "id": "b2-reduced-relatives-1",
+            "text": "The woman standing by the door is my aunt.",
+            "translation": "站在门边的那位女士是我阿姨。",
+            "focus": "standing",
+            "distractors": [
+              "stands",
+              "is standing",
+              "to stand"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-reduced-relatives-2",
+            "text": "She gave me a book written by her grandfather.",
+            "translation": "她送了我一本她祖父写的书。",
+            "focus": "written",
+            "distractors": [
+              "writing",
+              "wrote",
+              "was written"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-reduced-relatives-3",
+            "text": "Neil Armstrong was the first person to walk on the moon.",
+            "translation": "尼尔·阿姆斯特朗是第一个在月球上行走的人。",
+            "focus": "to walk",
+            "distractors": [
+              "walked",
+              "who walk",
+              "walk"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-reduced-relatives-4",
+            "text": "Passengers travelling to Leeds should change at York.",
+            "translation": "前往利兹的乘客应在约克换车。",
+            "focus": "travelling",
+            "distractors": [
+              "travelled",
+              "travel",
+              "who travelling"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-reduced-relatives-5",
+            "text": "The cars made in this factory are sold all over Europe.",
+            "translation": "这家工厂生产的汽车销往整个欧洲。",
+            "focus": "made",
+            "distractors": [
+              "making",
+              "make",
+              "are made"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-reduced-relatives-6",
+            "text": "The only person to help me was my neighbour.",
+            "translation": "唯一帮助过我的人是我的邻居。",
+            "focus": "to help",
+            "distractors": [
+              "helped",
+              "who help",
+              "help"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-reduced-relatives-7",
+            "text": "The man who stole my bike last week was arrested yesterday.",
+            "translation": "上周偷我自行车的那个人昨天被抓了。",
+            "focus": "who stole",
+            "distractors": [
+              "stealing",
+              "stolen",
+              "stole"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "stand",
+          "write",
+          "first",
+          "only",
+          "travel",
+          "make"
+        ]
+      }
+    },
+    {
+      "row": 6,
+      "label": "It is said that...：用被动语态转述",
+      "lesson": {
+        "id": "b2-passive-reporting",
+        "level": "b2",
+        "title": "用被动语态转述：It is said that..., He is said to be...",
+        "summary": "汉语说“据说”“人们认为”的地方，英语常用被动语态：It is said that he is rich 或 He is said to be rich（据说他很有钱）。说过去的事要用完成式不定式：is believed to have been built。",
+        "pattern": [
+          "It is said / believed / thought / expected + that + 从句：It is said that the hotel is haunted.",
+          "主语 + is said / believed + to + 动词原形：He is said to be very rich.",
+          "过去：to have + 过去分词：The castle is believed to have been built in 1200."
+        ],
+        "body": [
+          "在新闻和客观的说明文字里，人们常常想说大家普遍认为或推测的事，却不说是谁这么认为。汉语用“据说”“听说”“人们认为”，英语则用被动语态，搭配 say（说）、believe（相信）、think（认为）、expect（预计）、report（报道）、know（知道）和 consider（视为，认为是）等动词。第一种形式以 it 开头：It is said that the hotel is haunted（据说那家酒店闹鬼），It is believed that the fire was started deliberately（人们认为这场火是有人故意放的）。汉语的“据说”没有主语，英语句子却必须有主语，所以这里总是用 it，不能用 there 或 one，也不能说没有主语的 Is said that...。",
+          "第二种形式把人或事物作为主语，后面接 to 不定式：He is said to be very rich（据说他非常有钱），Prices are expected to rise again next year（预计明年物价还会上涨）。这个结构很适合用来表达汉语的“据说某人……”。后面不能接 that 从句：不说 He is said that he is rich。如果说的是过去的事，就用 perfect infinitive（完成式不定式），即 to have + 过去分词：The suspect is thought to have left the country（据认为嫌疑人已经离开了这个国家）。它的被动形式是 to have been + 过去分词：The castle is believed to have been built in 1200（据信这座城堡建于 1200 年）。",
+          "日常口语里常听到 be supposed to，意思相同：The film is supposed to be very good（听说这部电影很好看），也就是说，根据大家的说法。说话时 supposed 的 d 几乎听不到，但书写时一定要写：supposed to，不写 suppose to。其他形式听起来比较正式，常用于新闻、报告和旅游指南；在对话中你最好说 People say...（人们说）或 Apparently...（好像，听说）。"
+        ],
+        "examples": [
+          {
+            "id": "b2-passive-reporting-1",
+            "text": "It is said that the hotel is haunted.",
+            "translation": "据说那家酒店闹鬼。",
+            "focus": "said",
+            "distractors": [
+              "say",
+              "told",
+              "spoken"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-passive-reporting-2",
+            "text": "He is said to be very rich.",
+            "translation": "据说他非常有钱。",
+            "focus": "to be",
+            "distractors": [
+              "being",
+              "is",
+              "that he is"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-passive-reporting-3",
+            "text": "The castle is believed to have been built in 1200.",
+            "translation": "据信这座城堡建于 1200 年。",
+            "focus": "to have been built",
+            "distractors": [
+              "to be built",
+              "to have built",
+              "that it was built"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-passive-reporting-4",
+            "text": "Prices are expected to rise again next year.",
+            "translation": "预计明年物价还会上涨。",
+            "focus": "are expected to",
+            "distractors": [
+              "are expected that",
+              "expect to",
+              "are expecting to"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-passive-reporting-5",
+            "text": "The suspect is thought to have left the country last week.",
+            "translation": "据认为嫌疑人上周已经离开了这个国家。",
+            "focus": "to have left",
+            "distractors": [
+              "to leave",
+              "that he left",
+              "having left"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-passive-reporting-6",
+            "text": "It is believed that the fire was started deliberately.",
+            "translation": "人们认为这场火是有人故意放的。",
+            "focus": "It",
+            "distractors": [
+              "There",
+              "One",
+              "That"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-passive-reporting-7",
+            "text": "The film is supposed to be very good.",
+            "translation": "听说这部电影很好看。",
+            "focus": "supposed",
+            "distractors": [
+              "suppose",
+              "supposing"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "say",
+          "believe",
+          "think",
+          "expect",
+          "suppose",
+          "report"
+        ]
+      }
+    },
+    {
+      "row": 7,
+      "label": "was going to, would, was about to",
+      "lesson": {
+        "id": "b2-future-in-past",
+        "level": "b2",
+        "title": "过去将来时：was going to, would, was about to",
+        "summary": "讲过去的事时，will 变成 would，am going to 变成 was going to，am about to 变成 was about to。was going to 常表示没有实现的计划：I was going to call you, but...",
+        "pattern": [
+          "was / were going to + 动词原形：过去的计划（常常没有实现）",
+          "would + 动词原形：She knew she would be late. Tom said he would help.",
+          "was / were about to（正要）：We were about to leave. 正式：He was to become..."
+        ],
+        "body": [
+          "有时你在叙述中站在过去的某个时刻，从那里往后看。这时要把表示将来的形式往过去推一步。will 变成 would：She knew she would be late（她知道自己会迟到）。am going to 变成 was going to：I thought it was going to rain（我以为要下雨）。am about to（正要，马上就要）变成 was about to：We were about to leave when it started to snow（我们正要走，天就下起雪来）。这些形式叫 future in the past（过去将来时）。",
+          "中国学生在这里最容易出错。汉语的动词没有时态变化，“她知道她会迟到”“他说他会帮忙”“我以为会下雨”里的“会”不随主句改变。英语却要把时间往过去推，所以 She knew she will be late 是错的，正确的是 She knew she would be late。只要主句是过去时（knew、thought、said），而汉语里你想说“会”或“要”，就检查一下是不是该用 would 或 was going to。",
+          "was going to 特别适合说没有实现的计划：I was going to call you, but my battery ran out（我本来想给你打电话，可是手机没电了）。汉语在这里说“本来想”“原打算”；这里用 will 是错的。I wanted to call you 也对，但强调的是愿望，was going to 则表示已经定好的计划。They were going to get married in June, but they split up（他们本来打算六月结婚，结果分手了）。",
+          "在间接引语中，will 同样变成 would：Tom said he would help us move, but he never turned up（汤姆说他会帮我们搬家，可他根本没露面）。如果承诺仍然有效，可以保留 will；如果事情已经过去了，就像这里一样，只能用 would。在正式的叙述性英语中，was to 表示后来真的发生了的事，常常带有命运的意味：He was to become president ten years later（十年后，他当上了总统）。汉语常用“后来”“日后将”“注定”来表达，比如“他注定再也见不到故乡了”。"
+        ],
+        "examples": [
+          {
+            "id": "b2-future-in-past-1",
+            "text": "I was going to call you, but my battery ran out.",
+            "translation": "我本来想给你打电话的，可是手机没电了。",
+            "focus": "was going to",
+            "distractors": [
+              "will",
+              "am going to",
+              "would have"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-future-in-past-2",
+            "text": "When she missed the bus, she knew she would be late for the meeting.",
+            "translation": "她没赶上公交车，知道自己开会要迟到了。",
+            "focus": "would",
+            "distractors": [
+              "will",
+              "is going to",
+              "shall"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-future-in-past-3",
+            "text": "We were about to leave when it started to snow.",
+            "translation": "我们正要走，天就下起雪来了。",
+            "focus": "were about to",
+            "distractors": [
+              "are about to",
+              "were about",
+              "will"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-future-in-past-4",
+            "text": "He was to become president ten years later.",
+            "translation": "十年后，他当上了总统。",
+            "focus": "was to",
+            "distractors": [
+              "is to",
+              "was going",
+              "has to"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-future-in-past-5",
+            "text": "Tom said he would help us move, but he never turned up.",
+            "translation": "汤姆说他会帮我们搬家，可他根本没露面。",
+            "focus": "would",
+            "distractors": [
+              "will",
+              "is going to",
+              "shall"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-future-in-past-6",
+            "text": "I thought it was going to rain, so I took an umbrella.",
+            "translation": "我以为要下雨，所以带了把伞。",
+            "focus": "was going to",
+            "distractors": [
+              "is going to",
+              "will",
+              "goes to"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-future-in-past-7",
+            "text": "They were going to get married in June, but they split up.",
+            "translation": "他们本来打算六月结婚，结果却分手了。",
+            "focus": "were going to",
+            "distractors": [
+              "are going to",
+              "will",
+              "were going"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "go",
+          "about",
+          "would",
+          "become",
+          "plan"
+        ]
+      }
+    },
+    {
+      "row": 8,
+      "label": "needn't have, had better, be supposed to",
+      "lesson": {
+        "id": "b2-modals-advanced",
+        "level": "b2",
+        "title": "高级情态动词：needn't have, had better, be supposed to",
+        "summary": "needn't have done 表示：你做了，但其实没必要。had better 是迫切的建议或警告。be supposed to 表示期望和规定，be bound to 和 be likely to 表示可能性，would rather 表示偏好。",
+        "pattern": [
+          "needn't have + 过去分词（做了，但没必要）/ didn't need to + 动词原形（没必要）",
+          "had better ('d better) + 动词原形：You'd better hurry. / be supposed to：We're supposed to...",
+          "be bound to / be likely to + 动词原形；would rather + 动词原形；would rather + 人 + 一般过去时"
+        ],
+        "body": [
+          "needn't have + 过去分词表示有人做了一件其实根本没必要做的事：You needn't have brought a present（你其实不用带礼物来的），这句话是在礼物已经摆在桌上时说的。didn't need to + 动词原形只表示某事没有必要，而且通常也就没做：We didn't need to queue, so we went straight in（我们不用排队，所以直接进去了）。汉语两种情况都可以说“不用”“没必要”，所以要问自己：这件事到底做了没有？做了，就用 needn't have。",
+          "had better 几乎总是缩写成 'd better，表示迫切的建议，常带有警告：You'd better hurry, or you'll miss the bus（你最好快点，不然就赶不上公交车了）。它比 should（应该）语气更强，虽然里面有 had，指的却是现在或马上。后面接不带 to 的动词原形：不说 better to hurry。否定形式是 You'd better not...。be supposed to（应该，按约定或规定）表示期望的事或规定，常常也暗示实际情况并非如此：We're supposed to be at the station by six（我们应该六点前到车站）。",
+          "be bound to（肯定，一定）和 be likely to（很可能）说明某事有多大把握：It's bound to rain at the weekend（周末肯定会下雨），She's likely to be late again（她很可能又会迟到）。这里 likely 是形容词，和 be 连用；probably（可能）则是副词，不能和 to 连用：She'll probably be late。汉语两者都可以说“很可能”，所以要注意形式：be likely to 或 will probably。顺便一提，at the weekend 是英式说法，美式英语说 on the weekend。",
+          "would rather 缩写为 'd rather（宁愿，更愿意），表示偏好，后面接不带 to 的动词原形：I'd rather stay at home tonight（今晚我宁愿待在家里）。如果说的是希望别人做什么，就接“人 + 一般过去时”，尽管指的是现在：I'd rather you didn't tell anyone（我希望你别告诉任何人）。汉语这里动词没有任何变化，所以要特别注意：不说 I'd rather you don't tell，也不说 I'd rather you not to tell。"
+        ],
+        "examples": [
+          {
+            "id": "b2-modals-advanced-1",
+            "text": "You needn't have brought a present, but thank you!",
+            "translation": "你其实不用带礼物来的，不过谢谢你！",
+            "focus": "needn't have brought",
+            "distractors": [
+              "mustn't have brought",
+              "needn't brought",
+              "don't need brought"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-modals-advanced-2",
+            "text": "You'd better hurry, or you'll miss the bus.",
+            "translation": "你最好快点，不然就赶不上公交车了。",
+            "focus": "better hurry",
+            "distractors": [
+              "better to hurry",
+              "better hurried",
+              "better hurrying"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-modals-advanced-3",
+            "text": "We're supposed to be at the station by six.",
+            "translation": "我们应该六点前到车站。",
+            "focus": "supposed to",
+            "distractors": [
+              "suppose to",
+              "supposed",
+              "supposing to"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-modals-advanced-4",
+            "text": "It's bound to rain at the weekend.",
+            "translation": "周末肯定会下雨。",
+            "focus": "bound to",
+            "distractors": [
+              "bound",
+              "binding to",
+              "bound for"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-modals-advanced-5",
+            "text": "I'd rather stay at home tonight.",
+            "translation": "今晚我宁愿待在家里。",
+            "focus": "stay",
+            "distractors": [
+              "to stay",
+              "staying",
+              "stayed"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-modals-advanced-6",
+            "text": "I'd rather you didn't tell anyone.",
+            "translation": "我希望你别告诉任何人。",
+            "focus": "didn't tell",
+            "distractors": [
+              "not to tell",
+              "wouldn't tell",
+              "to not tell"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-modals-advanced-7",
+            "text": "She's likely to be late again.",
+            "translation": "她很可能又要迟到了。",
+            "focus": "likely to",
+            "distractors": [
+              "likely",
+              "probably to",
+              "likely that"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-modals-advanced-8",
+            "text": "We didn't need to queue, so we went straight in.",
+            "translation": "我们不用排队，所以直接进去了。",
+            "focus": "didn't need to",
+            "distractors": [
+              "needn't",
+              "mustn't",
+              "hadn't to"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "need",
+          "better",
+          "suppose",
+          "bound",
+          "likely",
+          "rather"
+        ]
+      }
+    },
+    {
+      "row": 9,
+      "label": "It's time we left, as if he knew",
+      "lesson": {
+        "id": "b2-unreal-past",
+        "level": "b2",
+        "title": "虚拟过去式：It's time we left, as if he knew",
+        "summary": "在 it's time、would rather、as if、suppose 和 if only 后面常用一般过去时，虽然说的是现在：它表示事情并非真的如此。在 if only、as if 和 suppose 后面，规范的文体对所有人称都用 were。",
+        "pattern": [
+          "It's (high) time + 主语 + 一般过去时：It's time we went home.",
+          "would rather / would sooner + 人 + 一般过去时：I'd sooner you didn't smoke.",
+          "as if / as though, suppose, if only + 一般过去时：He talks as if he knew everything."
+        ],
+        "body": [
+          "你在 If I had more time（要是我有更多时间）这样的句子里已经见过：一般过去时可以说现在的情况，表示事情并非真实。这种 unreal past（虚拟过去式，属于虚拟语气）还用在一些固定表达后面。It's time 或 it's high time + 主语 + 一般过去时，表示某事现在就该做，其实早就该做了：It's time we went home（我们该回家了），It's high time you found a job（你早该找份工作了）。汉语说“该回家了”，动词没有变化，所以容易说成 It's time we go；正确的是 went。不带主语时也可以说 It's time to go（该走了）。",
+          "would rather 和 would sooner（宁愿）+ 人，后面也用一般过去时：I'd sooner you didn't smoke in the car（我希望你别在车里抽烟）。as if 和 as though（好像，仿佛）加一般过去时，描述不真实的事：He talks as if he knew everything（他说起话来好像什么都知道），可他并不是什么都知道。如果有可能是真的，就用正常的时态：It looks as if it's going to rain（看样子要下雨了），而且很可能真的马上就下。汉语两种情况都说“好像”，动词不变；英语则取决于这件事有没有可能是真的。注意不能说 like if：口语里也常说 It looks like it's going to rain，但 like 后面不加 if。",
+          "suppose 或 supposing（假设）加一般过去时，用来设想一种可能：Suppose you lost your job, what would you do?（假如你丢了工作，你会怎么办？）if only（要是……就好了）表达现在没有实现的愿望：If only I had more time!（要是我有更多时间就好了！）在规范的、尤其是书面的文体中，所有人称都用 were 而不用 was：If only she were here（要是她在这儿就好了）。口语里你也会听到 was。表示状态时，if only 后面不用 would：不说 If only I would have more time。只有希望别人做某事时才用 if only + would：If only he would listen!（他要是肯听就好了！）"
+        ],
+        "examples": [
+          {
+            "id": "b2-unreal-past-1",
+            "text": "It's time we went home.",
+            "translation": "我们该回家了。",
+            "focus": "went",
+            "distractors": [
+              "will go",
+              "have gone",
+              "are going"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-unreal-past-2",
+            "text": "I'd sooner you didn't smoke in the car.",
+            "translation": "我希望你别在车里抽烟。",
+            "focus": "didn't smoke",
+            "distractors": [
+              "not to smoke",
+              "won't smoke",
+              "wouldn't smoke"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-unreal-past-3",
+            "text": "He talks as if he knew everything.",
+            "translation": "他说起话来好像什么都知道似的。",
+            "focus": "knew",
+            "distractors": [
+              "would know",
+              "has known",
+              "is knowing"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-unreal-past-4",
+            "text": "It looks as if it's going to rain.",
+            "translation": "看样子要下雨了。",
+            "focus": "as if",
+            "distractors": [
+              "like if",
+              "as when",
+              "how if"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-unreal-past-5",
+            "text": "If only I had more time!",
+            "translation": "要是我有更多时间就好了！",
+            "focus": "had",
+            "distractors": [
+              "have",
+              "would have",
+              "will have"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-unreal-past-6",
+            "text": "Suppose you lost your job, what would you do?",
+            "translation": "假如你丢了工作，你会怎么办？",
+            "focus": "lost",
+            "distractors": [
+              "will lose",
+              "would lose",
+              "have lost"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-unreal-past-7",
+            "text": "If only she were here!",
+            "translation": "要是她在这儿就好了！",
+            "focus": "were",
+            "distractors": [
+              "is",
+              "be",
+              "would be"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-unreal-past-8",
+            "text": "It's high time you found a job.",
+            "translation": "你早该找份工作了。",
+            "focus": "found",
+            "distractors": [
+              "will find",
+              "have found",
+              "would find"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "time",
+          "rather",
+          "sooner",
+          "suppose",
+          "only"
+        ]
+      }
+    }
+  ]
+}

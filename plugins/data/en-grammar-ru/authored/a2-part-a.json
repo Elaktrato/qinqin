@@ -1,0 +1,1507 @@
+{
+  "level": {
+    "id": "a2"
+  },
+  "rows": [
+    {
+      "row": 1,
+      "label": "Past Continuous: I was working (процесс в прошлом)",
+      "lesson": {
+        "id": "a2-past-continuous",
+        "level": "a2",
+        "title": "Past Continuous: I was working",
+        "summary": "Past Continuous (was/were + -ing) описывает действие, которое шло в определённый момент в прошлом: At eight I was having dinner. Вместе с Past Simple оно показывает, что действие прервали: I was cooking when the phone rang.",
+        "pattern": [
+          "I / he / she / it was + -ing; you / we / they were + -ing",
+          "Отрицание: wasn't / weren't + -ing; вопрос: Was she working? Were you sleeping?",
+          "I was cooking (фон) when the phone rang (короткое событие)."
+        ],
+        "body": [
+          "Past Continuous (прошедшее длительное время) образуется из was или were и формы глагола на -ing: I was working (я работал, был занят работой), they were sleeping (они спали). Was ставится после I, he, she и it, were – после you, we и they. Отрицание: wasn't или weren't: I wasn't listening (я не слушал). В вопросе подлежащее и was/were меняются местами: What were you doing at ten last night? (Что ты делал вчера в десять вечера?). В русском такой отдельной формы нет: процесс передаёт несовершенный вид («готовила», «работал»). Но Past Continuous не равен несовершенному виду. Несовершенный вид может означать и привычку, повторение («каждое лето мы ездили на море»), а для этого в английском нужен Past Simple или used to. Past Continuous говорит только о том, что действие шло в конкретный момент: At eight o'clock I was having dinner (В восемь часов я как раз ужинал). А I had dinner at eight значит, что ужин начался в восемь (в восемь я сел ужинать).",
+          "Очень часто Past Continuous стоит рядом с Past Simple (простым прошедшим временем: I cooked, the phone rang). Длинное действие, которое уже шло, стоит в Past Continuous, а короткое событие, которое его прервало, – в Past Simple: I was cooking when the phone rang (Я готовила, когда зазвонил телефон). В русском эта разница часто видна в виде глагола: «готовила» (несовершенный), «зазвонил» (совершенный). Запомните: после when (когда) обычно идёт короткое событие в Past Simple, после while (пока, в то время как) – длинное действие в Past Continuous: While we were walking home, it started to rain (Пока мы шли домой, пошёл дождь). Обратите внимание на it в it started to rain: по-русски подлежащее здесь «дождь», а английскому нужно it. Фраза I cooked when the phone rang звучит так, будто готовить начали только после звонка.",
+          "В рассказах Past Continuous рисует фон, сцену до начала главного действия: The sun was shining and the children were playing in the garden (Светило солнце, и дети играли в саду). Дальше история идёт в Past Simple: Suddenly a dog ran into the garden (Вдруг в сад вбежала собака). Глаголы состояния, например know (знать), like (нравиться) или want (хотеть), обычно не ставятся в форму на -ing: I knew the answer (я знал ответ), а не I was knowing the answer, хотя русский глагол «знать» несовершенного вида."
+        ],
+        "examples": [
+          {
+            "id": "a2-past-continuous-1",
+            "text": "At eight o'clock I was having dinner with my family.",
+            "translation": "В восемь часов я как раз ужинал с семьёй.",
+            "focus": "was having",
+            "distractors": [
+              "were having",
+              "was have",
+              "am having"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-past-continuous-2",
+            "text": "I was cooking when the phone rang.",
+            "translation": "Я готовила, когда зазвонил телефон.",
+            "focus": "rang",
+            "distractors": [
+              "ringed",
+              "rings",
+              "has rung"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-past-continuous-3",
+            "text": "While we were walking home, it started to rain.",
+            "translation": "Пока мы шли домой, пошёл дождь.",
+            "focus": "were walking",
+            "distractors": [
+              "was walking",
+              "are walking",
+              "have walked"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-past-continuous-4",
+            "text": "What were you doing at ten last night?",
+            "translation": "Что ты делал вчера в десять вечера?",
+            "focus": "were you doing",
+            "distractors": [
+              "was you doing",
+              "you were doing",
+              "are you doing"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-past-continuous-5",
+            "text": "Sorry, I wasn't listening. Can you say that again?",
+            "translation": "Извини, я не слушал. Можешь повторить?",
+            "focus": "wasn't listening",
+            "distractors": [
+              "weren't listening",
+              "wasn't listen",
+              "not was listening"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-past-continuous-6",
+            "text": "The sun was shining and the children were playing in the garden.",
+            "translation": "Светило солнце, и дети играли в саду.",
+            "focus": "were playing",
+            "distractors": [
+              "was playing",
+              "were play",
+              "are playing"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-past-continuous-7",
+            "text": "Were you working yesterday afternoon?",
+            "translation": "Ты работал вчера после обеда?",
+            "focus": "Were",
+            "distractors": [
+              "Was",
+              "Did",
+              "Are"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "be",
+          "while",
+          "when"
+        ]
+      }
+    },
+    {
+      "row": 2,
+      "label": "Present Perfect: I have seen (опыт)",
+      "lesson": {
+        "id": "a2-present-perfect",
+        "level": "a2",
+        "title": "Present Perfect: I have seen",
+        "summary": "Present Perfect (have/has + причастие прошедшего времени) говорит о жизненном опыте, о том, что вы уже успели сделать или повидать, без указания времени: Have you ever been to Scotland? I've never eaten sushi. Здесь же главные неправильные причастия и разница между been и gone.",
+        "pattern": [
+          "I / you / we / they have ('ve) + past participle; he / she / it has ('s) + past participle",
+          "Have you ever been to ...? I've never eaten ... She hasn't seen it.",
+          "He's been to Spain (был там, вернулся) / He's gone to Spain (уехал, сейчас там)"
+        ],
+        "body": [
+          "Present Perfect образуется из have или has и past participle (причастия прошедшего времени): I have seen (я видел), she has worked (она работала). Has ставится после he, she и it, have – после всех остальных. В разговоре почти всегда сокращают: I've, you've, we've, they've, he's, she's, it's; в отрицании haven't и hasn't: I haven't done my homework (Я не сделал домашнее задание). Внимание: he's может значить и he is, и he has; это видно по глаголу после него: he's working (он сейчас работает), he's worked (он работал). Have здесь вспомогательный глагол, и он один для всех глаголов, даже для глаголов движения: She has arrived (она приехала), а не she is arrived.",
+          "Правильные глаголы образуют причастие с -ed, как и Past Simple: work, worked (работать); play, played (играть). Самые частые неправильные глаголы лучше выучить наизусть, сразу все три формы: be, was/were, been (быть); do, did, done (делать); see, saw, seen (видеть); go, went, gone (идти, ехать); make, made, made (делать, изготавливать); write, wrote, written (писать); eat, ate, eaten (есть). Типичная ошибка: взять вместо причастия форму Past Simple. I've never ate sushi неверно, правильно: I've never eaten sushi (Я никогда не ел суши).",
+          "В русском и Present Perfect, и Past Simple передаются одним прошедшим временем, и вид глагола здесь не помогает: Present Perfect не то же самое, что совершенный вид. Present Perfect нужен для жизненного опыта до настоящего момента, когда неважно, когда именно это было. С ним часто стоят ever (когда-нибудь) в вопросах и never (никогда): Have you ever been to Scotland? (Ты когда-нибудь был в Шотландии?) We've seen that film three times (Мы смотрели этот фильм три раза). Если вы называете законченное время, например yesterday (вчера) или last year (в прошлом году), нужен Past Simple; об этом следующий урок. И следите за отрицанием: по-русски «никогда не ел», с двумя отрицаниями, а по-английски только never, без not. I haven't never eaten sushi неверно.",
+          "У go в Present Perfect два варианта с разным смыслом: gone и been (причастие от be). Been значит, что человек где-то побывал и вернулся: She's been to Spain (Она была в Испании). Gone значит, что человек уехал и всё ещё там: She's gone to Spain. She'll be back next week (Она уехала в Испанию. Вернётся на следующей неделе). Поэтому о поездках спрашивают Have you ever been to ...?, а не gone. В русском здесь тоже два разных глагола, «была» и «уехала», так что разницу запомнить легко."
+        ],
+        "examples": [
+          {
+            "id": "a2-present-perfect-1",
+            "text": "Have you ever been to Scotland?",
+            "translation": "Ты когда-нибудь был в Шотландии?",
+            "focus": "been",
+            "distractors": [
+              "was",
+              "go",
+              "went"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-present-perfect-2",
+            "text": "I've never eaten sushi.",
+            "translation": "Я никогда не ел суши.",
+            "focus": "eaten",
+            "distractors": [
+              "ate",
+              "eat",
+              "eated"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-present-perfect-3",
+            "text": "She's gone to Spain. She'll be back next week.",
+            "translation": "Она уехала в Испанию. Вернётся на следующей неделе.",
+            "focus": "gone",
+            "distractors": [
+              "been",
+              "went",
+              "go"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-present-perfect-4",
+            "text": "We've seen that film three times.",
+            "translation": "Мы смотрели этот фильм три раза.",
+            "focus": "seen",
+            "distractors": [
+              "saw",
+              "see",
+              "seed"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-present-perfect-5",
+            "text": "My brother has written two books.",
+            "translation": "Мой брат написал две книги.",
+            "focus": "has written",
+            "distractors": [
+              "have written",
+              "has wrote",
+              "is written"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-present-perfect-6",
+            "text": "I haven't done my homework.",
+            "translation": "Я не сделал домашнее задание.",
+            "focus": "haven't done",
+            "distractors": [
+              "haven't did",
+              "hasn't done",
+              "don't have done"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-present-perfect-7",
+            "text": "They've made a cake for your birthday.",
+            "translation": "Они испекли торт к твоему дню рождения.",
+            "focus": "made",
+            "distractors": [
+              "maked",
+              "make",
+              "makes"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "have",
+          "ever",
+          "never",
+          "be",
+          "go"
+        ]
+      }
+    },
+    {
+      "row": 3,
+      "label": "I have seen или I saw?",
+      "lesson": {
+        "id": "a2-perfect-or-past",
+        "level": "a2",
+        "title": "I have seen или I saw? Present Perfect или Past Simple",
+        "summary": "Present Perfect связывает прошлое с настоящим и не называет законченного времени (Have you ever met ...? So far we have had three tests). С законченным временем и в вопросах с when нужен Past Simple: I saw Anna yesterday. When did you arrive?",
+        "pattern": [
+          "нет законченного времени, связь с настоящим: Have you ever ...? I've lost my keys. so far, this term",
+          "законченное время: I saw it yesterday / last week / in 2019 / two days ago. When did you ...?",
+          "неверно: I have seen him yesterday."
+        ],
+        "body": [
+          "В русском в обоих случаях стоит прошедшее время: и «Вчера я видел Анну», и «Ты когда-нибудь видел Анну?». Английский здесь выбирает между двумя формами. Present Perfect нельзя ставить рядом с указанием законченного, уже прошедшего времени: I have seen Anna yesterday неверно. Как только вы говорите, когда это было, с yesterday (вчера), last week (на прошлой неделе), in 2019 (в 2019 году), two days ago (два дня назад) или at the weekend (на выходных, если они уже прошли), нужен Past Simple: I saw Anna yesterday (Вчера я видел Анну). То же самое в вопросах с when (когда), ведь они спрашивают о конкретном моменте в прошлом: When did you arrive? (Когда ты приехал?), а не When have you arrived?",
+          "Present Perfect нужен, когда прошлое связано с настоящим и законченное время не названо. Это жизненный опыт до сегодняшнего дня: Have you ever met a famous person? (Ты когда-нибудь встречал знаменитость?). Это результат, который важен сейчас: I've lost my keys (Я потерял ключи, и их до сих пор нет). И это периоды, которые ещё не закончились, например today (сегодня), this week (на этой неделе) или so far (пока что, до сих пор): So far we have had three tests this term (Пока что в этой четверти у нас было три контрольные).",
+          "Past Simple нужен и для законченных историй, и для людей и вещей, которых больше нет: Shakespeare wrote Hamlet (Шекспир написал «Гамлета»), ведь его жизнь закончилась. Обратите внимание: «написал» и «потерял» оба совершенного вида, но в английском это Past Simple и Present Perfect, так что вид глагола здесь не подсказка. Разговор часто начинается в Present Perfect и продолжается в Past Simple, когда речь заходит о подробностях: Have you ever been to Paris? Yes, we went there last summer (Ты был когда-нибудь в Париже? Да, мы ездили туда прошлым летом). Спрашивайте себя: я говорю, когда это было, или дело закончено? Тогда Past Simple. Речь о том, что было до сих пор (опыт, результат, период, который ещё не закончился)? Тогда Present Perfect."
+        ],
+        "examples": [
+          {
+            "id": "a2-perfect-or-past-1",
+            "text": "I saw Anna yesterday.",
+            "translation": "Вчера я видел Анну.",
+            "focus": "saw",
+            "distractors": [
+              "have seen",
+              "see",
+              "am seeing"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-perfect-or-past-2",
+            "text": "When did you arrive?",
+            "translation": "Когда ты приехал?",
+            "focus": "did you arrive",
+            "distractors": [
+              "have you arrived",
+              "you arrived",
+              "did you arrived"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-perfect-or-past-3",
+            "text": "Have you ever met a famous person?",
+            "translation": "Ты когда-нибудь встречал знаменитость?",
+            "focus": "Have",
+            "distractors": [
+              "Do",
+              "Are",
+              "Has"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-perfect-or-past-4",
+            "text": "We went to Paris last summer.",
+            "translation": "Прошлым летом мы ездили в Париж.",
+            "focus": "went",
+            "distractors": [
+              "have gone",
+              "have been",
+              "go"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-perfect-or-past-5",
+            "text": "Shakespeare wrote Hamlet.",
+            "translation": "Шекспир написал «Гамлета».",
+            "focus": "wrote",
+            "distractors": [
+              "has written",
+              "has wrote",
+              "was write"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-perfect-or-past-6",
+            "text": "So far we have had three tests this term.",
+            "translation": "Пока что в этой четверти у нас было три контрольные.",
+            "focus": "have had",
+            "distractors": [
+              "had",
+              "were having",
+              "has had"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-perfect-or-past-7",
+            "text": "Did you see the match last night?",
+            "translation": "Ты смотрел вчера вечером матч?",
+            "focus": "Did",
+            "distractors": [
+              "Have",
+              "Do",
+              "Has"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "yesterday",
+          "when",
+          "ever",
+          "last"
+        ]
+      }
+    },
+    {
+      "row": 4,
+      "label": "just, already и yet",
+      "lesson": {
+        "id": "a2-just-already-yet",
+        "level": "a2",
+        "title": "just, already и yet с Present Perfect",
+        "summary": "В британском английском just (только что), already (уже) и yet (уже, ещё не) стоят с Present Perfect. Just и already обычно ставятся перед причастием, yet – в конце вопроса или отрицания: Have you eaten yet? I haven't finished yet. I still haven't ...",
+        "pattern": [
+          "I've just arrived. We've already booked. (между have и причастием)",
+          "Have you eaten yet? I haven't finished yet. (yet в конце)",
+          "I still haven't found it. (still перед haven't)"
+        ],
+        "body": [
+          "В британском английском с just, already и yet используется Present Perfect, потому что речь идёт о том, что к настоящему моменту произошло или не произошло. Just значит «только что»: I've just arrived at the station (Я только что приехал на вокзал). Already значит «уже», раньше, чем ожидалось: We've already booked the tickets (Мы уже забронировали билеты). Оба слова обычно стоят между have/has и причастием; already можно услышать и в конце предложения: I've done it already (Я это уже сделал). По-русски здесь обычное прошедшее время («приехал», «забронировали»), но в английском с этими словами нужен Present Perfect. В американском английском здесь часто звучит Past Simple: I just arrived, did you eat yet?; в британском нормой считается Present Perfect.",
+          "Yet стоит в вопросах и отрицаниях, причём в конце предложения. В вопросе оно значит «уже»: Have you eaten yet? (Ты уже поел?). В отрицании вместе с haven't оно значит «ещё не»: I haven't finished yet (Я ещё не закончил). Здесь типичная ловушка: русское «уже» в вопросе обычно передаётся словом yet, а не already. Already в вопросе выражает удивление: Have you already finished? That was quick! (Ты что, уже закончил? Быстро ты!). И следите за порядком слов: по-русски можно сказать и «ещё не закончил», и «не закончил ещё», а английское yet остаётся в конце.",
+          "Still (всё ещё, до сих пор) в отрицании стоит перед haven't или hasn't и подчёркивает, что это давно должно было случиться: I still haven't found my passport (Я до сих пор не нашёл паспорт). Сравните: I haven't found it yet звучит нейтрально (ещё не нашёл), а I still haven't found it звучит нетерпеливо или встревоженно. В ответах yet тоже стоит в конце: Is Tom here? No, he hasn't arrived yet (Том здесь? Нет, он ещё не пришёл)."
+        ],
+        "examples": [
+          {
+            "id": "a2-just-already-yet-1",
+            "text": "I've just arrived at the station.",
+            "translation": "Я только что приехал на вокзал.",
+            "focus": "just",
+            "distractors": [
+              "yet",
+              "still",
+              "ever"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-just-already-yet-2",
+            "text": "Have you eaten yet?",
+            "translation": "Ты уже поел?",
+            "focus": "yet",
+            "distractors": [
+              "still",
+              "ever"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-just-already-yet-3",
+            "text": "I haven't finished yet.",
+            "translation": "Я ещё не закончил.",
+            "focus": "yet",
+            "distractors": [
+              "already",
+              "still",
+              "since"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-just-already-yet-4",
+            "text": "We've already booked the tickets.",
+            "translation": "Мы уже забронировали билеты.",
+            "focus": "already",
+            "distractors": [
+              "yet",
+              "still",
+              "ever"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-just-already-yet-5",
+            "text": "I still haven't found my passport.",
+            "translation": "Я до сих пор не нашёл паспорт.",
+            "focus": "still",
+            "distractors": [
+              "yet",
+              "already",
+              "since"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-just-already-yet-6",
+            "text": "Is Tom here? No, he hasn't arrived yet.",
+            "translation": "Том здесь? Нет, он ещё не пришёл.",
+            "focus": "hasn't arrived",
+            "distractors": [
+              "has arrived",
+              "hasn't arrive",
+              "isn't arrived"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-just-already-yet-7",
+            "text": "Have you already finished? That was quick!",
+            "translation": "Ты что, уже закончил? Быстро ты!",
+            "focus": "already",
+            "distractors": [
+              "yet",
+              "still"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "just",
+          "already",
+          "yet",
+          "still"
+        ]
+      }
+    },
+    {
+      "row": 5,
+      "label": "for, since и How long have you...?",
+      "lesson": {
+        "id": "a2-for-since",
+        "level": "a2",
+        "title": "for, since и How long have you ...?",
+        "summary": "Для того, что началось в прошлом и длится до сих пор, в английском нужен Present Perfect, а не настоящее время, как в русском: I've lived here for three years / since 2021. For стоит перед отрезком времени, since – перед моментом; ago говорит, когда что-то произошло.",
+        "pattern": [
+          "I've lived here for three years. (for + отрезок времени)",
+          "I've lived here since 2021 / since I was a child. (since + момент)",
+          "How long have you known her? / I met him ten years ago. (Past Simple)"
+        ],
+        "body": [
+          "По-русски говорят «Я живу здесь уже три года» или «Я живу здесь с 2021 года», в настоящем времени. В английском так нельзя: I live here three years и I live here since 2021 неверны. Для состояния, которое началось в прошлом и продолжается сейчас, нужен Present Perfect: I've lived here for three years (Я живу здесь три года). Настоящее время I live here говорит только о том, где вы живёте сейчас; связь прошлого с настоящим в английском выражает само время глагола. Это одна из самых частых ошибок русскоговорящих, её стоит хорошо отработать.",
+          "Для указания длительности в английском есть два предлога. For стоит перед отрезком времени, то есть продолжительностью: for three years (три года, уже три года), for two weeks (две недели), for ages (целую вечность). В русском здесь часто нет никакого предлога, а в английском for нужен. Since стоит перед моментом, когда что-то началось, как русское «с» или «с тех пор как»: since 2021 (с 2021 года), since Monday (с понедельника), since last June (с июня прошлого года), since I was a child (с детства, с тех пор как я был ребёнком). Спросите себя: сколько времени? Тогда for. С какого момента? Тогда since. Вопрос о длительности звучит How long have you ...?: How long have you known her? (Как давно ты её знаешь?), а не How long do you know her? И не переводите «с» как from: from 2021 обычно требует и конца, как в from 2021 to 2023 (с 2021 по 2023 год).",
+          "С ago всё иначе: оно, как русское «назад», стоит после указания времени и говорит, когда произошло что-то законченное, если отсчитывать от сегодняшнего дня. Поэтому с ним нужен Past Simple: I met him ten years ago (Я познакомился с ним десять лет назад). Сравните: I've known him for ten years (Я знаю его десять лет) описывает состояние до сегодняшнего дня, а I met him ten years ago называет момент, когда всё началось. For употребляется и в отрицании: I haven't seen Mark for ages (Я сто лет не видел Марка)."
+        ],
+        "examples": [
+          {
+            "id": "a2-for-since-1",
+            "text": "I've lived here for three years.",
+            "translation": "Я живу здесь три года.",
+            "focus": "for",
+            "distractors": [
+              "since",
+              "during",
+              "ago"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-for-since-2",
+            "text": "She's worked at the hospital since 2021.",
+            "translation": "Она работает в больнице с 2021 года.",
+            "focus": "since",
+            "distractors": [
+              "for",
+              "from",
+              "ago"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-for-since-3",
+            "text": "How long have you known her?",
+            "translation": "Как давно ты её знаешь?",
+            "focus": "have you known",
+            "distractors": [
+              "do you know",
+              "are you knowing",
+              "you have known"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-for-since-4",
+            "text": "They have had their dog since Christmas.",
+            "translation": "Собака у них с Рождества.",
+            "focus": "have had",
+            "distractors": [
+              "have",
+              "are having",
+              "had"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-for-since-5",
+            "text": "I met him ten years ago.",
+            "translation": "Я познакомился с ним десять лет назад.",
+            "focus": "ago",
+            "distractors": [
+              "for",
+              "since"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-for-since-6",
+            "text": "I haven't seen Mark for ages.",
+            "translation": "Я сто лет не видел Марка.",
+            "focus": "for",
+            "distractors": [
+              "since",
+              "ago",
+              "during"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-for-since-7",
+            "text": "I've lived in London since I was a child.",
+            "translation": "Я живу в Лондоне с детства.",
+            "focus": "I've lived",
+            "distractors": [
+              "I live",
+              "I'm living",
+              "I lived"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "for",
+          "since",
+          "ago",
+          "long"
+        ]
+      }
+    },
+    {
+      "row": 6,
+      "label": "going to: планы и прогнозы",
+      "lesson": {
+        "id": "a2-going-to",
+        "level": "a2",
+        "title": "going to: планы и прогнозы",
+        "summary": "Be going to + начальная форма глагола говорит о том, что вы уже решили сделать (I'm going to study medicine), и о том, что вот-вот случится по видимым признакам (Look at those clouds, it's going to rain). Going to go правильно; gonna бывает только в устной речи.",
+        "pattern": [
+          "am / is / are + going to + начальная форма: I'm going to study medicine.",
+          "Отрицание: I'm not / she isn't / we aren't going to ...; вопрос: Are you going to ...?",
+          "Look at those clouds. It's going to rain."
+        ],
+        "body": [
+          "Going to образуется из нужной формы be (am, is, are), going to и начальной формы глагола: I'm going to study medicine (Я собираюсь изучать медицину, я буду поступать на медицинский). Отрицание: We aren't going to move house this year (В этом году мы не будем переезжать); вопрос: Are you going to watch the match tonight? (Ты будешь смотреть матч сегодня вечером?). После to всегда стоит начальная форма, никогда не форма на -ing: going to study, а не going to studying. И be нельзя пропускать: I'm going to, а не I going to. Русскоговорящие часто теряют am/is/are, потому что в русском настоящем времени глагол «быть» не нужен; в английском без него предложение неверно.",
+          "Going to нужно, когда речь идёт о том, что вы решили сделать ещё до разговора: I've decided. I'm going to learn to drive (Я решил. Я буду учиться водить машину). По-русски здесь будущее время («буду учиться»), настоящее («иду в автошколу») или «собираюсь». С going to стоят и прогнозы, для которых уже сейчас есть видимая причина: Look at those clouds. It's going to rain (Посмотри на эти тучи. Сейчас пойдёт дождь). Обратите внимание на it: по-русски просто «Пойдёт дождь», а английскому нужно подлежащее it. Be careful! You're going to fall (Осторожно! Ты сейчас упадёшь).",
+          "Going to go может показаться повтором, но это совершенно нормально: She's going to go to Italy in the summer (Летом она поедет в Италию). Многие говорят и короче, She's going to Italy in the summer, с Present Continuous для твёрдо договорённых планов. Gonna означает то же, что going to: это быстрое разговорное произношение (I'm gonna call her, я ей позвоню); его слышно в фильмах и песнях, но в обычных текстах так не пишут."
+        ],
+        "examples": [
+          {
+            "id": "a2-going-to-1",
+            "text": "I'm going to study medicine next year.",
+            "translation": "В следующем году я буду изучать медицину.",
+            "focus": "going to study",
+            "distractors": [
+              "going study",
+              "going to studying",
+              "go to study"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-going-to-2",
+            "text": "Look at those clouds. It's going to rain.",
+            "translation": "Посмотри на эти тучи. Сейчас пойдёт дождь.",
+            "focus": "going to rain",
+            "distractors": [
+              "going to raining",
+              "going rain",
+              "go to rain"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-going-to-3",
+            "text": "Are you going to watch the match tonight?",
+            "translation": "Ты будешь смотреть матч сегодня вечером?",
+            "focus": "going to watch",
+            "distractors": [
+              "going watch",
+              "go to watch",
+              "going to watched"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-going-to-4",
+            "text": "We aren't going to move house this year.",
+            "translation": "В этом году мы не будем переезжать.",
+            "focus": "aren't",
+            "distractors": [
+              "don't",
+              "isn't",
+              "won't"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-going-to-5",
+            "text": "She's going to go to Italy in the summer.",
+            "translation": "Летом она поедет в Италию.",
+            "focus": "going to go",
+            "distractors": [
+              "going go",
+              "going to going",
+              "go to go"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-going-to-6",
+            "text": "Be careful! You're going to fall.",
+            "translation": "Осторожно! Ты сейчас упадёшь.",
+            "focus": "going to fall",
+            "distractors": [
+              "going to falling",
+              "going fall",
+              "go to fall"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-going-to-7",
+            "text": "I've decided. I'm going to learn to drive.",
+            "translation": "Я решил. Я буду учиться водить машину.",
+            "focus": "I'm going to learn",
+            "distractors": [
+              "I going to learn",
+              "I'm go to learn",
+              "I'm going learn"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "go",
+          "rain"
+        ]
+      }
+    },
+    {
+      "row": 7,
+      "label": "will и shall",
+      "lesson": {
+        "id": "a2-will",
+        "level": "a2",
+        "title": "will и shall: I'll help you, Shall I ...?",
+        "summary": "Will ('ll) нужно для решения в момент речи (I'll take the green one), предложений помощи и обещаний (I'll phone you tomorrow) и прогнозов, основанных на вашем мнении (I think she'll win). Shall I ...? и Shall we ...? в британском английском служат для предложений: «Мне ...?», «Давай ...?».",
+        "pattern": [
+          "will ('ll) + начальная форма; отрицание won't + начальная форма",
+          "I'll take the green one. I think she'll win. He won't eat his vegetables.",
+          "Shall I open the window? Shall we go for a walk?"
+        ],
+        "body": [
+          "Will не меняется по лицам и стоит перед начальной формой глагола: I will help (я помогу), she will help (она поможет). В разговоре его почти всегда сокращают до 'll: I'll, you'll, she'll, we'll. Отрицание: won't (will not): I won't tell anyone, I promise (Я никому не скажу, обещаю). После will не бывает to: I will help, а не I will to help. И will не значит «хотеть»: «я хочу домой» по-английски будет I want to go home, а не I will go home.",
+          "Will нужно для решения, которое вы принимаете прямо сейчас, во время разговора: The green one or the blue one? I'll take the green one (Зелёный или синий? Я возьму зелёный). Если вы решили заранее, используйте going to (см. урок о going to). Will стоит и в предложениях помощи и обещаниях: I'll phone you tomorrow (Я позвоню тебе завтра), и в прогнозах, основанных на вашем мнении, часто с I think: I think she'll win the race (Думаю, она выиграет забег). По-русски здесь обычно будущее время совершенного вида («возьму», «позвоню», «выиграет»). Won't может значить и то, что кто-то отказывается что-то делать: He won't eat his vegetables (Он ни в какую не хочет есть овощи).",
+          "Shall в британском английском употребляют прежде всего в вопросах с I и we, чтобы что-то предложить: Shall I open the window? (Мне открыть окно?) Shall we go for a walk after lunch? (Давай погуляем после обеда?). Русские «Мне ...?» и «Давай(те) ...?» передаются как Shall I ...? и Shall we ...?. Не путайте с Let's: Let's go for a walk (Давай погуляем) не вопрос, а прямое предложение, и после let всегда us, а не we. В американском английском вместо shall чаще говорят Should I ...? или Do you want me to ...?."
+        ],
+        "examples": [
+          {
+            "id": "a2-will-1",
+            "text": "The green one or the blue one? I'll take the green one.",
+            "translation": "Зелёный или синий? Я возьму зелёный.",
+            "focus": "I'll take",
+            "distractors": [
+              "I will to take",
+              "I taking",
+              "I'll taking"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-will-2",
+            "text": "I won't tell anyone, I promise.",
+            "translation": "Я никому не скажу, обещаю.",
+            "focus": "won't",
+            "distractors": [
+              "willn't",
+              "not will",
+              "don't will"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-will-3",
+            "text": "I think she'll win the race.",
+            "translation": "Думаю, она выиграет забег.",
+            "focus": "she'll win",
+            "distractors": [
+              "she will to win",
+              "she'll wins",
+              "she going to win"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-will-4",
+            "text": "Shall I make you a cup of tea?",
+            "translation": "Сделать тебе чашку чаю?",
+            "focus": "Shall",
+            "distractors": [
+              "Let",
+              "Am"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-will-5",
+            "text": "Shall we go for a walk after lunch?",
+            "translation": "Давай погуляем после обеда?",
+            "focus": "Shall we",
+            "distractors": [
+              "Shall us",
+              "Let we",
+              "Will we to"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-will-6",
+            "text": "I'll phone you tomorrow, I promise.",
+            "translation": "Я позвоню тебе завтра, обещаю.",
+            "focus": "I'll phone",
+            "distractors": [
+              "I phone",
+              "I'm phone",
+              "I will phoning"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-will-7",
+            "text": "He won't eat his vegetables.",
+            "translation": "Он ни в какую не хочет есть овощи.",
+            "focus": "won't",
+            "distractors": [
+              "willn't",
+              "not will",
+              "don't"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "will",
+          "shall",
+          "promise"
+        ]
+      }
+    },
+    {
+      "row": 8,
+      "label": "Настоящее время о будущем",
+      "lesson": {
+        "id": "a2-future-present",
+        "level": "a2",
+        "title": "Настоящее время о будущем: I'm meeting Tom, the train leaves",
+        "summary": "Твёрдые договорённости стоят в Present Continuous (I'm meeting Tom on Friday), расписания и программы – в Present Simple (The train leaves at six). В придаточных времени и условия после when, if, as soon as, before и after will не ставят: When I get home, I'll call you.",
+        "pattern": [
+          "Договорённость: I'm meeting Tom on Friday. Расписание: The train leaves at six.",
+          "Обзор: going to = план, will = решение сейчас, мнение, обещание",
+          "When / If / As soon as / Before / After + настоящее время, ... will: When I get home, I'll call you."
+        ],
+        "body": [
+          "Для твёрдых договорённостей с другими людьми, когда уже известны время, день или место, в английском используется Present Continuous (am/is/are + -ing): I'm meeting Tom on Friday (В пятницу я встречаюсь с Томом). We're flying to Rome on Saturday morning (В субботу утром мы летим в Рим; билеты уже куплены). В русском здесь тоже часто настоящее время («встречаюсь», «летим»), но в английском это обязательно длительная форма: I meet Tom on Friday звучит неправильно.",
+          "Для расписаний, графиков и программ, которые от вас не зависят, нужен Present Simple: The train leaves at six (Поезд отправляется в шесть). The film starts at half past eight (Фильм начинается в половине девятого). В британской речи часто говорят коротко half eight: это 8:30, половина девятого, а не половина восьмого. Короткий обзор способов говорить о будущем: Present Continuous – для договорённостей, Present Simple – для расписаний, going to – для планов и видимых прогнозов, will – для решений в момент речи, предложений помощи, обещаний и мнений.",
+          "Важное правило: после союзов времени и условия when (когда), if (если), as soon as (как только), before (перед тем как) и after (после того как) в придаточном предложении стоит настоящее время, даже если речь о будущем. Will стоит только в главном предложении: When I get home, I'll call you (Когда я приду домой, я тебе позвоню), а не when I will get home. Здесь русский и английский расходятся: по-русски в обеих частях будущее время («приду», «позвоню»), а по-английски в части с when только настоящее. Так же: If it rains tomorrow, we'll stay at home (Если завтра пойдёт дождь, мы останемся дома) и I'll text you as soon as I arrive (Я напишу тебе, как только приеду)."
+        ],
+        "examples": [
+          {
+            "id": "a2-future-present-1",
+            "text": "I'm meeting Tom on Friday.",
+            "translation": "В пятницу я встречаюсь с Томом.",
+            "focus": "I'm meeting",
+            "distractors": [
+              "I meet",
+              "I'm meet",
+              "I meeting"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-future-present-2",
+            "text": "The train leaves at six.",
+            "translation": "Поезд отправляется в шесть.",
+            "focus": "leaves",
+            "distractors": [
+              "leave",
+              "will leaving",
+              "leaving"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-future-present-3",
+            "text": "When I get home, I'll call you.",
+            "translation": "Когда я приду домой, я тебе позвоню.",
+            "focus": "get",
+            "distractors": [
+              "will get",
+              "got",
+              "getting"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-future-present-4",
+            "text": "We're flying to Rome on Saturday morning.",
+            "translation": "В субботу утром мы летим в Рим.",
+            "focus": "We're flying",
+            "distractors": [
+              "We flying",
+              "We're fly",
+              "We'll flying"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-future-present-5",
+            "text": "If it rains tomorrow, we'll stay at home.",
+            "translation": "Если завтра пойдёт дождь, мы останемся дома.",
+            "focus": "rains",
+            "distractors": [
+              "will rain",
+              "rain",
+              "raining"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-future-present-6",
+            "text": "The film starts at half past eight.",
+            "translation": "Фильм начинается в половине девятого.",
+            "focus": "starts",
+            "distractors": [
+              "start",
+              "is start",
+              "starting"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-future-present-7",
+            "text": "I'll text you as soon as I arrive.",
+            "translation": "Я напишу тебе, как только приеду.",
+            "focus": "arrive",
+            "distractors": [
+              "will arrive",
+              "arrived",
+              "arriving"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "when",
+          "if",
+          "soon",
+          "before",
+          "after"
+        ]
+      }
+    },
+    {
+      "row": 9,
+      "label": "Сравнение: bigger, more expensive",
+      "lesson": {
+        "id": "a2-comparatives",
+        "level": "a2",
+        "title": "Сравнение: bigger, more expensive, as ... as",
+        "summary": "Короткие прилагательные получают -er (bigger, nicer, happier), длинные стоят с more (more expensive). Неправильные формы: better, worse, further/farther. После сравнения идёт than (taller than me, than I am); равенство выражает as ... as, неравенство not as ... as.",
+        "pattern": [
+          "короткие: tall, taller; big, bigger; nice, nicer; happy, happier. длинные: more expensive",
+          "good, better; bad, worse; far, further / farther. much / a bit + сравнительная степень",
+          "taller than me / than I am; as heavy as; not as heavy as"
+        ],
+        "body": [
+          "Односложные прилагательные в сравнительной степени получают -er: tall, taller (высокий, выше), cheap, cheaper (дешёвый, дешевле). При этом иногда меняется написание. Если слово оканчивается на -e, добавляется только -r: nice, nicer (милый, милее). Если оно оканчивается на одну гласную и одну согласную, согласная удваивается: big, bigger (большой, больше), hot, hotter (жаркий, жарче); но cheap, cheaper и new, newer (новый, новее). Двусложные прилагательные на -y получают -ier: happy, happier (счастливый, счастливее), easy, easier (лёгкий, легче). Большинство других двусложных и все прилагательные из трёх и более слогов стоят с more: more expensive (дороже), more interesting (интереснее). Это похоже на русское «более дорогой», но одно из двух: либо -er, либо more. Форм expensiver и more expensiver (как неправильное «более дороже») в английском нет.",
+          "Три употребительных прилагательных образуют формы не по правилу: good, better (хороший, лучше), bad, worse (плохой, хуже), far, further или farther (далёкий, дальше). В британском английском обычно говорят further. Усилить сравнение можно с much (намного) или a bit (немного): She feels much better now (Ей сейчас намного лучше). The flat is a bit smaller than our old one (Эта квартира немного меньше нашей старой).",
+          "Русское «чем» в сравнении передаётся словом than, а не as и не then: My brother is taller than me (Мой брат выше меня). После than в обычной речи стоит объектная форма местоимения, me, him, her, us, them, или целое предложение: taller than I am. Русское «выше меня» без «чем» тоже передаётся через than. Для равенства нужно as ... as (такой же ..., как): Tom is as tall as his dad (Том такого же роста, как его папа). Отрицание: not as ... as: My bag isn't as heavy as yours (Моя сумка не такая тяжёлая, как твоя). Типичные ошибки: as heavy than, heavier as и so heavy like (дословно «такой тяжёлый, как»)."
+        ],
+        "examples": [
+          {
+            "id": "a2-comparatives-1",
+            "text": "My brother is taller than me.",
+            "translation": "Мой брат выше меня.",
+            "focus": "taller",
+            "distractors": [
+              "more tall",
+              "tall",
+              "tallest"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-comparatives-2",
+            "text": "This hotel is more expensive than the other one.",
+            "translation": "Этот отель дороже, чем тот.",
+            "focus": "more expensive",
+            "distractors": [
+              "expensiver",
+              "most expensive",
+              "more expensiver"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-comparatives-3",
+            "text": "It's hotter today than yesterday.",
+            "translation": "Сегодня жарче, чем вчера.",
+            "focus": "hotter",
+            "distractors": [
+              "hoter",
+              "more hot",
+              "hottest"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-comparatives-4",
+            "text": "She feels much better now.",
+            "translation": "Ей сейчас намного лучше.",
+            "focus": "better",
+            "distractors": [
+              "gooder",
+              "more good",
+              "well"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-comparatives-5",
+            "text": "The flat is a bit smaller than our old one.",
+            "translation": "Эта квартира немного меньше нашей старой.",
+            "focus": "than",
+            "distractors": [
+              "as",
+              "then",
+              "like"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-comparatives-6",
+            "text": "My bag isn't as heavy as yours.",
+            "translation": "Моя сумка не такая тяжёлая, как твоя.",
+            "focus": "as heavy as",
+            "distractors": [
+              "as heavy than",
+              "so heavy like",
+              "heavier as"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-comparatives-7",
+            "text": "Is it further to Leeds or to York?",
+            "translation": "Дальше до Лидса или до Йорка?",
+            "focus": "further",
+            "distractors": [
+              "farer",
+              "more far",
+              "furthest"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-comparatives-8",
+            "text": "You're happier than you were last year.",
+            "translation": "Ты счастливее, чем в прошлом году.",
+            "focus": "happier",
+            "distractors": [
+              "happyer",
+              "happiest",
+              "more happier"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "than",
+          "more",
+          "good",
+          "bad",
+          "far",
+          "much"
+        ]
+      }
+    },
+    {
+      "row": 10,
+      "label": "Превосходная степень: the best, the most expensive",
+      "lesson": {
+        "id": "a2-superlatives",
+        "level": "a2",
+        "title": "Превосходная степень: the tallest, the most expensive, the best",
+        "summary": "Превосходная степень: the + -est (the tallest) или the most (the most expensive); неправильные: the best, the worst, the furthest. С местами и группами нужно in (the best in the team), с числом или периодом – of (the youngest of the three). Также the second biggest и the best film I've ever seen.",
+        "pattern": [
+          "the tallest, the biggest, the happiest; the most expensive; the best, the worst, the furthest",
+          "in + место или группа: the best in the team; of + число или период: the youngest of the three",
+          "the second biggest; the best film I've ever seen"
+        ],
+        "body": [
+          "Превосходная степень строится как сравнительная: короткие прилагательные получают -est, длинные стоят с most, и перед обоими почти всегда стоит артикль the. В русском артиклей нет, поэтому the здесь легко забыть, но без него нельзя. Tall, the tallest (самый высокий), big, the biggest (с удвоением), happy, the happiest; expensive, the most expensive (самый дорогой). Неправильные формы: good, the best (лучший), bad, the worst (самый плохой, худший) и far, the furthest (самый далёкий; реже farthest). Русское «самый» соблазняет сказать the most tall, но с короткими словами так нельзя, а формы expensivest и the baddest тоже неверны.",
+          "Что идёт после превосходной степени? С местами и группами стоит in: It's the tallest building in the city (Это самое высокое здание в городе), the biggest city in the world (самый большой город в мире), the best player in the team (лучший игрок в команде). Русскоговорящие иногда говорят здесь of, потому что по-русски можно и с родительным падежом: «самое высокое здание города». Правильно in. С числом или периодом времени, наоборот, стоит of: She was the youngest of the three sisters (Она была младшей из трёх сестёр), the worst day of the year (худший день года).",
+          "С порядковым числительным говорят, на каком месте что-то стоит: Birmingham is the second biggest city in the UK (Бирмингем – второй по величине город Великобритании); русское «второй по величине» передаётся как the second biggest. Очень часто после превосходной степени идёт предложение с ever (когда-либо) и Present Perfect: That was the best film I've ever seen (Это был лучший фильм, который я когда-либо видел). Never здесь не подходит, хотя по-русски можно сказать и «лучше фильма я никогда не видел»."
+        ],
+        "examples": [
+          {
+            "id": "a2-superlatives-1",
+            "text": "It's the tallest building in the city.",
+            "translation": "Это самое высокое здание в городе.",
+            "focus": "tallest",
+            "distractors": [
+              "taller",
+              "most tall",
+              "tallst"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-superlatives-2",
+            "text": "This is the most expensive restaurant in town.",
+            "translation": "Это самый дорогой ресторан в городе.",
+            "focus": "most expensive",
+            "distractors": [
+              "expensivest",
+              "more expensive",
+              "most expensivest"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-superlatives-3",
+            "text": "It's the biggest city in the world.",
+            "translation": "Это самый большой город в мире.",
+            "focus": "in",
+            "distractors": [
+              "of",
+              "at"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-superlatives-4",
+            "text": "That was the best film I've ever seen.",
+            "translation": "Это был лучший фильм, который я когда-либо видел.",
+            "focus": "ever",
+            "distractors": [
+              "never",
+              "still"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-superlatives-5",
+            "text": "Yesterday was the worst day of the year.",
+            "translation": "Вчера был худший день в году.",
+            "focus": "worst",
+            "distractors": [
+              "baddest",
+              "worse",
+              "most bad"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-superlatives-6",
+            "text": "Birmingham is the second biggest city in the UK.",
+            "translation": "Бирмингем – второй по величине город Великобритании.",
+            "focus": "second biggest",
+            "distractors": [
+              "second bigger",
+              "biggest second",
+              "two biggest"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-superlatives-7",
+            "text": "Which is the furthest planet from the sun?",
+            "translation": "Какая планета дальше всех от Солнца?",
+            "focus": "furthest",
+            "distractors": [
+              "farest",
+              "further",
+              "most far"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-superlatives-8",
+            "text": "She was the youngest of the three sisters.",
+            "translation": "Она была младшей из трёх сестёр.",
+            "focus": "of",
+            "distractors": [
+              "in",
+              "from",
+              "than"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "most",
+          "good",
+          "bad",
+          "far",
+          "ever"
+        ]
+      }
+    }
+  ]
+}

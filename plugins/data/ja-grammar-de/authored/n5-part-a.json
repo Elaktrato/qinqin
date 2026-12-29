@@ -1,0 +1,2736 @@
+{
+ "level": {
+  "id": "n5"
+ },
+ "rows": [
+  {
+   "row": 1,
+   "label": "AはBです / だ (the copula)",
+   "lesson": {
+    "id": "n5-desu",
+    "level": "n5",
+    "title": "です und だ: A ist B",
+    "summary": "A は B です sagt, dass A B ist; です ist die höfliche Kopula, だ ihre einfache Form.",
+    "pattern": [
+     "A は N です",
+     "A は N だ (einfache Form)"
+    ],
+    "body": [
+     "です steht nach einem Nomen und macht daraus eine höfliche Aussage: 私は学生です, ich bin Student. は (gelesen wa) markiert A, das Thema, also das, worüber der Satz spricht. です verändert sich nicht nach Person oder Zahl: Anders als das deutsche „sein“ (bin, bist, ist, sind) gilt dieselbe Form für ich, du, er und sie. In der einfachen, lockeren Sprache wird です zu だ: 明日はテストだ.",
+     "です verwendet man gegenüber Menschen, die man nicht gut kennt, bei der Arbeit und im Unterricht; だ in der Familie und unter engen Freunden, grob vergleichbar mit der Wahl zwischen Sie und du. Für eine Frage hängt man nach です ein か an (学生ですか); das behandelt eine spätere Lektion.",
+     "Im Kontrastbeispiel steht ます, das ein Verb abschließt (食べます), kein Nomen. Ein häufiger Fehler ist です nach einem Verb (食べです) oder ます nach einem Nomen (学生ます): Nomen bekommen です, Verben ます."
+    ],
+    "examples": [
+     {
+      "id": "n5-desu-1",
+      "text": "私は学生です。",
+      "reading": "わたしはがくせいです。",
+      "translation": "Ich bin Student.",
+      "focus": "です",
+      "distractors": [
+       "ます",
+       "を",
+       "が"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-desu-2",
+      "text": "山口さんは先生です。",
+      "reading": "やまぐちさんはせんせいです。",
+      "translation": "Herr Yamaguchi ist Lehrer.",
+      "focus": "は",
+      "distractors": [
+       "を",
+       "に",
+       "で"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-desu-3",
+      "text": "これは本だ。",
+      "reading": "これはほんだ。",
+      "translation": "Das ist ein Buch.",
+      "focus": "だ",
+      "distractors": [
+       "ます",
+       "を",
+       "に"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-desu-4",
+      "text": "中島さんは会社員です。",
+      "reading": "なかじまさんはかいしゃいんです。",
+      "translation": "Frau Nakajima ist Büroangestellte.",
+      "focus": "です",
+      "distractors": [
+       "ます",
+       "を",
+       "ません"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-desu-5",
+      "text": "明日はテストだ。",
+      "reading": "あしたはテストだ。",
+      "translation": "Morgen ist der Test.",
+      "focus": "だ",
+      "distractors": [
+       "ます",
+       "を",
+       "が"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-desu-6",
+      "text": "私はパンを食べます。",
+      "reading": "わたしはパンをたべます。",
+      "translation": "Ich esse Brot.",
+      "focus": "ます",
+      "distractors": [
+       "です",
+       "だ",
+       "を"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "です",
+     "だ"
+    ]
+   }
+  },
+  {
+   "row": 2,
+   "label": "ではありません / じゃない, でした (negative and past copula)",
+   "lesson": {
+    "id": "n5-dewa-arimasen",
+    "level": "n5",
+    "title": "ではありません und でした: ist nicht, war",
+    "summary": "ではありません (locker じゃない) sagt, dass A nicht B ist; でした sagt, dass A B war, und でしたか fragt nach der Vergangenheit.",
+    "pattern": [
+     "N ではありません / じゃありません",
+     "N じゃない (einfache Form)",
+     "N でした / でしたか / ではありませんでした"
+    ],
+    "body": [
+     "Die Verneinung von です ist ではありません. Beim Sprechen wird では oft zu じゃ verkürzt: じゃありません, in der einfachen Sprache じゃない. Die Vergangenheit von です ist でした, die verneinte Vergangenheit ではありませんでした. Für eine Frage hängt man か an: 学生でしたか.",
+     "Diese Formen stehen nach Nomen und nach な-Adjektiven (静かではありません). ではありません ist neutral und höflich, じゃない ist locker und unter Freunden üblich.",
+     "Im Kontrastbeispiel steht くない, die Verneinung eines い-Adjektivs wie 高い. Bei い-Adjektiven steht kein ではありません: Man sagt 高くないです, nicht 高いではありません. Ein häufiger Fehler ist でしません oder ません direkt nach einem Nomen."
+    ],
+    "examples": [
+     {
+      "id": "n5-dewa-arimasen-1",
+      "text": "私は先生ではありません。",
+      "reading": "わたしはせんせいではありません。",
+      "translation": "Ich bin kein Lehrer.",
+      "focus": "ではありません",
+      "distractors": [
+       "ません",
+       "くありません",
+       "がありません"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-dewa-arimasen-2",
+      "text": "これは私のかばんじゃない。",
+      "reading": "これはわたしのかばんじゃない。",
+      "translation": "Das ist nicht meine Tasche.",
+      "focus": "じゃない",
+      "distractors": [
+       "くない",
+       "ません",
+       "いない"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-dewa-arimasen-3",
+      "text": "昨日は雨でした。",
+      "reading": "きのうはあめでした。",
+      "translation": "Gestern hat es geregnet.",
+      "focus": "でした",
+      "distractors": [
+       "ました",
+       "かった",
+       "ません"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-dewa-arimasen-4",
+      "text": "山口さんは学生でしたか。",
+      "reading": "やまぐちさんはがくせいでしたか。",
+      "translation": "War Herr Yamaguchi Student?",
+      "focus": "でしたか",
+      "distractors": [
+       "ましたか",
+       "かったか",
+       "ませんか"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-dewa-arimasen-5",
+      "text": "土曜日は休みではありませんでした。",
+      "reading": "どようびはやすみではありませんでした。",
+      "translation": "Der Samstag war kein freier Tag.",
+      "focus": "ではありませんでした",
+      "distractors": [
+       "くありませんでした",
+       "ではありませんだった",
+       "ではなかったでした"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-dewa-arimasen-6",
+      "text": "この店は高くないです。",
+      "reading": "このみせはたかくないです。",
+      "translation": "Dieser Laden ist nicht teuer.",
+      "focus": "くない",
+      "distractors": [
+       "じゃない",
+       "ではない",
+       "いない"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 3,
+   "label": "か and question words (何, 誰, どこ, いつ, どれ, いくら)",
+   "lesson": {
+    "id": "n5-ka-question-words",
+    "level": "n5",
+    "title": "か und Fragewörter: Fragen stellen",
+    "summary": "Mit か am Ende wird eine Aussage zur Frage; ein Fragewort wie 何, どこ oder いつ steht dort, wo die Antwort stehen würde.",
+    "pattern": [
+     "Aussage + か",
+     "A は Fragewort ですか"
+    ],
+    "body": [
+     "Eine Ja-Nein-Frage ist eine Aussage mit か am Ende: Aus 学生です wird 学生ですか. Die Wortstellung ändert sich nicht, anders als im Deutschen, wo das Verb nach vorn rückt (Sie ist Studentin. → Ist sie Studentin?). Ein Fragezeichen kann man in japanischer Schrift setzen, muss es aber nicht. Ein Fragewort steht dort, wo die Antwort stehen würde, und rückt nicht an den Satzanfang: 何 (was), 誰 (wer), どこ (wo), いつ (wann), どれ (welches davon), いくら (wie viel, beim Preis).",
+     "何 liest man なに vor を und den meisten Wörtern (何を), aber なん vor です, の und Zählwörtern (何ですか, 何の本, 何時). Mit ですか oder ますか sind diese Fragen höflich; in der lockeren Sprache fällt か oft weg, und die Stimme geht nach oben.",
+     "Im Kontrastbeispiel steht が nach einem Fragewort, das Subjekt ist: 誰が来ましたか. Ein Fragewort bekommt nie は, 誰は来ましたか ist also falsch. Ein häufiger Fehler ist, in einer höflichen Frage das か zu vergessen."
+    ],
+    "examples": [
+     {
+      "id": "n5-ka-question-words-1",
+      "text": "キムさんは学生ですか。",
+      "reading": "キムさんはがくせいですか。",
+      "translation": "Ist Frau Kim Studentin?",
+      "focus": "か",
+      "distractors": [
+       "を",
+       "に",
+       "で"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-ka-question-words-2",
+      "text": "トイレはどこですか。",
+      "reading": "トイレはどこですか。",
+      "translation": "Wo ist die Toilette?",
+      "focus": "どこ",
+      "distractors": [
+       "誰",
+       "どなた",
+       "を"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-ka-question-words-3",
+      "text": "朝ご飯に何を食べましたか。",
+      "reading": "あさごはんになにをたべましたか。",
+      "translation": "Was haben Sie zum Frühstück gegessen?",
+      "focus": "何",
+      "distractors": [
+       "誰",
+       "いつ",
+       "か"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-ka-question-words-4",
+      "text": "誕生日はいつですか。",
+      "reading": "たんじょうびはいつですか。",
+      "translation": "Wann haben Sie Geburtstag?",
+      "focus": "いつ",
+      "distractors": [
+       "誰",
+       "いくら",
+       "を"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-ka-question-words-5",
+      "text": "このりんごはいくらですか。",
+      "reading": "このりんごはいくらですか。",
+      "translation": "Wie viel kostet dieser Apfel?",
+      "focus": "いくら",
+      "distractors": [
+       "誰",
+       "いつ",
+       "を"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-ka-question-words-6",
+      "text": "中島さんの傘はどれですか。",
+      "reading": "なかじまさんのかさはどれですか。",
+      "translation": "Welcher Schirm gehört Frau Nakajima?",
+      "focus": "どれ",
+      "distractors": [
+       "誰",
+       "いつ",
+       "を"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-ka-question-words-7",
+      "text": "誰が来ましたか。",
+      "reading": "だれがきましたか。",
+      "translation": "Wer ist gekommen?",
+      "focus": "が",
+      "distractors": [
+       "は",
+       "を",
+       "で"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "か"
+    ]
+   }
+  },
+  {
+   "row": 4,
+   "label": "の between nouns (possession, type, place)",
+   "lesson": {
+    "id": "n5-no",
+    "level": "n5",
+    "title": "の: zwei Nomen verbinden",
+    "summary": "N1 の N2 lässt N1 das Nomen N2 näher bestimmen: wem es gehört (私の本), welcher Art es ist (日本語の先生) oder woher es stammt (東京のホテル).",
+    "pattern": [
+     "N1 の N2",
+     "N の です (es gehört N)"
+    ],
+    "body": [
+     "の verbindet zwei Nomen; das erste bestimmt das zweite näher. Es zeigt den Besitzer (母のかばん, die Tasche meiner Mutter), die Art oder das Thema (日本語の先生, ein Japanischlehrer) und den Ort (東京のホテル, ein Hotel in Tokio). Das Hauptnomen steht immer am Ende, also nicht wie beim deutschen Genitiv „die Tasche meiner Mutter“, sondern eher wie in „Mutters Tasche“.",
+     "Ist das zweite Nomen klar, kann es wegfallen: あの車は先生のです, das Auto dort gehört dem Lehrer. Pronomen funktionieren genauso: 私の (mein, meins), あなたの (dein, Ihr).",
+     "Im Kontrastbeispiel steht な nach einem な-Adjektiv (便利な辞書). Adjektive bekommen kein の: Man sagt 便利な辞書, nicht 便利の辞書. Ein häufiger Fehler ist, die Nomen zu vertauschen, wie in 本の私."
+    ],
+    "examples": [
+     {
+      "id": "n5-no-1",
+      "text": "私の名前はアンナです。",
+      "reading": "わたしのなまえはアンナです。",
+      "translation": "Mein Name ist Anna.",
+      "focus": "の",
+      "distractors": [
+       "を",
+       "に",
+       "で"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-no-2",
+      "text": "日本語の先生はやさしいです。",
+      "reading": "にほんごのせんせいはやさしいです。",
+      "translation": "Der Japanischlehrer ist nett.",
+      "focus": "の",
+      "distractors": [
+       "を",
+       "だ",
+       "ます"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-no-3",
+      "text": "東京のホテルは高いです。",
+      "reading": "とうきょうのホテルはたかいです。",
+      "translation": "Die Hotels in Tokio sind teuer.",
+      "focus": "の",
+      "distractors": [
+       "を",
+       "です",
+       "に"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-no-4",
+      "text": "母のかばんは赤いです。",
+      "reading": "ははのかばんはあかいです。",
+      "translation": "Die Tasche meiner Mutter ist rot.",
+      "focus": "の",
+      "distractors": [
+       "を",
+       "が",
+       "で"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-no-5",
+      "text": "あの車は先生のです。",
+      "reading": "あのくるまはせんせいのです。",
+      "translation": "Das Auto dort gehört dem Lehrer.",
+      "focus": "のです",
+      "distractors": [
+       "なです",
+       "をです",
+       "がです"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-no-6",
+      "text": "これは便利な辞書です。",
+      "reading": "これはべんりなじしょです。",
+      "translation": "Das ist ein praktisches Wörterbuch.",
+      "focus": "な",
+      "distractors": [
+       "の",
+       "を",
+       "に"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 5,
+   "label": "も (also, too)",
+   "lesson": {
+    "id": "n5-mo",
+    "level": "n5",
+    "title": "も: auch",
+    "summary": "も nach einem Nomen bedeutet „auch“; es ersetzt は, が oder を, und AもBも heißt „sowohl A als auch B“.",
+    "pattern": [
+     "N も ...",
+     "N1 も N2 も ...",
+     "N に も / N で も"
+    ],
+    "body": [
+     "も fügt ein Nomen zu etwas bereits Gesagtem hinzu: 私も学生です, ich bin auch Student. Es ersetzt は, が und を: Man sagt 私も, nicht 私はも, und コーヒーも飲みます, nicht コーヒーをも. Andere Partikeln bleiben stehen, und も folgt ihnen: 大阪にも行きました, ich bin auch nach Osaka gefahren.",
+     "Stehen zwei Nomen mit も, heißt das „sowohl … als auch“: 肉も魚も食べます, ich esse sowohl Fleisch als auch Fisch. Mit einem verneinten Verb bedeutet AもBも „weder A noch B“.",
+     "Im Kontrastbeispiel steht と, das Nomen innerhalb eines Satzes aufzählt (パンと卵). と verbindet Nomen; も sagt, dass ein Nomen zu etwas anderem hinzukommt. Ein häufiger Fehler ist, は oder を vor も stehen zu lassen."
+    ],
+    "examples": [
+     {
+      "id": "n5-mo-1",
+      "text": "リンさんも中国人です。",
+      "reading": "リンさんもちゅうごくじんです。",
+      "translation": "Lin ist auch Chinese.",
+      "focus": "も",
+      "distractors": [
+       "を",
+       "に",
+       "で"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-mo-2",
+      "text": "山口さんも行きます。",
+      "reading": "やまぐちさんもいきます。",
+      "translation": "Herr Yamaguchi geht auch hin.",
+      "focus": "も",
+      "distractors": [
+       "を",
+       "で",
+       "の"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-mo-3",
+      "text": "姉は英語も話します。",
+      "reading": "あねはえいごもはなします。",
+      "translation": "Meine ältere Schwester spricht auch Englisch.",
+      "focus": "も",
+      "distractors": [
+       "の",
+       "が",
+       "へ"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-mo-4",
+      "text": "肉も魚も食べます。",
+      "reading": "にくもさかなもたべます。",
+      "translation": "Ich esse sowohl Fleisch als auch Fisch.",
+      "focus": "肉も",
+      "distractors": [
+       "肉を",
+       "肉に",
+       "肉の"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "n5-mo-5",
+      "text": "大阪にも行きました。",
+      "reading": "おおさかにもいきました。",
+      "translation": "Ich bin auch nach Osaka gefahren.",
+      "focus": "にも",
+      "distractors": [
+       "もに",
+       "をも",
+       "がも"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-mo-6",
+      "text": "パンと卵を食べました。",
+      "reading": "パンとたまごをたべました。",
+      "translation": "Ich habe Brot und Eier gegessen.",
+      "focus": "と",
+      "distractors": [
+       "も",
+       "を",
+       "が"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     }
+    ],
+    "words": [
+     "も"
+    ]
+   }
+  },
+  {
+   "row": 6,
+   "label": "こ・そ・あ・ど: これ / この (things)",
+   "lesson": {
+    "id": "n5-kore-kono",
+    "level": "n5",
+    "title": "これ und この: dies, das, welches",
+    "summary": "これ, それ, あれ und どれ stehen allein für Dinge; この, その, あの und どの müssen vor einem Nomen stehen.",
+    "pattern": [
+     "これ / それ / あれ / どれ + は / が ...",
+     "この / その / あの / どの + N"
+    ],
+    "body": [
+     "Die こ-Wörter zeigen auf etwas beim Sprecher, die そ-Wörter auf etwas beim Hörer, die あ-Wörter auf etwas fern von beiden, und die ど-Wörter fragen nach „welches“. Wo das Deutsche meist nur „dies“ und „das da“ unterscheidet, hat das Japanische drei Entfernungen. これ, それ, あれ und どれ sind Pronomen: これはペンです. この, その, あの und どの sind keine selbstständigen Wörter; es muss ein Nomen folgen: その人, この料理.",
+     "どれ und どの fragen nach einem von drei oder mehr Dingen. Wie jedes Fragewort bekommt どれ nie は: Man sagt どれが, nicht どれは.",
+     "Im Kontrastbeispiel steht あそこ, ein Ortswort aus derselben Familie (hier, da, dort drüben). Ein häufiger Fehler ist, das Nomen nach この wegzulassen (このはペンです) oder ein Nomen hinter これ zu setzen (これ本)."
+    ],
+    "examples": [
+     {
+      "id": "n5-kore-kono-1",
+      "text": "これはペンです。",
+      "reading": "これはペンです。",
+      "translation": "Das ist ein Stift.",
+      "focus": "これ",
+      "distractors": [
+       "この",
+       "どの",
+       "あの"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-kore-kono-2",
+      "text": "その人は私の兄です。",
+      "reading": "そのひとはわたしのあにです。",
+      "translation": "Der Mann da ist mein älterer Bruder.",
+      "focus": "その",
+      "distractors": [
+       "それ",
+       "そこ",
+       "どれ"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-kore-kono-3",
+      "text": "あれは何ですか。",
+      "reading": "あれはなんですか。",
+      "translation": "Was ist das dort drüben?",
+      "focus": "あれ",
+      "distractors": [
+       "あの",
+       "どの",
+       "どれ"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-kore-kono-4",
+      "text": "どの人が山口さんですか。",
+      "reading": "どのひとがやまぐちさんですか。",
+      "translation": "Welcher von ihnen ist Herr Yamaguchi?",
+      "focus": "どの",
+      "distractors": [
+       "どれ",
+       "どこ",
+       "あれ"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-kore-kono-5",
+      "text": "この料理はおいしいです。",
+      "reading": "このりょうりはおいしいです。",
+      "translation": "Dieses Gericht ist lecker.",
+      "focus": "この",
+      "distractors": [
+       "これ",
+       "ここ",
+       "どれ"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-kore-kono-6",
+      "text": "あそこに銀行があります。",
+      "reading": "あそこにぎんこうがあります。",
+      "translation": "Dort drüben ist eine Bank.",
+      "focus": "あそこ",
+      "distractors": [
+       "あの",
+       "あれ",
+       "どの"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "これ",
+     "この"
+    ]
+   }
+  },
+  {
+   "row": 6,
+   "label": "こ・そ・あ・ど: ここ / こちら (places and directions)",
+   "lesson": {
+    "id": "n5-koko-kochira",
+    "level": "n5",
+    "title": "ここ und こちら: hier, da, wo",
+    "summary": "ここ, そこ, あそこ und どこ bezeichnen Orte; こちら, そちら, あちら und どちら sind ihre höflichen Formen und verweisen auch höflich auf Personen.",
+    "pattern": [
+     "ここ / そこ / あそこ / どこ",
+     "こちら / そちら / あちら / どちら"
+    ],
+    "body": [
+     "ここ heißt hier (beim Sprecher), そこ da (beim Hörer), あそこ dort drüben (fern von beiden) und どこ wo. Sie verhalten sich wie Nomen: ここは私の部屋です, 駅はあそこです.",
+     "こちら, そちら, あちら und どちら sind höfliche Varianten, wie sie Verkaufspersonal benutzt und wie man sie in gepflegter, förmlicher Sprache hört: エレベーターはあちらです. Mit こちら stellt man außerdem höflich eine Person vor: こちらは山口さんです. Für eine Person verwendet man nie ここ.",
+     "Im Kontrastbeispiel steht これ, das auf eine Sache zeigt, nicht auf einen Ort. Ein häufiger Fehler ist, eine anwesende Person mit これ vorzustellen (これは山口さんです) statt mit こちら; das deutsche „Das ist Herr Yamaguchi“ verleitet leicht dazu. Ebenso falsch ist ein Nomen direkt hinter どちら (どちら国), wo どの oder どちらの nötig ist."
+    ],
+    "examples": [
+     {
+      "id": "n5-koko-kochira-1",
+      "text": "ここは私の部屋です。",
+      "reading": "ここはわたしのへやです。",
+      "translation": "Das hier ist mein Zimmer.",
+      "focus": "ここ",
+      "distractors": [
+       "この",
+       "どの",
+       "どこ"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-koko-kochira-2",
+      "text": "駅はあそこです。",
+      "reading": "えきはあそこです。",
+      "translation": "Der Bahnhof ist dort drüben.",
+      "focus": "あそこ",
+      "distractors": [
+       "あの",
+       "どの",
+       "この"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-koko-kochira-3",
+      "text": "そこは中島さんの席です。",
+      "reading": "そこはなかじまさんのせきです。",
+      "translation": "Das da ist Frau Nakajimas Platz.",
+      "focus": "そこ",
+      "distractors": [
+       "その",
+       "どの",
+       "どこ"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-koko-kochira-4",
+      "text": "こちらは山口さんです。",
+      "reading": "こちらはやまぐちさんです。",
+      "translation": "Das ist Herr Yamaguchi.",
+      "focus": "こちら",
+      "distractors": [
+       "この",
+       "どこ",
+       "どちら"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-koko-kochira-5",
+      "text": "お国はどちらですか。",
+      "reading": "おくにはどちらですか。",
+      "translation": "Aus welchem Land kommen Sie?",
+      "focus": "どちら",
+      "distractors": [
+       "いつ",
+       "どの",
+       "誰"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-koko-kochira-6",
+      "text": "エレベーターはあちらです。",
+      "reading": "エレベーターはあちらです。",
+      "translation": "Der Aufzug ist dort drüben.",
+      "focus": "あちら",
+      "distractors": [
+       "あの",
+       "どの",
+       "あちらの"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-koko-kochira-7",
+      "text": "これは駅の地図です。",
+      "reading": "これはえきのちずです。",
+      "translation": "Das ist ein Lageplan des Bahnhofs.",
+      "focus": "これ",
+      "distractors": [
+       "この",
+       "どこ",
+       "あの"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "ここ",
+     "こちら"
+    ]
+   }
+  },
+  {
+   "row": 7,
+   "label": "あります / います (existence)",
+   "lesson": {
+    "id": "n5-arimasu-imasu",
+    "level": "n5",
+    "title": "あります und います: es gibt, haben",
+    "summary": "あります sagt, dass eine Sache oder Pflanze da ist oder dass man sie hat; います verwendet man für Menschen und Tiere.",
+    "pattern": [
+     "N が あります (Dinge)",
+     "N が います (Menschen, Tiere)",
+     "N が ありません / いません"
+    ],
+    "body": [
+     "Wo das Deutsche einfach „es gibt“ oder „ist da“ sagt, hat das Japanische zwei Verben des Vorhandenseins. あります gilt für Gegenstände, Pflanzen und Ereignisse: 牛乳があります. います gilt für Menschen und Tiere, also alles, was sich von selbst bewegt: 犬がいます. Was vorhanden ist, wird mit が markiert. Beide drücken auch Besitz aus: 時間がありますか, haben Sie Zeit?; 弟が一人います, ich habe einen jüngeren Bruder.",
+     "Die Verneinungen sind ありません und いません. Für eine Frage hängt man か an: ありますか, いますか.",
+     "Im Kontrastbeispiel steht です, das sagt, was etwas ist (あれは私の猫です), nicht dass es da ist. Ein häufiger Fehler ist あります für eine Person oder ein Haustier, wie in 犬があります."
+    ],
+    "examples": [
+     {
+      "id": "n5-arimasu-imasu-1",
+      "text": "公園に犬がいます。",
+      "reading": "こうえんにいぬがいます。",
+      "translation": "Im Park ist ein Hund.",
+      "focus": "います",
+      "distractors": [
+       "あります",
+       "です",
+       "ます"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-arimasu-imasu-2",
+      "text": "冷蔵庫に牛乳があります。",
+      "reading": "れいぞうこにぎゅうにゅうがあります。",
+      "translation": "Im Kühlschrank ist Milch.",
+      "focus": "あります",
+      "distractors": [
+       "います",
+       "です",
+       "ます"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-arimasu-imasu-3",
+      "text": "教室に学生が三人います。",
+      "reading": "きょうしつにがくせいがさんにんいます。",
+      "translation": "Im Klassenraum sind drei Studenten.",
+      "focus": "います",
+      "distractors": [
+       "あります",
+       "ます",
+       "いるます"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-arimasu-imasu-4",
+      "text": "明日、時間がありますか。",
+      "reading": "あした、じかんがありますか。",
+      "translation": "Haben Sie morgen Zeit?",
+      "focus": "あります",
+      "distractors": [
+       "います",
+       "です",
+       "あるます"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-arimasu-imasu-5",
+      "text": "今日はお金がありません。",
+      "reading": "きょうはおかねがありません。",
+      "translation": "Heute habe ich kein Geld.",
+      "focus": "ありません",
+      "distractors": [
+       "いません",
+       "じゃありません",
+       "ません"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-arimasu-imasu-6",
+      "text": "あれは私の猫です。",
+      "reading": "あれはわたしのねこです。",
+      "translation": "Das dort ist meine Katze.",
+      "focus": "です",
+      "distractors": [
+       "います",
+       "あります",
+       "ます"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 8,
+   "label": "Place に + あります / います; Nの上 / 中 / 前 / 横",
+   "lesson": {
+    "id": "n5-ni-arimasu-position",
+    "level": "n5",
+    "title": "Ort に あります: wo sich etwas befindet",
+    "summary": "Ort に N が あります / います sagt, wo sich etwas befindet; Positionswörter wie 上, 中, 前 und 横 folgen einem Nomen mit の.",
+    "pattern": [
+     "Ort に N が あります / います",
+     "N の 上 / 中 / 前 / 横 / 下 に ...",
+     "N は Ort に あります / います"
+    ],
+    "body": [
+     "Der Ort, an dem etwas ist, wird mit に markiert: 公園に犬がいます. Genauer wird es mit einem Positionswort, das mit の hinter das Nomen tritt: 机の上 (auf dem Schreibtisch), かばんの中 (in der Tasche), 駅の前 (vor dem Bahnhof), 山口さんの横 (neben Herrn Yamaguchi), いすの下 (unter dem Stuhl). Die ganze Wendung bekommt dann に. Wo das Deutsche eine Präposition vor das Nomen stellt, steht im Japanischen also ein Positionswort dahinter.",
+     "Zwei Wortfolgen sind üblich. Ort に N が あります führt etwas Neues ein. N は Ort に あります beantwortet, wo sich etwas Bekanntes befindet: 猫はいすの下にいます.",
+     "Im Kontrastbeispiel steht で, das den Ort einer Handlung markiert (駅の前で待ちます). Beim Vorhandensein steht に, bei Handlungen で. Ein häufiger Fehler ist 机の上であります."
+    ],
+    "examples": [
+     {
+      "id": "n5-ni-arimasu-position-1",
+      "text": "机の上にかぎがあります。",
+      "reading": "つくえのうえにかぎがあります。",
+      "translation": "Auf dem Schreibtisch liegt ein Schlüssel.",
+      "focus": "上に",
+      "distractors": [
+       "上で",
+       "上を",
+       "上が"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-ni-arimasu-position-2",
+      "text": "かばんの中に財布があります。",
+      "reading": "かばんのなかにさいふがあります。",
+      "translation": "In der Tasche ist ein Portemonnaie.",
+      "focus": "中に",
+      "distractors": [
+       "中で",
+       "中へ",
+       "中を"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-ni-arimasu-position-3",
+      "text": "駅の前に大きい本屋があります。",
+      "reading": "えきのまえにおおきいほんやがあります。",
+      "translation": "Vor dem Bahnhof gibt es eine große Buchhandlung.",
+      "focus": "駅の",
+      "distractors": [
+       "駅が",
+       "駅を",
+       "駅で"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-ni-arimasu-position-4",
+      "text": "山口さんは中島さんの横にいます。",
+      "reading": "やまぐちさんはなかじまさんのよこにいます。",
+      "translation": "Herr Yamaguchi ist neben Frau Nakajima.",
+      "focus": "横に",
+      "distractors": [
+       "横で",
+       "横を",
+       "横が"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-ni-arimasu-position-5",
+      "text": "猫はいすの下にいます。",
+      "reading": "ねこはいすのしたにいます。",
+      "translation": "Die Katze ist unter dem Stuhl.",
+      "focus": "にいます",
+      "distractors": [
+       "にあります",
+       "でいます",
+       "をいます"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-ni-arimasu-position-6",
+      "text": "駅の前で友だちを待ちます。",
+      "reading": "えきのまえでともだちをまちます。",
+      "translation": "Ich warte vor dem Bahnhof auf einen Freund.",
+      "focus": "で",
+      "distractors": [
+       "を",
+       "が",
+       "へ"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "に"
+    ]
+   }
+  },
+  {
+   "row": 9,
+   "label": "Verb ます form: ます, ません",
+   "lesson": {
+    "id": "n5-masu",
+    "level": "n5",
+    "title": "ます und ません: höfliche Verben",
+    "summary": "Höfliche Verben enden auf ます (tun, tun werden) und ません (nicht tun, nicht tun werden); dieselbe Form gilt für Gewohnheiten und für die Zukunft.",
+    "pattern": [
+     "ます-Stamm + ます",
+     "ます-Stamm + ません"
+    ],
+    "body": [
+     "Höfliche Verben bildet man aus dem ます-Stamm. Bei Verben der Gruppe 1 wird der letzte u-Laut zu i: Aus 飲む wird 飲みます, aus 働く wird 働きます. Verben der Gruppe 2 lassen る weg: Aus 見る wird 見ます, aus 食べる wird 食べます. Die beiden unregelmäßigen Verben sind する (します) und 来る (来ます).",
+     "ます steht für Gewohnheiten (毎朝コーヒーを飲みます) und für die Zukunft (明日友だちが来ます), ähnlich wie das deutsche Präsens, das ebenfalls beides ausdrücken kann. Die Verneinung ersetzt ます durch ません. Das ist der normale Stil gegenüber Menschen, die man nicht gut kennt.",
+     "Im Kontrastbeispiel steht です nach einem Adjektiv (おもしろいです). Adjektive und Nomen enden auf です, Verben auf ます. Ein häufiger Fehler ist, ます an die Wörterbuchform zu hängen, wie in 見るます oder 来るます."
+    ],
+    "examples": [
+     {
+      "id": "n5-masu-1",
+      "text": "毎朝コーヒーを飲みます。",
+      "reading": "まいあさコーヒーをのみます。",
+      "translation": "Ich trinke jeden Morgen Kaffee.",
+      "focus": "ます",
+      "distractors": [
+       "です",
+       "だ",
+       "る"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "n5-masu-2",
+      "text": "私は肉を食べません。",
+      "reading": "わたしはにくをたべません。",
+      "translation": "Ich esse kein Fleisch.",
+      "focus": "ません",
+      "distractors": [
+       "くないです",
+       "じゃありません",
+       "ではない"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-masu-3",
+      "text": "日曜日は働きません。",
+      "reading": "にちようびははたらきません。",
+      "translation": "Sonntags arbeite ich nicht.",
+      "focus": "働きません",
+      "distractors": [
+       "働くません",
+       "働いません",
+       "働きないです"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-masu-4",
+      "text": "毎晩テレビを見ます。",
+      "reading": "まいばんテレビをみます。",
+      "translation": "Ich sehe jeden Abend fern.",
+      "focus": "見ます",
+      "distractors": [
+       "見ります",
+       "見るます",
+       "見きます"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "n5-masu-5",
+      "text": "明日友だちが来ます。",
+      "reading": "あしたともだちがきます。",
+      "translation": "Morgen kommt ein Freund.",
+      "focus": "来ます",
+      "distractors": [
+       "来ります",
+       "来るます",
+       "来ました"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "n5-masu-6",
+      "text": "夜、日本語を勉強します。",
+      "reading": "よる、にほんごをべんきょうします。",
+      "translation": "Abends lerne ich Japanisch.",
+      "focus": "します",
+      "distractors": [
+       "すます",
+       "しるます",
+       "さます"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-masu-7",
+      "text": "日本語はおもしろいです。",
+      "reading": "にほんごはおもしろいです。",
+      "translation": "Japanisch ist interessant.",
+      "focus": "です",
+      "distractors": [
+       "ます",
+       "ません",
+       "だです"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "ます",
+     "ません"
+    ]
+   }
+  },
+  {
+   "row": 10,
+   "label": "Past polite: ました, ませんでした",
+   "lesson": {
+    "id": "n5-mashita",
+    "level": "n5",
+    "title": "ました und ませんでした: höfliche Vergangenheit",
+    "summary": "Für die höfliche Vergangenheit ersetzt man ます durch ました, für die verneinte höfliche Vergangenheit ません durch ませんでした.",
+    "pattern": [
+     "ます-Stamm + ました",
+     "ます-Stamm + ませんでした",
+     "ます-Stamm + ましたか"
+    ],
+    "body": [
+     "In der Vergangenheit ändert sich bei einem höflichen Verb nur die Endung: 見ます wird zu 見ました (sah, hat gesehen), 行きます zu 行きました (ging, ist gegangen), します zu しました (tat, hat gemacht). Das verneinte ません wird zu ませんでした: 食べませんでした, hat nicht gegessen. Für eine Frage hängt man か an: しましたか. Eine Unterscheidung wie die deutsche zwischen Präteritum und Perfekt gibt es dabei nicht.",
+     "Vergangenheitswörter wie 昨日, 先週, 去年 und 今朝 stehen, wenn sie angeben, wann die Handlung stattfand, mit diesen Formen, nicht mit ます. 何も (nichts) braucht ein verneintes Verb: 何も食べませんでした. Anders als im Deutschen, wo „nichts“ allein schon verneint, steht hier also zusätzlich die verneinte Form.",
+     "Im Kontrastbeispiel steht でした, die Vergangenheit von です, die auf Nomen und な-Adjektive folgt (学生でした). Verben bekommen ました. Ein häufiger Fehler ist 行きでした oder 食べないでした."
+    ],
+    "examples": [
+     {
+      "id": "n5-mashita-1",
+      "text": "昨日、友だちに会いました。",
+      "reading": "きのう、ともだちにあいました。",
+      "translation": "Gestern habe ich einen Freund getroffen.",
+      "focus": "ました",
+      "distractors": [
+       "ます",
+       "でした",
+       "ません"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-mashita-2",
+      "text": "今朝は何も食べませんでした。",
+      "reading": "けさはなにもたべませんでした。",
+      "translation": "Heute Morgen habe ich nichts gegessen.",
+      "focus": "ませんでした",
+      "distractors": [
+       "ました",
+       "ませんだった",
+       "ないでした"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-mashita-3",
+      "text": "先週、京都へ行きました。",
+      "reading": "せんしゅう、きょうとへいきました。",
+      "translation": "Letzte Woche bin ich nach Kyoto gefahren.",
+      "focus": "行きました",
+      "distractors": [
+       "行くました",
+       "行いました",
+       "行きでした"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-mashita-4",
+      "text": "去年、日本に来ました。",
+      "reading": "きょねん、にほんにきました。",
+      "translation": "Letztes Jahr bin ich nach Japan gekommen.",
+      "focus": "来ました",
+      "distractors": [
+       "来ます",
+       "来るました",
+       "来りました"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-mashita-5",
+      "text": "宿題をしましたか。",
+      "reading": "しゅくだいをしましたか。",
+      "translation": "Haben Sie Ihre Hausaufgaben gemacht?",
+      "focus": "しました",
+      "distractors": [
+       "すました",
+       "しるました",
+       "しでした"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-mashita-6",
+      "text": "先月まで学生でした。",
+      "reading": "せんげつまでがくせいでした。",
+      "translation": "Bis letzten Monat war ich Student.",
+      "focus": "でした",
+      "distractors": [
+       "ました",
+       "ます",
+       "だでした"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "ませんでした"
+    ]
+   }
+  },
+  {
+   "row": 11,
+   "label": "を (the direct object)",
+   "lesson": {
+    "id": "n5-wo",
+    "level": "n5",
+    "title": "を: das Objekt markieren",
+    "summary": "を markiert das direkte Objekt, also das, worauf sich die Handlung des Verbs richtet: 水を飲みます, ich trinke Wasser.",
+    "pattern": [
+     "N を V",
+     "N を V-ます / V-ました"
+    ],
+    "body": [
+     "を (gelesen o) steht direkt nach dem Nomen, auf das sich die Handlung richtet: 新聞を読みます, ich lese die Zeitung; 写真を撮りました, ich habe ein Foto gemacht. Das Verb steht am Satzende, nach seinem Objekt. を übernimmt damit ungefähr die Aufgabe, die im Deutschen der Akkusativ hat.",
+     "を wird mit einem eigenen Kana geschrieben, nicht mit お, obwohl es gleich klingt. Zeitangaben und Orte können vor dem Objekt stehen, aber を bleibt immer an seinem Nomen.",
+     "Im Kontrastbeispiel steht が bei ほしい (時計がほしいです). Wörter des Wollens, Mögens und Könnens wie ほしい, 好き und 分かる stehen mit が, nicht mit を. Ein häufiger Fehler ist が beim Objekt eines gewöhnlichen Verbs, wie in 水が飲みます."
+    ],
+    "examples": [
+     {
+      "id": "n5-wo-1",
+      "text": "水を飲みます。",
+      "reading": "みずをのみます。",
+      "translation": "Ich trinke Wasser.",
+      "focus": "を",
+      "distractors": [
+       "が",
+       "へ",
+       "の"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-wo-2",
+      "text": "私は毎日新聞を読みます。",
+      "reading": "わたしはまいにちしんぶんをよみます。",
+      "translation": "Ich lese jeden Tag die Zeitung.",
+      "focus": "を",
+      "distractors": [
+       "に",
+       "へ",
+       "が"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "n5-wo-3",
+      "text": "手紙を送りました。",
+      "reading": "てがみをおくりました。",
+      "translation": "Ich habe einen Brief geschickt.",
+      "focus": "を",
+      "distractors": [
+       "が",
+       "へ",
+       "の"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-wo-4",
+      "text": "写真を撮りました。",
+      "reading": "しゃしんをとりました。",
+      "translation": "Ich habe ein Foto gemacht.",
+      "focus": "を",
+      "distractors": [
+       "が",
+       "へ",
+       "か"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-wo-5",
+      "text": "電車の中で音楽を聞きます。",
+      "reading": "でんしゃのなかでおんがくをききます。",
+      "translation": "Im Zug höre ich Musik.",
+      "focus": "音楽を",
+      "distractors": [
+       "音楽が",
+       "音楽へ",
+       "音楽に"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "n5-wo-6",
+      "text": "新しい時計がほしいです。",
+      "reading": "あたらしいとけいがほしいです。",
+      "translation": "Ich möchte eine neue Uhr.",
+      "focus": "が",
+      "distractors": [
+       "で",
+       "へ",
+       "に"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "を"
+    ]
+   }
+  },
+  {
+   "row": 12,
+   "label": "に for time and destination; へ for direction",
+   "lesson": {
+    "id": "n5-ni-he",
+    "level": "n5",
+    "title": "に und へ: zu einer Zeit, an einen Ort",
+    "summary": "に markiert einen Zeitpunkt (七時に) und ein Ziel (東京に行きます); へ markiert die Richtung einer Bewegung und steht ebenfalls bei gehen, kommen und zurückkehren.",
+    "pattern": [
+     "Zeit に V",
+     "Ort に / へ 行きます / 来ます / 帰ります"
+    ],
+    "body": [
+     "に nach einer Uhrzeit, einem Tag oder einem Monat sagt, wann: 七時に起きます, 三月に来ました. Relative Zeitwörter wie 今日, 明日, 毎日 und 来週 stehen ohne に: 来週、東京に行きます. Ähnlich sagt man im Deutschen „um sieben“ und „im März“, aber „morgen“ ohne Präposition.",
+     "Bei Verben der Bewegung markiert に das Ziel und へ (gelesen e) die Richtung. Bei 行きます, 来ます, 帰ります und 入ります ist beides richtig: 国へ帰ります und 国に帰ります bedeuten dasselbe.",
+     "Im Kontrastbeispiel steht で, das markiert, wo eine Handlung stattfindet (図書館で本を読みます). Ein häufiger Fehler ist に für den Ort einer Handlung, wie in 図書館に本を読みます, oder に nach 明日."
+    ],
+    "examples": [
+     {
+      "id": "n5-ni-he-1",
+      "text": "十時に寝ます。",
+      "reading": "じゅうじにねます。",
+      "translation": "Ich gehe um zehn ins Bett.",
+      "focus": "に",
+      "distractors": [
+       "で",
+       "を",
+       "へ"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-ni-he-2",
+      "text": "来週、東京に行きます。",
+      "reading": "らいしゅう、とうきょうにいきます。",
+      "translation": "Nächste Woche fahre ich nach Tokio.",
+      "focus": "に",
+      "distractors": [
+       "を",
+       "で",
+       "が"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-ni-he-3",
+      "text": "三月に日本へ来ました。",
+      "reading": "さんがつににほんへきました。",
+      "translation": "Im März bin ich nach Japan gekommen.",
+      "focus": "へ",
+      "distractors": [
+       "を",
+       "で",
+       "が"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "n5-ni-he-4",
+      "text": "夏休みに国へ帰ります。",
+      "reading": "なつやすみにくにへかえります。",
+      "translation": "In den Sommerferien fahre ich in meine Heimat zurück.",
+      "focus": "夏休みに",
+      "distractors": [
+       "夏休みへ",
+       "夏休みを",
+       "夏休みが"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "n5-ni-he-5",
+      "text": "山口さんは部屋へ入りました。",
+      "reading": "やまぐちさんはへやへはいりました。",
+      "translation": "Herr Yamaguchi ist ins Zimmer gegangen.",
+      "focus": "へ",
+      "distractors": [
+       "の",
+       "で",
+       "が"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-ni-he-6",
+      "text": "図書館で本を読みます。",
+      "reading": "としょかんでほんをよみます。",
+      "translation": "Ich lese in der Bibliothek Bücher.",
+      "focus": "で",
+      "distractors": [
+       "に",
+       "へ",
+       "が"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     }
+    ],
+    "words": [
+     "に",
+     "へ"
+    ]
+   }
+  },
+  {
+   "row": 13,
+   "label": "で (place of an action, means and tool)",
+   "lesson": {
+    "id": "n5-de",
+    "level": "n5",
+    "title": "で: wo und womit",
+    "summary": "で markiert den Ort, an dem eine Handlung stattfindet (レストランで食べます), und das Mittel oder Werkzeug (バスで, はしで, 英語で).",
+    "pattern": [
+     "Ort で V",
+     "Mittel / Werkzeug で V"
+    ],
+    "body": [
+     "で nach einem Ort sagt, wo etwas getan wird: レストランで昼ご飯を食べました, コンビニでパンを買いました. で nach einem Fahrzeug, einem Werkzeug oder einer Sprache sagt, wie: バスで行きます (mit dem Bus), はしで食べます (mit Stäbchen), 英語で書きました (auf Englisch).",
+     "Der Ort einer Handlung und der Ort des Vorhandenseins sind verschieden: Bei Handlungen steht で, bei あります und います steht に. Wo das Deutsche in beiden Fällen „in“ oder „an“ sagt, trennt das Japanische also streng.",
+     "Im Kontrastbeispiel steht に bei あります (駅の近くにあります). Ein häufiger Fehler ist 駅の近くであります; ein anderer ist を bei einem Fahrzeug, wie in バスを行きます."
+    ],
+    "examples": [
+     {
+      "id": "n5-de-1",
+      "text": "子どもたちは公園で遊びます。",
+      "reading": "こどもたちはこうえんであそびます。",
+      "translation": "Die Kinder spielen im Park.",
+      "focus": "で",
+      "distractors": [
+       "に",
+       "を",
+       "へ"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-de-2",
+      "text": "バスで学校へ行きます。",
+      "reading": "バスでがっこうへいきます。",
+      "translation": "Ich fahre mit dem Bus zur Schule.",
+      "focus": "で",
+      "distractors": [
+       "を",
+       "に",
+       "へ"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "n5-de-3",
+      "text": "はしでご飯を食べます。",
+      "reading": "はしでごはんをたべます。",
+      "translation": "Ich esse Reis mit Stäbchen.",
+      "focus": "で",
+      "distractors": [
+       "を",
+       "に",
+       "が"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "n5-de-4",
+      "text": "メールは英語で書きました。",
+      "reading": "メールはえいごでかきました。",
+      "translation": "Die E-Mail habe ich auf Englisch geschrieben.",
+      "focus": "で",
+      "distractors": [
+       "に",
+       "が",
+       "へ"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-de-5",
+      "text": "コンビニでパンを買いました。",
+      "reading": "コンビニでパンをかいました。",
+      "translation": "Ich habe im Convenience-Store Brot gekauft.",
+      "focus": "コンビニで",
+      "distractors": [
+       "コンビニに",
+       "コンビニを",
+       "コンビニへ"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "n5-de-6",
+      "text": "銀行は駅の近くにあります。",
+      "reading": "ぎんこうはえきのちかくにあります。",
+      "translation": "Die Bank ist in der Nähe des Bahnhofs.",
+      "focus": "に",
+      "distractors": [
+       "で",
+       "を",
+       "へ"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "で"
+    ]
+   }
+  },
+  {
+   "row": 14,
+   "label": "と (and; with a partner)",
+   "lesson": {
+    "id": "n5-to",
+    "level": "n5",
+    "title": "と: und, mit",
+    "summary": "と verbindet Nomen zu einer vollständigen Aufzählung (りんごとみかん) und markiert die Person, mit der man etwas tut (妹と行きました).",
+    "pattern": [
+     "N1 と N2",
+     "Person と V"
+    ],
+    "body": [
+     "Zwischen Nomen bedeutet と „und“, und es nennt alle Dinge: りんごとみかんを買いました heißt Äpfel und Mandarinen, sonst nichts. Es verbindet nur Nomen, nie Verben, Adjektive oder Sätze.",
+     "Nach einer Person bedeutet と „mit, zusammen mit“: 妹と公園へ行きました, 山口さんと話しました. Für „allein“ verwendet das Japanische stattdessen 一人で.",
+     "Im Kontrastbeispiel steht や, das Beispiele aufzählt und andere Dinge mitmeint (本や雑誌, Bücher, Zeitschriften und so weiter). と gibt die ganze Liste, や eine Auswahl. Ein häufiger Fehler ist, mit と zwei Sätze zu verbinden, wie man es mit dem deutschen „und“ tut."
+    ],
+    "examples": [
+     {
+      "id": "n5-to-1",
+      "text": "りんごとみかんを買いました。",
+      "reading": "りんごとみかんをかいました。",
+      "translation": "Ich habe Äpfel und Mandarinen gekauft.",
+      "focus": "と",
+      "distractors": [
+       "も",
+       "を",
+       "が"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "n5-to-2",
+      "text": "日曜日は妹と出かけました。",
+      "reading": "にちようびはいもうととでかけました。",
+      "translation": "Am Sonntag bin ich mit meiner jüngeren Schwester ausgegangen.",
+      "focus": "と",
+      "distractors": [
+       "を",
+       "で",
+       "へ"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-to-3",
+      "text": "山口さんと話しました。",
+      "reading": "やまぐちさんとはなしました。",
+      "translation": "Ich habe mit Herrn Yamaguchi gesprochen.",
+      "focus": "と",
+      "distractors": [
+       "を",
+       "で",
+       "の"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-to-4",
+      "text": "父と母は元気です。",
+      "reading": "ちちとはははげんきです。",
+      "translation": "Meinem Vater und meiner Mutter geht es gut.",
+      "focus": "と",
+      "distractors": [
+       "を",
+       "で",
+       "に"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "n5-to-5",
+      "text": "兄とテニスをしました。",
+      "reading": "あにとテニスをしました。",
+      "translation": "Ich habe mit meinem älteren Bruder Tennis gespielt.",
+      "focus": "兄と",
+      "distractors": [
+       "兄を",
+       "兄で",
+       "兄へ"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "n5-to-6",
+      "text": "週末は本や雑誌を読みます。",
+      "reading": "しゅうまつはほんやざっしをよみます。",
+      "translation": "Am Wochenende lese ich zum Beispiel Bücher und Zeitschriften.",
+      "focus": "や",
+      "distractors": [
+       "を",
+       "で",
+       "が"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     }
+    ],
+    "words": [
+     "と"
+    ]
+   }
+  },
+  {
+   "row": 15,
+   "label": "から and まで (from, until)",
+   "lesson": {
+    "id": "n5-kara-made",
+    "level": "n5",
+    "title": "から und まで: von und bis",
+    "summary": "から markiert einen Anfangspunkt in Zeit oder Raum, まで einen Endpunkt: 九時から五時まで, 東京から大阪まで.",
+    "pattern": [
+     "N1 から N2 まで",
+     "Zeit から です / Zeit まで です"
+    ],
+    "body": [
+     "から steht nach dem Anfang, まで nach dem Ende, also hinter dem Wort, während das deutsche „von … bis“ davor steht. Sie gelten für Zeit (月曜日から金曜日まで, von Montag bis Freitag) und für Orte (家から駅まで, von zu Hause bis zum Bahnhof). Jedes kann auch allein stehen: 授業は九時からです, der Unterricht beginnt um neun; 銀行は三時までです, die Bank hat bis drei geöffnet.",
+     "Beide können mit です einen Satz beenden oder vor einem Verb stehen: 家から駅まで歩きます.",
+     "Im Kontrastbeispiel steht に für einen einzelnen Zeitpunkt (八時に家を出ます). に sagt, wann etwas geschieht; から und まで markieren die Ränder eines Zeitraums. Ein häufiger Fehler ist に für das Ende eines Zeitraums, wie in 五時に働きます für „bis fünf arbeiten“."
+    ],
+    "examples": [
+     {
+      "id": "n5-kara-made-1",
+      "text": "授業は九時からです。",
+      "reading": "じゅぎょうはくじからです。",
+      "translation": "Der Unterricht beginnt um neun.",
+      "focus": "から",
+      "distractors": [
+       "を",
+       "が",
+       "で"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-kara-made-2",
+      "text": "銀行は三時までです。",
+      "reading": "ぎんこうはさんじまでです。",
+      "translation": "Die Bank hat bis drei geöffnet.",
+      "focus": "まで",
+      "distractors": [
+       "を",
+       "が",
+       "で"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-kara-made-3",
+      "text": "駅から会社まで二十分かかります。",
+      "reading": "えきからかいしゃまでにじゅっぷんかかります。",
+      "translation": "Vom Bahnhof bis zur Firma braucht man zwanzig Minuten.",
+      "focus": "会社まで",
+      "distractors": [
+       "会社から",
+       "会社を",
+       "会社が"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-kara-made-4",
+      "text": "月曜日から金曜日まで働きます。",
+      "reading": "げつようびからきんようびまではたらきます。",
+      "translation": "Ich arbeite von Montag bis Freitag.",
+      "focus": "から",
+      "distractors": [
+       "まで",
+       "を",
+       "が"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-kara-made-5",
+      "text": "家から駅まで歩きます。",
+      "reading": "いえからえきまであるきます。",
+      "translation": "Ich gehe von zu Hause bis zum Bahnhof zu Fuß.",
+      "focus": "まで",
+      "distractors": [
+       "から",
+       "が",
+       "で"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-kara-made-6",
+      "text": "八時に家を出ます。",
+      "reading": "はちじにいえをでます。",
+      "translation": "Ich gehe um acht aus dem Haus.",
+      "focus": "八時に",
+      "distractors": [
+       "八時を",
+       "八時が",
+       "八時へ"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     }
+    ],
+    "words": [
+     "から",
+     "まで"
+    ]
+   }
+  },
+  {
+   "row": 16,
+   "label": "い-adjectives: present, くない, かった, くなかった",
+   "lesson": {
+    "id": "n5-i-adjectives",
+    "level": "n5",
+    "title": "い-Adjektive: 高い, 高くない, 高かった",
+    "summary": "い-Adjektive verändern für Verneinung und Vergangenheit ihre eigene Endung: 高い, 高くない, 高かった, 高くなかった; です macht den Satz nur höflich.",
+    "pattern": [
+     "A-い です",
+     "A-くない です / A-かった です",
+     "A-くなかった です"
+    ],
+    "body": [
+     "Ein い-Adjektiv endet auf い und wird selbst konjugiert, ähnlich wie ein Verb. Man streicht das letzte い und hängt くない für die Verneinung an (寒くない), かった für die Vergangenheit (暑かった) und くなかった für die verneinte Vergangenheit (難しくなかった). Mit です am Ende wird es höflich: 暑かったです.",
+     "いい (gut) ist unregelmäßig: Seine Formen kommen von よい, die Vergangenheit ist also よかった und die Verneinung よくない.",
+     "Im Kontrastbeispiel steht 静か, ein な-Adjektiv, dessen Vergangenheit 静かでした ist. な-Adjektive bilden じゃない und でした wie Nomen. Ein häufiger Fehler ist, ein い-Adjektiv wie ein Nomen zu behandeln, wie in 暑いでした oder いいでした; die Vergangenheit gehört an das Adjektiv: 暑かったです."
+    ],
+    "examples": [
+     {
+      "id": "n5-i-adjectives-1",
+      "text": "このかばんは軽いです。",
+      "reading": "このかばんはかるいです。",
+      "translation": "Diese Tasche ist leicht.",
+      "focus": "軽い",
+      "distractors": [
+       "軽な",
+       "軽だ",
+       "軽く"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-i-adjectives-2",
+      "text": "今日はあまり寒くないです。",
+      "reading": "きょうはあまりさむくないです。",
+      "translation": "Heute ist es nicht sehr kalt.",
+      "focus": "寒くない",
+      "distractors": [
+       "寒いない",
+       "寒じゃない",
+       "寒くありない"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-i-adjectives-3",
+      "text": "昨日は暑かったです。",
+      "reading": "きのうはあつかったです。",
+      "translation": "Gestern war es heiß.",
+      "focus": "暑かった",
+      "distractors": [
+       "暑いだった",
+       "暑くでした",
+       "暑くです"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-i-adjectives-4",
+      "text": "テストは難しくなかったです。",
+      "reading": "テストはむずかしくなかったです。",
+      "translation": "Der Test war nicht schwer.",
+      "focus": "くなかった",
+      "distractors": [
+       "くないだった",
+       "いなかった",
+       "じゃなかった"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-i-adjectives-5",
+      "text": "天気がよかったです。",
+      "reading": "てんきがよかったです。",
+      "translation": "Das Wetter war schön.",
+      "focus": "よかった",
+      "distractors": [
+       "いいだった",
+       "よいだ",
+       "よくた"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-i-adjectives-6",
+      "text": "町は静かでした。",
+      "reading": "まちはしずかでした。",
+      "translation": "Die Stadt war ruhig.",
+      "focus": "でした",
+      "distractors": [
+       "かった",
+       "くなかった",
+       "いでした"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 17,
+   "label": "な-adjectives: な before nouns, じゃない, でした",
+   "lesson": {
+    "id": "n5-na-adjectives",
+    "level": "n5",
+    "title": "な-Adjektive: きれいな, きれいじゃない, きれいでした",
+    "summary": "な-Adjektive bekommen vor einem Nomen な (きれいな町) und bilden als Prädikat じゃない und でした wie Nomen.",
+    "pattern": [
+     "A な + N",
+     "A です / A じゃないです / A でした",
+     "A じゃなかったです"
+    ],
+    "body": [
+     "Ein な-Adjektiv wie きれい, 静か, 親切, 大変, 有名 oder にぎやか verändert seine eigene Form nicht. Vor einem Nomen bekommt es な: 親切な人, ein freundlicher Mensch. Am Satzende verhält es sich wie ein Nomen: 大変です, 大変じゃないです, 親切でした, にぎやかじゃなかったです.",
+     "きれい und 嫌い enden auf い, sind aber な-Adjektive; man sagt also きれいな町 und きれいじゃない, nie きれくない.",
+     "Im Kontrastbeispiel steht 古い, ein い-Adjektiv, das ohne な direkt vor dem Nomen steht (古いカメラ). Ein häufiger Fehler ist 有名の歌手 oder 静かい町: な-Adjektive brauchen vor einem Nomen な und sonst nichts."
+    ],
+    "examples": [
+     {
+      "id": "n5-na-adjectives-1",
+      "text": "京都はきれいな町です。",
+      "reading": "きょうとはきれいなまちです。",
+      "translation": "Kyoto ist eine schöne Stadt.",
+      "focus": "な",
+      "distractors": [
+       "の",
+       "い",
+       "だ"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-na-adjectives-2",
+      "text": "この仕事は大変じゃないです。",
+      "reading": "このしごとはたいへんじゃないです。",
+      "translation": "Diese Arbeit ist nicht anstrengend.",
+      "focus": "じゃない",
+      "distractors": [
+       "くない",
+       "なじゃない",
+       "だない"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-na-adjectives-3",
+      "text": "駅の人はとても親切でした。",
+      "reading": "えきのひとはとてもしんせつでした。",
+      "translation": "Das Bahnhofspersonal war sehr freundlich.",
+      "focus": "でした",
+      "distractors": [
+       "かった",
+       "だでした",
+       "なでした"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-na-adjectives-4",
+      "text": "山口さんは有名な歌手です。",
+      "reading": "やまぐちさんはゆうめいなかしゅです。",
+      "translation": "Herr Yamaguchi ist ein berühmter Sänger.",
+      "focus": "有名な",
+      "distractors": [
+       "有名い",
+       "有名の",
+       "有名だ"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-na-adjectives-5",
+      "text": "パーティーはにぎやかじゃなかったです。",
+      "reading": "パーティーはにぎやかじゃなかったです。",
+      "translation": "Auf der Party war nicht viel los.",
+      "focus": "じゃなかった",
+      "distractors": [
+       "くなかった",
+       "なじゃなかった",
+       "じゃないかった"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-na-adjectives-6",
+      "text": "古いカメラを使います。",
+      "reading": "ふるいカメラをつかいます。",
+      "translation": "Ich benutze eine alte Kamera.",
+      "focus": "古い",
+      "distractors": [
+       "古な",
+       "古の",
+       "古いな"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 18,
+   "label": "Adjectives before nouns and as predicates",
+   "lesson": {
+    "id": "n5-adjective-positions",
+    "level": "n5",
+    "title": "Adjektive: vor dem Nomen oder am Satzende",
+    "summary": "Ein Adjektiv kann ein Nomen direkt näher bestimmen (赤いりんご, 静かな公園) oder als Prädikat am Satzende stehen (冬は寒いです, 部屋はきれいです).",
+    "pattern": [
+     "A-い + N / A な + N",
+     "N は A-い です / N は A です"
+    ],
+    "body": [
+     "Vor einem Nomen steht ein い-Adjektiv unverändert (赤いりんご, 新しい先生), ein な-Adjektiv bekommt な (静かな公園). Das Adjektiv steht immer vor dem Nomen, das es beschreibt. Eine Endung nach Genus, Kasus oder Numerus wie im Deutschen (ein roter Apfel, die roten Äpfel) gibt es dabei nicht.",
+     "Am Satzende ist ein い-Adjektiv mit です höflich (寒いです), ohne etwas dazwischen. Ein な-Adjektiv lässt な weg und steht direkt vor です (きれいです, nicht きれいなです).",
+     "Im Kontrastbeispiel verbindet の zwei Nomen (英語の本). Nomen brauchen vor einem anderen Nomen の; Adjektive bekommen nie の. Ein häufiger Fehler ist, am Satzende な stehen zu lassen, wie in この部屋はきれいなです."
+    ],
+    "examples": [
+     {
+      "id": "n5-adjective-positions-1",
+      "text": "赤いりんごを食べました。",
+      "reading": "あかいりんごをたべました。",
+      "translation": "Ich habe einen roten Apfel gegessen.",
+      "focus": "赤い",
+      "distractors": [
+       "赤いな",
+       "赤な",
+       "赤いの"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-adjective-positions-2",
+      "text": "北海道の冬は寒いです。",
+      "reading": "ほっかいどうのふゆはさむいです。",
+      "translation": "Der Winter in Hokkaido ist kalt.",
+      "focus": "寒いです",
+      "distractors": [
+       "寒なです",
+       "寒いだです",
+       "寒くです"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-adjective-positions-3",
+      "text": "近くに静かな公園があります。",
+      "reading": "ちかくにしずかなこうえんがあります。",
+      "translation": "In der Nähe gibt es einen ruhigen Park.",
+      "focus": "静かな",
+      "distractors": [
+       "静かの",
+       "静かい",
+       "静かだ"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-adjective-positions-4",
+      "text": "この部屋はきれいです。",
+      "reading": "このへやはきれいです。",
+      "translation": "Dieses Zimmer ist sauber.",
+      "focus": "きれいです",
+      "distractors": [
+       "きれいなです",
+       "きれくです",
+       "きれいいです"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-adjective-positions-5",
+      "text": "新しい先生はとてもやさしいです。",
+      "reading": "あたらしいせんせいはとてもやさしいです。",
+      "translation": "Der neue Lehrer ist sehr nett.",
+      "focus": "新しい",
+      "distractors": [
+       "新しいな",
+       "新しな",
+       "新しいの"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-adjective-positions-6",
+      "text": "あれは英語の本です。",
+      "reading": "あれはえいごのほんです。",
+      "translation": "Das dort ist ein Buch auf Englisch.",
+      "focus": "の",
+      "distractors": [
+       "な",
+       "い",
+       "だ"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 19,
+   "label": "が好き / 嫌い / 上手 / 下手 / 分かる",
+   "lesson": {
+    "id": "n5-ga-suki",
+    "level": "n5",
+    "title": "が好き und が分かる: Vorlieben, Können, Verstehen",
+    "summary": "好き, 嫌い, 上手 und 下手 sind な-Adjektive, 分かる ist ein Verb; was man mag, gut kann oder versteht, bekommt が, nicht を.",
+    "pattern": [
+     "Person は N が 好き / 嫌い です",
+     "Person は N が 上手 / 下手 です",
+     "N が 分かります"
+    ],
+    "body": [
+     "Im Deutschen haben „mögen“ und „verstehen“ ein Akkusativobjekt, im Japanischen wird die Sache aber mit が markiert: 猫が好きです, ich mag Katzen; 日本語が少し分かります, ich verstehe ein wenig Japanisch. Wer etwas mag oder versteht, ist das Thema mit は. Als Eselsbrücke hilft „Katzen gefallen mir“: Auch dort ist das Gemochte kein Objekt.",
+     "好き (mögen), 嫌い (nicht mögen), 上手 (gut können) und 下手 (schlecht können) sind な-Adjektive und bilden daher です, じゃない und でした. 上手 lobt andere; über sich selbst gesagt, klingt es nach Angeberei, deshalb sagt man 下手です oder wählt ein anderes Wort.",
+     "Im Kontrastbeispiel steht を bei einem gewöhnlichen Verb (歌を歌います). Handlungsverben stehen mit を, diese Wörter für Vorlieben und Können mit が. Ein häufiger Fehler ist 分かるます oder を bei diesen Wörtern, wie in 日本語を分かります."
+    ],
+    "examples": [
+     {
+      "id": "n5-ga-suki-1",
+      "text": "私は猫が好きです。",
+      "reading": "わたしはねこがすきです。",
+      "translation": "Ich mag Katzen.",
+      "focus": "が",
+      "distractors": [
+       "で",
+       "に",
+       "へ"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-ga-suki-2",
+      "text": "弟は野菜が嫌いです。",
+      "reading": "おとうとはやさいがきらいです。",
+      "translation": "Mein jüngerer Bruder mag kein Gemüse.",
+      "focus": "嫌い",
+      "distractors": [
+       "嫌く",
+       "嫌いな",
+       "嫌かった"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-ga-suki-3",
+      "text": "中島さんは料理が上手です。",
+      "reading": "なかじまさんはりょうりがじょうずです。",
+      "translation": "Frau Nakajima kocht gut.",
+      "focus": "上手",
+      "distractors": [
+       "上手な",
+       "上手だ",
+       "上手の"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-ga-suki-4",
+      "text": "私は歌が下手です。",
+      "reading": "わたしはうたがへたです。",
+      "translation": "Ich kann nicht gut singen.",
+      "focus": "歌が",
+      "distractors": [
+       "歌を",
+       "歌で",
+       "歌へ"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-ga-suki-5",
+      "text": "日本語が少し分かります。",
+      "reading": "にほんごがすこしわかります。",
+      "translation": "Ich verstehe ein wenig Japanisch.",
+      "focus": "分かります",
+      "distractors": [
+       "分かるます",
+       "分かいます",
+       "分かりです"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "n5-ga-suki-6",
+      "text": "週末、カラオケで歌を歌います。",
+      "reading": "しゅうまつ、カラオケでうたをうたいます。",
+      "translation": "Am Wochenende singe ich beim Karaoke Lieder.",
+      "focus": "を",
+      "distractors": [
+       "が",
+       "へ",
+       "に"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     }
+    ]
+   }
+  },
+  {
+   "row": 20,
+   "label": "は and が (topic and new information)",
+   "lesson": {
+    "id": "n5-wa-ga",
+    "level": "n5",
+    "title": "は und が: Thema und Subjekt",
+    "summary": "は markiert das Thema, also das, worüber der Satz spricht; が markiert ein Subjekt, das neu ist, das auf „wer“ oder „was“ antwortet oder das in AはBが-Sätzen im Kommentar steht.",
+    "pattern": [
+     "A は ... (Thema)",
+     "N が V (neue Information)",
+     "A は B が A-い / A です"
+    ],
+    "body": [
+     "は setzt das Thema, und der Rest des Satzes sagt etwas darüber aus: 東京は大きい町です. が stellt das Subjekt als neue Information vor, oft bei etwas, das man gerade geschehen sieht: あ、バスが来ました. Es markiert auch das Subjekt, nach dem eine Frage fragt oder das sie beantwortet: どれが山口さんのかばんですか.",
+     "Fragewörter als Subjekt stehen immer mit が, nie mit は: 誰が, どれが, 何が. In AはBが-Sätzen nennt は das Thema und が den Teil, der beschrieben wird: 兄は背が高いです, mein älterer Bruder ist groß (wörtlich etwa: was den Bruder angeht, ist die Körpergröße hoch).",
+     "Im Kontrastbeispiel steht を nach einem Fragewort, das Objekt ist (誰を呼びましたか). „Wer“ als Subjekt ist 誰が, „wen“ als Objekt ist 誰を, ganz wie im Deutschen „wer“ und „wen“. Ein häufiger Fehler ist どれは oder 誰は in einer Frage."
+    ],
+    "examples": [
+     {
+      "id": "n5-wa-ga-1",
+      "text": "あ、バスが来ました。",
+      "reading": "あ、バスがきました。",
+      "translation": "Oh, der Bus ist da.",
+      "focus": "が",
+      "distractors": [
+       "を",
+       "で",
+       "の"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-wa-ga-2",
+      "text": "このケーキは私が作りました。",
+      "reading": "このケーキはわたしがつくりました。",
+      "translation": "Diesen Kuchen habe ich gebacken.",
+      "focus": "が",
+      "distractors": [
+       "を",
+       "へ",
+       "の"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-wa-ga-3",
+      "text": "東京は大きい町です。",
+      "reading": "とうきょうはおおきいまちです。",
+      "translation": "Tokio ist eine große Stadt.",
+      "focus": "は",
+      "distractors": [
+       "を",
+       "で",
+       "に"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-wa-ga-4",
+      "text": "夜、雨が降りました。",
+      "reading": "よる、あめがふりました。",
+      "translation": "In der Nacht hat es geregnet.",
+      "focus": "が",
+      "distractors": [
+       "を",
+       "へ",
+       "で"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-wa-ga-5",
+      "text": "どれが山口さんのかばんですか。",
+      "reading": "どれがやまぐちさんのかばんですか。",
+      "translation": "Welche Tasche gehört Herrn Yamaguchi?",
+      "focus": "どれが",
+      "distractors": [
+       "どれは",
+       "どれを",
+       "どれで"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-wa-ga-6",
+      "text": "兄は背が高いです。",
+      "reading": "あにはせがたかいです。",
+      "translation": "Mein älterer Bruder ist groß.",
+      "focus": "背が",
+      "distractors": [
+       "背を",
+       "背で",
+       "背へ"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-wa-ga-7",
+      "text": "誰を呼びましたか。",
+      "reading": "だれをよびましたか。",
+      "translation": "Wen haben Sie gerufen?",
+      "focus": "を",
+      "distractors": [
+       "は",
+       "で",
+       "へ"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "は",
+     "が"
+    ]
+   }
+  }
+ ]
+}

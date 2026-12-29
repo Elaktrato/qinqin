@@ -1,0 +1,1507 @@
+{
+  "level": {
+    "id": "a2"
+  },
+  "rows": [
+    {
+      "row": 1,
+      "label": "过去进行时：I was working",
+      "lesson": {
+        "id": "a2-past-continuous",
+        "level": "a2",
+        "title": "过去进行时：I was working",
+        "summary": "过去进行时（was/were + -ing）表示过去某个时刻正在进行的动作：At eight I was having dinner. 和一般过去时连用，表示动作被打断：I was cooking when the phone rang.",
+        "pattern": [
+          "I / he / she / it was + -ing；you / we / they were + -ing",
+          "否定：wasn't / weren't + -ing；疑问：Was she working? Were you sleeping?",
+          "I was cooking（背景）when the phone rang（短暂事件）。"
+        ],
+        "body": [
+          "过去进行时由 was 或 were 加动词的 -ing 形式构成：I was working（我当时正在工作），they were sleeping（他们当时正在睡觉）。主语是 I、he、she、it 时用 was，是 you、we、they 时用 were。否定是 wasn't 或 weren't：I wasn't listening（我刚才没在听）。疑问句把 was/were 放到主语前面：What were you doing at ten last night?（你昨晚十点在做什么？）。汉语用“正在”“在”或“着”表示进行，动词本身不变；英语却必须把时间和进行都标在动词上，was 不能省，-ing 也不能省。要说过去某个时刻某事正在进行，就要用这个形式：At eight o'clock I was having dinner（八点的时候我正在吃晚饭）。而 I had dinner at eight（我八点吃的晚饭）的意思是晚饭八点开始。",
+          "过去进行时常常和一般过去时（I cooked, the phone rang）一起出现。已经在进行的较长动作用过去进行时，打断它的短暂事件用一般过去时：I was cooking when the phone rang（我正在做饭，电话响了）。记住：when（当……时）后面通常是一般过去时的短暂事件，while（在……期间）后面是过去进行时的较长动作：While we were walking home, it started to rain（我们走路回家的时候，开始下雨了）。注意 it started to rain 里的 it：汉语“下雨了”没有主语，英语却需要 it 作主语。如果你说 I cooked when the phone rang，听起来像是电话响了以后你才开始做饭。",
+          "讲故事时，过去进行时用来描写背景，也就是主要情节开始之前的场景：The sun was shining and the children were playing in the garden（阳光灿烂，孩子们在花园里玩）。接下来的情节用一般过去时：Suddenly a dog ran into the garden（突然一只狗跑进了花园）。表示状态的动词，比如 know（知道）、like（喜欢）、want（想要），一般不用 -ing 形式：要说 I knew the answer，不说 I was knowing the answer。"
+        ],
+        "examples": [
+          {
+            "id": "a2-past-continuous-1",
+            "text": "At eight o'clock I was having dinner with my family.",
+            "translation": "八点的时候，我正在和家人一起吃晚饭。",
+            "focus": "was having",
+            "distractors": [
+              "were having",
+              "was have",
+              "am having"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-past-continuous-2",
+            "text": "I was cooking when the phone rang.",
+            "translation": "我正在做饭，电话响了。",
+            "focus": "rang",
+            "distractors": [
+              "ringed",
+              "rings",
+              "has rung"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-past-continuous-3",
+            "text": "While we were walking home, it started to rain.",
+            "translation": "我们走路回家的时候，开始下雨了。",
+            "focus": "were walking",
+            "distractors": [
+              "was walking",
+              "are walking",
+              "have walked"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-past-continuous-4",
+            "text": "What were you doing at ten last night?",
+            "translation": "你昨晚十点在做什么？",
+            "focus": "were you doing",
+            "distractors": [
+              "was you doing",
+              "you were doing",
+              "are you doing"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-past-continuous-5",
+            "text": "Sorry, I wasn't listening. Can you say that again?",
+            "translation": "对不起，我刚才没在听。你能再说一遍吗？",
+            "focus": "wasn't listening",
+            "distractors": [
+              "weren't listening",
+              "wasn't listen",
+              "not was listening"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-past-continuous-6",
+            "text": "The sun was shining and the children were playing in the garden.",
+            "translation": "阳光灿烂，孩子们在花园里玩。",
+            "focus": "were playing",
+            "distractors": [
+              "was playing",
+              "were play",
+              "are playing"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-past-continuous-7",
+            "text": "Were you working yesterday afternoon?",
+            "translation": "你昨天下午在上班吗？",
+            "focus": "Were",
+            "distractors": [
+              "Was",
+              "Did",
+              "Are"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "be",
+          "while",
+          "when"
+        ]
+      }
+    },
+    {
+      "row": 2,
+      "label": "现在完成时：I have seen",
+      "lesson": {
+        "id": "a2-present-perfect",
+        "level": "a2",
+        "title": "现在完成时：I have seen",
+        "summary": "现在完成时（have/has + 过去分词）表示你到现在为止的经历，不说具体时间：Have you ever been to Scotland? I've never eaten sushi. 本课还讲最重要的不规则过去分词，以及 been 和 gone 的区别。",
+        "pattern": [
+          "I / you / we / they have ('ve) + 过去分词；he / she / it has ('s) + 过去分词",
+          "Have you ever been to ...? I've never eaten ... She hasn't seen it.",
+          "He's been to Spain（去过，已经回来）/ He's gone to Spain（去了，现在还在那里）"
+        ],
+        "body": [
+          "现在完成时由 have 或 has 加过去分词（动词的第三种形式）构成：I have seen（我看过、我见过），she has worked（她工作过）。主语是 he、she、it 时用 has，其他都用 have。口语里几乎总是缩写：I've、you've、we've、they've、he's、she's、it's；否定是 haven't 和 hasn't：I haven't done my homework（我没做作业）。注意：he's 可能是 he is，也可能是 he has，要看后面的动词：he's working（他正在工作），he's worked（他工作过）。现在完成时的助动词只有 have/has，不用 be，表示移动的动词也一样：要说 She has arrived（她到了），不说 she is arrived。",
+          "规则动词的过去分词和一般过去时一样，加 -ed：work, worked；play, played。最常用的不规则动词最好把三种形式一起背下来：be, was/were, been（是，在）；do, did, done（做）；see, saw, seen（看见）；go, went, gone（去）；make, made, made（制作，做）；write, wrote, written（写）；eat, ate, eaten（吃）。常见的错误是用了第二种形式：I've never ate sushi 是错的，应该说 I've never eaten sushi（我从没吃过寿司）。",
+          "现在完成时用来说到现在为止的人生经历，具体什么时候发生并不重要。这和汉语的“过”很接近：疑问句里常用 ever（曾经），否定用 never（从来没有）：Have you ever been to Scotland?（你去过苏格兰吗？）We've seen that film three times（那部电影我们看过三遍了）。但要注意，英语的时态标在动词上：have 和过去分词都不能少，不能只说 I never eat sushi。如果说出了一个已经结束的时间，比如 yesterday（昨天）或 last year（去年），就要用一般过去时，下一课会讲。",
+          "go 在现在完成时里有两种说法，意思不同：gone，以及 be 的过去分词 been。been 表示去过某地，已经回来了：She's been to Spain（她去过西班牙）。gone 表示去了某地，现在还在那里：She's gone to Spain. She'll be back next week（她去西班牙了。她下周回来）。这正好对应汉语“她去过西班牙”和“她去西班牙了”的区别，可以借此来记。所以问旅行经历要说 Have you ever been to ...?，不用 gone。"
+        ],
+        "examples": [
+          {
+            "id": "a2-present-perfect-1",
+            "text": "Have you ever been to Scotland?",
+            "translation": "你去过苏格兰吗？",
+            "focus": "been",
+            "distractors": [
+              "was",
+              "go",
+              "went"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-present-perfect-2",
+            "text": "I've never eaten sushi.",
+            "translation": "我从没吃过寿司。",
+            "focus": "eaten",
+            "distractors": [
+              "ate",
+              "eat",
+              "eated"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-present-perfect-3",
+            "text": "She's gone to Spain. She'll be back next week.",
+            "translation": "她去西班牙了。她下周回来。",
+            "focus": "gone",
+            "distractors": [
+              "been",
+              "went",
+              "go"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-present-perfect-4",
+            "text": "We've seen that film three times.",
+            "translation": "那部电影我们看过三遍了。",
+            "focus": "seen",
+            "distractors": [
+              "saw",
+              "see",
+              "seed"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-present-perfect-5",
+            "text": "My brother has written two books.",
+            "translation": "我哥哥写过两本书。",
+            "focus": "has written",
+            "distractors": [
+              "have written",
+              "has wrote",
+              "is written"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-present-perfect-6",
+            "text": "I haven't done my homework.",
+            "translation": "我没做作业。",
+            "focus": "haven't done",
+            "distractors": [
+              "haven't did",
+              "hasn't done",
+              "don't have done"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-present-perfect-7",
+            "text": "They've made a cake for your birthday.",
+            "translation": "他们为你的生日做了一个蛋糕。",
+            "focus": "made",
+            "distractors": [
+              "maked",
+              "make",
+              "makes"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "have",
+          "ever",
+          "never",
+          "be",
+          "go"
+        ]
+      }
+    },
+    {
+      "row": 3,
+      "label": "I have seen 还是 I saw？",
+      "lesson": {
+        "id": "a2-perfect-or-past",
+        "level": "a2",
+        "title": "I have seen 还是 I saw？现在完成时和一般过去时",
+        "summary": "现在完成时把过去和现在联系起来，不说已经结束的时间（Have you ever met ...? So far we have had three tests）。有已经结束的时间，或者用 when 提问时，用一般过去时：I saw Anna yesterday. When did you arrive?",
+        "pattern": [
+          "没有结束的时间，和现在有关：Have you ever ...? I've lost my keys. so far this term",
+          "结束的时间：I saw it yesterday / last week / in 2019 / two days ago. When did you ...?",
+          "不说：I have seen him yesterday."
+        ],
+        "body": [
+          "汉语的“了”和“过”不等于英语的时态，所以不能靠它们来选。“我昨天见到安娜了”里有“了”，容易让人想到现在完成时，但句子里有 yesterday，英语必须用一般过去时：I saw Anna yesterday（我昨天见到安娜了）。现在完成时不能和一个已经结束的时间一起用：I have seen Anna yesterday 是错的。只要说出了什么时候，比如 yesterday（昨天）、last week（上周）、in 2019（2019 年）、two days ago（两天前）或 at the weekend（周末，指已经过去的那个周末），就用一般过去时。注意英语的时间词通常放在句末，不像汉语放在动词前面。用 when（什么时候）提问也一样，因为它问的是一个结束了的时间点：When did you arrive?（你是什么时候到的？），不说 When have you arrived?",
+          "过去的事和现在有联系，又没有说出结束的时间，就用现在完成时。一是到今天为止的人生经历：Have you ever met a famous person?（你见过名人吗？）。二是现在仍然重要的结果：I've lost my keys（我把钥匙丢了，现在还没找到）。三是还没有结束的时间段，比如 today、this week 或 so far（到目前为止）：So far we have had three tests this term（这学期到目前为止我们已经考了三次试）。",
+          "已经结束的故事，以及已经不在的人和事，也用一般过去时：Shakespeare wrote Hamlet（莎士比亚写了《哈姆雷特》），因为他的一生已经结束了。对话常常用现在完成时开头，一谈到细节就换成一般过去时：Have you ever been to Paris? Yes, we went there last summer（你去过巴黎吗？去过，我们去年夏天去的）。所以先问自己：我有没有说什么时候，或者这件事是不是已经结束了？是的话，用一般过去时。说的是“到现在为止”吗？那就用现在完成时。"
+        ],
+        "examples": [
+          {
+            "id": "a2-perfect-or-past-1",
+            "text": "I saw Anna yesterday.",
+            "translation": "我昨天见到安娜了。",
+            "focus": "saw",
+            "distractors": [
+              "have seen",
+              "see",
+              "am seeing"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-perfect-or-past-2",
+            "text": "When did you arrive?",
+            "translation": "你是什么时候到的？",
+            "focus": "did you arrive",
+            "distractors": [
+              "have you arrived",
+              "you arrived",
+              "did you arrived"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-perfect-or-past-3",
+            "text": "Have you ever met a famous person?",
+            "translation": "你见过名人吗？",
+            "focus": "Have",
+            "distractors": [
+              "Do",
+              "Are",
+              "Has"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-perfect-or-past-4",
+            "text": "We went to Paris last summer.",
+            "translation": "我们去年夏天去了巴黎。",
+            "focus": "went",
+            "distractors": [
+              "have gone",
+              "have been",
+              "go"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-perfect-or-past-5",
+            "text": "Shakespeare wrote Hamlet.",
+            "translation": "莎士比亚写了《哈姆雷特》。",
+            "focus": "wrote",
+            "distractors": [
+              "has written",
+              "has wrote",
+              "was write"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-perfect-or-past-6",
+            "text": "So far we have had three tests this term.",
+            "translation": "这学期到目前为止我们已经考了三次试。",
+            "focus": "have had",
+            "distractors": [
+              "had",
+              "were having",
+              "has had"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-perfect-or-past-7",
+            "text": "Did you see the match last night?",
+            "translation": "你昨晚看比赛了吗？",
+            "focus": "Did",
+            "distractors": [
+              "Have",
+              "Do",
+              "Has"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "yesterday",
+          "when",
+          "ever",
+          "last"
+        ]
+      }
+    },
+    {
+      "row": 4,
+      "label": "just、already 和 yet",
+      "lesson": {
+        "id": "a2-just-already-yet",
+        "level": "a2",
+        "title": "just、already、yet 和现在完成时",
+        "summary": "在英式英语里，just（刚刚）、already（已经）和 yet（已经，还没）与现在完成时连用。just 和 already 通常放在过去分词前面，yet 放在疑问句和否定句的末尾：Have you eaten yet? I haven't finished yet. I still haven't ...",
+        "pattern": [
+          "I've just arrived. We've already booked.（放在 have 和过去分词之间）",
+          "Have you eaten yet? I haven't finished yet.（yet 放在句末）",
+          "I still haven't found it.（still 放在 haven't 前面）"
+        ],
+        "body": [
+          "在英式英语里，just、already 和 yet 要和现在完成时一起用，因为说的是到现在为止发生了或者还没发生的事。just 的意思是“刚刚”：I've just arrived at the station（我刚到车站）。already 的意思是“已经”，比预想的早：We've already booked the tickets（我们已经订好票了）。这两个词通常放在 have/has 和过去分词之间；already 也可以放在句末：I've done it already（我已经做完了）。汉语说“刚”“已经”就够了，英语还需要现在完成时。美式英语在这里常用一般过去时，比如 I just arrived、did you eat yet?；英式英语的标准用法是现在完成时。",
+          "yet 用在疑问句和否定句里，而且放在句子末尾。在疑问句里，它相当于“……了吗”：Have you eaten yet?（你吃饭了吗？）。在否定句里，和 haven't 一起表示“还没”：I haven't finished yet（我还没做完）。这里有一个常见的陷阱：汉语问“你已经……了吗？”时，英语通常用 yet，不用 already。疑问句里的 already 表示惊讶：Have you already finished? That was quick!（你已经做完了？真快！）。另外，汉语“还没”放在动词前面，英语的 yet 却要放在句末。",
+          "still（仍然）在否定句里放在 haven't 或 hasn't 前面，强调某件事早就该发生了：I still haven't found my passport（我到现在还没找到护照）。比较一下：I haven't found it yet 是中性的（我还没找到），I still haven't found it 听起来着急或者担心。回答时 yet 也放在句末：Is Tom here? No, he hasn't arrived yet（汤姆在吗？不在，他还没到）。"
+        ],
+        "examples": [
+          {
+            "id": "a2-just-already-yet-1",
+            "text": "I've just arrived at the station.",
+            "translation": "我刚到车站。",
+            "focus": "just",
+            "distractors": [
+              "yet",
+              "still",
+              "ever"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-just-already-yet-2",
+            "text": "Have you eaten yet?",
+            "translation": "你吃饭了吗？",
+            "focus": "yet",
+            "distractors": [
+              "still",
+              "ever"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-just-already-yet-3",
+            "text": "I haven't finished yet.",
+            "translation": "我还没做完。",
+            "focus": "yet",
+            "distractors": [
+              "already",
+              "still",
+              "since"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-just-already-yet-4",
+            "text": "We've already booked the tickets.",
+            "translation": "我们已经订好票了。",
+            "focus": "already",
+            "distractors": [
+              "yet",
+              "still",
+              "ever"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-just-already-yet-5",
+            "text": "I still haven't found my passport.",
+            "translation": "我到现在还没找到护照。",
+            "focus": "still",
+            "distractors": [
+              "yet",
+              "already",
+              "since"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-just-already-yet-6",
+            "text": "Is Tom here? No, he hasn't arrived yet.",
+            "translation": "汤姆在吗？不在，他还没到。",
+            "focus": "hasn't arrived",
+            "distractors": [
+              "has arrived",
+              "hasn't arrive",
+              "isn't arrived"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-just-already-yet-7",
+            "text": "Have you already finished? That was quick!",
+            "translation": "你已经做完了？真快！",
+            "focus": "already",
+            "distractors": [
+              "yet",
+              "still"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "just",
+          "already",
+          "yet",
+          "still"
+        ]
+      }
+    },
+    {
+      "row": 5,
+      "label": "for、since 和 How long have you...?",
+      "lesson": {
+        "id": "a2-for-since",
+        "level": "a2",
+        "title": "for、since 和 How long have you ...?",
+        "summary": "过去开始、一直持续到现在的事，英语要用现在完成时：I've lived here for three years / since 2021. for 后面接一段时间，since 后面接一个时间点；ago 说的是某件事发生在多久以前。",
+        "pattern": [
+          "I've lived here for three years.（for + 一段时间）",
+          "I've lived here since 2021 / since I was a child.（since + 时间点）",
+          "How long have you known her? / I met him ten years ago.（一般过去时）"
+        ],
+        "body": [
+          "汉语说“我在这里住了三年了”，动词本身不变；英语却必须用时态表示“从过去一直到现在”。I live here for three years 和 I live here since 2021 都是错的。过去开始、现在还在持续的状态，要用现在完成时：I've lived here for three years（我在这里住了三年了）。一般现在时 I live here 只说明你现在住在哪里。",
+          "说“多久了”和“从什么时候起”，英语分别用两个词。for 后面接一段时间，也就是持续多久：for three years（三年），for two weeks（两个星期），for ages（很久很久）。since 后面接开始的时间点，相当于“从……以来”“自从”：since 2021（从 2021 年起），since Monday（从星期一起），since last June（从去年六月起），since I was a child（从我小时候起）。问问自己：多久？用 for。从什么时候起？用 since。问持续多久要说 How long have you ...?：How long have you known her?（你认识她多久了？），不说 How long do you know her? 也不要把“从”直接翻成 from：from 2021 一般还要说结束的时间，比如 from 2021 to 2023（从 2021 年到 2023 年）。",
+          "ago 是另一回事：它放在时间词后面，相当于汉语的“……以前”，表示一件已经结束的事是从今天往回算多久以前发生的，所以和一般过去时连用：I met him ten years ago（我是十年前认识他的）。比较：I've known him for ten years（我认识他十年了）说的是到今天的状态；I met him ten years ago 说的是开始的那一刻。注意词序：汉语“十年前”的“前”和英语 ago 一样放在后面，但整个时间短语在英语里放在句末。否定句也可以用 for：I haven't seen Mark for ages（我好久没见到马克了）。"
+        ],
+        "examples": [
+          {
+            "id": "a2-for-since-1",
+            "text": "I've lived here for three years.",
+            "translation": "我在这里住了三年了。",
+            "focus": "for",
+            "distractors": [
+              "since",
+              "during",
+              "ago"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-for-since-2",
+            "text": "She's worked at the hospital since 2021.",
+            "translation": "她从 2021 年起就在医院工作。",
+            "focus": "since",
+            "distractors": [
+              "for",
+              "from",
+              "ago"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-for-since-3",
+            "text": "How long have you known her?",
+            "translation": "你认识她多久了？",
+            "focus": "have you known",
+            "distractors": [
+              "do you know",
+              "are you knowing",
+              "you have known"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-for-since-4",
+            "text": "They have had their dog since Christmas.",
+            "translation": "他们从圣诞节起就养着这只狗。",
+            "focus": "have had",
+            "distractors": [
+              "have",
+              "are having",
+              "had"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-for-since-5",
+            "text": "I met him ten years ago.",
+            "translation": "我是十年前认识他的。",
+            "focus": "ago",
+            "distractors": [
+              "for",
+              "since"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-for-since-6",
+            "text": "I haven't seen Mark for ages.",
+            "translation": "我好久没见到马克了。",
+            "focus": "for",
+            "distractors": [
+              "since",
+              "ago",
+              "during"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-for-since-7",
+            "text": "I've lived in London since I was a child.",
+            "translation": "我从小就住在伦敦。",
+            "focus": "I've lived",
+            "distractors": [
+              "I live",
+              "I'm living",
+              "I lived"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "for",
+          "since",
+          "ago",
+          "long"
+        ]
+      }
+    },
+    {
+      "row": 6,
+      "label": "going to：计划和预测",
+      "lesson": {
+        "id": "a2-going-to",
+        "level": "a2",
+        "title": "going to：计划和预测",
+        "summary": "be going to + 动词原形表示你已经打算做的事（I'm going to study medicine），也表示根据眼前情况做出的预测（Look at those clouds, it's going to rain）。going to go 是正确的；gonna 只在口语里听到。",
+        "pattern": [
+          "am / is / are + going to + 动词原形：I'm going to study medicine.",
+          "否定：I'm not / she isn't / we aren't going to ...；疑问：Are you going to ...?",
+          "Look at those clouds. It's going to rain."
+        ],
+        "body": [
+          "going to 由 be 的相应形式（am、is、are）加 going to 和动词原形构成：I'm going to study medicine（我打算学医）。否定：We aren't going to move house this year（我们今年不打算搬家）；疑问：Are you going to watch the match tonight?（你今晚要看比赛吗？）。to 后面永远是动词原形，不用 -ing 形式：要说 going to study，不说 going to studying。be 也不能省：要说 I'm going to，不说 I going to。汉语说“我打算……”不需要“是”，所以中国学习者特别容易漏掉 am、is、are。",
+          "going to 用来说你在说话之前已经决定的计划：I've decided. I'm going to learn to drive（我决定了。我要去学开车）。汉语这里常说“打算”“准备”“要”。根据眼前看得见的情况做出的预测也用 going to：Look at those clouds. It's going to rain（你看那些云。要下雨了）。注意 it：汉语“要下雨了”没有主语，英语需要 it 作主语。Be careful! You're going to fall（小心！你要摔倒了）。",
+          "going to go 看起来像说了两遍“去”，其实完全正常：这里的 going to 只表示“打算”，go 才是“去”。She's going to go to Italy in the summer（她夏天要去意大利）。很多人也会说得短一点：She's going to Italy in the summer，这是用现在进行时表示已经安排好的计划。gonna 是 going to 在快速口语里的读音（I'm gonna call her，我要给她打电话）；你会在电影和歌曲里听到，但普通的文章里不这样写。"
+        ],
+        "examples": [
+          {
+            "id": "a2-going-to-1",
+            "text": "I'm going to study medicine next year.",
+            "translation": "我打算明年去学医。",
+            "focus": "going to study",
+            "distractors": [
+              "going study",
+              "going to studying",
+              "go to study"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-going-to-2",
+            "text": "Look at those clouds. It's going to rain.",
+            "translation": "你看那些云。要下雨了。",
+            "focus": "going to rain",
+            "distractors": [
+              "going to raining",
+              "going rain",
+              "go to rain"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-going-to-3",
+            "text": "Are you going to watch the match tonight?",
+            "translation": "你今晚要看比赛吗？",
+            "focus": "going to watch",
+            "distractors": [
+              "going watch",
+              "go to watch",
+              "going to watched"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-going-to-4",
+            "text": "We aren't going to move house this year.",
+            "translation": "我们今年不打算搬家。",
+            "focus": "aren't",
+            "distractors": [
+              "don't",
+              "isn't",
+              "won't"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-going-to-5",
+            "text": "She's going to go to Italy in the summer.",
+            "translation": "她夏天要去意大利。",
+            "focus": "going to go",
+            "distractors": [
+              "going go",
+              "going to going",
+              "go to go"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-going-to-6",
+            "text": "Be careful! You're going to fall.",
+            "translation": "小心！你要摔倒了。",
+            "focus": "going to fall",
+            "distractors": [
+              "going to falling",
+              "going fall",
+              "go to fall"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-going-to-7",
+            "text": "I've decided. I'm going to learn to drive.",
+            "translation": "我决定了。我要去学开车。",
+            "focus": "I'm going to learn",
+            "distractors": [
+              "I going to learn",
+              "I'm go to learn",
+              "I'm going learn"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "go",
+          "rain"
+        ]
+      }
+    },
+    {
+      "row": 7,
+      "label": "will 和 shall",
+      "lesson": {
+        "id": "a2-will",
+        "level": "a2",
+        "title": "will 和 shall：I'll help you, Shall I ...?",
+        "summary": "will（'ll）用于说话时当场做的决定（I'll take the green one）、提议和承诺（I'll phone you tomorrow），以及根据自己看法做的预测（I think she'll win）。Shall I ...? 和 Shall we ...? 是英式英语里的提议和建议。will 不表示“想要”。",
+        "pattern": [
+          "will ('ll) + 动词原形；否定 won't + 动词原形",
+          "I'll take the green one. I think she'll win. He won't eat his vegetables.",
+          "Shall I open the window? Shall we go for a walk?"
+        ],
+        "body": [
+          "will 对所有人称都一样，后面接动词原形：I will help（我会帮忙），she will help（她会帮忙）。will 后面不加 to：要说 I will help，不说 I will to help；动词也不加 -s：she'll win，不说 she'll wins。口语里几乎总是缩写成 'll：I'll、you'll、she'll、we'll。否定是 won't（will not）：I won't tell anyone, I promise（我谁也不告诉，我保证）。特别注意：汉语的“要”既可以表示“想要”，也可以表示将来，英语却分得很清楚。“我想回家”“我要回家”（想要）是 I want to go home，will 本身没有“想”的意思。“会”也要小心：“我会游泳”表示能力，是 I can swim，不是 I will swim。",
+          "说话时当场做出的决定用 will：The green one or the blue one? I'll take the green one（绿的还是蓝的？我就要绿的吧）。如果是之前已经决定的，就用 going to（见 going to 那一课）。提议和承诺也用 will：I'll phone you tomorrow（我明天给你打电话）；根据自己的看法做的预测也用 will，常和 I think（我觉得）连用：I think she'll win the race（我觉得她会赢得比赛）。won't 还可以表示某人不肯、拒绝做某事：He won't eat his vegetables（他就是不肯吃蔬菜）。",
+          "在英式英语里，shall 主要用在以 I 和 we 开头的疑问句里，表示提议或建议：Shall I open the window?（要我开窗吗？）Shall we go for a walk after lunch?（午饭后我们去散散步好吗？）。所以汉语的“要我……吗？”“我们……好吗？”可以说成 Shall I ...? 和 Shall we ...?。不要说 Will I open the window?，那是在问将来会不会发生，而不是主动帮忙。美式英语里这时更常听到 Should I ...? 或 Do you want me to ...?。"
+        ],
+        "examples": [
+          {
+            "id": "a2-will-1",
+            "text": "The green one or the blue one? I'll take the green one.",
+            "translation": "绿的还是蓝的？我就要绿的吧。",
+            "focus": "I'll take",
+            "distractors": [
+              "I will to take",
+              "I taking",
+              "I'll taking"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-will-2",
+            "text": "I won't tell anyone, I promise.",
+            "translation": "我谁也不告诉，我保证。",
+            "focus": "won't",
+            "distractors": [
+              "willn't",
+              "not will",
+              "don't will"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-will-3",
+            "text": "I think she'll win the race.",
+            "translation": "我觉得她会赢得比赛。",
+            "focus": "she'll win",
+            "distractors": [
+              "she will to win",
+              "she'll wins",
+              "she going to win"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-will-4",
+            "text": "Shall I make you a cup of tea?",
+            "translation": "要我给你泡杯茶吗？",
+            "focus": "Shall",
+            "distractors": [
+              "Let",
+              "Am"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-will-5",
+            "text": "Shall we go for a walk after lunch?",
+            "translation": "午饭后我们去散散步好吗？",
+            "focus": "Shall we",
+            "distractors": [
+              "Shall us",
+              "Let we",
+              "Will we to"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-will-6",
+            "text": "I'll phone you tomorrow, I promise.",
+            "translation": "我明天给你打电话，我保证。",
+            "focus": "I'll phone",
+            "distractors": [
+              "I phone",
+              "I'm phone",
+              "I will phoning"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-will-7",
+            "text": "He won't eat his vegetables.",
+            "translation": "他就是不肯吃蔬菜。",
+            "focus": "won't",
+            "distractors": [
+              "willn't",
+              "not will",
+              "don't"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "will",
+          "shall",
+          "promise"
+        ]
+      }
+    },
+    {
+      "row": 8,
+      "label": "用现在时表示将来",
+      "lesson": {
+        "id": "a2-future-present",
+        "level": "a2",
+        "title": "用现在时表示将来：I'm meeting Tom, the train leaves",
+        "summary": "已经约好的安排用现在进行时（I'm meeting Tom on Friday），时刻表和节目安排用一般现在时（The train leaves at six）。在 when、if、as soon as、before、after 引导的时间状语从句和条件状语从句里不用 will：When I get home, I'll call you.",
+        "pattern": [
+          "约好的事：I'm meeting Tom on Friday. 时刻表：The train leaves at six.",
+          "总结：going to = 计划，will = 当场决定、看法、承诺",
+          "When / If / As soon as / Before / After + 一般现在时，... will：When I get home, I'll call you."
+        ],
+        "body": [
+          "和别人已经约好的事，有具体的时间、日期或地点，英语用现在进行时（am/is/are + -ing）：I'm meeting Tom on Friday（我星期五和汤姆见面）。We're flying to Rome on Saturday morning（我们星期六上午飞罗马；票已经订好了）。汉语说“我星期五见汤姆”，动词不变，靠时间词表示将来；英语不能只加时间词，I meet Tom on Friday 听起来不对。",
+          "不由你决定的时刻表、课程表和节目安排用一般现在时：The train leaves at six（火车六点开）。The film starts at half past eight（电影八点半开始）。英国人日常也常简单说 half eight，意思同样是八点半。注意主语是第三人称单数，动词要加 -s：leaves、starts。将来时间的表达总结一下：约好的事用现在进行时，时刻表用一般现在时，计划和看得见的预测用 going to，当场决定、提议、承诺和看法用 will。",
+          "一条重要的规则：在 when（等……的时候）、if（如果）、as soon as（一……就）、before（在……之前）、after（在……之后）引导的从句里，即使说的是将来，也用一般现在时，will 只出现在主句里：When I get home, I'll call you（我到家就给你打电话），不说 when I will get home。同样：If it rains tomorrow, we'll stay at home（如果明天下雨，我们就待在家里）；I'll text you as soon as I arrive（我一到就给你发短信）。汉语这类从句里一般也不说“会”，但学英语时一想到“将来”就容易加 will，从句里要特别小心。"
+        ],
+        "examples": [
+          {
+            "id": "a2-future-present-1",
+            "text": "I'm meeting Tom on Friday.",
+            "translation": "我星期五和汤姆见面。",
+            "focus": "I'm meeting",
+            "distractors": [
+              "I meet",
+              "I'm meet",
+              "I meeting"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-future-present-2",
+            "text": "The train leaves at six.",
+            "translation": "火车六点开。",
+            "focus": "leaves",
+            "distractors": [
+              "leave",
+              "will leaving",
+              "leaving"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-future-present-3",
+            "text": "When I get home, I'll call you.",
+            "translation": "我到家就给你打电话。",
+            "focus": "get",
+            "distractors": [
+              "will get",
+              "got",
+              "getting"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-future-present-4",
+            "text": "We're flying to Rome on Saturday morning.",
+            "translation": "我们星期六上午飞罗马。",
+            "focus": "We're flying",
+            "distractors": [
+              "We flying",
+              "We're fly",
+              "We'll flying"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-future-present-5",
+            "text": "If it rains tomorrow, we'll stay at home.",
+            "translation": "如果明天下雨，我们就待在家里。",
+            "focus": "rains",
+            "distractors": [
+              "will rain",
+              "rain",
+              "raining"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-future-present-6",
+            "text": "The film starts at half past eight.",
+            "translation": "电影八点半开始。",
+            "focus": "starts",
+            "distractors": [
+              "start",
+              "is start",
+              "starting"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-future-present-7",
+            "text": "I'll text you as soon as I arrive.",
+            "translation": "我一到就给你发短信。",
+            "focus": "arrive",
+            "distractors": [
+              "will arrive",
+              "arrived",
+              "arriving"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "when",
+          "if",
+          "soon",
+          "before",
+          "after"
+        ]
+      }
+    },
+    {
+      "row": 9,
+      "label": "比较级：bigger, more expensive",
+      "lesson": {
+        "id": "a2-comparatives",
+        "level": "a2",
+        "title": "比较级：bigger, more expensive, as ... as",
+        "summary": "短形容词加 -er（bigger, nicer, happier），长形容词前面加 more（more expensive）。不规则的有 better、worse、further/farther。比较级后面用 than（taller than me, than I am）；表示“一样”用 as ... as，“不如”用 not as ... as。",
+        "pattern": [
+          "短词：tall, taller; big, bigger; nice, nicer; happy, happier. 长词：more expensive",
+          "good, better; bad, worse; far, further / farther. much / a bit + 比较级",
+          "taller than me / than I am; as heavy as; not as heavy as"
+        ],
+        "body": [
+          "单音节形容词的比较级加 -er：tall, taller（高，更高），cheap, cheaper（便宜，更便宜）。拼写有时会变：以 -e 结尾的词只加 -r：nice, nicer（好，更好）。以“一个元音字母 + 一个辅音字母”结尾的词，要双写最后的辅音字母：big, bigger（大，更大），hot, hotter（热，更热）；但 cheap, cheaper 和 new, newer（新，较新）不双写。以 -y 结尾的双音节形容词把 y 变成 i 再加 -er：happy, happier（开心，更开心），easy, easier（容易，更容易）。其他大多数双音节形容词，以及所有三个或更多音节的形容词，前面加 more：more expensive（更贵），more interesting（更有意思）。汉语只要在前面加“更”，所以容易说成 more tall；但短词要用 taller。英语里没有 expensiver，两种同时用也不对：more taller、more expensiver 都是错的。",
+          "三个常用形容词是不规则的：good, better（好，更好），bad, worse（坏，更坏），far, further 或 farther（远，更远）。英式英语常用 further。可以用 much（……得多）或 a bit（……一点）加强或减弱，但不能用 very：要说 much better，不说 very better。She feels much better now（她现在感觉好多了）。The flat is a bit smaller than our old one（这套公寓比我们原来那套小一点）。注意 one：汉语说“原来那套”，英语要用 one 代替前面的名词，形容词不能单独留着。",
+          "英语的比较和汉语的“比”词序不同。汉语说“我哥哥比我高”，“比我”在形容词前面；英语是 be + 比较级 + than + 比较对象：My brother is taller than me（我哥哥比我高）。is 不能省，不说 My brother taller than me。than 不要写成 as 或 then；then（然后）和 than 读音相近，意思完全不同。日常口语里 than 后面用代词的宾格 me、him、her、us、them，也可以接一个完整的句子：taller than I am。表示“和……一样”用 as ... as：Tom is as tall as his dad（汤姆和他爸爸一样高）。否定是 not as ... as，相当于“没有……那么”：My bag isn't as heavy as yours（我的包没有你的重）。常见错误有 as heavy than 和 heavier as。"
+        ],
+        "examples": [
+          {
+            "id": "a2-comparatives-1",
+            "text": "My brother is taller than me.",
+            "translation": "我哥哥比我高。",
+            "focus": "taller",
+            "distractors": [
+              "more tall",
+              "tall",
+              "tallest"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-comparatives-2",
+            "text": "This hotel is more expensive than the other one.",
+            "translation": "这家酒店比另一家贵。",
+            "focus": "more expensive",
+            "distractors": [
+              "expensiver",
+              "most expensive",
+              "more expensiver"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-comparatives-3",
+            "text": "It's hotter today than yesterday.",
+            "translation": "今天比昨天热。",
+            "focus": "hotter",
+            "distractors": [
+              "hoter",
+              "more hot",
+              "hottest"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-comparatives-4",
+            "text": "She feels much better now.",
+            "translation": "她现在感觉好多了。",
+            "focus": "better",
+            "distractors": [
+              "gooder",
+              "more good",
+              "well"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-comparatives-5",
+            "text": "The flat is a bit smaller than our old one.",
+            "translation": "这套公寓比我们原来那套小一点。",
+            "focus": "than",
+            "distractors": [
+              "as",
+              "then",
+              "like"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-comparatives-6",
+            "text": "My bag isn't as heavy as yours.",
+            "translation": "我的包没有你的重。",
+            "focus": "as heavy as",
+            "distractors": [
+              "as heavy than",
+              "so heavy like",
+              "heavier as"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-comparatives-7",
+            "text": "Is it further to Leeds or to York?",
+            "translation": "去利兹更远还是去约克更远？",
+            "focus": "further",
+            "distractors": [
+              "farer",
+              "more far",
+              "furthest"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-comparatives-8",
+            "text": "You're happier than you were last year.",
+            "translation": "你比去年更开心了。",
+            "focus": "happier",
+            "distractors": [
+              "happyer",
+              "happiest",
+              "more happier"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "than",
+          "more",
+          "good",
+          "bad",
+          "far",
+          "much"
+        ]
+      }
+    },
+    {
+      "row": 10,
+      "label": "最高级：the best, the most expensive",
+      "lesson": {
+        "id": "a2-superlatives",
+        "level": "a2",
+        "title": "最高级：the tallest, the most expensive, the best",
+        "summary": "最高级是 the + -est（the tallest）或 the most（the most expensive）；不规则的有 the best、the worst、the furthest。说地点和团体时用 in（the biggest city in the world），其他情况常用 of（the youngest of the three）。另外还有 the second biggest 和 the best film I've ever seen。",
+        "pattern": [
+          "the tallest, the biggest, the happiest; the most expensive; the best, the worst, the furthest",
+          "in + 地点或团体：the best in the team；of + 数量或时间段：the youngest of the three",
+          "the second biggest; the best film I've ever seen"
+        ],
+        "body": [
+          "最高级的构成和比较级一样：短形容词加 -est，长形容词前面加 most，前面几乎总要加定冠词 the。tall, the tallest（最高的），big, the biggest（要双写 g），happy, the happiest（最开心的）；expensive, the most expensive（最贵的）。不规则的有 good, the best（最好的），bad, the worst（最坏的，最糟糕的）和 far, the furthest（最远的；farthest 较少用）。汉语只说“最”，没有冠词，所以 the 很容易被漏掉：“城里最高的楼”是 the tallest building in the city，不能只说 tallest building。expensivest、the most tall、the baddest 这些形式都是错的。",
+          "最高级后面用什么介词？说地点和团体时用 in：It's the tallest building in the city（这是城里最高的楼），the biggest city in the world（世界上最大的城市），the best player in the team（队里最好的球员）。说数量或时间段时用 of：She was the youngest of the three sisters（她是三姐妹中最小的），the worst day of the year（一年中最糟糕的一天）。汉语这两种情况都可以说“……中”“……里”，所以要按英语的规则来选：地点、团体用 in，数量、时间段用 of。",
+          "用序数词可以说排第几：Birmingham is the second biggest city in the UK（伯明翰是英国第二大城市）。汉语的“第二大”在英语里就是 the second biggest，顺序一样。最高级后面常常跟一个带 ever（曾经）的现在完成时从句：That was the best film I've ever seen（那是我看过的最好的电影）。注意词序：汉语把“我看过的”放在名词前面，英语把 I've ever seen 放在名词后面。ever 在这里相当于“过”“曾经”；这句话不是否定句，所以不能用 never。"
+        ],
+        "examples": [
+          {
+            "id": "a2-superlatives-1",
+            "text": "It's the tallest building in the city.",
+            "translation": "这是城里最高的楼。",
+            "focus": "tallest",
+            "distractors": [
+              "taller",
+              "most tall",
+              "tallst"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-superlatives-2",
+            "text": "This is the most expensive restaurant in town.",
+            "translation": "这是城里最贵的餐厅。",
+            "focus": "most expensive",
+            "distractors": [
+              "expensivest",
+              "more expensive",
+              "most expensivest"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-superlatives-3",
+            "text": "It's the biggest city in the world.",
+            "translation": "这是世界上最大的城市。",
+            "focus": "in",
+            "distractors": [
+              "of",
+              "at"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-superlatives-4",
+            "text": "That was the best film I've ever seen.",
+            "translation": "那是我看过的最好的电影。",
+            "focus": "ever",
+            "distractors": [
+              "never",
+              "still"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-superlatives-5",
+            "text": "Yesterday was the worst day of the year.",
+            "translation": "昨天是一年中最糟糕的一天。",
+            "focus": "worst",
+            "distractors": [
+              "baddest",
+              "worse",
+              "most bad"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-superlatives-6",
+            "text": "Birmingham is the second biggest city in the UK.",
+            "translation": "伯明翰是英国第二大城市。",
+            "focus": "second biggest",
+            "distractors": [
+              "second bigger",
+              "biggest second",
+              "two biggest"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-superlatives-7",
+            "text": "Which is the furthest planet from the sun?",
+            "translation": "哪颗行星离太阳最远？",
+            "focus": "furthest",
+            "distractors": [
+              "farest",
+              "further",
+              "most far"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-superlatives-8",
+            "text": "She was the youngest of the three sisters.",
+            "translation": "她是三姐妹中最小的。",
+            "focus": "of",
+            "distractors": [
+              "in",
+              "from",
+              "than"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "most",
+          "good",
+          "bad",
+          "far",
+          "ever"
+        ]
+      }
+    }
+  ]
+}

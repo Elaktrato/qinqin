@@ -1,0 +1,1594 @@
+{
+  "level": {
+    "id": "a2"
+  },
+  "rows": [
+    {
+      "row": 11,
+      "label": "副詞：quickly、well、hard",
+      "lesson": {
+        "id": "a2-adverbs",
+        "level": "a2",
+        "title": "副詞：quickly、well、hard（どのようにするか）",
+        "summary": "副詞は、動作をどのようにするかを表します。ふつうは形容詞に-lyを付けます（slow、slowly）。goodはwellになり、fast、hard、lateは形が変わりません。ただし、look、sound、feel、taste、smell、seemのあとには形容詞を置きます：You look tired.",
+        "pattern": [
+          "形容詞＋-ly：slow → slowly、careful → carefully、easy → easily",
+          "good → well、fast、hard、lateは同じ形（hardly＝ほとんど～ない、lately＝最近）",
+          "look、sound、feel、taste、smell、seem＋形容詞：You look tired."
+        ],
+        "body": [
+          "形容詞は名詞を説明します：a slow train（遅い列車）。副詞は動詞を説明し、動作をどのようにするかを表します：The train moved slowly（列車はゆっくり進みました）。日本語でも「静かな」が「静かに」、「速い」が「速く」と形を変えるように、英語の副詞はふつう語尾に-lyが付きます：slow → slowly、quick → quickly（速く）、careful → carefully（注意深く、慎重に）、quiet → quietly（静かに）。形容詞が「子音字＋y」で終わるときは、yをiに変えます：easy → easily（簡単に、楽に）、happy → happily（楽しそうに、幸せそうに）。-leで終わる語は-lyになります：gentle → gently（やさしく）。よくある間違いは、副詞を使うべきところに形容詞を使うことです：He drives carefulではなく、正しくはHe drives carefully（彼は慎重に運転します）。副詞はふつう動詞と目的語のあとに置き、その間には入れません：She speaks English very well（彼女はとても上手に英語を話します）と言い、She speaks very well Englishとは言いません。",
+          "不規則な副詞もあります。good（よい、上手な）の副詞はwellです：She's a good singer, she sings well（彼女はいい歌い手です。上手に歌います）。She sings goodはくだけた話し言葉で聞くこともありますが、正しい英語ではないので使わないようにしましょう。fast（速い、速く）、hard（きつい、熱心に）、late（遅い、遅く）は、副詞も形容詞と同じ形です：a fast car（速い車）、he drives fast（彼はスピードを出して運転します）、a hard job（きつい仕事）、she works hard（彼女は一生懸命働きます）、a late train（遅い時間の列車）、the train arrived late（列車は遅れて着きました）。fastlyという語はありません。hardlyとlatelyに注意してください。これらは意味の違う別の単語です。hardlyは「ほとんど～ない」（I hardly know him＝彼のことはほとんど知りません）、latelyは「最近」（Have you seen her lately?＝最近彼女に会いましたか？）という意味です。ですから、She hardly worksは「彼女は熱心に働く」ではなく、ほぼ反対の「彼女はほとんど働かない」という意味になります。",
+          "いくつかの動詞のあとには、副詞ではなく形容詞を置きます。その語が動作ではなく、主語の様子を説明するからです。look（～に見える）、sound（～に聞こえる）、feel（～と感じる）、taste（～な味がする）、smell（～なにおいがする）、seem（～のようだ）がそうで、be動詞のあとと同じです。You look tired（疲れているように見えます）と言い、You look tiredlyとは言いません。That sounds great（それはいいですね）、This soup tastes good（このスープはおいしいです）、I feel bad about it（そのことは申し訳なく思っています）。日本語の「若く見える」は「く」の形を使うので副詞にしたくなりますが、英語ではYou look youngで、youngは形を変えません。迷ったら考えてみましょう：人や物がどんな様子かを表すなら形容詞、どのように動作をするかを表すなら副詞です。比べてみましょう：She looked angry（彼女は怒っているように見えました）とShe looked at me angrily（彼女は怒って私を見ました）。なお、I'm well（元気です）は健康のことを言い、このwellは形容詞です。"
+        ],
+        "words": [
+          "slowly",
+          "well",
+          "hard",
+          "carefully",
+          "easily",
+          "hardly",
+          "lately",
+          "look",
+          "taste"
+        ],
+        "examples": [
+          {
+            "id": "a2-adverbs-1",
+            "text": "Could you speak more slowly, please?",
+            "translation": "もう少しゆっくり話していただけますか？",
+            "focus": "slowly",
+            "distractors": [
+              "slow",
+              "slowlier",
+              "slowed"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adverbs-2",
+            "text": "She sings really well.",
+            "translation": "彼女は本当に歌が上手です。",
+            "focus": "well",
+            "distractors": [
+              "good",
+              "goodly",
+              "nice"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adverbs-3",
+            "text": "He works hard and he never complains.",
+            "translation": "彼は一生懸命働き、決して文句を言いません。",
+            "focus": "hard",
+            "distractors": [
+              "hardly",
+              "heavy"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adverbs-4",
+            "text": "You look tired. Did you sleep badly?",
+            "translation": "疲れているみたいだね。よく眠れなかったの？",
+            "focus": "tired",
+            "distractors": [
+              "tiredly",
+              "tiring"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adverbs-5",
+            "text": "Please drive carefully. The roads are icy.",
+            "translation": "気をつけて運転してね。道が凍っているから。",
+            "focus": "carefully",
+            "distractors": [
+              "careful",
+              "carefuly",
+              "care"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adverbs-6",
+            "text": "The soup tastes good.",
+            "translation": "このスープはおいしいです。",
+            "focus": "good",
+            "distractors": [
+              "well",
+              "goodly"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adverbs-7",
+            "text": "I haven't seen Tom lately. Is he all right?",
+            "translation": "最近トムを見かけません。元気にしているでしょうか？",
+            "focus": "lately",
+            "distractors": [
+              "late",
+              "latest"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adverbs-8",
+            "text": "She answered all the questions easily.",
+            "translation": "彼女はすべての質問に楽々と答えました。",
+            "focus": "easily",
+            "distractors": [
+              "easy",
+              "easyly"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 12,
+      "label": "must、have to、don't have to",
+      "lesson": {
+        "id": "a2-must-have-to",
+        "level": "a2",
+        "title": "must、have to、don't have to：「しなければならない」と「しなくてもいい」",
+        "summary": "mustもhave toも「～しなければならない」という意味です。mustは自分で必要だと思うとき、have toは規則や外からの義務に使います。mustn'tは「～してはいけない」で、「～しなくてもいい」はdon't have toかneedn'tです。過去はhad to、未来はwill have toです。",
+        "pattern": [
+          "must / have to＋原形：I must go. I have to work on Saturdays.",
+          "過去：had to、未来：will have to",
+          "mustn't＝～してはいけない、don't have to、don't need to、needn't＝～しなくてもいい"
+        ],
+        "body": [
+          "mustとhave toは義務、つまり「～しなければならない」を表します。どちらのあとにも動詞の原形が来ますが、mustのあとにはtoを付けません：I must go（行かなければなりません）、I have to go。mustには三人称単数の-sが付かず（she mustで、she mustsではありません）、疑問文や否定文にdoを使いません。have toはふつうの動詞と同じです：she has to、does she have to?、she doesn't have to。イギリス英語では、両者に小さな違いがあることがよくあります。mustは、自分で大事だと思うときに使います：I must call my mum, it's her birthday（母に電話しなくちゃ。誕生日なんです）、You must try this cake（このケーキ、ぜひ食べてみて）。have toは、規則、法律、上司など、外から義務が来るときに使います：I have to wear a uniform at work（職場では制服を着なければなりません）、You have to show your passport（パスポートを見せる必要があります）。ただし、書かれた規則ではmustも使います：Passengers must wear seat belts（乗客はシートベルトを着用しなければなりません）。会話ではhave toのほうがずっとよく聞かれ、have got toもよく使われます：I've got to go（もう行かなきゃ）。",
+          "mustには過去形も未来形もありません。過去にはhad toを使います：I had to wait for an hour（1時間待たなければなりませんでした）。I mustedとは言いません。未来にはwill have toを使います：You'll have to book a table（テーブルを予約する必要があるでしょう）。ほかの動詞のあとでもhave toが必要です：I don't want to have to ask again（もう一度聞かなければならないのは嫌です）。",
+          "いちばん注意したいのは否定です。mustn't（must not）は「～しなくてもいい」ではなく「～してはいけない」、つまり禁止を表します：You mustn't smoke here（ここでたばこを吸ってはいけません）、You mustn't tell anyone（誰にも言ってはいけません）。日本語の「～しなくてもいい」は、英語ではdon't have toです：You don't have to come（来なくてもいいですよ。必要はないけれど、来てもかまいません）。You mustn't comeと言うと、相手に「来てはいけない」と禁止することになります。mustn'tは「～してはいけない」、don't have toは「～しなくてもいい」と覚えましょう。「～しなくてもよかった」と過去のことを言うときはdidn't have toです：We didn't have to pay（お金を払う必要はありませんでした）。",
+          "need to（～する必要がある）はhave toと同じふつうの動詞で、何かが必要だということを表します：I need to buy some milk（牛乳を買わなければなりません）。否定のdon't need toはdon't have toと同じ意味です：You don't need to bring anything（何も持ってこなくていいですよ）。イギリス英語では、同じ意味でneedn't＋原形（toなし）も使います：You needn't worry（心配しなくていいですよ）。needn'tは少し改まった響きですが、よく耳にします。アメリカ英語ではあまり使いません。"
+        ],
+        "words": [
+          "must",
+          "have",
+          "need"
+        ],
+        "examples": [
+          {
+            "id": "a2-must-have-to-1",
+            "text": "You mustn't park here. It's for ambulances only.",
+            "translation": "ここに駐車してはいけません。救急車専用です。",
+            "focus": "mustn't",
+            "distractors": [
+              "don't have to",
+              "needn't",
+              "don't need to"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-must-have-to-2",
+            "text": "It's Sunday tomorrow, so I don't have to get up early.",
+            "translation": "明日は日曜日だから、早起きしなくてもいいんです。",
+            "focus": "don't have to",
+            "distractors": [
+              "mustn't",
+              "haven't to",
+              "don't must"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-must-have-to-3",
+            "text": "Last night I had to take a taxi home.",
+            "translation": "昨夜はタクシーで帰らなければなりませんでした。",
+            "focus": "had to",
+            "distractors": [
+              "must",
+              "musted",
+              "have to"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-must-have-to-4",
+            "text": "At this school, students have to wear a uniform.",
+            "translation": "この学校では、生徒は制服を着なければなりません。",
+            "focus": "have to",
+            "distractors": [
+              "has to",
+              "must to",
+              "have"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-must-have-to-5",
+            "text": "She has to work on Saturdays.",
+            "translation": "彼女は土曜日に働かなければなりません。",
+            "focus": "has to",
+            "distractors": [
+              "have to",
+              "must to",
+              "musts"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-must-have-to-6",
+            "text": "The bank is closed now, so you will have to come back tomorrow.",
+            "translation": "銀行はもう閉まっているので、明日また来なければなりませんね。",
+            "focus": "will have to",
+            "distractors": [
+              "will must",
+              "must have to",
+              "musted"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-must-have-to-7",
+            "text": "You needn't bring anything. We've got plenty of food.",
+            "translation": "何も持ってこなくていいですよ。食べ物はたくさんありますから。",
+            "focus": "needn't",
+            "distractors": [
+              "mustn't",
+              "needn't to",
+              "don't need"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-must-have-to-8",
+            "text": "I must call my sister. It's her birthday today.",
+            "translation": "姉に電話しなくちゃ。今日が誕生日なんです。",
+            "focus": "must",
+            "distractors": [
+              "must to",
+              "musts",
+              "mustn't"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 13,
+      "label": "should：アドバイス",
+      "lesson": {
+        "id": "a2-should",
+        "level": "a2",
+        "title": "should：アドバイスをする（You should see a doctor）",
+        "summary": "should、shouldn't＋原形で、アドバイスをしたり、何が正しいかを言ったりします（You should see a doctor）。アドバイスを求めるときはWhat should I do?と言います。ought toも同じ意味ですが、より改まった言い方です。I think you shouldn'tより、I don't think you shouldのほうが自然です。",
+        "pattern": [
+          "should / shouldn't＋原形：You should rest. You shouldn't work so hard.",
+          "疑問文：Should I...? What should I do?",
+          "I don't think you should go.（I think you shouldn't go.より自然）"
+        ],
+        "body": [
+          "shouldは日本語の「～したほうがいい」「～すべきだ」に当たります：You should see a doctor（医者に行ったほうがいいですよ）。shouldを使って、アドバイスをしたり、何が正しいか、賢明かを言ったりします：We should leave now, it's getting late（もう出たほうがいいね。遅くなってきたから）、People should be kind to animals（動物にはやさしくすべきです）。日本語の「すべきだ」は強く聞こえることがありますが、shouldはふつう「～したほうがいい」くらいの軽いアドバイスです。shouldはどの主語でも同じ形で（he shouldで、he shouldsではありません）、あとには原形がtoなしで来ます：You should goと言い、You should to goとは言いません。否定はshouldn't（should not）です：You shouldn't drink so much coffee（そんなにコーヒーを飲まないほうがいいですよ）。shouldはmustより弱い言い方です。mustは何かが必要だと言い、shouldはそうするのがいい考えだと言うだけです。",
+          "アドバイスを求めるときは、doを使わずにshouldを主語の前に出します：Should I call him?（彼に電話したほうがいいでしょうか？）、What should I do?（どうしたらいいでしょうか？）、Where should we park?（どこに駐車したらいいですか？）。注意：日本語の「～しましょうか」は、「どこに止めましょうか」のようにアドバイスを求めるときにも、「窓を開けましょうか」のように相手に何かを申し出るときにも使います。アドバイスを求めるならshouldですが、申し出はイギリス英語ではふつうShall I open the window?と言います（申し出の課で学びます）。",
+          "ought to（～すべきだ）はshouldと同じ意味ですが、少し改まった響きで、使われることも少なめです：You ought to apologise（謝ったほうがいいですよ）。ここではtoが必要です：ought to goと言い、ought goとは言いません。否定のoughtn't toはほとんど聞かないので、代わりにshouldn'tを使いましょう。英語では、アドバイスをI think（～と思う）でやわらげることがよくあります：I think you should take a break（少し休んだほうがいいと思いますよ）。ただし、否定のアドバイスでは、shouldではなくI thinkのほうを否定するのがふつうです：I don't think you should drive（運転しないほうがいいと思います）。日本語の「～しないほうがいいと思う」をそのまま訳したI think you shouldn't driveも誤りではありませんが、あまり自然ではありません。同じように、「雨は降らないと思う」もI don't think it will rainと言います。"
+        ],
+        "words": [
+          "should",
+          "advice",
+          "think"
+        ],
+        "examples": [
+          {
+            "id": "a2-should-1",
+            "text": "You've got a bad cough. You should see a doctor.",
+            "translation": "ひどい咳だね。医者に行ったほうがいいよ。",
+            "focus": "should",
+            "distractors": [
+              "should to",
+              "shoulds",
+              "must to"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-should-2",
+            "text": "You shouldn't eat so many sweets.",
+            "translation": "そんなにたくさんお菓子を食べないほうがいいよ。",
+            "focus": "shouldn't",
+            "distractors": [
+              "don't should",
+              "shouldn't to",
+              "not should"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-should-3",
+            "text": "I've lost my passport. What should I do?",
+            "translation": "パスポートをなくしてしまいました。どうしたらいいでしょうか？",
+            "focus": "should I",
+            "distractors": [
+              "I should",
+              "do I should",
+              "should I to"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-should-4",
+            "text": "You ought to apologise to her.",
+            "translation": "彼女に謝ったほうがいいよ。",
+            "focus": "ought to",
+            "distractors": [
+              "ought",
+              "should to",
+              "must to"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-should-5",
+            "text": "I don't think you should go out in this weather.",
+            "translation": "こんな天気の中、出かけないほうがいいと思うよ。",
+            "focus": "don't think",
+            "distractors": [
+              "not think",
+              "think not",
+              "doesn't think"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-should-6",
+            "text": "Should we take an umbrella?",
+            "translation": "傘を持っていったほうがいいかな？",
+            "focus": "Should",
+            "distractors": [
+              "Shoulds",
+              "Ought to",
+              "Does"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-should-7",
+            "text": "It's a great film. You should watch it.",
+            "translation": "すごくいい映画だよ。観たほうがいいよ。",
+            "focus": "should",
+            "distractors": [
+              "should to",
+              "ought",
+              "shoulds"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 14,
+      "label": "丁寧な頼み方：could、may、would",
+      "lesson": {
+        "id": "a2-requests",
+        "level": "a2",
+        "title": "丁寧に頼む：Could you...?、May I...?、Would you mind...?",
+        "summary": "Could you...?で人に何かを頼みます。Can you...?より丁寧です。許可を求めるときはCan I、Could I、改まった場面ではMay I...?を使います。Would you mind＋-ingはとても丁寧な言い方で、答えのNot at allは「いいですよ、かまいません」という意味です。",
+        "pattern": [
+          "依頼：Can you / Could you / Would you＋原形...?",
+          "許可：Can I / Could I / May I＋原形...?",
+          "Would you mind＋-ing...?、答え：No, not at all.（＝いいですよ）"
+        ],
+        "body": [
+          "英語では、直接的な頼み方はすぐに失礼に聞こえるので、ほとんどいつも疑問文の形にします。Can you...?（～してくれる？）は友達同士なら問題ありません：Can you pass the salt?（塩を取ってくれる？）。Could you...?（～していただけますか？）はより丁寧です：Could you help me with this bag?（このかばんを運ぶのを手伝っていただけますか？）。Would you...?（～してもらえますか？）も同じくらい丁寧です：Would you close the door, please?（ドアを閉めてもらえますか？）。can、could、wouldのあとには原形がtoなしで来ます。please（お願いします）はほとんどいつも添え、文の最後か主語のあとに置きます（Could you please wait here?）。英語には日本語のような敬語の体系はなく、could、wouldやpleaseで丁寧さを表します。日本語の「お会計をください」をそのまま訳したGive me the bill, pleaseは、直接的すぎることが多いです。イギリス人はCould I have the bill, please?（お会計をお願いできますか？）と言います。",
+          "許可を求めるときは、Iを主語にして尋ねます：Can I open the window?（窓を開けてもいいですか？）、Could I use your phone?（電話をお借りしてもいいですか？）、May I come in?（入ってもよろしいですか？）。mayは改まった丁寧な言い方で、知らない人との会話や店、学校などで耳にします。友達同士ならcanで十分です。注意：May you...?という言い方はありません。許可を求める疑問文では、mayはIかweと一緒にだけ使います。Could I...?には、Yes, of course（ええ、もちろん）やSureと答え、Yes, you couldとは答えません。ここのcouldは丁寧な尋ね方にすぎず、過去の意味ではないからです。",
+          "とても丁寧なのがWould you mind＋-ing（～していただいてもかまいませんか）です：Would you mind opening the window?（窓を開けていただいてもかまいませんか？）。mindのあとには必ず-ing形が来て、toは使いません：Would you mind waiting a moment?と言い、Would you mind to waitとは言いません。答え方に注意してください。mindは「嫌だと思う、気にする」という意味なので、この質問は直訳すると「～するのは嫌ですか」です。引き受けるときはNo, not at all（いいえ、全然。つまり、いいですよ）やOf course not（もちろんかまいません）と答えます。日本語の感覚で「はい、いいですよ」のつもりでYesと言うと、「はい、嫌です」という断りになってしまいます。さらに控えめなのがI was wondering if you could...（～していただけないかと思いまして）です（I was wondering if you could lend me your car）。この形は、今のところ理解できれば十分です。イギリス人は大きなお願いをするときによく使います。"
+        ],
+        "words": [
+          "could",
+          "may",
+          "would",
+          "mind",
+          "please",
+          "wonder"
+        ],
+        "examples": [
+          {
+            "id": "a2-requests-1",
+            "text": "Could you tell me the way to the station, please?",
+            "translation": "駅への道を教えていただけますか？",
+            "focus": "Could",
+            "distractors": [
+              "May",
+              "Shall"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-requests-2",
+            "text": "May I use your bathroom, please?",
+            "translation": "お手洗いをお借りしてもよろしいですか？",
+            "focus": "May",
+            "distractors": [
+              "Would",
+              "Will"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-requests-3",
+            "text": "Would you mind opening the window?",
+            "translation": "窓を開けていただいてもかまいませんか？",
+            "focus": "opening",
+            "distractors": [
+              "to open",
+              "open",
+              "opened"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-requests-4",
+            "text": "– Would you mind closing the door? – Not at all, I'll do it now.",
+            "translation": "「ドアを閉めてもらってもいいかな？」「全然かまわないよ。今閉めるね」",
+            "focus": "Not at all",
+            "distractors": [
+              "Yes, I mind",
+              "Yes, a lot",
+              "Yes, please"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-requests-5",
+            "text": "Could I have the bill, please?",
+            "translation": "お会計をお願いできますか？",
+            "focus": "have",
+            "distractors": [
+              "to have",
+              "having",
+              "had"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-requests-6",
+            "text": "Would you help me carry these boxes?",
+            "translation": "この箱を運ぶのを手伝ってくれる？",
+            "focus": "help",
+            "distractors": [
+              "to help",
+              "helping",
+              "helped"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-requests-7",
+            "text": "I was wondering if you could lend me twenty pounds.",
+            "translation": "20ポンド貸してもらえないかなと思ったんだけど。",
+            "focus": "if",
+            "distractors": [
+              "that",
+              "what",
+              "because"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 15,
+      "label": "2つの目的語：give me the book、give it to me",
+      "lesson": {
+        "id": "a2-two-objects",
+        "level": "a2",
+        "title": "2つの目的語：give me the book、give it to me",
+        "summary": "give、send、show、tell、buy、bring、lendなどの動詞は、よく目的語を2つとります（She gave me a present、She gave a present to me）。物が代名詞のときはgive it to meと言います。explain、describe、sayは、人の前に必ずtoが必要です：Explain it to me.",
+        "pattern": [
+          "動詞＋人＋物：She gave me a present.",
+          "動詞＋物＋to / for＋人：She gave a present to me. Give it to me.",
+          "explain、describe、say＋物＋to＋人：Explain it to me.（Explain meとは言わない）"
+        ],
+        "body": [
+          "目的語を2つとる動詞があります。何かを受け取る人と、物です。日本語では「私に」「プレゼントを」のように助詞の「に」「を」が役割を示すので、順番を入れ替えても意味は変わりません。英語には助詞がないので、語順やtoで示します。並べ方は2通りです。1つは人を先にして、前置詞を付けない形です：She gave me a present（彼女は私にプレゼントをくれました）。もう1つは物を先にして、人の前にtoを付ける形です：She gave a present to me。このように使えるのは、give（与える）、send（送る）、show（見せる）、tell（話す、伝える）、bring（持ってくる）、lend（貸す）、pay（払う）、offer（申し出る、勧める）、write（書く）などです：Can you lend me your pen?またはCan you lend your pen to me?（ペンを貸してくれる？）。buy（買う）、get（買ってくる、取ってくる）、make（作る）、cook（料理する）では、toの代わりにforを使います：He bought me a coffeeまたはHe bought a coffee for me（彼は私にコーヒーをおごってくれました）。また、日本語の「くれる」と「あげる」の区別は英語にはなく、どちらもgiveです。2つ目の並べ方は、特に人を強調するときや、人の部分が長いときに使います：I sent the photos to everyone in the family（家族全員に写真を送りました）。",
+          "物が代名詞（itやthem）のときは、イギリスの学校で教える英語では、それを動詞のすぐあとに置き、人はtoを付けてそのあとに置きます（buy、get、make、cookではfor：Buy it for me）：Give it to me（それをちょうだい）、I'll send them to you tomorrow（明日それを送りますね）。Give me itはイングランドの一部の地域で聞かれますが、標準的な英語や試験ではgive it to meと言いましょう。比べてみましょう：Can you give me the keys?（鍵を渡してくれる？）、しかしCan you give them to me?（それを渡してくれる？）。lendとborrowの区別にも注意してください。lendは「人に貸す」（Can you lend me your umbrella?）、borrowは「人から借りる」（Can I borrow your umbrella?）です。日本語の「貸す」と「借りる」と同じ区別なので、主語が誰かを考えれば迷いません。",
+          "いくつかの動詞は、日本語では「私に説明する」のように「に」を使うのでgiveと同じように感じられますが、英語ではtoを使う並べ方しかできません。explain（説明する）、describe（描写する、説明する）、say（言う）、suggest（提案する）です。Can you explain the rule to me?（その規則を説明してくれる？）と言い、Can you explain me the ruleとは言いません。Explain it to meと言い、Explain me itとは言いません。これは日本語を話す人にもとても多い間違いです。tellとsayの違いも大切です。どちらも「言う」ですが、tellは人を直接目的語にとります：She told me the news（彼女はその知らせを教えてくれました）、Tell me your name（名前を教えて）。sayは言った内容を目的語にとり、人を言うときはtoを付けます：She said hello to me（彼女は私にこんにちはと言いました）、What did he say?（彼は何と言いましたか？）。ですから、She said meではなく、She told meかShe said to meです。"
+        ],
+        "words": [
+          "give",
+          "send",
+          "show",
+          "tell",
+          "lend",
+          "explain",
+          "describe",
+          "say"
+        ],
+        "examples": [
+          {
+            "id": "a2-two-objects-1",
+            "text": "My grandmother gave me a lovely scarf for my birthday.",
+            "translation": "祖母が誕生日にすてきなマフラーをくれました。",
+            "focus": "me",
+            "distractors": [
+              "to me",
+              "for me",
+              "I"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-two-objects-2",
+            "text": "Those are my keys. Can you give them to me, please?",
+            "translation": "それ、私の鍵なんだ。渡してくれる？",
+            "focus": "them to me",
+            "distractors": [
+              "to me them",
+              "they to me",
+              "them at me"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-two-objects-3",
+            "text": "Could you explain this word to me?",
+            "translation": "この単語を説明してもらえる？",
+            "focus": "to me",
+            "distractors": [
+              "me",
+              "at me",
+              "with me"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-two-objects-4",
+            "text": "She told me a funny story about her dog.",
+            "translation": "彼女は飼っている犬のおもしろい話をしてくれました。",
+            "focus": "told",
+            "distractors": [
+              "said",
+              "explained",
+              "described"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-two-objects-5",
+            "text": "He said goodbye to everyone and left.",
+            "translation": "彼はみんなにさよならを言って帰りました。",
+            "focus": "said",
+            "distractors": [
+              "told",
+              "spoke",
+              "talked"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-two-objects-6",
+            "text": "I'll send you the photos tonight.",
+            "translation": "今晩、写真を送るね。",
+            "focus": "you",
+            "distractors": [
+              "to you",
+              "for you",
+              "your"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-two-objects-7",
+            "text": "Dad bought a new bike for my brother.",
+            "translation": "父は弟に新しい自転車を買ってあげました。",
+            "focus": "for",
+            "distractors": [
+              "to",
+              "at"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-two-objects-8",
+            "text": "Can you lend me your umbrella?",
+            "translation": "傘を貸してくれる？",
+            "focus": "lend",
+            "distractors": [
+              "borrow",
+              "explain",
+              "describe"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 16,
+      "label": "-ingかtoか：enjoy doing、want to do",
+      "lesson": {
+        "id": "a2-ing-or-to",
+        "level": "a2",
+        "title": "-ingをとる動詞とtoをとる動詞：enjoy doing、want to do",
+        "summary": "動名詞（-ing形）をとる動詞（enjoy、finish、mind、stop、suggest、avoid、keep）と、不定詞（to＋原形）をとる動詞（want、decide、hope、plan、need、learn、agree、promise、refuse）があります。likeとloveはどちらもとれます。目的を表すにはto、前置詞のあとには-ingを使います。",
+        "pattern": [
+          "enjoy、finish、mind、stop、suggest、avoid、keep＋-ing：I enjoy cooking.",
+          "want、decide、hope、plan、need、learn、agree、promise、refuse＋to：I want to go.",
+          "目的：to（I came to learn）、前置詞のあと：-ing（interested in learning）"
+        ],
+        "body": [
+          "動詞のあとに2つ目の動詞が続くとき、2つ目の形を決めるのは1つ目の動詞です。日本語ではどちらも「～すること」「～するのを」で表せますが、英語では動詞によって、to＋原形（不定詞）が来るものと、-ing形（動名詞）が来るものがあります。これは動詞と一緒に覚えるのがいちばんです。-ing形をとるのは、enjoy（楽しむ）、finish（終える）、mind（嫌だと思う）、stop（やめる）、suggest（提案する）、avoid（避ける）、keep（～し続ける、何度も～する）です：I enjoy cooking（料理をするのが好きです）、Have you finished eating?（食べ終わりましたか？）、He keeps calling me（彼は何度も電話してきます）、She suggested going by train（彼女は電車で行こうと提案しました）。よくある間違いは、I enjoy to cookやShe suggested to goです。stop＋toは別の意味になり、「～するために止まる、手を止める」です（We stopped to buy petrol、ガソリンを入れるために車を止めました）。",
+          "to＋原形をとるのは、want（～したい）、decide（決める）、hope（望む）、plan（計画する）、need（～する必要がある）、learn（習う、できるようになる）、agree（同意する、引き受ける）、promise（約束する）、refuse（断る、拒む）です：We decided to stay at home（家にいることにしました）、I'm learning to drive（車の運転を習っています）、He refused to pay（彼は支払いを拒みました）、She promised to call（彼女は電話すると約束しました）。like（好きだ）とlove（大好きだ）は、イギリス英語ではどちらの形もとり、意味はほとんど変わりません：I like swimmingもI like to swimも「泳ぐのが好きです」です。ただし、would like（～したい）はいつもtoをとります：I'd like to book a table（テーブルを予約したいのですが）。",
+          "さらに2つの規則があります。何のためにするのか、目的を言うときは、日本語の「～するために」に当たるtoだけを使います：I came to London to learn English（英語を学ぶためにロンドンに来ました）。「ために」につられてfor to learnやfor learningとしないでください。目的を表すforは名詞の前にだけ使います：I came here for a holiday（休暇でここに来ました）。in、at、of、about、for、without、before、afterなどの前置詞のあとには、必ず-ing形が来ます：I'm interested in learning Spanish（スペイン語を学ぶことに興味があります）、She's good at drawing（彼女は絵を描くのが上手です）、Thanks for helping（手伝ってくれてありがとう）、He left without saying goodbye（彼はさよならも言わずに帰りました）。"
+        ],
+        "words": [
+          "enjoy",
+          "finish",
+          "avoid",
+          "keep",
+          "suggest",
+          "want",
+          "decide",
+          "hope",
+          "promise",
+          "refuse"
+        ],
+        "examples": [
+          {
+            "id": "a2-ing-or-to-1",
+            "text": "I really enjoy walking in the countryside.",
+            "translation": "田舎を散歩するのが本当に好きです。",
+            "focus": "walking",
+            "distractors": [
+              "to walk",
+              "walk",
+              "walked"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-ing-or-to-2",
+            "text": "We've decided to sell our car.",
+            "translation": "車を売ることにしました。",
+            "focus": "to sell",
+            "distractors": [
+              "selling",
+              "sell",
+              "for selling"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-ing-or-to-3",
+            "text": "Have you finished cleaning the kitchen?",
+            "translation": "キッチンの掃除は終わった？",
+            "focus": "cleaning",
+            "distractors": [
+              "to clean",
+              "clean",
+              "cleaned"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-ing-or-to-4",
+            "text": "I came to Britain to improve my English.",
+            "translation": "英語を上達させるためにイギリスに来ました。",
+            "focus": "to improve",
+            "distractors": [
+              "for improve",
+              "for to improve",
+              "for improving"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-ing-or-to-5",
+            "text": "She's interested in learning Japanese.",
+            "translation": "彼女は日本語を学ぶことに興味があります。",
+            "focus": "learning",
+            "distractors": [
+              "to learn",
+              "learn",
+              "learned"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-ing-or-to-6",
+            "text": "He promised to phone me after the meeting.",
+            "translation": "彼は会議のあとで私に電話すると約束しました。",
+            "focus": "to phone",
+            "distractors": [
+              "phoning",
+              "phone",
+              "for phoning"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-ing-or-to-7",
+            "text": "She keeps forgetting her keys.",
+            "translation": "彼女はしょっちゅう鍵を忘れます。",
+            "focus": "forgetting",
+            "distractors": [
+              "to forget",
+              "forget",
+              "forgot"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-ing-or-to-8",
+            "text": "Try to avoid driving in the rush hour.",
+            "translation": "ラッシュアワーには車の運転を避けるようにしてね。",
+            "focus": "driving",
+            "distractors": [
+              "to drive",
+              "drive",
+              "drove"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 17,
+      "label": "something、anybody、nobody",
+      "lesson": {
+        "id": "a2-somebody-nobody",
+        "level": "a2",
+        "title": "something、anybody、nobody：some-、any-、no-、every-の付く語",
+        "summary": "some-、any-、no-、every-は、-bodyや-one（人）、-thing（物）、-where（場所）と結びつきます。1つの文に否定は1つだけです：I didn't see anybodyまたはI saw nobody。everybodyのあとの動詞は単数で、形容詞はそのあとに置きます：something nice。",
+        "pattern": [
+          "some- / any- / no- / every-＋body、one、thing、where",
+          "I didn't see anybody.＝I saw nobody.（I didn't see nobodyは誤り）",
+          "Everybody is here. Something nice."
+        ],
+        "body": [
+          "これらの語は2つの部分からできています。前半はsome（誰か、何か）、any（疑問文や否定文での「誰か、何か」）、no（誰も～ない、何も～ない）、every（すべての、みんな）で、後半は人なら-bodyか-one、物なら-thing、場所なら-whereです。日本語の「誰か」「何か」「どこか」「誰も」「何も」「どこにも」と似た組み立てです。somebodyとsomeoneはどちらも「誰か」、anythingは「何か」、notのあとでは「何も」、nowhereは「どこにも～ない」、everythingは「すべて」、everywhereは「至る所に、どこでも」です。-bodyと-oneは同じ意味です。someとanyと同じように、ふつうの肯定文ではsome-を使い（There's somebody at the door、玄関に誰か来ています）、疑問文やnotのあとではany-を使います（Is anybody there?＝誰かいますか？、I can't find my glasses anywhere＝眼鏡がどこにも見つかりません）。勧めたり頼んだりするときは、ふつうsome-を使います：Would you like something to drink?（何か飲みますか？）。",
+          "英語の文には否定が1つしかありません。動詞をnotで否定してany-を使うか（I didn't see anybody、誰も見かけませんでした）、動詞を肯定のままにしてno-を使うか（I saw nobody）です。どちらも同じ意味ですが、会話ではnotとany-の形のほうがよく使われます。I didn't see nobodyは、歌や方言で聞くことがあっても誤りです。注意したいのは、日本語の「誰も電話してこなかった」のような文です。「誰も」を文頭に置いて動詞を否定するので、ついAnybody didn't callと訳したくなりますが、否定の語が文頭の主語になるときは必ずno-を使い、動詞は肯定にします：Nobody called（誰も電話してきませんでした）。Anybody didn't callとは言いません。また、notのあとにはふつうsome-ではなくany-が来ます：I didn't see anybody。",
+          "everybodyとeveryone（みんな、誰でも）のあとの動詞は単数です：Everybody is here（みんな来ています）、Everyone knows that（それは誰でも知っています）。日本語の「みんな」は複数の人を指すのでareにしたくなりますが、Everybody are hereとは言いません。somebody、nobody、everythingも同じです：Everything is ready（すべて準備ができています）、Nobody likes him（誰も彼のことが好きではありません）。形容詞はこれらの語の前ではなく、あとに置きます：something nice（何かいいもの）、somewhere warm（どこか暖かいところ）、nothing new（新しいことは何もない）。日本語の「何か温かいもの」でも「何か」が形容詞の前に来るので、覚えやすいでしょう。形容詞の形は変わらず、-lyも付きません。else（ほかの）も同じ位置です：somebody else（ほかの誰か）、nothing else（ほかには何もない）。"
+        ],
+        "words": [
+          "something",
+          "anybody",
+          "nobody",
+          "everybody",
+          "somewhere",
+          "everywhere",
+          "nothing",
+          "anything"
+        ],
+        "examples": [
+          {
+            "id": "a2-somebody-nobody-1",
+            "text": "I knocked, but nobody opened the door.",
+            "translation": "ノックしましたが、誰もドアを開けてくれませんでした。",
+            "focus": "nobody",
+            "distractors": [
+              "anybody",
+              "not anybody"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-somebody-nobody-2",
+            "text": "I didn't see anybody at the party.",
+            "translation": "パーティーでは誰も見かけませんでした。",
+            "focus": "anybody",
+            "distractors": [
+              "nobody",
+              "no one"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-somebody-nobody-3",
+            "text": "Everybody is waiting for you.",
+            "translation": "みんながあなたを待っていますよ。",
+            "focus": "is",
+            "distractors": [
+              "are",
+              "were",
+              "am"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-somebody-nobody-4",
+            "text": "Let's go somewhere warm for our holiday this year.",
+            "translation": "今年の休暇はどこか暖かいところへ行こうよ。",
+            "focus": "somewhere warm",
+            "distractors": [
+              "warm somewhere",
+              "somewhere warmly",
+              "warm anywhere"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-somebody-nobody-5",
+            "text": "I'm hungry. I'd like something to eat.",
+            "translation": "おなかがすきました。何か食べたいです。",
+            "focus": "something",
+            "distractors": [
+              "anything",
+              "nothing",
+              "somewhere"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-somebody-nobody-6",
+            "text": "I've looked everywhere, but I can't find my phone.",
+            "translation": "あらゆるところを探しましたが、携帯が見つかりません。",
+            "focus": "everywhere",
+            "distractors": [
+              "anywhere",
+              "everything",
+              "nowhere"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-somebody-nobody-7",
+            "text": "There's nothing interesting on TV tonight.",
+            "translation": "今夜はテレビでおもしろい番組が何もありません。",
+            "focus": "nothing interesting",
+            "distractors": [
+              "interesting nothing",
+              "nothing interested",
+              "anything interesting"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 18,
+      "label": "myself、yourself、each other",
+      "lesson": {
+        "id": "a2-reflexive",
+        "level": "a2",
+        "title": "myself、yourself、each other：再帰代名詞",
+        "summary": "myself、yourself、himselfなどは、主語と目的語が同じ人のとき（I cut myself）や、強調するとき（I did it myself）に使います。by myselfは「一人で」、each otherは「お互い」という意味です。relax、meet、remember、hurryなどは再帰代名詞なしで使います。",
+        "pattern": [
+          "myself、yourself、himself、herself、itself、ourselves、yourselves、themselves",
+          "I cut myself. I did it myself. I live by myself.（＝一人で）They love each other.",
+          "代名詞なし：relax、feel、meet、remember、hurry、sit down、get dressed"
+        ],
+        "body": [
+          "再帰代名詞は、単数では-self、複数では-selvesで終わります：myself、yourself（あなた）、himself、herself、itself、ourselves、yourselves（あなたたち）、themselves。日本語の「自分」はどの人にも使えますが、英語では人ごとに別の語があるので、主語に合わせて選びます。目的語が主語と同じ人のときに使います：I cut myself（刃物でけがをしてしまいました）、She taught herself Italian（彼女は独学でイタリア語を身につけました）、Help yourselves!（ご自由にどうぞ）、Enjoy yourself!（楽しんでね）。日本語では「けがをした」「楽しんで」と目的語なしで言えますが、英語のcutやenjoyは目的語が必要なので、We enjoyedだけでは文になりません。hisselfやtheirselvesという語はありません。正しくはhimselfとthemselvesです。",
+          "また、再帰代名詞は、誰かが人の手を借りずに自分でするということを強調します：I painted the kitchen myself（キッチンは自分でペンキを塗りました）、Did you make this cake yourself?（このケーキ、自分で作ったの？）。by myself、by yourselfなどは「一人で」という意味です：She lives by herself（彼女は一人暮らしです）、I don't like eating by myself（一人で食事をするのは好きではありません）。日本語の「自分で」はmyself、「一人で」はby myselfと考えるとわかりやすいでしょう。each otherは「お互い（に）」という意味で、2人以上の人が相手に何かをするときに使います：They love each other（2人は愛し合っています）、We write to each other every week（私たちは毎週手紙を書き合っています）。比べてみましょう：They looked at themselves in the mirror（彼らは鏡で自分の姿を見ました。それぞれが自分を見たのです）とThey looked at each other（彼らは顔を見合わせました）。",
+          "反対に、次の動詞は再帰代名詞をとりません。relax（くつろぐ）、feel（感じる）、meet（会う）、remember（覚えている、思い出す）、hurry（急ぐ）、sit down（座る）、get dressed（服を着る）、change（着替える）、worry（心配する）、concentrate（集中する）などです。I feel tired（疲れています）と言い、I feel myself tiredとは言いません。Let's meet at six（6時に会いましょう）と言い、Let's meet usとは言いません。Hurry up!（急いで）、Do you remember me?（私のことを覚えていますか？）。wash（体や顔を洗う）やshave（ひげをそる）も、ふつう代名詞なしで使います：I washed and got dressed（顔を洗って服を着ました）。日本語でもこれらは「自分を」なしで言うので自然ですが、再帰代名詞を覚えたばかりのころは付けすぎに注意しましょう。これらの動詞に再帰代名詞を付けると、誤りか、とても強調した言い方に聞こえます。"
+        ],
+        "words": [
+          "myself",
+          "yourself",
+          "himself",
+          "ourselves",
+          "themselves",
+          "relax",
+          "meet",
+          "remember",
+          "hurry"
+        ],
+        "examples": [
+          {
+            "id": "a2-reflexive-1",
+            "text": "Be careful with that knife. Don't cut yourself!",
+            "translation": "そのナイフに気をつけて。けがをしないでね！",
+            "focus": "yourself",
+            "distractors": [
+              "you",
+              "your",
+              "itself"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reflexive-2",
+            "text": "My son is only five, but he can get dressed by himself.",
+            "translation": "息子はまだ5歳ですが、もう一人で服を着られます。",
+            "focus": "himself",
+            "distractors": [
+              "hisself",
+              "him",
+              "itself"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reflexive-3",
+            "text": "Let's meet outside the cinema at eight.",
+            "translation": "8時に映画館の前で会おう。",
+            "focus": "meet",
+            "distractors": [
+              "meet us",
+              "meet ourselves"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reflexive-4",
+            "text": "Anna and Tom phone each other every evening.",
+            "translation": "アンナとトムは毎晩電話をかけ合っています。",
+            "focus": "each other",
+            "distractors": [
+              "themselves",
+              "theirselves"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reflexive-5",
+            "text": "Did you make this cake yourself? It's delicious!",
+            "translation": "このケーキ、自分で作ったの？すごくおいしい！",
+            "focus": "yourself",
+            "distractors": [
+              "you",
+              "by you",
+              "your"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reflexive-6",
+            "text": "We really enjoyed ourselves at the wedding.",
+            "translation": "結婚式は本当に楽しかったです。",
+            "focus": "ourselves",
+            "distractors": [
+              "us",
+              "ourself",
+              "ourselfs"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reflexive-7",
+            "text": "Hurry up, or we'll miss the train!",
+            "translation": "急いで、電車に乗り遅れるよ！",
+            "focus": "Hurry up",
+            "distractors": [
+              "Hurry you up",
+              "Hurry yourself up"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reflexive-8",
+            "text": "I can't remember his name.",
+            "translation": "彼の名前が思い出せません。",
+            "focus": "remember",
+            "distractors": [
+              "remember me",
+              "remember myself",
+              "remind"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 19,
+      "label": "Who called you?とWho did you call?",
+      "lesson": {
+        "id": "a2-subject-questions",
+        "level": "a2",
+        "title": "Who called you?とWho did you call?：主語を尋ねる疑問文と目的語を尋ねる疑問文",
+        "summary": "whoやwhatが主語を尋ねるときはdoを使わず、動詞もふつうの形のままです（Who lives here? What happened?）。目的語を尋ねるときは、do、does、didが必要です（Who do you know here?）。whichやhow manyも同じです。",
+        "pattern": [
+          "主語：Who / What＋動詞...? Who lives here? What happened?",
+          "目的語：Who / What＋do / does / did＋主語＋原形? Who did you call?",
+          "Which / How manyも同じ：How many people came? How many people did you invite?"
+        ],
+        "body": [
+          "一般動詞の現在形と過去形の疑問文には、ふつうdo、does、didが必要です：What do you want?（何が欲しいの？）、Where did she go?（彼女はどこへ行きましたか？）。ただし、大事な例外があります。who（誰）やwhat（何）そのものが主語のとき、つまり何かをする人や、何が起こるのかを尋ねるときは、doを使いません。語順は平叙文と同じで、動詞もふつうの形です：Who lives here?（誰がここに住んでいますか？）、答えはSarah lives here。What happened?（何があったの？）、答えはSomething terrible happened。Who wants a cup of tea?（紅茶を飲みたい人は？）。主語のwhoやwhatは三人称単数として扱うので、現在形の動詞には-sが付きます：Who knows the answer?と言い、Who knowとは言いません。Who does live here?やWhat did happen?は、doesやdidを特に強く言う場合を除いて誤りです。",
+          "whoやwhatが目的語、つまり動作を受ける人や物を尋ねるときは、ふだんどおりdo、does、didが必要です：Who did you call?（誰に電話したの？）、答えはI called my brother。What did you see?（何を見ましたか？）、Who do you know here?（ここで誰を知っていますか？）。比べてみましょう：Who called you?（誰があなたに電話してきたの？）、答えはAnna called me。Who did you call?（あなたは誰に電話したの？）、答えはI called Anna。日本語では「誰が」と「誰に」「誰を」の助詞で違いがわかりますが、英語ではどちらもwhoで、didがあるかどうかと語順だけが違いを示します。改まった言い方のwhom（誰を）は、日常会話ではほとんど聞きません。",
+          "which（どの）＋名詞やhow many（いくつの、何人の）＋名詞も同じです。主語ならdoなしです：Which bus goes to the airport?（どのバスが空港へ行きますか？）、How many people came to the party?（パーティーには何人来ましたか？）。目的語ならdoを使います：Which bus do you take?（どのバスに乗りますか？）、How many people did you invite?（何人招待しましたか？）。迷ったら日本語にしてみましょう：疑問詞が「誰が」「何が」「どの～が」「何人が」のように「が」の付く主語に当たるなら、doは使いません。"
+        ],
+        "words": [
+          "who",
+          "what",
+          "which",
+          "happen",
+          "live",
+          "call"
+        ],
+        "examples": [
+          {
+            "id": "a2-subject-questions-1",
+            "text": "Who lives in that big house on the corner?",
+            "translation": "角のあの大きな家には誰が住んでいるのですか？",
+            "focus": "lives",
+            "distractors": [
+              "does live",
+              "live",
+              "living"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-subject-questions-2",
+            "text": "What happened to your arm?",
+            "translation": "腕、どうしたの？",
+            "focus": "happened",
+            "distractors": [
+              "did happen",
+              "did it happen",
+              "happen"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-subject-questions-3",
+            "text": "Who did you invite to your party?",
+            "translation": "パーティーに誰を招待したの？",
+            "focus": "did you invite",
+            "distractors": [
+              "you invited",
+              "did you invited",
+              "you did invite"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-subject-questions-4",
+            "text": "Who told you about the new restaurant?",
+            "translation": "新しいレストランのこと、誰が教えてくれたの？",
+            "focus": "told",
+            "distractors": [
+              "did tell",
+              "did you tell",
+              "tell"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-subject-questions-5",
+            "text": "Which train goes to Manchester?",
+            "translation": "どの電車がマンチェスターへ行きますか？",
+            "focus": "goes",
+            "distractors": [
+              "does go",
+              "go",
+              "does it go"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-subject-questions-6",
+            "text": "How many people came to the meeting?",
+            "translation": "会議には何人来ましたか？",
+            "focus": "came",
+            "distractors": [
+              "did come",
+              "did they come",
+              "comes"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-subject-questions-7",
+            "text": "What do you usually have for breakfast?",
+            "translation": "ふだん朝ごはんに何を食べますか？",
+            "focus": "do",
+            "distractors": [
+              "does",
+              "are",
+              "is"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-subject-questions-8",
+            "text": "Who knows the answer?",
+            "translation": "答えを知っているのは誰ですか？",
+            "focus": "knows",
+            "distractors": [
+              "know",
+              "does know",
+              "do know"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 20,
+      "label": "too、enough、very",
+      "lesson": {
+        "id": "a2-too-enough",
+        "level": "a2",
+        "title": "too、enough、very：「～すぎる」「十分」「とても」",
+        "summary": "tooは「～すぎる」で、問題があることを表します（too expensive）。veryは「とても」という意味だけです。enoughは形容詞のあと（old enough）、名詞の前（enough money）に置きます。too much、too manyは名詞の前に置きます。tooやenoughのあとには、for＋人やto＋原形が続くことがあります。",
+        "pattern": [
+          "too＋形容詞：too hot（問題がある）、very＋形容詞：very hot（「とても」だけ）",
+          "形容詞＋enough：old enough、enough＋名詞：enough money",
+          "too much＋数えられない名詞、too many＋複数形、too heavy for me to carry"
+        ],
+        "body": [
+          "tooは「～すぎる」、つまりちょうどいい程度を超えていることを表し、ほとんどいつも問題があることを示します：This coffee is too hot（このコーヒーは熱すぎます）。つまり、飲めないということです。veryは「とても」で、程度が強いことを言うだけで、問題は含みません：This coffee is very hot（このコーヒーはとても熱いです）。ちょうどいいのかもしれません。この2つを混同しないでください。特にほめるときに注意が必要です。日本語では「おいしすぎる」「かわいすぎる」をほめ言葉として使うことがありますが、英語のtooはそうなりません。It was very nice（とてもよかったです）と言い、It was too niceとは言いません。それでは「よすぎた」という意味になり、変に聞こえます。文末のtooは別の語で、「～も」という意味です：I'm tired too（私も疲れました）。",
+          "enough（十分に、十分な）は、形容詞や副詞にはそのあとに置き、名詞にはその前に置きます。日本語では「十分大きい」「十分なお金」のようにいつも前に置くので、形容詞の前にenoughを置かないように注意しましょう：She isn't old enough to drive（彼女はまだ車を運転できる年齢ではありません）と言い、enough oldとは言いません。You aren't speaking loudly enough（話す声が十分に大きくありません）。名詞の前では：We haven't got enough money（お金が足りません）、Are there enough chairs?（椅子は足りていますか？）。not enoughは、tooより感じのいい言い方になることがよくあります：The room is too small（その部屋は狭すぎます）の代わりに、The room isn't big enough（その部屋は十分な広さがありません）と言えます。",
+          "名詞の前で「多すぎる」と言うときは、muchとmanyの区別と同じように、too muchかtoo manyを使います：too much sugar（砂糖が多すぎる）、too much noise（騒音がひどすぎる）、しかしtoo many people（人が多すぎる）、too many mistakes（間違いが多すぎる）。名詞がなければ：You eat too much（あなたは食べすぎです）。tooやenoughのあとには、誰にとって問題なのかを表すfor＋人や、何ができるか（できないか）を表すto＋原形が続くことがあります：The box is too heavy to carry（その箱は重すぎて運べません）、This bag is too heavy for me to carry（このかばんは私には重すぎて運べません）、The water is warm enough to swim in（水は泳げるくらい温かいです）。文の最後で主語をitとして繰り返すことはしません：The tea is too hot to drinkと言い、too hot to drink itとは言いません。"
+        ],
+        "words": [
+          "too",
+          "enough",
+          "very",
+          "much",
+          "many"
+        ],
+        "examples": [
+          {
+            "id": "a2-too-enough-1",
+            "text": "I can't drink this tea. It's too hot.",
+            "translation": "この紅茶は飲めません。熱すぎます。",
+            "focus": "too",
+            "distractors": [
+              "too much",
+              "enough",
+              "much"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-too-enough-2",
+            "text": "Thank you for dinner. It was very good.",
+            "translation": "夕食をありがとうございました。とてもおいしかったです。",
+            "focus": "very",
+            "distractors": [
+              "too",
+              "enough",
+              "too much"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-too-enough-3",
+            "text": "My little brother isn't old enough to go to school.",
+            "translation": "弟はまだ学校に通える年齢ではありません。",
+            "focus": "old enough",
+            "distractors": [
+              "enough old",
+              "old too",
+              "very old"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-too-enough-4",
+            "text": "We haven't got enough chairs for everyone.",
+            "translation": "全員が座れるだけの椅子がありません。",
+            "focus": "enough chairs",
+            "distractors": [
+              "chairs enough",
+              "too chairs",
+              "very chairs"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-too-enough-5",
+            "text": "There were too many people on the bus.",
+            "translation": "バスには人が多すぎました。",
+            "focus": "many",
+            "distractors": [
+              "much",
+              "more",
+              "lot"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-too-enough-6",
+            "text": "Don't put too much salt in the soup.",
+            "translation": "スープに塩を入れすぎないでね。",
+            "focus": "much",
+            "distractors": [
+              "many",
+              "lot",
+              "more"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-too-enough-7",
+            "text": "This suitcase is too heavy for me to carry.",
+            "translation": "このスーツケースは私には重すぎて運べません。",
+            "focus": "for me",
+            "distractors": [
+              "me",
+              "to me",
+              "for I"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

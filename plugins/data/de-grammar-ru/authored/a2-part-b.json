@@ -1,0 +1,1922 @@
+{
+  "level": {
+    "id": "a2"
+  },
+  "rows": [
+    {
+      "row": 16,
+      "label": "Окончания прилагательных после определённого артикля (der neue Tisch, den neuen Tisch)",
+      "lesson": {
+        "id": "a2-adj-definite",
+        "level": "a2",
+        "title": "Прилагательное после определённого артикля: der neue Tisch, den neuen Tisch",
+        "summary": "После определённого артикля (der, die, das) у прилагательного всего два окончания: -e или -en. Род и падеж уже показывает артикль, поэтому прилагательному работы мало.",
+        "pattern": [
+          "der/die/das + прилагательное на -e + существительное (именительный падеж, ед. ч.)",
+          "den/dem/der/die (мн. ч.) + прилагательное на -en + существительное"
+        ],
+        "body": [
+          "В русском прилагательное меняется всегда: новый стол, нового стола, новому столу. В немецком прилагательное перед существительным тоже всегда получает окончание. Но после определённого артикля der, die, das всё довольно просто: артикль уже показывает род, число и падеж. Поэтому у прилагательного только два возможных окончания: -e или -en.",
+          "Окончание -e бывает в именительном падеже единственного числа во всех трёх родах (der neue Tisch, die neue Lampe, das neue Auto), а также в винительном падеже единственного числа женского и среднего рода, потому что эти формы совпадают с именительным (die neue Lampe, das neue Auto). Во всех остальных случаях окончание -en: в винительном падеже мужского рода (den neuen Tisch), во всём дательном падеже (dem neuen Tisch, der alten Frau) и во всём множественном числе (die roten Schuhe, den roten Schuhen). Полезное правило: если артикль превратился в den или dem, у прилагательного будет -en.",
+          "Русскоязычные часто хотят, чтобы прилагательное само показывало род, как в русском, и говорят der neuer Tisch или das neues Auto. Такие окончания существуют, но только тогда, когда впереди нет артикля, который уже показывает род (об этом другие уроки). После der, die, das род уже показан.",
+          "В контрастном примере существительное женского рода стоит в винительном падеже: Siehst du die neue Lampe? Прилагательное остаётся на -e, потому что артикль die в винительном падеже не меняется. Сравни с мужским родом, где артикль меняется на den, а прилагательное получает -en: Ich kaufe den neuen Tisch."
+        ],
+        "examples": [
+          {
+            "id": "a2-adj-definite-1",
+            "text": "Der neue Tisch ist sehr schön.",
+            "translation": "Новый стол очень красивый.",
+            "focus": "neue",
+            "distractors": [
+              "neuen",
+              "neuer",
+              "neues"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adj-definite-2",
+            "text": "Ich kaufe den neuen Tisch.",
+            "translation": "Я покупаю новый стол.",
+            "focus": "neuen",
+            "distractors": [
+              "neue",
+              "neuer",
+              "neues"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adj-definite-3",
+            "text": "Ich helfe der alten Frau.",
+            "translation": "Я помогаю пожилой женщине.",
+            "focus": "alten",
+            "distractors": [
+              "alte",
+              "alter",
+              "altes"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adj-definite-4",
+            "text": "Das kleine Kind schläft.",
+            "translation": "Маленький ребёнок спит.",
+            "focus": "kleine",
+            "distractors": [
+              "kleinen",
+              "kleines",
+              "kleiner"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adj-definite-5",
+            "text": "Die roten Schuhe sind teuer.",
+            "translation": "Красные туфли дорогие.",
+            "focus": "roten",
+            "distractors": [
+              "rote",
+              "roter",
+              "rotes"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adj-definite-6",
+            "text": "Siehst du die neue Lampe?",
+            "translation": "Ты видишь новую лампу?",
+            "focus": "neue",
+            "distractors": [
+              "neuen",
+              "neuer",
+              "neues"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "der"
+        ]
+      }
+    },
+    {
+      "row": 17,
+      "label": "Окончания прилагательных после неопределённого артикля и притяжательных местоимений (ein neuer Tisch, mein neues Auto)",
+      "lesson": {
+        "id": "a2-adj-indefinite",
+        "level": "a2",
+        "title": "Прилагательное после неопределённого артикля и притяжательных местоимений: ein neuer Tisch, mein neues Auto",
+        "summary": "После ein, kein и притяжательных местоимений (mein, dein, unser ...) прилагательное в трёх формах само показывает род: ein neuer Tisch, ein neues Auto. В остальных случаях у него -e или -en.",
+        "pattern": [
+          "ein + прилагательное на -er (м. р.), eine + прилагательное на -e (ж. р.), ein + прилагательное на -es (ср. р.)",
+          "einen/einem/einer/meinen + прилагательное на -en + существительное"
+        ],
+        "body": [
+          "У артикля ein нет окончания в именительном падеже мужского рода и в именительном и винительном падежах среднего рода: ein Tisch, ein Auto. По одному ein не понять, какого рода существительное, мужского или среднего. Поэтому эту работу берёт на себя прилагательное: ein neuer Tisch (der Tisch), ein neues Auto (das Auto). Женский род получает -e, как после определённого артикля: eine schöne Jacke. То же самое после kein и после притяжательных местоимений mein, dein, sein, ihr, unser, euer, Ihr: mein neues Auto, kein alter Hund.",
+          "Во всех остальных формах у прилагательного окончание -en: в винительном падеже мужского рода (einen alten Hund), в дательном падеже (in einem kleinen Haus, mit meiner neuen Jacke) и во множественном числе после kein и притяжательных местоимений (meine neuen Schuhe, keine kleinen Kinder). Удобное правило: если артикль оканчивается на -en, -em или -er (einen, einem, einer, meinen), прилагательное получает -en, и так же во всём множественном числе (meine neuen Schuhe). Только будь внимателен с unser и euer: здесь -er входит в само слово и окончанием не является, поэтому unser neuer Tisch.",
+          "Труднее всего выбрать между -er и -es: для этого нужно знать род существительного, а русский род здесь часто не помогает. Машина по-русски женского рода, а das Auto среднего; стол и der Tisch совпадают, но это скорее удача. Поэтому всегда учи существительные вместе с артиклем (der Tisch, das Auto), тогда ты будешь знать и окончание прилагательного: der даёт -er, das даёт -es.",
+          "В контрастном примере стоит определённый артикль: Das neue Auto gehört meinem Bruder. После das прилагательное получает только -e, потому что das уже показывает средний род. Сравни: ein neues Auto, но das neue Auto; ein neuer Tisch, но der neue Tisch."
+        ],
+        "examples": [
+          {
+            "id": "a2-adj-indefinite-1",
+            "text": "Das ist ein neuer Tisch.",
+            "translation": "Это новый стол.",
+            "focus": "neuer",
+            "distractors": [
+              "neue",
+              "neuen",
+              "neues"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adj-indefinite-2",
+            "text": "Mein neues Auto ist rot.",
+            "translation": "Моя новая машина красная.",
+            "focus": "neues",
+            "distractors": [
+              "neue",
+              "neuer",
+              "neuen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adj-indefinite-3",
+            "text": "Ich habe einen alten Hund.",
+            "translation": "У меня старая собака.",
+            "focus": "alten",
+            "distractors": [
+              "alte",
+              "alter",
+              "altes"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adj-indefinite-4",
+            "text": "Sie trägt eine schöne Jacke.",
+            "translation": "На ней красивая куртка.",
+            "focus": "schöne",
+            "distractors": [
+              "schönen",
+              "schöner",
+              "schönes"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adj-indefinite-5",
+            "text": "Wir wohnen in einem kleinen Haus.",
+            "translation": "Мы живём в маленьком доме.",
+            "focus": "kleinen",
+            "distractors": [
+              "kleine",
+              "kleines",
+              "kleiner"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adj-indefinite-6",
+            "text": "Meine neuen Schuhe sind sehr bequem.",
+            "translation": "Мои новые туфли очень удобные.",
+            "focus": "neuen",
+            "distractors": [
+              "neue",
+              "neuer",
+              "neues"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adj-indefinite-7",
+            "text": "Das neue Auto gehört meinem Bruder.",
+            "translation": "Новая машина принадлежит моему брату.",
+            "focus": "neue",
+            "distractors": [
+              "neues",
+              "neuen",
+              "neuer"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "ein",
+          "kein",
+          "mein"
+        ]
+      }
+    },
+    {
+      "row": 18,
+      "label": "Модальные глаголы в Präteritum (konnte, musste, wollte, durfte, sollte)",
+      "lesson": {
+        "id": "a2-modal-past",
+        "level": "a2",
+        "title": "Модальные глаголы в Präteritum: konnte, musste, wollte, durfte, sollte",
+        "summary": "О прошлом с модальным глаголом немцы почти всегда говорят в Präteritum, а не в Perfekt: Ich musste arbeiten. Умлаут исчезает, и добавляется -te.",
+        "pattern": [
+          "können → konnte, müssen → musste, dürfen → durfte, wollen → wollte, sollen → sollte",
+          "ich/er konnte, du konntest, wir/sie konnten, ihr konntet"
+        ],
+        "body": [
+          "В русском одно прошедшее время: мог, должен был, хотел. В немецком их два, Perfekt и Präteritum (простое прошедшее время). Когда ты говоришь о прошлом с модальным глаголом (können, müssen, wollen, dürfen, sollen), в немецком используется Präteritum, даже в разговорной речи. Perfekt вроде Ich habe arbeiten müssen существует, но он длинный и встречается гораздо реже. Говори просто: Gestern musste ich lange arbeiten.",
+          "Чтобы образовать Präteritum, возьми основу инфинитива, убери умлаут и добавь -te: können становится konnte, müssen становится musste, dürfen становится durfte, а wollen и sollen просто получают -te (wollte, sollte). У mögen форма mochte. Личные окончания: ich konnte, du konntest, er konnte, wir konnten, ihr konntet, sie konnten. Обрати внимание: формы ich и er/sie/es совпадают и не имеют -t на конце (ich musste, er musste).",
+          "Порядок слов такой же, как в настоящем времени: модальный глагол на втором месте, инфинитив в самом конце предложения. Частая ошибка: сохранить умлаут и написать müsste или könnte. Это совсем другие формы, Konjunktiv II (пришлось бы, мог бы), как русские формы с «бы», и о прошлом они не говорят.",
+          "Контрастный пример стоит в настоящем времени: Morgen muss ich um sechs Uhr aufstehen. Morgen (завтра) указывает на будущее, поэтому musste здесь было бы ошибкой. Сравни: heute или morgen muss ich, но gestern musste ich."
+        ],
+        "examples": [
+          {
+            "id": "a2-modal-past-1",
+            "text": "Gestern musste ich lange arbeiten.",
+            "translation": "Вчера мне пришлось долго работать.",
+            "focus": "musste",
+            "distractors": [
+              "muss",
+              "musstest",
+              "mussten"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-modal-past-2",
+            "text": "Als Kind konnte ich gut schwimmen.",
+            "translation": "В детстве я умел хорошо плавать.",
+            "focus": "konnte",
+            "distractors": [
+              "kann",
+              "konntest",
+              "können"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-modal-past-3",
+            "text": "Warum wolltest du nicht mitkommen?",
+            "translation": "Почему ты не захотел пойти с нами?",
+            "focus": "wolltest",
+            "distractors": [
+              "wollte",
+              "wolltet",
+              "wollten"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-modal-past-4",
+            "text": "Wir durften im Park nicht Fußball spielen.",
+            "translation": "Нам нельзя было играть в футбол в парке.",
+            "focus": "durften",
+            "distractors": [
+              "durfte",
+              "durftet",
+              "darfst"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-modal-past-5",
+            "text": "Ana sollte gestern ihre Mutter anrufen.",
+            "translation": "Ана должна была вчера позвонить маме.",
+            "focus": "sollte",
+            "distractors": [
+              "sollten",
+              "solltest",
+              "sollst"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-modal-past-6",
+            "text": "Morgen muss ich um sechs Uhr aufstehen.",
+            "translation": "Завтра мне нужно встать в шесть часов.",
+            "focus": "muss",
+            "distractors": [
+              "musste",
+              "müssen",
+              "musst"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "können",
+          "müssen",
+          "wollen",
+          "dürfen",
+          "sollen"
+        ]
+      }
+    },
+    {
+      "row": 19,
+      "label": "sollen и dürfen (совет, правила, разрешение; nicht dürfen и nicht müssen)",
+      "lesson": {
+        "id": "a2-sollen-duerfen",
+        "level": "a2",
+        "title": "sollen и dürfen: совет, правила, разрешение",
+        "summary": "Dürfen значит «иметь право, можно» (разрешение); sollen значит «должен», когда этого требует или советует кто-то другой. Осторожно: nicht dürfen значит «нельзя», а nicht müssen значит «не нужно, не обязательно».",
+        "pattern": [
+          "ich/er darf, du darfst, wir/sie dürfen, ihr dürft",
+          "ich/er soll, du sollst, wir/sie sollen, ihr sollt"
+        ],
+        "body": [
+          "Dürfen выражает разрешение или запрет, как русские «можно» и «нельзя»: Darf ich das Fenster öffnen? (Можно мне открыть окно?), Hier darf man nicht rauchen (Здесь нельзя курить). В единственном числе меняется гласная: ich darf, du darfst, er darf; во множественном числе ü остаётся: wir dürfen, ihr dürft, sie dürfen. Как у всех модальных глаголов, у форм ich и er/sie/es нет окончания.",
+          "Sollen значит, что от тебя чего-то ждёт кто-то другой: врач, начальник, родители, правило. Der Arzt sagt, ich soll im Bett bleiben (Врач говорит, что мне надо лежать в постели). Du sollst mehr Wasser trinken звучит как указание, которое часто передают от кого-то другого (например, так сказал врач). Формы: ich soll, du sollst, er soll, wir sollen, ihr sollt, sie sollen. Когда совет даёт сам говорящий, в немецком обычно используют форму Konjunktiv sollte (Du solltest mehr schlafen, Тебе стоило бы больше спать), но это тема другого урока.",
+          "Главная ловушка: отрицание. Nicht dürfen значит «нельзя», то есть запрет: Kinder dürfen diesen Film nicht sehen. Nicht müssen значит «не нужно, не обязательно»: обязанности нет, но если хочешь, можно: Am Sonntag musst du nicht arbeiten. Русское «ты не должен» часто звучит как запрет, поэтому nicht müssen легко принять за запрет. Это не так: запрет по-немецки nicht dürfen. И наоборот: «ты не должен здесь курить» в смысле запрета будет Du darfst hier nicht rauchen, а не Du musst hier nicht rauchen.",
+          "Поэтому в контрастном примере стоит müssen с nicht: Am Sonntag musst du nicht arbeiten (в воскресенье тебе не нужно работать, но можно). Если бы предложение звучало Am Sonntag darfst du nicht arbeiten, оно значило бы, что работать по воскресеньям запрещено."
+        ],
+        "examples": [
+          {
+            "id": "a2-sollen-duerfen-1",
+            "text": "Du sollst mehr Wasser trinken.",
+            "translation": "Тебе надо пить больше воды.",
+            "focus": "sollst",
+            "distractors": [
+              "sollt",
+              "soll",
+              "sollen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-sollen-duerfen-2",
+            "text": "Hier darf man nicht rauchen.",
+            "translation": "Здесь нельзя курить.",
+            "focus": "darf",
+            "distractors": [
+              "dürfen",
+              "darfst",
+              "dürft"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-sollen-duerfen-3",
+            "text": "Darf ich das Fenster öffnen?",
+            "translation": "Можно мне открыть окно?",
+            "focus": "Darf",
+            "distractors": [
+              "Darfst",
+              "Dürfen",
+              "Dürft"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-sollen-duerfen-4",
+            "text": "Der Arzt sagt, ich soll im Bett bleiben.",
+            "translation": "Врач говорит, что мне надо лежать в постели.",
+            "focus": "soll",
+            "distractors": [
+              "sollst",
+              "sollen",
+              "sollt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-sollen-duerfen-5",
+            "text": "Kinder dürfen diesen Film nicht sehen.",
+            "translation": "Детям нельзя смотреть этот фильм.",
+            "focus": "dürfen",
+            "distractors": [
+              "darf",
+              "dürft",
+              "darfst"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-sollen-duerfen-6",
+            "text": "Am Sonntag musst du nicht arbeiten.",
+            "translation": "В воскресенье тебе не нужно работать.",
+            "focus": "musst",
+            "distractors": [
+              "muss",
+              "müssen",
+              "müsst"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "sollen",
+          "dürfen",
+          "müssen"
+        ]
+      }
+    },
+    {
+      "row": 20,
+      "label": "Konjunktiv II для вежливости и желаний (würde, hätte, wäre, könnte)",
+      "lesson": {
+        "id": "a2-wuerde-polite",
+        "level": "a2",
+        "title": "Konjunktiv II для вежливости и желаний: würde, hätte, wäre, könnte",
+        "summary": "Вежливые просьбы и желания выражаются через Konjunktiv II: Könnten Sie mir helfen? Ich hätte gern einen Kaffee. Ich wäre gern am Meer. Это похоже на русские формы с «бы».",
+        "pattern": [
+          "Könnten Sie / Könntest du / Würdest du ... bitte + инфинитив?",
+          "Ich hätte gern + винительный падеж. Ich wäre gern + место. Ich würde gern + инфинитив."
+        ],
+        "body": [
+          "Konjunktiv II во многом соответствует русскому сослагательному наклонению с «бы» (мог бы, хотел бы). На уровне A2 он нужен тебе для двух вещей: для вежливых просьб и для желаний. Вместо Kannst du mir helfen? (Ты можешь мне помочь?) вежливее сказать Könntest du mir helfen? (Ты не мог бы мне помочь?) или Würdest du mir bitte helfen? (Ты не поможешь мне, пожалуйста?). В кафе или магазине говорят Ich hätte gern einen Kaffee (Я бы хотел кофе).",
+          "Самые важные формы: hätte (от haben), wäre (от sein), könnte (от können) и würde (от werden). Отдельного слова, как русское «бы», здесь нет: меняется сама форма глагола. У всех этих форм есть умлаут, а окончания такие же, как в Präteritum: ich hätte, du hättest, er hätte, wir hätten, ihr hättet, sie hätten. В отличие от прошедшего времени war, у wäre в формах ich и er/sie/es есть -e: ich wäre, er wäre (но ich war, er war); дальше du wär(e)st, wir wären. Для остальных глаголов используй würde + инфинитив в конце: Wir würden gern nach Split fahren (Мы бы с удовольствием поехали в Сплит). Слово gern показывает, что это желание.",
+          "Следи за умлаутом, потому что без него получается прошедшее время: hatte значит «имел», hätte значит «имел бы»; war значит «был», wäre значит «был бы»; konnte значит «мог», könnte значит «мог бы». Если пропустить две точки, смысл меняется. Если на клавиатуре нет ü или ä, пиши ue или ae (wuerde, haette).",
+          "В контрастном примере стоит wurde без умлаута: Letztes Jahr wurde Marko Vater. Это Präteritum глагола werden, и он значит «стал». С würde предложение потеряло бы смысл, потому что оно описывает то, что действительно произошло."
+        ],
+        "examples": [
+          {
+            "id": "a2-wuerde-polite-1",
+            "text": "Ich hätte gern einen Kaffee.",
+            "translation": "Я бы хотел кофе, пожалуйста.",
+            "focus": "hätte",
+            "distractors": [
+              "hättest",
+              "hätten",
+              "haben"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-wuerde-polite-2",
+            "text": "Könnten Sie mir bitte helfen?",
+            "translation": "Не могли бы вы мне помочь? (вежливо)",
+            "focus": "Könnten",
+            "distractors": [
+              "Könntest",
+              "Konnten",
+              "Könnte"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-wuerde-polite-3",
+            "text": "Würdest du bitte das Fenster schließen?",
+            "translation": "Ты не закроешь, пожалуйста, окно?",
+            "focus": "Würdest",
+            "distractors": [
+              "Würde",
+              "Würden",
+              "Wurdest"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-wuerde-polite-4",
+            "text": "Ich wäre jetzt gern am Meer.",
+            "translation": "Я бы сейчас с удовольствием оказался на море.",
+            "focus": "wäre",
+            "distractors": [
+              "war",
+              "wären",
+              "wärst"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-wuerde-polite-5",
+            "text": "Wir würden gern nach Split fahren.",
+            "translation": "Мы бы с удовольствием поехали в Сплит.",
+            "focus": "würden",
+            "distractors": [
+              "würde",
+              "wurden",
+              "würdet"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-wuerde-polite-6",
+            "text": "Letztes Jahr wurde Marko Vater.",
+            "translation": "В прошлом году Марко стал отцом.",
+            "focus": "wurde",
+            "distractors": [
+              "würde",
+              "wurden",
+              "wird"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "werden",
+          "haben",
+          "sein",
+          "können"
+        ]
+      }
+    },
+    {
+      "row": 21,
+      "label": "Будущее время с werden (и настоящее время для будущего)",
+      "lesson": {
+        "id": "a2-futur",
+        "level": "a2",
+        "title": "Будущее время с werden и настоящее время для будущего",
+        "summary": "Будущее время образуется с werden и инфинитивом в конце: Ich werde dich anrufen. Если из контекста и так ясно, что речь о будущем, немцы обычно просто используют настоящее время.",
+        "pattern": [
+          "werden (2-е место) + ... + инфинитив (в конце)",
+          "ich werde, du wirst, er wird, wir werden, ihr werdet, sie werden"
+        ],
+        "body": [
+          "Будущее время (Futur I) образуется со вспомогательным глаголом werden и инфинитивом, примерно как русское «буду + инфинитив». Разница в порядке слов: werden стоит на втором месте, а инфинитив уходит в самый конец предложения. Ich werde dich nächste Woche anrufen значит «Я позвоню тебе на следующей неделе». Обрати внимание: в немецком нет вида, поэтому werden + инфинитив передаёт и «буду звонить», и «позвоню». Формы werden неправильные: ich werde, du wirst, er wird, wir werden, ihr werdet, sie werden.",
+          "Будущее время с werden используют для планов и обещаний (Wir werden das Problem lösen), для прогнозов (Morgen wird es regnen) и для предположений. Но в повседневной речи немцы очень часто говорят о будущем в настоящем времени, особенно когда время уже показывает слово вроде morgen, nächste Woche или im Sommer: Ich fahre morgen nach Zagreb. Так же бывает и в русском: «Завтра я еду в Загреб».",
+          "Русскоязычные иногда ставят инфинитив сразу после werden, как в русском «я буду звонить тебе», и говорят Ich werde anrufen dich. В немецком инфинитив всегда стоит в конце главного предложения: Ich werde dich anrufen. Помни также, что werden без инфинитива значит «становиться, стать»: Er wird Arzt значит «Он станет врачом» (в немецком Arzt стоит в именительном падеже и без артикля, а не в творительном, как русское «врачом»). Если ты знаешь английский: немецкое will не будущее время, а форма wollen (Ich will значит «я хочу»).",
+          "В контрастном примере будущее выражено настоящим временем: Ich fahre morgen nach Zagreb. В предложении нет werden, и всё же оно говорит о завтрашнем дне, потому что время показывает слово morgen. Это самый частый способ говорить о планах."
+        ],
+        "examples": [
+          {
+            "id": "a2-futur-1",
+            "text": "Morgen wird es regnen.",
+            "translation": "Завтра будет дождь.",
+            "focus": "wird",
+            "distractors": [
+              "werden",
+              "wirst",
+              "werde"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-futur-2",
+            "text": "Ich werde dich nächste Woche anrufen.",
+            "translation": "Я позвоню тебе на следующей неделе.",
+            "focus": "werde",
+            "distractors": [
+              "wird",
+              "werden",
+              "wirst"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-futur-3",
+            "text": "Wirst du im Sommer nach Kroatien fahren?",
+            "translation": "Ты поедешь летом в Хорватию?",
+            "focus": "Wirst",
+            "distractors": [
+              "Wird",
+              "Werdet",
+              "Werde"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-futur-4",
+            "text": "Wir werden das Problem lösen.",
+            "translation": "Мы решим эту проблему.",
+            "focus": "werden",
+            "distractors": [
+              "wird",
+              "werdet",
+              "wirst"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-futur-5",
+            "text": "Nach dem Studium werden Ana und Luka heiraten.",
+            "translation": "После учёбы в университете Ана и Лука поженятся.",
+            "focus": "werden",
+            "distractors": [
+              "wird",
+              "werdet",
+              "werde"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-futur-6",
+            "text": "Ich fahre morgen nach Zagreb.",
+            "translation": "Завтра я еду в Загреб.",
+            "focus": "fahre",
+            "distractors": [
+              "fahren",
+              "fährt",
+              "fährst"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "werden"
+        ]
+      }
+    },
+    {
+      "row": 22,
+      "label": "welcher, welche, welches и was für ein",
+      "lesson": {
+        "id": "a2-welcher",
+        "level": "a2",
+        "title": "welcher, welche, welches и was für ein",
+        "summary": "Welcher (который, какой из) имеет те же окончания, что артикль der. Was für ein (что за, какой) спрашивает о типе, и ein в нём меняется как неопределённый артикль.",
+        "pattern": [
+          "welcher (м. р.) / welche (ж. р., мн. ч.) / welches (ср. р.) + существительное?",
+          "Was für ein / eine / einen + существительное?"
+        ],
+        "body": [
+          "Welcher значит «который, какой (из)» и спрашивает о выборе из известной группы: Welcher Bus fährt zum Bahnhof? Как и русское «который, которая, которое», он меняется по родам и падежам, и окончания у него те же, что у определённого артикля: der Bus даёт welcher, die Farbe даёт welche, das Buch даёт welches. В винительном падеже мужского рода welchen (Welchen Film möchtest du sehen?), в дательном welchem и welcher (In welchem Hotel wohnt ihr?), во множественном числе welche.",
+          "Was für ein значит «что за, какой» и спрашивает о типе или качествах, а не о выборе: Was für ein Auto hast du? Ответ может быть, например, Einen kleinen VW. Это очень похоже на русское «что за» (Что за машина у тебя?): как и «за» в этом обороте, für здесь не работает как предлог с винительным падежом. Падеж ein зависит от его роли в предложении, а не от für. В Was für eine Wohnung sucht ihr? слово eine стоит в винительном падеже женского рода, потому что Wohnung является дополнением. Во множественном числе ein выпадает: Was für Bücher liest du?",
+          "Типичная ошибка: использовать welche для всех родов или забыть -en в винительном падеже мужского рода. Сравни с артиклем: den Film, значит welchen Film.",
+          "В контрастных примерах стоит was für ein вместо welcher. Welches Auto значит «какая из этих машин», а was für ein Auto значит «что за машина, какого типа». Поэтому в ответе на вопрос с was für ein часто есть прилагательное. Русское «какой» покрывает оба случая, так что спроси себя: выбор из известных вариантов (welcher) или тип, качество (was für ein)?"
+        ],
+        "examples": [
+          {
+            "id": "a2-welcher-1",
+            "text": "Welcher Bus fährt zum Bahnhof?",
+            "translation": "Какой автобус идёт до вокзала?",
+            "focus": "Welcher",
+            "distractors": [
+              "Welche",
+              "Welches",
+              "Welchen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-welcher-2",
+            "text": "Welche Farbe magst du?",
+            "translation": "Какой цвет тебе нравится?",
+            "focus": "Welche",
+            "distractors": [
+              "Welcher",
+              "Welches",
+              "Welchen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-welcher-3",
+            "text": "Welches Buch liest du gerade?",
+            "translation": "Какую книгу ты сейчас читаешь?",
+            "focus": "Welches",
+            "distractors": [
+              "Welcher",
+              "Welche",
+              "Welchen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-welcher-4",
+            "text": "Welchen Film möchtest du sehen?",
+            "translation": "Какой фильм ты хочешь посмотреть?",
+            "focus": "Welchen",
+            "distractors": [
+              "Welcher",
+              "Welches",
+              "Welchem"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-welcher-5",
+            "text": "In welchem Hotel wohnt ihr?",
+            "translation": "В какой гостинице вы живёте?",
+            "focus": "welchem",
+            "distractors": [
+              "welchen",
+              "welcher",
+              "welches"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-welcher-6",
+            "text": "Was für ein Auto hast du?",
+            "translation": "Что у тебя за машина?",
+            "focus": "ein",
+            "distractors": [
+              "einen",
+              "eine",
+              "einer"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-welcher-7",
+            "text": "Was für eine Wohnung sucht ihr?",
+            "translation": "Какую квартиру вы ищете?",
+            "focus": "eine",
+            "distractors": [
+              "einen",
+              "ein",
+              "einem"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "welcher",
+          "was",
+          "für"
+        ]
+      }
+    },
+    {
+      "row": 23,
+      "label": "Неопределённые местоимения jemand, niemand, etwas, nichts, alle, viele",
+      "lesson": {
+        "id": "a2-indefinite-pronouns",
+        "level": "a2",
+        "title": "Неопределённые местоимения: jemand, niemand, etwas, nichts, alle, viele",
+        "summary": "Jemand (кто-то), niemand (никто), etwas (что-то), nichts (ничего), alle (все), viele (многие). В отличие от русского, в немецком достаточно одного отрицания.",
+        "pattern": [
+          "jemand / niemand + глагол в 3-м лице единственного числа",
+          "alle / viele + глагол во множественном числе; etwas / nichts не изменяются"
+        ],
+        "body": [
+          "Jemand значит «кто-то, кто-нибудь», а niemand «никто». Оба слова требуют глагола в третьем лице единственного числа: Ist jemand zu Hause? Niemand hat mich angerufen. В винительном и дательном падежах у них может быть окончание (jemanden, niemandem), но в разговорной речи их часто употребляют и без него. Etwas значит «что-то, что-нибудь», а nichts «ничего». Эти два слова никогда не изменяются: Hast du etwas zu trinken? Es gibt nichts zu essen.",
+          "Alle значит «все», а viele «многие». Это слова во множественном числе, поэтому и глагол должен быть во множественном числе, как в русском «все уже пришли» (Alle sind schon da значит «все уже здесь»). Они могут стоять и перед существительным во множественном числе: alle Kinder, viele Leute. Осторожно с viele: по-русски говорят «много людей живёт» с глаголом в единственном числе, а по-немецки только Viele Leute wohnen, во множественном. Единственное число alles значит «всё», а vieles «многое».",
+          "Главное отличие от русского: по-русски говорят «Никто мне не звонил», с двумя отрицаниями. В немецком одного достаточно, поэтому Niemand hat mich nicht angerufen неправильно. Niemand и nichts уже сами делают предложение отрицательным. Так же Ich esse nichts значит «Я ничего не ем», без второго отрицания.",
+          "В контрастном примере стоит nicht, а не nichts: Ich komme heute nicht. Nicht значит «не» и отрицает глагол или всё предложение (я не приду), а nichts, местоимение «ничего», стоит там, где стояло бы существительное, часто на месте дополнения: Ich esse nichts."
+        ],
+        "examples": [
+          {
+            "id": "a2-indefinite-pronouns-1",
+            "text": "Ist jemand zu Hause?",
+            "translation": "Дома кто-нибудь есть?",
+            "focus": "jemand",
+            "distractors": [
+              "jemanden",
+              "alle",
+              "viele"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-indefinite-pronouns-2",
+            "text": "Hast du etwas zu trinken?",
+            "translation": "У тебя есть что-нибудь попить?",
+            "focus": "etwas",
+            "distractors": [
+              "jemand",
+              "niemand",
+              "alle"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-indefinite-pronouns-3",
+            "text": "Es gibt nichts zu essen.",
+            "translation": "Есть нечего.",
+            "focus": "nichts",
+            "distractors": [
+              "niemand",
+              "nicht",
+              "jemand"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-indefinite-pronouns-4",
+            "text": "Niemand hat mich angerufen.",
+            "translation": "Никто мне не звонил.",
+            "focus": "Niemand",
+            "distractors": [
+              "Niemanden",
+              "Nichts",
+              "Alle"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-indefinite-pronouns-5",
+            "text": "Alle sind schon da.",
+            "translation": "Все уже здесь.",
+            "focus": "Alle",
+            "distractors": [
+              "Jeder",
+              "Jemand",
+              "Niemand"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-indefinite-pronouns-6",
+            "text": "Viele Leute wohnen in der Stadt.",
+            "translation": "В городе живёт много людей.",
+            "focus": "Viele",
+            "distractors": [
+              "Vieles",
+              "Jeder",
+              "Etwas"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-indefinite-pronouns-7",
+            "text": "Ich komme heute nicht.",
+            "translation": "Я сегодня не приду.",
+            "focus": "nicht",
+            "distractors": [
+              "nichts",
+              "niemand",
+              "kein"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "jemand",
+          "niemand",
+          "etwas",
+          "nichts",
+          "alle",
+          "viel"
+        ]
+      }
+    },
+    {
+      "row": 24,
+      "label": "Время с seit, vor и für (seit zwei Jahren, vor zwei Jahren)",
+      "lesson": {
+        "id": "a2-seit-vor",
+        "level": "a2",
+        "title": "Время с seit, vor и für: seit zwei Jahren, vor zwei Jahren",
+        "summary": "Seit (уже, с) + дательный падеж для того, что продолжается до сих пор, с настоящим временем. Vor (назад) + дательный падеж для законченного события. Für (на) + винительный падеж для запланированного срока.",
+        "pattern": [
+          "seit + дательный падеж + настоящее время: Ich wohne seit zwei Jahren hier.",
+          "vor + дательный падеж + прошедшее время; für + винительный падеж: für eine Woche"
+        ],
+        "body": [
+          "Seit описывает то, что началось в прошлом и продолжается сейчас. Поэтому с seit стоит настоящее время, как и в русском: Ich wohne seit zwei Jahren in Berlin значит «Я уже два года живу в Берлине». Seit требует дательного падежа, поэтому множественное число получает -n: seit zwei Jahren, seit drei Tagen, seit einer Woche. Вопрос звучит Seit wann ...? (С каких пор ...? Как давно ...?)",
+          "Vor с обозначением времени значит «назад» и говорит, когда что-то произошло. Действие закончено, поэтому глагол стоит в Perfekt или Präteritum: Vor drei Tagen hat Ivana mich besucht. Vor тоже требует дательного падежа: vor einer Stunde, vor zwei Jahren. В отличие от русского «назад», vor стоит перед обозначением времени: vor zwei Jahren = два года назад. Не путай его с seit: vor zwei Jahren значит «два года назад» (один раз, закончено), а seit zwei Jahren «уже два года» (и продолжается).",
+          "Типичная ошибка (особенно у тех, кто учил английский): поставить seit с Perfekt, Ich habe seit zwei Jahren in Berlin gewohnt вместо Ich wohne seit zwei Jahren in Berlin. Если действие продолжается, бери настоящее время, как в русском. И не ставь für там, где по-русски «уже два года» (до сих пор): это seit zwei Jahren.",
+          "В контрастном примере стоит für: Wir fahren für eine Woche nach Wien. Für не обозначает начальную точку, а говорит, сколько что-то должно длиться, обычно в будущем, как русское «на неделю». Für требует винительного падежа (как и «на неделю» в русском), поэтому eine Woche, а не einer Woche."
+        ],
+        "examples": [
+          {
+            "id": "a2-seit-vor-1",
+            "text": "Ich wohne seit zwei Jahren in Berlin.",
+            "translation": "Я уже два года живу в Берлине.",
+            "focus": "seit",
+            "distractors": [
+              "vor",
+              "für",
+              "ab"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-seit-vor-2",
+            "text": "Vor drei Tagen hat Ivana mich besucht.",
+            "translation": "Три дня назад ко мне приходила Ивана.",
+            "focus": "Vor",
+            "distractors": [
+              "Seit",
+              "Für"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-seit-vor-3",
+            "text": "Seit wann lernst du Deutsch?",
+            "translation": "Как давно ты учишь немецкий?",
+            "focus": "Seit",
+            "distractors": [
+              "Vor",
+              "Vom"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-seit-vor-4",
+            "text": "Der Film hat vor einer Stunde begonnen.",
+            "translation": "Фильм начался час назад.",
+            "focus": "vor",
+            "distractors": [
+              "seit",
+              "für"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-seit-vor-5",
+            "text": "Petra ist seit einer Woche im Urlaub.",
+            "translation": "Петра уже неделю в отпуске.",
+            "focus": "seit",
+            "distractors": [
+              "vor",
+              "für"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-seit-vor-6",
+            "text": "Wir fahren für eine Woche nach Wien.",
+            "translation": "Мы едем в Вену на неделю.",
+            "focus": "für",
+            "distractors": [
+              "seit",
+              "vor"
+            ],
+            "contrast": true,
+            "kinds": [
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "seit",
+          "vor",
+          "für"
+        ]
+      }
+    },
+    {
+      "row": 25,
+      "label": "Принадлежность: Annas Buch и das Buch von meinem Bruder",
+      "lesson": {
+        "id": "a2-genitive-names",
+        "level": "a2",
+        "title": "Принадлежность: Annas Buch и das Buch von meinem Bruder",
+        "summary": "С именами принадлежность показывают через -s без апострофа: Annas Buch (Аннина книга). В остальных случаях в разговорной речи обычно используют von + дательный падеж: das Auto von meinem Vater.",
+        "pattern": [
+          "имя + s + существительное (без артикля): Annas Buch, Markos Wohnung",
+          "артикль + существительное + von + дательный падеж: das Auto von meinem Vater"
+        ],
+        "body": [
+          "Когда владельца называют по имени, немецкий добавляет к имени -s и ставит его перед существительным, похоже на русское «Аннина книга» или «мамин дом»: Annas Buch, Markos Wohnung, Lenas Bruder. У существительного при этом нет артикля: говорят Annas Buch, а не das Annas Buch. Апостроф в стандартном написании не ставится: Annas Buch, а не Anna's Buch. Только если имя оканчивается на s, ss, ß, z, tz или x, вместо -s пишут апостроф: Jonas' Fahrrad.",
+          "Для всех остальных владельцев в разговорной речи чаще всего используют von + дательный падеж после существительного: das Auto von meinem Vater, das Handy von meiner Schwester. Так можно сказать и с именами: die Freundin von Luka. В письменном языке есть ещё родительный падеж (das Auto meines Vaters), с тем же порядком слов, что в русском «машина моего отца»; его ты подробно будешь учить на более высоком уровне. (Обрати внимание: Handy значит «мобильный телефон».)",
+          "Русскоязычные часто переводят дословно «книга Анны» и говорят das Buch Anna, без всякого окончания, или забывают, что von всегда требует дательного падежа, и говорят von mein Vater. Запомни: von meinem Vater, von meiner Mutter, von meinen Eltern. И не добавляй -s к обычному существительному: «машина моего отца» по-немецки das Auto von meinem Vater (или письменно das Auto meines Vaters), но никогда не mein Vaters Auto.",
+          "В контрастном примере владелец назван не именем, а существительным с притяжательным местоимением: Das ist das Auto von meinem Vater. Здесь нельзя просто добавить -s, как к имени; используй von и дательный падеж meinem."
+        ],
+        "examples": [
+          {
+            "id": "a2-genitive-names-1",
+            "text": "Das ist Annas Buch.",
+            "translation": "Это книга Анны.",
+            "focus": "Annas",
+            "distractors": [
+              "Anna",
+              "Annes",
+              "Annen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-genitive-names-2",
+            "text": "Markos Wohnung ist sehr groß.",
+            "translation": "Квартира Марко очень большая.",
+            "focus": "Markos",
+            "distractors": [
+              "Marko",
+              "Markoes",
+              "Markon"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-genitive-names-3",
+            "text": "Wo ist Ivanas Tasche?",
+            "translation": "Где сумка Иваны?",
+            "focus": "Ivanas",
+            "distractors": [
+              "Ivana",
+              "Ivanes",
+              "Ivanen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-genitive-names-4",
+            "text": "Das ist das Auto von meinem Vater.",
+            "translation": "Это машина моего отца.",
+            "focus": "meinem",
+            "distractors": [
+              "meinen",
+              "meines",
+              "mein"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-genitive-names-5",
+            "text": "Hier ist das Handy von meiner Schwester.",
+            "translation": "Вот мобильный телефон моей сестры.",
+            "focus": "meiner",
+            "distractors": [
+              "meine",
+              "meinem",
+              "meinen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-genitive-names-6",
+            "text": "Die Freundin von Luka kommt aus Split.",
+            "translation": "Девушка Луки из Сплита.",
+            "focus": "von",
+            "distractors": [
+              "aus",
+              "zum",
+              "der"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "von"
+        ]
+      }
+    },
+    {
+      "row": 26,
+      "label": "Наречия-связки с обратным порядком слов: deshalb, trotzdem, dann, danach",
+      "lesson": {
+        "id": "a2-deshalb-trotzdem",
+        "level": "a2",
+        "title": "deshalb, trotzdem, dann, danach: глагол сразу после них",
+        "summary": "Когда deshalb (поэтому), trotzdem (всё равно, всё же), dann (потом) или danach (после этого) начинает предложение, это слово занимает первое место, поэтому сразу за ним идёт глагол, а подлежащее стоит после глагола.",
+        "pattern": [
+          "..., deshalb / trotzdem + глагол + подлежащее + ...",
+          "Dann / Danach + глагол + подлежащее + ..."
+        ],
+        "body": [
+          "Слова deshalb (поэтому), trotzdem (всё равно, всё же, несмотря на это), dann (потом, затем) и danach (после этого) связывают два предложения, но грамматически это не союзы, а наречия. Поэтому, когда одно из них начинает предложение, оно занимает первое место, а глагол должен стоять на втором, сразу после него. Подлежащее переходит за глагол: Ich bin müde, deshalb gehe ich ins Bett. Es regnet, trotzdem fahren wir ans Meer.",
+          "Это то же правило, что в Heute lerne ich: если первое место занимает не подлежащее, а что-то другое, дальше идёт глагол, а потом подлежащее (это называется инверсией, обратным порядком слов). Остальная часть предложения остаётся на месте, а причастие или инфинитив уходит в конец: Luka hat viel gelernt, deshalb hat er die Prüfung bestanden.",
+          "Русскоязычные здесь часто ошибаются, потому что в русском после «поэтому» или «потом» обычно сразу идёт подлежащее: «поэтому я иду спать». Если перенести этот порядок в немецкий, получится deshalb ich gehe, а это неправильно. Когда deshalb, trotzdem, dann или danach стоит первым, глагол всегда идёт сразу за ним. Эти слова могут стоять и после глагола, как другие наречия: Ich bin müde, ich gehe deshalb ins Bett.",
+          "В контрастном примере стоит denn: Ich bleibe zu Hause, denn ich bin krank. А denn (потому что, ведь) относится к настоящим союзам: он стоит вне предложения и не меняет порядок слов (и, в отличие от weil, не отправляет глагол в конец), поэтому сначала идёт подлежащее, потом глагол, как в обычном утвердительном предложении. То же верно для und, aber, oder и sondern."
+        ],
+        "examples": [
+          {
+            "id": "a2-deshalb-trotzdem-1",
+            "text": "Ich bin müde, deshalb gehe ich ins Bett.",
+            "translation": "Я устал, поэтому иду спать.",
+            "focus": "gehe ich",
+            "distractors": [
+              "ich gehe",
+              "gehen ich",
+              "ich gehen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-deshalb-trotzdem-2",
+            "text": "Es regnet, trotzdem fahren wir ans Meer.",
+            "translation": "Идёт дождь, но мы всё равно едем на море.",
+            "focus": "fahren wir",
+            "distractors": [
+              "wir fahren",
+              "fährt wir",
+              "wir fährt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-deshalb-trotzdem-3",
+            "text": "Zuerst essen wir, dann gehen wir ins Kino.",
+            "translation": "Сначала мы поедим, потом пойдём в кино.",
+            "focus": "gehen wir",
+            "distractors": [
+              "wir gehen",
+              "wir geht",
+              "geht wir"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-deshalb-trotzdem-4",
+            "text": "Luka hat viel gelernt, deshalb hat er die Prüfung bestanden.",
+            "translation": "Лука много занимался, поэтому сдал экзамен.",
+            "focus": "hat er",
+            "distractors": [
+              "er hat",
+              "er haben",
+              "haben er"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-deshalb-trotzdem-5",
+            "text": "Danach trinken wir einen Kaffee.",
+            "translation": "После этого мы выпьем кофе.",
+            "focus": "trinken wir",
+            "distractors": [
+              "wir trinken",
+              "trinkt wir",
+              "wir trinkt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-deshalb-trotzdem-6",
+            "text": "Ich bleibe zu Hause, denn ich bin krank.",
+            "translation": "Я остаюсь дома, потому что я болен.",
+            "focus": "ich bin",
+            "distractors": [
+              "bin ich",
+              "ich sind",
+              "sind ich"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "deshalb",
+          "trotzdem",
+          "dann",
+          "danach"
+        ]
+      }
+    },
+    {
+      "row": 27,
+      "label": "Порядок обстоятельств: время, причина, образ действия, место (temporal, kausal, modal, lokal)",
+      "lesson": {
+        "id": "a2-tekamolo",
+        "level": "a2",
+        "title": "Порядок обстоятельств: время, причина, образ действия, место (te-ka-mo-lo)",
+        "summary": "Когда в предложении несколько обстоятельств, немецкий обычно ставит их в таком порядке: когда, почему, как, где или куда. Это правило запоминают как te-ka-mo-lo.",
+        "pattern": [
+          "temporal (wann?) + kausal (warum?) + modal (wie?) + lokal (wo? wohin?)",
+          "Ich fahre morgen wegen der Arbeit mit dem Zug nach Wien."
+        ],
+        "body": [
+          "Обстоятельствами называют члены предложения, которые говорят, когда, почему, как или где что-то происходит. В русском их порядок довольно свободный, а в немецком есть обычный, нейтральный порядок. Запомни его как te-ka-mo-lo: сначала время (temporal, wann?), потом причина (kausal, warum?), потом образ действия (modal, wie? womit?) и в конце место или направление (lokal, wo? wohin?). Например: Ana bleibt heute wegen ihrer Erkältung zu Hause. Ich fahre morgen mit dem Zug nach Wien.",
+          "Самое важное в этом правиле на уровне A2: время стоит перед местом. Wir gehen heute ins Kino, а не Wir gehen ins Kino heute. Место или направление, особенно с глаголами движения (fahren, gehen, kommen), стоит ближе всего к концу предложения, потому что оно тесно связано с глаголом. Все четыре вида обстоятельств редко встречаются в одном предложении, но два или три бывают часто.",
+          "По-русски можно сказать и «Мы идём в кино сегодня», поэтому русскоязычные иногда ставят место перед временем и в немецком. Следи и за предлогами в этих оборотах: ins Kino, zum Bäcker, in Graz, mit dem Zug. Te-ka-mo-lo задаёт основной порядок; чтобы что-то выделить, его можно переставить, но нейтральный вариант такой.",
+          "В контрастном примере обстоятельство времени стоит на первом месте: Am Montag fahre ich mit dem Bus zur Arbeit. Глагол всё равно остаётся на втором месте, подлежащее идёт после него, а остальные обстоятельства сохраняют порядок te-ka-mo-lo: сначала образ действия, потом место."
+        ],
+        "examples": [
+          {
+            "id": "a2-tekamolo-1",
+            "text": "Wir gehen heute ins Kino.",
+            "translation": "Сегодня мы идём в кино.",
+            "focus": "ins",
+            "distractors": [
+              "im",
+              "in",
+              "am"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-tekamolo-2",
+            "text": "Ich wohne jetzt in Graz.",
+            "translation": "Сейчас я живу в Граце.",
+            "focus": "in",
+            "distractors": [
+              "nach",
+              "zu",
+              "im"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-tekamolo-3",
+            "text": "Ich fahre morgen mit dem Zug nach Wien.",
+            "translation": "Завтра я еду на поезде в Вену.",
+            "focus": "dem",
+            "distractors": [
+              "den",
+              "der",
+              "das"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-tekamolo-4",
+            "text": "Ana bleibt heute wegen ihrer Erkältung zu Hause.",
+            "translation": "Ана сегодня остаётся дома из-за простуды.",
+            "focus": "wegen",
+            "distractors": [
+              "weil",
+              "deshalb",
+              "denn"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-tekamolo-5",
+            "text": "Lena geht jeden Morgen schnell zum Bäcker.",
+            "translation": "Каждое утро Лена быстро бегает в булочную.",
+            "focus": "zum",
+            "distractors": [
+              "zur",
+              "nach",
+              "im"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-tekamolo-6",
+            "text": "Am Montag fahre ich mit dem Bus zur Arbeit.",
+            "translation": "В понедельник я еду на работу на автобусе.",
+            "focus": "fahre ich",
+            "distractors": [
+              "ich fahre",
+              "fahren ich",
+              "ich fahren"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ]
+      }
+    },
+    {
+      "row": 28,
+      "label": "Perfekt отделяемых и неотделяемых глаголов (aufgestanden, verstanden, eingekauft)",
+      "lesson": {
+        "id": "a2-partizip-separable",
+        "level": "a2",
+        "title": "Perfekt отделяемых и неотделяемых глаголов: aufgestanden, verstanden, eingekauft",
+        "summary": "У отделяемых глаголов ge- стоит между приставкой и основой: aufgestanden, eingekauft. У неотделяемых глаголов (be-, ver-, er-, ge-, ent-, emp-, zer-, miss-) ge- нет: verstanden, bezahlt.",
+        "pattern": [
+          "отделяемые: приставка + ge + основа: auf-ge-standen, ein-ge-kauft, an-ge-rufen",
+          "неотделяемые: без ge-: verstanden, bezahlt, bekommen"
+        ],
+        "body": [
+          "Отделяемые глаголы (trennbare Verben), например aufstehen, einkaufen, ankommen и anrufen, в настоящем времени отделяют приставку и отправляют её в конец предложения. В русском приставка никогда не отрывается от глагола (встать, позвонить), поэтому к этому нужно привыкнуть. В причастии прошедшего времени (Partizip II) приставка остаётся впереди, а ge- вставляется между приставкой и остальной частью глагола: aufstehen даёт aufgestanden, einkaufen даёт eingekauft, ankommen даёт angekommen, anrufen даёт angerufen. Остальная часть причастия образуется как у простого глагола: stehen, gestanden, значит aufgestanden.",
+          "У неотделяемых глаголов приставки be-, ver-, er-, ge-, ent-, emp-, zer- и miss-. Эти приставки никогда не отделяются и обычно безударны (исключение составляет miss-: эта приставка часто ударная). В их причастии нет ge-: verstehen даёт verstanden, bezahlen даёт bezahlt, bekommen даёт bekommen. (Если ты знаешь английский: bekommen значит «получать», а не «становиться».) Вспомогательный глагол выбирается по обычным правилам: глаголы движения и изменения состояния берут sein (Ich bin aufgestanden, Der Zug ist angekommen), остальные haben (Wir haben eingekauft).",
+          "Типичные ошибки: geaufstanden, с ge- в начале, и geverstanden, с ge-, которому здесь не место. Помогает ударение: у отделяемых глаголов ударение падает на приставку (AUFstehen), у неотделяемых на основу (verSTEhen).",
+          "В контрастных примерах стоят неотделяемые глаголы verstehen и bezahlen. У verstanden та же основа, что у aufgestanden, но так как ver- неотделяемая приставка, ge- не добавляется совсем. Сравни: aufgestanden, но verstanden."
+        ],
+        "examples": [
+          {
+            "id": "a2-partizip-separable-1",
+            "text": "Ich bin heute um sechs Uhr aufgestanden.",
+            "translation": "Сегодня я встал в шесть часов.",
+            "focus": "aufgestanden",
+            "distractors": [
+              "geaufstanden",
+              "aufgesteht",
+              "aufstanden"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-partizip-separable-2",
+            "text": "Hast du alles verstanden?",
+            "translation": "Ты всё понял?",
+            "focus": "verstanden",
+            "distractors": [
+              "geverstanden",
+              "verstehen",
+              "verstandet"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-partizip-separable-3",
+            "text": "Wir haben im Supermarkt eingekauft.",
+            "translation": "Мы сделали покупки в супермаркете.",
+            "focus": "eingekauft",
+            "distractors": [
+              "geeinkauft",
+              "eingekaufen",
+              "einkauft"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-partizip-separable-4",
+            "text": "Der Zug ist pünktlich angekommen.",
+            "translation": "Поезд прибыл вовремя.",
+            "focus": "angekommen",
+            "distractors": [
+              "geankommen",
+              "angekommt",
+              "ankommen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-partizip-separable-5",
+            "text": "Wer hat das Essen bezahlt?",
+            "translation": "Кто заплатил за еду?",
+            "focus": "bezahlt",
+            "distractors": [
+              "gebezahlt",
+              "bezahlen",
+              "bezahlte"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-partizip-separable-6",
+            "text": "Mein Bruder hat mich gestern angerufen.",
+            "translation": "Вчера мне позвонил брат.",
+            "focus": "angerufen",
+            "distractors": [
+              "geanrufen",
+              "angeruft",
+              "anrufen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "aufstehen",
+          "verstehen",
+          "einkaufen",
+          "ankommen",
+          "bezahlen",
+          "anrufen"
+        ]
+      }
+    },
+    {
+      "row": 29,
+      "label": "dieser, jeder, alle (указательные и определительные слова)",
+      "lesson": {
+        "id": "a2-dieser-jeder",
+        "level": "a2",
+        "title": "dieser, jeder, alle",
+        "summary": "Dieser (этот) и jeder (каждый) имеют те же окончания, что артикль der: dieser Rock, diese Jacke, dieses Kleid. Jeder бывает только в единственном числе; для множественного используют alle.",
+        "pattern": [
+          "dieser / diese / dieses (как der / die / das), винительный падеж м. р. diesen",
+          "jeder / jede / jedes + единственное число; alle + множественное число"
+        ],
+        "body": [
+          "Dieser значит «этот» и указывает на что-то конкретное. Как и русское «этот, эта, это», он меняет окончание, и окончания у него те же, что у определённого артикля: der Rock даёт dieser Rock, die Jacke даёт diese Jacke, das Kleid даёт dieses Kleid. Как и артикль, он меняется по падежам: в винительном падеже мужского рода diesen (Ich nehme diesen Rock), в дательном diesem или dieser, во множественном числе diese (эти).",
+          "Jeder значит «каждый» и имеет те же окончания: jeder Tag, jede Woche, jedes Jahr, в винительном падеже мужского рода jeden (Jeden Tag fahre ich mit dem Rad). У jeder нет множественного числа: чтобы сказать «все», используй alle с существительным во множественном числе: alle Kinder, alle Leute. Прилагательное после dieser, jeder и alle получает те же окончания, что после der (dieser neue Rock, alle neuen Bücher).",
+          "Сложность в роде: он часто не совпадает с русским. «Эта юбка» по-русски женского рода, а dieser Rock мужского; «это платье» и dieses Kleid оба среднего рода, «эта куртка» и diese Jacke оба женского. Учи слова с артиклем. Ещё обрати внимание: обстоятельство времени с jeder без предлога стоит в винительном падеже, как и в русском «каждую неделю»: jeden Tag (каждый день), jeden Morgen (каждое утро).",
+          "В контрастном примере посмотри на глагол: Jeder Schüler hat ein Heft. Jeder значит «каждый в отдельности», поэтому глагол в единственном числе (hat), как и в русском «у каждого ученика есть тетрадь». С alle глагол во множественном числе: Alle Schüler haben ein Heft."
+        ],
+        "examples": [
+          {
+            "id": "a2-dieser-jeder-1",
+            "text": "Dieser Rock ist zu teuer.",
+            "translation": "Эта юбка слишком дорогая.",
+            "focus": "Dieser",
+            "distractors": [
+              "Diese",
+              "Dieses",
+              "Diesen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dieser-jeder-2",
+            "text": "Ich nehme diese Jacke.",
+            "translation": "Я возьму эту куртку.",
+            "focus": "diese",
+            "distractors": [
+              "dieser",
+              "dieses",
+              "diesen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dieser-jeder-3",
+            "text": "Jeden Tag fahre ich mit dem Rad.",
+            "translation": "Каждый день я езжу на велосипеде.",
+            "focus": "Jeden",
+            "distractors": [
+              "Jeder",
+              "Jedes",
+              "Jedem"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dieser-jeder-4",
+            "text": "Jedes Kind bekommt ein Geschenk.",
+            "translation": "Каждый ребёнок получает подарок.",
+            "focus": "Jedes",
+            "distractors": [
+              "Jeder",
+              "Jede",
+              "Jeden"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dieser-jeder-5",
+            "text": "Alle Kinder spielen im Garten.",
+            "translation": "Все дети играют в саду.",
+            "focus": "Alle",
+            "distractors": [
+              "Jedes",
+              "Jeder",
+              "Alles"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dieser-jeder-6",
+            "text": "Jeder Schüler hat ein Heft.",
+            "translation": "У каждого ученика есть тетрадь.",
+            "focus": "hat",
+            "distractors": [
+              "haben",
+              "habt",
+              "hast"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "dieser",
+          "jeder",
+          "alle"
+        ]
+      }
+    },
+    {
+      "row": 30,
+      "label": "Окончания прилагательных без артикля (kalter Kaffee, frisches Brot, mit kaltem Wasser)",
+      "lesson": {
+        "id": "a2-adj-no-article",
+        "level": "a2",
+        "title": "Прилагательное без артикля: kalter Kaffee, frisches Brot, mit kaltem Wasser",
+        "summary": "Когда перед прилагательным нет артикля, прилагательное получает то окончание, которое было бы у артикля: der даёт kalter, das даёт frisches, dem даёт kaltem.",
+        "pattern": [
+          "прилагательное + окончание артикля: kalter Kaffee (der), kalte Milch (die), frisches Brot (das)",
+          "дательный падеж м. и ср. р.: прилагательное на -em (mit kaltem Wasser); мн. ч.: deutsche Autos"
+        ],
+        "body": [
+          "Без артикля нет слова, которое показывает род и падеж, поэтому эту работу берёт на себя прилагательное, почти как в русском, где артиклей нет совсем. Окончание прилагательного тогда почти такое же, как последняя буква определённого артикля: der Kaffee, значит kalter Kaffee; die Milch, значит kalte Milch; das Brot, значит frisches Brot; den Fisch, значит frischen Fisch; dem Wasser, значит mit kaltem Wasser. Во множественном числе deutsche Autos (как die Autos), а в дательном падеже множественного числа mit deutschen Autos.",
+          "Прилагательные без артикля часто встречаются с неисчисляемыми существительными (Kaffee, Milch, Wasser, Brot), во множественном числе без артикля (deutsche Autos, frische Eier), в меню и в рекламе. Род и здесь нужно знать по-немецки: молоко по-русски среднего рода, а die Milch женского, поэтому kalte Milch. Запомнить надо только одно исключение: родительный падеж мужского и среднего рода, но на этом уровне он тебе понадобится редко.",
+          "Частая ошибка: ставить -en везде, потому что оно привычно звучит во многих оборотах, и говорить mit kalten Wasser. В стандартном немецком это неправильно: артикль среднего рода в дательном падеже dem, значит у прилагательного kaltem. Помогает быстрая проверка: представь себе артикль и перенеси его окончание на прилагательное.",
+          "В контрастном примере перед прилагательным стоит определённый артикль: Der kalte Kaffee steht auf dem Tisch. Артикль der уже показывает мужской род, поэтому прилагательное получает только -e. Сравни: kalter Kaffee, но der kalte Kaffee."
+        ],
+        "examples": [
+          {
+            "id": "a2-adj-no-article-1",
+            "text": "Kalter Kaffee schmeckt nicht gut.",
+            "translation": "Холодный кофе невкусный.",
+            "focus": "Kalter",
+            "distractors": [
+              "Kalte",
+              "Kaltes",
+              "Kalten"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adj-no-article-2",
+            "text": "Wir kaufen frisches Brot.",
+            "translation": "Мы покупаем свежий хлеб.",
+            "focus": "frisches",
+            "distractors": [
+              "frische",
+              "frischer",
+              "frischen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adj-no-article-3",
+            "text": "Ich trinke gern kalte Milch.",
+            "translation": "Я люблю пить холодное молоко.",
+            "focus": "kalte",
+            "distractors": [
+              "kalter",
+              "kaltes",
+              "kalten"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-adj-no-article-4",
+            "text": "Wasch das Obst mit kaltem Wasser!",
+            "translation": "Помой фрукты холодной водой!",
+            "focus": "kaltem",
+            "distractors": [
+              "kalten",
+              "kaltes",
+              "kalter"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adj-no-article-5",
+            "text": "Deutsche Autos sind teuer.",
+            "translation": "Немецкие машины дорогие.",
+            "focus": "Deutsche",
+            "distractors": [
+              "Deutschen",
+              "Deutscher",
+              "Deutsches"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adj-no-article-6",
+            "text": "Ich esse gern frischen Fisch.",
+            "translation": "Я люблю есть свежую рыбу.",
+            "focus": "frischen",
+            "distractors": [
+              "frischer",
+              "frisches",
+              "frischem"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-adj-no-article-7",
+            "text": "Der kalte Kaffee steht auf dem Tisch.",
+            "translation": "Холодный кофе стоит на столе.",
+            "focus": "kalte",
+            "distractors": [
+              "kalter",
+              "kalten",
+              "kaltes"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

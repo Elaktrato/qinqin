@@ -1,0 +1,1674 @@
+{
+  "level": {
+    "id": "b1"
+  },
+  "rows": [
+    {
+      "row": 14,
+      "label": "接続法第2式の過去（hätte gemacht, wäre gegangen）",
+      "lesson": {
+        "id": "b1-konjunktiv-past",
+        "level": "b1",
+        "title": "接続法第2式の過去：hätte gemacht, wäre gegangen",
+        "summary": "接続法第2式の過去（hätteまたはwäre + 過去分詞）は、起こりえたのに実際には起こらなかったことを表します。後悔、逃したチャンス、過去の事実に反する仮定に使い、日本語の「～すればよかった」「～していたら、～したのに」に当たります。",
+        "pattern": [
+          "hätte + ... + Partizip II（過去分詞）：Ich hätte das gemacht.",
+          "wäre + ... + Partizip II：Ich wäre gegangen.",
+          "Wenn ... Partizip II + wäre/hätte, hätte/wäre ... Partizip II"
+        ],
+        "body": [
+          "接続法第2式（Konjunktiv II）の過去は、起こりえたのに実際には起こらなかった行為を表します。Ich hätte dir gern geholfenと言えば「手伝ってあげたかったのに」という意味で、話し手は手伝いたかったけれど、手伝いは実現しませんでした。日本語では「～したのに」「～すればよかった」のように文末の表現で事実でないことを示しますが、ドイツ語では助動詞の形を変えて示します。典型的な場面は、後悔、逃したチャンス、振り返ってのアドバイス（Was hättest du an meiner Stelle gemacht?：私の立場だったら、どうしていた？）、そして過去の事実に反する仮定です。",
+          "作り方は現在完了形（Perfekt：habenまたはsein + 過去分詞）と同じですが、助動詞を接続法第2式にします。habeやhatの代わりにhätte、binやistの代わりにwäreを使います。habenとseinの使い分けも現在完了形と同じで、移動や状態の変化を表す動詞（gehen、kommen、fahren、einschlafen）とbleiben、sein、werdenはwäre、それ以外のほとんどの動詞はhätteをとります。人称変化はich hätte, du hättest, er hätte, wir hätten, ihr hättet, sie hättenとich wäre, du wärst, er wäre, wir wären, ihr wärt, sie wärenです。過去分詞は現在完了形と同じく文末に置きます。ここではwürdeは要りません。Ich würde geholfen habenという形はまれで、ぎこちなく響きます。ふつうのドイツ語ではIch hätte geholfenと言います。",
+          "過去の事実に反する仮定では、前半にも後半にもこの形を使います：Wenn du früher gekommen wärst, hättest du ihn gesehen（もっと早く来ていたら、彼に会えたのに）。wennの副文（従属節）では、助動詞が過去分詞の後ろ、つまり一番最後に来ます。願望や後悔は動詞で始め、dochを入れることがよくあります：Wärst du doch mitgekommen!は「一緒に来てくれればよかったのに！」という意味です。日本語の「手伝ったのに」には「た」が入っていますが、直説法（ふつうの事実を述べる形）でIch habe dir geholfenと言うと「手伝いました」という事実になってしまいます。起こらなかったことには必ずhätteかwäreを使いましょう。",
+          "対比の例文はふつうの現在完了形です：Leider habe ich den Zug verpasst（残念ながら電車に乗り遅れました）。これは実際に起こったことなので、接続法は使いません。Ich habe den Zug verpasst（電車に乗り遅れた：事実）とIch hätte den Zug fast verpasst（もう少しで電車に乗り遅れるところだった：実際には間に合った）を比べてみましょう。habeとbinは起こったこと、hätteとwäreは起こらなかったことを表す、と覚えてください。"
+        ],
+        "examples": [
+          {
+            "id": "b1-konjunktiv-past-1",
+            "text": "Ich hätte dir gern geholfen.",
+            "translation": "手伝ってあげたかったんだけどね。",
+            "focus": "hätte",
+            "distractors": [
+              "wäre",
+              "würde",
+              "hättest"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-konjunktiv-past-2",
+            "text": "Wenn du früher gekommen wärst, hättest du ihn gesehen.",
+            "translation": "もっと早く来ていたら、彼に会えたのに。",
+            "focus": "wärst",
+            "distractors": [
+              "hättest",
+              "warst",
+              "würdest"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-konjunktiv-past-3",
+            "text": "Wir wären gern länger am Meer geblieben.",
+            "translation": "私たちはできれば、もっと長く海辺にいたかったです。",
+            "focus": "wären",
+            "distractors": [
+              "hätten",
+              "würden",
+              "wärt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-konjunktiv-past-4",
+            "text": "Wärst du doch mitgekommen!",
+            "translation": "一緒に来てくれればよかったのに！",
+            "focus": "Wärst",
+            "distractors": [
+              "Hättest",
+              "Würdest",
+              "Wäre"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-konjunktiv-past-5",
+            "text": "Was hättest du an meiner Stelle gemacht?",
+            "translation": "私の立場だったら、君はどうしていた？",
+            "focus": "hättest",
+            "distractors": [
+              "wärst",
+              "würdest",
+              "hätte"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-konjunktiv-past-6",
+            "text": "Leider habe ich den Zug verpasst.",
+            "translation": "残念ながら、電車に乗り遅れてしまいました。",
+            "focus": "habe",
+            "distractors": [
+              "bin",
+              "hat",
+              "haben"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "haben",
+          "sein"
+        ]
+      }
+    },
+    {
+      "row": 15,
+      "label": "事実に反する仮定：Wenn ich Zeit hätte, würde ich ...",
+      "lesson": {
+        "id": "b1-irreal-condition",
+        "level": "b1",
+        "title": "事実に反する仮定：Wenn ich Zeit hätte, würde ich ...",
+        "summary": "現在の事実に反する仮定には接続法第2式を使います。wenn + hätte、wäre、könnteなどと、主文のwürde + 不定詞です。日本語の「時間があれば本を読むのに（実際にはない）」に当たります。",
+        "pattern": [
+          "Wenn + Subjekt + ... + hätte/wäre, würde + Subjekt + ... + Infinitiv",
+          "Hätte ich ..., würde ich ...（wennなし）",
+          "Ich würde ..., wenn ich ... hätte."
+        ],
+        "body": [
+          "事実に反する仮定は、今は本当ではない状況について話すものです：Wenn ich mehr Zeit hätte, würde ich öfter lesenは「もっと時間があれば、もっと本を読むのに」という意味で、実際には時間がないことを表します。日本語の「～ば」「～たら」は、本当にありうる条件にも事実に反する条件にも使え、どちらなのかは文脈や「のに」で分かります。ドイツ語では動詞の形で区別し、前半にも後半にも接続法第2式（Konjunktiv II）を使います。haben、sein、話法の助動詞といくつかのよく使う動詞には独自の形があります（hätte、wäre、könnte、müsste、wüsste）。それ以外の動詞はwürde + 文末の不定詞を使います：ich würde lesen、wir würden essen。",
+          "語順：wennの副文では動詞が最後に来ます（wenn ich ein Auto hätte）。副文が先に来ると、副文全体が文の1番目の位置を占めるので、コンマのすぐ後に主文の動詞が来ます：Wenn Luka hier wäre, könnte er uns helfen。英語のIf Luka were here, he could ...につられてWenn Luka hier wäre, er könnte ...と主語から続けたくなりますが、ドイツ語ではここで動詞が先です。主文が先なら語順はふつうです：Ich würde dich abholen, wenn ich ein Auto hätte。wennを省いて動詞を文頭に置くこともできます：Hätte ich Geld, würde ich eine Weltreise machen。これはよく使われる自然な言い方で、特に書き言葉で多く見られます。",
+          "よくある間違いは、片方だけ直説法（Indikativ、事実を述べるふつうの形）にすること（Wenn ich Zeit habe, würde ich ...）と、両方にwürdeを使うこと（Wenn ich Zeit haben würde ...）です。後者はくだけた話し言葉で耳にすることもありますが、標準ドイツ語ではwennの副文にはwürde habenやwürde seinではなく、hätteやwäreを使います。また、wurde（werdenの過去形「～になった」）とwürdeの違いにも注意してください。「～するだろう、～するのに」という意味になるのは、ウムラウトの付いたwürdeだけです。",
+          "対比の例文では、条件が現実的です：Wenn ich morgen Zeit habe, komme ich vorbei（明日時間があったら、寄ります）。ありうる、まだ決まっていない状況なので、ふつうの現在形を使います。Wenn ich Zeit hätte, würde ich vorbeikommen（時間があれば寄るのに。でも時間がない）と比べてみましょう。日本語ではどちらも「～たら」「～ば」で言えますが、ドイツ語では形を選ばなければなりません。実現しうる条件は直説法、事実に反する条件は接続法第2式です。"
+        ],
+        "examples": [
+          {
+            "id": "b1-irreal-condition-1",
+            "text": "Wenn ich mehr Zeit hätte, würde ich öfter lesen.",
+            "translation": "もっと時間があれば、もっと本を読むのですが。",
+            "focus": "hätte",
+            "distractors": [
+              "habe",
+              "hatte",
+              "wäre"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-irreal-condition-2",
+            "text": "Wenn es nicht so kalt wäre, würden wir im Garten essen.",
+            "translation": "こんなに寒くなければ、庭で食事をするのですが。",
+            "focus": "würden",
+            "distractors": [
+              "werden",
+              "wurden",
+              "würde"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-irreal-condition-3",
+            "text": "Ich würde dich abholen, wenn ich ein Auto hätte.",
+            "translation": "車があれば、迎えに行ってあげるんだけど。",
+            "focus": "würde",
+            "distractors": [
+              "werde",
+              "wurde",
+              "wäre"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-irreal-condition-4",
+            "text": "Wenn Luka hier wäre, könnte er uns helfen.",
+            "translation": "ルカがここにいれば、私たちを手伝ってもらえるのですが。",
+            "focus": "wäre",
+            "distractors": [
+              "war",
+              "hätte",
+              "würde"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-irreal-condition-5",
+            "text": "Hätte ich Geld, würde ich eine Weltreise machen.",
+            "translation": "お金があれば、世界一周旅行をするのですが。",
+            "focus": "Hätte",
+            "distractors": [
+              "Habe",
+              "Wäre",
+              "Würde"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-irreal-condition-6",
+            "text": "Wenn ich morgen Zeit habe, komme ich vorbei.",
+            "translation": "明日時間があれば、寄ります。",
+            "focus": "habe",
+            "distractors": [
+              "hätte",
+              "hat",
+              "bin"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "wenn",
+          "haben",
+          "sein",
+          "werden"
+        ]
+      }
+    },
+    {
+      "row": 16,
+      "label": "前置詞と結びつく動詞（warten auf, denken an, sich freuen auf/über）",
+      "lesson": {
+        "id": "b1-verbs-prepositions",
+        "level": "b1",
+        "title": "前置詞と結びつく動詞：warten auf, denken an, sich freuen auf/über",
+        "summary": "ドイツ語の多くの動詞は、決まった前置詞と格を必要とします。どの前置詞になるかは日本語の助詞からは推測できないことが多いので、動詞と一緒に覚えましょう。",
+        "pattern": [
+          "warten auf + Akk.（4格）, denken an + Akk., sich ärgern über + Akk.",
+          "sich freuen auf + Akk.（これからのこと）/ über + Akk.（もうあること）",
+          "träumen von + Dat.（3格）, teilnehmen an + Dat."
+        ],
+        "body": [
+          "決まった前置詞と結びつく動詞があり、その前置詞は本来の意味を失っています。warten auf den Busのaufは「上に」という意味ではなく、「～を待つ」の一部にすぎません。日本語では「バスを待つ」「講座に参加する」のように助詞で表すところを、ドイツ語では前置詞 + 決まった格で表します。しかも助詞と前置詞は対応しません。「バスを待つ」の「を」はauf + 4格に、「講座に参加する」の「に」はan + 3格になります。ですから動詞はいつも前置詞と格と一緒に覚えましょう：warten auf + 4格（対格）、denken an + 4格、träumen von + 3格（与格）、teilnehmen an + 3格、sich interessieren für + 4格（～に興味がある）、sich ärgern über + 4格（～に腹を立てる）。",
+          "格は前置詞と動詞で決まります。von、mit、bei、zuはいつも3格、fürはいつも4格です。3格も4格もとれる前置詞（an、auf、über、in）は、こうした組み合わせではwo（どこで）かwohin（どこへ）かを考えるのではなく、動詞と一緒に格を覚えます。動詞と結びつくaufとüberはほとんどいつも4格です（warten auf den Bus、sprechen über das Wetter）。anは動詞によって違い、denken anは4格、teilnehmen anは3格です。前置詞句はふつう文の中ほどの後ろ寄り、過去分詞、不定詞、分離動詞の前つづりの前に来ます：Wir nehmen morgen an einem Deutschkurs teil。",
+          "日本語から直訳すると間違えやすくなります。「バスを待つ」の「を」につられてIch warte den Busと前置詞を落としたり、「～について考える」からIch denke über dichと言ったりしがちです。人を思い浮かべるときはan dichが正しく、denken überは「～についてどう思うか（意見を持つ）」という意味です。「～を夢見る」につられて前置詞を落としたり、überを使ったりせず、vonを使います：Ich träume von einem eigenen Haus。一番よい方法は、まとまった表現のリストで覚えることです：auf den Bus warten、an den Urlaub denken、von einem Haus träumen。",
+          "対比の例文では、同じ動詞sich freuenが別の前置詞をとります。sich freuen aufは、これから来ることを楽しみにするという意味です：Die Kinder freuen sich schon auf Weihnachten。sich freuen überは、すでに起きたことや、もうあるものを喜ぶという意味です：Ana hat sich sehr über dein Geschenk gefreut。日本語でも「楽しみにする」と「喜ぶ」は別の言葉なので、aufは「楽しみにする」、überは「喜ぶ」と結びつけて覚えましょう。"
+        ],
+        "examples": [
+          {
+            "id": "b1-verbs-prepositions-1",
+            "text": "Ich warte seit einer Stunde auf den Bus.",
+            "translation": "もう1時間もバスを待っています。",
+            "focus": "auf",
+            "distractors": [
+              "für",
+              "an",
+              "nach"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-verbs-prepositions-2",
+            "text": "Denkst du noch an unseren Urlaub?",
+            "translation": "今でも私たちの休暇のことを考えたりする？",
+            "focus": "an",
+            "distractors": [
+              "auf",
+              "über",
+              "von"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-verbs-prepositions-3",
+            "text": "Die Kinder freuen sich schon auf Weihnachten.",
+            "translation": "子どもたちはもうクリスマスを楽しみにしています。",
+            "focus": "auf",
+            "distractors": [
+              "von",
+              "für",
+              "mit"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-verbs-prepositions-4",
+            "text": "Wir nehmen morgen an einem Deutschkurs teil.",
+            "translation": "私たちは明日、ドイツ語講座に参加します。",
+            "focus": "an",
+            "distractors": [
+              "in",
+              "auf",
+              "zu"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-verbs-prepositions-5",
+            "text": "Ich träume von einem eigenen Haus.",
+            "translation": "私は自分の家を持つことを夢見ています。",
+            "focus": "von",
+            "distractors": [
+              "über",
+              "auf",
+              "an"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-verbs-prepositions-6",
+            "text": "Ana hat sich sehr über dein Geschenk gefreut.",
+            "translation": "アナは君のプレゼントをとても喜んでいたよ。",
+            "focus": "über",
+            "distractors": [
+              "an",
+              "für",
+              "von"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "warten",
+          "denken",
+          "freuen",
+          "teilnehmen",
+          "träumen",
+          "auf",
+          "an",
+          "über",
+          "von"
+        ]
+      }
+    },
+    {
+      "row": 17,
+      "label": "代名副詞：darauf, daran, worauf, woran",
+      "lesson": {
+        "id": "b1-da-wo-compounds",
+        "level": "b1",
+        "title": "代名副詞：darauf, daran, worauf, woran",
+        "summary": "決まった前置詞をとる動詞が物を指すときは、前置詞 + 代名詞ではなくda(r) + 前置詞（darauf、daran）を使い、疑問文ではwo(r) + 前置詞（worauf、woran）を使います。",
+        "pattern": [
+          "da + 前置詞：damit, dafür, davon；dar + 母音：darauf, daran, darüber",
+          "疑問文ではwo(r) + 前置詞：womit, worauf, woran, worüber",
+          "人の場合：an ihn, auf sie；An wen? Auf wen?"
+        ],
+        "body": [
+          "動詞が決まった前置詞を必要とするとき（warten auf、denken an、sprechen über）、その物をくり返したくなければ、ドイツ語ではauf esやan esとは言いません。前置詞をdaにつなげて、darauf、daran、darüber、damit、dafür、davonのように1語にします。前置詞が母音で始まるときは、rを入れます：dar-auf、dar-an、dar-über。日本語では「それを楽しみにしている」「そのことを考えている」と言うところを、ドイツ語ではIch freue mich daraufと1語で表します。ふつうの前置詞でも同じです：Kannst du damit das Brot schneiden?（それでパンを切れる？）",
+          "物についての質問も同じように、wo(r) + 前置詞で作ります：Worauf wartet ihr? Woran denkst du? Worüber sprecht ihr? Womit schreibst du?のようになります。疑問詞が文頭に来て、すぐ後に動詞が来ます。日本語の「何を待っているの？」につられてWas wartet ihr?と言わないようにしましょう。くだけた話し言葉ではAuf was wartest du?も聞きますが、標準語や書き言葉ではworaufを使います。前置詞は動詞のときと同じままです：denken anならdaranとworan、warten aufならdaraufとworaufです。",
+          "代名副詞はふつう、置き換えた前置詞句と同じく、文の中ほどの後ろ寄りに置きます：Wir haben lange darüber gesprochen。強調するときは文頭にも置けます：Darauf freue ich mich。よくある間違いは前置詞の取り違え（daraufの代わりにdaran）なので、動詞がどの前置詞をとるか必ず確かめましょう。",
+          "対比の例文は人についての文で、da-とwo-の形は人には使いません。この場合は前置詞 + 代名詞のままです：Mein Bruder wohnt in Kanada. Ich denke oft an ihn.となります。疑問文はAn wen denkst du?やAuf wen wartest du?になります。物ならdaranとworan、人ならan ihnとan wen、と覚えましょう。"
+        ],
+        "examples": [
+          {
+            "id": "b1-da-wo-compounds-1",
+            "text": "Der Urlaub? Ich freue mich schon sehr darauf.",
+            "translation": "休暇ですか？もうとても楽しみにしています。",
+            "focus": "darauf",
+            "distractors": [
+              "davon",
+              "dafür",
+              "damit"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-da-wo-compounds-2",
+            "text": "Woran denkst du gerade?",
+            "translation": "今、何を考えているの？",
+            "focus": "Woran",
+            "distractors": [
+              "Worauf",
+              "Wovon",
+              "Womit"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-da-wo-compounds-3",
+            "text": "Worauf wartet ihr noch?",
+            "translation": "君たち、まだ何を待っているの？",
+            "focus": "Worauf",
+            "distractors": [
+              "Woran",
+              "Wofür",
+              "Worüber"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-da-wo-compounds-4",
+            "text": "Wir haben lange darüber gesprochen.",
+            "translation": "私たちはそのことについて長い間話しました。",
+            "focus": "darüber",
+            "distractors": [
+              "daran",
+              "darauf",
+              "damit"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-da-wo-compounds-5",
+            "text": "Hier ist ein Messer. Kannst du damit das Brot schneiden?",
+            "translation": "ここにナイフがあるよ。これでパンを切れる？",
+            "focus": "damit",
+            "distractors": [
+              "darauf",
+              "daran",
+              "davon"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-da-wo-compounds-6",
+            "text": "Mein Bruder wohnt in Kanada. Ich denke oft an ihn.",
+            "translation": "兄はカナダに住んでいます。私はよく兄のことを考えます。",
+            "focus": "an ihn",
+            "distractors": [
+              "an ihm",
+              "an er",
+              "woran"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "darauf",
+          "daran",
+          "darüber",
+          "damit",
+          "worauf",
+          "woran"
+        ]
+      }
+    },
+    {
+      "row": 18,
+      "label": "lassen（～してもらう、～させる、置いていく）",
+      "lesson": {
+        "id": "b1-lassen",
+        "level": "b1",
+        "title": "動詞lassen：～してもらう、～させる、置いていく",
+        "summary": "lassen + 不定詞は、だれか別の人に何かをしてもらうこと（Ich lasse mein Auto reparieren：車を修理してもらう）や、人に何かをさせること、許すことを表します。ほかの動詞がなければ、lassenは「置いていく」という意味です。",
+        "pattern": [
+          "lassen + ... + Infinitiv（文末）：Ich lasse mein Auto reparieren.",
+          "jemanden etwas tun lassen：Sie lassen mich allein reisen.",
+          "lassen = 置いていく：Ich lasse den Hund zu Hause."
+        ],
+        "body": [
+          "動詞lassenには主に三つの意味があります。一つ目は、別の人に何かをしてもらうことです。Ich lasse mein Auto reparierenは、話し手ではなく整備士が車を修理するという意味で、日本語の「車を修理してもらう」「修理に出す」に当たります。二つ目は「～させる、～するのを許す」です：Meine Eltern lassen mich nicht allein reisen（両親は私を一人で旅行させてくれません）。三つ目は、ほかの動詞がないときで、「置いていく、そのままにしておく」という意味です：Heute lasse ich den Hund zu Hause。",
+          "lassenは不規則動詞です：ich lasse、du lässt、er lässt、wir lassen、ihr lasst、sie lassen。命令形はlass!、lasst!、lassen Sie!です。最初の二つの意味では、lassenは話法の助動詞のようにふるまい、二つ目の動詞はzuの付かない不定詞として文末に来ます。何かをする人、してよい人は4格（対格）です（lassen mich）。体や服については、3格（与格）の再帰代名詞がよく付きます：Lässt du dir die Haare schneiden?のように言います。日本語の「髪を切ってもらう」は「もらう」で表しますが、ドイツ語ではlassen + 目的語 + 文末の不定詞です。",
+          "学習者は、修理工場が直すのにIch repariere mein Autoと言ったり、美容院に行くのにIch schneide mir die Haareと言ったりしがちです。日本語では「髪を切った」「車を直した」と言っても自分でしたとは限りませんが、ドイツ人は文字通りに、自分で直した、自分で切ったと受け取ります。ほかの人がする場合はlassenを使いましょう。Lass mich in Ruhe!（ほっといて！）やLass das!（やめて！）という表現も、日常会話でとてもよく使われます。",
+          "対比の例文にはlassenがありません。話し手が自分で作業するからです：Ich repariere mein Fahrrad selbst。selbst（自分で）という語がそれを強調しています。Ich lasse mein Fahrrad reparieren（ほかの人が修理する）とIch repariere mein Fahrrad selbst（話し手が自分で修理する）を比べてみましょう。"
+        ],
+        "examples": [
+          {
+            "id": "b1-lassen-1",
+            "text": "Ich lasse mein Auto in der Werkstatt reparieren.",
+            "translation": "車を整備工場で修理してもらっています。",
+            "focus": "lasse",
+            "distractors": [
+              "lässt",
+              "habe",
+              "bin"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-lassen-2",
+            "text": "Lässt du dir die Haare schneiden?",
+            "translation": "髪を切ってもらうの？",
+            "focus": "Lässt",
+            "distractors": [
+              "Lasst",
+              "Lasse",
+              "Hast"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-lassen-3",
+            "text": "Meine Eltern lassen mich nicht allein reisen.",
+            "translation": "両親は私を一人で旅行させてくれません。",
+            "focus": "lassen",
+            "distractors": [
+              "lässt",
+              "lasst",
+              "sind"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-lassen-4",
+            "text": "Lass mich in Ruhe!",
+            "translation": "ほっといて！",
+            "focus": "Lass",
+            "distractors": [
+              "Lässt",
+              "Lassen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-lassen-5",
+            "text": "Heute lasse ich den Hund zu Hause.",
+            "translation": "今日は犬を家に置いていきます。",
+            "focus": "lasse",
+            "distractors": [
+              "lässt",
+              "lassen",
+              "bleibe"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-lassen-6",
+            "text": "Ich repariere mein Fahrrad selbst.",
+            "translation": "自転車は自分で修理します。",
+            "focus": "repariere",
+            "distractors": [
+              "lasse",
+              "reparierst",
+              "reparieren"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "lassen"
+        ]
+      }
+    },
+    {
+      "row": 19,
+      "label": "男性弱変化名詞（der Junge, den Jungen, dem Kunden）",
+      "lesson": {
+        "id": "b1-n-declension",
+        "level": "b1",
+        "title": "男性弱変化名詞：der Junge, den Jungen, dem Kunden",
+        "summary": "一部の男性名詞は、単数1格（主格）以外のすべての格で-nまたは-enが付きます：der Junge、den Jungen、dem Jungen、des Jungen。",
+        "pattern": [
+          "der Junge – den Jungen – dem Jungen – des Jungen",
+          "der Student – den Studenten – dem Studenten – des Studenten",
+          "der Herr – den Herrn – dem Herrn – des Herrn"
+        ],
+        "body": [
+          "ほとんどの男性名詞は、単数の4格（対格）と3格（与格）では冠詞だけが変わり、2格（属格）では-sか-esが付きます：der Mann、den Mann、dem Mann、des Mannes。ところが、単数の4格、3格、2格で-nか-enが付く男性名詞のグループがあります。これを男性弱変化名詞（n-Deklination）と言います。日本語の名詞は格によって形が変わらず、格は助詞が表すので、この語尾は忘れやすいものです。でも、三つの格すべてで同じ語尾なので、覚えるのは難しくありません。",
+          "どんな名詞がこのグループに入るのでしょうか。第一に、人や動物を表す-eで終わる男性名詞です：der Junge、der Kunde、der Kollege、der Neffe、der Löwe、そして国籍を表すder Franzose、der Brite。第二に、人（といくつかの動物）を表す外来の男性名詞で、-ent、-ant、-ist、-at、-ogeで終わるものです：der Student、der Präsident、der Polizist、der Soldat、der Biologe。第三に、いくつかの短い名詞です：der Mensch、der Herr、der Nachbar、der Bauer。Herrは単数では-nだけが付きますが（den Herrn、dem Herrn）、複数はdie Herrenです。これらの名詞の複数形はすべて-nか-enで終わります：die Jungen、die Kunden、die Studenten。",
+          "いくつかの名詞は2格でさらに-sが付きます：der Name、den Namen、dem Namen、des Namens。der Gedankeとder Glaubeも同じです。手紙や宛名ではHerrnに注意しましょう。呼びかけはSehr geehrter Herr Müllerですが、Ich habe mit Herrn Müller gesprochenです。典型的な間違いはIch kenne den neuen Kollegeやmit dem Studentです。意味は通じますが、ドイツ人には間違いに聞こえます。",
+          "対比の例文では名詞が単数1格なので、語尾は付きません：Der Junge spielt im Garten。-nが付くのは、名詞がほかの格になったときだけです：Ich sehe den Jungen、Ich gebe dem Jungen den Ball。Die Verkäuferin hilft dem Kunden（店員がお客さんを手伝う）のように、日本語の「を」が3格になることもあるので、助詞ではなく動詞で格を判断しましょう。まず格を決めて、それから語尾を決めます。"
+        ],
+        "examples": [
+          {
+            "id": "b1-n-declension-1",
+            "text": "Kennst du den neuen Kollegen?",
+            "translation": "新しい同僚のこと、知ってる？",
+            "focus": "Kollegen",
+            "distractors": [
+              "Kollege",
+              "Kolleges",
+              "Kollegens"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-n-declension-2",
+            "text": "Die Verkäuferin hilft dem Kunden.",
+            "translation": "店員さんがお客さんを手伝っています。",
+            "focus": "Kunden",
+            "distractors": [
+              "Kunde",
+              "Kundes",
+              "Kundem"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-n-declension-3",
+            "text": "Ich habe gestern einen Studenten aus Zagreb kennengelernt.",
+            "translation": "昨日、ザグレブ出身の学生と知り合いました。",
+            "focus": "Studenten",
+            "distractors": [
+              "Student",
+              "Studentes",
+              "Studentem"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-n-declension-4",
+            "text": "Das ist das Fahrrad des Jungen.",
+            "translation": "それはその男の子の自転車です。",
+            "focus": "Jungen",
+            "distractors": [
+              "Junge",
+              "Junges",
+              "Jungens"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-n-declension-5",
+            "text": "Wir haben mit Herrn Müller gesprochen.",
+            "translation": "私たちはミュラーさんと話しました。",
+            "focus": "Herrn",
+            "distractors": [
+              "Herr",
+              "Herren",
+              "Herrem"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-n-declension-6",
+            "text": "Der Junge spielt im Garten.",
+            "translation": "男の子が庭で遊んでいます。",
+            "focus": "Junge",
+            "distractors": [
+              "Jungen",
+              "Junges",
+              "Jung"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "Junge",
+          "Kunde",
+          "Kollege",
+          "Student",
+          "Herr",
+          "Mensch"
+        ]
+      }
+    },
+    {
+      "row": 20,
+      "label": "形容詞の名詞化（der Deutsche, ein Deutscher, die Bekannte）",
+      "lesson": {
+        "id": "b1-adjective-nouns",
+        "level": "b1",
+        "title": "名詞化した形容詞：der Deutsche, ein Deutscher, die Bekannte",
+        "summary": "形容詞や分詞の中には、名詞として使われるもの（der Kranke、die Bekannte、die Erwachsenen）があります。名詞なので大文字で書きますが、前の冠詞に応じて形容詞の語尾が付きます。",
+        "pattern": [
+          "der Deutsche / ein Deutscher；die Deutsche / eine Deutsche",
+          "die Deutschen / Deutsche（無冠詞）",
+          "dem Bekannten, einem Bekannten, mit Bekannten"
+        ],
+        "body": [
+          "形容詞や分詞は、人を表す名詞になることがあります：deutsch（ドイツの）からder Deutsche（ドイツ人の男性）、krank（病気の）からder Kranke（病人の男性）、bekannt（知られた）からder Bekannteとdie Bekannte（知り合い）、verwandt（親戚の）からder Verwandte（親戚）、erwachsen（大人の）からder Erwachsene（大人）ができます。日本語では「病人」「知り合い」のような1語の名詞に訳せますが、ドイツ語では名詞になっても形容詞の語尾が残ります。名詞になったので大文字で書きます。男性形は男性を、女性形は女性を表し、中性形は抽象的なものを表します：das Gute（よいこと）、das Neue（新しいこと）。",
+          "語尾は、名詞の前に置く形容詞と同じです。定冠詞と一緒なら：der Deutsche、die Deutsche、den Deutschen、dem Deutschen、複数die Deutschen。不定冠詞と一緒なら：ein Deutscher、eine Deutsche、einen Deutschen、einem Deutschen。冠詞がなければ：Deutscher、Deutsche、複数Deutsche。ですから同じ語でも形が変わります：Er ist Deutscherですが、Er ist der Deutsche aus dem Kursです。alleの後では語尾が-enになります：alle Erwachsenen。",
+          "一番多い間違いは、冠詞に関係なく同じ語尾を使うことです。たとえばein Deutscherの代わりにein Deutsche、eine Bekannteの代わりにeine Bekannterと言ってしまいます。頭の中で名詞を補うと役に立ちます：ein deutscher Mann、eine bekannte Frau、einem verwandten Menschen。名詞を省いても語尾は同じです。der Beamte（公務員）も同じように変化します：ein Beamter。女性形のdie Beamtinは例外で、-inで終わります。",
+          "対比の例文では、krankは名詞Mannの前に置かれたふつうの形容詞なので、小文字で書きます：Der kranke Mann wartet beim Arzt。名詞がなくなると形容詞が名詞になり、大文字になります：Der Kranke wartet beim Arzt。語尾はどちらも同じで、変わるのは大文字かどうかだけです。"
+        ],
+        "examples": [
+          {
+            "id": "b1-adjective-nouns-1",
+            "text": "Im Zug habe ich einen Deutschen kennengelernt.",
+            "translation": "電車の中で、ドイツ人（男性）と知り合いました。",
+            "focus": "Deutschen",
+            "distractors": [
+              "Deutscher",
+              "Deutsche",
+              "Deutsches"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-adjective-nouns-2",
+            "text": "Der Kranke muss im Bett bleiben.",
+            "translation": "患者さんはベッドで安静にしていなければなりません。",
+            "focus": "Kranke",
+            "distractors": [
+              "Kranker",
+              "Kranken",
+              "Krankes"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-adjective-nouns-3",
+            "text": "Ivana ist eine Bekannte von mir.",
+            "translation": "イヴァナは私の知り合いです。",
+            "focus": "Bekannte",
+            "distractors": [
+              "Bekannter",
+              "Bekannten",
+              "Bekanntes"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-adjective-nouns-4",
+            "text": "Ich habe gestern mit einem Verwandten telefoniert.",
+            "translation": "昨日、親戚の一人と電話で話しました。",
+            "focus": "Verwandten",
+            "distractors": [
+              "Verwandter",
+              "Verwandte",
+              "Verwandtem"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-adjective-nouns-5",
+            "text": "Alle Erwachsenen zahlen zehn Euro.",
+            "translation": "大人は全員10ユーロです。",
+            "focus": "Erwachsenen",
+            "distractors": [
+              "Erwachsene",
+              "Erwachsener",
+              "Erwachsenes"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-adjective-nouns-6",
+            "text": "Der kranke Mann wartet beim Arzt.",
+            "translation": "病気の男性が診療所で待っています。",
+            "focus": "kranke",
+            "distractors": [
+              "Kranke",
+              "kranken",
+              "kranker"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "Deutsche",
+          "Kranke",
+          "Bekannte",
+          "Verwandte",
+          "Erwachsene"
+        ]
+      }
+    },
+    {
+      "row": 21,
+      "label": "je ... desto/umso（～すればするほど）",
+      "lesson": {
+        "id": "b1-je-desto",
+        "level": "b1",
+        "title": "je ... desto/umso：～すればするほど、ますます～",
+        "summary": "je ... desto（またはumso）は二つの変化を結びつけます。一方が増えると、もう一方も増えたり減ったりします。日本語の「～すればするほど～」に当たり、前半にも後半にも比較級を使います。",
+        "pattern": [
+          "Je + Komparativ（比較級）+ ... + Verb（文末）,",
+          "desto/umso + Komparativ + Verb + Subjekt ...",
+          "Je mehr du übst, desto besser sprichst du."
+        ],
+        "body": [
+          "je ... destoの構文は、二つのことが一緒に変化することを表します：Je mehr du übst, desto besser sprichst du（練習すればするほど、上手に話せるようになる）。日本語では「すればするほど」と動詞をくり返しますが、ドイツ語では前半にも後半にも比較級（Komparativ：mehr、besserなど）を使います。destoの代わりにumsoも使え、意味は同じです。",
+          "語順に注意しましょう。jeで始まる前半は副文です。比較級（とそれに付く語）はjeのすぐ後に来て、動詞は最後に来ます：je mehr du übst、je länger ich in Berlin lebe。後半は主文で、destoかumsoと比較級が1番目の位置を占め、すぐに動詞が来て、その後に主語が来ます：desto besser sprichst du、umso ruhiger ist er。学習者はよくdesto besser du sprichstと言ったり、前半で動詞を2番目に置いたり（je mehr übst du）しますが、どちらも誤りです。",
+          "比較級はふつうどおりに作ります：mehr、weniger、besser、älter、früher、teurer（teuerはeが一つ落ちます）、höher（hochはcが落ちます）。比較級は名詞と一緒にも使えます：desto weniger Verkehr。前半にも後半にも比較級があることを確かめましょう。原級や最上級ではいけません。",
+          "対比の例文には連動した変化はなく、ふつうの条件があるだけです：Wenn ich viel übe, spreche ich besser（たくさん練習すれば、上手に話せる）。この文は、練習が1時間増えるごとにさらに上達する、とは言っていません。jeは比較級とだけ使い、後半にはいつもdestoかumsoが必要です。一方、wennはどんな条件にも使えます。"
+        ],
+        "examples": [
+          {
+            "id": "b1-je-desto-1",
+            "text": "Je mehr du übst, desto besser sprichst du.",
+            "translation": "練習すればするほど、上手に話せるようになるよ。",
+            "focus": "desto",
+            "distractors": [
+              "dann",
+              "so",
+              "als"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-je-desto-2",
+            "text": "Je älter er wird, umso ruhiger ist er.",
+            "translation": "彼は年をとればとるほど、穏やかになります。",
+            "focus": "umso",
+            "distractors": [
+              "als",
+              "dann",
+              "wie"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-je-desto-3",
+            "text": "Je früher wir losfahren, desto weniger Verkehr gibt es.",
+            "translation": "早く出発すればするほど、渋滞は少なくなります。",
+            "focus": "Je",
+            "distractors": [
+              "Wenn",
+              "Als",
+              "Wie"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-je-desto-4",
+            "text": "Je länger ich in Berlin lebe, desto besser gefällt mir die Stadt.",
+            "translation": "ベルリンに長く住めば住むほど、この街が好きになります。",
+            "focus": "besser",
+            "distractors": [
+              "gut",
+              "am besten",
+              "gute"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-je-desto-5",
+            "text": "Je teurer das Hotel ist, desto höher sind die Erwartungen.",
+            "translation": "ホテルが高ければ高いほど、期待も高くなります。",
+            "focus": "teurer",
+            "distractors": [
+              "teuer",
+              "teuerste",
+              "am teuersten"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-je-desto-6",
+            "text": "Wenn ich viel übe, spreche ich besser.",
+            "translation": "たくさん練習すれば、上手に話せます。",
+            "focus": "Wenn",
+            "distractors": [
+              "Je",
+              "Als",
+              "Desto"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "je",
+          "desto",
+          "umso"
+        ]
+      }
+    },
+    {
+      "row": 22,
+      "label": "nicht brauchen ... zu（～しなくてよい）とnur brauchen ... zu",
+      "lesson": {
+        "id": "b1-brauchen-zu",
+        "level": "b1",
+        "title": "nicht brauchen ... zuとnur brauchen ... zu：～しなくてよい、～するだけでよい",
+        "summary": "nicht brauchen + zu + 不定詞は「～する必要はない、～しなくてよい」、nur brauchen + zuは「～するだけでよい」という意味です。nicht müssen、nur müssenの代わりに使えます。",
+        "pattern": [
+          "nicht/kein ... brauchen + zu + Infinitiv = ～しなくてよい",
+          "nur ... brauchen + zu + Infinitiv = ～するだけでよい",
+          "Du brauchst nicht zu kommen. = Du musst nicht kommen."
+        ],
+        "body": [
+          "何かが必要ないとき、ドイツ語ではnicht müssenまたはnicht brauchen zuを使います：Du brauchst morgen nicht zu kommenはDu musst morgen nicht kommenと同じで、「明日は来なくていいよ」という意味です。nurを使うと「～するだけでいい」になります：Du brauchst mich nur anzurufen（電話してくれるだけでいいよ）。nicht、kein、nurやそれに似た語（erst、bloß、kaum）がないと、標準ドイツ語ではこの構文は使いません。義務を表すときはmüssenを使います：Du musst kommen。",
+          "brauchenは規則動詞で（ich brauche、du brauchst、er braucht、wir brauchen、ihr braucht）、二つ目の動詞はzu不定詞として文末に来ます。分離動詞では、zuが前つづりと動詞の間に入ります：anzurufen、mitzubringen、aufzuräumen。否定にはkeinも使えます：Ihr braucht keine Angst zu haben。注意：müssenの後には決してzuを付けませんが（Du musst nicht kommen）、この意味のbrauchenには付けます。",
+          "話し言葉ではzuを省くことがよくあり（Du brauchst nicht kommen）、brauchenが話法の助動詞のように聞こえます。書き言葉や標準ドイツ語ではzuを残しましょう。よくある間違いは二つの動詞を混ぜることです：Du musst nicht zu kommen。musstはzuなし、brauchstはzu付き、とセットで覚えましょう。また、müssen + nichtは「～しなくてよい」という意味で、「～してはいけない」ではありません。禁止にはnicht dürfenを使います。",
+          "対比の例文では、brauchenは「何かを必要とする」という基本の意味で、4格（対格）の名詞が続き、zuも不定詞もありません：Ich brauche einen neuen Laptop。この意味ならnichtやnurのない肯定文でも使えますが、zuを伴うbrauchenには否定かnurが必要です。"
+        ],
+        "examples": [
+          {
+            "id": "b1-brauchen-zu-1",
+            "text": "Du brauchst morgen nicht zu kommen.",
+            "translation": "明日は来なくていいよ。",
+            "focus": "brauchst",
+            "distractors": [
+              "musst",
+              "brauchen",
+              "braucht"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-brauchen-zu-2",
+            "text": "Ihr braucht keine Angst zu haben.",
+            "translation": "君たちは怖がらなくていいよ。",
+            "focus": "zu",
+            "distractors": [
+              "um",
+              "zum",
+              "für"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-brauchen-zu-3",
+            "text": "Sie brauchen hier nur zu unterschreiben.",
+            "translation": "こちらにサインしていただくだけで結構です。（丁寧な言い方）",
+            "focus": "brauchen",
+            "distractors": [
+              "müssen",
+              "brauchst",
+              "sollen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-brauchen-zu-4",
+            "text": "Du brauchst mich nur anzurufen.",
+            "translation": "電話してくれるだけでいいよ。",
+            "focus": "anzurufen",
+            "distractors": [
+              "zu anrufen",
+              "angerufen",
+              "anrufst"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-brauchen-zu-5",
+            "text": "Wir brauchen heute nicht zu arbeiten.",
+            "translation": "私たちは今日、働かなくていいです。",
+            "focus": "brauchen",
+            "distractors": [
+              "müssen",
+              "braucht",
+              "brauche"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-brauchen-zu-6",
+            "text": "Ich brauche einen neuen Laptop.",
+            "translation": "新しいノートパソコンが必要です。",
+            "focus": "brauche",
+            "distractors": [
+              "brauchst",
+              "muss",
+              "brauchen"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "brauchen",
+          "zu",
+          "nicht",
+          "nur"
+        ]
+      }
+    },
+    {
+      "row": 23,
+      "label": "否定の後のsondernとaber",
+      "lesson": {
+        "id": "b1-sondern-aber",
+        "level": "b1",
+        "title": "否定の後で：sondernかaberか",
+        "summary": "nichtやkeinの後で、sondernは否定したものを訂正し（AではなくB）、aberは否定にもかかわらず成り立つことを付け加えます（Aではないが、それでもB）。",
+        "pattern": [
+          "nicht/kein ..., sondern ... = ～ではなく、～",
+          "nicht/kein ..., aber ... = ～ではないが、～",
+          "sondern, aber：後ろの語順を変えない"
+        ],
+        "body": [
+          "日本語でも「～ではなく～」と「～ではないが～」は別の言い方ですが、ドイツ語ではこれをsondernとaberで区別します。sondernは否定（nicht、kein、nie）の後にだけ使い、否定した部分を別のものに置き換えます：Das ist kein Tee, sondern Kaffee（これはお茶ではなく、コーヒーです）。Marko kommt nicht heute, sondern morgen（マルコは今日ではなく、明日来ます）。sondernの後に来るものが、否定されたものの代わりになります。",
+          "aberは訂正せず、対立することを付け加えます。前の文はそのまま正しく、後の文がそれに反する内容になります。簡単な見分け方：「～ではなく、（その代わりに）～」と言えるならsondern、「～ではないが」「～けれど」しか合わないならaberです。aberは「しかし、でも」と覚えることが多いので、何にでもaberを使ってDas ist kein Tee, aber Kaffeeと言ってしまいがちですが、これは誤りです。",
+          "接続詞としてのsondernとaberは、undやoderと同じく文の前に立つので、後ろの語順を変えません：..., aber ich bin glücklich。aberは文の中に入ることもできますが（Ich bin aber glücklich：でも私は幸せです）、sondernはできません。主語が同じなら省略できます：Wir fahren nicht mit dem Auto, sondern nehmen den Zug。くり返しになる部分をすべて省くこともよくあります：Sie wohnt nicht in Zagreb, sondern in Split。sondernとaberの前には必ずコンマを打ちます。nicht nur ..., sondern auchは別のレッスンで扱います。",
+          "対比の例文では何も訂正していないので、aberを使います：Ich habe nicht viel Geld, aber ich bin glücklich（お金はあまりないけれど、幸せです）。お金と幸せは置き換え合う関係ではなく、どちらの文も正しいので、ここでsondernを使うと誤りです。"
+        ],
+        "examples": [
+          {
+            "id": "b1-sondern-aber-1",
+            "text": "Das ist kein Tee, sondern Kaffee.",
+            "translation": "これはお茶ではなく、コーヒーです。",
+            "focus": "sondern",
+            "distractors": [
+              "aber",
+              "oder",
+              "denn"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-sondern-aber-2",
+            "text": "Marko kommt nicht heute, sondern morgen.",
+            "translation": "マルコは今日ではなく、明日来ます。",
+            "focus": "sondern",
+            "distractors": [
+              "denn",
+              "und",
+              "oder"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-sondern-aber-3",
+            "text": "Wir fahren nicht mit dem Auto, sondern nehmen den Zug.",
+            "translation": "私たちは車ではなく、電車で行きます。",
+            "focus": "sondern",
+            "distractors": [
+              "aber",
+              "denn",
+              "oder"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-sondern-aber-4",
+            "text": "Ich trinke keinen Alkohol, sondern nur Wasser.",
+            "translation": "私はお酒は飲まず、水だけを飲みます。",
+            "focus": "sondern",
+            "distractors": [
+              "aber",
+              "denn",
+              "als"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-sondern-aber-5",
+            "text": "Sie wohnt nicht in Zagreb, sondern in Split.",
+            "translation": "彼女はザグレブではなく、スプリトに住んでいます。",
+            "focus": "sondern",
+            "distractors": [
+              "aber",
+              "oder",
+              "als"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-sondern-aber-6",
+            "text": "Ich habe nicht viel Geld, aber ich bin glücklich.",
+            "translation": "お金はあまりないけれど、私は幸せです。",
+            "focus": "aber",
+            "distractors": [
+              "sondern",
+              "als",
+              "wie"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "sondern",
+          "aber"
+        ]
+      }
+    },
+    {
+      "row": 24,
+      "label": "indem（～することによって）とsodass / so ..., dass（結果）",
+      "lesson": {
+        "id": "b1-indem-sodass",
+        "level": "b1",
+        "title": "indem（～することによって）とsodass / so ..., dass（結果）",
+        "summary": "indemは、何かをどうやって達成するかを表します（～することによって）。sodassとso ..., dassは、何かの結果を表します（その結果～、とても～なので～）。どちらも副文を導き、動詞は最後に来ます。",
+        "pattern": [
+          "..., indem + Subjekt + ... + Verb（文末）",
+          "..., sodass + Subjekt + ... + Verb（文末）",
+          "so + Adjektiv ..., dass + ... + Verb（文末）"
+        ],
+        "body": [
+          "indemは「どうやって、どんな方法で」という問いに答えます：Man lernt eine Sprache am besten, indem man viel spricht（言葉を学ぶ一番よい方法は、たくさん話すことです）。日本語では「たくさん話すことで」と短く言えますが、ドイツ語ではindemの後に主語と動詞のそろった文が必要です。二つの文の主語はふつう同じです。indemは従属接続詞なので動詞は最後に来て、現在完了形では助動詞が一番最後になります：indem er jeden Tag Podcasts gehört hat。",
+          "sodass（so dassとも書きます）は結果を表します：Es hat stark geregnet, sodass das Spiel abgesagt wurde（雨が激しく降ったので、試合は中止になりました）。sodassの文はいつも主文の後に来ます。どれほど強かったかを強調したいときは、主文の形容詞や副詞の前にsoを置き、dassで副文を始めます：Der Kaffee war so heiß, dass ich ihn nicht trinken konnte（コーヒーがあまりに熱くて、飲めなかった）。",
+          "典型的な間違いは、方法を述べるのにindemの代わりにweilを使うことと、soの代わりにsehrを使うことです。Der Kaffee war sehr heiß, dass ...は誤りで、dassにはsoが必要です。日本語では「とても熱くて」と言うのでsehrを使いたくなりますが、ここは必ずsoです。どちらの副文でも動詞は最後に来ます：dass ich sofort eingeschlafen bin。",
+          "対比の例文にはdamitがあり、これは結果ではなく目的を表します：Sprich bitte lauter, damit dich alle hören（みんなに聞こえるように、もっと大きな声で話して）。日本語の「～ように」が目的、「その結果～」が結果を表すのと同じ区別です。damitはだれかが達成したいことを、sodassは実際に結果として起きたことを表します。Er sprach laut, damit ihn alle hörten（みんなに聞こえるように大きな声で話した）とEr sprach laut, sodass ihn alle hörten（大きな声で話したので、みんなに聞こえた）を比べてみましょう。"
+        ],
+        "examples": [
+          {
+            "id": "b1-indem-sodass-1",
+            "text": "Man lernt eine Sprache am besten, indem man viel spricht.",
+            "translation": "言葉を学ぶ一番よい方法は、たくさん話すことです。",
+            "focus": "indem",
+            "distractors": [
+              "ohne",
+              "um",
+              "als"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-indem-sodass-2",
+            "text": "Er hat sein Deutsch verbessert, indem er jeden Tag Podcasts gehört hat.",
+            "translation": "彼は毎日ポッドキャストを聞くことで、ドイツ語を上達させました。",
+            "focus": "indem",
+            "distractors": [
+              "um",
+              "ohne",
+              "statt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-indem-sodass-3",
+            "text": "Es hat stark geregnet, sodass das Spiel abgesagt wurde.",
+            "translation": "雨が激しく降ったので、試合は中止になりました。",
+            "focus": "sodass",
+            "distractors": [
+              "indem",
+              "um",
+              "ohne"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-indem-sodass-4",
+            "text": "Der Kaffee war so heiß, dass ich ihn nicht trinken konnte.",
+            "translation": "コーヒーがあまりに熱くて、飲めませんでした。",
+            "focus": "so",
+            "distractors": [
+              "zu",
+              "sehr",
+              "als"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-indem-sodass-5",
+            "text": "Ich war so müde, dass ich sofort eingeschlafen bin.",
+            "translation": "とても疲れていたので、すぐに寝てしまいました。",
+            "focus": "dass",
+            "distractors": [
+              "damit",
+              "als",
+              "indem"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-indem-sodass-6",
+            "text": "Sprich bitte lauter, damit dich alle hören.",
+            "translation": "みんなに聞こえるように、もっと大きな声で話して。",
+            "focus": "damit",
+            "distractors": [
+              "indem",
+              "ohne",
+              "um"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "indem",
+          "sodass",
+          "so",
+          "dass"
+        ]
+      }
+    },
+    {
+      "row": 25,
+      "label": "相互的なsichとeinander（Wir treffen uns. Sie helfen einander.）",
+      "lesson": {
+        "id": "b1-reciprocal",
+        "level": "b1",
+        "title": "「お互いに」：sichとeinander（Wir treffen uns. Sie helfen einander.）",
+        "summary": "二人以上がお互いに何かをするとき、ドイツ語では複数の再帰代名詞（uns、euch、sich）か、einanderという語を使います。日本語の「お互いに」「～し合う」に当たります。",
+        "pattern": [
+          "wir ... uns / ihr ... euch / sie ... sich：Wir treffen uns.",
+          "einander = お互いに：Sie helfen einander.",
+          "前置詞 + einander：miteinander, voneinander, aufeinander"
+        ],
+        "body": [
+          "相互的な行為とは、主語に含まれる人たちがお互いに何かをすることです：Ana und Marko kennen sich（アナとマルコは知り合いです）。ドイツ語ではこれを複数の再帰代名詞で表します。wirにはuns、ihrにはeuch、sieとSieにはsichです。日本語では「毎週金曜日に会う」のように「お互いに」を言わないことが多いですが、ドイツ語では代名詞が必要です：Wir treffen uns。Wir treffenだけでは文になりません。代名詞は主語に合わせます：Wir treffen uns、Habt ihr euch gestritten?",
+          "再帰代名詞の代わりにeinander（お互いに）も使えます。einanderは変化せず、どの人称でも同じ形です：Die Geschwister helfen einander。少し改まった響きがあるので、話し言葉ではsichやunsのほうがよく使われます。ただし、動詞が前置詞をとるときはeinanderを使い、前置詞とつなげて1語にします：miteinander sprechen（話し合う）、voneinander lernen（お互いに学び合う）、sich aufeinander verlassen（お互いを頼りにする）。前置詞はeinanderの前にくっつきます。",
+          "注意：sich einanderは誤りです。sichかeinanderのどちらか一方を使います。同じように、「お互いに」と言いたいときはmit unsではなくmiteinanderと言います：Wir haben lange miteinander gesprochen。複数では、sichが「自分自身を」と「お互いを」の両方の意味になることがあります（Sie waschen sich）。お互いの行為であることをはっきりさせたいときは、einanderを使うか、gegenseitig（相互に）を加えます。",
+          "対比の例文では主語が一人なので、sichは相互的ではなく、ふつうの再帰代名詞です：Luka freut sich auf die Ferien。動詞sich freuenにはいつも再帰代名詞が付き、ここでeinanderは使えません。「お互いに」の意味になるのは、主語に少なくとも二人が含まれるときだけです。"
+        ],
+        "examples": [
+          {
+            "id": "b1-reciprocal-1",
+            "text": "Wir treffen uns jeden Freitag im Café.",
+            "translation": "私たちは毎週金曜日にカフェで会っています。",
+            "focus": "uns",
+            "distractors": [
+              "sich",
+              "euch",
+              "unser"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-reciprocal-2",
+            "text": "Ana und Marko kennen sich seit der Schule.",
+            "translation": "アナとマルコは学校の頃からの知り合いです。",
+            "focus": "sich",
+            "distractors": [
+              "uns",
+              "euch",
+              "ihnen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-reciprocal-3",
+            "text": "Die Geschwister helfen einander bei den Hausaufgaben.",
+            "translation": "きょうだいは宿題をお互いに手伝い合っています。",
+            "focus": "einander",
+            "distractors": [
+              "sich einander",
+              "aufeinander",
+              "voneinander"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-reciprocal-4",
+            "text": "Wir haben lange miteinander gesprochen.",
+            "translation": "私たちは長い間、話し合いました。",
+            "focus": "miteinander",
+            "distractors": [
+              "mit sich",
+              "aufeinander"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-reciprocal-5",
+            "text": "Habt ihr euch gestern gestritten?",
+            "translation": "君たち、昨日けんかしたの？（相手が複数）",
+            "focus": "euch",
+            "distractors": [
+              "sich",
+              "uns",
+              "einander"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-reciprocal-6",
+            "text": "Luka freut sich auf die Ferien.",
+            "translation": "ルカは休みを楽しみにしています。",
+            "focus": "sich",
+            "distractors": [
+              "einander",
+              "ihn",
+              "mich"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "sich",
+          "einander",
+          "miteinander"
+        ]
+      }
+    },
+    {
+      "row": 26,
+      "label": "ohne ... zu（～せずに）と(an)statt ... zu（～する代わりに）",
+      "lesson": {
+        "id": "b1-statt-ohne-zu",
+        "level": "b1",
+        "title": "ohne ... zuと(an)statt ... zu：～せずに、～する代わりに",
+        "summary": "ohne ... zuは「～しないで、～せずに」（Er ging, ohne sich zu verabschieden）、(an)statt ... zuは「～する代わりに」（Statt zu lernen, hat er gespielt）という意味です。どちらもzu不定詞が最後に来ます。",
+        "pattern": [
+          "..., ohne + ... + zu + Infinitiv = ～せずに",
+          "(An)statt + ... + zu + Infinitiv, ... = ～する代わりに",
+          "ohne dass / statt dass + 副文（主語が違うとき）"
+        ],
+        "body": [
+          "ohne ... zuは、期待されていたことが起こらなかったことを表します：Er ist gegangen, ohne sich zu verabschieden（彼はさよならも言わずに帰ってしまいました）。anstatt ... zu、短くしたstatt ... zuは、期待されていたことの代わりに別のことをしたことを表します：Statt zu lernen, hat Jonas den ganzen Abend gespielt（ヨナスは勉強する代わりに、一晩中遊んでいました）。anstattとstattは同じ意味で、stattのほうが短く、よく使われます。日本語では「～せずに」「～する代わりに」を動詞に付けますが、ドイツ語ではzu不定詞を使います。",
+          "構造はum ... zuと同じです。ohneやstattがまとまりを始め、ほかの語が真ん中に入り、zu不定詞が最後に来ます。分離動詞では、zuが動詞の中に入ります：ohne den Fernseher auszuschalten。このまとまりには独自の主語がなく、主文の主語がその動作をします。主文の後にも前にも置けます。前に来るときは1番目の位置を占めるので、コンマのすぐ後に動詞が来ます：Anstatt den Bus zu nehmen, gehen wir zu Fuß。",
+          "学習者はzuを忘れたり（ohne sich verabschiedenは誤り）、目的語を不定詞の後に置いたりしがちです。正しい語順はohne + 目的語 + zu + 不定詞で、ohne Fehler zu machenです。ohne zu machen Fehlerではありません。「間違いをせずに」と同じく目的語が先、動詞が最後なので、日本語の語順で考えれば正しくなります。また、ohne + ただの名詞は、4格（対格）をとる前置詞にすぎません：ohne Fehler、ohne meinen Bruder。",
+          "対比の例文では、二つの文の主語が違います。イヴァナが部屋を出て、だれもそれに気づかなかった、という文です。この場合はzu不定詞を使えず、ohne dass（またはstatt dass）で始まり動詞が最後に来る副文が必要です：Ivana hat das Zimmer verlassen, ohne dass es jemand bemerkt hat。日本語では「だれにも気づかれずに」と受け身にすれば「～ずに」で言えますが、ドイツ語では気づく人（jemand）とイヴァナが別の主語なので、ohne ... zuは使えません。いつも主語を確かめましょう。"
+        ],
+        "examples": [
+          {
+            "id": "b1-statt-ohne-zu-1",
+            "text": "Er ist gegangen, ohne sich zu verabschieden.",
+            "translation": "彼はさよならも言わずに帰ってしまいました。",
+            "focus": "ohne",
+            "distractors": [
+              "damit",
+              "dass",
+              "sondern"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-statt-ohne-zu-2",
+            "text": "Statt zu lernen, hat Jonas den ganzen Abend gespielt.",
+            "translation": "ヨナスは勉強する代わりに、一晩中遊んでいました。",
+            "focus": "Statt",
+            "distractors": [
+              "Damit",
+              "Sondern",
+              "Dass"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-statt-ohne-zu-3",
+            "text": "Sie hat den Vertrag unterschrieben, ohne ihn zu lesen.",
+            "translation": "彼女は契約書を読まずにサインしました。",
+            "focus": "zu",
+            "distractors": [
+              "um",
+              "für",
+              "zum"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-statt-ohne-zu-4",
+            "text": "Anstatt den Bus zu nehmen, gehen wir zu Fuß.",
+            "translation": "バスに乗る代わりに、私たちは歩いて行きます。",
+            "focus": "Anstatt",
+            "distractors": [
+              "Damit",
+              "Dass",
+              "Sondern"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-statt-ohne-zu-5",
+            "text": "Man kann keine Sprache lernen, ohne Fehler zu machen.",
+            "translation": "間違いをせずに言葉を学ぶことはできません。",
+            "focus": "zu",
+            "distractors": [
+              "um",
+              "zum",
+              "für"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-statt-ohne-zu-6",
+            "text": "Er ist eingeschlafen, ohne den Fernseher auszuschalten.",
+            "translation": "彼はテレビを消さずに寝てしまいました。",
+            "focus": "auszuschalten",
+            "distractors": [
+              "zu ausschalten",
+              "ausschalten",
+              "ausgeschaltet"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-statt-ohne-zu-7",
+            "text": "Ivana hat das Zimmer verlassen, ohne dass es jemand bemerkt hat.",
+            "translation": "イヴァナはだれにも気づかれずに部屋を出ました。",
+            "focus": "dass",
+            "distractors": [
+              "zu",
+              "um",
+              "damit"
+            ],
+            "contrast": true,
+            "kinds": [
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "ohne",
+          "statt",
+          "anstatt",
+          "zu"
+        ]
+      }
+    }
+  ]
+}

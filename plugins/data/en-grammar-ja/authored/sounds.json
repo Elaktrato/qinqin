@@ -1,0 +1,1162 @@
+{
+  "level": {
+    "id": "sounds"
+  },
+  "rows": [
+    {
+      "row": 1,
+      "label": "英語を読む：つづりとIPA",
+      "lesson": {
+        "id": "sounds-reading-ipa",
+        "level": "sounds",
+        "tags": [
+          "pronunciation"
+        ],
+        "title": "英語を読む：つづりと発音記号（IPA）",
+        "summary": "英語のつづりは、発音をそのまま表さないことがよくあります。though、through、coughはまったく違う音です。そのため、このアプリの発音レッスンでは、どの例文にもイギリス英語の発音をIPA（国際音声記号）で2本のスラッシュの間に示します。ːは長い母音、ˈは強く読む音節の前に付く記号です。",
+        "pattern": [
+          "though /ðəʊ/、through /θɹuː/、cough /kɒf/：同じつづりでも、音はまったく違う",
+          "ː＝長い母音：sheep /ʃiːp/。ˈは強勢のある音節の前に付く：mother /ˈmʌðə/",
+          "注意したい記号：æ ʌ ɒ ə ɜː θ ð ŋ w ɹ。アメリカ英語の発音にはUSのラベルが付く"
+        ],
+        "body": [
+          "日本語では、かなで書かれた言葉なら、初めて見る言葉でもほぼそのとおりに読めます。英語ではそうはいきません。英語のつづりは500年以上前の発音を映していて、その後に発音が大きく変わったからです。oughという文字の並びは、though（～だけれど）では/əʊ/、through（～を通って）では/uː/、cough（せき）では/ɒf/、enough（十分な）では/ʌf/と読みます。逆に、一つの音がいろいろなつづりで書かれます。/ʌ/はcup（カップ）にも、mother（母）にも、country（国）にも入っています。新しい単語は、つづりに頼らず、発音もいっしょに覚えましょう。カタカナで発音を覚えるのもおすすめしません。カタカナでは英語の音の多くを区別できないからです。",
+          "そこで、このアプリの発音レッスンでは、どの例文にもIPA（国際音声記号）で発音を示します。書き方はアプリの辞書と同じで、2本のスラッシュの間に書きます。示すのはイギリスの標準的な発音です（RP、Received Pronunciationと呼ばれることが多い、イングランド南部の中立的な発音）。いつも使う記号が2つあります。ːは母音を長くします。ship（船）/ʃɪp/は短いi、sheep（羊）/ʃiːp/は長いiです。日本語の「ー」に似ていますが、英語では長さと同時に音色も変わります。上の小さな縦線ˈは、強勢（強く読む部分）のある音節の前に付きます。mother /ˈmʌðə/は前を強く、weekend（週末）/ˌwiːkˈɛnd/はイギリス英語では後ろを強く読みます。下の縦線ˌは第2強勢を表します。1音節の短い単語には、文の中で強く読まれるときにだけˈが付くのがふつうです。",
+          "ほかにも、初めて見る記号がいくつかあります。/æ/は「エ」と「ア」の中間のような、口を大きく開けた音で、cat（猫）/kæt/の母音です。/ʌ/は短く暗い「ア」で、cup /kʌp/の母音です。/ɒ/は口を縦に大きく開けた短い「オ」で、hot（暑い）/hɒt/の母音です。/ə/はシュワーと呼ばれる弱くあいまいな音で、口の力を抜いて軽く出します。英語でいちばん多い母音です。/ɜː/は唇を丸めずに出す長いあいまいな音で、bird（鳥）/bɜːd/の母音です。/θ/と/ð/は舌先を歯の間に置いて出す2つのthの音で、think（考える）/θɪŋk/、this（これ）/ðɪs/に入っています。/ŋ/は「銀行」の「ん」の音で、sing（歌う）のように語末に来ても、後ろにgの音を付けません。/w/は日本語の「ワ」よりしっかり唇を丸めて出す音です。/ɹ/は英語のrで、ラ行のように舌先を歯ぐきに当てません。これらの音の多くには、このレベルにそれぞれのレッスンがあります。",
+          "アメリカ英語は多くの単語で発音が違い、映画やインターネットでよく耳にします。このアプリでアメリカ英語の発音を示すときは、USのラベルを付けます。glass（コップ、グラス）は、イギリス英語では長い/ɑː/で/ɡlɑːs/、アメリカ英語では/æ/です。また、イギリス英語では、母音の後のrは、次に母音が続かないかぎり発音しません。water（水）は/ˈwɔːtə/で、最後にrの音はありません。この点では、カタカナの「ウォーター」はイギリス英語に近いと言えます。このアプリの発音記号は、USと書かれていないかぎり、いつもイギリス英語です。"
+        ],
+        "words": [
+          "through",
+          "though",
+          "cough",
+          "enough",
+          "mother",
+          "glass",
+          "water"
+        ],
+        "examples": [
+          {
+            "id": "sounds-reading-ipa-1",
+            "text": "We walked through the park.",
+            "reading": "/wiː ˈwɔːkt θɹuː ðə ˈpɑːk/",
+            "translation": "私たちは歩いて公園を通り抜けました。",
+            "focus": "through",
+            "distractors": [
+              "throw",
+              "threw"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-reading-ipa-2",
+            "text": "I've got a bad cough.",
+            "reading": "/aɪv ˈɡɒt ə ˈbæd ˈkɒf/",
+            "translation": "ひどいせきが出ています。",
+            "focus": "cough",
+            "distractors": [
+              "coff",
+              "cought"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-reading-ipa-3",
+            "text": "It was cold, though.",
+            "reading": "/ɪt wəz ˈkəʊld ðəʊ/",
+            "translation": "でも、寒かったです。",
+            "focus": "though",
+            "distractors": [
+              "through",
+              "thought"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-reading-ipa-4",
+            "text": "My mother comes on Sundays.",
+            "reading": "/maɪ ˈmʌðə ˈkʌmz ɒn ˈsʌndeɪz/",
+            "translation": "母は毎週日曜日に来ます。",
+            "focus": "mother",
+            "distractors": [
+              "muther",
+              "mather"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-reading-ipa-5",
+            "text": "Thank you for the photos.",
+            "reading": "/ˈθæŋk juː fə ðə ˈfəʊtəʊz/",
+            "translation": "写真をありがとうございます。",
+            "focus": "Thank",
+            "distractors": [
+              "Sank",
+              "Tank"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-reading-ipa-6",
+            "text": "She's learning German.",
+            "reading": "/ʃiːz ˈlɜːnɪŋ ˈd͡ʒɜːmən/",
+            "translation": "彼女はドイツ語を勉強しています。",
+            "focus": "learning",
+            "distractors": [
+              "lerning",
+              "leaning"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-reading-ipa-7",
+            "text": "We had a lovely weekend.",
+            "reading": "/wiː ˈhæd ə ˈlʌvli ˌwiːkˈɛnd/",
+            "translation": "すてきな週末を過ごしました。",
+            "focus": "weekend",
+            "distractors": [
+              "weakend",
+              "wiikend"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-reading-ipa-8",
+            "text": "Can I have a glass of water?",
+            "reading": "/kən aɪ hæv ə ˈɡlɑːs əv ˈwɔːtə/",
+            "translation": "お水を1杯いただけますか？",
+            "focus": "glass",
+            "distractors": [
+              "grass",
+              "glas"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 2,
+      "label": "2つのthの音",
+      "lesson": {
+        "id": "sounds-th",
+        "level": "sounds",
+        "tags": [
+          "pronunciation"
+        ],
+        "title": "2つのthの音：thinkの/θ/とthisの/ð/",
+        "summary": "英語のthには2つの音があります。think、three、bathの無声音/θ/と、this、the、motherの有声音/ð/です。どちらも舌先を歯の間に置いて出します。s、z、f、t、dで代用すると、別の単語に聞こえることがよくあります。たとえばthinkはsinkになってしまいます。",
+        "pattern": [
+          "/θ/は無声音：think、three、bath。/ð/は有声音：this、the、mother、then",
+          "舌先を軽く歯の間に置き、その上に息を流し続ける",
+          "s、z、f、t、dにしない：think/sink、three/tree、then/den、thin/fin"
+        ],
+        "body": [
+          "thの音は日本語にないため、日本語を話す人にとって最もよく知られたつまずきの一つです。でも、作り方は難しくありません。舌先を上下の前歯の間に軽くはさむか、上の前歯の裏に当てて、舌と歯のすきまから息を出します。舌先が少し見えてもかまいません。このとき声を出さなければ無声音（声帯が振動しない音）の/θ/で、think（考える、思う）/θɪŋk/、three（3）/θɹiː/、bath（浴槽、お風呂）/bɑːθ/の音です。声を出してブーンと響かせると、有声音（声帯が振動する音）の/ð/になり、this（これ）/ðɪs/、the（定冠詞）/ðə/、mother（母）/ˈmʌðə/の音です。のどに指を当ててみましょう。/ð/では振動を感じますが、/θ/では感じません。",
+          "どちらのthかはつづりからはわかりませんが、目安があります。短くてよく使う機能語（文法的な働きをする小さな語）は/ð/です：the、this、that（あれ、それ）、they（彼ら）、then（それから）、there（そこに）、with（～と）。母音と母音の間も、たいてい/ð/です：mother、father（父）、brother（兄、弟）、weather（天気）。それ以外の多くの単語は/θ/です。特に語頭ではthink、three、thin（薄い）、thank（感謝する）、語末ではbath、month（1か月）、north（北）がそうです。迷ったときは、アプリの発音記号を見てください。",
+          "日本語を話す人は、thをサ行やザ行の音で言いがちです。カタカナでthinkを「シンク」、threeを「スリー」、motherを「マザー」と書くのもそのためです。でも、そう言うと多くの単語が別の単語に聞こえます。thinkはsink（沈む）に、thinはsin（罪）に、thenはzenに聞こえます。I think so（そう思います）のつもりがI sink soになるのは典型的な失敗です。tやdで代用してthreeをtree（木）、thenをden（巣穴）と言ったり、fで代用してthinをfin（ひれ）と言ったりする人もいます。どれも避けましょう。thinkとsink、threeとtree、thenとden、thinとfinの組をゆっくり交互に言って練習し、thのときに舌が本当に歯に触れているか確かめてください。",
+          "イングランドの一部の地域では、ネイティブスピーカーもthの代わりにfやvを使い、thinkをfinkと言います。ただし、これは方言とされていて、手本にする必要はありません。きれいな/θ/と/ð/が出せれば、すぐに自然な英語に聞こえ、相手も「考える」のか「沈む」のか迷わずにすみます。"
+        ],
+        "words": [
+          "think",
+          "three",
+          "thin",
+          "bath",
+          "this",
+          "mother",
+          "then"
+        ],
+        "examples": [
+          {
+            "id": "sounds-th-1",
+            "text": "I think it's going to rain.",
+            "reading": "/aɪ ˈθɪŋk ɪts ˈɡəʊɪŋ tə ˈɹeɪn/",
+            "translation": "雨が降りそうだと思います。",
+            "focus": "think",
+            "distractors": [
+              "sink",
+              "fink",
+              "tink"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-th-2",
+            "text": "We've got three children.",
+            "reading": "/wiːv ɡɒt ˈθɹiː ˈt͡ʃɪldɹən/",
+            "translation": "子どもが3人います。",
+            "focus": "three",
+            "distractors": [
+              "tree",
+              "sree"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-th-3",
+            "text": "This is my mother.",
+            "reading": "/ˈðɪs ɪz maɪ ˈmʌðə/",
+            "translation": "こちらは私の母です。",
+            "focus": "mother",
+            "distractors": [
+              "mudder",
+              "muzzer"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-th-4",
+            "text": "The bath is full of water.",
+            "reading": "/ðə ˈbɑːθ ɪz ˈfʊl əv ˈwɔːtə/",
+            "translation": "浴槽は水でいっぱいです。",
+            "focus": "bath",
+            "distractors": [
+              "bass",
+              "baff"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-th-5",
+            "text": "We had dinner, and then we watched a film.",
+            "reading": "/wiː hæd ˈdɪnəɹ ən ˈðɛn wiː ˈwɒt͡ʃt ə ˈfɪlm/",
+            "translation": "夕食を食べて、それから映画を見ました。",
+            "focus": "then",
+            "distractors": [
+              "den",
+              "zen"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-th-6",
+            "text": "The soup is too thin.",
+            "reading": "/ðə ˈsuːp ɪz tuː ˈθɪn/",
+            "translation": "スープが薄すぎます。",
+            "focus": "thin",
+            "distractors": [
+              "fin",
+              "sin",
+              "tin"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-th-7",
+            "text": "I think the sink is blocked.",
+            "reading": "/aɪ ˈθɪŋk ðə ˈsɪŋk ɪz ˈblɒkt/",
+            "translation": "流しが詰まっていると思います。",
+            "focus": "think",
+            "distractors": [
+              "sink",
+              "fink"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 3,
+      "label": "w、vと英語のr",
+      "lesson": {
+        "id": "sounds-w-v-r",
+        "level": "sounds",
+        "tags": [
+          "pronunciation"
+        ],
+        "title": "w、vと英語のr",
+        "summary": "英語の/w/は唇を丸めて出す短い「ウ」のような音（wine、we）、/v/は上の歯を下唇に当てて声を出す音（vine、very）で、バ行の/b/ではありません。/ɹ/は舌先がどこにも触れない音で、ラ行とは違います。イギリス英語では、母音の後のrは、次に母音が続かないかぎり発音しません（car、hard）。",
+        "pattern": [
+          "/w/は唇を丸め、歯は使わない：wine、we、west。/v/は歯を唇に当てる：vine、very、vest",
+          "/ɹ/：舌先を上げるが、どこにも触れない。ラ行のように歯ぐきをはじかない",
+          "母音の後はrなし：car /kɑː/、hard /hɑːd/。母音の前ではrを読む：far away /ˈfɑːɹ əˈweɪ/"
+        ],
+        "body": [
+          "英語の/w/は、実は短い「ウ」で、すぐに次の母音へ移る音です。キスをするときのように唇を丸めて突き出し、それから開きます。歯は唇に触れません。日本語の「ワ」よりずっとしっかり唇を丸めるのがこつです。we（私たち）/wiː/、wine（ワイン）/waɪn/、west（西）/wɛst/がこの音です。weやwestのように後ろに「イ」や「エ」が続くときも唇を丸め、「ウ・エスト」のように2つに分けずに言います。一方、英語の/v/は、上の前歯を下唇に軽く当て、そのすきまから声を出しながら息を流す音です。fと同じ口の形で声を出すのがvです。very（とても）/ˈvɛɹi/、vine（ブドウの木）/vaɪn/、vest（肌着。イギリス英語ではベストの意味ではありません）/vɛst/がこの音です。日本語を話す人は/v/をバ行の/b/で言いがちで、veryがberry（ベリー）に、vestがbest（最もよい）に聞こえてしまいます。また、wとvを取り違えて、wineをvineと言ったり、veryをweryと言ったりしないようにしましょう。wineとvine、westとvestの組を鏡の前で練習します。wでは歯が見えず、vでは歯が下唇に乗っているのが見えます。",
+          "英語のr、発音記号の/ɹ/は、日本語のラ行の音とは違います。ラ行では舌先で上の歯ぐきを軽くはじきますが、英語のrでは舌先はどこにも触れません。舌先を上の歯の後ろの歯ぐきのほうへ持ち上げ、触れる手前で止めて、唇を軽く丸めます。すると、red（赤い）/ɹɛd/、rain（雨）/ɹeɪn/、very /ˈvɛɹi/のような、やわらかく母音に近い音になります。舌が歯ぐきに当たると英語を話す人にはlのように聞こえることがあり、redがled（leadの過去形）に聞こえてしまいます。",
+          "イギリス英語では、rを発音するのは後ろに母音が続くときだけです。母音の後で、子音や文の切れ目の前に来るrは発音しませんが、その前の母音が長くなることがよくあります：car（車）/kɑː/、hard（きつい、かたい）/hɑːd/、more（もっと）/mɔː/、work（仕事）/wɜːk/。カタカナの「カー」「ハード」は、この点ではイギリス英語に近い言い方です。ただし、次の単語が母音で始まると、rが戻ってきて2つの単語をつなぎます。far（遠い）だけなら/fɑː/ですが、far away（遠く離れて）は/ˈfɑːɹ əˈweɪ/です。これをlinking r（連結のr）と呼びます。アメリカ英語では、carやhardでもrを発音します。それはアメリカ英語としては正しいのですが、このアプリで示すイギリス英語の発音ではありません。"
+        ],
+        "words": [
+          "wine",
+          "vine",
+          "west",
+          "very",
+          "car",
+          "far",
+          "more",
+          "hard"
+        ],
+        "examples": [
+          {
+            "id": "sounds-w-v-r-1",
+            "text": "Would you like a glass of wine?",
+            "reading": "/wʊd juː ˈlaɪk ə ˈɡlɑːs əv ˈwaɪn/",
+            "translation": "ワインを1杯いかがですか？",
+            "focus": "wine",
+            "distractors": [
+              "vine",
+              "vain"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-w-v-r-2",
+            "text": "We were very tired.",
+            "reading": "/wiː wə ˈvɛɹi ˈtaɪəd/",
+            "translation": "私たちはとても疲れていました。",
+            "focus": "very",
+            "distractors": [
+              "wery",
+              "fery"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-w-v-r-3",
+            "text": "She lives in the west of England.",
+            "reading": "/ʃiː ˈlɪvz ɪn ðə ˈwɛst əv ˈɪŋɡlənd/",
+            "translation": "彼女はイングランドの西部に住んでいます。",
+            "focus": "west",
+            "distractors": [
+              "vest",
+              "vets"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-w-v-r-4",
+            "text": "We went for a walk in the rain.",
+            "reading": "/wiː ˈwɛnt fəɹ ə ˈwɔːk ɪn ðə ˈɹeɪn/",
+            "translation": "私たちは雨の中を散歩しました。",
+            "focus": "went",
+            "distractors": [
+              "vent",
+              "want"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-w-v-r-5",
+            "text": "It was a hard day at work.",
+            "reading": "/ɪt wəz ə ˈhɑːd ˈdeɪ ət ˈwɜːk/",
+            "translation": "仕事が大変な一日でした。",
+            "focus": "hard",
+            "distractors": [
+              "had",
+              "heart"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-w-v-r-6",
+            "text": "I'll have a bit more.",
+            "reading": "/aɪl ˈhæv ə ˈbɪt ˈmɔː/",
+            "translation": "もう少しいただきます。",
+            "focus": "more",
+            "distractors": [
+              "mow",
+              "mower"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-w-v-r-7",
+            "text": "Is it far away?",
+            "reading": "/ɪz ɪt ˈfɑːɹ əˈweɪ/",
+            "translation": "遠いですか？",
+            "focus": "far",
+            "distractors": [
+              "for",
+              "fur"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-w-v-r-8",
+            "text": "My brother's car is red.",
+            "reading": "/maɪ ˈbɹʌðəz ˈkɑːɹ ɪz ˈɹɛd/",
+            "translation": "兄の車は赤です。",
+            "focus": "red",
+            "distractors": [
+              "led",
+              "wed"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 4,
+      "label": "短い母音と長い母音",
+      "lesson": {
+        "id": "sounds-vowels",
+        "level": "sounds",
+        "tags": [
+          "pronunciation"
+        ],
+        "title": "短い母音と長い母音：shipとsheep",
+        "summary": "英語には、音色と、多くの場合は長さも違う母音の組がたくさんあります：ship/sheep、full/fool、cat/cut/cart、bed/bad、hot/heart、そして長い/ɜː/のbird。取り違えると別の単語になります。つづりからは、どの母音かを確実には判断できません。",
+        "pattern": [
+          "ship /ɪ/ – sheep /iː/、full /ʊ/ – fool /uː/、bed /ɛ/ – bad /æ/",
+          "cat /æ/ – cut /ʌ/ – cart /ɑː/、hot /ɒ/ – heart /ɑː/、bird /ɜː/",
+          "長さと音色はいっしょに変わる：/ɪ/は/iː/より口がゆるく、開いている"
+        ],
+        "body": [
+          "日本語にも短い母音と長い母音の区別があります。「おばさん」と「おばあさん」、「ビル」と「ビール」は長さだけで意味が変わります。英語でもこの区別は大切ですが、変わるのは長さだけではなく、音色も変わります。ship（船）/ʃɪp/の短い/ɪ/は、口の力を抜いた、少し「エ」に近いゆるい「イ」です。sheep（羊）/ʃiːp/の長い/iː/は、唇を横に引いた、はっきりした長い「イー」です。同じように、full（いっぱいの）/fʊl/の/ʊ/は短くゆるい音、fool（ばか者）/fuːl/の/uː/は唇を丸めた長い「ウー」です。日本語の「ウ」は唇をあまり丸めないので、/uː/では意識して唇を丸めましょう。「シップ」と「シープ」のように長さだけで区別するのではなく、音色の違いもまねすることが大切です。",
+          "難しいのは「ア」の仲間です。日本語には「ア」が一つしかありませんが、英語にはいくつもあります。cat（猫）/kæt/やbad（悪い）/bæd/の/æ/は、「エ」と「ア」の中間のような音で、「エ」の口からあごを大きく下げて出します。cut（切る）/kʌt/やcup（カップ）/kʌp/の/ʌ/は、短く暗い「ア」で、あごの力を抜いて出します。cart（荷車）/kɑːt/やheart（心臓、心）/hɑːt/の/ɑː/は、口の奥で出す長く深い「アー」です。さらに、hot（暑い）/hɒt/の/ɒ/は短い「オ」ですが、日本語の「オ」より口を縦に大きく開けます。/æ/を「エ」で言うとbadがbed（ベッド）/bɛd/に、ふつうの「ア」で言うとbud（つぼみ）に近く聞こえてしまいます。",
+          "bird（鳥）/bɜːd/、work（仕事）、learn（学ぶ）の長い母音/ɜː/は、日本語にない音です。口を軽く開け、唇を丸めずに平らにしたまま、舌を口の真ん中に置いて出すあいまいな長い音です。rはつづりにあっても発音しません。カタカナではheartもhurt（傷つける）も「ハート」ですが、英語では/ɑː/と/ɜː/のまったく違う音です。/ɜː/を「アー」で言わないようにしましょう。work（仕事）/wɜːk/とwalk（歩く）/wɔːk/も、日本語を話す人が取り違えやすい組です。/ɜː/は唇を丸めず、/ɔː/は唇を丸めて出します。",
+          "これらの母音は、つづりに頼らないでください。/iː/はsheep、sea（海）、people（人々）、machine（機械）に、/ʌ/はcut、son（息子）、blood（血）に、/ɜː/はbird、word（単語）、heard（hearの過去形、過去分詞）、turn（回す、曲がる）に入っています。新しい単語は発音記号を確かめ、組になる単語を声に出して言い比べましょう：shipとsheep、fullとfool、cat、cutとcart。自分で言い分けられるようになると、聞き分ける力も伸びます。"
+        ],
+        "words": [
+          "ship",
+          "sheep",
+          "full",
+          "fool",
+          "cat",
+          "cut",
+          "cart",
+          "bad",
+          "hot",
+          "heart",
+          "bird"
+        ],
+        "examples": [
+          {
+            "id": "sounds-vowels-1",
+            "text": "I said ship, not sheep.",
+            "reading": "/aɪ ˈsɛd ˈʃɪp nɒt ˈʃiːp/",
+            "translation": "「羊」ではなく、「船」と言ったんです。",
+            "focus": "ship",
+            "distractors": [
+              "sheep",
+              "shep"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-vowels-2",
+            "text": "The sheep are in the field.",
+            "reading": "/ðə ˈʃiːp əɹ ɪn ðə ˈfiːld/",
+            "translation": "羊たちは野原にいます。",
+            "focus": "sheep",
+            "distractors": [
+              "ship",
+              "shape"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-vowels-3",
+            "text": "This bottle is full.",
+            "reading": "/ðɪs ˈbɒtl̩ ɪz ˈfʊl/",
+            "translation": "この瓶はいっぱいです。",
+            "focus": "full",
+            "distractors": [
+              "fool",
+              "fall"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-vowels-4",
+            "text": "Don't be a fool!",
+            "reading": "/ˈdəʊnt bi ə ˈfuːl/",
+            "translation": "ばかなことはやめなさい！",
+            "focus": "fool",
+            "distractors": [
+              "full",
+              "fall"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-vowels-5",
+            "text": "Can you cut the bread?",
+            "reading": "/kən juː ˈkʌt ðə ˈbɹɛd/",
+            "translation": "パンを切ってくれますか？",
+            "focus": "cut",
+            "distractors": [
+              "cat",
+              "curt"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-vowels-6",
+            "text": "I had a bad day.",
+            "reading": "/aɪ hæd ə ˈbæd ˈdeɪ/",
+            "translation": "ひどい一日でした。",
+            "focus": "bad",
+            "distractors": [
+              "bed",
+              "bud"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-vowels-7",
+            "text": "It's too hot in here.",
+            "reading": "/ɪts tuː ˈhɒt ɪn ˈhɪə/",
+            "translation": "ここは暑すぎます。",
+            "focus": "hot",
+            "distractors": [
+              "heart",
+              "hat",
+              "hut"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-vowels-8",
+            "text": "The birds are singing.",
+            "reading": "/ðə ˈbɜːdz ə ˈsɪŋɪŋ/",
+            "translation": "鳥たちがさえずっています。",
+            "focus": "birds",
+            "distractors": [
+              "boards",
+              "buds"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 5,
+      "label": "語末の有声音",
+      "lesson": {
+        "id": "sounds-final-voicing",
+        "level": "sounds",
+        "tags": [
+          "pronunciation"
+        ],
+        "title": "語末の有声音：dogはdockではない",
+        "summary": "英語では、b、d、g、v、zは語末でも有声音（声帯が振動する音）のままです。dogはdockではなく、eyesはiceではなく、prizeはpriceではありません。その前の母音は長めになります。最後の音が無声音に聞こえたり、母音を詰めて短くしたりすると、別の単語に聞こえることがあります。",
+        "pattern": [
+          "語末でも有声音：dog /dɒɡ/ – dock /dɒk/、bad /bæd/ – bat /bæt/",
+          "eyes /aɪz/ – ice /aɪs/、prize /pɹaɪz/ – price /pɹaɪs/、of /ɒv/ – off /ɒf/",
+          "有声の子音の前では母音が長く聞こえる：badはbatより長い"
+        ],
+        "body": [
+          "英語には、最後の音だけで区別される単語がたくさんあります：dog（犬）/dɒɡ/とdock（波止場、ドック）/dɒk/、bad（悪い）/bæd/とbat（コウモリ、バット）/bæt/、eyes（目、複数）/aɪz/とice（氷）/aɪs/、prize（賞、賞品）/pɹaɪz/とprice（値段）/pɹaɪs/、leave（去る、出発する）/liːv/とleaf（葉）/liːf/。最後のdがtに、zがsに聞こえると、相手には別の単語として伝わります。日本語の単語はほとんどが母音か「ん」で終わるので、日本語を話す人は語末の子音に慣れていません。そのため、dogを「ドッグ」のように最後に母音を付けたり、leaveを「リーブ」のように/b/で言ったりしがちです。",
+          "聞き手にとっていちばん大事な手がかりは、実は子音そのものではなく、その前の母音の長さです。有声音の前では、母音がはっきり長くなります。badの/æ/はbatより長く、eyesの/aɪ/はiceより長く続きます。ここでカタカナに注意しましょう。「ドッグ」「バッグ」「バッド」の小さい「ッ」は母音を短く詰めるので、英語とは逆になります。英語のdogやbadは、詰まらずに母音を少し長めに伸ばしてから、やわらかく終わります。また、最後に母音を足さず、「グ」の「ウ」を付けずに/ɡ/で止めます。練習では、母音をゆっくり長めに出し、最後まで声を出し続けて、b、d、g、v、zでやわらかく終えます。それから、短く鋭く終わる組の単語と比べてみましょう。",
+          "of（～の）/ɒv/もここに入ります。語末が無声音になると、off（離れて、外れて）/ɒf/という別の単語になります。カタカナで「オブ」と書くと/b/になってしまうので、上の歯を下唇に当てて/v/で終えましょう。また、複数形の語尾もよく/z/で終わります。bags（かばん、複数）/bæɡz/やeyesがそうです。詳しくは-sと-edの語尾のレッスンで扱います。語末の子音は日本語にない習慣なので、どの単語でも最後の音に気をつけましょう。特に、文の最後の単語に注意してください。"
+        ],
+        "words": [
+          "dog",
+          "dock",
+          "bad",
+          "bat",
+          "eye",
+          "ice",
+          "prize",
+          "price",
+          "leave",
+          "leaf"
+        ],
+        "examples": [
+          {
+            "id": "sounds-final-voicing-1",
+            "text": "The dog is barking.",
+            "reading": "/ðə ˈdɒɡ ɪz ˈbɑːkɪŋ/",
+            "translation": "犬がほえています。",
+            "focus": "dog",
+            "distractors": [
+              "dock",
+              "dok"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-final-voicing-2",
+            "text": "I said bad, not bat.",
+            "reading": "/aɪ ˈsɛd ˈbæd nɒt ˈbæt/",
+            "translation": "batではなく、badと言ったんです。",
+            "focus": "bad",
+            "distractors": [
+              "bat",
+              "badt"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-final-voicing-3",
+            "text": "My eyes are tired.",
+            "reading": "/maɪ ˈaɪz ə ˈtaɪəd/",
+            "translation": "目が疲れています。",
+            "focus": "eyes",
+            "distractors": [
+              "ice",
+              "eye"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-final-voicing-4",
+            "text": "He won first prize.",
+            "reading": "/hiː ˈwʌn ˈfɜːst ˈpɹaɪz/",
+            "translation": "彼は1等賞を取りました。",
+            "focus": "prize",
+            "distractors": [
+              "price",
+              "praise"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-final-voicing-5",
+            "text": "We must leave at ten.",
+            "reading": "/wiː məst ˈliːv ət ˈtɛn/",
+            "translation": "10時に出発しなければなりません。",
+            "focus": "leave",
+            "distractors": [
+              "leaf",
+              "leef"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-final-voicing-6",
+            "text": "I've got two bags.",
+            "reading": "/aɪv ɡɒt ˈtuː ˈbæɡz/",
+            "translation": "かばんが2つあります。",
+            "focus": "bags",
+            "distractors": [
+              "backs",
+              "baks"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-final-voicing-7",
+            "text": "Stop! The lights are red.",
+            "reading": "/ˈstɒp ðə ˈlaɪts ə ˈɹɛd/",
+            "translation": "止まって！信号が赤です。",
+            "focus": "red",
+            "distractors": [
+              "ret",
+              "rat"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 6,
+      "label": "語尾-sと-edの発音",
+      "lesson": {
+        "id": "sounds-endings",
+        "level": "sounds",
+        "tags": [
+          "pronunciation"
+        ],
+        "title": "語尾-sと-edを正しく発音する",
+        "summary": "語尾-s（複数形、三人称単数）は、無声音の後で/s/（cats）、有声音の後で/z/（dogs）、sやchのようなこすれる音の後で/ɪz/（buses、watches）と読みます。語尾-edは/t/（walked）、/d/（played）、tとdの後で/ɪd/（wanted）です。音節が1つ増えるのは/ɪz/と/ɪd/のときだけです。",
+        "pattern": [
+          "-s：p t k f θの後は/s/（cats、works）、有声音の後は/z/（dogs、plays）、s z ʃ ʒ t͡ʃ d͡ʒの後は/ɪz/",
+          "-ed：p k f s ʃ t͡ʃの後は/t/（walked）、有声音の後は/d/（played）、tとdの後は/ɪd/",
+          "音節が増えるのは/ɪz/と/ɪd/だけ：buses、wanted。walkedは1音節"
+        ],
+        "body": [
+          "英語では、語尾-sが名詞の複数形（cats、猫たち）と、現在形の三人称単数（he works、彼は働いています）に付きます。日本語では名詞の複数を必ずしも形で示さず、主語によって動詞の形が変わることもないので、まずこの-sを付け忘れないことが大切です。つづりはほぼ同じですが、発音は3通りあり、どれになるかは直前の音で決まります。p、t、k、f、/θ/のような無声音の後では/s/です：cats /kæts/、works /wɜːks/。b、d、g、v、ð、l、m、n、ŋや母音のような有声音の後では/z/です：dogs（犬、複数）/dɒɡz/、plays（遊ぶ、する）/pleɪz/。/s z ʃ ʒ t͡ʃ d͡ʒ/のような歯擦音（「ス」「シュ」「チ」「ジ」に近い、息がこすれる音）の後では母音が入り、/ɪz/になります：buses（バス、複数）/ˈbʌsɪz/、watches（見る、腕時計の複数形）/ˈwɒt͡ʃɪz/、boxes（箱、複数）/ˈbɒksɪz/。/z/は「ズ」のように母音を付けず、最後まで声を出したまま終えましょう。",
+          "語尾-edは、規則動詞の過去形（past simple）と過去分詞を作ります。これも同じ考え方で、3通りの発音があります。t以外の無声音の後では/t/です：walked（歩いた）/wɔːkt/、watched（見た）/wɒt͡ʃt/。d以外の有声音の後では/d/です：played（遊んだ、した）/pleɪd/、lived（住んでいた）/lɪvd/。tとdの後でだけ母音が入り、音節が1つ増えます：wanted（欲しかった、したかった）/ˈwɒntɪd/、needed（必要だった）/ˈniːdɪd/。",
+          "日本語を話す人によくある間違いは、余計な母音を入れることです。カタカナで「ウォークト」「プレイド」「ドッグズ」と書くと、ト、ド、ズに母音の「オ」や「ウ」が入るので、walkedが3音節のように聞こえます。つづりのeを読んで「walk-ed」と2音節にするのも間違いです。walkedは/wɔːkt/、playedは/pleɪd/で、どちらも1音節です。eは読みません。音節が1つ増えるのは、tとdの後の/ɪd/と、歯擦音の後の/ɪz/だけです。boxとboxesの組で覚えましょう。1音節と2音節です。また、語尾は決して落とさないでください。語尾には意味があり、he workやwe walk yesterdayは間違いです。"
+        ],
+        "words": [
+          "work",
+          "dog",
+          "watch",
+          "bus",
+          "box",
+          "walk",
+          "play",
+          "need"
+        ],
+        "examples": [
+          {
+            "id": "sounds-endings-1",
+            "text": "He works in a bank.",
+            "reading": "/hiː ˈwɜːks ɪn ə ˈbæŋk/",
+            "translation": "彼は銀行で働いています。",
+            "focus": "works",
+            "distractors": [
+              "work",
+              "workes"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-endings-2",
+            "text": "My dogs love the park.",
+            "reading": "/maɪ ˈdɒɡz ˈlʌv ðə ˈpɑːk/",
+            "translation": "うちの犬たちは公園が大好きです。",
+            "focus": "dogs",
+            "distractors": [
+              "dog",
+              "dogz"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-endings-3",
+            "text": "He watches TV every evening.",
+            "reading": "/hiː ˈwɒt͡ʃɪz ˌtiːˈviː ˈɛvɹi ˈiːvnɪŋ/",
+            "translation": "彼は毎晩テレビを見ます。",
+            "focus": "watches",
+            "distractors": [
+              "watch",
+              "watchs"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-endings-4",
+            "text": "The buses are late.",
+            "reading": "/ðə ˈbʌsɪz ə ˈleɪt/",
+            "translation": "バスが遅れています。",
+            "focus": "buses",
+            "distractors": [
+              "bus",
+              "buss"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-endings-5",
+            "text": "We walked home yesterday.",
+            "reading": "/wiː ˈwɔːkt ˈhəʊm ˈjɛstədeɪ/",
+            "translation": "昨日は歩いて家に帰りました。",
+            "focus": "walked",
+            "distractors": [
+              "walk",
+              "walks"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-endings-6",
+            "text": "They played tennis last night.",
+            "reading": "/ðeɪ ˈpleɪd ˈtɛnɪs lɑːst ˈnaɪt/",
+            "translation": "彼らは昨夜テニスをしました。",
+            "focus": "played",
+            "distractors": [
+              "play",
+              "plays"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-endings-7",
+            "text": "Last year we needed a bigger flat.",
+            "reading": "/lɑːst ˈjɪə wiː ˈniːdɪd ə ˈbɪɡə ˈflæt/",
+            "translation": "去年、私たちはもっと広いアパートが必要でした。",
+            "focus": "needed",
+            "distractors": [
+              "need",
+              "needs"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-endings-8",
+            "text": "I can carry one box, but not ten boxes.",
+            "reading": "/aɪ kən ˈkæɹi ˈwʌn ˈbɒks bət ˈnɒt ˈtɛn ˈbɒksɪz/",
+            "translation": "箱を1つなら運べますが、10個は無理です。",
+            "focus": "boxes",
+            "distractors": [
+              "box",
+              "boxs"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 7,
+      "label": "強勢、シュワー、弱形",
+      "lesson": {
+        "id": "sounds-stress-schwa",
+        "level": "sounds",
+        "tags": [
+          "pronunciation"
+        ],
+        "title": "強勢、シュワー、弱形",
+        "summary": "2音節以上の英語の単語には、強く読む部分（強勢）が1つあります（ˈphotograph、phoˈtography）。強勢のない母音は、よくシュワー/ə/になります。a、the、to、of、and、can、for、wasのような小さな語は、文の中では弱形（/tə/、/əv/、/ən/、/kən/）で読み、強形を使うのは強調するときや文末だけです。",
+        "pattern": [
+          "強勢は1語に1つ：ˈphotograph /ˈfəʊtəˌɡɹɑːf/、phoˈtography /fəˈtɒɡɹəfi/",
+          "強勢がなければ/ə/が多い。弱形：to /tə/、of /əv/、and /ən/、can /kən/、for /fə/、was /wəz/",
+          "強調や文末では強形：Yes, I can. /ˈkæn/、Who are you waiting for? /ˈfɔː/"
+        ],
+        "body": [
+          "2音節以上の英語の単語には、必ず1つの第1強勢があります。強勢のある音節は、ほかの音節より強く、長く、高く聞こえます。日本語のアクセントは主に音の高さで表しますが、英語の強勢では強さと長さも大きな役割を果たします。強勢の位置はつづりからはわからず、関連する単語どうしでも移動します。photograph（写真）/ˈfəʊtəˌɡɹɑːf/は最初の音節を、photography（写真撮影、写真術）/fəˈtɒɡɹəfi/は2番目の音節を強く読みます。photographer（写真家）も2番目です。単語ごとに強勢もいっしょに覚えましょう。発音記号では、強勢のある音節の前にˈが付いています。カタカナ語の「フォトグラフ」「フォトグラフィー」は英語の強勢を表していないので、頼らないようにしましょう。",
+          "英語で特徴的なのは、強勢のない音節で起こることです。その母音は、たいていシュワー/ə/という、短く弱いあいまいな音になります。口の力を抜いて軽く「ア」と言うような音です。photographとphotographyを比べてみましょう。最初のoは、強勢があるかどうかで/əʊ/になったり/ə/になったりします。about（～について）/əˈbaʊt/のaや、mother /ˈmʌðə/のerもシュワーです。日本語は「フォ・ト・グ・ラ・フ」のように、どの音もほぼ同じ長さで、母音をはっきり発音する言語です。その習慣のまますべての母音をはっきり読むと、英語では途切れ途切れの、一文字ずつ読み上げているような発音に聞こえます。",
+          "小さな機能語も、ふつうの文の中では強勢を置かずに読み、シュワーを使った弱形になります：a /ə/、the /ðə/、to /tə/、of /əv/、and /ən/、can /kən/、for /fə/、was /wəz/。A cup of tea（紅茶を1杯）は/ə ˈkʌp əv ˈtiː/、fish and chips（フィッシュ・アンド・チップス）は/ˈfɪʃ ən ˈt͡ʃɪps/、I'm going to the station（駅に行くところです）は/aɪm ˈɡəʊɪŋ tə ðə ˈsteɪʃn̩/のように聞こえます。カタカナでは「アンド」でも、英語のandは/ən/です。これはいいかげんな発音ではなく、ごくふつうの、きちんとした英語です。強勢のある内容語（意味の中心になる語）がリズムを作り、小さな語はその間で速く軽く読まれます。",
+          "母音をはっきり読む強形は、その語に強勢があるときや、文の最後に来るときに使います。Can you swim?（泳げますか？）にはYes, I can.と答え、canは/kæn/です。Who are you waiting for?（誰を待っているのですか？）では、forが文末にあるので/fɔː/です。ある語を強調したいときも強形になります。I can do it, but I don't want to（できますが、やりたくありません）では、canを強く読みます。つづりは何も変わらず、違いは発音だけに表れます。"
+        ],
+        "words": [
+          "photograph",
+          "photography",
+          "to",
+          "of",
+          "and",
+          "can",
+          "for"
+        ],
+        "examples": [
+          {
+            "id": "sounds-stress-schwa-1",
+            "text": "I'm going to the station.",
+            "reading": "/aɪm ˈɡəʊɪŋ tə ðə ˈsteɪʃn̩/",
+            "translation": "駅に行くところです。",
+            "focus": "to",
+            "distractors": [
+              "too",
+              "two"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-stress-schwa-2",
+            "text": "A cup of tea, please.",
+            "reading": "/ə ˈkʌp əv ˈtiː ˈpliːz/",
+            "translation": "紅茶を1杯お願いします。",
+            "focus": "of",
+            "distractors": [
+              "off",
+              "a"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-stress-schwa-3",
+            "text": "Fish and chips for two.",
+            "reading": "/ˈfɪʃ ən ˈt͡ʃɪps fə ˈtuː/",
+            "translation": "フィッシュ・アンド・チップスを2つください。",
+            "focus": "and",
+            "distractors": [
+              "an",
+              "end"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-stress-schwa-4",
+            "text": "Yes, I can.",
+            "reading": "/ˈjɛs aɪ ˈkæn/",
+            "translation": "はい、できます。",
+            "focus": "can",
+            "distractors": [
+              "can't",
+              "kan"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-stress-schwa-5",
+            "text": "Who are you waiting for?",
+            "reading": "/ˈhuː ə juː ˈweɪtɪŋ ˈfɔː/",
+            "translation": "誰を待っているのですか？",
+            "focus": "for",
+            "distractors": [
+              "four",
+              "fore"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-stress-schwa-6",
+            "text": "Here's a photograph of my family.",
+            "reading": "/ˈhɪəz ə ˈfəʊtəˌɡɹɑːf əv maɪ ˈfæməli/",
+            "translation": "これが私の家族の写真です。",
+            "focus": "photograph",
+            "distractors": [
+              "photography",
+              "fotograf"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-stress-schwa-7",
+            "text": "She's studying photography.",
+            "reading": "/ʃiːz ˈstʌdiɪŋ fəˈtɒɡɹəfi/",
+            "translation": "彼女は写真を学んでいます。",
+            "focus": "photography",
+            "distractors": [
+              "photograph",
+              "fotografy"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,2060 @@
+{
+  "level": {
+    "id": "b1"
+  },
+  "rows": [
+    {
+      "row": 15,
+      "label": "Netko, nešto: kažkas, kas nors, bet kas",
+      "lesson": {
+        "id": "b1-indefinite",
+        "level": "b1",
+        "title": "Netko, nešto: kažkas, kas nors, bet kas",
+        "summary": "kažkas je određena osoba ili stvar koju ne možeš ili ne želiš imenovati; kas nors je bilo koja, u pitanjima, molbama i planovima; bet kas je bilo tko, svejedno tko. Na isti način kur, kada i koks daju tri niza.",
+        "pattern": [
+          "kažkas, kažkur, kažkada = određeni netko, negdje, nekad, a ne mogu ga imenovati",
+          "kas nors, kur nors, kada nors = itko, igdje, ikad: u pitanjima, molbama, planovima",
+          "bet kas, bet kur, bet kada = bilo tko, bilo gdje, bilo kad, svejedno koji"
+        ],
+        "body": [
+          "kažkas (netko, nešto) pokazuje na stvarnu osobu ili stvar koja postoji, ali je ne možeš ili ne želiš imenovati: Kažkas skambina į duris (netko zvoni na vrata), Girdžiu kažką virtuvėje (čujem nešto u kuhinji). Isti predmetak daje kažkur (negdje), kažkada (nekad, jednom), kažkoks (nekakav) i kažkodėl (iz nekog razloga): Kažkur palikau raktus (negdje sam ostavio ključeve). Govornik zna da se nešto dogodilo ili da nešto postoji; nepoznato je samo tko ili što. Zato kažkas najčešće stoji u izjavnim rečenicama o prošlosti i sadašnjosti.",
+          "kas nors (itko, išta, netko) dodaje upitnoj riječi nors i znači bilo tko, ne netko određen, možda i nitko. Pripada pitanjima, molbama, željama, uvjetima i planovima: Ar kas nors skambino? (je li itko zvao?), Paklausk ko nors (pitaj nekoga), Gal nori ko nors išgerti? (želiš li možda nešto popiti?), Kada nors nuvažiuosiu į Japoniją (jednoga dana otići ću u Japan). Hrvatski u oba slučaja često kaže netko, a litavski ih razlikuje: Kažkas skambino (netko je zvao: vidio sam propušteni poziv), ali Ar kas nors skambino? (je li itko zvao?). Iza ar (upitna čestica za da-ne pitanja) često istu službu obavlja i sama upitna riječ: Ar kas skambino? također znači je li itko zvao? Parnjaci su kur nors (igdje, negdje), kada nors (ikad, jednom) i koks nors (ikakav, neki).",
+          "bet kas (bilo tko, bilo što) znači slobodan izbor: svejedno je tko ili što, svaki je dobar. Litavsko bet ovdje odgovara hrvatskom bilo: Šitą darbą gali padaryti bet kas (ovaj posao može obaviti bilo tko), Skambink bet kada (nazovi bilo kad), Galime sėsti bet kur (možemo sjesti bilo gdje), Duok man bet kokią knygą (daj mi bilo koju knjigu). Često stoji uz galėti (moći) ili uz zapovijed. To nije riječ za pitanja: Ar kas nors žino? pita zna li itko, a Tai žino bet kas kaže da to zna bilo tko.",
+          "Po padežima se mijenja samo upitna riječ, a kažk-, nors i bet ostaju isti: kažkas, kažko, kažkam, kažką; kas nors, ko nors, kam nors, ką nors; bet kas, bet ko, bet kam, bet ką. Padež je onaj koji traži glagol, pa iza norėti (htjeti) kažeš ko nors, u genitivu. kažkas, kažkur i kažkada pišu se kao jedna riječ, a nors i bet odvojeno. Nitko i ništa, s niekas, imaju posebnu lekciju."
+        ],
+        "examples": [
+          {
+            "id": "b1-indefinite-1",
+            "text": "Kažkas skambina į duris.",
+            "translation": "Netko zvoni na vrata.",
+            "focus": "Kažkas",
+            "distractors": [
+              "Kas nors",
+              "Kažką",
+              "Niekas"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-indefinite-2",
+            "text": "Ar kas nors matė mano telefoną?",
+            "translation": "Je li itko vidio moj mobitel?",
+            "focus": "kas nors",
+            "distractors": [
+              "bet kas",
+              "ko nors",
+              "kam nors"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-indefinite-3",
+            "text": "Gal nori ko nors išgerti?",
+            "translation": "Želiš li možda nešto popiti?",
+            "focus": "ko nors",
+            "distractors": [
+              "kuo nors",
+              "kam nors",
+              "bet kas"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-indefinite-4",
+            "text": "Kada nors nuvažiuosiu į Japoniją.",
+            "translation": "Jednoga dana otići ću u Japan.",
+            "focus": "Kada nors",
+            "distractors": [
+              "Bet kas",
+              "Niekada",
+              "Kažkam"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-indefinite-5",
+            "text": "Kažkur palikau raktus.",
+            "translation": "Negdje sam ostavio ključeve.",
+            "focus": "Kažkur",
+            "distractors": [
+              "Kažkas",
+              "Kažką",
+              "Niekur"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-indefinite-6",
+            "text": "Šitą darbą gali padaryti bet kas.",
+            "translation": "Ovaj posao može obaviti bilo tko.",
+            "focus": "bet kas",
+            "distractors": [
+              "bet ką",
+              "bet kieno",
+              "niekas"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-indefinite-7",
+            "text": "Skambink man bet kada.",
+            "translation": "Nazovi me bilo kad.",
+            "focus": "bet kada",
+            "distractors": [
+              "bet kam",
+              "niekada"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-indefinite-8",
+            "text": "Ar man šiandien kas skambino?",
+            "translation": "Je li me danas itko zvao?",
+            "focus": "kas",
+            "distractors": [
+              "ką",
+              "kam",
+              "kažkam"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "kažkas",
+          "kažkur",
+          "kažkada",
+          "kažkoks"
+        ]
+      }
+    },
+    {
+      "row": 16,
+      "label": "Nitko, ništa: niekas + ne",
+      "lesson": {
+        "id": "b1-negative-pronouns",
+        "level": "b1",
+        "title": "Nitko, ništa: niekas, nieko, niekur, niekada + ne",
+        "summary": "niekas (nitko, ništa), niekur (nigdje, nikamo), niekada (nikad) i joks (nikakav) uvijek idu s niječnim glagolom: Niekas neatėjo, Nieko nemačiau. Kao u hrvatskom, dvije negacije se ne poništavaju, a izostaviti ne je pogreška.",
+        "pattern": [
+          "niekas / niekur / niekada / joks + glagol s ne-",
+          "Niekas neatėjo. Nieko nemačiau. Niekur nevažiuoju.",
+          "Niekada nebuvau Rygoje. Neturiu jokių problemų."
+        ],
+        "body": [
+          "niekas znači nitko, ali i ništa: litavski za oboje ima jednu riječ. Kao i hrvatski, litavski uz nju niječe i glagol: Niekas neatėjo (nitko nije došao), Niekas nežino (nitko ne zna). Obje su negacije obvezne, kao u hrvatskom, pa je Niekas atėjo jednostavno pogrešno. Isto vrijedi za niekur (nigdje, nikamo), niekada ili niekuomet (nikad) i nė vienas (ni jedan): Niekur nevažiuoju (ne idem nikamo), Niekada nebuvau Rygoje (nikad nisam bio u Rigi), Nė vienas neatsakė (ni jedan nije odgovorio).",
+          "niekas se sklanja kao kas: niekas, nieko, niekam, nieką, niekuo. Budući da je glagol niječan, izravni objekt ide u genitiv, kao iza svakog niječnog glagola, pa je oblik objekta nieko: Nieko nemačiau (ništa nisam vidio, nikoga nisam vidio), Nieko nenoriu (ništa ne želim). Hrvatski tu obično ima akuzativ (ništa, nikoga), a litavski uvijek genitiv. Ostali padeži ovise kao i inače o glagolu ili prijedlogu: Niekam nesakyk (nikome ne govori), Niekuo nepasitikiu (nikome ne vjerujem, pasitikėti traži instrumental), Apie nieką negalvoju (ni o čemu ne razmišljam, apie zadržava akuzativ). Uz nėra (nema) također dolazi genitiv, kao u hrvatskom: Čia nieko nėra (ovdje nema ničega).",
+          "joks, jokia (nikakav, nikakva) pridjev je ove skupine i slaže se sa svojom imenicom: Neturiu jokių problemų (nemam nikakvih problema), Nėra jokio skirtumo (nema nikakve razlike), Jokios žinios negavau (nisam dobio nikakvu vijest). Niječnih riječi može biti koliko god, a glagol s ne- i dalje je jedan: Niekas niekada niekam nieko nesakė (nitko nikad nikome ništa nije rekao). Svaka riječ pojačava negaciju, nijedna ne poništava drugu, baš kao u hrvatskom.",
+          "U kratkom odgovoru nema glagola koji bi se zanijekao, pa niječna riječ stoji sama: Kas skambino? Niekas. (tko je zvao? nitko), Ką veiki? Nieko. (što radiš? ništa), Kada? Niekada. (kad? nikad). U pitanju se, naprotiv, koristi kas nors: Ar kas nors atėjo? Ne, niekas neatėjo (je li itko došao? ne, nitko nije došao). bet kas (bilo tko) nije niječna riječ i nikad ne zamjenjuje niekas."
+        ],
+        "examples": [
+          {
+            "id": "b1-negative-pronouns-1",
+            "text": "Niekas neatėjo į susirinkimą.",
+            "translation": "Nitko nije došao na sastanak.",
+            "focus": "neatėjo",
+            "distractors": [
+              "atėjo",
+              "ateis",
+              "ateina"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-negative-pronouns-2",
+            "text": "Vakar nieko nemačiau.",
+            "translation": "Jučer nisam ništa vidio.",
+            "focus": "nieko",
+            "distractors": [
+              "niekas",
+              "nieką",
+              "niekam"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-negative-pronouns-3",
+            "text": "Niekada nebuvau Rygoje.",
+            "translation": "Nikad nisam bio u Rigi.",
+            "focus": "nebuvau",
+            "distractors": [
+              "buvau",
+              "būsiu",
+              "nebūdamas"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-negative-pronouns-4",
+            "text": "Niekam apie tai nesakyk.",
+            "translation": "Nikome o tome ne govori.",
+            "focus": "Niekam",
+            "distractors": [
+              "Niekas",
+              "Nieką",
+              "Niekuo"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-negative-pronouns-5",
+            "text": "Šiandien niekur neisiu.",
+            "translation": "Danas nikamo neću ići.",
+            "focus": "niekur",
+            "distractors": [
+              "niekas",
+              "niekam",
+              "niekada"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-negative-pronouns-6",
+            "text": "Neturiu jokių problemų.",
+            "translation": "Nemam nikakvih problema.",
+            "focus": "jokių",
+            "distractors": [
+              "jokias",
+              "jokie",
+              "joks"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-negative-pronouns-7",
+            "text": "Čia nieko nėra.",
+            "translation": "Ovdje nema ničega.",
+            "focus": "nėra",
+            "distractors": [
+              "yra",
+              "esu",
+              "nesu"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-negative-pronouns-8",
+            "text": "Kas skambino? Niekas.",
+            "translation": "Tko je zvao? Nitko.",
+            "focus": "Niekas",
+            "distractors": [
+              "Nieką",
+              "Niekam",
+              "Niekuo"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "niekas",
+          "niekur",
+          "niekada",
+          "joks"
+        ]
+      }
+    },
+    {
+      "row": 17,
+      "label": "Sebe: save, sau, savimi",
+      "lesson": {
+        "id": "b1-save",
+        "level": "b1",
+        "title": "Sebe: save, sau, savimi, savęs",
+        "summary": "save je povratna zamjenica, kao hrvatsko sebe: uvijek se odnosi na subjekt svoje rečenice. Nema nominativa i ima iste oblike za sva lica: savęs, sau, save, savimi, savyje.",
+        "pattern": [
+          "savęs, sau, save, savimi, savyje = sebe, sebi, sebe, sobom, u sebi (subjekt)",
+          "Jis žiūri į save. Nusipirkau sau batus.",
+          "Mnoge radnje na sebi kažu se glagolom na -si: Jis prausiasi."
+        ],
+        "body": [
+          "save (sebe) vraća se na subjekt, tko god on bio: Aš žiūriu į save veidrodyje (gledam sebe u zrcalu), Tu žiūri į save (gledaš sebe), Jie žiūri į save (gledaju sebe). Kao hrvatsko sebe, litavsko save ima jednu riječ za sva lica i oba broja. Parnjak je zamjenice savo (svoj), koja ima posebnu lekciju: kao što savo zamjenjuje mano, tavo, jo kad je vlasnik subjekt, tako save zamjenjuje mane, tave, jį kad je objekt ista osoba kao subjekt. Jis žiūri į save znači da on gleda sebe; Jis žiūri į jį znači da gleda nekog drugog muškarca, kao hrvatsko gleda njega.",
+          "save nema nominativ, jer nikad ne može biti subjekt. Oblici su: genitiv savęs, dativ sau, akuzativ save, instrumental savimi i lokativ savyje, gotovo kao hrvatski sebe, sebi, sebe, sobom, u sebi. Biraš padež koji traži glagol ili prijedlog. Nusipirkau sau batus (kupio sam sebi cipele) ima dativ za osobu kojoj nešto činiš; Ji nepasitiki savimi (nema povjerenja u sebe) ima instrumental iza pasitikėti (vjerovati); Jis kalba tik apie save (govori samo o sebi) ima akuzativ iza apie (o), gdje hrvatski ima lokativ; Pasiimk skėtį su savimi (ponesi kišobran sa sobom) ima instrumental iza su (s, sa). Genitiv savęs dolazi iza glagola koji traže genitiv i, kao i inače, iza niječnog glagola: Jis savęs negaili (ne štedi se, gailėti traži genitiv), Ji savęs nemyli (ne voli sebe).",
+          "I u prvom i drugom licu standardni litavski radije uzima save nego osobnu zamjenicu: Nusipirkau sau batus, a ne Nusipirkau man batus; Pažiūrėk į save (pogledaj sebe), a ne į tave. I tu je isto kao u hrvatskom, gdje se kaže kupio sam sebi, a ne kupio sam meni. Uz jis, ji, jie razlika mijenja značenje, kao gore, pa je još važnija. U ustaljenim izrazima često je sau: Gyvena sau ramiai (živi mirno, gleda svoja posla), Pasilik sau (zadrži za sebe).",
+          "Mnoge svakodnevne radnje koje činiš sam sebi kažu se povratnim glagolom na -si, a ne sa save, kao što hrvatski kaže pere se, a ne pere sebe: Jis prausiasi (pere se, od praustis), Ji rengiasi (oblači se), Aš šukuojuosi (češljam se). Litavac ne kaže Jis prausia save. save se koristi kad se osoba posebno ističe ili suprotstavlja drugima, iza prijedloga ili uz glagole koji nemaju oblik na -si: Pažink save (upoznaj sebe), Jis myli tik save (voli samo sebe)."
+        ],
+        "examples": [
+          {
+            "id": "b1-save-1",
+            "text": "Jis ilgai žiūrėjo į save veidrodyje.",
+            "translation": "Dugo je gledao sebe u zrcalu.",
+            "focus": "save",
+            "distractors": [
+              "savęs",
+              "sau",
+              "savo"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-save-2",
+            "text": "Nusipirkau sau naujus batus.",
+            "translation": "Kupio sam sebi nove cipele.",
+            "focus": "sau",
+            "distractors": [
+              "save",
+              "savęs",
+              "savimi"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-save-3",
+            "text": "Ji visai nepasitiki savimi.",
+            "translation": "Ona uopće nema povjerenja u sebe.",
+            "focus": "savimi",
+            "distractors": [
+              "save",
+              "sau",
+              "savyje"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-save-4",
+            "text": "Jis kalba tik apie save.",
+            "translation": "On govori samo o sebi.",
+            "focus": "save",
+            "distractors": [
+              "savęs",
+              "sau",
+              "savimi"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-save-5",
+            "text": "Pasiimk skėtį su savimi.",
+            "translation": "Ponesi kišobran sa sobom.",
+            "focus": "savimi",
+            "distractors": [
+              "save",
+              "sau",
+              "savęs"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-save-6",
+            "text": "Jis savęs visai negaili.",
+            "translation": "On se uopće ne štedi.",
+            "focus": "savęs",
+            "distractors": [
+              "save",
+              "savyje",
+              "savimi"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-save-7",
+            "text": "Jonas prausiasi vonioje.",
+            "translation": "Jonas se pere u kupaonici.",
+            "focus": "prausiasi",
+            "distractors": [
+              "prausia",
+              "prausiuosi",
+              "praustis"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "savęs"
+        ]
+      }
+    },
+    {
+      "row": 18,
+      "label": "Jedan drugoga: vienas kitą",
+      "lesson": {
+        "id": "b1-each-other",
+        "level": "b1",
+        "title": "Jedan drugoga: vienas kitą, viena kitai, vieni kitus",
+        "summary": "Jedan drugoga je vienas kitą: vienas se slaže s osobama o kojima je riječ i ostaje u nominativu, a kitas dobiva padež koji traži glagol ili prijedlog: Jie myli vienas kitą; Jos padeda viena kitai; Kaimynai padeda vieni kitiems.",
+        "pattern": [
+          "vienas (nominativ, slaže se) + kitas (padež koji traži glagol)",
+          "Jie myli vienas kitą. Seserys padeda viena kitai.",
+          "Prijedlog u sredini: vienas su kitu, vienas apie kitą"
+        ],
+        "body": [
+          "Litavski kaže jedan drugoga dvjema riječima, vienas (jedan) i kitas (drugi), gotovo kao hrvatski: Jie myli vienas kitą (vole jedan drugoga). vienas ostaje u nominativu, jer pripada subjektu. kitas je objekt, pa dobiva padež koji traži glagol: akuzativ iza mylėti (voljeti) i matyti (vidjeti), dativ iza padėti (pomagati) i skambinti (telefonirati): Jie padeda vienas kitam (pomažu jedan drugome), Mes skambiname vienas kitam kiekvieną vakarą (svake večeri zovemo jedan drugoga). Pazi: skambinti traži dativ, a hrvatsko zvati akuzativ.",
+          "Obje se riječi slažu u rodu i broju s osobama o kojima je riječ. Za muškarce ili mješoviti par kaže se vienas kitą; hrvatski za mješoviti par uzima srednji rod (jedno drugo), ali litavski tu nema srednjeg roda, pa uzima muški. Za žene je viena kitą, viena kitai: Seserys labai myli viena kitą (sestre jako vole jedna drugu). Za skupinu je česta množina, vieni kitus za muškarce ili mješovite skupine i vienos kitas za žene: Kaimynai padeda vieni kitiems (susjedi pomažu jedni drugima), Mergaitės žiūrėjo vienos į kitas (djevojčice su gledale jedne druge). Oblici od kitas: muški rod kitą, kitam, kito, kitu, kitame; ženski kitą, kitai, kitos, kita, kitoje; množina kitus, kitiems, kitų i kitas, kitoms, kitų.",
+          "Prijedlog stoji između dviju riječi, ispred kitas, kao u hrvatskom jedan s drugim: Mes daug kalbėjome vienas su kitu (puno smo razgovarali jedan s drugim), Jie galvoja vienas apie kitą (misle jedan o drugome), Jos gyvena viena šalia kitos (žive jedna pored druge). Iza niječnog glagola kitas ide u genitiv, kao svaki izravni objekt: Jie seniai nematė vienas kito (dugo se nisu vidjeli).",
+          "Mnoge uzajamne radnje kažu se povratnim glagolom s -si, kao što hrvatski koristi povratni glagol sa se. Iza predmetka -si stoji unutar glagola: su-si-tikti, susitikome: susitikti (sresti se), sveikintis (pozdravljati se), bučiuotis (ljubiti se), bartis (svađati se), kalbėtis (razgovarati): Mes susitikome prie teatro (sreli smo se ispred kazališta), Jie dažnai barasi (često se svađaju). Ti glagoli već sadrže značenje jedan drugoga, pa im ne treba vienas kitą."
+        ],
+        "examples": [
+          {
+            "id": "b1-each-other-1",
+            "text": "Jie labai myli vienas kitą.",
+            "translation": "Jako se vole.",
+            "focus": "kitą",
+            "distractors": [
+              "kitam",
+              "kitas",
+              "kito"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-each-other-2",
+            "text": "Seserys dažnai padeda viena kitai.",
+            "translation": "Sestre često pomažu jedna drugoj.",
+            "focus": "kitai",
+            "distractors": [
+              "kitą",
+              "kitos",
+              "kitam"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-each-other-3",
+            "text": "Mes skambiname vienas kitam kiekvieną vakarą.",
+            "translation": "Svake večeri zovemo jedan drugoga.",
+            "focus": "kitam",
+            "distractors": [
+              "kitą",
+              "kitas",
+              "kitu"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-each-other-4",
+            "text": "Jie seniai nematė vienas kito.",
+            "translation": "Dugo se nisu vidjeli.",
+            "focus": "kito",
+            "distractors": [
+              "kitam",
+              "kitas",
+              "kitu"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-each-other-5",
+            "text": "Jos gyvena viena šalia kitos.",
+            "translation": "Žive jedna pored druge.",
+            "focus": "kitos",
+            "distractors": [
+              "kitą",
+              "kitai",
+              "kito"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-each-other-6",
+            "text": "Kaimynai visada padeda vieni kitiems.",
+            "translation": "Susjedi uvijek pomažu jedni drugima.",
+            "focus": "kitiems",
+            "distractors": [
+              "kitus",
+              "kitų",
+              "kitam"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-each-other-7",
+            "text": "Mes daug kalbėjome vienas su kitu.",
+            "translation": "Puno smo razgovarali jedan s drugim.",
+            "focus": "kitu",
+            "distractors": [
+              "kitą",
+              "kitam",
+              "kito"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-each-other-8",
+            "text": "Mes susitikome prie teatro.",
+            "translation": "Sreli smo se ispred kazališta.",
+            "focus": "susitikome",
+            "distractors": [
+              "susitikau",
+              "susitiko",
+              "susitikti"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "vienas",
+          "kitas"
+        ]
+      }
+    },
+    {
+      "row": 19,
+      "label": "Zbirni brojevi: dveji, treji",
+      "lesson": {
+        "id": "b1-collective",
+        "level": "b1",
+        "title": "Zbirni brojevi: dveji metai, dvejos durys",
+        "summary": "Imenice koje imaju samo množinu, kao durys, metai i marškiniai, broje se zbirnim brojevima: dveji, treji ... devyneri (ženski rod dvejos, trejos ...). Od deset do devetnaest i okrugle desetice traže genitiv množine, ali dvidešimt penkeri metai. dvejetas je skupina od dvoje.",
+        "pattern": [
+          "dveji, treji, ketveri, penkeri (m. r.) / dvejos, trejos, ketverios (ž. r.) + imenica samo u množini",
+          "dveji marškiniai, trejos durys, penkeri metai",
+          "dešimt metų; penketas vaikų"
+        ],
+        "body": [
+          "Neke imenice postoje samo u množini: durys (vrata), metai (godina), marškiniai (košulja), akiniai (naočale), kelnės (hlače), žirklės (škare). Hrvatski poznaje istu pojavu i kaže dvoja vrata, a ne dva vrata. Pazi samo da se popisi ne poklapaju: metai i marškiniai u hrvatskom imaju jedninu (godina, košulja). Takve se imenice ne broje s du, dvi, trys, keturi, nego zbirnim brojevima: muški rod dveji, treji, ketveri, penkeri, šešeri, septyneri, aštuoneri, devyneri; ženski rod dvejos, trejos, ketverios, penkerios i tako dalje. Odlučuje rod imenice: metai i marškiniai muškog su roda, pa dveji metai (dvije godine), treji marškiniai (tri košulje); durys i kelnės ženskog su roda, pa dvejos durys (dvoja vrata), trejos kelnės (tri para hlača). Za jedan uzimaš množinu od vienas, vieni metai, vienos durys, ili zbirni oblik vieneri, vienerios.",
+          "Zbirni brojevi sklanjaju se kao pridjevi u množini i slažu se s imenicom u padežu: Gyvenau Kaune trejus metus (tri godine živio sam u Kaunasu, akuzativ za trajanje), Po penkerių metų jis grįžo (nakon pet godina vratio se, genitiv iza po), Mūsų name yra dvejos durys (naša kuća ima dvoja vrata). Postoje samo do devet. Uz dešimt (deset), brojeve od jedanaest do devetnaest i okrugle desetice za svaku se imenicu uzima obični broj s genitivom množine, kao u hrvatskom deset godina: dešimt metų (deset godina), vienuolika durų (jedanaest vrata), dvidešimt metų (dvadeset godina). U složenom broju koji završava na jedan do devet zadnja je riječ opet zbirna: dvidešimt penkeri metai (dvadeset pet godina).",
+          "Dob se broji u metai, pa dob od dvije do devet godina traži zbirni oblik: Mano dukrai jau ketveri metai (moja kći već ima četiri godine), Sūnui treji (sin ima tri). Primijeti i dativ osobe, gdje hrvatski kaže ima ... godina. U svakodnevnom govoru čut ćeš i du metai, trys metai, i uz metai ih mnogi govornici prihvaćaju, ali zbirni su oblici uvijek ispravni i njih trebaš naučiti: dveji metai. Uz imenicu koja ima jedninu zbirni broj broji parove ili komplete: dvejos pirštinės (dva para rukavica), pored dvi pirštinės (dvije rukavice).",
+          "Imenice dvejetas, trejetas, ketvertas, penketas (skupina od dvoje, troje, četvero, petero) ponašaju se kao druge imenice količine i traže genitiv množine, slično hrvatskom petero djece: Prie stalo sėdėjo penketas vaikų (za stolom je sjedilo petero djece), Atėjo trejetas draugų (došla su trojica prijatelja, skupina od troje). dvejetas znači i par, a u školi dvojku, lošu ocjenu: u Litvi se ocjenjuje od 1 do 10."
+        ],
+        "examples": [
+          {
+            "id": "b1-collective-1",
+            "text": "Mūsų name yra dvejos durys.",
+            "translation": "Naša kuća ima dvoja vrata.",
+            "focus": "dvejos",
+            "distractors": [
+              "dvi",
+              "dveji",
+              "du"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-collective-2",
+            "text": "Gyvenau Kaune trejus metus.",
+            "translation": "Tri godine živio sam u Kaunasu.",
+            "focus": "trejus",
+            "distractors": [
+              "trys",
+              "treji",
+              "trejų"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-collective-3",
+            "text": "Nusipirkau dvejus marškinius.",
+            "translation": "Kupio sam dvije košulje.",
+            "focus": "dvejus",
+            "distractors": [
+              "du",
+              "dveji",
+              "dvejų"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-collective-4",
+            "text": "Mano dukrai jau ketveri metai.",
+            "translation": "Moja kći već ima četiri godine.",
+            "focus": "ketveri",
+            "distractors": [
+              "keturių",
+              "ketverius",
+              "ketverios"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-collective-5",
+            "text": "Po penkerių metų jis grįžo į Lietuvą.",
+            "translation": "Nakon pet godina vratio se u Litvu.",
+            "focus": "penkerių",
+            "distractors": [
+              "penki",
+              "penkeri",
+              "penkerius"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-collective-6",
+            "text": "Prie stalo sėdėjo penketas vaikų.",
+            "translation": "Za stolom je sjedilo petero djece.",
+            "focus": "penketas",
+            "distractors": [
+              "penkeri",
+              "penkerios",
+              "penkis"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-collective-7",
+            "text": "Jis dirbo ten dešimt metų.",
+            "translation": "Ondje je radio deset godina.",
+            "focus": "metų",
+            "distractors": [
+              "metai",
+              "metus",
+              "metais"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "dveji",
+          "treji",
+          "ketveri",
+          "penkeri",
+          "dvejetas",
+          "penketas"
+        ]
+      }
+    },
+    {
+      "row": 20,
+      "label": "Vremenske rečenice: kai, kol, kai tik, prieš tai, kai",
+      "lesson": {
+        "id": "b1-time-clauses",
+        "level": "b1",
+        "title": "Vremenske rečenice: kai, kol, kai tik, po to, kai",
+        "summary": "kai (kad) traži futur kad radnja tek dolazi: Kai grįšiu, paskambinsiu. kol znači dok, i u značenju dok ne: Palauk, kol ateisiu. kai tik je čim; po to, kai je nakon što; prieš tai, kai je prije nego što. Rečenice uvijek odvaja zarez.",
+        "pattern": [
+          "Kai + futur, futur: Kai grįšiu, paskambinsiu.",
+          "kol = dok / dok ne: Kol tu ilsiesi, ... ; Palauk, kol ateisiu.",
+          "kai tik = čim; po to, kai = nakon što; prieš tai, kai = prije nego što"
+        ],
+        "body": [
+          "kai (kad) veže vremensku rečenicu uz glavnu, sa zarezom između njih: Kai buvau mažas, gyvenau kaime (kad sam bio mali, živio sam na selu). Kad radnja tek dolazi, litavski stavlja futur u obje rečenice. Hrvatski tu ima prezent svršenog glagola ili futur II (kad se vratim, kad se budem vratio), a litavski obični futur, doslovno kad ću se vratiti: Kai grįšiu namo, tau paskambinsiu (kad se vratim kući, nazvat ću te), Kai baigsi darbą, pasakyk (reci mi kad završiš posao). Kai grįžtu, paskambinu s prezentom znači nešto drugo: kad god dođem kući, nazovem, kao navika. Upitna riječ je kada (kad?), a obični veznik u izjavi je kai: Kada grįši? Kai baigsiu darbą. Čut ćeš i kada kao veznik, Kada grįšiu, paskambinsiu, što je također ispravno, ali kai je češći i neutralniji izbor. Pazi na lažnog prijatelja: litavsko kad znači da (Žinau, kad... = znam da...), a hrvatsko kad je litavsko kai.",
+          "kol ima dva značenja, kao hrvatsko dok. Za nešto što traje istodobno znači dok, sve dok: Kol tu ilsiesi, aš paruošiu vakarienę (dok se ti odmaraš, ja ću pripremiti večeru), Kol esu jaunas, noriu keliauti (dok sam mlad, želim putovati). S krajnjom točkom znači dok ne: Palauk, kol ateisiu (pričekaj dok ne dođem), Sėdėsime čia, kol baigsis lietus (sjedit ćemo ovdje dok ne prestane kiša). U tom značenju čut ćeš i ne- na glagolu, osobito iza niječne glavne rečenice: Neišeisiu, kol nebaigsiu (neću otići dok ne završim). To ne- ne okreće značenje, baš kao ne u hrvatskom dok ne dođem. Ipak, za razliku od hrvatskog, u litavskom ne nije obvezan: i Palauk, kol ateisiu i Palauk, kol neateisiu ispravni su, a oblik bez ne- jednostavniji je za upotrebu.",
+          "kai tik (čim) kaže da druga radnja slijedi odmah: Kai tik sužinosiu, tau parašysiu (čim saznam, napisat ću ti). po to, kai (nakon što) i prieš tai, kai (prije nego što) slažu dva događaja po redu: Po to, kai baigė universitetą, jis išvažiavo į Londoną (nakon što je završio fakultet, odselio se u London), Prieš tai, kai atvažiavau į Lietuvą, nemokėjau lietuviškai (prije nego što sam došao u Litvu, nisam znao litavski). Zarez može stajati i ispred cijele skupine, po to kai, prieš tai kai, kad te dvije riječi nisu naglašene; oba su načina ispravna.",
+          "Za prošle događaje vremenska rečenica ima prošlo vrijeme: Kai atėjau, jis jau miegojo (kad sam stigao, on je već spavao). Vremenska rečenica može stajati prva ili druga, a zarez se piše u oba slučaja: Paskambinsiu, kai grįšiu. U hrvatskom se zarez ispred kad iza glavne rečenice ne piše, a u litavskom se piše uvijek. Zapamti futur iza kai i kai tik, i iza kol u značenju dok ne, kad god je događaj još pred tobom: prezent prema hrvatskom kad se vratim ovdje je najčešća pogreška hrvatskih govornika. Samo kol u značenju dok često zadržava prezent, kao u Kol tu ilsiesi."
+        ],
+        "examples": [
+          {
+            "id": "b1-time-clauses-1",
+            "text": "Kai grįšiu namo, tau paskambinsiu.",
+            "translation": "Kad se vratim kući, nazvat ću te.",
+            "focus": "grįšiu",
+            "distractors": [
+              "grįžtu",
+              "grįžau",
+              "grįžęs"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-time-clauses-2",
+            "text": "Palauk, kol ateisiu.",
+            "translation": "Pričekaj dok ne dođem.",
+            "focus": "kol",
+            "distractors": [
+              "kai",
+              "kuris",
+              "kad"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-time-clauses-3",
+            "text": "Kol tu ilsiesi, aš paruošiu vakarienę.",
+            "translation": "Dok se ti odmaraš, ja ću pripremiti večeru.",
+            "focus": "Kol",
+            "distractors": [
+              "Ar",
+              "Nes",
+              "Bei"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-time-clauses-4",
+            "text": "Kai tik sužinosiu, tau parašysiu.",
+            "translation": "Čim saznam, napisat ću ti.",
+            "focus": "Kai tik",
+            "distractors": [
+              "Kol tik",
+              "Nors tik",
+              "Nes tik"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-time-clauses-5",
+            "text": "Po to, kai baigė universitetą, jis išvažiavo į Londoną.",
+            "translation": "Nakon što je završio fakultet, odselio se u London.",
+            "focus": "baigė",
+            "distractors": [
+              "baigs",
+              "baigia",
+              "baigti"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-time-clauses-6",
+            "text": "Kai atėjau, jis jau miegojo.",
+            "translation": "Kad sam stigao, on je već spavao.",
+            "focus": "atėjau",
+            "distractors": [
+              "ateisiu",
+              "ateinu",
+              "ateiti"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-time-clauses-7",
+            "text": "Sėdėsime čia, kol baigsis lietus.",
+            "translation": "Sjedit ćemo ovdje dok ne prestane kiša.",
+            "focus": "baigsis",
+            "distractors": [
+              "baigėsi",
+              "baigtis",
+              "baigsiu"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-time-clauses-8",
+            "text": "Kada grįši? Kai baigsiu darbą.",
+            "translation": "Kad ćeš se vratiti? Kad završim posao.",
+            "focus": "Kada",
+            "distractors": [
+              "Kai",
+              "Kol",
+              "Kas"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "kai",
+          "kol"
+        ]
+      }
+    },
+    {
+      "row": 21,
+      "label": "Jer i iako: kadangi, nors",
+      "lesson": {
+        "id": "b1-cause-concession",
+        "level": "b1",
+        "title": "Jer i iako: kadangi, nes, nors, tačiau, vis dėlto",
+        "summary": "nes i kadangi znače jer: nes dolazi iza glavne rečenice, a kadangi može stajati i na početku (Kadangi lijo, likome namie). todėl, kad ističe razlog. nors znači iako; tačiau znači ali, međutim; vis dėlto znači ipak.",
+        "pattern": [
+          "..., nes ... / Kadangi ..., ... / todėl, kad ...",
+          "Nors ..., ... (bet ...)",
+          "..., tačiau ... ; ..., bet vis dėlto ..."
+        ],
+        "body": [
+          "nes (jer) uvodi razlog iza glavne rečenice: Likau namie, nes sirgau (ostao sam kod kuće jer sam bio bolestan). Nikad ne stoji na početku rečenice. kadangi (budući da, jer) malo je službeniji i može stajati i naprijed: Kadangi lijo, likome namie (budući da je padala kiša, ostali smo kod kuće), ili Likome namie, kadangi lijo. todėl, kad i dėl to, kad (zato što, zbog toga što) stavljaju naglasak na razlog, često u odgovoru na kodėl? (zašto?): Pavėlavau todėl, kad sugedo autobusas (zakasnio sam zato što se pokvario autobus). Ne miješaj ih sa samim todėl (zato, stoga), koje izriče posljedicu: Sugedo autobusas, todėl pavėlavau (autobus se pokvario, pa sam zakasnio).",
+          "nors (iako, premda) uvodi činjenicu za koju bi se očekivalo da spriječi glavnu radnju: Nors buvo šalta, vaikai žaidė lauke (iako je bilo hladno, djeca su se igrala vani), Ėjau į darbą, nors sirgau (išao sam na posao iako sam bio bolestan). Iza rečenice s nors litavski može glavnu rečenicu započeti i s bet (ali): Nors buvo vėlu, bet niekas nėjo miegoti (iako je bilo kasno, nitko nije išao spavati). U hrvatskom bi tu stajalo ipak ili ne bi stajalo ništa (spoj iako ..., ali ... hrvatski jezični savjetnici smatraju pogreškom), a u litavskom je ispravno i s bet i bez njega.",
+          "tačiau (ali, međutim) službeniji je bet. Spaja dvije rečenice sa zarezom ispred sebe ili otvara novu rečenicu: Norėjau ateiti, tačiau neturėjau laiko (htio sam doći, ali nisam imao vremena). vis dėlto (ipak, unatoč svemu) kaže da nešto vrijedi usprkos svemu: Buvo sunku, bet vis dėlto baigėme darbą laiku (bilo je teško, ali smo ipak završili posao na vrijeme), Vis dėlto tu teisus (ipak si u pravu). Piše se kao dvije riječi i, kao hrvatsko ipak, ne odvaja se zarezima. U govoru je u istom smislu često vis tiek (svejedno, ipak).",
+          "Pravilo za zarez je jednostavno: zarez ispred nes, kadangi, nors, tačiau i kad, i zarez iza rečenice koja stoji prva: Kadangi lijo, ... ; Nors buvo šalta, ... . Pazi: hrvatski ispred jer i iako iza glavne rečenice zarez obično ne piše, a litavski ga piše uvijek. Riječi po značenju: razlog su nes, kadangi, todėl, kad; posljedica je todėl; iznenađenje usprkos nečemu su nors i vis dėlto; obična suprotnost je bet ili tačiau."
+        ],
+        "examples": [
+          {
+            "id": "b1-cause-concession-1",
+            "text": "Likau namie, nes sirgau.",
+            "translation": "Ostao sam kod kuće jer sam bio bolestan.",
+            "focus": "nes",
+            "distractors": [
+              "nors",
+              "todėl",
+              "tačiau"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-cause-concession-2",
+            "text": "Kadangi lijo, likome namie.",
+            "translation": "Budući da je padala kiša, ostali smo kod kuće.",
+            "focus": "Kadangi",
+            "distractors": [
+              "Nes",
+              "Nors",
+              "Todėl"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-cause-concession-3",
+            "text": "Nors buvo šalta, vaikai žaidė lauke.",
+            "translation": "Iako je bilo hladno, djeca su se igrala vani.",
+            "focus": "Nors",
+            "distractors": [
+              "Nes",
+              "Todėl",
+              "Tačiau"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-cause-concession-4",
+            "text": "Norėjau ateiti, tačiau neturėjau laiko.",
+            "translation": "Htio sam doći, ali nisam imao vremena.",
+            "focus": "tačiau",
+            "distractors": [
+              "nes",
+              "kadangi",
+              "todėl"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-cause-concession-5",
+            "text": "Buvo sunku, bet vis dėlto baigėme darbą laiku.",
+            "translation": "Bilo je teško, ali smo ipak završili posao na vrijeme.",
+            "focus": "vis dėlto",
+            "distractors": [
+              "nes",
+              "kadangi",
+              "kol"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-cause-concession-6",
+            "text": "Pavėlavau todėl, kad sugedo autobusas.",
+            "translation": "Zakasnio sam zato što se pokvario autobus.",
+            "focus": "todėl",
+            "distractors": [
+              "nors",
+              "tačiau",
+              "vis dėlto"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-cause-concession-7",
+            "text": "Ėjau į darbą, nors sirgau.",
+            "translation": "Išao sam na posao iako sam bio bolestan.",
+            "focus": "nors",
+            "distractors": [
+              "nes",
+              "kadangi",
+              "kad"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-cause-concession-8",
+            "text": "Sugedo autobusas, todėl pavėlavau.",
+            "translation": "Autobus se pokvario, pa sam zakasnio.",
+            "focus": "todėl",
+            "distractors": [
+              "nes",
+              "kadangi",
+              "nors"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "kadangi",
+          "nes",
+          "nors",
+          "tačiau"
+        ]
+      }
+    },
+    {
+      "row": 22,
+      "label": "Što više…, to više: kuo… tuo…",
+      "lesson": {
+        "id": "b1-comparison-2",
+        "level": "b1",
+        "title": "Što više…, to više: kuo… tuo…; vis geriau",
+        "summary": "kuo + komparativ ..., tuo + komparativ ... znači što više ..., to više ...: Kuo daugiau skaitai, tuo daugiau žinai. vis + komparativ znači sve više: vis geriau (sve bolje). kuo + komparativ sam znači što više moguće: kuo greičiau (što prije).",
+        "pattern": [
+          "Kuo + komparativ ..., tuo + komparativ ...",
+          "vis + komparativ = sve + komparativ: vis šalčiau (sve hladnije)",
+          "kuo + komparativ (bez tuo) = što prije, što brže: kuo greičiau"
+        ],
+        "body": [
+          "Za što više ..., to više ... litavski stavlja kuo ispred prvog komparativa (poredbenog oblika) i tuo ispred drugog, sa zarezom između dviju polovica, posve kao hrvatsko što ..., to ...: Kuo daugiau skaitai, tuo daugiau žinai (što više čitaš, to više znaš), Kuo anksčiau atsikelsi, tuo daugiau padarysi (što ranije ustaneš, to ćeš više napraviti). kuo i tuo instrumentali su od kas i tas, doslovno čime više, time više, i nikad se ne mijenjaju. Komparativi koji ti najčešće trebaju jesu daugiau (više), mažiau (manje), geriau (bolje), greičiau (brže) i anksčiau (ranije).",
+          "Komparativ može biti prilog, kao gore, ili pridjev koji se slaže sa svojom imenicom: Kuo vyresnis, tuo protingesnis (što stariji, to mudriji), Kuo didesnis miestas, tuo brangesni butai (što je grad veći, to su stanovi skuplji). Kratke izreke potpuno izostavljaju glagol: Kuo daugiau, tuo geriau (što više, to bolje), Kuo toliau, tuo blogiau (što dalje, to gore). Ovdje dolazi samo komparativ: Kuo daugiau, tuo gerai je pogrešno.",
+          "vis s komparativom znači sve više, kao hrvatsko sve s komparativom: Darosi vis šalčiau (postaje sve hladnije), Tu kalbi lietuviškai vis geriau (govoriš litavski sve bolje), Darbo vis daugiau (posla je sve više). Uz to često ide darytis (postajati): Darosi vis tamsiau (postaje sve tamnije).",
+          "kuo s komparativom, ali bez tuo, znači što ... moguće, kao hrvatsko što prije: Ateik kuo greičiau (dođi što prije), Parašyk kuo trumpiau (napiši što kraće), Rinkis kuo pigesnį bilietą (izaberi što jeftiniju kartu). Razlikuj to od para kuo ... tuo: jedan kuo sam znači što ... moguće, a kuo iza kojeg slijedi tuo znači što više ..., to više."
+        ],
+        "examples": [
+          {
+            "id": "b1-comparison-2-1",
+            "text": "Kuo daugiau skaitai, tuo daugiau žinai.",
+            "translation": "Što više čitaš, to više znaš.",
+            "focus": "tuo",
+            "distractors": [
+              "kuo",
+              "to",
+              "tas"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-comparison-2-2",
+            "text": "Kuo anksčiau atsikelsi, tuo daugiau padarysi.",
+            "translation": "Što ranije ustaneš, to ćeš više napraviti.",
+            "focus": "anksčiau",
+            "distractors": [
+              "anksti",
+              "ankstesnis",
+              "anksčiausiai"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-comparison-2-3",
+            "text": "Kuo vyresnis, tuo protingesnis.",
+            "translation": "Što stariji, to mudriji.",
+            "focus": "protingesnis",
+            "distractors": [
+              "protingas",
+              "protingiausias",
+              "protingai"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-comparison-2-4",
+            "text": "Kuo daugiau, tuo geriau.",
+            "translation": "Što više, to bolje.",
+            "focus": "geriau",
+            "distractors": [
+              "gerai",
+              "geras",
+              "geriausias"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-comparison-2-5",
+            "text": "Darosi vis šalčiau.",
+            "translation": "Postaje sve hladnije.",
+            "focus": "šalčiau",
+            "distractors": [
+              "šalta",
+              "šaltai",
+              "šaltas"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-comparison-2-6",
+            "text": "Tu kalbi lietuviškai vis geriau.",
+            "translation": "Govoriš litavski sve bolje.",
+            "focus": "vis",
+            "distractors": [
+              "tas",
+              "kas",
+              "tą"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-comparison-2-7",
+            "text": "Ateik kuo greičiau.",
+            "translation": "Dođi što prije.",
+            "focus": "kuo",
+            "distractors": [
+              "tuo",
+              "kas",
+              "tas"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 23,
+      "label": "Bezlične rečenice: lyja, sninga, man skauda",
+      "lesson": {
+        "id": "b1-impersonal",
+        "level": "b1",
+        "title": "Bezlične rečenice: lyja, sninga, man skauda, man sekasi",
+        "summary": "Glagoli za vremenske prilike nemaju nikakav subjekt: Lyja, Sninga, Temsta. Kod nekih stanja osoba stoji u dativu: Man skauda galvą (boli me glava), Man sekasi (ide mi dobro). Glagol ostaje u trećem licu.",
+        "pattern": [
+          "Lyja. Sninga. Temsta. Šąla. (bez subjekta, kao hrvatsko kiši, sniježi)",
+          "Man skauda galvą: osoba u dativu + skauda + dio tijela u akuzativu",
+          "Kaip tau sekasi? Man sekasi gerai. Man nesiseka."
+        ],
+        "body": [
+          "Litavski glagoli za vremenske prilike stoje sami, bez subjekta, kao hrvatski kiši, sniježi, grmi: Lyja (pada kiša), Sninga (pada snijeg), Šąla (mrzne), Temsta (smrkava se), Aušta (sviće), Griaudžia (grmi). Mijenjaju se po vremenima kao svaki glagol u trećem licu: Vakar lijo (jučer je padala kiša), Rytoj snigs (sutra će padati snijeg), Jau sutemo (već se smrknulo), a ne- dobivaju kao i inače: Nelyja (ne pada kiša). Dodati ispred jis ili tai pogrešno je; reci samo Lyja. Infinitivi (rječnički oblici) su lyti (lyja, lijo), snigti (sninga, snigo), temti (temsta, temo) i šalti (šąla, šalo).",
+          "Bol se izriče sa skaudėti (boljeti): osoba koja je osjeća stoji u dativu, glagol skauda u trećem licu, a dio tijela u akuzativu: Man skauda galvą (boli me glava), Jam skauda gerklę (boli ga grlo), Vaikui skauda pilvą (dijete boli trbuh). Pazi, padeži su drukčiji nego u hrvatskom: hrvatski kaže boli me (akuzativ) glava (nominativ), a litavski man (dativ) galvą (akuzativ). Zato ne reci Mane skauda po uzoru na boli me. Nauči dio tijela u akuzativu, galvą; u svakodnevnom govoru čut ćeš i nominativ, Man galva skauda, ali akuzativ je siguran izbor. Prošlo vrijeme: Vakar man skaudėjo dantį (jučer me bolio zub). Liječnik pita Kur skauda? (gdje vas boli?).",
+          "sektis (ići dobro, uspijevati) radi na isti način, s osobom u dativu, kao hrvatsko ide mi: Kaip tau sekasi? (kako ti ide?), Man sekasi gerai (ide mi dobro), Jam nesiseka (ne ide mu). Uz ne- se -si premješta ispred korijena: nesiseka, a ne nesekasi. Ono što ide dobro može biti infinitiv: Jai gerai sekasi mokytis (dobro joj ide u školi). Imenica sėkmė (sreća, uspjeh) istog je korijena: Sėkmės! (sretno!).",
+          "Još nekoliko čestih obrazaca bez subjekta: Atrodo, kad lis (izgleda da će padati kiša), Man norisi miegoti (spava mi se), Užteks! (dosta!). Man norisi gradi se kao hrvatsko spava mi se: dativ i povratni oblik. Man reikia, man patinka i Man šalta rade na sličan način i imaju posebne lekcije. Nasuprot tome, mnoge riječi za prirodu imaju subjekt: Šviečia saulė (sja sunce), Pučia vėjas (puše vjetar), sa saulė i vėjas u nominativu."
+        ],
+        "examples": [
+          {
+            "id": "b1-impersonal-1",
+            "text": "Lauke lyja jau trečią dieną.",
+            "translation": "Vani pada kiša već treći dan.",
+            "focus": "lyja",
+            "distractors": [
+              "lija",
+              "lyti",
+              "lyjame"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-impersonal-2",
+            "text": "Vakar visą dieną snigo.",
+            "translation": "Jučer je cijeli dan padao snijeg.",
+            "focus": "snigo",
+            "distractors": [
+              "sninga",
+              "snigs",
+              "snigti"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-impersonal-3",
+            "text": "Žiemą anksti temsta.",
+            "translation": "Zimi se rano smrkava.",
+            "focus": "temsta",
+            "distractors": [
+              "temti",
+              "temstu",
+              "temsti"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-impersonal-4",
+            "text": "Man labai skauda galvą.",
+            "translation": "Jako me boli glava.",
+            "focus": "galvą",
+            "distractors": [
+              "galvų",
+              "galvos",
+              "galvai"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-impersonal-5",
+            "text": "Vaikui skauda pilvą.",
+            "translation": "Dijete boli trbuh.",
+            "focus": "Vaikui",
+            "distractors": [
+              "Vaikas",
+              "Vaiką",
+              "Vaiko"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-impersonal-6",
+            "text": "Kaip tau sekasi naujame darbe?",
+            "translation": "Kako ti ide na novom poslu?",
+            "focus": "tau",
+            "distractors": [
+              "tu",
+              "tave",
+              "tavo"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-impersonal-7",
+            "text": "Šiandien man nesiseka.",
+            "translation": "Danas mi ništa ne ide.",
+            "focus": "nesiseka",
+            "distractors": [
+              "nesekasi",
+              "seka",
+              "nesiseku"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-impersonal-8",
+            "text": "Lijo, bet dabar šviečia saulė.",
+            "translation": "Padala je kiša, ali sada sja sunce.",
+            "focus": "saulė",
+            "distractors": [
+              "saulę",
+              "saulės",
+              "saulei"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "lyti",
+          "snigti",
+          "temti",
+          "skaudėti",
+          "sektis"
+        ]
+      }
+    },
+    {
+      "row": 24,
+      "label": "Male riječi: gi, juk, net, tik, dar, jau",
+      "lesson": {
+        "id": "b1-particles",
+        "level": "b1",
+        "title": "Male riječi: gi, juk, net, tik, dar, jau",
+        "summary": "Čestice dodaju stav i ističu riječ. juk (pa, ta, znaš) poziva se na zajedničko znanje; gi dodaje naglasak ili nestrpljivost; net (čak) i tik (samo) stoje ispred riječi koju ističu; dar (još) i jau (već) označavaju vrijeme.",
+        "pattern": [
+          "Juk sakiau! Ateik gi! Kur gi tu buvai?",
+          "net / tik ispred riječi koju ističu: Net vaikai žino. Liko tik dvi minutės.",
+          "dar ne- = još ne; jau nebe- = više ne"
+        ],
+        "body": [
+          "juk (pa, ta, znaš) podsjeća slušatelja na nešto što zna ili bi trebao znati i obično stoji na početku, kao hrvatsko pa: Juk sakiau! (pa rekao sam ti!), Juk šiandien sekmadienis (pa danas je nedjelja), Juk tu žinai, kad aš negaliu (pa znaš da ne mogu). gi dodaje naglasak ili nestrpljivost i stoji iza riječi koju ističe: Ateik gi! (ma dođi već!), Kur gi tu buvai? (gdje si ti to bio?). Nekoliko riječi s gi piše se zajedno: argi, negi, nejaugi (zar, zar doista?): Argi tu nežinojai? (zar nisi znao?).",
+          "net (čak) i tik (samo) stoje odmah ispred riječi koju ističu, pa premještanje mijenja značenje: Net vaikai tai žino (čak i djeca to znaju), Jis net nepaskambino (nije čak ni nazvao), Tik Jonas atėjo laiku (samo je Jonas došao na vrijeme), Liko tik dvi minutės (ostale su samo dvije minute). Pazi na lažnog prijatelja: litavsko tik znači samo, a ne hrvatsko tik (sasvim blizu). Za upravo, maloprije reci ką tik: Jonas ką tik atėjo (Jonas je upravo došao).",
+          "dar znači još: Jis dar miega (još spava), Dar kavos? (još kave?), dar kartą (još jednom). Ne brkaj ga s hrvatskom imenicom dar (poklon). S ne- znači još ne: Dar nebaigiau (još nisam završio). jau znači već: Jau baigiau (već sam završio). Za više ne litavski koristi predmetak nebe- na glagolu, obično s jau: Aš ten jau nebedirbu (ondje više ne radim). Dakle dar ne- i jau nebe- suprotnosti su, kao hrvatsko još ne i više ne; samo se nebe- piše zajedno s glagolom.",
+          "Čestice kao juk, gi, net, tik, dar i jau ne odvajaju se zarezima: Juk sakiau, bez zareza iza Juk. Iznimka je na (pa, no), iza kojeg obično stoji zarez: Na, gerai (no, dobro). Kratke su i uglavnom nenaglašene, pa ih je lako ne čuti, a ipak nose stav govornika. Ostale koje ćeš često čuti jesu gal (možda), vos (jedva), lyg (kao da) i na (no, pa)."
+        ],
+        "examples": [
+          {
+            "id": "b1-particles-1",
+            "text": "Juk sakiau, kad lis!",
+            "translation": "Pa rekao sam ti da će padati kiša!",
+            "focus": "Juk",
+            "distractors": [
+              "Bei",
+              "Nė",
+              "Nei"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-particles-2",
+            "text": "Ateik gi pas mus!",
+            "translation": "Ma dođi k nama!",
+            "focus": "gi",
+            "distractors": [
+              "juk",
+              "net",
+              "nei"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-particles-3",
+            "text": "Net vaikai tai žino.",
+            "translation": "Čak i djeca to znaju.",
+            "focus": "Net",
+            "distractors": [
+              "Bei",
+              "Nė",
+              "Nei"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-particles-4",
+            "text": "Liko tik dvi minutės.",
+            "translation": "Ostale su samo dvije minute.",
+            "focus": "tik",
+            "distractors": [
+              "nė",
+              "nei",
+              "bei"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-particles-5",
+            "text": "Dar nebaigiau rašyti laiško.",
+            "translation": "Još nisam završio pisati pismo.",
+            "focus": "nebaigiau",
+            "distractors": [
+              "baigiau",
+              "baigsiu",
+              "nebaigdamas"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-particles-6",
+            "text": "Aš ten jau nebedirbu.",
+            "translation": "Ondje više ne radim.",
+            "focus": "nebedirbu",
+            "distractors": [
+              "bedirbu",
+              "nebedirbti",
+              "nebedirba"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-particles-7",
+            "text": "Jis net nepaskambino.",
+            "translation": "Nije čak ni nazvao.",
+            "focus": "nepaskambino",
+            "distractors": [
+              "nepaskambinti",
+              "nepaskambinau",
+              "paskambinti"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-particles-8",
+            "text": "Argi tu nežinojai?",
+            "translation": "Zar nisi znao?",
+            "focus": "Argi",
+            "distractors": [
+              "Ar gi",
+              "Nors",
+              "Bei"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "gi",
+          "juk",
+          "net",
+          "tik",
+          "dar",
+          "jau"
+        ]
+      }
+    },
+    {
+      "row": 25,
+      "label": "Još o predmecima: per-, pra-, už-, ap-",
+      "lesson": {
+        "id": "b1-prefix-meanings",
+        "level": "b1",
+        "title": "Još o predmecima: per-, pra-, už-, ap-",
+        "summary": "Predmeci dodaju više od smjera. per- je kroz, preko, ponovno ili previše; pra- je pokraj, mimo, ali i propuštanje ili početak; už- je zatvaranje, pokrivanje, zapisivanje, kratak posjet ili početak stanja; ap- je oko ili posvuda.",
+        "pattern": [
+          "per-: pereiti (prijeći, proći kroz), perskaityti (pročitati do kraja), perdaryti (preraditi)",
+          "pra-: praeiti (proći pokraj, mimo), pramiegoti (uspavati se); už-: uždaryti (zatvoriti), užeiti (svratiti)",
+          "ap-: apeiti (obići), apsirengti (odjenuti se), aprašyti (opisati)"
+        ],
+        "body": [
+          "Litavski predmeci (prefiksi) rade slično hrvatskima, a često im i značenjem odgovaraju: per- otprilike hrvatskom pre-, pra- hrvatskom pro-, už- hrvatskom za-, ap- hrvatskom o-, ob-. Pazi na lažne parove: litavsko pra- u glagolima nije hrvatsko pra- (pradjed), nego je bliže pro-. Osnovno je značenje od per- (kroz, preko) kretanje kroz nešto ili preko nečega: pereiti gatvę (prijeći ulicu), perplaukti upę (preplivati rijeku). Od kroz dolazi činjenje nečega od početka do kraja: perskaityti knygą (pročitati knjigu do kraja), te činjenje ponovno ili drukčije: perdaryti (preraditi), perrašyti (prepisati), persigalvoti (predomisliti se). Može značiti i previše: pervargti (premoriti se), persivalgyti (prejesti se).",
+          "pra- (pokraj, mimo) je kretanje pokraj neke točke: praeiti pro namą (proći pokraj kuće), pravažiuoti stotelę (proći vozilom pokraj svoje stanice, propustiti je). U prenesenom smislu: Laikas greitai praeina (vrijeme brzo prolazi), Skausmas praėjo (bol je prošla). pra- često znači propuštanje ili gubitak: pramiegoti (uspavati se, prespavati), praleisti (propustiti, ali i provesti vrijeme: praleisti atostogas prie jūros, provesti godišnji odmor na moru), prarasti (izgubiti). Uz nekoliko glagola označava nagli početak: pravirkti (rasplakati se), prabilti (progovoriti), kao hrvatsko pro- u progovoriti, prohodati. Razlikuj praeiti pro (proći pokraj) i pereiti per (prijeći preko).",
+          "už- (iza, gore, zatvoreno) pokriva zatvaranje i pokrivanje: uždaryti (zatvoriti), užrakinti (zaključati), užkloti (pokriti dekom), i zapisivanje: užrašyti telefono numerį (zapisati broj telefona). Znači i odlazak gore ili iza: užlipti į kalną (popeti se na brdo), te kratak posjet usput: užeiti pas draugą (svratiti do prijatelja). Uz glagole stanja označava početak, kao hrvatsko za-: užmigti (zaspati), užsidegti (zapaliti se, upaliti se). Ovamo pripadaju i užsakyti (naručiti, rezervirati) i užmiršti (zaboraviti).",
+          "ap- (oko, posvuda) je kretanje oko nečega, kao hrvatsko o-, ob-: apeiti namą (obići kuću), apvažiuoti ežerą (obići jezero autom), i pokrivanje cijele površine ili osobe: apsirengti (obući se), apšviesti (osvijetliti). U prenesenom smislu: aprašyti (opisati), apgalvoti (promisliti), apgauti (prevariti). Ispred b i p postaje api-: apibėgti (optrčati), apibūdinti (opisati, okarakterizirati). Glagol s predmetkom obično pokazuje i da je radnja dovršena, kao hrvatski svršeni glagol, o čemu govori lekcija o dovršenim radnjama."
+        ],
+        "examples": [
+          {
+            "id": "b1-prefix-meanings-1",
+            "text": "Perskaičiau visą knygą per savaitgalį.",
+            "translation": "Preko vikenda pročitao sam cijelu knjigu.",
+            "focus": "Perskaičiau",
+            "distractors": [
+              "Praskaičiau",
+              "Užskaičiau",
+              "Apskaičiau"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-prefix-meanings-2",
+            "text": "Užmigau ir pravažiavau savo stotelę.",
+            "translation": "Zaspao sam i propustio svoju stanicu.",
+            "focus": "pravažiavau",
+            "distractors": [
+              "pravažiuoti",
+              "užvažiavau",
+              "apvažiavau"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-prefix-meanings-3",
+            "text": "Užrašyk mano telefono numerį.",
+            "translation": "Zapiši moj broj telefona.",
+            "focus": "Užrašyk",
+            "distractors": [
+              "Aprašyk",
+              "Prarašyk",
+              "Užrašytas"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-prefix-meanings-4",
+            "text": "Vakare užeisiu pas tave.",
+            "translation": "Navečer ću svratiti do tebe.",
+            "focus": "užeisiu",
+            "distractors": [
+              "praeisiu",
+              "apeisiu",
+              "užeiti"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-prefix-meanings-5",
+            "text": "Laikas greitai praeina.",
+            "translation": "Vrijeme brzo prolazi.",
+            "focus": "praeina",
+            "distractors": [
+              "pereina",
+              "užeina",
+              "apeina"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-prefix-meanings-6",
+            "text": "Durys buvo užrakintos, todėl apėjome namą.",
+            "translation": "Vrata su bila zaključana, pa smo obišli kuću.",
+            "focus": "apėjome",
+            "distractors": [
+              "perėjome",
+              "užėjome",
+              "apeiti"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-prefix-meanings-7",
+            "text": "Šiandien pramiegojau ir pavėlavau į darbą.",
+            "translation": "Danas sam se uspavao i zakasnio na posao.",
+            "focus": "pramiegojau",
+            "distractors": [
+              "pramiegoti",
+              "užmiegojau",
+              "apmiegojau"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-prefix-meanings-8",
+            "text": "Vaikas staiga pravirko.",
+            "translation": "Dijete se odjednom rasplakalo.",
+            "focus": "pravirko",
+            "distractors": [
+              "pervirko",
+              "užvirko",
+              "apvirko"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "perskaityti",
+          "praeiti",
+          "užrašyti",
+          "apeiti",
+          "užeiti",
+          "pramiegoti"
+        ]
+      }
+    },
+    {
+      "row": 26,
+      "label": "Odnosne riječi: tas, kas; tai, ką; kur",
+      "lesson": {
+        "id": "b1-ka-kas",
+        "level": "b1",
+        "title": "Odnosne riječi: tas, kas; tai, ką; kur",
+        "summary": "Iza tai i viskas odnosna je riječ kas, u padežu koji traži njezina rečenica, a iza tas obično također kas: Tas, kas dirba, valgo; Tai, ką sakei, tiesa; viskas, ko reikia. Iza mjesta kur radi kao kuriame. Iza obične imenice koristi se kuris.",
+        "pattern": [
+          "Tas, kas ...: Tas, kas daug skaito, daug žino.",
+          "Tai, ką / ko / kas ...: Tai, ką sakei, tiesa.",
+          "Mjesto + kur: Miestas, kur gyvenu = Miestas, kuriame gyvenu."
+        ],
+        "body": [
+          "Odnosna rečenica iza tai (to, ono), viskas (sve) ili niekas (ništa) počinje s kas (tko, što), a ne s kuris. Iza tas (onaj, taj) kas je uobičajena riječ kad misliš na bilo koga, iako je i tas, kuris ispravno: Tas, kas dirba, valgo (onaj tko radi, jede), Tai, ką sakei, tiesa (ono što si rekao istina je), Viskas, ko reikia, yra čia (sve što treba ovdje je). Par odgovara hrvatskom onaj tko, ono što, sve što. U poslovicama kas dolazi prvi, a tas drugi: Kas nedirba, tas nevalgo (tko ne radi, taj ne jede).",
+          "kas dobiva padež koji traži njegova rečenica, a ne padež od tas ili tai, isto kao hrvatsko što i tko: Tai, ką sakei (sakyti, reći, traži akuzativ ką), Tai, ko nežinau (genitiv ko iza niječnog glagola), Tai, kas atsitiko (kas je subjekt od atsitiko, dogodilo se), Tas, kam reikia pagalbos (onaj kome treba pomoć, dativ iza reikia), Tai, apie ką kalbame (ono o čemu govorimo). tas i tai sa svoje strane dobivaju padež glavne rečenice: Padėk tam, kas prašo pagalbos (pomozi onome tko traži pomoć), Galvoju apie tai, ką vakar sakei (razmišljam o onome što si jučer rekao). Zarezi stoje oko odnosne rečenice: jedan ispred kas i jedan iza rečenice ako se rečenica nastavlja. Pazi: hrvatski u onaj tko, ono što zarez ne piše, a litavski ga piše uvijek.",
+          "Iza obične imenice odnosna je riječ kuris, kuri, kao što je pokazala jedna od prijašnjih lekcija, isto kao hrvatsko koji, koja: Tai žmogus, kuris man padėjo (to je čovjek koji mi je pomogao). kas iza imenice za osobu, kao u žmogus, kas..., nije standardni litavski, iako hrvatski može reći i čovjek što mi je pomogao: tu uvijek uzmi kuris. Iza imenice za mjesto kur (gdje) može zamijeniti kuriame ili kurioje (u kojem, u kojoj): Tai miestas, kur gimiau (to je grad gdje sam se rodio), isto što i Tai miestas, kuriame gimiau. Iza imenice za vrijeme isto radi kai (kad): Prisimenu dieną, kai susipažinome (sjećam se dana kad smo se upoznali).",
+          "Kad je značenje jasno, tas ili tai često se izostavlja: Daryk, ką nori (radi što hoćeš), Imk, ką nori (uzmi što god hoćeš). Ustaljeni izrazi koje ćeš čuti: Kas bus, tas bus (što bude, bit će), viskas, ką turiu (sve što imam). Zapamti da tas, kas govori o bilo kome, općenito; za određenu, već spomenutu osobu uobičajeni je izbor imenica i kuris."
+        ],
+        "examples": [
+          {
+            "id": "b1-ka-kas-1",
+            "text": "Tai, ką sakei, tiesa.",
+            "translation": "Ono što si rekao istina je.",
+            "focus": "ką",
+            "distractors": [
+              "kas",
+              "ko",
+              "kuris"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-ka-kas-2",
+            "text": "Tas, kas daug skaito, daug žino.",
+            "translation": "Tko puno čita, puno zna.",
+            "focus": "kas",
+            "distractors": [
+              "ką",
+              "kam",
+              "ko"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-ka-kas-3",
+            "text": "Čia yra viskas, ko reikia kelionei.",
+            "translation": "Ovdje je sve što ti treba za put.",
+            "focus": "ko",
+            "distractors": [
+              "kurio",
+              "kam",
+              "kuo"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-ka-kas-4",
+            "text": "Padėk tam, kas prašo pagalbos.",
+            "translation": "Pomozi onome tko traži pomoć.",
+            "focus": "tam",
+            "distractors": [
+              "tas",
+              "tą",
+              "to"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-ka-kas-5",
+            "text": "Galvoju apie tai, ką vakar sakei.",
+            "translation": "Razmišljam o onome što si jučer rekao.",
+            "focus": "tai",
+            "distractors": [
+              "to",
+              "tam",
+              "tas"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-ka-kas-6",
+            "text": "Tai miestas, kur gimiau.",
+            "translation": "To je grad gdje sam se rodio.",
+            "focus": "kur",
+            "distractors": [
+              "kas",
+              "kuris",
+              "ką"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-ka-kas-7",
+            "text": "Tai žmogus, kuris man padėjo.",
+            "translation": "To je čovjek koji mi je pomogao.",
+            "focus": "kuris",
+            "distractors": [
+              "kas",
+              "kurį",
+              "ką"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 27,
+      "label": "Red riječi i isticanje",
+      "lesson": {
+        "id": "b1-word-order",
+        "level": "b1",
+        "title": "Red riječi i isticanje: Knygą perskaičiau vakar",
+        "summary": "Tko što radi pokazuju nastavci, a ne mjesto u rečenici, pa je litavski red riječi slobodan, kao hrvatski. Neutralni red je subjekt, glagol, objekt; ono što je već poznato dolazi prvo, a novo i važno na kraj. Kratke zamjenice u službi objekta obično stoje ispred glagola: Aš jį mačiau.",
+        "pattern": [
+          "Poznato prvo, novo na kraju.",
+          "Vakar perskaičiau knygą (što sam radio) / Knygą perskaičiau vakar (kada)",
+          "Zamjenice objekta ispred glagola: Aš jį mačiau. Ji man padėjo."
+        ],
+        "body": [
+          "Padežni nastavci pokazuju ulogu svake riječi, pa litavski, kao i hrvatski, može premještati riječi, a da se ne izgubi tko je što kome učinio: Šuo kando katę i Katę kando šuo oba znače da je pas ugrizao mačku, jer je šuo (pas) u nominativu, a katę (mačka) u akuzativu. Neutralni red je subjekt, glagol, objekt: Jonas skaito knygą (Jonas čita knjigu). No red nije slučajan: pokazuje o čemu rečenica govori i što je novo.",
+          "Osnovno je pravilo isto kao u hrvatskom: ono što je već poznato, tema, dolazi prvo, a nova, važna informacija ide na kraj. Vakar perskaičiau knygą (jučer sam pročitao knjigu) odgovara na pitanje što si radio jučer? Knygą perskaičiau vakar (knjigu sam pročitao jučer) odgovara na pitanje kad si pročitao knjigu?, a knjiga je već poznata. Isto tako Į Vilnių atvažiavo prezidentas (u Vilnius je stigao predsjednik) kaže tko je stigao, a Prezidentas atvažiavo į Vilnių kaže kamo je predsjednik stigao.",
+          "Nenaglašene zamjenice u službi objekta (mane, tave, jį, ją, man, tau, jam i tako dalje) obično stoje ispred glagola: Aš jį mačiau (vidio sam ga), Ji man labai padėjo (puno mi je pomogla), Aš tave myliu (volim te). To nisu enklitike kao hrvatske ga, mi, te, pa nemaju strogo drugo mjesto u rečenici; jednostavno stoje ispred glagola. Zamjenica iza glagola također je ispravna, ali je ističe: Aš mačiau jį, ne ją (vidio sam njega, a ne nju). Hrvatski tu uzima puni oblik njega, a litavski isti oblik jį samo premješta. Riječi za vrijeme i mjesto često otvaraju rečenicu i postavljaju okvir: Vakar, Šiandien, Lietuvoje.",
+          "Neki su redovi stalni. Pridjevi i posvojne zamjenice stoje ispred imenice, kao u hrvatskom: gražus senas miestas (lijep stari grad), mano brolis (moj brat). Imenica u genitivu također stoji ispred svoje imenice, za razliku od hrvatskog: brolio namas (bratova kuća, doslovno brata kuća), a hrvatski kaže kuća mog brata. Iza imenice ti oblici zvuče pjesnički ili istaknuto. Prijedlozi stoje ispred imenice, čestica ne stoji odmah ispred riječi koju niječe, a upitne riječi i ar obično dolaze prve: Kur tu gyveni? U opuštenom govoru poznata tema često dolazi ispred upitne riječi: Tu kur gyveni? (ti gdje živiš?). U rečenici s kad (da, a ne hrvatsko kad), kuris (koji) ili nes (jer) ta riječ dolazi prva, a ostalo je slobodno."
+        ],
+        "examples": [
+          {
+            "id": "b1-word-order-1",
+            "text": "Katę kando šuo.",
+            "translation": "Mačku je ugrizao pas.",
+            "focus": "šuo",
+            "distractors": [
+              "šunį",
+              "šuns",
+              "šuniu"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-word-order-2",
+            "text": "Knygą perskaičiau vakar.",
+            "translation": "Knjigu sam pročitao jučer.",
+            "focus": "Knygą",
+            "distractors": [
+              "Knyga",
+              "Knygos",
+              "Knygai"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-word-order-3",
+            "text": "Vakar sutikau seną draugą.",
+            "translation": "Jučer sam sreo starog prijatelja.",
+            "focus": "draugą",
+            "distractors": [
+              "draugas",
+              "draugo",
+              "draugui"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-word-order-4",
+            "text": "Aš jį mačiau parduotuvėje.",
+            "translation": "Vidio sam ga u trgovini.",
+            "focus": "jį",
+            "distractors": [
+              "jis",
+              "jo",
+              "jam"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-word-order-5",
+            "text": "Ji man labai padėjo.",
+            "translation": "Puno mi je pomogla.",
+            "focus": "man",
+            "distractors": [
+              "mane",
+              "aš",
+              "manęs"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-word-order-6",
+            "text": "Į Vilnių atvažiavo prezidentas.",
+            "translation": "U Vilnius je stigao predsjednik.",
+            "focus": "prezidentas",
+            "distractors": [
+              "prezidentą",
+              "prezidento",
+              "prezidentui"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-word-order-7",
+            "text": "Aš mačiau jį, ne ją.",
+            "translation": "Vidio sam njega, a ne nju.",
+            "focus": "jį",
+            "distractors": [
+              "jis",
+              "jo",
+              "jam"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-word-order-8",
+            "text": "Tai gražus senas miestas.",
+            "translation": "To je lijep stari grad.",
+            "focus": "gražus",
+            "distractors": [
+              "graži",
+              "gražų",
+              "gražiai"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

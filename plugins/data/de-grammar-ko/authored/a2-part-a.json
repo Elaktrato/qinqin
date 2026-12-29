@@ -1,0 +1,1962 @@
+{
+  "level": {
+    "id": "a2"
+  },
+  "rows": [
+    {
+      "row": 1,
+      "label": "3격(여격): dem, der, einem, den ...-n (복수)",
+      "lesson": {
+        "id": "a2-dative-articles",
+        "level": "a2",
+        "title": "3격(여격): dem, der, einem, den ...-n",
+        "summary": "3격(여격)은 wem?(누구에게?)에 답하는 격이에요. 관사가 바뀌어요: 남성과 중성은 dem/einem, 여성은 der/einer, 복수는 den이고 복수 명사에는 -n이 붙어요.",
+        "pattern": [
+          "남성/중성: dem / einem / meinem · 여성: der / einer / meiner",
+          "복수: den + 명사 + -n (den Kindern, den Freunden)"
+        ],
+        "body": [
+          "3격(여격)은 간접목적어의 격이에요. 무언가를 주거나, 돕거나, 보여 주는 상대가 3격이 돼요. 의문사는 wem?(누구에게?)이에요. 3격은 특정 동사와 전치사 뒤에도 오는데, 이것은 다음 과들에서 배워요. 한국어에서는 ‘아이에게’처럼 명사 뒤에 조사 에게를 붙여 상대를 나타내지요. 독일어에서는 이 역할을 주로 명사 앞의 관사가 해요. 그래서 관사를 격에 맞게 바꿔야 해요.",
+          "형태는 이래요. 남성과 중성은 dem과 einem이에요(der Mann → dem Mann, das Kind → dem Kind). 여성은 der와 einer예요(die Frau → der Frau). kein과 소유관사도 같은 어미를 써요: keinem, meinem, deinem, unserem, 그리고 keiner, meiner, ihrer. 복수에서는 관사가 den이 되고 명사에 -n이 붙어요: die Kinder → den Kindern, die Freunde → den Freunden. 복수형이 이미 -n이나 -s로 끝나면 아무것도 붙이지 않아요: den Frauen, den Autos.",
+          "자주 빠지는 함정이 있어요. 여성 3격 der는 남성 1격(주격) der와 모양이 똑같아서, 명사가 남성이라고 착각하기 쉬워요. der Frau는 남성이 아니라 여성 명사의 3격이라는 것을 기억하세요. 또 하나 흔한 실수는 복수의 -n을 빼먹는 거예요(den Kindern 대신 den Kinder).",
+          "대조 예문 Ich frage den Lehrer에는 4격(대격)이 있어요. fragen은 4격 목적어를 쓰기 때문이에요(wen? 누구를?). 한국어로는 ‘선생님께 물어봐요’라고 께나 에게를 쓰니까 3격을 고르기 쉬운데, 독일어는 4격이에요. den Lehrer(4격, 남성 단수)와 den Gästen(3격 복수)을 비교해 보세요. 둘 다 den으로 시작하지만 3격 복수에서는 명사에 -n이 붙고, 남성 단수 3격이라면 dem이 돼요."
+        ],
+        "examples": [
+          {
+            "id": "a2-dative-articles-1",
+            "text": "Ich helfe dem Kind.",
+            "translation": "저는 아이를 도와줘요.",
+            "focus": "dem",
+            "distractors": [
+              "den",
+              "das",
+              "der"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-articles-2",
+            "text": "Wir fahren mit der Straßenbahn.",
+            "translation": "우리는 트램을 타고 가요.",
+            "focus": "der",
+            "distractors": [
+              "die",
+              "dem",
+              "den"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-articles-3",
+            "text": "Das Fahrrad gehört einem Freund von mir.",
+            "translation": "그 자전거는 제 친구 거예요.",
+            "focus": "einem",
+            "distractors": [
+              "einen",
+              "ein",
+              "eine"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-articles-4",
+            "text": "Ana zeigt den Kindern die Stadt.",
+            "translation": "아나는 아이들에게 도시를 구경시켜 줘요.",
+            "focus": "Kindern",
+            "distractors": [
+              "Kinder",
+              "Kind"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-dative-articles-5",
+            "text": "Ich spreche mit einer Kollegin.",
+            "translation": "저는 동료와 이야기하고 있어요.",
+            "focus": "einer",
+            "distractors": [
+              "eine",
+              "einem",
+              "einen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-articles-6",
+            "text": "Das Essen schmeckt den Gästen.",
+            "translation": "음식이 손님들 입에 맞아요.",
+            "focus": "den Gästen",
+            "distractors": [
+              "die Gäste",
+              "den Gäste",
+              "der Gäste"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-articles-7",
+            "text": "Ich frage den Lehrer.",
+            "translation": "저는 선생님께 물어봐요.",
+            "focus": "den",
+            "distractors": [
+              "dem",
+              "der"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "der",
+          "ein",
+          "kein",
+          "mein"
+        ]
+      }
+    },
+    {
+      "row": 2,
+      "label": "3격 목적어를 쓰는 동사 (helfen, gefallen, gehören, danken, schmecken)",
+      "lesson": {
+        "id": "a2-dative-verbs",
+        "level": "a2",
+        "title": "3격을 쓰는 동사: helfen, gefallen, gehören, danken, schmecken",
+        "summary": "어떤 동사는 4격(대격)이 아니라 3격(여격) 목적어를 써요: Ich helfe dir, Das gefällt mir, Die Tasche gehört ihm. 이런 동사는 격과 함께 외워 두세요.",
+        "pattern": [
+          "jemandem helfen / danken / gratulieren / antworten",
+          "etwas gefällt / gehört / schmeckt + jemandem (mir, dir, ihm ...)"
+        ],
+        "body": [
+          "독일어 동사는 대부분 4격(대격) 목적어를 써요. 그런데 작지만 아주 자주 쓰는 동사 무리는 3격(여격)을 써요: helfen(돕다), danken(감사하다), gratulieren(축하하다), antworten(대답하다), gefallen(마음에 들다), gehören(~의 것이다), schmecken(맛있다, 입에 맞다). jemandem helfen, jemandem danken처럼 격과 함께 외우세요.",
+          "한국어와 비교하면 도움이 돼요. danken, gratulieren, antworten은 한국어에서도 ‘선생님께 감사해요’, ‘친구에게 대답해요’처럼 께나 에게를 쓰니까 어렵지 않아요. 문제는 helfen이에요. 한국어로는 ‘엄마를 도와요’라고 을/를을 쓰기 때문에 Ich helfe dich라고 하기 쉬워요. 독일어에서는 Ich helfe dir, Ich helfe meiner Mutter가 맞아요.",
+          "gefallen과 schmecken은 한국어의 ‘마음에 들다’, ‘맛있다’와 구조가 비슷해요. 마음에 드는 것이 주어이고, 좋아하는 사람은 3격이에요. Der Film gefällt mir는 ‘(저는) 그 영화가 마음에 들어요’라는 뜻이에요. 한국어에서 ‘영화가’가 주어인 것처럼, 독일어에서도 동사는 사람이 아니라 영화에 맞춰 gefällt가 돼요. Das Essen schmeckt mir는 ‘음식이 (제 입에) 맞아요’, 즉 ‘음식이 맛있어요’라는 뜻이에요. 주어가 복수면 동사도 복수예요: Die Schuhe gefallen mir. gehören도 같아요: Die Tasche gehört mir(그 가방은 제 거예요).",
+          "3격 인칭대명사는 mir, dir, ihm, ihr, ihm, uns, euch, ihnen, 그리고 존칭 Ihnen이에요. 대조 예문 Ich rufe dich morgen an에서 anrufen(전화하다)은 4격(dich)을 써요. 한국어로는 ‘너한테 전화할게’라고 한테를 쓰지만, 독일어는 4격이에요. Ich helfe dir(3격)와 Ich rufe dich an(4격)을 비교해 보세요. besuchen(방문하다), fragen(묻다), sehen(보다)도 4격을 써요."
+        ],
+        "examples": [
+          {
+            "id": "a2-dative-verbs-1",
+            "text": "Ich helfe meiner Mutter.",
+            "translation": "저는 어머니를 도와드려요.",
+            "focus": "meiner",
+            "distractors": [
+              "meine",
+              "meinen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-verbs-2",
+            "text": "Der Film gefällt mir.",
+            "translation": "저는 그 영화가 마음에 들어요.",
+            "focus": "mir",
+            "distractors": [
+              "mich",
+              "ich"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-verbs-3",
+            "text": "Gehört die Tasche dir?",
+            "translation": "그 가방 네 거야?",
+            "focus": "dir",
+            "distractors": [
+              "dich",
+              "du"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-verbs-4",
+            "text": "Wir danken Ihnen für die Hilfe.",
+            "translation": "도와주셔서 감사합니다.",
+            "focus": "Ihnen",
+            "distractors": [
+              "Sie",
+              "Ihre"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-verbs-5",
+            "text": "Schmeckt dir die Suppe?",
+            "translation": "수프 맛있어?",
+            "focus": "dir",
+            "distractors": [
+              "dich",
+              "du"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-verbs-6",
+            "text": "Ich gratuliere dir zum Geburtstag.",
+            "translation": "생일 축하해! (직역: 너에게 생일을 축하해.)",
+            "focus": "gratuliere dir",
+            "distractors": [
+              "gratuliere dich",
+              "gratuliert dich"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-verbs-7",
+            "text": "Ich rufe dich morgen an.",
+            "translation": "내일 너한테 전화할게.",
+            "focus": "dich",
+            "distractors": [
+              "dir",
+              "du"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "helfen",
+          "gefallen",
+          "gehören",
+          "danken",
+          "schmecken",
+          "gratulieren",
+          "antworten"
+        ]
+      }
+    },
+    {
+      "row": 3,
+      "label": "3격과 4격을 함께 쓰는 동사 (geben, schenken, zeigen)와 목적어 순서",
+      "lesson": {
+        "id": "a2-dative-accusative",
+        "level": "a2",
+        "title": "3격과 4격을 함께: geben, schenken, zeigen과 목적어 순서",
+        "summary": "geben, schenken, zeigen, bringen, erklären은 목적어가 둘이에요: 사람은 3격(여격), 물건은 4격(대격)이에요. 둘 다 명사면 3격이 4격 앞에 와요. 4격 대명사는 3격 앞에 와요.",
+        "pattern": [
+          "Ich gebe + 3격 (dem Mann) + 4격 (das Buch)",
+          "Ich gebe + es / ihn / sie + 3격 (dir, dem Mann)"
+        ],
+        "body": [
+          "geben(주다), schenken(선물하다), zeigen(보여 주다), bringen(가져다주다), erklären(설명하다), schicken(보내다) 같은 동사는 목적어가 둘이에요. 받는 사람은 3격(여격), 물건은 4격(대격)이에요. 한국어의 ‘여동생에게 책을’과 같아요: 에게가 붙는 쪽이 3격, 을/를이 붙는 쪽이 4격이에요. Ich schenke meiner Schwester ein Buch는 ‘여동생에게 책을 선물해요’라는 뜻이에요. 사람은 wem?(누구에게?), 물건은 was?(무엇을?)로 물어요.",
+          "한국어는 조사가 있어서 ‘책을 여동생에게’라고 순서를 바꿔도 되지만, 독일어에는 목적어 순서에 규칙이 있어요. 두 목적어가 모두 명사이면 보통 3격이 먼저, 4격이 나중에 와요: Ich gebe dem Kind den Ball. 한국어에서 흔히 쓰는 순서(아이에게 공을)와 같아요. 하나가 대명사이면 대명사가 명사 앞에 와요: Kannst du mir das Foto zeigen? 둘 다 대명사이면 4격이 3격 앞에 와요: Ich gebe es dir, Ich zeige ihn dir.",
+          "대조 예문 Ich gebe es meinem Bruder에서 물건은 대명사 es(4격)라서 3격 meinem Bruder 앞에 와요. Ich gebe meinem Bruder das Geld(명사 둘, 3격이 먼저)와 Ich gebe es meinem Bruder(4격 대명사가 먼저)를 비교해 보세요. 명사 둘일 때처럼 대명사를 3격 뒤에 두는 것이 흔한 실수예요: Ich gebe meinem Bruder es는 틀려요."
+        ],
+        "examples": [
+          {
+            "id": "a2-dative-accusative-1",
+            "text": "Ich schenke meiner Schwester ein Buch.",
+            "translation": "저는 여동생에게 책을 선물해요.",
+            "focus": "meiner",
+            "distractors": [
+              "meine",
+              "meinen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-dative-accusative-2",
+            "text": "Ich gebe es meinem Bruder.",
+            "translation": "저는 그걸 남동생에게 줘요.",
+            "focus": "es",
+            "distractors": [
+              "ihm",
+              "er"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-accusative-3",
+            "text": "Kannst du mir das Foto zeigen?",
+            "translation": "나한테 그 사진 보여 줄 수 있어?",
+            "focus": "mir",
+            "distractors": [
+              "mich",
+              "ich"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-dative-accusative-4",
+            "text": "Wem gibst du die Blumen?",
+            "translation": "그 꽃 누구한테 줘?",
+            "focus": "Wem",
+            "distractors": [
+              "Wen",
+              "Wer"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-accusative-5",
+            "text": "Petra zeigt den Gästen ihre Wohnung.",
+            "translation": "페트라는 손님들에게 자기 집을 보여 줘요.",
+            "focus": "den Gästen",
+            "distractors": [
+              "die Gäste",
+              "der Gäste"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-dative-accusative-6",
+            "text": "Der Kellner bringt uns die Rechnung.",
+            "translation": "웨이터가 우리에게 계산서를 가져다줘요.",
+            "focus": "uns",
+            "distractors": [
+              "wir",
+              "unser"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "geben",
+          "schenken",
+          "zeigen",
+          "bringen",
+          "erklären",
+          "wem"
+        ]
+      }
+    },
+    {
+      "row": 4,
+      "label": "4격 지배 전치사 (für, ohne, durch, gegen, um)",
+      "lesson": {
+        "id": "a2-accusative-prepositions",
+        "level": "a2",
+        "title": "4격 지배 전치사: für, ohne, durch, gegen, um",
+        "summary": "für(~을 위해), ohne(~ 없이), durch(~을 지나), gegen(~에 맞서, ~에 부딪혀), um(~ 둘레에, ~시에) 뒤에는 언제나 4격(대격)을 써요: für meinen Vater, ohne den Hund.",
+        "pattern": [
+          "für / ohne / durch / gegen / um + 4격",
+          "für den / einen / meinen Vater · für die Mutter · für das Kind"
+        ],
+        "body": [
+          "자주 쓰는 전치사 다섯 개는 언제나 4격(대격)을 써요: für(~을 위해), ohne(~ 없이), durch(~을 지나, ~을 통과해), gegen(~에 맞서; 무언가에 부딪힐 때는 ~에), um(~ 둘레에; um acht Uhr, 여덟 시에). 한국어는 ‘아버지를 위해’, ‘개 없이’처럼 조사나 표현이 명사 뒤에 오지만, 독일어 전치사는 명사 앞에 오고 뒤따르는 관사의 격을 정해요. 다섯 개를 한 묶음으로 외우면 쉬워요. 예를 들어 머리글자로 만든 말 FUDGO(für, um, durch, gegen, ohne)로 기억할 수 있어요.",
+          "4격에서 눈에 보이게 바뀌는 것은 남성뿐이에요: der Vater → den Vater, ein Freund → einen Freund, mein Bruder → meinen Bruder. 여성, 중성, 복수는 1격(주격)과 같아요: für die Mutter, für das Kind, für die Kinder. 그래서 어미를 가장 자주 빼먹는 곳이 남성이에요: für mein Vater는 틀리고 für meinen Vater가 맞아요.",
+          "뜻에 관해 알아 둘 점이 몇 가지 있어요. ohne는 관사 없이 자주 써요: Kaffee ohne Zucker(설탕 없는 커피). um은 공간에서 무언가의 둘레를 뜻하기도 해요: Die Kinder laufen um das Haus. gegen은 ‘~에 맞서’라는 뜻 외에 부딪힐 때의 ‘~에’도 돼요: gegen einen Baum fahren(차를 몰다가 나무에 부딪히다).",
+          "대조 예문에는 3격(여격)을 쓰는 mit가 있어요: mit ihrem Bruder. 반대말인 mit와 ohne를 비교해 보세요: mit meinem Freund(3격), ohne meinen Freund(4격). 뜻도 반대이고 격도 다르니 따로따로 외우세요."
+        ],
+        "examples": [
+          {
+            "id": "a2-accusative-prepositions-1",
+            "text": "Das Geschenk ist für meinen Vater.",
+            "translation": "그 선물은 아버지께 드릴 거예요.",
+            "focus": "meinen",
+            "distractors": [
+              "meinem",
+              "mein"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-accusative-prepositions-2",
+            "text": "Wir gehen ohne den Hund spazieren.",
+            "translation": "우리는 개 없이 산책하러 가요.",
+            "focus": "den Hund",
+            "distractors": [
+              "dem Hund",
+              "der Hund"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-accusative-prepositions-3",
+            "text": "Wir fahren durch den Tunnel.",
+            "translation": "우리는 차를 타고 터널을 지나가요.",
+            "focus": "den",
+            "distractors": [
+              "dem",
+              "der"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-accusative-prepositions-4",
+            "text": "Der Bus ist gegen einen Baum gefahren.",
+            "translation": "버스가 나무에 부딪혔어요.",
+            "focus": "einen",
+            "distractors": [
+              "einem",
+              "ein"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-accusative-prepositions-5",
+            "text": "Die Kinder laufen um das Haus.",
+            "translation": "아이들이 집 주위를 뛰어다녀요.",
+            "focus": "das",
+            "distractors": [
+              "dem",
+              "der"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-accusative-prepositions-6",
+            "text": "Ana geht mit ihrem Bruder ins Kino.",
+            "translation": "아나는 남동생과 영화 보러 가요.",
+            "focus": "ihrem",
+            "distractors": [
+              "ihren",
+              "ihre"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "für",
+          "ohne",
+          "durch",
+          "gegen",
+          "um"
+        ]
+      }
+    },
+    {
+      "row": 5,
+      "label": "3격 지배 전치사 (mit, bei, von, zu, aus, nach, seit, gegenüber)",
+      "lesson": {
+        "id": "a2-dative-prepositions",
+        "level": "a2",
+        "title": "3격 지배 전치사: mit, bei, von, zu, aus, nach, seit, gegenüber",
+        "summary": "aus, bei, mit, nach, seit, von, zu, gegenüber 뒤에는 이동이 있어도 언제나 3격(여격)을 써요: zum Arzt, aus der Schweiz, mit dem Bus.",
+        "pattern": [
+          "aus / bei / mit / nach / seit / von / zu / gegenüber + 3격",
+          "zu dem = zum · zu der = zur · bei dem = beim · von dem = vom"
+        ],
+        "body": [
+          "자주 쓰는 전치사 여덟 개는 언제나 3격(여격)을 써요: aus(~에서, ~ 밖으로), bei(~의 집에서, ~ 근처에), mit(~와 함께; 교통수단이면 ~을 타고), nach(~ 후에; 도시와 대부분의 나라 이름 앞에서는 ~으로), seit(~ 전부터, ~ 이래로), von(~에서, ~의), zu(~에게, ~으로), gegenüber(~ 맞은편에). 이동을 말할 때도 3격은 그대로예요: Ich gehe zum Arzt(병원에 가요), Ich komme aus der Schweiz. 어딘가로 간다고 해서 4격(대격)으로 바꾸면 안 돼요.",
+          "몇몇은 관사와 합쳐져요: zu dem → zum, zu der → zur, bei dem → beim, von dem → vom. Ich gehe zum Arzt, Sie fährt zur Arbeit. gegenüber는 명사 뒤에 올 수도 있고, 대명사와 함께라면 언제나 뒤에 와요: mir gegenüber(제 맞은편에).",
+          "seit는 과거에 시작해서 지금도 이어지는 일에 쓰고, 현재형과 함께 써요: Seit einem Jahr lerne ich Deutsch(1년 전부터 독일어를 배우고 있어요). 한국어로도 ‘1년째 배우고 있어요’라고 현재로 말하지요. ‘1년 동안 배웠어요’처럼 -았/었-으로 생각해서 현재완료를 쓰면 안 돼요. 아직 이어지는 일이라면 Ich habe seit einem Jahr Deutsch gelernt는 틀려요.",
+          "실수가 가장 많은 곳은 mit 뒤의 형태예요: mit der Straßenbahn, mit dem Bus, mit meinen Freunden. 대조 예문에는 4격 지배 전치사 ohne가 있어요: ohne meinen Freund. mit meinem Freund(3격)와 ohne meinen Freund(4격)를 비교해 보세요."
+        ],
+        "examples": [
+          {
+            "id": "a2-dative-prepositions-1",
+            "text": "Marko kommt aus der Schweiz.",
+            "translation": "마르코는 스위스 출신이에요.",
+            "focus": "der",
+            "distractors": [
+              "die",
+              "dem"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-prepositions-2",
+            "text": "Ich wohne bei meinen Eltern.",
+            "translation": "저는 부모님과 함께 살아요.",
+            "focus": "meinen Eltern",
+            "distractors": [
+              "meine Eltern",
+              "meiner Eltern"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-prepositions-3",
+            "text": "Nach dem Unterricht gehen wir nach Hause.",
+            "translation": "수업이 끝나고 우리는 집에 가요.",
+            "focus": "dem",
+            "distractors": [
+              "den",
+              "der"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-dative-prepositions-4",
+            "text": "Seit einem Jahr lerne ich Deutsch.",
+            "translation": "저는 1년 전부터 독일어를 배우고 있어요.",
+            "focus": "einem",
+            "distractors": [
+              "einen",
+              "ein"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-dative-prepositions-5",
+            "text": "Ich gehe heute zum Arzt.",
+            "translation": "저는 오늘 병원에 가요.",
+            "focus": "zum",
+            "distractors": [
+              "zur",
+              "zu den"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-dative-prepositions-6",
+            "text": "Die Apotheke ist gegenüber dem Bahnhof.",
+            "translation": "약국은 역 맞은편에 있어요.",
+            "focus": "dem",
+            "distractors": [
+              "den",
+              "der"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-prepositions-7",
+            "text": "Ich komme ohne meinen Freund.",
+            "translation": "저는 남자 친구 없이 갈게요.",
+            "focus": "meinen",
+            "distractors": [
+              "meinem",
+              "mein"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "aus",
+          "bei",
+          "mit",
+          "nach",
+          "seit",
+          "von",
+          "zu",
+          "gegenüber"
+        ]
+      }
+    },
+    {
+      "row": 6,
+      "label": "3·4격 지배 전치사: wo? + 3격, wohin? + 4격 (in, an, auf, unter, über, vor, hinter, neben, zwischen)",
+      "lesson": {
+        "id": "a2-two-way-prepositions",
+        "level": "a2",
+        "title": "3·4격 지배 전치사: wo?와 wohin?",
+        "summary": "in, an, auf, unter, über, vor, hinter, neben, zwischen 아홉 개는 wo?(어디에?)에는 3격(여격)을, wohin?(어디로?)에는 4격(대격)을 써요.",
+        "pattern": [
+          "wo? → 전치사 + 3격: auf dem Tisch, im Garten",
+          "wohin? → 전치사 + 4격: auf den Tisch, ins Kino"
+        ],
+        "body": [
+          "전치사 in, an, auf, unter, über, vor, hinter, neben, zwischen은 3·4격 지배 전치사(Wechselpräpositionen)라고 해요. 무언가가 어떤 장소에 있어서 wo?(어디에?)라고 물을 때는 3격(여격)을 써요: Das Buch liegt auf dem Tisch. 무언가가 어떤 장소를 향해 움직여서 wohin?(어디로?)이라고 물을 때는 4격(대격)을 써요: Ich lege das Buch auf den Tisch.",
+          "한국어에서는 ‘책이 탁자 위에 있어요’와 ‘책을 탁자 위에 놓아요’에 똑같이 에를 써요. 그래서 조사만 보고는 격을 고를 수 없어요. 매번 스스로 물어보세요: 새로운 장소로 옮겨 가는 움직임이 있나요? 있으면 4격, 없으면 3격이에요. 이 규칙은 아홉 개 전치사 모두에 적용돼요: unter dem Tisch(탁자 밑에, 위치), unter den Tisch(탁자 밑으로, 이동). ‘정원에서 놀아요’처럼 한 장소 안에서 움직이는 것은 이동이 아니에요: Die Kinder spielen im Garten(3격).",
+          "몇몇 형태는 관사와 합쳐져요: in dem → im, in das → ins, an dem → am, an das → ans. 그래서 Wir gehen ins Kino(어디로?)이지만 Wir sind im Kino(어디에?)예요.",
+          "대조 예문 Wir fahren morgen zur Oma의 전치사는 zu예요. zu는 이동(어디로?)이 있어도 언제나 3격을 써요. wo/wohin 규칙은 이 과의 아홉 개 전치사에만 적용돼요. zu, nach, aus는 언제나 3격, für, durch, um은 언제나 4격이에요. 질문이 무엇이든 상관없어요."
+        ],
+        "examples": [
+          {
+            "id": "a2-two-way-prepositions-1",
+            "text": "Das Buch liegt auf dem Tisch.",
+            "translation": "책이 탁자 위에 있어요.",
+            "focus": "dem",
+            "distractors": [
+              "den",
+              "der"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-two-way-prepositions-2",
+            "text": "Ich lege das Buch auf den Tisch.",
+            "translation": "저는 책을 탁자 위에 놓아요.",
+            "focus": "den",
+            "distractors": [
+              "dem",
+              "der"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-two-way-prepositions-3",
+            "text": "Wir gehen heute Abend ins Kino.",
+            "translation": "우리는 오늘 저녁에 영화관에 가요.",
+            "focus": "ins",
+            "distractors": [
+              "im",
+              "in dem"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-two-way-prepositions-4",
+            "text": "Die Kinder spielen im Garten.",
+            "translation": "아이들이 정원에서 놀고 있어요.",
+            "focus": "im",
+            "distractors": [
+              "ins",
+              "in den"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-two-way-prepositions-5",
+            "text": "Hängst du das Bild an die Wand?",
+            "translation": "그림을 벽에 걸 거야?",
+            "focus": "die",
+            "distractors": [
+              "der",
+              "dem"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-two-way-prepositions-6",
+            "text": "Die Katze schläft unter dem Bett.",
+            "translation": "고양이가 침대 밑에서 자고 있어요.",
+            "focus": "dem",
+            "distractors": [
+              "das",
+              "den"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-two-way-prepositions-7",
+            "text": "Wir fahren morgen zur Oma.",
+            "translation": "우리는 내일 할머니 댁에 가요.",
+            "focus": "zur",
+            "distractors": [
+              "zum",
+              "zu die"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "in",
+          "an",
+          "auf",
+          "unter",
+          "über",
+          "vor",
+          "hinter",
+          "neben",
+          "zwischen",
+          "wo",
+          "wohin"
+        ]
+      }
+    },
+    {
+      "row": 7,
+      "label": "위치 동사: stellen/stehen, legen/liegen, setzen/sitzen, hängen",
+      "lesson": {
+        "id": "a2-stellen-stehen",
+        "level": "a2",
+        "title": "위치 동사: stellen과 stehen, legen과 liegen, setzen과 sitzen, hängen",
+        "summary": "이 동사 쌍은 동작(stellen, legen, setzen + 4격(대격), wohin?)과 상태(stehen, liegen, sitzen + 3격(여격), wo?)를 구별해요. hängen은 둘 다에 써요.",
+        "pattern": [
+          "stellen / legen / setzen / hängen + wohin? + 4격",
+          "stehen / liegen / sitzen / hängen + wo? + 3격"
+        ],
+        "body": [
+          "독일어는 물건이 어떤 자세로 있는지를 말해요: 세워져 있으면 stehen, 눕혀져 있으면 liegen, 앉아 있으면 sitzen, 걸려 있으면 hängen이에요. 한국어로는 대개 ‘놓다’와 ‘있다’로 충분하지만, 독일어는 자세에 따라 동사를 골라요. 냉장고 안의 병은 서 있고(steht), 탁자 위의 휴대폰은 누워 있고(liegt), 벽의 그림은 걸려 있어요(hängt).",
+          "자세마다 동사가 두 개씩 있어요. 동작 동사는 누군가가 무언가를 옮긴다는 뜻이에요: stellen(세워 놓다), legen(눕혀 놓다), setzen(앉히다), hängen(걸다). 이 동사는 wohin?, 4격(대격)과 함께 써요: Ich stelle die Flasche in den Kühlschrank. 상태 동사는 무언가가 이미 어디에 있는지 말해요: stehen, liegen, sitzen, hängen. 이 동사는 wo?, 3격(여격)과 함께 써요: Die Flasche steht im Kühlschrank. 동작 동사는 규칙 동사(stellte, gestellt)이고, 상태 동사는 불규칙 동사(stand, gestanden)예요. 사람에게는 sich setzen을 써요: Ana setzt sich auf den Stuhl, 그다음에는 Ana sitzt auf dem Stuhl이에요.",
+          "한국어에도 비슷한 짝이 있어요: 앉히다와 앉아 있다, 걸다와 걸려 있다, 세우다와 서 있다처럼요. 독일어에서 흔한 실수는 Ich lege das Handy auf den Tisch 대신 Ich liege das Handy auf den Tisch라고 하는 거예요. 이렇게 기억하면 도움이 돼요: 동작 동사(legen, setzen, stellen)는 4격 목적어가 있고 전치사 뒤에도 4격을 써요(wohin?). 상태 동사(liegen, sitzen, stehen)는 목적어가 없고 전치사 뒤에 3격을 써요(wo?). 또 liegen과 sitzen에는 i가, legen과 setzen에는 e가 있어요.",
+          "대조 예문 Ich hänge die Lampe über den Tisch에서 hängen은 동작이든 상태든 현재형이 같아요. 차이는 목적어와 격으로 알 수 있어요: über den Tisch(4격, 어디에 거나요?)와 an der Wand(3격, 어디에 걸려 있나요?). 현재완료에서는 형태가 달라요: ich habe gehängt(동작), es hat gehangen(상태)."
+        ],
+        "examples": [
+          {
+            "id": "a2-stellen-stehen-1",
+            "text": "Ich stelle die Flasche in den Kühlschrank.",
+            "translation": "저는 병을 냉장고에 넣어요.",
+            "focus": "stelle",
+            "distractors": [
+              "stehe",
+              "steht"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-stellen-stehen-2",
+            "text": "Die Flasche steht im Kühlschrank.",
+            "translation": "병은 냉장고 안에 있어요.",
+            "focus": "steht",
+            "distractors": [
+              "stellt",
+              "stehen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-stellen-stehen-3",
+            "text": "Leg das Handy bitte auf den Tisch!",
+            "translation": "휴대폰 좀 탁자 위에 놔 줘!",
+            "focus": "Leg",
+            "distractors": [
+              "Lieg",
+              "Liegt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-stellen-stehen-4",
+            "text": "Das Handy liegt auf dem Sofa.",
+            "translation": "휴대폰은 소파 위에 있어요.",
+            "focus": "liegt",
+            "distractors": [
+              "legt",
+              "liegen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-stellen-stehen-5",
+            "text": "Ana setzt sich auf den Stuhl.",
+            "translation": "아나가 의자에 앉아요.",
+            "focus": "setzt",
+            "distractors": [
+              "sitzt",
+              "sitzen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-stellen-stehen-6",
+            "text": "Luka sitzt am Fenster.",
+            "translation": "루카는 창가에 앉아 있어요.",
+            "focus": "sitzt",
+            "distractors": [
+              "setzt",
+              "sitzen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-stellen-stehen-7",
+            "text": "Das Bild hängt an der Wand.",
+            "translation": "그림이 벽에 걸려 있어요.",
+            "focus": "der",
+            "distractors": [
+              "die",
+              "den"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-stellen-stehen-8",
+            "text": "Ich hänge die Lampe über den Tisch.",
+            "translation": "저는 탁자 위에 전등을 달아요.",
+            "focus": "den",
+            "distractors": [
+              "dem",
+              "der"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "stellen",
+          "stehen",
+          "legen",
+          "liegen",
+          "setzen",
+          "sitzen",
+          "hängen"
+        ]
+      }
+    },
+    {
+      "row": 8,
+      "label": "4격 재귀동사 (sich freuen, sich waschen, sich interessieren)",
+      "lesson": {
+        "id": "a2-reflexive",
+        "level": "a2",
+        "title": "재귀동사: ich freue mich, du interessierst dich",
+        "summary": "재귀동사에는 인칭에 따라 바뀌는 재귀대명사가 함께 와요: mich, dich, sich, uns, euch, sich. 한국어로는 ‘자기 자신’이 필요 없는 동사도 독일어에서는 재귀동사인 경우가 많아요.",
+        "pattern": [
+          "ich freue mich · du freust dich · er/sie/es freut sich",
+          "wir freuen uns · ihr freut euch · sie/Sie freuen sich"
+        ],
+        "body": [
+          "재귀동사(reflexives Verb)에는 주어를 다시 가리키는 대명사, 즉 재귀대명사가 함께 와요. 예를 들면 sich freuen(기뻐하다, 고대하다), sich waschen(씻다), sich interessieren für(~에 관심이 있다), sich treffen(만나다), sich beeilen(서두르다), sich setzen(앉다)이 있어요. 사전에는 sich와 함께 실려 있지만, 문장에서는 대명사가 인칭에 따라 바뀌어요: mich, dich, sich, uns, euch, sich. sich는 3인칭(er, sie, es, 복수 sie, 그리고 Marko나 die Kinder 같은 명사)과 존칭 Sie에만 써요. Ich freue sich는 초보자가 자주 하는 실수예요.",
+          "한국어로 ‘서두르다’, ‘앉다’, ‘만나다’, ‘기억하다’에는 ‘자기 자신을’ 같은 말이 들어가지 않지만, 독일어에서는 sich beeilen, sich setzen, sich treffen, sich erinnern이라고 해요. sich verspäten(늦다), sich bedanken(고맙다고 말하다)도 있어요. 그러니 각 동사를 sich와 함께 외우세요.",
+          "주문장에서 재귀대명사는 동사 바로 뒤에 와요: Ich freue mich auf das Wochenende. 의문문이나 도치된 문장에서는 주어 대명사 뒤에 와요: Interessierst du dich für Fußball? Morgen treffen wir uns. 재귀동사는 정해진 전치사와 함께 쓰는 경우가 많아요: sich freuen auf(~을 고대하다), sich interessieren für, sich erinnern an(~을 기억하다). 전치사까지 함께 외우세요.",
+          "대조 예문 Die Kinder lachen über den Witz에서 lachen(웃다)은 재귀동사가 아니라서 sich가 없어요. 재귀동사를 몇 개 배우고 나면 다른 동사에도 sich를 붙이고 싶어지지만, lachen, spielen(놀다), zurückkommen(돌아오다)은 재귀동사가 아니에요. lachen über는 그냥 ‘~을 보고 웃다, ~에 대해 웃다’예요."
+        ],
+        "examples": [
+          {
+            "id": "a2-reflexive-1",
+            "text": "Ich freue mich auf das Wochenende.",
+            "translation": "주말이 기다려져요.",
+            "focus": "mich",
+            "distractors": [
+              "mir",
+              "sich"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reflexive-2",
+            "text": "Interessierst du dich für Fußball?",
+            "translation": "너 축구에 관심 있어?",
+            "focus": "dich",
+            "distractors": [
+              "dir",
+              "sich"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reflexive-3",
+            "text": "Wir treffen uns um acht Uhr.",
+            "translation": "우리는 여덟 시에 만나요.",
+            "focus": "uns",
+            "distractors": [
+              "sich",
+              "unser"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reflexive-4",
+            "text": "Marko wäscht sich jeden Morgen.",
+            "translation": "마르코는 매일 아침 씻어요.",
+            "focus": "sich",
+            "distractors": [
+              "er",
+              "ihm"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-reflexive-5",
+            "text": "Ihr müsst euch beeilen!",
+            "translation": "너희 서둘러야 해!",
+            "focus": "euch",
+            "distractors": [
+              "sich",
+              "uns"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reflexive-6",
+            "text": "Setz dich bitte!",
+            "translation": "어서 앉아!",
+            "focus": "dich",
+            "distractors": [
+              "dir",
+              "sich"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-reflexive-7",
+            "text": "Die Kinder lachen über den Witz.",
+            "translation": "아이들이 그 농담을 듣고 웃어요.",
+            "focus": "lachen",
+            "distractors": [
+              "lachen sich",
+              "lacht",
+              "lachst"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "sich",
+          "freuen",
+          "waschen",
+          "interessieren",
+          "treffen",
+          "beeilen"
+        ]
+      }
+    },
+    {
+      "row": 9,
+      "label": "3격 재귀대명사 (Ich wasche mir die Hände.)",
+      "lesson": {
+        "id": "a2-reflexive-dative",
+        "level": "a2",
+        "title": "3격 재귀대명사: Ich wasche mir die Hände",
+        "summary": "재귀동사에 4격(대격) 목적어가 하나 더 있으면 재귀대명사는 3격(여격)이 돼요: ich wasche mich, 하지만 ich wasche mir die Hände. 차이는 ich(mir)와 du(dir)에서만 보여요.",
+        "pattern": [
+          "ich wasche mich → ich wasche mir die Hände",
+          "3격: mir, dir, sich, uns, euch, sich"
+        ],
+        "body": [
+          "몸 전체를 씻을 때는 재귀대명사가 4격(대격)이에요: Ich wasche mich. 몸의 한 부분을 씻거나 자기를 위해 무언가를 할 때는 그 신체 부위나 물건(die Hände, eine Jacke)이 4격 목적어가 되고, 재귀대명사는 3격(여격)으로 바뀌어요: Ich wasche mir die Hände, Ich kaufe mir eine Jacke. 이런 동사는 4격 목적어를 두 개 가질 수 없어서, ‘나 자신’은 3격(나에게, 나를 위해)이 돼요.",
+          "3격 재귀대명사는 mir, dir, sich, uns, euch, sich예요. 4격과 다른 것은 ich(mich와 mir)와 du(dich와 dir)뿐이에요. er, sie, es, wir, ihr, sie, Sie는 형태가 같으니 걱정하지 않아도 돼요. 자주 쓰는 표현: sich die Zähne putzen(이를 닦다), sich die Haare kämmen(머리를 빗다), sich etwas kaufen(자기가 쓸 무언가를 사다), sich etwas wünschen(무언가를 갖고 싶어 하다), sich etwas ansehen(무언가를 구경하다, 보다).",
+          "신체 부위에 주의하세요. 한국어에서도 ‘제 손을 씻어요’보다 ‘손을 씻어요’라고 하지요. 독일어도 소유관사 대신 3격 대명사와 정관사를 쓰는 것이 보통이에요: Ich wasche mir die Hände. 누구의 손인지는 mir가 알려 줘요. Ich wasche meine Hände도 틀리지는 않지만 덜 자연스러워요. ‘(저를 위해) 재킷을 하나 사요’처럼 자기를 위해 하는 일에도 3격을 써요: Ich kaufe mir eine Jacke.",
+          "대조 예문 Ich wasche mich jeden Abend에는 다른 목적어가 없어서 재귀대명사가 4격(mich)이에요. Ich wasche mich(씻어요)와 Ich wasche mir die Hände(손을 씻어요)를 비교해 보세요."
+        ],
+        "examples": [
+          {
+            "id": "a2-reflexive-dative-1",
+            "text": "Ich wasche mir die Hände.",
+            "translation": "저는 손을 씻어요.",
+            "focus": "mir",
+            "distractors": [
+              "mich",
+              "meine"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reflexive-dative-2",
+            "text": "Putzt du dir die Zähne?",
+            "translation": "너 이 닦고 있어?",
+            "focus": "dir",
+            "distractors": [
+              "dich",
+              "du"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reflexive-dative-3",
+            "text": "Ich kaufe mir eine neue Jacke.",
+            "translation": "저는 새 재킷을 하나 사요.",
+            "focus": "mir",
+            "distractors": [
+              "mich",
+              "ich"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reflexive-dative-4",
+            "text": "Kämm dir die Haare!",
+            "translation": "머리 빗어!",
+            "focus": "dir",
+            "distractors": [
+              "dich",
+              "sich"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reflexive-dative-5",
+            "text": "Ana wünscht sich ein Fahrrad.",
+            "translation": "아나는 자전거를 (선물로) 받고 싶어 해요.",
+            "focus": "sich",
+            "distractors": [
+              "sie",
+              "er"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reflexive-dative-6",
+            "text": "Wir sehen uns den Film an.",
+            "translation": "우리는 그 영화를 봐요.",
+            "focus": "uns",
+            "distractors": [
+              "sich",
+              "euch"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reflexive-dative-7",
+            "text": "Ich wasche mich jeden Abend.",
+            "translation": "저는 매일 저녁 씻어요.",
+            "focus": "mich",
+            "distractors": [
+              "mir",
+              "ich"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "sich",
+          "waschen",
+          "putzen",
+          "kaufen",
+          "wünschen",
+          "ansehen"
+        ]
+      }
+    },
+    {
+      "row": 10,
+      "label": "weil 부문장(종속절): 동사가 끝으로 가요",
+      "lesson": {
+        "id": "a2-weil",
+        "level": "a2",
+        "title": "weil 문장: 동사가 끝으로 가요",
+        "summary": "weil(~ 때문에)은 부문장(종속절)을 이끌고, 그 안에서 인칭 변화한 동사는 끝으로 가요: Ich bleibe zu Hause, weil ich krank bin.",
+        "pattern": [
+          "주문장, weil + 주어 + ... + 동사 (끝에).",
+          "Weil + ... + 동사, 동사 + 주어 + ..."
+        ],
+        "body": [
+          "weil은 ‘~ 때문에’라는 뜻으로 이유를 말해요. weil 뒤에는 부문장(Nebensatz, 종속절)이 오고, 그 안에서 인칭에 따라 변한 동사(정동사)는 맨 끝으로 가요: Ich bleibe zu Hause, weil ich krank bin. 한국어도 ‘제가 아프기 때문에’처럼 이유를 나타내는 절에서 동사가 끝에 오니까, 이 어순은 익숙하게 느껴질 거예요. 일상 대화에서 weil ich bin krank라고 하는 것을 가끔 들을 수 있지만, 표준 독일어와 시험에서는 틀려요.",
+          "부문장은 언제나 쉼표로 구분해요. 그래서 weil이 주문장 뒤에 오면 그 앞에 쉼표를 찍어요. 부문장에 동사가 둘 이상이면 정동사가 맨 끝에, 동사 원형이나 과거분사는 그 바로 앞에 와요: weil ich arbeiten muss, weil sie schlecht geschlafen hat. 분리동사는 부문장에서 분리되지 않아요: weil er morgen anruft.",
+          "weil 문장이 먼저 올 수도 있어요. 그러면 부문장 전체가 문장의 첫 번째 자리를 차지하므로, 주문장의 동사가 쉼표 바로 뒤에 오고 그다음에 주어가 와요: Weil es regnet, nehmen wir den Bus. 주문장에서 동사는 두 번째 자리에 온다는 규칙이 여기서도 적용되는 거예요: weil 문장이 첫 번째 자리예요. 주어를 먼저 써서 wir nehmen이라고 하기 쉬우니 주의하세요.",
+          "대조 예문에는 denn이 있어요. denn도 이유를 말하지만(한국어의 ‘왜냐하면’에 가까워요) 두 주문장을 이어요. denn 뒤에서는 어순이 그대로이고 동사는 두 번째 자리에 와요: Ich bleibe zu Hause, denn ich bin krank. weil ich krank bin(동사가 끝)과 denn ich bin krank(동사가 두 번째)를 비교해 보세요. denn 문장은 문장 맨 앞에 올 수 없어요."
+        ],
+        "examples": [
+          {
+            "id": "a2-weil-1",
+            "text": "Ich bleibe zu Hause, weil ich krank bin.",
+            "translation": "저는 아파서 집에 있어요.",
+            "focus": "weil",
+            "distractors": [
+              "denn",
+              "aber",
+              "und"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-weil-2",
+            "text": "Marko lernt Deutsch, weil er in Wien arbeitet.",
+            "translation": "마르코는 빈에서 일하기 때문에 독일어를 배워요.",
+            "focus": "arbeitet",
+            "distractors": [
+              "arbeiten",
+              "arbeitest"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-weil-3",
+            "text": "Weil es regnet, nehmen wir den Bus.",
+            "translation": "비가 와서 우리는 버스를 타요.",
+            "focus": "Weil",
+            "distractors": [
+              "Denn",
+              "Aber"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-weil-4",
+            "text": "Ich komme nicht, weil ich arbeiten muss.",
+            "translation": "저는 일해야 해서 못 가요.",
+            "focus": "muss",
+            "distractors": [
+              "müssen",
+              "musst"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-weil-5",
+            "text": "Lena ist müde, weil sie schlecht geschlafen hat.",
+            "translation": "레나는 잠을 잘 못 자서 피곤해요.",
+            "focus": "hat",
+            "distractors": [
+              "ist",
+              "haben"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-weil-6",
+            "text": "Ich bleibe zu Hause, denn ich bin krank.",
+            "translation": "저는 집에 있어요. 아프거든요.",
+            "focus": "denn",
+            "distractors": [
+              "dass",
+              "ob"
+            ],
+            "contrast": true,
+            "kinds": [
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "weil",
+          "denn"
+        ]
+      }
+    },
+    {
+      "row": 11,
+      "label": "dass 부문장(종속절)",
+      "lesson": {
+        "id": "a2-dass",
+        "level": "a2",
+        "title": "dass 문장",
+        "summary": "dass(~다고, ~라는 것)는 생각하거나 말하는 동사(glauben, wissen, sagen, hoffen) 뒤에서 부문장(종속절)을 이끌어요. 인칭 변화한 동사는 끝으로 가요: Ich weiß, dass du recht hast.",
+        "pattern": [
+          "glauben / wissen / sagen / hoffen, dass + ... + 동사 (끝에).",
+          "Es ist schön / wichtig, dass + ... + 동사."
+        ],
+        "body": [
+          "dass는 한국어의 ‘-다고’, ‘-는 것’에 해당해요: ‘루카가 오늘 온다고 생각해요’. glauben(믿다, 생각하다), denken(생각하다), wissen(알다), sagen(말하다), hoffen(바라다), finden(~라고 여기다) 같은 동사 뒤, 그리고 Es ist schön, dass ...(~해서 좋다)나 Es ist wichtig, dass ...(~하는 것이 중요하다) 같은 표현 뒤에 와요. weil과 마찬가지로 dass 앞에는 쉼표를 찍고, 인칭 변화한 동사(정동사)는 끝으로 가요: Ich glaube, dass Luka heute kommt. 흔한 실수는 주문장 어순을 그대로 두는 거예요: dass du hast recht. 동사는 끝에 와야 해요: dass du recht hast.",
+          "dass는 생략할 수도 있지만, 그러면 그 문장은 주문장 어순이 돼요: Ich glaube, Luka kommt heute. dass가 있으면 동사가 끝에, 없으면 두 번째 자리에 와요. 두 가지를 섞지 마세요.",
+          "möchten이나 wollen 뒤에서 바라는 사람과 하는 사람이 다르면 dass를 써요: Ich möchte, dass du kommst(네가 왔으면 좋겠어). 주어가 같으면 dass 대신 동사 원형을 써요: Ich möchte kommen이 맞고, Ich möchte, dass ich komme라고 하지 않아요.",
+          "대조 예문 Ich weiß das nicht의 das는 s가 하나예요. 이것은 대명사(그것, 이것)나 관사이지 접속사가 아니에요. s가 두 개인 dass는 접속사로만 쓰이고, 그 뒤에는 반드시 부문장 전체가 와요. 확인하는 방법: 그 단어를 dieses나 welches로 바꿀 수 있으면 das라고 써요. Ich weiß das(그걸 알아요)와 Ich weiß, dass er kommt(그가 온다는 걸 알아요)를 비교해 보세요."
+        ],
+        "examples": [
+          {
+            "id": "a2-dass-1",
+            "text": "Ich glaube, dass Luka heute kommt.",
+            "translation": "루카가 오늘 올 것 같아요.",
+            "focus": "dass",
+            "distractors": [
+              "das",
+              "ob"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-dass-2",
+            "text": "Ich weiß, dass du recht hast.",
+            "translation": "네 말이 맞다는 거 알아.",
+            "focus": "hast",
+            "distractors": [
+              "hat",
+              "haben"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dass-3",
+            "text": "Es ist schön, dass ihr da seid.",
+            "translation": "너희가 와 줘서 정말 좋아.",
+            "focus": "seid",
+            "distractors": [
+              "seit",
+              "sind"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dass-4",
+            "text": "Petra sagt, dass sie keine Zeit hat.",
+            "translation": "페트라는 시간이 없대요.",
+            "focus": "hat",
+            "distractors": [
+              "hast",
+              "habt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dass-5",
+            "text": "Wir hoffen, dass das Wetter gut wird.",
+            "translation": "우리는 날씨가 좋기를 바라요.",
+            "focus": "dass",
+            "distractors": [
+              "das",
+              "ob"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dass-6",
+            "text": "Ich weiß das nicht.",
+            "translation": "저는 그걸 몰라요.",
+            "focus": "das",
+            "distractors": [
+              "dass",
+              "dem"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "dass",
+          "glauben",
+          "wissen",
+          "hoffen",
+          "sagen"
+        ]
+      }
+    },
+    {
+      "row": 12,
+      "label": "wenn: 조건과 반복되는 일",
+      "lesson": {
+        "id": "a2-wenn",
+        "level": "a2",
+        "title": "wenn: 조건과 반복되는 일",
+        "summary": "wenn은 ‘~하면’(조건) 또는 ‘~할 때마다’(반복되는 일)라는 뜻이에요. 부문장(종속절)을 이끌기 때문에 동사가 끝으로 가요: Wenn ich Zeit habe, rufe ich dich an.",
+        "pattern": [
+          "Wenn + ... + 동사, 동사 + 주어 + ...",
+          "주문장, wenn + ... + 동사."
+        ],
+        "body": [
+          "wenn에는 중요한 뜻이 두 가지 있어요. 첫째는 조건으로, 한국어의 ‘-(으)면’이에요: Wenn ich Zeit habe, rufe ich dich an(시간 있으면 전화할게). 둘째는 반복되거나 늘 그런 일로, 한국어의 ‘-(으)ㄹ 때마다’예요: Immer wenn ich müde bin, trinke ich Kaffee. 한국어 ‘내일 시간 있으면’에 미래 표현이 없는 것처럼, wenn 뒤에서는 미래를 뜻해도 보통 현재형을 써요: wenn ich morgen Zeit habe.",
+          "wenn은 부문장(종속절)을 이끌기 때문에 인칭 변화한 동사(정동사)가 끝으로 가요: wenn du Fragen hast. wenn 문장이 먼저 오면 주문장은 동사로 시작해요: Wenn es regnet, bleiben wir zu Hause. 쉼표 뒤에 wir bleiben이라고 하는 것이 흔한 실수예요. wenn 문장 전체가 첫 번째 자리를 차지하므로, 그 바로 뒤에 동사가 와야 해요. 과거에 한 번 있었던 일에는 wenn이 아니라 als를 쓰는데, 이것은 B1에서 배워요.",
+          "대조 예문 Wann beginnt der Kurs?에는 시간을 묻는 의문사 wann(언제?)이 있어요. 한국어에서 ‘언제’와 ‘-(으)면’이 서로 다른 말인 것처럼, 독일어도 둘을 구별해요. wann은 의문문에 쓰고(간접의문문에도 써요: Ich weiß nicht, wann er kommt), wenn은 조건과 반복되는 일을 나타내는 접속사예요. 두 단어는 철자가 비슷하니 헷갈리지 마세요: ‘언제’를 묻는 질문에는 wann이에요."
+        ],
+        "examples": [
+          {
+            "id": "a2-wenn-1",
+            "text": "Wenn ich Zeit habe, rufe ich dich an.",
+            "translation": "시간 있으면 전화할게.",
+            "focus": "Wenn",
+            "distractors": [
+              "Wann",
+              "Als"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-wenn-2",
+            "text": "Wenn es regnet, bleiben wir zu Hause.",
+            "translation": "비가 오면 우리는 집에 있어요.",
+            "focus": "bleiben wir",
+            "distractors": [
+              "wir bleiben",
+              "bleibt wir"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-wenn-3",
+            "text": "Du kannst mich anrufen, wenn du Fragen hast.",
+            "translation": "궁금한 게 있으면 나한테 전화해도 돼.",
+            "focus": "hast",
+            "distractors": [
+              "hat",
+              "haben"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-wenn-4",
+            "text": "Immer wenn ich müde bin, trinke ich Kaffee.",
+            "translation": "저는 피곤할 때마다 커피를 마셔요.",
+            "focus": "wenn",
+            "distractors": [
+              "wann",
+              "ob"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-wenn-5",
+            "text": "Wenn das Wetter schön ist, gehen wir schwimmen.",
+            "translation": "날씨가 좋으면 우리는 수영하러 가요.",
+            "focus": "ist",
+            "distractors": [
+              "sind",
+              "bist"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-wenn-6",
+            "text": "Wann beginnt der Kurs?",
+            "translation": "강좌는 언제 시작해요?",
+            "focus": "Wann",
+            "distractors": [
+              "Wenn",
+              "Als"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "wenn",
+          "wann"
+        ]
+      }
+    },
+    {
+      "row": 13,
+      "label": "ob와 의문사로 시작하는 간접의문문 (Weißt du, ob/wo ...)",
+      "lesson": {
+        "id": "a2-indirect-questions",
+        "level": "a2",
+        "title": "ob와 의문사로 시작하는 간접의문문",
+        "summary": "간접의문문은 의문사(wo, wann, warum, wie viel)로 시작하거나, 예/아니요 질문이면 ob(~인지)로 시작해요. 동사는 끝으로 가요: Weißt du, wo Marko wohnt?",
+        "pattern": [
+          "Weißt du / Ich weiß nicht, + 의문사 + ... + 동사 (끝에).",
+          "Weißt du, ob + ... + 동사 (끝에)?"
+        ],
+        "body": [
+          "간접의문문은 다른 문장 안에 들어간 질문이에요. 질문을 더 공손하게 할 때 자주 써요: Kannst du mir sagen, wann der Zug kommt? Ich weiß nicht(모르겠어요)나 Ich frage mich(궁금해요) 같은 표현 뒤에도 와요. 직접 질문에 의문사(wo, wann, warum, wie, wie viel, wer, was)가 있으면 간접의문문도 같은 의문사로 시작해요. 직접 질문이 예/아니요 질문(Ist der Supermarkt offen?)이면 간접의문문은 ob로 시작해요: Weißt du, ob der Supermarkt heute offen ist? ob는 한국어의 ‘-는지’와 비슷해요: ‘슈퍼마켓이 오늘 문을 여는지 알아?’",
+          "간접의문문은 부문장(종속절)이라서 인칭 변화한 동사(정동사)가 끝으로 가고, 의문사나 ob 앞에 쉼표를 찍어요: Ich weiß nicht, wo Marko wohnt. 한국어도 ‘마르코가 어디 사는지’처럼 이런 절에서 동사가 끝에 오지요. 분리동사는 붙은 채로 있어요: warum sie nicht anruft. 문장 끝의 문장부호는 주문장에 따라 달라요: Weißt du ... 뒤에는 물음표, Ich weiß nicht ... 뒤에는 마침표를 찍어요.",
+          "흔한 실수는 두 가지예요. 하나는 직접 질문의 어순을 그대로 두는 것(Ich weiß nicht, wo wohnt Marko)이고, 다른 하나는 영어 if에 이끌려 ‘~인지’에 조건의 wenn(~하면)을 쓰는 거예요. 간접 예/아니요 질문은 언제나 ob예요. 대조 예문 Wo wohnt Marko?는 직접 질문이라서 동사가 의문사 바로 뒤, 두 번째 자리에 와요. Wo wohnt Marko?와 Ich weiß nicht, wo Marko wohnt를 비교해 보세요."
+        ],
+        "examples": [
+          {
+            "id": "a2-indirect-questions-1",
+            "text": "Weißt du, ob der Supermarkt heute offen ist?",
+            "translation": "슈퍼마켓이 오늘 문 여는지 알아?",
+            "focus": "ob",
+            "distractors": [
+              "wenn",
+              "weil"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-indirect-questions-2",
+            "text": "Ich weiß nicht, wo Marko wohnt.",
+            "translation": "저는 마르코가 어디 사는지 몰라요.",
+            "focus": "wohnt",
+            "distractors": [
+              "wohnen",
+              "wohnst"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-indirect-questions-3",
+            "text": "Kannst du mir sagen, wann der Zug kommt?",
+            "translation": "기차가 언제 오는지 말해 줄 수 있어?",
+            "focus": "kommt",
+            "distractors": [
+              "kommen",
+              "kommst"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-indirect-questions-4",
+            "text": "Ich frage mich, warum sie nicht anruft.",
+            "translation": "그 사람이 왜 전화를 안 하는지 궁금해요.",
+            "focus": "anruft",
+            "distractors": [
+              "ruft an",
+              "anrufst"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-indirect-questions-5",
+            "text": "Wissen Sie, wie viel das kostet?",
+            "translation": "그게 얼마인지 아세요?",
+            "focus": "kostet",
+            "distractors": [
+              "kosten",
+              "kostest"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-indirect-questions-6",
+            "text": "Wo wohnt Marko?",
+            "translation": "마르코는 어디 살아요?",
+            "focus": "wohnt",
+            "distractors": [
+              "wohnen",
+              "wohnst"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "ob",
+          "wo",
+          "wann",
+          "warum",
+          "wie",
+          "wissen"
+        ]
+      }
+    },
+    {
+      "row": 14,
+      "label": "비교급과 최상급 (schneller, am schnellsten; gut, besser, am besten)",
+      "lesson": {
+        "id": "a2-comparative",
+        "level": "a2",
+        "title": "비교급과 최상급: schneller, am schnellsten",
+        "summary": "비교급은 -er을 붙이고(schneller), 최상급은 am ... -sten 형태예요(am schnellsten). 짧은 형용사에는 움라우트가 붙는 일이 많고(alt, älter), 불규칙한 것도 있어요(gut, besser, am besten).",
+        "pattern": [
+          "schnell → schneller → am schnellsten",
+          "alt → älter → am ältesten · gut → besser → am besten · viel → mehr → am meisten"
+        ],
+        "body": [
+          "비교급은 형용사에 -er을 붙여 만들어요: schnell, schneller(더 빠른), billig, billiger(더 싼). 명사 없이 동사 뒤에 오는 최상급은 am ... -sten 형태예요: am schnellsten(가장 빨리), am billigsten. 짧은 형용사가 -t, -d, -s, -sch, -z, -ß로 끝나면 최상급에서 보통 e를 넣어요: alt, am ältesten, heiß, am heißesten. 예외는 groß, am größten이에요. 짧은 형용사 중에는 움라우트(ä, ö, ü)가 붙는 것이 많아요: alt, älter, lang, länger, groß, größer, jung, jünger, warm, wärmer.",
+          "불규칙 형태는 외워 두세요: gut, besser, am besten(좋은, 더 좋은, 가장 좋은), viel, mehr, am meisten(많은, 더 많은, 가장 많은), gern, lieber, am liebsten, hoch, höher, am höchsten. gern과 lieber는 하기 좋아하는 일에 써요: Ich trinke lieber Tee als Kaffee(커피보다 차를 더 좋아해요). 비교급 뒤에서 비교 대상은 als로 나타내는데, 이것은 다음 과에서 다뤄요.",
+          "대조 예문 Ich habe mehr Zeit als du에서 mehr는 viel의 비교급이고, 양에만 써요(더 많은 시간, 더 많은 돈). 한국어는 ‘더 빠르다’, ‘더 재미있다’처럼 형용사 앞에 ‘더’를 붙여 비교하기 때문에 mehr schnell이나 mehr interessant라고 하기 쉬워요. 독일어에서는 긴 형용사도 -er만 붙여요: interessanter, komplizierter."
+        ],
+        "examples": [
+          {
+            "id": "a2-comparative-1",
+            "text": "Der Zug ist schneller als der Bus.",
+            "translation": "기차가 버스보다 빨라요.",
+            "focus": "schneller",
+            "distractors": [
+              "schnell",
+              "am schnellsten"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-comparative-2",
+            "text": "Im Sommer sind die Tage länger.",
+            "translation": "여름에는 낮이 더 길어요.",
+            "focus": "länger",
+            "distractors": [
+              "langer",
+              "länge"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-comparative-3",
+            "text": "Meine Schwester ist älter als ich.",
+            "translation": "제 여자 형제는 저보다 나이가 많아요.",
+            "focus": "älter",
+            "distractors": [
+              "alter",
+              "älteste"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-comparative-4",
+            "text": "Mein Bruder läuft am schnellsten.",
+            "translation": "제 남자 형제가 제일 빨리 달려요.",
+            "focus": "am schnellsten",
+            "distractors": [
+              "am schnellste",
+              "schnellsten"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-comparative-5",
+            "text": "Ich trinke lieber Tee als Kaffee.",
+            "translation": "저는 커피보다 차를 더 좋아해요.",
+            "focus": "lieber",
+            "distractors": [
+              "gerner",
+              "mehr gern"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-comparative-6",
+            "text": "Das Essen hier ist besser als zu Hause.",
+            "translation": "여기 음식이 집에서 먹는 것보다 맛있어요.",
+            "focus": "besser",
+            "distractors": [
+              "guter",
+              "am besten",
+              "güter"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-comparative-7",
+            "text": "Ich habe mehr Zeit als du.",
+            "translation": "나는 너보다 시간이 많아.",
+            "focus": "mehr",
+            "distractors": [
+              "viel",
+              "vieler"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "gut",
+          "besser",
+          "viel",
+          "mehr",
+          "gern",
+          "lieber"
+        ]
+      }
+    },
+    {
+      "row": 15,
+      "label": "als와 so ... wie로 비교하기",
+      "lesson": {
+        "id": "a2-als-wie",
+        "level": "a2",
+        "title": "비교: als와 so ... wie",
+        "summary": "비교급 뒤에는 als(~보다)를 써요: größer als ich. 같을 때는 so ... wie(~만큼)를 써요: so alt wie Ivana. nicht so ... wie는 ‘~만큼 ~하지 않다’라는 뜻이에요.",
+        "pattern": [
+          "비교급 + als: größer als, besser als",
+          "(nicht) so / genauso + 형용사 + wie"
+        ],
+        "body": [
+          "두 대상이 다를 때는 비교급 뒤에 als를 써요. 한국어의 ‘~보다’예요: Mein Bruder ist größer als ich(제 남동생은 저보다 키가 커요). 한국어는 ‘저보다’처럼 비교 대상 뒤에 조사를 붙이지만, 독일어는 als가 비교 대상 앞에 와요. als 뒤에는 문장 앞부분과 같은 격, 보통 1격(주격)이 와요: größer als ich. ‘저보다’만 보고는 격을 알 수 없으니 기억해 두세요: 여기서는 mich가 아니라 ich예요. 두 대상이 같을 때는 so ... wie(~만큼)를 써요: Ana ist so alt wie Ivana. genauso ... wie는 똑같다는 것을 강조해요: genauso gut wie(꼭 ~만큼 잘).",
+          "nicht so ... wie는 어떤 성질이 덜하다는 뜻이에요: Der Kaffee ist nicht so gut wie gestern(커피가 어제만큼 맛있지 않아요). 순서에 주의하세요: so는 형용사 앞에, wie는 형용사 뒤에 와요. 일상 대화에서 größer wie라고 하는 것을 들을 수도 있지만, 표준 독일어에서는 비교급 뒤에 als만 써요.",
+          "대조 예문 Ana ist so alt wie Ivana는 같음을 나타내는 비교예요. 이렇게 기억하세요: 비교급(-er)에는 als, so나 genauso와 함께 쓰는 형용사 기본형에는 wie예요. als와 wie는 둘 다 짧은 말이라 섞이기 쉬우니, ‘~보다’는 als, ‘~만큼’은 wie로 짝지어 외우세요. älter als Ivana(이바나보다 나이가 많은)와 so alt wie Ivana(이바나와 나이가 같은)를 비교해 보세요."
+        ],
+        "examples": [
+          {
+            "id": "a2-als-wie-1",
+            "text": "Mein Bruder ist größer als ich.",
+            "translation": "제 남동생은 저보다 키가 커요.",
+            "focus": "als",
+            "distractors": [
+              "so",
+              "dass",
+              "ob"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-als-wie-2",
+            "text": "Ana ist so alt wie Ivana.",
+            "translation": "아나는 이바나와 나이가 같아요.",
+            "focus": "wie",
+            "distractors": [
+              "als",
+              "dass"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-als-wie-3",
+            "text": "Der Kaffee ist nicht so gut wie gestern.",
+            "translation": "커피가 어제만큼 맛있지 않아요.",
+            "focus": "so",
+            "distractors": [
+              "als",
+              "mehr"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-als-wie-4",
+            "text": "Heute ist es kälter als gestern.",
+            "translation": "오늘은 어제보다 추워요.",
+            "focus": "kälter",
+            "distractors": [
+              "kalt",
+              "kälteste"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-als-wie-5",
+            "text": "Die Prüfung war leichter als der Test.",
+            "translation": "시험이 테스트보다 쉬웠어요.",
+            "focus": "als",
+            "distractors": [
+              "so",
+              "dass",
+              "ob"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-als-wie-6",
+            "text": "Luka spricht genauso gut Deutsch wie Petra.",
+            "translation": "루카는 페트라와 똑같이 독일어를 잘해요.",
+            "focus": "genauso",
+            "distractors": [
+              "als",
+              "mehr"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "als",
+          "wie",
+          "so",
+          "genauso"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "of": "ru",
+  "heading": "# Russian grammar explained in Lithuanian — coverage",
+  "source": "Russian grammar explained in Lithuanian, for Lithuanian speakers: the lessons of ru-grammar under the same ids, with the same Russian examples. The CEFR describes what a learner can do, not which grammar to teach: the selection and order of grammar points per level are qinqin’s own, and the levels are estimates. Explanations, translations and exercises were written by an AI model (Claude, Anthropic) and reviewed by agents acting as Lithuanian-speaking teachers of Russian, not yet by a person (REVIEW.md).",
+  "levels": {
+    "a1": "A1 lygis · Pirmieji žingsniai",
+    "a2": "A2 lygis · Rusų kalba kasdien",
+    "b1": "B1 lygis · Rišli kalba"
+  }
+}

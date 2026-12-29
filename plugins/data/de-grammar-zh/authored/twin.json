@@ -1,0 +1,11 @@
+{
+  "of": "de",
+  "heading": "# German grammar explained in Chinese — coverage",
+  "source": "German grammar explained in Chinese, for Chinese speakers (Simplified characters): the lessons of de-grammar-hr under the same ids, with the same German examples. The CEFR describes what a learner can do, not which grammar to teach: the selection and order of grammar points per level are qinqin’s own, and the levels are estimates. Explanations, translations and exercises were written by an AI model (Claude, Anthropic) and reviewed by agents acting as Chinese-speaking teachers of German, not yet by a person (REVIEW.md).",
+  "levels": {
+    "a1": "A1 级 · 第一批句子",
+    "a2": "A2 级 · 日常德语",
+    "b1": "B1 级 · 流利表达",
+    "b2": "B2 级 · 细微差别与文体"
+  }
+}

@@ -1,0 +1,1754 @@
+{
+  "level": {
+    "id": "b1"
+  },
+  "rows": [
+    {
+      "row": 1,
+      "label": "Il Präteritum dei verbi regolari e irregolari per raccontare (machte, ging, kam)",
+      "lesson": {
+        "id": "b1-praeteritum",
+        "level": "b1",
+        "title": "Il Präteritum: machte, ging, kam",
+        "summary": "Il Präteritum è il passato del racconto scritto: storie, romanzi, articoli di giornale. I verbi regolari aggiungono -te (machte); quelli irregolari cambiano la vocale (ging, kam) e vanno imparati a memoria.",
+        "pattern": [
+          "regolari: mach-en → ich machte, du machtest, wir machten",
+          "irregolari: gehen → ging, kommen → kam, schreiben → schrieb",
+          "ich/er/sie/es: senza desinenza (ich ging, er ging)"
+        ],
+        "body": [
+          "Il Präteritum è un passato semplice: una sola forma del verbo, senza ausiliare. Il tedesco lo usa soprattutto nello scritto, quando racconta: nei romanzi, nelle cronache, nei giornali. Nella conversazione, per la maggior parte dei verbi, si usa il Perfekt (ich habe gemacht, ich bin gegangen), mentre il Präteritum resta per sein, haben, i verbi modali e pochi verbi molto frequenti (war, hatte, konnte, musste, gab, wusste). Per un italiano l'uso ricorda un po' il passato remoto, la forma tipica del racconto scritto, ma attenzione: il Präteritum copre anche quello che in italiano è imperfetto. Als Petra ankam, regnete es si traduce «quando Petra arrivò (è arrivata), pioveva»: ankam e regnete sono tutti e due Präteritum.",
+          "I verbi regolari (deboli) inseriscono -te- tra la radice e la desinenza: machen → ich machte, du machtest, er machte, wir machten, ihr machtet, sie machten. Se la radice finisce in -t o -d, o in certi gruppi di consonanti con n o m (öffnen, regnen, rechnen, atmen; ma lernen → lernte), si aggiunge una -e-: arbeiten → arbeitete, reden → redete, öffnen → öffnete. I verbi irregolari (forti) cambiano la vocale della radice e non prendono -te-: gehen → ging, kommen → kam, fahren → fuhr, schreiben → schrieb, sehen → sah. I verbi misti cambiano la vocale e prendono anche -te: denken → dachte, bringen → brachte, wissen → wusste. Ricorda che la prima e la terza persona singolare non hanno desinenza: ich ging, er ging, ich kam, sie kam.",
+          "Errori tipici sono forme come kommte, fahrte o schreibte: un verbo irregolare non prende mai -te. Perciò impara il Präteritum dei verbi irregolari insieme all'infinito e al participio passato (gehen, ging, gegangen), come in italiano si imparano andare, andai, andato. Un altro errore è aggiungere -e alla prima persona (ich ginge): questa forma è in realtà il Konjunktiv II («andrei»).",
+          "L'esempio di contrasto mostra il Perfekt (Was hast du am Wochenende gemacht?). In una domanda detta a voce un tedesco usa quasi sempre il Perfekt e non il Präteritum machtest, un po' come un italiano non chiede a un amico «che cosa facesti nel fine settimana?». Regola pratica: se parli con un amico, usa il Perfekt; se scrivi un racconto o una cronaca, usa il Präteritum."
+        ],
+        "examples": [
+          {
+            "id": "b1-praeteritum-1",
+            "text": "Gestern ging Marko früh ins Bett.",
+            "translation": "Ieri Marko è andato a letto presto.",
+            "focus": "ging",
+            "distractors": [
+              "gehte",
+              "gang",
+              "gingen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-praeteritum-2",
+            "text": "Plötzlich kam ein Mann in die Küche.",
+            "translation": "All'improvviso un uomo entrò in cucina.",
+            "focus": "kam",
+            "distractors": [
+              "kommte",
+              "kamen",
+              "kamt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-praeteritum-3",
+            "text": "Wir machten eine lange Pause.",
+            "translation": "Facemmo una lunga pausa.",
+            "focus": "machten",
+            "distractors": [
+              "machtet",
+              "machte",
+              "gemacht"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-praeteritum-4",
+            "text": "Ivana schrieb ihrer Mutter einen langen Brief.",
+            "translation": "Ivana scrisse una lunga lettera a sua madre.",
+            "focus": "schrieb",
+            "distractors": [
+              "schreibte",
+              "schrieben",
+              "schriebt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-praeteritum-5",
+            "text": "Der Zug fuhr pünktlich um acht Uhr ab.",
+            "translation": "Il treno partì puntuale alle otto.",
+            "focus": "fuhr",
+            "distractors": [
+              "fahrte",
+              "fuhren",
+              "fuhrst"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-praeteritum-6",
+            "text": "Ich wusste die Antwort nicht.",
+            "translation": "Non sapevo la risposta.",
+            "focus": "wusste",
+            "distractors": [
+              "wisste",
+              "wusstest",
+              "wussten"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-praeteritum-7",
+            "text": "Was hast du am Wochenende gemacht?",
+            "translation": "Che cosa hai fatto nel fine settimana?",
+            "focus": "gemacht",
+            "distractors": [
+              "machte",
+              "machen",
+              "gemachen"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "machen",
+          "gehen",
+          "kommen",
+          "fahren",
+          "schreiben",
+          "wissen",
+          "denken"
+        ]
+      }
+    },
+    {
+      "row": 2,
+      "label": "Il Plusquamperfekt (hatte gemacht, war gegangen)",
+      "lesson": {
+        "id": "b1-plusquamperfekt",
+        "level": "b1",
+        "title": "Il Plusquamperfekt: hatte gemacht, war gegangen",
+        "summary": "Il Plusquamperfekt indica un fatto avvenuto prima di un altro fatto passato, come il trapassato prossimo italiano («avevo fatto», «ero andato»). Si forma come il Perfekt, ma con l'ausiliare al passato: hatte o war + participio passato.",
+        "pattern": [
+          "hatte / war + ... + Partizip II (alla fine)",
+          "ich hatte gegessen / ich war gegangen"
+        ],
+        "body": [
+          "Il Plusquamperfekt è il passato nel passato e funziona quasi come il trapassato prossimo italiano. Quando racconti qualcosa di passato e vuoi dire che un altro fatto è avvenuto ancora prima, per il fatto più antico usi il Plusquamperfekt: Als wir ankamen, hatte der Film schon begonnen («quando siamo arrivati, il film era già cominciato»). Prima è cominciato il film, poi siamo arrivati noi. Per un italiano l'idea è familiare, quindi questo è uno dei tempi più facili.",
+          "La forma è semplice se conosci il Perfekt: al posto del presente dell'ausiliare (habe, bin) prendi il suo Präteritum (hatte, war), e il participio passato (Partizip II) resta uguale, in fondo alla frase. Ich habe gegessen diventa ich hatte gegessen, er ist gegangen diventa er war gegangen, proprio come «ho mangiato» diventa «avevo mangiato» e «è andato» diventa «era andato». La scelta tra haben e sein segue le regole del Perfekt: i verbi di movimento e di cambiamento di stato (gehen, fahren, kommen, einschlafen) e i verbi sein e bleiben vogliono sein; la maggior parte degli altri vuole haben. Spesso coincide con la scelta italiana tra avere ed essere, ma non sempre: «mi era piaciuto» è es hatte mir gefallen, con haben.",
+          "Il Plusquamperfekt compare spesso con la congiunzione nachdem («dopo che»): Nachdem sie gegessen hatte, rief sie ihre Schwester an. Va anche con parole come schon, vorher e bereits («già», «prima»). Un errore tipico è confonderlo con il passivo: war gegangen è Plusquamperfekt, mentre wurde gebaut è il passivo al Präteritum («fu costruito»). E fai attenzione all'ausiliare: Luka war gegangen, non Luka hatte gegangen.",
+          "Nell'esempio di contrasto (Zuerst duschte er, dann frühstückte er) due azioni si susseguono nell'ordine in cui vengono raccontate. Allora il Plusquamperfekt non serve: tutte e due sono al Präteritum, come in italiano «prima si fece la doccia, poi fece colazione». Usa il Plusquamperfekt solo quando il fatto più antico viene raccontato dopo, o quando vuoi sottolineare che qualcosa era già concluso."
+        ],
+        "examples": [
+          {
+            "id": "b1-plusquamperfekt-1",
+            "text": "Als wir ankamen, hatte der Film schon begonnen.",
+            "translation": "Quando siamo arrivati, il film era già cominciato.",
+            "focus": "hatte",
+            "distractors": [
+              "war",
+              "haben",
+              "hatten"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-plusquamperfekt-2",
+            "text": "Luka war schon nach Hause gegangen.",
+            "translation": "Luka era già andato a casa.",
+            "focus": "war",
+            "distractors": [
+              "hatte",
+              "wurde",
+              "waren"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-plusquamperfekt-3",
+            "text": "Nachdem sie gegessen hatte, rief sie ihre Schwester an.",
+            "translation": "Dopo che ebbe mangiato, telefonò a sua sorella.",
+            "focus": "hatte",
+            "distractors": [
+              "war",
+              "ist",
+              "habe"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-plusquamperfekt-4",
+            "text": "Ich hatte meinen Schlüssel vergessen.",
+            "translation": "Avevo dimenticato la chiave.",
+            "focus": "vergessen",
+            "distractors": [
+              "vergaß",
+              "vergesse",
+              "vergessene"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-plusquamperfekt-5",
+            "text": "Waren die Gäste schon gegangen?",
+            "translation": "Gli ospiti se n'erano già andati?",
+            "focus": "Waren",
+            "distractors": [
+              "Hatten",
+              "Wurden",
+              "War"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-plusquamperfekt-6",
+            "text": "Zuerst duschte er, dann frühstückte er.",
+            "translation": "Prima si fece la doccia, poi fece colazione.",
+            "focus": "frühstückte",
+            "distractors": [
+              "gefrühstückt",
+              "frühstücken",
+              "frühstückten"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "haben",
+          "sein",
+          "nachdem",
+          "schon"
+        ]
+      }
+    },
+    {
+      "row": 3,
+      "label": "Le frasi relative al nominativo e all'accusativo (der Mann, der/den ...)",
+      "lesson": {
+        "id": "b1-relative-nom-acc",
+        "level": "b1",
+        "title": "Le frasi relative al nominativo e all'accusativo: der Mann, der / den ...",
+        "summary": "Una frase relativa descrive un nome, come in italiano con «che». Il pronome relativo (der, die, das, die) prende genere e numero dal nome e il caso dalla sua funzione nella relativa. Il verbo va in fondo.",
+        "pattern": [
+          "Nomen + , + der/die/das/die + ... + Verb (alla fine) + ,",
+          "accusativo: den (m.), die (f.), das (n.), die (pl.)"
+        ],
+        "body": [
+          "Una frase relativa (Relativsatz) dà un'informazione in più su un nome, come in italiano: l'uomo che sta là, il film che abbiamo visto. Il pronome relativo tedesco è quasi identico all'articolo determinativo: der, die, das, e die al plurale. Mentre l'italiano «che» non cambia mai, il pronome tedesco cambia secondo il genere del nome e secondo il caso, più o meno come «il quale, la quale, i quali». La relativa è una frase secondaria: è sempre separata da una virgola e il suo verbo va in fondo: Der Mann, der dort steht, ist mein Onkel. Se la relativa sta in mezzo alla principale, una seconda virgola la chiude.",
+          "Il pronome prende genere e numero dal nome a cui si riferisce: der Mann → der, die Frau → die, das Hotel → das, die Leute → die. Il caso invece dipende solo dalla funzione che il pronome ha dentro la relativa. Se è il soggetto, va al nominativo (der Mann, der dort steht). Se è il complemento oggetto, va all'accusativo (der Film, den wir gesehen haben). Come per l'articolo, all'accusativo cambia solo il maschile: der → den.",
+          "Un errore frequente è copiare il caso della frase principale. Nell'esempio di contrasto Ich kenne den Lehrer, der hier unterrichtet, il nome den Lehrer è all'accusativo perché è l'oggetto di kennen, ma il pronome relativo è der perché nella sua frase è il soggetto (è lui che insegna). Chiediti sempre: chi fa che cosa nella relativa? Come in italiano, il pronome relativo non si può mai omettere: der Film, den wir gesehen haben.",
+          "Attenzione anche all'ortografia, perché qui l'italiano usa sempre «che»: il pronome relativo das si scrive con una s, la congiunzione dass («che», come in «so che viene») con due. In Ich suche ein Hotel, das nicht zu teuer ist, das si riferisce a Hotel. Se puoi sostituire das con welches (in italiano «il quale»), è il pronome relativo."
+        ],
+        "examples": [
+          {
+            "id": "b1-relative-nom-acc-1",
+            "text": "Der Mann, der dort steht, ist mein Onkel.",
+            "translation": "L'uomo che sta là è mio zio.",
+            "focus": "der",
+            "distractors": [
+              "den",
+              "dem",
+              "die"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-relative-nom-acc-2",
+            "text": "Das ist die Frau, die ich gestern getroffen habe.",
+            "translation": "Quella è la donna che ho incontrato ieri.",
+            "focus": "die ich",
+            "distractors": [
+              "der ich",
+              "den ich",
+              "das ich"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-relative-nom-acc-3",
+            "text": "Der Film, den wir gesehen haben, war sehr spannend.",
+            "translation": "Il film che abbiamo visto era molto avvincente.",
+            "focus": "den",
+            "distractors": [
+              "der",
+              "dem",
+              "die"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-relative-nom-acc-4",
+            "text": "Ich suche ein Hotel, das nicht zu teuer ist.",
+            "translation": "Cerco un albergo che non sia troppo caro.",
+            "focus": "das",
+            "distractors": [
+              "der",
+              "die",
+              "dass"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-relative-nom-acc-5",
+            "text": "Kennst du die Leute, die neben uns wohnen?",
+            "translation": "Conosci le persone che abitano accanto a noi?",
+            "focus": "die neben",
+            "distractors": [
+              "der neben",
+              "denen neben",
+              "den neben"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-relative-nom-acc-6",
+            "text": "Ich kenne den Lehrer, der hier unterrichtet.",
+            "translation": "Conosco l'insegnante che insegna qui.",
+            "focus": "der",
+            "distractors": [
+              "den",
+              "dem",
+              "die"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "der",
+          "die",
+          "das"
+        ]
+      }
+    },
+    {
+      "row": 4,
+      "label": "Le frasi relative al dativo e dopo le preposizioni (dem, denen, mit dem)",
+      "lesson": {
+        "id": "b1-relative-dat-prep",
+        "level": "b1",
+        "title": "Le frasi relative al dativo e con le preposizioni: dem, denen, mit dem",
+        "summary": "Al dativo il pronome relativo è dem, der, dem, e al plurale denen. Se il verbo vuole una preposizione, questa va davanti al pronome, come in italiano «con cui»: die Freundin, mit der ich fahre.",
+        "pattern": [
+          "dativo: dem (m.), der (f.), dem (n.), denen (pl.)",
+          "Nomen + , + Präposition + Relativpronomen + ... + Verb (alla fine)"
+        ],
+        "body": [
+          "Il pronome relativo va al dativo quando nella relativa fa da complemento di termine o quando il verbo regge il dativo (helfen, danken, gefallen, gehören): Das ist der Kollege, dem ich oft helfe. Le forme sono dem per il maschile e il neutro, der per il femminile e denen per il plurale. Denen è l'unica vera differenza rispetto all'articolo determinativo (l'articolo è den Kindern, il pronome è denen): Die Kinder, denen wir Geschenke gegeben haben, waren glücklich («i bambini a cui abbiamo dato dei regali»).",
+          "Quando un verbo o un'espressione nella relativa vuole una preposizione (fahren mit, arbeiten bei, wohnen in), la preposizione va all'inizio della relativa, davanti al pronome, esattamente come in italiano «l'amica con cui (con la quale) vado in vacanza»: die Freundin, mit der ich in Urlaub fahre; die Firma, bei der mein Bruder arbeitet. È la preposizione a decidere il caso del pronome: mit e bei vogliono sempre il dativo, für e ohne l'accusativo, in, an, auf il dativo per lo stato in luogo (wo?) e l'accusativo per il moto a luogo (wohin?). Per i luoghi si può usare anche wo, come l'italiano «dove»: das Restaurant, in dem wir gegessen haben, oppure das Restaurant, wo wir gegessen haben.",
+          "L'italiano «cui» non cambia mai, e per questo è facile dimenticare che il pronome tedesco deve concordare con il nome e stare nel caso giusto: mit der (die Freundin, dativo femminile), non mit die. Non si può nemmeno lasciare cadere la preposizione o metterla in fondo alla frase. E attenzione a denen: è solo il dativo plurale; l'accusativo plurale è die.",
+          "Nell'esempio di contrasto Wie heißt der Mann, den du angerufen hast? il verbo anrufen regge l'accusativo (ich rufe ihn an), quindi il pronome è den, non dem, anche se in italiano diciamo «telefonare a qualcuno». Il caso va imparato verbo per verbo, perché spesso non coincide con l'italiano: helfen, danken, folgen e begegnen vogliono il dativo, mentre «aiutare», «ringraziare», «seguire» e «incontrare» hanno il complemento oggetto: der Mann, dem ich begegnet bin («l'uomo che ho incontrato»)."
+        ],
+        "examples": [
+          {
+            "id": "b1-relative-dat-prep-1",
+            "text": "Das ist der Kollege, dem ich oft helfe.",
+            "translation": "Quello è il collega che aiuto spesso.",
+            "focus": "dem",
+            "distractors": [
+              "den",
+              "der",
+              "denen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-relative-dat-prep-2",
+            "text": "Die Kinder, denen wir Geschenke gegeben haben, waren glücklich.",
+            "translation": "I bambini a cui abbiamo dato dei regali erano felici.",
+            "focus": "denen",
+            "distractors": [
+              "den",
+              "die",
+              "dem"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-relative-dat-prep-3",
+            "text": "Die Freundin, mit der ich in Urlaub fahre, heißt Petra.",
+            "translation": "L'amica con cui vado in vacanza si chiama Petra.",
+            "focus": "mit der",
+            "distractors": [
+              "mit die",
+              "mit dem",
+              "mit den"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-relative-dat-prep-4",
+            "text": "Das ist die Firma, bei der mein Bruder arbeitet.",
+            "translation": "Quella è la ditta in cui lavora mio fratello.",
+            "focus": "bei der",
+            "distractors": [
+              "bei die",
+              "bei dem",
+              "bei denen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-relative-dat-prep-5",
+            "text": "Wie heißt das Restaurant, in dem wir letzte Woche gegessen haben?",
+            "translation": "Come si chiama il ristorante in cui abbiamo mangiato la settimana scorsa?",
+            "focus": "in dem",
+            "distractors": [
+              "in das",
+              "in den",
+              "in der"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-relative-dat-prep-6",
+            "text": "Wie heißt der Mann, den du angerufen hast?",
+            "translation": "Come si chiama l'uomo a cui hai telefonato?",
+            "focus": "den",
+            "distractors": [
+              "dem",
+              "der",
+              "denen"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "der",
+          "die",
+          "das",
+          "mit",
+          "bei",
+          "in"
+        ]
+      }
+    },
+    {
+      "row": 5,
+      "label": "Il passivo al presente e al Präteritum (wird gebaut, wurde gebaut)",
+      "lesson": {
+        "id": "b1-passive-present",
+        "level": "b1",
+        "title": "Il passivo al presente e al Präteritum: wird gebaut, wurde gebaut",
+        "summary": "Il passivo mette in primo piano l'azione, non chi la compie. Si forma con werden e il participio passato: Das Haus wird gebaut (presente), Das Haus wurde gebaut (Präteritum). Il complemento d'agente si introduce con von + dativo.",
+        "pattern": [
+          "werden (presente) + ... + Partizip II: Die Schule wird gebaut.",
+          "wurde (Präteritum) + ... + Partizip II: Die Schule wurde gebaut.",
+          "complemento d'agente: von + Dativ"
+        ],
+        "body": [
+          "Usi il passivo (Passiv) quando conta più quello che succede di chi lo fa: Hier wird eine neue Schule gebaut («qui si costruisce una nuova scuola»). Chi la costruisce non importa o non si sa. Il passivo tedesco con werden descrive un processo ed è formato da una forma di werden più il participio passato (Partizip II) in fondo alla frase. Al presente: ich werde, du wirst, er wird, wir werden, ihr werdet, sie werden + gebaut. Al Präteritum: ich wurde, du wurdest, er wurde, wir wurden, ihr wurdet, sie wurden + gebaut. Werden sta al secondo posto e il participio in fondo, come nel Perfekt. Somiglia al passivo italiano con «venire»: la scuola viene costruita.",
+          "Il complemento oggetto (accusativo) della frase attiva diventa il soggetto della frase passiva: Man liefert das Paket → Das Paket wird geliefert. Il verbo quindi concorda con il nuovo soggetto: Die Briefe werden verteilt (plurale). Se vuoi dire chi compie l'azione, usi von + dativo, come l'italiano «da» nel complemento d'agente: Der Dieb wurde von der Polizei gefasst («il ladro fu preso dalla polizia»). Dove l'italiano usa volentieri il si passivante (in Germania si mangia molto pane), il tedesco usa spesso il passivo: In Deutschland wird viel Brot gegessen.",
+          "La trappola per un italiano è il passivo con «essere»: «la casa è costruita» porta a dire Das Haus ist gebaut. Ma in tedesco ist gebaut descrive lo stato dopo l'azione (la casa è finita), mentre il processo è wird gebaut. Quindi: «la casa viene costruita» o «si sta costruendo» è wird gebaut, «la casa fu costruita nel 1990» (il fatto) è wurde gebaut, e ist gebaut descrive solo lo stato finale. Ricorda anche che qui werden non indica il futuro: è l'ausiliare del passivo. E il passivo non usa mai haben.",
+          "L'esempio di contrasto Der Arzt untersucht den Patienten è attivo: chi compie l'azione, der Arzt, è il soggetto, il verbo è un normale presente e il paziente è il complemento oggetto all'accusativo. La stessa situazione al passivo sarebbe Der Patient wird untersucht. Quando chi agisce è noto e importante, in tedesco la frase attiva è più naturale."
+        ],
+        "examples": [
+          {
+            "id": "b1-passive-present-1",
+            "text": "Hier wird eine neue Schule gebaut.",
+            "translation": "Qui si sta costruendo una nuova scuola.",
+            "focus": "wird",
+            "distractors": [
+              "werden",
+              "hat",
+              "wurden"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-passive-present-2",
+            "text": "Das Paket wurde gestern geliefert.",
+            "translation": "Il pacco è stato consegnato ieri.",
+            "focus": "wurde",
+            "distractors": [
+              "wird",
+              "wurden",
+              "hatte"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-present-3",
+            "text": "Die Briefe werden jeden Morgen verteilt.",
+            "translation": "Le lettere vengono distribuite ogni mattina.",
+            "focus": "werden",
+            "distractors": [
+              "wird",
+              "wurde",
+              "haben"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-present-4",
+            "text": "Der Dieb wurde von der Polizei gefasst.",
+            "translation": "Il ladro è stato preso dalla polizia.",
+            "focus": "von",
+            "distractors": [
+              "mit",
+              "bei",
+              "aus"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-passive-present-5",
+            "text": "Wann wurde das Rathaus gebaut?",
+            "translation": "Quando è stato costruito il municipio?",
+            "focus": "wurde",
+            "distractors": [
+              "hat",
+              "wurden",
+              "hatte"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-present-6",
+            "text": "In Deutschland wird viel Brot gegessen.",
+            "translation": "In Germania si mangia molto pane.",
+            "focus": "wird",
+            "distractors": [
+              "werden",
+              "ist",
+              "hat"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-passive-present-7",
+            "text": "Der Arzt untersucht den Patienten.",
+            "translation": "Il medico visita il paziente.",
+            "focus": "untersucht",
+            "distractors": [
+              "wird untersucht",
+              "untersuchen",
+              "untersuchst"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "werden",
+          "von"
+        ]
+      }
+    },
+    {
+      "row": 6,
+      "label": "Il passivo con i verbi modali e al Perfekt (muss repariert werden, ist gebaut worden)",
+      "lesson": {
+        "id": "b1-passive-modal",
+        "level": "b1",
+        "title": "Il passivo con i verbi modali e al Perfekt: muss repariert werden, ist gebaut worden",
+        "summary": "Con un verbo modale il passivo è verbo modale + participio passato + werden (muss repariert werden). Al Perfekt il passivo è sein + participio passato + worden (ist gebaut worden), senza ge-.",
+        "pattern": [
+          "Modalverb + ... + Partizip II + werden",
+          "sein + ... + Partizip II + worden",
+          "attenzione: worden (passivo) ≠ geworden (diventato)"
+        ],
+        "body": [
+          "Quando unisci il passivo a un verbo modale (können, müssen, dürfen, sollen), il verbo modale sta al secondo posto e si coniuga secondo la persona, mentre l'infinito passivo va in fondo: participio passato + werden. Das Auto muss repariert werden significa «la macchina deve essere riparata» o «va riparata». Das Problem konnte schnell gelöst werden significa «il problema poté essere risolto rapidamente». Nella frase principale l'infinito werden sta sempre all'ultimo posto, con il participio subito prima.",
+          "Il Perfekt del passivo si forma con l'ausiliare sein, il participio passato del verbo principale e la forma worden: Die Brücke ist 1990 gebaut worden («il ponte è stato costruito nel 1990»). Worden è un participio speciale di werden che si usa solo nel passivo, senza ge-. Il Perfekt passivo vuole sempre sein, mai haben, perché werden forma il Perfekt con sein; anche l'italiano qui usa essere («è stato costruito»). Nel parlato questa costruzione è frequente per il passato; nello scritto è più comune il passivo al Präteritum (wurde gebaut).",
+          "Gli italiani sbagliano soprattutto l'ordine delle parole. L'italiano dice «deve essere riparata», con «essere» prima del participio, ma il tedesco inverte e mette werden in fondo: muss repariert werden. Lo stesso vale per la fine della frase al Perfekt: «stato costruito» è gebaut worden, non worden gebaut. E «stato» qui non si traduce con gewesen: «il ponte è stato costruito» è Die Brücke ist gebaut worden, non ist gebaut gewesen.",
+          "Nell'esempio di contrasto Meine Schwester ist Ärztin geworden, werden non è un ausiliare ma significa «diventare». Allora il Perfekt usa il participio completo geworden, con ge-. Ricorda la differenza: Sie ist Ärztin geworden («è diventata medico»), ma Das Haus ist gebaut worden («la casa è stata costruita»)."
+        ],
+        "examples": [
+          {
+            "id": "b1-passive-modal-1",
+            "text": "Das Auto muss repariert werden.",
+            "translation": "La macchina deve essere riparata.",
+            "focus": "werden",
+            "distractors": [
+              "worden",
+              "wird",
+              "wurde"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-modal-2",
+            "text": "Die Rechnung muss bis Freitag bezahlt werden.",
+            "translation": "La fattura deve essere pagata entro venerdì.",
+            "focus": "bezahlt werden",
+            "distractors": [
+              "bezahlen werden",
+              "bezahlt worden",
+              "bezahlt wird"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-passive-modal-3",
+            "text": "Die Brücke ist 1990 gebaut worden.",
+            "translation": "Il ponte è stato costruito nel 1990.",
+            "focus": "worden",
+            "distractors": [
+              "geworden",
+              "werden",
+              "wurde"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-modal-4",
+            "text": "Der Brief ist schon abgeschickt worden.",
+            "translation": "La lettera è già stata spedita.",
+            "focus": "ist",
+            "distractors": [
+              "hat",
+              "wird",
+              "sind"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-modal-5",
+            "text": "Hier darf nicht geraucht werden.",
+            "translation": "Qui non si può fumare.",
+            "focus": "darf",
+            "distractors": [
+              "dürfen",
+              "darfst",
+              "dürft"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-modal-6",
+            "text": "Das Problem konnte schnell gelöst werden.",
+            "translation": "Il problema si è potuto risolvere rapidamente.",
+            "focus": "gelöst",
+            "distractors": [
+              "lösen",
+              "gelösen",
+              "löste"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-modal-7",
+            "text": "Meine Schwester ist Ärztin geworden.",
+            "translation": "Mia sorella è diventata medico.",
+            "focus": "geworden",
+            "distractors": [
+              "worden",
+              "werden",
+              "gewurden"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "werden",
+          "müssen",
+          "können",
+          "dürfen",
+          "sein"
+        ]
+      }
+    },
+    {
+      "row": 7,
+      "label": "L'infinito con zu (Ich habe keine Lust, ... zu ...; es ist wichtig, ... zu ...)",
+      "lesson": {
+        "id": "b1-zu-infinitive",
+        "level": "b1",
+        "title": "L'infinito con zu: Ich habe keine Lust, ... zu ...",
+        "summary": "Dopo molti nomi, aggettivi e verbi (Lust haben, es ist wichtig, vergessen, versprechen) segue un infinito con zu in fondo alla frase, spesso dove l'italiano mette «di» + infinito. Con i verbi separabili zu va in mezzo: abzuschließen.",
+        "pattern": [
+          "..., + ... + zu + Infinitiv",
+          "Ich habe keine Lust, heute zu kochen.",
+          "verbo separabile: ab + zu + schließen = abzuschließen"
+        ],
+        "body": [
+          "L'infinito con zu è una frase secondaria abbreviata, senza soggetto, che spesso corrisponde all'italiano «di» o «a» + infinito: non ho voglia di cucinare, ho promesso di venire. In tedesco zu sta subito prima dell'infinito e tutto il gruppo va in fondo: Ich habe keine Lust, heute zu kochen. Es ist wichtig, genug Wasser zu trinken. Tutto il resto (oggetti, tempo, luogo) va prima di zu. Nota l'ordine diverso: l'italiano dice «bere abbastanza acqua», il tedesco genug Wasser zu trinken. E dove l'italiano non mette nessuna preposizione («è importante bere»), il tedesco vuole comunque zu.",
+          "L'infinito con zu segue espressioni come Lust haben, Zeit haben, keine Angst haben, es ist wichtig, es ist schwer, es macht Spaß, e verbi come vergessen, versuchen, versprechen, anfangen, aufhören, vorhaben, sich freuen. La virgola è obbligatoria quando l'infinito dipende da un nome (Lust, Zeit) o è annunciato da es nella principale (es ist wichtig, es macht Spaß); quando dipende direttamente da un verbo (vergessen, versprechen), la virgola è ammessa e consigliata. Con i verbi separabili zu va tra il prefisso e il verbo e si scrive attaccato: abschließen → abzuschließen, anrufen → anzurufen, einkaufen → einzukaufen.",
+          "Errori tipici: dimenticare zu (Ich habe keine Lust kochen), coniugare il verbo (zu kochst) e staccare zu nei verbi separabili (zu abschließen). Attenzione anche a «mi piace imparare il tedesco»: in tedesco si dice Es macht mir Spaß, Deutsch zu lernen (oppure Ich lerne gern Deutsch). E non confondere zum: zum Lernen è un nome con una preposizione e si scrive con la maiuscola, non è un infinito con zu.",
+          "L'esempio di contrasto Ich muss heute lange arbeiten contiene un verbo modale. Dopo i verbi modali (müssen, können, wollen, dürfen, sollen, möchten) e dopo werden l'infinito va senza zu, come in italiano si dice «devo lavorare» e non «devo di lavorare». Ricorda: Ich muss heute arbeiten, ma Ich habe keine Lust, heute zu arbeiten."
+        ],
+        "examples": [
+          {
+            "id": "b1-zu-infinitive-1",
+            "text": "Ich habe keine Lust, heute zu kochen.",
+            "translation": "Oggi non ho voglia di cucinare.",
+            "focus": "zu kochen",
+            "distractors": [
+              "kochen",
+              "zu kochst",
+              "zu gekocht"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-zu-infinitive-2",
+            "text": "Es ist wichtig, genug Wasser zu trinken.",
+            "translation": "È importante bere abbastanza acqua.",
+            "focus": "zu trinken",
+            "distractors": [
+              "trinken",
+              "zu trinkt",
+              "zum trinken"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-zu-infinitive-3",
+            "text": "Vergiss nicht, die Tür abzuschließen.",
+            "translation": "Non dimenticare di chiudere a chiave la porta.",
+            "focus": "abzuschließen",
+            "distractors": [
+              "zu abschließen",
+              "abschließen",
+              "abzuschließt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-zu-infinitive-4",
+            "text": "Marko hat versprochen, morgen pünktlich zu kommen.",
+            "translation": "Marko ha promesso di arrivare puntuale domani.",
+            "focus": "zu kommen",
+            "distractors": [
+              "kommen",
+              "zu kommt",
+              "gekommen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-zu-infinitive-5",
+            "text": "Hast du Zeit, mir beim Umzug zu helfen?",
+            "translation": "Hai tempo di aiutarmi con il trasloco?",
+            "focus": "zu helfen",
+            "distractors": [
+              "helfen",
+              "zu hilfst",
+              "zu geholfen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-zu-infinitive-6",
+            "text": "Es macht mir Spaß, Deutsch zu lernen.",
+            "translation": "Mi piace imparare il tedesco.",
+            "focus": "zu lernen",
+            "distractors": [
+              "lernen",
+              "zu lerne",
+              "zum lernen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-zu-infinitive-7",
+            "text": "Ich muss heute lange arbeiten.",
+            "translation": "Oggi devo lavorare fino a tardi.",
+            "focus": "arbeiten",
+            "distractors": [
+              "zu arbeiten",
+              "arbeite",
+              "gearbeitet"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "zu",
+          "Lust",
+          "wichtig",
+          "vergessen",
+          "versprechen"
+        ]
+      }
+    },
+    {
+      "row": 8,
+      "label": "Lo scopo: um ... zu e damit",
+      "lesson": {
+        "id": "b1-um-zu-damit",
+        "level": "b1",
+        "title": "Lo scopo: um ... zu e damit",
+        "summary": "Per dire perché qualcuno fa qualcosa (in italiano «per», «affinché») si usa um ... zu + infinito quando le due frasi hanno lo stesso soggetto, e damit + frase secondaria quando i soggetti sono diversi.",
+        "pattern": [
+          "..., um + ... + zu + Infinitiv",
+          "..., damit + Subjekt + ... + Verb (alla fine)"
+        ],
+        "body": [
+          "Per dire perché o a che scopo qualcuno fa qualcosa, il tedesco ha due possibilità, che corrispondono bene a quelle italiane. Se il soggetto della principale è anche chi raggiungerà lo scopo, usi um ... zu con l'infinito, come l'italiano «per» + infinito: Ich lerne Deutsch, um in Deutschland zu arbeiten (sono io che studio e sono io che lavorerò là). Um sta all'inizio del gruppo, zu e l'infinito alla fine, e tutto il resto in mezzo. Con i verbi separabili zu va in mezzo: um früh aufzustehen.",
+          "Se i soggetti sono diversi, ti serve la congiunzione damit e una frase secondaria completa con il verbo in fondo: Ich spare Geld, damit meine Kinder studieren können (risparmio io, ma studieranno i miei figli). È come l'italiano «perché» o «affinché» + congiuntivo, ma dopo damit il tedesco usa il normale indicativo. Puoi usare damit anche quando il soggetto è lo stesso (Ich lerne, damit ich die Prüfung bestehe), ma in quel caso um ... zu è più breve e più naturale.",
+          "L'errore classico degli italiani è tradurre «per» con für: für in Deutschland zu arbeiten è sbagliato, e lo è anche omettere um (Ich lerne Deutsch, in Deutschland zu arbeiten). Für va solo davanti a un nome o a un pronome, mai davanti a un infinito. Nota anche che damit come congiunzione («affinché») manda il verbo in fondo, ma damit come avverbio («con questo», «con ciò») no: Damit bin ich zufrieden («di questo sono contento»).",
+          "Nell'esempio di contrasto Ich brauche das Geld für eine neue Wohnung, lo scopo è espresso da un nome, non da un verbo. Allora non serve una frase, basta la preposizione für + accusativo, proprio come «per» + nome in italiano. Confronta: für eine neue Wohnung, ma um eine neue Wohnung zu kaufen."
+        ],
+        "examples": [
+          {
+            "id": "b1-um-zu-damit-1",
+            "text": "Ich lerne Deutsch, um in Deutschland zu arbeiten.",
+            "translation": "Studio il tedesco per lavorare in Germania.",
+            "focus": "um",
+            "distractors": [
+              "damit",
+              "für",
+              "zu"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-um-zu-damit-2",
+            "text": "Ich spare Geld, damit meine Kinder studieren können.",
+            "translation": "Risparmio soldi perché i miei figli possano andare all'università.",
+            "focus": "damit",
+            "distractors": [
+              "um",
+              "für",
+              "zu"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-um-zu-damit-3",
+            "text": "Luka steht früh auf, um den Bus nicht zu verpassen.",
+            "translation": "Luka si alza presto per non perdere l'autobus.",
+            "focus": "um",
+            "distractors": [
+              "damit",
+              "dass",
+              "für"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-um-zu-damit-4",
+            "text": "Mach das Fenster auf, damit frische Luft hereinkommt.",
+            "translation": "Apri la finestra, così entra un po' d'aria fresca.",
+            "focus": "damit",
+            "distractors": [
+              "um",
+              "dafür",
+              "zu"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-um-zu-damit-5",
+            "text": "Wir fahren nach Split, um Freunde zu besuchen.",
+            "translation": "Andiamo a Spalato per trovare degli amici.",
+            "focus": "zu besuchen",
+            "distractors": [
+              "besuchen",
+              "zu besuchten",
+              "besuchen zu"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-um-zu-damit-6",
+            "text": "Ich erkläre es dir noch einmal, damit du es verstehst.",
+            "translation": "Te lo spiego ancora una volta, così capisci.",
+            "focus": "damit",
+            "distractors": [
+              "um",
+              "zu",
+              "für"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-um-zu-damit-7",
+            "text": "Ich brauche das Geld für eine neue Wohnung.",
+            "translation": "Mi servono i soldi per un nuovo appartamento.",
+            "focus": "für",
+            "distractors": [
+              "um",
+              "damit",
+              "zu"
+            ],
+            "contrast": true,
+            "kinds": [
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "um",
+          "zu",
+          "damit",
+          "für"
+        ]
+      }
+    },
+    {
+      "row": 9,
+      "label": "obwohl (concessiva) a confronto con trotzdem",
+      "lesson": {
+        "id": "b1-obwohl",
+        "level": "b1",
+        "title": "obwohl (sebbene) e trotzdem (comunque, lo stesso)",
+        "summary": "La congiunzione obwohl («sebbene», «anche se») introduce una frase secondaria con il verbo in fondo. L'avverbio trotzdem («comunque», «lo stesso») fa parte della principale e, quando sta al primo posto, è subito seguito dal verbo.",
+        "pattern": [
+          "..., obwohl + Subjekt + ... + Verb (alla fine)",
+          "Obwohl ..., Verb + Subjekt + ...",
+          "..., trotzdem + Verb + Subjekt + ..."
+        ],
+        "body": [
+          "Obwohl esprime una concessione, come l'italiano «sebbene», «benché» o «anche se»: Er kommt zur Arbeit, obwohl er krank ist. Dopo obwohl si usa il normale indicativo, non un congiuntivo come dopo «benché». Obwohl è una congiunzione subordinante, quindi il verbo va in fondo, come con weil e dass. Se la frase con obwohl viene prima, conta come primo posto dell'intera frase, e la principale comincia con il verbo: Obwohl Ivana wenig Zeit hat, hilft sie uns. L'italiano qui è libero («Ivana ci aiuta» o semplicemente «ci aiuta», senza soggetto), ma in tedesco il soggetto non si può omettere e il verbo deve restare al secondo posto: hilft sie, non sie hilft.",
+          "Trotzdem significa «comunque», «lo stesso», «tuttavia». Non è una congiunzione ma un avverbio, e fa parte della frase principale che esprime il risultato inatteso. Quando trotzdem sta al primo posto, il verbo segue subito e il soggetto viene dopo il verbo: Es regnet. Trotzdem gehen wir spazieren. Trotzdem può stare anche dentro la frase: Wir gehen trotzdem spazieren.",
+          "Gli esempi di contrasto mostrano trotzdem. La stessa idea si può dire in due modi: Obwohl es regnet, gehen wir spazieren significa lo stesso di Es regnet, trotzdem gehen wir spazieren. La differenza è grammaticale: obwohl accompagna l'ostacolo (quello che dovrebbe impedire l'azione) e manda il verbo in fondo, mentre trotzdem accompagna il risultato inatteso e, al primo posto, vuole l'inversione (trotzdem lerne ich). Errori frequenti sono obwohl con l'inversione (obwohl ist er krank) o trotzdem con il verbo in fondo.",
+          "Attenzione alle congiunzioni che sembrano simili: weil e denn danno una causa, non una concessione, e aber unisce due frasi principali senza cambiare l'ordine delle parole (Es regnet, aber wir gehen spazieren)."
+        ],
+        "examples": [
+          {
+            "id": "b1-obwohl-1",
+            "text": "Obwohl es regnet, gehen wir spazieren.",
+            "translation": "Anche se piove, andiamo a fare una passeggiata.",
+            "focus": "Obwohl",
+            "distractors": [
+              "Trotzdem",
+              "Denn",
+              "Aber"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-obwohl-2",
+            "text": "Er kommt zur Arbeit, obwohl er krank ist.",
+            "translation": "Viene al lavoro anche se è malato.",
+            "focus": "obwohl",
+            "distractors": [
+              "trotzdem",
+              "denn",
+              "aber"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-obwohl-3",
+            "text": "Obwohl Ivana wenig Zeit hat, hilft sie uns.",
+            "translation": "Sebbene Ivana abbia poco tempo, ci aiuta.",
+            "focus": "hilft sie",
+            "distractors": [
+              "sie hilft",
+              "hilft",
+              "sie"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-obwohl-4",
+            "text": "Wir haben das Spiel verloren, obwohl wir gut gespielt haben.",
+            "translation": "Abbiamo perso la partita anche se abbiamo giocato bene.",
+            "focus": "obwohl",
+            "distractors": [
+              "trotzdem",
+              "denn",
+              "deshalb"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-obwohl-5",
+            "text": "Es regnet. Trotzdem gehen wir spazieren.",
+            "translation": "Piove. Andiamo a fare una passeggiata lo stesso.",
+            "focus": "Trotzdem",
+            "distractors": [
+              "Obwohl",
+              "Weil",
+              "Denn"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-obwohl-6",
+            "text": "Ich bin müde, trotzdem lerne ich weiter.",
+            "translation": "Sono stanco, ma continuo a studiare lo stesso.",
+            "focus": "lerne ich",
+            "distractors": [
+              "ich lerne",
+              "lernen ich",
+              "lerne"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "obwohl",
+          "trotzdem"
+        ]
+      }
+    },
+    {
+      "row": 10,
+      "label": "als e wenn nel passato (una volta o più volte)",
+      "lesson": {
+        "id": "b1-als-wenn-past",
+        "level": "b1",
+        "title": "als e wenn nel passato: una volta o più volte",
+        "summary": "L'italiano dice «quando», ma il tedesco deve scegliere: als per un solo fatto o un solo periodo nel passato, wenn (immer wenn) per qualcosa che si ripeteva nel passato. Tutti e due mandano il verbo in fondo.",
+        "pattern": [
+          "Als + ... + Verb, Verb + Subjekt ... (una volta)",
+          "(Immer) wenn + ... + Verb, Verb + Subjekt ... (più volte)"
+        ],
+        "body": [
+          "L'italiano «quando» ha diverse traduzioni in tedesco, e la scelta dipende dal tempo e da quante volte una cosa è successa. Per un solo fatto nel passato, o per un solo periodo che non si ripete, usi als: Als Petra gestern in Berlin ankam, regnete es. Als ich zehn Jahre alt war, zogen wir nach Zagreb. L'infanzia, o l'anno in cui avevi dieci anni, è un unico periodo, quindi vuole als: Als wir Kinder waren, spielten wir oft im Park.",
+          "Se l'azione si ripeteva nel passato (ogni volta che, tutte le volte che), usi wenn, spesso con immer o jedes Mal: Immer wenn wir Oma besuchten, backte sie einen Kuchen. Er war immer nervös, wenn er eine Prüfung hatte. Una buona prova: se in italiano puoi dire «ogni volta che», ci vuole wenn. Non lasciarti guidare dal tempo verbale italiano: in «quando avevo dieci anni» c'è l'imperfetto, eppure si dice als, perché il periodo è uno solo. Per il presente e il futuro si usa sempre wenn, che il fatto accada una volta o più volte (lo conosci dalla lezione su wenn). Als e wenn sono congiunzioni subordinanti: il verbo va in fondo, e se la secondaria viene prima, la principale comincia con il verbo.",
+          "L'errore tipico è wenn per un fatto unico nel passato (Wenn ich in Berlin ankam), perché in italiano diciamo «quando» in tutti e due i casi. Chiediti: è successo una volta o più volte? Una volta vuol dire als, più volte vuol dire wenn.",
+          "L'esempio di contrasto Weißt du, wann der Zug ankommt? contiene wann. Wann è un avverbio interrogativo («quando?», «a che ora?») e si usa nelle domande dirette e indirette, mai come congiunzione temporale. L'italiano «quando» copre tutti e tre i significati, ma il tedesco li tiene ben distinti: wann chiede, als e wenn collegano."
+        ],
+        "examples": [
+          {
+            "id": "b1-als-wenn-past-1",
+            "text": "Als ich zehn Jahre alt war, zogen wir nach Zagreb.",
+            "translation": "Quando avevo dieci anni, ci siamo trasferiti a Zagabria.",
+            "focus": "Als",
+            "distractors": [
+              "Wenn",
+              "Wann",
+              "Ob"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-als-wenn-past-2",
+            "text": "Immer wenn wir Oma besuchten, backte sie einen Kuchen.",
+            "translation": "Ogni volta che andavamo a trovare la nonna, lei faceva una torta.",
+            "focus": "wenn",
+            "distractors": [
+              "als",
+              "wann",
+              "ob"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-als-wenn-past-3",
+            "text": "Als Petra gestern in Berlin ankam, regnete es.",
+            "translation": "Quando Petra è arrivata a Berlino ieri, pioveva.",
+            "focus": "Als",
+            "distractors": [
+              "Wenn",
+              "Wann",
+              "Ob"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-als-wenn-past-4",
+            "text": "Er war immer nervös, wenn er eine Prüfung hatte.",
+            "translation": "Era sempre nervoso quando aveva un esame.",
+            "focus": "wenn",
+            "distractors": [
+              "als",
+              "wann",
+              "ob"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-als-wenn-past-5",
+            "text": "Als wir Kinder waren, spielten wir oft im Park.",
+            "translation": "Quando eravamo bambini, giocavamo spesso al parco.",
+            "focus": "Als",
+            "distractors": [
+              "Wenn",
+              "Wann",
+              "Ob"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-als-wenn-past-6",
+            "text": "Weißt du, wann der Zug ankommt?",
+            "translation": "Sai quando arriva il treno?",
+            "focus": "wann",
+            "distractors": [
+              "wenn",
+              "als"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "als",
+          "wenn",
+          "wann",
+          "immer"
+        ]
+      }
+    },
+    {
+      "row": 11,
+      "label": "Le frasi temporali: bevor, nachdem, während, seit(dem), bis",
+      "lesson": {
+        "id": "b1-bevor-nachdem",
+        "level": "b1",
+        "title": "Le frasi temporali: bevor, nachdem, während, seit(dem), bis",
+        "summary": "Le congiunzioni bevor («prima che»), nachdem («dopo che»), während («mentre»), seit o seitdem («da quando») e bis («finché») introducono frasi secondarie con il verbo in fondo. Dopo nachdem si usa un tempo più passato: Perfekt o Plusquamperfekt.",
+        "pattern": [
+          "bevor / nachdem / während / seit(dem) / bis + ... + Verb (alla fine)",
+          "Nachdem + ... + Partizip II + hatte/war, Verb + Subjekt ...",
+          "nachdem: presente → Perfekt, Präteritum → Plusquamperfekt"
+        ],
+        "body": [
+          "Queste congiunzioni collocano un'azione nel tempo rispetto a un'altra. Bevor significa «prima che» o «prima di»: Bevor ich frühstücke, gehe ich joggen. Nachdem significa «dopo che»: Nachdem wir gegessen hatten, gingen wir spazieren. Während significa «mentre», per due azioni contemporanee: Während Ana kocht, deckt Jonas den Tisch. Seit o seitdem significa «da quando»: Seit Lena in Wien wohnt, ist sie viel glücklicher. Bis significa «finché (non)» o «fino a quando»: Warte hier, bis ich zurückkomme. Sono tutte congiunzioni subordinanti: il verbo va in fondo, e se la secondaria viene prima, la principale comincia con il verbo (deckt Jonas, non Jonas deckt).",
+          "Con nachdem fai attenzione al tempo. L'azione con nachdem è quella anteriore, quindi va un passo più indietro nel passato: se la principale è al presente, la frase con nachdem è al Perfekt (Nachdem ich gegessen habe, gehe ich); se la principale è al Präteritum o al Perfekt, la frase con nachdem è al Plusquamperfekt (Nachdem wir gegessen hatten, gingen wir). L'italiano dice volentieri «dopo aver mangiato», con l'infinito, ma nachdem vuole sempre una frase completa con soggetto e verbo. Con seit il tedesco usa il presente se la situazione dura ancora, proprio come l'italiano «da quando»: Seit Lena in Wien wohnt («da quando Lena vive a Vienna»).",
+          "Un errore tipico è confondere congiunzioni e preposizioni, perché l'italiano «prima di» va bene sia con un nome sia con un verbo («prima di colazione», «prima di fare colazione»). Nell'esempio di contrasto Vor dem Frühstück gehe ich joggen si usa la preposizione vor con il dativo e un nome, non una frase. Bevor è una congiunzione ed è seguita da una frase con il verbo; vor è una preposizione ed è seguita da un nome. Lo stesso vale per nachdem e nach (nach dem Essen, «dopo pranzo»), e per während come congiunzione («mentre») e come preposizione con il genitivo («durante»: während des Films).",
+          "Ricorda ancora: dopo nachdem non si usa mai lo stesso tempo della principale, mentre dopo bevor il verbo di solito è nello stesso tempo del verbo principale."
+        ],
+        "examples": [
+          {
+            "id": "b1-bevor-nachdem-1",
+            "text": "Bevor ich frühstücke, gehe ich joggen.",
+            "translation": "Prima di fare colazione vado a correre.",
+            "focus": "Bevor",
+            "distractors": [
+              "Vor",
+              "Nach",
+              "Nachdem"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-bevor-nachdem-2",
+            "text": "Nachdem wir gegessen hatten, gingen wir spazieren.",
+            "translation": "Dopo che avevamo mangiato, siamo andati a fare una passeggiata.",
+            "focus": "hatten",
+            "distractors": [
+              "haben",
+              "waren",
+              "sind"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-bevor-nachdem-3",
+            "text": "Während Ana kocht, deckt Jonas den Tisch.",
+            "translation": "Mentre Ana cucina, Jonas apparecchia la tavola.",
+            "focus": "deckt Jonas",
+            "distractors": [
+              "Jonas deckt",
+              "deckt",
+              "Jonas"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-bevor-nachdem-4",
+            "text": "Seit Lena in Wien wohnt, ist sie viel glücklicher.",
+            "translation": "Da quando Lena vive a Vienna, è molto più felice.",
+            "focus": "Seit",
+            "distractors": [
+              "Vor",
+              "Bis",
+              "Nach"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-bevor-nachdem-5",
+            "text": "Warte hier, bis ich zurückkomme.",
+            "translation": "Aspetta qui finché non torno.",
+            "focus": "bis",
+            "distractors": [
+              "seit",
+              "vor",
+              "um"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-bevor-nachdem-6",
+            "text": "Vor dem Frühstück gehe ich joggen.",
+            "translation": "Prima di colazione vado a correre.",
+            "focus": "Vor",
+            "distractors": [
+              "Bevor",
+              "Vorher",
+              "Nachdem"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "bevor",
+          "nachdem",
+          "während",
+          "seit",
+          "seitdem",
+          "bis",
+          "vor"
+        ]
+      }
+    },
+    {
+      "row": 12,
+      "label": "Le congiunzioni correlative: sowohl ... als auch, weder ... noch, entweder ... oder, nicht nur ... sondern auch",
+      "lesson": {
+        "id": "b1-two-part-conjunctions",
+        "level": "b1",
+        "title": "Le congiunzioni correlative: sowohl ... als auch, weder ... noch, entweder ... oder, nicht nur ... sondern auch",
+        "summary": "Le congiunzioni correlative collegano due parti della frase: sowohl ... als auch («sia ... sia»), weder ... noch («né ... né»), entweder ... oder («o ... o»), nicht nur ... sondern auch («non solo ... ma anche»).",
+        "pattern": [
+          "sowohl A als auch B / weder A noch B",
+          "entweder A oder B / nicht nur A, sondern auch B"
+        ],
+        "body": [
+          "Le congiunzioni correlative, fatte di due parti, sottolineano il rapporto tra due elementi, come in italiano. Sowohl ... als auch significa «sia ... sia» (o «sia ... che»): Ich spreche sowohl Kroatisch als auch Deutsch. Weder ... noch significa «né ... né»: Er trinkt weder Kaffee noch Tee. Entweder ... oder significa «o ... o», una delle due cose: Wir fahren entweder mit dem Zug oder mit dem Auto. Nicht nur ... sondern auch significa «non solo ... ma anche»: Sie ist nicht nur klug, sondern auch sehr nett. Prima di sondern auch la virgola è obbligatoria.",
+          "Di solito queste congiunzioni collegano parti di una frase (due nomi, due aggettivi), e allora non cambiano l'ordine delle parole. Quando entweder collega due frasi intere, può stare fuori dalla frase (Entweder du hilfst mir, oder ich mache es allein) o al primo posto, con il verbo subito dopo (Entweder hilfst du mir, oder ...). Oder sta sempre fuori dalla frase e non cambia l'ordine delle parole.",
+          "Gli italiani fanno qui alcuni errori tipici. Il primo è chiudere la coppia con und (sowohl ... und): la seconda parte, che corrisponde al secondo «sia» o al «che», è als auch. Il secondo riguarda la negazione: l'italiano dice «non beve né caffè né tè», con «non», ma weder ... noch è già negativo e non vuole né nicht né kein: Er trinkt weder Kaffee noch Tee. Il terzo è tradurre «non solo ... ma anche» con aber auch: dopo nicht nur il tedesco vuole sondern auch, perché sondern è il «ma» che segue una negazione.",
+          "L'esempio di contrasto Ich komme nicht heute, sondern morgen mostra sondern da solo. L'italiano dice «ma» in tutti e due i casi, il tedesco distingue: nicht ... sondern corregge (non oggi, ma domani: vale una sola delle due cose), nicht nur ... sondern auch aggiunge (valgono tutte e due). Per questo sondern auch nell'esempio di contrasto non avrebbe senso."
+        ],
+        "examples": [
+          {
+            "id": "b1-two-part-conjunctions-1",
+            "text": "Ich spreche sowohl Kroatisch als auch Deutsch.",
+            "translation": "Parlo sia croato sia tedesco.",
+            "focus": "als auch",
+            "distractors": [
+              "und auch",
+              "noch",
+              "oder"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-two-part-conjunctions-2",
+            "text": "Er trinkt weder Kaffee noch Tee.",
+            "translation": "Non beve né caffè né tè.",
+            "focus": "noch",
+            "distractors": [
+              "oder",
+              "und",
+              "nicht"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-two-part-conjunctions-3",
+            "text": "Wir fahren entweder mit dem Zug oder mit dem Auto.",
+            "translation": "Andiamo o in treno o in macchina.",
+            "focus": "oder",
+            "distractors": [
+              "noch",
+              "als auch",
+              "und"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-two-part-conjunctions-4",
+            "text": "Sie ist nicht nur klug, sondern auch sehr nett.",
+            "translation": "Non è solo intelligente, ma anche molto simpatica.",
+            "focus": "sondern auch",
+            "distractors": [
+              "aber auch",
+              "als auch",
+              "oder auch"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-two-part-conjunctions-5",
+            "text": "Entweder du hilfst mir, oder ich mache es allein.",
+            "translation": "O mi aiuti, o lo faccio da solo.",
+            "focus": "oder",
+            "distractors": [
+              "noch",
+              "sondern",
+              "als"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-two-part-conjunctions-6",
+            "text": "Ich komme nicht heute, sondern morgen.",
+            "translation": "Non vengo oggi, ma domani.",
+            "focus": "sondern",
+            "distractors": [
+              "aber",
+              "sondern auch",
+              "oder"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "sowohl",
+          "als",
+          "weder",
+          "noch",
+          "entweder",
+          "oder",
+          "sondern",
+          "auch"
+        ]
+      }
+    },
+    {
+      "row": 13,
+      "label": "Il genitivo (des Mannes, der Frau) e wegen, trotz, während",
+      "lesson": {
+        "id": "b1-genitive",
+        "level": "b1",
+        "title": "Il genitivo: des Mannes, der Frau; wegen, trotz, während",
+        "summary": "Il genitivo indica il possesso (das Auto meines Vaters) e segue le preposizioni wegen, trotz e während. Maschile e neutro: des / eines + nome con -s o -es; femminile e plurale: der.",
+        "pattern": [
+          "m./n.: des / eines / meines + Nomen-(e)s",
+          "f./pl.: der / meiner + Nomen (f. anche einer)",
+          "wegen / trotz / während + Genitiv"
+        ],
+        "body": [
+          "Il genitivo risponde alla domanda wessen? («di chi?») e indica a chi appartiene qualcosa, come il complemento di specificazione italiano con «di». Come in italiano, di solito sta dopo il nome a cui si riferisce: das Auto meines Vaters («la macchina di mio padre»), die Farbe der Tür («il colore della porta»), das Ende des Tages («la fine del giorno»). Dove l'italiano usa la preposizione articolata (del, della), il tedesco cambia solo l'articolo: des, der. Solo i nomi propri vanno davanti, con -s e di norma senza apostrofo: Annas Auto («la macchina di Anna»); un nome che finisce in -s, -x o -z prende solo l'apostrofo: Hans' Auto. Nel parlato il genitivo di possesso è spesso sostituito da von + dativo, ma nello scritto il genitivo è la norma.",
+          "Le forme: al maschile e al neutro l'articolo è des (eines, meines, keines) e il nome aggiunge -s o -es. I nomi di una sillaba e quelli che finiscono in -s, -ß, -z prendono di solito -es (des Mannes, des Tages, des Hauses), i nomi più lunghi -s (des Vaters, des Lehrers). I nomi che si declinano come der Kollege o der Student (la declinazione in -n) prendono -n o -en: des Kollegen, des Studenten. Al femminile e al plurale l'articolo è der (meiner; al femminile anche einer) e il nome non cambia: der Frau, der Pause, der Kinder. Attenzione: il genitivo femminile der è identico al nominativo maschile der.",
+          "Le preposizioni wegen («a causa di»), trotz («nonostante», «malgrado») e während («durante») reggono il genitivo: Wegen des Regens bleiben wir zu Hause. Trotz der Kälte gingen die Kinder schwimmen. Während der Pause trinke ich einen Kaffee. Nella conversazione sentirai anche wegen dem Regen, ma nello scritto e agli esami usa il genitivo. Nota la differenza: l'italiano «nonostante» va bene sia con un nome sia con una frase («nonostante il freddo», «nonostante facesse freddo»), il tedesco invece distingue: trotz è una preposizione seguita da un nome, obwohl è una congiunzione seguita da una frase.",
+          "Nell'esempio di contrasto Das ist das Fahrrad von meinem Bruder, il possesso è espresso con von e il dativo, come dice la maggior parte delle persone nel tedesco di tutti i giorni. Tutte e due le forme sono corrette, ma non si possono mescolare: von meinem Bruder oppure meines Bruders, mai von meines Bruders."
+        ],
+        "examples": [
+          {
+            "id": "b1-genitive-1",
+            "text": "Das ist das Auto meines Vaters.",
+            "translation": "Quella è la macchina di mio padre.",
+            "focus": "meines Vaters",
+            "distractors": [
+              "meinem Vater",
+              "meines Vater",
+              "meiner Vaters"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-genitive-2",
+            "text": "Die Farbe der Tür gefällt mir nicht.",
+            "translation": "Il colore della porta non mi piace.",
+            "focus": "der Tür",
+            "distractors": [
+              "die Tür",
+              "des Türs",
+              "dem Tür"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-genitive-3",
+            "text": "Wegen des Regens bleiben wir zu Hause.",
+            "translation": "A causa della pioggia restiamo a casa.",
+            "focus": "des Regens",
+            "distractors": [
+              "der Regen",
+              "des Regen",
+              "dem Regens"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-genitive-4",
+            "text": "Trotz der Kälte gingen die Kinder schwimmen.",
+            "translation": "Nonostante il freddo, i bambini andarono a nuotare.",
+            "focus": "Trotz",
+            "distractors": [
+              "Obwohl",
+              "Trotzdem",
+              "Weil"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-genitive-5",
+            "text": "Während der Pause trinke ich einen Kaffee.",
+            "translation": "Durante la pausa bevo un caffè.",
+            "focus": "der Pause",
+            "distractors": [
+              "die Pause",
+              "des Pause",
+              "dem Pause"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-genitive-6",
+            "text": "Am Ende des Tages war Ivana sehr müde.",
+            "translation": "Alla fine della giornata Ivana era molto stanca.",
+            "focus": "des Tages",
+            "distractors": [
+              "der Tag",
+              "dem Tag",
+              "des Tag"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-genitive-7",
+            "text": "Das ist das Fahrrad von meinem Bruder.",
+            "translation": "Quella è la bici di mio fratello.",
+            "focus": "von meinem Bruder",
+            "distractors": [
+              "von meines Bruders",
+              "von mein Bruder",
+              "von meinen Bruder"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "der",
+          "wegen",
+          "trotz",
+          "während",
+          "von"
+        ]
+      }
+    }
+  ]
+}

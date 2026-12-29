@@ -1800,7 +1800,11 @@
   ],
   "grammarLanguages": {
     "fr-grammar": {
-      "de": "fr-grammar-de"
+      "de": "fr-grammar-de",
+      "es": "fr-grammar-es",
+      "hr": "fr-grammar-hr",
+      "it": "fr-grammar-it",
+      "pt": "fr-grammar-pt"
     }
   },
   "skip": [

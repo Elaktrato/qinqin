@@ -1,0 +1,1962 @@
+{
+  "level": {
+    "id": "a2"
+  },
+  "rows": [
+    {
+      "row": 1,
+      "label": "3格：dem, der, einem, den ...-n（複数）",
+      "lesson": {
+        "id": "a2-dative-articles",
+        "level": "a2",
+        "title": "3格（与格）：dem, der, einem, den ...-n",
+        "summary": "3格（与格）はwem?（誰に？）という問いに答える格です。冠詞の形が変わり、男性・中性はdem/einem、女性はder/einer、複数はdenになります。複数名詞には-nが付きます。",
+        "pattern": [
+          "男性/中性：dem / einem / meinem · 女性：der / einer / meiner",
+          "複数：den + 名詞 + -n（den Kindern, den Freunden）"
+        ],
+        "body": [
+          "3格（Dativ、与格）は間接目的語の格で、何かをあげる相手、助ける相手、見せる相手を表します。疑問詞はwem?（誰に？）です。3格は特定の動詞や前置詞のあとにも来ますが、それは次の課から学びます。日本語では「子どもにボールをあげる」のように助詞の「に」で相手を示しますが、ドイツ語では名詞の前の冠詞が格を表します。ですから、3格では冠詞の形を変えなければなりません。ただし「に」と3格はいつも一致するわけではありません。Ich helfe dem Kind（子どもを手伝います）は、日本語では「を」ですが、ドイツ語では3格です。",
+          "形は次のとおりです。男性名詞と中性名詞はdemとeinem（der Mannはdem Mann、das Kindはdem Kindになります）、女性名詞はderとeiner（die Frauはder Frauになります）です。keinや所有冠詞も同じ語尾になります：keinem、meinem、deinem、unserem、そしてkeiner、meiner、ihrer。複数では冠詞がdenになり、名詞に-nが付きます：die Kinderはden Kindern、die Freundeはden Freundenになります。複数形がもともと-nや-sで終わる場合は何も付けません：den Frauen、den Autos。",
+          "よくある落とし穴：女性の3格derは、男性の1格（主格）derとまったく同じ形なので、男性名詞だと思いこみやすいのです。der Frauは男性ではなく、女性名詞の3格だと覚えておきましょう。もう一つよくある間違いは、複数の-nを忘れることです（den Kindernではなくden Kinderと言ってしまう）。",
+          "対比の例文Ich frage den Lehrerは4格（対格）です。fragen（尋ねる）は4格の目的語をとるからです（疑問詞はwen?です）。日本語では「先生に聞く」と「に」を使うので3格にしたくなりますが、ドイツ語では4格です。den Lehrer（4格、男性単数）とden Gästen（3格、複数）を比べてください。どちらもdenで始まりますが、3格複数では名詞に-nが付きます。男性単数の3格ならdemになります。"
+        ],
+        "examples": [
+          {
+            "id": "a2-dative-articles-1",
+            "text": "Ich helfe dem Kind.",
+            "translation": "子どもを手伝っています。",
+            "focus": "dem",
+            "distractors": [
+              "den",
+              "das",
+              "der"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-articles-2",
+            "text": "Wir fahren mit der Straßenbahn.",
+            "translation": "路面電車で行きます。",
+            "focus": "der",
+            "distractors": [
+              "die",
+              "dem",
+              "den"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-articles-3",
+            "text": "Das Fahrrad gehört einem Freund von mir.",
+            "translation": "その自転車は私の友人のものです。",
+            "focus": "einem",
+            "distractors": [
+              "einen",
+              "ein",
+              "eine"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-articles-4",
+            "text": "Ana zeigt den Kindern die Stadt.",
+            "translation": "アナは子どもたちに町を案内しています。",
+            "focus": "Kindern",
+            "distractors": [
+              "Kinder",
+              "Kind"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-dative-articles-5",
+            "text": "Ich spreche mit einer Kollegin.",
+            "translation": "同僚（女性）と話しています。",
+            "focus": "einer",
+            "distractors": [
+              "eine",
+              "einem",
+              "einen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-articles-6",
+            "text": "Das Essen schmeckt den Gästen.",
+            "translation": "料理はお客さんたちの口に合っています。",
+            "focus": "den Gästen",
+            "distractors": [
+              "die Gäste",
+              "den Gäste",
+              "der Gäste"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-articles-7",
+            "text": "Ich frage den Lehrer.",
+            "translation": "先生に聞きます。",
+            "focus": "den",
+            "distractors": [
+              "dem",
+              "der"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "der",
+          "ein",
+          "kein",
+          "mein"
+        ]
+      }
+    },
+    {
+      "row": 2,
+      "label": "3格の目的語をとる動詞（helfen, gefallen, gehören, danken, schmecken）",
+      "lesson": {
+        "id": "a2-dative-verbs",
+        "level": "a2",
+        "title": "3格をとる動詞：helfen, gefallen, gehören, danken, schmecken",
+        "summary": "いくつかの動詞は、目的語に4格ではなく3格をとります：Ich helfe dir、Das gefällt mir、Die Tasche gehört ihm。こうした動詞は、とる格といっしょに覚えましょう。",
+        "pattern": [
+          "jemandem helfen / danken / gratulieren / antworten",
+          "etwas gefällt / gehört / schmeckt + jemandem（mir, dir, ihm ...）"
+        ],
+        "body": [
+          "ドイツ語の動詞の多くは4格（対格）の目的語をとります。しかし、数は少ないもののよく使う動詞のグループが、3格（与格）をとります：helfen（手伝う、助ける）、danken（感謝する）、gratulieren（お祝いを言う）、antworten（答える）、gefallen（気に入る）、gehören（～のものである）、schmecken（おいしい、口に合う）。jemandem helfen、jemandem dankenのように、格といっしょに覚えましょう。",
+          "日本語では「母を手伝う」「友だちを助ける」と「を」を使うので、日本語話者はIch helfe dichやIch helfe meine Mutterと言ってしまいがちです。正しくはIch helfe dir、Ich helfe meiner Mutterです。一方、「先生に答える」「友だちに感謝する」のように「に」を使うantwortenやdankenは、日本語の感覚と合うので覚えやすいでしょう。",
+          "gefallenとschmeckenでは構造が逆になります。気に入られるものが主語で、気に入る人が3格です。Der Film gefällt mirは直訳すると「その映画が私の気に入る」、つまり「私はその映画が気に入っています」という意味です。動詞は人ではなく映画に合わせて変化します（gefällt）。Das Essen schmeckt mirは「料理が私の口に合う」、つまり「料理がおいしい」という意味です。複数ならDie Schuhe gefallen mir（その靴が気に入っています）です。日本語では「私はその映画が気に入っている」と人を「は」で示すので、人を1格にしてIch gefalle der FilmやGefällt du der Film?と言ってしまいがちですが、人はいつも3格です：Gefällt dir der Film?gehörenも同じ形です：Die Tasche gehört mir（そのバッグは私のものです）。",
+          "3格の人称代名詞はmir、dir、ihm、ihr、ihm、uns、euch、ihnen、そして敬称のIhnenです。対比の例文Ich rufe dich morgen anでは、anrufen（電話をかける）が4格（dich）をとります。日本語では「きみに電話する」と「に」を使いますが、ドイツ語では4格です。Ich helfe dir（3格）とIch rufe dich an（4格）を比べてください。besuchen（訪ねる）、fragen（尋ねる）、sehen（見る）も4格をとります。"
+        ],
+        "examples": [
+          {
+            "id": "a2-dative-verbs-1",
+            "text": "Ich helfe meiner Mutter.",
+            "translation": "母を手伝っています。",
+            "focus": "meiner",
+            "distractors": [
+              "meine",
+              "meinen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-verbs-2",
+            "text": "Der Film gefällt mir.",
+            "translation": "その映画が気に入っています。",
+            "focus": "mir",
+            "distractors": [
+              "mich",
+              "ich"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-verbs-3",
+            "text": "Gehört die Tasche dir?",
+            "translation": "そのバッグ、きみの？",
+            "focus": "dir",
+            "distractors": [
+              "dich",
+              "du"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-verbs-4",
+            "text": "Wir danken Ihnen für die Hilfe.",
+            "translation": "手伝っていただき、ありがとうございます（Sieを使った丁寧な言い方）。",
+            "focus": "Ihnen",
+            "distractors": [
+              "Sie",
+              "Ihre"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-verbs-5",
+            "text": "Schmeckt dir die Suppe?",
+            "translation": "スープ、おいしい？",
+            "focus": "dir",
+            "distractors": [
+              "dich",
+              "du"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-verbs-6",
+            "text": "Ich gratuliere dir zum Geburtstag.",
+            "translation": "誕生日おめでとう！（直訳：誕生日にあたって、きみにお祝いを言います。）",
+            "focus": "gratuliere dir",
+            "distractors": [
+              "gratuliere dich",
+              "gratuliert dich"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-verbs-7",
+            "text": "Ich rufe dich morgen an.",
+            "translation": "明日電話するね。",
+            "focus": "dich",
+            "distractors": [
+              "dir",
+              "du"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "helfen",
+          "gefallen",
+          "gehören",
+          "danken",
+          "schmecken",
+          "gratulieren",
+          "antworten"
+        ]
+      }
+    },
+    {
+      "row": 3,
+      "label": "3格と4格をとる動詞（geben, schenken, zeigen）と目的語の語順",
+      "lesson": {
+        "id": "a2-dative-accusative",
+        "level": "a2",
+        "title": "3格と4格をいっしょに：geben, schenken, zeigenと目的語の語順",
+        "summary": "geben、schenken、zeigen、bringen、erklärenは目的語を2つとります。人は3格、物は4格です。名詞が2つなら3格が先、4格の代名詞は3格より前に来ます。",
+        "pattern": [
+          "Ich gebe + 3格（dem Mann）+ 4格（das Buch）",
+          "Ich gebe + es / ihn / sie + 3格（dir, dem Mann）"
+        ],
+        "body": [
+          "geben（あげる、渡す）、schenken（プレゼントする）、zeigen（見せる）、bringen（持ってくる）、erklären（説明する）、schicken（送る）などの動詞は、目的語を2つとります。受け取る人が3格（与格）、物が4格（対格）です。日本語の「姉に本をあげる」の「に」と「を」にほぼ対応します。Ich schenke meiner Schwester ein Buchは「姉に本をプレゼントします」という意味です。人を尋ねる疑問詞はwem?（誰に？）、物を尋ねる疑問詞はwas?（何を？）です。",
+          "目的語の順番には規則があります。両方とも名詞なら、ふつう3格が先、4格があとです：Ich gebe dem Kind den Ball。一方が代名詞なら、代名詞が名詞より前に来ます：Kannst du mir das Foto zeigen? 両方とも代名詞なら、4格が3格より前に来ます：Ich gebe es dir、Ich zeige ihn dir。日本語では助詞があるので「本を姉にあげる」のように順番をかなり自由に入れ替えられますが、ドイツ語では格の形だけでなく語順にも気をつける必要があります。",
+          "対比の例文Ich gebe es meinem Bruderでは、物が代名詞es（4格）なので、3格のmeinem Bruderより前に来ます。Ich gebe meinem Bruder das Geld（名詞が2つなので3格が先）とIch gebe es meinem Bruder（4格の代名詞が先）を比べてください。名詞が2つのときと同じように代名詞を3格のあとに置くのは、典型的な間違いです。Ich gebe meinem Bruder esは誤りです。"
+        ],
+        "examples": [
+          {
+            "id": "a2-dative-accusative-1",
+            "text": "Ich schenke meiner Schwester ein Buch.",
+            "translation": "姉に本をプレゼントします。",
+            "focus": "meiner",
+            "distractors": [
+              "meine",
+              "meinen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-dative-accusative-2",
+            "text": "Ich gebe es meinem Bruder.",
+            "translation": "それを兄に渡します。",
+            "focus": "es",
+            "distractors": [
+              "ihm",
+              "er"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-accusative-3",
+            "text": "Kannst du mir das Foto zeigen?",
+            "translation": "その写真、見せてくれる？",
+            "focus": "mir",
+            "distractors": [
+              "mich",
+              "ich"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-dative-accusative-4",
+            "text": "Wem gibst du die Blumen?",
+            "translation": "その花、誰にあげるの？",
+            "focus": "Wem",
+            "distractors": [
+              "Wen",
+              "Wer"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-accusative-5",
+            "text": "Petra zeigt den Gästen ihre Wohnung.",
+            "translation": "ペトラはお客さんたちに自分の住まいを見せています。",
+            "focus": "den Gästen",
+            "distractors": [
+              "die Gäste",
+              "der Gäste"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-dative-accusative-6",
+            "text": "Der Kellner bringt uns die Rechnung.",
+            "translation": "ウェイターが私たちに伝票を持ってきます。",
+            "focus": "uns",
+            "distractors": [
+              "wir",
+              "unser"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "geben",
+          "schenken",
+          "zeigen",
+          "bringen",
+          "erklären",
+          "wem"
+        ]
+      }
+    },
+    {
+      "row": 4,
+      "label": "4格支配の前置詞（für, ohne, durch, gegen, um）",
+      "lesson": {
+        "id": "a2-accusative-prepositions",
+        "level": "a2",
+        "title": "4格支配の前置詞：für, ohne, durch, gegen, um",
+        "summary": "für（～のために）、ohne（～なしで）、durch（～を通って）、gegen（～に反対して、～にぶつかって）、um（～のまわりに、～時に）のあとは、いつも4格です：für meinen Vater、ohne den Hund。",
+        "pattern": [
+          "für / ohne / durch / gegen / um + 4格",
+          "für den / einen / meinen Vater · für die Mutter · für das Kind"
+        ],
+        "body": [
+          "よく使う5つの前置詞は、いつも4格（対格）をとります：für（～のために）、ohne（～なしで）、durch（～を通って）、gegen（～に反対して。何かにぶつかるときの「～に」）、um（～のまわりに。またum acht Uhr「8時に」のように時刻にも使います）。グループで覚えると楽です。たとえば頭文字を並べた造語FUDGO（für、um、durch、gegen、ohne）で覚える方法があります。",
+          "4格で形が目に見えて変わるのは男性だけです：der Vaterはden Vater、ein Freundはeinen Freund、mein Bruderはmeinen Bruderになります。女性、中性、複数は1格（主格）と同じ形のままです：für die Mutter、für das Kind、für die Kinder。ですから、語尾を忘れやすいのは男性名詞です。für mein Vaterは誤りで、für meinen Vaterが正しい形です。",
+          "意味についていくつか補足します。ohneは冠詞なしでよく使います：Kaffee ohne Zucker（砂糖なしのコーヒー）。umは空間的に何かのまわりも表します：Die Kinder laufen um das Haus。gegenは「～に反対して」のほか、何かにぶつかるときの「～に」も表します：gegen einen Baum fahren（木に衝突する）。日本語では「木にぶつかる」と「に」を使いますが、ドイツ語では4格です。",
+          "対比の例文にはmitがあり、これは3格（与格）をとります：mit ihrem Bruder。反対の意味のmitとohneを比べてください：mit meinem Freund（3格）、ohne meinen Freund（4格）。意味が反対で格も違うので、別々に覚えましょう。"
+        ],
+        "examples": [
+          {
+            "id": "a2-accusative-prepositions-1",
+            "text": "Das Geschenk ist für meinen Vater.",
+            "translation": "そのプレゼントは父へのものです。",
+            "focus": "meinen",
+            "distractors": [
+              "meinem",
+              "mein"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-accusative-prepositions-2",
+            "text": "Wir gehen ohne den Hund spazieren.",
+            "translation": "犬を連れずに散歩に行きます。",
+            "focus": "den Hund",
+            "distractors": [
+              "dem Hund",
+              "der Hund"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-accusative-prepositions-3",
+            "text": "Wir fahren durch den Tunnel.",
+            "translation": "車でトンネルを通り抜けます。",
+            "focus": "den",
+            "distractors": [
+              "dem",
+              "der"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-accusative-prepositions-4",
+            "text": "Der Bus ist gegen einen Baum gefahren.",
+            "translation": "バスが木に衝突しました。",
+            "focus": "einen",
+            "distractors": [
+              "einem",
+              "ein"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-accusative-prepositions-5",
+            "text": "Die Kinder laufen um das Haus.",
+            "translation": "子どもたちが家のまわりを走っています。",
+            "focus": "das",
+            "distractors": [
+              "dem",
+              "der"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-accusative-prepositions-6",
+            "text": "Ana geht mit ihrem Bruder ins Kino.",
+            "translation": "アナは兄と映画を見に行きます。",
+            "focus": "ihrem",
+            "distractors": [
+              "ihren",
+              "ihre"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "für",
+          "ohne",
+          "durch",
+          "gegen",
+          "um"
+        ]
+      }
+    },
+    {
+      "row": 5,
+      "label": "3格支配の前置詞（mit, bei, von, zu, aus, nach, seit, gegenüber）",
+      "lesson": {
+        "id": "a2-dative-prepositions",
+        "level": "a2",
+        "title": "3格支配の前置詞：mit, bei, von, zu, aus, nach, seit, gegenüber",
+        "summary": "aus、bei、mit、nach、seit、von、zu、gegenüberのあとは、移動を表すときでもいつも3格です：zum Arzt、aus der Schweiz、mit dem Bus。",
+        "pattern": [
+          "aus / bei / mit / nach / seit / von / zu / gegenüber + 3格",
+          "zu dem = zum · zu der = zur · bei dem = beim · von dem = vom"
+        ],
+        "body": [
+          "よく使う8つの前置詞は、いつも3格（与格）をとります：aus（～から、～の中から）、bei（～のところで、～の近くで）、mit（～といっしょに、乗り物の「～で」）、nach（～のあとで、都市やほとんどの国名につく「～へ」）、seit（～以来、～前から）、von（～から、～の）、zu（～へ、～のところへ）、gegenüber（～の向かいに）。移動を表すときも3格のままです：Ich gehe zum Arzt（医者に行きます）、Ich komme aus der Schweiz。行き先があるからといって4格（対格）にしないでください。",
+          "冠詞と融合する形があります：zu demはzum、zu derはzur、bei demはbeim、von demはvomになります。Ich gehe zum Arzt、Sie fährt zur Arbeit。gegenüberは名詞のあとに置くこともでき、代名詞と使うときはいつもあとに置きます：mir gegenüber。",
+          "seitは過去に始まって今も続いていることに使い、動詞は現在形です：Seit einem Jahr lerne ich Deutsch（1年前からドイツ語を勉強しています）。日本語の「勉強しています」も今続いていることを表すので、ドイツ語の現在形と感覚が合います。英語の現在完了進行形にならって現在完了形を使わないでください。今も続いていることなら、Ich habe seit einem Jahr Deutsch gelerntは誤りです。",
+          "いちばん間違いが多いのはmitのあとの形です：mit der Straßenbahn、mit dem Bus、mit meinen Freunden。対比の例文には4格支配の前置詞ohneがあります：ohne meinen Freund。mit meinem Freund（3格）とohne meinen Freund（4格）を比べてください。"
+        ],
+        "examples": [
+          {
+            "id": "a2-dative-prepositions-1",
+            "text": "Marko kommt aus der Schweiz.",
+            "translation": "マルコはスイス出身です。",
+            "focus": "der",
+            "distractors": [
+              "die",
+              "dem"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-prepositions-2",
+            "text": "Ich wohne bei meinen Eltern.",
+            "translation": "両親の家に住んでいます。",
+            "focus": "meinen Eltern",
+            "distractors": [
+              "meine Eltern",
+              "meiner Eltern"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-prepositions-3",
+            "text": "Nach dem Unterricht gehen wir nach Hause.",
+            "translation": "授業のあと、私たちは家に帰ります。",
+            "focus": "dem",
+            "distractors": [
+              "den",
+              "der"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-dative-prepositions-4",
+            "text": "Seit einem Jahr lerne ich Deutsch.",
+            "translation": "1年前からドイツ語を勉強しています。",
+            "focus": "einem",
+            "distractors": [
+              "einen",
+              "ein"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-dative-prepositions-5",
+            "text": "Ich gehe heute zum Arzt.",
+            "translation": "今日、医者に行きます。",
+            "focus": "zum",
+            "distractors": [
+              "zur",
+              "zu den"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-dative-prepositions-6",
+            "text": "Die Apotheke ist gegenüber dem Bahnhof.",
+            "translation": "薬局は駅の向かいにあります。",
+            "focus": "dem",
+            "distractors": [
+              "den",
+              "der"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-prepositions-7",
+            "text": "Ich komme ohne meinen Freund.",
+            "translation": "彼氏は連れずに行きます。",
+            "focus": "meinen",
+            "distractors": [
+              "meinem",
+              "mein"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "aus",
+          "bei",
+          "mit",
+          "nach",
+          "seit",
+          "von",
+          "zu",
+          "gegenüber"
+        ]
+      }
+    },
+    {
+      "row": 6,
+      "label": "3・4格支配の前置詞：wo? + 3格、wohin? + 4格（in, an, auf, unter, über, vor, hinter, neben, zwischen）",
+      "lesson": {
+        "id": "a2-two-way-prepositions",
+        "level": "a2",
+        "title": "3・4格支配の前置詞：wo?とwohin?",
+        "summary": "9つの前置詞（in、an、auf、unter、über、vor、hinter、neben、zwischen）は、wo?（どこに？）なら3格、wohin?（どこへ？）なら4格をとります。場所か移動先かで格が決まります。",
+        "pattern": [
+          "wo? → 前置詞 + 3格：auf dem Tisch, im Garten",
+          "wohin? → 前置詞 + 4格：auf den Tisch, ins Kino"
+        ],
+        "body": [
+          "in、an、auf、unter、über、vor、hinter、neben、zwischenは、3・4格支配の前置詞（Wechselpräpositionen）と呼ばれます。何かがある場所にあって、wo?（どこに？）と尋ねるときは3格（与格）です：Das Buch liegt auf dem Tisch。何かがある場所へ移動して、wohin?（どこへ？）と尋ねるときは4格（対格）です：Ich lege das Buch auf den Tisch。",
+          "日本語では「テーブルの上にある」も「テーブルの上に置く」も同じ「に」を使うので、助詞からは区別がつきません。ドイツ語では格で区別し、9つの前置詞すべてで同じ規則が働きます：unter dem Tisch（テーブルの下に、場所）、unter den Tisch（テーブルの下へ、移動）。ですから毎回、新しい場所への移動があるかどうかを自分に問いかけましょう。「庭で遊ぶ」（im Garten）と「庭に駆けこむ」（in den Garten）のように、日本語で「で」と「に」が分かれる場合は区別しやすいでしょう。",
+          "冠詞と融合する形があります：in demはim、in dasはins、an demはam、an dasはansになります。ですからWir gehen ins Kino（wohin?）ですが、Wir sind im Kino（wo?）です。",
+          "対比の例文Wir fahren morgen zur Omaの前置詞はzuで、移動（wohin?）があっても常に3格をとります。wo/wohinの規則が当てはまるのは、この課の9つの前置詞だけです。zu、nach、ausは何を尋ねても常に3格、für、durch、umは常に4格です。"
+        ],
+        "examples": [
+          {
+            "id": "a2-two-way-prepositions-1",
+            "text": "Das Buch liegt auf dem Tisch.",
+            "translation": "本はテーブルの上にあります。",
+            "focus": "dem",
+            "distractors": [
+              "den",
+              "der"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-two-way-prepositions-2",
+            "text": "Ich lege das Buch auf den Tisch.",
+            "translation": "本をテーブルの上に置きます。",
+            "focus": "den",
+            "distractors": [
+              "dem",
+              "der"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-two-way-prepositions-3",
+            "text": "Wir gehen heute Abend ins Kino.",
+            "translation": "今晩、映画を見に行きます。",
+            "focus": "ins",
+            "distractors": [
+              "im",
+              "in dem"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-two-way-prepositions-4",
+            "text": "Die Kinder spielen im Garten.",
+            "translation": "子どもたちは庭で遊んでいます。",
+            "focus": "im",
+            "distractors": [
+              "ins",
+              "in den"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-two-way-prepositions-5",
+            "text": "Hängst du das Bild an die Wand?",
+            "translation": "その絵、壁に掛けてくれる？",
+            "focus": "die",
+            "distractors": [
+              "der",
+              "dem"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-two-way-prepositions-6",
+            "text": "Die Katze schläft unter dem Bett.",
+            "translation": "猫はベッドの下で寝ています。",
+            "focus": "dem",
+            "distractors": [
+              "das",
+              "den"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-two-way-prepositions-7",
+            "text": "Wir fahren morgen zur Oma.",
+            "translation": "明日、おばあちゃんの家に行きます。",
+            "focus": "zur",
+            "distractors": [
+              "zum",
+              "zu die"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "in",
+          "an",
+          "auf",
+          "unter",
+          "über",
+          "vor",
+          "hinter",
+          "neben",
+          "zwischen",
+          "wo",
+          "wohin"
+        ]
+      }
+    },
+    {
+      "row": 7,
+      "label": "位置を表す動詞：stellen/stehen, legen/liegen, setzen/sitzen, hängen",
+      "lesson": {
+        "id": "a2-stellen-stehen",
+        "level": "a2",
+        "title": "位置を表す動詞：stellenとstehen、legenとliegen、setzenとsitzen、hängen",
+        "summary": "これらの動詞のペアは、動作（stellen、legen、setzen + 4格、wohin?）と状態（stehen、liegen、sitzen + 3格、wo?）を区別します。hängenはどちらにも使います。",
+        "pattern": [
+          "stellen / legen / setzen / hängen + wohin? + 4格",
+          "stehen / liegen / sitzen / hängen + wo? + 3格"
+        ],
+        "body": [
+          "ドイツ語では、物がどんな姿勢で置かれているかを動詞で言い分けます：立っている（stehen）、横になっている（liegen）、座っている（sitzen）、掛かっている（hängen）。日本語では物について「冷蔵庫にある」「テーブルの上にある」とたいてい「ある」で済ませますが、ドイツ語では姿勢で動詞を選びます。冷蔵庫の瓶は立っている（steht）、テーブルの上のスマホは横になっている（liegt）、壁の絵は掛かっている（hängt）と言います。",
+          "姿勢ごとに動詞が2つあります。動作の動詞は、誰かが物を動かすことを表します：stellen（立てて置く）、legen（横にして置く）、setzen（座らせる）、hängen（掛ける）。これはwohin?と4格（対格）といっしょに使います：Ich stelle die Flasche in den Kühlschrank。状態の動詞は、物がすでにある場所を表します：stehen、liegen、sitzen、hängen。これはwo?と3格（与格）といっしょに使います：Die Flasche steht im Kühlschrank。動作の動詞は規則変化（stellte、gestellt）、状態の動詞は不規則変化（stand、gestanden）です。人が座るときはsich setzenを使います：Ana setzt sich auf den Stuhl。そのあとはAna sitzt auf dem Stuhlです。",
+          "日本語の他動詞と自動詞のペア（立てる/立つ、掛ける/掛かる）と同じ考え方です。動作の動詞（legen、setzen、stellen）は4格の目的語をとる他動詞で、前置詞のあとも4格（wohin?）です。状態の動詞（liegen、sitzen、stehen）は目的語のない自動詞で、前置詞のあとは3格（wo?）です。典型的な間違いは、Ich lege das Handy auf den Tischの代わりにIch liege das Handy auf den Tischと言うことです。liegenとsitzenにはi、legenとsetzenにはeがある、と覚えるのも助けになります。",
+          "対比の例文Ich hänge die Lampe über den Tischのhängenは、動作でも状態でも現在形が同じです。違いは目的語と格でわかります：über den Tisch（4格、どこへ掛けるか）とan der Wand（3格、どこに掛かっているか）。現在完了形では形が分かれます：ich habe gehängt（動作）とes hat gehangen（状態）。"
+        ],
+        "examples": [
+          {
+            "id": "a2-stellen-stehen-1",
+            "text": "Ich stelle die Flasche in den Kühlschrank.",
+            "translation": "瓶を冷蔵庫に入れます。",
+            "focus": "stelle",
+            "distractors": [
+              "stehe",
+              "steht"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-stellen-stehen-2",
+            "text": "Die Flasche steht im Kühlschrank.",
+            "translation": "瓶は冷蔵庫に入っています。",
+            "focus": "steht",
+            "distractors": [
+              "stellt",
+              "stehen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-stellen-stehen-3",
+            "text": "Leg das Handy bitte auf den Tisch!",
+            "translation": "スマホをテーブルの上に置いてね！",
+            "focus": "Leg",
+            "distractors": [
+              "Lieg",
+              "Liegt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-stellen-stehen-4",
+            "text": "Das Handy liegt auf dem Sofa.",
+            "translation": "スマホはソファの上にあります。",
+            "focus": "liegt",
+            "distractors": [
+              "legt",
+              "liegen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-stellen-stehen-5",
+            "text": "Ana setzt sich auf den Stuhl.",
+            "translation": "アナはいすに座ります。",
+            "focus": "setzt",
+            "distractors": [
+              "sitzt",
+              "sitzen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-stellen-stehen-6",
+            "text": "Luka sitzt am Fenster.",
+            "translation": "ルカは窓際に座っています。",
+            "focus": "sitzt",
+            "distractors": [
+              "setzt",
+              "sitzen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-stellen-stehen-7",
+            "text": "Das Bild hängt an der Wand.",
+            "translation": "絵は壁に掛かっています。",
+            "focus": "der",
+            "distractors": [
+              "die",
+              "den"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-stellen-stehen-8",
+            "text": "Ich hänge die Lampe über den Tisch.",
+            "translation": "照明をテーブルの上に吊るします。",
+            "focus": "den",
+            "distractors": [
+              "dem",
+              "der"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "stellen",
+          "stehen",
+          "legen",
+          "liegen",
+          "setzen",
+          "sitzen",
+          "hängen"
+        ]
+      }
+    },
+    {
+      "row": 8,
+      "label": "4格の再帰代名詞をとる再帰動詞（sich freuen, sich waschen, sich interessieren）",
+      "lesson": {
+        "id": "a2-reflexive",
+        "level": "a2",
+        "title": "再帰動詞：ich freue mich, du interessierst dich",
+        "summary": "再帰動詞には、人称によって形が変わる再帰代名詞が付きます：mich、dich、sich、uns、euch、sich。日本語ではふつうの自動詞で言うことも、ドイツ語では再帰動詞になることがよくあります。",
+        "pattern": [
+          "ich freue mich · du freust dich · er/sie/es freut sich",
+          "wir freuen uns · ihr freut euch · sie/Sie freuen sich"
+        ],
+        "body": [
+          "再帰動詞（reflexives Verb）には、主語自身を指す代名詞（再帰代名詞）が付きます：sich freuen（喜ぶ、楽しみにする）、sich waschen（体を洗う）、sich interessieren für（～に興味がある）、sich treffen（会う）、sich beeilen（急ぐ）、sich setzen（座る）。辞書ではsichの付いた形で載っていますが、文の中では代名詞が人称によって変わります：mich、dich、sich、uns、euch、sich。sichを使うのは3人称（er、sie、es、複数のsie、Markoやdie Kinderのような名詞）と敬称のSieだけです。Ich freue sichは初心者によくある間違いです。",
+          "日本語の「急ぐ」「座る」「会う」「思い出す」は「自分を」を付けないふつうの動詞ですが、ドイツ語ではsich beeilen、sich setzen、sich treffen、sich erinnernと再帰動詞になります。ほかにもsich verspäten（遅れる）、sich bedanken（お礼を言う）などがあります。ですから、動詞はsichといっしょに覚えましょう。",
+          "主文では、再帰代名詞は動詞のすぐあとに来ます：Ich freue mich auf das Wochenende。疑問文や倒置の文では、代名詞の主語のあとに来ます：Interessierst du dich für Fußball? Morgen treffen wir uns。多くの再帰動詞は決まった前置詞と結びつきます：sich freuen auf（～を楽しみにする）、sich interessieren für（～に興味がある）、sich erinnern an（～を覚えている、思い出す）。前置詞もいっしょに覚えましょう。",
+          "対比の例文Die Kinder lachen über den Witzのlachen（笑う）は再帰動詞ではないので、sichは付きません。再帰動詞をいくつか覚えると、ほかの動詞にもsichを付けたくなりますが、lachen、spielen（遊ぶ）、zurückkommen（帰ってくる）は再帰動詞ではありません。lachen überは単に「～のことで笑う」という意味です。"
+        ],
+        "examples": [
+          {
+            "id": "a2-reflexive-1",
+            "text": "Ich freue mich auf das Wochenende.",
+            "translation": "週末が楽しみです。",
+            "focus": "mich",
+            "distractors": [
+              "mir",
+              "sich"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reflexive-2",
+            "text": "Interessierst du dich für Fußball?",
+            "translation": "サッカーに興味ある？",
+            "focus": "dich",
+            "distractors": [
+              "dir",
+              "sich"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reflexive-3",
+            "text": "Wir treffen uns um acht Uhr.",
+            "translation": "私たちは8時に会います。",
+            "focus": "uns",
+            "distractors": [
+              "sich",
+              "unser"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reflexive-4",
+            "text": "Marko wäscht sich jeden Morgen.",
+            "translation": "マルコは毎朝、体を洗います。",
+            "focus": "sich",
+            "distractors": [
+              "er",
+              "ihm"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-reflexive-5",
+            "text": "Ihr müsst euch beeilen!",
+            "translation": "急がないとだめだよ！（相手は複数）",
+            "focus": "euch",
+            "distractors": [
+              "sich",
+              "uns"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reflexive-6",
+            "text": "Setz dich bitte!",
+            "translation": "どうぞ、座って！",
+            "focus": "dich",
+            "distractors": [
+              "dir",
+              "sich"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-reflexive-7",
+            "text": "Die Kinder lachen über den Witz.",
+            "translation": "子どもたちはその冗談に笑っています。",
+            "focus": "lachen",
+            "distractors": [
+              "lachen sich",
+              "lacht",
+              "lachst"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "sich",
+          "freuen",
+          "waschen",
+          "interessieren",
+          "treffen",
+          "beeilen"
+        ]
+      }
+    },
+    {
+      "row": 9,
+      "label": "3格の再帰代名詞（Ich wasche mir die Hände.）",
+      "lesson": {
+        "id": "a2-reflexive-dative",
+        "level": "a2",
+        "title": "3格の再帰代名詞：Ich wasche mir die Hände",
+        "summary": "再帰動詞にほかの4格の目的語があると、再帰代名詞は3格になります：ich wasche mich、でもich wasche mir die Hände。違いが見えるのはich（mir）とdu（dir）だけです。",
+        "pattern": [
+          "ich wasche mich → ich wasche mir die Hände",
+          "3格：mir, dir, sich, uns, euch, sich"
+        ],
+        "body": [
+          "自分の体を洗うとき、再帰代名詞は4格（対格）です：Ich wasche mich。体の一部を洗うときや、自分のために何かをするときは、その体の部分や物（die Hände、eine Jacke）が4格の目的語になり、再帰代名詞は3格（与格）になります：Ich wasche mir die Hände、Ich kaufe mir eine Jacke。これらの動詞は4格の目的語を2つとれないので、「自分」は3格（自分に、自分のために）になるのです。",
+          "3格の再帰代名詞はmir、dir、sich、uns、euch、sichです。4格と違うのはich（mich/mir）とdu（dich/dir）だけです。er、sie、es、wir、ihr、sie、Sieでは同じ形なので、心配はいりません。よく使う表現：sich die Zähne putzen（歯を磨く）、sich die Haare kämmen（髪をとかす）、sich etwas kaufen（自分に何かを買う）、sich etwas wünschen（何かをほしいと願う）、sich etwas ansehen（何かをじっくり見る）。",
+          "体の部分に注意しましょう。ドイツ語ではふつう、所有冠詞ではなく3格の代名詞と定冠詞を使います：Ich wasche mir die Hände。日本語でも「私の手を洗う」とは言わず「手を洗う」と言うので、meineを使わない点は日本語に近いといえます。Ich wasche meine Händeも誤りではありませんが、あまり使いません。「自分に新しいジャケットを買う」のように「自分に」と言える場面では、ドイツ語は3格を使います：Ich kaufe mir eine Jacke。",
+          "対比の例文Ich wasche mich jeden Abendには、ほかの目的語がないので、再帰代名詞は4格（mich）です。Ich wasche mich（体を洗う）とIch wasche mir die Hände（手を洗う）を比べてください。"
+        ],
+        "examples": [
+          {
+            "id": "a2-reflexive-dative-1",
+            "text": "Ich wasche mir die Hände.",
+            "translation": "手を洗います。",
+            "focus": "mir",
+            "distractors": [
+              "mich",
+              "meine"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reflexive-dative-2",
+            "text": "Putzt du dir die Zähne?",
+            "translation": "歯、磨いてる？",
+            "focus": "dir",
+            "distractors": [
+              "dich",
+              "du"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reflexive-dative-3",
+            "text": "Ich kaufe mir eine neue Jacke.",
+            "translation": "自分用に新しいジャケットを買います。",
+            "focus": "mir",
+            "distractors": [
+              "mich",
+              "ich"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reflexive-dative-4",
+            "text": "Kämm dir die Haare!",
+            "translation": "髪をとかして！",
+            "focus": "dir",
+            "distractors": [
+              "dich",
+              "sich"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reflexive-dative-5",
+            "text": "Ana wünscht sich ein Fahrrad.",
+            "translation": "アナはプレゼントに自転車をほしがっています。",
+            "focus": "sich",
+            "distractors": [
+              "sie",
+              "er"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reflexive-dative-6",
+            "text": "Wir sehen uns den Film an.",
+            "translation": "私たちはその映画を見ます。",
+            "focus": "uns",
+            "distractors": [
+              "sich",
+              "euch"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reflexive-dative-7",
+            "text": "Ich wasche mich jeden Abend.",
+            "translation": "毎晩、体を洗います。",
+            "focus": "mich",
+            "distractors": [
+              "mir",
+              "ich"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "sich",
+          "waschen",
+          "putzen",
+          "kaufen",
+          "wünschen",
+          "ansehen"
+        ]
+      }
+    },
+    {
+      "row": 10,
+      "label": "weilの副文：動詞は文末へ",
+      "lesson": {
+        "id": "a2-weil",
+        "level": "a2",
+        "title": "weilの副文：動詞は文末へ",
+        "summary": "weil（～なので）は副文を始めます。副文では定動詞（人称変化した動詞）が文末に来ます（Ich bleibe zu Hause, weil ich krank bin）。",
+        "pattern": [
+          "主文, weil + 主語 + ... + 動詞（文末）.",
+          "Weil + ... + 動詞, 動詞 + 主語 + ..."
+        ],
+        "body": [
+          "weilは「～なので、～だから」という意味で、理由を表します。weilのあとは副文（Nebensatz）になり、副文では定動詞（主語に合わせて人称変化した動詞）がいちばん最後に来ます：Ich bleibe zu Hause, weil ich krank bin。日本語の「具合が悪いので」も述語が理由の部分の最後に来るので、この語順は日本語話者にはなじみやすいでしょう。くだけた会話ではweil ich bin krankと言う人もいますが、標準ドイツ語や試験では誤りです。",
+          "副文は必ずコンマで区切るので、主文のあとにweilが来るときは、その前にコンマを打ちます。副文に動詞が2つ以上あるときは、定動詞が最後に、不定詞や過去分詞がその直前に来ます：weil ich arbeiten muss、weil sie schlecht geschlafen hat。分離動詞は副文では分離しません：weil er morgen anruft。",
+          "weilの文を先に置くこともできます。日本語では理由を先に言うのがふつうなので、この順番も自然に感じられるでしょう。その場合、weilの文全体が文の1番目の位置を占めるので、コンマのすぐあとに主文の動詞が来て、そのあとに主語が続きます：Weil es regnet, nehmen wir den Bus。これは定動詞が文の2番目に来るという規則（定動詞第2位）のはたらきで、weilの文が1番目の要素として数えられるのです。",
+          "対比の例文にはdennがあります。dennも「というのは、～だから」という意味ですが、主文と主文をつなぎます。dennのあとの語順はふつうのままで、動詞は2番目です：Ich bleibe zu Hause, denn ich bin krank。weil ich krank bin（動詞は文末）とdenn ich bin krank（動詞は2番目）を比べてください。dennの文は文頭には置けません。"
+        ],
+        "examples": [
+          {
+            "id": "a2-weil-1",
+            "text": "Ich bleibe zu Hause, weil ich krank bin.",
+            "translation": "具合が悪いので、家にいます。",
+            "focus": "weil",
+            "distractors": [
+              "denn",
+              "aber",
+              "und"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-weil-2",
+            "text": "Marko lernt Deutsch, weil er in Wien arbeitet.",
+            "translation": "マルコはウィーンで働いているので、ドイツ語を勉強しています。",
+            "focus": "arbeitet",
+            "distractors": [
+              "arbeiten",
+              "arbeitest"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-weil-3",
+            "text": "Weil es regnet, nehmen wir den Bus.",
+            "translation": "雨が降っているので、バスに乗ります。",
+            "focus": "Weil",
+            "distractors": [
+              "Denn",
+              "Aber"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-weil-4",
+            "text": "Ich komme nicht, weil ich arbeiten muss.",
+            "translation": "仕事をしなければならないので、行きません。",
+            "focus": "muss",
+            "distractors": [
+              "müssen",
+              "musst"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-weil-5",
+            "text": "Lena ist müde, weil sie schlecht geschlafen hat.",
+            "translation": "レーナはよく眠れなかったので、疲れています。",
+            "focus": "hat",
+            "distractors": [
+              "ist",
+              "haben"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-weil-6",
+            "text": "Ich bleibe zu Hause, denn ich bin krank.",
+            "translation": "家にいます。というのも、具合が悪いからです。",
+            "focus": "denn",
+            "distractors": [
+              "dass",
+              "ob"
+            ],
+            "contrast": true,
+            "kinds": [
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "weil",
+          "denn"
+        ]
+      }
+    },
+    {
+      "row": 11,
+      "label": "dassの副文",
+      "lesson": {
+        "id": "a2-dass",
+        "level": "a2",
+        "title": "dassの副文",
+        "summary": "dass（～ということ）は、考えや発言を表す動詞（glauben、wissen、sagen、hoffen）のあとで副文を始めます。定動詞は文末です（Ich weiß, dass du recht hast）。",
+        "pattern": [
+          "glauben / wissen / sagen / hoffen, dass + ... + 動詞（文末）.",
+          "Es ist schön / wichtig, dass + ... + 動詞."
+        ],
+        "body": [
+          "dassは日本語の「～と（思う）」「～ということ」にあたります。glauben（思う、信じる）、denken（考える）、wissen（知っている）、sagen（言う）、hoffen（望む）、finden（～と思う）などの動詞や、Es ist schön, dass ...、Es ist wichtig, dass ...のような表現のあとに来ます。weilと同じく、dassの前にはコンマを打ち、定動詞は文末に来ます：Ich glaube, dass Luka heute kommt。日本語の「ルカは今日来ると思う」でも「来る」が内容の最後に来ますが、ドイツ語ではglaubeが先、内容があとです。典型的な間違いは、主文の語順のままにすること（dass du hast recht）です。正しくはdass du recht hastです。",
+          "ドイツ語ではdassを省くこともできますが、その場合は主文の語順になります：Ich glaube, Luka kommt heute。dassがあれば動詞は文末、なければ動詞は2番目です。2つを混ぜないでください。",
+          "möchtenやwollenで「きみに来てほしい」と言うときは、望む人と来る人が違うのでdassを使います：Ich möchte, dass du kommst。「（私が）来たい」のように主語が同じなら、dassは使わず不定詞を使います：Ich möchte kommen。Ich möchte, dass ich kommeとは言いません。",
+          "対比の例文Ich weiß das nichtのdasはsが1つで、接続詞ではなく代名詞（それ、これ）か冠詞です。sが2つのdassは接続詞だけで、必ずあとに副文が続きます。見分け方：その語をdiesesやwelchesに置き換えられるならdasと書きます。Ich weiß das（それを知っています）とIch weiß, dass er kommt（彼が来ることを知っています）を比べてください。"
+        ],
+        "examples": [
+          {
+            "id": "a2-dass-1",
+            "text": "Ich glaube, dass Luka heute kommt.",
+            "translation": "ルカは今日来ると思います。",
+            "focus": "dass",
+            "distractors": [
+              "das",
+              "ob"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-dass-2",
+            "text": "Ich weiß, dass du recht hast.",
+            "translation": "きみの言うとおりだって、わかってるよ。",
+            "focus": "hast",
+            "distractors": [
+              "hat",
+              "haben"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dass-3",
+            "text": "Es ist schön, dass ihr da seid.",
+            "translation": "きみたちが来てくれてうれしいよ。",
+            "focus": "seid",
+            "distractors": [
+              "seit",
+              "sind"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dass-4",
+            "text": "Petra sagt, dass sie keine Zeit hat.",
+            "translation": "ペトラは時間がないと言っています。",
+            "focus": "hat",
+            "distractors": [
+              "hast",
+              "habt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dass-5",
+            "text": "Wir hoffen, dass das Wetter gut wird.",
+            "translation": "天気がよくなるといいなと思っています。",
+            "focus": "dass",
+            "distractors": [
+              "das",
+              "ob"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dass-6",
+            "text": "Ich weiß das nicht.",
+            "translation": "それは知りません。",
+            "focus": "das",
+            "distractors": [
+              "dass",
+              "dem"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "dass",
+          "glauben",
+          "wissen",
+          "hoffen",
+          "sagen"
+        ]
+      }
+    },
+    {
+      "row": 12,
+      "label": "条件と繰り返しを表すwenn",
+      "lesson": {
+        "id": "a2-wenn",
+        "level": "a2",
+        "title": "wenn：条件と繰り返し",
+        "summary": "wennは「もし～なら」（条件）や「～するときはいつも」（繰り返し）を表します。副文を始めるので、動詞は文末です（Wenn ich Zeit habe, rufe ich dich an）。",
+        "pattern": [
+          "Wenn + ... + 動詞, 動詞 + 主語 + ...",
+          "主文, wenn + ... + 動詞."
+        ],
+        "body": [
+          "wennには主な意味が2つあります。1つは条件で、「もし～なら、～たら」です：Wenn ich Zeit habe, rufe ich dich an（時間があったら電話するね）。もう1つは、繰り返し起こることやいつも当てはまることで、「～するとき（はいつも）、～すると」です：Immer wenn ich müde bin, trinke ich Kaffee。未来のことを言うときでも、wennのあとはふつう現在形です：wenn ich morgen Zeit habe（明日時間があれば）。日本語の「明日時間があれば」も未来の形を使わないので、感覚は似ています。",
+          "wennは副文を始めるので、定動詞は文末に来ます：wenn du Fragen hast。wennの文が先に来ると、主文は動詞から始まります：Wenn es regnet, bleiben wir zu Hause。典型的な間違いは、コンマのあとをwir bleibenとしてしまうことです。wennの文全体が1番目の位置を占めるので、動詞はそのすぐあとに来なければなりません。過去に1回だけ起きたことの「～したとき」には、wennではなくalsを使います。これはB1で学びます。",
+          "対比の例文Wann beginnt der Kurs?の疑問詞wann（いつ？）は、時を尋ねます。日本語でも「いつ」と「～とき」は別の言葉ですが、wennは英語のwhenに形が似ているので、疑問文でもwennを使ってしまう人がいます。wannは疑問文（Ich weiß nicht, wann er kommtのような間接疑問文も含む）に使い、wennは条件や繰り返しを表す接続詞です。"
+        ],
+        "examples": [
+          {
+            "id": "a2-wenn-1",
+            "text": "Wenn ich Zeit habe, rufe ich dich an.",
+            "translation": "時間があったら電話するね。",
+            "focus": "Wenn",
+            "distractors": [
+              "Wann",
+              "Als"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-wenn-2",
+            "text": "Wenn es regnet, bleiben wir zu Hause.",
+            "translation": "雨が降ると、私たちは家にいます。",
+            "focus": "bleiben wir",
+            "distractors": [
+              "wir bleiben",
+              "bleibt wir"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-wenn-3",
+            "text": "Du kannst mich anrufen, wenn du Fragen hast.",
+            "translation": "質問があったら電話してね。",
+            "focus": "hast",
+            "distractors": [
+              "hat",
+              "haben"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-wenn-4",
+            "text": "Immer wenn ich müde bin, trinke ich Kaffee.",
+            "translation": "疲れたときはいつもコーヒーを飲みます。",
+            "focus": "wenn",
+            "distractors": [
+              "wann",
+              "ob"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-wenn-5",
+            "text": "Wenn das Wetter schön ist, gehen wir schwimmen.",
+            "translation": "天気がよかったら、泳ぎに行きます。",
+            "focus": "ist",
+            "distractors": [
+              "sind",
+              "bist"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-wenn-6",
+            "text": "Wann beginnt der Kurs?",
+            "translation": "講座はいつ始まりますか？",
+            "focus": "Wann",
+            "distractors": [
+              "Wenn",
+              "Als"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "wenn",
+          "wann"
+        ]
+      }
+    },
+    {
+      "row": 13,
+      "label": "obと疑問詞で始まる間接疑問文（Weißt du, ob/wo ...）",
+      "lesson": {
+        "id": "a2-indirect-questions",
+        "level": "a2",
+        "title": "obと疑問詞で始まる間接疑問文",
+        "summary": "間接疑問文は疑問詞（wo、wann、warum、wie viel）で始まり、はい・いいえで答える疑問ならob（～かどうか）で始まります。動詞は文末です（Weißt du, wo Marko wohnt?）。",
+        "pattern": [
+          "Weißt du / Ich weiß nicht, + 疑問詞 + ... + 動詞（文末）.",
+          "Weißt du, ob + ... + 動詞（文末）?"
+        ],
+        "body": [
+          "間接疑問文とは、別の文の中に組みこまれた疑問文で、丁寧に尋ねるときによく使います：Kannst du mir sagen, wann der Zug kommt? Ich weiß nicht（わかりません）やIch frage mich（～だろうかと思う）のあとにも来ます。もとの疑問文に疑問詞（wo、wann、warum、wie、wie viel、wer、was）があれば、同じ疑問詞で間接疑問文を始めます。もとの疑問文がはい・いいえで答える疑問文（Ist der Supermarkt offen?）なら、ob（～かどうか）で始めます：Weißt du, ob der Supermarkt heute offen ist?",
+          "間接疑問文は副文なので、定動詞は文末に来て、疑問詞やobの前にはコンマを打ちます：Ich weiß nicht, wo Marko wohnt。分離動詞は分離しません：warum sie nicht anruft。文末の記号は主文によって決まります。Weißt du ...のあとなら疑問符、Ich weiß nicht ...のあとならピリオドです。",
+          "日本語の「マルコがどこに住んでいるか知りません」でも「住んでいる」が「か」の直前に来るので、動詞を文末に置く感覚はつかみやすいでしょう。ただし日本語とは逆に、ドイツ語ではIch weiß nichtが先に来ます。典型的な間違いは2つあります。直接疑問文の語順のままにすること（Ich weiß nicht, wo wohnt Marko）と、英語のifにつられてobの代わりにwennを使うことです。「～かどうか」は必ずobです。対比の例文Wo wohnt Marko?は直接疑問文で、動詞は疑問詞のすぐあと、2番目に来ます。Wo wohnt Marko?とIch weiß nicht, wo Marko wohntを比べてください。"
+        ],
+        "examples": [
+          {
+            "id": "a2-indirect-questions-1",
+            "text": "Weißt du, ob der Supermarkt heute offen ist?",
+            "translation": "スーパーが今日開いているか知ってる？",
+            "focus": "ob",
+            "distractors": [
+              "wenn",
+              "weil"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-indirect-questions-2",
+            "text": "Ich weiß nicht, wo Marko wohnt.",
+            "translation": "マルコがどこに住んでいるのか知りません。",
+            "focus": "wohnt",
+            "distractors": [
+              "wohnen",
+              "wohnst"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-indirect-questions-3",
+            "text": "Kannst du mir sagen, wann der Zug kommt?",
+            "translation": "電車がいつ来るか教えてくれる？",
+            "focus": "kommt",
+            "distractors": [
+              "kommen",
+              "kommst"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-indirect-questions-4",
+            "text": "Ich frage mich, warum sie nicht anruft.",
+            "translation": "彼女はどうして電話してこないんだろう。",
+            "focus": "anruft",
+            "distractors": [
+              "ruft an",
+              "anrufst"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-indirect-questions-5",
+            "text": "Wissen Sie, wie viel das kostet?",
+            "translation": "それがいくらかご存じですか？",
+            "focus": "kostet",
+            "distractors": [
+              "kosten",
+              "kostest"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-indirect-questions-6",
+            "text": "Wo wohnt Marko?",
+            "translation": "マルコはどこに住んでいますか？",
+            "focus": "wohnt",
+            "distractors": [
+              "wohnen",
+              "wohnst"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "ob",
+          "wo",
+          "wann",
+          "warum",
+          "wie",
+          "wissen"
+        ]
+      }
+    },
+    {
+      "row": 14,
+      "label": "比較級と最上級（schneller, am schnellsten; gut, besser, am besten）",
+      "lesson": {
+        "id": "a2-comparative",
+        "level": "a2",
+        "title": "比較級と最上級：schneller, am schnellsten",
+        "summary": "比較級は-erを付け（schneller）、最上級はam ... -stenの形です（am schnellsten）。短い形容詞はウムラウトすることが多く（alt、älter）、不規則なものもあります（gut、besser、am besten）。",
+        "pattern": [
+          "schnell → schneller → am schnellsten",
+          "alt → älter → am ältesten · gut → besser → am besten · viel → mehr → am meisten"
+        ],
+        "body": [
+          "比較級を作るには形容詞に-erを付けます：schnell、schneller（より速い）、billig、billiger（より安い）。日本語では「より」「のほうが」を添えるだけで形容詞そのものは変わりませんが、ドイツ語では形容詞の形が変わります。名詞を伴わない最上級（動詞のあと）はam ... -stenの形です：am schnellsten（いちばん速く）、am billigsten。短い形容詞が-t、-d、-s、-sch、-z、-ßで終わるときは、ふつうeが入ります：alt、am ältesten、heiß、am heißesten。例外はgroß、am größtenです。多くの短い形容詞はウムラウトします：alt、älter、lang、länger、groß、größer、jung、jünger、warm、wärmer。",
+          "不規則な形は暗記しましょう：gut、besser、am besten（よい、よりよい、いちばんよい）、viel、mehr、am meisten（多い、より多い、いちばん多い）、gern、lieber、am liebsten、hoch、höher、am höchsten。gernとlieberは好んですることに使います：Ich trinke lieber Tee als Kaffee（コーヒーより紅茶のほうが好きです）。比較級のあとでは、比べる相手をalsで示します。これは次の課で学びます。",
+          "対比の例文Ich habe mehr Zeit als duのmehrはvielの比較級で、量（もっと多くの時間、もっと多くのお金）にだけ使います。日本語の「もっと面白い」や英語のmore interestingにつられて、mehr interessantやmehr schnellと言わないようにしましょう。ドイツ語では長い形容詞でも-erを付けるだけです：interessanter、komplizierter。"
+        ],
+        "examples": [
+          {
+            "id": "a2-comparative-1",
+            "text": "Der Zug ist schneller als der Bus.",
+            "translation": "電車はバスより速いです。",
+            "focus": "schneller",
+            "distractors": [
+              "schnell",
+              "am schnellsten"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-comparative-2",
+            "text": "Im Sommer sind die Tage länger.",
+            "translation": "夏のほうが日が長いです。",
+            "focus": "länger",
+            "distractors": [
+              "langer",
+              "länge"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-comparative-3",
+            "text": "Meine Schwester ist älter als ich.",
+            "translation": "姉は私より年上です。",
+            "focus": "älter",
+            "distractors": [
+              "alter",
+              "älteste"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-comparative-4",
+            "text": "Mein Bruder läuft am schnellsten.",
+            "translation": "兄がいちばん速く走ります。",
+            "focus": "am schnellsten",
+            "distractors": [
+              "am schnellste",
+              "schnellsten"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-comparative-5",
+            "text": "Ich trinke lieber Tee als Kaffee.",
+            "translation": "コーヒーより紅茶のほうが好きです。",
+            "focus": "lieber",
+            "distractors": [
+              "gerner",
+              "mehr gern"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-comparative-6",
+            "text": "Das Essen hier ist besser als zu Hause.",
+            "translation": "ここの料理は家の料理よりおいしいです。",
+            "focus": "besser",
+            "distractors": [
+              "guter",
+              "am besten",
+              "güter"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-comparative-7",
+            "text": "Ich habe mehr Zeit als du.",
+            "translation": "きみより私のほうが時間があるよ。",
+            "focus": "mehr",
+            "distractors": [
+              "viel",
+              "vieler"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "gut",
+          "besser",
+          "viel",
+          "mehr",
+          "gern",
+          "lieber"
+        ]
+      }
+    },
+    {
+      "row": 15,
+      "label": "alsとso ... wieを使った比較",
+      "lesson": {
+        "id": "a2-als-wie",
+        "level": "a2",
+        "title": "比較：alsとso ... wie",
+        "summary": "比較級のあとはals（～より）を使います：größer als ich。同じ程度ならso ... wie（～と同じくらい）を使います：so alt wie Ivana。nicht so ... wieは「～ほど～ない」という意味です。",
+        "pattern": [
+          "比較級 + als：größer als, besser als",
+          "（nicht）so / genauso + 形容詞 + wie"
+        ],
+        "body": [
+          "2つのものが違うときは、比較級のあとにals（～より）を続けます：Mein Bruder ist größer als ich（兄は私より背が高いです）。日本語の「私より背が高い」とは語順が逆で、比較級が先、alsと比べる相手があとに来ます。alsのあとは文の前半と同じ格、ふつうは1格（主格）です：größer als ich。英語ではthan meと言うことが多いのでmichにしたくなるかもしれませんが、ここはichです。2つのものが同じ程度なら、so ... wie（～と同じくらい）を使います：Ana ist so alt wie Ivana。genauso ... wieは、まったく同じであることを強調します：genauso gut wie（～とまったく同じくらいよい）。",
+          "nicht so ... wieは、ある性質の程度が低いことを表し、日本語の「～ほど～ない」にあたります：Der Kaffee ist nicht so gut wie gestern（コーヒーは昨日ほどおいしくありません）。順番に注意しましょう。soは形容詞の前、wieはあとです。くだけた会話ではgrößer wieと言うのを聞くこともありますが、標準ドイツ語では比較級のあとはalsだけです。",
+          "対比の例文Ana ist so alt wie Ivanaは、同じ程度の比較です。覚えておく規則：比較級（-er）にはals、soやgenausoの付いた形容詞の原級にはwieを使います。alsは英語のasに形が似ているので混同しやすいのですが、alsは「～より」、so ... wieは「～と同じくらい」です。älter als Ivana（イヴァナより年上）とso alt wie Ivana（イヴァナと同い年）を比べてください。"
+        ],
+        "examples": [
+          {
+            "id": "a2-als-wie-1",
+            "text": "Mein Bruder ist größer als ich.",
+            "translation": "兄は私より背が高いです。",
+            "focus": "als",
+            "distractors": [
+              "so",
+              "dass",
+              "ob"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-als-wie-2",
+            "text": "Ana ist so alt wie Ivana.",
+            "translation": "アナはイヴァナと同い年です。",
+            "focus": "wie",
+            "distractors": [
+              "als",
+              "dass"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-als-wie-3",
+            "text": "Der Kaffee ist nicht so gut wie gestern.",
+            "translation": "コーヒーは昨日ほどおいしくありません。",
+            "focus": "so",
+            "distractors": [
+              "als",
+              "mehr"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-als-wie-4",
+            "text": "Heute ist es kälter als gestern.",
+            "translation": "今日は昨日より寒いです。",
+            "focus": "kälter",
+            "distractors": [
+              "kalt",
+              "kälteste"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-als-wie-5",
+            "text": "Die Prüfung war leichter als der Test.",
+            "translation": "試験は小テストより簡単でした。",
+            "focus": "als",
+            "distractors": [
+              "so",
+              "dass",
+              "ob"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-als-wie-6",
+            "text": "Luka spricht genauso gut Deutsch wie Petra.",
+            "translation": "ルカはペトラと同じくらい上手にドイツ語を話します。",
+            "focus": "genauso",
+            "distractors": [
+              "als",
+              "mehr"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "als",
+          "wie",
+          "so",
+          "genauso"
+        ]
+      }
+    }
+  ]
+}

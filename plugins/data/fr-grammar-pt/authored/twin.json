@@ -1,0 +1,11 @@
+{
+	"of": "fr",
+	"heading": "# French grammar explained in Portuguese — coverage",
+	"source": "French grammar explained in Portuguese, for Portuguese speakers: the lessons of fr-grammar under the same ids, with the same examples. The French taught is the French of France (standard pronunciation, the spelling most French texts use, with the\n1990 corrections accepted but not required); regional forms (such as the Belgian and Swiss septante) are named as\nregional, never taught as the norm. The CEFR describes what a learner can do, not which grammar to teach, and no DELF, DALF or\nFrance Education International text is reproduced: the selection and order of grammar points per level are\nqinqin’s own, and the levels are estimates. Explanations, examples, IPA, translations and exercises were\nwritten by an AI model (Claude, Anthropic) and reviewed by agents acting as native-speaker teachers, not yet by a\nperson (REVIEW.md).",
+	"levels": {
+		"sounds": "Sons e ortografia",
+		"a1": "Nível A1 · Primeiras frases",
+		"a2": "Nível A2 · O francês do dia a dia",
+		"b1": "Nível B1 · Falar com fluência"
+	}
+}

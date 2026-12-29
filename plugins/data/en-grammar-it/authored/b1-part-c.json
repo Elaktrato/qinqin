@@ -1,0 +1,1430 @@
+{
+  "level": {
+    "id": "b1"
+  },
+  "rows": [
+    {
+      "row": 19,
+      "label": "stop doing o stop to do?",
+      "lesson": {
+        "id": "b1-ing-or-to-meaning",
+        "level": "b1",
+        "title": "Verbi con -ing o to: stop doing o stop to do?",
+        "summary": "Dopo remember, forget, stop, try, regret e go on il significato cambia se segue -ing o to: remember doing è un ricordo, remember to do una cosa da fare; stop doing vuol dire smettere, stop to do fermarsi per fare qualcosa.",
+        "pattern": [
+          "remember/forget doing (ricordo) · remember/forget to do (cosa da non dimenticare)",
+          "stop doing (smettere) · stop to do (fermarsi per) · try doing (provare a vedere) · try to do (sforzarsi)",
+          "regret doing (pentirsi) · regret to say (comunicare con rammarico) · like doing · would like to do"
+        ],
+        "body": [
+          "La maggior parte dei verbi vuole o -ing o to + forma base; con alcuni (begin, cominciare; start, iniziare) vanno bene tutte e due le forme, senza differenza di significato. Con alcuni verbi importanti, però, la forma cambia il senso. La regola pratica: -ing guarda a qualcosa che è già successo o che sta succedendo; to guarda avanti, a qualcosa che si deve ancora fare. I remember locking the door (mi ricordo di aver chiuso la porta a chiave) è un ricordo del passato. Remember to lock the door (ricordati di chiudere la porta a chiave) è un compito che hai ancora davanti. In italiano la differenza la fanno «di aver fatto» e «di fare»; in inglese la fanno -ing e to. Lo stesso con forget: I'll never forget seeing the sea for the first time (non dimenticherò mai la prima volta che ho visto il mare) contro I forgot to buy milk (mi sono dimenticato di comprare il latte). Forget doing si usa quasi solo con never; nella vita di tutti i giorni ti serve soprattutto forget to do.",
+          "Con stop la differenza è particolarmente grande. Stop doing vuol dire smettere di fare qualcosa: My dad stopped smoking (mio padre ha smesso di fumare). Stop to do vuol dire fermarsi per fare un’altra cosa; qui to significa «per»: We stopped to have lunch (ci siamo fermati a pranzare). Siccome in italiano si dice «smettere di fumare», con l’infinito, viene spontaneo dire stopped to smoke; ma così racconti che qualcuno si è fermato per fumare una sigaretta. Anche try ha due significati, mentre l’italiano dice «provare a» in tutti e due i casi. Try to do (cercare di, sforzarsi) è per qualcosa di difficile che forse non riesce: I tried to open the window, but it was stuck (ho cercato di aprire la finestra, ma era bloccata). Try doing invece vuol dire provare qualcosa come esperimento, per vedere se funziona: Try turning it off and on again (prova a spegnerlo e a riaccenderlo).",
+          "Regret doing vuol dire pentirsi di qualcosa che hai fatto: I regret not studying harder (mi pento di non aver studiato di più). Regret to say, regret to tell o regret to inform è un’espressione formale per dare una brutta notizia: We regret to inform you that your flight has been cancelled (siamo spiacenti di informarLa che il Suo volo è stato cancellato). Go on doing vuol dire continuare a fare qualcosa (She went on talking, ha continuato a parlare), go on to do invece fare poi qualcosa di nuovo (He went on to become a doctor, in seguito è diventato medico). E infine: I like cooking (mi piace cucinare) descrive quello che ti piace fare in generale, mentre I'd like to book a table (vorrei prenotare un tavolo) è una richiesta gentile, come il condizionale «vorrei»; dopo would like c’è sempre to."
+        ],
+        "examples": [
+          {
+            "id": "b1-ing-or-to-meaning-1",
+            "text": "I clearly remember locking the door when we left.",
+            "translation": "Mi ricordo bene di aver chiuso la porta a chiave quando siamo usciti.",
+            "focus": "locking",
+            "distractors": [
+              "to lock",
+              "lock"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-ing-or-to-meaning-2",
+            "text": "Please remember to post this letter on your way to work.",
+            "translation": "Per favore, ricordati di imbucare questa lettera mentre vai al lavoro.",
+            "focus": "to post",
+            "distractors": [
+              "posting",
+              "post"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-ing-or-to-meaning-3",
+            "text": "We were hungry, so we stopped to have lunch at a pub.",
+            "translation": "Avevamo fame, così ci siamo fermati a pranzare in un pub.",
+            "focus": "to have",
+            "distractors": [
+              "having",
+              "have"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-ing-or-to-meaning-4",
+            "text": "My dad stopped smoking ten years ago.",
+            "translation": "Mio padre ha smesso di fumare dieci anni fa.",
+            "focus": "smoking",
+            "distractors": [
+              "to smoke",
+              "smoke"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-ing-or-to-meaning-5",
+            "text": "I tried to open the window, but it was stuck.",
+            "translation": "Ho cercato di aprire la finestra, ma era bloccata.",
+            "focus": "to open",
+            "distractors": [
+              "to opening",
+              "open"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-ing-or-to-meaning-6",
+            "text": "We regret to inform you that your flight has been cancelled.",
+            "translation": "Siamo spiacenti di informarLa che il Suo volo è stato cancellato.",
+            "focus": "to inform",
+            "distractors": [
+              "informing",
+              "inform"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-ing-or-to-meaning-7",
+            "text": "I regret not studying harder at school.",
+            "translation": "Mi pento di non aver studiato di più a scuola.",
+            "focus": "studying",
+            "distractors": [
+              "to study",
+              "study"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-ing-or-to-meaning-8",
+            "text": "I'd like to book a table for four, please.",
+            "translation": "Vorrei prenotare un tavolo per quattro, per favore.",
+            "focus": "to book",
+            "distractors": [
+              "booking",
+              "book"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "remember",
+          "forget",
+          "stop",
+          "try",
+          "regret",
+          "like"
+        ]
+      }
+    },
+    {
+      "row": 20,
+      "label": "Articoli: life, the life, a life",
+      "lesson": {
+        "id": "b1-articles",
+        "level": "b1",
+        "title": "Gli articoli: life, the life, a life. Quando non si mette l’articolo?",
+        "summary": "Quando parli in generale, in inglese non metti l’articolo: Life is short, Dogs are loyal, I like music. The si usa solo per qualcosa di preciso. Anche go to bed, have breakfast, play tennis e molti nomi di luogo come Britain o Mount Everest sono senza articolo.",
+        "pattern": [
+          "in generale, senza articolo: Life is short. Dogs need exercise. I like music.",
+          "qualcosa di preciso, con the: the music in this film, the dogs next door",
+          "go to bed/school/work, in hospital · have breakfast · play tennis · the UK, the Alps, ma Britain"
+        ],
+        "body": [
+          "In italiano si mette l’articolo determinativo anche quando si parla in generale; in inglese no. «La vita è breve» si dice Life is short, non The life is short. «Mi piace la musica» si dice I like music. La regola: se parli in generale di un nome non numerabile (life, la vita; music, la musica; love, l’amore; money, i soldi) o di un intero gruppo al plurale (dogs, i cani; children, i bambini), non c’è articolo: Dogs need a lot of exercise (i cani hanno bisogno di molto movimento). The compare solo quando intendi qualcosa di preciso, chiaro dalla frase o dalla situazione: The music in this film is wonderful (la musica di questo film è stupenda), the dogs next door (i cani dei vicini). Chiediti quindi: parlo della cosa in generale o proprio di questa? È uno degli errori più tipici degli italiani.",
+          "Con alcuni luoghi dipende dal motivo per cui ci sei. School (scuola), university (università), hospital (ospedale), prison (prigione), church (chiesa), bed (letto) e work (lavoro) sono senza the quando si parla della loro funzione: go to school (andare a scuola, come studente), go to bed (andare a letto, a dormire), go to work (andare al lavoro), be in hospital (essere in ospedale, come paziente). Qui l’italiano ti aiuta, perché anche «a scuola», «a letto» e «in ospedale» sono senza articolo. Se invece ci vai per un altro motivo, per esempio in visita o per fare una riparazione, ci vuole the: I went to the school to talk to his teacher (sono andato a scuola per parlare con il suo insegnante). In inglese americano si dice in the hospital; in inglese britannico in hospital. Anche i pasti e gli sport non hanno articolo, come in italiano: have breakfast (fare colazione), have lunch, have dinner, play tennis (giocare a tennis), play football. L’articolo compare soprattutto quando c’è un aggettivo davanti: We had a big breakfast (abbiamo fatto una colazione abbondante).",
+          "Per i nomi di luogo aiuta una divisione semplice. Senza articolo vanno quasi tutti i paesi, le città, i continenti, le singole montagne e i laghi: Britain (la Gran Bretagna), England, France, London, Europe, Mount Everest, Lake Geneva (il lago di Ginevra). Con the vanno i paesi che hanno Kingdom, States o Republic nel nome e i paesi al plurale (the UK, the United States, the Netherlands), i fiumi (the Thames, il Tamigi), i mari e gli oceani (the Atlantic) e le catene di montagne (the Alps, the Pyrenees). Siccome in italiano si dice «l’Italia», «la Francia», «il monte Everest» e «il lago di Ginevra», è facile scrivere the Italy, the France, the Mount Everest o the Lake Geneva. Si dice invece Italy, France, Mount Everest e Lake Geneva, ma the Alps, come «le Alpi»."
+        ],
+        "examples": [
+          {
+            "id": "b1-articles-1",
+            "text": "Life is too short to worry about small things.",
+            "translation": "La vita è troppo breve per preoccuparsi delle piccole cose.",
+            "focus": "Life",
+            "distractors": [
+              "The life",
+              "A life"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-articles-2",
+            "text": "The music in this film is wonderful.",
+            "translation": "La musica di questo film è stupenda.",
+            "focus": "The music",
+            "distractors": [
+              "Music",
+              "A music"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-articles-3",
+            "text": "In general, dogs need more exercise than cats.",
+            "translation": "In generale, i cani hanno bisogno di più movimento dei gatti.",
+            "focus": "dogs",
+            "distractors": [
+              "the dogs",
+              "a dog"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-articles-4",
+            "text": "It's late, so I'm going to bed.",
+            "translation": "È tardi, quindi vado a letto.",
+            "focus": "to bed",
+            "distractors": [
+              "to the bed",
+              "in bed"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-articles-5",
+            "text": "We usually have breakfast at about seven.",
+            "translation": "Di solito facciamo colazione verso le sette.",
+            "focus": "breakfast",
+            "distractors": [
+              "the breakfast",
+              "a breakfast"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-articles-6",
+            "text": "My sister plays tennis every Saturday.",
+            "translation": "Mia sorella gioca a tennis tutti i sabati.",
+            "focus": "tennis",
+            "distractors": [
+              "the tennis",
+              "a tennis"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-articles-7",
+            "text": "We spent a week walking in the Alps.",
+            "translation": "Abbiamo passato una settimana a camminare sulle Alpi.",
+            "focus": "the Alps",
+            "distractors": [
+              "Alps",
+              "an Alps"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-articles-8",
+            "text": "Mount Everest is the highest mountain in the world.",
+            "translation": "Il monte Everest è la montagna più alta del mondo.",
+            "focus": "Mount Everest",
+            "distractors": [
+              "The Mount Everest",
+              "A Mount Everest"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "life",
+          "music",
+          "dog",
+          "school",
+          "hospital",
+          "bed",
+          "breakfast",
+          "tennis"
+        ]
+      }
+    },
+    {
+      "row": 21,
+      "label": "although, however, despite",
+      "lesson": {
+        "id": "b1-contrast",
+        "level": "b1",
+        "title": "Esprimere un contrasto: although, however, despite",
+        "summary": "Although ed even though introducono una subordinata, despite e in spite of vanno davanti a un nome o a una forma in -ing, e however collega due frasi. Attenzione: dopo although, nella frase principale non c’è but.",
+        "pattern": [
+          "although / even though + frase: Although it was raining, we went out.",
+          "despite / in spite of + nome o -ing: Despite the rain... · despite feeling ill",
+          "frase. However, frase. · but, yet · whereas, while (confronto) · mai although ... but"
+        ],
+        "body": [
+          "Although (sebbene, benché) ed even though (anche se; un po’ più forte) introducono una subordinata con soggetto e verbo: Although it was raining, we went for a walk (anche se pioveva, siamo andati a fare una passeggiata). Dopo although il verbo resta normale: l’inglese non ha il congiuntivo che l’italiano vuole dopo «sebbene» e «benché». La subordinata può stare anche dopo: We went for a walk although it was raining. Il soggetto non manca mai: «pioveva» è it was raining, «anche se vive qui da anni» è Even though he's lived here for years, con il present perfect al posto del presente italiano con «da». Despite e in spite of (nonostante, malgrado) hanno lo stesso significato, ma dopo non viene una frase, bensì un nome o una forma in -ing: Despite the rain (nonostante la pioggia), She went to work despite feeling ill (è andata al lavoro nonostante si sentisse male). Attenzione alla forma: despite senza of, ma in spite of con of. Despite of non esiste.",
+          "However (tuttavia, però) collega due frasi indipendenti. Di solito sta all’inizio della seconda frase, dopo un punto o un punto e virgola, ed è seguito da una virgola: The hotel was lovely. However, it was very expensive (l’albergo era bellissimo. Tuttavia era molto caro). Nella conversazione si dice più semplicemente but (ma): It was a cold day, but the sun was shining (era una giornata fredda, ma c’era il sole). Yet (eppure) suona un po’ più ricercato e sottolinea la sorpresa: He's very rich, yet he's never happy (è molto ricco, eppure non è mai felice). Whereas e while (mentre) mettono a confronto due cose semplicemente diverse: My brother loves football, whereas I prefer swimming (mio fratello adora il calcio, mentre io preferisco il nuoto).",
+          "Un errore frequente è unire although e but, come nell’italiano parlato «anche se è piccolo, però...». In inglese c’è sempre una sola parola per il contrasto: Although the flat is small, it's very comfortable (anche se l’appartamento è piccolo, è molto comodo), oppure: The flat is small, but it's very comfortable. Le due parole insieme sono sbagliate. Non confondere neanche despite e although. In italiano «nonostante» va bene sia con un nome (nonostante la pioggia) sia con una frase (nonostante piovesse), ma in inglese una frase intera con il verbo vuole although (although it rained), un nome vuole despite (despite the rain). Se dopo despite vuoi proprio una frase, usa despite the fact that (nonostante il fatto che): despite the fact that it rained."
+        ],
+        "examples": [
+          {
+            "id": "b1-contrast-1",
+            "text": "Although it was raining, we went for a walk.",
+            "translation": "Anche se pioveva, siamo andati a fare una passeggiata.",
+            "focus": "Although",
+            "distractors": [
+              "Despite",
+              "However"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-contrast-2",
+            "text": "Despite the rain, we went for a walk.",
+            "translation": "Nonostante la pioggia, siamo andati a fare una passeggiata.",
+            "focus": "Despite",
+            "distractors": [
+              "Although",
+              "Even though"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-contrast-3",
+            "text": "She went to work despite feeling ill.",
+            "translation": "È andata al lavoro nonostante si sentisse male.",
+            "focus": "despite",
+            "distractors": [
+              "despite of",
+              "in spite"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-contrast-4",
+            "text": "The hotel was lovely. However, it was very expensive.",
+            "translation": "L’albergo era bellissimo. Tuttavia era molto caro.",
+            "focus": "However",
+            "distractors": [
+              "Even though",
+              "Despite"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-contrast-5",
+            "text": "Even though he's lived here for years, he still gets lost.",
+            "translation": "Anche se vive qui da anni, si perde ancora.",
+            "focus": "Even though",
+            "distractors": [
+              "Even",
+              "Despite"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-contrast-6",
+            "text": "Although the flat is small, it's very comfortable.",
+            "translation": "Anche se l’appartamento è piccolo, è molto comodo.",
+            "focus": "it's",
+            "distractors": [
+              "but it's",
+              "however it's"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-contrast-7",
+            "text": "My brother loves football, whereas I prefer swimming.",
+            "translation": "Mio fratello adora il calcio, mentre io preferisco il nuoto.",
+            "focus": "whereas",
+            "distractors": [
+              "despite",
+              "in spite of"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-contrast-8",
+            "text": "It was a cold day, but the sun was shining.",
+            "translation": "Era una giornata fredda, ma c’era il sole.",
+            "focus": "but",
+            "distractors": [
+              "despite",
+              "in spite of"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "although",
+          "however",
+          "despite",
+          "spite",
+          "whereas",
+          "yet"
+        ]
+      }
+    },
+    {
+      "row": 22,
+      "label": "so that, in order to, so...that",
+      "lesson": {
+        "id": "b1-purpose-result",
+        "level": "b1",
+        "title": "Scopo e conseguenza: to, in order to, so that e so ... that",
+        "summary": "Lo scopo (a che scopo?) lo esprimi con to, in order to, so as to o so that, mai con for + to. Davanti a un nome va for: for a coffee. La conseguenza la esprimi con so + aggettivo + that, such a + aggettivo + nome + that, so o as a result.",
+        "pattern": [
+          "scopo: to / in order to / so as to + forma base · so that + can/could/will/would · for + nome",
+          "conseguenza: so + aggettivo + that · such (a) + aggettivo + nome + that",
+          "conseguenza tra due frasi: so · therefore · as a result"
+        ],
+        "body": [
+          "Quando dici a che scopo fai qualcosa, in inglese di solito basta to + forma base, dove l’italiano dice «per» + infinito: I went to the shop to buy some bread (sono andato al negozio per comprare del pane). In order to e so as to (per, allo scopo di) dicono la stessa cosa, ma suonano più formali. Al negativo diventano in order not to e so as not to: We spoke quietly in order not to wake the baby (parlavamo piano per non svegliare il bambino). Proprio pensando a «per», gli italiani dicono spesso for to buy o for buying. È sbagliato: per lo scopo di un’azione for va solo davanti a un nome, quindi Let's stop for a coffee (fermiamoci a prendere un caffè), ma I stopped to buy a coffee. For + -ing descrive solo a che cosa serve un oggetto: a knife for cutting bread (un coltello per tagliare il pane).",
+          "So that (così che, in modo che) ti serve soprattutto quando nello scopo agisce un’altra persona o ci vuole un verbo modale. Dopo viene una frase intera, di solito con can o will per il presente e could o would per il passato, dove l’italiano userebbe spesso il congiuntivo: I left early so that I could catch the train (sono uscito presto così da poter prendere il treno). I'll write it down so that I don't forget (me lo scrivo, così non me lo dimentico). Nella conversazione that spesso cade: I left early so I could catch the train.",
+          "Per la conseguenza (così ... che) ci sono due strutture fisse. So va da solo davanti a un aggettivo o a un avverbio: It was so cold that the lake froze (faceva così freddo che il lago si è ghiacciato). Such va davanti a un nome, con a se è un nome numerabile al singolare: It was such a nice day that we had lunch in the garden (era una giornata così bella che abbiamo pranzato in giardino). Tra due frasi la conseguenza la esprimi con so (quindi, perciò): The road was closed, so we had to take the motorway (la strada era chiusa, quindi abbiamo dovuto prendere l’autostrada). Più formali sono therefore (pertanto) e as a result (di conseguenza): The trains were cancelled. As a result, many people were late for work."
+        ],
+        "examples": [
+          {
+            "id": "b1-purpose-result-1",
+            "text": "I went to the shop to buy some bread.",
+            "translation": "Sono andato al negozio per comprare del pane.",
+            "focus": "to buy",
+            "distractors": [
+              "for buying",
+              "for to buy"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-purpose-result-2",
+            "text": "I left early so that I could catch the train.",
+            "translation": "Sono uscito presto così da poter prendere il treno.",
+            "focus": "so that",
+            "distractors": [
+              "for",
+              "in order to"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-purpose-result-3",
+            "text": "Let's stop for a coffee.",
+            "translation": "Fermiamoci a prendere un caffè.",
+            "focus": "for",
+            "distractors": [
+              "to",
+              "for to"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-purpose-result-4",
+            "text": "We spoke quietly in order not to wake the baby.",
+            "translation": "Parlavamo piano per non svegliare il bambino.",
+            "focus": "in order not to",
+            "distractors": [
+              "for not to",
+              "so that not to"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-purpose-result-5",
+            "text": "It was so cold that the lake froze.",
+            "translation": "Faceva così freddo che il lago si è ghiacciato.",
+            "focus": "so",
+            "distractors": [
+              "such",
+              "such a"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-purpose-result-6",
+            "text": "It was such a nice day that we had lunch in the garden.",
+            "translation": "Era una giornata così bella che abbiamo pranzato in giardino.",
+            "focus": "such a",
+            "distractors": [
+              "so",
+              "such"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-purpose-result-7",
+            "text": "The trains were cancelled. As a result, many people were late for work.",
+            "translation": "I treni sono stati cancellati. Di conseguenza molte persone sono arrivate tardi al lavoro.",
+            "focus": "As a result",
+            "distractors": [
+              "So that",
+              "In order to"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-purpose-result-8",
+            "text": "The road was closed, so we had to take the motorway.",
+            "translation": "La strada era chiusa, quindi abbiamo dovuto prendere l’autostrada.",
+            "focus": "so",
+            "distractors": [
+              "such",
+              "in order"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "order",
+          "so",
+          "such",
+          "therefore",
+          "result",
+          "for"
+        ]
+      }
+    },
+    {
+      "row": 23,
+      "label": "be used to e get used to",
+      "lesson": {
+        "id": "b1-be-used-to",
+        "level": "b1",
+        "title": "be used to e get used to: essere abituato a qualcosa",
+        "summary": "I'm used to getting up early vuol dire sono abituato ad alzarmi presto; get used to vuol dire abituarsi. Dopo viene un nome o la forma in -ing. Tutt’altra cosa è used to + forma base per le abitudini del passato: I used to smoke (fumavo).",
+        "pattern": [
+          "be used to + nome / -ing: I'm used to the noise. I'm used to getting up early.",
+          "get used to + nome / -ing: You'll soon get used to it.",
+          "in passato: used to + forma base (abitudini e stati) · would + forma base (solo azioni)"
+        ],
+        "body": [
+          "Be used to (essere abituato a) descrive una cosa che ti è familiare e non ti costa più fatica: I'm used to getting up early (sono abituato ad alzarmi presto). She isn't used to the British weather yet (non è ancora abituata al clima britannico). Get used to (abituarsi a) descrive il percorso per arrivarci, cioè il cambiamento: It took me months to get used to driving on the left (mi ci sono voluti mesi per abituarmi a guidare a sinistra). You'll soon get used to it (ti ci abituerai presto). Tutte e due le espressioni esistono in tutti i tempi, perché be e get si coniugano normalmente: I was used to, I've got used to, I'll get used to. Attenzione: «mi ci sono abituato» è un passato prossimo, ma di solito descrive come stai adesso, quindi diventa I've got used to it o I'm used to it.",
+          "Il to di be used to e get used to è una preposizione, non fa parte di un infinito. Per questo dopo viene un nome, un pronome o la forma in -ing, mai la forma base: I'm used to getting up early, non I'm used to get up early. È proprio qui che gli italiani sbagliano più spesso, perché in italiano si dice «abituato a» + infinito (abituato ad alzarmi) e perché in inglese to di solito sta davanti alla forma base. Un test aiuta: se al posto del verbo puoi mettere it (I'm used to it), to è una preposizione e il verbo vuole -ing. Anche nelle domande resta così: Are you used to working at night? (sei abituato a lavorare di notte?)",
+          "Tutt’altra cosa è used to + forma base, senza be (una volta, prima). Con questa forma racconti abitudini e situazioni del passato che oggi non ci sono più, dove l’italiano usa di solito l’imperfetto: We used to live in Manchester, but now we live in Leeds (prima abitavamo a Manchester, ma ora abitiamo a Leeds). I used to have long hair (una volta avevo i capelli lunghi). Per azioni ripetute nei racconti e nei ricordi puoi usare anche would, che qui non è un condizionale ma corrisponde all’imperfetto italiano: Every summer we would go to the seaside (ogni estate andavamo al mare). Would però va bene solo con le azioni, non con gli stati come have, live, be o like. Per I used to have long hair non puoi quindi dire I would have long hair."
+        ],
+        "examples": [
+          {
+            "id": "b1-be-used-to-1",
+            "text": "I'm used to getting up early.",
+            "translation": "Sono abituato ad alzarmi presto.",
+            "focus": "getting",
+            "distractors": [
+              "get",
+              "got"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-be-used-to-2",
+            "text": "It took me months to get used to driving on the left.",
+            "translation": "Mi ci sono voluti mesi per abituarmi a guidare a sinistra.",
+            "focus": "get used to",
+            "distractors": [
+              "be used to",
+              "use to"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-be-used-to-3",
+            "text": "We used to live in Manchester, but now we live in Leeds.",
+            "translation": "Prima abitavamo a Manchester, ma ora abitiamo a Leeds.",
+            "focus": "used to live",
+            "distractors": [
+              "are used to living",
+              "use to live"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-be-used-to-4",
+            "text": "She isn't used to the British weather yet.",
+            "translation": "Non è ancora abituata al clima britannico.",
+            "focus": "used to",
+            "distractors": [
+              "use to",
+              "using to"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-be-used-to-5",
+            "text": "Don't worry, you'll soon get used to it.",
+            "translation": "Non preoccuparti, ti ci abituerai presto.",
+            "focus": "get used",
+            "distractors": [
+              "get use",
+              "used",
+              "use"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-be-used-to-6",
+            "text": "Every summer we would go to the seaside with our grandparents.",
+            "translation": "Ogni estate andavamo al mare con i nonni.",
+            "focus": "would go",
+            "distractors": [
+              "are used to go",
+              "would going"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-be-used-to-7",
+            "text": "I used to have long hair when I was a student.",
+            "translation": "Quando ero studente avevo i capelli lunghi.",
+            "focus": "used to",
+            "distractors": [
+              "would",
+              "was used to"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-be-used-to-8",
+            "text": "Are you used to working at night?",
+            "translation": "Sei abituato a lavorare di notte?",
+            "focus": "working",
+            "distractors": [
+              "work",
+              "worked"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "used",
+          "get",
+          "would"
+        ]
+      }
+    },
+    {
+      "row": 24,
+      "label": "I had my hair cut",
+      "lesson": {
+        "id": "b1-have-done",
+        "level": "b1",
+        "title": "Far fare qualcosa: I had my hair cut",
+        "summary": "Quello che un altro fa per te lo esprimi con have o get + oggetto + participio: I had my hair cut (mi sono fatto tagliare i capelli). La stessa struttura descrive anche cose spiacevoli: He had his phone stolen. Non si usa make, anche se in italiano si dice «far fare».",
+        "pattern": [
+          "have / get + oggetto + participio passato: I had my hair cut. We're having the kitchen painted.",
+          "cose spiacevoli: He had his phone stolen.",
+          "convincere qualcuno a fare: get somebody to do · have somebody do"
+        ],
+        "body": [
+          "Quando una cosa non la fai tu, ma la fai fare a un parrucchiere, a un’officina o a un artigiano, in inglese dici have + oggetto + participio passato (past participle, la terza forma del verbo): I had my hair cut yesterday (ieri mi sono fatto tagliare i capelli). Nella conversazione get è altrettanto comune: She got her car repaired (ha fatto riparare la macchina). Have si può usare in tutti i tempi, anche nella forma progressiva per gli appuntamenti: We're having the kitchen painted next week (la settimana prossima ci facciamo imbiancare la cucina). Domande e negazioni si formano con do, did o con l’ausiliare del tempo: How often do you have your car serviced? (ogni quanto porti la macchina a fare il tagliando?)",
+          "In italiano si dice «mi faccio tagliare i capelli», con fare + infinito, e per questo agli italiani viene spontaneo dire I made cut my hair o I made my hair cut. Make però vuol dire costringere qualcuno a fare qualcosa, e qui non va bene; e nemmeno let (lasciare, permettere). Spesso in italiano si dice anche «mi sono tagliato i capelli» quando è stato il parrucchiere: in inglese I cut my hair vuol dire che l’hai fatto tu con le tue mani. Fai attenzione anche all’ordine delle parole: l’oggetto sta tra have e il participio. I had cut my hair è il past perfect (trapassato prossimo) e vuol dire che te li eri tagliati da solo. Il confronto mostra la differenza: I painted the flat myself (ho imbiancato l’appartamento da solo) contro I had it painted (l’ho fatto imbiancare). Un’altra frase frequente: You should get your eyes tested (dovresti farti controllare la vista).",
+          "La stessa struttura descrive anche qualcosa di spiacevole che ti è capitato senza che tu lo volessi: He had his phone stolen on the bus (gli hanno rubato il telefono sull’autobus). She had her bag searched at the airport (all’aeroporto le hanno perquisito la borsa). Ci sono poi due strutture simili per quando convinci qualcuno a fare qualcosa: get somebody to do something (convincere qualcuno a fare qualcosa), con to, per esempio I got my brother to help me (ho convinto mio fratello ad aiutarmi), e have somebody do something, senza to, che senti soprattutto in albergo e nei negozi: I'll have someone bring your bags up (Le faccio portare su i bagagli)."
+        ],
+        "examples": [
+          {
+            "id": "b1-have-done-1",
+            "text": "I had my hair cut yesterday.",
+            "translation": "Ieri mi sono fatto tagliare i capelli.",
+            "focus": "had",
+            "distractors": [
+              "let",
+              "made"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-have-done-2",
+            "text": "We're having the kitchen painted next week.",
+            "translation": "La settimana prossima ci facciamo imbiancare la cucina.",
+            "focus": "painted",
+            "distractors": [
+              "paint",
+              "to paint"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-have-done-3",
+            "text": "She's getting her car repaired at the garage.",
+            "translation": "Sta facendo riparare la macchina in officina.",
+            "focus": "repaired",
+            "distractors": [
+              "repair",
+              "to repair"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-have-done-4",
+            "text": "He had his phone stolen on the bus.",
+            "translation": "Gli hanno rubato il telefono sull’autobus.",
+            "focus": "stolen",
+            "distractors": [
+              "stole",
+              "steal"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-have-done-5",
+            "text": "I didn't paint the flat myself. I had it painted.",
+            "translation": "Non ho imbiancato l’appartamento da solo. L’ho fatto imbiancare.",
+            "focus": "had it painted",
+            "distractors": [
+              "let it paint",
+              "had painted it"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-have-done-6",
+            "text": "You should get your eyes tested.",
+            "translation": "Dovresti farti controllare la vista.",
+            "focus": "tested",
+            "distractors": [
+              "test",
+              "testing"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-have-done-7",
+            "text": "I got my brother to help me move house.",
+            "translation": "Ho convinto mio fratello ad aiutarmi con il trasloco.",
+            "focus": "to help",
+            "distractors": [
+              "help",
+              "helped"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-have-done-8",
+            "text": "How often do you have your car serviced?",
+            "translation": "Ogni quanto porti la macchina a fare il tagliando?",
+            "focus": "serviced",
+            "distractors": [
+              "service",
+              "to service"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "have",
+          "get",
+          "cut",
+          "repair",
+          "steal",
+          "service"
+        ]
+      }
+    },
+    {
+      "row": 25,
+      "label": "Altri phrasal verbs: look forward to, get on with",
+      "lesson": {
+        "id": "b1-phrasal-verbs",
+        "level": "b1",
+        "title": "Phrasal verbs in tre parti: look forward to, get on with",
+        "summary": "Alcuni phrasal verbs hanno tre parti: look forward to, get on with, run out of, put up with, come up with. L’oggetto non sta mai tra le parti, ma alla fine, come con look after o deal with. Dopo look forward to viene la forma in -ing: I look forward to hearing from you.",
+        "pattern": [
+          "verbo + particella + preposizione + oggetto: run out of milk, put up with the noise",
+          "look forward to + -ing: I look forward to hearing from you.",
+          "non separabile: look after the children (non look the children after)"
+        ],
+        "body": [
+          "Un phrasal verb è un verbo seguito da una piccola particella come up, out o on: insieme prendono un significato nuovo; qualcosa di simile esiste anche in italiano (andare avanti, tirare fuori, buttare giù). Alcuni hanno addirittura tre parti: verbo, particella e preposizione. I più frequenti: look forward to (non vedere l’ora di, aspettare con piacere), get on with (andare d’accordo con qualcuno), run out of (finire, restare senza), put up with (sopportare) e come up with (farsi venire in mente, inventare). Il significato si indovina raramente dalle singole parti, perciò imparalo tutto intero: We've run out of milk (abbiamo finito il latte). I can't put up with this noise any longer (non sopporto più questo rumore). She came up with a brilliant idea (le è venuta un’idea geniale).",
+          "In questi phrasal verbs a tre parti l’oggetto non sta mai tra le parti, ma sempre alla fine; solo un avverbio come well può stare in mezzo (get on well with): Do you get on with your neighbours? (vai d’accordo con i tuoi vicini?) Lo stesso vale per i verbi con una sola preposizione come look after (badare a, occuparsi di) e deal with (occuparsi di, gestire): Could you look after the children on Saturday? (potresti badare ai bambini sabato?), non look the children after. Non tralasciare nessuna parte: run out milk o put up this noise sono sbagliati, e put up da solo vuol dire appendere o montare qualcosa.",
+          "Particolarmente insidioso è look forward to. Qui to è una preposizione, quindi dopo viene un nome o la forma in -ing: I look forward to hearing from you (resto in attesa di una Sua risposta), la frase con cui finiscono molte lettere ed email formali. Molti italiani scrivono look forward to hear, perché pensano a «non vedo l’ora di sentire», con l’infinito, e perché to di solito sta davanti alla forma base. Una nota di stile: nell’inglese parlato i phrasal verbs sono normalissimi e spesso più naturali di un verbo singolo. Nei testi formali si preferiscono invece verbi di origine latina, che a un italiano sembrano più familiari: find out (scoprire) nella conversazione, discover in una relazione; put up with contro tolerate. Nella vita di tutti i giorni I've just found out (ho appena scoperto) suona più naturale di I've just discovered."
+        ],
+        "examples": [
+          {
+            "id": "b1-phrasal-verbs-1",
+            "text": "I look forward to hearing from you.",
+            "translation": "Resto in attesa di una Sua risposta.",
+            "focus": "hearing",
+            "distractors": [
+              "hear",
+              "to hear"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-phrasal-verbs-2",
+            "text": "Do you get on with your neighbours?",
+            "translation": "Vai d’accordo con i tuoi vicini?",
+            "focus": "get on with",
+            "distractors": [
+              "get on",
+              "get with"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-phrasal-verbs-3",
+            "text": "We've run out of milk.",
+            "translation": "Abbiamo finito il latte.",
+            "focus": "out of",
+            "distractors": [
+              "out",
+              "of"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-phrasal-verbs-4",
+            "text": "I can't put up with this noise any longer.",
+            "translation": "Non sopporto più questo rumore.",
+            "focus": "put up with",
+            "distractors": [
+              "put with",
+              "put up"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-phrasal-verbs-5",
+            "text": "She came up with a brilliant idea.",
+            "translation": "Le è venuta un’idea geniale.",
+            "focus": "came up with",
+            "distractors": [
+              "came up of",
+              "came up"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-phrasal-verbs-6",
+            "text": "Could you look after the children on Saturday?",
+            "translation": "Potresti badare ai bambini sabato?",
+            "focus": "look after the children",
+            "distractors": [
+              "look the children after",
+              "look after of the children"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-phrasal-verbs-7",
+            "text": "Who deals with complaints in your company?",
+            "translation": "Chi si occupa dei reclami nella tua azienda?",
+            "focus": "deals with",
+            "distractors": [
+              "deals",
+              "deals of"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-phrasal-verbs-8",
+            "text": "I've just found out that the shop closes at six.",
+            "translation": "Ho appena scoperto che il negozio chiude alle sei.",
+            "focus": "found out",
+            "distractors": [
+              "discovered out",
+              "found up"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "look",
+          "forward",
+          "run",
+          "put",
+          "come",
+          "deal",
+          "find"
+        ]
+      }
+    },
+    {
+      "row": 26,
+      "label": "so, such e such a",
+      "lesson": {
+        "id": "b1-so-such",
+        "level": "b1",
+        "title": "so, such e such a: così freddo, una giornata così",
+        "summary": "So va davanti a un aggettivo o a un avverbio senza nome (so cold, so quickly). Such va davanti a un nome plurale o non numerabile (such nice people), such a davanti a un nome numerabile singolare (such a long day). «Una giornata così lunga» si dice such a long day.",
+        "pattern": [
+          "so + aggettivo / avverbio: so cold, so well · so much / so many + nome",
+          "such + (aggettivo +) plurale o non numerabile: such nice people, such good weather",
+          "such a + (aggettivo +) singolare: such a long day, such a mess"
+        ],
+        "body": [
+          "So e such corrispondono tutti e due all’italiano «così», ma stanno in posti diversi. So va davanti a un aggettivo o a un avverbio che non è seguito da un nome: It's so cold today! (oggi fa così freddo!) You speak English so well (parli l’inglese così bene). Don't drive so fast! (non andare così veloce!) Se invece segue un nome, ti serve such, anche se in mezzo c’è un aggettivo: They're such nice people (sono persone così simpatiche). We've had such good weather this week (questa settimana abbiamo avuto un tempo così bello). Con i nomi plurali e non numerabili come weather (tempo), advice (consigli) o music, such va senza a.",
+          "Con un nome numerabile singolare ti serve such a, e a sta dopo such: It was such a long day (è stata una giornata così lunga). I've never seen such a mess! (non ho mai visto un disordine simile!) Qui gli italiani si tradiscono spesso: «un così bel giorno» porta a dire a so nice day, e il «così» di «un disordine così» porta a so a mess. Tutti e due sono sbagliati. Ricorda l’ordine such a + aggettivo + nome.",
+          "Davanti a un nome si usano anche so much e so many (così tanto, così tanti): so much work (così tanto lavoro) con i nomi non numerabili, so many people (così tante persone) con i plurali: There were so many people at the party (alla festa c’era così tanta gente). Attenzione: «gente» in italiano è singolare, ma people è plurale, quindi so many people, non so much people. Nell’inglese parlato so e such servono soprattutto a rafforzare, per esprimere entusiasmo o fastidio, spesso con un punto esclamativo. Seguiti da that esprimono una conseguenza (so tired that, such a nice day that), come l’italiano «così ... che»; lo vedi nella lezione su scopo e conseguenza."
+        ],
+        "examples": [
+          {
+            "id": "b1-so-such-1",
+            "text": "It's so cold today!",
+            "translation": "Oggi fa così freddo!",
+            "focus": "so",
+            "distractors": [
+              "such",
+              "such a"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-so-such-2",
+            "text": "They're such nice people.",
+            "translation": "Sono persone così simpatiche.",
+            "focus": "such",
+            "distractors": [
+              "so",
+              "such a"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-so-such-3",
+            "text": "It was such a long day.",
+            "translation": "È stata una giornata così lunga.",
+            "focus": "such a",
+            "distractors": [
+              "so",
+              "a so"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-so-such-4",
+            "text": "We've had such good weather this week.",
+            "translation": "Questa settimana abbiamo avuto un tempo così bello.",
+            "focus": "such",
+            "distractors": [
+              "such a",
+              "so"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-so-such-5",
+            "text": "You speak English so well!",
+            "translation": "Parli l’inglese così bene!",
+            "focus": "so",
+            "distractors": [
+              "such",
+              "such a"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-so-such-6",
+            "text": "There were so many people at the party.",
+            "translation": "Alla festa c’era così tanta gente.",
+            "focus": "so many",
+            "distractors": [
+              "so much",
+              "such many"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-so-such-7",
+            "text": "I've never seen such a mess!",
+            "translation": "Non ho mai visto un disordine simile!",
+            "focus": "such a",
+            "distractors": [
+              "so a",
+              "so"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-so-such-8",
+            "text": "Don't drive so fast!",
+            "translation": "Non andare così veloce!",
+            "focus": "so",
+            "distractors": [
+              "such",
+              "so much"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "so",
+          "such",
+          "much",
+          "many"
+        ]
+      }
+    },
+    {
+      "row": 27,
+      "label": "Swimming is good for you: -ing come nome",
+      "lesson": {
+        "id": "b1-gerund-subject",
+        "level": "b1",
+        "title": "La forma in -ing come nome: Swimming is good for you",
+        "summary": "La forma in -ing può fare da nome: come soggetto (Swimming is good for you), dopo le preposizioni (before leaving, good at cooking, by reading) e dopo espressioni fisse come It's no use, It's worth, There's no point in e I can't help.",
+        "pattern": [
+          "-ing come soggetto: Swimming is good for you. Smoking is bad for you.",
+          "preposizione + -ing: before leaving, without saying, good at cooking, instead of waiting, by reading",
+          "It's no use crying. It's worth seeing. There's no point in going. I can't help laughing."
+        ],
+        "body": [
+          "In inglese la forma in -ing di un verbo (in inglese si chiama gerund, da non confondere con il gerundio italiano) si può usare come un nome, dove l’italiano usa l’infinito: «nuotare fa bene», «fumare fa male». Può fare da soggetto della frase: Swimming is good for your back (nuotare fa bene alla schiena). Smoking is bad for you (fumare fa male). Traducendo l’infinito italiano viene da dire Swim is good, ma la forma base qui non va: ci vuole Swimming. E quando parli in generale non c’è articolo, anche se in italiano puoi dire «il nuoto» o «il fumo»: non The swimming is good, ma Swimming is good. Anche come complemento oggetto si usa la forma in -ing: I love cooking (adoro cucinare).",
+          "Dopo una preposizione in inglese c’è sempre la forma in -ing, mai la forma base e mai to: before leaving (prima di andare via), after eating (dopo aver mangiato), without saying goodbye (senza salutare), instead of waiting (invece di aspettare), good at cooking (bravo a cucinare), interested in learning (interessato a imparare). In italiano dopo «prima di», «senza» e «invece di» c’è l’infinito, e per questo gli italiani tendono a scrivere without say o without to say. In inglese si dice: He left without saying goodbye (è andato via senza salutare). Il modo in cui ottieni qualcosa lo esprimi con by + -ing, dove l’italiano usa il gerundio: You can improve your English by reading a lot (puoi migliorare il tuo inglese leggendo molto). Non usare with.",
+          "Anche alcune espressioni fisse vogliono la forma in -ing. It's no use crying (non serve a niente piangere). It's worth seeing (vale la pena vederlo); anche The museum is worth seeing (il museo merita una visita). There's no point in waiting (non ha senso aspettare). I can't help laughing (non posso fare a meno di ridere). Impara queste espressioni tutte intere, perché in italiano in questi punti c’è quasi sempre l’infinito, ed è proprio quello che si porta facilmente nell’inglese."
+        ],
+        "examples": [
+          {
+            "id": "b1-gerund-subject-1",
+            "text": "Swimming is good for your back.",
+            "translation": "Nuotare fa bene alla schiena.",
+            "focus": "Swimming",
+            "distractors": [
+              "Swim",
+              "Swims"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-gerund-subject-2",
+            "text": "Before leaving, please turn off the lights.",
+            "translation": "Prima di andare via, spegni le luci, per favore.",
+            "focus": "leaving",
+            "distractors": [
+              "leave",
+              "to leave"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-gerund-subject-3",
+            "text": "He left without saying goodbye.",
+            "translation": "È andato via senza salutare.",
+            "focus": "saying",
+            "distractors": [
+              "say",
+              "to say"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-gerund-subject-4",
+            "text": "I'm not very good at cooking.",
+            "translation": "Non sono molto bravo a cucinare.",
+            "focus": "cooking",
+            "distractors": [
+              "cook",
+              "to cook"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-gerund-subject-5",
+            "text": "It's no use crying about it now.",
+            "translation": "Ormai non serve a niente piangerci sopra.",
+            "focus": "crying",
+            "distractors": [
+              "cry",
+              "cried"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-gerund-subject-6",
+            "text": "The museum is really worth seeing.",
+            "translation": "Il museo merita davvero una visita.",
+            "focus": "seeing",
+            "distractors": [
+              "to see",
+              "see"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-gerund-subject-7",
+            "text": "There's no point in waiting any longer.",
+            "translation": "Non ha senso aspettare ancora.",
+            "focus": "waiting",
+            "distractors": [
+              "to wait",
+              "wait"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-gerund-subject-8",
+            "text": "You can improve your English by reading a lot.",
+            "translation": "Puoi migliorare il tuo inglese leggendo molto.",
+            "focus": "by reading",
+            "distractors": [
+              "with reading",
+              "by read"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "swim",
+          "smoke",
+          "without",
+          "instead",
+          "worth",
+          "point",
+          "use",
+          "help"
+        ]
+      }
+    }
+  ]
+}

@@ -81,7 +81,15 @@ import { oflCopyright } from './fonts/faces.mjs';
 /** Packs whose content the qinqin project writes: CC BY-SA 4.0, credited "qinqin contributors, CC BY-SA 4.0". */
 export const PROJECT_PACKS = [
 	'zh-grammar',
+	'zh-grammar-de',
+	'zh-grammar-hr',
+	'zh-grammar-ja',
+	'zh-grammar-ko',
 	'ja-grammar',
+	'ja-grammar-de',
+	'ja-grammar-hr',
+	'ja-grammar-zh',
+	'ja-grammar-ko',
 	'de-grammar-hr',
 	'de-grammar-en',
 	'ru-grammar',
@@ -105,11 +113,30 @@ export const PROJECT_PACKS = [
 	'pt-decks',
 	'ko-grammar',
 	'ko-grammar-de',
+	'ko-grammar-hr',
+	'ko-grammar-ja',
+	'ko-grammar-zh',
 	'ms-decks',
 	'ko-decks',
 	'ko-course',
 	'es-grammar',
 	'es-grammar-de',
+	'es-grammar-hr',
+	'es-grammar-fr',
+	'es-grammar-it',
+	'es-grammar-pt',
+	'pt-grammar-hr',
+	'pt-grammar-es',
+	'pt-grammar-fr',
+	'pt-grammar-it',
+	'fr-grammar-hr',
+	'fr-grammar-es',
+	'fr-grammar-it',
+	'fr-grammar-pt',
+	'it-grammar-hr',
+	'it-grammar-es',
+	'it-grammar-fr',
+	'it-grammar-pt',
 	'es-decks',
 	'ja-lemma',
 	'zh-course',
@@ -203,6 +230,30 @@ export const PROJECT_PACKS = [
 	'qinqin-extras',
 	'en-grammar-de',
 	'en-grammar-hr',
+	'ru-grammar-hr',
+	'lt-grammar-de',
+	'lt-grammar-hr',
+	'ms-grammar-de',
+	'ms-grammar-hr',
+	'de-grammar-ru',
+	'de-grammar-es',
+	'de-grammar-it',
+	'en-grammar-es',
+	'en-grammar-zh',
+	'en-grammar-ja',
+	'ru-grammar-zh',
+	'ru-grammar-lt',
+	'ms-grammar-zh',
+	'en-grammar-ko',
+	'de-grammar-fr',
+	'en-grammar-pt',
+	'de-grammar-pt',
+	'de-grammar-zh',
+	'en-grammar-ru',
+	'en-grammar-fr',
+	'en-grammar-it',
+	'de-grammar-ja',
+	'de-grammar-ko',
 	'en-decks',
 	'en-course'
 ];
@@ -561,7 +612,10 @@ export const RUSSIAN_PACKS = {
 	'ru-exam-a2': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'ru-collocations': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'ru-exam-b1': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
-	'ru-exam-b2': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' }
+	'ru-exam-b2': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'ru-grammar-hr': { kind: 'project', gloss: 'hr', licence: 'CC BY-SA 4.0' },
+	'ru-grammar-zh': { kind: 'project', gloss: 'zh', licence: 'CC BY-SA 4.0' },
+	'ru-grammar-lt': { kind: 'project', gloss: 'lt', licence: 'CC BY-SA 4.0' }
 };
 
 /** A licence written as SPDX or in words compares alike: "CC-BY-SA-4.0" and "CC BY-SA 4.0". */
@@ -618,6 +672,10 @@ export const PORTUGUESE_PACKS = {
 	'pt-lemma': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'pt-grammar': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'pt-grammar-de': { kind: 'project', gloss: 'de', licence: 'CC BY-SA 4.0' },
+	'pt-grammar-hr': { kind: 'project', gloss: 'hr', licence: 'CC BY-SA 4.0' },
+	'pt-grammar-es': { kind: 'project', gloss: 'es', licence: 'CC BY-SA 4.0' },
+	'pt-grammar-fr': { kind: 'project', gloss: 'fr', licence: 'CC BY-SA 4.0' },
+	'pt-grammar-it': { kind: 'project', gloss: 'it', licence: 'CC BY-SA 4.0' },
 	'pt-course': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'pt-travel': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'pt-phrasebook': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
@@ -645,6 +703,10 @@ export const SPANISH_PACKS = {
 	'es-sentences-tatoeba-de': { kind: 'sentences', gloss: 'de', licence: 'CC BY 2.0 FR' },
 	'es-grammar': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'es-grammar-de': { kind: 'project', gloss: 'de', licence: 'CC BY-SA 4.0' },
+	'es-grammar-hr': { kind: 'project', gloss: 'hr', licence: 'CC BY-SA 4.0' },
+	'es-grammar-fr': { kind: 'project', gloss: 'fr', licence: 'CC BY-SA 4.0' },
+	'es-grammar-it': { kind: 'project', gloss: 'it', licence: 'CC BY-SA 4.0' },
+	'es-grammar-pt': { kind: 'project', gloss: 'pt', licence: 'CC BY-SA 4.0' },
 	'es-decks': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'es-course': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'es-travel': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
@@ -672,7 +734,10 @@ export const MALAY_PACKS = {
 	'ms-culture': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'ms-en-ai': { kind: 'meanings', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'ms-sentences-tatoeba-en': { kind: 'sentences', gloss: 'en', licence: 'CC BY 2.0 FR' },
-	'ms-sayings': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' }
+	'ms-sayings': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'ms-grammar-de': { kind: 'project', gloss: 'de', licence: 'CC BY-SA 4.0' },
+	'ms-grammar-hr': { kind: 'project', gloss: 'hr', licence: 'CC BY-SA 4.0' },
+	'ms-grammar-zh': { kind: 'project', gloss: 'zh', licence: 'CC BY-SA 4.0' }
 };
 
 // ---- Rule o: the Korean packs (#209, Korean plan K0) ----
@@ -699,6 +764,9 @@ export const KOREAN_PACKS = {
 	'ko-lemma': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'ko-grammar': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'ko-grammar-de': { kind: 'project', gloss: 'de', licence: 'CC BY-SA 4.0' },
+	'ko-grammar-hr': { kind: 'project', gloss: 'hr', licence: 'CC BY-SA 4.0' },
+	'ko-grammar-ja': { kind: 'project', gloss: 'ja', licence: 'CC BY-SA 4.0' },
+	'ko-grammar-zh': { kind: 'project', gloss: 'zh', licence: 'CC BY-SA 4.0' },
 	'ko-course': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'ko-travel': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'ko-phrasebook': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
@@ -737,7 +805,9 @@ export const LITHUANIAN_PACKS = {
 	'lt-phrasebook': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'lt-culture': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'lt-sayings': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
-	'lt-collocations': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' }
+	'lt-collocations': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'lt-grammar-de': { kind: 'project', gloss: 'de', licence: 'CC BY-SA 4.0' },
+	'lt-grammar-hr': { kind: 'project', gloss: 'hr', licence: 'CC BY-SA 4.0' }
 };
 
 // ---- Rule s: the English packs (English plan) ----
@@ -770,7 +840,15 @@ export const ENGLISH_PACKS = {
 	'en-phrasebook': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'en-collocations': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'en-exam-b1': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
-	'en-exam-b2': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' }
+	'en-exam-b2': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'en-grammar-es': { kind: 'project', gloss: 'es', licence: 'CC BY-SA 4.0' },
+	'en-grammar-zh': { kind: 'project', gloss: 'zh', licence: 'CC BY-SA 4.0' },
+	'en-grammar-ja': { kind: 'project', gloss: 'ja', licence: 'CC BY-SA 4.0' },
+	'en-grammar-ko': { kind: 'project', gloss: 'ko', licence: 'CC BY-SA 4.0' },
+	'en-grammar-pt': { kind: 'project', gloss: 'pt', licence: 'CC BY-SA 4.0' },
+	'en-grammar-ru': { kind: 'project', gloss: 'ru', licence: 'CC BY-SA 4.0' },
+	'en-grammar-fr': { kind: 'project', gloss: 'fr', licence: 'CC BY-SA 4.0' },
+	'en-grammar-it': { kind: 'project', gloss: 'it', licence: 'CC BY-SA 4.0' }
 };
 
 // ---- Rule t: the French packs ----
@@ -790,6 +868,10 @@ export const FRENCH_PACKS = {
 	'fr-sentences-tatoeba-de': { kind: 'sentences', gloss: 'de', licence: 'CC BY 2.0 FR' },
 	'fr-grammar': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'fr-grammar-de': { kind: 'project', gloss: 'de', licence: 'CC BY-SA 4.0' },
+	'fr-grammar-hr': { kind: 'project', gloss: 'hr', licence: 'CC BY-SA 4.0' },
+	'fr-grammar-es': { kind: 'project', gloss: 'es', licence: 'CC BY-SA 4.0' },
+	'fr-grammar-it': { kind: 'project', gloss: 'it', licence: 'CC BY-SA 4.0' },
+	'fr-grammar-pt': { kind: 'project', gloss: 'pt', licence: 'CC BY-SA 4.0' },
 	'fr-decks': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'fr-course': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'fr-exam-a1': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
@@ -814,6 +896,10 @@ export const ITALIAN_PACKS = {
 	'it-sentences-tatoeba-de': { kind: 'sentences', gloss: 'de', licence: 'CC BY 2.0 FR' },
 	'it-grammar': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'it-grammar-de': { kind: 'project', gloss: 'de', licence: 'CC BY-SA 4.0' },
+	'it-grammar-hr': { kind: 'project', gloss: 'hr', licence: 'CC BY-SA 4.0' },
+	'it-grammar-es': { kind: 'project', gloss: 'es', licence: 'CC BY-SA 4.0' },
+	'it-grammar-fr': { kind: 'project', gloss: 'fr', licence: 'CC BY-SA 4.0' },
+	'it-grammar-pt': { kind: 'project', gloss: 'pt', licence: 'CC BY-SA 4.0' },
 	'it-decks': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'it-course': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'it-exam-a1': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },

@@ -1,0 +1,1695 @@
+{
+  "level": {
+    "id": "a1"
+  },
+  "rows": [
+    {
+      "row": 21,
+      "label": "in, on, at: 때를 나타내는 말",
+      "lesson": {
+        "id": "a1-prepositions-time",
+        "level": "a1",
+        "title": "시간 전치사: at, on, in",
+        "summary": "시각에는 at(at eight), 요일과 날짜에는 on(on Monday, on 3 May), 달, 해, 계절, 하루의 때에는 in(in July, in 2024, in the morning)을 써요. next, last, this, every, today, tomorrow 앞에는 전치사를 쓰지 않아요.",
+        "pattern": [
+          "at + 시각, at night, at the weekend, at Christmas",
+          "on + 요일이나 날짜: on Monday, on 3 May, on Christmas Day",
+          "in + 달, 해, 계절, 하루의 때: in July, in 2024, in the morning"
+        ],
+        "body": [
+          "한국어에서는 ‘여덟 시에’, ‘월요일에’, ‘7월에’처럼 시간 뒤에 조사 ‘에’ 하나만 붙이면 돼요. 영어에서는 이 자리에 전치사 세 개를 나눠 쓰고, 전치사는 시간 표현의 앞에 와요. at은 정확한 한 시점, 특히 시각 앞에 써요: at eight o'clock(여덟 시에), at half past six(여섯 시 반에). 또 at night(밤에), at the weekend(주말에), at Christmas(크리스마스에, 크리스마스 무렵에)라고 해요. at the weekend는 영국식이고, 미국 영어에서는 on the weekend라고 해요. 영화에서 자주 들을 거예요. on은 특정한 요일이나 날짜 앞에 써요: on Monday(월요일에), on Friday evening(금요일 저녁에), on 3 May(5월 3일에), on Christmas Day(크리스마스 당일에), on my birthday(내 생일에).",
+          "in은 더 긴 기간, 곧 달, 해, 계절, 세기 앞에 써요: in July(7월에), in 2024(2024년에), in summer 또는 in the summer(여름에). 하루의 때에도 in을 써요: in the morning(아침에, 오전에), in the afternoon(오후에), in the evening(저녁에). 여기서 at the morning이나 on the morning이라고 하기 쉬운데, in the morning이 맞아요. 다만 밤은 예외라서 at night라고 해요. 연도 앞에도 전치사가 꼭 필요해요. ‘2024년에’는 in 2024라고 해요.",
+          "next(다음), last(지난), this(이번), every(매) 앞과 today(오늘), tomorrow(내일), yesterday(어제) 앞에는 전치사를 쓰지 않아요: next summer(내년 여름에), last week(지난주에), this morning(오늘 아침에), every Sunday(일요일마다). 한국어로는 ‘다음 주 월요일에’처럼 ‘에’를 붙이니까 on next Monday라고 하기 쉽지만, next Monday만 맞아요. see you tomorrow(내일 봐요)도 at이나 on 없이 말해요. 헷갈리면 이렇게 생각해 보세요: 시각은 at, 요일과 날짜는 on, 그보다 긴 기간과 하루의 때는 in이에요."
+        ],
+        "examples": [
+          {
+            "id": "a1-prepositions-time-1",
+            "text": "The film starts at eight o'clock.",
+            "translation": "영화는 여덟 시에 시작해요.",
+            "focus": "at eight",
+            "distractors": [
+              "in eight",
+              "on eight"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-prepositions-time-2",
+            "text": "We usually visit my grandparents at the weekend.",
+            "translation": "우리는 주말에 보통 조부모님 댁에 가요.",
+            "focus": "at the weekend",
+            "distractors": [
+              "in the weekend",
+              "on weekend"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-prepositions-time-3",
+            "text": "My birthday is on 3 May.",
+            "translation": "제 생일은 5월 3일이에요.",
+            "focus": "on 3 May",
+            "distractors": [
+              "in 3 May",
+              "at 3 May"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-prepositions-time-4",
+            "text": "I'll see you on Monday.",
+            "translation": "월요일에 봐요.",
+            "focus": "on Monday",
+            "distractors": [
+              "in Monday",
+              "at Monday"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-prepositions-time-5",
+            "text": "It's very cold here in January.",
+            "translation": "여기는 1월에 아주 추워요.",
+            "focus": "in January",
+            "distractors": [
+              "on January",
+              "at January"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-prepositions-time-6",
+            "text": "I always drink a coffee in the morning.",
+            "translation": "저는 아침에 항상 커피를 한 잔 마셔요.",
+            "focus": "in the morning",
+            "distractors": [
+              "on the morning",
+              "at the morning"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-prepositions-time-7",
+            "text": "I don't like walking home alone at night.",
+            "translation": "저는 밤에 혼자 걸어서 집에 가는 걸 좋아하지 않아요.",
+            "focus": "at night",
+            "distractors": [
+              "in night",
+              "on night"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-prepositions-time-8",
+            "text": "We're going to Italy next summer.",
+            "translation": "우리는 내년 여름에 이탈리아에 가요.",
+            "focus": "next summer",
+            "distractors": [
+              "in next summer",
+              "on next summer"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "at",
+          "on",
+          "in",
+          "weekend",
+          "night",
+          "morning",
+          "next"
+        ]
+      }
+    },
+    {
+      "row": 22,
+      "label": "숫자, 날짜, 시각",
+      "lesson": {
+        "id": "a1-numbers-time",
+        "level": "a1",
+        "title": "숫자, 날짜, 시각: the third of May, half past two",
+        "summary": "서수는 대부분 -th로 끝나지만 first, second, third는 달라요. 영국식 날짜는 3 May라고 쓰고 the third of May라고 읽으며, 03/05는 5월 3일이에요. 시각은 half past two(두 시 반), quarter to six, ten past nine, 수는 two hundred and fifty, 연도는 nineteen ninety-nine처럼 말해요.",
+        "pattern": [
+          "서수: first, second, third, fourth ... twenty-first, twenty-second",
+          "날짜: 3 May, 읽기는 the third of May; 시각: ten past nine, half past two, quarter to six",
+          "수: two hundred and fifty; 연도: nineteen ninety-nine, twenty twenty-four"
+        ],
+        "body": [
+          "기수(cardinal numbers, 개수를 세는 수) one, two, three ... twenty, twenty-one은 이미 알고 있을 거예요. 21부터 99까지는 한국어 ‘이십일’처럼 십의 자리를 먼저 말하고 하이픈(-)으로 이어요: twenty-one(21), ninety-nine(99). 영국 영어에서는 큰 수에서 hundred 뒤에 and를 넣어요: two hundred and fifty(250), three thousand four hundred and twelve(3412). 서수(ordinal numbers, 순서를 나타내는 수)는 대부분 -th를 붙여 만들어요: fourth(넷째), seventh, tenth, twentieth. first(첫째), second(둘째), third(셋째)는 불규칙하고, 다른 수와 합쳐도 마찬가지예요: twenty-first(스물한째), thirty-second, forty-third. 건물의 층도 서수로 말해요: on the third floor. 영국에서는 땅과 같은 높이의 층을 ground floor라고 하고 그 위층부터 first floor로 세기 때문에, the third floor는 한국식으로 4층이에요. 미국 영어에서는 한국처럼 땅과 같은 높이의 층이 first floor라서 the third floor가 3층이에요.",
+          "영국에서는 날짜를 보통 3 May나 3rd May라고 쓰고, the third of May 또는 May the third라고 읽어요. 숫자로 쓸 때는 일, 월, 연 순서예요. 한국어의 연, 월, 일 순서와 반대라서 03/05는 5월 3일이에요. 미국 영어에서는 월이 먼저 와서 03/05가 3월 5일이니, 미국 서류를 볼 때는 조심하세요. 연도는 두 자리씩 끊어 읽어요: 1999는 nineteen ninety-nine, 1984는 nineteen eighty-four, 2024는 twenty twenty-four예요. 2000년부터 2009년까지는 two thousand, two thousand and five처럼 말해요.",
+          "정각을 말할 때는 o'clock을 써요: at five o'clock(다섯 시에). 정각이 지난 분은 past(지나서)로, 정각 전의 분은 to(전)로 말해요: ten past nine(아홉 시 십 분), quarter past four(네 시 십오 분), quarter to six(여섯 시 십오 분 전), twenty to eight(여덟 시 이십 분 전). quarter는 15분이에요. 30분은 half past로 말하고, 한국어 ‘두 시 반’처럼 지난 시각을 기준으로 해요: half past two(두 시 반). 영국에서는 줄여서 half two라고도 하는데, 이것도 2시 30분이에요. 기차 시간표나 디지털시계는 숫자 그대로 읽어요: 14.30은 fourteen thirty예요."
+        ],
+        "examples": [
+          {
+            "id": "a1-numbers-time-1",
+            "text": "The train leaves at half past two.",
+            "translation": "기차는 두 시 반에 떠나요.",
+            "focus": "half past",
+            "distractors": [
+              "half to",
+              "half before"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-numbers-time-2",
+            "text": "It's quarter to six.",
+            "translation": "여섯 시 십오 분 전이에요.",
+            "focus": "quarter to",
+            "distractors": [
+              "quarter before",
+              "a quarter for"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-numbers-time-3",
+            "text": "The meeting is at ten past nine.",
+            "translation": "회의는 아홉 시 십 분에 있어요.",
+            "focus": "ten past nine",
+            "distractors": [
+              "ten over nine",
+              "nine and ten"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-numbers-time-4",
+            "text": "The shop closes at five o'clock.",
+            "translation": "가게는 다섯 시에 문을 닫아요.",
+            "focus": "o'clock",
+            "distractors": [
+              "hours",
+              "clock",
+              "o'clocks"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-numbers-time-5",
+            "text": "My flat is on the third floor.",
+            "translation": "저희 집은 4층이에요(영국에서는 1층이 ground floor라서 4층을 the third floor라고 해요).",
+            "focus": "third",
+            "distractors": [
+              "three",
+              "threeth",
+              "thirdth"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-numbers-time-6",
+            "text": "Her birthday is on the twenty-first of June.",
+            "translation": "그녀의 생일은 6월 21일이에요.",
+            "focus": "twenty-first",
+            "distractors": [
+              "twenty-one",
+              "twenty-oneth",
+              "twenty-firsth"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-numbers-time-7",
+            "text": "The tickets cost two hundred and fifty pounds.",
+            "translation": "표는 250파운드예요.",
+            "focus": "hundred and fifty",
+            "distractors": [
+              "hundreds and fifty",
+              "hundreds fifty"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-numbers-time-8",
+            "text": "In Britain, 03/05 is the third of May.",
+            "translation": "영국에서는 03/05가 5월 3일이에요.",
+            "focus": "third of May",
+            "distractors": [
+              "fifth of March",
+              "third of March"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "hundred",
+          "first",
+          "third",
+          "half",
+          "past",
+          "quarter",
+          "o'clock"
+        ]
+      }
+    },
+    {
+      "row": 23,
+      "label": "셀 수 있는 명사와 셀 수 없는 명사",
+      "lesson": {
+        "id": "a1-countable",
+        "level": "a1",
+        "title": "셀 수 있는 명사와 셀 수 없는 명사: an advice가 아니라 some advice",
+        "summary": "셀 수 있는 명사는 a를 붙이고 복수형이 있어요(a chair, two chairs). water, money, information, advice, news, furniture, luggage, homework, bread 같은 셀 수 없는 명사는 a도 복수형도 없어요: some advice, a piece of advice. news는 단수 동사와 함께 써요.",
+        "pattern": [
+          "셀 수 있음: a chair, two chairs; 셀 수 없음: water, some information (an information, informations는 틀림)",
+          "양: a piece of advice, a cup of tea, a bottle of water",
+          "news + 단수: The news is good."
+        ],
+        "body": [
+          "영어 명사는 셀 수 있는 명사(countable)와 셀 수 없는 명사(uncountable)로 나뉘어요. coffee처럼 둘 다 되는 말도 있어요(coffee는 음료로서의 커피, a coffee는 커피 한 잔). 한국어는 복수를 꼭 표시하지 않고 ‘-들’도 자주 빼지만, 영어의 셀 수 있는 명사는 하나일 때 a나 an, 둘 이상일 때 복수형을 반드시 써야 해요: a chair(의자 하나), two chairs(의자 두 개), an apple, three apples. 셀 수 없는 명사는 물질, 액체, 추상적인 것처럼 하나하나 세지 않는 것을 나타내요: water(물), money(돈), music(음악), milk. 이런 명사에는 a를 붙이지 않고 복수형도 없으며, 동사는 단수형을 써요: The water is cold(물이 차가워요). 앞에는 some(약간, 조금), a lot of(많은) 같은 말이 오거나 아무것도 오지 않아요.",
+          "어려운 것은 한국어로는 셀 수 있을 것 같은데 영어에서는 셀 수 없는 말이에요. 가장 중요한 것은 information(정보), advice(조언, 충고), news(소식, 뉴스), furniture(가구), homework(숙제), bread(빵), work(일), travel(여행, 여행하는 것)이에요(한 번의 여행은 a trip이나 a journey라고 하고, a travel이라고 하지 않아요). 그래서 some information(정보 몇 가지)이라고 하고 an information이나 informations라고 하지 않아요. some good advice(좋은 조언 몇 가지), some new furniture(새 가구)도 마찬가지이고, an advice, advices, furnitures는 틀려요. 숙제가 많아도 단수예요: a lot of homework. 가게에서 빵을 하나 살 때도 a bread가 아니라 a loaf of bread(빵 한 덩이)나 그냥 some bread라고 해요. luggage(짐, 수하물)도 복수형이 없어요. 짐 하나하나는 pieces of luggage나 bags라고 하고, luggages라고 하지 않아요.",
+          "하나의 양을 세고 싶으면 앞에 셀 수 있는 말을 붙여요: a piece of advice(조언 한마디), a piece of information(정보 하나), a piece of furniture(가구 한 점), a cup of tea(차 한 잔), a glass of water(물 한 잔), a bottle of milk(우유 한 병). 한국어의 ‘한 잔’, ‘한 병’ 같은 단위 명사와 비슷하다고 생각하면 쉬워요. 특히 news를 조심하세요. -s로 끝나지만 단수이고 셀 수 없는 명사예요. The news is good(좋은 소식이에요), The news isn't good이라고 하고, The news are라고 하지 않아요. 짐도 단수예요: My luggage is heavy(제 짐이 무거워요)."
+        ],
+        "examples": [
+          {
+            "id": "a1-countable-1",
+            "text": "Can you give me some information about the trains?",
+            "translation": "기차에 대한 정보를 좀 알려 주실 수 있어요?",
+            "focus": "some information",
+            "distractors": [
+              "an information",
+              "some informations"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-countable-2",
+            "text": "My dad gave me a good piece of advice.",
+            "translation": "아빠가 저한테 좋은 조언을 하나 해 주셨어요.",
+            "focus": "piece of advice",
+            "distractors": [
+              "advice",
+              "advices"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-countable-3",
+            "text": "I'm afraid the news isn't good.",
+            "translation": "안타깝지만 소식이 좋지 않아요.",
+            "focus": "news isn't",
+            "distractors": [
+              "news aren't",
+              "newses aren't"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-countable-4",
+            "text": "We need some new furniture for the living room.",
+            "translation": "거실에 놓을 새 가구가 필요해요.",
+            "focus": "some new furniture",
+            "distractors": [
+              "a new furniture",
+              "some new furnitures"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-countable-5",
+            "text": "My luggage is very heavy.",
+            "translation": "제 짐이 아주 무거워요.",
+            "focus": "luggage is",
+            "distractors": [
+              "luggages are",
+              "luggage are"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-countable-6",
+            "text": "Can you get some bread on the way home?",
+            "translation": "집에 오는 길에 빵 좀 사 올 수 있어?",
+            "focus": "some bread",
+            "distractors": [
+              "a bread",
+              "some breads"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-countable-7",
+            "text": "We've got a lot of homework this week.",
+            "translation": "우리는 이번 주에 숙제가 많아요.",
+            "focus": "homework",
+            "distractors": [
+              "homeworks",
+              "a homework"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-countable-8",
+            "text": "There are three chairs in the kitchen.",
+            "translation": "부엌에 의자가 세 개 있어요.",
+            "focus": "chairs",
+            "distractors": [
+              "chair",
+              "chair's"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "information",
+          "advice",
+          "news",
+          "furniture",
+          "luggage",
+          "homework",
+          "bread",
+          "piece"
+        ]
+      }
+    },
+    {
+      "row": 24,
+      "label": "some과 any",
+      "lesson": {
+        "id": "a1-some-any",
+        "level": "a1",
+        "title": "some과 any: I've got some eggs, I haven't got any milk",
+        "summary": "some은 긍정문에, any는 부정문과 의문문에 써요: I've got some eggs, I haven't got any milk, Have you got any brothers? 권유나 부탁을 할 때는 의문문에서도 some을 써요: Would you like some tea? 둘 다 복수 명사와 셀 수 없는 명사 앞에 와요.",
+        "pattern": [
+          "긍정문: some + 복수나 셀 수 없는 명사: I've got some eggs. There's some cheese.",
+          "부정문과 의문문: any: I haven't got any milk. Have you got any brothers?",
+          "권유와 부탁: some: Would you like some tea? Can I have some water?"
+        ],
+        "body": [
+          "some과 any는 복수 명사나 셀 수 없는 명사 앞에 와서 정해지지 않은 양, 곧 ‘조금, 몇 개, 약간’을 나타내요. 한국어에서는 ‘냉장고에 달걀 있어요’처럼 이런 말을 보통 빼지만, 영어에서는 대개 some이나 any를 넣어요. 긍정문에는 some을 써요: I've got some eggs(달걀이 몇 개 있어요), There's some cheese on the table(식탁 위에 치즈가 있어요). 부정문과 의문문에는 any를 써요: I haven't got any milk(우유가 하나도 없어요), There aren't any shops(가게가 하나도 없어요), Have you got any brothers or sisters?(형제자매가 있어요?). 이 뜻으로는 셀 수 있는 명사의 단수 앞에 쓰지 않아요. 그때는 a가 필요해요: I've got a sister.",
+          "중요한 예외가 있어요. 권유나 부탁에서는 ‘네’라는 대답을 기대하거나 바라기 때문에 의문문에서도 some을 써요. Would you like some tea?(차 좀 드실래요?)는 권유이고, Can I have some water, please?(물 좀 주시겠어요?)는 부탁이에요. 여기서 any를 쓰면 ‘아니요’라는 대답을 예상하는 것처럼 들려요.",
+          "영어에서는 한 문장에 부정이 하나면 충분해요. ‘없다’의 뜻은 not + any에 들어 있어요: I haven't got any milk. no(하나도 없는)를 쓰면 동사는 긍정형을 써요: There's no sugar in my coffee(제 커피에는 설탕이 안 들어 있어요). I haven't got no milk는 부정이 두 번 들어가서 틀려요. none(하나도 없음)은 뒤에 명사 없이 혼자 써요: Have you got any milk? No, none at all. no와 none은 나중에 수량 표현을 다루는 과에서 더 배워요."
+        ],
+        "examples": [
+          {
+            "id": "a1-some-any-1",
+            "text": "I've got some eggs in the fridge.",
+            "translation": "냉장고에 달걀이 몇 개 있어요.",
+            "focus": "some",
+            "distractors": [
+              "any",
+              "a"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-some-any-2",
+            "text": "I haven't got any milk.",
+            "translation": "우유가 하나도 없어요.",
+            "focus": "any",
+            "distractors": [
+              "some",
+              "no"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-some-any-3",
+            "text": "Have you got any brothers or sisters?",
+            "translation": "형제자매가 있어요?",
+            "focus": "any",
+            "distractors": [
+              "a",
+              "one"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-some-any-4",
+            "text": "There aren't any shops in our village.",
+            "translation": "우리 마을에는 가게가 하나도 없어요.",
+            "focus": "any",
+            "distractors": [
+              "some",
+              "no"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-some-any-5",
+            "text": "There's some cheese on the table.",
+            "translation": "식탁 위에 치즈가 있어요.",
+            "focus": "some",
+            "distractors": [
+              "any",
+              "many"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-some-any-6",
+            "text": "Would you like some tea?",
+            "translation": "차 좀 드실래요?",
+            "focus": "some",
+            "distractors": [
+              "many",
+              "an"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-some-any-7",
+            "text": "Can I have some water, please?",
+            "translation": "물 좀 주시겠어요?",
+            "focus": "some",
+            "distractors": [
+              "an",
+              "many"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-some-any-8",
+            "text": "There's no sugar in my coffee.",
+            "translation": "제 커피에는 설탕이 안 들어 있어요.",
+            "focus": "no",
+            "distractors": [
+              "not",
+              "none"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "some",
+          "any",
+          "no",
+          "none"
+        ]
+      }
+    },
+    {
+      "row": 25,
+      "label": "much, many, a lot of",
+      "lesson": {
+        "id": "a1-much-many",
+        "level": "a1",
+        "title": "수량 표현: much, many, a lot of",
+        "summary": "many는 복수 명사 앞에, much는 셀 수 없는 명사 앞에 쓰고, 둘 다 주로 의문문과 부정문에 써요: How many children? I don't drink much coffee. 긍정문에서는 a lot of나 lots of를 써요: We've got a lot of time. a lot은 혼자서도 써요: I like it a lot.",
+        "pattern": [
+          "many + 복수, much + 셀 수 없는 명사: How many children? How much money? not many people, not much coffee",
+          "긍정문: a lot of / lots of + 복수나 셀 수 없는 명사: We've got a lot of time.",
+          "명사 없이 문장 끝에: I like it a lot."
+        ],
+        "body": [
+          "한국어의 ‘많다’, ‘많은’에 해당하는 말이 영어에는 세 가지 있어요. many(많은)는 셀 수 있는 명사의 복수형 앞에 써요: many people(많은 사람), many children. much(많은)는 셀 수 없는 명사 앞에 써요: much time(많은 시간), much money. 양을 물을 때는 정해진 형태가 있어요: How many children have they got?(그 사람들은 아이가 몇 명이에요?), How much money do you need?(돈이 얼마나 필요해요?). How much로 값도 물어요: How much is it?(이거 얼마예요?).",
+          "much와 many는 주로 의문문과 부정문에 써요: I don't drink much coffee(저는 커피를 많이 안 마셔요), There aren't many people here(여기 사람이 많지 않아요). 긍정문에서 특히 much는 딱딱하거나 틀리게 들려요. 그래서 긍정문에서는 a lot of나 조금 더 편한 말인 lots of(많은)를 쓰고, 복수 명사와 셀 수 없는 명사 앞에 똑같이 써요: We've got a lot of time(시간이 많아요)이라고 하고, We've got much time이라고 하지 않아요. She's got lots of friends(그녀는 친구가 많아요)도 마찬가지예요. of를 빠뜨리지 마세요: a lot coffee가 아니라 a lot of coffee예요.",
+          "명사 없이 a lot만 쓸 수도 있는데, 보통 문장 끝에 와요: I like this song a lot(저는 이 노래가 정말 좋아요). 이때 ‘아주, 정말’을 very로 옮기면 안 돼요. I very like it은 틀리고, I like it very much는 맞아요. too much와 too many는 ‘너무 많은’이라는 뜻이에요: too much sugar(너무 많은 설탕), too many sweets(너무 많은 사탕). 이것은 나중 과에서 더 배워요."
+        ],
+        "examples": [
+          {
+            "id": "a1-much-many-1",
+            "text": "How many children have they got?",
+            "translation": "그 사람들은 아이가 몇 명이에요?",
+            "focus": "many",
+            "distractors": [
+              "much",
+              "lot"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-much-many-2",
+            "text": "How much money do you need?",
+            "translation": "돈이 얼마나 필요해요?",
+            "focus": "much",
+            "distractors": [
+              "many",
+              "lot"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-much-many-3",
+            "text": "We've got a lot of time.",
+            "translation": "우리는 시간이 많아요.",
+            "focus": "a lot of",
+            "distractors": [
+              "much",
+              "many"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-much-many-4",
+            "text": "I don't drink much coffee.",
+            "translation": "저는 커피를 많이 마시지 않아요.",
+            "focus": "much",
+            "distractors": [
+              "many",
+              "a lot"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-much-many-5",
+            "text": "There aren't many people here today.",
+            "translation": "오늘은 여기 사람이 많지 않아요.",
+            "focus": "many",
+            "distractors": [
+              "much",
+              "a lot"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-much-many-6",
+            "text": "She's got lots of friends in London.",
+            "translation": "그녀는 런던에 친구가 많아요.",
+            "focus": "lots of",
+            "distractors": [
+              "much",
+              "lot of"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-much-many-7",
+            "text": "I like this song a lot.",
+            "translation": "저는 이 노래가 정말 좋아요.",
+            "focus": "a lot",
+            "distractors": [
+              "much",
+              "very"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-much-many-8",
+            "text": "Don't eat too many sweets.",
+            "translation": "사탕 너무 많이 먹지 마.",
+            "focus": "too many",
+            "distractors": [
+              "too much",
+              "to many"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "much",
+          "many",
+          "lot"
+        ]
+      }
+    },
+    {
+      "row": 26,
+      "label": "I like와 I would like",
+      "lesson": {
+        "id": "a1-like-would-like",
+        "level": "a1",
+        "title": "좋아하는 것과 원하는 것: I like swimming, I'd like a coffee",
+        "summary": "like, love, hate, enjoy + -ing로 평소에 무엇을 좋아하거나 싫어하는지 말해요: I like swimming. would like, 줄여서 I'd like로는 지금 원하는 것을 말해요: I'd like a coffee, I'd like to go. Would you like...?는 권유이고, Do you like...?는 취향을 물어요.",
+        "pattern": [
+          "평소: like, love, hate, enjoy + -ing나 명사: I like swimming. Do you like football?",
+          "지금 원하는 것: would like (I'd like) + 명사나 to + 동사: I'd like a coffee. I'd like to go.",
+          "권유: Would you like a biscuit?"
+        ],
+        "body": [
+          "like(좋아하다), love(아주 좋아하다), hate(아주 싫어하다), enjoy(즐기다)로 평소에 늘 즐겨 하거나 싫어하는 일을 말해요. 뒤에는 명사나 -ing가 붙은 동사(동명사)가 와요: I like football(저는 축구를 좋아해요), I like swimming(저는 수영하는 걸 좋아해요), My brother hates getting up early(제 남동생은 일찍 일어나는 걸 아주 싫어해요). like, love, hate 뒤에는 to + 동사(to부정사)도 쓸 수 있지만(I like to swim), enjoy 뒤에는 -ing만 와요: We enjoy cooking(우리는 요리하는 걸 즐겨요)이라고 하고, enjoy to cook은 틀려요. 한국어 ‘수영하는 걸 좋아해요’의 ‘-는 것’ 자리에 -ing가 온다고 생각하면 쉬워요.",
+          "would like는 보통 I'd like로 줄여 말하고, 공손하게 ‘-하고 싶어요’, ‘-주세요’라는 뜻이에요. 평소의 취향이 아니라 바로 지금 원하는 것을 말해요. 뒤에는 명사나 to + 동사원형이 와요: I'd like a coffee, please(커피 한 잔 주세요), I'd like to go home(집에 가고 싶어요). 그래서 카페에서 I like a coffee라고 하면 안 돼요. 그건 ‘저는 평소에 커피를 좋아해요’라는 뜻에 가까워요. I want도 쓸 수 있지만 너무 직접적으로 들릴 때가 많아요.",
+          "의문문에서도 이 차이가 중요해요. Do you like football?(축구 좋아해요?)은 취향을 묻는 말이고, 대답은 Yes, I do나 No, I don't예요. Would you like a biscuit?(비스킷 드실래요?)은 권유이고, 대답은 Yes, please나 No, thank you예요. 한국어로 ‘드실래요?’, ‘-ㄹ래요?’처럼 권하는 말은 Would you like로, ‘좋아해요?’처럼 취향을 묻는 말은 Do you like로 옮겨요. 커피를 권할 때 Do you like a coffee?라고 하면 안 되고 Would you like a coffee?라고 해야 해요."
+        ],
+        "examples": [
+          {
+            "id": "a1-like-would-like-1",
+            "text": "I like swimming in the sea.",
+            "translation": "저는 바다에서 수영하는 걸 좋아해요.",
+            "focus": "swimming",
+            "distractors": [
+              "swim",
+              "to swimming"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-like-would-like-2",
+            "text": "I'd like a coffee, please.",
+            "translation": "커피 한 잔 주세요.",
+            "focus": "I'd like",
+            "distractors": [
+              "I like",
+              "I'm like"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-like-would-like-3",
+            "text": "I'd like to go home now.",
+            "translation": "이제 집에 가고 싶어요.",
+            "focus": "to go",
+            "distractors": [
+              "go",
+              "going"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-like-would-like-4",
+            "text": "Would you like a biscuit?",
+            "translation": "비스킷 하나 드실래요?",
+            "focus": "Would you like",
+            "distractors": [
+              "Will you like",
+              "Are you like"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-like-would-like-5",
+            "text": "Do you like football?",
+            "translation": "축구 좋아해요?",
+            "focus": "Do you like",
+            "distractors": [
+              "Are you like",
+              "Like you"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-like-would-like-6",
+            "text": "My brother hates getting up early.",
+            "translation": "제 남동생은 일찍 일어나는 걸 아주 싫어해요.",
+            "focus": "getting",
+            "distractors": [
+              "get",
+              "to getting"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-like-would-like-7",
+            "text": "We really enjoy cooking together.",
+            "translation": "우리는 같이 요리하는 걸 정말 즐겨요.",
+            "focus": "cooking",
+            "distractors": [
+              "to cook",
+              "cook"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-like-would-like-8",
+            "text": "She loves reading in bed.",
+            "translation": "그녀는 침대에서 책 읽는 걸 아주 좋아해요.",
+            "focus": "reading",
+            "distractors": [
+              "read",
+              "reads"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "like",
+          "love",
+          "hate",
+          "enjoy",
+          "would"
+        ]
+      }
+    },
+    {
+      "row": 27,
+      "label": "be의 과거: was와 were",
+      "lesson": {
+        "id": "a1-past-be",
+        "level": "a1",
+        "title": "be동사의 과거형: was와 were",
+        "summary": "be동사의 과거형은 I, he, she, it에는 was, you, we, they에는 were예요. 부정은 wasn't, weren't예요. 의문문에서는 was나 were가 앞으로 나와요: Were you at home? Yes, I was. 그리고 there was, there were와 Where were you born?도 배워요.",
+        "pattern": [
+          "I, he, she, it was / wasn't; you, we, they were / weren't",
+          "의문문: Were you at home? Yes, I was. / No, I wasn't.",
+          "there was + 단수, there were + 복수; Where were you born? I was born in Leeds."
+        ],
+        "body": [
+          "be동사(이다, 있다)는 과거 시제인 past simple(단순과거)에서 두 가지 형태가 있어요. I, he, she, it에는 was, you, we, they에는 were를 써요: I was at home(저는 집에 있었어요), She was ill(그녀는 아팠어요), We were tired(우리는 피곤했어요), They were in London. 한국어에서는 ‘피곤했어요’, ‘아팠어요’처럼 형용사가 혼자 서술어가 되지만, 영어에서는 tired, ill 같은 형용사 앞에 be동사가 꼭 있어야 해요. We tired라고 하면 틀려요. 부정은 not을 붙이고, 말할 때는 거의 항상 줄여서 wasn't, weren't라고 해요: The shops weren't open(가게들이 문을 열지 않았어요), It wasn't my fault(제 잘못이 아니었어요).",
+          "의문문에서는 주어와 동사의 자리를 바꾸고, do는 필요 없어요: Were you at the party?(파티에 있었어요?), Was it expensive?(비쌌어요?). 짧은 대답에서는 was나 were를 다시 써요: Yes, I was. No, it wasn't. ‘-이 있었다’는 단수나 셀 수 없는 명사 앞에서는 there was, 복수 앞에서는 there were로 말해요: There was a problem(문제가 하나 있었어요), There were twenty people(사람이 스무 명 있었어요). 이때 It were처럼 it을 쓰면 틀려요.",
+          "‘태어나다’는 영어에서 be born으로 말하고, 태어난 것은 이미 지난 일이라서 과거형을 써요: I was born in Leeds(저는 리즈에서 태어났어요), Where were you born?(어디에서 태어났어요?). 한국어 ‘태어났어요’는 동사 하나라서 did를 써서 Where did you born?이라고 하기 쉬운데, 틀려요. 현재형으로 Where are you born?이라고 해도 안 돼요."
+        ],
+        "examples": [
+          {
+            "id": "a1-past-be-1",
+            "text": "I was at home yesterday.",
+            "translation": "저는 어제 집에 있었어요.",
+            "focus": "was",
+            "distractors": [
+              "were",
+              "am"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-past-be-2",
+            "text": "We were very tired after the trip.",
+            "translation": "우리는 여행을 다녀와서 아주 피곤했어요.",
+            "focus": "were",
+            "distractors": [
+              "was",
+              "been"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-past-be-3",
+            "text": "The shops weren't open on Sunday.",
+            "translation": "일요일에는 가게들이 문을 열지 않았어요.",
+            "focus": "weren't",
+            "distractors": [
+              "wasn't",
+              "not were"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-past-be-4",
+            "text": "Were you at the party last night? Yes, I was.",
+            "translation": "어젯밤에 파티에 있었어요? 네, 있었어요.",
+            "focus": "Were",
+            "distractors": [
+              "Was",
+              "Did"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-past-be-5",
+            "text": "There were twenty people at the meeting.",
+            "translation": "회의에 스무 명이 있었어요.",
+            "focus": "There were",
+            "distractors": [
+              "There was",
+              "It were"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-past-be-6",
+            "text": "Where were you born?",
+            "translation": "어디에서 태어났어요?",
+            "focus": "were you born",
+            "distractors": [
+              "did you born",
+              "are you born"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-past-be-7",
+            "text": "It wasn't my fault.",
+            "translation": "제 잘못이 아니었어요.",
+            "focus": "wasn't",
+            "distractors": [
+              "weren't",
+              "didn't"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "be",
+          "born",
+          "there"
+        ]
+      }
+    },
+    {
+      "row": 28,
+      "label": "과거 시제: I worked",
+      "lesson": {
+        "id": "a1-past-simple-regular",
+        "level": "a1",
+        "title": "규칙동사의 과거 시제: I worked",
+        "summary": "규칙동사의 과거형(past simple)은 모든 인칭에서 -ed로 끝나요: I worked, she lived, we stopped, they studied. 이미 끝난 과거의 때(yesterday, last week, in 2010, two days ago)와 함께 쓰고, 지난 일을 이야기할 때 쓰는 기본 시제예요.",
+        "pattern": [
+          "동사 + -ed, 모든 인칭: I worked, she worked, they worked",
+          "철자: live → lived, stop → stopped, study → studied, play → played",
+          "yesterday, last week, in 2010, two days ago와 함께: I worked late yesterday."
+        ],
+        "body": [
+          "past simple(단순과거)은 영어에서 지난 일을 말하는 기본 시제예요. 규칙동사에는 -ed를 붙이고, 모든 인칭에서 형태가 같아요: I worked(저는 일했어요), she worked, they worked. 현재 시제처럼 he, she, it에 -s를 붙이는 일은 없어요. 철자에는 몇 가지 규칙이 있어요. 동사가 -e로 끝나면 -d만 붙여요: live(살다)는 lived, move(이사하다)는 moved. 강세가 있는 모음 하나와 자음 하나로 끝나면 자음을 한 번 더 써요: stop(멈추다)은 stopped, plan(계획하다)은 planned. 영국 영어에서는 강세가 없는 모음 뒤의 l도 두 번 써요: travel(여행하다)은 travelled이고, 미국식은 traveled예요. 자음 + -y로 끝나면 -y를 -ied로 바꿔요: study(공부하다)는 studied. 모음 + -y로 끝나면 -y를 그대로 둬요: play(놀다, 경기하다)는 played.",
+          "past simple은 과거의 끝난 때에 일어난 일에 써요. 자주 함께 쓰는 말은 yesterday(어제), last week(지난주), last night(어젯밤), in 2010(2010년에), ago(전)예요: two days ago(이틀 전에), a year ago(1년 전에). ago는 한국어 ‘전’처럼 시간을 나타내는 말 뒤에 와요.",
+          "한국어 ‘-았/었-’이 늘 past simple이 되는 것은 아니에요. 예를 들어 ‘다 먹었어요’는 I've finished처럼 present perfect(현재완료, I have worked)로 말할 때가 많아요. 하지만 현재완료는 끝난 때를 나타내는 말과 함께 쓸 수 없어요. yesterday, last week, ago가 있으면 현재완료가 아니라 반드시 past simple을 써요: I worked late yesterday라고 하고, I have worked late yesterday는 틀려요. 이야기를 할 때도 문장마다 past simple을 써요: I phoned my mum and we talked for an hour(엄마한테 전화해서 한 시간 동안 이야기했어요). 현재완료를 언제 쓰는지는 나중 과에서 배워요."
+        ],
+        "examples": [
+          {
+            "id": "a1-past-simple-regular-1",
+            "text": "I worked late yesterday.",
+            "translation": "저는 어제 늦게까지 일했어요.",
+            "focus": "worked",
+            "distractors": [
+              "work",
+              "have worked"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-past-simple-regular-2",
+            "text": "We lived in Manchester for five years.",
+            "translation": "우리는 맨체스터에서 5년 동안 살았어요.",
+            "focus": "lived",
+            "distractors": [
+              "liveed",
+              "livd"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-past-simple-regular-3",
+            "text": "The bus stopped outside the station.",
+            "translation": "버스가 역 앞에 멈췄어요.",
+            "focus": "stopped",
+            "distractors": [
+              "stoped",
+              "stopt"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-past-simple-regular-4",
+            "text": "She studied French at university.",
+            "translation": "그녀는 대학에서 프랑스어를 공부했어요.",
+            "focus": "studied",
+            "distractors": [
+              "studyed",
+              "studed"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-past-simple-regular-5",
+            "text": "The children played in the garden all afternoon.",
+            "translation": "아이들은 오후 내내 정원에서 놀았어요.",
+            "focus": "played",
+            "distractors": [
+              "plaied",
+              "plaid"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-past-simple-regular-6",
+            "text": "My grandparents moved to Spain two years ago.",
+            "translation": "제 조부모님은 2년 전에 스페인으로 이사하셨어요.",
+            "focus": "moved",
+            "distractors": [
+              "have moved",
+              "move"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-past-simple-regular-7",
+            "text": "I phoned my mum last night and we talked for an hour.",
+            "translation": "어젯밤에 엄마한테 전화해서 한 시간 동안 이야기했어요.",
+            "focus": "talked",
+            "distractors": [
+              "have talked",
+              "talk"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "work",
+          "live",
+          "stop",
+          "study",
+          "play",
+          "ago",
+          "yesterday"
+        ]
+      }
+    },
+    {
+      "row": 29,
+      "label": "과거 시제: went, saw, did",
+      "lesson": {
+        "id": "a1-past-simple-irregular",
+        "level": "a1",
+        "title": "불규칙동사의 과거 시제: went, saw, did",
+        "summary": "자주 쓰는 동사 중에는 과거형이 불규칙한 것이 많아요: go/went, have/had, see/saw, do/did, make/made, get/got, come/came, take/took, say/said, buy/bought. 의문문과 부정문에서는 did나 didn't와 동사원형을 써요: Did you go? I didn't see her.",
+        "pattern": [
+          "불규칙: go → went, see → saw, buy → bought, take → took, say → said",
+          "의문문: Did + 주어 + 동사원형: Did you buy any bread? Yes, I did.",
+          "부정문: didn't + 동사원형: I didn't see her (I didn't saw her는 틀림)."
+        ],
+        "body": [
+          "대부분의 동사는 -ed로 과거형을 만들지만, 가장 자주 쓰는 동사들은 불규칙해서 따로 외워야 해요. 가장 중요한 것은 go(가다)는 went, have(가지다, 먹다)는 had, see(보다)는 saw, do(하다)는 did, make(만들다)는 made, get(얻다, 받다)은 got, come(오다)은 came, take(가져가다, 타다)는 took, say(말하다)는 said, buy(사다)는 bought예요. 이 형태도 모든 인칭에서 같아요: I went, she went, they went. We went to the beach on Saturday(우리는 토요일에 해변에 갔어요). 규칙동사와 마찬가지로 끝난 때를 나타내는 말이 있으면 past simple을 써요. We have gone to the beach on Saturday는 틀려요.",
+          "의문문과 부정문은 did(do의 과거형)와 동사원형, 곧 to 없는 부정사로 만들어요. 과거라는 뜻은 이미 did에 들어 있으니 본동사는 바꾸지 않아요: Did you buy any bread?(빵 샀어요?)라고 하고, Did you bought라고 하지 않아요. I didn't see her(저는 그녀를 못 봤어요)라고 하고, I didn't saw her라고 하지 않아요. 규칙동사도 똑같아요: Did you work? I didn't work. 과거를 두 번 표시하는 이 실수가 이 과에서 가장 흔해요. did나 didn't 뒤에는 늘 동사원형이 왔는지 확인하세요.",
+          "짧은 대답에서는 did나 didn't만 다시 써요: Did you have a nice weekend? Yes, I did(주말 잘 보냈어요? 네, 잘 보냈어요). No, I didn't. 한국어에서는 ‘잘 보냈어요’처럼 동사를 다시 말하지만, 영어에서는 본동사 대신 did를 써요. Yes만 말해도 되지만 조금 짧게 들리고, Yes, I had는 틀려요."
+        ],
+        "examples": [
+          {
+            "id": "a1-past-simple-irregular-1",
+            "text": "We went to the beach on Saturday.",
+            "translation": "우리는 토요일에 해변에 갔어요.",
+            "focus": "went",
+            "distractors": [
+              "goed",
+              "have gone"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-past-simple-irregular-2",
+            "text": "I saw your sister in town yesterday.",
+            "translation": "어제 시내에서 여동생분을 봤어요.",
+            "focus": "saw",
+            "distractors": [
+              "seed",
+              "seen"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-past-simple-irregular-3",
+            "text": "Did you buy any bread?",
+            "translation": "빵 샀어요?",
+            "focus": "buy",
+            "distractors": [
+              "bought",
+              "buyed"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-past-simple-irregular-4",
+            "text": "I didn't see her at the party.",
+            "translation": "파티에서 그녀를 못 봤어요.",
+            "focus": "see",
+            "distractors": [
+              "saw",
+              "seen"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-past-simple-irregular-5",
+            "text": "He made a cake for her birthday.",
+            "translation": "그는 그녀의 생일에 케이크를 만들었어요.",
+            "focus": "made",
+            "distractors": [
+              "maked",
+              "make"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-past-simple-irregular-6",
+            "text": "She took the train to Glasgow.",
+            "translation": "그녀는 기차를 타고 글래스고에 갔어요.",
+            "focus": "took",
+            "distractors": [
+              "taked",
+              "take"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-past-simple-irregular-7",
+            "text": "Did you have a nice weekend? Yes, I did.",
+            "translation": "주말 잘 보냈어요? 네, 잘 보냈어요.",
+            "focus": "did",
+            "distractors": [
+              "had",
+              "do"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-past-simple-irregular-8",
+            "text": "They came home late and said nothing.",
+            "translation": "그들은 늦게 집에 와서 아무 말도 하지 않았어요.",
+            "focus": "said",
+            "distractors": [
+              "sayed",
+              "sayd"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "go",
+          "see",
+          "buy",
+          "do",
+          "make",
+          "take",
+          "have",
+          "get",
+          "come",
+          "say"
+        ]
+      }
+    },
+    {
+      "row": 30,
+      "label": "어순: 주어, 동사, 목적어",
+      "lesson": {
+        "id": "a1-word-order",
+        "level": "a1",
+        "title": "어순: 주어, 동사, 목적어",
+        "summary": "영어 문장은 주어, 동사, 목적어 순서가 정해져 있어요: The dog bit the man. 동사는 한국어와 달리 문장 끝이 아니라 주어 바로 뒤에 와요. 시간 표현이 앞에 와도 주어는 동사 앞에 있고(Yesterday I went home), because 뒤에서도 순서가 같아요(because I was tired). 방법, 장소, 시간은 보통 문장 끝에 와요.",
+        "pattern": [
+          "주어 + 동사 + 목적어: She speaks English very well.",
+          "시간 표현이 앞에 와도 순서 그대로: Yesterday I went home early.",
+          "종속절도 주절과 같은 순서: because I was tired; that he lives in Cardiff"
+        ],
+        "body": [
+          "한국어는 주어, 목적어, 동사 순서이고, 조사 ‘이/가’, ‘을/를’이 누가 무엇을 하는지 보여 줘서 순서를 바꿔도 뜻이 통해요: ‘개가 남자를 물었어요’와 ‘남자를 개가 물었어요’는 같은 뜻이에요. 영어에는 이런 조사가 없어서 어순이 뜻을 정해요. The dog bit the man(개가 남자를 물었어요)과 The man bit the dog(남자가 개를 물었어요)은 전혀 다른 뜻이에요. 기본 순서는 주어(subject), 동사(verb), 목적어(object)로 정해져 있고, 동사는 문장 끝이 아니라 주어 바로 뒤에 와요. 한국어에서는 주어를 자주 빼지만, 영어 문장에는 주어가 꼭 있어야 해요. 동사와 목적어 사이에는 very well, very much 같은 말을 넣지 않아요: She speaks English very well(그녀는 영어를 아주 잘해요)이라고 하고, She speaks very well English라고 하지 않아요. I like football very much(저는 축구를 아주 좋아해요)라고 하고, I like very much football이라고 하지 않아요.",
+          "Yesterday(어제)처럼 시간 표현으로 문장을 시작해도 주어는 동사 앞에 그대로 있어요: Yesterday I went home early(어제 저는 일찍 집에 갔어요). Yesterday went I home은 틀려요. on Saturday, then(그다음에), in the evening 뒤에서도 같아요: On Saturday we visited my aunt(토요일에 우리는 이모 댁에 갔어요). 영어에서 주어와 동사의 자리를 바꾸는 것은 주로 의문문이에요.",
+          "방법, 장소, 시간을 나타내는 말은 보통 문장 끝에 이 순서로 와요: She sings well at home every day(그녀는 매일 집에서 노래를 잘 불러요). 한국어에서는 ‘매일 집에서 잘’처럼 시간이 먼저 올 때가 많아서 순서가 거의 반대예요. 시간 표현은 문장 맨 앞에 와도 돼요. because(-기 때문에)나 that(-라는 것) 뒤의 종속절에서도 동사는 끝으로 가지 않고, 주절과 같은 순서를 지켜요: I didn't go out because I was tired(피곤해서 밖에 나가지 않았어요), I know that he lives in Cardiff(그가 카디프에 산다는 걸 알아요). 한국어에서는 ‘피곤해서’, ‘산다는 걸’처럼 동사가 그 부분의 끝에 오지만, because I tired was나 that he in Cardiff lives처럼 영어 동사를 끝에 두면 틀려요."
+        ],
+        "examples": [
+          {
+            "id": "a1-word-order-1",
+            "text": "Yesterday I went home early.",
+            "translation": "어제 저는 일찍 집에 갔어요.",
+            "focus": "I went",
+            "distractors": [
+              "went I",
+              "I gone"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-word-order-2",
+            "text": "She speaks English very well.",
+            "translation": "그녀는 영어를 아주 잘해요.",
+            "focus": "English very well",
+            "distractors": [
+              "very well English",
+              "well English very"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-word-order-3",
+            "text": "I like football very much.",
+            "translation": "저는 축구를 아주 좋아해요.",
+            "focus": "football very much",
+            "distractors": [
+              "very much football",
+              "very football much"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-word-order-4",
+            "text": "I didn't go out because I was tired.",
+            "translation": "피곤해서 밖에 나가지 않았어요.",
+            "focus": "because I was tired",
+            "distractors": [
+              "because I tired was",
+              "because tired I was"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-word-order-5",
+            "text": "We play tennis in the park every Sunday.",
+            "translation": "우리는 일요일마다 공원에서 테니스를 쳐요.",
+            "focus": "We play tennis",
+            "distractors": [
+              "Tennis play we",
+              "We tennis play"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-word-order-6",
+            "text": "On Saturday we visited my aunt.",
+            "translation": "토요일에 우리는 이모 댁에 갔어요.",
+            "focus": "we visited",
+            "distractors": [
+              "visited we",
+              "did we visit"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-word-order-7",
+            "text": "I know that he lives in Cardiff.",
+            "translation": "그가 카디프에 산다는 걸 알아요.",
+            "focus": "he lives in Cardiff",
+            "distractors": [
+              "he in Cardiff lives",
+              "lives he in Cardiff"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "because",
+          "well"
+        ]
+      }
+    },
+    {
+      "row": 31,
+      "label": "and, but, or, because, so",
+      "lesson": {
+        "id": "a1-and-but-because",
+        "level": "a1",
+        "title": "문장 잇기: and, but, or, because, so",
+        "summary": "and, but, or, so로 두 문장을 이어요. so는 결과를, because는 이유를 나타내요: I was hungry, so I made a sandwich. I made a sandwich because I was hungry. also는 본동사 앞에, too는 문장 끝에 와요.",
+        "pattern": [
+          "문장 + and / but / or / so + 문장: It's cold today, but it's sunny.",
+          "결과: I was hungry, so I made a sandwich. 이유: I made a sandwich because I was hungry.",
+          "also는 본동사 앞, too는 문장 끝: She also speaks Italian. I like coffee too."
+        ],
+        "body": [
+          "and(그리고), but(하지만), or(또는)로 두 문장을 이어요: She opened the door and said hello(그녀는 문을 열고 인사했어요), It's cold today, but it's sunny(오늘은 춥지만 맑아요), Would you like tea or coffee?(차 드실래요, 커피 드실래요?). so(그래서)는 결과를, because(-기 때문에)는 이유를 나타내요. 같은 상황을 두 가지로 말할 수 있어요: I was hungry, so I made a sandwich(배가 고파서 샌드위치를 만들었어요), I made a sandwich because I was hungry(배가 고팠기 때문에 샌드위치를 만들었어요). 한국어에서는 ‘-어서’, ‘-지만’ 같은 연결 어미가 앞 문장 끝에 붙지만, 영어에서는 and, but, so, because가 뒤 문장의 맨 앞에 와요. so와 because 뒤에도 주어 + 동사의 보통 순서를 지켜요.",
+          "쉼표는 but과 so 앞에 보통 찍고, and와 or 앞에는 짧은 문장이면 찍어도 되고 안 찍어도 돼요. because 앞에는 보통 찍지 않아요: I made a sandwich because I was hungry. because 뒤에는 주어와 동사가 있는 문장 전체가 와요. 주어와 동사 없이 the rain 같은 명사만 올 때는 because of(-때문에)를 써요: We stayed at home because of the rain(비 때문에 우리는 집에 있었어요). 한국어는 ‘배가 고팠기 때문에’와 ‘비 때문에’ 모두 ‘때문에’를 쓰지만, 영어는 문장 앞에 because, 명사 앞에 because of를 써요. 이것은 나중에 더 배워요.",
+          "한국어 ‘-도’, ‘또한’에 해당하는 말로는 두 가지를 자주 써요. too는 문장 끝에 와요: I like tea, and I like coffee too(저는 차를 좋아하고, 커피도 좋아해요). also는 본동사 앞, be동사 뒤에 와요: She also speaks Italian(그녀는 이탈리아어도 해요), She is also a teacher. She speaks also Italian처럼 also를 본동사 뒤에 두는 것은 흔한 실수예요."
+        ],
+        "examples": [
+          {
+            "id": "a1-and-but-because-1",
+            "text": "I was hungry, so I made a sandwich.",
+            "translation": "배가 고파서 샌드위치를 만들었어요.",
+            "focus": "so",
+            "distractors": [
+              "because",
+              "also"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-and-but-because-2",
+            "text": "I made a sandwich because I was hungry.",
+            "translation": "배가 고팠기 때문에 샌드위치를 만들었어요.",
+            "focus": "because",
+            "distractors": [
+              "so",
+              "because of"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-and-but-because-3",
+            "text": "It's cold today, but it's sunny.",
+            "translation": "오늘은 춥지만 날씨가 맑아요.",
+            "focus": "but",
+            "distractors": [
+              "so",
+              "or"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-and-but-because-4",
+            "text": "Would you like tea or coffee?",
+            "translation": "차 드실래요, 커피 드실래요?",
+            "focus": "or",
+            "distractors": [
+              "but",
+              "so"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-and-but-because-5",
+            "text": "She opened the door and said hello.",
+            "translation": "그녀는 문을 열고 인사했어요.",
+            "focus": "and",
+            "distractors": [
+              "so",
+              "because"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-and-but-because-6",
+            "text": "We stayed at home because of the rain.",
+            "translation": "비 때문에 우리는 집에 있었어요.",
+            "focus": "because of",
+            "distractors": [
+              "because",
+              "so"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-and-but-because-7",
+            "text": "I like tea, and I like coffee too.",
+            "translation": "저는 차를 좋아하고, 커피도 좋아해요.",
+            "focus": "too",
+            "distractors": [
+              "either",
+              "neither"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-and-but-because-8",
+            "text": "She also speaks Italian.",
+            "translation": "그녀는 이탈리아어도 해요.",
+            "focus": "also speaks",
+            "distractors": [
+              "speaks also",
+              "speaks too"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "and",
+          "but",
+          "or",
+          "because",
+          "so",
+          "also",
+          "too"
+        ]
+      }
+    }
+  ]
+}

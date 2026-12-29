@@ -1,0 +1,1572 @@
+{
+  "level": {
+    "id": "a1"
+  },
+  "rows": [
+    {
+      "row": 1,
+      "label": "Глагол be: I am, you are, she is",
+      "lesson": {
+        "id": "a1-be",
+        "level": "a1",
+        "title": "Глагол be: I am, you are, she is",
+        "summary": "Be (быть) в настоящем времени имеет три формы: am, are, is, и в отличие от русского его нельзя пропустить (She is a doctor). В речи формы сокращают (I'm, you're, she's). Отрицание с not, вопрос через перестановку (Are you tired?). Возраст, голод, холод и правоту (You're right) выражают через be.",
+        "pattern": [
+          "I am (I'm), you / we / they are (you're...), he / she / it is (he's, she's, it's)",
+          "Отрицание: I'm not, you aren't, she isn't; вопрос: Are you tired? Is she at home?",
+          "Краткий утвердительный ответ без сокращения: Yes, I am. (не Yes, I'm.)"
+        ],
+        "body": [
+          "Be (быть) – самый важный глагол английского языка, и он неправильный. В русском в настоящем времени «быть» обычно пропускают: «Я устал», «Она врач», «Мы дома». В английском так нельзя, здесь нужна форма be: She is a doctor, а не She doctor; I'm tired, а не I tired. Это самая частая ошибка русскоговорящих на первых порах. В настоящем времени у be всего три формы: I am (я), he is, she is, it is (он, она, оно) и are для всех остальных: you are (ты, вы), we are (мы), they are (они). В разговорной речи и в неформальных текстах формы почти всегда сокращают: I'm, you're, he's, she's, it's, we're, they're. Апостроф стоит на месте пропущенной буквы. Полная форма I am tired (я устал) поэтому звучит подчёркнуто или официально; в обычной речи говорят I'm tired. Следите за написанием: they're (они + are) звучит так же, как their (их) и there (там), но значит совсем другое.",
+          "Отрицание образуют с помощью not (не) сразу после be: I'm not hungry (я не голоден). У is и are есть ещё краткие формы isn't и aren't: She isn't at home (её нет дома), We aren't ready (мы не готовы). Для I am такой формы нет, всегда говорят I'm not. В русском вопрос часто отличается от утверждения только интонацией (Ты устал?), а в английском глагол ставят перед подлежащим (тем, о ком говорится): You are tired превращается в Are you tired? (Ты устал?), She is a teacher превращается в Is she a teacher? (Она учительница?). Вспомогательный глагол do с be в вопросах и отрицаниях не нужен: Do you be tired? неправильно. Do появляется только в отрицательных просьбах и приказах: Don't be late! (Не опаздывай!)",
+          "На вопрос «да или нет» в английском охотно дают краткий ответ, который повторяет глагол: Are you tired? Yes, I am. (Да.) или No, I'm not. (Нет.) Is it cold? Yes, it is. По-русски тоже можно ответить «Да, устал», но в английском повторяется именно be. В утвердительном кратком ответе be нельзя сокращать, потому что в конце предложения он стоит под ударением: Yes, I am, а не Yes, I'm; Yes, she is, а не Yes, she's. В отрицательном ответе краткие формы нормальны: No, she isn't. Одно только Yes или No часто звучит резко, почти невежливо.",
+          "Многое из того, что по-русски выражают дательным падежом (мне холодно, мне тридцать лет) или другим оборотом (хочу есть), по-английски говорят через подлежащее и be. Возраст: I'm thirty (мне тридцать) или I'm thirty years old, но никогда не I have thirty. Голод и жажда: I'm hungry (я голоден, хочу есть), I'm thirsty (хочу пить). Холод и жара: I'm cold (мне холодно), I'm hot (мне жарко); Me is cold по образцу «мне холодно» неправильно. Правота: You're right (ты прав, вы правы), You're wrong (ты не прав); You have right не существует. Сюда же относится I'm afraid (я боюсь). Запомните эти выражения как устойчивые сочетания с be."
+        ],
+        "examples": [
+          {
+            "id": "a1-be-1",
+            "text": "My daughter is six.",
+            "translation": "Моей дочери шесть лет.",
+            "focus": "is",
+            "distractors": [
+              "has",
+              "are",
+              "am"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-be-2",
+            "text": "Are you tired? – Yes, I am.",
+            "translation": "«Ты устал?» – «Да».",
+            "focus": "I am",
+            "distractors": [
+              "I'm",
+              "I are",
+              "I is"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-be-3",
+            "text": "We aren't hungry, thanks.",
+            "translation": "Мы не голодны, спасибо.",
+            "focus": "aren't",
+            "distractors": [
+              "isn't",
+              "don't",
+              "not"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-be-4",
+            "text": "I'm cold. Can you close the window?",
+            "translation": "Мне холодно. Можешь закрыть окно?",
+            "focus": "I'm",
+            "distractors": [
+              "I have",
+              "I've",
+              "Me is"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-be-5",
+            "text": "She isn't at home. She's at work.",
+            "translation": "Её нет дома. Она на работе.",
+            "focus": "isn't",
+            "distractors": [
+              "not",
+              "doesn't",
+              "aren't"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-be-6",
+            "text": "Is your sister a teacher?",
+            "translation": "Твоя сестра учительница?",
+            "focus": "Is",
+            "distractors": [
+              "Does",
+              "Are",
+              "Am"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-be-7",
+            "text": "You're right, the shop is closed on Sundays.",
+            "translation": "Ты прав, по воскресеньям магазин закрыт.",
+            "focus": "You're right",
+            "distractors": [
+              "You have right",
+              "You've right",
+              "Your right"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-be-8",
+            "text": "They're from Manchester.",
+            "translation": "Они из Манчестера.",
+            "focus": "They're",
+            "distractors": [
+              "Their",
+              "They",
+              "There"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "be"
+        ]
+      }
+    },
+    {
+      "row": 2,
+      "label": "Личные местоимения: I и me, she и her",
+      "lesson": {
+        "id": "a1-pronouns",
+        "level": "a1",
+        "title": "Личные местоимения: I и me, she и her",
+        "summary": "В английском есть местоимения для подлежащего (I, you, he, she, it, we, they) и для дополнения (me, you, him, her, it, us, them). Подлежащее нужно всегда, кроме приказов (Sit down!), даже в It's raining. You значит и «ты», и «вы», it обозначает вещи и животных, а I всегда пишут с большой буквы.",
+        "pattern": [
+          "Подлежащее: I, you, he, she, it, we, they",
+          "Дополнение: me, you, him, her, it, us, them (She likes him. Can you help me?)",
+          "Вещи и животные: it (Where's my key? I can't find it.)"
+        ],
+        "body": [
+          "Тот, кто совершает действие, стоит перед глаголом как подлежащее: I (я), you (ты, вы), he (он), she (она), it (оно, а также «он» или «она» о вещи), we (мы), they (они). Если человек является дополнением (обычно после глагола) или стоит после предлога, например with (с) или for (для), берут объектную форму: me (меня, мне, мной), you (тебя, тебе, вас, вам), him (его, ему, им), her (её, ей), it (его, её о вещи), us (нас, нам), them (их, им). Вместо шести русских падежей у местоимения остаются только две формы: Can you help me? (Можешь мне помочь?) и She knows me (Она меня знает) содержат одно и то же me. I (я) всегда пишут с большой буквы, даже в середине предложения: Can I sit here? (Можно мне здесь сесть?).",
+          "Английскому предложению всегда нужно подлежащее; без него обходятся только приказы и просьбы вроде Sit down! (Садись!). По-русски можно сказать просто «Устал» или «Опаздываю», а в английском форма глагола почти ничего не говорит о лице, поэтому Am tired неправильно. Там, где в русском подлежащего нет совсем (о погоде и времени: поздно, холодно), английский ставит пустое it: It's late (поздно), It's cold (холодно). It's raining (идёт дождь) тоже строится с it, а не со словом rain. Это it ничего не значит, но опускать его нельзя, поэтому Is raining неправильно.",
+          "You – единственное английское местоимение для обращения: оно значит и «ты», и «вы», и вежливое «Вы». Вежливость или близость передают не местоимением, а словами: please (пожалуйста) и Mr (господин) звучат вежливо, обращение по имени звучит по-дружески. Are you Mrs Brown? (Вы миссис Браун?) и Children, are you ready? (Дети, вы готовы?) содержат одно и то же you. Форма глагола тоже одна: you are, к одному человеку вы обращаетесь или к двадцати.",
+          "В русском у существительных есть род: ключ – «он», сумка – «она». В английском вещи всегда it: Where's my key? I can't find it. (Где мой ключ? Не могу его найти.) Для нескольких вещей или людей используют they и them. He (он) и she (она) говорят о людях; о животных говорят it, кроме собственного питомца, которого часто называют he или she. Если русское «он» или «она» обозначает вещь, по-английски это никогда не he или she, а только it. То же в дополнении: «его» или «её» о вещи передают словом it, а не him или her."
+        ],
+        "examples": [
+          {
+            "id": "a1-pronouns-1",
+            "text": "Can you help me, please?",
+            "translation": "Можешь мне помочь, пожалуйста?",
+            "focus": "me",
+            "distractors": [
+              "I",
+              "my",
+              "mine"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-pronouns-2",
+            "text": "It's raining again.",
+            "translation": "Опять идёт дождь.",
+            "focus": "It's",
+            "distractors": [
+              "Is",
+              "There's"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-pronouns-3",
+            "text": "Where's my key? I can't find it.",
+            "translation": "Где мой ключ? Не могу его найти.",
+            "focus": "it",
+            "distractors": [
+              "him",
+              "he",
+              "them"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-pronouns-4",
+            "text": "This is my sister. She works in a hospital.",
+            "translation": "Это моя сестра. Она работает в больнице.",
+            "focus": "She",
+            "distractors": [
+              "Her",
+              "It",
+              "He"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-pronouns-5",
+            "text": "Our neighbours are nice. We often see them in the garden.",
+            "translation": "Наши соседи – милые люди. Мы часто видим их в саду.",
+            "focus": "them",
+            "distractors": [
+              "they",
+              "their",
+              "us"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-pronouns-6",
+            "text": "Can I sit here?",
+            "translation": "Можно мне здесь сесть?",
+            "focus": "I",
+            "distractors": [
+              "i",
+              "me",
+              "my"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-pronouns-7",
+            "text": "Children, are you ready?",
+            "translation": "Дети, вы готовы?",
+            "focus": "you",
+            "distractors": [
+              "your",
+              "you're",
+              "yours"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-pronouns-8",
+            "text": "I like Anna, but I don't know her very well.",
+            "translation": "Мне нравится Анна, но я её не очень хорошо знаю.",
+            "focus": "her",
+            "distractors": [
+              "she",
+              "hers"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "I",
+          "me",
+          "you",
+          "he",
+          "him",
+          "she",
+          "her",
+          "it",
+          "we",
+          "us",
+          "they",
+          "them"
+        ]
+      }
+    },
+    {
+      "row": 3,
+      "label": "a и an",
+      "lesson": {
+        "id": "a1-a-an",
+        "level": "a1",
+        "title": "Неопределённый артикль: a и an",
+        "summary": "A и an значат «один, какой-то». A ставят перед согласным звуком, an перед гласным; важен звук, а не буква (an hour, a university). В русском артиклей нет, но в английском a нужен и перед профессией (She's a doctor). Во множественном числе его нет (cats).",
+        "pattern": [
+          "a + согласный звук: a car, a university, a European; an + гласный звук: an apple, an hour",
+          "профессия и описание с a: She's a doctor. He's a nice man.",
+          "множественное число без артикля: a cat, но cats (не a cats)"
+        ],
+        "body": [
+          "В русском языке артиклей нет, поэтому a, an и the становятся для русскоговорящих одной из главных трудностей английского. Правило для начала: исчисляемое существительное в единственном числе (то, что можно посчитать: машина, дом, яблоко) почти никогда не стоит одно. Перед ним нужен артикль или слово вроде my (мой) или this (этот). У неопределённого артикля две формы, a и an, и значит он примерно «один, какой-то». По родам и падежам он не меняется: a car (машина), a house (дом), a woman (женщина). A почти всегда произносится слабо, как короткий безударный звук ə, похожий на последний гласный в слове «комната». Если нужно подчеркнуть число, говорят one: one coffee, not two (один кофе, а не два).",
+          "Выбор между a и an зависит от первого звука следующего слова, а не от буквы. Перед согласным звуком стоит a, перед гласным an: an apple (яблоко), an old house (старый дом), an egg (яйцо). В некоторых словах написание обманывает. Hour (час) начинается с немого h, поэтому an hour; так же an honest man (честный человек). University (университет) и European (европейский) начинаются со звука й, как русские «ю» и «е» в начале слова, поэтому a university и a European city (европейский город). One-way (в одну сторону) начинается со звука w, поэтому a one-way ticket (билет в одну сторону). Всегда смотрят на слово сразу после артикля: an apple, но a big apple (большое яблоко).",
+          "С профессией и описанием английский требует артикль, хотя в русском там ничего нет: She's a doctor (она врач), I'm a student (я студент), My brother is an engineer (мой брат инженер). Типичные ошибки русскоговорящих: She's doctor и She doctor. То же с описанием через прилагательное: He's a nice man (он хороший человек), It's an old car (это старая машина).",
+          "Во множественном числе неопределённого артикля нет: a cat (кошка), но two cats (две кошки) или просто cats (кошки). A cats неправильно, потому что a значит «один». Для неопределённого количества берут some (несколько, немного), с ним вы познакомитесь в одном из следующих уроков."
+        ],
+        "examples": [
+          {
+            "id": "a1-a-an-1",
+            "text": "I'll be back in an hour.",
+            "translation": "Я вернусь через час.",
+            "focus": "an hour",
+            "distractors": [
+              "a hour",
+              "hour"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-a-an-2",
+            "text": "She's a doctor.",
+            "translation": "Она врач.",
+            "focus": "a doctor",
+            "distractors": [
+              "doctor",
+              "an doctor"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-a-an-3",
+            "text": "Would you like an apple?",
+            "translation": "Хочешь яблоко?",
+            "focus": "an apple",
+            "distractors": [
+              "a apple",
+              "an apples"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-a-an-4",
+            "text": "Oxford is a university town.",
+            "translation": "Оксфорд – университетский город.",
+            "focus": "a university",
+            "distractors": [
+              "an university",
+              "university"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-a-an-5",
+            "text": "He's a nice man.",
+            "translation": "Он хороший человек.",
+            "focus": "a nice man",
+            "distractors": [
+              "nice man",
+              "an nice man",
+              "a nice men"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-a-an-6",
+            "text": "My aunt has two cats and a dog.",
+            "translation": "У моей тёти две кошки и собака.",
+            "focus": "two cats",
+            "distractors": [
+              "two cat",
+              "two a cats"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-a-an-7",
+            "text": "It's an old house, but I love it.",
+            "translation": "Это старый дом, но я его люблю.",
+            "focus": "an old house",
+            "distractors": [
+              "a old house",
+              "old house"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-a-an-8",
+            "text": "She works for a European company.",
+            "translation": "Она работает в европейской компании.",
+            "focus": "a European",
+            "distractors": [
+              "an European",
+              "European"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "a",
+          "an"
+        ]
+      }
+    },
+    {
+      "row": 4,
+      "label": "the: то, что известно обоим",
+      "lesson": {
+        "id": "a1-the",
+        "level": "a1",
+        "title": "Определённый артикль the: то, что известно обоим",
+        "summary": "The ставят, когда говорящий и слушающий знают, о чём речь: предмет уже упоминали, он единственный (the sun) или его подсказывает ситуация. Форма одна для единственного и множественного числа. Когда о предмете говорят впервые, берут a.",
+        "pattern": [
+          "the + существительное, известное обоим: the sun, the kitchen, the salt",
+          "сначала a, потом the: There's a café in my street. The café is very small.",
+          "произношение: ðə перед согласным звуком (the car), ði перед гласным (the apple)"
+        ],
+        "body": [
+          "The называют определённым артиклем. В русском его нет, но похожее значение часто передаёт порядок слов: «На кухне кошка» (какая-то кошка, это новость) и «Кошка на кухне» (наша, известная кошка). В английском эту разницу показывает артикль: There's a cat in the kitchen и The cat is in the kitchen. У the одна форма для всех родов, падежей и для множественного числа: the man (мужчина), the woman (женщина), the house (дом), the children (дети).",
+          "The используют, когда и говорящий, и слушающий знают, о каком предмете идёт речь. Так бывает, если такой предмет только один: the sun (солнце), the sky (небо). Или если всё ясно из ситуации: Is your mother in the kitchen? (Твоя мама на кухне?), ведь в квартире одна кухня; Can you pass the salt? (Можешь передать соль?), ведь соль стоит на столе. Или если существительное уточняется дополнением: the man in the blue coat (мужчина в синем пальто).",
+          "Когда о предмете говорят впервые, ставят a (какой-то, один); потом он уже известен и получает the: There's a café in my street. The café is very small. (На моей улице есть кафе. Это кафе очень маленькое.) Помогает простая проверка: где по-русски можно сказать «один» или «какой-то», в английском часто a; где можно сказать «этот» или «тот самый», часто the. Русскоговорящие часто пропускают артикль, но исчисляемому существительному в единственном числе почти всегда нужен артикль или слово вроде my (мой). Поэтому Sun is hot и I can't find key неправильны.",
+          "The обычно произносится слабо. Перед согласным звуком артикль звучит как ðə: the car, the university. Перед гласным говорят ði, с коротким и: the apple, the hour. Th здесь звонкий звук ð, которого в русском нет: кончик языка слегка просовывают между зубами и произносят звук с голосом. Это не з и не д, хотя русскоговорящие часто говорят «зе» или «де»."
+        ],
+        "examples": [
+          {
+            "id": "a1-the-1",
+            "text": "The sun is very hot today.",
+            "translation": "Сегодня очень жаркое солнце.",
+            "focus": "The sun",
+            "distractors": [
+              "A sun",
+              "Sun"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-the-2",
+            "text": "There's a café in my street. The café is very small.",
+            "translation": "На моей улице есть кафе. Это кафе очень маленькое.",
+            "focus": "The café",
+            "distractors": [
+              "A café",
+              "Café"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-the-3",
+            "text": "Is your mother in the kitchen?",
+            "translation": "Твоя мама на кухне?",
+            "focus": "the kitchen",
+            "distractors": [
+              "a kitchen",
+              "kitchen"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-the-4",
+            "text": "We saw a film last night. The film was really good.",
+            "translation": "Вчера вечером мы смотрели фильм. Фильм был очень хороший.",
+            "focus": "The film",
+            "distractors": [
+              "A film",
+              "Film"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-the-5",
+            "text": "Who is the man in the blue coat?",
+            "translation": "Кто тот мужчина в синем пальто?",
+            "focus": "the man",
+            "distractors": [
+              "a man",
+              "man"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-the-6",
+            "text": "Can you pass the salt, please?",
+            "translation": "Можешь передать соль, пожалуйста?",
+            "focus": "the salt",
+            "distractors": [
+              "a salt",
+              "salt"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "the"
+        ]
+      }
+    },
+    {
+      "row": 5,
+      "label": "Множественное число существительных",
+      "lesson": {
+        "id": "a1-plurals",
+        "level": "a1",
+        "title": "Множественное число существительных: cats, boxes, cities, children",
+        "summary": "Обычно добавляют -s (cats). После s, x, sh, ch пишут -es (boxes, watches), после согласной + y получается -ies (cities, но days), у некоторых слов на -f будет -ves (knives). Есть неправильные формы (children, feet, people) и слова, которые не меняются (sheep, fish).",
+        "pattern": [
+          "-s: cat, cats; -es после s x sh ch: box, boxes; согласная + y: city, cities (но day, days)",
+          "-f / -fe в -ves: knife, knives; leaf, leaves",
+          "неправильные: man, men; child, children; foot, feet; person, people; без изменений: sheep, fish"
+        ],
+        "body": [
+          "Множественное число в английском гораздо проще, чем в русском: нет падежей и родов, и почти все существительные просто получают -s. A car, two cars (две машины); a book, three books (три книги). После любого числа стоит обычное множественное число, без русской разницы между «две книги» и «пять книг»: two books, five books. Если слово оканчивается на s, x, sh или ch, добавляют -es, чтобы его можно было произнести, и появляется новый слог: bus, buses (автобусы); box, boxes (коробки); dish, dishes (тарелки, блюда); watch, watches (наручные часы). Артикль the во множественном числе не меняется.",
+          "Если слово оканчивается на согласную + y, y превращается в -ies: city, cities (города); baby, babies (младенцы); country, countries (страны). Если перед y стоит гласная, y остаётся: day, days (дни); boy, boys (мальчики); key, keys (ключи). Многие слова на -f или -fe во множественном числе получают -ves: knife, knives (ножи); leaf, leaves (листья); wife, wives (жёны); half, halves (половины). F при этом переходит в звонкий v. Не оглушайте конец слова, как привыкли в русском: в knives и days в конце звучит звонкий z, а не s.",
+          "Несколько частых слов неправильные, их нужно выучить: man, men (мужчины); woman, women (женщины), причём women произносится примерно как «уимин»; child, children (дети); foot, feet (ступни, ноги); tooth, teeth (зубы); mouse, mice (мыши). В childrens и feets множественное число стоит дважды, это ошибка. У некоторых названий животных нет особой формы множественного числа: one sheep, ten sheep (десять овец); one fish, two fish (две рыбы).",
+          "Person (человек) во множественном числе обычно имеет форму people (люди). People всегда множественное число, хотя у него нет -s: The people here are very friendly (Люди здесь очень дружелюбные), никогда не people is. Это совпадает с русским «люди». Осторожнее, когда people передаёт русское слово в единственном числе, например разговорное «народ»: «Народ говорит» по-английски People say, с глаголом во множественном числе."
+        ],
+        "examples": [
+          {
+            "id": "a1-plurals-1",
+            "text": "I need two boxes for my books.",
+            "translation": "Мне нужны две коробки для книг.",
+            "focus": "boxes",
+            "distractors": [
+              "boxs",
+              "box",
+              "boxies"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-plurals-2",
+            "text": "There are three children in the park.",
+            "translation": "В парке трое детей.",
+            "focus": "children",
+            "distractors": [
+              "childs",
+              "childrens",
+              "child"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-plurals-3",
+            "text": "London and Paris are big cities.",
+            "translation": "Лондон и Париж – большие города.",
+            "focus": "cities",
+            "distractors": [
+              "citys",
+              "cityes",
+              "city"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-plurals-4",
+            "text": "I'm on holiday for ten days.",
+            "translation": "У меня отпуск на десять дней.",
+            "focus": "days",
+            "distractors": [
+              "daies",
+              "dayes",
+              "day"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-plurals-5",
+            "text": "Be careful, the knives are very sharp.",
+            "translation": "Осторожно, ножи очень острые.",
+            "focus": "knives",
+            "distractors": [
+              "knifes",
+              "knife"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-plurals-6",
+            "text": "My feet hurt after the long walk.",
+            "translation": "После долгой прогулки у меня болят ноги.",
+            "focus": "feet",
+            "distractors": [
+              "foots",
+              "feets"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-plurals-7",
+            "text": "The people here are very friendly.",
+            "translation": "Люди здесь очень дружелюбные.",
+            "focus": "are",
+            "distractors": [
+              "is",
+              "was",
+              "has"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-plurals-8",
+            "text": "We saw lots of sheep on the farm.",
+            "translation": "На ферме мы видели много овец.",
+            "focus": "sheep",
+            "distractors": [
+              "sheeps",
+              "sheepes"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "child",
+          "man",
+          "woman",
+          "foot",
+          "knife",
+          "city",
+          "box",
+          "person",
+          "people",
+          "sheep"
+        ]
+      }
+    },
+    {
+      "row": 6,
+      "label": "this, that, these и those",
+      "lesson": {
+        "id": "a1-this-that",
+        "level": "a1",
+        "title": "Указательные местоимения: this, that, these, those",
+        "summary": "This (мн. ч. these) указывает на то, что рядом, that (мн. ч. those) – на то, что дальше. Они стоят перед существительным (this book) или самостоятельно (This is my sister). По телефону говорят This is Anna, а на сказанное отвечают That's great. К ним подходят here и there.",
+        "pattern": [
+          "близко: this (ед. ч.), these (мн. ч.); далеко: that (ед. ч.), those (мн. ч.)",
+          "перед существительным: this book, those shoes; самостоятельно: This is my sister. That's great!",
+          "по телефону: Hello, this is Anna. (не Here is Anna)"
+        ],
+        "body": [
+          "This и that во многом совпадают с русскими «этот» и «тот»: this (этот, эта, это) указывает на то, что близко к говорящему, that (тот, та, то) – на то, что дальше. Во множественном числе они превращаются в these (эти) и those (те): this book (эта книга), these books (эти книги), that house (тот дом), those houses (те дома). Рода и падежей у них нет. В русской речи часто говорят «этот» и о далёком, а в английском разницу между близким и далёким соблюдают строже: о птицах вдалеке скажут those birds. К ним подходят here (здесь, сюда) и there (там, туда): Come here! (Иди сюда!), Look at those birds over there (Посмотри на тех птиц вон там).",
+          "Все четыре слова могут стоять перед существительным или самостоятельно: Is this seat free? (Это место свободно?) или This is my sister, Kate (Это моя сестра Кейт). По-русски «это» не меняется и во множественном числе: «Это мои дети». В английском указательное слово должно стоять во множественном числе: These are my children, а не This are или This is my children. Частые ошибки: this shoes или that birds; во множественном числе нужны these или those.",
+          "По телефону представляются через this, как в русском «Алло, это Анна»: Hello, this is Anna. Here is Anna или Here speaks Anna (дословно «здесь говорит Анна») звучат неправильно. That используют также для того, что только что сказали или что только что произошло: I've passed my driving test! That's great! (Я сдал на права! Это здорово!). Русское «это» здесь передают словом that, а не this, потому что речь о том, что собеседник уже рассказал."
+        ],
+        "examples": [
+          {
+            "id": "a1-this-that-1",
+            "text": "Hello, this is Anna. Is Tom there?",
+            "translation": "Алло, это Анна. Том дома?",
+            "focus": "this is Anna",
+            "distractors": [
+              "here is Anna",
+              "here speaks Anna"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-this-that-2",
+            "text": "These shoes are too small.",
+            "translation": "Эти туфли мне малы.",
+            "focus": "These",
+            "distractors": [
+              "This",
+              "That",
+              "Them"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-this-that-3",
+            "text": "Look at those birds over there!",
+            "translation": "Посмотри на тех птиц вон там!",
+            "focus": "those",
+            "distractors": [
+              "that",
+              "this",
+              "them"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-this-that-4",
+            "text": "I've passed my driving test! – That's great!",
+            "translation": "«Я сдал на права!» – «Это здорово!»",
+            "focus": "That's",
+            "distractors": [
+              "These are",
+              "Those are"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-this-that-5",
+            "text": "This is my sister, Kate.",
+            "translation": "Это моя сестра Кейт.",
+            "focus": "This",
+            "distractors": [
+              "These",
+              "Those"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-this-that-6",
+            "text": "Is this seat free?",
+            "translation": "Это место свободно?",
+            "focus": "this",
+            "distractors": [
+              "these",
+              "those"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-this-that-7",
+            "text": "Come here, please.",
+            "translation": "Иди сюда, пожалуйста.",
+            "focus": "here",
+            "distractors": [
+              "there",
+              "this"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "this",
+          "that",
+          "here",
+          "there"
+        ]
+      }
+    },
+    {
+      "row": 7,
+      "label": "Притяжательные местоимения: my, your, his, her, its",
+      "lesson": {
+        "id": "a1-possessives",
+        "level": "a1",
+        "title": "Притяжательные местоимения: my, your, his, her, its и mine, yours",
+        "summary": "Перед существительным стоят my, your, his, her, its, our, their; без существительного mine, yours, his, hers, ours, theirs. His или her зависит от владельца, а не от предмета. Its без апострофа значит «его, её» о вещах и животных, it's значит it is. Артикль перед my не ставят.",
+        "pattern": [
+          "my, your, his, her, its, our, their + существительное: my car, her brother, their house",
+          "самостоятельно: mine, yours, his, hers, ours, theirs (It's mine.)",
+          "its = его, её о вещи или животном (The dog is eating its dinner.); it's = it is"
+        ],
+        "body": [
+          "Притяжательные местоимения перед существительным: my (мой), your (твой, ваш), his (его, о мужчине), her (её, о женщине), its (его или её, о вещи или животном), our (наш) и their (их). У них только одна форма, без окончаний вроде русских «моя, моему, моими»: my car (моя машина), my keys (мои ключи), with my mother (с моей мамой). Перед ними никогда не ставят артикль: my keys, а не the my keys.",
+          "В английском нет слова «свой». Где по-русски говорят «свой», в английском берут притяжательное местоимение, которое соответствует подлежащему: I can't find my keys (не могу найти свои ключи), We love our flat (мы любим свою квартиру), Tom is cooking for his wife (Том готовит для своей жены). His или her выбирают только по владельцу, род предмета роли не играет: Anna lives with her dad (Анна живёт со своим папой). Если что-то принадлежит вещи или животному, стоит its: The dog is eating its dinner (Собака ест свой корм). Собака в русском женского рода, поэтому хочется сказать her, но в английском животное обозначают словом it (кроме собственного питомца, о котором часто говорят his или her). Не путайте its и it's: its (без апострофа) значит «его, её», а it's – краткая форма от it is или it has.",
+          "Если после слова нет существительного, берут абсолютную (самостоятельную) форму притяжательных местоимений: mine (мой), yours (твой, ваш), his (его), hers (её), ours (наш) и theirs (их): Is this your umbrella? No, it isn't mine. (Это твой зонт? Нет, не мой.) These seats are ours (Эти места наши). Их пишут без апострофа; our's или your's неправильно. Their (их), there (там) и they're (они + are) звучат одинаково, но пишутся по-разному."
+        ],
+        "examples": [
+          {
+            "id": "a1-possessives-1",
+            "text": "Anna lives with her dad.",
+            "translation": "Анна живёт со своим папой.",
+            "focus": "her",
+            "distractors": [
+              "his",
+              "she",
+              "its"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessives-2",
+            "text": "Tom is cooking for his wife.",
+            "translation": "Том готовит для своей жены.",
+            "focus": "his",
+            "distractors": [
+              "her",
+              "he's",
+              "him"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessives-3",
+            "text": "The dog is eating its dinner.",
+            "translation": "Собака ест свой корм.",
+            "focus": "its",
+            "distractors": [
+              "it's",
+              "it",
+              "its'"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessives-4",
+            "text": "Is this your umbrella? – No, it isn't mine.",
+            "translation": "«Это твой зонт?» – «Нет, не мой».",
+            "focus": "mine",
+            "distractors": [
+              "my",
+              "me",
+              "mine's"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessives-5",
+            "text": "We love our new flat.",
+            "translation": "Мы любим свою новую квартиру.",
+            "focus": "our",
+            "distractors": [
+              "us",
+              "we",
+              "ours"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessives-6",
+            "text": "My parents are selling their car.",
+            "translation": "Мои родители продают свою машину.",
+            "focus": "their",
+            "distractors": [
+              "there",
+              "they're",
+              "them"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessives-7",
+            "text": "I can't find my keys.",
+            "translation": "Не могу найти свои ключи.",
+            "focus": "my keys",
+            "distractors": [
+              "the my keys",
+              "mine keys",
+              "me keys"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessives-8",
+            "text": "These seats are ours.",
+            "translation": "Эти места наши.",
+            "focus": "ours",
+            "distractors": [
+              "our",
+              "our's",
+              "us"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "my",
+          "your",
+          "his",
+          "her",
+          "its",
+          "our",
+          "their",
+          "mine",
+          "yours",
+          "hers",
+          "ours",
+          "theirs"
+        ]
+      }
+    },
+    {
+      "row": 8,
+      "label": "Tom's car: притяжательный 's",
+      "lesson": {
+        "id": "a1-possessive-s",
+        "level": "a1",
+        "title": "Притяжательный 's: Tom's car, my parents' house",
+        "summary": "Принадлежность человеку выражают с помощью 's: Tom's car, my sister's room. После множественного числа на -s ставят только апостроф (my parents' house), после других форм 's (the children's toys). О вещах обычно говорят с of (the end of the film). Спрашивают с whose.",
+        "pattern": [
+          "человек + 's + предмет: Tom's car, my sister's room, the children's toys",
+          "мн. ч. на -s + ': my parents' house; вещи с of: the end of the film",
+          "вопрос: Whose bag is this?; a friend of mine (один мой друг)"
+        ],
+        "body": [
+          "Чтобы сказать, кому что-то принадлежит, к владельцу добавляют 's и ставят его перед предметом: Tom's car (машина Тома), my sister's room (комната моей сестры). По-русски владелец обычно стоит после предмета в родительном падеже, а в английском порядок обратный: сначала владелец, потом предмет. Ближе всего русские формы вроде «мамина сумка» или «Петина машина», только 's можно добавить к любому слову, которое обозначает человека: my boss's office (кабинет моего начальника). Перед предметом тогда нет артикля: Tom's car, а не the car of Tom и не the Tom's car. Если множественное число оканчивается на -s, пишут только апостроф: my parents' house (дом моих родителей), the students' books (книги учеников). После неправильного множественного числа без -s снова ставят 's: the children's toys (детские игрушки), the women's toilets (женский туалет).",
+          "О вещах и местах вместо 's обычно говорят через of: the end of the film (конец фильма), the top of the page (верх страницы), the name of the street (название улицы). Русский родительный падеж у вещей обычно передают именно через of. Of здесь не значит «от» или «из», поэтому the end from the film неправильно. С людьми наоборот: the car of Tom звучит странно, там нужен 's.",
+          "О владельце спрашивают с помощью whose (чей, чья, чьё, чьи): Whose bag is this? (Чья это сумка?) Whose звучит так же, как who's (сокращение от who is, кто), но пишется иначе. А если хотите сказать, что человек один из ваших друзей, говорят a friend of mine (один мой друг), a colleague of my sister's (коллега моей сестры) или a cousin of ours (наш двоюродный брат или наша двоюродная сестра); a friend of me и a friend from me неправильны."
+        ],
+        "examples": [
+          {
+            "id": "a1-possessive-s-1",
+            "text": "This is Tom's car.",
+            "translation": "Это машина Тома.",
+            "focus": "Tom's",
+            "distractors": [
+              "Toms",
+              "Tom",
+              "Toms'"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessive-s-2",
+            "text": "My sister's room is always tidy.",
+            "translation": "В комнате моей сестры всегда порядок.",
+            "focus": "sister's",
+            "distractors": [
+              "sisters",
+              "sister",
+              "sisters's"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessive-s-3",
+            "text": "We're having lunch at my parents' house.",
+            "translation": "Мы обедаем у моих родителей.",
+            "focus": "parents' house",
+            "distractors": [
+              "parents's house",
+              "parents house",
+              "parent house"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessive-s-4",
+            "text": "The children's toys are everywhere.",
+            "translation": "Детские игрушки валяются повсюду.",
+            "focus": "children's",
+            "distractors": [
+              "childrens'",
+              "childrens",
+              "children"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessive-s-5",
+            "text": "I fell asleep before the end of the film.",
+            "translation": "Я заснул ещё до конца фильма.",
+            "focus": "the end of the film",
+            "distractors": [
+              "the films end",
+              "the end from the film",
+              "the film end"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessive-s-6",
+            "text": "Whose bag is this?",
+            "translation": "Чья это сумка?",
+            "focus": "Whose",
+            "distractors": [
+              "Who's",
+              "Who",
+              "Whom"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessive-s-7",
+            "text": "Ben is a friend of mine.",
+            "translation": "Бен – один из моих друзей.",
+            "focus": "of mine",
+            "distractors": [
+              "of me",
+              "from me",
+              "of my"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "whose",
+          "of",
+          "mine"
+        ]
+      }
+    },
+    {
+      "row": 9,
+      "label": "there is и there are",
+      "lesson": {
+        "id": "a1-there-is",
+        "level": "a1",
+        "title": "There is и there are: есть, имеется",
+        "summary": "С there is (ед. ч., неисчисляемое) и there are (мн. ч.) говорят, что что-то есть или где-то находится: There's a bank near here. По смыслу это русское «есть», но слово в слово его не переводят (не Is a bank). Потом о предмете говорят с it или they.",
+        "pattern": [
+          "There's (There is) + ед. ч. / неисчисляемое: There's a bank near here. There's some milk.",
+          "There are + мн. ч.: There are two supermarkets in our street.",
+          "Отрицание / вопрос: There isn't, There aren't any; Is there...? Are there any...?"
+        ],
+        "body": [
+          "Чтобы сказать, что что-то есть или где-то находится, используют there is или there are. There is стоит перед существительным в единственном числе или перед неисчисляемым (тем, что нельзя посчитать поштучно), например milk (молоко) или bread (хлеб): There's a bank near here (Здесь рядом есть банк), There's some bread on the table (На столе есть хлеб). There are стоит перед множественным числом: There are two supermarkets in our street (На нашей улице два супермаркета). В разговоре there is сокращают до there's. Глагол согласуется с существительным, которое идёт после него.",
+          "По-русски в таких предложениях место часто стоит в начале, а глагола нет вообще: «Рядом банк», «На кухне нет стульев». Поэтому у русскоговорящих часто получается Is a bank near here, Has a bank near here или It has a bank. Так нельзя: английскому предложению нужно подлежащее, и здесь его место занимает there. Это there не значит «там», оно только заполняет место подлежащего. Предложение начинается с there, а место обычно уходит в конец: There aren't any chairs in the kitchen (На кухне нет стульев). Русский родительный падеж (нет стульев, нет молока) в английском ничем не выражается: any chairs, any milk.",
+          "Отрицание звучит как there isn't (перед ед. ч. и неисчисляемым) и there aren't (перед мн. ч.), по-русски «нет»: There isn't a lift in this building (В этом здании нет лифта). Следите за двойным отрицанием: по-русски говорят «нет никаких стульев», а в английском допускается только одно отрицание: There aren't any chairs (или There are no chairs), а не There aren't no chairs. Для вопроса меняют порядок слов: Is there any milk? (Молоко есть?), Are there any good restaurants here? (Здесь есть хорошие рестораны?). С there is часто стоят a (один, какой-то) и some (немного, несколько) в утвердительных предложениях и any (какой-нибудь, сколько-нибудь) в вопросах и отрицаниях: There's some milk, но Is there any milk? и There isn't any milk.",
+          "There is вводит что-то новое. Когда потом говорят об этом предмете, берут it или they: There's a new café in town. It's very small. (В городе есть новое кафе. Оно очень маленькое.) Как и русское «оно», it показывает, что речь уже идёт о конкретном кафе. There's во втором предложении был бы ошибкой."
+        ],
+        "examples": [
+          {
+            "id": "a1-there-is-1",
+            "text": "There's a bank near here.",
+            "translation": "Здесь рядом есть банк.",
+            "focus": "There's",
+            "distractors": [
+              "Has",
+              "It has",
+              "Is"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-there-is-2",
+            "text": "There are two supermarkets in our street.",
+            "translation": "На нашей улице два супермаркета.",
+            "focus": "There are",
+            "distractors": [
+              "There is",
+              "It has",
+              "They are"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-there-is-3",
+            "text": "Is there any milk in the fridge?",
+            "translation": "В холодильнике ещё есть молоко?",
+            "focus": "Is there",
+            "distractors": [
+              "Are there",
+              "Is it",
+              "Has it"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-there-is-4",
+            "text": "Are there any good restaurants here?",
+            "translation": "Здесь есть хорошие рестораны?",
+            "focus": "Are there",
+            "distractors": [
+              "Is there",
+              "Are they",
+              "Has it"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-there-is-5",
+            "text": "There isn't a lift in this building.",
+            "translation": "В этом здании нет лифта.",
+            "focus": "isn't",
+            "distractors": [
+              "aren't",
+              "doesn't",
+              "hasn't"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-there-is-6",
+            "text": "There's a new café in town. It's very small.",
+            "translation": "В городе есть новое кафе. Оно очень маленькое.",
+            "focus": "It's",
+            "distractors": [
+              "There's",
+              "There is"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-there-is-7",
+            "text": "There's some bread on the table.",
+            "translation": "На столе есть хлеб.",
+            "focus": "some",
+            "distractors": [
+              "a",
+              "any"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-there-is-8",
+            "text": "There aren't any chairs in the kitchen.",
+            "translation": "На кухне нет стульев.",
+            "focus": "aren't any",
+            "distractors": [
+              "isn't any",
+              "aren't some",
+              "aren't no"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "there",
+          "some",
+          "any"
+        ]
+      }
+    },
+    {
+      "row": 10,
+      "label": "have got и have",
+      "lesson": {
+        "id": "a1-have-got",
+        "level": "a1",
+        "title": "Have got и have: «у меня есть» в британском английском",
+        "summary": "В британском английском о владении, семье и болезнях часто говорят have got: I've got a sister (у меня есть сестра). Вопрос: Have you got...?, отрицание: haven't got; Do you have...? тоже правильно. Для действий (have breakfast) и в прошедшем времени (I had) got не используют.",
+        "pattern": [
+          "I've / you've / we've / they've got, he's / she's / it's got + предмет: I've got a sister.",
+          "Have you got a car? Yes, I have. / No, I haven't. She hasn't got a car.",
+          "без got: have breakfast, have a shower; прошедшее время: I had a dog."
+        ],
+        "body": [
+          "Русскому «у меня есть» в английском соответствует глагол have (иметь), и подлежащим становится сам владелец: «У меня есть сестра» звучит как I've got a sister или I have a sister. В британской повседневной речи в значении «иметь, владеть» очень часто говорят have got: I've got a sister (у меня есть сестра), We've got a big garden (у нас большой сад), She's got a cold (у неё простуда). Have got почти всегда сокращают: I've got, you've got, we've got, they've got, а в третьем лице he's got, she's got, it's got, причём 's здесь означает has, а не is. Got здесь отдельного значения не имеет: have got значит просто «иметь». I got a sister без have неправильно и звучит как американское просторечие; к тому же I got обычно значит «я получил».",
+          "Для вопроса have ставят вперёд: Have you got a pen? (У тебя есть ручка?), Has your flat got a balcony? (В твоей квартире есть балкон?). Краткий ответ повторяет только have, без got: Yes, I have (есть) или No, I haven't (нет). Отрицание образуют с haven't got и hasn't got: We haven't got a car (у нас нет машины). Следите за двойным отрицанием: «у меня ничего нет» по-английски I haven't got anything, а не I haven't got nothing.",
+          "Have без got тоже правильно, в том числе в британском английском, со вспомогательным глаголом do в вопросах и отрицаниях: Do you have any children? (У вас есть дети?), I don't have a car (у меня нет машины). В американском английском это обычная форма. Не смешивайте эти два варианта: Do you have got...? или I don't have got неправильны.",
+          "Have got подходит только для «иметь» как состояния: владеть, иметь семью, встречу или болезнь (I've got a meeting at three, у меня встреча в три). Если have обозначает действие, got не ставят никогда: have breakfast (завтракать), have a shower (принимать душ), have a party (устраивать вечеринку). По-русски это обычно отдельные глаголы, поэтому такие выражения лучше учить целиком. Перед breakfast артикль не нужен: have breakfast, а не have a breakfast. В прошедшем времени got тоже исчезает: When I was a child, I had a dog (Когда я был ребёнком, у меня была собака)."
+        ],
+        "examples": [
+          {
+            "id": "a1-have-got-1",
+            "text": "I've got a sister and two brothers.",
+            "translation": "У меня есть сестра и два брата.",
+            "focus": "I've got",
+            "distractors": [
+              "I got",
+              "I'm got",
+              "I'm having"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-have-got-2",
+            "text": "She's got a cold, so she's staying at home.",
+            "translation": "У неё простуда, поэтому она сидит дома.",
+            "focus": "She's got",
+            "distractors": [
+              "She's",
+              "She have got",
+              "She's having"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-have-got-3",
+            "text": "Have you got a pen? – Yes, I have.",
+            "translation": "«У тебя есть ручка?» – «Есть».",
+            "focus": "I have",
+            "distractors": [
+              "I've",
+              "I've got",
+              "I got"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-have-got-4",
+            "text": "We haven't got a car.",
+            "translation": "У нас нет машины.",
+            "focus": "haven't got",
+            "distractors": [
+              "don't have got",
+              "hasn't got",
+              "not have got"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-have-got-5",
+            "text": "Do you have any children?",
+            "translation": "У вас есть дети?",
+            "focus": "Do",
+            "distractors": [
+              "Are",
+              "Is",
+              "Does"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-have-got-6",
+            "text": "I usually have breakfast at seven.",
+            "translation": "Обычно я завтракаю в семь.",
+            "focus": "have breakfast",
+            "distractors": [
+              "have got breakfast",
+              "have a breakfast",
+              "have the breakfast"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-have-got-7",
+            "text": "When I was a child, I had a dog.",
+            "translation": "В детстве у меня была собака.",
+            "focus": "had",
+            "distractors": [
+              "have got",
+              "has got",
+              "having"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-have-got-8",
+            "text": "Has your flat got a balcony?",
+            "translation": "В твоей квартире есть балкон?",
+            "focus": "Has",
+            "distractors": [
+              "Have",
+              "Does",
+              "Is"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "have",
+          "got",
+          "breakfast"
+        ]
+      }
+    }
+  ]
+}

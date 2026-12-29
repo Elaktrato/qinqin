@@ -1,0 +1,1458 @@
+{
+ "level": {
+  "id": "level-3"
+ },
+ "rows": [
+  {
+   "row": 1,
+   "label": "ㄷ irregular",
+   "lesson": {
+    "id": "l3-d-irregular",
+    "level": "level-3",
+    "title": "不规则动词：ㄷ 变成 ㄹ",
+    "summary": "有些动词词干末尾的 ㄷ 在元音前变成 ㄹ：듣다 → 들어요（听），걷다 → 걸어요（走），묻다 → 물어요（问）。在辅音前不变：듣고，듣지만。",
+    "pattern": [
+     "듣다 → 들어요, 들었어요, 들으면",
+     "걷다 → 걸어요；묻다（问）→ 물어요；깨닫다 → 깨달아요",
+     "规则变化：받다 → 받아요，닫다 → 닫아요，믿다 → 믿어요"
+    ],
+    "body": [
+     "少数几个常用动词，在以元音开头的词尾（-아/어요、-았/었어요、-(으)면、-(으)세요）前，会把 ㄷ 变成 ㄹ：음악을 들어요（我听音乐），공원을 걸었어요（我在公园散步了），길을 물어보세요（问问路吧）。在 -고、-지、-기 等以辅音开头的词尾前，ㄷ 保持不变：음악을 듣고 있어요。",
+     "以 ㄷ 结尾的动词很多是规则的，所以不规则的那几个要当作一张清单记住：듣다、걷다、묻다（问）、싣다（装载）、깨닫다（领悟）。规则动词有 받다（收到）、닫다（关）、믿다（相信），以及意思是“埋”的 묻다：문을 닫아요（我关门）。"
+    ],
+    "examples": [
+     {
+      "id": "l3-d-irregular-1",
+      "text": "저는 매일 음악을 들어요.",
+      "reading": "저는 매일 으마글 드러요.",
+      "translation": "我每天都听音乐。",
+      "focus": "들어요",
+      "distractors": [
+       "듣어요",
+       "들러요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l3-d-irregular-2",
+      "text": "어제 공원을 걸었어요.",
+      "reading": "어제 공워늘 거러써요.",
+      "translation": "我昨天在公园散步了。",
+      "focus": "걸었어요",
+      "distractors": [
+       "걷었어요",
+       "걸렀어요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l3-d-irregular-3",
+      "text": "모르면 선생님께 물어보세요.",
+      "reading": "모르면 선생님께 무러보세요.",
+      "translation": "不知道的话，就问问老师吧。",
+      "focus": "물어보세요",
+      "distractors": [
+       "묻어보세요",
+       "물보세요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l3-d-irregular-4",
+      "text": "지금 음악을 듣고 있어요.",
+      "reading": "지금 으마글 듣꼬 이써요.",
+      "translation": "我正在听音乐。",
+      "focus": "듣고",
+      "distractors": [
+       "들고",
+       "들어고"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l3-d-irregular-5",
+      "text": "창문을 닫아 주세요.",
+      "reading": "창무늘 다다 주세요.",
+      "translation": "请把窗户关上。",
+      "focus": "닫아",
+      "distractors": [
+       "달아",
+       "닫어"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 2,
+   "label": "ㅂ irregular",
+   "lesson": {
+    "id": "l3-b-irregular",
+    "level": "level-3",
+    "title": "不规则变化：ㅂ 变成 우",
+    "summary": "大多数以 ㅂ 结尾的形容词和一部分动词，在元音前把 ㅂ 变成 우：덥다 → 더워요（热），춥다 → 추워요（冷），쉽다 → 쉬워요（容易）。돕다 和 곱다 则变成 도와요、고와요。",
+    "pattern": [
+     "덥다 → 더워요, 더웠어요, 더우면",
+     "어렵다 → 어려워요; 맵다 → 매워요; 가깝다 → 가까워요",
+     "돕다 → 도와요；规则变化：입다 → 입어요，좁다 → 좁아요"
+    ],
+    "body": [
+     "词尾以元音开头时，ㅂ 变成 우，우 + 어 再缩合成 워：오늘 정말 더워요（今天真热），한국어는 어렵지만 재미있어요（韩语虽然难，但很有意思），김치가 너무 매워요（泡菜太辣了）。在 -(으)면 和 -(으)ㄴ 前，词尾里的 으 由 우 代替：추우면，쉬운 문제（简单的题）。",
+     "只有 돕다（帮助）和 곱다（细腻、美丽）变成 와：도와주세요（请帮帮我）。有些以 ㅂ 结尾的词是规则的，需要单独记住：입다（穿）→ 입어요，잡다（抓）→ 잡아요，좁다（窄）→ 좁아요。在以辅音开头的词尾前一律不变：덥고，덥지만。"
+    ],
+    "examples": [
+     {
+      "id": "l3-b-irregular-1",
+      "text": "오늘 정말 더워요.",
+      "translation": "今天真热。",
+      "focus": "더워요",
+      "distractors": [
+       "덥어요",
+       "더와요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l3-b-irregular-2",
+      "text": "김치가 너무 매워요.",
+      "translation": "泡菜太辣了。",
+      "focus": "매워요",
+      "distractors": [
+       "맵어요",
+       "매와요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l3-b-irregular-3",
+      "text": "이건 쉬운 문제예요.",
+      "translation": "这是一道简单的题。",
+      "focus": "쉬운",
+      "distractors": [
+       "쉽은",
+       "쉬은"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l3-b-irregular-4",
+      "text": "좀 도와주세요.",
+      "translation": "请帮帮我吧。",
+      "focus": "도와주세요",
+      "distractors": [
+       "도워주세요",
+       "돕아주세요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l3-b-irregular-5",
+      "text": "추우면 코트를 입으세요.",
+      "reading": "추우면 코트를 이브세요.",
+      "translation": "冷的话就穿上大衣吧。",
+      "focus": "입으세요",
+      "distractors": [
+       "이우세요",
+       "입우세요"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "덥다",
+     "춥다",
+     "쉽다",
+     "돕다"
+    ]
+   }
+  },
+  {
+   "row": 3,
+   "label": "ㅅ irregular",
+   "lesson": {
+    "id": "l3-s-irregular",
+    "level": "level-3",
+    "title": "不规则动词：ㅅ 脱落",
+    "summary": "有些动词词干末尾的 ㅅ 在元音前脱落：낫다 → 나아요（好转、痊愈），짓다 → 지어요（建造），붓다 → 부어요（倒；肿）。ㅅ 脱落后，前后的元音不缩合。",
+    "pattern": [
+     "낫다 → 나아요, 나았어요, 나으면",
+     "짓다 → 지어요; 붓다 → 부어요; 잇다 → 이어요",
+     "规则变化：웃다 → 웃어요，씻다 → 씻어요，벗다 → 벗어요"
+    ],
+    "body": [
+     "词尾以元音开头时，这些动词的 ㅅ 脱落，但两个音节仍然分开，不合并：감기가 다 나았어요（我的感冒全好了），집을 지었어요（他们盖了房子），빨리 나으세요（祝您早日康复）。在辅音前 ㅅ 保留：짓고，낫지만。",
+     "一些很常用的 ㅅ 结尾动词却是规则的：웃다（笑）→ 웃어요，씻다（洗）→ 씻어요，벗다（脱）→ 벗어요。要注意区分 나아요（好转）和 나요（出来），以及 지어요（建造）和 져요（输）。"
+    ],
+    "examples": [
+     {
+      "id": "l3-s-irregular-1",
+      "text": "감기가 다 나았어요.",
+      "reading": "감기가 다 나아써요.",
+      "translation": "我的感冒全好了。",
+      "focus": "나았어요",
+      "distractors": [
+       "낫었어요",
+       "났어요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l3-s-irregular-2",
+      "text": "빨리 나으세요.",
+      "translation": "祝您早日康复。",
+      "focus": "나으세요",
+      "distractors": [
+       "낫으세요",
+       "나세요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l3-s-irregular-3",
+      "text": "그 사람은 집을 지었어요.",
+      "reading": "그 사라믄 지블 지어써요.",
+      "translation": "他盖了一栋房子。",
+      "focus": "지었어요",
+      "distractors": [
+       "짓었어요",
+       "졌어요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l3-s-irregular-4",
+      "text": "컵에 물을 부어 주세요.",
+      "reading": "커베 무를 부어 주세요.",
+      "translation": "请往杯子里倒点水。",
+      "focus": "부어",
+      "distractors": [
+       "붓어",
+       "부워"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l3-s-irregular-5",
+      "text": "아이가 크게 웃어요.",
+      "reading": "아이가 크게 우서요.",
+      "translation": "孩子笑得很大声。",
+      "focus": "웃어요",
+      "distractors": [
+       "우어요",
+       "웄어요"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "짓다"
+    ]
+   }
+  },
+  {
+   "row": 4,
+   "label": "르 irregular",
+   "lesson": {
+    "id": "l3-reu-irregular",
+    "level": "level-3",
+    "title": "不规则变化：르 多出一个 ㄹ",
+    "summary": "以 르 结尾的动词，在 -아/어 前去掉 으，并多加一个 ㄹ：모르다 → 몰라요（不知道），부르다 → 불러요（叫；唱），다르다 → 달라요（不同）。",
+    "pattern": [
+     "모르다 → 몰라요, 몰랐어요",
+     "부르다 → 불러요; 빠르다 → 빨라요; 고르다 → 골라요",
+     "其他词尾前不变：모르고，모르면，모르는"
+    ],
+    "body": [
+     "几乎所有以 르 结尾的词干在 -아/어 词尾前都这样变化：저는 그 사람을 몰라요（我不认识那个人），노래를 불렀어요（我唱了歌），지하철이 빨라요（地铁很快），한국과 일본은 문화가 달라요（韩国和日本文化不同）。用 아 还是 어 仍按一般规则看前一个元音：몰라（前面是 ㅗ），불러（前面是 ㅜ）。",
+     "词尾不以 -아/어 开头时，词干不变：모르면 물어보세요，노래를 부르고 싶어요，빠른 기차。少数动词，如 따르다（跟随；倒）、치르다（支付；举行）和 들르다（顺便去），属于 으 脱落动词：따라요，치러요，들러요。"
+    ],
+    "examples": [
+     {
+      "id": "l3-reu-irregular-1",
+      "text": "저는 그 사람을 몰라요.",
+      "reading": "저는 그 사라믈 몰라요.",
+      "translation": "我不认识那个人。",
+      "focus": "몰라요",
+      "distractors": [
+       "모라요",
+       "모르어요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l3-reu-irregular-2",
+      "text": "노래방에서 노래를 불렀어요.",
+      "reading": "노래방에서 노래를 불러써요.",
+      "translation": "我在练歌房唱了歌。",
+      "focus": "불렀어요",
+      "distractors": [
+       "부렀어요",
+       "부르었어요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l3-reu-irregular-3",
+      "text": "지하철이 버스보다 빨라요.",
+      "reading": "지하처리 버스보다 빨라요.",
+      "translation": "地铁比公交车快。",
+      "focus": "빨라요",
+      "distractors": [
+       "빠라요",
+       "빠르아요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l3-reu-irregular-4",
+      "text": "두 나라는 문화가 달라요.",
+      "translation": "两个国家的文化不同。",
+      "focus": "달라요",
+      "distractors": [
+       "다라요",
+       "다르아요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l3-reu-irregular-5",
+      "text": "모르면 물어보세요.",
+      "reading": "모르면 무러보세요.",
+      "translation": "不知道的话就问吧。",
+      "focus": "모르면",
+      "distractors": [
+       "몰르면",
+       "몰라면"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "모르다",
+     "다르다"
+    ]
+   }
+  },
+  {
+   "row": 5,
+   "label": "ㅎ irregular",
+   "lesson": {
+    "id": "l3-h-irregular",
+    "level": "level-3",
+    "title": "不规则形容词：颜色词和 이렇다 的 ㅎ 脱落",
+    "summary": "빨갛다（红）、그렇다（那样）、어떻다（怎么样）等以 ㅎ 结尾的形容词，在元音前脱落 ㅎ：빨개요，그래요，어때요；修饰名词时为 빨간，그런，어떤。",
+    "pattern": [
+     "빨갛다 → 빨개요, 빨간 사과; 하얗다 → 하얘요, 하얀",
+     "그렇다 → 그래요, 그런; 이렇다 → 이래요, 이런",
+     "어떻다 → 어때요?, 어떤；规则变化：좋다 → 좋아요，놓다 → 놓아요"
+    ],
+    "body": [
+     "颜色词以及 이렇다/그렇다/저렇다/어떻다 这一组词，在 -아/어 前去掉 ㅎ，元音变成 ㅐ：하늘이 파래요（天很蓝），네, 그래요（对，是这样），날씨가 어때요?（天气怎么样？）。在 -(으)ㄴ 前，ㅎ 和 으 都脱落：빨간 사과（红苹果），어떤 음식（什么样的食物），그런 사람（那样的人）。",
+     "좋다（好）、놓다（放）和 낳다（生育）是规则的：좋아요，놓았어요。在辅音前一律不变：빨갛고，그렇지만（但是）。하얗다（白）变成 하얘요，元音是 ㅒ。"
+    ],
+    "examples": [
+     {
+      "id": "l3-h-irregular-1",
+      "text": "오늘 하늘이 정말 파래요.",
+      "reading": "오늘 하느리 정말 파래요.",
+      "translation": "今天天空真蓝。",
+      "focus": "파래요",
+      "distractors": [
+       "파랗아요",
+       "파라요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l3-h-irregular-2",
+      "text": "날씨가 어때요?",
+      "translation": "天气怎么样？",
+      "focus": "어때요",
+      "distractors": [
+       "어떻어요",
+       "어떠요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l3-h-irregular-3",
+      "text": "빨간 사과를 샀어요.",
+      "reading": "빨간 사과를 사써요.",
+      "translation": "我买了红苹果。",
+      "focus": "빨간",
+      "distractors": [
+       "빨갛은",
+       "빨개는"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l3-h-irregular-4",
+      "text": "어떤 음식을 좋아해요?",
+      "reading": "어떤 음시글 조아해요?",
+      "translation": "你喜欢什么样的食物？",
+      "focus": "어떤",
+      "distractors": [
+       "어떻은",
+       "어때는"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l3-h-irregular-5",
+      "text": "이 노래가 정말 좋아요.",
+      "reading": "이 노래가 정말 조아요.",
+      "translation": "这首歌真好听。",
+      "focus": "좋아요",
+      "distractors": [
+       "좋애요",
+       "조애요"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "빨갛다",
+     "그렇다",
+     "어떻다"
+    ]
+   }
+  },
+  {
+   "row": 6,
+   "label": "ㄹ-drop and 으-drop",
+   "lesson": {
+    "id": "l3-l-eu-drop",
+    "level": "level-3",
+    "title": "ㄹ 脱落和 으 脱落的词干",
+    "summary": "以 ㄹ 结尾的词干在 ㄴ、ㅂ、ㅅ 前脱落 ㄹ：살다 → 사세요，삽니다，사는 곳。以 으 结尾的词干在 -아/어 前脱落 으：쓰다 → 써요，바쁘다 → 바빠요，예쁘다 → 예뻐요。",
+    "pattern": [
+     "ㄹ 词干：알다 → 아세요，압니다，아는；만들다 → 만드는",
+     "ㄹ 词干在 -아요、-고 前保留 ㄹ：살아요，살고",
+     "으 词干：쓰다 → 써요，크다 → 커요，아프다 → 아파요"
+    ],
+    "body": [
+     "以 ㄹ 结尾的词干遇到带 -(으) 的词尾时，把 ㄹ 当作元音看待（不加 으：살면，만들러）；在 ㄴ、ㅂ、ㅅ 前则脱落 ㄹ：어디 사세요?（您住在哪里？），저는 그 사람을 압니다（我认识他），빵을 만드는 사람（做面包的人）。与 -아/어요 和 -고 连用时，ㄹ 保留：서울에 살아요。",
+     "以元音 으 结尾的词干在 -아/어 前脱落 으，用 아 还是 어 取决于前一个音节：바쁘다 → 바빠요，예쁘다 → 예뻐요。单音节词干用 어：쓰다 → 써요（写；用），크다 → 커요（大），끄다 → 꺼요（关掉）。르 词干是另一类，见前面的课。"
+    ],
+    "examples": [
+     {
+      "id": "l3-l-eu-drop-1",
+      "text": "어디 사세요?",
+      "translation": "您住在哪里？",
+      "focus": "사세요",
+      "distractors": [
+       "살으세요",
+       "살세요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l3-l-eu-drop-2",
+      "text": "빵을 만드는 사람이에요.",
+      "reading": "빵을 만드는 사라미에요.",
+      "translation": "他是做面包的人。",
+      "focus": "만드는",
+      "distractors": [
+       "만들는",
+       "만들으는"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l3-l-eu-drop-3",
+      "text": "요즘 너무 바빠요.",
+      "translation": "我最近太忙了。",
+      "focus": "바빠요",
+      "distractors": [
+       "바쁘어요",
+       "바뻐요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l3-l-eu-drop-4",
+      "text": "편지를 써요.",
+      "translation": "我在写信。",
+      "focus": "써요",
+      "distractors": [
+       "쓰어요",
+       "쓰요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l3-l-eu-drop-5",
+      "text": "저는 서울에 살아요.",
+      "reading": "저는 서우레 사라요.",
+      "translation": "我住在首尔。",
+      "focus": "살아요",
+      "distractors": [
+       "사아요",
+       "사라요"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "살다",
+     "바쁘다"
+    ]
+   }
+  },
+  {
+   "row": 7,
+   "label": "Adnominal -는",
+   "lesson": {
+    "id": "l3-neun",
+    "level": "level-3",
+    "title": "用动词修饰名词：-는",
+    "summary": "动作动词词干 + -는 放在名词前，构成现在时的定语：지금 자는 아이（现在正在睡觉的孩子），제가 좋아하는 음식（我喜欢的食物）。있다/없다 也用 -는：맛있는 빵。",
+    "pattern": [
+     "动词词干 + 는 + 名词：읽는 책，가는 사람",
+     "ㄹ 词干脱落 ㄹ：살다 → 사는 곳，만들다 → 만드는",
+     "있다/없다：재미있는 영화，맛없는 음식"
+    ],
+    "body": [
+     "韩语和汉语一样，把修饰成分放在名词前面，相当于汉语的“……的 + 名词”，只是韩语不用“的”，而是靠动词的词尾：저기 커피를 마시는 사람이 제 친구예요（那边在喝咖啡的人是我朋友），제가 다니는 회사（我上班的公司）。这种定语从句里没有关系代词，从句的主语用 이/가，而不用 은/는。",
+     "-는 用于动作动词以及由 있다/없다 构成的词：재미있는 책（有意思的书），맛있는 음식（好吃的食物）。形容词则用 -(으)ㄴ（见下一课）：说 큰 집，不说 크는 집。动词表示过去和将来的定语分别用 -(으)ㄴ 和 -(으)ㄹ。"
+    ],
+    "examples": [
+     {
+      "id": "l3-neun-1",
+      "text": "커피를 마시는 사람이 제 친구예요.",
+      "reading": "커피를 마시는 사라미 제 친구예요.",
+      "translation": "在喝咖啡的那个人是我朋友。",
+      "focus": "마시는",
+      "distractors": [
+       "마신는",
+       "마셔는"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l3-neun-2",
+      "text": "제가 좋아하는 음식은 비빔밥이에요.",
+      "reading": "제가 조아하는 음시근 비빔바비에요.",
+      "translation": "我喜欢的食物是拌饭。",
+      "focus": "좋아하는",
+      "distractors": [
+       "좋아한는",
+       "좋아해는"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l3-neun-3",
+      "text": "지금 사는 곳이 어디예요?",
+      "reading": "지금 사는 고시 어디예요?",
+      "translation": "你现在住在哪儿？",
+      "focus": "사는",
+      "distractors": [
+       "살는",
+       "살으는"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l3-neun-4",
+      "text": "재미있는 영화를 봤어요.",
+      "reading": "재미인는 영화를 봐써요.",
+      "translation": "我看了一部很有意思的电影。",
+      "focus": "재미있는",
+      "distractors": [
+       "재미있은",
+       "재미있을"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l3-neun-5",
+      "text": "저는 큰 집에 살아요.",
+      "reading": "저는 큰 지베 사라요.",
+      "translation": "我住在一栋大房子里。",
+      "focus": "큰",
+      "distractors": [
+       "크는",
+       "클"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "-는"
+    ]
+   }
+  },
+  {
+   "row": 8,
+   "label": "Adnominal -(으)ㄴ",
+   "lesson": {
+    "id": "l3-eun",
+    "level": "level-3",
+    "title": "修饰名词：形容词和动词过去时用 -(으)ㄴ",
+    "summary": "-(으)ㄴ 放在名词前，可以让形容词作定语（예쁜 꽃，漂亮的花；작은 방，小房间），也可以让动词构成表示过去的定语（어제 본 영화，我昨天看的电影）。",
+    "pattern": [
+     "形容词（元音结尾）+ ㄴ：예쁜，큰，바쁜；（辅音结尾）+ 은：작은，좋은",
+     "动词过去：본 영화，먹은 음식，만든 케이크",
+     "이다：학생인 친구（是学生的朋友）"
+    ],
+    "body": [
+     "韩语的形容词在语法上和动词一样变化（这一点和汉语相似：汉语形容词也能直接作谓语，如“花很漂亮”），所以修饰名词时要用定语词尾：예쁜 꽃（漂亮的花），좋은 사람（好人），따뜻한 커피（热咖啡）。元音后加 -ㄴ，辅音后加 -은；ㅂ 和 ㅎ 不规则词照常变化（추운 날 冷天，빨간 차 红色的车）。",
+     "与动作动词连用时，-(으)ㄴ 表示动作已经完成：어제 본 영화가 재미있었어요（我昨天看的电影很有意思），엄마가 만든 음식（妈妈做的饭菜）。汉语的“的”不分时间，韩语却用词尾区分：比较 읽는 책（我正在读的书）和 읽은 책（我读过的书）。이다 变成 -인：의사인 언니（当医生的姐姐）。"
+    ],
+    "examples": [
+     {
+      "id": "l3-eun-1",
+      "text": "예쁜 꽃을 샀어요.",
+      "reading": "예쁜 꼬츨 사써요.",
+      "translation": "我买了漂亮的花。",
+      "focus": "예쁜",
+      "distractors": [
+       "예쁘는",
+       "예쁠"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l3-eun-2",
+      "text": "작은 방이 좋아요.",
+      "reading": "자근 방이 조아요.",
+      "translation": "我喜欢小房间。",
+      "focus": "작은",
+      "distractors": [
+       "작는",
+       "작ㄴ"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l3-eun-3",
+      "text": "어제 본 영화가 재미있었어요.",
+      "reading": "어제 본 영화가 재미이써써요.",
+      "translation": "我昨天看的电影很有意思。",
+      "focus": "본",
+      "distractors": [
+       "보는",
+       "볼"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l3-eun-4",
+      "text": "엄마가 만든 음식이 제일 맛있어요.",
+      "reading": "엄마가 만든 음시기 제일 마시써요.",
+      "translation": "妈妈做的饭菜最好吃。",
+      "focus": "만든",
+      "distractors": [
+       "만들은",
+       "만들는"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l3-eun-5",
+      "text": "지금 읽는 책은 어려워요.",
+      "reading": "지금 잉는 채근 어려워요.",
+      "translation": "我现在读的这本书很难。",
+      "focus": "읽는",
+      "distractors": [
+       "읽은",
+       "읽을"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "-은"
+    ]
+   }
+  },
+  {
+   "row": 9,
+   "label": "Adnominal -(으)ㄹ",
+   "lesson": {
+    "id": "l3-eul",
+    "level": "level-3",
+    "title": "表示将来的定语：-(으)ㄹ",
+    "summary": "-(으)ㄹ 放在名词前，表示将要发生或可能发生的事：내일 할 일（明天要做的事），먹을 것（吃的东西），갈 사람（要去的人）。",
+    "pattern": [
+     "词干（元音或 ㄹ 结尾）+ ㄹ：볼，할，만들；（辅音结尾）+ 을：먹을，읽을",
+     "常用：할 일，먹을 것，마실 것，살 집",
+     "也用于固定句型：-(으)ㄹ 때，-(으)ㄹ 수 있다，-(으)ㄹ 거예요"
+    ],
+    "body": [
+     "这种表示预期的定语形式用于还没有发生的动作：내일 할 일이 많아요（明天要做的事很多），뭐 마실 것 좀 주세요（请给我点喝的），같이 여행 갈 사람?（有谁要和我一起去旅行吗？）。元音或 ㄹ 后用 -ㄹ，辅音后用 -을。",
+     "很多语法句型都以它为基础，例如 -(으)ㄹ 거예요、-(으)ㄹ 수 있다 和 -(으)ㄹ 때。-(으)ㄹ 后面的平音要读成紧音：먹을 것（读作 머글 껃），갈 사람（读作 갈 싸람）；后面接 이 时要添加 ㄴ，并读成 ㄹ：할 일（读作 할릴）。比较 먹은 음식（吃过的食物）、먹는 음식（正在吃的食物）和 먹을 음식（要吃的食物）。"
+    ],
+    "examples": [
+     {
+      "id": "l3-eul-1",
+      "text": "내일 할 일이 많아요.",
+      "reading": "내일 할 리리 마나요.",
+      "translation": "明天要做的事情很多。",
+      "focus": "할",
+      "distractors": [
+       "하기",
+       "한"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l3-eul-2",
+      "text": "마실 것 좀 주세요.",
+      "reading": "마실 껃 좀 주세요.",
+      "translation": "请给我点喝的。",
+      "focus": "마실",
+      "distractors": [
+       "마시는",
+       "마신"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l3-eul-3",
+      "text": "먹을 음식을 샀어요.",
+      "reading": "머글 음시글 사써요.",
+      "translation": "我买了要吃的东西。",
+      "focus": "먹을",
+      "distractors": [
+       "먹기",
+       "먹ㄹ"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l3-eul-4",
+      "text": "같이 여행 갈 사람을 찾아요.",
+      "reading": "가치 여행 갈 싸라믈 차자요.",
+      "translation": "我在找一起去旅行的人。",
+      "focus": "갈",
+      "distractors": [
+       "가기",
+       "간"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l3-eul-5",
+      "text": "어제 먹은 음식이 맛있었어요.",
+      "reading": "어제 머근 음시기 마시써써요.",
+      "translation": "我昨天吃的东西很好吃。",
+      "focus": "먹은",
+      "distractors": [
+       "먹을",
+       "먹는"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "-을"
+    ]
+   }
+  },
+  {
+   "row": 10,
+   "label": "When: -(으)ㄹ 때",
+   "lesson": {
+    "id": "l3-l-ttae",
+    "level": "level-3",
+    "title": "……的时候：-(으)ㄹ 때",
+    "summary": "词干 + -(으)ㄹ 때 表示“……的时候”：어릴 때（小时候），한국에 갈 때（去韩国的时候）。名词后直接加 때：방학 때，점심 때。",
+    "pattern": [
+     "词干 + (으)ㄹ 때：갈 때，먹을 때，바쁠 때",
+     "过去：-았/었을 때：도착했을 때（到了的时候）",
+     "名词 + 때：휴가 때，학생 때"
+    ],
+    "body": [
+     "-(으)ㄹ 때 交代主句发生的时间：시간이 있을 때 책을 읽어요（有时间的时候我看书），어릴 때 부산에 살았어요（我小时候住在釜山），밥 먹을 때 TV를 봐요（吃饭的时候我看电视）。它由表示预期的 -(으)ㄹ 加上名词 때（时候）构成，结构和汉语的“……的时候”很像。",
+     "如果某个动作在主句之前已经完成，就用过去时 -았/었을 때：집에 도착했을 때 비가 왔어요（我到家的时候正在下雨）。名词后直接加 때：방학 때（放假的时候），고등학생 때（上高中的时候）。有些时间名词要用 에 而不用 때：说 아침에，不说 아침 때，虽然汉语可以说“早上的时候”。"
+    ],
+    "examples": [
+     {
+      "id": "l3-l-ttae-1",
+      "text": "시간이 있을 때 책을 읽어요.",
+      "reading": "시가니 이쓸 때 채글 일거요.",
+      "translation": "有时间的时候我会看书。",
+      "focus": "있을",
+      "distractors": [
+       "있는",
+       "있은"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l3-l-ttae-2",
+      "text": "어릴 때 부산에 살았어요.",
+      "reading": "어릴 때 부사네 사라써요.",
+      "translation": "我小时候住在釜山。",
+      "focus": "어릴",
+      "distractors": [
+       "어린",
+       "어리는"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l3-l-ttae-3",
+      "text": "밥 먹을 때 TV를 봐요.",
+      "reading": "밤 머글 때 티비를 봐요.",
+      "translation": "我吃饭的时候看电视。",
+      "focus": "먹을",
+      "distractors": [
+       "먹는",
+       "먹은"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l3-l-ttae-4",
+      "text": "집에 도착했을 때 비가 왔어요.",
+      "reading": "지베 도차캐쓸 때 비가 와써요.",
+      "translation": "我到家的时候正在下雨。",
+      "focus": "도착했을",
+      "distractors": [
+       "도착하는",
+       "도착한"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l3-l-ttae-5",
+      "text": "방학 때 여행을 가요.",
+      "translation": "放假的时候我会去旅行。",
+      "focus": "때",
+      "distractors": [
+       "에서",
+       "을"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l3-l-ttae-6",
+      "text": "아침에 운동해요.",
+      "reading": "아치메 운동해요.",
+      "translation": "我早上运动。",
+      "focus": "아침에",
+      "distractors": [
+       "아침 때",
+       "아침을"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 11,
+   "label": "Nominalisers -는 것, -기",
+   "lesson": {
+    "id": "l3-geot-gi",
+    "level": "level-3",
+    "title": "把动词变成名词：-는 것 和 -기",
+    "summary": "词干 + -는 것 或 -기 可以把动词变成名词性成分：요리하는 것을 좋아해요（我喜欢做饭），한국어는 읽기가 쉬워요（韩语读起来容易）。口语中 것 常说成 거。",
+    "pattern": [
+     "词干 + 는 것（거）：노래하는 것，보는 거",
+     "词干 + 기：듣기，말하기；쓰기가 어려워요",
+     "固定搭配：-기 시작하다，-기 싫다，-기 좋다，-기 쉽다"
+    ],
+    "body": [
+     "-는 것 是把一个动作当作一件事来谈的通用方式：저는 영화 보는 것을 좋아해요（我喜欢看电影），제 취미는 사진 찍는 거예요（我的爱好是拍照）。汉语的动词可以直接作主语或宾语（“我喜欢看电影”），韩语则要先加上 -는 것 这样的形式。口语中 것을 缩略为 걸，것이 缩略为 게，것 说成 거。",
+     "-기 用于固定句型，以及表示难易、好恶的形容词前：이 책은 읽기 쉬워요（这本书很好读），비가 오기 시작했어요（开始下雨了），오늘은 나가기 싫어요（今天不想出门）。它还用来称说语言技能：듣기，말하기，읽기，쓰기（听、说、读、写）。"
+    ],
+    "examples": [
+     {
+      "id": "l3-geot-gi-1",
+      "text": "저는 영화 보는 것을 좋아해요.",
+      "reading": "저는 영화 보는 거슬 조아해요.",
+      "translation": "我喜欢看电影。",
+      "focus": "보는",
+      "distractors": [
+       "보기는",
+       "본"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l3-geot-gi-2",
+      "text": "제 취미는 사진 찍는 거예요.",
+      "reading": "제 취미는 사진 찡는 거예요.",
+      "translation": "我的爱好是拍照。",
+      "focus": "거예요",
+      "distractors": [
+       "기예요",
+       "것이요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l3-geot-gi-3",
+      "text": "이 책은 읽기 쉬워요.",
+      "reading": "이 채근 일끼 쉬워요.",
+      "translation": "这本书很好读。",
+      "focus": "읽기",
+      "distractors": [
+       "읽는",
+       "읽어"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l3-geot-gi-4",
+      "text": "비가 오기 시작했어요.",
+      "reading": "비가 오기 시자캐써요.",
+      "translation": "开始下雨了。",
+      "focus": "오기",
+      "distractors": [
+       "오는",
+       "와"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l3-geot-gi-5",
+      "text": "오늘은 나가기 싫어요.",
+      "reading": "오느른 나가기 시러요.",
+      "translation": "今天不想出门。",
+      "focus": "나가기",
+      "distractors": [
+       "나가게",
+       "나가고"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "것"
+    ]
+   }
+  },
+  {
+   "row": 12,
+   "label": "Background: -는데",
+   "lesson": {
+    "id": "l3-neunde",
+    "level": "level-3",
+    "title": "交代背景：-는데 / -(으)ㄴ데",
+    "summary": "-는데（接动词和 있다/없다）或 -(으)ㄴ데（接形容词）连接两个分句，用来交代背景、表示对比或作铺垫：비가 오는데 우산이 없어요（下雨了，可我没有伞）。",
+    "pattern": [
+     "动词、있다/없다 + 는데：가는데，맛있는데",
+     "形容词 + (으)ㄴ데：큰데，작은데；이다 → 인데",
+     "过去：-았/었는데：갔는데，좋았는데"
+    ],
+    "body": [
+     "-는데 是最常用的连接词尾之一。它先交代一个情况，后一个分句再针对这个情况作出反应：배가 고픈데 뭐 먹을까요?（我饿了，我们吃点什么吧？），지금 회의 중인데 나중에 전화할게요（我现在在开会，稍后给你打电话）。它也可以表示对比：이 옷은 예쁜데 너무 비싸요（这件衣服很漂亮，但是太贵了）。汉语在这些地方会用“所以”“但是”或者干脆不用关联词，韩语都可以用 -는데。",
+     "用在句末时，-는데요 能使语气委婉，并留给对方回应的余地：저는 괜찮은데요（我倒是没关系……）。表示过去时，所有词干都用 -았/었는데：어제 갔는데 문을 닫았어요（我昨天去了，可是没开门）。记住：动词和 있다/없다 用 -는데，形容词用 -(으)ㄴ데。"
+    ],
+    "examples": [
+     {
+      "id": "l3-neunde-1",
+      "text": "비가 오는데 우산이 없어요.",
+      "reading": "비가 오는데 우사니 업써요.",
+      "translation": "下雨了，可我没有伞。",
+      "focus": "오는데",
+      "distractors": [
+       "온데",
+       "오은데"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l3-neunde-2",
+      "text": "배가 고픈데 뭐 먹을까요?",
+      "reading": "배가 고픈데 뭐 머글까요?",
+      "translation": "我饿了，我们吃点什么吧？",
+      "focus": "고픈데",
+      "distractors": [
+       "고프는데",
+       "고프은데"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l3-neunde-3",
+      "text": "이 옷은 예쁜데 너무 비싸요.",
+      "reading": "이 오슨 예쁜데 너무 비싸요.",
+      "translation": "这件衣服很漂亮，就是太贵了。",
+      "focus": "예쁜데",
+      "distractors": [
+       "예쁘는데",
+       "예쁘고"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l3-neunde-4",
+      "text": "지금 회의 중인데 나중에 전화할게요.",
+      "reading": "지금 회의 중인데 나중에 전화할께요.",
+      "translation": "我现在在开会，稍后给你回电话。",
+      "focus": "중인데",
+      "distractors": [
+       "중는데",
+       "중이는데"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l3-neunde-5",
+      "text": "어제 갔는데 문을 닫았어요.",
+      "reading": "어제 간는데 무늘 다다써요.",
+      "translation": "我昨天去了，可是关门了。",
+      "focus": "갔는데",
+      "distractors": [
+       "간데",
+       "갔은데"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l3-neunde-6",
+      "text": "그 식당은 맛있는데 좀 멀어요.",
+      "reading": "그 식땅은 마신는데 좀 머러요.",
+      "translation": "那家餐厅很好吃，就是有点远。",
+      "focus": "맛있는데",
+      "distractors": [
+       "맛있은데",
+       "맛있데"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "-는데"
+    ]
+   }
+  },
+  {
+   "row": 13,
+   "label": "Casual speech 반말",
+   "lesson": {
+    "id": "l3-banmal",
+    "level": "level-3",
+    "title": "非敬语：반말（半语）",
+    "summary": "和亲密的朋友说话、对孩子或家里比自己小的人说话时，把 해요 体的 요 去掉即可：가요 → 가，먹어요 → 먹어，했어요 → 했어。이에요/예요 变成 이야/야。",
+    "pattern": [
+     "해요 去掉 요：가，먹어，좋아，했어，갈 거야",
+     "N이에요 → N이야；N예요 → N야（N 为名词）",
+     "嗯/不：응 / 아니；我：나，내가；你：너，네가（常说成 니가）"
+    ],
+    "body": [
+     "반말 的字面意思是“半语”，指不带敬语的随便说法，就是去掉 요 的 해요 体：뭐 해?（你在干什么？），밥 먹었어?（吃饭了吗？），나 지금 바빠（我现在很忙）。同一个形式可以用作陈述、疑问和提议，靠语调来区分。이다 在辅音后变成 이야，在元音后变成 야：내 친구야（这是我朋友）。汉语主要靠“您”和客气的用词表示礼貌，韩语的礼貌程度则体现在每个句子的词尾上。",
+     "说 반말 时还要换用随便的词：用 나（我）代替 저，用 너（你），用 응（嗯）和 아니（不）。只能对亲密的朋友、孩子以及同意你这样说话的人使用；对陌生人（哪怕是比你年轻的成年人）或比你年长的人说 반말 都很失礼。拿不准的时候，就用 해요。"
+    ],
+    "examples": [
+     {
+      "id": "l3-banmal-1",
+      "text": "뭐 해?",
+      "translation": "你在干嘛？",
+      "focus": "해",
+      "distractors": [
+       "하요",
+       "합니다"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l3-banmal-2",
+      "text": "밥 먹었어?",
+      "reading": "밤 머거써?",
+      "translation": "吃饭了吗？",
+      "focus": "먹었어",
+      "distractors": [
+       "먹았어",
+       "먹었다요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l3-banmal-3",
+      "text": "나 지금 바빠.",
+      "translation": "我现在很忙。",
+      "focus": "나",
+      "distractors": [
+       "저",
+       "제"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l3-banmal-4",
+      "text": "이건 내 동생이야.",
+      "translation": "这是我弟弟（妹妹）。",
+      "focus": "동생이야",
+      "distractors": [
+       "동생야",
+       "동생이에"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l3-banmal-5",
+      "text": "응, 내일 학교 가.",
+      "reading": "응, 내일 학꾜 가.",
+      "translation": "嗯，明天去学校。",
+      "focus": "응",
+      "distractors": [
+       "네",
+       "아니요"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l3-banmal-6",
+      "text": "선생님, 안녕하세요?",
+      "translation": "老师，您好！",
+      "focus": "안녕하세요",
+      "distractors": [
+       "안녕",
+       "안녕해"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

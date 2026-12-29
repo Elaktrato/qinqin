@@ -41,7 +41,7 @@ const (
 	maxLineBytes   = 400
 	maxTaiwan      = 2000
 	maxSkip        = 2000
-	maxAlternates  = 8
+	maxAlternates  = 16
 	defaultUnit    = 80
 	defaultSection = 75
 )
@@ -653,7 +653,7 @@ func (c *Course) checkSkip() error {
 	return nil
 }
 
-// checkGrammarLanguages checks the grammar packs of other explanation languages: pack ids, language codes, at most 8
+// checkGrammarLanguages checks the grammar packs of other explanation languages: pack ids, language codes, at most 16
 // of each.
 func (c *Course) checkGrammarLanguages() error {
 	if len(c.GrammarLanguages) > maxAlternates {

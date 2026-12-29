@@ -104,7 +104,7 @@ Unknown members are refused, and so are `words` in a unit of a levelled section:
 - **`skip`** (at most 2000): written forms (as a level list names them, no stress marks, at most 64 bytes each, each
   once) of level-list words the fill leaves out (a level that is a frequency band, such as ≈ B1 of `ru-levels`). The
   pack still holds no unit words; it only names the words it does not teach.
-- **`grammarLanguages`** (at most 8 packs, 8 languages each): per grammar pack the units' points name, the pack of
+- **`grammarLanguages`** (at most 16 packs, 16 languages each): per grammar pack the units' points name, the pack of
   the same lessons explained in another language (`{"ru-grammar": {"de": "ru-grammar-de"}}`).
 - **`build`** (at most 12): sentences to build, each 2–12 `tiles` in the right order, an optional `reading` and a
   `translation`.

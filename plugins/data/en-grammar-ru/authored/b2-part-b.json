@@ -1,0 +1,1477 @@
+{
+  "level": {
+    "id": "b2"
+  },
+  "rows": [
+    {
+      "row": 10,
+      "label": "Усиление: I do like it",
+      "lesson": {
+        "id": "b2-emphasis",
+        "level": "b2",
+        "title": "Усиление в английском: I do like it, the very same day, the manager himself",
+        "summary": "Ударное do, does или did перед начальной формой глагола усиливает утвердительное предложение: I do like it. Кроме того, есть the very (именно), местоимения на -self (the manager himself), ever в вопросах (Why ever...?) и at all или whatsoever после отрицания.",
+        "pattern": [
+          "do / does / did (под ударением) + начальная форма: I do like it. She did call.",
+          "the very + существительное; существительное + himself, herself...: the very same day, the manager himself",
+          "Why ever...? – not ... at all – no + существительное + whatsoever"
+        ],
+        "body": [
+          "По-русски предложение делают выразительнее словами «же», «всё-таки», «правда», «действительно» или интонацией: «Мне правда нравится твоя квартира». В английском для этого есть особое средство, emphatic do (усилительное do). В утвердительном предложении в Present Simple или Past Simple перед начальной формой глагола ставят do, does или did и произносят его с ударением: I do like your new flat (Мне правда нравится твоя новая квартира), He does work hard (Он ведь действительно много работает), She did call (Она же звонила). Смысловой глагол после него всегда стоит в начальной форме, как в вопросах и отрицаниях: She did call, а не she did called; he does work, а не he does works. Чаще всего emphatic do звучит, когда вы возражаете собеседнику, настаиваете на своём или делаете уступку: I don't eat much meat, but I do like chicken (Мяса я ем мало, но курицу всё-таки люблю).",
+          "Если в предложении уже есть вспомогательный глагол, do не нужно: ударение падает на сам вспомогательный глагол, и его не сокращают. На You haven't finished yet (Ты ещё не закончил) отвечают I have finished (Да закончил же!), с ударением на have; так же I can swim (Вообще-то я умею плавать) или It is true (Это же правда). На письме ударения не видно; иногда вспомогательный глагол выделяют курсивом.",
+          "Другие средства. The very перед существительным значит «именно, как раз тот самый»: on the very day we moved house (как раз в тот день, когда мы переезжали), the very same day (в тот же самый день). Местоимение на -self сразу после существительного или в конце предложения значит «сам, лично»: The manager himself came to apologise (Управляющий лично пришёл извиниться), I made it myself (Я сделал это сам). Оно согласуется по лицу и числу: himself, herself, itself, themselves. Ever после вопросительного слова выражает удивление или досаду, как «же» и «ну» в русском вопросе: Why ever did you tell her? (Ну зачем же ты ей рассказал?). После отрицания усиливают at all (совсем, вообще) и более сильное и формальное whatsoever (абсолютно никакой): I didn't enjoy it at all (Мне совсем не понравилось), There is no reason whatsoever to worry (Нет абсолютно никаких причин для беспокойства). Whatsoever стоит после no или any + существительное (no reason whatsoever, not any reason whatsoever) или после nothing, none."
+        ],
+        "examples": [
+          {
+            "id": "b2-emphasis-1",
+            "text": "I do like your new flat.",
+            "translation": "Мне правда нравится твоя новая квартира.",
+            "focus": "do like",
+            "distractors": [
+              "does like",
+              "am like",
+              "like do"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-emphasis-2",
+            "text": "She did call – she left a message.",
+            "translation": "Она же звонила: она оставила сообщение.",
+            "focus": "did call",
+            "distractors": [
+              "did called",
+              "does called",
+              "has call"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-emphasis-3",
+            "text": "A: You haven't finished yet. B: I have finished – look!",
+            "translation": "A: Ты ещё не закончил. B: Да закончил же, смотри!",
+            "focus": "have finished",
+            "distractors": [
+              "do finished",
+              "did finished",
+              "do finish"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-emphasis-4",
+            "text": "I don't eat much meat, but I do like chicken.",
+            "translation": "Мяса я ем мало, но курицу всё-таки люблю.",
+            "focus": "do like",
+            "distractors": [
+              "like do",
+              "am liking",
+              "do likes"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-emphasis-5",
+            "text": "It happened on the very day we moved house.",
+            "translation": "Это случилось как раз в тот день, когда мы переезжали.",
+            "focus": "very",
+            "distractors": [
+              "much",
+              "most",
+              "too"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-emphasis-6",
+            "text": "The manager himself came to apologise.",
+            "translation": "Управляющий лично пришёл извиниться.",
+            "focus": "himself",
+            "distractors": [
+              "him",
+              "his",
+              "itself"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-emphasis-7",
+            "text": "Why ever did you tell her?",
+            "translation": "Ну зачем же ты ей рассказал?",
+            "focus": "ever",
+            "distractors": [
+              "never",
+              "always",
+              "once"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-emphasis-8",
+            "text": "There is no reason whatsoever to worry.",
+            "translation": "Нет абсолютно никаких причин для беспокойства.",
+            "focus": "whatsoever",
+            "distractors": [
+              "something",
+              "somewhat",
+              "whoever"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "do",
+          "very",
+          "himself",
+          "myself",
+          "ever",
+          "whatsoever"
+        ]
+      }
+    },
+    {
+      "row": 11,
+      "label": "The tiger, the rich: артикль в общем значении",
+      "lesson": {
+        "id": "b2-articles-generic",
+        "level": "b2",
+        "title": "Артикли в общем значении: the tiger, the rich, history, twice a day",
+        "summary": "О виде в целом чаще говорят во множественном числе без артикля (Tigers are...), формальнее с the + единственное число (The tiger is...). The + прилагательное означает группу людей (the rich are). Абстрактные понятия без уточнения идут без артикля. A/an значит «в»: twice a day.",
+        "pattern": [
+          "множественное число без артикля или the + единственное: Tigers are in danger. The tiger is in danger.",
+          "the + прилагательное (группа людей) + глагол во множественном числе: The rich are getting richer.",
+          "history (вообще), the history of Croatia (уточнено); twice a day, 70 miles an hour"
+        ],
+        "body": [
+          "Когда говорят о целом виде или классе предметов, в английском чаще всего берут множественное число без артикля: Tigers are beautiful animals (Тигры очень красивы). В более формальной речи, например в научно-популярных текстах, весь вид обозначает the + единственное число: The tiger is in danger of extinction (Тигр находится под угрозой исчезновения). Так же говорят об изобретениях и музыкальных инструментах: Who invented the telephone? (Кто изобрёл телефон?), She plays the piano (Она играет на пианино). Здесь the указывает не на конкретный аппарат, а на телефон или пианино вообще. В британском английском говорят play the piano, в американском встречается и play piano. Артиклей в русском нет, поэтому типична такая ошибка: исчисляемое существительное в единственном числе совсем без артикля. Tiger is in danger неправильно: такому существительному в английском нужен определитель (a, the, my...), кроме устойчивых выражений вроде by car или go to bed.",
+          "The + прилагательное обозначает группу людей: the rich (богатые), the poor (бедные), the unemployed (безработные), the elderly (пожилые люди). Как и в русском, прилагательное здесь работает как существительное, но окончания -s у него нет, а глагол стоит во множественном числе: The rich are getting richer (Богатые становятся всё богаче). Об одном человеке так сказать нельзя, нужно существительное: an unemployed man, а не an unemployed. Так же устроены многие названия народов на -sh, -ch и -ese: the British (британцы), the French (французы), the Japanese (японцы), поэтому The British drink a lot of tea.",
+          "Абстрактные понятия и школьные предметы в общем смысле употребляются без артикля: History was my favourite subject (История была моим любимым предметом), Life is short (Жизнь коротка), nature (природа). Если понятие уточнено, часто с помощью of, появляется the: the history of Croatia (история Хорватии), the life of Mozart (жизнь Моцарта). Единственные в своём роде предметы и превосходная степень идут с the: the sun, the world, the highest mountain (самая высокая гора). У a/an есть две особые задачи. Оно обозначает одно произведение художника: a Picasso (картина Пикассо). И оно значит «в» при частоте и скорости: twice a day (два раза в день), three times a week (три раза в неделю), seventy miles an hour (семьдесят миль в час; скорость в Великобритании измеряют в милях, сокращённо mph). Перед hour стоит an, потому что h не произносится. Русское «в день» подталкивает к in day или per the day; правильно a day."
+        ],
+        "examples": [
+          {
+            "id": "b2-articles-generic-1",
+            "text": "The tiger is in danger of extinction.",
+            "translation": "Тигр находится под угрозой исчезновения.",
+            "focus": "The tiger",
+            "distractors": [
+              "Tiger",
+              "A tigers",
+              "The tigers"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-articles-generic-2",
+            "text": "Who invented the telephone?",
+            "translation": "Кто изобрёл телефон?",
+            "focus": "the telephone",
+            "distractors": [
+              "telephone",
+              "a telephones"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-articles-generic-3",
+            "text": "The rich are getting richer.",
+            "translation": "Богатые становятся всё богаче.",
+            "focus": "are",
+            "distractors": [
+              "is",
+              "gets"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-articles-generic-4",
+            "text": "The British drink a lot of tea.",
+            "translation": "Британцы пьют много чая.",
+            "focus": "The British",
+            "distractors": [
+              "British",
+              "The Britishes",
+              "The Briton"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-articles-generic-5",
+            "text": "History was my favourite subject at school.",
+            "translation": "В школе моим любимым предметом была история.",
+            "focus": "History",
+            "distractors": [
+              "The history",
+              "A history"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-articles-generic-6",
+            "text": "She is writing a book about the history of Croatia.",
+            "translation": "Она пишет книгу об истории Хорватии.",
+            "focus": "the history",
+            "distractors": [
+              "history",
+              "the histories"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-articles-generic-7",
+            "text": "Take one tablet three times a day.",
+            "translation": "Принимайте по одной таблетке три раза в день.",
+            "focus": "a day",
+            "distractors": [
+              "the day",
+              "in day",
+              "per the day"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-articles-generic-8",
+            "text": "Mount Everest is the highest mountain in the world.",
+            "translation": "Эверест – самая высокая гора в мире.",
+            "focus": "the highest",
+            "distractors": [
+              "highest",
+              "a highest",
+              "the most high"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "tiger",
+          "telephone",
+          "piano",
+          "rich",
+          "unemployed",
+          "British",
+          "history",
+          "day",
+          "hour"
+        ]
+      }
+    },
+    {
+      "row": 12,
+      "label": "whatever, whoever, wherever",
+      "lesson": {
+        "id": "b2-whatever",
+        "level": "b2",
+        "title": "Что бы ни, кто бы ни, где бы ни: whatever, whoever, wherever, however",
+        "summary": "Whatever, whoever, whichever, wherever и whenever значат «что бы ни, кто бы ни, какой бы ни, где бы ни, когда бы ни». However + прилагательное значит «как бы ни»: However hard I try... То же значение у no matter what/who/how. В обычном вопросе стоят what, who, where; Whatever...? звучит удивлённо.",
+        "pattern": [
+          "Whatever / Whoever / Wherever / Whenever / Whichever + предложение, главное предложение: Whatever you do, don't panic.",
+          "However + прилагательное/наречие + предложение: However hard I try, I can't...",
+          "No matter what / who / how + предложение: No matter what happens, I'll be there."
+        ],
+        "body": [
+          "Если к вопросительному слову добавить -ever, получится значение русских сочетаний с «бы ни»: whatever (что бы ни, что угодно), whoever (кто бы ни), whichever (какой бы ни, любой из), wherever (где бы ни, куда бы ни), whenever (когда бы ни, каждый раз, когда). Такое придаточное часто стоит в начале и отделяется от главного запятой: Whatever you do, don't panic (Что бы ты ни делал, не паникуй), Whoever wins, we'll celebrate (Кто бы ни победил, мы будем праздновать). Оно может быть и дополнением: Take whichever you like (Бери любой, какой хочешь). Whichever берут, когда выбирают из ограниченного набора, whatever – при открытом выборе. Whenever значит и «каждый раз, когда»: Whenever I visit my gran, she makes a cake (Каждый раз, когда я навещаю бабушку, она печёт пирог). Обратите внимание: в английском нет ни «бы», ни частицы «ни», всё значение несёт -ever, а глагол стоит в обычном времени.",
+          "However (как бы ни) стоит прямо перед прилагательным или наречием: However hard I try, I can't remember his name (Как бы я ни старался, не могу вспомнить, как его зовут); However tired you are, ... (как бы вы ни устали). Не путайте его с however в начале предложения с запятой, которое значит «однако». Вместо слов на -ever можно сказать no matter (неважно) + вопросительное слово: No matter what happens, I'll be there (Что бы ни случилось, я буду там), no matter who, no matter how hard. После no matter стоит только простое вопросительное слово, никогда не форма на -ever: no matter what, а не no matter whatever.",
+          "В обычном вопросе стоит простое вопросительное слово: What time does the film start? (Во сколько начинается фильм?), Who told you? (Кто тебе сказал?). Вопрос с Whatever, Whoever, Wherever или However звучит удивлённо, встревоженно или нетерпеливо, примерно как русское «что же это», «где же ты»: Whatever is that noise? (Что это ещё за шум?), Wherever have you been? (Где же ты пропадал?). Такие вопросы разговорные, и их смысл обычно понятен из ситуации. В нейтральных вопросах -ever не бывает. Типичная ошибка русскоговорящих: переводить «что бы ты ни делал» как What you do, don't panic. Это неправильно, нужно Whatever you do."
+        ],
+        "examples": [
+          {
+            "id": "b2-whatever-1",
+            "text": "Whatever you do, don't panic.",
+            "translation": "Что бы ты ни делал, не паникуй.",
+            "focus": "Whatever",
+            "distractors": [
+              "What",
+              "Which",
+              "However"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-whatever-2",
+            "text": "Take whichever you like – they're all the same price.",
+            "translation": "Бери любой, какой хочешь: они все стоят одинаково.",
+            "focus": "whichever",
+            "distractors": [
+              "however",
+              "whoever",
+              "wherever"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-whatever-3",
+            "text": "Whenever I visit my gran, she makes a cake.",
+            "translation": "Каждый раз, когда я навещаю бабушку, она печёт пирог.",
+            "focus": "Whenever",
+            "distractors": [
+              "Whatever",
+              "Whoever",
+              "Whichever"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-whatever-4",
+            "text": "However hard I try, I can't remember his name.",
+            "translation": "Как бы я ни старался, не могу вспомнить, как его зовут.",
+            "focus": "However",
+            "distractors": [
+              "Whatever",
+              "How",
+              "No matter"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-whatever-5",
+            "text": "Whoever wins, we'll celebrate tonight.",
+            "translation": "Кто бы ни победил, вечером мы будем праздновать.",
+            "focus": "Whoever",
+            "distractors": [
+              "Who",
+              "Whom",
+              "Wherever"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-whatever-6",
+            "text": "No matter what happens, I'll be there.",
+            "translation": "Что бы ни случилось, я буду там.",
+            "focus": "what",
+            "distractors": [
+              "whatever",
+              "that",
+              "which"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-whatever-7",
+            "text": "We can sit wherever you like.",
+            "translation": "Можем сесть, где хочешь.",
+            "focus": "wherever",
+            "distractors": [
+              "whatever",
+              "whoever",
+              "whichever"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-whatever-8",
+            "text": "What time does the film start?",
+            "translation": "Во сколько начинается фильм?",
+            "focus": "What",
+            "distractors": [
+              "Whenever",
+              "Whichever"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "whatever",
+          "whoever",
+          "whichever",
+          "wherever",
+          "whenever",
+          "however",
+          "matter"
+        ]
+      }
+    },
+    {
+      "row": 13,
+      "label": "I suggest that he should go",
+      "lesson": {
+        "id": "b2-subjunctive",
+        "level": "b2",
+        "title": "После suggest и insist: I suggest that he should go",
+        "summary": "После suggest, recommend, insist, demand и it's essential/important that в британском английском обычно стоит should + начальная форма, в формальной речи и одна начальная форма (that he go). После suggest бывает и форма на -ing или придаточное с that, но никогда suggest somebody to do.",
+        "pattern": [
+          "suggest / recommend / insist / demand + that + подлежащее + should + начальная форма",
+          "формально, особенно в американском: that + подлежащее + начальная форма: that he go, that it be paid",
+          "suggest + -ing: She suggested going. Не: She suggested me to go."
+        ],
+        "body": [
+          "Когда вы предлагаете, советуете, требуете или настаиваете, чтобы кто-то что-то сделал, в английском дальше идёт придаточное с that и особая форма глагола. Это касается suggest (предлагать), recommend (рекомендовать, советовать), insist (настаивать), demand (требовать) и it's essential/important/vital that (крайне необходимо, важно, чтобы). В британском английском чаще всего встречается should + начальная форма: I suggest that he should see a doctor (Я предлагаю, чтобы он сходил к врачу), They insisted that I should stay for dinner (Они настояли, чтобы я остался на ужин). Это should не значит «должен», оно только показывает пожелание или требование, примерно как русское «чтобы» с формой прошедшего времени. That в разговорной речи можно опустить.",
+          "Более формальный вариант: одна начальная форма без should, так называемое сослагательное наклонение (subjunctive). В американском английском это обычная форма, в британском она часто встречается в официальных текстах: She suggested that we take a taxi (Она предложила взять такси), The landlord demands that the rent be paid on time (Хозяин квартиры требует, чтобы арендную плату вносили вовремя). Форма одна для всех лиц, и для he, she, it тоже: that he go, а не that he goes; и be для любого лица: that it be paid. В повседневном британском английском можно услышать и обычный Present Simple (I suggest that he sees a doctor); в этом уроке вы тренируете формы с should и с начальной формой. В очень формальных или старых текстах встречается lest (чтобы не): lest we forget (чтобы мы не забыли); самим употреблять его не нужно.",
+          "Главная ловушка связана с suggest. По-русски говорят «он предложил мне подать заявление», но suggest не сочетается с конструкцией «человек + инфинитив с to»: He suggested me to apply неправильно. Правильно придаточное с that, He suggested that I apply / should apply for the job, или, особенно когда предлагают сделать что-то вместе, suggest + форма на -ing: My sister suggested going to the cinema (Сестра предложила сходить в кино). Suggest to go тоже не бывает. Recommend ведёт себя так же, как suggest, хотя recommend somebody to do тоже можно услышать. У insist есть вариант on + -ing: He insisted on paying (Он настоял на том, чтобы заплатить)."
+        ],
+        "examples": [
+          {
+            "id": "b2-subjunctive-1",
+            "text": "I suggest that he should see a doctor.",
+            "translation": "Я предлагаю, чтобы он сходил к врачу.",
+            "focus": "should see",
+            "distractors": [
+              "to see",
+              "should to see",
+              "should sees"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-subjunctive-2",
+            "text": "The doctor recommended that she should rest for a week.",
+            "translation": "Врач посоветовал ей неделю отдохнуть.",
+            "focus": "should rest",
+            "distractors": [
+              "to rest",
+              "should rests",
+              "should resting"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-subjunctive-3",
+            "text": "My sister suggested going to the cinema.",
+            "translation": "Моя сестра предложила сходить в кино.",
+            "focus": "going",
+            "distractors": [
+              "to go",
+              "go"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-subjunctive-4",
+            "text": "She suggested that we take a taxi.",
+            "translation": "Она предложила поехать на такси.",
+            "focus": "take",
+            "distractors": [
+              "to take",
+              "taking",
+              "takes"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-subjunctive-5",
+            "text": "It's essential that everyone should arrive on time.",
+            "translation": "Очень важно, чтобы все пришли вовремя.",
+            "focus": "should arrive",
+            "distractors": [
+              "should arrives",
+              "to arrive",
+              "arriving"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-subjunctive-6",
+            "text": "They insisted that I should stay for dinner.",
+            "translation": "Они настояли, чтобы я остался на ужин.",
+            "focus": "should stay",
+            "distractors": [
+              "to stay",
+              "should staying",
+              "staying"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-subjunctive-7",
+            "text": "He suggested that I apply for the job.",
+            "translation": "Он предложил мне подать заявку на эту вакансию.",
+            "focus": "that I apply",
+            "distractors": [
+              "me to apply",
+              "me apply",
+              "to me apply"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-subjunctive-8",
+            "text": "The landlord demands that the rent be paid on the first of the month.",
+            "translation": "Хозяин квартиры требует, чтобы арендную плату вносили первого числа каждого месяца.",
+            "focus": "be paid",
+            "distractors": [
+              "to be paid",
+              "been paid",
+              "being paid"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "suggest",
+          "recommend",
+          "insist",
+          "demand",
+          "essential",
+          "important",
+          "should"
+        ]
+      }
+    },
+    {
+      "row": 14,
+      "label": "I think so, I hope not: замена и пропуск",
+      "lesson": {
+        "id": "b2-substitution",
+        "level": "b2",
+        "title": "Короткие ответы: I think so, I hope not, so can I, I'd love to",
+        "summary": "Чтобы не повторять предложение, говорят I think so, I hope so (да) или I hope not, I'm afraid not (нет); с think обычно I don't think so. После вспомогательного глагола повтор опускают (so can I; but I will), а от инфинитива остаётся только to (I'd love to).",
+        "pattern": [
+          "think, hope, expect, suppose, be afraid + so / not: I hope so. I hope not. I'm afraid not.",
+          "вспомогательный глагол без повтора: She can swim and so can I. I haven't finished, but I will.",
+          "to вместо всего инфинитива: Would you like to come? – I'd love to."
+        ],
+        "body": [
+          "Английский не любит повторов. Отвечая на вопрос, после think (думать, считать), hope (надеяться), expect (ожидать, полагать), suppose (предполагать) и be afraid (бояться; здесь I'm afraid значит «к сожалению») целое утвердительное предложение заменяют словом so: Is the shop still open? – I think so (Думаю, да). Для отрицания берут not: Will it rain tomorrow? – I hope not (Надеюсь, что нет); Have you passed? – I'm afraid not (К сожалению, нет). С think в обычной речи почти всегда отрицают сам глагол: I don't think so (Думаю, нет); I think not звучит формально или резко. С expect и suppose обычны оба варианта: I don't suppose so или I suppose not. С hope и be afraid возможно только not: I hope not, а не I don't hope so. Русскоговорящие часто переводят дословно «думаю, да» и «надеюсь, нет»: I think yes, I hope no или I think it. Правильно всегда so или not.",
+          "После вспомогательного глагола тоже опускают то, что уже было сказано. So + вспомогательный глагол + подлежащее значит «я тоже» (с обратным порядком слов): She can swim and so can I (Она умеет плавать, и я тоже); I'm tired. – So am I. Если вспомогательного глагола нет, берут do: She likes jazz and so do I. Русское «я тоже» одно на все случаи, а в английском нужен тот вспомогательный глагол, который подходит к первой части. В конце предложения тоже остаётся только вспомогательный глагол: I haven't finished yet, but I will soon (Я ещё не закончил, но скоро закончу); в британском английском можно услышать и but I will do soon. Do so (сделать это) заменяет целое действие, особенно на письме: He asked me to close the window, and I did so at once (и я сразу это сделал).",
+          "Уже упомянутый инфинитив сокращают до to: Would you like to come with us? – I'd love to (С удовольствием). Так же I don't want to, I'm trying to, You don't have to. Без to нельзя: просто I'd love неправильно, а поскольку в русском ничего похожего нет, to легко забыть. Не пишите его как too (тоже). Такие сокращения не небрежность, а нормальный, хороший английский, в том числе в формальной речи."
+        ],
+        "examples": [
+          {
+            "id": "b2-substitution-1",
+            "text": "A: Will it rain tomorrow? B: I hope not.",
+            "translation": "A: Завтра будет дождь? B: Надеюсь, что нет.",
+            "focus": "not",
+            "distractors": [
+              "no",
+              "don't",
+              "so not"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-substitution-2",
+            "text": "A: Is the shop still open? B: I think so.",
+            "translation": "A: Магазин ещё открыт? B: Думаю, да.",
+            "focus": "so",
+            "distractors": [
+              "it",
+              "yes",
+              "that"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-substitution-3",
+            "text": "A: Is Mark coming tonight? B: I don't think so.",
+            "translation": "A: Марк придёт сегодня вечером? B: Думаю, нет.",
+            "focus": "don't think so",
+            "distractors": [
+              "think not so",
+              "don't think it",
+              "don't think"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-substitution-4",
+            "text": "A: Have you passed? B: I'm afraid not.",
+            "translation": "A: Ты сдал? B: К сожалению, нет.",
+            "focus": "afraid not",
+            "distractors": [
+              "afraid no",
+              "afraid don't",
+              "afraid not so"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-substitution-5",
+            "text": "She can swim and so can I.",
+            "translation": "Она умеет плавать, и я тоже.",
+            "focus": "so can I",
+            "distractors": [
+              "so do I",
+              "also can I",
+              "so I"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-substitution-6",
+            "text": "I haven't finished yet, but I will soon.",
+            "translation": "Я ещё не закончил, но скоро закончу.",
+            "focus": "will",
+            "distractors": [
+              "do",
+              "have",
+              "am"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-substitution-7",
+            "text": "A: Would you like to come with us? B: I'd love to.",
+            "translation": "A: Хочешь пойти с нами? B: С удовольствием.",
+            "focus": "love to",
+            "distractors": [
+              "love so",
+              "love do",
+              "love too"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-substitution-8",
+            "text": "He asked me to close the window, and I did so at once.",
+            "translation": "Он попросил меня закрыть окно, и я сразу это сделал.",
+            "focus": "did so",
+            "distractors": [
+              "did it so",
+              "made so",
+              "did that so"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "think",
+          "hope",
+          "expect",
+          "suppose",
+          "afraid",
+          "so",
+          "not"
+        ]
+      }
+    },
+    {
+      "row": 15,
+      "label": "provided that, nevertheless, whereas",
+      "lesson": {
+        "id": "b2-linkers-formal",
+        "level": "b2",
+        "title": "Формальные связующие слова: provided that, nevertheless, whereas, owing to",
+        "summary": "Формальные связки выражают условие (provided that, as long as, otherwise), противопоставление (nevertheless, whereas, while), добавление (moreover, furthermore, besides), причину или следствие (owing to, due to, consequently, hence). Важно: owing to + существительное, whereas + предложение.",
+        "pattern": [
+          "предложение + provided that / as long as / whereas + предложение: You can go provided that...",
+          "Предложение. Nevertheless / Moreover / Consequently, + предложение.",
+          "owing to / due to / besides + существительное или -ing: owing to bad weather"
+        ],
+        "body": [
+          "Linkers (связующие слова) делают текст связным; более формальные встречаются прежде всего в письмах, отчётах и эссе. Для условия есть provided that или providing that (при условии, что), as long as (если только, пока) и очень формальное on condition that (при том условии, что): You can borrow my car provided that you bring it back by six (Можешь взять мою машину, при условии что вернёшь её к шести). Как и после if, дальше стоит Present Simple, а не will, хотя по-русски здесь обычно будущее время («вернёшь»). Otherwise (иначе, в противном случае) вводит последствие, если что-то не произойдёт: Hurry up, otherwise we'll miss the train (Поторопись, иначе мы опоздаем на поезд).",
+          "Для противопоставления nevertheless и nonetheless (тем не менее, всё же) обычно стоят в начале нового предложения с запятой, реже внутри или в конце (We enjoyed our stay nevertheless): The hotel was expensive. Nevertheless, we enjoyed our stay (Тем не менее нам там понравилось). Они не соединяют две части одного предложения, как although (хотя). Whereas и while (тогда как, в то время как) противопоставляют две вещи в одном предложении: My brother loves football, whereas I prefer tennis. On the other hand (с другой стороны) вводит противоположный довод. Для добавления есть moreover, furthermore и in addition (более того, кроме того), обычно в начале предложения с запятой: Moreover, it's far from the station. Besides (кроме, помимо) стоит перед существительным или формой на -ing: Besides being cheap, the café is very friendly. В начале предложения с запятой Besides значит и «к тому же», скорее разговорно: Besides, it's too late. Не путайте его с beside (рядом с).",
+          "Для причины и следствия: owing to и due to (из-за, вследствие) являются предлогами и стоят перед существительным, а не перед предложением: The flight was cancelled owing to bad weather (Рейс отменили из-за плохой погоды). Перед целым предложением нужно because: русское «из-за того, что» переводится как because, а не owing to. Consequently и as a result (следовательно, в результате) вводят следствие, часто после точки с запятой или точки; hence (отсюда, поэтому) очень формально и часто стоит перед существительным: hence the name (отсюда и название). О пунктуации: после наречия вроде nevertheless, moreover или consequently в начале предложения обычно ставят запятую. Два полных предложения с nevertheless, moreover или consequently соединяют только точкой или точкой с запятой, а не запятой. В обычной разговорной речи эти слова звучат книжно; там лучше сказать but, also, so или still."
+        ],
+        "examples": [
+          {
+            "id": "b2-linkers-formal-1",
+            "text": "You can borrow my car provided that you bring it back by six.",
+            "translation": "Можешь взять мою машину, при условии что вернёшь её к шести.",
+            "focus": "provided that",
+            "distractors": [
+              "despite",
+              "owing to",
+              "whereas"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-linkers-formal-2",
+            "text": "Hurry up, otherwise we'll miss the train.",
+            "translation": "Поторопись, иначе мы опоздаем на поезд.",
+            "focus": "otherwise",
+            "distractors": [
+              "provided",
+              "whereas",
+              "nevertheless"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-linkers-formal-3",
+            "text": "The hotel was expensive. Nevertheless, we enjoyed our stay.",
+            "translation": "Отель был дорогим. Тем не менее нам там понравилось.",
+            "focus": "Nevertheless",
+            "distractors": [
+              "Although",
+              "Despite",
+              "Whereas"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-linkers-formal-4",
+            "text": "My brother loves football, whereas I prefer tennis.",
+            "translation": "Мой брат обожает футбол, тогда как я предпочитаю теннис.",
+            "focus": "whereas",
+            "distractors": [
+              "moreover",
+              "despite",
+              "therefore"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-linkers-formal-5",
+            "text": "The flat is too small. Moreover, it's far from the station.",
+            "translation": "Квартира слишком маленькая. Более того, она далеко от вокзала.",
+            "focus": "Moreover",
+            "distractors": [
+              "Whereas",
+              "Otherwise",
+              "Despite"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-linkers-formal-6",
+            "text": "The flight was cancelled owing to bad weather.",
+            "translation": "Рейс отменили из-за плохой погоды.",
+            "focus": "owing to",
+            "distractors": [
+              "because",
+              "although",
+              "owing"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-linkers-formal-7",
+            "text": "The roads were icy; consequently, many schools were closed.",
+            "translation": "Дороги обледенели; вследствие этого многие школы были закрыты.",
+            "focus": "consequently",
+            "distractors": [
+              "despite",
+              "whereas",
+              "although"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-linkers-formal-8",
+            "text": "Besides being cheap, the café is very friendly.",
+            "translation": "Помимо того что кафе недорогое, там ещё и очень приветливый персонал.",
+            "focus": "Besides",
+            "distractors": [
+              "Beside",
+              "Except",
+              "Moreover"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "provided",
+          "otherwise",
+          "nevertheless",
+          "whereas",
+          "moreover",
+          "furthermore",
+          "besides",
+          "owing",
+          "consequently",
+          "hence"
+        ]
+      }
+    },
+    {
+      "row": 16,
+      "label": "She is being silly: глаголы состояния в значении действия",
+      "lesson": {
+        "id": "b2-stative-dynamic",
+        "level": "b2",
+        "title": "Состояние или действие: I think / I'm thinking, she is being silly",
+        "summary": "Некоторые глаголы в одном значении являются глаголами состояния (без формы на -ing), а в другом – глаголами действия: think (считать / обдумывать), have (иметь / есть, проводить время), see (понимать / встречаться), taste, smell, be (She's being silly = она дурачится).",
+        "pattern": [
+          "состояние, только простая форма: I think you're right. They have a house. I see what you mean.",
+          "действие, возможна и форма Continuous: I'm thinking about it. We're having lunch. I'm seeing Anna tonight.",
+          "be + being + прилагательное = так себя вести сейчас: Why is Tom being so rude?"
+        ],
+        "body": [
+          "Stative verbs (глаголы состояния) описывают состояние, мнение или обладание и обычно не употребляются в длительной форме (Continuous): I think you're right (Думаю, вы правы), а не I'm thinking you're right. Но у некоторых из них есть второе значение, в котором они обозначают действие, и тогда Continuous возможен. Значит, форма показывает, какое значение имеется в виду. Think в простой форме обычно значит «считать, полагать» (мнение), в Continuous «думать, обдумывать»: I'm thinking about what to do (Я думаю, что делать). Но о том, что вы делаете регулярно, говорят think about и в простой форме: I often think about my childhood (Я часто вспоминаю детство). Have в значении «иметь, владеть» бывает только в простой форме: They have a lovely house (У них прекрасный дом). В устойчивых сочетаниях со значением «есть, пить, проводить время» have становится глаголом действия: We're having lunch (Мы сейчас обедаем), I'm having a shower (Я принимаю душ), Are you having a good time? (Тебе весело?)",
+          "See в значении «видеть» или «понимать» остаётся в простой форме: I see what you mean (Я понимаю, что вы имеете в виду). В Continuous оно значит «встречаться, видеться», часто о планах: I'm seeing Anna tonight (Сегодня вечером я встречаюсь с Анной). Taste и smell в простой форме описывают, какой у чего-то вкус или запах: This soup tastes wonderful (У этого супа чудесный вкус). В Continuous они значат «пробовать» и «нюхать», то есть намеренное действие: The chef is tasting the sauce (Повар пробует соус). Похоже ведёт себя look: You look tired (Вы выглядите усталым) и I'm looking at the photos (Я смотрю фотографии). У feel (чувствовать себя) обе формы почти равнозначны: I feel ill и I'm feeling ill (Я плохо себя чувствую) обе правильны.",
+          "Be обычно чистый глагол состояния: She is silly значит, что она (вообще) глупая. С формой Continuous being + прилагательное говорят, что кто-то сейчас так себя ведёт, часто временно или нарочно: She's being silly (Она сейчас дурачится), Why is Tom being so rude today? (Почему Том сегодня так грубо себя ведёт?). Это возможно только с качествами, которые человек может контролировать (rude, silly, careful, nice), но не с tall или ill. В русском нет длительной формы, а несовершенный вид («думаю», «вижу») выбор не подсказывает, поэтому спрашивайте себя: речь идёт о мнении или состоянии или о том, что делается прямо сейчас?"
+        ],
+        "examples": [
+          {
+            "id": "b2-stative-dynamic-1",
+            "text": "I think you're right.",
+            "translation": "Думаю, ты прав.",
+            "focus": "think",
+            "distractors": [
+              "am thinking",
+              "thinking"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-stative-dynamic-2",
+            "text": "I'm thinking about what to do, so please be quiet.",
+            "translation": "Я думаю, что делать, так что, пожалуйста, не шуми.",
+            "focus": "I'm thinking",
+            "distractors": [
+              "I think",
+              "I thinking"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-stative-dynamic-3",
+            "text": "We're having lunch at the moment – can I call you back?",
+            "translation": "Мы сейчас обедаем, можно я тебе перезвоню?",
+            "focus": "We're having",
+            "distractors": [
+              "We have",
+              "We're have"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-stative-dynamic-4",
+            "text": "They have a lovely house in the country.",
+            "translation": "У них прекрасный дом за городом.",
+            "focus": "have",
+            "distractors": [
+              "are having",
+              "having"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-stative-dynamic-5",
+            "text": "I'm seeing Anna tonight.",
+            "translation": "Сегодня вечером я встречаюсь с Анной.",
+            "focus": "I'm seeing",
+            "distractors": [
+              "I see",
+              "I'm see"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-stative-dynamic-6",
+            "text": "I see what you mean.",
+            "translation": "Я понимаю, что ты имеешь в виду.",
+            "focus": "see",
+            "distractors": [
+              "am seeing",
+              "seeing"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-stative-dynamic-7",
+            "text": "Why is Tom being so rude today?",
+            "translation": "Почему Том сегодня так грубо себя ведёт?",
+            "focus": "being",
+            "distractors": [
+              "be",
+              "been"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-stative-dynamic-8",
+            "text": "This soup tastes wonderful.",
+            "translation": "У этого супа чудесный вкус.",
+            "focus": "tastes",
+            "distractors": [
+              "is tasting",
+              "taste"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "think",
+          "have",
+          "see",
+          "taste",
+          "smell",
+          "look",
+          "feel",
+          "be"
+        ]
+      }
+    },
+    {
+      "row": 17,
+      "label": "none of, each of, a number of",
+      "lesson": {
+        "id": "b2-quantifiers",
+        "level": "b2",
+        "title": "Слова количества: none of, each of, a number of, most people",
+        "summary": "После each of и every + единственное число глагол в единственном числе. После a number of (ряд, несколько) глагол во множественном числе, после the number of (количество) – в единственном. Most people без the и без of; the whole day вместо all the day; not any или no, но никогда вместе.",
+        "pattern": [
+          "each of / every + глагол в единственном числе; neither of + двое, none of + трое и больше",
+          "a number of + мн. число + глагол во мн. числе; the number of + мн. число + глагол в ед. числе",
+          "most people (а не the most people); the whole day; There isn't any... = There's no..."
+        ],
+        "body": [
+          "Each, every one, neither, either, none и all стоят с of перед существительным с артиклем или притяжательным словом или перед местоимением: each of the rooms (каждая из комнат), none of my friends (никто из моих друзей), all of us (мы все). С all перед существительным of можно опустить: all the rooms, all my friends. Без определителя of не нужно: each room, every student. После each of и every one of глагол в единственном числе: Each of the rooms has its own bathroom (В каждом номере есть своя ванная). С none of, neither of и either of + множественное число в обычной речи глагол часто тоже во множественном (None of us are ready; формальнее None of us is ready); оба варианта правильны. Neither (ни один из двух) и either (один из двух, любой из двух) относятся ровно к двум, none (ни один, никто) – к трём и больше. Every и each оба значат «каждый»; each подчёркивает каждого по отдельности, every – всю группу, и every никогда не стоит отдельно или с of: each of them или every one of them, но не every of them. После every идёт единственное число: every student, а не every students; только для промежутков времени после него идёт число и множественное: every two weeks (раз в две недели).",
+          "A number of people (ряд людей, несколько человек) имеет в виду самих людей, поэтому глагол во множественном числе: A number of people have complained. The number of tourists (число туристов) имеет в виду само число, поэтому единственное: The number of tourists has doubled. Most (большинство) в общем значении стоит без the: Most people enjoy a day at the seaside (Большинство людей любят провести день на море). Русское «большинство людей» подталкивает к most of people (как «большинство из»), а иногда учащиеся говорят и the most people; но the most бывает только превосходной степенью (больше всего). Most of нужно только перед определителем или местоимением: most of my friends, most of them. Так же half of: half of the class, но можно и коротко half the class.",
+          "Whole (целый, весь) стоит между артиклем и существительным: the whole day (весь день), my whole life (вся моя жизнь). С all порядок слов другой: all day (весь день), all the time (всё время); all the day неправильно. Для «нет, никакого» есть два способа: no + существительное с утвердительным глаголом (There's no milk left) или not any (There isn't any milk left). В русском двойное отрицание обычно («никто ничего не знает»), а в стандартном английском отрицание в предложении только одно: There isn't no milk неправильно."
+        ],
+        "examples": [
+          {
+            "id": "b2-quantifiers-1",
+            "text": "Each of the rooms has its own bathroom.",
+            "translation": "В каждом номере есть своя ванная.",
+            "focus": "has",
+            "distractors": [
+              "have",
+              "are having"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-quantifiers-2",
+            "text": "A number of people have complained.",
+            "translation": "Несколько человек пожаловались.",
+            "focus": "have",
+            "distractors": [
+              "has",
+              "is"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-quantifiers-3",
+            "text": "The number of tourists has doubled.",
+            "translation": "Число туристов удвоилось.",
+            "focus": "has",
+            "distractors": [
+              "have",
+              "are"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-quantifiers-4",
+            "text": "Every student gets a certificate.",
+            "translation": "Каждый ученик получает сертификат.",
+            "focus": "Every student",
+            "distractors": [
+              "Every students",
+              "Each students",
+              "All student"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-quantifiers-5",
+            "text": "Most people enjoy a day at the seaside.",
+            "translation": "Большинство людей любят провести день на море.",
+            "focus": "Most people",
+            "distractors": [
+              "The most people",
+              "Most of people",
+              "The most of people"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-quantifiers-6",
+            "text": "Neither of my parents speaks French.",
+            "translation": "Никто из моих родителей не говорит по-французски.",
+            "focus": "Neither of",
+            "distractors": [
+              "Neither",
+              "Not of"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-quantifiers-7",
+            "text": "I spent the whole day in the garden.",
+            "translation": "Я провёл весь день в саду.",
+            "focus": "the whole day",
+            "distractors": [
+              "the all day",
+              "whole the day",
+              "all the whole day"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-quantifiers-8",
+            "text": "There isn't any milk left.",
+            "translation": "Молока больше не осталось.",
+            "focus": "isn't any",
+            "distractors": [
+              "isn't no",
+              "is any"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "none",
+          "neither",
+          "either",
+          "each",
+          "every",
+          "number",
+          "most",
+          "whole",
+          "half"
+        ]
+      }
+    },
+    {
+      "row": 18,
+      "label": "The team are или the team is?",
+      "lesson": {
+        "id": "b2-collective-nouns",
+        "level": "b2",
+        "title": "Собирательные существительные: the team are или the team is?",
+        "summary": "В британском английском после собирательных существительных вроде team, family, government и staff глагол может стоять во множественном числе, если имеются в виду члены группы, и в единственном для группы как целого. Police и people всегда во множественном. В американском обычно единственное число.",
+        "pattern": [
+          "группа как целое: The company was founded in 1950. Every family has its own traditions.",
+          "имеются в виду члены группы (британский вариант): The team are in the changing room. They're getting changed.",
+          "всегда множественное число: The police are... People are... Один человек: a police officer"
+        ],
+        "body": [
+          "Collective nouns (собирательные существительные) обозначают группу людей: team (команда), family (семья), government (правительство), staff (персонал, сотрудники), company (фирма, компания), committee (комитет). В русском после них глагол стоит в единственном числе: «Команда хорошо играет». В британском английском есть выбор. Если вы думаете о группе как о едином целом, берите единственное число и it: The company was founded in 1950 (Фирма была основана в 1950 году), Every family has its own traditions (В каждой семье свои традиции). Если думаете об отдельных людях, которые что-то делают, часто берут множественное число и they: The team are in the changing room. They're getting changed (Команда в раздевалке, игроки переодеваются), My family are all coming for Christmas. Важно в пределах одного предложения держаться одной формы.",
+          "В американском английском почти всегда единственное число (The team is winning), и в британском единственное число никогда не будет ошибкой, если имеется в виду группа как целое. Но в спорте британцы обычно используют множественное число, даже с названиями стран и клубов, потому что имеются в виду игроки: England are winning (Англия ведёт в счёте), Arsenal have scored («Арсенал» забил). Пусть это вас не смущает: England is a country совершенно нормально.",
+          "Police (полиция) и people (люди) всегда во множественном числе: The police are looking for the driver (Полиция ищет водителя), People are very friendly here. Русское «полиция ищет» подталкивает к the police is, а это неправильно. Об одном человеке говорят a police officer (полицейский), а не a police; a person, а не a people. Так же со staff: одного сотрудника называют a member of staff, а не a staff, и staffs в этом значении не бывает. Не путайте staff (персонал) и stuff (вещи, всякая всячина). Data (данные) и media (СМИ) по происхождению латинские формы множественного числа; сегодня с ними обычно глагол в единственном числе (The data shows...), в научном стиле и во множественном. Оба варианта правильны."
+        ],
+        "examples": [
+          {
+            "id": "b2-collective-nouns-1",
+            "text": "The police are looking for the driver.",
+            "translation": "Полиция ищет водителя.",
+            "focus": "are",
+            "distractors": [
+              "is",
+              "was"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-collective-nouns-2",
+            "text": "People are very friendly here.",
+            "translation": "Люди здесь очень приветливые.",
+            "focus": "are",
+            "distractors": [
+              "is",
+              "does"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-collective-nouns-3",
+            "text": "A police officer stopped me on the motorway.",
+            "translation": "На трассе меня остановил полицейский.",
+            "focus": "police officer",
+            "distractors": [
+              "police",
+              "polices"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-collective-nouns-4",
+            "text": "The team are in the changing room. They're getting changed.",
+            "translation": "Команда в раздевалке. Игроки переодеваются.",
+            "focus": "They're",
+            "distractors": [
+              "It's",
+              "He's"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-collective-nouns-5",
+            "text": "The company was founded in 1950 by two brothers.",
+            "translation": "Фирма была основана в 1950 году двумя братьями.",
+            "focus": "was",
+            "distractors": [
+              "are",
+              "is"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-collective-nouns-6",
+            "text": "Every family has its own traditions.",
+            "translation": "В каждой семье свои традиции.",
+            "focus": "has",
+            "distractors": [
+              "have",
+              "are having"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-collective-nouns-7",
+            "text": "Two members of staff are off sick today.",
+            "translation": "Двое сотрудников сегодня на больничном.",
+            "focus": "members of staff",
+            "distractors": [
+              "staffs",
+              "staff's",
+              "stuffs"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "team",
+          "family",
+          "government",
+          "staff",
+          "company",
+          "police",
+          "people",
+          "data",
+          "media"
+        ]
+      }
+    }
+  ]
+}

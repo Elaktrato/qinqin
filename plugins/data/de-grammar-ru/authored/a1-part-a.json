@@ -1,0 +1,2165 @@
+{
+  "level": {
+    "id": "a1"
+  },
+  "rows": [
+    {
+      "row": 1,
+      "label": "Личные местоимения и sein (ich bin, du bist)",
+      "lesson": {
+        "id": "a1-sein",
+        "level": "a1",
+        "title": "Личные местоимения и sein: ich bin, du bist",
+        "summary": "Личные местоимения (ich, du, er, sie, es, wir, ihr, sie, Sie) и глагол sein (быть) в настоящем времени. Местоимение в немецком почти всегда обязательно, а sein полностью неправильный, поэтому его формы учат наизусть.",
+        "pattern": [
+          "ich bin / du bist / er, sie, es ist",
+          "wir sind / ihr seid / sie, Sie sind"
+        ],
+        "body": [
+          "Глагол sein значит «быть», это один из самых важных немецких глаголов. Он полностью неправильный, поэтому формы просто запоминай: ich bin, du bist, er, sie, es ist, wir sind, ihr seid, sie sind и Sie sind. После sein обычно стоит существительное или прилагательное: Ich bin Lehrerin (я учительница), Das ist gut (это хорошо). Обрати внимание: у wir, sie (они) и Sie (Вы) одна и та же форма sind.",
+          "Главное отличие от русского: в настоящем времени русский обходится без глагола «быть» (Я устал, Это хорошо), а в немецком sein нужен всегда: Ich bin müde, а не Ich müde. Местоимение тоже обязательно: просто Bin müde говорят только в небрежной разговорной речи. Местоимения: ich (я), du (ты), er (он), sie (она), es (оно), wir (мы), ihr (вы, когда обращаешься к нескольким людям, с которыми ты на «ты»), sie (они) и Sie (Вы, вежливое обращение к одному человеку или к нескольким). Вежливое Sie всегда пишется с большой буквы, а глагол при нём такой же, как при sie (они): Sind Sie Frau Horvat? Запомни и то, что sie может значить «она» или «они», а различить их помогает глагол: sie ist (она), sie sind (они).",
+          "В контрастном примере ты видишь ihr seid. Русскоязычные легко путают ihr seid, Sie sind и sie sind, потому что русское «вы» покрывает и ihr, и Sie. Запомни: ihr seid значит «вы», когда говоришь с друзьями или родными (вы очень пунктуальны), Sie sind означает вежливое «Вы», а sie sind значит «они». Следи и за написанием: seid является формой глагола sein, а seit значит «с» (предлог: seit Montag, с понедельника) или «с тех пор как», хотя звучат они одинаково."
+        ],
+        "examples": [
+          {
+            "id": "a1-sein-1",
+            "text": "Ich bin müde.",
+            "translation": "Я устал.",
+            "focus": "bin",
+            "distractors": [
+              "bist",
+              "ist",
+              "sind"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-sein-2",
+            "text": "Du bist sehr nett.",
+            "translation": "Ты очень милый.",
+            "focus": "bist",
+            "distractors": [
+              "bin",
+              "ist",
+              "seid"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-sein-3",
+            "text": "Marko ist aus Kroatien.",
+            "translation": "Марко из Хорватии.",
+            "focus": "ist",
+            "distractors": [
+              "bist",
+              "sind",
+              "bin"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-sein-4",
+            "text": "Wir sind in Berlin.",
+            "translation": "Мы в Берлине.",
+            "focus": "sind",
+            "distractors": [
+              "seid",
+              "ist",
+              "bin"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-sein-5",
+            "text": "Ihr seid sehr pünktlich.",
+            "translation": "Вы очень пунктуальны (говорят нескольким друзьям).",
+            "focus": "seid",
+            "distractors": [
+              "sind",
+              "bist",
+              "ist"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-sein-6",
+            "text": "Sind Sie Frau Horvat?",
+            "translation": "Вы госпожа Хорват? (вежливо)",
+            "focus": "Sind",
+            "distractors": [
+              "Seid",
+              "Ist",
+              "Bist"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "sein",
+          "ich",
+          "du",
+          "er",
+          "sie",
+          "es",
+          "wir",
+          "ihr"
+        ]
+      }
+    },
+    {
+      "row": 2,
+      "label": "Настоящее время правильных глаголов (wohnen: ich wohne, du wohnst, er wohnt)",
+      "lesson": {
+        "id": "a1-present-regular",
+        "level": "a1",
+        "title": "Настоящее время правильных глаголов: ich wohne, du wohnst, er wohnt",
+        "summary": "Правильные глаголы в настоящем времени: отбрось -en у инфинитива и добавь окончание лица (-e, -st, -t, -en, -t, -en). Немецкое настоящее время говорит о том, что происходит сейчас или регулярно, а часто и о ближайшем будущем.",
+        "pattern": [
+          "ich wohn-e / du wohn-st / er, sie, es wohn-t",
+          "wir wohn-en / ihr wohn-t / sie, Sie wohn-en",
+          "arbeiten: du arbeit-est, er arbeit-et, ihr arbeit-et"
+        ],
+        "body": [
+          "Почти все немецкие инфинитивы (начальная форма глагола, как в словаре) оканчиваются на -en: wohnen (жить), lernen (учить, учиться), kommen (приходить, приезжать). Отбрось -en, и получится основа (wohn-). К ней добавляется окончание, которое зависит от лица: ich wohne, du wohnst, er, sie, es wohnt, wir wohnen, ihr wohnt, sie wohnen, Sie wohnen. Формы для wir, sie и Sie совпадают с инфинитивом, а у er и ihr одно и то же окончание -t.",
+          "Спряжение (изменение глагола по лицам) тебе знакомо по русскому: живу, живёшь, живёт. Как и в русском, окончание показывает лицо, но местоимение в немецком всё равно опускать нельзя: Ich lerne Deutsch, а не просто Lerne Deutsch. Пропускать окончание тоже нельзя: du wohnst, а не du wohn или du wohnt. Настоящее время в немецком одно, а совершенного и несовершенного вида у глаголов нет. Настоящее время описывает то, что происходит сейчас или регулярно (Ich wohne in Zagreb), и будущее, если время понятно из предложения: Morgen arbeite ich (завтра я работаю).",
+          "В контрастном примере глагол arbeiten. Если основа оканчивается на -t или -d (arbeiten, finden, warten), перед окончанием вставляется -e-, чтобы форму можно было произнести: du arbeitest, er arbeitet, ihr arbeitet. Сравни: er wohnt, но er arbeitet. Если основа оканчивается на -s, -ß или -z (heißen, tanzen), то при du добавляется только -t: du heißt, du tanzt."
+        ],
+        "examples": [
+          {
+            "id": "a1-present-regular-1",
+            "text": "Ich wohne in Zagreb.",
+            "translation": "Я живу в Загребе.",
+            "focus": "wohne",
+            "distractors": [
+              "wohnst",
+              "wohnt",
+              "wohnen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-regular-2",
+            "text": "Wo wohnst du?",
+            "translation": "Где ты живёшь?",
+            "focus": "wohnst",
+            "distractors": [
+              "wohnt",
+              "wohne",
+              "wohnen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-regular-3",
+            "text": "Anna lernt Deutsch.",
+            "translation": "Анна учит немецкий.",
+            "focus": "lernt",
+            "distractors": [
+              "lernst",
+              "lerne",
+              "lernen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-regular-4",
+            "text": "Wir kommen aus Split.",
+            "translation": "Мы из Сплита.",
+            "focus": "kommen",
+            "distractors": [
+              "kommt",
+              "kommst",
+              "komme"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-regular-5",
+            "text": "Ihr spielt gut Fußball.",
+            "translation": "Вы хорошо играете в футбол (обращаясь к нескольким людям).",
+            "focus": "spielt",
+            "distractors": [
+              "spielen",
+              "spielst",
+              "spiele"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-regular-6",
+            "text": "Die Lehrerin heißt Petra.",
+            "translation": "Учительницу зовут Петра.",
+            "focus": "heißt",
+            "distractors": [
+              "heiße",
+              "heißen",
+              "heißst"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-regular-7",
+            "text": "Er arbeitet heute lange.",
+            "translation": "Сегодня он работает допоздна.",
+            "focus": "arbeitet",
+            "distractors": [
+              "arbeitt",
+              "arbeiten",
+              "arbeitest"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "wohnen",
+          "lernen",
+          "kommen",
+          "arbeiten",
+          "heißen"
+        ]
+      }
+    },
+    {
+      "row": 3,
+      "label": "haben в настоящем времени (ich habe, du hast)",
+      "lesson": {
+        "id": "a1-haben",
+        "level": "a1",
+        "title": "haben в настоящем времени: ich habe, du hast",
+        "summary": "Глагол haben (иметь) неправильный в двух формах: du hast, er hat. Где по-русски говорят «у меня есть», по-немецки говорят haben; haben нужен и в выражениях вроде Ich habe Hunger (я хочу есть).",
+        "pattern": [
+          "ich habe / du hast / er, sie, es hat",
+          "wir haben / ihr habt / sie, Sie haben"
+        ],
+        "body": [
+          "Глагол haben значит «иметь». Большинство его форм правильные (ich habe, wir haben, ihr habt, sie haben, Sie haben), но в двух формах b пропадает: du hast, er, sie, es hat. Там, где по-русски говорят «у меня есть», немец говорит «я имею»: Ich habe einen Bruder (у меня есть брат). Обрати внимание: по-русски «брат» здесь в именительном падеже, а в немецком после haben стоит винительный (einen Bruder), его ты выучишь в одном из следующих уроков. Позже haben понадобится и для прошедшего времени (Perfekt).",
+          "Запомни устойчивые выражения с haben, где по-русски нет глагола «иметь»: Ich habe Hunger (я хочу есть, дословно «имею голод»), Ich habe Durst (я хочу пить), Ich habe Angst (я боюсь), Ich habe heute Geburtstag (у меня сегодня день рождения). Типичная ошибка: Ich bin Hunger. Hunger здесь существительное, поэтому голод «имеют». А вот «мне холодно» по-немецки строится так же, как по-русски: Mir ist kalt. Ich bin kalt описывало бы тебя как холодного человека.",
+          "Контрастный пример показывает возраст. По-русски говорят «мне двадцать лет», а по-немецки нужен sein: Ich bin zwanzig Jahre alt, дословно «я двадцать лет старый». Не переводи русскую фразу дословно (Mir ist zwanzig Jahre) и не говори Ich habe zwanzig Jahre: оба варианта неправильные."
+        ],
+        "examples": [
+          {
+            "id": "a1-haben-1",
+            "text": "Ich habe einen Bruder.",
+            "translation": "У меня есть брат.",
+            "focus": "habe",
+            "distractors": [
+              "hast",
+              "hat",
+              "haben"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-haben-2",
+            "text": "Hast du heute Zeit?",
+            "translation": "У тебя сегодня есть время?",
+            "focus": "Hast",
+            "distractors": [
+              "Hat",
+              "Habt",
+              "Habe"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-haben-3",
+            "text": "Ivana hat zwei Kinder.",
+            "translation": "У Иваны двое детей.",
+            "focus": "hat",
+            "distractors": [
+              "hast",
+              "habt",
+              "haben"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-haben-4",
+            "text": "Wir haben Hunger.",
+            "translation": "Мы хотим есть.",
+            "focus": "haben",
+            "distractors": [
+              "habt",
+              "hat",
+              "sind"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-haben-5",
+            "text": "Habt ihr ein Auto?",
+            "translation": "У вас есть машина? (обращаясь к нескольким людям)",
+            "focus": "Habt",
+            "distractors": [
+              "Haben",
+              "Hat",
+              "Hast"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-haben-6",
+            "text": "Ich bin zwanzig Jahre alt.",
+            "translation": "Мне двадцать лет.",
+            "focus": "bin",
+            "distractors": [
+              "habe",
+              "hat",
+              "bist"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "haben"
+        ]
+      }
+    },
+    {
+      "row": 4,
+      "label": "Порядок слов: глагол на втором месте в утверждении (Heute lerne ich ...)",
+      "lesson": {
+        "id": "a1-v2-statement",
+        "level": "a1",
+        "title": "Порядок слов: глагол на втором месте в повествовательном предложении",
+        "summary": "В немецком повествовательном предложении спрягаемый глагол всегда стоит на втором месте. Если предложение начинается не с подлежащего, а, например, с heute или am Montag, подлежащее встаёт сразу после глагола: Heute lerne ich Deutsch.",
+        "pattern": [
+          "подлежащее + глагол (2-е место) + ...",
+          "время / место + глагол (2-е место) + подлежащее + ..."
+        ],
+        "body": [
+          "Это главное правило немецкого порядка слов: в повествовательном предложении спрягаемый глагол (глагол с личным окончанием) стоит на втором месте. Второе место означает вторую часть предложения, а не обязательно второе слово. На первом месте может стоять одно слово (Heute, Ich) или группа слов, которые составляют одно целое: Am Montag, Um acht Uhr, Meine Schwester. Что бы ни стояло на первом месте, сразу за ним идёт глагол.",
+          "Если предложение начинается не с подлежащего, подлежащее переходит за глагол: Heute lerne ich Deutsch, Morgen fahren wir nach Wien, Um acht Uhr beginnt der Kurs. В русском порядок слов свободный (Сегодня я учу немецкий, Я сегодня учу немецкий, Немецкий я учу сегодня), а в немецком нет. Типичная ошибка русскоязычных: Heute ich lerne Deutsch, дословный перевод фразы «Сегодня я учу немецкий». Так нельзя: как только на первом месте стоит время, место или что-то другое, глагол должен идти сразу за ним, а подлежащее после него.",
+          "В контрастном примере предложение начинается с подлежащего: Ich trinke morgens Kaffee. Глагол и здесь на втором месте, просто первое место заняло подлежащее. Глагол своего места никогда не меняет, меняется только подлежащее: оно стоит либо прямо перед глаголом, либо сразу после него. Сравни: Ich trinke morgens Kaffee и Morgens trinke ich Kaffee."
+        ],
+        "examples": [
+          {
+            "id": "a1-v2-statement-1",
+            "text": "Heute lerne ich Deutsch.",
+            "translation": "Сегодня я учу немецкий.",
+            "focus": "lerne ich",
+            "distractors": [
+              "ich lerne",
+              "ich lernen",
+              "lernst ich"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-v2-statement-2",
+            "text": "Am Montag arbeitet Petra lange.",
+            "translation": "В понедельник Петра работает допоздна.",
+            "focus": "arbeitet Petra",
+            "distractors": [
+              "Petra arbeitet",
+              "Petra arbeiten",
+              "arbeite Petra"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-v2-statement-3",
+            "text": "Morgen fahren wir nach Wien.",
+            "translation": "Завтра мы едем в Вену.",
+            "focus": "fahren wir",
+            "distractors": [
+              "wir fahren",
+              "wir fahrt",
+              "fahrt wir"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-v2-statement-4",
+            "text": "Jetzt habe ich Zeit.",
+            "translation": "Сейчас у меня есть время.",
+            "focus": "habe ich",
+            "distractors": [
+              "ich habe",
+              "ich hat",
+              "hast ich"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-v2-statement-5",
+            "text": "Um acht Uhr beginnt der Kurs.",
+            "translation": "Курс начинается в восемь часов.",
+            "focus": "beginnt der Kurs",
+            "distractors": [
+              "der Kurs beginnt",
+              "der Kurs beginnen",
+              "beginnen der Kurs"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-v2-statement-6",
+            "text": "Ich trinke morgens Kaffee.",
+            "translation": "По утрам я пью кофе.",
+            "focus": "Ich trinke",
+            "distractors": [
+              "Trinke ich",
+              "Ich trinken",
+              "Ich trinkt"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 5,
+      "label": "Вопросы с вопросительным словом (wer, was, wo, woher, wohin, wann, wie)",
+      "lesson": {
+        "id": "a1-w-questions",
+        "level": "a1",
+        "title": "W-вопросы: wer, was, wo, woher, wohin, wann, wie",
+        "summary": "Вопрос с вопросительным словом (W-Frage) начинается с этого слова, затем идёт спрягаемый глагол, затем подлежащее: Wo wohnst du? Глагол и здесь стоит на втором месте.",
+        "pattern": [
+          "W-слово + глагол + подлежащее + ...?",
+          "wo? (где) / woher? (откуда) / wohin? (куда)"
+        ],
+        "body": [
+          "Почти все немецкие вопросительные слова начинаются на w, поэтому такие вопросы называют W-Fragen: wer (кто), was (что), wo (где), woher (откуда), wohin (куда), wann (когда), wie (как). Порядок всегда один: вопросительное слово, спрягаемый глагол, подлежащее, остальная часть предложения: Wann beginnt der Kurs? Was machst du heute? По-русски можно спросить и «Где ты живёшь?», и «Ты где живёшь?», а в немецком глагол обязательно идёт сразу после вопросительного слова: Wo wohnst du? Исключение составляет wer: это слово само является подлежащим, поэтому после глагола сразу идёт остальная часть: Wer spricht hier Kroatisch?",
+          "Не путай похожие слова: wer значит «кто», а не «где» («где» по-немецки wo), а was значит «что». Удобно, что русский, как и немецкий, различает «где», «куда» и «откуда»: wo спрашивает о месте (где ты?), wohin о цели движения (куда ты идёшь?), woher о происхождении (откуда ты?). Wie встречается и в частых выражениях: Wie heißt du? (как тебя зовут?), Wie alt bist du? (сколько тебе лет?).",
+          "В контрастном примере стоит wohin, а не wo. С глаголами движения, такими как gehen и fahren, спрашивают wohin, потому что тебя интересует цель: Wohin gehst du jetzt? Вопрос Wo gehst du? неправильный, так же как «Где ты идёшь?» вместо «Куда ты идёшь?». Если никто никуда не движется, спрашивают wo: Wo wohnst du?"
+        ],
+        "examples": [
+          {
+            "id": "a1-w-questions-1",
+            "text": "Wo wohnst du?",
+            "translation": "Где ты живёшь?",
+            "focus": "Wo",
+            "distractors": [
+              "Wohin",
+              "Woher",
+              "Wer"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-w-questions-2",
+            "text": "Woher kommt Ana?",
+            "translation": "Откуда Ана?",
+            "focus": "Woher",
+            "distractors": [
+              "Wer",
+              "Was",
+              "Wo"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-w-questions-3",
+            "text": "Wohin gehst du jetzt?",
+            "translation": "Куда ты сейчас идёшь?",
+            "focus": "Wohin",
+            "distractors": [
+              "Wo",
+              "Wer",
+              "Was"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-w-questions-4",
+            "text": "Wer spricht hier Kroatisch?",
+            "translation": "Кто здесь говорит по-хорватски?",
+            "focus": "Wer",
+            "distractors": [
+              "Wo",
+              "Wie",
+              "Wann"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-w-questions-5",
+            "text": "Was machst du heute?",
+            "translation": "Что ты сегодня делаешь?",
+            "focus": "Was",
+            "distractors": [
+              "Wer",
+              "Wo",
+              "Woher"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-w-questions-6",
+            "text": "Wann beginnt der Kurs?",
+            "translation": "Когда начинается курс?",
+            "focus": "Wann",
+            "distractors": [
+              "Wer",
+              "Woher",
+              "Was"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-w-questions-7",
+            "text": "Wie heißt du?",
+            "translation": "Как тебя зовут?",
+            "focus": "Wie",
+            "distractors": [
+              "Was",
+              "Wer",
+              "Wo"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "wer",
+          "was",
+          "wo",
+          "woher",
+          "wohin",
+          "wann",
+          "wie"
+        ]
+      }
+    },
+    {
+      "row": 6,
+      "label": "Общие вопросы: глагол на первом месте; ответы ja, nein, doch",
+      "lesson": {
+        "id": "a1-yes-no-questions",
+        "level": "a1",
+        "title": "Общие вопросы: глагол на первом месте; ответы ja, nein, doch",
+        "summary": "В вопросе, на который отвечают «да» или «нет», глагол стоит на первом месте: Kommst du heute? Чтобы возразить на отрицательный вопрос и сказать «да», отвечают doch.",
+        "pattern": [
+          "глагол + подлежащее + ...?",
+          "Hast du keine Zeit? – Doch, ich habe Zeit."
+        ],
+        "body": [
+          "Вопрос, на который ждут ответа ja (да) или nein (нет), начинается со спрягаемого глагола, а подлежащее идёт сразу за ним: Kommst du heute? Sprechen Sie Deutsch? Wohnt Luka in Graz? В русском такой вопрос часто отличается от утверждения только интонацией (Ты сегодня придёшь?) или частицей «ли» (Говоришь ли ты по-немецки?). В немецком такой частицы нет, и одной интонации мало: вопрос образуется тем, что глагол встаёт на первое место. Поэтому «Лука живёт в Граце?» будет Wohnt Luka in Graz?, дословно «Живёт Лука в Граце?».",
+          "На обычный, утвердительный вопрос отвечают ja или nein: Hat Petra Kinder? Ja, zwei. Nein, sie hat keine Kinder. После ja и nein ставится запятая, а потом идёт либо только главное (Ja, zwei), либо обычное повествовательное предложение с глаголом на втором месте.",
+          "В контрастном примере слово doch. Если вопрос отрицательный (в нём есть nicht или kein), а ты хочешь возразить и сказать «да», отвечай не ja, а doch: Hast du keine Zeit? Doch, ich habe Zeit. По-русски на вопрос «У тебя нет времени?» можно ответить и «Да, есть», и «Нет, есть», а в немецком для возражения есть только doch. Ответ Ja, ich habe Zeit звучит для немца путано. Если ты согласен с отрицательным вопросом, отвечай nein: Hast du keine Zeit? Nein, ich habe keine Zeit."
+        ],
+        "examples": [
+          {
+            "id": "a1-yes-no-questions-1",
+            "text": "Kommst du heute?",
+            "translation": "Ты сегодня придёшь?",
+            "focus": "Kommst",
+            "distractors": [
+              "Kommt",
+              "Komme",
+              "Kommen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-yes-no-questions-2",
+            "text": "Sprechen Sie Deutsch?",
+            "translation": "Вы говорите по-немецки? (вежливо)",
+            "focus": "Sprechen",
+            "distractors": [
+              "Sprichst",
+              "Spricht",
+              "Sprecht"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-yes-no-questions-3",
+            "text": "Ist das dein Auto?",
+            "translation": "Это твоя машина?",
+            "focus": "Ist",
+            "distractors": [
+              "Bist",
+              "Sind",
+              "Seid"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-yes-no-questions-4",
+            "text": "Wohnt Luka in Graz?",
+            "translation": "Лука живёт в Граце?",
+            "focus": "Wohnt",
+            "distractors": [
+              "Wohnst",
+              "Wohne",
+              "Wohnen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-yes-no-questions-5",
+            "text": "Hat Petra Kinder? Ja, zwei.",
+            "translation": "У Петры есть дети? Да, двое.",
+            "focus": "Ja",
+            "distractors": [
+              "Doch",
+              "Nein"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-yes-no-questions-6",
+            "text": "Hast du keine Zeit? Doch, ich habe Zeit.",
+            "translation": "У тебя нет времени? Да нет, время у меня есть.",
+            "focus": "Doch",
+            "distractors": [
+              "Ja",
+              "Nein"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "ja",
+          "nein",
+          "doch"
+        ]
+      }
+    },
+    {
+      "row": 7,
+      "label": "Род существительных и определённый артикль der, die, das (именительный падеж)",
+      "lesson": {
+        "id": "a1-gender-definite",
+        "level": "a1",
+        "title": "Род существительных и определённый артикль der, die, das (именительный падеж)",
+        "summary": "У каждого немецкого существительного есть род: мужской (der), женский (die) или средний (das). Род показывает артикль, поэтому каждое существительное учи вместе с артиклем. Существительные всегда пишутся с большой буквы.",
+        "pattern": [
+          "der + мужской род: der Tisch, der Mann",
+          "die + женский род: die Lampe, die Frau",
+          "das + средний род: das Buch, das Kind"
+        ],
+        "body": [
+          "В русском артиклей нет, а род существительного обычно видно по окончанию (стол, лампа, окно). В немецком род показывает определённый артикль (служебное слово перед существительным): der для мужского рода (der Tisch, стол), die для женского (die Lampe, лампа) и das для среднего (das Buch, книга). Определённый артикль ставят, когда понятно, о каком именно предмете идёт речь, примерно как русское «этот», только гораздо чаще. Все немецкие существительные пишутся с большой буквы, даже в середине предложения.",
+          "Родов в немецком три, как в русском, но род одного и того же предмета часто не совпадает: das Buch (книга), die Stadt (город), das Mädchen (девочка). Бывает и совпадение: der Tisch (стол), die Zeitung (газета), der Kaffee (кофе). Поэтому существительное никогда не учи отдельно, только с артиклем: не Tisch, а der Tisch. Некоторые окончания помогают: существительные на -ung, -heit, -keit и -ion женского рода (die Zeitung), уменьшительные на -chen и -lein среднего (das Brötchen; der Kuchen не уменьшительное, поэтому мужского рода), дни недели и месяцы мужского (der Montag, der Mai). Как и в русском, местоимение для предмета выбирают по роду, только по немецкому: der Tisch заменяют на er, die Lampe на sie, das Buch на es, хотя «книга» по-русски «она».",
+          "В контрастном примере das Mädchen (девочка). Хотя речь идёт о девочке, существительное среднего рода, потому что оканчивается на уменьшительный суффикс -chen, а этот суффикс всегда требует das. В русском уменьшительный суффикс род не меняет (девочка остаётся женского рода), поэтому здесь так и хочется сказать die. Но в немецком род здесь зависит не от пола человека, а от суффикса."
+        ],
+        "examples": [
+          {
+            "id": "a1-gender-definite-1",
+            "text": "Der Tisch ist neu.",
+            "translation": "Стол новый.",
+            "focus": "Der",
+            "distractors": [
+              "Die",
+              "Das"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-gender-definite-2",
+            "text": "Die Lampe ist kaputt.",
+            "translation": "Лампа сломана.",
+            "focus": "Die",
+            "distractors": [
+              "Der",
+              "Das"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-gender-definite-3",
+            "text": "Das Buch ist interessant.",
+            "translation": "Книга интересная.",
+            "focus": "Das",
+            "distractors": [
+              "Der",
+              "Die"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-gender-definite-4",
+            "text": "Wo ist die Zeitung?",
+            "translation": "Где газета?",
+            "focus": "die",
+            "distractors": [
+              "der",
+              "das"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-gender-definite-5",
+            "text": "Die Stadt ist sehr schön.",
+            "translation": "Город очень красивый.",
+            "focus": "Die",
+            "distractors": [
+              "Der",
+              "Das"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-gender-definite-6",
+            "text": "Der Kaffee ist heiß.",
+            "translation": "Кофе горячий.",
+            "focus": "Der",
+            "distractors": [
+              "Die",
+              "Das"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-gender-definite-7",
+            "text": "Das Mädchen heißt Lena.",
+            "translation": "Девочку зовут Лена.",
+            "focus": "Das",
+            "distractors": [
+              "Die",
+              "Der"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "der"
+        ]
+      }
+    },
+    {
+      "row": 8,
+      "label": "Неопределённый артикль ein, eine (именительный падеж)",
+      "lesson": {
+        "id": "a1-indefinite",
+        "level": "a1",
+        "title": "Неопределённый артикль ein, eine (именительный падеж)",
+        "summary": "Неопределённый артикль ein (мужской и средний род) и eine (женский род) ставят, когда предмет упоминают впервые или когда неважно, какой именно. По-русски его обычно не переводят. Во множественном числе неопределённого артикля нет.",
+        "pattern": [
+          "ein Tisch (м. р.) / eine Lampe (ж. р.) / ein Buch (ср. р.)",
+          "мн. ч.: Bücher (без артикля)"
+        ],
+        "body": [
+          "Неопределённый артикль употребляют, когда предмет в разговоре новый или когда неважно, какой именно: Das ist ein Tisch (это стол), Hier ist eine Apotheke (здесь есть аптека). По-русски его чаще всего вообще не переводят, иногда передают словами «один» или «какой-то».",
+          "Форма зависит от рода существительного: ein для мужского и среднего рода (ein Tisch, ein Kind), eine для женского (eine Lampe, eine Familie). Во множественном числе неопределённого артикля нет: Das sind Kinder (это дети). Типичная ошибка русскоязычных: пропускать артикль, потому что в русском его нет. Das ist Tisch неправильно, нужно Das ist ein Tisch. Но с профессиями и национальностями после sein артикль обычно не ставят, как и в русском: Ich bin Lehrer (я учитель), Ana ist Kroatin (Ана по национальности хорватка). Ich bin ein Lehrer не ошибка, но звучит необычно, как будто ты что-то подчёркиваешь.",
+          "Контрастный пример показывает, как меняется артикль при повторном упоминании: Das ist ein Hund. Der Hund heißt Rex. В первый раз собака в разговоре новая, поэтому ein. Во второй раз уже понятно, о какой собаке речь, поэтому стоит определённый артикль der. По-русски обе фразы обходятся без артикля (это собака, собаку зовут Рекс), а в немецком эту разницу нужно показывать каждый раз. Обрати внимание и на род: Hund мужского рода, хотя «собака» по-русски женского."
+        ],
+        "examples": [
+          {
+            "id": "a1-indefinite-1",
+            "text": "Das ist ein Tisch.",
+            "translation": "Это стол.",
+            "focus": "ein",
+            "distractors": [
+              "eine",
+              "einen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-indefinite-2",
+            "text": "Hier ist eine Apotheke.",
+            "translation": "Здесь есть аптека.",
+            "focus": "eine",
+            "distractors": [
+              "ein",
+              "einen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-indefinite-3",
+            "text": "Ein Kind spielt draußen.",
+            "translation": "На улице играет ребёнок.",
+            "focus": "Ein",
+            "distractors": [
+              "Eine",
+              "Einen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-indefinite-4",
+            "text": "Dort wohnt eine Familie aus Kroatien.",
+            "translation": "Там живёт семья из Хорватии.",
+            "focus": "eine",
+            "distractors": [
+              "ein",
+              "einen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-indefinite-5",
+            "text": "Dort ist ein Supermarkt.",
+            "translation": "Там есть супермаркет.",
+            "focus": "ein",
+            "distractors": [
+              "eine",
+              "einen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-indefinite-6",
+            "text": "Wo ist hier eine Bank?",
+            "translation": "Где здесь банк?",
+            "focus": "eine",
+            "distractors": [
+              "ein",
+              "einen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-indefinite-7",
+            "text": "Das ist ein Hund. Der Hund heißt Rex.",
+            "translation": "Это собака. Собаку зовут Рекс.",
+            "focus": "Der",
+            "distractors": [
+              "Die",
+              "Das",
+              "Eine"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "ein"
+        ]
+      }
+    },
+    {
+      "row": 9,
+      "label": "Отрицание с nicht и его место в предложении",
+      "lesson": {
+        "id": "a1-nicht",
+        "level": "a1",
+        "title": "Отрицание с nicht и его место в предложении",
+        "summary": "Nicht отрицает глагол, прилагательное или всё предложение. Оно стоит в конце предложения или перед той частью, которую отрицает, например перед прилагательным или обозначением места. Существительное с ein или без артикля отрицают словом kein.",
+        "pattern": [
+          "подлежащее + глагол + ... + nicht.",
+          "... nicht + прилагательное / nicht + in, aus, nach ...",
+          "Ich arbeite heute nicht."
+        ],
+        "body": [
+          "В русском «не» стоит перед глаголом: Я сегодня не работаю. В немецком в главном предложении nicht никогда не стоит перед спрягаемым глаголом. Если отрицается всё предложение, nicht уходит в конец: Ich arbeite heute nicht. Lena kommt heute nicht. Типичная ошибка русскоязычных: Ich nicht arbeite heute, а правильно Ich arbeite heute nicht. Ich arbeite nicht heute значит другое: не сегодня, а в какой-то другой день.",
+          "Nicht стоит после глагола, после дополнения с определённым артиклем и после слов времени вроде heute (Ich kenne den Mann nicht, Er kommt heute nicht). Но nicht ставят перед прилагательным (Das ist nicht teuer), перед обозначением места или сочетанием с предлогом (Wir wohnen nicht in München) и перед наречиями вроде gut (Er spricht nicht gut Deutsch). Если в конце предложения стоит инфинитив, nicht ставят прямо перед ним, подробнее об этом в уроке о модальных глаголах. В вопросах правило то же: Warum kommst du nicht?",
+          "В контрастном примере kein вместо nicht. Существительное, которое иначе стояло бы с ein или вообще без артикля, отрицают не с помощью nicht, а с помощью kein: Das ist ein Problem, но Das ist kein Problem. По-русски здесь тоже просто «не» (это не проблема), но Das ist nicht ein Problem по-немецки не говорят. Коротко: nicht отрицает глагол, прилагательное или существительное с der, die, das или с притяжательным словом вроде mein, а kein отрицает существительное, которое иначе стояло бы с ein или без артикля."
+        ],
+        "examples": [
+          {
+            "id": "a1-nicht-1",
+            "text": "Ich arbeite heute nicht.",
+            "translation": "Сегодня я не работаю.",
+            "focus": "nicht",
+            "distractors": [
+              "kein",
+              "nein",
+              "keine"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-nicht-2",
+            "text": "Das ist nicht teuer.",
+            "translation": "Это недорого.",
+            "focus": "nicht",
+            "distractors": [
+              "kein",
+              "nein",
+              "keine"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-nicht-3",
+            "text": "Wir wohnen nicht in München.",
+            "translation": "Мы не живём в Мюнхене.",
+            "focus": "nicht",
+            "distractors": [
+              "kein",
+              "nein",
+              "keine"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-nicht-4",
+            "text": "Ich kenne den Mann nicht.",
+            "translation": "Я не знаю этого мужчину.",
+            "focus": "nicht",
+            "distractors": [
+              "kein",
+              "keinen",
+              "nein"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-nicht-5",
+            "text": "Er spricht nicht gut Deutsch.",
+            "translation": "Он плохо говорит по-немецки.",
+            "focus": "nicht",
+            "distractors": [
+              "kein",
+              "nein",
+              "keine"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-nicht-6",
+            "text": "Warum kommst du nicht?",
+            "translation": "Почему ты не приходишь?",
+            "focus": "nicht",
+            "distractors": [
+              "kein",
+              "nein",
+              "keine"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-nicht-7",
+            "text": "Das ist kein Problem.",
+            "translation": "Это не проблема.",
+            "focus": "kein",
+            "distractors": [
+              "nicht",
+              "keine",
+              "nichts"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "nicht"
+        ]
+      }
+    },
+    {
+      "row": 10,
+      "label": "Отрицание с kein (kein, keine, keinen)",
+      "lesson": {
+        "id": "a1-kein",
+        "level": "a1",
+        "title": "Отрицание с kein: kein, keine, keinen",
+        "summary": "Kein отрицает существительное, которое иначе стояло бы с неопределённым артиклем или без артикля: Ich habe kein Auto. По-русски это обычно «нет» или «не». Kein изменяется так же, как ein, и имеет форму множественного числа keine.",
+        "pattern": [
+          "ein Auto → kein Auto / eine Idee → keine Idee",
+          "вин. п. м. р.: einen Bruder → keinen Bruder",
+          "мн. ч. и без артикля: Kinder → keine Kinder, Zeit → keine Zeit"
+        ],
+        "body": [
+          "Kein называют отрицательным артиклем, по смыслу это «никакой, ни одного». По-русски его обычно передают словом «нет» или «не»: Ich habe kein Auto (у меня нет машины), Wir haben keine Zeit (у нас нет времени). Kein ставят вместо ein, а также перед существительными, которые обычно стоят без артикля (Zeit, Geld, Hunger, множественное число). В русском отрицательного артикля нет, отрицание выражают только словами «не» и «нет», поэтому русскоязычные часто говорят Ich habe nicht Auto или Ich habe nicht Zeit. Оба варианта неправильные: здесь нужно kein.",
+          "Окончания у kein такие же, как у ein: kein для мужского и среднего рода (kein Bruder, kein Auto), keine для женского (keine Idee). В отличие от ein, у kein есть множественное число: keine Kinder (нет детей). В винительном падеже мужского рода, то есть в форме прямого дополнения, kein получает -en: Er hat keinen Bruder. Остальные формы винительного падежа совпадают с именительным (подробнее в уроке о винительном падеже).",
+          "В контрастном примере nicht. Существительное с определённым артиклем (den Schlüssel), имя или существительное с притяжательным словом вроде mein отрицают не с kein, а с nicht: Ich finde den Schlüssel nicht, Das ist nicht mein Schlüssel. Сравни: Ich habe keinen Schlüssel (у меня нет ключа, вообще никакого) и Ich finde den Schlüssel nicht (я не могу найти ключ, вполне определённый)."
+        ],
+        "examples": [
+          {
+            "id": "a1-kein-1",
+            "text": "Ich habe kein Auto.",
+            "translation": "У меня нет машины.",
+            "focus": "kein",
+            "distractors": [
+              "keine",
+              "keinen",
+              "nicht"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-kein-2",
+            "text": "Wir haben keine Zeit.",
+            "translation": "У нас нет времени.",
+            "focus": "keine",
+            "distractors": [
+              "kein",
+              "keinen",
+              "nicht"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-kein-3",
+            "text": "Er hat keinen Bruder.",
+            "translation": "У него нет брата.",
+            "focus": "keinen",
+            "distractors": [
+              "kein",
+              "keine",
+              "nicht"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-kein-4",
+            "text": "Das ist keine gute Idee.",
+            "translation": "Это не лучшая идея.",
+            "focus": "keine",
+            "distractors": [
+              "kein",
+              "keinen",
+              "nicht"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-kein-5",
+            "text": "Petra hat keine Kinder.",
+            "translation": "У Петры нет детей.",
+            "focus": "keine",
+            "distractors": [
+              "kein",
+              "keinen",
+              "nicht"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-kein-6",
+            "text": "Heute ist kein Unterricht.",
+            "translation": "Сегодня нет занятий.",
+            "focus": "kein",
+            "distractors": [
+              "keine",
+              "keinen",
+              "nicht"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-kein-7",
+            "text": "Ich finde den Schlüssel nicht.",
+            "translation": "Я не могу найти ключ.",
+            "focus": "nicht",
+            "distractors": [
+              "kein",
+              "keinen"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "kein"
+        ]
+      }
+    },
+    {
+      "row": 11,
+      "label": "Множественное число существительных (die Kinder, die Autos, die Frauen)",
+      "lesson": {
+        "id": "a1-plural",
+        "level": "a1",
+        "title": "Множественное число существительных: die Kinder, die Autos, die Frauen",
+        "summary": "У немецкого множественного числа несколько окончаний (-e, -er, -n или -en, -s или без окончания), часто с умлаутом (a → ä). Определённый артикль во множественном числе один для всех родов: die. Множественное число учи вместе с каждым существительным.",
+        "pattern": [
+          "der Tag → die Tage / das Kind → die Kinder / die Frau → die Frauen",
+          "das Auto → die Autos / der Lehrer → die Lehrer",
+          "умлаут: der Apfel → die Äpfel, das Buch → die Bücher"
+        ],
+        "body": [
+          "Во множественном числе каждое существительное получает артикль die, какого бы рода оно ни было: der Tisch, die Tische; das Kind, die Kinder; die Frau, die Frauen. Само окончание множественного числа бывает разным, поэтому учи его вместе с существительным и артиклем, например das Buch, die Bücher. В словарях множественное число обычно дают кратко, например Buch, das, Bücher.",
+          "В русском множественное число тоже образуется по-разному (столы, книги, дома), так что сама идея тебе знакома. Помогают несколько правил. Большинство существительных женского рода получают -n или -en (die Lampen, die Frauen). Многие существительные мужского рода получают -e, иногда с умлаутом, то есть двумя точками над a, o или u (die Tage, die Hunde, die Stühle). Короткие существительные среднего рода часто получают -er, с умлаутом, где он возможен (die Kinder, die Bücher, die Häuser). Существительные мужского и среднего рода на -er, -el и -en обычно не получают окончания, но некоторые получают умлаут (die Lehrer, die Äpfel). Иностранные слова и существительные на -a, -i, -o или -u часто получают -s (die Autos, die Hotels, die Omas). Типичные ошибки: добавлять -s везде, как в английском, или оставлять артикль единственного числа. Формы der Kinder и das Bücher неправильные.",
+          "В контрастном примере die Frau в единственном числе. У существительных женского рода артикль die одинаковый в единственном и во множественном числе, поэтому число видно только по самому существительному и по глаголу, как и в русском: Die Frau arbeitet hier (одна женщина работает), Die Frauen arbeiten hier (несколько женщин работают). Поэтому всегда смотри на окончание глагола."
+        ],
+        "examples": [
+          {
+            "id": "a1-plural-1",
+            "text": "Die Kinder spielen im Garten.",
+            "translation": "Дети играют в саду.",
+            "focus": "Kinder",
+            "distractors": [
+              "Kind",
+              "Kinds",
+              "Kindes"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-plural-2",
+            "text": "Wir haben zwei Autos.",
+            "translation": "У нас две машины.",
+            "focus": "Autos",
+            "distractors": [
+              "Auto",
+              "Autoe",
+              "Auten"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-plural-3",
+            "text": "Die Frauen trinken Tee.",
+            "translation": "Женщины пьют чай.",
+            "focus": "Frauen",
+            "distractors": [
+              "Frau",
+              "Fraus",
+              "Fräue"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-plural-4",
+            "text": "Ich kaufe drei Äpfel.",
+            "translation": "Я покупаю три яблока.",
+            "focus": "Äpfel",
+            "distractors": [
+              "Apfel",
+              "Apfels",
+              "Äpfeln"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-plural-5",
+            "text": "Die Bücher sind teuer.",
+            "translation": "Книги дорогие.",
+            "focus": "Bücher",
+            "distractors": [
+              "Buch",
+              "Buchs",
+              "Büche"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-plural-6",
+            "text": "Meine Eltern haben zwei Hunde.",
+            "translation": "У моих родителей две собаки.",
+            "focus": "Hunde",
+            "distractors": [
+              "Hund",
+              "Hunds",
+              "Hünde"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-plural-7",
+            "text": "Die Frau arbeitet hier.",
+            "translation": "Женщина работает здесь.",
+            "focus": "Frau",
+            "distractors": [
+              "Frauen",
+              "Fraus"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 12,
+      "label": "Винительный падеж: den, einen, keinen (меняется только мужской род)",
+      "lesson": {
+        "id": "a1-accusative-articles",
+        "level": "a1",
+        "title": "Винительный падеж: den, einen, keinen (меняется только мужской род)",
+        "summary": "Прямое дополнение (тот, на кого или на что направлено действие) стоит в винительном падеже, как и в русском. Меняется только артикль мужского рода: der → den, ein → einen, kein → keinen. Женский и средний род и множественное число остаются как в именительном.",
+        "pattern": [
+          "м. р.: der, ein, kein → den, einen, keinen",
+          "ж. р.: die, eine, keine / ср. р.: das, ein, kein / мн. ч.: die, keine (без изменений)",
+          "Ich sehe den Bus. Ich habe einen Bruder."
+        ],
+        "body": [
+          "Падежи тебе знакомы по русскому. В немецком их четыре (именительный, винительный, дательный и родительный), в этом уроке нужны два первых. Подлежащее стоит в именительном падеже (Nominativ), это основная форма, которой ты пользовался до сих пор. Прямое дополнение, то есть человек или предмет, на который направлено действие, стоит в винительном (Akkusativ). Оно отвечает на вопросы wen? (кого?) и was? (что?), как и в русском: Ich sehe den Bus (я вижу автобус), Ich habe einen Bruder (у меня есть брат). Винительного падежа требуют многие частые глаголы: haben, sehen, kaufen, brauchen, suchen, kennen, trinken, essen, besuchen.",
+          "В русском в винительном падеже меняется окончание существительного (брат → брата, книга → книгу). В немецком существительное обычно остаётся прежним, а меняется артикль, и только в мужском роде: der Bus → den Bus, ein Bruder → einen Bruder, kein Tisch → keinen Tisch. Некоторые существительные мужского рода получают ещё и окончание (der Herr → den Herrn), это ты выучишь позже. Женский род (die, eine Jacke), средний (das, ein Buch) и множественное число (die Kinder) в винительном выглядят так же, как в именительном. Будь внимателен там, где русский говорит иначе: «у меня есть брат» (именительный), «у меня нет брата» (родительный), а в немецком в обоих случаях винительный: Ich habe einen Bruder, Ich habe keinen Bruder. Поэтому Ich habe ein Bruder неправильно. Так как артикль показывает дополнение, предложение может даже начинаться с него: Den Bus sehe ich.",
+          "В контрастном примере именительный падеж после sein: Das ist der Bahnhof. Sein не направлен на предмет, он говорит, что одно и есть другое, поэтому то, что стоит после него, остаётся в именительном падеже, как и в русском: «Это мой брат», а не «Это моего брата». Поэтому после ist никогда не ставь den или einen."
+        ],
+        "examples": [
+          {
+            "id": "a1-accusative-articles-1",
+            "text": "Ich sehe den Bus.",
+            "translation": "Я вижу автобус.",
+            "focus": "den",
+            "distractors": [
+              "der",
+              "dem",
+              "die"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-accusative-articles-2",
+            "text": "Ich habe einen Bruder.",
+            "translation": "У меня есть брат.",
+            "focus": "einen",
+            "distractors": [
+              "ein",
+              "eine",
+              "einem"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-accusative-articles-3",
+            "text": "Wir brauchen keinen Tisch.",
+            "translation": "Нам не нужен стол.",
+            "focus": "keinen",
+            "distractors": [
+              "kein",
+              "keine",
+              "keinem"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-accusative-articles-4",
+            "text": "Marko kauft eine Jacke.",
+            "translation": "Марко покупает куртку.",
+            "focus": "eine",
+            "distractors": [
+              "einen",
+              "ein"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-accusative-articles-5",
+            "text": "Kennst du den Lehrer?",
+            "translation": "Ты знаешь учителя?",
+            "focus": "den",
+            "distractors": [
+              "der",
+              "dem"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-accusative-articles-6",
+            "text": "Lena kauft das Buch.",
+            "translation": "Лена покупает книгу.",
+            "focus": "das",
+            "distractors": [
+              "den",
+              "dem"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-accusative-articles-7",
+            "text": "Das ist der Bahnhof.",
+            "translation": "Это вокзал.",
+            "focus": "der",
+            "distractors": [
+              "den",
+              "dem"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "der",
+          "ein",
+          "kein"
+        ]
+      }
+    },
+    {
+      "row": 13,
+      "label": "Личные местоимения в винительном падеже (mich, dich, ihn, uns, euch, sie)",
+      "lesson": {
+        "id": "a1-accusative-pronouns",
+        "level": "a1",
+        "title": "Личные местоимения в винительном падеже: mich, dich, ihn, uns, euch, sie",
+        "summary": "Когда человек или предмет является прямым дополнением, местоимение стоит в винительном падеже, как русские «меня», «его», «нас»: Ich liebe dich. Ich besuche ihn. Новые формы: mich, dich, ihn, uns и euch, а sie, es и Sie не меняются.",
+        "pattern": [
+          "ich → mich / du → dich / er → ihn / sie → sie / es → es",
+          "wir → uns / ihr → euch / sie → sie / Sie → Sie"
+        ],
+        "body": [
+          "Личные местоимения в винительном падеже соответствуют русским «меня», «тебя», «его» и так далее: mich (меня), dich (тебя), ihn (его), uns (нас), euch (вас, если ты на «ты» с несколькими людьми): Ich liebe dich (я тебя люблю), Siehst du mich? (ты меня видишь?). Формы sie (её, их), es (его, о предмете среднего рода) и вежливое Sie такие же, как в именительном падеже.",
+          "В русском местоимение очень часто стоит перед глаголом: Я тебя люблю, Я его завтра навещу. В немецком местоимение в винительном обычно стоит сразу после глагола или после подлежащего, если подлежащее идёт за глаголом: Ich besuche ihn morgen, Morgen besuche ich ihn. Оно стоит и перед словом времени, таким как morgen (не Ich besuche morgen ihn), и никогда не встаёт между подлежащим и спрягаемым глаголом: Ich ihn besuche, дословная калька с «Я его навещу», неправильно. Ihn относится не только к людям: как и русское «его», оно заменяет и предметы мужского рода, только род берётся немецкий: Wo ist der Schlüssel? Ich finde ihn nicht (я не могу его найти). Точно так же предмет женского рода заменяет sie, а среднего es.",
+          "В контрастном примере er в именительном падеже: Kennst du Marko? Ja, er ist nett. Во втором предложении Марко является подлежащим (кто милый?), поэтому форма er, а не ihn. Спрашивай себя, как и в русском, чем является человек: подлежащим (он) или дополнением (его): er sieht mich (он видит меня), но ich sehe ihn (я вижу его)."
+        ],
+        "examples": [
+          {
+            "id": "a1-accusative-pronouns-1",
+            "text": "Ich liebe dich.",
+            "translation": "Я тебя люблю.",
+            "focus": "dich",
+            "distractors": [
+              "du",
+              "dir",
+              "dein"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-accusative-pronouns-2",
+            "text": "Siehst du mich?",
+            "translation": "Ты меня видишь?",
+            "focus": "mich",
+            "distractors": [
+              "ich",
+              "mir",
+              "mein"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-accusative-pronouns-3",
+            "text": "Ich besuche ihn morgen.",
+            "translation": "Завтра я его навещу.",
+            "focus": "ihn",
+            "distractors": [
+              "er",
+              "ihm"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-accusative-pronouns-4",
+            "text": "Wo ist der Schlüssel? Ich finde ihn nicht.",
+            "translation": "Где ключ? Я не могу его найти.",
+            "focus": "ihn",
+            "distractors": [
+              "er",
+              "ihm",
+              "es"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-accusative-pronouns-5",
+            "text": "Wir besuchen euch am Sonntag.",
+            "translation": "Мы навестим вас в воскресенье (обращаясь к нескольким людям).",
+            "focus": "euch",
+            "distractors": [
+              "ihr",
+              "euer",
+              "eure"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-accusative-pronouns-6",
+            "text": "Hörst du uns?",
+            "translation": "Ты нас слышишь?",
+            "focus": "uns",
+            "distractors": [
+              "wir",
+              "unser"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-accusative-pronouns-7",
+            "text": "Ich kenne sie gut.",
+            "translation": "Я хорошо её знаю.",
+            "focus": "sie",
+            "distractors": [
+              "ihr",
+              "ihnen",
+              "ihre"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-accusative-pronouns-8",
+            "text": "Kennst du Marko? Ja, er ist nett.",
+            "translation": "Ты знаешь Марко? Да, он милый.",
+            "focus": "er",
+            "distractors": [
+              "ihn",
+              "ihm"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "ich",
+          "du",
+          "er",
+          "sie",
+          "wir",
+          "ihr"
+        ]
+      }
+    },
+    {
+      "row": 14,
+      "label": "Притяжательные артикли mein, dein, sein, ihr, unser, euer, Ihr (именительный и винительный падежи)",
+      "lesson": {
+        "id": "a1-possessives",
+        "level": "a1",
+        "title": "Притяжательные артикли: mein, dein, sein, ihr, unser, euer, Ihr",
+        "summary": "Притяжательные слова (мой, твой, его ...) получают те же окончания, что и ein: mein Vater, meine Mutter, mein Kind, meine Eltern. В винительном падеже мужского рода добавляется -en: Ich besuche meinen Vater.",
+        "pattern": [
+          "ich → mein / du → dein / er, es → sein / sie → ihr",
+          "wir → unser / ihr → euer / sie → ihr / Sie → Ihr",
+          "meine Mutter, mein Kind, meinen Vater (вин. п. м. р.)"
+        ],
+        "body": [
+          "Притяжательное слово выбирают по владельцу, как и в русском: mein (мой), dein (твой), sein (его), ihr (её), unser (наш), euer (ваш, когда ты на «ты» с несколькими людьми), ihr (их) и Ihr (Ваш, вежливое, всегда с большой буквы). Значит, русскому «ваш» соответствуют euer и Ihr, а ihr может значить «её», «их» или, с большой буквы, вежливое «Ваш».",
+          "Окончание зависит от существительного, которое идёт после, точно как у ein и kein: mein Vater, meine Mutter, mein Kind, meine Eltern. Это похоже на русское «мой отец, моя мать», но есть разница: русские «его», «её», «их» не изменяются (её брат, её сестра), а немецкие sein и ihr получают окончания так же, как mein: ihr Bruder, ihre Schwester. В винительном падеже мужского рода добавляется -en: Ich besuche meinen Vater. У euer при окончании выпадает второе e: eure Kinder. Ещё одно важное отличие: в немецком нет слова «свой». По-русски говорят «Марко навещает свою сестру», а по-немецки Marko besucht seine Schwester, потому что владельцем является Марко (er). Не забывай окончание: meine Mutter, а не mein Mutter, потому что Mutter женского рода.",
+          "В контрастном примере ihren с существительным мужского рода: Petra liebt ihren Hund. Некоторые выбирают здесь sein, потому что der Hund мужского рода. Но само слово (ihr или sein) всегда зависит от владельца: собака принадлежит Петре, поэтому ihr, по-русски «её» или «свою». Существительное определяет только окончание: Hund мужского рода и стоит в винительном падеже, поэтому ihr получает -en. Не ориентируйся и на русский род: «собака» женского рода, а der Hund мужского."
+        ],
+        "examples": [
+          {
+            "id": "a1-possessives-1",
+            "text": "Das ist mein Vater.",
+            "translation": "Это мой отец.",
+            "focus": "mein",
+            "distractors": [
+              "meine",
+              "meinen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessives-2",
+            "text": "Meine Mutter ist Ärztin.",
+            "translation": "Моя мама работает врачом.",
+            "focus": "Meine",
+            "distractors": [
+              "Mein",
+              "Meinen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessives-3",
+            "text": "Wo ist dein Handy?",
+            "translation": "Где твой мобильный?",
+            "focus": "dein",
+            "distractors": [
+              "deine",
+              "deinen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessives-4",
+            "text": "Marko besucht seine Schwester.",
+            "translation": "Марко навещает свою сестру.",
+            "focus": "seine",
+            "distractors": [
+              "sein",
+              "seinen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessives-5",
+            "text": "Wir besuchen unsere Großeltern.",
+            "translation": "Мы навещаем бабушку и дедушку.",
+            "focus": "unsere",
+            "distractors": [
+              "unser",
+              "unseren"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessives-6",
+            "text": "Ist das euer Auto?",
+            "translation": "Это ваша машина? (обращаясь к нескольким людям)",
+            "focus": "euer",
+            "distractors": [
+              "eure",
+              "euren"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessives-7",
+            "text": "Ist das Ihr Koffer, Herr Novak?",
+            "translation": "Это Ваш чемодан, господин Новак? (вежливо)",
+            "focus": "Ihr",
+            "distractors": [
+              "Ihre",
+              "Ihren"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessives-8",
+            "text": "Petra liebt ihren Hund.",
+            "translation": "Петра любит свою собаку.",
+            "focus": "ihren",
+            "distractors": [
+              "ihr",
+              "ihre"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "mein",
+          "dein",
+          "sein",
+          "ihr",
+          "unser",
+          "euer"
+        ]
+      }
+    },
+    {
+      "row": 15,
+      "label": "Глаголы с чередованием гласной в настоящем времени (fahren: fährt; essen: isst; lesen: liest)",
+      "lesson": {
+        "id": "a1-stem-change",
+        "level": "a1",
+        "title": "Глаголы с чередованием гласной в настоящем времени: fährt, isst, liest",
+        "summary": "Некоторые глаголы меняют гласную при du и er, sie, es: a → ä (du fährst, er fährt), e → i (du isst, er spricht), e → ie (du liest, er sieht). Все остальные формы правильные.",
+        "pattern": [
+          "a → ä: fahren → du fährst, er fährt (schlafen, tragen)",
+          "e → i: essen → du isst, er isst (sprechen, nehmen, geben)",
+          "e → ie: lesen → du liest, er liest (sehen)"
+        ],
+        "body": [
+          "Некоторые частые глаголы в настоящем времени меняют корневую гласную, но только при du и er, sie, es. Таких групп три: a переходит в ä (fahren: du fährst, er fährt; так же schlafen, tragen), e переходит в i (essen: du isst, er isst; sprechen: du sprichst; nehmen: du nimmst, er nimmt) и e переходит в ie (lesen: du liest, er liest; sehen: du siehst). Окончания такие же, как у правильных глаголов.",
+          "Все остальные формы остаются правильными: ich fahre, wir fahren, ihr fahrt, sie fahren. Частая ошибка: менять гласную и при ich. Формы ich fähre и ich spriche неправильные, нужно ich fahre и ich spreche. У essen и lesen основа оканчивается на s, поэтому при du добавляется только -t: du isst, du liest. У nehmen меняется ещё и написание (h пропадает, m удваивается): du nimmst, er nimmt. По инфинитиву нельзя понять, меняет ли глагол гласную, поэтому учи такие глаголы вместе с формой для er: fahren, fährt. В русском тоже есть глаголы, которые приходится запоминать вместе с личными формами (ехать: еду, едешь).",
+          "В контрастном примере форма для ihr: Fahrt ihr morgen nach Zagreb? При ihr гласная не меняется, поэтому правильно ihr fahrt, а не ihr fährt. Здесь легко ошибиться, потому что у ihr и er одинаковое окончание -t, но умлаут получает только er: er fährt, ihr fahrt."
+        ],
+        "examples": [
+          {
+            "id": "a1-stem-change-1",
+            "text": "Er fährt mit dem Bus.",
+            "translation": "Он ездит на автобусе.",
+            "focus": "fährt",
+            "distractors": [
+              "fahrt",
+              "fährst",
+              "fahren"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-stem-change-2",
+            "text": "Was isst du heute?",
+            "translation": "Что ты сегодня ешь?",
+            "focus": "isst",
+            "distractors": [
+              "esst",
+              "esse",
+              "essen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-stem-change-3",
+            "text": "Anna liest ein Buch.",
+            "translation": "Анна читает книгу.",
+            "focus": "liest",
+            "distractors": [
+              "lest",
+              "lese",
+              "lesen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-stem-change-4",
+            "text": "Sprichst du Kroatisch?",
+            "translation": "Ты говоришь по-хорватски?",
+            "focus": "Sprichst",
+            "distractors": [
+              "Sprechst",
+              "Spricht",
+              "Sprecht"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-stem-change-5",
+            "text": "Das Baby schläft noch.",
+            "translation": "Малыш ещё спит.",
+            "focus": "schläft",
+            "distractors": [
+              "schlaft",
+              "schläfst",
+              "schlafen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-stem-change-6",
+            "text": "Nimmst du den Zug?",
+            "translation": "Ты едешь на поезде?",
+            "focus": "Nimmst",
+            "distractors": [
+              "Nehmst",
+              "Nimmt",
+              "Nehmt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-stem-change-7",
+            "text": "Fahrt ihr morgen nach Zagreb?",
+            "translation": "Вы завтра едете в Загреб? (обращаясь к нескольким людям)",
+            "focus": "Fahrt",
+            "distractors": [
+              "Fährt",
+              "Fährst",
+              "Fahren"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "fahren",
+          "essen",
+          "lesen",
+          "sprechen",
+          "schlafen",
+          "nehmen",
+          "sehen"
+        ]
+      }
+    },
+    {
+      "row": 16,
+      "label": "Модальные глаголы können, müssen, wollen и рамочная конструкция (инфинитив в конце)",
+      "lesson": {
+        "id": "a1-modal-koennen-muessen",
+        "level": "a1",
+        "title": "Модальные глаголы können, müssen, wollen и рамочная конструкция",
+        "summary": "Модальный глагол получает окончание и стоит на втором месте, а смысловой глагол в форме инфинитива уходит в конец предложения: Ich kann gut schwimmen. Два глагола образуют рамку вокруг остальной части предложения (Satzklammer).",
+        "pattern": [
+          "подлежащее + модальный глагол (2-е место) + ... + инфинитив (конец)",
+          "können: ich kann, du kannst, er kann, wir können, ihr könnt",
+          "müssen: ich muss, du musst / wollen: ich will, du willst"
+        ],
+        "body": [
+          "Модальные глаголы выражают возможность, необходимость или желание: können (мочь, уметь), müssen (должен, нужно, приходится), wollen (хотеть). В единственном числе они неправильные и меняют гласную: ich kann, du kannst, er kann; ich muss, du musst, er muss; ich will, du willst, er will. Обрати внимание: у ich и er одна и та же форма, без окончания. Множественное число правильное: wir können, ihr könnt, sie können; wir müssen, ihr müsst; wir wollen, ihr wollt.",
+          "Самое важное в этом уроке: порядок слов. Модальный глагол с окончанием стоит на втором месте, а смысловой глагол в инфинитиве уходит в самый конец предложения. Два глагола образуют рамку (Satzklammer), а всё остальное стоит между ними: Ich muss heute lange arbeiten. В русском инфинитив обычно стоит рядом с модальным словом (Я должен работать сегодня допоздна), поэтому русскоязычные часто говорят Ich muss arbeiten heute. Это неправильно: инфинитив всегда уходит в конец. В общем вопросе модальный глагол стоит на первом месте (в вопросе с вопросительным словом на втором, после этого слова), а инфинитив всё равно остаётся в конце: Kannst du heute kommen? Если ты знаешь английский, осторожно с ложным другом: ich will значит «я хочу», а не английское будущее время I will. Ich will ein Auto kaufen значит «я хочу купить машину».",
+          "В контрастном примере nicht müssen: Morgen muss ich nicht arbeiten. Это значит «завтра мне не нужно работать», то есть в этом нет необходимости. Запрета здесь нет: запрет выражают с помощью nicht dürfen, его ты выучишь позже. Будь осторожен с русским «не должен»: «ты не должен это делать» часто звучит как запрет, а du musst das nicht machen значит только «тебе не обязательно это делать». Посмотри и на порядок слов: предложение начинается с Morgen, поэтому модальный глагол остаётся на втором месте, подлежащее идёт за ним, nicht стоит перед инфинитивом, а инфинитив по-прежнему в конце."
+        ],
+        "examples": [
+          {
+            "id": "a1-modal-koennen-muessen-1",
+            "text": "Ich kann gut schwimmen.",
+            "translation": "Я хорошо умею плавать.",
+            "focus": "kann",
+            "distractors": [
+              "kannst",
+              "können",
+              "könnt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-modal-koennen-muessen-2",
+            "text": "Kannst du heute kommen?",
+            "translation": "Ты можешь сегодня прийти?",
+            "focus": "Kannst",
+            "distractors": [
+              "Kann",
+              "Könnt",
+              "Können"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-modal-koennen-muessen-3",
+            "text": "Wir müssen jetzt gehen.",
+            "translation": "Нам надо сейчас идти.",
+            "focus": "müssen",
+            "distractors": [
+              "muss",
+              "müsst",
+              "musst"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-modal-koennen-muessen-4",
+            "text": "Luka will ein Auto kaufen.",
+            "translation": "Лука хочет купить машину.",
+            "focus": "will",
+            "distractors": [
+              "willst",
+              "wollt",
+              "wollen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-modal-koennen-muessen-5",
+            "text": "Ihr müsst die Hausaufgaben machen.",
+            "translation": "Вы должны сделать домашнее задание (обращаясь к нескольким людям).",
+            "focus": "müsst",
+            "distractors": [
+              "müssen",
+              "muss",
+              "musst"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-modal-koennen-muessen-6",
+            "text": "Am Samstag wollen wir Fußball spielen.",
+            "translation": "В субботу мы хотим поиграть в футбол.",
+            "focus": "spielen",
+            "distractors": [
+              "spielt",
+              "spielst",
+              "gespielt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-modal-koennen-muessen-7",
+            "text": "Morgen muss ich nicht arbeiten.",
+            "translation": "Завтра мне не нужно работать.",
+            "focus": "muss",
+            "distractors": [
+              "musst",
+              "müssen",
+              "müsst"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "können",
+          "müssen",
+          "wollen"
+        ]
+      }
+    }
+  ]
+}

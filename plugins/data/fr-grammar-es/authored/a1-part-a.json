@@ -1,0 +1,2724 @@
+{
+	"level": {
+		"id": "a1"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "Pronombres sujeto: je, tu, il, elle, on, nous, vous, ils, elles; tu o vous",
+			"lesson": {
+				"id": "a1-subject-pronouns",
+				"level": "a1",
+				"title": "Pronombres sujeto: je, tu, il, elle, on, nous, vous, ils, elles; tu o vous",
+				"summary": "El francés siempre expresa el sujeto: je parle, nunca parle solo. A una persona le dices «tu» (trato informal) o «vous» (formal); a varias, siempre vous. On significa «la gente» y, en el habla, «nosotros». Ils vale para hombres y grupos mixtos; elles, solo para grupos femeninos.",
+				"pattern": [
+					"je (j'), tu, il / elle / on, nous, vous, ils / elles",
+					"una persona: tu (informal) o vous (formal); varias personas: vous",
+					"Je suis anglais. (el pronombre nunca se omite)"
+				],
+				"body": [
+					"Los pronombres sujeto son je (yo), tu (tú), il (él), elle (ella), on (uno, la gente, nosotros), nous (nosotros, nosotras), vous (vosotros, usted, ustedes) e ils, elles (ellos, ellas). Je se convierte en j' delante de vocal o de h muda: j'aime, j'habite. Aquí está la primera gran diferencia con el español: el francés nunca omite el pronombre sujeto. En español «hablo» ya dice quién habla; en francés je parle, tu parles, il parle e ils parlent suenan todos /paʁl/, y solo el pronombre indica la persona. Así que parle a secas no es una frase. Tanto il como elle sustituyen también a cosas, según su género, igual que «él» y «ella» en español cuando se refieren a objetos: le livre → il est sur la table; la voiture → elle est rouge.",
+					"Ils sirve para hombres, para grupos mixtos (basta un hombre entre diez mujeres) y para cosas masculinas; elles solo para grupos enteramente femeninos: Marie et Sophie? Elles sont au travail. Funciona como «ellos» y «ellas» en español, así que aquí puedes fiarte de tu instinto. En el habla rápida il e ils suenan a menudo /i/ delante de consonante (il vient /i vjɛ̃/); escríbelos completos.",
+					"Con una sola persona eliges entre «tu» y «vous», como entre «tú» y «usted». «Tu» es para la familia, los amigos, los niños, los animales, los jóvenes entre sí y muchos compañeros de trabajo. Vous es para adultos desconocidos, dependientes, funcionarios, el médico, un vecino mayor o un profesor de universidad. Ojo: en Francia se trata de vous en más situaciones que de usted en España, así que ante la duda usa vous. Con varias personas, vous siempre es correcto, formal o no: Vous venez, les enfants? El francés no distingue entre «vosotros» y «ustedes»: los dos son vous. Otra diferencia importante: «usted» lleva el verbo en tercera persona (usted es), pero vous lleva siempre la forma de segunda persona del plural, incluso hablando a una sola persona (vous êtes). El adjetivo, en cambio, concuerda con la persona real: Vous êtes prêt, monsieur? Vous êtes prête, madame? Los franceses dicen tutoyer y vouvoyer, y suele ser la persona mayor o el jefe quien propone el cambio: On se tutoie?",
+					"On lleva el verbo en la forma de il. En frases generales equivale al «se» impersonal o a «uno»: En France, on dîne tard (En Francia se cena tarde). En la lengua hablada sustituye a nous casi siempre: On va au cinéma ce soir? (¿Vamos al cine esta noche?). El verbo sigue en singular: on est, nunca on sommes. Nous sigue siendo la norma por escrito y en el habla cuidada. Para un pronombre aislado o enfatizado, el francés usa moi, toi, lui: Qui parle allemand? Moi! «Soy yo» es C'est moi, nunca C'est je (consulta la lección sobre los pronombres tónicos)."
+				],
+				"examples": [
+					{
+						"id": "a1-subject-pronouns-1",
+						"text": "Je suis anglais, mais j'habite à Lyon.",
+						"translation": "Soy inglés, pero vivo en Lyon.",
+						"focus": "Je",
+						"distractors": [
+							"Moi",
+							"Me",
+							"J'"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-2",
+						"text": "Vous êtes française, madame ?",
+						"translation": "¿Es usted francesa, señora?",
+						"focus": "Vous",
+						"distractors": [
+							"Tu",
+							"On",
+							"Elles"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-3",
+						"text": "Salut, Léa ! Tu viens avec nous ?",
+						"translation": "¡Hola, Léa! ¿Vienes con nosotros?",
+						"focus": "Tu",
+						"distractors": [
+							"Vous",
+							"Te",
+							"Toi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-4",
+						"text": "Paul est mon frère. Il habite à Paris.",
+						"translation": "Paul es mi hermano. Vive en París.",
+						"focus": "Il",
+						"distractors": [
+							"Elle",
+							"Le",
+							"Ils"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-5",
+						"text": "Où est la voiture ? Elle est devant la maison.",
+						"translation": "¿Dónde está el coche? Está delante de la casa.",
+						"focus": "Elle",
+						"distractors": [
+							"Il",
+							"La",
+							"Elles"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-6",
+						"text": "Ce soir, on va au cinéma.",
+						"translation": "Esta noche vamos al cine.",
+						"focus": "on",
+						"distractors": [
+							"nous",
+							"vous",
+							"ils"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-7",
+						"text": "Marie et Sophie ? Elles sont au travail.",
+						"translation": "¿Marie y Sophie? Están en el trabajo.",
+						"focus": "Elles",
+						"distractors": [
+							"Ils",
+							"Elle",
+							"Les"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-8",
+						"text": "Pierre et Julie sont mariés. Ils habitent à Nantes.",
+						"translation": "Pierre y Julie están casados. Viven en Nantes.",
+						"focus": "Ils",
+						"distractors": [
+							"Elles",
+							"Il",
+							"Les"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"je",
+					"tu",
+					"il",
+					"elle",
+					"on",
+					"nous",
+					"vous",
+					"ils",
+					"elles"
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "Être: quién eres y dónde estás",
+			"lesson": {
+				"id": "a1-etre",
+				"level": "a1",
+				"title": "Être: quién eres, dónde estás y cómo eres",
+				"summary": "Être es a la vez «ser» y «estar», y es irregular: je suis, tu es, il est, nous sommes, vous êtes, ils sont. Sirve para la nacionalidad, la profesión, el lugar y la descripción. La profesión va sin artículo, como en español: je suis professeur. Para presentar o señalar se usa c'est: c'est mon frère.",
+				"pattern": [
+					"je suis, tu es, il / elle / on est, nous sommes, vous êtes, ils / elles sont",
+					"Je suis médecin. Elle est italienne. Nous sommes à Paris.",
+					"c'est + un nombre o un sustantivo con artículo: C'est Marc. C'est un ami."
+				],
+				"body": [
+					"Être es el verbo más irregular del francés y lo necesitas entero desde el principio: je suis, tu es, il est, nous sommes, vous êtes, ils sont. Tu es e il est suenan igual, /ɛ/. Vous êtes se pronuncia con enlace (liaison), /vuz‿ɛt/. Fíjate en la diferencia entre ils sont /il sɔ̃/ (son, están) e ils ont /ilz‿ɔ̃/ (tienen, del verbo avoir): solo el sonido s o z las distingue. C'est es ce + est, /sɛ/.",
+					"El francés no distingue entre «ser» y «estar»: para los dos usa être. Así, être expresa la nacionalidad y el origen (Je suis anglaise. Il est de Lyon.), la profesión (Elle est avocate.), dónde está alguien o algo (Nous sommes à la gare. Où est la poste?) y cómo es o cómo está (Le café est chaud. Ils sont fatigués.). El adjetivo concuerda con el sujeto: il est content, elle est contente. Detrás de être, la profesión, la nacionalidad o la religión van sin artículo, exactamente como en español («mi hermano es médico»): Mon frère est médecin, no est un médecin.",
+					"Para presentar a alguien o señalar algo se usa c'est con un nombre propio o con un sustantivo que lleva artículo: C'est Paul. C'est un bon médecin. C'est ma voiture. Il est y elle est van con un adjetivo solo o con una profesión sin artículo: Il est médecin, il est sympa. Así, «es médico» es il est médecin, pero «es un buen médico» es c'est un bon médecin; en cuanto hay artículo, toca c'est, no il est. C'est + adjetivo en masculino comenta una situación: C'est beau! C'est cher. En plural, el francés cuidado dice ce sont (ce sont mes parents); en el habla se mantiene a menudo c'est.",
+					"Aquí el español te ayuda: la edad, el hambre, la sed, el calor y el frío se expresan con avoir, igual que con «tener»: j'ai vingt ans, j'ai faim, j'ai froid. Y el tiempo atmosférico se expresa con faire, como con «hacer»: il fait beau, il fait froid."
+				],
+				"examples": [
+					{
+						"id": "a1-etre-1",
+						"text": "Nous sommes à la gare.",
+						"translation": "Estamos en la estación.",
+						"focus": "sommes",
+						"distractors": [
+							"sont",
+							"êtes",
+							"avons"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-etre-2",
+						"text": "Vous êtes français ?",
+						"translation": "¿Es usted francés?",
+						"focus": "êtes",
+						"distractors": [
+							"est",
+							"sommes",
+							"sont"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-etre-3",
+						"text": "Mes parents sont à Marseille.",
+						"translation": "Mis padres están en Marsella.",
+						"focus": "sont",
+						"distractors": [
+							"ont",
+							"est",
+							"sommes"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-etre-4",
+						"text": "Tu es de Bordeaux ?",
+						"translation": "¿Eres de Burdeos?",
+						"focus": "es",
+						"distractors": [
+							"est",
+							"suis",
+							"as"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-etre-5",
+						"text": "Mon frère est médecin.",
+						"translation": "Mi hermano es médico.",
+						"focus": "est",
+						"distractors": [
+							"es",
+							"a",
+							"sont"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-etre-6",
+						"text": "C'est mon ami Paul.",
+						"translation": "Este es mi amigo Paul.",
+						"focus": "C'est",
+						"distractors": [
+							"Il est",
+							"Elle est",
+							"Ce sont"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-etre-7",
+						"text": "La soupe est trop chaude.",
+						"translation": "La sopa está demasiado caliente.",
+						"focus": "est",
+						"distractors": [
+							"a",
+							"es",
+							"sont"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-etre-8",
+						"text": "On est en retard !",
+						"translation": "¡Llegamos tarde!",
+						"focus": "est",
+						"distractors": [
+							"sommes",
+							"sont",
+							"es"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"être"
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "Género de los sustantivos: masculino y femenino, pistas en las terminaciones",
+			"lesson": {
+				"id": "a1-gender-nouns",
+				"level": "a1",
+				"title": "Género de los sustantivos: masculino o femenino, y las terminaciones que ayudan",
+				"summary": "Todo sustantivo francés es masculino o femenino, también las cosas: le livre, la table. No hay neutro. Aprende cada uno con «un» o «une» y desconfía del español: le lait es «la leche», la mer es «el mar». Pistas: -age, -ment, -eau suelen ser masculinos; -tion, -sion, -té, -ure, -ette, femeninos.",
+				"pattern": [
+					"masculino: le / un livre; femenino: la / une table (aprende el sustantivo con «un» o «une»)",
+					"suelen ser masculinos: -age, -ment, -eau, -isme; femeninos: -tion, -sion, -té, -ure, -ette, -ie",
+					"personas: un ami, une amie; un vendeur, une vendeuse; un acteur, une actrice"
+				],
+				"body": [
+					"El francés tiene dos géneros, masculino y femenino, como el español: todo sustantivo es lo uno o lo otro, ya designe una persona, un animal, una cosa o una idea. El género pertenece a la palabra, no a la cosa: la table, le bureau; la personne, aunque se trate de un hombre. De él dependen el artículo (le, la, un, une), la forma de los adjetivos y el pronombre que sustituye al sustantivo (il, elle). Aprende cada sustantivo con «un» o «une» mejor que con «le» o «la», porque «l'» oculta el género: l'école es femenino, l'hôtel masculino. No deduzcas el género del significado: la table, la voiture, le soleil y la lune se aprenden con su artículo. El gran riesgo para un hispanohablante es suponer que la palabra francesa tiene el mismo género que la española. Muchas veces coincide (la table, le livre, la voiture), pero no siempre: le lait (la leche), le sel (la sal), le nez (la nariz), le sang (la sangre), le miel (la miel), le printemps (la primavera); y al revés, la mer (el mar), la dent (el diente), la couleur (el color), la fin (el fin). Apréndete estas parejas como trampas.",
+					"Las terminaciones ayudan. Suelen ser masculinas: -age (le fromage, le voyage; como el español -aje), -ment (le moment, l'appartement), -eau (le bureau, le gâteau), -isme (le tourisme), -ier (le cahier). Suelen ser femeninas: -tion y -sion (la question, la télévision), -té (la santé, la liberté; como el español -dad), -ure (la voiture, la culture), -ette (la baguette), -ance y -ence (la chance, la France), -ie (la boulangerie). Cada regla tiene algunas excepciones frecuentes que conviene aprender: la plage, la page, l'image (femeninos, aunque acaben en -age); l'eau, la peau (femeninos); l'été, le côté (masculinos); le silence. Una -e final por sí sola no dice nada: le livre, le musée, le lycée son masculinos. No la confundas con la -a del español.",
+					"Algunos grupos tienen género fijo. Los días, los meses, las estaciones y los idiomas son masculinos: le lundi, le printemps, le français. La mayoría de los países acabados en -e son femeninos (la France, la Chine) y los demás masculinos (le Japon, le Canada), con excepciones como le Mexique.",
+					"Para las personas y muchos animales, el femenino suele ser el masculino + -e: un ami, une amie (se pronuncian igual); un étudiant, une étudiante (se oye la t). Otros modelos: -eur → -euse (un vendeur, une vendeuse), -teur → -trice (un acteur, une actrice), -ien → -ienne (un musicien, une musicienne), -er → -ère (un boulanger, une boulangère). Algunos sustantivos solo cambian el artículo, como en español «el o la periodista»: un ou une élève, un ou une journaliste, un ou une enfant. Y algunas parejas son palabras distintas: un homme, une femme; un garçon, une fille; le père, la mère."
+				],
+				"examples": [
+					{
+						"id": "a1-gender-nouns-1",
+						"text": "J'ai une question.",
+						"translation": "Tengo una pregunta.",
+						"focus": "une",
+						"distractors": [
+							"un",
+							"des"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-nouns-2",
+						"text": "Le fromage est sur la table.",
+						"translation": "El queso está en la mesa.",
+						"focus": "Le",
+						"distractors": [
+							"La",
+							"Les"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-nouns-3",
+						"text": "La voiture de Marc est rouge.",
+						"translation": "El coche de Marc es rojo.",
+						"focus": "La",
+						"distractors": [
+							"Le",
+							"Un"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-nouns-4",
+						"text": "Le musée est fermé le lundi.",
+						"translation": "El museo cierra los lunes.",
+						"focus": "Le",
+						"distractors": [
+							"La",
+							"Une"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-nouns-5",
+						"text": "C'est une belle plage.",
+						"translation": "Es una playa preciosa.",
+						"focus": "une",
+						"distractors": [
+							"un",
+							"des"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-nouns-6",
+						"text": "Ma sœur est vendeuse dans une boulangerie.",
+						"translation": "Mi hermana es dependienta en una panadería.",
+						"focus": "vendeuse",
+						"distractors": [
+							"vendeur",
+							"vendrice"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-nouns-7",
+						"text": "Julie est actrice.",
+						"translation": "Julie es actriz.",
+						"focus": "actrice",
+						"distractors": [
+							"acteur",
+							"acteuse"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-nouns-8",
+						"text": "La télévision est dans le salon.",
+						"translation": "La televisión está en el salón.",
+						"focus": "La",
+						"distractors": [
+							"Le",
+							"Un"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"question",
+					"fromage",
+					"voiture",
+					"musée",
+					"plage",
+					"vendeur",
+					"acteur",
+					"télévision"
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "Artículos determinados: le, la, l', les",
+			"lesson": {
+				"id": "a1-definite-articles",
+				"level": "a1",
+				"title": "Artículos determinados: le, la, l', les",
+				"summary": "El artículo determinado es «le» (masculino), «la» (femenino), «l'» delante de vocal o h muda, y «les» para ambos en plural. Se usa casi como en español (j'aime le café, le français), pero también con los países: la France, la Suisse. Y donde el español no pone nada, a menudo va du: j'achète du pain.",
+				"pattern": [
+					"le livre, la table, l'ami, l'école, l'hôtel; les livres, les tables",
+					"les amis /lez‿ami/: enlace delante de vocal",
+					"sentido general: J'aime le chocolat. Les chats sont curieux."
+				],
+				"body": [
+					"El artículo determinado tiene tres formas de singular y una de plural. «Le» va con los sustantivos masculinos (le livre), «la» con los femeninos (la table), y ambos se convierten en l' delante de vocal o de h muda: l'ami, l'amie, l'école, l'hôtel, l'heure. «Les» es el plural de todos ellos: les livres, les tables, les écoles. El francés no tiene un plural distinto para cada género como «los» y «las». Unas pocas palabras que empiezan por h impiden la elisión y el enlace: es la llamada h aspirada: le héros, le haricot, la honte, les héros /le eʁo/. Los diccionarios las marcan; en este nivel hay pocas.",
+					"Como la -s del plural del sustantivo no se pronuncia, a menudo el artículo es lo único que oyes: le livre /lə livʁ/, les livres /le livʁ/. Pronuncia «le» con una /ə/ breve y relajada, y «les» con una /e/ clara. Delante de vocal, «les» hace enlace: les‿enfants /lez‿ɑ̃fɑ̃/. Con «à» y «de», «le» y «les» se contraen: au, aux, du, des (consulta la lección sobre las contracciones). El español solo tiene «al» y «del»; el francés contrae también en plural.",
+					"En la mayoría de los usos puedes fiarte del español. El francés pone artículo para hablar de algo en general: Le sucre est mauvais pour la santé. Les Français aiment le pain. Detrás de los verbos de gusto: J'aime le café, je déteste les épinards, nunca j'aime café. Con los idiomas: Le français est beau. Con las partes del cuerpo: Il a les yeux bleus (tiene los ojos azules). Con un título: le docteur Martin. Con un día de la semana significa «cada»: le lundi, los lunes. Hasta aquí, igual que en español. La diferencia está en los países: el español dice «Francia», «Suiza» sin artículo, pero el francés lo exige: La Suisse est petite. J'aime la France.",
+					"Con parler y un idioma el artículo suele omitirse, como en español: je parle français. No confundas el «le» general con el partitivo «du»: j'aime le pain (el pan en general), pero j'achète du pain (compro pan). El español no tiene partitivo y dice simplemente «compro pan»; en francés el sustantivo no puede quedarse sin nada delante."
+				],
+				"examples": [
+					{
+						"id": "a1-definite-articles-1",
+						"text": "L'école est à côté de la gare.",
+						"translation": "El colegio está al lado de la estación.",
+						"focus": "L'école",
+						"distractors": [
+							"La école",
+							"Le école"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-definite-articles-2",
+						"text": "Les enfants sont dans le jardin.",
+						"translation": "Los niños están en el jardín.",
+						"focus": "Les",
+						"distractors": [
+							"Le",
+							"La"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-definite-articles-3",
+						"text": "J'aime beaucoup le chocolat.",
+						"translation": "Me gusta mucho el chocolate.",
+						"focus": "le",
+						"distractors": [
+							"du",
+							"de"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-definite-articles-4",
+						"text": "Le français n'est pas difficile.",
+						"translation": "El francés no es difícil.",
+						"focus": "Le",
+						"distractors": [
+							"La",
+							"Les"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-definite-articles-5",
+						"text": "L'hôtel est près de la mer.",
+						"translation": "El hotel está cerca del mar.",
+						"focus": "L'hôtel",
+						"distractors": [
+							"Le hôtel",
+							"La hôtel"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-definite-articles-6",
+						"text": "Les Français mangent beaucoup de pain.",
+						"translation": "Los franceses comen mucho pan.",
+						"focus": "Les",
+						"distractors": [
+							"Le",
+							"La"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-definite-articles-7",
+						"text": "Mon frère a les yeux bleus.",
+						"translation": "Mi hermano tiene los ojos azules.",
+						"focus": "les",
+						"distractors": [
+							"le",
+							"la"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-definite-articles-8",
+						"text": "La Suisse est un beau pays.",
+						"translation": "Suiza es un país precioso.",
+						"focus": "La",
+						"distractors": [
+							"Le",
+							"Les"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"le",
+					"la",
+					"les"
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "Artículos indeterminados: un, une, des",
+			"lesson": {
+				"id": "a1-indefinite-articles",
+				"level": "a1",
+				"title": "Artículos indeterminados: un, une, des",
+				"summary": "Un (masculino) y une (femenino) equivalen a «un» y «una»; des es su plural, «unos, unas» o nada en español: j'ai des amis à Lyon (tengo amigos en Lyon). El francés no puede omitir des como el español omite «unos». Tras una negación, un, une y des pasan a «de»: je n'ai pas de voiture.",
+				"pattern": [
+					"un livre, une table; des livres, des tables",
+					"un ami /œ̃n‿ami/, des amis /dez‿ami/",
+					"Il y a des pommes. Je n'ai pas de pommes."
+				],
+				"body": [
+					"«Un» va con los sustantivos masculinos y «une» con los femeninos: un livre, une table, un hôtel, une école. «Un» es también el número uno: un café et deux croissants. En el diccionario, «un» se transcribe /œ̃/, aunque hoy la mayoría de los hablantes de Francia dice /ɛ̃/; une es /yn/. Delante de vocal hay enlace: un‿enfant /œ̃n‿ɑ̃fɑ̃/, des‿enfants /dez‿ɑ̃fɑ̃/.",
+					"Des es el plural de «un» y «une», y no se puede omitir. Es uno de los errores más típicos de los hispanohablantes: en español decimos «tengo hijos», sin artículo, pero en francés hay que decir J'ai des enfants. Il y a des pommes sur la table: hay manzanas en la mesa. Des significa «algunos, unos», no unos concretos; «les» significa «los», o todos en general: J'achète des pommes (compro manzanas), pero J'aime les pommes (me gustan las manzanas).",
+					"Detrás de être, la profesión o la nacionalidad van sin artículo (Elle est avocate), como en español, pero «un» o «une» reaparecen con un adjetivo o detrás de c'est: C'est une avocate. C'est un très bon médecin. En el francés escrito cuidado, des pasa a «de» delante de un adjetivo antepuesto al sustantivo: de bons amis; en el habla es frecuente des.",
+					"Tras una negación, un, une y des se convierten en «de», o «d'» delante de vocal: J'ai une voiture → Je n'ai pas de voiture. Il y a des enfants → Il n'y a pas d'enfants. El español no pone nada («no tengo coche»), pero el francés necesita este «de». Con être el artículo se mantiene: C'est un problème → Ce n'est pas un problème (consulta la lección sobre la negación)."
+				],
+				"examples": [
+					{
+						"id": "a1-indefinite-articles-1",
+						"text": "Je voudrais un café, s'il vous plaît.",
+						"translation": "Quería un café, por favor.",
+						"focus": "un",
+						"distractors": [
+							"une",
+							"des"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-indefinite-articles-2",
+						"text": "Il y a une pharmacie dans la rue.",
+						"translation": "Hay una farmacia en la calle.",
+						"focus": "une",
+						"distractors": [
+							"un",
+							"des"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-indefinite-articles-3",
+						"text": "J'ai des amis à Lyon.",
+						"translation": "Tengo amigos en Lyon.",
+						"focus": "des",
+						"distractors": [
+							"de",
+							"un"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-indefinite-articles-4",
+						"text": "Elle a un frère et une sœur.",
+						"translation": "Tiene un hermano y una hermana.",
+						"focus": "une",
+						"distractors": [
+							"un",
+							"des"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-indefinite-articles-5",
+						"text": "Nous achetons des pommes au marché.",
+						"translation": "Compramos manzanas en el mercado.",
+						"focus": "des",
+						"distractors": [
+							"une",
+							"de"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-indefinite-articles-6",
+						"text": "Je n'ai pas de voiture.",
+						"translation": "No tengo coche.",
+						"focus": "de",
+						"distractors": [
+							"des",
+							"un"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-indefinite-articles-7",
+						"text": "C'est un hôtel très calme.",
+						"translation": "Es un hotel muy tranquilo.",
+						"focus": "un",
+						"distractors": [
+							"une",
+							"des"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-indefinite-articles-8",
+						"text": "Tu as un stylo ?",
+						"translation": "¿Tienes un boli?",
+						"focus": "un",
+						"distractors": [
+							"une",
+							"des"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"un",
+					"une",
+					"des"
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "Plural de los sustantivos: -s, -x, -aux; el plural que se oye",
+			"lesson": {
+				"id": "a1-plural-nouns",
+				"level": "a1",
+				"title": "Plural de los sustantivos: -s, -x, -aux, y el plural que se oye en el artículo",
+				"summary": "Casi todos añaden -s: un livre, des livres. Los acabados en -eau y -eu añaden -x; la mayoría de los acabados en -al pasan a -aux. Los acabados en -s, -x, -z no cambian. La -s no suena, a diferencia del español: el plural se oye en el artículo: le livre /lə livʁ/, les livres /le livʁ/.",
+				"pattern": [
+					"un livre, des livres; un gâteau, des gâteaux; un journal, des journaux",
+					"sin cambio: un bus, des bus; un prix, des prix; un nez, des nez",
+					"se oye en el artículo: le chat /lə ʃa/, les chats /le ʃa/"
+				],
+				"body": [
+					"La mayoría de los sustantivos franceses forma el plural añadiendo -s, como en español: un livre, des livres; une table, des tables; un enfant, des enfants. Pero esta -s no se pronuncia, así que livre y livres suenan igual. En el habla, el plural se oye en el artículo («le» o «la» /lə, la/ frente a «les» /le/, «un» o «une» frente a «des»), en el enlace (les‿enfants /lez‿ɑ̃fɑ̃/) y a veces en el verbo. Escucha la palabrita que va delante del sustantivo, y no pronuncies la -s como harías en español.",
+					"Los sustantivos en -eau y -eu añaden -x: un gâteau, des gâteaux; un oiseau, des oiseaux; un jeu, des jeux; un cheveu, des cheveux (pero un pneu, des pneus). La mayoría de los acabados en -ou añaden -s (des trous), pero siete muy comunes llevan -x: bijou, caillou, chou, genou, hibou, joujou, pou. La mayoría de los acabados en -al pasan a -aux, y esta vez sí se oye: un journal /ʒuʁnal/, des journaux /ʒuʁno/; un animal, des animaux; un cheval, des chevaux. Cuidado con el español «animales»: en francés no es animals. Unos pocos conservan -als: des festivals, des bals, des carnavals. Algunos acabados en -ail también llevan -aux: le travail, les travaux.",
+					"Los sustantivos que ya terminan en -s, -x o -z no cambian: un bus, des bus; le fils, les fils; un prix, des prix; une voix, des voix; un nez, des nez. Algunos plurales son irregulares: un œil, des yeux /dez‿jø/; monsieur, messieurs; madame, mesdames. Los apellidos no llevan -s: les Martin, como en español «los Martín».",
+					"Algunos sustantivos son plurales en francés y singulares en español: les cheveux (el pelo), y sobre todo les gens (la gente). Gens es plural y lleva el verbo en plural: les gens sont sympas, nunca les gens est. Les vacances (las vacaciones) es plural en las dos lenguas."
+				],
+				"examples": [
+					{
+						"id": "a1-plural-nouns-1",
+						"text": "J'ai deux enfants.",
+						"translation": "Tengo dos hijos.",
+						"focus": "enfants",
+						"distractors": [
+							"enfant",
+							"enfantes"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-nouns-2",
+						"text": "Les gâteaux sont délicieux.",
+						"translation": "Los pasteles están deliciosos.",
+						"focus": "gâteaux",
+						"distractors": [
+							"gâteaus",
+							"gâteau"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-nouns-3",
+						"text": "Il lit deux journaux par jour.",
+						"translation": "Lee dos periódicos al día.",
+						"focus": "journaux",
+						"distractors": [
+							"journals",
+							"journal"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-nouns-4",
+						"text": "Il y a beaucoup d'animaux à la ferme.",
+						"translation": "Hay muchos animales en la granja.",
+						"focus": "animaux",
+						"distractors": [
+							"animals",
+							"animal"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-nouns-5",
+						"text": "Elle a les yeux verts.",
+						"translation": "Tiene los ojos verdes.",
+						"focus": "yeux",
+						"distractors": [
+							"œils",
+							"œil"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-nouns-6",
+						"text": "Il y a trois bus par heure.",
+						"translation": "Hay tres autobuses cada hora.",
+						"focus": "bus",
+						"distractors": [
+							"buss",
+							"buses"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-nouns-7",
+						"text": "Les festivals d'été commencent en juin.",
+						"translation": "Los festivales de verano empiezan en junio.",
+						"focus": "festivals",
+						"distractors": [
+							"festivaux",
+							"festival"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-nouns-8",
+						"text": "Mes cheveux sont longs.",
+						"translation": "Tengo el pelo largo.",
+						"focus": "cheveux",
+						"distractors": [
+							"cheveus",
+							"cheveu"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"enfant",
+					"gâteau",
+					"journal",
+					"animal",
+					"œil",
+					"bus",
+					"festival",
+					"cheveu"
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "Adjetivos: concordancia en género y número",
+			"lesson": {
+				"id": "a1-adjective-agreement",
+				"level": "a1",
+				"title": "Adjetivos: concordancia en género y número (petit, petite, petits, petites)",
+				"summary": "El adjetivo francés concuerda con su sustantivo, como en español: -e para el femenino, -s para el plural: un livre vert, une robe verte, des livres verts, des robes vertes. Ojo: adjetivos invariables en género en español (verde, grande, feliz) sí cambian en francés: vert, verte; grand, grande.",
+				"pattern": [
+					"vert, verte, verts, vertes; jeune, jeune, jeunes, jeunes",
+					"-eux → -euse, -if → -ive, -el → -elle, -en → -enne, -on → -onne, -er → -ère",
+					"un grupo mixto lleva el masculino plural: Paul et Marie sont contents."
+				],
+				"body": [
+					"El adjetivo toma el género y el número de su sustantivo, tanto si va a su lado como detrás de être: un petit garçon, une petite fille; la maison est grande; elles sont fatiguées. En esto el francés funciona como el español. La regla básica es -e para el femenino y -s para el plural, -es para el femenino plural. La -s no se pronuncia, pero la -e cambia a menudo lo que se oye, porque hace sonar la consonante anterior: petit /pəti/, petite /pətit/; grand /ɡʁɑ̃/, grande /ɡʁɑ̃d/; français /fʁɑ̃sɛ/, française /fʁɑ̃sɛz/. Después de vocal o de consonante pronunciada no cambia nada en el sonido: vrai, vraie; noir, noire.",
+					"Los adjetivos que ya terminan en -e no añaden otra: un jeune garçon, une jeune fille; un vélo rouge, une voiture rouge; facile, calme. Atención, porque el español te puede despistar: adjetivos como «verde», «grande», «feliz» o «azul» tienen una sola forma para los dos géneros, pero sus equivalentes franceses acabados en consonante sí cambian: vert, verte; grand, grande; heureux, heureuse. Los adjetivos en -s o -x no añaden -s en el masculino plural: un homme heureux, des hommes heureux; des vins français. Otros cambios regulares en femenino: -eux → -euse (heureux, heureuse), -if → -ive (sportif, sportive), -el → -elle (naturel, naturelle), -il → -ille (gentil, gentille /ʒɑ̃tij/), -en → -enne (italien, italienne), -on → -onne (bon, bonne), -er → -ère (cher, chère). La mayoría de los adjetivos en -al pasan a -aux en masculino plural: un problème national, des problèmes nationaux (pero, en femenino plural, nationales).",
+					"Algunos femeninos son irregulares y hay que aprenderlos sin más: blanc, blanche; long, longue; frais, fraîche; doux, douce; beau, belle; nouveau, nouvelle; vieux, vieille (consulta la lección sobre la posición del adjetivo). Algunos colores que proceden de sustantivos no cambian nunca: des chaussures orange, des yeux marron. Fíjate en marron: en español «marrón» toma plural (unos ojos marrones), pero en francés marron no cambia nunca.",
+					"Cuando un adjetivo describe a un grupo mixto, va en masculino plural, aunque solo un miembro sea masculino, igual que en español: Paul et Marie sont contents. Con vous dirigido a una sola persona, el adjetivo va en singular y concuerda con esa persona, como con «usted»: Vous êtes prête, madame? La concordancia te resultará natural; lo que exige atención es escribir la -e y la -s aunque a menudo no se oigan, y no pronunciar la -s del plural."
+				],
+				"examples": [
+					{
+						"id": "a1-adjective-agreement-1",
+						"text": "Ma sœur est petite et blonde.",
+						"translation": "Mi hermana es bajita y rubia.",
+						"focus": "petite",
+						"distractors": [
+							"petit",
+							"petits"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-agreement-2",
+						"text": "Les chaussures sont vertes.",
+						"translation": "Los zapatos son verdes.",
+						"focus": "vertes",
+						"distractors": [
+							"verts",
+							"verte"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-agreement-3",
+						"text": "Elle est très heureuse aujourd'hui.",
+						"translation": "Hoy está muy contenta.",
+						"focus": "heureuse",
+						"distractors": [
+							"heureux",
+							"heureuxe"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-agreement-4",
+						"text": "C'est une ville italienne.",
+						"translation": "Es una ciudad italiana.",
+						"focus": "italienne",
+						"distractors": [
+							"italien",
+							"italiene"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-agreement-5",
+						"text": "Mes parents sont très gentils.",
+						"translation": "Mis padres son muy amables.",
+						"focus": "gentils",
+						"distractors": [
+							"gentil",
+							"gentilles"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-agreement-6",
+						"text": "Paul et Marie sont fatigués.",
+						"translation": "Paul y Marie están cansados.",
+						"focus": "fatigués",
+						"distractors": [
+							"fatiguées",
+							"fatigué"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-agreement-7",
+						"text": "J'aime les chemises blanches.",
+						"translation": "Me gustan las camisas blancas.",
+						"focus": "blanches",
+						"distractors": [
+							"blancs",
+							"blanche"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-agreement-8",
+						"text": "Ma fille est encore jeune.",
+						"translation": "Mi hija todavía es joven.",
+						"focus": "jeune",
+						"distractors": [
+							"jeunes",
+							"jeunee"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"petit",
+					"vert",
+					"heureux",
+					"italien",
+					"gentil",
+					"fatigué",
+					"blanc",
+					"jeune"
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "Posición del adjetivo: detrás del sustantivo, y los cortos delante (beau, petit, grand, bon...)",
+			"lesson": {
+				"id": "a1-adjective-position",
+				"level": "a1",
+				"title": "Posición del adjetivo: detrás del sustantivo, y los cortos delante (beau, petit, grand, bon)",
+				"summary": "Como en español, la mayoría de los adjetivos va detrás del sustantivo: une voiture rouge, un film intéressant. Unos cuantos adjetivos cortos y frecuentes van delante: beau, joli, bon, mauvais, grand, petit, gros, jeune, vieux, nouveau. Ante vocal, beau, nouveau y vieux pasan a bel, nouvel, vieil.",
+				"pattern": [
+					"detrás: un livre intéressant, une robe noire, un restaurant italien",
+					"delante: un petit chat, une belle maison, un bon repas, une jeune femme",
+					"beau / bel / belle, nouveau / nouvel / nouvelle, vieux / vieil / vieille"
+				],
+				"body": [
+					"En francés el adjetivo sigue normalmente al sustantivo: une voiture rouge, une table ronde, un homme fatigué, la cuisine française, un film intéressant. Los colores, las formas, las nacionalidades y los participios van siempre detrás, igual que la mayoría de los adjetivos largos. Aquí el español es un buen guía: «un coche rojo» es une voiture rouge, nunca une rouge voiture.",
+					"Una lista corta de adjetivos muy frecuentes va delante del sustantivo. Para recordarlos, piensa en belleza, edad, bondad y tamaño: beau y joli; jeune, vieux y nouveau; bon y mauvais; grand, petit y gros. Así: une jolie maison, un vieux monsieur, un bon restaurant, une grande ville, un petit appartement. Cuidado: el español también antepone a veces «buen», «gran» o «pequeño», pero lo normal es «un piso pequeño» o «una casa bonita»; en francés estos adjetivos van delante casi siempre, no como recurso de estilo. Delante de vocal se enlazan con el sustantivo: un petit‿appartement /pətit‿apaʁtəmɑ̃/, un grand‿homme /ɡʁɑ̃t‿ɔm/. Un sustantivo puede llevar un adjetivo a cada lado: une belle voiture rouge, une jolie petite maison.",
+					"Beau, nouveau y vieux tienen una segunda forma de masculino singular, que se usa delante de vocal o de h muda para que las palabras se enlacen: un bel appartement, un nouvel ami, un vieil homme. Bel, nouvel y vieil suenan como los femeninos belle, nouvelle y vieille. Es lo contrario del español «buen», que se acorta delante de cualquier sustantivo masculino singular (y «gran», delante de cualquier sustantivo singular): aquí la forma especial solo aparece delante de vocal. Los plurales son regulares: de beaux appartements, de nouveaux amis, de vieux amis. En el francés escrito cuidado, des pasa a «de» delante de un adjetivo antepuesto: de beaux jardins; en el habla también oirás des beaux jardins.",
+					"Algunos adjetivos cambian de significado según su posición, y aquí el español funciona de forma muy parecida: un grand homme es «un gran hombre», un homme grand «un hombre alto» (cuidado: grand detrás del sustantivo es «alto», no «grande»); mon ancien professeur es «mi antiguo profesor» (el de antes), une maison ancienne «una casa antigua»; un pauvre homme es «un pobre hombre», un homme pauvre «un hombre pobre», sin dinero. En este nivel, aplica la regla y apréndete estos casos como parejas."
+				],
+				"examples": [
+					{
+						"id": "a1-adjective-position-1",
+						"text": "J'habite dans un petit appartement.",
+						"translation": "Vivo en un piso pequeño.",
+						"focus": "petit",
+						"distractors": [
+							"petite",
+							"petits"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-position-2",
+						"text": "Elle porte une robe noire.",
+						"translation": "Lleva un vestido negro.",
+						"focus": "noire",
+						"distractors": [
+							"noir",
+							"noires"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-position-3",
+						"text": "Paris est une belle ville.",
+						"translation": "París es una ciudad preciosa.",
+						"focus": "belle",
+						"distractors": [
+							"beau",
+							"bel"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-position-4",
+						"text": "Il a un bel appartement.",
+						"translation": "Tiene un piso precioso.",
+						"focus": "bel",
+						"distractors": [
+							"beau",
+							"belle"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-position-5",
+						"text": "C'est un vieil ami.",
+						"translation": "Es un viejo amigo.",
+						"focus": "vieil",
+						"distractors": [
+							"vieux",
+							"vieille"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-position-6",
+						"text": "J'ai un nouveau vélo.",
+						"translation": "Tengo una bici nueva.",
+						"focus": "nouveau",
+						"distractors": [
+							"nouvel",
+							"nouvelle"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-position-7",
+						"text": "On regarde un film intéressant.",
+						"translation": "Vemos una película interesante.",
+						"focus": "intéressant",
+						"distractors": [
+							"intéressante",
+							"intéressants"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-position-8",
+						"text": "Ils ont une jolie maison blanche.",
+						"translation": "Tienen una casa blanca muy bonita.",
+						"focus": "jolie",
+						"distractors": [
+							"joli",
+							"jolis"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"beau",
+					"joli",
+					"bon",
+					"mauvais",
+					"grand",
+					"petit",
+					"jeune",
+					"vieux",
+					"nouveau"
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "Avoir: tener, la edad, el hambre, el frío (avoir faim, avoir 20 ans)",
+			"lesson": {
+				"id": "a1-avoir",
+				"level": "a1",
+				"title": "Avoir: tener, la edad, el hambre, la sed, el calor y el frío",
+				"summary": "Avoir (tener) es irregular: j'ai, tu as, il a, nous avons, vous avez, ils ont. Como «tener», sirve para la edad (j'ai vingt ans) y para muchos estados: avoir faim, soif, chaud, froid, peur, raison, sommeil. Pero «tengo mucha hambre» es j'ai très faim, no beaucoup.",
+				"pattern": [
+					"j'ai, tu as, il / elle / on a, nous avons, vous avez, ils / elles ont",
+					"J'ai vingt ans. (como «tengo veinte años»; nunca je suis vingt)",
+					"avoir faim, soif, chaud, froid, peur, sommeil, raison, tort, besoin de, mal à"
+				],
+				"body": [
+					"Avoir es irregular: j'ai /ʒe/, tu as, il a, nous avons, vous avez, ils ont. Tu as e il a suenan los dos /a/. Nous avons y vous avez llevan enlace: /nuz‿avɔ̃/, /vuz‿ave/. La pareja más importante que hay que distinguir de oído es ils ont /ilz‿ɔ̃/ (tienen) frente a ils sont /il sɔ̃/ (son, están; del verbo être): toda la diferencia está en el sonido z del enlace. No confundas «il a» (tiene) con «il y a» (hay).",
+					"Avoir significa «tener»: J'ai deux frères. Tu as un stylo? Elle a une grande maison. Ojo, no lo confundas con el español «haber»: avoir es el verbo de la posesión, aunque también sea, como «haber», el auxiliar de los tiempos compuestos. En negativa, un, une y des pasan a «de»: Je n'ai pas de voiture. Avoir expresa la edad, siempre con ans, exactamente como «tener … años»: Quel âge as-tu? J'ai trente ans. Aquí puedes fiarte del español; lo único que no se omite nunca es ans (no basta con j'ai trente).",
+					"Muchos estados físicos y anímicos se expresan con avoir + un sustantivo sin artículo, como con «tener»: avoir faim (tener hambre), avoir soif (tener sed), avoir chaud (tener calor), avoir froid (tener frío), avoir peur (tener miedo), avoir sommeil (tener sueño), avoir raison (tener razón). Otros no coinciden: avoir tort (no tener razón, estar equivocado), avoir besoin de (necesitar), avoir mal à (doler): J'ai mal à la tête (me duele la cabeza). Aunque faim y soif son sustantivos, «mucha» se dice très: j'ai très faim, no beaucoup faim. Es un error muy típico de los hispanohablantes, que piensan en «tengo mucha hambre».",
+					"Avoir chaud y avoir froid hablan de cómo se siente una persona. Para el tiempo atmosférico se usa faire (il fait froid, como «hace frío»); para una cosa, être (la soupe est froide). Avoir es además el auxiliar de la mayoría de los verbos en el passé composé: j'ai mangé (consulta esa lección)."
+				],
+				"examples": [
+					{
+						"id": "a1-avoir-1",
+						"text": "Nous avons une maison à la campagne.",
+						"translation": "Tenemos una casa en el campo.",
+						"focus": "avons",
+						"distractors": [
+							"avez",
+							"sommes",
+							"ont"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-avoir-2",
+						"text": "J'ai trente ans.",
+						"translation": "Tengo treinta años.",
+						"focus": "J'ai",
+						"distractors": [
+							"Je suis",
+							"Je as"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-avoir-3",
+						"text": "Tu as faim ?",
+						"translation": "¿Tienes hambre?",
+						"focus": "as",
+						"distractors": [
+							"es",
+							"a",
+							"ai"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-avoir-4",
+						"text": "Les enfants ont froid.",
+						"translation": "Los niños tienen frío.",
+						"focus": "ont",
+						"distractors": [
+							"sont",
+							"a"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-avoir-5",
+						"text": "Vous avez raison.",
+						"translation": "Tiene usted razón.",
+						"focus": "avez",
+						"distractors": [
+							"êtes",
+							"avons"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-avoir-6",
+						"text": "Elle a très soif.",
+						"translation": "Tiene mucha sed.",
+						"focus": "a",
+						"distractors": [
+							"est",
+							"as"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-avoir-7",
+						"text": "On a sommeil.",
+						"translation": "Tenemos sueño.",
+						"focus": "a",
+						"distractors": [
+							"est",
+							"ont"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-avoir-8",
+						"text": "Tu as mal à la tête ?",
+						"translation": "¿Te duele la cabeza?",
+						"focus": "mal",
+						"distractors": [
+							"faim",
+							"soif"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"avoir",
+					"faim",
+					"soif",
+					"froid",
+					"chaud",
+					"peur",
+					"raison",
+					"sommeil",
+					"besoin",
+					"mal"
+				]
+			}
+		},
+		{
+			"row": 10,
+			"label": "Presente de los verbos en -er (parler); cambios ortográficos (manger, commencer)",
+			"lesson": {
+				"id": "a1-present-er",
+				"level": "a1",
+				"title": "Presente de los verbos en -er (parler) y cambios ortográficos (manger, commencer, acheter)",
+				"summary": "La mayoría de los verbos franceses termina en -er y se conjuga como parler: je parle, tu parles, il parle, nous parlons, vous parlez, ils parlent. Cuatro formas suenan igual. Equivale a «hablo» y a «estoy hablando». Algunos cambian de grafía: nous mangeons, nous commençons, j'achète.",
+				"pattern": [
+					"je parle, tu parles, il parle, nous parlons, vous parlez, ils parlent",
+					"parle, parles, parlent: todos /paʁl/",
+					"nous mangeons, nous commençons; j'achète, je préfère, j'appelle"
+				],
+				"body": [
+					"Nueve de cada diez verbos franceses acaban en -er, y casi todos son regulares, como los verbos en -ar del español; la única excepción real es aller. Se quita -er y se añade -e, -es, -e, -ons, -ez, -ent: je parle, tu parles, il parle, nous parlons, vous parlez, ils parlent. La terminación -ent de ils parlent no se pronuncia, así que parle, parles y parlent suenan /paʁl/: solo las formas de nous y vous tienen una terminación que se oye. Por eso el pronombre sujeto es obligatorio. Je pasa a j' delante de vocal o h muda: j'aime, j'habite. Delante de vocal hay enlace: nous‿aimons /nuz‿ɛmɔ̃/, ils‿habitent /ilz‿abit/.",
+					"El francés tiene un solo presente para «trabajo» y «estoy trabajando»: je travaille significa las dos cosas; tu regardes la télé? es «¿ves la tele?» o «¿estás viendo la tele?». No traduzcas «estar + gerundio» con être: je suis travaille o je suis travaillant son incorrectos. Usa el presente simple (para subrayar que algo está en curso existe être en train de, que verás más adelante).",
+					"Algunos verbos cambian de grafía para conservar el sonido de la raíz, como hace el español en «empezar, empiece» o «coger, cojo». Los verbos en -ger conservan una e delante de -ons para que la g siga sonando suave: nous mangeons, nous voyageons. Los verbos en -cer escriben ç delante de -ons: nous commençons. Los verbos con «e» o «é» en la última sílaba de la raíz la cambian por «è» cuando la terminación es muda: acheter → j'achète, ils achètent, pero nous achetons; préférer → je préfère, pero vous préférez. Te recordará a «quiero, queremos» en español: la raíz cambia en las formas en que la terminación no suena, pero no en las de nous y vous. Appeler y jeter duplican la consonante: j'appelle, je jette, pero nous appelons.",
+					"Los verbos en -yer cambian la «y» por «i» delante de una terminación muda: payer → je paie, envoyer → j'envoie, nettoyer → je nettoie, pero nous payons. Con payer también es correcto je paye."
+				],
+				"examples": [
+					{
+						"id": "a1-present-er-1",
+						"text": "Je parle anglais et un peu français.",
+						"translation": "Hablo inglés y un poco de francés.",
+						"focus": "parle",
+						"distractors": [
+							"parles",
+							"parlons"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-er-2",
+						"text": "Vous habitez à Lille ?",
+						"translation": "¿Vive usted en Lille?",
+						"focus": "habitez",
+						"distractors": [
+							"habitons",
+							"habite"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-er-3",
+						"text": "Nous mangeons à midi.",
+						"translation": "Comemos a mediodía.",
+						"focus": "mangeons",
+						"distractors": [
+							"mangons",
+							"mangez"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-er-4",
+						"text": "Mes amis travaillent dans un hôpital.",
+						"translation": "Mis amigos trabajan en un hospital.",
+						"focus": "travaillent",
+						"distractors": [
+							"travaille",
+							"travaillons"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-er-5",
+						"text": "Tu regardes la télé ?",
+						"translation": "¿Estás viendo la tele?",
+						"focus": "regardes",
+						"distractors": [
+							"regarde",
+							"regardez"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-er-6",
+						"text": "Nous commençons à neuf heures.",
+						"translation": "Empezamos a las nueve.",
+						"focus": "commençons",
+						"distractors": [
+							"commencons",
+							"commencez"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-er-7",
+						"text": "J'achète du pain tous les matins.",
+						"translation": "Compro pan todas las mañanas.",
+						"focus": "achète",
+						"distractors": [
+							"achete",
+							"achètons"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-er-8",
+						"text": "Elle aime beaucoup danser.",
+						"translation": "Le gusta mucho bailar.",
+						"focus": "aime",
+						"distractors": [
+							"aimes",
+							"aiment"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"parler",
+					"habiter",
+					"manger",
+					"travailler",
+					"regarder",
+					"commencer",
+					"acheter",
+					"aimer"
+				]
+			}
+		},
+		{
+			"row": 11,
+			"label": "La negación: ne... pas; «pas de» después de una negación",
+			"lesson": {
+				"id": "a1-negation",
+				"level": "a1",
+				"title": "La negación: ne... pas, y «pas de» en lugar de un, une, des",
+				"summary": "La negación francesa tiene dos partes alrededor del verbo: ne delante y pas detrás: je ne parle pas. Ne pasa a n' delante de vocal. Tras una negación, un, une, des, du y «de la» pasan a «de» («d'»): je n'ai pas de voiture. En el habla se suprime a menudo ne, nunca pas: je sais pas.",
+				"pattern": [
+					"Je ne travaille pas. Il n'aime pas le café.",
+					"J'ai une voiture. → Je n'ai pas de voiture.",
+					"pero con être: C'est un problème. → Ce n'est pas un problème."
+				],
+				"body": [
+					"Una frase negativa pone ne delante del verbo conjugado y pas detrás: Je ne parle pas allemand. Nous ne travaillons pas le dimanche. Ne pasa a n' delante de vocal o h muda: Il n'habite pas ici. Elle n'aime pas le froid. Cuando el verbo va seguido de un infinitivo, ne y pas rodean al verbo conjugado: Je ne vais pas sortir. En c'est, ne... pas rodea a est: ce n'est pas. Al español le basta un «no» delante del verbo; el francés necesita las dos palabras, y la importante es pas: no te quedes en je ne parle, que está incompleto.",
+					"Tras una negación, un, une, des y el partitivo «du», «de la», «de l'» pasan a «de», o «d'» delante de vocal, cuando el sentido es «ningún» o «nada de»: J'ai une voiture → Je n'ai pas de voiture. Il y a du lait → Il n'y a pas de lait. Nous avons des enfants → Nous n'avons pas d'enfants. Donde el español no pone nada («no hay leche», «no tenemos hijos»), el francés pone «de». El artículo determinado no cambia: Je n'aime pas le poisson (el pescado en general). Detrás de être, «un» y «une» también se mantienen, porque no se niega que algo exista: Ce n'est pas un problème.",
+					"En la lengua hablada corriente, gente de todas las edades y clases sociales suprime ne: Je sais pas /ʃɛ pa/. C'est pas grave. J'aime pas ça. Lo oirás constantemente y puedes usarlo en una conversación relajada, pero escribe ne y mantenlo en el habla cuidada. Lo que nunca desaparece es pas. Pas funciona también solo: pas moi (yo no), pas encore (todavía no), pas du tout (en absoluto), pas de problème (no hay problema).",
+					"Para responder que sí a una pregunta negativa, el francés usa «si», no «oui»: Tu ne viens pas? Si, je viens (¿No vienes? Sí, sí que voy). Este «si» no es el condicional «si» del español, sino un «sí» de contradicción. Otras negaciones como ne... jamais, ne... rien y ne... plus siguen el mismo esquema (consulta la lección de A2)."
+				],
+				"examples": [
+					{
+						"id": "a1-negation-1",
+						"text": "Je ne parle pas allemand.",
+						"translation": "No hablo alemán.",
+						"focus": "pas",
+						"distractors": [
+							"non",
+							"rien"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-2",
+						"text": "Il n'habite pas à Paris.",
+						"translation": "No vive en París.",
+						"focus": "n'habite",
+						"distractors": [
+							"ne habite",
+							"n'habites"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-3",
+						"text": "Nous n'avons pas d'enfants.",
+						"translation": "No tenemos hijos.",
+						"focus": "d'enfants",
+						"distractors": [
+							"des enfants",
+							"un enfants"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-4",
+						"text": "Il n'y a pas de lait dans le frigo.",
+						"translation": "No hay leche en la nevera.",
+						"focus": "de",
+						"distractors": [
+							"un",
+							"des"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-5",
+						"text": "Ce n'est pas un problème.",
+						"translation": "No es ningún problema.",
+						"focus": "un",
+						"distractors": [
+							"de",
+							"des"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-6",
+						"text": "Je n'aime pas le poisson.",
+						"translation": "No me gusta el pescado.",
+						"focus": "le",
+						"distractors": [
+							"de",
+							"du"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-7",
+						"text": "Tu ne travailles pas demain ?",
+						"translation": "¿No trabajas mañana?",
+						"focus": "ne",
+						"distractors": [
+							"n'",
+							"non"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-8",
+						"text": "Elle ne mange pas d'œufs.",
+						"translation": "No come huevos.",
+						"focus": "d'œufs",
+						"distractors": [
+							"des œufs",
+							"de œufs"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"ne",
+					"pas"
+				]
+			}
+		},
+		{
+			"row": 12,
+			"label": "Preguntas: entonación, est-ce que, inversión",
+			"lesson": {
+				"id": "a1-questions",
+				"level": "a1",
+				"title": "Preguntas de sí o no: entonación, est-ce que, inversión",
+				"summary": "Hay tres maneras de preguntar: entonación ascendente (Tu viens ?), est-ce que delante (Est-ce que tu viens ?) o invirtiendo pronombre y verbo (Viens-tu ?). La primera es coloquial, la segunda neutra y la tercera formal. No hay signo de apertura. A una pregunta negativa se responde «sí» con «si».",
+				"pattern": [
+					"Tu parles anglais ? / Est-ce que tu parles anglais ? / Parles-tu anglais ?",
+					"est-ce qu' delante de vocal; inversión con -t-: a-t-il, parle-t-elle",
+					"Tu ne viens pas ? — Si ! («sí», respuesta a una pregunta negativa)"
+				],
+				"body": [
+					"La pregunta más sencilla conserva el orden de la afirmación y deja que la voz suba al final, como en español «¿Hablas inglés?»: Tu parles anglais? Vous avez une chambre? Es la pregunta habitual en la conversación, en los mensajes y en los correos informales. Por escrito, el francés no usa signo de apertura: solo pone el signo de cierre, precedido de un espacio (Tu viens ?). No escribas ¿ en una frase francesa.",
+					"Est-ce que (literalmente «es que», pronunciado /ɛskə/) se coloca delante de una afirmación sin cambiar nada más: Est-ce que tu parles anglais? Delante de vocal pasa a est-ce qu': Est-ce qu'il pleut? Est-ce qu'elle travaille? No tiene equivalente en español, pero sirve en cualquier situación, del mercado a la oficina, y es la opción más segura para un estudiante.",
+					"La inversión coloca el pronombre sujeto detrás del verbo, unido con un guion: Parlez-vous français? Avez-vous une chambre? Cuando el verbo termina en vocal y el pronombre es il, elle u on, se añade una -t- por eufonía: Parle-t-il anglais? A-t-elle des enfants? Con un sustantivo como sujeto, el sustantivo se queda delante y se añade un pronombre detrás del verbo: Marie est-elle à la maison? No basta con poner el sujeto detrás como en español («¿Está Marie en casa?»): Est Marie à la maison? es incorrecto. Je rara vez se invierte. La inversión es formal y escrita, pero sobrevive en expresiones fijas de todos los días: Comment allez-vous? Quelle heure est-il?",
+					"Las respuestas son oui y non, pero para contradecir una pregunta negativa se dice «si»: Tu n'as pas faim? Si, un peu (Sí, un poco). Para pedir confirmación se añade n'est-ce pas? al final, como «¿verdad?» o «¿no?» (Tu aimes le jazz, n'est-ce pas?); en el habla es más frecuente non? o hein?"
+				],
+				"examples": [
+					{
+						"id": "a1-questions-1",
+						"text": "Est-ce que tu parles anglais ?",
+						"translation": "¿Hablas inglés?",
+						"focus": "Est-ce que",
+						"distractors": [
+							"Est-ce",
+							"Qu'est-ce que"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-questions-2",
+						"text": "Est-ce qu'il pleut ?",
+						"translation": "¿Está lloviendo?",
+						"focus": "qu'il",
+						"distractors": [
+							"que il",
+							"qui"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-questions-3",
+						"text": "Parlez-vous français ?",
+						"translation": "¿Habla usted francés?",
+						"focus": "Parlez-vous",
+						"distractors": [
+							"Parlez-tu",
+							"Vous-parlez"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-questions-4",
+						"text": "Parle-t-elle italien ?",
+						"translation": "¿Habla ella italiano?",
+						"focus": "Parle-t-elle",
+						"distractors": [
+							"Parle-elle",
+							"Parlet-elle"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-questions-5",
+						"text": "— Tu n'as pas faim ? — Si, un peu.",
+						"translation": "—¿No tienes hambre? —Sí, un poco.",
+						"focus": "Si",
+						"distractors": [
+							"Oui",
+							"Ouais"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-questions-6",
+						"text": "Marie est-elle à la maison ?",
+						"translation": "¿Está Marie en casa?",
+						"focus": "est-elle",
+						"distractors": [
+							"est-il",
+							"est-Marie"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-questions-7",
+						"text": "Avez-vous une chambre pour ce soir ?",
+						"translation": "¿Tiene una habitación para esta noche?",
+						"focus": "Avez-vous",
+						"distractors": [
+							"Avez-tu",
+							"Avons-vous"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-questions-8",
+						"text": "Tu aimes le jazz, n'est-ce pas ?",
+						"translation": "Te gusta el jazz, ¿verdad?",
+						"focus": "n'est-ce pas",
+						"distractors": [
+							"est-ce pas",
+							"n'est pas"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"est-ce que",
+					"si",
+					"oui",
+					"non"
+				]
+			}
+		},
+		{
+			"row": 13,
+			"label": "Interrogativos: qui, que/quoi, où, quand, comment, combien, pourquoi",
+			"lesson": {
+				"id": "a1-question-words",
+				"level": "a1",
+				"title": "Interrogativos: qui, que / quoi, où, quand, comment, combien, pourquoi",
+				"summary": "El interrogativo abre la pregunta con est-ce que o con inversión (Où est-ce que tu habites ? Où habites-tu ?) o, en el habla, la cierra a menudo (Tu habites où ?). «Qué» es qu'est-ce que al principio y quoi al final: Tu fais quoi ? A pourquoi se responde con parce que.",
+				"pattern": [
+					"qui (quién), que / quoi (qué), où (dónde), quand (cuándo), comment (cómo), combien (cuánto), pourquoi (por qué)",
+					"Où est-ce que tu habites ? / Où habites-tu ? / Tu habites où ?",
+					"Qu'est-ce que tu fais ? / Que fais-tu ? / Tu fais quoi ?"
+				],
+				"body": [
+					"Los interrogativos son qui (quién), que y quoi (qué), où (dónde), quand (cuándo), comment (cómo), combien (cuánto, cuántos) y pourquoi (por qué). Combien lleva «de» delante de un sustantivo y no concuerda, a diferencia de «cuántos, cuántas»: Combien de frères avez-vous? Combien ça coûte? A pourquoi se responde con parce que (porque): Pourquoi tu ris? Parce que c'est drôle. Où lleva acento grave; sin él, ou significa «o». Ojo con un falso amigo: «cómo» en una pregunta es comment, no comme, que significa «como» en comparaciones. Comment?, a secas, sirve para pedir que te repitan algo; Pardon? es más educado. Y, a diferencia del español, los interrogativos franceses no llevan tilde especial: el único acento es el de où.",
+					"Un interrogativo se puede usar de tres maneras, como en las preguntas de sí o no. Neutra: interrogativo + est-ce que + orden normal: Où est-ce que tu habites? Quand est-ce que le train arrive? Formal: interrogativo + inversión: Où habites-tu? Quand arrive le train? Habla coloquial: orden normal con el interrogativo al final, Tu habites où? Tu pars quand?, o al principio sin est-ce que, Où tu habites? Cuando detrás solo viene un sustantivo sujeto, la inversión simple es normal en cualquier registro, igual que en español: Où est la gare? Comment va ta mère?",
+					"«Qué» tiene varias formas. Al principio es qu'est-ce que (Qu'est-ce que tu fais?) o, con inversión, «que» (Que fais-tu?). Al final de la pregunta y detrás de una preposición se convierte en quoi: Tu fais quoi? De quoi tu parles? Quoi? solo suena brusco, como un «¿qué?» seco. Ten cuidado de no usar «que» como el «qué» español en cualquier posición: «¿De qué hablas?» es De quoi tu parles?, nunca «de que». «Quién» es qui en todas partes: Qui est-ce? Qui parle? Tu cherches qui? Para «qué» o «cuál» + sustantivo, el francés usa quel: Quelle heure est-il? (consulta la lección de A2 sobre quel)."
+				],
+				"examples": [
+					{
+						"id": "a1-question-words-1",
+						"text": "Où est-ce que tu habites ?",
+						"translation": "¿Dónde vives?",
+						"focus": "Où",
+						"distractors": [
+							"Ou",
+							"Qui"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-2",
+						"text": "Qu'est-ce que tu fais ce week-end ?",
+						"translation": "¿Qué haces este fin de semana?",
+						"focus": "Qu'est-ce que",
+						"distractors": [
+							"Quoi est-ce que",
+							"Que est-ce que"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-3",
+						"text": "Tu fais quoi ce soir ?",
+						"translation": "¿Qué haces esta noche?",
+						"focus": "quoi",
+						"distractors": [
+							"que",
+							"qu'"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-4",
+						"text": "Quand est-ce que le train arrive ?",
+						"translation": "¿Cuándo llega el tren?",
+						"focus": "Quand",
+						"distractors": [
+							"Quant",
+							"Combien"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-5",
+						"text": "Comment allez-vous ?",
+						"translation": "¿Cómo está usted?",
+						"focus": "Comment",
+						"distractors": [
+							"Que",
+							"Combien"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-6",
+						"text": "Combien de frères avez-vous ?",
+						"translation": "¿Cuántos hermanos tiene usted?",
+						"focus": "Combien de",
+						"distractors": [
+							"Combien",
+							"Combien des"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-7",
+						"text": "Pourquoi est-ce que vous étudiez le français ?",
+						"translation": "¿Por qué estudia usted francés?",
+						"focus": "Pourquoi",
+						"distractors": [
+							"Parce que",
+							"Quoi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-8",
+						"text": "Qui est-ce ? C'est mon voisin.",
+						"translation": "¿Quién es? Es mi vecino.",
+						"focus": "Qui",
+						"distractors": [
+							"Que",
+							"Quoi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"qui",
+					"que",
+					"quoi",
+					"où",
+					"quand",
+					"comment",
+					"combien",
+					"pourquoi",
+					"parce que"
+				]
+			}
+		},
+		{
+			"row": 14,
+			"label": "Los números del 0 al 100 (soixante-dix, quatre-vingts) y más",
+			"lesson": {
+				"id": "a1-numbers",
+				"level": "a1",
+				"title": "Los números del 0 al 100 (soixante-dix, quatre-vingts) y más",
+				"summary": "El francés cuenta por decenas hasta 69 y luego por veintenas: 70 es soixante-dix (sesenta y diez), 80 quatre-vingts (cuatro veintes), 90 quatre-vingt-dix. 21, 31... 71 llevan et: vingt et un. En Bélgica y Suiza se dice septante y nonante; en Francia no se usan.",
+				"pattern": [
+					"17 dix-sept, 21 vingt et un, 22 vingt-deux, 31 trente et un",
+					"70 soixante-dix, 71 soixante et onze, 80 quatre-vingts, 81 quatre-vingt-un, 90 quatre-vingt-dix",
+					"100 cent, 200 deux cents, 250 deux cent cinquante, 1000 mille, 3000 trois mille"
+				],
+				"body": [
+					"Del 0 al 16 cada número tiene su propio nombre: zéro, un, deux, trois, quatre, cinq, six, sept, huit, neuf, dix, onze, douze, treize, quatorze, quinze, seize. Después vienen dix-sept, dix-huit, dix-neuf, vingt. El español tiene nombres propios hasta el 15 («quince») y luego «dieciséis»; el francés llega hasta el 16. Fíjate en las consonantes finales: six y dix son /sis/ y /dis/ solos, /si/ y /di/ delante de consonante (six livres) y /siz/, /diz/ delante de vocal (six‿amis); huit es /ɥit/ pero /ɥi/ delante de consonante (huit jours); vingt es /vɛ̃/ solo y /vɛ̃t/ en vingt-deux; neuf ans es /nœv‿ɑ̃/.",
+					"Las decenas son vingt, trente, quarante, cinquante, soixante. Dentro de cada decena, el 1 se une con et y los demás con guion: vingt et un, vingt-deux, trente et un, trente-cinq. No generalices el «y» del español («treinta y cinco»): en francés et solo aparece con el 1 (y con el 11 de 71). A partir de 70 el francés cuenta por veintenas: soixante-dix (70), soixante et onze (71), soixante-douze (72) hasta soixante-dix-neuf; quatre-vingts (80, con s), quatre-vingt-un (81, sin s y sin et), quatre-vingt-dix (90), quatre-vingt-onze (91) hasta quatre-vingt-dix-neuf. Es la parte más difícil para un hispanohablante: practica hasta que 70, 80 y 90 te salgan sin calcular. Bélgica y Suiza dicen septante (70) y nonante (90), y parte de Suiza huitante (80); en Francia son formas regionales y debes decir soixante-dix. Desde la reforma ortográfica de 1990 todos los números compuestos pueden escribirse también con guiones (vingt-et-un).",
+					"Cent es 100 y solo lleva s cuando va multiplicado y cierra el número: deux cents, pero deux cent trois. El español dice siempre «doscientos», «doscientos tres»: en francés la s desaparece si sigue otro número. Mille (1000) nunca lleva s, como «mil»: deux mille, trois mille. Un million y un milliard son sustantivos y llevan «de» delante de un sustantivo, igual que «un millón de»: un million d'habitants. Ojo: un milliard es «mil millones», no «un billón». Los años se leen como números corrientes: deux mille vingt-cinq. «Un» concuerda con un sustantivo femenino, como «veintiuna»: vingt et une personnes.",
+					"Por escrito, el francés usa la coma para los decimales, igual que el español de España, y un espacio entre los millares, nunca el punto que se ve tanto en España: 2,5 (deux virgule cinq), 10 000 (no 10.000). Los números de teléfono se leen de dos en dos: 06 12 34 56 78 se lee zéro six, douze, trente-quatre, cinquante-six, soixante-dix-huit."
+				],
+				"examples": [
+					{
+						"id": "a1-numbers-1",
+						"text": "Mon grand-père a quatre-vingts ans.",
+						"translation": "Mi abuelo tiene ochenta años.",
+						"focus": "quatre-vingts",
+						"distractors": [
+							"quatre-vingt",
+							"quatre-vingtes"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-2",
+						"text": "J'ai vingt et un ans.",
+						"translation": "Tengo veintiún años.",
+						"focus": "vingt et un",
+						"distractors": [
+							"vingt-un",
+							"vingt et une"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-3",
+						"text": "Ça fait soixante-dix euros, s'il vous plaît.",
+						"translation": "Son setenta euros, por favor.",
+						"focus": "soixante-dix",
+						"distractors": [
+							"sept-dix",
+							"soixante-et-dix"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-4",
+						"text": "Il y a trente et une personnes dans la salle.",
+						"translation": "Hay treinta y una personas en la sala.",
+						"focus": "trente et une",
+						"distractors": [
+							"trente et un",
+							"trente-une"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-5",
+						"text": "Elle habite au numéro soixante-quinze.",
+						"translation": "Vive en el número setenta y cinco.",
+						"focus": "soixante-quinze",
+						"distractors": [
+							"sept-cinq",
+							"soixante-et-quinze"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-6",
+						"text": "La maison a deux cents ans.",
+						"translation": "La casa tiene doscientos años.",
+						"focus": "deux cents",
+						"distractors": [
+							"deux cent",
+							"deux centes"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-7",
+						"text": "Paris est à quatre cent cinquante kilomètres.",
+						"translation": "París está a cuatrocientos cincuenta kilómetros.",
+						"focus": "cent",
+						"distractors": [
+							"cents",
+							"centes"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-8",
+						"text": "Il y a trois mille habitants dans le village.",
+						"translation": "El pueblo tiene tres mil habitantes.",
+						"focus": "mille",
+						"distractors": [
+							"milles",
+							"millier"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"vingt",
+					"trente",
+					"soixante",
+					"soixante-dix",
+					"quatre-vingts",
+					"cent",
+					"mille"
+				]
+			}
+		},
+		{
+			"row": 15,
+			"label": "Il y a",
+			"lesson": {
+				"id": "a1-il-y-a",
+				"level": "a1",
+				"title": "Il y a: hay",
+				"summary": "Il y a equivale a «hay»: como en español, no cambia en plural: il y a un problème, il y a deux problèmes. La negación es il n'y a pas de; la pregunta, est-ce qu'il y a o y a-t-il. Con una duración, il y a significa «hace»: il y a deux ans (hace dos años).",
+				"pattern": [
+					"Il y a une banque. Il y a des banques.",
+					"Il n'y a pas de banque. Est-ce qu'il y a une banque ? Y a-t-il une banque ?",
+					"il y a deux ans (hace dos años)"
+				],
+				"body": [
+					"Il y a es una expresión fija: il es un sujeto vacío, «y» significa «allí» y «a» viene de avoir. Corresponde exactamente al español «hay» y, como él, nunca cambia de número: Il y a un chat dans le jardin. Il y a trois chambres dans l'appartement. No digas il y ont. En el habla rápida, il y a se reduce a menudo a /ja/ (y a pas de problème); escribe il y a.",
+					"En negativa, ne... pas rodea a «y a», y «un», «une», «des» o «du» pasan a «de»: Il n'y a pas de bus le dimanche. Il n'y a pas d'eau. Donde el español dice «no hay autobuses», el francés necesita «de». La pregunta puede ser Il y a un parking? (coloquial), Est-ce qu'il y a un parking? (neutra) o Y a-t-il un parking? (formal, con -t-). Qu'est-ce qu'il y a? significa «¿qué hay?», pero también «¿qué pasa?». Combien de... est-ce qu'il y a? pregunta cuántos hay.",
+					"Il y a introduce algo nuevo en la conversación. Cuando la cosa ya es conocida, se usa être con ella como sujeto: Il y a un chat dans le jardin, pero Le chat est dans le jardin. Es la misma distinción que entre «hay un gato en el jardín» y «el gato está en el jardín», así que aquí puedes fiarte totalmente del español. Il y a no es voilà, que señala algo que se ve: Voilà le bus! (¡Ahí está el autobús!)",
+					"Seguido de una duración, il y a significa «hace»: il y a dix minutes, il y a deux ans. Suele ir con un tiempo pasado: Le film a commencé il y a dix minutes. Funciona como «hace dos años», pero con il y a, no con faire: il fait deux ans es incorrecto. No lo confundas con depuis (desde, desde hace), que se estudia en A2."
+				],
+				"examples": [
+					{
+						"id": "a1-il-y-a-1",
+						"text": "Il y a une boulangerie au coin de la rue.",
+						"translation": "Hay una panadería en la esquina de la calle.",
+						"focus": "y",
+						"distractors": [
+							"là",
+							"le"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-il-y-a-2",
+						"text": "Il y a trois chambres dans l'appartement.",
+						"translation": "Hay tres dormitorios en el piso.",
+						"focus": "Il y a",
+						"distractors": [
+							"Il y ont",
+							"Il y sont"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-il-y-a-3",
+						"text": "Il n'y a pas de bus le dimanche.",
+						"translation": "Los domingos no hay autobuses.",
+						"focus": "de",
+						"distractors": [
+							"des",
+							"du"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-il-y-a-4",
+						"text": "Est-ce qu'il y a une pharmacie près d'ici ?",
+						"translation": "¿Hay una farmacia cerca de aquí?",
+						"focus": "il y a",
+						"distractors": [
+							"il y est",
+							"il y ont"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-il-y-a-5",
+						"text": "Y a-t-il un restaurant dans l'hôtel ?",
+						"translation": "¿Hay restaurante en el hotel?",
+						"focus": "Y a-t-il",
+						"distractors": [
+							"Y a-il",
+							"Il y a-t"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-il-y-a-6",
+						"text": "Le chat est dans le jardin.",
+						"translation": "El gato está en el jardín.",
+						"focus": "est",
+						"distractors": [
+							"il y a",
+							"y a"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-il-y-a-7",
+						"text": "Le film a commencé il y a dix minutes.",
+						"translation": "La película empezó hace diez minutos.",
+						"focus": "il y a",
+						"distractors": [
+							"pendant",
+							"dans"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-il-y-a-8",
+						"text": "Il y a beaucoup de monde aujourd'hui.",
+						"translation": "Hoy hay mucha gente.",
+						"focus": "Il y a",
+						"distractors": [
+							"Il y ont",
+							"Y est"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"il y a",
+					"y"
+				]
+			}
+		},
+		{
+			"row": 16,
+			"label": "Aller: ir a un sitio, y aller + infinitivo para el futuro próximo",
+			"lesson": {
+				"id": "a1-aller-futur-proche",
+				"level": "a1",
+				"title": "Aller: ir a un sitio, y aller + infinitivo para el futuro próximo",
+				"summary": "Aller (ir) es irregular: je vais, tu vas, il va, nous allons, vous allez, ils vont. Se va à un lugar (je vais à Paris, au cinéma) o chez alguien. Aller + infinitivo es el futuro de todos los días, como «ir a», pero sin preposición: je vais travailler (voy a trabajar). También aparece en Ça va?",
+				"pattern": [
+					"je vais, tu vas, il / elle / on va, nous allons, vous allez, ils / elles vont",
+					"Je vais à Rome / au marché / à la plage / chez Paul.",
+					"Ce soir, je vais regarder un film. Je ne vais pas sortir."
+				],
+				"body": [
+					"Aller es el único verbo en -er verdaderamente irregular, y uno de los más frecuentes: je vais, tu vas, il va, nous allons, vous allez, ils vont. Algunas formas te sonarán por el español (vas, va), pero no te fíes: nous allons y vous allez no se parecen a «vamos» y «vais». Llevan enlace: /nuz‿alɔ̃/, /vuz‿ale/. Ils vont nunca es ils allent. Es también el verbo de los saludos: Comment allez-vous? Ça va? Ça va bien, merci.",
+					"Aller necesita un destino: el francés no dice je vais solo. Con un lugar lleva à (je vais à Paris, à la plage, à l'école), y «à» + «le» pasa a «au» (au cinéma, au marché), como «a + el» pasa a «al»; con una persona, su casa, su tienda o su consulta lleva chez (je vais chez Julie, «voy a casa de Julie»; chez le médecin, «al médico»). Los países femeninos llevan «en»: je vais en France (consulta las lecciones sobre las contracciones y los lugares). Cuidado: el español dice «voy a Francia», pero en francés no es à la France. Cuando el lugar acaba de mencionarse, lo sustituye «y»: On y va? (¿Vamos?) Allons-y! Los medios de transporte: à pied (a pie), à vélo (en bici), en voiture (en coche), en train (en tren). Ojo con à vélo, que lleva «à», no «en» como en español.",
+					"Aller en presente + infinitivo es el futuro próximo, la forma corriente de hablar de lo que va a pasar: Je vais partir demain. Ce soir, nous allons regarder un film. Attention, tu vas tomber! En el habla se usa mucho más que el futur simple. Es la misma construcción que «ir a + infinitivo», con una diferencia que provoca muchos errores: en francés no hay preposición entre aller y el infinitivo. «Voy a salir» es je vais sortir, nunca je vais à sortir. En negativa, ne... pas rodea a aller, no al infinitivo: Je ne vais pas sortir. Je vais aller (voy a ir) es francés perfectamente correcto.",
+					"El infinitivo detrás de aller termina en -er, -ir, -oir o -re (pleuvoir, faire); no escribas la forma conjugada: je vais regarder, no je vais regarde."
+				],
+				"examples": [
+					{
+						"id": "a1-aller-futur-proche-1",
+						"text": "Je vais à la piscine le samedi.",
+						"translation": "Los sábados voy a la piscina.",
+						"focus": "vais",
+						"distractors": [
+							"vas",
+							"va",
+							"allons"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-aller-futur-proche-2",
+						"text": "Nous allons au cinéma ce soir.",
+						"translation": "Esta noche vamos al cine.",
+						"focus": "allons",
+						"distractors": [
+							"allez",
+							"vont"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-aller-futur-proche-3",
+						"text": "Mes parents vont en Espagne cet été.",
+						"translation": "Mis padres se van a España este verano.",
+						"focus": "vont",
+						"distractors": [
+							"vas",
+							"allent"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-aller-futur-proche-4",
+						"text": "Tu vas chez Julie ?",
+						"translation": "¿Vas a casa de Julie?",
+						"focus": "chez",
+						"distractors": [
+							"à",
+							"au"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-aller-futur-proche-5",
+						"text": "Ce soir, je vais regarder un film.",
+						"translation": "Esta noche voy a ver una película.",
+						"focus": "regarder",
+						"distractors": [
+							"regarde",
+							"regardé"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-aller-futur-proche-6",
+						"text": "Attention, tu vas tomber !",
+						"translation": "¡Cuidado, que te vas a caer!",
+						"focus": "vas",
+						"distractors": [
+							"va",
+							"vais"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-aller-futur-proche-7",
+						"text": "Il ne va pas pleuvoir demain.",
+						"translation": "Mañana no va a llover.",
+						"focus": "va",
+						"distractors": [
+							"vais",
+							"est"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-aller-futur-proche-8",
+						"text": "— Comment allez-vous ? — Très bien, merci.",
+						"translation": "—¿Cómo está usted? —Muy bien, gracias.",
+						"focus": "allez-vous",
+						"distractors": [
+							"allons-vous",
+							"vas-vous"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"aller",
+					"chez"
+				]
+			}
+		},
+		{
+			"row": 17,
+			"label": "Faire: hacer, el tiempo, las actividades (faire du sport, il fait beau)",
+			"lesson": {
+				"id": "a1-faire",
+				"level": "a1",
+				"title": "Faire: hacer, el tiempo atmosférico y las actividades (faire du sport, il fait beau)",
+				"summary": "Faire (hacer) es irregular: je fais, tu fais, il fait, nous faisons, vous faites, ils font. Aparece en muchas expresiones: faire les courses, faire la cuisine, faire du sport, faire du vélo. El tiempo se expresa con il fait, como con «hace»: il fait beau, il fait froid.",
+				"pattern": [
+					"je fais, tu fais, il / elle / on fait, nous faisons, vous faites, ils / elles font",
+					"faire du sport, du vélo, de la natation, du piano; faire les courses, la cuisine",
+					"Il fait beau / chaud / froid / vingt degrés. Quel temps fait-il ?"
+				],
+				"body": [
+					"Faire es irregular: je fais, tu fais, il fait, nous faisons, vous faites, ils font. Las tres primeras formas suenan igual, /fɛ/. En nous faisons, la «ai» se pronuncia como una e muda, /fəzɔ̃/. Vous faites, igual que vous êtes y vous dites, no termina en -ez: vous faisez es un error frecuente. Como «hacer», faire sirve tanto para realizar una actividad como para fabricar algo: Je fais mes devoirs (hago los deberes). Elle fait un gâteau (hace un pastel). Qu'est-ce que tu fais? pregunta qué estás haciendo ahora, y Qu'est-ce que tu fais dans la vie? a qué te dedicas.",
+					"Los deportes y las actividades llevan faire + du, de la, de l' o des: faire du sport, du foot, du vélo, de la natation, de la danse, du piano. El español dice «hacer deporte», sin artículo; en francés el partitivo es obligatorio: faire du sport, nunca faire sport. Para juegos e instrumentos el francés también dice jouer au foot (jugar al fútbol) y jouer du piano. Cuidado aquí: jouer sirve también para los instrumentos, donde el español dice «tocar el piano», y con instrumentos lleva du, no au. En negativa, el artículo pasa a «de»: Je ne fais pas de sport. Fíjate en que «ir a nadar» o «hacer natación» es faire de la natation.",
+					"Muchas tareas domésticas y cotidianas son faire + un sustantivo: faire les courses (hacer la compra), faire la cuisine (cocinar), faire le ménage (limpiar la casa), faire la vaisselle (fregar los platos), faire une promenade (dar un paseo), faire la queue (hacer cola), faire attention (tener cuidado). Faire también sirve para sumar: Ça fait dix euros (Son diez euros).",
+					"El tiempo atmosférico se expresa con il fait + un adjetivo, como «hace» en español: il fait beau (hace buen tiempo), il fait mauvais, il fait chaud, il fait froid, il fait doux, e il fait vingt degrés. Quel temps fait-il? pregunta qué tiempo hace. Pero no sigas al español hasta el final: para «hace viento» y «hace sol» lo más habitual es il y a: il y a du vent, il y a du soleil. La lluvia y la nieve tienen sus propios verbos, como en español: il pleut, il neige. Y no digas c'est froid ni il est froid para el tiempo: esas frases describen una cosa, como el café."
+				],
+				"examples": [
+					{
+						"id": "a1-faire-1",
+						"text": "Qu'est-ce que tu fais dans la vie ?",
+						"translation": "¿A qué te dedicas?",
+						"focus": "fais",
+						"distractors": [
+							"fait",
+							"faites"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-faire-2",
+						"text": "Nous faisons les courses le samedi.",
+						"translation": "Hacemos la compra los sábados.",
+						"focus": "faisons",
+						"distractors": [
+							"faites",
+							"fesons"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-faire-3",
+						"text": "Vous faites du sport ?",
+						"translation": "¿Hace usted deporte?",
+						"focus": "faites",
+						"distractors": [
+							"faisez",
+							"faisons"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-faire-4",
+						"text": "Aujourd'hui, il fait très beau.",
+						"translation": "Hoy hace muy buen tiempo.",
+						"focus": "fait",
+						"distractors": [
+							"fais",
+							"font"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-faire-5",
+						"text": "Mes enfants font du judo.",
+						"translation": "Mis hijos hacen judo.",
+						"focus": "font",
+						"distractors": [
+							"faisent",
+							"fait"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-faire-6",
+						"text": "Je fais de la natation le mardi.",
+						"translation": "Los martes voy a nadar.",
+						"focus": "de la",
+						"distractors": [
+							"du",
+							"le"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-faire-7",
+						"text": "Il fait vingt-cinq degrés à Nice.",
+						"translation": "En Niza hace veinticinco grados.",
+						"focus": "fait",
+						"distractors": [
+							"est",
+							"fais"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-faire-8",
+						"text": "Elle fait un gâteau pour ton anniversaire.",
+						"translation": "Está haciendo un pastel para tu cumpleaños.",
+						"focus": "fait",
+						"distractors": [
+							"fais",
+							"faite"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"faire",
+					"sport",
+					"cuisine",
+					"temps",
+					"beau"
+				]
+			}
+		}
+	]
+}

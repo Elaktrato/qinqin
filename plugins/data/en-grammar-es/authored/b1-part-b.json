@@ -1,0 +1,1450 @@
+{
+  "level": {
+    "id": "b1"
+  },
+  "rows": [
+    {
+      "row": 10,
+      "label": "Preguntas y órdenes en estilo indirecto",
+      "lesson": {
+        "id": "b1-reported-questions",
+        "level": "b1",
+        "title": "Preguntas y órdenes en estilo indirecto: She asked where I lived",
+        "summary": "Una pregunta en estilo indirecto lleva el orden de una afirmación y no lleva do: She asked where I lived. Las preguntas de sí o no se introducen con if o whether. Las peticiones y las órdenes se transmiten con asked/told somebody (not) to + verbo.",
+        "pattern": [
+          "asked + palabra interrogativa + sujeto + verbo: She asked where I lived.",
+          "asked + if/whether + sujeto + verbo: He asked if I was coming.",
+          "told/asked + persona + (not) to + verbo: She told me not to be late."
+        ],
+        "body": [
+          "Cuando cuentas lo que otra persona preguntó (reported question, pregunta en estilo indirecto), la pregunta se convierte en una afirmación. La pregunta directa Where do you live? (¿Dónde vives?) pasa a ser She asked me where I lived (Me preguntó dónde vivía). Cambian tres cosas: el sujeto vuelve a ir delante del verbo, desaparece el auxiliar do, does o did y al final no hay signo de interrogación. Además, el tiempo retrocede un paso (backshift), igual que en las afirmaciones en estilo indirecto: después de asked, normalmente live pasa a lived, have seen a had seen y will a would. Esto te resultará natural, porque el español hace lo mismo («¿dónde vives?» pasa a «me preguntó dónde vivía»). La trampa está en el orden: en español es normal poner el verbo antes del sujeto («me preguntó a qué hora salía el tren»), pero en inglés el sujeto va siempre delante: She asked me where did I live es incorrecto, aunque a veces se oiga en la lengua coloquial.",
+          "En las preguntas con palabra interrogativa (what qué, where dónde, when cuándo, why por qué, how cómo, who quién) esa palabra se mantiene: They asked us what time the train left (Nos preguntaron a qué hora salía el tren). Las preguntas de sí o no no tienen palabra interrogativa; entonces pones if o whether, que equivalen a «si»: Are you coming to the party? (¿Vienes a la fiesta?) pasa a He asked if I was coming to the party o He asked whether I was coming. Whether suena algo más cuidado. That nunca va aquí, porque introduce afirmaciones, no preguntas. Ojo con el «que si» del español hablado («me preguntó que si venía»): en inglés no hay that delante de if.",
+          "Las peticiones y las órdenes no se cuentan con that, sino con told (dijo, mandó) o asked (pidió) + persona + to + infinitivo: Please close the window (Cierra la ventana, por favor) pasa a She asked me to close the window (Me pidió que cerrara la ventana), y Rest for a few days (Descansa unos días) pasa a The doctor told me to rest for a few days. El español usa aquí que + subjuntivo («me dijo que descansara»), y por eso es fácil decir told me that I rest, que es incorrecto. La negación es not to: Don't be late pasa a My mum told me not to be late. Fíjate en que ask sirve para «preguntar» y para «pedir». Y cuidado: después de say no va una persona con to; She said me to close the window es incorrecto.",
+          "Otros verbos resumen lo que alguien dijo y también llevan to + infinitivo: offer (ofrecerse: He offered to carry my bag), promise (prometer: She promised to call) y refuse (negarse: They refused to pay). Advise (aconsejar) necesita una persona, como tell: He advised me to wait."
+        ],
+        "examples": [
+          {
+            "id": "b1-reported-questions-1",
+            "text": "She asked me where I lived.",
+            "translation": "Me preguntó dónde vivía.",
+            "focus": "where I lived",
+            "distractors": [
+              "where did I live",
+              "where I did live",
+              "where do I live"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-reported-questions-2",
+            "text": "He asked if I was coming to the party.",
+            "translation": "Me preguntó si iba a ir a la fiesta.",
+            "focus": "if",
+            "distractors": [
+              "that",
+              "what",
+              "do"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-reported-questions-3",
+            "text": "They asked us what time the train left.",
+            "translation": "Nos preguntaron a qué hora salía el tren.",
+            "focus": "the train left",
+            "distractors": [
+              "did the train leave",
+              "left the train"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-reported-questions-4",
+            "text": "I asked her whether she had seen the film.",
+            "translation": "Le pregunté si había visto la película.",
+            "focus": "she had seen",
+            "distractors": [
+              "had she seen",
+              "did she see"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-reported-questions-5",
+            "text": "The doctor told me to rest for a few days.",
+            "translation": "El médico me dijo que descansara unos días.",
+            "focus": "to rest",
+            "distractors": [
+              "rest",
+              "resting",
+              "that I rest"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-reported-questions-6",
+            "text": "My mum told me not to be late.",
+            "translation": "Mi madre me dijo que no llegara tarde.",
+            "focus": "not to be",
+            "distractors": [
+              "don't be",
+              "not be",
+              "to be not"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-reported-questions-7",
+            "text": "She asked me to close the window.",
+            "translation": "Me pidió que cerrara la ventana.",
+            "focus": "asked",
+            "distractors": [
+              "said",
+              "suggested"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-reported-questions-8",
+            "text": "He offered to carry my bag.",
+            "translation": "Se ofreció a llevarme la bolsa.",
+            "focus": "to carry",
+            "distractors": [
+              "carrying",
+              "that he carries",
+              "carry"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "ask",
+          "tell",
+          "whether",
+          "if",
+          "offer",
+          "promise",
+          "refuse",
+          "advise"
+        ]
+      }
+    },
+    {
+      "row": 11,
+      "label": "Preguntas indirectas: Could you tell me where the station is?",
+      "lesson": {
+        "id": "b1-indirect-questions",
+        "level": "b1",
+        "title": "Preguntas indirectas corteses: Could you tell me where the station is?",
+        "summary": "Con Could you tell me...?, Do you know...? o I wonder... una pregunta resulta más cortés. Después viene el orden de una afirmación, sin do: Do you know what time it is? Las preguntas de sí o no se introducen con if o whether.",
+        "pattern": [
+          "Could you tell me / Do you know + palabra interrogativa + sujeto + verbo?",
+          "Do you know + if/whether + sujeto + verbo?",
+          "I wonder / I'd like to know + ... + punto en lugar de signo de interrogación"
+        ],
+        "body": [
+          "Una pregunta directa como Where is the station? (¿Dónde está la estación?) es correcta, pero a un desconocido le suena bastante seca. Por eso los británicos suelen envolver la pregunta en una introducción: Could you tell me...? (¿Podría decirme...?), Do you know...? (¿Sabe...?), Have you any idea...? (¿Tiene idea de...?) o Do you happen to know...? (¿Sabe por casualidad...?). Es lo que se llama pregunta indirecta (indirect question). La pregunta de verdad pasa a ser una oración subordinada, y en ella rige el orden de una afirmación: el sujeto delante del verbo y sin do, does ni did. Where is the station? pasa a Could you tell me where the station is?, y How much does this jacket cost? (¿Cuánto cuesta esta chaqueta?) pasa a Can you tell me how much this jacket costs? Como ya no hay auxiliar, el verbo recupera su -s o su forma de pasado.",
+          "Aquí está el error más frecuente: Do you know what time is it? o Can you tell me where does she live? La pregunta ya está en Do you know o Can you tell me; no se invierte otra vez. Lo correcto es Do you know what time it is? (¿Sabes qué hora es?). Al hispanohablante le cuesta especialmente, porque en español el verbo suele ir antes del sujeto también en la subordinada («¿sabe dónde está la estación?»); en inglés, en cambio, el sujeto va siempre primero: the station is, she lives. En las preguntas de sí o no no hay palabra interrogativa, así que pones if o whether (si): Is the bank open on Saturdays? pasa a Do you know if the bank is open on Saturdays?",
+          "Solo pones signo de interrogación cuando toda la oración es una pregunta. Recuerda que en inglés solo existe el signo final, nunca el de apertura. Do you know where she lives? es una pregunta; I don't know where she lives (No sé dónde vive) y I wonder if she's coming (Me pregunto si viene) son afirmaciones y terminan en punto. Lo mismo vale para I'd like to know why the flight was cancelled (Me gustaría saber por qué se canceló el vuelo). Estas oraciones con I wonder o I'd like to know suelen ser preguntas disimuladas y resultan especialmente corteses, porque no obligan a nadie a contestar."
+        ],
+        "examples": [
+          {
+            "id": "b1-indirect-questions-1",
+            "text": "Could you tell me where the station is?",
+            "translation": "¿Podría decirme dónde está la estación?",
+            "focus": "the station is",
+            "distractors": [
+              "is the station",
+              "does the station"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-indirect-questions-2",
+            "text": "Do you know what time it is?",
+            "translation": "¿Sabes qué hora es?",
+            "focus": "it is",
+            "distractors": [
+              "is it",
+              "it does"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-indirect-questions-3",
+            "text": "I wonder if she's coming tonight.",
+            "translation": "Me pregunto si vendrá esta noche.",
+            "focus": "if",
+            "distractors": [
+              "what",
+              "is"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-indirect-questions-4",
+            "text": "Can you tell me how much this jacket costs?",
+            "translation": "¿Puede decirme cuánto cuesta esta chaqueta?",
+            "focus": "this jacket costs",
+            "distractors": [
+              "does this jacket cost",
+              "costs this jacket"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-indirect-questions-5",
+            "text": "Do you know if the bank is open on Saturdays?",
+            "translation": "¿Sabe si el banco abre los sábados?",
+            "focus": "the bank is",
+            "distractors": [
+              "is the bank",
+              "does the bank"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-indirect-questions-6",
+            "text": "I'd like to know why the flight was cancelled.",
+            "translation": "Me gustaría saber por qué se canceló el vuelo.",
+            "focus": "the flight was",
+            "distractors": [
+              "was the flight",
+              "did the flight"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-indirect-questions-7",
+            "text": "Where does Tom live? – Sorry, I don't know where he lives.",
+            "translation": "¿Dónde vive Tom? – Lo siento, no sé dónde vive.",
+            "focus": "he lives",
+            "distractors": [
+              "does he live",
+              "lives he"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-indirect-questions-8",
+            "text": "I wonder where I left my keys.",
+            "translation": "Me pregunto dónde dejé las llaves.",
+            "focus": "I left",
+            "distractors": [
+              "did I leave",
+              "left I"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "wonder",
+          "know",
+          "idea",
+          "whether",
+          "if",
+          "tell"
+        ]
+      }
+    },
+    {
+      "row": 12,
+      "label": "Coletillas interrogativas: It's cold, isn't it?",
+      "lesson": {
+        "id": "b1-question-tags",
+        "level": "b1",
+        "title": "Coletillas interrogativas: It's cold, isn't it?",
+        "summary": "Una question tag es el breve ¿no? o ¿verdad? del final. Tras una oración afirmativa va una coletilla negativa, y tras una negativa, una afirmativa; repite el auxiliar de la oración o usa do/does/did: You're coming, aren't you? She doesn't eat meat, does she?",
+        "pattern": [
+          "oración afirmativa + tag negativa: It's cold, isn't it? You've got a car, haven't you?",
+          "oración negativa + tag afirmativa: She doesn't eat meat, does she?",
+          "casos especiales: I'm late, aren't I? Let's go, shall we?"
+        ],
+        "body": [
+          "Donde en español añades sin más ¿no? o ¿verdad?, el inglés usa una question tag (coletilla interrogativa), y la usa muchísimo, sobre todo en inglés británico. No es una fórmula fija: se construye cada vez a partir de la oración. Tomas el auxiliar de la oración (be, have, can, will, should...) y el pronombre que corresponde. Si la oración es afirmativa, la coletilla es negativa: You're coming tomorrow, aren't you? (Vienes mañana, ¿no?), You can swim, can't you? (Sabes nadar, ¿no?), You've got a car, haven't you? (Tienes coche, ¿no?). Si la oración es negativa, la coletilla es afirmativa: She doesn't eat meat, does she? (No come carne, ¿verdad?), Tom isn't here yet, is he? El error típico del hispanohablante es traducir el ¿no? con una coletilla única como no? o isn't it? para todo; en inglés suena mal.",
+          "Si la oración no tiene auxiliar, es decir, con verbos normales en present simple y past simple, usas do, does o did: You live near here, don't you? They went to Spain last summer, didn't they? (Estuvieron en España el verano pasado, ¿no?). Hay dos casos especiales que debes memorizar. Con I am la coletilla es aren't I, no am not I: I'm late, aren't I? (Llego tarde, ¿no?). Y después de Let's (vamos a...) va shall we: Let's go for a walk, shall we? (Vamos a dar un paseo, ¿vale?).",
+          "La entonación decide lo que quieres decir. Si la voz baja, esperas que te den la razón; en realidad no es una pregunta, sino una forma de empezar a charlar: It's cold today, isn't it? (Hoy hace frío, ¿eh?). Con esta frase los británicos empiezan a menudo una conversación sobre el tiempo, y la respuesta esperada es Yes, it's freezing. Si la voz sube, preguntas de verdad porque no estás seguro: You've got a car, haven't you? con entonación ascendente significa más o menos «tienes coche, ¿o me equivoco?». Responde a una coletilla con una respuesta corta: Yes, I have o No, I haven't, no con un simple Yes o No."
+        ],
+        "examples": [
+          {
+            "id": "b1-question-tags-1",
+            "text": "It's cold today, isn't it?",
+            "translation": "Hoy hace frío, ¿eh?",
+            "focus": "isn't it",
+            "distractors": [
+              "doesn't it",
+              "isn't this",
+              "no"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-question-tags-2",
+            "text": "You're coming tomorrow, aren't you?",
+            "translation": "Vienes mañana, ¿no?",
+            "focus": "aren't you",
+            "distractors": [
+              "don't you",
+              "isn't it"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-question-tags-3",
+            "text": "She doesn't eat meat, does she?",
+            "translation": "No come carne, ¿verdad?",
+            "focus": "does she",
+            "distractors": [
+              "doesn't she",
+              "is she",
+              "isn't it"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-question-tags-4",
+            "text": "I'm late, aren't I?",
+            "translation": "Llego tarde, ¿no?",
+            "focus": "aren't I",
+            "distractors": [
+              "am not I",
+              "isn't I",
+              "don't I"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-question-tags-5",
+            "text": "Let's go for a walk, shall we?",
+            "translation": "Vamos a dar un paseo, ¿vale?",
+            "focus": "shall we",
+            "distractors": [
+              "will we",
+              "do we",
+              "don't we"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-question-tags-6",
+            "text": "You've got a car, haven't you?",
+            "translation": "Tienes coche, ¿no?",
+            "focus": "haven't you",
+            "distractors": [
+              "don't you",
+              "isn't it"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-question-tags-7",
+            "text": "They went to Spain last summer, didn't they?",
+            "translation": "Estuvieron en España el verano pasado, ¿no?",
+            "focus": "didn't they",
+            "distractors": [
+              "weren't they",
+              "haven't they",
+              "don't they"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-question-tags-8",
+            "text": "You can swim, can't you?",
+            "translation": "Sabes nadar, ¿no?",
+            "focus": "can't you",
+            "distractors": [
+              "don't you",
+              "isn't it"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "tag",
+          "do",
+          "be",
+          "have",
+          "shall"
+        ]
+      }
+    },
+    {
+      "row": 13,
+      "label": "So do I, neither can she: yo también, yo tampoco",
+      "lesson": {
+        "id": "b1-so-neither",
+        "level": "b1",
+        "title": "Estar de acuerdo con So do I y Neither have I",
+        "summary": "Para decir «yo también» usas so + auxiliar + sujeto (So do I, So was she); para «yo tampoco», neither o nor + auxiliar + sujeto (Neither have I). El auxiliar depende de la primera oración. En lenguaje coloquial también valen Me too y Me neither.",
+        "pattern": [
+          "afirmativo: so + auxiliar + sujeto: I'm tired. – So am I.",
+          "negativo: neither/nor + auxiliar + sujeto: I haven't. – Neither have I.",
+          "llevar la contraria: Oh, I am. / Oh, I don't."
+        ],
+        "body": [
+          "Cuando quieres decir que algo también vale para ti o para otra persona, en español dices simplemente «yo también». En inglés se construye una pequeña inversión: so + auxiliar + sujeto. I'm really tired. – So am I (Estoy muy cansado. – Yo también). We were at the concert last night. – So was I. Si la primera oración no tiene auxiliar, usas do, does o did: I love Italian food. – So do I (Me encanta la comida italiana. – A mí también). My parents live in the country. – So does my sister (Mis padres viven en el campo. – Mi hermana también). El auxiliar tiene que encajar con la primera oración y con el nuevo sujeto: So does my sister, pero So do I. Fíjate en que el español cambia a «a mí también» con «encantar» o «gustar», mientras que el inglés sigue con So do I. El orden está invertido y el sujeto va al final: So am I, no So I am (eso significa otra cosa, sorpresa: «pues es verdad, lo estoy»).",
+          "Para «yo tampoco» usas neither (se pronuncia ˈnaɪðə o ˈniːðə; la ð suena como la d suave de «nada») o, algo más formal, nor, otra vez con auxiliar y sujeto: I haven't seen that film. – Neither have I (No he visto esa película. – Yo tampoco). She can't drive, and neither can her sister. El verbo que sigue es afirmativo, porque neither ya lleva la negación; Neither haven't I tiene doble negación y es incorrecto. Cuidado, porque en español la doble negación es normal («no he visto a nadie», «yo no la he visto tampoco»); en inglés, en cambio, basta con una sola negación. Un error frecuente es So have I después de una oración negativa; solo vale después de una afirmativa, igual que «yo también».",
+          "En la lengua hablada oirás a menudo las formas cortas Me too (yo también) y Me neither (yo tampoco): I don't like coffee. – Me neither (No me gusta el café. – A mí tampoco). Me too después de una oración negativa es incorrecto, y Me also no se dice nunca como respuesta. En inglés americano coloquial también se oye Me either. Si no estás de acuerdo, llevas la contraria con sujeto + auxiliar, normalmente con Oh delante y el auxiliar acentuado, como el español «yo sí» o «yo no»: I'm not hungry. – Oh, I am (No tengo hambre. – Pues yo sí). I love horror films. – Oh, I don't. Al final de la oración el auxiliar no se puede contraer: Oh, I am, nunca Oh, I'm."
+        ],
+        "examples": [
+          {
+            "id": "b1-so-neither-1",
+            "text": "I love Italian food. – So do I.",
+            "translation": "Me encanta la comida italiana. – A mí también.",
+            "focus": "do",
+            "distractors": [
+              "am",
+              "love",
+              "does"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-so-neither-2",
+            "text": "I'm really tired. – So am I.",
+            "translation": "Estoy muy cansado. – Yo también.",
+            "focus": "am",
+            "distractors": [
+              "do",
+              "have",
+              "is"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-so-neither-3",
+            "text": "I haven't seen that film. – Neither have I.",
+            "translation": "No he visto esa película. – Yo tampoco.",
+            "focus": "Neither have I",
+            "distractors": [
+              "So have I",
+              "Neither I have",
+              "Neither do I"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-so-neither-4",
+            "text": "She can't drive, and neither can her sister.",
+            "translation": "Ella no sabe conducir y su hermana tampoco.",
+            "focus": "neither can her sister",
+            "distractors": [
+              "neither her sister can",
+              "so can her sister",
+              "neither does her sister"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-so-neither-5",
+            "text": "We were at the concert last night. – So was I.",
+            "translation": "Anoche estuvimos en el concierto. – Yo también.",
+            "focus": "was",
+            "distractors": [
+              "were",
+              "did",
+              "am"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-so-neither-6",
+            "text": "I don't like coffee. – Me neither.",
+            "translation": "No me gusta el café. – A mí tampoco.",
+            "focus": "neither",
+            "distractors": [
+              "too",
+              "also"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-so-neither-7",
+            "text": "I'm not hungry. – Oh, I am. I'm starving.",
+            "translation": "No tengo hambre. – Pues yo sí. Me muero de hambre.",
+            "focus": "I am",
+            "distractors": [
+              "I'm",
+              "so am I",
+              "neither am I"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-so-neither-8",
+            "text": "My parents live in the country. – So does my sister.",
+            "translation": "Mis padres viven en el campo. – Mi hermana también.",
+            "focus": "does",
+            "distractors": [
+              "do",
+              "lives",
+              "is"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "so",
+          "neither",
+          "nor",
+          "too"
+        ]
+      }
+    },
+    {
+      "row": 14,
+      "label": "Oraciones de relativo explicativas: my brother, who lives in Leeds",
+      "lesson": {
+        "id": "b1-relative-non-defining",
+        "level": "b1",
+        "title": "Oraciones de relativo explicativas: my brother, who lives in Leeds",
+        "summary": "Una non-defining relative clause añade información extra y va entre comas. Empieza por who, which, whose, where o when, nunca por that, y el relativo no se puede omitir. Which puede referirse a toda la oración anterior.",
+        "pattern": [
+          "sustantivo + , who/which/whose/where/when + información + , ...: My brother, who lives in Leeds, is a nurse.",
+          "oración + , which + ...: He passed, which surprised everybody.",
+          "formal: preposición + whom/which: the manager, to whom I spoke"
+        ],
+        "body": [
+          "En inglés hay dos tipos de oraciones de relativo, igual que en español. Las especificativas (defining relative clauses) ya las conoces: dicen a quién o a qué te refieres, como en the man who lives next door. Las explicativas (non-defining relative clauses) solo añaden información sobre alguien que ya está claro: My brother, who lives in Leeds, is a nurse (Mi hermano, que vive en Leeds, es enfermero). Si quitas la oración de relativo, la frase sigue completa y se entiende. Como en español, las explicativas van siempre entre comas (al final de la frase basta una) y al hablar se hace una pequeña pausa. Las comas cambian el significado igual que en español: My sister who lives in Spain, sin comas, quiere decir que tienes varias hermanas y hablas de la que vive en España; My sister, who lives in Spain, con comas, que tienes una sola hermana y de paso dices dónde vive.",
+          "Los relativos son who para personas, which para cosas y animales, whose (cuyo, cuya) para la posesión, where (donde) para lugares y when (cuando) para momentos: We stayed at the Grand Hotel, which was right by the sea. Anna, whose husband is a chef, runs a small café. We went back to York, where we first met. I'll see you on Friday, when I'm back from Paris. Whose nunca cambia, mientras que «cuyo» concuerda con lo poseído (cuyo marido, cuya casa). Dos reglas distinguen estas oraciones de las especificativas: aquí that no es posible nunca, y el relativo no se puede omitir, aunque sea objeto: Mr Hall, who I met yesterday, teaches maths. El error típico del hispanohablante es traducir el «que» español, que vale para todo, por that. No confundas whose con who's (who is), que suena igual.",
+          "Which también puede referirse a toda la oración anterior, donde en español dices «lo que» o «lo cual»: He passed his driving test, which surprised everybody (Aprobó el examen de conducir, lo que sorprendió a todo el mundo). Ese «lo que» invita a usar what, pero en inglés es incorrecto. En inglés formal, para personas como objeto se usa whom en lugar de who, sobre todo justo después de una preposición: The manager, to whom I spoke on Monday, was very helpful. En el lenguaje cotidiano se prefiere poner la preposición al final y usar who: The manager, who I spoke to on Monday, was very helpful. Al hispanohablante le extraña esa preposición final, pero es lo normal. Después de una preposición solo valen whom o which (o whose + sustantivo: in whose house), nunca who ni that."
+        ],
+        "examples": [
+          {
+            "id": "b1-relative-non-defining-1",
+            "text": "My brother, who lives in Leeds, is a nurse.",
+            "translation": "Mi hermano, que vive en Leeds, es enfermero.",
+            "focus": "who",
+            "distractors": [
+              "that",
+              "which",
+              "what"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-relative-non-defining-2",
+            "text": "We stayed at the Grand Hotel, which was right by the sea.",
+            "translation": "Nos alojamos en el Grand Hotel, que estaba justo al lado del mar.",
+            "focus": "which",
+            "distractors": [
+              "that",
+              "what",
+              "where"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-relative-non-defining-3",
+            "text": "He passed his driving test, which surprised everybody.",
+            "translation": "Aprobó el examen de conducir, lo que sorprendió a todo el mundo.",
+            "focus": "which",
+            "distractors": [
+              "what",
+              "that",
+              "it"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-relative-non-defining-4",
+            "text": "Anna, whose husband is a chef, runs a small café.",
+            "translation": "Anna, cuyo marido es cocinero, lleva una pequeña cafetería.",
+            "focus": "whose",
+            "distractors": [
+              "who's",
+              "who",
+              "her"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-relative-non-defining-5",
+            "text": "We went back to York, where we first met.",
+            "translation": "Volvimos a York, donde nos conocimos.",
+            "focus": "where",
+            "distractors": [
+              "which",
+              "that",
+              "when"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-relative-non-defining-6",
+            "text": "I'll see you on Friday, when I'm back from Paris.",
+            "translation": "Nos vemos el viernes, cuando vuelva de París.",
+            "focus": "when",
+            "distractors": [
+              "that",
+              "which",
+              "where"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-relative-non-defining-7",
+            "text": "Mr Hall, who I met yesterday, teaches maths.",
+            "translation": "El señor Hall, al que conocí ayer, da clases de matemáticas.",
+            "focus": "who",
+            "distractors": [
+              "that",
+              "what"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-relative-non-defining-8",
+            "text": "The manager, to whom I spoke on Monday, was very helpful.",
+            "translation": "El encargado, con quien hablé el lunes, me ayudó mucho.",
+            "focus": "whom",
+            "distractors": [
+              "who",
+              "that",
+              "which"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "who",
+          "which",
+          "whose",
+          "where",
+          "when",
+          "whom"
+        ]
+      }
+    },
+    {
+      "row": 15,
+      "label": "Suposiciones: must be, might be, can't be",
+      "lesson": {
+        "id": "b1-deduction-present",
+        "level": "b1",
+        "title": "Suposiciones sobre el presente: must be, might be, can't be",
+        "summary": "Con must dices que estás seguro de que algo es cierto; con can't, que estás seguro de que no lo es (no mustn't). Might, may y could significan «puede que». Después va el infinitivo sin to, a menudo be o be + -ing: He must be working.",
+        "pattern": [
+          "must + infinitivo: seguro que es verdad: You must be tired.",
+          "can't + infinitivo: seguro que no es verdad: That can't be Tom.",
+          "might/may/could + infinitivo, también be + -ing: He might be at the gym. He must be working."
+        ],
+        "body": [
+          "Los verbos modales (modal verbs) must, can't, might, may y could no solo expresan obligación o capacidad, sino también lo seguro que estás de una suposición. Must significa: por las circunstancias deduzco que es así. You've been travelling all day. You must be tired (Llevas todo el día viajando. Debes de estar cansado). He's got a huge house. He must earn a lot of money (Debe de ganar mucho dinero). Equivale al español «deber de + infinitivo», que según la norma expresa suposición, mientras que «deber» sin «de» expresa obligación. Might, may y could significan en cambio «puede que», «a lo mejor»: Someone's at the door. It might be the postman (Puede que sea el cartero). She could be in the garden. Con este sentido no vale can: It can be the postman es incorrecto, aunque en español digas «puede ser el cartero».",
+          "Aquí lo contrario de must no es mustn't, sino can't (no puede ser): That can't be Tom. He's in Australia this week (Ese no puede ser Tom. Esta semana está en Australia). She can't be hungry. She's just had lunch. Mustn't significa «no debes», una prohibición, y no sirve para una suposición. Si estás seguro de que algo no es cierto, di simplemente can't, como el español «no puede ser». Si solo dudas, usas might not o may not (puede que no): He might not be at home.",
+          "Después del modal va el infinitivo sin to, casi siempre be. Si se trata de algo que está pasando ahora mismo, usas be + -ing, igual que el español «estar + gerundio»: Don't phone him now. He must be working (No lo llames ahora. Debe de estar trabajando). En cambio, He must work se entendería aquí como obligación (tiene que trabajar). Del mismo modo: She might be sleeping, They can't be waiting for us. El infinitivo simple sirve para suposiciones sobre estados y costumbres: He must earn a lot of money. Las suposiciones sobre el pasado (must have been) se ven en otra lección."
+        ],
+        "examples": [
+          {
+            "id": "b1-deduction-present-1",
+            "text": "You've been travelling all day. You must be tired.",
+            "translation": "Llevas todo el día viajando. Debes de estar cansado.",
+            "focus": "must",
+            "distractors": [
+              "mustn't",
+              "can't"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-deduction-present-2",
+            "text": "That can't be Tom. He's in Australia this week.",
+            "translation": "Ese no puede ser Tom. Esta semana está en Australia.",
+            "focus": "can't",
+            "distractors": [
+              "mustn't",
+              "must",
+              "doesn't have to"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-deduction-present-3",
+            "text": "Someone's at the door. I'm not sure, but it might be the postman.",
+            "translation": "Hay alguien en la puerta. No estoy seguro, pero puede que sea el cartero.",
+            "focus": "might",
+            "distractors": [
+              "must",
+              "can",
+              "mustn't"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-deduction-present-4",
+            "text": "Don't phone him now. He must be working.",
+            "translation": "No lo llames ahora. Debe de estar trabajando.",
+            "focus": "be working",
+            "distractors": [
+              "be work",
+              "working",
+              "is working"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-deduction-present-5",
+            "text": "I don't know where Lisa is. She could be in the garden.",
+            "translation": "No sé dónde está Lisa. Puede que esté en el jardín.",
+            "focus": "could",
+            "distractors": [
+              "can",
+              "mustn't"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-deduction-present-6",
+            "text": "He's got a huge house and three cars. He must earn a lot of money.",
+            "translation": "Tiene una casa enorme y tres coches. Debe de ganar mucho dinero.",
+            "focus": "must",
+            "distractors": [
+              "can't",
+              "mustn't"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-deduction-present-7",
+            "text": "She can't be hungry. She's just had lunch.",
+            "translation": "No puede tener hambre. Acaba de comer.",
+            "focus": "can't",
+            "distractors": [
+              "mustn't",
+              "must not to",
+              "doesn't must"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "must",
+          "might",
+          "may",
+          "could",
+          "can"
+        ]
+      }
+    },
+    {
+      "row": 16,
+      "label": "Modales en pasado: must have, should have, could have",
+      "lesson": {
+        "id": "b1-modals-past",
+        "level": "b1",
+        "title": "Modales con pasado: must have, should have, could have",
+        "summary": "Modal + have + participio mira hacia atrás: must have, can't have, might have y could have para suposiciones (She must have forgotten), should have y shouldn't have para críticas y lamentos (You should have told me), y could have también para algo posible que no ocurrió.",
+        "pattern": [
+          "must/can't/might/could have + participio: suposición sobre el pasado",
+          "should/shouldn't have + participio: crítica o lamento",
+          "could have + participio: posible, pero no ocurrió; hablado could've, should've, nunca could of, should of"
+        ],
+        "body": [
+          "Los modales no tienen forma de pasado propia para las suposiciones. Si quieres hablar del pasado, pones detrás del modal have y el participio (past participle, la tercera forma, como gone, seen, forgotten), igual que en español dices «debe de haberse perdido». Para las suposiciones valen los mismos grados que en el presente. Must have significa: estoy seguro de que fue así. Emma isn't here yet. She must have got lost (Emma todavía no ha llegado. Debe de haberse perdido). Can't have significa: no puede haber ocurrido. He can't have seen us. He didn't even say hello (No puede habernos visto). Might have, may have y could have significan: puede que haya ocurrido. They might have missed the train (Puede que hayan perdido el tren). Como en el presente, mustn't have es incorrecto aquí; lo contrario de must have es can't have.",
+          "Should have + participio expresa que algo habría sido lo correcto, pero no se hizo. Sirve para criticar a otros o lamentar algo propio: You should have told me you were ill (Tendrías que haberme dicho que estabas enfermo). I shouldn't have eaten so much cake (No debería haber comido tanta tarta). Coincide bastante con el español «deberías haber» o «tendrías que haber» + participio, solo que en inglés va siempre have, nunca had (no should had), sea cual sea el sujeto. Lo decisivo es el participio: should have eaten, no should have eat ni should have ate.",
+          "Could have + participio puede decir también que algo habría sido posible, pero no ocurrió: We could have walked, but we took a taxi (Podríamos haber ido andando, pero cogimos un taxi). Es el español «podría haber» o «habría podido». Al hablar, have casi siempre se reduce: should've, could've, must've, que se pronuncian más o menos ˈʃʊdəv, ˈkʊdəv, ˈmʌstəv. Como suena igual que should of, hasta los nativos escriben a veces should of, pero siempre es incorrecto. Se escribe should have o should've."
+        ],
+        "examples": [
+          {
+            "id": "b1-modals-past-1",
+            "text": "Emma isn't here yet. She must have got lost.",
+            "translation": "Emma todavía no ha llegado. Debe de haberse perdido.",
+            "focus": "must have got",
+            "distractors": [
+              "must got",
+              "must have get",
+              "must be got"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-modals-past-2",
+            "text": "You should have told me you were ill.",
+            "translation": "Tendrías que haberme dicho que estabas enfermo.",
+            "focus": "should have",
+            "distractors": [
+              "should of",
+              "should had",
+              "had should"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-modals-past-3",
+            "text": "He can't have seen us. He didn't even say hello.",
+            "translation": "No puede habernos visto. Ni siquiera nos saludó.",
+            "focus": "can't have seen",
+            "distractors": [
+              "can't saw",
+              "can't seen",
+              "can't had seen"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-modals-past-4",
+            "text": "We could have walked, but we took a taxi.",
+            "translation": "Podríamos haber ido andando, pero cogimos un taxi.",
+            "focus": "could have walked",
+            "distractors": [
+              "could walked",
+              "can have walked",
+              "could has walked"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-modals-past-5",
+            "text": "I shouldn't have eaten so much cake.",
+            "translation": "No debería haber comido tanta tarta.",
+            "focus": "shouldn't have eaten",
+            "distractors": [
+              "shouldn't have ate",
+              "shouldn't had eaten",
+              "mustn't have eaten"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-modals-past-6",
+            "text": "They might have missed the train. Let's wait a bit longer.",
+            "translation": "Puede que hayan perdido el tren. Esperemos un poco más.",
+            "focus": "might have missed",
+            "distractors": [
+              "might missed",
+              "might have miss",
+              "may missed"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-modals-past-7",
+            "text": "The lights are on. Somebody must have forgotten to switch them off.",
+            "translation": "Las luces están encendidas. Alguien debe de haberse olvidado de apagarlas.",
+            "focus": "must have",
+            "distractors": [
+              "must",
+              "can have",
+              "must has"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "must",
+          "should",
+          "could",
+          "might",
+          "have"
+        ]
+      }
+    },
+    {
+      "row": 17,
+      "label": "Deseos: I wish I had more time",
+      "lesson": {
+        "id": "b1-wish",
+        "level": "b1",
+        "title": "Deseos y lamentos: I wish I had more time",
+        "summary": "Después de I wish o If only el tiempo retrocede: past simple para deseos sobre el presente (I wish I knew), past perfect para lamentos sobre el pasado (I wish I hadn't said that) y would para quejarse de otros (I wish you would stop). I wish I could... es «ojalá pudiera...».",
+        "pattern": [
+          "presente: I wish / If only + past simple: I wish I knew. I wish I could swim.",
+          "pasado: I wish / If only + past perfect: I wish I hadn't said that.",
+          "queja sobre otros: I wish + persona + would: I wish you would stop."
+        ],
+        "body": [
+          "Con I wish (ojalá, me gustaría que) o el más intenso If only (si al menos) expresas que la realidad debería ser distinta. Igual que en español, donde dices «ojalá supiera» con el imperfecto de subjuntivo, en inglés el tiempo retrocede un paso. Si se trata del presente, va el past simple: I wish I knew the answer (Ojalá supiera la respuesta). If only we had more time! (¡Ojalá tuviéramos más tiempo!). Para las capacidades usas could: I wish I could speak Japanese (Ojalá supiera hablar japonés). El error típico es el presente, como en I wish I know; después de wish, los deseos sobre el ahora llevan siempre una forma de pasado. Con I y he/she/it, el inglés cuidado usa were: I wish I were taller (Ojalá fuera más alto). En el día a día se oye igual de a menudo was: I wish I was taller.",
+          "Si lamentas algo que ya pasó, el tiempo retrocede todavía más, al past perfect (had + participio): I wish I hadn't said that (Ojalá no hubiera dicho eso). If only I had listened to my mother! (¡Ojalá hubiera hecho caso a mi madre!). Es el mismo paso que da el español del imperfecto al pluscuamperfecto de subjuntivo (supiera, hubiera sabido). En inglés se usa had, no would have: I wish I would have listened se oye, pero se considera incorrecto.",
+          "I wish + persona + would se usa cuando te molesta lo que hace otra persona y quieres que cambie: I wish you would stop interrupting me (Ojalá dejaras de interrumpirme). Suele expresar bastante fastidio. También vale para el tiempo: I wish it would stop raining (Ojalá dejara de llover). Con I como sujeto, would no encaja, porque tu propio comportamiento sí lo puedes cambiar; ahí dices I wish I could.",
+          "Ojo con el «ojalá» + presente de subjuntivo («ojalá venga»), que expresa una esperanza posible: en inglés no es wish, sino hope (esperar). Lo mismo con los buenos deseos para el futuro: I hope you have a good time (Que lo pases bien), no I wish you have a good time, aunque en español digas «te deseo que...»."
+        ],
+        "examples": [
+          {
+            "id": "b1-wish-1",
+            "text": "I wish I knew the answer.",
+            "translation": "Ojalá supiera la respuesta.",
+            "focus": "knew",
+            "distractors": [
+              "know",
+              "would know",
+              "will know"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-wish-2",
+            "text": "I wish I hadn't said that.",
+            "translation": "Ojalá no hubiera dicho eso.",
+            "focus": "hadn't said",
+            "distractors": [
+              "didn't say",
+              "wouldn't say",
+              "haven't said"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-wish-3",
+            "text": "I wish you would stop interrupting me.",
+            "translation": "Ojalá dejaras de interrumpirme.",
+            "focus": "would stop",
+            "distractors": [
+              "will stop",
+              "stop",
+              "are stopping"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-wish-4",
+            "text": "If only we had more time!",
+            "translation": "¡Ojalá tuviéramos más tiempo!",
+            "focus": "had",
+            "distractors": [
+              "have",
+              "would have",
+              "will have"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-wish-5",
+            "text": "I wish I could speak Japanese.",
+            "translation": "Ojalá supiera hablar japonés.",
+            "focus": "could",
+            "distractors": [
+              "can",
+              "would can",
+              "will"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-wish-6",
+            "text": "I wish I were taller.",
+            "translation": "Ojalá fuera más alto.",
+            "focus": "were",
+            "distractors": [
+              "am",
+              "will be",
+              "would be"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-wish-7",
+            "text": "If only I had listened to my mother!",
+            "translation": "¡Ojalá hubiera hecho caso a mi madre!",
+            "focus": "had listened",
+            "distractors": [
+              "have listened",
+              "would have listened",
+              "will listen"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-wish-8",
+            "text": "I wish it wasn't raining.",
+            "translation": "Ojalá no estuviera lloviendo.",
+            "focus": "wasn't raining",
+            "distractors": [
+              "isn't raining",
+              "won't rain",
+              "doesn't rain"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "wish",
+          "if",
+          "only",
+          "would",
+          "could"
+        ]
+      }
+    },
+    {
+      "row": 18,
+      "label": "Verbo + objeto + to: I want you to come",
+      "lesson": {
+        "id": "b1-verb-object-to",
+        "level": "b1",
+        "title": "Verbo + objeto + to: I want you to come",
+        "summary": "Después de want, ask, tell, expect, would like, allow, advise y remind va objeto + to + infinitivo: I want you to help me, no I want that you help me. Make y let llevan el infinitivo sin to (She made me laugh); help va con to o sin él.",
+        "pattern": [
+          "want/ask/tell/expect/allow/advise/remind/would like + objeto + to + infinitivo",
+          "make/let + objeto + infinitivo sin to: She made me laugh. They let us go.",
+          "help + objeto + (to) + infinitivo; be allowed to + infinitivo"
+        ],
+        "body": [
+          "Cuando quieres que otra persona haga algo, en español dices «quiero que me ayudes», con que + subjuntivo. En inglés no hay una oración con that, sino una construcción corta: want + persona + to + infinitivo. I want you to help me (Quiero que me ayudes). Would you like me to open the window? (¿Quieres que abra la ventana?). I want that you help me es uno de los errores más frecuentes de los hispanohablantes, porque copia el «quiero que», y a un británico le suena mal enseguida. La persona va como objeto, es decir, me, him, her, us, them (me, lo/le, la/le, nos, los/les), no I ni he.",
+          "Funcionan igual muchos verbos con los que se lleva a alguien a hacer algo: ask (pedir: She asked me to lock the door), tell (decir, mandar: He told us to wait), expect (esperar de alguien: We expect you to be on time), allow (permitir: They don't allow people to smoke here), advise (aconsejar: The doctor advised me to drink more water) y remind (recordar: Can you remind me to buy some milk?, ¿Me recuerdas que compre leche?). En español todos llevan que + subjuntivo («me pidió que cerrara la puerta»); en inglés, siempre objeto + to + verbo. En pasiva, permitir es be allowed to: We aren't allowed to use our mobiles in class (No podemos usar el móvil en clase). Es la traducción habitual de «poder» cuando se trata de un permiso.",
+          "Dos verbos importantes van sin to: make (hacer que alguien haga algo, obligar) y let (dejar, permitir). Aquí el español se parece: The film made me cry (La película me hizo llorar). My parents didn't let me stay out late (Mis padres no me dejaban quedarme fuera hasta tarde). Made me to cry y let me to stay son incorrectos. Después de help puedes poner to o no; sin to es más frecuente en la lengua de todos los días: Could you help me carry these bags? o help me to carry. Ten en cuenta que let solo significa «dejar, permitir»; para decir que otra persona te hace algo, como en «me corto el pelo en la peluquería», hay una construcción propia con have, que verás en otra lección."
+        ],
+        "examples": [
+          {
+            "id": "b1-verb-object-to-1",
+            "text": "I want you to help me.",
+            "translation": "Quiero que me ayudes.",
+            "focus": "you to help",
+            "distractors": [
+              "that you help",
+              "you help",
+              "you helping"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-verb-object-to-2",
+            "text": "My parents didn't let me stay out late.",
+            "translation": "Mis padres no me dejaban quedarme fuera hasta tarde.",
+            "focus": "let me stay",
+            "distractors": [
+              "let me to stay",
+              "let me staying",
+              "let that I stay"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-verb-object-to-3",
+            "text": "The film made me cry.",
+            "translation": "La película me hizo llorar.",
+            "focus": "made me cry",
+            "distractors": [
+              "made me to cry",
+              "made me crying",
+              "made that I cry"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-verb-object-to-4",
+            "text": "She asked me to lock the door.",
+            "translation": "Me pidió que cerrara la puerta con llave.",
+            "focus": "to lock",
+            "distractors": [
+              "lock",
+              "that I lock",
+              "locking"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-verb-object-to-5",
+            "text": "Can you remind me to buy some milk?",
+            "translation": "¿Me recuerdas que compre leche?",
+            "focus": "to buy",
+            "distractors": [
+              "buy",
+              "buying",
+              "that I buy"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-verb-object-to-6",
+            "text": "Would you like me to open the window?",
+            "translation": "¿Quieres que abra la ventana?",
+            "focus": "me to open",
+            "distractors": [
+              "that I open",
+              "me open",
+              "I open"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-verb-object-to-7",
+            "text": "We aren't allowed to use our mobiles in class.",
+            "translation": "No podemos usar el móvil en clase.",
+            "focus": "allowed to use",
+            "distractors": [
+              "allowed use",
+              "allowed using",
+              "let to use"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-verb-object-to-8",
+            "text": "Could you help me carry these bags?",
+            "translation": "¿Podrías ayudarme a llevar estas bolsas?",
+            "focus": "carry",
+            "distractors": [
+              "carrying",
+              "carried",
+              "for carry"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "want",
+          "ask",
+          "tell",
+          "expect",
+          "allow",
+          "advise",
+          "remind",
+          "make",
+          "let",
+          "help"
+        ]
+      }
+    }
+  ]
+}

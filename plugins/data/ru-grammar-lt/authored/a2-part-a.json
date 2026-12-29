@@ -1,0 +1,2337 @@
+{
+  "level": {
+    "id": "a2"
+  },
+  "rows": [
+    {
+      "row": 1,
+      "label": "Prielinksninis linksnis: būdvardžiai ir daugiskaita",
+      "lesson": {
+        "id": "a2-prep-plural",
+        "level": "a2",
+        "title": "Prielinksninis linksnis: būdvardžiai ir daugiskaita (в но́вом до́ме, в больши́х города́х)",
+        "summary": "Po в ir на (kalbant apie vietą) ir po о (apie) būdvardis kartu su savo daiktavardžiu gauna prielinksninio linksnio galūnę: в но́вом до́ме, в большо́й кварти́ре. Daugiskaitoje taip pat keičiasi abu žodžiai: в больши́х города́х, о на́ших пла́нах.",
+        "pattern": [
+          "vyriškoji ir bevardė giminė: в но́вом до́ме, в си́нем мо́ре (-ом/-ем)",
+          "moteriškoji giminė: в большо́й кварти́ре, в хоро́шей шко́ле (-ой/-ей)",
+          "daugiskaita: в больши́х города́х, о на́ших друзья́х (-ых/-их, -ах/-ях)"
+        ],
+        "body": [
+          "Rusų prielinksninis linksnis vartojamas tik su prielinksniu. Po в ir на jis dažnai atitinka lietuvių vietininką: в до́ме (name), в шко́ле (mokykloje). Tačiau lietuviškai vietą parodo vien galūnė, o rusiškai prielinksnio praleisti negalima. Po о (apie) lietuviškai eina galininkas (apie namą), o rusiškai vėl prielinksninis linksnis. Jau žinai, kad daiktavardis tada gauna -е: в до́ме, в кварти́ре. Daiktavardžiai su -ий, -ия, -ие ir moteriškosios giminės daiktavardžiai su -ь gauna -и (о Дми́трии, в Росси́и, в зда́нии, на пло́щади), o keli vyriškosios giminės daiktavardžiai po в ir на gauna kirčiuotą -у: в лесу́, в саду́, на полу́, в аэропорту́. Būdvardis prie jų vis tiek baigiasi -ом: в большо́м саду́. Kaip ir lietuviškai (naujame name, naujoje mokykloje), keičiasi ir būdvardis prieš daiktavardį. Jis atsako į klausimą в како́м? arba в како́й? (kokiame? kokioje?). Vyriškosios ir bevardės giminės būdvardžiai baigiasi -ом: в но́вом до́ме (naujame name), в большо́м го́роде (dideliame mieste). Moteriškosios giminės būdvardžiai baigiasi -ой: в большо́й кварти́ре (dideliame bute), на ста́рой у́лице (senoje gatvėje). Po minkšto kamieno, taip pat po ж, ш, ч, щ, kai galūnė nekirčiuota, rašoma -ем ir -ей: в си́нем мо́ре, в хоро́шей шко́ле. Savybiniai įvardžiai keičiasi panašiai: в моём до́ме, в мое́й ко́мнате, в на́шем до́ме, в на́шей шко́ле. Prielinksnis о prieš žodį, prasidedantį а, э, и, о ar у, virsta об: об э́том, об интере́сных кни́гах.",
+          "Daugiskaitoje visų giminių daiktavardžiai baigiasi -ах, o po minkšto kamieno -ях: го́род → в города́х, кварти́ра → в кварти́рах, мо́ре → в моря́х, дере́вня → в деревня́х. Daugiskaitos būdvardžiai baigiasi -ых, o po minkšto kamieno ir po г, к, х, ж, ш, ч, щ -их: в но́вых дома́х, в больши́х города́х, в ру́сских деревня́х. Tos pačios galūnės tinka visoms trims giminėms, todėl daugiskaita iš tikrųjų lengvesnė už vienaskaitą. Savybiniai įvardžiai ir э́тот elgiasi taip pat: в мои́х кни́гах, о на́ших пла́нах, в э́тих города́х. Daiktavardžiai su netaisyklinga daugiskaita remiasi jos forma: де́ти → о де́тях, лю́ди → о лю́дях, друзья́ → о друзья́х. Atkreipk dėmesį į kirtį: daiktavardžiai, kurių daugiskaitos galūnė kirčiuota, kaip города́ ir дома́, išlaiko jį ir čia: в города́х, в дома́х. Kai kurie daiktavardžiai perkelia kirtį į galūnę, nors daugiskaitos vardininke kirtis yra kamiene: дере́вня, дере́вни → в деревня́х.",
+          "Atkreipk dėmesį į būdvardžius, kurių galūnė kirčiuota, kaip большо́й, молодо́й ir друго́й. Vardininke galūnė -ой yra vyriškosios giminės (большо́й дом), o prielinksniniame linksnyje ta pati galūnė -ой priklauso moteriškajai giminei: в большо́й кварти́ре. Su vyriškosios giminės daiktavardžiu prielinksniniame linksnyje reikia -ом: в большо́м до́ме, niekada в большо́й до́ме. Todėl pirmiausia pažiūrėk į daiktavardį ir į jo rusišką giminę, ne į lietuvišką: кварти́ра yra moteriškosios giminės, nors butas vyriškosios. Be to, rusų kalba turi trečią, bevardę giminę, kurios lietuvių daiktavardžiai neturi: мо́ре ir окно́ yra bevardės giminės, nors jūra lietuviškai moteriškosios, o langas vyriškosios giminės. Jei daiktavardis vyriškosios ar bevardės giminės, būdvardis baigiasi -ом arba -ем; jei moteriškosios, -ой arba -ей; jei daugiskaitos, -ых arba -их. Ir nepamiršk daugiskaitoje pakeisti abiejų žodžių: в большо́м го́роде (dideliame mieste), bet в больши́х города́х (dideliuose miestuose)."
+        ],
+        "examples": [
+          {
+            "id": "a2-prep-plural-1",
+            "text": "Мы живём в большом доме.",
+            "reading": "Мы живём в большо́м до́ме.",
+            "translation": "Gyvename dideliame name.",
+            "focus": "большом",
+            "distractors": [
+              "большой",
+              "большая",
+              "большим"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-prep-plural-2",
+            "text": "Ольга работает в новой школе.",
+            "reading": "О́льга рабо́тает в но́вой шко́ле.",
+            "translation": "Olga dirba naujoje mokykloje.",
+            "focus": "новой",
+            "distractors": [
+              "новом",
+              "новая",
+              "новую"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-prep-plural-3",
+            "text": "В больших городах всегда шумно.",
+            "reading": "В больши́х города́х всегда́ шу́мно.",
+            "translation": "Dideliuose miestuose visada triukšminga.",
+            "focus": "больших",
+            "distractors": [
+              "большие",
+              "большой",
+              "большом"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-prep-plural-4",
+            "text": "Мои друзья живут в разных странах.",
+            "reading": "Мои́ друзья́ живу́т в ра́зных стра́нах.",
+            "translation": "Mano draugai gyvena skirtingose šalyse.",
+            "focus": "странах",
+            "distractors": [
+              "страны",
+              "стране",
+              "странам"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-prep-plural-5",
+            "text": "Мы долго говорили о наших планах.",
+            "reading": "Мы до́лго говори́ли о на́ших пла́нах.",
+            "translation": "Ilgai kalbėjomės apie savo planus.",
+            "focus": "наших",
+            "distractors": [
+              "наши",
+              "нашей",
+              "нашим"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-prep-plural-6",
+            "text": "Мой брат живёт в соседнем доме.",
+            "reading": "Мой брат живёт в сосе́днем до́ме.",
+            "translation": "Mano brolis gyvena gretimame name.",
+            "focus": "соседнем",
+            "distractors": [
+              "соседний",
+              "соседней",
+              "соседнего"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 2,
+      "label": "Asmenų ir gyvūnų galininkas",
+      "lesson": {
+        "id": "a2-acc-people",
+        "level": "a2",
+        "title": "Asmenų ir gyvūnų galininkas: ви́жу бра́та, ви́жу сестру́",
+        "summary": "Kai tiesioginis papildinys yra asmuo ar gyvūnas (кого́?), vyriškosios giminės daiktavardžiai su priebalsiu, -ь ar -й gale gauna kilmininko galūnę: ви́жу бра́та. Moteriškosios giminės ir vyriškosios giminės daiktavardžiai su -а/-я, kaip па́па, keičiasi kaip daiktai: ви́жу сестру́, ви́жу па́пу.",
+        "pattern": [
+          "брат → бра́та, учи́тель → учи́теля (кого́?)",
+          "но́вый учи́тель → Мы зна́ем но́вого учи́теля.",
+          "сестра́ → сестру́, па́па → па́пу, bet стол → стол"
+        ],
+        "body": [
+          "Kai asmuo ar gyvūnas yra tiesioginis papildinys (žodis, į kurį nukreiptas veiksmas), rusai klausia кого́? (ką? apie gyvą būtybę), o ne что? (ką? apie daiktą). Lietuvių kalboje galininkas nepriklauso nuo to, ar daiktavardis gyvas: matau stalą ir matau brolį. Rusų kalboje priklauso. Vyriškosios giminės daiktų pavadinimai galininke nesikeičia: Я ви́жу дом. Asmenų ir gyvūnų pavadinimai (gyvieji daiktavardžiai) vyriškojoje giminėje gauna kilmininko galūnę: -я po -ь ar -й ir -а po bet kurio kito priebalsio, taip pat po ж, ш, ч, щ ir ц. Taigi брат virsta бра́та, Ива́н virsta Ива́на, кот virsta кота́, врач virsta врача́, учи́тель virsta учи́теля, Андре́й virsta Андре́я: Я ви́жу бра́та (Matau brolį), Ты зна́ешь Ива́на? (Ar pažįsti Ivaną?). Žodyje оте́ц iškrenta е: Я ви́жу отца́. Naudingi veiksmažodžiai su tiesioginiu papildiniu: ви́деть (matyti), знать (žinoti, pažinoti), люби́ть (mylėti, mėgti), понима́ть (suprasti), встреча́ть (sutikti, pasitikti) ir спра́шивать (klausti).",
+          "Žodžiai prie gyvojo vyriškosios giminės daiktavardžio irgi gauna kilmininko galūnes. Būdvardžiai baigiasi -ого arba -его, o г tariama kaip в (но́вого skamba maždaug „NO-va-va“): Мы зна́ем но́вого учи́теля. Savybiniai įvardžiai keičiasi taip pat: мой → моего́, твой → твоего́, наш → на́шего, ваш → ва́шего, kaip sakinyje Де́ти лю́бят на́шего кота́. Moteriškosios giminės asmenų pavadinimai keičiasi lygiai taip pat kaip daiktų: -а virsta -у, -я virsta -ю, o -ь nesikeičia (мать, дочь). Būdvardžiai baigiasi -ую, o minkštieji, kaip си́няя → си́нюю, -юю; savybiniai įvardžiai keičiasi моя́ → мою́, на́ша → на́шу: Я ви́жу сестру́, Мы лю́бим на́шу но́вую учи́тельницу, Ты зна́ешь мою́ дочь? Vyriškosios giminės daiktavardžiai su -а ar -я, kaip па́па, дя́дя ir Ми́ша, keičiasi kaip moteriškosios giminės (-а → -у, -я → -ю), bet žodžiai prie jų lieka vyriškosios giminės: Я встреча́ю па́пу. Ты зна́ешь моего́ дя́дю? Daugiskaitoje visi gyvieji daiktavardžiai atrodo kaip daugiskaitos kilmininkas (Я ви́жу студе́нтов); tas formas sutiksi šiek tiek vėliau.",
+          "Svarbiausias klausimas: ar tai gyva? Lietuviškai galininkas nuo to nepriklauso, todėl lietuviams lengva pamiršti pakeitimą ir pasakyti Я зна́ю Ива́н. Rusui tai skamba klaidingai; reikia Я зна́ю Ива́на. Išmokus taisyklę, pasitaiko ir priešinga klaida: -а pridedama ir daiktams. Stalas, namas ar filmas nėra gyvi, todėl vyriškosios giminės daiktas lieka toks, koks yra: Макси́м покупа́ет но́вый стол (Maksimas perka naują stalą), o ne но́вого стола́. Palygink Я ви́жу стол (daiktas, nesikeičia) ir Я ви́жу бра́та (asmuo, -а). Lemia tik reikšmė, todėl кот (katinas) virsta кота́, o суп ar чай niekada nesikeičia."
+        ],
+        "examples": [
+          {
+            "id": "a2-acc-people-1",
+            "text": "Я вижу брата.",
+            "reading": "Я ви́жу бра́та.",
+            "translation": "Matau brolį.",
+            "focus": "брата",
+            "distractors": [
+              "брат",
+              "брату",
+              "братом"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-acc-people-2",
+            "text": "Мы знаем нового учителя.",
+            "reading": "Мы зна́ем но́вого учи́теля.",
+            "translation": "Pažįstame naują mokytoją.",
+            "focus": "нового учителя",
+            "distractors": [
+              "новый учитель",
+              "новому учителю",
+              "нового учителем"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-acc-people-3",
+            "text": "Анна часто видит сестру.",
+            "reading": "А́нна ча́сто ви́дит сестру́.",
+            "translation": "Ana dažnai mato seserį.",
+            "focus": "сестру",
+            "distractors": [
+              "сестра",
+              "сестры",
+              "сестре"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-acc-people-4",
+            "text": "Ты знаешь Ивана?",
+            "reading": "Ты зна́ешь Ива́на?",
+            "translation": "Ar pažįsti Ivaną?",
+            "focus": "Ивана",
+            "distractors": [
+              "Иван",
+              "Ивану",
+              "Иваном"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-acc-people-5",
+            "text": "Дети любят нашего кота.",
+            "reading": "Де́ти лю́бят на́шего кота́.",
+            "translation": "Vaikai myli mūsų katiną.",
+            "focus": "нашего кота",
+            "distractors": [
+              "наш кот",
+              "нашего кот",
+              "наша кота"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-acc-people-6",
+            "text": "Я встречаю папу на вокзале.",
+            "reading": "Я встреча́ю па́пу на вокза́ле.",
+            "translation": "Pasitinku tėtį stotyje.",
+            "focus": "папу",
+            "distractors": [
+              "папа",
+              "папы",
+              "папе"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-acc-people-7",
+            "text": "Максим покупает новый стол.",
+            "reading": "Макси́м покупа́ет но́вый стол.",
+            "translation": "Maksimas perka naują stalą.",
+            "focus": "новый стол",
+            "distractors": [
+              "нового стола",
+              "новую стол"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 3,
+      "label": "Kilmininkas: kieno ir ko",
+      "lesson": {
+        "id": "a2-gen-of",
+        "level": "a2",
+        "title": "Kilmininkas priklausymui ir daliai: дом бра́та, центр го́рода",
+        "summary": "Kilmininkas parodo, kieno kas yra, ko tai dalis arba kas yra inde: дом бра́та (brolio namas), центр го́рода (miesto centras), ча́шка ча́я (puodelis arbatos). Kitaip nei lietuviškai, savininkas ar visuma kilmininku eina po daikto.",
+        "pattern": [
+          "дом бра́та, центр го́рода, кни́га сестры́",
+          "-а/-я (брат → бра́та, мо́ре → мо́ря); -ы/-и (сестра́ → сестры́, кни́га → кни́ги)",
+          "но́вого/хоро́шего (г tariama kaip в), но́вой/хоро́шей"
+        ],
+        "body": [
+          "Kai sakai, kieno kas yra ar ko tai dalis, rusų kalba savininką ar visumą pasako kilmininku, kaip ir lietuvių kalba. Skiriasi tvarka: lietuviškai kilmininkas eina pirma (brolio namas, miesto centras), o rusiškai po daikto: дом бра́та, центр го́рода. Kilmininkas parodo ir tai, kas yra inde, ir čia tvarka tokia pati kaip lietuviškai: ча́шка ча́я (puodelis arbatos), буты́лка воды́ (butelis vandens). Kilmininkas atsako į klausimus кого́? (ko? apie žmogų) ir чего́? (ko? apie daiktą), o dažniausiai ir į чей? (kieno?): Чей э́то дом? — Э́то дом бра́та. Vyriškosios ir bevardės giminės daiktavardžiai gauna -а arba -я: брат → бра́та, го́род → го́рода, учи́тель → учи́теля, письмо́ → письма́, мо́ре → мо́ря. Kai kurie vyriškosios giminės daiktavardžiai paskutiniame skiemenyje netenka е ar о: оте́ц → отца́, день → дня, пода́рок → пода́рка, kaip маши́на отца́. Moteriškosios giminės daiktavardžiai gauna -ы arba -и: сестра́ → сестры́, ко́мната → ко́мнаты, Та́ня → Та́ни, пло́щадь → пло́щади. Po к, г, х, ж, ш, ч ir щ rašoma -и: кни́га → кни́ги, Ма́ша → Ма́ши. Taigi кни́га сестры́ yra „sesers knyga“. Vyriškosios giminės daiktavardžiai su -а ar -я, kaip па́па ir дя́дя, taip pat gauna -ы/-и: маши́на па́пы, дом дя́ди. Įsimink ir du netaisyklingus moteriškosios giminės daiktavardžius: мать → ма́тери, дочь → до́чери, kaip ко́мната до́чери.",
+          "Būdvardžiai ir savybiniai įvardžiai prieš kilmininko daiktavardį derinami su juo. Vyriškosios ir bevardės giminės formos baigiasi -ого arba -его, moteriškosios -ой arba -ей: маши́на на́шего учи́теля (mūsų mokytojo automobilis), окно́ мое́й но́вой ко́мнаты (mano naujo kambario langas; ко́мната yra moteriškosios giminės, nors kambarys vyriškosios). Būdvardžių ir savybinių įvardžių galūnėse -ого ir -его г tariama kaip в: но́вого, хоро́шего, моего́. Šį garsą jau žinai iš его́ ir сего́дня. Paprastuose žodžiuose, kurie tiesiog baigiasi -ого, kaip мно́го, г lieka г. Atkreipk dėmesį į žodžio сестра́ kirtį: vienaskaitos kilmininkas yra сестры́, o daugiskaitos vardininkas сёстры. Kai kurie skoliniai, kaip ко́фе, метро́ ir кафе́, niekada nesikeičia, panašiai kaip lietuvių metro: ча́шка ко́фе (puodelis kavos), ста́нция метро́ (metro stotis). Dauguma kitų gėrimų kaitomi įprastai: ча́шка ча́я (puodelis arbatos), стака́н со́ка (stiklinė sulčių).",
+          "Nevartok kilmininko žodžiams „mano“, „tavo“, „mūsų“. Lietuviški mano, tavo, mūsų iš tikrųjų yra įvardžių kilmininkas ir nekinta, todėl kyla pagunda ir rusiškai rinktis kilmininką ar nekaitomą formą. Bet rusų мой, твой, наш ir ваш elgiasi kaip būdvardžiai: eina prieš daiktavardį ir derinami su juo tuo linksniu, kurio reikia sakiniui: Э́то на́ша маши́на (Tai mūsų automobilis), o ne на́шей ar на́шего. Tokioje frazėje kilmininkas atsiranda tik tada, kai yra antras daiktavardis, savininkas: Э́то маши́на на́шего учи́теля. Čia на́шего yra kilmininkas, nes priklauso žodžiui учи́теля, o ne маши́на. O „jo“, „jos“ ir „jų“ rusiškai yra его́, её ir их, ir jie, kaip ir lietuviški, niekada nesikeičia: Э́то маши́на его́ бра́та. Atmink ir tvarką: įprastoje kalboje pirma eina daiktas, o po jo savininkas: дом бра́та, o ne бра́та дом, nors lietuviškai sakai būtent „brolio namas“."
+        ],
+        "examples": [
+          {
+            "id": "a2-gen-of-1",
+            "text": "Это дом брата.",
+            "reading": "Э́то дом бра́та.",
+            "translation": "Tai brolio namas.",
+            "focus": "брата",
+            "distractors": [
+              "брат",
+              "брате",
+              "братом"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-gen-of-2",
+            "text": "Мы живём в центре города.",
+            "reading": "Мы живём в це́нтре го́рода.",
+            "translation": "Gyvename miesto centre.",
+            "focus": "города",
+            "distractors": [
+              "город",
+              "городе",
+              "городу"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-gen-of-3",
+            "text": "Вот чашка чая.",
+            "reading": "Вот ча́шка ча́я.",
+            "translation": "Štai puodelis arbatos.",
+            "focus": "чая",
+            "distractors": [
+              "чай",
+              "чаем",
+              "чае"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-gen-of-4",
+            "text": "Это книга сестры.",
+            "reading": "Э́то кни́га сестры́.",
+            "translation": "Tai sesers knyga.",
+            "focus": "сестры",
+            "distractors": [
+              "сестра",
+              "сестру",
+              "сестрой"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-gen-of-5",
+            "text": "Где машина нашего учителя?",
+            "reading": "Где маши́на на́шего учи́теля?",
+            "translation": "Kur mūsų mokytojo automobilis?",
+            "focus": "нашего учителя",
+            "distractors": [
+              "наш учитель",
+              "нашим учителем",
+              "нашей учителя"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-gen-of-6",
+            "text": "Это окно моей новой комнаты.",
+            "reading": "Э́то окно́ мое́й но́вой ко́мнаты.",
+            "translation": "Tai mano naujo kambario langas.",
+            "focus": "моей новой комнаты",
+            "distractors": [
+              "моя новая комната",
+              "мою новую комнату",
+              "моего нового комнаты"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-gen-of-7",
+            "text": "Это наша машина.",
+            "reading": "Э́то на́ша маши́на.",
+            "translation": "Tai mūsų automobilis.",
+            "focus": "наша",
+            "distractors": [
+              "нашей",
+              "нашего"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 4,
+      "label": "Kilmininkas po prielinksnių",
+      "lesson": {
+        "id": "a2-gen-prepositions",
+        "level": "a2",
+        "title": "Kilmininkas po prielinksnių: у, из, с, от, до, по́сле, без",
+        "summary": "Daug dažnų prielinksnių vartojama su kilmininku: у (pas ką nors), из ir с (iš vietos), от (nuo žmogaus), до (iki), по́сле (po), без (be), о́коло (prie, netoli), для (kam, skirtas kam), напро́тив (priešais). Tik с vartojamas ir su kitu linksniu: с su įnagininku reiškia „su“.",
+        "pattern": [
+          "у бра́та, из Москвы́, с рабо́ты, от ма́мы, до ве́чера",
+          "по́сле уро́ка, без молока́, о́коло шко́лы, для сестры́, напро́тив па́рка",
+          "в шко́лу → из шко́лы, на рабо́ту → с рабо́ты"
+        ],
+        "body": [
+          "Daug trumpų kasdienių prielinksnių visada vartojama su kilmininku, su jau žinomomis galūnėmis (-а/-я, -ы/-и). Dažnai tai sutampa su lietuvių kalba: без молока́ (be pieno), до ве́чера (iki vakaro), по́сле уро́ка (po pamokos), из Москвы́ (iš Maskvos). у reiškia „pas ką nors“ arba „prie, šalia“: Я живу́ у бра́та (Gyvenu pas brolį), Стол стои́т у окна́ (Stalas stovi prie lango). Atkreipk dėmesį: lietuviškai po pas eina galininkas (pas brolį), o rusiškai po у kilmininkas (у бра́та). Tai tas pats у kaip У меня́ есть брат ir У бра́та есть маши́на (Brolis turi automobilį). до reiškia „iki“ arba „prieš“: до ве́чера (iki vakaro), до уро́ка (prieš pamoką), до вокза́ла (iki stoties). по́сле reiškia „po“: по́сле уро́ка. Lietuvių po čia atitinka по́сле, ne rusų по, kuris reiškia ką kita. без reiškia „be“: ко́фе без молока́. о́коло reiškia „netoli, prie“: о́коло шко́лы. для reiškia „kam, skirtas kam“: пода́рок для ма́мы (dovana mamai). напро́тив reiškia „priešais“: Апте́ка напро́тив па́рка. Įvardžiai его́, её ir их (iš он, она́, оно́ ir они́) po šių prielinksnių gauna н-: у него́, у неё, без них, для неё. Kiti įvardžiai н- negauna: у меня́, для тебя́, без нас. Bet kai его́, её ir их reiškia „jo“, „jos“, „jų“, н- niekada nepridedama: у него́ (pas jį), bet у его́ бра́та (pas jo brolį), для её ма́мы (jos mamai).",
+          "Trys prielinksniai reiškia „iš“ ar „nuo“, ir pasirinkti nesunku, jei pagalvoji, kur žmogus buvo. Lietuviškai visur sakai iš (iš mokyklos, iš darbo, iš Maskvos), o rusiškai skiriama. Vietos, su kuriomis vartojamas в, gauna из: в шко́ле → из шко́лы, в Москве́ → из Москвы́. Vietos su на gauna с: на рабо́те → с рабо́ты, на по́чте → с по́чты, на конце́рте → с конце́рта. Taigi из ir с atspindi в ir на. Su žmonėmis vartojamas от, kuris atspindi у: Я был у врача́ → Я иду́ от врача́ (Grįžtu nuo gydytojo); письмо́ от сестры́ (sesers laiškas). Atmink, kad с su kilmininku reiškia „iš“, o с su įnagininku reiškia „su“: с рабо́ты (iš darbo), bet с дру́гом (su draugu). с su kilmininku laike reiškia „nuo“, dažnai kartu su до: Магази́н рабо́тает с утра́ до ве́чера (Parduotuvė dirba nuo ryto iki vakaro).",
+          "Dažniausia klaida: kiekvieną „iš“ versti kaip из. Lietuviams ji ypač būdinga, nes lietuvių iš tinka visur. Paklausk savęs, kur žmogus buvo. Mama buvo на рабо́те, todėl ji grįžta с рабо́ты: Ма́ма идёт с рабо́ты (Mama grįžta iš darbo). Из рабо́ты rusui skamba keistai, lyg žmogus išlįstų iš darbo vidaus. Lygiai taip pat grįžtama с конце́рта, с уро́ка ir с по́чты, bet из шко́лы, из магази́на ir из Москвы́. O kai „vieta“ yra žmogus, netinka nė vienas iš jų: письмо́ от дру́га, niekada из дру́га, nors lietuviškai gali sakyti „laiškas iš draugo“."
+        ],
+        "examples": [
+          {
+            "id": "a2-gen-prepositions-1",
+            "text": "Я живу у брата.",
+            "reading": "Я живу́ у бра́та.",
+            "translation": "Gyvenu pas brolį.",
+            "focus": "у брата",
+            "distractors": [
+              "у брату",
+              "у брат",
+              "в брата"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-gen-prepositions-2",
+            "text": "Анна пьёт кофе без молока.",
+            "reading": "А́нна пьёт ко́фе без молока́.",
+            "translation": "Ana geria kavą be pieno.",
+            "focus": "без молока",
+            "distractors": [
+              "без молоко",
+              "без молоком",
+              "с молока"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-gen-prepositions-3",
+            "text": "После урока мы идём в кафе.",
+            "reading": "По́сле уро́ка мы идём в кафе́.",
+            "translation": "Po pamokos einame į kavinę.",
+            "focus": "После урока",
+            "distractors": [
+              "После урок",
+              "После уроке",
+              "После уроком"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-gen-prepositions-4",
+            "text": "Это подарок для мамы.",
+            "reading": "Э́то пода́рок для ма́мы.",
+            "translation": "Tai dovana mamai.",
+            "focus": "мамы",
+            "distractors": [
+              "мама",
+              "маме",
+              "маму"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-gen-prepositions-5",
+            "text": "Мария из Москвы.",
+            "reading": "Мари́я из Москвы́.",
+            "translation": "Marija iš Maskvos.",
+            "focus": "из Москвы",
+            "distractors": [
+              "с Москвы",
+              "из Москва",
+              "из Москве"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-gen-prepositions-6",
+            "text": "Я получил письмо от сестры.",
+            "reading": "Я получи́л письмо́ от сестры́.",
+            "translation": "Gavau laišką iš sesers.",
+            "focus": "от сестры",
+            "distractors": [
+              "из сестры",
+              "от сестре",
+              "от сестра"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-gen-prepositions-7",
+            "text": "Магазин работает до вечера.",
+            "reading": "Магази́н рабо́тает до ве́чера.",
+            "translation": "Parduotuvė dirba iki vakaro.",
+            "focus": "до вечера",
+            "distractors": [
+              "до вечер",
+              "до вечеру",
+              "до вечером"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-gen-prepositions-8",
+            "text": "Мама идёт с работы.",
+            "reading": "Ма́ма идёт с рабо́ты.",
+            "translation": "Mama grįžta iš darbo.",
+            "focus": "с работы",
+            "distractors": [
+              "из работы",
+              "с работе",
+              "из работе"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "у",
+          "из",
+          "с",
+          "от",
+          "до",
+          "после",
+          "без",
+          "около",
+          "для",
+          "напротив"
+        ]
+      }
+    },
+    {
+      "row": 5,
+      "label": "Daugiskaitos kilmininkas",
+      "lesson": {
+        "id": "a2-gen-plural",
+        "level": "a2",
+        "title": "Daugiskaitos kilmininkas: студе́нтов, друзе́й, книг",
+        "summary": "Daugiskaitos kilmininkas eina po мно́го, ма́ло, ско́лько ir skaičių nuo пять iki два́дцать su skaičiuojamais daiktais (мно́го студе́нтов, ма́ло друзе́й, пять книг) ir po нет, kai jų daugiau nei vienas (нет оши́бок). Galūnės: -ов/-ев, -ей arba jokios.",
+        "pattern": [
+          "-ов/-ев: студе́нт → студе́нтов, музе́й → музе́ев",
+          "-ей (po -ь, ж, ш, ч, щ): ночь → ноче́й, врач → враче́й; netaisyklinga: друг → друзе́й",
+          "be galūnės: кни́га → книг, ме́сто → мест, студе́нтка → студе́нток, оши́бка → оши́бок"
+        ],
+        "body": [
+          "Daugiskaitos kilmininko reikia po мно́го (daug), ма́ло (mažai), ско́лько? (kiek?), po skaičių nuo пять iki два́дцать (пять студе́нтов, де́сять мину́т), po нет, kai turi omenyje daugiau nei vieną (нет оши́бок), ir visur kitur, kur daugiskaitoje reikia kilmininko, pavyzdžiui, po у ar без: Я живу́ у друзе́й. Lietuviams tai pažįstama: daug studentų, kiek minučių, nėra klaidų. Su skaičiais kitaip: po оди́н daiktavardis lieka vardininke (оди́н студе́нт), po два, три ir четы́ре eina vienaskaitos kilmininkas (два студе́нта, три мину́ты), o didesniuose skaičiuose lemia paskutinis žodis (два́дцать оди́н студе́нт, два́дцать пять студе́нтов). Lietuviškai sakai penki studentai, o rusiškai jau пять студе́нтов. Nuo dešimties iki dvidešimties kilmininkas eina abiejose kalbose: dešimt minučių, де́сять мину́т. Kai daiktas vienas, po нет eina vienaskaitos kilmininkas: У меня́ нет бра́та (Neturiu brolio). Galūnė priklauso nuo paskutinės daiktavardžio raidės vienaskaitos vardininke. Dauguma vyriškosios giminės daiktavardžių su priebalsiu gale gauna -ов: студе́нт → студе́нтов, магази́н → магази́нов, дом → домо́в. Daiktavardžiai su -й gauna -ев: музе́й → музе́ев, трамва́й → трамва́ев; po ц kirčiuota galūnė yra -ов, nekirčiuota -ев: оте́ц → отцо́в, ме́сяц → ме́сяцев. Daiktavardžiai su -ь ar ж, ш, ч, щ gale gauna -ей, kad ir kokios giminės būtų: учи́тель → учителе́й, врач → враче́й, каранда́ш → карандаше́й, ночь → ноче́й, пло́щадь → площаде́й. Keli dažni žodžiai netaisyklingi: друг → друзе́й, брат → бра́тьев, ребёнок → дете́й, год → лет (ско́лько лет?). „Daug žmonių“ yra мно́го люде́й, bet skaičiuojant žmones paprastai sakoma челове́к: пять челове́к, Ско́лько челове́к в гру́ппе? O раз (kartas) neturi galūnės: пять раз, мно́го раз.",
+          "Moteriškosios giminės daiktavardžiai su -а ir bevardės giminės su -о tiesiog netenka galūnės, todėl daugiskaitos kilmininkas neturi jokios galūnės: кни́га → книг, ко́мната → ко́мнат, ме́сто → мест, сло́во → слов. Kartais tarp paskutinių dviejų priebalsių įterpiama -о- arba -е-. Dažniausiai taip būna su daiktavardžiais, kurie baigiasi -ка (студе́нтка → студе́нток, оши́бка → оши́бок, ру́чка → ру́чек, де́вушка → де́вушек), ir keliais kitais: сестра́ → сестёр (su ё), окно́ → о́кон, письмо́ → пи́сем. Daug žodžių tiesiog baigiasi dviem priebalsiais: ме́сто → мест, ка́рта → карт. Daiktavardžiai su -я po priebalsio paprastai išlaiko minkštumą su ь: неде́ля → неде́ль (bet пе́сня → пе́сен). Giminystės žodžiai дя́дя ir тётя gauna -ей: дя́дя → дя́дей, тётя → тётей (ta pati forma kaip vienaskaitos įnagininkas). Daiktavardžiai su -ия ir -ие baigiasi -ий: экску́рсия → экску́рсий, зда́ние → зда́ний. Du dažni bevardės giminės daiktavardžiai su -е, мо́ре ir по́ле, gauna -ей: мо́ре → море́й, по́ле → поле́й. Įsiklausyk į kirčio pokyčius, daugiskaitoje jie dažni: окно́, bet о́кон, письмо́, bet пи́сем.",
+          "Kartais besimokantieji po мно́го viskam vartoja daugiskaitos kilmininką, bet jis skirtas tik skaičiuojamiems daiktams. Neskaičiuojami, kaip молоко́, вода́ ar суп, lieka vienaskaitos kilmininke: мно́го молока́ (daug pieno), ма́ло воды́ (mažai vandens), bet мно́го книг, ма́ло друзе́й. Čia lietuvių kalba visai tokia pati: daug pieno, bet daug knygų. Paklausk savęs, ar galėtum pasakyti „dvi“: dvi knygos, taip, todėl книг; du pienai, ne, todėl молока́. Ско́лько veikia taip pat: Ско́лько молока́?, bet Ско́лько студе́нтов? Atkreipk dėmesį į де́ньги (pinigai): rusų kalboje šis žodis turi tik daugiskaitą, todėl мно́го де́нег, lygiai kaip lietuviškai daug pinigų."
+        ],
+        "examples": [
+          {
+            "id": "a2-gen-plural-1",
+            "text": "В нашем городе много музеев.",
+            "reading": "В на́шем го́роде мно́го музе́ев.",
+            "translation": "Mūsų mieste daug muziejų.",
+            "focus": "музеев",
+            "distractors": [
+              "музеи",
+              "музей",
+              "музеям"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-gen-plural-2",
+            "text": "Сколько студентов в группе?",
+            "reading": "Ско́лько студе́нтов в гру́ппе?",
+            "translation": "Kiek studentų grupėje?",
+            "focus": "студентов",
+            "distractors": [
+              "студенты",
+              "студента",
+              "студентах"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-gen-plural-3",
+            "text": "У меня мало друзей.",
+            "reading": "У меня́ ма́ло друзе́й.",
+            "translation": "Turiu mažai draugų.",
+            "focus": "друзей",
+            "distractors": [
+              "друзья",
+              "друга",
+              "друзьях"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-gen-plural-4",
+            "text": "На полке много книг.",
+            "reading": "На по́лке мно́го книг.",
+            "translation": "Lentynoje daug knygų.",
+            "focus": "книг",
+            "distractors": [
+              "книги",
+              "книга",
+              "книгах"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-gen-plural-5",
+            "text": "В тесте нет ошибок.",
+            "reading": "В те́сте нет оши́бок.",
+            "translation": "Teste nėra klaidų.",
+            "focus": "ошибок",
+            "distractors": [
+              "ошибка",
+              "ошибкам",
+              "ошибками"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-gen-plural-6",
+            "text": "Сколько у вас комнат?",
+            "reading": "Ско́лько у вас ко́мнат?",
+            "translation": "Kiek kambarių turite?",
+            "focus": "комнат",
+            "distractors": [
+              "комнаты",
+              "комната",
+              "комнатах"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-gen-plural-7",
+            "text": "На улице много людей.",
+            "reading": "На у́лице мно́го люде́й.",
+            "translation": "Gatvėje daug žmonių.",
+            "focus": "людей",
+            "distractors": [
+              "люди",
+              "людям",
+              "людях"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-gen-plural-8",
+            "text": "В холодильнике много молока.",
+            "reading": "В холоди́льнике мно́го молока́.",
+            "translation": "Šaldytuve daug pieno.",
+            "focus": "молока",
+            "distractors": [
+              "молоко",
+              "молоку",
+              "молоком"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 6,
+      "label": "Skaičiai, сколько ir много su tinkamu linksniu",
+      "lesson": {
+        "id": "a2-quantity",
+        "level": "a2",
+        "title": "Kiekis: оди́н стол, два стола́, пять столо́в; мно́го книг",
+        "summary": "Po skaičiaus daiktavardžio linksnį lemia paskutinis skaičiaus žodis: po 1 daiktavardis vienaskaitoje, o оди́н derinamas su juo, po 2–4 eina vienaskaitos kilmininkas, po 5–20 daugiskaitos kilmininkas. Ско́лько, мно́го, ма́ло ir не́сколько taip pat reikalauja kilmininko.",
+        "pattern": [
+          "1 (21, 31…) + vienaskaita, оди́н derinamas: оди́н биле́т, одна́ кни́га (papildinys: одну́ кни́гу)",
+          "2–4 (22, 33…) + vns. kilmininkas: два биле́та, три кни́ги; 5–20 (25–30, 35…) + dgs. kilmininkas: пять биле́тов",
+          "мно́го, ма́ло, ско́лько, не́сколько + dgs. kilm.: мно́го книг; nesk. daiktai (ne не́сколько): vns. kilm., ма́ло вре́мени"
+        ],
+        "body": [
+          "Rusų kalboje skaičius lemia po jo einančio daiktavardžio linksnį, kaip ir lietuvių, tik taisyklės kitos. Po оди́н (одна́, одно́) daiktavardis, kai jis yra veiksnys, būna vienaskaitos vardininke, o оди́н derinamas su juo kaip būdvardis: оди́н брат, одна́ сестра́, одно́ окно́. Po два (su moteriškąja gimine две), три ir четы́ре vartojamas vienaskaitos kilmininkas: два бра́та, две сестры́, четы́ре биле́та. Nuo пять iki два́дцать vartojamas daugiskaitos kilmininkas: пять бра́тьев, шесть сестёр, де́сять о́кон, двена́дцать биле́тов. Lietuviškai nuo dviejų iki devynių sakai daugiskaitos vardininką (du broliai, penki bilietai), o daugiskaitos kilmininką tik nuo dešimties (dešimt bilietų). Rusiškai kilmininkas prasideda jau nuo два, o nuo пять jis daugiskaitos. Šios taisyklės galioja veiksniui ir, nuo 2, papildiniui (Я купи́л три биле́та, Я ви́жу пять бра́тьев); kitaip yra tik su žmonėmis ir gyvūnais po 2–4 (žr. toliau). Po оди́н (taip pat 21, 31…) daiktavardis eina tuo linksniu, kurio reikia sakiniui, o оди́н derinamas su juo: Я купи́л одну́ кни́гу. Po prielinksnių ir kai papildinys po 2–4 yra žmonės ar gyvūnai (Я ви́жу двух бра́тьев, двух ко́шек), skaičius ir daiktavardis keičiasi kitaip; tai išmoksi vėliau.",
+          "Didesniuose skaičiuose svarbus tik paskutinis žodis, kaip ir lietuviškai (dvidešimt vienas mokinys). Два́дцать оди́н год baigiasi оди́н, todėl год lieka vardininke. Два́дцать два го́да baigiasi два, todėl reikia vienaskaitos kilmininko. Два́дцать пять лет baigiasi пять, todėl reikia daugiskaitos kilmininko. Atkreipk dėmesį, kad год turi ypatingą daugiskaitos kilmininką лет. Skaičiai, kurie baigiasi 0 (три́дцать, со́рок, сто…), taip pat reikalauja daugiskaitos kilmininko: со́рок лет, сто рубле́й. Skaičiai nuo оди́ннадцать iki четы́рнадцать nelaikomi besibaigiančiais 1–4: visi skaičiai nuo 11 iki 19 reikalauja daugiskaitos kilmininko, kaip пять, ir čia lietuvių kalba sutampa (vienuolika stalų): оди́ннадцать лет, четы́рнадцать столо́в. Žodžiai ско́лько (kiek), мно́го (daug), ма́ло (mažai) ir не́сколько (keli, kelios) taip pat reikalauja daugiskaitos kilmininko: мно́го книг, ма́ло друзе́й, не́сколько дней. Atkreipk dėmesį: lietuviškai sakai keli žodžiai (vardininkas), o rusiškai не́сколько слов. Su neskaičiuojamais daiktais, kaip laikas, vanduo ar pienas, vartok vienaskaitos kilmininką: мно́го вре́мени, ма́ло воды́, мно́го молока́. Не́сколько vartojamas tik su skaičiuojamais daiktais; „truputis vandens“ yra немно́го воды́. Де́ньги (pinigai) neturi vienaskaitos, todėl reikalauja daugiskaitos kilmininko: ско́лько де́нег, ма́ло де́нег. Челове́к taip pat ypatingas: po skaičių, kurie reikalauja daugiskaitos kilmininko (пять, де́сять, два́дцать пять…), sakoma челове́к, ne люде́й (пять челове́к); po 2–4 forma taisyklinga (два челове́ка); bet po мно́го ir ма́ло sakoma люде́й (мно́го люде́й). Po ско́лько ir не́сколько galimos abi formos.",
+          "Lietuviams čia lengva suklysti, nes po du, trys, keturi lietuviškai eina daugiskaitos vardininkas (trys bilietai). Rusiškai po два, три ir четы́ре eina vienaskaitos kilmininkas. Daugelio moteriškosios giminės daiktavardžių jis atrodo kaip daugiskaita (три кни́ги), nors kirtis gali skirtis: две сестры́, bet daugiskaita сёстры. Daugumos vyriškosios giminės daiktavardžių jis nepanašus į daugiskaitą: trys bilietai yra три биле́та, ne три биле́ты ir ne три биле́тов. (Kai kurių daiktavardžių skiriasi tik kirtis: два до́ма, bet daugiskaita дома́; два окна́, bet daugiskaita о́кна.) Kontrastinis pavyzdys Я купи́л три биле́та rodo būtent tai. Antra dažna klaida: po мно́го palikti daugiskaitos vardininką. Sakyk мно́го друзе́й, ne мно́го друзья́."
+        ],
+        "examples": [
+          {
+            "id": "a2-quantity-1",
+            "text": "В классе двадцать один ученик.",
+            "reading": "В кла́ссе два́дцать оди́н учени́к.",
+            "translation": "Klasėje dvidešimt vienas mokinys.",
+            "focus": "ученик",
+            "distractors": [
+              "ученика",
+              "учеников"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-quantity-2",
+            "text": "В нашем доме двадцать две квартиры.",
+            "reading": "В на́шем до́ме два́дцать две кварти́ры.",
+            "translation": "Mūsų name dvidešimt du butai.",
+            "focus": "квартиры",
+            "distractors": [
+              "квартира",
+              "квартир"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-quantity-3",
+            "text": "Я купил три билета.",
+            "reading": "Я купи́л три биле́та.",
+            "translation": "Nusipirkau tris bilietus.",
+            "focus": "билета",
+            "distractors": [
+              "билетов",
+              "билеты",
+              "билет"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-quantity-4",
+            "text": "Анна жила в Москве пять лет.",
+            "reading": "А́нна жила́ в Москве́ пять лет.",
+            "translation": "Ana penkerius metus gyveno Maskvoje.",
+            "focus": "лет",
+            "distractors": [
+              "года",
+              "год"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-quantity-5",
+            "text": "В этом городе много музеев.",
+            "reading": "В э́том го́роде мно́го музе́ев.",
+            "translation": "Šiame mieste daug muziejų.",
+            "focus": "музеев",
+            "distractors": [
+              "музеи",
+              "музей",
+              "музея"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-quantity-6",
+            "text": "У нас мало времени.",
+            "reading": "У нас ма́ло вре́мени.",
+            "translation": "Turime mažai laiko.",
+            "focus": "времени",
+            "distractors": [
+              "время",
+              "времена"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-quantity-7",
+            "text": "Я знаю несколько слов.",
+            "reading": "Я зна́ю не́сколько слов.",
+            "translation": "Žinau kelis žodžius.",
+            "focus": "слов",
+            "distractors": [
+              "слова",
+              "слово"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-quantity-8",
+            "text": "Сколько у тебя сегодня уроков?",
+            "reading": "Ско́лько у тебя́ сего́дня уро́ков?",
+            "translation": "Kiek šiandien turi pamokų?",
+            "focus": "уроков",
+            "distractors": [
+              "урок",
+              "урока",
+              "уроки"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "сколько",
+          "много",
+          "мало",
+          "несколько"
+        ]
+      }
+    },
+    {
+      "row": 7,
+      "label": "Naudininkas: kam",
+      "lesson": {
+        "id": "a2-dative-to",
+        "level": "a2",
+        "title": "Naudininkas: kam (звоню́ ма́ме, иду́ к врачу́)",
+        "summary": "Naudininkas atsako į klausimą кому́? (kam?). Jį vartoji asmeniui, kuris ką nors gauna, kuriam skambini, padedi ar rašai, ir po к, kai eini pas ką nors.",
+        "pattern": [
+          "-у/-ю (vyr., bevard. g.): бра́ту, учи́телю, окну́; -е (-а/-я): ма́ме, па́пе; -и (-ия, mot. g. -ь): Мари́и, две́ри",
+          "дать, сказа́ть, писа́ть, звони́ть, помога́ть + naudininkas (кому́?): звоню́ ма́ме, помога́ю бра́ту",
+          "к + naudininkas (pas žmogų): иду́ к врачу́, иду́ к ба́бушке"
+        ],
+        "body": [
+          "Naudininkas atsako į klausimą кому́? (kam?), o kalbant apie daiktus чему́? Vyriškosios giminės daiktavardžiai gauna -ю, jei baigiasi -ь ar -й, ir -у po bet kurio kito priebalsio, taip pat po ж, ч, ш ir щ: брат virsta бра́ту, врач virsta врачу́, учи́тель virsta учи́телю, Андре́й virsta Андре́ю. Atkreipk dėmesį į daiktavardžius, kurie netenka balsio: оте́ц virsta отцу́. Daiktavardžiai su -ия ir moteriškosios giminės daiktavardžiai su -ь gauna -и: Мари́я virsta Мари́и, дверь virsta две́ри. Visi kiti moteriškosios ir vyriškosios giminės daiktavardžiai su -а ar -я gauna -е: ма́ма virsta ма́ме, сестра́ virsta сестре́, Та́ня virsta Та́не, па́па virsta па́пе, де́душка virsta де́душке. Bevardės giminės daiktavardžiai su -о gauna -у, o su -е gauna -ю: окно́ virsta окну́, мо́ре virsta мо́рю, зда́ние virsta зда́нию. Po ц rašoma -у: со́лнце virsta со́лнцу. Bevardės giminės daiktavardžiai su -мя kitokie: и́мя virsta и́мени, вре́мя virsta вре́мени. мать (ма́тери) ir дочь (до́чери) išmok atskirai. Daugiskaitoje galūnė yra -ам arba -ям: друзья́м, роди́телям. Naudininko įvardžiai: мне, тебе́, ему́, ей, нам, вам, им: Я звоню́ ей ка́ждый день.",
+          "Naudininku žymimas asmuo, kuris ką nors gauna, kaip ir lietuvių kalboje: Я дал кни́гу А́нне (Daviau knygą Anai). Taip pat su сказа́ть (pasakyti), писа́ть (rašyti), покупа́ть (pirkti; tas, kam perki, eina naudininku) ir дари́ть (dovanoti). Du kasdieniai veiksmažodžiai, звони́ть (skambinti) ir помога́ть (padėti), irgi reikalauja naudininko, ne galininko, ir čia lietuvių kalba sutampa: skambinu mamai, padedu broliui. Atkreipk dėmesį į žodžio звони́ть kirtį: звоню́, звони́шь, звони́т, звоня́т. Taigi sakai Я звоню́ ма́ме (Skambinu mamai) ir Она́ помога́ет бра́ту (Ji padeda broliui).",
+          "Prielinksnis к taip pat reikalauja naudininko. Su asmeniu jis reiškia eiti pas jį: иду́ к врачу́ (einu pas gydytoją), иду́ к дру́гу (einu pas draugą). Tai ir yra kontrastinio pavyzdžio spąstai. Lietuviškai po pas eina galininkas, todėl kyla pagunda sakyti к ба́бушку; rusiškai reikia naudininko: к ба́бушке. Į vietas einama su в arba на ir galininku (иду́ в шко́лу, иду́ на рабо́ту), bet eidamas pas žmogų niekada nevartok в ar на: vartok к su naudininku. Taigi Ве́чером я иду́ к ба́бушке yra teisinga, o „в ба́бушку“ ar „на ба́бушку“ klaidinga. Su įvardžiais к prieš мне virsta ко, o ему́, ей, им gauna н-: ко мне, к тебе́, к нему́, к ней, к нам, к вам, к ним (Приходи́ ко мне!)."
+        ],
+        "examples": [
+          {
+            "id": "a2-dative-to-1",
+            "text": "Я звоню маме каждый день.",
+            "reading": "Я звоню́ ма́ме ка́ждый день.",
+            "translation": "Kasdien skambinu mamai.",
+            "focus": "маме",
+            "distractors": [
+              "маму",
+              "мама",
+              "мамой"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-to-2",
+            "text": "Ольга помогает брату.",
+            "reading": "О́льга помога́ет бра́ту.",
+            "translation": "Olga padeda broliui.",
+            "focus": "брату",
+            "distractors": [
+              "брата",
+              "брат",
+              "братом"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-to-3",
+            "text": "Я пишу Марии письмо.",
+            "reading": "Я пишу́ Мари́и письмо́.",
+            "translation": "Rašau Marijai laišką.",
+            "focus": "Марии",
+            "distractors": [
+              "Марию",
+              "Мария",
+              "Марие"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-to-4",
+            "text": "Иван подарил сестре цветы.",
+            "reading": "Ива́н подари́л сестре́ цветы́.",
+            "translation": "Ivanas padovanojo seseriai gėlių.",
+            "focus": "сестре",
+            "distractors": [
+              "сестру",
+              "сестра",
+              "сестры"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-to-5",
+            "text": "Иногда мы звоним учителю.",
+            "reading": "Иногда́ мы звони́м учи́телю.",
+            "translation": "Kartais paskambiname mokytojui.",
+            "focus": "учителю",
+            "distractors": [
+              "учителя",
+              "учитель",
+              "учителе"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-to-6",
+            "text": "Что ты сказал другу?",
+            "reading": "Что ты сказа́л дру́гу?",
+            "translation": "Ką pasakei draugui?",
+            "focus": "другу",
+            "distractors": [
+              "друга",
+              "другом"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-to-7",
+            "text": "Вечером я иду к бабушке.",
+            "reading": "Ве́чером я иду́ к ба́бушке.",
+            "translation": "Šį vakarą einu pas močiutę.",
+            "focus": "к бабушке",
+            "distractors": [
+              "в бабушку",
+              "на бабушку",
+              "к бабушку"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-to-8",
+            "text": "Мы купили папе новый телефон.",
+            "reading": "Мы купи́ли па́пе но́вый телефо́н.",
+            "translation": "Nupirkome tėčiui naują telefoną.",
+            "focus": "папе",
+            "distractors": [
+              "папу",
+              "папа",
+              "папы"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 8,
+      "label": "Naudininkas jausenai ir amžiui",
+      "lesson": {
+        "id": "a2-dative-feel",
+        "level": "a2",
+        "title": "Naudininkas jausenai, amžiui ir poreikiui: мне хо́лодно, мне два́дцать лет, мне ну́жен слова́рь",
+        "summary": "Su žodžiais, kurie baigiasi -о, kaip хо́лодно ir ску́чно, jaučiantis asmuo eina naudininku, be я ar он: мне хо́лодно (man šalta), ему́ ску́чно (jam nuobodu), kaip ir lietuviškai. Amžius (мне два́дцать лет) ir poreikis (мне на́до, мне ну́жен) taip pat reikalauja naudininko.",
+        "pattern": [
+          "naudininkas + žodis su -о: мне хо́лодно, ему́ ску́чно, нам интере́сно",
+          "naudininkas + skaičius + год / го́да / лет: мне два́дцать лет, бра́ту три го́да",
+          "naudininkas + ну́жен / нужна́ / ну́жно / нужны́ + vardininkas: мне нужна́ ру́чка"
+        ],
+        "body": [
+          "Čia rusų kalba labai panaši į lietuvių. Jaučiantis asmuo eina naudininku, o pati jausena yra žodis su -о, panašus į lietuvių bevardės giminės būdvardžius (man šalta, jam nuobodu): Мне хо́лодно. Ему́ ску́чно. Нам интере́сно. Veiksnio nėra, o esamajame laike nėra ir „būti“. Naudingi žodžiai: хо́лодно (šalta), жа́рко (karšta), тепло́ (šilta), ску́чно (nuobodu), ве́село (linksma), гру́стно (liūdna), интере́сно (įdomu), тру́дно (sunku), легко́ (lengva). Be asmens tie patys žodžiai apibūdina orą ar vietą: На у́лице хо́лодно. Здесь ти́хо и тепло́. Galima pridėti bendratį (veiksmažodžio pradinę formą), kad pasakytum, ką sunku, lengva ar įdomu daryti: Мне тру́дно говори́ть по-ру́сски. Ива́ну интере́сно чита́ть о Москве́. Naudininko įvardžiai yra мне, тебе́, ему́, ей, нам, вам, им; su daiktavardžiu vartok naudininko galūnę: Ма́ме хо́лодно, Ива́ну ску́чно. Būtajam laikui pridėk бы́ло, būsimajam бу́дет: Мне бы́ло ве́село. Вам бу́дет интере́сно. Su šiais -о žodžiais visada бы́ло, net kalbant apie moterį: Ей бы́ло ве́село, ne Ей была́ ве́село.",
+          "Amžius sakomas taip pat kaip lietuviškai (man dvidešimt metų): asmuo eina naudininku, o po skaičiaus eina год, го́да arba лет, kaip pamokoje apie skaičius: Мне два́дцать лет. Бра́ту три го́да. Ба́бушке во́семьдесят оди́н год. Klausiama Ско́лько тебе́ лет? (Kiek tau metų?). На́до ir ну́жно (reikia) taip pat vartojami su naudininku ir bendratimi: Мне на́до рабо́тать. Тебе́ ну́жно отдохну́ть. Su bendratimi на́до ir ну́жно niekada nesikeičia; būtajam laikui pridėk бы́ло, būsimajam бу́дет: Мне на́до бы́ло рабо́тать. Мне ну́жно бу́дет рабо́тать. Kai reikia daikto, o ne veiksmo, vartok ну́жен, нужна́, ну́жно arba нужны́. Čia skiriasi nuo lietuvių: lietuviškai sakai man reikia žodyno (kilmininkas), o rusiškai daiktas yra vardininke, ir ну́жен derinamas su juo, ne su asmeniu: Мне ну́жен слова́рь. Мне нужна́ ру́чка. Мне ну́жно пальто́. Мне нужны́ де́ньги. Atkreipk dėmesį, kad ну́жно vartojamas abiem atvejais: Мне ну́жно рабо́тать (Man reikia dirbti) ir Мне ну́жно пальто́ (Man reikia palto). Būtajame laike ir ну́жен, ir veiksmažodis derinami su daiktu: Мне ну́жен был слова́рь. Мне нужна́ была́ ру́чка. Мне ну́жно бы́ло пальто́. Мне нужны́ бы́ли де́ньги.",
+          "Dažna klaida: pradėti sakinį nuo я. Я холо́дный (atkreipk dėmesį į kirtį: хо́лодно, bet холо́дный) reiškia, kad tavo kūnas šaltas, kai kas nors jį paliečia, arba kad esi šaltas žmogus, o Я ску́чный reiškia, kad esi nuobodus žmogus. Lietuviškai irgi skiriasi „man nuobodu“ ir „aš nuobodus“, todėl ši logika tau pažįstama. Norėdamas pasakyti, kaip jautiesi dabar, su šiais -о žodžiais vartok naudininką. (Kai kurios jausenos nėra -о žodžiai ir lieka su я: я рад, я уста́л, я бо́лен.) Kontrastinis pavyzdys Мне ску́чно на э́том уро́ке reiškia „Man nuobodu per šią pamoką“; su я vietoj мне sakinys klaidingas. Tas pats su amžiumi: sakyk Мне два́дцать лет, niekada „Я два́дцать лет“. O Я ну́жен reiškia „aš esu reikalingas“, ne „man reikia“: „man reikia žodyno“ yra Мне ну́жен слова́рь."
+        ],
+        "examples": [
+          {
+            "id": "a2-dative-feel-1",
+            "text": "Мне холодно в этой комнате.",
+            "reading": "Мне хо́лодно в э́той ко́мнате.",
+            "translation": "Man šalta šiame kambaryje.",
+            "focus": "холодно",
+            "distractors": [
+              "холодный",
+              "холодная"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-feel-2",
+            "text": "Ивану интересно читать о Москве.",
+            "reading": "Ива́ну интере́сно чита́ть о Москве́.",
+            "translation": "Ivanui įdomu skaityti apie Maskvą.",
+            "focus": "Ивану",
+            "distractors": [
+              "Иван",
+              "Иваном"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-feel-3",
+            "text": "Моей сестре пять лет.",
+            "reading": "Мое́й сестре́ пять лет.",
+            "translation": "Mano seseriai penkeri metai.",
+            "focus": "сестре",
+            "distractors": [
+              "сестра",
+              "сестру",
+              "сестры"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-feel-4",
+            "text": "Мне нужна новая сумка.",
+            "reading": "Мне нужна́ но́вая су́мка.",
+            "translation": "Man reikia naujos rankinės.",
+            "focus": "нужна",
+            "distractors": [
+              "нужен",
+              "нужно",
+              "нужны"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-feel-5",
+            "text": "Нам нужны билеты на поезд.",
+            "reading": "Нам нужны́ биле́ты на по́езд.",
+            "translation": "Mums reikia traukinio bilietų.",
+            "focus": "нужны",
+            "distractors": [
+              "нужен",
+              "нужна"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-feel-6",
+            "text": "Тебе надо отдохнуть.",
+            "reading": "Тебе́ на́до отдохну́ть.",
+            "translation": "Tau reikia pailsėti.",
+            "focus": "Тебе",
+            "distractors": [
+              "Ты",
+              "Тебя"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-feel-7",
+            "text": "Мне скучно на этом уроке.",
+            "reading": "Мне ску́чно на э́том уро́ке.",
+            "translation": "Man nuobodu per šią pamoką.",
+            "focus": "Мне",
+            "distractors": [
+              "Я",
+              "Меня"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-feel-8",
+            "text": "Мне нужно купить хлеб.",
+            "reading": "Мне ну́жно купи́ть хлеб.",
+            "translation": "Man reikia nupirkti duonos.",
+            "focus": "нужно",
+            "distractors": [
+              "нужен",
+              "нужна",
+              "нужны"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "надо",
+          "нужно",
+          "нужен"
+        ]
+      }
+    },
+    {
+      "row": 9,
+      "label": "по + naudininkas",
+      "lesson": {
+        "id": "a2-po",
+        "level": "a2",
+        "title": "по + naudininkas: по у́лице, по телефо́ну, по суббо́там",
+        "summary": "Šioje pamokoje prielinksnis по vartojamas su naudininku. Jis rodo, kur judama (по у́лице), kokiu būdu bendraujama (по телефо́ну), kas vyksta reguliariai (по суббо́там, kiekvieną šeštadienį) ir egzamino ar vadovėlio dalyką (экза́мен по исто́рии).",
+        "pattern": [
+          "по + naudininkas (judėjimas po vietą): по у́лице, по го́роду, по па́рку",
+          "по + naudininkas (ryšio priemonė): по телефо́ну, по электро́нной по́чте, по ра́дио (ра́дио nekaitomas), по телеви́зору",
+          "по + dgs. naudininkas (kas kartą): по суббо́там, по утра́м; dalykas: экза́мен по исто́рии"
+        ],
+        "body": [
+          "Visose keturiose šios pamokos reikšmėse по vartojamas su naudininku (кому́? чему́?). Rusų по ir lietuvių po skamba vienodai, ir pirmoji reikšmė panaši, tik linksnis kitas: lietuviškai vaikščioti po parką (galininkas), rusiškai Мы гуля́ем по па́рку (naudininkas). Ši pirmoji reikšmė yra judėjimas paviršiumi ar po vietovę, dažnai be vieno tikslo: Мы гуля́ем по па́рку (Vaikštome po parką). Маши́на е́дет по у́лице (Automobilis važiuoja gatve). Тури́сты хо́дят по го́роду (Turistai vaikšto po miestą). (Kai vieta kertama kiaurai, iš vienos pusės į kitą, rusiškai sakoma че́рез: че́рез парк, per parką.) Prisimink naudininko galūnes: по па́рку, по у́лице, по пло́щади. Ir nepainiok: lietuvių po su kilmininku (po pamokos) rusiškai yra по́сле.",
+          "Antra, по nurodo ryšio priemonę: говори́ть по телефо́ну (kalbėti telefonu), смотре́ть фильм по телеви́зору (žiūrėti filmą per televizorių), слу́шать но́вости по ра́дио (klausytis žinių per radiją), отпра́вить письмо́ по электро́нной по́чте (išsiųsti laišką el. paštu). Lietuviškai čia dažnai vartojamas įnagininkas (telefonu, el. paštu) arba per, o rusiškai visur по. Trečia, по su savaitės dienomis ar paros dalimis daugiskaitos naudininke reiškia, kad kas nors vyksta reguliariai: по суббо́там (šeštadieniais, kiekvieną šeštadienį), по утра́м (rytais), по вечера́м (vakarais). Lietuviškai tam vartojamas daugiskaitos įnagininkas be prielinksnio (šeštadieniais), o rusiškai по su naudininku. Ketvirta, по nurodo egzamino, knygos ar namų darbų dalyką: экза́мен по исто́рии, уче́бник по фи́зике, дома́шнее зада́ние по ру́сскому языку́ (lietuviškai istorijos egzaminas, fizikos vadovėlis). (Mokyklos pamokai rusai paprastai sako уро́к ру́сского языка́.)",
+          "Spąstai: reguliarios dienos. В суббо́ту (в + vienaskaitos galininkas) paprastai reiškia vieną konkretų šeštadienį, šį šeštadienį: В суббо́ту я иду́ в кино́. Su įpročio veiksmažodžiu, kaip хожу́, в суббо́ту gali reikšti ir kiekvieną šeštadienį, bet по суббо́там (по + daugiskaitos naudininkas) įprotį parodo aiškiai: По суббо́там я хожу́ в бассе́йн. Kontrastiniame pavyzdyje reikia daugiskaitos naudininko суббо́там, ne vienaskaitos. Taip pat nepainiok по у́лице (judėti gatve) su на у́лице (būti lauke): Де́ти игра́ют на у́лице, bet Мы идём по у́лице. Dar vieni spąstai: konstrukcijoje с … по … (nuo … iki …) su dienomis ir datomis по vartojamas su galininku ir reiškia „iki imtinai“: с понеде́льника по пя́тницу (nuo pirmadienio iki penktadienio), с пе́рвого по пя́тое ма́я (nuo gegužės 1 iki 5 dienos). Nepainiok по пя́тницу su по пя́тницам (penktadieniais)."
+        ],
+        "examples": [
+          {
+            "id": "a2-po-1",
+            "text": "Вечером мы гуляем по парку.",
+            "reading": "Ве́чером мы гуля́ем по па́рку.",
+            "translation": "Vakare vaikštome po parką.",
+            "focus": "парку",
+            "distractors": [
+              "парк",
+              "парке",
+              "парка"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-po-2",
+            "text": "Мама говорит по телефону.",
+            "reading": "Ма́ма говори́т по телефо́ну.",
+            "translation": "Mama kalba telefonu.",
+            "focus": "телефону",
+            "distractors": [
+              "телефон",
+              "телефоне",
+              "телефоном"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-po-3",
+            "text": "Мы часто смотрим футбол по телевизору.",
+            "reading": "Мы ча́сто смо́трим футбо́л по телеви́зору.",
+            "translation": "Dažnai žiūrime futbolą per televizorių.",
+            "focus": "телевизору",
+            "distractors": [
+              "телевизор",
+              "телевизоре",
+              "телевизором"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-po-4",
+            "text": "По субботам я хожу в бассейн.",
+            "reading": "По суббо́там я хожу́ в бассе́йн.",
+            "translation": "Šeštadieniais einu į baseiną.",
+            "focus": "субботам",
+            "distractors": [
+              "субботе",
+              "субботах",
+              "суббота",
+              "субботами"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-po-5",
+            "text": "Завтра у нас экзамен по истории.",
+            "reading": "За́втра у нас экза́мен по исто́рии.",
+            "translation": "Rytoj turime istorijos egzaminą.",
+            "focus": "истории",
+            "distractors": [
+              "историю",
+              "история",
+              "историей"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-po-6",
+            "text": "Мы долго ходили по городу.",
+            "reading": "Мы до́лго ходи́ли по го́роду.",
+            "translation": "Ilgai vaikščiojome po miestą.",
+            "focus": "городу",
+            "distractors": [
+              "город",
+              "городе",
+              "города"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "по"
+        ]
+      }
+    },
+    {
+      "row": 10,
+      "label": "Įnagininkas: kas esi, ką dirbi",
+      "lesson": {
+        "id": "a2-instr-role",
+        "level": "a2",
+        "title": "Įnagininkas vaidmeniui: рабо́тать врачо́м, стать инжене́ром",
+        "summary": "Po рабо́тать, стать ir быть (būtajame ir būsimajame laike bei bendratyje) profesija ar vaidmuo eina įnagininku: Он стал инжене́ром. Veiksmažodžiai занима́ться ir интересова́ться taip pat reikalauja įnagininko, kaip lietuviškai domėtis muzika.",
+        "pattern": [
+          "рабо́тать + įnagininkas: Он рабо́тает врачо́м.",
+          "был / была́ / бу́дет / быть / стал + įnagininkas: Она́ ста́ла учи́тельницей.",
+          "занима́ться спо́ртом, интересова́ться му́зыкой"
+        ],
+        "body": [
+          "Įnagininką jau žinai iš с (su): с дру́гом, с ма́мой. Tos pačios galūnės atsako į klausimus кем? ir чем?, t. y. кто? (kas? apie asmenį) ir что? (kas? apie daiktą) įnagininko formas: Кем он рабо́тает? reiškia „Koks jo darbas?“, o Чем ты занима́ешься? reiškia „Kuo užsiimi?“ (darbe ar laisvalaikiu). Vyriškosios ir bevardės giminės daiktavardžiai gauna -ом: инжене́р → инжене́ром, врач → врачо́м. Po minkšto priebalsio ar й jie gauna -ем, o kai galūnė kirčiuota, -ём: учи́тель → учи́телем, секрета́рь → секретарём. Po ж, ш, ч, щ, ц jie taip pat gauna -ем, kai galūnė nekirčiuota: муж → му́жем (bet врачо́м, nes ten galūnė kirčiuota). Moteriškosios giminės daiktavardžiai su -а gauna -ой: студе́нтка → студе́нткой, медсестра́ → медсестро́й. Vyriškosios giminės daiktavardžiai su -а, kaip па́па ir мужчи́на, irgi gauna -ой: па́пой. Daiktavardžiai su -я gauna -ей (неде́ля → неде́лей), o kai galūnė kirčiuota, -ёй (семья́ → семьёй). Daiktavardžiai su -а po ж, ш, ч, щ, ц taip pat gauna -ей, kai galūnė nekirčiuota: учи́тельница → учи́тельницей, да́ча → да́чей. Moteriškosios giminės daiktavardžiai su minkštuoju ženklu gauna -ью: тетра́дь → тетра́дью; мать ir дочь dar prideda -ер-: ма́терью, до́черью. Būdvardis prieš daiktavardį gauna -ым (vyriškoji ir bevardė giminė) arba -ой (moteriškoji): но́вым врачо́м, но́вой медсестро́й. Rašybos taisyklės kai kurias galūnes keičia: po к, г, х, ж, ш, ч, щ vyriškosios ir bevardės giminės galūnė yra -им (ру́сским, хоро́шим врачо́м), o po ж, ш, ч, щ nekirčiuota moteriškosios giminės galūnė yra -ей (хоро́шей медсестро́й). Minkštieji būdvardžiai, kaip после́дний, taip pat gauna -им ir -ей: после́дним, после́дней.",
+          "Lietuviams dalis šių atvejų pažįstama: tapti gydytoja, domėtis muzika. Bet su būti lietuvių bendrinė kalba vartoja vardininką (buvau studentė, bus mokytojas), o „dirbti inžinieriumi“ bendrinėje kalboje laikomas klaida (sakoma „yra inžinierius“). Rusiškai abiem atvejais reikia įnagininko, ir tai visiškai taisyklinga. Įnagininką vartok profesijai ar vaidmeniui po рабо́тать (dirbti): Мой брат рабо́тает инжене́ром. Po стать (tapti; būtasis laikas стал, ста́ла, ста́ли; būsimasis ста́ну, ста́нет): Он ста́нет музыка́нтом. Она́ ста́ла врачо́м. Žodžiai kaip врач ir инжене́р išlaiko vyriškosios giminės galūnę -ом, net kai kalbama apie moterį, nors lietuviškai sakytum tapo gydytoja. Ir po быть būtajame bei būsimajame laike ir bendratyje: Ра́ньше я была́ студе́нткой. Ско́ро он бу́дет учи́телем. Я хочу́ быть врачо́м. Bendratis стать vartojama taip pat: Она́ хо́чет стать инжене́ром. Du labai dažni veiksmažodžiai irgi reikalauja įnagininko: занима́ться (užsiimti, sportuoti, mokytis), kaip занима́ться спо́ртом, му́зыкой, ру́сским языко́м, ir интересова́ться (domėtis), kaip Я интересу́юсь исто́рией.",
+          "Spąstai: sakinys be veiksmažodžio. Esamajame laike rusai nesako „yra“ (lietuviškai dažnai sakai mano tėtis yra gydytojas), todėl daiktavardis tiesiog lieka vardininke, o rašant tarp dviejų daiktavardžių dedamas brūkšnys, kaip ir lietuviškai (Mano tėtis – gydytojas): Мой па́па — врач. Ма́ма — учи́тельница. Po įvardžio brūkšnio nėra: Он врач. Kai tik atsiranda vienas iš šių veiksmažodžių (был, была́, бу́дет, быть, стал, рабо́тает), vaidmuo pereina į įnagininką: Па́па был врачо́м. Па́па рабо́тает врачо́м. Taigi врачо́м be veiksmažodžio yra klaida, ir врач po рабо́тает ar стал taip pat klaida. Su был ir была́ kartais pamatysi ir vardininką, ypač su būdvardžiu: Он был хоро́ший челове́к. Tai irgi taisyklinga, ir lietuviui jis atrodo artimesnis (jis buvo geras žmogus), bet įnagininkas saugesnis, todėl pats vartok jį: Он был хоро́шим челове́ком. Viena išimtis: kai sakinys prasideda э́то (tai) ir veiksmažodis yra быть būtojo laiko forma, daiktavardis lieka vardininke, o veiksmažodis derinamas su juo, ne su э́то: Э́то был мой брат. Э́то была́ моя́ учи́тельница. Э́то бы́ли мои́ роди́тели. Su стать daiktavardis lieka įnagininke, o veiksmažodis derinamas su э́то (bevardės giminės ста́ло): Э́то ста́ло тради́цией (Tai tapo tradicija). Ir atmink, kad po занима́ться ir интересова́ться veikla ar domėjimosi objektas eina įnagininku, niekada galininku ir niekada su prielinksniu: sakyk занима́ться спо́ртом ir интересова́ться му́зыкой, ne интересова́ться му́зыку ar интересова́ться в му́зыке."
+        ],
+        "examples": [
+          {
+            "id": "a2-instr-role-1",
+            "text": "Мой брат работает инженером.",
+            "reading": "Мой брат рабо́тает инжене́ром.",
+            "translation": "Mano brolis yra inžinierius.",
+            "focus": "инженером",
+            "distractors": [
+              "инженер",
+              "инженера",
+              "инженеру"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-instr-role-2",
+            "text": "Анна стала врачом.",
+            "reading": "А́нна ста́ла врачо́м.",
+            "translation": "Ana tapo gydytoja.",
+            "focus": "врачом",
+            "distractors": [
+              "врач",
+              "врача",
+              "врачу"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-instr-role-3",
+            "text": "Раньше я была студенткой.",
+            "reading": "Ра́ньше я была́ студе́нткой.",
+            "translation": "Anksčiau buvau studentė.",
+            "focus": "студенткой",
+            "distractors": [
+              "студентку",
+              "студентке",
+              "студентки"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-instr-role-4",
+            "text": "Мой сын занимается спортом.",
+            "reading": "Мой сын занима́ется спо́ртом.",
+            "translation": "Mano sūnus sportuoja.",
+            "focus": "спортом",
+            "distractors": [
+              "спорт",
+              "спорта",
+              "спорту"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-instr-role-5",
+            "text": "Ольга интересуется музыкой.",
+            "reading": "О́льга интересу́ется му́зыкой.",
+            "translation": "Olga domisi muzika.",
+            "focus": "музыкой",
+            "distractors": [
+              "музыку",
+              "музыка",
+              "музыке"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-instr-role-6",
+            "text": "Скоро Максим будет учителем.",
+            "reading": "Ско́ро Макси́м бу́дет учи́телем.",
+            "translation": "Netrukus Maksimas bus mokytojas.",
+            "focus": "учителем",
+            "distractors": [
+              "учителя",
+              "учителю",
+              "учителе"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-instr-role-7",
+            "text": "Мой папа — врач.",
+            "reading": "Мой па́па — врач.",
+            "translation": "Mano tėtis – gydytojas.",
+            "focus": "врач",
+            "distractors": [
+              "врачом",
+              "врача"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 11,
+      "label": "Įnagininkas: įrankiai ir metų laikai",
+      "lesson": {
+        "id": "a2-instr-means",
+        "level": "a2",
+        "title": "Įnagininkas įrankiams ir laikui: ру́чкой, ле́том, у́тром",
+        "summary": "Be prielinksnio įnagininkas nurodo įrankį, kuriuo ką nors darai: писа́ть ру́чкой (rašyti rašikliu), kaip ir lietuviškai. Metų laikai ir paros dalys yra įnagininko formos, kurios atsako į когда́?: ле́том, зимо́й, у́тром, ве́чером.",
+        "pattern": [
+          "чем? писа́ть ру́чкой, есть суп ло́жкой (valgyti sriubą šaukštu), ре́зать хлеб ножо́м (pjauti duoną peiliu)",
+          "когда́? у́тром, днём, ве́чером, но́чью",
+          "когда́? весно́й, ле́том, о́сенью, зимо́й"
+        ],
+        "body": [
+          "Kai ką nors darai įrankiu, įrankis eina įnagininku be prielinksnio, visai kaip lietuviškai (rašau rašikliu). Klausimas yra чем? (kuo?). Я пишу́ ру́чкой (Rašau rašikliu). Мы еди́м суп ло́жкой (Valgome sriubą šaukštu). Он ре́жет хлеб ножо́м (Jis pjausto duoną peiliu). Galūnės jau žinomos: -ом arba -ем vyriškosios ir bevardės giminės daiktavardžiams (нож → ножо́м, каранда́ш → карандашо́м, полоте́нце → полоте́нцем), -ой arba -ей moteriškosios giminės daiktavardžiams su -а ar -я (ру́чка → ру́чкой, ви́лка → ви́лкой) ir -ью moteriškosios giminės daiktavardžiams su minkštuoju ženklu (кисть → ки́стью: рисова́ть ки́стью, piešti teptuku).",
+          "Kai kurios įnagininko formos tapo laiko žodžiais. Metų laikai: весно́й (pavasarį), ле́том (vasarą), о́сенью (rudenį), зимо́й (žiemą). Paros dalys: у́тром (ryte), днём (dieną), ве́чером (vakare), но́чью (naktį). Jos atsako į когда́? (kada?) ir prielinksnio nereikia: Ле́том мы живём на да́че. Ве́чером я чита́ю. Lietuviškai tam vartojamas galininkas ar vietininkas (vasarą, vakare), o rusiškai įnagininkas, todėl šias formas geriausia išmokti kaip atskirus žodžius. Atkreipk dėmesį, kad о́сень ir ночь yra moteriškosios giminės daiktavardžiai su minkštuoju ženklu, todėl gauna -ью: о́сенью, но́чью. O день yra vyriškosios giminės: jis gauna kirčiuotą galūnę -ём, ir jo е iškrenta: днём.",
+          "Rusų с ir lietuvių su veikia vienodai: įrankis eina įnagininku be prielinksnio (Я пишу́ ру́чкой), o asmuo, su kuriuo ką nors darai kartu, eina su с ir įnagininku (Ве́чером я гуля́ю с дру́гом). Taigi nedėk с prieš įrankį (я пишу́ с ру́чкой skamba taip, lyg rašiklis tave lydėtų; ir lietuvių šnekamosios kalbos „rašau su rašikliu“ bendrinėje kalboje laikomas klaida) ir nepraleisk с prieš asmenį (я гуля́ю дру́гом nėra rusiška). Su šiais laiko žodžiais prielinksnio irgi nereikia: ле́том ir у́тром jau patys savaime atsako į когда́?, todėl niekada nesakyk в ле́те ar в у́тре. Lietuviams tokia klaida gali kilti iš vietininko (vakare), nes jį rusiškai dažnai atitinka в su prielinksniniu linksniu. Mėnesiai ir savaitės dienos kitokie: jie vartojami su в, mėnesiai su prielinksniniu linksniu (в ма́рте, kovo mėnesį), dienos su galininku (в сре́ду, trečiadienį)."
+        ],
+        "examples": [
+          {
+            "id": "a2-instr-means-1",
+            "text": "Анна пишет письмо ручкой.",
+            "reading": "А́нна пи́шет письмо́ ру́чкой.",
+            "translation": "Ana rašo laišką rašikliu.",
+            "focus": "ручкой",
+            "distractors": [
+              "ручку",
+              "ручка",
+              "ручке"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-instr-means-2",
+            "text": "Мы едим суп ложкой.",
+            "reading": "Мы еди́м суп ло́жкой.",
+            "translation": "Valgome sriubą šaukštu.",
+            "focus": "ложкой",
+            "distractors": [
+              "ложку",
+              "ложка",
+              "ложки"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-instr-means-3",
+            "text": "Папа режет хлеб ножом.",
+            "reading": "Па́па ре́жет хлеб ножо́м.",
+            "translation": "Tėtis pjausto duoną peiliu.",
+            "focus": "ножом",
+            "distractors": [
+              "нож",
+              "ножа",
+              "ноже"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-instr-means-4",
+            "text": "Летом мы живём на даче.",
+            "reading": "Ле́том мы живём на да́че.",
+            "translation": "Vasarą gyvename vasarnamyje.",
+            "focus": "Летом",
+            "distractors": [
+              "Лету",
+              "Лета",
+              "В лете"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-instr-means-5",
+            "text": "Зимой здесь очень холодно.",
+            "reading": "Зимо́й здесь о́чень хо́лодно.",
+            "translation": "Žiemą čia labai šalta.",
+            "focus": "Зимой",
+            "distractors": [
+              "Зима",
+              "Зиму",
+              "В зиме"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-instr-means-6",
+            "text": "Утром я пью кофе.",
+            "reading": "У́тром я пью ко́фе.",
+            "translation": "Ryte geriu kavą.",
+            "focus": "Утром",
+            "distractors": [
+              "Утро",
+              "Утра",
+              "В утре"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-instr-means-7",
+            "text": "Вечером я гуляю с другом.",
+            "reading": "Ве́чером я гуля́ю с дру́гом.",
+            "translation": "Vakare einu pasivaikščioti su draugu.",
+            "focus": "с другом",
+            "distractors": [
+              "другом",
+              "с друга",
+              "с друг"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-instr-means-8",
+            "text": "Осенью здесь часто идёт дождь.",
+            "reading": "О́сенью здесь ча́сто идёт дождь.",
+            "translation": "Rudenį čia dažnai lyja.",
+            "focus": "Осенью",
+            "distractors": [
+              "Осень",
+              "Осени",
+              "В осени"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 12,
+      "label": "Įnagininkas po над, под, перед, за, между",
+      "lesson": {
+        "id": "a2-instr-place",
+        "level": "a2",
+        "title": "Kur? над, под, пе́ред, за, ме́жду + įnagininkas",
+        "summary": "Kai sakai, kad kas nors yra virš, po, priešais, už ar tarp ko nors, vartok над, под, пе́ред, за ar ме́жду su įnagininku. ря́дом с (šalia) taip pat reikalauja įnagininko.",
+        "pattern": [
+          "над столо́м, под крова́тью, пе́ред до́мом, за до́мом",
+          "ме́жду окно́м и две́рью",
+          "ря́дом с ба́нком, ря́дом с метро́ (метро́ nekaitomas)"
+        ],
+        "body": [
+          "Šie prielinksniai atsako į klausimą где? (kur?) ir vartojami su įnagininku: над (virš), под (po), пе́ред (priešais), за (už), ме́жду (tarp). Lietuviškai po jų dažniausiai eina kilmininkas (virš stalo, už namo, tarp lango ir durų) arba galininkas (priešais namą), ir tik po su įnagininku (po lova) sutampa su rusų под. Rusiškai visi penki reikalauja įnagininko. Ла́мпа виси́т над столо́м. Ко́шка спит под крова́тью. Маши́на стои́т пе́ред до́мом. За до́мом есть сад. Su stalu за reiškia „prie“: Мы сиди́м за столо́м (Sėdime prie stalo). Galūnės įprastos: -ом arba -ем vyriškosios ir bevardės giminės daiktavardžiams, -ой arba -ей moteriškosios giminės daiktavardžiams su -а ar -я ir -ью moteriškosios giminės daiktavardžiams su minkštuoju ženklu: крова́ть → крова́тью, дверь → две́рью. пе́ред gali reikšti ir „prieš“ laiko prasme, taip pat su įnagininku: пе́ред обе́дом (prieš pietus), пе́ред сном (prieš miegą).",
+          "ме́жду paprastai jungia du daiktus su и, ir abu eina įnagininku: ме́жду окно́м и две́рью, ме́жду ба́нком и по́чтой. Jis gali eiti ir su vienu daugiskaitos daiktavardžiu ar daugiskaitos įvardžiu: ме́жду дома́ми, ме́жду на́ми, ме́жду ни́ми. „Šalia“ rusiškai yra ря́дом с su įnagininku: ря́дом с ба́нком, ря́дом с па́рком. Kai kurie skoliniai niekada nesikeičia, todėl po ря́дом с vis tiek sakoma метро́ ir кафе́: Наш дом ря́дом с метро́. Kaip с (со мной), taip ir над, под ir пе́ред prieš мной gauna о: надо мной, подо мной, передо мной. Šis о niekada nekirčiuojamas: tark kiekvieną junginį kaip vieną žodį, su kirčiu ant мной: Ла́мпа виси́т надо мной. за ir ме́жду nesikeičia: за мной, ме́жду на́ми. Su trečiojo asmens įvardžiais šie prielinksniai gauna н-: над ним, пе́ред ней, за ни́ми.",
+          "Du iš šių prielinksnių, под ir за, gali eiti ir su galininku. Tada jie atsako į куда́? (kur? kryptis) ir rodo judėjimą į tą padėtį, o ne pačią padėtį. (За su galininku turi ir kitų reikšmių, pavyzdžiui, спаси́бо за по́мощь, bet čia kalbame tik apie vietą.) Palygink: Су́мка стои́т под столо́м (kur yra? įnagininkas) ir Я ста́влю су́мку под стол (kur dedu? galininkas). Logika ta pati kaip в шко́ле (kur?) ir в шко́лу (kur? kryptis), lietuviškai mokykloje ir į mokyklą. Lietuviškai su po abiem atvejais sakai po stalu (stovi po stalu, dedu po stalu), o rusiškai linksnis skiriasi. Su veiksmažodžiais стоя́ть, лежа́ть, висе́ть, сиде́ть ir жить vartok įnagininką. Kai kas nors juda į tą padėtį (ста́вить, класть, сади́ться ar ėjimas kur nors: Ко́шка бежи́т под крова́ть), vartok galininką. Taigi Мы сиди́м за столо́м, bet Сади́тесь за стол! (Sėskite prie stalo!) Viena išimtis, kurią netrukus sutiksi: po ėjimo veiksmažodžio за su įnagininku reiškia „nueiti ko nors parnešti“ arba „sekti“: Я иду́ в магази́н за хле́бом (Einu į parduotuvę duonos). Иди́ за мной (Eik paskui mane). над, пе́ред ir ме́жду vartojami tik su įnagininku."
+        ],
+        "examples": [
+          {
+            "id": "a2-instr-place-1",
+            "text": "Лампа висит над столом.",
+            "reading": "Ла́мпа виси́т над столо́м.",
+            "translation": "Lempa kabo virš stalo.",
+            "focus": "столом",
+            "distractors": [
+              "стол",
+              "столе",
+              "стола"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-instr-place-2",
+            "text": "Кошка спит под кроватью.",
+            "reading": "Ко́шка спит под крова́тью.",
+            "translation": "Katė miega po lova.",
+            "focus": "кроватью",
+            "distractors": [
+              "кровать",
+              "кровати"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-instr-place-3",
+            "text": "Машина стоит перед домом.",
+            "reading": "Маши́на стои́т пе́ред до́мом.",
+            "translation": "Automobilis stovi priešais namą.",
+            "focus": "домом",
+            "distractors": [
+              "дом",
+              "доме",
+              "дома"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-instr-place-4",
+            "text": "За школой есть большой сад.",
+            "reading": "За шко́лой есть большо́й сад.",
+            "translation": "Už mokyklos yra didelis sodas.",
+            "focus": "школой",
+            "distractors": [
+              "школа",
+              "школу",
+              "школе"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-instr-place-5",
+            "text": "Стол стоит между окном и дверью.",
+            "reading": "Стол стои́т ме́жду окно́м и две́рью.",
+            "translation": "Stalas stovi tarp lango ir durų.",
+            "focus": "дверью",
+            "distractors": [
+              "дверь",
+              "двери",
+              "дверей"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-instr-place-6",
+            "text": "Аптека рядом с банком.",
+            "reading": "Апте́ка ря́дом с ба́нком.",
+            "translation": "Vaistinė šalia banko.",
+            "focus": "банком",
+            "distractors": [
+              "банк",
+              "банка",
+              "банке"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-instr-place-7",
+            "text": "Я ставлю сумку под стол.",
+            "reading": "Я ста́влю су́мку под стол.",
+            "translation": "Pastatau rankinę po stalu.",
+            "focus": "стол",
+            "distractors": [
+              "столом",
+              "столе",
+              "стола"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-instr-place-8",
+            "text": "Садитесь за стол!",
+            "reading": "Сади́тесь за стол!",
+            "translation": "Sėskite prie stalo!",
+            "focus": "стол",
+            "distractors": [
+              "столом",
+              "столе",
+              "стола"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "над",
+          "под",
+          "перед",
+          "за",
+          "между",
+          "рядом"
+        ]
+      }
+    },
+    {
+      "row": 13,
+      "label": "Asmeniniai įvardžiai visais linksniais",
+      "lesson": {
+        "id": "a2-pronoun-cases",
+        "level": "a2",
+        "title": "Asmeniniai įvardžiai visais linksniais: меня́, мне, мной, у него́",
+        "summary": "Kiekvienas asmeninis įvardis kaitomas linksniais (я: меня́, мне, мной). Po prielinksnio он, она́, оно́ ir они́ formos prasideda н-: у него́, к ней, с ни́ми, bet savybiniai его́, её, их niekada nesikeičia.",
+        "pattern": [
+          "(kilm./gal., naud., įnag., priel.) я: меня́, мне, мной, мне; ты: тебя́, тебе́, тобо́й, тебе́; мы: нас, нам, на́ми, нас",
+          "вы: вас, вам, ва́ми, вас; он/оно́: его́, ему́, им, нём; она́: её, ей, ей, ней; они́: их, им, и́ми, них",
+          "po prielinksnio: у него́, к ней, с ни́ми, о нём (bet у его́ бра́та)"
+        ],
+        "body": [
+          "Rusų įvardžiai kaitomi linksniais kaip daiktavardžiai, kaip ir lietuviški (aš, manęs, man, mane). Mokykis jų šia tvarka: vardininkas, kilmininkas, naudininkas, galininkas, įnagininkas, prielinksninis. я: я, меня́, мне, меня́, мной, мне. ты: ты, тебя́, тебе́, тебя́, тобо́й, тебе́. мы: мы, нас, нам, нас, на́ми, нас. вы: вы, вас, вам, вас, ва́ми, вас. Atkreipk dėmesį, kad kilmininkas ir galininkas visada sutampa (lietuviškai manęs ir mane skiriasi). Todėl schemos eilutėse viršuje jie pateikti tik vieną kartą, kaip kilm./gal. Daug šių formų jau žinai: у меня́ есть (kilmininkas), мне нра́вится (naudininkas), Я люблю́ тебя́ (galininkas), со мной (įnagininkas). Kai kurie prielinksniai prieš мне ir мной gauna -о: sakyk со мной ir ко мне, ne с мной ar к мне. Prielinksnis о (apie) prieš мне virsta обо: обо мне (apie mane), kaip sakinyje Он ча́сто говори́т обо мне. Niekada nesakyk о мне. Šios pridėtinės raidės niekada nekirčiuojamos: kirtis tenka мне ar мной.",
+          "Dabar trečiasis asmuo. он ir оно́: его́, ему́, его́, им, нём. она́: её, ей, её, ей, ней. Knygose vietoj įnagininko ей pamatysi ir е́ю (с не́ю); abi formos taisyklingos. они́: их, им, их, и́ми, них. Atkreipk dėmesį, kad им atlieka dvi funkcijas: tai он/оно́ įnagininkas (po prielinksnio visada ним: с ним) ir они́ naudininkas (Я звоню́ им; к ним). Žodis его́ tariamas su v garsu viduryje. Po prielinksnio šios formos pradžioje gauna н-: у него́ (jis turi), к ней (pas ją), с ни́ми (su jais), о нём (apie jį), для них (jiems). Tai galioja ir ilgesniems prielinksniams, kaip по́сле, о́коло ir напро́тив: по́сле него́, о́коло неё. Išimčių nedaug, pavyzdžiui, благодаря́ ему́ (jo dėka), bet šiame lygyje jų beveik neprireiks. Be prielinksnio н- nėra: Я ви́жу его́. Я звоню́ ей. Prielinksninis linksnis vartojamas tik po prielinksnio, todėl jo formos visada su н-: нём, ней, них.",
+          "Būk atidus: его́, её ir их yra ir savybiniai įvardžiai (jo, jos, jų). Kaip savybiniai jie niekada nesikeičia ir negauna н-, net po prielinksnio, visai kaip lietuvių jo, jos, jų: у его́ бра́та (jo brolis turi), с её подру́гой (su jos drauge), в их до́ме (jų name). Taigi paklausk savęs, ar žodis reiškia „jį“, ar „jo“. у него́ reiškia „jis turi“; у его́ бра́та reiškia „jo brolis turi“. Besimokantieji dažnai pamiršta н- po prielinksnio ir sako с им; teisinga forma yra с ним."
+        ],
+        "examples": [
+          {
+            "id": "a2-pronoun-cases-1",
+            "text": "Мама мне часто звонит.",
+            "reading": "Ма́ма мне ча́сто звони́т.",
+            "translation": "Mama man dažnai skambina.",
+            "focus": "мне",
+            "distractors": [
+              "меня",
+              "мной",
+              "я"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-pronoun-cases-2",
+            "text": "Я давно тебя не видел.",
+            "reading": "Я давно́ тебя́ не ви́дел.",
+            "translation": "Seniai tavęs nemačiau.",
+            "focus": "тебя",
+            "distractors": [
+              "тебе",
+              "тобой",
+              "ты"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-pronoun-cases-3",
+            "text": "Это мой брат. Я живу с ним.",
+            "reading": "Э́то мой брат. Я живу́ с ним.",
+            "translation": "Tai mano brolis. Gyvenu su juo.",
+            "focus": "ним",
+            "distractors": [
+              "им",
+              "его",
+              "нему"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-pronoun-cases-4",
+            "text": "У неё есть собака.",
+            "reading": "У неё есть соба́ка.",
+            "translation": "Ji turi šunį.",
+            "focus": "неё",
+            "distractors": [
+              "её",
+              "ей",
+              "она"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-pronoun-cases-5",
+            "text": "Мы часто говорим о них.",
+            "reading": "Мы ча́сто говори́м о них.",
+            "translation": "Dažnai kalbame apie juos.",
+            "focus": "них",
+            "distractors": [
+              "их",
+              "ними",
+              "им"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-pronoun-cases-6",
+            "text": "Иван работает с нами.",
+            "reading": "Ива́н рабо́тает с на́ми.",
+            "translation": "Ivanas dirba su mumis.",
+            "focus": "нами",
+            "distractors": [
+              "нас",
+              "нам",
+              "мы"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-pronoun-cases-7",
+            "text": "У его брата есть машина.",
+            "reading": "У его́ бра́та есть маши́на.",
+            "translation": "Jo brolis turi automobilį.",
+            "focus": "его",
+            "distractors": [
+              "него",
+              "нему"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 14,
+      "label": "Būdvardžiai visais vienaskaitos linksniais",
+      "lesson": {
+        "id": "a2-adj-cases",
+        "level": "a2",
+        "title": "Būdvardžiai visais vienaskaitos linksniais: но́вого, но́вому, но́вым, но́вой, но́вую",
+        "summary": "Rusų būdvardžiai, kaip ir lietuvių, keičia galūnę pagal savo daiktavardžio linksnį ir giminę. Čia visos vienaskaitos galūnės, kad galėtum pasakyti в но́вом до́ме, с но́вой подру́гой ar Я ви́жу но́вую маши́ну.",
+        "pattern": [
+          "vyr./bevard. g.: но́вого (kilm.), но́вому (naud.), но́вым (įnag.), о но́вом (priel.)",
+          "gal.: но́вый дом / но́вого врача́ (vyr. g., daiktas / asmuo), но́вое окно́ (bevard. g.), но́вую кни́гу (mot. g.)",
+          "mot. g.: но́вой (kilm., naud., įnag., priel.); minkštas kamienas: си́него, си́нему, си́ним, о си́нем; си́ней, си́нюю"
+        ],
+        "body": [
+          "Būdvardis visada derinamas su savo daiktavardžiu linksniu, gimine ir skaičiumi, kaip ir lietuviškai (naujas namas, naujo namo, naujam namui). Vienaskaitoje reikia išmokti nedaug galūnių. Vyriškosios ir bevardės giminės būdvardžiai kilmininke gauna -ого (но́вого), naudininke -ому (но́вому), įnagininke -ым (но́вым), prielinksniniame linksnyje -ом (о но́вом). Galūnėje -ого г tariama kaip в. Galininke vyriškosios giminės būdvardis su daiktais atrodo kaip vardininkas (Я ви́жу но́вый дом), o su žmonėmis ir gyvūnais kaip kilmininkas (Я ви́жу но́вого врача́). Bevardės giminės būdvardis tiesiog nesikeičia (но́вое окно́). Moteriškoji giminė dar lengvesnė: kilmininke, naudininke, įnagininke ir prielinksniniame linksnyje -ой (но́вой), o galininke -ую (но́вую).",
+          "Būdvardžiai su minkštu kamienu, kaip си́ний (tamsiai mėlynas), ле́тний (vasaros) ir после́дний (paskutinis), turi minkštąsias galūnes: -его, -ему, -им, -ем, o moteriškojoje giminėje -ей arba -юю (си́него, си́нему, си́ним, о си́нем; си́ней, си́нюю). Galioja ir dvi rašybos taisyklės. Po к, г, х, ж, ш, ч, щ rašoma и, ne ы (с ру́сским дру́гом). Po ж, ш, ч, щ nekirčiuota о virsta е (хоро́шего, хоро́шей), o kirčiuota galūnė išlaiko о (большо́го, большо́й). Klausdamas apie būdvardį, klausiamąjį žodį keisk taip pat: како́й? како́го? како́му? каки́м? о како́м? Moteriškajai giminei: кака́я? како́й? каку́ю?",
+          "Lietuviams galūnių kaita nėra naujiena, bet rusų galūnės kitos, todėl lengva jas sumaišyti. Dvi klaidos ypač dažnos, ir kontrastiniai pavyzdžiai jas rodo. Pirma, moteriškosios giminės galininkas yra -ую, ne -ой: Я люблю́ ру́сскую му́зыку. Kilmininke, naudininke, įnagininke ir prielinksniniame linksnyje rašoma -ой (с ру́сской подру́гой, в ру́сской кни́ге). Antra, vyriškosios giminės galininkas priklauso nuo to, ar daiktavardis gyvas (žmogus ar gyvūnas). Lietuviškai to skirtumo nėra (pažįstu seną miestą, pažįstu naują mokytoją), o rusiškai yra: Я зна́ю э́тот ста́рый го́род (daiktas, todėl atrodo kaip vardininkas), bet Я зна́ю но́вого учи́теля (asmuo, todėl atrodo kaip kilmininkas)."
+        ],
+        "examples": [
+          {
+            "id": "a2-adj-cases-1",
+            "text": "Мы живём в большом доме.",
+            "reading": "Мы живём в большо́м до́ме.",
+            "translation": "Gyvename dideliame name.",
+            "focus": "большом",
+            "distractors": [
+              "большой",
+              "большого",
+              "большим"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adj-cases-2",
+            "text": "У меня нет синего платья.",
+            "reading": "У меня́ нет си́него пла́тья.",
+            "translation": "Neturiu mėlynos suknelės.",
+            "focus": "синего",
+            "distractors": [
+              "синий",
+              "синему",
+              "синим"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adj-cases-3",
+            "text": "Я знаю нового учителя.",
+            "reading": "Я зна́ю но́вого учи́теля.",
+            "translation": "Pažįstu naują mokytoją.",
+            "focus": "нового",
+            "distractors": [
+              "новый",
+              "новому",
+              "новым"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adj-cases-4",
+            "text": "Анна гуляет с младшей сестрой.",
+            "reading": "А́нна гуля́ет с мла́дшей сестро́й.",
+            "translation": "Ana vaikšto su jaunesniąja seserimi.",
+            "focus": "младшей",
+            "distractors": [
+              "младшая",
+              "младшую",
+              "младшим"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adj-cases-5",
+            "text": "Я люблю русскую музыку.",
+            "reading": "Я люблю́ ру́сскую му́зыку.",
+            "translation": "Mėgstu rusų muziką.",
+            "focus": "русскую",
+            "distractors": [
+              "русской",
+              "русская",
+              "русский"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adj-cases-6",
+            "text": "Какому врачу ты звонишь?",
+            "reading": "Како́му врачу́ ты звони́шь?",
+            "translation": "Kuriam gydytojui skambini?",
+            "focus": "Какому",
+            "distractors": [
+              "Какого",
+              "Каким",
+              "Какой"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adj-cases-7",
+            "text": "Я пишу красным карандашом.",
+            "reading": "Я пишу́ кра́сным карандашо́м.",
+            "translation": "Rašau raudonu pieštuku.",
+            "focus": "красным",
+            "distractors": [
+              "красного",
+              "красному",
+              "красной"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 15,
+      "label": "свой: savo",
+      "lesson": {
+        "id": "a2-svoy",
+        "level": "a2",
+        "title": "свой: savo (Он лю́бит свою́ жену́)",
+        "summary": "свой reiškia „savo“ ir siejasi su to paties sakinio veiksniu, kaip lietuvių savo: Он лю́бит свою́ жену́. Jis kaitomas kaip мой; su он, она́ ir они́ jis reiškia ne tą patį, ką его́, её ar их.",
+        "pattern": [
+          "Он лю́бит свою́ жену́. (savo žmoną) / Он лю́бит его́ жену́. (kito vyro žmoną)",
+          "свой, своя́, своё, свои́; свою́; своего́, своему́, свои́м, о своём; свое́й; dgs.: свои́х, свои́м, свои́ми, о свои́х",
+          "Его́ жена́ — врач. (жена́ čia veiksnys, todėl его́, ne свой)"
+        ],
+        "body": [
+          "свой reiškia „savo“. Jis siejasi su veiksmo atlikėju, paprastai sakinio veiksniu: kas atlieka veiksmą, tas ir savininkas. Tai lygiai kaip lietuvių savo, tik su vienu svarbiu skirtumu: lietuvių savo nekinta, o rusų свой kaitomas kaip мой ir derinamas su turimu daiktu, ne su savininku. Vardininke свой, своя́, своё, свои́; moteriškosios giminės galininke свою́; vyriškojoje ir bevardėje giminėje своего́, своему́, свои́м, о своём (vyriškosios giminės galininke свой su daiktais ir своего́ su žmonėmis ir gyvūnais: Он ви́дит свой дом, Он ви́дит своего́ бра́та); kituose moteriškosios giminės linksniuose свое́й; daugiskaitoje свои́х, свои́м, свои́ми, о свои́х (galininke свои́ su daiktais ir свои́х su žmonėmis). Taigi sakai Ма́ша чита́ет свою́ кни́гу ir Макси́м чита́ет свою́ кни́гу: galūnė priklauso nuo кни́га, ne nuo to, kas skaito.",
+          "Su он, она́ ir они́ pasirinkimas keičia prasmę, kaip ir lietuviškai. Ива́н лю́бит свою́ жену́ reiškia, kad jis myli savo žmoną. Ива́н лю́бит его́ жену́ reiškia, kad jis myli kito vyro žmoną, pavyzdžiui, draugo (lietuviškai Ivanas myli jo žmoną). Lygiai taip pat Она́ звони́т свое́й ма́ме yra jos pačios mama, o Она́ звони́т её ма́ме kito žmogaus mama. Atmink, kad его́, её ir их niekada nekeičia formos ir kaip savybiniai po prielinksnio niekada negauna н-: с его́ жено́й, у её ма́мы. Su я, ты, мы ir вы galimi abu žodžiai, ir prasmė ta pati: Я ищу́ свои́ ключи́ ir Я ищу́ мои́ ключи́. Kasdienėje kalboje čia dažnesnis свой. Lietuvių bendrinėje kalboje čia tinka tik savo (ieškau savo raktų, ne „ieškau mano raktų“), todėl свой tau bus natūralus.",
+          "свой siejasi su veiksmo atlikėju, todėl paprastai nevartojamas pačiame veiksnyje: ten nėra kito atlikėjo, su kuriuo jis galėtų sietis. Lietuviškai irgi negali sakyti „Savo žmona – gydytoja“. Kontrastiniai pavyzdžiai tai rodo: Его́ жена́ — врач (Jo žmona – gydytoja). Čia жена́ yra veiksnys, todėl būtinas его́, o свой būtų klaida. Tas pats su Э́то Ива́н, а э́то его́ жена́: antroje dalyje Ivanas nieko neveikia, todėl nėra atlikėjo, su kuriuo свой galėtų sietis, ir reikia его́. Ką tik su свой susipažinę besimokantieji kartais jį kiša visur. Paklausk savęs: ar savininkas yra šio sakinio veiksmo atlikėjas, ir ar turimas daiktas yra kitas sakinio žodis? Jei taip, vartok свой (su он, она́ ir они́ privalai; su я, ты, мы ir вы tai įprastas pasirinkimas). Atlikėjas dažniausiai yra veiksnys, bet ne visada: Мне на́до позвони́ть свое́й ма́ме (Man reikia paskambinti savo mamai), kaip ir lietuviškai. Dar viena reikšmė, kurią netrukus sutiksi: У меня́ своя́ ко́мната (Turiu savo kambarį). Čia свой tiesiog reiškia „savas, atskiras“."
+        ],
+        "examples": [
+          {
+            "id": "a2-svoy-1",
+            "text": "Иван любит свою жену.",
+            "reading": "Ива́н лю́бит свою́ жену́.",
+            "translation": "Ivanas myli savo žmoną.",
+            "focus": "свою",
+            "distractors": [
+              "своя",
+              "своей",
+              "свой"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-svoy-2",
+            "text": "Анна часто звонит своей маме.",
+            "reading": "А́нна ча́сто звони́т свое́й ма́ме.",
+            "translation": "Ana dažnai skambina savo mamai.",
+            "focus": "своей",
+            "distractors": [
+              "свою",
+              "своя",
+              "своего"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-svoy-3",
+            "text": "Максим рассказывает о своём брате.",
+            "reading": "Макси́м расска́зывает о своём бра́те.",
+            "translation": "Maksimas pasakoja apie savo brolį.",
+            "focus": "своём",
+            "distractors": [
+              "свой",
+              "своему",
+              "своего"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-svoy-4",
+            "text": "Мы гуляем со своей собакой.",
+            "reading": "Мы гуля́ем со свое́й соба́кой.",
+            "translation": "Vedžiojame savo šunį.",
+            "focus": "своей",
+            "distractors": [
+              "своя",
+              "свою",
+              "своим"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-svoy-5",
+            "text": "Студенты читают свои тексты.",
+            "reading": "Студе́нты чита́ют свои́ те́ксты.",
+            "translation": "Studentai skaito savo tekstus.",
+            "focus": "свои",
+            "distractors": [
+              "свой",
+              "своих",
+              "своя"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-svoy-6",
+            "text": "Его жена — врач.",
+            "reading": "Его́ жена́ — врач.",
+            "translation": "Jo žmona – gydytoja.",
+            "focus": "Его",
+            "distractors": [
+              "Своя",
+              "Свою"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-svoy-7",
+            "text": "Это Иван, а это его жена.",
+            "reading": "Э́то Ива́н, а э́то его́ жена́.",
+            "translation": "Tai Ivanas, o tai jo žmona.",
+            "focus": "его",
+            "distractors": [
+              "своя",
+              "свою"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "свой"
+        ]
+      }
+    }
+  ]
+}

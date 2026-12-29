@@ -1,0 +1,1392 @@
+{
+  "level": {
+    "id": "b2"
+  },
+  "rows": [
+    {
+      "row": 1,
+      "label": "Condicionais mistas",
+      "lesson": {
+        "id": "b2-mixed-conditionals",
+        "level": "b2",
+        "title": "Condicionais mistas: If I had studied, I would be...",
+        "summary": "Numa condicional mista, as duas partes pertencem a tempos diferentes: uma condição passada com uma consequência presente, ou uma condição presente com uma consequência passada. O tempo de cada parte decide a sua forma.",
+        "pattern": [
+          "If + past perfect, would + forma base: If I had taken the job, I would live in London now.",
+          "If + past simple, would have + particípio: If I spoke French, I would have applied.",
+          "formal: If you were to / If you should + forma base: If you should need help, call me."
+        ],
+        "body": [
+          "Já conheces as duas condicionais irreais (conditionals): If I had more money, I would buy a car (se eu tivesse mais dinheiro, comprava um carro) fala do presente, e If I had left earlier, I would have caught the train (se eu tivesse saído mais cedo, teria apanhado o comboio) fala do passado. Mas na vida real a condição e a consequência pertencem muitas vezes a tempos diferentes. Nesse caso misturas os dois modelos, e cada parte leva a forma que corresponde ao seu próprio tempo. Estas frases chamam-se mixed conditionals (condicionais mistas).",
+          "O caso mais frequente é uma condição no passado com uma consequência que ainda vale hoje: If I had studied medicine, I would be a doctor now (se eu tivesse estudado Medicina, agora seria médica). A parte com if vai no past perfect (had + particípio, como o nosso pretérito mais-que-perfeito), porque o curso ficou no passado; a oração principal leva would + forma base (o verbo sem to), porque fala de agora. Palavras como now (agora) ou today (hoje) mostram-te muitas vezes que a principal está no presente. O caso contrário é uma condição que vale em geral (antes e agora) com uma consequência no passado: If I spoke French, I would have applied for the job (se eu falasse francês, teria concorrido ao lugar). Não falo francês, nem antes nem agora, por isso a parte com if vai no past simple (passado simples) e a principal com would have + particípio.",
+          "O português funciona da mesma maneira, por isso podes guiar-te por ele: «se tivesse estudado» corresponde a If I had studied, «seria» a would be, «falasse» a spoke e «teria concorrido» a would have applied. Cuidado com dois erros típicos. Primeiro, na parte com if não vai would para exprimir a condição: não If I would have known, mas If I had known (se eu tivesse sabido), tal como em português correto não se diz «se eu teria sabido». Would depois de if só aparece em casos especiais, como em pedidos delicados do tipo If you would follow me (se fizer o favor de me acompanhar) ou com uma consequência, como em If it would help, I can stay longer (se isso ajudar, posso ficar mais tempo). Segundo, would have + particípio não combina com now: If I had saved money, I would be rich now (se tivesse poupado, agora seria rico), não I would have been rich now.",
+          "Em inglês formal encontras ainda were to e should na parte com if. If you were to lose your passport, what would you do? (se alguma vez perdesses o passaporte, o que farias?) apresenta uma possibilidade como claramente hipotética. If you should have any questions (caso tenha alguma dúvida) torna a condição mais cautelosa e delicada, como o português «caso» ou «se por acaso»; a seguir vem muitas vezes um pedido ou um imperativo. Sobretudo, tens de saber reconhecer estas formas, por exemplo em cartas e textos oficiais."
+        ],
+        "examples": [
+          {
+            "id": "b2-mixed-conditionals-1",
+            "text": "If I had studied medicine, I would be a doctor now.",
+            "translation": "Se eu tivesse estudado Medicina, agora seria médica.",
+            "focus": "would be",
+            "distractors": [
+              "will be",
+              "had been",
+              "am"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-mixed-conditionals-2",
+            "text": "If she weren't so shy, she would have spoken to him at the party last night.",
+            "translation": "Se ela não fosse tão tímida, teria falado com ele na festa ontem à noite.",
+            "focus": "would have spoken",
+            "distractors": [
+              "would speak",
+              "will have spoken",
+              "had spoken"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-mixed-conditionals-3",
+            "text": "If I spoke French, I would have applied for the job in Paris.",
+            "translation": "Se eu falasse francês, teria concorrido ao lugar em Paris.",
+            "focus": "spoke",
+            "distractors": [
+              "speak",
+              "would speak",
+              "will speak"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-mixed-conditionals-4",
+            "text": "If we had left earlier this morning, we wouldn't be stuck in this traffic now.",
+            "translation": "Se tivéssemos saído mais cedo hoje de manhã, agora não estaríamos presos neste trânsito.",
+            "focus": "had left",
+            "distractors": [
+              "left",
+              "would have left",
+              "have left"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-mixed-conditionals-5",
+            "text": "If I had won the lottery last year, I wouldn't be working here now.",
+            "translation": "Se eu tivesse ganho a lotaria no ano passado, agora não estaria a trabalhar aqui.",
+            "focus": "wouldn't be working",
+            "distractors": [
+              "won't be working",
+              "wouldn't have worked",
+              "am not working"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-mixed-conditionals-6",
+            "text": "If you were to lose your passport, what would you do?",
+            "translation": "Se alguma vez perdesses o passaporte, o que farias?",
+            "focus": "were to",
+            "distractors": [
+              "would",
+              "will"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-mixed-conditionals-7",
+            "text": "If you should have any questions, please contact our office.",
+            "translation": "Caso tenha alguma dúvida, contacte o nosso escritório.",
+            "focus": "should",
+            "distractors": [
+              "would",
+              "shall"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "if",
+          "would",
+          "should",
+          "study",
+          "apply"
+        ]
+      }
+    },
+    {
+      "row": 2,
+      "label": "Never have I seen...: inversão",
+      "lesson": {
+        "id": "b2-inversion",
+        "level": "b2",
+        "title": "A inversão para dar ênfase: Never have I seen...",
+        "summary": "Quando um advérbio negativo ou restritivo como never, rarely ou not only abre a frase, a ordem das palavras é a de uma pergunta: verbo auxiliar antes do sujeito. Soa enfático e formal. As condições sem if também usam esta troca: Had I known...",
+        "pattern": [
+          "Never / Rarely / Seldom + auxiliar + sujeito + verbo: Never have I seen such a mess.",
+          "No sooner had I... than / Hardly had I... when / Not until... did I...",
+          "Had I known... / Should you need... / Were it not for... (condição sem if)"
+        ],
+        "body": [
+          "Numa frase afirmativa normal em inglês, o sujeito vem antes do verbo: I have never seen such a beautiful sunset (nunca vi um pôr do sol tão bonito). Se quiseres dar muita ênfase ao never (nunca), podes pô-lo no início. Mas então tens de trocar o sujeito e o verbo auxiliar, como numa pergunta: Never have I seen such a beautiful sunset. Esta troca chama-se inversion (inversão). Soa enfática e elevada e aparece sobretudo no inglês escrito, em discursos e em narrativas; numa conversa normal dirias antes I've never seen...",
+          "Se não houver auxiliar, precisas de do, does ou did, como nas perguntas: Rarely does she complain (raramente se queixa), Not only did he forget my birthday (não só se esqueceu do meu aniversário). A inversão vem depois de never, rarely (raramente), seldom (raramente), little (pouco, mal: Little did I know, mal sabia eu), not only... but also (não só... mas também), under no circumstances (em circunstância alguma), only then (só então) e not until (só quando). Com not until não se inverte a parte com until, mas sim a oração principal que vem a seguir: Not until I got home did I realise (só quando cheguei a casa é que percebi). Decora dois pares fixos: No sooner had we arrived than it started to rain (mal tínhamos chegado, começou a chover) com than, mas Hardly had I sat down when the phone rang (mal me tinha sentado, o telefone tocou) com when.",
+          "Para quem fala português, a dificuldade é que o português não tem nenhuma regra obrigatória deste tipo. Em português dizes «nunca vi» ou «raramente se queixa» sem mudar nada, por isso é fácil sair-te Never I have seen, que está errado. Lembra-te também de que o inglês só passa o auxiliar para a frente e deixa o verbo principal depois do sujeito: não Never saw I such a thing, mas Never did I see such a thing. Em contrapartida, depois de um advérbio comum como yesterday (ontem) não há inversão: Yesterday I saw Tom.",
+          "Uma condição também pode ficar sem if se puseres had, should ou were à frente: Had I known about the strike (se eu tivesse sabido da greve) significa If I had known about the strike. Should you need help (caso precise de ajuda) significa If you should need help, e Were it not for your help (se não fosse a tua ajuda) significa If it were not for your help. O português conhece algo parecido, mas só num estilo literário («tivesse eu sabido da greve...»); em inglês, estas formas são típicas de cartas formais e textos comerciais."
+        ],
+        "examples": [
+          {
+            "id": "b2-inversion-1",
+            "text": "Never have I seen such a beautiful sunset.",
+            "translation": "Nunca vi um pôr do sol tão bonito.",
+            "focus": "have I",
+            "distractors": [
+              "I have",
+              "I did",
+              "I"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-inversion-2",
+            "text": "Rarely does she complain about her job.",
+            "translation": "Raramente se queixa do trabalho.",
+            "focus": "does she",
+            "distractors": [
+              "she does",
+              "she",
+              "is she"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-inversion-3",
+            "text": "Not only did he forget my birthday, but he also lost the present I gave him.",
+            "translation": "Não só se esqueceu do meu aniversário, como ainda perdeu o presente que eu lhe tinha dado.",
+            "focus": "did he",
+            "distractors": [
+              "he",
+              "he did",
+              "has he"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-inversion-4",
+            "text": "No sooner had we arrived than it started to rain.",
+            "translation": "Mal tínhamos chegado, começou a chover.",
+            "focus": "had we",
+            "distractors": [
+              "we had",
+              "we",
+              "did we"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-inversion-5",
+            "text": "Hardly had I sat down when the phone rang.",
+            "translation": "Mal me tinha sentado, o telefone tocou.",
+            "focus": "when",
+            "distractors": [
+              "than",
+              "then"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-inversion-6",
+            "text": "Under no circumstances should you open this door.",
+            "translation": "Em circunstância alguma deves abrir esta porta.",
+            "focus": "should you",
+            "distractors": [
+              "you should",
+              "you must",
+              "you"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-inversion-7",
+            "text": "Not until I got home did I realise I had lost my keys.",
+            "translation": "Só quando cheguei a casa é que percebi que tinha perdido as chaves.",
+            "focus": "did I realise",
+            "distractors": [
+              "I realised",
+              "I did realise",
+              "had I realise"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-inversion-8",
+            "text": "Had I known about the strike, I would have taken the train.",
+            "translation": "Se eu tivesse sabido da greve, teria apanhado o comboio.",
+            "focus": "Had I known",
+            "distractors": [
+              "I had known",
+              "Did I know",
+              "Would I know"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "never",
+          "rarely",
+          "seldom",
+          "hardly",
+          "circumstance"
+        ]
+      }
+    },
+    {
+      "row": 3,
+      "label": "It was Tom who...: frases clivadas",
+      "lesson": {
+        "id": "b2-cleft-sentences",
+        "level": "b2",
+        "title": "Frases clivadas para dar ênfase: It was Tom who...",
+        "summary": "Com uma frase clivada (cleft sentence) destacas uma parte: It was Tom who broke it, What I need is a holiday, All I want is some sleep. O português faz o mesmo com «foi... que» e «o que... é»; em inglês, o cuidado está nas palavras de ligação.",
+        "pattern": [
+          "It is / It was + parte destacada + who / that...: It was Tom who broke it.",
+          "What + sujeito + verbo + is / was...: What I need is a holiday.",
+          "All I want is... / The reason why... / The place where..."
+        ],
+        "body": [
+          "A ordem das palavras em inglês é muito mais fixa do que em português, por isso, para destacar uma parte da frase, o inglês prefere dividi-la em duas. Isto chama-se cleft sentence (frase clivada). A forma mais simples é it is ou it was + a parte destacada + who ou that: It was Tom who broke the window, not Anna (foi o Tom que partiu a janela, não a Anna). É quase igual ao português, mas o inglês precisa do sujeito it: não Was Tom who..., mas It was Tom who... Para pessoas usas who ou that, para tudo o resto that: It was in Paris that they first met (foi em Paris que se conheceram). Aqui o português ajuda-te, porque também diz «que» e não «onde». Which é raro com coisas nesta construção e está errado depois de um lugar ou de um tempo como in Paris; what nunca se usa.",
+          "A segunda forma começa com what e deixa o importante para o fim: What I need is a long holiday (do que eu preciso é de umas longas férias). What happened was that the car broke down (o que aconteceu foi que o carro avariou) anuncia uma explicação. A parte com what funciona como um sujeito no singular, por isso a seguir vem normalmente is ou was: What I need is a long holiday, embora o português diga «férias» no plural. Quando «o que» abre a frase, como aqui, em inglês é what: não That I need nem Which I need, que é o que sai ao traduzir palavra a palavra. Mas se «o que» se refere a toda a oração anterior, o inglês usa which: He was late, which annoyed me (chegou atrasado, o que me irritou), nunca what.",
+          "All funciona de forma parecida: All I want is some sleep (só quero dormir um bocado). Atenção: nunca se diz all what nem everything what, embora o português «tudo o que» leve a isso; o correto é All I want ou All that I want. Também the reason why (a razão por que) e the place where (o sítio onde) destacam algo: The reason why I left was the noise (a razão por que me fui embora foi o barulho). Depois de the reason vem why ou that, nunca because, mesmo que penses em «porque». Ao falar, acentua bem a parte destacada: It was TOM who broke it. Assim quem te ouve percebe logo o que é importante."
+        ],
+        "examples": [
+          {
+            "id": "b2-cleft-sentences-1",
+            "text": "It was Tom who broke the window, not Anna.",
+            "translation": "Foi o Tom que partiu a janela, não a Anna.",
+            "focus": "who",
+            "distractors": [
+              "which",
+              "what"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-cleft-sentences-2",
+            "text": "What I need is a long holiday.",
+            "translation": "Do que eu preciso é de umas longas férias.",
+            "focus": "What",
+            "distractors": [
+              "That",
+              "Which",
+              "It"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-cleft-sentences-3",
+            "text": "All I want is some sleep.",
+            "translation": "Tudo o que eu quero é dormir um bocado.",
+            "focus": "All",
+            "distractors": [
+              "All what",
+              "Everything what",
+              "What all"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-cleft-sentences-4",
+            "text": "What happened was that the car broke down on the motorway.",
+            "translation": "O que aconteceu foi que o carro avariou na autoestrada.",
+            "focus": "What happened",
+            "distractors": [
+              "That happened",
+              "It happened",
+              "Which happened"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-cleft-sentences-5",
+            "text": "It was in Paris that they first met.",
+            "translation": "Foi em Paris que se conheceram.",
+            "focus": "that",
+            "distractors": [
+              "which",
+              "what",
+              "when"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-cleft-sentences-6",
+            "text": "The reason why I left was the noise.",
+            "translation": "A razão por que me fui embora foi o barulho.",
+            "focus": "why",
+            "distractors": [
+              "because",
+              "what",
+              "for"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-cleft-sentences-7",
+            "text": "The place where we stayed was right next to the beach.",
+            "translation": "O sítio onde ficámos era mesmo ao lado da praia.",
+            "focus": "where",
+            "distractors": [
+              "what",
+              "which",
+              "who"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "reason",
+          "place",
+          "need",
+          "happen",
+          "want"
+        ]
+      }
+    },
+    {
+      "row": 4,
+      "label": "Orações de particípio: Having finished, she left",
+      "lesson": {
+        "id": "b2-participle-clauses",
+        "level": "b2",
+        "title": "Orações de particípio: Walking home..., Having finished..., Built in 1890...",
+        "summary": "Uma oração de particípio encurta uma oração subordinada: Walking home (quando ia a pé para casa), Having finished the report (depois de acabar o relatório), Built in 1890 (construída em 1890). O sujeito tem de ser o mesmo da oração principal.",
+        "pattern": [
+          "-ing: ao mesmo tempo ou causa: Walking home, I met Tom. Not knowing what to do, I waited.",
+          "Having + particípio: antes: Having finished the report, she went home.",
+          "Particípio (passiva): Built in 1890, the house needs a new roof."
+        ],
+        "body": [
+          "Em vez de When I was walking home, I met an old friend (quando ia a pé para casa, encontrei um velho amigo) podes dizer de forma mais curta: Walking home, I met an old friend. Uma parte assim, sem sujeito e sem verbo conjugado, chama-se participle clause (oração de particípio). A forma em -ing descreve uma ação que acontece ao mesmo tempo que a principal, ou uma causa: Feeling tired, he went to bed early (como estava cansado, foi deitar-se cedo). A negação vem à frente: Not knowing what to do, I waited (como não sabia o que fazer, esperei), nunca Don't knowing. Estas frases soam um pouco a língua escrita; encontra-las muitas vezes em narrativas, relatórios e jornais.",
+          "Se a ação acontece antes da principal, usas having + past participle (particípio passado): Having finished the report, she went home (depois de acabar o relatório, foi para casa). Se a parte tem sentido passivo, o particípio fica sozinho: Built in 1890, the house needs a new roof (a casa, construída em 1890, precisa de um telhado novo). A casa foi construída, não construiu nada, por isso não se diz Building in 1890 nem Having built. O mesmo em Written in simple English, the book is ideal for beginners (escrito num inglês simples, o livro é ideal para principiantes).",
+          "O português conhece construções parecidas («tendo acabado o relatório», «construída em 1890»), mas na fala de Portugal o gerúndio é pouco usado: dizes antes «ao voltar para casa» ou «quando ia para casa». Em inglês, estas orações são bem mais frequentes, sobretudo por escrito. A regra mais importante: a oração de particípio tem o mesmo sujeito que a principal. Walking to the station, I was caught in the rain (a caminho da estação, apanhei uma chuvada) está certo, porque sou eu que vou e sou eu que me molho. Walking to the station, the rain started está errado, porque seria a chuva a ir para a estação. Os professores de inglês chamam a este erro dangling participle (particípio solto). Cuidado, porque o português é mais flexível: o gerúndio pode até ter o seu próprio sujeito («estando eu fora, assaltaram a casa»). Se os sujeitos forem diferentes, usa uma subordinada normal: While I was walking to the station, it started to rain (enquanto eu ia para a estação, começou a chover)."
+        ],
+        "examples": [
+          {
+            "id": "b2-participle-clauses-1",
+            "text": "Walking home, I met an old friend.",
+            "translation": "Quando ia a pé para casa, encontrei um velho amigo.",
+            "focus": "Walking",
+            "distractors": [
+              "Walk",
+              "Walked",
+              "To walk"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-participle-clauses-2",
+            "text": "Not knowing what to do, I waited by the phone.",
+            "translation": "Como não sabia o que fazer, fiquei à espera ao pé do telefone.",
+            "focus": "Not knowing",
+            "distractors": [
+              "Knowing not",
+              "Don't knowing",
+              "No knowing"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-participle-clauses-3",
+            "text": "Having finished the report, she went home.",
+            "translation": "Depois de acabar o relatório, ela foi para casa.",
+            "focus": "Having finished",
+            "distractors": [
+              "Have finished",
+              "Had finished",
+              "Having finish"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-participle-clauses-4",
+            "text": "Built in 1890, the house needs a new roof.",
+            "translation": "A casa foi construída em 1890 e precisa de um telhado novo.",
+            "focus": "Built",
+            "distractors": [
+              "Building",
+              "Having built",
+              "Builds"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-participle-clauses-5",
+            "text": "Feeling tired, he went to bed early.",
+            "translation": "Como estava cansado, foi deitar-se cedo.",
+            "focus": "Feeling",
+            "distractors": [
+              "Felt",
+              "Feel",
+              "To feel"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-participle-clauses-6",
+            "text": "Walking to the station, I was caught in the rain.",
+            "translation": "A caminho da estação, apanhei uma chuvada.",
+            "focus": "I was caught in the rain",
+            "distractors": [
+              "the rain started",
+              "it started to rain",
+              "the rain caught"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-participle-clauses-7",
+            "text": "Written in simple English, the book is ideal for beginners.",
+            "translation": "Como está escrito num inglês simples, o livro é ideal para principiantes.",
+            "focus": "Written",
+            "distractors": [
+              "Writing",
+              "Wrote",
+              "Having written"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "walk",
+          "finish",
+          "build",
+          "write",
+          "feel"
+        ]
+      }
+    },
+    {
+      "row": 5,
+      "label": "Relativas reduzidas: the man sitting there",
+      "lesson": {
+        "id": "b2-reduced-relatives",
+        "level": "b2",
+        "title": "Relativas reduzidas: the woman standing there, a book written in 1900",
+        "summary": "Muitas orações relativas podem ser encurtadas: the woman standing by the door (que está junto à porta), a book written in 1900 (escrito em 1900), the first person to arrive (a primeira a chegar). Com uma ação ativa, única e terminada, isto não funciona com -ing.",
+        "pattern": [
+          "Substantivo + -ing (ativa): the woman standing by the door = who is standing",
+          "Substantivo + particípio (passiva): a book written in 1900 = which was written",
+          "the first / the last / the only + substantivo + infinitivo com to: the first person to arrive"
+        ],
+        "body": [
+          "Uma oração relativa com who ou which mais be pode muitas vezes ser encurtada. The woman who is standing by the door (a mulher que está junto à porta) passa a the woman standing by the door: tiras who is e ficas com a forma em -ing. Também funciona quando a relativa tem um verbo simples que descreve um estado ou algo que dura: a box containing old letters (uma caixa com cartas antigas) significa a box which contains old letters. Da mesma forma, passengers travelling to Leeds (os passageiros que viajam para Leeds) significa passengers who are travelling to Leeds. Se a relativa tem sentido passivo, fica só o past participle (particípio passado): a book written in 1900 (um livro escrito em 1900) em vez de a book which was written in 1900, cars made in this factory (carros fabricados nesta fábrica).",
+          "Com o particípio, o português ajuda-te: «um livro escrito em 1900» tem a mesma ordem que a book written in 1900. Com a forma em -ing, pelo contrário, o português prefere uma relativa: diz-se «uma caixa que contém cartas», mas em inglês a box containing old letters é perfeitamente normal. Outra diferença: um particípio sozinho, sem complementos ou no máximo com um advérbio curto à frente, vem antes do substantivo, como qualquer adjetivo inglês: a broken window (uma janela partida), a recently built house (uma casa construída há pouco tempo).",
+          "Depois de the first (o primeiro), the last (o último), the only (o único) e muitas vezes depois de superlativos vem o infinitivo com to: Neil Armstrong was the first person to walk on the moon (Neil Armstrong foi a primeira pessoa a pisar a Lua). Isto substitui uma relativa inteira, who walked on the moon. Aqui o português é um bom guia: «o primeiro a chegar» corresponde exatamente a the first to arrive, com to no lugar de «a».",
+          "Não podes encurtar com -ing uma relativa ativa que fala de uma ação única e terminada antes da principal. The man who stole my bike was arrested (o homem que me roubou a bicicleta foi preso) fica assim; the man stealing my bike significaria que ele a está a roubar neste momento. Também não há forma de particípio quando o pronome relativo é complemento direto: the film that I saw yesterday (o filme que vi ontem) só pode ser encurtado para the film I saw yesterday."
+        ],
+        "examples": [
+          {
+            "id": "b2-reduced-relatives-1",
+            "text": "The woman standing by the door is my aunt.",
+            "translation": "A mulher que está junto à porta é a minha tia.",
+            "focus": "standing",
+            "distractors": [
+              "stands",
+              "is standing",
+              "to stand"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-reduced-relatives-2",
+            "text": "She gave me a book written by her grandfather.",
+            "translation": "Ela deu-me um livro escrito pelo avô dela.",
+            "focus": "written",
+            "distractors": [
+              "writing",
+              "wrote",
+              "was written"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-reduced-relatives-3",
+            "text": "Neil Armstrong was the first person to walk on the moon.",
+            "translation": "Neil Armstrong foi a primeira pessoa a pisar a Lua.",
+            "focus": "to walk",
+            "distractors": [
+              "walked",
+              "who walk",
+              "walk"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-reduced-relatives-4",
+            "text": "Passengers travelling to Leeds should change at York.",
+            "translation": "Os passageiros que viajam para Leeds devem mudar de comboio em York.",
+            "focus": "travelling",
+            "distractors": [
+              "travelled",
+              "travel",
+              "who travelling"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-reduced-relatives-5",
+            "text": "The cars made in this factory are sold all over Europe.",
+            "translation": "Os carros fabricados nesta fábrica são vendidos em toda a Europa.",
+            "focus": "made",
+            "distractors": [
+              "making",
+              "make",
+              "are made"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-reduced-relatives-6",
+            "text": "The only person to help me was my neighbour.",
+            "translation": "A única pessoa que me ajudou foi a minha vizinha.",
+            "focus": "to help",
+            "distractors": [
+              "helped",
+              "who help",
+              "help"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-reduced-relatives-7",
+            "text": "The man who stole my bike last week was arrested yesterday.",
+            "translation": "O homem que me roubou a bicicleta na semana passada foi preso ontem.",
+            "focus": "who stole",
+            "distractors": [
+              "stealing",
+              "stolen",
+              "stole"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "stand",
+          "write",
+          "first",
+          "only",
+          "travel",
+          "make"
+        ]
+      }
+    },
+    {
+      "row": 6,
+      "label": "It is said that...: a passiva para relatar",
+      "lesson": {
+        "id": "b2-passive-reporting",
+        "level": "b2",
+        "title": "Relatar com a passiva: It is said that..., He is said to be...",
+        "summary": "Onde o português diz «diz-se que» ou «dizem que», o inglês usa a passiva: It is said that he is rich ou He is said to be rich (diz-se que é rico). Para o passado usa-se o infinitivo perfeito: is believed to have been built.",
+        "pattern": [
+          "It is said / believed / thought / expected + that + oração: It is said that the hotel is haunted.",
+          "Sujeito + is said / believed + to + infinitivo: He is said to be very rich.",
+          "Passado: to have + particípio: The castle is believed to have been built in 1200."
+        ],
+        "body": [
+          "Nas notícias e nos textos informativos quer-se muitas vezes dizer o que se afirma ou se supõe em geral, sem dizer quem o afirma. O português usa para isso «diz-se que», «dizem que» ou «ao que parece». O inglês usa a passiva com verbos como say (dizer), believe (acreditar), think (pensar), expect (esperar), report (noticiar), know (saber) e consider (considerar). A primeira forma começa com it: It is said that the hotel is haunted (diz-se que o hotel é assombrado), It is believed that the fire was started deliberately (acredita-se que o incêndio foi fogo posto). Aqui vai sempre it, nunca there nem one. E não o omitas: como «diz-se» não tem sujeito em português, sai facilmente Is said that..., o que em inglês está errado.",
+          "A segunda forma faz da pessoa ou da coisa o sujeito e junta um infinitivo com to: He is said to be very rich (diz-se que é muito rico), Prices are expected to rise again next year (espera-se que os preços voltem a subir no próximo ano). Com dizer, crer ou pensar, o português não tem esta construção pessoal (não se diz «ele é dito ser rico»), por isso vais ter de a praticar. Aqui não pode vir uma oração com that: não He is said that he is rich. Se se trata de algo passado, usas o perfect infinitive (infinitivo perfeito), to have + particípio: The suspect is thought to have left the country (pensa-se que o suspeito deixou o país). Na passiva é to have been + particípio: The castle is believed to have been built in 1200 (crê-se que o castelo foi construído em 1200). Nas notícias portuguesas, o mesmo sentido aparece muitas vezes no futuro composto: «o suspeito terá deixado o país».",
+          "No dia a dia ouves muitas vezes be supposed to com o mesmo sentido, como o português «parece que» ou «dizem que»: The film is supposed to be very good (dizem que o filme é muito bom), ou seja, pelo que se ouve. Ao falar, o d de supposed quase não se ouve, mas escreve-se sempre: supposed to, nunca suppose to. As outras formas soam bastante formais e pertencem às notícias, relatórios e guias de viagem; numa conversa dirias antes People say... ou Apparently... (ao que parece)."
+        ],
+        "examples": [
+          {
+            "id": "b2-passive-reporting-1",
+            "text": "It is said that the hotel is haunted.",
+            "translation": "Diz-se que o hotel é assombrado.",
+            "focus": "said",
+            "distractors": [
+              "say",
+              "told",
+              "spoken"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-passive-reporting-2",
+            "text": "He is said to be very rich.",
+            "translation": "Diz-se que ele é muito rico.",
+            "focus": "to be",
+            "distractors": [
+              "being",
+              "is",
+              "that he is"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-passive-reporting-3",
+            "text": "The castle is believed to have been built in 1200.",
+            "translation": "Crê-se que o castelo foi construído no ano de 1200.",
+            "focus": "to have been built",
+            "distractors": [
+              "to be built",
+              "to have built",
+              "that it was built"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-passive-reporting-4",
+            "text": "Prices are expected to rise again next year.",
+            "translation": "Espera-se que os preços voltem a subir no próximo ano.",
+            "focus": "are expected to",
+            "distractors": [
+              "are expected that",
+              "expect to",
+              "are expecting to"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-passive-reporting-5",
+            "text": "The suspect is thought to have left the country last week.",
+            "translation": "Pensa-se que o suspeito deixou o país na semana passada.",
+            "focus": "to have left",
+            "distractors": [
+              "to leave",
+              "that he left",
+              "having left"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-passive-reporting-6",
+            "text": "It is believed that the fire was started deliberately.",
+            "translation": "Acredita-se que o incêndio foi fogo posto.",
+            "focus": "It",
+            "distractors": [
+              "There",
+              "One",
+              "That"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-passive-reporting-7",
+            "text": "The film is supposed to be very good.",
+            "translation": "Dizem que o filme é muito bom.",
+            "focus": "supposed",
+            "distractors": [
+              "suppose",
+              "supposing"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "say",
+          "believe",
+          "think",
+          "expect",
+          "suppose",
+          "report"
+        ]
+      }
+    },
+    {
+      "row": 7,
+      "label": "was going to, would, was about to: futuro no passado",
+      "lesson": {
+        "id": "b2-future-in-past",
+        "level": "b2",
+        "title": "O futuro visto do passado: was going to, would, was about to",
+        "summary": "Quando contas algo passado, will passa a would, am going to passa a was going to e am about to passa a was about to. Was going to descreve muitas vezes planos que não se concretizaram: I was going to call you, but...",
+        "pattern": [
+          "was / were going to + forma base: plano no passado (muitas vezes não realizado)",
+          "would + forma base: She knew she would be late. Tom said he would help.",
+          "was / were about to (prestes a): We were about to leave. formal: He was to become..."
+        ],
+        "body": [
+          "Às vezes, na tua história, colocas-te no passado e olhas para a frente a partir daí. Então as formas de futuro recuam um tempo. Will passa a would: She knew she would be late (ela sabia que ia chegar atrasada). Am going to passa a was going to: I thought it was going to rain (pensei que ia chover). Am about to (estou prestes a) passa a was about to: We were about to leave when it started to snow (estávamos prestes a sair quando começou a nevar). Estas formas chamam-se future in the past (futuro no passado). O português faz exatamente o mesmo: «vou chegar» passa a «ia chegar» ou «chegaria», e «estou prestes a» passa a «estava prestes a».",
+          "Was going to é especialmente útil para planos que acabaram por não se realizar: I was going to call you, but my battery ran out (ia ligar-te, mas a bateria acabou-se). Corresponde ao português «ia» ou «tinha pensado»; will aqui está errado. I wanted to call you (queria ligar-te) também está certo, mas sublinha o desejo; was going to mostra o plano firme. They were going to get married in June, but they split up (iam casar-se em junho, mas separaram-se).",
+          "No discurso indireto, will também passa a would: Tom said he would help us move, but he never turned up (o Tom disse que nos ajudava na mudança, mas nunca apareceu). Se a promessa ainda está de pé, podes manter will, tal como em português podes dizer «disse que nos vai ajudar»; se o assunto já está arrumado, como aqui, só serve would. Was to exprime, em inglês formal e narrativo, o que de facto aconteceu mais tarde, muitas vezes como um destino: He was to become president ten years later (dez anos mais tarde, viria a ser presidente). É o mesmo uso do português «viria a» ou do condicional em «nunca mais voltaria a ver a sua terra»."
+        ],
+        "examples": [
+          {
+            "id": "b2-future-in-past-1",
+            "text": "I was going to call you, but my battery ran out.",
+            "translation": "Ia ligar-te, mas a bateria acabou-se.",
+            "focus": "was going to",
+            "distractors": [
+              "will",
+              "am going to",
+              "would have"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-future-in-past-2",
+            "text": "When she missed the bus, she knew she would be late for the meeting.",
+            "translation": "Quando perdeu o autocarro, ela soube que ia chegar atrasada à reunião.",
+            "focus": "would",
+            "distractors": [
+              "will",
+              "is going to",
+              "shall"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-future-in-past-3",
+            "text": "We were about to leave when it started to snow.",
+            "translation": "Estávamos prestes a sair quando começou a nevar.",
+            "focus": "were about to",
+            "distractors": [
+              "are about to",
+              "were about",
+              "will"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-future-in-past-4",
+            "text": "He was to become president ten years later.",
+            "translation": "Dez anos mais tarde, viria a ser presidente.",
+            "focus": "was to",
+            "distractors": [
+              "is to",
+              "was going",
+              "has to"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-future-in-past-5",
+            "text": "Tom said he would help us move, but he never turned up.",
+            "translation": "O Tom disse que nos ajudava na mudança, mas nunca apareceu.",
+            "focus": "would",
+            "distractors": [
+              "will",
+              "is going to",
+              "shall"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-future-in-past-6",
+            "text": "I thought it was going to rain, so I took an umbrella.",
+            "translation": "Pensei que ia chover, por isso levei um guarda-chuva.",
+            "focus": "was going to",
+            "distractors": [
+              "is going to",
+              "will",
+              "goes to"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-future-in-past-7",
+            "text": "They were going to get married in June, but they split up.",
+            "translation": "Iam casar-se em junho, mas depois separaram-se.",
+            "focus": "were going to",
+            "distractors": [
+              "are going to",
+              "will",
+              "were going"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "go",
+          "about",
+          "would",
+          "become",
+          "plan"
+        ]
+      }
+    },
+    {
+      "row": 8,
+      "label": "needn't have, had better: modais avançados",
+      "lesson": {
+        "id": "b2-modals-advanced",
+        "level": "b2",
+        "title": "Verbos modais avançados: needn't have, had better, be supposed to",
+        "summary": "Needn't have done quer dizer: fizeste-o, mas não era preciso. Had better é um conselho urgente ou um aviso. Be supposed to descreve expectativas e regras, be bound to e be likely to probabilidade, e would rather uma preferência.",
+        "pattern": [
+          "needn't have + particípio (feito, mas desnecessário) / didn't need to + forma base (desnecessário)",
+          "had better ('d better) + forma base: You'd better hurry. / be supposed to: We're supposed to...",
+          "be bound to / be likely to + forma base; would rather + forma base; would rather + pessoa + past"
+        ],
+        "body": [
+          "Needn't have + particípio diz que alguém fez uma coisa que não era necessária: You needn't have brought a present (não precisavas de ter trazido um presente) é o que dizes quando o presente já está em cima da mesa. Didn't need to + forma base diz só que algo não era necessário, e normalmente também não se fez: We didn't need to queue, so we went straight in (não precisámos de fazer fila, por isso entrámos logo). O português «não precisavas de ter trazido nada» corresponde, portanto, a needn't have. Não confundas com mustn't, que exprime proibição: mustn't have não tem este sentido.",
+          "Had better, quase sempre abreviado para 'd better, é um conselho urgente, muitas vezes com um aviso, como o português «é melhor»: You'd better hurry, or you'll miss the bus (é melhor despachares-te, senão perdes o autocarro). É mais forte do que should (devias) e refere-se a agora ou a daqui a pouco, embora leve had. A seguir vem a forma base sem to: não better to hurry. A negativa é You'd better not... Be supposed to descreve o que se espera ou o que uma regra manda, como o português «é suposto», e muitas vezes também que na realidade as coisas são diferentes: We're supposed to be at the station by six (é suposto estarmos na estação o mais tardar às seis).",
+          "Be bound to (de certeza) e be likely to (é provável que) dizem até que ponto uma coisa é segura: It's bound to rain at the weekend (de certeza que chove no fim de semana), She's likely to be late again (o mais provável é ela voltar a chegar atrasada). Repara que o inglês põe a pessoa como sujeito, She's likely to..., enquanto o português diz «é provável que ela...». Aqui likely é um adjetivo com be; probably (provavelmente), pelo contrário, é um advérbio e não pode vir com to: She'll probably be late.",
+          "Would rather, abreviado 'd rather (preferir), exprime uma preferência e é seguido da forma base sem to: I'd rather stay at home tonight (prefiro ficar em casa hoje à noite). Quando se trata do que outra pessoa deve fazer, vem a pessoa e o past simple, embora se fale do presente: I'd rather you didn't tell anyone (preferia que não contasses a ninguém). É como o pretérito imperfeito do conjuntivo em «preferia que não contasses»: uma forma de passado para um desejo presente."
+        ],
+        "examples": [
+          {
+            "id": "b2-modals-advanced-1",
+            "text": "You needn't have brought a present, but thank you!",
+            "translation": "Não precisavas de ter trazido um presente, mas obrigado!",
+            "focus": "needn't have brought",
+            "distractors": [
+              "mustn't have brought",
+              "needn't brought",
+              "don't need brought"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-modals-advanced-2",
+            "text": "You'd better hurry, or you'll miss the bus.",
+            "translation": "É melhor despachares-te, senão perdes o autocarro.",
+            "focus": "better hurry",
+            "distractors": [
+              "better to hurry",
+              "better hurried",
+              "better hurrying"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-modals-advanced-3",
+            "text": "We're supposed to be at the station by six.",
+            "translation": "É suposto estarmos na estação o mais tardar às seis.",
+            "focus": "supposed to",
+            "distractors": [
+              "suppose to",
+              "supposed",
+              "supposing to"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-modals-advanced-4",
+            "text": "It's bound to rain at the weekend.",
+            "translation": "De certeza que chove no fim de semana.",
+            "focus": "bound to",
+            "distractors": [
+              "bound",
+              "binding to",
+              "bound for"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-modals-advanced-5",
+            "text": "I'd rather stay at home tonight.",
+            "translation": "Prefiro ficar em casa hoje à noite.",
+            "focus": "stay",
+            "distractors": [
+              "to stay",
+              "staying",
+              "stayed"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-modals-advanced-6",
+            "text": "I'd rather you didn't tell anyone.",
+            "translation": "Preferia que não contasses a ninguém.",
+            "focus": "didn't tell",
+            "distractors": [
+              "not to tell",
+              "wouldn't tell",
+              "to not tell"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-modals-advanced-7",
+            "text": "She's likely to be late again.",
+            "translation": "O mais provável é ela voltar a chegar atrasada.",
+            "focus": "likely to",
+            "distractors": [
+              "likely",
+              "probably to",
+              "likely that"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-modals-advanced-8",
+            "text": "We didn't need to queue, so we went straight in.",
+            "translation": "Não precisámos de fazer fila, por isso entrámos logo.",
+            "focus": "didn't need to",
+            "distractors": [
+              "needn't",
+              "mustn't",
+              "hadn't to"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "need",
+          "better",
+          "suppose",
+          "bound",
+          "likely",
+          "rather"
+        ]
+      }
+    },
+    {
+      "row": 9,
+      "label": "It's time we left, as if he knew: passado irreal",
+      "lesson": {
+        "id": "b2-unreal-past",
+        "level": "b2",
+        "title": "O passado irreal: It's time we left, as if he knew",
+        "summary": "Depois de it's time, would rather, as if, suppose e if only vem muitas vezes o past simple, embora se fale do presente: mostra que algo não é realmente assim. Depois de if only, as if e suppose usa-se, num estilo cuidado, were para todas as pessoas.",
+        "pattern": [
+          "It's (high) time + sujeito + past simple: It's time we went home.",
+          "would rather / would sooner + pessoa + past: I'd sooner you didn't smoke.",
+          "as if / as though, suppose, if only + past: He talks as if he knew everything."
+        ],
+        "body": [
+          "Já conheces o past simple (passado simples) de frases como If I had more time (se eu tivesse mais tempo): aí fala do presente e mostra que algo não é real. Este unreal past (passado irreal) aparece também depois de algumas expressões fixas, onde o português usa o conjuntivo ou o infinitivo. It's time ou it's high time + sujeito + past simple diz que algo devia acontecer agora e que, na verdade, já vem atrasado: It's time we went home (está na hora de irmos para casa), It's high time you found a job (já é mais que tempo de arranjares um emprego). Atenção: o português diz «está na hora de irmos», com o infinitivo pessoal, mas o inglês põe o passado: não It's time we go. Sem sujeito também se pode dizer It's time to go (está na hora de ir).",
+          "Depois de would rather e would sooner (preferir) + pessoa também vem o past simple: I'd sooner you didn't smoke in the car (preferia que não fumasses no carro). As if e as though (como se) com past simple descrevem algo que não é verdade: He talks as if he knew everything (fala como se soubesse tudo), mas não sabe tudo. Pelo contrário, se pode ser verdade, vem o tempo normal: It looks as if it's going to rain (parece que vai chover), e provavelmente vai mesmo chover. Aqui o português não te serve de guia, porque «como se» leva sempre conjuntivo; em inglês, o que decide é se a coisa pode ou não ser verdade. E não traduzas «como se» palavra a palavra: like if não existe, diz-se as if ou as though.",
+          "Suppose ou supposing (imagina que, supondo que) com past simple põe uma possibilidade em cima da mesa: Suppose you lost your job, what would you do? (imagina que perdias o emprego, o que farias?). If only (quem me dera, se ao menos) exprime um desejo que agora não se cumpre: If only I had more time! (quem me dera ter mais tempo!). Num estilo cuidado, sobretudo por escrito, usa-se were em vez de was para todas as pessoas: If only she were here (se ao menos ela estivesse aqui). Na conversa também ouves was. Para um estado não vem would depois de if only: não If only I would have more time. If only + would só se usa quando desejas que alguém faça alguma coisa: If only he would listen! (se ao menos ele ouvisse!)"
+        ],
+        "examples": [
+          {
+            "id": "b2-unreal-past-1",
+            "text": "It's time we went home.",
+            "translation": "Está na hora de irmos para casa.",
+            "focus": "went",
+            "distractors": [
+              "will go",
+              "have gone",
+              "are going"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-unreal-past-2",
+            "text": "I'd sooner you didn't smoke in the car.",
+            "translation": "Preferia que não fumasses no carro.",
+            "focus": "didn't smoke",
+            "distractors": [
+              "not to smoke",
+              "won't smoke",
+              "wouldn't smoke"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-unreal-past-3",
+            "text": "He talks as if he knew everything.",
+            "translation": "Ele fala como se soubesse tudo.",
+            "focus": "knew",
+            "distractors": [
+              "would know",
+              "has known",
+              "is knowing"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-unreal-past-4",
+            "text": "It looks as if it's going to rain.",
+            "translation": "Parece que vai chover a qualquer momento.",
+            "focus": "as if",
+            "distractors": [
+              "like if",
+              "as when",
+              "how if"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-unreal-past-5",
+            "text": "If only I had more time!",
+            "translation": "Quem me dera ter mais tempo!",
+            "focus": "had",
+            "distractors": [
+              "have",
+              "would have",
+              "will have"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-unreal-past-6",
+            "text": "Suppose you lost your job, what would you do?",
+            "translation": "Imagina que perdias o emprego, o que farias?",
+            "focus": "lost",
+            "distractors": [
+              "will lose",
+              "would lose",
+              "have lost"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-unreal-past-7",
+            "text": "If only she were here!",
+            "translation": "Se ao menos ela estivesse aqui!",
+            "focus": "were",
+            "distractors": [
+              "is",
+              "be",
+              "would be"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-unreal-past-8",
+            "text": "It's high time you found a job.",
+            "translation": "Já é mais que tempo de arranjares um emprego.",
+            "focus": "found",
+            "distractors": [
+              "will find",
+              "have found",
+              "would find"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "time",
+          "rather",
+          "sooner",
+          "suppose",
+          "only"
+        ]
+      }
+    }
+  ]
+}
