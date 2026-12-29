@@ -838,5 +838,1853 @@
     }
    }
   ]
+ },
+ {
+  "id": "topik2-long-text-0021",
+  "section": "reading",
+  "type": "long-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "마지막 열차가 떠난 뒤에도 역장 영식 씨는 한참 동안 매표소 창구 앞을 떠나지 못했다. 삼십 년 넘게 일해 온 이 작은 역에는 내일부터 기차가 서지 않는다. 하루 승객이 열 명도 되지 않는 역을 계속 운영할 수는 없다는 것이 철도 회사의 설명이었다. 영식 씨도 그 말이 틀리지 않다는 것을 누구보다 잘 알고 있었다. 그래도 매일 아침 첫차를 타던 학생들, 장날마다 보따리를 이고 오던 할머니들의 얼굴이 하나둘 떠올랐다. 그는 서랍에서 마지막으로 남은 종이 승차권 묶음을 꺼내 손바닥으로 천천히 쓸어 보았다. 그때 역 앞에 낯익은 트럭 한 대가 멈춰 섰다. 이웃 마을에서 과수원을 하는 김 씨가 사과 한 상자를 들고 대합실로 들어왔다. \"역장님, 그동안 고생 많으셨습니다. 역은 없어져도 우리는 역장님을 잊지 않을 겁니다.\" 영식 씨는 대답 대신 창구 유리를 닦는 척하며 고개를 돌렸다. 목이 메어 아무 말도 나오지 않았기 때문이다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-long-text-0021-1",
+    "stem": "'창구 유리를 닦는 척하며 고개를 돌렸다'에 나타난 '영식 씨'의 심정으로 알맞은 것은 무엇입니까?",
+    "choices": [
+     "귀찮고 짜증스럽다",
+     "고맙고 뭉클하다",
+     "부끄럽고 민망하다",
+     "홀가분하고 후련하다"
+    ],
+    "answer": 1,
+    "explanation": {
+     "en": "He turns away because he is choked up by the neighbour's thanks, so he is moved and grateful. He hides his face out of emotion, not embarrassment."
+    }
+   },
+   {
+    "id": "topik2-long-text-0021-2",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "영식 씨는 역이 문을 닫는 이유를 이해하지 못했다.",
+     "김 씨는 기차를 타려고 역에 들렀다.",
+     "이 역을 이용하는 사람은 매우 적었다.",
+     "이 역은 다음 달부터 기차가 서지 않는다."
+    ],
+    "answer": 2,
+    "explanation": {
+     "en": "Fewer than ten passengers a day used the station. Yeongsik understood the company's reason, Kim came to thank him, and trains stop from tomorrow, not next month."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-long-text-0022",
+  "section": "reading",
+  "type": "long-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "바다에 버려지거나 잃어버린 그물과 통발 같은 고기잡이 도구를 '폐어구'라고 한다. 거센 파도에 그물이 찢겨 떠내려가기도 하고, 낡은 도구를 처리하는 데 드는 비용을 아끼려고 일부러 버리는 경우도 있다. 문제는 이렇게 버려진 도구가 바닷속에서도 （　　）는 점이다. 바닷속을 떠다니는 그물에 물고기가 걸려 죽으면, 그 물고기를 먹으려고 다가온 다른 생물이 다시 그물에 걸리는 일이 되풀이된다. 사람이 없는데도 고기잡이가 계속되는 셈이어서 이를 '유령 어업'이라고 부르기도 한다. 게다가 요즘의 그물은 대부분 질긴 합성 섬유로 만들어져 수십 년이 지나도 잘 썩지 않는다. 바다에 가라앉은 도구를 찾아 건져 내는 데에는 큰 비용이 들기 때문에 처음부터 버려지지 않게 하는 것이 더 중요하다. 그래서 일부 지역에서는 다 쓴 어구를 항구로 가져오면 돈을 돌려주거나, 어구마다 주인의 이름을 표시하게 하는 제도를 시행하고 있다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-long-text-0022-1",
+    "stem": "（　　）에 들어갈 내용으로 가장 알맞은 것은 무엇입니까?",
+    "choices": [
+     "빠르게 썩어 물고기의 먹이가 된다",
+     "물고기들이 숨어 지내는 집이 된다",
+     "파도에 밀려 대부분 해안으로 돌아온다",
+     "쉬지 않고 바다 생물을 붙잡는다"
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "The next sentences describe fish caught in drifting nets attracting others that are caught in turn, which is why it is called ghost fishing; the nets do not rot, so they cannot become food."
+    }
+   },
+   {
+    "id": "topik2-long-text-0022-2",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "어구 처리에 드는 돈 때문에 어구를 버리는 사람도 있다.",
+     "요즘의 그물은 바닷물 속에서 몇 년이면 썩어 없어진다.",
+     "바다에 가라앉은 어구는 적은 비용으로 쉽게 건져 낼 수 있다.",
+     "유령 어업은 어부가 버린 그물로 몰래 고기를 잡는 것을 말한다."
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "Some gear is thrown away on purpose to save the cost of disposing of it. Modern nets last for decades, raising sunken gear is costly, and ghost fishing means nets go on catching with no one there."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-long-text-0023",
+  "section": "reading",
+  "type": "long-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "요즘 식당이나 카페에 가면 직원 대신 무인 주문기가 손님을 맞는 경우가 많다. 가게 입장에서는 인건비를 줄일 수 있고, 손님도 줄을 서지 않고 빠르게 주문할 수 있으니 편리하다고 할 수 있다. 그러나 모든 사람이 이 편리함을 누리는 것은 아니다. 화면의 글씨가 작고 메뉴를 고르는 단계가 복잡해서 노인들 가운데에는 주문을 포기하고 그냥 돌아서는 사람도 적지 않다. 뒤에 선 사람들의 눈치를 보다가 （　　） 가게를 나왔다는 이야기도 흔히 들린다. 기술이 발전할수록 삶이 편해져야 하는데, 오히려 누군가에게는 밥 한 끼 사 먹는 일조차 어려워진 것이다. 이는 개인이 기계 사용법을 익히지 않은 탓으로만 돌릴 문제가 아니다. 무인 주문기를 만드는 회사는 글씨 크기를 키우고 음성 안내 기능을 넣는 등 누구나 쉽게 쓸 수 있게 설계해야 한다. 또한 가게에서도 도움이 필요한 손님을 위해 직원을 최소한 한 명은 두어야 한다. 기술의 수준은 얼마나 새로운가가 아니라 얼마나 많은 사람이 함께 쓸 수 있는가로 평가되어야 한다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-long-text-0023-1",
+    "stem": "필자가 이 글을 쓴 목적은 무엇입니까?",
+    "choices": [
+     "노인들에게 무인 주문기 사용법을 가르치자고 제안하려고",
+     "무인 주문기가 인건비를 줄이는 원리를 설명하려고",
+     "가게들이 무인 주문기를 더 많이 들이도록 권하려고",
+     "누구나 쓸 수 있게 무인 주문기를 바꾸자고 주장하려고"
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "The writer says the problem is not the users' fault and asks makers and shops to make kiosks usable by everyone. Teaching older people is exactly the individual-blame view the writer rejects."
+    }
+   },
+   {
+    "id": "topik2-long-text-0023-2",
+    "stem": "（　　）에 들어갈 내용으로 가장 알맞은 것은 무엇입니까?",
+    "choices": [
+     "원하던 메뉴를 넉넉히 산 채",
+     "결국 아무것도 사지 못한 채",
+     "직원에게 친절한 안내를 받은 채",
+     "뒤에 선 사람보다 먼저 주문을 마친 채"
+    ],
+    "answer": 1,
+    "explanation": {
+     "en": "The sentence gives an example of older people giving up on ordering, so they left without buying anything."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-long-text-0024",
+  "section": "reading",
+  "type": "long-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "지난주 ○○시의 한 건설 현장에서 일하던 50대 노동자가 쓰러져 병원으로 옮겨졌다. 그날 낮 기온은 36도를 넘었지만, 공사 기간을 맞춰야 한다는 이유로 작업은 오후 내내 계속되었다고 한다. 폭염이 해마다 길어지고 강해지면서 이처럼 야외에서 일하다 더위로 쓰러지는 사람이 늘고 있다. ○○시는 기온이 33도를 넘으면 한 시간마다 10분 이상 쉬도록 권하는 지침을 마련해 두었다. 그러나 이 지침은 지키지 않아도 처벌을 받지 않아, 현장에서는 제대로 지켜지지 않는 경우가 많다. 그늘진 휴게 공간이 없어 쉬는 시간에도 햇볕 아래 앉아 있어야 하는 곳도 적지 않다. 특히 하루 일한 만큼 돈을 받는 일용직 노동자들은 쉬겠다는 말을 꺼내기조차 어렵다. 폭염은 이제 해마다 찾아오는 재해가 되었다. 휴식 시간을 법으로 보장하고 이를 어긴 사업장에는 책임을 묻는 등 노동자의 생명을 지키기 위한 실질적인 장치가 필요하다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-long-text-0024-1",
+    "stem": "중심 생각은 무엇입니까?",
+    "choices": [
+     "폭염 속 노동자의 휴식은 법으로 보장되어야 한다.",
+     "폭염이 오면 모든 건설 공사를 멈춰야 한다.",
+     "노동자 스스로 더위에 대비해 건강을 챙겨야 한다.",
+     "공사 기간을 지키는 것이 무엇보다 중요하다."
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "The report ends by calling for rest time guaranteed by law and penalties for violators. It never asks for all construction to stop."
+    }
+   },
+   {
+    "id": "topik2-long-text-0024-2",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "노동자가 쓰러진 날은 오후에 작업이 중단되었다.",
+     "대부분의 현장에는 그늘진 휴게 공간이 있다.",
+     "지금의 폭염 휴식 지침은 의무가 아닌 권고이다.",
+     "일용직 노동자들은 쉬겠다는 요구를 쉽게 한다."
+    ],
+    "answer": 2,
+    "explanation": {
+     "en": "The city's guideline carries no penalty, so it is only a recommendation. Work went on all afternoon, many sites lack shade, and day labourers find it hard to ask for rest."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-long-text-0025",
+  "section": "reading",
+  "type": "long-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "아버지가 시골집을 정리하고 요양원에 들어가시기로 한 날, 수진은 오랜만에 고향 집 다락방에 올라갔다. 기자가 된 지 십오 년, 아버지는 딸이 쓴 기사에 대해 한 번도 아는 척을 한 적이 없었다. 명절에 내려와 회사 이야기를 꺼내도 아버지는 텔레비전 소리만 키울 뿐이었다. 그래서 수진은 아버지가 딸의 일에 관심이 없다고 믿어 왔다. 먼지 쌓인 상자들 사이에서 수진은 낡은 공책 몇 권을 발견했다. 펼쳐 보니 수진의 이름이 적힌 신문 기사들이 날짜순으로 빼곡하게 붙어 있었다. 기사 옆 여백에는 아버지의 서툰 글씨로 '오늘 것은 어려운 말이 많다', '이 기사는 우리 딸답다' 같은 짧은 메모가 적혀 있었다. 가장 최근의 기사는 불과 지난주에 실린 것이었다. 수진은 공책을 가슴에 안은 채 다락방 계단에 주저앉았다. 아래층에서 짐을 나르던 아버지가 왜 그렇게 조용하냐고 소리쳤다. 수진은 \"아무것도 아니에요.\"라고 대답했지만 떨리는 목소리를 감출 수가 없었다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-long-text-0025-1",
+    "stem": "'공책을 가슴에 안은 채 다락방 계단에 주저앉았다'에 나타난 '수진'의 심정으로 알맞은 것은 무엇입니까?",
+    "choices": [
+     "실망스럽고 몹시 허탈하다",
+     "미안하고 가슴이 벅차다",
+     "억울하고 원망스럽다",
+     "놀랍고 무섭다"
+    ],
+    "answer": 1,
+    "explanation": {
+     "en": "She had believed her father did not care, then finds he kept every article with notes, so she feels sorry for misjudging him and deeply moved."
+    }
+   },
+   {
+    "id": "topik2-long-text-0025-2",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "아버지는 최근까지 딸의 기사를 모아 왔다.",
+     "아버지는 명절마다 딸에게 회사 일을 자세히 물었다.",
+     "수진은 아버지와 함께 다락방을 정리했다.",
+     "공책에는 아버지가 딸에게 쓴 긴 편지가 있었다."
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "The latest clipping was from just last week. The father turned up the TV instead of asking, he was downstairs, and the notebook held only short notes."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-long-text-0026",
+  "section": "reading",
+  "type": "long-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "지진이 일어나면 땅이 흔들리면서 그 위에 서 있는 건물도 함께 흔들린다. 예전에는 건물이 무너지지 않게 하려면 기둥과 벽을 최대한 튼튼하고 두껍게 만들어야 한다고 생각했다. 그러나 아무리 단단한 건물이라도 강한 지진이 오래 계속되면 결국 금이 가거나 부서질 수 있다. 그래서 최근에는 땅의 흔들림을 （　　） 방식이 주목받고 있다. 이를 '면진' 설계라고 하는데, 건물과 땅 사이에 고무와 쇠를 여러 겹 쌓은 장치를 넣는 것이 대표적이다. 땅이 옆으로 크게 움직여도 이 장치가 늘어났다 줄어들며 힘을 흡수하기 때문에 건물은 천천히 조금만 움직이게 된다. 덕분에 건물 자체뿐 아니라 안에 있는 사람과 가구, 장비도 덜 흔들린다. 이 때문에 지진 뒤에도 곧바로 진료를 해야 하는 병원이나 중요한 자료를 보관하는 시설에 특히 많이 쓰인다. 다만 설치 비용이 많이 들고, 이미 지어진 건물에 나중에 넣기는 쉽지 않다는 한계가 있다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-long-text-0026-1",
+    "stem": "（　　）에 들어갈 내용으로 가장 알맞은 것은 무엇입니까?",
+    "choices": [
+     "건물 전체에 고르게 퍼뜨려 더 키우는",
+     "미리 알아내어 주민들에게 알려 주는",
+     "두꺼운 기둥과 벽으로 끝까지 버티는",
+     "건물에 그대로 전하지 않고 중간에서 줄이는"
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "The device between ground and building absorbs the force so the building moves only a little. Thick walls and pillars are the older approach the text contrasts with."
+    }
+   },
+   {
+    "id": "topik2-long-text-0026-2",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "면진 설계는 건물 안의 가구까지 보호하지는 못한다.",
+     "면진 장치는 주로 나무와 흙을 겹쳐 만든다.",
+     "면진 장치는 기존 건물에 나중에 설치하기 어렵다.",
+     "면진 설계는 비용이 적게 들어 널리 쓰인다."
+    ],
+    "answer": 2,
+    "explanation": {
+     "en": "The text says it is hard to add to buildings already built. It also protects furniture, is made of rubber and steel, and is expensive."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-long-text-0027",
+  "section": "reading",
+  "type": "long-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "동물원은 오랫동안 아이들이 책에서만 보던 동물을 직접 만날 수 있는 즐거운 나들이 장소였다. 그러나 좁은 우리 안을 하루 종일 같은 방향으로 맴도는 곰이나 벽에 머리를 계속 부딪는 코끼리의 모습은 보는 사람의 마음을 불편하게 만든다. 이러한 행동은 야생에서라면 넓은 곳을 돌아다녔을 동물이 갇혀 지내면서 생긴 스트레스의 결과이다. 그렇다고 해서 동물원을 모두 없애야 한다는 주장에는 동의하기 어렵다. 서식지가 파괴되어 야생에서는 더 이상 살아남기 어려운 동물도 많기 때문이다. 실제로 몇몇 동물은 동물원에서 번식에 성공한 뒤 자연으로 돌아가기도 했다. 문제는 동물원이 （　　） 데 있다. 동물원은 이제 관람객을 얼마나 많이 모으는가보다 동물을 얼마나 잘 보호하는가를 기준으로 운영되어야 한다. 전시하는 동물의 수를 줄이더라도 각 동물이 본래의 습성대로 살 수 있는 넓은 공간을 마련하고, 다친 야생 동물을 치료하는 역할도 맡아야 할 것이다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-long-text-0027-1",
+    "stem": "필자의 태도로 알맞은 것은 무엇입니까?",
+    "choices": [
+     "동물원을 하루빨리 모두 없애야 한다고 강하게 주장한다.",
+     "동물원이 보호 중심의 공간으로 바뀌어야 한다고 본다.",
+     "지금의 동물원 운영 방식에 대체로 만족한다.",
+     "동물원 대신 야생 서식지 관광을 권한다."
+    ],
+    "answer": 1,
+    "explanation": {
+     "en": "The writer rejects closing all zoos but wants them run for protection rather than visitor numbers."
+    }
+   },
+   {
+    "id": "topik2-long-text-0027-2",
+    "stem": "（　　）에 들어갈 내용으로 가장 알맞은 것은 무엇입니까?",
+    "choices": [
+     "멸종 위기 동물만 지나치게 많이 기른다는",
+     "관람객에게 입장료를 전혀 받지 않는다는",
+     "다친 야생 동물을 너무 많이 치료한다는",
+     "여전히 구경거리를 보여 주는 곳에 머물러 있다는"
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "The next sentence contrasts drawing visitors with protecting animals, so the problem is that zoos are still places of spectacle."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-long-text-0028",
+  "section": "reading",
+  "type": "long-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "○○시 교육청이 관내 초·중·고등학교의 급식을 조사한 결과, 학생 한 명이 한 끼에 남기는 음식이 평균 100g이 넘는 것으로 나타났다. 학교 한 곳에서 일 년 동안 버리는 음식을 돈으로 따지면 수천만 원에 이른다. 음식물 쓰레기를 처리하는 데 드는 비용과 그 과정에서 생기는 온실가스까지 생각하면 낭비는 더 커진다. 학생들이 가장 많이 남기는 반찬은 나물과 생선이었다. 많은 사람들은 이를 아이들의 편식 탓으로 돌리지만 원인은 그것만이 아니다. 점심시간이 짧아 급하게 먹어야 하고, 메뉴를 정할 때 학생들의 의견이 거의 반영되지 않는다는 점도 문제로 지적된다. 실제로 한 중학교에서는 학생들이 참여해 식단을 짜고 먹을 만큼만 스스로 덜어 가게 하자 남는 음식이 3분의 1로 줄었다. 급식 쓰레기를 줄이려면 남기지 말라고 잔소리하기보다 학생들이 식단과 배식 과정에 직접 참여하게 하는 것이 효과적이다. 이는 학생들에게 음식의 소중함을 가르치는 좋은 교육이 되기도 할 것이다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-long-text-0028-1",
+    "stem": "중심 생각은 무엇입니까?",
+    "choices": [
+     "편식하는 학생은 더 엄격하게 지도해야 한다.",
+     "급식에서 나물과 생선 반찬을 빼야 한다.",
+     "급식 쓰레기를 줄이려면 학생이 참여해야 한다.",
+     "남은 음식은 돈을 들여서라도 잘 처리해야 한다."
+    ],
+    "answer": 2,
+    "explanation": {
+     "en": "The writer prefers letting pupils plan menus and serve themselves over scolding them. Blaming picky eating is the common view the text says is incomplete."
+    }
+   },
+   {
+    "id": "topik2-long-text-0028-2",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "학생이 직접 덜어 먹은 학교는 남는 음식이 줄었다.",
+     "학생들이 가장 많이 남긴 반찬은 고기였다.",
+     "메뉴를 정할 때 학생 의견이 충분히 반영되고 있다.",
+     "학생 한 명이 남기는 음식은 한 끼에 10g 정도이다."
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "At one middle school leftovers fell to a third. The most-left dishes were greens and fish, pupils are hardly consulted, and the average is over 100 g."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-long-text-0029",
+  "section": "reading",
+  "type": "long-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "출발 신호가 울린 지 다섯 시간이 넘어서야 민규는 마지막 언덕을 넘었다. 대회의 제한 시간이 거의 다 되어 가고 있었다. 삼 년 전 큰 수술을 받은 뒤로 의사는 그에게 무리한 운동은 하지 말라고 했지만, 민규는 매일 새벽 공원을 조금씩 더 달리며 오늘을 준비했다. 하지만 이십 킬로미터를 지나면서부터 다리가 말을 듣지 않았다. 뒤에서 달리던 사람들이 하나둘 그를 앞질러 갔고, 어느새 그의 뒤에는 대회 차량만 천천히 따라오고 있었다. 길가에서 응원하던 사람들도 이미 다 돌아간 뒤였다. 이대로 그만둘까 하는 생각이 몇 번이나 들었다. 그런데 결승선이 보이는 마지막 모퉁이를 도는 순간, 민규는 하마터면 걸음을 멈출 뻔했다. 먼저 경기를 마친 수십 명의 참가자들이 집에 가지 않고 길 양쪽에 늘어서서 번호표에 적힌 그의 이름을 부르고 있었던 것이다. 누군가 \"조금만 더!\"라고 외치자 박수 소리가 더 커졌다. 민규는 흐려지는 눈앞을 손등으로 훔치며 마지막 힘을 다해 달렸다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-long-text-0029-1",
+    "stem": "'흐려지는 눈앞을 손등으로 훔치며'에 나타난 '민규'의 심정으로 알맞은 것은 무엇입니까?",
+    "choices": [
+     "감격스럽고 고맙다",
+     "창피하고 부끄럽다",
+     "서운하고 섭섭하다",
+     "지루하고 따분하다"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "Runners who had already finished stayed to cheer him, and he wipes away tears: he is moved and grateful. Coming last might suggest shame, but the scene shows tears of emotion."
+    }
+   },
+   {
+    "id": "topik2-long-text-0029-2",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "민규는 대회 내내 다른 참가자들보다 앞에서 달렸다.",
+     "민규는 수술 후에도 꾸준히 달리기를 연습했다.",
+     "결승선 근처에는 그를 기다리는 사람이 없었다.",
+     "의사는 민규에게 마라톤에 나가 보라고 권했다."
+    ],
+    "answer": 1,
+    "explanation": {
+     "en": "He trained every dawn after his operation. He was overtaken, finishers waited at the line, and the doctor warned against hard exercise."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-long-text-0030",
+  "section": "reading",
+  "type": "long-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "오늘날 우리가 쓰는 지폐는 종이 한 장의 값으로 따지면 거의 가치가 없다. 그런데도 사람들은 이 종이를 받고 기꺼이 물건을 내준다. 그 이유는 무엇일까? 아주 먼 옛날에는 쌀이나 소금, 옷감처럼 그 자체로 쓸모 있는 물건이 돈의 역할을 했다. 그 뒤에는 금이나 은처럼 귀하고 오래 보관할 수 있는 금속이 돈으로 쓰였고, 한때는 은행에 지폐를 가져가면 정해진 양의 금으로 바꿔 주기도 했다. 그러나 지금의 지폐는 금으로 바꿀 수 없다. 그럼에도 지폐가 돈으로 쓰이는 것은 다른 사람들도 이 종이를 돈으로 받아 줄 것이라고 （　　） 때문이다. 다시 말해 돈의 가치는 종이 자체가 아니라 사회 구성원들 사이의 믿음에서 나온다. 그래서 정부가 돈을 지나치게 많이 찍어 내거나 경제가 크게 흔들려 이 믿음이 무너지면, 같은 지폐로 살 수 있는 물건이 순식간에 줄어들기도 한다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-long-text-0030-1",
+    "stem": "（　　）에 들어갈 내용으로 가장 알맞은 것은 무엇입니까?",
+    "choices": [
+     "정부만 믿고 있기",
+     "모두가 의심하고 있기",
+     "모두가 믿고 있기",
+     "은행이 약속하고 있기"
+    ],
+    "answer": 2,
+    "explanation": {
+     "en": "The next sentence says money's value comes from trust among the members of society, so the notes work because everyone believes others will accept them; trust in the government or a bank's promise alone is not what the text says, and doubt would destroy the value."
+    }
+   },
+   {
+    "id": "topik2-long-text-0030-2",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "지금도 은행에 가면 지폐를 금으로 바꿔 준다.",
+     "돈을 많이 찍어 낼수록 돈의 가치가 높아진다.",
+     "먼 옛날에는 쌀이나 소금이 돈으로 쓰이지 않았다.",
+     "예전에는 지폐를 금으로 바꿀 수 있던 때가 있었다."
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "At one time banks exchanged notes for gold. That is no longer possible, printing too much money lowers its value, and rice and salt were once used as money."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-long-text-0031",
+  "section": "reading",
+  "type": "long-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "아이를 데리고 들어갈 수 없는 이른바 '노키즈존' 식당과 카페가 늘고 있다. 가게 주인들은 뛰어다니는 아이 때문에 다른 손님이 불편을 겪거나, 아이가 다치면 가게가 책임을 져야 하는 일이 생긴다는 점을 이유로 든다. 그 고충을 이해하지 못하는 것은 아니다. 그러나 일부 아이의 행동을 이유로 모든 아이의 출입을 막는 것은 지나친 일반화이다. 조용히 앉아 있는 아이도, 아이를 잘 돌보는 부모도 단지 어리다는 이유만으로 문 앞에서 돌아서야 하기 때문이다. 만약 특정 나이나 국적의 어른이 시끄럽다는 이유로 출입을 막는다면 우리는 이를 차별이라고 부를 것이다. 아이가 공공장소에서 지켜야 할 예절을 배우려면 오히려 （　　） 한다. 문제가 되는 것은 아이라는 존재가 아니라 다른 사람에게 피해를 주는 행동이다. 그렇다면 가게는 아이를 막는 대신 소란이나 위험한 행동에 대한 이용 규칙을 분명히 알리고, 부모는 이를 책임 있게 지키는 것이 옳다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-long-text-0031-1",
+    "stem": "필자가 이 글을 쓴 목적은 무엇입니까?",
+    "choices": [
+     "아이의 출입 대신 행동을 규제하자고 주장하려고",
+     "노키즈존이 늘어난 경제적 원인을 분석하려고",
+     "아이를 위한 전용 식당을 늘리자고 제안하려고",
+     "가게 주인들이 겪는 어려움을 널리 알리려고"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "The writer argues that the problem is disruptive behaviour, not children, and proposes clear rules instead of bans. The owners' difficulties are mentioned only to be answered."
+    }
+   },
+   {
+    "id": "topik2-long-text-0031-2",
+    "stem": "（　　）에 들어갈 내용으로 가장 알맞은 것은 무엇입니까?",
+    "choices": [
+     "집 안에서만 조용히 지내도록 해야",
+     "그런 장소에 가 볼 기회가 있어야",
+     "부모와 떨어져 생활해야",
+     "어른들의 출입부터 막아야"
+    ],
+    "answer": 1,
+    "explanation": {
+     "en": "오히려 signals that, against the ban, children learn public manners by actually going to public places."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-long-text-0032",
+  "section": "reading",
+  "type": "long-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "○○시에 사는 70대 이 씨는 지난달 '아들이 사고를 당해 급히 합의금이 필요하다'는 전화를 받고 3,000만 원을 보냈다. 전화 속 목소리가 울먹이며 아들 흉내를 내는 바람에 의심할 겨를이 없었다고 한다. 이처럼 가족이나 공공 기관을 사칭해 돈을 가로채는 전화 사기 피해가 해마다 늘고 있다. 최근에는 인공지능으로 가족의 목소리를 똑같이 흉내 내는 수법까지 등장해 젊은 사람들도 속기 쉽다. 그동안 정부와 은행은 주로 '모르는 전화는 받지 말라'는 식의 홍보에 힘을 써 왔다. 하지만 수법이 이렇게 교묘해진 상황에서 피해를 막는 책임을 개인의 주의에만 맡기는 데에는 한계가 있다. 한 은행은 평소와 다른 큰돈이 갑자기 이체될 때 직원이 고객에게 다시 전화를 걸어 확인하는 제도를 도입한 뒤, 사기 피해 신고가 절반 가까이 줄었다. 통신 회사 역시 사기에 쓰인 전화번호를 빨리 막을 수 있도록 기관 사이의 정보 공유를 서둘러야 한다. 피해자에게 왜 속았느냐고 따지기 전에, 속더라도 돈이 빠져나가지 않게 하는 사회적 안전망을 만드는 것이 먼저다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-long-text-0032-1",
+    "stem": "중심 생각은 무엇입니까?",
+    "choices": [
+     "모르는 번호의 전화는 절대 받지 않는 것이 최선이다.",
+     "전화 사기 피해는 주로 노인들의 부주의 때문에 생긴다.",
+     "목소리를 흉내 내는 인공지능 기술은 법으로 금지해야 한다.",
+     "전화 사기는 개인의 주의보다 제도로 막아야 한다."
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "The report says relying on individual caution has limits and calls for safety nets by banks and phone companies. 'Don't answer unknown calls' is the old campaign it calls insufficient."
+    }
+   },
+   {
+    "id": "topik2-long-text-0032-2",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "이 씨는 전화를 받자마자 사기라는 것을 알아차렸다.",
+     "요즘 젊은 사람들은 이런 사기에 거의 속지 않는다.",
+     "이 씨는 아들인 척하는 목소리에 속아 돈을 보냈다.",
+     "그 은행에서는 확인 제도 이후 신고가 두 배로 늘었다."
+    ],
+    "answer": 2,
+    "explanation": {
+     "en": "A sobbing voice imitating his son made him send the money. Young people are now easily fooled too, and reports at the bank fell by nearly half."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-long-text-0033",
+  "section": "reading",
+  "type": "long-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "주방에 들어온 지 여섯 달 만에 태호는 처음으로 손님에게 나갈 국을 혼자 끓이게 되었다. 그는 주방장이 알려 준 대로 재료의 양을 저울로 재고 불의 세기까지 꼼꼼히 맞췄다. 그런데 십 분도 지나지 않아 국그릇이 거의 그대로 주방으로 돌아왔다. 짜서 먹을 수가 없다는 것이었다. 태호는 국물을 떠서 맛을 보았다. 평소 이 식당에서 내던 맛과 조금도 다르지 않았다. '시킨 대로 했는데 대체 뭐가 문제라는 거야.' 그는 괜히 행주를 집어 던지며 투덜거렸다. 말없이 그 모습을 지켜보던 주방장이 주문서 한 장을 그의 앞에 내밀었다. 주문서 맨 아래에는 '7번 탁자 어르신, 늘 싱겁게'라는 메모가 작게 적혀 있었다. 태호는 그제야 바쁘다는 핑계로 주문서를 끝까지 읽지 않았다는 사실을 깨닫고 얼굴이 화끈 달아올랐다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-long-text-0033-1",
+    "stem": "'얼굴이 화끈 달아올랐다'에 나타난 '태호'의 심정으로 알맞은 것은 무엇입니까?",
+    "choices": [
+     "억울하고 분하다",
+     "부끄럽고 민망하다",
+     "설레고 들뜬다",
+     "서운하고 쓸쓸하다"
+    ],
+    "answer": 1,
+    "explanation": {
+     "en": "He realises the mistake was his own (he did not read the slip to the end), so he is ashamed. He felt wronged earlier, while grumbling, not at this moment."
+    }
+   },
+   {
+    "id": "topik2-long-text-0033-2",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "태호는 주방장의 조리법과 다르게 국을 끓였다.",
+     "손님은 국을 다 먹고 나서 그릇을 돌려보냈다.",
+     "주방장은 태호에게 큰 소리로 잘못을 꾸짖었다.",
+     "태호는 주문서에 적힌 메모를 미처 보지 못했다."
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "He had not read the order slip to the end, so he missed the note. He followed the recipe, the bowl came back almost full, and the chef said nothing."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-long-text-0034",
+  "section": "reading",
+  "type": "long-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "전쟁이나 큰 자연재해로 한 지역에서 오랫동안 길러 오던 작물의 씨앗이 한꺼번에 사라진다면 어떻게 될까? 이런 때를 대비해 만든 것이 '종자 은행'이다. 종자 은행은 여러 지역에서 모은 씨앗을 낮은 온도와 습도에서 보관해 수십 년, 길게는 수백 년 동안 （　　） 한다. 보관된 씨앗은 일정한 시간이 지나면 일부를 꺼내 실제로 심어 싹이 트는지 확인하고, 새로 거둔 씨앗으로 다시 바꿔 넣는다. 종자 은행 자체가 재해를 입을 때를 대비해 같은 씨앗을 다른 나라의 종자 은행에 나누어 맡겨 두기도 한다. 이렇게 지켜 낸 씨앗은 언젠가 농부나 연구자가 더위나 가뭄에 강한 새 품종을 개발할 때 귀중한 재료가 된다. 그래서 종자 은행을 '미래의 농업을 위한 보험'이라고 부르기도 한다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-long-text-0034-1",
+    "stem": "（　　）에 들어갈 내용으로 가장 알맞은 것은 무엇입니까?",
+    "choices": [
+     "싹을 틔울 수 있는 상태로 남아 있게",
+     "빨리 싹이 터서 열매를 맺게",
+     "다른 품종과 섞여 새 품종이 되게",
+     "시장에서 비싸게 팔릴 수 있게"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "Cold, dry storage and regular germination tests keep seeds alive for decades so they can be used later."
+    }
+   },
+   {
+    "id": "topik2-long-text-0034-2",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "종자 은행의 씨앗은 한번 넣으면 다시 꺼내지 않는다.",
+     "종자 은행은 같은 씨앗을 한 곳에만 모아 보관한다.",
+     "종자 은행은 보관하는 씨앗을 주기적으로 심어 본다.",
+     "종자 은행은 높은 온도와 습도에서 씨앗을 보관한다."
+    ],
+    "answer": 2,
+    "explanation": {
+     "en": "Some seeds are taken out and planted at intervals to check they sprout. Copies are also kept in other countries' banks, and storage is cold and dry."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-long-text-0035",
+  "section": "reading",
+  "type": "long-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "요즘 취업 준비생들은 외국어 점수와 자격증, 해외 연수 경험 같은 이른바 '스펙'을 쌓느라 몇 년씩을 보낸다. 기업들이 서류 심사에서 이런 조건을 중요하게 보기 때문이다. 그러나 이러한 스펙이 실제 업무 능력을 얼마나 잘 보여 주는지는 의문이다. 회계 업무를 맡을 사람에게 해외 봉사 경험이 꼭 필요한지, 국내 영업을 할 사람에게 높은 외국어 점수가 왜 필요한지 묻지 않을 수 없다. 더 큰 문제는 스펙을 쌓는 데 많은 돈과 시간이 든다는 점이다. 집안 형편이 넉넉하지 않은 청년은 （　　） 출발선에서부터 뒤처지게 된다. 최근 일부 기업이 지원서에서 출신 학교나 가족 관계, 업무와 관계없는 경력을 적는 칸을 없애고 직무와 관련된 능력만 평가하기 시작한 것은 그래서 반가운 일이다. 이러한 채용 방식이 더 널리 퍼진다면 청년들은 불필요한 경쟁에서 벗어나 자신이 하고 싶은 일에 필요한 능력을 기르는 데 집중할 수 있을 것이다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-long-text-0035-1",
+    "stem": "필자의 태도로 알맞은 것은 무엇입니까?",
+    "choices": [
+     "직무 능력을 중심으로 뽑는 채용 방식을 지지한다.",
+     "외국어 점수를 더 엄격하게 평가하자고 요구한다.",
+     "스펙 경쟁은 공정한 경쟁이라고 높이 평가한다.",
+     "기업이 출신 학교를 꼭 확인해야 한다고 주장한다."
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "The writer calls the new job-skill-only applications 'welcome' and hopes they spread."
+    }
+   },
+   {
+    "id": "topik2-long-text-0035-2",
+    "stem": "（　　）에 들어갈 내용으로 가장 알맞은 것은 무엇입니까?",
+    "choices": [
+     "해외 연수를 여러 번 다녀와서",
+     "자격증을 남보다 많이 따서",
+     "외국어 실력이 남달리 뛰어나서",
+     "능력이 있어도 스펙을 갖추기 어려워"
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "Specs cost money and time, so poorer young people fall behind because they cannot afford them; the other choices would make them ahead, not behind."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-long-text-0036",
+  "section": "reading",
+  "type": "long-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "농촌의 일손 부족을 메우기 위해 외국인 계절 근로자를 받아들이는 지방 자치 단체가 늘고 있다. 이들은 짧게는 석 달, 길게는 여덟 달 동안 머물며 밭을 갈고 과일을 따는 등 농사일을 돕는다. ○○군의 한 농민은 이들이 없었다면 올해 수확은 꿈도 꾸지 못했을 것이라고 말했다. 그러나 이들이 머무는 숙소의 실태를 보면 걱정스러운 점이 많다. 한 조사에 따르면 계절 근로자 열 명 중 네 명은 비닐하우스 안에 지은 임시 건물이나 컨테이너에서 지내는 것으로 나타났다. 이런 곳은 여름에는 지나치게 덥고 겨울에는 난방이 제대로 되지 않아 건강을 해치기 쉽다. 또 말이 잘 통하지 않아 몸이 아파도 병원에 가지 못하거나 일한 대가를 제대로 받지 못하는 경우도 있다. 계절 근로자가 농촌을 지탱하는 중요한 인력이 된 만큼 이들을 잠시 쓰고 마는 손님으로 여겨서는 안 된다. 적절한 숙소 기준을 마련하고 통역과 상담을 지원하는 등 이들이 안심하고 일할 수 있는 환경을 갖추어야 한다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-long-text-0036-1",
+    "stem": "중심 생각은 무엇입니까?",
+    "choices": [
+     "농촌은 외국인 근로자를 더 이상 받지 말아야 한다.",
+     "외국인 계절 근로자의 생활 환경을 개선해야 한다.",
+     "계절 근로자의 근무 기간을 1년 이상으로 늘려야 한다.",
+     "농민들이 직접 근로자의 숙소를 지어 주어야 한다."
+    ],
+    "answer": 1,
+    "explanation": {
+     "en": "The report calls for housing standards, interpreting and counselling so workers can work safely. It does not oppose hiring them or ask farmers to build housing."
+    }
+   },
+   {
+    "id": "topik2-long-text-0036-2",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "계절 근로자들은 보통 2년 넘게 한국에 머문다.",
+     "대부분의 숙소는 냉난방 시설이 잘 갖추어져 있다.",
+     "계절 근로자 가운데 일부는 컨테이너에서 생활한다.",
+     "그 농민은 근로자가 없어도 수확에 문제가 없다고 했다."
+    ],
+    "answer": 2,
+    "explanation": {
+     "en": "Four in ten live in temporary buildings or containers. Stays are three to eight months, heating is poor, and the farmer said the harvest depended on them."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-long-text-0037",
+  "section": "reading",
+  "type": "long-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "엄마의 생일이었다. 공장에서 밤늦게까지 일하는 엄마를 위해 지우는 학교가 끝나자마자 집으로 달려와 처음으로 혼자 밥을 지었다. 텔레비전에서 본 대로 쌀을 씻고 물을 맞춘 뒤 냄비를 불에 올렸지만, 숙제를 하다 깜빡 잊는 바람에 냄비 바닥이 새까맣게 타 버렸다. 탄 냄새가 집 안에 가득 퍼지자 지우는 창문을 모두 열고 위쪽의 하얀 밥만 조심스럽게 떠서 그릇에 담았다. 열 시가 넘어서야 현관문이 열렸다. 지친 얼굴로 들어온 엄마는 식탁 위에 차려진 밥상을 보고 놀라서 한동안 말이 없었다. 엄마가 자리에 앉아 숟가락을 들자 지우는 엄마의 입만 뚫어지게 바라보았다. 탄 냄새가 아직 남아 있는 것 같아 가슴이 쿵쾅거렸다. 엄마는 밥을 한 숟가락 크게 떠서 천천히 씹더니 \"엄마가 먹어 본 밥 중에 제일 맛있다.\"라고 말했다. 그러고는 남김없이 한 그릇을 다 비웠다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-long-text-0037-1",
+    "stem": "'엄마의 입만 뚫어지게 바라보았다'에 나타난 '지우'의 심정으로 알맞은 것은 무엇입니까?",
+    "choices": [
+     "귀찮고 지루하다",
+     "억울하고 서운하다",
+     "조마조마하고 긴장된다",
+     "자랑스럽고 당당하다"
+    ],
+    "answer": 2,
+    "explanation": {
+     "en": "Jiwoo fears the burnt smell will give the rice away and his heart is pounding, so he is nervous. Pride would not fit a child worried about a mistake."
+    }
+   },
+   {
+    "id": "topik2-long-text-0037-2",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "지우는 다른 일을 하다가 밥을 태웠다.",
+     "엄마는 저녁 일찍 일을 마치고 돌아왔다.",
+     "지우는 엄마와 함께 저녁밥을 지었다.",
+     "엄마는 밥을 조금 먹다가 남겼다."
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "He forgot the pot while doing homework. Mother came after ten, he cooked alone, and she finished the bowl."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-long-text-0038",
+  "section": "reading",
+  "type": "long-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "사람들은 자신의 생각과 행동이 서로 어긋날 때 마음이 불편해진다. 예를 들어 담배가 건강에 해롭다는 것을 잘 알면서도 담배를 끊지 못하는 사람은 마음속에 갈등을 느끼게 된다. 심리학에서는 이러한 불편한 상태를 '인지 부조화'라고 부른다. 흥미로운 것은 사람들이 이 불편함을 없애기 위해 행동을 고치기보다 （　　） 경우가 많다는 점이다. 담배를 피우는 사람이 '스트레스를 받는 것보다는 차라리 피우는 게 낫다'거나 '담배를 피워도 오래 사는 사람이 많다'고 생각하는 것이 그 예이다. 행동을 바꾸려면 많은 노력이 필요하지만, 생각을 바꾸는 것은 상대적으로 쉽기 때문이다. 비싼 물건을 산 뒤 그 물건의 좋은 점만 찾아보고 단점을 지적하는 글은 일부러 읽지 않는 것도 같은 이유에서 나온 행동이다. 이처럼 사람은 늘 합리적으로 판단하기보다 이미 한 선택을 옳다고 믿으려는 경향이 있다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-long-text-0038-1",
+    "stem": "（　　）에 들어갈 내용으로 가장 알맞은 것은 무엇입니까?",
+    "choices": [
+     "다른 사람에게 조언을 구하는",
+     "자기 생각을 행동에 맞추어 바꾸는",
+     "불편한 마음을 그대로 참고 지내는",
+     "행동과 생각을 모두 그대로 두는"
+    ],
+    "answer": 1,
+    "explanation": {
+     "en": "The smokers' excuses and the text's point that thoughts are easier to change than actions show people adjust their beliefs to their behaviour."
+    }
+   },
+   {
+    "id": "topik2-long-text-0038-2",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "행동을 바꾸는 것이 생각을 바꾸는 것보다 쉽다.",
+     "인지 부조화는 생각과 행동이 일치할 때 생긴다.",
+     "담배를 피우는 사람은 담배가 몸에 해롭다는 사실을 모른다.",
+     "사람들은 산 물건의 단점을 다룬 글을 피하기도 한다."
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "Buyers deliberately avoid writing that criticises what they bought. Changing actions is harder, dissonance comes from a mismatch, and the smoker knows the harm."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-long-text-0039",
+  "section": "reading",
+  "type": "long-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "많은 중·고등학교에서 학생들에게 일 년에 정해진 시간 이상 봉사 활동을 하도록 하고, 이를 학교 기록에 남기고 있다. 어릴 때부터 이웃을 돕는 경험을 쌓게 하겠다는 좋은 뜻에서 시작된 제도이다. 그러나 현실은 그 뜻과 거리가 멀다. 학기 말이 다가오면 학생들은 시간을 채우기 쉬운 활동을 찾아 헤매고, 일부는 실제로 봉사를 하지 않고 확인서만 받아 오기도 한다. 봉사 기관에서도 잠깐 왔다 가는 학생들에게 맡길 일이 마땅치 않아 복도 청소나 서류 정리만 시키는 경우가 많다. 이렇게 （　　） 봉사 활동은 학생들에게 남을 돕는 기쁨보다 귀찮은 숙제라는 인식만 남긴다. 봉사의 핵심은 스스로 원해서 다른 사람을 돕는 데 있다. 따라서 봉사 시간을 채우게 하는 대신, 학생들이 관심 있는 분야를 골라 한 곳에서 꾸준히 활동할 수 있도록 학교와 지역 기관이 함께 프로그램을 만들어야 한다. 시간의 길이가 아니라 경험의 깊이를 기록하는 것이 진정한 봉사 교육일 것이다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-long-text-0039-1",
+    "stem": "필자가 이 글을 쓴 목적은 무엇입니까?",
+    "choices": [
+     "학생의 봉사 시간을 더 늘리자고 요구하려고",
+     "봉사 기관이 학생에게 맡기는 일을 소개하려고",
+     "봉사 활동 제도의 시작 배경을 설명하려고",
+     "봉사 교육을 경험 중심으로 바꾸자고 주장하려고"
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "The writer criticises hour-counting and proposes steady, chosen activities, recording depth instead of length."
+    }
+   },
+   {
+    "id": "topik2-long-text-0039-2",
+    "stem": "（　　）에 들어갈 내용으로 가장 알맞은 것은 무엇입니까?",
+    "choices": [
+     "스스로 원해서 꾸준히 하는",
+     "관심 분야를 골라 깊이 있게 하는",
+     "기록을 위해 억지로 하는",
+     "지역 기관과 함께 계획한"
+    ],
+    "answer": 2,
+    "explanation": {
+     "en": "The examples are students chasing hours and fake certificates, so the activity is done unwillingly for the record; the other choices describe the writer's ideal."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-long-text-0040",
+  "section": "reading",
+  "type": "long-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "○○시는 해마다 봄부터 가을까지 시내 공원과 하천 주변의 풀을 한 달에 한두 번씩 짧게 베어 왔다. 깔끔해 보여야 한다는 시민들의 요구가 많았기 때문이다. 그러나 최근 전문가들 사이에서는 모든 곳의 풀을 이렇게 자주 베는 것이 도시의 자연을 오히려 메마르게 한다는 지적이 나온다. 풀이 꽃을 피우기도 전에 잘려 나가면 꽃가루와 꿀을 먹고 사는 벌과 나비가 머물 곳이 사라지기 때문이다. 한 연구에 따르면 풀베기 횟수를 줄인 공원의 일부 구역에서 2년 뒤 발견된 곤충의 종류가 풀을 자주 벤 구역보다 두 배 가까이 많았다. 또 풀을 베고 치우는 데 드는 인력과 연료도 적지 않다. 물론 산책로 주변이나 아이들이 뛰노는 잔디밭처럼 사람이 자주 다니는 곳은 진드기나 뱀을 막기 위해서라도 짧게 관리해야 한다. 중요한 것은 모든 곳을 똑같이 다루는 것이 아니라 사람이 쓰는 공간과 자연에 맡겨 둘 공간을 나누어 관리하는 일이다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-long-text-0040-1",
+    "stem": "중심 생각은 무엇입니까?",
+    "choices": [
+     "도시의 풀밭은 쓰임에 따라 관리 방식을 나누어야 한다.",
+     "도시의 모든 풀밭은 자주 짧게 베어 깔끔하게 관리해야 한다.",
+     "도시 공원의 풀은 어떤 곳이든 베지 말고 그대로 두어야 한다.",
+     "공원의 풀베기는 시민들이 직접 맡아서 해야 한다."
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "The report concludes that space for people and space left to nature should be managed differently. Never cutting anywhere goes too far, since paths and play lawns must stay short."
+    }
+   },
+   {
+    "id": "topik2-long-text-0040-2",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "○○시는 그동안 일 년에 한두 번만 풀을 베어 왔다.",
+     "풀베기를 줄인 구역에서 곤충의 종류가 더 많았다.",
+     "풀을 자주 벨수록 관리에 드는 비용이 줄어든다.",
+     "산책로 주변의 풀은 자연에 맡겨 두는 것이 좋다."
+    ],
+    "answer": 1,
+    "explanation": {
+     "en": "Areas mown less often had nearly twice as many kinds of insects two years later. The city mowed once or twice a month, frequent mowing costs labour and fuel, and paths should be kept short."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-long-text-0041",
+  "section": "reading",
+  "type": "long-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "조율을 맡기겠다는 전화를 받고 찾아간 곳은 산골의 작은 초등학교였다. 전교생이 열두 명뿐이라는 학교의 음악실 구석에 낡은 피아노 한 대가 놓여 있었다. 덮개를 열자 오랫동안 아무도 치지 않은 건반에서 먼지 냄새가 훅 올라왔다. 건반을 하나씩 눌러 보던 오 씨는 건반 덮개 안쪽에 연필로 희미하게 적힌 글자를 보고 손을 멈췄다. '오민수, 3학년.' 사십 년 전 도시의 한 초등학교 음악실에서, 피아노를 처음 만져 본 아이가 몰래 적어 둔 자기 이름이었다. 피아노는 그동안 몇 번이나 주인이 바뀌어 이 산골까지 온 모양이었다. 그 시절 담임 선생님은 수업이 끝나면 그에게만 음악실 열쇠를 빌려주곤 했다. 한나절이 걸려 조율을 마친 그는 구경하러 몰려온 아이들 앞에서 그때 처음 배운 동요를 쳤다. 맑게 되살아난 소리가 음악실을 채우는 동안 그는 자꾸만 목이 메었다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-long-text-0041-1",
+    "stem": "'그는 자꾸만 목이 메었다'에 나타난 '오 씨'의 심정으로 알맞은 것은 무엇입니까?",
+    "choices": [
+     "민망하고 쑥스럽다",
+     "초조하고 불안하다",
+     "감회가 새롭고 벅차다",
+     "후회스럽고 원망스럽다"
+    ],
+    "answer": 2,
+    "explanation": {
+     "en": "He finds the name he wrote as a child on the very piano he learned on, and its restored sound brings back forty years: he is deeply moved. Nothing in the scene suggests regret, worry or embarrassment."
+    }
+   },
+   {
+    "id": "topik2-long-text-0041-2",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "오 씨는 이 학교에서 처음 피아노를 배웠다.",
+     "덮개 안쪽에 적힌 이름은 오 씨가 어릴 때 쓴 것이다.",
+     "덮개 안쪽의 이름은 담임 선생님이 적어 준 것이다.",
+     "오 씨는 이 피아노가 있는 줄 알고 학교를 찾아왔다."
+    ],
+    "answer": 1,
+    "explanation": {
+     "en": "'오민수, 3학년' is the name he secretly wrote himself as a third-year pupil forty years ago. He learned in a city school, not this one, the teacher only lent him the key, and he came for a tuning job without knowing the piano was there."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-long-text-0042",
+  "section": "reading",
+  "type": "long-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "도심의 멀쩡하던 도로가 갑자기 꺼지면서 커다란 구멍이 생기는 일이 종종 일어난다. 이런 구멍을 흔히 '땅 꺼짐' 또는 '싱크홀'이라고 부르는데, 지나가던 차나 사람이 빠져 큰 사고로 이어지기도 한다. 땅 꺼짐은 지하수가 바위를 녹여 생기는 자연적인 경우도 있지만, 도시에서 일어나는 것은 대부분 사람이 만든 원인에서 비롯된다. 그 가운데 가장 흔한 것이 땅속에 묻힌 낡은 수도관과 하수관이다. 오래된 관에 금이 가면 그 틈으로 물이 새어 나오는데, 이 물이 주변의 흙을 조금씩 쓸어 가면서 （　　）. 겉으로는 아스팔트가 단단하게 덮고 있어 아무 문제가 없어 보이지만, 그 아래는 이미 텅 비어 있는 것이다. 그러다 무거운 차가 지나가거나 비가 많이 와서 흙이 더 약해지면 도로가 한순간에 무너진다. 그래서 전문가들은 사고가 난 뒤에 구멍을 메우는 것보다 땅속을 들여다보는 장비로 빈 공간을 미리 찾아내고 낡은 관을 제때 바꾸는 것이 중요하다고 강조한다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-long-text-0042-1",
+    "stem": "（　　）에 들어갈 내용으로 가장 알맞은 것은 무엇입니까?",
+    "choices": [
+     "주변의 흙이 더 단단하게 다져진다",
+     "아스팔트 위로 물이 넘쳐흐르게 된다",
+     "관 속을 흐르는 물이 깨끗해진다",
+     "도로 아래의 빈 공간이 점점 커진다"
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "The next sentence says the ground under the asphalt is already hollow, so the leaking water slowly creates an empty space."
+    }
+   },
+   {
+    "id": "topik2-long-text-0042-2",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "도시의 땅 꺼짐은 대개 사람이 만든 시설과 관련이 있다.",
+     "땅 꺼짐은 대부분 지하수가 바위를 녹여서 생긴다.",
+     "땅 꺼짐이 생기기 전에는 도로에 큰 금이 보인다.",
+     "전문가들은 사고 후 빨리 구멍을 메우는 것을 가장 중시한다."
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "Most urban sinkholes come from human causes such as old pipes. The surface looks fine before collapse, and experts stress prevention over filling holes."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-long-text-0043",
+  "section": "reading",
+  "type": "long-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "스마트폰으로 음식을 주문하면 삼십 분 안에 문 앞까지 배달되는 시대가 되었다. 이 편리함 뒤에는 오토바이를 타고 도시를 누비는 수많은 배달 노동자가 있다. 그런데 이들 가운데 상당수는 회사에 고용된 직원이 아니라 앱을 통해 일감을 받는 개인 사업자로 분류된다. 그 때문에 일하다 사고를 당해도 치료비나 쉬는 동안의 생활비를 제대로 보장받지 못하는 경우가 많다. 배달 앱 회사들은 노동자가 원할 때 원하는 만큼 일할 수 있는 자유를 주고 있으므로 직원처럼 책임질 수는 없다고 말한다. 하지만 실제로는 앱이 정한 배달료와 평점에 따라 일감이 정해지고, 늦게 배달하면 불이익을 받는다. 겉으로는 자유롭게 일하는 것처럼 보여도 （　　） 셈이다. 일하는 방식이 달라졌다고 해서 일하는 사람의 안전까지 뒤로 밀려나서는 안 된다. 고용 형태와 상관없이 일하다 다친 사람이라면 누구나 산업 재해 보험의 보호를 받을 수 있도록 제도를 고쳐야 한다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-long-text-0043-1",
+    "stem": "필자의 태도로 알맞은 것은 무엇입니까?",
+    "choices": [
+     "배달 앱 회사들의 설명이 타당하다고 인정한다.",
+     "배달 시간을 지금보다 더 줄여야 한다고 요구한다.",
+     "배달 노동자도 사고 보장을 받아야 한다고 주장한다.",
+     "배달 노동자가 스스로 보험에 들어야 한다고 권한다."
+    ],
+    "answer": 2,
+    "explanation": {
+     "en": "The writer wants industrial accident insurance for anyone injured at work, whatever their status. The app companies' 'freedom' argument is rebutted, not accepted."
+    }
+   },
+   {
+    "id": "topik2-long-text-0043-2",
+    "stem": "（　　）에 들어갈 내용으로 가장 알맞은 것은 무엇입니까?",
+    "choices": [
+     "원하는 때에 마음대로 쉬고 있는",
+     "배달료를 스스로 정하고 있는",
+     "회사와 대등하게 협상하고 있는",
+     "사실상 앱의 지시를 따라 일하고 있는"
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "Fees, ratings and penalties are set by the app, so despite the look of freedom riders are in effect working under the app's control."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-long-text-0044",
+  "section": "reading",
+  "type": "long-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "○○시의 한 해수욕장은 십 년 전만 해도 폭이 100m가 넘는 넓은 모래밭을 자랑했다. 그러나 지금은 바닷물이 들어오면 모래밭이 거의 남지 않을 만큼 좁아졌다. 해마다 여름이 오기 전 다른 곳에서 모래를 사다 붓고 있지만, 겨울 바람과 파도가 한 번 지나가면 대부분 다시 쓸려 나간다. 전문가들은 해안 가까이에 지은 도로와 건물, 그리고 이를 지키기 위해 쌓은 콘크리트 벽을 주된 원인으로 꼽는다. 원래 모래 언덕은 파도가 거셀 때 모래를 내주었다가 잔잔해지면 다시 모래를 받아들이며 해변을 지켜 왔다. 그런데 그 자리에 단단한 벽이 들어서자 파도가 벽에 부딪혀 되돌아가면서 모래를 바다 쪽으로 끌고 가게 된 것이다. 모래를 사다 붓는 것은 당장의 해결책은 될 수 있지만 근본적인 대책은 아니다. 해안 가까이에 새로 건물을 짓지 못하게 하고, 가능한 곳부터 모래 언덕을 되살려 자연이 스스로 해변을 지킬 수 있게 해야 한다. 해변은 사람이 쌓은 벽보다 자연이 만든 모래 언덕이 더 잘 지킨다는 사실을 잊지 말아야 한다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-long-text-0044-1",
+    "stem": "중심 생각은 무엇입니까?",
+    "choices": [
+     "모래 언덕을 되살려 해변을 지켜야 한다.",
+     "해마다 모래를 더 많이 사다 부어야 한다.",
+     "해안에 더 높은 콘크리트 벽을 쌓아야 한다.",
+     "해수욕장을 닫아 관광객을 막아야 한다."
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "The report calls bought sand a stopgap and argues for restoring dunes and stopping new building. Walls are named as the cause, not the cure."
+    }
+   },
+   {
+    "id": "topik2-long-text-0044-2",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "이 해수욕장은 십 년 전보다 모래밭이 넓어졌다.",
+     "사다 부은 모래는 겨울이 지나면 대부분 사라진다.",
+     "전문가들은 기온 상승을 해변이 좁아진 원인으로 본다.",
+     "콘크리트 벽은 파도가 모래를 끌고 가는 것을 막아 준다."
+    ],
+    "answer": 1,
+    "explanation": {
+     "en": "Winter winds and waves wash most of the added sand away. The beach has shrunk, experts blame roads, buildings and walls, and walls make waves pull sand out."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-long-text-0045",
+  "section": "reading",
+  "type": "long-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "공장 기숙사의 작은 방에서 린은 휴대 전화 화면을 켰다. 한국에 온 지 이 년, 오늘은 고향의 엄마가 예순 번째 생일을 맞는 날이었다. 화면 너머로 엄마의 얼굴이 보이자 린은 얼른 붕대를 감은 왼손을 이불 밑으로 감추었다. 지난주 기계에 손을 다친 일은 아무에게도 말하지 않았다. \"밥은 잘 먹고 다니니? 일은 힘들지 않고?\" 엄마는 몇 번이나 같은 질문을 했고, 린은 그때마다 웃으며 괜찮다고 대답했다. 엄마 뒤로 동생들이 서툰 노래를 부르며 작은 케이크에 촛불을 켰다. 그 케이크는 린이 지난달 보낸 돈으로 산 것이라고 했다. 린은 화면 가까이 얼굴을 대고 함께 노래를 불렀다. 엄마 목소리를 듣고 있자니 당장이라도 고향으로 날아가고 싶었다. 통화가 끝난 뒤에도 린은 꺼진 화면을 한참 동안 손에 쥐고 있었다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-long-text-0045-1",
+    "stem": "'당장이라도 고향으로 날아가고 싶었다'에 나타난 '린'의 심정으로 알맞은 것은 무엇입니까?",
+    "choices": [
+     "그립고 애틋하다",
+     "후련하고 시원하다",
+     "샘이 나고 질투가 난다",
+     "어이없고 황당하다"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "Hearing her mother's voice far from home, she longs to fly back: she misses her family deeply."
+    }
+   },
+   {
+    "id": "topik2-long-text-0045-2",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "린은 한국에 온 지 오 년이 되었다.",
+     "생일 케이크는 동생들이 번 돈으로 샀다.",
+     "린은 다친 사실을 가족에게 알리지 않았다.",
+     "린은 통화 중에 일이 힘들다고 털어놓았다."
+    ],
+    "answer": 2,
+    "explanation": {
+     "en": "She hid her bandaged hand and told no one about the injury. She has been in Korea two years, the cake was bought with her money, and she kept saying she was fine."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-long-text-0046",
+  "section": "reading",
+  "type": "long-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "사람의 장 속에는 수많은 미생물이 살고 있다. 그 수는 몸을 이루는 세포의 수와 비슷하거나 그보다 많다고 알려져 있다. 오랫동안 이 미생물들은 음식물을 소화하는 데 도움을 주는 정도로만 여겨져 왔다. 그런데 최근 연구에서 장 속 미생물이 사람의 기분과 감정에까지 영향을 줄 수 있다는 결과가 잇따라 나오고 있다. 장과 뇌는 신경으로 연결되어 서로 신호를 주고받는데, 장 속 미생물이 만들어 내는 물질이 이 신호에 영향을 준다는 것이다. 실제로 한 실험에서 불안해하는 성질을 가진 쥐의 장에 （　　） 쥐의 미생물을 옮겨 넣자 쥐의 행동이 눈에 띄게 차분해졌다. 장 속 미생물의 균형은 무엇을 먹느냐에 따라 크게 달라진다. 채소와 곡물처럼 섬유질이 많은 음식은 이로운 미생물이 자라는 데 도움이 되지만, 기름지고 단 음식을 자주 먹으면 그 균형이 깨지기 쉽다. 이 때문에 장을 '제2의 뇌'라고 부르는 학자들도 있다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-long-text-0046-1",
+    "stem": "（　　）에 들어갈 내용으로 가장 알맞은 것은 무엇입니까?",
+    "choices": [
+     "같은 성질을 가진 다른",
+     "불안 증세가 더 심한",
+     "먹이를 거의 먹지 않는",
+     "겁이 적고 차분한"
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "The anxious mouse became calmer after the transfer, so the microbes came from a calm mouse; that is the experiment's point."
+    }
+   },
+   {
+    "id": "topik2-long-text-0046-2",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "장 속 미생물의 수는 몸의 세포 수보다 훨씬 적다.",
+     "단 음식을 자주 먹으면 장 속 미생물의 균형이 깨지기 쉽다.",
+     "미생물을 옮겨 받은 쥐는 이전보다 더 불안해했다.",
+     "섬유질이 많은 음식은 이로운 미생물을 줄어들게 한다."
+    ],
+    "answer": 1,
+    "explanation": {
+     "en": "Frequent fatty and sweet food easily upsets the balance. The microbes equal or outnumber body cells, the mouse became calmer, and fibre helps good microbes grow."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-long-text-0047",
+  "section": "reading",
+  "type": "long-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "요즘 어린 운동선수들 가운데에는 일곱, 여덟 살 때부터 한 종목만 집중적으로 훈련하는 경우가 많다. 하루라도 빨리 시작해야 남보다 앞설 수 있다는 생각 때문이다. 그러나 어린 나이에 한 종목에만 매달리는 것은 오히려 선수의 성장을 가로막을 수 있다. 같은 동작을 수없이 되풀이하다 보면 아직 다 자라지 않은 뼈와 관절에 부담이 쌓여 다치기 쉽다. 또 어릴 때부터 성적에 대한 압박을 받다 보니 운동에 흥미를 잃고 십 대에 운동을 그만두는 학생도 적지 않다. 실제로 국가대표급 선수들 가운데에는 어린 시절 여러 운동을 즐기다가 비교적 늦게 한 종목을 선택한 사람이 많다는 조사 결과도 있다. 여러 종목을 경험하며 길러진 균형 감각과 다양한 움직임이 （　　） 것이다. 따라서 적어도 초등학교 시기에는 한 종목의 성적보다 여러 운동을 즐기며 몸의 기초를 다지는 데 힘써야 한다. 지도자와 부모도 눈앞의 메달보다 선수의 긴 미래를 먼저 생각해야 할 것이다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-long-text-0047-1",
+    "stem": "필자가 이 글을 쓴 목적은 무엇입니까?",
+    "choices": [
+     "어려서부터 한 종목만 훈련하는 것을 경계하려고",
+     "국가대표 선수들의 훈련 방법을 소개하려고",
+     "어린 선수들에게 대회 참가를 더 권하려고",
+     "운동하다 다친 선수의 치료법을 설명하려고"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "The writer warns that early single-sport training harms growth and urges varied sports in primary school. Top athletes are cited only as evidence."
+    }
+   },
+   {
+    "id": "topik2-long-text-0047-2",
+    "stem": "（　　）에 들어갈 내용으로 가장 알맞은 것은 무엇입니까?",
+    "choices": [
+     "한 종목에서 메달을 따는 데 방해가 된",
+     "나중에 한 종목을 깊이 익히는 바탕이 된",
+     "어린 선수의 흥미를 떨어뜨리게 된",
+     "뼈와 관절에 큰 부담을 주게 된"
+    ],
+    "answer": 1,
+    "explanation": {
+     "en": "Top athletes who chose late did well, so varied early movement became the foundation for later mastery."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-long-text-0048",
+  "section": "reading",
+  "type": "long-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "최근 ○○시 교육청이 중·고등학생 2,000명을 대상으로 조사한 결과, 열 명 가운데 한 명이 인터넷 도박을 해 본 적이 있다고 답했다. 처음 도박을 접한 계기로는 친구의 권유가 가장 많았고, 인터넷 방송이나 광고를 보고 호기심에 시작했다는 응답이 뒤를 이었다. 청소년들이 주로 하는 것은 스포츠 경기의 결과를 맞히거나 몇 초 만에 결과가 나오는 단순한 게임이다. 문제는 이런 도박이 게임처럼 보여 학생들이 위험성을 제대로 느끼지 못한다는 점이다. 스마트폰만 있으면 언제 어디서나 할 수 있고 결과가 빨리 나오기 때문에 한번 빠지면 헤어나기 어렵다. 실제로 도박 빚을 갚으려고 친구에게 돈을 빌리거나 남의 물건에 손을 대는 학생들도 생기고 있다. 그러나 부모나 교사가 이를 알아차렸을 때는 이미 상황이 심각해진 경우가 대부분이다. 청소년 도박을 막으려면 불법 도박 사이트와 광고를 철저히 단속하는 것은 물론, 학교에서 도박의 구조와 위험을 구체적으로 가르치는 예방 교육이 이루어져야 한다. 아울러 도움이 필요한 학생이 혼날 걱정 없이 상담을 받을 수 있는 창구도 마련되어야 한다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-long-text-0048-1",
+    "stem": "중심 생각은 무엇입니까?",
+    "choices": [
+     "청소년의 스마트폰 사용을 법으로 금지해야 한다.",
+     "도박을 한 학생은 학교에서 엄하게 처벌해야 한다.",
+     "스포츠 경기 중계 방송을 지금보다 줄여야 한다.",
+     "단속과 예방 교육으로 청소년 도박을 막아야 한다."
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "The report asks for enforcement, prevention classes and counselling without fear of punishment, so harsh punishment goes against its point."
+    }
+   },
+   {
+    "id": "topik2-long-text-0048-2",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "조사에 참여한 학생의 절반이 도박을 해 본 적이 있다.",
+     "학생들은 대개 도박의 위험성을 잘 알고 시작한다.",
+     "친구의 권유로 도박을 처음 접한 학생이 가장 많았다.",
+     "부모나 교사는 대개 문제를 일찍 알아차린다."
+    ],
+    "answer": 2,
+    "explanation": {
+     "en": "A friend's suggestion was the most common start. One in ten had gambled, students do not sense the danger, and adults usually notice too late."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-long-text-0049",
+  "section": "reading",
+  "type": "long-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "발표 시간인 오후 세 시가 되자 은정은 버스 정류장 의자에 앉아 떨리는 손으로 휴대 전화를 열었다. 올해로 열 번째 도전하는 소설 공모전이었다. 당선자 명단을 위에서부터 천천히 읽어 내려갔지만 어디에도 그녀의 이름은 없었다. 은정은 한동안 화면만 바라보다가 휴대 전화를 가방 속 깊이 밀어 넣었다. 버스가 두 대나 지나갔지만 일어날 기운이 나지 않았다. 지난 일 년 동안 회사 일이 끝나면 밤마다 식탁에 앉아 원고를 고치던 시간이 떠올랐다. '이제 그만할 때가 된 거야.' 그녀는 혼잣말처럼 중얼거렸다. 일주일 뒤, 집 우편함에 얇은 봉투 하나가 꽂혀 있었다. 공모전 심사를 맡았던 한 작가가 보낸 것이었다. '아쉽게 떨어졌지만 마지막까지 두고 고민한 작품이었습니다. 다음 작품을 꼭 읽고 싶습니다.' 은정은 봉투를 식탁 위에 올려놓고 오랫동안 덮어 두었던 노트북을 다시 열었다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-long-text-0049-1",
+    "stem": "'휴대 전화를 가방 속 깊이 밀어 넣었다'에 나타난 '은정'의 심정으로 알맞은 것은 무엇입니까?",
+    "choices": [
+     "반갑고 기쁘다",
+     "부럽고 샘이 난다",
+     "귀찮고 짜증스럽다",
+     "실망스럽고 허탈하다"
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "Her name is not on the list after a year of work and ten tries, and she cannot even get up: she is disappointed and drained."
+    }
+   },
+   {
+    "id": "topik2-long-text-0049-2",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "은정은 직장에 다니면서 소설을 써 왔다.",
+     "은정은 올해 처음으로 공모전에 작품을 냈다.",
+     "은정은 결과를 확인하고 곧바로 버스를 탔다.",
+     "심사를 맡은 작가는 은정의 작품을 당선작으로 뽑았다."
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "She revised her manuscript every night after work. It was her tenth try, she let two buses pass, and her story was not chosen."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-long-text-0050",
+  "section": "reading",
+  "type": "long-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "물건을 살 때 사람들은 그 값이 적당한지를 스스로 판단한다고 생각한다. 그러나 실제로는 처음 본 숫자에 크게 영향을 받는 경우가 많다. 예를 들어 옷 가게에서 '정가 20만 원'이라고 적힌 표 옆에 '오늘만 10만 원'이라는 글씨를 보면 10만 원이 꽤 싸게 느껴진다. 같은 옷이 처음부터 10만 원으로 적혀 있었다면 비싸다고 생각했을 사람도 말이다. 이처럼 처음 제시된 정보가 기준점이 되어 그 뒤의 판단에 영향을 미치는 현상을 '닻 내림 효과'라고 한다. 닻을 내린 배가 그 주변을 크게 벗어나지 못하는 것처럼, 사람의 판단도 （　　） 것이다. 이 효과는 물건값뿐 아니라 연봉 협상이나 중고 거래처럼 숫자를 주고받는 다양한 상황에서 나타난다. 그래서 협상 전문가들은 상대방보다 먼저 구체적인 숫자를 말하는 것이 유리하다고 조언한다. 반대로 이런 영향을 덜 받으려면 물건을 사기 전에 미리 여러 곳의 값을 비교해 자신만의 기준을 세워 두는 것이 좋다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-long-text-0050-1",
+    "stem": "（　　）에 들어갈 내용으로 가장 알맞은 것은 무엇입니까?",
+    "choices": [
+     "시간이 지날수록 점점 정확해지는",
+     "처음 본 숫자 근처에서 맴돌게 되는",
+     "가장 마지막에 본 숫자를 따라가는",
+     "다른 사람의 의견에 따라 달라지는"
+    ],
+    "answer": 1,
+    "explanation": {
+     "en": "Like a ship that cannot drift far from its anchor, judgement stays near the first number shown."
+    }
+   },
+   {
+    "id": "topik2-long-text-0050-2",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "닻 내림 효과는 물건값을 정할 때에만 나타난다.",
+     "정가를 함께 보면 할인 가격이 더 비싸게 느껴진다.",
+     "협상에서는 먼저 숫자를 내놓는 쪽이 유리하다고 한다.",
+     "미리 값을 비교해 두면 이 효과를 더 크게 받는다."
+    ],
+    "answer": 2,
+    "explanation": {
+     "en": "Negotiation experts advise naming a number first. The effect also appears in salaries and used sales, a list price makes the sale price seem cheap, and comparing prices weakens it."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-long-text-0051",
+  "section": "reading",
+  "type": "long-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "물건을 사고 나면 계산대에서 종이 영수증을 받는 것이 당연한 일처럼 되어 있다. 그러나 받자마자 구겨서 버리거나 아예 계산대 옆 쓰레기통에 넣고 가는 손님이 적지 않다. 이렇게 하루에도 수많은 영수증이 한 번 읽히지도 않은 채 버려진다. 게다가 영수증에 쓰이는 종이는 열을 받으면 글자가 나타나도록 화학 물질을 입힌 것이어서 다른 종이와 함께 재활용하기도 어렵다. 가게들은 교환이나 환불을 할 때 필요하니 손님이 원하지 않아도 일단 뽑아 주는 것이 낫다고 말한다. 그 말에도 일리는 있다. 그러나 （　　） 모든 손님에게 영수증을 뽑아 줄 이유는 되지 못한다. 이미 카드로 결제하면 휴대 전화로 결제 내역을 바로 받아 볼 수 있고, 원하는 손님에게만 영수증을 주는 가게도 늘고 있다. 영수증은 기본으로 뽑는 것이 아니라 손님이 원할 때 주는 것으로 바뀌어야 한다. 작은 종이 한 장이지만 그 습관을 바꾸는 데서 자원 낭비를 줄이는 일이 시작된다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-long-text-0051-1",
+    "stem": "필자의 태도로 알맞은 것은 무엇입니까?",
+    "choices": [
+     "영수증을 기본으로 뽑아 주는 관행을 바꾸자고 주장한다.",
+     "교환과 환불을 위해 영수증을 꼭 뽑아야 한다고 본다.",
+     "휴대 전화로 받는 결제 내역이 불편하다고 비판한다.",
+     "영수증 종이를 재활용하는 기술이 충분하다고 평가한다."
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "The writer wants receipts printed only when customers ask for them. Printing them for refunds is the shops' view, which the writer grants only in part, and the text says receipt paper is hard to recycle."
+    }
+   },
+   {
+    "id": "topik2-long-text-0051-2",
+    "stem": "（　　）에 들어갈 내용으로 가장 알맞은 것은 무엇입니까?",
+    "choices": [
+     "영수증 종이의 값이 싸다는 것이",
+     "일부 손님에게 필요하다는 것이",
+     "손님들이 영수증을 좋아한다는 것이",
+     "정부가 영수증을 요구한다는 것이"
+    ],
+    "answer": 1,
+    "explanation": {
+     "en": "The shops' point was that receipts are needed for exchanges and refunds, and the writer answers that what some customers need is no reason to print one for everyone; customers liking receipts contradicts the many thrown away."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-long-text-0052",
+  "section": "reading",
+  "type": "long-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "방 밖으로 거의 나가지 않고 사회와의 관계를 끊은 채 지내는 이른바 '은둔 청년'이 늘고 있다. ○○시가 19~39세 시민 5,000명을 조사한 결과, 여섯 달 이상 집에서만 지내며 가족 외의 사람과 거의 만나지 않는다고 답한 사람이 100명 중 3명꼴이었다. 이들이 집 밖으로 나오지 않게 된 계기로는 취업 실패가 가장 많았고, 대인 관계의 어려움과 건강 문제가 뒤를 이었다. 많은 사람들은 이들을 게으르거나 의지가 약한 사람으로 여기지만, 조사에 응한 은둔 청년 대부분은 지금의 상태에서 벗어나고 싶다고 답했다. 다만 어디서부터 시작해야 할지 몰라 도움을 청하지 못하고 있었다. 가족들도 주변의 시선을 의식해 문제를 숨기는 경우가 많아, 시간이 갈수록 고립은 더 깊어진다. 은둔 청년 문제는 개인이나 한 가정이 해결하기 어려운 사회 문제이다. 이들이 먼저 찾아오기를 기다리기보다 상담사가 직접 집을 찾아가 관계를 쌓고, 짧은 시간이라도 밖에서 다른 사람과 어울릴 수 있는 단계별 프로그램을 마련해야 한다. 이들이 다시 사회로 나올 수 있도록 손을 내미는 일에 지역 사회가 함께 나서야 할 때이다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-long-text-0052-1",
+    "stem": "중심 생각은 무엇입니까?",
+    "choices": [
+     "은둔 청년 문제는 가족이 스스로 해결해야 한다.",
+     "은둔 청년은 의지가 약하므로 혼자 노력해야 한다.",
+     "은둔 청년을 찾아가 사회로 이끌어야 한다.",
+     "취업 기회만 늘리면 은둔 청년 문제는 사라진다."
+    ],
+    "answer": 2,
+    "explanation": {
+     "en": "The report calls it a social problem and asks counsellors to visit and build step-by-step programmes. Calling them weak-willed is the common view it corrects."
+    }
+   },
+   {
+    "id": "topik2-long-text-0052-2",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "집 밖에 나오지 않게 된 계기는 건강 문제가 가장 많았다.",
+     "가족들은 대개 주변에 문제를 적극적으로 알린다.",
+     "조사 대상자 열 명 중 세 명이 은둔 청년이었다.",
+     "은둔 청년 다수는 현재의 생활을 바꾸고 싶어 했다."
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "Most said they wanted to get out of their situation. Job failure was the top cause, families tend to hide it, and the rate was three in a hundred."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-long-text-0053",
+  "section": "reading",
+  "type": "long-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "열여섯 살 되던 여름, 동수는 처음으로 아버지의 고깃배에 올랐다. 새벽 바다는 거울처럼 잔잔했고, 아버지는 말없이 그물을 손질했다. 그런데 점심 무렵이 되자 하늘 한쪽이 갑자기 검게 물들기 시작했다. 바람이 거세지더니 배가 파도에 들렸다가 떨어지기를 되풀이했다. 갑판 위로 바닷물이 쏟아질 때마다 동수는 뱃전을 붙잡은 손에 저절로 힘이 들어갔다. 이대로 배가 뒤집히는 것은 아닐까 하는 생각에 입술이 바짝 말랐다. 그러나 아버지는 키를 잡은 채 파도가 오는 쪽을 가만히 바라볼 뿐이었다. \"바다가 성을 낼 때는 등을 보이면 안 된다.\" 아버지는 그렇게 말하며 뱃머리를 파도 쪽으로 천천히 돌렸다. 한 시간쯤 지나자 거짓말처럼 바람이 잦아들었다. 항구로 돌아오는 길에 동수는 아버지의 거칠고 굵은 손을 처음으로 오래 바라보았다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-long-text-0053-1",
+    "stem": "'뱃전을 붙잡은 손에 저절로 힘이 들어갔다'에 나타난 '동수'의 심정으로 알맞은 것은 무엇입니까?",
+    "choices": [
+     "겁이 나고 두렵다",
+     "신나고 즐겁다",
+     "지루하고 심심하다",
+     "섭섭하고 서운하다"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "Waves pour over the deck and he fears the boat will capsize, so he grips the side in fear."
+    }
+   },
+   {
+    "id": "topik2-long-text-0053-2",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "동수는 어릴 때부터 자주 고깃배를 탔다.",
+     "바람은 새벽부터 거세게 불었다.",
+     "아버지는 배의 앞을 파도 쪽으로 향하게 했다.",
+     "아버지는 겁에 질려 서둘러 항구로 돌아갔다."
+    ],
+    "answer": 2,
+    "explanation": {
+     "en": "The father turned the bow towards the waves. It was Dongsu's first trip, the sea was calm at dawn, and the father stayed calm."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-long-text-0054",
+  "section": "reading",
+  "type": "long-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "온돌은 방바닥을 데워 방 전체를 따뜻하게 하는 한국의 전통 난방 방식이다. 부엌의 아궁이에서 불을 때면 뜨거운 연기가 방바닥 밑에 만든 길을 따라 지나가면서 그 위에 깔린 넓은 돌을 데운다. 연기는 방 반대편에 있는 굴뚝으로 빠져나가고, 데워진 돌은 오랫동안 열을 품고 있다가 천천히 방바닥으로 내보낸다. 이 때문에 （　　） 방이 따뜻하게 유지된다. 밥을 짓는 불로 난방까지 함께 해결할 수 있으니 땔감을 아끼는 데도 효과적이었다. 또 따뜻한 공기는 위로 올라가는 성질이 있어, 바닥부터 데우면 방 안의 공기가 자연스럽게 돌면서 위아래의 온도 차이가 줄어든다. 사람들이 바닥에 앉거나 누워서 생활하는 한국의 좌식 문화도 이러한 온돌과 깊은 관련이 있다. 오늘날 대부분의 아파트에서는 아궁이 대신 바닥 밑에 깐 관으로 뜨거운 물을 흘려보내는 방식을 쓰지만, 바닥을 데운다는 원리는 그대로 이어지고 있다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-long-text-0054-1",
+    "stem": "（　　）에 들어갈 내용으로 가장 알맞은 것은 무엇입니까?",
+    "choices": [
+     "불을 계속 세게 때야만",
+     "굴뚝을 꼭 막아 두어야만",
+     "연기가 방 안으로 들어와야",
+     "불이 꺼진 뒤에도 한동안"
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "The stones store heat and release it slowly, so the room stays warm for a while after the fire goes out."
+    }
+   },
+   {
+    "id": "topik2-long-text-0054-2",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "온돌의 연기는 부엌 쪽의 굴뚝으로 나간다.",
+     "온돌은 음식을 만드는 불로 난방도 함께 했다.",
+     "바닥을 데우면 방의 위아래 온도 차이가 커진다.",
+     "오늘날 아파트는 바닥을 데우는 원리를 쓰지 않는다."
+    ],
+    "answer": 1,
+    "explanation": {
+     "en": "The fire used for cooking rice also heated the room. The chimney is on the far side, the temperature gap shrinks, and apartments keep the floor-heating principle."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-long-text-0055",
+  "section": "reading",
+  "type": "long-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "반려동물을 키우는 가정이 크게 늘었지만, 그만큼 버려지는 동물도 늘고 있다. 한 동물 보호 단체에 따르면 여름 휴가철에는 길에서 발견되는 개와 고양이가 평소의 두 배 가까이 된다고 한다. 버린 이유를 들어 보면 '생각보다 손이 많이 가서', '이렇게 클 줄 몰라서', '병원비가 너무 많이 들어서'처럼 키우기 전에 조금만 알아보았어도 예상할 수 있었던 것들이 대부분이다. 귀여운 모습만 보고 충동적으로 데려왔다가 （　　） 것이다. 지금은 누구나 돈만 내면 가게에서 손쉽게 동물을 살 수 있다. 그러나 한 생명을 십 년 넘게 책임지는 일을 아무런 준비 없이 시작하게 해서는 안 된다. 따라서 반려동물을 처음 들이려는 사람은 일정 시간 이상 교육을 받도록 해야 한다. 교육에서는 동물의 습성과 평생 드는 비용, 아플 때의 대처 방법 등을 알려 주고, 이를 마친 사람만 동물을 데려갈 수 있게 하는 것이다. 번거롭다고 느낄 수도 있지만, 이 정도의 준비조차 하지 않으려는 사람이라면 처음부터 동물을 키우지 않는 편이 동물을 위한 길이다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-long-text-0055-1",
+    "stem": "필자가 이 글을 쓴 목적은 무엇입니까?",
+    "choices": [
+     "동물 입양 전 교육을 의무화하자고 주장하려고",
+     "반려동물 가게의 판매 방식을 자세히 소개하려고",
+     "휴가철에 반려동물을 돌보는 방법을 알려 주려고",
+     "동물 보호 단체가 거둔 활동 성과를 알리려고"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "The writer proposes that first-time owners must complete training before taking an animal home."
+    }
+   },
+   {
+    "id": "topik2-long-text-0055-2",
+    "stem": "（　　）에 들어갈 내용으로 가장 알맞은 것은 무엇입니까?",
+    "choices": [
+     "더 많은 동물을 입양하는",
+     "감당하지 못하고 포기하는",
+     "끝까지 책임지고 돌보는",
+     "직접 동물 병원을 차리는"
+    ],
+    "answer": 1,
+    "explanation": {
+     "en": "The reasons listed (too much work, too big, vet bills) show owners who bought on impulse could not cope and gave up."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-long-text-0056",
+  "section": "reading",
+  "type": "long-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "겨울철 감기가 유행하면서 어린이용 해열제와 기침약을 구하지 못해 약국을 몇 군데씩 돌아다니는 부모들이 늘고 있다. ○○시에 사는 김 씨는 밤새 열이 나는 아이를 두고 약국 다섯 곳을 찾아갔지만 결국 빈손으로 돌아와야 했다고 말했다. 어린이용 약이 부족한 가장 큰 이유는 약값이 낮게 정해져 있어 제약 회사가 만들수록 손해를 본다는 데 있다. 어린이용 시럽 약은 아이의 몸무게에 맞춰 양을 조절해야 하고, 맛과 안전성까지 신경 써야 하므로 어른용 약보다 만들기가 까다롭다. 그런데도 값은 오히려 더 낮은 경우가 많아 회사들이 생산을 줄이거나 아예 멈추는 것이다. 이에 대해 일부에서는 약값을 올리면 부모의 부담이 커진다며 반대하기도 한다. 하지만 약이 아예 없어서 아이가 제때 치료받지 못하는 것보다 더 큰 부담은 없다. 꼭 필요한 어린이용 약에 대해서는 생산 비용을 고려해 약값을 현실에 맞게 조정하고, 공급이 끊기지 않도록 정부가 생산을 지원하는 방안을 서둘러 마련해야 한다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-long-text-0056-1",
+    "stem": "중심 생각은 무엇입니까?",
+    "choices": [
+     "부모들은 미리 여러 약국에서 약을 사 두어야 한다.",
+     "어린이용 약값은 부모를 위해 지금보다 낮추어야 한다.",
+     "어린이용 약값을 현실화하고 생산을 도와야 한다.",
+     "제약 회사는 손해를 보더라도 약을 계속 만들어야 한다."
+    ],
+    "answer": 2,
+    "explanation": {
+     "en": "The report asks for realistic prices and government support for production. Lowering prices would worsen the cause it describes."
+    }
+   },
+   {
+    "id": "topik2-long-text-0056-2",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "김 씨는 두 번째로 간 약국에서 약을 구했다.",
+     "어린이용 약은 어른용 약보다 대체로 비싸다.",
+     "약값을 올리자는 의견에 반대하는 사람은 없다.",
+     "어린이용 시럽 약은 어른용 약보다 만들기 어렵다."
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "Dosing by weight, taste and safety make syrups harder to make. Kim found nothing at five pharmacies, children's drugs are often cheaper, and some oppose higher prices."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-long-text-0057",
+  "section": "reading",
+  "type": "long-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "아르바이트를 마치고 돌아오던 길에 하준은 지하철 의자 밑에서 두툼한 지갑 하나를 주웠다. 안에 든 명함의 번호로 전화를 걸자 한 중년 남자가 몹시 반가워하며 역 앞으로 나오겠다고 했다. 삼십 분 뒤 약속 장소에 나타난 남자는 고맙다는 말도 없이 지갑부터 열어 돈을 세기 시작했다. 그러더니 갑자기 얼굴을 찌푸리며 \"오만 원짜리가 한 장 비는데요.\"라고 말했다. 주변을 지나던 사람들이 힐끔힐끔 하준을 쳐다보았다. 하준은 얼굴이 붉어진 채 주먹을 꼭 쥐었다. 피곤한 몸으로 삼십 분이나 기다려 준 대가가 이것이라니 믿을 수가 없었다. \"저는 지갑을 열어 명함만 꺼냈을 뿐이에요.\" 목소리가 떨려서 말이 제대로 나오지 않았다. 그때 남자가 외투 안주머니를 뒤적이더니 접힌 지폐 한 장을 꺼냈다. 아침에 따로 넣어 둔 것을 깜빡했던 것이다. 남자는 몇 번이나 고개를 숙이며 사과했지만, 하준은 아무 대답도 하지 않은 채 개찰구를 향해 걸어갔다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-long-text-0057-1",
+    "stem": "'얼굴이 붉어진 채 주먹을 꼭 쥐었다'에 나타난 '하준'의 심정으로 알맞은 것은 무엇입니까?",
+    "choices": [
+     "억울하고 속상하다",
+     "뿌듯하고 자랑스럽다",
+     "미안하고 죄송하다",
+     "설레고 기대된다"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "He returned the wallet in good faith and is suspected of theft in front of strangers, so he feels wronged and hurt. He has nothing to apologise for."
+    }
+   },
+   {
+    "id": "topik2-long-text-0057-2",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "하준은 지갑을 주운 곳에 그대로 두고 갔다.",
+     "남자는 지갑을 받자마자 하준에게 고맙다고 했다.",
+     "없어졌다던 돈은 남자의 외투 안에 있었다.",
+     "하준은 지갑 속의 돈을 꺼내 세어 보았다."
+    ],
+    "answer": 2,
+    "explanation": {
+     "en": "The man found the note in his inner coat pocket. Hajun kept and returned the wallet, the man gave no thanks, and Hajun only took out the business card."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-long-text-0058",
+  "section": "reading",
+  "type": "long-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "중고차를 사려는 사람은 늘 불안하다. 겉으로 보기에는 멀쩡해 보여도 사고가 났던 차인지, 엔진에 문제가 있는지 알기 어렵기 때문이다. 반면 차를 파는 사람은 자기 차의 상태를 누구보다 잘 안다. 이처럼 거래하는 양쪽이 가진 정보의 양이 서로 다른 상황을 '정보의 비대칭'이라고 한다. 이런 상황에서 사는 사람은 차의 품질을 확인할 수 없으니 모든 차를 평균 정도의 품질이라고 생각하고 그만큼의 값만 내려고 한다. 그러면 좋은 차를 가진 사람은 제값을 받지 못하니 차를 시장에 내놓지 않게 되고, 결국 시장에는 （　　）. 그러면 사는 사람은 더욱 낮은 값을 부르고, 시장은 점점 더 나빠지는 악순환이 이어진다. 이 문제를 줄이기 위해 등장한 것이 판매자가 차의 사고 기록과 정비 내역을 공개하도록 하거나, 일정 기간 품질을 보증하는 제도이다. 사는 사람이 믿을 수 있는 정보가 많아질수록 좋은 물건이 제값을 받는 건강한 시장이 만들어지는 것이다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-long-text-0058-1",
+    "stem": "（　　）에 들어갈 내용으로 가장 알맞은 것은 무엇입니까?",
+    "choices": [
+     "품질이 좋은 차가 점점 많아진다",
+     "상태가 나쁜 차들이 주로 남게 된다",
+     "차를 사려는 사람이 크게 늘어난다",
+     "모든 차의 값이 똑같이 오르게 된다"
+    ],
+    "answer": 1,
+    "explanation": {
+     "en": "Owners of good cars withdraw, so mostly poor cars remain, which leads buyers to offer even less."
+    }
+   },
+   {
+    "id": "topik2-long-text-0058-2",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "구매자는 중고차의 사고 여부를 쉽게 확인할 수 있다.",
+     "좋은 차를 가진 사람은 평균 값에도 기꺼이 차를 판다.",
+     "정비 내역을 공개하면 시장이 더 나빠지게 된다.",
+     "판매자는 대개 구매자보다 차의 상태를 잘 안다."
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "The seller knows the car's condition better than anyone. Buyers can hardly check, good-car owners hold back, and disclosure makes the market healthier."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-long-text-0059",
+  "section": "reading",
+  "type": "long-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "최근 수학여행을 없애거나 가까운 곳에 하루 다녀오는 체험 학습으로 바꾸는 학교가 늘고 있다. 수백 명이 한꺼번에 움직이다 보니 안전사고가 걱정되고, 비용이 부담된다는 가정도 있기 때문이다. 이런 걱정은 충분히 이해할 만하다. 그러나 나는 수학여행을 없애기보다 방식을 바꾸어 이어 가는 것이 옳다고 생각한다. 학생들에게 수학여행은 단순히 놀러 가는 일이 아니다. 집을 떠나 친구들과 며칠을 함께 지내며 일정을 스스로 챙기고, 낯선 곳에서 생긴 문제를 함께 풀어 보는 경험은 교실에서는 얻기 어렵다. 수학여행은 （　　） 기회인 셈이다. 안전이 걱정된다면 반이나 모둠 단위로 나누어 작은 규모로 다녀오면 되고, 비용이 부담되는 학생에게는 학교와 지방 자치 단체가 지원하는 방법도 있다. 문제가 있다고 해서 소중한 경험까지 통째로 없애 버리는 것은 바람직하지 않다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-long-text-0059-1",
+    "stem": "필자의 태도로 알맞은 것은 무엇입니까?",
+    "choices": [
+     "안전을 위해 수학여행을 없애는 데 찬성한다.",
+     "수학여행 비용은 가정이 모두 부담해야 한다고 본다.",
+     "수학여행을 작게 나누어 계속하자고 주장한다.",
+     "수학여행 대신 교실 수업을 늘려야 한다고 요구한다."
+    ],
+    "answer": 2,
+    "explanation": {
+     "en": "The writer understands the worries but wants trips kept in smaller groups with support for costs. Abolishing them for safety is the view the writer answers."
+    }
+   },
+   {
+    "id": "topik2-long-text-0059-2",
+    "stem": "（　　）에 들어갈 내용으로 가장 알맞은 것은 무엇입니까?",
+    "choices": [
+     "스스로 생활하며 어울리는 법을 배우는",
+     "친구들과 마음껏 놀며 쉬어 가는",
+     "낯선 지역의 역사와 문화를 배우는",
+     "선생님의 지시에 따라 단체로 움직이는"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "Looking after their own schedule and solving problems together away from home, which the classroom cannot give, show the trip is a chance to learn to manage on their own and get along with others. The writer says it is not just going to play, and history lessons and following orders are not what the previous sentence describes."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-long-text-0060",
+  "section": "reading",
+  "type": "long-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "○○시 지하철 공사가 지난해에만 수천억 원의 적자를 낸 것으로 나타났다. 적자의 원인으로는 여러 가지가 꼽히지만, 그 가운데 하나가 65세 이상 노인에게 요금을 받지 않는 무임승차 제도이다. 이 제도가 처음 생긴 사십여 년 전에는 노인 인구가 많지 않아 부담이 크지 않았다. 그러나 고령화가 빠르게 진행되면서 무료로 지하철을 타는 승객이 전체의 5분의 1 가까이로 늘었다. 이에 따라 무임승차 기준 나이를 70세로 올리자는 주장이 나오고 있다. 반면 노인 단체들은 이 제도 덕분에 노인들이 집 밖으로 나와 사회 활동을 이어 가고, 그 결과 병원비 같은 다른 사회적 비용이 줄어드는 효과가 있다고 반박한다. 양쪽 주장에는 모두 일리가 있다. 다만 지금처럼 그 비용을 지하철 회사가 혼자 떠안는 구조로는 낡은 시설을 고칠 돈마저 부족해져 결국 모든 승객의 안전이 위협받게 된다. 이 제도가 국가의 복지 정책이라면 그 비용도 국가가 함께 나누어 져야 한다. 기준 나이를 둘러싼 논쟁에 앞서 비용을 누가 부담할 것인가부터 정해야 할 때이다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-long-text-0060-1",
+    "stem": "중심 생각은 무엇입니까?",
+    "choices": [
+     "무임승차 기준 나이를 하루빨리 70세로 올려야 한다.",
+     "무임승차 비용을 누가 낼지부터 정해야 한다.",
+     "노인의 사회 활동을 위해 무료 대상을 더 넓혀야 한다.",
+     "지하철 요금을 크게 올려 적자를 메워야 한다."
+    ],
+    "answer": 1,
+    "explanation": {
+     "en": "The writer grants both sides a point and says the question of who pays must come before the age debate. Raising the age is one side's demand, not the writer's point."
+    }
+   },
+   {
+    "id": "topik2-long-text-0060-2",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "무료로 타는 승객은 전체 승객의 절반이 넘는다.",
+     "노인 단체들은 기준 나이를 올리는 데 찬성한다.",
+     "현재 무임승차 비용은 국가가 모두 부담하고 있다.",
+     "무임승차 제도는 사십여 년 전에 처음 생겼다."
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "The scheme began some forty years ago. Free riders are nearly a fifth, elderly groups object, and the subway company bears the cost alone."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-long-text-0061",
+  "section": "reading",
+  "type": "long-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "은퇴한 지 십 년이 된 최 선생은 그날도 아파트 화단에 물을 주고 있었다. \"선생님, 저 기억하세요?\" 돌아보니 소방관 제복을 입은 건장한 남자가 서 있었다. 한참을 들여다본 뒤에야 최 선생은 그가 삼십 년 전 담임을 맡았던 상철이라는 것을 알아보았다. 수업 시간마다 창밖만 보다가 싸움을 해서 툭하면 교무실에 불려 오던 아이였다. 다른 선생님들은 상철을 두고 혀를 찼지만, 최 선생은 어쩐지 그 아이를 미워할 수가 없었다. 상철이 가방에서 낡은 공책 한 권을 꺼냈다. 초등학교 때 쓴 일기장이었다. 마지막 장에는 최 선생의 글씨로 '친구가 맞는 것을 보고 참지 못한 네 마음을 선생님은 안다. 너는 꼭 남을 지키는 사람이 될 거야.'라고 적혀 있었다. \"선생님 말씀대로 됐습니다.\" 상철이 쑥스럽게 웃으며 경례를 했다. 최 선생은 안경을 벗어 눈가를 한참 동안 문질렀다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-long-text-0061-1",
+    "stem": "'안경을 벗어 눈가를 한참 동안 문질렀다'에 나타난 '최 선생'의 심정으로 알맞은 것은 무엇입니까?",
+    "choices": [
+     "당황스럽고 난처하다",
+     "대견하고 흐뭇하다",
+     "쓸쓸하고 외롭다",
+     "서운하고 원망스럽다"
+    ],
+    "answer": 1,
+    "explanation": {
+     "en": "The boy others gave up on has become the protector she predicted and comes to thank her, so she is proud of him and moved to tears."
+    }
+   },
+   {
+    "id": "topik2-long-text-0061-2",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "상철은 어린 시절 교무실에 자주 불려 갔다.",
+     "최 선생은 상철을 보자마자 곧바로 알아보았다.",
+     "상철은 지금 학교에서 아이들을 가르치고 있다.",
+     "다른 선생님들도 상철을 아끼며 자주 칭찬했다."
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "He was often called to the staff room for fighting. She recognised him only after a long look, he is a firefighter, and other teachers clicked their tongues at him."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-long-text-0062",
+  "section": "reading",
+  "type": "long-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "사람들은 흔히 기억을 머릿속에 저장해 둔 영상처럼 생각한다. 필요할 때 꺼내 보면 그때 있었던 일이 그대로 떠오른다고 믿는 것이다. 그러나 여러 연구에 따르면 기억은 꺼낼 때마다 다시 만들어지는 것에 가깝다. 한 실험에서 연구자들은 참가자들에게 사무실 사진을 잠깐 보여 준 뒤 '책상 위의 책은 무슨 색이었나요?'라고 물었다. 사진 속 책상에는 책이 한 권도 없었지만, 상당수의 참가자가 책의 색깔을 떠올려 대답했다. 며칠 뒤 다시 사진을 기억해 보라고 하자, 이 질문을 받은 사람들은 그렇지 않은 사람들보다 책을 보았다고 말하는 경우가 훨씬 많았다. 이는 （　　） 보여 준다. 이 때문에 사건의 목격자에게 질문할 때에는 특정한 답을 떠올리게 하는 표현을 피해야 한다. 분명히 보았다고 확신하는 기억이라도 사실과 다를 수 있다는 점을 늘 염두에 둘 필요가 있다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-long-text-0062-1",
+    "stem": "（　　）에 들어갈 내용으로 가장 알맞은 것은 무엇입니까?",
+    "choices": [
+     "사람은 사진 속 물건을 정확하게 기억함을",
+     "기억은 시간이 지나도 조금도 변하지 않음을",
+     "질문을 받지 않으면 기억이 곧 사라짐을",
+     "나중에 들은 질문이 원래의 기억을 바꿀 수 있음을"
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "Those asked about books that were never there later 'remembered' books, so a later question changed the memory; the next sentence's advice about witnesses follows from this."
+    }
+   },
+   {
+    "id": "topik2-long-text-0062-2",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "기억은 저장된 영상처럼 그대로 다시 떠오른다.",
+     "질문을 받은 사람들은 책을 못 보았다고 더 많이 말했다.",
+     "실험에 쓰인 사진의 책상 위에는 책이 없었다.",
+     "목격자에게는 답을 암시하는 질문을 하는 것이 좋다."
+    ],
+    "answer": 2,
+    "explanation": {
+     "en": "There was not a single book on the desk. Memory is rebuilt, the questioned group reported books more often, and leading questions should be avoided."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-long-text-0063",
+  "section": "reading",
+  "type": "long-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "아이의 일상을 찍어 영상 사이트에 올리는 부모가 늘고 있다. 아이가 밥을 먹거나 우는 모습, 새 장난감을 여는 모습이 수십만 번씩 재생되고, 그 가운데에는 광고 수입으로 큰돈을 버는 경우도 있다. 부모들은 아이와의 추억을 남기는 일일 뿐이라고 말한다. 그러나 그 영상의 주인공인 아이는 자신의 모습이 세상에 공개되는 것에 동의한 적이 없다. 어릴 때 올라간 영상은 한번 퍼지면 완전히 지우기 어려워, 아이가 자란 뒤 （　　） 수도 있다. 또 촬영이 길어지면서 놀이가 일이 되고, 아이가 쉬고 싶어도 카메라 앞에 서야 하는 경우도 생긴다. 어른 연예인에게는 일하는 시간과 수입을 보호하는 장치가 있지만 영상 속 아이들에게는 아무런 보호 장치가 없는 셈이다. 따라서 아이가 출연하는 영상으로 수익을 얻는 경우에는 촬영 시간을 제한하고, 수입의 일부를 아이 몫으로 따로 모아 두도록 하는 제도가 필요하다. 아울러 아이가 성인이 되었을 때 원하면 영상을 지울 수 있는 권리도 보장해야 한다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-long-text-0063-1",
+    "stem": "필자가 이 글을 쓴 목적은 무엇입니까?",
+    "choices": [
+     "영상에 나오는 아이를 보호할 제도를 요구하려고",
+     "아이의 영상으로 돈을 버는 방법을 알려 주려고",
+     "부모가 아이와 추억을 쌓는 방법을 소개하려고",
+     "어른 연예인의 근로 조건을 비판하려고"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "The writer calls for limits on filming time, savings for the child and a right to delete videos later. Adult entertainers are mentioned only for comparison."
+    }
+   },
+   {
+    "id": "topik2-long-text-0063-2",
+    "stem": "（　　）에 들어갈 내용으로 가장 알맞은 것은 무엇입니까?",
+    "choices": [
+     "그 영상 덕분에 더 큰 인기를 얻을",
+     "부모에게 촬영을 더 해 달라고 조를",
+     "영상을 찍던 때의 기억을 모두 잊을",
+     "원하지 않던 과거의 모습 때문에 상처를 받을"
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "The child never consented and the videos cannot be removed, so the risk is being hurt by them later; this is why the writer wants a right to delete."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-long-text-0064",
+  "section": "reading",
+  "type": "long-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "해외 쇼핑몰에서 직접 물건을 사는 사람이 크게 늘고 있다. 같은 물건이라도 국내보다 훨씬 싼 값에 살 수 있고, 배송도 예전보다 빨라졌기 때문이다. 그런데 최근 ○○시가 해외 쇼핑몰에서 판매되는 어린이용 제품 50개를 사서 검사한 결과, 그중 12개에서 기준치를 넘는 유해 물질이 나왔다. 특히 아이들이 입에 넣기 쉬운 장난감과 머리핀에서는 기준의 수백 배에 이르는 물질이 나온 경우도 있었다. 국내에서 판매되는 제품은 출시 전에 안전 검사를 받아야 하지만, 소비자가 해외에서 직접 사는 제품은 이러한 검사를 거치지 않는다. 판매자가 외국에 있어 문제가 생겨도 책임을 묻거나 보상을 받기가 쉽지 않다. 값이 싸다는 이유만으로 안전이 확인되지 않은 제품이 아이들의 손에 들어가고 있는 것이다. 정부는 위험한 제품이 확인되면 바로 판매를 막을 수 있도록 해외 쇼핑몰과의 협력 체계를 갖추고, 검사 결과를 소비자에게 신속히 알려야 한다. 소비자 역시 값보다 안전 정보를 먼저 확인하는 습관을 들일 필요가 있다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-long-text-0064-1",
+    "stem": "중심 생각은 무엇입니까?",
+    "choices": [
+     "해외 쇼핑몰의 이용을 전면 금지해야 한다.",
+     "해외 직접 구매 제품의 안전 관리를 강화해야 한다.",
+     "국내 제품의 값을 해외 제품만큼 낮추어야 한다.",
+     "어린이용 제품은 국내 매장에서만 사야 한다."
+    ],
+    "answer": 1,
+    "explanation": {
+     "en": "The report asks for cooperation to stop sales quickly and faster warnings, plus careful consumers. It never calls for a ban on overseas shopping."
+    }
+   },
+   {
+    "id": "topik2-long-text-0064-2",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "검사한 제품의 절반 이상에서 유해 물질이 나왔다.",
+     "해외 판매자에게는 문제가 생겨도 쉽게 보상받는다.",
+     "해외에서 직접 산 제품은 국내 검사를 받지 않는다.",
+     "유해 물질은 주로 어른용 옷에서 발견되었다."
+    ],
+    "answer": 2,
+    "explanation": {
+     "en": "Directly bought goods skip the pre-sale safety test. Twelve of fifty failed, compensation is hard, and the worst finds were toys and hairpins."
+    }
+   }
+  ]
  }
 ]

@@ -542,9 +542,9 @@ The sentences, verbs with their classes and forms, and counters are in
 **Practice → Practice exams** offers an exam in the style of the JLPT, the HSK, a common CEFR exam or the TOPIK
 when the server has an exam pack for the workspace's language (bundled: JLPT N1 to N5, `ja-exam-n1` to `ja-exam-n5`;
 HSK 1 to 6, `zh-exam-hsk1` to `zh-exam-hsk6`; German A1 to B2, `de-exam-a1` to `de-exam-b2`; the reading parts of
-TOPIK I and II, `ko-exam-topik1` and `ko-exam-topik2`; Spanish, French, Italian, English and Russian A1 and A2,
-`es-exam-a1` and `es-exam-a2`, `fr-exam-a1` and `fr-exam-a2`, `it-exam-a1` and `it-exam-a2`, `en-exam-a1` and
-`en-exam-a2`, `ru-exam-a1` and `ru-exam-a2`). For Japanese: Pick a **full exam** (vocabulary, grammar and reading; 110 minutes at N1, 105 at N2, 100 at N3, 80 at N4, 60 at N5),
+TOPIK I and II, `ko-exam-topik1` and `ko-exam-topik2`; Spanish, French, Italian, English and Russian A1 to B2,
+`es-exam-a1` to `es-exam-b2`, `fr-exam-a1` to `fr-exam-b2`, `it-exam-a1` to `it-exam-b2`, `en-exam-a1` to
+`en-exam-b2`, `ru-exam-a1` to `ru-exam-b2`). For Japanese: Pick a **full exam** (vocabulary, grammar and reading; 110 minutes at N1, 105 at N2, 100 at N3, 80 at N4, 60 at N5),
 a **short exam** (the same parts, fewer questions, 30 minutes) or **one part only**. There is no listening part.
 
 - Every exam is drawn at random from the pack's questions, type by type; questions you have not had come first. A
@@ -584,7 +584,7 @@ a longer text), three choices each, marked a, b, c. Gaps are drawn as a blank li
 speaking. The **report** scores each part taken out of 100 and estimates a pass at 60% of their total; the grammar to
 repeat links the lessons of the German grammar pack you have installed (English or Croatian).
 
-Spanish, French, Italian, English and Russian have the same kind of exam at A1 and A2 (40 and 50 minutes), in the
+Spanish, French, Italian, English and Russian have the same kind of exam at A1 to B2 (40, 50, 65 and 75 minutes), in the
 style of the DELE (the Spanish of Spain), the DELF (the French of France), the CELI (standard Italian), the Cambridge
 English exams (British English) and the TORFL (ТРКИ): the same parts, three choices marked a, b, c, and the same
 report. Explanations are in English and German (for English: English, German and Croatian); the grammar to repeat

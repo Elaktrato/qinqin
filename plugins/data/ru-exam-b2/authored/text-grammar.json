@@ -1,0 +1,1565 @@
+[
+	{
+		"id": "b2-text-grammar-0001",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Привет, Стеша!\n\nПишу тебе из Выборга, куда мы с папой приехали на четыре дня. Город оказался гораздо интереснее, чем я думала. Вчера мы с утра до вечера гуляли по старым улицам, [1] дома с острыми крышами и узкими окнами. Папа фотографирует почти каждую дверь, поэтому идём мы очень медленно. В замке, [2] ещё в тринадцатом веке, мы поднялись на высокую башню. Оттуда виден весь залив, а в хорошую погоду даже соседние острова. Сегодня утром мы ездили в парк Монрепо. Там огромные камни, старые сосны и тишина, [3] мне так не хватает в Москве. Папа сказал, что [4] у него был дом рядом с таким парком, он бы никуда оттуда не уезжал. Вечером мы ужинали в маленьком ресторане у воды, и папа впервые попробовал знаменитый выборгский крендель. Завтра мы поплывём на небольшом теплоходе к [5] маленьким островам, где можно увидеть редких птиц. Вернёмся в субботу вечером, и я покажу тебе все фотографии. Кстати, я купила тебе здесь смешной магнит в виде крепостной башни.\n\nОбнимаю,\nУстинья"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-text-grammar-0001-1",
+				"stem": "",
+				"choices": [
+					"рассматриваемые",
+					"рассматривающий",
+					"рассматривая"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The verbal adverb “рассматривая” (while looking at) describes what “мы” did at the same time as walking; the two participles would need a noun to agree with and do not fit “мы”.",
+					"de": "Das Adverbialpartizip „рассматривая“ (dabei betrachtend) beschreibt, was „мы“ gleichzeitig mit dem Spazierengehen taten; die beiden Partizipien bräuchten ein passendes Bezugswort."
+				},
+				"tests": {
+					"grammar": "ru-grammar:b1-gerunds"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0001-2",
+				"stem": "",
+				"choices": [
+					"построенном",
+					"построенный",
+					"построившем"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The passive participle must agree with “в замке” (prepositional, masculine): “построенном” (built). “построенный” is nominative, and “построившем” is active (which built something).",
+					"de": "Das Passivpartizip muss mit „в замке“ (Präpositiv, maskulin) übereinstimmen: „построенном“ (gebaut). „построенный“ ist Nominativ, „построившем“ ist aktiv (das etwas gebaut hat)."
+				},
+				"tests": {
+					"grammar": "ru-grammar:b1-long-passive-participles"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0001-3",
+				"stem": "",
+				"choices": [
+					"которую",
+					"которой",
+					"которая"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“не хватает” takes the genitive of what is missing, so “которой” (тишины); the accusative and nominative forms do not fit.",
+					"de": "„не хватает“ verlangt den Genitiv dessen, was fehlt, also „которой“ (тишины); Akkusativ und Nominativ passen nicht."
+				},
+				"tests": {
+					"grammar": "ru-grammar:a2-kotoryi"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0001-4",
+				"stem": "",
+				"choices": [
+					"если",
+					"если бы",
+					"чтобы"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "An unreal condition needs “если бы” in the first part, matching “он бы … не уезжал” in the second; plain “если” would not go with “бы”, and “чтобы” expresses purpose.",
+					"de": "Eine irreale Bedingung braucht „если бы“ im ersten Teil, passend zu „он бы … не уезжал“; einfaches „если“ passt nicht zu „бы“, „чтобы“ drückt einen Zweck aus."
+				},
+				"tests": {
+					"grammar": "ru-grammar:b1-by-unreal"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0001-5",
+				"stem": "",
+				"choices": [
+					"три",
+					"трёх",
+					"трём"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“к” takes the dative, and the numeral goes into the dative too: “к трём маленьким островам”. “три” is nominative/accusative, “трёх” genitive/prepositional.",
+					"de": "„к“ verlangt den Dativ, auch das Zahlwort: „к трём маленьким островам“. „три“ ist Nominativ/Akkusativ, „трёх“ Genitiv/Präpositiv."
+				},
+				"tests": {
+					"grammar": "ru-grammar:b1-numerals-cases"
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-text-grammar-0002",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Здравствуй, Ваган!\n\nДавно собирался тебе написать, но всё не хватало времени. У меня новость, [1] ты вряд ли поверишь: в сорок лет я начал учиться играть на виолончели! Всё началось в сентябре, когда я случайно попал на концерт в нашей смоленской филармонии. Музыкант играл так, что я забыл обо всём на свете. Сначала я думал, что в моём возрасте начинать поздно, но друзья убедили меня попробовать. Теперь два раза в неделю я хожу к преподавательнице, [2] консерваторию в Петербурге. Она очень строгая и требует, [3] каждый день не меньше часа. [4] пальцы пока слушаются меня плохо, я уже могу сыграть несколько простых пьес. Жена говорит, что по вечерам у нас дома звучит то ли музыка, то ли скрип старой двери. Соседи пока не жалуются, но после девяти вечера я на всякий случай не играю. Не [5], но в декабре я выступаю на концерте взрослых учеников нашей музыкальной школы. Если сможешь приехать, я буду очень рад: одному мне будет страшно.\n\nНапиши, как у тебя дела и как здоровье тёти Ашхен.\n\nТвой брат Сурен"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-text-grammar-0002-1",
+				"stem": "",
+				"choices": [
+					"которую",
+					"о которой",
+					"в которую"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "One believes “в” something (поверить в новость), so the relative pronoun keeps the preposition: “в которую”. “которую” lacks the preposition, and “о которой” is the wrong one.",
+					"de": "Man glaubt „в“ etwas (поверить в новость), daher behält das Relativpronomen die Präposition: „в которую“. „которую“ fehlt die Präposition, „о которой“ ist die falsche."
+				},
+				"tests": {
+					"grammar": "ru-grammar:a2-kotoryi"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0002-2",
+				"stem": "",
+				"choices": [
+					"окончившая",
+					"окончившей",
+					"оконченной"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The active past participle agrees with “к преподавательнице” (dative, feminine): “окончившей” (who graduated from). “окончившая” is nominative, and “оконченной” is passive (finished by someone).",
+					"de": "Das aktive Partizip Präteritum stimmt mit „к преподавательнице“ (Dativ, feminin) überein: „окончившей“ (die … abgeschlossen hat). „окончившая“ ist Nominativ, „оконченной“ ist passiv."
+				},
+				"tests": {
+					"grammar": "ru-grammar:b1-active-participles"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0002-3",
+				"stem": "",
+				"choices": [
+					"что я занимался",
+					"чтобы я занимался",
+					"чтобы я занимаюсь"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "After “требует” (demands) that someone else does something, Russian uses “чтобы” + past form: “чтобы я занимался”. “что” reports a fact, and “чтобы” never takes the present tense.",
+					"de": "Nach „требует“ (verlangt), dass jemand anderes etwas tut, steht „чтобы“ + Vergangenheitsform: „чтобы я занимался“. „что“ berichtet eine Tatsache, und „чтобы“ steht nie mit Präsens."
+				},
+				"tests": {
+					"grammar": "ru-grammar:b1-chtoby-want"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0002-4",
+				"stem": "",
+				"choices": [
+					"Несмотря на то что",
+					"Благодаря тому что",
+					"Из-за того что"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The fingers obey badly, yet he can already play: a concession, “Несмотря на то что” (although). “Благодаря тому что” and “Из-за того что” give a cause, which makes no sense here.",
+					"de": "Die Finger gehorchen schlecht, trotzdem kann er schon spielen: eine Einräumung, „Несмотря на то что“ (obwohl). „Благодаря тому что“ und „Из-за того что“ nennen einen Grund, was hier keinen Sinn ergibt."
+				},
+				"tests": {
+					"grammar": "ru-grammar:b1-cause-concession"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0002-5",
+				"stem": "",
+				"choices": [
+					"посмейся",
+					"смейся",
+					"смеёшься"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“Не смейся” (don’t laugh) is a negative request, which takes the imperfective imperative; “не посмейся” is not used, and “не смеёшься” is a statement, not a request.",
+					"de": "„Не смейся“ (lach nicht) ist eine verneinte Bitte und steht im imperfektiven Imperativ; „не посмейся“ sagt man nicht, „не смеёшься“ ist eine Aussage, keine Bitte."
+				},
+				"tests": {
+					"grammar": "ru-grammar:b1-aspect-negation"
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-text-grammar-0003",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Суббота, 21 марта\n\nСегодня наконец привезли бабушкин старый буфет! Бабушка переезжает к маме в деревню, а буфет, [1] я мечтала с детства, она решила отдать мне. Утром к её дому приехали двое грузчиков. Сначала они долго не могли [2] буфет из квартиры: дверь оказалась слишком узкой, и пришлось снимать её с петель. Буфет, [3] в старое одеяло, очень медленно ехал через весь Ржев в кузове грузовика. Мне всё время казалось, что его стеклянные дверцы не переживут этой дороги. Потом грузчики минут двадцать [4] его на пятый этаж по лестнице, потому что в лифт он, конечно, не поместился. Я стояла внизу и боялась даже смотреть. Соседи выглядывали из своих квартир, чтобы узнать, что происходит, а бабушка звонила каждые полчаса и спрашивала, всё ли в порядке. [5] они ушли, я сразу вымыла все полки и расставила на них бабушкины чашки. На кухне запахло так же, как у неё двадцать лет назад: старым деревом и сушёными яблоками. В следующие выходные приглашу бабушку в гости, чтобы она тоже посмотрела. Думаю, она будет рада, что её буфет попал в хорошие руки."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-text-grammar-0003-1",
+				"stem": "",
+				"choices": [
+					"которым",
+					"о котором",
+					"которого"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“мечтать” takes “о” + prepositional (мечтать о буфете), so “о котором”; “которым” and “которого” lack the preposition.",
+					"de": "„мечтать“ verlangt „о“ + Präpositiv (мечтать о буфете), also „о котором“; „которым“ und „которого“ fehlt die Präposition."
+				},
+				"tests": {
+					"grammar": "ru-grammar:a2-kotoryi"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0003-2",
+				"stem": "",
+				"choices": [
+					"вывести",
+					"выйти",
+					"вынести"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Carrying a thing out by hand is “вынести” (нести + вы-). “вывести” means to lead out a person or animal, and “выйти” cannot take an object.",
+					"de": "Etwas zu Fuß hinaustragen heißt „вынести“ (нести + вы-). „вывести“ heißt jemanden hinausführen, und „выйти“ kann kein Objekt haben."
+				},
+				"tests": {
+					"grammar": "ru-grammar:b1-carry"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0003-3",
+				"stem": "",
+				"choices": [
+					"завёрнутый",
+					"завёрнутое",
+					"завернувший"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The passive participle agrees with “буфет” (masculine, nominative): “завёрнутый” (wrapped). “завёрнутое” is neuter, and “завернувший” is active (that wrapped something).",
+					"de": "Das Passivpartizip stimmt mit „буфет“ (maskulin, Nominativ) überein: „завёрнутый“ (eingewickelt). „завёрнутое“ ist neutral, „завернувший“ ist aktiv (der etwas eingewickelt hat)."
+				},
+				"tests": {
+					"grammar": "ru-grammar:b1-long-passive-participles"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0003-4",
+				"stem": "",
+				"choices": [
+					"подняли",
+					"поднимут",
+					"поднимали"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "With a length of time (“минут двадцать”) the past takes the imperfective: “поднимали”. The perfective “подняли” would need “за двадцать минут”, and “поднимут” is future.",
+					"de": "Mit einer Zeitdauer („минут двадцать“) steht die Vergangenheit im imperfektiven Aspekt: „поднимали“. Perfektives „подняли“ bräuchte „за двадцать минут“, „поднимут“ ist Zukunft."
+				},
+				"tests": {
+					"grammar": "ru-grammar:a2-aspect-past"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0003-5",
+				"stem": "",
+				"choices": [
+					"Пока",
+					"Если",
+					"Как только"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“Как только” (as soon as) + perfective past fits a one-off action followed by another. “Пока” without “не” means “while” and needs an ongoing action; “Если” does not fit a past event.",
+					"de": "„Как только“ (sobald) + perfektive Vergangenheit passt zu einer einmaligen Handlung, auf die eine andere folgt. „Пока“ ohne „не“ heißt „während“ und braucht eine andauernde Handlung; „Если“ passt nicht zu einem vergangenen Ereignis."
+				},
+				"tests": {
+					"grammar": "ru-grammar:b1-time-clauses"
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-text-grammar-0004",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Как я начала заниматься фехтованием\n\nВсем привет! Сегодня расскажу о своём новом увлечении. Полгода назад в наш отдел пришёл новый программист Филипп, [1] мы быстро подружились. Оказалось, что ещё со школы он занимается фехтованием и по субботам тренирует детей. Он так интересно об этом рассказывал, что я записалась в группу для взрослых, и теперь вместе с [2] другими учениками два раза в неделю тренируюсь в спортивном зале. Сначала мне казалось, что ноги меня совсем не слушаются. Потом оказалось, что важны не только руки и ноги, но и глаза: [3] на соперника, угадать его следующее движение почти невозможно. Наш тренер говорит, что фехтование, как и иностранный язык, [4] годами, и что ошибаться в начале нормально. Вчера я впервые провела учебный бой с Филиппом. Он, конечно, выиграл, но, улыбаясь, сказал, что для полугода у меня неплохо получается. Кстати, он оказался очень терпеливым учителем. Если бы мне год назад сказали, что я буду держать в руках шпагу, я бы [5]. А теперь я уже думаю о весенних соревнованиях для начинающих. Посмотрим!\n\nВаша Ильсияр, Елабуга"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-text-grammar-0004-1",
+				"stem": "",
+				"choices": [
+					"которому",
+					"с которым",
+					"которого"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“подружиться” takes “с” + instrumental (подружиться с Филиппом), so “с которым”; the dative and accusative forms lack the preposition.",
+					"de": "„подружиться“ verlangt „с“ + Instrumental (подружиться с Филиппом), also „с которым“; Dativ- und Akkusativform fehlt die Präposition."
+				},
+				"tests": {
+					"grammar": "ru-grammar:a2-kotoryi"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0004-2",
+				"stem": "",
+				"choices": [
+					"двенадцатью",
+					"двенадцати",
+					"двенадцать"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“с” (together with) takes the instrumental, and the numeral changes too: “с двенадцатью другими учениками”. “двенадцати” is genitive/dative/prepositional, “двенадцать” nominative.",
+					"de": "„с“ (zusammen mit) verlangt den Instrumental, auch beim Zahlwort: „с двенадцатью другими учениками“. „двенадцати“ ist Genitiv/Dativ/Präpositiv, „двенадцать“ Nominativ."
+				},
+				"tests": {
+					"grammar": "ru-grammar:b1-numerals-cases"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0004-3",
+				"stem": "",
+				"choices": [
+					"не глядящий",
+					"не глядевший",
+					"не глядя"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The verbal adverb “не глядя” (without looking) belongs to the infinitive “угадать”; the participles “не глядящий” and “не глядевший” would need a noun to describe.",
+					"de": "Das Adverbialpartizip „не глядя“ (ohne hinzusehen) gehört zum Infinitiv „угадать“; die Partizipien „не глядящий“ und „не глядевший“ bräuchten ein Bezugswort."
+				},
+				"tests": {
+					"grammar": "ru-grammar:b1-gerunds"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0004-4",
+				"stem": "",
+				"choices": [
+					"изучается",
+					"изучает",
+					"изучено"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Fencing is what is learnt, with no doer named, so the passive with -ся: “изучается” (is learnt for years). “изучает” would make fencing the one who studies, and the short participle “изучено” describes a finished result.",
+					"de": "Das Fechten wird gelernt, ohne dass jemand genannt wird, daher das Passiv mit -ся: „изучается“. Mit „изучает“ würde das Fechten selbst lernen, und das Kurzpartizip „изучено“ beschreibt ein abgeschlossenes Ergebnis."
+				},
+				"tests": {
+					"grammar": "ru-grammar:b1-passive-sya"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0004-5",
+				"stem": "",
+				"choices": [
+					"не поверила",
+					"не поверю",
+					"не верю"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The unreal condition “если бы … сказали” needs “бы” + past form in the result too: “я бы не поверила”. “не поверю” is future and “не верю” present, which cannot follow “бы”.",
+					"de": "Die irreale Bedingung „если бы … сказали“ braucht auch im Hauptsatz „бы“ + Vergangenheitsform: „я бы не поверила“. „не поверю“ ist Zukunft, „не верю“ Präsens, beides passt nicht zu „бы“."
+				},
+				"tests": {
+					"grammar": "ru-grammar:b1-by-unreal"
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-text-grammar-0005",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Уважаемые соседи!\n\nПишу в наш домовой чат по необычному поводу. Вчера вечером, [1] с работы, я обнаружил на своём балконе маленький белый дрон. Сначала я даже испугался, потому что услышал за окном странный шум и подумал, что ветер сорвал что-то с крыши. Видимо, у дрона кончилась батарея, и он [2] к нам случайно, когда пролетал над двором. Я внимательно его осмотрел. К счастью, он почти не [3]: на корпусе только небольшая царапина. На нём есть наклейка с именем и номером класса, поэтому я думаю, что это игрушка кого-то из школьников, [4] в нашем доме. Я уже спросил у соседей с нашего этажа, [5] это дрон, но никто его не узнал. Если дрон ваш или ваших детей, напишите мне в личные сообщения или зайдите вечером в квартиру 58 на седьмом этаже. Я отдам его тому, кто правильно назовёт имя на наклейке. И ещё одна просьба к юным пилотам: пожалуйста, не летайте рядом с балконами, ведь там сушится бельё и стоят цветы. Хорошо, что в этот раз пострадали только мои петунии!\n\nС уважением,\nНазар Мельничук, кв. 58"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-text-grammar-0005-1",
+				"stem": "",
+				"choices": [
+					"вернувший",
+					"вернувшись",
+					"возвращённый"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The perfective verbal adverb “вернувшись” (having come back) shows what the writer did before finding the drone; “вернувший” and “возвращённый” are participles and need a noun.",
+					"de": "Das perfektive Adverbialpartizip „вернувшись“ (nachdem ich zurückgekommen war) zeigt, was der Schreiber vor dem Fund tat; „вернувший“ und „возвращённый“ sind Partizipien und brauchen ein Bezugswort."
+				},
+				"tests": {
+					"grammar": "ru-grammar:b1-gerunds"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0005-2",
+				"stem": "",
+				"choices": [
+					"залетел",
+					"вылетел",
+					"облетел"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“за-” + motion verb means getting into a place on the way, often by chance: “залетел к нам” (flew into our place). “вылетел” means flew out, and “облетел” (flew around) needs a direct object.",
+					"de": "„за-“ + Bewegungsverb bedeutet, unterwegs irgendwo hineinzugelangen, oft zufällig: „залетел к нам“ (ist bei uns hereingeflogen). „вылетел“ heißt hinausgeflogen, „облетел“ (umflogen) braucht ein direktes Objekt."
+				},
+				"tests": {
+					"grammar": "ru-grammar:b1-motion-prefixes-2"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0005-3",
+				"stem": "",
+				"choices": [
+					"повреждён",
+					"повредил",
+					"повреждённый"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "After “он почти не” the state is given by a short passive participle: “не повреждён” (is not damaged). “повредил” is active (he damaged), and the long form “повреждённый” is not used as a predicate here.",
+					"de": "Nach „он почти не“ wird der Zustand mit einem kurzen Passivpartizip ausgedrückt: „не повреждён“ (ist nicht beschädigt). „повредил“ ist aktiv (er hat beschädigt), die Langform „повреждённый“ steht hier nicht als Prädikat."
+				},
+				"tests": {
+					"grammar": "ru-grammar:b1-short-participles"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0005-4",
+				"stem": "",
+				"choices": [
+					"живущие",
+					"живущих",
+					"живущим"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The participle agrees with “из школьников” (genitive plural): “живущих” (who live). “живущие” is nominative and “живущим” dative.",
+					"de": "Das Partizip stimmt mit „из школьников“ (Genitiv Plural) überein: „живущих“ (die wohnen). „живущие“ ist Nominativ, „живущим“ Dativ."
+				},
+				"tests": {
+					"grammar": "ru-grammar:b1-active-participles"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0005-5",
+				"stem": "",
+				"choices": [
+					"если их",
+					"их ли",
+					"что их"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "An indirect yes/no question uses “ли” after the word asked about: “спросил, их ли это дрон”. Using “если” for “whether” is a typical mistake, and “что” turns the question into a statement.",
+					"de": "Eine indirekte Ja/Nein-Frage bildet man mit „ли“ nach dem erfragten Wort: „спросил, их ли это дрон“. „если“ für „ob“ ist ein typischer Fehler, „что“ macht die Frage zur Aussage."
+				},
+				"tests": {
+					"grammar": "ru-grammar:b1-li"
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-text-grammar-0006",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Всем добрый вечер! Я новичок в вашем клубе любителей природы.\n\nМеня зовут Акмаль, мне тридцать четыре года. Я родился в Бухаре, а последние восемь лет живу в Абакане и работаю инженером на заводе. Цветами я интересуюсь с детства: ещё [1] школьником, я часами рассматривал их через старую отцовскую лупу. Год назад жена подарила мне на день рождения хороший фотоаппарат, и с тех пор я фотографирую почти каждый цветок, который вижу. Но в городе растут в основном одуванчики, поэтому я ищу людей, [2] ездить по выходным в горы. Говорят, горы Хакасии — одно из лучших мест [3] диких цветов: весной и летом там цветут сотни видов, а некоторые из них больше нигде не растут. Я пока плохо разбираюсь в названиях, но стараюсь учиться и уже купил толстый определитель растений. [4] больше я узнаю о цветах, тем интереснее мне становится. У меня есть большая машина, так что я мог бы [5] до гор трёх или четырёх человек вместе с их рюкзаками. Могу также взять с собой термос с горячим чаем и домашнюю самсу. Буду рад, если кто-нибудь расскажет мне, когда будет ближайшая поездка клуба. Пишите!"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-text-grammar-0006-1",
+				"stem": "",
+				"choices": [
+					"будучи",
+					"бывший",
+					"будущий"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“будучи” is the verbal adverb of “быть” (being, when I was): “будучи школьником”. “бывший” (former) and “будущий” (future) are adjectives and do not take the instrumental here.",
+					"de": "„будучи“ ist das Adverbialpartizip von „быть“ (als ich … war): „будучи школьником“. „бывший“ (ehemalig) und „будущий“ (künftig) sind Adjektive und regieren hier keinen Instrumental."
+				},
+				"tests": {
+					"grammar": "ru-grammar:b1-gerunds"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0006-2",
+				"stem": "",
+				"choices": [
+					"готовые",
+					"готовых",
+					"готовым"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“готовых” agrees with “людей” (animate accusative = genitive plural): people ready to drive. “готовые” is nominative and “готовым” dative.",
+					"de": "„готовых“ stimmt mit „людей“ überein (belebter Akkusativ = Genitiv Plural): Leute, die bereit sind zu fahren. „готовые“ ist Nominativ, „готовым“ Dativ."
+				},
+				"tests": {
+					"grammar": "ru-grammar:b1-plural-cases"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0006-3",
+				"stem": "",
+				"choices": [
+					"к съёмке",
+					"для съёмки",
+					"на съёмку"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "A place suited “for” something is “место для” + genitive: “для съёмки” (for photographing). “к съёмке” and “на съёмку” are not used with “место”.",
+					"de": "Ein Ort, der „für“ etwas geeignet ist, heißt „место для“ + Genitiv: „для съёмки“ (zum Fotografieren). „к съёмке“ und „на съёмку“ passen nicht zu „место“."
+				},
+				"tests": {
+					"grammar": "ru-grammar:a2-gen-prepositions"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0006-4",
+				"stem": "",
+				"choices": [
+					"Чем",
+					"Как",
+					"Тем"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The pattern “Чем больше …, тем интереснее” means “the more …, the more interesting”; the first half must start with “Чем”.",
+					"de": "Das Muster „Чем больше …, тем интереснее“ bedeutet „je mehr …, desto interessanter“; die erste Hälfte beginnt mit „Чем“."
+				},
+				"tests": {
+					"grammar": "ru-grammar:b1-comparison-2"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0006-5",
+				"stem": "",
+				"choices": [
+					"довезти",
+					"донести",
+					"дойти"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Taking people somewhere by car is “довезти” (везти + до-). “донести” means carrying on foot, and “дойти” (to walk as far as) takes no object.",
+					"de": "Jemanden mit dem Auto irgendwohin bringen heißt „довезти“ (везти + до-). „донести“ heißt zu Fuß tragen, „дойти“ (bis … gehen) hat kein Objekt."
+				},
+				"tests": {
+					"grammar": "ru-grammar:b1-carry"
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-text-grammar-0007",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Дорогие мама и папа!\n\nВот я уже две недели в Магадане. Не волнуйтесь, я не замёрзла, хотя на улице минус тридцать. Куртка, [1] вами перед моим отъездом из Караганды, оказалась очень тёплой, и я ношу её каждый день. Общежитие находится недалеко от университета, поэтому утром я [2] пешком до аудитории за десять минут. В нашей группе учатся студенты из [3] разных стран, и мы все говорим друг с другом по-русски. Мне особенно нравятся занятия по морской биологии: весной мы поедем на настоящую научную станцию на берегу Охотского моря. Вчера, [4] из библиотеки, я встретила прямо на улице рыжую лису! Она совсем не боялась людей и спокойно сидела у магазина, как будто ждала, что её покормят. Я так долго её фотографировала, [5] потом не чувствовала пальцев. Местные студенты смеялись и говорили, что лисы здесь гуляют по городу почти каждую зиму. Фотографии пришлю вечером. Передайте привет бабушке и скажите ей, что её шерстяные носки уже спасли меня от холода.\n\nЦелую,\nваша Асель"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-text-grammar-0007-1",
+				"stem": "",
+				"choices": [
+					"купившая",
+					"купленная",
+					"купленную"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The jacket was bought by the parents (“вами”), so the passive participle agrees with “куртка” (nominative): “купленная”. “купившая” is active (which bought), and “купленную” is accusative.",
+					"de": "Die Jacke wurde von den Eltern („вами“) gekauft, also das Passivpartizip in Übereinstimmung mit „куртка“ (Nominativ): „купленная“. „купившая“ ist aktiv (die gekauft hat), „купленную“ ist Akkusativ."
+				},
+				"tests": {
+					"grammar": "ru-grammar:b1-long-passive-participles"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0007-2",
+				"stem": "",
+				"choices": [
+					"дохожу",
+					"подхожу",
+					"захожу"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Reaching a place on foot is “дохожу до” + genitive. “подхожу” goes with “к” (to approach), and “захожу” with “в/на” or “к” (to drop in).",
+					"de": "Einen Ort zu Fuß erreichen heißt „дохожу до“ + Genitiv. „подхожу“ steht mit „к“ (sich nähern), „захожу“ mit „в/на“ oder „к“ (vorbeikommen)."
+				},
+				"tests": {
+					"grammar": "ru-grammar:b1-motion-prefixes-2"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0007-3",
+				"stem": "",
+				"choices": [
+					"пять",
+					"пятью",
+					"пяти"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“из” takes the genitive, and the numeral too: “из пяти разных стран”. “пять” is nominative/accusative and “пятью” instrumental.",
+					"de": "„из“ verlangt den Genitiv, auch beim Zahlwort: „из пяти разных стран“. „пять“ ist Nominativ/Akkusativ, „пятью“ Instrumental."
+				},
+				"tests": {
+					"grammar": "ru-grammar:b1-numerals-cases"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0007-4",
+				"stem": "",
+				"choices": [
+					"возвращающаяся",
+					"возвращённая",
+					"возвращаясь"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The imperfective verbal adverb “возвращаясь” (on the way back) gives the background for “я встретила”; the participles “возвращающаяся” and “возвращённая” would need a noun.",
+					"de": "Das imperfektive Adverbialpartizip „возвращаясь“ (auf dem Rückweg) gibt den Hintergrund zu „я встретила“; die Partizipien „возвращающаяся“ und „возвращённая“ bräuchten ein Bezugswort."
+				},
+				"tests": {
+					"grammar": "ru-grammar:b1-gerunds"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0007-5",
+				"stem": "",
+				"choices": [
+					"чтобы",
+					"как",
+					"что"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“так долго …, что” (so long that) states a result. “чтобы” would give a purpose (she did not want to lose feeling), and “как” does not follow “так долго” here.",
+					"de": "„так долго …, что“ (so lange, dass) nennt eine Folge. „чтобы“ würde einen Zweck ausdrücken (sie wollte das Gefühl ja nicht verlieren), „как“ passt hier nicht zu „так долго“."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-text-grammar-0008",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Дорогой дедушка!\n\nПомнишь старый мотоцикл «Урал», [1] ты так часто рассказывал? У меня для тебя сюрприз: мы с моим другом Жасуром его починили! Мы работали в твоём гараже почти каждые выходные, начиная с августа. [2] двигатель, мы поняли, что многие детали давно сломались. Некоторые из них [3] искать по всей стране, и в конце концов мы нашли их у одного коллекционера в Котласе. Он даже не взял с нас денег, а только попросил прислать фотографии, когда мотоцикл поедет. Жасур, [4] отец когда-то работал механиком, знает о моторах почти всё, а я в основном подавал ему инструменты и мыл детали. В прошлое воскресенье мотоцикл наконец завёлся с первого раза! Я проехал на нём по нашей улице, и соседи смотрели на меня так, будто я прилетел с другой планеты. Мама, правда, сказала, что ездить я буду только в шлеме и только днём. Когда ты приедешь к нам в Сортавалу в мае, мы обязательно [5] вместе, как ты катал меня в детстве.\n\nТвой внук Данила"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-text-grammar-0008-1",
+				"stem": "",
+				"choices": [
+					"который",
+					"о котором",
+					"которому"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "One tells “о” something (рассказывать о мотоцикле), so the relative pronoun takes the preposition and the prepositional case: “о котором”.",
+					"de": "Man erzählt „о“ etwas (рассказывать о мотоцикле), daher steht das Relativpronomen mit Präposition im Präpositiv: „о котором“."
+				},
+				"tests": {
+					"grammar": "ru-grammar:a2-kotoryi"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0008-2",
+				"stem": "",
+				"choices": [
+					"Разобранный",
+					"Разобравший",
+					"Разобрав"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The perfective verbal adverb “Разобрав” (having taken apart) belongs to “мы поняли”; “Разобранный” and “Разобравший” are participles and would need a noun.",
+					"de": "Das perfektive Adverbialpartizip „Разобрав“ (nachdem wir … zerlegt hatten) gehört zu „мы поняли“; „Разобранный“ und „Разобравший“ sind Partizipien und bräuchten ein Bezugswort."
+				},
+				"tests": {
+					"grammar": "ru-grammar:b1-gerunds"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0008-3",
+				"stem": "",
+				"choices": [
+					"пришлись",
+					"придётся",
+					"пришлось"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“пришлось” (had to) is impersonal, so the verb is neuter singular past: “пришлось”. “пришлись” is not used for “had to”, and “придётся” is future, but the parts were already found.",
+					"de": "„пришлось“ (man musste) ist unpersönlich, daher neutrales Singular-Präteritum: „пришлось“. „пришлись“ bedeutet nicht „musste“, und „придётся“ ist Zukunft, obwohl die Teile schon gefunden wurden."
+				},
+				"tests": {
+					"grammar": "ru-grammar:b1-impersonal"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0008-4",
+				"stem": "",
+				"choices": [
+					"чья",
+					"чьё",
+					"чей"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“чей” agrees with the thing owned, “отец” (masculine), not with the owner: “чей отец”. “чья” is feminine and “чьё” neuter.",
+					"de": "„чей“ richtet sich nach dem Besessenen, „отец“ (maskulin), nicht nach dem Besitzer: „чей отец“. „чья“ ist feminin, „чьё“ neutral."
+				}
+			},
+			{
+				"id": "b2-text-grammar-0008-5",
+				"stem": "",
+				"choices": [
+					"катаемся",
+					"покатаемся",
+					"покатались"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "A plan for when grandpa comes in May needs the future: perfective “покатаемся” (we will go for a ride). “катаемся” is present and “покатались” past.",
+					"de": "Ein Plan für Mai, wenn der Opa kommt, braucht die Zukunft: perfektives „покатаемся“ (wir werden eine Runde fahren). „катаемся“ ist Präsens, „покатались“ Vergangenheit."
+				},
+				"tests": {
+					"grammar": "ru-grammar:a2-aspect-future"
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-text-grammar-0009",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Дорогие коллеги!\n\nПривет вам из Каргополя! Мы с мужем приехали сюда всего на неделю, но уже успели [1] в этот маленький северный город. Каждое утро мы поднимаемся на высокий берег Онеги, [2] видна вся река. Потом часами гуляем по тихим улицам между деревянными домами, [3] резьбой. Местные жители очень гостеприимные: вчера хозяйка нашей гостиницы угощала нас шаньгами — северными пирогами с картошкой и сметаной. А сегодня мы были в мастерской, где делают знаменитые каргопольские глиняные игрушки. Мастерица рассказала, что работа идёт очень медленно и одна большая фигурка [4] почти неделю. Я смотрела, как спокойно двигается её кисточка, и не могла поверить, что человек может работать так точно и так долго. Вечерами мы сидим на набережной: закаты здесь в июне почти не кончаются. Конечно, я не удержалась и купила для нашего офиса маленького глиняного медведя, [5] вы тоже почувствовали немного северного лета. Он белый, с красными и зелёными узорами, и, по-моему, отлично будет смотреться на полке в переговорной. В понедельник я снова буду на работе. Не скучайте!\n\nВаша Серафима"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-text-grammar-0009-1",
+				"stem": "",
+				"choices": [
+					"влюбляться",
+					"влюбимся",
+					"влюбиться"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“успеть” (to manage to) is followed by a perfective infinitive of the one result: “успели влюбиться”. “влюбляться” is imperfective, and “влюбимся” is not an infinitive.",
+					"de": "Nach „успеть“ (es schaffen) steht der perfektive Infinitiv für das eine Ergebnis: „успели влюбиться“. „влюбляться“ ist imperfektiv, „влюбимся“ ist kein Infinitiv."
+				},
+				"tests": {
+					"grammar": "ru-grammar:b1-aspect-infinitive"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0009-2",
+				"stem": "",
+				"choices": [
+					"откуда",
+					"куда",
+					"который"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The river can be seen “from” the bank, so “откуда” (from where). “куда” means “to where”, and “который” has no role in a clause that already has its subject (“вся река”).",
+					"de": "Den Fluss sieht man „vom“ Ufer aus, also „откуда“ (von wo aus). „куда“ heißt „wohin“, und „который“ hat keine Funktion in einem Satz, der schon sein Subjekt („вся река“) hat."
+				}
+			},
+			{
+				"id": "b2-text-grammar-0009-3",
+				"stem": "",
+				"choices": [
+					"украшенными",
+					"украшенных",
+					"украшенные"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“между” takes the instrumental, and the participle agrees with “домами”: “украшенными” (decorated). The genitive and nominative forms do not fit.",
+					"de": "„между“ verlangt den Instrumental, und das Partizip richtet sich nach „домами“: „украшенными“ (verziert). Genitiv- und Nominativform passen nicht."
+				},
+				"tests": {
+					"grammar": "ru-grammar:b1-long-passive-participles"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0009-4",
+				"stem": "",
+				"choices": [
+					"расписывает",
+					"расписана",
+					"расписывается"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The figure is what is painted, with no doer named, so the passive with -ся: “расписывается почти неделю” (takes almost a week to paint). “расписывает” would need an object, and “расписана” (has been painted) does not go with a length of time.",
+					"de": "Die Figur wird bemalt, ohne dass jemand genannt wird, daher Passiv mit -ся: „расписывается почти неделю“ (wird fast eine Woche lang bemalt). „расписывает“ bräuchte ein Objekt, „расписана“ (ist bemalt) passt nicht zu einer Zeitdauer."
+				},
+				"tests": {
+					"grammar": "ru-grammar:b1-passive-sya"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0009-5",
+				"stem": "",
+				"choices": [
+					"что",
+					"если",
+					"чтобы"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The bear was bought so that others (“вы”) would feel the summer: purpose with another subject is “чтобы” + past form (“почувствовали”). “что” and “если” do not express purpose.",
+					"de": "Der Bär wurde gekauft, damit andere („вы“) den Sommer spüren: Zweck mit anderem Subjekt ist „чтобы“ + Vergangenheitsform („почувствовали“). „что“ und „если“ drücken keinen Zweck aus."
+				},
+				"tests": {
+					"grammar": "ru-grammar:b1-chtoby"
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-text-grammar-0010",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Как я перестал бояться микрофона\n\nДрузья, сегодня пост о том, что раньше казалось мне невозможным. Ещё год назад на совещаниях я чувствовал [1] ужасно, если нужно было сказать хотя бы пару слов. У меня дрожали руки, а голос становился тихим и чужим. Однажды коллега Ралина посоветовала мне клуб ораторов, [2] по четвергам в городской библиотеке Майкопа. Я долго сомневался, но в конце концов пошёл. На первом занятии нам дали ровно две минуты, [3] рассказать о любимой книге. Я так волновался, что забыл даже её название! Но никто не смеялся: в клубе есть главное правило — [4] не критиковать, а только давать дружеские советы. Постепенно я научился делать паузы, смотреть людям в глаза и не прятать руки в карманы. Оказалось, что публика совсем не страшная, если хорошо подготовиться и заранее несколько раз прочитать свой текст вслух. Теперь я спокойно выступаю на работе, а в декабре даже вёл новогодний вечер нашей компании для [5] гостей. Если вы тоже боитесь говорить перед людьми, не ждите, пока страх пройдёт сам. Просто попробуйте!\n\nТалгат"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-text-grammar-0010-1",
+				"stem": "",
+				"choices": [
+					"себя",
+					"собой",
+					"себе"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“чувствовать себя” (to feel) takes the accusative of the reflexive pronoun: “себя”. “собой” is instrumental and “себе” dative/prepositional.",
+					"de": "„чувствовать себя“ (sich fühlen) verlangt den Akkusativ des Reflexivpronomens: „себя“. „собой“ ist Instrumental, „себе“ Dativ/Präpositiv."
+				},
+				"tests": {
+					"grammar": "ru-grammar:b1-sebya"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0010-2",
+				"stem": "",
+				"choices": [
+					"собирающаяся",
+					"собранный",
+					"собирающийся"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The participle describes “клуб” (masculine, accusative = nominative): “собирающийся” (which meets). “собирающаяся” is feminine, and “собранный” (collected, assembled) is passive and means something else.",
+					"de": "Das Partizip beschreibt „клуб“ (maskulin, Akkusativ = Nominativ): „собирающийся“ (der sich trifft). „собирающаяся“ ist feminin, „собранный“ (gesammelt) ist passiv und bedeutet etwas anderes."
+				},
+				"tests": {
+					"grammar": "ru-grammar:b1-active-participles"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0010-3",
+				"stem": "",
+				"choices": [
+					"что",
+					"чтобы",
+					"если"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The two minutes were given for a purpose, and “чтобы” + infinitive expresses it: “чтобы рассказать”. “что” and “если” cannot be followed by a bare infinitive here.",
+					"de": "Die zwei Minuten wurden zu einem Zweck gegeben, und „чтобы“ + Infinitiv drückt ihn aus: „чтобы рассказать“. Nach „что“ und „если“ kann hier kein bloßer Infinitiv stehen."
+				},
+				"tests": {
+					"grammar": "ru-grammar:b1-chtoby"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0010-4",
+				"stem": "",
+				"choices": [
+					"никого",
+					"кого-нибудь",
+					"некого"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“никого не критиковать” means “to criticise nobody”: “никого” goes with “не”. “кого-нибудь не” is not used, and “некого” (there is nobody to …) never takes “не”.",
+					"de": "„никого не критиковать“ heißt „niemanden kritisieren“: „никого“ steht mit „не“. „кого-нибудь не“ sagt man nicht, und „некого“ (es gibt niemanden, den …) steht nie mit „не“."
+				},
+				"tests": {
+					"grammar": "ru-grammar:b1-ni-ne"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0010-5",
+				"stem": "",
+				"choices": [
+					"двести",
+					"двумстам",
+					"двухсот"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“для” takes the genitive, and so does the numeral: “для двухсот гостей”. “двести” is nominative/accusative and “двумстам” dative.",
+					"de": "„для“ verlangt den Genitiv, auch beim Zahlwort: „для двухсот гостей“. „двести“ ist Nominativ/Akkusativ, „двумстам“ Dativ."
+				},
+				"tests": {
+					"grammar": "ru-grammar:b1-numerals-cases"
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-text-grammar-0011",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Привет, Ержан!\n\nПомнишь, ты говорил, что мечтаешь о настоящем походе? У меня есть предложение, [1] ты точно не сможешь отказаться. Мы с братом и тремя друзьями собираемся сплавляться на байдарках по реке Сылве. Выезжаем в пятницу, 10 июля, из Кунгура, а возвращаемся ровно через неделю, 17-го. Перед стартом все вместе зайдём в знаменитую Кунгурскую ледяную пещеру: там даже летом лежит лёд. Потом каждый день мы будем [2] примерно двадцать километров, а по вечерам ставить палатки на берегу, жарить рыбу и петь песни у костра. Если пойдёт дождь, переждём его под тентом за картами и горячим чаем. Опыт не нужен: мой брат [3] по этой реке уже пять раз и знает каждый её поворот. Байдарку, палатку и спальник для тебя мы найдём. Возьми с [4] только тёплый свитер, резиновые сапоги и средство от комаров. Ночи на реке бывают холодными, а комары очень злыми. Напиши мне до конца недели: если ты [5], нужно будет заранее купить тебе билет на поезд до Кунгура. Уверен, ты не пожалеешь!\n\nЛукьян"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-text-grammar-0011-1",
+				"stem": "",
+				"choices": [
+					"которого",
+					"которому",
+					"от которого"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“отказаться” takes “от” + genitive (отказаться от предложения), so the relative pronoun keeps the preposition: “от которого”.",
+					"de": "„отказаться“ verlangt „от“ + Genitiv (отказаться от предложения), daher behält das Relativpronomen die Präposition: „от которого“."
+				},
+				"tests": {
+					"grammar": "ru-grammar:a2-kotoryi"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0011-2",
+				"stem": "",
+				"choices": [
+					"проплывём",
+					"проплыть",
+					"проплывать"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The compound future is “будем” + imperfective infinitive: “будем проплывать” (we will cover, day after day). “будем” cannot be followed by the perfective “проплыть” or by a personal form.",
+					"de": "Das zusammengesetzte Futur ist „будем“ + imperfektiver Infinitiv: „будем проплывать“ (wir werden Tag für Tag zurücklegen). Nach „будем“ steht weder perfektives „проплыть“ noch eine Personalform."
+				},
+				"tests": {
+					"grammar": "ru-grammar:a2-aspect-future"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0011-3",
+				"stem": "",
+				"choices": [
+					"сплавляется",
+					"сплавлялся",
+					"сплавится"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Something done five times in the past is told with the imperfective past: “сплавлялся уже пять раз”. The present “сплавляется” and the future “сплавится” do not fit “уже пять раз”.",
+					"de": "Etwas, das in der Vergangenheit fünfmal geschah, steht im imperfektiven Präteritum: „сплавлялся уже пять раз“. Präsens „сплавляется“ und Futur „сплавится“ passen nicht zu „уже пять раз“."
+				},
+				"tests": {
+					"grammar": "ru-grammar:a2-aspect-past"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0011-4",
+				"stem": "",
+				"choices": [
+					"себя",
+					"себе",
+					"собой"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“взять с собой” (take along) uses “с” + instrumental of the reflexive pronoun: “собой”. “себя” and “себе” are other cases.",
+					"de": "„взять с собой“ (mitnehmen) verwendet „с“ + Instrumental des Reflexivpronomens: „собой“. „себя“ und „себе“ sind andere Fälle."
+				},
+				"tests": {
+					"grammar": "ru-grammar:b1-sebya"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0011-5",
+				"stem": "",
+				"choices": [
+					"соглашаться",
+					"согласишься",
+					"согласившись"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "A real condition about the future uses “если” + future: “если ты согласишься” (if you agree). After “если ты” an infinitive or the verbal adverb “согласившись” is impossible.",
+					"de": "Eine reale Bedingung über die Zukunft steht mit „если“ + Futur: „если ты согласишься“ (wenn du zusagst). Nach „если ты“ sind ein Infinitiv oder das Adverbialpartizip „согласившись“ nicht möglich."
+				},
+				"tests": {
+					"grammar": "ru-grammar:b1-esli"
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-text-grammar-0012",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Понедельник, 3 августа\n\nСегодня первый день, когда я одна сижу с внуками. Дочь с зятем уехали на неделю в Ставрополь на конференцию, а близнецов Рубена и Мушега оставили у меня в Ейске. Мальчикам по шесть лет, и энергии у них больше, чем у всего нашего двора. Утром мы пошли на море. Пока я [1] свободное место под зонтиком, Рубен уже подружился с детьми из соседней семьи, а Мушег успел [2] в песок мои очки. Очки мы, конечно, нашли, но [3] помощи половины пляжа не обошлись. Потом мы ели мороженое, кормили чаек и строили огромный замок из песка. Днём мальчики даже не хотели спать, хотя я уже еле стояла на ногах. Вечером я долго не могла уложить их в кровать. Тогда я сказала, что [4], кто первым почистит зубы, услышит историю о том, как их мама в детстве убегала от гусей. Через пять минут оба уже лежали под одеялом, а ещё через десять крепко [5]. Устала я ужасно, но давно не была так счастлива. Осталось шесть дней!"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-text-grammar-0012-1",
+				"stem": "",
+				"choices": [
+					"искала",
+					"нашла",
+					"найду"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“Пока” (while) needs an ongoing action, so the imperfective past “искала” (was looking for). “пока я нашла” is wrong, and the future “найду” does not fit a story in the past.",
+					"de": "„Пока“ (während) braucht eine andauernde Handlung, also das imperfektive Präteritum „искала“ (suchte). „пока я нашла“ ist falsch, das Futur „найду“ passt nicht in eine Erzählung in der Vergangenheit."
+				},
+				"tests": {
+					"grammar": "ru-grammar:b1-time-clauses"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0012-2",
+				"stem": "",
+				"choices": [
+					"закапывать",
+					"закопал",
+					"закопать"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“успеть” (to manage to) takes a perfective infinitive: “успел закопать” (had already buried). “закапывать” is imperfective, and “закопал” is not an infinitive.",
+					"de": "Nach „успеть“ (es schaffen) steht ein perfektiver Infinitiv: „успел закопать“ (hatte schon vergraben). „закапывать“ ist imperfektiv, „закопал“ ist kein Infinitiv."
+				},
+				"tests": {
+					"grammar": "ru-grammar:b1-aspect-infinitive"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0012-3",
+				"stem": "",
+				"choices": [
+					"с",
+					"без",
+					"из-за"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The fixed expression is “не обойтись без” + genitive (could not manage without): “без помощи”. “с помощи” is the wrong case, and “из-за” does not go with “обойтись”.",
+					"de": "Die feste Wendung lautet „не обойтись без“ + Genitiv (nicht ohne … auskommen): „без помощи“. „с помощи“ hat den falschen Fall, „из-за“ passt nicht zu „обойтись“."
+				},
+				"tests": {
+					"grammar": "ru-grammar:a2-gen-prepositions"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0012-4",
+				"stem": "",
+				"choices": [
+					"та",
+					"тот",
+					"то"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“тот, кто …” (whoever, the one who) is the form used for any person, here one of the boys. “то” refers to things, and “та” would point to a woman or girl.",
+					"de": "„тот, кто …“ (derjenige, der; wer) ist die Form für eine beliebige Person, hier einen der Jungen. „то“ bezieht sich auf Sachen, „та“ würde eine Frau oder ein Mädchen meinen."
+				},
+				"tests": {
+					"grammar": "ru-grammar:b1-tot-kto"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0012-5",
+				"stem": "",
+				"choices": [
+					"спали",
+					"поспали",
+					"заснут"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“крепко спали” (were fast asleep) describes a state, so the imperfective past. “поспали” means “had a short sleep”, and the future “заснут” does not fit the past story.",
+					"de": "„крепко спали“ (schliefen fest) beschreibt einen Zustand, also imperfektives Präteritum. „поспали“ heißt „haben ein bisschen geschlafen“, das Futur „заснут“ passt nicht in die vergangene Erzählung."
+				},
+				"tests": {
+					"grammar": "ru-grammar:a2-aspect-past"
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-text-grammar-0013",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Дорогая Ефросинья Павловна!\n\nВот уже неделю я снова дома, в Гродно, но всё время вспоминаю Юрьевец и Ваш деревянный дом на высоком берегу Волги. Огромное спасибо Вам за всё, [1] Вы для меня сделали этим летом. Благодаря [2] советам я наконец научилась рисовать воду так, чтобы она казалась живой. Помните, как в первый день я жаловалась, что у меня ничего не получается? А последнюю картину, [3] мной на старой пристани, наш преподаватель даже взял на осеннюю выставку в Иванове. [4] другие студенты курса жили в гостинице, у меня был настоящий дом: пироги по утрам, долгие разговоры на веранде и Ваш рыжий кот, который каждый вечер сидел у меня на коленях, пока я рисовала. Мама говорит, что я вернулась совсем другим человеком: спокойнее и увереннее. Я очень хочу снова приехать к Вам следующим летом, уже вместе с ней. [5] Вы написать мне, когда в Юрьевце начинается летний фестиваль художников? Тогда мы заранее купим билеты.\n\nС благодарностью и любовью,\nЯнка"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-text-grammar-0013-1",
+				"stem": "",
+				"choices": [
+					"чем",
+					"чего",
+					"что"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "In “всё, что Вы сделали” the case of “что” comes from its own clause: “сделать” takes the accusative, so “что”. “чем” and “чего” are other cases.",
+					"de": "In „всё, что Вы сделали“ richtet sich der Fall von „что“ nach dem eigenen Nebensatz: „сделать“ verlangt den Akkusativ, also „что“. „чем“ und „чего“ sind andere Fälle."
+				},
+				"tests": {
+					"grammar": "ru-grammar:b1-tot-kto"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0013-2",
+				"stem": "",
+				"choices": [
+					"Ваших",
+					"Вашим",
+					"Вашими"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“благодаря” (thanks to) takes the dative: “благодаря Вашим советам”. “Ваших” is genitive and “Вашими” instrumental.",
+					"de": "„благодаря“ (dank) verlangt den Dativ: „благодаря Вашим советам“. „Ваших“ ist Genitiv, „Вашими“ Instrumental."
+				},
+				"tests": {
+					"grammar": "ru-grammar:b1-cause-concession"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0013-3",
+				"stem": "",
+				"choices": [
+					"нарисованную",
+					"нарисовавшую",
+					"нарисованная"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The picture was painted by her (“мной”), so a passive participle agreeing with “картину” (accusative, feminine): “нарисованную”. “нарисовавшую” is active (which painted), and “нарисованная” is nominative.",
+					"de": "Das Bild wurde von ihr gemalt („мной“), also ein Passivpartizip in Übereinstimmung mit „картину“ (Akkusativ, feminin): „нарисованную“. „нарисовавшую“ ist aktiv (das gemalt hat), „нарисованная“ ist Nominativ."
+				},
+				"tests": {
+					"grammar": "ru-grammar:b1-long-passive-participles"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0013-4",
+				"stem": "",
+				"choices": [
+					"Как только",
+					"В то время как",
+					"Если бы"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“В то время как” (whereas) contrasts the other students with the writer. “Как только” (as soon as) needs a one-off perfective action, and “Если бы” would need “бы” in the main clause.",
+					"de": "„В то время как“ (während, wohingegen) stellt die anderen Studenten der Schreiberin gegenüber. „Как только“ (sobald) braucht eine einmalige perfektive Handlung, „Если бы“ bräuchte „бы“ im Hauptsatz."
+				}
+			},
+			{
+				"id": "b2-text-grammar-0013-5",
+				"stem": "",
+				"choices": [
+					"Не могли бы",
+					"Не могли ли",
+					"Не могли"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "A polite request is “Не могли бы Вы + infinitive?” (Could you …?). Without “бы” the sentence asks whether she was able to in the past, and “могли ли” is not used for requests.",
+					"de": "Eine höfliche Bitte lautet „Не могли бы Вы + Infinitiv?“ (Könnten Sie …?). Ohne „бы“ fragt der Satz, ob sie es früher konnte, und „могли ли“ verwendet man nicht für Bitten."
+				},
+				"tests": {
+					"grammar": "ru-grammar:b1-by-wish"
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-text-grammar-0014",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Как я научился вязать\n\nПривет всем, кто читает мой блог! Многие удивляются, когда видят меня в автобусе со спицами в руках. Да, я мужчина, мне сорок пять лет, и я вяжу. Всё началось прошлой зимой, когда я сломал ногу и полтора месяца сидел дома. Телевизор мне быстро надоел, читать тоже не хотелось, и мне было просто [1] делать. Тогда моя соседка Ганна Михайловна, которой уже восемьдесят лет, принесла мне клубок шерсти и показала, как правильно [2] спицы. Первый шарф получился кривым и слишком коротким, но я не сдавался. С тех пор мы с соседкой каждую неделю показываем [3] свои новые работы и пьём чай с её вишнёвым вареньем. За год я связал шесть шарфов, четыре шапки и восемь пар носков для всей семьи. Особенно горжусь свитером, [4] для сына на день рождения. Сначала сын стеснялся его носить, но потом свитер так понравился его [5], что двое из них попросили связать им такие же. Вязание успокаивает лучше любого фильма. Мужчины, попробуйте, это совсем не стыдно!\n\nКузьма, Торопец"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-text-grammar-0014-1",
+				"stem": "",
+				"choices": [
+					"ничего",
+					"нечего",
+					"что-нибудь"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“мне было нечего делать” means “I had nothing to do”: “нечего” + infinitive, with no “не”. “ничего” needs “не” and a conjugated verb, and “что-нибудь” does not fit this pattern.",
+					"de": "„мне было нечего делать“ heißt „ich hatte nichts zu tun“: „нечего“ + Infinitiv, ohne „не“. „ничего“ braucht „не“ und ein konjugiertes Verb, „что-нибудь“ passt nicht in dieses Muster."
+				},
+				"tests": {
+					"grammar": "ru-grammar:b1-nekogo"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0014-2",
+				"stem": "",
+				"choices": [
+					"держит",
+					"держа",
+					"держать"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“показала, как держать” (showed how to hold) uses the infinitive after “как” because no one in particular is meant. “держит” would need a subject, and the verbal adverb “держа” cannot follow “как” here.",
+					"de": "„показала, как держать“ (zeigte, wie man hält) steht mit Infinitiv nach „как“, weil keine bestimmte Person gemeint ist. „держит“ bräuchte ein Subjekt, das Adverbialpartizip „держа“ kann hier nicht nach „как“ stehen."
+				}
+			},
+			{
+				"id": "b2-text-grammar-0014-3",
+				"stem": "",
+				"choices": [
+					"друг другу",
+					"друг друга",
+					"друг с другом"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“показывать” someone something takes the dative of the person: “показываем друг другу” (show each other). “друг друга” is accusative, and “друг с другом” means “with each other”.",
+					"de": "„показывать“ verlangt die Person im Dativ: „показываем друг другу“ (zeigen einander). „друг друга“ ist Akkusativ, „друг с другом“ heißt „miteinander“."
+				},
+				"tests": {
+					"grammar": "ru-grammar:b1-each-other"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0014-4",
+				"stem": "",
+				"choices": [
+					"связанным",
+					"связанный",
+					"связавшим"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“гордиться” takes the instrumental, and the passive participle agrees with “свитером”: “связанным” (knitted). “связанный” is nominative, and “связавшим” is active (who knitted).",
+					"de": "„гордиться“ verlangt den Instrumental, und das Passivpartizip richtet sich nach „свитером“: „связанным“ (gestrickt). „связанный“ ist Nominativ, „связавшим“ ist aktiv (der gestrickt hat)."
+				},
+				"tests": {
+					"grammar": "ru-grammar:b1-long-passive-participles"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0014-5",
+				"stem": "",
+				"choices": [
+					"одноклассники",
+					"одноклассникам",
+					"одноклассниками"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "With “нравиться” the person who likes something is in the dative: “понравился его одноклассникам”. The nominative and instrumental do not work with this verb.",
+					"de": "Bei „нравиться“ steht die Person, der etwas gefällt, im Dativ: „понравился его одноклассникам“. Nominativ und Instrumental passen nicht zu diesem Verb."
+				},
+				"tests": {
+					"grammar": "ru-grammar:a1-nravitsya"
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-text-grammar-0015",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Дорогая Ингрид!\n\nСпасибо за открытку и за интересный рассказ о том, как у вас в Гамбурге готовятся к Рождеству. Ты просила рассказать, как мы встречаем Новый год, ведь для нашей семьи это самый главный праздник. Подготовка у нас начинается недели за две. Сначала мы ставим ёлку и украшаем её [1] игрушками, которые помнят ещё мою прабабушку. Потом мама и тёти несколько дней готовят: на нашем столе всегда есть и русские салаты, и узбекский плов, ведь мои родители родом из Ферганы. [2] взрослые заняты на кухне, дети пишут письма Деду Морозу и прячут их под ёлку. В новогоднюю ночь к нам приходят гости, и за столом сидит человек двадцать. Ровно в полночь, [3] бой курантов по телевизору, все загадывают желания. А первого января мы обязательно [4] к дедушке, который живёт на соседней улице, и он дарит всем внукам конфеты. Здесь, в Благовещенске, в это время очень холодно, но на улице всё равно много людей. Как бы мне хотелось, [5] к нам хотя бы на один Новый год! С наступающим тебя!\n\nТвоя Мохира"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-text-grammar-0015-1",
+				"stem": "",
+				"choices": [
+					"стеклянных",
+					"стеклянным",
+					"стеклянными"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“украшать чем?” takes the instrumental, so the adjective agrees with “игрушками” in the instrumental plural: “стеклянными”. “стеклянных” is genitive/prepositional and “стеклянным” dative.",
+					"de": "„украшать чем?“ verlangt den Instrumental, daher stimmt das Adjektiv mit „игрушками“ im Instrumental Plural überein: „стеклянными“. „стеклянных“ ist Genitiv/Präpositiv, „стеклянным“ Dativ."
+				},
+				"tests": {
+					"grammar": "ru-grammar:b1-plural-cases"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0015-2",
+				"stem": "",
+				"choices": [
+					"В то время как",
+					"Как будто",
+					"Для того чтобы"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“В то время как” (while) links two things happening at the same time. “Как будто” means “as if”, and “Для того чтобы” would need an infinitive or a past form, not the present.",
+					"de": "„В то время как“ (während) verbindet zwei gleichzeitige Handlungen. „Как будто“ heißt „als ob“, und nach „Для того чтобы“ müsste ein Infinitiv oder eine Vergangenheitsform stehen, kein Präsens."
+				}
+			},
+			{
+				"id": "b2-text-grammar-0015-3",
+				"stem": "",
+				"choices": [
+					"слушающие",
+					"слушая",
+					"слушав"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The imperfective verbal adverb “слушая” (while listening) goes with “все загадывают”. “слушающие” is a participle and would need to stand next to its noun, and “слушав” is not a standard form.",
+					"de": "Das imperfektive Adverbialpartizip „слушая“ (während sie zuhören) gehört zu „все загадывают“. „слушающие“ ist ein Partizip und müsste bei seinem Bezugswort stehen, „слушав“ ist keine Standardform."
+				},
+				"tests": {
+					"grammar": "ru-grammar:b1-gerunds"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0015-4",
+				"stem": "",
+				"choices": [
+					"заходим",
+					"выходим",
+					"обходим"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Dropping in on a person on the way is “заходить к” + dative: “заходим к дедушке”. “выходим к” (come out towards) and “обходим” (go round) give no sense here.",
+					"de": "Bei jemandem vorbeischauen heißt „заходить к“ + Dativ: „заходим к дедушке“. „выходим к“ (hinausgehen zu) und „обходим“ (umgehen) ergeben hier keinen Sinn."
+				},
+				"tests": {
+					"grammar": "ru-grammar:b1-motion-prefixes-2"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0015-5",
+				"stem": "",
+				"choices": [
+					"чтобы ты приедешь",
+					"что ты приехала",
+					"чтобы ты приехала"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "A wish that someone else does something takes “чтобы” + past form: “чтобы ты приехала”. “чтобы” never takes the future, and “что ты приехала” would state that she has already come.",
+					"de": "Ein Wunsch, dass jemand anderes etwas tut, steht mit „чтобы“ + Vergangenheitsform: „чтобы ты приехала“. „чтобы“ steht nie mit Futur, und „что ты приехала“ würde sagen, dass sie schon gekommen ist."
+				},
+				"tests": {
+					"grammar": "ru-grammar:b1-chtoby-want"
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-text-grammar-0016",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Привет, Нюта!\n\nНи за что не угадаешь, где я был в среду: на съёмках телевикторины! Помнишь, весной я отправил анкету на сайт программы, хотя совсем не [1], что меня позовут? В понедельник мне неожиданно позвонили и пригласили в Москву. Из Углича пришлось добираться на [2] автобусах и метро, и в студию я влетел за пять минут до начала. Нас было восемь участников, и ведущий задавал вопросы по [3] темам: история, музыка, спорт, кино. Сначала у меня от волнения дрожал голос, но потом я успокоился и даже начал шутить. Я дошёл до финала и проиграл только на последнем вопросе: не вспомнил, в каком году [4] Останкинская телебашня. Обидно, ведь я читал об этом совсем недавно! Зато я выиграл тридцать тысяч рублей и тёплый плед с логотипом программы. Передачу покажут только в феврале, так что до Нового года мама ничего не узнает. Только не [5] маме, сколько я выиграл: я хочу купить ей на эти деньги новую стиральную машину и сделать сюрприз на Новый год. Обнимаю тебя и жду твоего мнения о моей «телевизионной карьере»!\n\nЯков"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-text-grammar-0016-1",
+				"stem": "",
+				"choices": [
+					"надеялся",
+					"надеюсь",
+					"понадеялся"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The story is in the past and describes a state of mind at that time: imperfective past “не надеялся” (did not expect). “надеюсь” is present, and “понадеялся” (relied on, once) does not fit “совсем не … , что”.",
+					"de": "Die Geschichte spielt in der Vergangenheit und beschreibt eine damalige Einstellung: imperfektives Präteritum „не надеялся“ (rechnete nicht damit). „надеюсь“ ist Präsens, „понадеялся“ (verließ sich einmal darauf) passt nicht zu „совсем не …, что“."
+				}
+			},
+			{
+				"id": "b2-text-grammar-0016-2",
+				"stem": "",
+				"choices": [
+					"двух",
+					"двум",
+					"двумя"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“на” + vehicle (how one travels) takes the prepositional, and the numeral too: “на двух автобусах”. “двум” is dative and “двумя” instrumental.",
+					"de": "„на“ + Verkehrsmittel steht mit dem Präpositiv, auch beim Zahlwort: „на двух автобусах“. „двум“ ist Dativ, „двумя“ Instrumental."
+				},
+				"tests": {
+					"grammar": "ru-grammar:b1-numerals-cases"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0016-3",
+				"stem": "",
+				"choices": [
+					"разных",
+					"разным",
+					"разными"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“вопросы по” + dative means questions on a subject: “по разным темам”. “разных” is genitive/prepositional and “разными” instrumental.",
+					"de": "„вопросы по“ + Dativ heißt Fragen zu einem Gebiet: „по разным темам“. „разных“ ist Genitiv/Präpositiv, „разными“ Instrumental."
+				},
+				"tests": {
+					"grammar": "ru-grammar:a2-po"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0016-4",
+				"stem": "",
+				"choices": [
+					"была построена",
+					"построила",
+					"был построен"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The tower is what was built, so the short passive participle agreeing with “телебашня” (feminine): “была построена”. “построила” is active and lacks a subject, and “был построен” is masculine.",
+					"de": "Der Turm wurde gebaut, also das kurze Passivpartizip in Übereinstimmung mit „телебашня“ (feminin): „была построена“. „построила“ ist aktiv und hat kein Subjekt, „был построен“ ist maskulin."
+				},
+				"tests": {
+					"grammar": "ru-grammar:b1-short-participles"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0016-5",
+				"stem": "",
+				"choices": [
+					"говорил",
+					"говори",
+					"сказать"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "A negative request (“don't tell”) takes the imperfective imperative: “не говори”. “говорил” is past tense, and the infinitive “не сказать” is not a request to one person.",
+					"de": "Eine verneinte Bitte („sag nicht“) steht im imperfektiven Imperativ: „не говори“. „говорил“ ist Vergangenheit, der Infinitiv „не сказать“ ist keine Bitte an eine Person."
+				},
+				"tests": {
+					"grammar": "ru-grammar:b1-aspect-negation"
+				}
+			}
+		]
+	}
+]

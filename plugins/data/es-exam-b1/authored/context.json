@@ -1,0 +1,2018 @@
+[
+	{
+		"id": "b1-context-0001",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Al principio le costaba mucho, pero después de tres meses en Valencia, Ingrid ya se ha （　　） a cenar a las diez y ahora le parece normal.",
+		"choices": [
+			"dedicado",
+			"negado",
+			"acostumbrado"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"acostumbrarse a\" means to get used to something, which fits \"ahora le parece normal\". \"negarse a\" means to refuse.",
+			"de": "„acostumbrarse a“ heißt sich an etwas gewöhnen, das passt zu „ahora le parece normal“. „negarse a“ heißt sich weigern."
+		},
+		"tests": {
+			"word": {
+				"form": "acostumbrar"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0002",
+		"section": "vocab",
+		"type": "context",
+		"stem": "A: ¿Sabes si Íñigo viene a la cena?\nB: No me lo ha dicho, pero （　　） que sí, porque nunca falla.",
+		"choices": [
+			"lamento",
+			"supongo",
+			"dudo"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"supongo que sí\" means \"I suppose so\": B is not sure but expects it. \"dudo\" (I doubt) does not fit \"nunca falla\".",
+			"de": "„supongo que sí“ heißt „ich nehme es an“: B weiß es nicht sicher, erwartet es aber. „dudo“ (ich bezweifle) passt nicht zu „nunca falla“."
+		},
+		"tests": {
+			"word": {
+				"form": "suponer"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0003",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Para （　　） la casa fresca en agosto, Carmen cierra las persianas por la mañana.",
+		"choices": [
+			"mantener",
+			"ofrecer",
+			"entregar"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"mantener la casa fresca\" means to keep the house cool. \"ofrecer\" (to offer) and \"entregar\" (to hand over) make no sense here.",
+			"de": "„mantener la casa fresca“ heißt das Haus kühl halten. „ofrecer“ (anbieten) und „entregar“ (übergeben) ergeben hier keinen Sinn."
+		},
+		"tests": {
+			"word": {
+				"form": "mantener"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0004",
+		"section": "vocab",
+		"type": "context",
+		"stem": "En Sevilla en julio hace muchísimo calor, así que lleva ropa （　　） y una gorra.",
+		"choices": [
+			"gruesa",
+			"mojada",
+			"ligera"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "In great heat you wear light clothes: \"ropa ligera\". \"gruesa\" means thick, \"mojada\" means wet.",
+			"de": "Bei großer Hitze trägt man leichte Kleidung: „ropa ligera“. „gruesa“ heißt dick, „mojada“ heißt nass."
+		},
+		"tests": {
+			"word": {
+				"form": "ligero"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0005",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Lucía le ha （　　） a su hijo que el sábado irán al zoo de Barcelona, así que no puede cambiar de planes.",
+		"choices": [
+			"enseñado",
+			"ocultado",
+			"prometido"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "She cannot change her plans because she has promised it: \"ha prometido\". \"ocultar\" means to hide something from someone.",
+			"de": "Sie kann die Pläne nicht ändern, weil sie es versprochen hat: „ha prometido“. „ocultar“ heißt etwas verheimlichen."
+		},
+		"tests": {
+			"word": {
+				"form": "prometer"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0006",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Me han ofrecido un puesto en Bilbao y lo voy a （　　）: el sueldo es mejor y me encanta la ciudad.",
+		"choices": [
+			"aceptar",
+			"perder",
+			"cancelar"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "A better salary and a city you love are reasons to accept the offer: \"aceptar\". You cannot \"cancelar\" a job offer you received.",
+			"de": "Ein besseres Gehalt und eine Stadt, die man liebt, sind Gründe, das Angebot anzunehmen: „aceptar“. „cancelar“ heißt absagen/stornieren."
+		},
+		"tests": {
+			"word": {
+				"form": "aceptar"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0007",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Estudiar un semestre en Granada es una gran （　　） para mejorar mi español.",
+		"choices": [
+			"costumbre",
+			"oportunidad",
+			"molestia"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"una gran oportunidad\" is a great chance. \"costumbre\" is a habit and \"molestia\" a nuisance.",
+			"de": "„una gran oportunidad“ ist eine große Chance. „costumbre“ ist eine Gewohnheit, „molestia“ eine Belästigung."
+		},
+		"tests": {
+			"word": {
+				"form": "oportunidad"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0008",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Puedes dejarle las llaves a Wei sin problema; yo （　　） totalmente en él.",
+		"choices": [
+			"insisto",
+			"pienso",
+			"confío"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"confiar en alguien\" means to trust someone, which is why you can leave him the keys. \"pensar en él\" only means to think about him.",
+			"de": "„confiar en alguien“ heißt jemandem vertrauen, deshalb kann man ihm die Schlüssel geben. „pensar en él“ heißt nur an ihn denken."
+		},
+		"tests": {
+			"word": {
+				"form": "confiar"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0009",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Perdone, me he （　　）: este no es mi abrigo, el mío es azul.",
+		"choices": [
+			"equivocado",
+			"despertado",
+			"sentado"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"me he equivocado\" means \"I have made a mistake\": the coat is not hers. \"despertarse\" (to wake up) and \"sentarse\" (to sit down) do not fit.",
+			"de": "„me he equivocado“ heißt „ich habe mich geirrt“: Der Mantel gehört ihr nicht. „despertarse“ (aufwachen) und „sentarse“ (sich setzen) passen nicht."
+		},
+		"tests": {
+			"word": {
+				"form": "equivocar"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0010",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Antes de salir de casa, Jordi siempre se （　　） de que el gas está apagado.",
+		"choices": [
+			"entera",
+			"asegura",
+			"queja"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"asegurarse de que\" means to make sure that. Before leaving, Jordi checks the gas. \"enterarse\" means to find out (news).",
+			"de": "„asegurarse de que“ heißt sich vergewissern. Vor dem Gehen prüft Jordi das Gas. „enterarse“ heißt etwas (Neues) erfahren."
+		},
+		"tests": {
+			"word": {
+				"form": "asegurar"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0011",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Dejé la tarta en la mesa de la cocina y a los diez minutos había （　　） la mitad. ¡Seguro que fue mi hermano!",
+		"choices": [
+			"desaparecido",
+			"aparecido",
+			"crecido"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Half of the cake was gone: \"había desaparecido\" (had disappeared). \"aparecer\" is the opposite, to appear.",
+			"de": "Die Hälfte des Kuchens war weg: „había desaparecido“ (war verschwunden). „aparecer“ ist das Gegenteil, erscheinen."
+		},
+		"tests": {
+			"word": {
+				"form": "desaparecer"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0012",
+		"section": "vocab",
+		"type": "context",
+		"stem": "A: ¿Sabes que Nuria se va a vivir a Lisboa?\nB: ¿En serio? No me había （　　）.",
+		"choices": [
+			"preocupado",
+			"enterado",
+			"acordado"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"enterarse\" means to find out about news; B did not know yet (\"¿En serio?\"). \"acordarse\" means to remember something you already knew.",
+			"de": "„enterarse“ heißt von etwas erfahren; B wusste es noch nicht („¿En serio?“). „acordarse“ heißt sich an etwas Bekanntes erinnern."
+		},
+		"tests": {
+			"word": {
+				"form": "enterar"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0013",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Has cambiado de gafas, ¿verdad? Se （　　） mucho: pareces otra persona.",
+		"choices": [
+			"nota",
+			"toca",
+			"oye"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"se nota mucho\" means \"it is very noticeable\". You see new glasses; you do not hear (\"oye\") or touch (\"toca\") them.",
+			"de": "„se nota mucho“ heißt „man merkt es sehr“. Eine neue Brille sieht man; man hört („oye“) oder berührt („toca“) sie nicht."
+		},
+		"tests": {
+			"word": {
+				"form": "notar"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0014",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Después de dos años de clases, Amina por fin ha （　　） aprobar el examen de conducir.",
+		"choices": [
+			"olvidado",
+			"evitado",
+			"logrado"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"lograr + infinitive\" means to manage to do something, which fits \"por fin\". \"evitar\" means to avoid.",
+			"de": "„lograr + Infinitiv“ heißt etwas schaffen, das passt zu „por fin“. „evitar“ heißt vermeiden."
+		},
+		"tests": {
+			"word": {
+				"form": "lograr"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0015",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Te （　　） mucho la ayuda con la mudanza; sin ti no habríamos terminado.",
+		"choices": [
+			"pido",
+			"cobro",
+			"agradezco"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"agradecer algo\" means to be grateful for something: the help is already given. \"cobrar\" means to charge money.",
+			"de": "„agradecer algo“ heißt für etwas danken: Die Hilfe wurde schon geleistet. „cobrar“ heißt Geld verlangen."
+		},
+		"tests": {
+			"word": {
+				"form": "agradecer"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0016",
+		"section": "vocab",
+		"type": "context",
+		"stem": "¿Me （　　） tu paraguas? Te lo devuelvo mañana en clase.",
+		"choices": [
+			"regalas",
+			"prestas",
+			"vendes"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"prestar\" means to lend: the speaker will give the umbrella back (\"te lo devuelvo\"). A present (\"regalar\") is not given back.",
+			"de": "„prestar“ heißt leihen: Der Sprecher gibt den Schirm zurück („te lo devuelvo“). Ein Geschenk („regalar“) gibt man nicht zurück."
+		},
+		"tests": {
+			"word": {
+				"form": "prestar"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0017",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Cuando vio que llevaba dos maletas, un chico muy amable me （　　） su ayuda en la escalera del metro.",
+		"choices": [
+			"pidió",
+			"cobró",
+			"ofreció"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "A kind boy offers his help: \"ofreció\". He would not charge (\"cobró\") for it or ask me for his own help (\"pidió\").",
+			"de": "Ein netter Junge bietet seine Hilfe an: „ofreció“. Er verlangt kein Geld („cobró“) und bittet nicht um seine eigene Hilfe („pidió“)."
+		},
+		"tests": {
+			"word": {
+				"form": "ofrecer"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0018",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Has trabajado muchísimo todo el año: （　　） unas buenas vacaciones.",
+		"choices": [
+			"gastas",
+			"mereces",
+			"devuelves"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "After working hard all year you deserve a holiday: \"mereces\". \"gastar\" means to spend, \"devolver\" to give back.",
+			"de": "Nach einem Jahr harter Arbeit verdient man Urlaub: „mereces“. „gastar“ heißt ausgeben, „devolver“ zurückgeben."
+		},
+		"tests": {
+			"word": {
+				"form": "merecer"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0019",
+		"section": "vocab",
+		"type": "context",
+		"stem": "No sé a qué hora cierra la biblioteca hoy. ¿Puedes （　　） el horario en internet?",
+		"choices": [
+			"cargar",
+			"averiguar",
+			"adivinar"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"averiguar\" means to find out by looking for information. \"adivinar\" means to guess, without information.",
+			"de": "„averiguar“ heißt etwas herausfinden, indem man nachsieht. „adivinar“ heißt raten, ohne Informationen."
+		},
+		"tests": {
+			"word": {
+				"form": "averiguar"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0020",
+		"section": "vocab",
+		"type": "context",
+		"stem": "La empresa de embalajes de Teruel va a （　　） a cinco personas más para la campaña de verano.",
+		"choices": [
+			"contratar",
+			"despedir",
+			"saludar"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"contratar\" means to hire; the company needs five more people (\"más\"). \"despedir\" means to dismiss.",
+			"de": "„contratar“ heißt einstellen; die Firma braucht fünf Personen mehr („más“). „despedir“ heißt entlassen."
+		},
+		"tests": {
+			"word": {
+				"form": "contratar"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0021",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Óscar estuvo dos semanas con gripe, pero ya se ha （　　） y vuelve al trabajo el lunes.",
+		"choices": [
+			"mudado",
+			"enfadado",
+			"recuperado"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"recuperarse\" means to recover after an illness, so he can go back to work. \"enfadarse\" means to get angry.",
+			"de": "„recuperarse“ heißt sich erholen, nach einer Krankheit; deshalb kann er wieder arbeiten. „enfadarse“ heißt sich ärgern."
+		},
+		"tests": {
+			"word": {
+				"form": "recuperar"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0022",
+		"section": "vocab",
+		"type": "context",
+		"stem": "En la piscina municipal está （　　） comer: hay que hacerlo fuera, en el césped.",
+		"choices": [
+			"prohibido",
+			"permitido",
+			"recomendado"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "You have to eat outside, so eating at the pool is not allowed: \"prohibido\". \"permitido\" means the opposite.",
+			"de": "Man muss draußen essen, also ist Essen im Schwimmbad verboten: „prohibido“. „permitido“ heißt das Gegenteil, erlaubt."
+		},
+		"tests": {
+			"word": {
+				"form": "prohibir"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0023",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Cada diciembre, Pilar （　　） a toda la familia en su casa de Cuenca para una gran comida.",
+		"choices": [
+			"separa",
+			"despide",
+			"reúne"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"reunir\" means to bring people together, here for a big meal. \"separar\" means to separate.",
+			"de": "„reunir“ heißt Menschen zusammenbringen, hier zu einem großen Essen. „separar“ heißt trennen."
+		},
+		"tests": {
+			"word": {
+				"form": "reunir"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0024",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Hacía veinte años que no veía a Mateo y, con barba y sin pelo, casi no lo （　　）.",
+		"choices": [
+			"reconocí",
+			"avisé",
+			"invité"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"reconocer\" means to recognise: with a beard and no hair Mateo looked different. \"avisar\" (to warn) and \"invitar\" (to invite) do not fit \"con barba y sin pelo\".",
+			"de": "„reconocer“ heißt wiedererkennen: Mit Bart und ohne Haare sah Mateo anders aus. „avisar“ (Bescheid geben) und „invitar“ (einladen) passen nicht zu „con barba y sin pelo“."
+		},
+		"tests": {
+			"word": {
+				"form": "reconocer"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0025",
+		"section": "vocab",
+		"type": "context",
+		"stem": "No te enfades, Rocío: lo de tu corte de pelo era una （　　）. ¡Te queda genial!",
+		"choices": [
+			"factura",
+			"receta",
+			"broma"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"una broma\" is a joke: the speaker did not mean the comment about her haircut. \"receta\" is a recipe, \"factura\" a bill.",
+			"de": "„una broma“ ist ein Scherz: Die Bemerkung über den Haarschnitt war nicht ernst gemeint. „receta“ ist ein Rezept, „factura“ eine Rechnung."
+		},
+		"tests": {
+			"word": {
+				"form": "broma"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0026",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Si vas a llegar tarde a la cena, me tienes que （　　） con un mensaje, por favor.",
+		"choices": [
+			"ganar",
+			"cuidar",
+			"avisar"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"avisar\" means to let someone know, here by a message. \"cuidar\" means to look after someone.",
+			"de": "„avisar“ heißt Bescheid geben, hier mit einer Nachricht. „cuidar“ heißt sich um jemanden kümmern."
+		},
+		"tests": {
+			"word": {
+				"form": "avisar"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0027",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Antes de enviar el informe al cliente, （　　） bien los números: un error nos podría costar caro.",
+		"choices": [
+			"revisa",
+			"borra",
+			"olvida"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"revisar\" means to check carefully, to find errors. Deleting (\"borra\") or forgetting (\"olvida\") the numbers makes no sense.",
+			"de": "„revisar“ heißt sorgfältig prüfen, um Fehler zu finden. Die Zahlen zu löschen („borra“) oder zu vergessen („olvida“) ergibt keinen Sinn."
+		},
+		"tests": {
+			"word": {
+				"form": "revisar"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0028",
+		"section": "vocab",
+		"type": "context",
+		"stem": "En el antiguo campo de fútbol del barrio van a （　　） un polideportivo nuevo con piscina.",
+		"choices": [
+			"descubrir",
+			"cultivar",
+			"construir"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "A new sports centre on an old pitch is built: \"construir\". \"cultivar\" is used for plants.",
+			"de": "Ein neues Sportzentrum auf einem alten Platz wird gebaut: „construir“. „cultivar“ sagt man von Pflanzen (anbauen)."
+		},
+		"tests": {
+			"word": {
+				"form": "construir"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0029",
+		"section": "vocab",
+		"type": "context",
+		"stem": "El público （　　） a los corredores durante todo el maratón de Sevilla con gritos y aplausos.",
+		"choices": [
+			"animó",
+			"despidió",
+			"aburrió"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Shouts and applause cheer the runners on: \"animó\". \"despedir\" (to see off) does not fit \"durante todo el maratón\", and \"aburrir\" means to bore.",
+			"de": "Rufe und Applaus feuern die Läufer an: „animó“. „despedir“ (verabschieden) passt nicht zu „durante todo el maratón“, „aburrir“ heißt langweilen."
+		},
+		"tests": {
+			"word": {
+				"form": "animar"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0030",
+		"section": "vocab",
+		"type": "context",
+		"stem": "La profesora nos explicó otra vez el ejercicio y por fin pudimos （　　） el problema.",
+		"choices": [
+			"resolver",
+			"perder",
+			"preguntar"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"resolver un problema\" means to solve a problem, possible after the explanation. \"preguntar\" cannot take \"el problema\" in this sense.",
+			"de": "„resolver un problema“ heißt eine Aufgabe lösen, nach der Erklärung möglich. „preguntar“ (fragen) passt nicht zu „el problema“."
+		},
+		"tests": {
+			"word": {
+				"form": "resolver"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0031",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Yo quería ir a la playa, pero mis amigos me （　　） de ir de excursión a la sierra.",
+		"choices": [
+			"despidieron",
+			"convencieron",
+			"acusaron"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"convencer a alguien de algo\" means to persuade someone: they changed my mind. \"acusar de\" means to accuse of.",
+			"de": "„convencer a alguien de algo“ heißt jemanden überzeugen: Sie haben meine Meinung geändert. „acusar de“ heißt beschuldigen."
+		},
+		"tests": {
+			"word": {
+				"form": "convencer"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0032",
+		"section": "vocab",
+		"type": "context",
+		"stem": "¿Me puedes （　　） a tu nueva compañera de piso? ¿Cómo es?",
+		"choices": [
+			"cobrar",
+			"describir",
+			"regalar"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "The question \"¿Cómo es?\" asks what she is like, so the speaker wants a description: \"describir\".",
+			"de": "Die Frage „¿Cómo es?“ fragt, wie sie ist; der Sprecher möchte also eine Beschreibung: „describir“."
+		},
+		"tests": {
+			"word": {
+				"form": "describir"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0033",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Este verano en Córdoba hace tanto calor que no （　　） estar en la calle a mediodía.",
+		"choices": [
+			"prometo",
+			"enseño",
+			"aguanto"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"no aguanto\" means \"I can't stand it\": the heat is too much. \"prometer\" (to promise) does not fit.",
+			"de": "„no aguanto“ heißt „ich halte es nicht aus“: Die Hitze ist zu groß. „prometer“ (versprechen) passt nicht."
+		},
+		"tests": {
+			"word": {
+				"form": "aguantar"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0034",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Después de lavar la ropa, María la （　　） en el balcón para que se seque al sol.",
+		"choices": [
+			"rompe",
+			"cuelga",
+			"corta"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Washing is hung out to dry: \"cuelga\" (from \"colgar\"). Cutting or breaking clothes makes no sense.",
+			"de": "Wäsche hängt man zum Trocknen auf: „cuelga“ (von „colgar“). Kleidung schneiden oder kaputt machen ergibt keinen Sinn."
+		},
+		"tests": {
+			"word": {
+				"form": "colgar"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0035",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Al final Luis tuvo que （　　） que se había equivocado de camino y que estábamos perdidos.",
+		"choices": [
+			"admitir",
+			"olvidar",
+			"celebrar"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"admitir\" means to admit something unpleasant, like taking the wrong way. You do not \"celebrate\" being lost.",
+			"de": "„admitir“ heißt etwas Unangenehmes zugeben, etwa den falschen Weg. Dass man sich verirrt hat, „feiert“ man nicht."
+		},
+		"tests": {
+			"word": {
+				"form": "admitir"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0036",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Esta bicicleta roja no es mía; （　　） a mi vecino del quinto.",
+		"choices": [
+			"pertenece",
+			"ayuda",
+			"parece"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"pertenecer a\" means to belong to someone. \"parecer\" means to seem.",
+			"de": "„pertenecer a“ heißt jemandem gehören. „parecer“ heißt scheinen."
+		},
+		"tests": {
+			"word": {
+				"form": "pertenecer"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0037",
+		"section": "vocab",
+		"type": "context",
+		"stem": "A: ¿Vais a comer en la terraza el domingo?\nB: （　　） del tiempo: si llueve, comemos dentro.",
+		"choices": [
+			"Viene",
+			"Depende",
+			"Sale"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"Depende del tiempo\" means \"it depends on the weather\", as the rest of the answer shows.",
+			"de": "„Depende del tiempo“ heißt „es hängt vom Wetter ab“, wie der Rest der Antwort zeigt."
+		},
+		"tests": {
+			"word": {
+				"form": "depender"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0038",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Antes de salir hacia el aeropuerto, （　　） que llevas el pasaporte en la mochila.",
+		"choices": [
+			"explica",
+			"imagina",
+			"comprueba"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"comprobar\" means to check that something is true. Before a flight you check you have your passport.",
+			"de": "„comprobar“ heißt überprüfen. Vor dem Flug prüft man, ob man den Pass dabei hat."
+		},
+		"tests": {
+			"word": {
+				"form": "comprobar"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0039",
+		"section": "vocab",
+		"type": "context",
+		"stem": "La fiesta del barrio fue un （　　）: vinieron más de trescientas personas.",
+		"choices": [
+			"éxito",
+			"fracaso",
+			"retraso"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"un éxito\" is a success: many people came. \"un fracaso\" is a failure, the opposite.",
+			"de": "„un éxito“ ist ein Erfolg: Es kamen viele Leute. „un fracaso“ ist ein Misserfolg, das Gegenteil."
+		},
+		"tests": {
+			"word": {
+				"form": "éxito"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0040",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Si no sabéis qué visitar en Salamanca, os （　　） la Casa de las Conchas y la Plaza Mayor.",
+		"choices": [
+			"presto",
+			"cobro",
+			"sugiero"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"sugerir\" means to suggest, which fits \"si no sabéis qué visitar\". You cannot lend (\"presto\") a building.",
+			"de": "„sugerir“ heißt vorschlagen, das passt zu „si no sabéis qué visitar“. Ein Gebäude kann man nicht leihen („presto“)."
+		},
+		"tests": {
+			"word": {
+				"form": "sugerir"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0041",
+		"section": "vocab",
+		"type": "context",
+		"stem": "A: ¡（　　） a quién he visto hoy en el tren!\nB: No sé… ¿a tu antiguo profesor de piano?",
+		"choices": [
+			"Calla",
+			"Adivina",
+			"Busca"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"¡Adivina…!\" means \"Guess…!\": B answers with a guess. \"Calla\" means \"be quiet\".",
+			"de": "„¡Adivina…!“ heißt „Rate mal…!“: B antwortet mit einer Vermutung. „Calla“ heißt „sei still“."
+		},
+		"tests": {
+			"word": {
+				"form": "adivinar"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0042",
+		"section": "vocab",
+		"type": "context",
+		"stem": "El （　　） de Tenerife lo hicimos en barco porque los vuelos de vuelta estaban muy caros.",
+		"choices": [
+			"regreso",
+			"retraso",
+			"regalo"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"el regreso\" is the return journey, as \"vuelos de vuelta\" shows. \"retraso\" is a delay.",
+			"de": "„el regreso“ ist die Rückreise, wie „vuelos de vuelta“ zeigt. „retraso“ ist eine Verspätung."
+		},
+		"tests": {
+			"word": {
+				"form": "regreso"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0043",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Desde la ventana de su piso, a Ana le encanta （　　） a la gente que pasa por la plaza.",
+		"choices": [
+			"entrevistar",
+			"observar",
+			"contratar"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"observar\" means to watch: she looks at people from her window. You cannot hire or interview people from a window.",
+			"de": "„observar“ heißt beobachten: Sie schaut die Leute vom Fenster aus an. Vom Fenster aus stellt man niemanden ein und interviewt niemanden."
+		},
+		"tests": {
+			"word": {
+				"form": "observar"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0044",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Tiene un sueldo muy bueno, pero Paula va a （　　） a su puesto para estudiar Medicina.",
+		"choices": [
+			"llegar",
+			"volver",
+			"renunciar"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"renunciar a un puesto\" means to give up a job; \"pero\" shows she leaves despite the good salary.",
+			"de": "„renunciar a un puesto“ heißt eine Stelle aufgeben; „pero“ zeigt, dass sie trotz des guten Gehalts geht."
+		},
+		"tests": {
+			"word": {
+				"form": "renunciar"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0045",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Desde que hace yoga dos veces por semana, Francesc ha （　　） mucho: ya no le duele la espalda.",
+		"choices": [
+			"crecido",
+			"mejorado",
+			"empeorado"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "His back no longer hurts, so he has got better: \"mejorado\". \"empeorar\" means to get worse.",
+			"de": "Sein Rücken tut nicht mehr weh, es geht ihm also besser: „mejorado“. „empeorar“ heißt schlechter werden."
+		},
+		"tests": {
+			"word": {
+				"form": "mejorar"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0046",
+		"section": "vocab",
+		"type": "context",
+		"stem": "El hotel de Ronda nos dejó una caja de bombones en la habitación. ¡Qué （　　） tan bonito!",
+		"choices": [
+			"detalle",
+			"retraso",
+			"horario"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"¡Qué detalle!\" praises a kind small gesture, like the chocolates. \"horario\" is a timetable.",
+			"de": "„¡Qué detalle!“ lobt eine nette kleine Geste wie die Pralinen. „horario“ ist ein Zeitplan."
+		},
+		"tests": {
+			"word": {
+				"form": "detalle"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0047",
+		"section": "vocab",
+		"type": "context",
+		"stem": "No subas a la montaña sin agua con este calor; es un （　　） innecesario.",
+		"choices": [
+			"premio",
+			"regalo",
+			"riesgo"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Climbing without water in the heat is dangerous: \"un riesgo\" (a risk). \"premio\" is a prize.",
+			"de": "Ohne Wasser bei Hitze auf den Berg zu gehen ist gefährlich: „un riesgo“ (ein Risiko). „premio“ ist ein Preis."
+		},
+		"tests": {
+			"word": {
+				"form": "riesgo"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0048",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Los vecinos del segundo se han （　　） del ruido de la obra y han llamado al administrador de la finca.",
+		"choices": [
+			"alegrado",
+			"quejado",
+			"olvidado"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"quejarse de\" means to complain about; that is why they called the building manager. \"alegrarse de\" means to be glad about.",
+			"de": "„quejarse de“ heißt sich beschweren; deshalb haben sie die Hausverwaltung angerufen. „alegrarse de“ heißt sich freuen über."
+		},
+		"tests": {
+			"word": {
+				"form": "quejar"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0049",
+		"section": "vocab",
+		"type": "context",
+		"stem": "El coche no arrancaba, así que entre tres personas lo tuvimos que （　　） hasta el taller.",
+		"choices": [
+			"arreglar",
+			"lavar",
+			"empujar"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "A car that does not start can be pushed: \"empujar\". \"Entre tres personas\" shows physical effort.",
+			"de": "Ein Auto, das nicht anspringt, kann man schieben: „empujar“. „Entre tres personas“ zeigt die körperliche Anstrengung."
+		},
+		"tests": {
+			"word": {
+				"form": "empujar"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0050",
+		"section": "vocab",
+		"type": "context",
+		"stem": "¿Puedes （　　） la charla con el móvil? Quiero escucharla otra vez en casa.",
+		"choices": [
+			"cargar",
+			"grabar",
+			"apagar"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "To listen again later you need a recording: \"grabar\" (to record). \"cargar\" is used for batteries.",
+			"de": "Um es später noch einmal zu hören, braucht man eine Aufnahme: „grabar“ (aufnehmen). „cargar“ sagt man vom Akku (laden)."
+		},
+		"tests": {
+			"word": {
+				"form": "grabar"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0051",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Como hacía sol, Andrés （　　） comer en el parque en lugar de ir a un restaurante.",
+		"choices": [
+			"odió",
+			"necesitó",
+			"propuso"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"proponer\" means to suggest a plan: the sunny weather is the reason for his idea. \"odiar\" means to hate.",
+			"de": "„proponer“ heißt einen Plan vorschlagen: Das sonnige Wetter ist der Grund für seine Idee. „odiar“ heißt hassen."
+		},
+		"tests": {
+			"word": {
+				"form": "proponer"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0052",
+		"section": "vocab",
+		"type": "context",
+		"stem": "El （　　） del piso nos ha subido el alquiler cien euros este año.",
+		"choices": [
+			"dueño",
+			"vecino",
+			"portero"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "The owner of the flat decides the rent: \"el dueño\". A neighbour or a porter cannot raise it.",
+			"de": "Der Eigentümer der Wohnung bestimmt die Miete: „el dueño“. Ein Nachbar oder ein Hausmeister kann sie nicht erhöhen."
+		},
+		"tests": {
+			"word": {
+				"form": "dueño"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0053",
+		"section": "vocab",
+		"type": "context",
+		"stem": "En la carnicería hay mucha gente. Coge un número y espera tu （　　）.",
+		"choices": [
+			"cambio",
+			"cuenta",
+			"turno"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"esperar tu turno\" means to wait for your turn. \"cambio\" is change (money), \"cuenta\" the bill.",
+			"de": "„esperar tu turno“ heißt warten, bis man dran ist. „cambio“ ist Wechselgeld, „cuenta“ die Rechnung."
+		},
+		"tests": {
+			"word": {
+				"form": "turno"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0054",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Para ver las fotos en la tele, tienes que （　　） el móvil con este cable.",
+		"choices": [
+			"conectar",
+			"bloquear",
+			"romper"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "A cable connects the phone to the TV: \"conectar\". Locking (\"bloquear\") or breaking the phone would not show the photos.",
+			"de": "Ein Kabel verbindet das Handy mit dem Fernseher: „conectar“. Sperren („bloquear“) oder Kaputtmachen zeigt keine Fotos."
+		},
+		"tests": {
+			"word": {
+				"form": "conectar"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0055",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Le ofrecieron un trabajo en Londres, pero Iker lo （　　） porque no quería dejar a su familia.",
+		"choices": [
+			"consiguió",
+			"rechazó",
+			"aceptó"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "He did not want to leave his family, so he said no: \"rechazó\" (turned it down). \"aceptó\" is the opposite.",
+			"de": "Er wollte seine Familie nicht verlassen, also sagte er nein: „rechazó“ (lehnte ab). „aceptó“ ist das Gegenteil."
+		},
+		"tests": {
+			"word": {
+				"form": "rechazar"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0056",
+		"section": "vocab",
+		"type": "context",
+		"stem": "En el menú del día puedes （　　） entre tres primeros y tres segundos.",
+		"choices": [
+			"repartir",
+			"cobrar",
+			"escoger"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"escoger entre\" means to choose between options. The guest does not charge (\"cobrar\") or hand out (\"repartir\") the dishes.",
+			"de": "„escoger entre“ heißt zwischen Möglichkeiten wählen. Der Gast kassiert nicht („cobrar“) und verteilt nicht („repartir“)."
+		},
+		"tests": {
+			"word": {
+				"form": "escoger"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0057",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Nos （　　） mucho ver a Rubén en la boda: nadie sabía que había vuelto de Australia.",
+		"choices": [
+			"aburrió",
+			"sorprendió",
+			"cansó"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Nobody knew he was back, so seeing him was a surprise: \"sorprendió\". \"aburrir\" means to bore.",
+			"de": "Niemand wusste, dass er zurück war; ihn zu sehen war also eine Überraschung: „sorprendió“. „aburrir“ heißt langweilen."
+		},
+		"tests": {
+			"word": {
+				"form": "sorprender"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0058",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Para el gazpacho necesitas una buena （　　） de tomates maduros, al menos un kilo.",
+		"choices": [
+			"edad",
+			"calidad",
+			"cantidad"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"al menos un kilo\" is about how much: \"cantidad\" (quantity). \"calidad\" means quality.",
+			"de": "„al menos un kilo“ betrifft die Menge: „cantidad“. „calidad“ heißt Qualität."
+		},
+		"tests": {
+			"word": {
+				"form": "cantidad"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0059",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Le llamo para （　　） la cita con el dentista del martes 10 de marzo: allí estaré a las cinco.",
+		"choices": [
+			"olvidar",
+			"confirmar",
+			"cancelar"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"allí estaré\" shows the appointment stays: \"confirmar\". Cancelling (\"cancelar\") would mean not going.",
+			"de": "„allí estaré“ zeigt, dass der Termin bleibt: „confirmar“ (bestätigen). „cancelar“ (absagen) hieße, nicht hinzugehen."
+		},
+		"tests": {
+			"word": {
+				"form": "confirmar"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0060",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Por los altavoces de la estación （　　） que el tren a Zaragoza sale con veinte minutos de retraso.",
+		"choices": [
+			"aprenden",
+			"deciden",
+			"anuncian"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Loudspeakers announce information: \"anuncian\". Loudspeakers do not decide anything.",
+			"de": "Lautsprecher geben Informationen bekannt: „anuncian“. Lautsprecher entscheiden nichts („deciden“)."
+		},
+		"tests": {
+			"word": {
+				"form": "anunciar"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0061",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Este año el ayuntamiento va a （　　） el número de autobuses nocturnos porque cada fin de semana van llenos.",
+		"choices": [
+			"aumentar",
+			"olvidar",
+			"reducir"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Full buses mean more are needed: \"aumentar\" (to increase). \"reducir\" means the opposite.",
+			"de": "Volle Busse bedeuten, dass mehr gebraucht werden: „aumentar“ (erhöhen). „reducir“ heißt das Gegenteil."
+		},
+		"tests": {
+			"word": {
+				"form": "aumentar"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0062",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Con la música tan alta no me puedo （　　） en los deberes.",
+		"choices": [
+			"divertir",
+			"tranquilizar",
+			"concentrar"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"concentrarse en\" means to concentrate on something; loud music makes it hard. \"divertirse\" means to have fun.",
+			"de": "„concentrarse en“ heißt sich auf etwas konzentrieren; laute Musik stört dabei. „divertirse“ heißt Spaß haben."
+		},
+		"tests": {
+			"word": {
+				"form": "concentrar"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0063",
+		"section": "vocab",
+		"type": "context",
+		"stem": "En esta calle del centro la （　　） máxima es de 30 kilómetros por hora.",
+		"choices": [
+			"temperatura",
+			"velocidad",
+			"distancia"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"kilómetros por hora\" measures speed: \"velocidad\". A distance (\"distancia\") is given in kilometres only.",
+			"de": "„kilómetros por hora“ misst die Geschwindigkeit: „velocidad“. Eine Entfernung („distancia“) misst man nur in Kilometern."
+		},
+		"tests": {
+			"word": {
+				"form": "velocidad"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0064",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Mi pueblo está a poca （　　） de Pamplona: en coche se tarda un cuarto de hora.",
+		"choices": [
+			"distancia",
+			"calidad",
+			"altura"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"a poca distancia\" means not far away, which the fifteen-minute drive shows. \"altura\" means height.",
+			"de": "„a poca distancia“ heißt nicht weit entfernt, wie die Viertelstunde Fahrt zeigt. „altura“ heißt Höhe."
+		},
+		"tests": {
+			"word": {
+				"form": "distancia"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0065",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Lo siento, ahora mismo no le puedo （　　）; vuelva a llamar después de las cuatro, por favor.",
+		"choices": [
+			"esperar",
+			"atender",
+			"olvidar"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"atender a alguien\" means to deal with a caller or customer. The person is busy now, so the caller should call back.",
+			"de": "„atender a alguien“ heißt sich um einen Anrufer oder Kunden kümmern. Die Person hat gerade keine Zeit, deshalb soll man später anrufen."
+		},
+		"tests": {
+			"word": {
+				"form": "atender"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0066",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Por la nieve, la compañía ha （　　） todos los vuelos de esta tarde a Asturias.",
+		"choices": [
+			"cancelado",
+			"llenado",
+			"reservado"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Because of snow the flights do not take place: \"cancelado\". An airline does not book (\"reservar\") flights for passengers because of snow.",
+			"de": "Wegen des Schnees finden die Flüge nicht statt: „cancelado“ (gestrichen). Wegen Schnee bucht („reservar“) keine Fluglinie Flüge."
+		},
+		"tests": {
+			"word": {
+				"form": "cancelar"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0067",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Después de dos horas de reunión, hicimos un （　　） de quince minutos para tomar un café.",
+		"choices": [
+			"esfuerzo",
+			"descanso",
+			"ruido"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"hacer un descanso\" means to take a break, for example for coffee. \"esfuerzo\" is an effort.",
+			"de": "„hacer un descanso“ heißt eine Pause machen, zum Beispiel für einen Kaffee. „esfuerzo“ ist eine Anstrengung."
+		},
+		"tests": {
+			"word": {
+				"form": "descanso"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0068",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Mi hermana （　　） tres tardes por semana porque en mayo corre la media maratón de Valladolid.",
+		"choices": [
+			"cocina",
+			"entrena",
+			"descansa"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "To prepare for a half marathon you train: \"entrena\". \"descansar\" means to rest.",
+			"de": "Zur Vorbereitung auf einen Halbmarathon trainiert man: „entrena“. „descansar“ heißt sich ausruhen."
+		},
+		"tests": {
+			"word": {
+				"form": "entrenar"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0069",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Íbamos a casarnos en junio, pero hemos tenido que （　　） la boda hasta octubre porque el restaurante está en obras.",
+		"choices": [
+			"adelantar",
+			"organizar",
+			"retrasar"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "June to October is later, so the wedding has been postponed: \"retrasar\". \"adelantar\" means to bring forward.",
+			"de": "Von Juni auf Oktober ist später, die Hochzeit wurde also verschoben: „retrasar“. „adelantar“ heißt vorverlegen."
+		},
+		"tests": {
+			"word": {
+				"form": "retrasar"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0070",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Le dije a la abuela que no tenía hambre, pero ella （　　） en que me comiera otro plato de lentejas.",
+		"choices": [
+			"quedó",
+			"confió",
+			"insistió"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"insistir en que\" means to insist: Grandma did not accept my \"no\". \"quedar en que\" means to agree on something.",
+			"de": "„insistir en que“ heißt darauf bestehen: Oma akzeptierte mein „Nein“ nicht. „quedar en que“ heißt etwas vereinbaren."
+		},
+		"tests": {
+			"word": {
+				"form": "insistir"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0071",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Para hacer la masa de las crepes, （　　） la harina con dos huevos y un poco de leche.",
+		"choices": [
+			"mezcla",
+			"corta",
+			"cuelga"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Flour, eggs and milk are mixed together: \"mezcla\". You cannot cut or hang up flour.",
+			"de": "Mehl, Eier und Milch werden vermischt: „mezcla“. Mehl kann man nicht schneiden oder aufhängen."
+		},
+		"tests": {
+			"word": {
+				"form": "mezclar"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0072",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Hoy hace un día estupendo; vamos a （　　） el sol para dar un paseo por la playa de la Concha.",
+		"choices": [
+			"ahorrar",
+			"desperdiciar",
+			"aprovechar"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"aprovechar\" means to make the most of something, here the sunny day. \"desperdiciar\" means to waste it, the opposite.",
+			"de": "„aprovechar“ heißt etwas nutzen, hier den sonnigen Tag. „desperdiciar“ heißt verschwenden, das Gegenteil."
+		},
+		"tests": {
+			"word": {
+				"form": "aprovechar"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0073",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Después de nadar, Yasmin se （　　） el pelo con la toalla y se fue a casa.",
+		"choices": [
+			"mojó",
+			"secó",
+			"cortó"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "A towel is used to dry: \"se secó el pelo\". \"mojarse\" means to get wet.",
+			"de": "Mit einem Handtuch trocknet man sich ab: „se secó el pelo“. „mojarse“ heißt nass werden."
+		},
+		"tests": {
+			"word": {
+				"form": "secar"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0074",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Perdona que te （　　）, pero tienes una llamada urgente en recepción.",
+		"choices": [
+			"interrumpa",
+			"regale",
+			"enseñe"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"Perdona que te interrumpa\" means \"Sorry to interrupt you\", said before breaking into what someone is doing.",
+			"de": "„Perdona que te interrumpa“ heißt „Entschuldige die Unterbrechung“; so unterbricht man jemanden höflich."
+		},
+		"tests": {
+			"word": {
+				"form": "interrumpir"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0075",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Como arquitecta, Lorena （　　） casas de madera: hace los planos y luego una empresa las construye.",
+		"choices": [
+			"limpia",
+			"alquila",
+			"diseña"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Making the plans of a house is designing it: \"diseña\". The building company does the rest.",
+			"de": "Die Pläne eines Hauses zu machen heißt es zu entwerfen: „diseña“. Den Rest macht die Baufirma."
+		},
+		"tests": {
+			"word": {
+				"form": "diseñar"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0076",
+		"section": "vocab",
+		"type": "context",
+		"stem": "No encuentro las llaves. ¿Las has buscado en el （　　） del abrigo?",
+		"choices": [
+			"bolsillo",
+			"cinturón",
+			"cuello"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Keys are kept in a coat pocket: \"bolsillo\". A belt (\"cinturón\") or collar (\"cuello\") cannot hold keys.",
+			"de": "Schlüssel steckt man in die Manteltasche: „bolsillo“. In einem Gürtel („cinturón“) oder Kragen („cuello“) haben sie keinen Platz."
+		},
+		"tests": {
+			"word": {
+				"form": "bolsillo"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0077",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Aprobar el examen de inglés le costó mucho （　　）: estudió dos horas al día durante un año.",
+		"choices": [
+			"ruido",
+			"esfuerzo",
+			"olor"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Studying two hours a day for a year takes effort: \"costar esfuerzo\". The other nouns make no sense here.",
+			"de": "Ein Jahr lang zwei Stunden täglich zu lernen kostet Mühe: „costar esfuerzo“. Die anderen Nomen ergeben hier keinen Sinn."
+		},
+		"tests": {
+			"word": {
+				"form": "esfuerzo"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0078",
+		"section": "vocab",
+		"type": "context",
+		"stem": "¡Qué （　　） que no puedas venir a la paella del domingo! Te vamos a echar de menos.",
+		"choices": [
+			"lástima",
+			"suerte",
+			"alegría"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"¡Qué lástima!\" means \"What a pity!\": we will miss you. \"suerte\" (luck) and \"alegría\" (joy) are positive.",
+			"de": "„¡Qué lástima!“ heißt „Wie schade!“: Wir werden dich vermissen. „suerte“ (Glück) und „alegría“ (Freude) sind positiv."
+		},
+		"tests": {
+			"word": {
+				"form": "lástima"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0079",
+		"section": "vocab",
+		"type": "context",
+		"stem": "En Santiago es difícil encontrar （　　） barato en julio: los hoteles y los albergues están llenos.",
+		"choices": [
+			"horario",
+			"equipaje",
+			"alojamiento"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"alojamiento\" is a place to stay, like hotels and hostels. \"equipaje\" is luggage.",
+			"de": "„alojamiento“ ist eine Unterkunft wie Hotels und Herbergen. „equipaje“ ist Gepäck."
+		},
+		"tests": {
+			"word": {
+				"form": "alojamiento"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0080",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Me ha tocado un viaje a Menorca en un sorteo del supermercado. ¡Qué （　　） soy!",
+		"choices": [
+			"cansado",
+			"afortunado",
+			"celoso"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Winning a trip means being lucky: \"afortunado\". \"celoso\" means jealous.",
+			"de": "Wer eine Reise gewinnt, hat Glück: „afortunado“. „celoso“ heißt eifersüchtig."
+		},
+		"tests": {
+			"word": {
+				"form": "afortunado"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0081",
+		"section": "vocab",
+		"type": "context",
+		"stem": "La película tenía muy buenas críticas, pero a mí me （　　） un poco: desde el principio se sabía cómo iba a terminar.",
+		"choices": [
+			"decepcionó",
+			"sorprendió",
+			"encantó"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"pero\" and the predictable ending show the film was disappointing: \"decepcionó\". \"encantó\" (loved it) is the opposite.",
+			"de": "„pero“ und das vorhersehbare Ende zeigen, dass der Film enttäuschend war: „decepcionó“. „encantó“ (hat begeistert) ist das Gegenteil."
+		},
+		"tests": {
+			"word": {
+				"form": "decepcionar"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0082",
+		"section": "vocab",
+		"type": "context",
+		"stem": "¡Qué （　　） tan rico sale de la panadería de la esquina por las mañanas!",
+		"choices": [
+			"color",
+			"olor",
+			"sabor"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "What comes out of a bakery and reaches you in the street is a smell: \"olor\". A taste (\"sabor\") does not come out of a shop.",
+			"de": "Was aus einer Bäckerei auf die Straße dringt, ist ein Geruch: „olor“. Ein Geschmack („sabor“) kommt nicht aus einem Laden."
+		},
+		"tests": {
+			"word": {
+				"form": "olor"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0083",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Siempre pone la misma （　　） para no venir al gimnasio: que le duele la rodilla.",
+		"choices": [
+			"excusa",
+			"receta",
+			"pregunta"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"poner una excusa\" means to give an excuse, a reason for not doing something. \"receta\" is a recipe or prescription.",
+			"de": "„poner una excusa“ heißt eine Ausrede vorbringen, einen Grund, etwas nicht zu tun. „receta“ ist ein Rezept."
+		},
+		"tests": {
+			"word": {
+				"form": "excusa"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0084",
+		"section": "vocab",
+		"type": "context",
+		"stem": "El médico le ha dicho a Fermín que tiene que （　　） la sal y comer más verdura.",
+		"choices": [
+			"reducir",
+			"probar",
+			"aumentar"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "A doctor tells you to eat less salt: \"reducir\" (to reduce). \"aumentar\" would mean more salt.",
+			"de": "Ein Arzt rät, weniger Salz zu essen: „reducir“ (verringern). „aumentar“ hieße mehr Salz."
+		},
+		"tests": {
+			"word": {
+				"form": "reducir"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0085",
+		"section": "vocab",
+		"type": "context",
+		"stem": "He （　　） sin querer todas las fotos del viaje a Cádiz. ¿Se pueden recuperar?",
+		"choices": [
+			"enviado",
+			"guardado",
+			"borrado"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "You only need to get photos back if they were deleted: \"borrado\". Saved photos (\"guardado\") are not lost.",
+			"de": "Fotos muss man nur wiederherstellen, wenn sie gelöscht wurden: „borrado“. Gespeicherte Fotos („guardado“) sind nicht verloren."
+		},
+		"tests": {
+			"word": {
+				"form": "borrar"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0086",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Esta aplicación es muy （　　）: te dice cuándo llega el próximo autobús.",
+		"choices": [
+			"cara",
+			"útil",
+			"lenta"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "An app that tells you when the bus comes is useful: \"útil\". \"cara\" (expensive) and \"lenta\" (slow) are not explained by that.",
+			"de": "Eine App, die sagt, wann der Bus kommt, ist nützlich: „útil“. „cara“ (teuer) und „lenta“ (langsam) passen nicht zur Begründung."
+		},
+		"tests": {
+			"word": {
+				"form": "útil"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0087",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Este verano Jon y sus hijos pasaron una semana en una （　　） de Cantabria y aprendieron a dar de comer a las vacas.",
+		"choices": [
+			"librería",
+			"granja",
+			"fábrica"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Cows are kept on a farm: \"granja\". A factory (\"fábrica\") or bookshop (\"librería\") has no cows.",
+			"de": "Kühe gibt es auf einem Bauernhof: „granja“. In einer Fabrik („fábrica“) oder Buchhandlung („librería“) gibt es keine Kühe."
+		},
+		"tests": {
+			"word": {
+				"form": "granja"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0088",
+		"section": "vocab",
+		"type": "context",
+		"stem": "El monólogo era tan divertido que el público se moría de （　　）.",
+		"choices": [
+			"risa",
+			"hambre",
+			"miedo"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"morirse de risa\" means to laugh a lot, which fits a funny show. \"morirse de miedo\" means to be very scared.",
+			"de": "„morirse de risa“ heißt sich totlachen, das passt zu einer lustigen Show. „morirse de miedo“ heißt große Angst haben."
+		},
+		"tests": {
+			"word": {
+				"form": "risa"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0089",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Estos zapatos son bonitos, pero muy （　　）: me duelen los pies después de una hora.",
+		"choices": [
+			"incómodos",
+			"baratos",
+			"elegantes"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Shoes that hurt your feet are uncomfortable: \"incómodos\". \"pero\" also needs something negative, not \"baratos\" or \"elegantes\".",
+			"de": "Schuhe, die an den Füßen wehtun, sind unbequem: „incómodos“. „pero“ verlangt etwas Negatives, nicht „baratos“ oder „elegantes“."
+		},
+		"tests": {
+			"word": {
+				"form": "incómodo"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0090",
+		"section": "vocab",
+		"type": "context",
+		"stem": "El coro de Mónica （　　） todos los jueves por la tarde para el concierto de Navidad.",
+		"choices": [
+			"gana",
+			"descansa",
+			"ensaya"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Before a concert a choir rehearses: \"ensaya\". \"descansar\" means to rest, \"ganar\" to win.",
+			"de": "Vor einem Konzert probt ein Chor: „ensaya“. „descansar“ heißt sich ausruhen, „ganar“ gewinnen."
+		},
+		"tests": {
+			"word": {
+				"form": "ensayar"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0091",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Mañana a las siete hay una （　　） gratuita en la biblioteca sobre cómo ahorrar energía en casa.",
+		"choices": [
+			"factura",
+			"charla",
+			"multa"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "A free event about a topic in a library is a talk: \"charla\". A fine (\"multa\") or bill (\"factura\") is not free.",
+			"de": "Eine kostenlose Veranstaltung zu einem Thema in der Bibliothek ist ein Vortrag: „charla“. Ein Bußgeld („multa“) oder eine Rechnung („factura“) ist nie kostenlos."
+		},
+		"tests": {
+			"word": {
+				"form": "charla"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0092",
+		"section": "vocab",
+		"type": "context",
+		"stem": "No entiendo bien tu mensaje. ¿Me lo puedes （　　）? ¿Quedamos a las seis o a las siete?",
+		"choices": [
+			"aclarar",
+			"borrar",
+			"prestar"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"aclarar\" means to make clear: the message is not clear. Deleting (\"borrar\") it would not help.",
+			"de": "„aclarar“ heißt klarstellen: Die Nachricht ist unklar. Sie zu löschen („borrar“) hilft nicht."
+		},
+		"tests": {
+			"word": {
+				"form": "aclarar"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0093",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Hice demasiada sopa, así que he （　　） la mitad para la semana que viene.",
+		"choices": [
+			"tirado",
+			"congelado",
+			"calentado"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "To keep soup for next week you freeze it: \"congelado\". \"tirado\" (thrown away) does not fit \"para la semana que viene\".",
+			"de": "Um Suppe für nächste Woche aufzuheben, friert man sie ein: „congelado“. „tirado“ (weggeworfen) passt nicht zu „para la semana que viene“."
+		},
+		"tests": {
+			"word": {
+				"form": "congelar"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0094",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Para estudiar un año en Italia, Darío tiene que （　　） una beca antes del 31 de enero.",
+		"choices": [
+			"solicitar",
+			"prestar",
+			"pagar"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"solicitar una beca\" means to apply for a grant, which has a deadline. A student does not lend or pay a grant.",
+			"de": "„solicitar una beca“ heißt sich um ein Stipendium bewerben, mit Frist. Ein Student verleiht oder bezahlt kein Stipendium."
+		},
+		"tests": {
+			"word": {
+				"form": "solicitar"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0095",
+		"section": "vocab",
+		"type": "context",
+		"stem": "A Elena le da （　　） hablar en público; siempre se pone roja.",
+		"choices": [
+			"sueño",
+			"hambre",
+			"vergüenza"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "People go red when they are embarrassed: \"le da vergüenza\". Hunger or tiredness does not make you blush.",
+			"de": "Man wird rot, wenn man sich schämt: „le da vergüenza“. Hunger oder Müdigkeit machen nicht rot."
+		},
+		"tests": {
+			"word": {
+				"form": "vergüenza"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0096",
+		"section": "vocab",
+		"type": "context",
+		"stem": "La entrada al jardín botánico es （　　） los domingos por la tarde; no hay que pagar nada.",
+		"choices": [
+			"barata",
+			"gratis",
+			"cara"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"no hay que pagar nada\" means it costs nothing: \"gratis\". Even a cheap ticket (\"barata\") costs something.",
+			"de": "„no hay que pagar nada“ heißt, es kostet nichts: „gratis“. Auch eine billige Karte („barata“) kostet etwas."
+		},
+		"tests": {
+			"word": {
+				"form": "gratis"
+			}
+		}
+	}
+]

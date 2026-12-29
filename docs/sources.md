@@ -233,7 +233,7 @@ unverified facts marked unverified) must stay the same in both places.
   `AUTHORING.md`). It follows the kinds of questions of the TOPIK II reading paper; no question, text or instruction is
   taken from a TOPIK paper, a preparation book or other published material. Not an official TOPIK exam: scores are
   estimates. Written by an AI model and checked by AI agents acting as native-speaker teachers and as test takers:
-  blind solvers matched the key on every question. Version 0.1 holds 250 questions, about five full exams. It **has
+  blind solvers matched the key on every question. Version 1.0 holds 800 questions, about sixteen full exams. It **has
   not been reviewed by a native speaker**.
 - **Chinese practice exam (≈ HSK 6)** (`zh-exam-hsk6`, type `exam`; bundled): practice-exam questions for the
   reading part of level 6 of the new HSK (HSK 3.0, #659; cloze texts, sentences to put into a text and long texts), and the exam's layout (`paper.json`),
@@ -300,6 +300,26 @@ unverified facts marked unverified) must stay the same in both places.
   the Instituto Cervantes (DELE, SIELE) or any other exam provider. Not an official exam: scores are estimates. Written by an AI model and checked by
   AI agents acting as native-speaker teachers and as blind test takers, in three review rounds. Version 1.0 holds
   481 questions, about 16 full exams. It **has not been reviewed by a native speaker**.
+- **Spanish practice exam (≈ B1)** (`es-exam-b1`, type `exam`; bundled): practice-exam questions for Spanish at about
+  CEFR level B1 in the Spanish of Spain (#659; words and grammar in sentences and a short text, short messages, notices matched to
+  situations, a longer text and an article; explanations in English and German), and the exam's layout (`paper.json`), **written for qinqin
+  by the project and released under CC BY-SA 4.0** (credit: "qinqin contributors, CC BY-SA 4.0",
+  https://github.com/Elaktrato/qinqin; `plugins/data/es-exam-b1`, with `LICENSE`, `ATTRIBUTION.md` and `AUTHORING.md`). It
+  follows the kinds of tasks of the DELE and other common B1 Spanish exams; no question, text or instruction is taken from
+  an exam paper, a model test, a preparation book or other published material, and the pack is not connected with
+  the Instituto Cervantes (DELE, SIELE) or any other exam provider. Not an official exam: scores are estimates. Written by an AI model and checked by
+  AI agents acting as native-speaker teachers and as blind test takers, in three review rounds. Version 1.0 holds
+  560 questions, about 16 full exams. It **has not been reviewed by a native speaker**.
+- **Spanish practice exam (≈ B2)** (`es-exam-b2`, type `exam`; bundled): practice-exam questions for Spanish at about
+  CEFR level B2 in the Spanish of Spain (#659; words and grammar in sentences and a short text, short messages, notices matched to
+  situations, a longer text and an article; explanations in English and German), and the exam's layout (`paper.json`), **written for qinqin
+  by the project and released under CC BY-SA 4.0** (credit: "qinqin contributors, CC BY-SA 4.0",
+  https://github.com/Elaktrato/qinqin; `plugins/data/es-exam-b2`, with `LICENSE`, `ATTRIBUTION.md` and `AUTHORING.md`). It
+  follows the kinds of tasks of the DELE and other common B2 Spanish exams; no question, text or instruction is taken from
+  an exam paper, a model test, a preparation book or other published material, and the pack is not connected with
+  the Instituto Cervantes (DELE, SIELE) or any other exam provider. Not an official exam: scores are estimates. Written by an AI model and checked by
+  AI agents acting as native-speaker teachers and as blind test takers, in three review rounds. Version 1.0 holds
+  560 questions, about 16 full exams. It **has not been reviewed by a native speaker**.
 - **French practice exam (≈ A1)** (`fr-exam-a1`, type `exam`; bundled): practice-exam questions for French at about
   CEFR level A1 in the French of France (#659; words and grammar in sentences and a short text, short messages, notices matched to
   situations and a longer text; explanations in English and German), and the exam's layout (`paper.json`), **written for qinqin
@@ -320,6 +340,26 @@ unverified facts marked unverified) must stay the same in both places.
   France Éducation international (DELF, DALF, TCF) or any other exam provider. Not an official exam: scores are estimates. Written by an AI model and checked by
   AI agents acting as native-speaker teachers and as blind test takers, in three review rounds. Version 1.0 holds
   480 questions, about 16 full exams. It **has not been reviewed by a native speaker**.
+- **French practice exam (≈ B1)** (`fr-exam-b1`, type `exam`; bundled): practice-exam questions for French at about
+  CEFR level B1 in the French of France (#659; words and grammar in sentences and a short text, short messages, notices matched to
+  situations, a longer text and an article; explanations in English and German), and the exam's layout (`paper.json`), **written for qinqin
+  by the project and released under CC BY-SA 4.0** (credit: "qinqin contributors, CC BY-SA 4.0",
+  https://github.com/Elaktrato/qinqin; `plugins/data/fr-exam-b1`, with `LICENSE`, `ATTRIBUTION.md` and `AUTHORING.md`). It
+  follows the kinds of tasks of the DELF and other common B1 French exams; no question, text or instruction is taken from
+  an exam paper, a model test, a preparation book or other published material, and the pack is not connected with
+  France Éducation international (DELF, DALF, TCF) or any other exam provider. Not an official exam: scores are estimates. Written by an AI model and checked by
+  AI agents acting as native-speaker teachers and as blind test takers, in three review rounds. Version 1.0 holds
+  562 questions, about 16 full exams. It **has not been reviewed by a native speaker**.
+- **French practice exam (≈ B2)** (`fr-exam-b2`, type `exam`; bundled): practice-exam questions for French at about
+  CEFR level B2 in the French of France (#659; words and grammar in sentences and a short text, short messages, notices matched to
+  situations, a longer text and an article; explanations in English and German), and the exam's layout (`paper.json`), **written for qinqin
+  by the project and released under CC BY-SA 4.0** (credit: "qinqin contributors, CC BY-SA 4.0",
+  https://github.com/Elaktrato/qinqin; `plugins/data/fr-exam-b2`, with `LICENSE`, `ATTRIBUTION.md` and `AUTHORING.md`). It
+  follows the kinds of tasks of the DELF and other common B2 French exams; no question, text or instruction is taken from
+  an exam paper, a model test, a preparation book or other published material, and the pack is not connected with
+  France Éducation international (DELF, DALF, TCF) or any other exam provider. Not an official exam: scores are estimates. Written by an AI model and checked by
+  AI agents acting as native-speaker teachers and as blind test takers, in three review rounds. Version 1.0 holds
+  560 questions, about 16 full exams. It **has not been reviewed by a native speaker**.
 - **Italian practice exam (≈ A1)** (`it-exam-a1`, type `exam`; bundled): practice-exam questions for Italian at about
   CEFR level A1 in standard Italian (#659; words and grammar in sentences and a short text, short messages, notices matched to
   situations and a longer text; explanations in English and German), and the exam's layout (`paper.json`), **written for qinqin
@@ -340,6 +380,26 @@ unverified facts marked unverified) must stay the same in both places.
   the Università per Stranieri di Perugia (CELI), the Università per Stranieri di Siena (CILS), the Società Dante Alighieri (PLIDA) or any other exam provider. Not an official exam: scores are estimates. Written by an AI model and checked by
   AI agents acting as native-speaker teachers and as blind test takers, in three review rounds. Version 1.0 holds
   480 questions, about 16 full exams. It **has not been reviewed by a native speaker**.
+- **Italian practice exam (≈ B1)** (`it-exam-b1`, type `exam`; bundled): practice-exam questions for Italian at about
+  CEFR level B1 in standard Italian (#659; words and grammar in sentences and a short text, short messages, notices matched to
+  situations, a longer text and an article; explanations in English and German), and the exam's layout (`paper.json`), **written for qinqin
+  by the project and released under CC BY-SA 4.0** (credit: "qinqin contributors, CC BY-SA 4.0",
+  https://github.com/Elaktrato/qinqin; `plugins/data/it-exam-b1`, with `LICENSE`, `ATTRIBUTION.md` and `AUTHORING.md`). It
+  follows the kinds of tasks of the CELI and other common B1 Italian exams; no question, text or instruction is taken from
+  an exam paper, a model test, a preparation book or other published material, and the pack is not connected with
+  the Università per Stranieri di Perugia (CELI), the Università per Stranieri di Siena (CILS), the Società Dante Alighieri (PLIDA) or any other exam provider. Not an official exam: scores are estimates. Written by an AI model and checked by
+  AI agents acting as native-speaker teachers and as blind test takers, in three review rounds. Version 1.0 holds
+  560 questions, about 16 full exams. It **has not been reviewed by a native speaker**.
+- **Italian practice exam (≈ B2)** (`it-exam-b2`, type `exam`; bundled): practice-exam questions for Italian at about
+  CEFR level B2 in standard Italian (#659; words and grammar in sentences and a short text, short messages, notices matched to
+  situations, a longer text and an article; explanations in English and German), and the exam's layout (`paper.json`), **written for qinqin
+  by the project and released under CC BY-SA 4.0** (credit: "qinqin contributors, CC BY-SA 4.0",
+  https://github.com/Elaktrato/qinqin; `plugins/data/it-exam-b2`, with `LICENSE`, `ATTRIBUTION.md` and `AUTHORING.md`). It
+  follows the kinds of tasks of the CELI and other common B2 Italian exams; no question, text or instruction is taken from
+  an exam paper, a model test, a preparation book or other published material, and the pack is not connected with
+  the Università per Stranieri di Perugia (CELI), the Università per Stranieri di Siena (CILS), the Società Dante Alighieri (PLIDA) or any other exam provider. Not an official exam: scores are estimates. Written by an AI model and checked by
+  AI agents acting as native-speaker teachers and as blind test takers, in three review rounds. Version 1.0 holds
+  560 questions, about 16 full exams. It **has not been reviewed by a native speaker**.
 - **English practice exam (≈ A1)** (`en-exam-a1`, type `exam`; bundled): practice-exam questions for English at about
   CEFR level A1 in British English (#659; words and grammar in sentences and a short text, short messages, notices matched to
   situations and a longer text; explanations in English, German and Croatian), and the exam's layout (`paper.json`), **written for qinqin
@@ -360,6 +420,26 @@ unverified facts marked unverified) must stay the same in both places.
   Cambridge University Press & Assessment, IELTS, Trinity College London or any other exam provider. Not an official exam: scores are estimates. Written by an AI model and checked by
   AI agents acting as native-speaker teachers and as blind test takers, in three review rounds. Version 1.0 holds
   480 questions, about 16 full exams. It **has not been reviewed by a native speaker**.
+- **English practice exam (≈ B1)** (`en-exam-b1`, type `exam`; bundled): practice-exam questions for English at about
+  CEFR level B1 in British English (#659; words and grammar in sentences and a short text, short messages, notices matched to
+  situations, a longer text and an article; explanations in English, German and Croatian), and the exam's layout (`paper.json`), **written for qinqin
+  by the project and released under CC BY-SA 4.0** (credit: "qinqin contributors, CC BY-SA 4.0",
+  https://github.com/Elaktrato/qinqin; `plugins/data/en-exam-b1`, with `LICENSE`, `ATTRIBUTION.md` and `AUTHORING.md`). It
+  follows the kinds of tasks of the Cambridge English exams and other common B1 English exams; no question, text or instruction is taken from
+  an exam paper, a model test, a preparation book or other published material, and the pack is not connected with
+  Cambridge University Press & Assessment, IELTS, Trinity College London or any other exam provider. Not an official exam: scores are estimates. Written by an AI model and checked by
+  AI agents acting as native-speaker teachers and as blind test takers, in three review rounds. Version 1.0 holds
+  560 questions, about 16 full exams. It **has not been reviewed by a native speaker**.
+- **English practice exam (≈ B2)** (`en-exam-b2`, type `exam`; bundled): practice-exam questions for English at about
+  CEFR level B2 in British English (#659; words and grammar in sentences and a short text, short messages, notices matched to
+  situations, a longer text and an article; explanations in English, German and Croatian), and the exam's layout (`paper.json`), **written for qinqin
+  by the project and released under CC BY-SA 4.0** (credit: "qinqin contributors, CC BY-SA 4.0",
+  https://github.com/Elaktrato/qinqin; `plugins/data/en-exam-b2`, with `LICENSE`, `ATTRIBUTION.md` and `AUTHORING.md`). It
+  follows the kinds of tasks of the Cambridge English exams and other common B2 English exams; no question, text or instruction is taken from
+  an exam paper, a model test, a preparation book or other published material, and the pack is not connected with
+  Cambridge University Press & Assessment, IELTS, Trinity College London or any other exam provider. Not an official exam: scores are estimates. Written by an AI model and checked by
+  AI agents acting as native-speaker teachers and as blind test takers, in three review rounds. Version 1.0 holds
+  560 questions, about 16 full exams. It **has not been reviewed by a native speaker**.
 - **Russian practice exam (≈ A1)** (`ru-exam-a1`, type `exam`; bundled): practice-exam questions for Russian at about
   CEFR level A1 in standard Russian (#659; words and grammar in sentences and a short text, short messages, notices matched to
   situations and a longer text; explanations in English and German), and the exam's layout (`paper.json`), **written for qinqin
@@ -380,6 +460,26 @@ unverified facts marked unverified) must stay the same in both places.
   the TORFL (ТРКИ) testing centres or any other exam provider. Not an official exam: scores are estimates. Written by an AI model and checked by
   AI agents acting as native-speaker teachers and as blind test takers, in three review rounds. Version 1.0 holds
   483 questions, about 16 full exams. It **has not been reviewed by a native speaker**.
+- **Russian practice exam (≈ B1)** (`ru-exam-b1`, type `exam`; bundled): practice-exam questions for Russian at about
+  CEFR level B1 in standard Russian (#659; words and grammar in sentences and a short text, short messages, notices matched to
+  situations, a longer text and an article; explanations in English and German), and the exam's layout (`paper.json`), **written for qinqin
+  by the project and released under CC BY-SA 4.0** (credit: "qinqin contributors, CC BY-SA 4.0",
+  https://github.com/Elaktrato/qinqin; `plugins/data/ru-exam-b1`, with `LICENSE`, `ATTRIBUTION.md` and `AUTHORING.md`). It
+  follows the kinds of tasks of the TORFL (ТРКИ) and other common B1 Russian exams; no question, text or instruction is taken from
+  an exam paper, a model test, a preparation book or other published material, and the pack is not connected with
+  the TORFL (ТРКИ) testing centres or any other exam provider. Not an official exam: scores are estimates. Written by an AI model and checked by
+  AI agents acting as native-speaker teachers and as blind test takers, in three review rounds. Version 1.0 holds
+  560 questions, about 16 full exams. It **has not been reviewed by a native speaker**.
+- **Russian practice exam (≈ B2)** (`ru-exam-b2`, type `exam`; bundled): practice-exam questions for Russian at about
+  CEFR level B2 in standard Russian (#659; words and grammar in sentences and a short text, short messages, notices matched to
+  situations, a longer text and an article; explanations in English and German), and the exam's layout (`paper.json`), **written for qinqin
+  by the project and released under CC BY-SA 4.0** (credit: "qinqin contributors, CC BY-SA 4.0",
+  https://github.com/Elaktrato/qinqin; `plugins/data/ru-exam-b2`, with `LICENSE`, `ATTRIBUTION.md` and `AUTHORING.md`). It
+  follows the kinds of tasks of the TORFL (ТРКИ) and other common B2 Russian exams; no question, text or instruction is taken from
+  an exam paper, a model test, a preparation book or other published material, and the pack is not connected with
+  the TORFL (ТРКИ) testing centres or any other exam provider. Not an official exam: scores are estimates. Written by an AI model and checked by
+  AI agents acting as native-speaker teachers and as blind test takers, in three review rounds. Version 1.0 holds
+  560 questions, about 16 full exams. It **has not been reviewed by a native speaker**.
 - **Njemačka gramatika na hrvatskom (≈ A1–B2)** (`de-grammar-hr`, type `grammar`; bundled): German grammar
   lessons explained in Croatian, for Croatian speakers, in four levels (≈ A1 to B2), each grammar point taught with
   4–8 example sentences, Croatian translations and exercise answers, **written for qinqin by an AI model (Claude,
@@ -1676,6 +1776,8 @@ never pinned.
 | **Russian theme decks** (`ru-decks`) | project | Eight project-chosen decks of `ru-words` entries by key (survival words, numbers, family, food and drink, verbs of motion, 100 common aspect pairs, false friends for German and for English speakers), a `decks` pack (`plugins/data/ru-decks`, built from `server/tools/russianpacks/theme-decks.json`; not a levels pack, ruling R17.1); their stress and meanings are shown from `ru-words` and the meaning packs, whose glosses for these words the review corrected in `gloss-overrides.tsv` | CC BY-SA 4.0 (qinqin contributors; the selection, titles and notes) | written for qinqin; reviewed by agents acting as native-speaker teachers and native German and English speakers, not yet by a person | R17 #726 |
 | **Russian practice exam (≈ A1)** (`ru-exam-a1`, committed in `plugins/data/ru-exam-a1`) | project | Practice-exam questions at about CEFR A1 in the style of the TORFL (ТРКИ), in standard Russian: vocabulary and grammar in sentences and a short text, and reading (short messages, notices matched to situations, a longer text); 480 questions, about 16 full exams, explanations in English and German. Written by an AI model for qinqin and checked by agents acting as native-speaker teachers and blind test takers, not yet by a person; none taken from an exam paper or book, not connected with any exam provider, scores are estimates (`ATTRIBUTION.md`, `AUTHORING.md`) | CC BY-SA 4.0 (qinqin contributors) | written for qinqin | practice exams (#659) |
 | **Russian practice exam (≈ A2)** (`ru-exam-a2`, committed in `plugins/data/ru-exam-a2`) | project | Practice-exam questions at about CEFR A2 in the style of the TORFL (ТРКИ), in standard Russian: vocabulary and grammar in sentences and a short text, and reading (short messages, notices matched to situations, a longer text); 483 questions, about 16 full exams, explanations in English and German. Written by an AI model for qinqin and checked by agents acting as native-speaker teachers and blind test takers, not yet by a person; none taken from an exam paper or book, not connected with any exam provider, scores are estimates (`ATTRIBUTION.md`, `AUTHORING.md`) | CC BY-SA 4.0 (qinqin contributors) | written for qinqin | practice exams (#659) |
+| **Russian practice exam (≈ B1)** (`ru-exam-b1`, committed in `plugins/data/ru-exam-b1`) | project | Practice-exam questions at about CEFR B1 in the style of the TORFL (ТРКИ), in standard Russian: vocabulary and grammar in sentences and a short text, and reading (short messages, notices matched to situations, a longer text and an article); 560 questions, about 16 full exams, explanations in English and German. Written by an AI model for qinqin and checked by agents acting as native-speaker teachers and blind test takers, not yet by a person; none taken from an exam paper or book, not connected with any exam provider, scores are estimates (`ATTRIBUTION.md`, `AUTHORING.md`) | CC BY-SA 4.0 (qinqin contributors) | written for qinqin | practice exams (#659) |
+| **Russian practice exam (≈ B2)** (`ru-exam-b2`, committed in `plugins/data/ru-exam-b2`) | project | Practice-exam questions at about CEFR B2 in the style of the TORFL (ТРКИ), in standard Russian: vocabulary and grammar in sentences and a short text, and reading (short messages, notices matched to situations, a longer text and an article); 560 questions, about 16 full exams, explanations in English and German. Written by an AI model for qinqin and checked by agents acting as native-speaker teachers and blind test takers, not yet by a person; none taken from an exam paper or book, not connected with any exam provider, scores are estimates (`ATTRIBUTION.md`, `AUTHORING.md`) | CC BY-SA 4.0 (qinqin contributors) | written for qinqin | practice exams (#659) |
 | **Lingua Libre recordings** (`commons-audio-ru`) | local-only | Word recordings for `ru-words`, each file's licence checked; never in git or a release | per file (as Commons states each) | `lingualibre.org`, `commons.wikimedia.org` | R18 #727 |
 
 The project-written content outside packs (the Cyrillic trainer data and the Russian Starter set) is CC BY-SA 4.0 under
@@ -2192,7 +2294,7 @@ pinned.
 | **Korean phrasebook** (`ko-phrasebook`, committed in `plugins/data/ko-phrasebook`) | project | About 300 travel phrases in 14 situations for the Phrasebook page, each with its English and German translation, from the travel course's phrases and new ones; written by an AI model, reviewed by agents acting as native-speaker teachers, not yet by a person | CC BY-SA 4.0 (qinqin contributors) | written for qinqin | phrasebook (bundled) |
 | **Korean theme decks** (`ko-decks`, committed in `plugins/data/ko-decks`) | project | Eight ready-made decks of `ko-words` entries by key (`krdict:<id>`, so homographs stay apart): survival words and phrases, numbers and counters, family and forms of address, food and the restaurant, 57 irregular verbs, particles, loanwords and Konglish, false friends for English and German speakers (404 words); titles and notes in English and German; pronunciation and meanings come from the installed krdict packs (the deck words whose English equivalent is only a romanization, or misled, get a meaning in `server/tools/koreanpacks/overrides.tsv`). Drafted by an AI model, then **reviewed by agents acting as native-speaker teachers, not yet by a person** (`REVIEW.md`) | CC BY-SA 4.0 (qinqin contributors) | written for qinqin from `server/tools/koreanpacks/theme-decks.json`; `go run ./tools/koreanpacks decks --words <build>/ko-words` checks every key | K17 |
 | **Korean practice exam (≈ TOPIK I)** (`ko-exam-topik1`, committed in `plugins/data/ko-exam-topik1`) | project | Practice-exam questions in the style of the reading part of TOPIK I (levels 1–2): 640 questions, about sixteen full exams, written by an AI model for qinqin and checked by agents acting as native-speaker teachers and blind test takers, not yet by a person; none taken from a TOPIK paper or book (`ATTRIBUTION.md`, `AUTHORING.md`) | CC BY-SA 4.0 (qinqin contributors) | written for qinqin | #659 |
-| **Korean practice exam (≈ TOPIK II)** (`ko-exam-topik2`, committed in `plugins/data/ko-exam-topik2`) | project | Practice-exam questions in the style of the reading part of TOPIK II (levels 3–6): 250 questions, about five full exams, written by an AI model for qinqin and checked by agents acting as native-speaker teachers and blind test takers, not yet by a person; none taken from a TOPIK paper or book (`ATTRIBUTION.md`, `AUTHORING.md`) | CC BY-SA 4.0 (qinqin contributors) | written for qinqin | #659 |
+| **Korean practice exam (≈ TOPIK II)** (`ko-exam-topik2`, committed in `plugins/data/ko-exam-topik2`) | project | Practice-exam questions in the style of the reading part of TOPIK II (levels 3–6): 800 questions, about sixteen full exams, written by an AI model for qinqin and checked by agents acting as native-speaker teachers and blind test takers, not yet by a person; none taken from a TOPIK paper or book (`ATTRIBUTION.md`, `AUTHORING.md`) | CC BY-SA 4.0 (qinqin contributors) | written for qinqin | #659 |
 | **Korean recordings** (`commons-audio-ko`) | local-only | Recordings of Korean words | per file | Lingua Libre on Wikimedia Commons; local-only, never in git or a release | — |
 | **Korean sayings** (`ko-sayings`) | language-only (`-`) | Proverbs and idioms with their meanings, what they say word for word, examples and origin, for the Sayings page and the entry page | CC BY-SA 4.0 (Wiktionary contributors) | kaikki.org's extract of English Wiktionary (`server/tools/sayingpacks`, the `saying-packs` workflow; pinned, `data-2026-12-25`) | sayings |
 | **Korean words that go together** (`ko-collocations`) | language-only (`-`) | Words that go together: typical two- to four-word phrases of a word with its partner, for the entry page and the collocation drill | CC BY-SA 4.0, adapted from CC BY-SA 2.0 KR (NIKL) | the Basic Korean Dictionary's phrase examples (NIKL) (`server/tools/collocationpacks`, the `collocation-packs` workflow; pinned, `data-2026-12-29`) | collocations |
@@ -2315,6 +2417,8 @@ kept)
 | `es-phrasebook` | about 300 travel phrases in 14 situations for the Phrasebook page (bundled: `plugins/data/es-phrasebook`), each with its English and German translation, from the travel course's phrases and new ones; written for qinqin, reviewed by agents acting as native-speaker teachers of the Spanish of Spain, not yet by a person | CC BY-SA 4.0 (qinqin contributors) | written for qinqin |
 | `es-exam-a1` | practice-exam questions at about CEFR A1 in the style of the DELE, in the Spanish of Spain: vocabulary and grammar in sentences and a short text, and reading (short messages, notices matched to situations, a longer text); 480 questions, about 16 full exams, explanations in English and German. Written by an AI model for qinqin and checked by agents acting as native-speaker teachers and blind test takers, not yet by a person; none taken from an exam paper or book, not connected with any exam provider, scores are estimates (`ATTRIBUTION.md`, `AUTHORING.md`) (bundled: `plugins/data/es-exam-a1`) | CC BY-SA 4.0 (qinqin contributors) | written for qinqin; `node scripts/build-exam-pack.mjs --pack plugins/data/es-exam-a1` |
 | `es-exam-a2` | practice-exam questions at about CEFR A2 in the style of the DELE, in the Spanish of Spain: vocabulary and grammar in sentences and a short text, and reading (short messages, notices matched to situations, a longer text); 481 questions, about 16 full exams, explanations in English and German. Written by an AI model for qinqin and checked by agents acting as native-speaker teachers and blind test takers, not yet by a person; none taken from an exam paper or book, not connected with any exam provider, scores are estimates (`ATTRIBUTION.md`, `AUTHORING.md`) (bundled: `plugins/data/es-exam-a2`) | CC BY-SA 4.0 (qinqin contributors) | written for qinqin; `node scripts/build-exam-pack.mjs --pack plugins/data/es-exam-a2` |
+| `es-exam-b1` | practice-exam questions at about CEFR B1 in the style of the DELE, in the Spanish of Spain: vocabulary and grammar in sentences and a short text, and reading (short messages, notices matched to situations, a longer text and an article); 560 questions, about 16 full exams, explanations in English and German. Written by an AI model for qinqin and checked by agents acting as native-speaker teachers and blind test takers, not yet by a person; none taken from an exam paper or book, not connected with any exam provider, scores are estimates (`ATTRIBUTION.md`, `AUTHORING.md`) (bundled: `plugins/data/es-exam-b1`) | CC BY-SA 4.0 (qinqin contributors) | written for qinqin; `node scripts/build-exam-pack.mjs --pack plugins/data/es-exam-b1` |
+| `es-exam-b2` | practice-exam questions at about CEFR B2 in the style of the DELE, in the Spanish of Spain: vocabulary and grammar in sentences and a short text, and reading (short messages, notices matched to situations, a longer text and an article); 560 questions, about 16 full exams, explanations in English and German. Written by an AI model for qinqin and checked by agents acting as native-speaker teachers and blind test takers, not yet by a person; none taken from an exam paper or book, not connected with any exam provider, scores are estimates (`ATTRIBUTION.md`, `AUTHORING.md`) (bundled: `plugins/data/es-exam-b2`) | CC BY-SA 4.0 (qinqin contributors) | written for qinqin; `node scripts/build-exam-pack.mjs --pack plugins/data/es-exam-b2` |
 
 ## French
 
@@ -2359,6 +2463,8 @@ and the two Tatoeba packs on the `data-2026-12-25.1` release (romance-packs run 
 | `fr-travel` | a specialised travel course beside `fr-course` (bundled: `plugins/data/fr-travel`, `REVIEW.md`): 12 units from the airport to complaints, with local tips for France, its own words looked up in the installed French dictionary, sentences to build and dialogues with English and German translations; written for qinqin, reviewed by agents acting as native-speaker teachers and an adjudicator, not yet by a person | CC BY-SA 4.0 (qinqin contributors) | written for qinqin |
 | `fr-culture` | a specialised culture course beside `fr-course` (bundled: `plugins/data/fr-culture`, `REVIEW.md`): 12 units on people, everyday life and the country (France), its own words looked up in the installed French dictionary, sentences to build and reading texts with English and German translations; written for qinqin, reviewed by agents acting as native-speaker teachers and an adjudicator, not yet by a person | CC BY-SA 4.0 (qinqin contributors) | written for qinqin |
 | `fr-phrasebook` | about 300 travel phrases in 14 situations for the Phrasebook page (bundled: `plugins/data/fr-phrasebook`), each with its English and German translation, from the travel course's phrases and new ones; written for qinqin, reviewed by agents acting as native-speaker teachers, not yet by a person | CC BY-SA 4.0 (qinqin contributors) | written for qinqin |
+| `fr-exam-b1` | practice-exam questions at about CEFR B1 in the style of the DELF, in the French of France: vocabulary and grammar in sentences and a short text, and reading (short messages, notices matched to situations, a longer text and an article); 562 questions, about 16 full exams, explanations in English and German. Written by an AI model for qinqin and checked by agents acting as native-speaker teachers and blind test takers, not yet by a person; none taken from an exam paper or book, not connected with any exam provider, scores are estimates (`ATTRIBUTION.md`, `AUTHORING.md`) (bundled: `plugins/data/fr-exam-b1`) | CC BY-SA 4.0 (qinqin contributors) | written for qinqin; `node scripts/build-exam-pack.mjs --pack plugins/data/fr-exam-b1` |
+| `fr-exam-b2` | practice-exam questions at about CEFR B2 in the style of the DELF, in the French of France: vocabulary and grammar in sentences and a short text, and reading (short messages, notices matched to situations, a longer text and an article); 560 questions, about 16 full exams, explanations in English and German. Written by an AI model for qinqin and checked by agents acting as native-speaker teachers and blind test takers, not yet by a person; none taken from an exam paper or book, not connected with any exam provider, scores are estimates (`ATTRIBUTION.md`, `AUTHORING.md`) (bundled: `plugins/data/fr-exam-b2`) | CC BY-SA 4.0 (qinqin contributors) | written for qinqin; `node scripts/build-exam-pack.mjs --pack plugins/data/fr-exam-b2` |
 
 ## Italian
 
@@ -2400,6 +2506,8 @@ packs stay on `data-2026-12-25` (run 51819819933, Tatoeba exports of 2026-12-25)
 | `it-travel` | a specialised travel course beside `it-course` (bundled: `plugins/data/it-travel`, `REVIEW.md`): 12 units from the airport to complaints, with local tips for Italy, its own words looked up in the installed Italian dictionary, sentences to build and dialogues with English and German translations; written for qinqin, reviewed by agents acting as native-speaker teachers and an adjudicator, not yet by a person | CC BY-SA 4.0 (qinqin contributors) | written for qinqin |
 | `it-culture` | a specialised culture course beside `it-course` (bundled: `plugins/data/it-culture`, `REVIEW.md`): 12 units on people, everyday life and the country (Italy), its own words looked up in the installed Italian dictionary, sentences to build and reading texts with English and German translations; written for qinqin, reviewed by agents acting as native-speaker teachers and an adjudicator, not yet by a person | CC BY-SA 4.0 (qinqin contributors) | written for qinqin |
 | `it-phrasebook` | about 300 travel phrases in 14 situations for the Phrasebook page (bundled: `plugins/data/it-phrasebook`), each with its English and German translation, from the travel course's phrases and new ones; written for qinqin, reviewed by agents acting as native-speaker teachers, not yet by a person | CC BY-SA 4.0 (qinqin contributors) | written for qinqin |
+| `it-exam-b1` | practice-exam questions at about CEFR B1 in the style of the CELI, in standard Italian: vocabulary and grammar in sentences and a short text, and reading (short messages, notices matched to situations, a longer text and an article); 560 questions, about 16 full exams, explanations in English and German. Written by an AI model for qinqin and checked by agents acting as native-speaker teachers and blind test takers, not yet by a person; none taken from an exam paper or book, not connected with any exam provider, scores are estimates (`ATTRIBUTION.md`, `AUTHORING.md`) (bundled: `plugins/data/it-exam-b1`) | CC BY-SA 4.0 (qinqin contributors) | written for qinqin; `node scripts/build-exam-pack.mjs --pack plugins/data/it-exam-b1` |
+| `it-exam-b2` | practice-exam questions at about CEFR B2 in the style of the CELI, in standard Italian: vocabulary and grammar in sentences and a short text, and reading (short messages, notices matched to situations, a longer text and an article); 560 questions, about 16 full exams, explanations in English and German. Written by an AI model for qinqin and checked by agents acting as native-speaker teachers and blind test takers, not yet by a person; none taken from an exam paper or book, not connected with any exam provider, scores are estimates (`ATTRIBUTION.md`, `AUTHORING.md`) (bundled: `plugins/data/it-exam-b2`) | CC BY-SA 4.0 (qinqin contributors) | written for qinqin; `node scripts/build-exam-pack.mjs --pack plugins/data/it-exam-b2` |
 
 ## English
 
@@ -2449,6 +2557,8 @@ kept)
 | `en-grammar-hr` (committed in `plugins/data/en-grammar-hr`) | grammar: the same lessons and English examples explained in Croatian (`translationOf` `en-grammar-de`), reviewed by agents acting as Croatian teachers of English and native Croatian speakers, not yet by a person (`REVIEW.md`) | CC BY-SA 4.0 (qinqin contributors) | written for qinqin; `node scripts/build-grammar-pack.mjs --pack en-hr` |
 | `en-exam-a1` (committed in `plugins/data/en-exam-a1`) | practice-exam questions at about CEFR A1 in the style of the Cambridge English exams, in British English: vocabulary and grammar in sentences and a short text, and reading (short messages, notices matched to situations, a longer text); 480 questions, about 16 full exams, explanations in English, German and Croatian. Written by an AI model for qinqin and checked by agents acting as native-speaker teachers and blind test takers, not yet by a person; none taken from an exam paper or book, not connected with any exam provider, scores are estimates (`ATTRIBUTION.md`, `AUTHORING.md`) | CC BY-SA 4.0 (qinqin contributors) | written for qinqin; `node scripts/build-exam-pack.mjs --pack plugins/data/en-exam-a1` |
 | `en-exam-a2` (committed in `plugins/data/en-exam-a2`) | practice-exam questions at about CEFR A2 in the style of the Cambridge English exams, in British English: vocabulary and grammar in sentences and a short text, and reading (short messages, notices matched to situations, a longer text); 480 questions, about 16 full exams, explanations in English, German and Croatian. Written by an AI model for qinqin and checked by agents acting as native-speaker teachers and blind test takers, not yet by a person; none taken from an exam paper or book, not connected with any exam provider, scores are estimates (`ATTRIBUTION.md`, `AUTHORING.md`) | CC BY-SA 4.0 (qinqin contributors) | written for qinqin; `node scripts/build-exam-pack.mjs --pack plugins/data/en-exam-a2` |
+| `en-exam-b1` (committed in `plugins/data/en-exam-b1`) | practice-exam questions at about CEFR B1 in the style of the Cambridge English exams, in British English: vocabulary and grammar in sentences and a short text, and reading (short messages, notices matched to situations, a longer text and an article); 560 questions, about 16 full exams, explanations in English, German and Croatian. Written by an AI model for qinqin and checked by agents acting as native-speaker teachers and blind test takers, not yet by a person; none taken from an exam paper or book, not connected with any exam provider, scores are estimates (`ATTRIBUTION.md`, `AUTHORING.md`) | CC BY-SA 4.0 (qinqin contributors) | written for qinqin; `node scripts/build-exam-pack.mjs --pack plugins/data/en-exam-b1` |
+| `en-exam-b2` (committed in `plugins/data/en-exam-b2`) | practice-exam questions at about CEFR B2 in the style of the Cambridge English exams, in British English: vocabulary and grammar in sentences and a short text, and reading (short messages, notices matched to situations, a longer text and an article); 560 questions, about 16 full exams, explanations in English, German and Croatian. Written by an AI model for qinqin and checked by agents acting as native-speaker teachers and blind test takers, not yet by a person; none taken from an exam paper or book, not connected with any exam provider, scores are estimates (`ATTRIBUTION.md`, `AUTHORING.md`) | CC BY-SA 4.0 (qinqin contributors) | written for qinqin; `node scripts/build-exam-pack.mjs --pack plugins/data/en-exam-b2` |
 
 ## Pitch accent (#182)
 

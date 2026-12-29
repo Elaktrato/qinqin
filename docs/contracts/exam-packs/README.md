@@ -2,10 +2,10 @@
 
 Practice exams for one level of one language (#659): `ja-exam-n1` to `ja-exam-n5` hold questions at about JLPT N1 to N5, `zh-exam-hsk1` to
 `zh-exam-hsk6` questions at about HSK 1 to 6 (the new HSK, in force from July 2026), `de-exam-a1` to `de-exam-b2` German questions at
-about CEFR A1 to B2 (the kinds of tasks of common German exams, scored `cefr`), `es-exam-a1`, `es-exam-a2`, `fr-exam-a1`,
-`fr-exam-a2`, `it-exam-a1`, `it-exam-a2`, `en-exam-a1`, `en-exam-a2`, `ru-exam-a1` and `ru-exam-a2` Spanish, French,
-Italian, English and Russian questions at about CEFR A1 and A2 (the same paper, in the style of the DELE, DELF, CELI,
-Cambridge English and TORFL exams, scored `cefr`), `ko-exam-topik1` and `ko-exam-topik2` questions in the
+about CEFR A1 to B2 (the kinds of tasks of common German exams, scored `cefr`), `es-exam-a1` to `es-exam-b2`,
+`fr-exam-a1` to `fr-exam-b2`, `it-exam-a1` to `it-exam-b2`, `en-exam-a1` to `en-exam-b2` and `ru-exam-a1` to
+`ru-exam-b2` Spanish, French, Italian, English and Russian questions at about CEFR A1 to B2 (the same paper, in the
+style of the DELE, DELF, CELI, Cambridge English and TORFL exams, scored `cefr`), `ko-exam-topik1` and `ko-exam-topik2` questions in the
 style of the reading parts of TOPIK I (levels 1 and 2) and TOPIK II (levels 3 to 6). An exam pack
 is a collection of questions, each tagged with its section, its question type and, optionally, the dictionary word
 or grammar lesson it tests, and the paper the level's exam follows. A practice exam draws its questions from the
@@ -13,7 +13,7 @@ collection at random, type by type, as many as the paper asks; a reading text an
 they are always drawn together and shown on one screen. There is no listening part.
 
 Nothing in a pack is taken from a JLPT, HSK, TOPIK, DELE, DELF, CELI, Cambridge, TORFL or other exam paper, a preparation book or other published material
-(`plugins/data/ja-exam-n1/AUTHORING.md`, `plugins/data/ja-exam-n2/AUTHORING.md`, `plugins/data/ja-exam-n3/AUTHORING.md`, `plugins/data/ja-exam-n4/AUTHORING.md`, `plugins/data/ja-exam-n5/AUTHORING.md`, `plugins/data/zh-exam-hsk1/AUTHORING.md` to `plugins/data/zh-exam-hsk6/AUTHORING.md`, `plugins/data/de-exam-a1/AUTHORING.md`, `plugins/data/de-exam-a2/AUTHORING.md`, `plugins/data/de-exam-b1/AUTHORING.md`, `plugins/data/de-exam-b2/AUTHORING.md`, `plugins/data/es-exam-a1/AUTHORING.md`, `plugins/data/es-exam-a2/AUTHORING.md`, `plugins/data/fr-exam-a1/AUTHORING.md`, `plugins/data/fr-exam-a2/AUTHORING.md`, `plugins/data/it-exam-a1/AUTHORING.md`, `plugins/data/it-exam-a2/AUTHORING.md`, `plugins/data/en-exam-a1/AUTHORING.md`, `plugins/data/en-exam-a2/AUTHORING.md`, `plugins/data/ru-exam-a1/AUTHORING.md`, `plugins/data/ru-exam-a2/AUTHORING.md`, `plugins/data/ko-exam-topik1/AUTHORING.md`, `plugins/data/ko-exam-topik2/AUTHORING.md`).
+(`plugins/data/ja-exam-n1/AUTHORING.md`, `plugins/data/ja-exam-n2/AUTHORING.md`, `plugins/data/ja-exam-n3/AUTHORING.md`, `plugins/data/ja-exam-n4/AUTHORING.md`, `plugins/data/ja-exam-n5/AUTHORING.md`, `plugins/data/zh-exam-hsk1/AUTHORING.md` to `plugins/data/zh-exam-hsk6/AUTHORING.md`, `plugins/data/de-exam-a1/AUTHORING.md`, `plugins/data/de-exam-a2/AUTHORING.md`, `plugins/data/de-exam-b1/AUTHORING.md`, `plugins/data/de-exam-b2/AUTHORING.md`, `plugins/data/es-exam-a1/AUTHORING.md`, `plugins/data/es-exam-a2/AUTHORING.md`, `plugins/data/es-exam-b1/AUTHORING.md`, `plugins/data/es-exam-b2/AUTHORING.md`, `plugins/data/fr-exam-a1/AUTHORING.md`, `plugins/data/fr-exam-a2/AUTHORING.md`, `plugins/data/fr-exam-b1/AUTHORING.md`, `plugins/data/fr-exam-b2/AUTHORING.md`, `plugins/data/it-exam-a1/AUTHORING.md`, `plugins/data/it-exam-a2/AUTHORING.md`, `plugins/data/it-exam-b1/AUTHORING.md`, `plugins/data/it-exam-b2/AUTHORING.md`, `plugins/data/en-exam-a1/AUTHORING.md`, `plugins/data/en-exam-a2/AUTHORING.md`, `plugins/data/en-exam-b1/AUTHORING.md`, `plugins/data/en-exam-b2/AUTHORING.md`, `plugins/data/ru-exam-a1/AUTHORING.md`, `plugins/data/ru-exam-a2/AUTHORING.md`, `plugins/data/ru-exam-b1/AUTHORING.md`, `plugins/data/ru-exam-b2/AUTHORING.md`, `plugins/data/ko-exam-topik1/AUTHORING.md`, `plugins/data/ko-exam-topik2/AUTHORING.md`).
 
 ## Authored files and the build
 

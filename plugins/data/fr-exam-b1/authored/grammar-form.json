@@ -1,0 +1,1826 @@
+[
+	{
+		"id": "b1-grammar-form-0001",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Il faut que tu （　　） ton dossier d'inscription avant vendredi.",
+		"choices": [
+			"finiras",
+			"finis",
+			"finisses"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "After \"il faut que\" the subjunctive is needed: \"que tu finisses\" (from \"ils finissent\").",
+			"de": "Nach „il faut que“ steht der Subjonctif: „que tu finisses“ (von „ils finissent“)."
+		},
+		"tests": {
+			"grammar": "fr-grammar:b1-subjonctif-forms"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0002",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Notre chef veut que nous （　　） le train de 7 h 12 pour Rennes.",
+		"choices": [
+			"prendrons",
+			"prenions",
+			"prenons"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"Vouloir que\" takes the subjunctive; with \"nous\" it looks like the imparfait: \"que nous prenions\".",
+			"de": "„Vouloir que“ verlangt den Subjonctif; bei „nous“ sieht er wie das Imparfait aus: „que nous prenions“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:b1-subjonctif-forms"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0003",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Il faut que tu （　　） à la pharmacie avant sept heures.",
+		"choices": [
+			"ailles",
+			"vas",
+			"allais"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "The subjunctive of \"aller\" is irregular: \"que tu ailles\". \"Vas\" is the indicative.",
+			"de": "Der Subjonctif von „aller“ ist unregelmäßig: „que tu ailles“. „Vas“ ist Indikativ."
+		},
+		"tests": {
+			"grammar": "fr-grammar:b1-subjonctif-forms"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0004",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Le docteur Kerjean voudrait que vous （　　） un peu patients.",
+		"choices": [
+			"êtes",
+			"serez",
+			"soyez"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"Vouloir que\" needs the subjunctive of \"être\": \"que vous soyez\".",
+			"de": "„Vouloir que“ braucht den Subjonctif von „être“: „que vous soyez“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:b1-subjonctif-forms"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0005",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Je suis vraiment contente que tu （　　） venir à Cahors samedi.",
+		"choices": [
+			"pourras",
+			"peux",
+			"puisses"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "After a feeling (\"je suis contente que\") the subjunctive follows: \"que tu puisses\".",
+			"de": "Nach einem Gefühl („je suis contente que“) folgt der Subjonctif: „que tu puisses“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:b1-subjonctif-uses"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0006",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Cette année, je souhaite （　　） mon permis de conduire.",
+		"choices": [
+			"passer",
+			"que je passerai",
+			"que je passe"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Same subject in both parts, so French uses the infinitive: \"je souhaite passer\". \"Je souhaite que je…\" is wrong.",
+			"de": "Gleiches Subjekt in beiden Teilen, daher Infinitiv: „je souhaite passer“. „Je souhaite que je …“ ist falsch."
+		},
+		"tests": {
+			"grammar": "fr-grammar:b1-subjonctif-uses"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0007",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "C'est dommage que la piscine de Saint-Brieuc （　　） fermée en août.",
+		"choices": [
+			"est",
+			"soit",
+			"sera"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"C'est dommage que\" expresses a feeling and takes the subjunctive: \"soit\".",
+			"de": "„C'est dommage que“ drückt ein Gefühl aus und verlangt den Subjonctif: „soit“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:b1-subjonctif-uses"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0008",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "J'espère que Fatou （　　） le temps de passer demain soir.",
+		"choices": [
+			"avoir",
+			"ait",
+			"aura"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"Espérer que\" is followed by the indicative, here the future: \"aura\". \"Ait\" is a typical mistake.",
+			"de": "Nach „espérer que“ steht der Indikativ, hier das Futur: „aura“. „Ait“ ist ein typischer Fehler."
+		},
+		"tests": {
+			"grammar": "fr-grammar:b1-subjonctif-uses"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0009",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Je ne pense pas que la boulangerie du coin （　　） ouverte le lundi.",
+		"choices": [
+			"soit",
+			"est",
+			"être"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "A negative opinion (\"je ne pense pas que\") expresses doubt, so the subjunctive \"soit\" follows.",
+			"de": "Eine verneinte Meinung („je ne pense pas que“) drückt Zweifel aus, daher folgt der Subjonctif „soit“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:b1-subjonctif-opinion"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0010",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Je crois que Karim （　　） raison : on devrait partir plus tôt.",
+		"choices": [
+			"ait",
+			"a",
+			"avoir"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "A positive opinion (\"je crois que\") takes the indicative: \"a\". The subjunctive \"ait\" is wrong here.",
+			"de": "Eine bejahte Meinung („je crois que“) steht mit Indikativ: „a“. Der Subjonctif „ait“ ist hier falsch."
+		},
+		"tests": {
+			"grammar": "fr-grammar:b1-subjonctif-opinion"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0011",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Avec toute cette neige, il est possible que le car （　　） du retard.",
+		"choices": [
+			"ait",
+			"aura",
+			"a"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"Il est possible que\" always takes the subjunctive: \"ait\".",
+			"de": "„Il est possible que“ verlangt immer den Subjonctif: „ait“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:b1-subjonctif-opinion"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0012",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Je doute que Mathis （　　） déjà la bonne nouvelle.",
+		"choices": [
+			"savoir",
+			"sache",
+			"sait"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"Douter que\" takes the subjunctive; for \"savoir\" it is \"qu'il sache\".",
+			"de": "„Douter que“ verlangt den Subjonctif; bei „savoir“ heißt er „qu'il sache“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:b1-subjonctif-opinion"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0013",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "À ta place, je （　　） un peu avant l'examen de lundi.",
+		"choices": [
+			"me reposerais",
+			"me reposais",
+			"me reposerai"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"À ta place\" gives advice in a hypothesis, so the conditionnel \"me reposerais\" (-ais) is needed.",
+			"de": "„À ta place“ ist ein Rat in einer Annahme, daher braucht man den Conditionnel „me reposerais“ (-ais)."
+		},
+		"tests": {
+			"grammar": "fr-grammar:b1-conditionnel"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0014",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Bonjour, je （　　） un aller simple pour Nantes, s'il vous plaît.",
+		"choices": [
+			"voudrai",
+			"vouderais",
+			"voudrais"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "A polite request uses the conditionnel: \"je voudrais\". \"Voudrai\" is the future; \"vouderais\" does not exist.",
+			"de": "Eine höfliche Bitte steht im Conditionnel: „je voudrais“. „Voudrai“ ist Futur; „vouderais“ gibt es nicht."
+		},
+		"tests": {
+			"grammar": "fr-grammar:b1-conditionnel"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0015",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Tu （　　） te coucher plus tôt : tu as l'air très fatigué.",
+		"choices": [
+			"devrait",
+			"devriez",
+			"devrais"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "With \"tu\" the conditionnel ending is -ais: \"tu devrais\". \"Devrait\" and \"devriez\" belong to other persons.",
+			"de": "Bei „tu“ endet der Conditionnel auf -ais: „tu devrais“. „Devrait“ und „devriez“ gehören zu anderen Personen."
+		},
+		"tests": {
+			"grammar": "fr-grammar:b1-conditionnel"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0016",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "J'（　　） bien venir avec vous, mais je travaille ce soir.",
+		"choices": [
+			"aimerai",
+			"aimerais",
+			"aimais"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "A wish that cannot come true now uses the conditionnel: \"j'aimerais\". \"Aimerai\" is the future.",
+			"de": "Ein Wunsch, der sich jetzt nicht erfüllt, steht im Conditionnel: „j'aimerais“. „Aimerai“ ist Futur."
+		},
+		"tests": {
+			"grammar": "fr-grammar:b1-conditionnel"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0017",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Si j'（　　） une voiture, j'irais voir mes cousins à Aurillac plus souvent.",
+		"choices": [
+			"ai",
+			"aurais",
+			"avais"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "After \"si\" with a conditionnel in the other clause, French uses the imparfait: \"si j'avais\". Never \"si j'aurais\".",
+			"de": "Nach „si“ steht bei einem Conditionnel im anderen Satzteil das Imparfait: „si j'avais“. Nie „si j'aurais“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:b1-si-imparfait"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0018",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Si Ousmane habitait plus près, il （　　） au bureau à vélo.",
+		"choices": [
+			"viendra",
+			"viendrait",
+			"viendrais"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"Si + imparfait\" is followed by the conditionnel, third person: \"il viendrait\". \"Viendrais\" is the tu/je form.",
+			"de": "Auf „si + Imparfait“ folgt der Conditionnel, 3. Person: „il viendrait“. „Viendrais“ ist die Form für je/tu."
+		},
+		"tests": {
+			"grammar": "fr-grammar:b1-si-imparfait"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0019",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Nous partirions en Corse cet été si les billets d'avion （　　） moins chers.",
+		"choices": [
+			"sont",
+			"étaient",
+			"seraient"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "The clause with \"si\" takes the imparfait (\"étaient\"), not the conditionnel, when the other clause is in the conditionnel.",
+			"de": "Der „si“-Satz steht im Imparfait („étaient“), nicht im Conditionnel, wenn der andere Teil im Conditionnel steht."
+		},
+		"tests": {
+			"grammar": "fr-grammar:b1-si-imparfait"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0020",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "（　　） faisait beau dimanche, on pourrait pique-niquer au bord du lac d'Annecy.",
+		"choices": [
+			"S'il",
+			"Si il",
+			"Si on"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"Si\" + \"il\" is always shortened to \"s'il\". \"Faire beau\" needs the impersonal \"il\", not \"on\".",
+			"de": "„Si“ + „il“ wird immer zu „s'il“ verkürzt. „Faire beau“ braucht das unpersönliche „il“, nicht „on“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:b1-si-imparfait"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0021",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Quand nous sommes arrivés à la gare de Tours, le train （　　） déjà parti.",
+		"choices": [
+			"est",
+			"avait",
+			"était"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "The earlier action needs the plus-que-parfait; \"partir\" goes with \"être\": \"était parti\".",
+			"de": "Die frühere Handlung steht im Plus-que-parfait; „partir“ bildet ihn mit „être“: „était parti“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:b1-plus-que-parfait"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0022",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Avant ses vacances à Saint-Malo, Malika n'（　　） jamais vu la mer.",
+		"choices": [
+			"avait",
+			"était",
+			"avais"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Plus-que-parfait with \"avoir\" for \"voir\": \"elle n'avait jamais vu\". \"Avais\" is the je/tu form.",
+			"de": "Plus-que-parfait mit „avoir“ bei „voir“: „elle n'avait jamais vu“. „Avais“ ist die Form für je/tu."
+		},
+		"tests": {
+			"grammar": "fr-grammar:b1-plus-que-parfait"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0023",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Après le mariage de Clotilde, les invités étaient fatigués parce qu'ils （　　） toute la nuit.",
+		"choices": [
+			"avaient dansés",
+			"étaient dansé",
+			"avaient dansé"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"Danser\" takes \"avoir\", and the participle does not agree with the subject: \"ils avaient dansé\".",
+			"de": "„Danser“ bildet die Zeit mit „avoir“, und das Partizip richtet sich nicht nach dem Subjekt: „ils avaient dansé“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:b1-plus-que-parfait"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0024",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Quand je suis rentré du travail, ma sœur s'（　　） déjà couchée.",
+		"choices": [
+			"était",
+			"est",
+			"avait"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "A reflexive verb takes \"être\", and the earlier action needs the plus-que-parfait: \"s'était couchée\".",
+			"de": "Ein reflexives Verb bildet die Zeit mit „être“, und die frühere Handlung braucht das Plus-que-parfait: „s'était couchée“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:b1-plus-que-parfait"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0025",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Si tu m'avais prévenu, je （　　） te chercher à l'aéroport de Pau.",
+		"choices": [
+			"étais venu",
+			"aurais venu",
+			"serais venu"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"Si + plus-que-parfait\" is followed by the conditionnel passé; \"venir\" takes \"être\": \"je serais venu\".",
+			"de": "Auf „si + Plus-que-parfait“ folgt der Conditionnel passé; „venir“ bildet ihn mit „être“: „je serais venu“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:b1-conditionnel-passe"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0026",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "J'（　　） réserver une table plus tôt : le restaurant est complet ce soir.",
+		"choices": [
+			"avais dû",
+			"aurai dû",
+			"aurais dû"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "A regret about the past is expressed with the conditionnel passé: \"j'aurais dû\" (I should have).",
+			"de": "Bedauern über die Vergangenheit drückt man mit dem Conditionnel passé aus: „j'aurais dû“ (ich hätte … sollen)."
+		},
+		"tests": {
+			"grammar": "fr-grammar:b1-conditionnel-passe"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0027",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Si nous （　　） le bus de huit heures, nous serions arrivés à temps.",
+		"choices": [
+			"avions pris",
+			"aurions pris",
+			"avons pris"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "With a conditionnel passé in the main clause, the \"si\" clause takes the plus-que-parfait: \"si nous avions pris\".",
+			"de": "Steht im Hauptsatz der Conditionnel passé, braucht der „si“-Satz das Plus-que-parfait: „si nous avions pris“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:b1-conditionnel-passe"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0028",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Tu （　　） me dire que tu étais malade ! Je t'aurais apporté de la soupe.",
+		"choices": [
+			"avais pu",
+			"aurai pu",
+			"aurais pu"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "A reproach about the past uses the conditionnel passé: \"tu aurais pu\" (you could have).",
+			"de": "Ein Vorwurf über die Vergangenheit steht im Conditionnel passé: „tu aurais pu“ (du hättest … können)."
+		},
+		"tests": {
+			"grammar": "fr-grammar:b1-conditionnel-passe"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0029",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Dès que j'（　　） mes exercices de maths, je t'appellerai.",
+		"choices": [
+			"aurai fini",
+			"avais fini",
+			"aurais fini"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "An action finished before another future action takes the futur antérieur after \"dès que\": \"j'aurai fini\".",
+			"de": "Eine Handlung, die vor einer anderen zukünftigen abgeschlossen ist, steht nach „dès que“ im Futur antérieur: „j'aurai fini“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:b1-futur-anterieur"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0030",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "D'ici le 15 mars, les ouvriers （　　） les travaux de la cuisine.",
+		"choices": [
+			"auront terminé",
+			"terminaient",
+			"avaient terminé"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"D'ici…\" gives a future deadline, so the futur antérieur is needed: \"auront terminé\".",
+			"de": "„D'ici …“ nennt eine Frist in der Zukunft, daher braucht man das Futur antérieur: „auront terminé“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:b1-futur-anterieur"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0031",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Paweł n'est pas encore là ? Il （　　） son train.",
+		"choices": [
+			"avait raté",
+			"aura raté",
+			"sera raté"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "The futur antérieur can express a guess about the past: \"il aura raté\" (he has probably missed). \"Rater\" takes \"avoir\".",
+			"de": "Das Futur antérieur kann eine Vermutung ausdrücken: „il aura raté“ (er hat wohl verpasst). „Rater“ bildet es mit „avoir“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:b1-futur-anterieur"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0032",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Je me suis fait mal au dos （　　） la vieille armoire de ma grand-mère.",
+		"choices": [
+			"en déplacer",
+			"en déplaçant",
+			"en déplacé"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "The gérondif is \"en\" + the -ant form: \"en déplaçant\" (while moving). \"En\" is never followed by an infinitive or a participle in -é.",
+			"de": "Das Gérondif ist „en“ + Form auf -ant: „en déplaçant“ (beim Verschieben). Nach „en“ steht nie ein Infinitiv oder Partizip auf -é."
+		},
+		"tests": {
+			"grammar": "fr-grammar:b1-gerondif"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0033",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Tu progresseras vite en （　　） un peu de français chaque jour.",
+		"choices": [
+			"lire",
+			"lu",
+			"lisant"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "After \"en\" the -ant form comes from the \"nous\" stem: \"nous lisons\" → \"en lisant\".",
+			"de": "Nach „en“ kommt die -ant-Form vom „nous“-Stamm: „nous lisons“ → „en lisant“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:b1-gerondif"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0034",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "On apprend beaucoup de choses en （　　） patient avec les enfants.",
+		"choices": [
+			"être",
+			"étant",
+			"soyant"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"Être\" has an irregular -ant form: \"en étant\". \"Soyant\" does not exist.",
+			"de": "„Être“ hat eine unregelmäßige -ant-Form: „en étant“. „Soyant“ gibt es nicht."
+		},
+		"tests": {
+			"grammar": "fr-grammar:b1-gerondif"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0035",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "La famille Nguyen cherche une étudiante （　　） anglais pour aider ses enfants à faire leurs devoirs.",
+		"choices": [
+			"parlant",
+			"parlante",
+			"parlants"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "The present participle (\"qui parle\") never agrees: \"une étudiante parlant anglais\".",
+			"de": "Das Partizip Präsens („qui parle“) wird nie angeglichen: „une étudiante parlant anglais“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:b1-participe-present"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0036",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Florent travaille de nuit à l'hôpital, et c'est vraiment （　　）.",
+		"choices": [
+			"fatigant",
+			"fatigués",
+			"fatiguant"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "The adjective is spelled \"fatigant\" (without u); \"fatiguant\" is only the participle of the verb.",
+			"de": "Das Adjektiv schreibt man „fatigant“ (ohne u); „fatiguant“ ist nur das Partizip des Verbs."
+		},
+		"tests": {
+			"grammar": "fr-grammar:b1-participe-present"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0037",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "（　　） fini sa réunion plus tôt, Aminata est allée faire des courses.",
+		"choices": [
+			"Eu",
+			"Ayant",
+			"Étant"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"Finir\" takes \"avoir\", so the past form of the participle is \"ayant fini\" (having finished).",
+			"de": "„Finir“ bildet die Zeiten mit „avoir“, daher heißt die Vergangenheitsform des Partizips „ayant fini“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:b1-participe-present"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0038",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Les colis （　　） hier matin par la poste de Limoges.",
+		"choices": [
+			"ont envoyés",
+			"ont été envoyé",
+			"ont été envoyés"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "In the passive, the participle agrees with the subject: \"les colis ont été envoyés\".",
+			"de": "Im Passiv richtet sich das Partizip nach dem Subjekt: „les colis ont été envoyés“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:b1-passive"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0039",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Madame Ferrand est une professeure très appréciée （　　） tous ses élèves.",
+		"choices": [
+			"de",
+			"à",
+			"pour"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "With verbs of feeling the agent can be introduced by \"de\": \"appréciée de tous\".",
+			"de": "Bei Verben des Fühlens kann der Urheber mit „de“ angeschlossen werden: „appréciée de tous“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:b1-passive"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0040",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "La nouvelle médiathèque de Niort （　　） au public en septembre prochain.",
+		"choices": [
+			"sera ouvert",
+			"aura ouverte",
+			"sera ouverte"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Passive future: \"sera\" + participle agreeing with \"la médiathèque\": \"sera ouverte\".",
+			"de": "Passiv im Futur: „sera“ + Partizip, angeglichen an „la médiathèque“: „sera ouverte“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:b1-passive"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0041",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Ce formulaire （　　） en lettres majuscules.",
+		"choices": [
+			"doit être remplie",
+			"doit être rempli",
+			"doit remplir"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "The form is filled in by someone, so the passive \"être rempli\" is needed; \"formulaire\" is masculine.",
+			"de": "Das Formular wird ausgefüllt, also braucht man das Passiv „être rempli“; „formulaire“ ist maskulin."
+		},
+		"tests": {
+			"grammar": "fr-grammar:b1-passive"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0042",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Hier, Lucile m'a dit qu'elle （　　） le lendemain.",
+		"choices": [
+			"viendrait",
+			"vienne",
+			"viendra"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "After a reporting verb in the past, the future becomes the conditionnel: \"qu'elle viendrait\".",
+			"de": "Nach einem Redeverb in der Vergangenheit wird das Futur zum Conditionnel: „qu'elle viendrait“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:b1-reported-speech"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0043",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Le médecin m'a dit （　　） rester au lit pendant deux jours.",
+		"choices": [
+			"à",
+			"de",
+			"que"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "A reported order uses \"dire de\" + infinitive: \"il m'a dit de rester\".",
+			"de": "Eine wiedergegebene Aufforderung bildet man mit „dire de“ + Infinitiv: „il m'a dit de rester“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:b1-reported-speech"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0044",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Au téléphone, Rui m'a expliqué qu'il （　　） déjà réservé les places.",
+		"choices": [
+			"ait",
+			"était",
+			"avait"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "An earlier action reported in the past takes the plus-que-parfait with \"avoir\": \"il avait réservé\".",
+			"de": "Eine frühere Handlung, in der Vergangenheit berichtet, steht im Plus-que-parfait mit „avoir“: „il avait réservé“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:b1-reported-speech"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0045",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Kasia m'a envoyé un message pour me dire （　　） elle était bien arrivée à Metz.",
+		"choices": [
+			"qu'est-ce qu'",
+			"qu'",
+			"ce qu'"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "A reported statement is introduced by \"que\", which is never left out: \"me dire qu'elle était arrivée\".",
+			"de": "Eine wiedergegebene Aussage wird mit „que“ eingeleitet, das nie fehlt: „me dire qu'elle était arrivée“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:b1-reported-speech"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0046",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Avant la randonnée, le guide nous demande （　　） nous avons de bonnes chaussures.",
+		"choices": [
+			"si",
+			"ce que",
+			"que"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "A yes/no question is reported with \"si\": \"il nous demande si nous avons…\".",
+			"de": "Eine Ja/Nein-Frage wird mit „si“ wiedergegeben: „il nous demande si nous avons …“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:b1-reported-questions"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0047",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Je ne sais pas （　　） se passe dans la rue, il y a beaucoup de bruit.",
+		"choices": [
+			"qu'est-ce qui",
+			"ce que",
+			"ce qui"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"Qu'est-ce qui se passe ?\" becomes \"ce qui se passe\" in an indirect question.",
+			"de": "„Qu'est-ce qui se passe ?“ wird in der indirekten Frage zu „ce qui se passe“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:b1-reported-questions"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0048",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Le vendeur m'a demandé （　　） je cherchais.",
+		"choices": [
+			"qu'est-ce que",
+			"ce que",
+			"ce qui"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"Qu'est-ce que vous cherchez ?\" becomes \"ce que je cherchais\"; \"je\" is the subject, so not \"ce qui\".",
+			"de": "„Qu'est-ce que vous cherchez ?“ wird zu „ce que je cherchais“; „je“ ist Subjekt, daher nicht „ce qui“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:b1-reported-questions"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0049",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Voici le stylo avec （　　） j'ai signé mon contrat de location.",
+		"choices": [
+			"qui",
+			"laquelle",
+			"lequel"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "After a preposition, a thing is replaced by \"lequel\", agreeing with \"le stylo\". \"Qui\" is only for people.",
+			"de": "Nach einer Präposition steht für eine Sache „lequel“, angeglichen an „le stylo“. „Qui“ nur für Personen."
+		},
+		"tests": {
+			"grammar": "fr-grammar:b1-relative-lequel"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0050",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Voilà la raison pour （　　） je suis arrivé en retard.",
+		"choices": [
+			"quoi",
+			"laquelle",
+			"lequel"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"Raison\" is feminine, so it is \"pour laquelle\".",
+			"de": "„Raison“ ist feminin, daher „pour laquelle“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:b1-relative-lequel"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0051",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Le projet （　　） je participe commence en avril.",
+		"choices": [
+			"à lequel",
+			"duquel",
+			"auquel"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"Participer à\" + \"lequel\" contracts to \"auquel\".",
+			"de": "„Participer à“ + „lequel“ wird zu „auquel“ zusammengezogen."
+		},
+		"tests": {
+			"grammar": "fr-grammar:b1-relative-lequel"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0052",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Le jardin public près （　　） nous habitons est très calme.",
+		"choices": [
+			"duquel",
+			"de lequel",
+			"dont"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "After \"près de\", French uses \"duquel\" (de + lequel); \"dont\" cannot follow a preposition.",
+			"de": "Nach „près de“ steht „duquel“ (de + lequel); „dont“ kann nicht nach einer Präposition stehen."
+		},
+		"tests": {
+			"grammar": "fr-grammar:b1-relative-lequel"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0053",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "（　　） me plaît le plus à Vannes, c'est le vieux port.",
+		"choices": [
+			"Ce que",
+			"Ce dont",
+			"Ce qui"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"Ce qui\" is the subject of the verb \"plaît\".",
+			"de": "„Ce qui“ ist Subjekt des Verbs „plaît“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:b1-ce-qui-ce-que"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0054",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Sers-toi, prends （　　） tu veux dans le frigo.",
+		"choices": [
+			"ce que",
+			"ce qui",
+			"ce dont"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"Ce que\" is the object of \"tu veux\" (\"tu\" is the subject).",
+			"de": "„Ce que“ ist Objekt von „tu veux“ („tu“ ist das Subjekt)."
+		},
+		"tests": {
+			"grammar": "fr-grammar:b1-ce-qui-ce-que"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0055",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Ce guide de randonnée, c'est exactement （　　） j'avais besoin pour mes vacances.",
+		"choices": [
+			"ce qui",
+			"ce dont",
+			"ce que"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"Avoir besoin de\" takes \"de\", so the relative is \"ce dont\".",
+			"de": "„Avoir besoin de“ verlangt „de“, daher heißt das Relativpronomen „ce dont“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:b1-ce-qui-ce-que"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0056",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Dis-moi franchement （　　） tu penses de mon idée.",
+		"choices": [
+			"ce dont",
+			"ce qui",
+			"ce que"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"Penser quelque chose de…\": the thing is the object of \"tu penses\", so \"ce que\".",
+			"de": "„Penser quelque chose de …“: das Gedachte ist Objekt von „tu penses“, also „ce que“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:b1-ce-qui-ce-que"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0057",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Mes parents se sont （　　） à Toulouse pendant leurs études.",
+		"choices": [
+			"rencontré",
+			"rencontrés",
+			"rencontrées"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"Se\" is a direct object (\"rencontrer quelqu'un\"), so the participle agrees: masculine plural \"rencontrés\".",
+			"de": "„Se“ ist direktes Objekt („rencontrer quelqu'un“), daher wird angeglichen: maskulin Plural „rencontrés“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:b1-pronominal-verbs"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0058",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Nolwenn et Garance se sont （　　） des messages toute la soirée.",
+		"choices": [
+			"envoyés",
+			"envoyées",
+			"envoyé"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Here \"se\" is an indirect object (\"envoyer à quelqu'un\"), so the participle does not agree: \"envoyé\".",
+			"de": "Hier ist „se“ indirektes Objekt („envoyer à quelqu'un“), daher keine Angleichung: „envoyé“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:b1-pronominal-verbs"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0059",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Ce plat de lentilles se （　　） froid, avec un peu de salade.",
+		"choices": [
+			"manger",
+			"mange",
+			"mangent"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "A pronominal verb with a passive meaning agrees with its subject \"ce plat\": \"se mange\".",
+			"de": "Ein reflexives Verb mit passiver Bedeutung richtet sich nach dem Subjekt „ce plat“: „se mange“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:b1-pronominal-verbs"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0060",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "（　　） il pleuvait très fort, nous sommes restés à la maison.",
+		"choices": [
+			"Grâce à",
+			"Car",
+			"Comme"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "At the start of the sentence, a cause is introduced by \"comme\". \"Car\" cannot begin it, and \"grâce à\" takes a noun.",
+			"de": "Am Satzanfang leitet man einen Grund mit „comme“ ein. „Car“ steht nie am Anfang, „grâce à“ braucht ein Nomen."
+		},
+		"tests": {
+			"grammar": "fr-grammar:b1-cause-consequence"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0061",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Thi Lan a réussi son examen de conduite （　　） l'aide de son professeur.",
+		"choices": [
+			"grâce à",
+			"car",
+			"parce que"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Before a noun, a good cause is introduced by \"grâce à\". \"Parce que\" and \"car\" need a clause.",
+			"de": "Vor einem Nomen leitet man einen positiven Grund mit „grâce à“ ein. „Parce que“ und „car“ brauchen einen Satz."
+		},
+		"tests": {
+			"grammar": "fr-grammar:b1-cause-consequence"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0062",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "La poste était déjà fermée, （　　） je suis revenu le lendemain.",
+		"choices": [
+			"car",
+			"puisque",
+			"donc"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Coming back the next day is the result, so \"donc\" is needed. \"Car\" and \"puisque\" introduce a cause.",
+			"de": "Das Wiederkommen am nächsten Tag ist die Folge, daher „donc“. „Car“ und „puisque“ leiten einen Grund ein."
+		},
+		"tests": {
+			"grammar": "fr-grammar:b1-cause-consequence"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0063",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Bien que Tiago （　　） fatigué, il est allé courir au bord de la Garonne.",
+		"choices": [
+			"est",
+			"soit",
+			"sera"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"Bien que\" is always followed by the subjunctive: \"soit\".",
+			"de": "Nach „bien que“ steht immer der Subjonctif: „soit“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:b1-contrast"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0064",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Même si tu （　　） tard ce soir, envoie-moi un petit message.",
+		"choices": [
+			"rentres",
+			"rentrerais",
+			"rentreras"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"Même si\" takes the indicative present here, never the future or the conditionnel.",
+			"de": "Nach „même si“ steht hier der Indikativ Präsens, nie Futur oder Conditionnel."
+		},
+		"tests": {
+			"grammar": "fr-grammar:b1-contrast"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0065",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Les enfants ont joué dehors tout l'après-midi （　　） le froid.",
+		"choices": [
+			"bien que",
+			"malgré",
+			"même si"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Before a noun (\"le froid\") you need \"malgré\"; \"bien que\" and \"même si\" need a clause.",
+			"de": "Vor einem Nomen („le froid“) braucht man „malgré“; „bien que“ und „même si“ brauchen einen Satz."
+		},
+		"tests": {
+			"grammar": "fr-grammar:b1-contrast"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0066",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Je parle lentement pour que tout le monde me （　　）.",
+		"choices": [
+			"comprenne",
+			"comprendre",
+			"comprend"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"Pour que\" (new subject) is followed by the subjunctive: \"comprenne\".",
+			"de": "Nach „pour que“ (neues Subjekt) steht der Subjonctif: „comprenne“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:b1-purpose"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0067",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Yasmina met de l'argent de côté （　　） partir au Portugal cet été.",
+		"choices": [
+			"afin que",
+			"afin de",
+			"pour que"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Same subject in both parts, so \"afin de\" + infinitive. \"Afin que\" and \"pour que\" need a clause.",
+			"de": "Gleiches Subjekt in beiden Teilen, daher „afin de“ + Infinitiv. „Afin que“ und „pour que“ brauchen einen Satz."
+		},
+		"tests": {
+			"grammar": "fr-grammar:b1-purpose"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0068",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Mets ton réveil pour （　　） rater le bus demain matin.",
+		"choices": [
+			"non",
+			"ne pas",
+			"ne"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "A negative infinitive puts both words before it: \"pour ne pas rater\".",
+			"de": "Beim verneinten Infinitiv stehen beide Wörter davor: „pour ne pas rater“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:b1-purpose"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0069",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Attends-moi devant la mairie jusqu'à ce que je （　　）.",
+		"choices": [
+			"reviens",
+			"reviendrai",
+			"revienne"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"Jusqu'à ce que\" takes the subjunctive: \"que je revienne\".",
+			"de": "„Jusqu'à ce que“ verlangt den Subjonctif: „que je revienne“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:b1-time-clauses"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0070",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Lave-toi les mains avant （　　） à table.",
+		"choices": [
+			"passer",
+			"que passer",
+			"de passer"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Before an infinitive, French uses \"avant de\": \"avant de passer à table\".",
+			"de": "Vor einem Infinitiv steht „avant de“: „avant de passer à table“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:b1-time-clauses"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0071",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Après （　　） le film, nous sommes allés boire un verre.",
+		"choices": [
+			"avoir vu",
+			"voir",
+			"avoir vus"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"Après\" is followed by the past infinitive: \"après avoir vu\". The participle does not agree, because the object \"le film\" comes after it.",
+			"de": "Nach „après“ steht der Infinitiv Perfekt: „après avoir vu“. Das Partizip wird nicht angeglichen, weil das Objekt „le film“ danach steht."
+		},
+		"tests": {
+			"grammar": "fr-grammar:b1-time-clauses"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0072",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Quand tu （　　） à Grenoble, envoie-moi un message.",
+		"choices": [
+			"arrivais",
+			"arriverais",
+			"arriveras"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "For a future action, \"quand\" is followed by the future: \"quand tu arriveras\".",
+			"de": "Bei einer zukünftigen Handlung steht nach „quand“ das Futur: „quand tu arriveras“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:b1-time-clauses"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0073",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Ma voiture fait un bruit bizarre, je vais la （　　） réparer au garage.",
+		"choices": [
+			"fais",
+			"faire",
+			"fait"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "After \"aller\", the infinitive is needed: \"je vais la faire réparer\" (have it repaired).",
+			"de": "Nach „aller“ steht der Infinitiv: „je vais la faire réparer“ (reparieren lassen)."
+		},
+		"tests": {
+			"grammar": "fr-grammar:b1-faire-causatif"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0074",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Bérénice s'est （　　） couper les cheveux chez Mireille, rue des Lilas.",
+		"choices": [
+			"fait",
+			"faits",
+			"faite"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "In \"se faire + infinitive\", the participle \"fait\" never agrees: \"elle s'est fait couper\".",
+			"de": "In „se faire + Infinitiv“ bleibt das Partizip „fait“ immer unverändert: „elle s'est fait couper“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:b1-faire-causatif"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0075",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Les invités sont arrivés : je （　　） fais entrer dans le salon ?",
+		"choices": [
+			"leur",
+			"lui",
+			"les"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"Faire entrer quelqu'un\": the guests are a direct object, so \"les\" before \"faire\".",
+			"de": "„Faire entrer quelqu'un“: die Gäste sind direktes Objekt, daher „les“ vor „faire“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:b1-faire-causatif"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0076",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "C'est moi qui （　　） le gâteau aux noix pour ce soir.",
+		"choices": [
+			"ai fait",
+			"a fait",
+			"as fait"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "In \"c'est moi qui…\" the verb agrees with \"moi\": \"c'est moi qui ai fait\".",
+			"de": "In „c'est moi qui …“ richtet sich das Verb nach „moi“: „c'est moi qui ai fait“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:b1-mise-en-relief"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0077",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "C'est à Arles （　　） mes grands-parents se sont mariés.",
+		"choices": [
+			"dont",
+			"que",
+			"qui"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "When a place is put in focus, French uses \"c'est … que\": \"c'est à Arles que…\".",
+			"de": "Wird ein Ort hervorgehoben, verwendet man „c'est … que“: „c'est à Arles que …“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:b1-mise-en-relief"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0078",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Ce roman de Marcel Pagnol, je （　　） ai déjà lu deux fois.",
+		"choices": [
+			"l'",
+			"lui",
+			"en"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "The object put first is repeated by a direct object pronoun: \"je l'ai lu\".",
+			"de": "Das vorangestellte Objekt wird durch ein direktes Objektpronomen wieder aufgenommen: „je l'ai lu“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:b1-mise-en-relief"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0079",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Au XVIe siècle, le roi （　　） construire un château au bord de la Loire.",
+		"choices": [
+			"faisa",
+			"fut",
+			"fit"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"Faire\" in the passé simple is \"il fit\". \"Fut\" belongs to \"être\"; \"faisa\" does not exist.",
+			"de": "„Faire“ heißt im Passé simple „il fit“. „Fut“ gehört zu „être“; „faisa“ gibt es nicht."
+		},
+		"tests": {
+			"grammar": "fr-grammar:b1-passe-simple"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0080",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Après trois jours de voyage, les deux frères （　　） enfin la mer.",
+		"choices": [
+			"voyèrent",
+			"virent",
+			"vurent"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "The passé simple of \"voir\" is \"ils virent\".",
+			"de": "Das Passé simple von „voir“ lautet „ils virent“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:b1-passe-simple"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0081",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Ce matin-là, la jeune princesse （　　） au village sur un cheval blanc.",
+		"choices": [
+			"vint",
+			"vena",
+			"venit"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "The passé simple of \"venir\" is irregular: \"elle vint\".",
+			"de": "Das Passé simple von „venir“ ist unregelmäßig: „elle vint“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:b1-passe-simple"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0082",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Notre voisine Mme Le Goff est très （　　） : elle nous aide toujours.",
+		"choices": [
+			"gentil",
+			"gentille",
+			"gentile"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "The feminine of \"gentil\" doubles the l: \"gentille\".",
+			"de": "Die weibliche Form von „gentil“ verdoppelt das l: „gentille“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:b1-irregular-forms"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0083",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Au cours de guitare, Elouan s'est fait un （　　） ami.",
+		"choices": [
+			"nouvel",
+			"nouveau",
+			"nouvelle"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Before a masculine noun starting with a vowel, \"nouveau\" becomes \"nouvel\": \"un nouvel ami\".",
+			"de": "Vor einem maskulinen Nomen mit Vokal wird „nouveau“ zu „nouvel“: „un nouvel ami“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:b1-irregular-forms"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0084",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "En été, il y a beaucoup de （　　） de musique en Bretagne.",
+		"choices": [
+			"festivals",
+			"festivales",
+			"festivaux"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"Festival\" is one of the exceptions in -al: its plural is \"festivals\".",
+			"de": "„Festival“ ist eine der Ausnahmen auf -al: Der Plural lautet „festivals“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:b1-irregular-forms"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0085",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Je n'ai （　　） idée de l'heure du rendez-vous.",
+		"choices": [
+			"aucun",
+			"aucunes",
+			"aucune"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"Aucun\" agrees with the feminine noun \"idée\" and stays singular: \"aucune idée\".",
+			"de": "„Aucun“ richtet sich nach dem femininen Nomen „idée“ und bleibt im Singular: „aucune idée“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:b1-indefinites-more"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0086",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "（　　） étudiant du groupe de Monsieur Diallo n'a oublié son cahier.",
+		"choices": [
+			"Aucune",
+			"Aucun",
+			"Aucuns"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"Étudiant\" is masculine singular, so \"aucun étudiant\"; \"aucun\" is used in the singular.",
+			"de": "„Étudiant“ ist maskulin Singular, also „aucun étudiant“; „aucun“ steht im Singular."
+		},
+		"tests": {
+			"grammar": "fr-grammar:b1-indefinites-more"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0087",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Ce jeu de cartes est très simple : （　　） peut y jouer.",
+		"choices": [
+			"n'importe où",
+			"n'importe qui",
+			"n'importe quoi"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "The subject of \"peut jouer\" is a person, so \"n'importe qui\" (anyone).",
+			"de": "Subjekt von „peut jouer“ ist eine Person, daher „n'importe qui“ (jeder)."
+		},
+		"tests": {
+			"grammar": "fr-grammar:b1-indefinites-more"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0088",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Demain, je dois me lever （　　） que d'habitude.",
+		"choices": [
+			"plus tôt",
+			"plus tôts",
+			"plutôt"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"Plus tôt\" (earlier) is the comparison of \"tôt\"; \"plutôt\" means \"rather\". Adverbs never take -s.",
+			"de": "„Plus tôt“ (früher) ist der Vergleich von „tôt“; „plutôt“ bedeutet „eher“. Adverbien bekommen kein -s."
+		},
+		"tests": {
+			"grammar": "fr-grammar:b1-adverbs-nuance"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0089",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Le film était （　　） long, mais j'ai bien aimé la fin.",
+		"choices": [
+			"plutôt",
+			"plus tôt",
+			"plutôts"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"Plutôt long\" means \"rather long\", in one word; \"plus tôt\" is about time (earlier).",
+			"de": "„Plutôt long“ bedeutet „ziemlich lang“, in einem Wort; „plus tôt“ betrifft die Zeit (früher)."
+		},
+		"tests": {
+			"grammar": "fr-grammar:b1-adverbs-nuance"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0090",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "J'étais （　　） arrivé au bureau que le téléphone a sonné.",
+		"choices": [
+			"quand même",
+			"en fait",
+			"à peine"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "The pattern \"à peine… que\" means \"hardly… when\"; the other words cannot go with this \"que\".",
+			"de": "Die Struktur „à peine … que“ bedeutet „kaum … als“; die anderen Wörter passen nicht zu diesem „que“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:b1-adverbs-nuance"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0091",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Est-ce que tu as pensé （　　） acheter du pain pour ce soir ?",
+		"choices": [
+			"pour",
+			"à",
+			"de"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"Penser à faire quelque chose\" (to remember to do) takes \"à\".",
+			"de": "„Penser à faire quelque chose“ (daran denken, etwas zu tun) steht mit „à“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:b1-prepositions-verbs"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0092",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Qu'est-ce que vous pensez （　　） ce nouveau quartier ?",
+		"choices": [
+			"de",
+			"à",
+			"sur"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "To ask for an opinion, French says \"penser quelque chose de\": \"qu'est-ce que vous pensez de…\".",
+			"de": "Für eine Meinung sagt man „penser quelque chose de“: „qu'est-ce que vous pensez de …“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:b1-prepositions-verbs"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0093",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Après dix ans à Paris, Samir et Awa ont décidé （　　） s'installer à Poitiers.",
+		"choices": [
+			"pour",
+			"de",
+			"à"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"Décider\" is followed by \"de\" + infinitive: \"décider de s'installer\".",
+			"de": "„Décider“ wird mit „de“ + Infinitiv verbunden: „décider de s'installer“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:b1-prepositions-verbs"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0094",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Ton fils ressemble beaucoup （　　） son grand-père.",
+		"choices": [
+			"à",
+			"de",
+			"avec"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"Ressembler\" takes \"à\": \"ressembler à quelqu'un\".",
+			"de": "„Ressembler“ steht mit „à“: „ressembler à quelqu'un“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:b1-prepositions-verbs"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0095",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Nous, on （　　） au marché des Capucins samedi matin.",
+		"choices": [
+			"vont",
+			"allons",
+			"va"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Even when it means \"nous\", \"on\" takes the third person singular: \"on va\".",
+			"de": "Auch wenn es „nous“ bedeutet, steht „on“ mit der 3. Person Singular: „on va“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:b1-register"
+		}
+	},
+	{
+		"id": "b1-grammar-form-0096",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Bonjour Madame, pourriez-（　　） m'aider à porter cette valise ?",
+		"choices": [
+			"te",
+			"vous",
+			"tu"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "To a stranger you use \"vous\", and \"pourriez\" is the vous form: \"pourriez-vous\".",
+			"de": "Gegenüber Fremden sagt man „vous“, und „pourriez“ ist die vous-Form: „pourriez-vous“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:b1-register"
+		}
+	}
+]
