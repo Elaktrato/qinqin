@@ -34,7 +34,8 @@ Type `phrasebook`, format `phrasebook-json`, one language. The data file is `phr
   bytes, no line break; absent: the language's name).
 - `translations`: the explanation languages (interface language codes), `"en"` first, no repeats, at most 12. Every
   `translation`, `note` and `tip` gives exactly these languages. The app shows the interface language's text, else
-  English.
+  English. An English phrasebook gives each phrase as its own `en` translation; the app shows no translation that
+  is the phrase itself.
 - `situations`: ids from [`situations.json`](situations.json) only, each at most once, in that list's order (a pack
   may leave some out). The app names a situation in the interface language; the pack holds no titles.
 - A situation: `phrases` (1 to 40) and an optional `tip`.

@@ -464,7 +464,7 @@
 </script>
 
 {#if serverStep && server !== null}
-	<SetupServer initial={server} ondone={reloadPage} />
+	<SetupServer initial={server} ondone={() => reloadPage()} />
 {:else}
 	<AuthScreen bind:this={screenRef} title={t(TITLES[step][0])} sub={t(TITLES[step][1])} {back}>
 		{#snippet bar()}
