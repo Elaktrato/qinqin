@@ -1,0 +1,9 @@
+{
+	"community.lately": "Recentemente",
+	"community.shared.anonymous": "anónimo",
+	"community.shared.byVotes": "{name} · ▲ {votes}",
+	"community.shared.decks": "Baralhos",
+	"community.shared.mnemonics": "Mnemónicas para as suas palavras",
+	"community.shared.noDecks": "Ainda não há baralhos partilhados nesta língua.",
+	"community.shared.words": "{count, plural, one {# palavra} many {# de palavras} other {# palavras}}"
+}

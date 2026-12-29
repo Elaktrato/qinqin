@@ -210,8 +210,8 @@ func TestLanguageChoice(t *testing.T) {
 		{"", "de-AT,en;q=0.5", "de"},
 		{"en", "de", "en"},
 		{"de", "", "de"},
-		{"fr", "de", "en"},                 // a stored language without a catalogue: en, not the header
-		{"", "fr, ja;q=0.5", "ja"},         // ja has a catalogue (#145)
+		{"nl", "de", "en"},                 // a stored language without a catalogue: en, not the header
+		{"", "nl, ja;q=0.5", "ja"},         // ja has a catalogue (#145)
 		{"", "zh-CN, en;q=0.5", "zh-Hans"}, // zh-Hans has a catalogue (#146); a bare zh-CN gets its script
 		{"", "zh-TW, en;q=0.5", "zh-Hant"}, // zh-Hant has a catalogue (#143); zh-TW gets its script
 		{"", "es-MX, en;q=0.5", "es"},      // es has a catalogue
@@ -220,7 +220,11 @@ func TestLanguageChoice(t *testing.T) {
 		{"", "lt-LT, en;q=0.5", "lt"},      // lt has a catalogue
 		{"", "ms-MY, en;q=0.5", "ms"},      // ms has a catalogue
 		{"", "id-ID, en;q=0.5", "en"},      // Indonesian is not Malay
-		{"", "fr, it;q=0.5", "en"},
+		{"", "nl, sv;q=0.5", "en"},
+		{"", "fr-FR, en;q=0.5", "fr"}, // fr has a catalogue
+		{"", "it-IT, en;q=0.5", "it"}, // it has a catalogue
+		{"", "pt-PT, en;q=0.5", "pt"}, // pt has a catalogue
+		{"", "ru-RU, en;q=0.5", "ru"}, // ru has a catalogue
 	} {
 		if got := Language(c.setting, c.header); got != c.want {
 			t.Errorf("Language(%q, %q) = %q, want %q", c.setting, c.header, got, c.want)

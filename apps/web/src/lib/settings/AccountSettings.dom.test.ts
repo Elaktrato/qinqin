@@ -278,11 +278,15 @@ describe('Settings → Language: interface language (moved off Account)', () => 
 			'English',
 			'Deutsch',
 			'Español',
+			'Français',
 			'Hrvatski',
+			'Italiano',
 			'日本語',
 			'한국어',
 			'Lietuvių',
 			'Melayu',
+			'Português',
+			'Русский',
 			'简体中文',
 			'繁體中文'
 		]);

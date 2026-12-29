@@ -1,0 +1,17 @@
+{
+	"banners.appUpdate.allow": "Разрешить",
+	"banners.appUpdate.allowNeeded": "Чтобы qinqin мог устанавливать обновления, нужно ваше разрешение в Android.",
+	"banners.appUpdate.confirm": "Android просит подтвердить обновление.",
+	"banners.appUpdate.downloading": "Скачивание… {percent} %",
+	"banners.appUpdate.heading": "Версия {version} готова",
+	"banners.appUpdate.later": "Позже",
+	"banners.appUpdate.page": "Страница выпуска",
+	"banners.appUpdate.update": "Обновить",
+	"banners.dismiss": "Скрыть",
+	"banners.email.add": "Добавить",
+	"banners.email.heading": "Добавьте адрес эл. почты",
+	"banners.next": "Далее",
+	"banners.nudge.study": "Начать занятие",
+	"banners.place": "{n} из {total}",
+	"banners.update.heading": "Новая версия"
+}

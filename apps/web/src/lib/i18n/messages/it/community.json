@@ -1,0 +1,9 @@
+{
+	"community.lately": "Di recente",
+	"community.shared.anonymous": "anonimo",
+	"community.shared.byVotes": "{name} · ▲ {votes}",
+	"community.shared.decks": "Mazzi",
+	"community.shared.mnemonics": "Trucchi mnemonici per le tue parole",
+	"community.shared.noDecks": "Ancora nessun mazzo condiviso in questa lingua.",
+	"community.shared.words": "{count, plural, one {# parola} many {# di parole} other {# parole}}"
+}

@@ -225,7 +225,7 @@ describe('first-run screen in the phone’s language (#405)', () => {
 		languages.mockReturnValue(['ja-JP']);
 		await load();
 		expect(text('title')).toBe('qinqinへようこそ');
-		languages.mockReturnValue(['fr-FR']);
+		languages.mockReturnValue(['nl-NL']);
 		await load();
 		expect(text('title')).toBe('Welcome to qinqin');
 		languages.mockRestore();
