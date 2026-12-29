@@ -53,10 +53,26 @@
 		draft.tls = next as TlsMode;
 	}
 
+	// Each required field says so under itself (the designer review: Save did nothing while the site address, which
+	// showed an example as a grey placeholder, was empty, and errors showed only at the top of the page).
+	let missing = $state<Record<string, boolean>>({});
+	function check(): boolean {
+		if (!draft) return false;
+		missing = {
+			publicUrl: draft.publicUrl.trim() === '',
+			host: draft.host.trim() === '',
+			from: draft.fromAddress.trim() === ''
+		};
+		const first = Object.keys(missing).find((k) => missing[k]);
+		if (first) document.querySelector<HTMLInputElement>(`form.stack [name="${first}"]`)?.focus();
+		return first === undefined;
+	}
+
 	function save(event: SubmitEvent): void {
 		event.preventDefault();
 		if (!draft) return;
 		status = error = '';
+		if (!check()) return;
 		confirm.ask({
 			id: 'save',
 			title: t('admin.email.saveTitle'),
@@ -132,9 +148,20 @@
 	{#if (saved.usersDependOnMail ?? 0) > 0 && (!saved.configured || saved.password === 'undecryptable')}
 		<p class="error" role="alert">{t('admin.email.dependents', { count: saved.usersDependOnMail ?? 0 })}</p>
 	{/if}
-	<form onsubmit={save} class="stack">
+	<form onsubmit={save} class="stack" novalidate>
+		<!-- This site's address first: mails, passkeys and sign-in links all need it. -->
+		<Field
+			label={t('admin.email.siteAddress')}
+			hint={t('admin.email.siteAddressHint')}
+			error={missing.publicUrl ? t('admin.email.error.required') : undefined}
+			name="publicUrl"
+			type="url"
+			bind:value={draft.publicUrl}
+			required
+		/>
 		<Field
 			label={t('admin.email.server')}
+			error={missing.host ? t('admin.email.error.required') : undefined}
 			name="host"
 			bind:value={draft.host}
 			required
@@ -205,28 +232,27 @@
 		{/if}
 		<Field
 			label={t('admin.email.senderAddress')}
+			error={missing.from ? t('admin.email.error.required') : undefined}
 			name="from"
 			type="email"
 			bind:value={draft.fromAddress}
 			required
 		/>
 		<Field label={t('admin.email.senderName')} name="fromName" bind:value={draft.fromName} />
-		<Field
-			label={t('admin.email.siteAddress')}
-			name="publicUrl"
-			type="url"
-			placeholder="https://qinqin.example.org"
-			bind:value={draft.publicUrl}
-			required
-		/>
 		<Button type="submit" variant="primary" wide disabled={busy}>{t('admin.email.save')}</Button>
 	</form>
 
 	<section aria-labelledby="email-test">
 		<SectionHeading text={t('admin.email.test.title')} id="email-test" />
-		<Field label={t('admin.email.test.to')} name="to" type="email" bind:value={testTo} />
+		<Field
+			label={t('admin.email.test.to')}
+			hint={saved.configured ? undefined : t('admin.email.test.saveFirst')}
+			name="to"
+			type="email"
+			bind:value={testTo}
+		/>
 		<div>
-			<Button disabled={busy || !draft.host} {busy} onclick={sendTest}>{t('admin.email.test.send')}</Button>
+			<Button disabled={busy || !saved.configured} {busy} onclick={sendTest}>{t('admin.email.test.send')}</Button>
 		</div>
 	</section>
 

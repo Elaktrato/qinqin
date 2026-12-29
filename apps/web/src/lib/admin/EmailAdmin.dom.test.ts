@@ -53,6 +53,21 @@ afterEach(() => {
 });
 
 describe('EmailAdmin', () => {
+	it('says under an empty required field what is missing instead of saving nothing (the designer review)', async () => {
+		vi.mocked(api.getSmtp).mockResolvedValue(saved({ configured: false, publicUrl: '', password: 'none' }) as never);
+		render(EmailAdmin, { context: ctx.context });
+		const site = (await screen.findByLabelText('Web address of this site')) as HTMLInputElement;
+		expect(site.placeholder).toBe('');
+		await fireEvent.click(screen.getByRole('button', { name: 'Save' }));
+		expect(site.getAttribute('aria-invalid')).toBe('true');
+		expect(site.closest('.field')?.textContent).toContain('Fill this in.');
+		expect(document.activeElement).toBe(site);
+		expect(api.putSmtp).not.toHaveBeenCalled();
+		// Nothing saved yet: the test mail waits for it, and says so.
+		expect((screen.getByRole('button', { name: 'Send test mail' }) as HTMLButtonElement).disabled).toBe(true);
+		expect(screen.getByText('Save the settings above first.')).toBeTruthy();
+	});
+
 	it('has one primary Save; text fields and TLS are base controls', async () => {
 		render(EmailAdmin, { context: ctx.context });
 		await screen.findByText('A password is saved.');
