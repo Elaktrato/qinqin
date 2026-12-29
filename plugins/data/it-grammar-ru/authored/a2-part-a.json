@@ -18,7 +18,7 @@
 				],
 				"body": [
 					"Вы уже знаете passato prossimo с avere: ho mangiato, hai visto. Но большая группа глаголов берёт вместо него essere. Чаще всего это глаголы перемещения из одного места в другое (andare, venire, arrivare, partire, uscire, entrare, tornare, salire, scendere, cadere), пребывания где-либо (restare, rimanere, stare) или изменения состояния (nascere, morire, diventare, crescere). Сам essere тоже спрягается с essere, а его причастие — stato: sono stato a Roma (я был в Риме, я бывал в Риме). У stare то же причастие, поэтому sono stata a casa значит и «я была дома», и «я оставалась дома».",
-					"С essere причастие ведёт себя как прилагательное: оно согласуется с подлежащим в роде и числе. Luca è partito, Giulia è partita, Luca e Marco sono partiti, Giulia e Sara sono partite. Смешанная группа требует мужского рода множественного числа: Giulia e Marco sono partiti. Это очень похоже на русское прошедшее время: «он уехал», «она уехала». Женщина говорит sono andata, мужчина — sono andato, а при вежливом Lei окончание выбирается по реальному собеседнику: Signora, è arrivata bene? С avere, напротив, причастие обычно остаётся на -o: Giulia ha mangiato, но никогда не ha mangiata.",
+					"С essere причастие ведёт себя как прилагательное: оно согласуется с подлежащим в роде и числе. Luca è partito, Giulia è partita, Luca e Marco sono partiti, Giulia e Sara sono partite. Смешанная группа требует мужского рода множественного числа: Giulia e Marco sono partiti. Это похоже на русское прошедшее время в единственном числе: «он уехал», «она уехала»; но во множественном числе русский род не различает («они уехали»), а итальянский различает: partiti, partite. Женщина говорит sono andata, мужчина — sono andato, а при вежливом Lei окончание выбирается по реальному собеседнику: Signora, è arrivata bene? С avere, напротив, причастие обычно остаётся на -o: Giulia ha mangiato, но никогда не ha mangiata.",
 					"Две части глагольной формы образуют единый блок. Non ставится перед вспомогательным глаголом (non sono uscito), а между вспомогательным глаголом и причастием встают только короткие наречия вроде già, appena, mai, ancora и sempre: sono già partiti, è appena arrivata, non sono mai stato a Bari. Всё остальное — время или место — идёт после причастия или в начале предложения: ieri sono andata al mare, sono andata al mare ieri.",
 					"В русском прошедшее время вообще без вспомогательного глагола, поэтому легко забыть essere или взять по аналогии avere и сказать ho andato. Это ошибка: «я пошёл» — sono andato или sono andata. При этом не каждый ожидаемый глагол берёт essere, и в следующих уроках показано, где это правило не работает. Ошибка, которую делают все, независимо от родного языка, — забытое согласование. Хотя русское прошедшее время тоже различает род, женщину, сказавшую sono andato или sono stato, поправит любой преподаватель итальянского, так что с essere проверяйте окончание каждый раз."
 				],
@@ -185,7 +185,7 @@
 					{
 						"id": "a2-irregular-participles-2",
 						"text": "Ho chiesto un'informazione al vigile.",
-						"translation": "Я спросил дорогу у регулировщика.",
+						"translation": "Я кое-что спросил у регулировщика.",
 						"focus": "chiesto",
 						"distractors": [
 							"chieduto",
@@ -302,7 +302,7 @@
 				],
 				"body": [
 					"Большинство глаголов покрывает простое практическое правило. Глагол с прямым дополнением всегда берёт avere: ho mangiato una pizza, ho visto Marco, ho comprato il pane. Многие глаголы без дополнения тоже берут avere, особенно глаголы деятельности: ho dormito, ho lavorato, ho camminato, ho viaggiato, ho telefonato, ho riso. Essere употребляется с глаголами, где подлежащее движется к месту или от него, остаётся где-то или меняется (sono andato, è rimasta, è diventato), а также с глаголами, где подлежащее — вещь, а человек лишь затронут: è costato, è durato, è bastato, è successo, mi è piaciuto. Например: Quanto è costato? (Сколько это стоило?), Il concerto è durato tre ore.",
-					"Возвратные и местоименные глаголы всегда берут essere, а причастие согласуется с подлежащим: mi sono svegliata (говорит женщина), ti sei divertito?, ci siamo sposati nel 2010, si sono seduti. Здесь можно опереться на русский: где по-русски есть «-ся» (проснуться, повеселиться, сесть), там по-итальянски часто возвратный глагол с essere. Правило действует, даже если есть ещё и дополнение: mi sono lavato le mani. Сначала местоимение, потом форма essere: mi sono, но никогда не ho mi или mi ho.",
+					"Возвратные и местоименные глаголы всегда берут essere, а причастие согласуется с подлежащим: mi sono svegliata (говорит женщина), ti sei divertito?, ci siamo sposati nel 2010, si sono seduti. Здесь можно опереться на русский: где по-русски есть «-ся» (проснуться, повеселиться, пожениться), там по-итальянски часто возвратный глагол с essere. Правило действует, даже если есть ещё и дополнение: mi sono lavato le mani. Сначала местоимение, потом форма essere: mi sono, но никогда не ho mi или mi ho.",
 					"Некоторые глаголы берут оба вспомогательных глагола с разницей в значении. Cominciare, iniziare, finire, cambiare, passare, aumentare, diminuire и migliorare берут avere, когда кто-то совершает действие над чем-то (Il professore ha cominciato la lezione, Ho cambiato casa), и essere, когда сама вещь начинается, заканчивается или меняется (La lezione è cominciata alle nove, Marco è cambiato molto). По-русски эту разницу часто передаёт «-ся»: «начал урок», но «урок начался». Salire, scendere и correre берут essere при движении к цели (Sono sceso dal treno, È corso a casa) и avere с дополнением или без цели (Ho sceso le scale, Ho corso per un'ora). Глаголы погоды допускают оба: è piovuto и ha piovuto одинаково правильны.",
 					"Типичные ошибки — ho andato и mi ho alzato. Некоторые глаголы удивляют всех учащихся: il film è cominciato, ho nuotato (цели нет, значит avere), è costato molto, mi è piaciuto. С глаголами, допускающими оба варианта, спрашивайте себя, есть ли дополнение: il film è cominciato (дополнения нет, essere), но ho cominciato il lavoro (дополнение есть, avere)."
 				],
@@ -579,7 +579,7 @@
 		},
 		{
 			"row": 5,
-			"label": "Прямые дополнения: lo, la, li, le",
+			"label": "Местоимения прямого дополнения",
 			"lesson": {
 				"id": "a2-direct-object-pronouns",
 				"level": "a2",
@@ -593,7 +593,7 @@
 				"body": [
 					"Местоимения прямого дополнения: mi, ti, lo (его), la (её), La (вас, вежливая форма), ci, vi, li (их, м. р. или смешанная группа) и le (их, ж. р.). Как и в русском, выбор зависит от рода существительного, а не от того, человек это или предмет: «хлеб — его», «пицца — её». Il libro? Lo leggo stasera. La pizza? La mangio io. I biscotti? Li compro io. Le chiavi? Le ho io. Но будьте внимательны: род итальянского слова часто не совпадает с русским. Lo может заменять и целую мысль или предложение: Lo so (я знаю), Non lo so (не знаю), Lo dico sempre (я всегда это говорю).",
 					"Местоимение стоит перед спрягаемым глаголом, после non: Non la conosco. К инфинитиву оно присоединяется в конце, а инфинитив теряет конечное -e: Devo chiamarlo. С dovere, potere, volere и sapere его можно поставить и перед всей группой: Lo devo chiamare. Оба варианта правильны и одинаково употребительны. С большинством других глаголов возможна только слитная форма: Ho deciso di comprarlo. Ecco тоже присоединяет местоимение в конце: Eccolo! (вот он!), Eccole! (вот они!).",
-					"В passato prossimo lo и la обычно теряют гласную перед формой avere: l'ho visto, l'ha chiamata, l'abbiamo vista. Li и le — никогда: li ho visti, le ho viste. Причастие согласуется с lo, la, li и le: Hai visto Maria? Sì, l'ho vista. I ragazzi? Li ho visti ieri. Le foto? Le ho già mandate. Без этого окончания было бы непонятно, кого значит l'ho visto — его или её, так что согласование важно. С mi, ti, ci и vi оно необязательно: если говорит женщина, правильно и Mi hai visto?, и Mi hai vista?.",
+					"В passato prossimo lo и la обычно теряют гласную перед формой avere: l'ho visto, l'ha chiamata, l'abbiamo vista. Li и le — никогда: li ho visti, le ho viste. Причастие согласуется с lo, la, li и le: Hai visto Maria? Sì, l'ho vista. I ragazzi? Li ho visti ieri. Le foto? Le ho già mandate. Без этого окончания было бы непонятно, кого имеют в виду в l'ho visto — его или её, так что согласование важно. С mi, ti, ci и vi оно необязательно: если говорит женщина, правильно и Mi hai visto?, и Mi hai vista?.",
 					"Русский порядок слов свободный, и хочется поставить местоимение после глагола, как в «знаю его»: conosco lo. Это ошибка: lo conosco. После глагола в итальянском стоят только ударные формы lui, lei, loro, и только для противопоставления: Vedo lui, non lei. Вторая ловушка — род: по-русски «дверь — её», и по-итальянски la porta тоже женского рода (la chiudo), но il latte («молоко») мужского, поэтому lo bevo. Наконец, забывают согласование с li и le: про ключи le ho visto — ошибка, правильно le ho viste."
 				],
 				"examples": [
@@ -668,7 +668,7 @@
 					{
 						"id": "a2-direct-object-pronouns-5",
 						"text": "Hai visto Marco? Sì, l'ho visto al bar.",
-						"translation": "Ты видел Марко? Да, я видел его в баре.",
+						"translation": "Ты видел Марко? Да, я видел его в кафе.",
 						"focus": "l'ho",
 						"distractors": [
 							"gli ho",
@@ -721,7 +721,7 @@
 		},
 		{
 			"row": 6,
-			"label": "Косвенные дополнения: mi, ti, gli, le",
+			"label": "Местоимения косвенного дополнения",
 			"lesson": {
 				"id": "a2-indirect-object-pronouns",
 				"level": "a2",
@@ -734,9 +734,9 @@
 				],
 				"body": [
 					"Косвенное дополнение — это человек, которому что-то дают, говорят или посылают; по-русски он обычно стоит в дательном падеже: «ему», «ей», «им». Многие глаголы присоединяют его через a: dare, dire, scrivere, mandare, regalare, prestare, chiedere, rispondere, telefonare, spiegare, insegnare. Местоимение заменяет a + человек: a Marco → gli (Gli scrivo una mail), a Giulia → le (Le regalo un libro), a Lei, вежливо → Le (Le posso offrire un caffè?). Для «им» говорят gli: Ho visto i ragazzi e gli ho dato le chiavi. Старое loro, которое ставится после глагола, по-прежнему правильно и звучит официально или письменно: Ho dato loro le chiavi.",
-					"Место то же, что у прямых местоимений: перед спрягаемым глаголом, слитно с инфинитивом. Gli devo telefonare = Devo telefonargli. Исключение — loro: оно всегда стоит после глагола (Devo telefonare loro). В passato prossimo причастие с косвенным местоимением не согласуется, и le не теряет гласную: Le ho telefonato (я ей позвонил), сравните с L'ho chiamata (я её позвал), где la — прямое дополнение и причастие согласуется.",
-					"Главная трудность — знать, какие глаголы требуют a. Часто управление совпадает с русским: rispondere a qualcuno — «отвечать кому», telefonare a qualcuno — «звонить кому» (gli telefono); ringraziare, ascoltare и aspettare — прямые, как «благодарить, слушать, ждать кого» (lo ringrazio, li ascolto, ti aspetto). Но есть коварные расхождения: aiutare qualcuno — прямое дополнение, хотя по-русски «помогать кому» (la aiuto, а не le aiuto); chiedere и domandare — косвенное, хотя по-русски «спрашивать кого» (le chiedo, gli rispondo); chiamare qualcuno в значении «позвонить» — прямое (lo chiamo). Учите каждый глагол вместе с управлением, как в словаре: telefonare a qualcuno, aiutare qualcuno.",
-					"Русскому уху различать la и le нетрудно: «её» — la, «ей» — le. I called her — l'ho chiamata, но «я ей позвонил» — le ho telefonato, «я дал ей книгу» — le ho dato un libro. Ошибки появляются там, где русский падеж подсказывает неверное: «помогаю ей» — la aiuto, «спрашиваю её» — le chiedo. И помните: le — только «ей»; «ему» — всегда gli."
+					"Место то же, что у прямых местоимений: перед спрягаемым глаголом, слитно с инфинитивом. Gli devo telefonare = Devo telefonargli. Исключение — loro: оно всегда стоит после глагола (Devo telefonare loro). В passato prossimo причастие с косвенным местоимением не согласуется, и le не теряет гласную: Le ho telefonato (я ей позвонил), сравните с L'ho chiamata (тоже «я ей позвонил»), где la — прямое дополнение и причастие согласуется.",
+					"Главная трудность — знать, какие глаголы требуют a. Часто управление совпадает с русским: rispondere a qualcuno — «отвечать кому», telefonare a qualcuno — «звонить кому» (gli telefono); ringraziare, ascoltare и aspettare — прямые, как «благодарить, слушать, ждать кого» (lo ringrazio, li ascolto, ti aspetto). Но есть коварные расхождения: aiutare qualcuno — прямое дополнение, хотя по-русски «помогать кому» (la aiuto, а не le aiuto); chiedere и domandare — косвенное, хотя по-русски «спрашивать кого» (le chiedo, gli domando); chiamare qualcuno в значении «позвонить» — прямое (lo chiamo). Учите каждый глагол вместе с управлением, как в словаре: telefonare a qualcuno, aiutare qualcuno.",
+					"Русскому уху различать la и le нетрудно: «её» — la, «ей» — le. «Я дал ей книгу» — le ho dato un libro, «я ей позвонил» — le ho telefonato, но с chiamare — l'ho chiamata. Ошибки появляются там, где русский падеж подсказывает неверное: «помогаю ей» — la aiuto, «спрашиваю её» — le chiedo. И помните: le — только «ей»; «ему» — всегда gli."
 				],
 				"examples": [
 					{
@@ -1449,7 +1449,7 @@
 					"(così) ... come / (tanto) ... quanto: è alta come te, lavora quanto me"
 				],
 				"body": [
-					"Più (более) и meno (менее) ставятся перед прилагательным, наречием или существительным, а второй член сравнения вводится через di: Milano è più grande di Bologna, Marco è meno simpatico di suo fratello, Ho più tempo di te. Di сливается с артиклем: più alto del padre, più cara della mia. После di употребляются ударные местоимения: di me, di te, di lui, di lei, di noi. Конструкция похожа на русское сравнение без «чем»: «выше отца», «больше времени, чем у тебя». Перед числом «больше» — più di: più di cento persone, meno di dieci euro.",
+					"Più (более) и meno (менее) ставятся перед прилагательным, наречием или существительным, а второй член сравнения вводится через di: Milano è più grande di Bologna, Marco è meno simpatico di suo fratello, Ho più tempo di te. Di сливается с артиклем: più alto del padre, più cara della mia. После di употребляются ударные местоимения: di me, di te, di lui, di lei, di noi. Di здесь похоже на русское сравнение без «чем», с родительным падежом: «выше отца», «старше брата». Перед числом «больше» — più di: più di cento persone, meno di dieci euro.",
 					"Che заменяет di, когда сравниваются два прилагательных, два глагола, два наречия или две группы с предлогом, относящиеся к одному подлежащему: È più bello che utile (это скорее красиво, чем полезно), Mi piace più leggere che guardare la TV, Si mangia meglio a Bologna che a Milano. Che используется и для двух существительных при одном глаголе: Bevo più tè che caffè, Ho più amici che parenti.",
 					"Для равенства используйте (così)... come или (tanto)... quanto; così и tanto обычно опускаются: Anna è (così) alta come sua madre, Lavoro (tanto) quanto te. У buono и bene особые формы: migliore («лучше», прилагательное: un lavoro migliore) и meglio («лучше», наречие: parli meglio di me); так же peggiore и peggio. Più buono тоже правильно, в основном о еде и добрых людях: questa torta è più buona. Maggiore и minore значат «старший» и «младший» о братьях и сёстрах: mio fratello maggiore.",
 					"Русское «чем» соответствует то di, то che, и учащиеся злоупотребляют che: più alto che me — ошибка, нужно più alto di me. Как и «более лучше» в русском, più migliore и più meglio не существуют. Migliore относится к существительному, meglio — к глаголу: Il mio italiano è migliore, но Parlo meglio. В русском и то и другое — «лучше», поэтому проверяйте, что именно вы описываете. È meglio + инфинитив значит «лучше (сделать что-то)»: È meglio partire presto."

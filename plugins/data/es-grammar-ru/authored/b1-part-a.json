@@ -744,7 +744,7 @@
 					"будущее в прошедшем: Dijo que vendría. / habría + причастие: Habría preferido quedarme."
 				],
 				"body": [
-					"Вы уже пользуетесь condicional для вежливых просьб (¿Podrías...?) и советов (deberías). Его окончания -ía, -ías, -ía, -íamos, -íais, -ían присоединяются к целому инфинитиву (hablaría, comeríais), а неправильные глаголы берут основу будущего времени: tendría, vendría, saldría, pondría, podría, sabría, querría, habría, haría, diría. Внимание к форме vosotros: haríais, tendríais, со знаком ударения над í.",
+					"Вы уже пользуетесь condicional для вежливых просьб (¿Podrías...?) и советов (deberías). Его окончания -ía, -ías, -ía, -íamos, -íais, -ían присоединяются к целому инфинитиву (hablaría, comeríais), а неправильные глаголы берут основу будущего времени: tendría, vendría, saldría, pondría, podría, sabría, querría, habría, haría, diría. Обратите внимание на форму vosotros: haríais, tendríais, со знаком ударения над í.",
 					"Главная его задача — гипотезы, то есть то, что произошло бы в нереальной ситуации: Yo, en tu lugar, no lo haría (на твоём месте я бы этого не делал); Con más dinero, viajaríamos por todo el mundo; ¿Qué haríais vosotros en mi situación? Здесь он соответствует русскому «бы» с прошедшим временем, и на это сходство можно опереться. Как будущее время выражает догадку о настоящем, так condicional выражает догадку о прошлом: Serían las tres cuando llegó (было, наверное, около трёх, когда он пришёл) в отличие от Eran las tres (я знаю точно). И наконец, это будущее с точки зрения прошлого: Me dijo que vendría a la fiesta (он сказал, что придёт на праздник). Здесь русский идёт другим путём: в косвенной речи остаётся будущее время (сказал, что придёт), а испанский в рассказе о прошлом обычно ставит condicional: vendría.",
 					"Condicional perfecto, habría + причастие, говорит о том, что произошло бы в прошлом; пока достаточно его узнавать: Habría preferido quedarme en casa (я бы предпочёл остаться дома). Учтите: русское «бы» одно на все случаи (сделал бы — и сейчас, и тогда), а испанский различает haría и habría hecho.",
 					"Не путайте condicional с рассказом о привычках в прошлом. По-русски их передаёт прошедшее время несовершенного вида (в детстве мы каждое лето ездили в деревню), и испанский делает то же самое с помощью imperfecto: iba, а не iría. Условные предложения с si (si tuviera dinero, viajaría) появятся после imperfecto de subjuntivo."
@@ -1022,7 +1022,7 @@
 				"id": "b1-subjunctive-forms",
 				"level": "b1",
 				"title": "Presente de subjuntivo: формы",
-				"summary": "В presente de subjuntivo гласная окончания меняется (hable, coma, viva), неправильные глаголы строятся от формы yo (tenga, haga, diga), а у шести глаголов свои формы: sea, vaya, esté, dé, sepa, haya. Вы уже пользуетесь ими в повелительном наклонении.",
+				"summary": "В presente de subjuntivo гласная окончания меняется (hable, coma, viva), неправильные глаголы строятся от формы yo (tenga, haga, diga), а у шести глаголов свои формы: sea, vaya, esté, dé, sepa, haya. Вы уже пользуетесь ими в повелительном наклонении на usted и в отрицательном повелительном.",
 				"pattern": [
 					"-ar → -e: hable, hables, hable, hablemos, habléis, hablen / -er, -ir → -a: coma, viva, comáis",
 					"форма yo: tengo → tenga, hago → haga, conozco → conozca / ser → sea, ir → vaya, saber → sepa",
