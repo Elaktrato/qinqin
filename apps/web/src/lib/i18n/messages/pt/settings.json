@@ -410,6 +410,7 @@
 	"settings.dictionaryList.off": "desativado",
 	"settings.dictionaryList.position": "N.º {position}",
 	"settings.dictionaryList.title": "Dicionários em {language}",
+	"settings.dictionaryList.useDefault": "Usar a ordem predefinida",
 	"settings.features.drills.hint": "Mostrar ou ocultar cada exercício de «Praticar» em {workspace} (sempre só neste espaço de trabalho). Ocultar não elimina nada.",
 	"settings.features.drills.title": "Exercícios de «Praticar»",
 	"settings.features.hint": "Baralhos, o Leitor, o Diário, Gramática, Escritas e Estatísticas fazem parte da aplicação. Desativar um oculta a sua página, a ligação na navegação e os seus widgets para si; nada é eliminado, e as revisões, leituras e entradas do diário dos seus outros dispositivos continuam a contar para as estatísticas e as metas. Com as Estatísticas desativadas, a sua sequência, XP, meta diária e resumo semanal mantêm-se onde estuda.",

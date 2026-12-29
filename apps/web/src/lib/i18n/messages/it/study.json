@@ -670,6 +670,7 @@
 	"study.store.unreadableRow": "Questo elemento è stato salvato da una versione più recente di qinqin e non può essere modificato qui. Aggiorna l'app per modificarlo.",
 	"study.store.updateFailed": "Impossibile aggiornare la parola.",
 	"study.store.writeFailed": "Impossibile salvare le schede.",
+	"study.store.writeOffline": "Impossibile salvare le schede: serve una connessione al tuo server. Riprova quando sei online.",
 	"study.summary.cardsIn": "{count, plural, one {scheda in} many {di schede in} other {schede in}}",
 	"study.summary.companions": "Fino a {count} delle nuove schede sono di tipo Insalata di parole, Scrittura o Toni e vengono create la prima volta che le studi; in quel caso le parole senza frase, dati dei tratti o pinyin vengono saltate.",
 	"study.summary.decksDot": "{count, plural, one {mazzo ·} many {di mazzi ·} other {mazzi ·}}",

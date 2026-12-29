@@ -38,7 +38,7 @@
 	"practice.classifiers.gap": "lacuna",
 	"practice.classifiers.title": "Classificadores",
 	"practice.collocations.choicesLabel": "Escolha a palavra que preenche a lacuna",
-	"practice.collocations.description": "Expressões típicas das palavras que estuda, com uma palavra em falta: eine Entscheidung ___?",
+	"practice.collocations.description": "Expressões típicas das palavras que estuda, com uma palavra em falta: {example}?",
 	"practice.collocations.gap": "lacuna",
 	"practice.collocations.title": "Palavras que andam juntas",
 	"practice.conjugation.accepted": "Certo. A forma padrão é {answer}.",

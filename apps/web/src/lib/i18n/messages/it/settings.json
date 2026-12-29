@@ -410,6 +410,7 @@
 	"settings.dictionaryList.off": "disattivato",
 	"settings.dictionaryList.position": "N. {position}",
 	"settings.dictionaryList.title": "Dizionari di {language}",
+	"settings.dictionaryList.useDefault": "Usa l'ordine predefinito",
 	"settings.features.drills.hint": "Mostra o nascondi ogni esercizio negli Esercizi di {workspace} (sempre solo in questo spazio di lavoro). Nascondere non elimina nulla.",
 	"settings.features.drills.title": "Esercizi",
 	"settings.features.hint": "Mazzi, Lettore, Diario, Grammatica, Sistemi di scrittura e Statistiche fanno parte dell'app. Se ne disattivi uno, per te vengono nascosti la sua pagina, il suo link di navigazione e i suoi widget; non viene eliminato nulla, e i ripassi, le letture e le voci del diario dai tuoi altri dispositivi contano comunque per statistiche e obiettivi. Anche con Statistiche disattivate, la serie, gli XP, l'obiettivo giornaliero e il riepilogo settimanale restano dove studi.",

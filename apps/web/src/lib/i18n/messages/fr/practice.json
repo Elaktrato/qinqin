@@ -38,7 +38,7 @@
 	"practice.classifiers.gap": "trou",
 	"practice.classifiers.title": "Classificateurs",
 	"practice.collocations.choicesLabel": "Choisir le mot qui va dans le trou",
-	"practice.collocations.description": "Des expressions typiques des mots que vous étudiez, avec un mot manquant : eine Entscheidung ___ ?",
+	"practice.collocations.description": "Des expressions typiques des mots que vous étudiez, avec un mot manquant : {example} ?",
 	"practice.collocations.gap": "trou",
 	"practice.collocations.title": "Mots qui vont ensemble",
 	"practice.conjugation.accepted": "Exact. La forme standard est {answer}.",

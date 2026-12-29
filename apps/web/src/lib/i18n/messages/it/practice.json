@@ -38,7 +38,7 @@
 	"practice.classifiers.gap": "spazio vuoto",
 	"practice.classifiers.title": "Parole per contare",
 	"practice.collocations.choicesLabel": "Scegli la parola che va nello spazio",
-	"practice.collocations.description": "Espressioni tipiche delle parole che studi, con una parola mancante: eine Entscheidung ___?",
+	"practice.collocations.description": "Espressioni tipiche delle parole che studi, con una parola mancante: {example}?",
 	"practice.collocations.gap": "spazio vuoto",
 	"practice.collocations.title": "Parole che vanno insieme",
 	"practice.conjugation.accepted": "Giusto. La forma standard è {answer}.",

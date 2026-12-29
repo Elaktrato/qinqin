@@ -38,7 +38,7 @@
 	"practice.classifiers.gap": "пропуск",
 	"practice.classifiers.title": "Счётные слова",
 	"practice.collocations.choicesLabel": "Выберите слово для пропуска",
-	"practice.collocations.description": "Типичные сочетания слов, которые вы учите, с одним пропущенным словом: eine Entscheidung ___?",
+	"practice.collocations.description": "Типичные сочетания слов, которые вы учите, с одним пропущенным словом: {example}?",
 	"practice.collocations.gap": "пропуск",
 	"practice.collocations.title": "Сочетаемость слов",
 	"practice.conjugation.accepted": "Верно. Стандартная форма: {answer}.",

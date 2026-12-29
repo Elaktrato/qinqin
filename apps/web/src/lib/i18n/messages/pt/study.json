@@ -670,6 +670,7 @@
 	"study.store.unreadableRow": "Este item foi guardado por uma versão mais recente do qinqin e não pode ser alterado aqui. Atualize a aplicação para o alterar.",
 	"study.store.updateFailed": "Não foi possível atualizar a palavra.",
 	"study.store.writeFailed": "Não foi possível gravar os cartões.",
+	"study.store.writeOffline": "Não foi possível guardar os cartões: é preciso uma ligação ao seu servidor. Tente novamente quando tiver ligação.",
 	"study.summary.cardsIn": "{count, plural, one {cartão em} many {de cartões em} other {cartões em}}",
 	"study.summary.companions": "Até {count} dos cartões novos são de Salada de palavras, escrita ou tons, criados na primeira vez que os estuda; nesse caso, as palavras sem frase, dados de traços ou pinyin são ignoradas.",
 	"study.summary.decksDot": "{count, plural, one {baralho ·} many {de baralhos ·} other {baralhos ·}}",

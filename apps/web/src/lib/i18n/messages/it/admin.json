@@ -564,6 +564,7 @@
 	"admin.health.repairStarted": "Avviata. La riparazione viene eseguita in background; ricontrolla tra poco.",
 	"admin.health.run": "Ricontrolla",
 	"admin.health.slowFailed": "{count, plural, one {# controllo più lento non è stato eseguito. Ricontrolla per riprovare.} many {# di controlli più lenti non sono stati eseguiti. Ricontrolla per riprovare.} other {# controlli più lenti non sono stati eseguiti. Ricontrolla per riprovare.}}",
+	"admin.health.slowKept": "I controlli più lenti del database sono stati eseguiti {when}. «Ricontrolla» li esegue ora.",
 	"admin.health.slowPending": "{count, plural, one {# controllo più lento è ancora in corso…} many {# di controlli più lenti sono ancora in corso…} other {# controlli più lenti sono ancora in corso…}}",
 	"admin.health.summary": "{passed}, {warnings}, {problems}",
 	"admin.health.title": "Stato",

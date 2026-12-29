@@ -410,6 +410,7 @@
 	"settings.dictionaryList.off": "désactivé",
 	"settings.dictionaryList.position": "N° {position}",
 	"settings.dictionaryList.title": "Dictionnaires en {language}",
+	"settings.dictionaryList.useDefault": "Utiliser l’ordre par défaut",
 	"settings.features.drills.hint": "Afficher ou masquer chaque exercice de l’Entraînement de l’espace de travail {workspace} (toujours cet espace uniquement). Masquer ne supprime rien.",
 	"settings.features.drills.title": "Exercices d’entraînement",
 	"settings.features.hint": "Les paquets, le Lecteur, le Journal, la Grammaire, les Écritures et les Stats font partie de l’application. En désactiver un masque pour vous sa page, son lien de navigation et ses widgets ; rien n’est supprimé, et les révisions, lectures et entrées de journal de vos autres appareils comptent toujours dans vos statistiques et objectifs. Avec les Stats désactivées, votre série, vos XP, votre objectif quotidien et votre bilan hebdomadaire restent là où vous étudiez.",

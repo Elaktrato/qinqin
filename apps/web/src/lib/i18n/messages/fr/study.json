@@ -670,6 +670,7 @@
 	"study.store.unreadableRow": "Cet élément a été enregistré par une version plus récente de qinqin et ne peut pas être modifié ici. Mettez l’application à jour pour le modifier.",
 	"study.store.updateFailed": "Impossible de mettre à jour le mot.",
 	"study.store.writeFailed": "Impossible d’enregistrer les cartes.",
+	"study.store.writeOffline": "Impossible d’enregistrer les cartes : une connexion à votre serveur est nécessaire. Réessayez quand vous serez en ligne.",
 	"study.summary.cardsIn": "{count, plural, one {carte dans} many {de cartes dans} other {cartes dans}}",
 	"study.summary.companions": "Jusqu’à {count} des nouvelles cartes sont des cartes « Salade de mots », « Écriture » ou « Tons » créées la première fois que vous les étudiez ; les mots sans phrase, sans données de traits ou sans pinyin sont alors ignorés.",
 	"study.summary.decksDot": "{count, plural, one {paquet ·} many {de paquets ·} other {paquets ·}}",

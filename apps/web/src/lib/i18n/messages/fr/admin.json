@@ -564,6 +564,7 @@
 	"admin.health.repairStarted": "Lancée. La réparation s’exécute en arrière-plan ; vérifiez de nouveau dans un instant.",
 	"admin.health.run": "Vérifier de nouveau",
 	"admin.health.slowFailed": "{count, plural, one {# vérification plus lente n’a pas pu s’exécuter. Vérifiez de nouveau pour la relancer.} many {# de vérifications plus lentes n’ont pas pu s’exécuter. Vérifiez de nouveau pour les relancer.} other {# vérifications plus lentes n’ont pas pu s’exécuter. Vérifiez de nouveau pour les relancer.}}",
+	"admin.health.slowKept": "Les vérifications plus lentes de la base de données ont été exécutées {when}. « Vérifier de nouveau » les relance maintenant.",
 	"admin.health.slowPending": "{count, plural, one {# vérification plus lente est encore en cours…} many {# de vérifications plus lentes sont encore en cours…} other {# vérifications plus lentes sont encore en cours…}}",
 	"admin.health.summary": "{passed}, {warnings}, {problems}",
 	"admin.health.title": "État",
