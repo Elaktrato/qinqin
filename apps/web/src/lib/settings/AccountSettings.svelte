@@ -1,9 +1,9 @@
 <script lang="ts">
 	// Settings → Account (#366, the SettingsAccount board): a list of rows, each opening the account's own screen
 	// (Name and profile, Email under Ways to sign in, Password, Two-step sign-in, Access tokens, Your files, Privacy,
-	// Ways to sign in), the devices signed in ("Signed in on") and Your data. The interface language has its own
-	// screen, Settings → Language. The address shows
-	// shortened (maskEmail: the more private choice); no secret or code is ever shown here.
+	// Ways to sign in), Your data, then the devices signed in ("Signed in on"). The interface language has its own
+	// screen, Settings → Language. The address shows shortened (maskEmail: the more private choice); no secret or code
+	// is ever shown here.
 	import { onMount } from 'svelte';
 	import { errorText } from '#lib/api/apiErrors.ts';
 	import { t } from '#lib/i18n/index.ts';
@@ -159,6 +159,12 @@
 		sub={t('settings.account.rows.signinSub')}
 		href={settingsHref('signin')}
 	/>
+	<!-- Your data with the other rows, above the devices list, which loads late and would push it down. -->
+	<Row
+		label={t('settings.screens.yourdata')}
+		sub={t('settings.account.rows.yourdataSub')}
+		href={settingsHref('yourdata')}
+	/>
 </Section>
 
 <Section title={t('settings.account.sessions.title')}>
@@ -197,14 +203,6 @@
 		/>
 	{/if}
 	<Row label={t('settings.account.sessions.logoutAll')} onclick={() => (confirmingAll = true)} disabled={busy} />
-</Section>
-
-<Section>
-	<Row
-		label={t('settings.screens.yourdata')}
-		sub={t('settings.account.rows.yourdataSub')}
-		href={settingsHref('yourdata')}
-	/>
 </Section>
 
 <ConfirmSheet
