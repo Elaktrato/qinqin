@@ -75,8 +75,8 @@
           "meaning": "Who makes the chocolate cake?",
           "options": [
             {
-              "text": "The mum of the person in the café.",
-              "meaning": "The mum of the person in the café."
+              "text": "The café worker's mum.",
+              "meaning": "The café worker's mum."
             },
             {
               "text": "The customer's sister.",
@@ -90,8 +90,8 @@
           "answer": 0
         },
         {
-          "question": "How much is it?",
-          "meaning": "How much is it?",
+          "question": "How much does the customer pay?",
+          "meaning": "How much does the customer pay?",
           "options": [
             {
               "text": "Ten pounds.",
@@ -787,7 +787,7 @@
       "paragraphs": [
         "Lena is from Hamburg. She came to London to study English for two weeks. On her first morning, she wanted to take the Tube from her hotel near London Bridge to her school in Camden.",
         "At the station, she checked the map. It looked like a plate of colourful spaghetti. She needed the Northern line, the black one. She found it, got on a train and sat down with her phone.",
-        "After twenty minutes, she looked up. “The next station is Morden,” said a voice. “This train terminates at Morden.”",
+        "After half an hour, she looked up. “The next station is Morden,” said a voice. “This train terminates at Morden.”",
         "Morden? But she wanted Camden! Lena looked at the map again. Camden was in the north. Morden was at the end of the line, far to the south.",
         "An old man next to her smiled. “Wrong direction, love?”",
         "“Yes! What can I do?”",
@@ -982,7 +982,7 @@
           "paragraphs": [
             "Kate and Ali live in London. They work hard all year, and this summer they wanted a holiday without planes and airports. “Let's go to Cornwall,” said Kate. “There are beaches, little villages and the sea everywhere.”",
             "On Saturday morning, they took the train from Paddington station. The journey to Penzance, at the end of the line, takes about five hours. Ali bought coffee, sandwiches and a big newspaper.",
-            "For the first three hours, they saw only fields, cows and sheep. Ali fell asleep. Then, in Devon, near a town called Dawlish, the train came out right next to the sea. The water was so close that Kate could almost touch it.",
+            "For the first two hours, they saw only fields, cows and sheep. Ali fell asleep. Then, in Devon, near a town called Dawlish, the train came out right next to the sea. The water was so close that Kate could almost touch it.",
             "“Ali! Wake up! Look!”",
             "Ali woke up. Blue sea, red rocks, a little beach with children and dogs. “Wow,” he said. “Are we there yet?”",
             "“No,” said Kate. “Two more hours.”",
@@ -1073,7 +1073,7 @@
             "The next day, they took a small local train to St Ives. The line goes by the sea, and the views are beautiful. St Ives is a pretty town with little white houses, small streets and lovely beaches. Many artists live and work there because of the special light.",
             "At lunchtime, Ali bought two Cornish pasties from a bakery. A pasty is a kind of pie, with meat, potato, onion and a vegetable called swede inside. The woman in the shop said, “Eat them inside, dear, or hold them very carefully. The seagulls here are very clever.”",
             "Ali laughed. “It's only a bird.”",
-            "They sat on a wall by the harbour. Ali was just going to eat it when suddenly there was a big white shape and a loud noise. His lunch was gone. On the roof above them, a seagull was eating it and looking very pleased.",
+            "They sat on a wall by the harbour. Ali was just about to eat his pasty when suddenly there was a big white shape and a loud noise. His lunch was gone. On a roof nearby, a seagull was eating it and looking very pleased.",
             "Kate couldn't stop laughing. Ali said nothing. He went back to the bakery and bought another one. This time he ate it inside, at a table by the window, and he watched the bird the whole time."
           ],
           "glosses": [
@@ -1168,12 +1168,12 @@
           "paragraphs": [
             "On Tuesday, it rained from morning until night. Not a little rain, but heavy grey rain that came in from the sea.",
             "“What can we do?” asked Ali. “We can't go to the beach.”",
-            "Mrs Penrose, who ran the guest house where they were staying, had an idea. “Go to the Eden Project. It's about an hour and a half away by bus. You'll be inside all day, and it's always warm there.”",
+            "Mrs Penrose, who ran the guest house where they were staying, had an idea. “Go to the Eden Project. It's about an hour and a half away by train and bus. You'll be inside all day, and it's always warm there.”",
             "The Eden Project is a huge garden with two giant buildings that look like bubbles. In the first one, there was a rainforest, with tall trees, banana plants and even a waterfall. It was very hot and wet inside.",
             "Ali took off his coat. Then he took off his jumper. “It's thirty degrees in here!”",
             "“Mrs Penrose said it was warm,” said Kate. “She was right.”",
             "In the second building, it was warm, dry and bright, with plants from hot, sunny countries: olive trees, lemons and colourful flowers. Kate took photos of everything. Then they had soup and hot chocolate in the café.",
-            "When they went outside again, the rain was still falling. “That was a perfect rainy day,” said Kate. Ali agreed. Ali was wet twice: first from the heat inside, then from the rain outside."
+            "When they went outside again, the rain was still falling. “That was a perfect rainy day,” said Kate. Ali agreed, but he had been wet twice that day: first from the heat inside, then from the rain outside."
           ],
           "glosses": [
             {
@@ -1246,16 +1246,16 @@
               "meaning": "Why was Ali wet at the end of the day?",
               "options": [
                 {
-                  "text": "He fell in the waterfall.",
-                  "meaning": "He fell in the waterfall."
+                  "text": "Because he fell in the waterfall.",
+                  "meaning": "Because he fell in the waterfall."
                 },
                 {
-                  "text": "He went swimming in the sea.",
-                  "meaning": "He went swimming in the sea."
+                  "text": "Because he walked in the rain to the bus stop.",
+                  "meaning": "Because he walked in the rain to the bus stop."
                 },
                 {
-                  "text": "From the heat and the rain.",
-                  "meaning": "From the heat and the rain."
+                  "text": "Because of the heat inside and the rain outside.",
+                  "meaning": "Because of the heat inside and the rain outside."
                 }
               ],
               "answer": 2
@@ -1681,11 +1681,11 @@
       "paragraphs": [
         "Every summer, our village holds a fête on the green behind the church. There are stalls selling jam and old books, a brass band, a dog show and, most important of all, the cake competition.",
         "For ten years, my dad had entered his Victoria sponge, and for ten years he had come second, always behind Mrs Pritchard from the house next to the post office. Her sponge is perfect: light, golden and filled with exactly the right amount of jam and cream.",
-        "This year, Dad had a plan. When he was up in the attic in the spring, he found his late mother's old recipe book. Inside was a sponge recipe in her careful handwriting. “This is it,” he said. “This is the one.”",
+        "This year, Dad had a plan. In the spring, up in the attic, he had found his late mother's old recipe book. Inside was a sponge recipe in her careful handwriting. “This is it,” he said. “This is the one.”",
         "He practised for weeks. The whole family ate sponge cake for breakfast, lunch and dinner. By the day of the fête, none of us wanted to see a cake ever again.",
         "At three in the afternoon, the judge, a retired head teacher, tasted every cake slowly and in silence. Then she announced the winner: my dad. Even Mrs Pritchard clapped.",
         "Afterwards, she came over to congratulate him. “May I ask where you found the recipe?” Dad, very proud, showed her the book. She looked at the page for a long moment, and then she began to laugh.",
-        "On the back of the page, in my grandmother's writing, it said: “Mrs Pritchard's sponge. She gave it to me the summer we moved here.”"
+        "On the back of the page, which Dad had never turned over, in my grandmother's writing, it said: “Mrs Pritchard's sponge. She gave it to me the summer we moved here.”"
       ],
       "names": [
         "Victoria",
@@ -1788,8 +1788,8 @@
         "It began with one parcel for the woman at number twelve. The delivery driver knocked on Tom's door instead, because nobody was in at number twelve. “Could you take this for your neighbour?” he asked. Tom said yes, of course. That was his mistake.",
         "After a month, he was receiving parcels for half the street. Shoes for the students at number nine, a huge box of dog food for the Parkers, and, for old Mr Ahmed, something heavy and mysterious that made a strange noise inside.",
         "At first, Tom felt a little annoyed. His hallway was full of boxes, and the doorbell interrupted every important video call. But slowly he noticed something. People came to collect their parcels, and they stayed to chat.",
-        "He learned that the students were training to be nurses. Mrs Parker brought him a lemon cake to say thank you. And Mr Ahmed's mysterious parcel turned out to be an antique clock, which he invited Tom to see. They spent the whole afternoon over cups of tea, talking about clocks.",
-        "Back then, Tom did not know a single person on his street. Now, when he walks to the shop, everyone says hello. He still works from home, but his life is not quiet any more. He is quite happy about that."
+        "He learned that the students were training to be nurses. Mrs Parker brought him a lemon cake to say thank you. And Mr Ahmed's mysterious parcel turned out to be an antique clock, and he invited Tom round to see it. They spent the whole afternoon over cups of tea, talking about clocks.",
+        "Before the parcels started arriving, Tom did not know a single person on his street. Now, when he walks to the shop, everyone says hello. He still works from home, but his life is not quiet any more. He is quite happy about that."
       ],
       "names": [
         "Tom",
@@ -1878,7 +1878,7 @@
       "paragraphs": [
         "Every year on the twenty-fifth of January, people in Scotland, and Scots all around the world, celebrate Burns Night. It is the birthday of Robert Burns, Scotland's national poet, who was born more than two hundred and sixty years ago.",
         "A traditional Burns supper follows a fixed order. Guests often arrive to the sound of the pipes. After a short prayer, the main dish is carried in: the haggis. It is made from a sheep's heart, liver and lungs, mixed with oatmeal, onion and spices, and, by tradition, cooked inside a sheep's stomach. It may not sound delicious, but many people who try it are surprised by how good it is.",
-        "Before anyone eats, someone stands up and says a famous poem by Burns by heart, “Address to a Haggis”. At the most dramatic moment, the speaker cuts the haggis open with a knife. Then it is served with “neeps and tatties” and often with a glass of whisky.",
+        "Before anyone eats, someone stands up and says Burns's famous poem “Address to a Haggis” from memory. At the most dramatic moment, the speaker cuts the haggis open with a knife. Then it is served with “neeps and tatties” and often with a glass of whisky.",
         "The evening continues with more poems, speeches and songs. At the end, everyone stands, holds hands and sings a song that Burns wrote down and made famous, “Auld Lang Syne”. You may know it already: in many countries, people sing it at midnight on New Year's Eve."
       ],
       "names": [
@@ -1892,6 +1892,11 @@
         "New Year's Eve"
       ],
       "glosses": [
+        {
+          "word": "pipes",
+          "reading": "",
+          "meaning": "here: bagpipes, a Scottish instrument; you blow air into a bag and it comes out through pipes"
+        },
         {
           "word": "twenty-fifth",
           "reading": "",
@@ -2061,8 +2066,8 @@
               "meaning": "How do people pay for Priya's show?",
               "options": [
                 {
-                  "text": "They buy tickets online.",
-                  "meaning": "They buy tickets online."
+                  "text": "They buy tickets online before the show.",
+                  "meaning": "They buy tickets online before the show."
                 },
                 {
                   "text": "They pay at the pub bar.",
@@ -2165,7 +2170,7 @@
           "title": "An audience of three",
           "paragraphs": [
             "At five, Priya stood behind the curtain and looked at the room. Forty chairs. Three people.",
-            "Two of them were a German couple in matching rain jackets, Jonas and Heike, who, as Jonas explained later, had come in because of the rain and the word “dry” on Callum's sign. The third was a thin man in a yellow raincoat who sat in the front row with a notebook on his knee.",
+            "Two of them were a German couple in matching rain jackets, Jonas and Heike. Jonas explained later that they had come in because of the rain and the word “dry” on Callum's sign. The third was a thin man in a yellow raincoat who sat in the front row with a notebook on his knee.",
             "Priya took a deep breath and walked out. “Good evening, everyone! Or both of you, and you, sir.”",
             "The Germans laughed, a little nervously. The man in the yellow raincoat wrote something down.",
             "She told her jokes about the British and the weather. She told the story of her grandmother, who had lived in Leeds for fifty years but still believed that English food was a kind of punishment. Slowly, the Germans began to laugh properly, and Heike laughed so loudly that someone upstairs in the pub knocked on the floor.",
@@ -2210,16 +2215,16 @@
               "meaning": "Why did Jonas and Heike come to the show?",
               "options": [
                 {
-                  "text": "It was raining and Callum's sign said “dry”.",
-                  "meaning": "It was raining and Callum's sign said “dry”."
+                  "text": "Because of the rain and Callum's sign.",
+                  "meaning": "Because of the rain and Callum's sign."
                 },
                 {
-                  "text": "They knew Priya from Leeds.",
-                  "meaning": "They knew Priya from Leeds."
+                  "text": "Because they knew Priya from Leeds.",
+                  "meaning": "Because they knew Priya from Leeds."
                 },
                 {
-                  "text": "A friend told them about it.",
-                  "meaning": "A friend told them about it."
+                  "text": "Because a friend told them about it.",
+                  "meaning": "Because a friend told them about it."
                 }
               ],
               "answer": 0
@@ -2313,8 +2318,8 @@
                   "meaning": "Callum."
                 },
                 {
-                  "text": "Jonas.",
-                  "meaning": "Jonas."
+                  "text": "A woman from the pub downstairs.",
+                  "meaning": "A woman from the pub downstairs."
                 },
                 {
                   "text": "The man in the yellow raincoat.",
@@ -2352,9 +2357,9 @@
             "Priya did the same show she had done every day for more than three weeks, but tonight it felt different. Every joke worked. When she apologised to the ceiling, the whole room shouted “Sorry!” back at her.",
             "At the end, she thanked the audience, the pub, and above all Callum, who had lent her his sofa, his coffee and his cardboard. Then she held up the bucket. “Please don't feel you have to give anything,” she said. “Sorry for asking.”",
             "The bucket was so heavy that Callum had to help her carry it.",
-            "Later, they climbed up to Calton Hill to watch the festival fireworks over the castle, together with what looked like half of Edinburgh. Priya was exhausted, and she had a cold from the rain.",
+            "Later, they climbed up Calton Hill with what looked like half of Edinburgh and looked down at the lights of the city and the castle. Priya was exhausted, and she had a cold from the rain.",
             "“So,” said Callum. “Will you come back next year?”",
-            "She watched the sky explode in red and gold. “Sorry,” she said, smiling. “I'm afraid I will.”"
+            "She looked at the lights below them. “Sorry,” she said, smiling. “I'm afraid I will.”"
           ],
           "glosses": [
             {
@@ -2413,20 +2418,20 @@
               "answer": 0
             },
             {
-              "question": "Where did Priya and Callum watch the fireworks?",
-              "meaning": "Where did Priya and Callum watch the fireworks?",
+              "question": "Where did Priya and Callum go at the end of the night?",
+              "meaning": "Where did Priya and Callum go at the end of the night?",
               "options": [
                 {
-                  "text": "From the castle.",
-                  "meaning": "From the castle."
+                  "text": "To the castle.",
+                  "meaning": "To the castle."
                 },
                 {
-                  "text": "From Calton Hill.",
-                  "meaning": "From Calton Hill."
+                  "text": "To Calton Hill.",
+                  "meaning": "To Calton Hill."
                 },
                 {
-                  "text": "From the pub.",
-                  "meaning": "From the pub."
+                  "text": "To the pub.",
+                  "meaning": "To the pub."
                 }
               ],
               "answer": 1
@@ -2464,7 +2469,7 @@
         {
           "title": "Goodbye, Zagreb",
           "paragraphs": [
-            "The email arrived on a grey Tuesday in March. Marta read it three times before she believed it. The small games company in Manchester, where she had had a video interview two weeks earlier, was offering her a job as a designer.",
+            "The email arrived on a grey Tuesday in March. Marta read it three times before she believed it. The small games company in Manchester that had interviewed her by video two weeks earlier was offering her a job as a designer.",
             "She was nearly thirty, she had lived in Zagreb all her life, and she had never been to England. That evening, she told her parents.",
             "Her father was proud and immediately started looking for flights. Her mother was worried. “Manchester? Isn't that the city where it rains all the time? And what will you eat? The English don't know how to cook.”",
             "“Mum, that's not true,” said Marta, although she was not completely sure.",
@@ -2836,7 +2841,7 @@
           "paragraphs": [
             "In December, Marta's mother came to visit. She arrived at the airport wearing two coats and carrying a suitcase full of food.",
             "Marta showed her everything: the old mill where she worked, the huge library with its round reading room, the Christmas markets in the city centre, where they had mulled wine and German sausages. Her mother looked at it all with suspicion at first, and then, slowly, with interest.",
-            "On the third day, they had Sunday lunch with Josh and Aisha: roast chicken, roast potatoes, vegetables and something Josh called Yorkshire puddings. Her mother asked for the recipe. Josh was so pleased that he stopped playing the drums for the whole weekend.",
+            "On the third day, they had Sunday lunch with Josh and Aisha: roast chicken, roast potatoes, vegetables and something Josh called Yorkshire puddings. Her mother asked for the recipe. Josh was so pleased that he did not play the drums for the rest of her visit.",
             "“Your friends are kind,” her mother said that evening. “And it has not rained once. You lied to me.”",
             "“I never said it would rain,” said Marta. “You did.”",
             "At that moment, as if it had been listening, the rain began.",
@@ -2914,8 +2919,8 @@
                   "meaning": "Roast chicken with Yorkshire puddings."
                 },
                 {
-                  "text": "Fish and chips.",
-                  "meaning": "Fish and chips."
+                  "text": "Fish and chips with mushy peas.",
+                  "meaning": "Fish and chips with mushy peas."
                 }
               ],
               "answer": 1

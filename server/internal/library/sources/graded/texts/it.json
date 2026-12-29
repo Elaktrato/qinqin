@@ -324,7 +324,7 @@
     "Poi Rosa compra il formaggio e il pane. Adesso la borsa è molto pesante.",
     "Marco vede la signora e dice:",
     "— Signora, aspetti! Le porto io la borsa alla macchina.",
-    "— Grazie, Marco. Sei un bravo ragazzo. E sai cosa? Adesso prendo anche le arance!"
+    "— Grazie, Marco. Sei un bravo ragazzo. E sai che ti dico? Adesso prendo anche le arance!"
    ],
    "names": [
     "Rosa",
@@ -415,7 +415,7 @@
    "title": "In albergo",
    "paragraphs": [
     "— Buonasera. Ho una prenotazione per due notti, a nome Anna Bianchi.",
-    "— Buonasera, signora Bianchi. Sì, una camera per una persona, per due notti. È una bella camera, con la finestra sul giardino. Ha un documento?",
+    "— Buonasera, signora Bianchi. Sì, una camera singola per due notti. È una bella camera, con la finestra sul giardino. Ha un documento?",
     "— Sì, ecco.",
     "— Grazie. La sua camera è la numero dodici, al primo piano. Ecco la chiave.",
     "— C'è l'ascensore?",
@@ -437,6 +437,11 @@
      "word": "prenotazione",
      "reading": "la prenotazione",
      "meaning": "booking, reservation"
+    },
+    {
+     "word": "singola",
+     "reading": "singolo",
+     "meaning": "single (camera singola: single room)"
     },
     {
      "word": "documento",
@@ -825,7 +830,7 @@
    "paragraphs": [
     "— Pronto?",
     "— Buongiorno, chiamo per l'annuncio dell'appartamento in via Garibaldi. È ancora libero?",
-    "— Sì, è ancora libero.",
+    "— Sì, sono il proprietario. È ancora libero.",
     "— Mi può dire qualcosa sull'appartamento?",
     "— Ci sono due camere, una cucina, un bagno e un piccolo balcone. È al quarto piano.",
     "— Ci sono anche i mobili?",
@@ -848,6 +853,11 @@
      "word": "spese",
      "reading": "la spesa",
      "meaning": "costs, charges"
+    },
+    {
+     "word": "proprietario",
+     "reading": "il proprietario",
+     "meaning": "owner"
     },
     {
      "word": "condominio",
@@ -1065,7 +1075,7 @@
       "Marta e Davide abitano a Torino. Quest'anno hanno deciso di passare le vacanze di agosto in Sicilia. Per Davide è il primo viaggio al sud, ma Marta conosce bene l'isola: sua nonna è nata a Catania.",
       "Arrivano a Palermo in aereo un sabato mattina. Quando escono dall'aeroporto, fa un caldo incredibile.",
       "— Più di trenta gradi alle dieci di mattina! — dice Davide. — A Torino adesso fa molto meno caldo.",
-      "Il loro albergo è piccolo, in centro, in una strada stretta vicino alla piazza. L'albergo è del signor Salvo, un uomo simpatico che parla molto e molto velocemente.",
+      "Il loro albergo è piccolo, in centro, in una strada stretta vicino a una piazza. L'albergo è del signor Salvo, un uomo simpatico che parla molto e molto velocemente.",
       "— Prima cosa: dovete andare al mercato di Ballarò. Lì si mangia il cibo di strada più buono di Palermo!",
       "Al mercato c'è tanta gente. Si vendono pesce, frutta, verdura e formaggi, e tutti parlano forte. Davide prova subito un'arancina: una palla di riso fritta, con la carne e il pomodoro dentro.",
       "— Buonissimo questo arancino! — dice.",
@@ -1157,7 +1167,7 @@
       "Cefalù è un posto speciale. Ha strade strette, case antiche e una grande chiesa, il Duomo, con una montagna dietro.",
       "Marta vuole visitare il Duomo, Davide vuole andare in spiaggia. Alla fine decidono così: la mattina il Duomo, il pomeriggio il mare.",
       "In spiaggia Davide si addormenta. Dorme per tre ore sotto il sole di agosto, senza cappello. Quando si sveglia, ha la faccia e la schiena rosse come un pomodoro.",
-      "— Non riesco neanche a mettere la maglietta! — dice.",
+      "— Non riesco neanche a mettermi la maglietta! — dice.",
       "La sera cenano in un piccolo ristorante vicino al mare. Mangiano la pasta con le sarde, un piatto tipico di Palermo, e bevono un bicchiere di vino bianco. Il cameriere guarda Davide e sorride.",
       "— Primo viaggio in Sicilia, vero?",
       "— Come lo sa?",
@@ -1178,6 +1188,11 @@
        "word": "addormenta",
        "reading": "addormentarsi",
        "meaning": "to fall asleep"
+      },
+      {
+       "word": "mettermi",
+       "reading": "mettersi",
+       "meaning": "to put on (clothes)"
       },
       {
        "word": "sarde",
@@ -1342,12 +1357,12 @@
     {
      "title": "Granita a colazione",
      "paragraphs": [
-      "Giovedì Marta e Davide vanno in treno a Siracusa. Lì dormono da Rosaria, una cugina della nonna di Marta. Rosaria è una signora piccola e allegra. Abita a Ortigia, la parte più antica della città: è una piccola isola, e dalla città ci si arriva a piedi, su uno dei suoi ponti.",
+      "Giovedì Marta e Davide vanno in treno a Siracusa. Lì dormono da Rosaria, una cugina della nonna di Marta. Rosaria è una signora piccola e allegra. Abita a Ortigia, la parte più antica della città: è una piccola isola, e dalla città ci si arriva a piedi, passando su un ponte.",
       "La mattina Rosaria li porta al bar per una vera colazione d'estate: granita e brioche.",
       "— La granita a colazione? — chiede Davide.",
       "— Certo! D'estate qui tutti fanno così. Prova quella al limone, o quella al caffè.",
       "Davide prova la granita al caffè e, dopo cinque minuti, ne ordina un'altra.",
-      "Poi visitano il teatro antico. L'hanno fatto i Greci, più di venti secoli fa, e ancora oggi, ogni anno, ci sono spettacoli.",
+      "Poi visitano il teatro antico. L'hanno costruito i Greci, più di venti secoli fa, e ancora oggi, ogni anno, ci sono spettacoli.",
       "La sera Rosaria cucina per loro: pesce fresco, insalata di pomodori e tanto pane. Mentre mangiano, racconta storie della nonna di Marta da giovane.",
       "— Tua nonna era la ragazza più bella di Catania. E anche la più testarda!",
       "Marta ride. — È ancora così, Rosaria. Non è cambiata per niente."
@@ -1356,7 +1371,7 @@
       {
        "word": "granita",
        "reading": "la granita",
-       "meaning": "crushed-ice dessert"
+       "meaning": "semi-frozen dessert of water, sugar and fruit or coffee"
       },
       {
        "word": "brioche",
@@ -1367,6 +1382,11 @@
        "word": "testarda",
        "reading": "testardo",
        "meaning": "stubborn"
+      },
+      {
+       "word": "costruito",
+       "reading": "costruire",
+       "meaning": "to build"
       }
      ],
      "questions": [
@@ -1527,7 +1547,7 @@
    "kind": "info",
    "title": "Ferragosto",
    "paragraphs": [
-    "Il quindici agosto in Italia è Ferragosto, uno dei giorni di festa più amati dell'estate. Il nome viene dal latino feriae Augusti, il riposo di Augusto: l'imperatore che più di venti secoli fa volle dare ai contadini alcuni giorni di riposo dopo il duro lavoro nei campi. Più tardi la Chiesa ha fissato la festa al quindici agosto, il giorno dell'Assunzione della Madonna.",
+    "Il quindici agosto in Italia è Ferragosto, uno dei giorni di festa più amati dell'estate. Il nome viene dal latino feriae Augusti, il riposo di Augusto: l'imperatore che più di venti secoli fa ha voluto dare ai contadini alcuni giorni di riposo dopo il duro lavoro nei campi. Più tardi la Chiesa ha fissato la festa al quindici agosto, il giorno dell'Assunzione della Madonna.",
     "Oggi, però, per quasi tutti gli italiani Ferragosto significa soprattutto una cosa: vacanza. Molte fabbriche e molti uffici chiudono per una o due settimane, e nelle grandi città come Milano o Torino molti negozi restano chiusi. Chi rimane in città trova strade vuote e uno strano silenzio, e a volte deve camminare parecchio per trovare un bar aperto.",
     "Chi parte, invece, deve avere pazienza: nei giorni prima di Ferragosto le autostrade sono piene di macchine dirette verso il mare e la montagna, e alla radio si sentono di continuo notizie sul traffico.",
     "Il giorno di Ferragosto si passa con la famiglia o con gli amici. C'è chi fa una gita in montagna, chi organizza un lungo pranzo in spiaggia e chi prepara la carne alla griglia in campagna. In molti paesi la sera ci sono feste in piazza, musica e fuochi d'artificio, sul mare o sul lago.",
@@ -1853,7 +1873,7 @@
     "Alle nove precise Sara era lì, con un quaderno e una penna. Gli altri sono arrivati con calma, uno dopo l'altro: il signor Ferri del secondo piano, la famiglia Esposito con il bambino in braccio, due studenti del quinto piano e, per ultima, la signora Gallo, la più anziana del palazzo, che vive lì da sempre.",
     "L'amministratore ha cominciato a leggere la lista dei problemi: il portone che non si chiude bene, le biciclette nel cortile, la spazzatura. Ma ogni punto diventava una lunga discussione. Il signor Ferri si lamentava del rumore degli studenti, gli studenti si lamentavano del cane del signor Ferri, e tutti se la prendevano con l'amministratore, il povero uomo con la lista.",
     "Dopo due ore nessuno aveva deciso niente. A un certo punto la signora Gallo si è alzata in piedi.",
-    "— Scusate, ma sono le undici passate, e io di solito vado a letto alle dieci. Propongo una cosa: il portone lo ripara mio nipote, che sa riparare tutto. Le biciclette restano nel cortile, ma in ordine. E il cane… il cane è l'unico che stasera non abbia fatto rumore.",
+    "— Scusate, ma sono le undici passate, e io di solito vado a letto alle dieci. Propongo una cosa: il portone lo ripara mio nipote, che sa aggiustare tutto. Le biciclette restano nel cortile, ma in ordine. E il cane… il cane è l'unico che stasera non abbia fatto rumore.",
     "Per un momento c'è stato silenzio. Poi tutti hanno riso, e in cinque minuti hanno votato tutto.",
     "Uscendo, Sara ha pensato che forse vivere in un condominio non fosse poi così difficile. Bastava avere una signora Gallo."
    ],
@@ -1940,8 +1960,8 @@
        "meaning": "The property manager."
       },
       {
-       "text": "Il signor Ferri.",
-       "meaning": "Mr Ferri."
+       "text": "La signora Gallo.",
+       "meaning": "Mrs Gallo herself."
       },
       {
        "text": "Il nipote della signora Gallo.",
@@ -1958,7 +1978,7 @@
    "kind": "story",
    "title": "Il regionale delle sette",
    "paragraphs": [
-    "Ogni mattina, da cinque anni, Marco prende il treno regionale delle sette e dieci da Pavia a Milano. Ormai li conosce tutti di vista: la studentessa che dorme con la testa appoggiata al finestrino, il signore che legge il giornale, la donna che telefona alla figlia ogni giorno alla stessa ora.",
+    "Ogni mattina, da cinque anni, Marco prende il treno regionale delle sette e dieci da Pavia a Milano. Ormai conosce di vista tutti i passeggeri: la studentessa che dorme con la testa appoggiata al finestrino, il signore che legge il giornale, la donna che telefona alla figlia ogni giorno alla stessa ora.",
     "Per cinque anni non si sono mai parlati. Si salutano con un piccolo sorriso, e basta.",
     "Un martedì di novembre, però, alla stazione c'è un annuncio: «Il treno regionale delle sette e dieci è in ritardo di quaranta minuti». Dopo dieci minuti il ritardo diventa di un'ora. Poi arriva la notizia peggiore: il treno è stato cancellato per un guasto.",
     "Sul binario la gente sospira. Il signore del giornale guarda Marco e dice:",
@@ -2201,7 +2221,7 @@
       "— No, quello lo sceglie la contrada. Quasi mai è di Siena: è un professionista.",
       "— E lo pagate molto?",
       "Elena ride. — Questa è una domanda che a Siena non si fa.",
-      "Nei giorni successivi ci sono le prove: sei piccole corse nella piazza, perché cavalli e fantini possano conoscere la terra e le curve del Campo. Chiara non ne perde una e, senza capire bene come, comincia anche lei a fare il tifo per Orione."
+      "La sera stessa cominciano le prove: sei piccole corse nella piazza, fino alla mattina del Palio, perché cavalli e fantini possano conoscere la terra e le curve del Campo. Chiara non ne perde una e, senza capire bene come, comincia anche lei a fare il tifo per Orione."
      ],
      "glosses": [
       {
@@ -2218,11 +2238,6 @@
        "word": "stalla",
        "reading": "la stalla",
        "meaning": "stable"
-      },
-      {
-       "word": "successivi",
-       "reading": "successivo",
-       "meaning": "following"
       },
       {
        "word": "fantino",
@@ -2712,15 +2727,15 @@
        "meaning": "What does his mother think of Milan?",
        "options": [
         {
-         "text": "Che c'è sempre la nebbia.",
+         "text": "Che ci sia sempre la nebbia.",
          "meaning": "That it is always foggy."
         },
         {
-         "text": "Che è troppo vicina.",
+         "text": "Che sia troppo vicina.",
          "meaning": "That it is too close."
         },
         {
-         "text": "Che è una città di mare.",
+         "text": "Che sia una città di mare.",
          "meaning": "That it is a seaside city."
         }
        ],
@@ -2873,7 +2888,7 @@
       {
        "word": "anticipo",
        "reading": "l'anticipo",
-       "meaning": "in anticipo: early"
+       "meaning": "advance; con mezz'ora di anticipo: half an hour early"
       },
       {
        "word": "accorge",

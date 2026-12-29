@@ -24,7 +24,7 @@
     "— Deux croissants et un pain au chocolat. Ils sont chauds ?",
     "— Oui, très chauds. Ils sont de ce matin.",
     "— Super ! Et un gâteau au chocolat pour ce soir. C’est l’anniversaire de mon fils.",
-    "— C’est bien ! Il a quel âge ?",
+    "— Bon anniversaire à lui ! Il a quel âge ?",
     "— Il a six ans aujourd’hui.",
     "— Voilà. C’est tout ?",
     "— Oui, c’est tout. C’est combien ?",
@@ -203,7 +203,7 @@
    "paragraphs": [
     "En France, il y a quatre saisons : le printemps, l’été, l’automne et l’hiver.",
     "Au printemps, il ne fait pas très chaud. Il pleut souvent, mais il y a aussi du soleil.",
-    "En été, il fait chaud, surtout dans le sud. Beaucoup de Français partent en vacances en juillet ou en août. Ils vont à la mer ou à la montagne.",
+    "En été, il fait chaud, surtout dans le Sud. Beaucoup de Français partent en vacances en juillet ou en août. Ils vont à la mer ou à la montagne.",
     "En automne, il pleut beaucoup et il y a du vent.",
     "En hiver, il fait froid. À Paris, il ne neige pas souvent. Mais dans les Alpes, il neige beaucoup, et les gens vont à la montagne pour faire du ski."
    ],
@@ -211,7 +211,8 @@
     "Français",
     "France",
     "Alpes",
-    "Paris"
+    "Paris",
+    "Sud"
    ],
    "glosses": [
     {
@@ -887,6 +888,11 @@
    ],
    "glosses": [
     {
+     "word": "Chandeleur",
+     "reading": "la Chandeleur",
+     "meaning": "Candlemas, the second of February, when the French eat crêpes"
+    },
+    {
      "word": "dessous",
      "reading": "le voisin du dessous",
      "meaning": "downstairs (neighbour)"
@@ -967,11 +973,11 @@
      "title": "Le départ",
      "paragraphs": [
       "Camille et Hugo habitent à Paris. Ils travaillent beaucoup et ils sont fatigués. En juillet, ils ont enfin une semaine de vacances.",
-      "— Cette année, on ne va pas dans le sud, dit Camille. Il fait trop chaud et il y a trop de monde. On va en Bretagne !",
+      "— Cette année, on ne va pas dans le Sud, dit Camille. Il fait trop chaud et il y a trop de monde. On va en Bretagne !",
       "— En Bretagne ? Mais il pleut tout le temps, là-bas.",
       "— Ce n’est pas vrai. Et puis, il y a la mer, les crêpes… Tu vas adorer.",
       "Le samedi matin, ils prennent le train à la gare Montparnasse. Le voyage dure un peu plus de deux heures. Hugo dort, Camille regarde le paysage : des champs, des vaches, de petits villages.",
-      "À Saint-Malo, le ciel est bleu. Ils vont à pied jusqu’à leur chambre d’hôtes, une vieille maison en pierre près de la plage. La propriétaire, madame Le Gall, les attend devant la porte avec son chien, Biscotte.",
+      "À Saint-Malo, le ciel est bleu. Ils vont à pied jusqu’à leur chambre d’hôtes, dans une vieille maison en pierre près de la plage. La propriétaire, madame Le Gall, les attend devant la porte avec son chien, Biscotte.",
       "— Bienvenue ! Vous avez fait bon voyage ? Vous voyez, il fait beau. Ici, il ne pleut pas tout le temps. Ça, c’est ce qu’on dit à Paris !",
       "Camille regarde Hugo en souriant. Hugo ne dit rien."
      ],
@@ -994,11 +1000,11 @@
      ],
      "questions": [
       {
-       "question": "Pourquoi est-ce que Camille ne veut pas aller dans le sud ?",
+       "question": "Pourquoi est-ce que Camille ne veut pas aller dans le Sud ?",
        "meaning": "Why doesn’t Camille want to go to the south?",
        "options": [
         {
-         "text": "Les hôtels du sud sont beaucoup trop chers.",
+         "text": "Les hôtels du Sud sont beaucoup trop chers.",
          "meaning": "The hotels in the south are far too expensive."
         },
         {
@@ -1092,8 +1098,8 @@
          "meaning": "A big boat in front of the house."
         },
         {
-         "text": "Il pleut très fort.",
-         "meaning": "It is raining very hard."
+         "text": "De la pluie, beaucoup de pluie.",
+         "meaning": "Rain, lots of rain."
         },
         {
          "text": "La mer est partie.",
@@ -1145,8 +1151,8 @@
     {
      "title": "À la crêperie",
      "paragraphs": [
-      "Le soir, madame Le Gall leur conseille un petit restaurant de crêpes dans une rue de la vieille ville.",
-      "— Commencez par une galette, leur dit-elle. Surtout, pas une crêpe ! Et prenez du cidre.",
+      "Le soir, madame Le Gall leur conseille une petite crêperie dans une rue de la vieille ville. Ils ont très faim, après une longue journée à la plage.",
+      "— Commencez par une galette, leur dit-elle. Surtout pas par une crêpe ! Et prenez du cidre.",
       "Dans le restaurant, il n’y a que six tables. Hugo regarde la carte, un peu perdu.",
       "— Une crêpe et une galette, ce n’est pas la même chose ?",
       "La serveuse sourit. On lui pose souvent la question.",
@@ -1159,6 +1165,11 @@
       "— Oublie tout ce que j’ai dit sur la pluie, répond Hugo. Je reste ici."
      ],
      "glosses": [
+      {
+       "word": "crêperie",
+       "reading": "la crêperie",
+       "meaning": "crêpe restaurant"
+      },
       {
        "word": "galette",
        "reading": "la galette",
@@ -1244,7 +1255,7 @@
      "title": "Le Mont-Saint-Michel",
      "paragraphs": [
       "Le mercredi, ils louent des vélos pour aller jusqu’au Mont-Saint-Michel. Ce n’est pas en Bretagne, c’est juste après, en Normandie. Mais madame Le Gall dit que c’est « presque chez nous ».",
-      "La route passe près de la mer. Au début, tout va bien. Puis le vent arrive. Il est contre eux, et il est très fort. Hugo ne parle plus. Camille chante pour oublier qu’elle a mal aux jambes.",
+      "La route passe près de la mer. Au début, tout va bien. Puis le vent arrive. Il souffle de face, et il est très fort. Hugo ne parle plus. Camille chante pour oublier qu’elle a mal aux jambes.",
       "Après trois heures, ils voient enfin le Mont, loin devant eux : une petite montagne au milieu de la mer et du sable, avec une abbaye tout en haut.",
       "— On y est presque ! dit Camille.",
       "Ils arrivent fatigués mais très fiers. Ils montent les petites rues, pleines de touristes et de boutiques de souvenirs, jusqu’à l’abbaye. De là-haut, la vue est magnifique.",
@@ -1253,6 +1264,16 @@
       "Camille est d’accord, et très contente. Le chauffeur du bus accepte de prendre les vélos. Le soir, ils racontent leur journée à madame Le Gall. Elle rit beaucoup quand elle entend l’histoire du bus."
      ],
      "glosses": [
+      {
+       "word": "souffle",
+       "reading": "souffler",
+       "meaning": "to blow"
+      },
+      {
+       "word": "de face",
+       "reading": "souffler de face",
+       "meaning": "(of wind) to blow head-on"
+      },
       {
        "word": "abbaye",
        "reading": "une abbaye (f.)",
@@ -1365,16 +1386,16 @@
        "meaning": "What is the weather like on the last day?",
        "options": [
         {
-         "text": "Il fait très chaud.",
-         "meaning": "It is very hot."
+         "text": "Il fait chaud.",
+         "meaning": "It is hot."
         },
         {
-         "text": "Il pleut un peu.",
-         "meaning": "It is raining a little."
+         "text": "Il pleut.",
+         "meaning": "It is raining."
         },
         {
-         "text": "Il neige beaucoup.",
-         "meaning": "It is snowing a lot."
+         "text": "Il neige.",
+         "meaning": "It is snowing."
         }
        ],
        "answer": 1
@@ -1427,6 +1448,7 @@
     "Normandie",
     "Bretagne",
     "Camille",
+    "Sud",
     "Le Gall",
     "Paris",
     "Hugo",
@@ -1441,11 +1463,11 @@
    "kind": "info",
    "title": "Le Quatorze-Juillet",
    "paragraphs": [
-    "Le Quatorze-Juillet, c’est la fête nationale française. Ce jour-là, on se souvient de la prise de la Bastille, une vieille prison de Paris, par le peuple, en mille sept cent quatre-vingt-neuf. Pour beaucoup de Français, c’est le début de la Révolution, qui a mis fin au pouvoir absolu des rois. On se souvient aussi de la fête de la Fédération, un an plus tard, qui célébrait l’unité du pays.",
+    "Le Quatorze-Juillet, c’est la fête nationale française. Ce jour-là, on se souvient de la prise de la Bastille par le peuple de Paris, en mille sept cent quatre-vingt-neuf. La Bastille était une vieille prison. Pour beaucoup de Français, c’est le début de la Révolution, qui a mis fin au pouvoir absolu des rois. On se souvient aussi de la fête de la Fédération, un an plus tard, qui célébrait l’unité du pays.",
     "Le Quatorze-Juillet est un jour férié : la plupart des gens ne travaillent pas, et les banques et beaucoup de magasins sont fermés.",
-    "Le matin, il y a un grand défilé militaire sur les Champs-Élysées, à Paris. Des soldats marchent devant le président de la République, et des avions passent dans le ciel en laissant derrière eux des fumées bleue, blanche et rouge, les couleurs du drapeau. Des millions de personnes regardent le défilé à la télévision.",
-    "Mais pour la plupart des Français, la vraie fête commence le soir. Dans presque toutes les villes et tous les villages, on organise un feu d’artifice. Les familles s’installent sur l’herbe ou au bord de l’eau et attendent la nuit.",
-    "Dans beaucoup de villes, il y a aussi les bals des pompiers, le treize ou le quatorze au soir : les pompiers ouvrent leurs portes et tout le monde vient danser jusque tard dans la nuit."
+    "Le matin, il y a un grand défilé militaire sur les Champs-Élysées, à Paris. Des soldats marchent devant le président de la République, et des avions passent dans le ciel en laissant derrière eux des fumées aux couleurs du drapeau : bleu, blanc, rouge. Des millions de personnes regardent le défilé à la télévision.",
+    "Mais pour la plupart des Français, la vraie fête commence le soir. Dans beaucoup de villes et de villages, on organise un feu d’artifice, le treize ou le quatorze au soir. Les familles s’installent sur l’herbe ou au bord de l’eau et attendent la nuit.",
+    "Un peu partout, il y a aussi les bals des pompiers : les pompiers invitent tout le monde chez eux, et on vient danser jusque tard dans la nuit."
    ],
    "names": [
     "Champs-Élysées",
@@ -1556,7 +1578,7 @@
    "title": "La Fête de la musique",
    "paragraphs": [
     "Chaque année, le vingt et un juin, la France fête la musique. Ce n’est pas un hasard : c’est le début de l’été, et le jour le plus long de l’année, ou presque.",
-    "La Fête de la musique est née en mille neuf cent quatre-vingt-deux, grâce au ministre de la Culture de l’époque, Jack Lang. L’idée était simple : ce soir-là, tout le monde peut jouer de la musique dehors, pour le plaisir, aussi bien les professionnels que les musiciens du dimanche, les groupes de rock du lycée que les chorales de grands-mères.",
+    "La Fête de la musique est née en mille neuf cent quatre-vingt-deux, grâce au ministre de la Culture de l’époque, Jack Lang. L’idée était simple : ce soir-là, tout le monde peut jouer de la musique dehors, pour le plaisir, les professionnels comme les musiciens du dimanche, les groupes de rock du lycée comme les chorales de grands-mères.",
     "Ce soir-là, les villes changent complètement. On entend du jazz devant une boulangerie, du rock sur une place, de l’accordéon à la terrasse d’un café et un groupe de percussions devant la mairie. Les gens se promènent d’une rue à l’autre, s’arrêtent, écoutent, dansent, puis repartent. Tous les concerts sont gratuits.",
     "Bien sûr, tout n’est pas parfait. Certains voisins se plaignent du bruit, et tous les musiciens ne jouent pas très bien. Mais pour beaucoup de Français, c’est une des plus belles soirées de l’année.",
     "L’idée a eu tellement de succès qu’elle s’est exportée : aujourd’hui, on fête la musique le vingt et un juin dans plus de cent pays."
@@ -1573,6 +1595,11 @@
      "word": "quatre-vingt-deux",
      "reading": "",
      "meaning": "eighty-two"
+    },
+    {
+     "word": "du dimanche",
+     "reading": "un musicien du dimanche",
+     "meaning": "amateur (musician)"
     },
     {
      "word": "chorales",
@@ -1674,7 +1701,7 @@
     "— Des cartons, une machine à laver, un canapé… Ma fille a beaucoup de livres, aussi.",
     "— Bon, je vais vous examiner. Allongez-vous ici. Ça vous fait mal quand j’appuie là ?",
     "— Là, oui ! Très mal.",
-    "— Ce n’est pas grave, c’est musculaire. Je vais vous prescrire des anti-inflammatoires pour une semaine. Et je vous fais un arrêt de travail d’une semaine.",
+    "— Ce n’est pas grave, c’est musculaire. Je vais vous prescrire des anti-inflammatoires pour cinq jours. Et je vous fais un arrêt de travail d’une semaine.",
     "— Une semaine ? Mais j’ai un gros déménagement jeudi !",
     "— Vous travaillez dans quoi ?",
     "— Je suis déménageur.",
@@ -1685,6 +1712,11 @@
     "Vitale"
    ],
    "glosses": [
+    {
+     "word": "carte Vitale",
+     "reading": "la carte Vitale",
+     "meaning": "French health insurance card"
+    },
     {
      "word": "cartons",
      "reading": "le carton",
@@ -1786,7 +1818,7 @@
     "Mais au milieu du voyage, en pleine campagne, le train s’est arrêté. Au bout de dix minutes, une voix a annoncé : « Mesdames et messieurs, en raison d’un incident technique, notre train est arrêté pour une durée indéterminée. Nous vous prions de bien vouloir nous excuser pour la gêne occasionnée. »",
     "Élodie a regardé sa montre, puis le sac où elle avait rangé sa robe. Autour d’elle, les passagers commençaient à s’énerver. Un homme téléphonait à son patron, une petite fille pleurait.",
     "Puis la dame assise en face d’elle a sorti de son sac une boîte de biscuits et l’a passée à ses voisins. Un étudiant a prêté son téléphone à la petite fille pour qu’elle regarde un film. Peu à peu, tout le monde s’est mis à parler.",
-    "Quand Élodie a expliqué pourquoi elle était si nerveuse, le wagon entier a voulu l’aider. Une coiffeuse lui a fait un chignon, et la dame aux biscuits lui a prêté un collier. Elle a mis sa robe dans les toilettes du train.",
+    "Quand Élodie a expliqué pourquoi elle était si nerveuse, le wagon entier a voulu l’aider. Une coiffeuse lui a fait un chignon, et la dame aux biscuits lui a prêté un collier. Elle s’est changée dans les toilettes du train.",
     "Le train est reparti une heure plus tard. Élodie est arrivée au mariage juste à temps, très élégante, avec les bravos de toute la voiture sept encore dans les oreilles."
    ],
    "names": [
@@ -1889,12 +1921,12 @@
    "title": "Le vide-grenier",
    "paragraphs": [
     "Sébastien avait enfin vidé le grenier de la maison de sa grand-mère, qui venait de partir vivre dans une résidence pour personnes âgées. Ce dimanche de mai, comme chaque année, le village organisait justement son vide-grenier sur la place de l’église.",
-    "À sept heures du matin, il avait installé sa table : des assiettes, des livres de cuisine, une vieille radio, des jouets en bois et une dizaine de tableaux un peu sombres. Il ne savait pas vraiment combien demander, alors il mettait des prix au hasard : un euro, deux euros, cinq pour les tableaux.",
+    "À sept heures du matin, il avait installé sa table : des assiettes, des livres de cuisine, une vieille radio, des jouets en bois et une dizaine de tableaux un peu sombres. Il ne savait pas vraiment combien demander, alors il avait mis des prix au hasard : un euro, deux euros, cinq pour les tableaux.",
     "Vers midi, une femme d’environ soixante ans s’est arrêtée longtemps devant un petit tableau qui représentait une maison au bord d’une rivière. Elle avait les larmes aux yeux.",
-    "— C’est la maison de mes parents, a dit la femme doucement. Un peintre du village l’a peinte quand j’étais enfant. Je ne l’ai plus jamais vue depuis que mes parents l’ont vendue.",
+    "— C’est la maison de mes parents, a dit la femme doucement. Un peintre du village l’a peinte quand j’étais enfant. Mes parents l’ont vendue il y a très longtemps, et je ne savais pas que ce tableau existait.",
     "Sébastien a appelé sa grand-mère. Elle se souvenait très bien : elle avait acheté le tableau à ce peintre, plus de cinquante ans plus tôt, car elle trouvait la maison jolie.",
     "— Donne-le-lui, a dit la grand-mère. Sa place est chez elle.",
-    "La femme n’a pas voulu le prendre sans rien donner. Le dimanche suivant, elle est allée à la résidence avec une tarte aux pommes. Depuis, elles se voient chaque semaine."
+    "La femme a pris le tableau, mais elle ne voulait pas le recevoir sans rien donner. Le dimanche suivant, elle est allée à la résidence avec une tarte aux pommes. Depuis, elles se voient chaque semaine."
    ],
    "names": [
     "Sébastien"
@@ -2086,7 +2118,7 @@
     {
      "title": "L’histoire de mamie Jeanne",
      "paragraphs": [
-      "Mamie Jeanne habitait un appartement plein de livres, avec une vue sur la colline de Fourvière. Elle avait préparé un gratin de pommes de terre, et elle a servi Antoine deux fois avant de commencer son histoire.",
+      "Mamie Jeanne habitait un appartement plein de livres, avec une vue sur la colline de Fourvière. Elle avait préparé un gratin de pommes de terre, et elle a servi Antoine deux fois de suite avant de commencer son histoire.",
       "— Tout a commencé il y a plus de cent cinquante ans, a raconté mamie Jeanne. On avait fait construire une statue de la Vierge Marie, qu’on allait placer en haut de la colline, sur le clocher de la vieille chapelle. On devait la présenter aux Lyonnais le huit décembre, avec une grande fête.",
       "— Et il a plu, a ajouté Sophie, qui connaissait l’histoire par cœur.",
       "— Laisse-moi raconter ! Oui, il a tellement plu qu’on a annulé la fête. Mais le soir, la pluie s’est arrêtée. Alors, d’eux-mêmes, les Lyonnais ont posé des bougies sur leurs fenêtres, et ils sont descendus dans la rue pour regarder la ville briller. Depuis, chaque huit décembre, on met des lumignons aux fenêtres.",
@@ -2288,9 +2320,9 @@
       "Sur la place Bellecour, Antoine s’est arrêté pour filmer un spectacle. Quand il s’est retourné, Sophie et ses amis avaient disparu.",
       "Il a essayé de l’appeler, mais le réseau ne marchait plus : avec tous ces gens qui envoyaient des vidéos en même temps, son téléphone était devenu inutile. Il a attendu dix minutes, puis il a commencé à marcher au hasard.",
       "Il était perdu dans une ville qu’il ne connaissait pas, au milieu de centaines de milliers de personnes. Pourtant, il n’était pas inquiet. Il a suivi la foule, il a écouté un groupe de musiciens dans une petite rue, il a parlé avec un couple de retraités venus de Belgique.",
-      "Puis il a levé les yeux. En haut de la colline, la basilique de Fourvière brillait dans la nuit. Juste en dessous, il a reconnu le quartier de mamie Jeanne.",
+      "Puis il a levé les yeux. En haut de la colline, la basilique de Fourvière brillait dans la nuit. Il a tout de suite compris où aller : c’était la colline qu’il voyait depuis les fenêtres de mamie Jeanne.",
       "Il a marché jusqu’à son immeuble et il a sonné. Mamie Jeanne a ouvert, pas du tout surprise.",
-      "— Je savais que tu viendrais ici, a dit mamie Jeanne. Entre. Je vais laisser un message à Sophie avec mon téléphone fixe : elle l’écoutera dès que le réseau reviendra. Lui, au moins, il marche toujours."
+      "— Je savais que tu viendrais ici, a dit mamie Jeanne. Entre. Je vais appeler Sophie depuis mon téléphone fixe et lui laisser un message : elle l’écoutera dès que le réseau reviendra. Mon vieux téléphone fixe, lui, marche toujours."
      ],
      "glosses": [
       {
@@ -2369,7 +2401,7 @@
      "paragraphs": [
       "Pour le dernier soir, mamie Jeanne a invité tout le monde dans un bouchon, un de ces petits restaurants de Lyon aux nappes à carreaux rouges et blancs, où l’on sert des plats très riches.",
       "— Ici, on ne vient pas pour manger léger, a prévenu Sophie.",
-      "En effet. Il y a d’abord eu une salade avec un œuf, puis une quenelle de poisson à la sauce, et enfin un fromage blanc aux herbes que les Lyonnais appellent « cervelle de canut ». Antoine a demandé ce que voulait dire ce nom. Mamie Jeanne lui a expliqué que les canuts étaient les ouvriers de la soie, qui travaillaient il y a longtemps dans le quartier de la Croix-Rousse.",
+      "En effet. Il y a d’abord eu une salade avec un œuf, puis une quenelle de poisson en sauce, et enfin un fromage blanc aux herbes que les Lyonnais appellent « cervelle de canut ». Antoine a demandé ce que voulait dire ce nom. Mamie Jeanne lui a expliqué que les canuts étaient les ouvriers de la soie, qui travaillaient il y a longtemps dans le quartier de la Croix-Rousse.",
       "— Et la cervelle ? a demandé Antoine, un peu inquiet.",
       "— Rassure-toi, il n’y en a pas. C’est juste une façon de parler.",
       "À la fin du repas, Antoine a levé son verre.",
@@ -2694,7 +2726,7 @@
       "À midi, toute l’équipe est allée déjeuner dans un petit restaurant du quartier. Julien s’attendait à des questions sur son expérience, mais on lui a surtout demandé s’il préférait le football ou le rugby, et s’il savait ce qu’était une chocolatine.",
       "— Un pain au chocolat, a répondu Julien sans réfléchir.",
       "Un silence a suivi. Puis Thomas, un collègue, a éclaté de rire.",
-      "— Tu as encore beaucoup de choses à apprendre. Ici, on dit chocolatine. C’est la première règle.",
+      "— Tu as encore beaucoup de choses à apprendre. Ici, on dit « chocolatine ». C’est la première règle.",
       "L’après-midi, Julien a travaillé sur son premier dossier. Le soir, en rentrant à pied le long du fleuve, il s’est rendu compte qu’il souriait tout seul."
      ],
      "glosses": [
@@ -2757,8 +2789,8 @@
          "meaning": "Julien spilled his coffee."
         },
         {
-         "text": "Julien dit pain au chocolat.",
-         "meaning": "Julien says pain au chocolat."
+         "text": "Julien a dit « pain au chocolat ».",
+         "meaning": "Julien said “pain au chocolat”."
         },
         {
          "text": "Julien ne connaît pas le rugby.",
@@ -2772,11 +2804,11 @@
     {
      "title": "Le week-end",
      "paragraphs": [
-      "Le premier samedi, Nadia et Thomas lui ont proposé de lui faire découvrir la ville.",
+      "Le samedi suivant, Nadia et Thomas lui ont proposé de lui faire découvrir la ville.",
       "Ils ont commencé par le marché des Capucins, où Thomas a insisté pour qu’il goûte des huîtres d’Arcachon avec un verre de vin blanc, à dix heures du matin.",
       "— C’est la tradition du samedi, a expliqué Thomas très sérieusement.",
       "Ensuite, ils se sont promenés dans les petites rues du centre, jusqu’à la place de la Bourse. En face, au bord des quais, se trouve le miroir d’eau, une très grande surface de pierre couverte d’un peu d’eau, où l’on voit les bâtiments comme dans un miroir. Des enfants couraient pieds nus, des touristes faisaient des photos. De temps en temps, un brouillard d’eau sortait du sol et tout le monde disparaissait dans un nuage.",
-      "L’après-midi, Nadia les a emmenés dans une pâtisserie pour lui faire goûter des canelés, de petits gâteaux bruns, croustillants à l’extérieur et moelleux à l’intérieur, avec un goût de rhum et de vanille.",
+      "L’après-midi, Nadia les a emmenés dans une pâtisserie pour faire goûter des canelés à Julien, de petits gâteaux bruns, croustillants à l’extérieur et moelleux à l’intérieur, avec un goût de rhum et de vanille.",
       "— Alors, Lille ou Bordeaux ? a demandé Nadia.",
       "— C’est une question piège, a répondu Julien. Si ma sœur l’apprend, elle ne me parlera plus jamais.",
       "Le soir, il a quand même envoyé à Inès une photo du miroir d’eau au coucher du soleil, avec un seul mot : « Désolé »."
@@ -2880,7 +2912,7 @@
       "Il a invité ses collègues, monsieur Lopez et deux ou trois voisins. Puis, la veille de la fête, quelqu’un a sonné : c’était Inès, avec deux amis de Lille et une énorme valise.",
       "— Surprise ! On ne pouvait pas te laisser faire la fête sans nous.",
       "Le samedi soir, l’appartement était plein. Les amis de Lille avaient apporté de la bière du Nord et du maroilles, un fromage à l’odeur très forte, qui a provoqué un long débat avec les Bordelais. Thomas a défendu le vin de la région pendant une heure. Inès a juré que les gaufres de Lille étaient meilleures que les gâteaux de Bordeaux, puis elle a mangé six canelés.",
-      "Vers minuit, monsieur Lopez est monté avec son saxophone, et Julien a sorti sa guitare. Ils ont joué deux ou trois morceaux, assez mal, mais tout le monde a crié bravo.",
+      "Vers minuit, monsieur Lopez est monté avec son saxophone, et Julien a sorti sa guitare. Ils ont joué deux ou trois morceaux, Julien un peu mal, monsieur Lopez très bien, et tout le monde a crié bravo.",
       "Plus tard, sur le balcon, Inès a demandé à son frère :",
       "— Alors, tu ne regrettes pas ?",
       "Julien a regardé ses amis du Nord et ses nouveaux amis du Sud-Ouest, qui riaient ensemble dans son salon.",
