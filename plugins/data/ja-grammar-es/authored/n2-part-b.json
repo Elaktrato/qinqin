@@ -1,0 +1,3584 @@
+{
+ "level": {
+  "id": "n2"
+ },
+ "rows": [
+  {
+   "row": 28,
+   "label": "てしょうがない, てたまらない, てならない (unbearably, can’t help)",
+   "lesson": {
+    "id": "n2-te-tamaranai",
+    "level": "n2",
+    "title": "てしょうがない / てたまらない / てならない: no poder soportar, no poder evitar sentir",
+    "summary": "Unidas a la forma て de una palabra que expresa un sentimiento o una sensación, estas tres terminaciones indican que el sentimiento es tan fuerte que el hablante no puede soportarlo ni frenarlo.",
+    "pattern": [
+     "V-て / A-くて / Na-で + しょうがない (しかたがない)",
+     "V-て / A-くて / Na-で + たまらない",
+     "V-て / A-くて / Na-で + ならない (registro escrito)"
+    ],
+    "body": [
+     "Las tres van detrás de la forma て: un verbo en て (気になって), un adjetivo -i en くて (寂しくて, 痛くて) o un adjetivo -na en で (心配で). El sujeto es el propio hablante; para hablar de una tercera persona se añade そうだ o ようだ. しょうがない (y su variante más cuidada しかたがない) es la más coloquial. たまらない es intensa y sirve también para sensaciones físicas como el dolor, el calor o el hambre. ならない es escrita y formal, y suele acompañar a sentimientos que surgen por sí solos: 思えてならない, 気がしてならない, 心配でならない.",
+     "Estas terminaciones solo existen en negativo: no se puede decir たまる ni しょうがある. Un error frecuente es usar un enlace equivocado delante, por ejemplo 痛いてたまらない o 心配くてならない; comprueba primero la clase de palabra.",
+     "El ejemplo de contraste usa ずにはいられない (一緒に歌わずにはいられない), que indica que el hablante no puede evitar hacer una acción. てたまらない describe la intensidad de un sentimiento, no una acción que se escapa a su control."
+    ],
+    "examples": [
+     {
+      "id": "n2-te-tamaranai-1",
+      "text": "試験の結果が気になってしょうがない。",
+      "reading": "しけんのけっかがきになってしょうがない。",
+      "translation": "No puedo dejar de pensar en los resultados del examen.",
+      "focus": "しょうがない",
+      "distractors": [
+       "しょうがある",
+       "たまる",
+       "ほかない"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-te-tamaranai-2",
+      "text": "一人暮らしを始めた頃は寂しくてたまらなかった。",
+      "reading": "ひとりぐらしをはじめたころはさびしくてたまらなかった。",
+      "translation": "Cuando empecé a vivir solo, me sentía terriblemente solo.",
+      "focus": "てたまらなかった",
+      "distractors": [
+       "でたまらなかった",
+       "てたまった",
+       "にたまらなかった"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-te-tamaranai-3",
+      "text": "彼の言葉が嘘のように思えてならない。",
+      "reading": "かれのことばがうそのようにおもえてならない。",
+      "translation": "No puedo evitar pensar que lo que dice él es mentira.",
+      "focus": "ならない",
+      "distractors": [
+       "なる",
+       "たまる",
+       "しょうがある"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-te-tamaranai-4",
+      "text": "歯が痛くてたまらない。",
+      "reading": "はがいたくてたまらない。",
+      "translation": "Me duele la muela muchísimo, no lo aguanto.",
+      "focus": "痛くて",
+      "distractors": [
+       "痛くで",
+       "痛いて",
+       "痛で"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-te-tamaranai-5",
+      "text": "母の病気が心配でならない。",
+      "reading": "ははのびょうきがしんぱいでならない。",
+      "translation": "Me preocupa muchísimo la enfermedad de mi madre.",
+      "focus": "心配で",
+      "distractors": [
+       "心配て",
+       "心配くて",
+       "心配な"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-te-tamaranai-6",
+      "text": "その曲を聞くと、一緒に歌わずにはいられない。",
+      "reading": "そのきょくをきくと、いっしょにうたわずにはいられない。",
+      "translation": "Cada vez que oigo esa canción, no puedo evitar acompañarla cantando.",
+      "focus": "ずにはいられない",
+      "distractors": [
+       "てたまらない",
+       "ないにはいられない",
+       "ずにはならない"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 29,
+   "label": "というより (rather than)",
+   "lesson": {
+    "id": "n2-to-iu-yori",
+    "level": "n2",
+    "title": "というより: más que A, B",
+    "summary": "というより corrige una descripción: A no es la palabra del todo adecuada y B describe mejor la situación.",
+    "pattern": [
+     "A というより (むしろ) B",
+     "N / Na / forma llana + というより"
+    ],
+    "body": [
+     "Coloca というより detrás de la palabra que no termina de ser exacta y da después la palabra mejor: 暖かいというより暑い. Los sustantivos y los adjetivos -na suelen unirse directamente (友人というより, 節約というより); los verbos y los adjetivos -i van en forma llana. En la segunda parte aparece a menudo むしろ («más bien») para subrayar que B encaja mejor. Es neutro y frecuente tanto en la lengua hablada como en la escrita.",
+     "Un error frecuente es usar というより como una simple comparación («más que» en el sentido de cantidad). No compara dos cosas, sino dos maneras de describir una misma cosa, como el español «no tanto A como B».",
+     "El ejemplo de contraste usa というと («hablando de», «cuando se menciona»), que introduce un tema y lo que este evoca: 日本の夏というと、花火を思い出す. No corrige ninguna palabra."
+    ],
+    "examples": [
+     {
+      "id": "n2-to-iu-yori-1",
+      "text": "今日は暖かいというより暑いくらいだ。",
+      "reading": "きょうはあたたかいというよりあついくらいだ。",
+      "translation": "Hoy, más que templado, hace casi calor.",
+      "focus": "というより",
+      "distractors": [
+       "というと",
+       "にしては",
+       "わりに"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-to-iu-yori-2",
+      "text": "彼は友人というより兄のような存在だ。",
+      "reading": "かれはゆうじんというよりあにのようなそんざいだ。",
+      "translation": "Para mí, más que un amigo, es como un hermano mayor.",
+      "focus": "というより",
+      "distractors": [
+       "に反して",
+       "をはじめ",
+       "というなら"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-to-iu-yori-3",
+      "text": "この映画は怖いというより悲しかった。",
+      "reading": "このえいがはこわいというよりかなしかった。",
+      "translation": "Esta película, más que dar miedo, fue triste.",
+      "focus": "という",
+      "distractors": [
+       "として",
+       "だという",
+       "ように"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-to-iu-yori-4",
+      "text": "節約というより、ただのけちだと思う。",
+      "reading": "せつやくというより、ただのけちだとおもう。",
+      "translation": "Creo que eso, más que ahorro, es pura tacañería.",
+      "focus": "というより",
+      "distractors": [
+       "に応じて",
+       "ことから",
+       "にかけては"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-to-iu-yori-5",
+      "text": "走るというよりむしろ歩くような速さだった。",
+      "reading": "はしるというよりむしろあるくようなはやさだった。",
+      "translation": "Más que correr, más bien parecía que iba andando.",
+      "focus": "むしろ",
+      "distractors": [
+       "まさか",
+       "せっかく",
+       "ちっとも"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-to-iu-yori-6",
+      "text": "日本の夏というと、花火を思い出す。",
+      "reading": "にほんのなつというと、はなびをおもいだす。",
+      "translation": "Cuando pienso en el verano japonés, me vienen a la mente los fuegos artificiales.",
+      "focus": "というと",
+      "distractors": [
+       "というより",
+       "をめぐって",
+       "に反して"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "というより"
+    ]
+   }
+  },
+  {
+   "row": 30,
+   "label": "といっても (although I say)",
+   "lesson": {
+    "id": "n2-to-ittemo",
+    "level": "n2",
+    "title": "といっても: aunque se diga A, no es para tanto",
+    "summary": "といっても admite una afirmación y luego la limita: es cierto, pero menos de lo que la palabra hace pensar.",
+    "pattern": [
+     "N / Na + といっても",
+     "forma llana + といっても"
+    ],
+    "body": [
+     "Los sustantivos y los adjetivos -na suelen unirse directamente (休みといっても, 社長といっても); los verbos y los adjetivos -i van en forma llana (料理ができるといっても, 雪が降ったといっても). La segunda parte rebaja la expectativa que creó la primera: solo dos días, solo tres empleados, solo un poco de nieve. Equivale a menudo al español «sí, pero…» o «bueno, tampoco es que…». Es frecuente en la lengua hablada y en la escrita.",
+     "Un error frecuente es usar といっても para un simple contraste entre dos hechos distintos. Siempre matiza la palabra o la afirmación que se acaba de decir.",
+     "El ejemplo de contraste usa からといって («que A no quiere decir que B»): 有名な大学を出たからといって、仕事ができるとは限らない. からといって rechaza una conclusión; といっても reduce el alcance de la propia primera afirmación."
+    ],
+    "examples": [
+     {
+      "id": "n2-to-ittemo-1",
+      "text": "料理ができるといっても、簡単なものだけです。",
+      "reading": "りょうりができるといっても、かんたんなものだけです。",
+      "translation": "Sé cocinar, pero solo cosas sencillas.",
+      "focus": "といっても",
+      "distractors": [
+       "というより",
+       "からこそ",
+       "にわたって"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-to-ittemo-2",
+      "text": "休みといっても、二日しかない。",
+      "reading": "やすみといっても、ふつかしかない。",
+      "translation": "Sí, tenemos vacaciones, pero son solo dos días.",
+      "focus": "といっても",
+      "distractors": [
+       "というより",
+       "次第",
+       "に沿って"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-to-ittemo-3",
+      "text": "社長といっても、社員は三人だけの会社だ。",
+      "reading": "しゃちょうといっても、しゃいんはさんにんだけのかいしゃだ。",
+      "translation": "Será el presidente, pero es una empresa de solo tres empleados.",
+      "focus": "といっても",
+      "distractors": [
+       "にかけては",
+       "をめぐって",
+       "というのは"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-to-ittemo-4",
+      "text": "英語が話せるといっても、日常会話程度だ。",
+      "reading": "えいごがはなせるといっても、にちじょうかいわていどだ。",
+      "translation": "Hablo inglés, sí, pero solo a nivel de conversación cotidiana.",
+      "focus": "といっても",
+      "distractors": [
+       "からこそ",
+       "ばかりか",
+       "うえに"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-to-ittemo-5",
+      "text": "雪が降ったといっても、少し積もっただけだ。",
+      "reading": "ゆきがふったといっても、すこしつもっただけだ。",
+      "translation": "Nevó, sí, pero solo cuajó un poco.",
+      "focus": "といっても",
+      "distractors": [
+       "にあたって",
+       "ものなら",
+       "をきっかけに"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-to-ittemo-6",
+      "text": "有名な大学を出たからといって、仕事ができるとは限らない。",
+      "reading": "ゆうめいなだいがくをでたからといって、しごとができるとはかぎらない。",
+      "translation": "Haber estudiado en una universidad famosa no significa necesariamente que uno sea bueno en su trabajo.",
+      "focus": "からといって",
+      "distractors": [
+       "次第",
+       "にあたって",
+       "どころか"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "といっても"
+    ]
+   }
+  },
+  {
+   "row": 31,
+   "label": "どころか (far from, let alone)",
+   "lesson": {
+    "id": "n2-dokoroka",
+    "level": "n2",
+    "title": "どころか: lejos de A; no solo A, sino incluso B",
+    "summary": "どころか rechaza A por estar muy lejos de la realidad: lo que ocurre es lo contrario, o algo todavía más extremo.",
+    "pattern": [
+     "N / Na / forma llana + どころか、B",
+     "A どころか B も / まで / さえ"
+    ],
+    "body": [
+     "Los sustantivos y los adjetivos -na se unen directamente (貯金どころか, 雨どころか); los verbos y los adjetivos -i van en forma llana (良くなるどころか). Tiene dos usos. En el primero, B es lo contrario de lo que A haría esperar, como el español «lejos de…»: 良くなるどころか悪化した, 感謝されるどころか文句を言われた. En el segundo, B va más allá que A, normalmente con も, まで o さえ, como «ni siquiera…, y mucho menos…»: 漢字どころか、ひらがなもまだ書けない (ni siquiera hiragana, y mucho menos kanji).",
+     "El hablante suele mostrar sorpresa o crítica. Un error frecuente es usar どころか como un «no solo…, sino también…» neutro; para una simple suma se usa ばかりか o だけでなく.",
+     "El ejemplo de contraste usa ばかりか (歌ばかりか、ダンスも上手だ), que simplemente añade un segundo hecho en la misma dirección. No rechaza el primero por insuficiente o equivocado."
+    ],
+    "examples": [
+     {
+      "id": "n2-dokoroka-1",
+      "text": "貯金どころか、借金が増えてしまった。",
+      "reading": "ちょきんどころか、しゃっきんがふえてしまった。",
+      "translation": "Lejos de ahorrar, he acabado con más deudas.",
+      "focus": "どころか",
+      "distractors": [
+       "からには",
+       "ついでに",
+       "にわたって"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-dokoroka-2",
+      "text": "彼は漢字どころか、ひらがなもまだ書けない。",
+      "reading": "かれはかんじどころか、ひらがなもまだかけない。",
+      "translation": "Él todavía no sabe escribir ni hiragana, y mucho menos kanji.",
+      "focus": "どころか",
+      "distractors": [
+       "として",
+       "につれて",
+       "からこそ"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-dokoroka-3",
+      "text": "薬を飲んだのに、良くなるどころか悪化した。",
+      "reading": "くすりをのんだのに、よくなるどころかあっかした。",
+      "translation": "Me tomé la medicina, pero lejos de mejorar, empeoré.",
+      "focus": "なるどころか",
+      "distractors": [
+       "なるところか",
+       "なりどころか",
+       "なるどころで"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-dokoroka-4",
+      "text": "雨どころか、雪まで降ってきた。",
+      "reading": "あめどころか、ゆきまでふってきた。",
+      "translation": "Y no solo llueve: hasta ha empezado a nevar.",
+      "focus": "まで",
+      "distractors": [
+       "しか",
+       "ほど",
+       "より"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-dokoroka-5",
+      "text": "感謝されるどころか、文句を言われた。",
+      "reading": "かんしゃされるどころか、もんくをいわれた。",
+      "translation": "Lejos de darme las gracias, se quejaron de mí.",
+      "focus": "どころか",
+      "distractors": [
+       "ことから",
+       "をめぐって",
+       "にしたがって"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-dokoroka-6",
+      "text": "彼女は歌ばかりか、ダンスも上手だ。",
+      "reading": "かのじょはうたばかりか、ダンスもじょうずだ。",
+      "translation": "Ella no solo canta bien, sino que también baila bien.",
+      "focus": "ばかりか",
+      "distractors": [
+       "どころではなく",
+       "に反して",
+       "次第"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "どころか"
+    ]
+   }
+  },
+  {
+   "row": 32,
+   "label": "どころではない (no time for, out of the question)",
+   "lesson": {
+    "id": "n2-dokoro-dewanai",
+    "level": "n2",
+    "title": "どころではない: no está uno para A",
+    "summary": "どころではない indica que la situación no deja lugar para A: uno está demasiado ocupado, preocupado o en apuros para ello.",
+    "pattern": [
+     "N / V-diccionario + どころではない",
+     "それどころではない; coloquial どころじゃない"
+    ],
+    "body": [
+     "Une どころではない a un sustantivo (旅行どころではない) o a un verbo en forma de diccionario (勉強するどころではない). La causa suele ir delante, a menudo en una oración con て: 忙しくて, 頭が痛くて. それどころではない es una respuesta fija que significa «no estoy para eso», «no tengo tiempo para eso». En la lengua hablada se convierte en どころじゃない, y en pasado, どころではなかった.",
+     "Un error frecuente es confundirlo con ところではない; la gramática que se estudia aquí es どころ, con ど sonora.",
+     "El ejemplo de contraste usa どころか (反省するどころか、また同じミスをした), que enlaza con una segunda oración que dice que ocurrió lo contrario. どころではない cierra la oración y descarta A."
+    ],
+    "examples": [
+     {
+      "id": "n2-dokoro-dewanai-1",
+      "text": "忙しくて、旅行どころではない。",
+      "reading": "いそがしくて、りょこうどころではない。",
+      "translation": "Estoy tan ocupado que un viaje es impensable.",
+      "focus": "どころではない",
+      "distractors": [
+       "どころか",
+       "ことではない",
+       "わけがある"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-dokoro-dewanai-2",
+      "text": "頭が痛くて、勉強するどころじゃなかった。",
+      "reading": "あたまがいたくて、べんきょうするどころじゃなかった。",
+      "translation": "Me dolía tanto la cabeza que no estaba yo para estudiar.",
+      "focus": "どころじゃなかった",
+      "distractors": [
+       "どころかった",
+       "どころにいなかった",
+       "どころをしなかった"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-dokoro-dewanai-3",
+      "text": "引っ越しの準備で、それどころではない。",
+      "reading": "ひっこしのじゅんびで、それどころではない。",
+      "translation": "Con los preparativos de la mudanza, no estoy para eso.",
+      "focus": "それ",
+      "distractors": [
+       "あれは",
+       "こんな",
+       "どれ"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-dokoro-dewanai-4",
+      "text": "店が混んでいて、ゆっくり食事するどころではなかった。",
+      "reading": "みせがこんでいて、ゆっくりしょくじするどころではなかった。",
+      "translation": "El restaurante estaba tan lleno que fue imposible comer con tranquilidad.",
+      "focus": "どころでは",
+      "distractors": [
+       "どころか",
+       "どころが",
+       "どころに"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-dokoro-dewanai-5",
+      "text": "試験が近いんだから、遊ぶどころではないでしょう。",
+      "reading": "しけんがちかいんだから、あそぶどころではないでしょう。",
+      "translation": "Con el examen tan cerca, no estás como para ponerte a divertirte, ¿no?",
+      "focus": "遊ぶ",
+      "distractors": [
+       "遊んで",
+       "遊ば",
+       "遊べば"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-dokoro-dewanai-6",
+      "text": "彼は反省するどころか、また同じミスをした。",
+      "reading": "かれははんせいするどころか、またおなじミスをした。",
+      "translation": "Lejos de escarmentar, volvió a cometer el mismo error.",
+      "focus": "どころか",
+      "distractors": [
+       "どころではなく",
+       "からには",
+       "ほど"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "どころではない"
+    ]
+   }
+  },
+  {
+   "row": 33,
+   "label": "ないことはない (it is not that … not)",
+   "lesson": {
+    "id": "n2-nai-koto-wa-nai",
+    "level": "n2",
+    "title": "ないことはない: no es que no se pueda, pero…",
+    "summary": "ないことはない (o la forma más suave ないこともない) es una doble negación: algo es posible o en parte cierto, pero el hablante no muestra entusiasmo.",
+    "pattern": [
+     "V-ない + ことはない / こともない",
+     "A-くない / N・Na でない + ことはない"
+    ],
+    "body": [
+     "Usa la forma ない del verbo (食べられない, 歩けない, 分からない), くない con los adjetivos -i y でない con los sustantivos y los adjetivos -na, y después ことはない. La doble negación da un «sí» a regañadientes, como el español «no es que no pueda…»: se puede hacer, lo entiendo, pero… Suele seguir una oración con が o けど que expresa la reserva. こともない suena todavía más vacilante.",
+     "Un error frecuente es quitar el ない y escribir 食べられることはない, que significa algo distinto (no hay ninguna posibilidad de poder comerlo).",
+     "El ejemplo de contraste usa ことはない sin más, detrás de la forma de diccionario (心配することはない), que significa «no hace falta». Solo con la forma ない delante, la expresión significa «no es que no…»."
+    ],
+    "examples": [
+     {
+      "id": "n2-nai-koto-wa-nai-1",
+      "text": "刺身は食べられないことはないが、あまり好きではない。",
+      "reading": "さしみはたべられないことはないが、あまりすきではない。",
+      "translation": "No es que no pueda comer sashimi, pero no me gusta mucho.",
+      "focus": "ないことはない",
+      "distractors": [
+       "ることはない",
+       "ないものはない",
+       "ないことにする"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-nai-koto-wa-nai-2",
+      "text": "駅まで歩けないこともないけど、バスで行こう。",
+      "reading": "えきまであるけないこともないけど、バスでいこう。",
+      "translation": "Hasta la estación se podría ir andando, pero vamos en autobús.",
+      "focus": "歩けない",
+      "distractors": [
+       "歩ける",
+       "歩け",
+       "歩いて"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-nai-koto-wa-nai-3",
+      "text": "その値段なら、買えないこともない。",
+      "reading": "そのねだんなら、かえないこともない。",
+      "translation": "A ese precio, podría comprarlo, supongo.",
+      "focus": "買えない",
+      "distractors": [
+       "買え",
+       "買って",
+       "買い"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-nai-koto-wa-nai-4",
+      "text": "彼の気持ちも分からないことはない。",
+      "reading": "かれのきもちもわからないことはない。",
+      "translation": "Hasta cierto punto entiendo también cómo se siente él.",
+      "focus": "分からない",
+      "distractors": [
+       "分かり",
+       "分かって",
+       "分かれ"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-nai-koto-wa-nai-5",
+      "text": "車の運転はできないことはないが、自信はない。",
+      "reading": "くるまのうんてんはできないことはないが、じしんはない。",
+      "translation": "No es que no sepa conducir, pero no me siento seguro.",
+      "focus": "ことはない",
+      "distractors": [
+       "ものがない",
+       "ことにはない",
+       "ようがない"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-nai-koto-wa-nai-6",
+      "text": "まだ時間があるから、急ぐことはないよ。",
+      "reading": "まだじかんがあるから、いそぐことはないよ。",
+      "translation": "Todavía hay tiempo, así que no hace falta darse prisa.",
+      "focus": "ことはない",
+      "distractors": [
+       "ないことはない",
+       "ことにはない",
+       "ことのはない"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 34,
+   "label": "ないことには (unless)",
+   "lesson": {
+    "id": "n2-nai-koto-ni-wa",
+    "level": "n2",
+    "title": "ないことには: si no A, B no puede ocurrir",
+    "summary": "ないことには expresa una condición necesaria: sin A, el resultado B es imposible, por lo que la segunda parte es negativa.",
+    "pattern": [
+     "V-ない + ことには + negación",
+     "A-くない / N・Na でない + ことには + negación"
+    ],
+    "body": [
+     "Usa la forma ない (会ってみない, そろわない), くない con los adjetivos -i y でない con los sustantivos y los adjetivos -na (丈夫でない), y después ことには. La oración principal tiene que ser negativa o expresar imposibilidad: 分からない, 始められない, 続けられない. Suena algo formal y subraya que A tiene que darse primero, como el español «mientras no…» o «si no…, no…».",
+     "Un error frecuente es poner una oración principal afirmativa: ちゃんと謝らないことには、彼女は許してくれる es incorrecto. Otro es olvidar el ない: la condición se formula en negativo.",
+     "El ejemplo de contraste usa ないことはない (間に合わないことはない), que significa «no es imposible». Ambas empiezan por ないこと, pero ことには exige detrás una oración negativa, mientras que ことはない cierra la oración con un «sí» a regañadientes."
+    ],
+    "examples": [
+     {
+      "id": "n2-nai-koto-ni-wa-1",
+      "text": "実際に会ってみないことには、どんな人か分からない。",
+      "reading": "じっさいにあってみないことには、どんなひとかわからない。",
+      "translation": "Hasta que no conoces a alguien en persona, no sabes cómo es.",
+      "focus": "ないことには",
+      "distractors": [
+       "ないことは",
+       "ることには",
+       "ないことに"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-nai-koto-ni-wa-2",
+      "text": "社長の許可がないことには、何も始められない。",
+      "reading": "しゃちょうのきょかがないことには、なにもはじめられない。",
+      "translation": "Sin el permiso del presidente, no podemos empezar nada.",
+      "focus": "がない",
+      "distractors": [
+       "がある",
+       "がなくて",
+       "がなく"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-nai-koto-ni-wa-3",
+      "text": "ちゃんと謝らないことには、彼女は許してくれないだろう。",
+      "reading": "ちゃんとあやまらないことには、かのじょはゆるしてくれないだろう。",
+      "translation": "Si no le pides perdón como es debido, seguramente no te perdonará.",
+      "focus": "くれない",
+      "distractors": [
+       "くれる",
+       "くれた",
+       "くれよう"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-nai-koto-ni-wa-4",
+      "text": "体が丈夫でないことには、この仕事は続けられない。",
+      "reading": "からだがじょうぶでないことには、このしごとはつづけられない。",
+      "translation": "Si no tienes buena salud física, no puedes aguantar en este trabajo.",
+      "focus": "でない",
+      "distractors": [
+       "くない",
+       "じゃなく",
+       "だない"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-nai-koto-ni-wa-5",
+      "text": "材料がそろわないことには、料理は作れない。",
+      "reading": "ざいりょうがそろわないことには、りょうりはつくれない。",
+      "translation": "Si no tengo todos los ingredientes, no puedo cocinar.",
+      "focus": "ことには",
+      "distractors": [
+       "ものには",
+       "わけには",
+       "ことにも"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-nai-koto-ni-wa-6",
+      "text": "急げば、間に合わないことはない。",
+      "reading": "いそげば、まにあわないことはない。",
+      "translation": "Si nos damos prisa, todavía podemos llegar a tiempo.",
+      "focus": "ことはない",
+      "distractors": [
+       "ことには",
+       "ことでない",
+       "ものにはない"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "ないことには"
+    ]
+   }
+  },
+  {
+   "row": 35,
+   "label": "にあたって (on the occasion of)",
+   "lesson": {
+    "id": "n2-ni-atatte",
+    "level": "n2",
+    "title": "にあたって: con motivo de, al ir a",
+    "summary": "にあたって señala un acontecimiento o un paso importante que está a punto de empezar, y lo que se hace con ese motivo; es formal.",
+    "pattern": [
+     "N / V-diccionario + にあたって (にあたり)",
+     "N / V-diccionario + にあたっての + N"
+    ],
+    "body": [
+     "Une にあたって a un sustantivo (開会, 契約) o a un verbo en forma de diccionario (留学する, 引っ越す). El acontecimiento es un comienzo importante, como un negocio nuevo, una ceremonia o una mudanza, y la oración principal dice lo que se hace para prepararlo o en ese momento, como el español «con motivo de…» o «a la hora de…». にあたり es todavía más formal, y にあたっての enlaza con un sustantivo (契約にあたっての注意点). Es típico de discursos, avisos y textos de empresa.",
+     "Un error frecuente es usarlo con la forma de pasado (引っ越したにあたって) o para acciones cotidianas sin importancia; se refiere a una ocasión señalada que está por llegar.",
+     "El ejemplo de contraste usa 最中に (食事の最中に、友だちが来た), que significa «en plena actividad», a menudo con una interrupción. にあたって mira al comienzo de algo y no habla de interrupciones."
+    ],
+    "examples": [
+     {
+      "id": "n2-ni-atatte-1",
+      "text": "留学するにあたって、両親に相談した。",
+      "reading": "りゅうがくするにあたって、りょうしんにそうだんした。",
+      "translation": "Antes de irme a estudiar al extranjero, lo consulté con mis padres.",
+      "focus": "にあたって",
+      "distractors": [
+       "に反して",
+       "をめぐって",
+       "にかけては"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-ni-atatte-2",
+      "text": "新しい事業を始めるにあたり、市場調査を行った。",
+      "reading": "あたらしいじぎょうをはじめるにあたり、しじょうちょうさをおこなった。",
+      "translation": "Antes de emprender el nuevo negocio, realizamos un estudio de mercado.",
+      "focus": "にあたり",
+      "distractors": [
+       "にわたり",
+       "をはじめ",
+       "に沿い"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-ni-atatte-3",
+      "text": "新年を迎えるにあたって、今年の目標を立てた。",
+      "reading": "しんねんをむかえるにあたって、ことしのもくひょうをたてた。",
+      "translation": "Con la llegada del año nuevo, me fijé mis objetivos para este año.",
+      "focus": "にあたって",
+      "distractors": [
+       "にとって",
+       "に応じて",
+       "向けに"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-ni-atatte-4",
+      "text": "契約にあたっての注意点を説明します。",
+      "reading": "けいやくにあたってのちゅういてんをせつめいします。",
+      "translation": "Le explicaré los puntos que debe tener en cuenta al firmar el contrato.",
+      "focus": "にあたっての",
+      "distractors": [
+       "にあたるの",
+       "にあたりの",
+       "にあたっでの"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-ni-atatte-5",
+      "text": "引っ越すにあたって、不要な家具を処分した。",
+      "reading": "ひっこすにあたって、ふようなかぐをしょぶんした。",
+      "translation": "Con motivo de la mudanza, me deshice de los muebles que no necesitaba.",
+      "focus": "引っ越す",
+      "distractors": [
+       "引っ越した",
+       "引っ越して",
+       "引っ越せ"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-ni-atatte-6",
+      "text": "食事の最中に、友だちが来た。",
+      "reading": "しょくじのさいちゅうに、ともだちがきた。",
+      "translation": "Vino un amigo justo en mitad de la comida.",
+      "focus": "最中に",
+      "distractors": [
+       "にあたって",
+       "以来",
+       "次第"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "にあたって"
+    ]
+   }
+  },
+  {
+   "row": 36,
+   "label": "に応じて (according to, in response to)",
+   "lesson": {
+    "id": "n2-ni-ojite",
+    "level": "n2",
+    "title": "に応じて: según, en función de, atendiendo a",
+    "summary": "に応じて indica que algo se ajusta a un factor variable, como el presupuesto, la edad, la demanda o las circunstancias.",
+    "pattern": [
+     "N + に応じて + V",
+     "N + に応じた + N"
+    ],
+    "body": [
+     "Une に応じて a un sustantivo que puede variar o que expresa una petición: 予算, 年齢, 状況, 要望, 働いた時間. La oración principal dice qué se cambia o se elige para adaptarse a él, como el español «en función de…». Delante de un sustantivo se usa に応じた (要望に応じたサービス). Es frecuente en explicaciones, normas y en el japonés de los negocios.",
+     "Un error frecuente es usarlo con algo fijo que no varía; に応じて necesita algo que cambie, y el resultado cambia con ello.",
+     "El ejemplo de contraste usa によって (地域によって、言葉が少し違う), que solo constata que las cosas varían de un caso a otro. に応じて implica que alguien se adapta a propósito a ese factor."
+    ],
+    "examples": [
+     {
+      "id": "n2-ni-ojite-1",
+      "text": "予算に応じて、プランを選べます。",
+      "reading": "よさんにおうじて、プランをえらべます。",
+      "translation": "Puedes elegir el plan según tu presupuesto.",
+      "focus": "に応じて",
+      "distractors": [
+       "に反して",
+       "にかけては",
+       "ばかりか"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-ni-ojite-2",
+      "text": "客の要望に応じたサービスを提供する。",
+      "reading": "きゃくのようぼうにおうじたサービスをていきょうする。",
+      "translation": "Ofrecemos un servicio adaptado a las peticiones de los clientes.",
+      "focus": "に応じた",
+      "distractors": [
+       "を応じた",
+       "で応じた",
+       "に応じで"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-ni-ojite-3",
+      "text": "年齢に応じて、料金が変わる。",
+      "reading": "ねんれいにおうじて、りょうきんがかわる。",
+      "translation": "La tarifa cambia según la edad.",
+      "focus": "に応じて",
+      "distractors": [
+       "に際して",
+       "をはじめ",
+       "にわたって"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-ni-ojite-4",
+      "text": "状況に応じて、柔軟に対応してください。",
+      "reading": "じょうきょうにおうじて、じゅうなんにたいおうしてください。",
+      "translation": "Actúe con flexibilidad según lo requiera la situación.",
+      "focus": "に応じて",
+      "distractors": [
+       "を応じて",
+       "に応じで",
+       "が応じて"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-ni-ojite-5",
+      "text": "働いた時間に応じて給料が支払われる。",
+      "reading": "はたらいたじかんにおうじてきゅうりょうがしはらわれる。",
+      "translation": "El sueldo se paga en función de las horas trabajadas.",
+      "focus": "応じて",
+      "distractors": [
+       "応じで",
+       "応じって",
+       "応えて"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-ni-ojite-6",
+      "text": "地域によって、言葉が少し違う。",
+      "reading": "ちいきによって、ことばがすこしちがう。",
+      "translation": "La lengua varía un poco de una región a otra.",
+      "focus": "によって",
+      "distractors": [
+       "にあたって",
+       "をめぐって",
+       "にかけては"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "に応じて"
+    ]
+   }
+  },
+  {
+   "row": 37,
+   "label": "にかかわらず and を問わず (regardless of)",
+   "lesson": {
+    "id": "n2-ni-kakawarazu",
+    "level": "n2",
+    "title": "にかかわらず / を問わず: independientemente de, sin distinción de",
+    "summary": "にかかわらず y を問わず indican que una diferencia, como la edad, el tiempo o la experiencia, no influye en el resultado.",
+    "pattern": [
+     "N / V-diccionario V-ない / A-い A-くない + にかかわらず",
+     "N + を問わず"
+    ],
+    "body": [
+     "にかかわらず va detrás de un sustantivo que abarca una gama de posibilidades (天候, 経験の有無) o de una pareja de opuestos (参加するしない, 好き嫌い). を問わず va detrás de un sustantivo, sobre todo uno que nombra una gama o una pareja: 年齢, 国籍, 昼夜, 男女. Ambos son formales y frecuentes en avisos, ofertas de empleo y normas; la oración principal suele expresar algo que vale para todos, como el español «sea cual sea…» o «sin distinción de…».",
+     "Fíjate en las partículas: con かかわらず va に y con 問わず va を. Un error frecuente es decir 年齢に問わず o 天候をかかわらず.",
+     "El ejemplo de contraste usa にもかかわらず (雨にもかかわらず、大勢の人が集まった), que significa «a pesar de»: A es un hecho que normalmente impediría B. Sin も, にかかわらず significa «independientemente de», no «a pesar de»."
+    ],
+    "examples": [
+     {
+      "id": "n2-ni-kakawarazu-1",
+      "text": "経験の有無にかかわらず、応募できます。",
+      "reading": "けいけんのうむにかかわらず、おうぼできます。",
+      "translation": "Puede presentar su candidatura, tenga o no experiencia.",
+      "focus": "にかかわらず",
+      "distractors": [
+       "に反して",
+       "にあたって",
+       "のもとで"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-ni-kakawarazu-2",
+      "text": "年齢を問わず、誰でも参加できる。",
+      "reading": "ねんれいをとわず、だれでもさんかできる。",
+      "translation": "Puede participar cualquiera, sin importar la edad.",
+      "focus": "を問わず",
+      "distractors": [
+       "に問わず",
+       "を問って",
+       "を問わない"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-ni-kakawarazu-3",
+      "text": "参加するしないにかかわらず、返事をください。",
+      "reading": "さんかするしないにかかわらず、へんじをください。",
+      "translation": "Por favor, responda tanto si asiste como si no.",
+      "focus": "しない",
+      "distractors": [
+       "して",
+       "すれ",
+       "する"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-ni-kakawarazu-4",
+      "text": "この店は昼夜を問わず、客でにぎわっている。",
+      "reading": "このみせはちゅうやをとわず、きゃくでにぎわっている。",
+      "translation": "Esta tienda está llena de clientes de día y de noche.",
+      "focus": "問わず",
+      "distractors": [
+       "問わない",
+       "問いず",
+       "問わなく"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-ni-kakawarazu-5",
+      "text": "天候にかかわらず、イベントは予定どおり開催される。",
+      "reading": "てんこうにかかわらず、イベントはよていどおりかいさいされる。",
+      "translation": "El evento se celebrará según lo previsto, haga el tiempo que haga.",
+      "focus": "にかかわらず",
+      "distractors": [
+       "にかかわって",
+       "にかかわり",
+       "をかかわらず"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-ni-kakawarazu-6",
+      "text": "国籍を問わず、優秀な人材を採用する。",
+      "reading": "こくせきをとわず、ゆうしゅうなじんざいをさいようする。",
+      "translation": "Contratamos a personas cualificadas sin distinción de nacionalidad.",
+      "focus": "国籍を",
+      "distractors": [
+       "国籍に",
+       "国籍が",
+       "国籍で"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-ni-kakawarazu-7",
+      "text": "雨にもかかわらず、大勢の人が集まった。",
+      "reading": "あめにもかかわらず、おおぜいのひとがあつまった。",
+      "translation": "A pesar de la lluvia, se reunió mucha gente.",
+      "focus": "にもかかわらず",
+      "distractors": [
+       "にあたって",
+       "に応じて",
+       "向けに"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 38,
+   "label": "にかけては (when it comes to)",
+   "lesson": {
+    "id": "n2-ni-kakete-wa",
+    "level": "n2",
+    "title": "にかけては: en cuanto a (una habilidad)",
+    "summary": "にかけては nombra un campo en el que alguien destaca: en cuanto a A, nadie le gana.",
+    "pattern": [
+     "N + にかけては + (elogio, ser el mejor)"
+    ],
+    "body": [
+     "Une にかけては a un sustantivo que designa una habilidad o una cualidad: 料理, 足の速さ, 交渉, 記憶力. La oración principal la elogia o reclama el primer puesto: 誰にも負けない, クラスで一番だ, 自信がある, 右に出る者はいない. Se usa para valoraciones positivas, a menudo de otras personas, o con 自信がある para hablar de uno mismo, como el español «en cuanto a…, no hay quien le gane».",
+     "Un error frecuente es usarlo para hablar de puntos débiles o de un tema neutro; 交渉にかけては一番下手だ suena mal. Para un tema neutro se usa について.",
+     "El ejemplo de contraste usa にとって (学生にとって、試験は大事だ), que da el punto de vista desde el que se valora algo («para»). にかけては nombra el ámbito de una habilidad, no el punto de vista de una persona."
+    ],
+    "examples": [
+     {
+      "id": "n2-ni-kakete-wa-1",
+      "text": "料理にかけては、彼女の右に出る者はいない。",
+      "reading": "りょうりにかけては、かのじょのみぎにでるものはいない。",
+      "translation": "En cuanto a cocinar, nadie la supera.",
+      "focus": "にかけては",
+      "distractors": [
+       "にわたっては",
+       "にかかわらず",
+       "に応じては"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-ni-kakete-wa-2",
+      "text": "足の速さにかけては、クラスで一番だ。",
+      "reading": "あしのはやさにかけては、クラスでいちばんだ。",
+      "translation": "Si se trata de correr rápido, soy el primero de la clase.",
+      "focus": "かけては",
+      "distractors": [
+       "かけるは",
+       "かけでは",
+       "かけたら"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-ni-kakete-wa-3",
+      "text": "交渉にかけては、中島さんが社内で一番うまい。",
+      "reading": "こうしょうにかけては、なかじまさんがしゃないでいちばんうまい。",
+      "translation": "En cuanto a negociar, Nakajima es el mejor de la empresa.",
+      "focus": "うまい",
+      "distractors": [
+       "下手だ",
+       "うまく",
+       "うまさ"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-ni-kakete-wa-4",
+      "text": "彼は数字にかけては誰にも負けない。",
+      "reading": "かれはすうじにかけてはだれにもまけない。",
+      "translation": "Con los números, no hay quien le gane.",
+      "focus": "数字にかけては",
+      "distractors": [
+       "数字をかけては",
+       "数字にかけるは",
+       "数字にかけたは"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "n2-ni-kakete-wa-5",
+      "text": "記憶力にかけては、自信がある。",
+      "reading": "きおくりょくにかけては、じしんがある。",
+      "translation": "Si se trata de memoria, confío mucho en la mía.",
+      "focus": "にかけては",
+      "distractors": [
+       "にとっては",
+       "をめぐっては",
+       "に反しては"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-ni-kakete-wa-6",
+      "text": "学生にとって、試験は大事だ。",
+      "reading": "がくせいにとって、しけんはだいじだ。",
+      "translation": "Para los estudiantes, los exámenes son importantes.",
+      "focus": "にとって",
+      "distractors": [
+       "にかけては",
+       "にわたって",
+       "をめぐって"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "にかけては"
+    ]
+   }
+  },
+  {
+   "row": 39,
+   "label": "に沿って and に基づいて (along, based on)",
+   "lesson": {
+    "id": "n2-ni-sotte",
+    "level": "n2",
+    "title": "に沿って / に基づいて: a lo largo de, conforme a; basándose en",
+    "summary": "に沿って significa «a lo largo de» una línea o «conforme a» un plan o un deseo; に基づいて significa «basándose en» hechos, datos o normas que sirven de fundamento.",
+    "pattern": [
+     "N + に沿って / に沿った + N",
+     "N + に基づいて / に基づいた + N"
+    ],
+    "body": [
+     "に沿って va detrás de un sustantivo que designa algo alargado (川, 道) o un plan, una política o un deseo que se sigue: 計画に沿って, ご要望に沿って. に基づいて va detrás de un sustantivo que designa una fuente o una base: 調査の結果, 事実, 法律, 実話. Delante de un sustantivo se convierten en に沿った y に基づいた (事実に基づいた記事). に基づいている describe aquello en lo que algo se basa. Ambos son frecuentes en la lengua escrita formal.",
+     "Los dos coinciden en parte cuando se habla de planes y normas, pero solo に沿って sirve para líneas físicas: 川に基づいて es incorrecto. Un error frecuente está en la partícula: siempre es に, nunca を.",
+     "El ejemplo de contraste usa にわたって (この調査は全国にわたって行われた), que abarca toda la extensión de un periodo o una zona. に沿って sigue una línea o un plan; no expresa duración."
+    ],
+    "examples": [
+     {
+      "id": "n2-ni-sotte-1",
+      "text": "川に沿って、桜が咲いている。",
+      "reading": "かわにそって、さくらがさいている。",
+      "translation": "A lo largo del río hay cerezos en flor.",
+      "focus": "に沿って",
+      "distractors": [
+       "に基づいて",
+       "をめぐって",
+       "にかけては"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-ni-sotte-2",
+      "text": "調査の結果に基づいて、報告書を作成した。",
+      "reading": "ちょうさのけっかにもとづいて、ほうこくしょをさくせいした。",
+      "translation": "Elaboramos el informe basándonos en los resultados del estudio.",
+      "focus": "に基づいて",
+      "distractors": [
+       "にかけては",
+       "にあたって",
+       "を基づいて"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-ni-sotte-3",
+      "text": "お客様のご要望に沿って、プランを変更しました。",
+      "reading": "おきゃくさまのごようぼうにそって、プランをへんこうしました。",
+      "translation": "Hemos modificado el plan conforme a los deseos del cliente.",
+      "focus": "沿って",
+      "distractors": [
+       "沿いて",
+       "沿んで",
+       "沿くて"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-ni-sotte-4",
+      "text": "事実に基づいた記事を書くべきだ。",
+      "reading": "じじつにもとづいたきじをかくべきだ。",
+      "translation": "Hay que escribir artículos basados en hechos.",
+      "focus": "基づいた",
+      "distractors": [
+       "基づけた",
+       "基づくた",
+       "基づいだ"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-ni-sotte-5",
+      "text": "計画に沿って、作業を進めていく。",
+      "reading": "けいかくにそって、さぎょうをすすめていく。",
+      "translation": "Iremos avanzando en el trabajo conforme al plan.",
+      "focus": "に沿って",
+      "distractors": [
+       "を沿って",
+       "に沿う",
+       "に沿いて"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-ni-sotte-6",
+      "text": "この映画は実話に基づいている。",
+      "reading": "このえいがはじつわにもとづいている。",
+      "translation": "Esta película está basada en una historia real.",
+      "focus": "基づいている",
+      "distractors": [
+       "基づかれている",
+       "基づけている",
+       "基づくている"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-ni-sotte-7",
+      "text": "この調査は全国にわたって行われた。",
+      "reading": "このちょうさはぜんこくにわたっておこなわれた。",
+      "translation": "Este estudio se realizó en todo el país.",
+      "focus": "にわたって",
+      "distractors": [
+       "に沿って",
+       "に基づいて",
+       "にかけては"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "に沿って",
+     "に基づいて"
+    ]
+   }
+  },
+  {
+   "row": 40,
+   "label": "に反して (contrary to)",
+   "lesson": {
+    "id": "n2-ni-hanshite",
+    "level": "n2",
+    "title": "に反して: contrariamente a, en contra de",
+    "summary": "に反して indica que el resultado fue en contra de una expectativa, una previsión o un deseo, o que un acto infringe una norma.",
+    "pattern": [
+     "N + に反して / に反し",
+     "N + に反する / に反した + N"
+    ],
+    "body": [
+     "Une に反して a un sustantivo que designa una expectativa o una norma: 予想, 期待, 天気予報, 規則, 意思. Con expectativas presenta un resultado sorprendente, como el español «contra todo pronóstico» (予想に反して日本が勝った); con normas y deseos significa infringirlos o ir en contra de ellos (規則に反する行為). に反し es la forma escrita; delante de un sustantivo se usa に反する o に反した.",
+     "Un error frecuente está en la partícula: 期待に反して, no 期待を反して.",
+     "El ejemplo de contraste usa に沿って (会社の方針に沿って), que significa «conforme a». Es la dirección contraria: seguir el plan en lugar de ir en su contra."
+    ],
+    "examples": [
+     {
+      "id": "n2-ni-hanshite-1",
+      "text": "予想に反して、試合は日本が勝った。",
+      "reading": "よそうにはんして、しあいはにほんがかった。",
+      "translation": "Contra todo pronóstico, Japón ganó el partido.",
+      "focus": "に反して",
+      "distractors": [
+       "にわたって",
+       "に際して",
+       "向けに"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "n2-ni-hanshite-2",
+      "text": "親の期待に反して、彼は大学をやめた。",
+      "reading": "おやのきたいにはんして、かれはだいがくをやめた。",
+      "translation": "En contra de lo que esperaban sus padres, dejó la universidad.",
+      "focus": "期待に",
+      "distractors": [
+       "期待を",
+       "期待が",
+       "期待で"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "n2-ni-hanshite-3",
+      "text": "規則に反する行為は許されない。",
+      "reading": "きそくにはんするこういはゆるされない。",
+      "translation": "No se permiten los actos contrarios a las normas.",
+      "focus": "反する",
+      "distractors": [
+       "反しる",
+       "反さる",
+       "反すり"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-ni-hanshite-4",
+      "text": "天気予報に反して、一日中晴れていた。",
+      "reading": "てんきよほうにはんして、いちにちじゅうはれていた。",
+      "translation": "Contrariamente a lo que decía el pronóstico del tiempo, hizo sol todo el día.",
+      "focus": "反して",
+      "distractors": [
+       "反しで",
+       "反すて",
+       "反されて"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-ni-hanshite-5",
+      "text": "本人の意思に反した決定だった。",
+      "reading": "ほんにんのいしにはんしたけっていだった。",
+      "translation": "Fue una decisión tomada en contra de la voluntad del propio interesado.",
+      "focus": "反した",
+      "distractors": [
+       "反して",
+       "反しで",
+       "反さた"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-ni-hanshite-6",
+      "text": "会社の方針に沿って、計画を立てた。",
+      "reading": "かいしゃのほうしんにそって、けいかくをたてた。",
+      "translation": "Elaboramos el plan conforme a la política de la empresa.",
+      "focus": "に沿って",
+      "distractors": [
+       "を沿って",
+       "に沿う",
+       "沿いに"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "に反して"
+    ]
+   }
+  },
+  {
+   "row": 41,
+   "label": "にほかならない (nothing other than)",
+   "lesson": {
+    "id": "n2-ni-hoka-naranai",
+    "level": "n2",
+    "title": "にほかならない: no es otra cosa que, es precisamente",
+    "summary": "にほかならない afirma con firmeza que algo es exactamente A y nada más; es propio de la lengua escrita y enfático.",
+    "pattern": [
+     "N + にほかならない",
+     "oración + から / ため + にほかならない"
+    ],
+    "body": [
+     "Une にほかならない a un sustantivo (近道, 準備不足) o a una causa con から o ため (君のためにほかならない). Suele aparecer tras una definición (教育とは〜ことにほかならない) o tras un tema con のは, para explicar la verdadera razón: 彼が厳しく言うのは、君のためにほかならない. Equivale al español «no es sino…» o «no es otra cosa que…». Es propio de ensayos, discursos y afirmaciones serias.",
+     "Un error frecuente es acortarlo a にほかない; la forma es fija: ほか + ならない.",
+     "El ejemplo de contraste usa にすぎない (それは単なる噂にすぎない), que significa «no es más que», «solo», y le resta importancia a A. にほかならない presenta A como algo indiscutible e importante."
+    ],
+    "examples": [
+     {
+      "id": "n2-ni-hoka-naranai-1",
+      "text": "成功したのは、皆さんの協力のおかげにほかならない。",
+      "reading": "せいこうしたのは、みなさんのきょうりょくのおかげにほかならない。",
+      "translation": "Si hemos tenido éxito, no ha sido sino gracias a la colaboración de todos ustedes.",
+      "focus": "にほかならない",
+      "distractors": [
+       "にほかない",
+       "にかぎらない",
+       "をほかならない"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-ni-hoka-naranai-2",
+      "text": "彼が厳しく言うのは、君のためにほかならない。",
+      "reading": "かれがきびしくいうのは、きみのためにほかならない。",
+      "translation": "Si te habla con dureza, es precisamente por tu bien.",
+      "focus": "ため",
+      "distractors": [
+       "はず",
+       "わけ",
+       "つもり"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-ni-hoka-naranai-3",
+      "text": "努力こそが、成功への近道にほかならない。",
+      "reading": "どりょくこそが、せいこうへのちかみちにほかならない。",
+      "translation": "El esfuerzo no es otra cosa que el camino más corto hacia el éxito.",
+      "focus": "ほかならない",
+      "distractors": [
+       "ほかない",
+       "ほかになる",
+       "ほかなる"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-ni-hoka-naranai-4",
+      "text": "教育とは、人を育てることにほかならない。",
+      "reading": "きょういくとは、ひとをそだてることにほかならない。",
+      "translation": "La educación no es otra cosa que formar personas.",
+      "focus": "ことに",
+      "distractors": [
+       "ことが",
+       "ことを",
+       "ことで"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-ni-hoka-naranai-5",
+      "text": "失敗の原因は、準備不足にほかならない。",
+      "reading": "しっぱいのげんいんは、じゅんびぶそくにほかならない。",
+      "translation": "La causa del fracaso no es otra que la falta de preparación.",
+      "focus": "にほかならない",
+      "distractors": [
+       "に限る",
+       "次第だ",
+       "に反する"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-ni-hoka-naranai-6",
+      "text": "それは単なる噂にすぎない。",
+      "reading": "それはたんなるうわさにすぎない。",
+      "translation": "Eso no es más que un rumor.",
+      "focus": "にすぎない",
+      "distractors": [
+       "すぎない",
+       "にすぎる",
+       "をすぎない"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 42,
+   "label": "にわたって (over, throughout)",
+   "lesson": {
+    "id": "n2-ni-watatte",
+    "level": "n2",
+    "title": "にわたって: a lo largo de, durante todo (un periodo o una zona)",
+    "summary": "にわたって indica que algo se extiende por todo un periodo de tiempo, un espacio o una serie de elementos.",
+    "pattern": [
+     "N (periodo / zona / cantidad) + にわたって / にわたり",
+     "N + にわたる + N"
+    ],
+    "body": [
+     "Une にわたって a un sustantivo que designa una extensión: 五時間, 十年, 長年, 二日間, 九州全域. La oración principal describe algo que dura o se extiende por toda ella, como el español «a lo largo de…» o «durante…». にわたり es la forma escrita; delante de un sustantivo se usa にわたる (十年にわたる研究). Sugiere una extensión larga o amplia.",
+     "Un error frecuente es usarlo con un punto en el tiempo o con un momento muy breve: 一瞬にわたって es incorrecto.",
+     "El ejemplo de contraste usa から〜にかけて (今夜から明日にかけて), que marca un intervalo aproximado entre dos puntos («de… a…»). にわたって va detrás de un único sustantivo que designa toda la extensión y subraya su amplitud."
+    ],
+    "examples": [
+     {
+      "id": "n2-ni-watatte-1",
+      "text": "会議は五時間にわたって続いた。",
+      "reading": "かいぎはごじかんにわたってつづいた。",
+      "translation": "La reunión se prolongó durante cinco horas.",
+      "focus": "にわたって",
+      "distractors": [
+       "にかけては",
+       "に際して",
+       "をめぐって"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-ni-watatte-2",
+      "text": "その地震は関東全域にわたって被害をもたらした。",
+      "reading": "そのじしんはかんとうぜんいきにわたってひがいをもたらした。",
+      "translation": "El terremoto causó daños en toda la región de Kanto.",
+      "focus": "わたって",
+      "distractors": [
+       "わたして",
+       "わたれて",
+       "わたるて"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-ni-watatte-3",
+      "text": "十年にわたる研究がついに実を結んだ。",
+      "reading": "じゅうねんにわたるけんきゅうがついにみをむすんだ。",
+      "translation": "Diez años de investigación dieron por fin sus frutos.",
+      "focus": "わたる",
+      "distractors": [
+       "わたす",
+       "わたれ",
+       "わたろう"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-ni-watatte-4",
+      "text": "二日間にわたり、全国大会が開かれた。",
+      "reading": "ふつかかんにわたり、ぜんこくたいかいがひらかれた。",
+      "translation": "El campeonato nacional se celebró a lo largo de dos días.",
+      "focus": "にわたり",
+      "distractors": [
+       "向けに",
+       "に際して",
+       "ばかりか"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-ni-watatte-5",
+      "text": "彼は長年にわたって、この村で医者をしている。",
+      "reading": "かれはながねんにわたって、このむらでいしゃをしている。",
+      "translation": "Lleva muchos años trabajando como médico en este pueblo.",
+      "focus": "長年",
+      "distractors": [
+       "一瞬",
+       "昨日",
+       "今朝"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "n2-ni-watatte-6",
+      "text": "今夜から明日にかけて、雪が降るでしょう。",
+      "reading": "こんやからあしたにかけて、ゆきがふるでしょう。",
+      "translation": "Es probable que nieve desde esta noche hasta mañana.",
+      "focus": "にかけて",
+      "distractors": [
+       "をめぐって",
+       "向けに",
+       "に沿って"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "にわたって"
+    ]
+   }
+  },
+  {
+   "row": 43,
+   "label": "のもとで (under)",
+   "lesson": {
+    "id": "n2-no-moto-de",
+    "level": "n2",
+    "title": "のもとで: bajo (la dirección, unas condiciones)",
+    "summary": "のもとで indica que una acción se realiza bajo la dirección o el cuidado de alguien, o en unas condiciones o normas determinadas.",
+    "pattern": [
+     "N (persona / condición) + のもとで",
+     "N + のもとでは / のもとに"
+    ],
+    "body": [
+     "Une のもとで a una persona que guía o cuida a alguien (先生, 監督, 祖父母) o a una condición o un sistema (厳しい条件, 法). A menudo se escribe con el kanji 下 (法の下で). のもとでは presenta un tema: ante la ley, todos son iguales. Es algo formal.",
+     "Un error frecuente es entenderlo como posición física (debajo de la mesa); para eso se usa 下(した)に. のもとで habla de influencia o de condiciones, igual que el español «bajo la dirección de», no de un lugar.",
+     "El ejemplo de contraste usa をもとに (祖母のレシピをもとに), que significa «basándose en», usar algo como material. のもとで habla de estar bajo alguien o algo; をもとに habla de una fuente."
+    ],
+    "examples": [
+     {
+      "id": "n2-no-moto-de-1",
+      "text": "山口先生のもとで、研究を続けている。",
+      "reading": "やまぐちせんせいのもとで、けんきゅうをつづけている。",
+      "translation": "Sigo con mi investigación bajo la dirección del profesor Yamaguchi.",
+      "focus": "のもとで",
+      "distractors": [
+       "にもとで",
+       "のもとを",
+       "のもとが"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-no-moto-de-2",
+      "text": "厳しい条件のもとで、実験が行われた。",
+      "reading": "きびしいじょうけんのもとで、じっけんがおこなわれた。",
+      "translation": "El experimento se llevó a cabo en condiciones muy estrictas.",
+      "focus": "条件の",
+      "distractors": [
+       "条件に",
+       "条件が",
+       "条件を"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-no-moto-de-3",
+      "text": "祖父母のもとで育った。",
+      "reading": "そふぼのもとでそだった。",
+      "translation": "Me crie con mis abuelos.",
+      "focus": "もとで",
+      "distractors": [
+       "もとを",
+       "もとが",
+       "もとへ"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-no-moto-de-4",
+      "text": "新しい監督のもとで、チームは生まれ変わった。",
+      "reading": "あたらしいかんとくのもとで、チームはうまれかわった。",
+      "translation": "Con el nuevo entrenador, el equipo renació.",
+      "focus": "のもとで",
+      "distractors": [
+       "に基づいて",
+       "向けに",
+       "にかけては"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "n2-no-moto-de-5",
+      "text": "法のもとでは、すべての人が平等だ。",
+      "reading": "ほうのもとでは、すべてのひとがびょうどうだ。",
+      "translation": "Ante la ley, todas las personas son iguales.",
+      "focus": "もとでは",
+      "distractors": [
+       "もとをは",
+       "もとがは",
+       "もとへは"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-no-moto-de-6",
+      "text": "祖母のレシピをもとに、ケーキを焼いた。",
+      "reading": "そぼのレシピをもとに、ケーキをやいた。",
+      "translation": "Hice un pastel basándome en la receta de mi abuela.",
+      "focus": "をもとに",
+      "distractors": [
+       "のもとで",
+       "にもとに",
+       "をもとで"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 44,
+   "label": "ばかりか (not only … but also)",
+   "lesson": {
+    "id": "n2-bakarika",
+    "level": "n2",
+    "title": "ばかりか: no solo A, sino también B",
+    "summary": "ばかりか añade a un primer hecho un segundo, a menudo más llamativo: no solo A, sino incluso B.",
+    "pattern": [
+     "N / forma llana (Na な) + ばかりか、B も / まで / さえ"
+    ],
+    "body": [
+     "Los sustantivos se unen directamente (英語ばかりか), los adjetivos -na llevan な (親切なばかりか), y los verbos y los adjetivos -i van en forma llana (乗り遅れたばかりか, 軽いばかりか). La segunda parte suele llevar も, まで o さえ, como el español «no solo…, sino que incluso…». Las dos partes van en la misma dirección: dos cosas buenas o dos cosas malas. Es algo más formal y enfático que だけでなく.",
+     "Un error frecuente es terminar la oración con una petición o una orden (夏ばかりか冬も来てください); ばかりか describe hechos.",
+     "El ejemplo de contraste usa だけでなく (子どもだけでなく、大人も楽しめる), la forma neutra de uso diario. Puede usarse en casi todas las oraciones en las que se usa ばかりか, y también con peticiones."
+    ],
+    "examples": [
+     {
+      "id": "n2-bakarika-1",
+      "text": "この地域は夏ばかりか、冬も観光客が多い。",
+      "reading": "このちいきはなつばかりか、ふゆもかんこうきゃくがおおい。",
+      "translation": "Esta zona tiene muchos turistas no solo en verano, sino también en invierno.",
+      "focus": "ばかりか",
+      "distractors": [
+       "からには",
+       "ついでに",
+       "にわたって"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-bakarika-2",
+      "text": "電車に乗り遅れたばかりか、財布までなくした。",
+      "reading": "でんしゃにのりおくれたばかりか、さいふまでなくした。",
+      "translation": "No solo perdí el tren, sino que encima perdí la cartera.",
+      "focus": "乗り遅れた",
+      "distractors": [
+       "乗り遅れて",
+       "乗り遅れよう",
+       "乗り遅れろ"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-bakarika-3",
+      "text": "このパソコンは軽いばかりか、電池も長持ちする。",
+      "reading": "このパソコンはかるいばかりか、でんちもながもちする。",
+      "translation": "Este ordenador no solo es ligero, sino que además la batería dura mucho.",
+      "focus": "も",
+      "distractors": [
+       "しか",
+       "を",
+       "で"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-bakarika-4",
+      "text": "彼は親切なばかりか、仕事もよくできる。",
+      "reading": "かれはしんせつなばかりか、しごともよくできる。",
+      "translation": "No solo es amable, sino que también es muy bueno en su trabajo.",
+      "focus": "親切な",
+      "distractors": [
+       "親切だ",
+       "親切に",
+       "親切で"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-bakarika-5",
+      "text": "その薬は効かなかったばかりか、副作用まであった。",
+      "reading": "そのくすりはきかなかったばかりか、ふくさようまであった。",
+      "translation": "El medicamento no solo no hizo efecto, sino que incluso tuvo efectos secundarios.",
+      "focus": "ばかりか",
+      "distractors": [
+       "からには",
+       "次第",
+       "にわたって"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-bakarika-6",
+      "text": "子どもだけでなく、大人も楽しめる。",
+      "reading": "こどもだけでなく、おとなもたのしめる。",
+      "translation": "Lo pueden disfrutar no solo los niños, sino también los adultos.",
+      "focus": "だけでなく",
+      "distractors": [
+       "だけで",
+       "しかなく",
+       "ほどなく"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "ばかりか"
+    ]
+   }
+  },
+  {
+   "row": 45,
+   "label": "はともかく (setting A aside)",
+   "lesson": {
+    "id": "n2-wa-tomokaku",
+    "level": "n2",
+    "title": "はともかく: dejando aparte A, B",
+    "summary": "はともかく deja a un lado A porque ahora no es la cuestión y pasa a B, que el hablante considera más importante.",
+    "pattern": [
+     "N + はともかく(として)、B",
+     "oración interrogativa + かどうかはともかく"
+    ],
+    "body": [
+     "Pon はともかく detrás de un sustantivo (味, 結果, 値段, 他の人) o detrás de una oración interrogativa con かどうか. La segunda parte expresa lo que de verdad importa: la cantidad de comida, el esfuerzo, el diseño. Equivale al español «dejando aparte…» o «… aparte». Es neutro y frecuente en la conversación; はともかくとして es un poco más formal.",
+     "Un error frecuente es usar を en lugar de は: la forma es fija, はともかく.",
+     "El ejemplo de contraste usa はもちろん (週末はもちろん、平日も混んでいる), que significa «por no hablar de», «y no digamos»: A es evidente y B se añade con も. はともかく deja A a un lado; はもちろん incluye A como algo que se da por hecho."
+    ],
+    "examples": [
+     {
+      "id": "n2-wa-tomokaku-1",
+      "text": "味はともかく、量は多い。",
+      "reading": "あじはともかく、りょうはおおい。",
+      "translation": "Sabor aparte, las raciones son generosas.",
+      "focus": "はともかく",
+      "distractors": [
+       "をともかく",
+       "ばかりか",
+       "向けに"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-wa-tomokaku-2",
+      "text": "結果はともかく、最後までよく頑張った。",
+      "reading": "けっかはともかく、さいごまでよくがんばった。",
+      "translation": "Sea cual sea el resultado, te has esforzado mucho hasta el final.",
+      "focus": "ともかく",
+      "distractors": [
+       "ともに",
+       "とうとう",
+       "ともなく"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-wa-tomokaku-3",
+      "text": "値段はともかく、デザインが気に入らない。",
+      "reading": "ねだんはともかく、デザインがきにいらない。",
+      "translation": "Dejando aparte el precio, el diseño no me gusta.",
+      "focus": "値段は",
+      "distractors": [
+       "値段に",
+       "値段で",
+       "値段を"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-wa-tomokaku-4",
+      "text": "他の人はともかく、君だけは来てほしい。",
+      "reading": "ほかのひとはともかく、きみだけはきてほしい。",
+      "translation": "Los demás me dan igual, pero a ti sí quiero que vengas.",
+      "focus": "はともかく",
+      "distractors": [
+       "はもちろん",
+       "ばかりか",
+       "どころか"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-wa-tomokaku-5",
+      "text": "うまくいくかどうかはともかく、やってみよう。",
+      "reading": "うまくいくかどうかはともかく、やってみよう。",
+      "translation": "Salga bien o no, vamos a intentarlo.",
+      "focus": "かどうか",
+      "distractors": [
+       "かもしれない",
+       "のどうか",
+       "かどか"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-wa-tomokaku-6",
+      "text": "週末はもちろん、平日も混んでいる。",
+      "reading": "しゅうまつはもちろん、へいじつもこんでいる。",
+      "translation": "Está lleno entre semana, y no digamos los fines de semana.",
+      "focus": "はもちろん",
+      "distractors": [
+       "をもちろん",
+       "はもちろんで",
+       "にもちろん"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 46,
+   "label": "反面 (on the other hand)",
+   "lesson": {
+    "id": "n2-hanmen",
+    "level": "n2",
+    "title": "反面: si bien A, por otro lado B",
+    "summary": "反面 muestra dos caras opuestas de una misma cosa: tiene la ventaja A, pero por otro lado el inconveniente B (o al revés).",
+    "pattern": [
+     "forma llana (Na な / である, N である) + 反面、B"
+    ],
+    "body": [
+     "Los verbos y los adjetivos -i van en forma llana (給料がいい反面, うれしい反面); los adjetivos -na llevan な o である (便利な反面, 自由である反面); los sustantivos llevan である. Las dos mitades describen el mismo sujeto, una cara buena y otra mala, como el español «por un lado…, por otro…». Es algo formal y frecuente en ensayos y textos de opinión.",
+     "Un error frecuente es usar 反面 para contrastar a dos personas o cosas distintas; describe dos caras de un mismo sujeto.",
+     "El ejemplo de contraste usa 一方で (兄が社交的な一方で、弟はおとなしい), que puede contrastar dos sujetos diferentes, aquí dos hermanos. Con 反面, las dos caras tendrían que pertenecer a la misma persona."
+    ],
+    "examples": [
+     {
+      "id": "n2-hanmen-1",
+      "text": "都会の生活は便利な反面、ストレスも多い。",
+      "reading": "とかいのせいかつはべんりなはんめん、ストレスもおおい。",
+      "translation": "La vida en la ciudad es cómoda, pero por otro lado genera mucho estrés.",
+      "focus": "反面",
+      "distractors": [
+       "次第",
+       "以来",
+       "向け"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-hanmen-2",
+      "text": "この仕事は給料がいい反面、休みが少ない。",
+      "reading": "このしごとはきゅうりょうがいいはんめん、やすみがすくない。",
+      "translation": "Este trabajo está bien pagado, pero por otro lado tiene pocos días libres.",
+      "focus": "いい",
+      "distractors": [
+       "よく",
+       "いいな",
+       "よくて"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-hanmen-3",
+      "text": "彼は厳しい反面、優しいところもある。",
+      "reading": "かれはきびしいはんめん、やさしいところもある。",
+      "translation": "Es estricto, pero también tiene su lado amable.",
+      "focus": "反面",
+      "distractors": [
+       "反して",
+       "正面",
+       "面で"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-hanmen-4",
+      "text": "フリーランスは自由である反面、収入が安定しない。",
+      "reading": "フリーランスはじゆうであるはんめん、しゅうにゅうがあんていしない。",
+      "translation": "Trabajar por cuenta propia da libertad, pero por otro lado los ingresos no son estables.",
+      "focus": "である",
+      "distractors": [
+       "だ",
+       "で",
+       "に"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-hanmen-5",
+      "text": "子どもが成長するのはうれしい反面、少し不安でもある。",
+      "reading": "こどもがせいちょうするのはうれしいはんめん、すこしふあんでもある。",
+      "translation": "Me alegra ver crecer a mi hijo, pero a la vez me inquieta un poco.",
+      "focus": "うれしい",
+      "distractors": [
+       "うれしく",
+       "うれしさ",
+       "うれしいの"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-hanmen-6",
+      "text": "兄が社交的な一方で、弟はおとなしい。",
+      "reading": "あにがしゃこうてきないっぽうで、おとうとはおとなしい。",
+      "translation": "El hermano mayor es sociable, mientras que el menor es tranquilo.",
+      "focus": "一方で",
+      "distractors": [
+       "一方だ",
+       "一方に",
+       "以来"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "反面"
+    ]
+   }
+  },
+  {
+   "row": 47,
+   "label": "ものだ (nature, nostalgia, advice)",
+   "lesson": {
+    "id": "n2-mono-da",
+    "level": "n2",
+    "title": "ものだ: así son las cosas; solía; se debe",
+    "summary": "ものだ expresa la naturaleza de las cosas, evoca con nostalgia costumbres pasadas tras un verbo en pasado o aconseja lo que la gente normalmente debe hacer.",
+    "pattern": [
+     "V-diccionario / A + ものだ (naturaleza, sentimiento)",
+     "V-た + ものだ (nostalgia: solía)",
+     "V-diccionario / V-ない + ものだ (se debe)"
+    ],
+    "body": [
+     "Tras la forma de diccionario o un adjetivo, ものだ expresa una verdad general o una observación sentida: 人の心は変わりやすいものだ, 時間がたつのは早いものですね. Tras una forma de pasado, evoca algo que ocurría a menudo, como el español «solía…» o el pretérito imperfecto: よくこの川で泳いだものだ. Tras la forma de diccionario o la forma ない, dirigido a alguien, expresa una norma social y funciona como consejo: 年上の人には敬語を使うものだ. En la lengua hablada se convierte en もんだ.",
+     "Un error frecuente es usarlo con nostalgia para un único suceso: ものだ tras た expresa una costumbre repetida en el pasado, no una sola ocasión.",
+     "El ejemplo de contraste usa ことだ (まずは自分でよく考えることだ), que da un consejo personal y directo para un objetivo concreto. ものだ da una regla general sobre cómo se comporta la gente; ことだ le dice a este oyente lo que tiene que hacer."
+    ],
+    "examples": [
+     {
+      "id": "n2-mono-da-1",
+      "text": "人の心は変わりやすいものだ。",
+      "reading": "ひとのこころはかわりやすいものだ。",
+      "translation": "El corazón de las personas cambia con facilidad; así son las cosas.",
+      "focus": "ものだ",
+      "distractors": [
+       "ものの",
+       "次第だ",
+       "向けだ"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-mono-da-2",
+      "text": "子どもの頃は、よくこの川で泳いだものだ。",
+      "reading": "こどものころは、よくこのかわでおよいだものだ。",
+      "translation": "De pequeño solía bañarme a menudo en este río.",
+      "focus": "泳いだ",
+      "distractors": [
+       "泳いで",
+       "泳ぎ",
+       "泳げ"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-mono-da-3",
+      "text": "年上の人には敬語を使うものだ。",
+      "reading": "としうえのひとにはけいごをつかうものだ。",
+      "translation": "Con las personas mayores que tú se debe usar lenguaje respetuoso.",
+      "focus": "使う",
+      "distractors": [
+       "使い",
+       "使って",
+       "使え"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-mono-da-4",
+      "text": "昔はこの辺りも静かだったものだ。",
+      "reading": "むかしはこのあたりもしずかだったものだ。",
+      "translation": "En otros tiempos, esta zona también era tranquila.",
+      "focus": "ものだ",
+      "distractors": [
+       "ものの",
+       "ものなら",
+       "向けだ"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-mono-da-5",
+      "text": "人の話は最後まで聞くものですよ。",
+      "reading": "ひとのはなしはさいごまできくものですよ。",
+      "translation": "Hay que escuchar a los demás hasta que terminen de hablar.",
+      "focus": "ものです",
+      "distractors": [
+       "ものの",
+       "ものなら",
+       "次第です"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-mono-da-6",
+      "text": "時間がたつのは早いものですね。",
+      "reading": "じかんがたつのははやいものですね。",
+      "translation": "Qué rápido pasa el tiempo, ¿verdad?",
+      "focus": "早い",
+      "distractors": [
+       "早く",
+       "早さ",
+       "早かれ"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-mono-da-7",
+      "text": "まずは自分でよく考えることだ。",
+      "reading": "まずはじぶんでよくかんがえることだ。",
+      "translation": "Lo primero que tienes que hacer es pensarlo bien tú mismo.",
+      "focus": "ことだ",
+      "distractors": [
+       "ものの",
+       "向けだ",
+       "ものなら"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 48,
+   "label": "ものの (although)",
+   "lesson": {
+    "id": "n2-monono",
+    "level": "n2",
+    "title": "ものの: aunque A, no se sigue B",
+    "summary": "ものの admite que A es cierto, pero dice que no ocurre lo que cabría esperar de ello; es más bien propio de la lengua escrita.",
+    "pattern": [
+     "forma llana (Na な / である, N である) + ものの",
+     "とはいうものの"
+    ],
+    "body": [
+     "Los verbos y los adjetivos -i van en forma llana, a menudo en pasado (取ったものの, 小さいものの); los adjetivos -na llevan な o である, y los sustantivos, である. La segunda parte expresa algo inesperado o una carencia: me saqué el carné, pero apenas conduzco; lo sé, pero no puedo dejarlo. Se parece al español «si bien…». とはいうものの (春とはいうものの) significa «aunque se diga que es A».",
+     "Un error frecuente es poner en la segunda parte un plan futuro o una petición; ものの une dos hechos.",
+     "El ejemplo de contraste usa のに (せっかく作ったのに), que añade decepción o queja. ものの es más frío y neutro, y encaja mejor en la lengua escrita que en la expresión de sentimientos intensos."
+    ],
+    "examples": [
+     {
+      "id": "n2-monono-1",
+      "text": "免許は取ったものの、ほとんど運転していない。",
+      "reading": "めんきょはとったものの、ほとんどうんてんしていない。",
+      "translation": "Me saqué el carné de conducir, pero apenas he conducido.",
+      "focus": "ものの",
+      "distractors": [
+       "ものなら",
+       "ものだ",
+       "からこそ"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-monono-2",
+      "text": "頭では分かっているものの、なかなかやめられない。",
+      "reading": "あたまではわかっているものの、なかなかやめられない。",
+      "translation": "Racionalmente lo sé, pero no hay manera de dejarlo.",
+      "focus": "いる",
+      "distractors": [
+       "いて",
+       "い",
+       "いれ"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-monono-3",
+      "text": "店は小さいものの、いつも客でいっぱいだ。",
+      "reading": "みせはちいさいものの、いつもきゃくでいっぱいだ。",
+      "translation": "Si bien la tienda es pequeña, siempre está llena de clientes.",
+      "focus": "小さい",
+      "distractors": [
+       "小さな",
+       "小さく",
+       "小さくて"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-monono-4",
+      "text": "春とはいうものの、まだ寒い日が続いている。",
+      "reading": "はるとはいうものの、まださむいひがつづいている。",
+      "translation": "Aunque ya es primavera, sigue haciendo días fríos.",
+      "focus": "とはいう",
+      "distractors": [
+       "とはいわ",
+       "にいう",
+       "とはいい"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-monono-5",
+      "text": "参加すると返事したものの、急に行けなくなった。",
+      "reading": "さんかするとへんじしたものの、きゅうにいけなくなった。",
+      "translation": "Respondí que iría, pero de repente no pude ir.",
+      "focus": "ものの",
+      "distractors": [
+       "ものなら",
+       "ものか",
+       "次第"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-monono-6",
+      "text": "せっかく作ったのに、誰も食べてくれなかった。",
+      "reading": "せっかくつくったのに、だれもたべてくれなかった。",
+      "translation": "Con lo que me costó prepararlo, y nadie se lo comió.",
+      "focus": "のに",
+      "distractors": [
+       "ので",
+       "から",
+       "ば"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "ものの"
+    ]
+   }
+  },
+  {
+   "row": 49,
+   "label": "ものなら (if one could; if you dare)",
+   "lesson": {
+    "id": "n2-mono-nara",
+    "level": "n2",
+    "title": "ものなら: ojalá se pudiera; si te atreves",
+    "summary": "Tras un verbo en forma potencial, ものなら expresa un deseo difícil de cumplir; tras la forma volitiva (ようものなら), advierte de un mal resultado si uno se atreve a actuar.",
+    "pattern": [
+     "V-potencial + ものなら + deseo / desafío",
+     "V-volitiva (よう / おう) + ものなら + mal resultado"
+    ],
+    "body": [
+     "Con un verbo en forma potencial (できる, 行ける, やれる), ものなら significa «si fuera posible», y la oración principal expresa un deseo: できるものなら、もう一度学生に戻りたい. やれるものなら、やってみろ es un desafío, como el español «¡a ver si te atreves!». Con la forma volitiva (遅刻しよう, 嘘をつこう), ようものなら significa «como se te ocurra hacerlo», y la oración principal describe una consecuencia grave.",
+     "Un error frecuente es unirlo a la forma de diccionario sin más (行くものなら); usa la forma potencial o la volitiva.",
+     "El ejemplo de contraste usa なら (京都に行くなら、秋がいいですよ), una condición corriente para dar un consejo. ものなら solo sirve para deseos poco probables o acciones temidas."
+    ],
+    "examples": [
+     {
+      "id": "n2-mono-nara-1",
+      "text": "できるものなら、もう一度学生に戻りたい。",
+      "reading": "できるものなら、もういちどがくせいにもどりたい。",
+      "translation": "Si pudiera, me gustaría volver a ser estudiante.",
+      "focus": "ものなら",
+      "distractors": [
+       "ものの",
+       "ものだ",
+       "ものか"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-mono-nara-2",
+      "text": "行けるものなら、今すぐにでも会いに行きたい。",
+      "reading": "いけるものなら、いますぐにでもあいにいきたい。",
+      "translation": "Si pudiera, iría a verte ahora mismo.",
+      "focus": "行ける",
+      "distractors": [
+       "行って",
+       "行き",
+       "行こう"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-mono-nara-3",
+      "text": "遅刻しようものなら、先生にひどく叱られる。",
+      "reading": "ちこくしようものなら、せんせいにひどくしかられる。",
+      "translation": "Como se te ocurra llegar tarde, el profesor te regañará con dureza.",
+      "focus": "しよう",
+      "distractors": [
+       "して",
+       "しろ",
+       "しない"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-mono-nara-4",
+      "text": "一度でも嘘をつこうものなら、二度と信用されない。",
+      "reading": "いちどでもうそをつこうものなら、にどとしんようされない。",
+      "translation": "Como mientas una sola vez, nunca más volverán a confiar en ti.",
+      "focus": "ものなら",
+      "distractors": [
+       "もので",
+       "ものの",
+       "ものを"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-mono-nara-5",
+      "text": "やれるものなら、やってみろ。",
+      "reading": "やれるものなら、やってみろ。",
+      "translation": "¡Hazlo, si te atreves!",
+      "focus": "やれる",
+      "distractors": [
+       "やらない",
+       "やって",
+       "やり"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-mono-nara-6",
+      "text": "京都に行くなら、秋がいいですよ。",
+      "reading": "きょうとにいくなら、あきがいいですよ。",
+      "translation": "Si vas a ir a Kioto, el otoño es buena época.",
+      "focus": "なら",
+      "distractors": [
+       "ものなら",
+       "ものの",
+       "ので"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "ものなら"
+    ]
+   }
+  },
+  {
+   "row": 50,
+   "label": "わけにはいかない (cannot, for moral or social reasons)",
+   "lesson": {
+    "id": "n2-wake-ni-wa-ikanai",
+    "level": "n2",
+    "title": "わけにはいかない: no poder (por obligación o por las circunstancias)",
+    "summary": "わけにはいかない indica que uno no puede hacer algo, no por falta de capacidad, sino por obligación, por sentido común o por la situación; tras la forma ない significa que uno tiene que hacerlo.",
+    "pattern": [
+     "V-diccionario + わけにはいかない (no poder)",
+     "V-ない + わけにはいかない (tener que)"
+    ],
+    "body": [
+     "Únelo a la forma de diccionario para algo que uno no debe hacer: 休むわけにはいかない (no puedo faltar, es una reunión importante). Únelo a la forma ない para algo que uno no puede dejar de hacer: 助けないわけにはいかない (tengo que ayudar). わけにもいかない añade que esa opción también está descartada. La causa suele ir delante.",
+     "Un error frecuente es usarlo para una imposibilidad física; para eso se usa la forma potencial (泳げない). En español, «no puedo» sirve para ambos casos, pero en japonés わけにはいかない habla solo de obligación.",
+     "El ejemplo de contraste usa わけがない (負けるわけがない), que presenta algo como imposible según el juicio del hablante: es imposible que perdamos. わけにはいかない habla de lo que uno puede o debe hacer."
+    ],
+    "examples": [
+     {
+      "id": "n2-wake-ni-wa-ikanai-1",
+      "text": "明日は試験だから、遊んでいるわけにはいかない。",
+      "reading": "あしたはしけんだから、あそんでいるわけにはいかない。",
+      "translation": "Mañana tengo examen, así que no puedo quedarme aquí divirtiéndome.",
+      "focus": "わけにはいかない",
+      "distractors": [
+       "わけにいく",
+       "わけをいかない",
+       "わけにはならない"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-wake-ni-wa-ikanai-2",
+      "text": "大事な会議なので、休むわけにはいかない。",
+      "reading": "だいじなかいぎなので、やすむわけにはいかない。",
+      "translation": "Es una reunión importante, así que no puedo faltar.",
+      "focus": "休む",
+      "distractors": [
+       "休んで",
+       "休み",
+       "休ま"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-wake-ni-wa-ikanai-3",
+      "text": "上司に頼まれたら、断るわけにもいかない。",
+      "reading": "じょうしにたのまれたら、ことわるわけにもいかない。",
+      "translation": "Si me lo pide mi jefe, tampoco puedo negarme.",
+      "focus": "わけにも",
+      "distractors": [
+       "わけをも",
+       "わけでも",
+       "わけがも"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-wake-ni-wa-ikanai-4",
+      "text": "友達が困っているなら、助けないわけにはいかない。",
+      "reading": "ともだちがこまっているなら、たすけないわけにはいかない。",
+      "translation": "Si un amigo está en apuros, tengo que ayudarlo.",
+      "focus": "助けない",
+      "distractors": [
+       "助けず",
+       "助けなく",
+       "助けて"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-wake-ni-wa-ikanai-5",
+      "text": "車で来たので、お酒を飲むわけにはいかない。",
+      "reading": "くるまできたので、おさけをのむわけにはいかない。",
+      "translation": "He venido en coche, así que no puedo beber alcohol.",
+      "focus": "わけには",
+      "distractors": [
+       "わけでは",
+       "わけとは",
+       "わけへは"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-wake-ni-wa-ikanai-6",
+      "text": "あんなに練習したのだから、負けるわけがない。",
+      "reading": "あんなにれんしゅうしたのだから、まけるわけがない。",
+      "translation": "Con todo lo que hemos entrenado, es imposible que perdamos.",
+      "focus": "わけがない",
+      "distractors": [
+       "わけをない",
+       "わけがなく",
+       "わけになる"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "わけにはいかない"
+    ]
+   }
+  },
+  {
+   "row": 51,
+   "label": "をきっかけに (taking A as the trigger)",
+   "lesson": {
+    "id": "n2-o-kikkake-ni",
+    "level": "n2",
+    "title": "をきっかけに: a raíz de A",
+    "summary": "をきっかけに nombra un acontecimiento que provocó un cambio o un nuevo comienzo: después de A y debido a A, algo empezó.",
+    "pattern": [
+     "N + をきっかけに / をきっかけとして",
+     "N + がきっかけで"
+    ],
+    "body": [
+     "Une をきっかけに a un sustantivo que designa un acontecimiento: 留学, 結婚, 病気, 震災. La oración principal expresa el cambio que vino después: empezar a cocinar, volver a la tierra natal, replantearse las costumbres. Equivale al español «a raíz de…». をきっかけとして es algo más formal; con Nがきっかけで el acontecimiento pasa a ser el sujeto. El acontecimiento es algo puntual, y el cambio suele ser duradero.",
+     "Un error frecuente está en la partícula: をきっかけに o がきっかけで, no をきっかけで.",
+     "El ejemplo de contraste usa を通して (ボランティア活動を通して), que significa «a través de», por medio de una experiencia continuada. をきっかけに señala el momento que desencadenó algo."
+    ],
+    "examples": [
+     {
+      "id": "n2-o-kikkake-ni-1",
+      "text": "留学をきっかけに、料理を始めた。",
+      "reading": "りゅうがくをきっかけに、りょうりをはじめた。",
+      "translation": "A raíz de irme a estudiar al extranjero, empecé a cocinar.",
+      "focus": "をきっかけに",
+      "distractors": [
+       "に反して",
+       "にかけては",
+       "を問わず"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-o-kikkake-ni-2",
+      "text": "病気をきっかけとして、生活習慣を見直した。",
+      "reading": "びょうきをきっかけとして、せいかつしゅうかんをみなおした。",
+      "translation": "A raíz de mi enfermedad, me replanteé mis hábitos de vida.",
+      "focus": "として",
+      "distractors": [
+       "とする",
+       "について",
+       "からして"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-o-kikkake-ni-3",
+      "text": "ある本との出会いがきっかけで、作家を目指すようになった。",
+      "reading": "あるほんとのであいがきっかけで、さっかをめざすようになった。",
+      "translation": "Haber descubierto cierto libro fue lo que me hizo querer ser escritor.",
+      "focus": "がきっかけで",
+      "distractors": [
+       "をきっかけで",
+       "にきっかけで",
+       "がきっかけを"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-o-kikkake-ni-4",
+      "text": "結婚をきっかけに、地元に戻った。",
+      "reading": "けっこんをきっかけに、じもとにもどった。",
+      "translation": "A raíz de casarme, volví a mi tierra.",
+      "focus": "結婚を",
+      "distractors": [
+       "結婚は",
+       "結婚に",
+       "結婚で"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-o-kikkake-ni-5",
+      "text": "震災をきっかけに、防災への関心が高まった。",
+      "reading": "しんさいをきっかけに、ぼうさいへのかんしんがたかまった。",
+      "translation": "A raíz del terremoto, aumentó el interés por la prevención de desastres.",
+      "focus": "きっかけに",
+      "distractors": [
+       "きっかけで",
+       "きっかけが",
+       "きっかけの"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-o-kikkake-ni-6",
+      "text": "ボランティア活動を通して、多くのことを学んだ。",
+      "reading": "ボランティアかつどうをとおして、おおくのことをまなんだ。",
+      "translation": "A través del voluntariado aprendí muchas cosas.",
+      "focus": "を通して",
+      "distractors": [
+       "に通して",
+       "を通じで",
+       "を問わず"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 52,
+   "label": "をはじめ and を中心に (starting with, centred on)",
+   "lesson": {
+    "id": "n2-o-hajime",
+    "level": "n2",
+    "title": "をはじめ / を中心に: empezando por A; en torno a A",
+    "summary": "をはじめ nombra un ejemplo destacado e implica otros del mismo tipo; を中心に nombra el centro en torno al cual algo se reúne o se extiende.",
+    "pattern": [
+     "N + をはじめ(として)、B",
+     "N + を中心に / を中心として / を中心とした + N"
+    ],
+    "body": [
+     "をはじめ va con un sustantivo que es el miembro más típico o importante de un grupo, y la segunda parte nombra el grupo entero, como el español «empezando por…» o «con… a la cabeza»: 社長をはじめ、社員全員が出席した. をはじめとして es la forma completa. を中心に va con un sustantivo que es el centro de una zona, un grupo o una discusión: 駅を中心に, 若者を中心とした文化, 環境問題を中心に話し合う. Ambos son bastante formales.",
+     "Un error frecuente es entender をはじめ como el verbo «empezar»; aquí es una expresión fija, y el sustantivo que va delante es un ejemplo, no algo que se empieza.",
+     "El ejemplo de contraste usa など (りんごやみかんなどの果物), la forma habitual de dar ejemplos. をはじめ destaca un ejemplo como el principal; など simplemente enumera algunos."
+    ],
+    "examples": [
+     {
+      "id": "n2-o-hajime-1",
+      "text": "社長をはじめ、社員全員が出席した。",
+      "reading": "しゃちょうをはじめ、しゃいんぜんいんがしゅっせきした。",
+      "translation": "Asistió toda la plantilla, con el presidente a la cabeza.",
+      "focus": "をはじめ",
+      "distractors": [
+       "にかけては",
+       "をめぐって",
+       "向けに"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-o-hajime-2",
+      "text": "京都には金閣寺をはじめとして、有名な寺が多い。",
+      "reading": "きょうとにはきんかくじをはじめとして、ゆうめいなてらがおおい。",
+      "translation": "En Kioto hay muchos templos famosos, empezando por el Kinkakuji.",
+      "focus": "として",
+      "distractors": [
+       "にして",
+       "について",
+       "からして"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-o-hajime-3",
+      "text": "駅を中心に、新しい店が増えている。",
+      "reading": "えきをちゅうしんに、あたらしいみせがふえている。",
+      "translation": "En torno a la estación están abriendo cada vez más tiendas nuevas.",
+      "focus": "を中心に",
+      "distractors": [
+       "をもとに",
+       "にかけては",
+       "に反して"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-o-hajime-4",
+      "text": "若者を中心とした新しい文化が生まれた。",
+      "reading": "わかものをちゅうしんとしたあたらしいぶんかがうまれた。",
+      "translation": "Ha surgido una nueva cultura centrada en los jóvenes.",
+      "focus": "若者を",
+      "distractors": [
+       "若者が",
+       "若者に",
+       "若者で"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-o-hajime-5",
+      "text": "今回の会議では、環境問題を中心に話し合われた。",
+      "reading": "こんかいのかいぎでは、かんきょうもんだいをちゅうしんにはなしあわれた。",
+      "translation": "En esta reunión se habló sobre todo de los problemas medioambientales.",
+      "focus": "中心に",
+      "distractors": [
+       "中心で",
+       "中心を",
+       "中心が"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-o-hajime-6",
+      "text": "日本の漫画は、アジアをはじめ世界中で読まれている。",
+      "reading": "にほんのまんがは、アジアをはじめせかいじゅうでよまれている。",
+      "translation": "El manga japonés se lee en todo el mundo, empezando por Asia.",
+      "focus": "はじめ",
+      "distractors": [
+       "はじめて",
+       "はじまり",
+       "はじめる"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-o-hajime-7",
+      "text": "りんごやみかんなどの果物が好きだ。",
+      "reading": "りんごやみかんなどのくだものがすきだ。",
+      "translation": "Me gusta la fruta, como las manzanas o las mandarinas.",
+      "focus": "など",
+      "distractors": [
+       "をはじめ",
+       "を中心に",
+       "だけに"
+      ],
+      "contrast": true,
+      "noOrder": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 53,
+   "label": "をめぐって (over, concerning a dispute)",
+   "lesson": {
+    "id": "n2-o-megutte",
+    "level": "n2",
+    "title": "をめぐって: en torno a, a propósito de (un debate o una disputa)",
+    "summary": "をめぐって nombra la cuestión en torno a la cual la gente discute, compite o tiene opiniones distintas.",
+    "pattern": [
+     "N + をめぐって / をめぐり",
+     "N + をめぐる + N"
+    ],
+    "body": [
+     "Une をめぐって a un sustantivo que designa la cuestión: 遺産, 空港の建設, 選挙制度, 事件 o una persona. La oración principal suele implicar a varias partes y un conflicto o un debate: 争う, 意見が分かれる, 議論が続く, 対立する, 噂が広がる. をめぐり es la forma escrita; delante de un sustantivo se usa をめぐる (選挙制度をめぐる議論). Es frecuente en las noticias y en los ensayos, como el español «en torno a…» en titulares de prensa.",
+     "Un error frecuente es usarlo como について para un tema neutro, por ejemplo el de un informe o una presentación; をめぐって exige debate o rivalidad.",
+     "El ejemplo de contraste usa について (日本の文化について、発表した), que simplemente nombra el tema del que se habla o se escribe, sin ninguna disputa."
+    ],
+    "examples": [
+     {
+      "id": "n2-o-megutte-1",
+      "text": "遺産をめぐって、兄弟が争っている。",
+      "reading": "いさんをめぐって、きょうだいがあらそっている。",
+      "translation": "Los hermanos están enfrentados por la herencia.",
+      "focus": "をめぐって",
+      "distractors": [
+       "にかけては",
+       "に応じて",
+       "向けに"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-o-megutte-2",
+      "text": "新しい空港の建設をめぐり、住民の意見が分かれた。",
+      "reading": "あたらしいくうこうのけんせつをめぐり、じゅうみんのいけんがわかれた。",
+      "translation": "Las opiniones de los vecinos se dividieron en torno a la construcción del nuevo aeropuerto.",
+      "focus": "めぐり",
+      "distractors": [
+       "めぐれ",
+       "めぐらず",
+       "めぐろう"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-o-megutte-3",
+      "text": "選挙制度をめぐる議論が続いている。",
+      "reading": "せんきょせいどをめぐるぎろんがつづいている。",
+      "translation": "Continúa el debate en torno al sistema electoral.",
+      "focus": "めぐる",
+      "distractors": [
+       "めぐれ",
+       "めぐろう",
+       "めぐられ"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-o-megutte-4",
+      "text": "その事件をめぐって、さまざまな噂が広がった。",
+      "reading": "そのじけんをめぐって、さまざまなうわさがひろがった。",
+      "translation": "En torno a aquel suceso se extendieron toda clase de rumores.",
+      "focus": "事件を",
+      "distractors": [
+       "事件に",
+       "事件が",
+       "事件で"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-o-megutte-5",
+      "text": "一人の女性をめぐって、二人の男が対立した。",
+      "reading": "ひとりのじょせいをめぐって、ふたりのおとこがたいりつした。",
+      "translation": "Dos hombres se enfrentaron por una mujer.",
+      "focus": "をめぐって",
+      "distractors": [
+       "をはじめ",
+       "に反して",
+       "にわたって"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-o-megutte-6",
+      "text": "日本の文化について、発表した。",
+      "reading": "にほんのぶんかについて、はっぴょうした。",
+      "translation": "Hice una presentación sobre la cultura japonesa.",
+      "focus": "について",
+      "distractors": [
+       "にかけては",
+       "にわたって",
+       "向けに"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "をめぐって"
+    ]
+   }
+  },
+  {
+   "row": 54,
+   "label": "得る and 得ない (can, cannot possibly)",
+   "lesson": {
+    "id": "n2-uru",
+    "level": "n2",
+    "title": "得る / 得ない: puede ocurrir; es imposible",
+    "summary": "La raíz -ます del verbo + 得る indica que algo es posible; 得ない, que es imposible. Expresan posibilidad, no capacidad personal.",
+    "pattern": [
+     "raíz -ます + 得る (うる / える)",
+     "raíz -ます + 得ない (えない)"
+    ],
+    "body": [
+     "Une 得る a la raíz -ます: 起こり得る, 考え得る, 予想し得る, あり得る. La forma de diccionario se lee うる (a veces える); todas las demás formas usan え: 得ない, 得なかった, 得ます. あり得ない es muy frecuente en la lengua hablada con el sentido de «es imposible» o «es increíble». El tono es algo formal, salvo en あり得る y あり得ない.",
+     "Un error frecuente es usar 得る para la habilidad de una persona (泳ぎ得る); para la capacidad se usa la forma potencial (泳げる). En español, «poder» cubre ambas cosas, pero en japonés 得る solo expresa posibilidad.",
+     "El ejemplo de contraste usa かねる (契約しかねます), que también se une a la raíz -ます, pero sirve para negarse con cortesía: no nos es posible hacerlo. 得る habla de si algo puede ocurrir, no de que el hablante se niegue."
+    ],
+    "examples": [
+     {
+      "id": "n2-uru-1",
+      "text": "そんなことは、誰にでも起こり得る。",
+      "reading": "そんなことは、だれにでもおこりうる。",
+      "translation": "Algo así le puede pasar a cualquiera.",
+      "focus": "得る",
+      "distractors": [
+       "得て",
+       "得られ",
+       "得り"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-uru-2",
+      "text": "彼がそんな嘘をつくなんて、あり得ない。",
+      "reading": "かれがそんなうそをつくなんて、ありえない。",
+      "translation": "Es impensable que él diga una mentira así.",
+      "focus": "あり得ない",
+      "distractors": [
+       "ありない",
+       "あり得らない",
+       "あり得なく"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-uru-3",
+      "text": "考え得る限りの方法を試した。",
+      "reading": "かんがえうるかぎりのほうほうをためした。",
+      "translation": "Probé todos los métodos que se me ocurrieron.",
+      "focus": "考え",
+      "distractors": [
+       "考える",
+       "考えて",
+       "考えた"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-uru-4",
+      "text": "彼の協力なしでは、成功はあり得なかった。",
+      "reading": "かれのきょうりょくなしでは、せいこうはありえなかった。",
+      "translation": "Sin su colaboración, el éxito habría sido imposible.",
+      "focus": "得なかった",
+      "distractors": [
+       "得ないかった",
+       "得らなかった",
+       "得りなかった"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-uru-5",
+      "text": "それは十分に予想し得る結果だった。",
+      "reading": "それはじゅうぶんによそうしうるけっかだった。",
+      "translation": "Era un resultado perfectamente previsible.",
+      "focus": "し得る",
+      "distractors": [
+       "して得る",
+       "する得る",
+       "しる得る"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-uru-6",
+      "text": "この条件では、契約しかねます。",
+      "reading": "このじょうけんでは、けいやくしかねます。",
+      "translation": "Lamentablemente, en estas condiciones no nos es posible firmar el contrato.",
+      "focus": "かねます",
+      "distractors": [
+       "かねです",
+       "かねらます",
+       "かねります"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "得る",
+     "得ない"
+    ]
+   }
+  },
+  {
+   "row": 55,
+   "label": "向け and 向き (intended for, suited to)",
+   "lesson": {
+    "id": "n2-muke",
+    "level": "n2",
+    "title": "向け / 向き: destinado a; adecuado para",
+    "summary": "向け indica que algo está hecho para un público determinado; 向き, que algo resulta adecuado para alguien, o que está orientado hacia una dirección.",
+    "pattern": [
+     "N + 向け / 向けの + N / 向けに",
+     "N + 向き / 向きの + N / 向きではない"
+    ],
+    "body": [
+     "向け va detrás del destinatario: 子ども向けの番組, 海外向けに作った, 高齢者向けのスマートフォン. Quien lo hizo pensaba en ese grupo, como el español «dirigido a…». 向き va detrás de una persona o situación a la que algo le conviene (初心者向きではない), o de un punto cardinal (南向きの部屋), como «orientado al sur». Ambos llevan の delante de un sustantivo.",
+     "Cuando se habla de personas, los dos a menudo se solapan, así que aprende los casos claros: la orientación siempre es 向き, y algo pensado para un mercado es 向け. Un error frecuente es decir 南向けの部屋.",
+     "El ejemplo de contraste usa el verbo 向かう en 駅に向かって歩いている (camino hacia la estación). Describe un movimiento en una dirección; 向け y 向き son sufijos que se añaden a un sustantivo."
+    ],
+    "examples": [
+     {
+      "id": "n2-muke-1",
+      "text": "これは子ども向けの番組だ。",
+      "reading": "これはこどもむけのばんぐみだ。",
+      "translation": "Este es un programa para niños.",
+      "focus": "向け",
+      "distractors": [
+       "向かい",
+       "向こう",
+       "向かって"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-muke-2",
+      "text": "この部屋は南向きで、日当たりがいい。",
+      "reading": "このへやはみなみむきで、ひあたりがいい。",
+      "translation": "Esta habitación da al sur y tiene mucho sol.",
+      "focus": "向き",
+      "distractors": [
+       "向け",
+       "向かって",
+       "向こう"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-muke-3",
+      "text": "このコースは初心者向きではない。",
+      "reading": "このコースはしょしんしゃむきではない。",
+      "translation": "Este curso no es adecuado para principiantes.",
+      "focus": "向き",
+      "distractors": [
+       "向かい",
+       "向く",
+       "向かう"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-muke-4",
+      "text": "海外向けに、英語のパンフレットを作った。",
+      "reading": "かいがいむけに、えいごのパンフレットをつくった。",
+      "translation": "Hicimos un folleto en inglés para el público extranjero.",
+      "focus": "向けに",
+      "distractors": [
+       "向かって",
+       "向こうに",
+       "向けで"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-muke-5",
+      "text": "高齢者向けのスマートフォンが売れている。",
+      "reading": "こうれいしゃむけのスマートフォンがうれている。",
+      "translation": "Se venden bien los teléfonos inteligentes pensados para personas mayores.",
+      "focus": "向けの",
+      "distractors": [
+       "向けな",
+       "向けを",
+       "向けで"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n2-muke-6",
+      "text": "駅に向かって歩いている。",
+      "reading": "えきにむかってあるいている。",
+      "translation": "Voy caminando hacia la estación.",
+      "focus": "向かって",
+      "distractors": [
+       "向き",
+       "向こう",
+       "向く"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "向け",
+     "向き"
+    ]
+   }
+  }
+ ]
+}

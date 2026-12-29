@@ -1127,9 +1127,9 @@ test('the committed Japanese twin resolves to ja-grammar with its own level name
 	assert.match(twin.levels[0].name, /^Stufe N5/);
 });
 
-// The Japanese twins ja-grammar-hr, ja-grammar-zh and ja-grammar-ko keep ja-grammar's readings, level ids and rows, with their own
+// The Japanese twins ja-grammar-hr, ja-grammar-zh, ja-grammar-ko and ja-grammar-es keep ja-grammar's readings, level ids and rows, with their own
 // level names.
-test('the committed Croatian, Chinese and Korean Japanese twins resolve to ja-grammar with their own level names', async () => {
+test('the committed Croatian, Chinese, Korean and Spanish Japanese twins resolve to ja-grammar with their own level names', async () => {
 	const { twinPack } = await import('./grammar-twins.mjs');
 	const dataDir = join(import.meta.dirname, '..', 'plugins', 'data');
 	const fail = (msg) => {
@@ -1138,7 +1138,8 @@ test('the committed Croatian, Chinese and Korean Japanese twins resolve to ja-gr
 	for (const [dir, first] of [
 		['ja-grammar-hr', /^Razina N5/],
 		['ja-grammar-zh', /^N5 · 入门/],
-		['ja-grammar-ko', /^N5 · 첫 문장/]
+		['ja-grammar-ko', /^N5 · 첫 문장/],
+		['ja-grammar-es', /^Nivel N5/]
 	]) {
 		const twin = await twinPack(PACKS, dataDir, dir, fail);
 		assert.equal(twin.twin, 'ja-grammar');

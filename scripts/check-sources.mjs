@@ -90,6 +90,7 @@ export const PROJECT_PACKS = [
 	'ja-grammar-hr',
 	'ja-grammar-zh',
 	'ja-grammar-ko',
+	'ja-grammar-es',
 	'de-grammar-hr',
 	'de-grammar-en',
 	'ru-grammar',
