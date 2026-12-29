@@ -26,6 +26,12 @@ type language struct {
 	// TaughtTags are English Wiktionary's region tags of the taught variety; MainTags those of them that stand for the
 	// whole of it (a pronunciation tagged with another taught tag, Toulouse, is one region's and is left out).
 	TaughtTags, MainTags []string
+	// FallbackTags are the TaughtTags whose pronunciation stands in for the standard when a page gives no other one
+	// of the taught variety (French: Paris; nom has only "Paris" /nɔ̃/ and "Quebec").
+	FallbackTags []string
+	// ReflexiveIPA writes a pronominal verb's reflexive pronoun before the IPA of its base verb, for a pronominal page
+	// that has no pronunciation of its own (French s'appeler from appeler): headword prefix to IPA prefix.
+	ReflexiveIPA map[string]string
 	// OtherTags are the region tags of the other varieties.
 	OtherTags []string
 	// TaughtWords and OtherWords are the words of a German raw label or an English gloss label that name a region of

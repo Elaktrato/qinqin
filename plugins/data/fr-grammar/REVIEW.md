@@ -49,3 +49,10 @@ where the lesson names them as the mistake to avoid (c'est moi qui a, la robe qu
 negative question), and the agreement of laissé before an infinitive is given both ways.
 
 The review logs are kept with the project's working files, not in the repository.
+
+
+## Version 1.1
+
+The explanations no longer compare French with German (German sounds, "both groups" of English and German speakers):
+the pack is explained in English, so a learner may not know German. Where a comparison helps, it uses an English sound
+or English grammar instead. The German-explained twin (fr-grammar-de) keeps its German comparisons.

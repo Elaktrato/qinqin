@@ -43,6 +43,6 @@ per level and their order are qinqin's own; the levels are estimates ("≈ A1" t
 ## Conventions
 
 - English: plain explanations addressed to "you"; the tenses and moods by their Italian names (passato prossimo,
-  imperfetto, congiuntivo), with the English name the first time in a lesson; the typical mistakes of English and
-  German speakers where they matter.
+  imperfetto, congiuntivo), with the English name the first time in a lesson; the typical mistakes of English
+  speakers where they matter, compared with English sounds and grammar only (no German comparisons since 1.1).
 - Italian names (Marco, Giulia, Paolo, Marta) and places (Roma, Milano, Bologna, Napoli, Genova).
