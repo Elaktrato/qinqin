@@ -23,8 +23,9 @@ The bundled packs (`de-families`, `ru-families`, `es-families`, `pt-families`, `
 `server/tools/familypacks` from kaikki.org's extracts of English Wiktionary: a word's etymology templates that split it
 into words ({{af}}, {{compound}}, {{suffix}}' base, {{ety|…|:af|…}}), its meanings that name a derivation ("agent noun
 of", "female equivalent of") and the other word's "Derived terms". Both words are dictionary words of the extract (no
-names, phrases, affixes or inflected forms only), the source is no function word (*über*, *ab*, *не*), and a particle
-verb is not linked to its particle (*zurückfahren* not from *zurück*).
+names, phrases, affixes or inflected forms only), the source is more than one letter (Italian *a* in *attraverso*) and
+no function word (*über*, *ab*, *не*), and a particle verb is not linked to its particle (*zurückfahren* not from
+*zurück*).
 
 ## How a word's families are found
 

@@ -176,13 +176,13 @@ An entry is one dictionary headword, either a **word** or a **character** (kanji
 
 ### Word family
 
-For German, Russian, Spanish and Portuguese words the entry page shows the word's **family**: the words made from the
-same root, so one word helps you learn several (*Fahrer* shows *fahren*, *Fahrt*, *Abfahrt*, *Fahrzeug*...;
-*учительница* shows *учить*, *учитель*, *учёный*...). Each family names its root ("From fahren", a link) and lists its
-most frequent words that the dictionary has, eight at first and up to 24 behind **Show n more**, each with its first
-meaning and a link to its page, with the family's size ("324 words in this family") and the credit of its data. A
-compound has a family for each part (*Kindergarten*: *Kind* and *Garten*). Words whose only meanings are rude are left
-out. The families come from English Wiktionary's etymologies and "Derived terms" lists (the word family packs,
+For German, Russian, Spanish, Portuguese, French and Italian words the entry page shows the word's **family**: the words
+made from the same root, so one word helps you learn several (*Fahrer* shows *fahren*, *Fahrt*, *Abfahrt*,
+*Fahrzeug*...; *учительница* shows *учить*, *учитель*, *учёный*...). Each family names its root ("From fahren", a link)
+and lists its most frequent words that the dictionary has, eight at first and up to 24 behind **Show n more**, each with
+its first meaning and a link to its page, with the family's size ("324 words in this family") and the credit of its
+data. A compound has a family for each part (*Kindergarten*: *Kind* and *Garten*). Words whose only meanings are rude
+are left out. The families come from English Wiktionary's etymologies and "Derived terms" lists (the word family packs,
 [Data and licences](Data-and-licences#word-families-wiktionary)); they were joined by a program and can contain a
 surprise (*Zeitung* sits in the family of *Zeit*, which is right, if not obvious). The section needs a connection and a
 signed-in account, and shows nothing when the server has no word family pack for the language.
