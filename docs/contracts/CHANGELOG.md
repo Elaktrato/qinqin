@@ -11,6 +11,7 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   of a saying with an apostrophe is also its part after each apostrophe that has two letters or more, so *enclume*
   finds *être entre le marteau et l'enclume* and *occhio* finds *tenere d'occhio*; other languages are left alone. New
   French and Italian packs and cases in the fixture. Installed saying packs are imported again once.
+
 ## Home without a stored layout shows three widgets (contract 343)
 
 - **`settings/core-rows.json`**: `defaultLayout` is Continue course, the study plan and this week (was also the
