@@ -522,7 +522,7 @@
 				"body": [
 					"Las preposiciones «à» (a, en) y «de» (de) no pueden ir delante de los artículos «le» y «les»: se contraen con ellos. À + le se convierte en au, à + les en aux, de + le en du y de + les en des. Así: Je vais au cinéma (al cine), Elle parle aux enfants (a los niños), le livre du professeur (el libro del profesor), le prix des billets (el precio de las entradas). Las formas «à le», «à les», «de le» y «de les» son siempre incorrectas delante de un sustantivo. El español conoce el fenómeno con «al» y «del», pero el francés va más lejos: también se contrae el plural, mientras que en español «a los» y «de los» quedan separados.",
 					"El femenino «la» y el artículo elidido «l'» nunca se contraen: à la gare, à la plage, de la poste; à l'école, à l'hôpital, de l'aéroport. L' se usa delante de vocal o de h muda, sea cual sea el género, así que los masculinos hôtel y hôpital también llevan à l': «au hôpital» es incorrecto. En el plural no hay diferencia de género: aux enfants, aux filles, des garçons, des villes. Aux y des delante de vocal se pronuncian con enlace (liaison): aux‿enfants /oz‿ɑ̃fɑ̃/.",
-					"Estas contracciones aparecen constantemente: jouer au tennis, jouer aux cartes, aller au marché, revenir du travail, la fin du film, les clés de la voiture. Ten en cuenta que «des» tiene dos funciones en francés: es la contracción de de + les (le prix des billets) y también el artículo indeterminado plural (j'ai des amis, tengo amigos). La contracción no es opcional: delante de un sustantivo nunca se puede decir «à le».",
+					"Estas contracciones aparecen constantemente: jouer au tennis, jouer aux cartes, aller au marché, revenir du travail, la fin du film, les clés de la voiture. Ten en cuenta que «des» tiene dos funciones en francés: es la contracción de «de» + «les» (le prix des billets) y también el artículo indeterminado plural (j'ai des amis, tengo amigos). La contracción no es opcional: delante de un sustantivo nunca se puede decir «à le».",
 					"El error típico es pensar en la preposición y el artículo como dos palabras separadas, sobre todo en plural, donde el español no contrae. Comprueba primero el género y el número del sustantivo y luego elige au, à la, à l' o aux (o du, de la, de l', des). Los ejemplos de contraste muestran que «la» y «l'» quedan separados: Il revient de la gare, Nous allons à l'hôpital."
 				],
 				"examples": [
@@ -1514,7 +1514,7 @@
 				"id": "a1-days-dates",
 				"level": "a1",
 				"title": "Días, meses y fechas: lundi, le lundi, le 3 mai, en août",
-				"summary": "Los días y los meses se escriben con minúscula. Lundi solo significa «este lunes»; le lundi significa «los lunes». Las fechas llevan le + número cardinal (le trois mai), salvo el día uno: le premier mai. En un mes o un año se dice «en»: en août, en 2027.",
+				"summary": "Los días y los meses se escriben con minúscula. Lundi solo significa «este lunes»; le lundi significa «los lunes». Las fechas llevan «le» + número cardinal (le trois mai), salvo el día uno: le premier mai. En un mes o un año se dice «en»: en août, en 2027.",
 				"pattern": [
 					"días: lundi, mardi, mercredi, jeudi, vendredi, samedi, dimanche; samedi (este sábado), le samedi (los sábados)",
 					"le + número + mes, sin «de»: le trois mai, le vingt juillet; pero le premier mai (le 1er mai)",
@@ -1523,7 +1523,7 @@
 				"body": [
 					"Los días de la semana son lundi, mardi, mercredi, jeudi, vendredi, samedi y dimanche; los meses, janvier, février, mars, avril, mai, juin, juillet, août, septembre, octobre, novembre y décembre. Todos son masculinos y se escriben con minúscula, igual que en español: le lundi, en août. Août se pronuncia /ut/ o /u/.",
 					"Con los días, el artículo cambia el significado, pero no como en español. Sin artículo, el día indica el próximo o el último: On se voit samedi ? (¿nos vemos el sábado?). Con «le», indica todas las semanas, como «los lunes»: Je travaille le lundi (trabajo los lunes), Le dimanche, nous allons chez mes parents. Así que el «el sábado» español de una cita concreta se dice samedi, sin artículo; nunca se pone preposición: «en samedi» y «au samedi» son incorrectos. Para preguntar el día, di Quel jour sommes-nous ? o, más coloquial, On est quel jour ? La respuesta es Nous sommes mardi u On est mardi.",
-					"Las fechas llevan le + número cardinal + el mes, sin «de» entre ellos: le trois mai, le quatorze juillet, le vingt-cinq décembre; «le trois de mai» es incorrecto. La única excepción es el primer día del mes, que lleva el ordinal premier: le premier mai, escrito le 1er mai; aquí no vale el «uno de mayo» del español. «Le troisième mai» es incorrecto. Una fecha completa es le samedi 14 juillet. Para un mes o un año se usa «en»: en août, en mai, en 2027 (en deux mille vingt-sept). También puedes decir au mois d'août. En cifras, el día se escribe sin ninguna terminación: le 3 mai.",
+					"Las fechas llevan «le» + número cardinal + el mes, sin «de» entre ellos: le trois mai, le quatorze juillet, le vingt-cinq décembre; «le trois de mai» es incorrecto. La única excepción es el primer día del mes, que lleva el ordinal premier: le premier mai, escrito le 1er mai; aquí no vale el «uno de mayo» del español. «Le troisième mai» es incorrecto. Una fecha completa es le samedi 14 juillet. Para un mes o un año se usa «en»: en août, en mai, en 2027 (en deux mille vingt-sept). También puedes decir au mois d'août. En cifras, el día se escribe sin ninguna terminación: le 3 mai.",
 					"Las estaciones también son masculinas: le printemps, l'été, l'automne, l'hiver. Tres de ellas empiezan por vocal y llevan «en»: en été, en automne, en hiver. Le printemps empieza por consonante y lleva au: au printemps; «en printemps» es un error frecuente por influencia del español «en primavera». Los ejemplos de contraste muestran le lundi para una costumbre y le premier para el primer día del mes."
 				],
 				"examples": [
@@ -2012,7 +2012,7 @@
 		},
 		{
 			"row": 30,
-			"label": "Imperativo: formas de tu, nous y vous (Viens ! Allons-y ! Asseyez-vous)",
+			"label": "Imperativo: formas de «tu», «nous» y «vous» (Viens ! Allons-y ! Asseyez-vous)",
 			"lesson": {
 				"id": "a1-imperative",
 				"level": "a1",
@@ -2020,7 +2020,7 @@
 				"summary": "El imperativo usa las formas de «tu», «nous» y «vous» del presente sin el sujeto: viens, venons, venez. Los verbos en -er pierden la -s de «tu»: parle, mange. Être y avoir son irregulares: sois, soyons, soyez. El pronombre reflexivo va detrás con guion: lève-toi, asseyez-vous.",
 				"pattern": [
 					"tu, nous, vous sin pronombre: finis, finissons, finissez; viens, venons, venez",
-					"los verbos en -er y aller pierden la -s de tu: parle ! mange ! va ! (pero vas-y)",
+					"los verbos en -er y aller pierden la -s de «tu»: parle ! mange ! va ! (pero vas-y)",
 					"être: sois, soyons, soyez; avoir: aie, ayons, ayez; pronominales: lève-toi, levons-nous, asseyez-vous; ne te lève pas"
 				],
 				"body": [

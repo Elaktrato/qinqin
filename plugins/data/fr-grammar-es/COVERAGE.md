@@ -56,7 +56,7 @@ person (REVIEW.md).
 | 27 | Días, meses y fechas (le 3 mai, en 2027, le lundi) | a1-days-dates |
 | 28 | Aimer, adorer, préférer + artículo o infinitivo (j'aime le café, j'aime nager) | a1-likes |
 | 29 | Verbos pronominales y la rutina diaria (se lever, s'appeler) | a1-reflexive-verbs |
-| 30 | Imperativo: formas de tu, nous y vous (Viens ! Allons-y ! Asseyez-vous) | a1-imperative |
+| 30 | Imperativo: formas de «tu», «nous» y «vous» (Viens ! Allons-y ! Asseyez-vous) | a1-imperative |
 | 31 | Pronombres tónicos: moi, toi, lui, elle, nous, vous, eux, elles | a1-stressed-pronouns |
 | 32 | Conectar ideas: et, ou, mais, parce que, donc, aussi | a1-connectors-basic |
 | 33 | Passé composé con avoir: participios regulares | a1-passe-compose-avoir |

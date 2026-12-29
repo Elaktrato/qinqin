@@ -1658,7 +1658,7 @@
 				"summary": "O espanhol usa a dupla negação, como o português: depois do verbo, nada, nadie e nunca precisam de «no» antes do verbo (no veo nada, no viene nadie). Antes do verbo ficam sozinhos: nunca voy, nadie sabe. Tampoco é a negativa de también.",
 				"pattern": [
 					"no + verbo + nada / nadie / nunca: no veo nada, no viene nadie, no voy nunca",
-					"nada / nadie / nunca / tampoco + verbo, sem no: nadie sabe, nunca voy, tampoco tengo coche",
+					"nada / nadie / nunca / tampoco + verbo, sem «no»: nadie sabe, nunca voy, tampoco tengo coche",
 					"ni... ni: no bebo ni café ni té; yo también (eu também), yo tampoco (eu também não)"
 				],
 				"body": [
