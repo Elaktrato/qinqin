@@ -8,13 +8,15 @@
 	// bar part keeps 2px), and the legend beside it in one column.
 	//
 	// API: <ShareBar parts label shape? />
-	//   parts  { label, value, text }[] — value sizes the part, text is what the legend says ("1 h 58 min"); in order,
-	//          the first in --chart-1; parts with no value take no room and stay out of the legend
+	//   parts  { label, value, text, colour? }[] — value sizes the part, text is what the legend says ("1 h 58 min");
+	//          in order, the first in --chart-1; colour (a CSS colour, such as var(--grade-again)) instead where the
+	//          parts have colours of their own (the four grades); parts with no value take no room and stay out of
+	//          the legend
 	//   label  the legend list's accessible name ("Time this week by area")
 	//   shape  'bar' (default) or 'pie'
 	import { PIE_RADIUS, pieShares, slicePath } from './pieSlice.ts';
 
-	type Part = { label: string; value: number; text: string };
+	type Part = { label: string; value: number; text: string; colour?: string };
 	let { parts, label, shape = 'bar' }: { parts: Part[]; label: string; shape?: 'bar' | 'pie' } = $props();
 
 	const shown = $derived(
@@ -42,18 +44,22 @@
 		<svg class="disc" viewBox="0 0 100 100" aria-hidden="true">
 			{#each slices as slice (slice.tone)}
 				{#if slice.d === null}
-					<circle class="slice c{slice.tone}" cx="50" cy="50" r={PIE_RADIUS}>
+					<circle class="slice c{slice.tone}" style:fill={slice.colour} cx="50" cy="50" r={PIE_RADIUS}>
 						<title>{slice.label}: {slice.text}</title>
 					</circle>
 				{:else}
-					<path class="slice c{slice.tone}" d={slice.d}><title>{slice.label}: {slice.text}</title></path>
+					<path class="slice c{slice.tone}" style:fill={slice.colour} d={slice.d}><title>{slice.label}: {slice.text}</title></path>
 				{/if}
 			{/each}
 		</svg>
 	{:else}
 		<div class="bar" aria-hidden="true">
 			{#each shown as part (part.tone)}
-				<span class="part c{part.tone}" style:flex-grow={part.value / total} title="{part.label}: {part.text}"
+				<span
+					class="part c{part.tone}"
+					style:flex-grow={part.value / total}
+					style:background={part.colour}
+					title="{part.label}: {part.text}"
 				></span>
 			{/each}
 		</div>
@@ -61,7 +67,7 @@
 	<ul class="legend" aria-label={label}>
 		{#each shown as part (part.tone)}
 			<li>
-				<span class="swatch c{part.tone}" aria-hidden="true"></span>
+				<span class="swatch c{part.tone}" style:background={part.colour} aria-hidden="true"></span>
 				<span class="name">{part.label}</span>
 				<span class="text">{part.text}</span>
 			</li>

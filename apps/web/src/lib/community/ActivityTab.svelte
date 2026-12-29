@@ -16,6 +16,7 @@
 	import { splitDone } from '#lib/classes/assignments.ts';
 	import { useApp, useSession } from '#lib/context/context.ts';
 	import { getLanguage, t } from '#lib/i18n/index.ts';
+	import { JOURNAL_ID, featureKnownOff } from '#lib/features/index.ts';
 	import { Icon, Row, Section } from '#lib/ui/index.ts';
 	import type { IconName } from '#lib/ui/icons/lucide.ts';
 	import { liveChallenge, mergeFeeds, type LatelyItem } from './lately.ts';
@@ -88,7 +89,10 @@
 				icon: 'check',
 				value: todo > 0 ? String(todo) : undefined
 			},
-			{ label: t('journalShare.title'), href: '/shared-journal', icon: 'journal' },
+			// The shared journal goes with the journal: no row while the learner switched the journal off.
+			featureKnownOff(JOURNAL_ID, session.features)
+				? null
+				: { label: t('journalShare.title'), href: '/shared-journal', icon: 'journal' },
 			{ label: t('announcements.title'), href: '/announcements', icon: 'bell' }
 		].filter((r): r is { label: string; href: string; icon: IconName; value?: string } => r !== null)
 	);
