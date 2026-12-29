@@ -948,6 +948,18 @@
 		"access": "public"
 	},
 	{
+		"pattern": "GET /api/library/audiobooks",
+		"access": "user"
+	},
+	{
+		"pattern": "GET /api/library/audiobooks/{id}/chapters/{n}/audio",
+		"access": "user"
+	},
+	{
+		"pattern": "GET /api/library/audiobooks/{id}/timing",
+		"access": "user"
+	},
+	{
 		"pattern": "GET /api/library/books",
 		"access": "user"
 	},

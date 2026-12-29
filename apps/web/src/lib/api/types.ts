@@ -632,6 +632,39 @@ export interface GradedQuestion {
 	answer: number;
 }
 
+/** One book of the audiobooks shelf, GET /api/library/audiobooks (docs/contracts/audiobooks/README.md). */
+export interface Audiobook {
+	id: string;
+	language: string;
+	/** A CEFR level, A1 to C2. */
+	level: string;
+	title: string;
+	author: string;
+	readers: string[];
+	durationMs: number;
+	chapters: AudiobookChapter[];
+	librivoxUrl: string;
+	gutenbergUrl: string;
+}
+
+export interface AudiobookChapter {
+	title: string;
+	readers: string[];
+	durationMs: number;
+}
+
+/** A shelf book's word timings, GET /api/library/audiobooks/{id}/timing, a list per chapter. */
+export interface AudiobookTiming {
+	id: string;
+	chapters: AudiobookChapterTiming[];
+}
+
+/** A chapter's recording length and its words: [paragraph, start, end, startMs, endMs] each (code-point offsets). */
+export interface AudiobookChapterTiming {
+	durationMs: number;
+	words: [number, number, number, number, number][];
+}
+
 export interface SourceResult {
 	sourceId: string;
 	title: string;

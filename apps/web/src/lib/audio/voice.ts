@@ -26,14 +26,24 @@ export interface VoiceSource {
 	/** 'device', 'ai' (#301) or 'natural' (the server's voice). */
 	readonly id: string;
 	check(lang: string): Promise<VoiceCheck>;
-	/** Speaks the text; a newer speak or a stop interrupts it. Never rejects. */
-	speak(text: string, lang: string, rate: number): Promise<SpeakEnd>;
+	/**
+	 * Speaks the text; a newer speak or a stop interrupts it. Never rejects. `at` is where the text is in the chapter
+	 * read aloud: a recording (an audiobook's) plays that place; every other source speaks the text.
+	 */
+	speak(text: string, lang: string, rate: number, at?: SpeakAt): Promise<SpeakEnd>;
 	/** Gets the next utterance ready while one is spoken (the AI voice fetches its clip); optional. */
 	prepare?(text: string, lang: string): void;
 	stop(): void;
 	/** The system settings where voices are installed can be opened (the Android shell). */
 	readonly canOpenSettings: boolean;
 	openSettings(): Promise<void>;
+}
+
+/** A sentence's place in a chapter: paragraph and code-point offsets [start, end). */
+export interface SpeakAt {
+	p: number;
+	start: number;
+	end: number;
 }
 
 /** How long a browser may take to list its voices before "none" is believed. */
@@ -301,12 +311,14 @@ export function withFallback(primary: VoiceSource, fallback: VoiceSource): Voice
 		prepare(text, lang) {
 			primary.prepare?.(text, lang);
 		},
-		async speak(text, lang, rate) {
+		async speak(text, lang, rate, at) {
 			const mine = ++seq;
-			const end = await primary.speak(text, lang, rate);
+			// The place goes on only when there is one (a source without a recording never reads it).
+			const place: [SpeakAt?] = at === undefined ? [] : [at];
+			const end = await primary.speak(text, lang, rate, ...place);
 			if (end !== 'failed') return end;
 			if (mine !== seq) return 'interrupted';
-			return fallback.speak(text, lang, rate);
+			return fallback.speak(text, lang, rate, ...place);
 		},
 		stop() {
 			seq++;

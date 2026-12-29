@@ -1510,6 +1510,24 @@
 			"owner": "server"
 		},
 		{
+			"pattern": "GET /api/library/audiobooks",
+			"access": "user",
+			"token": null,
+			"owner": "server"
+		},
+		{
+			"pattern": "GET /api/library/audiobooks/{id}/chapters/{n}/audio",
+			"access": "user",
+			"token": null,
+			"owner": "server"
+		},
+		{
+			"pattern": "GET /api/library/audiobooks/{id}/timing",
+			"access": "user",
+			"token": null,
+			"owner": "server"
+		},
+		{
 			"pattern": "GET /api/library/books",
 			"access": "user",
 			"token": {

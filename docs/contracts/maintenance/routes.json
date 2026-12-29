@@ -950,6 +950,18 @@
 			"class": "read"
 		},
 		{
+			"pattern": "GET /api/library/audiobooks",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/library/audiobooks/{id}/chapters/{n}/audio",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/library/audiobooks/{id}/timing",
+			"class": "read"
+		},
+		{
 			"pattern": "GET /api/library/books",
 			"class": "read"
 		},

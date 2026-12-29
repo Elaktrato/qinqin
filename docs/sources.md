@@ -3250,6 +3250,14 @@ credits (`apps/web/src/lib/sources/coreCredits.ts`).
   USA; copyright status elsewhere may differ." A book is fetched only when a user
   imports it, one book per request, with requests rate limited and cached.
 - **Wikisource** was considered and left out of v1 pending a licence check.
+- **LibriVox audiobooks** (<https://librivox.org/>, recordings on <https://archive.org/>) — the Audiobooks
+  shelf (`server/internal/library/sources/librivox/books/`, `docs/contracts/audiobooks/README.md`). LibriVox dedicates
+  its recordings to the public domain; they are not bundled, the server fetches a chapter's MP3 from archive.org when a
+  user first plays it. Each shelf book ships its text, cut from the Project Gutenberg ebook named in the book (licence
+  header and footer removed), and the timings of its words on the recording, which `scripts/audiobooks/` makes in CI
+  (`.github/workflows/audiobooks.yml`) with the speech models `jonatasgrosman/wav2vec2-large-xlsr-53-{german,english,
+  french,spanish}` (Apache-2.0, build tools only, nothing of them ships). Only books whose authors, translators and
+  editors died more than 70 years ago go on the shelf, so the texts are public domain in the EU as well as the US.
 
 ## Conversion library
 

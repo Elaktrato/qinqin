@@ -28,6 +28,17 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   `слово;Wort` or `Deutsch;njemački` stays a note. English, Chinese and Japanese names make a header from one cell as
   before. The answers' shape is unchanged.
 
+## LibriVox audiobooks shelf (contract 333)
+
+- **A new contract, [`audiobooks/`](audiobooks/README.md)**: the shelf's book files (LibriVox recording, Project
+  Gutenberg text, one `[paragraph, start, end, startMs, endMs]` per word), the rights rule (authors dead over 70 years)
+  and the alignment method.
+- **New routes**: `GET /api/library/audiobooks?language=`, `GET /api/library/audiobooks/{id}/timing` and
+  `GET /api/library/audiobooks/{id}/chapters/{n}/audio` (the MP3, fetched from archive.org into the server's cache on
+  first use). The library source list gains `librivox`, importable like the other sources.
+- **Read aloud**: a book of source `librivox` plays its recording sentence by sentence, with the other voices behind
+  it for a sentence without timed words.
+
 ## The server's default dictionary order (contract 332)
 
 - **`GET /api/dictionaries`**: a server dictionary the administrator placed in its language's default order carries
