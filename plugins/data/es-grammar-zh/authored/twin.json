@@ -1,0 +1,11 @@
+{
+	"of": "es",
+	"heading": "# Spanish (Spain) grammar explained in Chinese — coverage",
+	"source": "Spanish (Spain) grammar explained in Chinese, for Chinese speakers (Simplified characters): the lessons of es-grammar under the same ids, with the same examples. The variety taught is the Spanish of Spain (Castilian: vosotros, the pretérito perfecto as Spain uses it, the\ndistinción of c/z and s); Latin American forms are named as Latin American, never taught as the norm. The CEFR\ndescribes what a learner can do, not which grammar to teach, and no Instituto Cervantes text is reproduced: the\nselection and order of grammar points per level are qinqin’s own, and the levels are estimates. Explanations,\nexamples, IPA, translations and exercises were written by an AI model (Claude, Anthropic) and reviewed by agents\nacting as native-speaker teachers, not yet by a person (REVIEW.md).",
+	"levels": {
+		"sounds": "发音与拼写",
+		"a1": "A1 级 · 第一批句子",
+		"a2": "A2 级 · 日常西班牙语",
+		"b1": "B1 级 · 流利表达"
+	}
+}
