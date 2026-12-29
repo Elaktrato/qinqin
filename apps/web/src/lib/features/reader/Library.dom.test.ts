@@ -67,7 +67,8 @@ describe('the Read place (#362)', () => {
 		render(Library, { context: ctx.context });
 		const places = await screen.findByRole('navigation', { name: 'Places to read' });
 		const href = (name: string) => within(places).getByRole('link', { name }).getAttribute('href');
-		expect(href('Libraries')).toBe('/reader/sources');
+		// Beside Graded, Libraries opens the books, so no two tiles lead to one tab.
+		expect(href('Libraries')).toBe('/reader/sources?source=books');
 		expect(href('Graded')).toBe('/reader/sources?source=graded');
 		expect(href('News')).toBe('/reader/feeds');
 		expect(href('Journal')).toBe('/journal');
