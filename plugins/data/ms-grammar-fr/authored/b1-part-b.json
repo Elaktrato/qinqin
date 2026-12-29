@@ -1,0 +1,1709 @@
+{
+  "level": {
+    "id": "b1"
+  },
+  "rows": [
+    {
+      "row": 12,
+      "label": "Des noms tirés de verbes et d’adjectifs avec -nya et ke-",
+      "lesson": {
+        "id": "b1-nya-nominal",
+        "level": "b1",
+        "title": "Former des noms avec -nya et ke-...-an : tingginya, Cantiknya!, kedatangan",
+        "summary": "Ajouté à un adjectif ou à un verbe, -nya en fait un nom : tingginya (sa hauteur, sa taille), adanya (l’existence de). Le même -nya sert aux exclamations (Cantiknya!). Ke-...-an donne le nom figé du dictionnaire : kedatangan (l’arrivée).",
+        "pattern": [
+          "adjectif + -nya : tingginya, dalamnya, mahalnya (sa hauteur, sa profondeur, sa cherté)",
+          "Exclamation : Cantiknya! Sedapnya nasi lemak ini!",
+          "verbe + -nya : dengan adanya (avec l’existence de) ou ke-...-an : kedatangan, kenaikan"
+        ],
+        "body": [
+          "Vous connaissez déjà -nya au sens de « son, sa, ses » : keretanya (sa voiture). Il a un second emploi : après un adjectif ou un verbe, il forme un nom, un peu comme les suffixes français -eur ou -ité (haut, hauteur). Tinggi (haut, grand) devient tingginya (sa hauteur, sa taille) : Berapa tingginya menara itu? (Quelle est la hauteur de cette tour ?). Dalam (profond) donne dalamnya (sa profondeur) : Kolam itu dalamnya tiga meter (La piscine fait trois mètres de profondeur, mot à mot : cette piscine, sa profondeur est de trois mètres). Ce schéma « le thème, puis la mesure » est très courant pour la taille, le prix et la distance : Jambatan itu panjangnya dua kilometer (Le pont fait deux kilomètres de long), avec panjang (long).",
+          "Prononcée avec émotion, la même forme est l’exclamation de tous les jours : Cantiknya! (Que c’est beau !), Sedapnya! (Que c’est bon !), Mahalnya! (Que c’est cher !). Ce dont on parle vient après, comme dans le français parlé : Sedapnya nasi lemak ini! (Qu’il est bon, ce nasi lemak !), le nasi lemak étant un riz cuit au lait de coco, ou Panasnya hari ini! (Qu’il fait chaud aujourd’hui !), avec panas (chaud) et hari ini (aujourd’hui). On l’entend toute la journée en Malaisie, et il convient aussi à l’écrit, par exemple dans un message ou un récit. La langue littéraire peut ajouter alangkah (comme, que) devant : Alangkah indahnya (Comme c’est beau), avec indah (beau, ravissant), mais à l’oral on se contente de -nya.",
+          "Après un verbe, -nya désigne l’événement lui-même, le fait que quelque chose arrive : datangnya (sa venue, la venue de), hilangnya (la disparition de), de hilang (perdu, disparu). Le plus fréquent est adanya, de ada (il y a, exister) : Dengan adanya internet (Grâce à internet, mot à mot : avec l’existence d’internet). On le trouve souvent dans la presse et à l’écrit, avec dengan (avec), sejak (depuis) et setelah (après) : Dengan tibanya musim hujan (Avec l’arrivée de la saison des pluies), de tiba (arriver).",
+          "Beaucoup de ces verbes et adjectifs ont aussi un nom en ke-...-an : kedatangan (l’arrivée, la visite), kepulangan (le retour chez soi), kenaikan (la hausse), kehilangan (la perte), ketinggian (la hauteur, l’altitude). Le nom en ke-...-an est le mot du dictionnaire : il peut avoir un complément ou un démonstratif comme itu (ce, cette) et il convient aux titres, aux avis officiels et aux rapports : Kedatangan tetamu disambut dengan kompang (L’arrivée des invités a été accueillie au son des kompang, des tambourins), Kenaikan harga minyak diumumkan semalam (La hausse du prix de l’essence a été annoncée hier). La forme en -nya est plus vivante et liée à un seul événement ou à une seule chose. Seule la forme en -nya fait une exclamation : dites Cantiknya!, jamais Kecantikan!"
+        ],
+        "examples": [
+          {
+            "id": "b1-nya-nominal-1",
+            "text": "Berapa tingginya menara itu?",
+            "translation": "Quelle est la hauteur de cette tour ?",
+            "focus": "tingginya",
+            "distractors": [
+              "tinggian",
+              "bertinggi"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-nya-nominal-2",
+            "text": "Kolam itu dalamnya tiga meter.",
+            "translation": "La piscine fait trois mètres de profondeur.",
+            "focus": "dalamnya",
+            "distractors": [
+              "kedalaman",
+              "berdalam"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-nya-nominal-3",
+            "text": "Cantiknya pemandangan di Cameron Highlands!",
+            "translation": "Qu’il est beau, le paysage des Cameron Highlands !",
+            "focus": "Cantiknya",
+            "distractors": [
+              "Kecantikan",
+              "Bercantik"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-nya-nominal-4",
+            "text": "Sedapnya nasi lemak ini!",
+            "translation": "Qu’il est bon, ce nasi lemak !",
+            "focus": "Sedapnya",
+            "distractors": [
+              "Kesedapan",
+              "Bersedap"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-nya-nominal-5",
+            "text": "Mahalnya harga durian tahun ini!",
+            "translation": "Que les durians sont chers cette année !",
+            "focus": "Mahalnya",
+            "distractors": [
+              "Kemahalan",
+              "Termahal"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-nya-nominal-6",
+            "text": "Dengan adanya MRT, perjalanan ke pejabat lebih cepat.",
+            "translation": "Avec le MRT, on va plus vite au bureau.",
+            "focus": "adanya",
+            "distractors": [
+              "berada",
+              "keadaan"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-nya-nominal-7",
+            "text": "Kedatangan tetamu disambut dengan kompang.",
+            "translation": "L’arrivée des invités a été accueillie au son des kompang.",
+            "focus": "Kedatangan",
+            "distractors": [
+              "Datangan",
+              "Pendatang"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-nya-nominal-8",
+            "text": "Kenaikan harga minyak diumumkan semalam.",
+            "translation": "La hausse du prix de l’essence a été annoncée hier.",
+            "focus": "Kenaikan",
+            "distractors": [
+              "Naikan",
+              "Bernaik"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "tinggi",
+          "dalam",
+          "cantik",
+          "sedap",
+          "mahal",
+          "ada",
+          "datang",
+          "pulang",
+          "naik",
+          "hilang"
+        ]
+      }
+    },
+    {
+      "row": 13,
+      "label": "Mettre le mot important en tête",
+      "lesson": {
+        "id": "b1-fronting",
+        "level": "b1",
+        "title": "Mettre le mot important en tête : Besar rumahnya, Dialah yang ..., Yang penting ...",
+        "summary": "Le malais place souvent en tête ce qui compte le plus. Vous pouvez mettre le prédicat en tête (Pandai betul budak itu), mettre en relief avec -lah et yang (Dialah yang menang), commencer par une tournure en yang (Yang saya perlukan ialah rehat), ou annoncer un thème puis le commenter.",
+        "pattern": [
+          "Prédicat en tête : Besar sungguh rumahnya. Pandai betul budak itu.",
+          "Mise en relief : Dialah yang menang. / Yang penting, kita selamat.",
+          "Thème, commentaire (à l’oral) : Ali tu, rumahnya besar."
+        ],
+        "body": [
+          "L’ordre neutre du malais est sujet, puis prédicat : Rumahnya besar (Sa maison est grande), Budak itu pandai (Cet enfant est intelligent). Quand c’est la qualité que vous voulez souligner, placez-la en tête : Besar sungguh rumahnya! (Elle est vraiment grande, sa maison !), Pandai betul budak itu! (Il est vraiment malin, ce gamin !), avec sungguh et betul (vraiment). C’est très courant à l’oral et dans une écriture vivante, en général avec un intensif ou avec de l’émotion dans la voix. Les récits font la même chose avec un verbe et -lah : Pergilah dia (Et il s’en alla).",
+          "Pour désigner une personne ou une chose comme « celle-là et pas une autre », ajoutez-lui -lah et continuez avec yang (qui) : cela correspond au français « c’est ... qui ». Dialah yang memecahkan pinggan itu (C’est lui qui a cassé l’assiette), Sayalah yang salah (C’est moi qui ai tort), de salah (faux, fautif). Cette tournure répond à des questions comme Siapa yang datang? (Qui est venu ?) : Alilah yang datang (C’est Ali qui est venu). Avec ini (ceci) et itu (cela), elle montre : Inilah rumah saya (Voici ma maison). À l’oral détendu, on laisse souvent tomber -lah : Ali yang datang.",
+          "Une tournure en yang peut aussi ouvrir la phrase comme sujet, comme le français « ce que ..., c’est ... » : Yang saya perlukan sekarang ialah rehat (Ce dont j’ai besoin maintenant, c’est de repos), de perlu (avoir besoin) et rehat (repos). L’ouverture figée Yang penting (l’important, c’est que) est partout : Yang penting, semua orang selamat (L’essentiel, c’est que tout le monde soit sain et sauf). La grammaire standard relie sujet et prédicat par ialah devant un groupe nominal et par adalah devant un adjectif ou un groupe qui commence par une préposition comme untuk : Tujuan program ini adalah untuk membantu pelajar (Le but de ce programme est d’aider les élèves), avec tujuan (but) et untuk (pour). Vous entendrez souvent Apa yang saya perlukan ..., mais c’est un calque de l’anglais what ; à l’écrit soigné, on commence par Yang seul.",
+          "En conversation, les Malaisiens annoncent souvent le thème, font une pause, puis disent quelque chose à son sujet, exactement comme le français parlé (« Cette voiture, elle est en panne ») : Kereta itu, dah rosak (Cette voiture, elle est en panne), Buku tu, saya dah baca (Ce livre, je l’ai lu), avec dah (déjà, forme orale de sudah) et tu (forme orale de itu). Un -nya plus loin dans la phrase peut renvoyer au thème : Ali tu, rumahnya besar (Ali, sa maison est grande). C’est un style oral ; à l’écrit, dites Rumah Ali besar."
+        ],
+        "examples": [
+          {
+            "id": "b1-fronting-1",
+            "text": "Besar sungguh rumahnya.",
+            "translation": "Elle est vraiment grande, sa maison.",
+            "focus": "Besar",
+            "distractors": [
+              "Kebesaran",
+              "Berbesar"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-fronting-2",
+            "text": "Pandai betul budak itu.",
+            "translation": "Il est vraiment malin, ce gamin.",
+            "focus": "Pandai",
+            "distractors": [
+              "Kepandaian",
+              "Berpandai"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-fronting-3",
+            "text": "Dialah yang memecahkan pinggan itu.",
+            "translation": "C’est lui qui a cassé l’assiette.",
+            "focus": "Dialah",
+            "distractors": [
+              "Dianya",
+              "Diakah"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-fronting-4",
+            "text": "Inilah rumah saya.",
+            "translation": "Voici ma maison.",
+            "focus": "Inilah",
+            "distractors": [
+              "Ininya",
+              "Ini yang"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-fronting-5",
+            "text": "Yang saya perlukan sekarang ialah rehat.",
+            "translation": "Ce dont j’ai besoin maintenant, c’est de repos.",
+            "focus": "Yang",
+            "distractors": [
+              "Apa",
+              "Bila",
+              "Dia"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-fronting-6",
+            "text": "Yang penting, semua orang selamat.",
+            "translation": "L’essentiel, c’est que tout le monde soit sain et sauf.",
+            "focus": "Yang penting",
+            "distractors": [
+              "Penting",
+              "Kepentingan"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-fronting-7",
+            "text": "Tujuan program ini adalah untuk membantu pelajar.",
+            "translation": "Le but de ce programme est d’aider les élèves.",
+            "focus": "adalah",
+            "distractors": [
+              "ada",
+              "berada"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-fronting-8",
+            "text": "Ali tu, rumahnya besar.",
+            "translation": "Ali, sa maison est grande. (à l’oral)",
+            "focus": "rumahnya",
+            "distractors": [
+              "rumahlah",
+              "rumahkah"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "besar",
+          "pandai",
+          "penting",
+          "yang",
+          "ialah",
+          "adalah",
+          "lah"
+        ]
+      }
+    },
+    {
+      "row": 14,
+      "label": "Les questions à l’écrit soutenu",
+      "lesson": {
+        "id": "b1-formal-questions",
+        "level": "b1",
+        "title": "Les questions à l’écrit soutenu : Apakah, Siapakah, Adakah, Bukankah",
+        "summary": "Le malais soutenu marque la question par -kah sur le mot placé en tête : Apakah, Siapakah, Bilakah, Bagaimanakah. Une question fermée (oui ou non) commence par Adakah, et Bukankah attend un oui. L’oral omet en général -kah et laisse souvent le mot interrogatif à la place de la réponse.",
+        "pattern": [
+          "Apakah / Siapakah / Bilakah / Bagaimanakah / Mengapakah + question?",
+          "Question fermée : Adakah anda sudah makan? Pour attendre un oui : Bukankah ...?",
+          "À l’oral : Awak nak pergi mana? Soutenu : Ke manakah anda hendak pergi?"
+        ],
+        "body": [
+          "En malais soutenu, la particule -kah se place sur le mot qui ouvre la question. Le plus souvent, c’est le mot interrogatif : Apakah maksud perkataan ini? (Que veut dire ce mot ?), Siapakah (qui), Bilakah (quand), Mengapakah ou Kenapakah (pourquoi), Bagaimanakah (comment), Berapakah (combien). Après une préposition, -kah se met sur mana (où) : Di manakah (où), Ke manakah (où, vers où), Dari manakah (d’où). Vous les trouverez dans les sujets d’examen, la presse, les avis officiels et les discours. On peut aussi mettre -kah sur un autre mot placé en tête pour l’interroger : Benarkah dia sudah berhenti? (Est-il vrai qu’il a démissionné ?), de benar (vrai). -kah joue un peu le rôle de l’inversion du français soutenu : il signale une question bien construite, à l’écrit.",
+          "Une question fermée en malais soutenu commence par Adakah (ada + -kah), un peu comme « Est-ce que » : Adakah anda sudah makan? (Avez-vous mangé ?), Adakah dia pelajar di sini? (Est-elle étudiante ici ?). À l’oral, la même question est Awak dah makan? avec une intonation montante, comme « Tu as mangé ? », ou avec ke à la fin : Dah makan ke? Attention : l’indonésien emploie aussi Apakah pour les questions fermées, mais en malais de Malaisie Apakah demande « quoi », et une question fermée prend Adakah.",
+          "Bukankah (n’est-ce pas, ne ... pas ?) pose une question qui attend la réponse oui : Bukankah saya sudah memberitahu anda semalam? (Ne vous l’ai-je pas dit hier ?), de bukan (ne ... pas) et memberitahu (dire, informer). Tidakkah fonctionne de la même façon avec les verbes et les adjectifs : Tidakkah anda malu? (N’avez-vous pas honte ?). Les auteurs emploient aussi -kah dans des questions rhétoriques qui n’attendent pas de réponse : Siapakah yang tidak mahu hidup senang? (Qui ne voudrait pas d’une vie facile ?), avec mahu (vouloir) et senang (facile, à l’aise).",
+          "L’ordre des mots change avec le registre, comme en français. Dans la conversation courante, il n’y a pas de -kah et le mot interrogatif reste souvent là où viendrait la réponse, comme dans « Tu vas où ? » : Awak nak pergi mana? (Tu vas où ?), Dia datang bila? (Il vient quand ?), avec nak (forme orale de hendak, vouloir). À l’écrit soutenu, le mot interrogatif vient en tête, prend -kah, et il est souvent suivi de yang quand il porte sur le sujet : Ke manakah anda hendak pergi? (Où allez-vous ?), Siapakah yang menulis surat ini? (Qui a écrit cette lettre ?)."
+        ],
+        "examples": [
+          {
+            "id": "b1-formal-questions-1",
+            "text": "Apakah maksud perkataan ini?",
+            "translation": "Que veut dire ce mot ?",
+            "focus": "Apakah",
+            "distractors": [
+              "Adakah",
+              "Siapakah"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-formal-questions-2",
+            "text": "Siapakah yang menulis surat ini?",
+            "translation": "Qui a écrit cette lettre ?",
+            "focus": "Siapakah",
+            "distractors": [
+              "Adakah",
+              "Bilakah"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-formal-questions-3",
+            "text": "Adakah anda sudah makan?",
+            "translation": "Avez-vous mangé ?",
+            "focus": "Adakah",
+            "distractors": [
+              "Apakah",
+              "Siapakah"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-formal-questions-4",
+            "text": "Bilakah mesyuarat itu akan diadakan?",
+            "translation": "Quand la réunion aura-t-elle lieu ?",
+            "focus": "Bilakah",
+            "distractors": [
+              "Siapakah",
+              "Berapakah"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-formal-questions-5",
+            "text": "Bagaimanakah cara menggunakan mesin ini?",
+            "translation": "Comment utilise-t-on cette machine ?",
+            "focus": "Bagaimanakah",
+            "distractors": [
+              "Bilakah",
+              "Siapakah"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-formal-questions-6",
+            "text": "Bukankah saya sudah memberitahu anda semalam?",
+            "translation": "Ne vous l’ai-je pas dit hier ?",
+            "focus": "Bukankah",
+            "distractors": [
+              "Bukanlah",
+              "Siapakah"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-formal-questions-7",
+            "text": "Mengapakah harga barang terus naik?",
+            "translation": "Pourquoi les prix continuent-ils d’augmenter ?",
+            "focus": "Mengapakah",
+            "distractors": [
+              "Siapakah",
+              "Berapakah"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-formal-questions-8",
+            "text": "Awak nak pergi mana?",
+            "translation": "Tu vas où ? (à l’oral)",
+            "focus": "mana",
+            "distractors": [
+              "apa",
+              "siapa"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "apa",
+          "siapa",
+          "bila",
+          "bagaimana",
+          "mengapa",
+          "mana",
+          "adakah",
+          "bukan",
+          "-kah"
+        ]
+      }
+    },
+    {
+      "row": 15,
+      "label": "Malais standard et malais courant : baku, pasar, rojak",
+      "lesson": {
+        "id": "b1-register",
+        "level": "b1",
+        "title": "Malais standard et malais courant : bahasa baku, bahasa pasar et bahasa rojak",
+        "summary": "Les Malaisiens passent du bahasa baku (le malais standard de l’école, des informations et des lettres) au malais familier, au bahasa pasar et au bahasa rojak, mêlé d’anglais. Sachez ce qui convient à chaque situation, et écrivez en standard à des inconnus.",
+        "pattern": [
+          "Baku : Saya tidak tahu. Familier : Saya tak tahu. Rojak : Saya busy, nanti I call.",
+          "Lettre : Tuan/Puan, ... Dengan hormatnya ... Sekian, terima kasih. Yang benar,",
+          "beliau (il, elle, avec respect), anda (vous, au public), tuan, puan (monsieur, madame)"
+        ],
+        "body": [
+          "Le bahasa baku (malais standard) est le malais de l’école, des examens, des informations, des lettres officielles et des discours : des mots complets comme tidak (ne ... pas), sudah (déjà), hendak (vouloir) et sahaja (seulement), une grammaire et un vocabulaire standard. À partir de 1988, l’école a aussi enseigné une sebutan baku (prononciation standard) qui lisait chaque mot comme il s’écrit, avec un a bien net à la fin de saya ; elle a été abandonnée en 2000. Aujourd’hui, la plupart des locuteurs du centre et du sud de la péninsule prononcent un a final comme une voyelle brève et neutre, proche du e de « le », et les présentateurs du journal parlent simplement avec soin.",
+          "Le malais familier de tous les jours raccourcit les mots et ajoute des particules : tak (ne ... pas), dah (déjà), nak (vouloir), je (seulement), tu et ni (cela, ceci), kat (à), et lah, kan et ke en fin de phrase : Tak tahulah (Je sais pas). Le bahasa pasar (malais du marché) est le malais simplifié né entre les communautés dans les boutiques et sur les marchés, avec des formes comme Saya punya kereta pour kereta saya (ma voiture) et Ini berapa? (C’est combien ?). Le bahasa rojak (langue mélangée, du nom d’une salade composée) passe sans cesse du malais à l’anglais, souvent avec I et you à la place de saya et awak : Jom lunch sama-sama, I belanja (On déjeune ensemble ? C’est moi qui invite), avec jom (allons, on y va) et belanja (inviter, payer pour quelqu’un). Un peu comme le franglais, il est normal entre amis dans les villes, mais il est officiellement déconseillé et n’a pas sa place à l’écrit soutenu.",
+          "Le malais soutenu a ses propres mots pour désigner les personnes. Beliau est un « il » ou « elle » respectueux, pour les aînés, les dirigeants et toute personne dont on parle avec respect. Anda (vous) s’adresse au public sur les panneaux, dans les publicités et les formulaires. Dans les lettres et au guichet, clients et fonctionnaires sont tuan (monsieur) et puan (madame), et le titre remplace le « vous » : Kereta tuan sudah siap (Votre voiture est prête, monsieur, mot à mot : la voiture de monsieur est prête). Le français connaît le même procédé dans un registre très cérémonieux (« Monsieur désire ? »), mais en malais il est tout à fait courant.",
+          "Une lettre officielle malaisienne commence par Tuan/Puan, (Madame, Monsieur,) ou Tuan, puis un objet en majuscules, et la première phrase commence souvent par Dengan hormatnya (respectueusement), suivi de saya merujuk perkara di atas (je me réfère à l’objet ci-dessus). Elle se termine par Sekian, terima kasih (Voilà tout, merci), puis Yang benar, (formule de politesse officielle, un peu comme « Veuillez agréer ... ») et la signature ; Yang ikhlas, (bien cordialement) convient aux lettres plus chaleureuses. Un courriel professionnel est plus léger mais reste en standard : Salam sejahtera Encik Ali, (Bonjour Monsieur Ali,) et Terima kasih à la fin. Écrivez en baku à toute personne que vous ne connaissez pas bien, parlez le malais familier avec vos amis et votre famille, et le pasar ou le rojak seulement si votre entourage les emploie."
+        ],
+        "examples": [
+          {
+            "id": "b1-register-1",
+            "text": "Sekian, terima kasih.",
+            "translation": "Voilà tout, merci. (formule de fin d’une lettre officielle)",
+            "focus": "Sekian",
+            "distractors": [
+              "Sekali",
+              "Semua"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-register-2",
+            "text": "Dengan hormatnya, saya merujuk perkara di atas.",
+            "translation": "Respectueusement, je me réfère à l’objet ci-dessus.",
+            "focus": "hormatnya",
+            "distractors": [
+              "menghormati",
+              "kehormatan"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-register-3",
+            "text": "Yang benar, Siti Aminah binti Yusof",
+            "translation": "Veuillez agréer l’expression de mes salutations distinguées. Siti Aminah binti Yusof",
+            "focus": "benar",
+            "distractors": [
+              "betul",
+              "bagus"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-register-4",
+            "text": "Kereta tuan sudah siap dibaiki.",
+            "translation": "Votre voiture est réparée, monsieur.",
+            "focus": "tuan",
+            "distractors": [
+              "kau",
+              "aku"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-register-5",
+            "text": "Saya tidak dapat hadir kerana demam.",
+            "translation": "Je ne suis pas en mesure de venir, car j’ai de la fièvre. (lettre officielle)",
+            "focus": "tidak",
+            "distractors": [
+              "tak",
+              "bukan"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-register-6",
+            "text": "Tak tahulah, nanti saya tanya dia.",
+            "translation": "Je sais pas, je lui demanderai tout à l’heure. (à l’oral)",
+            "focus": "Tak",
+            "distractors": [
+              "Bukan",
+              "Jangan"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-register-7",
+            "text": "Jom lunch sama-sama, I belanja.",
+            "translation": "On déjeune ensemble, c’est moi qui invite. (bahasa rojak)",
+            "focus": "belanja",
+            "distractors": [
+              "bayaran",
+              "dibelanja"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "baku",
+          "pasar",
+          "rojak",
+          "tidak",
+          "tak",
+          "beliau",
+          "anda",
+          "tuan",
+          "puan",
+          "hormat",
+          "benar"
+        ]
+      }
+    },
+    {
+      "row": 16,
+      "label": "Titres et marques de respect",
+      "lesson": {
+        "id": "b1-honorifics",
+        "level": "b1",
+        "title": "Titres et marques de respect : Datuk, Tan Sri, Yang Berhormat, Tuan Haji, Cikgu",
+        "summary": "Les titres comptent beaucoup en Malaisie : Tan Sri, Datuk, Dato' Seri (épouses : Puan Sri, Datin, Datin Seri) ; Yang Berhormat pour les députés ; Haji et Hajah après le pèlerinage ; Cikgu pour les enseignants. Beliau désigne une personne respectée, et la royauté a ses propres mots.",
+        "pattern": [
+          "Tun, Tan Sri, Datuk, Dato' Seri + nom ; épouses : Toh Puan, Puan Sri, Datin, Datin Seri",
+          "Yang Berhormat (YB) pour les députés ; Tuan Haji, Puan Hajah ; Cikgu Rahman",
+          "Mots royaux : santap (manger), beradu (dormir), bersemayam (résider), patik (je, face à un souverain)"
+        ],
+        "body": [
+          "Les distinctions fédérales et celles des États donnent des titres que l’on emploie avec le nom et pour s’adresser à la personne. Les plus hauts sont Tun (épouse : Toh Puan) et Tan Sri (épouse : Puan Sri). Datuk, écrit Dato' dans les distinctions de la plupart des États (l’apostrophe note un coup de glotte final), est le plus répandu ; l’épouse d’un Datuk ou d’un Dato' est Datin. Dato' Seri est d’un rang plus élevé, et son épouse est Datin Seri. Une femme qui reçoit elle-même une distinction est en général aussi Datuk ou Dato'. On dit le titre avec le nom, Datuk Ahmad Zaki, ou seul quand on parle à la personne : Terima kasih, Datuk (Merci, Datuk). Le français n’a rien de comparable dans la vie courante : ces titres ne se traduisent pas.",
+          "Les députés du Parlement et des assemblées des États sont Yang Berhormat (l’Honorable), abrégé YB : Yang Berhormat Menteri akan berucap (L’honorable ministre va prendre la parole), avec menteri (ministre) et berucap (prononcer un discours). Un musulman qui a fait le pèlerinage à La Mecque est Haji, une musulmane Hajah, souvent précédés de Tuan ou Puan : Tuan Haji Ismail, Puan Hajah Aminah. On appelle les enseignants Cikgu (maître, professeur), seul ou avec le nom : Cikgu, saya tak faham (Monsieur, je ne comprends pas), Cikgu Rahman. Là où un élève français dit « Monsieur ! » ou « Madame ! », l’élève malaisien dit Cikgu! Les adultes ordinaires sont Encik (Monsieur), Puan (Madame, et le mot poli pour toute femme adulte) et Cik (Mademoiselle).",
+          "Quand vous parlez ou écrivez d’une personne respectée, le malais a un pronom de respect : beliau (il, elle). Employez-le pour les aînés, les enseignants, les dirigeants et toute personne qui porte un titre : Beliau dilahirkan di Alor Setar (Il est né à Alor Setar). Dia (il, elle) est neutre et convient dans la conversation, mais dans un discours ou un article sur un ministre ou sur un grand-parent, on attend beliau. N’employez jamais beliau pour vous-même, pour des enfants ou pour des choses.",
+          "La royauté a son propre vocabulaire, le bahasa istana (langue du palais), que vous rencontrerez dans les informations et lors des cérémonies royales. Les souverains mangent (santap, bersantap), dorment (beradu), résident ou siègent en majesté (bersemayam), se déplacent (berangkat) et meurent (mangkat). On s’adresse à un souverain en disant Tuanku (Votre Majesté, Votre Altesse) et on parle de lui avec baginda (il, elle, pour la royauté). Un roturier qui parle à un souverain se désigne lui-même par patik (je, votre humble serviteur) et commence par Ampun Tuanku (Pardon, Votre Majesté). Vous aurez rarement à l’employer, mais vous devez savoir le reconnaître."
+        ],
+        "examples": [
+          {
+            "id": "b1-honorifics-1",
+            "text": "Datuk Lim hadir bersama isterinya, Datin Mary.",
+            "translation": "Datuk Lim est venu avec son épouse, Datin Mary.",
+            "focus": "Datin",
+            "distractors": [
+              "Puan Sri",
+              "Toh Puan"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-honorifics-2",
+            "text": "Tan Sri Rahman datang bersama isterinya, Puan Sri Aminah.",
+            "translation": "Tan Sri Rahman est venu avec son épouse, Puan Sri Aminah.",
+            "focus": "Puan Sri",
+            "distractors": [
+              "Datin",
+              "Toh Puan"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-honorifics-3",
+            "text": "Yang Berhormat Menteri akan berucap sebentar lagi.",
+            "translation": "L’honorable ministre va prendre la parole dans un instant.",
+            "focus": "Berhormat",
+            "distractors": [
+              "Terhormat",
+              "Berhormati"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-honorifics-4",
+            "text": "Tuan Haji Ismail baru pulang dari Mekah.",
+            "translation": "Tuan Haji Ismail vient de rentrer de La Mecque.",
+            "focus": "Haji",
+            "distractors": [
+              "Hajah",
+              "Datin"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-honorifics-5",
+            "text": "Cikgu, saya tak faham soalan ini.",
+            "translation": "Monsieur, je ne comprends pas cette question.",
+            "focus": "Cikgu",
+            "distractors": [
+              "Guru",
+              "Pengajar"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-honorifics-6",
+            "text": "Beliau dilahirkan di Alor Setar pada tahun 1925.",
+            "translation": "Il est né à Alor Setar en 1925.",
+            "focus": "Beliau",
+            "distractors": [
+              "Ianya",
+              "Beliaunya"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-honorifics-7",
+            "text": "Ampun Tuanku, patik ingin bertanya.",
+            "translation": "Pardon, Votre Majesté, je souhaiterais poser une question.",
+            "focus": "patik",
+            "distractors": [
+              "aku",
+              "beliau"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "datuk",
+          "haji",
+          "cikgu",
+          "beliau",
+          "santap",
+          "beradu",
+          "mangkat",
+          "patik",
+          "tuanku",
+          "baginda"
+        ]
+      }
+    },
+    {
+      "row": 17,
+      "label": "Grands nombres, décimales et pourcentages",
+      "lesson": {
+        "id": "b1-big-numbers",
+        "level": "b1",
+        "title": "Grands nombres, décimales et pourcentages : juta, bilion, perpuluhan, peratus",
+        "summary": "Après ribu (mille) viennent juta (million), bilion (milliard) et trilion (mille milliards). Les décimales s’écrivent avec un point et se lisent avec perpuluhan ; « pour cent » se dit peratus ; les fractions sont satu per tiga, separuh et suku. C’est la langue des prix et des statistiques.",
+        "pattern": [
+          "seribu, sejuta, satu bilion (= 1,000 juta), satu trilion (= 1,000 bilion)",
+          "2.5 = dua perpuluhan lima ; 15% = lima belas peratus ; RM3.50 = tiga ringgit lima puluh sen",
+          "satu per tiga (1/3), dua per lima (2/5), separuh (la moitié), suku (un quart), tiga suku (3/4)"
+        ],
+        "body": [
+          "Les grands nombres se construisent avec ribu (mille), juta (million), bilion et trilion. Attention, faux ami : la Malaisie suit l’échelle courte, comme l’anglais, donc satu bilion vaut mille juta, c’est-à-dire un milliard en français, et non un billion ; satu trilion est mille milliards (un billion français). RM1 bilion est donc la même chose que RM1,000 juta. Pour « mille », on emploie se- (un) : seribu ; pour « un million », sejuta et satu juta sont tous deux courants ; pour bilion et trilion, on dit en général satu : satu bilion. Les nombres s’enchaînent du plus grand au plus petit, comme en français : 2,500 se dit dua ribu lima ratus, 1,250,000 se dit satu juta dua ratus lima puluh ribu (ou sejuta ...). Les formes redoublées veulent dire « des milliers de, des millions de » : beribu-ribu orang (des milliers de personnes), berjuta-juta ringgit.",
+          "La Malaisie écrit les nombres à l’anglaise, à l’inverse du français : une virgule entre les milliers et un point pour les décimales (1,500.75 correspond au français 1 500,75). Le point se dit titik, et dans un langage soigné et aux informations, on lit une décimale avec perpuluhan (décimale), puis les chiffres un par un : 3.75 se dit tiga perpuluhan tujuh lima, RM2.5 bilion se dit dua perpuluhan lima bilion ringgit. À l’oral familier, vous entendrez aussi tiga titik tujuh lima. L’indonésien écrit une virgule et dit koma, comme le français : n’en faites rien ici, même si c’est votre réflexe. « Pour cent » se dit peratus : lima belas peratus (15 pour cent) ; le nom « pourcentage » est peratusan. Persen est indonésien.",
+          "Les fractions (pecahan) se lisent avec per : satu per tiga (un tiers), dua per lima (deux cinquièmes). Là où le français a des mots comme « tiers » ou « cinquième », le malais dit simplement « un sur trois », « deux sur cinq ». La moitié de quelque chose se dit separuh : separuh daripada pelajar itu (la moitié des élèves), avec daripada (de, parmi) ; pour l’heure et les mesures, on entend aussi setengah : sejam setengah (une heure et demie). Un quart se dit suku, trois quarts tiga suku : suku tahun pertama (le premier trimestre de l’année).",
+          "Pour l’argent, l’unité vient après le nombre, comme en français : RM50 se dit lima puluh ringgit, RM3.50 se dit tiga ringgit lima puluh sen. En malais standard, les années se lisent comme des nombres entiers, là encore comme en français : 1957 se dit seribu sembilan ratus lima puluh tujuh (mille neuf cent cinquante-sept), 2025 se dit dua ribu dua puluh lima. Méfiez-vous de l’échelle dans les gros titres : RM1.2 bilion égale RM1,200 juta (1,2 milliard de ringgit) ; ne lisez pas bilion comme juta."
+        ],
+        "examples": [
+          {
+            "id": "b1-big-numbers-1",
+            "text": "Harga minyak naik lima peratus.",
+            "translation": "Le prix de l’essence a augmenté de cinq pour cent.",
+            "focus": "peratus",
+            "distractors": [
+              "persen",
+              "perpuluhan"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-big-numbers-2",
+            "text": "Angka 3.75 dibaca tiga perpuluhan tujuh lima.",
+            "translation": "Le nombre 3.75 se lit tiga perpuluhan tujuh lima.",
+            "focus": "perpuluhan",
+            "distractors": [
+              "koma",
+              "peratus"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-big-numbers-3",
+            "text": "Separuh daripada pelajar itu datang dari Sabah.",
+            "translation": "La moitié des élèves viennent de Sabah.",
+            "focus": "Separuh",
+            "distractors": [
+              "Separa",
+              "Sesuku"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-big-numbers-4",
+            "text": "Satu per tiga daripada kek itu sudah habis dimakan.",
+            "translation": "Un tiers du gâteau a déjà été mangé.",
+            "focus": "per",
+            "distractors": [
+              "dari",
+              "bagi"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-big-numbers-5",
+            "text": "Kerajaan memperuntukkan RM1.2 bilion untuk projek itu.",
+            "translation": "Le gouvernement a alloué 1,2 milliard de ringgit à ce projet.",
+            "focus": "bilion",
+            "distractors": [
+              "bilionan",
+              "berbilion"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-big-numbers-6",
+            "text": "Kira-kira tiga suku rakyat Malaysia tinggal di bandar.",
+            "translation": "Environ les trois quarts des Malaisiens vivent en ville.",
+            "focus": "suku",
+            "distractors": [
+              "separa",
+              "sukuan"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-big-numbers-7",
+            "text": "Harga kopi itu tiga ringgit lima puluh sen.",
+            "translation": "Ce café coûte trois ringgit cinquante sen.",
+            "focus": "sen",
+            "distractors": [
+              "peratus",
+              "perpuluhan"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-big-numbers-8",
+            "text": "Kemerdekaan dicapai pada tahun seribu sembilan ratus lima puluh tujuh.",
+            "translation": "L’indépendance a été obtenue en 1957.",
+            "focus": "seribu",
+            "distractors": [
+              "beribu",
+              "sejuta"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "ribu",
+          "juta",
+          "bilion",
+          "trilion",
+          "perpuluhan",
+          "peratus",
+          "pecahan",
+          "separuh",
+          "suku",
+          "titik"
+        ]
+      }
+    },
+    {
+      "row": 18,
+      "label": "Raconter une histoire : lalu, kemudian, akhirnya",
+      "lesson": {
+        "id": "b1-sequence",
+        "level": "b1",
+        "title": "Raconter une histoire : mula-mula, kemudian, lalu, tiba-tiba, akhirnya",
+        "summary": "Récits et modes d’emploi avancent grâce aux mots d’enchaînement : pada suatu hari, mula-mula, kemudian, lalu, selepas itu, sejurus kemudian, tiba-tiba et akhirnya. Le récit écrit ajoute telah pour le passé et pun pour faire avancer l’histoire : Dia pun pergi.",
+        "pattern": [
+          "Pada suatu hari ... Mula-mula ... Kemudian ... Akhirnya ...",
+          "Dia membuka pintu lalu keluar. Sejurus kemudian, tiba-tiba ...",
+          "Dia pun pergi. (et il s’en alla) / Ali telah pergi ke pasar."
+        ],
+        "body": [
+          "Une histoire commence souvent par Pada suatu hari (Un jour), avec suatu (un certain, un). Pada mulanya (au début) pose le décor et laisse en général entendre que les choses ont changé ensuite : Pada mulanya saya tidak suka durian, tetapi sekarang saya sangat menggemarinya (Au début, je n’aimais pas le durian, mais maintenant je l’adore). Mula-mula (d’abord, tout d’abord) est la première étape d’une suite, dans un récit comme dans un mode d’emploi : Mula-mula, basuh beras itu (D’abord, lavez le riz).",
+          "Pour passer à la suite, employez kemudian (ensuite, puis) ou selepas itu (après cela) : Mula-mula, basuh beras itu, kemudian masukkan ke dalam periuk (Lavez d’abord le riz, puis mettez-le dans la marmite). Lalu (et puis, et aussitôt) relie deux actions de la même personne qui se suivent immédiatement, dans une seule phrase ; il est typique de l’écrit : Dia membuka pintu lalu keluar (Elle ouvrit la porte et sortit). Sejurus (un instant) donne sejurus kemudian (un instant plus tard). Tiba-tiba (soudain) introduit l’imprévu : Ketika kami sedang makan malam, tiba-tiba lampu padam (Pendant que nous dînions, la lumière s’est soudain éteinte). L’histoire se termine par akhirnya (enfin, finalement), souvent avec juga (malgré tout) : Akhirnya mereka sampai juga (Finalement, ils sont quand même arrivés).",
+          "Deux petits mots donnent son rythme au récit. Telah marque à l’écrit une action passée et accomplie : Ali telah pergi ke pasar (Ali est allé au marché). Une fois que l’histoire est clairement au passé, les auteurs l’abandonnent et emploient le verbe nu : ne mettez donc pas telah devant chaque verbe. Le verbe malais ne se conjugue pas : c’est en traduisant que vous choisirez entre imparfait, passé simple et passé composé (seekor kancil berjalan, un chevrotain marchait ; dia membuka pintu, elle ouvrit la porte). Pun après le sujet veut dire « alors, et donc », par suite de ce qui précède : Mendengar berita itu, dia pun menangis (En apprenant la nouvelle, elle fondit en larmes), Mereka pun bertolak (Alors ils se mirent en route). Ici, pun ne veut pas dire « aussi » : il pousse l’histoire vers l’étape suivante. Les contes anciens emploient maka (alors, et donc) de la même façon : Maka pergilah dia (Et alors il s’en alla)."
+        ],
+        "examples": [
+          {
+            "id": "b1-sequence-1",
+            "text": "Pada suatu hari, seekor kancil berjalan di tepi sungai.",
+            "translation": "Un jour, un chevrotain marchait au bord de la rivière.",
+            "focus": "suatu",
+            "distractors": [
+              "sesuatu",
+              "suatunya"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-sequence-2",
+            "text": "Mula-mula, basuh beras itu, kemudian masukkan ke dalam periuk.",
+            "translation": "Lavez d’abord le riz, puis mettez-le dans la marmite.",
+            "focus": "kemudian",
+            "distractors": [
+              "tiba-tiba",
+              "pada mulanya"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-sequence-3",
+            "text": "Dia membuka pintu lalu keluar.",
+            "translation": "Elle ouvrit la porte et sortit.",
+            "focus": "lalu",
+            "distractors": [
+              "pada mulanya",
+              "tiba-tiba"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-sequence-4",
+            "text": "Sejurus kemudian, hujan pun turun.",
+            "translation": "Un instant plus tard, la pluie se mit à tomber.",
+            "focus": "Sejurus",
+            "distractors": [
+              "Sejuta",
+              "Selalu"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-sequence-5",
+            "text": "Ketika kami sedang makan malam, tiba-tiba lampu padam.",
+            "translation": "Pendant que nous dînions, la lumière s’est soudain éteinte.",
+            "focus": "tiba-tiba",
+            "distractors": [
+              "pada mulanya",
+              "mula-mula"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-sequence-6",
+            "text": "Selepas berjalan selama tiga jam, akhirnya mereka sampai juga di puncak.",
+            "translation": "Après trois heures de marche, ils atteignirent enfin le sommet.",
+            "focus": "akhirnya",
+            "distractors": [
+              "mula-mula",
+              "pada mulanya"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-sequence-7",
+            "text": "Mendengar berita itu, dia pun menangis.",
+            "translation": "En apprenant la nouvelle, elle fondit en larmes.",
+            "focus": "pun",
+            "distractors": [
+              "punya",
+              "tapi"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-sequence-8",
+            "text": "Pada mulanya saya tidak suka durian, tetapi sekarang saya sangat menggemarinya.",
+            "translation": "Au début, je n’aimais pas le durian, mais maintenant je l’adore.",
+            "focus": "Pada mulanya",
+            "distractors": [
+              "Akhirnya",
+              "Tiba-tiba"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "suatu",
+          "mula",
+          "kemudian",
+          "lalu",
+          "selepas",
+          "tiba-tiba",
+          "akhirnya",
+          "telah",
+          "pun",
+          "maka"
+        ]
+      }
+    },
+    {
+      "row": 19,
+      "label": "Grammaire malaisienne et indonésienne côte à côte",
+      "lesson": {
+        "id": "b1-ms-id",
+        "level": "b1",
+        "title": "Grammaire malaisienne et indonésienne côte à côte",
+        "summary": "Malais de Malaisie et indonésien sont proches, mais diffèrent sur daripada et dari, boleh et bisa, tengah et lagi, -kan et le -in de Jakarta, les pronoms et des mots comme pun. Vous verrez l’indonésien dans les films et en ligne : reconnaissez-le, mais employez les formes malaisiennes.",
+        "pattern": [
+          "Malaisie : surat daripada ibu, pulang dari Ipoh, lebih besar daripada",
+          "Malaisie : boleh, tengah makan, ambilkan, Saya pun. Indonésie : bisa, lagi makan, ambilin",
+          "Malaisie : awak, kau, saya ; Indonésie : kamu ; Jakarta : lu, gue"
+        ],
+        "body": [
+          "Daripada et dari veulent tous deux dire « de, depuis », et c’est la première différence que remarquent les apprenants. En malais standard de Malaisie, dari s’emploie pour les lieux et le temps : pulang dari Kota Bharu (rentrer de Kota Bharu), dari pagi (depuis le matin). Daripada s’emploie pour les personnes et les sources, pour les comparaisons et pour les matières : surat daripada ibu (une lettre de maman), lebih besar daripada (plus grand que), dibuat daripada kayu (fait en bois). Là où le français dit « de » pour un lieu comme pour une personne (rentrer de Kota Bharu, une lettre de maman), le malais choisit entre deux mots. L’indonésien, surtout dans la langue de tous les jours, emploie dari pour presque tous ces cas (surat dari ibu, lebih besar dari) : vous le verrez donc dans des textes indonésiens, mais un enseignant malaisien le comptera comme une faute.",
+          "Certains mots courants changent la grammaire. Le boleh de Malaisie veut dire « pouvoir » au sens de la capacité comme de la permission : Adik saya boleh berenang (Mon petit frère sait nager). L’indonésien dit bisa pour la capacité et garde boleh pour la permission ; en Malaisie, bisa veut dire « venin ». Pour une action en cours, les Malaisiens disent sedang à l’écrit et tengah à l’oral : Saya tengah makan (Je suis en train de manger). L’indonésien parlé emploie lagi (Aku lagi makan), mais en Malaisie lagi veut dire « encore, de plus » (makan lagi, en reprendre). Pour « moi aussi », l’oral malaisien emploie souvent pun : Saya pun ou Saya pun sama, à côté de Saya juga, qui est aussi correct en Malaisie ; l’indonésien parlé dit presque toujours juga (Aku juga).",
+          "Les pronoms n’ont pas la même résonance. Les Malaisiens emploient awak (tu) avec les amis et les égaux, kau ou engkau avec les amis proches, et kamu surtout envers les enfants et les plus jeunes, ou dans les chansons et les textes anciens. En Indonésie, kamu est le « tu » familier normal, et le parler de Jakarta a gue (je) et lu ou elo (tu). L’argot de Jakarta remplace aussi -kan et -i par -in : bikinin (faire pour), ambilin (aller chercher pour). Le malais de Malaisie garde -kan : Tolong ambilkan buku itu (Passe-moi ce livre, s’il te plaît). Les mots familiers diffèrent aussi : tak et dah en Malaisie, nggak et udah en Indonésie. Les verbes en ber-...-an pour une action faite par plusieurs personnes à la fois, comme berdatangan (arriver les uns après les autres), existent des deux côtés (voir la leçon sur ber-...-an), mais l’écrit indonésien en forme avec plus de verbes : apprenez ceux que donnent les dictionnaires malaisiens plutôt que d’en inventer. Pour demander « lequel », l’oral malaisien ajoute souvent satu : Yang mana satu? (Lequel ?), là où les Indonésiens disent Yang mana?",
+          "Rien de tout cela ne rend l’indonésien fautif : c’est une langue standard à part entière, un peu comme le français de Belgique ou du Québec à côté de celui de France. Mais quand vous écrivez ou parlez à des Malaisiens, employez la forme malaisienne ; l’autre sonne étranger ou, à un examen, compte comme une faute."
+        ],
+        "examples": [
+          {
+            "id": "b1-ms-id-1",
+            "text": "Saya menerima surat daripada ibu saya.",
+            "translation": "J’ai reçu une lettre de ma mère.",
+            "focus": "daripada",
+            "distractors": [
+              "dari",
+              "oleh"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-ms-id-2",
+            "text": "Dia baru pulang dari Kota Bharu.",
+            "translation": "Il vient de rentrer de Kota Bharu.",
+            "focus": "dari",
+            "distractors": [
+              "daripada",
+              "oleh"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-ms-id-3",
+            "text": "Adik saya boleh berenang.",
+            "translation": "Mon petit frère sait nager.",
+            "focus": "boleh",
+            "distractors": [
+              "bisa",
+              "mampukan"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-ms-id-4",
+            "text": "Saya tengah makan, nanti saya telefon awak.",
+            "translation": "Je suis en train de manger, je t’appelle tout à l’heure. (à l’oral)",
+            "focus": "tengah",
+            "distractors": [
+              "lagi",
+              "sambil"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-ms-id-5",
+            "text": "Awak dah siap ke?",
+            "translation": "Tu es prêt ? (à l’oral)",
+            "focus": "dah",
+            "distractors": [
+              "udah",
+              "nggak"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-ms-id-6",
+            "text": "Tolong ambilkan buku itu.",
+            "translation": "Passe-moi ce livre, s’il te plaît.",
+            "focus": "ambilkan",
+            "distractors": [
+              "ambilin",
+              "mengambilin"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-ms-id-7",
+            "text": "Kasut ini lebih mahal daripada kasut itu.",
+            "translation": "Ces chaussures sont plus chères que celles-là.",
+            "focus": "daripada",
+            "distractors": [
+              "dari",
+              "dengan"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "daripada",
+          "dari",
+          "boleh",
+          "bisa",
+          "tengah",
+          "lagi",
+          "awak",
+          "kamu",
+          "pun",
+          "sedang"
+        ]
+      }
+    },
+    {
+      "row": 20,
+      "label": "Le redoublement avec affixes",
+      "lesson": {
+        "id": "b1-affixed-doubling",
+        "level": "b1",
+        "title": "Le redoublement avec affixes : bermain-main, kemerah-merahan, tolong-menolong, sebesar-besarnya",
+        "summary": "Avec des affixes, le redoublement prend de nouveaux sens : ber- ou meN- et racine redoublée pour une action détendue ou répétée (berjalan-jalan), ke-...-an pour « -âtre » (kemerah-merahan), racine plus racine en meN- pour la réciprocité (tolong-menolong), se-...-nya pour « le plus ... possible ».",
+        "pattern": [
+          "ber-X-X : berjalan-jalan, bermain-main, berlari-lari (sans but précis, pour le plaisir, encore et encore)",
+          "ke-X-X-an : kemerah-merahan, kebarat-baratan (-âtre, un peu comme)",
+          "X-meN-X : tolong-menolong, surat-menyurat (l’un l’autre) ; se-X-X-nya : sebesar-besarnya"
+        ],
+        "body": [
+          "Avec ber- ou meN-, une racine redoublée décrit une action faite tranquillement, sans but précis, ou de façon répétée : berjalan-jalan (se promener, sortir faire un tour), de jalan (marcher), bermain-main (s’amuser, ne pas être sérieux), de main (jouer), berlari-lari (courir dans tous les sens), de lari (courir), melompat-lompat (sauter sur place). Le préfixe ne va que sur la première moitié : ber + lari-lari donne berlari-lari. Comparez berjalan (marcher, voyager) et berjalan-jalan (sortir pour le plaisir) : Kami berjalan-jalan di Melaka (Nous nous sommes promenés à Melaka). Jangan bermain-main! veut dire « Arrête de faire l’idiot ! ».",
+          "Ke-...-an autour d’un adjectif ou d’un nom redoublé veut dire « un peu, tirant sur, qui ressemble à », comme le suffixe français -âtre : kemerah-merahan (rougeâtre), de merah (rouge), kebiru-biruan (bleuâtre), keputih-putihan (blanchâtre). Avec un nom, il signifie souvent « qui se comporte comme », parfois avec une nuance critique : kebarat-baratan (occidentalisé), de barat (ouest), kebudak-budakan (puéril), de budak (enfant). Langit kemerah-merahan veut dire que le ciel est rougeâtre, pas tout à fait rouge.",
+          "Dans le schéma racine puis racine en meN-, deux personnes ou plus font quelque chose l’une à l’autre, comme le français « s’entraider, se respecter » : tolong-menolong (s’entraider), de tolong (aider), hormat-menghormati (se respecter mutuellement), kunjung-mengunjungi (se rendre visite). Seule la seconde moitié prend le préfixe, et la nasale suit les règles habituelles (tolong donne menolong ; hormat donne menghormat-, qui prend ici aussi -i : menghormati). Certaines formes sont devenues des noms d’activité : surat-menyurat (la correspondance), de surat (lettre).",
+          "Se- plus un adjectif redoublé plus -nya veut dire « le plus ... possible, au plus haut degré » : sebesar-besarnya (le plus possible, au maximum), de besar (grand), secepat-cepatnya (le plus vite possible), sebaik-baiknya (le mieux possible). Plusieurs sont figés et fréquents dans les consignes et les avis : selewat-lewatnya (au plus tard), de lewat (en retard), sekurang-kurangnya (au moins), selama-lamanya (pour toujours). Sila hantar borang ini selewat-lewatnya pada hari Jumaat veut dire « Veuillez envoyer ce formulaire vendredi au plus tard »."
+        ],
+        "examples": [
+          {
+            "id": "b1-affixed-doubling-1",
+            "text": "Kanak-kanak itu berlari-lari di padang.",
+            "translation": "Les enfants couraient dans tous les sens sur le terrain.",
+            "focus": "berlari-lari",
+            "distractors": [
+              "lari-berlari",
+              "berlarian-lari"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-affixed-doubling-2",
+            "text": "Jangan bermain-main semasa guru sedang bercakap.",
+            "translation": "Ne fais pas l’idiot pendant que le professeur parle.",
+            "focus": "bermain-main",
+            "distractors": [
+              "main-bermain",
+              "bermain-mainan"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-affixed-doubling-3",
+            "text": "Langit kelihatan kemerah-merahan ketika matahari terbenam.",
+            "translation": "Le ciel paraît rougeâtre au coucher du soleil.",
+            "focus": "kemerah-merahan",
+            "distractors": [
+              "merah-kemerahan",
+              "memerah-merah"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-affixed-doubling-4",
+            "text": "Penduduk kampung itu suka tolong-menolong.",
+            "translation": "Les habitants de ce village aiment s’entraider.",
+            "focus": "tolong-menolong",
+            "distractors": [
+              "menolong-tolong",
+              "bertolong-tolong"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-affixed-doubling-5",
+            "text": "Gaya hidupnya agak kebarat-baratan.",
+            "translation": "Son mode de vie est plutôt occidentalisé.",
+            "focus": "kebarat-baratan",
+            "distractors": [
+              "barat-membarat",
+              "berbarat-barat"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-affixed-doubling-6",
+            "text": "Sila hantar borang ini selewat-lewatnya pada hari Jumaat.",
+            "translation": "Veuillez envoyer ce formulaire vendredi au plus tard.",
+            "focus": "selewat-lewatnya",
+            "distractors": [
+              "lewat-melewat",
+              "kelewat-lewatan"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-affixed-doubling-7",
+            "text": "Kami masih berhubung melalui surat-menyurat.",
+            "translation": "Nous sommes toujours en contact par lettre.",
+            "focus": "surat-menyurat",
+            "distractors": [
+              "menyurat-surat",
+              "bersurat-surat"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-affixed-doubling-8",
+            "text": "Kami berjalan-jalan di Melaka pada hujung minggu.",
+            "translation": "Nous nous sommes promenés à Melaka le week-end.",
+            "focus": "berjalan-jalan",
+            "distractors": [
+              "jalan-berjalan",
+              "berjalan-jalanan"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "main",
+          "lari",
+          "jalan",
+          "merah",
+          "barat",
+          "tolong",
+          "hormat",
+          "surat",
+          "besar",
+          "lewat"
+        ]
+      }
+    },
+    {
+      "row": 21,
+      "label": "Proverbes et expressions figées",
+      "lesson": {
+        "id": "b1-peribahasa",
+        "level": "b1",
+        "title": "Proverbes et expressions figées : peribahasa et simpulan bahasa",
+        "summary": "Les peribahasa (proverbes, dictons) et les simpulan bahasa (courtes expressions idiomatiques) sont partout en Malaisie, des rédactions scolaires aux discours et aux conversations. Leur sens n’est pas la somme des mots et leur forme est figée : apprenez chacun en entier.",
+        "pattern": [
+          "Peribahasa : bagai aur dengan tebing ; seperti katak di bawah tempurung",
+          "Peribahasa : sambil menyelam minum air (faire d’une pierre deux coups)",
+          "Simpulan bahasa : buah tangan, panjang tangan, kaki bangku, besar kepala"
+        ],
+        "body": [
+          "Le mot peribahasa (proverbe, dicton) recouvre les dictons traditionnels que les Malaisiens apprennent à l’école et emploient dans les discours, les rédactions et la conversation. Beaucoup sont des comparaisons avec bagai ou seperti (comme) : bagai aur dengan tebing (comme le bambou et la berge), de aur (une sorte de bambou) et tebing (berge), se dit de deux personnes ou de deux groupes qui dépendent l’un de l’autre et s’entraident, comme le bambou retient la berge et la berge retient le bambou. Seperti katak di bawah tempurung (comme une grenouille sous une coque de noix de coco), de katak (grenouille) et tempurung (coque de noix de coco), décrit une personne à l’esprit étroit, qui connaît peu le monde. Sambil menyelam minum air (boire de l’eau en plongeant), de sambil (tout en), menyelam (plonger) et minum (boire), correspond au français « faire d’une pierre deux coups » : faire deux choses à la fois.",
+          "Les simpulan bahasa (expressions idiomatiques, mot à mot : nœuds de langue) sont de courtes expressions figées, souvent de deux mots, dont on ne peut pas deviner le sens à partir des éléments. Buah tangan (mot à mot : fruit de la main) est le petit cadeau qu’on apporte en visite, ou un souvenir de voyage. Panjang tangan (main longue) veut dire « chapardeur, qui a tendance à voler ». Kaki bangku (pied de banc) désigne quelqu’un de nul au football. Besar kepala (grosse tête) veut dire « têtu, qui refuse d’écouter les conseils » : ce n’est pas le français « avoir la grosse tête » (être prétentieux). Ne le confondez pas non plus avec besar hati (grand cœur), qui veut dire « content et fier ». D’autres que vous entendrez : ringan tulang (os légers, travailleur et serviable), mulut murai (bouche de pie, un bavard, comme le français « bavard comme une pie »), kaki ayam (pattes de poulet, pieds nus).",
+          "Les deux sortes sont figées : on ne peut pas remplacer un mot, c’est toujours tempurung, jamais un autre récipient. Un simpulan bahasa s’emploie dans la phrase comme un mot ordinaire : Dia memang panjang tangan (Il est vraiment chapardeur). Un peribahasa est souvent introduit par seperti kata peribahasa (comme dit le proverbe) ou ibarat (tout comme), ou simplement placé en fin de phrase comme un commentaire. À l’oral, un proverbe bien choisi fait chaleureux et habile ; dans les rédactions et aux examens, on attend des élèves malaisiens qu’ils en emploient, mais un ou deux par texte suffisent largement."
+        ],
+        "examples": [
+          {
+            "id": "b1-peribahasa-1",
+            "text": "Hubungan dua beradik itu bagai aur dengan tebing.",
+            "translation": "Ces deux frères et sœurs se soutiennent comme le bambou et la berge.",
+            "focus": "tebing",
+            "distractors": [
+              "sungai",
+              "pokok"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-peribahasa-2",
+            "text": "Jangan jadi seperti katak di bawah tempurung; keluarlah melihat dunia.",
+            "translation": "Ne sois pas comme la grenouille sous sa coque de noix de coco : sors et va voir le monde.",
+            "focus": "tempurung",
+            "distractors": [
+              "tempayan",
+              "daun"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-peribahasa-3",
+            "text": "Dia ke Pulau Pinang untuk bermesyuarat dan melawat neneknya, sambil menyelam minum air.",
+            "translation": "Il est allé à Penang pour une réunion et pour rendre visite à sa grand-mère : il a fait d’une pierre deux coups.",
+            "focus": "minum",
+            "distractors": [
+              "makan",
+              "mandi"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-peribahasa-4",
+            "text": "Jangan lupa bawa buah tangan apabila melawat rumah nenek.",
+            "translation": "N’oublie pas d’apporter un petit cadeau quand tu rends visite à mamie.",
+            "focus": "buah tangan",
+            "distractors": [
+              "buah kaki",
+              "buah kepala"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-peribahasa-5",
+            "text": "Hati-hati dengan budak itu, dia panjang tangan.",
+            "translation": "Méfie-toi de ce garçon : il est chapardeur.",
+            "focus": "tangan",
+            "distractors": [
+              "kaki",
+              "kepala"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-peribahasa-6",
+            "text": "Saya kaki bangku, jadi saya jaga gol sahaja.",
+            "translation": "Je suis nul au foot, alors je me contente d’aller dans les buts.",
+            "focus": "bangku",
+            "distractors": [
+              "kerusi",
+              "meja"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-peribahasa-7",
+            "text": "Budak itu besar kepala, tidak mahu mendengar nasihat.",
+            "translation": "Ce garçon est têtu et ne veut pas écouter les conseils.",
+            "focus": "kepala",
+            "distractors": [
+              "tangan",
+              "hati"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "peribahasa",
+          "aur",
+          "tebing",
+          "katak",
+          "tempurung",
+          "selam",
+          "buah",
+          "tangan",
+          "bangku",
+          "kepala"
+        ]
+      }
+    },
+    {
+      "row": 22,
+      "label": "La troisième personne soutenue : ia, beliau et ianya",
+      "lesson": {
+        "id": "b1-ia-beliau",
+        "level": "b1",
+        "title": "La troisième personne soutenue : ia, beliau, mereka, et pourquoi éviter ianya",
+        "summary": "À l’écrit, ia veut dire « il, elle » pour une chose (et, en style soutenu, pour une personne) et ne s’emploie que comme sujet ; beliau est le « il, elle » respectueux ; mereka veut dire « ils, elles », pour des personnes seulement. Ianya est courant mais non standard : écrivez ia.",
+        "pattern": [
+          "ia (sujet seulement) : Ia penting. Projek ini penting kerana ia ...",
+          "beliau : il, elle (avec respect) ; mereka : ils, elles (personnes) ; -nya : le, la, lui, son, sa",
+          "Évitez ianya : écrivez Ia mudah, et non Ianya mudah"
+        ],
+        "body": [
+          "À l’oral, dia (il, elle) s’emploie pour les personnes et souvent pour les animaux ; pour les choses, les Malaisiens répètent en général le nom ou ne disent rien. En français, « il » ou « elle » reprend n’importe quel nom selon son genre ; le malais n’a pas de genre, et l’écrit a besoin d’un pronom pour les choses : c’est ia. Projek ini penting kerana ia akan membuka banyak peluang pekerjaan (Ce projet est important, car il va créer beaucoup d’emplois). Ia peut aussi désigner une personne dans une écriture soutenue ou ancienne, mais les auteurs modernes préfèrent dia ou beliau pour les personnes. Une règle à retenir : ia ne s’emploie que comme sujet. Comme complément ou comme possesseur, on emploie -nya (ou dia pour une personne) : Saya mencari dompet saya tetapi tidak menjumpainya (J’ai cherché mon portefeuille mais je ne l’ai pas trouvé), et non menjumpai ia.",
+          "Beliau (il, elle) est la troisième personne de respect pour les aînés, les enseignants, les dirigeants, toute personne qui porte un titre et les personnalités disparues. Il s’emploie comme sujet, comme complément et comme possesseur : Beliau ialah bekas Perdana Menteri (C’est un ancien Premier ministre), gaji beliau (son salaire). Dia n’est pas impoli, mais dans les informations, les discours et les écrits sur ces personnes, on attend beliau. Ne l’employez jamais pour vous-même, pour des enfants, des animaux ou des choses.",
+          "Ianya (ia plus -nya) est partout dans l’écrit et l’oral malaisiens, souvent pour dire « c’est » : Ianya mudah. La grammaire standard, telle que l’enseignent l’école et le Dewan Bahasa dan Pustaka (l’institut de la langue nationale), ne l’admet pas : écrivez Ia mudah (C’est facile), ou tournez la phrase autrement. Aux examens, ianya compte comme une faute.",
+          "Mereka (ils, elles) ne s’emploie que pour des personnes : Mereka sudah sampai (Ils sont arrivés). Attention, le français « ils, elles » reprend aussi des choses, mais pas mereka : pour plusieurs choses, répétez le nom, ou employez semuanya (tous, toutes) ou ia : Buku-buku ini mahal, tetapi semuanya berguna (Ces livres sont chers, mais ils sont tous utiles). Pour la possession, -nya et le pronom complet conviennent tous deux pour les personnes (keretanya, ou kereta dia à l’oral, sa voiture), tandis que kereta mereka veut dire « leur voiture »."
+        ],
+        "examples": [
+          {
+            "id": "b1-ia-beliau-1",
+            "text": "Projek ini penting kerana ia akan membuka banyak peluang pekerjaan.",
+            "translation": "Ce projet est important, car il va créer beaucoup d’emplois.",
+            "focus": "ia",
+            "distractors": [
+              "ianya",
+              "beliau"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-ia-beliau-2",
+            "text": "Menara Kuala Lumpur dibuka pada tahun 1996. Ia setinggi 421 meter.",
+            "translation": "La tour de Kuala Lumpur a ouvert en 1996. Elle mesure 421 mètres de haut.",
+            "focus": "Ia",
+            "distractors": [
+              "Ianya",
+              "Mereka"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-ia-beliau-3",
+            "text": "Beliau ialah bekas Perdana Menteri Malaysia.",
+            "translation": "C’est un ancien Premier ministre de Malaisie.",
+            "focus": "Beliau",
+            "distractors": [
+              "Ianya",
+              "Beliaunya"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-ia-beliau-4",
+            "text": "Mereka sudah sampai di lapangan terbang.",
+            "translation": "Ils sont arrivés à l’aéroport.",
+            "focus": "Mereka",
+            "distractors": [
+              "Ianya",
+              "Ia-ia"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-ia-beliau-5",
+            "text": "Saya mencari dompet saya tetapi tidak menjumpainya.",
+            "translation": "J’ai cherché mon portefeuille mais je ne l’ai pas trouvé.",
+            "focus": "menjumpainya",
+            "distractors": [
+              "menjumpai ia",
+              "menjumpai ianya"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-ia-beliau-6",
+            "text": "Datuk Ismail menderma sebahagian daripada gaji beliau kepada rumah anak yatim.",
+            "translation": "Datuk Ismail donne une partie de son salaire à un orphelinat.",
+            "focus": "beliau",
+            "distractors": [
+              "ia",
+              "ianya"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-ia-beliau-7",
+            "text": "Buku-buku ini mahal, tetapi semuanya berguna.",
+            "translation": "Ces livres sont chers, mais ils sont tous utiles.",
+            "focus": "semuanya",
+            "distractors": [
+              "mereka",
+              "beliau"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "ia",
+          "beliau",
+          "mereka",
+          "dia",
+          "nya",
+          "semua"
+        ]
+      }
+    }
+  ]
+}
