@@ -1,0 +1,1413 @@
+{
+ "lessons": [
+  {
+   "id": "hsk3-prefix-lao",
+   "title": "El prefijo 老-: nombres familiares, orden de nacimiento y algunos sustantivos",
+   "summary": "老 delante de un apellido forma un tratamiento amistoso, delante de un número indica el orden de nacimiento entre hermanos y es parte fija de algunos sustantivos como 老师 y 老虎.",
+   "pattern": [
+    "老 + apellido",
+    "老 + 大 / 二 / 三 …",
+    "老 + raíz nominal (老师, 老虎, 老家)"
+   ],
+   "body": [
+    "老 (lǎo) es un prefijo con tres usos frecuentes. Delante de un apellido de una sílaba crea una forma amistosa y familiar de dirigirse a alguien de tu edad o mayor que tú, o de mencionarlo: 老王, 老张, 老李. Delante de 大, 二, 三, etc., indica el orden de los hijos en una familia: 老大 es el mayor, 老二 el segundo, 老三 el tercero. En algunos sustantivos simplemente forma parte de la palabra y no añade ninguna idea de edad: 老师 («profesor»), 老虎 («tigre», aunque sea una cría), 老家 («pueblo o ciudad natal»), 老板 («jefe»).",
+    "El ejemplo de contraste usa 小 (nivel 1): 小李. 小 + apellido es la forma amistosa para alguien más joven que tú; 老 + apellido, para alguien de tu edad o mayor. Los dos se unen solo al apellido.",
+    "Error frecuente: poner 老 delante del nombre completo o del nombre de pila (老王小明). Di 老王, o el nombre completo sin 老."
+   ],
+   "examples": [
+    {
+     "id": "hsk3-prefix-lao-1",
+     "translation": "Lao Zhang es nuestro gerente."
+    },
+    {
+     "id": "hsk3-prefix-lao-2",
+     "translation": "Él es el hijo mayor de la familia."
+    },
+    {
+     "id": "hsk3-prefix-lao-3",
+     "translation": "Mi hermana pequeña es la tercera de los hermanos."
+    },
+    {
+     "id": "hsk3-prefix-lao-4",
+     "translation": "El tigre está durmiendo en la montaña."
+    },
+    {
+     "id": "hsk3-prefix-lao-5",
+     "translation": "Mi pueblo natal está en el sur."
+    },
+    {
+     "id": "hsk3-prefix-lao-6",
+     "translation": "Xiao Li es el compañero de trabajo que acaba de llegar."
+    }
+   ]
+  },
+  {
+   "id": "hsk3-suffixes-jia-zi-yuan",
+   "title": "Los sufijos -家, -子 y -员: expertos, sustantivos cotidianos y personal",
+   "summary": "-家 indica un experto o un artista, -子 es una terminación frecuente de sustantivos y -员 indica a una persona que desempeña un trabajo o pertenece a un grupo.",
+   "pattern": [
+    "campo + 家 (画家, 科学家)",
+    "raíz + 子 (桌子, 帽子, 儿子)",
+    "actividad + 员 (服务员, 运动员)"
+   ],
+   "body": [
+    "Un sufijo se añade al final de una palabra, como -ista o -ero en español. 家 (jiā) detrás de un campo designa a un experto o artista reconocido: 画家 («pintor»), 科学家 («científico»), 音乐家 («músico»), 作家 («escritor»). 子 (zi, en tono neutro) es una terminación frecuente de sustantivos cotidianos: 桌子, 椅子, 帽子, 儿子, 孩子, 筷子. 员 (yuán) designa a una persona que desempeña un trabajo o es miembro de algo: 服务员 («camarero»), 运动员 («deportista»), 演员 («actor»), 售货员 («dependiente»).",
+    "El ejemplo de contraste usa 们 (nivel 1), que pone en plural un sustantivo de persona: 演员们. 们 puede ir detrás de un sustantivo que ya lleva 员 o 家; añade la idea de «muchas personas», no la de un oficio.",
+    "Error frecuente: confundir los sufijos. 家 es para un experto respetado (科学家, no 科学员); 员 es para un empleado o un jugador (服务员, no 服务家)."
+   ],
+   "examples": [
+    {
+     "id": "hsk3-suffixes-jia-zi-yuan-1",
+     "translation": "Su padre es pintor."
+    },
+    {
+     "id": "hsk3-suffixes-jia-zi-yuan-2",
+     "translation": "Quiero ser científico."
+    },
+    {
+     "id": "hsk3-suffixes-jia-zi-yuan-3",
+     "translation": "Camarero, tráigame un par de palillos, por favor."
+    },
+    {
+     "id": "hsk3-suffixes-jia-zi-yuan-4",
+     "translation": "Ella es nadadora (deportista de natación)."
+    },
+    {
+     "id": "hsk3-suffixes-jia-zi-yuan-5",
+     "translation": "¿Dónde está mi sombrero?"
+    },
+    {
+     "id": "hsk3-suffixes-jia-zi-yuan-6",
+     "translation": "Su hijo cumple cinco años este año."
+    },
+    {
+     "id": "hsk3-suffixes-jia-zi-yuan-7",
+     "translation": "Los actores están todos muy cansados."
+    }
+   ]
+  },
+  {
+   "id": "hsk3-compass-directions",
+   "title": "Puntos cardinales: 东 南 西 北, 北方 南方 东方 西方 y 中间",
+   "summary": "东, 南, 西 y 北 se combinan con 边 para indicar un lado de un lugar y con 方 para una dirección o una región; 中间 significa «en medio» o «entre».",
+   "pattern": [
+    "S + 的 + 东边 / 南边 / 西边 / 北边",
+    "东方 / 南方 / 西方 / 北方 (+ 的 + S)",
+    "在 + A 和 B + 中间"
+   ],
+   "body": [
+    "东 (dōng, «este»), 南 (nán, «sur»), 西 (xī, «oeste») y 北 (běi, «norte») no funcionan solos como sustantivos de lugar, aunque pueden ir detrás de 往 o 向 (往东走, 向东流). Detrás de un sustantivo de lugar llevan 边: 学校的东边, 城市的北边. Con 方 designan una dirección o una región grande: 北方 («el norte de un país»), 南方, 东方 («el este»; también «Oriente»), 西方 («el oeste»; también «Occidente», los países occidentales). En las direcciones compuestas va primero el este o el oeste: 东南 («sudeste»), 西北 («noroeste»), al revés que en español.",
+    "中间 (zhōngjiān) es el centro de algo o el espacio entre dos cosas: 在超市和书店中间. 中 solo no funciona aquí como palabra de lugar.",
+    "El ejemplo de contraste usa 右 (nivel 2): 往右走. 左 y 右 dan una dirección relativa a quien habla, mientras que los puntos cardinales dan una dirección fija. Error frecuente: usar un punto cardinal solo o con 方 para el lado de un lugar pequeño (中国的北, 超市东方). Usa 北方 para una región y 东边 para el lado de un edificio."
+   ],
+   "examples": [
+    {
+     "id": "hsk3-compass-directions-1",
+     "translation": "El sol ha salido por el este."
+    },
+    {
+     "id": "hsk3-compass-directions-2",
+     "translation": "Mi casa está en la parte norte de la ciudad."
+    },
+    {
+     "id": "hsk3-compass-directions-3",
+     "translation": "Los inviernos del norte son muy fríos."
+    },
+    {
+     "id": "hsk3-compass-directions-4",
+     "translation": "A la gente del sur le gusta comer arroz."
+    },
+    {
+     "id": "hsk3-compass-directions-5",
+     "translation": "Las fiestas occidentales son diferentes de las chinas."
+    },
+    {
+     "id": "hsk3-compass-directions-6",
+     "translation": "El cielo ya está claro por el este."
+    },
+    {
+     "id": "hsk3-compass-directions-7",
+     "translation": "El banco está entre el supermercado y la librería."
+    },
+    {
+     "id": "hsk3-compass-directions-8",
+     "translation": "Gira a la derecha, por favor; el banco está justo ahí."
+    }
+   ]
+  },
+  {
+   "id": "hsk3-modal-verbs",
+   "title": "Los verbos modales 需要, 应该/该, 愿意 y 得 (děi)",
+   "summary": "需要 dice que algo hace falta, 应该 y 该 dicen lo que es correcto o lo que se espera, 愿意 dice que alguien está dispuesto a algo y 得 (děi) dice que tienes que hacer algo.",
+   "pattern": [
+    "A + 需要 + V / S",
+    "A + 应该 / 该 / 得 + V",
+    "A + (很) 愿意 + V"
+   ],
+   "body": [
+    "需要 (xūyào) significa «necesitar». Puede llevar un verbo (你需要多休息) o un sustantivo (我需要一张地图), y su sujeto puede ser una cosa: 这个问题需要好好想一想. 应该 (yīnggāi) y 该 (gāi), más corto y más oral, dicen lo que es correcto o lo que se espera, como «deber» en español: 你应该早点儿告诉我, 你不该这么晚才回家. 愿意 (yuànyì) dice que una persona está dispuesta a algo, y admite 很: 我很愿意帮助你.",
+    "得 (děi) es oral y significa «tener que»: 我得早点儿睡. Se escribe igual que la partícula 得 (de), pero se lee děi y va delante de un verbo. Su negación es 不用 («no hace falta»), no 不得.",
+    "El ejemplo de contraste usa 会 (nivel 1) para una predicción: 明天会下雨吗？ 会 puede hablar del tiempo atmosférico; 愿意 no, porque el tiempo no tiene voluntad. Error frecuente: usar 愿意 con una cosa como sujeto, o decir 不得 para «no hace falta»."
+   ],
+   "examples": [
+    {
+     "id": "hsk3-modal-verbs-1",
+     "translation": "Necesito un mapa."
+    },
+    {
+     "id": "hsk3-modal-verbs-2",
+     "translation": "Este problema hay que pensarlo bien."
+    },
+    {
+     "id": "hsk3-modal-verbs-3",
+     "translation": "No deberías volver a casa tan tarde."
+    },
+    {
+     "id": "hsk3-modal-verbs-4",
+     "translation": "Deberías habérmelo dicho antes."
+    },
+    {
+     "id": "hsk3-modal-verbs-5",
+     "translation": "Estoy muy dispuesto a ayudarte."
+    },
+    {
+     "id": "hsk3-modal-verbs-6",
+     "translation": "Mañana tengo examen, así que tengo que acostarme pronto."
+    },
+    {
+     "id": "hsk3-modal-verbs-7",
+     "translation": "¿Va a llover mañana?"
+    }
+   ]
+  },
+  {
+   "id": "hsk3-separable-verbs",
+   "title": "Verbos separables: 放假 见面 结婚 洗澡 y 离开 完成 分开",
+   "summary": "Las palabras de verbo + complemento directo como 见面 se abren para dejar entrar 了, 过, un clasificador o 的; las de verbo + complemento como 离开 se abren para 得 o 不.",
+   "pattern": [
+    "V + 了 / 过 / 个 / número + clasificador + O (见过一次面)",
+    "V + 得 / 不 + C (离不开, 完得成)",
+    "跟 + persona + 见面"
+   ],
+   "body": [
+    "Las palabras separables de verbo + complemento directo tienen una parte verbal y una parte que es su objeto. 放假 («tener vacaciones»), 见面 («verse, quedar»), 结婚 («casarse») y 洗澡 («bañarse») dejan que otras palabras se coloquen entre las dos partes: 放了一个星期的假, 见过一次面, 是去年结的婚, 洗个澡. Como la palabra ya contiene un objeto, no puede llevar otro: se dice 跟他见面, no 见面他. Fíjate en que en español «casarse con alguien» o «quedar con alguien» también llevan preposición, igual que 跟.",
+    "Las palabras de verbo + complemento tienen un verbo y un resultado: 离开 («marcharse, dejar»), 完成 («terminar»), 分开 («separar»). Entre las dos partes se pone 得 o 不 para decir «poder» o «no poder»: 离得开 / 离不开, 完得成 / 完不成, 分不开.",
+    "El ejemplo de contraste usa 帮助, un verbo normal que lleva complemento directo: 他经常帮助我. 帮忙 (nivel 2) es separable y no puede llevarlo: 他经常帮忙我 es incorrecto; 他经常帮我的忙 es correcto. Error frecuente: poner el objeto o el clasificador detrás de la palabra entera, como en 见面他 o 见面一次."
+   ],
+   "examples": [
+    {
+     "id": "hsk3-separable-verbs-1",
+     "translation": "El colegio tuvo una semana de vacaciones."
+    },
+    {
+     "id": "hsk3-separable-verbs-2",
+     "translation": "Nosotros dos solo nos hemos visto dos veces."
+    },
+    {
+     "id": "hsk3-separable-verbs-3",
+     "translation": "Se casaron el año pasado."
+    },
+    {
+     "id": "hsk3-separable-verbs-4",
+     "translation": "Has tenido un día agotador; ve a darte un baño."
+    },
+    {
+     "id": "hsk3-separable-verbs-5",
+     "translation": "No puedo dejar esta ciudad."
+    },
+    {
+     "id": "hsk3-separable-verbs-6",
+     "translation": "Hay demasiados deberes; no puedo terminarlos."
+    },
+    {
+     "id": "hsk3-separable-verbs-7",
+     "translation": "Los dos se quieren mucho; no hay quien los separe."
+    },
+    {
+     "id": "hsk3-separable-verbs-8",
+     "translation": "Él me ayuda a menudo."
+    }
+   ]
+  },
+  {
+   "id": "hsk3-question-zenyang",
+   "title": "怎样: preguntar cómo, de qué manera y de qué tipo",
+   "summary": "怎样 pregunta por la manera delante de un verbo, por un estado al final de la oración y por el tipo delante de 的 + sustantivo.",
+   "pattern": [
+    "A + 怎样 + V？",
+    "A + 怎样？",
+    "一个怎样的 + S？"
+   ],
+   "body": [
+    "怎样 (zěnyàng) es una variante algo más formal de 怎么 y 怎么样. Delante de un verbo pregunta cómo se hace algo: 这个字怎样写？ 我们应该怎样学好汉语？ Al final de la oración pregunta por un estado o una opinión: 你最近身体怎样？ 你看这件衣服怎样？ Delante de 的 y un sustantivo pregunta de qué tipo es algo, como «¿qué clase de…?»: 他是一个怎样的人？",
+    "El ejemplo de contraste usa 怎么 para expresar sorpresa o preguntar por qué: 你怎么又迟到了？ 怎么 puede preguntar «¿por qué?» o «¿cómo es que…?»; 怎样 solo pregunta «¿cómo?» o «¿de qué tipo?», así que 你怎样又迟到了 es incorrecto.",
+    "Error frecuente: usar 怎么 delante de 的 (一个怎么的人). Delante de 的 + sustantivo usa 怎样 o 怎么样."
+   ],
+   "examples": [
+    {
+     "id": "hsk3-question-zenyang-1",
+     "translation": "¿Cómo se escribe este carácter?"
+    },
+    {
+     "id": "hsk3-question-zenyang-2",
+     "translation": "¿Qué tal estás de salud últimamente?"
+    },
+    {
+     "id": "hsk3-question-zenyang-3",
+     "translation": "¿Qué clase de persona es él?"
+    },
+    {
+     "id": "hsk3-question-zenyang-4",
+     "translation": "¿Cómo deberíamos estudiar para aprender bien chino?"
+    },
+    {
+     "id": "hsk3-question-zenyang-5",
+     "translation": "¿Qué te parece esta prenda?"
+    },
+    {
+     "id": "hsk3-question-zenyang-6",
+     "translation": "¿Cómo es que has vuelto a llegar tarde?"
+    }
+   ]
+  },
+  {
+   "id": "hsk3-question-words-indefinite",
+   "title": "Interrogativos sin pregunta: cualquier cosa, cualquiera, en cualquier sitio y algo",
+   "summary": "Un interrogativo seguido de 都 o 也 significa «cualquier» o «todo» (什么都, 谁都); el mismo interrogativo repetido une dos oraciones; y en una oración afirmativa un interrogativo puede significar «algo», «en algún sitio» o «alguien».",
+   "pattern": [
+    "interrogativo + 都 / 也 + (不 / 没) + V",
+    "…interrogativo…, 就…interrogativo…",
+    "V + 点儿 + 什么 / 在哪儿 + V"
+   ],
+   "body": [
+    "Un interrogativo no siempre hace una pregunta. Delante de 都 o 也 significa «cualquier» o «todo», y con 不 o 没 significa «nada», «nadie» o «ningún sitio»: 他什么都不想吃, 谁都知道这件事, 周末我哪儿也没去, 怎么走都可以. El interrogativo va delante de 都 o 也, antes del verbo.",
+    "El mismo interrogativo puede aparecer en dos oraciones unidas por 就, y los dos se refieren a lo mismo: 你想吃什么就吃什么 («come lo que quieras»). Es parecido al español «lo que quieras», «donde quieras». En una oración afirmativa un interrogativo también puede designar algo, algún sitio o alguien sin nombrarlo: 吃点儿什么吧, 我好像在哪儿见过他.",
+    "El ejemplo de contraste es una pregunta normal: 你周末去哪儿了？ Aquí 哪儿 pregunta por un lugar y espera respuesta. Con 都 o 也, en la estructura doble o en una afirmación, el interrogativo no pregunta nada. Error frecuente: dejar el interrogativo detrás del verbo (我都不想吃什么); di 我什么都不想吃."
+   ],
+   "examples": [
+    {
+     "id": "hsk3-question-words-indefinite-1",
+     "translation": "No quiere comer nada."
+    },
+    {
+     "id": "hsk3-question-words-indefinite-2",
+     "translation": "El fin de semana no fui a ningún sitio."
+    },
+    {
+     "id": "hsk3-question-words-indefinite-3",
+     "translation": "Todo el mundo sabe esto."
+    },
+    {
+     "id": "hsk3-question-words-indefinite-4",
+     "translation": "Come lo que te apetezca."
+    },
+    {
+     "id": "hsk3-question-words-indefinite-5",
+     "translation": "Para ir a la estación, cualquier camino vale."
+    },
+    {
+     "id": "hsk3-question-words-indefinite-6",
+     "translation": "Creo que lo he visto en algún sitio."
+    },
+    {
+     "id": "hsk3-question-words-indefinite-7",
+     "translation": "Si tienes hambre, come algo."
+    },
+    {
+     "id": "hsk3-question-words-indefinite-8",
+     "translation": "¿Adónde fuiste el fin de semana?"
+    }
+   ]
+  },
+  {
+   "id": "hsk3-bieren-zanmen",
+   "title": "别人 («los demás») y 咱们 («nosotros», incluyéndote a ti)",
+   "summary": "别人 significa «los demás, otras personas» y funciona solo como pronombre; 咱们 significa «nosotros» e incluye siempre a la persona con la que hablas.",
+   "pattern": [
+    "别人 (+ 的 + S)",
+    "V + 别人",
+    "咱们 + V (+ 吧)"
+   ],
+   "body": [
+    "别人 (biéren) significa «los demás, otras personas», cualquiera menos la persona de la que se habla. Funciona como un pronombre: de sujeto (别人都走了), de complemento (他总是想着别人) y delante de 的 (别人的东西). 咱们 (zánmen) significa «nosotros» e incluye siempre al oyente; es frecuente en el chino hablado del norte: 咱们一起去吃饭吧, 咱们班.",
+    "El ejemplo de contraste usa 我们 (nivel 1): 老师，我们先走了，您慢慢吃. Los que hablan se van y el profesor se queda, así que el oyente no está incluido y 咱们 es incorrecto; 我们 puede incluir o excluir al oyente, igual que el «nosotros» español.",
+    "Error frecuente: usar 别的 solo para personas (别的都走了 en el sentido de «los demás se fueron»). 别的 necesita un sustantivo o significa «otras cosas»; para personas di 别人 o 别的人."
+   ],
+   "examples": [
+    {
+     "id": "hsk3-bieren-zanmen-1",
+     "translation": "Esto es de otra persona; no puedes cogerlo."
+    },
+    {
+     "id": "hsk3-bieren-zanmen-2",
+     "translation": "Vamos a comer juntos."
+    },
+    {
+     "id": "hsk3-bieren-zanmen-3",
+     "translation": "Los demás se han ido todos; solo queda él."
+    },
+    {
+     "id": "hsk3-bieren-zanmen-4",
+     "translation": "Los compañeros de nuestra clase son todos muy simpáticos."
+    },
+    {
+     "id": "hsk3-bieren-zanmen-5",
+     "translation": "Deberías escuchar más la opinión de los demás."
+    },
+    {
+     "id": "hsk3-bieren-zanmen-6",
+     "translation": "Profesor, nosotros nos vamos ya; usted siga comiendo con calma."
+    }
+   ]
+  },
+  {
+   "id": "hsk3-biede-qita",
+   "title": "别的 y 其他: otras cosas, otras personas",
+   "summary": "别的 y 其他 significan los dos «otro»; 别的 puede ir solo con el sentido de «otras cosas», y 其他 suele significar «los demás» de un grupo conocido.",
+   "pattern": [
+    "别的 + S / 别的 (solo)",
+    "其他 + S / 其他的",
+    "除了 A，其他 + S + 都…"
+   ],
+   "body": [
+    "别的 (bié de) significa «otro». Va delante de un sustantivo (别的颜色) o solo, con el sentido de «otras cosas» (你还想要别的吗？). 其他 (qítā) también significa «otro» y suele referirse al resto de un grupo conocido, como «los demás»: 其他同学都回家了, 除了小王，其他人都来了. Cuando va solo lleva 的: 其他的都没买.",
+    "El ejemplo de contraste usa 别人 (fila 7): 我没有把这件事告诉别人. Para «otras personas», el pronombre es 别人; 别的 y 其他 necesitan un sustantivo como 人 para referirse a personas.",
+    "Error frecuente: poner 别人 delante de un sustantivo como si significara «otro» (别人颜色). Usa 别的颜色 o 其他颜色."
+   ],
+   "examples": [
+    {
+     "id": "hsk3-biede-qita-1",
+     "translation": "¿Quieres algo más?"
+    },
+    {
+     "id": "hsk3-biede-qita-2",
+     "translation": "No me gusta este color; ¿tienen otro color?"
+    },
+    {
+     "id": "hsk3-biede-qita-3",
+     "translation": "Los demás compañeros se han ido todos a casa."
+    },
+    {
+     "id": "hsk3-biede-qita-4",
+     "translation": "Han venido todos menos Xiao Wang."
+    },
+    {
+     "id": "hsk3-biede-qita-5",
+     "translation": "Solo compré fruta; nada más."
+    },
+    {
+     "id": "hsk3-biede-qita-6",
+     "translation": "No le conté esto a nadie más."
+    }
+   ]
+  },
+  {
+   "id": "hsk3-measure-words-objects",
+   "title": "Clasificadores para objetos, lugares, vehículos y lo dicho: 把 双 张 种 层 封 页 辆 节 所 班 段 头 句",
+   "summary": "Cada clasificador va entre un número o 这/那 y un sustantivo, y corresponde a un tipo de cosa: 把 para objetos con mango, 张 para cosas planas, 辆 para vehículos, 句 para frases.",
+   "pattern": [
+    "número / 这 / 那 + clasificador + S",
+    "一把雨伞, 两张票, 几辆车, 一句话"
+   ],
+   "body": [
+    "En chino, entre el número y el sustantivo va siempre un clasificador (量词), algo parecido a lo que hace el español en «una hoja de papel» o «un vaso de agua», pero obligatorio con casi todos los sustantivos. 把 (bǎ) es para cosas que se cogen por un mango: 一把雨伞, 一把椅子. 双 (shuāng) es un par: 一双鞋, 一双筷子. 张 (zhāng) es para cosas planas: 一张票, 一张纸, 一张桌子. 种 (zhǒng) es un tipo o clase: 这种楼. 层 (céng) es una planta o una capa: 六层. 封 (fēng) es para cartas y 页 (yè) para páginas: 一封三页的信. 辆 (liàng) es para vehículos: 几辆车.",
+    "节 (jié) cuenta horas de clase: 这节课. 所 (suǒ) es para escuelas y hospitales: 那所大学. 班 (bān) cuenta los servicios programados de un autobús, un tren o un avión: 下一班车. 段 (duàn) es un tramo o un fragmento: 这段路, 这段话. 头 (tóu) es para animales grandes: 一头牛. 句 (jù) cuenta frases: 一句话.",
+    "El ejemplo de contraste usa 位 (nivel 2), el clasificador cortés para personas: 一位新同学. En esa misma oración 班 es un sustantivo («grupo, clase de alumnos»), no el clasificador de los servicios de autobús. Error frecuente: usar 个 o un clasificador equivocado con vehículos y animales (一个车, 一张牛); di 一辆车, 一头牛."
+   ],
+   "examples": [
+    {
+     "id": "hsk3-measure-words-objects-1",
+     "translation": "Está lloviendo; llévate un paraguas."
+    },
+    {
+     "id": "hsk3-measure-words-objects-2",
+     "translation": "He comprado dos billetes para el próximo autobús."
+    },
+    {
+     "id": "hsk3-measure-words-objects-3",
+     "translation": "Este tipo de edificio suele tener seis plantas."
+    },
+    {
+     "id": "hsk3-measure-words-objects-4",
+     "translation": "La primera clase empieza a las ocho."
+    },
+    {
+     "id": "hsk3-measure-words-objects-5",
+     "translation": "Esta carta tiene tres páginas; la ha enviado aquella universidad."
+    },
+    {
+     "id": "hsk3-measure-words-objects-6",
+     "translation": "Había una vaca en la carretera y todos los coches que venían detrás se pararon."
+    },
+    {
+     "id": "hsk3-measure-words-objects-7",
+     "translation": "En este fragmento hay una frase que no entiendo."
+    },
+    {
+     "id": "hsk3-measure-words-objects-8",
+     "translation": "En nuestra clase hay un compañero nuevo."
+    }
+   ]
+  },
+  {
+   "id": "hsk3-measure-words-units",
+   "title": "Unidades y clasificadores prestados: 公斤 斤 角 毛 刻 米, 碗 盘",
+   "summary": "公斤 y 斤 sirven para pesar, 角 y 毛 cuentan décimas de yuan, 刻 es un cuarto de hora, 米 es un metro, y 碗 y 盘 toman un cuenco y un plato como clasificadores.",
+   "pattern": [
+    "número + 公斤 / 斤 / 米 (+ S)",
+    "…块 / 元 + número + 毛 / 角",
+    "número + 碗 / 盘 + S"
+   ],
+   "body": [
+    "公斤 (gōngjīn) es un kilogramo y 斤 (jīn) es medio kilo, la unidad habitual en los mercados chinos: 两斤苹果. 米 (mǐ) es un metro; la estatura se dice 一米八 («un metro ochenta»). 刻 (kè) es un cuarto de hora: 三点一刻 (las tres y cuarto), 三点三刻 (las cuatro menos cuarto).",
+    "El dinero: 1 元 = 10 角 = 100 分. En la lengua hablada 块 sustituye a 元 y 毛 sustituye a 角: 三块五毛 al hablar, 三元五角 por escrito. Los clasificadores prestados usan un recipiente, como en español «un plato de…»: 一碗米饭, 一盘饺子.",
+    "El ejemplo de contraste usa 分钟 (nivel 1): 二十分钟. 分 cuenta minutos y va con cualquier número; 刻 solo cuenta cuartos, así que se dice 一刻 o 三刻, nunca 二十刻. Error frecuente: mezclar las palabras habladas y escritas del dinero (三元五毛). Usa 块 con 毛 y 元 con 角."
+   ],
+   "examples": [
+    {
+     "id": "hsk3-measure-words-units-1",
+     "translation": "Quiero comprar un kilo de manzanas."
+    },
+    {
+     "id": "hsk3-measure-words-units-2",
+     "translation": "Esta maleta pesa veinte kilos."
+    },
+    {
+     "id": "hsk3-measure-words-units-3",
+     "translation": "Un pan cuesta tres yuanes con cincuenta."
+    },
+    {
+     "id": "hsk3-measure-words-units-4",
+     "translation": "Este billete cuesta 3,50 yuanes."
+    },
+    {
+     "id": "hsk3-measure-words-units-5",
+     "translation": "Son las tres y cuarto."
+    },
+    {
+     "id": "hsk3-measure-words-units-6",
+     "translation": "Mide un metro ochenta."
+    },
+    {
+     "id": "hsk3-measure-words-units-7",
+     "translation": "Se comió un cuenco de arroz y un plato de jiaozi."
+    },
+    {
+     "id": "hsk3-measure-words-units-8",
+     "translation": "Te he esperado veinte minutos."
+    }
+   ]
+  },
+  {
+   "id": "hsk3-verbal-measures",
+   "title": "Clasificadores de acción: 口, 回, 遍 y 声",
+   "summary": "Detrás de un verbo, 口 cuenta bocados o sorbos, 回 cuenta veces, 遍 cuenta pasadas completas de principio a fin y 声 cuenta sonidos o palabras breves.",
+   "pattern": [
+    "V + (了) + número + 口 / 回 / 遍 / 声 (+ O)",
+    "V + pronombre + 一声"
+   ],
+   "body": [
+    "Un clasificador verbal cuenta cuántas veces ocurre una acción. 口 (kǒu) cuenta bocados o sorbos: 喝了一口茶, 尝了一口. 回 (huí) es una palabra oral para «veces», como 次: 我去过两回. 遍 (biàn) cuenta una pasada completa de principio a fin: 读三遍, 看了两遍. 声 (shēng) cuenta un sonido o una palabra breve: 笑了一声, 跟我说一声 («avísame»).",
+    "El número y el clasificador van detrás del verbo (y de 了 o 过). Un complemento que es sustantivo suele ir detrás de ellos (喝了一口茶), pero un pronombre va delante: 叫了我一声.",
+    "El ejemplo de contraste usa 次 (nivel 2): 游三次泳. 次 cuenta simplemente las veces que algo ocurre; 遍 añade la idea de hacer la cosa entera de principio a fin, así que 游三遍泳 es incorrecto. Error frecuente: usar 遍 para ir a un sitio (去过两遍上海); di 两次 o 两回."
+   ],
+   "examples": [
+    {
+     "id": "hsk3-verbal-measures-1",
+     "translation": "Tomó un sorbo de té."
+    },
+    {
+     "id": "hsk3-verbal-measures-2",
+     "translation": "El profesor nos hizo leer el texto tres veces."
+    },
+    {
+     "id": "hsk3-verbal-measures-3",
+     "translation": "He ido dos veces a ese restaurante."
+    },
+    {
+     "id": "hsk3-verbal-measures-4",
+     "translation": "Avísame cuando llegues a casa."
+    },
+    {
+     "id": "hsk3-verbal-measures-5",
+     "translation": "Ella soltó una risa y no dijo nada."
+    },
+    {
+     "id": "hsk3-verbal-measures-6",
+     "translation": "Lo probé y picaba demasiado."
+    },
+    {
+     "id": "hsk3-verbal-measures-7",
+     "translation": "Voy a nadar tres veces por semana."
+    }
+   ]
+  },
+  {
+   "id": "hsk3-measure-reduplication",
+   "title": "Clasificadores duplicados: 个个, 张张 significan «todos y cada uno»",
+   "summary": "Un clasificador duplicado como 个个 o 张张 significa «todos y cada uno»; va delante del verbo, normalmente con 都.",
+   "pattern": [
+    "S + clasificador duplicado + 都 + predicado",
+    "个个 / 张张 / 本本 / 样样 / 天天"
+   ],
+   "body": [
+    "Al duplicar un clasificador se obtiene el significado de «todos y cada uno»: 同学个个都很努力, 照片张张都很好看. Lo mismo ocurre con otros clasificadores: 本本 («todos los libros»), 样样 («todas las clases de cosas»), 件件 («todas las piezas, todos los asuntos»). Las palabras de tiempo se duplican igual: 天天 («todos los días»). El clasificador duplicado va detrás de lo que cuenta y delante del verbo, y suele ir con 都.",
+    "El ejemplo de contraste usa 每 (nivel 2): 每个人都有自己的爱好. 每 necesita un clasificador detrás y va delante del sustantivo; el clasificador duplicado sustituye a 每 + clasificador y va detrás del sustantivo.",
+    "Error frecuente: poner el clasificador duplicado detrás del verbo (我喜欢张张照片). Di 这些照片我张张都喜欢 o 每张照片我都喜欢."
+   ],
+   "examples": [
+    {
+     "id": "hsk3-measure-reduplication-1",
+     "translation": "Todos los compañeros de nuestra clase se esfuerzan mucho."
+    },
+    {
+     "id": "hsk3-measure-reduplication-2",
+     "translation": "Todas estas fotos, sin excepción, son preciosas."
+    },
+    {
+     "id": "hsk3-measure-reduplication-3",
+     "translation": "Todos los platos que hace él están buenísimos."
+    },
+    {
+     "id": "hsk3-measure-reduplication-4",
+     "translation": "Todos los libros de la estantería son nuevos."
+    },
+    {
+     "id": "hsk3-measure-reduplication-5",
+     "translation": "Sale a correr todas las mañanas."
+    },
+    {
+     "id": "hsk3-measure-reduplication-6",
+     "translation": "Cada persona tiene sus propias aficiones."
+    }
+   ]
+  },
+  {
+   "id": "hsk3-degree-adverbs-comparative",
+   "title": "Adverbios de grado que comparan: 比较, 更, 还 y 越",
+   "summary": "比较 significa «bastante» o «relativamente», 更 significa «aún más», 还 significa «aún más» en una oración con 比 o «pasable» delante de 不错, y 越……越 significa «cuanto más…, más…».",
+   "pattern": [
+    "A + 比较 / 更 + Adj / V",
+    "A + 比 B + 还 + Adj；A + 还 + 不错 / 可以",
+    "A + 越 + V + 越 + Adj"
+   ],
+   "body": [
+    "比较 (bǐjiào) da un grado moderado, «bastante» o «relativamente»: 今天比较冷. 更 (gèng) significa «aún más» e implica una comparación con algo ya mencionado: 我喜欢春天，更喜欢秋天. 还 (hái) como adverbio de grado tiene dos usos: en una oración con 比 significa «todavía más», a menudo con sorpresa (今天比昨天还热); delante de 不错 o 可以 significa «pasable, no está mal» (这个饭馆的菜还不错).",
+    "越 (yuè) se usa dos veces: 越 + verbo + 越 + adjetivo dice que una cosa aumenta a la vez que otra, como el español «cuanto más…, más…»: 他的汉语越说越好. La expresión fija 越来越 («cada vez más») se estudia con las expresiones fijas.",
+    "El ejemplo de contraste usa 最 (nivel 2): 他跑得最快. 最 elige al primero de un grupo, como el superlativo español «el más»; 更 y 还 comparan con una sola cosa. Error frecuente: poner 很 o 非常 en una oración con 比 (今天比昨天很热). Detrás de 比 usa 更 o 还, o nada."
+   ],
+   "examples": [
+    {
+     "id": "hsk3-degree-adverbs-comparative-1",
+     "translation": "Hoy hace bastante frío; abrígate más."
+    },
+    {
+     "id": "hsk3-degree-adverbs-comparative-2",
+     "translation": "Me gusta la primavera, y el otoño todavía más."
+    },
+    {
+     "id": "hsk3-degree-adverbs-comparative-3",
+     "translation": "La comida de este restaurante no está mal."
+    },
+    {
+     "id": "hsk3-degree-adverbs-comparative-4",
+     "translation": "Hoy hace todavía más calor que ayer."
+    },
+    {
+     "id": "hsk3-degree-adverbs-comparative-5",
+     "translation": "Cuanto más habla chino, mejor lo habla."
+    },
+    {
+     "id": "hsk3-degree-adverbs-comparative-6",
+     "translation": "De los tres, él es el que corre más rápido."
+    }
+   ]
+  },
+  {
+   "id": "hsk3-degree-adverbs-intensity",
+   "title": "Adverbios de grado de intensidad: 特别, 挺, 有些 y 极",
+   "summary": "特别 significa «especialmente» o «muy», 挺 es un «bastante» coloquial, 有些 significa «un poco» (normalmente de algo no deseado) y 极 significa «extremadamente», delante de un adjetivo o en Adj + 极了.",
+   "pattern": [
+    "A + 特别 / 挺 / 有些 / 极 + Adj / V",
+    "A + 挺 + Adj + 的",
+    "Adj + 极了；…，特别是 + S"
+   ],
+   "body": [
+    "特别 (tèbié) significa «muy» o «especialmente»: 他对我们特别好. 特别是 + sustantivo destaca a un miembro de un grupo, como «sobre todo»: 我喜欢水果，特别是苹果. 挺 (tǐng) es coloquial y significa «bastante»; a menudo lleva 的 al final: 这本书挺有意思的.",
+    "有些 (yǒuxiē) como adverbio significa «un poco», igual que 有点儿, normalmente para algo no deseado: 我有些担心他. 极 (jí) significa «extremadamente». Delante de un adjetivo es formal (这一点极重要); detrás de un adjetivo, 极了 es coloquial y enfático, parecido a los superlativos en -ísimo: 好极了.",
+    "El ejemplo de contraste usa 有些 como pronombre (nivel 1), con el sentido de «algunos»: 有些人不喜欢吃辣的. Delante de un sustantivo 有些 significa «algunos»; delante de un adjetivo o un verbo significa «un poco». Error frecuente: poner 了 detrás de 极 + adjetivo (极好了). Di 极好 o 好极了."
+   ],
+   "examples": [
+    {
+     "id": "hsk3-degree-adverbs-intensity-1",
+     "translation": "Me gusta la fruta, sobre todo las manzanas."
+    },
+    {
+     "id": "hsk3-degree-adverbs-intensity-2",
+     "translation": "Es especialmente bueno con nosotros."
+    },
+    {
+     "id": "hsk3-degree-adverbs-intensity-3",
+     "translation": "Este libro es bastante interesante."
+    },
+    {
+     "id": "hsk3-degree-adverbs-intensity-4",
+     "translation": "Estoy un poco preocupado por él."
+    },
+    {
+     "id": "hsk3-degree-adverbs-intensity-5",
+     "translation": "¡Tu idea es buenísima!"
+    },
+    {
+     "id": "hsk3-degree-adverbs-intensity-6",
+     "translation": "Este punto es sumamente importante."
+    },
+    {
+     "id": "hsk3-degree-adverbs-intensity-7",
+     "translation": "A algunas personas no les gusta la comida picante."
+    }
+   ]
+  },
+  {
+   "id": "hsk3-scope-adverbs",
+   "title": "Adverbios de alcance: 就 («solo»), 一块儿, 一共, 只, 到处 y 只是",
+   "summary": "就 y 只 limitan a «solo», 只是 significa «simplemente», 一共 suma un total, 一块儿 significa «juntos» y 到处 significa «por todas partes».",
+   "pattern": [
+    "就 + S / pronombre / número；A + 只 + V",
+    "A + 一共 + número / 多少",
+    "A + 一块儿 + V；到处 + 都 + …"
+   ],
+   "body": [
+    "就 (jiù) puede significar «solo» y va delante de un sustantivo, un pronombre o un número: 今天就我一个人在家. 只 (zhǐ) significa «solo» y va delante del verbo: 我只有一百块钱. 只是 (zhǐshì) significa «simplemente, solo»: 我只是问问. Entre dos oraciones, 只是 también puede significar «lo que pasa es que», un «pero» suave.",
+    "一共 (yígòng) significa «en total» y va con un número o con 多少: 这些东西一共多少钱？ 一块儿 (yíkuàir) es una palabra coloquial para «juntos», como 一起: 咱们一块儿去爬山吧. 到处 (dàochù) significa «por todas partes» y suele ir con 都: 到处都是花.",
+    "El ejemplo de contraste usa 都 (nivel 1): 这些菜我都喜欢吃. 都 se refiere a cada una de las cosas mencionadas antes; 一共 suma las cosas hasta un número, así que necesita detrás un número o 多少. Error frecuente: poner 只 delante del sujeto (只我知道), como haríamos en español con «solo yo lo sé». Di 只有我知道 o 就我知道."
+   ],
+   "examples": [
+    {
+     "id": "hsk3-scope-adverbs-1",
+     "translation": "Hoy solo estoy yo en casa."
+    },
+    {
+     "id": "hsk3-scope-adverbs-2",
+     "translation": "Vamos juntos de excursión a la montaña."
+    },
+    {
+     "id": "hsk3-scope-adverbs-3",
+     "translation": "¿Cuánto cuesta todo esto en total?"
+    },
+    {
+     "id": "hsk3-scope-adverbs-4",
+     "translation": "Solo tengo cien yuanes."
+    },
+    {
+     "id": "hsk3-scope-adverbs-5",
+     "translation": "Ha llegado la primavera y hay flores por todas partes."
+    },
+    {
+     "id": "hsk3-scope-adverbs-6",
+     "translation": "Solo estoy preguntando; no quiero comprarlo."
+    },
+    {
+     "id": "hsk3-scope-adverbs-7",
+     "translation": "Me gustan todos estos platos."
+    }
+   ]
+  },
+  {
+   "id": "hsk3-time-adverbs",
+   "title": "Adverbios de tiempo: 才, 马上, 先, 一会儿, 刚, 刚刚 y 一直",
+   "summary": "才 dice que algo ocurre más tarde de lo esperado, 马上 «enseguida», 先 «primero», 一会儿 «dentro de un momento», 刚 y 刚刚 «hace un momento» y 一直 «todo el tiempo».",
+   "pattern": [
+    "A + tiempo + 才 + V",
+    "A + 马上 / 一会儿 + (就) + V",
+    "A + 刚 / 刚刚 / 一直 / 先 + V"
+   ],
+   "body": [
+    "才 (cái) detrás de una expresión de tiempo dice que la acción ocurrió más tarde de lo esperado, como «no… hasta»: 他七点半才到. 马上 (mǎshàng) significa «enseguida», a menudo con 就 o 就要: 电影马上就要开始了. 先 (xiān) significa «primero»: 你先坐一下. 一会儿 (yíhuìr) delante de un verbo significa «dentro de un momento»: 我一会儿就来; detrás de un verbo significa «un rato».",
+    "刚 (gāng) y 刚刚 (gānggāng) significan «hace muy poco», como el español «acabar de»: 我刚到家. 刚 es un adverbio y va siempre detrás del sujeto; 刚刚 también puede ser una palabra de tiempo e ir delante del sujeto: 刚刚你去哪儿了？ 一直 (yìzhí) significa «sin parar, todo el tiempo»: 雨一直下了三天.",
+    "El ejemplo de contraste usa 已经 (nivel 2): 我们已经认识很多年了. 已经 («ya») dice que se ha llegado a un punto, aunque sea hace mucho; 刚 dice que algo pasó hace solo un momento, así que no puede ir con 很多年. Error frecuente: terminar una oración con 刚 con 了 (我刚到家了). Di 我刚到家."
+   ],
+   "examples": [
+    {
+     "id": "hsk3-time-adverbs-1",
+     "translation": "La película empezaba a las siete, pero él no llegó hasta las siete y media."
+    },
+    {
+     "id": "hsk3-time-adverbs-2",
+     "translation": "La película está a punto de empezar."
+    },
+    {
+     "id": "hsk3-time-adverbs-3",
+     "translation": "Siéntate primero; voy a servir el té."
+    },
+    {
+     "id": "hsk3-time-adverbs-4",
+     "translation": "Espera un momento; enseguida voy."
+    },
+    {
+     "id": "hsk3-time-adverbs-5",
+     "translation": "Acababa de llegar a casa cuando me llamaste."
+    },
+    {
+     "id": "hsk3-time-adverbs-6",
+     "translation": "¿Adónde has ido hace un momento?"
+    },
+    {
+     "id": "hsk3-time-adverbs-7",
+     "translation": "Estuvo lloviendo sin parar durante tres días."
+    },
+    {
+     "id": "hsk3-time-adverbs-8",
+     "translation": "Ya hace muchos años que nos conocemos."
+    }
+   ]
+  },
+  {
+   "id": "hsk3-frequency-adverbs",
+   "title": "Adverbios de frecuencia: 总, 总是, 常常 y 又",
+   "summary": "总 y 总是 significan «siempre», 常常 significa «a menudo» y 又 significa «otra vez» para algo que ya ha ocurrido o que vuelve con regularidad.",
+   "pattern": [
+    "A + 总 / 总是 / 常常 + V",
+    "A + 又 + V + 了",
+    "又 + 是 + tiempo + 了"
+   ],
+   "body": [
+    "总 (zǒng) y 总是 (zǒngshì) significan «siempre, cada vez»: 他总是忘带钥匙, 周末他总在家看书. 总 es más corto y más coloquial. 常常 (chángcháng) significa «a menudo», menos que «siempre»: 我常常跟朋友一起去游泳. Su negación es 不常.",
+    "又 (yòu) significa «otra vez» para algo que ya ha ocurrido, normalmente con 了: 他昨天又迟到了. También se usa para algo que vuelve con regularidad: 明天又是星期一了.",
+    "El ejemplo de contraste usa 再 (nivel 1): 我想再看一遍. 再 es «otra vez» para algo que todavía no ha ocurrido; 又, para algo que ya ha ocurrido. En español «otra vez» o «volver a» sirven para los dos casos, pero el chino los distingue. Error frecuente: usar 又 para un deseo futuro (我想又看一遍) o 再 para un hecho pasado (他昨天再迟到了)."
+   ],
+   "examples": [
+    {
+     "id": "hsk3-frequency-adverbs-1",
+     "translation": "Siempre se olvida las llaves."
+    },
+    {
+     "id": "hsk3-frequency-adverbs-2",
+     "translation": "Ayer volvió a llegar tarde."
+    },
+    {
+     "id": "hsk3-frequency-adverbs-3",
+     "translation": "Los fines de semana siempre está en casa leyendo."
+    },
+    {
+     "id": "hsk3-frequency-adverbs-4",
+     "translation": "A menudo voy a nadar con mis amigos."
+    },
+    {
+     "id": "hsk3-frequency-adverbs-5",
+     "translation": "Mañana ya es lunes otra vez."
+    },
+    {
+     "id": "hsk3-frequency-adverbs-6",
+     "translation": "Esta película es muy buena; quiero volver a verla."
+    }
+   ]
+  },
+  {
+   "id": "hsk3-yibian",
+   "title": "一边……一边……: hacer dos cosas a la vez",
+   "summary": "一边 delante de cada uno de dos verbos dice que dos acciones ocurren al mismo tiempo, normalmente realizadas por la misma persona.",
+   "pattern": [
+    "A + 一边 + V1 (+ O)，一边 + V2 (+ O)",
+    "A + 边 + V1 + 边 + V2"
+   ],
+   "body": [
+    "一边 (yìbiān) se usa en pareja: 一边 + verbo, 一边 + verbo. Dice que un mismo sujeto realiza dos acciones a la vez, como el español «mientras»: 他一边听音乐，一边写作业. Los dos verbos tienen que ser acciones que duran un tiempo, como 听, 看, 走, 唱, 聊. Con verbos de una sílaba y sin complemento, en la lengua hablada se suele acortar a 边走边聊.",
+    "El ejemplo de contraste usa 着 (nivel 2) entre dos verbos: 孩子们唱着歌回家了. Con V1 + 着 + V2, la primera acción es solo la manera de hacer la principal, como un gerundio español («volvieron a casa cantando»); con 一边……一边…… las dos acciones tienen el mismo peso.",
+    "Error frecuente: usar 一边 con una acción que termina en un instante (一边到, 一边开门). Las dos acciones tienen que durar un tiempo; normalmente las hace la misma persona, aunque también puede haber dos sujetos (老师一边说，我们一边写)."
+   ],
+   "examples": [
+    {
+     "id": "hsk3-yibian-1",
+     "translation": "Escucha música mientras hace los deberes."
+    },
+    {
+     "id": "hsk3-yibian-2",
+     "translation": "Vamos charlando mientras caminamos."
+    },
+    {
+     "id": "hsk3-yibian-3",
+     "translation": "Mamá canta mientras cocina."
+    },
+    {
+     "id": "hsk3-yibian-4",
+     "translation": "No mires el móvil mientras comes."
+    },
+    {
+     "id": "hsk3-yibian-5",
+     "translation": "Hablaba por teléfono mientras conducía; es demasiado peligroso."
+    },
+    {
+     "id": "hsk3-yibian-6",
+     "translation": "Los niños volvieron a casa cantando."
+    }
+   ]
+  },
+  {
+   "id": "hsk3-modal-adverbs",
+   "title": "Adverbios de probabilidad y necesidad: 大概, 必须, 差不多, 一定, 好像, 几乎",
+   "summary": "大概 significa «probablemente», 必须 «tener que», 差不多 «más o menos igual» o «casi», 一定 «seguro», 好像 «parece que» y 几乎 «casi».",
+   "pattern": [
+    "A + 大概 / 好像 / 一定 + V",
+    "A + 必须 + V",
+    "A + 差不多；A + 几乎 + 没 / 每…"
+   ],
+   "body": [
+    "大概 (dàgài) significa «probablemente»: 他大概已经到家了. 好像 (hǎoxiàng) significa «parece que»: 外面好像下雨了. 一定 (yídìng) significa «seguro, sin falta»; con un plan de la persona es una promesa (我一定来), y con una suposición significa «deber de» (他一定很累了). 必须 (bìxū) significa «tener que, deber»: 开车的时候必须小心. Su negación es 不用 o 不必, nunca 不必须.",
+    "差不多 (chàbuduō) como predicado significa «más o menos igual»: 颜色差不多; delante de un verbo significa «casi»: 饭差不多做好了. 几乎 (jīhū) significa «casi» y suele ir con 没 o 每: 他几乎没吃东西.",
+    "El ejemplo de contraste usa 可能 (nivel 2): 明天可能会下雨. 可能 dice que algo puede ocurrir; 必须 dice que tiene que ocurrir, y 几乎 dice que casi ocurrió. Error frecuente: usar 差不多 o 几乎 para hacer una suposición sobre el futuro (我差不多明天来). Usa 大概 o 可能."
+   ],
+   "examples": [
+    {
+     "id": "hsk3-modal-adverbs-1",
+     "translation": "Probablemente ya ha llegado a casa."
+    },
+    {
+     "id": "hsk3-modal-adverbs-2",
+     "translation": "Cuando conduces, tienes que tener cuidado."
+    },
+    {
+     "id": "hsk3-modal-adverbs-3",
+     "translation": "Estas dos prendas son más o menos del mismo color."
+    },
+    {
+     "id": "hsk3-modal-adverbs-4",
+     "translation": "Tranquilo, vendré seguro."
+    },
+    {
+     "id": "hsk3-modal-adverbs-5",
+     "translation": "Parece que está lloviendo fuera."
+    },
+    {
+     "id": "hsk3-modal-adverbs-6",
+     "translation": "Casi no ha comido nada."
+    },
+    {
+     "id": "hsk3-modal-adverbs-7",
+     "translation": "Puede que mañana llueva."
+    }
+   ]
+  },
+  {
+   "id": "hsk3-mood-adverbs",
+   "title": "Adverbios de actitud: 当然, 其实, 终于, y 才 y 就 enfáticos",
+   "summary": "当然 significa «por supuesto», 其实 «en realidad», 终于 «por fin»; 才 puede significar «solo» (una cantidad pequeña) o reforzar una negación tajante, y 就 puede subrayar que algo es exactamente así.",
+   "pattern": [
+    "A + 当然 / 其实 / 终于 + V",
+    "才 + número；A + 才 + 不 + V + 呢；这才是…",
+    "A + 就 + 在 / 是…"
+   ],
+   "body": [
+    "当然 (dāngrán) significa «por supuesto»: 你当然要帮他. 其实 (qíshí) significa «en realidad, de hecho», y corrige lo que la gente cree: 其实他是日本人. 终于 (zhōngyú) significa «por fin», tras una larga espera: 车终于来了.",
+    "才 (cái) tiene dos usos de actitud. Delante de un número significa «solo», una cantidad pequeña: 现在才七点. En 才不……呢 o en 这才是 refuerza con fuerza la opinión de quien habla: 我才不相信他的话呢, 这才是真正的朋友. 就 (jiù) puede subrayar que algo es exactamente así o está muy cerca, como «justo»: 我家就在学校旁边.",
+    "El ejemplo de contraste usa 就 como enlace entre oraciones (nivel 2): 你不去，我就一个人去. Ese 就 significa «entonces, en ese caso»; el 就 de actitud subraya un hecho. Error frecuente: usar 终于 para algo que llegó rápido. 终于 necesita antes una espera o un esfuerzo."
+   ],
+   "examples": [
+    {
+     "id": "hsk3-mood-adverbs-1",
+     "translation": "Es tu amigo; claro que tienes que ayudarlo."
+    },
+    {
+     "id": "hsk3-mood-adverbs-2",
+     "translation": "Todos creían que era chino, pero en realidad es japonés."
+    },
+    {
+     "id": "hsk3-mood-adverbs-3",
+     "translation": "Después de una hora de espera, por fin llegó el autobús."
+    },
+    {
+     "id": "hsk3-mood-adverbs-4",
+     "translation": "Solo son las siete; duerme un rato más."
+    },
+    {
+     "id": "hsk3-mood-adverbs-5",
+     "translation": "¡Yo no me creo nada de lo que dice!"
+    },
+    {
+     "id": "hsk3-mood-adverbs-6",
+     "translation": "Eso sí que es un amigo de verdad."
+    },
+    {
+     "id": "hsk3-mood-adverbs-7",
+     "translation": "Mi casa está justo al lado del colegio."
+    },
+    {
+     "id": "hsk3-mood-adverbs-8",
+     "translation": "Si tú no vas, iré yo solo."
+    }
+   ]
+  },
+  {
+   "id": "hsk3-bubi-buyong",
+   "title": "不用 y 不必: no hace falta",
+   "summary": "不用 y 不必 dicen los dos que no hace falta hacer algo; 不用 es coloquial, 不必 un poco más formal, y los dos son la negación de 必须, 得 y 要.",
+   "pattern": [
+    "A + 不用 / 不必 + V",
+    "不用了 / 不必了"
+   ],
+   "body": [
+    "不用 (búyòng) y 不必 (búbì) dicen que algo no es necesario: 你不用担心, 大家不必等我. 不用 es la forma coloquial de todos los días; 不必 es algo más formal. Cualquiera de los dos puede ir solo con 了 para rechazar un ofrecimiento con cortesía: 不用了，谢谢.",
+    "Son la negación de 必须 («tener que»), 得 (děi, «tener que») y 要 («hacer falta»): 明天不用上班. La negación de 必须 nunca es 不必须. Fíjate en que en español pasa algo parecido: lo contrario de «tienes que ir» no es una prohibición, sino «no hace falta que vayas».",
+    "El ejemplo de contraste usa 别 (nivel 2): 你别忘了带钥匙. 别 prohíbe o advierte («no hagas…»); 不用 y 不必 solo dicen que no hace falta, y a nadie le hace falta olvidarse de algo, así que 你不用忘了 no tiene sentido. Error frecuente: decir 不必须 para «no hace falta»."
+   ],
+   "examples": [
+    {
+     "id": "hsk3-bubi-buyong-1",
+     "translation": "No te preocupes; puedo ir yo solo."
+    },
+    {
+     "id": "hsk3-bubi-buyong-2",
+     "translation": "No tienes por qué inquietarte por esto."
+    },
+    {
+     "id": "hsk3-bubi-buyong-3",
+     "translation": "No hace falta, gracias."
+    },
+    {
+     "id": "hsk3-bubi-buyong-4",
+     "translation": "No hace falta que me esperéis; empezad a comer."
+    },
+    {
+     "id": "hsk3-bubi-buyong-5",
+     "translation": "Mañana es sábado, así que no hay que ir a trabajar."
+    },
+    {
+     "id": "hsk3-bubi-buyong-6",
+     "translation": "No te olvides de llevarte las llaves."
+    }
+   ]
+  },
+  {
+   "id": "hsk3-wei-xiang-guanyu",
+   "title": "为, 向 y 关于: para alguien, a alguien, sobre algo",
+   "summary": "为 introduce a la persona que se beneficia, 向 a la persona a la que se dirige una acción y 关于 el tema del que trata algo.",
+   "pattern": [
+    "A + 为 + persona + V",
+    "A + 向 + persona + V",
+    "关于 + tema (+ 的 + S)；关于 + tema，…"
+   ],
+   "body": [
+    "为 (wèi) introduce a la persona que se beneficia de una acción, como «para» o «por»: 妈妈为我们做了一桌子菜, 医生为病人看病. 向 (xiàng) introduce a la persona hacia la que se dirige una acción, como «a» o «de»: 你应该向他学习, 他向大家介绍了自己的家乡.",
+    "关于 (guānyú) introduce un tema, como «sobre» o «acerca de». Puede ir delante de 的 y un sustantivo (一个关于长城的故事) o abrir la oración seguido de coma (关于这件事，大家还有什么问题吗？).",
+    "El ejemplo de contraste usa 对 (nivel 1): 老师对学生很热情. 对 indica una actitud hacia alguien; 向 es para una acción dirigida a alguien, 为 para un beneficio y 关于 para un tema. Error frecuente: poner 关于 detrás del sujeto y delante del verbo, como en 我关于这个问题有意见. Pon 关于 al principio de la oración o delante de 的 + sustantivo, o usa 对."
+   ],
+   "examples": [
+    {
+     "id": "hsk3-wei-xiang-guanyu-1",
+     "translation": "Mamá nos preparó una mesa llena de platos."
+    },
+    {
+     "id": "hsk3-wei-xiang-guanyu-2",
+     "translation": "Deberías aprender de él."
+    },
+    {
+     "id": "hsk3-wei-xiang-guanyu-3",
+     "translation": "Les habló a todos de su tierra natal."
+    },
+    {
+     "id": "hsk3-wei-xiang-guanyu-4",
+     "translation": "Nos contó una historia sobre la Gran Muralla."
+    },
+    {
+     "id": "hsk3-wei-xiang-guanyu-5",
+     "translation": "Sobre este asunto, ¿alguien tiene alguna otra pregunta?"
+    },
+    {
+     "id": "hsk3-wei-xiang-guanyu-6",
+     "translation": "El médico atiende a los pacientes."
+    },
+    {
+     "id": "hsk3-wei-xiang-guanyu-7",
+     "translation": "El profesor es muy cariñoso con los alumnos."
+    }
+   ]
+  },
+  {
+   "id": "hsk3-xiang-direction",
+   "title": "向 de dirección: hacia una dirección, un lugar o una persona",
+   "summary": "向 delante de una palabra de dirección o de una persona dice hacia dónde va una acción; en la lengua escrita también puede ir detrás de un verbo de movimiento, como en 飞向.",
+   "pattern": [
+    "向 + 前 / 后 / 左 / 右 / 东… + V",
+    "向 + persona + V (+ 过来 / 过去)",
+    "V + 向 + lugar (lengua escrita)"
+   ],
+   "body": [
+    "向 (xiàng) dice hacia dónde va una acción, como «hacia». Delante de una palabra de dirección funciona igual que 往 (nivel 2): 一直向前走, 向右转, 河水向东流. En la lengua escrita puede ir detrás de un verbo de movimiento de una sílaba: 飞向北京, 走向门口.",
+    "向 también puede llevar a una persona como destino de un movimiento: 他向我走过来. 往 es más natural con un lugar o una palabra de dirección, así que con una persona se dice 往我这儿走; 向 o 朝 llevan directamente a la persona.",
+    "El ejemplo de contraste usa 从 (nivel 2): 我们从这个门进去吧. 从 marca el punto de partida o el camino («desde», «por»); 向 marca la dirección del movimiento. Error frecuente: usar 在 para la dirección (在右转). Di 向右转 o 往右转."
+   ],
+   "examples": [
+    {
+     "id": "hsk3-xiang-direction-1",
+     "translation": "Sigue todo recto y ya estarás."
+    },
+    {
+     "id": "hsk3-xiang-direction-2",
+     "translation": "Cuando llegues al cruce, gira a la derecha."
+    },
+    {
+     "id": "hsk3-xiang-direction-3",
+     "translation": "El río fluye hacia el este."
+    },
+    {
+     "id": "hsk3-xiang-direction-4",
+     "translation": "El avión vuela hacia Pekín."
+    },
+    {
+     "id": "hsk3-xiang-direction-5",
+     "translation": "Vino caminando hacia mí."
+    },
+    {
+     "id": "hsk3-xiang-direction-6",
+     "translation": "Entremos por esta puerta."
+    }
+   ]
+  },
+  {
+   "id": "hsk3-weile-wei",
+   "title": "为了 y 为: para un fin, por una causa",
+   "summary": "为了 introduce un fin, «para» o «por el bien de»; 为 introduce la causa de un sentimiento, como en 为你高兴.",
+   "pattern": [
+    "为了 + fin，A + V",
+    "A + 是为了 + fin",
+    "A + 为 + causa + 高兴 / 着急 / 生气"
+   ],
+   "body": [
+    "为了 (wèile) introduce un fin: «para», «por el bien de». Puede abrir la oración (为了学好汉语，他每天听中文歌) o ir al final detrás de 是 (他跑步是为了身体健康). Puede llevar un grupo verbal o un sustantivo: 为了孩子.",
+    "为 (wèi) puede introducir la causa de un sentimiento, con verbos como 高兴, 着急, 担心 y 生气, igual que «por» en «alegrarse por ti»: 大家都为你感到高兴, 别为这点儿小事生气.",
+    "El ejemplo de contraste usa 因为 (nivel 2): 因为感冒了，他没去上班. 因为 («porque, como») da una razón que ya existe; 为了 da un objetivo. Nadie se resfría a propósito, así que 为了感冒了 es incorrecto. Error frecuente: usar 为了 para una causa (为了下雨，我们没去). Usa 因为."
+   ],
+   "examples": [
+    {
+     "id": "hsk3-weile-wei-1",
+     "translation": "Para aprender bien chino, escucha canciones en chino todos los días."
+    },
+    {
+     "id": "hsk3-weile-wei-2",
+     "translation": "Todo esto lo hace por ti."
+    },
+    {
+     "id": "hsk3-weile-wei-3",
+     "translation": "Todos nos alegramos por ti."
+    },
+    {
+     "id": "hsk3-weile-wei-4",
+     "translation": "No te enfades por una tontería así."
+    },
+    {
+     "id": "hsk3-weile-wei-5",
+     "translation": "Por su hijo, se cambió a un trabajo cerca de casa."
+    },
+    {
+     "id": "hsk3-weile-wei-6",
+     "translation": "Corre para mantenerse sano."
+    },
+    {
+     "id": "hsk3-weile-wei-7",
+     "translation": "Como estaba resfriado, no fue a trabajar."
+    }
+   ]
+  },
+  {
+   "id": "hsk3-ba-bei-prepositions",
+   "title": "把 y 被: adelantar el complemento directo, nombrar al agente",
+   "summary": "把 coloca el complemento directo delante del verbo para decir qué se le hace; 被 convierte en sujeto lo que recibe la acción y nombra al agente detrás de 被.",
+   "pattern": [
+    "A + 把 + O + V + elemento añadido (了 / 在… / 给… / resultado)",
+    "O + 被 + (agente) + V + elemento añadido"
+   ],
+   "body": [
+    "把 (bǎ) adelanta el complemento directo y lo pone delante del verbo para decir qué le pasa: 请把门关上, 我把作业忘在家里了, 你把这本书带给他吧. El verbo no puede quedarse solo; necesita algo detrás, como un resultado (关上), un lugar (在家里) o un destinatario (给他).",
+    "被 (bèi) da la vuelta a la oración, de forma parecida a la pasiva española: lo que recibe la acción pasa a ser el sujeto y el agente va detrás de 被, como el complemento agente con «por»: 他被老师批评了, 蛋糕被弟弟吃完了. El agente puede ser un 人 impreciso («alguien»): 我的自行车被人借走了. Las oraciones con 被 suelen describir algo desagradable. La negación y los verbos modales van delante de 把 y de 被: 没把, 不能被.",
+    "El ejemplo de contraste usa 给 (nivel 2): 他给朋友打了一个电话. 给 introduce a la persona que recibe algo; no mueve el complemento directo ni marca un agente. Error frecuente: un verbo solo detrás de 把 o 被 (我把书看). Añade un resultado o 了: 我把书看完了."
+   ],
+   "examples": [
+    {
+     "id": "hsk3-ba-bei-prepositions-1",
+     "translation": "Cierra la puerta, por favor."
+    },
+    {
+     "id": "hsk3-ba-bei-prepositions-2",
+     "translation": "Me he dejado los deberes en casa."
+    },
+    {
+     "id": "hsk3-ba-bei-prepositions-3",
+     "translation": "Alguien se ha llevado prestada mi bici."
+    },
+    {
+     "id": "hsk3-ba-bei-prepositions-4",
+     "translation": "Lo regañó el profesor."
+    },
+    {
+     "id": "hsk3-ba-bei-prepositions-5",
+     "translation": "Mi hermano pequeño se ha comido toda la tarta."
+    },
+    {
+     "id": "hsk3-ba-bei-prepositions-6",
+     "translation": "Llévale este libro, anda."
+    },
+    {
+     "id": "hsk3-ba-bei-prepositions-7",
+     "translation": "Llamó por teléfono a un amigo."
+    }
+   ]
+  },
+  {
+   "id": "hsk3-genju",
+   "title": "根据: según, basándose en",
+   "summary": "根据 introduce la base de una afirmación o de una decisión, «según»; como sustantivo significa «fundamento» o «base».",
+   "pattern": [
+    "根据 + base，A + V",
+    "A + 根据 + base + V",
+    "有 / 没有 + 根据"
+   ],
+   "body": [
+    "根据 (gēnjù) introduce la información o la norma en la que se basa algo, como «según» o «de acuerdo con»: 根据这张地图，前面就是火车站. Puede abrir la oración seguido de coma o ir detrás del sujeto y delante del verbo: 老师根据我们的水平分了班, 我们要根据自己的情况来选择. Aparece a menudo en 是根据……的: 这个电影是根据他自己的故事拍的.",
+    "根据 también es un sustantivo que significa «fundamento, pruebas»: 你这么说有什么根据？",
+    "El ejemplo de contraste usa 关于 (fila 20): 一本关于熊猫的书. 关于 da el tema, aquello de lo que trata el libro; 根据 da la fuente o la base, aquello en lo que se apoya algo. Error frecuente: usar 关于 para una base (关于这张地图，前面就是火车站). Usa 根据."
+   ],
+   "examples": [
+    {
+     "id": "hsk3-genju-1",
+     "translation": "Según este mapa, la estación de tren está justo delante."
+    },
+    {
+     "id": "hsk3-genju-2",
+     "translation": "Tenemos que elegir según nuestra propia situación."
+    },
+    {
+     "id": "hsk3-genju-3",
+     "translation": "Esta película está basada en su propia historia."
+    },
+    {
+     "id": "hsk3-genju-4",
+     "translation": "¿En qué te basas para decir eso?"
+    },
+    {
+     "id": "hsk3-genju-5",
+     "translation": "El profesor nos dividió en grupos según nuestro nivel."
+    },
+    {
+     "id": "hsk3-genju-6",
+     "translation": "Este es un libro sobre los osos panda."
+    }
+   ]
+  },
+  {
+   "id": "hsk3-huo-huozhe",
+   "title": "或 y 或者: «o» en oraciones afirmativas",
+   "summary": "或者 y su forma escrita más corta 或 unen dos opciones en una oración afirmativa; en una pregunta que pide al oyente que elija se usa 还是.",
+   "pattern": [
+    "A + 或者 / 或 + B",
+    "A 或者 B + 都 + 可以 / 行",
+    "pregunta: A + 还是 + B？"
+   ],
+   "body": [
+    "或者 (huòzhě) une dos opciones, las dos posibles, en una oración afirmativa: 你可以坐地铁或者坐公共汽车去. Puede unir sustantivos, grupos verbales u oraciones enteras: 你可以给王老师打电话，或者给他发电子邮件. 或 (huò) es la forma más corta y más escrita, a menudo entre dos palabras cortas: 星期六或星期天.",
+    "Con 都 detrás, la oración dice que cualquiera de las opciones vale: 喝茶或者喝咖啡都可以.",
+    "El ejemplo de contraste usa 还是 (nivel 2) en una pregunta: 你今天去还是明天去呢？ 还是 pide al oyente que elija una opción; 或者 solo enumera opciones en una afirmación. En español usamos «o» en los dos casos, pero el chino los distingue. Error frecuente: usar 或者 en una pregunta de elección (你喝茶或者喝咖啡？). Usa 还是."
+   ],
+   "examples": [
+    {
+     "id": "hsk3-huo-huozhe-1",
+     "translation": "Puedes ir en metro o en autobús."
+    },
+    {
+     "id": "hsk3-huo-huozhe-2",
+     "translation": "Puedes llamar por teléfono al profesor Wang o mandarle un correo electrónico."
+    },
+    {
+     "id": "hsk3-huo-huozhe-3",
+     "translation": "Iremos a verte el sábado o el domingo."
+    },
+    {
+     "id": "hsk3-huo-huozhe-4",
+     "translation": "Té o café, cualquiera de los dos vale."
+    },
+    {
+     "id": "hsk3-huo-huozhe-5",
+     "translation": "Este libro puedes tomarlo prestado o comprarte uno."
+    },
+    {
+     "id": "hsk3-huo-huozhe-6",
+     "translation": "¿Vas hoy o mañana?"
+    }
+   ]
+  },
+  {
+   "id": "hsk3-zhiyou-zhiyao-ruguo",
+   "title": "只要, 只有 y 如果: condiciones entre oraciones",
+   "summary": "只要 da una condición suficiente (con 就), 只有 da la única condición válida (con 才) y 如果 da una suposición (con 就).",
+   "pattern": [
+    "只要 + condición，(A) + 就 + resultado",
+    "只有 + condición，(A) + 才 + resultado",
+    "如果 + suposición，(A) + 就 + resultado"
+   ],
+   "body": [
+    "只要 (zhǐyào) dice que la condición basta, como «con tal de que» o «siempre que»; la oración del resultado lleva 就: 只要你努力，就一定能学好. 只有 (zhǐyǒu) dice que es la única condición posible, como «solo si»; la oración del resultado lleva 才: 只有多练习，才能说得好, 只有周末，我们才有时间一起吃饭.",
+    "如果 (rúguǒ) introduce una suposición, «si»; la oración del resultado suele llevar 就: 如果明天下雨，我们就不去了. Detrás de 如果 puede aparecer ……的话 al final de su oración.",
+    "El ejemplo de contraste usa 因为……所以…… (nivel 2): 因为下大雪，所以学校今天放假. 因为 da una causa real, no una condición. Error frecuente: mezclar las parejas (只有……就, 只要……才). Usa 只要 con 就 y 只有 con 才."
+   ],
+   "examples": [
+    {
+     "id": "hsk3-zhiyou-zhiyao-ruguo-1",
+     "translation": "Con tal de que te esfuerces, seguro que lo aprenderás bien."
+    },
+    {
+     "id": "hsk3-zhiyou-zhiyao-ruguo-2",
+     "translation": "Solo practicando mucho podrás hablar bien."
+    },
+    {
+     "id": "hsk3-zhiyou-zhiyao-ruguo-3",
+     "translation": "Siempre que tenga tiempo, iré a verte."
+    },
+    {
+     "id": "hsk3-zhiyou-zhiyao-ruguo-4",
+     "translation": "Solo los fines de semana tenemos tiempo para comer juntos."
+    },
+    {
+     "id": "hsk3-zhiyou-zhiyao-ruguo-5",
+     "translation": "Si mañana llueve, no iremos."
+    },
+    {
+     "id": "hsk3-zhiyou-zhiyao-ruguo-6",
+     "translation": "Como ha nevado mucho, hoy no hay clase en el colegio."
+    }
+   ]
+  },
+  {
+   "id": "hsk3-budan-erqie-keshi-ranhou",
+   "title": "不但……而且, 可/可是 y 然后: añadir, contrastar y ordenar oraciones",
+   "summary": "不但……而且 añade un dato más, 可是 y su forma corta 可 introducen un contraste y 然后 dice lo que pasa después.",
+   "pattern": [
+    "A + 不但 + X，而且 + Y",
+    "X，可是 / 可 + Y",
+    "X，然后 + Y"
+   ],
+   "body": [
+    "不但 (búdàn) … 而且 (érqiě) … significa «no solo…, sino también…»: 我哥哥不但会做饭，而且做得很好吃. 而且 también puede usarse solo para añadir un dato («además»). 可是 (kěshì) significa «pero», como 但是: 我很想去，可是没有时间. 可 (kě) es una forma coloquial más corta y va detrás del sujeto o al principio de la oración: 他说今天来，可到现在也没来.",
+    "然后 (ránhòu) significa «luego, después», y une acciones en orden temporal: 下了课我去图书馆，然后回家. A menudo sigue a un primer paso marcado con 先 en la primera oración.",
+    "El ejemplo de contraste usa 也 (nivel 1): 他会唱歌，也会跳舞. 也 simplemente añade un hecho parecido; 不但……而且 añade un dato más fuerte o adicional, y 然后 añade una acción posterior, no un segundo hecho. Error frecuente: usar 然后 como «y» en una lista de hechos (他很高，然后很帅). Usa 而且 o 也."
+   ],
+   "examples": [
+    {
+     "id": "hsk3-budan-erqie-keshi-ranhou-1",
+     "translation": "Mi hermano mayor no solo sabe cocinar, sino que además cocina muy bien."
+    },
+    {
+     "id": "hsk3-budan-erqie-keshi-ranhou-2",
+     "translation": "La comida de este restaurante no solo es barata, sino también buena."
+    },
+    {
+     "id": "hsk3-budan-erqie-keshi-ranhou-3",
+     "translation": "Me encantaría ir, pero no tengo tiempo."
+    },
+    {
+     "id": "hsk3-budan-erqie-keshi-ranhou-4",
+     "translation": "Dijo que vendría hoy, pero todavía no ha venido."
+    },
+    {
+     "id": "hsk3-budan-erqie-keshi-ranhou-5",
+     "translation": "Después de clase voy a la biblioteca y luego a casa."
+    },
+    {
+     "id": "hsk3-budan-erqie-keshi-ranhou-6",
+     "translation": "Al levantarse se bebió un vaso de agua y luego se fue a correr."
+    },
+    {
+     "id": "hsk3-budan-erqie-keshi-ranhou-7",
+     "translation": "Sabe cantar y también sabe bailar."
+    }
+   ]
+  },
+  {
+   "id": "hsk3-dehua",
+   "title": "……的话: «si», al final de una condición",
+   "summary": "的话 cierra una oración de condición y significa «si»; puede usarse solo o junto con 如果 al principio.",
+   "pattern": [
+    "condición + 的话，(A) + (就) + resultado",
+    "如果 + condición + 的话，…"
+   ],
+   "body": [
+    "的话 (de huà) va al final de una oración y la convierte en condición: 明天下雨的话，我们就在家看电影, 有时间的话，来我家玩儿吧. La oración del resultado suele llevar 就. 的话 es frecuente en la lengua hablada y puede usarse solo o con 如果 al principio: 如果你有问题的话，可以问我. Fíjate en que el «si» español va al principio de la condición, mientras que 的话 va al final.",
+    "El ejemplo de contraste usa 的时候 (nivel 2): 我到家的时候，妈妈正在做饭. 的时候 dice cuándo ocurrió algo de verdad («cuando»); 的话 dice qué pasa si ocurre algo («si»). Un hecho pasado real lleva 的时候, no 的话.",
+    "Error frecuente: poner 的话 al principio de la oración (的话明天下雨). Siempre va al final de la condición, antes de la coma."
+   ],
+   "examples": [
+    {
+     "id": "hsk3-dehua-1",
+     "translation": "Si mañana llueve, vemos una película en casa."
+    },
+    {
+     "id": "hsk3-dehua-2",
+     "translation": "Si tienes alguna pregunta, puedes preguntarme."
+    },
+    {
+     "id": "hsk3-dehua-3",
+     "translation": "Si no quieres ir, pues no vayas."
+    },
+    {
+     "id": "hsk3-dehua-4",
+     "translation": "Si tienes tiempo, pásate por mi casa."
+    },
+    {
+     "id": "hsk3-dehua-5",
+     "translation": "Si no te encuentras bien, pide el día libre."
+    },
+    {
+     "id": "hsk3-dehua-6",
+     "translation": "Cuando llegué a casa, mamá estaba cocinando."
+    }
+   ]
+  },
+  {
+   "id": "hsk3-phrase-types-more",
+   "title": "Más tipos de grupos: aposiciones, complementos con 得/不 y número + clasificador duplicados",
+   "summary": "Una aposición pone uno junto a otro dos nombres de la misma cosa (我们俩); un verbo puede llevar 得 o 不 delante de su complemento (听不懂); y un número + clasificador duplicado (一个一个) significa «uno tras otro».",
+   "pattern": [
+    "pronombre + 俩 / número + 个 / 大家；S + nombre (首都北京)",
+    "V + 得 / 不 + complemento",
+    "一 + clasificador + 一 + clasificador (+ 地) + V"
+   ],
+   "body": [
+    "En una aposición, dos partes designan a las mismas personas o a la misma cosa: 我们俩, 你们两个, 他们大家, 首都北京, 我的朋友小王. Es como en español «nosotros dos» o «la capital, Pekín». 俩 (liǎ) ya significa 两个, así que nunca lleva 个.",
+    "Los grupos de verbo + complemento de este nivel ponen 得 o 不 entre el verbo y su complemento para decir «poder» o «no poder» (听得懂, 听不懂), o ponen 得 delante de una descripción de cómo resultó la acción (说得太快, 写得很漂亮). Un número + clasificador duplicado significa «uno tras otro, poco a poco»: 一个一个进来, 一口一口地喝, 一天一天长大.",
+    "El ejemplo de contraste usa 个个 (fila 11): 这些苹果个个都很甜. Un clasificador duplicado sin número significa «todos y cada uno»; 一个一个, con el número, describe la manera, «de uno en uno». Error frecuente: 我们俩个. Di 我们俩 o 我们两个."
+   ],
+   "examples": [
+    {
+     "id": "hsk3-phrase-types-more-1",
+     "translation": "Nosotros dos somos buenos amigos."
+    },
+    {
+     "id": "hsk3-phrase-types-more-2",
+     "translation": "Vosotros dos, venid conmigo."
+    },
+    {
+     "id": "hsk3-phrase-types-more-3",
+     "translation": "Todos ellos estuvieron de acuerdo."
+    },
+    {
+     "id": "hsk3-phrase-types-more-4",
+     "translation": "El profesor habla demasiado rápido; no lo entiendo."
+    },
+    {
+     "id": "hsk3-phrase-types-more-5",
+     "translation": "Pasad de uno en uno, por favor."
+    },
+    {
+     "id": "hsk3-phrase-types-more-6",
+     "translation": "Se bebió la medicina trago a trago."
+    },
+    {
+     "id": "hsk3-phrase-types-more-7",
+     "translation": "Escribe los caracteres chinos con muy buena letra."
+    },
+    {
+     "id": "hsk3-phrase-types-more-8",
+     "translation": "Todas estas manzanas, sin excepción, son dulces."
+    }
+   ]
+  }
+ ]
+}

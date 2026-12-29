@@ -1,0 +1,1282 @@
+{
+ "lessons": [
+  {
+   "id": "n1-tokoro-wo",
+   "title": "ところを: en el momento en que alguien está en cierta situación",
+   "summary": "ところを señala la situación en la que se encuentra una persona cuando otra actúa sobre ella: al pedir perdón por interrumpir, al agradecer que alguien haya venido, o al contar que alguien fue sorprendido o rescatado en ese momento.",
+   "pattern": [
+    "V-ている / V-forma de diccionario / A ところを + verbo que actúa sobre esa persona",
+    "N の ところを (お忙しいところを, お休みのところを)"
+   ],
+   "body": [
+    "ところを va detrás de una oración en forma llana o de N の. Nombra la situación en la que está una persona, y el verbo que sigue actúa sobre esa persona en ese momento: alguien es sorprendido (見つかる), rescatado (助ける) o interrumpido, o bien, en las fórmulas de cortesía お忙しいところを y お休みのところを, molestado a pesar de sus circunstancias, lo que abre una disculpa o un agradecimiento. Un uso formal frecuente es べきところを: lo que uno debería haber hecho, antes de admitir que lo hace de una manera menos adecuada (debería visitarte, pero te escribo).",
+    "El registro es cortés y propio de la lengua escrita; en el lenguaje de los negocios a menudo se omite la を (お忙しいところ、ありがとうございます). La oración describe las circunstancias de la otra persona, y por eso la acción que sigue se presenta como una molestia o como una intervención afortunada.",
+    "El ejemplo de contraste usa ところに: algo llega o sucede justo en el momento de una situación (出かけようとしたところに電話がかかってきた); ところへ se usa igual. Con un simple suceso, como una llamada de teléfono, ところを suena mal a la mayoría de los hablantes, porque nada actúa sobre la persona; ところを encaja cuando el verbo que sigue sorprende, ayuda, molesta o interrumpe a alguien. Un error frecuente es usar ところを con un suceso de ese tipo (出かけようとしたところを電話がかかってきた)."
+   ],
+   "examples": [
+    {
+     "id": "n1-tokoro-wo-1",
+     "translation": "Muchas gracias por venir, estando usted tan ocupado."
+    },
+    {
+     "id": "n1-tokoro-wo-2",
+     "translation": "Un dependiente lo sorprendió robando en la tienda."
+    },
+    {
+     "id": "n1-tokoro-wo-3",
+     "translation": "Estaba en peligro y una persona que pasaba por allí me salvó."
+    },
+    {
+     "id": "n1-tokoro-wo-4",
+     "translation": "Disculpe que lo moleste en su día de descanso."
+    },
+    {
+     "id": "n1-tokoro-wo-5",
+     "translation": "Lo correcto sería visitarlo en persona; le ruego que me disculpe por escribirle por correo electrónico."
+    },
+    {
+     "id": "n1-tokoro-wo-6",
+     "translation": "Justo cuando iba a salir, sonó el teléfono."
+    }
+   ]
+  },
+  {
+   "id": "n1-towaie",
+   "title": "とはいえ: aunque sea cierto que, aun así",
+   "summary": "とはいえ admite un hecho y luego dice que la consecuencia esperada no se cumple del todo: aunque es primavera, todavía hace frío.",
+   "pattern": [
+    "N / forma llana + とはいえ、…",
+    "Oración. とはいえ、… (al principio de la oración)"
+   ],
+   "body": [
+    "とはいえ se une directamente a un sustantivo o a la forma llana de un verbo o un adjetivo (春とはいえ, 勝ったとはいえ, 便利になったとはいえ). También puede abrir una oración nueva como conjunción, igual que «aun así» en español: 締め切りは延びた。とはいえ、油断はできない. La primera parte se acepta como cierta; la segunda limita o corrige lo que cabría esperar de ella.",
+    "Pertenece a la lengua escrita y a un registro entre neutro y formal; es frecuente en ensayos, noticias y en el habla cuidada. といえども (punto 27) es más rígido y prefiere casos extremos; けれども es el equivalente llano del día a día.",
+    "El ejemplo de contraste usa ものの (資格は取ったものの、生かせる仕事がない). ものの también significa «aunque», pero solo va detrás de verbos y adjetivos (o de N である), nunca de un sustantivo solo, y no puede empezar una oración. Un error frecuente es usar とはいえ para expresar una simple causa («como es primavera»): siempre introduce una reserva."
+   ],
+   "examples": [
+    {
+     "id": "n1-towaie-1",
+     "translation": "Será primavera, pero por la mañana y por la noche todavía hace frío."
+    },
+    {
+     "id": "n1-towaie-2",
+     "translation": "Aunque sea en broma, hay cosas que se pueden decir y cosas que no."
+    },
+    {
+     "id": "n1-towaie-3",
+     "translation": "Ganamos, pero fue un partido en el que el juego dejó cosas por mejorar."
+    },
+    {
+     "id": "n1-towaie-4",
+     "translation": "Aunque todo se ha vuelto más cómodo, eso no significa que haya desaparecido el trabajo manual."
+    },
+    {
+     "id": "n1-towaie-5",
+     "translation": "Serás nuevo, pero para el cliente eres un profesional."
+    },
+    {
+     "id": "n1-towaie-6",
+     "translation": "Conseguí el título, pero no hay ningún trabajo en el que pueda aprovecharlo."
+    }
+   ]
+  },
+  {
+   "id": "n1-tobakarini",
+   "title": "とばかりに y んばかり: como diciendo, como a punto de",
+   "summary": "とばかりに describe una acción que parece decir las palabras citadas; la raíz de la forma ない + んばかり describe un estado tan intenso que parece que algo está a punto de ocurrir.",
+   "pattern": [
+    "「cita」/ forma llana + とばかりに + acción",
+    "raíz de V-ない + んばかりに / んばかりの N / んばかりだ (する → せんばかり)"
+   ],
+   "body": [
+    "とばかりに va detrás de una cita, con o sin 「」, a menudo una orden o una petición coloquial (早くしろ, 遊んでくれ), y describe un gesto de otra persona que lo dice sin palabras: «como diciendo», «como si dijera». El hablante deduce el sentido a partir del comportamiento, así que no se usa para las propias acciones.",
+    "んばかり es la antigua ん volitiva (la む del japonés clásico) detrás de la raíz de la forma ない (泣き出さ, 割れ, 怒鳴ら; する se convierte en せ): el estado es tan fuerte que la acción parece a punto de producirse. Lleva の delante de un sustantivo (割れんばかりの拍手), に delante de un verbo, o だ al final. Ambas formas son escritas y literarias; son frecuentes expresiones fijas como あふれんばかりの y 割れんばかりの.",
+    "El ejemplo de contraste usa ばかりに («solo porque», con un resultado malo: 一言多かったばかりに、怒らせてしまった). Va detrás de una oración causal en forma llana y no tiene nada de «como si». Un error frecuente es poner la forma de diccionario delante de んばかり (割れるんばかり): hace falta la raíz de la forma ない."
+   ],
+   "examples": [
+    {
+     "id": "n1-tobakarini-1",
+     "translation": "El público rompió a aplaudir como diciendo: «¡Por fin!»."
+    },
+    {
+     "id": "n1-tobakarini-2",
+     "translation": "Alguien detrás de mí chasqueó la lengua como diciendo: «¡Date prisa!»."
+    },
+    {
+     "id": "n1-tobakarini-3",
+     "translation": "Me pidió perdón con cara de estar a punto de echarse a llorar."
+    },
+    {
+     "id": "n1-tobakarini-4",
+     "translation": "Un aplauso atronador resonó en la sala."
+    },
+    {
+     "id": "n1-tobakarini-5",
+     "translation": "Mi madre parecía a punto de ponerse a gritar en cualquier momento."
+    },
+    {
+     "id": "n1-tobakarini-6",
+     "translation": "El perro vino con la pelota en la boca, como diciendo: «Juega conmigo»."
+    },
+    {
+     "id": "n1-tobakarini-7",
+     "translation": "Solo por hablar más de la cuenta, hice que se enfadara."
+    }
+   ]
+  },
+  {
+   "id": "n1-tomonaruto",
+   "title": "ともなると y ともなれば: cuando se llega a, tratándose de",
+   "summary": "N + ともなると / ともなれば dice que, cuando una persona, una época o un acontecimiento alcanza cierto nivel destacado, lo que sigue es lo que cabe esperar con naturalidad.",
+   "pattern": [
+    "N + ともなると / ともなれば、(consecuencia natural)",
+    "V-forma de diccionario + ともなると (留学するともなると)"
+   ],
+   "body": [
+    "ともなると y ともなれば van detrás de un sustantivo (o de un verbo en forma de diccionario) que nombra un rango, una edad, una estación o una ocasión que destaca: 社長, 大学生, プロ, 十二月, 結婚式. La oración principal expresa lo que es natural a ese nivel. Las dos formas son intercambiables; ともなれば suena un poco más condicional.",
+    "La oración es una observación general, por lo que la oración principal suele ir en no pasado (自由な時間はほとんどない) y no narra un hecho concreto del pasado. Es formal, pero también se usa en el habla cuidada; となると es su pariente más llano.",
+    "El ejemplo de contraste usa とあって (久しぶりの晴天とあって、公園は家族連れでにぎわっていた): como se trata de X, se produjo de hecho una situación concreta. とあって cuenta un hecho real, a menudo pasado; ともなると expresa una expectativa general ligada a un nivel. Un error frecuente es usar ともなると detrás de un sustantivo corriente que no sugiere ningún nivel especial (水曜日ともなると)."
+   ],
+   "examples": [
+    {
+     "id": "n1-tomonaruto-1",
+     "translation": "Cuando llegas a presidente de una empresa, casi no tienes tiempo libre."
+    },
+    {
+     "id": "n1-tomonaruto-2",
+     "translation": "Cuando llega diciembre, la ciudad se llena de animación por todas partes."
+    },
+    {
+     "id": "n1-tomonaruto-3",
+     "translation": "Tratándose de profesionales, no hacen concesiones ni siquiera al elegir sus herramientas."
+    },
+    {
+     "id": "n1-tomonaruto-4",
+     "translation": "Cuando ya eres universitario, no puedes seguir dependiendo siempre de tus padres."
+    },
+    {
+     "id": "n1-tomonaruto-5",
+     "translation": "Tratándose de una boda, no se puede ir con ropa de diario."
+    },
+    {
+     "id": "n1-tomonaruto-6",
+     "translation": "Como por fin hacía buen tiempo después de muchos días, el parque estaba lleno de familias."
+    }
+   ]
+  },
+  {
+   "id": "n1-naimademo",
+   "title": "ないまでも: aunque no llegue a X, al menos Y",
+   "summary": "V-ない + までも nombra un nivel alto que no se espera y luego un nivel más bajo que al menos debería alcanzarse: no todos los días, pero sí al menos una vez por semana.",
+   "pattern": [
+    "V-ない + までも、(nivel más bajo) は / くらいは …",
+    "N とは言わないまでも / N とはいかないまでも"
+   ],
+   "body": [
+    "ないまでも va detrás de la forma ない de un verbo. La primera parte es un nivel alto que el hablante no exige ni espera (満点は取れない, 毎日とは言わない); la segunda es un nivel más bajo que sí se desea, por lo que a menudo termina en たい, ほしい o べきだ, o va marcada con は o くらいは. Son marcos fijos とは言わないまでも y とはいかないまでも.",
+    "Su registro va de neutro a formal y es frecuente en la lengua escrita y en el habla cuidada. El sentido es el de una escala gradual, como en español «no digo X, pero al menos Y», no el de un contraste entre opuestos.",
+    "El ejemplo de contraste usa までもない (改めて説明するまでもない): no hace falta llegar a hacer algo. Va detrás de la forma de diccionario y no lleva detrás ningún nivel más bajo. Un error frecuente es mezclar las dos y unir までも a la forma de diccionario (言うまでも、…) cuando se quiere decir ないまでも."
+   ],
+   "examples": [
+    {
+     "id": "n1-naimademo-1",
+     "translation": "No te digo que todos los días, pero me gustaría que me escribieras al menos una vez por semana."
+    },
+    {
+     "id": "n1-naimademo-2",
+     "translation": "Aunque no consiga la nota máxima, quiero superar la media."
+    },
+    {
+     "id": "n1-naimademo-3",
+     "translation": "Aunque no ganemos, con quedar entre los primeros es suficiente."
+    },
+    {
+     "id": "n1-naimademo-4",
+     "translation": "No se puede decir que sea de nivel profesional, pero tiene bastante habilidad."
+    },
+    {
+     "id": "n1-naimademo-5",
+     "translation": "Aunque no pidan perdón, al menos deberían dar una explicación."
+    },
+    {
+     "id": "n1-naimademo-6",
+     "translation": "No hace falta volver a explicar lo que vale."
+    }
+   ]
+  },
+  {
+   "id": "n1-nagaramo",
+   "title": "ながらも: aunque, a pesar de que",
+   "summary": "ながらも une dos hechos que no casan bien entre sí: aunque es pequeña, la habitación es soleada; aun quejándose todo el tiempo, ayudó.",
+   "pattern": [
+    "raíz de V-ます / adjetivo -i / raíz de adjetivo -na / N + ながらも、…",
+    "わずかながらも / 残念ながら (expresiones fijas)"
+   ],
+   "body": [
+    "ながらも se une a la raíz de la forma ます de un verbo (言いながらも, 抱えながらも), a la forma de diccionario de un adjetivo -i (狭いながらも), a la raíz de un adjetivo -na (わずかながらも) o a un sustantivo (子どもながらも). La primera parte es un hecho, y la segunda es algo que no cabría esperar de él. Con verbos, el sujeto de las dos partes es el mismo.",
+    "Es propio de la lengua escrita o del habla cuidada. ながら solo también puede ser concesivo (知っていながら), y も hace explícita la concesión.",
+    "El ejemplo de contraste usa ながら solo para dos acciones simultáneas (ラジオを聞きながら運転する). Ese ながら solo admite verbos de acción y no tiene sentido de «aunque». Un error frecuente es entender como simultaneidad cualquier ながら detrás de un verbo de estado o de un adjetivo: 狭いながらも no puede significar «mientras es estrecha» en sentido temporal."
+   ],
+   "examples": [
+    {
+     "id": "n1-nagaramo-1",
+     "translation": "Aunque es pequeña, es una habitación muy soleada."
+    },
+    {
+     "id": "n1-nagaramo-2",
+     "translation": "Aunque se quejaba, me ayudó hasta el final."
+    },
+    {
+     "id": "n1-nagaramo-3",
+     "translation": "Aunque era una niña, su interpretación resultaba convincente."
+    },
+    {
+     "id": "n1-nagaramo-4",
+     "translation": "Las ventas se están recuperando, aunque sea poco a poco."
+    },
+    {
+     "id": "n1-nagaramo-5",
+     "translation": "A pesar de mis temores, elegí un camino nuevo."
+    },
+    {
+     "id": "n1-nagaramo-6",
+     "translation": "Tengo la costumbre de escuchar la radio mientras conduzco."
+    }
+   ]
+  },
+  {
+   "id": "n1-naradewa",
+   "title": "ならでは: algo que solo tiene o puede hacer X",
+   "summary": "N + ならではの N elogia una cualidad que pertenece solo a X: una técnica que solo tiene un artesano, un sabor que solo se encuentra en el lugar.",
+   "pattern": [
+    "N + ならではの + N",
+    "N + ならではだ (final de oración)"
+   ],
+   "body": [
+    "ならでは va detrás de un sustantivo y casi siempre lo siguen の y otro sustantivo (職人ならではの技, 地元ならではの味); al final de la oración lleva だ o です. El sentido es positivo: la cosa es propia de X y no se encuentra en ningún otro sitio. Es frecuente en la publicidad, las reseñas y los comentarios escritos.",
+    "Como es un elogio, resulta poco natural con cualidades claramente negativas. El patrón más antiguo Nならでは〜ない (solo X puede) sobrevive en textos fijos.",
+    "El ejemplo de contraste usa らしい con el sentido de «típico de» (夏らしい天気). らしい es un adjetivo que se une directamente al sustantivo y dice que algo tiene el carácter habitual de X; ならでは dice que solo X lo tiene. Un error frecuente es suprimir la の: 職人ならでは技 es incorrecto."
+   ],
+   "examples": [
+    {
+     "id": "n1-naradewa-1",
+     "translation": "Esta es una técnica que solo un artesano domina."
+    },
+    {
+     "id": "n1-naradewa-2",
+     "translation": "Disfrute de sabores que solo encontrará aquí."
+    },
+    {
+     "id": "n1-naradewa-3",
+     "translation": "Me sorprendió esa libertad de ideas que solo tienen los niños."
+    },
+    {
+     "id": "n1-naradewa-4",
+     "translation": "Hay una sabiduría cotidiana propia de las tierras de nieve."
+    },
+    {
+     "id": "n1-naradewa-5",
+     "translation": "Su atractivo es la enseñanza personalizada que solo permiten los grupos reducidos."
+    },
+    {
+     "id": "n1-naradewa-6",
+     "translation": "Hoy hace un tiempo típico de verano."
+    }
+   ]
+  },
+  {
+   "id": "n1-nari",
+   "title": "なり: nada más, en cuanto",
+   "summary": "V-forma de diccionario + なり dice que alguien hizo algo inesperado en el mismo instante en que realizó la primera acción: nada más llegar a casa, se encerró en su habitación.",
+   "pattern": [
+    "V-forma de diccionario + なり、(acción inesperada, en pasado)"
+   ],
+   "body": [
+    "なり va detrás de la forma de diccionario de un verbo. Las dos acciones son de la misma persona, la segunda sigue de inmediato y suele ser sorprendente o brusca (泣き出した, 飛び出した, 顔をしかめた). La oración principal va en pasado y describe lo que hizo otra persona; no se usa para los planes, peticiones u órdenes del propio hablante.",
+    "Tiene un tono escrito y narrativo. Patrones parecidos son や否や y が早いか (punto 7); a diferencia de なり, estos también admiten un sujeto distinto en la segunda oración.",
+    "El ejemplo de contraste usa や否や (幕が開くや否や、客席から歓声が上がった), donde el telón y los vítores tienen sujetos distintos. なり necesita un mismo sujeto para las dos acciones, así que 幕が開くなり、歓声が上がった suena mal a la mayoría de los hablantes. Otro error frecuente es poner なり detrás de la forma た: 出かけたなり significa «salió y no volvió», que es otro patrón."
+   ],
+   "examples": [
+    {
+     "id": "n1-nari-1",
+     "translation": "Nada más entrar en el restaurante, pidió sin mirar siquiera la carta."
+    },
+    {
+     "id": "n1-nari-2",
+     "translation": "En cuanto mi hija me vio la cara, se echó a llorar."
+    },
+    {
+     "id": "n1-nari-3",
+     "translation": "Nada más sentarse, empezó a leer los documentos."
+    },
+    {
+     "id": "n1-nari-4",
+     "translation": "En cuanto colgó el teléfono, salió corriendo de casa."
+    },
+    {
+     "id": "n1-nari-5",
+     "translation": "Mi padre puso mala cara nada más probar el primer bocado."
+    },
+    {
+     "id": "n1-nari-6",
+     "translation": "En cuanto se levantó el telón, el público estalló en vítores."
+    }
+   ]
+  },
+  {
+   "id": "n1-narini",
+   "title": "なりに: a su manera, dentro de lo que X permite",
+   "summary": "N + なりに / なりの dice que alguien hace lo que puede dentro de sus propios límites o de su posición: lo he pensado a mi manera.",
+   "pattern": [
+    "N / A + なりに + verbo",
+    "N / A + なりの + N",
+    "X は X なりに"
+   ],
+   "body": [
+    "なりに va detrás de un sustantivo o un adjetivo (私なりに, 下手なりに, 安い店なりの) y significa «dentro de los límites o del carácter de X». Admite que X no es lo ideal, pero reconoce lo que X hace. Delante de un sustantivo se convierte en なりの. Es frecuente el marco doble X は X なりに (子どもは子どもなりに): los niños también, a su manera.",
+    "Es neutro y se usa tanto en la lengua hablada como en la escrita. Dicho de uno mismo, suena modesto; dicho de otros, puede sonar algo condescendiente.",
+    "El ejemplo de contraste usa なり con el sentido de «en cuanto» (姉は封筒を開けるなり、飛び上がって喜んだ). Ese なり va detrás de un verbo en forma de diccionario y no tiene nada que ver con «a su manera»; なりに va detrás de sustantivos y adjetivos. Un error frecuente es confundir なりに con ならでは: ならでは elogia algo que solo tiene X, なりに reconoce unos límites."
+   ],
+   "examples": [
+    {
+     "id": "n1-narini-1",
+     "translation": "Es la conclusión a la que he llegado después de pensarlo a mi manera."
+    },
+    {
+     "id": "n1-narini-2",
+     "translation": "Los niños también tienen sus preocupaciones, a su manera."
+    },
+    {
+     "id": "n1-narini-3",
+     "translation": "Las tiendas baratas tienen su propio ingenio, a su manera."
+    },
+    {
+     "id": "n1-narini-4",
+     "translation": "Aunque no se me da bien, he seguido practicando todo lo que he podido."
+    },
+    {
+     "id": "n1-narini-5",
+     "translation": "La mirada propia de un principiante a veces resulta sorprendentemente útil."
+    },
+    {
+     "id": "n1-narini-6",
+     "translation": "Nada más abrir el sobre, mi hermana dio un salto de alegría."
+    }
+   ]
+  },
+  {
+   "id": "n1-niatte",
+   "title": "にあって: en una situación, en una posición",
+   "summary": "N + にあって sitúa una acción o una actitud dentro de una situación, una época o una posición especial: incluso en plena recesión, algunas empresas crecen.",
+   "pattern": [
+    "N (situación / posición / época) + にあって(は / も)、…"
+   ],
+   "body": [
+    "にあって va detrás de un sustantivo que nombra una situación, una época o una posición: 不況, 極限状態, 情報化社会, 戦時下, 大臣という立場. にあっては significa «en una situación así» (como hecho general), y にあっても, «incluso en una situación así». Es una expresión formal y escrita, una variante rígida de にいて o の中で.",
+    "El sustantivo es una circunstancia que alguien vive o un cargo que alguien ocupa, no el simple lugar donde ocurre un hecho.",
+    "El ejemplo de contraste usa において (会議は本社において行われる): において marca el lugar o el ámbito en que se desarrolla un acontecimiento. にあって no puede marcar el lugar de celebración de un acto; se usa para una persona o un grupo que vive una situación. Un error frecuente es usar にあって detrás de un simple nombre de lugar (東京にあって会議を開く)."
+   ],
+   "examples": [
+    {
+     "id": "n1-niatte-1",
+     "translation": "Incluso en plena recesión, hay empresas que aumentan sus ventas."
+    },
+    {
+     "id": "n1-niatte-2",
+     "translation": "Su punto fuerte es que no pierde la calma ni siquiera en situaciones extremas."
+    },
+    {
+     "id": "n1-niatte-3",
+     "translation": "En la sociedad de la información, cada vez se exige más capacidad para juzgar con acierto."
+    },
+    {
+     "id": "n1-niatte-4",
+     "translation": "En tiempos de guerra, la gente vivía apoyándose unos a otros."
+    },
+    {
+     "id": "n1-niatte-5",
+     "translation": "Desde la importante posición de ministro, no se pueden permitir declaraciones imprudentes."
+    },
+    {
+     "id": "n1-niatte-6",
+     "translation": "La reunión se celebrará en la sede central."
+    }
+   ]
+  },
+  {
+   "id": "n1-niitatte",
+   "title": "に至って y に至るまで: solo al llegar a; hasta incluso",
+   "summary": "に至って dice que algo ocurrió solo cuando las cosas llegaron a una fase extrema; に至っては destaca un caso extremo; から〜に至るまで subraya lo amplio que es un abanico.",
+   "pattern": [
+    "V-forma de diccionario / N + に至って(はじめて / ようやく)…",
+    "N + に至っては (el caso extremo)",
+    "N1 から N2 に至るまで"
+   ],
+   "body": [
+    "に至って va detrás de un verbo en forma de diccionario o de un sustantivo que nombra una fase grave (死者が出る, ここ). La oración principal, a menudo con ようやく o はじめて, cuenta una reacción que llegó solo entonces, lo que da a entender que llegó tarde. に至っては señala el miembro más extremo de un grupo (弟に至っては): en cuanto a X, es todavía peor. Detrás de ここ o de otra fase conserva el sentido de fase: ここに至っては, ahora que las cosas han llegado a este punto.",
+    "から〜に至るまで enumera los dos extremos de un abanico; el segundo suele ser el más inesperado o el más detallado (服装から言葉遣いに至るまで), como en español «desde X hasta incluso Y». Es más enfático que から〜まで y es formal.",
+    "El ejemplo de contraste usa にわたって (工事は三か月にわたって続いた): indica la extensión de tiempo o de espacio a lo largo de la cual algo continúa. に至るまで enumera los extremos de un abanico de elementos para subrayar que no se deja nada fuera, y に至って marca una fase a la que se ha llegado. Un error frecuente es usar に至るまで con una simple duración (三か月に至るまで続いた)."
+   ],
+   "examples": [
+    {
+     "id": "n1-niitatte-1",
+     "translation": "Solo cuando hubo muertos se tomaron por fin medidas."
+    },
+    {
+     "id": "n1-niitatte-2",
+     "translation": "Habiendo llegado la situación a este punto, ya no se puede ocultar."
+    },
+    {
+     "id": "n1-niitatte-3",
+     "translation": "Nos corrigieron con severidad en todo, desde la ropa hasta la manera de hablar."
+    },
+    {
+     "id": "n1-niitatte-4",
+     "translation": "Lo aprecia un público muy amplio, desde los niños hasta los mayores."
+    },
+    {
+     "id": "n1-niitatte-5",
+     "translation": "Y mi hermano pequeño, peor todavía: no ha entregado los deberes ni una sola vez."
+    },
+    {
+     "id": "n1-niitatte-6",
+     "translation": "Las obras se prolongaron durante tres meses."
+    }
+   ]
+  },
+  {
+   "id": "n1-nikakotsukete",
+   "title": "にかこつけて: con el pretexto de",
+   "summary": "N + にかこつけて dice que alguien usa una situación como pretexto para hacer lo que de verdad quiere: hacer turismo con la excusa de un viaje de trabajo.",
+   "pattern": [
+    "N + にかこつけて、(lo que uno quiere hacer de verdad)",
+    "N + にかこつけた + N"
+   ],
+   "body": [
+    "にかこつけて va detrás de un sustantivo que nombra un motivo oficial o creíble (出張, 仕事, 雨, 誕生日, 受験勉強). La oración principal es lo que la persona quiere en realidad: hacer turismo, saltarse algo, pedir un regalo, librarse de las tareas. La causa real y el motivo declarado no coinciden, y el hablante suele desaprobarlo.",
+    "Es propio de la lengua escrita o del habla crítica; rara vez se dice de uno mismo, salvo en broma. Delante de un sustantivo se convierte en にかこつけた.",
+    "El ejemplo de contraste usa をきっかけに (留学をきっかけに、環境問題に関心を持った): un hecho que desencadenó de verdad un cambio. をきっかけに es neutro y sincero; にかこつけて da a entender que el motivo es solo una excusa. Un error frecuente es usar にかこつけて para una causa real, lo que hace que la oración suene a acusación."
+   ],
+   "examples": [
+    {
+     "id": "n1-nikakotsukete-1",
+     "translation": "Es un problema dedicarse solo a hacer turismo con la excusa de un viaje de trabajo."
+    },
+    {
+     "id": "n1-nikakotsukete-2",
+     "translation": "Con la excusa del trabajo, no fue a la reunión de antiguos alumnos."
+    },
+    {
+     "id": "n1-nikakotsukete-3",
+     "translation": "Hay miembros del club que aprovechan la lluvia como excusa para faltar al entrenamiento."
+    },
+    {
+     "id": "n1-nikakotsukete-4",
+     "translation": "Con la excusa de su cumpleaños, mi hija no paró hasta que le compré un bolso carísimo."
+    },
+    {
+     "id": "n1-nikakotsukete-5",
+     "translation": "Mi madre está harta de mi hermano, que con la excusa de estudiar para los exámenes de acceso no ayuda nada en casa."
+    },
+    {
+     "id": "n1-nikakotsukete-6",
+     "translation": "Estudiar en el extranjero hizo que me interesaran los problemas medioambientales."
+    }
+   ]
+  },
+  {
+   "id": "n1-nisokushite",
+   "title": "に即して: conforme a los hechos, las normas o la realidad",
+   "summary": "N + に即して significa actuar ajustándose estrechamente a los hechos, a las leyes, a la realidad o a una situación concreta, sin apartarse de ellos.",
+   "pattern": [
+    "N (事実 / 実態 / 法律 / 状況) + に即して + V",
+    "N + に即した + N"
+   ],
+   "body": [
+    "に即して va detrás de un sustantivo que sirve de referencia de la realidad: 事実, 実態, 現実, 法律, 時代, 状況. Dice que un informe, un juicio o una medida se ajusta estrechamente a esa referencia. Delante de un sustantivo se convierte en に即した (実態に即した対策). Es una expresión formal y escrita, frecuente en textos oficiales y académicos.",
+    "Se parece a に基づいて («basándose en») y a に応じて («en función de»), pero subraya que algo se adapta al caso real, más que partir de él o variar según él.",
+    "El ejemplo de contraste usa に沿って (川に沿って桜並木が続いている). に沿って puede significar «a lo largo de» una línea física y también «siguiendo» un plan; に即して nunca tiene sentido físico. Un error frecuente es usar に即して con una carretera o un río."
+   ],
+   "examples": [
+    {
+     "id": "n1-nisokushite-1",
+     "translation": "Por favor, informe ateniéndose a los hechos."
+    },
+    {
+     "id": "n1-nisokushite-2",
+     "translation": "Se necesitan medidas que se ajusten a la situación real sobre el terreno."
+    },
+    {
+     "id": "n1-nisokushite-3",
+     "translation": "Debemos juzgar con imparcialidad, conforme a la ley."
+    },
+    {
+     "id": "n1-nisokushite-4",
+     "translation": "Reflexionamos sobre qué educación se ajusta a los tiempos actuales."
+    },
+    {
+     "id": "n1-nisokushite-5",
+     "translation": "Respondemos con flexibilidad, de acuerdo con cada situación concreta."
+    },
+    {
+     "id": "n1-nisokushite-6",
+     "translation": "A lo largo del río se extiende una hilera de cerezos."
+    }
+   ]
+  },
+  {
+   "id": "n1-nitaenai",
+   "title": "にたえない y にたえる: insoportable; profundamente; digno de",
+   "summary": "V-forma de diccionario + にたえない significa «tan malo que no se puede ver u oír»; sustantivo de emoción + にたえない expresa un sentimiento profundo; N / V-forma de diccionario + にたえる significa «lo bastante bueno como para resistir algo o merecerlo».",
+   "pattern": [
+    "見る / 聞く + にたえない (insoportable)",
+    "感謝 / 憂慮 + にたえない (profundamente)",
+    "N / V-forma de diccionario + にたえる (digno de, resiste)"
+   ],
+   "body": [
+    "にたえない tiene dos usos. Detrás de 見る, 聞く o 読む dice que algo es tan malo que no se soporta verlo, oírlo o leerlo (聞くにたえない演説). Detrás de un sustantivo de emoción como 感謝, 憂慮 o 感激 es un intensificador formal: 感謝にたえません significa «le estoy profundamente agradecido». Este segundo uso es propio de discursos y cartas.",
+    "にたえる, la forma afirmativa, dice que algo es lo bastante bueno como para resistir una evaluación: 大人の鑑賞にたえる作品 es una obra que merece la atención de los adultos. Es escrito y valorativo. Aquí たえる es 堪える, que suele escribirse en kana.",
+    "El ejemplo de contraste usa に足りない (恐れるに足りない): no merece la pena hacerlo, porque es demasiado poca cosa. に足る y su negación valoran si algo merece una acción; にたえない dice que algo es insoportable. Un error frecuente es usar にたえない detrás de cualquier verbo: solo se combina con unos pocos verbos de percepción."
+   ],
+   "examples": [
+    {
+     "id": "n1-nitaenai-1",
+     "translation": "Fue un discurso lleno de insultos, insoportable de escuchar."
+    },
+    {
+     "id": "n1-nitaenai-2",
+     "translation": "Les estoy profundamente agradecido a todos ustedes por su apoyo."
+    },
+    {
+     "id": "n1-nitaenai-3",
+     "translation": "Su obra tiene un nivel de acabado capaz de resistir incluso la crítica de los expertos."
+    },
+    {
+     "id": "n1-nitaenai-4",
+     "translation": "Esta película es una obra que también merece la atención de los adultos."
+    },
+    {
+     "id": "n1-nitaenai-5",
+     "translation": "Que sigan produciéndose incidentes como este es sumamente preocupante."
+    },
+    {
+     "id": "n1-nitaenai-6",
+     "translation": "Un fracaso de esta magnitud no es nada que temer."
+    }
+   ]
+  },
+  {
+   "id": "n1-nitaru",
+   "title": "に足る: digno de, que merece",
+   "summary": "V-forma de diccionario / N + に足る dice que algo tiene valor suficiente para merecer una acción: una persona digna de confianza; 取るに足らない significa «insignificante».",
+   "pattern": [
+    "V-forma de diccionario / N + に足る + N",
+    "V-forma de diccionario + に足らない / に足りない (no merece)"
+   ],
+   "body": [
+    "に足る va detrás de un verbo en forma de diccionario o de un sustantivo de valoración (信頼, 注目, 評価する, 納得させる) y dice que algo es lo bastante bueno o importante como para merecerlo. Suele ir delante de un sustantivo (信頼に足る人物) o terminar en ものだ. La negación に足らない / に足りない dice que no lo merece; 取るに足らない es una expresión fija que significa «insignificante».",
+    "Es una expresión formal y escrita. に値する («digno de») es muy parecido y también formal, normalmente con un sustantivo de elogio.",
+    "El ejemplo de contraste usa に値する (この本は一読に値する). に値する suele ir detrás de un sustantivo como 一読, 称賛 o 注目 y casi siempre es positivo; に足る admite un verbo o un sustantivo de valoración (信頼に足る) y aparece a menudo en negativo. Un error frecuente es poner delante la forma ない del verbo (信頼しないに足る): solo encaja la forma de diccionario o un sustantivo."
+   ],
+   "examples": [
+    {
+     "id": "n1-nitaru-1",
+     "translation": "Es una persona digna de confianza."
+    },
+    {
+     "id": "n1-nitaru-2",
+     "translation": "El contenido no merece ser evaluado como un artículo académico."
+    },
+    {
+     "id": "n1-nitaru-3",
+     "translation": "No hace falta preocuparse por un problema insignificante."
+    },
+    {
+     "id": "n1-nitaru-4",
+     "translation": "Su explicación bastó para convencernos."
+    },
+    {
+     "id": "n1-nitaru-5",
+     "translation": "Este es un resultado de investigación que merece atención."
+    },
+    {
+     "id": "n1-nitaru-6",
+     "translation": "Este libro merece una lectura."
+    }
+   ]
+  },
+  {
+   "id": "n1-nihikikae",
+   "title": "にひきかえ: a diferencia de, en contraste con",
+   "summary": "N + にひきかえ contrapone dos personas o cosas opuestas, normalmente con la valoración de que una es mejor: a diferencia de su hermano, él es trabajador.",
+   "pattern": [
+    "N / (forma llana + の) + にひきかえ、(lo opuesto)"
+   ],
+   "body": [
+    "にひきかえ va detrás de un sustantivo o de una oración sustantivada con の (練習しているのにひきかえ). Plantea dos cosas del mismo tipo, un hermano y una hermana, el verano pasado y este, y dice que la segunda es lo contrario de la primera. La oración lleva la valoración del hablante, a menudo un elogio de una y una crítica de la otra.",
+    "Es propio de la lengua escrita o del habla cuidada. に比べて es una comparación neutra de grado; にひきかえ subraya cualidades opuestas.",
+    "El ejemplo de contraste usa に反して (予想に反して、試験は簡単だった): en contra de una expectativa, un deseo o una norma. に反して compara un resultado con lo que se esperaba; にひきかえ compara dos cosas reales. Un error frecuente es usar にひきかえ con una expectativa (予想にひきかえ)."
+   ],
+   "examples": [
+    {
+     "id": "n1-nihikikae-1",
+     "translation": "A diferencia de su hermano mayor, el pequeño es serio y muy trabajador."
+    },
+    {
+     "id": "n1-nihikikae-2",
+     "translation": "A diferencia del calor sofocante del año pasado, este verano se lleva bien."
+    },
+    {
+     "id": "n1-nihikikae-3",
+     "translation": "A diferencia del encargado anterior, el nuevo nos atiende con mucha amabilidad."
+    },
+    {
+     "id": "n1-nihikikae-4",
+     "translation": "A diferencia de mi hermana mayor, que era muy activa, yo era una niña tímida."
+    },
+    {
+     "id": "n1-nihikikae-5",
+     "translation": "Mientras que ella practica todos los días, yo no hago nada."
+    },
+    {
+     "id": "n1-nihikikae-6",
+     "translation": "Contra lo que esperaba, el examen fue fácil."
+    }
+   ]
+  },
+  {
+   "id": "n1-nimomashite",
+   "title": "にもまして: aún más que, por encima de todo",
+   "summary": "N + にもまして dice que algo es todavía mayor que otra cosa que ya era considerable: aún más caluroso que otros años; 何にもまして significa «por encima de todo».",
+   "pattern": [
+    "N + にもまして + A / V",
+    "何にもまして / 誰にもまして (por encima de todo, más que nadie)"
+   ],
+   "body": [
+    "にもまして va detrás de un sustantivo: un momento (例年, 以前, 前回, かつて) o algo que ya está a un nivel alto. Dice que el caso actual lo supera. Con un interrogativo significa «por encima de todo»: 何にもまして大切なのは… o 誰にもまして. Es formal y escrito; en la lengua hablada se dice よりもっと.",
+    "La も da a entender que lo que se compara ya está a un nivel alto, como el «aún» de «aún más»: 例年にもまして暑い significa que otros años también hace calor, y este año hace todavía más.",
+    "El ejemplo de contraste usa より solo (思ったより早く片付いた). より compara dos cosas cualesquiera o una oración; にもまして necesita un sustantivo y da a entender que el punto de partida ya es alto. Un error frecuente es usar にもまして detrás de una oración verbal (思ったにもまして)."
+   ],
+   "examples": [
+    {
+     "id": "n1-nimomashite-1",
+     "translation": "Ha sido un verano aún más caluroso que otros años."
+    },
+    {
+     "id": "n1-nimomashite-2",
+     "translation": "El trabajo es todavía más intenso que antes."
+    },
+    {
+     "id": "n1-nimomashite-3",
+     "translation": "Lo más importante, por encima de todo, es la salud de mi familia."
+    },
+    {
+     "id": "n1-nimomashite-4",
+     "translation": "Fue una interpretación aún mejor que la anterior."
+    },
+    {
+     "id": "n1-nimomashite-5",
+     "translation": "El interés por la prevención de desastres es mayor que nunca."
+    },
+    {
+     "id": "n1-nimomashite-6",
+     "translation": "Terminé el trabajo antes de lo que pensaba."
+    }
+   ]
+  },
+  {
+   "id": "n1-no-itari",
+   "title": "の至り y の極み: el colmo de, en grado sumo",
+   "summary": "N + の至り y N + の極み expresan el grado máximo de un sentimiento o de un estado: 光栄の至り (un gran honor), 贅沢の極み (el colmo del lujo).",
+   "pattern": [
+    "N (光栄 / 恐縮 / 若気) + の至り",
+    "N (感激 / 贅沢 / 疲労) + の極み"
+   ],
+   "body": [
+    "の至り va detrás de un grupo reducido de sustantivos, sobre todo 光栄, 恐縮 y 感激, y se usa en discursos y cartas formales: 光栄の至りです significa «es el mayor de los honores». 若気の至り es una expresión fija para las locuras de juventud y sirve para disculpar errores pasados.",
+    "の極み tiene un uso más amplio: va detrás de sustantivos de sentimiento o de estado, positivos o negativos (感激, 贅沢, 疲労, 無責任), y también es formal. Ambos se unen al sustantivo con の y suelen terminar en だ / です o llevar に / で. Los dos coinciden con 光栄 y 感激; en los demás casos no son intercambiables.",
+    "El ejemplo de contraste usa のあまり (驚きのあまり、声も出なかった): un sentimiento tan fuerte que provocó algo. のあまり va seguido de un resultado; の至り y の極み solo nombran el punto máximo y cierran la idea. Un error frecuente es usar の至り detrás de cualquier sustantivo (疲労の至り): sus sustantivos son pocos y fijos."
+   ],
+   "examples": [
+    {
+     "id": "n1-no-itari-1",
+     "translation": "Recibir un premio así es para mí un altísimo honor."
+    },
+    {
+     "id": "n1-no-itari-2",
+     "translation": "Por las locuras de juventud, hice más de una temeridad."
+    },
+    {
+     "id": "n1-no-itari-3",
+     "translation": "Poder actuar con un director de orquesta de fama mundial es una emoción inmensa."
+    },
+    {
+     "id": "n1-no-itari-4",
+     "translation": "Contemplar el mar desde un baño termal al aire libre es el colmo del lujo."
+    },
+    {
+     "id": "n1-no-itari-5",
+     "translation": "Agotado por completo, me desplomé allí mismo."
+    },
+    {
+     "id": "n1-no-itari-6",
+     "translation": "Me sorprendí tanto que no pude decir ni una palabra."
+    }
+   ]
+  },
+  {
+   "id": "n1-waoroka",
+   "title": "はおろか: por no hablar de, ni mucho menos",
+   "summary": "N + はおろか、M も / さえ … nombra un caso evidente y luego otro todavía más básico, normalmente en negativo: no sé leer hiragana, y menos aún kanji.",
+   "pattern": [
+    "N1 + はおろか、N2 も / さえ / まで + (negación)",
+    "V-forma de diccionario こと + はおろか"
+   ],
+   "body": [
+    "はおろか va detrás de un sustantivo o de V-forma de diccionario こと. El primer elemento es el caso más exigente, que por tanto queda excluido de entrada; el segundo, marcado con も, さえ o まで, es un caso más básico, y la oración dice que ni siquiera ese se cumple. El predicado suele ser negativo (読めない, ない, 行ったことがない) y el tono es de sorpresa o de queja. En español se suele traducir con «ni siquiera…, y mucho menos…».",
+    "Pertenece a la lengua escrita, con un registro entre neutro y formal. La oración principal expone un hecho; no es una petición, un deseo ni una orden.",
+    "El ejemplo de contraste usa どころか (雨はやむどころか、ますます強くなった): lejos de X, ocurrió lo contrario. どころか puede ir directamente detrás de un verbo e introduce un giro; はおろか presenta dos casos de una misma escala. Un error frecuente es usar はおろか en una oración afirmativa de elogio, donde lo natural es もちろん."
+   ],
+   "examples": [
+    {
+     "id": "n1-waoroka-1",
+     "translation": "Todavía no sé leer ni siquiera hiragana, y mucho menos kanji."
+    },
+    {
+     "id": "n1-waoroka-2",
+     "translation": "Nunca he ido ni siquiera a la prefectura de al lado, y mucho menos al extranjero."
+    },
+    {
+     "id": "n1-waoroka-3",
+     "translation": "Estoy tan ocupado que no tengo ni tiempo para dormir, por no hablar de días libres."
+    },
+    {
+     "id": "n1-waoroka-4",
+     "translation": "Con el hueso roto no puedo ni andar, y mucho menos correr."
+    },
+    {
+     "id": "n1-waoroka-5",
+     "translation": "En ese pueblo no hay ni siquiera una tienda de conveniencia, y mucho menos un hospital."
+    },
+    {
+     "id": "n1-waoroka-6",
+     "translation": "Lejos de parar, la lluvia se hizo cada vez más intensa."
+    }
+   ]
+  },
+  {
+   "id": "n1-bekarazu",
+   "title": "べからず: prohibido, no se debe",
+   "summary": "V-forma de diccionario + べからず es una prohibición escrita que aparece en carteles y refranes: 芝生に入るべからず (prohibido pisar el césped); delante de un sustantivo se convierte en べからざる.",
+   "pattern": [
+    "V-forma de diccionario + べからず (する → するべからず / すべからず)",
+    "V-forma de diccionario + べからざる + N (que no debe …)"
+   ],
+   "body": [
+    "べからず va detrás de la forma de diccionario de un verbo (する puede ser するべからず o すべからず) y prohíbe la acción. Su forma es del japonés clásico y aparece en avisos y reglamentos; también la usan refranes antiguos como 初心忘るべからず (no olvides nunca el espíritu con el que empezaste). Su forma para modificar sustantivos es べからざる: 忘れるべからざる功績 es un logro que no debe olvidarse.",
+    "Como es una orden dirigida a todo el mundo, no se dirige a una persona concreta y no se usa en la conversación, salvo en broma. Equivale a los carteles españoles con «Prohibido…» o «No…».",
+    "El ejemplo de contraste usa べきだ (謝るべきだと思う), que expresa lo que uno debería hacer y pertenece al japonés corriente, hablado y escrito. べからず es su antigua forma negativa usada como prohibición; no admite だ. Un error frecuente es escribir べからずだ o poner べからず delante de un sustantivo en lugar de べからざる."
+   ],
+   "examples": [
+    {
+     "id": "n1-bekarazu-1",
+     "translation": "Prohibido pisar el césped."
+    },
+    {
+     "id": "n1-bekarazu-2",
+     "translation": "Prohibido el paso a toda persona ajena."
+    },
+    {
+     "id": "n1-bekarazu-3",
+     "translation": "No tocar los objetos expuestos."
+    },
+    {
+     "id": "n1-bekarazu-4",
+     "translation": "Prohibido fotografiar sin autorización."
+    },
+    {
+     "id": "n1-bekarazu-5",
+     "translation": "Sus logros son algo que nunca debe olvidarse."
+    },
+    {
+     "id": "n1-bekarazu-6",
+     "translation": "Creo que deberías pedirle perdón."
+    }
+   ]
+  },
+  {
+   "id": "n1-beku",
+   "title": "べく: para, con el fin de",
+   "summary": "V-forma de diccionario + べく expresa en la lengua escrita formal la finalidad de una acción deliberada: se fue solo a Estados Unidos para hacer realidad su sueño.",
+   "pattern": [
+    "V-forma de diccionario + べく、(acción deliberada) (する → するべく / すべく)",
+    "V-forma de diccionario + べくして + V-た (tenía que ocurrir)"
+   ],
+   "body": [
+    "べく va detrás de la forma de diccionario de un verbo; する suele convertirse en すべく. Expresa la finalidad de un esfuerzo deliberado, a menudo serio, del sujeto (渡米した, 調査委員会が設置された, 全力を尽くします). Es propio de noticias, informes y discursos formales, como «con el fin de» en español. La oración principal no puede ser una petición ni una orden (べく…してください es incorrecto).",
+    "La expresión fija V べくして V-た (起こるべくして起こった) significa que algo ocurrió como tenía que ocurrir.",
+    "El ejemplo de contraste usa ために (家を買うために、毎月貯金している), la forma corriente de expresar finalidad. べく significa lo mismo, pero es formal y literario y solo va detrás de verbos. Un error frecuente es confundir べく con べからず: べく expresa un objetivo, べからず prohíbe."
+   ],
+   "examples": [
+    {
+     "id": "n1-beku-1",
+     "translation": "Para hacer realidad su sueño, se marchó solo a Estados Unidos."
+    },
+    {
+     "id": "n1-beku-2",
+     "translation": "Se creó una comisión de investigación con el fin de esclarecer las causas del accidente."
+    },
+    {
+     "id": "n1-beku-3",
+     "translation": "Haré todo lo posible para estar a la altura de sus expectativas."
+    },
+    {
+     "id": "n1-beku-4",
+     "translation": "Lo esperé en la estación para verlo, pero al final no apareció."
+    },
+    {
+     "id": "n1-beku-5",
+     "translation": "Fue un accidente que tenía que ocurrir."
+    },
+    {
+     "id": "n1-beku-6",
+     "translation": "Ahorro todos los meses para comprarme una casa."
+    }
+   ]
+  },
+  {
+   "id": "n1-majiki",
+   "title": "まじき: conducta inadmisible en alguien",
+   "summary": "N にあるまじき + N condena un comportamiento que alguien con un determinado papel nunca debe mostrar: una conducta impropia de un profesor.",
+   "pattern": [
+    "N (papel) + にあるまじき + N (行為 / 発言 / 態度)",
+    "N として + V-forma de diccionario + まじき + N"
+   ],
+   "body": [
+    "まじき es la forma atributiva del clásico まじ («no debe»). Va detrás de la forma de diccionario de un verbo y delante de un sustantivo. El marco más frecuente es N にあるまじき N: 教師にあるまじき行為, 政治家にあるまじき暴言. Con として son posibles otros verbos: 公務員として言うまじき発言. 許すまじき significa «imperdonable».",
+    "Es una condena escrita y tajante, propia de noticias, editoriales y críticas formales, como «impropio de» o «indigno de» en español; nunca se usa para elogiarse a uno mismo.",
+    "El ejemplo de contraste usa たる (裁判官たる者): N たる N significa «quien es digno de ser N» y sirve para expresar cómo debe ser esa persona. たる establece el ideal; まじき nombra la conducta que lo traiciona. Un error frecuente es terminar una oración con まじき: tiene que ir delante de un sustantivo."
+   ],
+   "examples": [
+    {
+     "id": "n1-majiki-1",
+     "translation": "Es una conducta impropia de un profesor."
+    },
+    {
+     "id": "n1-majiki-2",
+     "translation": "Filtrar datos de los pacientes es algo inadmisible en un médico."
+    },
+    {
+     "id": "n1-majiki-3",
+     "translation": "Unas declaraciones ofensivas indignas de un político recibieron duras críticas."
+    },
+    {
+     "id": "n1-majiki-4",
+     "translation": "Es una traición imperdonable."
+    },
+    {
+     "id": "n1-majiki-5",
+     "translation": "Fue un comentario que un funcionario jamás debería hacer."
+    },
+    {
+     "id": "n1-majiki-6",
+     "translation": "Un juez, como tal, no debe dejarse llevar por sus sentimientos personales."
+    }
+   ]
+  },
+  {
+   "id": "n1-mademonai",
+   "title": "までもない y までだ: no hace falta; simplemente, no he hecho más que",
+   "summary": "V-forma de diccionario + までもない dice que una acción es innecesaria porque el asunto es evidente o de poca importancia; V-forma de diccionario + までだ dice que uno simplemente tomará el camino que queda; V-た + までだ dice que uno no hizo más que algo.",
+   "pattern": [
+    "V-forma de diccionario + までもない / までもなく",
+    "V-forma de diccionario + までだ (determinación: simplemente …)",
+    "V-た + までだ (no hice más que …)"
+   ],
+   "body": [
+    "までもない va detrás de la forma de diccionario: la acción no hace falta porque la cuestión es clara o de poca importancia (病院に行くまでもない). 言うまでもない y 言うまでもなく («ni que decir tiene») son las formas más habituales; までもなく enlaza con una oración que sigue.",
+    "までだ detrás de la forma de diccionario expresa determinación: si nada más funciona, simplemente haré esto (一から挑戦するまでだ), a menudo después de ても o なら. Detrás de la forma た quita importancia a la propia acción: no hice más que eso (事実を述べたまでです). Ambos usos tienen un registro entre neutro y formal.",
+    "El ejemplo de contraste usa しかない (歩いて帰るしかない): no hay otra opción, dicho con resignación. までだ comparte ese sentido, pero añade una determinación serena. Un error frecuente es poner la forma ない delante de までもない (言わないまでもない): eso corresponde a ないまでも, que es otro patrón."
+   ],
+   "examples": [
+    {
+     "id": "n1-mademonai-1",
+     "translation": "Casi no hace falta decirlo, pero llegar tarde está terminantemente prohibido."
+    },
+    {
+     "id": "n1-mademonai-2",
+     "translation": "Con una herida tan pequeña, no hace falta ir al hospital."
+    },
+    {
+     "id": "n1-mademonai-3",
+     "translation": "Sin necesidad de comprobarlo, la respuesta estaba clara."
+    },
+    {
+     "id": "n1-mademonai-4",
+     "translation": "Aunque se opongan, seguiré mi camino y punto."
+    },
+    {
+     "id": "n1-mademonai-5",
+     "translation": "Si no sale bien, simplemente volveré a intentarlo desde cero."
+    },
+    {
+     "id": "n1-mademonai-6",
+     "translation": "No he hecho más que exponer los hechos."
+    },
+    {
+     "id": "n1-mademonai-7",
+     "translation": "He perdido el último tren, así que no me queda más remedio que volver a pie."
+    }
+   ]
+  },
+  {
+   "id": "n1-mosarukotonagara",
+   "title": "もさることながら: X, por supuesto, pero sobre todo Y",
+   "summary": "N1 + もさることながら、N2 + も / が … reconoce que N1 importa y luego destaca todavía más N2: la comida es buena, desde luego, pero el ambiente también es estupendo.",
+   "pattern": [
+    "N1 + もさることながら、N2 + も / が + (valoración)"
+   ],
+   "body": [
+    "もさることながら va detrás de un sustantivo. El primer elemento se reconoce como bueno o importante; el segundo es el que el hablante quiere destacar de verdad, marcado con も o con が. Los dos elementos pertenecen a lo mismo que se juzga (la comida y el ambiente de un restaurante, la capacidad y el carácter de un candidato).",
+    "Pertenece a la lengua escrita, con un registro entre neutro y formal; es habitual en reseñas, discursos y ensayos, y el tono suele ser positivo o valorativo, no una simple enumeración de hechos.",
+    "El ejemplo de contraste usa はもちろん (週末はもちろん、平日も混んでいる): X va de suyo, y además Y. はもちろん es una suma neutra y sirve para simples hechos; もさることながら sopesa dos cualidades y carga el peso en la segunda. Un error frecuente es confundirlo con はおろか, que suele ir delante de un predicado negativo y subraya lo poco que se cumple."
+   ],
+   "examples": [
+    {
+     "id": "n1-mosarukotonagara-1",
+     "translation": "La comida es buena, desde luego, pero el ambiente del local también es estupendo."
+    },
+    {
+     "id": "n1-mosarukotonagara-2",
+     "translation": "Su capacidad contó, pero lo que más se valoró fue su forma de ser."
+    },
+    {
+     "id": "n1-mosarukotonagara-3",
+     "translation": "El diseño importaba, claro, pero pusimos especial empeño en que fuera fácil de usar."
+    },
+    {
+     "id": "n1-mosarukotonagara-4",
+     "translation": "Las notas importan, pero quiero que valores aún más tu esfuerzo diario."
+    },
+    {
+     "id": "n1-mosarukotonagara-5",
+     "translation": "El esfuerzo de los jugadores fue notable, pero en este partido brilló sobre todo la dirección del entrenador."
+    },
+    {
+     "id": "n1-mosarukotonagara-6",
+     "translation": "Esta tienda está llena de gente no solo los fines de semana, sino también entre semana."
+    }
+   ]
+  },
+  {
+   "id": "n1-monowo",
+   "title": "ものを: si tan solo, habría bastado con…, y sin embargo",
+   "summary": "Forma llana + ものを expresa pesar o reproche porque no se hizo algo que era fácil: si me lo hubieras consultado; con una disculpa se habría arreglado, y sin embargo siguió empeñado.",
+   "pattern": [
+    "V-ば / V-たら + よかった / 済んだ + ものを。",
+    "forma llana + ものを、(lo que pasó en realidad)"
+   ],
+   "body": [
+    "ものを va detrás de una forma llana, normalmente una condición irreal con ば (相談してくれればよかった, 謝れば済んだ, 言ってくれれば手伝った). Dice que el mejor resultado estaba al alcance de la mano, y el hablante está frustrado o lamenta que no se haya producido. Puede cerrar la oración y dejar la queja en el aire, como «si me lo hubieras dicho…» en español, o introducir lo que pasó en realidad.",
+    "Es literario y emotivo; en la lengua hablada el equivalente corriente es のに (相談してくれればよかったのに).",
+    "El ejemplo de contraste usa ものの (大学には入ったものの、授業についていけない): aunque un hecho real es cierto, no se produce el resultado esperado. ものの concede un hecho; ものを lamenta o reprocha, normalmente un resultado mejor que estaba al alcance. Un error frecuente es usar ものを en una oración neutra de «aunque», sin pesar ni reproche."
+   ],
+   "examples": [
+    {
+     "id": "n1-monowo-1",
+     "translation": "Si me lo hubieras consultado aunque fuera con una palabra…"
+    },
+    {
+     "id": "n1-monowo-2",
+     "translation": "Con pedir perdón se habría arreglado, y sin embargo siguió empeñado en no dar su brazo a torcer."
+    },
+    {
+     "id": "n1-monowo-3",
+     "translation": "Con haberme callado habría bastado, pero fui y dije algo que sobraba."
+    },
+    {
+     "id": "n1-monowo-4",
+     "translation": "Si hubiera ido antes al hospital, se habría curado enseguida."
+    },
+    {
+     "id": "n1-monowo-5",
+     "translation": "Si hubiera esperado un poco, lo habría comprado más barato, pero me precipité."
+    },
+    {
+     "id": "n1-monowo-6",
+     "translation": "Entré en la universidad, pero no consigo seguir las clases."
+    }
+   ]
+  },
+  {
+   "id": "n1-yueni",
+   "title": "ゆえ(に): por, debido a",
+   "summary": "N / forma llana + ゆえ(に) expresa una causa en estilo escrito formal; ゆえの + N nombra algo causado por ella: un error propio de la juventud.",
+   "pattern": [
+    "N + ゆえ(に)、… / N + ゆえの + N",
+    "forma llana (adjetivo -na / N である) + が + ゆえに"
+   ],
+   "body": [
+    "ゆえ va directamente detrás de un sustantivo (若さゆえ, 貧しさゆえに, 経験不足ゆえに) o de una oración en forma llana, a menudo con が en medio (立場であるがゆえに, 愛するがゆえに). ゆえに enlaza con una oración que sigue, y ゆえの, con un sustantivo. También aparece solo al principio de una oración con el sentido de «por lo tanto» en lógica y matemáticas.",
+    "Es anticuado y formal, propio de ensayos, discursos y textos literarios, algo así como «por mor de» o «en razón de» en español. がゆえに subraya «precisamente porque».",
+    "El ejemplo de contraste usa ため (大雪のため、列車が運休した), la forma escrita habitual de expresar una causa, frecuente en avisos y comunicados. ため necesita の detrás de un sustantivo; ゆえ se une directamente al sustantivo. Un error frecuente es usar ゆえ en una conversación informal, donde suena teatral."
+   ],
+   "examples": [
+    {
+     "id": "n1-yueni-1",
+     "translation": "Fue un error propio de la juventud."
+    },
+    {
+     "id": "n1-yueni-2",
+     "translation": "Por falta de experiencia, me equivoqué al decidir."
+    },
+    {
+     "id": "n1-yueni-3",
+     "translation": "Debido a la pobreza, renunció a seguir estudiando."
+    },
+    {
+     "id": "n1-yueni-4",
+     "translation": "Precisamente porque se trata de un cargo de responsabilidad, se exige prudencia en lo que se dice."
+    },
+    {
+     "id": "n1-yueni-5",
+     "translation": "Precisamente porque los quería, decidí tratarlos con dureza."
+    },
+    {
+     "id": "n1-yueni-6",
+     "translation": "Debido a las fuertes nevadas, se suspendió el servicio de trenes."
+    }
+   ]
+  },
+  {
+   "id": "n1-wooite",
+   "title": "をおいて: aparte de X, no hay otro",
+   "summary": "N + をおいてほかに〜ない dice que X es la única opción posible: nadie más que él puede asumir este papel.",
+   "pattern": [
+    "N + をおいて(ほかに) + (いない / ない)",
+    "何をおいても (antes que nada)"
+   ],
+   "body": [
+    "をおいて va detrás de un sustantivo, normalmente una persona, un lugar o un momento que se tiene en gran estima, y suele ir seguido de ほかに y de una negación de existencia (ほかにいない, ほかにない) o de una pregunta retórica (彼をおいてほかに誰がいるだろうか). El sentido es «X es el único». Es formal y valorativo, y se usa para elogiar o para subrayar una oportunidad única (今をおいて、チャンスはない).",
+    "La expresión 何をおいても significa «dejando todo lo demás a un lado, antes que nada».",
+    "El ejemplo de contraste usa を除いて (日曜を除いて、毎日営業しています): excluir a X de un grupo, una simple excepción neutra, como «excepto» o «salvo» en español. をおいて hace lo contrario: destaca a X como la única opción posible. Un error frecuente es usar をおいて para una simple excepción (日曜をおいて毎日営業), donde hace falta を除いて o 以外."
+   ],
+   "examples": [
+    {
+     "id": "n1-wooite-1",
+     "translation": "No hay nadie más que él a quien se le pueda confiar este papel."
+    },
+    {
+     "id": "n1-wooite-2",
+     "translation": "Si quieres aprender la cultura tradicional japonesa, no hay lugar como Kioto."
+    },
+    {
+     "id": "n1-wooite-3",
+     "translation": "Si no es ahora, no habrá otra oportunidad para la reforma."
+    },
+    {
+     "id": "n1-wooite-4",
+     "translation": "Antes que nada, me aseguré de que mi familia estuviera a salvo."
+    },
+    {
+     "id": "n1-wooite-5",
+     "translation": "Abrimos todos los días excepto los domingos."
+    }
+   ]
+  },
+  {
+   "id": "n1-wokawakirini",
+   "title": "を皮切りに: empezando por, a partir de",
+   "summary": "N + を皮切りに nombra el primero de una serie de acontecimientos que luego se extienden o continúan: empezando por Tokio, arranca una gira por todo el país.",
+   "pattern": [
+    "N + を皮切りに(して)、(serie de acontecimientos)",
+    "N + を皮切りとして"
+   ],
+   "body": [
+    "を皮切りに va detrás de un sustantivo que nombra el primer acontecimiento, lugar o acto de una serie (東京公演, 彼の発言, 大阪店の開店, 沖縄). La oración principal describe cómo continúa o se extiende la serie, a menudo con 次々と, 各地で o 全国. Su registro va de neutro a formal y es frecuente en noticias y textos empresariales.",
+    "La serie suele ser algo dinámico o que se expande: giras, inauguraciones, declaraciones, lanzamientos.",
+    "El ejemplo de contraste usa をきっかけに (入院したのをきっかけに、たばこをやめた): un hecho que desencadenó un único cambio. をきっかけに no necesita una serie; を皮切りに marca el primero de muchos. Un error frecuente es usar を皮切りに para un único cambio personal, donde suena raro."
+   ],
+   "examples": [
+    {
+     "id": "n1-wokawakirini-1",
+     "translation": "La gira nacional arranca con un concierto en Tokio."
+    },
+    {
+     "id": "n1-wokawakirini-2",
+     "translation": "A partir de su comentario, empezaron a surgir objeciones una tras otra."
+    },
+    {
+     "id": "n1-wokawakirini-3",
+     "translation": "Empezando por la apertura de la tienda de Osaka, tienen previsto abrir también tiendas en el extranjero."
+    },
+    {
+     "id": "n1-wokawakirini-4",
+     "translation": "A partir de esta obra, llegaron un éxito tras otro."
+    },
+    {
+     "id": "n1-wokawakirini-5",
+     "translation": "Empezando por Okinawa, se fue anunciando el comienzo de la temporada de lluvias en cada región."
+    },
+    {
+     "id": "n1-wokawakirini-6",
+     "translation": "Mi ingreso en el hospital fue lo que me hizo dejar de fumar."
+    }
+   ]
+  },
+  {
+   "id": "n1-wokinjienai",
+   "title": "を禁じ得ない: no poder contener un sentimiento",
+   "summary": "Sustantivo de emoción + を禁じ得ない dice, en estilo escrito formal, que el hablante no puede contener un sentimiento como las lágrimas, la ira, la sorpresa o la compasión.",
+   "pattern": [
+    "N (涙 / 怒り / 驚き / 同情) + を禁じ得ない"
+   ],
+   "body": [
+    "を禁じ得ない va detrás de un sustantivo de emoción (涙, 怒り, 驚き, 同情, 寂しさ) y significa literalmente «no poder prohibir(se)». La causa suele indicarse antes con に o には (彼の対応には, 突然の訃報に). El pasado es 禁じ得なかった. Se usa para los sentimientos del propio hablante, en discursos, editoriales y textos formales.",
+    "Aquí 得る se lee え (禁じ得ない, きんじえない). La forma pertenece al estilo escrito; en la lengua hablada se dice つい泣いてしまった o 怒らずにはいられない.",
+    "El ejemplo de contraste usa ずにはいられない (抗議せずにはいられなかった): va detrás de la raíz de la forma ない de un verbo y significa «no poder evitar hacer algo». を禁じ得ない necesita un sustantivo de emoción con を. Un error frecuente es unir を禁じ得ない a un verbo (笑うを禁じ得ない)."
+   ],
+   "examples": [
+    {
+     "id": "n1-wokinjienai-1",
+     "translation": "Al escuchar el relato de la víctima, no pude contener las lágrimas."
+    },
+    {
+     "id": "n1-wokinjienai-2",
+     "translation": "No puedo evitar indignarme ante su respuesta irresponsable."
+    },
+    {
+     "id": "n1-wokinjienai-3",
+     "translation": "No puedo ocultar mi conmoción ante la repentina noticia de su fallecimiento."
+    },
+    {
+     "id": "n1-wokinjienai-4",
+     "translation": "No puedo evitar cierta tristeza al ver el declive de las zonas rurales."
+    },
+    {
+     "id": "n1-wokinjienai-5",
+     "translation": "No puedo evitar sentir compasión por su situación tras haber perdido a su familia."
+    },
+    {
+     "id": "n1-wokinjienai-6",
+     "translation": "Era tan injusto que no pude evitar protestar."
+    }
+   ]
+  },
+  {
+   "id": "n1-woyoginakusareru",
+   "title": "を余儀なくされる: verse obligado a, no tener más remedio que",
+   "summary": "Sustantivo de acción + を余儀なくされる dice que unas circunstancias ajenas a la voluntad de alguien lo obligaron a hacer algo no deseado: el torneo tuvo que suspenderse.",
+   "pattern": [
+    "N (中止 / 引退 / 避難生活) + を余儀なくされる",
+    "causa + が + N + を余儀なくさせる (obliga a alguien a)"
+   ],
+   "body": [
+    "を余儀なくされる va detrás de un sustantivo de acción, a menudo un sustantivo verbal (中止, 閉鎖, 引退, 変更, 避難生活) o V-forma de diccionario こと. La causa escapa al control del sujeto y suele indicarse con で, により o のため: un tifón, una crisis, una lesión. La forma activa を余儀なくさせる tiene la causa como sujeto: 資金難が見直しを余儀なくさせた.",
+    "Es formal y frecuente en las noticias; el tono es objetivo, pero deja entrever pesar.",
+    "El ejemplo de contraste usa ざるを得ない (外出は控えざるを得ない): va detrás de la raíz de la forma ない de un verbo y expresa el propio juicio del hablante de que no hay otra salida. を余儀なくされる lleva un sustantivo y cuenta algo impuesto desde fuera. Un error frecuente es usar を余儀なくされる para una decisión que uno simplemente tomó por voluntad propia."
+   ],
+   "examples": [
+    {
+     "id": "n1-woyoginakusareru-1",
+     "translation": "A causa del tifón, se vieron obligados a suspender el torneo."
+    },
+    {
+     "id": "n1-woyoginakusareru-2",
+     "translation": "Las dificultades económicas obligaron a revisar el plan."
+    },
+    {
+     "id": "n1-woyoginakusareru-3",
+     "translation": "Las lesiones repetidas lo obligaron a retirarse."
+    },
+    {
+     "id": "n1-woyoginakusareru-4",
+     "translation": "Los vecinos se ven obligados a vivir como evacuados desde hace mucho tiempo."
+    },
+    {
+     "id": "n1-woyoginakusareru-5",
+     "translation": "Por la ventisca, nos vimos obligados a pasar la noche dentro del vehículo."
+    },
+    {
+     "id": "n1-woyoginakusareru-6",
+     "translation": "Llueve tanto que no me queda más remedio que quedarme en casa."
+    }
+   ]
+  },
+  {
+   "id": "n1-womonotomosezu",
+   "title": "をものともせず: sin dejarse amilanar por, desafiando",
+   "summary": "N + をものともせず elogia a alguien que sigue adelante a pesar de un obstáculo serio, como una lesión, una tormenta o la oposición de otros, sin dejarse amilanar.",
+   "pattern": [
+    "N (obstáculo) + をものともせず(に)、(acción valiente)"
+   ],
+   "body": [
+    "をものともせず va detrás de un sustantivo que nombra una dificultad o un obstáculo: 大けが, 激しい雨, 周囲の反対, 危険. La oración principal es una acción decidida que tiene éxito o despierta admiración. El hablante describe el valor de otra persona, así que normalmente no se usa para hablar de uno mismo.",
+    "Es escrito, narrativo y admirativo, frecuente en las crónicas deportivas y en las noticias.",
+    "El ejemplo de contraste usa にもかかわらず (体調が悪いにもかかわらず、出勤した): «a pesar de», una concesión neutra que va detrás de sustantivos u oraciones y no lleva elogio. をものともせず solo va detrás de un sustantivo que nombra un obstáculo y expresa admiración por la persona. Un error frecuente es usar をものともせず para una molestia menor o para las propias acciones."
+   ],
+   "examples": [
+    {
+     "id": "n1-womonotomosezu-1",
+     "translation": "Sin dejarse amilanar por una lesión grave, siguió jugando hasta el final."
+    },
+    {
+     "id": "n1-womonotomosezu-2",
+     "translation": "Desafiando la lluvia torrencial, corrió hasta la meta."
+    },
+    {
+     "id": "n1-womonotomosezu-3",
+     "translation": "Haciendo caso omiso de la oposición de su entorno, se lanzó a montar su propia empresa."
+    },
+    {
+     "id": "n1-womonotomosezu-4",
+     "translation": "El equipo de rescate se dirigió al lugar sin arredrarse ante el peligro."
+    },
+    {
+     "id": "n1-womonotomosezu-5",
+     "translation": "Fui a trabajar a pesar de que me encontraba mal."
+    }
+   ]
+  },
+  {
+   "id": "n1-ngatame",
+   "title": "んがため: para, con el único fin de",
+   "summary": "Raíz de V-ない + んがため(に) expresa en estilo literario un propósito firme y único: para ganar, no se detuvo ante nada.",
+   "pattern": [
+    "raíz de V-ない + んがため(に) (する → せんがため)",
+    "raíz de V-ない + んがための + N"
+   ],
+   "body": [
+    "んがため es la antigua ん volitiva más が y ため. Va detrás de la raíz de la forma ない de un verbo (勝た, 養わ, 集め); する se convierte en せ (明らかにせんがため, 合格せんがため). Subraya un objetivo firme por el que el sujeto hace un esfuerzo grande o extremo. Delante de un sustantivo se convierte en んがための, que a menudo tiene un matiz crítico (注目を集めんがための発言).",
+    "Es literario y poco frecuente en la lengua hablada; ために es la forma corriente, y べく, la formal.",
+    "El ejemplo de contraste usa んばかり (あふれんばかりの笑顔): la misma raíz de la forma ない y la misma ん, pero con el sentido de «como a punto de desbordarse», una descripción de intensidad, no un propósito. Un error frecuente es poner la forma de diccionario delante de んがため (勝つんがため)."
+   ],
+   "examples": [
+    {
+     "id": "n1-ngatame-1",
+     "translation": "Con tal de ganar, no se detuvo ante nada."
+    },
+    {
+     "id": "n1-ngatame-2",
+     "translation": "Para mantener a su familia, trabajó día y noche."
+    },
+    {
+     "id": "n1-ngatame-3",
+     "translation": "Subió al estrado de los testigos con el fin de sacar a la luz la verdad."
+    },
+    {
+     "id": "n1-ngatame-4",
+     "translation": "Para aprobar, le quité horas al sueño y estudié."
+    },
+    {
+     "id": "n1-ngatame-5",
+     "translation": "No puedo verlo más que como un comentario hecho para llamar la atención."
+    },
+    {
+     "id": "n1-ngatame-6",
+     "translation": "Nos recibieron con una sonrisa radiante."
+    }
+   ]
+  }
+ ]
+}

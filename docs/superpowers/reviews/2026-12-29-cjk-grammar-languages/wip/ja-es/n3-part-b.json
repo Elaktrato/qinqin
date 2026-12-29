@@ -1,0 +1,1212 @@
+{
+ "lessons": [
+  {
+   "id": "n3-bakari",
+   "title": "ばかり: solo, nada más que",
+   "summary": "N + ばかり indica que todo es de un mismo tipo o que alguien solo hace una cosa, a menudo con un matiz de crítica.",
+   "pattern": [
+    "N ばかり V",
+    "N ばかり だ"
+   ],
+   "body": [
+    "ばかり va detrás de un sustantivo y significa «nada más que» o «todo». Puede ocupar el lugar de を o が (甘いものばかり食べる) y puede ir seguido de otras partículas (猫にばかり話しかける). Con だ al final describe un grupo formado por elementos de un solo tipo: このクラスは女の子ばかりだ. El hablante suele sentir que la cantidad es excesiva o desequilibrada, así que ばかり a menudo suena a queja, como el español «no hace más que…».",
+    "El ejemplo de contraste usa だけ, que significa «solo» de forma neutra y limitadora: 参加したのは私だけだった («fui el único que participó»). ばかり no encaja ahí, porque describe una gran cantidad de lo mismo, no un límite a un solo elemento.",
+    "Un error frecuente es usar しか con un verbo afirmativo. しか exige un verbo en negativa (甘いものしか食べない); ばかり va con el verbo en afirmativa (甘いものばかり食べる)."
+   ],
+   "examples": [
+    {
+     "id": "n3-bakari-1",
+     "translation": "Mi hermano pequeño no come más que dulces."
+    },
+    {
+     "id": "n3-bakari-2",
+     "translation": "En esta clase son todo chicas."
+    },
+    {
+     "id": "n3-bakari-3",
+     "translation": "Últimamente no hay más que días de lluvia y no puedo hacer la colada."
+    },
+    {
+     "id": "n3-bakari-4",
+     "translation": "Él no hace más que quejarse."
+    },
+    {
+     "id": "n3-bakari-5",
+     "translation": "Ella solo habla de sí misma."
+    },
+    {
+     "id": "n3-bakari-6",
+     "translation": "Fui el único que participó."
+    }
+   ]
+  },
+  {
+   "id": "n3-te-bakari-iru",
+   "title": "てばかりいる: no hacer más que…",
+   "summary": "V-て + ばかりいる indica que alguien hace lo mismo una y otra vez, normalmente con un tono de crítica.",
+   "pattern": [
+    "V-て ばかり いる",
+    "V-て ばかり だ"
+   ],
+   "body": [
+    "Añade ばかりいる a la forma て del verbo: 寝てばかりいる, 遊んでばかりいる. いる se conjuga con normalidad (ばかりいた, ばかりいないで), y en forma abreviada también se usa ばかりだ. La oración significa que la persona solo hace eso, una y otra vez, y que al hablante no le gusta.",
+    "El ejemplo de contraste usa たばかり («acabar de hacer»), que se une a la forma た: 来たばかり («acabo de llegar»). Se parecen, pero significan cosas distintas: 来たばかり habla de tiempo; 寝てばかりいる, de repetición.",
+    "Un error frecuente es unir ばかりいる a la forma た o a la forma de diccionario. 泣いたばかりいた y 泣くばかりいた son incorrectas; debe ser 泣いてばかりいた."
+   ],
+   "examples": [
+    {
+     "id": "n3-te-bakari-iru-1",
+     "translation": "Mi hermano mayor no hace más que jugar a videojuegos todos los días."
+    },
+    {
+     "id": "n3-te-bakari-iru-2",
+     "translation": "Deja de estar todo el rato durmiendo y ayuda un poco."
+    },
+    {
+     "id": "n3-te-bakari-iru-3",
+     "translation": "Ella no hacía más que llorar."
+    },
+    {
+     "id": "n3-te-bakari-iru-4",
+     "translation": "Si no haces más que divertirte, vas a suspender el examen."
+    },
+    {
+     "id": "n3-te-bakari-iru-5",
+     "translation": "Yamaguchi se pasó toda la reunión mirando el móvil."
+    },
+    {
+     "id": "n3-te-bakari-iru-6",
+     "translation": "Acabo de llegar a Japón y todavía no tengo amigos."
+    }
+   ]
+  },
+  {
+   "id": "n3-mama",
+   "title": "まま: tal cual, sin cambiar",
+   "summary": "まま indica que un estado sigue sin cambiar mientras ocurre otra cosa: con la ventana abierta, con los zapatos puestos, crudo.",
+   "pattern": [
+    "V-た / V-ない まま",
+    "N の まま",
+    "い-A まま / な-A な まま"
+   ],
+   "body": [
+    "まま va detrás de la forma た (開けたまま), de la forma ない (言わないまま), de un sustantivo con の (生のまま) o de un adjetivo (熱いまま, きれいなまま). Describe un estado que se deja como está mientras se realiza la acción principal, a menudo cuando eso es raro o inesperado: 窓を開けたまま寝てしまった. Equivale a construcciones españolas como «con la ventana abierta» o «sin quitarse los zapatos». ままにする significa «dejar algo en ese estado».",
+    "El ejemplo de contraste usa ながら, que une dos acciones que la misma persona hace a la vez (歌を歌いながら料理をする), como el gerundio español «cocinar cantando». まま habla de un estado que continúa, no de una segunda acción, y no se une a la raíz de ます.",
+    "Un error frecuente es usar la forma て o la forma de diccionario: 靴をはいてまま y 靴をはくまま son incorrectas; di 靴をはいたまま."
+   ],
+   "examples": [
+    {
+     "id": "n3-mama-1",
+     "translation": "Me quedé dormido con la ventana abierta."
+    },
+    {
+     "id": "n3-mama-2",
+     "translation": "Por favor, no entre en la habitación con los zapatos puestos."
+    },
+    {
+     "id": "n3-mama-3",
+     "translation": "Las verduras también están buenas crudas."
+    },
+    {
+     "id": "n3-mama-4",
+     "translation": "Deja la habitación limpia tal como está, ¿vale?"
+    },
+    {
+     "id": "n3-mama-5",
+     "translation": "Se fue a casa sin decir nada."
+    },
+    {
+     "id": "n3-mama-6",
+     "translation": "Cocino cantando."
+    }
+   ]
+  },
+  {
+   "id": "n3-zuni-naide",
+   "title": "ずに y ないで: sin hacer",
+   "summary": "Raíz de V-ない + ずに y V-ない + で significan «sin + infinitivo»; ずに es algo más escrito, y solo ないで sirve para pedir algo.",
+   "pattern": [
+    "raíz de V-ない + ずに (する → せずに)",
+    "V-ない + で"
+   ],
+   "body": [
+    "Toma la forma ない, quita ない y añade ずに: 食べない → 食べずに, 使わない → 使わずに. La única excepción es する, que pasa a せずに. ないで es la forma ない más で: 持たないで. Ambas describen que se realiza la acción principal sin hacer la primera, como el español «sin + infinitivo»: 朝ご飯を食べずに家を出た. ずに suena algo más escrito o formal; ないで es lo habitual en la lengua hablada. Solo ないで puede formar una petición: 吸わないでください.",
+    "El ejemplo de contraste usa なくて, que expresa una causa o un estado posterior y que también se une a adjetivos: 難しくなくて、安心した. ずに y ないで no se unen a adjetivos y significan «sin hacer», no «porque algo no era así».",
+    "Un error frecuente es decir しずに para する. La forma correcta es せずに: 宿題をせずに寝た."
+   ],
+   "examples": [
+    {
+     "id": "n3-zuni-naide-1",
+     "translation": "Salí de casa sin desayunar."
+    },
+    {
+     "id": "n3-zuni-naide-2",
+     "translation": "Intenta leerlo sin usar el diccionario."
+    },
+    {
+     "id": "n3-zuni-naide-3",
+     "translation": "Me fui a dormir sin hacer los deberes."
+    },
+    {
+     "id": "n3-zuni-naide-4",
+     "translation": "Salí sin paraguas."
+    },
+    {
+     "id": "n3-zuni-naide-5",
+     "translation": "Por favor, no levanten la voz aquí."
+    },
+    {
+     "id": "n3-zuni-naide-6",
+     "translation": "El examen no era difícil, así que me quedé tranquilo."
+    }
+   ]
+  },
+  {
+   "id": "n3-kawari-ni",
+   "title": "代わりに: en lugar de, a cambio de",
+   "summary": "代わりに indica que una cosa o persona ocupa el lugar de otra, o que un hecho se compensa con otro.",
+   "pattern": [
+    "N の 代わりに",
+    "V-dicc. / A 代わりに"
+   ],
+   "body": [
+    "Detrás de un sustantivo se usa の代わりに: 部長の代わりに («en lugar del jefe»), 米の代わりに («en vez de arroz»). Detrás de un verbo o un adjetivo en forma llana, 代わりに significa «en lugar de hacer» (電話する代わりに、メールを送った) o «a cambio de» (英語を教える代わりに、日本語を教えてもらった). Con adjetivos suele compensar un punto negativo con uno positivo, como el español «en cambio»: 駅から遠い代わりに、家賃が安い.",
+    "El ejemplo de contraste usa ために, que expresa finalidad: 試験に合格するために、毎晩勉強している. ために dice para qué sirve algo; 代わりに dice qué sustituye.",
+    "Un error frecuente es omitir の detrás de un sustantivo. 部長代わりに no es la forma habitual; di 部長の代わりに."
+   ],
+   "examples": [
+    {
+     "id": "n3-kawari-ni-1",
+     "translation": "Iré yo a la reunión en lugar del jefe."
+    },
+    {
+     "id": "n3-kawari-ni-2",
+     "translation": "Comí pan en vez de arroz."
+    },
+    {
+     "id": "n3-kawari-ni-3",
+     "translation": "A cambio de enseñar inglés, me dieron clases de japonés."
+    },
+    {
+     "id": "n3-kawari-ni-4",
+     "translation": "Este piso está lejos de la estación, pero en cambio el alquiler es barato."
+    },
+    {
+     "id": "n3-kawari-ni-5",
+     "translation": "En lugar de llamar, mandé un correo."
+    },
+    {
+     "id": "n3-kawari-ni-6",
+     "translation": "Estudio todas las noches para aprobar el examen."
+    }
+   ]
+  },
+  {
+   "id": "n3-tsuideni",
+   "title": "ついでに: ya que estás, aprovechando",
+   "summary": "ついでに indica que aprovechas una actividad para hacer también otra cosa.",
+   "pattern": [
+    "V-dicc. / V-た ついでに",
+    "N の ついでに"
+   ],
+   "body": [
+    "ついでに va detrás de un verbo en forma de diccionario o en forma た (駅へ行くついでに, 散歩したついでに) o de un sustantivo con の (買い物のついでに). La primera parte es la actividad principal; la segunda es algo extra que se hace porque ya se está haciendo lo primero, como el español «aprovechando que…» o «ya que…»: 買い物のついでに、郵便局に寄った. Es frecuente en peticiones: 行くついでに、これを出してくれる.",
+    "El ejemplo de contraste usa ながら, que une dos acciones realizadas exactamente al mismo tiempo (テレビを見ながらご飯を食べる). ついでに trata de aprovechar una ocasión, y las dos acciones suelen ocurrir una después de otra.",
+    "Un error frecuente es omitir の detrás de un sustantivo: 買い物ついでに existe como expresión fija, pero en el patrón normal di 買い物のついでに. Nunca uses ついでに con la raíz de ます: 見ついでに es incorrecto."
+   ],
+   "examples": [
+    {
+     "id": "n3-tsuideni-1",
+     "translation": "Aprovechando que había salido a comprar, pasé por correos."
+    },
+    {
+     "id": "n3-tsuideni-2",
+     "translation": "Ya que vas a la estación, ¿me echas esta carta al correo?"
+    },
+    {
+     "id": "n3-tsuideni-3",
+     "translation": "Aproveché el paseo para comprar pan."
+    },
+    {
+     "id": "n3-tsuideni-4",
+     "translation": "Aprovechando el viaje a Kioto, fui también a Osaka."
+    },
+    {
+     "id": "n3-tsuideni-5",
+     "translation": "Aprovechando que estaba haciendo limpieza, pasé un trapo también a las ventanas."
+    },
+    {
+     "id": "n3-tsuideni-6",
+     "translation": "Como mientras veo la tele."
+    }
+   ]
+  },
+  {
+   "id": "n3-toori-ni",
+   "title": "とおり(に): tal como, según",
+   "summary": "とおり(に) indica que algo se hace u ocurre exactamente como se dijo, se escribió, se planeó o se pensó.",
+   "pattern": [
+    "V-dicc. / V-た とおり(に)",
+    "N の とおり(に)",
+    "N どおり(に)"
+   ],
+   "body": [
+    "とおり va detrás de un verbo en forma de diccionario o en forma た (書いてあるとおりに, 言ったとおり) o de un sustantivo con の (地図のとおりに). Justo detrás de un sustantivo pasa a どおり: 計画どおり, 予定どおり. Con に describe cómo se realiza una acción (説明書のとおりに組み立てる); con だ confirma que el resultado coincidió (先生の言ったとおりだった). Al principio de la oración, 思ったとおり significa «tal como pensaba».",
+    "El ejemplo de contraste usa ように para expresar finalidad: 遅れないように、早く出た. ように también puede significar «como» (言ったように), pero solo ように expresa «para que»; とおりに siempre significa «exactamente de esa manera».",
+    "Un error frecuente es 計画とおり sin の. Detrás de un sustantivo solo, el sonido cambia: 計画どおり, o bien 計画のとおり."
+   ],
+   "examples": [
+    {
+     "id": "n3-toori-ni-1",
+     "translation": "Lo monté exactamente como dice el manual."
+    },
+    {
+     "id": "n3-toori-ni-2",
+     "translation": "Fue tal como dijo el profesor."
+    },
+    {
+     "id": "n3-toori-ni-3",
+     "translation": "Si sigue el mapa, llegará enseguida."
+    },
+    {
+     "id": "n3-toori-ni-4",
+     "translation": "Todo va según lo previsto."
+    },
+    {
+     "id": "n3-toori-ni-5",
+     "translation": "Tal como pensaba, no vino."
+    },
+    {
+     "id": "n3-toori-ni-6",
+     "translation": "Salí temprano para no llegar tarde."
+    }
+   ]
+  },
+  {
+   "id": "n3-kke",
+   "title": "っけ: ¿cómo era…?",
+   "summary": "っけ al final de una oración coloquial pide confirmar algo que has olvidado, o evoca el pasado con nostalgia.",
+   "pattern": [
+    "forma llana (だ / だった) + っけ",
+    "V-た っけ",
+    "〜でしたっけ (cortés)"
+   ],
+   "body": [
+    "Añade っけ a una oración en forma llana, normalmente detrás de だ, だった o de una forma た: 何時からだっけ, 何だったっけ, どこに置いたっけ. En registro cortés se usa でしたっけ o ましたっけ. Significa «lo sabía, pero se me ha olvidado; ¿me lo recuerdas?», como el español «¿cómo era…?» o «¿a qué hora era…?», y es propio de la lengua hablada, no de la escrita. Con un verbo en pasado y sin pregunta, también puede ser un recuerdo entrañable: よくこの公園で遊んだっけ.",
+    "El ejemplo de contraste usa かな, que expresa duda sobre algo desconocido, a menudo futuro: 明日は晴れるかな. っけ solo encaja con datos que sabías y has olvidado; para algo que nunca has sabido, usa かな.",
+    "Un error frecuente es añadir っけ a una suposición como だろう o でしょう. 何だろうっけ es incorrecto; di 何だっけ o 何でしたっけ."
+   ],
+   "examples": [
+    {
+     "id": "n3-kke-1",
+     "translation": "¿A qué hora empezaba la reunión?"
+    },
+    {
+     "id": "n3-kke-2",
+     "translation": "Esa persona… ¿cómo se llamaba?"
+    },
+    {
+     "id": "n3-kke-3",
+     "translation": "¿Yamaguchi también venía? Es que no me acuerdo."
+    },
+    {
+     "id": "n3-kke-4",
+     "translation": "De pequeño jugaba mucho en este parque…"
+    },
+    {
+     "id": "n3-kke-5",
+     "translation": "¿Dónde habré puesto los deberes?"
+    },
+    {
+     "id": "n3-kke-6",
+     "translation": "¿Hará sol mañana?"
+    }
+   ]
+  },
+  {
+   "id": "n3-tte",
+   "title": "って: dice que…, y en cuanto a…",
+   "summary": "En la lengua coloquial, って sustituye a と para citar (休むって = dice que hoy no viene) y a は o というのは para marcar el tema.",
+   "pattern": [
+    "forma llana + って (言っていた)",
+    "N って 〜 (tema)"
+   ],
+   "body": [
+    "Como marca de cita, って va detrás de una oración en forma llana y equivale a と o と言っていた: 明日は雨が降るって言ってたよ. Al final de la oración transmite lo que alguien ha dicho, como el español «dice que…»: 山口さん、今日は休むって. Como marca de tema, って va detrás de un sustantivo y significa «en cuanto a» o «qué es»: 日本の夏って、本当に暑いね, 「ハンコ」って何ですか. En 中島さんって人 significa «una persona llamada Nakajima».",
+    "El ejemplo de contraste usa と, la marca de cita neutra de la lengua escrita y del habla cortés: 部長は明日来ると言いました. って significa lo mismo, pero es coloquial, así que se evita en textos formales.",
+    "Un error frecuente es usar って en un informe o una redacción formal. Ahí se usa と o というのは."
+   ],
+   "examples": [
+    {
+     "id": "n3-tte-1",
+     "translation": "Yamaguchi dice que hoy no viene."
+    },
+    {
+     "id": "n3-tte-2",
+     "translation": "Han dicho que mañana va a llover."
+    },
+    {
+     "id": "n3-tte-3",
+     "translation": "¿Qué es un hanko?"
+    },
+    {
+     "id": "n3-tte-4",
+     "translation": "Los veranos en Japón son calurosísimos, ¿eh?"
+    },
+    {
+     "id": "n3-tte-5",
+     "translation": "Te ha llamado alguien que se llama Nakajima."
+    },
+    {
+     "id": "n3-tte-6",
+     "translation": "El jefe dijo que vendría mañana."
+    }
+   ]
+  },
+  {
+   "id": "n3-toka",
+   "title": "とか: cosas como, o algo así",
+   "summary": "とか enumera uno o varios ejemplos entre muchos, en la lengua coloquial; al final de la oración también puede transmitir algo que has oído.",
+   "pattern": [
+    "N とか (N とか)",
+    "V-dicc. とか V-dicc. とか する",
+    "forma llana + とか (he oído que)"
+   ],
+   "body": [
+    "とか va detrás de sustantivos (野菜とか果物とか) y también de verbos en forma llana (お風呂に入るとか、早く寝るとか), cosa que や no puede hacer. Indica que son solo ejemplos y que hay otros, como el español «… y cosas así» o «o algo». El último とか suele mantenerse delante de una partícula o de する. Al final de la oración, forma llana + とか significa «he oído algo así como»: 来月結婚するとか.",
+    "El ejemplo de contraste usa や, que enumera sustantivos en la lengua escrita y neutra: 本やノートがある. や solo une sustantivos; とか es más coloquial y también une verbos y citas.",
+    "Un error frecuente es usar とか en una redacción formal. Por escrito, usa や para los sustantivos y たり para las acciones."
+   ],
+   "examples": [
+    {
+     "id": "n3-toka-1",
+     "translation": "Los días libres veo películas y cosas así."
+    },
+    {
+     "id": "n3-toka-2",
+     "translation": "Deberías comer más cosas como verdura y fruta."
+    },
+    {
+     "id": "n3-toka-3",
+     "translation": "Cuando estés cansado, ¿por qué no te das un baño o te acuestas pronto o algo?"
+    },
+    {
+     "id": "n3-toka-4",
+     "translation": "He oído que Aoki se casa el mes que viene."
+    },
+    {
+     "id": "n3-toka-5",
+     "translation": "Por lo menos podrías decir algo como «perdón»."
+    },
+    {
+     "id": "n3-toka-6",
+     "translation": "Encima de la mesa hay libros, cuadernos y otras cosas."
+    }
+   ]
+  },
+  {
+   "id": "n3-wari-ni",
+   "title": "わりに: para ser…, teniendo en cuenta",
+   "summary": "わりに indica que un resultado no es el que cabría esperar de cierto grado: rico para lo que cuesta, lleno de energía para su edad.",
+   "pattern": [
+    "forma llana + わりに",
+    "N の わりに / な-A な わりに"
+   ],
+   "body": [
+    "わりに (o わりには) va detrás de un verbo o un adjetivo -i en forma llana (勉強したわりに, 細いわりに), de un sustantivo con の (値段のわりに, 年のわりに) o de un adjetivo -na con な (丈夫なわりに). La primera parte nombra un grado o una cantidad, y la segunda es mejor o peor de lo que ese grado haría esperar, como el español «para lo que…» o «para ser…». Puede servir para elogiar (値段のわりにおいしい) o para quejarse (勉強したわりに点数が悪かった).",
+    "El ejemplo de contraste usa のに, que expresa un simple «aunque» con sorpresa o pesar: 約束したのに、彼は来なかった. のに funciona con cualquier hecho; わりに necesita algo con un grado que pueda compararse con el resultado.",
+    "Un error frecuente es omitir の detrás de un sustantivo: 年わりに es incorrecto; di 年のわりに."
+   ],
+   "examples": [
+    {
+     "id": "n3-wari-ni-1",
+     "translation": "En este restaurante se come bien para lo que cuesta."
+    },
+    {
+     "id": "n3-wari-ni-2",
+     "translation": "Mi abuelo está muy activo para su edad."
+    },
+    {
+     "id": "n3-wari-ni-3",
+     "translation": "Para lo mucho que estudié, saqué mala nota."
+    },
+    {
+     "id": "n3-wari-ni-4",
+     "translation": "Para lo delgado que está, come mucho."
+    },
+    {
+     "id": "n3-wari-ni-5",
+     "translation": "Este bolso es ligero para lo resistente que es."
+    },
+    {
+     "id": "n3-wari-ni-6",
+     "translation": "Me lo prometió, pero no vino."
+    }
+   ]
+  },
+  {
+   "id": "n3-ippou-da",
+   "title": "一方だ: cada vez más",
+   "summary": "V-dicc. + 一方だ indica que un cambio sigue en una sola dirección y no se detiene, normalmente un cambio a peor.",
+   "pattern": [
+    "V-dicc. 一方だ",
+    "〜くなる / 〜になる 一方だ"
+   ],
+   "body": [
+    "一方だ va detrás de la forma de diccionario de un verbo de cambio: 増える, 減る, 上がる, 悪くなる, 強くなる. Significa que el cambio solo va en un sentido y no da señales de parar, como el español «no dejar de + infinitivo» o «cada vez más»: 物の値段は上がる一方だ. Se usa a menudo para problemas (estrés, precios, enfermedades) y también puede ir seguido de なのに o なので.",
+    "El ejemplo de contraste usa ようになる para un cambio de capacidad o de costumbre: 自転車に乗れるようになった. ようになる informa de que se ha alcanzado un nuevo estado; 一方だ describe una tendencia que sigue en curso.",
+    "Un error frecuente es unir 一方だ a la forma de pasado o a la forma て: 増えた一方 y 増えて一方 son incorrectas; di 増える一方だ."
+   ],
+   "examples": [
+    {
+     "id": "n3-ippou-da-1",
+     "translation": "Los precios no dejan de subir."
+    },
+    {
+     "id": "n3-ippou-da-2",
+     "translation": "La población de Tokio no deja de crecer."
+    },
+    {
+     "id": "n3-ippou-da-3",
+     "translation": "Su enfermedad iba cada vez a peor."
+    },
+    {
+     "id": "n3-ippou-da-4",
+     "translation": "Últimamente el estrés se me acumula cada vez más."
+    },
+    {
+     "id": "n3-ippou-da-5",
+     "translation": "La lluvia es cada vez más fuerte, así que volvamos pronto a casa."
+    },
+    {
+     "id": "n3-ippou-da-6",
+     "translation": "Por fin he aprendido a montar en bici."
+    }
+   ]
+  },
+  {
+   "id": "n3-koto-wa-nai",
+   "title": "ことはない: no hace falta",
+   "summary": "V-dicc. + ことはない le dice a alguien que no hace falta hacer algo, a menudo para tranquilizarlo.",
+   "pattern": [
+    "V-dicc. ことはない",
+    "V-dicc. ことはなかった (no hacía falta)"
+   ],
+   "body": [
+    "ことはない va detrás de la forma de diccionario: 心配することはない, 急ぐことはない. Es más suave que してはいけない: tranquiliza o aconseja en lugar de prohibir, como el español «no hace falta que…» o «no tienes por qué…». En pasado, ことはなかった significa «no era necesario», a menudo con un ligero reproche: わざわざ来ることはなかったのに.",
+    "El ejemplo de contraste usa たことがない («no haber hecho nunca»), que se une a la forma た: 富士山に登ったことがない. Las dos se distinguen por la forma (forma de diccionario frente a forma た) y por el significado (no hace falta frente a no tener la experiencia).",
+    "Un error frecuente es usar la forma た cuando quieres decir que no hace falta: 急いだことはない significa «nunca he tenido prisa», no «no hace falta darse prisa»."
+   ],
+   "examples": [
+    {
+     "id": "n3-koto-wa-nai-1",
+     "translation": "No hace falta que te preocupes tanto."
+    },
+    {
+     "id": "n3-koto-wa-nai-2",
+     "translation": "Hay tiempo, así que no hace falta darse prisa."
+    },
+    {
+     "id": "n3-koto-wa-nai-3",
+     "translation": "No tenías por qué molestarte en venir."
+    },
+    {
+     "id": "n3-koto-wa-nai-4",
+     "translation": "Aunque falles una vez, no tienes por qué rendirte."
+    },
+    {
+     "id": "n3-koto-wa-nai-5",
+     "translation": "No hace falta que pidas perdón tú."
+    },
+    {
+     "id": "n3-koto-wa-nai-6",
+     "translation": "Nunca he subido al monte Fuji."
+    }
+   ]
+  },
+  {
+   "id": "n3-shika-nai",
+   "title": "しかない: no queda más remedio que",
+   "summary": "V-dicc. + しかない indica que solo queda una cosa por hacer, así que hay que hacerla.",
+   "pattern": [
+    "V-dicc. しかない",
+    "V-dicc. しかなかった"
+   ],
+   "body": [
+    "しかない va detrás de la forma de diccionario de un verbo: 歩いて帰るしかない, 謝るしかない. Significa que no hay otra opción, como el español «no queda más remedio que…» o «no hay más que…». El tono suele ser de resignación, pero también puede ser de determinación (頑張るしかない). En pasado, しかなかった significa «lo único que pude hacer fue…».",
+    "El ejemplo de contraste usa N しか con un verbo en negativa: 朝はコーヒーしか飲まない («solo bebo café»). Ese patrón limita un sustantivo; V-dicc. しかない limita las opciones de acción, y ahí ない aparece solo.",
+    "Un error frecuente es usar otra forma delante de しかない: 決めたしかない y 決めてしかない son incorrectas; di 決めるしかない."
+   ],
+   "examples": [
+    {
+     "id": "n3-shika-nai-1",
+     "translation": "No hay trenes, así que no me queda más remedio que volver andando."
+    },
+    {
+     "id": "n3-shika-nai-2",
+     "translation": "Tendrás que decidirlo tú mismo."
+    },
+    {
+     "id": "n3-shika-nai-3",
+     "translation": "Si nadie me ayuda, tendré que hacerlo yo solo."
+    },
+    {
+     "id": "n3-shika-nai-4",
+     "translation": "Llegados a este punto, lo único que puedo hacer es pedir perdón."
+    },
+    {
+     "id": "n3-shika-nai-5",
+     "translation": "Lo único que pude hacer fue tomarme una medicina y dormir."
+    },
+    {
+     "id": "n3-shika-nai-6",
+     "translation": "Por las mañanas solo bebo café."
+    }
+   ]
+  },
+  {
+   "id": "n3-beki-da",
+   "title": "べきだ / べきではない: deber, no deber",
+   "summary": "V-dicc. + べきだ dice lo que es correcto o adecuado hacer; べきではない, lo que no se debe hacer.",
+   "pattern": [
+    "V-dicc. べきだ (する → すべき / するべき)",
+    "V-dicc. べきではない",
+    "N / な-A であるべきだ"
+   ],
+   "body": [
+    "べき va detrás de la forma de diccionario: 守るべきだ, 行くべきだった («debería haber ido»). Con する se usan tanto するべき como すべき. Detrás de un sustantivo o un adjetivo -na se usa であるべきだ: 公平であるべきだ. La negativa es べきではない, nunca べきない. べきだ es una afirmación tajante sobre el deber o lo correcto, como el español «se debe…», así que puede sonar a sermón cuando aconsejas directamente a alguien.",
+    "El ejemplo de contraste usa ほうがいい, que es un consejo práctico y amistoso, como «más vale que…» o «es mejor que…»: 夜遅いから、タクシーで帰ったほうがいい. ほうがいい suele ir detrás de la forma た; べきだ nunca.",
+    "Un error frecuente es decir しべき para する. Las formas son すべき o するべき."
+   ],
+   "examples": [
+    {
+     "id": "n3-beki-da-1",
+     "translation": "Las promesas se deben cumplir."
+    },
+    {
+     "id": "n3-beki-da-2",
+     "translation": "Cuando tengas un problema, debes consultarlo con tu profesor."
+    },
+    {
+     "id": "n3-beki-da-3",
+     "translation": "No se debe hablar mal de los demás."
+    },
+    {
+     "id": "n3-beki-da-4",
+     "translation": "Debería haber ido antes al hospital."
+    },
+    {
+     "id": "n3-beki-da-5",
+     "translation": "Un líder debe ser justo."
+    },
+    {
+     "id": "n3-beki-da-6",
+     "translation": "Es tarde, así que más vale que vuelvas en taxi."
+    }
+   ]
+  },
+  {
+   "id": "n3-you-to-suru",
+   "title": "ようとする / ようとしない: intentar, estar a punto de, negarse a",
+   "summary": "Volitivo + とする significa «intentar» o «estar a punto de» hacer algo; ようとしない significa que alguien no quiere hacerlo, que se niega.",
+   "pattern": [
+    "V-volitivo とする",
+    "V-volitivo としない",
+    "V-volitivo としたとき (justo cuando)"
+   ],
+   "body": [
+    "Usa la forma volitiva (食べよう, 話そう, しよう) más とする. Con esfuerzo significa «intentar» (寝ようとしたが、眠れなかった); con ときに o とした瞬間 significa «estar justo a punto de» (家を出ようとしたとき、電話が鳴った). ようとして describe un intento que lleva a algo (持ち上げようとして、腰を痛めた). ようとしない describe la negativa de otra persona: 弟は野菜を食べようとしない.",
+    "El ejemplo de contraste usa てみる («probar algo para ver qué tal»): 新しいパン屋のパンを食べてみた. てみる trata de probar una experiencia; ようとする, de un intento que puede fracasar o de una acción a punto de empezar.",
+    "Un error frecuente es formar mal el volitivo de los verbos del grupo 1: 話よう y 話しよう son incorrectas; la forma es 話そう."
+   ],
+   "examples": [
+    {
+     "id": "n3-you-to-suru-1",
+     "translation": "Justo cuando iba a salir de casa, sonó el teléfono."
+    },
+    {
+     "id": "n3-you-to-suru-2",
+     "translation": "Mi hermano pequeño se niega a comer verdura."
+    },
+    {
+     "id": "n3-you-to-suru-3",
+     "translation": "Intenté dormir, pero no había manera de conciliar el sueño."
+    },
+    {
+     "id": "n3-you-to-suru-4",
+     "translation": "Por muchas veces que se lo pregunté, no quiso decirme el motivo."
+    },
+    {
+     "id": "n3-you-to-suru-5",
+     "translation": "Me hice daño en la espalda al intentar levantar un bulto pesado."
+    },
+    {
+     "id": "n3-you-to-suru-6",
+     "translation": "Probé el pan de la panadería nueva."
+    }
+   ]
+  },
+  {
+   "id": "n3-kakeru",
+   "title": "かける / かけの: a medias, a punto de",
+   "summary": "Raíz de V-ます + かける significa empezar algo sin terminarlo, o casi hacerlo; かけの + N es algo hecho a medias.",
+   "pattern": [
+    "raíz de V-ます + かける",
+    "raíz de V-ます + かけの N / かけた N"
+   ],
+   "body": [
+    "Une かける a la raíz de ます: 読みかける, 言いかける, 死にかける. Significa que una acción se empezó y no está terminada (宿題をやりかけたまま), o que algo estuvo a punto de ocurrir (死にかけた). Se conjuga como un verbo del grupo 2: かけて, かけた. Delante de un sustantivo, かけの o かけた indica que la cosa está a medias: 読みかけの本, 食べかけのケーキ.",
+    "El ejemplo de contraste usa ところだ para algo que está a punto de ocurrir: これから晩ご飯を作るところです. ところだ va detrás de una forma de diccionario completa y habla del momento; かける se une a una raíz y habla de una acción sin terminar.",
+    "Un error frecuente es unir かける a la forma de diccionario o a la forma て: 食べるかけ y 食べてかけ son incorrectas; di 食べかけ."
+   ],
+   "examples": [
+    {
+     "id": "n3-kakeru-1",
+     "translation": "Encima de la mesa hay un libro que tengo a medio leer."
+    },
+    {
+     "id": "n3-kakeru-2",
+     "translation": "Empezó a decir algo, pero se calló."
+    },
+    {
+     "id": "n3-kakeru-3",
+     "translation": "Metí en la nevera la tarta a medio comer."
+    },
+    {
+     "id": "n3-kakeru-4",
+     "translation": "Una vez estuve a punto de morir en un accidente."
+    },
+    {
+     "id": "n3-kakeru-5",
+     "translation": "Me quedé dormido con los deberes a medio hacer."
+    },
+    {
+     "id": "n3-kakeru-6",
+     "translation": "Ahora mismo voy a preparar la cena."
+    }
+   ]
+  },
+  {
+   "id": "n3-kiru",
+   "title": "きる / きれない: del todo, no poder con tanto",
+   "summary": "Raíz de V-ます + きる significa hacer algo por completo; きれない significa que no puedes terminarlo porque hay demasiado.",
+   "pattern": [
+    "raíz de V-ます + きる",
+    "raíz de V-ます + きれない / きれる"
+   ],
+   "body": [
+    "Une きる a la raíz de ます: 読みきる («leer hasta el final»), 疲れきる («quedar completamente agotado»), 言いきる («afirmar rotundamente»). Se conjuga como un verbo del grupo 1: きった, きって. El potencial きれる / きれない indica si puedes hacerlo todo: 一人では食べきれない, 星が多すぎて数えきれない. きれない es muy frecuente para decir que hay demasiado.",
+    "El ejemplo de contraste usa てしまう, que marca que algo se ha terminado o que se lamenta, detrás de la forma て: 傘を電車に忘れてしまった. てしまう dice que algo ha ocurrido (a menudo sin querer); きる dice que se ha hecho del todo, hasta el final.",
+    "Un error frecuente es unir きる a la forma て o a la forma de diccionario: 食べてきれない y 食べるきれない son incorrectas; di 食べきれない."
+   ],
+   "examples": [
+    {
+     "id": "n3-kiru-1",
+     "translation": "Me leí este libro entero en una noche."
+    },
+    {
+     "id": "n3-kiru-2",
+     "translation": "Yo solo no puedo comerme todo esto."
+    },
+    {
+     "id": "n3-kiru-3",
+     "translation": "Después del maratón estaba tan agotado que no podía moverme."
+    },
+    {
+     "id": "n3-kiru-4",
+     "translation": "Hay tantas estrellas que no se pueden contar."
+    },
+    {
+     "id": "n3-kiru-5",
+     "translation": "Afirmó rotundamente: «Vamos a ganar seguro»."
+    },
+    {
+     "id": "n3-kiru-6",
+     "translation": "Me he dejado el paraguas en el tren."
+    }
+   ]
+  },
+  {
+   "id": "n3-phase-verbs",
+   "title": "出す, 始める, 続ける, 終わる: empezar, seguir, terminar",
+   "summary": "Cuatro verbos se unen a la raíz de ます para marcar la fase de una acción: 出す (echarse a, romper a), 始める (empezar), 続ける (seguir) y 終わる (terminar).",
+   "pattern": [
+    "raíz de V-ます + 出す / 始める",
+    "raíz de V-ます + 続ける",
+    "raíz de V-ます + 終わる"
+   ],
+   "body": [
+    "Los cuatro se unen a la raíz de ます: 降り出す, 書き始める, 話し続ける, 読み終わる. Funcionan de forma parecida a las perífrasis españolas «empezar a», «echarse a», «seguir + gerundio» y «terminar de». 始める es el «empezar» neutro; 出す es un comienzo repentino o incontrolado, como «echarse a» o «romper a», por eso aparece a menudo con 急に (急に雨が降り出した, 笑い出した). 続ける significa «seguir haciendo», también durante mucho tiempo (十年間通い続けている). 終わる (o 終える) significa «terminar de hacer».",
+    "En estos compuestos se usan las formas transitivas 始める y 続ける aunque el sujeto sea la lluvia o un sentimiento: 書き始めた, no 書き始まった; 話し続けた, no 話し続いた. Una excepción: con fenómenos naturales también es normal 続く: 雨が降り続いている es tan frecuente como 降り続けている.",
+    "El ejemplo de contraste usa ている para un estado en curso: 朝からずっと雨が降っている. ている va detrás de la forma て y dice simplemente que la acción está en curso; 続ける va detrás de la raíz y subraya que se prolonga sin parar."
+   ],
+   "examples": [
+    {
+     "id": "n3-phase-verbs-1",
+     "translation": "De repente se puso a llover."
+    },
+    {
+     "id": "n3-phase-verbs-2",
+     "translation": "Empecé a escribir un diario el año pasado."
+    },
+    {
+     "id": "n3-phase-verbs-3",
+     "translation": "Estuvo hablando nada menos que tres horas sin parar."
+    },
+    {
+     "id": "n3-phase-verbs-4",
+     "translation": "Cuando termines de leer ese libro, déjamelo, ¿vale?"
+    },
+    {
+     "id": "n3-phase-verbs-5",
+     "translation": "A mitad de la película, la persona de al lado se echó a reír."
+    },
+    {
+     "id": "n3-phase-verbs-6",
+     "translation": "Llevo diez años yendo a la misma tienda."
+    },
+    {
+     "id": "n3-phase-verbs-7",
+     "translation": "Lleva lloviendo desde esta mañana."
+    }
+   ]
+  },
+  {
+   "id": "n3-totan-ni",
+   "title": "たとたん(に): en el momento en que, nada más",
+   "summary": "V-た + とたん(に) indica que algo inesperado ocurrió justo en el momento de otra acción.",
+   "pattern": [
+    "V-た とたん(に)"
+   ],
+   "body": [
+    "とたん siempre va detrás de la forma た: 立ち上がったとたん, 窓を開けたとたんに. に es opcional. La segunda parte es algo que ocurrió de inmediato y sin planearlo, a menudo una sorpresa, como el español «nada más + infinitivo» o «en cuanto…»: バスを降りたとたん、財布がないことに気づいた. Como el segundo hecho es una sorpresa, no depende de la voluntad del hablante, y la oración va en pasado.",
+    "El ejemplo de contraste usa たら + すぐ para algo que harás a propósito justo después de otra acción: 家に帰ったら、すぐお風呂に入りなさい. Las órdenes, las peticiones y los planes requieren たら o てすぐ; とたん no se puede usar con ellos.",
+    "Un error frecuente es usar la forma de diccionario: 開けるとたん es incorrecto; di 開けたとたん."
+   ],
+   "examples": [
+    {
+     "id": "n3-totan-ni-1",
+     "translation": "Nada más levantarme, me mareé."
+    },
+    {
+     "id": "n3-totan-ni-2",
+     "translation": "En cuanto abrí la ventana, entró un bicho."
+    },
+    {
+     "id": "n3-totan-ni-3",
+     "translation": "Nada más bajar del autobús, me di cuenta de que no llevaba la cartera."
+    },
+    {
+     "id": "n3-totan-ni-4",
+     "translation": "En cuanto me vio la cara, se echó a llorar."
+    },
+    {
+     "id": "n3-totan-ni-5",
+     "translation": "En cuanto se hizo famoso, de repente le salieron un montón de amigos."
+    },
+    {
+     "id": "n3-totan-ni-6",
+     "translation": "Cuando llegues a casa, báñate enseguida."
+    }
+   ]
+  },
+  {
+   "id": "n3-te-kara-de-nai-to",
+   "title": "てからでないと: no… hasta que, solo después de",
+   "summary": "V-て + からでないと / からでなければ indica que algo no puede ocurrir hasta que se haya hecho antes otra cosa.",
+   "pattern": [
+    "V-て からでないと 〜ない",
+    "V-て からでなければ 〜ない"
+   ],
+   "body": [
+    "Une からでないと o からでなければ a la forma て: 相談してからでないと, 見てからでなければ. La segunda parte es negativa o expresa una dificultad: 決められません, 入れない, だめだ, 何とも言えない. La oración significa «primero A, y solo entonces es posible B», como el español «no… hasta que…» o «hasta que no…, no…». からでなければ es algo más formal.",
+    "El ejemplo de contraste usa てから solo, que simplemente ordena dos acciones: 宿題をしてから遊びに行く. てから dice qué va primero; てからでないと añade que la segunda parte es imposible sin la primera.",
+    "Un error frecuente es terminar con un predicado afirmativo: 払ってからでないと、入れます es incorrecto. El final debe ser negativo o expresar que algo no es posible."
+   ],
+   "examples": [
+    {
+     "id": "n3-te-kara-de-nai-to-1",
+     "translation": "No puedo decidirlo hasta que no lo hable con mis padres."
+    },
+    {
+     "id": "n3-te-kara-de-nai-to-2",
+     "translation": "No se puede entrar hasta haber pagado."
+    },
+    {
+     "id": "n3-te-kara-de-nai-to-3",
+     "translation": "Hasta que no lo vea con mis propios ojos, no puedo decir nada."
+    },
+    {
+     "id": "n3-te-kara-de-nai-to-4",
+     "translation": "Nada de merienda hasta que te laves las manos."
+    },
+    {
+     "id": "n3-te-kara-de-nai-to-5",
+     "translation": "No puedes ir al colegio hasta que te baje la fiebre."
+    },
+    {
+     "id": "n3-te-kara-de-nai-to-6",
+     "translation": "Me iré a jugar después de hacer los deberes."
+    }
+   ]
+  },
+  {
+   "id": "n3-ni-chigai-nai",
+   "title": "に違いない: seguro que, tiene que",
+   "summary": "Forma llana + に違いない indica que el hablante está seguro de algo por indicios o por una fuerte intuición.",
+   "pattern": [
+    "forma llana + に違いない",
+    "N / な-A + に違いない (sin だ)"
+   ],
+   "body": [
+    "に違いない va detrás de la forma llana de verbos y adjetivos -i (いるに違いない, おいしいに違いない, 高かったに違いない). Detrás de un sustantivo o un adjetivo -na se quita だ: 犯人に違いない, 元気に違いない. Expresa una convicción firme, más fuerte que だろう y cercana a きっと, como el español «seguro que…» o «tiene que + infinitivo» con valor de deducción. Es algo escrito; en la conversación se suele decir きっと〜だ.",
+    "El ejemplo de contraste usa かもしれない («puede que»), que es una suposición débil: もしかしたら、明日は雪が降るかもしれない. Con もしかしたら solo encaja かもしれない, porque に違いない dice que estás seguro.",
+    "Un error frecuente es mantener だ detrás de un sustantivo: 犯人だに違いない es incorrecto; di 犯人に違いない."
+   ],
+   "examples": [
+    {
+     "id": "n3-ni-chigai-nai-1",
+     "translation": "Tiene la luz encendida, así que seguro que está en casa."
+    },
+    {
+     "id": "n3-ni-chigai-nai-2",
+     "translation": "Esa persona tiene que ser el culpable."
+    },
+    {
+     "id": "n3-ni-chigai-nai-3",
+     "translation": "Si lo ha cocinado ella, seguro que está buenísimo."
+    },
+    {
+     "id": "n3-ni-chigai-nai-4",
+     "translation": "Este bolso tuvo que costar caro."
+    },
+    {
+     "id": "n3-ni-chigai-nai-5",
+     "translation": "Seguro que Yamaguchi ya ha llegado al aeropuerto."
+    },
+    {
+     "id": "n3-ni-chigai-nai-6",
+     "translation": "A lo mejor mañana nieva."
+    }
+   ]
+  },
+  {
+   "id": "n3-towa-kagiranai",
+   "title": "とは限らない: no necesariamente, no siempre",
+   "summary": "Forma llana + とは限らない indica que algo no siempre es cierto, aunque la gente lo espere.",
+   "pattern": [
+    "forma llana + とは限らない",
+    "必ずしも / いつも 〜 とは限らない"
+   ],
+   "body": [
+    "とは限らない va detrás de una oración en forma llana: いい物とは限らない, 当たるとは限らない, 好きだとは限らない. Niega una expectativa general: no es cierto que A siempre se cumpla, como el español «no siempre…» o «no tiene por qué…». Palabras como 必ずしも, いつも, 必ず y みんな suelen aparecer antes en la oración y aclaran el sentido.",
+    "El ejemplo de contraste usa はずがない («es imposible que»), que niega algo por completo: あんなに練習したのだから、負けるはずがない. とは限らない deja lugar a excepciones; はずがない no admite ninguna.",
+    "Un error frecuente es usar un adverbio negativo como 決して o 全然 delante de とは限らない. Usa en su lugar 必ずしも, いつも o 必ず."
+   ],
+   "examples": [
+    {
+     "id": "n3-towa-kagiranai-1",
+     "translation": "Lo caro no siempre es bueno."
+    },
+    {
+     "id": "n3-towa-kagiranai-2",
+     "translation": "No todos los jóvenes saben de móviles."
+    },
+    {
+     "id": "n3-towa-kagiranai-3",
+     "translation": "El pronóstico del tiempo no siempre acierta."
+    },
+    {
+     "id": "n3-towa-kagiranai-4",
+     "translation": "Lo que dice el profesor no siempre es correcto."
+    },
+    {
+     "id": "n3-towa-kagiranai-5",
+     "translation": "Aunque entrenes todos los días, no tienes por qué ganar."
+    },
+    {
+     "id": "n3-towa-kagiranai-6",
+     "translation": "Con lo que hemos entrenado, es imposible que perdamos."
+    }
+   ]
+  },
+  {
+   "id": "n3-kuse-ni",
+   "title": "くせに: y encima, aun así (con reproche)",
+   "summary": "Forma llana + くせに significa «aunque», al tiempo que culpa o menosprecia a la persona por la distancia entre A y B.",
+   "pattern": [
+    "forma llana + くせに",
+    "N の くせに / な-A な くせに"
+   ],
+   "body": [
+    "くせに va detrás de un verbo o un adjetivo -i en forma llana (知っているくせに, 大きいくせに), de un sustantivo con の (子どものくせに) o de un adjetivo -na con な (下手なくせに). Las dos partes se refieren a la misma persona, y el hablante critica o está molesto: «lo sabes y, aun así, no me lo dices». Es emocional y coloquial, así que puede sonar grosero, parecido al español «con lo que…, y encima…»; no se usa de forma neutra para hablar de uno mismo.",
+    "El ejemplo de contraste usa のに, un «aunque» neutro que también funciona con cosas y con otros sujetos: 雨が降っているのに、試合は続いた. くせに necesita a una persona a la que reprochar algo, así que no encaja con la lluvia ni con un partido.",
+    "Un error frecuente es usar くせに en un registro cortés o formal ante un superior. Ahí se usa のに."
+   ],
+   "examples": [
+    {
+     "id": "n3-kuse-ni-1",
+     "translation": "Lo sabe, y aun así no me lo dice."
+    },
+    {
+     "id": "n3-kuse-ni-2",
+     "translation": "No seas tan impertinente, que no eres más que un crío."
+    },
+    {
+     "id": "n3-kuse-ni-3",
+     "translation": "Canta fatal, y aun así siempre quiere cantar."
+    },
+    {
+     "id": "n3-kuse-ni-4",
+     "translation": "Dijiste que lo harías tú, y no has hecho nada."
+    },
+    {
+     "id": "n3-kuse-ni-5",
+     "translation": "Mi hermano pequeño, con lo grandullón que es, les tiene miedo a los bichos."
+    },
+    {
+     "id": "n3-kuse-ni-6",
+     "translation": "Aunque llovía, el partido siguió."
+    }
+   ]
+  },
+  {
+   "id": "n3-hodo-nai",
+   "title": "ほど〜ない: no tan… como",
+   "summary": "A は B ほど〜ない indica que A no llega al nivel de B: este verano no hace tanto calor como el año pasado.",
+   "pattern": [
+    "A は B ほど 〜ない",
+    "V-dicc. / V-た ほど 〜ない"
+   ],
+   "body": [
+    "ほど va detrás de aquello con lo que comparas (去年ほど, 父ほど) o de una oración (思ったほど, 店の人が言うほど), y el predicado debe ir en negativa: 暑くない, 難しくなかった, 見ない. Equivale al español «no tan… como» o «no tanto como»: A es menos que B. 思ったほど〜ない es una forma muy habitual de decir «no era tan… como esperaba».",
+    "El ejemplo de contraste usa より con un predicado afirmativo: 今日は昨日より寒い. より compara en los dos sentidos; ほど, en este patrón, necesita la negativa.",
+    "Un error frecuente es usar ほど con un adjetivo en afirmativa para decir «más que»: 昨日ほど寒い no significa «hace más frío que ayer». Para eso se usa より."
+   ],
+   "examples": [
+    {
+     "id": "n3-hodo-nai-1",
+     "translation": "Este verano no hace tanto calor como el año pasado."
+    },
+    {
+     "id": "n3-hodo-nai-2",
+     "translation": "El examen no fue tan difícil como pensaba."
+    },
+    {
+     "id": "n3-hodo-nai-3",
+     "translation": "Mi hermano mayor no es tan alto como mi padre."
+    },
+    {
+     "id": "n3-hodo-nai-4",
+     "translation": "Este ramen no pica tanto como decían los del restaurante."
+    },
+    {
+     "id": "n3-hodo-nai-5",
+     "translation": "Últimamente no veo tanto la tele como antes."
+    },
+    {
+     "id": "n3-hodo-nai-6",
+     "translation": "Hoy hace más frío que ayer."
+    }
+   ]
+  },
+  {
+   "id": "n3-ppoi-rashii",
+   "title": "っぽい / らしい: tirando a, típico de",
+   "summary": "っぽい significa «tirando a» o «tener tendencia a» (白っぽい, 忘れっぽい, 子どもっぽい); N + らしい significa tener las cualidades típicas y propias de N (春らしい, 君らしい).",
+   "pattern": [
+    "N / raíz de V-ます / raíz de A + っぽい",
+    "N らしい / らしくない"
+   ],
+   "body": [
+    "っぽい se une a sustantivos (子どもっぽい, 白っぽい) y a la raíz de ます de algunos verbos (忘れっぽい, 怒りっぽい), y se conjuga como un adjetivo -i (忘れっぽくなった). Es coloquial y a menudo negativo: algo parece o recuerda a lo que no debería, o alguien tiende a hacer algo, como el sufijo español «-izo» o «-ón» (olvidadizo, llorón) o la expresión «tirando a» (blanquecino). N + らしい indica que algo tiene las cualidades que se esperan de N, normalmente como elogio: 春らしい暖かい日; らしくない indica que algo no encaja con el carácter de alguien: 君らしくない.",
+    "El ejemplo de contraste usa そうだ, que expresa apariencia tras la raíz de un adjetivo: このケーキはおいしそうだ. そうだ es una suposición basada en cómo se ve algo en ese momento; っぽい y らしい describen una cualidad o una tendencia.",
+    "Un error frecuente es confundir 子どもっぽい («infantil», crítica a un adulto) con 子どもらしい («como debe ser un niño», elogio a un niño)."
+   ],
+   "examples": [
+    {
+     "id": "n3-ppoi-rashii-1",
+     "translation": "Últimamente me he vuelto olvidadizo."
+    },
+    {
+     "id": "n3-ppoi-rashii-2",
+     "translation": "Tiene treinta años, pero piensa como un niño."
+    },
+    {
+     "id": "n3-ppoi-rashii-3",
+     "translation": "La persona de la camisa blanquecina es el señor Yamaguchi."
+    },
+    {
+     "id": "n3-ppoi-rashii-4",
+     "translation": "Hoy hace un día templado, muy de primavera."
+    },
+    {
+     "id": "n3-ppoi-rashii-5",
+     "translation": "Eso de quejarte no es propio de ti."
+    },
+    {
+     "id": "n3-ppoi-rashii-6",
+     "translation": "Esta tarta tiene una pinta deliciosa."
+    }
+   ]
+  },
+  {
+   "id": "n3-ki-ga-suru",
+   "title": "気がする / 感じがする: tener la sensación de, dar la impresión de",
+   "summary": "Forma llana + 気がする significa «tengo la sensación de que»; 感じがする indica que algo da cierta impresión.",
+   "pattern": [
+    "forma llana + 気がする / 気がしない",
+    "forma llana / N の / な-A な + 感じがする"
+   ],
+   "body": [
+    "気がする va detrás de una oración en forma llana: 見られている気がする, 聞いたことがある気がする. Es una sensación vaga, sin pruebas claras, más suave que と思う, como el español «me da la sensación de que…». La negativa 気がしない significa «no parece que…»: 初めて会った気がしない. 感じがする describe la impresión que produce una cosa, un lugar o una persona: 明るい感じがする, 高級な感じがする. Delante de 感じ, los adjetivos -na mantienen な y los sustantivos llevan の.",
+    "El ejemplo de contraste usa 気になる («tener algo en la cabeza», «estar inquieto por algo»): テストの結果が気になる. 気がする lleva が y する; 気になる lleva に y なる y significa que algo te preocupa.",
+    "Un error frecuente es usar 気にする en lugar de 気がする: 見られている気にする es incorrecto."
+   ],
+   "examples": [
+    {
+     "id": "n3-ki-ga-suru-1",
+     "translation": "Tengo la sensación de que alguien me está mirando."
+    },
+    {
+     "id": "n3-ki-ga-suru-2",
+     "translation": "Me da la sensación de haber oído esta canción en algún sitio."
+    },
+    {
+     "id": "n3-ki-ga-suru-3",
+     "translation": "No me da la impresión de que sea la primera vez que lo veo."
+    },
+    {
+     "id": "n3-ki-ga-suru-4",
+     "translation": "Esta habitación da sensación de luminosidad."
+    },
+    {
+     "id": "n3-ki-ga-suru-5",
+     "translation": "Esa tienda parece tan de lujo que da apuro entrar."
+    },
+    {
+     "id": "n3-ki-ga-suru-6",
+     "translation": "Me tienen inquieto los resultados del examen."
+    }
+   ]
+  },
+  {
+   "id": "n3-marude-you-da",
+   "title": "まるで〜ようだ: igual que, como si",
+   "summary": "まるで + forma llana + ようだ / みたいだ compara algo con lo que en realidad no es: frío como el hielo, como un sueño.",
+   "pattern": [
+    "まるで N の ようだ / N みたいだ",
+    "まるで forma llana + ようだ",
+    "ような N / ように V"
+   ],
+   "body": [
+    "ようだ va detrás de un sustantivo con の (氷のようだ) o de un verbo en forma llana (知らないようだ); みたいだ es la forma coloquial y va directamente detrás del sustantivo (夏みたいだ). Delante de un sustantivo se usa ような / みたいな (知らないような顔), y delante de un verbo o un adjetivo, ように / みたいに (氷のように冷たかった). まるで al principio deja claro que es una comparación y no una suposición, como el español «como si…» o «igual que…»: es como X, aunque en realidad no lo sea.",
+    "El ejemplo de contraste usa そうだ detrás de la raíz de un verbo: 今にも雨が降りそうだ. そうだ es una suposición sobre lo que está a punto de pasar, a partir de lo que se ve; まるで〜ようだ es una imagen o una comparación.",
+    "Un error frecuente es omitir の delante de ようだ: 氷ように es incorrecto; di 氷のように, o bien 氷みたいに."
+   ],
+   "examples": [
+    {
+     "id": "n3-marude-you-da-1",
+     "translation": "Tenía las manos frías como el hielo."
+    },
+    {
+     "id": "n3-marude-you-da-2",
+     "translation": "Hoy parece verano de verdad."
+    },
+    {
+     "id": "n3-marude-you-da-3",
+     "translation": "Ponía cara de no saber nada de nada."
+    },
+    {
+     "id": "n3-marude-you-da-4",
+     "translation": "Es como si estuviera soñando; no me lo puedo creer."
+    },
+    {
+     "id": "n3-marude-you-da-5",
+     "translation": "Estaba alborotado, igual que un niño."
+    },
+    {
+     "id": "n3-marude-you-da-6",
+     "translation": "Parece que va a llover de un momento a otro."
+    }
+   ]
+  },
+  {
+   "id": "n3-koto-ka",
+   "title": "ことか: ¡qué…!, ¡cuánto…!",
+   "summary": "Palabra interrogativa + forma llana + ことか es una exclamación de sentimiento intenso: ¡qué feliz me sentí!, ¡cuántas veces llamé!",
+   "pattern": [
+    "どんなに / なんと / どれだけ + forma llana + ことか",
+    "何度 V-た ことか"
+   ],
+   "body": [
+    "ことか va detrás de un verbo o un adjetivo -i en forma llana (長いことか, うれしかったことか); un adjetivo -na lleva な o である. Casi siempre va acompañado de una palabra de grado como どんなに, なんと, どれだけ, どれほど o 何度. No es una pregunta de verdad: significa que el sentimiento fue tan intenso que no se puede expresar con palabras, como las exclamaciones españolas «¡qué…!» o «¡cuánto…!». El tono es algo escrito o dramático.",
+    "El ejemplo de contraste usa ことがある («a veces pasa que…»): たまに朝ご飯を食べないことがある. Las dos usan el sustantivo こと, pero ことがある solo informa de que algo ocurre de vez en cuando, sin emoción.",
+    "Un error frecuente es omitir la palabra de grado. うれしかったことか sola suena incompleta; di どんなにうれしかったことか."
+   ],
+   "examples": [
+    {
+     "id": "n3-koto-ka-1",
+     "translation": "¡Qué alegría tan grande sentí al saber que había aprobado!"
+    },
+    {
+     "id": "n3-koto-ka-2",
+     "translation": "¡Qué largas se hacen las noches cuando las pasas solo!"
+    },
+    {
+     "id": "n3-koto-ka-3",
+     "translation": "¡No sabes cuántas veces llamé!"
+    },
+    {
+     "id": "n3-koto-ka-4",
+     "translation": "¡Cuánto me han ayudado las sonrisas de mi familia!"
+    },
+    {
+     "id": "n3-koto-ka-5",
+     "translation": "A veces no desayuno."
+    }
+   ]
+  },
+  {
+   "id": "n3-mono-ka",
+   "title": "ものか: ¡ni hablar!, ¡ni que fuera a…!",
+   "summary": "V-dicc. / forma llana + ものか (coloquial もんか, cortés ものですか) es una negación tajante: ¡nunca!, ¡ni pensarlo!",
+   "pattern": [
+    "V-dicc. ものか / もんか",
+    "forma llana + ものですか (cortés)",
+    "誰が 〜 ものか"
+   ],
+   "body": [
+    "ものか va detrás de la forma llana de un verbo o un adjetivo -i (行くものか, 信じるものか); un sustantivo o un adjetivo -na lleva な (平気なものか). Parece una pregunta, pero significa con fuerza lo contrario, como la pregunta retórica española «¿yo, volver allí?»: 二度と行くものか significa «no pienso volver nunca». もんか es más coloquial; ものですか (a menudo もんですか) es cortés, pero sigue siendo emotivo. Con 誰が significa «nadie lo haría»: 誰がそんなことをするものですか. Tras un adjetivo en negativa se añade ある: 寂しくなんかあるものか.",
+    "El ejemplo de contraste usa もの al final de una oración coloquial para dar una excusa o un motivo, a menudo con だって: だって、知らなかったんだもの. Sin か, もの explica; con か, niega.",
+    "Un error frecuente es usar la forma volitiva o la forma て delante de ものか: 信じようものか es incorrecto; di 信じるものか."
+   ],
+   "examples": [
+    {
+     "id": "n3-mono-ka-1",
+     "translation": "¡No pienso volver a esa tienda nunca más!"
+    },
+    {
+     "id": "n3-mono-ka-2",
+     "translation": "¡Ni de broma voy a perder contra ese tío!"
+    },
+    {
+     "id": "n3-mono-ka-3",
+     "translation": "¡Ni que yo fuera a creerme lo que dice!"
+    },
+    {
+     "id": "n3-mono-ka-4",
+     "translation": "¿Sentirme solo? ¡Para nada!"
+    },
+    {
+     "id": "n3-mono-ka-5",
+     "translation": "¿Quién iba a hacer algo así?"
+    },
+    {
+     "id": "n3-mono-ka-6",
+     "translation": "¡Es que no lo sabía!"
+    }
+   ]
+  }
+ ]
+}
