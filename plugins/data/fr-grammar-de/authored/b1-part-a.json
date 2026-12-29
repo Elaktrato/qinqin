@@ -811,7 +811,7 @@
 					{
 						"id": "b1-si-imparfait-7",
 						"text": "S'il pleuvait demain, le match serait annulé.",
-						"translation": "Wenn es morgen regnete, würde das Spiel abgesagt.",
+						"translation": "Wenn es morgen regnete, würde das Spiel abgesagt werden.",
 						"focus": "pleuvait",
 						"distractors": [
 							"pleuvrait",

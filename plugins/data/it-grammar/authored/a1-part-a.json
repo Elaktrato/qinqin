@@ -63,8 +63,8 @@
 						"focus": "Sono",
 						"distractors": [
 							"Sei",
-							"È",
-							"Siamo"
+							"Siamo",
+							"Siete"
 						],
 						"noOrder": true,
 						"contrast": false,
@@ -291,7 +291,7 @@
 							"siamo",
 							"siete"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": false,
 						"kinds": [
 							"similar",
@@ -1019,7 +1019,7 @@
 							"stanco",
 							"stanca"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": true,
 						"kinds": [
 							"similar",
@@ -1159,7 +1159,7 @@
 							"Mi",
 							"O"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": true,
 						"kinds": [
 							"similar",
@@ -1285,7 +1285,7 @@
 							"parli",
 							"parlano"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": false,
 						"kinds": [
 							"similar",
@@ -1751,7 +1751,7 @@
 				"body": [
 					"Italian makes a yes-no question with intonation alone: Parli inglese? is the statement Parli inglese with the voice rising at the end. There is nothing like English do and no inversion of subject and verb. A subject often moves to the end of the question: È a casa Marco?, or stays in front as the topic: Marco è a casa? Both are normal.",
 					"The question words are che cosa, che or cosa (what: all three are standard), chi (who), dove (where), quando (when), come (how), quanto (how much, how many), perché (why) and quale (which). Quanto agrees with its noun: Quanto costa?, Quanta pasta?, Quanti anni hai?, Quante persone? Quale becomes qual before è, with no apostrophe: Qual è il tuo numero? Dove becomes dov' before è: Dov'è la stazione? Perché also means because, so the answer can repeat it: Perché studi l'italiano? Perché lavoro a Roma. It is written with an acute accent, perché, not perchè. Come is also how you ask someone to repeat: Come? (Sorry?). Watch the name question: Come ti chiami?, literally How do you call yourself?, so English speakers' Cosa ti chiami? is wrong.",
-					"After a question word the verb comes next, and a subject follows the verb: Dove abita Marco?, Che cosa fa tuo fratello?, not Dove Marco abita? A preposition always goes in front of the question word, never at the end of the sentence as in English: Di dove sei? (Where are you from?), Con chi esci stasera? (Who are you going out with?), A che ora parte il treno?"
+					"After a question word the verb comes next, and a subject follows the verb: Dove abita Marco?, Che cosa fa tuo fratello?, not Dove Marco abita? Perché is the exception: the subject may stay in front of the verb, so Perché Marco non viene? is normal. A preposition always goes in front of the question word, never at the end of the sentence as in English: Di dove sei? (Where are you from?), Con chi esci stasera? (Who are you going out with?), A che ora parte il treno?"
 				],
 				"examples": [
 					{

@@ -295,7 +295,7 @@
            "text": "Bonjour, madame.",
            "reading": "",
            "translation": {
-            "en": "Good morning. (to a woman)",
+            "en": "Hello. (to a woman)",
             "de": "Guten Tag. (zu einer Frau)"
            }
           },
@@ -537,7 +537,7 @@
            "text": "Bonjour, monsieur.",
            "reading": "",
            "translation": {
-            "en": "Good morning. (to a man)",
+            "en": "Hello. (to a man)",
             "de": "Guten Tag. (zu einem Mann)"
            }
           },
@@ -2744,7 +2744,7 @@
         {
          "body": {
           "en": "A few gestures are best avoided. The ring made with thumb and index finger often means zero, worthless, rather than OK; a thumbs-up is the safer way to say that everything is fine. Pointing at people with your finger is considered rude. Tapping your temple with a finger means that someone is crazy, so it is not a compliment.",
-          "de": "Manche Gesten vermeidet man besser. Der Ring aus Daumen und Zeigefinger heißt oft null, wertlos, nicht OK; ein erhobener Daumen sagt sicherer, dass alles gut ist. Mit dem Finger auf Leute zu zeigen gilt als unhöflich. Wer sich mit dem Finger an die Schläfe tippt, sagt, dass jemand verrückt ist, ein Kompliment ist das also nicht."
+          "de": "Manche Gesten vermeidet man besser. Der Ring aus Daumen und Zeigefinger bedeutet oft „null, wertlos“ statt „OK“; ein erhobener Daumen sagt sicherer, dass alles gut ist. Mit dem Finger auf Leute zu zeigen gilt als unhöflich. Wer sich mit dem Finger an die Schläfe tippt, sagt, dass jemand verrückt ist, ein Kompliment ist das also nicht."
          },
          "examples": [
           {

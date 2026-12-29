@@ -404,7 +404,7 @@
 							"voules",
 							"veux de"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": false,
 						"kinds": [
 							"similar",
@@ -522,7 +522,7 @@
 				"body": [
 					"Die Präpositionen à (zu, nach, an, in) und de (von, aus) können nicht vor den Artikeln le und les stehen: Sie verschmelzen mit ihnen. Aus à + le wird au, aus à + les wird aux, aus de + le wird du und aus de + les wird des. Also Je vais au cinéma (ins Kino), Elle parle aux enfants (mit den Kindern), le livre du professeur (das Buch des Lehrers), le prix des billets (der Preis der Fahrkarten). Die Formen à le, à les, de le und de les sind vor einem Nomen immer falsch.",
 					"Das feminine la und das apostrophierte l' verschmelzen nie: à la gare, à la plage, de la poste; à l'école, à l'hôpital, de l'aéroport. L' steht vor Vokal oder stummem h, egal welches Geschlecht das Nomen hat, deshalb bekommen auch die maskulinen hôtel und hôpital à l': au hôpital ist falsch. Im Plural gibt es keinen Unterschied zwischen den Geschlechtern: aux enfants, aux filles, des garçons, des villes. Aux und des werden vor Vokal mit Bindung (liaison) gesprochen: aux‿enfants /oz‿ɑ̃fɑ̃/.",
-					"Diese Verschmelzungen begegnen dir ständig: jouer au tennis, jouer aux cartes, aller au marché, revenir du travail, la fin du film, les clés de la voiture. Beachte, dass des im Französischen zwei Aufgaben hat: Es ist die Verschmelzung von de + les (le prix des billets) und außerdem der unbestimmte Artikel im Plural (j'ai des amis, ich habe Freunde). Das Prinzip kennst du von zum, zur, im und vom, aber im Französischen ist die Verschmelzung Pflicht: Im Deutschen kannst du zu dem sagen, im Französischen nie à le.",
+					"Diese Verschmelzungen begegnen dir ständig: jouer au tennis, jouer aux cartes, aller au marché, revenir du travail, la fin du film, les clés de la voiture. Beachte, dass des im Französischen zwei Aufgaben hat: Es ist die Verschmelzung von de + les (le prix des billets) und außerdem der unbestimmte Artikel im Plural (j'ai des amis, ich habe Freunde). Das Prinzip kennst du von zum, zur, im und vom, aber im Französischen ist die Verschmelzung Pflicht: Im Deutschen kannst du zu dem sagen, im Französischen vor einem Nomen nie à le.",
 					"Viele vergessen die Verschmelzung, weil sie Präposition und Artikel als zwei getrennte Wörter denken. Prüf zuerst Geschlecht und Zahl des Nomens und wähl dann au, à la, à l' oder aux (bzw. du, de la, de l', des). Richte dich dabei nach dem französischen Geschlecht, nicht nach dem deutschen: der Bahnhof, aber la gare, also de la gare. Die Kontrastbeispiele zeigen, dass la und l' getrennt bleiben: Il revient de la gare, Nous allons à l'hôpital."
 				],
 				"examples": [
@@ -1022,7 +1022,7 @@
 				],
 				"body": [
 					"Der französische Demonstrativbegleiter deckt dieser und der da ab. Ce steht vor einem maskulinen Nomen im Singular: ce livre (dieses Buch, das Buch da), ce garçon. Cette steht vor einem femininen Nomen im Singular: cette robe, cette ville. Ces steht vor jedem Plural, maskulin oder feminin: ces chaussures, ces gens. Richte dich nach dem französischen Geschlecht: das Buch, aber le livre, also ce livre. Ce soir heißt heute Abend, cette semaine diese Woche und cette année dieses Jahr; sie brauchen keine Präposition: Qu'est-ce que tu fais ce soir ?",
-					"Vor einem maskulinen Nomen mit Vokal oder stummem h am Anfang wird ce zu cet, damit nicht zwei Vokale aufeinandertreffen: cet homme, cet hôtel, cet ami, cet été. Cet wird genau wie cette ausgesprochen, /sɛt/, gesprochen hörst du also nur, ob das Nomen im Plural steht: cet ami und cette amie klingen gleich. Ce homme und ce hôtel sind falsch. Steht ein Adjektiv vor dem Nomen, entscheidet der erste Laut des Adjektivs: cet autre livre, aber ce grand hôtel.",
+					"Vor einem maskulinen Nomen mit Vokal oder stummem h am Anfang wird ce zu cet, damit nicht zwei Vokale aufeinandertreffen: cet homme, cet hôtel, cet ami, cet été. Cet wird genau wie cette ausgesprochen, /sɛt/, vor Vokal hörst du also nicht, ob das Nomen maskulin oder feminin ist: cet ami und cette amie klingen gleich. Ce homme und ce hôtel sind falsch. Steht ein Adjektiv vor dem Nomen, entscheidet der erste Laut des Adjektivs: cet autre livre, aber ce grand hôtel.",
 					"Um hier und dort zu unterscheiden, hängst du -ci (hier) oder -là (da, dort) mit Bindestrich an das Nomen: ce pull-ci (dieser Pullover hier), ce pull-là (der Pullover da). In der Alltagssprache ist -là viel häufiger und heißt oft einfach dieser hier: Je préfère cette table-là. Du kannst an dieser und jener denken, aber jener ist selten und -ci auch: In den meisten Sätzen reicht ce, cet, cette, ces allein.",
 					"Verwechsle den Begleiter ce nicht mit ce in c'est (das ist, es ist) oder mit se (sich): ce livre, aber c'est un livre und il se lève. Die Kontrastbeispiele zeigen cet vor einem maskulinen Nomen mit Vokal oder stummem h: Cet homme est mon voisin, Nous dormons dans cet hôtel."
 				],
@@ -1115,7 +1115,7 @@
 					{
 						"id": "a1-demonstratives-6",
 						"text": "Nous dormons dans cet hôtel.",
-						"translation": "Wir schlafen in diesem Hotel.",
+						"translation": "Wir übernachten in diesem Hotel.",
 						"focus": "cet",
 						"distractors": [
 							"ce",
@@ -1362,7 +1362,7 @@
 					{
 						"id": "a1-time-1",
 						"text": "Il est trois heures et demie.",
-						"translation": "Es ist drei Uhr dreißig.",
+						"translation": "Es ist halb vier.",
 						"focus": "Il est trois heures",
 						"distractors": [
 							"Il est trois",
@@ -2327,7 +2327,7 @@
 							"les",
 							"leur"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": false,
 						"kinds": [
 							"similar",

@@ -24,3 +24,9 @@ person** (the manifest notice says so).
   Film ansehen, Angst vor der Dunkelheit, der Vortrag for la conférence).
 
 The review logs are kept with the project's working files, not in the repository.
+
+## Second teacher review (2026-12-29)
+
+One fresh agent acting as a native teacher of the French of France, who had not seen the material, read every item again for the owner's second review of all French, Italian, Spanish and Portuguese courses, grammar lessons and decks: the target language, the English and German explanations and translations, every check or distractor (exactly one right answer), the level and the readings. Blocking findings were fixed; minor ones were fixed where the reviewer was sure. The pack's version was raised so installed servers reimport it. The full log is kept with the project's review files (`second-review/fr-grammar-*.md` in the project files).
+
+Reviewed together with `fr-grammar` (see its REVIEW.md): the same French fixes were applied here, plus German wording (*halb vier*, *Wohnung*, *Bonn* and *bon*, *in der ich geboren bin*, the passive in *würde abgesagt werden*). Both packs still share every example.
