@@ -46,7 +46,22 @@ describe('tokensCss', () => {
 describe('pickMessages', () => {
 	it('takes exactly the first-run keys of en, de, ja, zh-Hans, zh-Hant, es, hr, ko, ms, lt, fr, it, pt and ru from the web catalogue', () => {
 		const picked = pickMessages(Object.fromEntries(FIRST_RUN_LANGUAGES.map((l) => [l, catalogue(l)])));
-		expect(Object.keys(picked)).toEqual(['en', 'de', 'ja', 'zh-Hans', 'zh-Hant', 'es', 'hr', 'ko', 'ms', 'lt', 'fr', 'it', 'pt', 'ru']);
+		expect(Object.keys(picked)).toEqual([
+			'en',
+			'de',
+			'ja',
+			'zh-Hans',
+			'zh-Hant',
+			'es',
+			'hr',
+			'ko',
+			'ms',
+			'lt',
+			'fr',
+			'it',
+			'pt',
+			'ru'
+		]);
 		for (const lang of FIRST_RUN_LANGUAGES) {
 			expect(Object.keys(picked[lang]).sort()).toEqual([...FIRST_RUN_KEYS].sort());
 			for (const key of FIRST_RUN_KEYS) expect(picked[lang][key]).toBe(catalogue(lang)[key]);

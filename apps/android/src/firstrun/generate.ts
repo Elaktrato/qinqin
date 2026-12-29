@@ -10,7 +10,22 @@ import { fallbackTheme } from '../../../web/src/lib/theme/fallback';
 import { FIRST_RUN_KEYS } from '../../../web/src/lib/native/firstRunKeys';
 
 /** The languages the screen speaks: the web catalogues it is built from, English first (the fallback). */
-export const FIRST_RUN_LANGUAGES = ['en', 'de', 'ja', 'zh-Hans', 'zh-Hant', 'es', 'hr', 'ko', 'ms', 'lt', 'fr', 'it', 'pt', 'ru'] as const;
+export const FIRST_RUN_LANGUAGES = [
+	'en',
+	'de',
+	'ja',
+	'zh-Hans',
+	'zh-Hant',
+	'es',
+	'hr',
+	'ko',
+	'ms',
+	'lt',
+	'fr',
+	'it',
+	'pt',
+	'ru'
+] as const;
 export type Messages = Record<string, Record<string, string>>;
 
 function block(slot: 'light' | 'dark'): string {
