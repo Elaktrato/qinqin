@@ -14,6 +14,7 @@ import (
 	"path/filepath"
 	"strings"
 	"unicode"
+	"unicode/utf8"
 
 	"qinqin/internal/dbx"
 	"qinqin/internal/lang"
@@ -111,6 +112,9 @@ func Import(ctx context.Context, sqlDB *sql.DB, p pack.Pack) (Result, error) {
 		return Result{}, err
 	}
 	h := sha256.New()
+	// The index version: a change to how words or search are derived bumps
+	// it, so installed packs are imported again (2: elided words, wordsOf).
+	h.Write([]byte("index:2\n"))
 	enc := json.NewEncoder(h)
 	for _, s := range list {
 		if err := enc.Encode(s); err != nil {
@@ -146,7 +150,7 @@ func Import(ctx context.Context, sqlDB *sql.DB, p pack.Pack) (Result, error) {
 			meanings, _ := json.Marshal(s.Meanings)
 			examples, _ := json.Marshal(nonNil(s.Examples))
 			args = append(args, m.ID, i, s.Text, string(variants), s.Reading, s.Kind, s.Literal, string(meanings),
-				string(examples), s.Origin, boolInt(s.Rude), wordsOf(s), searchOf(s),
+				string(examples), s.Origin, boolInt(s.Rude), wordsOf(s, language), searchOf(s),
 				strings.ReplaceAll(Fold(s.Reading), " ", ""))
 		}
 		q := "INSERT INTO sayings (pack_id, ord, text, variants, reading, kind, literal, meanings, examples, origin, rude, words, search, reading_key) VALUES " +
@@ -160,6 +164,10 @@ func Import(ctx context.Context, sqlDB *sql.DB, p pack.Pack) (Result, error) {
 	}
 	return res, nil
 }
+
+// elidingLanguages are the languages whose words wordsOf also splits after
+// an elision apostrophe.
+var elidingLanguages = map[string]bool{"fr": true, "it": true, "pt": true}
 
 func nonNil[T any](s []T) []T {
 	if s == nil {
@@ -177,7 +185,13 @@ func boolInt(b bool) int {
 
 // wordsOf is the words of a saying's spellings, by Key, each between
 // spaces: " das kind mit dem bade ausschütten ". Punctuation splits words.
-func wordsOf(s Saying) string {
+// In a language that elides (French, Italian, Portuguese) a word with an
+// apostrophe is also written as its part after each apostrophe that has
+// two letters or more, so "l'enclume", "d'occhio" and "d'água" are found
+// by enclume, occhio and água, and "jusqu'aujourd'hui" by aujourd'hui.
+// English is left alone ("y'all" is no "all").
+func wordsOf(s Saying, language string) string {
+	elides := elidingLanguages[language]
 	var b strings.Builder
 	b.WriteString(" ")
 	for _, t := range append([]string{s.Text}, s.Variants...) {
@@ -185,6 +199,11 @@ func wordsOf(s Saying) string {
 			return !unicode.IsLetter(r) && !unicode.IsNumber(r) && !unicode.Is(unicode.Mn, r) && r != '\'' && r != '-'
 		}) {
 			b.WriteString(w + " ")
+			for i := 0; elides && i < len(w); i++ {
+				if w[i] == '\'' && utf8.RuneCountInString(w[i+1:]) >= 2 {
+					b.WriteString(w[i+1:] + " ")
+				}
+			}
 		}
 	}
 	return b.String()
@@ -317,7 +336,8 @@ func Search(ctx context.Context, sqlDB *sql.DB, q Query) (Page, error) {
 // of its characters, so 蛇 finds 画蛇添足 (a Japanese word only with a
 // kanji); a Korean word starts a word (말 finds 말이 씨가 된다); elsewhere it
 // is a whole word by Key, so Kind finds "das Kind mit dem Bade ausschütten"
-// but not "Kindergarten". The not rude first, then in pack order.
+// but not "Kindergarten" (in French, Italian and Portuguese also the word
+// after an elided l', d': enclume finds "entre le marteau et l'enclume"). The not rude first, then in pack order.
 func Containing(ctx context.Context, sqlDB *sql.DB, language, word string, limit int) ([]Item, error) {
 	language = lang.Primary(language)
 	key := Key(strings.TrimSpace(word))

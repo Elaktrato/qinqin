@@ -5088,7 +5088,7 @@ Answer 200: [PitchAnswer](API-Types#pitchanswer)
 
 ### GET /api/entries/{id}/sayings
 
-Serves GET /api/entries/{id}/sayings: up to 12 sayings of the entry's language that use its word (sayings.Containing: a Chinese or Japanese saying holding its characters, a Japanese word only with a kanji; in Korean a saying with a word that starts with it; elsewhere a saying with it as a whole word), the not rude first, the saying that is the entry itself left out. Signed-in only, like the word families. None is {"sayings":[]}.
+Serves GET /api/entries/{id}/sayings: up to 12 sayings of the entry's language that use its word (sayings.Containing: a Chinese or Japanese saying holding its characters, a Japanese word only with a kanji; in Korean a saying with a word that starts with it; elsewhere a saying with it as a whole word, in French, Italian and Portuguese also after an elided l', d'), the not rude first, the saying that is the entry itself left out. Signed-in only, like the word families. None is {"sayings":[]}.
 
 Who: Signed-in user · Token: — · Owner: server
 
