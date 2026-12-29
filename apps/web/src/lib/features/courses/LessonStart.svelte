@@ -6,6 +6,7 @@
 	import { t } from '#lib/i18n/index.ts';
 	import { studyLang, type ScriptVariant } from '#lib/i18n/lang.ts';
 	import { Button, PageHead, Row, SectionHeading } from '#lib/ui/index.ts';
+	import { loadLesson } from '#lib/features/grammar/api.ts';
 	import type { WordInfo } from './flow';
 	import type { LessonPart } from './lessonStart';
 
@@ -16,6 +17,7 @@
 		language,
 		words,
 		grammar = null,
+		grammarPoint = null,
 		parts,
 		onstart,
 		variant
@@ -26,6 +28,8 @@
 		language: string;
 		words: readonly WordInfo[];
 		grammar?: string | null;
+		/** The grammar point the row links to: its lesson's title names the row (else "The grammar point"). */
+		grammarPoint?: { packId: string; lessonId: string } | null;
 		parts: readonly { part: LessonPart; count: number }[];
 		onstart: () => void;
 		variant?: ScriptVariant;
@@ -44,6 +48,25 @@
 	} as const;
 
 	const lang = $derived(studyLang(language, { variant }) ?? language);
+
+	// The point's title ("The nasal vowels: an, in, on, un"), so the row says what the lesson teaches; while it loads,
+	// or when it cannot, the row keeps its generic name.
+	let grammarTitle = $state<string | null>(null);
+	$effect(() => {
+		const point = grammarPoint;
+		grammarTitle = null;
+		if (point === null) return;
+		let live = true;
+		loadLesson(point.packId, point.lessonId).then(
+			(view) => {
+				if (live) grammarTitle = view?.lesson.title || null;
+			},
+			() => undefined
+		);
+		return () => {
+			live = false;
+		};
+	});
 	const sub = $derived(
 		[
 			words.length > 0 ? t('courses.start.words', { count: words.length }) : '',
@@ -78,7 +101,7 @@
 					{/each}
 				</ul>
 			{/if}
-			{#if grammar}<Row href={grammar} label={t('courses.start.grammarPoint')} />{/if}
+			{#if grammar}<Row href={grammar} label={grammarTitle ?? t('courses.start.grammarPoint')} />{/if}
 		</section>
 	{/if}
 

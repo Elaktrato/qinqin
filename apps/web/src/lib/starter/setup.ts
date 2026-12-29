@@ -117,10 +117,12 @@ export function stepWrites(input: StepInput): SetupWrite[] {
 			const out: SetupWrite[] = input.starts
 				.filter((s) => s.choice === 'some' && s.upTo > 0)
 				.map((s) => ({ kind: 'known', workspace: s.workspace, upTo: s.upTo }));
-			// Noted where the answer was acted on, so Home does not ask again: "new", or "some" with a level declared.
-			// "Find my level first" (only the first one's check opens at the end) and an empty "some" stay offered.
+			// Noted where the answer was acted on, so Home does not ask again: "new", "some" with a level declared, and
+			// the first "Find my level first" (its placement test opens at the end of Setup). The other checks and an
+			// empty "some" stay offered.
+			const firstCheck = input.starts.find((s) => s.choice === 'check')?.workspace;
 			for (const s of input.starts)
-				if (s.choice === 'new' || (s.choice === 'some' && s.upTo > 0))
+				if (s.choice === 'new' || (s.choice === 'some' && s.upTo > 0) || s.workspace === firstCheck)
 					out.push({ kind: 'startAsked', workspace: s.workspace });
 			for (const m of input.meanings ?? [])
 				if (m.order.length > 0 || m.reset === true)
@@ -187,7 +189,7 @@ export function endTarget(s: SetupState): { href: string; workspace: number | nu
 	const first = s.check[0];
 	return first === undefined
 		? { href: '/', workspace: null }
-		: { href: '/settings?tab=known#known', workspace: first };
+		: { href: '/settings?tab=known&from=setup#known', workspace: first };
 }
 
 /** A dictionary as the meaning choice reads it: its id, the language it covers and the language of its meanings. */
