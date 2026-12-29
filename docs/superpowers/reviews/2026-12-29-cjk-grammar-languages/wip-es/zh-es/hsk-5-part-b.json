@@ -1,0 +1,858 @@
+{
+ "lessons": [
+  {
+   "id": "hsk5-multiple-adverbials",
+   "title": "多项状语: varios complementos circunstanciales delante del verbo, en el orden correcto",
+   "summary": "Cuando varios complementos circunstanciales preceden a un mismo verbo, el chino los coloca en un orden bastante fijo: tiempo, adverbios como 已经/都/也, actitud de quien realiza la acción, lugar, persona implicada y, por último, modo de la acción.",
+   "pattern": [
+    "S + tiempo + 已经/都/也 + modo (del sujeto) + 在 lugar + 给/跟/对 N + modo (del verbo) + V",
+    "S + 也 + 都 + V"
+   ],
+   "body": [
+    "Un complemento circunstancial (状语) es todo lo que va delante del verbo e indica cuándo, dónde, cómo o con quién. Una oración china lleva a menudo varios a la vez, y no se colocan detrás del verbo, como suele ocurrir en español. El orden habitual es: el tiempo (每天, 昨天); después, adverbios de alcance o de tiempo como 已经, 都, 也, 常常; luego, una expresión que describe la actitud de quien realiza la acción (很认真地, 很不高兴地); a continuación, el lugar (在公园里, 在会议室); después, la persona a la que se dirige la acción (给学生, 跟老师); y, por último, justo delante del verbo, una expresión que describe la propia acción (慢慢地): 她每天都很认真地给学生改作业.",
+    "También dos adverbios cortos tienen un orden fijo: 也 va delante de 都 (他们也都同意了), nunca 都也. Una palabra de tiempo como 每天 o 昨天 puede ir también delante del sujeto, por eso esos ejemplos admiten dos órdenes.",
+    "El ejemplo de contraste usa 得: 她汉字写得非常漂亮. Lo que va detrás de 得 es un complemento verbal (补语), no un complemento circunstancial: va después del verbo y comenta el resultado. La partícula 地 marca un complemento circunstancial de modo delante del verbo; 得, un complemento verbal detrás de él.",
+    "Un error frecuente es copiar el orden del español y poner el lugar detrás del verbo: di 我在图书馆看书 («leo en la biblioteca»), no 我看书在图书馆."
+   ],
+   "examples": [
+    {
+     "id": "hsk5-multiple-adverbials-1",
+     "translation": "Ya llevamos media hora esperándote en la sala de reuniones."
+    },
+    {
+     "id": "hsk5-multiple-adverbials-2",
+     "translation": "Todos los días corrige con mucho cuidado los deberes de sus alumnos."
+    },
+    {
+     "id": "hsk5-multiple-adverbials-3",
+     "translation": "El abuelo suele dar paseos tranquilos por el parque."
+    },
+    {
+     "id": "hsk5-multiple-adverbials-4",
+     "translation": "Ellos también estuvieron todos de acuerdo con esta solución."
+    },
+    {
+     "id": "hsk5-multiple-adverbials-5",
+     "translation": "Se fue de la oficina muy disgustado."
+    },
+    {
+     "id": "hsk5-multiple-adverbials-6",
+     "translation": "Escribe los caracteres chinos de maravilla."
+    }
+   ]
+  },
+  {
+   "id": "hsk5-v-bude",
+   "title": "V不得 / V得: algo que no debe hacerse o que sí puede hacerse",
+   "summary": "V不得 indica que una acción no debe hacerse porque es perjudicial o inapropiada (吃不得, 急不得, 说不得); la forma afirmativa V得 indica que se puede hacer sin problema.",
+   "pattern": [
+    "V + 不得 (no debe / no puede hacerse)",
+    "V + 得 (puede hacerse; sobre todo en contrastes o preguntas)"
+   ],
+   "body": [
+    "Si pones 不得 (bu de) justo detrás de un verbo, dices que la acción no debe o no puede hacerse porque sería perjudicial, peligrosa o inapropiada: 这种蘑菇有毒，吃不得 (es venenosa, así que no hay que comerla). 这件事急不得 significa que el asunto no se puede precipitar. 这种话可说不得 advierte de que esas palabras no deben decirse. Lo afectado suele nombrarse primero, como tema, en lugar de ir detrás de 不得 como complemento directo.",
+    "La forma afirmativa V得 (por ejemplo, 去得, qù de) dice que la acción es aceptable. Es menos frecuente y aparece sobre todo junto a la negativa, en un contraste o en la pregunta V得V不得: 这个地方去得去不得. Varias palabras fijas se forman igual: 舍不得 («no tener valor para separarse de algo»), 怪不得 («no es de extrañar»), 恨不得 («estar deseando»).",
+    "El ejemplo de contraste usa 不了: 这么多菜，我一个人吃不了. V不了 dice que no eres capaz de hacerlo (aquí, hay demasiada comida para terminarla), no que no debas hacerlo. Compara 吃不了 («no poder terminar de comer») con 吃不得 («no deber comer»).",
+    "Un error frecuente es confundir V不得 con 不得不 + V («tener que»): 这种药吃不得 significa que no debes tomar esa medicina, pero 这种药不得不吃 significa que no tienes más remedio que tomarla."
+   ],
+   "examples": [
+    {
+     "id": "hsk5-v-bude-1",
+     "translation": "Esta clase de seta es venenosa; no se puede comer."
+    },
+    {
+     "id": "hsk5-v-bude-2",
+     "translation": "Esto no se puede hacer con prisas; hay que ir poco a poco."
+    },
+    {
+     "id": "hsk5-v-bude-3",
+     "translation": "A él no se le puede criticar: a la mínima se enfada."
+    },
+    {
+     "id": "hsk5-v-bude-4",
+     "translation": "Pregunta primero a la gente del lugar si se puede ir allí o no."
+    },
+    {
+     "id": "hsk5-v-bude-5",
+     "translation": "¡Eso sí que no se puede decir!"
+    },
+    {
+     "id": "hsk5-v-bude-6",
+     "translation": "Hay tanta comida que yo solo no puedo terminármela."
+    }
+   ]
+  },
+  {
+   "id": "hsk5-de-budeliao",
+   "title": "得不得了: muchísimo, terriblemente (tras adjetivos y verbos de sentimiento)",
+   "summary": "Adjetivo + 得不得了, o verbo de sentimiento + 得不得了, indica que un estado o un sentimiento es extremadamente intenso: 高兴得不得了, 担心得不得了.",
+   "pattern": [
+    "Adj + 得 + 不得了",
+    "心理动词 (verbo de sentimiento) + 得 + 不得了",
+    "V + O + V + 得 + 不得了"
+   ],
+   "body": [
+    "不得了 (bùdéliǎo) detrás de 得 es un complemento de grado que significa «muchísimo» o «terriblemente». Sigue a un adjetivo (热得不得了, 紧张得不得了) o a un verbo de sentimiento como 高兴, 担心, 喜欢 o 想 («echar de menos»): 他担心得不得了. Es coloquial y expresivo, más fuerte que 很 o 非常.",
+    "Cuando el verbo de sentimiento lleva complemento directo, se repite el verbo: 孩子们想妈妈想得不得了, 她喜欢这只小猫喜欢得不得了. El complemento directo no puede quedar entre el verbo y 得.",
+    "El ejemplo de contraste usa 极了: 这首歌好听极了. 极了 también significa «muchísimo», pero se une directamente al adjetivo, sin 得. Así que se dice 美极了 o 高兴得不得了, nunca 美得极了 ni 高兴不得了.",
+    "Un error frecuente es poner 非常 detrás de 得: 高兴得非常 es incorrecto; 非常 va delante del adjetivo (非常高兴)."
+   ],
+   "examples": [
+    {
+     "id": "hsk5-de-budeliao-1",
+     "translation": "Al oír la noticia, se puso contentísima."
+    },
+    {
+     "id": "hsk5-de-budeliao-2",
+     "translation": "Estos días hace un calor terrible y nadie quiere salir de casa."
+    },
+    {
+     "id": "hsk5-de-budeliao-3",
+     "translation": "Los niños echan muchísimo de menos a su madre."
+    },
+    {
+     "id": "hsk5-de-budeliao-4",
+     "translation": "Estaba preocupadísimo y no pegó ojo en toda la noche."
+    },
+    {
+     "id": "hsk5-de-budeliao-5",
+     "translation": "Le encanta este gatito; está loca por él."
+    },
+    {
+     "id": "hsk5-de-budeliao-6",
+     "translation": "Esta canción suena de maravilla."
+    }
+   ]
+  },
+  {
+   "id": "hsk5-xialai-xiaqu-state",
+   "title": "下来 y 下去 con estados: calmarse, conservarse, continuar",
+   "summary": "Detrás de un verbo o un adjetivo, 下来 marca el paso a un estado más tranquilo, lento o quieto, o algo que se ha conservado desde el pasado hasta hoy; 下去 marca que algo continúa desde ahora hacia el futuro.",
+   "pattern": [
+    "V / Adj + 下来 (quedarse quieto o tranquilo; del pasado a hoy)",
+    "V / Adj + 下去 (seguir, continuar)",
+    "V + 了 + 下来"
+   ],
+   "body": [
+    "下来 y 下去 no solo indican movimiento hacia abajo; también describen estados. 下来 dice que algo pasa del movimiento o el ruido a la quietud, la lentitud o la oscuridad: 安静下来, 停了下来, 天色暗了下来. También dice que algo se ha conservado desde el pasado hasta ahora: 爷爷年轻时的照片都保存了下来.",
+    "下去 dice que una acción o un estado continúa a partir de ahora, algo parecido a «seguir + gerundio»: 请继续说下去, 你一定要坚持下去. Con un adjetivo indica que una tendencia sigue, a menudo no deseada: 再这样瘦下去. Es decir, 下来 mira desde el pasado hacia el presente, y 下去 mira desde el presente hacia delante.",
+    "El ejemplo de contraste usa 起来: 大家都笑了起来. 起来 indica que algo empieza, que es el tema de la lección siguiente; una risa que empieza («echarse a reír») es 笑起来, no 笑下来.",
+    "Un error frecuente es usar 下去 para «calmarse» o «detenerse»: una sala se queda en silencio con 安静下来, y un coche se detiene con 停下来. Reserva 下去 para «seguir»."
+   ],
+   "examples": [
+    {
+     "id": "hsk5-xialai-xiaqu-state-1",
+     "translation": "En cuanto entró el profesor, el aula se quedó en silencio enseguida."
+    },
+    {
+     "id": "hsk5-xialai-xiaqu-state-2",
+     "translation": "El coche se fue deteniendo poco a poco."
+    },
+    {
+     "id": "hsk5-xialai-xiaqu-state-3",
+     "translation": "Se han conservado todas las fotos del abuelo de cuando era joven."
+    },
+    {
+     "id": "hsk5-xialai-xiaqu-state-4",
+     "translation": "Lo estás explicando muy bien; continúa, por favor."
+    },
+    {
+     "id": "hsk5-xialai-xiaqu-state-5",
+     "translation": "Aprender una lengua extranjera es difícil, pero tienes que perseverar."
+    },
+    {
+     "id": "hsk5-xialai-xiaqu-state-6",
+     "translation": "Si sigues adelgazando así, vas a tener problemas de salud."
+    },
+    {
+     "id": "hsk5-xialai-xiaqu-state-7",
+     "translation": "Al oír el chiste, todos se echaron a reír."
+    }
+   ]
+  },
+  {
+   "id": "hsk5-qilai-guolai-guoqu-state",
+   "title": "起来, 过来 y 过去 con estados: empezar, volver en sí, perder el sentido",
+   "summary": "Detrás de un verbo o un adjetivo, 起来 marca que un estado o una acción empieza; 过来, la vuelta a un estado normal (醒过来, 明白过来); 过去, la pérdida del estado normal (晕过去, 睡过去).",
+   "pattern": [
+    "V / Adj + 起来 (empezar)",
+    "V + 起 + O + 来",
+    "V + 过来 (vuelta a lo normal) / V + 过去 (pérdida de lo normal)"
+   ],
+   "body": [
+    "起来 detrás de un verbo o un adjetivo dice que algo empieza y continúa: 天气暖和起来了, 两个人吵起来了. Si hay complemento directo, este va entre 起 y 来: 孩子们唱起歌来了. Además, 起来 tiene significados que se aprenden como palabras: 想起来 («acordarse»), 看起来 («parecer»).",
+    "过来 dice que alguien vuelve a un estado normal, consciente o correcto, como «volver en sí» o «caer en la cuenta»: 病人醒过来了, 他终于明白过来. 过去 es lo contrario: alguien pierde ese estado, se desmaya o se queda dormido: 一位老人晕了过去, 他躺在沙发上就睡过去了. Por tanto, se dice 醒过来 pero 晕过去; no son intercambiables.",
+    "El ejemplo de contraste usa 下来: 他的话让大家冷静了下来. 下来 dice que un estado se asienta y se calma (lección anterior), no que algo empiece o se recupere.",
+    "Un error frecuente es poner el complemento directo detrás de 起来: di 下起雨来 («ponerse a llover»), no 下起来雨."
+   ],
+   "examples": [
+    {
+     "id": "hsk5-qilai-guolai-guoqu-state-1",
+     "translation": "En cuanto llega el fin de semana, esta calle se llena de vida."
+    },
+    {
+     "id": "hsk5-qilai-guolai-guoqu-state-2",
+     "translation": "Nada más verse, los dos se pusieron a discutir."
+    },
+    {
+     "id": "hsk5-qilai-guolai-guoqu-state-3",
+     "translation": "Los niños se han puesto a cantar."
+    },
+    {
+     "id": "hsk5-qilai-guolai-guoqu-state-4",
+     "translation": "Por fin el paciente volvió en sí."
+    },
+    {
+     "id": "hsk5-qilai-guolai-guoqu-state-5",
+     "translation": "Tuvo que escuchar un buen rato para caer en la cuenta."
+    },
+    {
+     "id": "hsk5-qilai-guolai-guoqu-state-6",
+     "translation": "Estaba tan cansado que, nada más tumbarse en el sofá, se quedó profundamente dormido."
+    },
+    {
+     "id": "hsk5-qilai-guolai-guoqu-state-7",
+     "translation": "Hacía tanto calor que un señor mayor se desmayó."
+    },
+    {
+     "id": "hsk5-qilai-guolai-guoqu-state-8",
+     "translation": "Sus palabras tranquilizaron a todos."
+    }
+   ]
+  },
+  {
+   "id": "hsk5-de-state-phrases",
+   "title": "得 + sintagma: tan … que (un sintagma verbal, una oración o una frase hecha detrás de 得)",
+   "summary": "Detrás de un verbo o un adjetivo, 得 puede introducir un sintagma verbal completo, una oración con sujeto y predicado o una frase hecha que describe el estado resultante: 笑得说不出话来, 讲得大家都笑了, 说得一清二楚.",
+   "pattern": [
+    "V / Adj + 得 + sintagma verbal",
+    "V / Adj + 得 + sujeto + predicado",
+    "V / Adj + 得 + frase hecha (一清二楚, 要命…)"
+   ],
+   "body": [
+    "En HSK 2, lo que va detrás de 得 es un simple adjetivo (说得很好). Aquí se amplía. Puede ser un sintagma verbal que muestra lo extremo del estado: 他笑得说不出话来, 她累得连饭都不想吃了. Puede ser una oración completa con su propio sujeto: 老师讲得大家都笑了 (el profesor lo contó tan bien que todos se rieron), 外面冷得我直发抖. Y también puede ser una frase hecha: 说得一清二楚 («con total claridad»), 忙得要命 («ocupadísimo»).",
+    "Las tres formas equivalen al español «tan … que»: la primera parte nombra la causa, y lo que va detrás de 得 muestra el resultado o hasta dónde se llegó. Entre el verbo y 得 no puede ir nada más.",
+    "El ejemplo de contraste usa 地: 她轻轻地关上了门. 地 marca cómo se realiza una acción y va delante del verbo; 得 va detrás del verbo o del adjetivo e introduce el estado resultante.",
+    "Un error frecuente es poner 很 o 非常 justo detrás del verbo en lugar de 得: 他笑很说不出话来 es incorrecto; mantén 得."
+   ],
+   "examples": [
+    {
+     "id": "hsk5-de-state-phrases-1",
+     "translation": "Se reía tanto que no podía ni hablar."
+    },
+    {
+     "id": "hsk5-de-state-phrases-2",
+     "translation": "Estaba tan cansada que ni siquiera tenía ganas de comer."
+    },
+    {
+     "id": "hsk5-de-state-phrases-3",
+     "translation": "El profesor lo contó de tal manera que todos se rieron."
+    },
+    {
+     "id": "hsk5-de-state-phrases-4",
+     "translation": "Hace tanto frío fuera que no paro de tiritar."
+    },
+    {
+     "id": "hsk5-de-state-phrases-5",
+     "translation": "Explicó con total claridad cómo había ocurrido todo."
+    },
+    {
+     "id": "hsk5-de-state-phrases-6",
+     "translation": "Estos días está ocupadísimo."
+    },
+    {
+     "id": "hsk5-de-state-phrases-7",
+     "translation": "Cerró la puerta con suavidad."
+    }
+   ]
+  },
+  {
+   "id": "hsk5-youzhe-v-you",
+   "title": "有着 y V有: «tener» y «llevar» en registro formal (有着悠久的历史, 印有名字)",
+   "summary": "有着 + un complemento abstracto dice, en registro formal, que algo tiene o encierra una cualidad, una historia o un sentimiento; V + 有 (印有, 写有, 画有) dice que algo está impreso, escrito o dibujado sobre una superficie.",
+   "pattern": [
+    "sujeto + 有着 + complemento (abstracto)",
+    "lugar + V (印 / 写 / 画 / 刻) + 有 + complemento"
+   ],
+   "body": [
+    "有着 (yǒuzhe) es una forma escrita y formal de decir «tener», sobre todo con complementos abstractos y de peso: historia, amistad, sentimientos, sueños, diferencias. 这座城市有着两千多年的历史. El complemento suele llevar un modificador con 的; 有着 no se usa con cosas cotidianas (di 我有一辆车, no 我有着一辆车) y no tiene forma negativa con 没.",
+    "V + 有 dice que algo está fijado o marcado sobre una superficie: 杯子上印有学校的名字, 信封上写有收信人的地址. La oración empieza por el lugar (杯子上, 信封上). Es formal, propio de avisos y descripciones, como «lleva impreso» o «lleva escrito» en español.",
+    "El ejemplo de contraste usa V着: 台上坐着几位老师. V着 es la oración de existencia cotidiana (HSK 2–3) y funciona con cualquier verbo de postura o colocación; V有 es formal y se usa para escritura, impresión y marcas parecidas.",
+    "Un error frecuente es usar 有着 con un complemento concreto y sencillo o con un simple número: 他有着两个哥哥 suena mal; di 他有两个哥哥."
+   ],
+   "examples": [
+    {
+     "id": "hsk5-youzhe-v-you-1",
+     "translation": "Esta ciudad tiene más de dos mil años de historia."
+    },
+    {
+     "id": "hsk5-youzhe-v-you-2",
+     "translation": "Entre estas dos personas existe un vínculo muy profundo."
+    },
+    {
+     "id": "hsk5-youzhe-v-you-3",
+     "translation": "Cada persona tiene sus propios sueños."
+    },
+    {
+     "id": "hsk5-youzhe-v-you-4",
+     "translation": "La taza lleva impreso el nombre de la escuela."
+    },
+    {
+     "id": "hsk5-youzhe-v-you-5",
+     "translation": "En el sobre figura la dirección del destinatario."
+    },
+    {
+     "id": "hsk5-youzhe-v-you-6",
+     "translation": "En el escenario están sentados varios profesores."
+    }
+   ]
+  },
+  {
+   "id": "hsk5-ba-yi-v-double",
+   "title": "把 + O + 一 + V (un gesto rápido) y 把 + O1 + V + O2",
+   "summary": "把 + O + 一 + V describe un movimiento rápido y repentino, normalmente seguido de lo que pasa después; 把 + O1 + V + O2 permite que el verbo conserve un segundo complemento, como la persona a la que se le dice algo o la parte que se quita.",
+   "pattern": [
+    "S + 把 + O + 一 + V，(就) + resultado",
+    "S + 把 + O1 + V (了) + O2"
+   ],
+   "body": [
+    "En 把 + O + 一 + V, el 一 convierte el verbo en un acto breve y repentino, a menudo un gesto: 他把门一关 (cerró la puerta, sin más), 妈妈把眼睛一瞪, 他把手一挥. El verbo va solo, sin 了, y la oración casi siempre continúa diciendo qué pasó después: 他把手一挥，大家就安静了.",
+    "En 把 + O1 + V + O2, el verbo sigue teniendo un complemento detrás. O2 puede ser la persona que recibe algo (把这件事告诉了经理, 把这个好消息告诉大家) o la parte o el resultado afectados (把橘子剥了皮, «peló la mandarina»). O1 es lo que se manipula; O2 completa el verbo.",
+    "El ejemplo de contraste usa 在: 请把车停在门口. Es la oración básica con 把 con un lugar detrás del verbo (HSK 3), en la que el objeto acaba en un sitio; 在 no es un segundo complemento.",
+    "Un error frecuente es añadir 了 a la forma del gesto rápido: 他把门一关了 es incorrecto; el 一 ya marca la acción como instantánea."
+   ],
+   "examples": [
+    {
+     "id": "hsk5-ba-yi-v-double-1",
+     "translation": "Cerró la puerta de golpe y se tumbó en la cama."
+    },
+    {
+     "id": "hsk5-ba-yi-v-double-2",
+     "translation": "Mamá le lanzó una mirada fulminante y el niño se calló enseguida."
+    },
+    {
+     "id": "hsk5-ba-yi-v-double-3",
+     "translation": "Hizo un gesto con la mano y todos se callaron."
+    },
+    {
+     "id": "hsk5-ba-yi-v-double-4",
+     "translation": "Ya le he contado esto al gerente."
+    },
+    {
+     "id": "hsk5-ba-yi-v-double-5",
+     "translation": "Cuéntales tú la buena noticia a todos."
+    },
+    {
+     "id": "hsk5-ba-yi-v-double-6",
+     "translation": "Mamá peló la mandarina y me la dio."
+    },
+    {
+     "id": "hsk5-ba-yi-v-double-7",
+     "translation": "Por favor, aparca el coche en la entrada."
+    }
+   ]
+  },
+  {
+   "id": "hsk5-serial-verb-relations",
+   "title": "Verbos en serie con causa, contraste o condición: 生病没来, 有钱不花, 有问题问我",
+   "summary": "Dos sintagmas verbales pueden ir uno tras otro sin ningún nexo y expresar aun así causa (生病没来), contraste (有车不开) o condición (有问题可以问我); la relación la da el contexto.",
+   "pattern": [
+    "V1 (causa) + V2 (resultado): 生病没来上课",
+    "有 + N + 不 + V (contraste): 有车不开",
+    "有 + N + V2 (condición): 有问题问我"
+   ],
+   "body": [
+    "En HSK 2, dos verbos seguidos expresan finalidad o medio (坐地铁去机场). Aquí la misma estructura expresa otras relaciones. Causa: 他有事没来开会 (tenía algo que hacer, así que no vino). Contraste: 她有车不开 (tiene coche, pero no lo usa), 他借了钱不还 (pidió dinero prestado y no lo devuelve). Condición: 你有问题可以随时问我 (si tienes preguntas, pregúntame), 有空来我家玩儿吧.",
+    "No hace falta 因为, 但是 ni 如果: el orden de los hechos y el significado de los verbos muestran la relación, mientras que en español casi siempre necesitas un nexo («porque», «pero», «si»). El primer sintagma verbal va primero en el tiempo o en la lógica, así que las dos partes no pueden intercambiarse.",
+    "El ejemplo de contraste usa el patrón básico de verbos en serie: 他坐地铁去机场. El primer verbo es el medio y el segundo, la finalidad; no hay causa, contraste ni condición.",
+    "Un error frecuente es invertir el orden: 他没来开会有事 es incorrecto."
+   ],
+   "examples": [
+    {
+     "id": "hsk5-serial-verb-relations-1",
+     "translation": "Si tienes alguna pregunta, puedes consultarme cuando quieras."
+    },
+    {
+     "id": "hsk5-serial-verb-relations-2",
+     "translation": "Tiene coche, pero no lo usa; va a trabajar en bici todos los días."
+    },
+    {
+     "id": "hsk5-serial-verb-relations-3",
+     "translation": "Tenía un asunto que atender, así que no vino a la reunión."
+    },
+    {
+     "id": "hsk5-serial-verb-relations-4",
+     "translation": "Ven a mi casa cuando tengas un rato."
+    },
+    {
+     "id": "hsk5-serial-verb-relations-5",
+     "translation": "Pidió dinero prestado y no lo devuelve."
+    },
+    {
+     "id": "hsk5-serial-verb-relations-6",
+     "translation": "Va al aeropuerto en metro."
+    }
+   ]
+  },
+  {
+   "id": "hsk5-compare-adj-b-amount",
+   "title": "A + Adj + B + cantidad: comparar sin 比 (他大我三岁)",
+   "summary": "Con un adjetivo corto como 大, 小, 高, 早 o 晚, el chino puede comparar sin 比 colocando B justo detrás del adjetivo y la diferencia exacta al final: 哥哥大我三岁.",
+   "pattern": [
+    "A + Adj + B + número + clasificador",
+    "A + 早 / 晚 + B + cantidad + V"
+   ],
+   "body": [
+    "La comparación habitual es A 比 B + Adj + cantidad: 哥哥比我大三岁. Un patrón más corto elimina 比 y pone B justo detrás del adjetivo: 哥哥大我三岁 (mi hermano es tres años mayor que yo), 我高他五厘米, 弟弟小我两岁. Con 早 y 晚 puede seguir un sintagma verbal: 他早我一年进公司, 妹妹晚我两年上大学.",
+    "El patrón solo funciona con unos pocos adjetivos monosílabos de edad, tamaño, altura o tiempo (大, 小, 高, 矮, 早, 晚), y la cantidad final es obligatoria: 他大我 por sí solo no es una oración. Esa cantidad es un número con su clasificador (量词) o su unidad (三岁, 五厘米); el clasificador es la palabra de medida que acompaña al número, algo parecido a «hoja» en «una hoja de papel» o a «vaso» en «un vaso de agua». B suele ser una persona o un pronombre.",
+    "El ejemplo de contraste usa 比: 这个房间比那个大十平方米. Con 比, B va delante del adjetivo; en el patrón corto, B va detrás. No uses las dos cosas a la vez.",
+    "Un error frecuente es mezclar los dos patrones: 他比大我三岁 es incorrecto; di 他比我大三岁 o 他大我三岁."
+   ],
+   "examples": [
+    {
+     "id": "hsk5-compare-adj-b-amount-1",
+     "translation": "Mi hermano mayor tiene tres años más que yo."
+    },
+    {
+     "id": "hsk5-compare-adj-b-amount-2",
+     "translation": "Soy cinco centímetros más alto que él."
+    },
+    {
+     "id": "hsk5-compare-adj-b-amount-3",
+     "translation": "Entró en la empresa un año antes que yo."
+    },
+    {
+     "id": "hsk5-compare-adj-b-amount-4",
+     "translation": "Mi hermana pequeña empezó la universidad dos años después que yo."
+    },
+    {
+     "id": "hsk5-compare-adj-b-amount-5",
+     "translation": "Mi hermano pequeño tiene dos años menos que yo."
+    },
+    {
+     "id": "hsk5-compare-adj-b-amount-6",
+     "translation": "Esta habitación tiene diez metros cuadrados más que aquella."
+    }
+   ]
+  },
+  {
+   "id": "hsk5-passive-gei",
+   "title": "被 / 叫 / 让 + agente + 给 + V: oraciones pasivas con 给",
+   "summary": "En una oración pasiva coloquial, 给 puede ir justo delante del verbo, después de 被, 叫 o 让 y del agente: 我的自行车让人给偷了; subraya lo que le ha pasado al sujeto.",
+   "pattern": [
+    "sujeto + 被 / 叫 / 让 + agente + 给 + V + 了 / complemento"
+   ],
+   "body": [
+    "Las oraciones pasivas habladas añaden a menudo 给 justo delante del verbo: 我的自行车让人给偷了, 那个杯子叫弟弟给打碎了, 衣服让雨给淋湿了. El significado es el mismo que sin 给, pero 给 le da un tono más coloquial y subraya el efecto sobre el sujeto, normalmente algo indeseado. El verbo sigue necesitando algo detrás, como 了 o un complemento (打碎了, 拿走了).",
+    "被 puede usarse con o sin agente, pero 叫 y 让 siempre lo necesitan: 杯子让弟弟给打碎了 está bien; 杯子让给打碎了, no. Usa 人 cuando no sepas quién lo hizo: 让人给偷了.",
+    "El ejemplo de contraste usa 把: 他的话把妈妈给气哭了. 给 también puede ir delante del verbo en una oración con 把. Ahí el sujeto es la causa o quien realiza la acción, y el objeto que sigue a 把 es el afectado: lo contrario de una pasiva.",
+    "Un error frecuente es omitir el agente después de 叫 o 让, o terminar con el verbo solo: 自行车被人给偷 está incompleto; añade 了."
+   ],
+   "examples": [
+    {
+     "id": "hsk5-passive-gei-1",
+     "translation": "Me han robado la bici."
+    },
+    {
+     "id": "hsk5-passive-gei-2",
+     "translation": "Esa taza la rompió mi hermano pequeño."
+    },
+    {
+     "id": "hsk5-passive-gei-3",
+     "translation": "Él fue y contó este asunto por ahí."
+    },
+    {
+     "id": "hsk5-passive-gei-4",
+     "translation": "La lluvia me ha empapado la ropa."
+    },
+    {
+     "id": "hsk5-passive-gei-5",
+     "translation": "¿Quién se ha llevado ese libro?"
+    },
+    {
+     "id": "hsk5-passive-gei-6",
+     "translation": "Lo que dijo disgustó tanto a mamá que la hizo llorar."
+    }
+   ]
+  },
+  {
+   "id": "hsk5-bian-sequence",
+   "title": "……，便……: y entonces, enseguida (un 就 formal)",
+   "summary": "便 en la segunda oración indica que la acción siguiente ocurre de inmediato o como consecuencia natural de la primera; es una palabra más escrita y formal que 就.",
+   "pattern": [
+    "oración 1，(S) + 便 + V",
+    "一 + V1，便 + V2",
+    "只要……，便……"
+   ],
+   "body": [
+    "便 (biàn) es un adverbio que va delante del verbo de la segunda parte e indica que una cosa sigue directamente a la otra: 他放下行李，便出去找朋友了, 她说完这句话，便离开了会场. Funciona como 就, pero suena más escrito; se usa mucho en relatos y noticias. Como 就, puede cerrar un marco con 一…… (一到冬天，这里便很少有人来) o una condición con 只要 (只要你多练习，便能说得流利).",
+    "便 es un adverbio, así que va detrás del sujeto de la segunda oración, nunca delante: 看完信，她便明白了一切, no 便她明白了.",
+    "El ejemplo de contraste usa 然后: 我们先吃饭，然后去看电影. 然后 es un nexo que introduce el paso siguiente de un plan, a menudo después de 先, y puede ir delante del sujeto; 便 subraya que la segunda acción sigue de inmediato.",
+    "Un error frecuente es combinar 便 con 只有: 只有……才 es fijo, así que 只有你多练习，便能…… es incorrecto; usa 只要 con 便."
+   ],
+   "examples": [
+    {
+     "id": "hsk5-bian-sequence-1",
+     "translation": "Dejó el equipaje y salió enseguida a ver a sus amigos."
+    },
+    {
+     "id": "hsk5-bian-sequence-2",
+     "translation": "Dicho esto, abandonó la sala."
+    },
+    {
+     "id": "hsk5-bian-sequence-3",
+     "translation": "En cuanto llega el invierno, aquí apenas viene nadie."
+    },
+    {
+     "id": "hsk5-bian-sequence-4",
+     "translation": "Con tal de que practiques mucho, llegarás a hablar con fluidez."
+    },
+    {
+     "id": "hsk5-bian-sequence-5",
+     "translation": "Tras leer la carta, lo comprendió todo."
+    },
+    {
+     "id": "hsk5-bian-sequence-6",
+     "translation": "Primero comemos y luego vamos al cine."
+    }
+   ]
+  },
+  {
+   "id": "hsk5-huoshi",
+   "title": "或是……，或是……: o …, o … (en afirmaciones)",
+   "summary": "或是……，或是…… enumera dos acciones u opciones posibles en una afirmación y es una versión algo más formal de 或者……，或者……; en las preguntas se usa 还是.",
+   "pattern": [
+    "S + 或是 + V1，或是 + V2",
+    "A + 或是 + B"
+   ],
+   "body": [
+    "或是 (huòshì) significa «o», como 或者, con un tono algo más formal. Repetido al principio de dos oraciones, indica que ocurre una cosa u otra: 周末我或是在家看书，或是去公园散步. También puede unir dos sintagmas una sola vez: 你可以发邮件或是打电话告诉我. Las dos opciones tienen el mismo peso, así que normalmente pueden intercambiarse.",
+    "或是 es propio de las afirmaciones. En una pregunta que pide al oyente que elija, usa 还是: 你到底去还是不去? Ese es el ejemplo de contraste: 还是 pregunta y 或是 expone las opciones. El español usa «o» en los dos casos; el chino los distingue.",
+    "Las dos partes de 或是……，或是…… deben ser paralelas, con el mismo tipo de sintagma después de cada 或是 (dos sintagmas verbales, o dos personas: 或是你去办，或是我去办).",
+    "Un error frecuente es usar 或是 en una pregunta de elección: 你喝茶或是喝咖啡? es incorrecto cuando pides a alguien que elija; di 你喝茶还是喝咖啡?"
+   ],
+   "examples": [
+    {
+     "id": "hsk5-huoshi-1",
+     "translation": "Los fines de semana, o leo en casa, o salgo a pasear por el parque."
+    },
+    {
+     "id": "hsk5-huoshi-2",
+     "translation": "Cuando encuentres una palabra que no conozcas, puedes preguntar al profesor o buscarla en el diccionario."
+    },
+    {
+     "id": "hsk5-huoshi-3",
+     "translation": "Puedes avisarme por correo electrónico o por teléfono."
+    },
+    {
+     "id": "hsk5-huoshi-4",
+     "translation": "Este asunto, o lo resuelves tú, o lo resuelvo yo."
+    },
+    {
+     "id": "hsk5-huoshi-5",
+     "translation": "Entonces, ¿vas o no vas?"
+    }
+   ]
+  },
+  {
+   "id": "hsk5-yidan-jiaru",
+   "title": "一旦……就…… («una vez que») y 假如……（就）…… («si», «suponiendo que»)",
+   "summary": "一旦……就…… indica que, una vez que algo ocurre, le sigue una consecuencia; 假如…… plantea una suposición, real o imaginaria, con 就 o una pregunta en la segunda oración.",
+   "pattern": [
+    "一旦 + suceso，(S) + 就 + resultado",
+    "假如 + suposición，(S) + (就) + resultado"
+   ],
+   "body": [
+    "一旦 (yídàn) significa «una vez que» o «si alguna vez»: introduce un hecho que puede ocurrir o no y subraya que, cuando ocurra, el resultado vendrá y será difícil de deshacer: 一旦做了决定，他就不会改变, 机会一旦错过，就不会再来了. La segunda oración suele llevar 就.",
+    "假如 (jiǎrú) significa «si» o «suponiendo que»; es un 如果 algo más formal. Puede introducir una posibilidad real (假如明天下雨，运动会就改到下周) o una imaginaria (假如你能回到过去，你最想做什么?). Como el chino no conjuga, no distingue con el verbo entre «si llueve» y «si pudieras»: lo aclara el contexto. 就 es frecuente, pero puede omitirse, sobre todo cuando la segunda oración es una pregunta o lleva 会 o 不可能 (假如没有你的帮助，我不可能这么快完成).",
+    "El ejemplo de contraste usa 只要: 只要你有时间，就来参加吧. 只要 expresa una condición suficiente («con tal de que», «siempre que»), no una suposición ni un riesgo. Como 一旦 y 假如, va con 就; 只有 va con 才, así que 只有……就 es incorrecto.",
+    "Un error frecuente es usar 一旦 para algo que ya ha ocurrido: ante un hecho pasado, di 因为他做了决定, no 一旦他做了决定."
+   ],
+   "examples": [
+    {
+     "id": "hsk5-yidan-jiaru-1",
+     "translation": "Una vez que toma una decisión, no cambia de idea."
+    },
+    {
+     "id": "hsk5-yidan-jiaru-2",
+     "translation": "Esta enfermedad, en cuanto se detecta, hay que tratarla de inmediato."
+    },
+    {
+     "id": "hsk5-yidan-jiaru-3",
+     "translation": "Una oportunidad, una vez que se deja escapar, ya no vuelve."
+    },
+    {
+     "id": "hsk5-yidan-jiaru-4",
+     "translation": "Si mañana llueve, la jornada deportiva se aplazará a la semana que viene."
+    },
+    {
+     "id": "hsk5-yidan-jiaru-5",
+     "translation": "Si pudieras volver al pasado, ¿qué es lo que más te gustaría hacer?"
+    },
+    {
+     "id": "hsk5-yidan-jiaru-6",
+     "translation": "Sin tu ayuda, no habría podido terminarlo tan rápido."
+    },
+    {
+     "id": "hsk5-yidan-jiaru-7",
+     "translation": "Mientras tengas tiempo, ven a participar, anda."
+    }
+   ]
+  },
+  {
+   "id": "hsk5-wanyi-buran",
+   "title": "万一 («por si acaso») y 要不然 / 不然 («si no», «de lo contrario»)",
+   "summary": "万一…… plantea una posibilidad poco probable y normalmente indeseada («por si…», «si por casualidad…»); ……，要不然/不然…… dice lo que pasará o habría pasado en caso contrario.",
+   "pattern": [
+    "万一 + suceso improbable，(S) + (就) + V",
+    "oración，要不然 / 不然 + (S) + (就) + resultado"
+   ],
+   "body": [
+    "万一 (wànyī, literalmente «uno entre diez mil») introduce una posibilidad poco probable y normalmente indeseada, como el español «si por casualidad…» o «por si…»: 万一下雨，我们就在家看电影. Es frecuente en consejos y en preguntas sobre qué hacer: 多带点儿钱吧，万一不够怎么办? La segunda oración suele llevar 就.",
+    "要不然 y su forma corta 不然 significan «si no», «de lo contrario». La primera oración dice qué hay que hacer o qué pasó; la segunda, tras 要不然 o 不然, dice el resultado si no fuera así: 快走吧，要不然就赶不上火车了, 你最好穿件外套，不然会感冒的. Tras un hecho pasado significa «si no, habría…»: 幸亏你提醒我，要不然我就忘了.",
+    "El ejemplo de contraste usa 既然: 既然你已经决定了，就去做吧. 既然 («ya que», «puesto que») parte de un hecho que ambos aceptan, mientras que 万一 imagina algo que no ha ocurrido y que probablemente no ocurrirá.",
+    "Un error frecuente es usar 然后 con el sentido de «si no»: 快走吧，然后就赶不上火车了 dice lo contrario de lo que quieres decir."
+   ],
+   "examples": [
+    {
+     "id": "hsk5-wanyi-buran-1",
+     "translation": "Si por casualidad llueve, nos quedamos en casa viendo una película."
+    },
+    {
+     "id": "hsk5-wanyi-buran-2",
+     "translation": "Llévate algo más de dinero; ¿y si no te llega?"
+    },
+    {
+     "id": "hsk5-wanyi-buran-3",
+     "translation": "Si surge cualquier problema, llámame."
+    },
+    {
+     "id": "hsk5-wanyi-buran-4",
+     "translation": "Vámonos ya, que si no perdemos el tren."
+    },
+    {
+     "id": "hsk5-wanyi-buran-5",
+     "translation": "Más te vale ponerte un abrigo, que si no te vas a resfriar."
+    },
+    {
+     "id": "hsk5-wanyi-buran-6",
+     "translation": "Menos mal que me lo recordaste; si no, se me habría olvidado."
+    },
+    {
+     "id": "hsk5-wanyi-buran-7",
+     "translation": "Ya que lo has decidido, adelante, hazlo."
+    }
+   ]
+  },
+  {
+   "id": "hsk5-yiner-kejian",
+   "title": "……，因而…… («por lo tanto») y ……，可见…… («lo que demuestra que»)",
+   "summary": "因而 abre la segunda oración con un resultado que se deriva de la primera, en registro formal; 可见 abre una conclusión sacada de los hechos de la primera oración.",
+   "pattern": [
+    "causa，因而 + resultado",
+    "hecho，可见 + conclusión"
+   ],
+   "body": [
+    "因而 (yīn'ér) significa «por lo tanto», «por eso». Va al principio de la segunda oración e introduce el resultado de la causa expresada en la primera: 他每天坚持锻炼，因而身体一直很好. Es más formal que 所以 y, a diferencia de 所以, no forma pareja con un 因为 al principio de la oración.",
+    "可见 (kějiàn) significa «lo que demuestra que», «está claro que». La primera oración presenta un hecho; la segunda, tras 可见, es la conclusión que el hablante saca de él: 大家都来参加了，可见这个活动很受欢迎. Se va del hecho a la conclusión, no de la causa al resultado.",
+    "El ejemplo de contraste usa 因为……所以……: 因为路上堵车，所以他迟到了. 因为 abre al principio la oración de la causa; 因而 y 可见 solo abren la segunda oración, así que 因而路上堵车 es incorrecto.",
+    "Un error frecuente es poner la causa detrás de 可见: 他没来，可见他生病了 es una conclusión («no ha venido, así que debe de estar enfermo»); si sabes que está enfermo, di 他生病了，所以没来."
+   ],
+   "examples": [
+    {
+     "id": "hsk5-yiner-kejian-1",
+     "translation": "Hace ejercicio todos los días sin falta, por lo que siempre ha tenido buena salud."
+    },
+    {
+     "id": "hsk5-yiner-kejian-2",
+     "translation": "Esta zona está muy bien comunicada, por lo que la vivienda es bastante cara."
+    },
+    {
+     "id": "hsk5-yiner-kejian-3",
+     "translation": "Tiene una pronunciación tan correcta que todos creen que es chino."
+    },
+    {
+     "id": "hsk5-yiner-kejian-4",
+     "translation": "Ha fallado incluso una pregunta tan fácil; está claro que no la leyó con atención."
+    },
+    {
+     "id": "hsk5-yiner-kejian-5",
+     "translation": "Ha venido todo el mundo, lo que demuestra lo popular que es esta actividad."
+    },
+    {
+     "id": "hsk5-yiner-kejian-6",
+     "translation": "Llegó tarde porque había atasco."
+    }
+   ]
+  },
+  {
+   "id": "hsk5-napa",
+   "title": "哪怕……，也……: aunque …, aun así …",
+   "summary": "哪怕 introduce una suposición extrema o improbable, y 也 en la segunda oración dice que el resultado no cambia: 哪怕下大雨，他也会去跑步.",
+   "pattern": [
+    "哪怕 + suposición extrema，S + 也 + V",
+    "S + 哪怕 + …，也 + V"
+   ],
+   "body": [
+    "哪怕 (nǎpà) significa «aunque», «incluso si». Plantea una suposición, a menudo extrema, y la segunda oración dice que el resultado sigue siendo el mismo; 也 va delante de su verbo: 哪怕只有一点儿希望，我们也不能放弃. Se acerca a 即使 y 就算, pero es más coloquial y más enfático. Detrás suele aparecer 再 + adjetivo: 哪怕再忙 («por muy ocupado que esté»). Corresponde al «aunque» con subjuntivo del español («aunque llueva»), no al «aunque» con indicativo («aunque llueve»), que presenta un hecho real.",
+    "El sujeto puede ir delante de 哪怕 cuando las dos oraciones lo comparten: 我哪怕不睡觉，也要把这本书看完. 也 va detrás de cualquier palabra de tiempo o sujeto de la segunda oración: 她每天也要给妈妈打个电话.",
+    "El ejemplo de contraste usa 虽然……但是……: 虽然这家饭馆有点儿贵，但是我们还是常来. 虽然 admite un hecho real (el restaurante es caro de verdad); 哪怕 imagina un caso que quizá no ocurra. Por eso 哪怕 no se combina con 但是.",
+    "Un error frecuente es usar 就 en lugar de 也: 哪怕下雨，他就会去 es incorrecto; «aunque» necesita 也 (o 都)."
+   ],
+   "examples": [
+    {
+     "id": "hsk5-napa-1",
+     "translation": "Aunque caiga un chaparrón, él saldrá a correr igualmente."
+    },
+    {
+     "id": "hsk5-napa-2",
+     "translation": "Aunque solo quede un rayo de esperanza, no podemos rendirnos."
+    },
+    {
+     "id": "hsk5-napa-3",
+     "translation": "Por muy ocupada que esté, llama a su madre todos los días."
+    },
+    {
+     "id": "hsk5-napa-4",
+     "translation": "Aunque tenga que pasarme la noche sin dormir, voy a terminar este libro."
+    },
+    {
+     "id": "hsk5-napa-5",
+     "translation": "Aunque nadie más lo entienda, voy a mantenerme firme en mi decisión."
+    },
+    {
+     "id": "hsk5-napa-6",
+     "translation": "Aunque este restaurante es un poco caro, seguimos viniendo a menudo."
+    }
+   ]
+  },
+  {
+   "id": "hsk5-budan-faner",
+   "title": "不但不……，反而…… («no solo no…, sino que al contrario…») y 不是只……，还…… («no solo…, sino también…»)",
+   "summary": "不但不 / 不但没有……，反而…… dice que, en lugar del resultado esperado, ocurrió lo contrario; 不是（只）……，还 / 还是…… dice que algo va más allá de lo que afirma la primera parte.",
+   "pattern": [
+    "S + 不但不 / 不但没(有) + V，反而 + lo contrario",
+    "S + 不是 (只) + A，还 / 还是 + B"
+   ],
+   "body": [
+    "不但不 (o 不但没有, para un hecho pasado) niega el resultado esperado, y 反而 (fǎn'ér, «al contrario», «en cambio») da el resultado opuesto: 吃了药，他的病不但没有好，反而更重了, 我帮了他，他不但不感谢，反而生气了. 反而 es un adverbio, así que va detrás del sujeto de la segunda oración, si lo hay.",
+    "不是……，还…… va en la otra dirección: la primera parte es verdad, pero no lo es todo, y la segunda añade más. Resulta más natural con 只 o 光: 她不是只会唱歌，还会跳舞. Cuando la segunda parte dice qué más es la persona, se usa 还是, es decir, 还 más 是 (hái shì, «también es»): 我爸爸不是只会工作，还是个很好的厨师.",
+    "El ejemplo de contraste usa 不但……而且……: 他不但会做饭，而且做得很好吃. 而且 añade algo en la misma dirección; 反而 solo se usa cuando la segunda parte va en contra de lo que la primera hacía esperar y, en una oración con 不但, solo después de un 不但不 / 不但没 negativo.",
+    "Un error frecuente es usar 反而 tras un 不但 afirmativo: 他不但会做饭，反而做得很好吃 es incorrecto; usa 而且."
+   ],
+   "examples": [
+    {
+     "id": "hsk5-budan-faner-1",
+     "translation": "Después de tomarse la medicina, no solo no mejoró, sino que empeoró."
+    },
+    {
+     "id": "hsk5-budan-faner-2",
+     "translation": "Lo ayudé y, en vez de darme las gracias, se enfadó."
+    },
+    {
+     "id": "hsk5-budan-faner-3",
+     "translation": "Lejos de parar, la lluvia era cada vez más fuerte."
+    },
+    {
+     "id": "hsk5-budan-faner-4",
+     "translation": "No solo sabe cantar; también sabe bailar."
+    },
+    {
+     "id": "hsk5-budan-faner-5",
+     "translation": "Mi padre no solo sabe trabajar; además es un cocinero estupendo."
+    },
+    {
+     "id": "hsk5-budan-faner-6",
+     "translation": "No solo sabe cocinar, sino que además cocina muy bien."
+    }
+   ]
+  },
+  {
+   "id": "hsk5-wei-de-shi",
+   "title": "……，为的是……: es para…, todo con el fin de…",
+   "summary": "为的是 abre la segunda oración y expresa la finalidad de la acción de la primera: 我们提前出发，为的是避开早高峰.",
+   "pattern": [
+    "acción，为的是 + finalidad",
+    "为了 + finalidad，acción (contraste)"
+   ],
+   "body": [
+    "为的是 (wèi de shì) significa «la finalidad es», «es para». Primero dices lo que hace alguien y luego, tras una coma, 为的是 indica el objetivo: 他每天早起，为的是能多学一会儿, 妈妈这么做，为的是让你少走弯路. Pone el peso en la finalidad, a menudo para explicar o justificar una acción.",
+    "为的是 es fijo: sus tres sílabas no cambian (ni 为得是 ni 为了是) y va detrás de la acción, normalmente al principio de la segunda oración.",
+    "El ejemplo de contraste usa 为了: 为了能早点儿到，我们打了一辆车. 为了 suele ir primero y da la finalidad antes de la acción; 为的是 va en segundo lugar. Por eso 为的是 no inicia una oración.",
+    "Un error frecuente es usar 因为是 para expresar finalidad: 因为 da un motivo (una causa), como «porque», y 为的是, un objetivo, como «para»."
+   ],
+   "examples": [
+    {
+     "id": "hsk5-wei-de-shi-1",
+     "translation": "Se levanta temprano todos los días para poder estudiar un rato más."
+    },
+    {
+     "id": "hsk5-wei-de-shi-2",
+     "translation": "Salimos con antelación para evitar la hora punta de la mañana."
+    },
+    {
+     "id": "hsk5-wei-de-shi-3",
+     "translation": "Mamá lo hace para evitarte tropiezos innecesarios."
+    },
+    {
+     "id": "hsk5-wei-de-shi-4",
+     "translation": "Trabaja sin descanso para dar a su familia una vida mejor."
+    },
+    {
+     "id": "hsk5-wei-de-shi-5",
+     "translation": "Lleva mucho tiempo ahorrando para comprarse una vivienda propia."
+    },
+    {
+     "id": "hsk5-wei-de-shi-6",
+     "translation": "Tomamos un taxi para poder llegar un poco antes."
+    }
+   ]
+  },
+  {
+   "id": "hsk5-compressed-clauses",
+   "title": "Oraciones condensadas: 没有……就没有……, 不……不……, 再……也……",
+   "summary": "Algunos significados de dos oraciones se condensan en una sola oración corta: 没有A就没有B («sin A no hay B»), 不A不B («si no A, no B») y 再Adj也V («por muy … que sea, aun así …»).",
+   "pattern": [
+    "没有 + A + (，) 就没有 + B",
+    "不 + V1 + 不 + V2 / 不行",
+    "再 + Adj / V + 也 + V"
+   ],
+   "body": [
+    "Una oración condensada (紧缩复句) es una oración compuesta a la que se le han quitado la coma y la mayoría de los nexos. 没有A就没有B dice que A es la condición de B: 没有大家的帮助，就没有我今天的成功, 没有你就没有这个家.",
+    "不A不B es una doble negación que significa «si no A, no B» o «hasta que no A, no B»: 他不做完作业不睡觉 (no se acuesta hasta que no termina los deberes). 不V不行 significa «tener que»: 这个问题不解决不行. La frase hecha 不见不散 («allí nos vemos»; literalmente, no nos vamos hasta encontrarnos) se forma igual.",
+    "再A也B significa «por muy A que…, aun así B»: 工作再忙也要按时吃饭, 这件衣服再便宜我也不买. Aquí 再 no significa «otra vez»; con un adjetivo significa «por muy … que». El ejemplo de contraste usa solo 就: 你想去就去吧, una condición condensada («si quieres ir, ve»), en la que 就 une los dos verbos sin 再 ni 也.",
+    "Un error frecuente es sustituir el segundo 不 por 没: 他不做完作业没睡觉 es incorrecto; el marco es 不……不……."
+   ],
+   "examples": [
+    {
+     "id": "hsk5-compressed-clauses-1",
+     "translation": "Sin la ayuda de todos, no habría llegado a donde estoy hoy."
+    },
+    {
+     "id": "hsk5-compressed-clauses-2",
+     "translation": "Sin ti, esta familia no existiría."
+    },
+    {
+     "id": "hsk5-compressed-clauses-3",
+     "translation": "Este problema hay que resolverlo sí o sí."
+    },
+    {
+     "id": "hsk5-compressed-clauses-4",
+     "translation": "No se acuesta hasta que no termina los deberes."
+    },
+    {
+     "id": "hsk5-compressed-clauses-5",
+     "translation": "Por mucho trabajo que tengas, tienes que comer a tus horas."
+    },
+    {
+     "id": "hsk5-compressed-clauses-6",
+     "translation": "Por muy barata que sea esta prenda, no me la voy a comprar."
+    },
+    {
+     "id": "hsk5-compressed-clauses-7",
+     "translation": "Si quieres ir, ve."
+    }
+   ]
+  }
+ ]
+}

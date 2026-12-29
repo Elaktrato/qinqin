@@ -1,0 +1,1777 @@
+{
+ "lessons": [
+  {
+   "id": "hsk1-prefixes",
+   "title": "Prefijos 小- y 第-",
+   "summary": "小- forma una variante afectuosa o juvenil de un nombre o sustantivo; 第- forma un número ordinal.",
+   "pattern": [
+    "小 + nombre / sustantivo",
+    "第 + número"
+   ],
+   "body": [
+    "Un prefijo se une a la parte delantera de una palabra. 小 (xiǎo) delante de un apellido o de un sustantivo forma una variante afectuosa, a menudo para alguien más joven: 小王, 小李, 小朋友. 第 (dì) delante de un número forma un ordinal: 第一 («primero»), 第二 («segundo»). Mientras que en español los ordinales son palabras propias (primero, segundo, tercero), en chino basta con anteponer 第 al número.",
+    "El ejemplo de contraste usa el sufijo 们, que se une a la parte final de una palabra (同学们). Los prefijos van delante y los sufijos detrás; como prefijos, 小- y 第- no van sueltos, sino ligados a la palabra a la que se unen."
+   ],
+   "examples": [
+    {
+     "id": "hsk1-prefixes-1",
+     "translation": "Xiao Li es médico."
+    },
+    {
+     "id": "hsk1-prefixes-2",
+     "translation": "Xiao Wang es mi compañero de clase."
+    },
+    {
+     "id": "hsk1-prefixes-3",
+     "translation": "Este es mi primer libro."
+    },
+    {
+     "id": "hsk1-prefixes-4",
+     "translation": "Los niños están cantando."
+    },
+    {
+     "id": "hsk1-prefixes-5",
+     "translation": "¡Hola, compañeros!"
+    }
+   ]
+  },
+  {
+   "id": "hsk1-suffixes",
+   "title": "Sufijos -们 y -边",
+   "summary": "-们 forma el plural de personas; -边 convierte una palabra de posición en una palabra de lugar.",
+   "pattern": [
+    "pronombre / sustantivo de persona + 们",
+    "上 / 下 / 里 / 外 / 前 / 后 + 边"
+   ],
+   "body": [
+    "Un sufijo se une a la parte final de una palabra. 们 (men) forma el plural de pronombres y sustantivos de persona: 我们, 你们, 他们, 同学们, 老师们. A diferencia de la -s del español, no se usa con cosas ni detrás de un número (se dice 三个学生, no 三个学生们).",
+    "边 (bian) se une a una palabra de posición para formar una palabra de lugar: 上边, 下边, 里边, 外边, 前边, 后边. El ejemplo de contraste usa el prefijo 小-, que va delante (小学生); los sufijos van detrás."
+   ],
+   "examples": [
+    {
+     "id": "hsk1-suffixes-1",
+     "translation": "¡Hola, profesores!"
+    },
+    {
+     "id": "hsk1-suffixes-2",
+     "translation": "A los niños les gustan los perros."
+    },
+    {
+     "id": "hsk1-suffixes-3",
+     "translation": "El libro está encima de la mesa."
+    },
+    {
+     "id": "hsk1-suffixes-4",
+     "translation": "Fuera del colegio hay una tienda."
+    },
+    {
+     "id": "hsk1-suffixes-5",
+     "translation": "Mi hermana menor es alumna de primaria."
+    }
+   ]
+  },
+  {
+   "id": "hsk1-location-nouns",
+   "title": "Sustantivos de posición: 上 下 里 外 前 后",
+   "summary": "Añade una palabra de posición a un sustantivo para decir dónde está algo.",
+   "pattern": [
+    "sustantivo + 上 / 下 / 里 / 外 / 前 / 后",
+    "在 + sustantivo + posición"
+   ],
+   "body": [
+    "上 (shàng, «encima»), 下 (xià, «debajo»), 里 (lǐ, «dentro»), 外 (wài, «fuera»), 前 (qián, «delante») y 后 (hòu, «detrás») se colocan detrás de un sustantivo para formar una expresión de lugar: 桌子上, 椅子下, 家里, 学校外边. Fíjate en el orden: el español dice «encima de la mesa», el chino dice literalmente «mesa encima» (桌子上). 前边 y 后边 pueden ir solos como palabras de lugar. Con 在 indican dónde está alguien o algo: 书在桌子上.",
+    "El ejemplo de contraste usa 在, la palabra que introduce la expresión de lugar. Sin 在, 我学校 no es una oración; 在 une el sujeto con el lugar (我在学校)."
+   ],
+   "examples": [
+    {
+     "id": "hsk1-location-nouns-1",
+     "translation": "El libro está encima de la mesa."
+    },
+    {
+     "id": "hsk1-location-nouns-2",
+     "translation": "El gato está debajo de la silla."
+    },
+    {
+     "id": "hsk1-location-nouns-3",
+     "translation": "Mamá está en casa."
+    },
+    {
+     "id": "hsk1-location-nouns-4",
+     "translation": "Fuera del colegio hace frío."
+    },
+    {
+     "id": "hsk1-location-nouns-5",
+     "translation": "Delante hay una librería."
+    },
+    {
+     "id": "hsk1-location-nouns-6",
+     "translation": "Estoy en el colegio."
+    }
+   ]
+  },
+  {
+   "id": "hsk1-modal-verbs",
+   "title": "Verbos modales: 会 能 想 要 可以",
+   "summary": "Coloca un verbo modal delante del verbo para expresar capacidad, deseo, necesidad o permiso.",
+   "pattern": [
+    "sujeto + 会 / 能 / 想 / 要 / 可以 + verbo"
+   ],
+   "body": [
+    "会 (huì) expresa una habilidad aprendida, como «saber» en «sé conducir» (我会说汉语); 能 (néng) expresa capacidad o posibilidad, como «poder» (他能吃十个饺子); 想 (xiǎng) expresa un deseo (我想去中国); 要 (yào) expresa necesidad o voluntad y puede llevar directamente una cosa como complemento (我要一杯茶); 可以 (kěyǐ) expresa permiso (你可以坐出租车).",
+    "Para negar un modal, pon 不 delante: 不想, 不会, 不能. El ejemplo de contraste lo muestra. 没 no puede negar 会 (no se dice 没会开车); en este nivel los modales se niegan con 不. Más adelante verás 没能, «no lograr». 没 niega 有 y los hechos pasados."
+   ],
+   "examples": [
+    {
+     "id": "hsk1-modal-verbs-1",
+     "translation": "Sé hablar chino."
+    },
+    {
+     "id": "hsk1-modal-verbs-2",
+     "translation": "Quiero una taza de té."
+    },
+    {
+     "id": "hsk1-modal-verbs-3",
+     "translation": "Quiero ir a China."
+    },
+    {
+     "id": "hsk1-modal-verbs-4",
+     "translation": "Puedes tomar un taxi."
+    },
+    {
+     "id": "hsk1-modal-verbs-5",
+     "translation": "Él es capaz de comerse diez jiaozi."
+    },
+    {
+     "id": "hsk1-modal-verbs-6",
+     "translation": "No sé conducir."
+    }
+   ]
+  },
+  {
+   "id": "hsk1-separable-verbs",
+   "title": "Verbos separables: 看病 睡觉 说话 上课 上班…",
+   "summary": "Estos verbos ya contienen un complemento, así que no pueden llevar otro.",
+   "pattern": [
+    "verbo + complemento dentro de una palabra: 睡 + 觉, 看 + 病, 上 + 班"
+   ],
+   "body": [
+    "看病, 睡觉, 说话, 上课, 下课, 上班, 下班 y 生病 son compuestos de verbo más complemento: 睡 («dormir») + 觉, 看 («ver») + 病 («enfermedad»), 上 («ir a») + 班 («trabajo»). Como el complemento ya está dentro, la palabra entera no puede llevar otro complemento ni una duración detrás.",
+    "La duración o 了 se colocan en medio: 睡了八个小时 (no 睡觉了八个小时), 上了课, 看了病. Para añadir un complemento, usa el verbo simple: 看医生, no 看病医生. El ejemplo de contraste muestra el verbo simple 看 con el complemento 医生."
+   ],
+   "examples": [
+    {
+     "id": "hsk1-separable-verbs-1",
+     "translation": "Papá va hoy a trabajar."
+    },
+    {
+     "id": "hsk1-separable-verbs-2",
+     "translation": "Dormí ocho horas."
+    },
+    {
+     "id": "hsk1-separable-verbs-3",
+     "translation": "Se ha puesto enfermo."
+    },
+    {
+     "id": "hsk1-separable-verbs-4",
+     "translation": "Estamos en clase."
+    },
+    {
+     "id": "hsk1-separable-verbs-5",
+     "translation": "Mamá va al hospital a que la vea el médico."
+    },
+    {
+     "id": "hsk1-separable-verbs-6",
+     "translation": "Voy al médico."
+    }
+   ]
+  },
+  {
+   "id": "hsk1-question-words",
+   "title": "Palabras interrogativas: 什么 谁 哪 几 多少 怎么…",
+   "summary": "Pregunta colocando la palabra interrogativa en el lugar de la respuesta; el orden de las palabras no cambia.",
+   "pattern": [
+    "… + 什么 / 谁 / 哪 / 几 / 多少 / 怎么 / 哪儿 + …？"
+   ],
+   "body": [
+    "什么 («qué»), 谁 («quién»), 哪 («cuál»), 哪儿 / 哪里 («dónde»), 哪些 («cuáles»), 几 («cuántos», para cantidades pequeñas), 多少 («cuántos», para cualquier cantidad), 多 («cuánto», delante de un adjetivo: 多大, «qué edad» o «qué tamaño»), 怎么 («cómo») y 怎么样 («qué tal») piden una respuesta concreta. En español la palabra interrogativa pasa al principio de la frase; en chino se queda donde iría la respuesta: 你叫什么名字？",
+    "几 se usa para números pequeños y necesita un clasificador (几口人); 多少 sirve para cualquier número (多少钱). El ejemplo de contraste usa 吗, que forma en cambio una pregunta de sí o no; no añadas 吗 a una pregunta que ya tiene palabra interrogativa (no se dice 你叫什么吗？)."
+   ],
+   "examples": [
+    {
+     "id": "hsk1-question-words-1",
+     "translation": "¿Cómo te llamas?"
+    },
+    {
+     "id": "hsk1-question-words-2",
+     "translation": "¿Cuántas personas hay en tu familia?"
+    },
+    {
+     "id": "hsk1-question-words-3",
+     "translation": "¿Cuánto cuesta este libro?"
+    },
+    {
+     "id": "hsk1-question-words-4",
+     "translation": "¿De qué país eres?"
+    },
+    {
+     "id": "hsk1-question-words-5",
+     "translation": "¿Quién está hablando por teléfono?"
+    },
+    {
+     "id": "hsk1-question-words-6",
+     "translation": "¿Cómo vamos al colegio?"
+    },
+    {
+     "id": "hsk1-question-words-7",
+     "translation": "¿Adónde vas?"
+    },
+    {
+     "id": "hsk1-question-words-8",
+     "translation": "¿Eres estudiante?"
+    }
+   ]
+  },
+  {
+   "id": "hsk1-personal-pronouns",
+   "title": "Pronombres personales: 我 你 您 他 她 它 大家…",
+   "summary": "Los pronombres sustituyen a personas y cosas; 您 es de cortesía, 它 es para cosas y 大家 se dirige a todos.",
+   "pattern": [
+    "我 / 你 / 您 / 他 / 她 / 它 (+ 们)",
+    "大家"
+   ],
+   "body": [
+    "我 («yo»), 你 («tú»), 您 («usted»), 他 («él»), 她 («ella»), 它 («él» o «ella» referido a cosas y animales) y sus plurales con 们 (我们, 你们, 他们, 她们, 它们) sustituyen a personas y cosas. 您 expresa respeto (hacia un profesor o una persona mayor), parecido a «usted». 它 se usa para cosas y animales. 大家 significa «todos».",
+    "都 («todos») no puede resumir un pronombre en singular: se dice 我们都去, no 我都去. El ejemplo de contraste usa el sufijo 们, que forma el plural (同学们); un número ya indica el plural, así que no añadas 们 detrás (三个学生, no 三个学生们)."
+   ],
+   "examples": [
+    {
+     "id": "hsk1-personal-pronouns-1",
+     "translation": "Todos nosotros somos estudiantes."
+    },
+    {
+     "id": "hsk1-personal-pronouns-2",
+     "translation": "Todos ellos están muy ocupados."
+    },
+    {
+     "id": "hsk1-personal-pronouns-3",
+     "translation": "¡Buenos días, profesor!"
+    },
+    {
+     "id": "hsk1-personal-pronouns-4",
+     "translation": "Tengo un gato; es muy bonito."
+    },
+    {
+     "id": "hsk1-personal-pronouns-5",
+     "translation": "Mi hermana mayor es médica; trabaja en un hospital."
+    },
+    {
+     "id": "hsk1-personal-pronouns-6",
+     "translation": "A todos los compañeros les cae bien."
+    }
+   ]
+  },
+  {
+   "id": "hsk1-demonstratives",
+   "title": "Demostrativos: 这 那 这儿 这些 有的…",
+   "summary": "Señala algo cercano (这) o lejano (那); 这儿/那儿 son lugares, 这些/那些 son plurales y 有的/有些 significan «algunos».",
+   "pattern": [
+    "这 / 那 (+ 个 / 些 / 儿 / 里)",
+    "有的 / 有些 + sustantivo"
+   ],
+   "body": [
+    "这 (zhè, «este») señala algo cercano y 那 (nà, «ese, aquel») algo lejano; el chino solo distingue dos grados, mientras que el español tiene tres (este, ese, aquel). 这儿 / 这里 y 那儿 / 那里 son lugares («aquí», «allí»); 这个 / 那个 y 这些 / 那些 señalan una o varias cosas; 有的 y 有些 significan «algunos» (有的学生). Delante de un sustantivo, detrás de 这 / 那 suele ir un clasificador: 这本书, 那个电影.",
+    "El ejemplo de contraste usa la palabra interrogativa 哪 («cuál»), que pregunta en lugar de señalar y también necesita un clasificador (哪本书). 这 / 那 señalan; 哪 pregunta."
+   ],
+   "examples": [
+    {
+     "id": "hsk1-demonstratives-1",
+     "translation": "Este es mi libro."
+    },
+    {
+     "id": "hsk1-demonstratives-2",
+     "translation": "Esas manzanas son baratas."
+    },
+    {
+     "id": "hsk1-demonstratives-3",
+     "translation": "Aquí hay una librería."
+    },
+    {
+     "id": "hsk1-demonstratives-4",
+     "translation": "A algunos estudiantes les gusta leer."
+    },
+    {
+     "id": "hsk1-demonstratives-5",
+     "translation": "Esa película es muy buena."
+    },
+    {
+     "id": "hsk1-demonstratives-6",
+     "translation": "¿Qué libro quieres comprar?"
+    }
+   ]
+  },
+  {
+   "id": "hsk1-numerals",
+   "title": "Numerales: 一 二/两 三…十 百 千 半 零",
+   "summary": "Cuenta con los numerales; usa 两 (no 二) delante de un clasificador y 半 para «medio».",
+   "pattern": [
+    "numeral (+ clasificador) + sustantivo",
+    "半 + clasificador + sustantivo"
+   ],
+   "body": [
+    "一, 二, 三, 四, 五, 六, 七, 八, 九, 十, 百, 千 y 零 son los numerales. Delante de un clasificador, «dos» es 两, no 二: 两个人, 两本书. 二 se usa dentro de los números: 十二, 二十. 半 (bàn) significa «medio»: 半个苹果, 两点半. 零 marca una cifra vacía (un cero).",
+    "El ejemplo de contraste usa el prefijo 第, que forma un ordinal (第一 = «primero»), no una cantidad. 一 se pronuncia yī cuando va solo, al final de un número (十一) y en los ordinales (第一 dì-yī, 第一本 dì-yī běn, 第一个 dì-yī ge); delante de otra sílaba, al contar, cambia de tono: yí delante de un cuarto tono (一个 yí ge), yì delante de los demás tonos (一本 yì běn)."
+   ],
+   "examples": [
+    {
+     "id": "hsk1-numerals-1",
+     "translation": "Tengo dos hermanas mayores."
+    },
+    {
+     "id": "hsk1-numerals-2",
+     "translation": "Mi hermana menor tiene doce años."
+    },
+    {
+     "id": "hsk1-numerals-3",
+     "translation": "Me comí media manzana."
+    },
+    {
+     "id": "hsk1-numerals-4",
+     "translation": "Este teléfono móvil cuesta mil yuanes."
+    },
+    {
+     "id": "hsk1-numerals-5",
+     "translation": "Me como tres manzanas al día."
+    },
+    {
+     "id": "hsk1-numerals-6",
+     "translation": "Él es mi primer amigo."
+    }
+   ]
+  },
+  {
+   "id": "hsk1-measure-words",
+   "title": "Clasificadores: 本 个 家 口 块 件 只 元 杯",
+   "summary": "Un número o 这/那 necesita un clasificador delante del sustantivo; cada sustantivo lleva el suyo.",
+   "pattern": [
+    "numeral / 这 / 那 + clasificador + sustantivo"
+   ],
+   "body": [
+    "Entre un número (o 这, 那, 几) y un sustantivo, el chino necesita un clasificador (量词). El español hace algo parecido solo con ciertos nombres, como en «una hoja de papel» o «un vaso de agua»; en chino es obligatorio con todos: 本 para libros (一本书), 个 el general (一个人), 家 para tiendas y familias (两家饭店), 口 para miembros de la familia (三口人), 块 para dinero y trozos (二十块), 件 para ropa y asuntos (一件衣服), 只 para animales (一只猫), 元 para dinero (registro formal). 杯 se toma de 杯子 para tazas o vasos de bebida (一杯茶).",
+    "El ejemplo de contraste muestra 两 delante de un clasificador: delante de un clasificador, «dos» es 两, no 二 (两本书, no 二本书)."
+   ],
+   "examples": [
+    {
+     "id": "hsk1-measure-words-1",
+     "translation": "Compro un libro."
+    },
+    {
+     "id": "hsk1-measure-words-2",
+     "translation": "En su casa tienen tres gatos."
+    },
+    {
+     "id": "hsk1-measure-words-3",
+     "translation": "En mi familia somos tres."
+    },
+    {
+     "id": "hsk1-measure-words-4",
+     "translation": "Esta prenda es muy bonita."
+    },
+    {
+     "id": "hsk1-measure-words-5",
+     "translation": "Me tomé una taza de té."
+    },
+    {
+     "id": "hsk1-measure-words-6",
+     "translation": "Tengo un hermano menor."
+    },
+    {
+     "id": "hsk1-measure-words-7",
+     "translation": "Aquí hay dos restaurantes."
+    },
+    {
+     "id": "hsk1-measure-words-8",
+     "translation": "Compro dos libros."
+    }
+   ]
+  },
+  {
+   "id": "hsk1-time-measures",
+   "title": "Clasificadores de tiempo: 日 号 岁 点 分 年 天",
+   "summary": "Expresa fechas, edades, la hora y la duración con clasificadores de tiempo.",
+   "pattern": [
+    "numeral + 岁 / 点 / 分 / 年 / 天 / 号 / 日"
+   ],
+   "body": [
+    "岁 (suì) cuenta la edad (五岁); 号 y 日 indican el día del mes (三月五号 / 三月五日); 点 y 分 dan la hora (八点, 八点十分); 年 y 天 cuentan la duración (一年, 三天). Detrás de un número, 年 y 天 no necesitan otro clasificador, pero 月 lleva 个 (三个月). Fíjate también en que no hace falta verbo: 我妹妹五岁 equivale a «mi hermana tiene cinco años».",
+    "El ejemplo de contraste usa 半 («medio»): 八点半 son las ocho y media, 半小时 es media hora. 半 es un numeral, no un clasificador."
+   ],
+   "examples": [
+    {
+     "id": "hsk1-time-measures-1",
+     "translation": "Mi hermana menor tiene cinco años."
+    },
+    {
+     "id": "hsk1-time-measures-2",
+     "translation": "Hoy es 5 de marzo."
+    },
+    {
+     "id": "hsk1-time-measures-3",
+     "translation": "Son las ocho."
+    },
+    {
+     "id": "hsk1-time-measures-4",
+     "translation": "Estudié chino durante un año."
+    },
+    {
+     "id": "hsk1-time-measures-5",
+     "translation": "Trabajo ocho horas al día."
+    },
+    {
+     "id": "hsk1-time-measures-6",
+     "translation": "Son las ocho y media."
+    }
+   ]
+  },
+  {
+   "id": "hsk1-degree-adverbs",
+   "title": "Adverbios de grado: 非常 很 太 真 有点儿",
+   "summary": "Coloca un adverbio de grado delante de un adjetivo; 太…了 sirve para exclamar y 有点儿 suele indicar una queja.",
+   "pattern": [
+    "sujeto + 非常 / 很 / 太 / 真 / 有点儿 + adjetivo",
+    "太 + adjetivo + 了！"
+   ],
+   "body": [
+    "非常 (fēicháng, «muy, sumamente»), 很 (hěn, «muy»), 太 (tài, «demasiado»), 真 (zhēn, «de verdad, realmente») y 有点儿 (yǒudiǎnr, «un poco») van delante de un adjetivo: 非常热, 很好, 太贵了, 真好, 有点儿忙. 太 suele ir con 了 para exclamar. 有点儿 suele indicar algo no deseado. Recuerda que el adjetivo funciona como predicado sin 是: 今天非常热 no lleva ningún verbo «ser» ni «estar».",
+    "El ejemplo de contraste usa 一点儿, que mide una cantidad de algo (喝一点儿水) o va detrás de un verbo; no va delante de un adjetivo (no se dice 一点儿忙). 有点儿 va delante de un adjetivo; 一点儿 va con un sustantivo."
+   ],
+   "examples": [
+    {
+     "id": "hsk1-degree-adverbs-1",
+     "translation": "Hoy hace muchísimo calor."
+    },
+    {
+     "id": "hsk1-degree-adverbs-2",
+     "translation": "Esta película es muy buena."
+    },
+    {
+     "id": "hsk1-degree-adverbs-3",
+     "translation": "¡Es demasiado caro!"
+    },
+    {
+     "id": "hsk1-degree-adverbs-4",
+     "translation": "¡Qué amable eres!"
+    },
+    {
+     "id": "hsk1-degree-adverbs-5",
+     "translation": "Estoy un poco ocupado."
+    },
+    {
+     "id": "hsk1-degree-adverbs-6",
+     "translation": "Quiero beber un poco de agua."
+    }
+   ]
+  },
+  {
+   "id": "hsk1-dou",
+   "title": "都: «todos», «ambos»",
+   "summary": "都 resume el sujeto plural o el complemento que tiene delante; va antes del verbo.",
+   "pattern": [
+    "sujeto plural + 都 + verbo",
+    "complemento + sujeto + 都 + verbo"
+   ],
+   "body": [
+    "都 (dōu, «todos», «ambos») resume lo que va delante: un sujeto plural (我们都去) o un complemento adelantado al principio (这些书我都看了). Se coloca después del sujeto y antes del verbo, nunca al final. En español «todos» puede ir en varios sitios («todos vamos», «vamos todos»); 都 tiene un lugar fijo.",
+    "El ejemplo de contraste usa 也 («también»), que añade uno más en lugar de resumir a todos. Con un sujeto singular, 都 necesita otra cosa que resumir (他每天都很忙 = «está ocupado todos los días»); 他都很忙 solo no se dice, pero 也 sí funciona (他也很忙). Cuando aparecen los dos, 也 va primero: 我们也都去."
+   ],
+   "examples": [
+    {
+     "id": "hsk1-dou-1",
+     "translation": "Todos nosotros somos estudiantes."
+    },
+    {
+     "id": "hsk1-dou-2",
+     "translation": "Todos ellos están muy ocupados."
+    },
+    {
+     "id": "hsk1-dou-3",
+     "translation": "He leído todos estos libros."
+    },
+    {
+     "id": "hsk1-dou-4",
+     "translation": "Nadie lo conoce."
+    },
+    {
+     "id": "hsk1-dou-5",
+     "translation": "Él también está muy ocupado."
+    }
+   ]
+  },
+  {
+   "id": "hsk1-zai-zhengzai",
+   "title": "在 y 正在: acción en curso",
+   "summary": "Coloca 在 o 正在 delante del verbo para decir que una acción está ocurriendo ahora.",
+   "pattern": [
+    "sujeto + 在 / 正在 + verbo"
+   ],
+   "body": [
+    "在 (zài) y 正在 (zhèngzài) delante de un verbo indican una acción en curso, como «estar + gerundio» en español: 我在吃饭, 妈妈正在做饭. 正在 subraya que ocurre justo ahora. Este 在 es un adverbio, distinto del 在 que dice dónde está alguien (我在家).",
+    "El ejemplo de contraste usa 呢 al final de la oración, que también indica una acción en curso (我吃饭呢) y puede ir sin 在. 了 indica una acción terminada, no una en curso."
+   ],
+   "examples": [
+    {
+     "id": "hsk1-zai-zhengzai-1",
+     "translation": "Estoy comiendo."
+    },
+    {
+     "id": "hsk1-zai-zhengzai-2",
+     "translation": "Mamá está cocinando."
+    },
+    {
+     "id": "hsk1-zai-zhengzai-3",
+     "translation": "Él está leyendo."
+    },
+    {
+     "id": "hsk1-zai-zhengzai-4",
+     "translation": "Mi hermano menor está durmiendo."
+    },
+    {
+     "id": "hsk1-zai-zhengzai-5",
+     "translation": "Estoy comiendo."
+    }
+   ]
+  },
+  {
+   "id": "hsk1-zai-again",
+   "title": "再: «otra vez», «de nuevo»",
+   "summary": "再 delante de un verbo dice que una acción se repetirá; sirve para repeticiones futuras.",
+   "pattern": [
+    "sujeto + 再 + verbo"
+   ],
+   "body": [
+    "再 (zài, «otra vez») delante de un verbo dice que la acción se va a repetir: 请再说一下, 我明天再来. Se usa para repeticiones futuras o previstas, no para un estado que continúa.",
+    "El ejemplo de contraste usa 还 («todavía», «además»), que indica que un estado continúa o que se añade algo. Para «todavía quiero» o «quiero más», usa 还, no 再: 我还想买一本书. 再 es para la repetición futura de una acción (再来, 再说一下). No confundas 再 con 在, que indica una acción en curso."
+   ],
+   "examples": [
+    {
+     "id": "hsk1-zai-again-1",
+     "translation": "Por favor, dilo otra vez."
+    },
+    {
+     "id": "hsk1-zai-again-2",
+     "translation": "Vuelvo mañana."
+    },
+    {
+     "id": "hsk1-zai-again-3",
+     "translation": "Cómete otro baozi."
+    },
+    {
+     "id": "hsk1-zai-again-4",
+     "translation": "Veamos otra película."
+    },
+    {
+     "id": "hsk1-zai-again-5",
+     "translation": "Además quiero comprar un libro."
+    }
+   ]
+  },
+  {
+   "id": "hsk1-hai-ye",
+   "title": "还 y 也: «también», «todavía», «además»",
+   "summary": "也 añade («también»); 还 añade algo más o indica «todavía»; los dos van delante del verbo.",
+   "pattern": [
+    "sujeto + 也 / 还 + verbo"
+   ],
+   "body": [
+    "也 (yě, «también») añade otro elemento igual: 我也喜欢猫. 还 (hái, «todavía», «además») indica que un estado continúa o que se añade algo: 他还有一个妹妹, 我还想喝茶. Los dos van después del sujeto y delante del verbo.",
+    "El ejemplo de contraste usa 都 («todos»), que resume a todos los miembros en lugar de añadir uno. Cuando 也 y 都 aparecen juntos, 也 va primero: 我们也都想去. No pongas 也 ni 还 detrás del verbo ni al final de la oración, como se hace en español con «yo también» o «me gustan también»."
+   ],
+   "examples": [
+    {
+     "id": "hsk1-hai-ye-1",
+     "translation": "A mí también me gustan los gatos."
+    },
+    {
+     "id": "hsk1-hai-ye-2",
+     "translation": "Además tiene una hermana menor."
+    },
+    {
+     "id": "hsk1-hai-ye-3",
+     "translation": "Nosotros también queremos ir todos."
+    },
+    {
+     "id": "hsk1-hai-ye-4",
+     "translation": "Las manzanas están ricas, y los jiaozi también."
+    },
+    {
+     "id": "hsk1-hai-ye-5",
+     "translation": "Han venido todos los compañeros."
+    }
+   ]
+  },
+  {
+   "id": "hsk1-negation",
+   "title": "Negación: 不 没(有) 不要",
+   "summary": "不 niega verbos y adjetivos; 没(有) niega 有 y los hechos pasados; 不要 prohíbe.",
+   "pattern": [
+    "sujeto + 不 + verbo / adjetivo",
+    "sujeto + 没(有) + verbo / 有",
+    "不要 + verbo"
+   ],
+   "body": [
+    "不 (bù) niega un verbo o un adjetivo (我不喝茶, 今天不冷); delante de un cuarto tono se pronuncia bú (不是 bú shì). 没 / 没有 (méi / méiyǒu) niega 有 (我没有手机) y dice que un hecho pasado no ocurrió (昨天我没去学校). 不要 (bú yào) prohíbe: 请不要说话. El español usa siempre «no»; el chino elige la palabra según el sentido.",
+    "Para un hecho pasado usa 没, no 不, y quita 了 (我没吃饭, no 没吃了饭). El ejemplo de contraste usa 了 al final de la oración con 不 para indicar un cambio de planes: 我不去了 («ya no voy»). No pongas 了 justo detrás de un verbo negado con 没. (Alguna vez 不 aparece en un contexto pasado con el sentido de negarse a hacer algo, pero en este nivel usa siempre 没 para el pasado.)"
+   ],
+   "examples": [
+    {
+     "id": "hsk1-negation-1",
+     "translation": "Mañana no voy a beber té."
+    },
+    {
+     "id": "hsk1-negation-2",
+     "translation": "Ayer no fui al colegio."
+    },
+    {
+     "id": "hsk1-negation-3",
+     "translation": "Por favor, no hables."
+    },
+    {
+     "id": "hsk1-negation-4",
+     "translation": "Él no tiene teléfono móvil."
+    },
+    {
+     "id": "hsk1-negation-5",
+     "translation": "Hoy no quiero ir a trabajar."
+    },
+    {
+     "id": "hsk1-negation-6",
+     "translation": "Ya no voy."
+    }
+   ]
+  },
+  {
+   "id": "hsk1-zai-preposition",
+   "title": "在: introducir el tiempo y el lugar",
+   "summary": "在 + lugar va delante del verbo para decir dónde ocurre una acción; las palabras de tiempo también van delante del verbo.",
+   "pattern": [
+    "sujeto + 在 + lugar + verbo",
+    "sujeto + tiempo + 在 + lugar + verbo"
+   ],
+   "body": [
+    "La preposición 在 (zài) introduce un lugar delante del verbo: 我在家吃饭, 他在学校学习. Una palabra de tiempo también va delante del verbo: 我上午在医院看病. El lugar y el tiempo van antes de la acción, no después; en español, en cambio, el lugar suele ir detrás del verbo («como en casa»).",
+    "El ejemplo de contraste usa el adverbio 正在, que indica una acción en curso (姐姐正在看电视), no un lugar. 在 también puede ser el verbo «estar (en un lugar)» (我在家); aquí es una preposición que introduce dónde ocurre la acción."
+   ],
+   "examples": [
+    {
+     "id": "hsk1-zai-preposition-1",
+     "translation": "Como en casa."
+    },
+    {
+     "id": "hsk1-zai-preposition-2",
+     "translation": "Él estudia en el colegio."
+    },
+    {
+     "id": "hsk1-zai-preposition-3",
+     "translation": "Cenamos en un restaurante."
+    },
+    {
+     "id": "hsk1-zai-preposition-4",
+     "translation": "Por la mañana voy al médico en el hospital."
+    },
+    {
+     "id": "hsk1-zai-preposition-5",
+     "translation": "Mi hermana mayor está viendo la tele."
+    }
+   ]
+  },
+  {
+   "id": "hsk1-he-dui",
+   "title": "Preposiciones 和 y 对: introducir a una persona",
+   "summary": "和 introduce a un acompañante («con»); 对 introduce al destinatario de una actitud («con», «hacia»).",
+   "pattern": [
+    "sujeto + 和 + persona + verbo",
+    "sujeto + 对 + persona + adjetivo / verbo"
+   ],
+   "body": [
+    "La preposición 和 (hé, «con») introduce a un acompañante delante del verbo: 我和他一起去学校. 对 (duì, «hacia», «con») introduce al destinatario de una actitud: 妈妈对我很好 («mamá es muy buena conmigo»). Las dos van delante del verbo o del adjetivo.",
+    "El ejemplo de contraste usa 和 como conjunción que une dos sustantivos (苹果和饺子). Como preposición, 和 significa «con» y le sigue un sintagma verbal (我和朋友去); como conjunción, une dos cosas en una sola unidad (我喜欢苹果和饺子)."
+   ],
+   "examples": [
+    {
+     "id": "hsk1-he-dui-1",
+     "translation": "Voy al colegio con él."
+    },
+    {
+     "id": "hsk1-he-dui-2",
+     "translation": "Mamá es muy buena conmigo."
+    },
+    {
+     "id": "hsk1-he-dui-3",
+     "translation": "Comparto habitación con mi hermana mayor."
+    },
+    {
+     "id": "hsk1-he-dui-4",
+     "translation": "El profesor es muy bueno con nosotros."
+    },
+    {
+     "id": "hsk1-he-dui-5",
+     "translation": "Me gustan las manzanas y los jiaozi."
+    }
+   ]
+  },
+  {
+   "id": "hsk1-he-conjunction",
+   "title": "和: unir palabras y sintagmas",
+   "summary": "La conjunción 和 une dos sustantivos o sintagmas en una sola unidad; no une oraciones.",
+   "pattern": [
+    "sustantivo / sintagma + 和 + sustantivo / sintagma"
+   ],
+   "body": [
+    "La conjunción 和 (hé, «y») une dos sustantivos o sintagmas en una sola unidad: 我和妹妹都喜欢猫, 我喜欢看书和写字. La unidad resultante funciona como un solo sujeto o complemento.",
+    "El ejemplo de contraste usa 和 como preposición con el sentido de «con» (我和朋友去电影院 = «voy al cine con un amigo»). Como conjunción, 和 une dos elementos del mismo nivel; como preposición, introduce a un acompañante delante de un verbo. A diferencia de «y» en español, 和 no une dos oraciones (no se dice 我去商店和我买书)."
+   ],
+   "examples": [
+    {
+     "id": "hsk1-he-conjunction-1",
+     "translation": "A mi hermana menor y a mí nos gustan los gatos."
+    },
+    {
+     "id": "hsk1-he-conjunction-2",
+     "translation": "Papá y mamá trabajan los dos en una empresa."
+    },
+    {
+     "id": "hsk1-he-conjunction-3",
+     "translation": "Me gusta leer y escribir."
+    },
+    {
+     "id": "hsk1-he-conjunction-4",
+     "translation": "Este libro y aquel son los dos muy buenos."
+    },
+    {
+     "id": "hsk1-he-conjunction-5",
+     "translation": "Voy al cine con un amigo."
+    }
+   ]
+  },
+  {
+   "id": "hsk1-de",
+   "title": "的: unir un modificador a un sustantivo",
+   "summary": "的 une un poseedor, un adjetivo o una oración al sustantivo que modifica.",
+   "pattern": [
+    "poseedor / modificador + 的 + sustantivo"
+   ],
+   "body": [
+    "的 (de) une un modificador a un sustantivo: la posesión (我的书), un adjetivo (大的苹果) o una oración (他写的字). El modificador siempre va delante del sustantivo, mientras que en español suele ir detrás («el libro del profesor», «los caracteres que él escribe»). Con personas y grupos cercanos se suele omitir: 我妈妈, 我们学校.",
+    "El ejemplo de contraste usa 得, que une un verbo con un complemento que describe cómo se hace la acción (他说得很好). 的 va delante de un sustantivo; 得 va detrás de un verbo. No uses 的 para introducir un complemento (说得好, no 说的很好)."
+   ],
+   "examples": [
+    {
+     "id": "hsk1-de-1",
+     "translation": "Este es mi libro."
+    },
+    {
+     "id": "hsk1-de-2",
+     "translation": "El ordenador del profesor es nuevo."
+    },
+    {
+     "id": "hsk1-de-3",
+     "translation": "Me gustan las manzanas grandes, no las pequeñas."
+    },
+    {
+     "id": "hsk1-de-4",
+     "translation": "Este es el teléfono de mamá."
+    },
+    {
+     "id": "hsk1-de-5",
+     "translation": "Los caracteres que él escribe son muy bonitos."
+    },
+    {
+     "id": "hsk1-de-6",
+     "translation": "Él habla muy bien."
+    }
+   ]
+  },
+  {
+   "id": "hsk1-le",
+   "title": "了: una acción terminada",
+   "summary": "了 detrás de un verbo indica que la acción ocurrió o está terminada.",
+   "pattern": [
+    "sujeto + verbo + 了 + (complemento)"
+   ],
+   "body": [
+    "了 (le), justo detrás de un verbo, indica una acción terminada: 我买了一本书, 他吃了三个饺子. Es una partícula aspectual, no un tiempo verbal: no equivale sin más al pretérito, porque marca que la acción se completó y puede aparecer también en planes futuros. Para decir que no ocurrió, usa 没 y quita 了: 我没买.",
+    "El ejemplo de contraste usa 过, que indica una experiencia y no un hecho concreto terminado (我没去过中国 = «nunca he estado en China»). Detrás de 没 usa 过 para «nunca» (没去过), no 了 (no se dice 没去了中国). 了 es para una acción concreta terminada; 过 es para la experiencia de la vida."
+   ],
+   "examples": [
+    {
+     "id": "hsk1-le-1",
+     "translation": "Compré un libro."
+    },
+    {
+     "id": "hsk1-le-2",
+     "translation": "Se comió tres jiaozi."
+    },
+    {
+     "id": "hsk1-le-3",
+     "translation": "Vimos una película."
+    },
+    {
+     "id": "hsk1-le-4",
+     "translation": "Mi hermana menor se bebió un vaso de leche."
+    },
+    {
+     "id": "hsk1-le-5",
+     "translation": "Nunca he estado en China."
+    }
+   ]
+  },
+  {
+   "id": "hsk1-particles-ma-ba",
+   "title": "Partículas 吗 y 吧: preguntas y sugerencias",
+   "summary": "吗 forma una pregunta de sí o no; 吧 expresa una sugerencia o una suposición.",
+   "pattern": [
+    "afirmación + 吗？",
+    "afirmación + 吧！",
+    "afirmación + 吧？"
+   ],
+   "body": [
+    "吗 (ma) convierte una afirmación en una pregunta de sí o no sin cambiar el orden de las palabras: 你是学生吗？ En español basta la entonación; en chino se añade 吗. 吧 (ba) expresa una sugerencia (我们回家吧！= «vámonos a casa») o una suposición (你是老师吧？= «eres profesor, ¿no?»).",
+    "El ejemplo de contraste usa 呢, que no puede formar una pregunta de sí o no. 呢 detrás de un sustantivo pregunta «¿y…?» (我很好，你呢？= «estoy bien, ¿y tú?»). Usa 吗 para preguntas de sí o no, 吧 para sugerencias o suposiciones y 呢 para devolver la pregunta."
+   ],
+   "examples": [
+    {
+     "id": "hsk1-particles-ma-ba-1",
+     "translation": "¿Es tu hermano mayor?"
+    },
+    {
+     "id": "hsk1-particles-ma-ba-2",
+     "translation": "¿Te gustan los gatos?"
+    },
+    {
+     "id": "hsk1-particles-ma-ba-3",
+     "translation": "¡Vámonos a casa!"
+    },
+    {
+     "id": "hsk1-particles-ma-ba-4",
+     "translation": "Eres profesor, ¿no?"
+    },
+    {
+     "id": "hsk1-particles-ma-ba-5",
+     "translation": "Estoy bien, ¿y tú?"
+    }
+   ]
+  },
+  {
+   "id": "hsk1-particles-le-ne",
+   "title": "Partículas 了 y 呢: cambio y acción en curso",
+   "summary": "了 al final de la oración anuncia una situación nueva; 呢 indica una acción en curso o suaviza una pregunta.",
+   "pattern": [
+    "afirmación + 了。",
+    "sujeto + verbo + 呢。",
+    "palabra interrogativa … + 呢？"
+   ],
+   "body": [
+    "Al final de una oración, 了 (le) anuncia que la situación ha cambiado o se ha producido: 下雨了 («se ha puesto a llover»), 他会开车了 («ya sabe conducir»). En español esto se expresa a menudo con «ya» o con «ponerse a». 呢 (ne) indica una acción en curso (我吃饭呢 = «estoy comiendo») o suaviza una pregunta con palabra interrogativa (你在做什么呢？).",
+    "El ejemplo de contraste usa 吗, que forma una pregunta de sí o no (你是医生吗？). 吗 no se combina con una palabra interrogativa ni con 呢 (no se dice 你在做什么吗？). 了 al final afirma un cambio; 呢 indica una acción en curso o devuelve la pregunta; 吗 pregunta sí o no."
+   ],
+   "examples": [
+    {
+     "id": "hsk1-particles-le-ne-1",
+     "translation": "Se ha puesto a llover."
+    },
+    {
+     "id": "hsk1-particles-le-ne-2",
+     "translation": "Ya sabe conducir."
+    },
+    {
+     "id": "hsk1-particles-le-ne-3",
+     "translation": "Está hablando por teléfono."
+    },
+    {
+     "id": "hsk1-particles-le-ne-4",
+     "translation": "¿Qué estás haciendo?"
+    },
+    {
+     "id": "hsk1-particles-le-ne-5",
+     "translation": "Mi hermana menor está durmiendo."
+    },
+    {
+     "id": "hsk1-particles-le-ne-6",
+     "translation": "¿Eres médico?"
+    }
+   ]
+  },
+  {
+   "id": "hsk1-wei",
+   "title": "喂: «¿sí?», «hola» al teléfono",
+   "summary": "喂 es una interjección para contestar al teléfono o llamar la atención de alguien; va sola.",
+   "pattern": [
+    "喂，…"
+   ],
+   "body": [
+    "喂 (wèi) es una interjección: sirve para contestar al teléfono o para llamar la atención (喂，你好！). Va al principio, separada por una coma, y no forma parte de la oración que sigue. Al contestar al teléfono muchos hablantes la dicen con tono ascendente, wéi; el diccionario recoge wèi, y las dos se aceptan.",
+    "El ejemplo de contraste usa 请, que forma una petición cortés (请坐 = «siéntate, por favor»). 喂 llama la atención; 请 pide a alguien con cortesía que haga algo. 喂 va aparte de la oración; 请 va justo delante del verbo que suaviza."
+   ],
+   "examples": [
+    {
+     "id": "hsk1-wei-1",
+     "translation": "¿Sí? ¡Hola! (al teléfono)"
+    },
+    {
+     "id": "hsk1-wei-2",
+     "translation": "Hola, perdone, ¿está él?"
+    },
+    {
+     "id": "hsk1-wei-3",
+     "translation": "Hola, ¿con quién quieres hablar?"
+    },
+    {
+     "id": "hsk1-wei-4",
+     "translation": "¡Oye, nos vemos mañana!"
+    },
+    {
+     "id": "hsk1-wei-5",
+     "translation": "Siéntate, por favor."
+    }
+   ]
+  },
+  {
+   "id": "hsk1-phrase-types",
+   "title": "Tipos básicos de sintagma: coordinado, modificador-núcleo, verbo-complemento, sujeto-predicado",
+   "summary": "Los sintagmas combinan palabras: A和B, modificador + 的 + sustantivo, verbo + complemento y sujeto + predicado.",
+   "pattern": [
+    "A 和 B (coordinado)",
+    "modificador + 的 + sustantivo (modificador-núcleo)",
+    "verbo + complemento; sujeto + predicado"
+   ],
+   "body": [
+    "Hay cuatro tipos básicos de sintagma: el coordinado (我和妹妹, unido con 和), el de modificador-núcleo (我的新书, un modificador delante de un sustantivo), el de verbo-complemento (看电影, un verbo con su complemento directo) y el de sujeto-predicado (他很好, un sujeto con su predicado). Los sintagmas se combinan para formar oraciones.",
+    "El ejemplo de contraste usa un sintagma de preposición más complemento (在家), que es otro tipo (siguiente lección): una preposición con su complemento, colocada delante del verbo. Los cuatro tipos básicos forman el núcleo de la oración; los sintagmas preposicionales y de lugar lo modifican."
+   ],
+   "examples": [
+    {
+     "id": "hsk1-phrase-types-1",
+     "translation": "Mi hermana menor y yo vamos al colegio."
+    },
+    {
+     "id": "hsk1-phrase-types-2",
+     "translation": "Este es mi libro nuevo."
+    },
+    {
+     "id": "hsk1-phrase-types-3",
+     "translation": "Me gusta ver películas."
+    },
+    {
+     "id": "hsk1-phrase-types-4",
+     "translation": "Me parece que él es muy buena persona."
+    },
+    {
+     "id": "hsk1-phrase-types-5",
+     "translation": "Mamá ve la tele en casa."
+    }
+   ]
+  },
+  {
+   "id": "hsk1-phrase-types-other",
+   "title": "Otros tipos de sintagma: numeral-clasificador, preposición-complemento, lugar",
+   "summary": "Un sintagma de numeral y clasificador cuenta; un sintagma preposicional y un sintagma de lugar modifican al verbo.",
+   "pattern": [
+    "numeral + clasificador (+ sustantivo)",
+    "preposición + complemento",
+    "sustantivo + posición"
+   ],
+   "body": [
+    "Hay otros tres tipos de sintagma: el de numeral y clasificador (三本书, un número con un clasificador), el de preposición y complemento (在学校, 对我, una preposición con su complemento) y el de lugar (桌子上, 家里, un sustantivo con una palabra de posición). Suelen modificar al verbo o contar un sustantivo.",
+    "El ejemplo de contraste usa un sintagma de modificador-núcleo (弟弟的杯子), uno de los tipos básicos: un modificador delante de un sustantivo. Un sintagma de numeral y clasificador cuenta un sustantivo; uno de modificador-núcleo dice de quién es o cuál es."
+   ],
+   "examples": [
+    {
+     "id": "hsk1-phrase-types-other-1",
+     "translation": "Compro tres libros."
+    },
+    {
+     "id": "hsk1-phrase-types-other-2",
+     "translation": "Él lee en el colegio."
+    },
+    {
+     "id": "hsk1-phrase-types-other-3",
+     "translation": "El móvil está encima de la mesa."
+    },
+    {
+     "id": "hsk1-phrase-types-other-4",
+     "translation": "En mi familia somos cinco."
+    },
+    {
+     "id": "hsk1-phrase-types-other-5",
+     "translation": "Esa es la taza de mi hermano menor."
+    }
+   ]
+  },
+  {
+   "id": "hsk1-subject",
+   "title": "El sujeto: de quién o de qué trata la oración",
+   "summary": "Un sustantivo, un pronombre o un sintagma nominal puede ser el sujeto, delante del predicado.",
+   "pattern": [
+    "sustantivo / pronombre / sintagma nominal + predicado"
+   ],
+   "body": [
+    "El sujeto es la persona o la cosa de la que trata la oración. Puede serlo un sustantivo (爸爸), un pronombre (我) o un sintagma nominal (我的老师, 这个商店). Va delante del predicado. Como el verbo chino no se conjuga, no hay terminación verbal que indique la persona; por eso el pronombre sujeto se expresa mucho más que en español.",
+    "El ejemplo de contraste usa el adverbio 都, que no forma parte del sujeto: va detrás del sujeto y delante del verbo (我们都喜欢他). No pongas 都 delante del sujeto."
+   ],
+   "examples": [
+    {
+     "id": "hsk1-subject-1",
+     "translation": "Soy estudiante."
+    },
+    {
+     "id": "hsk1-subject-2",
+     "translation": "A papá le gusta tomar té."
+    },
+    {
+     "id": "hsk1-subject-3",
+     "translation": "Mi profesor está muy ocupado."
+    },
+    {
+     "id": "hsk1-subject-4",
+     "translation": "Esta tienda es muy grande."
+    },
+    {
+     "id": "hsk1-subject-5",
+     "translation": "A todos nosotros nos cae bien."
+    }
+   ]
+  },
+  {
+   "id": "hsk1-predicate",
+   "title": "El predicado: lo que el sujeto hace o es",
+   "summary": "Un verbo, un adjetivo o un sintagma de numeral y clasificador puede ser el predicado; un predicado nominal necesita 是.",
+   "pattern": [
+    "sujeto + verbo / adjetivo / sintagma de numeral y clasificador",
+    "sujeto + 是 + sustantivo"
+   ],
+   "body": [
+    "El predicado dice lo que el sujeto hace o es. Pueden ser predicado sin 是 un verbo o sintagma verbal (吃米饭, 学习汉语), un adjetivo o sintagma adjetival (很冷) o un sintagma de numeral y clasificador (三岁).",
+    "El ejemplo de contraste usa 是 para un predicado nominal (他是医生). Un sustantivo como 医生 no puede ser predicado por sí solo (no se dice 他医生); necesita 是. Las expresiones de fecha, hora, edad o precio pueden ir sin 是 (今天星期三, 我三岁). Un adjetivo no lleva 是 (no se dice 我是忙): donde el español usa «ser» o «estar» con un adjetivo, el chino no pone ningún verbo."
+   ],
+   "examples": [
+    {
+     "id": "hsk1-predicate-1",
+     "translation": "Como arroz."
+    },
+    {
+     "id": "hsk1-predicate-2",
+     "translation": "Hoy hace frío."
+    },
+    {
+     "id": "hsk1-predicate-3",
+     "translation": "Mi hermana menor tiene tres años."
+    },
+    {
+     "id": "hsk1-predicate-4",
+     "translation": "Él estudia chino."
+    },
+    {
+     "id": "hsk1-predicate-5",
+     "translation": "Él es médico."
+    }
+   ]
+  },
+  {
+   "id": "hsk1-object",
+   "title": "El complemento directo: sobre qué recae la acción",
+   "summary": "Un sustantivo, un pronombre o un sintagma nominal puede ser el complemento directo, detrás del verbo.",
+   "pattern": [
+    "verbo + sustantivo / pronombre / sintagma nominal"
+   ],
+   "body": [
+    "El complemento directo es aquello sobre lo que recae la acción. Puede serlo un sustantivo (书), un pronombre (我) o un sintagma nominal (我的学校). Va detrás del verbo: 看书, 认识我, 喜欢我的学校. Ojo: el pronombre también va detrás (认识我), no delante como en español («me conoce»).",
+    "El ejemplo de contraste usa una expresión de lugar con 在, que va delante del verbo y no funciona como complemento directo (弟弟在房间睡觉, no 弟弟睡觉在房间). Algunos verbos (睡觉, 上班) ya contienen su complemento y no pueden llevar otro."
+   ],
+   "examples": [
+    {
+     "id": "hsk1-object-1",
+     "translation": "Leo."
+    },
+    {
+     "id": "hsk1-object-2",
+     "translation": "Él me conoce."
+    },
+    {
+     "id": "hsk1-object-3",
+     "translation": "Me gusta mi colegio."
+    },
+    {
+     "id": "hsk1-object-4",
+     "translation": "Mamá hace la cena."
+    },
+    {
+     "id": "hsk1-object-5",
+     "translation": "Mi hermano menor duerme en la habitación."
+    }
+   ]
+  },
+  {
+   "id": "hsk1-attributive",
+   "title": "El modificador del sustantivo",
+   "summary": "Un sustantivo, un adjetivo o un sintagma de numeral y clasificador puede modificar a un sustantivo, a menudo con 的.",
+   "pattern": [
+    "modificador (+ 的) + sustantivo"
+   ],
+   "body": [
+    "El modificador (complemento del nombre) precisa a un sustantivo: un sustantivo con 的 (我的书), un adjetivo (大苹果) o un sintagma de numeral y clasificador (两个姐姐). Siempre va delante del sustantivo. Algunos modificadores nominales no llevan 的 (汉语书, 我妈妈).",
+    "El ejemplo de contraste usa 得, que introduce un complemento detrás de un verbo (他汉语说得很好), no un modificador delante de un sustantivo. 的 une un modificador a un sustantivo; 得 une un verbo a su complemento."
+   ],
+   "examples": [
+    {
+     "id": "hsk1-attributive-1",
+     "translation": "Esa es la ropa nueva de mamá."
+    },
+    {
+     "id": "hsk1-attributive-2",
+     "translation": "Me gustan las manzanas grandes."
+    },
+    {
+     "id": "hsk1-attributive-3",
+     "translation": "Él tiene dos hermanas mayores."
+    },
+    {
+     "id": "hsk1-attributive-4",
+     "translation": "Este es un libro en chino."
+    },
+    {
+     "id": "hsk1-attributive-5",
+     "translation": "Él habla muy bien chino."
+    }
+   ]
+  },
+  {
+   "id": "hsk1-adverbial",
+   "title": "El complemento circunstancial: modificar al verbo",
+   "summary": "Un adverbio, una palabra de tiempo o una expresión de lugar puede modificar al verbo, delante de él.",
+   "pattern": [
+    "complemento circunstancial + verbo",
+    "tiempo / lugar + verbo"
+   ],
+   "body": [
+    "El complemento circunstancial modifica al verbo o al adjetivo: un adverbio (很忙, 非常喜欢), una palabra de tiempo (明天去) o una expresión de lugar (在家吃饭). Va delante del verbo.",
+    "El ejemplo de contraste usa 的, que une un modificador a un sustantivo (姐姐的新手机), no un complemento circunstancial a un verbo. El complemento circunstancial modifica la acción; el modificador del sustantivo modifica una cosa. No pongas el tiempo ni el lugar detrás del verbo, aunque en español sea frecuente («voy mañana», «comemos en casa»)."
+   ],
+   "examples": [
+    {
+     "id": "hsk1-adverbial-1",
+     "translation": "Estoy muy ocupado."
+    },
+    {
+     "id": "hsk1-adverbial-2",
+     "translation": "Mañana voy al colegio."
+    },
+    {
+     "id": "hsk1-adverbial-3",
+     "translation": "Comemos en casa."
+    },
+    {
+     "id": "hsk1-adverbial-4",
+     "translation": "A él le gustan muchísimo los gatos."
+    },
+    {
+     "id": "hsk1-adverbial-5",
+     "translation": "Este es el móvil nuevo de mi hermana mayor."
+    }
+   ]
+  },
+  {
+   "id": "hsk1-action-measure",
+   "title": "Complemento de cantidad verbal: contar una acción",
+   "summary": "一下 (y 一次) detrás de un verbo cuentan cuántas veces ocurre la acción.",
+   "pattern": [
+    "verbo + (了) + 一下 / 一次"
+   ],
+   "body": [
+    "El complemento de cantidad verbal cuenta las veces que ocurre una acción: 看一下, 问了一下. 一下 significa «una vez», un intento breve, como «echar un vistazo» o «preguntar un momento»; 了 va entre el verbo y 一下 (我看了一下). 一次 también significa «una vez».",
+    "El ejemplo de contraste usa 一点儿, que mide una cantidad de algo (喝一点儿水), no las veces de una acción. 一下 cuenta la acción; 一点儿 mide la cosa."
+   ],
+   "examples": [
+    {
+     "id": "hsk1-action-measure-1",
+     "translation": "Le eché un vistazo."
+    },
+    {
+     "id": "hsk1-action-measure-2",
+     "translation": "Ven a echar un vistazo."
+    },
+    {
+     "id": "hsk1-action-measure-3",
+     "translation": "Le pregunté al profesor."
+    },
+    {
+     "id": "hsk1-action-measure-4",
+     "translation": "Fui una vez al hospital."
+    },
+    {
+     "id": "hsk1-action-measure-5",
+     "translation": "Bebo un poco de agua."
+    }
+   ]
+  },
+  {
+   "id": "hsk1-sentence-types",
+   "title": "Oraciones simples: cuatro tipos de predicado",
+   "summary": "Una oración simple puede tener un predicado verbal, adjetival o nominal, o bien no tener sujeto.",
+   "pattern": [
+    "sujeto + verbo (predicado verbal)",
+    "sujeto + adjetivo / sustantivo; (sin sujeto) + verbo"
+   ],
+   "body": [
+    "Según el predicado hay cuatro tipos de oración simple: de predicado verbal (他喜欢狗), de predicado adjetival (今天天气很好), de predicado nominal (今天星期三; con fechas y edades no hace falta 是) y sin sujeto (下雨了; no hay sujeto, como en el español «llueve»).",
+    "El ejemplo de contraste usa 是 en una oración de identidad (我是学生). Una oración de predicado nominal sobre la fecha o la edad no necesita 是; una oración de identidad o de categoría sí lo necesita."
+   ],
+   "examples": [
+    {
+     "id": "hsk1-sentence-types-1",
+     "translation": "A él le gustan los perros."
+    },
+    {
+     "id": "hsk1-sentence-types-2",
+     "translation": "Hoy hace muy buen tiempo."
+    },
+    {
+     "id": "hsk1-sentence-types-3",
+     "translation": "Hoy es miércoles."
+    },
+    {
+     "id": "hsk1-sentence-types-4",
+     "translation": "Está lloviendo."
+    },
+    {
+     "id": "hsk1-sentence-types-5",
+     "translation": "Soy estudiante."
+    }
+   ]
+  },
+  {
+   "id": "hsk1-declarative",
+   "title": "Oraciones enunciativas: afirmar un hecho",
+   "summary": "Una oración enunciativa afirma un hecho con el orden normal y termina en punto.",
+   "pattern": [
+    "sujeto + predicado。"
+   ],
+   "body": [
+    "Una oración enunciativa afirma un hecho: 我是学生, 他喜欢喝茶, 今天不冷. El orden es primero el sujeto y luego el predicado, y termina con un punto (。).",
+    "El ejemplo de contraste usa 吗, que convierte la misma afirmación en una pregunta de sí o no (你会开车吗？) terminada en signo de interrogación. Añadir 吗 convierte un hecho en una pregunta; no lo añadas a una oración que quieres decir como afirmación."
+   ],
+   "examples": [
+    {
+     "id": "hsk1-declarative-1",
+     "translation": "Mi hermana menor es estudiante."
+    },
+    {
+     "id": "hsk1-declarative-2",
+     "translation": "A él le gusta tomar té."
+    },
+    {
+     "id": "hsk1-declarative-3",
+     "translation": "Hoy no hace frío."
+    },
+    {
+     "id": "hsk1-declarative-4",
+     "translation": "No tengo ningún hermano menor."
+    },
+    {
+     "id": "hsk1-declarative-5",
+     "translation": "¿Sabes conducir?"
+    }
+   ]
+  },
+  {
+   "id": "hsk1-question-types",
+   "title": "Tipos de pregunta: de sí o no, con palabra interrogativa, afirmativo-negativa",
+   "summary": "Pregunta con 吗 (sí o no), con una palabra interrogativa o con la forma verbo + 不 + verbo (afirmativo-negativa).",
+   "pattern": [
+    "afirmación + 吗？",
+    "… palabra interrogativa …？",
+    "verbo + 不 + verbo？"
+   ],
+   "body": [
+    "Hay tres tipos de pregunta: de sí o no con 吗 (你是老师吗？), con palabra interrogativa en el lugar de la respuesta (你喝什么？, 这是谁的书？) y afirmativo-negativa con verbo + 不 + verbo (你去不去学校？). La forma afirmativo-negativa no lleva 吗.",
+    "El ejemplo de contraste usa 呢 para devolver la pregunta (我喜欢猫，你呢？= «¿y tú?»). 呢 pregunta «¿y…?» sobre alguien; no es una pregunta de sí o no, ni con palabra interrogativa, ni afirmativo-negativa. No añadas 吗 a una pregunta con palabra interrogativa ni a una afirmativo-negativa."
+   ],
+   "examples": [
+    {
+     "id": "hsk1-question-types-1",
+     "translation": "¿Eres profesor?"
+    },
+    {
+     "id": "hsk1-question-types-2",
+     "translation": "¿Qué vas a beber?"
+    },
+    {
+     "id": "hsk1-question-types-3",
+     "translation": "¿Vas al colegio o no?"
+    },
+    {
+     "id": "hsk1-question-types-4",
+     "translation": "¿De quién es este libro?"
+    },
+    {
+     "id": "hsk1-question-types-5",
+     "translation": "A mí me gustan los gatos, ¿y a ti?"
+    }
+   ]
+  },
+  {
+   "id": "hsk1-imperative",
+   "title": "Oraciones imperativas: peticiones y órdenes",
+   "summary": "请 + verbo forma una petición cortés; 不要 + verbo prohíbe; el sujeto se suele omitir.",
+   "pattern": [
+    "请 + verbo",
+    "不要 + verbo"
+   ],
+   "body": [
+    "Una oración imperativa da una orden o hace una petición. El verbo no cambia de forma, como sí ocurre en el imperativo español («siéntate», «no hables»). 请 (qǐng, «por favor») la vuelve cortés: 请大家坐, 请喝茶. 不要 (bú yào, «no») prohíbe: 不要说话, 不要看电视. El sujeto se suele omitir.",
+    "El ejemplo de contraste usa 吧, que suaviza una orden y la convierte en sugerencia (我们吃饭吧！= «vamos a comer»). 请 y 不要 se dirigen directamente al oyente; 吧 propone hacer algo juntos."
+   ],
+   "examples": [
+    {
+     "id": "hsk1-imperative-1",
+     "translation": "Siéntense todos, por favor."
+    },
+    {
+     "id": "hsk1-imperative-2",
+     "translation": "No hables."
+    },
+    {
+     "id": "hsk1-imperative-3",
+     "translation": "Tome un poco de té, por favor."
+    },
+    {
+     "id": "hsk1-imperative-4",
+     "translation": "No veas la tele."
+    },
+    {
+     "id": "hsk1-imperative-5",
+     "translation": "¡Vamos a comer!"
+    }
+   ]
+  },
+  {
+   "id": "hsk1-exclamative",
+   "title": "Oraciones exclamativas: sentimientos intensos",
+   "summary": "太…了！, 真…！ y 好…！ expresan un sentimiento intenso y terminan en signo de exclamación.",
+   "pattern": [
+    "太 + adjetivo + 了！",
+    "真 / 好 + adjetivo！"
+   ],
+   "body": [
+    "Una oración exclamativa expresa un sentimiento intenso: 太 + adjetivo + 了 (太好了！, 太热了！), 真 + adjetivo (真漂亮！) o 好 + adjetivo (好大的苹果！). Termina con un signo de exclamación (！); en chino solo se escribe al final, sin el signo de apertura del español.",
+    "El ejemplo de contraste usa 很 en una afirmación normal (今天很热。), que solo describe, sin sentimiento intenso. Para exclamar, 太 suele necesitar 了; 太热 solo queda incompleto. 很 indica un grado; 太 y 真 sirven para exclamar."
+   ],
+   "examples": [
+    {
+     "id": "hsk1-exclamative-1",
+     "translation": "¡Genial!"
+    },
+    {
+     "id": "hsk1-exclamative-2",
+     "translation": "¡Qué bonito!"
+    },
+    {
+     "id": "hsk1-exclamative-3",
+     "translation": "¡Hace demasiado calor!"
+    },
+    {
+     "id": "hsk1-exclamative-4",
+     "translation": "¡Qué manzana tan grande!"
+    },
+    {
+     "id": "hsk1-exclamative-5",
+     "translation": "Hoy hace calor."
+    }
+   ]
+  },
+  {
+   "id": "hsk1-shi",
+   "title": "是: A es B (identidad o categoría)",
+   "summary": "是 une dos sustantivos para decir que A es B; su negación es 不是.",
+   "pattern": [
+    "A + 是 + B",
+    "A + 不是 + B"
+   ],
+   "body": [
+    "是 (shì) une dos sustantivos para decir que A es B, es decir, una identidad o una categoría: 我是学生, 他是医生, 这是我的书. Para negarlo, pon 不 delante: 不是 (bú shì). Equivale a «ser» delante de un sustantivo, pero no se conjuga: 我是, 你是, 他是.",
+    "El ejemplo de contraste usa 很 con un adjetivo (今天很冷). Un adjetivo es predicado por sí solo y no lleva 是 (no se dice 我是忙); por eso 是 no equivale a «ser» ni a «estar» delante de un adjetivo. 是 une sustantivos; 很 sirve para describir con un adjetivo."
+   ],
+   "examples": [
+    {
+     "id": "hsk1-shi-1",
+     "translation": "Él es mi compañero de clase."
+    },
+    {
+     "id": "hsk1-shi-2",
+     "translation": "Soy chino."
+    },
+    {
+     "id": "hsk1-shi-3",
+     "translation": "Este es mi libro."
+    },
+    {
+     "id": "hsk1-shi-4",
+     "translation": "Ella no es profesora."
+    },
+    {
+     "id": "hsk1-shi-5",
+     "translation": "Hoy hace frío."
+    }
+   ]
+  },
+  {
+   "id": "hsk1-you",
+   "title": "有: la posesión",
+   "summary": "有 dice que alguien tiene algo; su negación es 没有, nunca 不有.",
+   "pattern": [
+    "sujeto + 有 + cosa",
+    "sujeto + 没有 + cosa"
+   ],
+   "body": [
+    "有 (yǒu) dice que alguien tiene algo: 我有一个哥哥, 她有两只猫. Su negación es 没有 (méiyǒu), nunca 不有.",
+    "El ejemplo de contraste usa 是 para la identidad (他是学生 = «es estudiante»). 有 dice lo que alguien tiene (我有书); 是 dice lo que alguien o algo es (这是书). No uses 是 para la posesión ni 有 para la identidad."
+   ],
+   "examples": [
+    {
+     "id": "hsk1-you-1",
+     "translation": "Tengo un hermano mayor."
+    },
+    {
+     "id": "hsk1-you-2",
+     "translation": "Él no tiene coche."
+    },
+    {
+     "id": "hsk1-you-3",
+     "translation": "En mi familia somos cinco."
+    },
+    {
+     "id": "hsk1-you-4",
+     "translation": "Ella tiene dos gatos."
+    },
+    {
+     "id": "hsk1-you-5",
+     "translation": "Ella es mi hermana mayor."
+    }
+   ]
+  },
+  {
+   "id": "hsk1-existential",
+   "title": "Oraciones existenciales: qué hay en un lugar",
+   "summary": "Lugar + 是 + sustantivo identifica lo que hay; lugar + 有 + numeral y clasificador + sustantivo dice qué existe allí.",
+   "pattern": [
+    "lugar + 是 + sustantivo",
+    "lugar + 有 + numeral y clasificador + sustantivo"
+   ],
+   "body": [
+    "Una oración existencial presenta lo que hay en un lugar. Lugar + 是 + sustantivo lo identifica (前边是一个书店); lugar + 有 + numeral y clasificador + sustantivo dice qué existe allí (桌子上有三本书), como «hay» en español. El lugar va siempre al principio.",
+    "El ejemplo de contraste usa 在 con la cosa delante (书在桌子上), que dice dónde está el libro, como «estar» en «el libro está en la mesa». La oración existencial pone primero el lugar y presenta la cosa; la oración con 在 pone primero la cosa y dice dónde está. Es una distinción parecida a la del español entre «hay un libro en la mesa» y «el libro está en la mesa»."
+   ],
+   "examples": [
+    {
+     "id": "hsk1-existential-1",
+     "translation": "Lo que hay delante es una librería."
+    },
+    {
+     "id": "hsk1-existential-2",
+     "translation": "Delante hay un profesor."
+    },
+    {
+     "id": "hsk1-existential-3",
+     "translation": "Encima de la mesa hay tres libros."
+    },
+    {
+     "id": "hsk1-existential-4",
+     "translation": "Fuera del colegio hay una tienda."
+    },
+    {
+     "id": "hsk1-existential-5",
+     "translation": "El libro está encima de la mesa."
+    }
+   ]
+  },
+  {
+   "id": "hsk1-serial-verbs",
+   "title": "Oraciones de verbos en serie: finalidad o modo",
+   "summary": "Dos verbos comparten un mismo sujeto: el segundo expresa la finalidad del primero, o el primero el modo del segundo.",
+   "pattern": [
+    "sujeto + V1 (+ lugar) + V2 (finalidad)",
+    "sujeto + V1 (modo) + V2"
+   ],
+   "body": [
+    "En una oración de verbos en serie, dos verbos comparten un sujeto y se suceden en orden. La segunda acción es la finalidad de la primera (我去商店买书 = «voy a la tienda a comprar libros»), o la primera es el modo de la segunda (他坐出租车去学校 = «va al colegio en taxi»). El chino no necesita preposiciones como «a», «para» o «en»: basta el orden de los verbos.",
+    "El ejemplo de contraste usa la preposición 和 (我和朋友去书店 = «voy con un amigo»), que introduce a un acompañante, no una segunda acción. Una oración de verbos en serie tiene dos acciones de un mismo sujeto; un sintagma con 和 tiene una sola acción con un acompañante."
+   ],
+   "examples": [
+    {
+     "id": "hsk1-serial-verbs-1",
+     "translation": "Voy a la tienda a comprar libros."
+    },
+    {
+     "id": "hsk1-serial-verbs-2",
+     "translation": "Él va al colegio en taxi."
+    },
+    {
+     "id": "hsk1-serial-verbs-3",
+     "translation": "Mamá va al hospital a que la vea el médico."
+    },
+    {
+     "id": "hsk1-serial-verbs-4",
+     "translation": "Él va en coche a la empresa."
+    },
+    {
+     "id": "hsk1-serial-verbs-5",
+     "translation": "Voy a la librería con un amigo."
+    }
+   ]
+  },
+  {
+   "id": "hsk1-double-object",
+   "title": "Oraciones de doble complemento: verbo + persona + cosa",
+   "summary": "Algunos verbos llevan dos complementos: primero una persona y después una cosa (给我一本书).",
+   "pattern": [
+    "sujeto + verbo + persona + cosa"
+   ],
+   "body": [
+    "Algunos verbos llevan dos complementos: primero una persona (quien recibe) y después una cosa (lo que se da o se pregunta). Corresponden más o menos al complemento indirecto y al directo del español, pero sin preposición: 给 (gěi, «dar»): 我给你一本书. 问 (wèn, «preguntar»): 老师问我问题. La persona va delante de la cosa.",
+    "El ejemplo de contraste usa la preposición 对 (爸爸对我很好), que introduce al destinatario de una actitud, no una cosa que se transfiere. Un verbo de doble complemento transfiere o pregunta algo; 对 solo indica hacia quién se dirige una actitud."
+   ],
+   "examples": [
+    {
+     "id": "hsk1-double-object-1",
+     "translation": "Te doy un libro."
+    },
+    {
+     "id": "hsk1-double-object-2",
+     "translation": "Te quiero preguntar una cosa."
+    },
+    {
+     "id": "hsk1-double-object-3",
+     "translation": "Papá me da dinero."
+    },
+    {
+     "id": "hsk1-double-object-4",
+     "translation": "Me pregunta cómo me llamo."
+    },
+    {
+     "id": "hsk1-double-object-5",
+     "translation": "Papá es muy bueno conmigo."
+    }
+   ]
+  },
+  {
+   "id": "hsk1-coordinate-clauses",
+   "title": "Oraciones coordinadas: …也…, …还…",
+   "summary": "Dos afirmaciones se unen con una coma y 也 o 还 en la segunda; no hace falta conjunción.",
+   "pattern": [
+    "oración 1，也 + oración 2",
+    "oración 1，还 + oración 2"
+   ],
+   "body": [
+    "Una oración compuesta coordinada une dos afirmaciones del mismo nivel con una coma y 也 («también») o 还 («además») en la segunda: 我喜欢看书，也喜欢看电影; 他会说汉语，还会写汉字. No hace falta una conjunción como «y».",
+    "El ejemplo de contraste usa 和 para unir dos palabras dentro de una misma oración (我有哥哥和姐姐). 也 / 还 unen dos oraciones; 和 une palabras o sintagmas dentro de una oración. No uses 和 para unir dos oraciones."
+   ],
+   "examples": [
+    {
+     "id": "hsk1-coordinate-clauses-1",
+     "translation": "Me gusta leer y también me gusta ver películas."
+    },
+    {
+     "id": "hsk1-coordinate-clauses-2",
+     "translation": "Sabe hablar chino y, además, sabe escribir caracteres."
+    },
+    {
+     "id": "hsk1-coordinate-clauses-3",
+     "translation": "Hoy hace frío y, además, llueve."
+    },
+    {
+     "id": "hsk1-coordinate-clauses-4",
+     "translation": "Yo soy estudiante y él también."
+    },
+    {
+     "id": "hsk1-coordinate-clauses-5",
+     "translation": "Tengo un hermano mayor y una hermana mayor."
+    }
+   ]
+  },
+  {
+   "id": "hsk1-le-completed",
+   "title": "Aspecto perfectivo: 了1",
+   "summary": "了1, justo detrás del verbo, indica una acción terminada; se niega con 没 y sin 了.",
+   "pattern": [
+    "sujeto + verbo + 了1 + complemento",
+    "sujeto + 没 + verbo (sin 了)"
+   ],
+   "body": [
+    "了1 (le), justo detrás del verbo, presenta la acción como terminada: 我吃了两个苹果, 他写了一个字. Se refiere a que la acción se completa, no a un cambio de situación. Es una partícula aspectual: el chino no tiene tiempos verbales como el pretérito del español, y la época (pasado, futuro) la dan el contexto y las palabras de tiempo.",
+    "El ejemplo de contraste muestra la negación: 我没吃饭. Para decir que una acción terminada no ocurrió, usa 没 y quita 了 (no se dice 没吃了饭). 不 sirve para los hábitos o el futuro, no para una acción pasada terminada."
+   ],
+   "examples": [
+    {
+     "id": "hsk1-le-completed-1",
+     "translation": "Me comí dos manzanas."
+    },
+    {
+     "id": "hsk1-le-completed-2",
+     "translation": "Escribió un carácter."
+    },
+    {
+     "id": "hsk1-le-completed-3",
+     "translation": "Nos tomamos una taza de té."
+    },
+    {
+     "id": "hsk1-le-completed-4",
+     "translation": "Mi hermana menor se puso ropa nueva."
+    },
+    {
+     "id": "hsk1-le-completed-5",
+     "translation": "No he comido."
+    }
+   ]
+  },
+  {
+   "id": "hsk1-le-change",
+   "title": "Aspecto de cambio: 了2",
+   "summary": "了2 al final de la oración indica una situación nueva o un cambio: ahora es así.",
+   "pattern": [
+    "afirmación + 了2。",
+    "不 … + 了2 («ya no»)"
+   ],
+   "body": [
+    "了2 (le) al final de una oración indica una situación nueva o un cambio: 天冷了 («ya hace frío»), 我会说汉语了 («ya sé hablar chino»), 他不去学校了 («ya no va al colegio»). Se refiere a la situación actual, no a una acción concreta terminada. A menudo el español lo expresa con «ya» o «ya no».",
+    "El ejemplo de contraste usa 了1 justo detrás del verbo (我买了一个苹果), que indica una acción terminada. 了1 sigue al verbo e indica que la acción se completó; 了2 cierra la oración e indica un cambio. Pueden aparecer juntos, pero tienen funciones distintas."
+   ],
+   "examples": [
+    {
+     "id": "hsk1-le-change-1",
+     "translation": "Ya hace frío."
+    },
+    {
+     "id": "hsk1-le-change-2",
+     "translation": "Ya sé hablar chino."
+    },
+    {
+     "id": "hsk1-le-change-3",
+     "translation": "Ya no va al colegio."
+    },
+    {
+     "id": "hsk1-le-change-4",
+     "translation": "Ya son las doce."
+    },
+    {
+     "id": "hsk1-le-change-5",
+     "translation": "Compré una manzana."
+    }
+   ]
+  },
+  {
+   "id": "hsk1-progressive",
+   "title": "Aspecto progresivo: 在/正在…呢",
+   "summary": "在/正在 delante del verbo, o 呢 al final, indican una acción en curso.",
+   "pattern": [
+    "sujeto + 在 / 正在 + verbo",
+    "sujeto + verbo + 呢",
+    "sujeto + 在 + verbo + 呢"
+   ],
+   "body": [
+    "El aspecto progresivo indica una acción en curso, como «estar + gerundio» en español: 在 / 正在 delante del verbo (我在看书, 爸爸正在打电话), 呢 al final (他吃饭呢) o los dos a la vez (妹妹在睡觉呢).",
+    "El ejemplo de contraste usa 了1 (我吃了两个包子), que indica una acción terminada. El progresivo dice que la acción está ocurriendo ahora; 了 dice que ha terminado. Marcan aspectos distintos y no se usan con el mismo sentido."
+   ],
+   "examples": [
+    {
+     "id": "hsk1-progressive-1",
+     "translation": "Estoy leyendo."
+    },
+    {
+     "id": "hsk1-progressive-2",
+     "translation": "Papá está hablando por teléfono."
+    },
+    {
+     "id": "hsk1-progressive-3",
+     "translation": "Está comiendo."
+    },
+    {
+     "id": "hsk1-progressive-4",
+     "translation": "Mi hermana menor está durmiendo."
+    },
+    {
+     "id": "hsk1-progressive-5",
+     "translation": "Me comí dos baozi."
+    }
+   ]
+  },
+  {
+   "id": "hsk1-number-expressions",
+   "title": "Expresiones numéricas: dinero y ordinales",
+   "summary": "El dinero se dice con número + 块 (oral) o 元 (formal); los ordinales son 第 + número.",
+   "pattern": [
+    "número + 块 / 元",
+    "第 + número"
+   ],
+   "body": [
+    "Dinero: número + 块 (kuài, oral) o 元 (yuán, formal): 二十块, 一千元. Ordinales: 第 + número: 第一 («primero»), 第二 («segundo»). 第 indica un orden, no una cantidad.",
+    "El ejemplo de contraste usa 两 delante de un clasificador (我有两个哥哥). Delante de un clasificador, «dos» es 两, no 二; 第 + número es un ordinal, mientras que el número solo cuenta."
+   ],
+   "examples": [
+    {
+     "id": "hsk1-number-expressions-1",
+     "translation": "Este libro cuesta veinte yuanes."
+    },
+    {
+     "id": "hsk1-number-expressions-2",
+     "translation": "Este teléfono móvil cuesta mil yuanes."
+    },
+    {
+     "id": "hsk1-number-expressions-3",
+     "translation": "Hoy es mi primer día de trabajo."
+    },
+    {
+     "id": "hsk1-number-expressions-4",
+     "translation": "Una taza de té cuesta diez yuanes."
+    },
+    {
+     "id": "hsk1-number-expressions-5",
+     "translation": "Tengo dos hermanos mayores."
+    }
+   ]
+  },
+  {
+   "id": "hsk1-time-expressions",
+   "title": "Expresiones de tiempo: fechas, días de la semana y hora",
+   "summary": "Las fechas van de año a día, los días de la semana son 星期 + número y la hora es número + 点 + 分.",
+   "pattern": [
+    "年 + 月 + 日 / 号",
+    "星期 + número",
+    "número + 点 + número + 分"
+   ],
+   "body": [
+    "Las fechas van de lo grande a lo pequeño, al revés que en español («5 de marzo de 2025»): 年 + 月 + 日 / 号 (2025年3月5号). Los días de la semana son 星期 + número (de 星期一, «lunes», a 星期六, «sábado»; 星期日 / 星期天, «domingo»). La hora es número + 点 + número + 分 (八点十分). 号 es oral y 日 es escrito.",
+    "El ejemplo de contraste usa 半 («media»): 现在两点半 («son las dos y media»). 半 indica la media hora; 分 indica los minutos. Los dos van detrás de 点."
+   ],
+   "examples": [
+    {
+     "id": "hsk1-time-expressions-1",
+     "translation": "¿Qué día de la semana es hoy?"
+    },
+    {
+     "id": "hsk1-time-expressions-2",
+     "translation": "Son las ocho y diez."
+    },
+    {
+     "id": "hsk1-time-expressions-3",
+     "translation": "El año que viene voy a China."
+    },
+    {
+     "id": "hsk1-time-expressions-4",
+     "translation": "Él tiene clase por la mañana."
+    },
+    {
+     "id": "hsk1-time-expressions-5",
+     "translation": "Son las dos y media."
+    }
+   ]
+  }
+ ]
+}
