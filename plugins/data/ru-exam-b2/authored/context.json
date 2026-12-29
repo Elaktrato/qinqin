@@ -1,0 +1,2018 @@
+[
+	{
+		"id": "b2-context-0001",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Мне нужен ваш （　　）: какой телефон лучше купить для мамы?",
+		"choices": [
+			"совет",
+			"повод",
+			"случай"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "“совет” means advice: the speaker asks which phone to buy. “повод” (an occasion) and “случай” (a case) make no sense here.",
+			"de": "„совет“ heißt „Rat“: Die Person fragt, welches Handy sie kaufen soll. „повод“ (Anlass) und „случай“ (Fall) passen nicht."
+		},
+		"tests": {
+			"word": {
+				"form": "совет"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0002",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Дина （　　） ключи от квартиры где-то в парке и теперь ждёт мужа у подъезда.",
+		"choices": [
+			"забрала",
+			"заметила",
+			"потеряла"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "She lost the keys somewhere in the park, so she has to wait: “потеряла”. “забрала” (took away) does not explain the waiting.",
+			"de": "Sie hat die Schlüssel irgendwo im Park verloren und muss warten: „потеряла“. „забрала“ (abgeholt) erklärt das Warten nicht."
+		},
+		"tests": {
+			"word": {
+				"form": "потерять"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0003",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Перед началом курса все студенты пишут тест, чтобы определить свой （　　） языка.",
+		"choices": [
+			"уровень",
+			"характер",
+			"порядок"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "A placement test shows one's language level: “уровень”. “характер” is a person's character, “порядок” an order or sequence.",
+			"de": "Ein Einstufungstest zeigt das Sprachniveau: „уровень“. „характер“ ist der Charakter eines Menschen, „порядок“ eine Ordnung oder Reihenfolge."
+		},
+		"tests": {
+			"word": {
+				"form": "уровень"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0004",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Открытие нового бассейна стало главным （　　） года для нашего маленького города.",
+		"choices": [
+			"мнением",
+			"событием",
+			"способом"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "The opening of a pool is an event: “событием” (событие). “мнением” (opinion) and “способом” (way) do not fit.",
+			"de": "Die Eröffnung eines Schwimmbads ist ein Ereignis: „событием“ (событие). „мнением“ (Meinung) und „способом“ (Weise) passen nicht."
+		},
+		"tests": {
+			"word": {
+				"form": "событие"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0005",
+		"section": "vocab",
+		"type": "context",
+		"stem": "У Вартана ещё есть （　　）, что поезд задержится и он успеет на него.",
+		"choices": [
+			"тревога",
+			"надежда",
+			"ошибка"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "He still hopes the train will be late so he can catch it: “надежда” (hope). “тревога” (worry) does not fit a wish.",
+			"de": "Er hofft noch, dass der Zug Verspätung hat: „надежда“ (Hoffnung). „тревога“ (Sorge) passt nicht zu einem Wunsch."
+		},
+		"tests": {
+			"word": {
+				"form": "надежда"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0006",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Тагир отвечал на вопросы комиссии （　　） голосом: он знал тему лучше всех.",
+		"choices": [
+			"уверенным",
+			"виноватым",
+			"нервным"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "He knew the topic best, so he answered in a confident voice: “уверенным”. A guilty or nervous voice contradicts that.",
+			"de": "Er kannte das Thema am besten, also antwortete er mit sicherer Stimme: „уверенным“. Eine schuldbewusste oder nervöse Stimme widerspricht dem."
+		},
+		"tests": {
+			"word": {
+				"form": "уверенный"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0007",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Мы собирались на пляж, но （　　） пошёл сильный дождь.",
+		"choices": [
+			"аккуратно",
+			"неожиданно",
+			"вежливо"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "The rain started unexpectedly: “неожиданно”. Rain cannot start “аккуратно” (neatly) or “вежливо” (politely).",
+			"de": "Der Regen begann unerwartet: „неожиданно“. Regen kann nicht „аккуратно“ (ordentlich) oder „вежливо“ (höflich) beginnen."
+		},
+		"tests": {
+			"word": {
+				"form": "неожиданно"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0008",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Этот свитер слишком （　　）, в нём будет холодно в горах.",
+		"choices": [
+			"тонкий",
+			"толстый",
+			"тяжёлый"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "A thin sweater is too cold for the mountains: “тонкий”. A thick or heavy one would be warm.",
+			"de": "Ein dünner Pullover ist für die Berge zu kalt: „тонкий“. Ein dicker oder schwerer wäre warm."
+		},
+		"tests": {
+			"word": {
+				"form": "тонкий"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0009",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Лейла （　　） попробовала суши в Казани, и с тех пор это её любимое блюдо.",
+		"choices": [
+			"обратно",
+			"впервые",
+			"навсегда"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "She tried sushi for the first time in Kazan: “впервые”. “обратно” (back) and “навсегда” (forever) do not fit.",
+			"de": "Sie hat Sushi zum ersten Mal in Kasan probiert: „впервые“. „обратно“ (zurück) und „навсегда“ (für immer) passen nicht."
+		},
+		"tests": {
+			"word": {
+				"form": "впервые"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0010",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Из пекарни на углу по утрам идёт чудесный （　　） свежего хлеба.",
+		"choices": [
+			"звук",
+			"запах",
+			"вкус"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Fresh bread has a smell that comes out of a bakery: “запах”. A taste (“вкус”) cannot come out of a shop.",
+			"de": "Frisches Brot hat einen Geruch, der aus der Bäckerei kommt: „запах“. Ein Geschmack („вкус“) kommt nicht aus einem Laden."
+		},
+		"tests": {
+			"word": {
+				"form": "запах"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0011",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Организаторам нужно знать точное （　　） гостей, чтобы заказать столы.",
+		"choices": [
+			"количество",
+			"название",
+			"значение"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "To order tables you need the exact number of guests: “количество”. “название” is a name, “значение” a meaning.",
+			"de": "Für die Tische braucht man die genaue Anzahl der Gäste: „количество“. „название“ ist ein Name, „значение“ eine Bedeutung."
+		},
+		"tests": {
+			"word": {
+				"form": "количество"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0012",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Дедушка любит читать газету в старом мягком （　　） у окна.",
+		"choices": [
+			"ящике",
+			"зеркале",
+			"кресле"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "One reads sitting in a soft armchair: “кресле” (кресло). One cannot sit in a box or a mirror.",
+			"de": "Man liest in einem weichen Sessel: „кресле“ (кресло). In einer Kiste oder einem Spiegel sitzt man nicht."
+		},
+		"tests": {
+			"word": {
+				"form": "кресло"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0013",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Это （　　） решение, поэтому Рустам хочет сначала поговорить с семьёй.",
+		"choices": [
+			"серьёзное",
+			"смешное",
+			"лишнее"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "He wants to talk to his family first because the decision is serious: “серьёзное”. A funny or unnecessary decision would not need that.",
+			"de": "Er will zuerst mit der Familie sprechen, weil die Entscheidung ernst ist: „серьёзное“. Eine lustige oder überflüssige Entscheidung bräuchte das nicht."
+		},
+		"tests": {
+			"word": {
+				"form": "серьёзный"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0014",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Мы не （　　） такой хорошей погоды в ноябре и взяли с собой только зонты.",
+		"choices": [
+			"ожидали",
+			"просили",
+			"обещали"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "They had only umbrellas because they did not expect good weather: “ожидали”. “просили” (asked for) and “обещали” (promised) do not explain the umbrellas.",
+			"de": "Sie hatten nur Schirme dabei, weil sie kein gutes Wetter erwartet hatten: „ожидали“. „просили“ (baten) und „обещали“ (versprachen) erklären das nicht."
+		},
+		"tests": {
+			"word": {
+				"form": "ожидать"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0015",
+		"section": "vocab",
+		"type": "context",
+		"stem": "У Миланы большой （　　） работы с детьми: она пять лет была вожатой в лагере.",
+		"choices": [
+			"рост",
+			"вес",
+			"опыт"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Five years as a camp leader give experience: “опыт”. “рост” (height) and “вес” (weight) do not go with “работы с детьми”.",
+			"de": "Fünf Jahre als Betreuerin im Ferienlager bringen Erfahrung: „опыт“. „рост“ (Größe) und „вес“ (Gewicht) passen nicht zu „работы с детьми“."
+		},
+		"tests": {
+			"word": {
+				"form": "опыт"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0016",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Каждый участник собрания может высказать своё （　　） о новом проекте.",
+		"choices": [
+			"звание",
+			"мнение",
+			"название"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "At a meeting one gives one's opinion: “высказать мнение”. “звание” is a rank, “название” a name.",
+			"de": "In einer Versammlung äußert man seine Meinung: „высказать мнение“. „звание“ ist ein Titel, „название“ ein Name."
+		},
+		"tests": {
+			"word": {
+				"form": "мнение"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0017",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Для этого торта можно （　　） любые ягоды — и свежие, и замороженные.",
+		"choices": [
+			"объявить",
+			"использовать",
+			"заметить"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Any berries can be used for the cake: “использовать”. One does not “объявить” (announce) or “заметить” (notice) berries for a cake.",
+			"de": "Für den Kuchen kann man beliebige Beeren verwenden: „использовать“. „объявить“ (ankündigen) und „заметить“ (bemerken) passen nicht."
+		},
+		"tests": {
+			"word": {
+				"form": "использовать"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0018",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Озеро здесь очень （　　）, поэтому детям нельзя заходить далеко.",
+		"choices": [
+			"мелкое",
+			"глубокое",
+			"тёплое"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Children must not go far because the lake is deep: “глубокое”. A shallow (“мелкое”) or warm lake would not be a reason.",
+			"de": "Kinder dürfen nicht weit hinein, weil der See tief ist: „глубокое“. Ein flacher („мелкое“) oder warmer See wäre kein Grund."
+		},
+		"tests": {
+			"word": {
+				"form": "глубокий"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0019",
+		"section": "vocab",
+		"type": "context",
+		"stem": "После долгой зимы у меня такое сильное （　　） поехать на море, что я уже смотрю билеты.",
+		"choices": [
+			"право",
+			"время",
+			"желание"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "A strong wish to go to the sea: “сильное желание”. One does not say “сильное право” or “сильное время”.",
+			"de": "Ein starker Wunsch, ans Meer zu fahren: „сильное желание“. „сильное право“ oder „сильное время“ sagt man nicht."
+		},
+		"tests": {
+			"word": {
+				"form": "желание"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0020",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Врач сказал, что эта （　　） не опасна, но лечить её нужно сразу.",
+		"choices": [
+			"посуда",
+			"болезнь",
+			"погода"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "A doctor treats an illness: “болезнь”. Dishes (“посуда”) and weather (“погода”) are not treated.",
+			"de": "Ein Arzt behandelt eine Krankheit: „болезнь“. Geschirr („посуда“) und Wetter („погода“) behandelt man nicht."
+		},
+		"tests": {
+			"word": {
+				"form": "болезнь"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0021",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Наш （　　） по лестничной площадке всегда помогает нам донести тяжёлые сумки.",
+		"choices": [
+			"продавец",
+			"начальник",
+			"сосед"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "The person on the same landing is a neighbour: “сосед по лестничной площадке”. A seller or boss is not “по площадке”.",
+			"de": "Wer auf demselben Treppenabsatz wohnt, ist ein Nachbar: „сосед по лестничной площадке“. Ein Verkäufer oder Chef passt nicht."
+		},
+		"tests": {
+			"word": {
+				"form": "сосед"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0022",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ребята, не надо （　　） во время фильма — вы мешаете другим зрителям.",
+		"choices": [
+			"молчать",
+			"разговаривать",
+			"смотреть"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Talking during a film disturbs others: “разговаривать”. Being silent or watching disturbs nobody.",
+			"de": "Reden während des Films stört andere: „разговаривать“. Schweigen oder Zuschauen stört niemanden."
+		},
+		"tests": {
+			"word": {
+				"form": "разговаривать"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0023",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Хозяйка квартиры （　　） нам держать дома собаку, если она не будет шуметь.",
+		"choices": [
+			"позволила",
+			"помешала",
+			"приказала"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "The landlady allowed a dog on one condition: “позволила”. The condition “если она не будет шуметь” makes no sense with “помешала” (prevented) or “приказала” (ordered).",
+			"de": "Die Vermieterin erlaubte einen Hund unter einer Bedingung: „позволила“. Mit „помешала“ (hinderte) oder „приказала“ (befahl) passt die Bedingung nicht."
+		},
+		"tests": {
+			"word": {
+				"form": "позволить"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0024",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Убирая комнату, Ильдар （　　） под диваном свои старые часы, которые давно искал.",
+		"choices": [
+			"обнаружил",
+			"потерял",
+			"спрятал"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "He had long been looking for the watch and found it under the sofa: “обнаружил”. He could not lose or hide something he was looking for.",
+			"de": "Er hatte die Uhr lange gesucht und fand sie unter dem Sofa: „обнаружил“. Was man sucht, kann man nicht gerade verlieren oder verstecken."
+		},
+		"tests": {
+			"word": {
+				"form": "обнаружить"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0025",
+		"section": "vocab",
+		"type": "context",
+		"stem": "В этом магазине （　　） на овощи ниже, чем на рынке.",
+		"choices": [
+			"сроки",
+			"цены",
+			"размеры"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Vegetables can be cheaper in one shop: “цены” (prices) are lower. “сроки” (deadlines) and “размеры” (sizes) are not “на овощи”.",
+			"de": "Gemüse kann in einem Laden billiger sein: „цены“ (Preise) sind niedriger. „сроки“ (Fristen) und „размеры“ (Größen) passen nicht."
+		},
+		"tests": {
+			"word": {
+				"form": "цена"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0026",
+		"section": "vocab",
+		"type": "context",
+		"stem": "В новом костюме Артур （　　） как настоящий бизнесмен.",
+		"choices": [
+			"пах",
+			"выглядел",
+			"спешил"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "In a new suit he looked like a real businessman: “выглядел”. A suit says nothing about smell or hurry.",
+			"de": "Im neuen Anzug sah er aus wie ein echter Geschäftsmann: „выглядел“. Ein Anzug sagt nichts über Geruch oder Eile."
+		},
+		"tests": {
+			"word": {
+				"form": "выглядеть"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0027",
+		"section": "vocab",
+		"type": "context",
+		"stem": "У меня нет （　　） денег, можно я заплачу картой?",
+		"choices": [
+			"мелких",
+			"острых",
+			"мягких"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "“мелкие деньги” is small change, so the speaker pays by card. Money is not “острые” (sharp) or “мягкие” (soft).",
+			"de": "„мелкие деньги“ ist Kleingeld, deshalb zahlt die Person mit Karte. Geld ist nicht „острые“ (scharf) oder „мягкие“ (weich)."
+		},
+		"tests": {
+			"word": {
+				"form": "мелкий"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0028",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Хорошая оценка за экзамен — отличный （　　） испечь торт.",
+		"choices": [
+			"повод",
+			"вывод",
+			"приём"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "A good mark is a reason to celebrate: “повод” (occasion, reason). “вывод” is a conclusion, “приём” a reception.",
+			"de": "Eine gute Note ist ein Anlass zum Feiern: „повод“ (Anlass). „вывод“ ist eine Schlussfolgerung, „приём“ ein Empfang."
+		},
+		"tests": {
+			"word": {
+				"form": "повод"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0029",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Во время грозы у нас протекла （　　）, и вода капала прямо на кровать.",
+		"choices": [
+			"крыша",
+			"лестница",
+			"дверь"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Water dripping onto the bed comes through a leaking roof: “крыша”. A staircase or door does not drip onto a bed.",
+			"de": "Wasser, das aufs Bett tropft, kommt durch ein undichtes Dach: „крыша“. Eine Treppe oder Tür tropft nicht aufs Bett."
+		},
+		"tests": {
+			"word": {
+				"form": "крыша"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0030",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Извините, я не расслышал, не могли бы вы （　　） номер ещё раз?",
+		"choices": [
+			"забыть",
+			"продать",
+			"повторить"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "If you did not hear, you ask someone to repeat: “повторить”. “забыть” (forget) and “продать” (sell) make no sense.",
+			"de": "Wenn man etwas nicht verstanden hat, bittet man um Wiederholung: „повторить“. „забыть“ (vergessen) und „продать“ (verkaufen) passen nicht."
+		},
+		"tests": {
+			"word": {
+				"form": "повторить"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0031",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Виолетта с （　　） согласилась поехать с нами на дачу в субботу.",
+		"choices": [
+			"удовольствием",
+			"успехом",
+			"результатом"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "“с удовольствием” means gladly. “с успехом” (successfully) and “с результатом” (with a result) do not describe agreeing to a trip.",
+			"de": "„с удовольствием“ heißt „gern“. „с успехом“ (erfolgreich) und „с результатом“ (mit einem Ergebnis) beschreiben keine Zustimmung zu einem Ausflug."
+		},
+		"tests": {
+			"word": {
+				"form": "удовольствие"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0032",
+		"section": "vocab",
+		"type": "context",
+		"stem": "В каком （　　） дети обычно начинают ходить?",
+		"choices": [
+			"весе",
+			"возрасте",
+			"росте"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "The question is at what age children start walking: “в каком возрасте”. Weight and height do not fit “в каком … начинают”.",
+			"de": "Gefragt wird, in welchem Alter Kinder laufen lernen: „в каком возрасте“. Gewicht und Körpergröße passen nicht."
+		},
+		"tests": {
+			"word": {
+				"form": "возраст"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0033",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Учитель говорит, что Самвел очень （　　） мальчик и легко решает трудные задачи.",
+		"choices": [
+			"бледный",
+			"способный",
+			"глупый"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "A boy who easily solves hard problems is gifted: “способный”. “глупый” (stupid) contradicts this, “бледный” (pale) is unrelated.",
+			"de": "Ein Junge, der schwere Aufgaben leicht löst, ist begabt: „способный“. „глупый“ (dumm) widerspricht dem, „бледный“ (blass) hat nichts damit zu tun."
+		},
+		"tests": {
+			"word": {
+				"form": "способный"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0034",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Лифт не работал, и нам пришлось подниматься на девятый этаж по （　　）.",
+		"choices": [
+			"дороге",
+			"крыше",
+			"лестнице"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Without a lift you go up by the stairs: “по лестнице”. One does not climb to the ninth floor along a road or a roof.",
+			"de": "Ohne Aufzug geht man die Treppe hoch: „по лестнице“. Über eine Straße oder ein Dach kommt man nicht in den neunten Stock."
+		},
+		"tests": {
+			"word": {
+				"form": "лестница"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0035",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Пол только что вымыли, ходите （　　）, он скользкий.",
+		"choices": [
+			"громко",
+			"осторожно",
+			"быстро"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "On a slippery floor you walk carefully: “осторожно”. Walking fast would be dangerous.",
+			"de": "Auf einem rutschigen Boden geht man vorsichtig: „осторожно“. Schnell gehen wäre gefährlich."
+		},
+		"tests": {
+			"word": {
+				"form": "осторожно"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0036",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Наша главная （　　） на сегодня — закончить ремонт в детской.",
+		"choices": [
+			"причина",
+			"задача",
+			"ошибка"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Finishing the renovation is today's main task: “задача”. “причина” (reason) and “ошибка” (mistake) do not fit.",
+			"de": "Die Renovierung fertig zu machen ist die Hauptaufgabe des Tages: „задача“. „причина“ (Grund) und „ошибка“ (Fehler) passen nicht."
+		},
+		"tests": {
+			"word": {
+				"form": "задача"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0037",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Будь внимателен, этот нож очень （　　）.",
+		"choices": [
+			"острый",
+			"мягкий",
+			"круглый"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "You must be careful because the knife is sharp: “острый”. A soft or round knife is no danger.",
+			"de": "Man muss aufpassen, weil das Messer scharf ist: „острый“. Ein weiches oder rundes Messer ist nicht gefährlich."
+		},
+		"tests": {
+			"word": {
+				"form": "острый"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0038",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Я забыла （　　） этой улицы, но помню, что там есть большая аптека.",
+		"choices": [
+			"название",
+			"начало",
+			"звание"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "A street has a name: “название”. “звание” is a rank, and one does not forget the “начало” (beginning) of a street.",
+			"de": "Eine Straße hat einen Namen: „название“. „звание“ ist ein Titel, und den „Anfang“ („начало“) einer Straße vergisst man nicht."
+		},
+		"tests": {
+			"word": {
+				"form": "название"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0039",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Сначала мне было трудно вставать в шесть, но через месяц я （　　）.",
+		"choices": [
+			"опоздал",
+			"обиделся",
+			"привык"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "After a month it became normal: “привык” (got used to it). “опоздал” (was late) and “обиделся” (was offended) do not answer “но”.",
+			"de": "Nach einem Monat war es normal: „привык“ (gewöhnte mich daran). „опоздал“ (kam zu spät) und „обиделся“ (war beleidigt) passen nicht zu „но“."
+		},
+		"tests": {
+			"word": {
+				"form": "привыкнуть"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0040",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Музыка соседей （　　） мне заниматься, поэтому я ухожу в библиотеку.",
+		"choices": [
+			"мешает",
+			"помогает",
+			"позволяет"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "The music disturbs studying, so the speaker leaves: “мешает”. If it helped or allowed studying, there would be no reason to go.",
+			"de": "Die Musik stört beim Lernen, deshalb geht die Person weg: „мешает“. Wenn sie helfen würde, gäbe es keinen Grund zu gehen."
+		},
+		"tests": {
+			"word": {
+				"form": "мешать"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0041",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Не садись на скамейку, она ещё не （　　） после дождя.",
+		"choices": [
+			"мокрая",
+			"сухая",
+			"новая"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "After the rain the bench is not dry yet: “сухая”. “ещё не мокрая” would mean it is dry, so one could sit.",
+			"de": "Nach dem Regen ist die Bank noch nicht trocken: „сухая“. „ещё не мокрая“ hieße, sie ist trocken."
+		},
+		"tests": {
+			"word": {
+				"form": "сухой"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0042",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Папа （　　） сводить сына в зоопарк, если тот закончит год без троек.",
+		"choices": [
+			"устал",
+			"привык",
+			"обещал"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "A condition with “если” goes with a promise: “обещал”. “устал” (was tired) and “привык” (got used) do not fit a condition.",
+			"de": "Eine Bedingung mit „если“ passt zu einem Versprechen: „обещал“. „устал“ (war müde) und „привык“ (gewöhnte sich) passen nicht."
+		},
+		"tests": {
+			"word": {
+				"form": "обещать"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0043",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Перед выходом из дома Зарина всегда смотрит в （　　）, чтобы поправить причёску.",
+		"choices": [
+			"меню",
+			"окно",
+			"зеркало"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "To fix your hair you look in the mirror: “зеркало”. A window or a menu does not show your hair.",
+			"de": "Um die Frisur zu richten, schaut man in den Spiegel: „зеркало“. Ein Fenster oder eine Speisekarte zeigt die Frisur nicht."
+		},
+		"tests": {
+			"word": {
+				"form": "зеркало"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0044",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Что это так вкусно （　　） на кухне? Ты печёшь пирог?",
+		"choices": [
+			"звучит",
+			"пахнет",
+			"выглядит"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Someone in another room can smell the pie: “пахнет”. “звучит” (sounds) does not fit food, and “выглядит” needs someone looking at it.",
+			"de": "Jemand im anderen Raum riecht den Kuchen: „пахнет“. „звучит“ (klingt) passt nicht zu Essen, „выглядит“ (sieht aus) braucht einen Blick darauf."
+		},
+		"tests": {
+			"word": {
+				"form": "пахнуть"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0045",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Купи, пожалуйста, （　　） хлеб, вчерашний уже совсем твёрдый.",
+		"choices": [
+			"сухой",
+			"свежий",
+			"старый"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Yesterday's bread is hard, so fresh bread is wanted: “свежий”. Dry or old bread is what they already have.",
+			"de": "Das Brot von gestern ist hart, also braucht man frisches: „свежий“. Trockenes oder altes Brot hat man schon."
+		},
+		"tests": {
+			"word": {
+				"form": "свежий"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0046",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Не ставь сумку на этот стул: он ещё （　　）, я только что его вымыла.",
+		"choices": [
+			"мокрый",
+			"громкий",
+			"круглый"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "A chair that was just washed is still wet: “мокрый”. “громкий” (loud) and “круглый” (round) give no reason not to put a bag on it.",
+			"de": "Ein gerade gewaschener Stuhl ist noch nass: „мокрый“. „громкий“ (laut) und „круглый“ (rund) sind kein Grund, keine Tasche daraufzustellen."
+		},
+		"tests": {
+			"word": {
+				"form": "мокрый"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0047",
+		"section": "vocab",
+		"type": "context",
+		"stem": "（　　） сдачи проекта — пятница, так что у нас ещё три дня.",
+		"choices": [
+			"Шаг",
+			"Счёт",
+			"Срок"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "“срок сдачи” is the deadline for handing in. “шаг” (step) and “счёт” (bill) do not fit.",
+			"de": "„срок сдачи“ ist die Abgabefrist. „шаг“ (Schritt) und „счёт“ (Rechnung) passen nicht."
+		},
+		"tests": {
+			"word": {
+				"form": "срок"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0048",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Мы выбрали отель на （　　） улице, подальше от баров и дискотек.",
+		"choices": [
+			"шумной",
+			"весёлой",
+			"спокойной"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Far from bars, the street is quiet: “спокойной”. A noisy or lively street is the opposite.",
+			"de": "Weit weg von Bars ist die Straße ruhig: „спокойной“. Eine laute oder lebhafte Straße wäre das Gegenteil."
+		},
+		"tests": {
+			"word": {
+				"form": "спокойный"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0049",
+		"section": "vocab",
+		"type": "context",
+		"stem": "На набережной сидел （　　） и рисовал портреты туристов.",
+		"choices": [
+			"писатель",
+			"водитель",
+			"художник"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Someone who paints portraits is an artist: “художник”. A writer or driver does not usually paint for tourists.",
+			"de": "Wer Porträts malt, ist ein Maler: „художник“. Ein Schriftsteller oder Fahrer malt nicht für Touristen."
+		},
+		"tests": {
+			"word": {
+				"form": "художник"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0050",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Можно мне ещё один （　　） пирога? Он очень вкусный.",
+		"choices": [
+			"кусок",
+			"стакан",
+			"край"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "You ask for a piece of pie: “кусок”. A pie does not come in a glass, and “край” is an edge.",
+			"de": "Man bittet um ein Stück Kuchen: „кусок“. Kuchen gibt es nicht im Glas, und „край“ ist ein Rand."
+		},
+		"tests": {
+			"word": {
+				"form": "кусок"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0051",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Этот маленький город （　　） мне деревню, где я провёл детство.",
+		"choices": [
+			"показывает",
+			"обещает",
+			"напоминает"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "The town reminds the speaker of the village: “напоминает”. A town cannot show or promise a village.",
+			"de": "Die Stadt erinnert an das Dorf der Kindheit: „напоминает“. Eine Stadt kann kein Dorf zeigen oder versprechen."
+		},
+		"tests": {
+			"word": {
+				"form": "напоминать"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0052",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Только десять （　　） студентов нашего университета живут в общежитии.",
+		"choices": [
+			"часов",
+			"процентов",
+			"метров"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "A part of all the students is given in per cent: “процентов”. Hours and metres cannot count students.",
+			"de": "Einen Teil aller Studierenden gibt man in Prozent an: „процентов“. Stunden und Meter zählen keine Studierenden."
+		},
+		"tests": {
+			"word": {
+				"form": "процент"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0053",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Если в квартире запахло газом, （　　） откройте окна и позвоните в газовую службу.",
+		"choices": [
+			"немедленно",
+			"постепенно",
+			"редко"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "A smell of gas needs action at once: “немедленно”. Doing it gradually or rarely would be wrong.",
+			"de": "Bei Gasgeruch muss man sofort handeln: „немедленно“. Allmählich oder selten wäre falsch."
+		},
+		"tests": {
+			"word": {
+				"form": "немедленно"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0054",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Улица в старом центре такая （　　）, что две машины не могут разъехаться.",
+		"choices": [
+			"узкая",
+			"широкая",
+			"длинная"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Two cars cannot pass each other because the street is narrow: “узкая”. A wide street is the opposite, a long one is no reason.",
+			"de": "Zwei Autos kommen nicht aneinander vorbei, weil die Straße eng ist: „узкая“. Eine breite Straße ist das Gegenteil, eine lange kein Grund."
+		},
+		"tests": {
+			"word": {
+				"form": "узкий"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0055",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Дети （　　） новую игру и играли в неё весь вечер.",
+		"choices": [
+			"запретили",
+			"придумали",
+			"отменили"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "The children made up a new game and played it: “придумали”. They could not play a game they had banned or cancelled.",
+			"de": "Die Kinder haben sich ein neues Spiel ausgedacht: „придумали“. Ein verbotenes oder abgesagtes Spiel hätten sie nicht gespielt."
+		},
+		"tests": {
+			"word": {
+				"form": "придумать"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0056",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Олжас （　　） от второй чашки кофе, потому что плохо спит.",
+		"choices": [
+			"отличался",
+			"отказался",
+			"отдыхал"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Because he sleeps badly, he said no to a second cup: “отказался от”. “отличался” (differed) and “отдыхал” (rested) make no sense here.",
+			"de": "Weil er schlecht schläft, lehnte er eine zweite Tasse ab: „отказался от“. „отличался“ (unterschied sich) und „отдыхал“ (erholte sich) passen nicht."
+		},
+		"tests": {
+			"word": {
+				"form": "отказаться"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0057",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Самый быстрый （　　） добраться до аэропорта — это электричка.",
+		"choices": [
+			"повод",
+			"способ",
+			"случай"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "The fastest way to get to the airport: “способ”. “повод” (occasion) and “случай” (case) do not fit “самый быстрый”.",
+			"de": "Der schnellste Weg zum Flughafen: „способ“. „повод“ (Anlass) und „случай“ (Fall) passen nicht zu „самый быстрый“."
+		},
+		"tests": {
+			"word": {
+				"form": "способ"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0058",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Новый преподаватель произвёл на студентов хорошее （　　）.",
+		"choices": [
+			"ощущение",
+			"предложение",
+			"впечатление"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "The fixed phrase is “произвести впечатление”, to make an impression. One does not “produce” a feeling or an offer on someone.",
+			"de": "Die feste Wendung ist „произвести впечатление“, einen Eindruck machen. „ощущение“ (Gefühl) und „предложение“ (Angebot) passen nicht."
+		},
+		"tests": {
+			"word": {
+				"form": "впечатление"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0059",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Из-за （　　） на стройке за окном я не могу работать дома.",
+		"choices": [
+			"шума",
+			"мира",
+			"сна"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Noise from the building site stops the speaker working: “шума”. “мира” (peace) and “сна” (sleep) do not come from a building site.",
+			"de": "Der Lärm von der Baustelle stört bei der Arbeit: „шума“. „мира“ (Frieden) und „сна“ (Schlaf) kommen nicht von einer Baustelle."
+		},
+		"tests": {
+			"word": {
+				"form": "шум"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0060",
+		"section": "vocab",
+		"type": "context",
+		"stem": "По субботам бабушка ходит на （　　） за свежими овощами и мёдом.",
+		"choices": [
+			"вокзал",
+			"рынок",
+			"завод"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Vegetables and honey are bought at the market: “рынок”. A station or factory does not sell them.",
+			"de": "Gemüse und Honig kauft man auf dem Markt: „рынок“. Ein Bahnhof oder eine Fabrik verkauft das nicht."
+		},
+		"tests": {
+			"word": {
+				"form": "рынок"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0061",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Спектакль школьного театра имел большой （　　）: зрители долго аплодировали.",
+		"choices": [
+			"вкус",
+			"выбор",
+			"успех"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Long applause shows a great success: “иметь успех”. “вкус” (taste) and “выбор” (choice) do not fit a play.",
+			"de": "Langer Applaus zeigt großen Erfolg: „иметь успех“. „вкус“ (Geschmack) und „выбор“ (Auswahl) passen nicht zu einem Theaterstück."
+		},
+		"tests": {
+			"word": {
+				"form": "успех"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0062",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Кассир извинился: он сделал （　　） и дал мне неправильную сдачу.",
+		"choices": [
+			"покупку",
+			"ошибку",
+			"уборку"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Wrong change is a mistake: “сделал ошибку”. A cashier does not apologise for a purchase or for cleaning.",
+			"de": "Falsches Wechselgeld ist ein Fehler: „сделал ошибку“. Für einen Kauf oder das Putzen entschuldigt man sich nicht."
+		},
+		"tests": {
+			"word": {
+				"form": "ошибка"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0063",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Тренер просит нас （　　） за питанием и ложиться спать до одиннадцати.",
+		"choices": [
+			"ухаживать",
+			"следить",
+			"гоняться"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "“следить за питанием” means to watch one's diet. One looks after people or plants (“ухаживать”), not food habits.",
+			"de": "„следить за питанием“ heißt „auf die Ernährung achten“. „ухаживать“ (pflegen) sagt man von Menschen oder Pflanzen."
+		},
+		"tests": {
+			"word": {
+				"form": "следить"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0064",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Невозможно （　　） готовить ужин и отвечать на рабочие письма.",
+		"choices": [
+			"строго",
+			"навсегда",
+			"одновременно"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Doing two things at the same time is impossible: “одновременно”. “строго” (strictly) and “навсегда” (forever) do not fit.",
+			"de": "Zwei Dinge gleichzeitig zu tun ist unmöglich: „одновременно“. „строго“ (streng) und „навсегда“ (für immer) passen nicht."
+		},
+		"tests": {
+			"word": {
+				"form": "одновременно"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0065",
+		"section": "vocab",
+		"type": "context",
+		"stem": "В этом доме когда-то жил （　　） композитор, и теперь здесь его музей.",
+		"choices": [
+			"знаменитый",
+			"незнакомый",
+			"случайный"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "A museum is made for a famous composer: “знаменитый”. An unknown or random one would not get a museum.",
+			"de": "Ein Museum bekommt ein berühmter Komponist: „знаменитый“. Ein unbekannter oder zufälliger nicht."
+		},
+		"tests": {
+			"word": {
+				"form": "знаменитый"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0066",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Все （　　） фирмы получили подарки к Новому году.",
+		"choices": [
+			"сотрудники",
+			"жители",
+			"зрители"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "People of a firm are its employees: “сотрудники”. A firm has no residents or audience.",
+			"de": "Die Leute einer Firma sind ihre Mitarbeiter: „сотрудники“. Eine Firma hat keine Bewohner oder Zuschauer."
+		},
+		"tests": {
+			"word": {
+				"form": "сотрудник"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0067",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Я не пью （　　） кофе вечером, иначе не могу уснуть.",
+		"choices": [
+			"крепкий",
+			"слабый",
+			"глубокий"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Strong coffee keeps you awake: “крепкий”. Weak coffee would not, and coffee is not “глубокий” (deep).",
+			"de": "Starker Kaffee hält wach: „крепкий“. Schwacher Kaffee nicht, und Kaffee ist nicht „глубокий“ (tief)."
+		},
+		"tests": {
+			"word": {
+				"form": "крепкий"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0068",
+		"section": "vocab",
+		"type": "context",
+		"stem": "В этом лесу растёт （　　） цветок, который можно найти только на Урале.",
+		"choices": [
+			"обычный",
+			"простой",
+			"редкий"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "A flower found only in the Urals is rare: “редкий”. “обычный” (common) contradicts “только на Урале”.",
+			"de": "Eine Blume, die es nur im Ural gibt, ist selten: „редкий“. „обычный“ (gewöhnlich) widerspricht „только на Урале“."
+		},
+		"tests": {
+			"word": {
+				"form": "редкий"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0069",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Котёнок такой （　　） и пушистый, его хочется всё время гладить.",
+		"choices": [
+			"острый",
+			"мягкий",
+			"твёрдый"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "A fluffy kitten you want to stroke is soft: “мягкий”. “острый” (sharp) and “твёрдый” (hard) do not fit.",
+			"de": "Ein flauschiges Kätzchen ist weich: „мягкий“. „острый“ (scharf) und „твёрдый“ (hart) passen nicht."
+		},
+		"tests": {
+			"word": {
+				"form": "мягкий"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0070",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Бабушка уже научилась （　　） смартфоном и даже звонит нам по видео.",
+		"choices": [
+			"интересоваться",
+			"пользоваться",
+			"заниматься"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "To use a smartphone is “пользоваться смартфоном”. One does not “learn to be interested” in it to make video calls.",
+			"de": "Ein Smartphone benutzen heißt „пользоваться смартфоном“. „интересоваться“ (sich interessieren) und „заниматься“ (sich beschäftigen) passen nicht."
+		},
+		"tests": {
+			"word": {
+				"form": "пользоваться"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0071",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ульяна так увлеклась книгой, что не （　　）, как пролетело время.",
+		"choices": [
+			"запомнила",
+			"заказала",
+			"заметила"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "“не заметила, как пролетело время”: she did not notice the time passing. “запомнила” (remembered) and “заказала” (ordered) do not fit.",
+			"de": "„не заметила, как пролетело время“: Sie merkte nicht, wie die Zeit verging. „запомнила“ (merkte sich) und „заказала“ (bestellte) passen nicht."
+		},
+		"tests": {
+			"word": {
+				"form": "заметить"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0072",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Не （　　）, ешь медленно — до отправления поезда ещё целый час.",
+		"choices": [
+			"прощайся",
+			"спеши",
+			"садись"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "There is still an hour, so there is no need to hurry: “не спеши”. “прощайся” (say goodbye) and “садись” (sit down) do not go with eating slowly.",
+			"de": "Es bleibt noch eine Stunde, also kein Grund zur Eile: „не спеши“. „прощайся“ (verabschiede dich) und „садись“ (setz dich) passen nicht."
+		},
+		"tests": {
+			"word": {
+				"form": "спешить"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0073",
+		"section": "vocab",
+		"type": "context",
+		"stem": "На работу в банк Ашоту нужно ходить в （　　） с галстуком.",
+		"choices": [
+			"шортах",
+			"костюме",
+			"куртке"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "A bank clerk wears a suit and tie: “в костюме”. Shorts or a jacket with a tie are not office dress.",
+			"de": "Ein Bankangestellter trägt Anzug und Krawatte: „в костюме“. Shorts oder eine Jacke mit Krawatte sind keine Bürokleidung."
+		},
+		"tests": {
+			"word": {
+				"form": "костюм"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0074",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Эти туфли мне малы, у вас есть такие же на （　　） больше?",
+		"choices": [
+			"вес",
+			"цвет",
+			"размер"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Shoes that are too small are changed for one size bigger: “на размер больше”. Weight and colour cannot be “one bigger”.",
+			"de": "Zu kleine Schuhe tauscht man eine Nummer größer: „на размер больше“. Gewicht und Farbe kann man nicht so steigern."
+		},
+		"tests": {
+			"word": {
+				"form": "размер"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0075",
+		"section": "vocab",
+		"type": "context",
+		"stem": "На выпускной родители решили （　　） для детей праздник на теплоходе.",
+		"choices": [
+			"устроить",
+			"доказать",
+			"запомнить"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "To organise a party is “устроить праздник”. One cannot prove (“доказать”) a party.",
+			"de": "Ein Fest veranstalten heißt „устроить праздник“. Ein Fest kann man nicht beweisen („доказать“)."
+		},
+		"tests": {
+			"word": {
+				"form": "устроить"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0076",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Извините, где здесь （　　） банкомат?",
+		"choices": [
+			"дальний",
+			"крайний",
+			"ближайший"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "You ask for the nearest cash machine: “ближайший”. Nobody asks for the farthest or the outermost one.",
+			"de": "Man fragt nach dem nächsten Geldautomaten: „ближайший“. Nach dem entferntesten fragt niemand."
+		},
+		"tests": {
+			"word": {
+				"form": "ближайший"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0077",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Новый язык лучше учить （　　）: каждый день по двадцать минут.",
+		"choices": [
+			"внезапно",
+			"вежливо",
+			"постепенно"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Twenty minutes every day means step by step: “постепенно”. “внезапно” (suddenly) and “вежливо” (politely) do not describe a way of learning.",
+			"de": "Jeden Tag zwanzig Minuten heißt Schritt für Schritt: „постепенно“. „внезапно“ (plötzlich) und „вежливо“ (höflich) beschreiben keine Lernweise."
+		},
+		"tests": {
+			"word": {
+				"form": "постепенно"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0078",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Прочитайте договор （　　） перед тем, как его подписать.",
+		"choices": [
+			"весело",
+			"громко",
+			"внимательно"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "A contract is read carefully before signing: “внимательно”. Reading it cheerfully or loudly is not the point.",
+			"de": "Einen Vertrag liest man vor der Unterschrift aufmerksam: „внимательно“. Fröhlich oder laut lesen ist nicht gemeint."
+		},
+		"tests": {
+			"word": {
+				"form": "внимательно"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0079",
+		"section": "vocab",
+		"type": "context",
+		"stem": "На этой дороге действует ограничение （　　）: не больше шестидесяти километров в час.",
+		"choices": [
+			"силы",
+			"глубины",
+			"скорости"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Kilometres per hour measure speed: “ограничение скорости” (speed limit). Strength and depth are not measured in km/h.",
+			"de": "Kilometer pro Stunde sind eine Geschwindigkeit: „ограничение скорости“ (Tempolimit). Kraft und Tiefe misst man nicht in km/h."
+		},
+		"tests": {
+			"word": {
+				"form": "скорость"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0080",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Задание оказалось слишком （　　）, и половина группы его не решила.",
+		"choices": [
+			"сложным",
+			"лёгким",
+			"простым"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Half the group could not solve it, so it was too difficult: “сложным”. Too easy or too simple contradicts this.",
+			"de": "Die Hälfte der Gruppe konnte es nicht lösen, also war es zu schwer: „сложным“. Zu leicht oder zu einfach widerspricht dem."
+		},
+		"tests": {
+			"word": {
+				"form": "сложный"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0081",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Мы （　　） встретили бывшую одноклассницу в аэропорту Самары.",
+		"choices": [
+			"заранее",
+			"строго",
+			"случайно"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Meeting an old classmate at an airport happens by chance: “случайно”. One cannot meet someone “заранее” (in advance) or “строго” (strictly).",
+			"de": "Eine alte Klassenkameradin am Flughafen trifft man zufällig: „случайно“. „заранее“ (im Voraus) und „строго“ (streng) passen nicht."
+		},
+		"tests": {
+			"word": {
+				"form": "случайно"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0082",
+		"section": "vocab",
+		"type": "context",
+		"stem": "У меня нет никаких （　　）, что наша команда выиграет.",
+		"choices": [
+			"желаний",
+			"причин",
+			"сомнений"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "“нет сомнений, что” means there is no doubt that. A clause with “что” does not follow “желаний” or “причин” here.",
+			"de": "„нет сомнений, что“ heißt „es gibt keinen Zweifel, dass“. „желаний“ (Wünsche) und „причин“ (Gründe) passen nicht zu diesem „что“-Satz."
+		},
+		"tests": {
+			"word": {
+				"form": "сомнение"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0083",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Сегодня солнечно, и у всех отличное （　　）.",
+		"choices": [
+			"настроение",
+			"предложение",
+			"мнение"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Sunny weather gives everyone a great mood: “настроение”. “предложение” (offer) and “мнение” (opinion) do not come from the sun.",
+			"de": "Sonnenschein macht allen gute Laune: „настроение“. „предложение“ (Angebot) und „мнение“ (Meinung) passen nicht."
+		},
+		"tests": {
+			"word": {
+				"form": "настроение"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0084",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Перед отъездом （　　）, пожалуйста, выключен ли газ.",
+		"choices": [
+			"покажи",
+			"проверь",
+			"пойми"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Before leaving you check whether the gas is off: “проверь”. “покажи” (show) and “пойми” (understand) are not what one does here.",
+			"de": "Vor der Abreise prüft man, ob das Gas aus ist: „проверь“. „покажи“ (zeig) und „пойми“ (versteh) passen nicht."
+		},
+		"tests": {
+			"word": {
+				"form": "проверить"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0085",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Это была просто （　　）, не обижайся на меня!",
+		"choices": [
+			"шутка",
+			"задача",
+			"цена"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "“Don't be offended, it was just a joke”: “шутка”. A task or a price is no reason to be offended.",
+			"de": "„Sei nicht beleidigt, es war nur ein Scherz“: „шутка“. Eine Aufgabe oder ein Preis passen nicht."
+		},
+		"tests": {
+			"word": {
+				"form": "шутка"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0086",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Есть два （　　）: поехать на поезде вечером или на автобусе утром.",
+		"choices": [
+			"вывода",
+			"повода",
+			"варианта"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Two possibilities are listed: “варианта” (options). “вывода” (conclusions) and “повода” (occasions) do not fit.",
+			"de": "Zwei Möglichkeiten werden genannt: „варианта“ (Varianten). „вывода“ (Schlüsse) und „повода“ (Anlässe) passen nicht."
+		},
+		"tests": {
+			"word": {
+				"form": "вариант"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0087",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Гид предупредил нас, что тропа вдоль обрыва （　　） и идти по ней надо медленно.",
+		"choices": [
+			"опасная",
+			"прямая",
+			"весёлая"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "A guide warns because the path is dangerous: “опасная”. A straight or cheerful path needs no warning.",
+			"de": "Der Führer warnt, weil der Weg gefährlich ist: „опасная“. Ein gerader oder lustiger Weg braucht keine Warnung."
+		},
+		"tests": {
+			"word": {
+				"form": "опасный"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0088",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Врач （　　） Гульнаре вставать с постели только через три дня.",
+		"choices": [
+			"помешал",
+			"разрешил",
+			"пожелал"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "The doctor allowed her to get up only after three days: “разрешил”. “помешал” (prevented) and “пожелал” (wished) do not go with “только через три дня”.",
+			"de": "Der Arzt erlaubte ihr erst nach drei Tagen aufzustehen: „разрешил“. „помешал“ (hinderte) und „пожелал“ (wünschte) passen nicht."
+		},
+		"tests": {
+			"word": {
+				"form": "разрешить"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0089",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Меня разбудил （　　） в дверь в семь утра.",
+		"choices": [
+			"крик",
+			"свет",
+			"звонок"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "“звонок в дверь” is the doorbell. A shout or light does not come “в дверь”.",
+			"de": "„звонок в дверь“ ist das Klingeln an der Tür. Ein Schrei oder Licht kommt nicht „в дверь“."
+		},
+		"tests": {
+			"word": {
+				"form": "звонок"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0090",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Маленькая Сабина （　　） стать космонавтом и полететь на Марс.",
+		"choices": [
+			"мечтает",
+			"забывает",
+			"устаёт"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "A child dreams of becoming an astronaut: “мечтает”. “забывает” (forgets) and “устаёт” (gets tired) make no sense.",
+			"de": "Ein Kind träumt davon, Astronautin zu werden: „мечтает“. „забывает“ (vergisst) und „устаёт“ (wird müde) passen nicht."
+		},
+		"tests": {
+			"word": {
+				"form": "мечтать"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0091",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Нам некуда （　　）: магазин работает до полуночи.",
+		"choices": [
+			"торопиться",
+			"оставаться",
+			"возвращаться"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "The shop is open late, so there is no need to hurry: “некуда торопиться”. The reason does not fit staying or returning.",
+			"de": "Der Laden hat lange offen, also muss man sich nicht beeilen: „некуда торопиться“. Bleiben oder Zurückkehren passt nicht dazu."
+		},
+		"tests": {
+			"word": {
+				"form": "торопиться"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0092",
+		"section": "vocab",
+		"type": "context",
+		"stem": "На озере мы спали в （　　）, а готовили еду на костре.",
+		"choices": [
+			"зеркале",
+			"колесе",
+			"палатке"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Campers by a lake sleep in a tent: “палатке”. Nobody sleeps in a mirror or a wheel.",
+			"de": "Am See schläft man im Zelt: „палатке“. In einem Spiegel oder Rad schläft niemand."
+		},
+		"tests": {
+			"word": {
+				"form": "палатка"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0093",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Соседи （　　） нас на ужин, чтобы отметить новоселье.",
+		"choices": [
+			"встретили",
+			"проверили",
+			"пригласили"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "To celebrate moving in, they invited the neighbours to dinner: “пригласили на ужин”. “встретили” (met) and “проверили” (checked) do not fit.",
+			"de": "Zur Einweihung luden sie zum Abendessen ein: „пригласили на ужин“. „встретили“ (trafen) und „проверили“ (prüften) passen nicht."
+		},
+		"tests": {
+			"word": {
+				"form": "пригласить"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0094",
+		"section": "vocab",
+		"type": "context",
+		"stem": "До деревни можно （　　） только на лодке: моста там нет.",
+		"choices": [
+			"дождаться",
+			"дотянуться",
+			"добраться"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "There is no bridge, so the village can only be reached by boat: “добраться”. “дождаться” (wait for) and “дотянуться” (reach with the hand) do not fit.",
+			"de": "Es gibt keine Brücke, deshalb erreicht man das Dorf nur mit dem Boot: „добраться“. „дождаться“ (abwarten) und „дотянуться“ (mit der Hand erreichen) passen nicht."
+		},
+		"tests": {
+			"word": {
+				"form": "добраться"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0095",
+		"section": "vocab",
+		"type": "context",
+		"stem": "На юбилей бабушки приехали все （　　） — даже из Владивостока.",
+		"choices": [
+			"жители",
+			"пассажиры",
+			"родственники"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "A grandmother's birthday brings the relatives: “родственники”. Residents and passengers are not family.",
+			"de": "Zum Geburtstag der Großmutter kommen die Verwandten: „родственники“. Bewohner und Fahrgäste sind keine Familie."
+		},
+		"tests": {
+			"word": {
+				"form": "родственник"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0096",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Этот фильм только для （　　）, детям до шестнадцати лет смотреть нельзя.",
+		"choices": [
+			"взрослых",
+			"младших",
+			"маленьких"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "If children may not watch, the film is for adults: “взрослых”. “младших” and “маленьких” mean younger or small ones.",
+			"de": "Wenn Kinder nicht zuschauen dürfen, ist der Film für Erwachsene: „взрослых“. „младших“ und „маленьких“ heißen jüngere oder kleine."
+		},
+		"tests": {
+			"word": {
+				"form": "взрослый"
+			}
+		}
+	}
+]

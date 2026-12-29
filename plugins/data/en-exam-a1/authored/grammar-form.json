@@ -1,0 +1,1922 @@
+[
+	{
+		"id": "a1-grammar-form-0001",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "My brother and I （　　） from Glasgow, but we live in Bristol now.",
+		"choices": [
+			"is",
+			"am",
+			"are"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "With “my brother and I” (= we), be is “are”.",
+			"de": "Zu „my brother and I“ (= we) gehört die Form „are“.",
+			"hr": "Uz „my brother and I“ (= we) ide oblik „are“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:a1-be"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0002",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "'Are you tired, Owen?' 'Yes, （　　）.'",
+		"choices": [
+			"I am",
+			"I is",
+			"I'm"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "In a short “yes” answer, be is not contracted: “Yes, I am.” (“Yes, I'm.” is wrong.)",
+			"de": "In einer kurzen Ja-Antwort wird be nicht zusammengezogen: „Yes, I am.“ („Yes, I'm.“ ist falsch.)",
+			"hr": "U kratkom potvrdnom odgovoru be se ne skraćuje: „Yes, I am.“ („Yes, I'm.“ je pogrešno.)"
+		},
+		"tests": {
+			"grammar": "en-grammar-de:a1-be"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0003",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Sorry, Mr Kowalski （　　） in the office today. He's at home.",
+		"choices": [
+			"not",
+			"aren't",
+			"isn't"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "He (Mr Kowalski) takes “is”, so the negative is “isn't”. “not” alone needs a verb before it.",
+			"de": "Zu he (Mr Kowalski) gehört „is“, verneint „isn't“. „not“ allein braucht ein Verb davor.",
+			"hr": "Uz he (Mr Kowalski) ide „is“, a niječno „isn't“. Sam „not“ treba glagol ispred sebe."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:a1-be"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0004",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "（　　） your children at school today?",
+		"choices": [
+			"Is",
+			"Do",
+			"Are"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "“Your children” is plural, so the question starts with “Are”. “Do” does not go with “at school” here: there is no main verb.",
+			"de": "„Your children“ ist Mehrzahl, daher beginnt die Frage mit „Are“. „Do“ passt nicht, denn es gibt kein Hauptverb.",
+			"hr": "„Your children“ je množina, pa pitanje počinje s „Are“. „Do“ ne odgovara jer nema glavnog glagola."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:a1-be"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0005",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "This is my friend Chidi. Do you know （　　）?",
+		"choices": [
+			"he",
+			"him",
+			"his"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "After a verb we use the object pronoun: “know him”. “he” is a subject, “his” needs a noun after it.",
+			"de": "Nach einem Verb steht das Objektpronomen: „know him“. „he“ ist Subjekt, „his“ braucht ein Nomen danach.",
+			"hr": "Iza glagola dolazi objektna zamjenica: „know him“. „he“ je subjekt, a „his“ traži imenicu iza sebe."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:a1-pronouns"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0006",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Our teacher gives （　　） a lot of homework every week.",
+		"choices": [
+			"our",
+			"we",
+			"us"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "After “gives” we need the object form “us”. “we” is a subject; “our” needs a noun.",
+			"de": "Nach „gives“ steht die Objektform „us“. „we“ ist Subjekt, „our“ braucht ein Nomen.",
+			"hr": "Iza „gives“ dolazi objektni oblik „us“. „we“ je subjekt, a „our“ traži imenicu."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:a1-pronouns"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0007",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Where's my phone? I can't find （　　）.",
+		"choices": [
+			"it",
+			"its",
+			"him"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "For a thing (the phone) we use “it” as the object: “find it”. “its” needs a noun after it.",
+			"de": "Für eine Sache (das Telefon) steht als Objekt „it“: „find it“. „its“ braucht ein Nomen danach.",
+			"hr": "Za stvar (telefon) kao objekt koristimo „it“: „find it“. „its“ traži imenicu iza sebe."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:a1-pronouns"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0008",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "My cousin Fiona works as （　　） actor in London.",
+		"choices": [
+			"a",
+			"any",
+			"an"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "“Actor” starts with a vowel sound, so we say “an actor”. “any” does not go with one person here.",
+			"de": "„Actor“ beginnt mit einem Vokallaut, daher „an actor“. „any“ passt hier nicht zu einer Person.",
+			"hr": "„Actor“ počinje samoglasnikom, pa kažemo „an actor“. „any“ ovdje ne ide uz jednu osobu."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:a1-a-an"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0009",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Our train is late. The next train is in （　　） hour.",
+		"choices": [
+			"a",
+			"any",
+			"an"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "The h in “hour” is silent, so the word starts with a vowel sound: “an hour”.",
+			"de": "Das h in „hour“ wird nicht gesprochen, das Wort beginnt mit einem Vokallaut: „an hour“.",
+			"hr": "Slovo h u „hour“ se ne izgovara, riječ počinje samoglasnikom: „an hour“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:a1-a-an"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0010",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Mrs Evans has got （　　） in her garden.",
+		"choices": [
+			"two cats",
+			"a cats",
+			"an cat"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "A plural noun has no “a” or “an”: “two cats”. “an” is only for a vowel sound, and “cat” starts with c.",
+			"de": "Vor der Mehrzahl steht kein „a“ oder „an“: „two cats“. „an“ steht nur vor einem Vokallaut.",
+			"hr": "Uz množinu ne ide „a“ ni „an“: „two cats“. „an“ dolazi samo ispred samoglasnika."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:a1-a-an"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0011",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "There's a new café in our street. （　　） café is open every day from 8 am.",
+		"choices": [
+			"An",
+			"The",
+			"Any"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "The café was named before, so now we both know it: “The café”.",
+			"de": "Das Café wurde schon genannt, beide kennen es jetzt: „The café“.",
+			"hr": "Kafić je već spomenut, pa ga oboje poznajemo: „The café“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:a1-the"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0012",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Can you pass me （　　） milk, please?",
+		"choices": [
+			"the",
+			"a",
+			"an"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "We both know which milk (the milk on the table), so we say “the milk”. “milk” is not used with “a” or “an”.",
+			"de": "Beide wissen, welche Milch gemeint ist: „the milk“. „milk“ steht nicht mit „a“ oder „an“.",
+			"hr": "Oboje znamo koje je mlijeko (ono na stolu): „the milk“. Uz „milk“ ne ide „a“ ni „an“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:a1-the"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0013",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Let's sit in （　　） kitchen. It's warmer there.",
+		"choices": [
+			"these",
+			"the",
+			"an"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "It is the kitchen in our home, so we both know it: “the kitchen”. “these” needs a plural noun.",
+			"de": "Gemeint ist die Küche im eigenen Haus, beide kennen sie: „the kitchen“. „these“ braucht die Mehrzahl.",
+			"hr": "Riječ je o kuhinji u našem domu, oboje je znamo: „the kitchen“. „these“ traži množinu."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:a1-the"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0014",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Mr and Mrs Okafor have got three （　　）.",
+		"choices": [
+			"childrens",
+			"childs",
+			"children"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "“Child” has an irregular plural: “children”. It never takes an -s.",
+			"de": "„Child“ hat eine unregelmäßige Mehrzahl: „children“, ohne -s.",
+			"hr": "„Child“ ima nepravilnu množinu: „children“, bez nastavka -s."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:a1-plurals"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0015",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "I need two big （　　） for my books.",
+		"choices": [
+			"boxes",
+			"boxies",
+			"boxs"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "After x the plural ending is -es: “boxes”.",
+			"de": "Nach x lautet die Mehrzahlendung -es: „boxes“.",
+			"hr": "Iza x nastavak za množinu je -es: „boxes“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:a1-plurals"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0016",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Brighton and Bath are beautiful （　　）.",
+		"choices": [
+			"citys",
+			"city",
+			"cities"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "After a consonant, y becomes -ies: “city”, “cities”. The plural is needed because there are two places.",
+			"de": "Nach einem Konsonanten wird y zu -ies: „city“, „cities“. Es sind zwei Orte, also Mehrzahl.",
+			"hr": "Iza suglasnika y prelazi u -ies: „city“, „cities“. Riječ je o dva mjesta, pa treba množina."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:a1-plurals"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0017",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Look at （　　） birds over there in the tree!",
+		"choices": [
+			"that",
+			"those",
+			"this"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "“Birds” is plural and far away (“over there”), so we say “those”. “this” and “that” go with one thing.",
+			"de": "„Birds“ ist Mehrzahl und weit weg („over there“), also „those“. „this“ und „that“ stehen bei einer Sache.",
+			"hr": "„Birds“ je množina i daleko („over there“), pa kažemo „those“. „this“ i „that“ idu uz jednu stvar."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:a1-this-that"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0018",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Hello, （　　） is Gareth. Can I speak to Megan, please?",
+		"choices": [
+			"these",
+			"this",
+			"here"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "On the phone we say who we are with “this is”: “Hello, this is Gareth.” (“Here is” is wrong.)",
+			"de": "Am Telefon stellt man sich mit „this is“ vor: „Hello, this is Gareth.“ („Here is“ ist falsch.)",
+			"hr": "Na telefonu se predstavljamo s „this is“: „Hello, this is Gareth.“ („Here is“ je pogrešno.)"
+		},
+		"tests": {
+			"grammar": "en-grammar-de:a1-this-that"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0019",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "I love （　　） shoes I'm wearing. They're new.",
+		"choices": [
+			"this",
+			"that",
+			"these"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "“Shoes” is plural and near (I am wearing them), so we say “these”.",
+			"de": "„Shoes“ ist Mehrzahl und nah (ich trage sie), also „these“.",
+			"hr": "„Shoes“ je množina i blizu (nosim ih), pa kažemo „these“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:a1-this-that"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0020",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Ravi and Anjali live in Leicester. （　　） house is near the station.",
+		"choices": [
+			"There",
+			"Their",
+			"They"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Before a noun we need a possessive word: “their house”. “They” is a subject, “There” is a place word.",
+			"de": "Vor einem Nomen steht ein Besitzwort: „their house“. „They“ ist Subjekt, „There“ bedeutet dort.",
+			"hr": "Ispred imenice dolazi posvojna riječ: „their house“. „They“ je subjekt, a „There“ znači tamo."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:a1-possessives"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0021",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "'Is this Lucy's bag?' 'Yes, it's （　　）.'",
+		"choices": [
+			"she",
+			"hers",
+			"her"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "With no noun after it, we use “hers”: “It's hers.” “her” needs a noun (“her bag”).",
+			"de": "Ohne Nomen danach steht „hers“: „It's hers.“ „her“ braucht ein Nomen („her bag“).",
+			"hr": "Bez imenice iza sebe koristimo „hers“: „It's hers.“ „her“ traži imenicu („her bag“)."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:a1-possessives"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0022",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "The cat is hungry. Where is （　　） food?",
+		"choices": [
+			"its",
+			"it's",
+			"it"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "“its” is the possessive word for a thing or animal: “its food”. “it's” means “it is”.",
+			"de": "„its“ ist das Besitzwort für eine Sache oder ein Tier: „its food“. „it's“ heißt „it is“.",
+			"hr": "„its“ je posvojna riječ za stvar ili životinju: „its food“. „it's“ znači „it is“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:a1-possessives"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0023",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "This is （　　） room. She's twelve.",
+		"choices": [
+			"my sisters",
+			"my sister",
+			"my sister's"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "To say whose room it is, we add 's to the person: “my sister's room”.",
+			"de": "Um zu sagen, wem das Zimmer gehört, hängt man 's an die Person: „my sister's room“.",
+			"hr": "Da kažemo čija je soba, osobi dodajemo 's: „my sister's room“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:a1-possessive-s"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0024",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "My mum and dad live in Bangor. We're having lunch at my （　　） house on Sunday.",
+		"choices": [
+			"parents'",
+			"parents",
+			"parent's"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Mum and dad are two parents. A plural ending in -s takes only an apostrophe: “my parents' house”.",
+			"de": "Mama und Papa sind zwei Eltern. Bei einer Mehrzahl auf -s steht nur ein Apostroph: „my parents' house“.",
+			"hr": "Mama i tata su dva roditelja. Množina na -s dobiva samo apostrof: „my parents' house“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:a1-possessive-s"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0025",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "'（　　） coat is this?' 'It's Tom's.'",
+		"choices": [
+			"Who",
+			"Whose",
+			"Who's"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "To ask who something belongs to, we say “Whose coat...?”. “Who's” means “who is”.",
+			"de": "Nach dem Besitzer fragt man mit „Whose coat...?“. „Who's“ heißt „who is“.",
+			"hr": "Za vlasnika pitamo s „Whose coat...?“. „Who's“ znači „who is“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:a1-possessive-s"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0026",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "There （　　） two supermarkets near my house.",
+		"choices": [
+			"are",
+			"is",
+			"be"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "“Two supermarkets” is plural, so we say “There are”.",
+			"de": "„Two supermarkets“ ist Mehrzahl, also „There are“.",
+			"hr": "„Two supermarkets“ je množina, pa kažemo „There are“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:a1-there-is"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0027",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Excuse me, （　　） a bank near here?",
+		"choices": [
+			"are there",
+			"is there",
+			"have there"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "“A bank” is singular, so the question is “Is there...?”. We never use “have” in this question.",
+			"de": "„A bank“ ist Einzahl, die Frage lautet „Is there...?“. „have“ steht in dieser Frage nie.",
+			"hr": "„A bank“ je jednina, pa pitanje glasi „Is there...?“. „have“ se u tom pitanju ne koristi."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:a1-there-is"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0028",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Sorry, there （　　） any milk at home. I can buy some.",
+		"choices": [
+			"not",
+			"isn't",
+			"aren't"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "“Milk” is uncountable and takes a singular verb: “there isn't any milk”.",
+			"de": "„Milk“ ist unzählbar und steht mit Einzahl: „there isn't any milk“.",
+			"hr": "„Milk“ je nebrojiva imenica i ide s jedninom: „there isn't any milk“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:a1-there-is"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0029",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Siobhan （　　） got two brothers and a sister.",
+		"choices": [
+			"has",
+			"is",
+			"have"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "With she (Siobhan) we say “has got”. “have got” goes with I, you, we and they.",
+			"de": "Bei she (Siobhan) heißt es „has got“. „have got“ steht bei I, you, we und they.",
+			"hr": "Uz she (Siobhan) kažemo „has got“. „have got“ ide uz I, you, we i they."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:a1-have-got"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0030",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "'Have you got a car?' 'No, I （　　）.'",
+		"choices": [
+			"am not",
+			"don't",
+			"haven't"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "A short answer to “Have you got...?” uses “have”: “No, I haven't.”",
+			"de": "Die Kurzantwort auf „Have you got...?“ bildet man mit „have“: „No, I haven't.“",
+			"hr": "Kratki odgovor na „Have you got...?“ tvori se s „have“: „No, I haven't.“"
+		},
+		"tests": {
+			"grammar": "en-grammar-de:a1-have-got"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0031",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "We （　　） a big breakfast every Sunday morning.",
+		"choices": [
+			"have got",
+			"has got",
+			"have"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "For eating a meal we say “have breakfast”, without “got”.",
+			"de": "Für eine Mahlzeit sagt man „have breakfast“, ohne „got“.",
+			"hr": "Za obrok kažemo „have breakfast“, bez „got“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:a1-have-got"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0032",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "My dad （　　） at a bank in Edinburgh.",
+		"choices": [
+			"works",
+			"working",
+			"work"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "With he (my dad) the present simple ends in -s: “he works”.",
+			"de": "Bei he (my dad) endet das Present Simple auf -s: „he works“.",
+			"hr": "Uz he (my dad) present simple završava na -s: „he works“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:a1-present-simple"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0033",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Aisha （　　） her grandmother every Saturday.",
+		"choices": [
+			"visit",
+			"visits",
+			"visites"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "With she (Aisha) we add -s: “visits”. There is no e before the s here.",
+			"de": "Bei she (Aisha) kommt -s dazu: „visits“, ohne e davor.",
+			"hr": "Uz she (Aisha) dodajemo -s: „visits“, bez e ispred."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:a1-present-simple"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0034",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Ben （　　） TV every evening after dinner.",
+		"choices": [
+			"watchs",
+			"watch",
+			"watches"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "After ch the ending for he/she/it is -es: “watches”.",
+			"de": "Nach ch lautet die Endung für he/she/it -es: „watches“.",
+			"hr": "Iza ch nastavak za he/she/it je -es: „watches“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:a1-present-simple"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0035",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Mei （　　） maths at Newcastle University.",
+		"choices": [
+			"study",
+			"studies",
+			"studys"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "After a consonant, y becomes -ies: “study”, “she studies”.",
+			"de": "Nach einem Konsonanten wird y zu -ies: „study“, „she studies“.",
+			"hr": "Iza suglasnika y prelazi u -ies: „study“, „she studies“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:a1-present-simple"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0036",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "（　　） your brother like football?",
+		"choices": [
+			"Do",
+			"Is",
+			"Does"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "With he (your brother) the question starts with “Does” + base form: “Does he like...?”.",
+			"de": "Bei he (your brother) beginnt die Frage mit „Does“ + Grundform: „Does he like...?“.",
+			"hr": "Uz he (your brother) pitanje počinje s „Does“ + osnovni oblik: „Does he like...?“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:a1-present-simple-questions"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0037",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "My grandparents （　　） have a computer.",
+		"choices": [
+			"don't",
+			"doesn't",
+			"aren't"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "“My grandparents” means they, so the negative is “don't have”. “doesn't” goes with he, she, it.",
+			"de": "„My grandparents“ = they, verneint „don't have“. „doesn't“ steht bei he, she, it.",
+			"hr": "„My grandparents“ = they, niječno „don't have“. „doesn't“ ide uz he, she, it."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:a1-present-simple-questions"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0038",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "'Do you speak Polish?' 'Yes, I （　　）.'",
+		"choices": [
+			"does",
+			"am",
+			"do"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "A short answer to a “Do you...?” question uses “do”: “Yes, I do.”",
+			"de": "Die Kurzantwort auf „Do you...?“ bildet man mit „do“: „Yes, I do.“",
+			"hr": "Kratki odgovor na „Do you...?“ tvori se s „do“: „Yes, I do.“"
+		},
+		"tests": {
+			"grammar": "en-grammar-de:a1-present-simple-questions"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0039",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Where （　　） Gemma work?",
+		"choices": [
+			"does",
+			"do",
+			"is"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "With she (Gemma) and a main verb (work), the question uses “does”: “Where does Gemma work?”.",
+			"de": "Bei she (Gemma) und einem Hauptverb (work) steht „does“: „Where does Gemma work?“.",
+			"hr": "Uz she (Gemma) i glavni glagol (work) koristimo „does“: „Where does Gemma work?“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:a1-present-simple-questions"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0040",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "'（　　） old is your daughter?' 'She's seven.'",
+		"choices": [
+			"What",
+			"How",
+			"Who"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "We ask about age with “How old...?”.",
+			"de": "Nach dem Alter fragt man mit „How old...?“.",
+			"hr": "Za dob pitamo s „How old...?“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:a1-question-words"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0041",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "'（　　） do you live?' 'In a small town near Durham.'",
+		"choices": [
+			"What",
+			"Who",
+			"Where"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "The answer is a place, so the question word is “Where”.",
+			"de": "Die Antwort ist ein Ort, also heißt das Fragewort „Where“.",
+			"hr": "Odgovor je mjesto, pa je upitna riječ „Where“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:a1-question-words"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0042",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "'（　　） is your English teacher?' 'Mrs Patel.'",
+		"choices": [
+			"Where",
+			"Who",
+			"How"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "The answer is a person's name, so we ask with “Who”.",
+			"de": "Die Antwort ist der Name einer Person, also fragt man mit „Who“.",
+			"hr": "Odgovor je ime osobe, pa pitamo s „Who“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:a1-question-words"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0043",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "I go swimming （　　） a week, on Tuesdays and Fridays.",
+		"choices": [
+			"twice",
+			"second",
+			"two"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Two times a week is “twice a week”.",
+			"de": "Zweimal pro Woche heißt „twice a week“.",
+			"hr": "Dvaput tjedno kaže se „twice a week“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:a1-frequency-adverbs"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0044",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "We visit my aunt in Belfast （　　）.",
+		"choices": [
+			"one a month",
+			"once of month",
+			"once a month"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "One time in a month is “once a month”, with “a”.",
+			"de": "Einmal im Monat heißt „once a month“, mit „a“.",
+			"hr": "Jednom mjesečno kaže se „once a month“, s „a“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:a1-frequency-adverbs"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0045",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "I see my aunt in Dublin three （　　） a year.",
+		"choices": [
+			"time",
+			"times",
+			"time's"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "With two, three, four … we say “times”: “three times a year” (but “once”, and usually “twice”). “time's” is a possessive, not a plural.",
+			"de": "Ab zwei sagt man „times“: „three times a year“ (aber „once“ und meist „twice“). „time's“ ist ein Besitz-s, keine Mehrzahl.",
+			"hr": "Od dva naviše kažemo „times“: „three times a year“ (ali „once“ i obično „twice“). „time's“ je posvojni oblik, a ne množina."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:a1-frequency-adverbs"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0046",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "My son is only two. He （　　） read yet.",
+		"choices": [
+			"doesn't can",
+			"not can",
+			"can't"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "The negative of “can” is “can't” + base form. We never use “do” with “can”.",
+			"de": "Die Verneinung von „can“ ist „can't“ + Grundform. „do“ steht nie mit „can“.",
+			"hr": "Niječni oblik od „can“ je „can't“ + osnovni oblik. Uz „can“ nikad ne ide „do“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:a1-can"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0047",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "（　　） I open the window? It's very hot in here.",
+		"choices": [
+			"Can",
+			"Am",
+			"Do"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "To ask for permission we say “Can I...?” + base form.",
+			"de": "Um Erlaubnis bittet man mit „Can I...?“ + Grundform.",
+			"hr": "Za dopuštenje pitamo s „Can I...?“ + osnovni oblik."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:a1-can"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0048",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Olivia can （　　） the guitar very well.",
+		"choices": [
+			"to play",
+			"plays",
+			"play"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "After “can” comes the base form without “to” and without -s: “can play”.",
+			"de": "Nach „can“ steht die Grundform ohne „to“ und ohne -s: „can play“.",
+			"hr": "Iza „can“ dolazi osnovni oblik bez „to“ i bez -s: „can play“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:a1-can"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0049",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "（　　） eat in the classroom, please.",
+		"choices": [
+			"Don't",
+			"No",
+			"Not"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "A negative instruction is “Don't” + base form: “Don't eat...”.",
+			"de": "Eine verneinte Aufforderung bildet man mit „Don't“ + Grundform: „Don't eat...“.",
+			"hr": "Niječna zapovijed tvori se s „Don't“ + osnovni oblik: „Don't eat...“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:a1-imperatives"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0050",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "It's a lovely day. （　　） go to the beach!",
+		"choices": [
+			"Let's",
+			"Lets",
+			"Let"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "A suggestion for us is “Let's” (= let us) + base form, with an apostrophe.",
+			"de": "Einen Vorschlag für uns macht man mit „Let's“ (= let us) + Grundform, mit Apostroph.",
+			"hr": "Prijedlog za nas tvori se s „Let's“ (= let us) + osnovni oblik, s apostrofom."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:a1-imperatives"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0051",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Please （　　） down. The doctor can see you in five minutes.",
+		"choices": [
+			"sits",
+			"sit",
+			"sitting"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "An instruction uses the base form with no subject: “Please sit down.”",
+			"de": "Eine Aufforderung steht in der Grundform ohne Subjekt: „Please sit down.“",
+			"hr": "Zapovijed je u osnovnom obliku bez subjekta: „Please sit down.“"
+		},
+		"tests": {
+			"grammar": "en-grammar-de:a1-imperatives"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0052",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Please don't talk. The baby （　　）.",
+		"choices": [
+			"is sleeping",
+			"sleeping",
+			"are sleeping"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "It is happening now, so we use is + -ing: “The baby is sleeping.” “are” goes with a plural.",
+			"de": "Es passiert jetzt, also is + -ing: „The baby is sleeping.“ „are“ steht bei der Mehrzahl.",
+			"hr": "To se događa sada, pa koristimo is + -ing: „The baby is sleeping.“ „are“ ide uz množinu."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:a1-present-continuous"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0053",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Look out of the window! It （　　） again.",
+		"choices": [
+			"raining",
+			"is raining",
+			"rains"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "We see it now, so we use the present continuous: “It is raining”. “raining” alone needs “is” before it.",
+			"de": "Man sieht es jetzt, also Present Continuous: „It is raining“. „raining“ allein braucht „is“ davor.",
+			"hr": "Vidimo to sada, pa koristimo present continuous: „It is raining“. Samo „raining“ treba „is“ ispred."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:a1-present-continuous"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0054",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Kevin and Rosie （　　） TV in the living room at the moment.",
+		"choices": [
+			"are watching",
+			"is watching",
+			"watching"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Two people (they) and “at the moment”: “are watching”.",
+			"de": "Zwei Personen (they) und „at the moment“: „are watching“.",
+			"hr": "Dvije osobe (they) i „at the moment“: „are watching“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:a1-present-continuous"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0055",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "'Where's Jack?' 'He's （　　） in the park.'",
+		"choices": [
+			"runing",
+			"running",
+			"runs"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "With one short vowel before n, we double the n: “run”, “running”.",
+			"de": "Nach einem kurzen Vokal wird das n verdoppelt: „run“, „running“.",
+			"hr": "Iza kratkog samoglasnika n se udvostručuje: „run“, „running“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:a1-present-continuous"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0056",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Sanjay usually （　　） to work, but today he's taking the bus.",
+		"choices": [
+			"walking",
+			"is walking",
+			"walks"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "“Usually” shows a habit, so we use the present simple: “usually walks”.",
+			"de": "„Usually“ zeigt eine Gewohnheit, also Present Simple: „usually walks“.",
+			"hr": "„Usually“ pokazuje naviku, pa koristimo present simple: „usually walks“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:a1-simple-or-continuous"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0057",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "I （　　） the answer to question five.",
+		"choices": [
+			"knowing",
+			"know",
+			"am knowing"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "“Know” is not normally used in the continuous: “I know”.",
+			"de": "„Know“ steht normalerweise nicht im Continuous: „I know“.",
+			"hr": "„Know“ se obično ne koristi u continuous obliku: „I know“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:a1-simple-or-continuous"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0058",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Can you call me back later? I （　　） dinner right now.",
+		"choices": [
+			"am cooking",
+			"cook",
+			"cooks"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "“Right now” shows it is happening at this moment: “I am cooking”.",
+			"de": "„Right now“ zeigt, dass es gerade passiert: „I am cooking“.",
+			"hr": "„Right now“ pokazuje da se to događa upravo sada: „I am cooking“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:a1-simple-or-continuous"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0059",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Those are very （　　） shoes. Are they new?",
+		"choices": [
+			"nices",
+			"nice",
+			"nicely"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "An adjective has one form for everything, also before a plural: “nice shoes”.",
+			"de": "Ein Adjektiv hat nur eine Form, auch vor der Mehrzahl: „nice shoes“.",
+			"hr": "Pridjev u engleskom ima samo jedan oblik, i uz množinu: „nice shoes“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:a1-adjectives"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0060",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "We like our house, but it's quite （　　）.",
+		"choices": [
+			"smalls",
+			"small",
+			"a small"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "After “be” (it's) an adjective stands alone, without “a”: “it's quite small”.",
+			"de": "Nach „be“ (it's) steht das Adjektiv allein, ohne „a“: „it's quite small“.",
+			"hr": "Iza „be“ (it's) pridjev stoji sam, bez „a“: „it's quite small“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:a1-adjectives"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0061",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "It's （　　） cold today. Let's stay at home.",
+		"choices": [
+			"very",
+			"much",
+			"a lot"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Before an adjective (cold) we use “very”: “very cold”.",
+			"de": "Vor einem Adjektiv (cold) steht „very“: „very cold“.",
+			"hr": "Ispred pridjeva (cold) dolazi „very“: „very cold“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:a1-adjectives"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0062",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Your bag is （　　） the table in the kitchen.",
+		"choices": [
+			"of",
+			"on",
+			"in"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Something on top of a surface is “on”: “on the table”.",
+			"de": "Etwas auf einer Fläche ist „on“: „on the table“.",
+			"hr": "Nešto na površini je „on“: „on the table“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:a1-prepositions-place"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0063",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "'Is Dr Hussain here today?' 'No, she's （　　） home.'",
+		"choices": [
+			"on",
+			"in",
+			"at"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "We say “at home” (also “at work”, “at school”).",
+			"de": "Man sagt „at home“ (auch „at work“, „at school“).",
+			"hr": "Kaže se „at home“ (također „at work“, „at school“)."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:a1-prepositions-place"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0064",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "My grandparents live （　　） Manchester.",
+		"choices": [
+			"at",
+			"in",
+			"on"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "With a town or city we use “in”: “in Manchester”.",
+			"de": "Bei einer Stadt steht „in“: „in Manchester“.",
+			"hr": "Uz grad koristimo „in“: „in Manchester“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:a1-prepositions-place"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0065",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "The café is （　　） the bank and the library.",
+		"choices": [
+			"between",
+			"next",
+			"in"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "With two places (the bank and the library) we say “between”. “next” needs “to”.",
+			"de": "Bei zwei Orten (the bank and the library) sagt man „between“. „next“ braucht „to“.",
+			"hr": "Uz dva mjesta (the bank and the library) kažemo „between“. „next“ treba „to“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:a1-prepositions-place"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0066",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "The film starts （　　） half past seven.",
+		"choices": [
+			"in",
+			"on",
+			"at"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "With a clock time we use “at”: “at half past seven”.",
+			"de": "Bei einer Uhrzeit steht „at“: „at half past seven“.",
+			"hr": "Uz točno vrijeme koristimo „at“: „at half past seven“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:a1-prepositions-time"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0067",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "My birthday is （　　） 14 March.",
+		"choices": [
+			"on",
+			"at",
+			"in"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "With a date we use “on”: “on 14 March”.",
+			"de": "Bei einem Datum steht „on“: „on 14 March“.",
+			"hr": "Uz datum koristimo „on“: „on 14 March“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:a1-prepositions-time"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0068",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "We usually go to Cornwall （　　） August.",
+		"choices": [
+			"on",
+			"in",
+			"at"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "With a month we use “in”: “in August”.",
+			"de": "Bei einem Monat steht „in“: „in August“.",
+			"hr": "Uz mjesec koristimo „in“: „in August“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:a1-prepositions-time"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0069",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Today is Monday 1 June. Tomorrow is the （　　） of June.",
+		"choices": [
+			"second",
+			"two",
+			"twoth"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "For dates we use ordinal numbers: “the second of June”. “Twoth” does not exist.",
+			"de": "Beim Datum stehen Ordnungszahlen: „the second of June“. „Twoth“ gibt es nicht.",
+			"hr": "Za datume koristimo redne brojeve: „the second of June“. „Twoth“ ne postoji."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:a1-numbers-time"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0070",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "The bus leaves at 6.45. That's quarter （　　） seven.",
+		"choices": [
+			"past",
+			"to",
+			"after"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "6.45 is fifteen minutes before seven: “quarter to seven”. “Quarter past seven” is 7.15.",
+			"de": "6.45 ist fünfzehn Minuten vor sieben: „quarter to seven“. „Quarter past seven“ ist 7.15.",
+			"hr": "6.45 je petnaest minuta do sedam: „quarter to seven“. „Quarter past seven“ je 7.15."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:a1-numbers-time"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0071",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "There are （　　） students at our school.",
+		"choices": [
+			"two hundred and fifty",
+			"two hundreds and fifty",
+			"two hundreds fifty"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "“Hundred” after a number has no -s: “two hundred and fifty”.",
+			"de": "„Hundred“ nach einer Zahl hat kein -s: „two hundred and fifty“.",
+			"hr": "„Hundred“ iza broja nema -s: „two hundred and fifty“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:a1-numbers-time"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0072",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Can you give me some （　　） about trains to York?",
+		"choices": [
+			"informations",
+			"an information",
+			"information"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "“Information” is uncountable: no -s and no “an”.",
+			"de": "„Information“ ist unzählbar: kein -s und kein „an“.",
+			"hr": "„Information“ je nebrojiva imenica: bez -s i bez „an“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:a1-countable"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0073",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Can you buy two （　　） of milk, please?",
+		"choices": [
+			"bottle",
+			"bottles",
+			"milks"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "We count milk in bottles: “two bottles of milk”. “Milk” itself has no plural.",
+			"de": "Milch zählt man in Flaschen: „two bottles of milk“. „Milk“ hat keine Mehrzahl.",
+			"hr": "Mlijeko brojimo u bocama: „two bottles of milk“. „Milk“ nema množinu."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:a1-countable"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0074",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "The news （　　） very good today.",
+		"choices": [
+			"is",
+			"have",
+			"are"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "“News” looks plural, but it takes a singular verb: “The news is...”.",
+			"de": "„News“ sieht aus wie Mehrzahl, steht aber mit Einzahl: „The news is...“.",
+			"hr": "„News“ izgleda kao množina, ali ide s jedninom: „The news is...“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:a1-countable"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0075",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Have you got （　　） brothers or sisters?",
+		"choices": [
+			"a",
+			"any",
+			"much"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "In a question with a plural noun we use “any”. “much” goes with uncountable nouns.",
+			"de": "In einer Frage mit Mehrzahl steht „any“. „much“ steht bei Unzählbarem.",
+			"hr": "U pitanju s množinom koristimo „any“. „much“ ide uz nebrojive imenice."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:a1-some-any"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0076",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "We haven't got （　　） bread. Can you go to the shop?",
+		"choices": [
+			"many",
+			"some",
+			"any"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "In a negative sentence we use “any”: “haven't got any bread”. “many” needs a plural noun.",
+			"de": "Im verneinten Satz steht „any“: „haven't got any bread“. „many“ braucht die Mehrzahl.",
+			"hr": "U niječnoj rečenici koristimo „any“: „haven't got any bread“. „many“ traži množinu."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:a1-some-any"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0077",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Would you like （　　） apples for the train?",
+		"choices": [
+			"some",
+			"much",
+			"an"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "In an offer we use “some”: “Would you like some apples?”. “an” does not go with a plural.",
+			"de": "In einem Angebot steht „some“: „Would you like some apples?“. „an“ passt nicht zur Mehrzahl.",
+			"hr": "U ponudi koristimo „some“: „Would you like some apples?“. „an“ ne ide uz množinu."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:a1-some-any"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0078",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "How （　　） money have you got for the trip?",
+		"choices": [
+			"much",
+			"many",
+			"lot"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "“Money” is uncountable, so we ask “How much...?”.",
+			"de": "„Money“ ist unzählbar, daher „How much...?“.",
+			"hr": "„Money“ je nebrojiva imenica, pa pitamo „How much...?“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:a1-much-many"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0079",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "There aren't （　　） people at the beach today.",
+		"choices": [
+			"much",
+			"lot",
+			"many"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "“People” is plural, so we say “not many people”.",
+			"de": "„People“ ist Mehrzahl, also „not many people“.",
+			"hr": "„People“ je množina, pa kažemo „not many people“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:a1-much-many"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0080",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Don't run. We've got （　　） time before the train.",
+		"choices": [
+			"a lot of",
+			"many",
+			"a lot"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "In a positive sentence before a noun we say “a lot of time”. “a lot” without “of” stands at the end.",
+			"de": "Im bejahten Satz vor einem Nomen heißt es „a lot of time“. „a lot“ ohne „of“ steht am Ende.",
+			"hr": "U potvrdnoj rečenici ispred imenice kažemo „a lot of time“. „a lot“ bez „of“ stoji na kraju."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:a1-much-many"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0081",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "I like （　　） in the sea in summer.",
+		"choices": [
+			"swim",
+			"to swimming",
+			"swimming"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "After “like” we can use the -ing form: “I like swimming”.",
+			"de": "Nach „like“ kann die -ing-Form stehen: „I like swimming“.",
+			"hr": "Iza „like“ može doći oblik na -ing: „I like swimming“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:a1-like-would-like"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0082",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Good morning. I'd like （　　） a ticket to Oxford, please.",
+		"choices": [
+			"to buy",
+			"buying",
+			"buy"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "After “would like” (I'd like) a verb takes “to”: “I'd like to buy”.",
+			"de": "Nach „would like“ (I'd like) steht ein Verb mit „to“: „I'd like to buy“.",
+			"hr": "Iza „would like“ (I'd like) glagol dolazi s „to“: „I'd like to buy“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:a1-like-would-like"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0083",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "'（　　） a piece of cake?' 'Yes, please.'",
+		"choices": [
+			"Do you like",
+			"Would you like",
+			"Are you like"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "To offer something we say “Would you like...?”. “Do you like...?” asks about what you like in general.",
+			"de": "Etwas anbieten: „Would you like...?“. „Do you like...?“ fragt, was man allgemein mag.",
+			"hr": "Kad nešto nudimo, kažemo „Would you like...?“. „Do you like...?“ pita što netko općenito voli."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:a1-like-would-like"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0084",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Where （　　） you last night? I called you twice.",
+		"choices": [
+			"are",
+			"was",
+			"were"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "“Last night” is in the past, and with “you” the past of be is “were”.",
+			"de": "„Last night“ ist Vergangenheit, und bei „you“ heißt be in der Vergangenheit „were“.",
+			"hr": "„Last night“ je prošlost, a uz „you“ prošli oblik od be je „were“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:a1-past-be"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0085",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "I （　　） born in Liverpool in 1995.",
+		"choices": [
+			"am",
+			"was",
+			"were"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "We say “I was born” (past of be with I: “was”).",
+			"de": "Man sagt „I was born“ (Vergangenheit von be bei I: „was“).",
+			"hr": "Kaže se „I was born“ (prošli oblik od be uz I: „was“)."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:a1-past-be"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0086",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "There （　　） lots of people at the party last Saturday.",
+		"choices": [
+			"are",
+			"were",
+			"was"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "“Last Saturday” is in the past, and “lots of people” is plural: “There were”.",
+			"de": "„Last Saturday“ ist Vergangenheit, „lots of people“ ist Mehrzahl: „There were“.",
+			"hr": "„Last Saturday“ je prošlost, a „lots of people“ množina: „There were“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:a1-past-be"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0087",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "We （　　） in Spain for three years when the children were small.",
+		"choices": [
+			"live",
+			"liveed",
+			"lived"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "It is in the past, so we add -d to “live”: “lived”.",
+			"de": "Es ist Vergangenheit, also -d an „live“: „lived“.",
+			"hr": "To je prošlost, pa na „live“ dodajemo -d: „lived“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:a1-past-simple-regular"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0088",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "The bus （　　） outside the school and everyone got off.",
+		"choices": [
+			"stoped",
+			"stops",
+			"stopped"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "The story is in the past (“got off”). In “stop” the p doubles: “stopped”.",
+			"de": "Die Geschichte ist Vergangenheit („got off“). Bei „stop“ wird das p verdoppelt: „stopped“.",
+			"hr": "Priča je u prošlosti („got off“). U „stop“ se p udvostručuje: „stopped“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:a1-past-simple-regular"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0089",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Last weekend Hannah （　　） for her English test.",
+		"choices": [
+			"studied",
+			"study",
+			"studyed"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "After a consonant, y becomes -ied in the past: “studied”.",
+			"de": "Nach einem Konsonanten wird y in der Vergangenheit zu -ied: „studied“.",
+			"hr": "Iza suglasnika y u prošlom vremenu prelazi u -ied: „studied“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:a1-past-simple-regular"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0090",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Yesterday I （　　） to the doctor in the morning.",
+		"choices": [
+			"goed",
+			"went",
+			"go"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "“Go” is irregular: the past is “went”.",
+			"de": "„Go“ ist unregelmäßig: Die Vergangenheit ist „went“.",
+			"hr": "„Go“ je nepravilan glagol: prošli oblik je „went“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:a1-past-simple-irregular"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0091",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Did you （　　） any bread at the shop?",
+		"choices": [
+			"buy",
+			"buys",
+			"bought"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "After “Did” we use the base form: “Did you buy...?”.",
+			"de": "Nach „Did“ steht die Grundform: „Did you buy...?“.",
+			"hr": "Iza „Did“ dolazi osnovni oblik: „Did you buy...?“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:a1-past-simple-irregular"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0092",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "I didn't （　　） Leon at the party.",
+		"choices": [
+			"saw",
+			"seen",
+			"see"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "After “didn't” we use the base form: “didn't see” (not “didn't saw”).",
+			"de": "Nach „didn't“ steht die Grundform: „didn't see“ (nicht „didn't saw“).",
+			"hr": "Iza „didn't“ dolazi osnovni oblik: „didn't see“ (a ne „didn't saw“)."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:a1-past-simple-irregular"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0093",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Grace （　　） a lot of photos in Edinburgh last summer.",
+		"choices": [
+			"took",
+			"taked",
+			"takes"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "“Take” is irregular: the past is “took”.",
+			"de": "„Take“ ist unregelmäßig: Die Vergangenheit ist „took“.",
+			"hr": "„Take“ je nepravilan glagol: prošli oblik je „took“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:a1-past-simple-irregular"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0094",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "It was raining, （　　） we stayed at home.",
+		"choices": [
+			"but",
+			"because",
+			"so"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Staying at home is the result of the rain, so we use “so”.",
+			"de": "Zu Hause bleiben ist die Folge des Regens, also „so“.",
+			"hr": "Ostanak kod kuće posljedica je kiše, pa koristimo „so“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:a1-and-but-because"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0095",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Noah can't come today （　　） he's at work.",
+		"choices": [
+			"but",
+			"so",
+			"because"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "“He's at work” is the reason, so we use “because”.",
+			"de": "„He's at work“ ist der Grund, also „because“.",
+			"hr": "„He's at work“ je razlog, pa koristimo „because“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:a1-and-but-because"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0096",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "I like tea, （　　） my husband likes coffee.",
+		"choices": [
+			"because",
+			"but",
+			"so"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "The two parts are different (tea, coffee), so we use “but”.",
+			"de": "Die beiden Teile sind verschieden (Tee, Kaffee), also „but“.",
+			"hr": "Dva su dijela različita (čaj, kava), pa koristimo „but“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:a1-and-but-because"
+		}
+	}
+]

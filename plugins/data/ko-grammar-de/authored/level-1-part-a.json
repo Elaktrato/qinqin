@@ -288,7 +288,7 @@
       "focus": "의사가",
       "distractors": [
        "의사이",
-       "의사는"
+       "의사를"
       ],
       "noOrder": true,
       "contrast": false,
@@ -320,7 +320,7 @@
       "translation": "Nein, ich bin kein Koreaner.",
       "focus": "아니요",
       "distractors": [
-       "아니에요",
+       "아니오",
        "안요"
       ],
       "noOrder": true,
@@ -412,7 +412,7 @@
       "focus": "고기는",
       "distractors": [
        "고기은",
-       "고기를"
+       "고기가"
       ],
       "noOrder": true,
       "contrast": true,
@@ -429,7 +429,7 @@
       "focus": "이름은",
       "distractors": [
        "이름는",
-       "이름이"
+       "이름을"
       ],
       "noOrder": true,
       "contrast": false,
@@ -467,7 +467,7 @@
       "focus": "친구가",
       "distractors": [
        "친구이",
-       "친구는"
+       "친구를"
       ],
       "noOrder": true,
       "contrast": false,
@@ -761,7 +761,7 @@
       "focus": "고양이가",
       "distractors": [
        "고양이를",
-       "고양이는"
+       "고양이에"
       ],
       "noOrder": true,
       "contrast": true,
@@ -996,7 +996,7 @@
     "id": "l1-e-time",
     "level": "level-1",
     "title": "Wann etwas geschieht: 에 nach einer Zeitangabe",
-    "summary": "에 nach einem Zeitwort sagt, wann: 세 시에 (um drei Uhr), 월요일에 (am Montag), 아침에 (am Morgen). Einige Zeitwörter nehmen nie 에: 오늘, 내일, 어제, 지금, 매일.",
+    "summary": "에 nach einem Zeitwort sagt, wann: 세 시에 (um drei Uhr), 월요일에 (am Montag), 아침에 (am Morgen). Einige Zeitwörter nehmen kein 에: 오늘, 내일, 어제, 지금, 매일.",
     "pattern": [
      "Zeit + 에: 일곱 시에, 주말에, 2025년에",
      "kein 에: 오늘, 어제, 내일, 지금, 매일, 언제",

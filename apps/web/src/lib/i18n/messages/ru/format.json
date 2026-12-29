@@ -1,0 +1,6 @@
+{
+	"format.duration.days": "{count, plural, one {# день} few {# дня} many {# дней} other {# дня}}",
+	"format.duration.hours": "{count, plural, one {# час} few {# часа} many {# часов} other {# часа}}",
+	"format.duration.minutes": "{count, plural, one {# минута} few {# минуты} many {# минут} other {# минуты}}",
+	"format.duration.seconds": "{count, plural, one {# секунда} few {# секунды} many {# секунд} other {# секунды}}"
+}

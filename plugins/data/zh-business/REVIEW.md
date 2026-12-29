@@ -155,3 +155,11 @@ Larger additions both teachers asked for, beyond a line inside a unit:
   bilateral agreements). Recommended: at most one checked line; it is out of scope for a language course.
 - **Payments** (WeChat Pay / Alipay for small costs, 对公转账). Recommended: a line in bz-numbers.
 - From the writer's draft: a unit on complaints and after-sales service with a supplier; regional dinner customs.
+
+## Second teacher review (2026-12-29)
+
+A fresh round of agents acting as native-speaker teachers (one per file, not the earlier reviewers) read every item
+again, as part of a second review of all Chinese, Japanese and Korean content. They fixed only clear errors (wrong
+answers that were also right, false "always/never" claims, wrong readings or translations, wrong facts) and left
+matters of taste and larger changes as suggestions for the owner: 3 fixes applied, 6 suggestions not applied.
+Every change and suggestion is listed in [`zh/course-zh-business.md`](../../../docs/superpowers/reviews/2026-12-29-cjk-second-review/zh/course-zh-business.md). Still not reviewed by a person.

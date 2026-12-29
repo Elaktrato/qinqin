@@ -202,8 +202,15 @@ func (s Service) Prefetch(ctx context.Context, l Lang, text string) error {
 		// windows (no word mode offset of the text).
 		if elision && WordMode(l.Code, runes, i) {
 			for _, piece := range elidedPieces(l.Code, window) {
-				if w, ps, ok := windowProbes(l, piece, 0, budget, c, true, true); ok {
-					wins, windows = append(wins, w), append(windows, ps)
+				pieces := [][]rune{piece}
+				// And the full words of an English clitic (cliticResults: not of n't).
+				for _, w := range cliticFull(l.Code, piece) {
+					pieces = append(pieces, []rune(w))
+				}
+				for _, p := range pieces {
+					if w, ps, ok := windowProbes(l, p, 0, budget, c, true, true); ok {
+						wins, windows = append(wins, w), append(windows, ps)
+					}
 				}
 			}
 		}

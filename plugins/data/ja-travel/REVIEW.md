@@ -97,3 +97,11 @@ was added in this review. Recommended, in order:
 10. **Accommodation tax at check-in and the lack of street rubbish bins**: one tip each in tr-hotel and tr-sights.
 11. **Taxi apps** and what to say when the car arrives: tr-phone mentions apps in one clause; a fuller exchange later.
 12. **Onsen and sentō manners** (towels, 男湯/女湯) beyond the ryokan page: better in the planned culture course.
+
+## Second teacher review (2026-12-29)
+
+A fresh round of agents acting as native-speaker teachers (one per file, not the earlier reviewers) read every item
+again, as part of a second review of all Chinese, Japanese and Korean content. They fixed only clear errors (wrong
+answers that were also right, false "always/never" claims, wrong readings or translations, wrong facts) and left
+matters of taste and larger changes as suggestions for the owner: 3 fixes applied, 6 suggestions not applied.
+Every change and suggestion is listed in [`ja/course-ja-travel.md`](../../../docs/superpowers/reviews/2026-12-29-cjk-second-review/ja/course-ja-travel.md). Still not reviewed by a person.

@@ -1,0 +1,2018 @@
+[
+	{
+		"id": "a1-context-0001",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Rosa espera el tren de las 8:15 en la （　　）.",
+		"choices": [
+			"farmacia",
+			"estación",
+			"cocina"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "You wait for a train at the station: \"estación\". No train stops at a pharmacy or in a kitchen.",
+			"de": "Auf den Zug wartet man am Bahnhof: „estación“. In einer Apotheke oder Küche hält kein Zug."
+		},
+		"tests": {
+			"word": {
+				"form": "estación"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0002",
+		"section": "vocab",
+		"type": "context",
+		"stem": "No hay leche en la nevera. Tengo que （　　） leche en el supermercado.",
+		"choices": [
+			"beber",
+			"comprar",
+			"cocinar"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "There is no milk at home, so you have to buy some at the supermarket: \"comprar\".",
+			"de": "Zu Hause ist keine Milch, also muss man im Supermarkt welche kaufen: „comprar“."
+		},
+		"tests": {
+			"word": {
+				"form": "comprar"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0003",
+		"section": "vocab",
+		"type": "context",
+		"stem": "A: ¿Quieres un bocadillo?\nB: Sí, gracias. Tengo （　　）.",
+		"choices": [
+			"frío",
+			"sueño",
+			"hambre"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Someone who says yes to a sandwich is hungry: \"tengo hambre\". \"Frío\" is cold, \"sueño\" is sleepiness.",
+			"de": "Wer ein belegtes Brötchen möchte, hat Hunger: „tengo hambre“. „Frío“ ist Kälte, „sueño“ Müdigkeit."
+		},
+		"tests": {
+			"word": {
+				"form": "hambre"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0004",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Estoy muy cansada. Esta noche quiero （　　） diez horas.",
+		"choices": [
+			"dormir",
+			"trabajar",
+			"correr"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "When you are very tired, you want to sleep ten hours: \"dormir\".",
+			"de": "Wenn man sehr müde ist, möchte man zehn Stunden schlafen: „dormir“."
+		},
+		"tests": {
+			"word": {
+				"form": "dormir"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0005",
+		"section": "vocab",
+		"type": "context",
+		"stem": "A: No puedo abrir la puerta de casa.\nB: ¿No tienes la （　　）?",
+		"choices": [
+			"ventana",
+			"cuenta",
+			"llave"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "To open the door you need the key: \"llave\".",
+			"de": "Um die Tür zu öffnen, braucht man den Schlüssel: „llave“."
+		},
+		"tests": {
+			"word": {
+				"form": "llave"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0006",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Este abrigo cuesta 300 euros. Para mí es muy （　　）: no tengo tanto dinero.",
+		"choices": [
+			"barato",
+			"caro",
+			"largo"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Not having that much money means the coat is expensive: \"caro\". \"Barato\" means cheap.",
+			"de": "Wer nicht so viel Geld hat, findet den Mantel teuer: „caro“. „Barato“ heißt billig."
+		},
+		"tests": {
+			"word": {
+				"form": "caro"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0007",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Marta está enferma y hoy no trabaja. Va al （　　）.",
+		"choices": [
+			"médico",
+			"banco",
+			"parque"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "A sick person goes to the doctor: \"médico\".",
+			"de": "Wer krank ist, geht zum Arzt: „médico“."
+		},
+		"tests": {
+			"word": {
+				"form": "médico"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0008",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Pablo empieza a trabajar a las seis de la mañana. Se levanta muy （　　）.",
+		"choices": [
+			"temprano",
+			"tarde",
+			"lejos"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Starting work at six means getting up very early: \"temprano\". \"Tarde\" means late.",
+			"de": "Wer um sechs Uhr anfängt, steht sehr früh auf: „temprano“. „Tarde“ heißt spät."
+		},
+		"tests": {
+			"word": {
+				"form": "temprano"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0009",
+		"section": "vocab",
+		"type": "context",
+		"stem": "En agosto nos gusta nadar en el mar. Vamos todos los días a la （　　）.",
+		"choices": [
+			"montaña",
+			"playa",
+			"oficina"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "You swim in the sea at the beach: \"playa\".",
+			"de": "Im Meer schwimmt man am Strand: „playa“."
+		},
+		"tests": {
+			"word": {
+				"form": "playa"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0010",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Hoy no vamos al parque porque （　　） mucho y hay agua en todas las calles.",
+		"choices": [
+			"llueve",
+			"nada",
+			"corre"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Water in all the streets: it is raining a lot, \"llueve\" (from llover).",
+			"de": "Auf allen Straßen ist Wasser: Es regnet viel, „llueve“ (von llover)."
+		},
+		"tests": {
+			"word": {
+				"form": "llover"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0011",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Es domingo y la farmacia está （　　）. Abre el lunes a las nueve.",
+		"choices": [
+			"abierta",
+			"limpia",
+			"cerrada"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "It only opens on Monday, so on Sunday it is closed: \"cerrada\". \"Abierta\" means open.",
+			"de": "Sie öffnet erst am Montag, also ist sie am Sonntag geschlossen: „cerrada“. „Abierta“ heißt geöffnet."
+		},
+		"tests": {
+			"word": {
+				"form": "cerrado"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0012",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Mis padres tienen dos hijos: mi （　　） Iker y yo.",
+		"choices": [
+			"profesor",
+			"marido",
+			"hermano"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "The other child of your parents is your brother: \"hermano\".",
+			"de": "Das andere Kind deiner Eltern ist dein Bruder: „hermano“."
+		},
+		"tests": {
+			"word": {
+				"form": "hermano"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0013",
+		"section": "vocab",
+		"type": "context",
+		"stem": "La madre de mi padre se llama Carmen. Es mi （　　）.",
+		"choices": [
+			"tía",
+			"abuela",
+			"prima"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Your father's mother is your grandmother: \"abuela\". \"Tía\" is an aunt, \"prima\" a cousin.",
+			"de": "Die Mutter deines Vaters ist deine Großmutter: „abuela“. „Tía“ ist die Tante, „prima“ die Cousine."
+		},
+		"tests": {
+			"word": {
+				"form": "abuela"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0014",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Por la mañana, antes de ir al trabajo, siempre （　　） un café y pan con tomate.",
+		"choices": [
+			"desayuno",
+			"ceno",
+			"duermo"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "The meal in the morning before work is breakfast: \"desayuno\" (from desayunar). \"Ceno\" is for the evening.",
+			"de": "Morgens vor der Arbeit frühstückt man: „desayuno“ (von desayunar). „Ceno“ ist das Abendessen."
+		},
+		"tests": {
+			"word": {
+				"form": "desayunar"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0015",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Para viajar en tren de Madrid a Valencia necesitas un （　　）.",
+		"choices": [
+			"billete",
+			"bolso",
+			"plato"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "To travel by train you need a ticket: \"billete\".",
+			"de": "Für eine Zugfahrt braucht man eine Fahrkarte: „billete“."
+		},
+		"tests": {
+			"word": {
+				"form": "billete"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0016",
+		"section": "vocab",
+		"type": "context",
+		"stem": "A: ¿El baño está a la derecha?\nB: No, está a la （　　）, al lado de la cocina.",
+		"choices": [
+			"cama",
+			"izquierda",
+			"calle"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Not on the right, so on the left: \"a la izquierda\".",
+			"de": "Nicht rechts, also links: „a la izquierda“."
+		},
+		"tests": {
+			"word": {
+				"form": "izquierda"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0017",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Hoy hay tarta y regalos para Nerea: es su （　　） y ya tiene treinta años.",
+		"choices": [
+			"cumpleaños",
+			"examen",
+			"viaje"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Cake, presents and turning thirty today: it is her birthday, \"cumpleaños\".",
+			"de": "Kuchen, Geschenke und heute dreißig: Sie hat Geburtstag, „cumpleaños“."
+		},
+		"tests": {
+			"word": {
+				"form": "cumpleaños"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0018",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Javier tiene un trabajo nuevo y muy interesante. Está muy （　　）.",
+		"choices": [
+			"contento",
+			"triste",
+			"enfermo"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "A new, interesting job makes you happy: \"contento\". \"Triste\" means sad.",
+			"de": "Eine neue, interessante Arbeit macht froh: „contento“. „Triste“ heißt traurig."
+		},
+		"tests": {
+			"word": {
+				"form": "contento"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0019",
+		"section": "vocab",
+		"type": "context",
+		"stem": "En el restaurante, el （　　） nos trae el menú y la comida.",
+		"choices": [
+			"médico",
+			"alumno",
+			"camarero"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "In a restaurant the waiter brings the menu and the food: \"camarero\".",
+			"de": "Im Restaurant bringt der Kellner die Speisekarte und das Essen: „camarero“."
+		},
+		"tests": {
+			"word": {
+				"form": "camarero"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0020",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Me gustan mucho los libros. Por la noche siempre （　　） en la cama.",
+		"choices": [
+			"leo",
+			"bailo",
+			"cocino"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Books are for reading: \"leo\" (from leer).",
+			"de": "Bücher liest man: „leo“ (von leer)."
+		},
+		"tests": {
+			"word": {
+				"form": "leer"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0021",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Mi piso no es grande, es muy （　　）: solo tiene una habitación.",
+		"choices": [
+			"largo",
+			"interesante",
+			"pequeño"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"No es grande\" and only one room: the flat is small, \"pequeño\".",
+			"de": "„No es grande“ und nur ein Zimmer: Die Wohnung ist klein, „pequeño“."
+		},
+		"tests": {
+			"word": {
+				"form": "pequeño"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0022",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Hace mucho calor en la clase. ¿Puedo （　　） la ventana?",
+		"choices": [
+			"pagar",
+			"abrir",
+			"comer"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "When it is hot, you open the window: \"abrir\".",
+			"de": "Wenn es heiß ist, öffnet man das Fenster: „abrir“."
+		},
+		"tests": {
+			"word": {
+				"form": "abrir"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0023",
+		"section": "vocab",
+		"type": "context",
+		"stem": "A: Perdón, ¿qué hora es?\nB: Lo siento, no llevo （　　）.",
+		"choices": [
+			"reloj",
+			"abrigo",
+			"bolso"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "You need a watch to tell the time: \"reloj\".",
+			"de": "Um die Uhrzeit zu sagen, braucht man eine Uhr: „reloj“."
+		},
+		"tests": {
+			"word": {
+				"form": "reloj"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0024",
+		"section": "vocab",
+		"type": "context",
+		"stem": "No quiero salir: hace mucho （　　） y no tengo abrigo.",
+		"choices": [
+			"calor",
+			"sol",
+			"frío"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "You need a coat when it is cold: \"frío\". \"Calor\" means heat.",
+			"de": "Einen Mantel braucht man, wenn es kalt ist: „frío“. „Calor“ heißt Hitze."
+		},
+		"tests": {
+			"word": {
+				"form": "frío"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0025",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Mi amiga Mei es de Pekín. （　　） chino y español.",
+		"choices": [
+			"Juega",
+			"Baila",
+			"Habla"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Languages are spoken: \"habla\" (from hablar).",
+			"de": "Sprachen spricht man: „habla“ (von hablar)."
+		},
+		"tests": {
+			"word": {
+				"form": "hablar"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0026",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Mi （　　） Rufo come mucho y corre detrás de los gatos en el parque.",
+		"choices": [
+			"jardín",
+			"perro",
+			"sofá"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "An animal that eats and runs after cats is a dog: \"perro\".",
+			"de": "Ein Tier, das frisst und Katzen hinterherläuft, ist ein Hund: „perro“."
+		},
+		"tests": {
+			"word": {
+				"form": "perro"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0027",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Compro fruta, leche y pan en el （　　） de mi calle.",
+		"choices": [
+			"supermercado",
+			"hospital",
+			"cine"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Fruit, milk and bread are bought at the supermarket: \"supermercado\".",
+			"de": "Obst, Milch und Brot kauft man im Supermarkt: „supermercado“."
+		},
+		"tests": {
+			"word": {
+				"form": "supermercado"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0028",
+		"section": "vocab",
+		"type": "context",
+		"stem": "A mi padre le gusta mucho （　　）: los domingos hace una paella muy buena.",
+		"choices": [
+			"cocinar",
+			"nadar",
+			"estudiar"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Making a paella is cooking: \"cocinar\".",
+			"de": "Eine Paella zu machen heißt kochen: „cocinar“."
+		},
+		"tests": {
+			"word": {
+				"form": "cocinar"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0029",
+		"section": "vocab",
+		"type": "context",
+		"stem": "La clase empieza a las nueve, pero Óscar llega a las nueve y media. Siempre llega （　　）.",
+		"choices": [
+			"temprano",
+			"cerca",
+			"tarde"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "He arrives after the class starts, so he is late: \"tarde\". \"Temprano\" means early.",
+			"de": "Er kommt nach Unterrichtsbeginn, also zu spät: „tarde“. „Temprano“ heißt früh."
+		},
+		"tests": {
+			"word": {
+				"form": "tarde"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0030",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Mi oficina está muy （　　） de casa: necesito una hora en metro.",
+		"choices": [
+			"cerca",
+			"abajo",
+			"lejos"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "One hour by metro means it is far: \"lejos\". \"Cerca\" means near.",
+			"de": "Eine Stunde mit der U-Bahn heißt weit weg: „lejos“. „Cerca“ heißt nah."
+		},
+		"tests": {
+			"word": {
+				"form": "lejos"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0031",
+		"section": "vocab",
+		"type": "context",
+		"stem": "A: ¿Qué quieres beber?\nB: Una （　　） muy fría, por favor.",
+		"choices": [
+			"cerveza",
+			"ensalada",
+			"tortilla"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "The question is about a drink: \"cerveza\" (beer). A salad or a tortilla is food.",
+			"de": "Gefragt wird nach einem Getränk: „cerveza“ (Bier). Salat und Tortilla isst man."
+		},
+		"tests": {
+			"word": {
+				"form": "cerveza"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0032",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Trabajo en una oficina y escribo muchos correos en el （　　）.",
+		"choices": [
+			"armario",
+			"plato",
+			"ordenador"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Emails are written on a computer: \"ordenador\".",
+			"de": "E-Mails schreibt man am Computer: „ordenador“."
+		},
+		"tests": {
+			"word": {
+				"form": "ordenador"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0033",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ana es médica y （　　） en un hospital de Zaragoza.",
+		"choices": [
+			"juega",
+			"trabaja",
+			"nada"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "A doctor works in a hospital: \"trabaja\" (from trabajar).",
+			"de": "Eine Ärztin arbeitet im Krankenhaus: „trabaja“ (von trabajar)."
+		},
+		"tests": {
+			"word": {
+				"form": "trabajar"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0034",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Me gusta mucho （　　）: este verano voy a Portugal en tren y el próximo año, a Italia.",
+		"choices": [
+			"cocinar",
+			"viajar",
+			"leer"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Going to Portugal and Italy is travelling: \"viajar\".",
+			"de": "Nach Portugal und Italien fahren heißt reisen: „viajar“."
+		},
+		"tests": {
+			"word": {
+				"form": "viajar"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0035",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Hoy es domingo y mañana es （　　）.",
+		"choices": [
+			"sábado",
+			"viernes",
+			"lunes"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "The day after Sunday is Monday: \"lunes\". \"Sábado\" comes before Sunday.",
+			"de": "Nach Sonntag kommt Montag: „lunes“. „Sábado“ kommt vor dem Sonntag."
+		},
+		"tests": {
+			"word": {
+				"form": "lunes"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0036",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Después de agosto viene （　　）.",
+		"choices": [
+			"septiembre",
+			"julio",
+			"marzo"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "The month after August is September: \"septiembre\". \"Julio\" comes before August.",
+			"de": "Auf August folgt September: „septiembre“. „Julio“ kommt vor dem August."
+		},
+		"tests": {
+			"word": {
+				"form": "septiembre"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0037",
+		"section": "vocab",
+		"type": "context",
+		"stem": "En España, diciembre, enero y febrero son los meses de （　　）.",
+		"choices": [
+			"invierno",
+			"verano",
+			"primavera"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "In Spain December to February is winter: \"invierno\".",
+			"de": "In Spanien sind Dezember bis Februar Winter: „invierno“."
+		},
+		"tests": {
+			"word": {
+				"form": "invierno"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0038",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Este bolso cuesta solo cinco euros. Es muy （　　）, por eso lo compro.",
+		"choices": [
+			"barato",
+			"caro",
+			"triste"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Only five euros: the bag is cheap, \"barato\". \"Caro\" means expensive.",
+			"de": "Nur fünf Euro: Die Tasche ist billig, „barato“. „Caro“ heißt teuer."
+		},
+		"tests": {
+			"word": {
+				"form": "barato"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0039",
+		"section": "vocab",
+		"type": "context",
+		"stem": "En la montaña hace mucho frío. Hoy （　　） y todo está blanco.",
+		"choices": [
+			"llueve",
+			"corre",
+			"nieva"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Everything is white because it is snowing: \"nieva\" (from nevar). Rain does not make things white.",
+			"de": "Alles ist weiß, weil es schneit: „nieva“ (von nevar). Regen macht nichts weiß."
+		},
+		"tests": {
+			"word": {
+				"form": "nevar"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0040",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Esta noche vamos al （　　） a ver una película.",
+		"choices": [
+			"banco",
+			"mercado",
+			"cine"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "You watch a film at the cinema: \"cine\".",
+			"de": "Einen Film sieht man im Kino: „cine“."
+		},
+		"tests": {
+			"word": {
+				"form": "cine"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0041",
+		"section": "vocab",
+		"type": "context",
+		"stem": "No veo bien sin mis （　　）.",
+		"choices": [
+			"gafas",
+			"zapatos",
+			"llaves"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Without glasses you can't see well: \"gafas\".",
+			"de": "Ohne Brille sieht man nicht gut: „gafas“."
+		},
+		"tests": {
+			"word": {
+				"form": "gafas"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0042",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ioana es de Rumanía y quiere （　　） español en una escuela de Valencia.",
+		"choices": [
+			"cerrar",
+			"desayunar",
+			"aprender"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "At a school you learn a language: \"aprender español\".",
+			"de": "In einer Schule lernt man eine Sprache: „aprender español“."
+		},
+		"tests": {
+			"word": {
+				"form": "aprender"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0043",
+		"section": "vocab",
+		"type": "context",
+		"stem": "A: Camarero, ¿nos trae la （　　）, por favor?\nB: Sí, claro. Son 24 euros.",
+		"choices": [
+			"silla",
+			"cuenta",
+			"ventana"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "The waiter says the price, so the guests asked for the bill: \"la cuenta\".",
+			"de": "Der Kellner nennt den Preis, also haben die Gäste um die Rechnung gebeten: „la cuenta“."
+		},
+		"tests": {
+			"word": {
+				"form": "cuenta"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0044",
+		"section": "vocab",
+		"type": "context",
+		"stem": "A: ¿Puedo （　　） con tarjeta?\nB: Sí, sin problema. Un momento, por favor.",
+		"choices": [
+			"beber",
+			"dormir",
+			"pagar"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "With a card you pay: \"pagar\".",
+			"de": "Mit Karte bezahlt man: „pagar“."
+		},
+		"tests": {
+			"word": {
+				"form": "pagar"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0045",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Después de correr, Hugo siempre se （　　） con agua fría.",
+		"choices": [
+			"viste",
+			"acuesta",
+			"ducha"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "With cold water after running you have a shower: \"se ducha\" (from duchar).",
+			"de": "Mit kaltem Wasser nach dem Laufen duscht man: „se ducha“ (von duchar)."
+		},
+		"tests": {
+			"word": {
+				"form": "duchar"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0046",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Hoy Lorena ha trabajado doce horas. Está muy （　　）.",
+		"choices": [
+			"cansada",
+			"limpia",
+			"abierta"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "After twelve hours of work you are tired: \"cansada\".",
+			"de": "Nach zwölf Stunden Arbeit ist man müde: „cansada“."
+		},
+		"tests": {
+			"word": {
+				"form": "cansado"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0047",
+		"section": "vocab",
+		"type": "context",
+		"stem": "El ejercicio es muy （　　）: Leo lo termina en dos minutos.",
+		"choices": [
+			"difícil",
+			"fácil",
+			"largo"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Finished in two minutes: the exercise is easy, \"fácil\". \"Difícil\" means difficult.",
+			"de": "In zwei Minuten fertig: Die Übung ist leicht, „fácil“. „Difícil“ heißt schwierig."
+		},
+		"tests": {
+			"word": {
+				"form": "fácil"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0048",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Para mí, el alemán es muy （　　）: no entiendo nada.",
+		"choices": [
+			"fácil",
+			"interesante",
+			"difícil"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "If you understand nothing, the language is difficult: \"difícil\".",
+			"de": "Wer nichts versteht, findet die Sprache schwierig: „difícil“."
+		},
+		"tests": {
+			"word": {
+				"form": "difícil"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0049",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Mi hermana tiene el （　　） largo y rubio.",
+		"choices": [
+			"pie",
+			"brazo",
+			"pelo"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"Rubio\" (blond) describes hair: \"pelo\".",
+			"de": "„Rubio“ (blond) beschreibt die Haare: „pelo“."
+		},
+		"tests": {
+			"word": {
+				"form": "pelo"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0050",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Mi hijo tiene los （　　） azules, como su padre.",
+		"choices": [
+			"dientes",
+			"ojos",
+			"pies"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Blue is a usual colour for eyes: \"ojos\".",
+			"de": "Blau ist eine übliche Augenfarbe: „ojos“."
+		},
+		"tests": {
+			"word": {
+				"form": "ojo"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0051",
+		"section": "vocab",
+		"type": "context",
+		"stem": "El avión de Fátima sale a las seis. Tiene que estar en el （　　） a las cuatro.",
+		"choices": [
+			"colegio",
+			"aeropuerto",
+			"jardín"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Planes leave from the airport: \"aeropuerto\".",
+			"de": "Flugzeuge starten am Flughafen: „aeropuerto“."
+		},
+		"tests": {
+			"word": {
+				"form": "aeropuerto"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0052",
+		"section": "vocab",
+		"type": "context",
+		"stem": "La tienda de Jordi está en la （　　） Mayor, número 12.",
+		"choices": [
+			"mesa",
+			"calle",
+			"cara"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "An address with a house number is a street: \"calle\".",
+			"de": "Eine Adresse mit Hausnummer ist eine Straße: „calle“."
+		},
+		"tests": {
+			"word": {
+				"form": "calle"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0053",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Por la noche pongo el móvil en la mesa y me acuesto en la （　　）.",
+		"choices": [
+			"cama",
+			"nevera",
+			"ducha"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "You lie down in bed: \"me acuesto en la cama\".",
+			"de": "Man legt sich ins Bett: „me acuesto en la cama“."
+		},
+		"tests": {
+			"word": {
+				"form": "cama"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0054",
+		"section": "vocab",
+		"type": "context",
+		"stem": "La leche y el queso están en la （　　）, en la cocina.",
+		"choices": [
+			"nevera",
+			"cama",
+			"ventana"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Milk and cheese are kept in the fridge: \"nevera\".",
+			"de": "Milch und Käse sind im Kühlschrank: „nevera“."
+		},
+		"tests": {
+			"word": {
+				"form": "nevera"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0055",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Toda mi ropa está en el （　　） del dormitorio.",
+		"choices": [
+			"plato",
+			"armario",
+			"ordenador"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Clothes are kept in the wardrobe: \"armario\".",
+			"de": "Kleidung ist im Kleiderschrank: „armario“."
+		},
+		"tests": {
+			"word": {
+				"form": "armario"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0056",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Los sábados por la mañana compro fruta y verdura en el （　　） de la plaza.",
+		"choices": [
+			"museo",
+			"mercado",
+			"hospital"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Fruit and vegetables are bought at the market: \"mercado\".",
+			"de": "Obst und Gemüse kauft man auf dem Markt: „mercado“."
+		},
+		"tests": {
+			"word": {
+				"form": "mercado"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0057",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Mis hijos tienen siete y nueve años y van al （　　） en autobús.",
+		"choices": [
+			"hotel",
+			"colegio",
+			"bar"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Children of seven and nine go to school: \"colegio\".",
+			"de": "Kinder mit sieben und neun Jahren gehen zur Schule: „colegio“."
+		},
+		"tests": {
+			"word": {
+				"form": "colegio"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0058",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Somos tres y queremos dormir dos noches en Sevilla. Buscamos un （　　） en el centro.",
+		"choices": [
+			"colegio",
+			"hotel",
+			"banco"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "You sleep in a hotel when you travel: \"hotel\".",
+			"de": "Auf Reisen schläft man im Hotel: „hotel“."
+		},
+		"tests": {
+			"word": {
+				"form": "hotel"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0059",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Mañana Aitor tiene un （　　） de inglés y hoy estudia mucho.",
+		"choices": [
+			"examen",
+			"viaje",
+			"zumo"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "You study a lot before an exam: \"examen\".",
+			"de": "Vor einer Prüfung lernt man viel: „examen“."
+		},
+		"tests": {
+			"word": {
+				"form": "examen"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0060",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Mi （　　） favorito es el tenis.",
+		"choices": [
+			"idioma",
+			"apellido",
+			"deporte"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Tennis is a sport: \"deporte\". It is not a language or a surname.",
+			"de": "Tennis ist ein Sport: „deporte“. Es ist keine Sprache und kein Nachname."
+		},
+		"tests": {
+			"word": {
+				"form": "deporte"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0061",
+		"section": "vocab",
+		"type": "context",
+		"stem": "En verano, Leire va a la playa y （　　） en el mar todas las mañanas.",
+		"choices": [
+			"nada",
+			"escribe",
+			"conduce"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "In the sea you swim: \"nada\" (from nadar).",
+			"de": "Im Meer schwimmt man: „nada“ (von nadar)."
+		},
+		"tests": {
+			"word": {
+				"form": "nadar"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0062",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Los viernes vamos a un bar con música para （　　） con los amigos.",
+		"choices": [
+			"dormir",
+			"estudiar",
+			"bailar"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "A bar with music is a place to dance: \"bailar\".",
+			"de": "Eine Bar mit Musik ist ein Ort zum Tanzen: „bailar“."
+		},
+		"tests": {
+			"word": {
+				"form": "bailar"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0063",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Mi hija va a clases de música y le gusta mucho （　　） canciones en inglés.",
+		"choices": [
+			"beber",
+			"cantar",
+			"abrir"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Songs are sung: \"cantar canciones\".",
+			"de": "Lieder singt man: „cantar canciones“."
+		},
+		"tests": {
+			"word": {
+				"form": "cantar"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0064",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Le （　　） un correo a mi profesora para preguntar por el examen.",
+		"choices": [
+			"escribo",
+			"como",
+			"bebo"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "An email is written: \"escribo\" (from escribir).",
+			"de": "Eine E-Mail schreibt man: „escribo“ (von escribir)."
+		},
+		"tests": {
+			"word": {
+				"form": "escribir"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0065",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Por la mañana, en el metro, Malika （　　） música con el móvil.",
+		"choices": [
+			"come",
+			"escucha",
+			"duerme"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Music is listened to: \"escucha\" (from escuchar).",
+			"de": "Musik hört man: „escucha“ (von escuchar)."
+		},
+		"tests": {
+			"word": {
+				"form": "escuchar"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0066",
+		"section": "vocab",
+		"type": "context",
+		"stem": "El padre de Andrei no tiene coche porque no sabe （　　）.",
+		"choices": [
+			"nadar",
+			"conducir",
+			"cantar"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "To have a car you must be able to drive: \"conducir\".",
+			"de": "Für ein Auto muss man fahren können: „conducir“."
+		},
+		"tests": {
+			"word": {
+				"form": "conducir"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0067",
+		"section": "vocab",
+		"type": "context",
+		"stem": "El tren de Barcelona （　　） a Madrid a las 14:30.",
+		"choices": [
+			"bebe",
+			"llega",
+			"duerme"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "A train arrives somewhere at a time: \"llega\" (from llegar).",
+			"de": "Ein Zug kommt zu einer Uhrzeit an: „llega“ (von llegar)."
+		},
+		"tests": {
+			"word": {
+				"form": "llegar"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0068",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Los sábados por la noche （　　） con mis amigos y volvemos a casa a la una.",
+		"choices": [
+			"leo",
+			"salgo",
+			"desayuno"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "You go out with friends and come back home later: \"salgo\" (from salir).",
+			"de": "Man geht mit Freunden aus und kommt später nach Hause: „salgo“ (von salir)."
+		},
+		"tests": {
+			"word": {
+				"form": "salir"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0069",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Hoy trabajo hasta las ocho y （　　） a casa a las nueve.",
+		"choices": [
+			"pago",
+			"bebo",
+			"vuelvo"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "After work you go back home: \"vuelvo a casa\" (from volver).",
+			"de": "Nach der Arbeit kehrt man nach Hause zurück: „vuelvo a casa“ (von volver)."
+		},
+		"tests": {
+			"word": {
+				"form": "volver"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0070",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Mi abuela tiene ochenta años. Los domingos voy a su casa para （　　） con la comida y la ropa.",
+		"choices": [
+			"ayudar",
+			"desayunar",
+			"nadar"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "You go to your grandmother's house to help her with food and clothes: \"ayudar\".",
+			"de": "Man besucht die alte Großmutter, um beim Essen und bei der Wäsche zu helfen: „ayudar“."
+		},
+		"tests": {
+			"word": {
+				"form": "ayudar"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0071",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Xavi, ¿me （　　） mañana por teléfono? Mi número es el 612 345 789.",
+		"choices": [
+			"bebes",
+			"cierras",
+			"llamas"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "By telephone you call someone: \"llamas\" (from llamar).",
+			"de": "Am Telefon ruft man jemanden an: „llamas“ (von llamar)."
+		},
+		"tests": {
+			"word": {
+				"form": "llamar"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0072",
+		"section": "vocab",
+		"type": "context",
+		"stem": "A: Perdón, no （　　）. ¿Puede repetir, por favor?\nB: ¡Perdone! Hablo muy rápido, ¿verdad?",
+		"choices": [
+			"cocino",
+			"entiendo",
+			"pago"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "You ask someone to repeat when you don't understand: \"no entiendo\" (from entender).",
+			"de": "Um Wiederholung bittet man, wenn man nicht versteht: „no entiendo“ (von entender)."
+		},
+		"tests": {
+			"word": {
+				"form": "entender"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0073",
+		"section": "vocab",
+		"type": "context",
+		"stem": "La película （　　） a las diez y termina a las doce.",
+		"choices": [
+			"cierra",
+			"empieza",
+			"cuesta"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "A film starts at one time and ends at another: \"empieza\" (from empezar).",
+			"de": "Ein Film beginnt um eine Uhrzeit und endet um eine andere: „empieza“ (von empezar)."
+		},
+		"tests": {
+			"word": {
+				"form": "empezar"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0074",
+		"section": "vocab",
+		"type": "context",
+		"stem": "El curso de español （　　） en junio y en julio tenemos vacaciones.",
+		"choices": [
+			"viaja",
+			"termina",
+			"escribe"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "The course ends in June, then come the holidays: \"termina\" (from terminar).",
+			"de": "Der Kurs endet im Juni, danach sind Ferien: „termina“ (von terminar)."
+		},
+		"tests": {
+			"word": {
+				"form": "terminar"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0075",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Mi casa está arriba, en la montaña. Para llegar, tengo que （　　） a pie una hora desde el pueblo.",
+		"choices": [
+			"bajar",
+			"cerrar",
+			"subir"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "The house is up on the mountain, so you go up: \"subir\". \"Bajar\" means to go down.",
+			"de": "Das Haus liegt oben am Berg, also muss man hinaufgehen: „subir“. „Bajar“ heißt hinuntergehen."
+		},
+		"tests": {
+			"word": {
+				"form": "subir"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0076",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Hoy llevo una （　　） blanca y unos pantalones azules.",
+		"choices": [
+			"silla",
+			"camisa",
+			"nariz"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "You wear clothes: \"camisa\" (shirt). A chair is not something you wear.",
+			"de": "Man trägt Kleidung: „camisa“ (Hemd). Einen Stuhl trägt man nicht am Körper."
+		},
+		"tests": {
+			"word": {
+				"form": "camisa"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0077",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Para la fiesta, Sofía se pone un （　　） rojo muy bonito.",
+		"choices": [
+			"plato",
+			"vestido",
+			"jardín"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "You put on a dress for a party: \"vestido\".",
+			"de": "Für ein Fest zieht man ein Kleid an: „vestido“."
+		},
+		"tests": {
+			"word": {
+				"form": "vestido"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0078",
+		"section": "vocab",
+		"type": "context",
+		"stem": "En la tienda compro unos （　　） negros, número 42.",
+		"choices": [
+			"zapatos",
+			"huevos",
+			"plátanos"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Shoes come in sizes such as 42: \"zapatos\".",
+			"de": "Schuhe gibt es in Größen wie 42: „zapatos“."
+		},
+		"tests": {
+			"word": {
+				"form": "zapato"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0079",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Me gusta mucho la fruta: cada día como una （　　） y un plátano.",
+		"choices": [
+			"manzana",
+			"sopa",
+			"cerveza"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "An apple is a fruit: \"manzana\". Soup and beer are not.",
+			"de": "Ein Apfel ist Obst: „manzana“. Suppe und Bier nicht."
+		},
+		"tests": {
+			"word": {
+				"form": "manzana"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0080",
+		"section": "vocab",
+		"type": "context",
+		"stem": "En casa de mis abuelos, en Vigo, cenamos （　　） con patatas los viernes.",
+		"choices": [
+			"zumo",
+			"té",
+			"pescado"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Fish with potatoes is a dinner: \"pescado\". Juice and tea are drinks.",
+			"de": "Fisch mit Kartoffeln ist ein Abendessen: „pescado“. Saft und Tee sind Getränke."
+		},
+		"tests": {
+			"word": {
+				"form": "pescado"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0081",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Por la mañana bebo un （　　） de naranja.",
+		"choices": [
+			"zumo",
+			"pan",
+			"queso"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "You drink orange juice: \"zumo de naranja\". Bread and cheese are not drunk.",
+			"de": "Orangensaft trinkt man: „zumo de naranja“. Brot und Käse trinkt man nicht."
+		},
+		"tests": {
+			"word": {
+				"form": "zumo"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0082",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Tengo mucha sed. ¿Me das un （　　） de agua, por favor?",
+		"choices": [
+			"plato",
+			"vaso",
+			"bolso"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "When you are thirsty you ask for a glass of water: \"vaso\".",
+			"de": "Wer Durst hat, bittet um ein Glas Wasser: „vaso“."
+		},
+		"tests": {
+			"word": {
+				"form": "vaso"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0083",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Me llamo Li y mi （　　） es Wang, como el de mi padre.",
+		"choices": [
+			"número",
+			"teléfono",
+			"apellido"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "The family name you share with your father is your surname: \"apellido\".",
+			"de": "Der Name, den man mit dem Vater teilt, ist der Nachname: „apellido“."
+		},
+		"tests": {
+			"word": {
+				"form": "apellido"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0084",
+		"section": "vocab",
+		"type": "context",
+		"stem": "A: ¿Cuál es tu （　　） de teléfono?\nB: Es el 698 112 450.",
+		"choices": [
+			"número",
+			"nombre",
+			"precio"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "The answer is a phone number: \"número de teléfono\".",
+			"de": "Die Antwort ist eine Telefonnummer: „número de teléfono“."
+		},
+		"tests": {
+			"word": {
+				"form": "número"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0085",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Mi hermana Alba no tiene marido ni novio. Es （　　）.",
+		"choices": [
+			"soltera",
+			"casada",
+			"cansada"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "No husband and no boyfriend: she is single, \"soltera\". \"Casada\" means married.",
+			"de": "Kein Ehemann und kein Freund: Sie ist ledig, „soltera“. „Casada“ heißt verheiratet."
+		},
+		"tests": {
+			"word": {
+				"form": "soltero"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0086",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Mi vecino Rubén es muy （　　）: siempre habla conmigo y me ayuda con las bolsas.",
+		"choices": [
+			"aburrido",
+			"importante",
+			"simpático"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Someone who talks to you and helps you is nice: \"simpático\".",
+			"de": "Wer mit einem spricht und hilft, ist nett: „simpático“."
+		},
+		"tests": {
+			"word": {
+				"form": "simpático"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0087",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Esta película es muy （　　）: no pasa nada y me duermo.",
+		"choices": [
+			"divertida",
+			"rápida",
+			"aburrida"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Nothing happens and you fall asleep: the film is boring, \"aburrida\". \"Divertida\" means fun.",
+			"de": "Nichts passiert und man schläft ein: Der Film ist langweilig, „aburrida“. „Divertida“ heißt lustig."
+		},
+		"tests": {
+			"word": {
+				"form": "aburrido"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0088",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Mi profesora Yolanda tiene solo veintitrés años. Es muy （　　）.",
+		"choices": [
+			"vieja",
+			"larga",
+			"joven"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Twenty-three is young: \"joven\". \"Vieja\" means old.",
+			"de": "Mit dreiundzwanzig ist man jung: „joven“. „Vieja“ heißt alt."
+		},
+		"tests": {
+			"word": {
+				"form": "joven"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0089",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Mi coche tiene veinte años, pero el coche de Nuria es （　　）: es de este año.",
+		"choices": [
+			"nuevo",
+			"viejo",
+			"sucio"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "A car from this year is new: \"nuevo\". \"Viejo\" means old.",
+			"de": "Ein Auto von diesem Jahr ist neu: „nuevo“. „Viejo“ heißt alt."
+		},
+		"tests": {
+			"word": {
+				"form": "nuevo"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0090",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Los niños juegan en el jardín y vuelven con la ropa muy （　　）: tienen que ducharse.",
+		"choices": [
+			"limpia",
+			"sucia",
+			"cara"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "They need a shower, so their clothes are dirty: \"sucia\". \"Limpia\" means clean.",
+			"de": "Sie müssen duschen, also ist die Kleidung schmutzig: „sucia“. „Limpia“ heißt sauber."
+		},
+		"tests": {
+			"word": {
+				"form": "sucio"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0091",
+		"section": "vocab",
+		"type": "context",
+		"stem": "¡Cuidado! La sopa está muy （　　）.",
+		"choices": [
+			"alta",
+			"interesante",
+			"caliente"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "You warn someone because the soup is hot: \"caliente\".",
+			"de": "Man warnt, weil die Suppe heiß ist: „caliente“."
+		},
+		"tests": {
+			"word": {
+				"form": "caliente"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0092",
+		"section": "vocab",
+		"type": "context",
+		"stem": "El bar de Manolo está muy （　　）, al lado de mi casa.",
+		"choices": [
+			"cerca",
+			"lejos",
+			"tarde"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Next to your home means near: \"cerca\". \"Lejos\" means far.",
+			"de": "Neben dem eigenen Haus heißt nah: „cerca“. „Lejos“ heißt weit."
+		},
+		"tests": {
+			"word": {
+				"form": "cerca"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0093",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Tus gafas no están debajo de la mesa; están （　　） de la mesa, al lado del ordenador.",
+		"choices": [
+			"después",
+			"encima",
+			"antes"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Next to the computer, the glasses are on the table: \"encima de la mesa\".",
+			"de": "Neben dem Computer liegt die Brille auf dem Tisch: „encima de la mesa“."
+		},
+		"tests": {
+			"word": {
+				"form": "encima"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0094",
+		"section": "vocab",
+		"type": "context",
+		"stem": "（　　） de cenar, siempre me lavo los dientes y me acuesto.",
+		"choices": [
+			"Después",
+			"Antes",
+			"Encima"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "You brush your teeth and go to bed after dinner: \"después de cenar\". \"Antes\" means before.",
+			"de": "Zähne putzen und ins Bett gehen tut man nach dem Abendessen: „después de cenar“. „Antes“ heißt vorher."
+		},
+		"tests": {
+			"word": {
+				"form": "después"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0095",
+		"section": "vocab",
+		"type": "context",
+		"stem": "A: ¿Dónde está mamá?\nB: Está en la （　　）: está haciendo la cena.",
+		"choices": [
+			"ducha",
+			"clase",
+			"cocina"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "You make dinner in the kitchen: \"cocina\".",
+			"de": "Das Abendessen macht man in der Küche: „cocina“."
+		},
+		"tests": {
+			"word": {
+				"form": "cocina"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0096",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Hoy es lunes, 2 de marzo, y （　　） es martes.",
+		"choices": [
+			"ayer",
+			"siempre",
+			"mañana"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "The day after today is tomorrow: \"mañana\". \"Ayer\" is yesterday.",
+			"de": "Der Tag nach heute ist morgen: „mañana“. „Ayer“ heißt gestern."
+		},
+		"tests": {
+			"word": {
+				"form": "mañana"
+			}
+		}
+	}
+]

@@ -1,0 +1,1346 @@
+[
+	{
+		"id": "b2-long-text-0001",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Travailler à la campagne sans être seul\n\nÀ Saint-Pons-de-Thomières, petite commune de l'Hérault de 2 000 habitants, l'ancienne gare ne voit plus passer de trains depuis longtemps. Pourtant, chaque matin, une quinzaine de personnes y arrivent avec leur ordinateur portable. Depuis avril 2025, le bâtiment abrite La Halte, un espace de travail partagé où l'on peut louer un bureau à la journée ou au mois.\n\nL'idée vient d'Aurore Castanier, une traductrice de 38 ans qui s'est installée dans la région après avoir passé dix ans à Lyon. « Je pensais que le télétravail me rendrait plus libre, raconte-t-elle. En réalité, au bout de six mois, je ne parlais plus à personne de la journée, sauf à mon chat. » Elle a alors proposé à la mairie de rénover la gare, qui était vide et se dégradait lentement. La commune a accepté de financer les travaux, à condition que le lieu reste ouvert aux habitants le soir et le week-end.\n\nAujourd'hui, La Halte compte vingt-deux postes de travail, deux petites salles de réunion et une cuisine commune. Le tarif est volontairement modeste : 12 euros la journée, 150 euros le mois. Parmi les utilisateurs réguliers, on trouve des graphistes, un architecte, une comptable, mais aussi des salariés de grandes entreprises qui ne vont au siège qu'une ou deux fois par mois. Anas Ouraghi, ingénieur en informatique, en fait partie. « Chez moi, je travaillais dans la chambre de mon fils, explique-t-il. Ici, je sépare enfin la vie professionnelle et la vie de famille. Et puis, on s'entraide : la semaine dernière, l'architecte m'a donné des conseils pour agrandir ma maison. »\n\nLe soir, l'ambiance change. Le lieu accueille un atelier de couture, des cours d'informatique pour les retraités et, un jeudi sur deux, une soirée jeux. « Au début, certains habitants se méfiaient, reconnaît Aurore Castanier. Ils voyaient arriver des citadins et craignaient que le prix des maisons augmente. Le fait d'ouvrir la gare à tout le monde a beaucoup aidé. »\n\nCe type d'espace se multiplie en France, dans les grandes villes comme à la campagne. Selon une étude récente, on en compte plus de 3 500, dont près de la moitié hors des grandes agglomérations. Mais tous ne survivent pas. Faute d'utilisateurs assez nombreux, certains ferment au bout de deux ou trois ans, parce que les loyers ne couvrent pas les frais.\n\nLa Halte, elle, n'est pas encore rentable, et la mairie continue de payer le chauffage. Aurore Castanier reste pourtant optimiste. « Il faut du temps pour que les gens changent leurs habitudes, dit-elle. Mais si on m'avait dit il y a deux ans que des jeunes viendraient s'installer ici pour travailler dans une gare, je ne l'aurais pas cru. »"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-long-text-0001-1",
+				"stem": "Pourquoi Aurore Castanier a-t-elle eu l'idée de La Halte ?",
+				"choices": [
+					"Elle cherchait un logement moins cher qu'à Lyon.",
+					"Elle se sentait trop isolée en travaillant chez elle.",
+					"La mairie voulait trouver un usage pour la gare."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "After six months of working from home, “je ne parlais plus à personne de la journée”: she felt isolated. It was she who suggested the station to the town hall, not the other way round.",
+					"de": "Nach sechs Monaten im Homeoffice: „je ne parlais plus à personne de la journée“ – sie war isoliert. Die Idee mit dem Bahnhof schlug sie selbst der Gemeinde vor, nicht umgekehrt."
+				}
+			},
+			{
+				"id": "b2-long-text-0001-2",
+				"stem": "Quelle condition la commune a-t-elle posée ?",
+				"choices": [
+					"Le lieu doit accueillir les habitants en dehors des heures de bureau.",
+					"Le prix d'une journée ne doit jamais dépasser douze euros.",
+					"Les futurs utilisateurs doivent payer eux-mêmes une partie des travaux."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The town paid for the work on condition that the place stays open to residents “le soir et le week-end”. The price of 12 euros is the founder's choice, not a condition.",
+					"de": "Die Gemeinde zahlte unter der Bedingung, dass der Ort „le soir et le week-end“ für die Einwohner offen bleibt. Der Preis von 12 Euro ist keine Bedingung."
+				}
+			},
+			{
+				"id": "b2-long-text-0001-3",
+				"stem": "Qu'apprécie surtout Anas Ouraghi à La Halte ?",
+				"choices": [
+					"Il n'est plus obligé d'aller au siège de son entreprise.",
+					"Il y a rencontré un architecte qui construit sa maison.",
+					"Il arrive mieux à séparer son travail de sa vie privée."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "He says “je sépare enfin la vie professionnelle et la vie de famille”. The architect only gave him advice, and the trips to head office are those of other employees.",
+					"de": "Er sagt: „je sépare enfin la vie professionnelle et la vie de famille“. Der Architekt gab ihm nur Ratschläge; er baut kein Haus für ihn."
+				}
+			},
+			{
+				"id": "b2-long-text-0001-4",
+				"stem": "Selon Aurore Castanier, qu'est-ce qui a rassuré les habitants ?",
+				"choices": [
+					"la baisse du prix des maisons dans la commune",
+					"l'ouverture de la gare à toute la population",
+					"les cours d'informatique gratuits pour les retraités"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "She says that opening the station to everyone (“ouvrir la gare à tout le monde”) helped a lot. House prices were what residents feared would rise.",
+					"de": "Sie sagt, dass es sehr geholfen hat, den Bahnhof für alle zu öffnen („ouvrir la gare à tout le monde“). Die Hauspreise waren nur eine Sorge."
+				}
+			},
+			{
+				"id": "b2-long-text-0001-5",
+				"stem": "Que dit le texte sur ce type d'espaces en France ?",
+				"choices": [
+					"Leur nombre a nettement baissé au cours des dernières années.",
+					"Ils sont presque tous financés par les communes.",
+					"Certains ferment parce qu'ils attirent trop peu de monde."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Some close after two or three years “faute d'utilisateurs assez nombreux”. Their number is growing (“se multiplie”), and nothing says the towns pay for all of them.",
+					"de": "Manche schließen nach zwei oder drei Jahren „faute d'utilisateurs assez nombreux“. Ihre Zahl wächst („se multiplie“)."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-long-text-0002",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "« Ma voix doit disparaître derrière l'histoire »\n\nBertille Aubertin, 44 ans, a été comédienne de théâtre pendant quinze ans avant de devenir lectrice de livres audio. Depuis son petit studio de Vendôme, elle a enregistré plus de quatre-vingts romans. Rencontre.\n\nComment êtes-vous arrivée à ce métier ?\nUn peu par hasard. En 2017, une maison d'édition cherchait une voix féminine pour un roman policier, et un ami ingénieur du son a donné mon nom. Je croyais que ce serait facile : on lit, on enregistre, c'est fini. Je me suis vite rendu compte que c'était tout le contraire. Pour un livre de 300 pages, il faut compter une dizaine de jours de travail, sans parler de la préparation.\n\nEn quoi consiste cette préparation ?\nJe lis d'abord le livre entier, deux fois, crayon à la main. Je note les personnages, leur âge, leur origine, leur façon de parler. Je vérifie aussi la prononciation des noms étrangers et des mots techniques. Une fois, j'ai passé un après-midi entier au téléphone avec un ancien marin pour savoir comment on prononce le nom de certaines parties d'un bateau. Si je me trompe, les auditeurs me l'écrivent, croyez-moi !\n\nEst-ce que vous jouez les personnages comme au théâtre ?\nJustement, non, et c'est ce qui a été le plus difficile pour moi. Au théâtre, on exagère pour que le public du fond de la salle comprenne. Au micro, au contraire, il faut rester discret. Je change légèrement le rythme ou la hauteur de ma voix, mais si j'en fais trop, l'auditeur pense à moi et non plus à l'histoire.\n\nLe livre audio a beaucoup de succès en ce moment. Comment l'expliquez-vous ?\nLes gens ont de moins en moins de temps pour s'asseoir avec un livre, mais ils passent des heures dans les transports, en voiture ou à faire le ménage. Le livre audio leur permet de lire malgré tout. Certains m'ont avoué qu'ils n'avaient pas ouvert un roman depuis le lycée et qu'ils s'y étaient remis grâce à leurs écouteurs. Ça me touche beaucoup.\n\nOn entend parler de voix créées par ordinateur. Cela vous inquiète-t-il ?\nBien sûr. Pour des guides pratiques ou des textes très courts, ces voix sont déjà utilisées, et je comprends pourquoi : elles coûtent beaucoup moins cher. Mais je doute qu'une machine puisse rendre l'émotion d'un roman, ses silences, son humour. Ce qui me préoccupe davantage, c'est que les éditeurs ne paient plus correctement les lecteurs et que les jeunes finissent par renoncer à ce métier.\n\nQuel conseil donneriez-vous à quelqu'un qui voudrait se lancer ?\nÉcouter beaucoup, s'entraîner chaque jour et accepter les critiques. Et boire de l'eau ! Après six heures d'enregistrement, la voix se fatigue plus vite qu'on ne le croit."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-long-text-0002-1",
+				"stem": "Au début, comment Bertille Aubertin imaginait-elle ce travail ?",
+				"choices": [
+					"moins bien payé que le théâtre",
+					"plus simple qu'il ne l'est en réalité",
+					"plus solitaire que son ancien métier"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "She thought it would be easy (“je croyais que ce serait facile”) and soon saw it was “tout le contraire”.",
+					"de": "Sie dachte, es sei einfach („je croyais que ce serait facile“), und merkte bald, dass es „tout le contraire“ war."
+				}
+			},
+			{
+				"id": "b2-long-text-0002-2",
+				"stem": "Pourquoi a-t-elle téléphoné à un ancien marin ?",
+				"choices": [
+					"pour savoir comment prononcer certains mots",
+					"pour vérifier des faits racontés dans un roman",
+					"pour lui proposer de lire un passage du livre"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "She wanted to know how the names of parts of a boat are pronounced (“comment on prononce”). She did not check facts of the story.",
+					"de": "Sie wollte wissen, wie man Teile eines Schiffes ausspricht („comment on prononce“). Fakten der Handlung prüfte sie nicht."
+				}
+			},
+			{
+				"id": "b2-long-text-0002-3",
+				"stem": "Qu'est-ce qui a été le plus difficile pour elle en passant au micro ?",
+				"choices": [
+					"lire chaque livre deux fois avant l'enregistrement",
+					"imiter l'âge et l'origine de chaque personnage",
+					"apprendre à jouer de façon moins exagérée"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "On the stage one exaggerates, but at the microphone “il faut rester discret”; she says this was “le plus difficile”.",
+					"de": "Auf der Bühne übertreibt man, am Mikrofon aber „il faut rester discret“; das war für sie „le plus difficile“."
+				}
+			},
+			{
+				"id": "b2-long-text-0002-4",
+				"stem": "Selon elle, pourquoi le livre audio a-t-il du succès ?",
+				"choices": [
+					"On peut l'écouter tout en faisant autre chose.",
+					"Il coûte moins cher qu'un livre imprimé.",
+					"Les lycéens s'en servent pour leurs études."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "People listen while travelling, driving or cleaning: the audiobook lets them read “malgré tout”. The lycée is only mentioned as the last time some listeners read a novel.",
+					"de": "Man hört beim Fahren oder Putzen zu: So kann man „malgré tout“ lesen. Das Gymnasium wird nur als Zeitpunkt des letzten gelesenen Romans erwähnt."
+				}
+			},
+			{
+				"id": "b2-long-text-0002-5",
+				"stem": "Qu'est-ce qui l'inquiète le plus au sujet des voix créées par ordinateur ?",
+				"choices": [
+					"Les auditeurs ne remarqueront bientôt plus la différence.",
+					"La profession risque de ne plus attirer de jeunes.",
+					"Elles rendent déjà très bien l'émotion des romans."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "What worries her more (“me préoccupe davantage”) is low pay for readers and young people giving up the job. She doubts machines can render a novel's emotion.",
+					"de": "Mehr Sorgen macht ihr („me préoccupe davantage“), dass Sprecher schlecht bezahlt werden und junge Leute den Beruf aufgeben. Sie bezweifelt, dass Maschinen Gefühle wiedergeben."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-long-text-0003",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Pourquoi j'ai arrêté de vouloir parler « sans accent »\n\nJe m'appelle Bożena, je suis polonaise et je vis en Savoie depuis neuf ans. Je travaille comme infirmière à Moûtiers, je rêve en français et je fais même des fautes d'orthographe en polonais, ce qui amuse beaucoup ma mère quand je lui écris. Pourtant, dès que j'ouvre la bouche, on me demande d'où je viens. Pendant longtemps, cette question m'a blessée. Aujourd'hui, elle me fait sourire, et je voudrais vous expliquer pourquoi.\n\nLes premières années, j'étais obsédée par mon accent. J'écoutais la radio en répétant les phrases, je m'enregistrais, j'ai même payé une orthophoniste pour corriger mes « r ». J'avais l'impression que tant qu'on entendrait mon accent, je resterais une étrangère, quels que soient mes efforts. Le pire, c'était au travail : certains patients âgés me faisaient répéter, alors que je savais très bien qu'ils m'avaient comprise.\n\nLe déclic est venu d'une collègue, Rosine, qui est née en Guadeloupe et a grandi à Marseille. Un soir, après une garde difficile, je lui ai avoué que je me sentais ridicule. Elle a ri et m'a répondu : « Tout le monde a un accent. Le mien change selon la personne à qui je parle, et personne ne pense que je suis moins française pour autant. » Je n'y avais jamais réfléchi. Les Parisiens trouvent que les Toulousains ont un accent, et les Toulousains pensent exactement la même chose des Parisiens.\n\nJ'ai ensuite lu quelques articles de chercheurs en linguistique. Ils expliquent qu'après l'adolescence, il est rare de perdre complètement son accent dans une langue étrangère, et que ce n'est pas un problème tant qu'on est compris. Ce qui compte, c'est la clarté : bien articuler, respecter le rythme de la phrase, ne pas parler trop vite. J'ai donc changé d'objectif. Au lieu de chercher à imiter une présentatrice du journal télévisé, je travaille ce qui gêne vraiment la compréhension, par exemple la différence entre « dessus » et « dessous », que je confondais souvent.\n\nJe ne prétends pas que tout soit devenu simple. Il m'arrive encore de sentir qu'au téléphone, on me prend moins au sérieux. Mais je refuse désormais d'en avoir honte. Mon accent raconte d'où je viens, et c'est une partie de mon histoire que je n'ai aucune envie d'effacer.\n\nSi vous apprenez une langue, mon conseil est simple : ne laissez pas la peur de votre accent vous empêcher de parler. Les gens retiennent bien plus ce que vous dites que la manière dont vous prononcez les voyelles. Et si quelqu'un vous demande d'où vous venez, profitez-en pour lui raconter votre histoire."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-long-text-0003-1",
+				"stem": "Que faisait Bożena au début pour changer sa prononciation ?",
+				"choices": [
+					"Elle évitait autant que possible de téléphoner.",
+					"Elle demandait à ses patients de la corriger.",
+					"Elle a pris des séances avec une spécialiste."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "She paid “une orthophoniste” (a speech therapist) to correct her “r”. The phone is mentioned only later, as a place where she still feels judged.",
+					"de": "Sie bezahlte „une orthophoniste“ (eine Logopädin) für ihr „r“. Das Telefon wird erst später erwähnt."
+				}
+			},
+			{
+				"id": "b2-long-text-0003-2",
+				"stem": "Qu'est-ce qui la gênait au travail ?",
+				"choices": [
+					"Des patients la faisaient répéter sans en avoir besoin.",
+					"Ses collègues relevaient souvent ses fautes d'orthographe.",
+					"On lui interdisait de parler polonais aux patients."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Some older patients made her repeat “alors que je savais très bien qu'ils m'avaient comprise”. The spelling mistakes she mentions are in Polish.",
+					"de": "Ältere Patienten ließen sie wiederholen, „alors que je savais très bien qu'ils m'avaient comprise“. Die Rechtschreibfehler macht sie auf Polnisch."
+				}
+			},
+			{
+				"id": "b2-long-text-0003-3",
+				"stem": "Qu'a-t-elle compris grâce à sa collègue Rosine ?",
+				"choices": [
+					"Avec assez d'entraînement, on finit par perdre son accent.",
+					"Avoir un accent est normal, y compris pour les Français.",
+					"Il vaut mieux changer d'accent selon son interlocuteur."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Rosine says “Tout le monde a un accent”, and Parisians and Toulousains each hear an accent in the other. That her own accent changes is just her case, not advice.",
+					"de": "Rosine sagt: „Tout le monde a un accent“; Pariser und Toulouser hören beim anderen einen Akzent. Dass sich ihr eigener Akzent ändert, ist kein Rat."
+				}
+			},
+			{
+				"id": "b2-long-text-0003-4",
+				"stem": "Quel est aujourd'hui son objectif quand elle travaille sa prononciation ?",
+				"choices": [
+					"ressembler le plus possible aux journalistes de la télévision",
+					"éviter les malentendus en parlant de façon plus nette",
+					"lire davantage d'articles écrits par des chercheurs"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Instead of imitating a TV presenter, she works on what really hinders understanding: “Ce qui compte, c'est la clarté”.",
+					"de": "Statt eine Nachrichtensprecherin nachzuahmen, übt sie, was das Verstehen stört: „Ce qui compte, c'est la clarté“."
+				}
+			},
+			{
+				"id": "b2-long-text-0003-5",
+				"stem": "Quelle est l'idée principale du texte ?",
+				"choices": [
+					"Les accents régionaux gênent davantage que les accents étrangers.",
+					"Il faut commencer une langue très jeune pour bien la parler.",
+					"Un accent n'empêche pas de communiquer et n'a pas à être caché."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "She refuses to be ashamed of her accent and says people remember “ce que vous dites” more than your vowels. Nothing says one must start young.",
+					"de": "Sie schämt sich nicht mehr für ihren Akzent: Man erinnert sich an „ce que vous dites“, nicht an die Vokale."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-long-text-0004",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Université populaire du Centre-Bretagne – Loudéac\nConditions générales d'inscription – année 2026-2027\n\nQui peut s'inscrire ?\nNos cours sont ouverts à toute personne de plus de 16 ans, sans condition de diplôme. Les mineurs présentent une autorisation signée par un parent. Aucun examen n'est organisé à la fin des cours : on vient pour le plaisir d'apprendre, pas pour obtenir une note.\n\nComment s'inscrire ?\nLes inscriptions ouvrent le lundi 31 août 2026 à 9 h, en ligne sur notre site ou à l'accueil de la Maison des associations, 12 rue des Augustins. Les places sont attribuées dans l'ordre d'arrivée des dossiers. Pour les cours les plus demandés (langues, informatique, poterie), nous vous conseillons de vous inscrire dès les premiers jours. Lorsqu'un cours est complet, vous pouvez vous inscrire sur une liste d'attente ; nous vous contacterons si une place se libère.\n\nCotisation et tarifs\nChaque participant paie d'abord une cotisation annuelle de 20 euros, valable pour tous les cours de l'année. S'y ajoute le prix de chaque cours, qui dépend du nombre de séances. Les demandeurs d'emploi et les étudiants paient demi-tarif, sur présentation d'un justificatif. Le paiement en trois fois est possible, à condition de remettre les trois chèques au moment de l'inscription.\n\nSéance d'essai\nVous hésitez ? La première séance de chaque cours est une séance d'essai. Si le cours ne vous convient pas, prévenez l'accueil avant la deuxième séance : le prix du cours vous sera rendu en totalité. La cotisation annuelle, elle, reste due.\n\nAbsences et annulations\nMerci de prévenir l'animateur si vous ne pouvez pas venir. Les séances manquées ne sont pas remboursées et ne peuvent pas être rattrapées dans un autre groupe. Si une séance est annulée par l'Université populaire (maladie de l'animateur, salle indisponible), elle est reportée à une date ultérieure. Si moins de six personnes sont inscrites à un cours le 15 septembre, celui-ci n'a pas lieu ; les participants peuvent alors choisir un autre cours ou demander à être remboursés.\n\nMatériel\nPour la plupart des cours, le matériel est fourni. Pour les ateliers de peinture, de couture et de cuisine, une liste vous est remise lors de la première séance, et chacun apporte ensuite ses propres fournitures.\n\nVie de l'association\nL'Université populaire n'est pas une école comme les autres. Nos cours sont animés par des bénévoles passionnés ou par des professionnels qui acceptent une rémunération modeste. Ils ne sont pas forcément enseignants de métier : ce qui compte pour nous, c'est leur envie de partager. Chaque participant devient membre de l'association et peut voter lors de l'assemblée générale, qui aura lieu cette année le samedi 14 novembre. Vous avez une idée de cours ou vous souhaitez partager un savoir-faire ? Parlez-en à l'accueil : beaucoup de nos ateliers sont nés d'une simple proposition d'un participant."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-long-text-0004-1",
+				"stem": "Que dit le texte sur la fin des cours ?",
+				"choices": [
+					"Les participants assidus reçoivent un diplôme.",
+					"Les participants ne sont pas évalués.",
+					"Un examen est proposé à ceux qui le veulent."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“Aucun examen n'est organisé”: people come to learn, “pas pour obtenir une note”.",
+					"de": "„Aucun examen n'est organisé“: Man kommt zum Lernen, „pas pour obtenir une note“."
+				}
+			},
+			{
+				"id": "b2-long-text-0004-2",
+				"stem": "Que se passe-t-il quand un cours n'a plus de places ?",
+				"choices": [
+					"On peut être prévenu si quelqu'un renonce.",
+					"On est inscrit d'office dans un autre groupe.",
+					"On paie un demi-tarif pour le cours suivant."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "You can join a waiting list and are contacted “si une place se libère”. Half price is for jobseekers and students.",
+					"de": "Man kommt auf eine Warteliste und wird angerufen, „si une place se libère“. Den halben Preis zahlen Arbeitssuchende und Studierende."
+				}
+			},
+			{
+				"id": "b2-long-text-0004-3",
+				"stem": "Une personne quitte un cours juste après la séance d'essai. Qu'est-ce qu'on lui rend ?",
+				"choices": [
+					"le prix du cours, mais pas la cotisation",
+					"la cotisation annuelle et le prix du cours",
+					"la moitié du prix du cours et de la cotisation"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The course price is refunded “en totalité”, but the annual membership fee “reste due”.",
+					"de": "Der Kurspreis wird „en totalité“ erstattet, der Jahresbeitrag aber „reste due“."
+				}
+			},
+			{
+				"id": "b2-long-text-0004-4",
+				"stem": "Un animateur est malade. Qu'arrive-t-il à sa séance ?",
+				"choices": [
+					"Elle est remboursée aux participants.",
+					"Elle a lieu dans un autre groupe.",
+					"Elle est déplacée à un autre jour."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "A session cancelled by the association “est reportée à une date ultérieure”. Missed sessions cannot be made up in another group.",
+					"de": "Eine vom Verein abgesagte Sitzung „est reportée à une date ultérieure“. In einer anderen Gruppe kann man nichts nachholen."
+				}
+			},
+			{
+				"id": "b2-long-text-0004-5",
+				"stem": "Que dit le texte sur les animateurs ?",
+				"choices": [
+					"Ils doivent avoir travaillé comme enseignants.",
+					"Ils sont tous élus par l'assemblée générale.",
+					"Ils peuvent être payés, mais pas beaucoup."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Some are volunteers, others professionals “qui acceptent une rémunération modeste”. They are not necessarily teachers (“pas forcément enseignants de métier”).",
+					"de": "Manche sind Ehrenamtliche, andere Profis, „qui acceptent une rémunération modeste“. Lehrer müssen sie nicht sein („pas forcément enseignants de métier“)."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-long-text-0005",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Quand la ville éteint ses lampadaires\n\nDepuis le 1er février 2026, Castelnaudary plonge dans le noir chaque nuit. Entre minuit et 5 heures, la plupart des lampadaires de cette ville de l'Aude de 11 000 habitants sont éteints. Seuls restent allumés ceux du centre historique, des abords de la gare et de deux grands carrefours. La mesure avait d'abord été testée pendant six mois dans deux quartiers avant d'être étendue à toute la commune.\n\nPour la municipalité, l'argument principal est financier. « L'éclairage public représentait près d'un tiers de notre facture d'électricité, explique Jean-Baptiste Sarrail, adjoint chargé des travaux. Avec l'extinction nocturne, nous économisons environ 90 000 euros par an, ce qui va nous permettre de remplacer les vieilles lampes par des modèles qui consomment moins. »\n\nMais l'argent n'est pas la seule raison. Ségolène Ferrandon, membre d'un club d'astronomie local, se réjouit de pouvoir à nouveau observer la Voie lactée depuis son jardin. « Il y a dix ans, on ne voyait presque plus rien. Aujourd'hui, même les enfants du quartier viennent regarder les étoiles avec mon télescope. » Les spécialistes de la nature rappellent aussi que la lumière artificielle perturbe de nombreux animaux : certains oiseaux migrateurs se perdent, et les insectes nocturnes, attirés par les lampes, s'épuisent à tourner autour au lieu de se nourrir.\n\nTous les habitants ne partagent pas cet enthousiasme. Abdoulaye Niang, qui travaille de nuit dans une usine de la zone industrielle, rentre chez lui à vélo vers 1 heure du matin. « Je ne me sens pas en danger, mais je ne vois plus les trous dans la route. J'ai dû acheter une lampe beaucoup plus puissante. » D'autres, surtout des personnes âgées, disent avoir peur de sortir le soir, même si elles le font rarement après minuit.\n\nLa question de la sécurité revient souvent dans les discussions. Pourtant, selon la gendarmerie, le nombre de cambriolages n'a pas augmenté depuis l'extinction. Les chercheurs qui ont étudié des centaines de communes dans le même cas arrivent à une conclusion semblable : la plupart des vols ont lieu en journée, quand les logements sont vides, et non au milieu de la nuit.\n\nPour répondre aux inquiétudes, la mairie a promis quelques ajustements. Pendant la fête de la ville, en août, et pendant les fêtes de fin d'année, l'éclairage restera allumé toute la nuit. Une rue proche de la zone industrielle sera aussi équipée de lampes qui s'allument seulement au passage d'un piéton ou d'un cycliste. « Nous ne voulons pas imposer le noir à tout prix, résume Jean-Baptiste Sarrail. Nous voulons éclairer là où c'est utile, et seulement quand c'est utile. »"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-long-text-0005-1",
+				"stem": "Comment la mesure a-t-elle été mise en place ?",
+				"choices": [
+					"Elle a d'abord été essayée dans une partie de la ville.",
+					"Elle a commencé par le centre historique et la gare.",
+					"Elle a été décidée après un vote des habitants."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "It was first “testée pendant six mois dans deux quartiers” before being extended. The historic centre and the station are the places where the lights stay on.",
+					"de": "Sie wurde zuerst „pendant six mois dans deux quartiers“ getestet. Im historischen Zentrum und am Bahnhof bleibt das Licht an."
+				}
+			},
+			{
+				"id": "b2-long-text-0005-2",
+				"stem": "À quoi servira l'argent économisé, selon Jean-Baptiste Sarrail ?",
+				"choices": [
+					"à installer davantage de lampadaires au centre-ville",
+					"à moderniser l'éclairage pour qu'il consomme moins",
+					"à payer une partie de l'électricité des écoles"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The savings will be used to replace old lamps “par des modèles qui consomment moins”.",
+					"de": "Mit dem Geld werden alte Lampen ersetzt, „par des modèles qui consomment moins“."
+				}
+			},
+			{
+				"id": "b2-long-text-0005-3",
+				"stem": "Que raconte Ségolène Ferrandon ?",
+				"choices": [
+					"Les enfants du quartier ont fondé un club d'astronomie.",
+					"Elle a dû s'acheter un télescope plus puissant.",
+					"Elle voit de nouveau les étoiles depuis chez elle."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "She can again observe the Milky Way “depuis son jardin”. The children come to use her telescope; they did not found a club, and the powerful lamp is Abdoulaye Niang's purchase.",
+					"de": "Sie kann die Milchstraße wieder „depuis son jardin“ sehen. Die Kinder benutzen ihr Teleskop; die stärkere Lampe hat Abdoulaye Niang gekauft."
+				}
+			},
+			{
+				"id": "b2-long-text-0005-4",
+				"stem": "Quel problème Abdoulaye Niang rencontre-t-il ?",
+				"choices": [
+					"Il a peur d'être attaqué en rentrant du travail.",
+					"Il distingue mal l'état de la route la nuit.",
+					"Il doit désormais rentrer chez lui en voiture."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "He says “je ne vois plus les trous dans la route”, but also “je ne me sens pas en danger”, so fear is not his problem.",
+					"de": "Er sagt: „je ne vois plus les trous dans la route“, aber auch „je ne me sens pas en danger“."
+				}
+			},
+			{
+				"id": "b2-long-text-0005-5",
+				"stem": "Que dit le texte sur la sécurité ?",
+				"choices": [
+					"Les cambriolages ne sont pas plus nombreux qu'avant.",
+					"La gendarmerie a demandé de rallumer certaines rues.",
+					"Les vols ont surtout lieu entre minuit et 5 heures."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "According to the gendarmerie, the number of burglaries “n'a pas augmenté”, and most thefts happen during the day, not at night.",
+					"de": "Laut Gendarmerie ist die Zahl der Einbrüche nicht gestiegen („n'a pas augmenté“); die meisten Diebstähle passieren tagsüber."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-long-text-0006",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Les jeux de société sortent du placard\n\nLe vendredi soir, il faut réserver sa table au Dé Cassé, à Montélimar. Ce bar d'un genre particulier, ouvert en 2024 par Florentin Roquebrune et Lan Huynh, propose plus de 600 jeux de société, rangés sur des étagères qui montent jusqu'au plafond. Le principe est simple : on paie 5 euros par personne pour jouer aussi longtemps qu'on le souhaite, et l'on commande à boire ou à manger si l'on en a envie.\n\nIl y a quelques années, l'idée aurait fait sourire. Les jeux de société semblaient réservés aux enfants ou aux longues soirées d'hiver en famille. Pourtant, le secteur connaît une croissance remarquable : en France, il s'en vend désormais plus de 40 millions de boîtes par an, et des centaines de nouveautés arrivent chaque année dans les magasins. Les bars consacrés au jeu se sont multipliés, y compris dans des villes moyennes.\n\nComment expliquer ce succès ? Pour Lan Huynh, ancienne professeure de mathématiques, la réponse est évidente. « Les gens passent leurs journées devant des écrans. Ici, on range son téléphone, on se regarde, on rit, on se dispute un peu. C'est un vrai moment ensemble. » Les jeux eux-mêmes ont aussi beaucoup changé. À côté des grands classiques, on trouve des jeux coopératifs, dans lesquels tous les joueurs gagnent ou perdent ensemble, ou des jeux d'enquête où il faut résoudre un mystère en équipe.\n\nCe qui fait la différence au Dé Cassé, ce sont les animateurs. Ils sont trois, et leur rôle consiste à conseiller les clients et à leur expliquer les règles. « Personne n'aime lire un livret de vingt pages avant de commencer, remarque Florentin Roquebrune. Nous, on explique en cinq minutes, et on reste à côté pendant le premier tour. » Selon lui, la plupart des clients ne connaissent que deux ou trois jeux en arrivant ; ils repartent souvent avec une liste de titres à acheter.\n\nLe public est très varié. En semaine, l'après-midi, des retraités viennent jouer aux cartes, tandis que des étudiants occupent les grandes tables le soir. Le dimanche matin est réservé aux familles avec de jeunes enfants. Une fois par mois, le bar organise aussi un tournoi, dont les gagnants repartent avec un jeu offert par un éditeur de la région.\n\nLes deux associés reconnaissent que le métier n'est pas toujours facile. Les boîtes s'abîment, les petites pièces disparaissent, et il faut sans cesse en racheter. Le bar n'a commencé à faire des bénéfices qu'au bout de dix-huit mois. Mais ils ne regrettent rien. « Le plus beau compliment, sourit Lan Huynh, c'est quand des clients qui ne se connaissaient pas finissent la soirée à la même table. »"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-long-text-0006-1",
+				"stem": "Comment fonctionne le Dé Cassé ?",
+				"choices": [
+					"On paie selon le nombre d'heures passées à jouer.",
+					"On paie un prix fixe et on joue sans limite de temps.",
+					"On doit commander un repas pour accéder aux jeux."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Everyone pays 5 euros “pour jouer aussi longtemps qu'on le souhaite”; food and drinks are optional (“si l'on en a envie”).",
+					"de": "Man zahlt 5 Euro, „pour jouer aussi longtemps qu'on le souhaite“; Essen und Trinken sind freiwillig."
+				}
+			},
+			{
+				"id": "b2-long-text-0006-2",
+				"stem": "Que dit le texte sur les jeux de société en France ?",
+				"choices": [
+					"Ils se vendent surtout pendant les vacances d'hiver.",
+					"Ils intéressent désormais surtout les enfants.",
+					"Leurs ventes ont nettement augmenté."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The sector shows “une croissance remarquable” with over 40 million boxes a year. Children and winter evenings were the old image.",
+					"de": "Die Branche zeigt „une croissance remarquable“ mit über 40 Millionen Schachteln pro Jahr. Kinder und Winterabende waren das alte Bild."
+				}
+			},
+			{
+				"id": "b2-long-text-0006-3",
+				"stem": "Selon Lan Huynh, pourquoi les gens viennent-ils jouer ?",
+				"choices": [
+					"pour partager un moment sans téléphone",
+					"pour retrouver les jeux de leur enfance",
+					"pour revoir des notions de mathématiques"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "She says people spend their days in front of screens; here they put their phone away for “un vrai moment ensemble”. Mathematics is only her former job.",
+					"de": "Sie sagt, hier legt man das Handy weg für „un vrai moment ensemble“. Mathematik war nur ihr früherer Beruf."
+				}
+			},
+			{
+				"id": "b2-long-text-0006-4",
+				"stem": "Quel est le rôle des animateurs ?",
+				"choices": [
+					"Ils organisent chaque mois le tournoi du bar.",
+					"Ils vendent aux clients leurs jeux préférés.",
+					"Ils aident les clients à se lancer dans un jeu."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "They advise customers and explain the rules “en cinq minutes”, staying nearby during the first round. Customers buy games elsewhere.",
+					"de": "Sie beraten und erklären die Regeln „en cinq minutes“ und bleiben in der ersten Runde dabei."
+				}
+			},
+			{
+				"id": "b2-long-text-0006-5",
+				"stem": "Selon les associés, qu'est-ce qui rend le métier difficile ?",
+				"choices": [
+					"Les clients restent trop longtemps à leur table.",
+					"Il faut souvent remplacer du matériel abîmé.",
+					"Les éditeurs ne leur offrent jamais de jeux."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Boxes get damaged and pieces go missing, so “il faut sans cesse en racheter”. A publisher actually gives prizes for the tournament.",
+					"de": "Schachteln gehen kaputt und Teile verschwinden, „il faut sans cesse en racheter“. Ein Verlag stiftet sogar Preise."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-long-text-0007",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "« Un piano, c'est comme une personne : il a son caractère »\n\nFañch Kerdraon, 52 ans, accorde et répare des pianos dans la région de Morlaix depuis près de trente ans. Il parcourt chaque année plus de 30 000 kilomètres pour se rendre chez ses clients. Nous l'avons suivi pendant une journée.\n\nComment devient-on accordeur de pianos ?\nJ'ai suivi une formation de deux ans dans une école spécialisée, après le bac. Mais je dirais qu'on apprend vraiment le métier sur le terrain, à côté de quelqu'un d'expérimenté. Mon premier patron ne m'a laissé accorder seul qu'au bout d'un an, et encore, il repassait souvent derrière moi ! Il faut une oreille fine, bien sûr, mais surtout beaucoup de patience. Un piano a plus de deux cents cordes, et chacune doit être réglée à la main.\n\nQui sont vos clients ?\nDes familles, surtout, mais aussi des écoles de musique, des salles de concert et quelques musiciens professionnels. Les familles me font souvent venir parce qu'un enfant commence des cours. Parfois, c'est plus émouvant : on me demande de remettre en état le piano d'une grand-mère, resté fermé pendant vingt ans. Dans ce cas, je préviens toujours les gens que la réparation peut coûter plus cher que l'instrument lui-même. Certains décident de la faire quand même, pour les souvenirs.\n\nÀ quelle fréquence faut-il accorder un piano ?\nEn principe une fois par an, deux fois si on joue beaucoup. Ce n'est pas l'usage qui dérègle le plus un piano, ce sont l'humidité et les changements de température. Ici, en Bretagne, l'air est humide une grande partie de l'année, alors je conseille de ne jamais placer l'instrument contre un mur extérieur ni près d'un radiateur. Beaucoup de problèmes viennent simplement de là.\n\nOn dit que les pianos numériques remplacent peu à peu les pianos acoustiques. Est-ce que vous le ressentez ?\nOui, les ventes de pianos traditionnels ont beaucoup baissé. Les numériques sont moins chers, plus légers, et on peut jouer avec un casque sans déranger les voisins. Je comprends ceux qui les choisissent, surtout en appartement. Mais je constate aussi un mouvement inverse : des jeunes adultes qui ont appris sur un clavier numérique veulent ensuite un « vrai » piano, parce que le toucher et le son n'ont rien à voir.\n\nQu'est-ce que vous aimez le plus dans votre métier ?\nLe moment où le pianiste se met à jouer après mon passage et où son visage change. Et puis j'aime le fait qu'aucun piano ne ressemble à un autre. Deux instruments du même modèle, fabriqués la même année, n'auront jamais exactement le même son. Un piano, c'est comme une personne : il a son caractère, et il faut apprendre à le connaître."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-long-text-0007-1",
+				"stem": "Selon Fañch Kerdraon, comment apprend-on surtout le métier ?",
+				"choices": [
+					"en suivant une longue formation à l'école",
+					"en commençant par apprendre à jouer du piano",
+					"en pratiquant auprès d'un professionnel"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "He did a two-year course, but says one really learns “sur le terrain, à côté de quelqu'un d'expérimenté”.",
+					"de": "Er hat eine Ausbildung gemacht, aber man lernt den Beruf wirklich „sur le terrain, à côté de quelqu'un d'expérimenté“."
+				}
+			},
+			{
+				"id": "b2-long-text-0007-2",
+				"stem": "Que dit-il aux clients qui veulent faire réparer un vieux piano de famille ?",
+				"choices": [
+					"qu'un piano fermé depuis longtemps est perdu",
+					"que les travaux peuvent coûter plus que le piano",
+					"qu'un piano numérique serait plus raisonnable"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "He warns that the repair “peut coûter plus cher que l'instrument lui-même”; some still do it for the memories.",
+					"de": "Er warnt, dass die Reparatur „peut coûter plus cher que l'instrument lui-même“; manche lassen sie trotzdem machen."
+				}
+			},
+			{
+				"id": "b2-long-text-0007-3",
+				"stem": "D'après lui, qu'est-ce qui dérègle le plus un piano ?",
+				"choices": [
+					"l'air humide et les variations de chaleur",
+					"le fait qu'on en joue tous les jours",
+					"les déménagements d'un logement à l'autre"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“Ce n'est pas l'usage” but “l'humidité et les changements de température” that put a piano out of tune most.",
+					"de": "„Ce n'est pas l'usage“, sondern „l'humidité et les changements de température“ verstimmen ein Klavier am meisten."
+				}
+			},
+			{
+				"id": "b2-long-text-0007-4",
+				"stem": "Que pense-t-il des pianos numériques ?",
+				"choices": [
+					"Il les déconseille à ceux qui vivent en appartement.",
+					"Il trouve que leur son vaut celui d'un vrai piano.",
+					"Il comprend que certaines personnes les choisissent."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "He says “Je comprends ceux qui les choisissent, surtout en appartement”. He also says touch and sound “n'ont rien à voir” with a real piano.",
+					"de": "Er sagt: „Je comprends ceux qui les choisissent, surtout en appartement“. Klang und Anschlag „n'ont rien à voir“ mit einem echten Klavier."
+				}
+			},
+			{
+				"id": "b2-long-text-0007-5",
+				"stem": "Pourquoi compare-t-il un piano à une personne ?",
+				"choices": [
+					"Il change de caractère selon le pianiste.",
+					"Chaque instrument a un son bien à lui.",
+					"Il devient plus fragile en vieillissant."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "No two pianos are alike: even two of the same model and year “n'auront jamais exactement le même son”.",
+					"de": "Kein Klavier gleicht dem anderen: Selbst zwei gleiche Modelle „n'auront jamais exactement le même son“."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-long-text-0008",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Dans la cour de l'école, le bitume laisse place aux arbres\n\nPendant les vacances de printemps 2026, les pelleteuses ont remplacé les élèves dans la cour de l'école élémentaire des Gibjoncs, à Bourges. En trois semaines, près de la moitié des 1 800 mètres carrés de bitume ont été retirés. À la place, on trouve désormais une petite colline couverte d'herbe, une vingtaine d'arbres, des copeaux de bois, un potager et des bancs installés à l'ombre.\n\nLe projet est né d'un constat simple : l'été, la cour devenait impossible à utiliser. « En juin dernier, nous avons mesuré 52 degrés au sol en début d'après-midi, raconte la directrice, Sabine Gourdon. Les enfants se collaient contre le mur pour trouver un peu d'ombre, et certains avaient mal à la tête en rentrant en classe. » Avec le réchauffement climatique, ces épisodes de forte chaleur risquent de se multiplier. La ville a donc décidé de transformer peu à peu les cours de ses écoles, en commençant par celles qui en avaient le plus besoin.\n\nCe qui distingue ce projet, c'est la manière dont il a été conçu. Les élèves ont été associés dès le départ. Pendant plusieurs mois, ils ont dessiné la cour de leurs rêves, voté pour les idées qu'ils préféraient et même rencontré l'architecte. Certaines propositions, comme une piscine ou une tyrolienne, n'ont pas été retenues, mais d'autres ont été réalisées, notamment une cabane en bois et un coin calme pour lire.\n\nLa nouvelle cour a aussi changé les jeux. Autrefois, le terrain de football occupait presque tout l'espace central, et ceux qui ne jouaient pas, souvent des filles, restaient sur les côtés. « Maintenant, il y a plusieurs zones, et chacun trouve sa place, observe Sabine Gourdon. Le foot existe toujours, mais il se joue sur un terrain plus petit, à tour de rôle. »\n\nLes parents ont d'abord exprimé quelques inquiétudes. Nordine Ouazzani, père de deux garçons scolarisés à l'école, reconnaît qu'il craignait surtout la boue. « Je me disais que mes fils rentreraient tous les jours avec des vêtements sales. C'est arrivé quelquefois, c'est vrai. Mais ils me parlent des insectes qu'ils ont observés et des radis qu'ils ont plantés. Ça vaut bien quelques lessives. »\n\nLa transformation a coûté environ 280 000 euros, financés en partie par l'Agence de l'eau, car le sol, redevenu perméable, absorbe désormais la pluie au lieu de l'envoyer dans les égouts. Le week-end, la cour sera ouverte aux familles du quartier, qui manque d'espaces verts. La ville prévoit de transformer trois autres cours d'ici 2028."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-long-text-0008-1",
+				"stem": "Pourquoi a-t-on transformé la cour de l'école ?",
+				"choices": [
+					"Il y faisait beaucoup trop chaud en été.",
+					"Le sol était abîmé et devenu dangereux.",
+					"Les élèves réclamaient un potager."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "In June 52 degrees were measured on the ground: in summer the yard “devenait impossible à utiliser”.",
+					"de": "Im Juni wurden 52 Grad am Boden gemessen; im Sommer „devenait impossible à utiliser“."
+				}
+			},
+			{
+				"id": "b2-long-text-0008-2",
+				"stem": "Comment les élèves ont-ils participé au projet ?",
+				"choices": [
+					"Ils ont aidé les ouvriers pendant les vacances.",
+					"Ils ont choisi eux-mêmes l'architecte du projet.",
+					"Ils ont proposé des idées et voté pour les meilleures."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "They drew their dream yard and “voté pour les idées qu'ils préféraient”; they met the architect but did not choose him.",
+					"de": "Sie zeichneten ihren Traumhof und „voté pour les idées qu'ils préféraient“; den Architekten trafen sie nur."
+				}
+			},
+			{
+				"id": "b2-long-text-0008-3",
+				"stem": "Qu'est-ce qui a changé dans les jeux des enfants ?",
+				"choices": [
+					"Le football est désormais interdit dans la cour.",
+					"L'espace est mieux réparti entre tous les élèves.",
+					"Les filles jouent maintenant plus souvent au football."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "There are now several zones and “chacun trouve sa place”; football still exists, on a smaller pitch.",
+					"de": "Es gibt jetzt mehrere Bereiche, und „chacun trouve sa place“; Fußball gibt es weiterhin, auf kleinerem Feld."
+				}
+			},
+			{
+				"id": "b2-long-text-0008-4",
+				"stem": "Que pense aujourd'hui Nordine Ouazzani de la nouvelle cour ?",
+				"choices": [
+					"Ce que ses fils y découvrent compense le linge sale.",
+					"Ses fils devraient porter des vêtements plus adaptés.",
+					"La boue reste un problème vraiment trop gênant."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Dirty clothes happen sometimes, but what his sons learn about insects and radishes “vaut bien quelques lessives”.",
+					"de": "Schmutzige Kleidung kommt vor, aber was seine Söhne entdecken, „vaut bien quelques lessives“."
+				}
+			},
+			{
+				"id": "b2-long-text-0008-5",
+				"stem": "Pourquoi l'Agence de l'eau a-t-elle participé au financement ?",
+				"choices": [
+					"parce que le potager sera arrosé avec l'eau de pluie",
+					"parce que l'école consommera moins d'eau en été",
+					"parce que la pluie peut maintenant entrer dans le sol"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The ground is “redevenu perméable” and absorbs rain instead of sending it into the sewers.",
+					"de": "Der Boden ist „redevenu perméable“ und nimmt den Regen auf, statt ihn in die Kanalisation zu leiten."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-long-text-0009",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Pédalis – Location longue durée de vélos à assistance électrique\nAgglomération de Dreux – Conditions d'utilisation 2026\n\nLe principe\nPédalis vous permet de louer un vélo à assistance électrique pour une durée d'un à douze mois, afin de l'essayer dans votre vie quotidienne avant, peut-être, d'en acheter un. Le service est réservé aux personnes de plus de 18 ans qui habitent ou travaillent dans l'une des communes de l'agglomération.\n\nTarifs\nL'abonnement coûte 30 euros par mois, ou 15 euros pour les étudiants, les apprentis et les personnes sans emploi. Si votre employeur participe aux frais de transport de ses salariés, il peut prendre en charge une partie de cette somme : renseignez-vous auprès de votre service du personnel. Un dépôt de garantie de 400 euros est demandé lors de la remise du vélo. Ce chèque n'est pas encaissé et vous est rendu à la fin du contrat, si le vélo revient en bon état.\n\nCe qui est compris\nLe vélo est remis avec une batterie, un chargeur, un antivol, un panier et un éclairage. L'entretien courant est assuré gratuitement dans notre atelier, rue du Moulin : une révision complète est prévue après trois mois, puis tous les six mois. Les crevaisons et les petites réparations liées à l'usure normale sont également à notre charge.\n\nCe qui reste à votre charge\nLes dégâts causés par une chute ou une mauvaise utilisation sont facturés selon un tarif affiché à l'atelier. En cas de vol, vous devez porter plainte dans les 48 heures et nous apporter une copie de la plainte ; une somme de 250 euros vous sera alors demandée. Sans ce document, le dépôt de garantie sera conservé en totalité. Nous vous conseillons donc de toujours attacher le vélo à un point fixe, même pour un arrêt de quelques minutes.\n\nProlonger ou acheter\nUn mois avant la fin du contrat, nous vous contactons pour savoir si vous souhaitez le prolonger. La durée totale de location ne peut pas dépasser douze mois, afin que d'autres habitants puissent à leur tour profiter du service. Si vous avez décidé d'acheter votre propre vélo, certains magasins partenaires vous accordent une réduction de 10 % sur présentation de votre contrat Pédalis.\n\nQuelques règles\nLe vélo ne peut être ni prêté ni sous-loué à une autre personne. Il est interdit de le transformer, par exemple pour augmenter sa vitesse. Le transport d'un enfant n'est autorisé qu'avec un siège adapté, que nous pouvons installer gratuitement à l'atelier.\n\nPour réserver\nLes réservations se font sur notre site ou à l'accueil de l'atelier, du mardi au samedi. Le délai d'attente est actuellement d'environ trois semaines : pensez à réserver votre vélo bien avant la date à laquelle vous souhaitez commencer."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-long-text-0009-1",
+				"stem": "À qui le service s'adresse-t-il ?",
+				"choices": [
+					"aux adultes habitant ou travaillant dans l'agglomération",
+					"uniquement aux étudiants et aux personnes sans emploi",
+					"aux salariés dont l'entreprise prend en charge l'abonnement"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "It is for people over 18 “qui habitent ou travaillent” in the area. Students and jobseekers only get a lower price.",
+					"de": "Der Dienst ist für Personen über 18, „qui habitent ou travaillent“ im Gebiet. Studierende und Arbeitslose zahlen nur weniger."
+				}
+			},
+			{
+				"id": "b2-long-text-0009-2",
+				"stem": "Que deviennent les 400 euros du dépôt de garantie ?",
+				"choices": [
+					"Ils sont retirés du compte au début de la location.",
+					"Ils servent à payer les révisions faites à l'atelier.",
+					"On les récupère si le vélo n'a pas été abîmé."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The cheque “n'est pas encaissé” and is returned “si le vélo revient en bon état”. Servicing is free.",
+					"de": "Der Scheck „n'est pas encaissé“ und wird zurückgegeben, „si le vélo revient en bon état“. Die Wartung ist kostenlos."
+				}
+			},
+			{
+				"id": "b2-long-text-0009-3",
+				"stem": "Un client crève un pneu en allant au travail. Que se passera-t-il ?",
+				"choices": [
+					"Il paiera le tarif de réparation affiché.",
+					"Il n'aura rien à payer pour la réparation.",
+					"Il paiera une partie de la prochaine révision."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Punctures are “à notre charge”, i.e. paid by Pédalis. The posted rates are for damage from a fall or misuse.",
+					"de": "Reifenpannen sind „à notre charge“, also Sache von Pédalis. Die Preisliste gilt für Schäden durch Sturz oder falsche Benutzung."
+				}
+			},
+			{
+				"id": "b2-long-text-0009-4",
+				"stem": "Que doit faire un client dont le vélo a été volé ?",
+				"choices": [
+					"prévenir l'atelier au plus tard un mois après",
+					"déclarer le vol et en apporter la preuve",
+					"payer les 400 euros du dépôt sous 48 heures"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "He must report the theft within 48 hours and bring “une copie de la plainte”; then he pays 250 euros, not the full deposit.",
+					"de": "Er muss den Diebstahl innerhalb von 48 Stunden anzeigen und „une copie de la plainte“ bringen; dann zahlt er 250 Euro."
+				}
+			},
+			{
+				"id": "b2-long-text-0009-5",
+				"stem": "Pourquoi ne peut-on pas louer un vélo plus de douze mois ?",
+				"choices": [
+					"parce que la batterie doit ensuite être changée",
+					"pour que les vélos soient révisés plus souvent",
+					"pour que d'autres puissent aussi en profiter"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The limit exists “afin que d'autres habitants puissent à leur tour profiter du service”.",
+					"de": "Die Grenze gibt es, „afin que d'autres habitants puissent à leur tour profiter du service“."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-long-text-0010",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Deux poules pour réduire ses déchets\n\nAu fond du jardin d'Philémon Delpech, à Saint-Céré, deux poules rousses grattent la terre sous un prunier. Elles s'appellent Paprika et Mirabelle, et elles sont arrivées en avril 2025, avec un petit poulailler en bois. Philémon, comme quatre-vingts autres foyers de la commune, ne les a pas achetées : elles lui ont été données par la communauté de communes, en échange d'une promesse. Il doit les garder au moins deux ans et noter chaque mois le poids des restes de cuisine qu'il leur donne.\n\nL'idée vient de Lucile Fabrègues, chargée de la gestion des déchets. « Un tiers de ce que contiennent nos poubelles, ce sont des restes de repas et des épluchures, explique-t-elle. Or une poule en mange environ 150 kilos par an. Plutôt que de payer pour transporter et brûler ces déchets, nous avons pensé qu'il valait mieux les confier à celles qui savent les transformer. » Les premiers chiffres lui donnent raison : en un an, les foyers participants ont jeté en moyenne 40 % d'ordures ménagères en moins.\n\nPour participer, il faut toutefois remplir quelques conditions. Les candidats doivent disposer d'un terrain fermé d'au moins dix mètres carrés et assister à une réunion d'information de deux heures, au cours de laquelle un vétérinaire explique comment nourrir et soigner les animaux. « Une poule n'est pas une poubelle, rappelle Lucile Fabrègues. Certains aliments, comme la peau d'avocat ou le chocolat, peuvent la rendre malade. »\n\nPhilémon Delpech, lui, a été surpris par un autre aspect de l'expérience. « Je pensais surtout aux œufs, avoue-t-il. Mais ce qui a vraiment changé ma vie, ce sont mes petits-enfants. Avant, ils venaient me voir une fois par mois. Maintenant, ils passent tous les mercredis pour donner à manger aux poules et chercher les œufs. »\n\nTout ne se passe pas toujours aussi bien. Une dizaine de familles ont abandonné au bout de quelques mois, la plupart du temps parce qu'elles n'avaient trouvé personne pour s'occuper des animaux pendant les vacances. La communauté de communes a donc créé une liste de voisins volontaires, prêts à les remplacer. D'autres plaintes concernent le bruit : contrairement à une idée répandue, les poules ne chantent pas comme le coq, mais certaines caquettent très fort après avoir pondu.\n\nLe projet coûte environ 60 euros par foyer, poulailler compris. Selon Lucile Fabrègues, cette dépense est vite remboursée, puisque chaque tonne de déchets en moins fait économiser près de 200 euros à la collectivité. Prochaine étape : proposer des poules aux écoles et aux maisons de retraite des villages voisins dès l'année prochaine. « Bien sûr, deux poules ne changeront pas le monde, reconnaît-elle. Mais elles changent le regard que les gens portent sur leur poubelle, et c'est déjà beaucoup. »"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-long-text-0010-1",
+				"stem": "À quoi Philémon Delpech s'est-il engagé en recevant ses poules ?",
+				"choices": [
+					"à construire lui-même un poulailler en bois",
+					"à rembourser les poules au bout de deux ans",
+					"à les garder deux ans et à peser leur nourriture"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "In return he must keep them “au moins deux ans” and note each month “le poids des restes de cuisine qu'il leur donne”. The hens and the hen house were given to him.",
+					"de": "Dafür muss er sie „au moins deux ans“ behalten und jeden Monat „le poids des restes de cuisine qu'il leur donne“ notieren. Hühner und Stall hat er geschenkt bekommen."
+				}
+			},
+			{
+				"id": "b2-long-text-0010-2",
+				"stem": "Pourquoi Lucile Fabrègues a-t-elle lancé ce projet ?",
+				"choices": [
+					"pour que les restes de repas ne soient plus brûlés",
+					"pour que les habitants mangent plus d'œufs frais",
+					"pour faire découvrir les animaux aux enfants"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Rather than pay “pour transporter et brûler ces déchets”, she wanted to give kitchen scraps to the hens. Eggs and grandchildren are Philémon's experience, not her reason.",
+					"de": "Statt dafür zu zahlen, „pour transporter et brûler ces déchets“, wollte sie die Küchenabfälle den Hühnern geben. Eier und Enkel sind Philémons Erfahrung, nicht ihr Grund."
+				}
+			},
+			{
+				"id": "b2-long-text-0010-3",
+				"stem": "Que doit faire un foyer avant de recevoir des poules ?",
+				"choices": [
+					"faire examiner son jardin par un vétérinaire",
+					"suivre une réunion d'information de deux heures",
+					"trouver un voisin prêt à le remplacer en vacances"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Candidates must “assister à une réunion d'information de deux heures”, where a vet speaks. The list of volunteer neighbours was created later by the council.",
+					"de": "Bewerber müssen „assister à une réunion d'information de deux heures“, bei der ein Tierarzt spricht. Die Liste mit freiwilligen Nachbarn hat die Gemeinde erst später erstellt."
+				}
+			},
+			{
+				"id": "b2-long-text-0010-4",
+				"stem": "D'après Philémon Delpech, qu'est-ce que les poules ont surtout changé pour lui ?",
+				"choices": [
+					"Il n'achète plus jamais d'œufs au magasin.",
+					"Il garde ses petits-enfants pendant les vacances.",
+					"Il voit ses petits-enfants chaque semaine."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "What changed his life is his grandchildren: before they came once a month, now “ils passent tous les mercredis”. He had expected the eggs to matter most.",
+					"de": "Am meisten hat sich mit seinen Enkeln verändert: Früher kamen sie einmal im Monat, jetzt „ils passent tous les mercredis“. Er hatte gedacht, die Eier wären das Wichtigste."
+				}
+			},
+			{
+				"id": "b2-long-text-0010-5",
+				"stem": "Pourquoi certaines familles ont-elles abandonné ?",
+				"choices": [
+					"Personne ne gardait les poules pendant les vacances.",
+					"Les poules avaient mangé des aliments dangereux.",
+					"Le poulailler leur avait coûté trop cher."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Most gave up “parce qu'elles n'avaient trouvé personne pour s'occuper des animaux pendant les vacances”. The hens and the hen house were given free; the 60 euros are the council's cost.",
+					"de": "Die meisten hörten auf, „parce qu'elles n'avaient trouvé personne pour s'occuper des animaux pendant les vacances“. Hühner und Stall waren geschenkt; die 60 Euro zahlt die Gemeinde."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-long-text-0011",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Les devoirs à la maison : et si on arrêtait ?\n\nJe suis professeur des écoles depuis vingt et un ans, et j'enseigne aujourd'hui en CM2 dans une école de Parthenay, dans les Deux-Sèvres. Pendant longtemps, j'ai donné des devoirs tous les soirs, parce qu'on m'en avait toujours donné et que mes collègues faisaient de même. Depuis trois ans, je n'en donne presque plus. Voici pourquoi.\n\nD'abord, une précision : en France, les devoirs écrits à l'école élémentaire sont officiellement interdits depuis des décennies. Ce texte est pourtant très peu respecté, et je ne connais presque aucun parent qui en ait entendu parler. Dans les faits, les enfants rentrent souvent avec des exercices de calcul, des phrases à recopier et des leçons à apprendre.\n\nLe problème, c'est que les devoirs creusent les inégalités au lieu de les réduire. Un enfant dont les parents ont le temps, l'envie et les connaissances pour l'aider progresse. Un autre, dont la mère travaille le soir ou dont les parents maîtrisent mal le français, se retrouve seul devant une difficulté qu'il n'a pas comprise en classe. Le lendemain, le premier a juste, le second a faux, et c'est à lui qu'on reproche de ne pas avoir travaillé.\n\nJe me suis aussi rendu compte que les devoirs abîmaient la relation entre les parents et les enfants. Combien de mères et de pères m'ont raconté des soirées de cris et de larmes autour de la table de la cuisine ! Un père m'a avoué un jour qu'il redoutait davantage l'heure des devoirs que les réunions avec son chef. Ce n'est pas le rôle des familles de devenir des enseignants du soir.\n\nQu'est-ce que je fais à la place ? Je garde dix minutes en fin de journée pour que chacun relise ce qu'il a appris et pose ses questions. Je propose aussi aux élèves de lire chaque soir un livre de leur choix, sans fiche à remplir, simplement pour le plaisir. Et j'encourage les parents à parler avec leurs enfants de ce qu'ils ont fait à l'école plutôt qu'à vérifier des exercices.\n\nMes résultats ne sont pas moins bons qu'avant, au contraire. Je ne prétends pas pour autant avoir trouvé la solution parfaite, et je comprends que certains parents s'inquiètent : pour eux, les devoirs sont le seul moyen de savoir ce que leur enfant fait en classe. C'est pourquoi j'envoie désormais chaque vendredi un court message qui résume la semaine.\n\nTous les devoirs ne sont pas inutiles. Apprendre une poésie ou réviser ses tables de multiplication peut très bien se faire à la maison. Mais à une condition : que l'enfant puisse le faire seul, sans qu'un adulte soit obligé de s'asseoir à côté de lui."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-long-text-0011-1",
+				"stem": "Que dit l'auteur de la règle sur les devoirs à l'école élémentaire ?",
+				"choices": [
+					"Elle laisse chaque enseignant libre de décider.",
+					"Elle existe, mais on l'applique très peu.",
+					"Elle a été modifiée il y a trois ans."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Written homework has been officially forbidden “depuis des décennies”, but the rule “est pourtant très peu respecté”. Three years ago is when he himself stopped.",
+					"de": "Schriftliche Hausaufgaben sind „depuis des décennies“ verboten, aber die Regel „est pourtant très peu respecté“. Vor drei Jahren hat nur er selbst aufgehört."
+				}
+			},
+			{
+				"id": "b2-long-text-0011-2",
+				"stem": "Pourquoi, selon lui, les devoirs sont-ils injustes ?",
+				"choices": [
+					"Tous les enfants ne peuvent pas être aidés chez eux.",
+					"Les enseignants sont plus sévères avec certains élèves.",
+					"Les exercices sont trop durs pour la plupart des élèves."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Children whose parents can help progress, while others are left “seul devant une difficulté”: homework “creusent les inégalités”.",
+					"de": "Kinder mit Hilfe zu Hause kommen voran, andere bleiben „seul devant une difficulté“: Hausaufgaben „creusent les inégalités“."
+				}
+			},
+			{
+				"id": "b2-long-text-0011-3",
+				"stem": "Qu'a raconté un père à l'auteur ?",
+				"choices": [
+					"Il n'avait jamais le temps de s'occuper des devoirs.",
+					"Il aimait mieux aider son fils qu'aller au travail.",
+					"Les devoirs le stressaient plus que son travail."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "He dreaded homework time “davantage … que les réunions avec son chef”.",
+					"de": "Er fürchtete die Hausaufgabenzeit „davantage … que les réunions avec son chef“."
+				}
+			},
+			{
+				"id": "b2-long-text-0011-4",
+				"stem": "Que fait l'auteur pour rassurer les parents inquiets ?",
+				"choices": [
+					"Il leur envoie un résumé de la semaine.",
+					"Il les reçoit chaque vendredi après la classe.",
+					"Il leur donne des exercices à faire ensemble."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Every Friday he sends “un court message qui résume la semaine”.",
+					"de": "Jeden Freitag schickt er „un court message qui résume la semaine“."
+				}
+			},
+			{
+				"id": "b2-long-text-0011-5",
+				"stem": "Quels devoirs l'auteur accepte-t-il ?",
+				"choices": [
+					"ceux qui prennent moins de dix minutes",
+					"ceux que l'élève peut faire tout seul",
+					"ceux que les parents peuvent vérifier"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Homework is fine “à une condition : que l'enfant puisse le faire seul”. The ten minutes are the review time at school.",
+					"de": "Hausaufgaben sind in Ordnung, „à une condition : que l'enfant puisse le faire seul“. Die zehn Minuten sind die Wiederholung in der Schule."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-long-text-0012",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "« Traduire une bande dessinée, c'est faire tenir une phrase dans une bulle »\n\nHanh Trinh, 36 ans, traduit des mangas du japonais vers le français depuis dix ans. Installée à Saintes, elle travaille pour plusieurs éditeurs et a signé la traduction de plus de deux cents volumes. Elle nous parle d'un métier que l'on connaît mal.\n\nComment êtes-vous devenue traductrice de mangas ?\nJ'ai grandi entre Toulouse et Hô Chi Minh-Ville, et j'ai toujours aimé les langues. Les mangas, je les ai découverts à douze ans, chez une cousine. À l'université, j'ai choisi le japonais presque par curiosité, puis j'ai passé un an à Osaka. En rentrant, j'ai envoyé un essai de traduction à un éditeur parisien, qui m'a confié une petite série. Je n'ai jamais arrêté depuis.\n\nQu'est-ce qui rend la traduction de mangas particulière ?\nLa place ! Dans un roman, si une phrase est un peu longue, ce n'est pas grave. Dans une bande dessinée, le texte doit tenir dans la bulle, qui a été dessinée pour le japonais. Or le français prend souvent beaucoup plus de place. Je passe donc mon temps à chercher des formulations plus courtes, sans perdre le sens ni le ton du personnage.\n\nEt les jeux de mots ?\nC'est à la fois le cauchemar et le plaisir du métier. Quand un personnage fait une blague basée sur deux mots japonais qui se ressemblent, une traduction mot à mot ne fait rire personne. Je dois inventer une autre blague, en français, qui fonctionne avec le dessin. Parfois, j'ajoute une petite note en bas de page, mais j'essaie d'en mettre le moins possible, car elles cassent le rythme de la lecture.\n\nLes lecteurs sont-ils exigeants ?\nTrès ! Beaucoup de fans lisent déjà les épisodes sur internet, traduits rapidement par des amateurs, avant la sortie du livre en France. Ils comparent, et ils n'hésitent pas à m'écrire sur les réseaux sociaux qu'ils préféraient telle ou telle formule. Au début, ça me vexait. Aujourd'hui, je lis leurs messages avec intérêt, même si je ne change pas mes choix pour leur faire plaisir.\n\nComment se passe une journée de travail ?\nJe traduis une quinzaine de pages par jour, ce qui représente une dizaine de jours pour un volume. Les délais sont souvent courts, parce que les éditeurs veulent sortir chaque tome quelques mois seulement après sa parution au Japon. Je travaille chez moi, ce qui me laisse libre de m'organiser, mais je me sens parfois isolée. C'est pour ça que je vais chaque année dans un grand festival de bande dessinée : on y retrouve les collègues, les dessinateurs et les lecteurs.\n\nUn conseil pour ceux qui voudraient faire ce métier ?\nBien connaître le japonais ne suffit pas. Il faut surtout bien écrire en français, et lire beaucoup, pas seulement des mangas. C'est dans notre propre langue que nous sommes jugés."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-long-text-0012-1",
+				"stem": "Comment Hanh Trinh a-t-elle commencé ce métier ?",
+				"choices": [
+					"Une cousine qui travaillait dans l'édition l'a recommandée.",
+					"Un éditeur japonais l'a contactée pendant son séjour à Osaka.",
+					"Elle a envoyé un exemple de son travail à un éditeur."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Back from Osaka, she sent “un essai de traduction à un éditeur parisien”, who gave her a series. Her cousin only introduced her to manga.",
+					"de": "Nach Osaka schickte sie „un essai de traduction à un éditeur parisien“. Die Cousine zeigte ihr nur Mangas."
+				}
+			},
+			{
+				"id": "b2-long-text-0012-2",
+				"stem": "Quelle difficulté propre aux mangas décrit-elle ?",
+				"choices": [
+					"Les bulles sont souvent trop petites pour le français.",
+					"Les dessins ne correspondent pas toujours au texte.",
+					"Les personnages parlent de façon trop familière."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The bubbles were drawn for Japanese, and French “prend souvent beaucoup plus de place”, so she looks for shorter wording.",
+					"de": "Die Sprechblasen sind für das Japanische gezeichnet, und Französisch „prend souvent beaucoup plus de place“."
+				}
+			},
+			{
+				"id": "b2-long-text-0012-3",
+				"stem": "Que fait-elle quand un personnage fait un jeu de mots ?",
+				"choices": [
+					"Elle le traduit mot à mot et l'explique en note.",
+					"Elle invente une autre blague qui marche en français.",
+					"Elle le supprime pour ne pas casser le rythme."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "A literal translation “ne fait rire personne”, so she must “inventer une autre blague, en français”. She uses notes as little as possible.",
+					"de": "Eine wörtliche Übersetzung „ne fait rire personne“, also muss sie „inventer une autre blague, en français“. Fußnoten nutzt sie möglichst selten."
+				}
+			},
+			{
+				"id": "b2-long-text-0012-4",
+				"stem": "Comment réagit-elle aujourd'hui aux critiques des fans ?",
+				"choices": [
+					"Elle s'en vexe toujours autant qu'au début.",
+					"Elle modifie ses traductions selon leurs remarques.",
+					"Elle les lit avec intérêt sans changer ses choix."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "She now reads their messages “avec intérêt”, but “je ne change pas mes choix pour leur faire plaisir”.",
+					"de": "Sie liest die Nachrichten heute „avec intérêt“, aber „je ne change pas mes choix pour leur faire plaisir“."
+				}
+			},
+			{
+				"id": "b2-long-text-0012-5",
+				"stem": "Selon elle, qu'est-ce qui compte le plus dans ce métier ?",
+				"choices": [
+					"bien écrire dans sa propre langue",
+					"avoir vécu au moins un an au Japon",
+					"lire le plus de mangas possible"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Knowing Japanese “ne suffit pas”: “Il faut surtout bien écrire en français”, because translators are judged in their own language.",
+					"de": "Japanisch zu können „ne suffit pas“: „Il faut surtout bien écrire en français“."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-long-text-0013",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Le retour de la bouteille consignée\n\nDans l'épicerie de Jocelyne Marchal, à Saint-Dié-des-Vosges, une étagère entière est occupée par des caisses de bouteilles vides. Les clients les rapportent propres, reçoivent 20 centimes par bouteille et repartent avec des bouteilles pleines. « Quand j'étais petite, c'était normal, se souvient l'épicière, 61 ans. Mes parents rapportaient les bouteilles de lait et de limonade chaque semaine. Puis tout a disparu, et on s'est mis à jeter. »\n\nLa consigne revient pourtant. Depuis 2024, une vingtaine de producteurs des Vosges et d'Alsace – brasseurs, fabricants de jus de pomme, viticulteurs – se sont regroupés pour utiliser les mêmes modèles de bouteilles. Une fois rapportées dans l'un des 140 magasins participants, elles sont collectées, lavées dans un petit atelier près de Remiremont, puis remplies à nouveau. Une bouteille en verre peut ainsi servir une cinquantaine de fois avant d'être recyclée.\n\nL'avantage pour l'environnement paraît évident, mais il n'est pas automatique. « Laver une bouteille consomme bien moins d'énergie que d'en fabriquer une nouvelle, explique Grzegorz Nowicki, brasseur à Gérardmer et l'un des fondateurs du réseau. Mais seulement si elle ne fait pas des centaines de kilomètres en camion. C'est pour ça que le système doit rester local. » Selon lui, au-delà de 250 kilomètres environ, le gain disparaît presque entièrement.\n\nPour les producteurs, le changement n'a pas été simple. Il a fallu abandonner les bouteilles originales qui faisaient leur identité et se contenter d'une étiquette différente. « Au début, j'avais peur que mes clients ne reconnaissent plus ma bière dans les rayons, avoue Grzegorz Nowicki. Finalement, ils s'y sont habitués très vite. » Les machines à laver représentent aussi un investissement important, que les membres du réseau ont partagé, avec l'aide de la région.\n\nReste la question des habitudes. Beaucoup de consommateurs trouvent contraignant de garder leurs bouteilles vides, de les rincer et de les rapporter. D'après le réseau, seules sept bouteilles sur dix reviennent aujourd'hui, alors qu'il en faudrait au moins neuf pour que le système soit vraiment rentable. Les grandes surfaces, qui disposent de machines automatiques de reprise, obtiennent de meilleurs résultats que les petits commerces.\n\nJocelyne Marchal, elle, a trouvé sa méthode : elle discute. « Je ne fais pas la morale. J'explique simplement où va la bouteille, combien de fois elle sert. Les gens aiment comprendre. » Ses clients les plus fidèles sont souvent des personnes âgées, qui retrouvent un geste de leur jeunesse, et de jeunes parents, attentifs à la quantité de déchets qu'ils produisent. Entre les deux, il reste du travail, mais l'épicière ne doute pas que la consigne finira par redevenir une évidence."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-long-text-0013-1",
+				"stem": "Pourquoi la consigne est-elle familière à Jocelyne Marchal ?",
+				"choices": [
+					"Elle a été la première à la proposer dans sa ville.",
+					"Elle l'a connue quand elle était enfant.",
+					"Elle a travaillé dans un atelier de lavage."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“Quand j'étais petite, c'était normal”: her parents took the bottles back every week.",
+					"de": "„Quand j'étais petite, c'était normal“: Ihre Eltern brachten die Flaschen jede Woche zurück."
+				}
+			},
+			{
+				"id": "b2-long-text-0013-2",
+				"stem": "Comment fonctionne le réseau des producteurs ?",
+				"choices": [
+					"Chaque producteur lave lui-même ses propres bouteilles.",
+					"Les bouteilles sont recyclées après chaque utilisation.",
+					"Les bouteilles rapportées sont lavées puis remplies."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The bottles are collected, washed in a shared workshop and “remplies à nouveau”; only after about fifty uses are they recycled.",
+					"de": "Die Flaschen werden gesammelt, gewaschen und „remplies à nouveau“; recycelt werden sie erst nach etwa fünfzig Füllungen."
+				}
+			},
+			{
+				"id": "b2-long-text-0013-3",
+				"stem": "Selon Grzegorz Nowicki, à quelle condition la consigne est-elle bonne pour l'environnement ?",
+				"choices": [
+					"si les bouteilles ne voyagent pas trop loin",
+					"si les bouteilles sont fabriquées dans la région",
+					"si chaque bouteille sert plus de cinquante fois"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Washing saves energy “seulement si elle ne fait pas des centaines de kilomètres en camion”; beyond about 250 km the gain almost disappears.",
+					"de": "Das Waschen spart Energie, „seulement si elle ne fait pas des centaines de kilomètres en camion“; ab etwa 250 km verschwindet der Vorteil."
+				}
+			},
+			{
+				"id": "b2-long-text-0013-4",
+				"stem": "Qu'est-ce qui inquiétait d'abord Grzegorz Nowicki ?",
+				"choices": [
+					"le prix très élevé des machines à laver",
+					"que ses clients ne retrouvent plus sa bière",
+					"le refus de la région de financer le projet"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Having to give up his own bottle, he feared “que mes clients ne reconnaissent plus ma bière”. The region actually helped pay for the machines.",
+					"de": "Ohne eigene Flasche fürchtete er, „que mes clients ne reconnaissent plus ma bière“. Die Region half sogar bei den Maschinen."
+				}
+			},
+			{
+				"id": "b2-long-text-0013-5",
+				"stem": "Quel problème le réseau rencontre-t-il encore ?",
+				"choices": [
+					"Trop peu de bouteilles sont rapportées.",
+					"Les petits commerces refusent les bouteilles.",
+					"Les machines de reprise tombent en panne."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Only seven bottles in ten come back, “alors qu'il en faudrait au moins neuf” for the system to pay off.",
+					"de": "Nur sieben von zehn Flaschen kommen zurück, „alors qu'il en faudrait au moins neuf“."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-long-text-0014",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Clés en partage – Échange de logements entre particuliers\nNotre charte : les règles pour que tout se passe bien\n\nLe principe de Clés en partage est simple : vous prêtez votre logement à une autre famille pendant qu'elle vous prête le sien. Aucun loyer n'est versé entre les membres. L'adhésion annuelle coûte 95 euros et permet d'organiser autant d'échanges que vous le souhaitez. Avant votre premier échange, merci de lire attentivement les règles suivantes, que chaque membre s'engage à respecter.\n\n1. Une annonce honnête\nDécrivez votre logement tel qu'il est, avec des photos récentes. Indiquez clairement ce qui pourrait gêner vos invités : un escalier raide, une rue bruyante, l'absence d'ascenseur ou de connexion internet. Un échange réussi commence par des attentes réalistes. Les membres dont l'annonce s'est révélée trompeuse peuvent être exclus du site.\n\n2. Se mettre d'accord à l'avance\nLes dates, le nombre de personnes, la présence d'animaux et l'utilisation éventuelle de la voiture sont fixés par écrit avant le départ, grâce au formulaire d'accord disponible dans votre espace personnel. Nous vous recommandons vivement de vous parler aussi par téléphone ou en vidéo : une simple conversation évite bien des malentendus.\n\n3. Préparer son logement\nLaissez votre logement propre, libérez de la place dans une armoire et dans le réfrigérateur, et mettez de côté les objets fragiles ou personnels auxquels vous tenez. Un petit carnet avec les informations pratiques (fonctionnement du chauffage, jour de passage des poubelles, adresse de la boulangerie la plus proche) est toujours apprécié.\n\n4. Pendant le séjour\nVous êtes chez quelqu'un : traitez son logement comme vous aimeriez qu'on traite le vôtre. Il est interdit d'y loger d'autres personnes que celles prévues dans l'accord, même pour une nuit et même avec l'accord de votre hôte. Si un appareil tombe en panne ou si quelque chose est cassé, prévenez immédiatement votre hôte et proposez une solution.\n\n5. Assurance\nAvant chaque échange, vérifiez auprès de votre assureur que votre contrat d'habitation couvre les personnes qui séjournent chez vous. En complément, Clés en partage propose une garantie qui rembourse, jusqu'à 1 500 euros, les dégâts que l'assurance de votre hôte ne prendrait pas en charge.\n\n6. En cas d'annulation\nUn échange ne doit être annulé que pour un motif sérieux, et le plus tôt possible. Si votre partenaire annule moins de quinze jours avant le départ, notre équipe vous aide à trouver un autre logement. Si nous n'y parvenons pas, votre adhésion est prolongée gratuitement d'un an.\n\n7. Après l'échange\nChaque membre est invité à laisser un avis sur son séjour. Restez honnête et courtois : ces avis permettent aux autres membres de choisir leurs partenaires en toute confiance."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-long-text-0014-1",
+				"stem": "Que paie-t-on pour utiliser Clés en partage ?",
+				"choices": [
+					"un montant annuel, quel que soit le nombre d'échanges",
+					"un loyer réduit à la famille qui nous reçoit",
+					"une somme fixe pour chaque échange organisé"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Membership costs 95 euros a year and allows “autant d'échanges que vous le souhaitez”; no rent is paid between members.",
+					"de": "Die Mitgliedschaft kostet 95 Euro im Jahr und erlaubt „autant d'échanges que vous le souhaitez“; Miete wird nicht gezahlt."
+				}
+			},
+			{
+				"id": "b2-long-text-0014-2",
+				"stem": "Que conseille la charte avant le départ, en plus du formulaire écrit ?",
+				"choices": [
+					"envoyer des photos récentes à l'équipe du site",
+					"discuter directement avec l'autre famille",
+					"faire visiter son logement à un voisin"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The charter strongly recommends talking “par téléphone ou en vidéo”, because a conversation avoids misunderstandings.",
+					"de": "Die Charta empfiehlt, „par téléphone ou en vidéo“ miteinander zu sprechen, um Missverständnisse zu vermeiden."
+				}
+			},
+			{
+				"id": "b2-long-text-0014-3",
+				"stem": "Des invités veulent héberger un ami pour une nuit. Que dit la charte ?",
+				"choices": [
+					"C'est possible si l'hôte a donné son accord.",
+					"C'est permis à condition que ce soit une nuit.",
+					"Ce n'est autorisé dans aucun cas."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Extra guests are forbidden “même pour une nuit et même avec l'accord de votre hôte”.",
+					"de": "Weitere Gäste sind verboten, „même pour une nuit et même avec l'accord de votre hôte“."
+				}
+			},
+			{
+				"id": "b2-long-text-0014-4",
+				"stem": "À quoi sert la garantie proposée par le site ?",
+				"choices": [
+					"à payer certains dégâts non couverts par l'assureur",
+					"à remplacer l'assurance habitation de chaque membre",
+					"à rembourser les membres quand un échange est annulé"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "It pays up to 1,500 euros for damage “que l'assurance de votre hôte ne prendrait pas en charge”. It comes “en complément”, not instead of home insurance.",
+					"de": "Sie zahlt bis zu 1 500 Euro für Schäden, „que l'assurance de votre hôte ne prendrait pas en charge“, und gilt „en complément“."
+				}
+			},
+			{
+				"id": "b2-long-text-0014-5",
+				"stem": "Un partenaire annule dix jours avant le départ, et aucun autre logement n'est trouvé. Que se passe-t-il ?",
+				"choices": [
+					"L'adhésion est remboursée au membre.",
+					"L'adhésion dure un an de plus sans frais.",
+					"Le partenaire est exclu du site."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "If no other home is found, “votre adhésion est prolongée gratuitement d'un an”. Exclusion is for misleading listings.",
+					"de": "Wird nichts gefunden, „votre adhésion est prolongée gratuitement d'un an“. Ausgeschlossen werden Mitglieder mit falschen Anzeigen."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-long-text-0015",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Retour sur les bancs de l'université après la retraite\n\nIl est 9 heures, un mardi d'octobre, dans un amphithéâtre de l'université de Valenciennes. Parmi les trois cents étudiants qui assistent au cours d'histoire de l'art, une vingtaine ont les cheveux blancs. Henriette Garaud, 68 ans, en fait partie. Ancienne comptable, elle s'est inscrite il y a deux ans comme « auditrice libre », un statut qui permet de suivre des cours sans passer d'examens. « J'ai toujours regretté de ne pas avoir fait d'études, raconte-t-elle. À dix-huit ans, il fallait travailler. Aujourd'hui, j'ai enfin le temps. »\n\nCes étudiants d'un genre particulier sont de plus en plus nombreux. Dans beaucoup d'universités françaises, il suffit de payer des droits modestes, généralement entre 50 et 200 euros par an, pour assister aux cours magistraux de son choix, dans la limite des places disponibles. Les travaux dirigés, organisés en petits groupes, restent en revanche le plus souvent réservés aux étudiants qui préparent un diplôme.\n\nLes motivations sont variées. Certains, comme Henriette, veulent rattraper ce qu'ils n'ont pas pu faire plus jeunes. D'autres cherchent à rester actifs après la fin de leur carrière. Lassana Kanouté, 71 ans, ingénieur à la retraite, suit des cours de philosophie et d'astronomie. « Le plus important pour moi, ce n'est pas d'accumuler des connaissances, explique-t-il. C'est de rester en contact avec des gens qui réfléchissent différemment, et surtout avec des jeunes. Si je restais chez moi, je finirais par ne plus parler qu'à des personnes de mon âge. »\n\nLes relations avec les autres étudiants se passent en général bien, même s'il a fallu trouver un équilibre. « La première année, j'intervenais trop souvent pendant les cours, reconnaît Lassana Kanouté en souriant. Un étudiant m'a fait comprendre gentiment que tout le monde n'était pas là pour m'écouter. » Depuis, il garde ses questions pour la fin, et il lui arrive d'aider des étudiants en mathématiques à la bibliothèque.\n\nDu côté des enseignants, les avis sont plutôt positifs. Pour Claire Duvernois, maîtresse de conférences en histoire de l'art, ces auditeurs apportent quelque chose de précieux. « Ils sont très attentifs, posent des questions intéressantes, et leur présence montre aux plus jeunes qu'apprendre n'est pas seulement une étape avant de trouver un emploi. » Elle reconnaît toutefois que, dans certaines filières très demandées, leur présence pose un problème de place : il arrive que des étudiants inscrits doivent s'asseoir sur les marches.\n\nC'est pourquoi plusieurs universités limitent désormais le nombre d'auditeurs libres dans les amphithéâtres les plus pleins, ou leur réservent des cours spécifiques. Henriette Garaud le comprend parfaitement. « Nous sommes des invités, dit-elle. Les jeunes jouent leur avenir ici. Nous, nous venons seulement pour notre plaisir. »"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-long-text-0015-1",
+				"stem": "Combien coûte en général le statut d'auditeur libre ?",
+				"choices": [
+					"rien, c'est entièrement gratuit",
+					"de 50 à 200 euros par an",
+					"environ 300 euros par an"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Fees are modest, “généralement entre 50 et 200 euros par an”. Three hundred is the number of students in the lecture hall.",
+					"de": "Die Gebühren sind gering, „généralement entre 50 et 200 euros par an“. Dreihundert ist die Zahl der Studierenden im Hörsaal."
+				}
+			},
+			{
+				"id": "b2-long-text-0015-2",
+				"stem": "Que dit le texte sur les travaux dirigés ?",
+				"choices": [
+					"Ils sont organisés surtout pour les auditeurs libres.",
+					"Les auditeurs libres n'y ont en général pas accès.",
+					"Ils ont lieu dans les grands amphithéâtres."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "They are “le plus souvent réservés aux étudiants qui préparent un diplôme”, and they are held in small groups.",
+					"de": "Sie sind „le plus souvent réservés aux étudiants qui préparent un diplôme“ und finden in kleinen Gruppen statt."
+				}
+			},
+			{
+				"id": "b2-long-text-0015-3",
+				"stem": "Pourquoi Lassana Kanouté suit-il des cours ?",
+				"choices": [
+					"pour apprendre le plus de choses possible",
+					"pour aider les étudiants en mathématiques",
+					"pour rester en lien avec d'autres générations"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "What matters is “rester en contact … surtout avec des jeunes”, not “accumuler des connaissances”. Helping with maths is something he does now and then.",
+					"de": "Wichtig ist ihm, „rester en contact … surtout avec des jeunes“, nicht „accumuler des connaissances“."
+				}
+			},
+			{
+				"id": "b2-long-text-0015-4",
+				"stem": "Que s'est-il passé pendant sa première année ?",
+				"choices": [
+					"Il était trop timide pour poser des questions.",
+					"Il a dû apprendre à moins prendre la parole.",
+					"Il avait du mal à suivre les cours de philosophie."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "He spoke up too often (“j'intervenais trop souvent”) until a student pointed it out; now he keeps his questions for the end.",
+					"de": "Er meldete sich zu oft („j'intervenais trop souvent“); jetzt hebt er seine Fragen für das Ende auf."
+				}
+			},
+			{
+				"id": "b2-long-text-0015-5",
+				"stem": "Quel problème Claire Duvernois mentionne-t-elle ?",
+				"choices": [
+					"Dans certains cours, il manque des places assises.",
+					"Les auditeurs libres posent trop de questions.",
+					"Les jeunes étudiants écoutent moins bien qu'eux."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "In some popular courses enrolled students sometimes “doivent s'asseoir sur les marches”. She praises the seniors' questions.",
+					"de": "In manchen Kursen müssen eingeschriebene Studierende „s'asseoir sur les marches“. Die Fragen der Senioren lobt sie."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-long-text-0016",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Une sieste au bureau ? Certaines entreprises s'y mettent\n\nAu troisième étage de Sarthe Logistique, une entreprise de transport de 180 salariés installée au Mans, une porte affiche un petit panneau : « Silence, on recharge ». Derrière, une pièce sans fenêtre, plongée dans une lumière douce, abrite trois fauteuils inclinables, des couvertures et des masques pour les yeux. Depuis septembre 2025, les employés peuvent y faire une sieste de vingt minutes au maximum, entre 12 h 30 et 15 heures.\n\nL'idée a d'abord fait sourire. « Certains pensaient que c'était une blague, ou une façon de nous faire travailler plus tard le soir », se souvient Rodrigo Mendes, responsable des plannings. Pourtant, il est devenu l'un des utilisateurs les plus réguliers de la salle. « Après le déjeuner, j'avais du mal à rester concentré devant mes tableaux. Maintenant, je m'allonge un quart d'heure, et l'après-midi passe beaucoup mieux. »\n\nLes spécialistes du sommeil confirment l'intérêt d'une courte pause. Une baisse de vigilance en début d'après-midi est naturelle, même après une bonne nuit, et elle n'est pas seulement liée au repas. Une sieste de dix à vingt minutes permet de retrouver de l'attention et de la bonne humeur. Au-delà de trente minutes, en revanche, on risque d'entrer dans un sommeil profond et de se réveiller encore plus fatigué. C'est pourquoi la durée est limitée chez Sarthe Logistique, et qu'un réveil est posé à côté de chaque fauteuil.\n\nPour Typhaine Brunet, directrice des ressources humaines, la salle répond à un problème précis. « Une partie de nos équipes commence très tôt, à 5 heures du matin, pour organiser les départs des camions. Ces salariés-là étaient épuisés en milieu de journée, et c'est à ce moment-là que les erreurs se produisaient. » Depuis l'ouverture de la salle, le nombre d'erreurs dans les commandes a baissé, même s'il est difficile de dire si la sieste en est la seule cause.\n\nTout le monde n'est pas convaincu. Certains salariés hésitent à pousser la porte de la salle, de peur que leurs collègues ou leur chef ne les trouvent paresseux. « En France, dormir au travail reste mal vu, reconnaît Typhaine Brunet. Il faudra du temps pour que cela change. » Pour encourager les plus timides, la direction a demandé aux responsables de montrer eux-mêmes l'exemple. Le directeur général y passe d'ailleurs régulièrement.\n\nD'autres entreprises de la région observent l'expérience avec intérêt, mais toutes n'ont pas la place nécessaire. Dans les bureaux ouverts, sans pièce libre, certaines se contentent d'autoriser les salariés à se reposer dans leur voiture. Une solution que les spécialistes jugent moins efficace, mais qui a au moins le mérite de reconnaître qu'un salarié reposé travaille mieux."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-long-text-0016-1",
+				"stem": "Que dit le texte sur la salle de repos de Sarthe Logistique ?",
+				"choices": [
+					"Elle est ouverte aux salariés toute la journée.",
+					"Elle est réservée à ceux qui commencent tôt.",
+					"On peut y dormir, mais pas très longtemps."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Employees may nap there for “vingt minutes au maximum”, only between 12.30 and 3 p.m., and it is open to all employees.",
+					"de": "Man darf dort „vingt minutes au maximum“ schlafen, nur zwischen 12.30 und 15 Uhr, und zwar alle Beschäftigten."
+				}
+			},
+			{
+				"id": "b2-long-text-0016-2",
+				"stem": "Qu'a remarqué Rodrigo Mendes depuis qu'il utilise la salle ?",
+				"choices": [
+					"Il se concentre mieux l'après-midi.",
+					"Il travaille plus tard le soir.",
+					"Il mange moins à midi qu'avant."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "After a quarter of an hour lying down, “l'après-midi passe beaucoup mieux”; before, he struggled to stay focused. Working later was only a fear of some colleagues.",
+					"de": "Nach einer Viertelstunde Ruhe „l'après-midi passe beaucoup mieux“. Länger arbeiten zu müssen war nur eine Befürchtung."
+				}
+			},
+			{
+				"id": "b2-long-text-0016-3",
+				"stem": "Pourquoi la sieste ne doit-elle pas dépasser vingt minutes ?",
+				"choices": [
+					"parce que la salle ne compte que trois fauteuils",
+					"parce qu'un sommeil plus long peut fatiguer davantage",
+					"parce que le travail reprend chaque jour à 15 heures"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Beyond thirty minutes one may fall into deep sleep and wake up “encore plus fatigué”; “C'est pourquoi la durée est limitée”.",
+					"de": "Nach mehr als dreißig Minuten wacht man „encore plus fatigué“ auf; „C'est pourquoi la durée est limitée“."
+				}
+			},
+			{
+				"id": "b2-long-text-0016-4",
+				"stem": "Selon Typhaine Brunet, pourquoi l'entreprise a-t-elle ouvert cette salle ?",
+				"choices": [
+					"Des salariés qui commençaient tôt faisaient des erreurs.",
+					"Les salariés se plaignaient de journées trop longues.",
+					"Les camions partaient trop souvent en retard le matin."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Staff starting at 5 a.m. were exhausted at midday, “c'est à ce moment-là que les erreurs se produisaient”.",
+					"de": "Wer um 5 Uhr anfängt, war mittags erschöpft, und „c'est à ce moment-là que les erreurs se produisaient“."
+				}
+			},
+			{
+				"id": "b2-long-text-0016-5",
+				"stem": "Que fait la direction pour que les salariés osent utiliser la salle ?",
+				"choices": [
+					"Elle oblige chaque salarié à l'essayer une fois.",
+					"Elle leur permet de se reposer dans leur voiture.",
+					"Elle demande aux chefs de l'utiliser eux-mêmes."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Managers were asked “de montrer eux-mêmes l'exemple”. Resting in the car is what other firms allow.",
+					"de": "Die Vorgesetzten sollen „montrer eux-mêmes l'exemple“. Ausruhen im Auto erlauben andere Firmen."
+				}
+			}
+		]
+	}
+]

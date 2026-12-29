@@ -136,3 +136,39 @@ func TestSegmentHyphenatedWords(t *testing.T) {
 		t.Errorf("Segment lemmas = %v, want %s", lemmas, want)
 	}
 }
+
+// TestSegmentEnglishContractions: an English contraction is a token per piece,
+// and a clitic no entry is written as reads as its full word (didn't: did and
+// not; you're: you and are; I'd: I and would), the same with and without the
+// batched path.
+func TestSegmentEnglishContractions(t *testing.T) {
+	sqlDB := dbtest.Open(t)
+	importPack(t, sqlDB, pack.Manifest{
+		ID: "en-test", Name: "en", Version: "1", Type: "dictionary", Language: "en",
+		License: "CC0-1.0", Attribution: "test", Format: "json",
+	}, "dictionary.json", `{"entries": [
+	 {"written": "did", "kind": "word", "glosses": ["past of do"]},
+	 {"written": "not", "kind": "word", "glosses": ["negation"]},
+	 {"written": "you", "kind": "word", "glosses": ["you"]},
+	 {"written": "are", "kind": "word", "glosses": ["present of be"]},
+	 {"written": "I", "kind": "word", "glosses": ["me"]},
+	 {"written": "would", "kind": "word", "glosses": ["past of will"]},
+	 {"written": "had", "kind": "word", "glosses": ["past of have"]},
+	 {"written": "go", "kind": "word", "glosses": ["to move"]},
+	 {"written": "re", "kind": "word", "glosses": ["about"]},
+	 {"written": "d", "kind": "word", "glosses": ["the letter d"]}]}`)
+	svc := service(sqlDB)
+	text := "I didn't go. You’re late. I'd go."
+	got, err := svc.Segment(context.Background(), "en", text)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var tokens []string
+	for _, m := range got {
+		tokens = append(tokens, m.Surface+"="+m.Lemma)
+	}
+	if want := "I=I did=did n't=not go=go You=you ’re=are I=I 'd=would go=go"; strings.Join(tokens, " ") != want {
+		t.Errorf("Segment = %s, want %s", strings.Join(tokens, " "), want)
+	}
+	sameSegments(t, svc, "en", []string{text, "They weren't sure we'd come, but they're here."})
+}

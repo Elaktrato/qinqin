@@ -1,0 +1,1122 @@
+[
+	{
+		"id": "b1-medium-text-0001",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Club d'astronomie « La Grande Ourse » – Aurillac\nLettre aux adhérents – septembre 2026\n\nChères adhérentes, chers adhérents,\n\nAprès la pause de l'été, le club reprend ses activités le vendredi 11 septembre. Comme l'année dernière, nous nous retrouvons chaque vendredi à 20 h 30 dans la salle Jean-Jaurès, derrière la piscine. Attention : la salle ferme à 23 h, alors merci d'arriver à l'heure.\n\nGrande nouveauté cette année : grâce à l'aide de la région, nous avons pu acheter un deuxième télescope. Il est plus léger que l'ancien et vous pourrez l'emprunter pour un week-end. Pour le réserver, il suffit d'écrire à Gwenaëlle, notre trésorière, au moins une semaine à l'avance. Vous devrez laisser un chèque de caution de 200 euros, qui vous sera rendu au retour du télescope.\n\nNotre nuit d'observation sur le plateau du Limon aura lieu le samedi 17 octobre si le ciel est clair. S'il y a des nuages, elle sera repoussée au samedi suivant. Le car part du parking de la gare à 19 h. Prenez des vêtements chauds : même en automne, il fait souvent moins de cinq degrés là-haut après minuit.\n\nEnfin, nous cherchons des bénévoles pour présenter le club aux enfants de l'école Paul-Bert en novembre. Si vous aimez expliquer les étoiles et les planètes, contactez Rachid Benamar, notre président.\n\nLa cotisation reste à 35 euros par an (20 euros pour les étudiants).\n\nBon ciel à tous !\nLe bureau"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-medium-text-0001-1",
+				"stem": "Pourquoi le bureau demande-t-il aux membres d'arriver à l'heure le vendredi ?",
+				"choices": [
+					"Parce que la salle ferme à 23 h.",
+					"Parce que le car part à 19 h.",
+					"Parce que la piscine ferme à 20 h 30."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The room closes at 11 p.m. (\"la salle ferme à 23 h\"), so members should come on time; the coach at 7 p.m. is for the observation night.",
+					"de": "Der Raum schließt um 23 Uhr („la salle ferme à 23 h“), deshalb sollen die Mitglieder pünktlich kommen; der Bus um 19 Uhr gehört zur Beobachtungsnacht."
+				}
+			},
+			{
+				"id": "b1-medium-text-0001-2",
+				"stem": "Pour emprunter le nouveau télescope, il faut…",
+				"choices": [
+					"écrire à Rachid Benamar la veille du week-end.",
+					"contacter Gwenaëlle une semaine avant.",
+					"payer 35 euros de plus pour la cotisation."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "You write to Gwenaëlle, the treasurer, \"au moins une semaine à l'avance\" (at least a week before); Rachid is the president.",
+					"de": "Man schreibt der Kassenwartin Gwenaëlle „au moins une semaine à l'avance“ (mindestens eine Woche vorher); Rachid ist der Präsident."
+				}
+			},
+			{
+				"id": "b1-medium-text-0001-3",
+				"stem": "S'il y a des nuages le samedi 17 octobre, …",
+				"choices": [
+					"la soirée a lieu dans la salle Jean-Jaurès.",
+					"le car part plus tard, à 23 h.",
+					"la sortie a lieu une semaine plus tard."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "If it is cloudy, the night \"sera repoussée au samedi suivant\": it moves to the next Saturday, one week later.",
+					"de": "Bei Wolken wird die Nacht „au samedi suivant“ verschoben, also auf den Samstag eine Woche später."
+				}
+			},
+			{
+				"id": "b1-medium-text-0001-4",
+				"stem": "Que cherche le club pour le mois de novembre ?",
+				"choices": [
+					"Des personnes pour parler du ciel à des écoliers.",
+					"Un nouveau président pour remplacer Rachid Benamar.",
+					"Des étudiants qui paient seulement 20 euros par an."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The club is looking for volunteers to present the club to the children of the Paul-Bert school and explain the stars and planets.",
+					"de": "Der Verein sucht Freiwillige, die den Kindern der Schule Paul-Bert den Verein vorstellen und die Sterne und Planeten erklären."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-medium-text-0002",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Habitat Côte d'Opale – Boulogne-sur-Mer\nLe lundi 1er juin 2026\n\nObjet : travaux d'isolation de la résidence Les Mouettes\n\nMadame, Monsieur,\n\nComme nous vous l'avons annoncé lors de la réunion de mars, votre immeuble va être isolé par l'extérieur. Ces travaux vont permettre de mieux garder la chaleur en hiver et de baisser vos factures de chauffage d'environ 30 %. Ils commenceront le lundi 6 juillet et devraient durer quatre mois.\n\nPendant cette période, un échafaudage sera installé autour du bâtiment. Pour des raisons de sécurité, vous ne pourrez pas utiliser votre balcon entre le 20 juillet et le 30 septembre. Nous vous demandons donc de le vider avant le 17 juillet : plantes, meubles, vélos, etc. Si vous n'avez pas de place chez vous, une cave sera ouverte au rez-de-chaussée pour ranger vos affaires.\n\nEn septembre, l'entreprise changera aussi toutes les fenêtres. Cela prendra une demi-journée par appartement. Un ouvrier passera vous voir avant pour fixer un rendez-vous avec vous ; quelqu'un devra être présent ce jour-là.\n\nLes ouvriers travailleront du lundi au vendredi, de 8 h à 17 h. Il y aura du bruit, surtout le matin, et nous nous en excusons.\n\nLe loyer ne changera pas pendant les travaux. Pour toute question, M. Duarte, votre gardien, est à votre disposition dans sa loge du mardi au samedi, de 9 h à 12 h.\n\nNous vous remercions de votre compréhension.\n\nLe service des locataires"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-medium-text-0002-1",
+				"stem": "Combien de temps les travaux d'isolation doivent-ils durer ?",
+				"choices": [
+					"Une demi-journée.",
+					"Du 20 juillet au 30 septembre.",
+					"Environ quatre mois."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The works start on 6 July and \"devraient durer quatre mois\" (should last four months); half a day is for the windows of one flat.",
+					"de": "Die Arbeiten beginnen am 6. Juli und „devraient durer quatre mois“ (sollen vier Monate dauern); ein halber Tag gilt für die Fenster einer Wohnung."
+				}
+			},
+			{
+				"id": "b1-medium-text-0002-2",
+				"stem": "Que doivent faire les locataires avant le 17 juillet ?",
+				"choices": [
+					"Enlever tout ce qui se trouve sur leur balcon.",
+					"Ranger leurs vélos dans la loge du gardien.",
+					"Fixer un rendez-vous avec un ouvrier."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "They must empty their balcony (\"le vider avant le 17 juillet\"); things can go into a cellar, not into the caretaker's lodge.",
+					"de": "Sie müssen ihren Balkon leeren („le vider avant le 17 juillet“); die Sachen können in einen Keller, nicht in die Hausmeisterloge."
+				}
+			},
+			{
+				"id": "b1-medium-text-0002-3",
+				"stem": "Pour le changement des fenêtres, les locataires…",
+				"choices": [
+					"doivent téléphoner à M. Duarte le samedi matin.",
+					"doivent être chez eux le jour du rendez-vous.",
+					"doivent ouvrir la cave du rez-de-chaussée."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "A worker fixes an appointment, and \"quelqu'un devra être présent ce jour-là\": someone has to be at home that day.",
+					"de": "Ein Arbeiter vereinbart einen Termin, und „quelqu'un devra être présent ce jour-là“: An diesem Tag muss jemand zu Hause sein."
+				}
+			},
+			{
+				"id": "b1-medium-text-0002-4",
+				"stem": "Quand peut-on rencontrer le gardien ?",
+				"choices": [
+					"Du lundi au vendredi, de 8 h à 17 h.",
+					"Le lundi, à partir de 17 h.",
+					"Du mardi au samedi, le matin."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "M. Duarte is in his lodge \"du mardi au samedi, de 9 h à 12 h\", i.e. in the morning; 8 a.m. to 5 p.m. are the workers' hours.",
+					"de": "M. Duarte ist „du mardi au samedi, de 9 h à 12 h“ in seiner Loge, also vormittags; 8 bis 17 Uhr sind die Arbeitszeiten der Handwerker."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-medium-text-0003",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Lumière & Son – Nantes\nNote à tout le personnel\nLe jeudi 8 janvier 2026\n\nChères collègues, chers collègues,\n\nDepuis un an, beaucoup d'entre vous nous ont demandé de pouvoir travailler à la maison. Après plusieurs réunions avec les représentants du personnel, la direction a décidé de proposer le télétravail à partir du lundi 2 mars.\n\nVoici les règles principales. Chaque salarié pourra travailler chez lui deux jours par semaine au maximum. Le mardi, en revanche, tout le monde devra être au bureau, car c'est le jour des réunions d'équipe. Les jours de télétravail seront choisis avec votre responsable au début de chaque mois.\n\nPour travailler dans de bonnes conditions, l'entreprise vous prêtera un ordinateur portable et un deuxième écran. Elle participera aussi à vos frais d'internet et d'électricité : vous recevrez 25 euros par mois avec votre salaire. Par contre, les chaises de bureau ne seront pas fournies.\n\nLe télétravail n'est pas obligatoire. Ceux qui préfèrent continuer à venir tous les jours garderont leur place habituelle. Les autres partageront des bureaux au deuxième étage, qu'ils réserveront grâce à une application.\n\nSi vous êtes intéressés, remplissez le formulaire sur l'intranet avant le vendredi 6 février. Une réunion d'information aura lieu le jeudi 29 janvier à 12 h 30 à la cafétéria ; des sandwichs seront offerts.\n\nBien cordialement,\n\nÉlodie Marchand\nDirectrice des ressources humaines"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-medium-text-0003-1",
+				"stem": "Pourquoi la direction propose-t-elle le télétravail ?",
+				"choices": [
+					"Parce que les bureaux du deuxième étage sont trop petits.",
+					"Parce que beaucoup de salariés l'ont demandé.",
+					"Parce que les réunions d'équipe ont lieu le mardi."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The note starts: \"beaucoup d'entre vous nous ont demandé de pouvoir travailler à la maison\" – many employees asked for it.",
+					"de": "Die Mitteilung beginnt mit „beaucoup d'entre vous nous ont demandé de pouvoir travailler à la maison“ – viele Mitarbeiter haben darum gebeten."
+				}
+			},
+			{
+				"id": "b1-medium-text-0003-2",
+				"stem": "Quel jour les salariés ne peuvent-ils pas travailler à la maison ?",
+				"choices": [
+					"Le mardi.",
+					"Le jeudi.",
+					"Le vendredi."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Le mardi, en revanche, tout le monde devra être au bureau\" because of the team meetings.",
+					"de": "„Le mardi, en revanche, tout le monde devra être au bureau“ – dienstags wegen der Teambesprechungen."
+				}
+			},
+			{
+				"id": "b1-medium-text-0003-3",
+				"stem": "Qu'est-ce que l'entreprise ne donne pas aux salariés en télétravail ?",
+				"choices": [
+					"Un deuxième écran.",
+					"De l'argent pour internet.",
+					"Une chaise de bureau."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Les chaises de bureau ne seront pas fournies\"; the second screen and 25 euros a month for internet and electricity are given.",
+					"de": "„Les chaises de bureau ne seront pas fournies“; den zweiten Bildschirm und 25 Euro im Monat für Internet und Strom gibt es."
+				}
+			},
+			{
+				"id": "b1-medium-text-0003-4",
+				"stem": "Les salariés qui veulent faire du télétravail doivent…",
+				"choices": [
+					"remplir un formulaire en ligne avant le 6 février.",
+					"réserver une place sur l'application avant le 2 mars.",
+					"s'inscrire à la réunion du 29 janvier."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Interested employees fill in the form on the intranet \"avant le vendredi 6 février\"; the meeting on 29 January needs no registration.",
+					"de": "Wer Interesse hat, füllt das Formular im Intranet „avant le vendredi 6 février“ aus; für die Besprechung am 29. Januar muss man sich nicht anmelden."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-medium-text-0004",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Mairie de Pézenas\nLettre aux habitants – mars 2026\n\nChers habitants,\n\nVous rêvez de fleurs devant votre porte ? À partir du 1er avril, la ville vous invite à jardiner dans la rue ! Avec le « permis de végétaliser », chaque habitant peut planter des fleurs, des herbes aromatiques ou de petits légumes au pied d'un arbre, le long d'un mur ou dans un bac sur le trottoir.\n\nLe permis est gratuit. Pour l'obtenir, il faut remplir une demande à l'accueil de la mairie ou sur le site de la ville, en indiquant l'endroit choisi. Un agent viendra vérifier que votre projet ne gêne pas le passage des piétons, des poussettes et des fauteuils roulants. Vous recevrez une réponse en trois semaines environ.\n\nSi votre demande est acceptée, la mairie vous offrira un sac de terre et des graines. En échange, vous vous engagez à arroser vos plantes et à garder l'endroit propre. Les produits chimiques sont interdits.\n\nPour vous aider, Malik Haddad, jardinier de la ville, animera deux ateliers gratuits au jardin public : le samedi 11 avril sur les plantes qui ont besoin de peu d'eau, et le samedi 25 avril sur les fleurs qui attirent les abeilles. Les places sont limitées à quinze personnes ; l'inscription à l'accueil est obligatoire.\n\nEnfin, en septembre, un jury passera dans les rues et donnera un prix aux trois plus belles réalisations. Le premier prix est un bon d'achat de 100 euros dans une jardinerie.\n\nÀ vos arrosoirs !\n\nLe service des espaces verts"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-medium-text-0004-1",
+				"stem": "Que doit faire un habitant pour obtenir le permis ?",
+				"choices": [
+					"Payer une petite somme à l'accueil.",
+					"Faire une demande en disant où il veut planter.",
+					"Participer à un atelier au jardin public."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "You fill in a request \"en indiquant l'endroit choisi\" (saying the chosen place); the permit is free and the workshops are optional.",
+					"de": "Man stellt einen Antrag „en indiquant l'endroit choisi“ (mit dem gewählten Ort); die Genehmigung ist kostenlos, die Workshops sind freiwillig."
+				}
+			},
+			{
+				"id": "b1-medium-text-0004-2",
+				"stem": "Pourquoi un agent de la ville vient-il voir l'endroit choisi ?",
+				"choices": [
+					"Pour vérifier que le passage reste libre.",
+					"Pour apporter un sac de terre et des graines.",
+					"Pour choisir les trois plus belles réalisations."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The agent checks that the project \"ne gêne pas le passage des piétons, des poussettes et des fauteuils roulants\"; the prize is given by a jury in September.",
+					"de": "Der Mitarbeiter prüft, dass das Projekt „ne gêne pas le passage des piétons, des poussettes et des fauteuils roulants“; den Preis vergibt im September eine Jury."
+				}
+			},
+			{
+				"id": "b1-medium-text-0004-3",
+				"stem": "Que reçoit un habitant si sa demande est acceptée ?",
+				"choices": [
+					"Un bon d'achat de 100 euros.",
+					"Une place à un atelier gratuit.",
+					"Un sac de terre et des graines."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "If the request is accepted, \"la mairie vous offrira un sac de terre et des graines\"; the 100-euro voucher is the first prize in September.",
+					"de": "Wird der Antrag angenommen, „la mairie vous offrira un sac de terre et des graines“; der Gutschein über 100 Euro ist der erste Preis im September."
+				}
+			},
+			{
+				"id": "b1-medium-text-0004-4",
+				"stem": "L'atelier du 25 avril parle…",
+				"choices": [
+					"des plantes qui ont besoin de peu d'eau.",
+					"des fleurs qui plaisent aux abeilles.",
+					"des plus belles rues de la ville."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "On 25 April the workshop is about \"les fleurs qui attirent les abeilles\"; plants needing little water are on 11 April.",
+					"de": "Am 25. April geht es um „les fleurs qui attirent les abeilles“; Pflanzen mit wenig Wasserbedarf sind am 11. April dran."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-medium-text-0005",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Collège Louis-Pasteur – Metz\nLe vendredi 16 janvier 2026\n\nChers parents d'élèves de 4e,\n\nCette année encore, notre collège organise un échange avec une école de Cracovie, en Pologne. Il est ouvert à tous les élèves qui étudient l'anglais, car les jeunes Polonais parlent bien anglais et apprennent aussi un peu de français.\n\nL'échange se fera en deux parties. Du dimanche 15 au samedi 21 mars, nous accueillerons vingt élèves polonais. Chacun sera logé dans la famille d'un élève de Metz. Le matin, ils suivront les cours avec nos élèves ; l'après-midi, des visites seront organisées dans la région. Puis, du lundi 11 au samedi 16 mai, ce sera au tour de nos élèves de partir à Cracovie, en avion depuis Luxembourg.\n\nLe voyage coûte 320 euros par élève. Les familles qui le souhaitent peuvent payer en trois fois. Si cette somme pose un problème, n'hésitez pas à prendre contact avec Mme Boudjema, l'assistante sociale : une aide du département est possible.\n\nPour participer, votre enfant doit avoir une carte d'identité valable au moins jusqu'en juin. Attention, il faut parfois attendre plusieurs semaines pour obtenir ce document : faites la demande dès maintenant.\n\nUne réunion pour les familles aura lieu le jeudi 29 janvier à 18 h en salle 12. Nous vous présenterons le programme et nous répondrons à vos questions. Le dossier d'inscription devra être rendu au professeur principal avant le 6 février.\n\nCordialement,\n\nAntoine Rousseau, professeur d'anglais"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-medium-text-0005-1",
+				"stem": "Pourquoi les élèves qui apprennent l'anglais peuvent-ils participer ?",
+				"choices": [
+					"Parce que M. Rousseau est leur professeur.",
+					"Parce que l'avion part de Luxembourg.",
+					"Parce que les jeunes Polonais parlent anglais."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The exchange is open to English learners \"car les jeunes Polonais parlent bien anglais\" (because the Polish pupils speak good English).",
+					"de": "Der Austausch steht allen Englischlernenden offen, „car les jeunes Polonais parlent bien anglais“ (weil die polnischen Jugendlichen gut Englisch sprechen)."
+				}
+			},
+			{
+				"id": "b1-medium-text-0005-2",
+				"stem": "Pendant la semaine de mars, les élèves polonais…",
+				"choices": [
+					"visitent la région le matin.",
+					"habitent chez des familles de Metz.",
+					"partent à Cracovie le samedi."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Each Polish pupil \"sera logé dans la famille d'un élève de Metz\"; the visits are in the afternoon, the mornings are lessons.",
+					"de": "Jeder polnische Schüler „sera logé dans la famille d'un élève de Metz“; die Ausflüge sind nachmittags, vormittags ist Unterricht."
+				}
+			},
+			{
+				"id": "b1-medium-text-0005-3",
+				"stem": "Si les parents ont du mal à payer le voyage, ils peuvent…",
+				"choices": [
+					"demander de l'aide à l'assistante sociale.",
+					"payer les 320 euros en une seule fois en mai.",
+					"en parler au professeur principal en salle 12."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Families can contact Mme Boudjema, the social worker, because \"une aide du département est possible\".",
+					"de": "Familien können sich an Mme Boudjema, die Sozialarbeiterin, wenden, denn „une aide du département est possible“."
+				}
+			},
+			{
+				"id": "b1-medium-text-0005-4",
+				"stem": "Pourquoi faut-il demander la carte d'identité dès maintenant ?",
+				"choices": [
+					"Parce que la réunion a lieu le 29 janvier.",
+					"Parce qu'il faut parfois l'attendre longtemps.",
+					"Parce que le dossier doit être rendu avant le 6 février."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The letter says \"il faut parfois attendre plusieurs semaines pour obtenir ce document\".",
+					"de": "Im Brief steht „il faut parfois attendre plusieurs semaines pour obtenir ce document“ – man wartet manchmal wochenlang."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-medium-text-0006",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Mirecourt : Samira Lahlou donne une voix aux violons\n\nDans son atelier de la rue Chanzy, il y a des violons partout : sur les murs, sur les tables, et même au plafond. Samira Lahlou, 39 ans, est luthière, c'est-à-dire qu'elle fabrique et répare des instruments à cordes.\n\nAu départ, rien ne la destinait à ce métier. Née à Épinal, elle a d'abord travaillé dix ans comme infirmière à l'hôpital. « J'aimais mon travail, mais les horaires de nuit me fatiguaient beaucoup », raconte-t-elle. À trente ans, elle a commencé à prendre des cours de violoncelle le soir. Un jour, son professeur l'a emmenée chez un luthier pour faire réparer son instrument. « Quand je suis entrée dans l'atelier, j'ai senti l'odeur du bois et je me suis dit : voilà le métier que je veux apprendre. »\n\nElle a quitté l'hôpital et elle est entrée à l'école de lutherie de Mirecourt, où elle a étudié pendant trois ans. Elle a ensuite travaillé chez un maître luthier à Crémone, en Italie, avant d'ouvrir son propre atelier en 2021.\n\nAujourd'hui, Samira fabrique environ quatre violons par an. Il lui faut à peu près deux cents heures de travail pour chacun. Mais la plus grande partie de son temps, elle la passe à réparer les instruments des musiciens de la région et des élèves du conservatoire.\n\nLe premier samedi de chaque mois, elle ouvre son atelier au public. « Les gens peuvent toucher le bois, poser des questions. Les enfants adorent ça. »\n\nSon conseil pour ceux qui veulent changer de vie ? « Prenez votre temps, mais n'ayez pas peur. »"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-medium-text-0006-1",
+				"stem": "Avant de devenir luthière, Samira…",
+				"choices": [
+					"donnait des cours de violoncelle.",
+					"travaillait à l'hôpital.",
+					"réparait des instruments à Crémone."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "She first worked ten years \"comme infirmière à l'hôpital\"; she only took cello lessons, and Cremona came after her training.",
+					"de": "Sie arbeitete zuerst zehn Jahre „comme infirmière à l'hôpital“; Cellounterricht nahm sie nur, und Cremona kam nach der Ausbildung."
+				}
+			},
+			{
+				"id": "b1-medium-text-0006-2",
+				"stem": "Qu'est-ce qui a donné à Samira l'envie de faire ce métier ?",
+				"choices": [
+					"Son travail d'infirmière à Épinal.",
+					"Un concert des élèves du conservatoire.",
+					"La visite d'un atelier avec son professeur."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "When her teacher took her to a violin maker's workshop, she smelt the wood and thought \"voilà le métier que je veux apprendre\".",
+					"de": "Als ihr Lehrer sie in eine Geigenbauwerkstatt mitnahm, roch sie das Holz und dachte: „voilà le métier que je veux apprendre“."
+				}
+			},
+			{
+				"id": "b1-medium-text-0006-3",
+				"stem": "Que fait Samira la plupart du temps ?",
+				"choices": [
+					"Elle répare des instruments de musiciens.",
+					"Elle fabrique quatre violons par mois.",
+					"Elle fait visiter son atelier aux enfants."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"La plus grande partie de son temps, elle la passe à réparer les instruments\"; she makes about four violins a year, not a month.",
+					"de": "„La plus grande partie de son temps, elle la passe à réparer les instruments“; sie baut etwa vier Geigen im Jahr, nicht im Monat."
+				}
+			},
+			{
+				"id": "b1-medium-text-0006-4",
+				"stem": "Le premier samedi du mois, …",
+				"choices": [
+					"Samira joue au conservatoire.",
+					"le public peut entrer dans l'atelier.",
+					"Samira part travailler en Italie."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Le premier samedi de chaque mois, elle ouvre son atelier au public.\"",
+					"de": "„Le premier samedi de chaque mois, elle ouvre son atelier au public.“ – dann darf jeder die Werkstatt besuchen."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-medium-text-0007",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Privas : Seydou Traoré, l'ami des abeilles\n\nSur les collines au-dessus de Privas, on entend un bruit continu au milieu des arbres. Ce sont les abeilles de Seydou Traoré, 33 ans, apiculteur depuis cinq ans. Il possède aujourd'hui cent vingt ruches.\n\nSeydou a grandi à Bobo-Dioulasso, au Burkina Faso, où son grand-père récoltait déjà du miel. Arrivé en France pour faire des études d'agriculture à Montpellier, il a d'abord travaillé dans une coopérative de fruits. « Mais je pensais toujours aux abeilles de mon grand-père », dit-il en souriant.\n\nEn 2021, il a suivi une formation d'un an chez un apiculteur de l'Ardèche, puis il a acheté ses vingt premières ruches avec l'argent qu'il avait économisé. Les débuts n'ont pas été faciles : la première année, un printemps très froid a empêché les abeilles de sortir, et il n'a presque rien récolté.\n\nAujourd'hui, Seydou produit trois sortes de miel : de châtaignier, de lavande et de fleurs de montagne. Il les vend au marché de Privas le samedi matin et dans quelques épiceries de la région. Son miel de châtaignier a reçu une médaille d'argent au Salon de l'agriculture de Paris en février dernier.\n\nMais pour lui, le plus important est ailleurs. Deux fois par mois, il reçoit des groupes d'enfants des centres de loisirs et leur explique pourquoi les abeilles sont indispensables pour les fruits et les légumes. « Si les enfants comprennent, ils protégeront la nature plus tard », pense-t-il.\n\nL'année prochaine, il espère construire une petite maison du miel pour accueillir les visiteurs."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-medium-text-0007-1",
+				"stem": "Où Seydou a-t-il découvert les abeilles ?",
+				"choices": [
+					"Dans une coopérative de fruits.",
+					"Chez son grand-père, au Burkina Faso.",
+					"Pendant ses études à Montpellier."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "He grew up in Bobo-Dioulasso, \"où son grand-père récoltait déjà du miel\", and he kept thinking of his grandfather's bees.",
+					"de": "Er wuchs in Bobo-Dioulasso auf, „où son grand-père récoltait déjà du miel“, und dachte immer an die Bienen seines Großvaters."
+				}
+			},
+			{
+				"id": "b1-medium-text-0007-2",
+				"stem": "Pourquoi la première année a-t-elle été difficile ?",
+				"choices": [
+					"Parce que le printemps a été trop froid.",
+					"Parce qu'il n'avait pas assez d'argent pour acheter des ruches.",
+					"Parce que sa formation chez un apiculteur a duré trop longtemps."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Un printemps très froid a empêché les abeilles de sortir\", so he harvested almost nothing; he had saved money for the hives.",
+					"de": "„Un printemps très froid a empêché les abeilles de sortir“, deshalb erntete er fast nichts; das Geld für die Bienenstöcke hatte er gespart."
+				}
+			},
+			{
+				"id": "b1-medium-text-0007-3",
+				"stem": "Le miel de châtaignier de Seydou…",
+				"choices": [
+					"se vend seulement au marché de Privas.",
+					"est le seul miel qu'il produit.",
+					"a gagné un prix à Paris."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "It \"a reçu une médaille d'argent\" in Paris; he makes three kinds of honey and also sells them in grocery shops.",
+					"de": "Er „a reçu une médaille d'argent“ in Paris; Seydou macht drei Honigsorten und verkauft sie auch in Lebensmittelläden."
+				}
+			},
+			{
+				"id": "b1-medium-text-0007-4",
+				"stem": "Qu'est-ce qui compte le plus pour Seydou ?",
+				"choices": [
+					"Expliquer aux enfants le rôle des abeilles.",
+					"Ouvrir une maison du miel pour les visiteurs dès cette année.",
+					"Vendre son miel dans les épiceries de toute la France."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Le plus important est ailleurs\": he explains to children why bees matter; the honey house is planned for next year.",
+					"de": "„Le plus important est ailleurs“: Er erklärt Kindern, warum Bienen wichtig sind; das Honighaus ist erst für nächstes Jahr geplant."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-medium-text-0008",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Six jours à pied sur le sentier des douaniers\n\nBonjour à tous ! C'est Albane. Comme promis, je vous raconte nos vacances de juin. Avec mon mari Goulven et nos amis Vinh et Maëva, nous avons marché sur le GR34, le chemin qui suit la côte bretonne, de Perros-Guirec à Paimpol.\n\nC'était notre première randonnée de plusieurs jours, alors nous avons choisi une formule simple : une agence a réservé les chambres d'hôtes et a transporté nos valises d'une étape à l'autre. Nous ne portions qu'un petit sac avec de l'eau, le pique-nique et un pull.\n\nLes étapes font entre quinze et vingt kilomètres. Ce n'est pas très long, mais le chemin monte et descend sans arrêt au-dessus de la mer. Le deuxième soir, Maëva avait si mal aux pieds qu'elle a fait l'étape suivante en car. Le lendemain, elle repartait avec nous, avec des chaussettes neuves !\n\nLe paysage change à chaque heure : des rochers roses, de petites plages, des phares. Mon meilleur souvenir reste le pique-nique du quatrième jour, sur une plage vide, avec des crêpes achetées le matin au marché de Tréguier.\n\nUn seul petit problème : le brouillard. Deux matins, on ne voyait pas à vingt mètres, et nous avons attendu presque une heure à l'hôtel avant de partir, pour ne pas nous perdre.\n\nSi vous voulez essayer, réservez vos chambres en avance : en été, les petits villages sont vite complets. Et prenez de bonnes chaussures, déjà portées !"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-medium-text-0008-1",
+				"stem": "Pendant la randonnée, les bagages du groupe…",
+				"choices": [
+					"étaient dans le sac de chacun.",
+					"étaient transportés par une agence.",
+					"restaient à l'hôtel de Paimpol."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "An agency \"a transporté nos valises d'une étape à l'autre\"; the walkers only carried a small bag with water, the picnic and a jumper.",
+					"de": "Eine Agentur „a transporté nos valises d'une étape à l'autre“; die Wanderer trugen nur einen kleinen Rucksack mit Wasser, Picknick und Pullover."
+				}
+			},
+			{
+				"id": "b1-medium-text-0008-2",
+				"stem": "Qu'est-ce que Maëva a fait le troisième jour ?",
+				"choices": [
+					"Elle a acheté des crêpes au marché.",
+					"Elle a attendu la fin du brouillard.",
+					"Elle a pris le car pour une étape."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "On the second evening her feet hurt so much \"qu'elle a fait l'étape suivante en car\", so on the third day she took the bus.",
+					"de": "Am zweiten Abend taten ihr die Füße so weh, „qu'elle a fait l'étape suivante en car“: Am dritten Tag fuhr sie also mit dem Bus."
+				}
+			},
+			{
+				"id": "b1-medium-text-0008-3",
+				"stem": "Quel est le meilleur souvenir d'Albane ?",
+				"choices": [
+					"Un pique-nique sur une plage vide.",
+					"Les phares au-dessus de la mer.",
+					"Le marché de Tréguier le matin."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Mon meilleur souvenir reste le pique-nique du quatrième jour, sur une plage vide\". At the Tréguier market they only bought the crêpes.",
+					"de": "„Mon meilleur souvenir reste le pique-nique du quatrième jour, sur une plage vide“. Auf dem Markt in Tréguier haben sie nur die Crêpes gekauft."
+				}
+			},
+			{
+				"id": "b1-medium-text-0008-4",
+				"stem": "À cause du brouillard, le groupe…",
+				"choices": [
+					"a changé de chemin deux fois.",
+					"a pris le car pour une étape.",
+					"a attendu avant de partir."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"nous avons attendu presque une heure à l'hôtel avant de partir, pour ne pas nous perdre\". Only Maëva took the bus, because of her feet.",
+					"de": "„nous avons attendu presque une heure à l'hôtel avant de partir, pour ne pas nous perdre“. Nur Maëva fuhr mit dem Bus, wegen ihrer Füße."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-medium-text-0009",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Mes premiers mois à la crèche\n\nBonjour à toutes et à tous ! Je m'appelle Maëlys Guivarch, j'ai 24 ans et j'habite à Brest. Depuis le 1er septembre, je travaille comme auxiliaire de puériculture dans une crèche municipale du quartier de Saint-Marc. Beaucoup d'entre vous m'ont posé des questions sur ce métier, alors voici mes impressions.\n\nAvant, j'étais vendeuse dans une boutique de vêtements. J'aimais le contact avec les clients, mais je voulais un travail plus utile. J'ai donc repris mes études pendant un an, et j'ai obtenu mon diplôme en juin.\n\nLa crèche accueille quarante enfants, de trois mois à trois ans. Je m'occupe du groupe des « moyens », qui ont entre un et deux ans. Ma journée commence à 7 h 30 : j'accueille les enfants et je discute un peu avec les parents. Ensuite, on fait des jeux, de la peinture ou une promenade dans le parc. Après le repas, il faut coucher tout le monde pour la sieste, et ce n'est pas toujours facile !\n\nCe qui m'a surprise, c'est la fatigue. Les enfants ont beaucoup d'énergie, et on est debout toute la journée. Le soir, je n'ai souvent envie que de mon canapé. Mais quand un petit me tend les bras le matin, j'oublie tout.\n\nMes collègues sont très gentilles. Sophie, qui travaille ici depuis vingt ans, m'a appris à calmer un bébé qui pleure en le portant contre elle et en chantant doucement.\n\nSi ce métier vous intéresse, faites d'abord un stage : c'est le meilleur moyen de savoir s'il est fait pour vous."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-medium-text-0009-1",
+				"stem": "Pourquoi Maëlys a-t-elle changé de métier ?",
+				"choices": [
+					"Elle cherchait un travail plus utile.",
+					"Elle n'aimait pas le contact avec les clients.",
+					"Elle avait fini ses études en juin."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "She liked the customers, \"mais je voulais un travail plus utile\"; her studies came after that decision.",
+					"de": "Sie mochte die Kunden, „mais je voulais un travail plus utile“; das Studium kam erst nach dieser Entscheidung."
+				}
+			},
+			{
+				"id": "b1-medium-text-0009-2",
+				"stem": "Les enfants dont s'occupe Maëlys ont…",
+				"choices": [
+					"entre trois mois et un an.",
+					"entre un et deux ans.",
+					"tous trois ans."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Her group, the \"moyens\", are children \"entre un et deux ans\"; three months to three years is the whole nursery.",
+					"de": "Ihre Gruppe, die „moyens“, sind Kinder „entre un et deux ans“; drei Monate bis drei Jahre gilt für die ganze Krippe."
+				}
+			},
+			{
+				"id": "b1-medium-text-0009-3",
+				"stem": "Qu'est-ce qui a étonné Maëlys dans son nouveau travail ?",
+				"choices": [
+					"Le nombre d'enfants dans la crèche.",
+					"Les discussions avec les parents.",
+					"La fatigue à la fin de la journée."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Ce qui m'a surprise, c'est la fatigue\": the children have a lot of energy and she stands all day.",
+					"de": "„Ce qui m'a surprise, c'est la fatigue“: Die Kinder haben viel Energie, und sie steht den ganzen Tag."
+				}
+			},
+			{
+				"id": "b1-medium-text-0009-4",
+				"stem": "Qu'est-ce que Sophie lui a appris ?",
+				"choices": [
+					"À organiser une promenade dans le parc.",
+					"À calmer un bébé en chantant.",
+					"À coucher les enfants après le repas."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Sophie taught her to calm a crying baby by carrying it \"et en chantant doucement\".",
+					"de": "Sophie hat ihr gezeigt, wie man ein weinendes Baby beruhigt: man trägt es „et en chantant doucement“."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-medium-text-0010",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Club photo Objectif 49 – MJC d'Angers\nNouvelles du club – novembre 2026\n\nBonjour à toutes et à tous,\n\nLe premier trimestre se passe bien, et nous sommes heureux d'accueillir cette année douze nouveaux membres. Voici quelques informations importantes.\n\nL'imprimante : mauvaise nouvelle d'abord, notre grande imprimante photo est tombée en panne le 3 novembre. Un technicien doit venir la réparer, mais pas avant la fin du mois. Vos photos ne pourront donc pas être imprimées tout de suite. Envoyez vos fichiers à l'adresse mail du club, avec votre nom ; nous les imprimerons dès que possible. En attendant, les séances continuent normalement : nous travaillerons sur écran.\n\nChangement d'horaire : à cause des travaux dans la grande salle de la MJC, la séance du mercredi soir aura lieu de 18 h à 20 h au lieu de 19 h à 21 h, du 18 novembre au 16 décembre. La séance du samedi matin ne change pas.\n\nExposition de fin d'année : comme chaque année, nous exposerons nos photos dans le hall de la MJC, du lundi 14 au samedi 19 décembre. Les tirages pourront aussi être vendus ; l'argent servira à acheter des lampes pour le petit studio du club.\n\nEnfin, pour la sortie du samedi 28 novembre au parc Balzac, pensez à prendre des vêtements chauds et une batterie de rechange : le froid vide très vite les batteries des appareils.\n\nÀ bientôt au club !\n\nHortense Quiniou et Nassim Ferhat, vos animateurs"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-medium-text-0010-1",
+				"stem": "Que doivent faire les membres qui veulent imprimer leurs photos ?",
+				"choices": [
+					"Envoyer leurs fichiers au club avec leur nom.",
+					"Donner leurs photos au technicien à la fin du mois.",
+					"Les imprimer chez eux avant l'exposition."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The printer is broken, so members should \"envoyer vos fichiers à l'adresse mail du club, avec votre nom\"; the club will print them later.",
+					"de": "Der Drucker ist kaputt, deshalb sollen die Mitglieder ihre Dateien „à l'adresse mail du club, avec votre nom“ schicken; der Club druckt sie später."
+				}
+			},
+			{
+				"id": "b1-medium-text-0010-2",
+				"stem": "Du 18 novembre au 16 décembre, la séance du mercredi…",
+				"choices": [
+					"a lieu le samedi matin.",
+					"se passe dans la grande salle.",
+					"commence une heure plus tôt."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "It runs \"de 18 h à 20 h au lieu de 19 h à 21 h\", one hour earlier; the big hall is closed for works.",
+					"de": "Sie findet „de 18 h à 20 h au lieu de 19 h à 21 h“ statt, also eine Stunde früher; im großen Saal wird gebaut."
+				}
+			},
+			{
+				"id": "b1-medium-text-0010-3",
+				"stem": "À quoi servira l'argent des photos vendues ?",
+				"choices": [
+					"À réparer la grande imprimante.",
+					"À acheter des lampes pour le studio.",
+					"À payer les travaux de la MJC."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"L'argent servira à acheter des lampes pour le petit studio du club\"; the printer is repaired by a technician.",
+					"de": "„L'argent servira à acheter des lampes pour le petit studio du club“; den Drucker repariert ein Techniker."
+				}
+			},
+			{
+				"id": "b1-medium-text-0010-4",
+				"stem": "Pour la sortie du 28 novembre, les membres doivent penser à prendre…",
+				"choices": [
+					"leurs fichiers et leur nom.",
+					"une lampe pour le studio.",
+					"une batterie de rechange."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"pensez à prendre des vêtements chauds et une batterie de rechange : le froid vide très vite les batteries\". Files are sent by e-mail and the lamps will be bought with the money from the sales.",
+					"de": "„pensez à prendre des vêtements chauds et une batterie de rechange : le froid vide très vite les batteries“. Die Dateien schickt man per Mail, und die Lampen werden vom Verkaufserlös gekauft."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-medium-text-0011",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Chocolaterie Etxeberria – Bayonne\nLa lettre des salariés – mai 2026\n\nBonjour à toutes et à tous,\n\nNotre entreprise fête cette année ses cinquante ans ! Pour cette occasion, la direction a décidé d'ouvrir l'usine aux familles des salariés le samedi 13 juin, de 10 h à 17 h. Vos proches pourront enfin voir où vous travaillez et comment nous fabriquons nos chocolats.\n\nAu programme : visite des ateliers toutes les demi-heures, en groupes de quinze personnes, et atelier de décoration de tablettes pour les enfants de 6 à 12 ans. Chaque enfant repartira avec sa tablette. Pour des raisons d'hygiène, les visiteurs devront porter une blouse et un bonnet, que nous leur prêterons à l'entrée. Les bijoux seront interdits dans les ateliers.\n\nÀ midi, un repas basque sera servi dans la cour. Il est gratuit pour les salariés et leurs familles, mais nous devons savoir combien de personnes viendront. Merci donc de vous inscrire auprès d'Iñaki Ospital, au service du personnel, avant le vendredi 29 mai.\n\nNous avons aussi besoin de volontaires parmi vous pour guider les visites. Si vous connaissez bien les machines et que vous aimez parler en public, vous êtes la personne qu'il nous faut ! Les guides auront un jour de congé en plus, à prendre avant la fin de l'année.\n\nPetit rappel : le parking des employés sera fermé ce jour-là. Les visiteurs se gareront sur le parking du stade, à cinq minutes à pied, et une navette fera l'aller-retour toutes les quinze minutes.\n\nBonne préparation à tous !\n\nAmaia Larralde, directrice"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-medium-text-0011-1",
+				"stem": "Que pourront faire les enfants de 6 à 12 ans ?",
+				"choices": [
+					"Décorer une tablette qu'ils garderont.",
+					"Guider un groupe de quinze personnes.",
+					"Prendre la navette jusqu'au stade."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "There is a workshop where children decorate chocolate bars, and \"chaque enfant repartira avec sa tablette\".",
+					"de": "Es gibt einen Workshop, in dem Kinder Schokoladentafeln verzieren, und „chaque enfant repartira avec sa tablette“."
+				}
+			},
+			{
+				"id": "b1-medium-text-0011-2",
+				"stem": "Qu'est-ce que les visiteurs recevront à l'entrée ?",
+				"choices": [
+					"Une tablette de chocolat.",
+					"Une blouse et un bonnet.",
+					"Un ticket pour le repas."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "For hygiene, visitors wear \"une blouse et un bonnet, que nous leur prêterons à l'entrée\".",
+					"de": "Aus Hygienegründen tragen Besucher „une blouse et un bonnet, que nous leur prêterons à l'entrée“."
+				}
+			},
+			{
+				"id": "b1-medium-text-0011-3",
+				"stem": "Pourquoi faut-il s'inscrire avant le 29 mai ?",
+				"choices": [
+					"Pour pouvoir participer à une visite des ateliers.",
+					"Pour avoir un jour de congé en plus avant la fin de l'année.",
+					"Pour que l'entreprise sache combien de personnes mangeront."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The lunch is free, but \"nous devons savoir combien de personnes viendront\"; the extra day off is for the guides.",
+					"de": "Das Mittagessen ist kostenlos, aber „nous devons savoir combien de personnes viendront“; den freien Tag bekommen die Führer."
+				}
+			},
+			{
+				"id": "b1-medium-text-0011-4",
+				"stem": "Où les familles devront-elles laisser leur voiture ?",
+				"choices": [
+					"Sur le parking des employés.",
+					"Sur le parking du stade.",
+					"Dans la cour de l'usine."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The staff car park is closed that day; visitors \"se gareront sur le parking du stade\".",
+					"de": "Der Mitarbeiterparkplatz ist an dem Tag geschlossen; Besucher „se gareront sur le parking du stade“."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-medium-text-0012",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Mairie de Laval\nService propreté – Lettre d'information\nLe mardi 3 février 2026\n\nMadame, Monsieur,\n\nSaviez-vous qu'un tiers de nos poubelles est composé de déchets de cuisine et de jardin ? Épluchures de légumes, restes de repas, marc de café, feuilles mortes : tout cela peut devenir un excellent engrais pour vos plantes. C'est pourquoi la ville distribue des composteurs à ses habitants.\n\nSi vous habitez une maison avec jardin, vous pouvez recevoir un composteur en bois de 400 litres pour 15 euros seulement, au lieu de 60 euros dans le commerce. Les habitants d'un appartement ne sont pas oubliés : un petit composteur de balcon leur est offert.\n\nLes composteurs seront distribués au centre technique municipal, 12 rue de la Filature, les samedis 7 mars et 4 avril, de 9 h à 12 h. Vous devez réserver votre composteur à l'avance sur le site de la ville et venir avec une pièce d'identité et un justificatif de domicile récent. Comme les composteurs de jardin sont lourds, pensez à venir en voiture.\n\nLe jour de la distribution, un maître composteur vous expliquera comment bien utiliser votre composteur. Il vous dira par exemple qu'il ne faut pas y mettre de viande ni de poisson, qui attirent les animaux.\n\nPour ceux qui n'ont ni jardin ni balcon, trois composteurs collectifs seront installés au printemps : au square Boston, près de l'école Badinter et derrière la piscine Saint-Nicolas.\n\nLe service propreté"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-medium-text-0012-1",
+				"stem": "Combien coûte le composteur de jardin proposé par la ville ?",
+				"choices": [
+					"Il est gratuit.",
+					"60 euros.",
+					"15 euros."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The garden composter costs \"15 euros seulement, au lieu de 60 euros dans le commerce\"; the free one is the small balcony model.",
+					"de": "Der Gartenkomposter kostet „15 euros seulement, au lieu de 60 euros dans le commerce“; gratis ist nur der kleine Balkonkomposter."
+				}
+			},
+			{
+				"id": "b1-medium-text-0012-2",
+				"stem": "Pour recevoir un composteur, il faut…",
+				"choices": [
+					"réserver sur internet et apporter des papiers.",
+					"venir en voiture au square Boston.",
+					"payer 60 euros au centre technique."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "You book \"sur le site de la ville\" and bring an ID and a recent proof of address.",
+					"de": "Man reserviert „sur le site de la ville“ und bringt einen Ausweis und einen aktuellen Wohnsitznachweis mit."
+				}
+			},
+			{
+				"id": "b1-medium-text-0012-3",
+				"stem": "Selon le maître composteur, que ne faut-il pas mettre dans le composteur ?",
+				"choices": [
+					"De la viande.",
+					"Des feuilles mortes.",
+					"Du marc de café."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Il ne faut pas y mettre de viande ni de poisson\"; dead leaves and coffee grounds are listed as good waste.",
+					"de": "„Il ne faut pas y mettre de viande ni de poisson“; Laub und Kaffeesatz werden als geeignete Abfälle genannt."
+				}
+			},
+			{
+				"id": "b1-medium-text-0012-4",
+				"stem": "Les habitants sans jardin ni balcon pourront…",
+				"choices": [
+					"recevoir un composteur de 400 litres.",
+					"utiliser des composteurs collectifs.",
+					"déposer leurs déchets au centre technique."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "For them, \"trois composteurs collectifs seront installés au printemps\" in the town.",
+					"de": "Für sie werden „trois composteurs collectifs […] au printemps“ in der Stadt aufgestellt."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-medium-text-0013",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Club d'échecs « Le Fou du Roi » – Perpignan\nLettre du club – février 2026\n\nChers joueurs et joueuses,\n\nUn grand bravo d'abord à notre équipe adulte, qui a terminé deuxième du championnat régional le 25 janvier à Narbonne ! Nous félicitons particulièrement Lina Mansouri, 16 ans, qui a gagné ses six parties.\n\nNotre tournoi de printemps aura lieu le dimanche 22 mars, de 9 h à 18 h, dans la salle des fêtes du Vernet. Il est ouvert à tous, membres ou non, à partir de 8 ans. L'inscription coûte 10 euros pour les adultes et 5 euros pour les jeunes, mais elle est gratuite pour les membres du club. Attention, le nombre de places est limité à soixante joueurs : inscrivez-vous vite auprès de Jordi, notre secrétaire.\n\nNous avons besoin d'aide pour ce tournoi. Nous cherchons des personnes pour installer les tables le samedi soir et pour tenir le stand de boissons et de gâteaux pendant la journée. Les gâteaux faits maison sont les bienvenus !\n\nBonne nouvelle pour les débutants : à partir du mercredi 4 mars, Thierry Lacombe proposera un cours pour les adultes qui n'ont jamais joué, le mercredi de 18 h à 19 h. Le cours des enfants, qui avait lieu à cette heure-là, commencera donc à 17 h.\n\nEnfin, nous rappelons que le club est ouvert le vendredi soir pour jouer librement. Les membres peuvent emprunter des jeux et des livres pour la maison, mais ils doivent les rendre dans un délai de trois semaines.\n\nÀ bientôt autour des échiquiers !\n\nLe bureau du club"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-medium-text-0013-1",
+				"stem": "Qu'a fait Lina Mansouri à Narbonne ?",
+				"choices": [
+					"Elle a terminé deuxième du tournoi de printemps.",
+					"Elle a organisé le championnat régional.",
+					"Elle a gagné toutes ses parties."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Lina \"a gagné ses six parties\" – all her games; second place was the team's result in the regional championship.",
+					"de": "Lina „a gagné ses six parties“ – alle ihre Partien; den zweiten Platz holte die Mannschaft in der Regionalmeisterschaft."
+				}
+			},
+			{
+				"id": "b1-medium-text-0013-2",
+				"stem": "Pour un membre du club, l'inscription au tournoi coûte…",
+				"choices": [
+					"rien.",
+					"5 euros.",
+					"10 euros."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Registration costs 10 or 5 euros, \"mais elle est gratuite pour les membres du club\".",
+					"de": "Die Anmeldung kostet 10 oder 5 Euro, „mais elle est gratuite pour les membres du club“."
+				}
+			},
+			{
+				"id": "b1-medium-text-0013-3",
+				"stem": "Qu'est-ce que le club demande aux bénévoles ?",
+				"choices": [
+					"D'acheter les boissons du stand.",
+					"De préparer la salle la veille du tournoi.",
+					"D'inscrire les joueurs à la place de Jordi."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Volunteers are needed \"pour installer les tables le samedi soir\", the evening before the Sunday tournament.",
+					"de": "Helfer werden gesucht, „pour installer les tables le samedi soir“, also am Abend vor dem Turnier am Sonntag."
+				}
+			},
+			{
+				"id": "b1-medium-text-0013-4",
+				"stem": "À partir du 4 mars, le cours des enfants…",
+				"choices": [
+					"a lieu le vendredi soir.",
+					"a lieu de 18 h à 19 h.",
+					"commence une heure plus tôt."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The new adult course takes the 6 p.m. slot, so the children's course \"commencera donc à 17 h\", one hour earlier.",
+					"de": "Der neue Erwachsenenkurs übernimmt die Zeit um 18 Uhr, daher beginnt der Kinderkurs „à 17 h“, eine Stunde früher."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-medium-text-0014",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "École élémentaire Jean-Moulin – Montauban\nLe lundi 17 août 2026\n\nChers parents,\n\nÀ la rentrée, le mardi 1er septembre, la cantine de l'école va connaître plusieurs changements. Nous vous les présentons ici.\n\nLes repas ne seront plus préparés par une entreprise de Toulouse, mais par la nouvelle cuisine centrale de la ville, rue des Augustins. Les plats arriveront chaque matin, encore chauds. La moitié des produits viendront de fermes du département, et le pain sera fourni par la boulangerie du quartier.\n\nUn repas végétarien sera servi chaque jeudi. Les autres jours, les familles qui le souhaitent pourront aussi choisir un menu sans viande pour leur enfant. Pour cela, il suffit de cocher la case sur le formulaire d'inscription.\n\nLes inscriptions se feront désormais en ligne, sur le portail des familles. Vous pourrez inscrire votre enfant pour toute l'année ou seulement certains jours de la semaine. Si votre enfant est malade, vous pouvez annuler un repas jusqu'à 9 h la veille ; sinon, il vous sera facturé.\n\nLe prix du repas dépend des revenus de la famille : de 1 euro à 4,20 euros. Pour connaître votre tarif, envoyez votre dernier avis d'impôt avant le 25 août. Sans ce document, c'est le tarif le plus élevé qui sera appliqué.\n\nSi votre enfant a une allergie, merci de prendre rendez-vous avec l'infirmière scolaire, Mme Coulibaly, avant la rentrée.\n\nNous vous souhaitons une bonne fin de vacances.\n\nGaëlle Chevalier, directrice"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-medium-text-0014-1",
+				"stem": "À partir de septembre, qui préparera les repas de la cantine ?",
+				"choices": [
+					"Une entreprise privée de Toulouse.",
+					"La cuisine centrale de la ville.",
+					"La boulangerie du quartier."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Meals will no longer come from a Toulouse company \"mais par la nouvelle cuisine centrale de la ville\"; the bakery only supplies bread.",
+					"de": "Das Essen kommt nicht mehr von einer Firma aus Toulouse, „mais par la nouvelle cuisine centrale de la ville“; die Bäckerei liefert nur Brot."
+				}
+			},
+			{
+				"id": "b1-medium-text-0014-2",
+				"stem": "Que doivent faire les parents qui veulent un menu sans viande tous les jours ?",
+				"choices": [
+					"Cocher une case sur le formulaire.",
+					"Inscrire leur enfant seulement le jeudi.",
+					"Prendre rendez-vous avec l'infirmière."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Il suffit de cocher la case sur le formulaire d'inscription\"; Thursday is vegetarian for everyone anyway.",
+					"de": "„Il suffit de cocher la case sur le formulaire d'inscription“; donnerstags ist das Essen ohnehin für alle vegetarisch."
+				}
+			},
+			{
+				"id": "b1-medium-text-0014-3",
+				"stem": "Si un enfant est malade, les parents peuvent annuler le repas…",
+				"choices": [
+					"jusqu'au soir même.",
+					"le matin même, avant 9 h.",
+					"jusqu'à 9 h le jour d'avant."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "A meal can be cancelled \"jusqu'à 9 h la veille\" – until 9 a.m. the day before; on the same morning it is too late.",
+					"de": "Ein Essen kann man „jusqu'à 9 h la veille“ abbestellen – bis 9 Uhr am Vortag; am selben Morgen ist es zu spät."
+				}
+			},
+			{
+				"id": "b1-medium-text-0014-4",
+				"stem": "Que se passe-t-il si une famille n'envoie pas son avis d'impôt ?",
+				"choices": [
+					"Elle paie 1 euro par repas.",
+					"Son enfant ne peut pas manger à la cantine.",
+					"Elle paie le prix le plus haut."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Sans ce document, c'est le tarif le plus élevé qui sera appliqué\" – the family pays the highest price.",
+					"de": "„Sans ce document, c'est le tarif le plus élevé qui sera appliqué“ – die Familie zahlt den höchsten Preis."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-medium-text-0015",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Lorient : Joaquim Pereira, des lettres aux livres\n\nPendant trente-cinq ans, Joaquim Pereira a distribué le courrier dans les rues de Lorient. Aujourd'hui, à 67 ans, ce sont les mots qu'il partage. Deux matins par semaine, ce facteur à la retraite aide des adultes à apprendre à lire et à écrire, dans une petite salle de la maison de quartier de Kervénanec.\n\nL'idée lui est venue pendant sa dernière année de travail. « Une dame âgée me demandait souvent de lui lire ses lettres. Un jour, elle m'a dit qu'elle n'était jamais allée à l'école. J'ai été très touché », se souvient-il.\n\nNé à Braga, au Portugal, Joaquim est arrivé en France à l'âge de dix ans sans parler un mot de français. « Je sais ce que c'est de ne pas comprendre ce qui est écrit autour de soi. »\n\nAprès une formation de quelques semaines proposée par une association, il a commencé en 2024 avec deux élèves. Ils sont maintenant huit, de 30 à 72 ans. Certains sont nés en France, d'autres viennent du Maroc, de Turquie ou du Cap-Vert. Chacun a son objectif : lire le carnet de santé de ses enfants, passer le permis de conduire, remplir seul un papier à la mairie.\n\nLe mardi et le jeudi, de 9 h à 11 h, on travaille avec des journaux, des recettes de cuisine, des horaires de bus. « Je n'utilise pas de livres pour enfants. Ce sont des adultes, il faut les respecter. »\n\nL'association cherche d'autres bénévoles. Pas besoin d'être professeur : il suffit d'être patient et d'avoir deux heures libres par semaine."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-medium-text-0015-1",
+				"stem": "Comment Joaquim a-t-il eu l'idée d'aider des adultes à lire ?",
+				"choices": [
+					"Pendant une formation proposée par une association.",
+					"Quand il est arrivé en France à dix ans.",
+					"Grâce à une dame à qui il lisait ses lettres."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"L'idée lui est venue\" when an old lady whose letters he read told him she had never been to school; the training came later.",
+					"de": "„L'idée lui est venue“, als eine alte Dame, der er ihre Briefe vorlas, ihm sagte, dass sie nie zur Schule gegangen war; die Schulung kam später."
+				}
+			},
+			{
+				"id": "b1-medium-text-0015-2",
+				"stem": "Combien d'élèves Joaquim a-t-il aujourd'hui ?",
+				"choices": [
+					"Deux.",
+					"Huit.",
+					"Dix."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "He started with two pupils, and \"ils sont maintenant huit\" – there are now eight.",
+					"de": "Er hat mit zwei Teilnehmern angefangen, und „ils sont maintenant huit“ – jetzt sind es acht."
+				}
+			},
+			{
+				"id": "b1-medium-text-0015-3",
+				"stem": "Quels textes Joaquim utilise-t-il pendant ses cours ?",
+				"choices": [
+					"Des livres écrits pour les enfants.",
+					"Des lettres que les gens reçoivent par la poste.",
+					"Des documents de la vie de tous les jours."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "They work with newspapers, recipes and bus timetables – everyday documents; he says \"Je n'utilise pas de livres pour enfants\".",
+					"de": "Sie arbeiten mit Zeitungen, Rezepten und Busfahrplänen – Alltagstexten; er sagt „Je n'utilise pas de livres pour enfants“."
+				}
+			},
+			{
+				"id": "b1-medium-text-0015-4",
+				"stem": "Pour devenir bénévole dans l'association, il faut…",
+				"choices": [
+					"être patient et libre deux heures par semaine.",
+					"avoir été professeur.",
+					"venir le mardi et le jeudi."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Pas besoin d'être professeur : il suffit d'être patient et d'avoir deux heures libres par semaine.\"",
+					"de": "„Pas besoin d'être professeur : il suffit d'être patient et d'avoir deux heures libres par semaine.“ – Geduld und zwei freie Stunden reichen."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-medium-text-0016",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Quinze jours dans une ferme de l'Aubrac\n\nSalut à tous ! Ici Kinga. Je suis polonaise, j'habite à Lille depuis trois ans et je travaille dans un bureau toute l'année. Cet été, j'avais envie de nature et de calme. Alors, au lieu de partir à la plage, j'ai passé deux semaines comme bénévole dans une ferme près de Laguiole, dans l'Aveyron.\n\nLe principe est simple : on travaille environ cinq heures par jour à la ferme, et en échange, on est logé et nourri. On ne paie rien, mais on ne reçoit pas d'argent non plus. J'ai trouvé cette ferme sur un site internet spécialisé, et j'ai échangé plusieurs messages avec les propriétaires, Bernadette et Loïc, avant de venir.\n\nIls ont trente vaches et fabriquent leur propre fromage. Moi, je ne connaissais rien aux animaux ! Le premier matin, je me suis levée à 6 h pour aller voir les vaches. J'avais un peu peur d'elles, mais ce matin-là, Loïc m'a montré comment m'approcher calmement. Après quelques jours, je préparais seule le lait pour la fromagerie.\n\nL'après-midi, j'étais libre. Je partais marcher sur les chemins de l'Aubrac, où on peut parfois marcher deux heures sans rencontrer personne. Le soir, on dînait tous ensemble, avec deux autres bénévoles, un Belge et une Espagnole. On parlait français, avec quelques erreurs, mais beaucoup de rires.\n\nLe seul point difficile, c'était le réveil, si tôt chaque matin. Mais je suis rentrée à Lille en pleine forme, avec trois kilos de fromage dans ma valise !\n\nMon conseil : posez beaucoup de questions avant de choisir votre ferme !"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-medium-text-0016-1",
+				"stem": "Pourquoi Kinga a-t-elle choisi ce type de vacances ?",
+				"choices": [
+					"Elle cherchait le calme de la campagne.",
+					"Elle voulait gagner un peu d'argent pendant l'été.",
+					"Elle voulait parler espagnol avec des bénévoles."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "She writes \"j'avais envie de nature et de calme\" – she wanted the quiet countryside; volunteers receive no money.",
+					"de": "Sie schreibt „j'avais envie de nature et de calme“ – sie suchte die Ruhe auf dem Land; die Freiwilligen bekommen kein Geld."
+				}
+			},
+			{
+				"id": "b1-medium-text-0016-2",
+				"stem": "En échange de son travail, Kinga…",
+				"choices": [
+					"recevait un petit salaire.",
+					"payait seulement ses repas.",
+					"dormait et mangeait sans payer."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"En échange, on est logé et nourri. On ne paie rien, mais on ne reçoit pas d'argent non plus.\"",
+					"de": "„En échange, on est logé et nourri. On ne paie rien, mais on ne reçoit pas d'argent non plus.“ – Unterkunft und Essen sind frei, Lohn gibt es nicht."
+				}
+			},
+			{
+				"id": "b1-medium-text-0016-3",
+				"stem": "Le premier matin, …",
+				"choices": [
+					"Kinga a préparé seule le lait pour la fromagerie.",
+					"Loïc lui a montré comment approcher les vaches.",
+					"Kinga est partie marcher sur les chemins."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Ce matin-là, Loïc m'a montré comment m'approcher calmement\"; she prepared the milk alone only after a few days.",
+					"de": "„Ce matin-là, Loïc m'a montré comment m'approcher calmement“; die Milch bereitete sie erst nach einigen Tagen allein vor."
+				}
+			},
+			{
+				"id": "b1-medium-text-0016-4",
+				"stem": "Qu'est-ce qui a été difficile pour Kinga ?",
+				"choices": [
+					"Parler français avec les autres bénévoles.",
+					"Marcher deux heures sans voir personne.",
+					"Se lever très tôt le matin."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Le seul point difficile, c'était le réveil, si tôt chaque matin\"; French at dinner brought \"beaucoup de rires\".",
+					"de": "„Le seul point difficile, c'était le réveil, si tôt chaque matin“; das Französischsprechen beim Abendessen brachte „beaucoup de rires“."
+				}
+			}
+		]
+	}
+]

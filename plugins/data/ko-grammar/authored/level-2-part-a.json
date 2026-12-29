@@ -169,7 +169,7 @@
       "focus": "먹을",
       "distractors": [
        "먹ㄹ",
-       "먹는"
+       "먹어"
       ],
       "noOrder": true,
       "contrast": false,
@@ -372,7 +372,7 @@
      "= 안 + verb: 안 먹어요"
     ],
     "body": [
-     "-지 않다 attaches to any stem and conjugates like 않다 (않아요, 않았어요, 않습니다): 저는 커피를 마시지 않아요 (I do not drink coffee), 그 영화는 재미있지 않았어요 (That film was not interesting). It says the same as the short negative with 안, but is more frequent in writing, in formal speech and with long verbs and adjectives, where 안 in the middle would sound clumsy: 깨끗하지 않아요.",
+     "-지 않다 attaches to any stem and conjugates like 않다 (않아요, 않았어요, 않습니다): 저는 커피를 마시지 않아요 (I do not drink coffee), 그 영화는 재미있지 않았어요 (That film was not interesting). It says the same as the short negative with 안, but is more frequent in writing, in formal speech and with long verbs and adjectives. With noun + 하다 verbs the short form puts 안 in the middle: 공부하지 않아요 = 공부 안 해요.",
      "The pronunciation is tense: 먹지 않아요 (said 먹찌 아나요). In questions -지 않아요? asks for agreement, like English \"isn't it?\": 이거 좀 비싸지 않아요? (Isn't this a bit expensive?). For \"cannot\" the long form is -지 못하다 (next lesson), and for \"please do not\" -지 마세요."
     ],
     "examples": [
@@ -1383,7 +1383,7 @@
      "이다: 학생이지만, 친구지만; set phrase: 죄송하지만"
     ],
     "body": [
-     "-지만 attaches to any stem and contrasts two clauses: 한국어는 어렵지만 재미있어요 (Korean is hard but fun), 그 식당은 비싸지만 맛있어요 (That restaurant is expensive but good). The first clause may carry the past: 열심히 공부했지만 시험을 못 봤어요 (I studied hard, but I did badly in the exam). After a stem ending in a consonant other than ㄹ it is pronounced with a tense ㅉ: 작지만 (said 작찌만).",
+     "-지만 attaches to any stem and contrasts two clauses: 한국어는 어렵지만 재미있어요 (Korean is hard but fun), 그 식당은 비싸지만 맛있어요 (That restaurant is expensive but good). The first clause may carry the past: 열심히 공부했지만 시험을 못 봤어요 (I studied hard, but I did badly in the exam). After a stem ending in a consonant other than ㄹ it is pronounced with a tense ㅉ: 작지만 (said 작찌만); after ㅎ it is aspirated instead: 좋지만 (said 조치만).",
      "죄송하지만 and 실례지만 are polite openers, \"I am sorry, but\" and \"excuse me, but\": 실례지만 성함이 어떻게 되세요? (Excuse me, but what is your name?). At the start of a sentence, 하지만 or 그렇지만 mean \"but\": 맛있어요. 하지만 너무 비싸요."
     ],
     "examples": [

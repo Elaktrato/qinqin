@@ -17,7 +17,7 @@
      "noun + 이라고 / 라고: 학생이라고, 의사라고"
     ],
     "body": [
-     "Indirect speech is built from the plain style. Present verbs take -ㄴ다 after a vowel and -는다 after a consonant, adjectives and 있다/없다 take -다, and 이다 becomes -(이)라: 민수 씨가 내일 온다고 했어요 (Minsu said he would come tomorrow), 날씨가 춥다고 해요 (They say it is cold), 그 사람이 의사라고 했어요 (He said he was a doctor).",
+     "Indirect speech is built from the plain style. Present verbs take -ㄴ다 after a vowel and -는다 after a consonant (ㄹ stems drop ㄹ: 만든다고), adjectives and 있다/없다 take -다, and 이다 becomes -(이)라: 민수 씨가 내일 온다고 했어요 (Minsu said he would come tomorrow), 날씨가 춥다고 해요 (They say it is cold), 그 사람이 의사라고 했어요 (He said he was a doctor).",
      "The past is -았/었다고 and the future -(으)ㄹ 거라고: 어제 영화를 봤다고 했어요, 내일 비가 올 거라고 했어요. 하다 can be replaced by other verbs of saying: 말하다, 듣다 (to hear), 생각하다 (to think): 맛있다고 들었어요 (I heard it is delicious)."
     ],
     "examples": [
@@ -500,7 +500,7 @@
       "focus": "작은",
       "distractors": [
        "작는",
-       "작을"
+       "작다"
       ],
       "noOrder": true,
       "contrast": false,
@@ -568,7 +568,7 @@
       "focus": "없는",
       "distractors": [
        "없은",
-       "없을"
+       "없다"
       ],
       "noOrder": true,
       "contrast": true,
@@ -597,7 +597,7 @@
      "past: -았/었나 봐요; noun: N인가 봐요"
     ],
     "body": [
-     "-나 보다 says \"judging by what I see, it seems that\": 사람들이 줄을 서 있네요. 여기가 맛있나 봐요 (People are queueing. This place must be good), 민수 씨가 전화를 안 받아요. 바쁜가 봐요 (Minsu is not answering. He must be busy). It is not used about yourself.",
+     "-나 보다 says \"judging by what I see, it seems that\": 사람들이 줄을 서 있네요. 여기가 맛있나 봐요 (People are queueing. This place must be good), 민수 씨가 전화를 안 받아요. 바쁜가 봐요 (Minsu is not answering. He must be busy). It is not used for what you feel or know directly yourself, only when you infer it from evidence: 제가 잘못 들었나 봐요 (I must have misheard).",
      "Many speakers now use -나 보다 after adjectives too (바쁘나 봐요). The past is -았/었나 봐요: 어제 많이 피곤했나 봐요 (You must have been very tired yesterday). Compare -는 것 같다, which is more general and can be about your own feelings."
     ],
     "examples": [
@@ -703,7 +703,7 @@
     ],
     "body": [
      "-기로 하다 is almost always in the past, because the decision has been made: 오늘부터 담배를 끊기로 했어요 (I have decided to quit smoking from today), 우리 주말에 등산하기로 했어요 (We agreed to go hiking at the weekend). It can be about yourself or about an agreement with others. In the present, -기로 해요 proposes an agreement: 우리 내일 다시 만나기로 해요 (Let's agree to meet again tomorrow).",
-     "For a negative decision, put the negative in front of -기로: 다시는 늦지 않기로 했어요 (I have decided never to be late again). 하다 can be replaced by verbs like 결정하다 (decide), 약속하다 (promise) and 결심하다 (resolve)."
+     "For a negative decision, put the negative in front of -기로: 다시는 늦지 않기로 했어요 (I have decided never to be late again). -지 말기로 하다 is also used: 늦지 말기로 했어요. 하다 can be replaced by verbs like 결정하다 (decide), 약속하다 (promise) and 결심하다 (resolve)."
     ],
     "examples": [
      {
@@ -765,7 +765,7 @@
       "focus": "않기로",
       "distractors": [
        "안기로",
-       "말기로"
+       "않으기로"
       ],
       "noOrder": true,
       "contrast": false,
@@ -979,7 +979,7 @@
       "focus": "길이에요",
       "distractors": [
        "길에요",
-       "길이요"
+       "길예요"
       ],
       "noOrder": true,
       "contrast": false,

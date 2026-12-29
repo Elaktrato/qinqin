@@ -30,7 +30,7 @@ const MAX_GLOSSES = 3;
  * the flat senses' shown glosses.
  */
 export function buildReverseFront(entry: Entry, pinned?: string, dicts?: CardDictionaries): ReverseFront {
-	const units = unitsOf(cardSenses(entry, dicts), pinned);
+	const units = unitsOf(cardSenses(entry, dicts, pinned), pinned);
 	// The glosses' `lang` only when every dictionary they come from shares one meaning language.
 	const withLang = (front: ReverseFront, shown: typeof units): ReverseFront => {
 		const lang = shownGlossesLang(shown, MAX_GLOSSES, dicts);

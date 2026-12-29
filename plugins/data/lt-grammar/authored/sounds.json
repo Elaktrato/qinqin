@@ -173,7 +173,7 @@
           "the marks are in dictionaries and in this app, never in normal writing"
         ],
         "body": [
-          "Every Lithuanian word of more than one syllable has one stressed syllable, said louder and longer than the others, but ordinary spelling does not show which one it is. The stress is free: it can fall on the first syllable, as in vyras (man), on the last, as in ranka (hand), or in the middle of a longer word. It is also mobile, which means that one word can move it between its forms. Vaikas (child) is stressed on its first syllable, but the plural vaikai (children) is stressed on the last. Many nouns and verbs behave like this, so the stress of one form does not tell you the stress of the others.",
+          "Every Lithuanian word of more than one syllable has one stressed syllable, said more strongly than the others, but ordinary spelling does not show which one it is. The stress is free: it can fall on the first syllable, as in vyras (man), on the last, as in ranka (hand), or in the middle of a longer word. It is also mobile, which means that one word can move it between its forms. Vaikas (child) is stressed on its first syllable, but the plural vaikai (children) is stressed on the last. Many nouns and verbs behave like this, so the stress of one form does not tell you the stress of the others.",
           "Because ordinary text shows none of this, dictionaries, textbooks and this app mark the stress with three accent signs. The acute stands on a long stressed vowel or diphthong: výras (man). The grave stands on a short stressed vowel: rankà (hand), knygà (book), žmogùs (person). The tilde also marks a long stressed syllable, as in vaĩkas (child) and namõ (home, towards home), and when a vowel is followed by l, m, n or r in the same syllable, the tilde can sit on that consonant: vil̃kas (wolf). In the plural the stress of vaĩkas moves to the end: vaikaĩ (children).",
           "The acute and the tilde both tell you to stress and lengthen the syllable. The difference between them is one of pitch: with the acute the voice starts high and falls, with the tilde it rises. Linguists care about this, and it explains some changes in endings, but a learner is understood perfectly well without it. What matters is to stress the right syllable and to keep long vowels long and short vowels short. When you learn a new word, look where the mark stands and say the word aloud a few times with that stress.",
           "The marks are never written in normal Lithuanian: not in books, newspapers, signs or messages, so do not add them when you write. In this app the sentences are written the normal way, and the app draws the accent marks over the words for you, taken from its dictionaries. Use them as a reading aid, not as part of the spelling."
@@ -197,12 +197,12 @@
           },
           {
             "id": "sounds-accents-2",
-            "text": "Man skauda ranką.",
-            "translation": "My hand hurts.",
-            "focus": "ranką",
+            "text": "Mano ranka šalta.",
+            "translation": "My hand is cold.",
+            "focus": "ranka",
             "distractors": [
-              "rankai",
-              "rankomis"
+              "ranką",
+              "rankos"
             ],
             "contrast": false,
             "noOrder": true,

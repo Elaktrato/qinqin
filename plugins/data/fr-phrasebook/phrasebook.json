@@ -558,8 +558,8 @@
       "de": "Ich habe mich verlaufen. Können Sie mir helfen?"
      },
      "note": {
-      "en": "A woman says Je suis perdue; it sounds the same.",
-      "de": "Eine Frau sagt Je suis perdue; die Aussprache ist gleich."
+      "en": "A woman writes Je suis perdue; it sounds the same.",
+      "de": "Eine Frau schreibt Je suis perdue; die Aussprache ist gleich."
      }
     },
     {
@@ -1649,7 +1649,7 @@
      "reading": "",
      "translation": {
       "en": "Where is the tourist office?",
-      "de": "Wo ist das Fremdenverkehrsamt?"
+      "de": "Wo ist die Touristeninformation?"
      }
     },
     {
@@ -1996,7 +1996,7 @@
      "text": "Je dois le prendre combien de fois par jour ?",
      "reading": "",
      "translation": {
-      "en": "How often a day do I take it?",
+      "en": "How many times a day do I take it?",
       "de": "Wie oft am Tag muss ich es nehmen?"
      }
     },
@@ -2308,8 +2308,8 @@
       "de": "Rufen Sie einen Krankenwagen!"
      },
      "note": {
-      "en": "People also say Appelez le Samu! (15, medical) or Appelez les pompiers! (18, accidents and injuries).",
-      "de": "Man sagt auch Appelez le Samu! (15, medizinisch) oder Appelez les pompiers! (18, Unfälle und Verletzungen)."
+      "en": "People also say Appelez le Samu ! (15, medical) or Appelez les pompiers ! (18, accidents and injuries).",
+      "de": "Man sagt auch Appelez le Samu ! (15, medizinisch) oder Appelez les pompiers ! (18, Unfälle und Verletzungen)."
      }
     },
     {
@@ -2499,7 +2499,7 @@
    },
    "phrases": [
     {
-     "text": "Je voudrais une carte SIM avec des données, pour deux semaines.",
+     "text": "Je voudrais une carte SIM avec internet, pour deux semaines.",
      "reading": "",
      "translation": {
       "en": "I'd like a SIM card with data, for two weeks.",
@@ -2639,8 +2639,8 @@
      "text": "À quelle heure et pour quelle adresse ?",
      "reading": "",
      "translation": {
-      "en": "At what time and to which address?",
-      "de": "Um wie viel Uhr und zu welcher Adresse?"
+      "en": "At what time, and for which address?",
+      "de": "Um wie viel Uhr und für welche Adresse?"
      },
      "hear": true
     },

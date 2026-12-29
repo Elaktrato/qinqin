@@ -131,3 +131,9 @@ From both teachers' gap lists, additions that need new notes or pages (my recomm
 - **Word cards in the dictionary pack**: the course now names its entries (above), but the pack still ranks
   *batizado*, *litoral* and *fino* as adjectives first and shows *viola* as the bowed instrument; the fix belongs in
   `server/tools/portuguesepacks` (`gloss-overrides.tsv`).
+
+## Second teacher review (2026-12-29)
+
+One fresh agent acting as a native teacher of European Portuguese, who had not seen the material, read every item again for the owner's second review of all French, Italian, Spanish and Portuguese courses, grammar lessons and decks: the target language, the English and German explanations and translations, every check or distractor (exactly one right answer), the level and the facts. Blocking findings were fixed; minor ones were fixed where the reviewer was sure. The pack's version was raised so installed servers reimport it. The full log is kept with the project's review files (`second-review/pt-culture.md` in the project files).
+
+1 blocking fixed: the note said smoking in cafés and restaurants has been banned since 2008; Lei 37/2007 let small venues allow it and the exceptions were narrowed step by step (smoking rooms may stay until 2030). 2 minor German fixes.

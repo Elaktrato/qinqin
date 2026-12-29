@@ -1,0 +1,1346 @@
+[
+	{
+		"id": "b1-long-text-0001",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Des légumes sur le toit du supermarché\n\nÀ Lille, dans le quartier de Fives, les clients du supermarché de la rue Pierre-Legrand ne le savent pas toujours : au-dessus de leur tête, sur le toit, poussent des tomates, des salades et des fraises. Depuis le printemps 2025, l'association Toits Verts y cultive un potager de 900 mètres carrés.\n\nL'idée vient de Nadia Belkacem, une ingénieure de 41 ans. « Je passais tous les jours devant ce grand toit gris et vide, raconte-t-elle. En ville, on cherche partout de la place pour faire des jardins, alors que les toits plats ne servent à rien. » Elle pensait que le directeur du magasin dirait non. Au contraire, il a tout de suite accepté, à une condition : que les légumes soient vendus dans le magasin.\n\nIl a fallu presque un an de travaux. Un architecte a d'abord vérifié que le toit pouvait supporter le poids de la terre. Ensuite, l'association a installé des bacs en bois légers et un système qui récupère l'eau de pluie. Aujourd'hui, le potager produit environ quatre tonnes de légumes par an. Ils sont cueillis le matin et arrivent en rayon une heure plus tard. « On ne peut pas faire plus local ! » s'amuse le directeur, Grégoire Vandamme.\n\nLe jardin emploie deux salariés, mais il fonctionne surtout grâce à une trentaine de bénévoles. Parmi eux, Amadou Sow, retraité, vient trois matins par semaine. « Chez moi, je n'ai qu'un petit balcon. Ici, j'apprends beaucoup et je rencontre des gens de tous les âges », explique-t-il.\n\nTout n'est pas facile pour autant. Sur un toit, il y a beaucoup de vent, et en été la chaleur peut être très forte. Certaines plantes, comme les courgettes, ont mal supporté le premier été. L'équipe a donc installé des filets pour protéger les cultures.\n\nNadia Belkacem rêve maintenant d'un deuxième jardin, sur le toit d'un lycée voisin, pour que les élèves puissent suivre des cours de jardinage. Le projet doit être présenté à la région en septembre."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-long-text-0001-1",
+				"stem": "Pourquoi Nadia Belkacem a-t-elle eu l'idée de ce potager ?",
+				"choices": [
+					"Elle voulait vendre ses propres légumes au supermarché.",
+					"Elle trouvait dommage que les toits plats restent inutilisés.",
+					"Le directeur du magasin lui avait demandé de l'aider pour son toit."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "She passed the big empty roof every day and felt that flat roofs are \"useless\" while cities lack space for gardens. Selling the vegetables in the shop was the director's condition, not her reason.",
+					"de": "Sie kam täglich an dem leeren Dach vorbei und fand, dass Flachdächer „ne servent à rien“, obwohl Platz für Gärten fehlt. Der Verkauf im Laden war die Bedingung des Direktors, nicht ihr Grund."
+				}
+			},
+			{
+				"id": "b1-long-text-0001-2",
+				"stem": "Qu'est-ce que le directeur du supermarché a demandé ?",
+				"choices": [
+					"Que l'association paie elle-même les travaux du toit.",
+					"Que les légumes du toit soient proposés à ses clients.",
+					"Que les bénévoles travaillent aussi dans le magasin."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "He agreed on one condition: \"que les légumes soient vendus dans le magasin\", so they are offered to his customers.",
+					"de": "Er stimmte unter einer Bedingung zu: „que les légumes soient vendus dans le magasin“, also werden sie seinen Kunden angeboten."
+				}
+			},
+			{
+				"id": "b1-long-text-0001-3",
+				"stem": "Avant l'installation du potager, …",
+				"choices": [
+					"l'association a dû reconstruire une grande partie du vieux toit.",
+					"le directeur a fait installer un système pour l'eau.",
+					"un spécialiste a contrôlé que le toit était assez solide."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Un architecte a d'abord vérifié que le toit pouvait supporter le poids de la terre\": an expert checked the roof was strong enough. The association, not the director, installed the water system.",
+					"de": "„Un architecte a d'abord vérifié que le toit pouvait supporter le poids de la terre“: Ein Fachmann prüfte, ob das Dach stabil genug ist. Das Wassersystem hat der Verein eingebaut, nicht der Direktor."
+				}
+			},
+			{
+				"id": "b1-long-text-0001-4",
+				"stem": "Pour Amadou Sow, le jardin sur le toit est surtout…",
+				"choices": [
+					"un moyen de gagner un peu d'argent à la retraite.",
+					"un lieu où il apprend et fait des rencontres.",
+					"un endroit plus calme que son propre balcon."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "He says \"j'apprends beaucoup et je rencontre des gens de tous les âges\". He is a volunteer, so he earns nothing.",
+					"de": "Er sagt „j'apprends beaucoup et je rencontre des gens de tous les âges“. Er ist ehrenamtlich dabei und verdient nichts."
+				}
+			},
+			{
+				"id": "b1-long-text-0001-5",
+				"stem": "Quelle difficulté l'équipe a-t-elle rencontrée ?",
+				"choices": [
+					"Il n'y avait pas assez de bénévoles en été.",
+					"Le vent et la chaleur ont abîmé certaines plantes.",
+					"Les clients du magasin n'achetaient pas les courgettes du toit."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "On the roof there is a lot of wind and strong heat in summer, and some plants such as courgettes \"ont mal supporté le premier été\".",
+					"de": "Auf dem Dach gibt es viel Wind und im Sommer große Hitze; manche Pflanzen wie die Zucchini „ont mal supporté le premier été“."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-long-text-0002",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "« Au bord du terrain, on me prenait pour une maman »\n\nRokia Sangaré a 27 ans. La semaine, elle travaille dans une agence de voyages à Thionville. Le dimanche, elle arbitre des matchs de football amateur en Lorraine : c'est elle qui fait respecter les règles sur le terrain. Elle est l'une des quinze femmes arbitres du département. Nous l'avons rencontrée.\n\nComment êtes-vous devenue arbitre ?\nJ'ai joué au foot pendant dix ans dans le club de mon quartier. À dix-neuf ans, je me suis blessée au genou et je n'ai plus pu jouer en compétition. C'est mon entraîneur qui m'a dit : « Tu connais les règles mieux que tout le monde, pourquoi tu n'essaies pas l'arbitrage ? »\n\nLa formation est-elle difficile ?\nElle est courte, mais sérieuse : trois week-ends de cours, un examen sur les règles et un test physique. Il faut pouvoir courir pendant tout le match, aussi vite que les joueurs. Ensuite, pendant la première saison, un arbitre plus ancien vient vous regarder et vous donne des conseils après chaque match.\n\nComment se passe un dimanche de match ?\nJ'arrive une heure avant le début. Je vérifie le terrain et les filets des buts, puis je contrôle les licences des joueurs. Après le match, je dois écrire un rapport, surtout s'il y a eu des cartons.\n\nQu'est-ce qui est le plus difficile ?\nPas les joueurs, en général. Ce sont plutôt les remarques au bord du terrain. Quand j'arrive, certains parents pensent que je suis la mère d'un joueur ! Et quand je prends une décision, on me critique parfois plus qu'un homme. J'ai appris à rester calme et à expliquer mes choix. Au bout de quelques minutes, on ne voit plus une femme, on voit l'arbitre.\n\nVous êtes payée ?\nJe reçois une petite somme pour chaque match, environ 40 euros, plus les frais de route. Ce n'est pas pour l'argent que je le fais. J'aime être sur le terrain, et j'ai gagné une confiance en moi qui me sert aussi au travail : je n'ai plus peur des clients difficiles.\n\nEt l'avenir ?\nJ'aimerais arbitrer un jour en première division féminine. Mais mon vrai rêve, c'est que les filles qui me voient se disent : « Moi aussi, je peux le faire. »"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-long-text-0002-1",
+				"stem": "Comment Rokia a-t-elle eu l'idée de devenir arbitre ?",
+				"choices": [
+					"Son entraîneur le lui a proposé après sa blessure.",
+					"Elle voulait gagner un peu d'argent le dimanche.",
+					"Une arbitre de son club l'a invitée à une formation."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "After her knee injury her coach said \"pourquoi tu n'essaies pas l'arbitrage ?\". She says she does not do it for the money.",
+					"de": "Nach ihrer Knieverletzung sagte ihr Trainer: „pourquoi tu n'essaies pas l'arbitrage ?“. Sie sagt, dass sie es nicht wegen des Geldes macht."
+				}
+			},
+			{
+				"id": "b1-long-text-0002-2",
+				"stem": "Pendant la première saison, un arbitre expérimenté…",
+				"choices": [
+					"arbitre les matchs les plus difficiles à sa place.",
+					"lui fait passer un nouveau test physique.",
+					"l'observe pendant les matchs et la conseille."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"un arbitre plus ancien vient vous regarder et vous donne des conseils après chaque match\". The physical test is part of the training before.",
+					"de": "„un arbitre plus ancien vient vous regarder et vous donne des conseils après chaque match“. Der Fitnesstest gehört zur Ausbildung davor."
+				}
+			},
+			{
+				"id": "b1-long-text-0002-3",
+				"stem": "Avant le début d'un match, Rokia…",
+				"choices": [
+					"écrit un rapport sur les cartons.",
+					"contrôle le terrain et les papiers des joueurs.",
+					"parle avec les parents des joueurs."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "She checks the pitch and the goal nets, \"puis je contrôle les licences des joueurs\". The report is written after the match.",
+					"de": "Sie prüft das Spielfeld und die Tornetze, „puis je contrôle les licences des joueurs“. Den Bericht schreibt sie nach dem Spiel."
+				}
+			},
+			{
+				"id": "b1-long-text-0002-4",
+				"stem": "Selon Rokia, ce qui est le plus difficile, c'est…",
+				"choices": [
+					"l'attitude de certaines personnes autour du terrain.",
+					"le comportement des joueurs pendant le match.",
+					"la vitesse à laquelle il faut courir."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Pas les joueurs, en général. Ce sont plutôt les remarques au bord du terrain\", for example from parents.",
+					"de": "„Pas les joueurs, en général. Ce sont plutôt les remarques au bord du terrain“, zum Beispiel von Eltern."
+				}
+			},
+			{
+				"id": "b1-long-text-0002-5",
+				"stem": "D'après Rokia, qu'est-ce que l'arbitrage lui a apporté ?",
+				"choices": [
+					"Un deuxième salaire important.",
+					"Plus d'assurance, même dans son travail.",
+					"Une place en première division féminine."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "She has gained \"une confiance en moi qui me sert aussi au travail\". The first division is only a wish, and 40 euros a match is a small sum.",
+					"de": "Sie hat „une confiance en moi qui me sert aussi au travail“ gewonnen. Die erste Liga ist nur ein Wunsch, und 40 Euro pro Spiel sind wenig."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-long-text-0003",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Devant l'école, les voitures s'arrêtent… plus loin\n\nDepuis la rentrée de septembre 2025, la rue des Capucins, à Saint-Brieuc, est fermée aux voitures deux fois par jour : de 8 h 15 à 8 h 45 et de 16 h 15 à 16 h 45. Pendant ces trente minutes, des barrières bloquent les deux bouts de la rue, devant l'école primaire Jean-Macé. Les parents qui viennent en voiture doivent se garer sur le parking de la piscine, à 300 mètres.\n\nL'idée est venue des parents d'élèves eux-mêmes. « Chaque matin, c'était le chaos, raconte Gwenaëlle Le Bihan, mère de deux enfants. Des voitures se garaient sur le trottoir, d'autres faisaient demi-tour au milieu des enfants. On avait peur d'un accident. » L'association des parents a écrit à la mairie, qui a accepté de tester le projet pendant trois mois.\n\nAu début, tout le monde n'était pas d'accord. Certains parents trouvaient injuste de devoir marcher, surtout sous la pluie. Les habitants de la rue, eux, avaient peur de ne plus pouvoir sortir de chez eux. La mairie leur a finalement donné une carte qui leur permet de passer les barrières, en roulant très lentement.\n\nSix mois plus tard, le résultat semble positif. Selon la mairie, deux fois plus d'enfants viennent à pied ou à vélo. Le directeur de l'école, Loïc Prigent, a remarqué un autre changement : « Les enfants arrivent plus calmes et mieux réveillés. Ceux qui ont marché un peu sont plus attentifs en classe. » Les commerçants du quartier sont plus partagés. La boulangère, Sylvie Hamon, a perdu quelques clients pressés qui s'arrêtaient en voiture, mais elle reçoit maintenant des familles à pied, « qui prennent le temps de discuter ».\n\nLe système fonctionne aussi grâce à des bénévoles. Chaque jour, deux parents ou grands-parents ouvrent et ferment les barrières. Trouver des volontaires n'est pas toujours simple, surtout en hiver.\n\nEncouragée par ces résultats, la mairie veut fermer la rue de trois autres écoles en 2027. Avant de décider, elle organisera une réunion publique avec les familles et les habitants de chaque quartier."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-long-text-0003-1",
+				"stem": "D'où vient l'idée de fermer la rue aux voitures ?",
+				"choices": [
+					"De la mairie de la ville.",
+					"Des parents des élèves.",
+					"Du directeur de l'école."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"L'idée est venue des parents d'élèves eux-mêmes\"; the town hall only agreed to test it, and the headteacher only comments on the results.",
+					"de": "„L'idée est venue des parents d'élèves eux-mêmes“; die Stadt hat nur einem Test zugestimmt, und der Schulleiter äußert sich nur zu den Ergebnissen."
+				}
+			},
+			{
+				"id": "b1-long-text-0003-2",
+				"stem": "Qu'a fait la mairie pour les habitants de la rue ?",
+				"choices": [
+					"Elle leur permet de circuler lentement malgré les barrières.",
+					"Elle leur a réservé des places au parking de la piscine.",
+					"Elle a déplacé les barrières loin de leurs maisons."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "They received \"une carte qui leur permet de passer les barrières, en roulant très lentement\".",
+					"de": "Sie bekamen „une carte qui leur permet de passer les barrières, en roulant très lentement“."
+				}
+			},
+			{
+				"id": "b1-long-text-0003-3",
+				"stem": "D'après le directeur de l'école, les élèves qui viennent à pied…",
+				"choices": [
+					"arrivent plus calmes, mais encore fatigués.",
+					"se concentrent mieux pendant les cours.",
+					"prennent le temps de discuter devant l'école."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Loïc Prigent says those who walked \"sont plus attentifs en classe\". He also says they arrive \"mieux réveillés\", not tired, and taking time to chat is what the baker says about families.",
+					"de": "Loïc Prigent sagt, wer zu Fuß kommt, ist „plus attentifs en classe“. Er sagt auch, dass sie „mieux réveillés“ ankommen, nicht müde; dass man sich Zeit zum Plaudern nimmt, sagt die Bäckerin über die Familien."
+				}
+			},
+			{
+				"id": "b1-long-text-0003-4",
+				"stem": "Que dit le texte de la boulangère ?",
+				"choices": [
+					"Elle a perdu quelques clients, mais en a gagné d'autres.",
+					"Elle a demandé à la mairie d'arrêter le projet très vite.",
+					"Elle a vu le nombre de ses clients doubler."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "She lost some hurried customers who came by car, but now families on foot come in. The doubling refers to children walking to school.",
+					"de": "Sie hat einige eilige Autokunden verloren, aber jetzt kommen Familien zu Fuß. Die Verdopplung betrifft die Kinder, die zu Fuß zur Schule gehen."
+				}
+			},
+			{
+				"id": "b1-long-text-0003-5",
+				"stem": "Qu'est-ce qui pose parfois problème ?",
+				"choices": [
+					"Faire respecter les horaires de fermeture aux enfants.",
+					"Trouver des personnes pour s'occuper des barrières.",
+					"Organiser des réunions avec les habitants du quartier."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Volunteers open and close the barriers, and \"trouver des volontaires n'est pas toujours simple, surtout en hiver\".",
+					"de": "Freiwillige öffnen und schließen die Schranken, und „trouver des volontaires n'est pas toujours simple, surtout en hiver“."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-long-text-0004",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Pourquoi mon téléphone dort dans la cuisine\n\nIl y a un an, j'ai pris une décision qui a fait rire mes amis : à partir de 21 heures, mon téléphone reste dans la cuisine, et moi, je reste dans le salon. Je m'appelle Thu Hà Vũ, j'ai 34 ans, je suis comptable à Tours, et je voudrais vous expliquer pourquoi je ne reviendrai pas en arrière.\n\nTout a commencé par un petit chiffre. Un dimanche, mon téléphone m'a annoncé que je l'avais utilisé en moyenne cinq heures par jour la semaine précédente. Cinq heures ! Je me suis demandé ce que j'avais fait de ce temps. La réponse était simple : rien. Je regardais des vidéos, je lisais des messages sans importance, je comparais les prix de choses que je n'allais jamais acheter.\n\nLes premières semaines ont été difficiles, je l'avoue. Le soir, je me levais sans réfléchir pour aller vérifier si quelqu'un m'avait écrit. En général, personne. J'ai alors acheté un vieux réveil, pour ne plus avoir besoin du téléphone dans ma chambre, et j'ai prévenu ma famille : en cas d'urgence, il faut appeler le fixe.\n\nAujourd'hui, le changement est énorme. Je m'endors plus vite et je me réveille moins fatiguée. J'ai relu des romans que j'aimais quand j'étais étudiante, et j'ai même repris le piano, que j'avais abandonné à quinze ans. Mon compagnon, qui trouvait l'idée ridicule au début, a fini par faire comme moi.\n\nJe ne dis pas que les téléphones sont mauvais. Je m'en sers toute la journée pour mon travail, pour mes amis, pour trouver mon chemin. Ce que je critique, c'est l'habitude de l'avoir toujours à la main, comme si on avait peur de s'ennuyer. À mon avis, s'ennuyer un peu, c'est justement ce qui nous donne des idées.\n\nJe ne veux convaincre personne de jeter son téléphone. Mais si vous vous sentez souvent fatigué le soir sans savoir pourquoi, essayez simplement pendant une semaine. Vous me direz ce que vous en pensez dans les commentaires !"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-long-text-0004-1",
+				"stem": "Qu'est-ce qui a poussé Thu Hà à changer ses habitudes ?",
+				"choices": [
+					"Elle a appris combien de temps elle passait sur son téléphone.",
+					"Ses amis se moquaient d'elle parce qu'elle était toujours en ligne.",
+					"Elle avait acheté beaucoup trop de choses sur internet."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Her phone told her she had used it five hours a day on average. Her friends laughed at her decision, not at her habits, and she only compared prices without buying.",
+					"de": "Ihr Handy zeigte, dass sie es im Schnitt fünf Stunden täglich benutzt hatte. Die Freunde lachten über ihre Entscheidung, und sie hat Preise nur verglichen, ohne zu kaufen."
+				}
+			},
+			{
+				"id": "b1-long-text-0004-2",
+				"stem": "Pendant les premières semaines, …",
+				"choices": [
+					"elle recevait beaucoup de messages urgents le soir.",
+					"elle allait souvent voir ses messages sans y penser.",
+					"sa famille refusait de l'appeler sur le fixe."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"je me levais sans réfléchir pour aller vérifier si quelqu'un m'avait écrit\" – and usually nobody had.",
+					"de": "„je me levais sans réfléchir pour aller vérifier si quelqu'un m'avait écrit“ – und meistens hatte niemand geschrieben."
+				}
+			},
+			{
+				"id": "b1-long-text-0004-3",
+				"stem": "Pourquoi a-t-elle acheté un réveil ?",
+				"choices": [
+					"Parce qu'elle se réveillait toujours trop tard le matin.",
+					"Pour pouvoir laisser son téléphone hors de sa chambre.",
+					"Parce que son compagnon le lui avait demandé."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "She bought it \"pour ne plus avoir besoin du téléphone dans ma chambre\".",
+					"de": "Sie kaufte ihn, „pour ne plus avoir besoin du téléphone dans ma chambre“."
+				}
+			},
+			{
+				"id": "b1-long-text-0004-4",
+				"stem": "Que dit-elle de son compagnon ?",
+				"choices": [
+					"Il a d'abord trouvé l'idée stupide, puis il l'a suivie.",
+					"Il lui a offert un piano pour l'encourager.",
+					"Il continue à se servir de son téléphone le soir."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "He found the idea \"ridicule au début\" but \"a fini par faire comme moi\".",
+					"de": "Er fand die Idee „ridicule au début“, hat aber „fini par faire comme moi“."
+				}
+			},
+			{
+				"id": "b1-long-text-0004-5",
+				"stem": "Selon Thu Hà, s'ennuyer un peu…",
+				"choices": [
+					"est la cause principale de la fatigue du soir.",
+					"est un problème que le téléphone résout bien.",
+					"peut aider à trouver de nouvelles idées."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "She writes \"s'ennuyer un peu, c'est justement ce qui nous donne des idées\".",
+					"de": "Sie schreibt: „s'ennuyer un peu, c'est justement ce qui nous donne des idées“."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-long-text-0005",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Outilthèque du quartier Saint-Serge – Angers\nGuide de l'emprunteur\n\nPourquoi acheter une perceuse que vous utiliserez dix minutes par an ? À l'outilthèque, vous empruntez les outils dont vous avez besoin, comme des livres dans une bibliothèque. Voici comment cela fonctionne.\n\nS'inscrire\nL'inscription se fait sur place, avec une pièce d'identité et un justificatif de domicile. L'abonnement coûte 20 euros par an, ou 10 euros pour les étudiants et les personnes sans emploi. Il faut aussi laisser un chèque de caution de 100 euros. Ce chèque n'est pas encaissé : il vous est rendu quand vous quittez l'outilthèque.\n\nEmprunter\nVous pouvez emprunter trois outils à la fois, pour une semaine au maximum. Les outils les plus demandés, comme le nettoyeur haute pression ou la ponceuse, doivent être réservés sur notre site au moins deux jours à l'avance. Pour les autres, il suffit de passer pendant les heures d'ouverture : le mercredi de 17 h à 19 h et le samedi de 10 h à 13 h.\n\nRendre\nLes outils doivent être rendus propres, avec tous leurs accessoires. Si un outil est rendu sale, nous demandons 5 euros pour le nettoyage. En cas de retard, vous ne pouvez plus rien emprunter pendant deux semaines. Pas d'amende, mais pensez aux autres membres qui attendent !\n\nSi un outil tombe en panne\nCela arrive, surtout avec les appareils anciens. Prévenez-nous tout de suite et n'essayez pas de le réparer vous-même. Si la panne vient d'une mauvaise utilisation, une partie de la réparation pourra vous être demandée. Sinon, c'est l'association qui paie.\n\nApprendre\nVous ne savez pas utiliser une scie électrique ? Pas de problème. Le premier samedi de chaque mois, de 14 h à 16 h, nos bénévoles proposent un atelier gratuit pour débutants. Le nombre de places est limité à huit personnes : inscrivez-vous à l'accueil.\n\nDonner\nVous avez chez vous des outils en bon état que vous n'utilisez plus ? Nous les acceptons avec plaisir. En échange, vous recevez trois mois d'abonnement gratuit.\n\nUne question ? Passez nous voir au 12, rue Larrey, pendant les heures d'ouverture."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-long-text-0005-1",
+				"stem": "Que devient le chèque de 100 euros ?",
+				"choices": [
+					"Il est encaissé quand un outil est rendu en retard.",
+					"On le récupère quand on arrête d'être membre.",
+					"Il remplace l'abonnement pour les étudiants."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The deposit cheque \"n'est pas encaissé : il vous est rendu quand vous quittez l'outilthèque\". Lateness is never charged.",
+					"de": "Der Kautionsscheck „n'est pas encaissé : il vous est rendu quand vous quittez l'outilthèque“. Verspätung kostet nie Geld."
+				}
+			},
+			{
+				"id": "b1-long-text-0005-2",
+				"stem": "Pour emprunter une ponceuse, il faut…",
+				"choices": [
+					"la réserver en ligne au moins deux jours avant.",
+					"venir le mercredi entre 17 h et 19 h.",
+					"avoir suivi l'atelier du premier samedi."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The most popular tools, such as the sander, \"doivent être réservés sur notre site au moins deux jours à l'avance\". Just coming during opening hours works only for the other tools.",
+					"de": "Die gefragtesten Geräte wie der Schleifer „doivent être réservés sur notre site au moins deux jours à l'avance“. Einfach vorbeikommen geht nur bei den anderen Werkzeugen."
+				}
+			},
+			{
+				"id": "b1-long-text-0005-3",
+				"stem": "Que risque un membre qui rapporte un outil en retard ?",
+				"choices": [
+					"Il ne peut plus rien emprunter pendant un certain temps.",
+					"Il doit payer une somme de 5 euros.",
+					"Il perd tout de suite son abonnement pour le reste de l'année."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"En cas de retard, vous ne pouvez plus rien emprunter pendant deux semaines\" and there is no fine. The 5 euros are for cleaning a dirty tool.",
+					"de": "„En cas de retard, vous ne pouvez plus rien emprunter pendant deux semaines“, eine Geldstrafe gibt es nicht. Die 5 Euro gelten für die Reinigung eines schmutzigen Werkzeugs."
+				}
+			},
+			{
+				"id": "b1-long-text-0005-4",
+				"stem": "Si un outil tombe en panne, le membre doit…",
+				"choices": [
+					"toujours payer lui-même une partie de la réparation de l'outil.",
+					"prévenir l'association sans essayer de le réparer.",
+					"le faire réparer chez un professionnel."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Prévenez-nous tout de suite et n'essayez pas de le réparer vous-même.\" He pays part only if he used the tool wrongly.",
+					"de": "„Prévenez-nous tout de suite et n'essayez pas de le réparer vous-même.“ Zahlen muss man nur bei falscher Benutzung, und auch dann nur einen Teil."
+				}
+			},
+			{
+				"id": "b1-long-text-0005-5",
+				"stem": "Que reçoit une personne qui donne des outils ?",
+				"choices": [
+					"Une place réservée à l'atelier des débutants.",
+					"Le droit d'emprunter plus de trois outils.",
+					"Quelques mois d'inscription sans rien payer."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "In exchange for tools in good condition \"vous recevez trois mois d'abonnement gratuit\".",
+					"de": "Für gut erhaltene Werkzeuge „vous recevez trois mois d'abonnement gratuit“."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-long-text-0006",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Une chambre contre un peu de compagnie\n\nÀ Bordeaux, trouver un logement quand on est étudiant est devenu très compliqué : les loyers ont beaucoup augmenté et les petits appartements sont rares. Au même moment, de nombreuses personnes âgées vivent seules dans des maisons devenues trop grandes. L'association Toit Partagé a eu l'idée de les mettre en relation. Depuis 2022, elle a créé plus de 150 « binômes ».\n\nLe principe est simple. La personne âgée offre une chambre meublée, gratuitement ou pour un petit loyer, entre 100 et 250 euros par mois. En échange, l'étudiant s'engage à être présent certains soirs, à partager quelques repas et à rendre de petits services : porter les courses, changer une ampoule, aider avec l'ordinateur. Il ne s'agit pas d'un travail : l'étudiant n'est ni infirmier ni femme de ménage.\n\nJosette Lacoste, 81 ans, accueille depuis septembre Kacper, un étudiant polonais en architecture. « Mes enfants habitent à Lyon et à Lille. Ils s'inquiétaient de me savoir seule le soir. Moi, j'avais surtout envie de parler à quelqu'un au dîner », explique-t-elle. Kacper paie 120 euros par mois, quatre fois moins qu'un studio en ville. « Au début, j'avais peur de manquer de liberté, avoue-t-il. Mais Josette respecte ma vie. Le mardi et le jeudi, on dîne ensemble, et le reste du temps, je fais ce que je veux. »\n\nAvant de former un binôme, l'association rencontre chaque personne plusieurs fois. « Nous parlons des habitudes de chacun : les horaires, la musique, les visites, le chien ou le chat, explique Fatoumata Keïta, responsable de l'association. Ce sont souvent les petites choses qui créent les grands problèmes. » Une convention écrite précise ensuite les règles de la vie commune.\n\nTout ne fonctionne pas toujours. Environ un binôme sur dix s'arrête avant la fin de l'année, le plus souvent parce que les horaires ne correspondent pas. Mais beaucoup durent bien plus longtemps que prévu. Josette, elle, a déjà demandé à Kacper de rester l'année prochaine. Il n'a pas encore répondu, mais il sourit."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-long-text-0006-1",
+				"stem": "Selon l'article, à Bordeaux, beaucoup d'étudiants…",
+				"choices": [
+					"ont du mal à trouver un logement à un prix correct.",
+					"préfèrent habiter chez des personnes âgées plutôt que seuls.",
+					"vivent seuls dans des maisons trop grandes."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Rents have risen a lot and small flats are rare, so finding a home \"est devenu très compliqué\". The big houses belong to older people.",
+					"de": "Die Mieten sind stark gestiegen und kleine Wohnungen selten, deshalb „est devenu très compliqué“, eine Unterkunft zu finden. Die großen Häuser gehören älteren Menschen."
+				}
+			},
+			{
+				"id": "b1-long-text-0006-2",
+				"stem": "Que doit faire l'étudiant en échange de la chambre ?",
+				"choices": [
+					"Faire le ménage de toute la maison chaque semaine.",
+					"Payer le même loyer que pour un studio en ville.",
+					"Passer du temps avec la personne et l'aider un peu."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "He is present some evenings, shares meals and does small favours; the text says he is \"ni infirmier ni femme de ménage\".",
+					"de": "Er ist an manchen Abenden da, isst mit und hilft ein wenig; laut Text ist er „ni infirmier ni femme de ménage“."
+				}
+			},
+			{
+				"id": "b1-long-text-0006-3",
+				"stem": "Pourquoi Josette a-t-elle voulu accueillir un étudiant ?",
+				"choices": [
+					"Ses enfants voulaient qu'elle quitte sa maison.",
+					"Elle souhaitait avoir de la compagnie pendant les repas.",
+					"Elle avait besoin d'argent pour payer ses factures."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "She says \"j'avais surtout envie de parler à quelqu'un au dîner\". Her children were only worried about her being alone.",
+					"de": "Sie sagt: „j'avais surtout envie de parler à quelqu'un au dîner“. Ihre Kinder machten sich nur Sorgen, weil sie abends allein war."
+				}
+			},
+			{
+				"id": "b1-long-text-0006-4",
+				"stem": "Qu'est-ce que Kacper craignait au début ?",
+				"choices": [
+					"De devoir dîner seul presque tous les soirs.",
+					"De ne pas comprendre le français de Josette.",
+					"De ne plus pouvoir vivre comme il le voulait."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"j'avais peur de manquer de liberté\": he feared losing his freedom.",
+					"de": "„j'avais peur de manquer de liberté“: Er fürchtete, seine Freiheit zu verlieren."
+				}
+			},
+			{
+				"id": "b1-long-text-0006-5",
+				"stem": "Selon Fatoumata Keïta, les problèmes viennent souvent…",
+				"choices": [
+					"du montant du loyer demandé.",
+					"des enfants des personnes âgées qui s'inquiètent.",
+					"de détails de la vie de tous les jours."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "She says \"ce sont souvent les petites choses qui créent les grands problèmes\": timetables, music, visits, pets.",
+					"de": "Sie sagt: „ce sont souvent les petites choses qui créent les grands problèmes“ – Uhrzeiten, Musik, Besuch, Haustiere."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-long-text-0007",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "« La nuit, le train devient un petit village »\n\nDepuis huit ans, Moussa Ouédraogo, 45 ans, est contrôleur dans le train de nuit qui relie Paris à Briançon, dans les Alpes. Départ à 20 h 50 de la gare d'Austerlitz, arrivée le lendemain matin vers 8 h. Il nous raconte son métier.\n\nComment êtes-vous arrivé dans les trains de nuit ?\nPar hasard. J'étais contrôleur sur des TGV entre Paris et Lyon. Un soir, il fallait remplacer un collègue malade, et on m'a demandé si je voulais le faire. J'ai accepté sans enthousiasme, parce que je pensais que travailler la nuit serait fatigant. Finalement, j'ai adoré l'ambiance et j'ai demandé à changer de poste.\n\nQu'est-ce qui est différent d'un train de jour ?\nTout ! Dans un TGV, les gens restent deux heures, ils travaillent sur leur ordinateur et ne se parlent pas. Ici, ils passent la nuit ensemble dans des compartiments de quatre ou six couchettes. Ils partagent leur pique-nique, ils jouent aux cartes. La nuit, le train devient un petit village, et moi, je suis un peu le maire.\n\nVous dormez pendant le voyage ?\nUn peu, deux ou trois heures, dans un compartiment réservé à l'équipe. Mais je suis souvent réveillé : une personne a perdu son billet, une autre ne retrouve plus sa couchette, un enfant a peur dans le noir… Une fois, j'ai même aidé un couple à retrouver son chien qui se promenait dans le couloir !\n\nQui sont vos voyageurs ?\nEn hiver, surtout des skieurs. Le reste de l'année, c'est très varié : des randonneurs, des familles, des personnes âgées qui n'aiment pas l'avion. Depuis quelques années, je vois aussi beaucoup de jeunes qui choisissent le train pour des raisons écologiques. Ça me fait plaisir.\n\nQu'est-ce qui est le plus difficile ?\nLe rythme. Je travaille trois nuits par semaine, puis j'ai quatre jours de repos. Mais il me faut toujours une journée pour récupérer. Et ma fille de dix ans me reproche parfois de ne pas être là le soir pour lui lire une histoire.\n\nUn conseil pour un premier voyage ?\nPrenez des bouchons d'oreilles et une petite lampe. Et surtout, réveillez-vous avant Briançon : le lever du soleil sur les montagnes, c'est le plus beau moment du trajet."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-long-text-0007-1",
+				"stem": "Comment Moussa a-t-il commencé à travailler dans les trains de nuit ?",
+				"choices": [
+					"Il a demandé ce poste dès son arrivée dans l'entreprise.",
+					"On l'a obligé à quitter les TGV entre Paris et Lyon.",
+					"Il a remplacé un collègue un soir, puis il a voulu rester."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "He replaced a sick colleague one evening, loved the atmosphere \"et j'ai demandé à changer de poste\".",
+					"de": "Er vertrat eines Abends einen kranken Kollegen, liebte die Stimmung „et j'ai demandé à changer de poste“."
+				}
+			},
+			{
+				"id": "b1-long-text-0007-2",
+				"stem": "Selon Moussa, dans le train de nuit, les voyageurs…",
+				"choices": [
+					"travaillent souvent sur leur ordinateur.",
+					"font plus facilement connaissance entre eux.",
+					"restent seuls dans leur compartiment."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "They share their picnic and play cards: \"le train devient un petit village\". Working on a laptop is what people do on the TGV.",
+					"de": "Sie teilen ihr Picknick und spielen Karten: „le train devient un petit village“. Am Laptop arbeiten die Leute im TGV."
+				}
+			},
+			{
+				"id": "b1-long-text-0007-3",
+				"stem": "Pourquoi Moussa dort-il peu pendant le voyage ?",
+				"choices": [
+					"Il n'a pas de couchette pour lui.",
+					"Il contrôle les billets toute la nuit.",
+					"Les voyageurs ont souvent besoin de lui."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "He is often woken up: a lost ticket, a lost berth, a child afraid of the dark. He does have a compartment for the staff.",
+					"de": "Er wird oft geweckt: ein verlorenes Ticket, ein verlorener Liegeplatz, ein Kind mit Angst im Dunkeln. Ein Abteil für das Personal hat er."
+				}
+			},
+			{
+				"id": "b1-long-text-0007-4",
+				"stem": "Qu'est-ce qui fait plaisir à Moussa ?",
+				"choices": [
+					"Des jeunes prennent le train pour protéger l'environnement.",
+					"Beaucoup de skieurs voyagent avec lui en hiver.",
+					"Des familles l'invitent à jouer aux cartes avec elles le soir."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"je vois aussi beaucoup de jeunes qui choisissent le train pour des raisons écologiques. Ça me fait plaisir.\"",
+					"de": "„je vois aussi beaucoup de jeunes qui choisissent le train pour des raisons écologiques. Ça me fait plaisir.“"
+				}
+			},
+			{
+				"id": "b1-long-text-0007-5",
+				"stem": "Qu'est-ce qui est difficile pour Moussa ?",
+				"choices": [
+					"Il ne peut voir sa fille que quatre jours par mois environ.",
+					"Il a besoin de temps pour se reposer après ses nuits.",
+					"Il travaille plus de nuits que ses collègues."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The hardest thing is the rhythm: \"il me faut toujours une journée pour récupérer\". He has four days off each week.",
+					"de": "Am schwersten ist der Rhythmus: „il me faut toujours une journée pour récupérer“. Er hat jede Woche vier freie Tage."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-long-text-0008",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Radio Collège : les élèves prennent le micro\n\nTous les vendredis à 12 h 30, une voix sort des haut-parleurs de la cantine du collège Anatole-France, à Limoges : « Bonjour à tous, vous écoutez Radio Turbulences ! » Pendant vingt minutes, des élèves de 12 à 15 ans présentent les nouvelles du collège, des interviews et de la musique.\n\nLe projet est né il y a deux ans, grâce à Anne-Sophie Delmas, professeure de français. « Beaucoup d'élèves avaient du mal à parler devant la classe. Je cherchais un moyen de les aider à prendre la parole sans le regard des autres », explique-t-elle. Le micro lui a semblé une bonne solution : à la radio, personne ne vous voit.\n\nLe collège a reçu une aide de 3 000 euros du département pour acheter le matériel : deux micros, une table de mixage et un ordinateur. Le studio a été installé dans une ancienne salle de rangement, à côté du CDI. Un journaliste de la radio locale vient une fois par mois pour donner des conseils.\n\nUne quinzaine d'élèves participent au club, le mardi et le jeudi pendant la pause de midi. Chacun choisit son rôle : certains écrivent les textes, d'autres posent les questions ou s'occupent du son. Thanh Tâm Vo, en quatrième, est devenue la spécialiste des interviews. « L'an dernier, je ne levais jamais la main en classe, raconte-t-elle. Maintenant, j'ai interviewé le maire et même la cuisinière de la cantine ! Elle était plus stressée que moi. »\n\nLes professeurs ont remarqué des progrès, pas seulement à l'oral. Pour préparer une émission, il faut chercher des informations, vérifier qu'elles sont exactes et écrire des textes courts et clairs. « Les élèves relisent leurs textes plusieurs fois avant de passer au micro, et ils font beaucoup moins de fautes d'orthographe qu'avant », ajoute Mme Delmas.\n\nL'émission plaît aussi aux autres élèves, même si certains se plaignent que la musique choisie est « pour les vieux ». Le club a donc décidé de laisser les auditeurs voter chaque semaine pour une chanson. Prochain objectif : diffuser l'émission sur internet, pour que les parents puissent l'écouter à la maison. Il faudra d'abord obtenir l'accord de toutes les familles."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-long-text-0008-1",
+				"stem": "Pourquoi Mme Delmas a-t-elle créé la radio ?",
+				"choices": [
+					"Pour présenter le collège aux parents d'élèves.",
+					"Pour remplacer le cours de français du vendredi.",
+					"Pour aider les élèves timides à s'exprimer."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Many pupils found it hard to speak in front of the class, and she wanted to help them \"prendre la parole sans le regard des autres\".",
+					"de": "Viele Schüler hatten Mühe, vor der Klasse zu sprechen, und sie wollte ihnen helfen, „prendre la parole sans le regard des autres“."
+				}
+			},
+			{
+				"id": "b1-long-text-0008-2",
+				"stem": "Le journaliste de la radio locale…",
+				"choices": [
+					"a offert le matériel au collège.",
+					"vient régulièrement conseiller les élèves.",
+					"présente l'émission une fois par mois."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "He \"vient une fois par mois pour donner des conseils\". The equipment was paid for by the département.",
+					"de": "Er „vient une fois par mois pour donner des conseils“. Die Ausrüstung hat das Département bezahlt."
+				}
+			},
+			{
+				"id": "b1-long-text-0008-3",
+				"stem": "Que dit Thanh Tâm de son expérience ?",
+				"choices": [
+					"Elle avait déjà l'habitude de parler en classe.",
+					"Elle était très stressée pendant ses interviews.",
+					"Elle a pris confiance et ose maintenant parler."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Last year she \"ne levais jamais la main en classe\"; now she has interviewed the mayor. It was the cook who was more stressed than her.",
+					"de": "Letztes Jahr „ne levais jamais la main en classe“, jetzt hat sie den Bürgermeister interviewt. Gestresster war die Köchin, nicht sie."
+				}
+			},
+			{
+				"id": "b1-long-text-0008-4",
+				"stem": "Selon les professeurs, la radio aide aussi les élèves à…",
+				"choices": [
+					"mieux comprendre les mathématiques.",
+					"lire plus de livres au CDI.",
+					"écrire avec moins de fautes."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Mme Delmas says they \"font beaucoup moins de fautes d'orthographe qu'avant\" because they reread their texts.",
+					"de": "Frau Delmas sagt, sie „font beaucoup moins de fautes d'orthographe qu'avant“, weil sie ihre Texte mehrmals lesen."
+				}
+			},
+			{
+				"id": "b1-long-text-0008-5",
+				"stem": "Pourquoi les auditeurs votent-ils pour une chanson ?",
+				"choices": [
+					"Les parents voulaient choisir eux-mêmes la musique.",
+					"Certains élèves n'aimaient pas la musique choisie.",
+					"Le club n'avait pas le droit de choisir seul."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Some pupils complained the music was \"pour les vieux\", so the club lets listeners vote.",
+					"de": "Einige Schüler beklagten, die Musik sei „pour les vieux“, deshalb dürfen die Zuhörer abstimmen."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-long-text-0009",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "La semaine de quatre jours : mon bilan après un an\n\nJe m'appelle Gilles Lemaire, je suis graphiste dans une agence de communication à Clermont-Ferrand. Il y a un an, mon patron nous a proposé une expérience : travailler quatre jours par semaine au lieu de cinq, avec le même salaire. Il y avait une condition : faire le même travail et les mêmes 35 heures, donc des journées plus longues. Aujourd'hui, je fais le bilan.\n\nCommençons par ce qui marche. Avoir trois jours de repos chaque semaine, c'est un vrai luxe. Le vendredi, je fais mes courses quand les magasins sont vides, je vais chez le dentiste sans prendre de congé, et le week-end est vraiment consacré à ma famille. Je suis aussi moins souvent malade. Mon chef dit la même chose de toute l'équipe : l'an dernier, il y a eu deux fois moins de jours d'absence.\n\nAu bureau, nous avons dû changer nos habitudes. Les réunions sont plus courtes, une demi-heure au maximum, et on ne regarde plus ses messages toutes les cinq minutes. Je pensais que je serais stressé, mais en fait, je suis plus concentré. Quand on sait qu'on a moins de temps, on en perd moins.\n\nIl y a cependant des inconvénients. Les journées de neuf heures sont fatigantes, surtout le jeudi soir. Et certains clients ne comprennent pas pourquoi personne ne répond le vendredi. Nous avons donc organisé une permanence : chaque vendredi, une personne de l'équipe travaille, à tour de rôle, et prend un autre jour de repos dans la semaine.\n\nMa collègue Bérénice, elle, n'est pas convaincue. Elle a deux jeunes enfants et elle doit aller les chercher à l'école à 16 h 30. Pour elle, des journées plus courtes sur cinq jours seraient plus pratiques. Je comprends son point de vue : la semaine de quatre jours ne convient pas à tout le monde.\n\nPersonnellement, je ne voudrais pas revenir en arrière. Mais je pense qu'une entreprise devrait laisser chaque salarié choisir son organisation, au lieu d'imposer le même modèle à tous. C'est d'ailleurs ce que notre patron prévoit de faire à partir de janvier."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-long-text-0009-1",
+				"stem": "Quelle était la condition de l'expérience ?",
+				"choices": [
+					"Accepter un salaire un peu moins élevé qu'avant.",
+					"Travailler plus d'heures chacun des quatre jours.",
+					"Venir au bureau un vendredi par mois."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The same work and the same 35 hours had to fit into four days, \"donc des journées plus longues\". The salary stayed the same.",
+					"de": "Dieselbe Arbeit und dieselben 35 Stunden mussten in vier Tage passen, „donc des journées plus longues“. Das Gehalt blieb gleich."
+				}
+			},
+			{
+				"id": "b1-long-text-0009-2",
+				"stem": "D'après Gilles, la semaine de quatre jours a entraîné…",
+				"choices": [
+					"plus de temps pour les courses du week-end.",
+					"davantage de réunions avec les clients.",
+					"une baisse des absences dans l'équipe."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "His boss says that last year \"il y a eu deux fois moins de jours d'absence\". He does his shopping on Fridays, and meetings got shorter.",
+					"de": "Sein Chef sagt, im letzten Jahr „il y a eu deux fois moins de jours d'absence“. Einkaufen geht er freitags, und die Besprechungen sind kürzer geworden."
+				}
+			},
+			{
+				"id": "b1-long-text-0009-3",
+				"stem": "Pourquoi Gilles est-il plus concentré ?",
+				"choices": [
+					"Ses collègues lui envoient moins de messages.",
+					"Le temps limité oblige à moins en gaspiller.",
+					"Il travaille seul au bureau le vendredi."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Quand on sait qu'on a moins de temps, on en perd moins.\" It is he who checks his messages less often.",
+					"de": "„Quand on sait qu'on a moins de temps, on en perd moins.“ Er selbst schaut seltener auf seine Nachrichten."
+				}
+			},
+			{
+				"id": "b1-long-text-0009-4",
+				"stem": "Comment l'agence a-t-elle répondu au problème des clients ?",
+				"choices": [
+					"Le patron répond lui-même au téléphone le vendredi.",
+					"Les clients doivent appeler avant le jeudi soir.",
+					"Une personne différente travaille chaque vendredi."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "They set up a rota: \"chaque vendredi, une personne de l'équipe travaille, à tour de rôle\".",
+					"de": "Sie haben einen Dienst eingeführt: „chaque vendredi, une personne de l'équipe travaille, à tour de rôle“."
+				}
+			},
+			{
+				"id": "b1-long-text-0009-5",
+				"stem": "Quelle est l'opinion de Gilles à la fin du texte ?",
+				"choices": [
+					"Chacun devrait pouvoir choisir comment organiser sa semaine.",
+					"Le modèle de quatre jours devrait être obligatoire partout.",
+					"Bérénice devrait changer ses horaires à cause de ses enfants."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "He thinks a company \"devrait laisser chaque salarié choisir son organisation, au lieu d'imposer le même modèle à tous\".",
+					"de": "Er meint, ein Unternehmen „devrait laisser chaque salarié choisir son organisation, au lieu d'imposer le même modèle à tous“."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-long-text-0010",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Canoës de la Vallée – Location sur la Dordogne\nConditions de location – saison 2026\n\nBienvenue ! Avant de partir sur la rivière, merci de lire attentivement ces informations.\n\nQui peut louer ?\nTous les participants doivent savoir nager au moins 25 mètres. Les enfants peuvent monter dans un canoë à partir de 7 ans, toujours avec un adulte. Un adulte peut accompagner deux enfants au maximum. Les jeunes de 16 et 17 ans peuvent partir seuls avec une autorisation écrite de leurs parents.\n\nLes parcours\nNous proposons trois parcours : 8 km (environ 2 heures), 14 km (environ 4 heures) et 22 km (une journée). Pour tous, nous vous conduisons en minibus jusqu'au point de départ ; vous revenez ensuite en canoë jusqu'à notre base, à Cénac. Le parcours de 22 km n'est pas conseillé aux familles avec des enfants de moins de 12 ans.\n\nHoraires\nLa base est ouverte tous les jours du 1er mai au 30 septembre, de 9 h à 19 h. Le dernier minibus part à 15 h pour le parcours de 8 km, à 13 h pour celui de 14 km et à 10 h pour la journée. Tous les canoës doivent être revenus à la base avant 19 h.\n\nSécurité\nLe gilet de sauvetage est obligatoire pendant toute la descente, même pour les très bons nageurs. Il est interdit de boire de l'alcool avant ou pendant la descente. En cas d'orage, sortez immédiatement de l'eau et appelez-nous : nous viendrons vous chercher. Le numéro est écrit sur chaque canoë.\n\nVos affaires\nNous prêtons gratuitement un bidon étanche pour vos papiers, votre téléphone et votre pique-nique. Attention : nous ne sommes pas responsables des objets perdus dans la rivière. Les chaussures fermées qui peuvent aller dans l'eau sont fortement conseillées ; les tongs sont à éviter.\n\nRespect de la nature\nVous traversez une zone protégée. Ne laissez aucun déchet, ne faites pas de feu et ne vous arrêtez pas sur les petites îles : des oiseaux y font leur nid au printemps et en été.\n\nRéservation et annulation\nLa réservation est conseillée en juillet et en août. Si vous annulez plus de 48 heures avant, nous vous rendons la totalité du prix. En cas de mauvais temps, vous pouvez changer de date sans frais."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-long-text-0010-1",
+				"stem": "Une mère veut descendre la rivière avec ses enfants de 8, 10 et 13 ans. D'après le règlement, …",
+				"choices": [
+					"c'est possible si tous savent nager.",
+					"l'enfant de 13 ans peut partir seul.",
+					"il lui faut un deuxième adulte."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Un adulte peut accompagner deux enfants au maximum\", so three children need a second adult. Only 16- and 17-year-olds may go alone.",
+					"de": "„Un adulte peut accompagner deux enfants au maximum“, für drei Kinder braucht man also einen zweiten Erwachsenen. Allein dürfen nur 16- und 17-Jährige fahren."
+				}
+			},
+			{
+				"id": "b1-long-text-0010-2",
+				"stem": "Comment arrive-t-on au point de départ ?",
+				"choices": [
+					"On y va en canoë en partant de Cénac.",
+					"Un véhicule de l'entreprise vous y emmène.",
+					"Chacun s'y rend avec sa propre voiture."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"nous vous conduisons en minibus jusqu'au point de départ\"; you come back to Cénac by canoe.",
+					"de": "„nous vous conduisons en minibus jusqu'au point de départ“; nach Cénac zurück fährt man mit dem Kanu."
+				}
+			},
+			{
+				"id": "b1-long-text-0010-3",
+				"stem": "Pour faire le parcours de 14 km, il faut…",
+				"choices": [
+					"prendre le minibus au plus tard à 13 h.",
+					"rendre le canoë avant 15 h.",
+					"avoir des enfants de plus de 12 ans."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The last minibus for the 14 km route leaves at 13:00. 15:00 is the last bus for the 8 km route, and the age advice concerns the 22 km route.",
+					"de": "Der letzte Minibus für die 14-km-Strecke fährt um 13 Uhr. 15 Uhr gilt für die 8-km-Strecke, und der Hinweis zum Alter betrifft die 22-km-Strecke."
+				}
+			},
+			{
+				"id": "b1-long-text-0010-4",
+				"stem": "En cas d'orage pendant la descente, l'équipe de la base…",
+				"choices": [
+					"demande aux clients de rentrer vite à la base en canoë.",
+					"vient chercher les clients là où ils sont sortis de l'eau.",
+					"téléphone aux clients pour leur dire de sortir de l'eau."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"sortez immédiatement de l'eau et appelez-nous : nous viendrons vous chercher\". The clients leave the water and call the base themselves; they do not paddle back.",
+					"de": "„sortez immédiatement de l'eau et appelez-nous : nous viendrons vous chercher“. Die Kunden verlassen das Wasser und rufen selbst an; sie paddeln nicht zurück."
+				}
+			},
+			{
+				"id": "b1-long-text-0010-5",
+				"stem": "Pourquoi ne faut-il pas s'arrêter sur les petites îles ?",
+				"choices": [
+					"Parce qu'il est interdit d'y faire du feu.",
+					"Pour ne pas déranger les oiseaux qui y font leur nid.",
+					"Parce que les canoës risquent d'y être abîmés par les pierres."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"des oiseaux y font leur nid au printemps et en été\". The ban on fires applies to the whole area, not just to the islands.",
+					"de": "„des oiseaux y font leur nid au printemps et en été“. Das Feuerverbot gilt für das ganze Gebiet und ist nicht der Grund für die Inseln."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-long-text-0011",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Le cinéma qui a refusé de fermer\n\nEn 2019, le cinéma Le Rex de Murat, petite ville du Cantal de 2 000 habitants, a failli disparaître. Son propriétaire partait à la retraite et personne ne voulait reprendre une salle de 120 places qui perdait de l'argent. Sept ans plus tard, Le Rex est toujours là, et il n'a jamais eu autant de spectateurs. Le secret : une quarantaine de bénévoles.\n\n« Pour beaucoup d'habitants, le cinéma, c'était des souvenirs : le premier film avec les parents, le premier rendez-vous amoureux », raconte Hélène Vigouroux, présidente de l'association Rex en Scène. « Le cinéma le plus proche est à 50 kilomètres. Sans Le Rex, les jeunes et les personnes âgées n'auraient plus jamais vu de films sur grand écran. »\n\nL'association a racheté la salle grâce aux dons de 600 personnes et à une aide de la commune. Il a fallu ensuite changer le projecteur, trop ancien pour les films d'aujourd'hui. Les bénévoles vendent les billets, préparent le pop-corn, nettoient la salle. Seul le projectionniste, Bastien Chaumeil, est payé, à mi-temps.\n\nLe programme a beaucoup changé. Avant, Le Rex passait surtout des films américains. Aujourd'hui, il propose quatre films par semaine, de genres très différents, et des soirées spéciales : un film suivi d'un débat avec le réalisateur, des séances pour les écoles, et même un « ciné-tricot » le mardi après-midi, où l'on peut tricoter pendant le film. « Au début, on riait de cette idée, mais c'est devenu notre séance la plus populaire chez les plus de 60 ans ! » s'amuse Hélène Vigouroux.\n\nLes prix restent bas : 6 euros la place, 4 euros pour les moins de 18 ans. L'an dernier, Le Rex a accueilli 19 000 spectateurs, trois fois plus qu'avant sa fermeture prévue.\n\nLe problème principal, aujourd'hui, c'est l'âge des bénévoles. La plupart ont plus de 55 ans. L'association a donc lancé un groupe de lycéens qui choisissent eux-mêmes un film par mois et organisent la soirée. « Si les jeunes prennent leur place dans l'équipe, Le Rex vivra encore longtemps », espère la présidente."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-long-text-0011-1",
+				"stem": "Pourquoi Le Rex risquait-il de fermer en 2019 ?",
+				"choices": [
+					"Son propriétaire arrêtait et personne ne voulait le reprendre.",
+					"La commune voulait construire autre chose à sa place.",
+					"Les habitants préféraient aller au cinéma dans une autre ville."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The owner was retiring and \"personne ne voulait reprendre une salle de 120 places qui perdait de l'argent\". The town actually helped buy it.",
+					"de": "Der Besitzer ging in Rente und „personne ne voulait reprendre une salle de 120 places qui perdait de l'argent“. Die Gemeinde half sogar beim Kauf."
+				}
+			},
+			{
+				"id": "b1-long-text-0011-2",
+				"stem": "Selon Hélène Vigouroux, sans Le Rex, …",
+				"choices": [
+					"certains habitants n'auraient plus eu accès au grand écran.",
+					"les habitants auraient perdu leurs souvenirs d'enfance.",
+					"les écoles auraient dû organiser des trajets de 50 km."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The next cinema is 50 km away, so \"les jeunes et les personnes âgées n'auraient plus jamais vu de films sur grand écran\".",
+					"de": "Das nächste Kino ist 50 km entfernt, deshalb „les jeunes et les personnes âgées n'auraient plus jamais vu de films sur grand écran“."
+				}
+			},
+			{
+				"id": "b1-long-text-0011-3",
+				"stem": "Qui reçoit un salaire au cinéma ?",
+				"choices": [
+					"Seulement la personne qui s'occupe du projecteur.",
+					"Les personnes qui vendent les billets à l'entrée.",
+					"La présidente de l'association."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Seul le projectionniste, Bastien Chaumeil, est payé\"; volunteers sell the tickets.",
+					"de": "„Seul le projectionniste, Bastien Chaumeil, est payé“; die Karten verkaufen Ehrenamtliche."
+				}
+			},
+			{
+				"id": "b1-long-text-0011-4",
+				"stem": "Que dit le texte du « ciné-tricot » ?",
+				"choices": [
+					"Les bénévoles ont refusé cette idée pendant longtemps.",
+					"Cette séance plaît beaucoup aux spectateurs plus âgés.",
+					"Elle a lieu le mardi soir, après le débat."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "It became \"notre séance la plus populaire chez les plus de 60 ans\". At first people only laughed at the idea; it takes place on Tuesday afternoons.",
+					"de": "Sie wurde „notre séance la plus populaire chez les plus de 60 ans“. Anfangs lachte man nur über die Idee; sie findet dienstagnachmittags statt."
+				}
+			},
+			{
+				"id": "b1-long-text-0011-5",
+				"stem": "Que fait l'association pour l'avenir du cinéma ?",
+				"choices": [
+					"Elle augmente le prix des places pour les adultes.",
+					"Elle cherche un deuxième projectionniste à mi-temps.",
+					"Elle confie l'organisation de soirées à des lycéens."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Because most volunteers are over 55, high-school students now choose a film each month \"et organisent la soirée\".",
+					"de": "Weil die meisten Ehrenamtlichen über 55 sind, wählen Gymnasiasten jetzt jeden Monat einen Film „et organisent la soirée“."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-long-text-0012",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Rennes : à 29 ans, elle redonne vie aux chaussures\n\nDans la petite boutique de la rue Saint-Malo, ça sent le cuir et la colle. Derrière son comptoir, Enora Quéméner, 29 ans, change le talon d'une botte. Elle est cordonnière depuis trois ans, un métier où l'on voit rarement des jeunes femmes.\n\nAu départ, elle ne pensait pas du tout à ce métier. Après un master de commerce, elle a travaillé quatre ans dans un bureau à Paris, pour une marque de vêtements. « Je vendais des produits fabriqués à l'autre bout du monde, qu'on jetait au bout d'une saison. À la fin, ça me gênait vraiment », raconte-t-elle. En 2022, elle a quitté son emploi, elle est revenue en Bretagne et elle a appris la cordonnerie en un an.\n\nElle a ensuite racheté la boutique d'un cordonnier qui partait à la retraite, Yves Le Corre. Pendant six mois, il est resté à ses côtés deux jours par semaine pour lui montrer les gestes du métier. « Au début, certains clients attendaient les jours où Yves était là pour lui confier leurs chaussures, se souvient-elle en riant. Il m'a fallu quelques mois pour gagner leur confiance. »\n\nAujourd'hui, les affaires marchent bien. Enora répare environ 60 paires de chaussures par semaine, mais aussi des sacs, des ceintures et des fermetures de vestes. Ses clients ont changé : à côté des habitués du quartier, elle voit arriver beaucoup d'étudiants. « Ils achètent des chaussures de qualité d'occasion et viennent me les faire remettre en état. C'est moins cher et plus écologique que d'acheter neuf. »\n\nLe plus difficile, selon elle, reste le prix des réparations. « Les gens sont parfois surpris de payer 35 euros pour une semelle, alors qu'une paire neuve coûte 40 euros au supermarché. Mais une bonne réparation dure des années. » Pour encourager les clients, elle participe depuis cette année à un programme de la région qui rembourse une partie de la réparation.\n\nEnora a des projets : elle voudrait prendre un apprenti l'année prochaine et proposer des ateliers le samedi, pour apprendre aux gens à entretenir eux-mêmes leurs chaussures. « Un cuir bien entretenu vit deux fois plus longtemps », assure-t-elle."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-long-text-0012-1",
+				"stem": "Pourquoi Enora a-t-elle quitté son emploi à Paris ?",
+				"choices": [
+					"Elle voulait vivre plus près de sa famille en Bretagne.",
+					"Son entreprise fermait son bureau parisien.",
+					"Elle n'aimait plus vendre des produits vite jetés."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "She sold products \"qu'on jetait au bout d'une saison\", and in the end \"ça me gênait vraiment\".",
+					"de": "Sie verkaufte Produkte, „qu'on jetait au bout d'une saison“, und am Ende „ça me gênait vraiment“."
+				}
+			},
+			{
+				"id": "b1-long-text-0012-2",
+				"stem": "Qu'a fait Yves Le Corre après avoir vendu sa boutique ?",
+				"choices": [
+					"Il a continué seul à servir les clients.",
+					"Il lui a donné des cours pendant un an.",
+					"Il a formé Enora pendant quelques mois."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "For six months he stayed two days a week \"pour lui montrer les gestes du métier\". The one-year training came before she bought the shop.",
+					"de": "Sechs Monate lang blieb er zwei Tage pro Woche, „pour lui montrer les gestes du métier“. Die einjährige Ausbildung war vor dem Kauf."
+				}
+			},
+			{
+				"id": "b1-long-text-0012-3",
+				"stem": "Au début, certains clients…",
+				"choices": [
+					"refusaient de payer le prix des réparations.",
+					"préféraient laisser leurs chaussures à Yves.",
+					"venaient surtout pour voir la nouvelle boutique."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Some customers \"attendaient les jours où Yves était là pour lui confier leurs chaussures\": it took Enora a few months to win their trust.",
+					"de": "Manche Kunden „attendaient les jours où Yves était là pour lui confier leurs chaussures“: Enora brauchte einige Monate, um ihr Vertrauen zu gewinnen."
+				}
+			},
+			{
+				"id": "b1-long-text-0012-4",
+				"stem": "Pourquoi beaucoup d'étudiants viennent-ils dans sa boutique ?",
+				"choices": [
+					"Ils y achètent des chaussures neuves à un prix très bas.",
+					"Ils y suivent des ateliers le samedi matin.",
+					"Ils font réparer de bonnes chaussures achetées d'occasion."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Ils achètent des chaussures de qualité d'occasion et viennent me les faire remettre en état.\" The Saturday workshops are only a plan.",
+					"de": "„Ils achètent des chaussures de qualité d'occasion et viennent me les faire remettre en état.“ Die Samstagskurse sind erst geplant."
+				}
+			},
+			{
+				"id": "b1-long-text-0012-5",
+				"stem": "Selon Enora, une réparation à 35 euros…",
+				"choices": [
+					"vaut la peine, car elle dure longtemps.",
+					"est trop chère par rapport à une paire neuve.",
+					"est entièrement payée par la région."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "She admits people are surprised, but \"une bonne réparation dure des années\". The region pays only part of it.",
+					"de": "Sie gibt zu, dass Kunden überrascht sind, aber „une bonne réparation dure des années“. Die Region zahlt nur einen Teil."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-long-text-0013",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Des livres au fil de l'eau\n\nChaque printemps, la péniche Le Marque-Page quitte Nantes et remonte lentement le canal de Nantes à Brest jusqu'à Pontivy. À bord, 4 000 livres et deux libraires : Krzysztof Zieliński, 52 ans, et sa femme Corinne. Nous les avons rencontrés lors d'une escale à Redon.\n\nComment est née l'idée d'une librairie sur un bateau ?\nCorinne : Nous avions une librairie classique à Nantes depuis quinze ans. Le loyer augmentait chaque année et nous passions nos journées enfermés. Un jour, Krzysztof a vu une vieille péniche à vendre sur internet. Il a dit en plaisantant : « Et si on vendait nos livres sur l'eau ? » Six mois plus tard, nous l'avions achetée.\n\nLe bateau était en bon état ?\nKrzysztof : Pas du tout ! Il a fallu deux ans de travaux. J'ai refait l'intérieur moi-même, avec l'aide d'amis le week-end. Nous avons installé des étagères spéciales, avec une barre devant les livres, pour qu'ils ne tombent pas quand le bateau bouge.\n\nComment se passe une saison ?\nCorinne : Nous partons en avril et nous arrivons à Pontivy fin septembre. Nous nous arrêtons environ une semaine dans chaque village. Les gens montent à bord, choisissent leurs livres, prennent un café. Le soir, nous organisons parfois des lectures sur le pont. L'hiver, la péniche reste à Nantes et nous vendons surtout par internet.\n\nQui sont vos clients ?\nKrzysztof : Il y a beaucoup de touristes qui se promènent à vélo le long du canal. Mais ce qui nous fait le plus plaisir, ce sont les habitants des petits villages. Souvent, il n'y a pas de librairie à moins de trente kilomètres. Certains nous attendent toute l'année et commandent des livres à l'avance pour notre passage.\n\nGagnez-vous bien votre vie ?\nCorinne : Moins qu'avant, c'est sûr. Les frais du bateau sont importants : le carburant, l'entretien, les assurances. Mais nous n'avons plus de loyer, et nous vivons sur la péniche. Pour nous, c'est un bon équilibre.\n\nQuel est votre livre préféré à bord ?\nKrzysztof : Un guide des oiseaux du canal ! Je le vends très peu, mais je le lis tous les matins sur le pont."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-long-text-0013-1",
+				"stem": "Pourquoi le couple a-t-il quitté sa librairie de Nantes ?",
+				"choices": [
+					"Leur loyer montait et ils restaient enfermés toute la journée.",
+					"Ils voulaient vendre leurs livres uniquement sur internet.",
+					"Un ami leur avait proposé de racheter sa vieille péniche."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Le loyer augmentait chaque année et nous passions nos journées enfermés.\" They found the boat themselves online.",
+					"de": "„Le loyer augmentait chaque année et nous passions nos journées enfermés.“ Das Boot haben sie selbst im Internet gefunden."
+				}
+			},
+			{
+				"id": "b1-long-text-0013-2",
+				"stem": "Qu'a fait Krzysztof sur le bateau ?",
+				"choices": [
+					"Il a acheté des étagères toutes prêtes.",
+					"Il a payé une entreprise pendant deux ans.",
+					"Il a aménagé lui-même l'intérieur."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"J'ai refait l'intérieur moi-même, avec l'aide d'amis le week-end.\"",
+					"de": "„J'ai refait l'intérieur moi-même, avec l'aide d'amis le week-end.“"
+				}
+			},
+			{
+				"id": "b1-long-text-0013-3",
+				"stem": "Pendant l'hiver, …",
+				"choices": [
+					"le couple vend ses livres surtout en ligne.",
+					"la péniche continue sa route jusqu'à Pontivy.",
+					"les libraires font des lectures sur le pont."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"L'hiver, la péniche reste à Nantes et nous vendons surtout par internet.\" The readings take place during the season.",
+					"de": "„L'hiver, la péniche reste à Nantes et nous vendons surtout par internet.“ Die Lesungen gibt es während der Saison."
+				}
+			},
+			{
+				"id": "b1-long-text-0013-4",
+				"stem": "Selon Krzysztof, ce qui leur fait le plus plaisir, c'est…",
+				"choices": [
+					"de servir des villages loin de toute librairie.",
+					"de vendre beaucoup de livres aux touristes à vélo.",
+					"de recevoir des commandes par internet."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"ce qui nous fait le plus plaisir, ce sont les habitants des petits villages\", where there is often no bookshop within thirty kilometres.",
+					"de": "„ce qui nous fait le plus plaisir, ce sont les habitants des petits villages“, wo es oft im Umkreis von dreißig Kilometern keine Buchhandlung gibt."
+				}
+			},
+			{
+				"id": "b1-long-text-0013-5",
+				"stem": "Que pense Corinne de leur situation financière ?",
+				"choices": [
+					"Ils gagnent plus depuis qu'ils n'ont plus de loyer.",
+					"Ils ont du mal à payer l'assurance du bateau.",
+					"Ils gagnent moins, mais cette vie leur convient."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "They earn \"moins qu'avant\", but without rent and living on board, \"c'est un bon équilibre\".",
+					"de": "Sie verdienen „moins qu'avant“, aber ohne Miete und mit dem Leben an Bord ist es „un bon équilibre“."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-long-text-0014",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Sans voiture à la campagne : c'est possible (ou presque)\n\nJe m'appelle Gwenn Le Moal, j'ai 43 ans et je vis avec mon mari et nos deux fils de 11 et 14 ans dans un village de 900 habitants, à douze kilomètres de Guingamp. Il y a deux ans, quand notre voiture est tombée en panne, nous ne l'avons pas fait réparer. Voici ce que j'ai appris depuis.\n\nD'abord, pourquoi ? Pas pour la planète au départ, je l'avoue, mais pour l'argent. Pour réparer notre vieille voiture, le garagiste nous avait annoncé 2 500 euros. En faisant nos comptes, nous avons découvert que la voiture nous coûtait plus de 4 000 euros par an. Nous avons décidé d'essayer de vivre sans elle pendant six mois.\n\nPour aller travailler, mon mari prend le train : la gare est à vingt minutes à vélo. Moi, je travaille à la maison trois jours par semaine, et les deux autres jours, je partage la voiture d'une collègue qui habite le village voisin. Les garçons vont au collège en car scolaire, comme avant.\n\nPour les courses, nous avons acheté un vélo électrique avec une remorque. Une fois par semaine, je fais les grosses courses au supermarché de Guingamp. Le reste du temps, nous achetons le pain, les œufs et les légumes chez les producteurs du coin. Nous mangeons plus local, et cela, je ne l'avais pas prévu.\n\nBien sûr, tout n'est pas simple. Le soir, après 20 heures, il n'y a plus de train. Quand les garçons ont un match le dimanche, il faut demander à d'autres parents de les emmener. Et pour rendre visite à ma mère, qui habite dans le Morbihan, nous louons une voiture quatre ou cinq fois par an.\n\nJe ne dirai pas à tout le monde de se séparer de sa voiture. Si nous habitions à quarante kilomètres d'une gare, ce serait impossible. Mais je pense que beaucoup de familles pourraient au moins essayer de n'en garder qu'une. Avec l'argent économisé, nous sommes partis en vacances en Écosse l'été dernier… en train, évidemment."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-long-text-0014-1",
+				"stem": "Pourquoi la famille a-t-elle d'abord décidé de vivre sans voiture ?",
+				"choices": [
+					"Elle voulait surtout protéger la planète.",
+					"Elle voulait dépenser moins d'argent.",
+					"Le garagiste ne pouvait plus réparer la voiture."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Gwenn writes \"Pas pour la planète au départ, je l'avoue, mais pour l'argent\": the car cost them over 4,000 euros a year. The garage could repair it, but for 2,500 euros.",
+					"de": "Gwenn schreibt: „Pas pour la planète au départ, je l'avoue, mais pour l'argent“ – das Auto kostete über 4.000 Euro im Jahr. Die Werkstatt hätte es reparieren können, für 2.500 Euro."
+				}
+			},
+			{
+				"id": "b1-long-text-0014-2",
+				"stem": "Comment Gwenn va-t-elle au travail quand elle ne travaille pas chez elle ?",
+				"choices": [
+					"Elle part avec une collègue dans sa voiture.",
+					"Elle prend le train à la gare voisine.",
+					"Elle y va avec son vélo électrique et sa remorque."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "On those two days \"je partage la voiture d'une collègue qui habite le village voisin\". Her husband is the one who takes the train.",
+					"de": "An diesen zwei Tagen „je partage la voiture d'une collègue qui habite le village voisin“. Mit dem Zug fährt ihr Mann."
+				}
+			},
+			{
+				"id": "b1-long-text-0014-3",
+				"stem": "Qu'est-ce qui a surpris Gwenn ?",
+				"choices": [
+					"Le supermarché livre maintenant les courses à domicile.",
+					"Les garçons aiment beaucoup aller au collège en car.",
+					"La famille achète davantage de produits de la région."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "They buy bread, eggs and vegetables from local producers: \"Nous mangeons plus local, et cela, je ne l'avais pas prévu.\"",
+					"de": "Sie kaufen Brot, Eier und Gemüse bei Erzeugern aus der Gegend: „Nous mangeons plus local, et cela, je ne l'avais pas prévu.“"
+				}
+			},
+			{
+				"id": "b1-long-text-0014-4",
+				"stem": "Quand la famille loue-t-elle une voiture ?",
+				"choices": [
+					"Pour aller voir la mère de Gwenn.",
+					"Pour emmener les garçons à leurs matchs.",
+					"Pour rentrer le soir après 20 heures."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"pour rendre visite à ma mère, qui habite dans le Morbihan, nous louons une voiture\". For matches, other parents drive the boys.",
+					"de": "„pour rendre visite à ma mère, qui habite dans le Morbihan, nous louons une voiture“. Zu den Spielen fahren andere Eltern die Jungen."
+				}
+			},
+			{
+				"id": "b1-long-text-0014-5",
+				"stem": "Que pense Gwenn à propos des autres familles ?",
+				"choices": [
+					"Beaucoup pourraient essayer de garder une seule voiture.",
+					"Toutes devraient vendre leur voiture comme elle.",
+					"Celles qui habitent loin d'une gare devraient déménager."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "She will not tell everyone to sell their car, but \"beaucoup de familles pourraient au moins essayer de n'en garder qu'une\".",
+					"de": "Sie will nicht allen raten, ihr Auto zu verkaufen, aber „beaucoup de familles pourraient au moins essayer de n'en garder qu'une“."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-long-text-0015",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Jardins familiaux du Sablon – Metz\nRèglement intérieur (extraits) – mise à jour du 1er février 2026\n\nLes jardins familiaux du Sablon comptent 64 parcelles de 150 m². Ils sont gérés par l'association Les Jardins du Sablon, avec le soutien de la ville de Metz. Chaque jardinier reçoit ce règlement avec son contrat et s'engage à le respecter.\n\n1. Attribution des parcelles\nLes parcelles sont réservées aux habitants de Metz qui n'ont pas de jardin. Elles sont attribuées dans l'ordre d'inscription sur la liste d'attente. Une seule parcelle est accordée par foyer. La cotisation annuelle est de 45 euros ; l'eau est comprise.\n\n2. Entretien\nChaque parcelle doit être cultivée et entretenue toute l'année. Au moins la moitié de la surface doit servir aux légumes ou aux fruits ; le reste peut accueillir des fleurs ou une petite pelouse. Une parcelle abandonnée pendant plus de deux mois, sans raison valable, pourra être retirée à son jardinier après un courrier d'avertissement.\n\n3. Eau et produits\nL'arrosage au tuyau est autorisé seulement avant 10 h et après 18 h, pour limiter l'évaporation. En cas de sécheresse, la mairie peut interdire tout arrosage au tuyau ; seuls les arrosoirs sont alors permis. Les produits chimiques contre les insectes et les mauvaises herbes sont interdits. L'association prête gratuitement du matériel pour fabriquer du compost.\n\n4. Cabanes et constructions\nChaque parcelle dispose d'un abri en bois fourni par l'association. Il est interdit d'en construire un autre ou de l'agrandir. Les serres de moins de 2 m de haut sont autorisées, après accord du bureau.\n\n5. Vie commune\nLes jardins sont ouverts de 7 h à 21 h d'avril à septembre, et de 8 h à 18 h le reste de l'année. Les chiens doivent être tenus en laisse. Les barbecues sont autorisés uniquement sur l'espace commun, près de l'entrée. Chaque jardinier participe à deux matinées de travail collectif par an, par exemple pour nettoyer les allées.\n\n6. Départ\nLe jardinier qui souhaite rendre sa parcelle doit prévenir le bureau un mois à l'avance. La parcelle doit être rendue propre, sans déchets. Les plantes et les arbres fruitiers plantés restent dans le jardin.\n\nPour toute question, le bureau tient une permanence le samedi de 10 h à 12 h, dans la salle commune."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-long-text-0015-1",
+				"stem": "Qui peut obtenir une parcelle ?",
+				"choices": [
+					"Toute personne qui paie la cotisation de 45 euros.",
+					"Une famille qui souhaite deux parcelles voisines.",
+					"Un habitant de Metz qui n'a pas encore de jardin."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Plots \"sont réservées aux habitants de Metz qui n'ont pas de jardin\", and only one is given per household.",
+					"de": "Die Parzellen „sont réservées aux habitants de Metz qui n'ont pas de jardin“, und pro Haushalt gibt es nur eine."
+				}
+			},
+			{
+				"id": "b1-long-text-0015-2",
+				"stem": "Sur sa parcelle, un jardinier…",
+				"choices": [
+					"peut planter uniquement des fleurs s'il le préfère.",
+					"doit obligatoirement garder une partie en pelouse.",
+					"doit cultiver des fruits ou des légumes sur la moitié au moins."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Au moins la moitié de la surface doit servir aux légumes ou aux fruits\"; flowers or a lawn are allowed only on the rest, and are not required.",
+					"de": "„Au moins la moitié de la surface doit servir aux légumes ou aux fruits“; Blumen oder Rasen sind nur auf dem Rest erlaubt, aber keine Pflicht."
+				}
+			},
+			{
+				"id": "b1-long-text-0015-3",
+				"stem": "Que se passe-t-il en période de sécheresse ?",
+				"choices": [
+					"La mairie peut autoriser seulement les arrosoirs.",
+					"On peut toujours arroser au tuyau après 18 h.",
+					"L'association coupe l'eau dans tous les jardins."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "In a drought the town can ban hosepipes: \"seuls les arrosoirs sont alors permis\".",
+					"de": "Bei Trockenheit kann die Stadt Schläuche verbieten: „seuls les arrosoirs sont alors permis“."
+				}
+			},
+			{
+				"id": "b1-long-text-0015-4",
+				"stem": "Un jardinier veut installer une serre de 1,50 m de haut. Il doit…",
+				"choices": [
+					"la mettre à la place de son abri.",
+					"la placer sur l'espace commun près de l'entrée.",
+					"demander d'abord l'accord du bureau."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Greenhouses under 2 m \"sont autorisées, après accord du bureau\".",
+					"de": "Gewächshäuser unter 2 m „sont autorisées, après accord du bureau“."
+				}
+			},
+			{
+				"id": "b1-long-text-0015-5",
+				"stem": "Quand un jardinier rend sa parcelle, …",
+				"choices": [
+					"il doit y laisser ce qu'il a planté.",
+					"il peut emporter ses arbres fruitiers.",
+					"il prévient le bureau une semaine avant."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Les plantes et les arbres fruitiers plantés restent dans le jardin.\" Notice must be given one month in advance.",
+					"de": "„Les plantes et les arbres fruitiers plantés restent dans le jardin.“ Kündigen muss man einen Monat vorher."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-long-text-0016",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Compter les oiseaux depuis sa fenêtre\n\nLe dernier week-end de janvier, des milliers de Français ont passé une heure à regarder par la fenêtre, un carnet à la main. Ils participaient au grand comptage national des oiseaux des jardins. Cette année, plus de 25 000 personnes ont envoyé leurs observations, deux fois plus qu'il y a cinq ans. Une tendance qui fait plaisir aux scientifiques.\n\nLe principe est simple : pendant une heure, on note tous les oiseaux qu'on voit dans un jardin, un parc ou même sur un balcon. Pour chaque espèce, on écrit le nombre le plus élevé d'oiseaux vus en même temps, et non le total, pour éviter de compter deux fois le même oiseau. Ensuite, on envoie ses résultats sur un site internet. Pas besoin d'être spécialiste : un petit guide avec les photos des 30 espèces les plus fréquentes est proposé gratuitement.\n\n« Ces données sont très précieuses pour nous », explique Damien Rouquette, chercheur à Montpellier. « Nos équipes ne peuvent pas être partout. Grâce aux participants, nous savons quelles espèces deviennent plus rares et lesquelles s'installent dans de nouvelles régions. » Par exemple, le moineau, oiseau très commun autrefois, est de moins en moins présent dans les grandes villes. À l'inverse, certains oiseaux venus du Sud, comme la perruche, sont maintenant observés jusqu'à Lille.\n\nPour beaucoup de participants, l'intérêt est aussi personnel. Farida Zerrouki, 58 ans, compte les oiseaux de son jardin de Chartres depuis quatre ans. « Avant, je voyais “des oiseaux”. Maintenant, je reconnais une mésange, un rouge-gorge, un pinson. Mes petits-enfants viennent faire le comptage avec moi, et c'est devenu notre petite tradition familiale. »\n\nLes spécialistes donnent tout de même quelques conseils. Il faut choisir le même endroit chaque année, pour que les résultats puissent être comparés. Il vaut mieux faire le comptage le matin, quand les oiseaux sont plus actifs. Et si on n'est pas sûr d'une espèce, il est préférable de ne pas la noter plutôt que de se tromper.\n\nBonne nouvelle pour ceux qui ont manqué le rendez-vous de janvier : un second comptage est désormais organisé au printemps. Il aura lieu le samedi 30 et le dimanche 31 mai 2026."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-long-text-0016-1",
+				"stem": "Selon l'article, le nombre de participants…",
+				"choices": [
+					"a doublé en cinq ans.",
+					"était de 25 000 il y a cinq ans.",
+					"a baissé par rapport à l'an dernier."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "More than 25,000 people took part this year, \"deux fois plus qu'il y a cinq ans\".",
+					"de": "Dieses Jahr machten über 25.000 Menschen mit, „deux fois plus qu'il y a cinq ans“."
+				}
+			},
+			{
+				"id": "b1-long-text-0016-2",
+				"stem": "Pour chaque espèce, les participants doivent noter…",
+				"choices": [
+					"tous les oiseaux vus pendant l'heure entière.",
+					"le plus grand nombre d'oiseaux vus ensemble.",
+					"le nombre d'oiseaux vus chaque quart d'heure."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "They write \"le nombre le plus élevé d'oiseaux vus en même temps, et non le total\", so that no bird is counted twice.",
+					"de": "Man notiert „le nombre le plus élevé d'oiseaux vus en même temps, et non le total“, damit kein Vogel doppelt gezählt wird."
+				}
+			},
+			{
+				"id": "b1-long-text-0016-3",
+				"stem": "Pourquoi les chercheurs ont-ils besoin des participants ?",
+				"choices": [
+					"Ils ne peuvent pas observer eux-mêmes tout le pays.",
+					"Ils ne connaissent pas encore les oiseaux venus du Sud.",
+					"Ils veulent savoir combien de Français aiment les oiseaux."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Damien Rouquette says \"Nos équipes ne peuvent pas être partout\". The birds from the South are an example of what the data show, not something the researchers do not know.",
+					"de": "Damien Rouquette sagt: „Nos équipes ne peuvent pas être partout“. Die Vögel aus dem Süden sind ein Beispiel für die Ergebnisse, nicht etwas, das die Forscher nicht kennen."
+				}
+			},
+			{
+				"id": "b1-long-text-0016-4",
+				"stem": "Que dit l'article du moineau ?",
+				"choices": [
+					"Il est arrivé du Sud et vit maintenant à Lille.",
+					"C'est l'oiseau le plus souvent compté cette année.",
+					"On le voit moins souvent dans les grandes villes."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The sparrow \"est de moins en moins présent dans les grandes villes\". It is the parakeet that has spread north to Lille.",
+					"de": "Der Spatz „est de moins en moins présent dans les grandes villes“. Bis nach Lille vorgedrungen ist der Sittich."
+				}
+			},
+			{
+				"id": "b1-long-text-0016-5",
+				"stem": "D'après les spécialistes, si on hésite sur une espèce, …",
+				"choices": [
+					"il faut la noter avec un point d'interrogation.",
+					"il vaut mieux ne rien écrire.",
+					"il faut recommencer le comptage le matin."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"il est préférable de ne pas la noter plutôt que de se tromper\".",
+					"de": "„il est préférable de ne pas la noter plutôt que de se tromper“."
+				}
+			}
+		]
+	}
+]

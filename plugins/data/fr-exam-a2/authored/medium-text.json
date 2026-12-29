@@ -1,0 +1,1122 @@
+[
+	{
+		"id": "a2-medium-text-0001",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Club de randonnée « Les Sentiers du Lac » – Annecy\nNouvelles de septembre 2026\n\nBonjour à tous,\n\nLes vacances sont finies et notre club recommence ses sorties ! La première randonnée a lieu le dimanche 13 septembre. Nous partons à 8 h du parking de la gare et nous marchons environ quatre heures autour du lac. Pensez à prendre de bonnes chaussures, de l'eau et un pique-nique.\n\nCette année, il y a un changement : les sorties du samedi sont maintenant pour les débutants. Elles sont plus courtes, deux heures seulement, et elles commencent à 14 h. Les sorties du dimanche restent pour les marcheurs qui ont déjà l'habitude.\n\nL'inscription au club coûte 35 euros pour l'année, et 20 euros pour les étudiants. Vous pouvez payer pendant notre réunion du jeudi 10 septembre, à 19 h, dans la salle de la mairie. Nous allons présenter le programme de l'automne et boire un verre ensemble.\n\nEnfin, nous cherchons quelqu'un pour s'occuper de notre site internet. Si vous aimez l'informatique, écrivez à Gwenaëlle Morvan, notre présidente.\n\nBonne rentrée et à bientôt sur les chemins !"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-medium-text-0001-1",
+				"stem": "La première randonnée de l'année part…",
+				"choices": [
+					"à 8 h, du parking de la gare.",
+					"à 14 h, du parking de la gare.",
+					"à 19 h, de la salle de la mairie."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The text says: \"Nous partons à 8 h du parking de la gare\". 14 h is the start of the Saturday walks, and 19 h is the meeting at the town hall.",
+					"de": "Im Text steht: „Nous partons à 8 h du parking de la gare“. Um 14 Uhr beginnen die Samstagswanderungen, um 19 Uhr ist das Treffen im Rathaus."
+				}
+			},
+			{
+				"id": "a2-medium-text-0001-2",
+				"stem": "Les sorties du samedi…",
+				"choices": [
+					"sont pour les personnes qui commencent.",
+					"durent environ quatre heures.",
+					"sont pour les marcheurs qui ont l'habitude."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The Saturday walks \"sont maintenant pour les débutants\" (beginners). Four hours and experienced walkers belong to the Sunday walks.",
+					"de": "Die Samstagswanderungen „sont maintenant pour les débutants“ (für Anfänger). Vier Stunden und geübte Wanderer gehören zu den Sonntagswanderungen."
+				}
+			},
+			{
+				"id": "a2-medium-text-0001-3",
+				"stem": "Pour un étudiant, l'inscription au club coûte…",
+				"choices": [
+					"20 euros pour l'année.",
+					"35 euros pour l'année.",
+					"20 euros par mois."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"L'inscription au club coûte 35 euros pour l'année, et 20 euros pour les étudiants.\" The price is per year, not per month.",
+					"de": "„L'inscription au club coûte 35 euros pour l'année, et 20 euros pour les étudiants.“ Der Preis gilt für ein Jahr, nicht pro Monat."
+				}
+			},
+			{
+				"id": "a2-medium-text-0001-4",
+				"stem": "Qu'est-ce que le club cherche ?",
+				"choices": [
+					"Une nouvelle présidente pour le club.",
+					"Une personne pour le site internet.",
+					"Une salle pour les réunions."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The club looks for someone \"pour s'occuper de notre site internet\". Gwenaëlle Morvan is already the president, and the meeting room is at the town hall.",
+					"de": "Der Verein sucht jemanden, „pour s'occuper de notre site internet“. Gwenaëlle Morvan ist schon die Präsidentin, und der Raum ist im Rathaus."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-medium-text-0002",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Seine Habitat – Rouen\nLe mardi 3 mars 2026\n\nMadame, Monsieur,\n\nL'ascenseur de votre immeuble, au 27 rue Beauvoisine, est vieux et il tombe souvent en panne. Nous allons donc le changer. Les travaux commencent le lundi 16 mars et finissent le vendredi 3 avril. Pendant ces trois semaines, il n'y a pas d'ascenseur : il faut prendre l'escalier.\n\nNous savons que c'est difficile pour certaines personnes. Si vous avez plus de 75 ans ou si vous avez des problèmes pour marcher, téléphonez à notre bureau. Un jeune du quartier peut monter vos courses chez vous deux fois par semaine, le mardi et le vendredi. Ce service est gratuit.\n\nLes ouvriers sont là du lundi au vendredi, de 7 h 30 à 16 h. Il va y avoir beaucoup de bruit les deux premiers jours. Le samedi et le dimanche, il n'y a personne.\n\nPour les livraisons de gros meubles et les déménagements, attendez la fin des travaux, s'il vous plaît.\n\nNotre bureau est ouvert du lundi au jeudi, de 9 h à 12 h, au 02 35 71 48 90.\n\nMerci de votre compréhension.\n\nBien cordialement,\nNadia Bensaïd, responsable de l'immeuble"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-medium-text-0002-1",
+				"stem": "Les travaux de l'ascenseur durent…",
+				"choices": [
+					"deux jours.",
+					"trois semaines.",
+					"un mois."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The works run from 16 March to 3 April: \"Pendant ces trois semaines, il n'y a pas d'ascenseur.\" Only the noise lasts two days.",
+					"de": "Die Arbeiten dauern vom 16. März bis zum 3. April: „Pendant ces trois semaines, il n'y a pas d'ascenseur.“ Nur der Lärm dauert zwei Tage."
+				}
+			},
+			{
+				"id": "a2-medium-text-0002-2",
+				"stem": "Qui peut demander de l'aide pour les courses ?",
+				"choices": [
+					"Les jeunes du quartier.",
+					"Les personnes qui déménagent.",
+					"Les personnes de plus de 75 ans."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Help is for people who \"ont plus de 75 ans\" or have problems walking. The young people of the area are the ones who carry the shopping.",
+					"de": "Die Hilfe ist für Menschen, die „plus de 75 ans“ sind oder schlecht gehen können. Die Jugendlichen aus dem Viertel tragen die Einkäufe."
+				}
+			},
+			{
+				"id": "a2-medium-text-0002-3",
+				"stem": "Le samedi, …",
+				"choices": [
+					"il n'y a pas de travaux.",
+					"les ouvriers travaillent jusqu'à 16 h.",
+					"le bureau est ouvert de 9 h à 12 h."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The workers are there \"du lundi au vendredi\", and \"le samedi et le dimanche, il n'y a personne\". The office is open only from Monday to Thursday.",
+					"de": "Die Arbeiter sind „du lundi au vendredi“ da, und „le samedi et le dimanche, il n'y a personne“. Das Büro ist nur von Montag bis Donnerstag offen."
+				}
+			},
+			{
+				"id": "a2-medium-text-0002-4",
+				"stem": "Quand peut-on faire un déménagement ?",
+				"choices": [
+					"Le mardi ou le vendredi.",
+					"Le week-end, quand il n'y a personne.",
+					"Après le 3 avril."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The letter asks people to wait for \"la fin des travaux\", which is on Friday 3 April. Tuesday and Friday are the days for help with shopping.",
+					"de": "Man soll auf „la fin des travaux“ warten, also bis Freitag, den 3. April. Dienstag und Freitag sind die Tage für die Hilfe beim Einkaufen."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-medium-text-0003",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "École élémentaire Les Tilleuls – Poitiers\nLe vendredi 28 août 2026\n\nChers parents,\n\nCette année, l'école propose des ateliers après la classe, de 16 h 30 à 17 h 45. Le lundi, il y a un atelier de théâtre. Le mardi, les enfants peuvent faire du jardinage dans la cour avec Monsieur Kerhervé. Le jeudi, c'est l'atelier d'échecs, et le vendredi, l'atelier de cuisine.\n\nChaque enfant peut choisir deux ateliers au maximum. Un atelier coûte 15 euros par trimestre, et deux ateliers coûtent 25 euros. Pour l'atelier de cuisine, il y a seulement douze places : inscrivez vite votre enfant !\n\nLes inscriptions se font en ligne, sur le site de l'école, jusqu'au mercredi 9 septembre. Les ateliers commencent le lundi 21 septembre.\n\nAprès l'atelier, les parents viennent chercher leur enfant à la petite porte, rue des Écoles, et pas à la grande porte. Si un enfant rentre seul à la maison, nous avons besoin d'une lettre signée des parents.\n\nPour toutes vos questions, vous pouvez écrire à Madame Diallo, la directrice.\n\nBonne rentrée à tous !"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-medium-text-0003-1",
+				"stem": "Le mardi, les enfants peuvent…",
+				"choices": [
+					"faire du théâtre.",
+					"faire de la cuisine.",
+					"s'occuper du jardin."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Le mardi, les enfants peuvent faire du jardinage\" with Monsieur Kerhervé. Theatre is on Monday and cooking on Friday.",
+					"de": "„Le mardi, les enfants peuvent faire du jardinage“ mit Monsieur Kerhervé. Theater ist am Montag, Kochen am Freitag."
+				}
+			},
+			{
+				"id": "a2-medium-text-0003-2",
+				"stem": "Pour deux ateliers, les parents paient…",
+				"choices": [
+					"15 euros par trimestre.",
+					"30 euros par trimestre.",
+					"25 euros par trimestre."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Deux ateliers coûtent 25 euros\" per term. 15 euros is the price of one workshop; two workshops are cheaper than 2 × 15.",
+					"de": "„Deux ateliers coûtent 25 euros“ pro Trimester. 15 Euro kostet ein Kurs; zwei Kurse sind billiger als 2 × 15."
+				}
+			},
+			{
+				"id": "a2-medium-text-0003-3",
+				"stem": "Pour inscrire son enfant, il faut…",
+				"choices": [
+					"s'inscrire sur le site de l'école au plus tard le 9 septembre.",
+					"écrire à Madame Diallo avant le 21 septembre.",
+					"venir à la petite porte au plus tard le 9 septembre."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Les inscriptions se font en ligne, sur le site de l'école, jusqu'au mercredi 9 septembre.\" The 21st is the day the workshops start.",
+					"de": "„Les inscriptions se font en ligne, sur le site de l'école, jusqu'au mercredi 9 septembre.“ Am 21. beginnen die Kurse."
+				}
+			},
+			{
+				"id": "a2-medium-text-0003-4",
+				"stem": "Après l'atelier, les parents attendent leur enfant…",
+				"choices": [
+					"à la grande porte de l'école.",
+					"à la petite porte, rue des Écoles.",
+					"dans la cour, avec Monsieur Kerhervé."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Parents pick up their child \"à la petite porte, rue des Écoles, et pas à la grande porte\".",
+					"de": "Die Eltern holen ihr Kind „à la petite porte, rue des Écoles, et pas à la grande porte“ ab."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-medium-text-0004",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Lumen Assurances – Bordeaux\nInformation pour tous les employés\nLe lundi 4 mai 2026\n\nChères collègues, chers collègues,\n\nComme vous le savez, nos bureaux du centre-ville sont trop petits. Le vendredi 29 mai, nous déménageons dans un nouveau bâtiment, quai de Bacalan, près du tram B.\n\nLe jeudi 28 mai, chacun met ses affaires dans des cartons. Vous allez trouver les cartons dans la salle de réunion à partir du lundi 25 mai. Écrivez votre nom et votre étage sur chaque carton. Le vendredi 29, ne venez pas au bureau : ce jour-là, vous travaillez de chez vous.\n\nLe lundi 1er juin, tout le monde commence dans les nouveaux bureaux. Il y a une cafétéria au rez-de-chaussée, une grande terrasse et un parking pour les vélos. Par contre, le parking pour les voitures est petit : il a seulement trente places. Nous vous conseillons donc de venir en tram ou à vélo. L'entreprise paie la moitié de votre abonnement de tram.\n\nPour fêter notre arrivée, nous vous invitons à un petit-déjeuner le mardi 2 juin à 9 h, sur la terrasse.\n\nPour toute question, contactez Julien Marchetti, au service du personnel.\n\nBonne journée,\nLa direction"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-medium-text-0004-1",
+				"stem": "À partir du lundi 25 mai, les employés trouvent les cartons…",
+				"choices": [
+					"à la cafétéria.",
+					"au service du personnel.",
+					"dans la salle de réunion."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Vous allez trouver les cartons dans la salle de réunion à partir du lundi 25 mai.\" The cafeteria is in the new building, and the staff office only answers questions.",
+					"de": "„Vous allez trouver les cartons dans la salle de réunion à partir du lundi 25 mai.“ Die Cafeteria ist im neuen Gebäude, und die Personalabteilung beantwortet nur Fragen."
+				}
+			},
+			{
+				"id": "a2-medium-text-0004-2",
+				"stem": "Le vendredi 29 mai, les employés…",
+				"choices": [
+					"mettent leurs affaires dans des cartons.",
+					"travaillent à la maison.",
+					"commencent dans les nouveaux bureaux."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "On Friday 29: \"ne venez pas au bureau : ce jour-là, vous travaillez de chez vous\". Packing is on Thursday 28, the new offices open on Monday 1 June.",
+					"de": "Am Freitag, den 29.: „ne venez pas au bureau : ce jour-là, vous travaillez de chez vous“. Gepackt wird am Donnerstag, den 28., die neuen Büros öffnen am Montag, den 1. Juni."
+				}
+			},
+			{
+				"id": "a2-medium-text-0004-3",
+				"stem": "Pourquoi conseille-t-on de venir en tram ou à vélo ?",
+				"choices": [
+					"Il y a peu de places pour les voitures.",
+					"Le tram est gratuit pour les employés.",
+					"Il n'y a pas de parking au nouveau bâtiment."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The car park \"a seulement trente places\". There is a car park, but a small one, and the company pays only half of the tram pass.",
+					"de": "Der Parkplatz „a seulement trente places“. Es gibt also einen Parkplatz, aber einen kleinen, und die Firma zahlt nur die Hälfte des Tramabos."
+				}
+			},
+			{
+				"id": "a2-medium-text-0004-4",
+				"stem": "Le mardi 2 juin, il y a…",
+				"choices": [
+					"un petit-déjeuner pour tout le monde.",
+					"une réunion avec Julien Marchetti.",
+					"le déménagement au quai de Bacalan."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Nous vous invitons à un petit-déjeuner le mardi 2 juin à 9 h, sur la terrasse.\" The move is on 29 May.",
+					"de": "„Nous vous invitons à un petit-déjeuner le mardi 2 juin à 9 h, sur la terrasse.“ Der Umzug ist am 29. Mai."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-medium-text-0005",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Mairie de Villeneuve-les-Prés\nLettre aux habitants – avril 2026\n\nChers habitants,\n\nÀ partir du samedi 2 mai, la ville lance « Vélo’Prés », un nouveau service de location de vélos. Vous allez trouver 400 vélos dans 40 stations, près des gares, des écoles et des grands magasins.\n\nPour utiliser un vélo, il faut d'abord créer un compte sur l'application de la ville. Ensuite, vous prenez un vélo dans une station et vous le laissez dans une autre. La première demi-heure est gratuite. Après, chaque heure coûte 1 euro. Pour les personnes qui prennent souvent le vélo, il existe aussi un abonnement à 25 euros par an.\n\nLes enfants de moins de 14 ans ne peuvent pas louer de vélo. Entre 14 et 18 ans, les jeunes ont besoin de l'accord de leurs parents.\n\nCet été, la ville construit aussi trois nouvelles pistes cyclables : entre la gare et l'hôpital, le long de la rivière et dans le quartier des Peupliers. Pendant les travaux, certaines rues vont être fermées aux voitures le dimanche.\n\nPour fêter l'arrivée des vélos, une grande balade à vélo part de la place de la Mairie le dimanche 3 mai à 10 h. Venez nombreux !\n\nLe service des transports"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-medium-text-0005-1",
+				"stem": "Où peut-on trouver les vélos ?",
+				"choices": [
+					"Seulement près de la gare.",
+					"Dans 400 stations de la ville.",
+					"Dans 40 stations de la ville."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Vous allez trouver 400 vélos dans 40 stations\": 400 is the number of bikes, not of stations, and they are near stations, schools and shops.",
+					"de": "„Vous allez trouver 400 vélos dans 40 stations“: 400 ist die Zahl der Fahrräder, nicht der Stationen, und sie stehen an Bahnhöfen, Schulen und Geschäften."
+				}
+			},
+			{
+				"id": "a2-medium-text-0005-2",
+				"stem": "Combien coûte une location de vingt minutes ?",
+				"choices": [
+					"Elle est gratuite.",
+					"Elle coûte 1 euro.",
+					"Elle coûte 25 euros."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"La première demi-heure est gratuite\", so twenty minutes cost nothing. 1 euro is for each hour after that, 25 euros is the yearly pass.",
+					"de": "„La première demi-heure est gratuite“, zwanzig Minuten kosten also nichts. 1 Euro kostet jede weitere Stunde, 25 Euro das Jahresabo."
+				}
+			},
+			{
+				"id": "a2-medium-text-0005-3",
+				"stem": "Un garçon de 16 ans…",
+				"choices": [
+					"ne peut pas louer de vélo avant ses 18 ans.",
+					"peut louer un vélo seulement le dimanche.",
+					"peut louer un vélo si ses parents sont d'accord."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Between 14 and 18, young people \"ont besoin de l'accord de leurs parents\". Only children under 14 cannot rent a bike.",
+					"de": "Zwischen 14 und 18 Jahren „ont besoin de l'accord de leurs parents“. Nur Kinder unter 14 dürfen kein Fahrrad leihen."
+				}
+			},
+			{
+				"id": "a2-medium-text-0005-4",
+				"stem": "Le dimanche 3 mai, …",
+				"choices": [
+					"le service de location commence.",
+					"il y a une promenade à vélo pour tout le monde.",
+					"les nouvelles pistes cyclables ouvrent aux habitants."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Une grande balade à vélo part de la place de la Mairie le dimanche 3 mai\". The service starts on Saturday 2 May, and the cycle lanes are built this summer.",
+					"de": "„Une grande balade à vélo part de la place de la Mairie le dimanche 3 mai“. Der Verleih beginnt am Samstag, den 2. Mai, und die Radwege werden im Sommer gebaut."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-medium-text-0006",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Besançon : Youssef répare tout, ou presque\n\nLe premier samedi de chaque mois, la salle du quartier des Chaprais est pleine. On y voit des lampes, des radios, des machines à café et même des vêtements. Ce sont les objets cassés des habitants, et c'est Youssef Amrani qui les répare.\n\nYoussef a 63 ans. Il est né à Oujda, au Maroc, et il est arrivé à Besançon à vingt ans. Pendant quarante ans, il a travaillé comme électricien dans une usine de montres. « Quand j'ai pris ma retraite, je me suis ennuyé à la maison, raconte-t-il. Alors, avec deux amis, j'ai ouvert ce café de la réparation en 2023. »\n\nL'idée est simple : on apporte son objet, on boit un café et on regarde. Youssef explique toujours ce qu'il fait. « Je ne veux pas seulement réparer. Je veux que les gens apprennent. » Le service est gratuit, mais on peut donner un peu d'argent pour acheter des outils.\n\nAujourd'hui, l'équipe compte douze personnes. Marine, une étudiante de 22 ans, s'occupe des vêtements. « Avec Youssef, j'ai appris à utiliser une machine à coudre », dit-elle.\n\nL'année dernière, l'équipe a réparé plus de 600 objets. Le prochain rendez-vous est le samedi 7 novembre, de 14 h à 18 h."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-medium-text-0006-1",
+				"stem": "Le café de la réparation a lieu…",
+				"choices": [
+					"tous les samedis après-midi.",
+					"le premier samedi du mois.",
+					"le premier dimanche du mois."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The article begins: \"Le premier samedi de chaque mois\". It is not every Saturday, and not on Sunday.",
+					"de": "Der Artikel beginnt mit: „Le premier samedi de chaque mois“. Es ist nicht jeden Samstag und nicht am Sonntag."
+				}
+			},
+			{
+				"id": "a2-medium-text-0006-2",
+				"stem": "Avant sa retraite, Youssef…",
+				"choices": [
+					"réparait des vêtements.",
+					"était électricien dans une usine.",
+					"travaillait dans un café avec deux amis."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Pendant quarante ans, il a travaillé comme électricien dans une usine de montres.\" Marine is the one who repairs clothes.",
+					"de": "„Pendant quarante ans, il a travaillé comme électricien dans une usine de montres.“ Die Kleidung repariert Marine."
+				}
+			},
+			{
+				"id": "a2-medium-text-0006-3",
+				"stem": "Pourquoi Youssef explique-t-il ce qu'il fait ?",
+				"choices": [
+					"Il veut que les gens apprennent.",
+					"Les gens doivent payer les outils.",
+					"Il veut ouvrir un deuxième café."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Youssef says: \"Je veux que les gens apprennent.\" Giving money for tools is possible, but the service is free.",
+					"de": "Youssef sagt: „Je veux que les gens apprennent.“ Man kann Geld für Werkzeug geben, aber der Dienst ist kostenlos."
+				}
+			},
+			{
+				"id": "a2-medium-text-0006-4",
+				"stem": "Qu'est-ce que Marine a appris avec Youssef ?",
+				"choices": [
+					"À réparer les machines à café.",
+					"À utiliser une machine à coudre.",
+					"À réparer les radios et les lampes."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Marine says: \"j'ai appris à utiliser une machine à coudre\" (a sewing machine). Coffee machines, radios and lamps are objects people bring.",
+					"de": "Marine sagt: „j'ai appris à utiliser une machine à coudre“ (eine Nähmaschine). Kaffeemaschinen, Radios und Lampen bringen die Leute mit."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-medium-text-0007",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Trois jours à Belle-Île\n\nBonjour à tous ! Ici Ngoc Anh. Du jeudi 9 au samedi 11 juillet, je suis partie avec mon amie Soizic sur Belle-Île, une île de Bretagne. Voici notre petit voyage.\n\nLe jeudi matin, nous avons pris le train jusqu'à Quiberon, puis le bateau. Le voyage en bateau dure seulement cinquante minutes, mais la mer n'était pas calme et Soizic a été un peu malade ! Au port, nous avons loué une petite voiture électrique pour trois jours : 75 euros chacune.\n\nNous avons dormi dans un petit camping au bord de la mer. Le premier soir, nos voisins de camping nous ont invitées à un barbecue ! Le vendredi, nous avons fait le tour de la côte sauvage. Les paysages sont magnifiques, avec des rochers et une mer très bleue. Nous avons pique-niqué sur une plage, mais l'eau était trop froide pour nager.\n\nLe samedi, il a plu le matin. Nous avons donc visité le village de Sauzon et mangé des crêpes dans une petite crêperie. L'après-midi, le soleil est revenu et nous avons repris le bateau à 17 h.\n\nMon conseil : réservez la voiture avant de partir, parce qu'en été, il n'y en a pas assez pour tout le monde !"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-medium-text-0007-1",
+				"stem": "Comment Ngoc Anh et Soizic sont-elles allées sur l'île ?",
+				"choices": [
+					"En voiture, puis en bateau.",
+					"En train, puis en bateau.",
+					"En train, puis en voiture."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Nous avons pris le train jusqu'à Quiberon, puis le bateau.\" They rented the car only on the island, at the port.",
+					"de": "„Nous avons pris le train jusqu'à Quiberon, puis le bateau.“ Das Auto haben sie erst auf der Insel, am Hafen, gemietet."
+				}
+			},
+			{
+				"id": "a2-medium-text-0007-2",
+				"stem": "Pour la voiture, chaque amie a payé…",
+				"choices": [
+					"75 euros par jour.",
+					"75 euros pour trois jours.",
+					"50 euros pour trois jours."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "They rented a small car \"pour trois jours : 75 euros chacune\", so 75 euros each for the three days. Fifty is the boat trip in minutes.",
+					"de": "Sie haben ein kleines Auto „pour trois jours : 75 euros chacune“ gemietet, also 75 Euro pro Person für drei Tage. Fünfzig sind die Minuten der Bootsfahrt."
+				}
+			},
+			{
+				"id": "a2-medium-text-0007-3",
+				"stem": "Le vendredi, les deux amies…",
+				"choices": [
+					"ont nagé dans la mer.",
+					"ont visité le village de Sauzon.",
+					"ont pique-niqué sur une plage."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "On Friday they \"ont pique-niqué sur une plage\", but the water was too cold to swim. Sauzon was on Saturday.",
+					"de": "Am Freitag haben sie „pique-niqué sur une plage“, aber das Wasser war zu kalt zum Schwimmen. Sauzon war am Samstag."
+				}
+			},
+			{
+				"id": "a2-medium-text-0007-4",
+				"stem": "Ngoc Anh conseille de…",
+				"choices": [
+					"prendre le bateau à 17 h.",
+					"dormir dans un camping au bord de la mer.",
+					"réserver la voiture avant le voyage."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Her advice: \"réservez la voiture avant de partir\", because in summer there are not enough for everyone.",
+					"de": "Ihr Tipp: „réservez la voiture avant de partir“, weil es im Sommer nicht genug für alle gibt."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-medium-text-0008",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Mon nouveau métier : conductrice de tram\n\nJe m'appelle Agata Kowalczyk, j'ai 38 ans et j'habite à Strasbourg depuis dix ans. Avant, j'étais secrétaire chez un avocat. Le travail était bien payé, mais je restais toute la journée assise devant un ordinateur. J'avais envie de bouger !\n\nL'année dernière, j'ai vu une annonce : la compagnie de transports cherchait des conducteurs de tram. J'ai écrit à la compagnie et, après un rendez-vous, j'ai suivi des cours pendant trois mois. C'était difficile : il faut connaître toutes les lignes, toutes les règles et savoir quoi faire en cas de problème.\n\nDepuis le lundi 5 octobre, je conduis seule sur la ligne C. Mes horaires changent chaque semaine. Une semaine, je commence à 5 h du matin et je finis à 13 h. La semaine suivante, je travaille de 14 h à 22 h. Ce n'est pas toujours facile pour ma famille, mais j'ai trois jours de repos tous les quinze jours.\n\nCe que j'aime le plus ? Voir la ville se réveiller tôt le matin et parler avec les voyageurs au terminus. Certains me disent bonjour tous les jours maintenant !\n\nLe seul problème : je ne peux pas boire beaucoup de café pendant le travail, parce qu'il n'y a pas de toilettes dans le tram !"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-medium-text-0008-1",
+				"stem": "Pourquoi Agata a-t-elle changé de travail ?",
+				"choices": [
+					"Elle avait envie de bouger.",
+					"Son travail était mal payé.",
+					"Elle voulait habiter à Strasbourg."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Agata sat all day at a computer: \"J'avais envie de bouger !\" Her old job was well paid, and she has lived in Strasbourg for ten years.",
+					"de": "Agata saß den ganzen Tag am Computer: „J'avais envie de bouger !“ Ihre alte Arbeit war gut bezahlt, und sie wohnt schon seit zehn Jahren in Straßburg."
+				}
+			},
+			{
+				"id": "a2-medium-text-0008-2",
+				"stem": "Avant de conduire seule, Agata…",
+				"choices": [
+					"a travaillé dix ans sur la ligne C.",
+					"a suivi des cours pendant trois mois.",
+					"a conduit un tram pendant un an."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"J'ai suivi des cours pendant trois mois.\" She has driven alone on line C only since 5 October.",
+					"de": "„J'ai suivi des cours pendant trois mois.“ Allein auf der Linie C fährt sie erst seit dem 5. Oktober."
+				}
+			},
+			{
+				"id": "a2-medium-text-0008-3",
+				"stem": "Quand Agata commence à 5 h du matin, elle finit…",
+				"choices": [
+					"à 13 h.",
+					"à 14 h.",
+					"à 22 h."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Je commence à 5 h du matin et je finis à 13 h.\" 14 h to 22 h is the other week.",
+					"de": "„Je commence à 5 h du matin et je finis à 13 h.“ Von 14 bis 22 Uhr arbeitet sie in der anderen Woche."
+				}
+			},
+			{
+				"id": "a2-medium-text-0008-4",
+				"stem": "Qu'est-ce qu'Agata aime le plus dans son travail ?",
+				"choices": [
+					"Conduire seule sur la ligne C.",
+					"Ses trois jours de repos tous les quinze jours.",
+					"Parler avec les voyageurs."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Ce que j'aime le plus ? Voir la ville se réveiller tôt le matin et parler avec les voyageurs au terminus.\" She does drive alone on line C and has three days off, but she does not say she likes that most.",
+					"de": "„Ce que j'aime le plus ? Voir la ville se réveiller tôt le matin et parler avec les voyageurs au terminus.“ Sie fährt zwar allein auf der Linie C und hat drei freie Tage, aber das mag sie nicht am meisten."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-medium-text-0009",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Club photo « Déclic » – La Rochelle\nNouvelles de février 2026\n\nBonjour à toutes et à tous,\n\nNotre exposition de l'année a lieu à la médiathèque du centre-ville, du samedi 7 au samedi 28 mars. Chaque membre peut montrer trois photos au maximum. Le thème de cette année est « L'eau » : la mer, la pluie, une rivière, un verre d'eau… Vous choisissez !\n\nApportez vos photos imprimées, en format 30 × 40 cm, au local du club avant le samedi 21 février. Écrivez votre nom et le titre de la photo derrière. Attention : nous n'acceptons pas les photos dans un cadre, parce que la médiathèque nous prête les siens.\n\nLe vernissage, c'est-à-dire la soirée d'ouverture, est le vendredi 6 mars à 18 h 30. Les familles et les amis sont les bienvenus. Le public va voter pour sa photo préférée, et le gagnant reçoit un bon de 50 euros dans un magasin de photo.\n\nNous avons aussi une nouvelle : à partir de mars, Hoài Trần propose un atelier pour les débutants, le mercredi soir. Elle va expliquer comment bien utiliser son téléphone pour faire de belles photos. L'atelier est gratuit pour les membres.\n\nÀ bientôt,\nLe bureau du club"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-medium-text-0009-1",
+				"stem": "Combien de photos un membre peut-il montrer ?",
+				"choices": [
+					"Une seule.",
+					"Trois au maximum.",
+					"Trente au maximum."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Chaque membre peut montrer trois photos au maximum.\" 30 is part of the photo size (30 × 40 cm).",
+					"de": "„Chaque membre peut montrer trois photos au maximum.“ 30 gehört zur Größe der Fotos (30 × 40 cm)."
+				}
+			},
+			{
+				"id": "a2-medium-text-0009-2",
+				"stem": "Les photos doivent arriver au club…",
+				"choices": [
+					"dans un cadre, avant le 21 février.",
+					"sans cadre, avant le 7 mars.",
+					"sans cadre, avant le 21 février."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Bring the photos \"avant le samedi 21 février\", and \"nous n'acceptons pas les photos dans un cadre\". 7 March is the start of the exhibition.",
+					"de": "Die Fotos kommen „avant le samedi 21 février“, und „nous n'acceptons pas les photos dans un cadre“. Am 7. März beginnt die Ausstellung."
+				}
+			},
+			{
+				"id": "a2-medium-text-0009-3",
+				"stem": "Le vendredi 6 mars, …",
+				"choices": [
+					"l'atelier de Hoài Trần commence.",
+					"il y a une fête pour ouvrir l'exposition.",
+					"les membres apportent leurs photos."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "On 6 March there is \"le vernissage, c'est-à-dire la soirée d'ouverture\", the opening evening. The photos come before 21 February.",
+					"de": "Am 6. März ist „le vernissage, c'est-à-dire la soirée d'ouverture“, also der Eröffnungsabend. Die Fotos kommen vor dem 21. Februar."
+				}
+			},
+			{
+				"id": "a2-medium-text-0009-4",
+				"stem": "Dans l'atelier de Hoài Trần, on apprend à…",
+				"choices": [
+					"prendre de belles photos avec un téléphone.",
+					"imprimer des photos en grand format pour l'exposition.",
+					"choisir un cadre pour ses photos."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Hoài \"va expliquer comment bien utiliser son téléphone pour faire de belles photos\".",
+					"de": "Hoài „va expliquer comment bien utiliser son téléphone pour faire de belles photos“."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-medium-text-0010",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Clinique vétérinaire du Moulin – Limoges\nLettre d'information – juin 2026\n\nChers clients,\n\nL'été arrive, et avec lui quelques changements à la clinique.\n\nDu lundi 6 juillet au samedi 29 août, nous sommes ouverts du lundi au vendredi de 8 h à 19 h, et le samedi matin seulement, de 9 h à 12 h. Le docteur Roussel part en vacances en juillet, et le docteur Mendy en août. Pendant ce temps, une jeune vétérinaire, le docteur Audrey Pinto, travaille avec nous.\n\nVous partez en vacances avec votre animal ? Pensez à vérifier ses vaccins au moins six semaines avant le départ. Pour un voyage à l'étranger, votre chien ou votre chat a aussi besoin d'un passeport européen. Nous pouvons le faire à la clinique : il coûte 30 euros.\n\nAvec la chaleur, donnez toujours de l'eau fraîche à vos animaux et ne les laissez jamais dans une voiture au soleil, même pour cinq minutes.\n\nBonne nouvelle : vous pouvez maintenant prendre rendez-vous en ligne, sur notre site, vingt-quatre heures sur vingt-quatre. Vous pouvez toujours nous téléphoner pendant les heures d'ouverture.\n\nBel été à vous et à vos animaux !\nL'équipe de la clinique"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-medium-text-0010-1",
+				"stem": "Cet été, le samedi, la clinique est ouverte…",
+				"choices": [
+					"de 8 h à 19 h.",
+					"seulement l'après-midi.",
+					"seulement le matin."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "In summer the clinic is open \"le samedi matin seulement, de 9 h à 12 h\". 8 h to 19 h is Monday to Friday.",
+					"de": "Im Sommer ist die Klinik „le samedi matin seulement, de 9 h à 12 h“ offen. Von 8 bis 19 Uhr gilt für Montag bis Freitag."
+				}
+			},
+			{
+				"id": "a2-medium-text-0010-2",
+				"stem": "En août, quel vétérinaire est en vacances ?",
+				"choices": [
+					"Le docteur Roussel.",
+					"Le docteur Mendy.",
+					"Le docteur Pinto."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Le docteur Mendy\" goes on holiday \"en août\". Dr Roussel is away in July, and Dr Pinto works at the clinic during the summer.",
+					"de": "„Le docteur Mendy“ hat „en août“ Urlaub. Dr. Roussel ist im Juli weg, und Dr. Pinto arbeitet im Sommer in der Klinik."
+				}
+			},
+			{
+				"id": "a2-medium-text-0010-3",
+				"stem": "Avant un voyage, il faut vérifier les vaccins de l'animal…",
+				"choices": [
+					"au moins deux semaines avant le départ.",
+					"au moins six semaines avant le départ.",
+					"au moins deux mois avant le départ."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Pensez à vérifier ses vaccins au moins six semaines avant le départ.\" The text does not say two weeks or two months.",
+					"de": "„Pensez à vérifier ses vaccins au moins six semaines avant le départ.“ Von zwei Wochen oder zwei Monaten steht nichts im Text."
+				}
+			},
+			{
+				"id": "a2-medium-text-0010-4",
+				"stem": "Qu'est-ce qui est nouveau à la clinique ?",
+				"choices": [
+					"On peut téléphoner jour et nuit.",
+					"On peut prendre rendez-vous sur internet.",
+					"La clinique est maintenant ouverte le dimanche."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Bonne nouvelle : vous pouvez maintenant prendre rendez-vous en ligne\", day and night. The telephone works only during opening hours.",
+					"de": "„Bonne nouvelle : vous pouvez maintenant prendre rendez-vous en ligne“, Tag und Nacht. Das Telefon geht nur zu den Öffnungszeiten."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-medium-text-0011",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Avignon : les fruits de Rosa\n\nTous les mardis, jeudis et samedis matin, Rosa Carvalho installe son stand au marché des Halles. Depuis quinze ans, elle vend les fruits et les légumes de sa ferme, à vingt kilomètres de la ville.\n\nRosa a 47 ans. Elle est née à Porto, au Portugal, et elle est arrivée en France avec ses parents à l'âge de huit ans. « Mon père était agriculteur. Toute petite, je l'aidais déjà à la ferme », explique-t-elle. Après ses études, elle a travaillé cinq ans dans un bureau à Marseille. « Je n'étais pas heureuse. Je voulais être dehors. » Alors, en 2011, elle a repris la ferme de son père.\n\nSa journée commence très tôt : elle se lève à 4 h, charge son camion et arrive aux Halles à 6 h. Ses clients préférés sont les personnes âgées du quartier. « Elles viennent chaque semaine, on parle de tout. »\n\nSa spécialité ? Les tomates anciennes, de toutes les couleurs. Elle en a vingt sortes ! En été, elle propose aussi des melons et des abricots.\n\nLe dimanche, Rosa ne travaille pas. « C'est le jour de la famille. On mange ensemble et je dors un peu l'après-midi ! »"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-medium-text-0011-1",
+				"stem": "Rosa vend ses produits au marché…",
+				"choices": [
+					"trois matins par semaine.",
+					"tous les matins sauf le dimanche.",
+					"seulement le samedi matin."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "She comes \"tous les mardis, jeudis et samedis matin\": three mornings a week.",
+					"de": "Sie kommt „tous les mardis, jeudis et samedis matin“, also an drei Vormittagen pro Woche."
+				}
+			},
+			{
+				"id": "a2-medium-text-0011-2",
+				"stem": "Avant 2011, Rosa…",
+				"choices": [
+					"vendait des tomates à Porto.",
+					"avait une ferme près de Marseille.",
+					"travaillait dans un bureau."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Elle a travaillé cinq ans dans un bureau à Marseille\" before taking over her father's farm in 2011.",
+					"de": "„Elle a travaillé cinq ans dans un bureau à Marseille“, bevor sie 2011 den Hof ihres Vaters übernommen hat."
+				}
+			},
+			{
+				"id": "a2-medium-text-0011-3",
+				"stem": "À quelle heure Rosa arrive-t-elle au marché ?",
+				"choices": [
+					"À 4 h.",
+					"À 6 h.",
+					"À 8 h."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "She \"arrive aux Halles à 6 h\". At 4 h she gets up.",
+					"de": "Sie „arrive aux Halles à 6 h“. Um 4 Uhr steht sie auf."
+				}
+			},
+			{
+				"id": "a2-medium-text-0011-4",
+				"stem": "Quelle est la spécialité de Rosa ?",
+				"choices": [
+					"Les melons et les abricots toute l'année.",
+					"Les fruits du Portugal.",
+					"Les tomates de toutes les couleurs."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Sa spécialité ? Les tomates anciennes, de toutes les couleurs.\" Melons and apricots are only for the summer.",
+					"de": "„Sa spécialité ? Les tomates anciennes, de toutes les couleurs.“ Melonen und Aprikosen gibt es nur im Sommer."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-medium-text-0012",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Troupe de théâtre « Les Planches » – Nîmes\nNouvelles d'octobre 2026\n\nBonjour à tous,\n\nBienvenue aux sept nouveaux membres arrivés en septembre ! Notre troupe compte maintenant vingt-quatre comédiens, de 16 à 71 ans.\n\nCette année, nous préparons une comédie de Feydeau. La liste des rôles est sur le tableau, à l'entrée de la salle. Les répétitions ont lieu le mardi soir de 20 h à 22 h. En novembre, il y a aussi une répétition le dimanche après-midi, une fois par semaine.\n\nNous avons besoin d'aide pour les costumes et pour le décor. Vous savez coudre, peindre ou construire ? Parlez-en à Loïc Tanguy après la répétition. Pas besoin d'être comédien pour nous aider !\n\nLes spectacles ont lieu au théâtre de la ville le vendredi 11 et le samedi 12 décembre, à 20 h 30. Les billets coûtent 10 euros, et 5 euros pour les enfants. Chaque comédien reçoit deux places gratuites pour sa famille.\n\nAprès le spectacle du samedi, nous faisons une petite fête au café d'à côté, le Bistrot du Marché. Tout le monde est invité !\n\nEnfin, n'oubliez pas : l'inscription de 40 euros est à payer avant la fin du mois.\n\nÀ mardi !\nLe bureau"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-medium-text-0012-1",
+				"stem": "Combien de comédiens la troupe a-t-elle maintenant ?",
+				"choices": [
+					"Sept.",
+					"Vingt-quatre.",
+					"Seize."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Notre troupe compte maintenant vingt-quatre comédiens.\" Seven are the new members, and 16 is the age of the youngest.",
+					"de": "„Notre troupe compte maintenant vingt-quatre comédiens.“ Sieben sind die neuen Mitglieder, und 16 ist das Alter der Jüngsten."
+				}
+			},
+			{
+				"id": "a2-medium-text-0012-2",
+				"stem": "Où peut-on voir la liste des rôles ?",
+				"choices": [
+					"Sur le tableau, à l'entrée de la salle.",
+					"Au théâtre de la ville.",
+					"Au Bistrot du Marché, à côté du théâtre."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"La liste des rôles est sur le tableau, à l'entrée de la salle.\"",
+					"de": "„La liste des rôles est sur le tableau, à l'entrée de la salle.“"
+				}
+			},
+			{
+				"id": "a2-medium-text-0012-3",
+				"stem": "Loïc Tanguy cherche des personnes pour…",
+				"choices": [
+					"jouer dans la comédie.",
+					"faire les costumes et le décor.",
+					"vendre les billets du spectacle."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The troupe needs help \"pour les costumes et pour le décor\"; you don't need to be an actor: \"Pas besoin d'être comédien\".",
+					"de": "Die Gruppe braucht Hilfe „pour les costumes et pour le décor“; man muss nicht spielen: „Pas besoin d'être comédien“."
+				}
+			},
+			{
+				"id": "a2-medium-text-0012-4",
+				"stem": "Chaque comédien reçoit…",
+				"choices": [
+					"deux places à 5 euros.",
+					"une place à 10 euros.",
+					"deux places gratuites."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Chaque comédien reçoit deux places gratuites pour sa famille.\" 5 and 10 euros are the ticket prices for the public.",
+					"de": "„Chaque comédien reçoit deux places gratuites pour sa famille.“ 5 und 10 Euro sind die Preise für das Publikum."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-medium-text-0013",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Centre de loisirs Les Moussaillons – Saint-Malo\nLe lundi 8 juin 2026\n\nChers parents,\n\nCet été, le centre de loisirs est ouvert du lundi 6 juillet au vendredi 21 août, de 8 h à 18 h. Il accueille les enfants de 4 à 11 ans. Il est fermé le mardi 14 juillet.\n\nChaque mois a un thème. En juillet, les enfants découvrent la mer : pêche sur la plage, châteaux de sable et visite du port. En août, le thème est la nature, avec des balades en forêt et la construction de cabanes.\n\nLes plus grands, de 8 à 11 ans, peuvent aussi partir trois jours en camping à Cancale, du mercredi 22 au vendredi 24 juillet. Il y a vingt places. Ce séjour coûte 60 euros en plus.\n\nChaque jour, votre enfant a besoin d'un sac avec une casquette, de la crème solaire, une bouteille d'eau et des vêtements pour se changer. Le déjeuner et le goûter sont préparés au centre : vous n'avez rien à apporter. Si votre enfant ne mange pas de viande, écrivez-le sur la fiche d'inscription.\n\nLes inscriptions sont ouvertes à partir du lundi 15 juin, à l'accueil de la mairie ou sur internet.\n\nÀ bientôt,\nBérénice Lozac'h, directrice du centre"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-medium-text-0013-1",
+				"stem": "Le centre de loisirs est fermé…",
+				"choices": [
+					"le mardi 14 juillet.",
+					"le lundi 6 juillet.",
+					"le vendredi 21 août."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Il est fermé le mardi 14 juillet.\" 6 July is the first day and 21 August the last day the centre is open.",
+					"de": "„Il est fermé le mardi 14 juillet.“ Der 6. Juli ist der erste und der 21. August der letzte Tag, an dem das Zentrum offen ist."
+				}
+			},
+			{
+				"id": "a2-medium-text-0013-2",
+				"stem": "En août, les enfants…",
+				"choices": [
+					"visitent le port.",
+					"partent en camping à Cancale.",
+					"font des promenades en forêt."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "In August \"le thème est la nature, avec des balades en forêt\". The port is part of July, and the camping trip is in July too.",
+					"de": "Im August „le thème est la nature, avec des balades en forêt“. Der Hafen gehört zum Juli, und das Camping ist auch im Juli."
+				}
+			},
+			{
+				"id": "a2-medium-text-0013-3",
+				"stem": "Qui peut partir en camping ?",
+				"choices": [
+					"Les enfants de 8 à 11 ans.",
+					"Tous les enfants de 4 à 11 ans.",
+					"Vingt enfants de 4 à 8 ans."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Only \"les plus grands, de 8 à 11 ans\" can go camping. The centre itself is for children from 4 to 11.",
+					"de": "Nur „les plus grands, de 8 à 11 ans“ dürfen zum Camping. Das Zentrum selbst ist für Kinder von 4 bis 11."
+				}
+			},
+			{
+				"id": "a2-medium-text-0013-4",
+				"stem": "Pour le déjeuner, les parents…",
+				"choices": [
+					"donnent un sac avec le repas.",
+					"n'ont rien à préparer.",
+					"paient 60 euros en plus."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Le déjeuner et le goûter sont préparés au centre : vous n'avez rien à apporter.\" The 60 euros are for the camping trip.",
+					"de": "„Le déjeuner et le goûter sont préparés au centre : vous n'avez rien à apporter.“ Die 60 Euro sind für das Camping."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-medium-text-0014",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "École de danse Pas à Pas – Reims\nNouvelles de janvier 2026\n\nBonjour à tous et bonne année !\n\nLes cours recommencent le lundi 5 janvier. Voici les nouveautés.\n\nNotre professeure de salsa, Inès Barros, attend un bébé et elle s'arrête jusqu'en septembre. Pendant ce temps, c'est Malick Sow qui donne ses cours, aux mêmes jours et aux mêmes heures. Malick danse depuis vingt ans et il a déjà travaillé chez nous l'été dernier.\n\nNous ouvrons aussi un nouveau cours de danse pour les personnes de plus de 60 ans, le jeudi de 10 h à 11 h. Ce cours est calme et facile : pas besoin d'avoir déjà dansé ! Le premier cours est gratuit pour essayer.\n\nAttention : à cause de travaux dans la grande salle, les cours du samedi matin ont lieu dans la petite salle, au premier étage, pendant tout le mois de janvier. Il y a donc moins de place : arrivez à l'heure !\n\nNotre spectacle de fin d'année est le dimanche 14 juin à la salle des fêtes. Les élèves qui veulent danser dans le spectacle doivent le dire à leur professeur avant le samedi 31 janvier.\n\nDansez bien !\nL'équipe de Pas à Pas"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-medium-text-0014-1",
+				"stem": "Jusqu'en septembre, les cours de salsa…",
+				"choices": [
+					"sont arrêtés.",
+					"ont lieu le jeudi à 10 h.",
+					"sont donnés par Malick Sow."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "While Inès is away, \"c'est Malick Sow qui donne ses cours, aux mêmes jours et aux mêmes heures\". The lessons go on; Thursday 10 h is the new class for over-60s.",
+					"de": "Solange Inès weg ist, „c'est Malick Sow qui donne ses cours, aux mêmes jours et aux mêmes heures“. Der Unterricht geht weiter; Donnerstag um 10 Uhr ist der neue Kurs für Menschen über 60."
+				}
+			},
+			{
+				"id": "a2-medium-text-0014-2",
+				"stem": "Le nouveau cours du jeudi est pour…",
+				"choices": [
+					"les personnes de plus de 60 ans.",
+					"les élèves qui ont déjà dansé.",
+					"les élèves qui dansent la salsa."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The new class is \"pour les personnes de plus de 60 ans\", and \"pas besoin d'avoir déjà dansé\".",
+					"de": "Der neue Kurs ist „pour les personnes de plus de 60 ans“, und „pas besoin d'avoir déjà dansé“."
+				}
+			},
+			{
+				"id": "a2-medium-text-0014-3",
+				"stem": "En janvier, les cours du samedi matin…",
+				"choices": [
+					"sont gratuits pour essayer.",
+					"ont lieu dans une autre salle.",
+					"commencent plus tard."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Because of building work, they take place \"dans la petite salle, au premier étage\" instead of the big room. Only the first over-60s class is free.",
+					"de": "Wegen Bauarbeiten finden sie „dans la petite salle, au premier étage“ und nicht im großen Saal statt. Kostenlos ist nur die erste Stunde des Kurses für über 60-Jährige."
+				}
+			},
+			{
+				"id": "a2-medium-text-0014-4",
+				"stem": "Pour danser dans le spectacle, il faut…",
+				"choices": [
+					"acheter un billet avant le 14 juin.",
+					"le dire à Malick Sow avant le 5 janvier.",
+					"le dire au professeur avant le 31 janvier."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Students who want to dance \"doivent le dire à leur professeur avant le samedi 31 janvier\". 14 June is the date of the show.",
+					"de": "Die Schülerinnen und Schüler, die tanzen wollen, „doivent le dire à leur professeur avant le samedi 31 janvier“. Der 14. Juni ist der Tag der Aufführung."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-medium-text-0015",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Service des étudiants internationaux\nUniversité de Grenoble\nLe mercredi 19 août 2026\n\nChère étudiante, cher étudiant,\n\nVous allez bientôt commencer vos études chez nous. Bienvenue à Grenoble !\n\nNotre journée d'accueil a lieu le jeudi 3 septembre, de 9 h à 16 h. Le matin, nous présentons l'université, les cours et la bibliothèque. Ensuite, nous vous offrons le déjeuner. L'après-midi, des étudiants grenoblois vous font visiter le campus et vous montrent comment prendre le tram pour aller en ville.\n\nPendant cette journée, vous allez aussi recevoir votre carte d'étudiant. Pour cela, apportez votre passeport ou votre carte d'identité et une photo. Avec cette carte, vous mangez au restaurant universitaire pour 3,30 euros et vous empruntez des livres gratuitement.\n\nVous cherchez encore un logement ? Venez nous voir dès votre arrivée : nous avons une liste de chambres chez des habitants. Elles sont souvent moins chères qu'en résidence.\n\nVous voulez mieux parler français ? Des cours gratuits ont lieu le lundi et le mercredi, de 18 h à 19 h 30, à partir du 14 septembre.\n\nNotre bureau est ouvert du lundi au vendredi, de 9 h à 17 h.\n\nÀ très bientôt !\nAurélie Fontaine"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-medium-text-0015-1",
+				"stem": "Le matin de la journée d'accueil, …",
+				"choices": [
+					"on présente l'université et les cours.",
+					"on visite le campus avec des étudiants.",
+					"on apprend à prendre le tram."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Le matin, nous présentons l'université, les cours et la bibliothèque.\" The campus visit and the tram come in the afternoon.",
+					"de": "„Le matin, nous présentons l'université, les cours et la bibliothèque.“ Die Campusführung und die Tram kommen am Nachmittag."
+				}
+			},
+			{
+				"id": "a2-medium-text-0015-2",
+				"stem": "Pour avoir sa carte d'étudiant, il faut apporter…",
+				"choices": [
+					"une photo et 3,30 euros.",
+					"une photo et un livre de la bibliothèque.",
+					"une photo et une pièce d'identité."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Apportez votre passeport ou votre carte d'identité et une photo.\" 3.30 euros is the price of a meal with the card.",
+					"de": "„Apportez votre passeport ou votre carte d'identité et une photo.“ 3,30 Euro kostet ein Essen mit der Karte."
+				}
+			},
+			{
+				"id": "a2-medium-text-0015-3",
+				"stem": "Aux étudiants qui n'ont pas de logement, le service propose…",
+				"choices": [
+					"des chambres chez des habitants.",
+					"des chambres en résidence moins chères.",
+					"une chambre gratuite pendant une semaine."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The office has \"une liste de chambres chez des habitants\", which are often cheaper than a room in a student residence.",
+					"de": "Das Büro hat „une liste de chambres chez des habitants“; sie sind oft billiger als ein Zimmer im Wohnheim."
+				}
+			},
+			{
+				"id": "a2-medium-text-0015-4",
+				"stem": "Les cours de français…",
+				"choices": [
+					"ont lieu tous les jours de 9 h à 17 h.",
+					"commencent le 14 septembre.",
+					"coûtent 3,30 euros."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The free French classes start \"à partir du 14 septembre\", on Mondays and Wednesdays. 9 h to 17 h are the office hours.",
+					"de": "Die kostenlosen Französischkurse beginnen „à partir du 14 septembre“, montags und mittwochs. Von 9 bis 17 Uhr ist das Büro offen."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-medium-text-0016",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Un week-end en Alsace avant Noël\n\nSalut tout le monde ! C'est Sofiane. Du samedi 5 au dimanche 6 décembre, je suis allé en Alsace avec mes deux sœurs, Yasmine et Leïla. Nous voulions voir les marchés de Noël.\n\nNous sommes partis de Paris en TGV à 7 h 30 et nous sommes arrivés à Strasbourg vers 9 h 30. Le samedi, nous avons visité le grand marché, devant la cathédrale. Il y avait beaucoup de monde, presque trop ! Nous avons bu du vin chaud et acheté des bredele, de petits gâteaux de Noël. Leïla a trouvé un joli bonnet rouge pour 15 euros.\n\nLe soir, nous avons dormi dans une auberge de jeunesse près de la gare. La chambre pour trois personnes coûtait 90 euros, avec le petit-déjeuner.\n\nLe dimanche, nous avons pris un train régional pour Colmar, à trente minutes de Strasbourg. J'ai préféré Colmar : la ville est plus petite, plus calme, et les vieilles maisons de toutes les couleurs sont magnifiques. Il faisait très froid, moins deux degrés, mais il y avait du soleil.\n\nNous sommes rentrés à Paris le dimanche soir, fatigués mais contents. Mon conseil : prenez des gants et de bonnes chaussures, parce qu'on marche beaucoup et qu'il fait froid !"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-medium-text-0016-1",
+				"stem": "Sofiane est allé en Alsace avec…",
+				"choices": [
+					"deux amis de Paris.",
+					"sa sœur Yasmine seulement.",
+					"ses deux sœurs."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "He went \"avec mes deux sœurs, Yasmine et Leïla\", so with both sisters.",
+					"de": "Er ist „avec mes deux sœurs, Yasmine et Leïla“ gefahren, also mit beiden Schwestern."
+				}
+			},
+			{
+				"id": "a2-medium-text-0016-2",
+				"stem": "Qu'est-ce qui a coûté 15 euros ?",
+				"choices": [
+					"Un bonnet rouge.",
+					"Un verre de vin chaud.",
+					"Une boîte de petits gâteaux."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Leïla a trouvé un joli bonnet rouge pour 15 euros.\" The text gives no price for the mulled wine or the biscuits.",
+					"de": "„Leïla a trouvé un joli bonnet rouge pour 15 euros.“ Für den Glühwein und die Plätzchen nennt der Text keinen Preis."
+				}
+			},
+			{
+				"id": "a2-medium-text-0016-3",
+				"stem": "La nuit à l'auberge de jeunesse a coûté…",
+				"choices": [
+					"90 euros par personne.",
+					"30 euros sans le petit-déjeuner.",
+					"90 euros pour les trois."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"La chambre pour trois personnes coûtait 90 euros, avec le petit-déjeuner\": 90 euros for all three together.",
+					"de": "„La chambre pour trois personnes coûtait 90 euros, avec le petit-déjeuner“: 90 Euro für alle drei zusammen."
+				}
+			},
+			{
+				"id": "a2-medium-text-0016-4",
+				"stem": "Pourquoi Sofiane a-t-il préféré Colmar ?",
+				"choices": [
+					"Il faisait moins froid qu'à Strasbourg.",
+					"La ville est plus petite et plus calme.",
+					"Il y avait plus de monde au marché."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"J'ai préféré Colmar : la ville est plus petite, plus calme\". It was very cold there (minus two degrees), and the crowd was in Strasbourg.",
+					"de": "„J'ai préféré Colmar : la ville est plus petite, plus calme“. Dort war es sehr kalt (minus zwei Grad), und das Gedränge war in Straßburg."
+				}
+			}
+		]
+	}
+]

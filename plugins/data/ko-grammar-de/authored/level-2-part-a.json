@@ -169,7 +169,7 @@
       "focus": "먹을",
       "distractors": [
        "먹ㄹ",
-       "먹는"
+       "먹어"
       ],
       "noOrder": true,
       "contrast": false,
@@ -372,7 +372,7 @@
      "= 안 + Verb: 안 먹어요"
     ],
     "body": [
-     "-지 않다 hängt an jeden Stamm und wird wie 않다 konjugiert (않아요, 않았어요, 않습니다): 저는 커피를 마시지 않아요 (ich trinke keinen Kaffee), 그 영화는 재미있지 않았어요 (der Film war nicht interessant). Es sagt dasselbe wie die kurze Verneinung mit 안, ist aber häufiger in Schrift, in förmlicher Rede und bei langen Verben und Adjektiven, wo 안 in der Mitte ungeschickt klänge: 깨끗하지 않아요.",
+     "-지 않다 hängt an jeden Stamm und wird wie 않다 konjugiert (않아요, 않았어요, 않습니다): 저는 커피를 마시지 않아요 (ich trinke keinen Kaffee), 그 영화는 재미있지 않았어요 (der Film war nicht interessant). Es sagt dasselbe wie die kurze Verneinung mit 안, ist aber häufiger in Schrift, in förmlicher Rede und bei langen Verben und Adjektiven. Bei Nomen + 하다-Verben steht 안 in der kurzen Form in der Mitte: 공부하지 않아요 = 공부 안 해요.",
      "Die Aussprache ist gespannt: 먹지 않아요 (gesprochen 먹찌 아나요). In Fragen bittet -지 않아요? um Zustimmung wie „nicht wahr?“: 이거 좀 비싸지 않아요? (Ist das nicht ein bisschen teuer?). Für „nicht können“ heißt die lange Form -지 못하다 (nächste Lektion), für „bitte nicht“ -지 마세요."
     ],
     "examples": [
@@ -1383,7 +1383,7 @@
      "이다: 학생이지만, 친구지만; feste Wendung: 죄송하지만"
     ],
     "body": [
-     "-지만 hängt an jeden Stamm und stellt zwei Satzteile gegenüber: 한국어는 어렵지만 재미있어요 (Koreanisch ist schwer, aber es macht Spaß), 그 식당은 비싸지만 맛있어요 (das Restaurant ist teuer, aber gut). Der erste Teil darf in der Vergangenheit stehen: 열심히 공부했지만 시험을 못 봤어요 (ich habe fleißig gelernt, aber die Prüfung lief schlecht). Nach einem Stamm auf Konsonant außer ㄹ wird es gespannt gesprochen: 작지만 (gesprochen 작찌만).",
+     "-지만 hängt an jeden Stamm und stellt zwei Satzteile gegenüber: 한국어는 어렵지만 재미있어요 (Koreanisch ist schwer, aber es macht Spaß), 그 식당은 비싸지만 맛있어요 (das Restaurant ist teuer, aber gut). Der erste Teil darf in der Vergangenheit stehen: 열심히 공부했지만 시험을 못 봤어요 (ich habe fleißig gelernt, aber die Prüfung lief schlecht). Nach einem Stamm auf Konsonant außer ㄹ wird es gespannt gesprochen: 작지만 (gesprochen 작찌만); nach ㅎ wird es stattdessen behaucht: 좋지만 (gesprochen 조치만).",
      "죄송하지만 und 실례지만 sind höfliche Einleitungen, „Entschuldigung, aber“: 실례지만 성함이 어떻게 되세요? (Entschuldigen Sie, wie ist Ihr Name?). Am Satzanfang heißen 하지만 oder 그렇지만 „aber“: 맛있어요. 하지만 너무 비싸요."
     ],
     "examples": [

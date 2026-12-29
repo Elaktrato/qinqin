@@ -88,7 +88,7 @@ A session that must do one thing first (choose a new password an administrator a
 
 ## Switched-off features
 
-A page of a feature you switched off (Decks, Reader, Stats …) says "You switched this off for yourself" with a link to Settings → Parts of the app. Nothing was deleted. With Stats off, that is every page under `/stats`, and the links into Stats from elsewhere (the **This week** widget's **See the week**, the milestone card's **See all milestones**, the Reader's **What is the score?**, the mastery-map link in Advanced study settings) are gone.
+A page of a feature you switched off (Decks, Reader, Stats …) says "It is switched off for you" with a link to Settings → Parts of the app. Nothing was deleted. With Stats off, that is every page under `/stats`, and the links into Stats from elsewhere (the **This week** widget's **See the week**, the milestone card's **See all milestones**, the Reader's **What is the score?**, the mastery-map link in Advanced study settings) are gone.
 
 ## Keyboard and screen readers
 

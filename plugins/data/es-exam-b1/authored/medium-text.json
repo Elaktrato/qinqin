@@ -1,0 +1,1122 @@
+[
+	{
+		"id": "b1-medium-text-0001",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Club de Fotografía Objetivo Pirineo (Huesca) – Boletín de enero\n\nQueridos socios:\n\n¡Feliz año a todos! Antes de nada, queremos daros las gracias: la exposición de diciembre en la Casa de Cultura fue un éxito y la visitaron casi novecientas personas.\n\nAhora, las novedades. Como sabéis, la sala de la calle Coso Alto está cerrada por obras hasta el verano, así que desde febrero nos reuniremos los jueves a las siete y media en el Centro Cívico Santiago. Además, allí tendremos un proyector, algo que llevábamos años pidiendo.\n\nTambién empieza el concurso anual. Este año el tema es «El agua» y solo se aceptarán fotos en blanco y negro. Cada socio puede presentar tres como máximo, hasta el viernes 27 de febrero. El premio para quien gane será un curso de fin de semana con la fotógrafa Itziar Goñi, que ha trabajado muchos años para revistas de viajes.\n\nPor otra parte, la cuota anual sube de 30 a 35 euros. Sabemos que no es una buena noticia, pero el proyector nuevo ha sido caro y queremos seguir organizando actividades.\n\nPor último, ya podéis apuntaros a la excursión de primavera. Será el sábado 18 de abril en Alquézar, donde haremos fotos del pueblo y del río. El autobús saldrá a las siete y media de la mañana desde la plaza de Navarra y costará 12 euros para los socios. Para reservar plaza, escribid a Joaquín Lasierra antes del viernes 10 de abril.\n\n¡Nos vemos el jueves!\nLa junta del club"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-medium-text-0001-1",
+				"stem": "¿Por qué cambia el lugar de las reuniones?",
+				"choices": [
+					"Porque están haciendo obras en la sala de siempre.",
+					"Porque necesitaban una sala con proyector.",
+					"Porque los socios prefieren reunirse los jueves."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The old room \"está cerrada por obras\", \"así que\" they move; the projector is only an extra (\"Además\").",
+					"de": "Der alte Raum „está cerrada por obras“, deshalb („así que“) ziehen sie um; der Beamer ist nur ein zusätzlicher Vorteil („Además“)."
+				}
+			},
+			{
+				"id": "b1-medium-text-0001-2",
+				"stem": "En el concurso de este año, cada socio puede…",
+				"choices": [
+					"presentar tres fotos en color sobre el agua.",
+					"enviar sus fotos hasta finales de marzo.",
+					"presentar hasta tres fotos en blanco y negro."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The text says \"solo se aceptarán fotos en blanco y negro\" and \"tres como máximo\"; the deadline is 27 February, not March.",
+					"de": "Im Text steht „solo se aceptarán fotos en blanco y negro“ und „tres como máximo“; Einsendeschluss ist der 27. Februar, nicht März."
+				}
+			},
+			{
+				"id": "b1-medium-text-0001-3",
+				"stem": "¿Qué recibirá la persona que gane el concurso?",
+				"choices": [
+					"Una exposición en la Casa de Cultura.",
+					"Un curso con una fotógrafa profesional.",
+					"Un viaje gratis a Alquézar."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The prize is \"un curso de fin de semana con la fotógrafa Itziar Goñi\"; the exhibition was last December.",
+					"de": "Der Preis ist „un curso de fin de semana con la fotógrafa Itziar Goñi“; die Ausstellung war im letzten Dezember."
+				}
+			},
+			{
+				"id": "b1-medium-text-0001-4",
+				"stem": "Para ir a la excursión, los socios tienen que…",
+				"choices": [
+					"escribir a Joaquín antes del 10 de abril.",
+					"pagar 35 euros antes de febrero.",
+					"estar en la plaza de Navarra a las siete."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "To book a seat they must \"escribid a Joaquín Lasierra antes del viernes 10 de abril\"; 35 euros is the yearly fee and the bus leaves at half past seven.",
+					"de": "Um einen Platz zu reservieren, sollen sie „escribid a Joaquín Lasierra antes del viernes 10 de abril“; 35 Euro ist der Jahresbeitrag, und der Bus fährt um halb acht."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-medium-text-0002",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "CEIP Les Ablanes – Gijón\nGijón, 2 de marzo de 2026\n\nQueridas familias:\n\nOs escribimos para contaros un proyecto que nos hace mucha ilusión. Gracias a una ayuda del Ayuntamiento, este curso vamos a tener una biblioteca nueva. Estará en la antigua sala de música, en la planta baja, enfrente del gimnasio. Ahora solo guardamos allí sillas viejas.\n\nLos alumnos de tercero y cuarto se encargarán de organizarla con sus tutores: pondrán etiquetas a los libros, prepararán los carnés y harán turnos para prestar libros en el recreo. Los libros que tengamos repetidos no se quedarán en la biblioteca: en junio, los niños los venderán en un mercadillo a un euro, y con ese dinero compraremos libros nuevos para el curso siguiente.\n\nPara empezar, necesitamos vuestra ayuda. El sábado 21 de marzo, de diez a una, montaremos las estanterías y pintaremos las paredes. El colegio pone las estanterías y la pintura; vosotros solo tenéis que traer una brocha y ropa vieja.\n\nEn verano la biblioteca estará cerrada, pero en julio cada familia podrá llevarse a casa hasta cinco libros para todo el verano. Para eso hay que escribir el nombre en la lista que hay en secretaría.\n\nPor último, si podéis ayudar algunos martes por la tarde a forrar libros, avisad, por favor, a Marta Fernández, tutora de 4.º B, que coordina el proyecto.\n\nUn saludo muy cordial,\nEl equipo directivo"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-medium-text-0002-1",
+				"stem": "¿Dónde estará la biblioteca?",
+				"choices": [
+					"Dentro del gimnasio del colegio.",
+					"En la antigua sala de música.",
+					"En un edificio del Ayuntamiento."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The library will be \"en la antigua sala de música\", opposite the gym; the town hall only gives money.",
+					"de": "Die Bibliothek kommt „en la antigua sala de música“, gegenüber der Turnhalle; die Stadt gibt nur Geld dafür."
+				}
+			},
+			{
+				"id": "b1-medium-text-0002-2",
+				"stem": "¿Qué harán con los libros repetidos?",
+				"choices": [
+					"Los prestarán a los alumnos en el recreo.",
+					"Las familias se los llevarán a casa en julio.",
+					"Los venderán en un mercadillo en junio."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The repeated books \"no se quedarán en la biblioteca\": the children sell them at a market in June. In July families borrow books, they do not keep the repeated ones.",
+					"de": "Die doppelten Bücher „no se quedarán en la biblioteca“: Die Kinder verkaufen sie im Juni auf einem Flohmarkt. Im Juli leihen die Familien nur Bücher aus."
+				}
+			},
+			{
+				"id": "b1-medium-text-0002-3",
+				"stem": "¿Qué tienen que llevar las familias el sábado 21 de marzo?",
+				"choices": [
+					"Una brocha y ropa vieja.",
+					"Pintura para las paredes.",
+					"Estanterías de madera."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Families only have to bring \"una brocha y ropa vieja\"; the school provides the shelves and the paint.",
+					"de": "Die Familien müssen nur „una brocha y ropa vieja“ mitbringen; Regale und Farbe stellt die Schule."
+				}
+			},
+			{
+				"id": "b1-medium-text-0002-4",
+				"stem": "Las familias deben hablar con Marta Fernández…",
+				"choices": [
+					"si quieren llevarse libros en julio.",
+					"si pueden ayudar a forrar libros.",
+					"si no pueden venir el sábado."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Marta must be told if you can help \"a forrar libros\"; for the books in July, families write their name on the list in the office.",
+					"de": "Marta soll man Bescheid sagen, wenn man „a forrar libros“ helfen kann; für die Bücher im Juli trägt man sich im Sekretariat in die Liste ein."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-medium-text-0003",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Málaga, 20 de abril de 2026\n\nEstimado Darius:\n\nEspero que esté bien y que siga a gusto en el piso. Le escribo por varios asuntos.\n\nPrimero, el alquiler. Como dice el contrato, cada mes de mayo el precio se actualiza. Este año sube 25 euros, así que desde mayo pagará 745 euros en lugar de 720. El resto de condiciones no cambia.\n\nSegundo, la cocina. Usted me comentó que el horno no calienta bien y que la placa tarda mucho. Tiene razón: son muy antiguos y he decidido cambiar los dos. Un técnico de Electro Guadalmedina vendrá el miércoles 13 de mayo entre las nueve y las once. Si usted trabaja ese día, no se preocupe: yo misma puedo ir con mis llaves y esperar al técnico. No hace falta dejarle las llaves a la vecina, como la otra vez. Contésteme por WhatsApp, por favor, para saber qué prefiere.\n\nTercero, un aviso de la comunidad de vecinos: el jueves 14 de mayo, de ocho a doce de la mañana, no habrá agua en el edificio porque van a revisar las tuberías del sótano.\n\nPor último, en junio pasaré unos días en Málaga y, si le parece bien, me gustaría ver la humedad del balcón de la que me habló en invierno. Así podré decidir si hay que llamar a un pintor o a alguien más.\n\nMuchas gracias por cuidar tan bien la casa.\n\nUn saludo cordial,\nEncarnación Ruiz"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-medium-text-0003-1",
+				"stem": "Según la carta, el precio del alquiler…",
+				"choices": [
+					"sube porque van a cambiar el horno.",
+					"no cambia hasta el mes de junio.",
+					"sube porque así lo dice el contrato."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Como dice el contrato, cada mes de mayo el precio se actualiza\": the rise comes from the contract, not from the new oven.",
+					"de": "„Como dice el contrato, cada mes de mayo el precio se actualiza“: Die Erhöhung steht im Vertrag und hat nichts mit dem neuen Ofen zu tun."
+				}
+			},
+			{
+				"id": "b1-medium-text-0003-2",
+				"stem": "¿Qué pasará el miércoles 13 de mayo?",
+				"choices": [
+					"Un técnico cambiará el horno y la placa.",
+					"No habrá agua en el edificio.",
+					"La dueña verá la humedad del balcón."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "On Wednesday 13 May \"un técnico ... vendrá\" to replace both appliances; the water is cut on Thursday 14 and the balcony visit is in June.",
+					"de": "Am Mittwoch, dem 13. Mai, „un técnico ... vendrá“, um beide Geräte zu ersetzen; das Wasser fehlt am Donnerstag, dem 14., und den Balkon sieht sie sich im Juni an."
+				}
+			},
+			{
+				"id": "b1-medium-text-0003-3",
+				"stem": "Si Darius trabaja ese día…",
+				"choices": [
+					"tiene que dejar las llaves a la vecina.",
+					"la dueña puede abrir con sus llaves.",
+					"el técnico vendrá otro día."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Encarnación writes \"yo misma puedo ir con mis llaves\" and says it is not necessary to leave the keys with the neighbour.",
+					"de": "Encarnación schreibt „yo misma puedo ir con mis llaves“ und sagt, dass er die Schlüssel nicht bei der Nachbarin lassen muss."
+				}
+			},
+			{
+				"id": "b1-medium-text-0003-4",
+				"stem": "¿Para qué quiere ir Encarnación al piso en junio?",
+				"choices": [
+					"Para firmar un contrato nuevo.",
+					"Para hablar con los vecinos de las tuberías.",
+					"Para ver el problema de humedad del balcón."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "She wants \"ver la humedad del balcón\" to decide whether to call a painter.",
+					"de": "Sie möchte „ver la humedad del balcón“, um zu entscheiden, ob sie einen Maler ruft."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-medium-text-0004",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Asunto: Horario de verano y otras novedades\n\nHola a todos:\n\nComo cada año, llega la jornada de verano. Del lunes 15 de junio al viernes 11 de septiembre, el horario en la oficina y en el almacén será de ocho de la mañana a tres de la tarde, de lunes a viernes. Ya no habrá turno de tarde durante esas semanas.\n\nEste año probaremos algo nuevo: los viernes de julio y agosto, la mitad de cada equipo podrá trabajar desde casa, por turnos. Cada responsable preparará el calendario de su equipo y os lo enviará antes del 1 de julio. Recordad que el almacén necesita siempre a un mínimo de cuatro personas.\n\nAdemás, el comedor estará cerrado todo el mes de agosto, porque lo van a reformar. En septiembre tendremos mesas nuevas y un microondas más.\n\nMuchos nos habéis pedido formación en idiomas. Por eso, en octubre empezarán cursos de inglés gratuitos para toda la plantilla, dos tardes por semana, después del trabajo. Si os interesa, escribid a Nerea Etxeberria, de Recursos Humanos, antes del 30 de junio. Las plazas son limitadas.\n\nPor último, un cambio en el aparcamiento: desde el 1 de julio, las motos tendrán que aparcar en la zona C, junto a la entrada de camiones, para dejar más sitio a los coches. Las bicicletas seguirán en el mismo lugar, al lado de la puerta principal.\n\nGracias a todos y buen verano.\n\nIñaki Arrieta\nDirector de Logística Bidasoa (Irun)"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-medium-text-0004-1",
+				"stem": "Durante la jornada de verano, el trabajo…",
+				"choices": [
+					"termina a las tres solo los viernes.",
+					"empieza el 1 de julio para todos.",
+					"empieza a las ocho y termina a las tres."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "From 15 June the hours are \"de ocho de la mañana a tres de la tarde, de lunes a viernes\", not only on Fridays.",
+					"de": "Ab dem 15. Juni gilt „de ocho de la mañana a tres de la tarde, de lunes a viernes“, nicht nur freitags."
+				}
+			},
+			{
+				"id": "b1-medium-text-0004-2",
+				"stem": "¿Qué pasará los viernes de julio y agosto?",
+				"choices": [
+					"Parte de cada equipo trabajará desde casa.",
+					"El almacén cerrará al mediodía.",
+					"Toda la plantilla trabajará desde casa."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"La mitad de cada equipo podrá trabajar desde casa, por turnos\", so not the whole staff; the warehouse always needs at least four people.",
+					"de": "„La mitad de cada equipo podrá trabajar desde casa, por turnos“, also nicht alle; das Lager braucht immer mindestens vier Personen."
+				}
+			},
+			{
+				"id": "b1-medium-text-0004-3",
+				"stem": "Sobre los cursos de inglés, el correo dice que…",
+				"choices": [
+					"empezarán en septiembre, dos mañanas por semana.",
+					"son gratis y hay que apuntarse antes de julio.",
+					"son solo para quienes ya hablan algo de inglés."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The courses are \"gratuitos para toda la plantilla\" and you must write to Nerea \"antes del 30 de junio\"; they start in October, in the afternoon.",
+					"de": "Die Kurse sind „gratuitos para toda la plantilla“, und man muss Nerea „antes del 30 de junio“ schreiben; sie beginnen im Oktober, nachmittags."
+				}
+			},
+			{
+				"id": "b1-medium-text-0004-4",
+				"stem": "¿Qué cambia en el aparcamiento desde el 1 de julio?",
+				"choices": [
+					"Las bicicletas irán a la zona C.",
+					"Los coches tendrán que aparcar junto a la puerta.",
+					"Las motos tendrán que aparcar en otro sitio."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Las motos tendrán que aparcar en la zona C\"; the bicycles stay \"en el mismo lugar\".",
+					"de": "„Las motos tendrán que aparcar en la zona C“; die Fahrräder bleiben „en el mismo lugar“."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-medium-text-0005",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Ayuntamiento de Burgos – Llega el contenedor marrón\n\nA partir del jueves 1 de octubre, Burgos tendrá un contenedor nuevo, de color marrón, para los restos orgánicos. Empezaremos por los barrios de Gamonal y San Pedro, y en enero llegará al resto de la ciudad.\n\nCada vivienda de estos dos barrios recibirá gratis un cubo pequeño para la cocina y un paquete de bolsas. Para recogerlos, hay que ir al centro cívico del barrio a partir del lunes 21 de septiembre con el DNI y un recibo reciente del agua. Allí os darán también la tarjeta electrónica que abre el contenedor, porque estará cerrado con llave para evitar errores.\n\n¿Qué se puede echar? Restos de fruta y verdura, posos de café, cáscaras de huevo y servilletas de papel usadas. En cambio, no se pueden tirar aceite de cocina, pañales ni bolsas de plástico. Usad solo las bolsas que os damos, que están hechas de un material especial.\n\nCon los restos que recojamos haremos compost, que se usará en los parques y jardines de la ciudad. Además, en primavera los vecinos podrán pedir un saco de compost gratis para sus plantas.\n\nSi tenéis dudas, venid a la charla informativa del martes 29 de septiembre a las siete de la tarde en el centro cívico de Gamonal. También podéis llamar al 010.\n\n¡Gracias por ayudarnos a tener una ciudad más limpia!"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-medium-text-0005-1",
+				"stem": "¿Dónde estará primero el contenedor marrón?",
+				"choices": [
+					"En toda la ciudad a la vez.",
+					"Solo en el centro de Burgos.",
+					"En dos barrios de la ciudad."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "It starts \"por los barrios de Gamonal y San Pedro\"; the rest of the city gets it in January.",
+					"de": "Es beginnt „por los barrios de Gamonal y San Pedro“; der Rest der Stadt folgt im Januar."
+				}
+			},
+			{
+				"id": "b1-medium-text-0005-2",
+				"stem": "Para recoger el cubo, los vecinos tienen que llevar…",
+				"choices": [
+					"el DNI y un recibo del agua.",
+					"la tarjeta electrónica del contenedor.",
+					"unas bolsas de material especial."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "People must go \"con el DNI y un recibo reciente del agua\"; the card and the bags are given to them there.",
+					"de": "Man muss „con el DNI y un recibo reciente del agua“ kommen; Karte und Beutel bekommt man dort."
+				}
+			},
+			{
+				"id": "b1-medium-text-0005-3",
+				"stem": "¿Qué no se puede echar en el contenedor marrón?",
+				"choices": [
+					"Cáscaras de huevo.",
+					"Aceite de cocina.",
+					"Servilletas de papel."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"No se pueden tirar aceite de cocina, pañales ni bolsas de plástico\"; eggshells and paper napkins are allowed.",
+					"de": "„No se pueden tirar aceite de cocina, pañales ni bolsas de plástico“; Eierschalen und Papierservietten sind erlaubt."
+				}
+			},
+			{
+				"id": "b1-medium-text-0005-4",
+				"stem": "Según el texto, el compost…",
+				"choices": [
+					"se usará en los parques y jardines.",
+					"se venderá a los vecinos en primavera.",
+					"se repartirá en la charla de septiembre."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The compost \"se usará en los parques y jardines\"; in spring residents can ask for a sack for free, not buy it.",
+					"de": "Der Kompost „se usará en los parques y jardines“; im Frühling bekommen die Nachbarn einen Sack gratis, sie kaufen ihn nicht."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-medium-text-0006",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Gente de Pontevedra: Uxía Barreiro, la doctora de las radios\n\nEn el garaje de su casa, en la aldea de Lourizán, Uxía Barreiro tiene un taller lleno de cables, botones y cajas de madera. Allí arregla radios antiguas, algunas de hace casi cien años.\n\nUxía tiene sesenta y dos años. Durante tres décadas trabajó como técnica en una compañía de teléfonos, y hace cuatro años se jubiló. «Yo pensaba que iba a descansar, pero me aburría muchísimo», cuenta riéndose. El interés por las radios le viene de niña: su padre tenía una pequeña tienda de radios en Vigo y ella pasaba allí las tardes después del colegio.\n\nHoy tiene unas ciento cuarenta radios. La más antigua, de 1934, se la regaló una vecina que la encontró en un armario. Muchas personas le traen aparatos que eran de sus abuelos y que llevan años sin funcionar. Uxía no cobra por su trabajo: solo pide el dinero de las piezas que necesita comprar. «Lo mejor es la cara de la gente cuando la radio vuelve a sonar», dice.\n\nLos sábados por la mañana explica en la biblioteca del barrio cómo funcionaba una radio antigua. Las charlas son gratuitas y suelen ir familias con niños.\n\nSu sueño es abrir un pequeño museo en la antigua escuela de la aldea, que lleva años cerrada. Ya ha hablado con el Ayuntamiento y espera tener una respuesta antes del verano."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-medium-text-0006-1",
+				"stem": "¿En qué trabajó Uxía durante muchos años?",
+				"choices": [
+					"Tenía una tienda de radios en Vigo.",
+					"Era técnica en una empresa de teléfonos.",
+					"Trabajaba en la biblioteca del barrio."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Durante tres décadas trabajó como técnica en una compañía de teléfonos\"; the radio shop was her father's.",
+					"de": "„Durante tres décadas trabajó como técnica en una compañía de teléfonos“; der Radioladen gehörte ihrem Vater."
+				}
+			},
+			{
+				"id": "b1-medium-text-0006-2",
+				"stem": "¿De dónde viene su interés por las radios?",
+				"choices": [
+					"De una radio que le regaló una vecina.",
+					"De su trabajo con los teléfonos.",
+					"De la tienda que tenía su padre."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"El interés por las radios le viene de niña: su padre tenía una pequeña tienda de radios\"; the neighbour's radio came much later.",
+					"de": "„El interés por las radios le viene de niña: su padre tenía una pequeña tienda de radios“; das Radio der Nachbarin kam viel später."
+				}
+			},
+			{
+				"id": "b1-medium-text-0006-3",
+				"stem": "Cuando Uxía arregla una radio, la gente paga…",
+				"choices": [
+					"solo las piezas.",
+					"su trabajo y las piezas.",
+					"nada en absoluto."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"No cobra por su trabajo: solo pide el dinero de las piezas\", so people pay for the parts only.",
+					"de": "„No cobra por su trabajo: solo pide el dinero de las piezas“, man bezahlt also nur die Ersatzteile."
+				}
+			},
+			{
+				"id": "b1-medium-text-0006-4",
+				"stem": "¿Qué le gustaría hacer a Uxía en el futuro?",
+				"choices": [
+					"Dar charlas en la biblioteca los sábados.",
+					"Abrir una tienda como la de su padre.",
+					"Abrir un museo en la vieja escuela."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Su sueño es abrir un pequeño museo en la antigua escuela\"; she already gives the Saturday talks.",
+					"de": "„Su sueño es abrir un pequeño museo en la antigua escuela“; die Vorträge am Samstag hält sie schon jetzt."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-medium-text-0007",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Mi blog de escapadas: Granada y la Alpujarra\n\n¡Hola de nuevo! El mes pasado, mi amiga Amaia y yo pasamos cuatro días en Granada y en la Alpujarra, y quiero dejaros aquí algunos consejos.\n\nEl primer día lo pasamos en Granada. Visitamos la Alhambra por la mañana, con entradas que habíamos comprado por internet dos meses antes. ¡No esperéis al último momento! En otoño también se acaban muy rápido. Dormimos en una pensión del Albaicín, desde donde se ve la Alhambra iluminada por la noche.\n\nNo alquilamos coche: al día siguiente cogimos el autobús a Pampaneira, que tarda unas dos horas. Nos alojamos en una casa rural de Rachid y Fátima, una pareja de Marruecos que vive allí desde hace quince años. Fátima nos preparó un desayuno buenísimo y Rachid nos dio un mapa de los caminos de la zona.\n\nCon ese mapa hicimos a pie el camino de Pampaneira a Capileira. Tardamos unas dos horas, porque paramos muchas veces a hacer fotos, y pasamos por bosques de castaños preciosos. Hacía fresco, pero hizo sol todo el día.\n\nEl último día subimos a Trevélez, uno de los pueblos más altos de España, y compramos jamón para la familia.\n\nMi consejo más importante: mirad bien los horarios del autobús, porque solo hay dos al día y, si perdéis el último, tendréis que pagar un taxi carísimo. Y llevad buenas botas, que las calles de los pueblos tienen muchas cuestas.\n\n¡Hasta la próxima escapada!"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-medium-text-0007-1",
+				"stem": "¿Por qué compraron las entradas de la Alhambra dos meses antes?",
+				"choices": [
+					"Porque se agotan pronto, también en otoño.",
+					"Porque por internet eran más baratas.",
+					"Porque querían verla iluminada por la noche."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "She warns \"en otoño también se acaban muy rápido\"; the night view was from their guesthouse.",
+					"de": "Sie warnt: „en otoño también se acaban muy rápido“; den nächtlichen Blick hatten sie von ihrer Pension aus."
+				}
+			},
+			{
+				"id": "b1-medium-text-0007-2",
+				"stem": "¿Cómo viajaron de Granada a Pampaneira?",
+				"choices": [
+					"En un coche de alquiler.",
+					"En autobús.",
+					"En taxi."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"No alquilamos coche: ... cogimos el autobús a Pampaneira\"; the taxi is only mentioned as a warning.",
+					"de": "„No alquilamos coche: ... cogimos el autobús a Pampaneira“; das Taxi wird nur als Warnung erwähnt."
+				}
+			},
+			{
+				"id": "b1-medium-text-0007-3",
+				"stem": "El camino de Pampaneira a Capileira…",
+				"choices": [
+					"lo hicieron con Rachid como guía.",
+					"fue difícil porque llovió.",
+					"pasaba por bosques de castaños."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "They \"pasamos por bosques de castaños preciosos\"; Rachid only gave them a map and it was sunny.",
+					"de": "Sie „pasamos por bosques de castaños preciosos“; Rachid gab ihnen nur eine Karte, und es war sonnig."
+				}
+			},
+			{
+				"id": "b1-medium-text-0007-4",
+				"stem": "¿Qué es lo más importante, según la autora?",
+				"choices": [
+					"Reservar la casa rural con tiempo.",
+					"Consultar los horarios del autobús.",
+					"Comprar el jamón en Trevélez."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Mi consejo más importante: mirad bien los horarios del autobús, porque solo hay dos al día\".",
+					"de": "„Mi consejo más importante: mirad bien los horarios del autobús, porque solo hay dos al día“."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-medium-text-0008",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Del despacho al jardín: mi primer mes en el Botánico\n\nHace un mes cambié de vida. Durante seis años trabajé en una oficina de seguros en Sevilla, delante de un ordenador ocho horas al día. Por las tardes empecé un curso de jardinería, casi por diversión, y al final del curso vi una oferta del Jardín Botánico de Córdoba. Me presenté y, para mi sorpresa, me eligieron.\n\nMi horario es muy diferente. En verano empiezo a las siete de la mañana y termino a las dos y media, porque a partir del mediodía hace demasiado calor para trabajar fuera. Además, una vez al mes me toca trabajar un sábado.\n\nMi jefa, Rocío, es una persona muy paciente. Me ha enseñado a regar sin gastar demasiada agua y ahora me encargo yo solo del invernadero de plantas tropicales. Cada mañana compruebo la temperatura y la humedad, y quito las hojas secas.\n\nMucha gente me pregunta si el calor es lo peor. La verdad es que no: lo que más me cuesta es aprender los nombres de las plantas en latín. Rocío me hace pequeños exámenes los viernes y todavía me equivoco bastante.\n\n¿Y el dinero? Pues gano algo menos que en la oficina, pero estoy mucho más contento y duermo mejor. Mis amigos dicen que se me nota en la cara.\n\nPara el año que viene quiero estudiar para ser guía del jardín y explicar las plantas a los visitantes. Ya os contaré.\n\nCamilo Restrepo"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-medium-text-0008-1",
+				"stem": "¿Qué hacía Camilo antes de trabajar en el Botánico?",
+				"choices": [
+					"Trabajaba en una oficina de seguros.",
+					"Era guía en un jardín de Sevilla.",
+					"Daba cursos de jardinería por las tardes."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Durante seis años trabajé en una oficina de seguros en Sevilla\"; he took the gardening course, he did not teach it.",
+					"de": "„Durante seis años trabajé en una oficina de seguros en Sevilla“; den Gartenkurs hat er besucht, nicht gegeben."
+				}
+			},
+			{
+				"id": "b1-medium-text-0008-2",
+				"stem": "¿Por qué empieza a trabajar tan temprano en verano?",
+				"choices": [
+					"Porque el jardín abre muy pronto.",
+					"Porque más tarde hace mucho calor fuera.",
+					"Porque su jefa le hace exámenes."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "He starts at seven \"porque a partir del mediodía hace demasiado calor para trabajar fuera\".",
+					"de": "Er beginnt um sieben, „porque a partir del mediodía hace demasiado calor para trabajar fuera“."
+				}
+			},
+			{
+				"id": "b1-medium-text-0008-3",
+				"stem": "Para Camilo, lo más difícil del trabajo es…",
+				"choices": [
+					"soportar el calor del verano.",
+					"trabajar un sábado al mes.",
+					"aprender los nombres latinos."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The heat is not the worst: \"lo que más me cuesta es aprender los nombres de las plantas en latín\".",
+					"de": "Die Hitze ist nicht das Schlimmste: „lo que más me cuesta es aprender los nombres de las plantas en latín“."
+				}
+			},
+			{
+				"id": "b1-medium-text-0008-4",
+				"stem": "Sobre su sueldo, Camilo dice que…",
+				"choices": [
+					"gana lo mismo que en la oficina.",
+					"gana un poco menos, pero está más feliz.",
+					"gana más desde que trabaja en el jardín."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Gano algo menos que en la oficina, pero estoy mucho más contento\".",
+					"de": "„Gano algo menos que en la oficina, pero estoy mucho más contento“."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-medium-text-0009",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Escuela de Música Riu Clar (Tarragona) – Noticias de abril\n\nQueridas familias y alumnos:\n\nEmpezamos con una noticia que algunos ya conocéis: Montse Ferrer, nuestra profesora de guitarra durante nueve años, se ha ido a vivir a Girona con su familia. La echaremos mucho de menos. Desde el lunes 13 de abril, sus clases las da Jordi Puig, que ha tocado en varios grupos de la ciudad y tiene mucha experiencia con niños. Los horarios de guitarra no cambian.\n\nEl concierto de primavera será el viernes 22 de mayo a las seis y media de la tarde en el auditorio del Moll de Costa. Tocarán todos los alumnos de lenguaje musical y los grupos de cámara. La entrada es libre, pero el espacio es pequeño, así que pedimos que vengan como máximo tres personas por alumno.\n\nNovedad para adultos: en mayo empieza un curso de ukelele para principiantes. Serán ocho clases, los lunes de ocho a nueve de la noche, y cuesta 60 euros. No hace falta tener instrumento: la escuela presta ukeleles durante el curso.\n\nOs recordamos también que los alumnos de primer año pueden alquilar un violín por 15 euros al trimestre.\n\nPor último, la matrícula para el curso que viene se abre el lunes 1 de junio. Hasta el día 15, solo pueden matricularse los alumnos actuales; después, las plazas que queden estarán abiertas para todo el mundo.\n\n¡Nos vemos en el concierto!\nDirección de la escuela"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-medium-text-0009-1",
+				"stem": "¿Por qué hay un profesor nuevo de guitarra?",
+				"choices": [
+					"Porque la profesora anterior se ha mudado.",
+					"Porque hay muchos más alumnos de guitarra.",
+					"Porque han cambiado los horarios de guitarra."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Montse \"se ha ido a vivir a Girona\", so Jordi takes over her classes; the timetable stays the same.",
+					"de": "Montse „se ha ido a vivir a Girona“, deshalb übernimmt Jordi ihren Unterricht; die Zeiten bleiben gleich."
+				}
+			},
+			{
+				"id": "b1-medium-text-0009-2",
+				"stem": "Sobre el concierto de primavera, la escuela pide que…",
+				"choices": [
+					"cada familia compre las entradas antes.",
+					"no vayan más de tres personas por alumno.",
+					"los alumnos lleguen a las seis y media."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Entry is free, but because the hall is small \"vengan como máximo tres personas por alumno\".",
+					"de": "Der Eintritt ist frei, aber weil der Saal klein ist, sollen „como máximo tres personas por alumno“ kommen."
+				}
+			},
+			{
+				"id": "b1-medium-text-0009-3",
+				"stem": "El curso de ukelele…",
+				"choices": [
+					"cuesta 15 euros al trimestre.",
+					"es por la mañana, los lunes.",
+					"incluye el préstamo del instrumento."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"La escuela presta ukeleles durante el curso\"; 15 euros is the violin rental and the classes are at eight in the evening.",
+					"de": "„La escuela presta ukeleles durante el curso“; 15 Euro kostet die Geigenmiete, und der Kurs ist abends um acht."
+				}
+			},
+			{
+				"id": "b1-medium-text-0009-4",
+				"stem": "Del 1 al 15 de junio, pueden matricularse…",
+				"choices": [
+					"solo quienes ya son alumnos.",
+					"todas las personas interesadas.",
+					"solo los alumnos de primer año."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Hasta el día 15, solo pueden matricularse los alumnos actuales\"; after that, everyone can.",
+					"de": "„Hasta el día 15, solo pueden matricularse los alumnos actuales“; danach können sich alle anmelden."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-medium-text-0010",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Cooperativa Olivarera Sierra Mágina (Jaén) – Hoja informativa de marzo\n\nEstimados socios:\n\nLa campaña de recogida terminó a finales de febrero. Este año hemos recibido un 18 % menos de aceituna que el año pasado, sobre todo porque ha llovido poco en otoño. Sin embargo, la calidad del aceite es excelente: casi todo es virgen extra, y eso nos permite venderlo a mejor precio.\n\nEl pago de la aceituna se hará en dos partes, como acordamos en la última asamblea: la primera en abril y la segunda en julio, cuando sepamos el precio final de todas las ventas.\n\nTenemos también buenas noticias sobre las ventas. Las ventas por internet han crecido mucho, sobre todo a Alemania y a Francia. Además, el jueves 2 de abril abriremos nuestra primera tienda fuera del pueblo, en el centro de Úbeda, en la calle Real. Allí venderemos nuestro aceite y también productos de otros pequeños productores de la comarca, como miel y queso.\n\nOs recordamos que la asamblea general será el viernes 24 de abril a las siete de la tarde en el salón de la cooperativa. El tema principal es la propuesta de poner placas solares en el tejado del almacén, que nos ahorrarían mucho dinero en electricidad. Es importante que vengáis, porque hay que votar.\n\nSi no podéis asistir, podéis dar vuestro voto a otro socio firmando una autorización en la oficina antes del día 22.\n\nUn saludo,\nFrancisco Moreno, presidente"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-medium-text-0010-1",
+				"stem": "¿Cómo ha sido la campaña de este año?",
+				"choices": [
+					"Ha habido más aceituna que el año pasado.",
+					"Ha habido menos aceituna, pero de muy buena calidad.",
+					"El aceite ha salido peor por la falta de lluvia."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "There was \"un 18 % menos de aceituna\", but \"la calidad del aceite es excelente\".",
+					"de": "Es gab „un 18 % menos de aceituna“, aber „la calidad del aceite es excelente“."
+				}
+			},
+			{
+				"id": "b1-medium-text-0010-2",
+				"stem": "¿Cuándo recibirán los socios el dinero de la aceituna?",
+				"choices": [
+					"Todo en abril, después de la asamblea.",
+					"Todo en julio, cuando terminen las ventas.",
+					"Una parte en abril y otra en julio."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"El pago ... se hará en dos partes: la primera en abril y la segunda en julio\".",
+					"de": "„El pago ... se hará en dos partes: la primera en abril y la segunda en julio“."
+				}
+			},
+			{
+				"id": "b1-medium-text-0010-3",
+				"stem": "En la tienda nueva de Úbeda…",
+				"choices": [
+					"venderán también miel y queso.",
+					"venderán solo aceite por internet.",
+					"solo podrán comprar los socios."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The shop will sell their oil \"y también productos de otros pequeños productores de la comarca, como miel y queso\".",
+					"de": "Der Laden verkauft ihr Öl „y también productos de otros pequeños productores de la comarca, como miel y queso“."
+				}
+			},
+			{
+				"id": "b1-medium-text-0010-4",
+				"stem": "Un socio que no puede ir a la asamblea…",
+				"choices": [
+					"puede votar por internet antes del día 24.",
+					"puede dejar su voto a otro socio.",
+					"no podrá votar sobre las placas solares."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "He can \"dar vuestro voto a otro socio firmando una autorización en la oficina\"; voting online is not mentioned.",
+					"de": "Er kann „dar vuestro voto a otro socio“, indem er im Büro eine Vollmacht unterschreibt; online abstimmen ist nicht vorgesehen."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-medium-text-0011",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Ayuntamiento de Alcalá de Henares – Campamento urbano de verano 2026\n\nEste verano vuelve el campamento urbano para niños y niñas de 4 a 12 años. Será del lunes 29 de junio al viernes 31 de julio, por semanas, en el colegio público Cervantes. Las familias pueden elegir una, varias o todas las semanas.\n\nEl horario normal es de nueve a dos. Para las familias que trabajan, hay un servicio de mañana desde las siete y media y un servicio de comedor hasta las cuatro.\n\nPrecios: cada semana cuesta 45 euros, y el comedor, 30 euros más por semana. Las familias con dos o más hijos inscritos tienen un descuento del 20 % en el precio total.\n\nLa inscripción se hace por internet, en la página web del Ayuntamiento, del lunes 1 al lunes 15 de junio. Si hay más solicitudes que plazas, habrá un sorteo público el jueves 18 de junio y las listas saldrán al día siguiente.\n\n¿Qué harán los niños? Talleres de ciencia y de cocina sin fuego, juegos en inglés, deportes y, dos veces por semana, una mañana en la piscina municipal. Los monitores son jóvenes con título de tiempo libre y experiencia con niños.\n\nCada día, los niños deben llevar una gorra, una botella de agua y algo para almorzar a media mañana. Los martes y los jueves, que son los días de piscina, también tienen que llevar bañador, toalla y chanclas.\n\nMás información: en el 91 888 33 00 o en cualquier centro municipal de juventud."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-medium-text-0011-1",
+				"stem": "¿Qué pueden elegir las familias?",
+				"choices": [
+					"El colegio donde se hace el campamento.",
+					"Los días de piscina de sus hijos.",
+					"Las semanas en que van sus hijos."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Las familias pueden elegir una, varias o todas las semanas\"; the school and the pool days are fixed.",
+					"de": "„Las familias pueden elegir una, varias o todas las semanas“; Schule und Badetage stehen fest."
+				}
+			},
+			{
+				"id": "b1-medium-text-0011-2",
+				"stem": "¿Quién paga menos?",
+				"choices": [
+					"Las familias que eligen todas las semanas.",
+					"Las familias con al menos dos niños inscritos.",
+					"Las familias que se inscriben por internet."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Las familias con dos o más hijos inscritos tienen un descuento del 20 %\". There is no discount for choosing all the weeks.",
+					"de": "„Las familias con dos o más hijos inscritos tienen un descuento del 20 %“. Für alle Wochen zusammen gibt es keinen Rabatt."
+				}
+			},
+			{
+				"id": "b1-medium-text-0011-3",
+				"stem": "¿Qué pasa si se apuntan demasiados niños?",
+				"choices": [
+					"Se hace un sorteo el 18 de junio.",
+					"Se abre otro colegio en julio.",
+					"Las listas salen el 15 de junio."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Si hay más solicitudes que plazas, habrá un sorteo público el jueves 18 de junio\"; the lists come out the next day.",
+					"de": "„Si hay más solicitudes que plazas, habrá un sorteo público el jueves 18 de junio“; die Listen erscheinen am Tag danach."
+				}
+			},
+			{
+				"id": "b1-medium-text-0011-4",
+				"stem": "Los martes y los jueves, los niños tienen que llevar también…",
+				"choices": [
+					"la comida para el mediodía.",
+					"un bañador y una toalla.",
+					"una gorra y una botella de agua."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "On pool days they \"también tienen que llevar bañador, toalla y chanclas\"; the cap and the water bottle are for every day.",
+					"de": "An den Badetagen „también tienen que llevar bañador, toalla y chanclas“; Mütze und Wasserflasche brauchen sie jeden Tag."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-medium-text-0012",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Centro Cívico Can Rull (Sabadell) – Talleres «Tu móvil, sin miedo»\n\n¿Le cuesta hacer una videollamada con sus nietos? ¿No sabe cómo pedir cita con el médico por internet? Este otoño, el centro cívico organiza talleres gratuitos para personas mayores de 60 años que quieren usar mejor el teléfono móvil.\n\nLas clases las darán estudiantes de bachillerato del Instituto Escola Industrial, que participan como voluntarios. Ellos mismos han preparado los temas: cómo hacer videollamadas, cómo enviar fotos, cómo pedir cita médica por internet y cómo usar la aplicación del banco con seguridad.\n\nLos talleres serán los martes y los jueves, de diez a doce de la mañana, del 6 de octubre al 26 de noviembre. Para que todos puedan preguntar con tranquilidad, los grupos serán de ocho personas como máximo. Por eso es necesario inscribirse en la recepción del centro o llamando al 937 26 41 50.\n\nCada participante tiene que traer su propio móvil con la batería cargada y, si la recuerda, la contraseña de su cuenta. El centro no presta teléfonos.\n\nAdemás, todos los viernes de diez a once habrá un «café digital» en la cafetería del centro. Allí puede venir cualquier persona con una duda concreta sobre su móvil o su tableta, sin necesidad de apuntarse.\n\nBuscamos también personas adultas que quieran ayudar como voluntarias en el café digital. Si le interesa, pregunte por Montserrat Vidal en recepción.\n\n¡Le esperamos!"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-medium-text-0012-1",
+				"stem": "¿Quiénes van a dar las clases?",
+				"choices": [
+					"Trabajadores del centro cívico.",
+					"Personas mayores con experiencia.",
+					"Estudiantes voluntarios de un instituto."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Las clases las darán estudiantes de bachillerato ... que participan como voluntarios\".",
+					"de": "„Las clases las darán estudiantes de bachillerato ... que participan como voluntarios“."
+				}
+			},
+			{
+				"id": "b1-medium-text-0012-2",
+				"stem": "¿Por qué hay que inscribirse en los talleres?",
+				"choices": [
+					"Porque en cada grupo hay pocas plazas.",
+					"Porque el centro tiene que preparar los teléfonos.",
+					"Porque los talleres cuestan dinero."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Groups have \"ocho personas como máximo\", \"por eso es necesario inscribirse\"; the workshops are free and the centre lends no phones.",
+					"de": "Die Gruppen haben „ocho personas como máximo“, „por eso es necesario inscribirse“; die Kurse sind gratis, und Handys werden nicht verliehen."
+				}
+			},
+			{
+				"id": "b1-medium-text-0012-3",
+				"stem": "Los participantes tienen que llevar…",
+				"choices": [
+					"una tableta o un ordenador.",
+					"su teléfono con la batería cargada.",
+					"una lista de sus dudas."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Cada participante tiene que traer su propio móvil con la batería cargada\".",
+					"de": "„Cada participante tiene que traer su propio móvil con la batería cargada“."
+				}
+			},
+			{
+				"id": "b1-medium-text-0012-4",
+				"stem": "Para ir al «café digital»…",
+				"choices": [
+					"hay que inscribirse en recepción.",
+					"hay que tener más de 60 años.",
+					"no hace falta apuntarse."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Anyone can come \"sin necesidad de apuntarse\"; the age limit is only for the workshops.",
+					"de": "Jeder kann kommen, „sin necesidad de apuntarse“; die Altersgrenze gilt nur für die Kurse."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-medium-text-0013",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Club de Atletismo Zadorra (Vitoria-Gasteiz) – Boletín de octubre\n\nKaixo, corredores:\n\nLlega el otoño y, con él, nuestra carrera solidaria. Este año será el domingo 8 de noviembre, con dos recorridos, de 5 y de 10 kilómetros, por los parques del Anillo Verde. La inscripción cuesta 8 euros y todo el dinero irá al banco de alimentos de la ciudad. Los niños menores de doce años pueden correr gratis en la carrera infantil, que empieza a las once.\n\nPara que todo salga bien, necesitamos unas cuarenta personas voluntarias: unas para repartir agua, otras para indicar el camino y otras para entregar las camisetas al final. Si podéis ayudar, apuntaos en la hoja de la web antes del 25 de octubre.\n\nOtra novedad: desde el miércoles 14 de octubre, Ainhoa Ugarte dirigirá un grupo para principiantes. Entrenarán los miércoles a las siete de la tarde, con un plan sencillo para correr cinco kilómetros sin parar en dos meses. ¡Ideal para traer a amigos que quieren empezar!\n\nLos entrenamientos de los sábados siguen a las nueve, pero durante octubre los vestuarios del polideportivo estarán cerrados por obras. Por eso quedaremos directamente en la entrada del parque de la Florida. Venid ya cambiados de casa.\n\nPor último, las personas que se hagan socias del club este otoño pagarán solo la mitad de la cuota anual. Corred la voz.\n\n¡Nos vemos corriendo!\nLa junta"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-medium-text-0013-1",
+				"stem": "¿Para qué es el dinero de la inscripción?",
+				"choices": [
+					"Para el banco de alimentos de la ciudad.",
+					"Para pagar las camisetas de la carrera.",
+					"Para las obras del polideportivo."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Todo el dinero irá al banco de alimentos de la ciudad\".",
+					"de": "„Todo el dinero irá al banco de alimentos de la ciudad“."
+				}
+			},
+			{
+				"id": "b1-medium-text-0013-2",
+				"stem": "Las personas voluntarias tienen que…",
+				"choices": [
+					"correr la carrera infantil con los niños.",
+					"apuntarse en la web antes del 25 de octubre.",
+					"pagar 8 euros por la camiseta."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Volunteers should \"apuntaos en la hoja de la web antes del 25 de octubre\".",
+					"de": "Freiwillige sollen sich „en la hoja de la web antes del 25 de octubre“ eintragen."
+				}
+			},
+			{
+				"id": "b1-medium-text-0013-3",
+				"stem": "¿Qué cambia en octubre en los entrenamientos de los sábados?",
+				"choices": [
+					"Empiezan a las siete de la tarde.",
+					"Ainhoa dirige el grupo de los sábados.",
+					"El grupo se reúne en la entrada de un parque."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Because the changing rooms are closed, \"quedaremos directamente en la entrada del parque de la Florida\"; the time stays at nine.",
+					"de": "Weil die Umkleiden geschlossen sind, „quedaremos directamente en la entrada del parque de la Florida“; die Uhrzeit bleibt neun Uhr."
+				}
+			},
+			{
+				"id": "b1-medium-text-0013-4",
+				"stem": "Quien se haga socio del club este otoño…",
+				"choices": [
+					"pagará la mitad de la cuota del año.",
+					"podrá entrenar gratis los miércoles.",
+					"no pagará la inscripción de la carrera."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "New members this autumn \"pagarán solo la mitad de la cuota anual\".",
+					"de": "Neue Mitglieder in diesem Herbst „pagarán solo la mitad de la cuota anual“."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-medium-text-0014",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Grupo de Teatro La Muralla (Cádiz) – Noticias de marzo\n\nQueridos compañeros:\n\n¡Ya tenemos obra para este año! Se llama «Tres maletas en Puerta de Tierra» y es una comedia sobre una familia que se equivoca de equipaje en un viaje. Lo mejor es que la ha escrito una de nosotras: María Jesús Pedrero, que entró en el grupo hace dos años y trabaja como enfermera. Algunos ya la habéis leído y os ha encantado.\n\nLas funciones serán el viernes 12 y el sábado 13 de junio a las nueve de la noche en el salón de actos del centro cultural El Palillero. Las entradas costarán 6 euros y con el dinero queremos comprar focos nuevos, porque los que tenemos son muy viejos.\n\nLos papeles ya están repartidos, así que esta vez no buscamos actores. Lo que sí necesitamos son personas que ayuden con el vestuario y con las luces. No hace falta saber coser ni tener experiencia: Lorena y Abdelkarim os enseñarán todo lo necesario.\n\nSeguimos ensayando los lunes y los jueves a las ocho y media de la tarde en la antigua lonja. A partir de abril, añadiremos los domingos por la mañana, porque queda poco tiempo y hay escenas complicadas.\n\nY una noticia muy buena para terminar: nos han invitado a un festival de teatro aficionado en Jerez en septiembre. Os daremos más detalles en el próximo boletín.\n\n¡Mucha suerte a todos!"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-medium-text-0014-1",
+				"stem": "¿Quién ha escrito la obra de este año?",
+				"choices": [
+					"Un autor famoso de Cádiz.",
+					"Una persona del propio grupo.",
+					"Los organizadores del festival de Jerez."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"La ha escrito una de nosotras: María Jesús Pedrero\", a member of the group.",
+					"de": "„La ha escrito una de nosotras: María Jesús Pedrero“, also ein Mitglied der Gruppe."
+				}
+			},
+			{
+				"id": "b1-medium-text-0014-2",
+				"stem": "¿Para qué usará el grupo el dinero de las entradas?",
+				"choices": [
+					"Para viajar al festival de Jerez.",
+					"Para hacer el vestuario de la obra.",
+					"Para comprar focos nuevos."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Con el dinero queremos comprar focos nuevos, porque los que tenemos son muy viejos\".",
+					"de": "„Con el dinero queremos comprar focos nuevos, porque los que tenemos son muy viejos“."
+				}
+			},
+			{
+				"id": "b1-medium-text-0014-3",
+				"stem": "¿A quién busca el grupo ahora?",
+				"choices": [
+					"A personas para ayudar con la ropa y las luces.",
+					"A actores con experiencia en comedias.",
+					"A alguien que sepa coser muy bien."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "They do not need actors; they need people \"que ayuden con el vestuario y con las luces\", no sewing skills needed.",
+					"de": "Schauspieler suchen sie nicht; sie brauchen Leute, „que ayuden con el vestuario y con las luces“, Nähkenntnisse sind nicht nötig."
+				}
+			},
+			{
+				"id": "b1-medium-text-0014-4",
+				"stem": "¿Qué cambia en los ensayos a partir de abril?",
+				"choices": [
+					"Empezarán a las nueve de la noche.",
+					"Habrá ensayos también los domingos.",
+					"Se harán en el centro cultural."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"A partir de abril, añadiremos los domingos por la mañana\".",
+					"de": "„A partir de abril, añadiremos los domingos por la mañana“."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-medium-text-0015",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Gente de Barbastro: Andrés Quintero, el bibliotecario sobre ruedas\n\nCuando Andrés Quintero llegó de Medellín a Madrid hace quince años, trabajaba como administrativo en una empresa de seguros y pasaba el día en una oficina. En 2019 se mudó con su pareja, Sara, a Barbastro, porque ella encontró trabajo allí.\n\n«Al principio buscaba otro trabajo de oficina», recuerda. Pero un día conoció a Esteban, un maestro jubilado que tenía la casa llena de libros y no sabía qué hacer con ellos. Esteban le regaló sus primeros trescientos libros, y Andrés tuvo una idea: comprar una furgoneta vieja y convertirla en una biblioteca. Hoy lleva más de dos mil libros a quince pueblos de la comarca que no tienen biblioteca.\n\nCada pueblo recibe su visita una vez cada dos semanas. Los vecinos pueden llevarse hasta cuatro libros y devolverlos en la visita siguiente. Los jueves no viaja: aparca la furgoneta en el mercado de Barbastro, donde mucha gente lo espera para cambiar sus libros. Además, sigue llevando las cuentas de dos pequeñas empresas desde casa, «porque los libros no pagan todas las facturas», dice sonriendo.\n\nEn verano organiza tardes de lectura para niños en las plazas de los pueblos. Solo pueden participar niños mayores de ocho años, y hay que reservar con una semana de antelación, porque las plazas son pocas.\n\nPara el año que viene, Andrés quiere comprar una segunda furgoneta. Sara, que es diseñadora, ya está preparando los dibujos para pintarla."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-medium-text-0015-1",
+				"stem": "¿A qué se dedicaba Andrés en Madrid?",
+				"choices": [
+					"Trabajaba en una oficina de seguros.",
+					"Era maestro en un colegio.",
+					"Conducía una furgoneta de reparto."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Trabajaba como administrativo en una empresa de seguros\". The teacher is Esteban.",
+					"de": "„Trabajaba como administrativo en una empresa de seguros“. Der Lehrer ist Esteban."
+				}
+			},
+			{
+				"id": "b1-medium-text-0015-2",
+				"stem": "¿Quién le dio sus primeros libros?",
+				"choices": [
+					"Su pareja, Sara.",
+					"Un maestro jubilado.",
+					"La biblioteca de Barbastro."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Esteban, \"un maestro jubilado\", gave him his first three hundred books.",
+					"de": "Esteban, „un maestro jubilado“, schenkte ihm seine ersten dreihundert Bücher."
+				}
+			},
+			{
+				"id": "b1-medium-text-0015-3",
+				"stem": "Según el texto, los jueves Andrés…",
+				"choices": [
+					"lleva libros a los pueblos más lejanos.",
+					"recoge los libros que le regalan los vecinos.",
+					"está con la furgoneta en el mercado de Barbastro."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Los jueves no viaja: aparca la furgoneta en el mercado de Barbastro\", where people come to change their books.",
+					"de": "„Los jueves no viaja: aparca la furgoneta en el mercado de Barbastro“, wo die Leute ihre Bücher tauschen."
+				}
+			},
+			{
+				"id": "b1-medium-text-0015-4",
+				"stem": "Para las tardes de lectura…",
+				"choices": [
+					"no pueden ir niños de seis años.",
+					"hay que reservar dos semanas antes.",
+					"cada niño tiene que traer cuatro libros."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Solo pueden participar niños mayores de ocho años\", so a six-year-old cannot go; you book one week ahead, and four is the number of books neighbours can borrow.",
+					"de": "„Solo pueden participar niños mayores de ocho años“, ein Sechsjähriger darf also nicht mit; man reserviert eine Woche vorher, und vier Bücher dürfen die Leute ausleihen."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-medium-text-0016",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Transportes Urbanos de Santander – Boletín para viajeros, agosto de 2026\n\nEstimados viajeros:\n\nOs presentamos los cambios más importantes de este otoño.\n\nPago con tarjeta bancaria. Desde el martes 1 de septiembre podréis pagar el billete en todos los autobuses acercando vuestra tarjeta del banco o el móvil a la máquina. El billete costará lo mismo que en efectivo. El bono de papel de diez viajes se podrá usar hasta el 31 de diciembre; después, desaparecerá.\n\nTarjeta joven. Las personas menores de 26 años pueden pedir la nueva tarjeta joven, con la que cada viaje cuesta la mitad. Se solicita en nuestra página web con una foto y el DNI, y llega a casa por correo en unos diez días.\n\nLínea 4. Desde el lunes 7 de septiembre, la línea 4 llegará hasta el hospital Valdecilla, con dos paradas nuevas. Los horarios no cambian.\n\nAutobús nocturno. A partir del viernes 18 de septiembre volverá el autobús nocturno «Búho». Circulará los viernes y los sábados, de doce de la noche a cuatro de la mañana, cada cuarenta minutos, desde la plaza del Ayuntamiento hasta el Sardinero.\n\nObjetos perdidos. La oficina se ha trasladado a la planta baja de la estación de autobuses y abre de lunes a viernes, de nueve a dos.\n\nGracias por viajar con nosotros."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-medium-text-0016-1",
+				"stem": "Desde el 1 de septiembre, los viajeros…",
+				"choices": [
+					"pagarán más si usan la tarjeta del banco.",
+					"ya no podrán usar el bono de papel.",
+					"podrán pagar con el móvil en el autobús."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "You can pay \"acercando vuestra tarjeta del banco o el móvil\", at the same price; the paper pass is valid until 31 December.",
+					"de": "Man kann „acercando vuestra tarjeta del banco o el móvil“ zum gleichen Preis zahlen; die Papierkarte gilt noch bis zum 31. Dezember."
+				}
+			},
+			{
+				"id": "b1-medium-text-0016-2",
+				"stem": "Para conseguir la tarjeta joven hay que…",
+				"choices": [
+					"pedirla por internet con foto y DNI.",
+					"ir a la oficina de la estación.",
+					"tener menos de 26 años y pagar la mitad."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Se solicita en nuestra página web con una foto y el DNI\"; half price is for each trip, not for the card.",
+					"de": "„Se solicita en nuestra página web con una foto y el DNI“; den halben Preis zahlt man pro Fahrt, nicht für die Karte."
+				}
+			},
+			{
+				"id": "b1-medium-text-0016-3",
+				"stem": "¿Qué pasa con la línea 4?",
+				"choices": [
+					"Tiene horarios nuevos.",
+					"Tiene dos paradas nuevas.",
+					"Ya no llega hasta el Sardinero."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "From 7 September line 4 goes to the hospital \"con dos paradas nuevas\"; \"los horarios no cambian\".",
+					"de": "Ab dem 7. September fährt die Linie 4 bis zum Krankenhaus, „con dos paradas nuevas“; „los horarios no cambian“."
+				}
+			},
+			{
+				"id": "b1-medium-text-0016-4",
+				"stem": "El autobús «Búho»…",
+				"choices": [
+					"funciona todas las noches de la semana.",
+					"pasa cada cuarenta minutos dos noches por semana.",
+					"circula hasta las dos de la mañana."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "It runs \"los viernes y los sábados ... cada cuarenta minutos\", until four in the morning.",
+					"de": "Er fährt „los viernes y los sábados ... cada cuarenta minutos“, bis vier Uhr morgens."
+				}
+			}
+		]
+	}
+]

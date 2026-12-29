@@ -1,0 +1,1122 @@
+[
+	{
+		"id": "b2-medium-text-0001",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Compagnie d'arc du Cher – Vierzon\nLettre aux adhérents – mars 2026\n\nChères archères, chers archers,\n\nLe printemps approche et, avec lui, la saison de tir en extérieur. À partir du samedi 4 avril, les entraînements du samedi auront lieu sur le terrain des Forges, au bord du canal de Berry, et non plus au gymnase Pierre-Sémard. Les séances du mercredi soir, en revanche, resteront au gymnase jusqu'à la fin du mois de mai, faute d'éclairage suffisant sur le terrain.\n\nNous avons une excellente nouvelle à vous annoncer : Isaure Bréhat, qui ne tire avec nous que depuis deux ans, s'est qualifiée pour le championnat de France des jeunes, qui se déroulera à Vichy en juillet. Bien qu'elle ait été malade la veille de la compétition régionale, elle a terminé à la troisième place. Bravo à elle et à son entraîneur, Gatien Duroc !\n\nComme vous le savez, plusieurs arcs du club commencent à être usés. Le bureau a donc décidé d'en commander six nouveaux, destinés aux débutants. Pour financer cet achat, nous tiendrons une buvette lors du concours amical du dimanche 19 avril. Nous cherchons des volontaires pour servir les boissons, préparer des gâteaux ou aider à installer les cibles dès 7 h 30. Si vous êtes disponibles, inscrivez-vous sur le tableau à l'entrée du gymnase avant le 10 avril.\n\nEnfin, un rappel important : pour des raisons de sécurité, personne ne doit aller chercher ses flèches avant que le responsable de tir n'ait donné le signal. Lors du dernier entraînement, deux adhérents l'ont oublié, et un accident aurait pu se produire. Merci d'y penser, surtout quand vous accueillez des visiteurs qui ne connaissent pas encore nos règles.\n\nSportivement,\nLe bureau de la Compagnie"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-medium-text-0001-1",
+				"stem": "Pourquoi les séances du mercredi restent-elles au gymnase jusqu'à la fin du mois de mai ?",
+				"choices": [
+					"Le terrain n'est pas assez éclairé le soir.",
+					"Le terrain est réservé pour le concours.",
+					"Les nouveaux arcs ne sont pas encore livrés."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The Wednesday sessions stay in the gym “faute d'éclairage suffisant sur le terrain”: there is not enough light on the outdoor ground.",
+					"de": "Die Mittwochstermine bleiben in der Halle, „faute d'éclairage suffisant sur le terrain“: Auf dem Platz gibt es nicht genug Licht."
+				}
+			},
+			{
+				"id": "b2-medium-text-0001-2",
+				"stem": "Qu'apprend-on sur Isaure Bréhat ?",
+				"choices": [
+					"Elle a gagné le championnat de France des jeunes à Vichy.",
+					"Elle tire au club depuis plus longtemps que son entraîneur.",
+					"Elle a fini troisième alors qu'elle avait été malade juste avant."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Although she was ill the day before the regional competition, she finished third (“elle a terminé à la troisième place”); the national championship in Vichy is still to come in July.",
+					"de": "Obwohl sie am Vortag des Regionalwettkampfs krank war, wurde sie Dritte („elle a terminé à la troisième place“); die Meisterschaft in Vichy findet erst im Juli statt."
+				}
+			},
+			{
+				"id": "b2-medium-text-0001-3",
+				"stem": "Pourquoi le club tient-il une buvette le 19 avril ?",
+				"choices": [
+					"Pour remercier les volontaires du concours amical.",
+					"Pour payer de nouveaux arcs pour les débutants.",
+					"Pour financer le voyage à Vichy en juillet."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The board is ordering six new bows for beginners, and the refreshment stand is meant to pay for them (“Pour financer cet achat”).",
+					"de": "Der Vorstand bestellt sechs neue Bögen für Anfänger, und der Getränkestand soll sie finanzieren („Pour financer cet achat“)."
+				}
+			},
+			{
+				"id": "b2-medium-text-0001-4",
+				"stem": "Que s'est-il passé lors du dernier entraînement ?",
+				"choices": [
+					"Deux adhérents sont allés chercher leurs flèches trop tôt.",
+					"Un visiteur a été blessé par une flèche perdue.",
+					"Le responsable de tir a oublié de donner le signal aux archers."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Two members forgot the rule and fetched their arrows before the signal; an accident “aurait pu se produire” (could have happened), so nobody was hurt.",
+					"de": "Zwei Mitglieder holten ihre Pfeile vor dem Signal; ein Unfall „aurait pu se produire“ (hätte passieren können), es wurde also niemand verletzt."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-medium-text-0002",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Lycée du Val d'Arly – Albertville\nLe jeudi 15 janvier 2026\n\nMadame, Monsieur,\n\nComme vous le savez peut-être, tous les élèves de seconde doivent effectuer un stage d'observation de deux semaines à la fin de l'année scolaire. Cette année, il aura lieu du lundi 15 au vendredi 26 juin. Pendant cette période, les élèves concernés n'auront pas cours.\n\nCe stage a pour but de faire découvrir le monde du travail à votre enfant et de l'aider à réfléchir à son orientation. Il peut se dérouler dans une entreprise, une association, une administration ou un laboratoire, à condition que le lieu se trouve à moins de 50 kilomètres du lycée. Un stage à l'étranger reste possible, mais il doit être accepté au préalable par le proviseur.\n\nC'est à l'élève lui-même de chercher l'organisme qui l'accueillera. Nous savons que cette démarche n'est pas toujours facile, surtout pour les jeunes dont la famille ne connaît pas d'entreprise dans la région. C'est pourquoi le lycée organise un atelier le mercredi 4 février à 14 h : les élèves y apprendront à rédiger une lettre de motivation et à se présenter au téléphone. Par ailleurs, une liste d'entreprises partenaires sera affichée au CDI dès la fin du mois.\n\nLa convention de stage doit être signée par l'organisme, par vous-même et par le lycée, puis rendue au professeur principal au plus tard le vendredi 29 mai. Sans ce document, votre enfant ne pourra pas commencer son stage, même si l'entreprise a déjà donné son accord.\n\nPour toute question, vous pouvez contacter Mme Loubière, conseillère principale d'éducation, au 04 79 32 18 56.\n\nVeuillez agréer, Madame, Monsieur, l'expression de nos salutations distinguées.\n\nLe proviseur, Aymeric Ancelin"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-medium-text-0002-1",
+				"stem": "Où un élève peut-il faire son stage sans autorisation particulière ?",
+				"choices": [
+					"Dans une association située à 30 km du lycée.",
+					"Dans une entreprise située de l'autre côté de la frontière.",
+					"Dans un laboratoire situé à 80 km du lycée."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Any place less than 50 km from the school is allowed (“à moins de 50 kilomètres du lycée”); a placement abroad needs the head teacher's approval first.",
+					"de": "Jeder Ort, der weniger als 50 km von der Schule entfernt ist, ist erlaubt („à moins de 50 kilomètres du lycée“); ein Praktikum im Ausland muss der Schulleiter vorher genehmigen."
+				}
+			},
+			{
+				"id": "b2-medium-text-0002-2",
+				"stem": "Selon la lettre, qui doit trouver le lieu du stage ?",
+				"choices": [
+					"Le professeur principal, grâce à une liste.",
+					"L'élève, qui fait lui-même les démarches.",
+					"Les parents, s'ils connaissent une entreprise."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The letter says “C'est à l'élève lui-même de chercher l'organisme”: the pupil has to find the placement himself or herself.",
+					"de": "Im Brief steht „C'est à l'élève lui-même de chercher l'organisme“: Die Schülerin oder der Schüler sucht den Praktikumsplatz selbst."
+				}
+			},
+			{
+				"id": "b2-medium-text-0002-3",
+				"stem": "Que se passera-t-il le 4 février ?",
+				"choices": [
+					"Le CDI affichera enfin la liste des entreprises partenaires.",
+					"Les familles viendront signer la convention de stage.",
+					"Les élèves apprendront à écrire une lettre de motivation."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "On 4 February there is a workshop where pupils learn “à rédiger une lettre de motivation”; the list of partner companies goes up at the end of the month.",
+					"de": "Am 4. Februar gibt es einen Workshop, in dem man lernt, „à rédiger une lettre de motivation“; die Liste der Partnerfirmen hängt erst Ende des Monats aus."
+				}
+			},
+			{
+				"id": "b2-medium-text-0002-4",
+				"stem": "D'après la lettre, l'accord de l'entreprise…",
+				"choices": [
+					"remplace la signature des parents sur la convention.",
+					"ne suffit pas tant que la convention n'est pas rendue.",
+					"doit être envoyé directement au proviseur avant mai."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Without the signed agreement, the pupil cannot start, “même si l'entreprise a déjà donné son accord” (even if the company has already said yes).",
+					"de": "Ohne die unterschriebene Vereinbarung darf das Praktikum nicht beginnen, „même si l'entreprise a déjà donné son accord“ (auch wenn die Firma schon zugestimmt hat)."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-medium-text-0003",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Résidences de la Savoureuse – Montbéliard\nLe mardi 8 septembre 2026\n\nObjet : installation de compteurs d'eau individuels\n\nMadame, Monsieur,\n\nJusqu'à présent, la consommation d'eau de votre immeuble, au 12 rue des Vosges, était mesurée par un seul compteur général, puis partagée entre les logements selon leur surface. De nombreux locataires nous ont fait remarquer que ce système était injuste, puisqu'une personne seule paie parfois autant qu'une famille de cinq personnes. Nous avons donc décidé d'installer un compteur individuel dans chaque appartement.\n\nLes travaux seront réalisés par l'entreprise Hydrocontrôle entre le lundi 5 et le vendredi 16 octobre. Le technicien devra accéder à votre cuisine et à votre salle de bains ; l'intervention dure environ quarante minutes par logement. Un avis indiquant le jour et la demi-journée de son passage sera affiché dans le hall une semaine à l'avance. Si vous n'êtes pas disponible à ce moment-là, vous pouvez confier vos clés à un voisin ou à la gardienne, Mme Esnault, à condition de l'avoir prévenue par écrit.\n\nLe jour de l'intervention, l'eau sera coupée dans votre logement pendant environ une heure. Nous vous conseillons donc de prévoir une petite réserve d'eau.\n\nCes compteurs pourront être lus à distance : personne n'aura besoin d'entrer chez vous pour les relevés. Votre première facture calculée selon votre consommation réelle vous sera envoyée en avril 2027. D'ici là, vos charges mensuelles restent les mêmes. Les frais d'installation sont entièrement pris en charge par notre société et n'entraîneront aucune augmentation de loyer.\n\nNous restons à votre disposition pour toute question au 03 84 21 47 90, du lundi au vendredi de 9 h à 12 h.\n\nNous vous prions d'agréer, Madame, Monsieur, nos salutations distinguées.\n\nLe service technique"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-medium-text-0003-1",
+				"stem": "Pourquoi la société installe-t-elle des compteurs individuels ?",
+				"choices": [
+					"Le compteur général de l'immeuble était tombé en panne.",
+					"Des locataires trouvaient le partage des frais injuste.",
+					"La gardienne ne pouvait plus faire les relevés seule."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Many tenants said the old system was unfair (“ce système était injuste”), because a single person sometimes paid as much as a family of five.",
+					"de": "Viele Mieter fanden das alte System ungerecht („ce système était injuste“), weil eine Einzelperson manchmal so viel zahlte wie eine fünfköpfige Familie."
+				}
+			},
+			{
+				"id": "b2-medium-text-0003-2",
+				"stem": "Un locataire absent le jour du passage peut…",
+				"choices": [
+					"laisser ses clés à la gardienne s'il l'a prévenue par écrit.",
+					"demander par téléphone un autre rendez-vous au service technique.",
+					"couper lui-même l'eau et laisser la porte ouverte."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The letter allows tenants to leave their keys with a neighbour or the caretaker, “à condition de l'avoir prévenue par écrit” (provided she has been told in writing).",
+					"de": "Man darf die Schlüssel einem Nachbarn oder der Hausmeisterin geben, „à condition de l'avoir prévenue par écrit“ (wenn man sie schriftlich informiert hat)."
+				}
+			},
+			{
+				"id": "b2-medium-text-0003-3",
+				"stem": "Qu'apprend-on sur les relevés des nouveaux compteurs ?",
+				"choices": [
+					"La gardienne les fera une fois par mois.",
+					"Ils se feront sans entrer dans les appartements.",
+					"Le technicien reviendra les faire en avril 2027."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The meters can be read remotely (“lus à distance”), so nobody has to enter the flat; April 2027 is the date of the first bill.",
+					"de": "Die Zähler werden aus der Ferne abgelesen („lus à distance“), niemand muss die Wohnung betreten; April 2027 ist das Datum der ersten Abrechnung."
+				}
+			},
+			{
+				"id": "b2-medium-text-0003-4",
+				"stem": "Qu'est-ce qui change pour les locataires avant avril 2027 ?",
+				"choices": [
+					"Rien : leurs charges mensuelles restent identiques.",
+					"Leur loyer augmente pour payer l'installation.",
+					"Leurs charges dépendent déjà de leur consommation."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Until then the monthly charges stay the same (“D'ici là, vos charges mensuelles restent les mêmes”), and the rent will not go up.",
+					"de": "Bis dahin bleiben die monatlichen Nebenkosten gleich („D'ici là, vos charges mensuelles restent les mêmes“), und die Miete steigt nicht."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-medium-text-0004",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Loiret Emballages – Orléans\nNote d'information à l'ensemble du personnel\nLe lundi 2 mars 2026\n\nChères collègues, chers collègues,\n\nDepuis plusieurs mois, les représentants du personnel nous demandent d'encourager des trajets domicile-travail moins polluants. La direction a le plaisir de vous annoncer qu'à partir du 1er avril, l'entreprise versera un forfait mobilités durables à tous les salariés qui viennent travailler à vélo, en covoiturage ou en trottinette au moins douze jours par mois.\n\nLe montant de ce forfait sera de 40 euros par mois, versés avec le salaire. Les salariés à temps partiel y auront également droit, mais le montant sera calculé selon leur temps de travail. Pour en bénéficier, il suffit de remplir le formulaire disponible sur l'intranet et de le renvoyer au service des ressources humaines avant le 20 de chaque mois. Attention : ce forfait ne peut pas s'ajouter au remboursement de l'abonnement de bus ou de tram, qui reste pris en charge à 50 %. Chacun devra donc choisir la solution la plus avantageuse pour lui.\n\nPour accompagner cette mesure, un abri à vélos fermé et couvert sera construit près de l'entrée B au cours du mois d'avril. En attendant, les vélos peuvent être garés dans l'ancien local des archives, dont la clé est disponible à l'accueil.\n\nPar ailleurs, nous savons que certains d'entre vous hésitent à se mettre au vélo parce qu'ils n'ont pas l'habitude de circuler en ville. L'association Vélo Loire viendra donc animer deux ateliers gratuits pendant la pause de midi, le jeudi 26 mars et le mardi 31 mars : vous pourrez y apprendre à réparer une crevaison et à choisir un itinéraire sûr. Les places sont limitées à quinze personnes par atelier.\n\nBien cordialement,\n\nAlbéric Fournival, directeur des ressources humaines"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-medium-text-0004-1",
+				"stem": "Lequel de ces salariés recevra le forfait mobilités durables ?",
+				"choices": [
+					"Une employée qui vient en covoiturage quinze jours par mois.",
+					"Un employé qui vient à vélo seulement dix jours par mois.",
+					"Un employé qui vient en tram tous les jours de la semaine."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The allowance is for people who come by bike, car-sharing or scooter “au moins douze jours par mois”; fifteen days of car-sharing qualifies, ten days by bike does not.",
+					"de": "Die Pauschale gibt es für Fahrrad, Fahrgemeinschaft oder Roller „au moins douze jours par mois“; fünfzehn Tage Fahrgemeinschaft reichen, zehn Tage Fahrrad nicht."
+				}
+			},
+			{
+				"id": "b2-medium-text-0004-2",
+				"stem": "Que dit la note sur l'abonnement de bus ou de tram ?",
+				"choices": [
+					"On ne peut pas avoir à la fois son remboursement et le forfait.",
+					"Il sera remboursé à 100 % à partir du mois d'avril.",
+					"On recevra 40 euros chaque mois en plus de son remboursement habituel."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The allowance “ne peut pas s'ajouter au remboursement de l'abonnement”: employees must choose one or the other; the 50 % refund stays as it is.",
+					"de": "Die Pauschale „ne peut pas s'ajouter au remboursement de l'abonnement“: Man muss sich für eins entscheiden; die Erstattung von 50 % bleibt unverändert."
+				}
+			},
+			{
+				"id": "b2-medium-text-0004-3",
+				"stem": "Où peut-on garer son vélo en ce moment ?",
+				"choices": [
+					"Dans l'abri couvert de l'entrée B.",
+					"Devant l'accueil, près de l'entrée.",
+					"Dans l'ancien local des archives."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The shelter at entrance B will only be built in April; until then bikes go in the old archive room (“l'ancien local des archives”).",
+					"de": "Der Unterstand am Eingang B wird erst im April gebaut; bis dahin stellt man die Räder in den alten Archivraum („l'ancien local des archives“)."
+				}
+			},
+			{
+				"id": "b2-medium-text-0004-4",
+				"stem": "Les ateliers de l'association Vélo Loire sont destinés surtout…",
+				"choices": [
+					"aux salariés qui travaillent à temps partiel.",
+					"à ceux qui n'osent pas encore rouler en ville.",
+					"aux personnes qui ont déjà un vélo électrique."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The note says some staff hesitate because they are not used to cycling in town (“ils n'ont pas l'habitude de circuler en ville”), so the workshops are for them.",
+					"de": "Manche zögern, weil sie es nicht gewohnt sind, in der Stadt zu fahren („ils n'ont pas l'habitude de circuler en ville“); für sie sind die Workshops gedacht."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-medium-text-0005",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Mairie de Draguignan\nLettre aux habitants – mai 2026\n\nChères Dracénoises, chers Dracénois,\n\nPour la deuxième année consécutive, la ville consacre une partie de son budget à des projets proposés directement par les habitants. En 2026, l'enveloppe s'élève à 250 000 euros, soit 50 000 euros de plus que l'an dernier. Parmi les réalisations de la première édition, vous connaissez sans doute le jardin de lecture près de la médiathèque et les fontaines à eau du boulevard des Remparts.\n\nToute personne de plus de seize ans qui habite à Draguignan peut participer, quelle que soit sa nationalité. Les projets doivent être déposés sur le site de la ville ou à l'accueil de la mairie entre le lundi 1er juin et le dimanche 5 juillet. Chaque projet doit concerner un lieu public, servir à l'intérêt général et ne pas coûter plus de 60 000 euros. Un même habitant peut en proposer deux au maximum. En revanche, les projets qui nécessiteraient l'embauche de personnel ne seront pas retenus, car ce budget ne finance que des équipements.\n\nPendant l'été, les services techniques étudieront chaque proposition pour vérifier qu'elle peut être réalisée et pour estimer son coût exact. Il arrive qu'un projet soit modifié à cette étape : dans ce cas, son auteur sera contacté avant que la version définitive ne soit publiée.\n\nLe vote aura lieu du samedi 3 au samedi 17 octobre, en ligne ou dans l'une des urnes installées à la mairie et à la médiathèque. Chaque votant pourra choisir trois projets. Ceux qui auront obtenu le plus de voix seront réalisés en 2027, jusqu'à ce que l'enveloppe soit épuisée.\n\nPour vous aider à préparer votre dossier, deux réunions d'information sont prévues à la Maison des associations, le mardi 9 juin et le jeudi 18 juin à 18 h 30.\n\nLe service de la vie des quartiers"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-medium-text-0005-1",
+				"stem": "Quel montant la ville avait-elle consacré à ces projets lors de la première édition ?",
+				"choices": [
+					"250 000 euros.",
+					"200 000 euros.",
+					"60 000 euros."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "In 2026 the budget is 250,000 euros, “soit 50 000 euros de plus que l'an dernier”, so the first edition had 200,000 euros; 60,000 euros is the limit per project.",
+					"de": "2026 sind es 250 000 Euro, „soit 50 000 euros de plus que l'an dernier“, also waren es beim ersten Mal 200 000 Euro; 60 000 Euro ist die Obergrenze pro Projekt."
+				}
+			},
+			{
+				"id": "b2-medium-text-0005-2",
+				"stem": "Lequel de ces projets sera refusé ?",
+				"choices": [
+					"Un terrain de jeux coûtant 55 000 euros sur une place.",
+					"Des bancs et des arbres dans une rue du centre-ville.",
+					"Un poste d'animateur payé par la ville pour le parc."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Projects that would need new staff “ne seront pas retenus”, because the budget only pays for equipment; a 55,000-euro playground stays under the 60,000-euro limit.",
+					"de": "Projekte, für die Personal eingestellt werden müsste, „ne seront pas retenus“, weil nur Ausstattung bezahlt wird; ein Spielplatz für 55 000 Euro liegt unter der Grenze von 60 000 Euro."
+				}
+			},
+			{
+				"id": "b2-medium-text-0005-3",
+				"stem": "Que se passe-t-il si les services techniques modifient un projet ?",
+				"choices": [
+					"La personne qui l'a proposé est contactée.",
+					"Le projet est retiré de la liste du vote.",
+					"Le projet est présenté en réunion le 9 juin."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "If a project is changed, “son auteur sera contacté” before the final version is published.",
+					"de": "Wird ein Projekt geändert, „son auteur sera contacté“, bevor die endgültige Fassung veröffentlicht wird."
+				}
+			},
+			{
+				"id": "b2-medium-text-0005-4",
+				"stem": "Comment seront choisis les projets réalisés en 2027 ?",
+				"choices": [
+					"Par les services techniques, à la fin de l'été.",
+					"Par tirage au sort parmi les trois projets préférés des habitants.",
+					"D'après le nombre de voix, tant qu'il reste de l'argent."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The projects with the most votes are carried out “jusqu'à ce que l'enveloppe soit épuisée”, i.e. until the money runs out; voters choose three projects each, but there is no draw.",
+					"de": "Die Projekte mit den meisten Stimmen werden umgesetzt, „jusqu'à ce que l'enveloppe soit épuisée“, also bis das Geld aufgebraucht ist; jeder wählt drei Projekte, ausgelost wird nichts."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-medium-text-0006",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Nyons : Fulcran Roustan a redonné vie au moulin de sa famille\n\nAu bout d'un chemin de terre, à trois kilomètres du centre de Nyons, une odeur d'herbe coupée et de fruits mûrs accueille le visiteur. C'est ici, dans un bâtiment en pierre du XIXe siècle, que Fulcran Roustan presse chaque hiver les olives de plus de deux cents familles de la région.\n\nPourtant, rien ne laissait prévoir ce retour à la terre. Après des études d'ingénieur à Lyon, Fulcran a travaillé pendant douze ans dans une entreprise de logiciels. « Je gagnais bien ma vie, mais je passais mes journées devant un écran », raconte-t-il. En 2019, lorsque sa tante a voulu vendre le vieux moulin familial, fermé depuis 1987, il a décidé de le racheter.\n\nFaute de moyens pour acheter des machines neuves, Fulcran a restauré lui-même les anciennes meules, avec l'aide d'un artisan à la retraite rencontré sur un marché. « Sans lui, j'aurais sans doute abandonné au bout de six mois. »\n\nAujourd'hui, la saison commence fin novembre et dure environ dix semaines. Les particuliers qui possèdent quelques oliviers peuvent apporter leur récolte du lundi au mercredi, à partir de cinquante kilos, et repartir avec leur propre huile. Les autres jours, Fulcran presse les olives de son oliveraie de quatre hectares, dont il vend l'huile dans sa petite boutique et sur le marché du jeudi.\n\nL'été, quand le moulin ne tourne pas, il accueille des groupes scolaires pour leur expliquer comment on fabrique l'huile. Ce qui le surprend le plus ? « Les enfants pensent souvent que les olives vertes et les olives noires poussent sur des arbres différents. En réalité, ce sont les mêmes : les noires ont simplement été cueillies plus tard. »\n\nSon prochain projet : ouvrir une chambre d'hôtes au-dessus du moulin, pour que les visiteurs puissent assister au pressage dès le matin."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-medium-text-0006-1",
+				"stem": "Que faisait Fulcran avant de reprendre le moulin ?",
+				"choices": [
+					"Il était artisan meunier à Lyon.",
+					"Il vendait de l'huile au marché.",
+					"Il travaillait dans l'informatique."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "He studied engineering and worked for twelve years “dans une entreprise de logiciels” (a software company).",
+					"de": "Er war Ingenieur und arbeitete zwölf Jahre „dans une entreprise de logiciels“ (in einer Softwarefirma)."
+				}
+			},
+			{
+				"id": "b2-medium-text-0006-2",
+				"stem": "Pourquoi a-t-il restauré lui-même les anciennes meules ?",
+				"choices": [
+					"Il n'avait pas les moyens d'acheter des machines neuves.",
+					"Les machines modernes étaient interdites dans ce bâtiment.",
+					"Sa tante voulait que le moulin reste comme en 1987."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“Faute de moyens pour acheter des machines neuves”: he did not have the money for new machines.",
+					"de": "„Faute de moyens pour acheter des machines neuves“: Ihm fehlte das Geld für neue Maschinen."
+				}
+			},
+			{
+				"id": "b2-medium-text-0006-3",
+				"stem": "Un particulier peut faire presser ses olives au moulin…",
+				"choices": [
+					"seulement le jeudi, jour du marché.",
+					"s'il habite à moins de trois kilomètres.",
+					"s'il apporte au moins cinquante kilos."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Private owners can bring their harvest “à partir de cinquante kilos”; Thursday is when Fulcran sells his own oil at the market.",
+					"de": "Privatleute können ihre Ernte „à partir de cinquante kilos“ bringen; am Donnerstag verkauft Fulcran sein eigenes Öl auf dem Markt."
+				}
+			},
+			{
+				"id": "b2-medium-text-0006-4",
+				"stem": "Qu'est-ce qui étonne Fulcran chez les enfants ?",
+				"choices": [
+					"Ils croient que chaque couleur d'olive a son propre arbre.",
+					"Ils ignorent que le pressage des olives se fait en plein hiver.",
+					"Ils trouvent l'huile d'olive verte trop amère."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Children often think green and black olives grow “sur des arbres différents”, whereas black ones are just picked later.",
+					"de": "Kinder glauben oft, grüne und schwarze Oliven wachsen „sur des arbres différents“; dabei werden die schwarzen nur später gepflückt."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-medium-text-0007",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Angoulême : sur les toits avec Filipa Monteiro\n\nIl est sept heures et demie, et Filipa Monteiro est déjà à dix mètres du sol. Casque sur la tête, elle remplace des tuiles abîmées par l'orage de la semaine dernière sur une maison du quartier Saint-Cybard. À 41 ans, elle dirige sa propre entreprise de couverture, qui compte aujourd'hui quatre salariés et deux apprentis.\n\nRien ne la destinait à ce métier. Arrivée de Viana do Castelo à l'âge de neuf ans, elle a d'abord suivi une formation de secrétaire comptable. « Mon père était couvreur, mais il ne voulait pas que je fasse comme lui. Il trouvait le travail trop dur pour une fille », se souvient-elle en riant. C'est pourtant lui qui lui a appris les bases, un été où son équipe manquait de bras. À 27 ans, elle a repris des études et obtenu son CAP de couvreur, avant de créer son entreprise en 2017.\n\nLes débuts n'ont pas été simples. Certains clients demandaient à parler « au patron », persuadés qu'elle était la secrétaire. « Je ne me vexais pas. Je montais sur le toit, je faisais le devis, et en général, la question ne se posait plus. »\n\nAujourd'hui, ce qui lui tient le plus à cœur, c'est la formation des jeunes. Chaque année, elle accueille des collégiens en stage, et elle intervient régulièrement au centre de formation des apprentis de la ville. Elle regrette que si peu de filles s'intéressent au métier : sur les 38 apprentis couvreurs de cette année, elles ne sont que deux. « Ce n'est pas une question de force. Avec les outils actuels, on porte beaucoup moins qu'avant. Il faut surtout être précis et ne pas avoir le vertige. »\n\nSon conseil aux jeunes qui hésitent ? Passer une journée sur un chantier avant de se décider. « On sait très vite si on aime ça ou pas. »"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-medium-text-0007-1",
+				"stem": "Quelle formation Filipa a-t-elle suivie en premier ?",
+				"choices": [
+					"Un CAP de couvreur au centre d'apprentis.",
+					"Un stage dans l'entreprise de son père.",
+					"Une formation de secrétaire comptable."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "She first trained as an accounting secretary (“elle a d'abord suivi une formation de secrétaire comptable”); the roofer's CAP came at 27.",
+					"de": "Zuerst machte sie eine Ausbildung zur Buchhaltungssekretärin („elle a d'abord suivi une formation de secrétaire comptable“); den CAP als Dachdeckerin erst mit 27."
+				}
+			},
+			{
+				"id": "b2-medium-text-0007-2",
+				"stem": "Au départ, que pensait son père de ce métier pour elle ?",
+				"choices": [
+					"Qu'elle devait d'abord obtenir son CAP.",
+					"Qu'il était trop pénible pour une fille.",
+					"Qu'elle pourrait reprendre son équipe."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Her father did not want her to follow him: “Il trouvait le travail trop dur pour une fille”.",
+					"de": "Ihr Vater wollte nicht, dass sie seinen Beruf ergreift: „Il trouvait le travail trop dur pour une fille“."
+				}
+			},
+			{
+				"id": "b2-medium-text-0007-3",
+				"stem": "Que faisaient certains clients au début ?",
+				"choices": [
+					"Ils pensaient qu'elle était la secrétaire.",
+					"Ils refusaient qu'elle monte sur leur toit.",
+					"Ils lui demandaient des devis moins chers."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Some clients asked to speak to “the boss”, “persuadés qu'elle était la secrétaire” (convinced she was the secretary).",
+					"de": "Manche Kunden wollten „den Chef“ sprechen, „persuadés qu'elle était la secrétaire“ (überzeugt, sie sei die Sekretärin)."
+				}
+			},
+			{
+				"id": "b2-medium-text-0007-4",
+				"stem": "Selon Filipa, pour faire ce métier, il faut surtout…",
+				"choices": [
+					"avoir beaucoup de force dans les bras.",
+					"être précis et supporter la hauteur.",
+					"avoir déjà fait un stage au collège."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "She says it is not about strength: “Il faut surtout être précis et ne pas avoir le vertige” (be precise and not afraid of heights).",
+					"de": "Sie sagt, es gehe nicht um Kraft: „Il faut surtout être précis et ne pas avoir le vertige“ (genau arbeiten und schwindelfrei sein)."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-medium-text-0008",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Le petit train qui traverse la Corse\n\nBonjour à toutes et à tous ! C'est Oanh. Comme je vous l'avais promis avant de partir, voici le récit de ma semaine en Corse, du samedi 12 au samedi 19 septembre. Cette fois, j'avais décidé de ne pas louer de voiture et de voyager uniquement en train et à pied.\n\nJe suis arrivée à Ajaccio en bateau, après une nuit de traversée. Le lendemain matin, j'ai pris le train pour Corte, au centre de l'île. Le trajet ne fait qu'une centaine de kilomètres, mais il dure presque deux heures, car la voie monte à travers la montagne, passe sur des ponts très hauts et traverse de nombreux tunnels. Si j'avais su à quel point le paysage était beau, j'aurais réservé une place côté fenêtre ! Heureusement, un monsieur qui fait ce trajet toutes les semaines m'a gentiment proposé d'échanger nos places.\n\nÀ Corte, j'ai passé trois nuits dans un petit hôtel au pied de la citadelle. Le deuxième jour, je suis allée me baigner dans les gorges de la Restonica. L'eau était glaciale, alors qu'il faisait plus de trente degrés dehors !\n\nEnsuite, j'ai continué jusqu'à Bastia, où j'ai été un peu déçue : la vieille ville est jolie, mais je l'ai trouvée beaucoup trop pleine de touristes en cette saison. J'ai donc profité de mes deux derniers jours pour découvrir Erbalunga, un petit village de pêcheurs au nord de la ville, où l'on va en bus en vingt minutes.\n\nUn conseil pratique pour ceux qui voudraient faire le même voyage : achetez la carte de sept jours, qui permet de prendre le train autant de fois qu'on veut pour 50 euros. Seul inconvénient : les trains sont peu nombreux, quatre par jour environ, donc il vaut mieux vérifier les horaires la veille."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-medium-text-0008-1",
+				"stem": "Comment Oanh s'est-elle déplacée pendant son séjour ?",
+				"choices": [
+					"En voiture de location jusqu'à Corte.",
+					"En bateau entre Ajaccio et Bastia.",
+					"Sans voiture, en train et à pied."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "She decided “de ne pas louer de voiture et de voyager uniquement en train et à pied”; the boat only brought her to Ajaccio.",
+					"de": "Sie beschloss, „de ne pas louer de voiture et de voyager uniquement en train et à pied“; mit dem Schiff kam sie nur nach Ajaccio."
+				}
+			},
+			{
+				"id": "b2-medium-text-0008-2",
+				"stem": "Pourquoi le trajet jusqu'à Corte prend-il autant de temps ?",
+				"choices": [
+					"Le train s'arrête longuement dans tous les villages de pêcheurs.",
+					"Il faut changer de train au milieu du parcours.",
+					"La ligne monte dans la montagne par des ponts et des tunnels."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The trip is slow “car la voie monte à travers la montagne”, over high bridges and through many tunnels.",
+					"de": "Die Fahrt dauert lange, „car la voie monte à travers la montagne“, über hohe Brücken und durch viele Tunnel."
+				}
+			},
+			{
+				"id": "b2-medium-text-0008-3",
+				"stem": "Qu'a fait le monsieur rencontré dans le train ?",
+				"choices": [
+					"Il lui a proposé de changer de place.",
+					"Il lui a conseillé un hôtel à Corte.",
+					"Il lui a prêté sa carte de sept jours."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "A man who takes the train every week offered “d'échanger nos places”, so she could sit by the window.",
+					"de": "Ein Mann, der jede Woche mitfährt, bot an, „d'échanger nos places“, damit sie am Fenster sitzen konnte."
+				}
+			},
+			{
+				"id": "b2-medium-text-0008-4",
+				"stem": "Pourquoi Oanh est-elle allée à Erbalunga ?",
+				"choices": [
+					"Il n'y avait plus de train pour rentrer à Bastia.",
+					"On lui avait dit que l'eau y était moins froide.",
+					"Elle trouvait qu'il y avait trop de monde à Bastia."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "She was disappointed by Bastia, which she found “beaucoup trop pleine de touristes”, so she spent her last days in the village.",
+					"de": "Bastia enttäuschte sie, weil es „beaucoup trop pleine de touristes“ war; deshalb verbrachte sie die letzten Tage im Dorf."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-medium-text-0009",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Mon nouveau métier : technicienne d'éoliennes\n\nBonjour à tous ! Ça fait longtemps que je n'ai rien publié ici, mais j'ai une bonne excuse : depuis le lundi 2 novembre, j'ai un nouveau travail. Je suis technicienne de maintenance dans un parc éolien du plateau du Lévézou, à quarante minutes de Saint-Affrique, où je me suis installée.\n\nAvant, j'étais électricienne dans le bâtiment à Toulouse. J'aimais mon métier, mais je voulais travailler en plein air et dans un domaine qui ait du sens pour moi. L'an dernier, j'ai donc suivi une formation de six mois, financée en grande partie par la région.\n\nConcrètement, mon travail consiste à contrôler et à réparer les éoliennes du parc, qui en compte quatorze. Nous travaillons toujours à deux, pour des raisons de sécurité. Pour atteindre la nacelle, c'est-à-dire la partie tout en haut où se trouve le moteur, il faut grimper à 80 mètres par une échelle intérieure. Les machines les plus récentes ont un petit ascenseur, mais pas les nôtres ! Les premiers jours, j'avais mal partout, mais je m'y suis habituée plus vite que je ne le pensais.\n\nCe qui me plaît le plus, c'est la vue depuis le sommet : par temps clair, on voit à des dizaines de kilomètres. Ce qui est plus difficile, c'est que notre emploi du temps dépend de la météo. Dès que le vent dépasse 50 km/h, il est interdit de monter, et on doit reporter l'intervention. Ces jours-là, on reste à l'atelier pour préparer les pièces ou rédiger les rapports.\n\nMon collègue Lionel, qui fait ce métier depuis quinze ans, m'a prévenue que les deux premiers hivers seraient les plus durs, à cause du froid et du brouillard. J'espère qu'il exagère un peu ! Je vous raconterai.\n\nRamatoulaye"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-medium-text-0009-1",
+				"stem": "Pourquoi Ramatoulaye a-t-elle changé de métier ?",
+				"choices": [
+					"Elle ne supportait plus son métier d'électricienne.",
+					"Son entreprise de Toulouse avait fermé ses portes l'an dernier.",
+					"Elle voulait un travail en plein air et qui ait du sens."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "She liked her old job but wanted to work “en plein air et dans un domaine qui ait du sens pour moi” (outdoors, in a field that means something to her).",
+					"de": "Sie mochte ihren alten Beruf, wollte aber „en plein air et dans un domaine qui ait du sens pour moi“ arbeiten (draußen und in einem sinnvollen Bereich)."
+				}
+			},
+			{
+				"id": "b2-medium-text-0009-2",
+				"stem": "Comment monte-t-elle jusqu'à la nacelle ?",
+				"choices": [
+					"Par une échelle à l'intérieur de l'éolienne.",
+					"Par le petit ascenseur installé dans le mât.",
+					"Seule, par une échelle fixée à l'extérieur."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "She climbs “par une échelle intérieure”; only the newest turbines have a lift, “mais pas les nôtres”, and they always work in pairs.",
+					"de": "Sie steigt „par une échelle intérieure“ hinauf; nur die neuesten Anlagen haben einen Aufzug, „mais pas les nôtres“, und man arbeitet immer zu zweit."
+				}
+			},
+			{
+				"id": "b2-medium-text-0009-3",
+				"stem": "Que se passe-t-il quand le vent dépasse 50 km/h ?",
+				"choices": [
+					"L'équipe reste à l'atelier au lieu de monter.",
+					"Les techniciens montent plus lentement.",
+					"Les éoliennes sont arrêtées pour être réparées."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Above 50 km/h “il est interdit de monter”; on those days the team stays “à l'atelier” to prepare parts or write reports.",
+					"de": "Über 50 km/h „il est interdit de monter“; an solchen Tagen bleibt das Team „à l'atelier“ und bereitet Teile vor oder schreibt Berichte."
+				}
+			},
+			{
+				"id": "b2-medium-text-0009-4",
+				"stem": "Qu'a dit Lionel à Ramatoulaye ?",
+				"choices": [
+					"Qu'il ne faisait ce travail que depuis deux hivers.",
+					"Que ses deux premiers hivers seraient les plus pénibles.",
+					"Que les douleurs des premiers jours passeraient vite."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Lionel warned her “que les deux premiers hivers seraient les plus durs” because of cold and fog; the pain of the first days is her own remark.",
+					"de": "Lionel warnte sie, „que les deux premiers hivers seraient les plus durs“, wegen Kälte und Nebel; die Schmerzen der ersten Tage erwähnt sie selbst."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-medium-text-0010",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Centre de langues de l'université de Caen\nLettre d'information – octobre 2026\n\nChères étudiantes, chers étudiants,\n\nVous êtes nombreux à nous dire que vous comprenez bien la langue que vous apprenez, mais que vous manquez d'occasions de la parler. Pour répondre à cette demande, le centre lance cette année un programme de tandems linguistiques. Le principe est simple : deux étudiants de langues maternelles différentes se retrouvent une heure par semaine et parlent la moitié du temps dans chacune des deux langues. Par exemple, une étudiante allemande qui apprend le français peut faire équipe avec un étudiant français qui apprend l'allemand.\n\nPour participer, il faut remplir le questionnaire en ligne avant le vendredi 16 octobre. Vous y indiquerez votre langue maternelle, la langue que vous souhaitez pratiquer, votre niveau et vos disponibilités. Nous formerons ensuite les binômes en tenant compte de vos centres d'intérêt, afin que vous ayez des sujets de conversation. Les premières rencontres pourront avoir lieu dès la semaine du 26 octobre.\n\nVous êtes libres de choisir le lieu de vos rencontres : un café, la bibliothèque universitaire ou même le parc. Le centre met aussi à votre disposition deux petites salles au rez-de-chaussée, à réserver à l'accueil.\n\nLe tandem ne remplace pas les cours : votre partenaire n'est pas un professeur et n'a pas à corriger toutes vos erreurs. En revanche, une participation régulière pendant un semestre pourra être validée par deux crédits, à condition de rédiger à la fin un court bilan de votre expérience.\n\nAttention : à ce jour, nous avons reçu beaucoup plus de demandes pour pratiquer l'anglais et l'espagnol que pour les autres langues. Il est donc possible que certains étudiants doivent attendre avant qu'on leur trouve un partenaire. À l'inverse, ceux qui souhaitent pratiquer le japonais, le polonais ou le portugais devraient en trouver un très rapidement.\n\nL'équipe du centre de langues"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-medium-text-0010-1",
+				"stem": "Pourquoi le centre lance-t-il ce programme ?",
+				"choices": [
+					"Les étudiants manquent d'occasions de parler la langue.",
+					"Les étudiants comprennent mal les cours de langue.",
+					"Les professeurs n'ont plus le temps de corriger."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Students say they understand the language well “mais que vous manquez d'occasions de la parler” (but lack chances to speak it).",
+					"de": "Die Studierenden verstehen die Sprache gut, „mais […] vous manquez d'occasions de la parler“ (aber es fehlt an Gelegenheiten zum Sprechen)."
+				}
+			},
+			{
+				"id": "b2-medium-text-0010-2",
+				"stem": "Comment les binômes seront-ils formés ?",
+				"choices": [
+					"En tenant compte aussi des goûts de chacun.",
+					"Selon l'ordre d'arrivée des questionnaires.",
+					"Par les étudiants eux-mêmes, à l'accueil."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The centre forms the pairs “en tenant compte de vos centres d'intérêt”, so that partners have things to talk about.",
+					"de": "Das Zentrum bildet die Paare „en tenant compte de vos centres d'intérêt“, damit man Gesprächsthemen hat."
+				}
+			},
+			{
+				"id": "b2-medium-text-0010-3",
+				"stem": "Pour obtenir deux crédits, il faut…",
+				"choices": [
+					"participer tout un semestre et écrire un bilan.",
+					"corriger chaque semaine les erreurs du partenaire.",
+					"se retrouver dans une salle du rez-de-chaussée."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Regular participation for a semester gives two credits “à condition de rédiger à la fin un court bilan” (if you write a short report at the end).",
+					"de": "Regelmäßige Teilnahme über ein Semester bringt zwei Credits, „à condition de rédiger à la fin un court bilan“ (wenn man am Ende einen kurzen Bericht schreibt)."
+				}
+			},
+			{
+				"id": "b2-medium-text-0010-4",
+				"stem": "Qui risque de devoir attendre avant d'avoir un partenaire ?",
+				"choices": [
+					"Une étudiante qui veut pratiquer le polonais.",
+					"Un étudiant qui veut pratiquer l'espagnol.",
+					"Un étudiant qui veut pratiquer le japonais."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "There are many more requests for English and Spanish, so those students may have to wait; Japanese, Polish and Portuguese partners should be found “très rapidement”.",
+					"de": "Für Englisch und Spanisch gibt es viel mehr Anfragen, deshalb müssen diese Studierenden eventuell warten; für Japanisch, Polnisch und Portugiesisch findet man „très rapidement“ jemanden."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-medium-text-0011",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Le Panier commun – supermarché coopératif de Périgueux\nLettre aux coopérateurs – février 2026\n\nBonjour à toutes et à tous,\n\nIl y a un an, nous n'étions qu'une trentaine autour d'une table pour imaginer un magasin différent. Aujourd'hui, Le Panier commun compte 412 coopérateurs, et notre magasin de la rue des Boulangers ouvrira ses portes le samedi 7 mars ! Merci à chacun d'entre vous.\n\nRappelons le principe : chaque coopérateur achète au moins une part de 50 euros (10 euros pour les étudiants et les demandeurs d'emploi) et donne trois heures de son temps toutes les quatre semaines, en tenant la caisse, en rangeant les rayons ou en recevant les livraisons. C'est grâce à ce travail bénévole que nos prix sont en moyenne 15 % moins élevés que dans les supermarchés classiques, alors même que nous payons correctement les producteurs.\n\nPour organiser ces créneaux, nous utiliserons un calendrier en ligne à partir du lundi 23 février. Chacun pourra y choisir un créneau fixe, par exemple le deuxième mardi du mois de 18 h à 21 h. Si vous ne pouvez pas venir, c'est à vous de trouver un remplaçant parmi les autres coopérateurs. Une personne qui manque deux créneaux sans prévenir ne pourra plus faire ses courses tant qu'elle n'aura pas rattrapé les heures manquées.\n\nSeuls les coopérateurs pourront faire leurs achats au magasin. Toutefois, un adulte qui vit sous le même toit pourra être inscrit sur votre carte, sans avoir à travailler lui-même.\n\nEnfin, nous cherchons encore des volontaires pour la journée d'ouverture : il faudra accueillir les visiteurs, faire goûter les produits des fermes voisines et expliquer le fonctionnement du magasin. Si vous êtes intéressés, écrivez à Bénédicte ou à Jaouen avant le 1er mars.\n\nCoopérativement,\n\nLe comité de pilotage"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-medium-text-0011-1",
+				"stem": "Combien un étudiant doit-il payer au minimum pour devenir coopérateur ?",
+				"choices": [
+					"50 euros.",
+					"15 euros.",
+					"10 euros."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "A share costs 50 euros, but “10 euros pour les étudiants et les demandeurs d'emploi”; 15 is the percentage by which prices are lower.",
+					"de": "Ein Anteil kostet 50 Euro, aber „10 euros pour les étudiants et les demandeurs d'emploi“; 15 ist der Prozentsatz, um den die Preise niedriger sind."
+				}
+			},
+			{
+				"id": "b2-medium-text-0011-2",
+				"stem": "Selon la lettre, les prix sont plus bas parce que…",
+				"choices": [
+					"les producteurs acceptent d'être un peu moins payés.",
+					"les coopérateurs assurent eux-mêmes le travail du magasin.",
+					"le magasin vend surtout des produits des fermes voisines."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“C'est grâce à ce travail bénévole” (the members' unpaid work) that prices are lower, while producers are still paid fairly.",
+					"de": "„C'est grâce à ce travail bénévole“ (dank der unbezahlten Arbeit der Mitglieder) sind die Preise niedriger, und die Erzeuger werden trotzdem fair bezahlt."
+				}
+			},
+			{
+				"id": "b2-medium-text-0011-3",
+				"stem": "Que doit faire un coopérateur qui ne peut pas venir à son créneau ?",
+				"choices": [
+					"Trouver lui-même un autre coopérateur pour le remplacer.",
+					"Prévenir le comité de pilotage au moins une semaine à l'avance.",
+					"Choisir un nouveau créneau fixe dans le calendrier."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The letter says “c'est à vous de trouver un remplaçant parmi les autres coopérateurs”.",
+					"de": "Im Brief steht: „c'est à vous de trouver un remplaçant parmi les autres coopérateurs“."
+				}
+			},
+			{
+				"id": "b2-medium-text-0011-4",
+				"stem": "Qui pourra faire ses courses au magasin sans y travailler ?",
+				"choices": [
+					"Un visiteur venu le jour de l'ouverture du magasin.",
+					"Un étudiant qui a acheté une part de 10 euros.",
+					"Le conjoint inscrit sur la carte d'un coopérateur."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Only members can shop, but an adult living in the same home “pourra être inscrit sur votre carte, sans avoir à travailler”; a student member still has to work three hours.",
+					"de": "Nur Mitglieder dürfen einkaufen, aber ein Erwachsener im selben Haushalt „pourra être inscrit sur votre carte, sans avoir à travailler“; ein studentisches Mitglied muss trotzdem drei Stunden arbeiten."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-medium-text-0012",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Collège du Marais poitevin – Niort\nLe lundi 31 août 2026\n\nMadame, Monsieur,\n\nDepuis plusieurs années, de nombreux parents nous signalent que les cartables de leurs enfants sont beaucoup trop lourds. Au printemps dernier, l'infirmière scolaire a pesé ceux de quarante élèves de sixième : en moyenne, ils dépassaient 8 kilos, alors que les médecins conseillent de ne pas porter plus d'un dixième de son propre poids. Pour répondre à ce problème, le collège a fait installer cet été 300 casiers individuels dans le couloir du rez-de-chaussée.\n\nComme ces casiers ne suffiront pas pour tous les élèves, ils seront attribués en priorité aux élèves de sixième et de cinquième, puis à ceux qui habitent à plus de trois kilomètres et prennent le car. Les demandes se font sur l'application de l'établissement avant le vendredi 11 septembre. La location coûte 10 euros pour l'année ; elle est gratuite pour les familles qui reçoivent une bourse.\n\nChaque élève devra apporter son propre cadenas, à code de préférence, car les clés se perdent facilement. Les casiers seront accessibles avant les cours, pendant la récréation de 10 h et à la pause de midi, mais pas entre deux cours, afin d'éviter les retards. Ils ne doivent contenir ni nourriture ni objets de valeur : le collège ne pourra pas être tenu pour responsable en cas de vol.\n\nPar ailleurs, en accord avec les professeurs, les élèves de sixième n'auront plus à apporter leurs manuels de mathématiques et de sciences : un second exemplaire restera dans chaque salle. Les autres niveaux suivront peut-être l'an prochain, selon le budget.\n\nÀ la fin de l'année, les casiers devront être vidés avant les vacances d'été. Tout ce qui y restera sera donné à une association.\n\nVeuillez recevoir, Madame, Monsieur, nos salutations distinguées.\n\nLa principale, Ondine Castelbon"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-medium-text-0012-1",
+				"stem": "Qu'est-ce que l'infirmière a constaté au printemps ?",
+				"choices": [
+					"Beaucoup d'élèves arrivaient en retard en cours.",
+					"Les cartables pesaient en moyenne plus de 8 kilos.",
+					"Les parents trouvaient les manuels trop chers."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "She weighed forty pupils' schoolbags: “en moyenne, ils dépassaient 8 kilos”. Lateness is only mentioned as the reason for the locker hours.",
+					"de": "Sie wog die Schultaschen von vierzig Schülern: „en moyenne, ils dépassaient 8 kilos“. Verspätungen werden nur als Grund für die Öffnungszeiten der Schließfächer genannt."
+				}
+			},
+			{
+				"id": "b2-medium-text-0012-2",
+				"stem": "Quels élèves auront un casier en priorité ?",
+				"choices": [
+					"Ceux de sixième et de cinquième.",
+					"Ceux dont la famille reçoit une bourse.",
+					"Ceux qui habitent à moins de trois kilomètres."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Lockers go “en priorité aux élèves de sixième et de cinquième”, then to pupils living more than three kilometres away. A grant only makes the rental free.",
+					"de": "Die Fächer gehen „en priorité aux élèves de sixième et de cinquième“, danach an Schüler, die mehr als drei Kilometer entfernt wohnen. Ein Stipendium macht nur die Miete kostenlos."
+				}
+			},
+			{
+				"id": "b2-medium-text-0012-3",
+				"stem": "Quand les élèves pourront-ils aller à leur casier ?",
+				"choices": [
+					"Entre deux cours, s'ils sont rapides.",
+					"Seulement le matin, avant les cours.",
+					"Pendant la récréation ou à midi."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The lockers are open before lessons, “pendant la récréation de 10 h et à la pause de midi”, “mais pas entre deux cours”.",
+					"de": "Die Fächer sind vor dem Unterricht, „pendant la récréation de 10 h et à la pause de midi“ zugänglich, „mais pas entre deux cours“."
+				}
+			},
+			{
+				"id": "b2-medium-text-0012-4",
+				"stem": "Qu'est-ce qui change pour les élèves de sixième ?",
+				"choices": [
+					"Ils laisseront leur cadenas au collège.",
+					"Ils n'apporteront plus certains manuels.",
+					"Ils recevront des manuels plus légers."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Year-7 pupils “n'auront plus à apporter leurs manuels de mathématiques et de sciences”, because a second copy stays in each classroom.",
+					"de": "Schüler der sixième „n'auront plus à apporter leurs manuels de mathématiques et de sciences“, weil ein zweites Exemplar in jedem Raum bleibt."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-medium-text-0013",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Centre équestre de Kerléven – La Forêt-Fouesnant\nLettre de printemps – avril 2026\n\nBonjour à toutes et à tous,\n\nLes beaux jours reviennent, et avec eux notre programme d'été ! Les stages de cinq jours pour les jeunes commenceront le lundi 6 juillet et se poursuivront jusqu'à la fin du mois d'août. Ils ont lieu du lundi au vendredi, de 9 h 30 à 12 h 30. Les enfants de 7 à 11 ans montent des poneys, les plus grands des chevaux. Quel que soit l'âge du stagiaire, un certificat médical de moins de trois mois doit nous être remis le premier jour.\n\nLe prix d'un stage passe cette année de 175 à 185 euros, car nous avons dû remplacer une douzaine de selles et de filets trop anciens. Pour les familles qui inscrivent plusieurs enfants la même semaine, le deuxième stage reste à 160 euros.\n\nLes inscriptions ouvriront sur notre site le mercredi 15 avril à 9 h. Nous n'acceptons plus les réservations par téléphone, qui nous faisaient perdre beaucoup de temps. Si vous n'avez pas accès à internet, vous pouvez venir vous inscrire au bureau du centre le samedi matin, de 10 h à 12 h.\n\nGrande nouveauté pour les adultes : des balades à cheval pour débutants, le samedi de 17 h à 18 h 30, en mai et en juin. Le casque et les bottes sont prêtés, il suffit d'apporter une tenue souple !\n\nEnfin, nous cherchons encore deux animateurs diplômés pour le mois d'août.\n\nÀ bientôt au centre,\n\nMaëla Le Cozic, responsable du centre équestre"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-medium-text-0013-1",
+				"stem": "Que doit remettre chaque stagiaire le premier jour ?",
+				"choices": [
+					"Un certificat médical récent.",
+					"Une tenue souple pour monter à cheval.",
+					"La carte d'adhérent de sa famille."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Whatever their age, trainees must hand in “un certificat médical de moins de trois mois”; the remark about comfortable clothes is for the adult rides.",
+					"de": "Unabhängig vom Alter muss man „un certificat médical de moins de trois mois“ abgeben; die bequeme Kleidung betrifft die Ausritte für Erwachsene."
+				}
+			},
+			{
+				"id": "b2-medium-text-0013-2",
+				"stem": "Pourquoi le prix des stages augmente-t-il ?",
+				"choices": [
+					"Les stages durent désormais plus longtemps.",
+					"Le club a embauché deux animateurs de plus.",
+					"Le club a dû remplacer du matériel trop ancien."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The price rises “car nous avons dû remplacer une douzaine de selles et de filets trop anciens” (old riding equipment had to be replaced). The two instructors are still being looked for.",
+					"de": "Der Preis steigt, „car nous avons dû remplacer une douzaine de selles et de filets trop anciens“ (alte Reitausrüstung musste ersetzt werden). Die zwei Betreuer werden noch gesucht."
+				}
+			},
+			{
+				"id": "b2-medium-text-0013-3",
+				"stem": "Comment une personne sans internet peut-elle s'inscrire ?",
+				"choices": [
+					"En appelant le club à partir du 15 avril.",
+					"En passant au bureau du centre le samedi matin.",
+					"En écrivant une lettre à la responsable."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Phone bookings are no longer accepted; without internet you can come “au bureau du centre le samedi matin, de 10 h à 12 h”.",
+					"de": "Telefonisch geht es nicht mehr; ohne Internet kommt man „au bureau du centre le samedi matin, de 10 h à 12 h“."
+				}
+			},
+			{
+				"id": "b2-medium-text-0013-4",
+				"stem": "Les balades à cheval pour adultes…",
+				"choices": [
+					"demandent d'apporter son propre casque.",
+					"ont lieu le samedi, en mai et en juin.",
+					"commencent le lundi 6 juillet au matin."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The rides are “le samedi de 17 h à 18 h 30, en mai et en juin”, and helmets are lent (“Le casque et les bottes sont prêtés”). The 6 July start is for the youth courses.",
+					"de": "Die Ausritte finden „le samedi de 17 h à 18 h 30, en mai et en juin“ statt, und Helme werden verliehen („Le casque et les bottes sont prêtés“). Der 6. Juli ist der Beginn der Jugendkurse."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-medium-text-0014",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Imprimerie Kessler & Fils – Mulhouse\nLa lettre du personnel – juin 2026\n\nChères collègues, chers collègues,\n\nComme annoncé lors de la réunion de mars, notre nouvelle presse numérique sera installée dans l'atelier 2 pendant la semaine du 20 juillet. Elle remplacera les deux vieilles machines offset, qui consommaient beaucoup d'énergie et demandaient de longs réglages. Grâce à elle, nous pourrons imprimer de petites quantités bien plus rapidement, ce que nos clients nous demandent de plus en plus souvent. Bien que cette presse soit plus simple à utiliser, une formation est obligatoire pour toutes les personnes qui travailleront dessus. Elle aura lieu du lundi 27 au mercredi 29 juillet, pendant les heures de travail.\n\nCe changement aura une autre conséquence : l'équipe de nuit, qui travaillait trois nuits par semaine, n'existera plus à la rentrée. Les huit collègues concernés ont tous été reçus individuellement et ont choisi de rejoindre l'équipe du matin ou celle de l'après-midi. Aucun poste ne sera supprimé.\n\nCôté environnement, nous sommes fiers de vous annoncer que l'imprimerie n'utilise plus, depuis mai, que des encres végétales. Le papier, lui, provient désormais à 90 % de forêts gérées durablement. Ces efforts nous ont permis d'obtenir un label qui nous ouvre les portes de nouveaux clients, en particulier des communes et des départements.\n\nEnfin, le CSE organise une sortie au château du Haut-Kœnigsbourg le samedi 26 septembre. Un car partira de l'imprimerie à 8 h 30, et la visite guidée sera suivie d'un déjeuner dans une ferme-auberge. La sortie est offerte aux salariés et à leur famille. Pour que nous puissions réserver le car et le repas, merci d'indiquer à Mme Wendling, à l'accueil, avant le 11 septembre, le nombre de personnes qui vous accompagneront.\n\nBonne lecture et bel été à tous,\n\nDidier Kessler, directeur"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-medium-text-0014-1",
+				"stem": "Quel avantage la nouvelle presse présente-t-elle ?",
+				"choices": [
+					"Elle ne demande aucune formation.",
+					"Elle imprime vite de petites quantités.",
+					"Elle fonctionne la nuit sans personnel."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "With the new press “nous pourrons imprimer de petites quantités bien plus rapidement”; training is still compulsory.",
+					"de": "Mit der neuen Maschine „nous pourrons imprimer de petites quantités bien plus rapidement“; eine Schulung ist trotzdem Pflicht."
+				}
+			},
+			{
+				"id": "b2-medium-text-0014-2",
+				"stem": "Que vont faire les salariés de l'équipe de nuit ?",
+				"choices": [
+					"Travailler seulement trois nuits par semaine.",
+					"Quitter l'entreprise à la rentrée.",
+					"Travailler le matin ou l'après-midi."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The night shift ends, and the eight employees “ont choisi de rejoindre l'équipe du matin ou celle de l'après-midi”; no job is cut.",
+					"de": "Die Nachtschicht entfällt, und die acht Beschäftigten „ont choisi de rejoindre l'équipe du matin ou celle de l'après-midi“; keine Stelle fällt weg."
+				}
+			},
+			{
+				"id": "b2-medium-text-0014-3",
+				"stem": "Qu'est-ce que l'imprimerie a obtenu grâce à ses efforts pour l'environnement ?",
+				"choices": [
+					"Une aide pour acheter la nouvelle presse.",
+					"Un label qui lui apporte de nouveaux clients.",
+					"Du papier qui vient à 100 % de forêts durables."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The efforts brought “un label qui nous ouvre les portes de nouveaux clients”; the paper comes from sustainable forests only to 90 %.",
+					"de": "Die Bemühungen brachten „un label qui nous ouvre les portes de nouveaux clients“; das Papier stammt nur zu 90 % aus nachhaltigen Wäldern."
+				}
+			},
+			{
+				"id": "b2-medium-text-0014-4",
+				"stem": "Que faut-il dire à Mme Wendling avant le 11 septembre ?",
+				"choices": [
+					"À quelle heure on souhaite partir en car.",
+					"Dans quelle équipe on préfère travailler.",
+					"Combien de proches viendront le 26 septembre."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Staff must tell her “le nombre de personnes qui vous accompagneront” on the outing, so that the coach and lunch can be booked; the departure time is already fixed.",
+					"de": "Man soll ihr „le nombre de personnes qui vous accompagneront“ zum Ausflug mitteilen, damit Bus und Essen reserviert werden können; die Abfahrtszeit steht schon fest."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-medium-text-0015",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Ville de Dax – Service des mobilités\nLe vendredi 4 septembre 2026\n\nMadame, Monsieur,\n\nÀ partir du lundi 5 octobre, une navette électrique gratuite circulera dans le centre-ville. Ce service, testé pendant trois mois l'an dernier, avait reçu un accueil très favorable : plus de 9 000 trajets avaient été effectués, notamment par des personnes âgées et des parents avec poussette.\n\nLa navette fera une boucle de quatre kilomètres entre la gare, les établissements thermaux, les halles et l'hôpital, avec douze arrêts. Elle passera toutes les quinze minutes, du lundi au samedi, de 7 h 30 à 19 h 30. Le dimanche, elle ne circulera que le matin, de 8 h à 13 h, pour desservir le marché. Le véhicule peut transporter vingt-deux personnes, dont une en fauteuil roulant.\n\nContrairement à ce qui se passait pendant l'essai, il ne sera plus nécessaire de réserver sa place. En revanche, les vélos ne seront pas acceptés à bord, faute de place.\n\nPour permettre le passage de la navette, le stationnement sera modifié dans deux rues : rue Saint-Vincent et rue des Carmes, les places seront supprimées et remplacées par un arrêt et une voie réservée. En compensation, la première heure au parking des Arènes sera gratuite à partir du 1er octobre, au lieu des vingt premières minutes aujourd'hui.\n\nCes aménagements seront réalisés du lundi 14 au vendredi 25 septembre et risquent de gêner un peu la circulation. Nous vous remercions par avance de votre compréhension.\n\nLe plan des arrêts est disponible à la mairie, à l'office de tourisme et sur le site de la ville. Si vous avez des remarques ou des questions, une réunion publique se tiendra le mercredi 16 septembre à 18 h, salle des fêtes.\n\nAvec nos salutations distinguées,\n\nLe service des mobilités"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-medium-text-0015-1",
+				"stem": "Pourquoi la ville met-elle en place cette navette ?",
+				"choices": [
+					"Le parking des Arènes est souvent complet.",
+					"Les bus de la ville passent trop rarement.",
+					"L'essai de l'an dernier a été un succès."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The service was tested last year and “avait reçu un accueil très favorable”, with more than 9,000 trips.",
+					"de": "Der Dienst wurde letztes Jahr getestet und „avait reçu un accueil très favorable“, mit über 9 000 Fahrten."
+				}
+			},
+			{
+				"id": "b2-medium-text-0015-2",
+				"stem": "Le dimanche, la navette…",
+				"choices": [
+					"ne roule que jusqu'à 13 h.",
+					"roule de 7 h 30 à 19 h 30.",
+					"ne s'arrête qu'à la gare."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "On Sundays “elle ne circulera que le matin, de 8 h à 13 h”, for the market.",
+					"de": "Sonntags „elle ne circulera que le matin, de 8 h à 13 h“, wegen des Markts."
+				}
+			},
+			{
+				"id": "b2-medium-text-0015-3",
+				"stem": "Qu'est-ce qui sera différent par rapport à l'essai ?",
+				"choices": [
+					"On n'aura plus besoin de réserver.",
+					"Les vélos pourront monter à bord.",
+					"Le trajet coûtera un euro."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“Contrairement à ce qui se passait pendant l'essai, il ne sera plus nécessaire de réserver”; bikes are still not allowed and the shuttle is free.",
+					"de": "„Contrairement à ce qui se passait pendant l'essai, il ne sera plus nécessaire de réserver“; Fahrräder sind nicht erlaubt, und die Fahrt ist kostenlos."
+				}
+			},
+			{
+				"id": "b2-medium-text-0015-4",
+				"stem": "Qu'est-ce qui change au parking des Arènes ?",
+				"choices": [
+					"La première heure y devient gratuite.",
+					"On ne pourra plus s'y garer en octobre.",
+					"Seules les vingt premières minutes y sont gratuites."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "From 1 October “la première heure […] sera gratuite”, instead of only the first twenty minutes today.",
+					"de": "Ab dem 1. Oktober „la première heure […] sera gratuite“, statt wie bisher nur die ersten zwanzig Minuten."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-medium-text-0016",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Quatre jours au bout du monde\n\nSalut à tous ! Ici Weronika. Je rentre tout juste d'Ouessant, l'île la plus à l'ouest de la France. Je devais y rester du jeudi 21 au dimanche 24 mai, mais finalement, je suis rentrée un jour plus tard.\n\nPour y aller, j'ai pris le bateau au Conquet, un petit port près de Brest. La traversée dure à peine plus d'une heure, mais la mer était agitée et la moitié des passagers ont été malades. Moi, j'avais suivi le conseil de ma logeuse : rester dehors et regarder l'horizon. Ça a marché !\n\nSur l'île, les visiteurs ne peuvent pas venir avec leur voiture, alors j'ai loué un vélo pour trois jours dès mon arrivée. Ouessant ne mesure que huit kilomètres de long, mais le vent souffle si fort qu'on se fatigue très vite. Le deuxième jour, j'ai donc laissé le vélo et j'ai fait le tour de la côte nord à pied, au milieu des moutons noirs qui vivent en liberté sur l'île.\n\nCe qui m'a le plus marquée, ce sont les couleurs : le vert de l'herbe, le gris des rochers et le bleu presque turquoise de l'eau dans certaines criques. Le soir, j'allais voir le coucher du soleil près du phare du Créac'h, dont la lumière est l'une des plus puissantes d'Europe.\n\nLe dimanche, une tempête a empêché le dernier bateau de partir. J'ai dû passer une nuit de plus sur l'île, mais heureusement, la propriétaire de ma chambre d'hôtes m'a gardée sans me la faire payer. J'ai pu rentrer le lundi matin, qui était férié, donc je n'ai même pas manqué le travail.\n\nUn conseil : réservez votre logement longtemps à l'avance. Pour l'été, tout est souvent complet dès le mois de mars."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-medium-text-0016-1",
+				"stem": "Qu'est-ce qui a aidé Weronika pendant la traversée ?",
+				"choices": [
+					"Prendre un médicament avant de partir.",
+					"Rester dehors en regardant l'horizon.",
+					"S'asseoir à l'intérieur avec sa logeuse."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "She followed her landlady's advice: “rester dehors et regarder l'horizon”, and it worked.",
+					"de": "Sie folgte dem Rat ihrer Vermieterin: „rester dehors et regarder l'horizon“, und es klappte."
+				}
+			},
+			{
+				"id": "b2-medium-text-0016-2",
+				"stem": "Pourquoi a-t-elle fait le tour de la côte nord à pied ?",
+				"choices": [
+					"Les vélos étaient interdits sur la côte.",
+					"Le vent rendait le vélo trop fatigant.",
+					"Elle avait loué son vélo pour un jour."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The wind is so strong “qu'on se fatigue très vite” on a bike, so she left it and walked; she had rented it for three days.",
+					"de": "Der Wind ist so stark, „qu'on se fatigue très vite“, deshalb ließ sie das Rad stehen; gemietet hatte sie es für drei Tage."
+				}
+			},
+			{
+				"id": "b2-medium-text-0016-3",
+				"stem": "Que faisait Weronika le soir ?",
+				"choices": [
+					"Elle se baignait dans une petite crique à l'eau turquoise.",
+					"Elle se promenait au milieu des moutons noirs.",
+					"Elle regardait le soleil se coucher près d'un phare."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "In the evening she went to watch “le coucher du soleil près du phare du Créac'h”; the walk among the sheep was on the second day.",
+					"de": "Abends sah sie sich „le coucher du soleil près du phare du Créac'h“ an; der Spaziergang zwischen den Schafen war am zweiten Tag."
+				}
+			},
+			{
+				"id": "b2-medium-text-0016-4",
+				"stem": "Pourquoi est-elle restée une nuit de plus ?",
+				"choices": [
+					"Elle voulait profiter du lundi férié.",
+					"Le mauvais temps a bloqué le bateau.",
+					"Le bateau du dimanche était complet."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“Une tempête a empêché le dernier bateau de partir”: a storm stopped the boat; the bank holiday only meant she did not miss work.",
+					"de": "„Une tempête a empêché le dernier bateau de partir“: Ein Sturm hielt das Schiff zurück; der Feiertag bedeutete nur, dass sie keine Arbeit verpasste."
+				}
+			}
+		]
+	}
+]

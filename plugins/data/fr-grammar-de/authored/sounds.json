@@ -87,7 +87,7 @@
 							"èté",
 							"ete"
 						],
-						"noOrder": true,
+						"noOrder": false,
 						"contrast": false,
 						"kinds": [
 							"similar",
@@ -196,7 +196,7 @@
 				"body": [
 					"Das Französische hat Nasalvokale: Der Vokal wird mit gesenktem Gaumensegel gesprochen, sodass die Luft gleichzeitig durch Nase und Mund entweicht, und es folgt kein n- oder m-Laut. Das n oder m in der Schreibung markiert nur den Nasal. /ɑ̃/, geschrieben an, am, en oder em, ist ein dunkles a durch die Nase: enfant (Kind) /ɑ̃fɑ̃/, chambre (Schlafzimmer) /ʃɑ̃bʁ/, temps /tɑ̃/. /ɔ̃/, geschrieben on oder om, ist ein gerundetes o durch die Nase: bon (gut) /bɔ̃/, nom /nɔ̃/. /ɛ̃/, geschrieben in, im, ain, aim, ein oder yn, ist ein offenes e durch die Nase: vin (Wein) /vɛ̃/, pain (Brot) /pɛ̃/, plein /plɛ̃/. Die Endung -ien ist /jɛ̃/ (bien, chien) und -éen ist /eɛ̃/ (européen); auch in einigen anderen Wörtern ist en /ɛ̃/ (examen /ɛɡzamɛ̃/).",
 					"Der vierte Nasal, /œ̃/, geschrieben un oder um, ist ein gerundetes /ɛ̃/: un /œ̃/, brun, parfum. Die Wörterbücher führen ihn noch, und die Lautschrift hier schreibt ihn, aber die meisten Sprecher in Frankreich sagen heute /ɛ̃/ an seiner Stelle, sodass brin und brun gleich klingen; im Süden und in Belgien wird der Unterschied noch gemacht. Für dich zählt vor allem, die anderen drei auseinanderzuhalten: vent /vɑ̃/ (Wind), vont /vɔ̃/ (sie gehen) und vin /vɛ̃/ (Wein) sind drei verschiedene Wörter. Aus Lehnwörtern wie Restaurant, Chance oder Parfum kennst du die Nasale vielleicht schon, doch im Deutschen spricht man sie oft mit einem ng (Restorang); genau das ist der typische Fehler. Hör mit dem Laut auf, bevor die Zunge den Gaumen berührt.",
-					"Ein Vokal ist nur nasal, wenn das n oder m in derselben Silbe steht, also vor einem weiteren Konsonanten oder am Wortende. Folgt auf das n oder m ein Vokal oder ist es verdoppelt, ist der Vokal oral und das n wird gesprochen: bon /bɔ̃/, aber bonne /bɔn/, an /ɑ̃/, aber âne /ɑn/, fin /fɛ̃/, aber fine /fin/, un /œ̃/, aber une /yn/. Ausnahmen sind einige Wörter mit emm- oder enn- am Anfang, die den Nasal behalten: emmener /ɑ̃mne/, ennui /ɑ̃nɥi/. Deshalb verlieren viele weibliche Formen den Nasal: italien /italjɛ̃/, italienne /italjɛn/. Beachte auch: französisch bon klingt ganz anders als die Stadt Bonn. Vor p und b schreibt man m statt n: chambre, impossible, nombre, ensemble. In der Liaison hört man das n, und der Vokal bleibt meist nasal: un‿ami /œ̃n‿ami/, mon‿enfant /mɔ̃n‿ɑ̃fɑ̃/; einige Adjektive verlieren ihn, wie in der weiblichen Form: bon‿ami /bɔn‿ami/, prochain‿arrêt /pʁɔʃɛn‿aʁɛ/."
+					"Ein Vokal ist nur nasal, wenn das n oder m in derselben Silbe steht, also vor einem weiteren Konsonanten oder am Wortende. Folgt auf das n oder m ein Vokal oder ist es verdoppelt, ist der Vokal oral und das n wird gesprochen: bon /bɔ̃/, aber bonne /bɔn/, an /ɑ̃/, aber âne /ɑn/, fin /fɛ̃/, aber fine /fin/, un /œ̃/, aber une /yn/. Ausnahmen sind einige Wörter mit emm- oder enn- am Anfang, die den Nasal behalten: emmener /ɑ̃mne/, ennui /ɑ̃nɥi/. Deshalb verlieren viele weibliche Formen den Nasal: italien /italjɛ̃/, italienne /italjɛn/. Beachte auch: Die Stadt Bonn klingt wie bonne, nicht wie bon /bɔ̃/. Vor p und b schreibt man m statt n: chambre, impossible, nombre, ensemble. In der Liaison hört man das n, und der Vokal bleibt meist nasal: un‿ami /œ̃n‿ami/, mon‿enfant /mɔ̃n‿ɑ̃fɑ̃/; einige Adjektive verlieren ihn, wie in der weiblichen Form: bon‿ami /bɔn‿ami/, prochain‿arrêt /pʁɔʃɛn‿aʁɛ/."
 				],
 				"examples": [
 					{
@@ -762,7 +762,7 @@
 							"mangons",
 							"mangeont"
 						],
-						"noOrder": true,
+						"noOrder": false,
 						"contrast": false,
 						"kinds": [
 							"similar",
@@ -779,7 +779,7 @@
 							"commencons",
 							"commenssons"
 						],
-						"noOrder": true,
+						"noOrder": false,
 						"contrast": false,
 						"kinds": [
 							"similar",
@@ -1301,7 +1301,7 @@
 							"si il",
 							"sil"
 						],
-						"noOrder": true,
+						"noOrder": false,
 						"contrast": true,
 						"kinds": [
 							"similar",
@@ -1318,7 +1318,7 @@
 							"S'elle",
 							"Si'elle"
 						],
-						"noOrder": true,
+						"noOrder": false,
 						"contrast": true,
 						"kinds": [
 							"similar",
@@ -1410,7 +1410,7 @@
 				"body": [
 					"Das Französische verbindet Wörter stärker als das Deutsche. Beim enchaînement rückt ein Konsonant, der am Wortende immer gesprochen wird, an den Anfang der nächsten Silbe, wenn ein Vokal folgt: elle arrive (sie kommt an) wird /ɛ.la.ʁiv/ gesprochen, e-la-rive, und une amie ist /y.na.mi/. In dieser Lektion markieren einige Lautschriften die Silben mit einem Punkt, um das zu zeigen. Anders als bei der Liaison kommt nichts Stummes zurück; ein Laut wechselt nur seinen Platz. Darum enden französische Silben meist auf einen Vokal, und man hört einen Strom statt einzelner Wörter; deshalb wirkt gesprochenes Französisch anfangs so schnell.",
 					"Das stumme e (/ə/) wird oft nicht gesprochen. Im Wortinneren nach einem einzelnen Konsonanten fällt es meist weg: samedi /samdi/, appartement /apaʁtmɑ̃/, maintenant, tellement. In einer Kette kleiner Wörter fällt jedes zweite weg: je ne sais pas ist in normaler Rede /ʒən sɛ pa/, je te le dis /ʒət lə di/. Als Faustregel bleibt es, wenn sonst drei Konsonanten zusammenstoßen würden (vendredi /vɑ̃dʁədi/, une petite table), und zwei hintereinander fallen nie weg. In schneller, lockerer Rede fällt noch mehr weg (/ʃɛ pa/ für je sais pas, wobei auch das ne entfällt). Die Lautschrift in dieser Lektion zeigt die üblichen Auslassungen im Alltag; das geschriebene Französisch behält jedes e.",
-					"Das Französische hat keine Wortbetonung im deutschen Sinn. Alle Silben sind etwa gleich lang und gleich stark, und nur die letzte volle Silbe einer Rhythmusgruppe, also einiger zusammengehöriger Wörter, ist etwas länger und höher: un pro-blème, mon ap-par-te-ment, mon ap-par-te-ment est pe-tit. Die Betonung eines Wortes wandert also mit seiner Gruppe: In petit ist die zweite Silbe lang, in petit-déjeuner nicht. Betone nicht nach deutscher Gewohnheit die erste Silbe (nicht SAmedi, nicht CAfé wie in Kaffee), und verkürze die unbetonten Silben nicht: Gib jeder Silbe ihren vollen Vokal und halte den Takt gleichmäßig wie eine Schreibmaschine; dann dehne die letzte."
+					"Das Französische hat keine Wortbetonung im deutschen Sinn. Alle Silben sind etwa gleich lang und gleich stark, und nur die letzte volle Silbe einer Rhythmusgruppe, also einiger zusammengehöriger Wörter, ist etwas länger und trägt das Steigen oder Fallen der Melodie: un pro-blème, mon ap-par-te-ment, mon ap-par-te-ment est pe-tit. Die Betonung eines Wortes wandert also mit seiner Gruppe: In petit ist die zweite Silbe lang, in petit-déjeuner nicht. Betone nicht nach deutscher Gewohnheit die erste Silbe (nicht SAmedi, nicht CAfé wie in Kaffee), und verkürze die unbetonten Silben nicht: Gib jeder Silbe ihren vollen Vokal und halte den Takt gleichmäßig wie eine Schreibmaschine; dann dehne die letzte."
 				],
 				"examples": [
 					{
@@ -1423,7 +1423,7 @@
 							"arive",
 							"arrivent"
 						],
-						"noOrder": true,
+						"noOrder": false,
 						"contrast": false,
 						"kinds": [
 							"similar",
@@ -1440,7 +1440,7 @@
 							"samdi",
 							"samedie"
 						],
-						"noOrder": true,
+						"noOrder": false,
 						"contrast": true,
 						"kinds": [
 							"similar",
@@ -1595,7 +1595,7 @@
 							"vient",
 							"venir"
 						],
-						"noOrder": true,
+						"noOrder": false,
 						"contrast": true,
 						"kinds": [
 							"similar",
@@ -1612,7 +1612,7 @@
 							"vient",
 							"venir"
 						],
-						"noOrder": true,
+						"noOrder": false,
 						"contrast": true,
 						"kinds": [
 							"similar",

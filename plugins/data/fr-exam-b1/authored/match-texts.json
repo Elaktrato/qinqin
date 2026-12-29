@@ -1,0 +1,978 @@
+[
+	{
+		"id": "b1-match-texts-0001",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Langue des signes française : premiers pas\nVous voulez communiquer avec une collègue ou un voisin sourd ? Apprenez les gestes de base et l'alphabet. Le lundi, de 18 h à 20 h, pendant douze semaines. Dix personnes au maximum. 160 €, réduction pour les demandeurs d'emploi.",
+			"Parler en public sans stress\nVous devez présenter un projet en réunion et vous avez peur ? Exercices de voix et de respiration, petites présentations filmées. Deux samedis, les 7 et 14 mars 2026, de 9 h à 17 h. 190 €, repas de midi compris.",
+			"Comptabilité pour les petites entreprises\nVous venez de créer votre entreprise ? Apprenez à faire vos factures, à suivre vos dépenses et à préparer vos déclarations. Le jeudi soir, de 19 h à 21 h 30. Il faut déjà savoir utiliser un tableur. 220 € les dix séances.",
+			"Bureautique pour débutants\nVous n'avez presque jamais utilisé d'ordinateur ? Vous apprendrez à écrire une lettre, à envoyer un e-mail avec une pièce jointe et à ranger vos fichiers. Le mardi matin, de 9 h à 11 h. Ordinateurs prêtés. 90 € le trimestre.",
+			"Préparer le code de la route\nCours en salle avec un moniteur d'auto-école et tests sur tablette, pour réussir l'examen théorique du permis. Le mercredi, de 14 h à 16 h, et le samedi, de 10 h à 12 h. À partir de 15 ans. 130 € pour deux mois.",
+			"La photo avec votre téléphone\nLa lumière, le cadre, les retouches simples : prenez de belles photos sans appareil cher. Trois mercredis soir, de 18 h 30 à 20 h 30, puis une sortie en ville le dimanche matin. 75 € en tout.",
+			"Bricolage : les bases à la maison\nPercer un mur, fixer une étagère, changer le joint d'un robinet : venez avec vos questions ! Atelier pratique le samedi, de 14 h à 17 h, une fois par mois. Tous les outils sont fournis. 25 € l'atelier."
+		],
+		"questions": [
+			{
+				"id": "b1-match-texts-0001-1",
+				"stem": "Vous venez d'ouvrir un petit restaurant et vous voulez apprendre à faire vos comptes vous-même. Vous savez déjà travailler avec un tableur.",
+				"answer": 2,
+				"explanation": {
+					"en": "The accounting course is for people who have just started a business (\"Vous venez de créer votre entreprise\") and asks that you already use a spreadsheet. The office course is for beginners on a computer.",
+					"de": "Der Buchhaltungskurs ist für Leute, die gerade ein Unternehmen gegründet haben („Vous venez de créer votre entreprise“), und setzt Tabellenkenntnisse voraus. Der Bürokurs ist für Computer-Anfänger."
+				}
+			},
+			{
+				"id": "b1-match-texts-0001-2",
+				"stem": "Votre nouveau collègue est sourd. Vous aimeriez pouvoir lui dire quelques mots dans sa langue.",
+				"answer": 0,
+				"explanation": {
+					"en": "The sign-language course is for people who want to communicate with a deaf colleague (\"une collègue ou un voisin sourd\").",
+					"de": "Der Gebärdensprachkurs richtet sich an Leute, die mit einer gehörlosen Kollegin oder einem Nachbarn sprechen wollen („une collègue ou un voisin sourd“)."
+				}
+			},
+			{
+				"id": "b1-match-texts-0001-3",
+				"stem": "Dans un mois, vous devez présenter les résultats de votre équipe à la direction, mais parler devant un groupe vous rend nerveux.",
+				"answer": 1,
+				"explanation": {
+					"en": "\"Parler en public sans stress\" is for people who must present a project at a meeting and are afraid of it.",
+					"de": "„Parler en public sans stress“ ist für Leute, die in einer Sitzung ein Projekt vorstellen müssen und Angst davor haben."
+				}
+			},
+			{
+				"id": "b1-match-texts-0001-4",
+				"stem": "Votre fils a 16 ans. Il veut se préparer à l'examen théorique du permis de conduire et il est libre le mercredi après-midi.",
+				"answer": 4,
+				"explanation": {
+					"en": "The highway-code course prepares the theory part of the driving test, on Wednesday afternoons, from age 15 (\"À partir de 15 ans\").",
+					"de": "Der Kurs zur Straßenverkehrsordnung bereitet auf die theoretische Führerscheinprüfung vor, mittwochs nachmittags, ab 15 Jahren („À partir de 15 ans“)."
+				}
+			},
+			{
+				"id": "b1-match-texts-0001-5",
+				"stem": "Vous voulez apprendre à fixer vous-même des étagères au mur, mais vous n'avez pas d'outils.",
+				"answer": 6,
+				"explanation": {
+					"en": "The DIY workshop teaches how to drill a wall and put up a shelf, and the tools are provided (\"Tous les outils sont fournis\").",
+					"de": "Der Heimwerker-Workshop zeigt, wie man in die Wand bohrt und ein Regal befestigt; das Werkzeug wird gestellt („Tous les outils sont fournis“)."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-match-texts-0002",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"T2 meublé à Lille, quartier Vauban\n42 m², 3e étage avec ascenseur, près du parc de la Citadelle. Loyer : 690 € charges comprises. Disponible le 1er septembre 2026, bail d'un an minimum. Non-fumeurs uniquement. Visites le samedi.",
+			"Studio de 20 m² à Villeneuve-d'Ascq\nÀ cinq minutes à pied du métro et de l'université. Coin cuisine, douche. 420 € par mois + 30 € de charges. Libre tout de suite. Location de septembre à juin seulement, idéal pour un étudiant.",
+			"Maison de ville à Roubaix\nTrois chambres, petite cour, cave. Loyer : 950 € hors charges. Quartier calme, l'école primaire est au bout de la rue. Disponible à partir du 1er octobre 2026. Un garant est demandé.",
+			"Je loue mon T2 pour l'été\nJe pars en stage à l'étranger de juin à août 2026 : je loue mon appartement meublé du Vieux-Lille pendant ces trois mois. 600 € par mois, internet compris. Idéal pour une personne qui vient travailler à Lille pour l'été.",
+			"T3 non meublé à Lille-Fives\n65 m², grand balcon, 2e étage sans ascenseur. 820 € charges comprises. Les animaux sont acceptés. Place de parking possible dans la cour, 50 € par mois en plus. Libre le 15 septembre 2026.",
+			"Colocation à Lille-Moulins\nNous sommes trois jeunes qui travaillons et nous cherchons une quatrième personne pour une chambre de 14 m². 380 € tout compris. Salon, cuisine et jardin en commun. Pas d'animaux, s'il vous plaît.",
+			"Appartement accessible en fauteuil roulant\nT2 de 50 m² au rez-de-chaussée, à Lille-Centre. Portes larges, salle de bain adaptée avec douche de plain-pied. 740 € charges comprises. Proche du tramway et des commerces. Disponible le 1er novembre 2026."
+		],
+		"questions": [
+			{
+				"id": "b1-match-texts-0002-1",
+				"stem": "Votre entreprise vous envoie à Lille de juin à août. Vous cherchez un logement avec des meubles pour ces trois mois seulement.",
+				"answer": 3,
+				"explanation": {
+					"en": "The owner rents out the furnished flat only while away from June to August (\"pendant ces trois mois\"). The Vauban flat is also furnished, but needs a lease of at least one year.",
+					"de": "Die Wohnung wird nur von Juni bis August möbliert vermietet („pendant ces trois mois“). Die Wohnung in Vauban ist auch möbliert, aber man muss mindestens ein Jahr mieten."
+				}
+			},
+			{
+				"id": "b1-match-texts-0002-2",
+				"stem": "En septembre, vous commencez vos études à l'université et vous voulez y aller à pied.",
+				"answer": 1,
+				"explanation": {
+					"en": "The studio is five minutes' walk from the university (\"À cinq minutes à pied du métro et de l'université\") and is meant for a student.",
+					"de": "Das Studio liegt fünf Gehminuten von der Universität entfernt („À cinq minutes à pied du métro et de l'université“) und ist für Studierende gedacht."
+				}
+			},
+			{
+				"id": "b1-match-texts-0002-3",
+				"stem": "Vous avez une voiture et un chien, et vous ne voulez pas payer plus de 900 € par mois en tout.",
+				"answer": 4,
+				"explanation": {
+					"en": "The Fives flat accepts animals and has a parking space: 820 € + 50 € = 870 € a month. The Roubaix house costs 950 € even without the service charges.",
+					"de": "Die Wohnung in Fives erlaubt Tiere und hat einen Parkplatz: 820 € + 50 € = 870 € im Monat. Das Haus in Roubaix kostet schon ohne Nebenkosten 950 €."
+				}
+			},
+			{
+				"id": "b1-match-texts-0002-4",
+				"stem": "Votre mère se déplace en fauteuil roulant et voudrait habiter près des magasins.",
+				"answer": 6,
+				"explanation": {
+					"en": "This flat is on the ground floor with wide doors and an adapted bathroom, close to the shops (\"Proche du tramway et des commerces\").",
+					"de": "Diese Wohnung liegt im Erdgeschoss, hat breite Türen und ein angepasstes Bad und ist nah an den Geschäften („Proche du tramway et des commerces“)."
+				}
+			},
+			{
+				"id": "b1-match-texts-0002-5",
+				"stem": "Vous avez trois enfants et vous voulez qu'ils puissent aller à l'école à pied tout seuls.",
+				"answer": 2,
+				"explanation": {
+					"en": "The Roubaix house has three bedrooms and the primary school is at the end of the street (\"l'école primaire est au bout de la rue\").",
+					"de": "Das Haus in Roubaix hat drei Schlafzimmer, und die Grundschule ist am Ende der Straße („l'école primaire est au bout de la rue“)."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-match-texts-0003",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Trottinette électrique, 2 ans\nAutonomie de 25 km, vitesse maximale de 25 km/h. Elle se plie et se porte facilement dans le train. Chargeur fourni. 180 €. Je la vends parce que j'habite maintenant à côté de mon travail. Malo, 06 44 18 27 90.",
+			"Appareil photo reflex avec deux objectifs\nTrès bon état, peu utilisé, avec un sac et une carte mémoire. Parfait pour débuter. 350 €, ou 280 € sans le grand objectif. Vous pouvez l'essayer avant de l'acheter, à Grenoble centre.",
+			"Machine à pain\nElle fait aussi la pâte à pizza et la confiture. Mode d'emploi en français et livre de recettes. 35 €. À venir chercher à Échirolles, le soir après 19 h. Je ne réponds pas aux messages après 22 h.",
+			"Kayak gonflable pour deux personnes\nAvec pagaies, pompe et sac de transport : il entre dans le coffre d'une petite voiture. Utilisé trois fois sur le lac de Paladru. 220 €. À venir chercher à Voiron, je n'envoie pas par la poste.",
+			"Aspirateur robot\nIl nettoie seul quand vous n'êtes pas là, puis il retourne se recharger. On le programme avec une application sur le téléphone. Batterie neuve. 120 €. Je peux vous le livrer gratuitement dans Grenoble.",
+			"Télescope pour débutants\nPour observer la Lune et les planètes depuis votre balcon. Avec un pied et un petit guide du ciel. 90 €. Vendu par le club d'astronomie de Meylan, qui invite l'acheteur à une de ses soirées d'observation.",
+			"Quatre pneus neige, taille 195/65 R15\nUtilisés un seul hiver, ils sont comme neufs. Ils vont sur une petite voiture de ville. 200 € les quatre ou 60 € le pneu. Attention : je ne les monte pas sur votre voiture."
+		],
+		"questions": [
+			{
+				"id": "b1-match-texts-0003-1",
+				"stem": "Pour aller au travail, vous faites une partie du trajet en train. Vous cherchez un moyen de transport qui ne prend pas de place.",
+				"answer": 0,
+				"explanation": {
+					"en": "The e-scooter folds and is easy to carry on the train (\"Elle se plie et se porte facilement dans le train\").",
+					"de": "Der E-Roller lässt sich zusammenklappen und leicht im Zug tragen („Elle se plie et se porte facilement dans le train“)."
+				}
+			},
+			{
+				"id": "b1-match-texts-0003-2",
+				"stem": "Cet été, vous partez au bord d'un lac avec votre compagne et vous voulez vous promener sur l'eau à deux.",
+				"answer": 3,
+				"explanation": {
+					"en": "The inflatable kayak is for two people and has already been used on a lake.",
+					"de": "Das aufblasbare Kajak ist für zwei Personen und wurde schon auf einem See benutzt („pour deux personnes“)."
+				}
+			},
+			{
+				"id": "b1-match-texts-0003-3",
+				"stem": "Vous voulez apprendre la photographie, mais vous voulez tester le matériel avant de payer.",
+				"answer": 1,
+				"explanation": {
+					"en": "The seller of the camera lets you try it before buying (\"Vous pouvez l'essayer avant de l'acheter\").",
+					"de": "Der Verkäufer der Kamera lässt Sie sie vor dem Kauf ausprobieren („Vous pouvez l'essayer avant de l'acheter“)."
+				}
+			},
+			{
+				"id": "b1-match-texts-0003-4",
+				"stem": "Vous n'avez pas le temps de faire le ménage et pas de voiture pour aller chercher un appareil chez le vendeur.",
+				"answer": 4,
+				"explanation": {
+					"en": "The robot vacuum cleans on its own and the seller delivers it free in Grenoble (\"Je peux vous le livrer gratuitement\"). The bread maker must be collected.",
+					"de": "Der Saugroboter putzt allein, und der Verkäufer liefert ihn in Grenoble kostenlos („Je peux vous le livrer gratuitement“). Die Brotbackmaschine muss man abholen."
+				}
+			},
+			{
+				"id": "b1-match-texts-0003-5",
+				"stem": "Votre fille s'intéresse au ciel la nuit et vous voudriez qu'elle rencontre des gens qui ont la même passion.",
+				"answer": 5,
+				"explanation": {
+					"en": "The telescope is sold by an astronomy club that invites the buyer to one of its observation evenings.",
+					"de": "Das Teleskop verkauft ein Astronomieverein, der den Käufer zu einem Beobachtungsabend einlädt („qui invite l'acheteur à une de ses soirées d'observation“)."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-match-texts-0004",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Le Cèdre, traiteur libanais\nHoumous, taboulé, falafels et pâtisseries au miel. Vente à emporter uniquement, du mardi au dimanche, de 11 h à 20 h. Pour vos fêtes, nous préparons des plateaux pour 10 à 50 personnes : commandez trois jours avant.",
+			"Brunch du dimanche au Petit Grenier\nUn grand buffet sucré et salé de 10 h 30 à 15 h, avec des jus de fruits frais. 26 € par adulte, 12 € pour les moins de 10 ans. Coin jeux pour les enfants. Réservation conseillée.",
+			"Salon de thé Bergamote\nPlus de quarante thés et des gâteaux faits maison. Ouvert du mercredi au samedi, de 14 h à 19 h. C'est calme et le wifi est gratuit : beaucoup d'étudiants viennent y travailler l'après-midi.",
+			"Le Grain de Blé\nRestaurant entièrement sans gluten : même le pain et les desserts ! Menu du midi à 17 €, du lundi au vendredi. Le soir, nous sommes ouverts seulement le vendredi et le samedi, de 19 h à 22 h.",
+			"Food truck « Pierogi Basia »\nRaviolis polonais au fromage, à la viande ou aux champignons. Le mardi midi devant la gare, le jeudi midi sur le campus de l'université de Nancy. Une portion : 9 €. Paiement par carte accepté.",
+			"Chef Anh à domicile\nJe viens cuisiner chez vous un repas de fête pour 4 à 12 personnes : je fais les courses, je prépare tout dans votre cuisine et je range après. À partir de 45 € par personne. Contactez-moi deux semaines avant.",
+			"La Table de Stanislas\nCuisine gastronomique de Lorraine, menu de sept plats à 85 €. Ouvert du mardi au samedi, le soir seulement. Une salle privée pour 20 personnes est disponible pour les repas d'entreprise."
+		],
+		"questions": [
+			{
+				"id": "b1-match-texts-0004-1",
+				"stem": "Pour vos 40 ans, vous invitez dix amis chez vous. Vous voulez que quelqu'un vienne préparer le repas dans votre cuisine.",
+				"answer": 5,
+				"explanation": {
+					"en": "Chef Anh comes to your home and cooks a party meal for 4 to 12 people in your kitchen (\"je prépare tout dans votre cuisine\"). The Lebanese caterer only sells food to take away.",
+					"de": "Chef Anh kommt zu Ihnen und kocht ein Festessen für 4 bis 12 Personen in Ihrer Küche („je prépare tout dans votre cuisine“). Der libanesische Partyservice verkauft nur zum Mitnehmen."
+				}
+			},
+			{
+				"id": "b1-match-texts-0004-2",
+				"stem": "Vous ne pouvez pas manger de gluten et vous voulez dîner au restaurant un samedi soir.",
+				"answer": 3,
+				"explanation": {
+					"en": "Le Grain de Blé is completely gluten-free and open on Friday and Saturday evenings (\"le vendredi et le samedi\").",
+					"de": "Le Grain de Blé ist ganz glutenfrei und freitag- und samstagabends geöffnet („le vendredi et le samedi“)."
+				}
+			},
+			{
+				"id": "b1-match-texts-0004-3",
+				"stem": "Vous êtes étudiant et, le jeudi, vous voulez déjeuner rapidement sans quitter le campus.",
+				"answer": 4,
+				"explanation": {
+					"en": "The food truck is on the university campus on Thursday lunchtime (\"le jeudi midi sur le campus\"). On Tuesday it is at the station.",
+					"de": "Der Foodtruck steht donnerstags mittags auf dem Campus („le jeudi midi sur le campus“). Dienstags steht er am Bahnhof."
+				}
+			},
+			{
+				"id": "b1-match-texts-0004-4",
+				"stem": "Votre entreprise veut organiser un dîner pour quinze employés dans une salle rien que pour eux.",
+				"answer": 6,
+				"explanation": {
+					"en": "La Table de Stanislas has a private room for 20 people for company meals (\"une salle privée pour 20 personnes\").",
+					"de": "La Table de Stanislas hat einen eigenen Raum für 20 Personen für Firmenessen („une salle privée pour 20 personnes“)."
+				}
+			},
+			{
+				"id": "b1-match-texts-0004-5",
+				"stem": "Le dimanche matin, vous voulez sortir manger avec vos enfants de 5 et 7 ans.",
+				"answer": 1,
+				"explanation": {
+					"en": "The Sunday brunch starts at 10.30, has a lower price for children under 10 and a play corner (\"Coin jeux pour les enfants\").",
+					"de": "Der Sonntagsbrunch beginnt um 10.30 Uhr, ist für Kinder unter 10 billiger und hat eine Spielecke („Coin jeux pour les enfants“)."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-match-texts-0005",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Club d'aviron d'Angers\nRamez sur la Maine en équipe de quatre ! Il faut savoir nager 50 mètres. Entraînements le mercredi soir et le samedi matin. Trois séances d'essai gratuites en septembre. Cotisation : 210 € par an, bateaux fournis.",
+			"Théâtre d'improvisation « Les Imprévus »\nPas de texte à apprendre : on invente des scènes ensemble, à partir d'une idée du public. Pour les adultes, débutants bienvenus. Le jeudi, de 20 h à 22 h, salle Jean-Vilar. Un spectacle par trimestre.",
+			"Cercle de généalogie de l'Anjou\nVous voulez connaître l'histoire de votre famille ? Nous vous aidons à chercher vos ancêtres dans les archives et sur internet. Permanence le premier samedi du mois, de 14 h à 17 h. Adhésion : 20 € par an.",
+			"Les Abeilles du Lac\nClub d'apiculture : apprenez à vous occuper d'une ruche avec des apiculteurs qui ont de l'expérience. Rendez-vous le dimanche matin, d'avril à septembre, au rucher du parc. Tenue de protection prêtée. Récolte du miel en juillet.",
+			"Danse bretonne – cercle Ar Vro\nDanses en ronde et en couple, pour tous les âges. Le mardi, de 20 h 30 à 22 h 30. Pas besoin de venir avec un ou une partenaire. Le dernier samedi du mois, grande soirée dansante avec des musiciens.",
+			"Cyclotourisme angevin\nSorties à vélo de 60 à 100 km sur les routes de la vallée de la Loire, le dimanche à 8 h. Vitesse moyenne : 25 km/h. Pour les cyclistes bien entraînés seulement. Le casque est obligatoire.",
+			"Balades à vélo du jeudi\nPetites sorties tranquilles de 20 km sur les pistes cyclables, avec des pauses. Le jeudi, de 14 h à 17 h. Pour les retraités et pour toutes les personnes qui veulent reprendre le vélo doucement. Gratuit."
+		],
+		"questions": [
+			{
+				"id": "b1-match-texts-0005-1",
+				"stem": "Vous aimez être sur scène, mais vous avez du mal à apprendre un rôle par cœur. Vous êtes libre le jeudi soir.",
+				"answer": 1,
+				"explanation": {
+					"en": "In the improvisation group there is no text to learn (\"Pas de texte à apprendre\"), and it meets on Thursday evenings.",
+					"de": "In der Improvisationsgruppe muss man keinen Text lernen („Pas de texte à apprendre“), und sie trifft sich donnerstagabends."
+				}
+			},
+			{
+				"id": "b1-match-texts-0005-2",
+				"stem": "Votre grand-père a trouvé de vieilles photos et il voudrait savoir qui étaient les membres de sa famille il y a cent cinquante ans.",
+				"answer": 2,
+				"explanation": {
+					"en": "The genealogy circle helps you look for your ancestors in archives and online (\"chercher vos ancêtres\").",
+					"de": "Der Genealogieverein hilft, Vorfahren in Archiven und im Internet zu suchen („chercher vos ancêtres“)."
+				}
+			},
+			{
+				"id": "b1-match-texts-0005-3",
+				"stem": "Vous nagez bien et vous voulez faire un sport d'équipe sur l'eau, mais d'abord essayer sans payer.",
+				"answer": 0,
+				"explanation": {
+					"en": "The rowing club is a team sport on the river, asks that you can swim, and offers three free trial sessions (\"Trois séances d'essai gratuites\").",
+					"de": "Der Ruderverein ist ein Mannschaftssport auf dem Fluss, man muss schwimmen können, und es gibt drei kostenlose Probetrainings („Trois séances d'essai gratuites“)."
+				}
+			},
+			{
+				"id": "b1-match-texts-0005-4",
+				"stem": "Vous venez de prendre votre retraite et vous n'êtes pas monté sur un vélo depuis des années.",
+				"answer": 6,
+				"explanation": {
+					"en": "The Thursday rides are short and calm, for retired people who want to start cycling again gently (\"reprendre le vélo doucement\"). The other cycling club is only for well-trained riders.",
+					"de": "Die Donnerstagsfahrten sind kurz und ruhig, für Rentner, die langsam wieder Rad fahren wollen („reprendre le vélo doucement“). Der andere Radclub ist nur für gut trainierte Fahrer."
+				}
+			},
+			{
+				"id": "b1-match-texts-0005-5",
+				"stem": "Plus tard, vous aimeriez avoir quelques ruches dans votre jardin. Vous voulez d'abord apprendre avec des gens qui connaissent bien les abeilles.",
+				"answer": 3,
+				"explanation": {
+					"en": "The beekeeping club teaches how to look after a hive with experienced beekeepers (\"apiculteurs qui ont de l'expérience\").",
+					"de": "Der Imkerverein zeigt, wie man sich mit erfahrenen Imkern um einen Bienenstock kümmert („apiculteurs qui ont de l'expérience“)."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-match-texts-0006",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Mme Clémence Bodin, orthophoniste\nProblèmes de parole et de lecture chez l'enfant : retard de langage, difficultés pour lire et écrire. Sur ordonnance du médecin. Attention : environ trois mois d'attente pour un premier rendez-vous. 14, rue Colbert, Tours.",
+			"M. Rachid Ouali, diététicien\nVous voulez manger mieux, perdre du poids ou cuisiner pour un enfant allergique ? Conseils personnalisés et menus pour la semaine. Consultations au cabinet ou par vidéo, le soir jusqu'à 21 h.",
+			"Mme Mai Pham, podologue\nSoins des pieds, semelles pour les sportifs et pour les personnes qui ont mal en marchant. Elle se déplace aussi chez les personnes âgées qui ne peuvent pas sortir. Du lundi au vendredi.",
+			"Dr Yannick Le Floch, ORL\nOreilles, nez, gorge : vous entendez mal, vous ronflez, vous avez souvent mal à la gorge ? Rendez-vous en ligne. Attention : le cabinet est fermé pendant tout le mois d'août.",
+			"Cabinet infirmier des Halles\nPrises de sang, pansements, vaccins contre la grippe. Sans rendez-vous au cabinet de 7 h à 8 h 30, du lundi au samedi. Soins à domicile sept jours sur sept, sur rendez-vous.",
+			"Centre auditif Lumière\nTest de l'audition gratuit en 20 minutes, sans ordonnance. Vente et réglage d'appareils auditifs. Ouvert du mardi au samedi, de 9 h 30 à 18 h 30, place Plumereau.",
+			"Mme Agnieszka Nowak, ostéopathe\nDouleurs dans le dos ou dans le cou, problèmes après de longues heures devant l'ordinateur. Elle reçoit aussi les bébés. Séance : 60 €, en partie remboursée par certaines mutuelles. Le samedi matin, sur rendez-vous."
+		],
+		"questions": [
+			{
+				"id": "b1-match-texts-0006-1",
+				"stem": "Vous avez l'impression d'entendre moins bien. Vous voulez faire un test sans payer et sans passer d'abord chez votre médecin.",
+				"answer": 5,
+				"explanation": {
+					"en": "The hearing centre offers a free hearing test without a prescription (\"gratuit en 20 minutes, sans ordonnance\"). The ENT doctor is not free.",
+					"de": "Das Hörzentrum bietet einen kostenlosen Hörtest ohne Rezept an („gratuit en 20 minutes, sans ordonnance“). Der HNO-Arzt ist nicht kostenlos."
+				}
+			},
+			{
+				"id": "b1-match-texts-0006-2",
+				"stem": "Votre fils de 7 ans a beaucoup de mal à apprendre à lire. Son médecin vous a donné une ordonnance.",
+				"answer": 0,
+				"explanation": {
+					"en": "The speech therapist treats children who have difficulty reading and writing, with a doctor's prescription (\"Sur ordonnance du médecin\").",
+					"de": "Die Logopädin behandelt Kinder mit Lese- und Schreibproblemen, mit ärztlicher Verordnung („Sur ordonnance du médecin“)."
+				}
+			},
+			{
+				"id": "b1-match-texts-0006-3",
+				"stem": "Vous devez faire une prise de sang avant de commencer le travail à 9 h, et vous n'avez pas de rendez-vous.",
+				"answer": 4,
+				"explanation": {
+					"en": "The nurses take blood tests without an appointment from 7 to 8.30 (\"Sans rendez-vous au cabinet de 7 h à 8 h 30\").",
+					"de": "Die Pflegepraxis macht Blutabnahmen ohne Termin von 7 bis 8.30 Uhr („Sans rendez-vous au cabinet de 7 h à 8 h 30“)."
+				}
+			},
+			{
+				"id": "b1-match-texts-0006-4",
+				"stem": "Votre grand-mère a mal aux pieds et elle ne peut plus sortir de chez elle.",
+				"answer": 2,
+				"explanation": {
+					"en": "The podiatrist treats feet and also visits elderly people who cannot go out (\"Elle se déplace aussi chez les personnes âgées\").",
+					"de": "Die Fußpflegerin behandelt Füße und kommt auch zu älteren Menschen nach Hause („Elle se déplace aussi chez les personnes âgées“)."
+				}
+			},
+			{
+				"id": "b1-match-texts-0006-5",
+				"stem": "Vous travaillez toute la journée. Le soir, vous voudriez des conseils pour mieux manger, sans sortir de chez vous.",
+				"answer": 1,
+				"explanation": {
+					"en": "The dietitian gives advice on eating better, also by video in the evening until 9 pm (\"par vidéo, le soir jusqu'à 21 h\").",
+					"de": "Der Ernährungsberater gibt Tipps für gesünderes Essen, auch per Video abends bis 21 Uhr („par vidéo, le soir jusqu'à 21 h“)."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-match-texts-0007",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Camargue : chevaux et flamants roses\nDu vendredi 15 au dimanche 17 mai 2026. Promenade à cheval de deux heures (débutants acceptés), visite d'un parc ornithologique, deux nuits dans un mas. 420 € par personne, train depuis Orléans compris.",
+			"Les volcans d'Auvergne\nWeek-end de randonnée, samedi 13 et dimanche 14 juin 2026. Montée au puy de Dôme à pied, cinq heures de marche par jour. Il faut être en bonne forme physique. Nuit en gîte, chambres de quatre. 260 €.",
+			"Étretat et la côte normande\nDimanche 19 avril 2026, départ en car à 6 h, retour à 22 h. Promenade sur les falaises, déjeuner libre, visite de Honfleur l'après-midi. 75 €, gratuit pour les enfants de moins de 6 ans.",
+			"Carcassonne, la cité médiévale\nDu jeudi 10 au samedi 12 septembre 2026. Visite guidée des remparts, spectacle de chevaliers, dîner autour d'un cassoulet. Hôtel trois étoiles, chambre double ; chambre individuelle possible avec un supplément de 90 €. 480 €.",
+			"Le gouffre de Padirac\nDescente à 100 mètres sous terre et promenade en barque sur une rivière souterraine. Samedi 4 juillet 2026, départ à 5 h 30. Pas pour les personnes qui ont peur des espaces fermés. Enfants à partir de 4 ans. 95 €.",
+			"La baie de Somme à pied\nSamedi 26 septembre 2026. Sortie à marée basse avec un guide, pour voir les phoques de près. Trois heures de marche dans l'eau et le sable : prévoyez de vieilles chaussures. À partir de 10 ans. Retour vers 20 h. 85 €.",
+			"Soleil d'automne sur la Côte d'Azur\nUne semaine, du 3 au 10 octobre 2026 : bateau vers les îles de Lérins, baignade, visite de Cannes et d'Antibes. Logement en résidence avec cuisine équipée dans chaque appartement. 690 € par personne."
+		],
+		"questions": [
+			{
+				"id": "b1-match-texts-0007-1",
+				"stem": "Vous n'êtes jamais monté à cheval, mais vous aimeriez essayer pendant un long week-end au printemps.",
+				"answer": 0,
+				"explanation": {
+					"en": "The Camargue trip in May includes a two-hour horse ride, and beginners are welcome (\"débutants acceptés\").",
+					"de": "Die Camargue-Reise im Mai enthält einen zweistündigen Ausritt, und Anfänger sind willkommen („débutants acceptés“)."
+				}
+			},
+			{
+				"id": "b1-match-texts-0007-2",
+				"stem": "Vous voyagez seul et vous ne voulez pas partager votre chambre d'hôtel avec un autre participant.",
+				"answer": 3,
+				"explanation": {
+					"en": "Only the Carcassonne trip offers a single room, for an extra 90 € (\"chambre individuelle possible\").",
+					"de": "Nur bei der Reise nach Carcassonne gibt es gegen 90 € Aufpreis ein Einzelzimmer („chambre individuelle possible“)."
+				}
+			},
+			{
+				"id": "b1-match-texts-0007-3",
+				"stem": "Vous aimez observer les animaux sauvages, mais vous ne voulez pas partir plus d'une journée.",
+				"answer": 5,
+				"explanation": {
+					"en": "The Bay of Somme outing is one day and lets you see seals up close (\"pour voir les phoques de près\"). The Camargue trip with birds lasts three days.",
+					"de": "Der Ausflug in die Somme-Bucht dauert einen Tag, und man sieht Seehunde aus der Nähe („pour voir les phoques de près“). Die Camargue-Reise mit Vögeln dauert drei Tage."
+				}
+			},
+			{
+				"id": "b1-match-texts-0007-4",
+				"stem": "Vous voulez faire une sortie d'une journée avec votre fille de trois ans.",
+				"answer": 2,
+				"explanation": {
+					"en": "The one-day trip to Étretat is free for children under six (\"gratuit pour les enfants de moins de 6 ans\"). Padirac only takes children from four, the Bay of Somme from ten.",
+					"de": "Der Tagesausflug nach Étretat ist für Kinder unter sechs kostenlos („gratuit pour les enfants de moins de 6 ans“). Nach Padirac dürfen Kinder erst ab vier, in die Somme-Bucht erst ab zehn Jahren."
+				}
+			},
+			{
+				"id": "b1-match-texts-0007-5",
+				"stem": "Début octobre, vous voulez partir une semaine au soleil et préparer vos repas vous-même.",
+				"answer": 6,
+				"explanation": {
+					"en": "The week on the Côte d'Azur in October has a fully equipped kitchen in each flat (\"cuisine équipée dans chaque appartement\").",
+					"de": "Die Woche an der Côte d'Azur im Oktober hat in jeder Wohnung eine eingerichtete Küche („cuisine équipée dans chaque appartement“)."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-match-texts-0008",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Torréfaction Kaffa\nNous grillons notre café chaque matin dans la boutique : cafés d'Éthiopie, du Brésil et du Vietnam. Nous le moulons pour votre machine. Atelier dégustation le samedi à 11 h, 8 €. Ouvert du mardi au samedi.",
+			"Animalerie Le Perroquet bleu\nNourriture et accessoires pour chiens, chats, oiseaux et poissons. Toilettage des chiens sur rendez-vous : bain, coupe des poils et des griffes. Conseils gratuits pour choisir un aquarium. Du lundi au samedi.",
+			"Papeterie Imprim'Plus\nCahiers, stylos, matériel de dessin. Photocopies et impression de vos photos ou de vos documents en 10 minutes, même depuis une clé USB. Faire-part de mariage sur commande. Ouvert aussi le lundi.",
+			"Musique en Ville\nVente et location d'instruments : guitares, violons, flûtes, pianos numériques. Location à partir de 15 € par mois pour les élèves du conservatoire. Réparation de guitares sur place.",
+			"Laverie du Port\nMachines de 10 et de 20 kg pour laver vos couettes et vos rideaux, et séchoirs. Ouvert tous les jours, de 6 h à 23 h. Paiement par carte ou avec votre téléphone. Un café offert pendant le lavage.",
+			"Épicerie fine Da Lucia\nPâtes fraîches faites sur place, fromages et charcuterie d'Italie, huile d'olive de Sicile. Paniers cadeaux préparés sur commande et livrés dans tout Caen. Fermé le dimanche et le lundi.",
+			"Costumes et Compagnie\nLocation de costumes pour vos fêtes, vos spectacles et le carnaval : plus de 2 000 costumes pour adultes et enfants. Location pour un week-end : de 20 à 45 €. Réservation conseillée en février."
+		],
+		"questions": [
+			{
+				"id": "b1-match-texts-0008-1",
+				"stem": "Votre fils commence le violon au conservatoire, mais vous ne voulez pas acheter d'instrument tout de suite.",
+				"answer": 3,
+				"explanation": {
+					"en": "The music shop rents instruments to conservatoire pupils from 15 € a month (\"Location ... pour les élèves du conservatoire\").",
+					"de": "Das Musikgeschäft vermietet Instrumente an Schüler des Konservatoriums ab 15 € im Monat („Location ... pour les élèves du conservatoire“)."
+				}
+			},
+			{
+				"id": "b1-match-texts-0008-2",
+				"stem": "Votre chien a les poils trop longs et vous voulez qu'un professionnel s'en occupe.",
+				"answer": 1,
+				"explanation": {
+					"en": "The pet shop offers dog grooming by appointment, with a haircut (\"Toilettage des chiens ... coupe des poils\").",
+					"de": "Die Tierhandlung bietet Hundepflege mit Fellschnitt auf Termin an („Toilettage des chiens ... coupe des poils“)."
+				}
+			},
+			{
+				"id": "b1-match-texts-0008-3",
+				"stem": "Votre machine à laver est trop petite pour votre grande couette, et vous êtes libre seulement le dimanche soir.",
+				"answer": 4,
+				"explanation": {
+					"en": "The launderette has large 20 kg machines for duvets and is open every day until 11 pm (\"Ouvert tous les jours, de 6 h à 23 h\").",
+					"de": "Der Waschsalon hat große 20-kg-Maschinen für Bettdecken und ist jeden Tag bis 23 Uhr geöffnet („Ouvert tous les jours, de 6 h à 23 h“)."
+				}
+			},
+			{
+				"id": "b1-match-texts-0008-4",
+				"stem": "Un lundi, vous devez imprimer d'urgence un document qui est sur votre clé USB.",
+				"answer": 2,
+				"explanation": {
+					"en": "The stationery shop prints from a USB stick in 10 minutes and is also open on Mondays (\"Ouvert aussi le lundi\").",
+					"de": "Das Schreibwarengeschäft druckt in 10 Minuten von einem USB-Stick und hat auch montags geöffnet („Ouvert aussi le lundi“)."
+				}
+			},
+			{
+				"id": "b1-match-texts-0008-5",
+				"stem": "Vous voulez offrir à une collègue un panier de produits italiens qu'on lui apporte chez elle.",
+				"answer": 5,
+				"explanation": {
+					"en": "The Italian delicatessen makes gift baskets to order and delivers them all over Caen (\"livrés dans tout Caen\").",
+					"de": "Das italienische Feinkostgeschäft macht Geschenkkörbe auf Bestellung und liefert sie in ganz Caen („livrés dans tout Caen“)."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-match-texts-0009",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Enquêtes par téléphone\nInstitut de sondage cherche des étudiants pour appeler des clients et leur poser des questions sur leurs habitudes. Du lundi au jeudi, de 17 h à 21 h, au minimum deux soirs par semaine. Bureau au centre-ville de Besançon. 12,50 € de l'heure.",
+			"Surveillants d'examens\nL'université cherche des étudiants de master pour surveiller les salles pendant les examens, du lundi 5 au vendredi 16 janvier 2026. Le matin ou l'après-midi, selon vos disponibilités. Vous ne devez pas avoir vous-même d'examen ces jours-là.",
+			"Figurants pour une série\nUne société de production tourne une série à Besançon en mars 2026. Nous cherchons des hommes et des femmes de 18 à 70 ans pour des scènes de marché et de café. Une ou deux journées, 110 € par jour, repas compris.",
+			"Aide informatique pour les seniors\nUne association cherche des étudiants patients pour aider des personnes âgées à utiliser leur tablette et à faire des appels vidéo avec leur famille. Chez elles, le samedi matin, deux heures. 14 € de l'heure, trajets payés.",
+			"Accueil au camping Les Rives du Doubs\nDu 1er juillet au 31 août 2026 : accueil des clients, réservations, informations touristiques. Vous parlez anglais et néerlandais ou allemand. Logement gratuit dans un mobile-home sur le camping.",
+			"Traductions pour une agence de voyages\nVous traduisez des descriptions d'hôtels du français vers l'espagnol ou l'italien. Travail à la maison, sur votre ordinateur, aux heures que vous choisissez. Paiement au texte. Envoyez-nous un essai de dix lignes.",
+			"Vendeur ou vendeuse au marché de Noël\nChalet de jouets en bois, du 28 novembre au 24 décembre 2026, le samedi et le dimanche, de 11 h à 20 h. Il faut aimer le contact avec les clients et ne pas avoir peur du froid. 12 € de l'heure."
+		],
+		"questions": [
+			{
+				"id": "b1-match-texts-0009-1",
+				"stem": "Vous êtes étudiante en langues et vous parlez très bien espagnol. Vous voulez travailler chez vous, quand vous en avez le temps.",
+				"answer": 5,
+				"explanation": {
+					"en": "The translation job is from French into Spanish or Italian, at home and at the hours you choose (\"aux heures que vous choisissez\").",
+					"de": "Die Übersetzungsarbeit ist vom Französischen ins Spanische oder Italienische, zu Hause und zu frei gewählten Zeiten („aux heures que vous choisissez“)."
+				}
+			},
+			{
+				"id": "b1-match-texts-0009-2",
+				"stem": "Vous parlez allemand et anglais. Vous cherchez un travail pour tout l'été, avec un endroit où dormir.",
+				"answer": 4,
+				"explanation": {
+					"en": "The campsite job lasts all of July and August, needs English and Dutch or German, and gives free housing (\"Logement gratuit\").",
+					"de": "Die Stelle auf dem Campingplatz dauert den ganzen Juli und August, verlangt Englisch und Niederländisch oder Deutsch und bietet eine kostenlose Unterkunft („Logement gratuit“)."
+				}
+			},
+			{
+				"id": "b1-match-texts-0009-3",
+				"stem": "Vous avez cours toute la journée, mais vous êtes libre le mardi et le mercredi à partir de 17 h.",
+				"answer": 0,
+				"explanation": {
+					"en": "The telephone surveys are from Monday to Thursday, 5 to 9 pm, at least two evenings a week (\"au minimum deux soirs par semaine\").",
+					"de": "Die Telefonumfragen sind montags bis donnerstags von 17 bis 21 Uhr, mindestens zwei Abende pro Woche („au minimum deux soirs par semaine“)."
+				}
+			},
+			{
+				"id": "b1-match-texts-0009-4",
+				"stem": "Vous savez expliquer les choses avec calme et vous aimeriez être utile aux personnes âgées, le week-end.",
+				"answer": 3,
+				"explanation": {
+					"en": "The association needs patient students to help elderly people with their tablets on Saturday mornings (\"le samedi matin\").",
+					"de": "Der Verein sucht geduldige Studierende, die älteren Menschen samstags vormittags mit dem Tablet helfen („le samedi matin“)."
+				}
+			},
+			{
+				"id": "b1-match-texts-0009-5",
+				"stem": "Vous avez 19 ans et vous voudriez gagner de l'argent en une seule journée, au mois de mars.",
+				"answer": 2,
+				"explanation": {
+					"en": "The extras for the series are needed for one or two days in March (\"Une ou deux journées\"), from age 18.",
+					"de": "Die Komparsen für die Serie werden im März für ein oder zwei Tage gesucht („Une ou deux journées“), ab 18 Jahren."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-match-texts-0010",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Le port vu de l'intérieur\nSamedi 19 septembre, visite en bus du port de commerce et de ses grues géantes, départ toutes les heures de 9 h à 16 h. Durée : 1 h 30. Réservation en ligne obligatoire, pièce d'identité demandée. À partir de 12 ans.",
+			"La mairie ouvre ses portes\nSamedi 19 et dimanche 20 septembre, de 10 h à 18 h : visite libre de l'hôtel de ville et montée au sommet de la tour, à 72 mètres, avec un ascenseur. Sans réservation, gratuit.",
+			"Un appartement des années 1950\nDimanche 20 septembre, visites guidées d'un appartement de la reconstruction de la ville, avec ses meubles et ses objets de l'époque. Groupes de quinze personnes, toutes les 30 minutes. Escaliers étroits : pas accessible en fauteuil roulant.",
+			"Les coulisses du théâtre\nDimanche 20 septembre, de 14 h à 18 h : les techniciens vous montrent les décors, les lumières et les costumes. Les enfants peuvent essayer un costume et monter sur scène. Visite de 45 minutes, gratuite.",
+			"Le phare la nuit\nSamedi 19 septembre, de 20 h à minuit, montée au phare de la Hève (120 marches) et vue sur la mer de nuit. Pour les plus de 8 ans. Pas d'ascenseur. Places limitées : inscription à l'office de tourisme.",
+			"Kayak dans les bassins\nSamedi et dimanche, de 10 h à 17 h : découvrez les vieux quais depuis l'eau, en 30 minutes. Il faut savoir nager, le gilet est fourni. Gratuit, à partir de 10 ans, avec un adulte pour les moins de 16 ans.",
+			"Les archives municipales\nDimanche 20 septembre, de 13 h à 17 h : vieux plans, photos et journaux sur l'histoire du Havre. Un archiviste vous apprend à chercher votre rue et votre maison dans les plans anciens. Entrée libre."
+		],
+		"questions": [
+			{
+				"id": "b1-match-texts-0010-1",
+				"stem": "Votre père se déplace en fauteuil roulant. Il voudrait voir la ville d'en haut.",
+				"answer": 1,
+				"explanation": {
+					"en": "At the town hall you can go up the 72-metre tower by lift (\"avec un ascenseur\"). The lighthouse has 120 steps and no lift.",
+					"de": "Im Rathaus kann man mit dem Aufzug auf den 72 Meter hohen Turm fahren („avec un ascenseur“). Der Leuchtturm hat 120 Stufen und keinen Aufzug."
+				}
+			},
+			{
+				"id": "b1-match-texts-0010-2",
+				"stem": "Votre fille de 6 ans rêve de devenir actrice. Vous êtes libres le dimanche après-midi.",
+				"answer": 3,
+				"explanation": {
+					"en": "Behind the scenes of the theatre on Sunday afternoon, children can try on a costume and go on stage (\"monter sur scène\").",
+					"de": "Bei der Führung hinter die Kulissen am Sonntagnachmittag dürfen Kinder ein Kostüm anprobieren und auf die Bühne („monter sur scène“)."
+				}
+			},
+			{
+				"id": "b1-match-texts-0010-3",
+				"stem": "Vous voudriez savoir à quoi ressemblait votre rue il y a cent ans.",
+				"answer": 6,
+				"explanation": {
+					"en": "At the municipal archives, an archivist shows you how to find your street and house on old maps (\"chercher votre rue et votre maison\").",
+					"de": "Im Stadtarchiv zeigt ein Archivar, wie man seine Straße und sein Haus auf alten Plänen findet („chercher votre rue et votre maison“)."
+				}
+			},
+			{
+				"id": "b1-match-texts-0010-4",
+				"stem": "Votre fils de 14 ans adore les grands bateaux et les grues. Vous êtes libres seulement le samedi.",
+				"answer": 0,
+				"explanation": {
+					"en": "The bus tour of the commercial port and its giant cranes is on Saturday, from age 12 (\"À partir de 12 ans\").",
+					"de": "Die Busrundfahrt durch den Handelshafen mit seinen Riesenkränen ist am Samstag, ab 12 Jahren („À partir de 12 ans“)."
+				}
+			},
+			{
+				"id": "b1-match-texts-0010-5",
+				"stem": "Vous aimez les meubles anciens et la décoration de l'après-guerre.",
+				"answer": 2,
+				"explanation": {
+					"en": "The 1950s flat is shown with its furniture and objects of the time (\"avec ses meubles et ses objets de l'époque\").",
+					"de": "Die Wohnung aus den 1950er-Jahren wird mit ihren Möbeln und Gegenständen aus der Zeit gezeigt („avec ses meubles et ses objets de l'époque“)."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-match-texts-0011",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Stage de robotique (9 à 13 ans)\nDu lundi 20 au vendredi 24 avril 2026, de 9 h à 12 h. Les enfants construisent et programment un petit robot qu'ils gardent à la fin. Pas besoin de connaître l'informatique. 180 € la semaine.",
+			"Poney et nature (6 à 10 ans)\nCentre équestre de la Montagne de Reims, du 20 au 24 avril, de 9 h à 17 h. Soins aux poneys et promenades en forêt. Chaque enfant apporte son repas de midi. Car gratuit depuis la gare de Reims.",
+			"Petits cuisiniers (5 à 8 ans)\nQuatre matinées, du lundi 27 au jeudi 30 avril 2026, de 10 h à 12 h. On prépare des gâteaux et des plats simples, sans couteau. Le dernier jour, les parents sont invités à goûter.",
+			"Anglais en jouant (8 à 11 ans)\nJeux, chansons et petites scènes avec une animatrice irlandaise, du 27 au 30 avril, l'après-midi, de 14 h à 17 h. 120 € les quatre après-midi. Tous les niveaux sont acceptés.",
+			"Bande dessinée (11 à 15 ans)\nUne illustratrice aide les jeunes à créer leur propre BD de quatre pages, qui sera ensuite imprimée. Du 20 au 24 avril, de 14 h à 17 h. Matériel compris, 150 €.",
+			"Multisports au gymnase Coubertin (7 à 12 ans)\nBasket, badminton, escalade et jeux d'équipe, pendant les deux semaines de vacances, de 8 h à 18 h, à la journée ou à la semaine. Repas de midi à la cantine compris. Prix selon les revenus de la famille.",
+			"Petits explorateurs de la forêt (4 à 6 ans)\nCabanes, traces d'animaux et jeux dehors, par tous les temps. Le mercredi, de 14 h à 17 h, pendant toute l'année scolaire. Prévoyez des bottes et un imperméable."
+		],
+		"questions": [
+			{
+				"id": "b1-match-texts-0011-1",
+				"stem": "Pendant les vacances, vous travaillez toute la journée. Votre fils de 9 ans aime le sport et vous ne voulez pas devoir lui préparer de repas.",
+				"answer": 5,
+				"explanation": {
+					"en": "The multisport camp runs all day (8 am to 6 pm) and lunch at the canteen is included (\"Repas de midi à la cantine compris\"). At the pony camp the child must bring lunch.",
+					"de": "Das Multisport-Angebot läuft den ganzen Tag (8 bis 18 Uhr), und das Mittagessen in der Kantine ist inklusive („Repas de midi à la cantine compris“). Beim Ponykurs muss das Kind sein Essen mitbringen."
+				}
+			},
+			{
+				"id": "b1-match-texts-0011-2",
+				"stem": "Votre fille de 12 ans dessine tout le temps et elle aimerait voir une de ses histoires imprimée.",
+				"answer": 4,
+				"explanation": {
+					"en": "In the comic-strip course, young people from 11 to 15 create a four-page comic that is then printed (\"qui sera ensuite imprimée\").",
+					"de": "Im Comic-Kurs gestalten Jugendliche von 11 bis 15 einen vierseitigen Comic, der dann gedruckt wird („qui sera ensuite imprimée“)."
+				}
+			},
+			{
+				"id": "b1-match-texts-0011-3",
+				"stem": "Votre fils de 7 ans adore les animaux. Vous n'avez pas de voiture pour l'emmener à la campagne.",
+				"answer": 1,
+				"explanation": {
+					"en": "The pony camp is for 6 to 10-year-olds and has a free coach from Reims station (\"Car gratuit depuis la gare de Reims\").",
+					"de": "Das Ponyangebot ist für 6- bis 10-Jährige, und es gibt einen kostenlosen Bus vom Bahnhof Reims („Car gratuit depuis la gare de Reims“)."
+				}
+			},
+			{
+				"id": "b1-match-texts-0011-4",
+				"stem": "Votre fille de 10 ans voudrait apprendre à programmer une machine. L'après-midi, elle va chez sa grand-mère.",
+				"answer": 0,
+				"explanation": {
+					"en": "The robotics camp is in the mornings, from 9 to 12, and children build and program a small robot. The age (9 to 13) fits.",
+					"de": "Der Robotikkurs ist vormittags von 9 bis 12 Uhr, und die Kinder bauen und programmieren einen kleinen Roboter. Das Alter (9 bis 13) passt."
+				}
+			},
+			{
+				"id": "b1-match-texts-0011-5",
+				"stem": "Pendant les vacances de printemps, votre fils de 6 ans voudrait faire des gâteaux avec d'autres enfants.",
+				"answer": 2,
+				"explanation": {
+					"en": "\"Petits cuisiniers\" is for children aged 5 to 8 during the April holidays, and they bake cakes. The forest group for 4 to 6-year-olds is on Wednesdays during the school year.",
+					"de": "„Petits cuisiniers“ ist für Kinder von 5 bis 8 in den Aprilferien, und sie backen Kuchen. Die Waldgruppe für 4- bis 6-Jährige ist mittwochs während der Schulzeit."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-match-texts-0012",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Miroiterie Gauthier, vitrier\nVitre cassée, fenêtre qui ferme mal ? Nous remplaçons vos vitres et vos miroirs. Intervention d'urgence en moins de deux heures, du lundi au samedi, de 8 h à 19 h. Devis gratuit.",
+			"Accordeur de piano\nM. Luc Ferreira accorde et répare votre piano chez vous, à Avignon et dans les villages autour. Il vous conseille aussi avant l'achat d'un piano d'occasion. Rendez-vous par téléphone, une semaine à l'avance.",
+			"Atelier Tissus & Fauteuils\nTapissier : nous refaisons vos fauteuils, vos chaises et vos canapés avec le tissu de votre choix. Plus de 300 tissus à voir à l'atelier. Délai : quatre à six semaines.",
+			"Repair Café de Saint-Ruf\nLe deuxième samedi du mois, de 14 h à 18 h, des bénévoles vous aident à réparer gratuitement vos grille-pain, lampes, jouets ou vêtements. Vous apprenez à le faire vous-même. Café et gâteaux offerts.",
+			"Ramonage Provence\nNettoyage de votre cheminée ou de votre poêle à bois, obligatoire une fois par an. Nous vous donnons un certificat pour votre assurance. Rendez-vous en septembre et en octobre seulement.",
+			"Bijouterie Rahmani\nRéparation de bijoux : chaîne cassée, bague trop grande ou trop petite, perle à remplacer. Gravure d'un prénom ou d'une date. Travail fait sur place en 48 heures. Fermé le lundi.",
+			"Le Rémouleur\nVos couteaux, vos ciseaux et vos outils de jardin ne coupent plus ? Aiguisage en quelques minutes, le mardi matin au marché des Halles. 4 € le couteau, 6 € les ciseaux."
+		],
+		"questions": [
+			{
+				"id": "b1-match-texts-0012-1",
+				"stem": "Vous avez reçu la bague de votre grand-mère, mais elle est trop grande pour votre doigt.",
+				"answer": 5,
+				"explanation": {
+					"en": "The jeweller repairs jewellery, for example a ring that is too big (\"bague trop grande ou trop petite\").",
+					"de": "Der Juwelier repariert Schmuck, zum Beispiel einen Ring, der zu groß ist („bague trop grande ou trop petite“)."
+				}
+			},
+			{
+				"id": "b1-match-texts-0012-2",
+				"stem": "Ce matin, un ballon a cassé la vitre de votre cuisine. Vous voulez la faire changer aujourd'hui.",
+				"answer": 0,
+				"explanation": {
+					"en": "The glazier replaces windows and comes in an emergency in less than two hours (\"Intervention d'urgence en moins de deux heures\").",
+					"de": "Der Glaser ersetzt Scheiben und kommt im Notfall in weniger als zwei Stunden („Intervention d'urgence en moins de deux heures“)."
+				}
+			},
+			{
+				"id": "b1-match-texts-0012-3",
+				"stem": "Votre grille-pain ne marche plus. Vous voudriez comprendre comment le réparer, sans payer.",
+				"answer": 3,
+				"explanation": {
+					"en": "At the Repair Café, volunteers help you repair toasters for free and you learn to do it yourself (\"Vous apprenez à le faire vous-même\").",
+					"de": "Im Repair Café helfen Freiwillige kostenlos bei der Reparatur von Toastern, und man lernt es selbst („Vous apprenez à le faire vous-même“)."
+				}
+			},
+			{
+				"id": "b1-match-texts-0012-4",
+				"stem": "Votre assurance vous demande un papier qui prouve que votre cheminée a été nettoyée.",
+				"answer": 4,
+				"explanation": {
+					"en": "The chimney sweep cleans chimneys and gives you a certificate for your insurance (\"un certificat pour votre assurance\").",
+					"de": "Der Schornsteinfeger reinigt den Kamin und gibt Ihnen eine Bescheinigung für die Versicherung („un certificat pour votre assurance“)."
+				}
+			},
+			{
+				"id": "b1-match-texts-0012-5",
+				"stem": "Vous allez acheter un vieux piano et vous voulez l'avis d'un spécialiste avant de payer.",
+				"answer": 1,
+				"explanation": {
+					"en": "The piano tuner also gives advice before you buy a second-hand piano (\"avant l'achat d'un piano d'occasion\").",
+					"de": "Der Klavierstimmer berät auch vor dem Kauf eines gebrauchten Klaviers („avant l'achat d'un piano d'occasion“)."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-match-texts-0013",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Marché aux truffes de Sarlat\nLe samedi matin, de décembre à février. Des producteurs vendent leurs truffes noires du Périgord, et un expert vérifie leur qualité. Démonstration de cuisine à 11 h. Attention : les prix changent chaque semaine.",
+			"Bourse aux vélos d'occasion\nDimanche 12 avril 2026, de 9 h à 13 h, parking de la piscine de Périgueux. Déposez votre vélo le samedi après-midi : nous le vendons pour vous, l'association garde 10 % du prix. Contrôle des freins gratuit.",
+			"Foire aux disques\nSamedi 7 février 2026, de 10 h à 18 h, salle des fêtes de Bergerac. Vinyles de rock, de jazz et de chanson française des années 60 à 90, et platines d'occasion. Entrée : 2 €.",
+			"Marché des potiers\nSamedi 16 et dimanche 17 mai 2026, sur la place du village de Saint-Cyprien. Trente potiers vendent des bols, des vases et des assiettes faits à la main. Les enfants peuvent essayer le tour de potier. Entrée libre.",
+			"Troc de vêtements\nSamedi 14 mars 2026, de 14 h à 17 h, maison de quartier du Toulon, à Périgueux. Pas d'argent : apportez jusqu'à dix vêtements propres et en bon état, et repartez avec d'autres. Vêtements d'adultes seulement.",
+			"Marché nocturne des créateurs\nTous les mardis de juillet et d'août, de 19 h à 23 h, à Brantôme. Bijoux, sacs, savons et décorations faits par des artisans de la région. Food trucks et musique sur place.",
+			"Marché du terroir\nChaque dimanche matin, toute l'année, sous la halle de Thiviers : foie gras, noix, fromages de chèvre et vin de Bergerac, vendus directement par les producteurs. Dégustation gratuite."
+		],
+		"questions": [
+			{
+				"id": "b1-match-texts-0013-1",
+				"stem": "Vous voulez vendre votre vieux vélo, mais vous n'êtes pas libre le jour de la vente.",
+				"answer": 1,
+				"explanation": {
+					"en": "At the second-hand bike sale you leave your bike on Saturday and the association sells it for you on Sunday (\"nous le vendons pour vous\").",
+					"de": "Bei der Gebrauchtfahrradbörse gibt man das Rad am Samstag ab, und der Verein verkauft es am Sonntag für Sie („nous le vendons pour vous“)."
+				}
+			},
+			{
+				"id": "b1-match-texts-0013-2",
+				"stem": "Votre armoire est pleine de vêtements que vous ne portez plus. Vous voudriez les échanger contre d'autres, sans dépenser d'argent.",
+				"answer": 4,
+				"explanation": {
+					"en": "At the clothes swap there is no money: you bring clothes and leave with others (\"repartez avec d'autres\").",
+					"de": "Beim Kleidertausch gibt es kein Geld: Man bringt Kleidung mit und nimmt andere mit („repartez avec d'autres“)."
+				}
+			},
+			{
+				"id": "b1-match-texts-0013-3",
+				"stem": "Votre père collectionne les vieux disques de jazz. Cet hiver, vous voudriez lui trouver un cadeau.",
+				"answer": 2,
+				"explanation": {
+					"en": "The record fair in February sells jazz records from the 60s to the 90s (\"Vinyles de rock, de jazz\").",
+					"de": "Die Schallplattenbörse im Februar verkauft Jazzplatten aus den 60er- bis 90er-Jahren („Vinyles de rock, de jazz“)."
+				}
+			},
+			{
+				"id": "b1-match-texts-0013-4",
+				"stem": "Votre fils de 9 ans voudrait essayer de fabriquer un bol lui-même.",
+				"answer": 3,
+				"explanation": {
+					"en": "At the potters' market, children can try the potter's wheel (\"Les enfants peuvent essayer le tour de potier\").",
+					"de": "Auf dem Töpfermarkt dürfen Kinder die Töpferscheibe ausprobieren („Les enfants peuvent essayer le tour de potier“)."
+				}
+			},
+			{
+				"id": "b1-match-texts-0013-5",
+				"stem": "Un soir d'été, en semaine, vous cherchez un bijou fait à la main pour votre sœur.",
+				"answer": 5,
+				"explanation": {
+					"en": "The night market on summer Tuesdays sells handmade jewellery from local craftspeople (\"Bijoux ... faits par des artisans\").",
+					"de": "Der Nachtmarkt an Sommerdienstagen verkauft handgemachten Schmuck von Kunsthandwerkern aus der Region („Bijoux ... faits par des artisans“)."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-match-texts-0014",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Musée de l'Aviation, Blagnac\nPlus de trente avions, dont plusieurs où l'on peut entrer. Simulateur de vol pour les plus de 12 ans (10 € en plus du billet). Ouvert tous les jours sauf le lundi, de 10 h à 18 h.",
+			"Musée du Parfum, Grasse\nDécouvrez comment on fabrique un parfum avec les fleurs de la région. Atelier de deux heures pour créer votre propre parfum et le rapporter chez vous : 65 €, réservation obligatoire. Entrée du musée seule : 6 €.",
+			"Cité de la bande dessinée, Angoulême\nPlus de 8 000 dessins originaux et une grande bibliothèque où l'on peut lire sur place. Visites en langue des signes le premier samedi du mois. Gratuit pour les moins de 18 ans.",
+			"Muséum d'histoire naturelle, Nantes\nSquelettes de dinosaures, insectes du monde entier et une salle sur les animaux qui ont disparu. Ouvert le vendredi soir jusqu'à 22 h. Poussettes acceptées partout, ascenseur à chaque étage.",
+			"Musée de la Lavande, Valensole\nVisite d'une distillerie et promenade dans les champs en fleurs, de juin à août seulement. Boutique de savons et d'huiles. Le musée est fermé de novembre à mars.",
+			"Musée de la Radio et de la Télévision, Rennes\nVieux postes, micros et caméras de 1920 à 2000. Vous pouvez présenter votre propre journal télévisé dans un vrai studio. Visites guidées en anglais le dimanche à 15 h.",
+			"Musée de la Porcelaine, Limoges\nAssiettes, tasses et vases du XVIIIe siècle à aujourd'hui. Le mercredi après-midi, atelier de peinture sur porcelaine pour les 7 à 12 ans : chaque enfant emporte son bol. 8 €."
+		],
+		"questions": [
+			{
+				"id": "b1-match-texts-0014-1",
+				"stem": "Des amis anglais viennent chez vous un week-end. Ils ne parlent pas français et voudraient suivre une visite guidée.",
+				"answer": 5,
+				"explanation": {
+					"en": "The radio and TV museum offers guided tours in English on Sundays (\"Visites guidées en anglais le dimanche\").",
+					"de": "Das Radio- und Fernsehmuseum bietet sonntags Führungen auf Englisch an („Visites guidées en anglais le dimanche“)."
+				}
+			},
+			{
+				"id": "b1-match-texts-0014-2",
+				"stem": "Votre fils de 14 ans rêve de devenir pilote et voudrait savoir ce qu'on ressent aux commandes d'un avion.",
+				"answer": 0,
+				"explanation": {
+					"en": "The aviation museum has a flight simulator for over-12s (\"Simulateur de vol pour les plus de 12 ans\").",
+					"de": "Das Luftfahrtmuseum hat einen Flugsimulator für Kinder ab 12 („Simulateur de vol pour les plus de 12 ans“)."
+				}
+			},
+			{
+				"id": "b1-match-texts-0014-3",
+				"stem": "Vous finissez le travail à 19 h et vous voulez montrer des dinosaures à votre neveu.",
+				"answer": 3,
+				"explanation": {
+					"en": "The natural history museum has dinosaur skeletons and is open on Friday evenings until 10 pm (\"jusqu'à 22 h\").",
+					"de": "Das Naturkundemuseum hat Dinosaurierskelette und ist freitagabends bis 22 Uhr geöffnet („jusqu'à 22 h“)."
+				}
+			},
+			{
+				"id": "b1-match-texts-0014-4",
+				"stem": "Votre ami sourd adore les bandes dessinées et il aimerait une visite adaptée.",
+				"answer": 2,
+				"explanation": {
+					"en": "The comics museum offers tours in sign language on the first Saturday of the month (\"Visites en langue des signes\").",
+					"de": "Das Comicmuseum bietet am ersten Samstag im Monat Führungen in Gebärdensprache an („Visites en langue des signes“)."
+				}
+			},
+			{
+				"id": "b1-match-texts-0014-5",
+				"stem": "Pour l'anniversaire de votre femme, vous voulez lui offrir un parfum unique qu'elle fabriquera elle-même.",
+				"answer": 1,
+				"explanation": {
+					"en": "At the perfume museum's workshop you create your own perfume and take it home (\"créer votre propre parfum\"). The lavender museum only sells soaps and oils.",
+					"de": "Im Workshop des Parfummuseums stellt man sein eigenes Parfum her und nimmt es mit („créer votre propre parfum“). Das Lavendelmuseum verkauft nur Seifen und Öle."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-match-texts-0015",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Cabanes perchées du Morvan\nDormez à deux dans une cabane en bois, à huit mètres de haut dans les arbres. Le petit déjeuner arrive dans un panier. Pas d'électricité, mais des lampes. Interdit aux enfants de moins de 8 ans. 145 € la nuit.",
+			"Péniche-hôtel L'Escale, Strasbourg\nCinq chambres sur un bateau au centre-ville, près de la Petite France. Petit déjeuner sur le pont en été. Chambres doubles à 110 € la nuit. Parking public à 300 mètres.",
+			"Hôtel Les Tilleuls, Blois\nSur l'itinéraire de la Loire à vélo : garage fermé pour les vélos, outils de réparation, lavage du linge de sport. Nous transportons vos bagages jusqu'à votre prochain hôtel. 89 € la chambre double.",
+			"Hôtel Beauséjour, Vichy\nToutes nos chambres sont accessibles en fauteuil roulant : douches de plain-pied, grand ascenseur, places de parking réservées devant l'entrée. Restaurant au rez-de-chaussée. À 200 mètres du parc des Sources.",
+			"Refuge du Lac Vert, Pyrénées\nÀ 2 000 mètres d'altitude, à trois heures de marche de la route. Dortoirs de huit à douze lits, dîner et petit déjeuner compris : 58 € par personne. Ouvert de juin à septembre. Réservation obligatoire.",
+			"Domaine des Vignes, près de Beaune\nHôtel de vingt-cinq chambres avec deux salles de réunion, un grand écran et le wifi rapide. Formules pour les séminaires d'entreprise, repas compris. Visite d'une cave possible le soir.",
+			"Maison d'hôtes La Bastide de Nour, Aix-en-Provence\nQuatre chambres dans une maison provençale avec piscine. Le samedi matin, Nour donne des cours de cuisine provençale et marocaine, puis vous mangez ensemble ce que vous avez préparé. 120 € la nuit."
+		],
+		"questions": [
+			{
+				"id": "b1-match-texts-0015-1",
+				"stem": "Vous descendez la Loire à vélo et vous ne voulez pas porter vos sacs d'une étape à l'autre.",
+				"answer": 2,
+				"explanation": {
+					"en": "The Blois hotel is on the Loire cycle route and carries your luggage to your next hotel (\"Nous transportons vos bagages\").",
+					"de": "Das Hotel in Blois liegt an der Loire-Radroute und bringt Ihr Gepäck zum nächsten Hotel („Nous transportons vos bagages“)."
+				}
+			},
+			{
+				"id": "b1-match-texts-0015-2",
+				"stem": "Votre entreprise organise deux jours de travail en groupe pour vingt employés, loin du bureau.",
+				"answer": 5,
+				"explanation": {
+					"en": "Domaine des Vignes has meeting rooms and packages for company seminars (\"Formules pour les séminaires d'entreprise\").",
+					"de": "Domaine des Vignes hat Tagungsräume und Angebote für Firmenseminare („Formules pour les séminaires d'entreprise“)."
+				}
+			},
+			{
+				"id": "b1-match-texts-0015-3",
+				"stem": "Vous voulez faire une surprise à votre compagnon : une nuit originale au milieu des arbres, rien que pour vous deux.",
+				"answer": 0,
+				"explanation": {
+					"en": "The tree houses are for two people, eight metres up in the trees (\"à huit mètres de haut dans les arbres\"). The mountain hut has dormitories.",
+					"de": "Die Baumhäuser sind für zwei Personen, acht Meter hoch in den Bäumen („à huit mètres de haut dans les arbres“). Die Berghütte hat Schlafsäle."
+				}
+			},
+			{
+				"id": "b1-match-texts-0015-4",
+				"stem": "Cet été, vous faites une randonnée de deux jours en montagne et vous voulez dormir là-haut, sans redescendre le soir.",
+				"answer": 4,
+				"explanation": {
+					"en": "The mountain hut is at 2,000 metres, three hours' walk from the road, and open in summer (\"Ouvert de juin à septembre\").",
+					"de": "Die Berghütte liegt auf 2.000 Metern, drei Stunden zu Fuß von der Straße, und ist im Sommer geöffnet („Ouvert de juin à septembre“)."
+				}
+			},
+			{
+				"id": "b1-match-texts-0015-5",
+				"stem": "Pendant vos vacances, vous voudriez apprendre à préparer des plats du Sud et du Maghreb.",
+				"answer": 6,
+				"explanation": {
+					"en": "At La Bastide de Nour, the host gives Provençal and Moroccan cooking lessons on Saturday mornings (\"cours de cuisine provençale et marocaine\").",
+					"de": "In der Bastide de Nour gibt die Gastgeberin samstags vormittags Kochkurse für provenzalische und marokkanische Küche („cours de cuisine provençale et marocaine“)."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-match-texts-0016",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Nettoyons la rivière !\nUn dimanche matin par mois, de 9 h à 12 h, venez ramasser les déchets au bord du gave de Pau avec notre association. Gants et sacs fournis. Pas besoin de vous inscrire. À partir de 8 ans, avec un adulte.",
+			"Guides pour coureurs malvoyants\nNotre club cherche des coureurs capables de faire 10 km en une heure pour accompagner des personnes qui voient très mal ou pas du tout, reliées à eux par un petit cordon. Le samedi matin, au stade du Hameau.",
+			"Collecte pour la banque alimentaire\nVendredi 27 et samedi 28 novembre 2026, à l'entrée des supermarchés de Pau. Vous demandez aux clients de donner des produits et vous rangez les dons dans des cartons. Choisissez un créneau de deux heures.",
+			"Faites découvrir votre ville\nVous aimez Pau ? Promenez des touristes à pied pendant deux ou trois heures et montrez-leur vos endroits préférés, dans une langue que vous parlez bien. Vous choisissez vos dates. Plus de 18 ans.",
+			"Archives en ligne\nAidez-nous, depuis votre ordinateur, à recopier de vieilles lettres et de vieux registres écrits à la main, pour que tout le monde puisse les lire sur internet. Quand vous voulez, même dix minutes par jour.",
+			"Jardin de la résidence Les Glycines\nLes habitants de notre maison de retraite aimeraient cultiver des fleurs et des légumes avec vous. Le mercredi après-midi, de 14 h à 16 h 30. Outils et graines fournis.",
+			"Livres à écouter\nVous avez une voix claire ? Enregistrez des romans et des magazines pour les personnes aveugles, dans notre studio ou chez vous. Un test de lecture de quinze minutes est demandé avant de commencer."
+		],
+		"questions": [
+			{
+				"id": "b1-match-texts-0016-1",
+				"stem": "Vous courez trois fois par semaine et vous aimeriez que votre sport soit utile à d'autres personnes.",
+				"answer": 1,
+				"explanation": {
+					"en": "The running club needs runners to guide people who are blind or nearly blind (\"accompagner des personnes qui voient très mal\").",
+					"de": "Der Laufverein sucht Läufer, die blinde oder fast blinde Menschen begleiten („accompagner des personnes qui voient très mal“)."
+				}
+			},
+			{
+				"id": "b1-match-texts-0016-2",
+				"stem": "Vous lisez très bien à voix haute et vous voudriez aider des personnes qui ne voient pas, sans sortir de chez vous.",
+				"answer": 6,
+				"explanation": {
+					"en": "You can record books for blind people at home (\"dans notre studio ou chez vous\"). Guiding runners is done at the stadium.",
+					"de": "Man kann Bücher für blinde Menschen auch zu Hause aufnehmen („dans notre studio ou chez vous“). Das Begleiten von Läufern findet im Stadion statt."
+				}
+			},
+			{
+				"id": "b1-match-texts-0016-3",
+				"stem": "Vous parlez espagnol couramment et vous aimez montrer les beaux coins de votre ville.",
+				"answer": 3,
+				"explanation": {
+					"en": "The city-guide volunteers walk tourists around Pau in a language they speak well (\"dans une langue que vous parlez bien\").",
+					"de": "Die ehrenamtlichen Stadtführer zeigen Touristen Pau in einer Sprache, die sie gut sprechen („dans une langue que vous parlez bien“)."
+				}
+			},
+			{
+				"id": "b1-match-texts-0016-4",
+				"stem": "Le soir, vous passez souvent du temps sur votre ordinateur et vous aimez lire les écritures anciennes.",
+				"answer": 4,
+				"explanation": {
+					"en": "The online archive project asks you to copy old handwritten letters and registers from your computer (\"recopier de vieilles lettres\").",
+					"de": "Beim Online-Archiv schreibt man am Computer alte handgeschriebene Briefe und Register ab („recopier de vieilles lettres“)."
+				}
+			},
+			{
+				"id": "b1-match-texts-0016-5",
+				"stem": "Votre fils de 11 ans s'intéresse à l'environnement. Vous voudriez faire avec lui, le dimanche, une action bénévole pour protéger la nature.",
+				"answer": 0,
+				"explanation": {
+					"en": "The river clean-up takes place on a Sunday morning and is open from age 8 with an adult (\"À partir de 8 ans, avec un adulte\"). The garden of the retirement home is on Wednesdays.",
+					"de": "Das Säubern des Flussufers findet an einem Sonntagvormittag statt und ist ab 8 Jahren mit einem Erwachsenen möglich („À partir de 8 ans, avec un adulte“). Der Garten des Altersheims ist mittwochs."
+				}
+			}
+		]
+	}
+]

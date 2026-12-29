@@ -332,6 +332,37 @@ describe('buildVocabFaces', () => {
 		expect(faces.back.folded).toEqual([]);
 	});
 
+	it('shows only the meanings in the language of the first dictionary in the order, others when it has none', () => {
+		const view = {
+			dictionaries: [
+				{ id: 1, glossLanguage: 'en' },
+				{ id: 2, glossLanguage: 'de' }
+			],
+			language: 'en'
+		};
+		const daxue = entry({
+			senseGroups: [group('HanDeDict', ['Universität'], 2), group('CC-CEDICT', ['university'], 1)]
+		});
+		const names = (prefs: ReturnType<typeof dictionaryPrefs>, e = daxue, pinned?: string) =>
+			buildVocabFaces(e, null, 'zh', pinned, prefs).back.glosses.map((g) => g.dictionaryName);
+		// An English learner (the default order: English first) sees CC-CEDICT alone; the entry page keeps both.
+		expect(names(dictionaryPrefs(null, view))).toEqual(['CC-CEDICT']);
+		// Their own order wins: HanDeDict first shows the German meanings alone.
+		expect(names(dictionaryPrefs({ settings: { dictionaryOrder: [2, 1] } } as never, view))).toEqual(['HanDeDict']);
+		// A word only the German dictionary has keeps its German meanings.
+		const deOnly = entry({ senseGroups: [group('HanDeDict', ['Sonderwort'], 2)] });
+		expect(names(dictionaryPrefs(null, view), deOnly)).toEqual(['HanDeDict']);
+		// A pinned reading that only the German dictionary explains is not left blank.
+		const pinned = entry({
+			senseGroups: [
+				{ ...group('CC-CEDICT', ['to be'], 1), tags: ['reading:shì'] },
+				{ ...group('HanDeDict', ['Markt'], 2), tags: ['reading:shí'] }
+			]
+		});
+		expect(names(dictionaryPrefs(null, view), pinned, 'shí')).toEqual(['HanDeDict']);
+		expect(names(dictionaryPrefs(null, view), pinned, 'shì')).toEqual(['CC-CEDICT']);
+	});
+
 	it('leaves out the dictionaries the workspace hides and those off in lookups; all of them if nothing would be left (#503)', () => {
 		const senses = [sense('Alpha', 'hello', 1), sense('Beta', 'hi', 2), sense('Gamma', 'greetings', 3)];
 		const view = {

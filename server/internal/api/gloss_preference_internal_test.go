@@ -41,13 +41,13 @@ func TestGlossPreference(t *testing.T) {
 	}{
 		{"anonymous, no header", 0, "", "", "en", "en"},
 		{"anonymous, Spanish browser", 0, "es-MX,es;q=0.9,en;q=0.5", "", "es", "es"},
-		{"anonymous, unsupported language", 0, "fr", "", "en", "en"},
+		{"anonymous, unsupported language", 0, "nl", "", "en", "en"},
 		{"account setting wins", de, "es", "", "de", "de"},
 		{"no account setting: the browser", none, "", "ja", "ja", "ja"},
 		{"the web app's interface language wins", de, "es", "ja", "ja", "ja"},
 		{"the header negotiated", 0, "", "es-MX", "es", "es"},
 		{"the header in English", de, "", "en", "en", "en"},
-		{"an unknown header is ignored", de, "", "fr", "de", "de"},
+		{"an unknown header is ignored", de, "", "nl", "de", "de"},
 		{"a malformed header is ignored", 0, "es", "!!", "es", "es"},
 		{"no dictionary glossed in it: English when shared", 0, "", "zh-Hans", "zh-Hans", "en"},
 	} {

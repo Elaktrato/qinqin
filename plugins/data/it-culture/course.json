@@ -1007,8 +1007,8 @@
         },
         {
          "body": {
-          "en": "Saying goodbye takes time. People announce they are leaving, then keep talking for another half hour, and then talk again at the door or on the stairs. Thank the hosts warmly: grazie di tutto, è stata una serata bellissima.\n\nOften you will not leave with empty hands either: leftovers, a piece of cake or a jar of homemade tomato sauce in a container. Bring the container back, ideally not empty, next time you meet. A short message the next day (grazie ancora per ieri!) is a nice touch.",
-          "de": "Der Abschied dauert. Man kündigt an zu gehen, redet dann noch eine halbe Stunde weiter und an der Tür oder im Treppenhaus noch einmal. Bedank dich herzlich: grazie di tutto, è stata una serata bellissima.\n\nOft geht man auch nicht mit leeren Händen: Reste, ein Stück Kuchen oder ein Glas selbst gemachte Tomatensoße in einer Dose. Die Dose bringt man beim nächsten Treffen zurück, am besten nicht leer. Eine kurze Nachricht am nächsten Tag (grazie ancora per ieri!) kommt gut an."
+          "en": "Saying goodbye takes time. People announce they are leaving, then keep talking for another half hour, and then talk again at the door or on the stairs. Thank the hosts warmly: grazie di tutto, è stata una serata bellissima.\n\nOften you will not leave with empty hands either: leftovers or a piece of cake in a container, or a jar of homemade tomato sauce. Bring the container back, ideally not empty, next time you meet. A short message the next day (grazie ancora per ieri!) is a nice touch.",
+          "de": "Der Abschied dauert. Man kündigt an zu gehen, redet dann noch eine halbe Stunde weiter und an der Tür oder im Treppenhaus noch einmal. Bedank dich herzlich: grazie di tutto, è stata una serata bellissima.\n\nOft geht man auch nicht mit leeren Händen: Reste oder ein Stück Kuchen in einer Dose, oder ein Glas selbst gemachte Tomatensoße. Die Dose bringt man beim nächsten Treffen zurück, am besten nicht leer. Eine kurze Nachricht am nächsten Tag (grazie ancora per ieri!) kommt gut an."
          },
          "examples": [
           {
@@ -2532,7 +2532,7 @@
         },
         {
          "body": {
-          "en": "Some gestures are best avoided. The horns (le corna), forefinger and little finger raised, pointed at someone suggest that their partner is unfaithful, a strong insult. The same hand pointed down, or a small red horn (cornetto) on a keyring, is a portafortuna, a charm meant to keep bad luck and the malocchio (the evil eye) away, especially around Naples. Slapping the inside of the elbow with the other forearm raised (il gesto dell'ombrello) is rude.\n\nItalians touch iron, not wood, for luck: tocca ferro! If you see a gesture you don't know, watch the face: the tone matters more than the hand.",
+          "en": "Some gestures are best avoided. The horns (le corna), forefinger and little finger raised, pointed at someone suggest that their partner is unfaithful, a strong insult. The same hand pointed down, or a small red horn (cornetto) on a keyring, is a portafortuna, a charm meant to keep bad luck and the malocchio (the evil eye) away, especially around Naples. Slapping one hand into the crook of the other arm while swinging that forearm up (il gesto dell'ombrello) is rude.\n\nItalians touch iron, not wood, for luck: tocca ferro! If you see a gesture you don't know, watch the face: the tone matters more than the hand.",
           "de": "Manche Gesten vermeidet man besser. Die Hörner (le corna), Zeigefinger und kleiner Finger gestreckt, gegen jemanden gerichtet, deuten an, dass der Partner fremdgeht, eine starke Beleidigung. Dieselbe Hand nach unten gerichtet oder ein kleines rotes Horn (cornetto) am Schlüsselbund ist dagegen ein portafortuna, ein Glücksbringer, der Unglück und den malocchio (den bösen Blick) abwehren soll, besonders in der Gegend von Neapel. Mit der Hand in die Armbeuge schlagen und den Unterarm hochreißen (il gesto dell'ombrello) ist grob.\n\nItaliener fassen für Glück Eisen an, nicht Holz: tocca ferro! Wenn du eine Geste nicht kennst, schau aufs Gesicht: Der Ton zählt mehr als die Hand."
          },
          "examples": [
@@ -4018,18 +4018,19 @@
       },
       {
        "tiles": [
-        "Questa",
+        "La",
+        "nostra",
+        "pizza",
         "è",
         "la",
-        "pizza",
         "migliore",
         "della",
         "città."
        ],
        "reading": "",
        "translation": {
-        "en": "This is the best pizza in town.",
-        "de": "Das ist die beste Pizza der Stadt."
+        "en": "Our pizza is the best in town.",
+        "de": "Unsere Pizza ist die beste der Stadt."
        }
       }
      ],

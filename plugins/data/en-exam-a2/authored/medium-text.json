@@ -1,0 +1,1186 @@
+[
+	{
+		"id": "a2-medium-text-0001",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Edale Ramblers – Autumn News\n\nDear members,\n\nOur autumn walks start on Sunday 6 September. We meet at 9.30 am in the car park behind Hope station, as always. The first walk is 14 kilometres long and goes over the hills to Castleton. We stop for lunch at a farm café there, so you don't need to bring sandwiches this time, but please bring water and a warm jacket. The weather in the hills can change very quickly.\n\nIn October we are trying something new: an evening walk with torches. It is only five kilometres and it is easy, so it is a good walk for new members and older children. Children under 12 must walk with an adult. After the walk, there is hot soup in the village hall.\n\nEighteen people joined the club this year – welcome to all of you! It costs £20 a year, or £12 for students. You can pay online or give the money to Gwen Pritchard at the start of any walk.\n\nFinally, we need someone to write this newsletter from January, because Ifor Bevan is moving to Cornwall. Thank you for ten years of news, Ifor! If you are interested, please email the club before 30 November.\n\nHappy walking!\nMoira Gallagher, Club Secretary"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-medium-text-0001-1",
+				"stem": "Where do the walkers have lunch on the first walk?",
+				"choices": [
+					"In the village hall.",
+					"At a farm café in Castleton.",
+					"In the car park behind the station."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The newsletter says: “We stop for lunch at a farm café there”, and “there” is Castleton. The village hall is for soup after the evening walk in October.",
+					"de": "Im Newsletter steht: „We stop for lunch at a farm café there“, und „there“ ist Castleton. Im Gemeindesaal (village hall) gibt es Suppe nach der Abendwanderung im Oktober.",
+					"hr": "U biltenu piše: „We stop for lunch at a farm café there“, a „there“ je Castleton. U seoskoj dvorani (village hall) jede se juha nakon večernje šetnje u listopadu."
+				}
+			},
+			{
+				"id": "a2-medium-text-0001-2",
+				"stem": "The evening walk in October is good for …",
+				"choices": [
+					"people who like long walks.",
+					"new members and older children.",
+					"children under 12 without an adult."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "It is short and easy, “so it is a good walk for new members and older children”. Children under 12 must walk with an adult.",
+					"de": "Sie ist kurz und leicht, „so it is a good walk for new members and older children“. Kinder unter 12 müssen mit einem Erwachsenen gehen.",
+					"hr": "Šetnja je kratka i laka, „so it is a good walk for new members and older children“. Djeca mlađa od 12 godina moraju ići s odraslom osobom."
+				}
+			},
+			{
+				"id": "a2-medium-text-0001-3",
+				"stem": "How much does a student pay for a year in the club?",
+				"choices": [
+					"£20",
+					"£18",
+					"£12"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“It costs £20 a year, or £12 for students.” Eighteen is the number of new members.",
+					"de": "„It costs £20 a year, or £12 for students.“ Achtzehn ist die Zahl der neuen Mitglieder.",
+					"hr": "„It costs £20 a year, or £12 for students.“ Osamnaest je broj novih članova."
+				}
+			},
+			{
+				"id": "a2-medium-text-0001-4",
+				"stem": "Why does the club need a new person for the newsletter?",
+				"choices": [
+					"Moira Gallagher is leaving the club.",
+					"Gwen Pritchard has no time now.",
+					"Ifor Bevan is moving to Cornwall."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The club needs someone “because Ifor Bevan is moving to Cornwall”. Moira is the club secretary, and Gwen takes the money at the walks.",
+					"de": "Der Verein braucht jemanden, „because Ifor Bevan is moving to Cornwall“. Moira ist die Sekretärin, und Gwen nimmt bei den Wanderungen das Geld an.",
+					"hr": "Klubu treba netko „because Ifor Bevan is moving to Cornwall“. Moira je tajnica, a Gwen na šetnjama prima novac."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-medium-text-0002",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Kingsmead High School, Loughborough\n\nDear parents and carers of Year 7,\n\nFrom Wednesday 10 June to Friday 12 June, Year 7 are going on a trip to Hill Top Outdoor Centre near Buxton. The students will sleep in rooms for six, and they will try climbing, canoeing and walking with the centre's instructors.\n\nThe coach leaves from the school car park at 8.30 am on Wednesday, so students should arrive by 8 am. It comes back at about 3.30 pm on Friday. Parents need to collect their children from the car park when the coach arrives.\n\nThe trip costs £120. You can pay it all at once or in three parts on the school website. If paying is difficult for your family, please speak to Mrs Begum in the school office.\n\nWhat to bring: a sleeping bag, a warm coat, old trainers that can get wet, and a towel. Please don't send phones, because there is no signal at the centre. The teachers will put photos on the school website every evening.\n\nPlease fill in the form with your child's medical information and give it to their form teacher before Monday 18 May.\n\nYours sincerely,\nAnwen Davies\nHead of Year 7"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-medium-text-0002-1",
+				"stem": "What time should students arrive at school on Wednesday?",
+				"choices": [
+					"At 8.30 am.",
+					"At 3.30 pm.",
+					"At 8 am."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“The coach leaves from the school car park at 8.30 am on Wednesday, so students should arrive by 8 am.” At 3.30 pm on Friday the coach comes back.",
+					"de": "„The coach leaves from the school car park at 8.30 am on Wednesday, so students should arrive by 8 am.“ Um 15.30 Uhr am Freitag kommt der Bus zurück.",
+					"hr": "„The coach leaves from the school car park at 8.30 am on Wednesday, so students should arrive by 8 am.“ U 15.30 u petak autobus se vraća."
+				}
+			},
+			{
+				"id": "a2-medium-text-0002-2",
+				"stem": "How can parents pay for the trip?",
+				"choices": [
+					"To Mrs Begum in the school office.",
+					"On the school website, all at once or in three parts.",
+					"To the form teacher with the form."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“You can pay it all at once or in three parts on the school website.” Parents talk to Mrs Begum only if paying is difficult.",
+					"de": "„You can pay it all at once or in three parts on the school website.“ Mit Mrs Begum sprechen Eltern nur, wenn das Bezahlen schwierig ist.",
+					"hr": "„You can pay it all at once or in three parts on the school website.“ S gospođom Begum roditelji razgovaraju samo ako im je plaćanje teško."
+				}
+			},
+			{
+				"id": "a2-medium-text-0002-3",
+				"stem": "Why shouldn't students bring phones?",
+				"choices": [
+					"There is no signal at the centre.",
+					"The teachers put photos online.",
+					"Students sleep in rooms for six."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“Please don't send phones, because there is no signal at the centre.” The photos on the website are for parents.",
+					"de": "„Please don't send phones, because there is no signal at the centre.“ Die Fotos auf der Website sind für die Eltern.",
+					"hr": "„Please don't send phones, because there is no signal at the centre.“ Fotografije na mrežnoj stranici su za roditelje."
+				}
+			},
+			{
+				"id": "a2-medium-text-0002-4",
+				"stem": "What must parents do before Monday 18 May?",
+				"choices": [
+					"Pay all of the £120.",
+					"Give the medical form to the form teacher.",
+					"Speak to Mrs Begum."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“Please fill in the form with your child's medical information and give it to their form teacher before Monday 18 May.” The letter gives no date for paying.",
+					"de": "„Please fill in the form with your child's medical information and give it to their form teacher before Monday 18 May.“ Für das Bezahlen nennt der Brief kein Datum.",
+					"hr": "„Please fill in the form with your child's medical information and give it to their form teacher before Monday 18 May.“ Za plaćanje pismo ne navodi datum."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-medium-text-0003",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Parkview Homes, Coventry\n\nDear residents of Linden House,\n\nWe are going to put new windows in all 24 flats in Linden House this spring. The work starts on Monday 13 April and should finish on Friday 1 May. The new windows keep the warm air inside, so your heating will cost less next winter.\n\nThe workers need one day for each flat. We will put a letter under your door a week before your day. On that day, a worker must come into your flat between 8 am and 5 pm. If you are at work, you can leave a key with Mr Kowalski, our caretaker. He is in his office on the ground floor from Monday to Friday, 7.30 am to 3 pm.\n\nPlease move your furniture, plants and curtains about one metre away from the windows the evening before. If you need help with heavy things, call our office and we can send someone.\n\nThe workers have to use the lift a lot, so from 9 am to 12 pm on work days it is only for people with small children and older people. Everyone else, please use the stairs at these times.\n\nWe are sorry for the noise, and thank you for your help.\n\nKind regards,\nShabnam Rahimi\nParkview Homes"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-medium-text-0003-1",
+				"stem": "When should the work on the windows finish?",
+				"choices": [
+					"On Monday 13 April.",
+					"Next winter.",
+					"On Friday 1 May."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“The work starts on Monday 13 April and should finish on Friday 1 May.” Next winter is when the heating will cost less.",
+					"de": "„The work starts on Monday 13 April and should finish on Friday 1 May.“ Im nächsten Winter wird die Heizung billiger.",
+					"hr": "„The work starts on Monday 13 April and should finish on Friday 1 May.“ Iduće zime grijanje će biti jeftinije."
+				}
+			},
+			{
+				"id": "a2-medium-text-0003-2",
+				"stem": "How do residents find out the day for their flat?",
+				"choices": [
+					"A letter comes under their door.",
+					"Mr Kowalski phones them.",
+					"They ask at the office on the ground floor."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“We will put a letter under your door a week before your day.” Mr Kowalski only keeps keys.",
+					"de": "„We will put a letter under your door a week before your day.“ Mr Kowalski nimmt nur die Schlüssel.",
+					"hr": "„We will put a letter under your door a week before your day.“ Gospodin Kowalski samo čuva ključeve."
+				}
+			},
+			{
+				"id": "a2-medium-text-0003-3",
+				"stem": "Residents who are at work on their day can …",
+				"choices": [
+					"ask the workers to come after 5 pm.",
+					"leave a key with the caretaker.",
+					"move their furniture the next evening."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“If you are at work, you can leave a key with Mr Kowalski, our caretaker.” The workers come between 8 am and 5 pm, and furniture must be moved the evening before.",
+					"de": "„If you are at work, you can leave a key with Mr Kowalski, our caretaker.“ Die Arbeiter kommen zwischen 8 und 17 Uhr, und die Möbel muss man am Abend vorher wegstellen.",
+					"hr": "„If you are at work, you can leave a key with Mr Kowalski, our caretaker.“ Radnici dolaze između 8 i 17 sati, a namještaj treba pomaknuti večer prije."
+				}
+			},
+			{
+				"id": "a2-medium-text-0003-4",
+				"stem": "From 9 am to 12 pm on work days, …",
+				"choices": [
+					"people with small children can use the lift.",
+					"the workers cannot use the lift.",
+					"older people must use the stairs."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "At these times the lift “is only for people with small children and older people”; everyone else uses the stairs. The workers use the lift a lot.",
+					"de": "In dieser Zeit ist der Aufzug „only for people with small children and older people“; alle anderen nehmen die Treppe. Die Arbeiter benutzen den Aufzug oft.",
+					"hr": "U to vrijeme dizalo je „only for people with small children and older people“; svi ostali idu stubama. Radnici se dizalom često koriste."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-medium-text-0004",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Brightwater Travel – Staff News, June\n\nOur new office\n\nAs you know, we are moving to our new office on Silbury Boulevard at the end of the month. Our last day in the old building is Friday 26 June, and we start in the new office on Monday 29 June. Please do not book any meetings on Friday afternoon, because we need that time to pack.\n\nEach of you will get four boxes on Wednesday 24 June. Please write your name and your team on every box. A company is taking the boxes, the computers and the chairs on Friday evening, and everything will be on your new desk on Monday morning.\n\nThe new office is on the third and fourth floors. The sales team is on the third floor, and all the other teams are on the fourth. There is a big kitchen on each floor with a free coffee machine, and there is a small gym downstairs. You can use it before and after work.\n\nGetting there is easy: the building is five minutes from the bus station. There are only 30 car park spaces, so please come by bus or by bike if you can. There is a bike room with showers next to the gym.\n\nIf you have questions about the move, please speak to Deepak Rao in reception.\n\nMany thanks,\nSinéad Murphy, Office Manager"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-medium-text-0004-1",
+				"stem": "On Friday afternoon, staff should not …",
+				"choices": [
+					"pack their boxes.",
+					"use the coffee machine.",
+					"book any meetings."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“Please do not book any meetings on Friday afternoon, because we need that time to pack.” So packing is exactly what they should do.",
+					"de": "„Please do not book any meetings on Friday afternoon, because we need that time to pack.“ Packen sollen sie also gerade.",
+					"hr": "„Please do not book any meetings on Friday afternoon, because we need that time to pack.“ Pakirati upravo trebaju."
+				}
+			},
+			{
+				"id": "a2-medium-text-0004-2",
+				"stem": "What must staff write on their boxes?",
+				"choices": [
+					"The number of their new desk.",
+					"The floor of their new office.",
+					"Their name and their team."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“Please write your name and your team on every box.” Desk numbers and floors are not asked for.",
+					"de": "„Please write your name and your team on every box.“ Schreibtischnummer und Stockwerk werden nicht verlangt.",
+					"hr": "„Please write your name and your team on every box.“ Broj stola i kat se ne traže."
+				}
+			},
+			{
+				"id": "a2-medium-text-0004-3",
+				"stem": "Where is the sales team going to work?",
+				"choices": [
+					"On the fourth floor.",
+					"Next to the gym.",
+					"On the third floor."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“The sales team is on the third floor”; the other teams are on the fourth.",
+					"de": "„The sales team is on the third floor“; die anderen Teams sind im vierten Stock.",
+					"hr": "„The sales team is on the third floor“; ostali timovi su na četvrtom katu."
+				}
+			},
+			{
+				"id": "a2-medium-text-0004-4",
+				"stem": "Why should staff come by bus or by bike?",
+				"choices": [
+					"The office is far from the bus station.",
+					"There are not many car park spaces.",
+					"The gym is only open after work."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“There are only 30 car park spaces, so please come by bus or by bike.” The office is only five minutes from the bus station.",
+					"de": "„There are only 30 car park spaces, so please come by bus or by bike.“ Das Büro ist nur fünf Minuten vom Busbahnhof entfernt.",
+					"hr": "„There are only 30 car park spaces, so please come by bus or by bike.“ Ured je samo pet minuta od autobusnog kolodvora."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-medium-text-0005",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Wrexham Council – Trees for Every Street\n\nWould you like a tree in front of your house? This autumn the council is giving 500 young trees to people in the town, and they are free.\n\nYou can choose from three kinds: apple, cherry and a small kind of oak. They are all about one metre tall now, but in ten years they can be five metres or more. If your garden is small, an apple tree is the best one, because it doesn't grow very big.\n\nTo get a tree, fill in the form on our website before Friday 16 October. Each home can ask for one tree only. You can collect your tree from the car park at Acton Park on Saturday 7 November between 10 am and 2 pm. Please bring the email we send you.\n\nCan't carry a tree? People over 70 can ask us to bring it to their house – just tick the box on the form.\n\nOn the same day, our gardeners are giving short talks at 11 am and 1 pm about how to plant a tree and look after it. You don't need to book a place.\n\nIf you live in a flat, you can still help. We need people to plant 200 trees along the river on Sunday 8 November. Gloves and tools are free, and there are hot drinks for everyone."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-medium-text-0005-1",
+				"stem": "Which tree is best for a small garden?",
+				"choices": [
+					"A cherry tree.",
+					"An apple tree.",
+					"An oak tree."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The text says: “If your garden is small, an apple tree is the best one, because it doesn't grow very big.”",
+					"de": "Im Text steht: „If your garden is small, an apple tree is the best one, because it doesn't grow very big.“",
+					"hr": "U tekstu piše: „If your garden is small, an apple tree is the best one, because it doesn't grow very big.“"
+				}
+			},
+			{
+				"id": "a2-medium-text-0005-2",
+				"stem": "How many trees can one home ask for?",
+				"choices": [
+					"One.",
+					"Three.",
+					"Five."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“Each home can ask for one tree only.” Three is the number of kinds, and five is the height in metres after ten years.",
+					"de": "„Each home can ask for one tree only.“ Drei ist die Zahl der Baumarten, und fünf ist die Höhe in Metern nach zehn Jahren.",
+					"hr": "„Each home can ask for one tree only.“ Tri je broj vrsta stabala, a pet je visina u metrima nakon deset godina."
+				}
+			},
+			{
+				"id": "a2-medium-text-0005-3",
+				"stem": "People over 70 can …",
+				"choices": [
+					"get a tree without filling in the form.",
+					"have their tree brought to their house.",
+					"collect their tree on Sunday."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "People over 70 “can ask us to bring it to their house”. They still use the form: they tick a box on it.",
+					"de": "Menschen über 70 „can ask us to bring it to their house“. Das Formular brauchen sie trotzdem: Sie kreuzen dort ein Kästchen an.",
+					"hr": "Osobe starije od 70 godina „can ask us to bring it to their house“. I one ispunjavaju obrazac: na njemu označe kućicu."
+				}
+			},
+			{
+				"id": "a2-medium-text-0005-4",
+				"stem": "What happens on Sunday 8 November?",
+				"choices": [
+					"People plant trees along the river.",
+					"Gardeners give talks about trees.",
+					"People collect their trees at Acton Park."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“We need people to plant 200 trees along the river on Sunday 8 November.” The talks and the collection are on Saturday.",
+					"de": "„We need people to plant 200 trees along the river on Sunday 8 November.“ Die Vorträge und die Abholung sind am Samstag.",
+					"hr": "„We need people to plant 200 trees along the river on Sunday 8 November.“ Predavanja i preuzimanje stabala su u subotu."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-medium-text-0006",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "The bike doctor of Wolverhampton market\n\nEvery Saturday morning, there is a queue next to a small blue tent at the market in Wolverhampton. People are waiting with their bikes, and in the tent is Harjit Gill, 67. He repairs bikes, and he doesn't take any money for his work.\n\nHarjit worked in a car factory for 40 years. 'When I stopped work, I was bored at home,' he says. 'I wanted to do something useful, and I've always loved bikes.' He started three years ago with only a box of old tools. Now two students from the college, Aleksandra and Kofi, help him every week.\n\nMost people come with small problems: a flat tyre, a broken light or a chain that keeps coming off. These take about fifteen minutes. People pay only for new parts, like a new tyre or a new light. Harjit also gives old bikes to children who haven't got one. Last year he repaired and gave away 35 bikes.\n\n'The best thing is the people,' he says. 'Everyone talks while they're waiting. I've made lots of new friends here.'\n\nThe tent is open from 8 am to 12 pm. Harjit isn't there in January and February, because it is too cold. 'Then I visit my daughter in Toronto,' he says with a smile."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-medium-text-0006-1",
+				"stem": "What was Harjit's job before?",
+				"choices": [
+					"He studied at the college.",
+					"He worked in a car factory.",
+					"He had a bike shop."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“Harjit worked in a car factory for 40 years.” The students from the college are his helpers.",
+					"de": "„Harjit worked in a car factory for 40 years.“ Die Studenten vom College sind seine Helfer.",
+					"hr": "„Harjit worked in a car factory for 40 years.“ Studenti s koledža su njegovi pomagači."
+				}
+			},
+			{
+				"id": "a2-medium-text-0006-2",
+				"stem": "Why did Harjit start repairing bikes at the market?",
+				"choices": [
+					"His daughter asked him to.",
+					"The college needed help.",
+					"He was bored at home."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "He says: “When I stopped work, I was bored at home.” He wanted to do something useful.",
+					"de": "Er sagt: „When I stopped work, I was bored at home.“ Er wollte etwas Nützliches tun.",
+					"hr": "Kaže: „When I stopped work, I was bored at home.“ Htio je raditi nešto korisno."
+				}
+			},
+			{
+				"id": "a2-medium-text-0006-3",
+				"stem": "What do people pay for?",
+				"choices": [
+					"New parts, like a tyre.",
+					"Each repair of fifteen minutes.",
+					"Old bikes for their children."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“People pay only for new parts, like a new tyre or a new light.” The work is free, and Harjit gives the old bikes away.",
+					"de": "„People pay only for new parts, like a new tyre or a new light.“ Die Arbeit ist kostenlos, und die alten Fahrräder verschenkt Harjit.",
+					"hr": "„People pay only for new parts, like a new tyre or a new light.“ Rad je besplatan, a stare bicikle Harjit poklanja."
+				}
+			},
+			{
+				"id": "a2-medium-text-0006-4",
+				"stem": "In January and February, Harjit …",
+				"choices": [
+					"visits his daughter in Toronto.",
+					"repairs bikes at the college.",
+					"opens the tent from 8 am to 12 pm."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "He isn't at the market then, because it is too cold: “Then I visit my daughter in Toronto.”",
+					"de": "Dann ist er nicht auf dem Markt, weil es zu kalt ist: „Then I visit my daughter in Toronto.“",
+					"hr": "Tada nije na tržnici jer je prehladno: „Then I visit my daughter in Toronto.“"
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-medium-text-0007",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Chess at the library\n\nOn Tuesday evenings, the quiet library on Ormeau Road in Belfast becomes a little bit noisy. That's because of Bernadette Quinn's chess club.\n\nBernadette, 72, was a maths teacher for 35 years. Her grandfather taught her chess when she was six. 'He was very kind,' she remembers. 'I lost every game for two years!' When she stopped teaching, she asked the library if she could start a club. That was in 2019, with four players. Today about 30 people come every week, from a boy of eight to a man of 91.\n\nThe club meets from 6 to 8 pm. In the first hour there is a lesson for beginners, and after that everyone plays. You don't need your own chess set, because the library has fifteen. It costs nothing to come, but people often bring biscuits to share.\n\nSome players are very good now. In March, three teenagers from the club won second prize at a competition in Dublin. 'I was so proud of them,' says Bernadette.\n\nWhat does she like most about chess? 'You can play it with anybody,' she says. 'Age isn't important, and you don't need to speak the same language. Last month a student from Brazil joined us. Her English wasn't very good yet, but she beat me in twenty minutes!'"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-medium-text-0007-1",
+				"stem": "Who taught Bernadette to play chess?",
+				"choices": [
+					"A maths teacher.",
+					"A student from Brazil.",
+					"Her grandfather."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“Her grandfather taught her chess when she was six.” Bernadette herself was the maths teacher.",
+					"de": "„Her grandfather taught her chess when she was six.“ Die Mathelehrerin war Bernadette selbst.",
+					"hr": "„Her grandfather taught her chess when she was six.“ Učiteljica matematike bila je sama Bernadette."
+				}
+			},
+			{
+				"id": "a2-medium-text-0007-2",
+				"stem": "How many players were in the club at the start?",
+				"choices": [
+					"About 30.",
+					"Four.",
+					"Fifteen."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The club started in 2019 “with four players”. About 30 come today, and fifteen is the number of chess sets.",
+					"de": "Der Club begann 2019 „with four players“. Heute kommen etwa 30, und fünfzehn ist die Zahl der Schachspiele.",
+					"hr": "Klub je počeo 2019. „with four players“. Danas dolazi tridesetak ljudi, a petnaest je broj šahovskih garnitura."
+				}
+			},
+			{
+				"id": "a2-medium-text-0007-3",
+				"stem": "What happens in the first hour?",
+				"choices": [
+					"Everyone plays games.",
+					"Beginners have a lesson.",
+					"Teenagers get ready for a competition."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“In the first hour there is a lesson for beginners, and after that everyone plays.”",
+					"de": "„In the first hour there is a lesson for beginners, and after that everyone plays.“",
+					"hr": "„In the first hour there is a lesson for beginners, and after that everyone plays.“"
+				}
+			},
+			{
+				"id": "a2-medium-text-0007-4",
+				"stem": "What does Bernadette like most about chess?",
+				"choices": [
+					"Players can win prizes in Dublin.",
+					"People of any age can play it together.",
+					"It costs nothing to play."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "She says: “You can play it with anybody … Age isn't important.” The prize and the free club are true, but she doesn't say she likes them most.",
+					"de": "Sie sagt: „You can play it with anybody … Age isn't important.“ Der Preis und der kostenlose Club stimmen, aber das gefällt ihr nicht am meisten.",
+					"hr": "Kaže: „You can play it with anybody … Age isn't important.“ Nagrada i besplatan klub su istina, ali to joj se ne sviđa najviše."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-medium-text-0008",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Over the sea to Dublin\n\nLast month my husband Gethin and I went to Dublin for a long weekend. We don't like flying, so we took the train from Cardiff to Fishguard, then the ferry to Rosslare and another train to Dublin. The ferry left at 2.10 pm and took about three and a half hours. The sea was calm, and we had lunch in the restaurant on the ship and watched the sea from the big windows.\n\nOur hotel was near the river, so we walked everywhere. On Saturday morning we visited a market with lots of food stalls, and I tried Irish soda bread for the first time. It's delicious! In the afternoon it started to rain, so we went on a bus tour of the city. The driver told funny stories about every building.\n\nOn Sunday we took a train along the coast to a small fishing town called Howth. We walked along the coast path for two hours and then had fish and chips by the sea. Gethin says they were the best fish and chips of his life – and he's from Wales, so that's important!\n\nThe journey home on Monday wasn't so nice. It was very windy, the ship moved a lot and I felt ill for most of the trip. Next time, I think we'll fly!\n\nPosted by Carys, 12 October"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-medium-text-0008-1",
+				"stem": "Why did Carys and Gethin go to Dublin by ferry?",
+				"choices": [
+					"They don't like flying.",
+					"The train to Fishguard was cheap.",
+					"They wanted lunch on a ship."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Carys writes: “We don't like flying, so we took the train from Cardiff to Fishguard, then the ferry”. They had lunch on the ship, but that wasn't the reason.",
+					"de": "Carys schreibt: „We don't like flying, so we took the train from Cardiff to Fishguard, then the ferry“. Sie haben auf dem Schiff gegessen, aber das war nicht der Grund.",
+					"hr": "Carys piše: „We don't like flying, so we took the train from Cardiff to Fishguard, then the ferry“. Na brodu su ručali, ali to nije bio razlog."
+				}
+			},
+			{
+				"id": "a2-medium-text-0008-2",
+				"stem": "What did they do on Saturday afternoon?",
+				"choices": [
+					"They went on a bus tour.",
+					"They visited a food market.",
+					"They took a train to Howth."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“In the afternoon it started to rain, so we went on a bus tour of the city.” The market was in the morning, and Howth was on Sunday.",
+					"de": "„In the afternoon it started to rain, so we went on a bus tour of the city.“ Der Markt war am Vormittag, und Howth war am Sonntag.",
+					"hr": "„In the afternoon it started to rain, so we went on a bus tour of the city.“ Tržnica je bila ujutro, a Howth u nedjelju."
+				}
+			},
+			{
+				"id": "a2-medium-text-0008-3",
+				"stem": "Howth is …",
+				"choices": [
+					"a town in Wales with a market.",
+					"the place of Carys and Gethin's hotel.",
+					"a small fishing town on the coast."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "They “took a train along the coast to a small fishing town called Howth”. Their hotel was in Dublin, near the river.",
+					"de": "Im Text steht, sie „took a train along the coast to a small fishing town called Howth“. Ihr Hotel war in Dublin, in der Nähe des Flusses.",
+					"hr": "U tekstu piše da su „took a train along the coast to a small fishing town called Howth“. Njihov hotel bio je u Dublinu, blizu rijeke."
+				}
+			},
+			{
+				"id": "a2-medium-text-0008-4",
+				"stem": "Why does Carys want to fly next time?",
+				"choices": [
+					"She felt ill on the ship home.",
+					"The ferry took three and a half hours.",
+					"It rained in Dublin."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "On the way home “the ship moved a lot and I felt ill”, so she thinks they will fly next time.",
+					"de": "Auf dem Rückweg „the ship moved a lot and I felt ill“, deshalb will sie nächstes Mal fliegen.",
+					"hr": "Na povratku „the ship moved a lot and I felt ill“, pa misli da će idući put letjeti."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-medium-text-0009",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Three weeks at the airport\n\nHello again! As some of you know, I started a new job on 1 June at the information desk at Manchester Airport.\n\nI work in Terminal 2. My shifts are long – usually ten hours – but I only work four days a week. Sometimes I start at 5 am, so I have to get up at 3.30! Luckily the train from my flat in Stockport takes only twenty minutes.\n\nMy job is to help passengers. They ask me where the toilets are, how to get to the city centre or what to do when their bag is lost. Yesterday a little boy couldn't find his parents. We found them in a café after ten minutes, and he gave me a big hug.\n\nBefore I started, I had two weeks of training. I learned how to use the computer system and what to do when there is a problem with a flight.\n\nThe best part of the job is the languages. I speak English, Urdu and Punjabi, and I'm learning Spanish because we get lots of passengers from Spain. My manager, Olu, says she's going to pay for a Spanish course in September.\n\nThe worst part? The food. Airport sandwiches are very expensive, so now I take my own lunch every day.\n\nBye for now,\nSaima"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-medium-text-0009-1",
+				"stem": "How many days a week does Saima work?",
+				"choices": [
+					"Ten.",
+					"Two.",
+					"Four."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“I only work four days a week.” Ten is the number of hours in a shift, and two is the number of weeks of training.",
+					"de": "„I only work four days a week.“ Zehn ist die Zahl der Stunden einer Schicht, und zwei ist die Zahl der Wochen Schulung.",
+					"hr": "„I only work four days a week.“ Deset je broj sati u smjeni, a dva je broj tjedana obuke."
+				}
+			},
+			{
+				"id": "a2-medium-text-0009-2",
+				"stem": "Why does Saima sometimes get up at 3.30?",
+				"choices": [
+					"Her work starts at 5 am.",
+					"Her train takes a long time.",
+					"She has a Spanish lesson."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“Sometimes I start at 5 am, so I have to get up at 3.30!” The train takes only twenty minutes.",
+					"de": "„Sometimes I start at 5 am, so I have to get up at 3.30!“ Der Zug braucht nur zwanzig Minuten.",
+					"hr": "„Sometimes I start at 5 am, so I have to get up at 3.30!“ Vlak vozi samo dvadeset minuta."
+				}
+			},
+			{
+				"id": "a2-medium-text-0009-3",
+				"stem": "Yesterday, Saima helped …",
+				"choices": [
+					"a boy to find his parents.",
+					"a passenger to find a lost bag.",
+					"her manager in a café."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“Yesterday a little boy couldn't find his parents. We found them in a café.” Lost bags are only an example of passengers' questions.",
+					"de": "„Yesterday a little boy couldn't find his parents. We found them in a café.“ Verlorene Taschen sind nur ein Beispiel für Fragen der Fluggäste.",
+					"hr": "„Yesterday a little boy couldn't find his parents. We found them in a café.“ Izgubljene torbe samo su primjer pitanja putnika."
+				}
+			},
+			{
+				"id": "a2-medium-text-0009-4",
+				"stem": "Why is Saima learning Spanish?",
+				"choices": [
+					"Her manager is from Spain.",
+					"She needed it for her training.",
+					"Lots of passengers come from Spain."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "She is learning Spanish “because we get lots of passengers from Spain”. Her manager only pays for the course.",
+					"de": "Sie lernt Spanisch, „because we get lots of passengers from Spain“. Ihre Chefin bezahlt nur den Kurs.",
+					"hr": "Uči španjolski „because we get lots of passengers from Spain“. Njezina šefica samo plaća tečaj."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-medium-text-0010",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Seafront Photography School, Brighton – Student News, Spring\n\nHello everyone,\n\nHere is some news for the next few months.\n\nOur end-of-year photo show is in the Old Market Hall from Saturday 13 June to Sunday 21 June. Every student can show two photos. Please choose your best ones and send them to us by email before Friday 15 May. We print them for you, so you don't need to pay anything. There is a party on the first evening at 7 pm, with music and food.\n\nNew course: Photos at night\nLearn to take photos of the city lights and the stars. It is on Thursday evenings from 8 to 10 pm for six weeks, and it starts on 23 April. It costs £90. A phone is not enough for this course: please bring a camera and a small stand for it.\n\nA day in the South Downs\nOn Sunday 17 May, our teacher Rhodri is taking a group to the hills for a day of photography. We leave the school at 8 am by minibus and come back at about 6 pm. There are only twelve places, so book soon at the front desk. Bring lunch and good shoes.\n\nLost and found\nSomeone left a black camera bag in Room 3 after the class on Tuesday 10 March. Please ask Hui Min at the front desk."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-medium-text-0010-1",
+				"stem": "How many photos can each student show?",
+				"choices": [
+					"Six.",
+					"Twelve.",
+					"Two."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“Every student can show two photos.” Six is the number of weeks of the new course, and twelve is the number of places on the trip.",
+					"de": "„Every student can show two photos.“ Sechs ist die Zahl der Wochen des neuen Kurses, und zwölf ist die Zahl der Plätze für den Ausflug.",
+					"hr": "„Every student can show two photos.“ Šest je broj tjedana novog tečaja, a dvanaest je broj mjesta za izlet."
+				}
+			},
+			{
+				"id": "a2-medium-text-0010-2",
+				"stem": "Students must send their photos …",
+				"choices": [
+					"at the show on 13 June.",
+					"before 15 May.",
+					"on the first evening of the show."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“Send them to us by email before Friday 15 May.” The show starts on 13 June, with a party on the first evening.",
+					"de": "„Send them to us by email before Friday 15 May.“ Die Ausstellung beginnt am 13. Juni, mit einer Party am ersten Abend.",
+					"hr": "„Send them to us by email before Friday 15 May.“ Izložba počinje 13. lipnja, a prve večeri je zabava."
+				}
+			},
+			{
+				"id": "a2-medium-text-0010-3",
+				"stem": "What do students need for the new course?",
+				"choices": [
+					"A phone with some free space.",
+					"Lunch and good shoes.",
+					"A camera and a small stand."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“Please bring a camera and a small stand for it.” A phone is not enough, and lunch and good shoes are for the day in the South Downs.",
+					"de": "„Please bring a camera and a small stand for it.“ Ein Handy reicht nicht, und Essen und gute Schuhe braucht man für den Tag in den South Downs.",
+					"hr": "„Please bring a camera and a small stand for it.“ Mobitel nije dovoljan, a ručak i dobre cipele trebaju za dan u South Downsu."
+				}
+			},
+			{
+				"id": "a2-medium-text-0010-4",
+				"stem": "The day in the South Downs …",
+				"choices": [
+					"starts at the school at 6 pm.",
+					"has only twelve places.",
+					"is on a Thursday evening."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“There are only twelve places, so book soon.” The group leaves at 8 am and comes back at about 6 pm, on a Sunday.",
+					"de": "„There are only twelve places, so book soon.“ Die Gruppe fährt an einem Sonntag um 8 Uhr ab und kommt gegen 18 Uhr zurück.",
+					"hr": "„There are only twelve places, so book soon.“ Grupa polazi u nedjelju u 8 sati i vraća se oko 18 sati."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-medium-text-0011",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Carlisle Table Tennis Club – News, November\n\nHello players!\n\nGreat news first: our club has a junior team! From Saturday 7 November, ten of our players under 16 are playing in the Cumbria Junior League. We bought three new tables for them, so we now have eight tables at Stanwix Sports Hall, not five.\n\nOur playing times are the same: Tuesday and Thursday from 6.30 to 9.30 pm, and Saturday from 10 am to 1 pm. On Saturdays the first hour is only for juniors (under 16).\n\nLessons with Ewan\nEwan Grant, who played for Scotland when he was young, gives lessons on Thursday evenings from 6.30 to 7.30 pm. A lesson costs £5 for members and £8 for other people. Please book with Ewan by text message before Wednesday evening.\n\nChristmas competition\nOur Christmas competition is on Saturday 12 December. Everyone can play, from beginners to the best players, because we put players in groups by level. There is a prize for the winner of every group. After the games, we are having a meal at the Golden Dragon restaurant at 6 pm. It costs £15 a person; please pay Fatima before 1 December.\n\nFinally, a big thank you to Ravi Menon, who painted our new club sign. It looks wonderful!\n\nSee you at the tables,\nFatima Bello, Club Secretary"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-medium-text-0011-1",
+				"stem": "The club bought new tables because …",
+				"choices": [
+					"the Christmas competition needs them.",
+					"Ewan gives lessons on Thursdays.",
+					"it has a new junior team."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The club has a junior team, and “we bought three new tables for them”. The text doesn't say the tables are for the competition or the lessons.",
+					"de": "Der Verein hat eine Jugendmannschaft, und „we bought three new tables for them“. Dass die Tische für das Turnier oder den Unterricht sind, steht nicht im Text.",
+					"hr": "Klub ima juniorsku ekipu, i „we bought three new tables for them“. U tekstu ne piše da su stolovi za natjecanje ili za sate."
+				}
+			},
+			{
+				"id": "a2-medium-text-0011-2",
+				"stem": "On Saturdays from 10 to 11 am, …",
+				"choices": [
+					"Ewan gives lessons.",
+					"the hall is closed.",
+					"only juniors can play."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“On Saturdays the first hour is only for juniors (under 16).” Ewan's lessons are on Thursday evenings.",
+					"de": "„On Saturdays the first hour is only for juniors (under 16).“ Ewans Stunden sind am Donnerstagabend.",
+					"hr": "„On Saturdays the first hour is only for juniors (under 16).“ Ewanovi sati su četvrtkom navečer."
+				}
+			},
+			{
+				"id": "a2-medium-text-0011-3",
+				"stem": "How much does a lesson with Ewan cost for a club member?",
+				"choices": [
+					"£5",
+					"£8",
+					"£15"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“A lesson costs £5 for members and £8 for other people.” £15 is the price of the Christmas meal.",
+					"de": "„A lesson costs £5 for members and £8 for other people.“ 15 Pfund kostet das Weihnachtsessen.",
+					"hr": "„A lesson costs £5 for members and £8 for other people.“ 15 funti stoji božićna večera."
+				}
+			},
+			{
+				"id": "a2-medium-text-0011-4",
+				"stem": "Who do people pay for the meal?",
+				"choices": [
+					"Ewan Grant.",
+					"Fatima Bello.",
+					"Ravi Menon."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“It costs £15 a person; please pay Fatima before 1 December.” Ewan gives lessons, and Ravi painted the sign.",
+					"de": "„It costs £15 a person; please pay Fatima before 1 December.“ Ewan gibt Unterricht, und Ravi hat das Schild gemalt.",
+					"hr": "„It costs £15 a person; please pay Fatima before 1 December.“ Ewan drži sate, a Ravi je oslikao natpis."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-medium-text-0012",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Meadowbank Primary School, Swindon\n\nDear parents and carers,\n\nFrom Monday 21 September, there is a change to the school car park for the rest of the school year. Parents can't use it between 8 am and 9 am any more, because it is not safe with so many children. Please don't park in front of our neighbours' garages in the street either.\n\nDo you live too far away to walk? You can park at Pine Road Leisure Centre and walk the last ten minutes with your child. Parking there is free before 9.30 am.\n\nTeachers will be at three meeting points (the library, the post office on Mill Street and the leisure centre) at 8.15 am every day. Children can walk to school with them in a group, but children in Reception and Year 1 must have an adult with them.\n\nTo say thank you, every child who doesn't come by car gets a sticker each morning. At the end of each month, the class with the most stickers wins an extra afternoon break on a Friday.\n\nWe know this change is not easy for everyone. If it is a big problem for your family, please talk to Mrs Okafor in the school office.\n\nThank you for your help,\nKwabena Asante\nHead Teacher"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-medium-text-0012-1",
+				"stem": "Why can't parents use the school car park in the morning?",
+				"choices": [
+					"The neighbours don't like the cars.",
+					"It is only for teachers now.",
+					"It is not safe with so many children."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Parents can't use it “because it is not safe with so many children”. The neighbours are only mentioned for parking in the street.",
+					"de": "Eltern dürfen ihn nicht benutzen, „because it is not safe with so many children“. Die Nachbarn werden nur beim Parken auf der Straße erwähnt.",
+					"hr": "Roditelji ga ne smiju koristiti „because it is not safe with so many children“. Susjedi se spominju samo kod parkiranja na ulici."
+				}
+			},
+			{
+				"id": "a2-medium-text-0012-2",
+				"stem": "Families who live too far away to walk can …",
+				"choices": [
+					"park at the leisure centre and walk from there.",
+					"park in the school car park at 8.30 am.",
+					"meet a teacher at the library at 9.30 am."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“You can park at Pine Road Leisure Centre and walk the last ten minutes with your child.” The school car park is closed to parents from 8 to 9 am.",
+					"de": "„You can park at Pine Road Leisure Centre and walk the last ten minutes with your child.“ Der Schulparkplatz ist von 8 bis 9 Uhr für Eltern gesperrt.",
+					"hr": "„You can park at Pine Road Leisure Centre and walk the last ten minutes with your child.“ Školsko parkiralište roditeljima je zatvoreno od 8 do 9 sati."
+				}
+			},
+			{
+				"id": "a2-medium-text-0012-3",
+				"stem": "Children in Reception and Year 1 …",
+				"choices": [
+					"can walk with a teacher's group without an adult.",
+					"must have an adult with them.",
+					"must park at the leisure centre."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“Children in Reception and Year 1 must have an adult with them.” Older children can walk with the teachers' group.",
+					"de": "„Children in Reception and Year 1 must have an adult with them.“ Ältere Kinder können mit der Gruppe der Lehrer gehen.",
+					"hr": "„Children in Reception and Year 1 must have an adult with them.“ Starija djeca mogu ići s grupom učitelja."
+				}
+			},
+			{
+				"id": "a2-medium-text-0012-4",
+				"stem": "What does a child get each morning if he or she doesn't come by car?",
+				"choices": [
+					"An extra break.",
+					"A sticker.",
+					"Free parking."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“Every child who doesn't come by car gets a sticker each morning.” Only the class with the most stickers gets an extra break.",
+					"de": "„Every child who doesn't come by car gets a sticker each morning.“ Nur die Klasse mit den meisten Aufklebern bekommt eine Extrapause.",
+					"hr": "„Every child who doesn't come by car gets a sticker each morning.“ Samo razred s najviše naljepnica dobiva dodatni odmor."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-medium-text-0013",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Ferndale Housing – Information for residents of Tudor Court, Newport\n\nDear residents,\n\nWe are happy to tell you that the new laundry room on the ground floor, next to the bike room, opens on Monday 9 March. It has four washing machines and three dryers.\n\nThe room is open every day from 7 am to 10 pm. You need a card to use the machines. You can get your card from the housing office on Wharf Road from 2 March. Please bring something with your address on it, for example a letter from your bank. Each flat can have two cards.\n\nA wash costs £2.50, and the dryer costs £1.50 for 40 minutes. You can put money on your card online or at the machine in the laundry room. This machine doesn't take coins, only bank cards.\n\nPlease take your clothes out as soon as your wash finishes, because other people are waiting. If clothes stay in a machine for more than 30 minutes, the next person can take them out and put them on the table.\n\nIf a machine is broken, put a note on it and send a text message to our caretaker, Femi Adewale, on 07700 900275. He checks the room every morning. Please don't phone the housing office about broken machines, because they can't help with this.\n\nBest wishes,\nLaura McKenzie\nFerndale Housing"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-medium-text-0013-1",
+				"stem": "Where can residents get a card for the machines?",
+				"choices": [
+					"From the caretaker.",
+					"At the machine in the laundry room.",
+					"At the housing office on Wharf Road."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“You can get your card from the housing office on Wharf Road.” The machine in the laundry room only puts money on the card.",
+					"de": "„You can get your card from the housing office on Wharf Road.“ Am Automaten in der Waschküche lädt man nur Geld auf die Karte.",
+					"hr": "„You can get your card from the housing office on Wharf Road.“ Na aparatu u praonici na karticu se samo uplaćuje novac."
+				}
+			},
+			{
+				"id": "a2-medium-text-0013-2",
+				"stem": "What must residents bring to get a card?",
+				"choices": [
+					"Their bank card and £2.50.",
+					"Something with their address on it.",
+					"A note from the caretaker."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“Please bring something with your address on it, for example a letter from your bank.” £2.50 is the price of one wash.",
+					"de": "„Please bring something with your address on it, for example a letter from your bank.“ 2,50 Pfund kostet eine Wäsche.",
+					"hr": "„Please bring something with your address on it, for example a letter from your bank.“ 2,50 funte stoji jedno pranje."
+				}
+			},
+			{
+				"id": "a2-medium-text-0013-3",
+				"stem": "If clothes stay in a machine for more than 30 minutes, …",
+				"choices": [
+					"the caretaker puts them on the table.",
+					"the wash costs more money.",
+					"the next person can take them out."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“The next person can take them out and put them on the table.” The caretaker only checks the room every morning.",
+					"de": "„The next person can take them out and put them on the table.“ Der Hausmeister kontrolliert den Raum nur jeden Morgen.",
+					"hr": "„The next person can take them out and put them on the table.“ Domar samo svako jutro provjerava prostoriju."
+				}
+			},
+			{
+				"id": "a2-medium-text-0013-4",
+				"stem": "What should residents do when a machine is broken?",
+				"choices": [
+					"Phone the housing office.",
+					"Send a text message to the caretaker.",
+					"Take the clothes out and put them on the table."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“Put a note on it and send a text message to our caretaker”. The letter says: “Please don't phone the housing office about broken machines”.",
+					"de": "„Put a note on it and send a text message to our caretaker“ – man schreibt dem Hausmeister eine SMS. Im Brief steht: „Please don't phone the housing office about broken machines“.",
+					"hr": "„Put a note on it and send a text message to our caretaker“ – domaru se šalje SMS. U pismu piše: „Please don't phone the housing office about broken machines“."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-medium-text-0014",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hartley Garden Furniture, Telford – Message to all staff\n\nSummer working hours\n\nLast summer many of you said the factory was too hot in the afternoons. So this year we are trying new working hours from Monday 6 July to Friday 28 August.\n\nDuring these eight weeks, the early shift starts at 6 am, not 7 am, and finishes at 2.30 pm. The late shift starts at 2.30 pm and finishes at 10 pm. Office staff can choose to start at any time between 7 and 9 am.\n\nOn Fridays everyone finishes two hours early, but you get the same money. Because of this, the lunch break from Monday to Thursday is shorter: 30 minutes, not 45.\n\nWe are also putting four big fans in the main workshop. Every afternoon there is free cold water in the kitchen, and there are ice lollies too. For the early shift, there is an extra number 44 bus from the town centre at 5.40 am.\n\nIf you have small children and the new hours are difficult for you, please talk to Gemma Lloyd in the staff office before 19 June. We will try to find a good plan for you.\n\nAt the end of the summer we will ask everyone what they think. If the new hours work well, we will use them every summer.\n\nThank you,\nRob Hartley, Manager"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-medium-text-0014-1",
+				"stem": "Why is the company trying new working hours?",
+				"choices": [
+					"There is a new bus at 5.40 am.",
+					"Office staff wanted to start later.",
+					"The factory was too hot in the afternoons."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“Last summer many of you said the factory was too hot in the afternoons. So this year we are trying new working hours.”",
+					"de": "„Last summer many of you said the factory was too hot in the afternoons. So this year we are trying new working hours.“",
+					"hr": "„Last summer many of you said the factory was too hot in the afternoons. So this year we are trying new working hours.“"
+				}
+			},
+			{
+				"id": "a2-medium-text-0014-2",
+				"stem": "What is different on Fridays?",
+				"choices": [
+					"Workers get less money.",
+					"Everyone finishes two hours early.",
+					"The lunch break is only 30 minutes."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“On Fridays everyone finishes two hours early, but you get the same money.” The shorter lunch break is from Monday to Thursday.",
+					"de": "„On Fridays everyone finishes two hours early, but you get the same money.“ Die kürzere Mittagspause gilt von Montag bis Donnerstag.",
+					"hr": "„On Fridays everyone finishes two hours early, but you get the same money.“ Kraća pauza za ručak vrijedi od ponedjeljka do četvrtka."
+				}
+			},
+			{
+				"id": "a2-medium-text-0014-3",
+				"stem": "What can staff find in the kitchen every afternoon?",
+				"choices": [
+					"Four big fans.",
+					"Cold water and ice lollies.",
+					"A free lunch for the early shift."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“Every afternoon there is free cold water in the kitchen, and there are ice lollies too.” The fans are in the main workshop.",
+					"de": "„Every afternoon there is free cold water in the kitchen, and there are ice lollies too.“ Die Ventilatoren stehen in der großen Werkhalle.",
+					"hr": "„Every afternoon there is free cold water in the kitchen, and there are ice lollies too.“ Ventilatori su u glavnoj radionici."
+				}
+			},
+			{
+				"id": "a2-medium-text-0014-4",
+				"stem": "Workers with small children who have a problem with the new hours should …",
+				"choices": [
+					"take the early bus from the town centre.",
+					"talk to Gemma Lloyd before 19 June.",
+					"speak to Rob Hartley at the end of the summer."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“Please talk to Gemma Lloyd in the staff office before 19 June.” At the end of the summer the company asks everyone what they think.",
+					"de": "„Please talk to Gemma Lloyd in the staff office before 19 June.“ Am Ende des Sommers fragt die Firma alle nach ihrer Meinung.",
+					"hr": "„Please talk to Gemma Lloyd in the staff office before 19 June.“ Na kraju ljeta tvrtka sve pita za mišljenje."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-medium-text-0015",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Durham County Council – New bus to the City Hospital\n\nFrom Saturday 3 October, there is a new bus, the number 25, from Durham bus station to the City Hospital. Before, people from the centre had to change buses at Framwellgate, and the journey often took 40 minutes. Now it takes only 15 minutes.\n\nA single ticket costs £2 for adults and £1 for children. Visitors can also buy a day ticket for £3.50 and use it on all buses in the city. You can buy your ticket on the bus with a bank card or your phone. The drivers don't take cash.\n\nThe buses leave every 15 minutes from 6 am to 10 pm, Monday to Saturday. On Sundays they leave every 30 minutes from 8 am to 8 pm. The bus stops at the market place, the railway station and the main door of the hospital.\n\nWhy are we doing this? The hospital car park is small and often full, and many visitors and staff told us they wanted an easier way to get there without a car. With fewer cars, the roads near the hospital will also be quieter and safer.\n\nFor a timetable, visit our website or ask at the information centre in the market place."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-medium-text-0015-1",
+				"stem": "How much is a single ticket for an adult?",
+				"choices": [
+					"£1.",
+					"£2.",
+					"£3.50."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“A single ticket costs £2 for adults and £1 for children.” £3.50 is the price of a day ticket.",
+					"de": "„A single ticket costs £2 for adults and £1 for children.“ 3,50 Pfund kostet eine Tageskarte.",
+					"hr": "„A single ticket costs £2 for adults and £1 for children.“ 3,50 funti stoji dnevna karta."
+				}
+			},
+			{
+				"id": "a2-medium-text-0015-2",
+				"stem": "On Sundays, the buses …",
+				"choices": [
+					"leave every 30 minutes.",
+					"leave every 15 minutes.",
+					"don't run at all."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“On Sundays they leave every 30 minutes from 8 am to 8 pm.” Every 15 minutes is from Monday to Saturday.",
+					"de": "„On Sundays they leave every 30 minutes from 8 am to 8 pm.“ Alle 15 Minuten fahren sie von Montag bis Samstag.",
+					"hr": "„On Sundays they leave every 30 minutes from 8 am to 8 pm.“ Svakih 15 minuta voze od ponedjeljka do subote."
+				}
+			},
+			{
+				"id": "a2-medium-text-0015-3",
+				"stem": "How can people pay on the bus?",
+				"choices": [
+					"Only with cash.",
+					"With a ticket from the information centre.",
+					"With a bank card or a phone."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“You can buy your ticket on the bus with a bank card or your phone. The drivers don't take cash.”",
+					"de": "„You can buy your ticket on the bus with a bank card or your phone. The drivers don't take cash.“",
+					"hr": "„You can buy your ticket on the bus with a bank card or your phone. The drivers don't take cash.“"
+				}
+			},
+			{
+				"id": "a2-medium-text-0015-4",
+				"stem": "Why is the council starting the new bus?",
+				"choices": [
+					"The bus station is too small.",
+					"The old tickets were too expensive.",
+					"The hospital car park is often full."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“The hospital car park is small and often full”, and people wanted to get there without a car. The text says nothing about old ticket prices.",
+					"de": "„The hospital car park is small and often full“, und die Leute wollten ohne Auto hinkommen. Über alte Fahrpreise sagt der Text nichts.",
+					"hr": "„The hospital car park is small and often full“, a ljudi su htjeli doći bez automobila. O starim cijenama karata tekst ništa ne kaže."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-medium-text-0016",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Edinburgh's talking taxi\n\nIf you get into Zofia Wiśniewska's black taxi, be ready for a history lesson. Zofia, 44, has driven a taxi in Edinburgh for twelve years, and for the last three years she has also given tours of the city in English, Polish and German.\n\nZofia grew up in Kraków and came to Scotland in 2009 to study. 'I wanted to stay for one year,' she laughs, 'but I fell in love with the city.' Before she could drive a taxi, she had to pass a difficult test about the streets of Edinburgh. 'I studied maps for eight months. It was harder than my university exams!'\n\nHer tours take two hours and cost £70 for up to four people. She drives to the castle, the old town and Arthur's Seat, a hill in the middle of the city, and she stops wherever people want to take photos. Most of her customers are families from Poland and Germany, but lots of Scottish people come too. 'They often tell me they learned something new about their own city,' she says.\n\nIn her free time, Zofia plays football in a women's team and goes walking in the Highlands with her husband, Callum. And her next plan? 'I'm learning Italian,' she says. 'Italian visitors, I'm ready for you!'"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-medium-text-0016-1",
+				"stem": "Why did Zofia first come to Scotland?",
+				"choices": [
+					"To study.",
+					"To drive a taxi.",
+					"To give tours."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "She “came to Scotland in 2009 to study”. She wanted to stay for only one year.",
+					"de": "Sie „came to Scotland in 2009 to study“. Sie wollte nur ein Jahr bleiben.",
+					"hr": "Zofia je u Škotsku došla studirati: „came to Scotland in 2009 to study“. Htjela je ostati samo godinu dana."
+				}
+			},
+			{
+				"id": "a2-medium-text-0016-2",
+				"stem": "What was very hard for Zofia?",
+				"choices": [
+					"Learning English.",
+					"Learning German.",
+					"The test about Edinburgh's streets."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "About the taxi test she says: “It was harder than my university exams!”",
+					"de": "Über die Taxiprüfung sagt sie: „It was harder than my university exams!“",
+					"hr": "O ispitu za taksi kaže: „It was harder than my university exams!“"
+				}
+			},
+			{
+				"id": "a2-medium-text-0016-3",
+				"stem": "A tour with Zofia …",
+				"choices": [
+					"costs £70 for up to four people.",
+					"costs £70 for each person.",
+					"takes four hours."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“Her tours take two hours and cost £70 for up to four people.”",
+					"de": "„Her tours take two hours and cost £70 for up to four people.“",
+					"hr": "„Her tours take two hours and cost £70 for up to four people.“"
+				}
+			},
+			{
+				"id": "a2-medium-text-0016-4",
+				"stem": "What do Scottish customers often tell Zofia?",
+				"choices": [
+					"They want a tour in Italian.",
+					"They learned something new about their city.",
+					"They would like to see the Highlands."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“They often tell me they learned something new about their own city.” Zofia goes to the Highlands with Callum, not with customers.",
+					"de": "„They often tell me they learned something new about their own city.“ In die Highlands fährt Zofia mit Callum, nicht mit Kunden.",
+					"hr": "„They often tell me they learned something new about their own city.“ U Highlands Zofia ide s Callumom, a ne s mušterijama."
+				}
+			}
+		]
+	}
+]

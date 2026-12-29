@@ -1,0 +1,978 @@
+[
+	{
+		"id": "a1-match-texts-0001",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Espagnol, niveau avancé\nLe samedi, de 9 h à 11 h\nPour les personnes qui parlent déjà bien espagnol\nÉcole de langues Babel, 170 €",
+			"Cuisine vietnamienne avec Mme Nguyen\nLe dimanche, de 10 h à 13 h\nOn prépare une soupe et des rouleaux de printemps.\n40 € avec le repas",
+			"Espagnol pour débutants\nLe lundi et le jeudi, de 18 h 30 à 20 h\nVous ne parlez pas espagnol ? Pas de problème !\nÉcole de langues Babel, 150 €",
+			"Danse pour les plus de 60 ans\nLe vendredi, de 15 h à 16 h\nSalle des fêtes de Rennes\nC'est gratuit !",
+			"Cours de dessin pour enfants (6 à 10 ans)\nLe mercredi, de 14 h à 15 h 30\nMaison de quartier, salle 2, Rennes\n80 € pour 10 cours",
+			"Cours de dessin pour adultes\nLe mardi, de 19 h à 21 h\nMaison de quartier, salle 2, Rennes\n120 € pour 10 cours",
+			"Yoga au parc\nDu lundi au vendredi, de 7 h à 8 h\nParc du Thabor (dans une salle quand il pleut)\n8 € le cours"
+		],
+		"questions": [
+			{
+				"id": "a1-match-texts-0001-1",
+				"stem": "Votre fille a huit ans. Elle adore dessiner.",
+				"answer": 4,
+				"explanation": {
+					"en": "The drawing course for children (\"pour enfants (6 à 10 ans)\") fits an eight-year-old; the other drawing course is for adults.",
+					"de": "Der Zeichenkurs für Kinder („pour enfants (6 à 10 ans)“) passt zu einer Achtjährigen; der andere Zeichenkurs ist für Erwachsene."
+				}
+			},
+			{
+				"id": "a1-match-texts-0001-2",
+				"stem": "Vous commencez l'espagnol. Vous êtes libre le soir, en semaine.",
+				"answer": 2,
+				"explanation": {
+					"en": "\"Espagnol pour débutants\" is on Monday and Thursday evenings; the other Spanish course is on Saturday and for people who already speak well.",
+					"de": "„Espagnol pour débutants“ ist montags und donnerstags abends; der andere Spanischkurs ist samstags und für Leute, die schon gut sprechen."
+				}
+			},
+			{
+				"id": "a1-match-texts-0001-3",
+				"stem": "Votre grand-mère a 72 ans. Elle aime la musique et elle veut danser.",
+				"answer": 3,
+				"explanation": {
+					"en": "The dance class is \"pour les plus de 60 ans\", so a 72-year-old can go.",
+					"de": "Der Tanzkurs ist „pour les plus de 60 ans“ (für über 60-Jährige), also passt er für eine 72-Jährige."
+				}
+			},
+			{
+				"id": "a1-match-texts-0001-4",
+				"stem": "Le week-end, vous voulez apprendre à cuisiner des plats d'Asie.",
+				"answer": 1,
+				"explanation": {
+					"en": "The Vietnamese cooking class is on Sunday (\"le dimanche\"), and Vietnam is in Asia.",
+					"de": "Der vietnamesische Kochkurs ist am Sonntag („le dimanche“), und Vietnam liegt in Asien."
+				}
+			},
+			{
+				"id": "a1-match-texts-0001-5",
+				"stem": "Vous voulez faire du sport avant le travail, tôt le matin.",
+				"answer": 6,
+				"explanation": {
+					"en": "Yoga is \"du lundi au vendredi, de 7 h à 8 h\", early in the morning; the dance class is in the afternoon.",
+					"de": "Yoga ist „du lundi au vendredi, de 7 h à 8 h“, also früh am Morgen; der Tanzkurs ist am Nachmittag."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-match-texts-0002",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Studio pour les vacances\nÀ 200 mètres de la plage, à La Ciotat\n400 € la semaine\nEn juillet et en août",
+			"Chambre chez une dame âgée\nMaison calme, près de l'université\n300 € par mois\nPour un étudiant ou une étudiante, pas d'animaux",
+			"À louer : studio de 25 m² à Lyon\nQuartier de la gare, 3e étage sans ascenseur\n480 € par mois\nTél. : 06 12 34 56 78",
+			"À louer : appartement de 3 pièces, 70 m²\nDeux chambres, grande cuisine et jardin\nPrès de l'école Jean-Moulin\n950 € par mois",
+			"Appartement de 2 pièces, 45 m²\nAu rez-de-chaussée : pas d'escalier !\nLes chiens et les chats sont acceptés.\n650 € par mois",
+			"Colocation : une chambre libre\nVous habitez avec deux étudiants. Cuisine et salon en commun.\n350 € par mois, près du métro",
+			"Grand appartement de 4 pièces au centre-ville\nTrois chambres et deux salles de bain\nPas de jardin, mais un grand balcon\n1 200 € par mois"
+		],
+		"questions": [
+			{
+				"id": "a1-match-texts-0002-1",
+				"stem": "Vous avez deux enfants et vous voulez un jardin.",
+				"answer": 3,
+				"explanation": {
+					"en": "The 3-room flat has \"deux chambres\" and a \"jardin\"; the big flat in the centre has no garden (\"pas de jardin\").",
+					"de": "Die 3-Zimmer-Wohnung hat „deux chambres“ und einen „jardin“ (Garten); die große Wohnung im Zentrum hat „pas de jardin“."
+				}
+			},
+			{
+				"id": "a1-match-texts-0002-2",
+				"stem": "Vous avez un vieux chien. Vous ne voulez pas monter d'escalier.",
+				"answer": 4,
+				"explanation": {
+					"en": "The 2-room flat is \"au rez-de-chaussée\" (ground floor) and \"les chiens… sont acceptés\"; the studio is on the third floor without a lift.",
+					"de": "Die 2-Zimmer-Wohnung ist „au rez-de-chaussée“ (Erdgeschoss) und „les chiens… sont acceptés“; das Studio liegt im 3. Stock ohne Aufzug."
+				}
+			},
+			{
+				"id": "a1-match-texts-0002-3",
+				"stem": "Vous voulez passer une semaine au bord de la mer en été.",
+				"answer": 0,
+				"explanation": {
+					"en": "The holiday studio is near the beach and rented \"la semaine\" in July and August.",
+					"de": "Das Ferienstudio liegt nahe am Strand und wird im Juli und August für „la semaine“ (pro Woche) vermietet."
+				}
+			},
+			{
+				"id": "a1-match-texts-0002-4",
+				"stem": "Vous êtes étudiant. Vous voulez habiter avec d'autres jeunes.",
+				"answer": 5,
+				"explanation": {
+					"en": "In the \"colocation\" you live \"avec deux étudiants\"; the other room is in the house of an elderly lady (\"une dame âgée\").",
+					"de": "In der „colocation“ (WG) wohnt man „avec deux étudiants“; das andere Zimmer ist bei einer älteren Dame („une dame âgée“)."
+				}
+			},
+			{
+				"id": "a1-match-texts-0002-5",
+				"stem": "Vous habitez seul. Vous cherchez un appartement à moins de 500 € par mois, près de la gare.",
+				"answer": 2,
+				"explanation": {
+					"en": "The studio is in the \"quartier de la gare\" and costs 480 €; the cheaper rooms are not whole flats and not near the station.",
+					"de": "Das Studio liegt im „quartier de la gare“ und kostet 480 €; die billigeren Zimmer sind keine ganzen Wohnungen und nicht am Bahnhof."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-match-texts-0003",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"À vendre : lit pour enfant (2 à 6 ans)\nBlanc, très bon état\n40 €\nAppelez Soazig après 18 h : 06 21 43 65 87",
+			"Téléphone portable noir, un an, avec sa boîte\n150 €\nPas de réponse aux e-mails, appelez seulement le 07 55 66 77 88.",
+			"Livres de cuisine : 10 livres\n2 € le livre ou 15 € les dix\nVide-grenier le dimanche 14 juin, place du Marché",
+			"À vendre : vélo de ville pour femme\nBleu, avec un grand panier\n120 €\nVous pouvez le voir le samedi, rue des Lilas, Nantes.",
+			"Je vends ma table de cuisine et quatre chaises.\nTable de 1,20 m, 80 € pour tout\nVous venez chercher les meubles chez moi.",
+			"Ordinateur portable de deux ans\nTrès rapide, avec un sac\n300 €\nÉcrivez à thomas.legoff@exemple.fr",
+			"Armoire blanche pour une chambre, presque neuve\n250 €\nJe peux l'apporter chez vous en voiture à Nantes, c'est gratuit."
+		],
+		"questions": [
+			{
+				"id": "a1-match-texts-0003-1",
+				"stem": "Vous n'avez pas de voiture. Vous cherchez une armoire pour votre chambre.",
+				"answer": 6,
+				"explanation": {
+					"en": "The seller of the wardrobe can bring it: \"Je peux l'apporter chez vous en voiture\".",
+					"de": "Der Verkäufer bringt den Schrank: „Je peux l'apporter chez vous en voiture“ (ich bringe ihn mit dem Auto zu Ihnen)."
+				}
+			},
+			{
+				"id": "a1-match-texts-0003-2",
+				"stem": "Vous voulez un vélo pour aller au travail en ville.",
+				"answer": 3,
+				"explanation": {
+					"en": "The \"vélo de ville pour femme\" is the only bike in the notices, a bike for the town.",
+					"de": "Das „vélo de ville pour femme“ ist das einzige Fahrrad in den Anzeigen, ein Rad für die Stadt."
+				}
+			},
+			{
+				"id": "a1-match-texts-0003-3",
+				"stem": "Vous cherchez un ordinateur pour travailler à la maison.",
+				"answer": 5,
+				"explanation": {
+					"en": "Only one notice sells an \"ordinateur portable\" (laptop); the other one sells a mobile phone.",
+					"de": "Nur eine Anzeige verkauft ein „ordinateur portable“ (Laptop); die andere verkauft ein Handy."
+				}
+			},
+			{
+				"id": "a1-match-texts-0003-4",
+				"stem": "Votre fils a trois ans. Son lit de bébé est trop petit pour lui.",
+				"answer": 0,
+				"explanation": {
+					"en": "The white bed is \"pour enfant (2 à 6 ans)\", right for a three-year-old who is too big for a baby bed.",
+					"de": "Das weiße Bett ist „pour enfant (2 à 6 ans)“, passend für einen Dreijährigen, der zu groß für das Babybett ist."
+				}
+			},
+			{
+				"id": "a1-match-texts-0003-5",
+				"stem": "Vous adorez cuisiner. Vous cherchez des livres pas chers.",
+				"answer": 2,
+				"explanation": {
+					"en": "Cookery books cost \"2 € le livre\" at the flea market.",
+					"de": "Kochbücher kosten auf dem Flohmarkt „2 € le livre“ (2 € pro Buch)."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-match-texts-0004",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Chez Aïssatou\nCuisine du Sénégal : poulet yassa, riz au poisson\nSeulement à midi, du mardi au samedi\nPlat : 12 €",
+			"Restaurant de l'hôtel des Remparts\nCuisine française\nLe dimanche midi : grand repas de famille, 45 € par personne\nRéservez avant vendredi !",
+			"Crêperie Ty Breizh\nCrêpes au jambon, au fromage, au chocolat\nMenu enfant à 8 € avec une boisson\nOuvert le soir et le week-end",
+			"Restaurant Le Vieux-Port, Marseille\nPoisson frais tous les jours\nMenu à 35 €\nFermé le lundi\nRéservation : 04 91 22 33 44",
+			"Le Jardin vert\nRestaurant végétarien : pas de viande, pas de poisson\nLégumes du marché\nDu lundi au vendredi, midi et soir",
+			"Pizzeria Da Marco\nPizzas et pâtes\nOuvert tous les jours, de 12 h à 23 h\nVous pouvez aussi prendre vos pizzas à la maison.",
+			"Café Lumière\nPetit déjeuner de 7 h à 11 h :\ncafé, croissant et jus d'orange pour 6 €"
+		],
+		"questions": [
+			{
+				"id": "a1-match-texts-0004-1",
+				"stem": "Vous cherchez un restaurant végétarien. Vous voulez dîner un mercredi soir.",
+				"answer": 4,
+				"explanation": {
+					"en": "Only \"Le Jardin vert\" is a \"restaurant végétarien\", and it is open \"midi et soir\" from Monday to Friday.",
+					"de": "Nur „Le Jardin vert“ ist ein „restaurant végétarien“, und es ist von Montag bis Freitag „midi et soir“ geöffnet."
+				}
+			},
+			{
+				"id": "a1-match-texts-0004-2",
+				"stem": "Vous voulez manger un plat d'Afrique à midi.",
+				"answer": 0,
+				"explanation": {
+					"en": "\"Chez Aïssatou\" serves food from Senegal (\"cuisine du Sénégal\") at lunchtime.",
+					"de": "„Chez Aïssatou“ bietet mittags Essen aus dem Senegal („cuisine du Sénégal“)."
+				}
+			},
+			{
+				"id": "a1-match-texts-0004-3",
+				"stem": "Vous voulez prendre un petit déjeuner avant le travail, à 8 h.",
+				"answer": 6,
+				"explanation": {
+					"en": "Café Lumière serves \"petit déjeuner de 7 h à 11 h\".",
+					"de": "Das Café Lumière bietet „petit déjeuner de 7 h à 11 h“ (Frühstück von 7 bis 11 Uhr)."
+				}
+			},
+			{
+				"id": "a1-match-texts-0004-4",
+				"stem": "Samedi soir, vous sortez avec vos deux enfants. Vous cherchez un menu pour eux.",
+				"answer": 2,
+				"explanation": {
+					"en": "The crêperie has a \"menu enfant\" and is open \"le soir et le week-end\".",
+					"de": "Die Crêperie hat ein „menu enfant“ (Kindermenü) und ist „le soir et le week-end“ geöffnet."
+				}
+			},
+			{
+				"id": "a1-match-texts-0004-5",
+				"stem": "Vous voulez manger du poisson un samedi soir.",
+				"answer": 3,
+				"explanation": {
+					"en": "Le Vieux-Port serves fish every day except Monday; \"Chez Aïssatou\" is open \"seulement à midi\".",
+					"de": "Le Vieux-Port bietet jeden Tag außer montags Fisch; „Chez Aïssatou“ ist „seulement à midi“ (nur mittags) offen."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-match-texts-0005",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Club de football féminin de Toulouse\nPour les filles de 12 à 16 ans\nLe mercredi à 17 h, au stade\n60 € par an",
+			"Football pour adultes\nPour les hommes et les femmes de plus de 18 ans\nLe dimanche à 10 h, au stade\n50 € par an",
+			"Club de lecture\nOn lit un livre par mois et on parle ensemble.\nLe premier jeudi du mois, à 19 h, à la bibliothèque\nC'est gratuit.",
+			"Club de natation, piscine Léo-Lagrange\nPour les adultes qui savent déjà nager\nLe mardi et le jeudi, de 7 h à 8 h",
+			"Club de randonnée\nNous marchons 15 km en montagne, un samedi sur deux.\nDépart en voiture à 7 h, devant la gare\n30 € par an",
+			"Club photo\nLe samedi après-midi, nous faisons des photos en ville.\nVenez avec votre appareil ou votre téléphone.\n20 € par an",
+			"Chorale « Les Voix du Sud »\nVous aimez chanter ? Venez avec nous !\nLe lundi, de 20 h à 22 h\nVous n'avez pas besoin de lire la musique."
+		],
+		"questions": [
+			{
+				"id": "a1-match-texts-0005-1",
+				"stem": "Vous chantez bien, mais vous ne lisez pas la musique. Le lundi soir, vous êtes libre.",
+				"answer": 6,
+				"explanation": {
+					"en": "The choir meets \"le lundi, de 20 h à 22 h\" and says \"vous n'avez pas besoin de lire la musique\".",
+					"de": "Der Chor trifft sich „le lundi, de 20 h à 22 h“ und schreibt „vous n'avez pas besoin de lire la musique“ (man muss keine Noten lesen)."
+				}
+			},
+			{
+				"id": "a1-match-texts-0005-2",
+				"stem": "Vous nagez bien et vous voulez faire du sport tôt le matin.",
+				"answer": 3,
+				"explanation": {
+					"en": "The swimming club is for adults \"qui savent déjà nager\", from 7 to 8 a.m.",
+					"de": "Der Schwimmverein ist für Erwachsene, „qui savent déjà nager“, von 7 bis 8 Uhr morgens."
+				}
+			},
+			{
+				"id": "a1-match-texts-0005-3",
+				"stem": "Votre fille a quatorze ans et elle adore le football.",
+				"answer": 0,
+				"explanation": {
+					"en": "The women's football club is \"pour les filles de 12 à 16 ans\"; the other football club is for people over 18.",
+					"de": "Der Frauenfußballverein ist „pour les filles de 12 à 16 ans“; der andere Fußballverein ist für Leute über 18."
+				}
+			},
+			{
+				"id": "a1-match-texts-0005-4",
+				"stem": "Le week-end, vous aimez marcher dans la nature.",
+				"answer": 4,
+				"explanation": {
+					"en": "The hiking club walks \"15 km en montagne\" on Saturdays; the photo club walks in town (\"en ville\").",
+					"de": "Der Wanderverein läuft samstags „15 km en montagne“; der Fotoverein ist in der Stadt („en ville“) unterwegs."
+				}
+			},
+			{
+				"id": "a1-match-texts-0005-5",
+				"stem": "Vous aimez lire et parler des livres avec d'autres personnes.",
+				"answer": 2,
+				"explanation": {
+					"en": "In the reading club \"on lit un livre par mois et on parle ensemble\".",
+					"de": "Im Leseclub gilt: „on lit un livre par mois et on parle ensemble“ (man liest ein Buch im Monat und spricht darüber)."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-match-texts-0006",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"M. Ibrahima Diallo, kinésithérapeute\nMal au dos ? Mal aux jambes ?\nJe vous aide avec des exercices.\nDu lundi au samedi, de 8 h à 20 h",
+			"Dr Anne Le Gall, médecin généraliste\nJe viens à la maison pour les personnes âgées.\nLe soir et le week-end : 02 98 44 55 66",
+			"Pharmacie de la Gare, Brest\nOuverte tous les jours, aussi le dimanche, de 8 h à 22 h",
+			"Dr Sophie Tran, ophtalmologue (médecin des yeux)\nExamen des yeux pour les adultes et les enfants\nLe mardi et le jeudi, de 9 h à 17 h",
+			"Cabinet dentaire Benali\nDu lundi au jeudi, de 9 h à 19 h\nLe samedi, de 9 h à 12 h, sans rendez-vous",
+			"Dr Hélène Morvan, médecin généraliste\nDu lundi au vendredi, de 8 h 30 à 12 h et de 14 h à 18 h\nSur rendez-vous : 02 98 11 22 33",
+			"Dr Paul Kowalski, pédiatre (médecin pour les enfants)\nLe mercredi et le vendredi\nPrenez rendez-vous sur internet."
+		],
+		"questions": [
+			{
+				"id": "a1-match-texts-0006-1",
+				"stem": "Vous avez mal au dos depuis deux semaines. Vous voulez faire des exercices.",
+				"answer": 0,
+				"explanation": {
+					"en": "M. Diallo helps with \"mal au dos\" with \"des exercices\".",
+					"de": "Herr Diallo hilft bei „mal au dos“ (Rückenschmerzen) mit „des exercices“ (Übungen)."
+				}
+			},
+			{
+				"id": "a1-match-texts-0006-2",
+				"stem": "Vous avez très mal aux dents. Nous sommes samedi matin.",
+				"answer": 4,
+				"explanation": {
+					"en": "The dentist is open \"le samedi, de 9 h à 12 h, sans rendez-vous\".",
+					"de": "Die Zahnarztpraxis ist „le samedi, de 9 h à 12 h, sans rendez-vous“ (samstags ohne Termin) geöffnet."
+				}
+			},
+			{
+				"id": "a1-match-texts-0006-3",
+				"stem": "Votre grand-père a 85 ans. Il est malade et il ne peut pas sortir de chez lui.",
+				"answer": 1,
+				"explanation": {
+					"en": "Dr Le Gall comes to the house: \"je viens à la maison pour les personnes âgées\"; Dr Morvan only sees patients by appointment at her practice.",
+					"de": "Dr. Le Gall kommt nach Hause: „je viens à la maison pour les personnes âgées“; Dr. Morvan empfängt nur mit Termin in der Praxis."
+				}
+			},
+			{
+				"id": "a1-match-texts-0006-4",
+				"stem": "Votre fils de trois ans est malade. Vous voulez prendre rendez-vous sur internet.",
+				"answer": 6,
+				"explanation": {
+					"en": "Dr Kowalski is a doctor \"pour les enfants\", and you book \"sur internet\".",
+					"de": "Dr. Kowalski ist Arzt „pour les enfants“ (für Kinder), und man bucht „sur internet“."
+				}
+			},
+			{
+				"id": "a1-match-texts-0006-5",
+				"stem": "Vous ne voyez pas bien. Vous avez peut-être besoin de lunettes.",
+				"answer": 3,
+				"explanation": {
+					"en": "Dr Tran is a \"médecin des yeux\" (eye doctor).",
+					"de": "Dr. Tran ist „médecin des yeux“ (Augenärztin)."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-match-texts-0007",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Week-end à la montagne dans les Pyrénées\nDu samedi 13 au dimanche 14 juin\nHôtel, repas et marche avec un guide : 210 €",
+			"Visite de Bordeaux à pied\nEn anglais et en espagnol\nTous les jours à 10 h, devant l'office de tourisme\n12 €",
+			"Paris en un jour\nMercredi 10 juin : train à 6 h 30, tour Eiffel et musée du Louvre\n120 €",
+			"Visite de Bordeaux à pied\nEn français\nTous les jours à 15 h, devant l'office de tourisme\n10 €",
+			"Journée à la mer : Arcachon\nSamedi 6 juin, départ à 8 h, retour à 19 h\nBus et déjeuner : 55 €",
+			"Dîner sur la Garonne\nTous les soirs à 20 h, sur un bateau, pendant 1 h 30\nAdultes : 45 €, enfants : 20 €",
+			"Promenade à vélo à la campagne\nDimanche 7 juin, de 9 h à 12 h\n30 € avec le vélo"
+		],
+		"questions": [
+			{
+				"id": "a1-match-texts-0007-1",
+				"stem": "Vous voulez voir la capitale de la France en une journée.",
+				"answer": 2,
+				"explanation": {
+					"en": "\"Paris en un jour\" is a day trip to Paris, the capital.",
+					"de": "„Paris en un jour“ ist ein Tagesausflug nach Paris, in die Hauptstadt."
+				}
+			},
+			{
+				"id": "a1-match-texts-0007-2",
+				"stem": "Vous êtes espagnole et vous ne parlez pas français. Vous voulez visiter la ville.",
+				"answer": 1,
+				"explanation": {
+					"en": "This city walk is \"en anglais et en espagnol\"; the other one is in French.",
+					"de": "Dieser Stadtrundgang ist „en anglais et en espagnol“; der andere ist auf Französisch."
+				}
+			},
+			{
+				"id": "a1-match-texts-0007-3",
+				"stem": "Vous voulez passer le week-end à la montagne et dormir à l'hôtel.",
+				"answer": 0,
+				"explanation": {
+					"en": "The Pyrenees trip lasts from Saturday to Sunday and includes the \"hôtel\".",
+					"de": "Die Pyrenäenreise geht von Samstag bis Sonntag, mit „hôtel“."
+				}
+			},
+			{
+				"id": "a1-match-texts-0007-4",
+				"stem": "Vous voulez dîner sur l'eau avec votre famille.",
+				"answer": 5,
+				"explanation": {
+					"en": "\"Dîner sur la Garonne\" is a dinner \"sur un bateau\" with a price for children.",
+					"de": "„Dîner sur la Garonne“ ist ein Abendessen „sur un bateau“ (auf einem Schiff), mit Preis für Kinder."
+				}
+			},
+			{
+				"id": "a1-match-texts-0007-5",
+				"stem": "Samedi, vous voulez aller à la plage et revenir le soir.",
+				"answer": 4,
+				"explanation": {
+					"en": "The day at the seaside is on Saturday 6 June, \"retour à 19 h\".",
+					"de": "Der Tag am Meer ist am Samstag, 6. Juni, „retour à 19 h“ (Rückkehr um 19 Uhr)."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-match-texts-0008",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Supermarché Proxi\nPain, fruits, viande, boissons\nDu lundi au samedi, de 8 h à 21 h, le dimanche de 9 h à 13 h",
+			"Fleurs Rose et Lys\nFleurs pour les anniversaires et les fêtes\nNous apportons vos fleurs à vos amis ou à votre famille, partout à Lille.",
+			"Épicerie bio\nFruits et légumes, fromages, thé et café\nDu lundi au samedi, de 9 h à 19 h",
+			"Boulangerie Dupont, Lille\nPain, croissants, gâteaux\nDu mardi au dimanche, de 6 h 30 à 19 h 30\nFermée le lundi",
+			"Librairie Les Mots\nLivres en français, en anglais et en allemand\nAussi des cahiers, des stylos et des crayons",
+			"Boutique Petits Pieds\nVêtements pour les enfants de 0 à 12 ans\nCette semaine : -30 % sur les manteaux",
+			"Chaussures Pereira\nChaussures pour hommes et pour femmes\nDu lundi au samedi, de 10 h à 19 h"
+		],
+		"questions": [
+			{
+				"id": "a1-match-texts-0008-1",
+				"stem": "C'est lundi matin. Vous voulez acheter du pain.",
+				"answer": 0,
+				"explanation": {
+					"en": "The supermarket sells \"pain\" and is open on Monday from 8 a.m.; the bakery is \"fermée le lundi\".",
+					"de": "Der Supermarkt verkauft „pain“ und hat montags ab 8 Uhr geöffnet; die Bäckerei ist „fermée le lundi“ (montags geschlossen)."
+				}
+			},
+			{
+				"id": "a1-match-texts-0008-2",
+				"stem": "Vous cherchez un livre en allemand pour une amie.",
+				"answer": 4,
+				"explanation": {
+					"en": "The bookshop sells \"livres en français, en anglais et en allemand\".",
+					"de": "Die Buchhandlung verkauft „livres en français, en anglais et en allemand“."
+				}
+			},
+			{
+				"id": "a1-match-texts-0008-3",
+				"stem": "Votre fille a cinq ans. Elle a besoin d'un manteau pour l'hiver.",
+				"answer": 5,
+				"explanation": {
+					"en": "The shop sells \"vêtements pour les enfants de 0 à 12 ans\" and has coats (\"manteaux\") this week.",
+					"de": "Der Laden verkauft „vêtements pour les enfants de 0 à 12 ans“ und hat diese Woche Mäntel („manteaux“)."
+				}
+			},
+			{
+				"id": "a1-match-texts-0008-4",
+				"stem": "C'est l'anniversaire de votre mère. Vous voulez des fleurs pour elle, mais vous n'avez pas le temps d'aller chez elle.",
+				"answer": 1,
+				"explanation": {
+					"en": "The florist delivers: \"Nous apportons vos fleurs à vos amis ou à votre famille\".",
+					"de": "Der Blumenladen liefert: „Nous apportons vos fleurs à vos amis ou à votre famille“ (wir bringen Ihre Blumen zu Ihren Freunden oder Ihrer Familie)."
+				}
+			},
+			{
+				"id": "a1-match-texts-0008-5",
+				"stem": "Vous voulez acheter des chaussures pour votre mari.",
+				"answer": 6,
+				"explanation": {
+					"en": "Pereira sells \"chaussures pour hommes et pour femmes\"; the children's shop sells clothes for children only.",
+					"de": "Pereira verkauft „chaussures pour hommes et pour femmes“; der Kinderladen hat nur Kinderkleidung."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-match-texts-0009",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Cours de maths pour un élève de 15 ans\nDeux heures par semaine, le soir\nVous êtes étudiant en mathématiques ? Appelez-nous !\n20 € de l'heure",
+			"Supermarché cherche étudiants pour l'été\nEn juillet et en août, du lundi au vendredi\nDe 8 h à 14 h",
+			"Famille Rocha cherche étudiant ou étudiante\nPour garder deux enfants le mercredi après-midi, de 13 h à 18 h\n12 € de l'heure\nTél. : 06 45 67 89 01",
+			"Le musée de la Ville cherche des étudiants\nPour parler aux visiteurs le dimanche, de 10 h à 17 h\nVous devez parler allemand ou espagnol.",
+			"Je cherche une personne pour sortir mon chien.\nTous les matins à 7 h, pendant 30 minutes\n10 € par jour",
+			"Restaurant Le Saint-Malo cherche serveur ou serveuse\nLe vendredi et le samedi soir\nVous parlez anglais ? C'est super !",
+			"Nous avons un nouvel appartement !\nAidez-nous à porter nos meubles le samedi 20 juin, de 9 h à 17 h.\n100 € pour la journée"
+		],
+		"questions": [
+			{
+				"id": "a1-match-texts-0009-1",
+				"stem": "Vous êtes étudiant. Vous aimez les animaux et vous vous levez tôt.",
+				"answer": 4,
+				"explanation": {
+					"en": "The dog owner needs someone \"tous les matins à 7 h\" to walk the dog.",
+					"de": "Der Hundebesitzer sucht jemanden „tous les matins à 7 h“, der mit dem Hund rausgeht."
+				}
+			},
+			{
+				"id": "a1-match-texts-0009-2",
+				"stem": "Vous êtes étudiante en mathématiques. Vous êtes libre le soir.",
+				"answer": 0,
+				"explanation": {
+					"en": "This notice looks for a maths student to teach a pupil \"le soir\".",
+					"de": "Diese Anzeige sucht jemanden, der Mathematik studiert, für Nachhilfe „le soir“ (abends)."
+				}
+			},
+			{
+				"id": "a1-match-texts-0009-3",
+				"stem": "Vous parlez allemand. Vous cherchez un travail pour le dimanche.",
+				"answer": 3,
+				"explanation": {
+					"en": "The museum needs students \"le dimanche\" who speak \"allemand ou espagnol\".",
+					"de": "Das Museum sucht Studierende für „le dimanche“, die „allemand ou espagnol“ sprechen."
+				}
+			},
+			{
+				"id": "a1-match-texts-0009-4",
+				"stem": "Pendant les vacances d'été, vous voulez travailler dans un magasin, du lundi au vendredi.",
+				"answer": 1,
+				"explanation": {
+					"en": "The supermarket needs students \"en juillet et en août, du lundi au vendredi\".",
+					"de": "Der Supermarkt sucht Studierende „en juillet et en août, du lundi au vendredi“."
+				}
+			},
+			{
+				"id": "a1-match-texts-0009-5",
+				"stem": "Vous adorez les enfants. Le mercredi, vous n'avez pas de cours.",
+				"answer": 2,
+				"explanation": {
+					"en": "The Rocha family needs someone \"pour garder deux enfants le mercredi après-midi\".",
+					"de": "Familie Rocha sucht jemanden „pour garder deux enfants le mercredi après-midi“ (zum Aufpassen auf zwei Kinder am Mittwochnachmittag)."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-match-texts-0010",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Course de 10 km dans la ville\nDimanche 12 juillet, à 8 h\nPour les plus de 16 ans\n15 € par coureur",
+			"Cinéma dans le parc\nSamedi 11 juillet, à 22 h\nUn film en anglais avec des sous-titres en français\nApportez votre chaise !",
+			"Concert de musique classique\nJeudi 9 juillet, à 20 h 30\nOpéra de Montpellier\n35 €",
+			"Concert de jazz\nVendredi 3 juillet, à 21 h\nPlace de la Comédie, Montpellier\nC'est gratuit !",
+			"Spectacle pour les enfants de 3 à 6 ans\nMercredi 8 juillet, à 15 h\nThéâtre du Parc\n5 € par personne",
+			"Bal du 14 Juillet\nMardi 14 juillet, à 20 h\nDanse et musique pour tout le monde\nDevant la mairie",
+			"Fête du quartier des Arceaux\nSamedi 4 juillet, de 12 h à 18 h\nRepas ensemble avec les voisins : chaque personne apporte un plat !"
+		],
+		"questions": [
+			{
+				"id": "a1-match-texts-0010-1",
+				"stem": "Vous aimez courir. Vous avez trente ans.",
+				"answer": 0,
+				"explanation": {
+					"en": "The 10 km race is \"pour les plus de 16 ans\", so a 30-year-old runner can take part.",
+					"de": "Der 10-km-Lauf ist „pour les plus de 16 ans“, also kann eine 30-jährige Person mitlaufen."
+				}
+			},
+			{
+				"id": "a1-match-texts-0010-2",
+				"stem": "Le week-end, vous voulez manger avec les gens de votre quartier.",
+				"answer": 6,
+				"explanation": {
+					"en": "The street party is on Saturday with a \"repas ensemble avec les voisins\".",
+					"de": "Das Viertelfest ist am Samstag, mit „repas ensemble avec les voisins“ (gemeinsames Essen mit den Nachbarn)."
+				}
+			},
+			{
+				"id": "a1-match-texts-0010-3",
+				"stem": "Votre fils a quatre ans. Vous cherchez une sortie pour lui.",
+				"answer": 4,
+				"explanation": {
+					"en": "The show is \"pour les enfants de 3 à 6 ans\".",
+					"de": "Die Vorstellung ist „pour les enfants de 3 à 6 ans“ (für Kinder von 3 bis 6 Jahren)."
+				}
+			},
+			{
+				"id": "a1-match-texts-0010-4",
+				"stem": "Vous voulez écouter un concert un vendredi soir.",
+				"answer": 3,
+				"explanation": {
+					"en": "The jazz concert is on \"vendredi 3 juillet, à 21 h\"; the classical concert is on a Thursday.",
+					"de": "Das Jazzkonzert ist am „vendredi 3 juillet, à 21 h“; das Klassikkonzert ist an einem Donnerstag."
+				}
+			},
+			{
+				"id": "a1-match-texts-0010-5",
+				"stem": "Samedi soir, vous voulez voir un film en anglais.",
+				"answer": 1,
+				"explanation": {
+					"en": "\"Cinéma dans le parc\" shows \"un film en anglais\" on Saturday 11 July at 22:00. The ball on 14 July has music and dancing, no film.",
+					"de": "„Cinéma dans le parc“ zeigt am Samstag, 11. Juli, um 22 Uhr „un film en anglais“. Beim Ball am 14. Juli gibt es Musik und Tanz, keinen Film."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-match-texts-0011",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Garderie de l'école Jules-Ferry\nLe matin, de 7 h 30 à 8 h 30, et le soir, de 16 h 30 à 18 h 30\nSeulement pour les élèves de l'école",
+			"Nadia, assistante maternelle\nJe garde vos enfants de 0 à 3 ans chez moi, seulement le week-end.\nGrande maison avec jardin\n06 33 22 11 00",
+			"Inès, 20 ans, étudiante\nJe garde vos enfants de 4 à 10 ans chez vous, le soir.\nJe parle français et portugais.\n07 12 21 34 43",
+			"Aide aux devoirs\nPour les élèves de 8 à 12 ans\nDu lundi au jeudi, de 16 h 30 à 18 h, à la bibliothèque\nC'est gratuit.",
+			"Crèche Les Petits Loups, Brest\nPour les bébés de 3 mois à 3 ans\nDu lundi au vendredi, de 7 h 30 à 18 h 30",
+			"Stage de cirque pour les 4 à 7 ans\nDu lundi 6 au vendredi 10 juillet, le matin\n90 € la semaine",
+			"Centre de loisirs\nPour les enfants de 6 à 11 ans\nLe mercredi et pendant les vacances, de 8 h à 18 h\nSport, jeux et piscine"
+		],
+		"questions": [
+			{
+				"id": "a1-match-texts-0011-1",
+				"stem": "Vous travaillez le samedi. Votre fils a un an.",
+				"answer": 1,
+				"explanation": {
+					"en": "Nadia looks after children \"de 0 à 3 ans\", \"seulement le week-end\"; the crèche is open only from Monday to Friday, and Inès takes children from 4.",
+					"de": "Nadia betreut Kinder „de 0 à 3 ans“, „seulement le week-end“; die Krippe ist nur von Montag bis Freitag offen, und Inès nimmt Kinder ab 4 Jahren."
+				}
+			},
+			{
+				"id": "a1-match-texts-0011-2",
+				"stem": "Vendredi soir, vous allez au cinéma. Vous cherchez une personne pour garder votre fille de six ans à la maison.",
+				"answer": 2,
+				"explanation": {
+					"en": "Inès looks after children \"de 4 à 10 ans chez vous, le soir\".",
+					"de": "Inès passt „de 4 à 10 ans chez vous, le soir“ auf Kinder auf (bei Ihnen, abends)."
+				}
+			},
+			{
+				"id": "a1-match-texts-0011-3",
+				"stem": "Votre fille a neuf ans. Elle a besoin d'aide pour ses devoirs.",
+				"answer": 3,
+				"explanation": {
+					"en": "\"Aide aux devoirs\" is for pupils \"de 8 à 12 ans\".",
+					"de": "„Aide aux devoirs“ (Hausaufgabenhilfe) ist für Schüler „de 8 à 12 ans“."
+				}
+			},
+			{
+				"id": "a1-match-texts-0011-4",
+				"stem": "Votre fils a sept ans. Vous travaillez tous les mercredis, et il n'a pas école ce jour-là.",
+				"answer": 6,
+				"explanation": {
+					"en": "The leisure centre is for children \"de 6 à 11 ans\" and open \"le mercredi\" all day; the circus course is only for one week in July.",
+					"de": "Das Freizeitzentrum ist für Kinder „de 6 à 11 ans“ und „le mercredi“ den ganzen Tag offen; der Zirkuskurs dauert nur eine Woche im Juli."
+				}
+			},
+			{
+				"id": "a1-match-texts-0011-5",
+				"stem": "Votre bébé a six mois. Vous travaillez du lundi au vendredi.",
+				"answer": 4,
+				"explanation": {
+					"en": "The crèche takes \"bébés de 3 mois à 3 ans\" \"du lundi au vendredi\"; Nadia works only at the weekend.",
+					"de": "Die Krippe nimmt „bébés de 3 mois à 3 ans“, „du lundi au vendredi“; Nadia arbeitet nur am Wochenende."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-match-texts-0012",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Cordonnerie Martins\nRéparation de chaussures et de sacs\nNous faisons aussi des clés !\nDu mardi au samedi, de 9 h à 18 h",
+			"Garage du Port\nRéparation de voitures et de motos\nDu lundi au vendredi, de 8 h à 18 h",
+			"L'atelier vélo de Yann\nVotre vélo a un problème ? Venez à l'atelier.\nLe samedi, de 9 h à 17 h\nRue de Brest, Quimper",
+			"Couturière\nJe répare vos pantalons, vos robes et vos vestes.\nPantalon trop long : 10 €",
+			"Ahmed Saïdi, plombier\nUn problème d'eau dans la cuisine ou dans la salle de bain ?\nJour et nuit, sept jours sur sept",
+			"Réparation de téléphones portables\nVotre écran est cassé ? Nous changeons l'écran en une heure.\nCentre commercial, du lundi au samedi",
+			"Réparation d'ordinateurs\nVotre ordinateur est trop lent ? Nous venons chez vous.\nDu lundi au vendredi, de 9 h à 18 h\n50 € la visite"
+		],
+		"questions": [
+			{
+				"id": "a1-match-texts-0012-1",
+				"stem": "Dimanche, à 23 h, il y a de l'eau partout dans votre salle de bain.",
+				"answer": 4,
+				"explanation": {
+					"en": "The plumber works \"jour et nuit, sept jours sur sept\", also on Sunday night.",
+					"de": "Der Klempner arbeitet „jour et nuit, sept jours sur sept“, also auch Sonntagnacht."
+				}
+			},
+			{
+				"id": "a1-match-texts-0012-2",
+				"stem": "Vous avez un nouveau pantalon, mais il est trop long.",
+				"answer": 3,
+				"explanation": {
+					"en": "The dressmaker repairs trousers: \"pantalon trop long : 10 €\".",
+					"de": "Die Schneiderin ändert Hosen: „pantalon trop long : 10 €“."
+				}
+			},
+			{
+				"id": "a1-match-texts-0012-3",
+				"stem": "Vous avez besoin d'une deuxième clé pour votre appartement.",
+				"answer": 0,
+				"explanation": {
+					"en": "The Martins shoe repair shop says \"nous faisons aussi des clés\".",
+					"de": "Die Schuhmacherei Martins schreibt „nous faisons aussi des clés“ (wir machen auch Schlüssel)."
+				}
+			},
+			{
+				"id": "a1-match-texts-0012-4",
+				"stem": "Votre ordinateur est très lent. Vous ne voulez pas sortir de chez vous.",
+				"answer": 6,
+				"explanation": {
+					"en": "The computer repairers come to your home: \"nous venons chez vous\".",
+					"de": "Die Computerreparatur kommt nach Hause: „nous venons chez vous“."
+				}
+			},
+			{
+				"id": "a1-match-texts-0012-5",
+				"stem": "Votre vélo ne marche plus. Vous êtes libre seulement le samedi.",
+				"answer": 2,
+				"explanation": {
+					"en": "Yann's bike workshop is open \"le samedi\"; the garage repairs cars and motorbikes on weekdays.",
+					"de": "Yanns Fahrradwerkstatt hat „le samedi“ geöffnet; die Autowerkstatt repariert Autos und Motorräder unter der Woche."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-match-texts-0013",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Marché bio\nLe mercredi après-midi, de 15 h à 19 h\nLégumes, œufs, pain et lait des fermes de la région",
+			"Marché aux poissons du port\nTous les matins, de 6 h à 10 h\nPoissons frais des bateaux du port",
+			"Vide-grenier du quartier\nDimanche 27 septembre, de 8 h à 18 h\nVous voulez vendre vos vieilles affaires ? La table coûte 5 €.",
+			"Marché du centre-ville, Nîmes\nFruits, légumes, fromages et poissons\nDu mardi au dimanche, de 7 h à 13 h",
+			"Marché du jeudi soir\nDe 17 h à 21 h, place de l'Horloge\nPizzas, crêpes, cuisine marocaine\nVous pouvez manger sur place, avec de la musique.",
+			"Marché aux fleurs\nLe samedi matin, devant la mairie\nFleurs et plantes pour la maison et le jardin",
+			"Marché de Noël\nDu 1er au 24 décembre, tous les jours de 11 h à 20 h\nCadeaux, jouets, chocolat chaud"
+		],
+		"questions": [
+			{
+				"id": "a1-match-texts-0013-1",
+				"stem": "Le week-end, vous voulez acheter des fleurs pour votre jardin.",
+				"answer": 5,
+				"explanation": {
+					"en": "The flower market is \"le samedi matin\" and sells plants \"pour la maison et le jardin\".",
+					"de": "Der Blumenmarkt ist „le samedi matin“ und verkauft Pflanzen „pour la maison et le jardin“."
+				}
+			},
+			{
+				"id": "a1-match-texts-0013-2",
+				"stem": "Vous voulez vendre les vieux vêtements de vos enfants.",
+				"answer": 2,
+				"explanation": {
+					"en": "At the \"vide-grenier\" you can sell old things: \"vous voulez vendre vos vieilles affaires ?\".",
+					"de": "Auf dem „vide-grenier“ (Flohmarkt) kann man alte Sachen verkaufen: „vous voulez vendre vos vieilles affaires ?“."
+				}
+			},
+			{
+				"id": "a1-match-texts-0013-3",
+				"stem": "Vous travaillez le matin. L'après-midi, vous voulez acheter des œufs et des légumes.",
+				"answer": 0,
+				"explanation": {
+					"en": "The organic market is \"le mercredi après-midi\" and sells \"légumes, œufs\"; the town-centre market is only in the morning.",
+					"de": "Der Biomarkt ist „le mercredi après-midi“ und verkauft „légumes, œufs“; der Markt im Zentrum ist nur vormittags."
+				}
+			},
+			{
+				"id": "a1-match-texts-0013-4",
+				"stem": "Jeudi soir, vous voulez dîner dehors avec des amis et écouter de la musique.",
+				"answer": 4,
+				"explanation": {
+					"en": "The Thursday evening market has hot food and says \"vous pouvez manger sur place, avec de la musique\".",
+					"de": "Der Donnerstagabendmarkt hat warmes Essen: „vous pouvez manger sur place, avec de la musique“."
+				}
+			},
+			{
+				"id": "a1-match-texts-0013-5",
+				"stem": "En décembre, vous cherchez des cadeaux pour votre famille.",
+				"answer": 6,
+				"explanation": {
+					"en": "The Christmas market is \"du 1er au 24 décembre\" and sells \"cadeaux\".",
+					"de": "Der Weihnachtsmarkt ist „du 1er au 24 décembre“ und verkauft „cadeaux“ (Geschenke)."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-match-texts-0014",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Musée du Chocolat\nVisite et atelier : faites votre chocolat !\nLe samedi et le dimanche, de 14 h à 17 h\n15 €",
+			"Musée du Train\nVieux trains et petits trains électriques\nVisite en anglais le samedi à 11 h\nFermé en janvier",
+			"Musée de l'École\nUne classe de 1900 : cahiers, crayons, tableau noir\nVisites pour les groupes d'élèves, sur rendez-vous",
+			"Musée de la Mer\nPoissons, bateaux et un grand aquarium\nPour les enfants : une visite avec un jeu le mercredi après-midi",
+			"Musée de l'Automobile\nPlus de 100 vieilles voitures\nTous les jours, de 9 h à 19 h\nAdultes : 12 €, enfants : 6 €",
+			"Musée des Beaux-Arts, Dijon\nGrands tableaux de peintres français\nFermé le mardi\nC'est gratuit le premier dimanche du mois !",
+			"Musée de la Photo\nPhotos de Paris la nuit\nLe jeudi, ouvert le soir jusqu'à 22 h"
+		],
+		"questions": [
+			{
+				"id": "a1-match-texts-0014-1",
+				"stem": "Vous adorez les vieilles voitures.",
+				"answer": 4,
+				"explanation": {
+					"en": "The car museum shows \"plus de 100 vieilles voitures\"; the train museum is about trains.",
+					"de": "Das Automuseum zeigt „plus de 100 vieilles voitures“ (über 100 alte Autos); das Zugmuseum zeigt Züge."
+				}
+			},
+			{
+				"id": "a1-match-texts-0014-2",
+				"stem": "Vous aimez l'art. Vous voulez visiter un musée un dimanche, sans payer.",
+				"answer": 5,
+				"explanation": {
+					"en": "The fine arts museum is \"gratuit le premier dimanche du mois\".",
+					"de": "Das Kunstmuseum ist „gratuit le premier dimanche du mois“ (am ersten Sonntag im Monat kostenlos)."
+				}
+			},
+			{
+				"id": "a1-match-texts-0014-3",
+				"stem": "Vous êtes professeur. Vous voulez montrer à vos élèves l'école d'il y a longtemps.",
+				"answer": 2,
+				"explanation": {
+					"en": "The school museum shows \"une classe de 1900\" and has visits \"pour les groupes d'élèves\".",
+					"de": "Das Schulmuseum zeigt „une classe de 1900“ und bietet Führungen „pour les groupes d'élèves“."
+				}
+			},
+			{
+				"id": "a1-match-texts-0014-4",
+				"stem": "Votre fille adore le chocolat. Vous êtes libres le samedi après-midi.",
+				"answer": 0,
+				"explanation": {
+					"en": "The chocolate museum is open \"le samedi et le dimanche, de 14 h à 17 h\".",
+					"de": "Das Schokoladenmuseum hat „le samedi et le dimanche, de 14 h à 17 h“ geöffnet."
+				}
+			},
+			{
+				"id": "a1-match-texts-0014-5",
+				"stem": "Vous travaillez jusqu'à 19 h. Vous voulez voir des photos le soir.",
+				"answer": 6,
+				"explanation": {
+					"en": "The photo museum is open on Thursday \"le soir jusqu'à 22 h\".",
+					"de": "Das Fotomuseum hat donnerstags „le soir jusqu'à 22 h“ (abends bis 22 Uhr) geöffnet."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-match-texts-0015",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Hôtel Le Parisien, Paris\nAu centre-ville, près du métro\nChambre pour quatre personnes : 220 € la nuit",
+			"Chambres à la ferme\nTrois chambres dans une vieille maison à la campagne\nLe soir, vous dînez avec la famille : 25 €",
+			"Hôtel de la Gare, Annecy\nÀ deux minutes du train, ouvert 24 h sur 24\nChambre pour une personne : 65 €",
+			"Hôtel Bellevue, à la montagne\nSki en hiver, marche en été\nVotre chien est bienvenu !",
+			"Camping Les Pins\nTentes et petites maisons en bois\nPiscine et jeux pour les enfants\nOuvert d'avril à septembre",
+			"Auberge de jeunesse\nUn lit dans une chambre de six personnes : 25 € la nuit\nUne cuisine pour tout le monde",
+			"Hôtel du Lac, Annecy\nToutes les chambres ont une vue sur le lac.\nChambre pour deux personnes : 140 € la nuit, avec le petit déjeuner"
+		],
+		"questions": [
+			{
+				"id": "a1-match-texts-0015-1",
+				"stem": "En hiver, vous voulez faire du ski avec votre chien.",
+				"answer": 3,
+				"explanation": {
+					"en": "Hôtel Bellevue has \"ski en hiver\" and says \"votre chien est bienvenu\".",
+					"de": "Das Hôtel Bellevue bietet „ski en hiver“ und schreibt „votre chien est bienvenu“ (Ihr Hund ist willkommen)."
+				}
+			},
+			{
+				"id": "a1-match-texts-0015-2",
+				"stem": "Vous êtes étudiant. Vous n'avez pas beaucoup d'argent et vous voulez cuisiner.",
+				"answer": 5,
+				"explanation": {
+					"en": "The youth hostel is cheap (\"25 € la nuit\") and has \"une cuisine pour tout le monde\".",
+					"de": "Die Jugendherberge ist billig („25 € la nuit“) und hat „une cuisine pour tout le monde“ (eine Küche für alle)."
+				}
+			},
+			{
+				"id": "a1-match-texts-0015-3",
+				"stem": "Vous arrivez seul à Annecy, en train, à minuit.",
+				"answer": 2,
+				"explanation": {
+					"en": "Hôtel de la Gare is next to the station and \"ouvert 24 h sur 24\", with a room \"pour une personne\".",
+					"de": "Das Hôtel de la Gare liegt am Bahnhof, ist „ouvert 24 h sur 24“ und hat ein Zimmer „pour une personne“."
+				}
+			},
+			{
+				"id": "a1-match-texts-0015-4",
+				"stem": "En été, vous voulez dormir près d'une piscine avec vos enfants.",
+				"answer": 4,
+				"explanation": {
+					"en": "The campsite has a \"piscine et jeux pour les enfants\" and is open in summer.",
+					"de": "Der Campingplatz hat „piscine et jeux pour les enfants“ und ist im Sommer offen."
+				}
+			},
+			{
+				"id": "a1-match-texts-0015-5",
+				"stem": "Vous voulez dormir à la campagne et manger le soir avec une famille française.",
+				"answer": 1,
+				"explanation": {
+					"en": "At the farm, \"le soir, vous dînez avec la famille\".",
+					"de": "Auf dem Bauernhof gilt: „le soir, vous dînez avec la famille“ (abends essen Sie mit der Familie)."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-match-texts-0016",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Lectures pour les petits (2 à 5 ans)\nUne histoire et une chanson, le samedi à 10 h 30\nSalle des enfants, bibliothèque de Strasbourg",
+			"Prendre des livres à la maison\nAvec votre carte, vous pouvez prendre 10 livres pour trois semaines.\nLa carte est gratuite pour les moins de 18 ans.",
+			"Films et musique\nVous pouvez prendre des DVD et des CD pour une semaine.\nAu rez-de-chaussée",
+			"Livres chez vous\nVous ne pouvez pas venir à la bibliothèque ?\nNous apportons vos livres chez vous. Téléphonez au 03 88 12 34 56.",
+			"Conversation en français\nPour les personnes qui apprennent le français\nOn parle ensemble le mardi, de 18 h à 19 h 30.",
+			"Livres pour les personnes qui ne voient pas bien\nLivres avec de très grandes lettres et livres à écouter",
+			"Ordinateurs et internet\nSix ordinateurs au 1er étage\nUne heure gratuite par jour pour chaque personne"
+		],
+		"questions": [
+			{
+				"id": "a1-match-texts-0016-1",
+				"stem": "Vous apprenez le français. Vous voulez parler avec d'autres personnes.",
+				"answer": 4,
+				"explanation": {
+					"en": "\"Conversation en français\" is \"pour les personnes qui apprennent le français\".",
+					"de": "„Conversation en français“ ist „pour les personnes qui apprennent le français“ (für Leute, die Französisch lernen)."
+				}
+			},
+			{
+				"id": "a1-match-texts-0016-2",
+				"stem": "Votre fille a quatre ans. Le samedi matin, vous voulez écouter une histoire et chanter avec elle.",
+				"answer": 0,
+				"explanation": {
+					"en": "\"Lectures pour les petits (2 à 5 ans)\" has \"une histoire et une chanson, le samedi à 10 h 30\".",
+					"de": "„Lectures pour les petits (2 à 5 ans)“ bietet „une histoire et une chanson, le samedi à 10 h 30“ (eine Geschichte und ein Lied)."
+				}
+			},
+			{
+				"id": "a1-match-texts-0016-3",
+				"stem": "Vous n'avez pas d'ordinateur à la maison. Vous devez écrire un e-mail.",
+				"answer": 6,
+				"explanation": {
+					"en": "The library has \"six ordinateurs\" with internet, one hour free per day.",
+					"de": "Die Bibliothek hat „six ordinateurs“ mit Internet, eine Stunde pro Tag gratis."
+				}
+			},
+			{
+				"id": "a1-match-texts-0016-4",
+				"stem": "Votre grand-mère ne voit pas bien, mais elle aime lire.",
+				"answer": 5,
+				"explanation": {
+					"en": "These books are \"pour les personnes qui ne voient pas bien\", with very big letters.",
+					"de": "Diese Bücher sind „pour les personnes qui ne voient pas bien“, mit sehr großen Buchstaben."
+				}
+			},
+			{
+				"id": "a1-match-texts-0016-5",
+				"stem": "Ce week-end, vous voulez regarder un film à la maison.",
+				"answer": 2,
+				"explanation": {
+					"en": "You can borrow DVDs: \"vous pouvez prendre des DVD\" for a week.",
+					"de": "Man kann DVDs ausleihen: „vous pouvez prendre des DVD“ für eine Woche."
+				}
+			}
+		]
+	}
+]

@@ -116,3 +116,11 @@ Recommendation in brackets:
 - Unlucky car plates that are not issued (42-19, 42-56) [later, only with the exact official list].
 - 8020運動 [optional: a number slogan, not a pun].
 - More history lines (1868 ひとつやろうや, 1600, 1853) [later: sources disagree].
+
+## Second teacher review (2026-12-29)
+
+A fresh round of agents acting as native-speaker teachers (one per file, not the earlier reviewers) read every item
+again, as part of a second review of all Chinese, Japanese and Korean content. They fixed only clear errors (wrong
+answers that were also right, false "always/never" claims, wrong readings or translations, wrong facts) and left
+matters of taste and larger changes as suggestions for the owner: 4 fixes applied, 5 suggestions not applied.
+Every change and suggestion is listed in [`ja/course-ja-goroawase.md`](../../../docs/superpowers/reviews/2026-12-29-cjk-second-review/ja/course-ja-goroawase.md). Still not reviewed by a person.

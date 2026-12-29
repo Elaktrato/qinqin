@@ -169,7 +169,7 @@
 	"study.guide.loading": "正在加载你的学习数据…",
 	"study.guide.loadingLevel": "正在加载此级别…",
 	"study.guide.loadingSchemes": "正在加载分级体系…",
-	"study.guide.noCards": "所选牌组还没有卡片。从搜索中打开一个词，在它的词条页上添加——新卡片会放入“通用”，除非你在那里选择了牌组。",
+	"study.guide.noCards": "所选牌组还没有卡片。可以在“牌组”中添加现成的牌组，或在词典或阅读时添加词语。",
 	"study.guide.noSchemes": "此工作区的语言未安装分级体系。",
 	"study.guide.noWorkspace": "在顶栏选择一个工作区来设置学习。",
 	"study.guide.nothingToWrite": "这里没有可写的内容：手写卡片需要笔画数据，而此级别中已没有带笔画数据的汉字可学。请选择“词汇”练习认读。",

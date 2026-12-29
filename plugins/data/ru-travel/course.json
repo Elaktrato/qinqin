@@ -1238,12 +1238,12 @@
      ],
      "text": {
       "title": "В гостинице",
-      "body": "Администратор: Добрый вечер! Чем могу помочь?\nТом: Добрый вечер. У меня бронь на имя Том Браун.\nАдминистратор: Да, вот. Одноместный номер на три ночи. Ваш паспорт, пожалуйста. Нам нужно вас зарегистрировать.\nТом: Вот, пожалуйста. А во сколько завтрак?\nАдминистратор: С семи до десяти, на первом этаже. Ваш номер триста пять, на третьем этаже. Лифт направо. Вот ключ.\nТом: Спасибо.\nЧерез десять минут.\nТом: Извините, в номере не работает кондиционер, и там очень жарко.\nАдминистратор: Извините, пожалуйста. Сейчас придёт мастер.\nТом: И ещё: в ванной нет полотенца.\nАдминистратор: Горничная принесёт полотенце.\nТом: Спасибо. И можно выехать попозже? Мой поезд в четыре.\nАдминистратор: Выезд до двенадцати, но багаж можно оставить у нас.\nТом: Отлично, спасибо!",
+      "body": "Администратор: Добрый вечер! Чем могу помочь?\nТом: Добрый вечер. У меня бронь на имя Том Браун.\nАдминистратор: Да, вот. Одноместный номер на три ночи. Ваш паспорт, пожалуйста. Нам нужно вас зарегистрировать.\nТом: Вот, пожалуйста. А во сколько завтрак?\nАдминистратор: С семи до десяти, на первом этаже. Ваш номер триста пять, на третьем этаже. Лифт справа. Вот ключ.\nТом: Спасибо.\nЧерез десять минут.\nТом: Извините, в номере не работает кондиционер, и там очень жарко.\nАдминистратор: Извините, пожалуйста. Сейчас придёт мастер.\nТом: И ещё: в ванной нет полотенца.\nАдминистратор: Горничная принесёт полотенце.\nТом: Спасибо. И можно выехать попозже? Мой поезд в четыре.\nАдминистратор: Выезд до двенадцати, но багаж можно оставить у нас.\nТом: Отлично, спасибо!",
       "translation": {
        "en": "Receptionist: Good evening! How can I help?\nTom: Good evening. I have a booking under the name Tom Brown.\nReceptionist: Yes, here it is. A single room for three nights. Your passport, please. We need to register you.\nTom: Here you are. And what time is breakfast?\nReceptionist: From seven to ten, on the ground floor. Your room is three hundred and five, on the second floor. The lift is on the right. Here's the key.\nTom: Thank you.\nTen minutes later.\nTom: Excuse me, the air conditioning in the room doesn't work, and it's very hot in there.\nReceptionist: I'm sorry. A technician will come right away.\nTom: And another thing: there's no towel in the bathroom.\nReceptionist: The maid will bring a towel.\nTom: Thank you. And could I check out later? My train is at four.\nReceptionist: Check-out is by twelve, but you can leave your luggage with us.\nTom: Great, thank you!",
        "de": "Rezeptionistin: Guten Abend! Was kann ich für Sie tun?\nTom: Guten Abend. Ich habe eine Reservierung auf den Namen Tom Brown.\nRezeptionistin: Ja, hier. Ein Einzelzimmer für drei Nächte. Ihren Pass, bitte. Wir müssen Sie registrieren.\nTom: Bitte schön. Und wann gibt es Frühstück?\nRezeptionistin: Von sieben bis zehn, im Erdgeschoss. Ihr Zimmer ist dreihundertfünf, im zweiten Stock. Der Aufzug ist rechts. Hier ist der Schlüssel.\nTom: Danke.\nZehn Minuten später.\nTom: Entschuldigung, im Zimmer funktioniert die Klimaanlage nicht, und es ist sehr heiß.\nRezeptionistin: Entschuldigen Sie bitte. Der Techniker kommt sofort.\nTom: Und noch etwas: Im Bad ist kein Handtuch.\nRezeptionistin: Das Zimmermädchen bringt Ihnen ein Handtuch.\nTom: Danke. Und kann ich später auschecken? Mein Zug fährt um vier.\nRezeptionistin: Auschecken bis zwölf, aber Ihr Gepäck können Sie bei uns lassen.\nTom: Prima, danke!"
       },
-      "reading": "Администра́тор: До́брый ве́чер! Чем могу́ помо́чь?\nТом: До́брый ве́чер. У меня́ бронь на и́мя Том Бра́ун.\nАдминистра́тор: Да, вот. Одноме́стный но́мер на три но́чи. Ваш па́спорт, пожа́луйста. Нам ну́жно вас зарегистри́ровать.\nТом: Вот, пожа́луйста. А во ско́лько за́втрак?\nАдминистра́тор: С семи́ до десяти́, на пе́рвом этаже́. Ваш но́мер три́ста пять, на тре́тьем этаже́. Лифт напра́во. Вот ключ.\nТом: Спаси́бо.\nЧе́рез де́сять мину́т.\nТом: Извини́те, в но́мере не рабо́тает кондиционе́р, и там о́чень жа́рко.\nАдминистра́тор: Извини́те, пожа́луйста. Сейча́с придёт ма́стер.\nТом: И ещё: в ва́нной нет полоте́нца.\nАдминистра́тор: Го́рничная принесёт полоте́нце.\nТом: Спаси́бо. И мо́жно вы́ехать попо́зже? Мой по́езд в четы́ре.\nАдминистра́тор: Вы́езд до двена́дцати, но бага́ж мо́жно оста́вить у нас.\nТом: Отли́чно, спаси́бо!",
+      "reading": "Администра́тор: До́брый ве́чер! Чем могу́ помо́чь?\nТом: До́брый ве́чер. У меня́ бронь на и́мя Том Бра́ун.\nАдминистра́тор: Да, вот. Одноме́стный но́мер на три но́чи. Ваш па́спорт, пожа́луйста. Нам ну́жно вас зарегистри́ровать.\nТом: Вот, пожа́луйста. А во ско́лько за́втрак?\nАдминистра́тор: С семи́ до десяти́, на пе́рвом этаже́. Ваш но́мер три́ста пять, на тре́тьем этаже́. Лифт спра́ва. Вот ключ.\nТом: Спаси́бо.\nЧе́рез де́сять мину́т.\nТом: Извини́те, в но́мере не рабо́тает кондиционе́р, и там о́чень жа́рко.\nАдминистра́тор: Извини́те, пожа́луйста. Сейча́с придёт ма́стер.\nТом: И ещё: в ва́нной нет полоте́нца.\nАдминистра́тор: Го́рничная принесёт полоте́нце.\nТом: Спаси́бо. И мо́жно вы́ехать попо́зже? Мой по́езд в четы́ре.\nАдминистра́тор: Вы́езд до двена́дцати, но бага́ж мо́жно оста́вить у нас.\nТом: Отли́чно, спаси́бо!",
       "titleReading": "В гости́нице"
      },
      "notes": [
@@ -1431,8 +1431,8 @@
         },
         {
          "body": {
-          "en": "Local tip for flats: in many older buildings the hot water is switched off for a week or two in summer for maintenance. The building posts a notice by the entrance; ask the host before you book a summer stay.",
-          "de": "Tipp für Wohnungen: In vielen älteren Häusern wird das warme Wasser im Sommer für ein bis zwei Wochen zur Wartung abgestellt. Ein Aushang am Eingang kündigt das an; frag den Vermieter, bevor du im Sommer buchst."
+          "en": "Local tip for flats: in many buildings the hot water is switched off for a week or two in summer for maintenance. The building posts a notice by the entrance; ask the host before you book a summer stay.",
+          "de": "Tipp für Wohnungen: In vielen Häusern wird das warme Wasser im Sommer für ein bis zwei Wochen zur Wartung abgestellt. Ein Aushang am Eingang kündigt das an; frag den Vermieter, bevor du im Sommer buchst."
          },
          "examples": [
           {
@@ -1640,12 +1640,12 @@
      ],
      "text": {
       "title": "В кафе",
-      "body": "Официант: Добрый день! Вот меню.\nСара: Спасибо. Что вы посоветуете?\nОфициант: Сегодня у нас очень вкусный борщ.\nСара: Отлично, тогда я буду борщ. А пельмени у вас есть?\nОфициант: Есть, с мясом и с грибами.\nСара: Я не ем мясо. Пельмени с грибами, пожалуйста. Они не острые?\nОфициант: Нет, совсем не острые. Что будете пить?\nСара: Чёрный чай с лимоном. И стакан воды, пожалуйста.\nОфициант: Хорошо. Приятного аппетита!\nПосле обеда.\nСара: Извините, счёт, пожалуйста. Можно картой?\nОфициант: К сожалению, иностранные карты у нас не работают.\nСара: Ничего, я заплачу наличными. Вот, сдачи не надо.\nОфициант: Спасибо! Приходите ещё!",
+      "body": "Официант: Добрый день! Вот меню.\nСара: Спасибо. Что вы посоветуете?\nОфициант: Сегодня у нас очень вкусный борщ.\nСара: Отлично, тогда я буду борщ. А пельмени у вас есть?\nОфициант: Есть, с мясом и с грибами.\nСара: Я не ем мясо. Пельмени с грибами, пожалуйста. Они не острые?\nОфициант: Нет, совсем не острые. Что будете пить?\nСара: Чёрный чай с лимоном. И стакан воды, пожалуйста.\nОфициант: Хорошо, сейчас принесу.\nПосле обеда.\nСара: Извините, счёт, пожалуйста. Можно картой?\nОфициант: К сожалению, иностранные карты у нас не работают.\nСара: Ничего, я заплачу наличными. Вот, сдачи не надо.\nОфициант: Спасибо! Приходите ещё!",
       "translation": {
-       "en": "Waiter: Good afternoon! Here's the menu.\nSarah: Thank you. What would you recommend?\nWaiter: Today we have a very tasty borscht.\nSarah: Great, then I'll have the borscht. And do you have pelmeni?\nWaiter: Yes, with meat and with mushrooms.\nSarah: I don't eat meat. Pelmeni with mushrooms, please. They aren't spicy?\nWaiter: No, not spicy at all. What would you like to drink?\nSarah: Black tea with lemon. And a glass of water, please.\nWaiter: Fine. Enjoy your meal!\nAfter the meal.\nSarah: Excuse me, the bill, please. Can I pay by card?\nWaiter: I'm sorry, foreign cards don't work here.\nSarah: No problem, I'll pay cash. Here you are, keep the change.\nWaiter: Thank you! Come again!",
-       "de": "Kellner: Guten Tag! Hier ist die Speisekarte.\nSarah: Danke. Was empfehlen Sie?\nKellner: Heute haben wir einen sehr leckeren Borschtsch.\nSarah: Prima, dann nehme ich den Borschtsch. Und haben Sie Pelmeni?\nKellner: Ja, mit Fleisch und mit Pilzen.\nSarah: Ich esse kein Fleisch. Pelmeni mit Pilzen, bitte. Sind die nicht scharf?\nKellner: Nein, überhaupt nicht scharf. Was möchten Sie trinken?\nSarah: Schwarzen Tee mit Zitrone. Und ein Glas Wasser, bitte.\nKellner: Gut. Guten Appetit!\nNach dem Essen.\nSarah: Entschuldigung, die Rechnung, bitte. Kann ich mit Karte zahlen?\nKellner: Leider funktionieren ausländische Karten bei uns nicht.\nSarah: Kein Problem, ich zahle bar. Bitte, stimmt so.\nKellner: Danke! Kommen Sie wieder!"
+       "en": "Waiter: Good afternoon! Here's the menu.\nSarah: Thank you. What would you recommend?\nWaiter: Today we have a very tasty borscht.\nSarah: Great, then I'll have the borscht. And do you have pelmeni?\nWaiter: Yes, with meat and with mushrooms.\nSarah: I don't eat meat. Pelmeni with mushrooms, please. They aren't spicy?\nWaiter: No, not spicy at all. What would you like to drink?\nSarah: Black tea with lemon. And a glass of water, please.\nWaiter: Fine, I'll bring it right away.\nAfter the meal.\nSarah: Excuse me, the bill, please. Can I pay by card?\nWaiter: I'm sorry, foreign cards don't work here.\nSarah: No problem, I'll pay cash. Here you are, keep the change.\nWaiter: Thank you! Come again!",
+       "de": "Kellner: Guten Tag! Hier ist die Speisekarte.\nSarah: Danke. Was empfehlen Sie?\nKellner: Heute haben wir einen sehr leckeren Borschtsch.\nSarah: Prima, dann nehme ich den Borschtsch. Und haben Sie Pelmeni?\nKellner: Ja, mit Fleisch und mit Pilzen.\nSarah: Ich esse kein Fleisch. Pelmeni mit Pilzen, bitte. Sind die nicht scharf?\nKellner: Nein, überhaupt nicht scharf. Was möchten Sie trinken?\nSarah: Schwarzen Tee mit Zitrone. Und ein Glas Wasser, bitte.\nKellner: Gut, kommt sofort.\nNach dem Essen.\nSarah: Entschuldigung, die Rechnung, bitte. Kann ich mit Karte zahlen?\nKellner: Leider funktionieren ausländische Karten bei uns nicht.\nSarah: Kein Problem, ich zahle bar. Bitte, stimmt so.\nKellner: Danke! Kommen Sie wieder!"
       },
-      "reading": "Официа́нт: До́брый день! Вот меню́.\nСа́ра: Спаси́бо. Что вы посове́туете?\nОфициа́нт: Сего́дня у нас о́чень вку́сный борщ.\nСа́ра: Отли́чно, тогда́ я бу́ду борщ. А пельме́ни у вас есть?\nОфициа́нт: Есть, с мя́сом и с гриба́ми.\nСа́ра: Я не ем мя́со. Пельме́ни с гриба́ми, пожа́луйста. Они́ не о́стрые?\nОфициа́нт: Нет, совсе́м не о́стрые. Что бу́дете пить?\nСа́ра: Чёрный чай с лимо́ном. И стака́н воды́, пожа́луйста.\nОфициа́нт: Хорошо́. Прия́тного аппети́та!\nПо́сле обе́да.\nСа́ра: Извини́те, счёт, пожа́луйста. Мо́жно ка́ртой?\nОфициа́нт: К сожале́нию, иностра́нные ка́рты у нас не рабо́тают.\nСа́ра: Ничего́, я заплачу́ нали́чными. Вот, сда́чи не на́до.\nОфициа́нт: Спаси́бо! Приходи́те ещё!",
+      "reading": "Официа́нт: До́брый день! Вот меню́.\nСа́ра: Спаси́бо. Что вы посове́туете?\nОфициа́нт: Сего́дня у нас о́чень вку́сный борщ.\nСа́ра: Отли́чно, тогда́ я бу́ду борщ. А пельме́ни у вас есть?\nОфициа́нт: Есть, с мя́сом и с гриба́ми.\nСа́ра: Я не ем мя́со. Пельме́ни с гриба́ми, пожа́луйста. Они́ не о́стрые?\nОфициа́нт: Нет, совсе́м не о́стрые. Что бу́дете пить?\nСа́ра: Чёрный чай с лимо́ном. И стака́н воды́, пожа́луйста.\nОфициа́нт: Хорошо́, сейча́с принесу́.\nПо́сле обе́да.\nСа́ра: Извини́те, счёт, пожа́луйста. Мо́жно ка́ртой?\nОфициа́нт: К сожале́нию, иностра́нные ка́рты у нас не рабо́тают.\nСа́ра: Ничего́, я заплачу́ нали́чными. Вот, сда́чи не на́до.\nОфициа́нт: Спаси́бо! Приходи́те ещё!",
       "titleReading": "В кафе́"
      },
      "notes": [
@@ -2427,12 +2427,12 @@
      ],
      "text": {
       "title": "В музее",
-      "body": "Кассир: Следующий!\nМарта: Здравствуйте. Два билета, пожалуйста: один взрослый и один детский.\nКассир: Тысяча двести рублей. Экскурсия нужна?\nМарта: А когда экскурсия?\nКассир: Через двадцать минут, на русском языке. Экскурсовод ждёт у входа.\nМарта: Хорошо, мы пойдём. А здесь можно фотографировать?\nКассир: Можно, но без вспышки. И куртки надо сдать в гардероб.\nМарта: А где гардероб?\nКассир: Внизу, налево.\nВ гардеробе.\nГардеробщица: Вот ваш номерок. Не потеряйте!\nМарта: Спасибо. Во сколько закрывается музей?\nГардеробщица: В шесть. А завтра выходной, понедельник.\nМарта: Хорошо, что мы пришли сегодня!",
+      "body": "Кассир: Следующий!\nМарта: Здравствуйте. Два билета, пожалуйста: один взрослый и один детский.\nКассир: Тысяча двести рублей. Экскурсия нужна?\nМарта: А когда экскурсия?\nКассир: Через двадцать минут, на русском языке. Экскурсовод ждёт у входа.\nМарта: Хорошо, мы пойдём. А здесь можно фотографировать?\nКассир: Можно, но без вспышки. И куртки надо сдать в гардероб.\nМарта: А где гардероб?\nКассир: Внизу, слева.\nВ гардеробе.\nГардеробщица: Вот ваш номерок. Не потеряйте!\nМарта: Спасибо. Во сколько закрывается музей?\nГардеробщица: В шесть. А завтра выходной, понедельник.\nМарта: Хорошо, что мы пришли сегодня!",
       "translation": {
        "en": "Cashier: Next!\nMarta: Hello. Two tickets, please: one adult and one child.\nCashier: One thousand two hundred roubles. Would you like a guided tour?\nMarta: And when is the tour?\nCashier: In twenty minutes, in Russian. The guide waits at the entrance.\nMarta: Fine, we'll go. And may we take photos here?\nCashier: Yes, but without flash. And jackets must be left at the cloakroom.\nMarta: And where is the cloakroom?\nCashier: Downstairs, on the left.\nAt the cloakroom.\nAttendant: Here's your tag. Don't lose it!\nMarta: Thank you. What time does the museum close?\nAttendant: At six. And tomorrow is the closed day, Monday.\nMarta: Good thing we came today!",
        "de": "Kassiererin: Der Nächste, bitte!\nMarta: Guten Tag. Zwei Karten, bitte: eine für Erwachsene und eine für Kinder.\nKassiererin: Tausendzweihundert Rubel. Möchten Sie eine Führung?\nMarta: Wann ist die Führung denn?\nKassiererin: In zwanzig Minuten, auf Russisch. Der Museumsführer wartet am Eingang.\nMarta: Gut, wir machen mit. Darf man hier fotografieren?\nKassiererin: Ja, aber ohne Blitz. Und die Jacken müssen an der Garderobe abgegeben werden.\nMarta: Und wo ist die Garderobe?\nKassiererin: Unten, links.\nAn der Garderobe.\nGarderobenfrau: Hier ist Ihre Marke. Nicht verlieren!\nMarta: Danke. Wann schließt das Museum?\nGarderobenfrau: Um sechs. Und morgen ist Ruhetag, Montag.\nMarta: Gut, dass wir heute gekommen sind!"
       },
-      "reading": "Касси́р: Сле́дующий!\nМа́рта: Здра́вствуйте. Два биле́та, пожа́луйста: оди́н взро́слый и оди́н де́тский.\nКасси́р: Ты́сяча две́сти рубле́й. Экску́рсия нужна́?\nМа́рта: А когда́ экску́рсия?\nКасси́р: Че́рез два́дцать мину́т, на ру́сском языке́. Экскурсово́д ждёт у вхо́да.\nМа́рта: Хорошо́, мы пойдём. А здесь мо́жно фотографи́ровать?\nКасси́р: Мо́жно, но без вспы́шки. И ку́ртки на́до сдать в гардеро́б.\nМа́рта: А где гардеро́б?\nКасси́р: Внизу́, нале́во.\nВ гардеро́бе.\nГардеро́бщица: Вот ваш номеро́к. Не потеря́йте!\nМа́рта: Спаси́бо. Во ско́лько закрыва́ется музе́й?\nГардеро́бщица: В шесть. А за́втра выходно́й, понеде́льник.\nМа́рта: Хорошо́, что мы пришли́ сего́дня!",
+      "reading": "Касси́р: Сле́дующий!\nМа́рта: Здра́вствуйте. Два биле́та, пожа́луйста: оди́н взро́слый и оди́н де́тский.\nКасси́р: Ты́сяча две́сти рубле́й. Экску́рсия нужна́?\nМа́рта: А когда́ экску́рсия?\nКасси́р: Че́рез два́дцать мину́т, на ру́сском языке́. Экскурсово́д ждёт у вхо́да.\nМа́рта: Хорошо́, мы пойдём. А здесь мо́жно фотографи́ровать?\nКасси́р: Мо́жно, но без вспы́шки. И ку́ртки на́до сдать в гардеро́б.\nМа́рта: А где гардеро́б?\nКасси́р: Внизу́, сле́ва.\nВ гардеро́бе.\nГардеро́бщица: Вот ваш номеро́к. Не потеря́йте!\nМа́рта: Спаси́бо. Во ско́лько закрыва́ется музе́й?\nГардеро́бщица: В шесть. А за́втра выходно́й, понеде́льник.\nМа́рта: Хорошо́, что мы пришли́ сего́дня!",
       "titleReading": "В музе́е"
      },
      "notes": [
@@ -2781,12 +2781,12 @@
      ],
      "text": {
       "title": "В поезде",
-      "body": "Женщина: Извините, вы откуда?\nЯн: Я из Австрии, из Вены.\nЖенщина: О, Вена! Я была там. Красивый город. А вы хорошо говорите по-русски!\nЯн: Спасибо, но я говорю только немного. Я учу русский язык два года.\nЖенщина: Вы здесь в отпуске или по работе?\nЯн: В отпуске. Мне очень нравится ваша страна. Люди очень открытые.\nЖенщина: А что вам больше всего нравится?\nЯн: Старый центр и интересные музеи. И ещё блины!\nЖенщина: О, блины у нас вкусные! А погода как? Не холодно?\nЯн: Немного холодно, но у нас зимой тоже холодно.\nЖенщина: Хотите чаю? У меня есть печенье.\nЯн: Спасибо, с удовольствием!\nЖенщина: Меня зовут Галина Петровна. А вас?\nЯн: Ян. Очень приятно!",
+      "body": "Женщина: Извините, вы откуда?\nЯн: Я из Австрии, из Вены.\nЖенщина: О, Вена! Я была там. Красивый город. А вы хорошо говорите по-русски!\nЯн: Спасибо, но я говорю совсем немного. Я учу русский язык два года.\nЖенщина: Вы здесь в отпуске или по работе?\nЯн: В отпуске. Мне очень нравится ваша страна. Люди очень открытые.\nЖенщина: А что вам больше всего нравится?\nЯн: Старый центр и интересные музеи. И ещё блины!\nЖенщина: О, блины у нас вкусные! А погода как? Не холодно?\nЯн: Немного холодно, но у нас зимой тоже холодно.\nЖенщина: Хотите чаю? У меня есть печенье.\nЯн: Спасибо, с удовольствием!\nЖенщина: Меня зовут Галина Петровна. А вас?\nЯн: Ян. Очень приятно!",
       "translation": {
        "en": "Woman: Excuse me, where are you from?\nJan: I'm from Austria, from Vienna.\nWoman: Oh, Vienna! I've been there. A beautiful city. And you speak Russian well!\nJan: Thank you, but I speak only a little. I've been learning Russian for two years.\nWoman: Are you here on holiday or for work?\nJan: On holiday. I really like your country. People are very open.\nWoman: And what do you like most?\nJan: The old centre and the interesting museums. And blini too!\nWoman: Oh, our blini are delicious! And how's the weather? Isn't it cold?\nJan: A bit cold, but it's cold in winter back home too.\nWoman: Would you like some tea? I have biscuits.\nJan: Thank you, I'd love some!\nWoman: My name is Galina Petrovna. And yours?\nJan: Jan. Nice to meet you!",
        "de": "Frau: Entschuldigung, woher kommen Sie?\nJan: Ich komme aus Österreich, aus Wien.\nFrau: Oh, Wien! Da war ich schon. Eine schöne Stadt. Und Sie sprechen gut Russisch!\nJan: Danke, aber ich spreche nur ein bisschen. Ich lerne seit zwei Jahren Russisch.\nFrau: Sind Sie im Urlaub hier oder beruflich?\nJan: Im Urlaub. Ihr Land gefällt mir sehr. Die Menschen sind sehr offen.\nFrau: Und was gefällt Ihnen am meisten?\nJan: Die Altstadt und die interessanten Museen. Und Blini!\nFrau: Oh, unsere Blini sind lecker! Und wie ist das Wetter? Ist es nicht kalt?\nJan: Ein bisschen kalt, aber bei uns ist es im Winter auch kalt.\nFrau: Möchten Sie Tee? Ich habe Kekse.\nJan: Danke, sehr gern!\nFrau: Ich heiße Galina Petrowna. Und Sie?\nJan: Jan. Freut mich!"
       },
-      "reading": "Же́нщина: Извини́те, вы отку́да?\nЯн: Я из А́встрии, из Ве́ны.\nЖе́нщина: О, Ве́на! Я была́ там. Краси́вый го́род. А вы хорошо́ говори́те по-ру́сски!\nЯн: Спаси́бо, но я говорю́ то́лько немно́го. Я учу́ ру́сский язы́к два го́да.\nЖе́нщина: Вы здесь в о́тпуске и́ли по рабо́те?\nЯн: В о́тпуске. Мне о́чень нра́вится ва́ша страна́. Лю́ди о́чень откры́тые.\nЖе́нщина: А что вам бо́льше всего́ нра́вится?\nЯн: Ста́рый центр и интере́сные музе́и. И ещё блины́!\nЖе́нщина: О, блины́ у нас вку́сные! А пого́да как? Не хо́лодно?\nЯн: Немно́го хо́лодно, но у нас зимо́й то́же хо́лодно.\nЖе́нщина: Хоти́те ча́ю? У меня́ есть пече́нье.\nЯн: Спаси́бо, с удово́льствием!\nЖе́нщина: Меня́ зову́т Гали́на Петро́вна. А вас?\nЯн: Ян. О́чень прия́тно!",
+      "reading": "Же́нщина: Извини́те, вы отку́да?\nЯн: Я из А́встрии, из Ве́ны.\nЖе́нщина: О, Ве́на! Я была́ там. Краси́вый го́род. А вы хорошо́ говори́те по-ру́сски!\nЯн: Спаси́бо, но я говорю́ совсе́м немно́го. Я учу́ ру́сский язы́к два го́да.\nЖе́нщина: Вы здесь в о́тпуске и́ли по рабо́те?\nЯн: В о́тпуске. Мне о́чень нра́вится ва́ша страна́. Лю́ди о́чень откры́тые.\nЖе́нщина: А что вам бо́льше всего́ нра́вится?\nЯн: Ста́рый центр и интере́сные музе́и. И ещё блины́!\nЖе́нщина: О, блины́ у нас вку́сные! А пого́да как? Не хо́лодно?\nЯн: Немно́го хо́лодно, но у нас зимо́й то́же хо́лодно.\nЖе́нщина: Хоти́те ча́ю? У меня́ есть пече́нье.\nЯн: Спаси́бо, с удово́льствием!\nЖе́нщина: Меня́ зову́т Гали́на Петро́вна. А вас?\nЯн: Ян. О́чень прия́тно!",
       "titleReading": "В по́езде"
      },
      "notes": [
@@ -3048,8 +3048,7 @@
       {
        "tiles": [
         "Мне",
-        "очень",
-        "нравится",
+        "очень нравится",
         "ваш",
         "город."
        ],
@@ -3063,8 +3062,7 @@
        "tiles": [
         "Я",
         "немного",
-        "говорю",
-        "по-русски."
+        "говорю по-русски."
        ],
        "reading": "Я немно́го говорю́ по-ру́сски.",
        "translation": {
@@ -3141,7 +3139,7 @@
       "body": "Фармацевт: Здравствуйте, слушаю вас.\nКлара: Здравствуйте. У меня болит горло и немного болит голова.\nФармацевт: Температура есть?\nКлара: Да, небольшая, тридцать семь и два.\nФармацевт: А кашель есть?\nКлара: Нет, кашля нет.\nФармацевт: Это, наверное, простуда. Вот таблетки для горла, а вот это от головной боли.\nКлара: Нужен рецепт?\nФармацевт: Нет, это без рецепта. Таблетки для горла принимайте по одной три раза в день, после еды.\nКлара: Спасибо. А если мне станет хуже?\nФармацевт: Тогда надо к врачу. А если будет очень плохо, звоните сто двенадцать.\nКлара: Понятно. Сколько с меня?\nФармацевт: Шестьсот сорок рублей.",
       "translation": {
        "en": "Pharmacist: Hello, how can I help you?\nKlara: Hello. I have a sore throat and a bit of a headache.\nPharmacist: Do you have a temperature?\nKlara: Yes, a slight one, thirty-seven point two.\nPharmacist: And a cough?\nKlara: No, no cough.\nPharmacist: It's probably a cold. Here are tablets for the throat, and this is for the headache.\nKlara: Do I need a prescription?\nPharmacist: No, these are without prescription. Take one throat tablet three times a day, after meals.\nKlara: Thank you. And if I get worse?\nPharmacist: Then you should see a doctor. And if you feel very ill, call one-one-two.\nKlara: I see. How much do I owe you?\nPharmacist: Six hundred and forty roubles.",
-       "de": "Apothekerin: Guten Tag, was darf es sein?\nKlara: Guten Tag. Ich habe Halsschmerzen und ein bisschen Kopfschmerzen.\nApothekerin: Haben Sie Fieber?\nKlara: Ja, leicht, siebenunddreißig zwei.\nApothekerin: Und Husten?\nKlara: Nein, keinen Husten.\nApothekerin: Das ist wahrscheinlich eine Erkältung. Hier sind Halstabletten, und das hier ist gegen die Kopfschmerzen.\nKlara: Brauche ich ein Rezept?\nApothekerin: Nein, das ist rezeptfrei. Von den Halstabletten nehmen Sie dreimal täglich eine, nach dem Essen.\nKlara: Danke. Und wenn es schlimmer wird?\nApothekerin: Dann sollten Sie zum Arzt gehen. Und wenn es Ihnen sehr schlecht geht, rufen Sie die Hundertzwölf an.\nKlara: Verstehe. Was macht das?\nApothekerin: Sechshundertvierzig Rubel."
+       "de": "Apothekerin: Guten Tag, was darf es sein?\nKlara: Guten Tag. Ich habe Halsschmerzen und ein bisschen Kopfschmerzen.\nApothekerin: Haben Sie Fieber?\nKlara: Ja, leicht erhöhte Temperatur, siebenunddreißig Komma zwei.\nApothekerin: Und Husten?\nKlara: Nein, keinen Husten.\nApothekerin: Das ist wahrscheinlich eine Erkältung. Hier sind Halstabletten, und das hier ist gegen die Kopfschmerzen.\nKlara: Brauche ich ein Rezept?\nApothekerin: Nein, das ist rezeptfrei. Von den Halstabletten nehmen Sie dreimal täglich eine, nach dem Essen.\nKlara: Danke. Und wenn es schlimmer wird?\nApothekerin: Dann sollten Sie zum Arzt gehen. Und wenn es Ihnen sehr schlecht geht, rufen Sie die Eins-Eins-Zwei an.\nKlara: Verstehe. Was macht das?\nApothekerin: Sechshundertvierzig Rubel."
       },
       "reading": "Фармаце́вт: Здра́вствуйте, слу́шаю вас.\nКла́ра: Здра́вствуйте. У меня́ боли́т го́рло и немно́го боли́т голова́.\nФармаце́вт: Температу́ра есть?\nКла́ра: Да, небольша́я, три́дцать семь и два.\nФармаце́вт: А ка́шель есть?\nКла́ра: Нет, ка́шля нет.\nФармаце́вт: Э́то, наве́рное, просту́да. Вот табле́тки для го́рла, а вот э́то от головно́й бо́ли.\nКла́ра: Ну́жен реце́пт?\nФармаце́вт: Нет, э́то без реце́пта. Табле́тки для го́рла принима́йте по одно́й три ра́за в день, по́сле еды́.\nКла́ра: Спаси́бо. А е́сли мне ста́нет ху́же?\nФармаце́вт: Тогда́ на́до к врачу́. А е́сли бу́дет о́чень пло́хо, звони́те сто двена́дцать.\nКла́ра: Поня́тно. Ско́лько с меня́?\nФармаце́вт: Шестьсо́т со́рок рубле́й.",
       "titleReading": "В апте́ке"
@@ -3362,8 +3360,8 @@
            "en": "110"
           },
           {
-           "de": "911",
-           "en": "911"
+           "de": "555",
+           "en": "555"
           }
          ]
         },
@@ -3557,7 +3555,7 @@
            "reading": "Звони́те сто двена́дцать!",
            "translation": {
             "en": "Call one-one-two!",
-            "de": "Rufen Sie die Hundertzwölf an!"
+            "de": "Rufen Sie die Eins-Eins-Zwei an!"
            }
           },
           {
@@ -3595,8 +3593,8 @@
            "en": "100"
           },
           {
-           "de": "911",
-           "en": "911"
+           "de": "555",
+           "en": "555"
           }
          ]
         },
@@ -3840,8 +3838,7 @@
       {
        "tiles": [
         "Я",
-        "забыла",
-        "сумку",
+        "забыла сумку",
         "в",
         "такси."
        ],
@@ -4517,9 +4514,7 @@
       {
        "tiles": [
         "Вы",
-        "не",
-        "могли",
-        "бы",
+        "не могли бы",
         "мне",
         "помочь?"
        ],
@@ -4533,8 +4528,7 @@
        "tiles": [
         "Я",
         "бы",
-        "хотела",
-        "поменять",
+        "хотела поменять",
         "билет."
        ],
        "reading": "Я бы хоте́ла поменя́ть биле́т.",

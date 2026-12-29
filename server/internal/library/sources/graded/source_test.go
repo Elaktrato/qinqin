@@ -27,7 +27,7 @@ func TestShippedFiles(t *testing.T) {
 			t.Errorf("%s: the attribution does not say the texts were reviewed by agents", f.Language)
 		}
 	}
-	want := []string{"de", "es", "ja", "ko", "lt", "ms", "pt", "ru", "zh"}
+	want := []string{"de", "en", "es", "fr", "it", "ja", "ko", "lt", "ms", "pt", "ru", "zh"}
 	if !slices.Equal(langs, want) {
 		t.Fatalf("languages %v, want %v", langs, want)
 	}
@@ -127,8 +127,8 @@ func TestCatalogue(t *testing.T) {
 	all := graded.Catalogue("")
 	zh := graded.Catalogue("zh")
 	// Short texts (five a level) and stories in chapters, per language.
-	shortTexts := map[string]int{"zh": 20, "ja": 15, "de": 15, "ru": 15, "pt": 15, "ms": 15, "es": 15, "lt": 15, "ko": 10}
-	stories := map[string]int{"zh": 3, "ja": 3, "de": 3, "ru": 3, "pt": 3, "es": 3, "lt": 3, "ms": 3, "ko": 2}
+	shortTexts := map[string]int{"zh": 20, "ja": 15, "de": 15, "ru": 15, "pt": 15, "ms": 15, "es": 15, "lt": 15, "ko": 10, "fr": 15, "it": 15, "en": 15}
+	stories := map[string]int{"zh": 3, "ja": 3, "de": 3, "ru": 3, "pt": 3, "es": 3, "lt": 3, "ms": 3, "ko": 2, "fr": 3, "it": 3, "en": 3}
 	sum := 0
 	for language, want := range shortTexts {
 		short, long := 0, 0
@@ -151,8 +151,8 @@ func TestCatalogue(t *testing.T) {
 	if d := de[0]; d.Scheme != "de-levels" || d.LevelName != "≈ A1" || d.Levels != 3 || d.Length <= 0 {
 		t.Fatalf("de entry = %+v", d)
 	}
-	if len(graded.Catalogue("fr")) != 0 {
-		t.Fatal("fr is not empty")
+	if len(graded.Catalogue("nl")) != 0 {
+		t.Fatal("nl is not empty")
 	}
 	e := zh[0]
 	if e.Language != "zh" || e.Scheme != "hsk-words" || e.LevelName != "HSK 1" || e.Levels != 4 || e.Length <= 0 || e.Names == nil || e.Glosses == nil || e.HumanReviewed {

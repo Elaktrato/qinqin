@@ -2121,7 +2121,7 @@
               "he iba",
               "hay ido"
             ],
-            "noOrder": false,
+            "noOrder": true,
             "contrast": false,
             "kinds": [
               "similar",

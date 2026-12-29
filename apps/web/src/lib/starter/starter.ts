@@ -315,6 +315,11 @@ export interface StarterFront {
 	annotationLang: string | null | undefined;
 	/** Above the main text (furigana or pinyin over the word) or below it (romaji under kana); null without an annotation. */
 	placement: 'above' | 'below' | null;
+	/**
+	 * Chinese at the pinyin-only stage: the answer shows the characters too, so they are seen before a later stage asks
+	 * for them (owner's answer, 2026-12-29). Absent otherwise.
+	 */
+	writtenOnAnswer?: true;
 }
 
 type Slot = { text: string; lang: string | undefined };
@@ -450,7 +455,7 @@ export function starterFront(
 	const main = slotFor(profile, entry, spec.main, shows);
 	const note = spec.annotation === 'none' ? null : slotFor(profile, entry, spec.annotation, shows);
 	const shown = note !== null && note.text !== main.text;
-	return {
+	const front: StarterFront = {
 		main: main.text,
 		mainLang: main.lang,
 		annotation: shown ? note.text : null,
@@ -458,6 +463,8 @@ export function starterFront(
 		// Korean: the bracketed pronunciation stands below the word, never over it as ruby.
 		placement: !shown ? null : spec.main === 'written' && profile !== 'ko' ? 'above' : 'below'
 	};
+	if (profile === 'zh' && main.text !== entry.written) front.writtenOnAnswer = true;
+	return front;
 }
 
 /** The "New" note a card shows the first time its word reaches a stage: which change it announces. */

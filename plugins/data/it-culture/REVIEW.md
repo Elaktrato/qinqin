@@ -106,3 +106,9 @@ topic, so none was added in this review. Recommended, in order:
    A line in cu-today (the travel course has the practical side).
 8. **After lunch** (both): the *riposino* / *pennichella* and the empty streets after lunch in summer in the south;
    Festa del papà (19 March, with *zeppole*) and Festa della mamma (teacher 2). One line each in cu-year or cu-media.
+
+## Second teacher review (2026-12-29)
+
+One fresh agent acting as a native teacher of standard Italian, who had not seen the material, read every item again for the owner's second review of all French, Italian, Spanish and Portuguese courses, grammar lessons and decks: the target language, the English and German explanations and translations, every check or distractor (exactly one right answer), the level and the facts. Blocking findings were fixed; minor ones were fixed where the reviewer was sure. The pack's version was raised so installed servers reimport it. The full log is kept with the project's review files (`second-review/it-culture.md` in the project files).
+
+1 blocking fixed: a build item had two right orders (*la pizza migliore* / *la migliore pizza*), now *La nostra pizza è la migliore della città.* 2 minor fixed: the *gesto dell'ombrello* in English, the leftovers note. Facts checked again, among them 4 October as a holiday again from 2026 and the *esame di maturità* name.

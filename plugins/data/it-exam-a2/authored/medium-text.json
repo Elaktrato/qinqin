@@ -1,0 +1,1122 @@
+[
+	{
+		"id": "a2-medium-text-0001",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Associazione Ciclistica Ruote Libere – Mantova\nNotizie di aprile\n\nCare socie e cari soci,\nla primavera è arrivata e la nuova stagione comincia domenica 12 aprile con una gita facile intorno ai laghi di Mantova. Sono circa 35 chilometri, quasi tutti in piano. Partiamo alle 9 da piazza Sordello e torniamo verso le 13. Chi vuole, può pranzare con noi in una trattoria vicino al lago Superiore: il pranzo costa 18 euro e bisogna prenotarlo entro giovedì 9 aprile.\n\nDa quest'anno abbiamo anche un piccolo laboratorio nella nostra sede di via Cavour 22. Ogni mercoledì, dalle 18 alle 20, il nostro socio Ilir Basha aiuta gratis chi ha problemi con la bicicletta: freni, ruote, luci. I pezzi nuovi, però, si pagano.\n\nUna novità importante: la quota per il 2026 è di 30 euro, ma per i ragazzi sotto i 18 anni costa solo 15 euro. Potete pagarla in sede o con un bonifico. Con la quota ricevete la maglietta gialla dell'associazione.\n\nRicordate infine che durante le gite il casco è obbligatorio per tutti. Se non avete un casco, potete chiederlo in prestito il mercoledì sera in sede, durante il laboratorio: ne abbiamo dieci.\n\nA presto sulle strade!\nIl presidente, Gianluca Ferrari"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-medium-text-0001-1",
+				"stem": "Che cosa sappiamo della gita del 12 aprile?",
+				"choices": [
+					"È lunga circa 18 chilometri.",
+					"Finisce alle 9 in piazza Sordello.",
+					"È quasi tutta in piano."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The trip is about 35 km, \"quasi tutti in piano\" (almost all flat). 18 is the price of the lunch, and at 9 the group leaves from piazza Sordello.",
+					"de": "Die Tour ist etwa 35 km lang, „quasi tutti in piano“ (fast alles flach). 18 Euro kostet das Mittagessen, und um 9 Uhr startet die Gruppe auf der Piazza Sordello."
+				}
+			},
+			{
+				"id": "a2-medium-text-0001-2",
+				"stem": "Che cosa fa Ilir Basha il mercoledì sera?",
+				"choices": [
+					"Aiuta gratis i soci con le loro biciclette.",
+					"Vende pezzi nuovi per le biciclette.",
+					"Accompagna i soci in gita intorno ai laghi."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Every Wednesday Ilir \"aiuta gratis chi ha problemi con la bicicletta\". Only the new parts must be paid for; he does not sell them as his job.",
+					"de": "Jeden Mittwoch „aiuta gratis chi ha problemi con la bicicletta“. Nur neue Teile muss man bezahlen; er verkauft sie nicht."
+				}
+			},
+			{
+				"id": "a2-medium-text-0001-3",
+				"stem": "Quanto costa la quota del 2026 per un ragazzo di 16 anni?",
+				"choices": [
+					"30 euro.",
+					"15 euro.",
+					"18 euro."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "For young people under 18 the fee \"costa solo 15 euro\". 30 euros is the normal fee and 18 euros is the lunch.",
+					"de": "Für Jugendliche unter 18 „costa solo 15 euro“. 30 Euro ist der normale Beitrag, 18 Euro kostet das Mittagessen."
+				}
+			},
+			{
+				"id": "a2-medium-text-0001-4",
+				"stem": "Dove e quando si può chiedere un casco in prestito?",
+				"choices": [
+					"In sede, il mercoledì sera.",
+					"In piazza Sordello, prima della gita.",
+					"In trattoria, entro giovedì 9 aprile."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Helmets can be borrowed \"il mercoledì sera in sede, durante il laboratorio\". Piazza Sordello is where the trip starts, and 9 April is the deadline for booking the lunch.",
+					"de": "Helme leiht man „il mercoledì sera in sede, durante il laboratorio“ aus. Auf der Piazza Sordello beginnt die Tour, und der 9. April ist die Frist für das Mittagessen."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-medium-text-0002",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Comune di Rovigo – Ufficio Ambiente\nNuova raccolta dei rifiuti nel quartiere San Bortolo\n\nGentili cittadine e cittadini,\nda lunedì 2 marzo 2026 cambia la raccolta dei rifiuti nel vostro quartiere. I grandi contenitori in strada non ci saranno più: ogni famiglia riceverà quattro bidoni piccoli di colori diversi, da tenere a casa o in cortile.\n\nI bidoni sono gratis. Potete ritirarli al centro civico di via Bramante 5 dal 9 al 21 febbraio, dal lunedì al sabato, dalle 8.30 alle 12.30. Il martedì e il giovedì il centro è aperto anche il pomeriggio, dalle 15 alle 18. Portate un documento d'identità.\n\nEcco i giorni della raccolta: la carta il lunedì, la plastica il mercoledì, il vetro il venerdì. Il resto dei rifiuti, che va nel bidone grigio, si raccoglie solo il sabato. Dovete mettere il bidone davanti a casa la sera prima, dopo le 20.\n\nPer le persone anziane che non possono andare al centro civico, i nostri volontari portano i bidoni a casa: basta telefonare al numero 0425 386 210.\n\nGiovedì 19 febbraio alle 18.30, nella sala del centro civico, c'è un incontro per spiegare tutto e rispondere alle vostre domande.\n\nGrazie per la collaborazione!"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-medium-text-0002-1",
+				"stem": "Che cosa cambia dal 2 marzo nel quartiere?",
+				"choices": [
+					"Ci saranno quattro contenitori grandi in strada.",
+					"Le famiglie pagheranno i bidoni nuovi.",
+					"Ogni famiglia avrà i suoi bidoni."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The big containers in the street go away and \"ogni famiglia riceverà quattro bidoni piccoli\". The bins are free (\"sono gratis\").",
+					"de": "Die großen Container verschwinden, und „ogni famiglia riceverà quattro bidoni piccoli“. Die Tonnen sind kostenlos („sono gratis“)."
+				}
+			},
+			{
+				"id": "a2-medium-text-0002-2",
+				"stem": "Quando si possono ritirare i bidoni anche di pomeriggio?",
+				"choices": [
+					"Il martedì e il giovedì.",
+					"Dal lunedì al sabato.",
+					"Il lunedì e il sabato."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Il martedì e il giovedì il centro è aperto anche il pomeriggio.\" From Monday to Saturday it is open only in the morning.",
+					"de": "„Il martedì e il giovedì il centro è aperto anche il pomeriggio.“ Von Montag bis Samstag ist nur vormittags geöffnet."
+				}
+			},
+			{
+				"id": "a2-medium-text-0002-3",
+				"stem": "Che cosa si raccoglie il venerdì?",
+				"choices": [
+					"La carta.",
+					"Il vetro.",
+					"La plastica."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The text says \"il vetro il venerdì\" (glass on Friday). Paper is collected on Monday and plastic on Wednesday.",
+					"de": "Im Text steht „il vetro il venerdì“ (Glas am Freitag). Papier wird montags, Plastik mittwochs abgeholt."
+				}
+			},
+			{
+				"id": "a2-medium-text-0002-4",
+				"stem": "Che cosa possono fare le persone anziane?",
+				"choices": [
+					"Telefonare e ricevere i bidoni a casa.",
+					"Ritirare i bidoni anche la domenica.",
+					"Chiedere ai volontari di portare via i rifiuti."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "For older people \"i nostri volontari portano i bidoni a casa\": they only need to phone. The volunteers bring the bins; they do not take the rubbish away.",
+					"de": "Für ältere Menschen gilt: „i nostri volontari portano i bidoni a casa“, ein Anruf genügt. Die Helfer bringen die Tonnen, sie holen keinen Müll ab."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-medium-text-0003",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Studio Amministrazioni Parodi – Genova\nCondominio di corso Sardegna 64\n\nGentili signore e signori,\nvi scrivo per informarvi sui lavori che abbiamo deciso nella riunione di novembre. La ditta Colori Liguri ridipingerà le scale e l'ingresso, che sono molto sporchi, e nel cortile costruirà una stanza chiusa per le biciclette, con posto per trenta bici.\n\nI lavori cominceranno lunedì 11 maggio e dureranno circa tre settimane. Gli operai lavoreranno dal lunedì al venerdì, dalle 8 alle 17. Mentre dipingono le scale, non toccate i muri e tenete chiuse le porte di casa. Giovedì 14 e venerdì 15 maggio il portone principale resterà chiuso: per entrare e uscire usate la porta del garage.\n\nChi vuole un posto nella nuova stanza per le biciclette deve lasciare il proprio nome al portiere, il signor Ermal Kola, entro il 30 aprile. Ogni appartamento può avere al massimo due posti.\n\nDurante i lavori vi chiedo di non lasciare scarpe o tappeti davanti alle porte di casa.\n\nIl costo totale è di 36.000 euro. Ogni appartamento riceverà a giugno una lettera con la sua parte da pagare.\n\nPer domande potete telefonare allo studio il martedì e il giovedì mattina.\n\nCordiali saluti\nMonica Parodi"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-medium-text-0003-1",
+				"stem": "Che cosa costruirà la ditta nel cortile?",
+				"choices": [
+					"Un parcheggio per le auto.",
+					"Una casetta per il portiere.",
+					"Una stanza per le biciclette."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "In the courtyard the firm \"costruirà una stanza chiusa per le biciclette\". Inside the building it repaints the stairs and the entrance.",
+					"de": "Im Hof „costruirà una stanza chiusa per le biciclette“. Im Haus streicht die Firma die Treppe und den Eingang."
+				}
+			},
+			{
+				"id": "a2-medium-text-0003-2",
+				"stem": "Il 14 e il 15 maggio gli abitanti…",
+				"choices": [
+					"devono lasciare il nome al portiere.",
+					"entrano dalla porta del garage.",
+					"possono entrare solo dopo le 17."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "On those two days the main door is closed: \"per entrare e uscire usate la porta del garage\". 17:00 is when the workers stop, and the porter takes names until 30 April.",
+					"de": "An diesen zwei Tagen ist die Haustür zu: „per entrare e uscire usate la porta del garage“. Um 17 Uhr hören die Arbeiter auf, und Namen nimmt der Hausmeister bis zum 30. April an."
+				}
+			},
+			{
+				"id": "a2-medium-text-0003-3",
+				"stem": "Che cosa deve fare chi vuole un posto per la bicicletta?",
+				"choices": [
+					"Lasciare il nome al portiere entro il 30 aprile.",
+					"Telefonare allo studio il martedì mattina.",
+					"Pagare la sua parte entro giugno."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Whoever wants a place \"deve lasciare il proprio nome al portiere … entro il 30 aprile\". The phone hours are for questions, and the bill comes in June.",
+					"de": "Wer einen Platz will, „deve lasciare il proprio nome al portiere … entro il 30 aprile“. Die Telefonzeiten sind für Fragen, und die Rechnung kommt im Juni."
+				}
+			},
+			{
+				"id": "a2-medium-text-0003-4",
+				"stem": "Che cosa chiede la signora Parodi agli abitanti?",
+				"choices": [
+					"Di tenere aperte le porte di casa.",
+					"Di pagare la loro parte entro il 30 aprile.",
+					"Di non lasciare scarpe davanti alle porte."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "She asks \"di non lasciare scarpe o tappeti davanti alle porte di casa\". The flat doors must stay closed, and the bill for each flat comes only in June.",
+					"de": "Sie bittet, „di non lasciare scarpe o tappeti davanti alle porte di casa“. Die Wohnungstüren sollen zu bleiben, und die Rechnung kommt erst im Juni."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-medium-text-0004",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Il giornale di Pescara – Le persone del quartiere\n\nAgo e filo in via Firenze\n\nQuando entri nella piccola sartoria di via Firenze, Drita Leka ti saluta sempre con un sorriso. Ha cinquantadue anni ed è nata a Valona, in Albania. È arrivata a Pescara nel 1998 con il marito e due figlie piccole.\n\n«All'inizio non parlavo italiano e facevo le pulizie negli uffici» racconta. «Ma la sera cucivo vestiti per le mie figlie e per le vicine». Sua madre era sarta e le ha insegnato tutto quando era bambina.\n\nNel 2009 Drita ha aperto il suo negozio. Oggi ripara pantaloni, giacche e cappotti, ma fa anche vestiti da sposa. «Il lavoro che preferisco è proprio questo: per un vestito da sposa ci vogliono due mesi, ma la gioia della ragazza alla fine è bellissima».\n\nIl negozio è aperto dal martedì al sabato. Il lunedì Drita insegna a cucire a un gruppo di donne nel centro sociale del quartiere: le lezioni sono gratuite e ogni anno arrivano nuove studentesse, italiane e straniere.\n\nLe sue figlie oggi sono grandi: una fa la maestra a Chieti, l'altra lavora in banca a Bologna. «Non vogliono fare il mio lavoro» dice ridendo, «ma quando hanno bisogno di un vestito nuovo, chiamano sempre la mamma!»"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-medium-text-0004-1",
+				"stem": "Quando è arrivata a Pescara, Drita…",
+				"choices": [
+					"aveva già un negozio in via Firenze.",
+					"insegnava a cucire alle vicine.",
+					"faceva le pulizie negli uffici."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Drita says: \"All'inizio … facevo le pulizie negli uffici\". She opened her shop only in 2009, and in the evening she sewed clothes for the neighbours, she did not teach them.",
+					"de": "Drita sagt: „All'inizio … facevo le pulizie negli uffici“. Ihren Laden hat sie erst 2009 eröffnet, und abends nähte sie Kleider für die Nachbarinnen, sie unterrichtete sie nicht."
+				}
+			},
+			{
+				"id": "a2-medium-text-0004-2",
+				"stem": "Chi ha insegnato a cucire a Drita?",
+				"choices": [
+					"Sua madre.",
+					"Una vicina.",
+					"Sua figlia."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Sua madre era sarta e le ha insegnato tutto\": her mother taught her as a child. She sewed for her neighbours and daughters.",
+					"de": "„Sua madre era sarta e le ha insegnato tutto“: Ihre Mutter hat es ihr als Kind beigebracht. Für Nachbarinnen und Töchter hat sie genäht."
+				}
+			},
+			{
+				"id": "a2-medium-text-0004-3",
+				"stem": "Che cosa preferisce fare Drita nel suo lavoro?",
+				"choices": [
+					"Pantaloni e giacche.",
+					"Vestiti da sposa.",
+					"Lezioni per le donne."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "About wedding dresses she says \"Il lavoro che preferisco è proprio questo\". She also repairs trousers and jackets, but that is not her favourite.",
+					"de": "Über Brautkleider sagt sie: „Il lavoro che preferisco è proprio questo“. Hosen und Jacken repariert sie auch, aber das ist nicht ihre Lieblingsarbeit."
+				}
+			},
+			{
+				"id": "a2-medium-text-0004-4",
+				"stem": "Che cosa fa Drita il lunedì?",
+				"choices": [
+					"Lavora in negozio fino a sera.",
+					"Va a trovare sua figlia a Chieti.",
+					"Dà lezioni gratuite al centro sociale."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The shop is open from Tuesday to Saturday; \"il lunedì Drita insegna a cucire\" at the community centre, and \"le lezioni sono gratuite\".",
+					"de": "Der Laden ist von Dienstag bis Samstag offen; „il lunedì Drita insegna a cucire“ im Stadtteilzentrum, und „le lezioni sono gratuite“."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-medium-text-0005",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Lombardi Imballaggi – Brescia\nA tutti i dipendenti\n\nCare colleghe e cari colleghi,\nfinalmente ci siamo: da lunedì 7 settembre 2026 apre la nuova mensa aziendale, al primo piano dell'edificio B, sopra il magazzino. Potete pranzare lì dalle 12 alle 14.30, dal lunedì al venerdì. Il sabato la mensa resta chiusa.\n\nOgni giorno ci sono due primi, due secondi, verdura e frutta, e c'è sempre anche un piatto senza carne. Il pranzo costa 4 euro: il resto lo paga l'azienda. Si paga con il badge, quindi non servono soldi. Chi preferisce portare il pranzo da casa può scaldarlo nei forni a microonde della sala vicina.\n\nVenerdì 4 settembre, invece, la vecchia sala pausa del piano terra chiude per lavori, e quel giorno non ci sono macchinette per il caffè. Al suo posto ci sarà una piccola palestra per i dipendenti.\n\nChi ha allergie o non può mangiare certi cibi deve dirlo all'ufficio del personale entro giovedì 3 settembre: i cuochi prepareranno per lui un piatto speciale.\n\nMartedì 8 settembre alle 16 facciamo una piccola festa in mensa, con i cuochi e il direttore, per festeggiare l'apertura.\n\nGrazie a tutti e buon appetito!\nLaura Bonetti, ufficio del personale"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-medium-text-0005-1",
+				"stem": "Dove si trova la nuova mensa?",
+				"choices": [
+					"Al piano terra, nella vecchia sala pausa.",
+					"Nell'edificio B, al posto del magazzino.",
+					"Al primo piano dell'edificio B."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The canteen is \"al primo piano dell'edificio B, sopra il magazzino\". The old break room on the ground floor will become a small gym.",
+					"de": "Die Kantine ist „al primo piano dell'edificio B, sopra il magazzino“. Aus dem alten Pausenraum im Erdgeschoss wird ein kleiner Fitnessraum."
+				}
+			},
+			{
+				"id": "a2-medium-text-0005-2",
+				"stem": "Quanto paga un dipendente per il pranzo in mensa?",
+				"choices": [
+					"4 euro, con il badge.",
+					"Niente, paga tutto l'azienda.",
+					"4 euro, in contanti."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Il pranzo costa 4 euro\" and \"si paga con il badge, quindi non servono soldi\". The company pays only the rest.",
+					"de": "„Il pranzo costa 4 euro“, und „si paga con il badge, quindi non servono soldi“. Die Firma zahlt nur den Rest."
+				}
+			},
+			{
+				"id": "a2-medium-text-0005-3",
+				"stem": "Chi non può mangiare certi cibi deve…",
+				"choices": [
+					"portare il pranzo da casa.",
+					"parlare con i cuochi in mensa.",
+					"dirlo all'ufficio del personale entro il 3 settembre."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "People with allergies \"deve dirlo all'ufficio del personale entro giovedì 3 settembre\"; then the cooks make a special dish. Bringing lunch from home is possible for everyone, but it is not what they must do.",
+					"de": "Wer Allergien hat, „deve dirlo all'ufficio del personale entro giovedì 3 settembre“; dann kochen die Köche ein eigenes Gericht. Essen von zu Hause mitbringen darf jeder, das ist aber keine Pflicht."
+				}
+			},
+			{
+				"id": "a2-medium-text-0005-4",
+				"stem": "Che cosa succede martedì 8 settembre?",
+				"choices": [
+					"Chiude la vecchia sala pausa.",
+					"Apre la nuova palestra.",
+					"C'è una piccola festa in mensa."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Martedì 8 settembre alle 16 facciamo una piccola festa in mensa.\" The old break room closes on Friday 4 September, and no date is given for the gym.",
+					"de": "„Martedì 8 settembre alle 16 facciamo una piccola festa in mensa.“ Der alte Pausenraum schließt am Freitag, dem 4. September, und für den Fitnessraum steht kein Datum da."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-medium-text-0006",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Scuola media \"Giovanni Pascoli\" – Salerno\n\nGentili genitori,\nla prima parte dell'anno scolastico finisce venerdì 30 gennaio. Ecco alcune informazioni per le prossime settimane.\n\nConcerto della scuola\nMartedì 10 febbraio alle 18 i ragazzi dell'orchestra della scuola suonano nell'aula magna. Ogni famiglia può avere al massimo quattro posti: per prenotarli usate il registro elettronico entro il 6 febbraio. Se non potete venire, potete vedere il concerto in diretta sul sito della scuola.\n\nPagelle\nLe pagelle saranno nel registro elettronico da lunedì 9 febbraio. Quest'anno non ci sono pagelle di carta.\n\nMensa\nDa febbraio la mensa offre ogni giorno anche un menù senza carne. Se vostro figlio vuole questo menù, chiedete un modulo in segreteria e riportatelo firmato.\n\nSettimana dello sport\nDal 16 al 20 febbraio non ci sono lezioni normali il pomeriggio: i ragazzi fanno pallavolo, basket e atletica in palestra. Devono portare scarpe da ginnastica pulite e una bottiglia d'acqua.\n\nLa segreteria è aperta dal lunedì al venerdì dalle 9 alle 12, e il giovedì anche dalle 14.30 alle 16.30.\n\nCordiali saluti\nLa preside, prof.ssa Rosaria Esposito"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-medium-text-0006-1",
+				"stem": "Come si prenotano i posti per il concerto?",
+				"choices": [
+					"Sul sito della scuola.",
+					"Con il registro elettronico.",
+					"Con una telefonata in segreteria."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Per prenotarli usate il registro elettronico.\" The school website is only for watching the concert live.",
+					"de": "„Per prenotarli usate il registro elettronico.“ Auf der Website der Schule kann man das Konzert nur live ansehen."
+				}
+			},
+			{
+				"id": "a2-medium-text-0006-2",
+				"stem": "Da lunedì 9 febbraio i genitori…",
+				"choices": [
+					"ricevono la pagella di carta.",
+					"possono vedere la pagella online.",
+					"possono ancora prenotare i posti per il concerto."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The reports \"saranno nel registro elettronico da lunedì 9 febbraio\" and there are no paper reports. Booking for the concert closed on 6 February.",
+					"de": "Die Zeugnisse „saranno nel registro elettronico da lunedì 9 febbraio“, Papierzeugnisse gibt es nicht. Plätze für das Konzert konnte man nur bis zum 6. Februar reservieren."
+				}
+			},
+			{
+				"id": "a2-medium-text-0006-3",
+				"stem": "Per il menù senza carne, i genitori devono…",
+				"choices": [
+					"chiedere un modulo in segreteria.",
+					"scrivere nel registro elettronico.",
+					"parlare con il cuoco della mensa."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "For the meat-free menu \"chiedete un modulo in segreteria e riportatelo firmato\". The online register is for the concert and the reports.",
+					"de": "Für das fleischlose Menü: „chiedete un modulo in segreteria e riportatelo firmato“. Das digitale Klassenbuch ist für das Konzert und die Zeugnisse."
+				}
+			},
+			{
+				"id": "a2-medium-text-0006-4",
+				"stem": "Durante la settimana dello sport i ragazzi…",
+				"choices": [
+					"fanno sport il pomeriggio.",
+					"non hanno lezioni la mattina.",
+					"giocano a calcio in palestra."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "From 16 to 20 February \"non ci sono lezioni normali il pomeriggio\": the pupils do volleyball, basketball and athletics. The mornings stay normal, and football is not mentioned.",
+					"de": "Vom 16. bis 20. Februar „non ci sono lezioni normali il pomeriggio“: Die Schüler machen Volleyball, Basketball und Leichtathletik. Vormittags ist normaler Unterricht, Fußball kommt nicht vor."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-medium-text-0007",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Vicenza oggi – Storie del quartiere\n\nL'autista che suona la fisarmonica\n\nMolti a Vicenza conoscono Mihai Popa, anche senza sapere il suo nome: è l'autista sempre allegro della linea 5, quella che va dalla stazione all'ospedale. Mihai ha quarantasette anni e viene da Iași, in Romania. Vive in Italia da ventun anni.\n\n«Il mio primo lavoro qui era in un'azienda di frutta, poi ho preso la patente per l'autobus e nel 2011 ho cominciato con le linee della città» racconta. «Mi piace perché vedo tante persone ogni giorno. Alcune signore anziane mi portano anche i biscotti!»\n\nMa Mihai ha un'altra passione: la musica. Suona la fisarmonica da quando aveva otto anni; l'ha imparata da suo nonno. Da cinque anni fa parte della banda del quartiere San Pio X, che ha trenta musicisti tra i quindici e gli ottant'anni. La banda prova ogni giovedì sera nella scuola elementare e suona alle feste della città.\n\nIl prossimo concerto è sabato 20 giugno alle 21 nel parco Querini, ed è gratuito. Mihai suonerà anche una canzone rumena insieme a sua figlia Ioana, che ha sedici anni e canta.\n\n«Quando guido penso spesso alla musica» dice sorridendo. «Ma state tranquilli: guardo sempre la strada!»"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-medium-text-0007-1",
+				"stem": "La linea 5 di Mihai…",
+				"choices": [
+					"va dalla stazione al parco Querini.",
+					"passa davanti alla scuola elementare.",
+					"va dalla stazione all'ospedale."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Mihai drives \"la linea 5, quella che va dalla stazione all'ospedale\". The park is where the concert is, and the school is where the band rehearses.",
+					"de": "Mihai fährt „la linea 5, quella che va dalla stazione all'ospedale“. Im Park ist das Konzert, in der Grundschule probt die Kapelle."
+				}
+			},
+			{
+				"id": "a2-medium-text-0007-2",
+				"stem": "Prima di guidare l'autobus, Mihai…",
+				"choices": [
+					"lavorava in un'azienda di frutta.",
+					"suonava in una banda in Romania.",
+					"lavorava in un ospedale."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "He says: \"Il mio primo lavoro qui era in un'azienda di frutta\". He has played in the district band only for five years, and the hospital is the end of his line.",
+					"de": "Er sagt: „Il mio primo lavoro qui era in un'azienda di frutta“. In der Kapelle spielt er erst seit fünf Jahren, und das Krankenhaus ist die Endstation seiner Linie."
+				}
+			},
+			{
+				"id": "a2-medium-text-0007-3",
+				"stem": "Quando prova la banda?",
+				"choices": [
+					"Il sabato sera.",
+					"Il giovedì sera.",
+					"Ogni sera alle 21."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"La banda prova ogni giovedì sera nella scuola elementare.\" Saturday at 21:00 is the date of the next concert.",
+					"de": "„La banda prova ogni giovedì sera nella scuola elementare.“ Samstag um 21 Uhr ist das nächste Konzert."
+				}
+			},
+			{
+				"id": "a2-medium-text-0007-4",
+				"stem": "Al concerto del 20 giugno…",
+				"choices": [
+					"si deve pagare il biglietto.",
+					"Ioana suonerà la fisarmonica.",
+					"Mihai suonerà con sua figlia."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Mihai will play a Romanian song \"insieme a sua figlia Ioana\", who sings; she does not play. The concert \"è gratuito\".",
+					"de": "Mihai spielt ein rumänisches Lied „insieme a sua figlia Ioana“; sie singt, sie spielt nicht. Das Konzert „è gratuito“."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-medium-text-0008",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Il blog di Samira – In viaggio con poco\n\nTre giorni nelle Dolomiti (senza macchina!)\n\nCiao a tutti! A fine luglio io e mia sorella Leila abbiamo fatto la nostra prima vacanza in montagna. Abitiamo a Bergamo e non abbiamo la macchina, quindi abbiamo preso il treno fino a Bolzano e poi un autobus per la Val di Funes. Il viaggio è durato quasi cinque ore, ma il paesaggio dal finestrino era bellissimo.\n\nAbbiamo dormito in una piccola pensione di una famiglia molto gentile. La camera costava 70 euro a notte con la colazione, e la colazione era fantastica: pane fatto in casa, yogurt e marmellata di albicocche.\n\nIl secondo giorno abbiamo fatto la passeggiata più lunga: quattro ore per arrivare a un rifugio a 2.000 metri. Lì abbiamo mangiato canederli e strudel. Leila era stanchissima, io invece volevo continuare! Purtroppo il pomeriggio è arrivato un temporale e siamo tornate giù di corsa, tutte bagnate.\n\nUn consiglio per chi vuole andare: portate sempre una giacca, perché in montagna anche d'estate il tempo cambia velocemente. E chiedete la carta degli ospiti alla pensione: con quella gli autobus della valle sono gratis.\n\nL'anno prossimo vogliamo tornare, forse a settembre, quando ci sono meno turisti."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-medium-text-0008-1",
+				"stem": "Come sono arrivate in Val di Funes Samira e Leila?",
+				"choices": [
+					"In treno e poi in autobus.",
+					"In macchina da Bergamo.",
+					"In autobus da Bergamo."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "They have no car: \"abbiamo preso il treno fino a Bolzano e poi un autobus\". The bus was only the last part of the journey.",
+					"de": "Sie haben kein Auto: „abbiamo preso il treno fino a Bolzano e poi un autobus“. Der Bus war nur das letzte Stück."
+				}
+			},
+			{
+				"id": "a2-medium-text-0008-2",
+				"stem": "Quanto costava la camera nella pensione?",
+				"choices": [
+					"70 euro a notte, senza colazione.",
+					"70 euro per tre notti.",
+					"70 euro a notte, con la colazione."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"La camera costava 70 euro a notte con la colazione\": the price is per night and breakfast is included.",
+					"de": "„La camera costava 70 euro a notte con la colazione“: Der Preis gilt pro Nacht, mit Frühstück."
+				}
+			},
+			{
+				"id": "a2-medium-text-0008-3",
+				"stem": "Che cosa è successo il secondo giorno?",
+				"choices": [
+					"Nel pomeriggio è arrivato un temporale.",
+					"Samira era troppo stanca per camminare.",
+					"Le sorelle hanno dormito nel rifugio."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Il pomeriggio è arrivato un temporale\" and they hurried down. It was Leila who was very tired; Samira wanted to go on.",
+					"de": "„Il pomeriggio è arrivato un temporale“, und sie sind schnell abgestiegen. Müde war Leila; Samira wollte weitergehen."
+				}
+			},
+			{
+				"id": "a2-medium-text-0008-4",
+				"stem": "Con la carta degli ospiti…",
+				"choices": [
+					"la camera costa meno.",
+					"gli autobus della valle non si pagano.",
+					"si mangia gratis al rifugio."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "With the guest card \"gli autobus della valle sono gratis\". Nothing is said about cheaper rooms or free meals.",
+					"de": "Mit der Gästekarte „gli autobus della valle sono gratis“. Von billigeren Zimmern oder Gratisessen steht nichts im Text."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-medium-text-0009",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Il blog di Hao – La mia vita in Romagna\n\nIl mio primo mese alla reception\n\nCiao a tutti! Sono Zhou Hao, ho ventisei anni e vengo da Chengdu, in Cina. Studio turismo all'università di Bologna da due anni. Quest'estate ho trovato un lavoro alla reception del Camping Le Tamerici, un grande campeggio con tende, camper e trenta bungalow a Rimini, a cento metri dal mare.\n\nLavoro sei giorni alla settimana, dalle 14 alle 22; il mio giorno libero è il mercoledì. Devo accogliere gli ospiti, dare le chiavi, rispondere al telefono e alle e-mail. Molti clienti sono tedeschi e svizzeri, quindi parlo italiano, inglese e un po' di tedesco, che ho studiato al liceo in Cina.\n\nLa prima settimana è stata difficile. Una sera è arrivata una famiglia di sei persone, ma nel computer c'era la loro prenotazione per un'altra data! Per fortuna la mia collega Rosanna, che lavora qui da quindici anni, ha trovato due bungalow liberi.\n\nAdesso mi sento più sicuro. Il direttore è contento di me e mi ha chiesto di tornare anche l'estate prossima.\n\nNel tempo libero vado al mare la mattina presto, quando la spiaggia è ancora vuota. E ho scoperto la piadina: la mangio quasi ogni giorno!"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-medium-text-0009-1",
+				"stem": "Che cosa fa Hao a Bologna?",
+				"choices": [
+					"Lavora alla reception di un campeggio.",
+					"Studia turismo all'università.",
+					"Insegna il tedesco in un liceo."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Studio turismo all'università di Bologna.\" His campsite job is in Rimini, and he learned German at school in China.",
+					"de": "„Studio turismo all'università di Bologna.“ Sein Job auf dem Campingplatz ist in Rimini, und Deutsch hat er in China in der Schule gelernt."
+				}
+			},
+			{
+				"id": "a2-medium-text-0009-2",
+				"stem": "Quando lavora Hao?",
+				"choices": [
+					"Dalle 14 alle 22, sei giorni alla settimana.",
+					"Dalle 14 alle 22, tutti i giorni.",
+					"La mattina presto, sei giorni alla settimana."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Lavoro sei giorni alla settimana, dalle 14 alle 22\"; Wednesday is his day off. Early in the morning he goes to the beach.",
+					"de": "„Lavoro sei giorni alla settimana, dalle 14 alle 22“; mittwochs hat er frei. Früh am Morgen geht er an den Strand."
+				}
+			},
+			{
+				"id": "a2-medium-text-0009-3",
+				"stem": "Perché la prima settimana è stata difficile?",
+				"choices": [
+					"Hao non capiva i clienti tedeschi.",
+					"Una famiglia non ha trovato un bungalow.",
+					"Una prenotazione aveva la data sbagliata."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "In the computer the family's booking was \"per un'altra data\". Rosanna found two free bungalows, so the family did get a place.",
+					"de": "Im Computer war die Buchung der Familie „per un'altra data“. Rosanna hat zwei freie Bungalows gefunden, die Familie bekam also einen Platz."
+				}
+			},
+			{
+				"id": "a2-medium-text-0009-4",
+				"stem": "Che cosa ha chiesto il direttore a Hao?",
+				"choices": [
+					"Di lavorare anche la mattina.",
+					"Di tornare a lavorare lì l'estate prossima.",
+					"Di parlare solo tedesco con i clienti."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The manager is happy with him \"e mi ha chiesto di tornare anche l'estate prossima\". Nothing is said about mornings or speaking only German.",
+					"de": "Der Direktor ist zufrieden „e mi ha chiesto di tornare anche l'estate prossima“. Von Arbeit am Morgen oder nur Deutsch steht nichts im Text."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-medium-text-0010",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Centro culturale La Lanterna – Ferrara\nCorso di fotografia per principianti: notizie di ottobre\n\nCari partecipanti,\nbenvenuti! Il corso comincia giovedì 8 ottobre e finisce a metà dicembre. Ci vediamo ogni giovedì dalle 19 alle 21 nell'aula 4, al primo piano. L'insegnante è Valerio Mancini, che fa il fotografo da vent'anni e lavora anche per alcune riviste di viaggi.\n\nNon serve una macchina fotografica cara: per le prime lezioni va benissimo anche il telefono. Da novembre, però, parleremo di obiettivi e di luce, e allora sarà meglio avere una macchina vera. Il centro ne presta tre a chi non ne ha una: chiedete a Valerio.\n\nIl prezzo del corso è di 120 euro, da pagare in segreteria entro la seconda lezione. Per gli studenti universitari c'è uno sconto del 20%.\n\nOgni mese faremo anche un'uscita insieme il sabato mattina. La prima è sabato 24 ottobre: andremo a fotografare il mercato di piazza Travaglio. Ci incontriamo alle 8.30 davanti al centro. Se piove, restiamo in aula e guardiamo insieme le vostre foto.\n\nA dicembre le foto migliori saranno in una piccola mostra nella sala d'ingresso del centro.\n\nA giovedì!\nElisa Corradi, segreteria"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-medium-text-0010-1",
+				"stem": "Chi è Valerio Mancini?",
+				"choices": [
+					"Un impiegato della segreteria del centro.",
+					"Un partecipante che presta la sua macchina.",
+					"Un fotografo che insegna nel corso."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"L'insegnante è Valerio Mancini, che fa il fotografo da vent'anni.\" The secretary is Elisa Corradi, and it is the centre that lends cameras.",
+					"de": "„L'insegnante è Valerio Mancini, che fa il fotografo da vent'anni.“ Im Sekretariat ist Elisa Corradi, und die Kameras verleiht das Zentrum."
+				}
+			},
+			{
+				"id": "a2-medium-text-0010-2",
+				"stem": "Per le prime lezioni i partecipanti…",
+				"choices": [
+					"devono avere una macchina fotografica cara.",
+					"possono usare il telefono.",
+					"devono comprare un obiettivo."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Per le prime lezioni va benissimo anche il telefono\"; an expensive camera is not needed (\"non serve\").",
+					"de": "„Per le prime lezioni va benissimo anche il telefono“; eine teure Kamera braucht man nicht („non serve“)."
+				}
+			},
+			{
+				"id": "a2-medium-text-0010-3",
+				"stem": "Uno studente universitario paga il corso…",
+				"choices": [
+					"meno di 120 euro.",
+					"120 euro, come tutti gli altri.",
+					"il 20% in più degli altri."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "University students get \"uno sconto del 20%\", so they pay less than the normal price of 120 euros.",
+					"de": "Studierende bekommen „uno sconto del 20%“, sie zahlen also weniger als den normalen Preis von 120 Euro."
+				}
+			},
+			{
+				"id": "a2-medium-text-0010-4",
+				"stem": "Se sabato 24 ottobre piove, il gruppo…",
+				"choices": [
+					"va al mercato più tardi.",
+					"fa l'uscita il sabato dopo.",
+					"guarda le foto in aula."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Se piove, restiamo in aula e guardiamo insieme le vostre foto.\" The outing is not moved to another time or day.",
+					"de": "„Se piove, restiamo in aula e guardiamo insieme le vostre foto.“ Der Ausflug wird nicht auf später oder einen anderen Tag verschoben."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-medium-text-0011",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Comune di Cremona – Ufficio anagrafe\nCarta d'identità: novità dal 1° giugno\n\nGentili cittadini,\ndal 1° giugno 2026 per fare una nuova carta d'identità bisogna sempre prendere un appuntamento. Senza appuntamento l'ufficio non può più aiutarvi, anche se la vostra vecchia carta non è più valida.\n\nPotete prenotare in due modi: sul sito del Comune, a tutte le ore, oppure per telefono al numero 0372 555 018, dal lunedì al venerdì dalle 9 alle 12.\n\nIl giorno dell'appuntamento dovete portare la vecchia carta d'identità, una fotografia recente e la tessera sanitaria. Il pagamento, di 22 euro, si fa all'ufficio solo con il bancomat o con la carta di credito: non si può pagare in contanti.\n\nLa nuova carta non si riceve subito: arriva a casa per posta in circa sei giorni. Se preferite, potete anche ritirarla all'ufficio: ditelo durante l'appuntamento.\n\nPer chi parte per un viaggio e ha bisogno della carta in pochi giorni, il giovedì mattina ci sono alcuni appuntamenti urgenti. In questo caso dovete mostrare il biglietto del viaggio.\n\nL'ufficio si trova in via Aselli 13, al piano terra, ed è chiuso il sabato.\n\nGrazie per la collaborazione."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-medium-text-0011-1",
+				"stem": "Dal 1° giugno, per una nuova carta d'identità…",
+				"choices": [
+					"serve sempre un appuntamento.",
+					"si può andare all'ufficio senza appuntamento.",
+					"bisogna andare all'ufficio il giovedì."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Bisogna sempre prendere un appuntamento\": without one the office cannot help. Thursday is only for urgent cases.",
+					"de": "„Bisogna sempre prendere un appuntamento“: Ohne Termin hilft das Amt nicht. Der Donnerstag ist nur für dringende Fälle."
+				}
+			},
+			{
+				"id": "a2-medium-text-0011-2",
+				"stem": "Come si paga la carta d'identità?",
+				"choices": [
+					"In contanti all'ufficio.",
+					"Con il bancomat o la carta di credito.",
+					"Sul sito del Comune."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The payment \"si fa all'ufficio solo con il bancomat o con la carta di credito\"; cash is not accepted, and the website is only for booking.",
+					"de": "Man zahlt „all'ufficio solo con il bancomat o con la carta di credito“; Bargeld geht nicht, und die Webseite ist nur für die Buchung."
+				}
+			},
+			{
+				"id": "a2-medium-text-0011-3",
+				"stem": "Di solito la nuova carta…",
+				"choices": [
+					"arriva per posta dopo circa sei giorni.",
+					"si riceve subito all'ufficio.",
+					"arriva il giovedì mattina."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"La nuova carta non si riceve subito: arriva a casa per posta in circa sei giorni.\" Thursday morning is for urgent appointments.",
+					"de": "„La nuova carta non si riceve subito: arriva a casa per posta in circa sei giorni.“ Donnerstagvormittag gibt es dringende Termine."
+				}
+			},
+			{
+				"id": "a2-medium-text-0011-4",
+				"stem": "Chi parte per un viaggio tra pochi giorni…",
+				"choices": [
+					"può andare all'ufficio il sabato.",
+					"può avere un appuntamento urgente il giovedì.",
+					"può telefonare anche dopo le 12."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "For travellers \"il giovedì mattina ci sono alcuni appuntamenti urgenti\" (show the ticket). The office is closed on Saturday, and the phone line works only until 12.",
+					"de": "Für Reisende „il giovedì mattina ci sono alcuni appuntamenti urgenti“ (mit Fahrkarte). Samstags ist das Amt zu, und telefonisch geht es nur bis 12 Uhr."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-medium-text-0012",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Associazione Ripariamo Insieme – Torino\nLettera ai soci, marzo 2026\n\nCari amici,\ndopo la pausa dell'inverno torna il nostro \"Caffè delle riparazioni\"! Quest'anno abbiamo più spazio, perché il Comune ci ha dato due stanze nella vecchia scuola di via Chiesa della Salute. Adesso abbiamo otto tavoli di lavoro, tre in più dell'anno scorso.\n\nEcco come funziona: ogni secondo sabato del mese, dalle 9.30 alle 13, chi ha una cosa rotta (una lampada, una radio, una sedia, un vestito) la porta da noi e la ripara insieme a un volontario. Non ripariamo telefoni e computer, perché servono pezzi speciali.\n\nIl primo incontro è sabato 14 marzo. A mezzogiorno Xu Ming offre a tutti un tè caldo e i biscotti fatti da lei.\n\nSabato 18 aprile, invece, facciamo uno scambio nel cortile: ognuno porta le cose che non usa più (libri, giochi, piatti) e le scambia con gli altri. Non si vendono, si regalano.\n\nUna regola nuova: ogni persona può portare al massimo due oggetti per volta, così c'è tempo per tutti.\n\nLa quota annuale resta di 15 euro. Chi non l'ha ancora pagata può darla a Renato Gallo durante l'incontro del 14 marzo.\n\nBuon lavoro a tutti!\nIl consiglio dell'associazione"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-medium-text-0012-1",
+				"stem": "Perché quest'anno l'associazione ha più spazio?",
+				"choices": [
+					"Alcuni volontari hanno lasciato l'associazione.",
+					"Il Comune le ha dato due stanze in una vecchia scuola.",
+					"L'associazione ha comprato una vecchia scuola."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "There is more space \"perché il Comune ci ha dato due stanze nella vecchia scuola\". The association did not buy the school.",
+					"de": "Es gibt mehr Platz, „perché il Comune ci ha dato due stanze nella vecchia scuola“. Gekauft hat der Verein die Schule nicht."
+				}
+			},
+			{
+				"id": "a2-medium-text-0012-2",
+				"stem": "Che cosa succede a mezzogiorno del 14 marzo?",
+				"choices": [
+					"I soci si scambiano le cose che non usano.",
+					"I volontari cominciano a riparare le lampade.",
+					"Xu Ming offre a tutti un tè con i biscotti."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"A mezzogiorno Xu Ming offre a tutti un tè caldo e i biscotti.\" The repairs start at 9:30, and the swap is on 18 April.",
+					"de": "„A mezzogiorno Xu Ming offre a tutti un tè caldo e i biscotti.“ Die Reparaturen beginnen um 9.30 Uhr, und der Tausch ist am 18. April."
+				}
+			},
+			{
+				"id": "a2-medium-text-0012-3",
+				"stem": "Allo scambio del 18 aprile le cose…",
+				"choices": [
+					"si vendono.",
+					"si regalano.",
+					"si comprano."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The text says clearly: \"Non si vendono, si regalano.\" The things are given away, not sold or bought.",
+					"de": "Im Text steht klar: „Non si vendono, si regalano.“ Die Sachen werden verschenkt, nicht verkauft oder gekauft."
+				}
+			},
+			{
+				"id": "a2-medium-text-0012-4",
+				"stem": "Con la nuova regola, ogni persona può portare…",
+				"choices": [
+					"solo lampade e radio.",
+					"al massimo due oggetti per volta.",
+					"anche il suo telefono rotto."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The new rule: \"ogni persona può portare al massimo due oggetti per volta\". Lamps and radios are only examples, and phones are not repaired.",
+					"de": "Die neue Regel: „ogni persona può portare al massimo due oggetti per volta“. Lampen und Radios sind nur Beispiele, und Handys werden nicht repariert."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-medium-text-0013",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Compagnia teatrale Il Sipario Verde – Asti\nNotizie per i soci, gennaio 2026\n\nCari amici,\nbuon anno a tutti! Il 2025 è stato un anno bellissimo: abbiamo fatto undici spettacoli e più di mille persone sono venute a vederci.\n\nAdesso cominciamo a preparare il nuovo spettacolo, una commedia di Carlo Goldoni. Il regista sarà di nuovo Fabrizio Ricci. Le prove cominciano lunedì 19 gennaio e si fanno ogni lunedì e giovedì, dalle 20.30 alle 23, nel piccolo teatro di via Roero. La prima dello spettacolo sarà sabato 9 maggio al Teatro Comunale.\n\nChi vuole recitare deve venire alla prima prova: Fabrizio sceglierà gli attori quella sera. Ma non preoccupatevi, c'è lavoro per tutti! Ci servono anche persone per i costumi, le luci e la musica.\n\nUna bella notizia: la nostra socia Florina Dumitru, che fa la parrucchiera, pettinerà e truccherà gli attori prima di ogni spettacolo. Grazie, Florina!\n\nPer i costumi cerchiamo vecchi vestiti: giacche, gonne lunghe, cappelli e scarpe. Se ne avete a casa, portateli alle prove. Ve li restituiremo dopo lo spettacolo.\n\nInfine, la cena dei soci: venerdì 30 gennaio alle 20 alla trattoria Il Grappolo. Costa 25 euro; prenotate entro il 25 gennaio con un messaggio a Giulia Ferrero.\n\nA presto!\nIl direttivo"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-medium-text-0013-1",
+				"stem": "Nel 2025 la compagnia…",
+				"choices": [
+					"ha avuto mille soci.",
+					"ha cambiato regista.",
+					"ha fatto undici spettacoli."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Abbiamo fatto undici spettacoli\"; more than a thousand people came to watch, they were not members. The director is Fabrizio Ricci \"di nuovo\" (again).",
+					"de": "„Abbiamo fatto undici spettacoli“; über tausend Leute kamen als Zuschauer, nicht als Mitglieder. Regisseur ist „di nuovo“ (wieder) Fabrizio Ricci."
+				}
+			},
+			{
+				"id": "a2-medium-text-0013-2",
+				"stem": "Quando sceglie gli attori Fabrizio?",
+				"choices": [
+					"Alla cena dei soci, il 30 gennaio.",
+					"Alla prima prova, il 19 gennaio.",
+					"Al Teatro Comunale, il 9 maggio."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Actors must come to the first rehearsal: \"Fabrizio sceglierà gli attori quella sera\", and rehearsals begin on 19 January. 9 May is the premiere.",
+					"de": "Wer spielen will, kommt zur ersten Probe: „Fabrizio sceglierà gli attori quella sera“, und die Proben beginnen am 19. Januar. Der 9. Mai ist die Premiere."
+				}
+			},
+			{
+				"id": "a2-medium-text-0013-3",
+				"stem": "Che cosa farà Florina Dumitru?",
+				"choices": [
+					"Cucirà i costumi per lo spettacolo.",
+					"Preparerà le luci e la musica.",
+					"Pettinerà e truccherà gli attori."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Florina is a hairdresser and \"pettinerà e truccherà gli attori\" before each show. Costumes, lights and music are jobs for other helpers.",
+					"de": "Florina ist Friseurin und „pettinerà e truccherà gli attori“ vor jeder Vorstellung. Kostüme, Licht und Musik machen andere Helfer."
+				}
+			},
+			{
+				"id": "a2-medium-text-0013-4",
+				"stem": "Per la cena dei soci bisogna…",
+				"choices": [
+					"portare vecchi vestiti alla trattoria.",
+					"prenotare entro il 25 gennaio.",
+					"pagare 25 euro alla prima prova."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "For the dinner \"prenotate entro il 25 gennaio con un messaggio a Giulia Ferrero\". The old clothes are brought to rehearsals, and nothing is said about paying at the rehearsal.",
+					"de": "Für das Essen gilt: „prenotate entro il 25 gennaio con un messaggio a Giulia Ferrero“. Alte Kleider bringt man zu den Proben, und vom Bezahlen bei der Probe steht nichts da."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-medium-text-0014",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Residenza universitaria Il Ticino – Pavia\nInformazioni per i nuovi studenti\n\nCare studentesse e cari studenti,\nbenvenuti nella nostra residenza! Ecco alcune informazioni utili per i primi giorni.\n\nLe camere sono singole o doppie e ognuna ha il suo bagno. La cucina invece è in comune: ce n'è una per ogni piano. Nel frigorifero ognuno ha il suo posto, con il numero della camera. Dopo aver cucinato, lavate subito pentole e piatti, per favore.\n\nIl wi-fi è gratuito. La password è scritta sul foglio che trovate sulla scrivania. Se la connessione non funziona, scrivete un'e-mail a Bogdan, il tecnico, che è in residenza dal lunedì al venerdì, dalle 9 alle 13.\n\nLa lavanderia è al piano terra. Le lavatrici funzionano con una tessera che potete caricare alla reception: ogni lavaggio costa 3 euro, l'asciugatrice 2 euro.\n\nGli amici che vi vengono a trovare sono benvenuti, ma devono lasciare un documento alla reception e uscire entro le 23. Non possono dormire nella residenza.\n\nOgni primo mercoledì del mese c'è una cena internazionale nella sala comune: ognuno cucina un piatto del suo paese. La prima è mercoledì 7 ottobre.\n\nPer qualsiasi problema la reception è aperta 24 ore su 24.\n\nBuon anno di studio!\nLa direzione"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-medium-text-0014-1",
+				"stem": "Nella residenza ogni camera…",
+				"choices": [
+					"ha un bagno.",
+					"ha una cucina.",
+					"ha un frigorifero."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Each room \"ha il suo bagno\"; the kitchen is shared (\"in comune\"), one per floor, and so is the fridge.",
+					"de": "Jedes Zimmer „ha il suo bagno“; die Küche ist gemeinsam („in comune“), eine pro Stockwerk, ebenso der Kühlschrank."
+				}
+			},
+			{
+				"id": "a2-medium-text-0014-2",
+				"stem": "Se il wi-fi non funziona, gli studenti…",
+				"choices": [
+					"chiedono una nuova password alla reception.",
+					"chiamano Bogdan il sabato.",
+					"scrivono un'e-mail al tecnico."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Se la connessione non funziona, scrivete un'e-mail a Bogdan, il tecnico.\" Bogdan is there only from Monday to Friday.",
+					"de": "„Se la connessione non funziona, scrivete un'e-mail a Bogdan, il tecnico.“ Bogdan ist nur von Montag bis Freitag da."
+				}
+			},
+			{
+				"id": "a2-medium-text-0014-3",
+				"stem": "Quanto costa lavare e poi asciugare i vestiti una volta?",
+				"choices": [
+					"3 euro.",
+					"5 euro.",
+					"2 euro."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "A wash \"costa 3 euro\" and the dryer \"2 euro\", so both together cost 5 euros.",
+					"de": "Eine Wäsche „costa 3 euro“ und der Trockner „2 euro“, zusammen also 5 Euro."
+				}
+			},
+			{
+				"id": "a2-medium-text-0014-4",
+				"stem": "Gli amici che vengono a trovare gli studenti…",
+				"choices": [
+					"possono dormire nella residenza una notte.",
+					"non possono entrare nella residenza.",
+					"devono andare via entro le 23."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Visitors are welcome but must \"uscire entro le 23\" and \"non possono dormire nella residenza\".",
+					"de": "Besuch ist willkommen, muss aber „uscire entro le 23“ und „non possono dormire nella residenza“."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-medium-text-0015",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Pastificio La Spiga d'Oro – Gragnano\nA tutti i dipendenti\n\nCare colleghe e cari colleghi,\nquest'anno il nostro pastificio compie cinquant'anni e vogliamo festeggiare con voi e con le vostre famiglie. Per questo domenica 4 ottobre facciamo una giornata di porte aperte, dalle 10 alle 18.\n\nMariti, mogli, figli e nonni potranno vedere dove lavorate ogni giorno. Ogni ora, dalle 10.30, c'è una visita guidata della produzione, che dura quaranta minuti. Per sicurezza i bambini sotto i sei anni non possono entrare nella zona delle macchine, ma per loro ci sarà un laboratorio nel cortile: impareranno a fare le tagliatelle con la farina e le uova.\n\nA pranzo, nella mensa, i nostri cuochi preparano tre primi diversi con la nostra pasta. Il pranzo è offerto dall'azienda, ma dobbiamo sapere quante persone vengono: scrivete il numero dei vostri familiari sul foglio vicino all'entrata entro venerdì 25 settembre.\n\nOgni famiglia riceverà in regalo una borsa con cinque pacchi di pasta.\n\nIl parcheggio della fabbrica è piccolo, quindi chi può viene in treno: la stazione è a dieci minuti a piedi. I colleghi che lavorano quel giorno avranno un giorno di riposo in più a ottobre.\n\nVi aspettiamo!\nAntonio Cuomo, direttore"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-medium-text-0015-1",
+				"stem": "Perché il pastificio fa una giornata di porte aperte?",
+				"choices": [
+					"Perché ha aperto una nuova mensa.",
+					"Perché cerca nuovi colleghi.",
+					"Perché compie cinquant'anni."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Quest'anno il nostro pastificio compie cinquant'anni e vogliamo festeggiare\": the open day celebrates the 50th anniversary.",
+					"de": "„Quest'anno il nostro pastificio compie cinquant'anni e vogliamo festeggiare“: Der Tag der offenen Tür feiert das 50-jährige Bestehen."
+				}
+			},
+			{
+				"id": "a2-medium-text-0015-2",
+				"stem": "Un bambino di quattro anni…",
+				"choices": [
+					"può fare la pasta nel cortile.",
+					"può fare la visita della produzione.",
+					"deve restare tutto il giorno in mensa."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Children under six may not enter the machine area, but \"per loro ci sarà un laboratorio nel cortile\" where they make tagliatelle.",
+					"de": "Kinder unter sechs dürfen nicht zu den Maschinen, aber „per loro ci sarà un laboratorio nel cortile“, wo sie Tagliatelle machen."
+				}
+			},
+			{
+				"id": "a2-medium-text-0015-3",
+				"stem": "Che cosa devono fare i dipendenti entro il 25 settembre?",
+				"choices": [
+					"Pagare il pranzo per la famiglia.",
+					"Scrivere quanti familiari vengono.",
+					"Prenotare la visita guidata."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The lunch is free, but \"scrivete il numero dei vostri familiari sul foglio … entro venerdì 25 settembre\". Tours run every hour without booking.",
+					"de": "Das Mittagessen ist gratis, aber „scrivete il numero dei vostri familiari sul foglio … entro venerdì 25 settembre“. Führungen gibt es stündlich ohne Anmeldung."
+				}
+			},
+			{
+				"id": "a2-medium-text-0015-4",
+				"stem": "Chi lavora domenica 4 ottobre…",
+				"choices": [
+					"avrà un giorno libero in più.",
+					"riceverà più pacchi di pasta.",
+					"potrà usare il parcheggio della fabbrica."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Those who work that day \"avranno un giorno di riposo in più a ottobre\". Every family gets the same five packets of pasta.",
+					"de": "Wer an dem Tag arbeitet, bekommt einen Ruhetag mehr: „avranno un giorno di riposo in più a ottobre“. Jede Familie bekommt dieselben fünf Packungen Nudeln."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-medium-text-0016",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Associazione Mani Aperte – Reggio Calabria\nNotizie di novembre\n\nCari volontari,\ngrazie a tutti per l'aiuto di quest'anno! Ogni settimana prepariamo pacchi di cibo per circa 120 famiglie del quartiere, e senza di voi non sarebbe possibile.\n\nSabato 28 novembre c'è la grande raccolta di cibo nei supermercati della città. Quel giorno i volontari stanno all'entrata di sei supermercati e chiedono ai clienti di comprare qualcosa in più per le famiglie: pasta, riso, olio, tonno in scatola, latte a lunga conservazione, biscotti. Non raccogliamo cibo fresco, come la carne o la frutta, perché va mangiato subito.\n\nAbbiamo bisogno di almeno sessanta volontari. I turni sono di tre ore: dalle 9 alle 12, dalle 12 alle 15 e dalle 15 alle 18. Per scegliere il vostro turno scrivete a Concetta Morabito entro il 20 novembre. Anche gli studenti delle superiori possono partecipare, ma solo insieme a un adulto.\n\nOgni volontario riceve una maglietta arancione con il nome dell'associazione. Potete ritirarla nella nostra sede di via Marina 41 il giovedì prima della raccolta, dalle 17 alle 19.\n\nLa sera, dopo la raccolta, portiamo tutto in sede e contiamo i pacchi insieme. Chi vuole può restare per una pizza: la offre il ristorante Lo Stretto, nostro amico da sempre.\n\nGrazie di cuore!\nIl gruppo organizzatore"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-medium-text-0016-1",
+				"stem": "Ogni settimana l'associazione…",
+				"choices": [
+					"cerca sessanta nuovi volontari.",
+					"raccoglie cibo in sei supermercati.",
+					"prepara pacchi di cibo per circa 120 famiglie."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Ogni settimana prepariamo pacchi di cibo per circa 120 famiglie.\" The sixty volunteers and the six supermarkets are for the one collection day.",
+					"de": "„Ogni settimana prepariamo pacchi di cibo per circa 120 famiglie.“ Die sechzig Helfer und sechs Supermärkte gelten nur für den Sammeltag."
+				}
+			},
+			{
+				"id": "a2-medium-text-0016-2",
+				"stem": "Quale cibo non si raccoglie il 28 novembre?",
+				"choices": [
+					"Il riso.",
+					"La frutta.",
+					"Il latte."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Non raccogliamo cibo fresco, come la carne o la frutta.\" Rice and long-life milk are on the list of things to collect.",
+					"de": "„Non raccogliamo cibo fresco, come la carne o la frutta.“ Reis und H-Milch stehen auf der Liste der gesammelten Dinge."
+				}
+			},
+			{
+				"id": "a2-medium-text-0016-3",
+				"stem": "Uno studente delle superiori può fare il volontario…",
+				"choices": [
+					"solo insieme a un adulto.",
+					"solo nel turno della mattina.",
+					"solo dopo le 15."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Secondary-school students can take part \"ma solo insieme a un adulto\". Nothing limits them to one shift.",
+					"de": "Oberstufenschüler dürfen mitmachen, „ma solo insieme a un adulto“. Auf eine Schicht sind sie nicht beschränkt."
+				}
+			},
+			{
+				"id": "a2-medium-text-0016-4",
+				"stem": "Quando si può ritirare la maglietta arancione?",
+				"choices": [
+					"Giovedì 26 novembre, in sede.",
+					"Sabato 28 novembre, al supermercato.",
+					"Entro il 20 novembre, da Concetta."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The T-shirt is collected at the office \"il giovedì prima della raccolta\", that is Thursday 26 November. 20 November is the deadline for choosing a shift.",
+					"de": "Das T-Shirt holt man im Büro ab, „il giovedì prima della raccolta“, also am Donnerstag, dem 26. November. Der 20. November ist die Frist für die Schichtwahl."
+				}
+			}
+		]
+	}
+]

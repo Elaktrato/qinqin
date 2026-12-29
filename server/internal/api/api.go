@@ -70,6 +70,8 @@ type server struct {
 	// inactivityEvery: the inactive account policy's run (#341, WithInactivity).
 	inactivityEvery    time.Duration
 	healthRefreshEvery time.Duration // the slow health checks' background refresh (0: none)
+	// warmCourses: fill every course once in the background at start (WithCourseWarmUp).
+	warmCourses bool
 
 	forwardedOnce sync.Once       // logs the first honoured X-Forwarded-For
 	untrustedOnce sync.Once       // logs the first ignored one from a private peer while none is trusted
@@ -193,6 +195,10 @@ func WithBackgroundGroup(jobs *Jobs) Option { return func(s *server) { s.bgGroup
 func WithInactivity(every time.Duration) Option {
 	return func(s *server) { s.inactivityEvery = every }
 }
+
+// WithCourseWarmUp fills every installed course once in the background when the server starts (with
+// WithStageSweeper's context), so the first Home after a start shows its course at once.
+func WithCourseWarmUp() Option { return func(s *server) { s.warmCourses = true } }
 
 // WithHealthRefresh refreshes the kept findings of the slow health checks
 // (handlers_admin_health.go) in the background, looking every `every` (with
@@ -335,6 +341,9 @@ func newServer(sqlDB *sql.DB, dataDir string, srcs []sources.Source, opts ...Opt
 	if s.sweepCtx != nil {
 		s.goBackground(s.drainSearchIndex)
 		s.adminArea.settleRunningUpdate() // #380: an update still under way at this start
+	}
+	if s.sweepCtx != nil && s.warmCourses {
+		s.goBackground(func() { s.studyArea.courses.Warm(s.bg, sqlDB) })
 	}
 	if s.sweepCtx != nil && s.healthRefreshEvery > 0 {
 		s.goBackground(s.adminArea.runHealthRefresh)

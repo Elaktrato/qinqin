@@ -328,6 +328,7 @@
 	"reader.groupHighlights.title": "小組螢光標記",
 	"reader.highlights.added": "已新增螢光標記：{text}",
 	"reader.highlights.bar": "為選取的內容加上螢光標記",
+	"reader.highlights.caption": "標記",
 	"reader.highlights.clamp": "螢光標記只能在一個段落內：只使用所選內容的第一段。",
 	"reader.highlights.color.blue": "藍色",
 	"reader.highlights.color.green": "綠色",

@@ -338,6 +338,7 @@
 	"reader.groupHighlights.title": "Group highlights",
 	"reader.highlights.added": "Highlight added: {text}",
 	"reader.highlights.bar": "Highlight the selection",
+	"reader.highlights.caption": "Highlight",
 	"reader.highlights.clamp": "A highlight stays within one paragraph: only the first paragraph of your selection is used.",
 	"reader.highlights.color.blue": "Blue",
 	"reader.highlights.color.green": "Green",

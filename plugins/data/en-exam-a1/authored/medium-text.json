@@ -1,0 +1,1186 @@
+[
+	{
+		"id": "a1-medium-text-0001",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Swansea Singers – News for September\n\nDear members,\n\nWelcome back after the summer holiday! Our new season begins on Tuesday 8 September. This year we meet in a new place: the hall of Hafod Primary School on King Street. We practise every Tuesday from 7 pm to 9 pm. Please come at quarter to seven, because we always start on time.\n\nOur old teacher, Gareth Lloyd, works in Cardiff now, so we have a new teacher. Her name is Meera Nair. She sings and plays the piano.\n\nIn December we sing at the Christmas market in the city centre. We need more men's voices, so please bring your friends, brothers and husbands!\n\nThe price for the year is £60. You can pay in cash or online before 30 September.\n\nSee you soon!\nRhian Evans, Secretary"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-medium-text-0001-1",
+				"stem": "When does the new season begin?",
+				"choices": [
+					"On 30 September.",
+					"On 8 September.",
+					"In December."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The newsletter says: “Our new season begins on Tuesday 8 September.” 30 September is the last day to pay.",
+					"de": "Im Text steht: „Our new season begins on Tuesday 8 September.“ Der 30. September ist der letzte Tag zum Bezahlen.",
+					"hr": "U tekstu piše: „Our new season begins on Tuesday 8 September.“ 30. rujna posljednji je dan za plaćanje."
+				}
+			},
+			{
+				"id": "a1-medium-text-0001-2",
+				"stem": "Where do the Swansea Singers meet this year?",
+				"choices": [
+					"At the Christmas market.",
+					"In Cardiff.",
+					"In a school hall."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“This year we meet in a new place: the hall of Hafod Primary School.” They sing at the Christmas market only in December.",
+					"de": "„This year we meet in a new place: the hall of Hafod Primary School.“ Auf dem Weihnachtsmarkt singen sie nur im Dezember.",
+					"hr": "„This year we meet in a new place: the hall of Hafod Primary School.“ Na božićnom sajmu pjevaju samo u prosincu."
+				}
+			},
+			{
+				"id": "a1-medium-text-0001-3",
+				"stem": "Who is Meera Nair?",
+				"choices": [
+					"The new teacher.",
+					"The secretary.",
+					"The old teacher."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“We have a new teacher. Her name is Meera Nair.” The old teacher is Gareth Lloyd, and the secretary is Rhian Evans.",
+					"de": "„We have a new teacher. Her name is Meera Nair.“ Der alte Lehrer ist Gareth Lloyd, die Sekretärin ist Rhian Evans.",
+					"hr": "„We have a new teacher. Her name is Meera Nair.“ Stari učitelj je Gareth Lloyd, a tajnica je Rhian Evans."
+				}
+			},
+			{
+				"id": "a1-medium-text-0001-4",
+				"stem": "The Swansea Singers need more …",
+				"choices": [
+					"teachers.",
+					"men.",
+					"pianos."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“We need more men's voices, so please bring your friends, brothers and husbands!”",
+					"de": "„We need more men's voices“: Die Swansea Singers brauchen mehr Männer.",
+					"hr": "„We need more men's voices“: Swansea Singersima treba više muškaraca."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-medium-text-0002",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Oakfield Primary School, Leeds\n\nDear parents of Year 3,\n\nOur sports day is on Friday 12 June. It starts at 10 am and finishes at 2.30 pm. It is in the big park behind the school, not on the school field, because the field is too small for all the classes.\n\nPlease give your child a hat, a bottle of water and sun cream. The children need their sports clothes and trainers. They can wear them to school on that day.\n\nLunch is a picnic in the park. The school kitchen makes sandwiches and fruit for every child, so please don't send a lunch box.\n\nParents are welcome! You can watch the races from 1 pm. There is tea and cake for £1.50, and the money is for new books for the school library.\n\nIf it rains, sports day is on Monday 15 June.\n\nThank you,\nMrs Helen Brooks, Year 3 teacher"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-medium-text-0002-1",
+				"stem": "Where is the sports day?",
+				"choices": [
+					"On the school field with all classes.",
+					"In the school library.",
+					"In the park behind the school."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The letter says: “It is in the big park behind the school, not on the school field.” The field is too small.",
+					"de": "Im Brief steht: „It is in the big park behind the school, not on the school field.“ Der Sportplatz ist zu klein.",
+					"hr": "U pismu piše: „It is in the big park behind the school, not on the school field.“ Igralište je premalo."
+				}
+			},
+			{
+				"id": "a1-medium-text-0002-2",
+				"stem": "Who makes the children's lunch?",
+				"choices": [
+					"The school kitchen.",
+					"The parents of the children.",
+					"Mrs Brooks."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“The school kitchen makes sandwiches and fruit for every child, so please don't send a lunch box.”",
+					"de": "„The school kitchen makes sandwiches and fruit for every child“: Die Eltern geben kein Essen mit.",
+					"hr": "„The school kitchen makes sandwiches and fruit for every child“: roditelji ne šalju hranu."
+				}
+			},
+			{
+				"id": "a1-medium-text-0002-3",
+				"stem": "Parents can watch the races …",
+				"choices": [
+					"from 10 am.",
+					"from 1 pm.",
+					"from 2.30 pm."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“You can watch the races from 1 pm.” Sports day starts at 10 am and finishes at 2.30 pm.",
+					"de": "„You can watch the races from 1 pm.“ Um 10 Uhr beginnt der Sporttag, um 14.30 Uhr endet er.",
+					"hr": "„You can watch the races from 1 pm.“ Sportski dan počinje u 10 sati, a završava u 14.30."
+				}
+			},
+			{
+				"id": "a1-medium-text-0002-4",
+				"stem": "The money for the tea and cake is for …",
+				"choices": [
+					"new sports clothes.",
+					"the school kitchen.",
+					"books for the library."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“There is tea and cake for £1.50, and the money is for new books for the school library.”",
+					"de": "„The money is for new books for the school library“: Das Geld ist für Bücher.",
+					"hr": "„The money is for new books for the school library“: novac je za knjige."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-medium-text-0003",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "To everyone in the flats at 14 Hill Street, Glasgow\n\nFrom Monday 2 March, there are new bins behind the building. The blue bin is for paper and boxes. The green bin is for glass bottles. The black bin is for all other rubbish. Please don't put bags next to the bins, because cats and birds open them.\n\nOn Thursday evening, Mr Ali from flat 3 puts the bins out on the street, and the city takes them away on Friday morning. Please take your bags down before Thursday at 6 pm.\n\nThere is one more thing. On Monday 20 and Tuesday 21 April, there are painters in the building. They are painting the walls of the stairs, so on those two days please use the lift.\n\nIf you have any questions, call me on 0141 496 0723.\n\nBest wishes,\nFiona Campbell"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-medium-text-0003-1",
+				"stem": "What goes in the green bin?",
+				"choices": [
+					"Paper and boxes.",
+					"Glass bottles.",
+					"All other rubbish."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The letter says: “The green bin is for glass bottles.” Paper goes in the blue bin.",
+					"de": "Im Brief steht: „The green bin is for glass bottles.“ Papier kommt in die blaue Tonne.",
+					"hr": "U pismu piše: „The green bin is for glass bottles.“ Papir ide u plavu kantu."
+				}
+			},
+			{
+				"id": "a1-medium-text-0003-2",
+				"stem": "When does the city take the bins away?",
+				"choices": [
+					"On Friday morning.",
+					"On Thursday evening.",
+					"On Monday morning."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“The city takes them away on Friday morning.” On Thursday evening Mr Ali only puts them out on the street.",
+					"de": "„The city takes them away on Friday morning.“ Am Donnerstagabend stellt Mr Ali sie nur an die Straße.",
+					"hr": "„The city takes them away on Friday morning.“ U četvrtak navečer gospodin Ali ih samo iznosi na ulicu."
+				}
+			},
+			{
+				"id": "a1-medium-text-0003-3",
+				"stem": "Who is Mr Ali?",
+				"choices": [
+					"One of the painters.",
+					"The writer of the letter.",
+					"A man from one of the flats."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“Mr Ali from flat 3 puts the bins out on the street.” Fiona Campbell writes the letter.",
+					"de": "„Mr Ali from flat 3“: Er wohnt im Haus. Den Brief schreibt Fiona Campbell.",
+					"hr": "„Mr Ali from flat 3“: on živi u zgradi. Pismo piše Fiona Campbell."
+				}
+			},
+			{
+				"id": "a1-medium-text-0003-4",
+				"stem": "On 20 and 21 April, people should …",
+				"choices": [
+					"use the lift.",
+					"take the bins out.",
+					"call Fiona Campbell."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“On those two days please use the lift”, because painters are working on the stairs.",
+					"de": "„On those two days please use the lift“, weil im Treppenhaus Maler arbeiten.",
+					"hr": "„On those two days please use the lift“, jer na stubištu rade ličioci."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-medium-text-0004",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Dear colleagues,\n\nGood news: our new café opens on Monday 11 May! It is on the second floor, next to the meeting rooms. The old café on the ground floor closes on Friday 8 May.\n\nThe café is open from 7.30 am to 3 pm, Monday to Friday. In the morning there is breakfast: eggs, toast, fruit and coffee. Breakfast costs £3. Lunch is from 12 to 2 pm. Every day there is soup, two hot meals and a salad. One of the hot meals is always without meat.\n\nA hot meal costs £4, and soup costs £2. You can't pay in cash. Please pay with your bank card or your mobile.\n\nOn the first day, coffee is free for everyone!\n\nOur new cook is Marek Kowalski. He cooked in a big hotel in Birmingham for ten years. He makes very good pizza.\n\nBest wishes,\nSarah Patel, Office Manager"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-medium-text-0004-1",
+				"stem": "Where is the new café?",
+				"choices": [
+					"On the ground floor.",
+					"In a hotel.",
+					"On the second floor."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The email says: “It is on the second floor, next to the meeting rooms.” The old café is on the ground floor.",
+					"de": "In der E-Mail steht: „It is on the second floor, next to the meeting rooms.“ Das alte Café ist im Erdgeschoss.",
+					"hr": "U e-poruci piše: „It is on the second floor, next to the meeting rooms.“ Stari kafić je u prizemlju."
+				}
+			},
+			{
+				"id": "a1-medium-text-0004-2",
+				"stem": "How much is a hot meal?",
+				"choices": [
+					"£2.",
+					"£4.",
+					"£3."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“A hot meal costs £4, and soup costs £2.” £3 is the price of breakfast.",
+					"de": "„A hot meal costs £4“: Ein warmes Essen kostet 4 Pfund. 3 Pfund kostet das Frühstück, 2 Pfund die Suppe.",
+					"hr": "„A hot meal costs £4“: topli obrok stoji 4 funte. Doručak stoji 3 funte, a juha 2 funte."
+				}
+			},
+			{
+				"id": "a1-medium-text-0004-3",
+				"stem": "How can people pay in the café?",
+				"choices": [
+					"With a card or a phone.",
+					"Only in cash.",
+					"In cash or with a card."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“You can't pay in cash. Please pay with your bank card or your mobile.”",
+					"de": "„You can't pay in cash.“ Man bezahlt mit Karte oder Handy.",
+					"hr": "„You can't pay in cash.“ Plaća se karticom ili mobitelom."
+				}
+			},
+			{
+				"id": "a1-medium-text-0004-4",
+				"stem": "Marek Kowalski …",
+				"choices": [
+					"is the office manager.",
+					"only cooks breakfast.",
+					"worked in a hotel before."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“He cooked in a big hotel in Birmingham for ten years.” The office manager is Sarah Patel.",
+					"de": "„He cooked in a big hotel in Birmingham for ten years.“ Die Büroleiterin ist Sarah Patel.",
+					"hr": "„He cooked in a big hotel in Birmingham for ten years.“ Voditeljica ureda je Sarah Patel."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-medium-text-0005",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Norwich City Council – Library News\n\nThe library on Elm Road is closed from Monday 4 May to Friday 24 July. It is getting a new roof and new windows.\n\nBut you can still get books! Our library bus visits the city every week. On Tuesday it is at the supermarket car park on Ring Road from 10 am to 1 pm. On Thursday it is next to the swimming pool in Victoria Park from 2 pm to 6 pm. On Saturday morning it is at the train station.\n\nThe bus has books for adults and children, newspapers and magazines. There are no computers on the bus, but you can use the computers at the town hall from Monday to Friday, 9 am to 5 pm.\n\nPlease bring your library card. You can bring back your old books to the bus too.\n\nChildren's story time is on the bus every Saturday at 11 am.\n\nQuestions? Phone 01632 960 418."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-medium-text-0005-1",
+				"stem": "Why is the library closed?",
+				"choices": [
+					"It is moving to Victoria Park.",
+					"It is getting a new roof.",
+					"It has no computers."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The text says: “It is getting a new roof and new windows.” The bus only visits Victoria Park on Thursdays.",
+					"de": "Im Text steht: „It is getting a new roof and new windows.“ Im Victoria Park steht nur donnerstags der Bus.",
+					"hr": "U tekstu piše: „It is getting a new roof and new windows.“ U Victoria Parku je autobus samo četvrtkom."
+				}
+			},
+			{
+				"id": "a1-medium-text-0005-2",
+				"stem": "On Thursday the library bus is …",
+				"choices": [
+					"in Victoria Park.",
+					"at the supermarket.",
+					"at the train station."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“On Thursday it is next to the swimming pool in Victoria Park.” It is at the supermarket on Tuesday.",
+					"de": "„On Thursday it is next to the swimming pool in Victoria Park.“ Am Supermarkt steht er am Dienstag.",
+					"hr": "„On Thursday it is next to the swimming pool in Victoria Park.“ Kod supermarketa je u utorak."
+				}
+			},
+			{
+				"id": "a1-medium-text-0005-3",
+				"stem": "Where can people use a computer?",
+				"choices": [
+					"On the library bus.",
+					"At the train station.",
+					"At the town hall."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“There are no computers on the bus, but you can use the computers at the town hall.”",
+					"de": "„There are no computers on the bus, but you can use the computers at the town hall.“ Im Bus gibt es keine Computer.",
+					"hr": "„There are no computers on the bus, but you can use the computers at the town hall.“ U autobusu nema računala."
+				}
+			},
+			{
+				"id": "a1-medium-text-0005-4",
+				"stem": "Story time for children is …",
+				"choices": [
+					"on Tuesday at 10 am.",
+					"on Saturday at 11 am.",
+					"on Thursday at 2 pm."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“Children's story time is on the bus every Saturday at 11 am.”",
+					"de": "„Children's story time is on the bus every Saturday at 11 am.“ Die Vorlesestunde ist samstags um 11 Uhr.",
+					"hr": "„Children's story time is on the bus every Saturday at 11 am.“ Čitanje priča je subotom u 11 sati."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-medium-text-0006",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Flowers with a smile\n\nGrace Eze is 45 and she has a small flower shop on London Road in Reading. She was born in Lagos, in Nigeria, and came to Reading with her parents when she was twelve.\n\nAs a young woman she worked in an office, but she didn't like it. 'I always loved flowers,' she says. 'My grandmother taught me about them.' In 2016 she opened her shop.\n\nGrace starts work at six o'clock every morning. The shop opens at eight, and there is often a queue outside the door. People love her small flower boxes for the kitchen window. On Fridays she also sells small trees for the garden, and they are usually all gone by eleven o'clock.\n\nGrace's son Daniel is 19. He helps in the shop at the weekend. He studies music, but he can make very good cakes too.\n\nThe shop is closed on Mondays."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-medium-text-0006-1",
+				"stem": "Grace came to Reading …",
+				"choices": [
+					"as a child.",
+					"in 2016.",
+					"at nineteen."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "She “came to Reading with her parents when she was twelve.” In 2016 she opened her shop.",
+					"de": "Im Text steht: „came to Reading with her parents when she was twelve“. Sie kam also als Kind. 2016 hat sie den Laden eröffnet.",
+					"hr": "U tekstu piše: „came to Reading with her parents when she was twelve“. Došla je, dakle, kao dijete. Cvjećarnicu je otvorila 2016."
+				}
+			},
+			{
+				"id": "a1-medium-text-0006-2",
+				"stem": "What did Grace do before the shop?",
+				"choices": [
+					"She studied music.",
+					"She sold cakes in Lagos.",
+					"She worked in an office."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“As a young woman she worked in an office, but she didn't like it.” Her son Daniel studies music.",
+					"de": "„As a young woman she worked in an office.“ Musik studiert ihr Sohn Daniel.",
+					"hr": "„As a young woman she worked in an office.“ Glazbu studira njezin sin Daniel."
+				}
+			},
+			{
+				"id": "a1-medium-text-0006-3",
+				"stem": "What does Grace sell only on Fridays?",
+				"choices": [
+					"Flower boxes.",
+					"Small trees.",
+					"Cakes."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“On Fridays she also sells small trees for the garden.” The flower boxes are there every day.",
+					"de": "„On Fridays she also sells small trees for the garden.“ Die Blumenkästen gibt es jeden Tag.",
+					"hr": "„On Fridays she also sells small trees for the garden.“ Cvjetne posude za prozor ima svaki dan."
+				}
+			},
+			{
+				"id": "a1-medium-text-0006-4",
+				"stem": "Daniel …",
+				"choices": [
+					"helps in the shop at the weekend.",
+					"is twelve years old.",
+					"taught Grace about flowers."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“He helps in the shop at the weekend.” Grace's grandmother taught her about flowers.",
+					"de": "„He helps in the shop at the weekend.“ Über Blumen hat Grace von ihrer Großmutter gelernt.",
+					"hr": "„He helps in the shop at the weekend.“ O cvijeću je Grace učila od svoje bake."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-medium-text-0007",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "My new job!\n\nHi everyone! Last month I started a new job at Brook Farm, a farm for families near Chester. Before that I worked in a shop in the city centre for six years. It was OK, but I was always inside, and I love animals.\n\nMy day starts at 7.30 am. First I give food to the sheep, cows and chickens. Then I clean the animal houses. That isn't fun, but it's important! At 11 am the farm opens for visitors. I show the children the baby animals and I answer a lot of questions.\n\nI work four days a week, from Wednesday to Saturday. The money isn't great, but I'm very happy. And I can walk to work in twenty minutes!\n\nMy favourite animal is an old horse called Toffee. He is very quiet and he loves apples.\n\nNext week: photos of our new baby animals!\nFarah"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-medium-text-0007-1",
+				"stem": "Where did Farah work before?",
+				"choices": [
+					"On another farm.",
+					"In a zoo.",
+					"In a shop in the city."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“Before that I worked in a shop in the city centre for six years.”",
+					"de": "„Before that I worked in a shop in the city centre for six years.“ Vorher war sie in einem Geschäft.",
+					"hr": "„Before that I worked in a shop in the city centre for six years.“ Prije je radila u trgovini."
+				}
+			},
+			{
+				"id": "a1-medium-text-0007-2",
+				"stem": "What does Farah do first in the morning?",
+				"choices": [
+					"She cleans the animal houses.",
+					"She gives food to the animals.",
+					"She answers visitors' questions."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“First I give food to the sheep, cows and chickens. Then I clean the animal houses.”",
+					"de": "„First I give food to the sheep, cows and chickens.“ Erst danach putzt sie die Ställe.",
+					"hr": "„First I give food to the sheep, cows and chickens.“ Tek nakon toga čisti staje."
+				}
+			},
+			{
+				"id": "a1-medium-text-0007-3",
+				"stem": "Which days does Farah work?",
+				"choices": [
+					"Wednesday to Saturday.",
+					"Monday to Thursday.",
+					"Thursday to Sunday."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“I work four days a week, from Wednesday to Saturday.”",
+					"de": "„I work four days a week, from Wednesday to Saturday.“ Sie arbeitet von Mittwoch bis Samstag.",
+					"hr": "„I work four days a week, from Wednesday to Saturday.“ Radi od srijede do subote."
+				}
+			},
+			{
+				"id": "a1-medium-text-0007-4",
+				"stem": "Toffee is …",
+				"choices": [
+					"a baby cow.",
+					"a quiet child.",
+					"an old horse."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“My favourite animal is an old horse called Toffee.”",
+					"de": "„My favourite animal is an old horse called Toffee.“ Toffee ist ein altes Pferd.",
+					"hr": "„My favourite animal is an old horse called Toffee.“ Toffee je stari konj."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-medium-text-0008",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Three days in Bath\n\nIn October I travelled to Bath with my sister Mei. We took the train from London Paddington. The journey was only an hour and a half, and we played cards and ate sandwiches on the way.\n\nOur hotel was small but clean, and it was only five minutes from the station. On the first day it rained, so we went to the cinema and then had a long lunch in an Italian restaurant.\n\nOn Saturday the weather was sunny. We walked by the river and through the old streets. In the afternoon we had tea and cake in a little café. In the evening we ate fish and chips and listened to music in a pub.\n\nOn Sunday Mei bought a warm hat for our mum. I bought a book and some biscuits. We went home on Sunday evening.\n\nBath is beautiful, and I want to go back in summer.\nLin"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-medium-text-0008-1",
+				"stem": "How did Lin and Mei travel to Bath?",
+				"choices": [
+					"By plane.",
+					"By train.",
+					"By bus."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Lin writes: “We took the train from London Paddington.”",
+					"de": "Lin schreibt: „We took the train from London Paddington.“ Sie sind mit dem Zug gefahren.",
+					"hr": "Lin piše: „We took the train from London Paddington.“ Putovale su vlakom."
+				}
+			},
+			{
+				"id": "a1-medium-text-0008-2",
+				"stem": "What did they do on the rainy day?",
+				"choices": [
+					"They went to the cinema.",
+					"They walked by the river.",
+					"They played cards."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“On the first day it rained, so we went to the cinema.” They walked by the river on sunny Saturday, and they played cards on the train.",
+					"de": "„On the first day it rained, so we went to the cinema.“ Am Fluss sind sie am sonnigen Samstag spazieren gegangen, Karten haben sie im Zug gespielt.",
+					"hr": "„On the first day it rained, so we went to the cinema.“ Uz rijeku su šetale u sunčanu subotu, a karte su igrale u vlaku."
+				}
+			},
+			{
+				"id": "a1-medium-text-0008-3",
+				"stem": "On Saturday evening they …",
+				"choices": [
+					"went to the cinema.",
+					"had tea and cake.",
+					"listened to music."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“In the evening we ate fish and chips and listened to music in a pub.” Tea and cake was in the afternoon.",
+					"de": "„In the evening we ate fish and chips and listened to music in a pub.“ Tee und Kuchen gab es am Nachmittag.",
+					"hr": "„In the evening we ate fish and chips and listened to music in a pub.“ Čaj i kolač bili su poslijepodne."
+				}
+			},
+			{
+				"id": "a1-medium-text-0008-4",
+				"stem": "Who did Mei buy a hat for?",
+				"choices": [
+					"Lin.",
+					"Their mother.",
+					"Herself."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“On Sunday Mei bought a warm hat for our mum.”",
+					"de": "„Mei bought a warm hat for our mum“: Die Mütze ist für die Mutter.",
+					"hr": "„Mei bought a warm hat for our mum“: kapa je za majku."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-medium-text-0009",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hillside College, Bradford – Evening English Classes\n\nDear students,\n\nWelcome to the new term! Our classes begin again on Tuesday 15 September. The beginners' class is on Tuesday and Thursday evenings from 6 pm to 8 pm in Room 12.\n\nYour teacher this term is Mrs Dhillon again. There is also a morning class for beginners on Mondays and Wednesdays.\n\nEvery student needs a book. You can buy it at the college shop for £12, or you can use the books in the library for free.\n\nIn the first week, there is a short test in the library. Don't worry: it is only to find the right class for you.\n\nOn Saturday 14 November we have an international food evening. Please bring some food from your country!\n\nThe college café is open until 7.30 pm, so you can get a coffee before class.\n\nSee you soon,\nRuth Morgan, Course Office"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-medium-text-0009-1",
+				"stem": "When is the beginners' class?",
+				"choices": [
+					"On Saturday evenings.",
+					"On Tuesday and Thursday mornings.",
+					"On Tuesday and Thursday evenings."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The letter says: “The beginners' class is on Tuesday and Thursday evenings.” The morning class is on Mondays and Wednesdays.",
+					"de": "Im Brief steht: „The beginners' class is on Tuesday and Thursday evenings.“ Der Kurs ist dienstags und donnerstags abends.",
+					"hr": "U pismu piše: „The beginners' class is on Tuesday and Thursday evenings.“ Tečaj je utorkom i četvrtkom navečer."
+				}
+			},
+			{
+				"id": "a1-medium-text-0009-2",
+				"stem": "What can students do in the library?",
+				"choices": [
+					"Use the books for free.",
+					"Buy the book for £12.",
+					"Have a coffee."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“You can buy it at the college shop for £12, or you can use the books in the library for free.” Coffee is in the college café.",
+					"de": "„You can use the books in the library for free.“ Das Buch für 12 Pfund kauft man im College-Laden, Kaffee gibt es im Café.",
+					"hr": "„You can use the books in the library for free.“ Knjiga za 12 funti kupuje se u trgovini koledža, a kava se pije u kafiću."
+				}
+			},
+			{
+				"id": "a1-medium-text-0009-3",
+				"stem": "Where is the test in the first week?",
+				"choices": [
+					"In Room 12.",
+					"In the library.",
+					"In the college shop."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“In the first week, there is a short test in the library.” The class is in Room 12, and you can buy the book at the college shop.",
+					"de": "„In the first week, there is a short test in the library.“ Der Kurs ist in Raum 12, das Buch kauft man im College-Laden.",
+					"hr": "„In the first week, there is a short test in the library.“ Tečaj je u sobi 12, a knjiga se kupuje u trgovini koledža."
+				}
+			},
+			{
+				"id": "a1-medium-text-0009-4",
+				"stem": "What should students bring on 14 November?",
+				"choices": [
+					"£12 for the book.",
+					"A coffee from the café.",
+					"Food from their country."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“On Saturday 14 November we have an international food evening. Please bring some food from your country!”",
+					"de": "„Please bring some food from your country!“ Am 14. November gibt es einen Abend mit Essen aus vielen Ländern.",
+					"hr": "„Please bring some food from your country!“ Četrnaestog studenoga je večer s hranom iz mnogih zemalja."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-medium-text-0010",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Cardiff Dolphins Swimming Club\n\nDear parents,\n\nOur Saturday swimming lessons start again on 10 January. Lessons are at Eastside Pool on Bridge Street.\n\nChildren from 5 to 7 years old swim from 9 to 9.45 am. Children from 8 to 11 swim from 10 to 11 am. Please come ten minutes early.\n\nParents can't go into the pool area, but you can watch from the café upstairs.\n\nPlease don't forget a towel. Children with long hair need a swimming hat too.\n\nThe price is £45 for ten lessons. Brothers and sisters pay only £35.\n\nIn March we have a fun swimming afternoon with games, and every child gets a small present.\n\nOur teacher, Ifan Jones, is on holiday in February. His friend Kemi Adeyemi teaches the lessons then.\n\nBest wishes,\nCarys Price, Club Secretary"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-medium-text-0010-1",
+				"stem": "A seven-year-old child swims …",
+				"choices": [
+					"from 9 to 9.45 am.",
+					"from 10 to 11 am.",
+					"from 8 to 11 am."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“Children from 5 to 7 years old swim from 9 to 9.45 am.” The 10 o'clock lesson is for children from 8 to 11.",
+					"de": "„Children from 5 to 7 years old swim from 9 to 9.45 am.“ Um 10 Uhr schwimmen die Kinder von 8 bis 11 Jahren.",
+					"hr": "„Children from 5 to 7 years old swim from 9 to 9.45 am.“ U 10 sati plivaju djeca od 8 do 11 godina."
+				}
+			},
+			{
+				"id": "a1-medium-text-0010-2",
+				"stem": "Where can parents watch the lessons?",
+				"choices": [
+					"In the pool area.",
+					"From the café.",
+					"On Bridge Street."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“Parents can't go into the pool area, but you can watch from the café upstairs.”",
+					"de": "„Parents can't go into the pool area, but you can watch from the café upstairs.“ Eltern dürfen nicht ans Becken.",
+					"hr": "„Parents can't go into the pool area, but you can watch from the café upstairs.“ Roditelji ne smiju ući do bazena."
+				}
+			},
+			{
+				"id": "a1-medium-text-0010-3",
+				"stem": "How much do brothers and sisters pay?",
+				"choices": [
+					"£45.",
+					"£10.",
+					"£35."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“The price is £45 for ten lessons. Brothers and sisters pay only £35.”",
+					"de": "„Brothers and sisters pay only £35.“ 45 Pfund ist der normale Preis.",
+					"hr": "„Brothers and sisters pay only £35.“ 45 funti je obična cijena."
+				}
+			},
+			{
+				"id": "a1-medium-text-0010-4",
+				"stem": "Who teaches the lessons in February?",
+				"choices": [
+					"Kemi Adeyemi.",
+					"Ifan Jones.",
+					"Carys Price."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“Ifan Jones is on holiday in February. His friend Kemi Adeyemi teaches the lessons then.”",
+					"de": "Ifan Jones ist im Februar im Urlaub: „His friend Kemi Adeyemi teaches the lessons then.“",
+					"hr": "Ifan Jones je u veljači na odmoru: „His friend Kemi Adeyemi teaches the lessons then.“"
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-medium-text-0011",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Greenway Software – Staff News, June\n\nBike to Work Week\n\nFrom Monday 22 June to Friday 26 June it is Bike to Work Week. Last year 40 people came to work by bike. This year we want 60!\n\nThere is a new bike room in the car park, next to the main door. It has space for 50 bikes. You can open it with your work card. There are two new showers on the ground floor too.\n\nOn Wednesday morning there is a free breakfast for everyone on a bike, from 8 to 9.30 am in the café.\n\nIs your bike old? Tom from Bike Doctor visits on Tuesday at lunchtime and checks bikes for free.\n\nYou haven't got a bike? You can get one from the city for £1 a day. There are bikes outside the station.\n\nHave a good week, and be careful on the roads!\nNadia Hussain, Office Team"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-medium-text-0011-1",
+				"stem": "How many people came to work by bike last year?",
+				"choices": [
+					"50.",
+					"40.",
+					"60."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“Last year 40 people came to work by bike. This year we want 60!” 50 is the number of bikes in the bike room.",
+					"de": "„Last year 40 people came to work by bike.“ 60 ist das Ziel für dieses Jahr.",
+					"hr": "„Last year 40 people came to work by bike.“ 60 je cilj za ovu godinu."
+				}
+			},
+			{
+				"id": "a1-medium-text-0011-2",
+				"stem": "How can people open the bike room?",
+				"choices": [
+					"With a key from the café.",
+					"With a code from Tom.",
+					"With their work card."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“You can open it with your work card.”",
+					"de": "„You can open it with your work card.“ Man öffnet den Raum mit der Arbeitskarte.",
+					"hr": "„You can open it with your work card.“ Prostorija se otvara radnom karticom."
+				}
+			},
+			{
+				"id": "a1-medium-text-0011-3",
+				"stem": "The free breakfast is on …",
+				"choices": [
+					"Wednesday morning.",
+					"Tuesday at lunchtime.",
+					"Monday morning."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“On Wednesday morning there is a free breakfast for everyone on a bike.” Tom visits on Tuesday at lunchtime.",
+					"de": "„On Wednesday morning there is a free breakfast.“ Am Dienstagmittag kommt Tom.",
+					"hr": "„On Wednesday morning there is a free breakfast.“ U utorak u podne dolazi Tom."
+				}
+			},
+			{
+				"id": "a1-medium-text-0011-4",
+				"stem": "Tom from Bike Doctor …",
+				"choices": [
+					"has bikes for £1 a day.",
+					"checks bikes for free.",
+					"works in the café."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“Tom from Bike Doctor visits on Tuesday at lunchtime and checks bikes for free.” The £1 bikes are from the city.",
+					"de": "„Tom … checks bikes for free.“ Die Fahrräder für 1 Pfund sind von der Stadt.",
+					"hr": "„Tom … checks bikes for free.“ Bicikli za 1 funtu su od grada."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-medium-text-0012",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Cooking with Amrit\n\nEvery Wednesday afternoon, there is a cooking class in the kitchen of the community centre on Mill Lane in Leicester. The teacher is Amrit Sandhu. She is 72 years old.\n\nAmrit was born in India and came to Leicester in 1975. For thirty years she worked at a primary school, as a cook in the school kitchen. 'The children loved my rice and vegetables,' she laughs.\n\nNow she teaches Indian cooking to about fifteen people every week. Most of them are young people who live alone, but there are also two grandfathers. The class is two hours long and costs £3. After the class, everyone eats together at a big table.\n\nAmrit's favourite meal is potato curry. 'It's cheap, easy and good for you,' she says.\n\nNext summer Amrit wants to write a small book with her favourite meals."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-medium-text-0012-1",
+				"stem": "When is the cooking class?",
+				"choices": [
+					"On Wednesday evenings.",
+					"On weekend mornings.",
+					"On Wednesday afternoons."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The text says: “Every Wednesday afternoon, there is a cooking class.”",
+					"de": "Im Text steht: „Every Wednesday afternoon, there is a cooking class.“ Der Kurs ist am Nachmittag.",
+					"hr": "U tekstu piše: „Every Wednesday afternoon, there is a cooking class.“ Tečaj je poslijepodne."
+				}
+			},
+			{
+				"id": "a1-medium-text-0012-2",
+				"stem": "What was Amrit's job before?",
+				"choices": [
+					"She was a school cook.",
+					"She was a teacher at a school.",
+					"She worked in a restaurant."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“For thirty years she worked at a primary school, as a cook in the school kitchen.” She worked at a school, but not as a teacher.",
+					"de": "„She worked at a primary school, as a cook in the school kitchen.“ Sie war Köchin, nicht Lehrerin.",
+					"hr": "„She worked at a primary school, as a cook in the school kitchen.“ Bila je kuharica, a ne učiteljica."
+				}
+			},
+			{
+				"id": "a1-medium-text-0012-3",
+				"stem": "How many people come to the class?",
+				"choices": [
+					"About seventy.",
+					"About fifteen.",
+					"About thirty."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“Now she teaches Indian cooking to about fifteen people every week.” Amrit herself is 72.",
+					"de": "„She teaches Indian cooking to about fifteen people every week.“ 72 ist Amrits Alter.",
+					"hr": "„She teaches Indian cooking to about fifteen people every week.“ Amrit ima 72 godine."
+				}
+			},
+			{
+				"id": "a1-medium-text-0012-4",
+				"stem": "What does Amrit want to do next summer?",
+				"choices": [
+					"Go back to India.",
+					"Teach at a school.",
+					"Write a small book."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“Next summer Amrit wants to write a small book with her favourite meals.”",
+					"de": "„Next summer Amrit wants to write a small book.“ Sie möchte ein kleines Buch schreiben.",
+					"hr": "„Next summer Amrit wants to write a small book.“ Želi napisati malu knjigu."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-medium-text-0013",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Brookside Primary School, Stockport\n\nDear parents and carers,\n\nThis term we have three new after-school clubs for Years 3 to 6. They start in the week of Monday 12 October.\n\nOn Mondays there is a music club in Room 5. On Wednesdays there is a football club in the park next to the school. On Thursdays Miss Walsh has a cooking club in the school kitchen. The music and football clubs are free, but the cooking club costs £2 a week for the food.\n\nAll the clubs are from 3.30 to 4.30 pm. Please come and get your child at the back door of the school at 4.30 pm, not at the school office.\n\nThere are only fifteen places in each club. Do you want a place for your child? Please tell the school office before Friday 9 October.\n\nThank you,\nRaj Sharma, Year 5 teacher"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-medium-text-0013-1",
+				"stem": "When is the music club?",
+				"choices": [
+					"On Mondays.",
+					"On Wednesdays.",
+					"On Thursdays."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The letter says: “On Mondays there is a music club in Room 5.” The football club is on Wednesdays and the cooking club on Thursdays.",
+					"de": "Im Brief steht: „On Mondays there is a music club in Room 5.“ Fußball ist mittwochs, Kochen donnerstags.",
+					"hr": "U pismu piše: „On Mondays there is a music club in Room 5.“ Nogomet je srijedom, a kuhanje četvrtkom."
+				}
+			},
+			{
+				"id": "a1-medium-text-0013-2",
+				"stem": "How much does the cooking club cost?",
+				"choices": [
+					"It is free.",
+					"£15 a week.",
+					"£2 a week."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“The cooking club costs £2 a week for the food.” The music and football clubs are free.",
+					"de": "„The cooking club costs £2 a week for the food.“ Nur der Musik- und der Fußballklub sind kostenlos.",
+					"hr": "„The cooking club costs £2 a week for the food.“ Besplatni su samo glazbeni i nogometni klub."
+				}
+			},
+			{
+				"id": "a1-medium-text-0013-3",
+				"stem": "Where should parents get their children at 4.30 pm?",
+				"choices": [
+					"At the school office.",
+					"At the back door.",
+					"In Room 5."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“Please come and get your child at the back door of the school at 4.30 pm, not at the school office.”",
+					"de": "„Please come and get your child at the back door of the school“: Man holt die Kinder an der Hintertür ab, nicht im Schulbüro.",
+					"hr": "„Please come and get your child at the back door of the school“: po djecu se dolazi na stražnja vrata škole, a ne u školski ured."
+				}
+			},
+			{
+				"id": "a1-medium-text-0013-4",
+				"stem": "Parents who want a place in a club should …",
+				"choices": [
+					"tell the school office.",
+					"phone Miss Walsh.",
+					"come to Room 5."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“Please tell the school office before Friday 9 October.” Miss Walsh has the cooking club.",
+					"de": "„Please tell the school office before Friday 9 October.“ Man meldet sich im Schulbüro. Miss Walsh leitet den Kochklub.",
+					"hr": "„Please tell the school office before Friday 9 October.“ Treba se javiti u školski ured. Miss Walsh vodi klub kuhanja."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-medium-text-0014",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "City of York Council – Christmas Market\n\nThis year's Christmas market is in the city centre from Thursday 19 November to Sunday 20 December. There are more than 70 small wooden shops with food, drinks, presents and toys.\n\nThe market is open every day from 10 am to 8 pm, and on Fridays and Saturdays until 9 pm.\n\nPlease don't come by car. The streets near the market are closed to cars, and the car parks in the centre are very full. Take a Park and Ride bus. The buses leave every ten minutes from five car parks outside the city, and a ticket there and back costs £3.80.\n\nOn Saturday 5 December there is a big music evening in the main square at 6 pm. Children from five local schools sing Christmas songs.\n\nLost a child, a bag or your phone? Go to the information point next to the bank on Market Street.\n\nWe hope you enjoy the market!"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-medium-text-0014-1",
+				"stem": "On Fridays the market closes at …",
+				"choices": [
+					"8 pm.",
+					"9 pm.",
+					"6 pm."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“The market is open every day from 10 am to 8 pm, and on Fridays and Saturdays until 9 pm.”",
+					"de": "„On Fridays and Saturdays until 9 pm“: Freitags ist bis 21 Uhr geöffnet, an anderen Tagen bis 20 Uhr.",
+					"hr": "„On Fridays and Saturdays until 9 pm“: petkom je otvoreno do 21 sat, ostalim danima do 20."
+				}
+			},
+			{
+				"id": "a1-medium-text-0014-2",
+				"stem": "Why is it a bad idea to come by car?",
+				"choices": [
+					"The car parks outside the city are full.",
+					"There are no buses at the weekend.",
+					"The streets near the market are closed."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“The streets near the market are closed to cars.” The full car parks are in the centre, not outside the city.",
+					"de": "„The streets near the market are closed to cars.“ Voll sind die Parkplätze im Zentrum, nicht die außerhalb.",
+					"hr": "„The streets near the market are closed to cars.“ Puna su parkirališta u centru, a ne izvan grada."
+				}
+			},
+			{
+				"id": "a1-medium-text-0014-3",
+				"stem": "What happens on 5 December?",
+				"choices": [
+					"Children sing in the main square.",
+					"The market opens for the first time.",
+					"The buses are free all day."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“On Saturday 5 December there is a big music evening in the main square. Children from five local schools sing.”",
+					"de": "„On Saturday 5 December there is a big music evening in the main square.“ Schulkinder singen.",
+					"hr": "„On Saturday 5 December there is a big music evening in the main square.“ Pjevaju školska djeca."
+				}
+			},
+			{
+				"id": "a1-medium-text-0014-4",
+				"stem": "Where is the information point?",
+				"choices": [
+					"In the main square.",
+					"At a car park.",
+					"Next to the bank."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“Go to the information point next to the bank on Market Street.”",
+					"de": "„The information point next to the bank on Market Street“: Die Information ist neben der Bank.",
+					"hr": "„The information point next to the bank on Market Street“: informacije su pokraj banke."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-medium-text-0015",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "A week by the lake\n\nIn August we had a family holiday in a small house near Ambleside, in the Lake District. There were five of us: me, my husband Kwame, our two boys and my mother. We drove from Nottingham. It was a long day – five hours in the car!\n\nThe house had three bedrooms and a garden. It was only ten minutes from the lake.\n\nThe weather was good all week. The boys played football in the garden every morning, and my mother sat in the garden with her books. On Wednesday the boys went swimming in the lake, and my mother and I visited a small town and bought cheese.\n\nThe food was wonderful. We often bought eggs and bread in the village, and on Friday Kwame cooked dinner for everyone.\n\nThe best day was Thursday. We took a boat across the lake and had a picnic there.\n\nWe want to go back next year!\nEsi"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-medium-text-0015-1",
+				"stem": "How did the family travel to the Lake District?",
+				"choices": [
+					"By train.",
+					"By boat.",
+					"By car."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Esi writes: “We drove from Nottingham. It was a long day – five hours in the car!”",
+					"de": "Esi schreibt: „We drove from Nottingham … five hours in the car!“ Sie sind mit dem Auto gefahren.",
+					"hr": "Esi piše: „We drove from Nottingham … five hours in the car!“ Putovali su autom."
+				}
+			},
+			{
+				"id": "a1-medium-text-0015-2",
+				"stem": "Who sat in the garden with books?",
+				"choices": [
+					"Esi's mother.",
+					"Esi's husband.",
+					"The two boys."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“My mother sat in the garden with her books.” The boys played football in the garden.",
+					"de": "„My mother sat in the garden with her books.“ Die Jungen haben im Garten Fußball gespielt.",
+					"hr": "„My mother sat in the garden with her books.“ Dječaci su igrali nogomet u vrtu."
+				}
+			},
+			{
+				"id": "a1-medium-text-0015-3",
+				"stem": "What did the boys do on Wednesday?",
+				"choices": [
+					"They took a boat across the lake.",
+					"They went swimming in the lake.",
+					"They sat in the garden."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“On Wednesday the boys went swimming in the lake.” The boat trip was on Thursday, and Esi's mother sat in the garden.",
+					"de": "„On Wednesday the boys went swimming in the lake.“ Mit dem Boot sind sie am Donnerstag gefahren.",
+					"hr": "„On Wednesday the boys went swimming in the lake.“ Brodom su išli u četvrtak."
+				}
+			},
+			{
+				"id": "a1-medium-text-0015-4",
+				"stem": "Which day was the best for Esi?",
+				"choices": [
+					"Wednesday.",
+					"Thursday.",
+					"Friday."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“The best day was Thursday.” On Wednesday the boys went swimming, and on Friday Kwame cooked.",
+					"de": "„The best day was Thursday.“ Am Mittwoch waren die Jungen schwimmen, am Freitag hat Kwame gekocht.",
+					"hr": "„The best day was Thursday.“ U srijedu su dječaci plivali, a u petak je Kwame kuhao."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-medium-text-0016",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Green Corner Community Garden – Spring News\n\nHello neighbours!\n\nSpring is here, and there is a lot of work in our garden on Park Lane, Liverpool. We meet every Saturday from 10 am to 1 pm. Everyone is welcome, and you don't need to know a lot about gardens. Our team can help you.\n\nThis month we are planting potatoes, carrots and tomatoes. In the summer you can take the vegetables home for free.\n\nWe have tools and gloves for everyone, but please wear old clothes and good shoes.\n\nOn Saturday 25 April there is a big plant sale from 11 am. Small plants are £1 and big ones are £3. With the money, we want to buy a new table and chairs for the garden.\n\nChildren can come with an adult. They love our small pond with the fish!\n\nDo you want to know more? Talk to Siobhan or Callum on a Saturday, or send a message to 07700 900 314."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-medium-text-0016-1",
+				"stem": "When does the garden group meet?",
+				"choices": [
+					"On Saturdays from 10 am.",
+					"On Saturdays from 11 am.",
+					"On Sundays from 10 am."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The newsletter says: “We meet every Saturday from 10 am to 1 pm.” The plant sale on 25 April starts at 11 am.",
+					"de": "Im Text steht: „We meet every Saturday from 10 am to 1 pm.“ Um 11 Uhr beginnt nur der Pflanzenverkauf.",
+					"hr": "U tekstu piše: „We meet every Saturday from 10 am to 1 pm.“ U 11 sati počinje samo prodaja biljaka."
+				}
+			},
+			{
+				"id": "a1-medium-text-0016-2",
+				"stem": "What can people take home in the summer?",
+				"choices": [
+					"Tools.",
+					"Vegetables.",
+					"Big plants."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“In the summer you can take the vegetables home for free.” The plants at the sale cost money.",
+					"de": "„In the summer you can take the vegetables home for free.“ Die Pflanzen beim Verkauf kosten Geld.",
+					"hr": "„In the summer you can take the vegetables home for free.“ Biljke na prodaji se plaćaju."
+				}
+			},
+			{
+				"id": "a1-medium-text-0016-3",
+				"stem": "The garden has … for everyone.",
+				"choices": [
+					"tools and gloves",
+					"old clothes",
+					"good shoes"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“We have tools and gloves for everyone, but please wear old clothes and good shoes.” People bring their own clothes and shoes.",
+					"de": "„We have tools and gloves for everyone“. Alte Kleidung und gute Schuhe bringt man selbst mit.",
+					"hr": "„We have tools and gloves for everyone“. Staru odjeću i dobre cipele svatko donosi sam."
+				}
+			},
+			{
+				"id": "a1-medium-text-0016-4",
+				"stem": "The money from the plant sale is for …",
+				"choices": [
+					"new tools and gloves.",
+					"fish for the pond.",
+					"a new table and chairs."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“With the money, we want to buy a new table and chairs for the garden.”",
+					"de": "„With the money, we want to buy a new table and chairs for the garden.“ Das Geld ist für Tisch und Stühle.",
+					"hr": "„With the money, we want to buy a new table and chairs for the garden.“ Novac je za stol i stolice."
+				}
+			}
+		]
+	}
+]
