@@ -1,0 +1,1848 @@
+{
+	"level": {
+		"id": "b1"
+	},
+	"rows": [
+		{
+			"row": 16,
+			"label": "Два причастия: aceitado и aceite",
+			"lesson": {
+				"id": "b1-double-participles",
+				"level": "b1",
+				"title": "Два причастия: tinha aceitado, foi aceite",
+				"summary": "У некоторых глаголов два причастия прошедшего времени: правильное для ter (tinha aceitado, tinha acendido) и краткое для ser, estar и ficar (foi aceite, está entregue). В Португалии ganho, gasto и pago употребляются и с ter.",
+				"pattern": [
+					"ter + правильная форма: tinha aceitado, tinha acendido, tinha prendido, tinha morrido",
+					"ser, estar, ficar + краткая форма: foi aceite, está entregue, ficou acesa, está morto",
+					"ganho, gasto, pago и с ter: Já tinha pago. A conta está paga."
+				],
+				"body": [
+					"У большинства глаголов одно причастие прошедшего времени, но у некоторых их два: правильное на -ado или -ido и краткое. Правило в Португалии: с ter ставится правильная форма, с ser, estar и ficar — краткая (Ficou preso no trânsito — он застрял в пробке). Aceitar: tinha aceitado, foi aceite. Entregar (сдавать, вручать, доставлять): tinha entregado, está entregue. Acender (включать, зажигать): tinha acendido, está aceso. Eleger: tinha elegido, foi eleito. Prender (арестовать, закрепить): tinha prendido, foi preso. Limpar: tinha limpado, está limpo. Morrer: tinha morrido, está morto. Morto служит также страдательным причастием от matar (убить): foi morto значит «был убит». Краткие формы ведут себя как прилагательные и согласуются в роде и числе: as luzes estão acesas, os trabalhos estão entregues, a proposta foi aceite (aceite и entregue одинаковы для обоих родов).",
+					"Особняком стоят три глагола: ganhar, gastar и pagar. В Португалии их краткие формы ganho, gasto и pago обычны и с ter: Já tinha pago a conta, Tenho gasto muito dinheiro, Ele tinha ganho o prémio. Правильные формы в Португалии редки: pagado практически не употребляется, а ganhado и gastado хотя и правильны, встречаются гораздо реже кратких. Обратите внимание на европейскую форму aceite: в Бразилии краткое причастие — aceito (aceita, aceitos), в Португалии так не говорят. В Португалии aceito — это только глагольная форма eu aceito (я принимаю).",
+					"Главная ловушка — выбирать форму по глаголу и забывать о вспомогательном глаголе. После ter причастие правильное и никогда не меняется: O diretor tinha aceitado a proposta antes da reunião. После ser, estar или ficar краткая форма согласуется с подлежащим, как русское краткое причастие («предложение принято»): A proposta foi aceite. Поэтому не пишите foi aceitado, está entregado, ficou prendido или foi elegido. В Португалии вы услышите и прочтёте также tinha entregue, tinha aceite, tinha limpo и tinha eleito; у entregar краткая форма даже употребительнее, в том числе на письме. Всё это допустимо, и правильная форма после ter у этих глаголов никогда не будет ошибкой. А вот у ganhar, gastar и pagar берите краткие формы: tinha pago, а не tinha pagado. Не распространяйте краткие формы на другие глаголы: вы услышите tinha chegue и tinha trago, но это не норма; говорите tinha chegado и tinha trazido."
+				],
+				"examples": [
+					{
+						"id": "b1-double-participles-1",
+						"text": "A tua proposta foi aceite pela direção.",
+						"translation": "Твоё предложение было принято руководством.",
+						"focus": "foi aceite",
+						"distractors": [
+							"foi aceitado",
+							"foi aceito",
+							"foi aceita"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-double-participles-2",
+						"text": "Os trabalhos já estão todos entregues.",
+						"translation": "Работы уже все сданы.",
+						"focus": "entregues",
+						"distractors": [
+							"entregados",
+							"entregue",
+							"entregas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-double-participles-3",
+						"text": "O Tiago tinha acendido a lareira antes de chegarmos.",
+						"translation": "Тиагу разжёг камин ещё до того, как мы пришли.",
+						"focus": "tinha acendido",
+						"distractors": [
+							"tinha acendida",
+							"estava acendido",
+							"tinha acender"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-double-participles-4",
+						"text": "Quando chegámos, as luzes da sala estavam acesas.",
+						"translation": "Когда мы пришли, в гостиной горел свет.",
+						"focus": "acesas",
+						"distractors": [
+							"acendidas",
+							"aceso",
+							"acesos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-double-participles-5",
+						"text": "Eu já tinha pago a conta quando a Inês chegou.",
+						"translation": "Я уже оплатил счёт, когда пришла Инеш.",
+						"focus": "pago",
+						"distractors": [
+							"paga",
+							"pagos",
+							"pagar"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-double-participles-6",
+						"text": "Ultimamente tenho gasto demasiado dinheiro em restaurantes.",
+						"translation": "В последнее время я трачу слишком много денег на рестораны.",
+						"focus": "gasto",
+						"distractors": [
+							"gasta",
+							"gastos",
+							"gastar"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-double-participles-7",
+						"text": "O presidente da Câmara foi eleito em outubro.",
+						"translation": "Председатель муниципалитета был избран в октябре.",
+						"focus": "foi eleito",
+						"distractors": [
+							"foi elegido",
+							"foi eleita",
+							"foram eleito"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-double-participles-8",
+						"text": "O diretor tinha aceitado a proposta antes da reunião.",
+						"translation": "Директор принял предложение ещё до совещания.",
+						"focus": "tinha aceitado",
+						"distractors": [
+							"tinha aceitada",
+							"foi aceite"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 17,
+			"label": "Косвенная речь",
+			"lesson": {
+				"id": "b1-reported-speech",
+				"level": "b1",
+				"title": "Косвенная речь: disse que estava, perguntou se",
+				"summary": "Чтобы передать чужие слова или вопрос после глагола в прошедшем времени (disse, perguntou), времена сдвигаются на шаг назад, а слова вроде aqui и amanhã меняются. Вопросы вводятся через se или через вопросительное слово.",
+				"pattern": [
+					"disse que: estou → estava, fiz → tinha feito, farei → faria",
+					"imperativo → imperfeito do conjuntivo: 'Espere aqui.' → Disse-me que esperasse ali.",
+					"perguntou se + общий вопрос; perguntou onde, quando, quem, o que + специальный вопрос"
+				],
+				"body": [
+					"Здесь португальский заметно отличается от русского. По-русски мы сохраняем время прямой речи («Пётр сказал, что устал»), а в португальском после глагола речи в прошедшем времени (disse, contou, explicou, prometeu) глаголы придаточного обычно сдвигаются на шаг назад. Presente переходит в pretérito imperfeito: 'Estou cansado.' → O Pedro disse que estava cansado. Pretérito perfeito переходит в mais-que-perfeito composto (давнопрошедшее), tinha + причастие: 'Perdi as chaves.' → Contou-me que tinha perdido as chaves. В разговоре perfeito часто остаётся (Contou-me que perdeu as chaves), а простая форма perdera принадлежит книжному языку. Futuro переходит в condicional: 'Ligarei amanhã.' → Disse que ligaria no dia seguinte. В разговоре вместо condicional часто звучит imperfeito: Disse que ligava no dia seguinte. Годится и то и другое. План с ir + инфинитив переходит в imperfeito от ir: 'Vou sair.' → Disse que ia sair. Если глагол речи стоит в presente (diz que), ничего не сдвигается: A Rita diz que está cansada. Если сказанное верно и сейчас, после disse можно оставить presente: O Pedro disse que mora no Porto. Imperfeito, mais-que-perfeito и condicional не меняются: 'Estava a chover.' → Disse que estava a chover. Presente do conjuntivo переходит в imperfeito do conjuntivo: 'Espero que gostes.' → Disse que esperava que eu gostasse.",
+					"Повелительное наклонение (imperativo) после que переходит в pretérito imperfeito do conjuntivo — так же, как в русском «велел, чтобы я подождал» появляется форма на -л: 'Espere aqui, por favor.' → A rececionista disse-me que esperasse ali. В повседневной речи очень часто вместо этого говорят para + инфинитив: A rececionista disse-me para esperar ali. С pedir распространены оба варианта: Pediu-me que esperasse / Pediu-me para esperar. Русскому «просить» соответствует pedir (просить что-то или просить кого-то что-то сделать: Pediu-me que esperasse), а «спрашивать» — perguntar (задавать вопрос: Perguntou-me se eu vinha). Pediu-me se eu vinha — ошибка. Слова, привязанные к месту и моменту речи, тоже меняются, потому что рассказываете вы позже и в другом месте: aqui (здесь) → ali или lá (там), hoje (сегодня) → naquele dia (в тот день), amanhã → no dia seguinte (на следующий день), ontem → no dia anterior или na véspera (накануне), este → aquele. Не оставляйте amanhã в рассказе о прошлом месяце. Лица меняются естественным образом: eu → ele или ela, meu → dele или dela.",
+					"В косвенном вопросе нет вопросительного знака, а глагол сдвигается назад так же, как в утверждении. Вопросительное слово сохраняется: 'Onde mora?' → O polícia perguntou-me onde eu morava. Если подлежащее выражено существительным, глагол часто стоит перед ним, как в прямом вопросе: 'Onde mora o Pedro?' → Perguntou-me onde morava o Pedro (или onde o Pedro morava). Общий вопрос (с ответом «да» или «нет») вводится союзом se, который соответствует русской частице «ли»: 'Vens ao jantar?' → A Sofia perguntou-me se eu vinha ao jantar («спросила, приду ли я»). Здесь учащиеся и ошибаются (это контрастный пример): после dizer ставится que, а косвенному общему вопросу нужен se; que или o que в этом месте делают фразу неправильной. O que правильно, когда в прямом вопросе спрашивали «что» (O que queres? или Que queres? → Perguntou-me o que eu queria); перед существительным остаётся que: 'Que horas são?' → Perguntou-me que horas eram. Запомните начала: disse que, perguntou se, perguntou onde (или quando, quem, como, o que)."
+				],
+				"examples": [
+					{
+						"id": "b1-reported-speech-1",
+						"text": "O Pedro disse que estava cansado.",
+						"translation": "Педру сказал, что устал.",
+						"focus": "estava",
+						"distractors": [
+							"estivesse",
+							"estavam",
+							"estávamos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-2",
+						"text": "A Ana contou-me que tinha perdido as chaves no comboio.",
+						"translation": "Ана рассказала мне, что потеряла ключи в поезде.",
+						"focus": "tinha perdido",
+						"distractors": [
+							"tenha perdido",
+							"tinha perdida",
+							"tinha perder"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-3",
+						"text": "O Rui disse que ligaria no dia seguinte.",
+						"translation": "Руй сказал, что позвонит на следующий день.",
+						"focus": "ligaria",
+						"distractors": [
+							"ligar",
+							"ligares",
+							"ligado"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-4",
+						"text": "Quando cheguei, a rececionista disse-me que esperasse ali.",
+						"translation": "Когда я пришёл, администратор сказала мне подождать там.",
+						"focus": "esperasse",
+						"distractors": [
+							"esperares",
+							"esperar",
+							"esperado"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-5",
+						"text": "A Sofia perguntou-me se eu vinha ao jantar.",
+						"translation": "София спросила меня, приду ли я на ужин.",
+						"focus": "se",
+						"distractors": [
+							"que",
+							"o que",
+							"onde"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-6",
+						"text": "O polícia perguntou-me onde eu morava.",
+						"translation": "Полицейский спросил меня, где я живу.",
+						"focus": "onde",
+						"distractors": [
+							"qual",
+							"que",
+							"o que"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 18,
+			"label": "Относительные слова: o qual, cujo",
+			"lesson": {
+				"id": "b1-relatives-2",
+				"level": "b1",
+				"title": "Относительные слова: o qual, a qual, cujo",
+				"summary": "После предлогов, кроме a, de, em и com (para, por, sem, sobre), для предметов обычно берут o qual, a qual, os quais или as quais, для людей после предлога — quem. Cujo («чей», «который») согласуется с тем, чем владеют; для мест — em que или onde.",
+				"pattern": [
+					"предлог + o qual, a qual, os quais, as quais: a empresa para a qual trabalho",
+					"cujo, cuja, cujos, cujas + то, чем владеют: o senhor cuja filha conheço",
+					"места: a rua em que / onde cresci; люди: o colega com quem almocei"
+				],
+				"body": [
+					"Que — обычное относительное слово, и после предлогов a, de, em и com оно годится для предметов: o livro de que te falei, a casa em que vivo. После других предлогов (para, por, sobre, sem, entre, contra, durante) и после сочетаний вроде perto de или por causa de обычно выбирают o qual. Оно похоже на русское «который»: согласуется в роде и числе с существительным, к которому относится, а артикль сливается с предлогом там, где это обычно происходит (por + a qual → pela qual, por causa de + o qual → por causa do qual); para, sem, sobre, entre, contra и durante не сливаются: a empresa para a qual trabalho (компания, на которую я работаю), a razão pela qual saí (причина, по которой я ушёл), os óculos sem os quais não vejo nada, o problema por causa do qual cheguei tarde. С razão и motivo встречается и por que: a razão por que saí тоже правильно. O qual правильно и после a, de, em и com (o livro do qual te falei), но звучит официальнее. Предлог, как и в русском, всегда стоит прямо перед относительным словом.",
+					"Для мест можно использовать em que или onde; оба варианта правильны и употребительны: a rua em que cresci, a cidade onde nasci. С de и para предлог ставится перед onde: a cidade de onde venho («откуда»), o sítio para onde vamos («куда»). С глаголами движения, требующими a (ir, chegar), a + onde пишется слитно — aonde: o sítio aonde vamos todos os verões; так часто спрашивают и в вопросах: Aonde vais? Вы услышите и прочтёте также слитную форму donde: a cidade donde venho. Для людей после предлога естественное слово — quem: o colega com quem almocei, a amiga a quem dei o livro. O qual здесь тоже правильно (o colega com o qual almocei), но звучит официальнее. После entre и segundo и в сочетаниях вроде dois dos quais («двое из которых») o qual — обычный выбор и для людей: os amigos entre os quais estava o Rui. Без предлога и для людей используется que: o homem que conheci, но никогда не o homem quem conheci. Само по себе quem употребляется, когда нет существительного, к которому оно относится (Quem espera sempre alcança, Não sei quem fez isto), и в выделительных конструкциях с ser: Foi o Pedro quem fez isto (или Foi o Pedro que fez isto).",
+					"Cujo соответствует русскому «чей» в относительном значении, или «который» в родительном падеже («господин, дочь которого я знаю»). Оно стоит между владельцем и тем, чем владеют, артикля не принимает и согласуется в роде и числе с тем, чем владеют, а не с владельцем: o senhor cuja filha conheço, uma aldeia cujas casas são brancas, a senhora cujo filho trabalha comigo. Это контрастный пример: легко посмотреть на владельца (o senhor) и написать cujo, но решает слово filha, поэтому нужно cuja. Здесь помогает русское «чья»: «господин, чья дочь» — тоже по слову «дочь». Артикль после cujo не ставится (cuja a filha — ошибка). Предлог ставится перед cujo, а не после: a casa em cujo jardim brincávamos (дом, в саду которого мы играли), o escritor de cujo livro te falei. Cujo — только относительное слово, вопросительным оно не бывает: «Чьё это пальто?» — De quem é este casaco? Cujo принадлежит тщательной речи и письму. В разговоре его часто обходят: o senhor de quem conheço a filha. Вы услышите и o senhor que eu conheço a filha, но это не норма. Cujo нужно понимать и уметь употреблять на письме."
+				],
+				"examples": [
+					{
+						"id": "b1-relatives-2-1",
+						"text": "A empresa para a qual trabalho fica no Porto.",
+						"translation": "Компания, в которой я работаю, находится в Порту.",
+						"focus": "a qual",
+						"distractors": [
+							"o qual",
+							"os quais",
+							"as quais"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relatives-2-2",
+						"text": "Não sei a razão pela qual a Inês saiu mais cedo.",
+						"translation": "Я не знаю, почему Инеш ушла раньше.",
+						"focus": "pela qual",
+						"distractors": [
+							"pelo qual",
+							"pela que",
+							"por a qual"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relatives-2-3",
+						"text": "Esta é a rua em que cresci.",
+						"translation": "Это улица, на которой я вырос.",
+						"focus": "em que",
+						"distractors": [
+							"onde que",
+							"que",
+							"em qual"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relatives-2-4",
+						"text": "O colega com quem almocei é de Braga.",
+						"translation": "Коллега, с которым я обедал, из Браги.",
+						"focus": "quem",
+						"distractors": [
+							"qual",
+							"cujo",
+							"onde"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relatives-2-5",
+						"text": "Visitámos uma aldeia cujas casas são brancas.",
+						"translation": "Мы побывали в деревне, дома которой белые.",
+						"focus": "cujas",
+						"distractors": [
+							"cujos",
+							"cuja",
+							"cujas as"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relatives-2-6",
+						"text": "O senhor cuja filha conheço vive em Sintra.",
+						"translation": "Господин, дочь которого я знаю, живёт в Синтре.",
+						"focus": "cuja",
+						"distractors": [
+							"cujo",
+							"cujas",
+							"que"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"qual",
+					"cujo"
+				]
+			}
+		},
+		{
+			"row": 19,
+			"label": "Haver de + инфинитив",
+			"lesson": {
+				"id": "b1-haver-de",
+				"level": "b1",
+				"title": "Haver de + инфинитив: hei de ir, hás de gostar",
+				"summary": "Hei de, hás de, há de + инфинитив выражают твёрдое намерение, обещание или уверенный прогноз: Hei de ir ao Japão. В вопросах конструкция передаёт сомнение или нетерпение: O que hei de fazer? Quem há de ser a esta hora?",
+				"pattern": [
+					"eu hei de, tu hás de, ele há de, nós havemos de, eles hão de + инфинитив",
+					"Ainda hei de ir ao Japão. (когда-нибудь, твёрдо решил) Hás de gostar. (вот увидишь)",
+					"Quem há de ser? (кто бы это мог быть?) O que hei de fazer? (что же мне делать?)"
+				],
+				"body": [
+					"Haver de + инфинитив строится так: haver, затем de, затем инфинитив. Употребляется в основном в presente: eu hei de, tu hás de, ele, ela, você или o senhor há de, nós havemos de, eles, elas или vocês hão de. После орфографического соглашения 1990 года пишется без дефиса: hei de, а не прежнее hei-de, которое ещё встречается в старых книгах и на вывесках. Инфинитив не меняется по лицам: Hei de ir, Havemos de ir. Никогда не пропускайте de: hei ir — ошибка.",
+					"В Португалии haver de очень живо в повседневной речи. Оно смотрит в будущее с волей и чувством: твёрдое намерение (Ainda hei de ir ao Japão — я ещё побываю в Японии, твёрдо решил), обещание (Havemos de resolver isto — мы с этим разберёмся) или уверенное предсказание собеседнику (Vais ver que hás de gostar — вот увидишь, тебе понравится). Часто сочетается с ainda или um dia. Без определённого срока оно может выражать и расплывчатое дружеское намерение: Havemos de combinar um café («надо бы как-нибудь выпить кофе») нередко говорят без всякого реального плана. В вопросах haver de передаёт сомнение или удивление, часто с оттенком нетерпения: Quem há de ser a esta hora? (кто бы это мог быть в такое время?), O que hei de fazer? (что же мне делать?). Для простого предположения берите futuro: Quem será? (кто бы это?). В ответе Quem há de ser? может значить «а кто же ещё?»: — Quem é? — Quem há de ser? Sou eu! Встречается и imperfeito, havia de, особенно в восклицаниях: Havias de ver a cara dele! (видел бы ты его лицо!).",
+					"Сравните с другими способами говорить о будущем. Ir + инфинитив — нейтральное повседневное будущее для планов и договорённостей: Vou jantar com a Rita. Futuro simples (faremos, irei) звучит официальнее или выражает предположение (Serão umas dez horas — сейчас, наверное, около десяти). Haver de смотрит в будущее с волей или чувством, а не как на нейтральный план, поэтому для обычного расписания не подходит. Его можно поставить рядом с датой, когда подчёркивается решимость (Amanhã hei de falar com ele — завтра я обязательно с ним поговорю), но для обычной договорённости оно звучит слишком эмоционально. Это показывает контрастный пример: о поезде завтра в восемь говорят Amanhã às oito vou apanhar o comboio или просто Amanhã às oito apanho o comboio (presente очень употребителен для расписаний, как и русское «завтра в восемь я еду»). Одно hei без de всегда ошибка; hei de apanhar грамматически правильно, но звучало бы так, будто вы твёрдо решили успеть на поезд вопреки всему. Для простой договорённости берите ir + инфинитив или presente. И не путайте haver de с долженствованием: «нужно, должен» — это ter de. Tenho de ir значит «мне надо идти»; Hei de ir — «я пойду, я так решил»."
+				],
+				"examples": [
+					{
+						"id": "b1-haver-de-1",
+						"text": "Eu ainda hei de ir ao Japão.",
+						"translation": "Я ещё побываю в Японии, я так решил.",
+						"focus": "hei de",
+						"distractors": [
+							"há de",
+							"hás de",
+							"hei"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-haver-de-2",
+						"text": "Vais ver que hás de gostar deste restaurante.",
+						"translation": "Вот увидишь, тебе понравится этот ресторан.",
+						"focus": "hás de",
+						"distractors": [
+							"hás",
+							"hás a",
+							"havemos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-haver-de-3",
+						"text": "Nós havemos de resolver este problema, prometo.",
+						"translation": "Мы решим эту проблему, обещаю.",
+						"focus": "havemos de",
+						"distractors": [
+							"havermos de",
+							"havemos",
+							"hão de"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-haver-de-4",
+						"text": "Quem há de ser a esta hora da noite?",
+						"translation": "Кто бы это мог быть в такой поздний час?",
+						"focus": "há de",
+						"distractors": [
+							"há",
+							"há a",
+							"haver de"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-haver-de-5",
+						"text": "Não sei o que hei de dizer à minha mãe.",
+						"translation": "Не знаю, что мне сказать маме.",
+						"focus": "hei de",
+						"distractors": [
+							"hei",
+							"hei a",
+							"havia"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-haver-de-6",
+						"text": "Amanhã às oito vou apanhar o comboio para Faro.",
+						"translation": "Завтра в восемь я еду на поезде в Фару.",
+						"focus": "vou",
+						"distractors": [
+							"hei",
+							"ir",
+							"vou de"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"haver"
+				]
+			}
+		},
+		{
+			"row": 20,
+			"label": "Герундий в европейском португальском",
+			"lesson": {
+				"id": "b1-gerund",
+				"level": "b1",
+				"title": "Герундий в европейском португальском: chegando и ao chegar",
+				"summary": "В Португалии герундий (falando, saindo) встречается в основном на письме; в речи он живёт в ir + герундий, в объяснениях дороги (passando a ponte) и в устойчивых выражениях (pensando bem). В разговоре «когда, при» — это ao + инфинитив, а действие в процессе — estar a + инфинитив.",
+				"pattern": [
+					"ao + инфинитив = когда, при: Ao sair, fecha a porta.",
+					"-ando, -endo, -indo (pôr → pondo), в основном на письме: Chegando a Lisboa, telefonou à mãe.",
+					"ir + герундий = постепенное изменение: A situação vai melhorando."
+				],
+				"body": [
+					"Герундий оканчивается на -ando, -endo или -indo (а у pôr и производных от него — на -ondo: pondo, compondo): falando, fazendo, saindo. Он образуется правильно даже у неправильных глаголов (tendo, vindo, pondo; заметьте, что vindo — это ещё и причастие прошедшего времени от vir: tenho vindo). В Бразилии герундий употребляют постоянно, а в Португалии гораздо реже, и главное — знать, когда его не ставить. Действие в процессе европейский португальский выражает через estar a + инфинитив: O bebé está a dormir. В Бразилии, а также местами в Алентежу и Алгарве говорят está dormindo, но это не та норма, которую вы изучаете. Та же конструкция a + инфинитив показывает, как кто-то что-то делает, особенно после глаголов движения: O Rui saiu de casa a correr (Руй выбежал из дома); в Бразилии — saiu correndo.",
+					"В Португалии герундий употребляется прежде всего на письме и в тщательной речи, чтобы указать время или причину главного действия, обычно в отдельной части предложения, через запятую. Здесь он очень похож на русское деепричастие, которое тоже звучит скорее книжно: Chegando a Lisboa, o Tiago telefonou à mãe («приехав в Лиссабон»). Sabendo que ia chover, a Rita levou o guarda-chuva («зная, что пойдёт дождь»). На письме он передаёт и образ действия: Respondeu sorrindo («ответил, улыбаясь»); в речи сказали бы respondeu a sorrir. Он может выражать и условие: Havendo tempo, passamos lá (если будет время, заедем). В речи сохраняются несколько устойчивых выражений, например pensando bem («если подумать»), а в объяснениях дороги герундий вполне обычен: Passando a ponte, é a primeira à direita. Ir + герундий для медленного, постепенного изменения распространено и в повседневной речи Португалии: A situação vai melhorando aos poucos (понемногу улучшается), Os dias vão ficando maiores.",
+					"В разговоре обычный короткий способ сказать «когда, при, в момент» — ao + инфинитив: Ao sair, não te esqueças de fechar a porta (уходя, не забудь закрыть дверь). Caí ao descer as escadas (я упал, спускаясь по лестнице). Обращаясь к собеседнику на tu, вы часто услышите личный инфинитив: Ao saíres, não te esqueças de fechar a porta. Оба варианта правильны. Quando + спрягаемый глагол в речи не менее распространено, так что не избегайте его: Quando saíres, não te esqueças de fechar a porta. Ao + инфинитив — повседневный партнёр письменных Chegando a Lisboa или Saindo de casa. Контрастный пример показывает ловушку: в русском нет особой формы для действия в процессе («ребёнок спит»), и легко взять для этого герундий, но в Португалии говорят O bebé está a dormir — с a и инфинитивом. Для причины или условия разговорная речь использует como и se: Como sabia que ia chover, a Rita levou o guarda-chuva; se houver tempo, passamos lá. Оставьте герундий для времени, образа действия, причины и условия на письме (в речи образ действия — a + инфинитив: saiu a correr), для объяснения дороги (passando a ponte), для ir + герундий и нескольких устойчивых выражений."
+				],
+				"examples": [
+					{
+						"id": "b1-gerund-1",
+						"text": "Ao sair, não te esqueças de fechar a porta.",
+						"translation": "Уходя, не забудь закрыть дверь.",
+						"focus": "Ao sair",
+						"distractors": [
+							"Ao saindo",
+							"Ao saído",
+							"Ao saio"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerund-2",
+						"text": "Chegando a Lisboa, o Tiago telefonou à mãe.",
+						"translation": "Приехав в Лиссабон, Тиагу позвонил маме.",
+						"focus": "Chegando",
+						"distractors": [
+							"Chegar",
+							"Chega",
+							"Chegam"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerund-3",
+						"text": "Sabendo que ia chover, a Rita levou o guarda-chuva.",
+						"translation": "Зная, что пойдёт дождь, Рита взяла зонтик.",
+						"focus": "Sabendo",
+						"distractors": [
+							"Saber",
+							"Sabe",
+							"Sabem"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerund-4",
+						"text": "A situação económica vai melhorando aos poucos.",
+						"translation": "Экономическая ситуация понемногу улучшается.",
+						"focus": "melhorando",
+						"distractors": [
+							"melhorado",
+							"melhorou",
+							"melhora"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerund-5",
+						"text": "Caí ao descer as escadas do metro.",
+						"translation": "Я упал, спускаясь по лестнице в метро.",
+						"focus": "ao descer",
+						"distractors": [
+							"ao descendo",
+							"ao desci",
+							"ao descido"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerund-6",
+						"text": "O Rui saiu de casa a correr.",
+						"translation": "Руй выбежал из дома.",
+						"focus": "a correr",
+						"distractors": [
+							"a correndo",
+							"de correr",
+							"ao correr"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerund-7",
+						"text": "Não faças barulho, o bebé está a dormir.",
+						"translation": "Не шуми, ребёнок спит.",
+						"focus": "a dormir",
+						"distractors": [
+							"a dormindo",
+							"de dormir",
+							"ao dormir"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 21,
+			"label": "Andar a, ficar a, pôr-se a",
+			"lesson": {
+				"id": "b1-andar-ficar",
+				"level": "b1",
+				"title": "Andar a, ficar a, pôr-se a, vir a, chegar a: в последнее время, остаться, начать, впоследствии, дойти до",
+				"summary": "Andar a + инфинитив говорит о том, чем вы заняты в последнее время или время от времени; ficar a — что вы остались и продолжали что-то делать; pôr-se a — что вы принялись что-то делать, часто вдруг. Vir a значит «впоследствии сделать», chegar a — «дойти до того, чтобы сделать».",
+				"pattern": [
+					"andar a + инфинитив (в последнее время, время от времени): Ando a estudar alemão.",
+					"ficar a + инфинитив (остаться и продолжать): Ficámos a conversar. / pôr-se a + инфинитив (начать, вдруг): Pôs-se a rir.",
+					"vir a + инфинитив (впоследствии): Veio a ser médica. / chegar a + инфинитив (дойти до): Cheguei a pensar nisso."
+				],
+				"body": [
+					"Эти конструкции строятся так же, как estar a: первый глагол спрягается, к нему добавляются a и инфинитив. Andar a описывает то, что происходит в последнее время, на протяжении дней или недель, часто с перерывами: Ando a estudar alemão (я сейчас учу немецкий, в последнее время), A Rita anda a dormir mal (Рита в последнее время плохо спит). К ходьбе andar здесь никакого отношения не имеет. С ним хорошо сочетаются ultimamente и nos últimos tempos. В вопросе он может звучать как лёгкий упрёк: Andas a fumar outra vez? (Ты опять куришь?) Ficar a + инфинитив значит, что вы остались и продолжали что-то делать, часто после ухода других или после окончания чего-то: Ficámos a conversar até tarde (Мы остались и проговорили допоздна). Ещё он значит «остаться на что-то»: Ficas a jantar? (Останешься поужинать?) Обратите внимание на очень частое устойчивое выражение ficar a saber — «узнать»: Fiquei a saber que ela vai casar (Я узнал, что она выходит замуж).",
+					"Pôr-se a значит «начать, приняться что-то делать», очень часто внезапно или в ответ на что-то, как русские «расплакаться», «рассмеяться»: O bebé pôs-se a chorar (Ребёнок вдруг расплакался). В простом утвердительном предложении местоимение ставится после глагола через дефис: pus-me, pôs-se, pusemo-nos (-s окончания -mos перед nos выпадает). Как всегда в европейском португальском, оно встаёт перед глаголом после não, nunca, já, também, só, ainda и подобных слов, после подлежащих вроде todos, ninguém и alguém, а также в придаточном, которое начинается с quando, que, se, porque и подобных слов: Não se pôs a chorar. Nunca me pus a pensar nisso. Todos se puseram a rir. Quando se pôs a rir, todos olharam para ela. Но местоимение остаётся после глагола при обычном подлежащем вроде a Sofia или ela, после e или mas и в главном предложении, следующем за придаточным с quando: A Sofia pôs-se a rir (A Sofia se pôs a rir — бразильский порядок). Olhou para mim e pôs-se a rir. Quando chegou a casa, pôs-se a cozinhar.",
+					"Vir a + инфинитив значит «впоследствии, со временем сделать что-то»; это немного книжно и часто встречается в рассказе: Ela veio a ser médica (Впоследствии она стала врачом). Очень употребительно оно и для того, что может случиться потом: Isso ainda pode vir a acontecer (Это ещё может когда-нибудь случиться). Для повседневного «в итоге, в конце концов» берите acabar por: Acabei por ficar em casa (В итоге я остался дома). Chegar a значит «дойти до того, чтобы действительно что-то сделать»: Cheguei a pensar em mudar de casa (Я даже подумывал о переезде). С não или nunca — что до этого дело так и не дошло: Não cheguei a ver o jogo (Матч я в итоге так и не посмотрел); Nunca cheguei a ver esse filme (Этот фильм я так и не собрался посмотреть).",
+					"Две вещи здесь сбивают с толку. Во-первых, andar a — не то же, что estar a. Estar a описывает то, что идёт сейчас, в этот момент или в этот период; andar a подчёркивает повторяющееся или растянутое во времени действие, а не одно действие, которым вы заняты прямо сейчас. В русском и то и другое — просто настоящее время («учу немецкий»), поэтому разницу нужно держать в голове. Estou a estudar alemão и Ando a estudar alemão обе правильны (вторая подчёркивает «в последнее время»), но объясняя, почему вы не можете что-то сделать прямо сейчас, говорят Estou a conduzir, а не Ando a conduzir. Во-вторых, в стандартном европейском португальском andar a и ficar a (как и estar a) требуют a + инфинитив. В Бразилии, а также в местной речи на юге Португалии и на Азорских островах вместо этого звучит герундий (ando estudando, ficamos conversando), но это не та норма, которую вы изучаете. Vir a, chegar a и pôr-se a везде употребляются с a + инфинитив."
+				],
+				"examples": [
+					{
+						"id": "b1-andar-ficar-1",
+						"text": "A Rita anda a estudar alemão à noite.",
+						"translation": "Рита в последнее время учит по вечерам немецкий.",
+						"focus": "a estudar",
+						"distractors": [
+							"em estudar",
+							"estudar",
+							"de estudar"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-andar-ficar-2",
+						"text": "Ontem a Inês e eu ficámos a conversar até à meia-noite.",
+						"translation": "Вчера мы с Инеш остались и проговорили до полуночи.",
+						"focus": "a conversar",
+						"distractors": [
+							"conversar",
+							"conversámos",
+							"em conversar"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-andar-ficar-3",
+						"text": "Quando ouviu a notícia, a Sofia pôs-se a chorar.",
+						"translation": "Услышав новость, София расплакалась.",
+						"focus": "pôs-se",
+						"distractors": [
+							"se pôs",
+							"põe-se",
+							"pôr-se"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-andar-ficar-4",
+						"text": "A Beatriz veio a ser diretora da escola onde estudou.",
+						"translation": "Беатриш впоследствии стала директором школы, в которой училась.",
+						"focus": "veio",
+						"distractors": [
+							"pôs-se",
+							"põe-se",
+							"vieram"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-andar-ficar-5",
+						"text": "Nunca cheguei a ver esse filme; não tive tempo.",
+						"translation": "Этот фильм я так и не собрался посмотреть: не было времени.",
+						"focus": "cheguei",
+						"distractors": [
+							"chego",
+							"pus-me",
+							"chegar"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-andar-ficar-6",
+						"text": "Agora não posso atender: estou a conduzir.",
+						"translation": "Сейчас не могу ответить: я за рулём.",
+						"focus": "estou",
+						"distractors": [
+							"ando",
+							"cheguei"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"andar",
+					"ficar",
+					"pôr",
+					"vir",
+					"chegar"
+				]
+			}
+		},
+		{
+			"row": 22,
+			"label": "Причина и уступка: como, já que, apesar de, embora",
+			"lesson": {
+				"id": "b1-cause-concession",
+				"level": "b1",
+				"title": "Причина и уступка: porque, como, já que, apesar de, embora",
+				"summary": "Причину вводят porque (после главной мысли), como (перед ней) или já que и visto que (в любом месте). Уступку выражают apesar de с существительным или инфинитивом («несмотря на»), а также embora или ainda que («хотя») и mesmo que («даже если») с conjuntivo.",
+				"pattern": [
+					"главная мысль + porque + причина / Como + причина, главная мысль: Como estava a chover, ficámos em casa.",
+					"apesar de + существительное или инфинитив: apesar da chuva, apesar de estar cansada",
+					"embora / mesmo que / ainda que + conjuntivo: Embora seja tarde, ..."
+				],
+				"body": [
+					"Обычное слово для причины — porque («потому что»), и оно, как правило, стоит после главной мысли: Fiquei em casa porque estava com febre. Если вы хотите поставить причину вперёд, берите como («так как, поскольку»); придаточное с como должно стоять перед главным, обычно в начале предложения: Como estava a chover, ficámos em casa. Já que и visto que («раз уж, поскольку») могут стоять и в начале, и в конце и вводят причину, которую собеседник уже знает или принимает: Já que estás aqui, ajuda-me («раз уж ты здесь, помоги мне»). Visto que звучит немного официальнее. Все они требуют обычного изъявительного наклонения. Перед существительным ставится por causa de («из-за»), никогда не porque: Ficámos em casa por causa da chuva.",
+					"Чтобы сказать, что что-то происходит вопреки чему-то, есть два вида средств. Apesar de («несмотря на») — предлог, поэтому после него идёт существительное или инфинитив, но никогда не спрягаемый глагол. De сливается с артиклем: apesar da chuva, apesar do frio. С инфинитивом: Apesar de estar cansada, a Inês foi ao ginásio. Инфинитив получает личные окончания по своему подлежащему (infinitivo pessoal), совпадает ли оно с подлежащим главного глагола или нет: Apesar de estarmos atrasados, parámos para tomar café; apesar de estares doente. С eu, ele, ela и você он выглядит как обычный инфинитив. Если подлежащее выражено существительным, оно ставится перед инфинитивом: Apesar de os bilhetes serem caros, fomos ao concerto. В тщательном письме de не сливается с артиклем этого подлежащего (apesar de os bilhetes), хотя в речи часто говорят apesar dos bilhetes serem. Embora («хотя») — союз, поэтому после него идёт целое придаточное, и глагол в нём всегда стоит в conjuntivo: Embora o hotel seja caro, vale a pena. Для прошлого берите pretérito imperfeito do conjuntivo: embora estivesse cansada. Для действия, завершённого до другого прошлого события, — pretérito mais-que-perfeito composto do conjuntivo: Embora tivesse estudado muito, chumbou (Хотя он много занимался, он провалился; chumbar — провалить экзамен). Встретится и pretérito perfeito composto do conjuntivo: Embora tenha estudado muito, chumbou. Mesmo que («даже если») тоже требует conjuntivo: Mesmo que chova, vamos à praia. Ainda que значит почти то же, что embora или mesmo que, и звучит официальнее.",
+					"Следите за двумя противопоставлениями. Como в значении причины работает только перед главной мыслью: можно сказать Como estava com febre, fiquei em casa, но после главной мысли нужно porque, а не como. И хотя по-русски «хотя» и «несмотря на» близки, в португальском они строятся по-разному: apesar de + инфинитив (apesar de estar), но embora + conjuntivo (embora esteja). Никогда не ставьте спрягаемый глагол сразу после apesar de и никогда не ставьте изъявительное наклонение после embora — русское «хотя» сочетается с обычным изъявительным, и это главный источник ошибок. Не путайтесь и с vou-me embora (я ухожу): здесь embora значит «прочь», а не «хотя»."
+				],
+				"examples": [
+					{
+						"id": "b1-cause-concession-1",
+						"text": "Como estava a chover, ficámos em casa a ver filmes.",
+						"translation": "Так как шёл дождь, мы остались дома и смотрели фильмы.",
+						"focus": "Como",
+						"distractors": [
+							"Embora",
+							"Apesar de",
+							"Mesmo que"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-cause-concession-2",
+						"text": "Fiquei em casa porque estava com febre.",
+						"translation": "Я остался дома, потому что у меня была температура.",
+						"focus": "porque",
+						"distractors": [
+							"como",
+							"apesar de",
+							"embora"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-cause-concession-3",
+						"text": "Já que estás em Lisboa, vem jantar connosco amanhã.",
+						"translation": "Раз уж ты в Лиссабоне, приходи завтра к нам на ужин.",
+						"focus": "Já que",
+						"distractors": [
+							"Embora",
+							"Apesar de",
+							"Mesmo que"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-cause-concession-4",
+						"text": "Apesar da chuva, fomos a Sintra no domingo.",
+						"translation": "Несмотря на дождь, в воскресенье мы съездили в Синтру.",
+						"focus": "Apesar da",
+						"distractors": [
+							"Apesar a",
+							"Embora",
+							"Mesmo que"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-cause-concession-5",
+						"text": "Apesar de estar cansada, a Inês foi ao ginásio.",
+						"translation": "Несмотря на усталость, Инеш пошла в спортзал.",
+						"focus": "estar",
+						"distractors": [
+							"esteja",
+							"está",
+							"estava"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-cause-concession-6",
+						"text": "Embora o hotel seja caro, vale a pena.",
+						"translation": "Хотя отель дорогой, он того стоит.",
+						"focus": "seja",
+						"distractors": [
+							"é",
+							"ser",
+							"era"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-cause-concession-7",
+						"text": "Mesmo que chova, vamos à praia amanhã.",
+						"translation": "Даже если пойдёт дождь, завтра мы идём на пляж.",
+						"focus": "chova",
+						"distractors": [
+							"chove",
+							"choveu",
+							"chover"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"já que",
+					"visto que",
+					"apesar de",
+					"embora",
+					"mesmo que",
+					"ainda que"
+				]
+			}
+		},
+		{
+			"row": 23,
+			"label": "Связь мыслей: no entanto, portanto, aliás, ou seja",
+			"lesson": {
+				"id": "b1-connectors",
+				"level": "b1",
+				"title": "Связь мыслей: no entanto, portanto, aliás, ou seja",
+				"summary": "Связки показывают, как соотносятся мысли: no entanto, contudo и porém («однако»), portanto и por isso («поэтому»), aliás («более того; вернее»), ou seja и isto é («то есть»), além disso («кроме того») и на письме pois («так как»).",
+				"pattern": [
+					"противопоставление: no entanto, contudo, porém / следствие: por isso, portanto",
+					"добавление: além disso / более того, вернее: aliás / пояснение: ou seja, isto é / причина (письм.): pois",
+					"Предложение. No entanto, ... / ..., por isso ... / ..., ou seja, ..."
+				],
+				"body": [
+					"Связки показывают, как одно предложение соотносится со следующим. Внутри одного предложения в повседневной речи противопоставление выражают через mas («но»). Начиная новое предложение или в более тщательной речи, берите no entanto, contudo или porém («однако»). Обычно они стоят первыми и за ними идёт запятая, но могут стоять и внутри предложения, выделенные запятыми, как русское «однако»: O plano é bom. É, no entanto, muito caro. Contudo и porém звучат более письменно, чем no entanto. Осторожно с entretanto: в Португалии оно обычно значит «тем временем» (Entretanto, a Rita chegou); значение «однако» гораздо чаще встречается в Бразилии. Следствие вводят por isso («поэтому») или portanto («следовательно, значит»). В речи очень распространено и então («так что»): Estava a chover, então fiquei em casa. В Португалии portanto часто служит в речи и словом-паразитом, примерно как русское «значит» или «так вот».",
+					"Aliás в Португалии очень частотно. Оно добавляет более сильный довод («более того, кстати, вообще-то»): Gosto do Porto; aliás, é a minha cidade preferida. Оно может и поправлять только что сказанное («вернее, то есть»): Vemo-nos na terça, aliás, na quarta. Ou seja и isto é («то есть, иначе говоря») поясняют или перефразируют: daqui a dois dias, ou seja, na sexta. Além disso («кроме того, к тому же») добавляет ещё один довод. Pois на письме значит «так как, ибо»: Não saí, pois estava a chover. В этом значении оно всегда стоит после главной мысли и никогда в начале предложения: нельзя сказать Pois estava a chover, não saí. В речи одно pois обычно значит «да, вот именно» (Pois é!), так что pois в значении «так как» оставьте для письма.",
+					"Чаще всего путают por isso и porque. Por isso вводит следствие, porque — причину: Estava doente, por isso não fui trabalhar (Я был болен, поэтому не пошёл на работу), но Não fui trabalhar porque estava doente. Если поставить porque вместо por isso (Estava doente porque não fui trabalhar), получится, что вы заболели оттого, что не пошли на работу. Это та же разница, что между русскими «поэтому» и «потому что», которые тоже легко перепутать. Кроме того, no entanto и portanto похожи внешне, но значат почти противоположное: no entanto — «однако», portanto — «следовательно»."
+				],
+				"examples": [
+					{
+						"id": "b1-connectors-1",
+						"text": "O hotel é bonito. No entanto, os quartos são pequenos.",
+						"translation": "Отель красивый. Однако номера маленькие.",
+						"focus": "No entanto",
+						"distractors": [
+							"Portanto",
+							"Por isso",
+							"Ou seja"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-connectors-2",
+						"text": "O museu fecha às seis, portanto temos de sair já.",
+						"translation": "Музей закрывается в шесть, так что нам пора уходить.",
+						"focus": "portanto",
+						"distractors": [
+							"porque",
+							"pois",
+							"embora"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-connectors-3",
+						"text": "Estava doente, por isso não fui trabalhar.",
+						"translation": "Я был болен, поэтому не пошёл на работу.",
+						"focus": "por isso",
+						"distractors": [
+							"porque",
+							"no entanto",
+							"embora"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-connectors-4",
+						"text": "Gosto muito do Porto; aliás, é a minha cidade preferida.",
+						"translation": "Мне очень нравится Порту; более того, это мой любимый город.",
+						"focus": "aliás",
+						"distractors": [
+							"porém",
+							"contudo",
+							"no entanto"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-connectors-5",
+						"text": "A reunião é na terça, ou seja, daqui a dois dias.",
+						"translation": "Совещание во вторник, то есть через два дня.",
+						"focus": "ou seja",
+						"distractors": [
+							"porém",
+							"contudo",
+							"no entanto"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-connectors-6",
+						"text": "O passeio é barato. Além disso, inclui o almoço.",
+						"translation": "Экскурсия недорогая. К тому же в неё входит обед.",
+						"focus": "Além disso",
+						"distractors": [
+							"Portanto",
+							"Por isso",
+							"Ou seja"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-connectors-7",
+						"text": "Não fui à festa, pois tinha um exame no dia seguinte.",
+						"translation": "Я не пошёл на вечеринку, так как на следующий день у меня был экзамен.",
+						"focus": "pois",
+						"distractors": [
+							"portanto",
+							"no entanto",
+							"por isso"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"no entanto",
+					"contudo",
+					"porém",
+					"portanto",
+					"por isso",
+					"aliás",
+					"ou seja",
+					"isto é",
+					"além disso",
+					"pois"
+				]
+			}
+		},
+		{
+			"row": 24,
+			"label": "Qualquer, cada, ambos",
+			"lesson": {
+				"id": "b1-qualquer-cada",
+				"level": "b1",
+				"title": "Qualquer, cada, todo, ambos: любой, каждый, весь, оба",
+				"summary": "Qualquer значит «любой» (мн. ч. quaisquer), cada — «каждый» и никогда не меняется, todo o — «весь, целый», todos os — «каждый, все», ambos — «оба». «Я ничего не хочу» — Não quero nada.",
+				"pattern": [
+					"qualquer + сущ. в ед. ч. (quaisquer + мн. ч.): qualquer pessoa, a qualquer hora",
+					"cada + сущ. в ед. ч., не изменяется: cada dia, cada aluno, cada um, cada uma / раз в два дня: de dois em dois dias",
+					"todo o dia (весь день) / todos os dias (каждый день) / ambos os, ambas as + сущ. во мн. ч."
+				],
+				"body": [
+					"Qualquer значит «любой, какой угодно, всё равно какой». Оно стоит перед существительным в единственном числе и одинаково для мужского и женского рода: qualquer livro, qualquer pessoa, a qualquer hora. Множественное число — quaisquer (-quer остаётся в конце), но нужно оно редко. Qualquer coisa — «что угодно», qualquer um или qualquer uma — «кто угодно, любой из них». После существительного с um или uma оно значит «какой-нибудь, неважно какой»: Dá-me um livro qualquer (Дай мне какую-нибудь книгу).",
+					"Cada («каждый») никогда не изменяется, и существительное после него стоит в единственном числе: cada dia, cada aluno, cada pessoa. С числительным cada значит «каждые», и существительное стоит во множественном числе, как в русском «каждые два дня»: cada dois dias или a cada dois dias. Однако в повседневном европейском португальском так обычнее всего говорят через de dois em dois dias: Tomo o comprimido de oito em oito horas (Я принимаю таблетку каждые восемь часов). Отдельно говорят cada um или cada uma («каждый из них»). Todo ведёт себя примерно как русские «весь» и «все». Todo o или toda a + существительное в единственном числе значит «весь, целый»: todo o dia (весь день), toda a cidade (весь город). В речи часто ставят существительное вперёд: o dia todo, a cidade toda. Запомните toda a gente — «все, все люди» (в Бразилии — todo mundo; в Португалии todo o mundo обычно значит «весь мир»). В устойчивых выражениях и официальных текстах todo o + единственное число может значить и «всякий, любой»: todo o tipo de (всякого рода), em todo o caso (в любом случае).",
+					"Todos os или todas as + существительное во множественном числе значит «каждый, все»: todos os dias (каждый день), todas as semanas. В Португалии артикль после todo обязателен (но не перед este, esse, aquele: todo este tempo, toda essa gente), и поскольку в русском артиклей нет, его особенно легко забыть. В Бразилии встречается todo dia в значении «каждый день», но это не европейская форма. Не путайте todo с tudo («всё»), которое стоит само по себе и никогда не меняется: Comi tudo, но Comi o bolo todo. Ambos и ambas («оба», «обе») согласуются с существительным, и за ними идёт артикль: ambos os pais, ambas as mãos. В речи чаще говорят os dois и as duas.",
+					"Несколько противопоставлений. Todo o dia — не «каждый день»: Choveu todo o dia значит «дождь шёл весь день»; «каждый день» — todos os dias. Для «я ничего не хочу» португальский, как и русский, ставит после não отрицательное слово: Não quero nada. Не берите здесь qualquer coisa: в повседневной речи Não quero qualquer coisa значит «я не хочу что попало»; чтобы сказать это ясно, говорят Não quero uma coisa qualquer. В вопросах русскому «какие-нибудь» соответствует не qualquer: Tens alguma pergunta? или просто Tens perguntas? (Есть вопросы?). Для «никакой» с существительным берите nenhum или nenhuma, перед существительным или после него; после него сильнее: Não há nenhum problema / Não há problema nenhum. В более официальном языке Португалии встретится и qualquer перед существительным после não в том же значении: Não há qualquer problema (Нет никакой проблемы). Так говорят с существительными вроде problema, dúvida или razão; в повседневной речи обычнее nenhum. А вот в qualquer coisa слышат значение «что попало», так что там это официальное употребление не помогает."
+				],
+				"examples": [
+					{
+						"id": "b1-qualquer-cada-1",
+						"text": "Podes ligar-me a qualquer hora.",
+						"translation": "Можешь звонить мне в любое время.",
+						"focus": "qualquer",
+						"distractors": [
+							"quaisquer",
+							"ambas",
+							"todos"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-qualquer-cada-2",
+						"text": "Cada aluno tem de trazer um dicionário.",
+						"translation": "Каждый ученик должен принести словарь.",
+						"focus": "Cada",
+						"distractors": [
+							"Cadas",
+							"Todos",
+							"Ambos"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-qualquer-cada-3",
+						"text": "Comprei duas camisolas e cada uma custou vinte euros.",
+						"translation": "Я купил два свитера, и каждый стоил двадцать евро.",
+						"focus": "cada uma",
+						"distractors": [
+							"cada um",
+							"cada umas",
+							"cadas uma"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-qualquer-cada-4",
+						"text": "Ontem choveu todo o dia, por isso ficámos em casa.",
+						"translation": "Вчера весь день шёл дождь, поэтому мы остались дома.",
+						"focus": "todo o dia",
+						"distractors": [
+							"todos os dias",
+							"cada dia",
+							"qualquer dia"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-qualquer-cada-5",
+						"text": "Vou ao ginásio todos os dias de manhã.",
+						"translation": "Я каждое утро хожу в спортзал.",
+						"focus": "todos os dias",
+						"distractors": [
+							"todo o dia",
+							"todas as dias",
+							"quaisquer dias"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-qualquer-cada-6",
+						"text": "Ambas as irmãs da Rita vivem em Braga.",
+						"translation": "Обе сестры Риты живут в Браге.",
+						"focus": "Ambas as",
+						"distractors": [
+							"Ambos os",
+							"Ambas",
+							"Ambos as"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-qualquer-cada-7",
+						"text": "Não quero nada, obrigado.",
+						"translation": "Мне ничего не нужно, спасибо.",
+						"focus": "nada",
+						"distractors": [
+							"qualquer",
+							"cada coisa",
+							"alguma coisa"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"qualquer",
+					"cada",
+					"todo",
+					"ambos"
+				]
+			}
+		},
+		{
+			"row": 25,
+			"label": "Глаголы с предлогами",
+			"lesson": {
+				"id": "b1-verb-prepositions",
+				"level": "b1",
+				"title": "Глаголы с предлогами: pensar em, gostar de, sonhar com, chegar a",
+				"summary": "Многие португальские глаголы требуют определённого предлога: pensar em, sonhar com, precisar de, chegar a. Em, de и a сливаются с артиклем (no, ao), em и de — ещё и с isso или ele (nisso, dele), а com — нет (com o mar). В вопросе предлог всегда стоит при вопросительном слове.",
+				"pattern": [
+					"em: pensar em, acreditar em | de: gostar de, precisar de, depender de, lembrar-se de, esquecer-se de",
+					"com: sonhar com, casar com, concordar com | движение: chegar a, ir a, ir para",
+					"em + isso = nisso; de + ele = dele; em + o = no; de + a = da; но com + o = com o"
+				],
+				"body": [
+					"Многие португальские глаголы требуют определённого предлога перед лицом или предметом. Как и в русском («думать о», «зависеть от»), предлог нельзя просто опустить, но совпадает он с русским далеко не всегда, поэтому не переносите русские предлоги. С em: pensar em (думать о) и acreditar em (верить кому-то, во что-то): Acredito em ti (Я тебе верю или Я в тебя верю). Для мнения говорят pensar de или, чаще, achar: O que pensas disso? или O que achas disso? (Что ты об этом думаешь?) Pensar em — о том, что у вас на уме: Penso muito nisso (Я много об этом думаю). С de: gostar de (нравиться, любить; по-русски без предлога: «я люблю кофе» — Gosto de café), precisar de (нуждаться в, «мне нужно»), depender de (зависеть от), lembrar-se de (помнить, вспоминать) и esquecer-se de (забывать). Esquecer можно употребить и без -se, и без de: Esqueci a chave значит то же, что Esqueci-me da chave. А вот Esqueci da chave, смешивающее оба варианта, — бразильская разговорная форма, в Португалии ошибочная. Точно так же Lembro de ti без -se — бразильское; в Португалии говорят Lembro-me de ti. Без -se lembrar обычно значит «напоминать»: Lembra-me de ligar à Ana (Напомни мне позвонить Ане). Здесь me — тот, кому напоминают: Lembra-me (напомни мне) — не то же, что Lembro-me (я помню). С com: sonhar com (видеть во сне, мечтать о — по-русски «о», а не «с»), casar com (жениться на, выйти замуж за) и concordar com (соглашаться с). Поэтому Casou com a Rita (Он женился на Рите); casar-se com так же употребительно: Casou-se com a Rita. Учите каждый глагол вместе с его предлогом, как одно целое.",
+					"Em, de и a сливаются с последующим артиклем (no, do, ao, à), а также por (pelo, pela). Em и de сливаются и с указательными местоимениями (neste, desse, nisso, daquela), а a — только с aquele, aquela и aquilo (àquele, àquilo); a este и a isso пишутся раздельно. Em и de сливаются также с ele и ela (dele, nela). Примеры: Penso no exame (em + o), Preciso da chave (de + a), Gosto daquela praia (de + aquela), Lembro-me dele (de + ele), Vou pensar nisso (em + isso). Com не сливается ни с артиклем, ни с ele и ela (com o, com a, com ele), но com + mim, ti, si и nós дают comigo, contigo, consigo и connosco. В Португалии consigo — ещё и вежливое «с вами» (Posso falar consigo?), а с vocês говорят и com vocês, и convosco. Перед существительным без артикля или инфинитивом предлог стоит отдельно: Gosto de café, Esqueci-me de fechar a porta, Preciso de sair cedo.",
+					"Перед que + придаточное некоторые из этих глаголов обычно теряют предлог: Preciso que me ajudes, Gosto que me telefonem, Concordo que é caro. В тщательном письме его могут сохранить: Preciso de que me ajudes. С lembrar-se и esquecer-se нормативная форма сохраняет de: Lembro-me de que ele disse isso, Esqueci-me de que hoje é feriado; lembro-me que без de — разговорное. Когда ele или ela либо существительное с артиклем служат подлежащим инфинитива, в тщательном письме de пишется отдельно: antes de ele chegar, antes de o comboio chegar. С местоимениями-дополнениями o и a предлог de никогда не сливается: Esqueci-me de o trazer (Я забыл его принести). В вопросе предлог всегда стоит при вопросительном слове, обычно в начале: Em que estás a pensar? (О чём ты думаешь?), De quem gostas mais? (Кто тебе больше нравится?) В речи всё сочетание может стоять и в конце, причём que становится quê: Estás a pensar em quê? Но, как и в русском, предлог никогда не остаётся в конце один: Que estás a pensar em? — ошибка.",
+					"Чаще всего ошибаются с глаголами движения. В Португалии прибывают куда-то с a: Chegámos ao Porto às dez, Cheguei a casa tarde. Casa в значении «дом, домой» идёт без артикля: chegar a casa, ir a casa, ir para casa, estar em casa (а не à casa, na casa). О чужом доме европейский португальский тоже говорит без артикля: Estou em casa da Ana, Fomos a casa dos meus pais, Jantámos em casa da Ana. Артикль возвращается, когда имеется в виду дом как здание, обычно с описанием: Passámos o verão na casa de férias da Ana, Fomos à casa nova dos meus pais. В Бразилии часто говорят chegar em (chegou no Porto), но в европейском португальском ставится a, так что Chegámos no Porto — ошибка; не подсказывайте себе русским «в» («приехали в Порту»). С ir и a, и para значат «в, на, к». Ir a типично для визита или дела: Vou ao médico, Vamos a Sintra no domingo, Vou a casa buscar o casaco. Ir para — о месте, где вы останетесь или обоснуетесь, а в повседневной речи и о привычных направлениях: Vou para casa, Vou para o trabalho, O Tiago foi para Londres trabalhar."
+				],
+				"examples": [
+					{
+						"id": "b1-verb-prepositions-1",
+						"text": "O Pedro pensa sempre no trabalho.",
+						"translation": "Педру всё время думает о работе.",
+						"focus": "no",
+						"distractors": [
+							"do",
+							"com o",
+							"ao"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-verb-prepositions-2",
+						"text": "Esta noite sonhei com o mar.",
+						"translation": "Сегодня ночью мне снилось море.",
+						"focus": "com o",
+						"distractors": [
+							"do",
+							"ao",
+							"em o"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-verb-prepositions-3",
+						"text": "Lembras-te dele? Estudou connosco em Coimbra.",
+						"translation": "Ты его помнишь? Он учился с нами в Коимбре.",
+						"focus": "dele",
+						"distractors": [
+							"de ele",
+							"nele",
+							"com ele"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-verb-prepositions-4",
+						"text": "Esqueci-me de comprar pão.",
+						"translation": "Я забыл купить хлеб.",
+						"focus": "de",
+						"distractors": [
+							"em",
+							"a",
+							"com"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-verb-prepositions-5",
+						"text": "Vou pensar nisso e depois digo-te.",
+						"translation": "Я подумаю об этом и потом тебе скажу.",
+						"focus": "nisso",
+						"distractors": [
+							"em isso",
+							"com isso",
+							"a isso"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-verb-prepositions-6",
+						"text": "Não concordo nada com isso.",
+						"translation": "Я с этим совершенно не согласен.",
+						"focus": "com isso",
+						"distractors": [
+							"disso",
+							"a isso",
+							"para isso"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-verb-prepositions-7",
+						"text": "Chegámos ao Porto às dez da noite.",
+						"translation": "Мы приехали в Порту в десять вечера.",
+						"focus": "ao",
+						"distractors": [
+							"no",
+							"à",
+							"na"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-verb-prepositions-8",
+						"text": "Amanhã vou ao médico às nove.",
+						"translation": "Завтра в девять я иду к врачу.",
+						"focus": "ao",
+						"distractors": [
+							"no",
+							"do",
+							"à"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 26,
+			"label": "Ser, estar и ficar: другие употребления",
+			"lesson": {
+				"id": "b1-ser-estar-3",
+				"level": "b1",
+				"title": "Ser para, estar para, estar com, ficar de, ficar por",
+				"summary": "Ser, estar и ficar образуют устойчивые конструкции с para, com, de и por. Они говорят о том, для чего что-то нужно, что вот-вот случится, как вы себя чувствуете (estar com fome), что кто-то обещал сделать и что ещё осталось сделать.",
+				"pattern": [
+					"ser para + сущ. или инфинитив: Isto é para comer? | estar para + инфинитив: O comboio está para chegar.",
+					"estar com + сущ.: estar com fome, com sede, com sono, com frio, com pressa, com medo",
+					"ficar de + инфинитив (обещать): Ficou de me ligar. | ficar por + инфинитив (ещё не сделано): Ficou por fazer."
+				],
+				"body": [
+					"С para глаголы ser и estar значат совсем разное. Ser para говорит, для чего или для кого что-то предназначено: Este bolo é para a festa (Этот торт для праздника), Isto é para comer? (Это едят?), É para levar? (С собой?). É para + инфинитив передаёт и указание: É para entregar amanhã (Это нужно сдать завтра). Estar para + инфинитив значит, что что-то вот-вот произойдёт: O comboio está para chegar (Поезд вот-вот прибудет). О человеке это часто значит «собираться»: Estava para te ligar (Я как раз собирался тебе позвонить). В речи чаще услышите estar quase a: O comboio está quase a chegar. Estar prestes a значит то же самое и звучит немного официальнее. С отрицанием não estar para + сущ. или инфинитив значит «быть не в настроении»: Hoje não estou para festas (Сегодня мне не до праздников).",
+					"Estar com + существительное говорит о том, как вы себя чувствуете сейчас. По-русски здесь часто прилагательное или безличная конструкция («я голоден», «мне холодно»): estar com fome (быть голодным), com sede (хотеть пить), com sono (хотеть спать), com frio (мёрзнуть), com calor (страдать от жары), com pressa (спешить), com medo (бояться). Артикля нет: Estou com fome, а не com a fome. Для «очень» берите muito или muita в согласии с существительным: muita fome, muita sede, muito frio, muito sono. Сравните Estou com frio (Мне холодно) и Está frio (Холодно — о погоде). Ter с теми же существительными значит то же самое и в Португалии так же употребительно для того, что вы чувствуете сейчас: Tenho fome, Tenho frio, Tenho sono. Для общего или постоянного чувства обычно выбирают ter: Tenho medo de cães. Estar com очень употребительно и для временной болезни или боли, примерно как русское «у меня»: Estou com febre (у меня температура), Ela está com gripe, Estou com dores de cabeça; ter здесь так же нормально: Tenho febre, Tenho dores de cabeça. Осторожно: estar constipado значит «быть простуженным», а не «страдать запором» (это ter prisão de ventre). Никогда не опускайте com после estar: Estou fome — ошибка.",
+					"У ficar две конструкции, которые путают. Ficar de + инфинитив значит, что кто-то договорился или пообещал что-то сделать позже: O Miguel ficou de me ligar (Мигел обещал мне позвонить), Ficámos de jantar juntos na sexta (Мы договорились поужинать вместе в пятницу). Подлежащее — тот, кто обещал. Ficar por + инфинитив значит, что что-то осталось несделанным и его ещё предстоит сделать: A louça ficou por lavar (Посуда осталась немытой), Ficaram muitas perguntas por responder. Здесь подлежащее — то, что ждёт своей очереди. Вещь ничего обещать не может, поэтому A louça ficou de lavar — ошибка. Estar por работает так же для нынешнего состояния: A louça ainda está por lavar (Посуда до сих пор не вымыта)."
+				],
+				"examples": [
+					{
+						"id": "b1-ser-estar-3-1",
+						"text": "Este bolo é para a festa da Sofia.",
+						"translation": "Этот торт для праздника Софии.",
+						"focus": "é para",
+						"distractors": [
+							"está para",
+							"está com",
+							"fica de"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ser-estar-3-2",
+						"text": "O comboio está para chegar.",
+						"translation": "Поезд вот-вот прибудет.",
+						"focus": "está para",
+						"distractors": [
+							"está de",
+							"fica de",
+							"está com"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ser-estar-3-3",
+						"text": "Estamos com muita fome, vamos jantar?",
+						"translation": "Мы ужасно проголодались, пойдём ужинать?",
+						"focus": "Estamos com",
+						"distractors": [
+							"Somos com",
+							"Temos com",
+							"Estamos de"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ser-estar-3-4",
+						"text": "A Beatriz está com medo de conduzir com esta chuva.",
+						"translation": "Беатриш боится ехать за рулём в такой дождь.",
+						"focus": "está com",
+						"distractors": [
+							"é com",
+							"tem com",
+							"está de"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ser-estar-3-5",
+						"text": "O Miguel ficou de me ligar ao fim do dia.",
+						"translation": "Мигел обещал позвонить мне в конце дня.",
+						"focus": "ficou de",
+						"distractors": [
+							"ficou por",
+							"ficou com",
+							"está com"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ser-estar-3-6",
+						"text": "A louça ficou por lavar.",
+						"translation": "Посуда осталась немытой.",
+						"focus": "por",
+						"distractors": [
+							"de",
+							"em",
+							"com"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"ser",
+					"estar",
+					"ficar"
+				]
+			}
+		},
+		{
+			"row": 27,
+			"label": "Ещё о сравнении: cada vez mais, quanto mais",
+			"lesson": {
+				"id": "b1-comparison-2",
+				"level": "b1",
+				"title": "Ещё о сравнении: cada vez mais, quanto mais ..., mais ..., tão ... que",
+				"summary": "Cada vez mais или menos передают изменение со временем, quanto mais ..., mais ... — две вещи, растущие вместе. O mais ... possível значит «как можно ...», tão ... que — «так ..., что», а с числами говорят mais de, а не mais do que.",
+				"pattern": [
+					"cada vez mais / menos + прилагательное, наречие или сущ.: Está cada vez mais frio.",
+					"quanto mais ..., mais ...: Quanto mais estudas, mais aprendes. | o mais cedo possível",
+					"tão + прил. или нареч. + que | глагол + tanto que | tanto(s), tanta(s) + сущ. + que | mais de cem, но mais do que eu"
+				],
+				"body": [
+					"Чтобы сказать, что что-то со временем всё растёт или уменьшается, поставьте cada vez mais или cada vez menos («всё больше», «всё меньше») перед прилагательным, наречием или существительным: Os preços estão cada vez mais altos (цены всё выше), Há cada vez menos gente nas aldeias. По-португальски это естественный способ так сказать. Mais e mais звучит как калька. С bom и bem, mau и mal вместо этого берут melhor и pior: Falas cada vez melhor, O tempo está cada vez pior (не cada vez mais bom и не Falas cada vez mais bem; mais bem употребляется только перед причастием прошедшего времени: Está cada vez mais bem pago). Grande превращается в maior (cada vez maior, никогда не mais grande). В Португалии повседневная форма от pequeno — mais pequeno (cada vez mais pequeno); menor звучит официальнее или абстрактнее. С глаголом cada vez может стоять и впереди, а mais — после глагола: Cada vez gosto mais de Lisboa.",
+					"Чтобы сказать, что две вещи растут вместе, используют quanto mais ..., mais ... Это точно соответствует русскому «чем больше ..., тем больше ...», только второе слово «тем» не переводится: Quanto mais leio, mais quero ler. Mais и menos можно сочетать: Quanto mais trabalho, menos durmo. Если речь о будущем, глагол после quanto mais стоит в будущем времени конъюнктива (futuro do conjuntivo): Quanto mais cedo chegares, melhor (Чем раньше ты придёшь, тем лучше). Есть и короткая устойчивая форма: Quanto mais cedo, melhor (Чем раньше, тем лучше).",
+					"O mais ... possível значит «как можно ...»: Liga-me o mais depressa possível, Chega o mais cedo possível. O не меняется, как и possível, даже если речь о женщине: Ela chegou o mais cedo possível. А прилагательное в середине согласуется: Quero uma casa o mais barata possível, Tenta ficar o mais calma possível (женщине). Когда артикль относится к существительному, он согласуется как обычно, и тогда possível тоже ставится во множественном числе: a casa mais barata possível, os preços mais baixos possíveis. Для «так ..., что» ставьте tão перед прилагательным или наречием: Estava tão cansada que adormeci no sofá. После глагола — tanto: Choveu tanto que a rua ficou cheia de água. Перед существительным tanto согласуется с ним: tanta gente, tantos livros. Например: Havia tanta gente que não consegui entrar.",
+					"Русскому «больше» здесь соответствуют две разные формы. С числом или количеством говорят mais de или menos de: mais de cem pessoas (больше ста человек), menos de dez euros, há mais de três anos. Чтобы сравнить двух людей или два предмета, говорят mais do que (или mais que): O meu irmão ganha mais do que eu, Gosto mais de praia do que de campo. Русское различие «больше ста» и «больше, чем я» хорошо помогает это запомнить. Поэтому Na festa havia mais do que cem pessoas звучит неправильно: с числом — mais de, а mais do que — только при сравнении."
+				],
+				"examples": [
+					{
+						"id": "b1-comparison-2-1",
+						"text": "Os preços estão cada vez mais altos.",
+						"translation": "Цены становятся всё выше.",
+						"focus": "cada vez mais",
+						"distractors": [
+							"cada vez muito",
+							"cada vezes mais",
+							"toda a vez mais"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-comparison-2-2",
+						"text": "Quanto mais leio, mais quero ler.",
+						"translation": "Чем больше я читаю, тем больше хочется читать.",
+						"focus": "Quanto mais",
+						"distractors": [
+							"O mais",
+							"Tão mais",
+							"Cada mais"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-comparison-2-3",
+						"text": "Liga-me o mais depressa possível, por favor.",
+						"translation": "Позвони мне как можно скорее, пожалуйста.",
+						"focus": "o mais",
+						"distractors": [
+							"a mais",
+							"o tão",
+							"o muito"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-comparison-2-4",
+						"text": "Estava tão cansada que adormeci no sofá.",
+						"translation": "Я так устала, что уснула на диване.",
+						"focus": "tão",
+						"distractors": [
+							"tanto",
+							"tanta",
+							"muito"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-comparison-2-5",
+						"text": "Choveu tanto que a rua ficou cheia de água.",
+						"translation": "Дождь шёл так сильно, что улицу залило водой.",
+						"focus": "tanto",
+						"distractors": [
+							"tão",
+							"tanta",
+							"tantos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-comparison-2-6",
+						"text": "Na festa havia mais de cem pessoas.",
+						"translation": "На празднике было больше ста человек.",
+						"focus": "mais de",
+						"distractors": [
+							"mais do que",
+							"mais como",
+							"tantas de"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-comparison-2-7",
+						"text": "O meu irmão ganha mais do que eu.",
+						"translation": "Мой брат зарабатывает больше, чем я.",
+						"focus": "do que",
+						"distractors": [
+							"de",
+							"como",
+							"que de"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"cada",
+					"quanto"
+				]
+			}
+		},
+		{
+			"row": 28,
+			"label": "Официальная речь и письмо",
+			"lesson": {
+				"id": "b1-formal-address",
+				"level": "b1",
+				"title": "Официальная речь и письмо: o senhor doutor, Exmo. Senhor, tratar por tu",
+				"summary": "В официальном португальском употребляют звания с артиклем и глагол в третьем лице (O senhor doutor já almoçou?), а у писем есть устойчивые начала и концовки. В Португалии на tu часто переходят только по приглашению.",
+				"pattern": [
+					"o senhor / a senhora (+ звание) + глагол в 3-м лице: A senhora engenheira precisa de mais alguma coisa?",
+					"Exmo. Senhor / Exma. Senhora / Exmos. Senhores | Caro João, Cara Rita | Com os melhores cumprimentos",
+					"vocês / os senhores + 3-е лицо мн. ч.: Os senhores querem a conta? | tratar alguém por tu"
+				],
+				"body": [
+					"В Португалии в вежливом обращении часто используют звания. Человек с высшим образованием — o senhor doutor или a senhora doutora. Инженер — o senhor engenheiro или a senhora engenheira, преподаватель — o professor или a professora. Звание идёт с артиклем, а глагол стоит в третьем лице, как с o senhor. Это главное отличие от русского вежливого «вы»: по-португальски к собеседнику обращаются как бы в третьем лице: O senhor doutor pode assinar aqui? A doutora Marta quer um café? Когда вы окликаете или приветствуете человека, артикля нет: Bom dia, senhor doutor! Senhora engenheira, tem um minuto? С o senhor, a senhora и званиями «ваш» — o seu или a sua (Aguardo a sua resposta), «вы» после предлога — si (Isto é para si), com + si — consigo, а местоимения-дополнения — o, a и lhe: Posso ajudá-lo? Já lhe telefono. На письме звания сокращают: o Dr. Rui Lopes, a Dr.ª Marta Silva (пишут и Dra.), a Eng.ª Sofia Reis. Не говорите você незнакомому человеку прямо: это может прозвучать резко. Вместо этого берите o senhor, a senhora или звание либо вообще опускайте подлежащее: Deseja mais alguma coisa? С коллегами или знакомыми, с которыми вы ещё не на tu, часто используют имя с артиклем и третье лицо: A Ana quer um café? O Rui já viu o e-mail?",
+					"Официальные письма и электронные письма начинаются с Exmo. Senhor (мужчине) или Exma. Senhora (женщине) — примерно как русское «Уважаемый господин», «Уважаемая госпожа». Exmo. — сокращение от Excelentíssimo, Exma. — от Excelentíssima, и за ними часто следуют звание и имя: Exma. Senhora Dr.ª Marta Silva. Компании или учреждению пишут Exmos. Senhores. Более дружеское, но всё ещё вежливое начало — Caro João или Cara Rita. Официальное письмо заканчивают словами Com os melhores cumprimentos, Cumprimentos или, в письмах на бумаге, Atentamente (все они примерно соответствуют русскому «С уважением»). Друзьям пишут Um abraço или Beijinhos. В очень официальных письмах (из банков, от юристов и государственных учреждений, а также высоким должностным лицам) встречается Vossa Excelência (пишется V. Ex.ª) с глаголом в третьем лице. Его достаточно узнавать.",
+					"Во множественном числе vocês — обычное «вы» для группы друзей или коллег; в отличие от você в единственном числе, vocês во множественном не звучит резко. Os senhores или as senhoras — вежливая форма в магазине или ресторане: Os senhores já escolheram? Обе формы требуют глагола в третьем лице множественного числа. А вот местоимения и притяжательные слова — формы второго лица множественного числа: в Португалии с vocês употребляются vos, vosso/vossa и convosco (Vejo-vos amanhã, a vossa casa, Vou convosco). С os senhores в тщательной речи говорят dos senhores или o seu (Este carro é dos senhores?), а местоимения-дополнения — os, as и lhes: Posso ajudá-los? Já lhes trago a conta. В повседневной речи с os senhores обычны и vos, vosso: Os senhores podem deixar aqui os vossos casacos. Когда переходить на tu? Среди молодёжи и коллег это происходит быстро. С людьми постарше или с начальником ждите, пока они сами предложат, как и при переходе на «ты» в русском. Обычное выражение — tratar por tu («обращаться на ты»): Podemos tratar-nos por tu? или Trata-me por tu! Заметьте: здесь говорят por tu, а не por ti, хотя обычно после por стоит ti (Fiz isto por ti). Por tu — устойчивое выражение, так что Trata-me por ti — ошибка."
+				],
+				"examples": [
+					{
+						"id": "b1-formal-address-1",
+						"text": "O senhor doutor pode assinar aqui, por favor?",
+						"translation": "Вы не могли бы расписаться здесь, пожалуйста? (мужчине с высшим образованием, обращение «o senhor doutor»)",
+						"focus": "pode",
+						"distractors": [
+							"podes",
+							"posso",
+							"podem"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-formal-address-2",
+						"text": "A senhora engenheira já tem os documentos?",
+						"translation": "У вас уже есть документы? (женщине-инженеру, обращение «a senhora engenheira»)",
+						"focus": "tem",
+						"distractors": [
+							"tens",
+							"tenho",
+							"têm"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-formal-address-3",
+						"text": "Exmos. Senhores, venho por este meio pedir informações sobre o curso.",
+						"translation": "Уважаемые господа, настоящим прошу предоставить информацию о курсе.",
+						"focus": "Exmos",
+						"distractors": [
+							"Exmo",
+							"Exma",
+							"Exmas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-formal-address-4",
+						"text": "Caro João, obrigado pela mensagem.",
+						"translation": "Дорогой Жуан, спасибо за сообщение.",
+						"focus": "Caro",
+						"distractors": [
+							"Cara",
+							"Caros",
+							"Exma"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-formal-address-5",
+						"text": "Aguardo a sua resposta. Com os melhores cumprimentos.",
+						"translation": "Жду вашего ответа. С уважением.",
+						"focus": "sua",
+						"distractors": [
+							"seu",
+							"si",
+							"lhe"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-formal-address-6",
+						"text": "Os senhores já escolheram ou precisam de mais tempo?",
+						"translation": "Вы уже выбрали или вам нужно ещё время?",
+						"focus": "escolheram",
+						"distractors": [
+							"escolheste",
+							"escolhemos",
+							"escolheu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-formal-address-7",
+						"text": "Conhecemo-nos há anos, trata-me por tu!",
+						"translation": "Мы знакомы уже много лет, давай на «ты»!",
+						"focus": "por tu",
+						"distractors": [
+							"por ti",
+							"de tu",
+							"com tu"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"senhor",
+					"doutor",
+					"engenheiro",
+					"excelentíssimo",
+					"caro",
+					"cumprimento",
+					"tratar"
+				]
+			}
+		}
+	]
+}

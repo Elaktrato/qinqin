@@ -1,0 +1,1461 @@
+{
+	"level": {
+		"id": "sounds"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "Семь гласных и знак ударения",
+			"lesson": {
+				"id": "sounds-vowels",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Семь гласных: открытые и закрытые e и o, знак ударения на письме",
+				"summary": "В итальянском пять букв для гласных, но семь гласных звуков: e и o бывают закрытыми (/e/, /o/) и открытыми (/ɛ/, /ɔ/), как в pésca (рыбалка) и pèsca (персик). Знак ударения, тупой или острый, ставится только на ударной конечной гласной: città, caffè, perché.",
+				"pattern": [
+					"a /a/, i /i/, u /u/; e: закрытое /e/ (sera) или открытое /ɛ/ (bene); o: закрытое /o/ (sole) или открытое /ɔ/ (nove)",
+					"каждая гласная чистая и полная, под ударением и без него: pomodoro /pomoˈdɔro/, без редукции",
+					"знак на ударной конечной гласной: à ì ò ù, è (открытое), é (закрытое): città, caffè, perché; è (есть) ≠ e (и)"
+				],
+				"body": [
+					"В итальянском пять букв для гласных и семь гласных звуков. Чтения в приложении дают стандартное произношение в МФА между косыми чертами, а знак ˈ стоит перед ударным слогом. /a/ похоже на русское ударное «а»: casa (дом) /ˈkasa/. /i/ близко к русскому «и», /u/ к русскому «у», только губы при /u/ округляются и выдвигаются сильнее. У буквы e два звука: закрытое /e/, похожее на русское «е» в слове «петь», но без призвука «й» и без смягчения согласного перед ним, как в sera (вечер) /ˈsera/, и открытое /ɛ/, близкое к «э» в слове «это», только рот раскрыт шире, как в bene (хорошо) /ˈbɛne/. У буквы o тоже два звука: закрытое /o/, более узкое и округлённое, чем русское «о», с уклоном в «у», как в sole (солнце) /ˈsole/, и открытое /ɔ/, шире русского «о», с более раскрытым ртом, как в nove (девять) /ˈnɔve/. Русское ударное «о» лежит примерно между ними. Различие существует только в ударных слогах; безударные e и o всегда закрытые. Некоторые пары слов различаются только им: pésca (рыбалка) /ˈpeska/ и pèsca (персик) /ˈpɛska/, vénti (двадцать) /ˈventi/ и vènti (ветры) /ˈvɛnti/. Обычное письмо этого не показывает; словари обозначают звук знаками é/è и ó/ò. Ударная гласная в открытом слоге, если он не последний в слове, немного длиннее (casa); в чтениях эта долгота не отмечается.",
+					"Стандарт идёт из Тосканы, и лучше всего его сохраняет центр Италии. На севере и на юге во многих словах звучит другое e или o (миланец часто говорит perché с открытым e, а bene с закрытым), и так говорят и многие образованные люди. Это региональная особенность, а не ошибка, и к недоразумениям она почти не приводит. Запоминайте стандартную гласную вместе с каждым частым словом: открытая в è, bene, sette, bello, nove, otto, buono, закрытая в perché, sera, sole, nome, molto. Полезное правило: в ударных дифтонгах ie и uo гласная почти всегда открытая: piede (нога, ступня) /ˈpjɛde/, buono (хороший) /ˈbwɔno/.",
+					"Русскоговорящим нужно избавиться от двух привычек. Первая и главная — редукция: в русском безударное «о» звучит как «а», а безударное «е» близко к «и» («молоко» звучит как «малако»). В итальянском каждая гласная сохраняет полный звук, поэтому в pomodoro (помидор) /pomoˈdɔro/ четыре ясных «o», а не «памадоро», и конечная гласная важна для грамматики: amico, amica, amici, amiche. Не давайте конечному e ослабнуть: bene кончается на полное /e/. Вторая — смягчение: русский согласный перед «е» и «и» становится мягким, а итальянский остаётся твёрдым. Bene звучит ближе к «бэнэ», чем к «бене», а sera — к «сэра». Не добавляйте и «й» в начале слова: era начинается прямо с гласной, а не как русское «е» в слове «ель».",
+					"Знак ударения пишется только на ударной конечной гласной слова из двух и более слогов; на односложных словах, которые кончаются двумя гласными буквами с ударением на второй (può, già, più, giù; но qui и qua пишутся без знака, а mai, poi, lui с ударением на первой гласной в нём не нуждаются); и на нескольких односложных словах, чтобы отличить их от двойников: è (есть, является) и e (и), sì (да) и si, là (там) и la, dà (даёт) и da, né и ne, tè (чай) и te. На a, i, o и u знак всегда тупой (grave): città, lunedì, però, virtù. На e он показывает звук: тупой на открытом e (è, caffè, cioè), острый (acuto) на закрытом e (perché, poiché, benché, né, ventitré). Написания perchè или caffé — частая ошибка, её делают и сами итальянцы. Заглавная буква — È, а не E с апострофом."
+				],
+				"examples": [
+					{
+						"id": "sounds-vowels-1",
+						"text": "Vado in città.",
+						"reading": "/ˈvado in t͡ʃitˈta/",
+						"translation": "Я иду в город.",
+						"focus": "città",
+						"distractors": [
+							"cittá",
+							"citta"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-2",
+						"text": "Perché no?",
+						"reading": "/perˈke nɔ/",
+						"translation": "Почему бы и нет?",
+						"focus": "Perché",
+						"distractors": [
+							"Perchè",
+							"Perche"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-3",
+						"text": "Il caffè è pronto.",
+						"reading": "/il kafˈfɛ ɛ ˈpronto/",
+						"translation": "Кофе готов.",
+						"focus": "caffè",
+						"distractors": [
+							"caffé",
+							"caffe"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-4",
+						"text": "Lei è italiana.",
+						"reading": "/lɛi ɛ itaˈljana/",
+						"translation": "Она итальянка.",
+						"focus": "è",
+						"distractors": [
+							"e",
+							"é"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-5",
+						"text": "Marco e Anna sono qui.",
+						"reading": "/ˈmarko e ˈanna ˈsono kwi/",
+						"translation": "Марко и Анна здесь.",
+						"focus": "e",
+						"distractors": [
+							"è",
+							"é"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-6",
+						"text": "Questa pesca è dolce.",
+						"reading": "/ˈkwesta ˈpɛska ɛ ˈdolt͡ʃe/",
+						"translation": "Этот персик сладкий.",
+						"focus": "pesca",
+						"distractors": [
+							"pescha",
+							"pessca"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-7",
+						"text": "Mio nonno ama la pesca.",
+						"reading": "/ˈmio ˈnɔnno ˈama la ˈpeska/",
+						"translation": "Мой дедушка любит рыбалку.",
+						"focus": "pesca",
+						"distractors": [
+							"pescha",
+							"peska"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-8",
+						"text": "Sono le nove.",
+						"reading": "/ˈsono le ˈnɔve/",
+						"translation": "Девять часов.",
+						"focus": "nove",
+						"distractors": [
+							"nuve",
+							"novi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "Куда падает ударение",
+			"lesson": {
+				"id": "sounds-stress",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Куда падает ударение: parole piane, sdrucciole и tronche",
+				"summary": "Большинство итальянских слов имеет ударение на предпоследнем слоге (parlo), многие — на третьем от конца (tavolo, parlano), некоторые — на последнем, и тогда на нём пишется знак ударения (città). Внутри слова знак не пишется, поэтому ударение учат вместе со словом.",
+				"pattern": [
+					"piana, ударение на предпоследнем слоге (большинство слов): parlo, amico, ragazza",
+					"sdrucciola, на третьем от конца: tavolo, telefono, macchina; parla → parlano, abita → abitano",
+					"tronca, на последнем, всегда со знаком: città, perché, lunedì; внутри слова знака нет: tavolo, не tàvolo"
+				],
+				"body": [
+					"Единого правила ударения в итальянском нет, но есть сильная тенденция. Большинство слов — parole piane, с ударением на предпоследнем слоге: parlo (я говорю) /ˈparlo/, amico /aˈmiko/, ragazza /raˈɡatt͡sa/. Многие частые слова — parole sdrucciole, с ударением на третьем слоге от конца: tavolo (стол) /ˈtavolo/, telefono /teˈlɛfono/, macchina (машина) /ˈmakkina/, piccolo /ˈpikkolo/. Parole tronche имеют ударение на последнем слоге, и на нём всегда пишется знак ударения: città /t͡ʃitˈta/, perché, caffè, lunedì /luneˈdi/. В глаголах форма для loro сохраняет ударение единственного числа, поэтому оно оказывается на слог дальше от конца: parla /ˈparla/, но parlano /ˈparlano/, abita, но abitano /ˈabitano/, а telefona, но telefonano /teˈlɛfonano/ — с ударением на четвёртом слоге от конца.",
+					"Как и в русском, внутри слова ударение на письме не обозначается: tavolo, telefono и macchina пишутся без знаков, и место ударения учат вместе со словом, как это делают сами итальянцы. Словари его показывают, а пишущий может поставить знак, чтобы различить два слова там, где не помогает контекст (как в русском «за́мок» и «замо́к»): àncora (якорь) /ˈankora/ и ancora (ещё, снова) /anˈkora/, prìncipi (принцы) и princìpi (принципы). В обычных текстах даже их пишут без знака. Зато знак на ударной конечной гласной — часть орфографии, и опускать его нельзя: citta — ошибка, правильно città.",
+					"Русскоговорящий легко переносит ударение туда, где оно стоит в похожем русском слове. Telefono не произносится как русское «телефо́н»: правильно te-LE-fo-no. Milano — mi-LA-no, а не как «Мила́н», Napoli — NA-po-li. Самая частая ошибка — форма loro у глаголов: parlano, abitano, lavorano имеют ударение там же, где parlo, abito, lavoro, и никогда не parLAno или abiTAno. Ударение может менять слово: papa (римский папа) /ˈpapa/ и papà (папа, отец) /paˈpa/ — обратите внимание, что итальянское слово для отца ударно на последнем слоге, в отличие от русского «па́па»; parlo (я говорю) и parlò (он поговорил — прошедшее время, которое употребляется в основном на письме), ancora и àncora. Поскольку безударные гласные сохраняют полный звук, ударение создаётся более долгой, громкой и высокой ударной гласной, а не «проглатыванием» остальных, как это бывает в русском."
+				],
+				"examples": [
+					{
+						"id": "sounds-stress-1",
+						"text": "Io parlo italiano.",
+						"reading": "/ˈio ˈparlo itaˈljano/",
+						"translation": "Я говорю по-итальянски.",
+						"focus": "parlo",
+						"distractors": [
+							"parló",
+							"pàrlo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-2",
+						"text": "Il tavolo è libero.",
+						"reading": "/il ˈtavolo ɛ ˈlibero/",
+						"translation": "Стол свободен.",
+						"focus": "tavolo",
+						"distractors": [
+							"tàvolo",
+							"tavólo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-3",
+						"text": "Loro parlano inglese.",
+						"reading": "/ˈloro ˈparlano iŋˈɡlese/",
+						"translation": "Они говорят по-английски.",
+						"focus": "parlano",
+						"distractors": [
+							"parlàno",
+							"parláno"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-4",
+						"text": "Vivo in una città piccola.",
+						"reading": "/ˈvivo in ˈuna t͡ʃitˈta ˈpikkola/",
+						"translation": "Я живу в маленьком городе.",
+						"focus": "città",
+						"distractors": [
+							"citta",
+							"cittá"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-5",
+						"text": "Il telefono suona.",
+						"reading": "/il teˈlɛfono ˈswɔna/",
+						"translation": "Звонит телефон.",
+						"focus": "telefono",
+						"distractors": [
+							"telèfono",
+							"telefóno"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-6",
+						"text": "Lunedì lavoro.",
+						"reading": "/luneˈdi laˈvoro/",
+						"translation": "В понедельник я работаю.",
+						"focus": "Lunedì",
+						"distractors": [
+							"Lunedi",
+							"Lunédi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-7",
+						"text": "Vuoi ancora del pane?",
+						"reading": "/vwɔi anˈkora del ˈpane/",
+						"translation": "Хочешь ещё хлеба?",
+						"focus": "ancora",
+						"distractors": [
+							"àncora",
+							"ancorà"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-8",
+						"text": "Dove abitano?",
+						"reading": "/ˈdove ˈabitano/",
+						"translation": "Где они живут?",
+						"focus": "abitano",
+						"distractors": [
+							"abitàno",
+							"àbitano"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "c и g: твёрдые и мягкие",
+			"lesson": {
+				"id": "sounds-c-g",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "c и g: твёрдые и мягкие, ch и gh, непроизносимое i",
+				"summary": "c и g твёрдые (/k/, /ɡ/) перед a, o, u и мягкие (/t͡ʃ/, /d͡ʒ/) перед e и i: casa, cena, gatto, gelato. Буква h сохраняет их твёрдость перед e и i (chi, ghiaccio), а непроизносимое i делает их мягкими перед a, o, u (ciao, giallo).",
+				"pattern": [
+					"c, g + a, o, u или согласный → твёрдые /k/, /ɡ/: casa, cuore, classe; gatto, gola, grande",
+					"c, g + e, i → мягкие /t͡ʃ/, /d͡ʒ/: cena, cinema; gelato, giro",
+					"ch, gh + e, i → твёрдые: chi, che, ghiaccio; ci, gi + a, o, u → мягкие, i не читается: ciao, giallo, giorno"
+				],
+				"body": [
+					"У букв c и g по два звука, и выбор зависит от следующей буквы. Перед a, o, u и перед согласным они твёрдые: c — это /k/, как в casa (дом) /ˈkasa/, cosa, classe, а g — /ɡ/, как в gatto (кошка, кот) /ˈɡatto/, gola, grande. Перед e и i они «мягкие»: c — это /t͡ʃ/, близкое к русскому «ч», как в cena (ужин) /ˈt͡ʃena/ и cinema /ˈt͡ʃinema/, а g — /d͡ʒ/, слитное «дж», как в слове «джем», как в gelato /d͡ʒeˈlato/ и giro /ˈd͡ʒiro/. Одни и те же буквы могут звучать по-разному в формах одного слова: amico /aˈmiko/, но amici /aˈmit͡ʃi/.",
+					"Два орфографических приёма меняют это правило. Чтобы c и g остались твёрдыми перед e или i, после них пишут h: chi (кто) /ki/, che /ke/, chiave (ключ) /ˈkjave/, ghiaccio (лёд) /ˈɡjatt͡ʃo/, spaghetti /spaˈɡetti/. Сама h ничего не обозначает. Чтобы c и g стали мягкими перед a, o или u, пишут непроизносимое i: ciao /ˈt͡ʃao/, cioccolato /t͡ʃokkoˈlato/, giallo (жёлтый) /ˈd͡ʒallo/, giorno (день) /ˈd͡ʒorno/, giugno. В ciao два слога, а не три, и в giorno тоже два. Как правило, i слышно, только когда оно ударное: farmacia (аптека) /farmaˈt͡ʃia/, bugia (ложь) /buˈd͡ʒia/.",
+					"Предупреждения для русскоговорящих. Итальянское /t͡ʃ/ похоже на «ч», но твёрже: русское «ч» всегда мягкое, а итальянский звук ближе к польскому cz или к «ч», произнесённому с чуть отодвинутым назад языком; гласная после него не превращается в «и» или «я»: ciao — не «чяо» с мягким призвуком, а /ˈt͡ʃao/. /d͡ʒ/ — один слитный звук, а не «д» плюс «ж»: gelato начинается как «джем». Не читайте c перед e и i как «ц» по латинской традиции (как в «Цицерон») и не читайте его как русское «с»: cena — это /ˈt͡ʃena/. Сочетание ch всегда означает /k/, никогда не «ч»: Chianti — /ˈkjanti/, Michele — /miˈkɛle/, а звук «ч» пишется c или ci. Удвоенные звуки тянутся дольше: faccia (лицо) /ˈfatt͡ʃa/, oggi (сегодня) /ˈɔdd͡ʒi/.",
+					"Полезно знать две региональные особенности, но копировать их не нужно. В Тоскане c между гласными часто произносится с придыханием, так что la casa звучит почти как «ла хаза», а в Риме и в большей части центральной Италии одиночное мягкое c между гласными превращается в «ш»: la cena звучит как «ла шена». Обе черты региональные; стандарт сохраняет /k/ и /t͡ʃ/."
+				],
+				"examples": [
+					{
+						"id": "sounds-c-g-1",
+						"text": "La casa è gialla.",
+						"reading": "/la ˈkasa ɛ ˈd͡ʒalla/",
+						"translation": "Дом жёлтый.",
+						"focus": "gialla",
+						"distractors": [
+							"ghialla",
+							"jalla"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-g-2",
+						"text": "La cena è pronta.",
+						"reading": "/la ˈt͡ʃena ɛ ˈpronta/",
+						"translation": "Ужин готов.",
+						"focus": "cena",
+						"distractors": [
+							"ciena",
+							"chena"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-g-3",
+						"text": "Ciao, come stai?",
+						"reading": "/ˈt͡ʃao ˈkome stai/",
+						"translation": "Привет, как дела?",
+						"focus": "Ciao",
+						"distractors": [
+							"Cao",
+							"Chao"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-g-4",
+						"text": "Chi è?",
+						"reading": "/ki ɛ/",
+						"translation": "Кто там?",
+						"focus": "Chi",
+						"distractors": [
+							"Ki",
+							"Cchi"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-g-5",
+						"text": "Il gatto dorme.",
+						"reading": "/il ˈɡatto ˈdɔrme/",
+						"translation": "Кот спит.",
+						"focus": "gatto",
+						"distractors": [
+							"ghatto",
+							"giatto"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-g-6",
+						"text": "Un gelato, per favore.",
+						"reading": "/un d͡ʒeˈlato per faˈvore/",
+						"translation": "Одно мороженое, пожалуйста.",
+						"focus": "gelato",
+						"distractors": [
+							"ghelato",
+							"gielato"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-g-7",
+						"text": "Che giorno è oggi?",
+						"reading": "/ke ˈd͡ʒorno ɛ ˈɔdd͡ʒi/",
+						"translation": "Какой сегодня день?",
+						"focus": "giorno",
+						"distractors": [
+							"gorno",
+							"ghiorno"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-g-8",
+						"text": "Il ghiaccio è freddo.",
+						"reading": "/il ˈɡjatt͡ʃo ɛ ˈfreddo/",
+						"translation": "Лёд холодный.",
+						"focus": "ghiaccio",
+						"distractors": [
+							"giaccio",
+							"ghiacio"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "gli, gn и sc",
+			"lesson": {
+				"id": "sounds-gl-gn-sc",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "gli, gn и sc: три звука, которые пишутся двумя буквами",
+				"summary": "gli — один звук /ʎ/ (figlio), gn — /ɲ/, близкое к русскому «нь» (bagno), а sc перед e или i — /ʃ/, мягче русского «ш» (pesce, sciarpa). Перед a, o, u и h sc остаётся /sk/ (scuola, schiena). Между гласными все три звука всегда долгие.",
+				"pattern": [
+					"gli /ʎ/: gli, figlio, famiglia; gl + a, e, o, u — это /ɡl/: gloria, inglese",
+					"gn /ɲ/: bagno, signora, gnocchi",
+					"sc + e, i → /ʃ/: pesce, sci; sci + a, o, u → /ʃ/, i не читается: sciarpa; sc + a, o, u, h → /sk/: scuola, schiena"
+				],
+				"body": [
+					"gli обозначает один звук /ʎ/: средняя часть спинки языка плоско прижимается к твёрдому нёбу, а воздух проходит по бокам. Ближе всего к нему русское мягкое «ль» в слове «люди», но итальянский звук образуется большей частью языка, звучит «мокрее» и между гласными тянется дольше. Он слышен в артикле и местоимении gli /ʎi/, в figlio (сын) /ˈfiʎʎo/, famiglia (семья) /faˈmiʎʎa/ и aglio (чеснок) /ˈaʎʎo/. Перед другой гласной i — только знак письма: в figlio два слога, fi-glio. Без i сочетание gl — обычные g и l: gloria /ˈɡlɔrja/, inglese /iŋˈɡlese/, а немногие книжные слова сохраняют /ɡl/ и перед i, например glicine (глициния).",
+					"gn — это /ɲ/, звук, очень близкий к русскому «нь» в слове «няня», но произносится он средней частью языка одним движением: bagno (ванная) /ˈbaɲɲo/, signora /siɲˈɲora/, montagna (гора) /monˈtaɲɲa/, gnocchi /ˈɲɔkki/. Никогда не говорите «г» и затем «н», как в русском «гнать». sc перед e или i — это /ʃ/: pesce (рыба) /ˈpeʃʃe/, scena /ˈʃɛna/, uscire (выходить) /uʃˈʃire/. Русское «ш» для него слишком твёрдое: итальянский звук мягче, губы немного выдвинуты вперёд; долгий /ʃʃ/ между гласными при этом не такой мягкий, как русское «щ». Перед a, o, u на письме добавляется непроизносимое i: sciarpa (шарф) /ˈʃarpa/, lasciare /laʃˈʃare/. В остальных случаях sc — это s плюс k: scuola /ˈskwɔla/, scala, а с h перед e и i — schiena (спина) /ˈskjɛna/, scherzo (шутка) /ˈskert͡so/.",
+					"Итальянское sch не читается как «ш»: schiena начинается с «ск». Блюдо bruschetta произносится /bruˈsketta/, со «ск», а не «брушетта». Давайте gli и gn их единый звук: famiglia — это не fa-mig-lia, а lasagne кончается на /ɲe/, как русское «лазанья».",
+					"Между двумя гласными все три звука всегда долгие: их держат чуть дольше, чем другие одиночные согласные, хотя пишутся они одним буквосочетанием. В чтениях они записаны двойными: /ˈfiʎʎo/, /ˈbaɲɲo/, /ˈpeʃʃe/. В части севера их произносят кратко; это региональная особенность."
+				],
+				"examples": [
+					{
+						"id": "sounds-gl-gn-sc-1",
+						"text": "Mio figlio ha dieci anni.",
+						"reading": "/ˈmio ˈfiʎʎo a ˈdjɛt͡ʃi ˈanni/",
+						"translation": "Моему сыну десять лет.",
+						"focus": "figlio",
+						"distractors": [
+							"filio",
+							"figlo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-gl-gn-sc-2",
+						"text": "Gli amici arrivano.",
+						"reading": "/ʎi aˈmit͡ʃi arˈrivano/",
+						"translation": "Друзья приходят.",
+						"focus": "Gli",
+						"distractors": [
+							"Li",
+							"Ghli"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-gl-gn-sc-3",
+						"text": "Il bagno è libero.",
+						"reading": "/il ˈbaɲɲo ɛ ˈlibero/",
+						"translation": "Ванная свободна.",
+						"focus": "bagno",
+						"distractors": [
+							"banio",
+							"bangno"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-gl-gn-sc-4",
+						"text": "La montagna è alta.",
+						"reading": "/la monˈtaɲɲa ɛ ˈalta/",
+						"translation": "Гора высокая.",
+						"focus": "montagna",
+						"distractors": [
+							"montania",
+							"montanya"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-gl-gn-sc-5",
+						"text": "Il pesce è fresco.",
+						"reading": "/il ˈpeʃʃe ɛ ˈfresko/",
+						"translation": "Рыба свежая.",
+						"focus": "pesce",
+						"distractors": [
+							"pesche",
+							"pessce"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-gl-gn-sc-6",
+						"text": "Vado a scuola.",
+						"reading": "/ˈvado a ˈskwɔla/",
+						"translation": "Я хожу в школу.",
+						"focus": "scuola",
+						"distractors": [
+							"sciuola",
+							"shuola"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-gl-gn-sc-7",
+						"text": "Ho una sciarpa rossa.",
+						"reading": "/ɔ ˈuna ˈʃarpa ˈrossa/",
+						"translation": "У меня красный шарф.",
+						"focus": "sciarpa",
+						"distractors": [
+							"sharpa",
+							"sciarppa"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-gl-gn-sc-8",
+						"text": "Ho mal di schiena.",
+						"reading": "/ɔ mal di ˈskjɛna/",
+						"translation": "У меня болит спина.",
+						"focus": "schiena",
+						"distractors": [
+							"sciena",
+							"skiena"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "Двойные согласные",
+			"lesson": {
+				"id": "sounds-double-consonants",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Двойные согласные: звучат дольше и меняют слово",
+				"summary": "Двойной согласный произносится долго, и от этого меняется слово: caro (дорогой) и carro (повозка), sete (жажда) и sette (семь), nono (девятый) и nonno (дедушка). Задержите согласный на мгновение, а гласную перед ним произносите кратко.",
+				"pattern": [
+					"двойной согласный звучит дольше: sette /ˈsɛtte/, palla /ˈpalla/, nonno /ˈnɔnno/",
+					"он меняет слово: caro ≠ carro, sete ≠ sette, nono ≠ nonno, fato ≠ fatto, camino ≠ cammino",
+					"гласная перед двойным согласным краткая, перед одиночным — длиннее: casa, cassa"
+				],
+				"body": [
+					"Большинство итальянских согласных бывают одиночными и двойными, и двойной действительно произносится долго. У p, t, k, b, d, g смычка задерживается на мгновение, прежде чем раскрыться: sette (семь) /ˈsɛtte/, как «тт» в русском «от тебя» или «оттуда». Звуки l, m, n, r, s, f, v просто тянут: palla (мяч) /ˈpalla/, mamma, nonno (дедушка) /ˈnɔnno/, rosso, caffè, как «нн» в русском «ванна» при отчётливом произношении. Ударная гласная перед двойным согласным краткая, а перед одиночным немного длиннее, так что casa (дом) и cassa (касса) различаются сразу двумя признаками. В чтениях двойной согласный записан двумя знаками: /ˈpalla/.",
+					"Долгота — не украшение: она различает слова. Pala (лопата) и palla (мяч), caro (дорогой, милый) и carro (повозка), sete (жажда) и sette (семь), nono (девятый) и nonno (дедушка), fato (судьба, рок) и fatto (сделанный, факт), camino (камин) и cammino (я иду пешком), papa (римский папа) и pappa (детская кашка). Некоторые пары могут поставить в неловкое положение: anno (год) с кратким n превращается в слово, которое не стоит произносить за столом, поэтому, спрашивая о возрасте, тяните n.",
+					"В русском двойные буквы тоже есть, но в заимствованных словах они часто произносятся кратко («программа», «грамм», «класс»), и русскоговорящие по привычке сокращают итальянские двойные согласные. В итальянском сам согласный звучит дольше, поэтому читайте двойную букву как удержанный звук. Вслушивайтесь и сначала преувеличивайте: tut-ta, pal-la, non-no. Некоторые звуки между гласными всегда долгие, хотя пишутся один раз: gli, gn и sc (figlio, bagno, pesce), а также z (azione). На части севера двойные согласные немного сокращают; это региональная особенность, и различие между парами при этом сохраняется."
+				],
+				"examples": [
+					{
+						"id": "sounds-double-consonants-1",
+						"text": "Mio nonno è simpatico.",
+						"reading": "/ˈmio ˈnɔnno ɛ simˈpatiko/",
+						"translation": "Мой дедушка симпатичный.",
+						"focus": "nonno",
+						"distractors": [
+							"nono",
+							"nonnno"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-double-consonants-2",
+						"text": "È il nono giorno.",
+						"reading": "/ɛ il ˈnɔno ˈd͡ʒorno/",
+						"translation": "Это девятый день.",
+						"focus": "nono",
+						"distractors": [
+							"nonno",
+							"noono"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-double-consonants-3",
+						"text": "È molto caro.",
+						"reading": "/ɛ ˈmolto ˈkaro/",
+						"translation": "Это очень дорого.",
+						"focus": "caro",
+						"distractors": [
+							"carro",
+							"karo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-double-consonants-4",
+						"text": "Abbiamo molta sete.",
+						"reading": "/abˈbjamo ˈmolta ˈsete/",
+						"translation": "Нам очень хочется пить.",
+						"focus": "sete",
+						"distractors": [
+							"sette",
+							"seete"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-double-consonants-5",
+						"text": "La settimana ha sette giorni.",
+						"reading": "/la settiˈmana a ˈsɛtte ˈd͡ʒorni/",
+						"translation": "В неделе семь дней.",
+						"focus": "sette",
+						"distractors": [
+							"sete",
+							"sett"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-double-consonants-6",
+						"text": "Abbiamo fatto la spesa.",
+						"reading": "/abˈbjamo ˈfatto la ˈspesa/",
+						"translation": "Мы сходили за продуктами.",
+						"focus": "fatto",
+						"distractors": [
+							"fato",
+							"fatoo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-double-consonants-7",
+						"text": "Cammino ogni giorno.",
+						"reading": "/kamˈmino ˈoɲɲi ˈd͡ʒorno/",
+						"translation": "Я хожу пешком каждый день.",
+						"focus": "Cammino",
+						"distractors": [
+							"Camino",
+							"Caminno"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-double-consonants-8",
+						"text": "Abbiamo mangiato tutta la torta.",
+						"reading": "/abˈbjamo manˈd͡ʒato ˈtutta la ˈtorta/",
+						"translation": "Мы съели весь торт.",
+						"focus": "tutta",
+						"distractors": [
+							"tuta",
+							"tutte"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "s и z: глухие и звонкие",
+			"lesson": {
+				"id": "sounds-s-z",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "s и z: глухие и звонкие, стандарт и региональные различия",
+				"summary": "s глухое /s/ (sole, rosso, scuola), кроме положения перед звонким согласным, где оно звучит как /z/ (sbaglio); между гласными норма в разных частях Италии разная (casa, rosa). z — это /t͡s/ или /d͡z/ (zio, zero), а между гласными оно всегда долгое (pizza).",
+				"pattern": [
+					"s /s/: в начале слова перед гласной, двойное, перед глухим согласным, после согласного: sole, rosso, scuola, penso",
+					"s /z/ перед b, d, g, l, m, n, r, v: sbaglio, smettere, sveglia; между гласными: casa /s/, rosa /z/, см. о регионах",
+					"z /t͡s/ (zio, grazie) или /d͡z/ (zero, mezzo); между гласными всегда долгое: pizza /ˈpitt͡sa/"
+				],
+				"body": [
+					"У буквы s два звука: глухое /s/, как русское «с», и звонкое /z/, как русское «з». Оно глухое в начале слова перед гласной (sole /ˈsole/, sera), когда удвоено (rosso, passo), рядом с глухим согласным (scuola, spesa, studio) и после согласного (penso /ˈpɛnso/, borsa /ˈborsa/). Оно звонкое перед звонкими согласными b, d, g, l, m, n, r, v, в том числе в начале слова: sbaglio (ошибка) /ˈzbaʎʎo/, smettere /ˈzmettere/, sveglia (будильник) /ˈzveʎʎa/. Перед b, d, g это похоже на русское озвончение («сделать», «сбор» с «з»), но в итальянском s озвончается и перед l, m, n, r, v, где русское «с» остаётся глухим: сравните русские «свет», «смех», «слово» с итальянскими sveglia /ˈzv…/, smettere /ˈzm…/. Обратите внимание: звук /z/ в итальянском всегда пишется буквой s, никогда z, а латинская z не читается как русское «з»: она обозначает /t͡s/ или /d͡z/.",
+					"Одиночное s между гласными — место, где Италия расходится во мнениях. Традиционная тосканская норма решает это по каждому слову: глухое в casa /ˈkasa/, cosa, così, mese, naso и в окончаниях -oso и -ese (famoso, inglese), звонкое в rosa /ˈrɔza/, chiesa, viso, musica. На севере почти любое такое s звонкое (casa звучит как «каза»), а в центре и на юге большинство глухие (rosa с /s/). Оба варианта звучат на национальном телевидении, и оба приняты; чтения следуют традиционной норме. Важно другое: s и ss различаются — в rosa (роза) s краткое, в rossa (красная) долгое.",
+					"У буквы z тоже два звука: глухое /t͡s/, близкое к русскому «ц», и звонкое /d͡z/, которого в русском нет как отдельного звука: это слитное «дз», произнесённое одним движением, как в начале слова «дзюдо». Простого правила, какое из них где, нет, поэтому запоминайте его вместе со словом: /t͡s/ в zio (дядя) /ˈt͡sio/, zucca, grazie /ˈɡratt͡sje/, stazione и во всех словах на -zione; /d͡z/ в zero /ˈd͡zɛro/, zaino, zona, mezzo (половина) /ˈmɛdd͡zo/. В начале слова большинство говорящих сегодня произносят /d͡z/, кроме нескольких слов вроде zio, zucca и zitto. Между гласными z всегда долгое, пишется ли оно zz или нет: pizza /ˈpitt͡sa/, ragazzo /raˈɡatt͡so/, azione /atˈt͡sjone/.",
+					"Две региональные привычки: во многих районах центра и юга s после n, l или r превращается в «ц» (pentso вместо penso, intsalata вместо insalata), а на севере z между гласными бывает кратким. Обе черты региональные; стандарт сохраняет /s/ после согласного и долгое z."
+				],
+				"examples": [
+					{
+						"id": "sounds-s-z-1",
+						"text": "Il sole è caldo.",
+						"reading": "/il ˈsole ɛ ˈkaldo/",
+						"translation": "Солнце жаркое.",
+						"focus": "sole",
+						"distractors": [
+							"solle",
+							"zole"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-s-z-2",
+						"text": "Una rosa rossa.",
+						"reading": "/ˈuna ˈrɔza ˈrossa/",
+						"translation": "Красная роза.",
+						"focus": "rosa",
+						"distractors": [
+							"roza",
+							"rossa"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-s-z-3",
+						"text": "Abbiamo fatto uno sbaglio.",
+						"reading": "/abˈbjamo ˈfatto ˈuno ˈzbaʎʎo/",
+						"translation": "Мы сделали ошибку.",
+						"focus": "sbaglio",
+						"distractors": [
+							"zbaglio",
+							"sbalio"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-s-z-4",
+						"text": "La casa è nuova.",
+						"reading": "/la ˈkasa ɛ ˈnwɔva/",
+						"translation": "Дом новый.",
+						"focus": "casa",
+						"distractors": [
+							"caza",
+							"kasa"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-s-z-5",
+						"text": "Mio zio abita a Roma.",
+						"reading": "/ˈmio ˈt͡sio ˈabita a ˈroma/",
+						"translation": "Мой дядя живёт в Риме.",
+						"focus": "zio",
+						"distractors": [
+							"tsio",
+							"zzio"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-s-z-6",
+						"text": "Una pizza, per favore.",
+						"reading": "/ˈuna ˈpitt͡sa per faˈvore/",
+						"translation": "Одну пиццу, пожалуйста.",
+						"focus": "pizza",
+						"distractors": [
+							"piza",
+							"pitsa"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-s-z-7",
+						"text": "Oggi ci sono zero gradi.",
+						"reading": "/ˈɔdd͡ʒi t͡ʃi ˈsono ˈd͡zɛro ˈɡradi/",
+						"translation": "Сегодня ноль градусов.",
+						"focus": "zero",
+						"distractors": [
+							"sero",
+							"dzero"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-s-z-8",
+						"text": "Il ragazzo è alto.",
+						"reading": "/il raˈɡatt͡so ɛ ˈalto/",
+						"translation": "Парень высокий.",
+						"focus": "ragazzo",
+						"distractors": [
+							"ragazo",
+							"ragasso"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "Раскатистое r",
+			"lesson": {
+				"id": "sounds-r",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Раскатистое r: r между гласными, rr и r в сочетаниях согласных",
+				"summary": "Итальянское r произносится кончиком языка, как русское «р»: один-два быстрых удара для одиночного r (caro), более долгая вибрация для rr (carro), короткий удар в сочетаниях (treno). Оно всегда произносится, и перед согласным, и в конце слова: porta, per.",
+				"pattern": [
+					"одиночное r: один-два быстрых удара кончика языка: caro, mare, Roma",
+					"rr: более долгая вибрация, которая меняет слово: carro, ferro, terra; caro ≠ carro",
+					"r в сочетаниях и перед согласным произносится всегда: treno, tre, prendo, porta, per"
+				],
+				"body": [
+					"Итальянское r — дрожащий звук, который образуется кончиком языка: он ударяет по бугоркам сразу за верхними зубами. Это тот же способ, что и у русского «р», так что здесь на родное произношение можно смело опираться. Одиночное r краткое, один-два быстрых удара: caro (дорогой) /ˈkaro/, mare (море) /ˈmare/, Roma /ˈroma/; между гласными оно короче и легче, чем русское «р» в слове «рама». Двойное rr — более долгая вибрация из нескольких ударов, дольше обычного русского «р»: carro (повозка) /ˈkarro/, ferro (железо) /ˈfɛrro/, terra (земля) /ˈtɛrra/. Поскольку долгота меняет слово, caro и carro должны звучать по-разному. В чтениях одиночное r записано как /r/, двойное — как /rr/.",
+					"В сочетаниях согласных r — один быстрый удар, без вставной гласной: treno (поезд) /ˈtrɛno/, tre, prendo, grazie. Перед согласным и в конце слова оно произносится всегда: porta (дверь) /ˈpɔrta/, parlare, per. Главная опасность для русскоговорящих — смягчение: перед e и i русское «р» становится мягким («река», «три»), а итальянское остаётся твёрдым. Treno звучит как «трэно», mare — как «марэ», а не «маре» с мягким «рь»; так же tre, prendo, Roma. И не ослабляйте r в конце слова: per должно кончаться ясным r. Если раскатистое r у вас не получается (например, если вы картавите и по-русски), повторяйте очень быстро «д» несколько раз подряд (дддд) или многократно говорите tre и pre: удар языка после t и p часто удаётся первым.",
+					"Некоторые итальянцы произносят r задней частью языка — это erre moscia, похожая на то, что по-русски называют картавостью. Она встречается в отдельных местах Пьемонта, в окрестностях Пармы и в отдельных семьях по всей стране. Это региональная или индивидуальная особенность, а не стандарт; её прекрасно понимают, но изучающим язык стоит ориентироваться на r кончиком языка."
+				],
+				"examples": [
+					{
+						"id": "sounds-r-1",
+						"text": "Roma è bella.",
+						"reading": "/ˈroma ɛ ˈbɛlla/",
+						"translation": "Рим прекрасен.",
+						"focus": "Roma",
+						"distractors": [
+							"Rroma",
+							"Romma"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-r-2",
+						"text": "Il treno parte.",
+						"reading": "/il ˈtrɛno ˈparte/",
+						"translation": "Поезд отправляется.",
+						"focus": "treno",
+						"distractors": [
+							"trenno",
+							"treeno"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-r-3",
+						"text": "Il mare è calmo.",
+						"reading": "/il ˈmare ɛ ˈkalmo/",
+						"translation": "Море спокойное.",
+						"focus": "mare",
+						"distractors": [
+							"marre",
+							"maree"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-r-4",
+						"text": "Questo vino è caro.",
+						"reading": "/ˈkwesto ˈvino ɛ ˈkaro/",
+						"translation": "Это вино дорогое.",
+						"focus": "caro",
+						"distractors": [
+							"carro",
+							"karo"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-r-5",
+						"text": "Un carro di fieno.",
+						"reading": "/un ˈkarro di ˈfjɛno/",
+						"translation": "Воз сена.",
+						"focus": "carro",
+						"distractors": [
+							"caro",
+							"karro"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-r-6",
+						"text": "Grazie per tutto.",
+						"reading": "/ˈɡratt͡sje per ˈtutto/",
+						"translation": "Спасибо за всё.",
+						"focus": "per",
+						"distractors": [
+							"pe",
+							"perr"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-r-7",
+						"text": "La porta è aperta.",
+						"reading": "/la ˈpɔrta ɛ aˈpɛrta/",
+						"translation": "Дверь открыта.",
+						"focus": "porta",
+						"distractors": [
+							"pora",
+							"porrta"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-r-8",
+						"text": "Il ferro è duro.",
+						"reading": "/il ˈfɛrro ɛ ˈduro/",
+						"translation": "Железо твёрдое.",
+						"focus": "ferro",
+						"distractors": [
+							"fero",
+							"ferrro"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "Немое h; qu и cu",
+			"lesson": {
+				"id": "sounds-h-qu",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Немое h (ho, ha, hanno) и qu, cu для /kw/",
+				"summary": "h никогда не произносится: в ho, hai, ha, hanno она лишь отличает их от o, ai, a, anno. qu — это /kw/ (quando, quattro); в нескольких словах тот же звук пишется cu (cuore, scuola), а долгое /kkw/ пишется cqu (acqua).",
+				"pattern": [
+					"h не читается: ho /ɔ/, hai, ha /a/, hanno /ˈanno/; ha (имеет) ≠ a (в, к), hanno (имеют) ≠ anno (год)",
+					"qu /kw/: quando, quattro, questo, qui; cu /kw/ в cuore, cuoco, scuola",
+					"долгое /kkw/ пишется cqu: acqua, acquistare; qual è без апострофа"
+				],
+				"body": [
+					"Буква h в итальянском никогда не произносится. У неё три задачи. В ch и gh она сохраняет твёрдость c и g (chi, ghiaccio). В четырёх формах глагола avere она различает слова на письме: ho (у меня есть) /ɔ/, hai /ai/, ha /a/ и hanno /ˈanno/ звучат как o (или), ai (к, в — с артиклем), a (в, к) и anno (год); h не добавляет никакого звука (в стандарте в ho открытое o, а в o (или) закрытое). И она встречается в междометиях (ah, oh, eh, ahi) и в заимствованиях вроде hotel /oˈtɛl/ и hobby, где большинство итальянцев её тоже не произносит. Звука h в русском нет, и русскоговорящие часто заменяют его на «х»: «хо», «ханно», «хотель». Не делайте этого: ho — это просто открытое o, а hotel звучит как русское «отель».",
+					"На письме ha и a — классическая ловушка, и для итальянских школьников тоже. Ha — глагол (Lei ha un cane, у неё есть собака), a — предлог (Vado a Roma, я еду в Рим). Если слово можно заменить на aveva, пишите ha; если нельзя — a. Так же различаются hanno (у них есть) и anno (год), ho (у меня есть) и o (или).",
+					"За q всегда следует u, и qu — это /kw/: quando (когда) /ˈkwando/, quattro /ˈkwattro/, questo, qui /kwi/. В русском нет звука /w/, и русскоговорящие обычно говорят «кв», как в «квартира»: «квандо», «кваттро». Это ошибка: вместо «в» губы округляются, как для очень краткого «у», и зубы губ не касаются: quello звучит примерно как «куэлло», сказанное в один слог, а не «квелло». Тем, кто знает испанский или французский, где qu часто означает просто /k/ (que, qui), нужно слышать u: qui — это /kwi/, а не /ki/. В нескольких частых словах тот же /kw/ пишется через cu, в основном перед uo: cuore (сердце) /ˈkwɔre/, cuoco (повар), scuola, cuocere. Написания quore и squola — классические ошибки. Долгое /kkw/ пишется cqu: acqua (вода) /ˈakkwa/, acquistare, nacque; только в soqquadro пишется qq. Не пишите aqua, как в латыни.",
+					"Qual è пишется без апострофа: qual — усечённая форма, которая стоит и перед согласным (qual buon vento), а не элизия. Qual'è — одна из самых частых ошибок в итальянском письме."
+				],
+				"examples": [
+					{
+						"id": "sounds-h-qu-1",
+						"text": "Ho fame.",
+						"reading": "/ɔ ˈfame/",
+						"translation": "Я голоден.",
+						"focus": "Ho",
+						"distractors": [
+							"O",
+							"Hò"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-h-qu-2",
+						"text": "Lei ha un cane.",
+						"reading": "/lɛi a un ˈkane/",
+						"translation": "У неё есть собака.",
+						"focus": "ha",
+						"distractors": [
+							"a",
+							"à"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-h-qu-3",
+						"text": "Vado a Roma.",
+						"reading": "/ˈvado a ˈroma/",
+						"translation": "Я еду в Рим.",
+						"focus": "a Roma",
+						"distractors": [
+							"ha Roma",
+							"à Roma"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-h-qu-4",
+						"text": "Hanno due figli.",
+						"reading": "/ˈanno ˈdue ˈfiʎʎi/",
+						"translation": "У них двое детей.",
+						"focus": "Hanno",
+						"distractors": [
+							"Anno",
+							"Ano"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-h-qu-5",
+						"text": "Quando arrivi?",
+						"reading": "/ˈkwando arˈrivi/",
+						"translation": "Когда ты приезжаешь?",
+						"focus": "Quando",
+						"distractors": [
+							"Cuando",
+							"Qando"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-h-qu-6",
+						"text": "Il cuore batte.",
+						"reading": "/il ˈkwɔre ˈbatte/",
+						"translation": "Сердце бьётся.",
+						"focus": "cuore",
+						"distractors": [
+							"quore",
+							"cuorre"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-h-qu-7",
+						"text": "Bevo molta acqua.",
+						"reading": "/ˈbevo ˈmolta ˈakkwa/",
+						"translation": "Я пью много воды.",
+						"focus": "acqua",
+						"distractors": [
+							"aqua",
+							"acqa"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-h-qu-8",
+						"text": "Qual è il tuo nome?",
+						"reading": "/kwal ɛ il ˈtuo ˈnome/",
+						"translation": "Как тебя зовут?",
+						"focus": "Qual",
+						"distractors": [
+							"Qual'",
+							"Cual"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "Слияние, элизия, raddoppiamento и интонация",
+			"lesson": {
+				"id": "sounds-linking-intonation",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Слияние слов и элизия, raddoppiamento sintattico и интонация вопроса",
+				"summary": "В речи итальянские слова сливаются: безударная гласная выпадает перед другой гласной (l'amico, c'è), а после таких слов, как a, che, è, следующий согласный удваивается, хотя пишется одиночным (a casa /akˈkasa/). Общий вопрос строится как утверждение, а голос в конце повышается.",
+				"pattern": [
+					"элизия: l'amico, un'amica, c'è, dov'è; усечение: un po' (с апострофом), qual è (без него)",
+					"raddoppiamento: после a, da, e, è, che, chi, ma, o, tre, ho, ha и ударных конечных гласных: a casa /akˈkasa/",
+					"общий вопрос = утверждение + подъём в конце: Parli italiano? / Parli italiano."
+				],
+				"body": [
+					"Итальянская речь течёт непрерывной цепочкой: слово, кончающееся на гласную, без паузы переходит в следующее. Перед гласной многие короткие слова теряют свою безударную гласную, и на письме это показывает апостроф: l'amico /laˈmiko/ (а не lo amico), un'amica, c'è /t͡ʃɛ/, dov'è /doˈvɛ/, anch'io /aŋˈkio/. В устной речи элизия встречается ещё чаще, чем на письме, но сначала выучите письменные формы. Un po' (немного) — другой случай: это сокращение от poco, и апостроф обозначает пропавший слог, поэтому пишите po', а не pò. В qual è апострофа нет вовсе.",
+					"В стандартном произношении первый согласный слова удваивается после определённых слов, хотя на письме остаётся одиночным: это raddoppiamento sintattico. Оно происходит после a, da, e, è, che, chi, ma, o, tre, più, sì, tu, ho, ha, va, fa, come, dove, qualche и после любого слова с ударением на последнем слоге (città, perché, caffè). Поэтому a casa произносится /akˈkasa/, che cosa — /kekˈkɔsa/, è vero — /ɛvˈvero/, а в perché no звучит долгое n. В русском ничего подобного нет: на стыке слов согласный не удлиняется, если он не написан дважды («от тебя»), так что это явление нужно специально тренировать. Некоторые сложные слова показывают его и на письме: davvero (da vero), soprattutto, appena, chissà. Оно свойственно Тоскане, Риму и югу; большинство северян его не делает, и это тоже принято. В чтениях этого урока оно показано; в остальных уроках каждое слово записано так, как оно звучит отдельно.",
+					"Вопрос, на который можно ответить «да» или «нет», состоит из тех же слов в том же порядке, что и утверждение; меняется только мелодия. Parli italiano. в конце понижается; Parli italiano? повышается на последнем ударном слоге. Здесь итальянский устроен как русский: «Ты говоришь по-итальянски?» тоже отличается от утверждения только интонацией, вспомогательных слов и перестановки нет, и Marco parla italiano? — уже готовый вопрос. Разница в месте подъёма: в русском голос резко поднимается на слове, о котором спрашивают, где бы оно ни стояло, и затем падает, а в итальянском подъём обычно приходится на конец фразы. Вопросы с вопросительным словом (dove, quando, che cosa) обычно начинаются высоко и понижаются. Переспросы в конце фразы повышаются: Sei di Roma, vero? Мелодия вопросов сильно зависит от региона (в Неаполе или Бари вопрос может в конце понижаться), и по ней итальянцы узнают, откуда человек."
+				],
+				"examples": [
+					{
+						"id": "sounds-linking-intonation-1",
+						"text": "Conosci l'amico di Marco?",
+						"reading": "/koˈnoʃʃi laˈmiko di ˈmarko/",
+						"translation": "Ты знаешь друга Марко?",
+						"focus": "l'amico",
+						"distractors": [
+							"lo amico",
+							"la amico"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-linking-intonation-2",
+						"text": "C'è un problema.",
+						"reading": "/t͡ʃɛ un proˈblɛma/",
+						"translation": "Есть проблема.",
+						"focus": "C'è",
+						"distractors": [
+							"Cè",
+							"Ce"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-linking-intonation-3",
+						"text": "Dov'è la stazione?",
+						"reading": "/doˈvɛlla statˈt͡sjone/",
+						"translation": "Где вокзал?",
+						"focus": "Dov'è",
+						"distractors": [
+							"Dovè",
+							"Dov è"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-linking-intonation-4",
+						"text": "Vado a casa.",
+						"reading": "/ˈvado akˈkasa/",
+						"translation": "Я иду домой.",
+						"focus": "casa",
+						"distractors": [
+							"cassa",
+							"kasa"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-linking-intonation-5",
+						"text": "Che cosa fai?",
+						"reading": "/kekˈkɔsa fai/",
+						"translation": "Что ты делаешь?",
+						"focus": "cosa",
+						"distractors": [
+							"cossa",
+							"coza"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-linking-intonation-6",
+						"text": "È davvero buono.",
+						"reading": "/ɛddavˈvero ˈbwɔno/",
+						"translation": "Это действительно вкусно.",
+						"focus": "davvero",
+						"distractors": [
+							"da vero",
+							"davero"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-linking-intonation-7",
+						"text": "Parli italiano?",
+						"reading": "/ˈparli itaˈljano/",
+						"translation": "Ты говоришь по-итальянски?",
+						"focus": "italiano",
+						"distractors": [
+							"Italiano",
+							"italiana"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-linking-intonation-8",
+						"text": "Parli italiano.",
+						"reading": "/ˈparli itaˈljano/",
+						"translation": "Ты говоришь по-итальянски.",
+						"focus": "italiano",
+						"distractors": [
+							"Italiano",
+							"italiana"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		}
+	]
+}

@@ -1,0 +1,2365 @@
+{
+	"level": {
+		"id": "a1"
+	},
+	"rows": [
+		{
+			"row": 18,
+			"label": "Дни, месяцы, даты и большие числа",
+			"lesson": {
+				"id": "a1-days-dates",
+				"level": "a1",
+				"title": "Дни недели, месяцы, даты и числа до миллиона",
+				"summary": "Дни и месяцы пишутся со строчной буквы, как и в русском. «В понедельник» — el lunes, «по понедельникам» — los lunes. Дата: el 3 de mayo; год читается целым количественным числом (dos mil veintiséis), а сотни согласуются с существительным: doscientas personas.",
+				"pattern": [
+					"el lunes (в понедельник), los lunes (по понедельникам); hoy es lunes, tres de mayo",
+					"el + число + de + месяц + de + год: el doce de octubre de 2026; el uno (или el primero) de enero",
+					"cien, ciento uno, doscientos/as, quinientos/as, setecientos/as, novecientos/as, mil, un millón de"
+				],
+				"body": [
+					"Дни недели: lunes, martes, miércoles, jueves, viernes, sábado, domingo. Все они мужского рода и, как и месяцы, пишутся со строчной буквы — здесь вы можете смело опираться на русский: enero, febrero, marzo, abril, mayo, junio, julio, agosto, septiembre, octubre, noviembre, diciembre. А вот «в понедельник» по-испански говорят без предлога, с одним только артиклем: El lunes tengo un examen (В понедельник у меня экзамен). Артикль во множественном числе значит «каждую неделю», «по понедельникам»: Los lunes tengo clase de inglés (По понедельникам у меня английский). Дни на -s во множественном числе не меняются (el martes, los martes), а sábado и domingo получают -s (los sábados, los domingos). Чтобы сказать, какой сегодня день, используйте ser без артикля: Hoy es viernes. Выходные — el fin de semana, в Испании часто просто el finde.",
+					"Дата строится так: el + число + de + месяц: el tres de mayo, el veinticinco de diciembre. Спрашивают ¿Qué día es hoy? и отвечают Hoy es tres de mayo или, очень часто в Испании, Estamos a tres de mayo. Обратите внимание: в русском дата — порядковое числительное («третье мая»), а в испанском — простое количественное: el dos, el tres, и никогда el tercero de mayo. Порядковое числительное возможно только для первого числа: el uno de enero или el primero de enero; в Испании чаще говорят el uno, а primero тоже встречается, чаще в Латинской Америке. Год тоже читается как одно целое количественное число, а не порядковое, как в русском «тысяча девятьсот семидесятый год»: 1970 — mil novecientos setenta, 2026 — dos mil veintiséis. Делить год на две части (diecinueve setenta) нельзя: по-испански это ничего не значит. Год пишется без точки (2026), а в полной дате de стоит дважды: el doce de octubre de 2026.",
+					"Cien — это «сто» само по себе, а также перед существительным и перед mil: cien euros, cien mil personas. От 101 до 199 оно превращается в ciento: ciento uno, ciento veinte euros (а не cien veinte). Сотни от 200 до 900 согласуются с существительным в роде — в русском так ведут себя только «один» и «два», а «двести» рода не различает: doscientos libros, но doscientas personas, trescientas casas. Запомните три неправильные формы: quinientos (500, а не cincocientos), setecientos (700, а не sietecientos) и novecientos (900, а не nuevecientos). Mil (тысяча) как числительное не берёт un и не имеет множественного числа: mil euros, dos mil, tres mil quinientos (miles de, «тысячи», — существительное: miles de personas). Millón — существительное: un millón, dos millones, и перед существительным ему нужно de: un millón de euros, tres millones de habitantes. Y соединяет только десятки и единицы: ciento treinta y dos, но никогда ciento y treinta. В Испании, как и в России, десятичная дробь пишется через запятую: 2,5 kilos. Тысячи часто отделяют точкой (1.500 euros), но RAE сейчас рекомендует в четырёхзначных числах не ставить разделитель, а в более длинных ставить пробел, как в русском: 1500 euros, 25 000 habitantes.",
+					"Русскоговорящие часто переносят родной предлог и говорят en lunes, по образцу «в понедельник»; первый контрастный пример, El lunes tengo un examen, показывает испанский вариант с одним артиклем. Ещё одна типичная ошибка — порядковое числительное в дате и в годе, как в русском: el tres de mayo, а не el tercero de mayo. Второй контрастный пример, doscientas personas, показывает другую ловушку: сотни — это прилагательные и согласуются с существительным женского рода, поэтому doscientos personas — ошибка."
+				],
+				"examples": [
+					{
+						"id": "a1-days-dates-1",
+						"text": "El lunes tengo un examen.",
+						"translation": "В понедельник у меня экзамен.",
+						"focus": "El lunes",
+						"distractors": [
+							"En lunes",
+							"En el lunes",
+							"A lunes"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-days-dates-2",
+						"text": "Los sábados trabajo en un bar.",
+						"translation": "По субботам я работаю в баре.",
+						"focus": "Los sábados",
+						"distractors": [
+							"En sábados",
+							"Los sábado",
+							"En los sábados"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-days-dates-3",
+						"text": "Hoy es jueves, tres de mayo.",
+						"translation": "Сегодня четверг, третье мая.",
+						"focus": "tres de mayo",
+						"distractors": [
+							"tres mayo",
+							"tercero de mayo",
+							"tres de Mayo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-days-dates-4",
+						"text": "Mi cumpleaños es el uno de enero.",
+						"translation": "У меня день рождения первого января.",
+						"focus": "el uno de enero",
+						"distractors": [
+							"el un de enero",
+							"el uno enero",
+							"la una de enero"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-days-dates-5",
+						"text": "Mi piso es de mil novecientos setenta.",
+						"translation": "Мой дом построен в тысяча девятьсот семидесятом году.",
+						"focus": "mil novecientos setenta",
+						"distractors": [
+							"diecinueve setenta",
+							"mil nuevecientos setenta",
+							"un mil novecientos setenta"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-days-dates-6",
+						"text": "En la boda hay doscientas personas.",
+						"translation": "На свадьбе двести человек.",
+						"focus": "doscientas",
+						"distractors": [
+							"doscientos",
+							"dos cientas",
+							"doscientes"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-days-dates-7",
+						"text": "Son ciento veinte euros.",
+						"translation": "С вас сто двадцать евро.",
+						"focus": "ciento",
+						"distractors": [
+							"cien",
+							"cientos",
+							"un ciento"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-days-dates-8",
+						"text": "Madrid tiene más de tres millones de habitantes.",
+						"translation": "В Мадриде больше трёх миллионов жителей.",
+						"focus": "millones de",
+						"distractors": [
+							"millón de",
+							"millones",
+							"millón"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 19,
+			"label": "Глаголы с чередованием e > ie",
+			"lesson": {
+				"id": "a1-stem-e-ie",
+				"level": "a1",
+				"title": "Глаголы с чередованием в корне: e > ie (quiero, queremos)",
+				"summary": "В некоторых глаголах ударное e корня превращается в ie: quiero, quieres, quiere, quieren. В формах nosotros и vosotros остаётся e, потому что ударение падает на окончание: queremos, queréis. Сами окончания остаются правильными.",
+				"pattern": [
+					"querer: quiero, quieres, quiere, queremos, queréis, quieren",
+					"так же: pensar (pienso), empezar (empiezo), cerrar (cierro), entender (entiendo), preferir (prefiero)",
+					"querer / preferir + инфинитив: quiero aprender español, prefiero ir en metro"
+				],
+				"body": [
+					"В группе частотных глаголов последнее e корня превращается в ie, когда на него падает ударение. В настоящем времени это происходит в четырёх формах: yo, tú, él или ella или usted, и ellos или ustedes. В формах nosotros и vosotros ударение переходит на окончание, и e остаётся: quiero, quieres, quiere, queremos, queréis, quieren. Чередования в корне знакомы вам по русскому (беру — брать), но в испанском всё решает ударение. Запишите шесть форм в два столбца (слева yo, tú, él, справа nosotros, vosotros, ellos) и обведите четыре изменяющиеся формы: линия получится в форме сапога, а nosotros и vosotros останутся снаружи. Поэтому такие глаголы называют «глаголами-сапогами». Окончания — обычные окончания глаголов на -ar, -er и -ir: pensar даёт pienso, piensas, piensa, pensamos, pensáis, piensan; empezar — empiezo, empezamos; cerrar — cierro, cerramos; entender — entiendo, entendemos; preferir — prefiero, preferimos, preferís, prefieren.",
+					"По инфинитиву нельзя понять, меняется ли глагол, поэтому учите такие глаголы вместе с формой yo или с пометкой (ie), которую ставят многие словари. Querer значит «хотеть», а по отношению к человеку — «любить»: Te quiero (Я тебя люблю). Querer и preferir присоединяют инфинитив напрямую, без предлога, как и русские «хотеть» и «предпочитать»: Quiero aprender español. Prefiero ir en metro. Pensar + инфинитив значит «собираться, планировать»: Pensamos ir a Sevilla en abril. Empezar требует a перед инфинитивом: Empiezo a trabajar a las nueve. Cerrar постоянно нужен в магазинах и аптеках: ¿A qué hora cierra la farmacia?",
+					"Типичны две противоположные ошибки. Одни переносят чередование в формы vosotros и nosotros: quieréis, empiezáis, piensamos. Другие забывают о нём в единственном числе и говорят quero или penso. Пусть решает ударение: в que-RÉIS и pen-SA-mos ударение на окончании, поэтому e остаётся. Контрастный пример ¿Queréis tomar algo? (Выпьете чего-нибудь?), обращённый к компании друзей, показывает форму vosotros без ie. В Латинской Америке vosotros не употребляется; там к группе обращаются с ustedes: ¿Quieren tomar algo?"
+				],
+				"examples": [
+					{
+						"id": "a1-stem-e-ie-1",
+						"text": "¿Queréis tomar algo?",
+						"translation": "Выпьете что-нибудь? (нескольким друзьям)",
+						"focus": "Queréis",
+						"distractors": [
+							"Quieréis",
+							"Quierís",
+							"Querís"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stem-e-ie-2",
+						"text": "Mi hermana quiere estudiar Medicina.",
+						"translation": "Моя сестра хочет изучать медицину.",
+						"focus": "quiere",
+						"distractors": [
+							"quere",
+							"quiero",
+							"quieres"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stem-e-ie-3",
+						"text": "Pensamos ir a Sevilla en abril.",
+						"translation": "В апреле мы собираемся поехать в Севилью.",
+						"focus": "Pensamos",
+						"distractors": [
+							"Piensamos",
+							"Piensáis",
+							"Pensimos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stem-e-ie-4",
+						"text": "La farmacia cierra a las nueve.",
+						"translation": "Аптека закрывается в девять.",
+						"focus": "cierra",
+						"distractors": [
+							"cerra",
+							"cierran",
+							"cierro"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stem-e-ie-5",
+						"text": "¿Empezáis a trabajar a las ocho?",
+						"translation": "Вы начинаете работать в восемь? (нескольким друзьям)",
+						"focus": "Empezáis",
+						"distractors": [
+							"Empiezáis",
+							"Empiezís",
+							"Empezan"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stem-e-ie-6",
+						"text": "Yo no entiendo la pregunta.",
+						"translation": "Я не понимаю вопрос.",
+						"focus": "entiendo",
+						"distractors": [
+							"entendo",
+							"entiendes",
+							"entiende"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stem-e-ie-7",
+						"text": "Prefiero ir en metro.",
+						"translation": "Я лучше поеду на метро.",
+						"focus": "Prefiero ir",
+						"distractors": [
+							"Prefiero a ir",
+							"Prefero ir",
+							"Prefiero que ir"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 20,
+			"label": "Глаголы с чередованием o > ue",
+			"lesson": {
+				"id": "a1-stem-o-ue",
+				"level": "a1",
+				"title": "Глаголы с чередованием в корне: o > ue (puedo, podemos)",
+				"summary": "В глаголах вроде poder, volver, dormir и costar ударное o превращается в ue: puedo, puedes, puede, pueden. Как и при e > ie, в формах nosotros и vosotros остаётся o: podemos, podéis. Jugar — единственный глагол, где u меняется на ue: juego.",
+				"pattern": [
+					"poder: puedo, puedes, puede, podemos, podéis, pueden",
+					"так же: volver, dormir, costar (cuesta, cuestan), encontrar, recordar; jugar: juego, jugamos",
+					"poder + инфинитив: ¿Puedo pagar con tarjeta? No puedo venir el sábado."
+				],
+				"body": [
+					"Эти глаголы следуют той же схеме «сапога», что quiero и queremos, но ударное o корня превращается в ue: puedo, puedes, puede, podemos, podéis, pueden. То же происходит в volver (vuelvo, volvemos), dormir (duermo, dormimos, dormís), encontrar (encuentro, encontramos) и recordar (recuerdo, recordamos). Costar (стоить) употребляется почти только в третьем лице: ¿Cuánto cuesta? (Сколько стоит?) ¿Cuánto cuestan las patatas? Jugar — единственный глагол, в котором u меняется на ue: juego, juegas, juega, jugamos, jugáis, juegan. Меняется не каждое o: comer, comprar, tomar и tocar — правильные глаголы (como, compro, tomo, toco), так что учите глаголы-сапоги по одному или ищите в словаре пометку (ue).",
+					"Poder + инфинитив говорит о том, что вы можете или что вам разрешено сделать, без предлога, как и русское «мочь»: No puedo venir el sábado (Я не могу прийти в субботу). ¿Puedo pagar con tarjeta? (Можно заплатить картой?) ¿Podéis venir el sábado? — типичное приглашение компании друзей. В Испании jugar перед названием вида спорта или игры требует a и артикль, а a + el сливаются в al: Juego al fútbol, Mi hijo juega al tenis, Jugamos a las cartas. Русское «играть в футбол» подсказывает предлог, но не артикль, а без артикля по-испански нельзя. Во многих странах Латинской Америки a и артикль часто опускают (juego fútbol), но в Испании их сохраняйте.",
+					"Типичных ошибок две. Первая — менять корень и в формах vosotros и nosotros: puedéis, puedemos, duermís. В po-DÉIS и dor-MÍS ударение на окончании, поэтому o остаётся. Вторая — вставлять ue в каждый глагол с o, например cuempro или cuemo; второй контрастный пример, Compro el pan en esta panadería, напоминает, что comprar — правильный глагол. Первый контрастный пример, ¿Podéis venir el sábado?, показывает форму vosotros без ue."
+				],
+				"examples": [
+					{
+						"id": "a1-stem-o-ue-1",
+						"text": "¿Puedo pagar con tarjeta?",
+						"translation": "Можно заплатить картой?",
+						"focus": "Puedo",
+						"distractors": [
+							"Podo",
+							"Puedio",
+							"Podio"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stem-o-ue-2",
+						"text": "¿Podéis venir el sábado?",
+						"translation": "Вы можете прийти в субботу? (нескольким друзьям)",
+						"focus": "Podéis",
+						"distractors": [
+							"Puedéis",
+							"Puedís",
+							"Podís"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stem-o-ue-3",
+						"text": "¿Cuánto cuestan estas patatas?",
+						"translation": "Сколько стоит эта картошка?",
+						"focus": "cuestan",
+						"distractors": [
+							"costan",
+							"cuesta",
+							"cuestas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stem-o-ue-4",
+						"text": "Los niños duermen ocho horas.",
+						"translation": "Дети спят восемь часов.",
+						"focus": "duermen",
+						"distractors": [
+							"dormen",
+							"duermon",
+							"durmen"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stem-o-ue-5",
+						"text": "Vuelvo a casa a las siete.",
+						"translation": "Я возвращаюсь домой в семь.",
+						"focus": "Vuelvo",
+						"distractors": [
+							"Volvo",
+							"Vuelvio",
+							"Vuelbo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stem-o-ue-6",
+						"text": "Mi hijo juega al fútbol los sábados.",
+						"translation": "Мой сын по субботам играет в футбол.",
+						"focus": "juega al",
+						"distractors": [
+							"juga al",
+							"juega el",
+							"jugue al"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stem-o-ue-7",
+						"text": "No recuerdo su nombre.",
+						"translation": "Я не помню, как его зовут.",
+						"focus": "recuerdo",
+						"distractors": [
+							"recordo",
+							"ricuerdo",
+							"recuerdio"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stem-o-ue-8",
+						"text": "Compro el pan en esta panadería.",
+						"translation": "Я покупаю хлеб в этой булочной.",
+						"focus": "Compro",
+						"distractors": [
+							"Cuempro",
+							"Compruo",
+							"Cumpro"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 21,
+			"label": "Глаголы с чередованием e > i",
+			"lesson": {
+				"id": "a1-stem-e-i",
+				"level": "a1",
+				"title": "Глаголы с чередованием в корне: e > i (pido, pedimos)",
+				"summary": "Несколько глаголов на -ir меняют ударное e на i: pedir (pido, pides, pide, piden), repetir, servir и seguir (sigo). В формах nosotros и vosotros остаётся e: pedimos, pedís. Pedir — «просить, заказывать», preguntar — «спрашивать».",
+				"pattern": [
+					"pedir: pido, pides, pide, pedimos, pedís, piden",
+					"так же: repetir (repito), servir (sirvo), seguir (sigo, sigues, seguimos)",
+					"pedir algo (просить, заказывать) ≠ preguntar (задавать вопрос): pido la cuenta, pregunto dónde está"
+				],
+				"body": [
+					"Третья схема «сапога» есть только у глаголов на -ir: ударное e корня превращается в i, а в формах nosotros и vosotros остаётся e. Pedir (просить, заказывать): pido, pides, pide, pedimos, pedís, piden. В repetir меняется только последнее e: repito, repites, repite, repetimos, repetís, repiten. Servir даёт sirvo, sirves, sirve. В seguir (следовать, продолжать, всё ещё находиться где-то) добавляется орфографическое изменение: в sigo буква u из сочетания gu выпадает, потому что g перед o и так читается твёрдо: sigo, sigues, sigue, seguimos, seguís, siguen. Vestirse (me visto) спрягается так же; он встретится вам в уроке о возвратных глаголах. Помните, что preferir меняет e на ie (prefiero): по одному инфинитиву не видно, какое чередование у глагола.",
+					"Pedir — глагол, которым заказывают в баре или ресторане. В компании друзей спрашивают ¿Qué pedís? (Что будете заказывать?), и кто-нибудь отвечает Pedimos unas cañas y unas bravas (Возьмём по пиву и картошку брава). Так же pedir la cuenta (попросить счёт), pedir ayuda (попросить о помощи), pedir un taxi — всегда без предлога: pido un café, а не pido por un café. Preguntar значит «спрашивать, задавать вопрос»: Pregunto dónde está el baño. Pregunto el precio. «Спрашивать о ком-то» — preguntar por: Mi madre pregunta por ti.",
+					"В русском, как и в испанском, «просить» и «спрашивать» — разные глаголы, и на это можно опереться: pedir — когда вы хотите что-то получить (pido la cuenta), preguntar — когда хотите что-то узнать; контрастный пример Cuando terminamos, pido la cuenta показывает нужный глагол. Будьте внимательны к форме vosotros в другом контрастном примере, ¿Qué pedís?: e сохраняется (pedís, а не pidís). И никогда не забывайте i в pido: правильная на вид форма pedo — реальное испанское слово, означающее «пук»."
+				],
+				"examples": [
+					{
+						"id": "a1-stem-e-i-1",
+						"text": "¿Qué pedís?",
+						"translation": "Что будете заказывать? (нескольким друзьям)",
+						"focus": "pedís",
+						"distractors": [
+							"pidís",
+							"pedéis",
+							"pidéis"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stem-e-i-2",
+						"text": "Pedimos unas cañas y unas bravas.",
+						"translation": "Мы закажем пиво и картошку брава.",
+						"focus": "Pedimos",
+						"distractors": [
+							"Pidimos",
+							"Pidemos",
+							"Pedemos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stem-e-i-3",
+						"text": "El profesor repite la pregunta.",
+						"translation": "Преподаватель повторяет вопрос.",
+						"focus": "repite",
+						"distractors": [
+							"repete",
+							"repiti",
+							"ripite"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stem-e-i-4",
+						"text": "Cuando terminamos, pido la cuenta.",
+						"translation": "Когда мы заканчиваем, я прошу счёт.",
+						"focus": "pido",
+						"distractors": [
+							"pregunto",
+							"pedo",
+							"pidio"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stem-e-i-5",
+						"text": "Pregunto dónde está el baño.",
+						"translation": "Я спрашиваю, где туалет.",
+						"focus": "Pregunto",
+						"distractors": [
+							"Pido",
+							"Pido por",
+							"Pidio"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stem-e-i-6",
+						"text": "¿Sigues en Madrid?",
+						"translation": "Ты всё ещё в Мадриде?",
+						"focus": "Sigues",
+						"distractors": [
+							"Siges",
+							"Segues",
+							"Siguis"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stem-e-i-7",
+						"text": "Yo sigo la receta de mi abuela.",
+						"reading": "/ʝo ˈsiɣo la reˈθeta ðe mi aˈβwela/",
+						"translation": "Я готовлю по рецепту моей бабушки.",
+						"focus": "sigo",
+						"distractors": [
+							"siguo",
+							"sego",
+							"seguo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stem-e-i-8",
+						"text": "Este bar sirve tapas gratis.",
+						"translation": "В этом баре тапас подают бесплатно.",
+						"focus": "sirve",
+						"distractors": [
+							"serve",
+							"sierve",
+							"servi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 22,
+			"label": "Глаголы с неправильной формой yo",
+			"lesson": {
+				"id": "a1-yo-irregulars",
+				"level": "a1",
+				"title": "Глаголы с неправильной формой yo: hago, pongo, salgo, conozco",
+				"summary": "Многие частотные глаголы правильные во всём, кроме формы yo: hago, pongo, salgo, traigo, veo, doy, sé, conozco. Tener, venir и decir ещё и меняют корень (tengo, vienes; digo, dices), а oír даёт oigo, oyes. Saber — знать факты и уметь, conocer — знать людей и места.",
+				"pattern": [
+					"-go: hago, pongo, salgo, traigo; с чередованием в корне: tengo, vengo, digo; oír: oigo, oyes",
+					"-zco: conozco, conduzco, traduzco, parezco; а также veo, doy, sé",
+					"saber + факт или инфинитив (sé nadar); conocer + место или a + человек (conozco a Ana)"
+				],
+				"body": [
+					"У нескольких очень частотных глаголов неправильна только форма yo, а остальные пять форм правильные. Hacer (делать): hago, haces, hace, hacemos, hacéis, hacen. Poner (класть, ставить): pongo, pones. Salir (выходить, уходить): salgo, sales. Traer (приносить): traigo, traes. Ver (видеть): veo, ves, ve, vemos, veis, ven. Dar (давать): doy, das, da, damos, dais, dan. Saber (знать): sé, sabes, sabe; в sé пишется знак ударения, чтобы отличить его от местоимения se. Большинство глаголов на -cer и -cir с гласной перед окончанием получают -zco (hacer и decir — исключения): conocer (conozco, conoces), conducir (conduzco), traducir (traduzco), parecer (parezco). У трёх глаголов форма yo на -go сочетается с чередованием в корне по схеме «сапога»: tener (tengo, tienes), venir (vengo, vienes, viene, venimos, venís, vienen) и decir (digo, dices, dice, decimos, decís, dicen). Oír (слышать) даёт oigo, а между гласными появляется y: oyes, oye, oyen, но oímos и oís.",
+					"Русскому «знать» в испанском соответствуют два глагола. Saber — знать факты и сведения (No sé dónde vive Marta, ¿Sabes a qué hora cierra?), а с инфинитивом — уметь: Sé nadar (Я умею плавать), ¿Sabes conducir? Здесь хорошо помогает русский: где можно сказать «уметь», там saber. Conocer — быть знакомым с местом или человеком: Conozco Barcelona. Перед человеком он требует a — так называемое личное a, которое испанский ставит перед людьми в роли дополнения: Conozco a tu hermano. Hacer также говорит о погоде: hace frío (холодно), hace calor, hace sol, hace viento, hace buen tiempo; ¿Qué tiempo hace? Для дождя и снега есть свои глаголы: llueve, nieva.",
+					"Начинающие часто делают эти глаголы правильными: hacio, poneo, salo, conoco. Выучите формы yo списком — это одни из самых употребительных слов. Русскоговорящие нередко берут conocer для фактов, потому что в русском один глагол «знать»; в контрастном примере No sé dónde vive Marta подходит только saber, потому что где она живёт — это факт. Ещё одна ловушка — погода: русское безличное «холодно» не переводится как es frío или está frío, погода выражается через hacer, как показывает второй контрастный пример, Hoy hace mucho frío."
+				],
+				"examples": [
+					{
+						"id": "a1-yo-irregulars-1",
+						"text": "Los sábados hago la compra.",
+						"translation": "По субботам я хожу за продуктами.",
+						"focus": "hago",
+						"distractors": [
+							"hacio",
+							"hazo",
+							"haco"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-yo-irregulars-2",
+						"text": "¿Dónde pongo las llaves?",
+						"translation": "Куда положить ключи?",
+						"focus": "pongo",
+						"distractors": [
+							"poneo",
+							"pono",
+							"puengo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-yo-irregulars-3",
+						"text": "Salgo de casa a las ocho.",
+						"translation": "Я выхожу из дома в восемь.",
+						"focus": "Salgo",
+						"distractors": [
+							"Salo",
+							"Salgio",
+							"Saligo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-yo-irregulars-4",
+						"text": "No sé dónde vive Marta.",
+						"translation": "Я не знаю, где живёт Марта.",
+						"focus": "sé",
+						"distractors": [
+							"conozco",
+							"sabo",
+							"se"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-yo-irregulars-5",
+						"text": "Conozco a tu hermano.",
+						"reading": "/koˈnoθko a tu eɾˈmano/",
+						"translation": "Я знаком с твоим братом.",
+						"focus": "Conozco a",
+						"distractors": [
+							"Sé a",
+							"Conozco",
+							"Conoco a"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-yo-irregulars-6",
+						"text": "Hoy hace mucho frío.",
+						"translation": "Сегодня очень холодно.",
+						"focus": "hace",
+						"distractors": [
+							"es",
+							"está",
+							"hacen"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-yo-irregulars-7",
+						"text": "¿Oyes la música?",
+						"reading": "/ˈoʝes la ˈmusika/",
+						"translation": "Ты слышишь музыку?",
+						"focus": "Oyes",
+						"distractors": [
+							"Oigues",
+							"Oies",
+							"Oyés"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-yo-irregulars-8",
+						"text": "Yo traigo el vino y tú traes el postre.",
+						"translation": "Я принесу вино, а ты принеси десерт.",
+						"focus": "traigo",
+						"distractors": [
+							"traio",
+							"traego",
+							"traygo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 23,
+			"label": "Ir, a/al и de/del",
+			"lesson": {
+				"id": "a1-ir-contractions",
+				"level": "a1",
+				"title": "Ir, a/al и de/del: voy al cine, vengo del trabajo",
+				"summary": "Ir — неправильный глагол: voy, vas, va, vamos, vais, van. Направление обозначает a, и a + el всегда превращается в al, а de + el — в del: voy al cine, vengo del trabajo. Транспорт — с en (en metro, en coche), но «пешком» — a pie.",
+				"pattern": [
+					"ir: voy, vas, va, vamos, vais, van; ir a + место: voy a Madrid, vamos a la playa",
+					"a + el = al (voy al cine); de + el = del (vengo del trabajo); a la, a los, de la, de los не сливаются",
+					"en coche, en metro, en tren, en autobús, en bici; но a pie"
+				],
+				"body": [
+					"Ir в настоящем времени полностью неправильный: voy, vas, va, vamos, vais, van. В отличие от русского, испанский не различает «идти» и «ехать»: ir — и то и другое. Место, куда направляются, вводится предлогом a: Voy a Madrid. Vamos a la playa. Van a casa (домой, без артикля). Вопрос — ¿Adónde vas? или ¿A dónde vas? Откуда — с de: Vengo de Sevilla. ¿De dónde venís?",
+					"Когда a или de встречаются с артиклем el, они всегда сливаются — и в речи, и на письме: a + el = al, de + el = del. Voy al cine, al médico, al trabajo; vengo del trabajo, del centro; la casa del vecino. Сливается только el, поэтому a la, a los, a las, de la, de los и de las остаются двумя словами: voy a la oficina, vengo de los Pirineos. Местоимение él не сливается (un regalo de él), как и El в названии: Vamos a El Escorial. Для транспорта используйте en — там, где по-русски «на»: en coche, en metro, en tren, en autobús, en avión, en bici. Исключение — a pie (пешком); в разговорной речи говорят также andando.",
+					"Vamos значит ещё и «пойдём, давайте»: ¡Vamos! В конце вечера кто-нибудь спрашивает ¿Vamos? (Пойдём?), и в Испании отвечают Vale (Ладно). ¿Vamos al cine? Vale. Начинающие часто говорят voy a el cine, а первый контрастный пример, Esta tarde voy al cine, показывает слияние. Русскоговорящим особенно мешает то, что русское «в» обозначает и направление, и место («еду в Мадрид», «живу в Мадриде»), поэтому появляется voy en Madrid. Второй контрастный пример, Mis padres van a Madrid en tren, показывает a для направления и en для транспорта. En — для места, где вы находитесь: Estoy en Madrid. Ir a + инфинитив, для планов, будет через два урока."
+				],
+				"examples": [
+					{
+						"id": "a1-ir-contractions-1",
+						"text": "Esta tarde voy al cine.",
+						"translation": "Сегодня вечером я иду в кино.",
+						"focus": "al",
+						"distractors": [
+							"a el",
+							"en el",
+							"el"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-contractions-2",
+						"text": "Vengo del trabajo.",
+						"translation": "Я иду с работы.",
+						"focus": "del",
+						"distractors": [
+							"de el",
+							"de lo",
+							"dal"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-contractions-3",
+						"text": "¿Vais a la playa este fin de semana?",
+						"translation": "Вы едете на пляж в эти выходные? (нескольким друзьям)",
+						"focus": "Vais",
+						"distractors": [
+							"Váis",
+							"Vayáis",
+							"Vaes"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-contractions-4",
+						"text": "Mis padres van a Madrid en tren.",
+						"translation": "Мои родители едут в Мадрид на поезде.",
+						"focus": "a Madrid",
+						"distractors": [
+							"en Madrid",
+							"al Madrid",
+							"a la Madrid"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-contractions-5",
+						"text": "Voy a la oficina a pie.",
+						"translation": "Я хожу в офис пешком.",
+						"focus": "a pie",
+						"distractors": [
+							"en pie",
+							"con pie",
+							"por pie"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-contractions-6",
+						"text": "Vamos al centro en metro.",
+						"translation": "Мы едем в центр на метро.",
+						"focus": "en metro",
+						"distractors": [
+							"con metro",
+							"con el metro",
+							"a metro"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-contractions-7",
+						"text": "Es tarde. ¿Vamos?",
+						"translation": "Уже поздно. Пойдём?",
+						"focus": "Vamos",
+						"distractors": [
+							"Imos",
+							"Vayamos",
+							"Vamosnos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"ir",
+					"al",
+					"del"
+				]
+			}
+		},
+		{
+			"row": 24,
+			"label": "Предлоги и наречия места",
+			"lesson": {
+				"id": "a1-prepositions-place",
+				"level": "a1",
+				"title": "Где что находится: en, al lado de, enfrente de, entre",
+				"summary": "Estar говорит, где находится известный предмет, а hay — что где есть. Большинство выражений места кончаются на de, который сливается с el в del: al lado del banco. En покрывает и русское «в», и «на»: en la mesa, en la pared.",
+				"pattern": [
+					"estar / hay + en, entre, encima de, debajo de, delante de, detrás de, al lado de, enfrente de",
+					"cerca de, lejos de, a la derecha de, a la izquierda de; de + el = del: al lado del cine",
+					"aquí (здесь), ahí (там, около вас), allí (вон там)"
+				],
+				"body": [
+					"Чтобы сказать, где что-то находится, используйте estar для известного предмета и hay для того, что где-то есть: El metro está cerca de mi piso (Метро рядом с моей квартирой). Hay un bar enfrente de mi casa (Напротив моего дома есть бар). Большинство слов места — сочетания, которые заканчиваются на de: encima de (на, поверх), debajo de (под), delante de (перед), detrás de (за, позади), al lado de (рядом с), enfrente de (напротив), cerca de (близко от), lejos de (далеко от), a la derecha de (справа от), a la izquierda de (слева от). У entre (между) de нет: entre el banco y el bar. Если существительного после выражения нет, de исчезает: El metro está cerca. El baño está a la derecha. Vivo lejos.",
+					"De в этих сочетаниях, как всегда, сливается с el в del: al lado del banco, detrás del autobús, enfrente del ayuntamiento; но al lado de la farmacia, cerca de los bares. Простой предлог en покрывает и русское «в», и «на»: Las llaves están en la mesa (на столе), El cuadro está en la pared (на стене), Estoy en casa, en el trabajo, en el centro. Sobre la mesa тоже правильно в значении «на столе», но обычное повседневное слово — en, а encima de подчёркивает «сверху, поверх». Delante de — просто «перед»; enfrente de — «напротив», часто через улицу: Hay una panadería enfrente de mi piso. В Латинской Америке можно услышать adelante de и atrás de; в Испании говорите delante de и detrás de.",
+					"Aquí, ahí и allí соответствуют este, ese и aquel: aquí — здесь, рядом со мной; ahí — там, рядом с вами; allí — вон там, далеко от нас обоих: Mi coche está allí. Начинающие часто теряют de и говорят al lado el banco; первый контрастный пример, La farmacia está al lado del banco, показывает и de, и слияние. Русскоговорящие привыкли выбирать между «в» и «на» и ищут для «на» отдельный предлог, говоря sobre или encima de там, где испанец скажет просто en; второй контрастный пример, Las llaves están en la mesa, показывает, что в Испании для «на столе» или «на стене» обычно выбирают en."
+				],
+				"examples": [
+					{
+						"id": "a1-prepositions-place-1",
+						"text": "La farmacia está al lado del banco.",
+						"translation": "Аптека рядом с банком.",
+						"focus": "al lado del",
+						"distractors": [
+							"al lado el",
+							"al lado de el",
+							"a lado del"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-place-2",
+						"text": "Hay un bar enfrente de mi piso.",
+						"translation": "Напротив моей квартиры есть бар.",
+						"focus": "enfrente de",
+						"distractors": [
+							"enfrente",
+							"frente de",
+							"en frente del"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-place-3",
+						"text": "Las llaves están en la mesa.",
+						"translation": "Ключи на столе.",
+						"focus": "en la mesa",
+						"distractors": [
+							"a la mesa",
+							"de la mesa",
+							"entre la mesa"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-place-4",
+						"text": "El gato duerme debajo de la cama.",
+						"translation": "Кошка спит под кроватью.",
+						"focus": "debajo de",
+						"distractors": [
+							"debajo",
+							"bajo de",
+							"debajo a"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-place-5",
+						"text": "El metro está muy cerca de aquí.",
+						"translation": "Метро совсем рядом отсюда.",
+						"focus": "cerca de",
+						"distractors": [
+							"cerca",
+							"cercano de",
+							"en cerca de"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-place-6",
+						"text": "El baño está entre la cocina y el salón.",
+						"translation": "Ванная находится между кухней и гостиной.",
+						"focus": "entre",
+						"distractors": [
+							"entre de",
+							"en entre",
+							"dentro"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-place-7",
+						"text": "Mi coche está allí, detrás del autobús.",
+						"translation": "Моя машина вон там, за автобусом.",
+						"focus": "detrás del",
+						"distractors": [
+							"detrás el",
+							"detrás de el",
+							"delante el"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 25,
+			"label": "Ir a + инфинитив: планы",
+			"lesson": {
+				"id": "a1-ir-a-infinitive",
+				"level": "a1",
+				"title": "Планы: ir a + инфинитив (voy a estudiar)",
+				"summary": "Ir a + инфинитив говорит о планах и о том, что вот-вот произойдёт: esta tarde voy a estudiar (сегодня вечером я буду заниматься). Меняется только ir, а a стоит всегда. Простое настоящее тоже выражает твёрдые договорённости: mañana trabajo.",
+				"pattern": [
+					"voy, vas, va, vamos, vais, van + a + инфинитив: voy a estudiar",
+					"mañana, esta tarde, esta noche, el fin de semana, la semana que viene, el próximo verano",
+					"договорённости в настоящем времени: mañana trabajo hasta las tres"
+				],
+				"body": [
+					"Ir a + инфинитив — самый обычный способ говорить о будущем в Испании; по смыслу он близок к русскому «собираюсь + инфинитив», но употребляется гораздо чаще. Меняется только ir, a никогда не выпадает, а инфинитив остаётся неизменным: voy a estudiar, vas a comer, vamos a salir, vais a ver. Конструкция выражает планы и намерения (Esta tarde voy a estudiar), ближайшее будущее и предсказания, которые уже видны: Creo que va a llover. Типичный вопрос в пятницу — ¿Qué vais a hacer el finde? (Что будете делать на выходных?). Когда речь идёт о поездке, ir может стоять дважды: Mañana vamos a ir a la playa, хотя Mañana vamos a la playa звучит так же естественно. В отрицании no ставится перед ir: No voy a salir esta noche.",
+					"Полезные слова времени: mañana (завтра), esta tarde (сегодня днём или вечером), esta noche (сегодня вечером, ночью), el fin de semana (на выходных), la semana que viene и el mes que viene (на следующей неделе, в следующем месяце), el próximo verano или el verano que viene (следующим летом). Простое настоящее время тоже говорит о будущем, когда что-то твёрдо назначено — расписание или встреча, совсем как в русском «завтра я работаю до трёх»: Mañana trabajo hasta las tres. El tren sale a las ocho. ¿Qué haces esta noche? В испанском есть и простое будущее время, но оно будет позже, а в разговорной речи ir a и настоящее время встречаются гораздо чаще.",
+					"Русскоговорящие по образцу «собираюсь учиться» часто теряют a и говорят voy estudiar; первый контрастный пример, Esta tarde voy a estudiar, её сохраняет. Не ищите для русского «буду заниматься» отдельную форму будущего времени: на этом уровне вам хватит ir a и настоящего времени. Настоящее время уместно для твёрдых договорённостей, как показывает второй контрастный пример, Mañana trabajo hasta las tres, но для планов и намерений испанцы выбирают ir a."
+				],
+				"examples": [
+					{
+						"id": "a1-ir-a-infinitive-1",
+						"text": "Esta tarde voy a estudiar.",
+						"translation": "Сегодня вечером я буду заниматься.",
+						"focus": "voy a estudiar",
+						"distractors": [
+							"voy estudiar",
+							"voy a estudio",
+							"voy de estudiar"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-a-infinitive-2",
+						"text": "¿Qué vais a hacer el finde?",
+						"translation": "Что будете делать на выходных? (нескольким друзьям)",
+						"focus": "a hacer",
+						"distractors": [
+							"hacer",
+							"de hacer",
+							"a hacemos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-a-infinitive-3",
+						"text": "Mañana vamos a ir a la playa.",
+						"translation": "Завтра мы поедем на пляж.",
+						"focus": "a ir",
+						"distractors": [
+							"ir",
+							"a vamos",
+							"a va"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-a-infinitive-4",
+						"text": "Creo que va a llover.",
+						"translation": "Думаю, будет дождь.",
+						"focus": "va a llover",
+						"distractors": [
+							"va llover",
+							"va a llueve",
+							"van a llover"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-a-infinitive-5",
+						"text": "La semana que viene mis padres van a visitar Toledo.",
+						"translation": "На следующей неделе мои родители собираются съездить в Толедо.",
+						"focus": "van a visitar",
+						"distractors": [
+							"van visitar",
+							"va a visitar",
+							"van a visitan"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-a-infinitive-6",
+						"text": "El próximo verano voy a trabajar en un hotel.",
+						"translation": "Следующим летом я буду работать в гостинице.",
+						"focus": "El próximo verano",
+						"distractors": [
+							"Próximo verano",
+							"Al próximo verano",
+							"Para próximo verano"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-a-infinitive-7",
+						"text": "Mañana trabajo hasta las tres.",
+						"translation": "Завтра я работаю до трёх.",
+						"focus": "trabajo",
+						"distractors": [
+							"trabajar",
+							"trabajado",
+							"voy trabajar"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 26,
+			"label": "Долженствование: tener que и hay que",
+			"lesson": {
+				"id": "a1-tener-que-hay-que",
+				"level": "a1",
+				"title": "Долженствование: tener que и hay que",
+				"summary": "Tener que + инфинитив — кто-то должен что-то сделать: tengo que trabajar el sábado. Hay que + инфинитив — общее правило без лица, как русское «надо»: hay que reservar. No tener que — «не нужно»; запрет — no se puede, «нельзя».",
+				"pattern": [
+					"tener que + инфинитив: tengo que trabajar, ¿tenéis que madrugar?",
+					"hay que + инфинитив (одна форма, без подлежащего): hay que reservar mesa",
+					"necesitar + инфинитив; no tener que (не нужно) ≠ no se puede (нельзя)"
+				],
+				"body": [
+					"Tener que + инфинитив выражает личную обязанность: кто-то должен что-то сделать. Tener спрягается как обычно (tengo, tienes, tiene, tenemos, tenéis, tienen), а que присутствует всегда: Tengo que trabajar el sábado. ¿Tenéis que madrugar mañana? (Вам завтра рано вставать?) Los niños tienen que hacer los deberes (Дети должны сделать уроки). Necesitar + инфинитив близко по смыслу — «нужно, необходимо»: Necesito dormir más.",
+					"Hay que + инфинитив — общая, безличная обязанность, то, что надо делать вообще, без указания, кому именно; по смыслу это русское «надо, нужно». Это то же hay, что в hay un bar: оно никогда не меняется и не имеет подлежащего: Para este restaurante hay que reservar. Hay que llevar el DNI (Надо иметь при себе удостоверение личности). Используйте его для правил, советов для всех и инструкций, а tener que — когда вы говорите, кто именно должен это сделать.",
+					"В отрицании no tener que значит «нет необходимости»: Mañana es fiesta, así que no tienes que ir a clase (тебе не нужно идти на занятия). Ничего не запрещается. Чтобы сказать, что что-то запрещено, используйте no se puede, русское «нельзя»: Aquí no se puede fumar. Начинающие часто теряют que и говорят tengo trabajar; контрастный пример Tengo que trabajar el sábado его сохраняет. Русскоговорящим стоит помнить, что русское «ты не должен» часто звучит как запрет, а no tienes que — никогда: оно значит только «не нужно, не обязательно», как показывает второй контрастный пример. Deber, для советов, будет на уровне A2."
+				],
+				"examples": [
+					{
+						"id": "a1-tener-que-hay-que-1",
+						"text": "Tengo que trabajar el sábado.",
+						"translation": "В субботу мне надо работать.",
+						"focus": "Tengo que",
+						"distractors": [
+							"Tengo",
+							"Tengo de",
+							"Tengo a"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-tener-que-hay-que-2",
+						"text": "Para este restaurante hay que reservar.",
+						"translation": "В этот ресторан нужно бронировать столик.",
+						"focus": "hay que",
+						"distractors": [
+							"hay",
+							"hay de",
+							"hayan que"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-tener-que-hay-que-3",
+						"text": "¿Tenéis que madrugar mañana?",
+						"translation": "Вам завтра рано вставать? (нескольким друзьям)",
+						"focus": "Tenéis",
+						"distractors": [
+							"Tienéis",
+							"Tenís",
+							"Teneís"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-tener-que-hay-que-4",
+						"text": "Mañana es fiesta, así que no tienes que ir a clase.",
+						"translation": "Завтра праздник, так что тебе не нужно идти на занятия.",
+						"focus": "no tienes que ir",
+						"distractors": [
+							"no tienes ir",
+							"no tienes que vas",
+							"tienes no que ir"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-tener-que-hay-que-5",
+						"text": "Aquí no se puede fumar.",
+						"translation": "Здесь нельзя курить.",
+						"focus": "se puede",
+						"distractors": [
+							"se pueden",
+							"puede se",
+							"se puedo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-tener-que-hay-que-6",
+						"text": "Necesito dormir más.",
+						"translation": "Мне нужно больше спать.",
+						"focus": "Necesito dormir",
+						"distractors": [
+							"Necesito que dormir",
+							"Necesito a dormir",
+							"Necesito dormo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-tener-que-hay-que-7",
+						"text": "Los niños tienen que hacer los deberes.",
+						"translation": "Дети должны сделать уроки.",
+						"focus": "tienen que",
+						"distractors": [
+							"tienen",
+							"tiene que",
+							"tenen que"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 27,
+			"label": "Возвратные глаголы и распорядок дня",
+			"lesson": {
+				"id": "a1-reflexive-verbs",
+				"level": "a1",
+				"title": "Возвратные глаголы и распорядок дня: me levanto, os acostáis",
+				"summary": "Возвратные глаголы употребляются с местоимением, которое согласуется с подлежащим: me levanto, te duchas, se viste, nos acostamos, os acostáis, se llaman. Местоимение стоит перед спрягаемым глаголом или присоединяется к инфинитиву: voy a ducharme.",
+				"pattern": [
+					"me levanto, te levantas, se levanta, nos levantamos, os levantáis, se levantan",
+					"перед спрягаемым глаголом (me ducho) или слитно с инфинитивом (voy a ducharme)",
+					"с частями тела — артикль: me lavo los dientes, а не mis dientes"
+				],
+				"body": [
+					"Возвратный глагол в инфинитиве оканчивается на -se, а в спряжении употребляется с местоимением, которое указывает обратно на подлежащее: levantarse (вставать), ducharse (принимать душ), vestirse (одеваться), acostarse (ложиться спать), llamarse (называться, зваться) и irse (уходить). Идея знакома вам по русскому -ся (одеваться, умываться), но есть два отличия. Во-первых, испанское местоимение меняется по лицам: me levanto, te levantas, se levanta, nos levantamos, os levantáis, se levantan. Во-вторых, возвратность не всегда совпадает с русской: levantarse — «вставать», irse — «уходить», ducharse — «принимать душ», без всякого -ся. Глагол сохраняет свои собственные чередования: vestirse даёт me visto, acostarse — me acuesto, но nos acostamos и os acostáis. Llamarse — способ назвать своё имя, по смыслу русское «меня зовут»: Me llamo Lucía. ¿Cómo te llamas? Irse значит «уходить, уезжать»: Es tarde, nos vamos. С vosotros местоимение всегда os: ¿A qué hora os acostáis? В Латинской Америке, где вместо vosotros говорят ustedes, форма будет se acuestan.",
+					"Перед спрягаемым глаголом местоимение — отдельное слово, а no ставится перед ним: Me levanto a las siete. No me levanto pronto. С инфинитивом оно пишется слитно в конце: Voy a ducharme. Tengo que levantarme pronto. Можно также поставить его перед всей группой — Me voy a duchar, смысл тот же.",
+					"Многие глаголы существуют и с местоимением, и без него. Lavo el coche (Я мою машину) — с дополнением; me lavo (я умываюсь, моюсь) — действие возвращается ко мне. Так же levanto la mano (я поднимаю руку), но me levanto (я встаю). С частями тела и одеждой испанский ставит артикль, потому что местоимение уже говорит, чьи они: Me lavo los dientes (Я чищу зубы), me pongo la chaqueta (я надеваю куртку). Русский здесь тоже обходится без «мои», но артикля в русском нет, и его легко забыть. Русскоговорящие нередко теряют местоимение у глаголов, которые по-русски не возвратные, и говорят levanto a las siete, по образцу «я встаю в семь»; первый контрастный пример, Me levanto a las siete, его сохраняет. Второй контрастный пример, Me lavo los dientes después de comer, показывает артикль на месте mis."
+				],
+				"examples": [
+					{
+						"id": "a1-reflexive-verbs-1",
+						"text": "Me levanto a las siete.",
+						"translation": "Я встаю в семь.",
+						"focus": "Me levanto",
+						"distractors": [
+							"Levanto",
+							"Levanto me",
+							"Yo levanto"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-reflexive-verbs-2",
+						"text": "¿A qué hora os acostáis?",
+						"translation": "Во сколько вы ложитесь спать? (нескольким друзьям)",
+						"focus": "os acostáis",
+						"distractors": [
+							"se acostáis",
+							"os acuestáis",
+							"nos acostáis"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-reflexive-verbs-3",
+						"text": "Mi hermano se ducha por la noche.",
+						"translation": "Мой брат принимает душ вечером.",
+						"focus": "se ducha",
+						"distractors": [
+							"ducha",
+							"ducha se",
+							"se ducho"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-reflexive-verbs-4",
+						"text": "Voy a ducharme.",
+						"translation": "Пойду приму душ.",
+						"focus": "ducharme",
+						"distractors": [
+							"duchar",
+							"me duchar",
+							"ducharse"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-reflexive-verbs-5",
+						"text": "Me lavo los dientes después de comer.",
+						"translation": "Я чищу зубы после обеда.",
+						"focus": "los",
+						"distractors": [
+							"mis",
+							"mi",
+							"míos"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-reflexive-verbs-6",
+						"text": "¿Cómo te llamas?",
+						"translation": "Как тебя зовут?",
+						"focus": "te llamas",
+						"distractors": [
+							"llamas",
+							"se llamas",
+							"tú llamas"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-reflexive-verbs-7",
+						"text": "Es tarde, nos vamos.",
+						"translation": "Уже поздно, мы уходим.",
+						"focus": "nos vamos",
+						"distractors": [
+							"vamos nos",
+							"se vamos",
+							"os vamos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 28,
+			"label": "Как часто: выражения частотности",
+			"lesson": {
+				"id": "a1-frequency-adverbs",
+				"level": "a1",
+				"title": "Как часто: siempre, a veces, todos los días",
+				"summary": "Слова частотности говорят, как часто что-то происходит: siempre, normalmente, a menudo, a veces, de vez en cuando, casi nunca. Обычно они стоят в начале или после глагола, но никогда не между местоимением вроде me и глаголом: siempre me levanto pronto.",
+				"pattern": [
+					"siempre, normalmente, a menudo, muchas veces, a veces, de vez en cuando, casi nunca",
+					"todos los días, los fines de semana, una vez a la semana, dos veces al mes",
+					"в начале или после глагола: siempre me levanto pronto, me levanto siempre pronto"
+				],
+				"body": [
+					"От самого частого к самому редкому: siempre (всегда), normalmente (обычно, очень употребительно в Испании), a menudo и muchas veces (часто), a veces (иногда), de vez en cuando (время от времени), casi nunca (почти никогда). Более длинные выражения говорят точно, как часто: todos los días (каждый день), todas las semanas (каждую неделю), los fines de semana (по выходным), los lunes (по понедельникам), una vez a la semana (раз в неделю), dos veces al mes (два раза в месяц), tres veces al año (три раза в год). Обратите внимание: на месте русского «в» стоят a la и al: dos veces a la semana. Там, где по-русски «каждый день» в единственном числе, по-испански todos los días — множественное число с артиклем, и todos согласуется с существительным: todos los días, todas las semanas.",
+					"Короткие наречия вроде siempre, normalmente и a menudo стоят перед глаголом или сразу после него: Siempre desayuno en casa или Desayuno siempre en casa. Более длинные выражения обычно ставят в начало или в конец предложения: Los fines de semana me acuesto tarde. Voy al gimnasio dos veces a la semana. При любом порядке местоимение вроде me, te или se не отрывается от глагола, поэтому наречие стоит перед местоимением или после глагола: Siempre me levanto a las siete, но никогда me siempre levanto.",
+					"Русскоговорящие привыкли к свободному порядку слов и по образцу «я всегда встаю» иногда вставляют наречие между местоимением и глаголом: me siempre levanto. Но me — это не «я», а часть глагольной формы, и разрывать их нельзя; первый контрастный пример, Siempre me levanto a las siete, показывает испанский порядок. Ещё одна частая ошибка — todo los días, без согласования; второй контрастный пример, Todos los días desayuno en casa, показывает правильную форму. Casi nunca здесь стоит перед глаголом; nunca как отрицательное слово, со своими правилами, — тема следующего урока."
+				],
+				"examples": [
+					{
+						"id": "a1-frequency-adverbs-1",
+						"text": "Siempre me levanto a las siete.",
+						"translation": "Я всегда встаю в семь.",
+						"focus": "Siempre me levanto",
+						"distractors": [
+							"Me siempre levanto",
+							"Siempre levanto me",
+							"Siempre levanto"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-frequency-adverbs-2",
+						"text": "Voy al gimnasio dos veces a la semana.",
+						"translation": "Я хожу в спортзал два раза в неделю.",
+						"focus": "a la semana",
+						"distractors": [
+							"a semana",
+							"al semana",
+							"de la semana"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-frequency-adverbs-3",
+						"text": "Todos los días desayuno en casa.",
+						"translation": "Я каждый день завтракаю дома.",
+						"focus": "Todos los días",
+						"distractors": [
+							"Todo los días",
+							"Todos días",
+							"Todo el días"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-frequency-adverbs-4",
+						"text": "De vez en cuando comemos en un restaurante.",
+						"translation": "Время от времени мы обедаем в ресторане.",
+						"focus": "De vez en cuando",
+						"distractors": [
+							"De vez a cuando",
+							"De una vez en cuando",
+							"De vez en cuanto"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-frequency-adverbs-5",
+						"text": "Los fines de semana me acuesto tarde.",
+						"translation": "По выходным я поздно ложусь спать.",
+						"focus": "me acuesto",
+						"distractors": [
+							"me acosto",
+							"acuesto me",
+							"me acuestas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-frequency-adverbs-6",
+						"text": "A veces voy al trabajo en bici.",
+						"translation": "Иногда я езжу на работу на велосипеде.",
+						"focus": "A veces",
+						"distractors": [
+							"En veces",
+							"Algunas vez",
+							"A vez"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-frequency-adverbs-7",
+						"text": "Casi nunca veo la tele.",
+						"translation": "Я почти никогда не смотрю телевизор.",
+						"focus": "Casi nunca",
+						"distractors": [
+							"Casi no nunca",
+							"Casi ningún",
+							"Casi nunca no"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-frequency-adverbs-8",
+						"text": "Mis padres van a menudo al teatro.",
+						"translation": "Мои родители часто ходят в театр.",
+						"focus": "a menudo",
+						"distractors": [
+							"a menudos",
+							"de menudo",
+							"en menudo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 29,
+			"label": "Отрицание: nunca, nada, nadie, tampoco",
+			"lesson": {
+				"id": "a1-negative-words",
+				"level": "a1",
+				"title": "Отрицание: nada, nadie, nunca, tampoco",
+				"summary": "В испанском, как и в русском, двойное отрицание: после глагола nada, nadie и nunca требуют no перед глаголом (no veo nada, no viene nadie). Но перед глаголом они стоят без no, в отличие от русского: nunca voy, nadie sabe. Tampoco — отрицание к también.",
+				"pattern": [
+					"no + глагол + nada / nadie / nunca: no veo nada, no viene nadie, no voy nunca",
+					"nada / nadie / nunca / tampoco + глагол, без no: nadie sabe, nunca voy, tampoco tengo coche",
+					"ni... ni: no bebo ni café ni té; yo también (я тоже), yo tampoco (я тоже нет)"
+				],
+				"body": [
+					"Отрицательные слова — nada (ничего), nadie (никто), nunca (никогда), tampoco (тоже не) и ni... ni (ни... ни). Если такое слово стоит после глагола, перед глаголом всё равно нужно no: No veo nada (Я ничего не вижу). No viene nadie (Никто не идёт). No voy nunca a la playa. No bebo ni café ni té. Два отрицания не отменяют друг друга, а работают вместе, и предложение остаётся отрицательным — здесь вы можете полностью опираться на русское «ничего не вижу». В кратком ответе слово может стоять одно: ¿Quieres algo? No, nada, gracias.",
+					"Когда отрицательное слово стоит перед глаголом, оно одно выполняет работу no: Nadie sabe la respuesta. Nunca voy al gimnasio. Tampoco tengo coche. Ni Ana ni Luis vienen. Добавлять здесь no — ошибка: nadie no sabe и nunca no voy неправильны. Именно здесь русский подводит: по-русски «никто не знает», «никогда не хожу», с «не», а по-испански без no. Поэтому есть два правильных варианта с одинаковым смыслом: No voy nunca al gimnasio и Nunca voy al gimnasio.",
+					"Чтобы отреагировать на чужие слова, también соглашается с утвердительным предложением, а tampoco — с отрицательным: Tengo hambre. Yo también. No tengo coche. Yo tampoco. Чтобы возразить, скажите yo sí или yo no. Русское «я тоже» годится для обоих случаев, поэтому русскоговорящие часто отвечают yo también и на отрицание; второй контрастный пример, Yo tampoco, показывает реакцию на отрицательное предложение: yo también следует только за утвердительным, а если машина у вас как раз есть, ответьте yo sí. Первый контрастный пример, No veo nada, напоминает, что после глагола нужны оба отрицания. Algún и ningún перед существительными будут на уровне A2."
+				],
+				"examples": [
+					{
+						"id": "a1-negative-words-1",
+						"text": "No veo nada.",
+						"translation": "Я ничего не вижу.",
+						"focus": "No veo nada",
+						"distractors": [
+							"Veo nada",
+							"Nada no veo",
+							"No veo nadie"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negative-words-2",
+						"text": "Nadie sabe la respuesta.",
+						"translation": "Никто не знает ответа.",
+						"focus": "Nadie sabe",
+						"distractors": [
+							"Nadie no sabe",
+							"No nadie sabe",
+							"Ningún sabe"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negative-words-3",
+						"text": "Los domingos no viene nadie a la tienda.",
+						"translation": "По воскресеньям в магазин никто не приходит.",
+						"focus": "nadie",
+						"distractors": [
+							"alguien",
+							"nadies",
+							"ningunos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negative-words-4",
+						"text": "Nunca voy al gimnasio.",
+						"translation": "Я никогда не хожу в спортзал.",
+						"focus": "Nunca voy",
+						"distractors": [
+							"Nunca no voy",
+							"No nunca voy",
+							"Voy nunca"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negative-words-5",
+						"text": "—No tengo coche. —Yo tampoco.",
+						"translation": "— У меня нет машины. — У меня тоже.",
+						"focus": "tampoco",
+						"distractors": [
+							"también",
+							"también no",
+							"no también"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negative-words-6",
+						"text": "No bebo ni café ni té.",
+						"translation": "Я не пью ни кофе, ни чай.",
+						"focus": "ni café ni té",
+						"distractors": [
+							"o café o té",
+							"ni café o té",
+							"no café no té"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negative-words-7",
+						"text": "—¿Quieres algo? —No, nada, gracias.",
+						"translation": "— Хочешь что-нибудь? — Нет, ничего, спасибо.",
+						"focus": "nada",
+						"distractors": [
+							"nadie",
+							"algo",
+							"ningún"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"nada",
+					"nadie",
+					"nunca",
+					"tampoco",
+					"ni"
+				]
+			}
+		},
+		{
+			"row": 30,
+			"label": "Gustar и encantar",
+			"lesson": {
+				"id": "a1-gustar",
+				"level": "a1",
+				"title": "Gustar и encantar: me gusta, me gustan",
+				"summary": "Gustar устроен как русское «нравиться»: то, что нравится, — подлежащее, а тот, кому нравится, — me, te, le, nos, os или les: me gusta el café, me gustan las tapas. Gusta — с одним предметом или инфинитивом, gustan — с множественным числом. Encantar — так же.",
+				"pattern": [
+					"me, te, le, nos, os, les + gusta + сущ. в ед. ч. или инфинитив: me gusta el café, nos gusta bailar",
+					"me, te, le, nos, os, les + gustan + сущ. во мн. ч.: me gustan las tapas",
+					"a mí me gusta, a ti te gusta, a ella le gusta, a Pedro le gusta; a mí también, a mí tampoco"
+				],
+				"body": [
+					"Gustar работает точно как русское «нравиться», и на это можно смело опираться: me gusta el café — «мне нравится кофе». Глагол согласуется с тем, что нравится, а не с вами: gusta — с одним предметом или инфинитивом, gustan — с несколькими предметами, как «нравится» и «нравятся». Me gusta el fútbol. Me gusta leer y bailar (два инфинитива, но всё равно gusta). Me gustan las tapas. Тот, кому нравится, обозначается местоимениями me, te, le, nos, os, les — они соответствуют русскому дательному падежу «мне, тебе, ему...»: ¿Os gusta Madrid? A mis padres les gusta el cine. Le — для него, для неё и для usted; les — для них и для ustedes. Когда речь идёт о предметах вообще, существительное берёт артикль, которого в русском нет: Me gustan los perros, а не me gustan perros.",
+					"Для выразительности или чтобы уточнить, кто скрывается за le или les, добавьте a + местоимение или a + имя: a mí me gusta, a ti te gusta, a él, a ella или a usted le gusta, a nosotros nos gusta, a vosotros os gusta, a ellos les gusta; A mi hermana le gusta bailar. Краткое местоимение остаётся и в этом случае: a mí me gusta, но никогда a mí gusta. Здесь испанский отличается от русского: по-русски «мне» говорят один раз, а по-испански «мне» звучит дважды — a mí и me. Encantar (обожать, очень нравиться — о вещах и занятиях) строится так же: Me encanta el jamón. A mis padres les encantan los perros. Он уже сам по себе сильный, поэтому никогда не употребляется с muy: me encanta muy — ошибка.",
+					"В реакции сохраняйте форму с a mí: Me gusta el café. A mí también. No me gustan las aceitunas. A mí tampoco. Чтобы возразить: A mí sí. A mí no. Начинающие иногда говорят yo gusto el café, по образцу «я люблю», или me gusta los churros, забывая множественное число; контрастный пример Me gustan las tapas требует gustan, потому что tapas — множественное число. Русскоговорящие по образцу «мне нравится» легко опускают краткое местоимение после a mí; второй контрастный пример, A mí me encanta el jamón, сохраняет оба. Похожие глаголы, такие как doler, apetecer и parecer, будут на уровне A2."
+				],
+				"examples": [
+					{
+						"id": "a1-gustar-1",
+						"text": "Me gustan las tapas.",
+						"translation": "Мне нравятся тапас.",
+						"focus": "gustan",
+						"distractors": [
+							"gusta",
+							"gusto",
+							"gustas"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gustar-2",
+						"text": "¿Os gusta Madrid?",
+						"translation": "Вам нравится Мадрид? (нескольким друзьям)",
+						"focus": "Os gusta",
+						"distractors": [
+							"Vosotros gustáis",
+							"Os gustan",
+							"Os gustáis"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gustar-3",
+						"text": "A mi hermana le gusta bailar.",
+						"translation": "Моя сестра любит танцевать.",
+						"focus": "le gusta",
+						"distractors": [
+							"gusta",
+							"le gustan",
+							"se gusta"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gustar-4",
+						"text": "A mí me encanta el jamón.",
+						"translation": "А я обожаю хамон.",
+						"focus": "A mí me encanta",
+						"distractors": [
+							"A mí encanta",
+							"Yo encanto",
+							"A me encanta"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gustar-5",
+						"text": "—No me gustan las aceitunas. —A mí tampoco.",
+						"translation": "— Я не люблю оливки. — Я тоже.",
+						"focus": "A mí tampoco",
+						"distractors": [
+							"A mí también no",
+							"Me tampoco",
+							"A mí no tampoco"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gustar-6",
+						"text": "A mis padres les encantan los perros.",
+						"translation": "Мои родители обожают собак.",
+						"focus": "les encantan",
+						"distractors": [
+							"les encanta",
+							"encantan",
+							"les encantas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gustar-7",
+						"text": "Nos gusta mucho cocinar.",
+						"translation": "Мы очень любим готовить.",
+						"focus": "gusta",
+						"distractors": [
+							"gustan",
+							"gustamos",
+							"gusto"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"gustar",
+					"encantar"
+				]
+			}
+		},
+		{
+			"row": 31,
+			"label": "Связь мыслей: y, o, pero, porque",
+			"lesson": {
+				"id": "a1-connectors-basic",
+				"level": "a1",
+				"title": "Связь мыслей: y, o, pero, porque",
+				"summary": "Y (и) превращается в e перед звуком i, а o (или) — в u перед звуком o: padre e hijo, siete u ocho. Pero значит «но», porque — «потому что»; вопрос ¿por qué? (почему?) пишется в два слова со знаком ударения.",
+				"pattern": [
+					"y (и), но e перед i-, hi-: padre e hijo; o (или), но u перед o-, ho-: siete u ocho",
+					"pero (но), también (тоже, также), entonces (тогда, значит), bueno (ну, ладно)",
+					"¿Por qué...? (почему) Porque... (потому что): ¿Por qué estudias español? Porque vivo en Madrid."
+				],
+				"body": [
+					"Y (и) и o (или) меняются перед определёнными звуками, чтобы две одинаковые гласные не сливались. Y превращается в e перед словом, которое начинается со звука i, на письме i- или hi-: Juan e Isabel, padre e hijo, geografía e historia. Перед hie- и hia- остаётся y, потому что эти сочетания начинаются с другого звука: agua y hielo. O превращается в u перед словом, которое начинается со звука o, на письме o- или ho-: siete u ocho, mujeres u hombres. Меняется только само короткое слово и только из-за звучания следующего слова.",
+					"Pero (но) соединяет две противопоставленные мысли: El piso es pequeño, pero es muy bonito. También значит «тоже, также»: Hablo inglés y también un poco de francés. Чтобы спросить «почему», используйте ¿por qué? — два слова, со знаком ударения на qué; для ответа — porque, одно слово без знака ударения: ¿Por qué estudias español? Porque vivo en Madrid. В разговоре испанцы часто начинают фразу с bueno (ну, ладно) и используют entonces в значении «тогда, значит»: Bueno, entonces nos vemos a las ocho.",
+					"Русские «почему» и «потому что» — совсем разные слова, а испанские звучат почти одинаково, поэтому их легко спутать на письме; контрастный пример ¿Por qué estudias español? Porque vivo en Madrid показывает оба. Другой контрастный пример, Juan e Isabel son hermanos, показывает, как y превращается в e. Pero соответствует русскому «но». После отрицания, там, где по-русски говорят «не..., а...» (не красный, а синий), испанский использует sino (no es rojo, sino azul), а не pero. Sino будет в одном из следующих уроков; пока употребляйте pero только там, где по-русски можно сказать «но». Aunque и sin embargo тоже будут позже."
+				],
+				"examples": [
+					{
+						"id": "a1-connectors-basic-1",
+						"text": "Juan e Isabel son hermanos.",
+						"reading": "/xwan e iˈsaβel son eɾˈmanos/",
+						"translation": "Хуан и Исабель — брат и сестра.",
+						"focus": "e Isabel",
+						"distractors": [
+							"y Isabel",
+							"i Isabel",
+							"u Isabel"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-connectors-basic-2",
+						"text": "¿Quieres siete u ocho?",
+						"reading": "/ˈkjeɾes ˈsjete u ˈot͡ʃo/",
+						"translation": "Тебе семь или восемь?",
+						"focus": "u ocho",
+						"distractors": [
+							"o ocho",
+							"e ocho",
+							"ou ocho"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-connectors-basic-3",
+						"text": "El piso es pequeño, pero es muy bonito.",
+						"translation": "Квартира маленькая, но очень красивая.",
+						"focus": "pero",
+						"distractors": [
+							"sino",
+							"si no"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-connectors-basic-4",
+						"text": "—¿Por qué estudias español? —Porque vivo en Madrid.",
+						"translation": "— Почему ты учишь испанский? — Потому что я живу в Мадриде.",
+						"focus": "Porque",
+						"distractors": [
+							"Por qué",
+							"Porqué",
+							"Por que"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-connectors-basic-5",
+						"text": "¿Por qué no vienes a la fiesta?",
+						"translation": "Почему ты не придёшь на вечеринку?",
+						"focus": "Por qué",
+						"distractors": [
+							"Porqué",
+							"Por que"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-connectors-basic-6",
+						"text": "Hablo inglés y también un poco de francés.",
+						"translation": "Я говорю по-английски и ещё немного по-французски.",
+						"focus": "también",
+						"distractors": [
+							"tampoco",
+							"tan bien",
+							"también no"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"y",
+					"e",
+					"o",
+					"u",
+					"pero",
+					"porque",
+					"también",
+					"entonces"
+				]
+			}
+		},
+		{
+			"row": 32,
+			"label": "Estar + герундий: происходит сейчас",
+			"lesson": {
+				"id": "a1-estar-gerund",
+				"level": "a1",
+				"title": "Estar + герундий: estoy leyendo",
+				"summary": "Estar + герундий описывает то, что происходит прямо сейчас или в нынешний период: estoy leyendo, estamos viviendo en Madrid este año. Герундий оканчивается на -ando у глаголов на -ar и на -iendo у глаголов на -er и -ir и никогда не меняется.",
+				"pattern": [
+					"estoy, estás, está, estamos, estáis, están + -ando / -iendo: estoy hablando, estás comiendo",
+					"leyendo, oyendo; durmiendo, pidiendo, diciendo",
+					"местоимения: me estoy duchando = estoy duchándome"
+				],
+				"body": [
+					"Герундий — неизменяемая форма глагола. Глаголы на -ar получают -ando (hablar, hablando; trabajar, trabajando), а глаголы на -er и -ir — -iendo (comer, comiendo; vivir, viviendo). По лицам меняется только estar: estoy, estás, está, estamos, estáis, están; герундий всегда остаётся одним и тем же. Когда основа оканчивается на гласную, i из -iendo превращается в y: leer, leyendo; oír, oyendo; traer, trayendo. У глаголов на -ir с чередованием в корне небольшое изменение есть и в герундии: dormir, durmiendo; pedir, pidiendo; decir, diciendo; repetir, repitiendo.",
+					"Estar + герундий описывает действие, которое идёт прямо сейчас: ¿Qué estáis haciendo? Estoy cocinando. Он охватывает и временную ситуацию в нынешний период: Este año estamos viviendo en Madrid. Estoy aprendiendo español. Местоимения ставятся перед estar или присоединяются к концу герундия, и тогда герундию нужен знак ударения, чтобы ударение осталось на месте: Me estoy duchando или Estoy duchándome.",
+					"В русском такой формы нет: «я читаю» значит и «читаю вообще», и «читаю сейчас», поэтому русскоговорящие часто обходятся без неё. Простое настоящее время часто тоже подходит (¿Qué haces? Что ты делаешь?), но estar + герундий подчёркивает, что действие продолжается. Не злоупотребляйте этой формой там, где она не нужна: для будущего испанский использует настоящее время или ir a, а не estar + герундий (mañana trabajo, voy a cenar con Ana), а глаголы состояния, такие как tener, querer, saber или conocer, остаются в простом настоящем: Tengo dos hermanos, а не estoy teniendo, как показывает первый контрастный пример. Второй контрастный пример, Los niños están durmiendo, показывает герундий глагола с чередованием: durmiendo, а не dormiendo."
+				],
+				"examples": [
+					{
+						"id": "a1-estar-gerund-1",
+						"text": "Ahora estoy leyendo un libro muy bueno.",
+						"reading": "/aˈoɾa esˈtoj leˈʝendo un ˈliβɾo muj ˈβweno/",
+						"translation": "Сейчас я читаю очень хорошую книгу.",
+						"focus": "leyendo",
+						"distractors": [
+							"leiendo",
+							"leendo",
+							"leído"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-estar-gerund-2",
+						"text": "¿Qué estáis haciendo?",
+						"translation": "Что вы делаете? (нескольким друзьям)",
+						"focus": "estáis haciendo",
+						"distractors": [
+							"estáis haciando",
+							"sois haciendo",
+							"estáis hacer"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-estar-gerund-3",
+						"text": "Los niños están durmiendo.",
+						"translation": "Дети спят.",
+						"focus": "durmiendo",
+						"distractors": [
+							"dormiendo",
+							"duermiendo",
+							"dormindo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-estar-gerund-4",
+						"text": "Este año estamos viviendo en Madrid.",
+						"translation": "В этом году мы живём в Мадриде.",
+						"focus": "estamos viviendo",
+						"distractors": [
+							"somos viviendo",
+							"estamos vivando",
+							"estamos vivir"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-estar-gerund-5",
+						"text": "Ahora no puedo, estoy duchándome.",
+						"translation": "Сейчас не могу, я в душе.",
+						"focus": "duchándome",
+						"distractors": [
+							"duchandome",
+							"duchándose",
+							"me duchando"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-estar-gerund-6",
+						"text": "Tengo dos hermanos.",
+						"translation": "У меня два брата.",
+						"focus": "Tengo",
+						"distractors": [
+							"Estoy teniendo",
+							"Estoy tengo",
+							"Teniendo"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-estar-gerund-7",
+						"text": "¿Qué está diciendo el profesor?",
+						"translation": "Что говорит преподаватель?",
+						"focus": "diciendo",
+						"distractors": [
+							"deciendo",
+							"diziendo",
+							"dicendo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 33,
+			"label": "Pretérito perfecto: что вы сделали сегодня",
+			"lesson": {
+				"id": "a1-preterito-perfecto",
+				"level": "a1",
+				"title": "Pretérito perfecto: hoy me he levantado a las siete",
+				"summary": "В Испании haber + причастие употребляется для прошлого в отрезке времени, который включает настоящий момент: hoy, esta mañana, esta semana, este año, ya, todavía no. Hoy me he levantado a las siete. Причастия оканчиваются на -ado или -ido; hecho, visto и dicho — неправильные.",
+				"pattern": [
+					"he, has, ha, hemos, habéis, han + причастие: he hablado, has comido, hemos vivido",
+					"hoy, esta mañana, esta semana, este año, ya, todavía no",
+					"неправильные: hecho (hacer), visto (ver), dicho (decir); между haber и причастием ничего не ставится"
+				],
+				"body": [
+					"Pretérito perfecto образуется из настоящего времени глагола haber и причастия: he, has, ha, hemos, habéis, han. Глаголы на -ar образуют причастие на -ado (hablar, hablado; trabajar, trabajado), глаголы на -er и -ir — на -ido (comer, comido; vivir, vivido; ir, ido). В этом времени причастие никогда не меняется: Ana ha llegado, las chicas han llegado. У трёх частотных глаголов неправильные причастия, которые нужны уже сейчас: hacer, hecho; ver, visto; decir, dicho. Остальные неправильные причастия будут на уровне A2.",
+					"В Испании, особенно в Мадриде и в центре страны, это время для прошлого внутри периода, который включает сегодняшний день или настоящий момент: hoy, esta mañana (даже когда утро уже прошло), esta tarde, esta semana, este mes, este año. Hoy me he levantado a las siete. Esta semana hemos trabajado mucho. Оно же употребляется с ya (уже) и todavía no (ещё не): ¿Habéis comido ya? Todavía no he hecho los deberes. В большей части Латинской Америки, а также в некоторых районах Испании, например на Канарских островах и на северо-западе, здесь используют простое прошедшее (hoy me levanté); это время, pretérito indefinido, вы изучите на уровне A2, для законченных периодов вроде ayer.",
+					"Haber и причастие образуют неразрывный блок. Местоимения и no ставятся перед haber: me he levantado, no se ha levantado. Никогда he me levantado или ha no comido. В русском одно прошедшее время, и его форма не зависит от того, сегодня это было или вчера («я встал в семь»), поэтому русскоговорящим приходится выбирать время по слову-указателю: hoy, esta semana, ya — pretérito perfecto, ayer — indefinido. Первый контрастный пример, Hoy me he levantado a las siete, — выбор, принятый в Испании; форма me levanté hoy звучит как в Латинской Америке, но в Мадриде нормой не является. Второй контрастный пример, Mi hijo no se ha levantado todavía, показывает no и se перед ha."
+				],
+				"examples": [
+					{
+						"id": "a1-preterito-perfecto-1",
+						"text": "Hoy me he levantado a las siete.",
+						"translation": "Сегодня я встал в семь.",
+						"focus": "me he levantado",
+						"distractors": [
+							"he me levantado",
+							"me he levantar",
+							"me levantado"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-preterito-perfecto-2",
+						"text": "¿Habéis comido ya?",
+						"translation": "Вы уже поели? (нескольким друзьям)",
+						"focus": "Habéis",
+						"distractors": [
+							"Habís",
+							"Hais",
+							"Hayáis"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-preterito-perfecto-3",
+						"text": "Esta semana hemos trabajado mucho.",
+						"translation": "На этой неделе мы много работали.",
+						"focus": "hemos trabajado",
+						"distractors": [
+							"habemos trabajado",
+							"hemos trabajando",
+							"hemos trabajada"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-preterito-perfecto-4",
+						"text": "Todavía no he hecho los deberes.",
+						"translation": "Я ещё не сделал уроки.",
+						"focus": "hecho",
+						"distractors": [
+							"hacido",
+							"hechado",
+							"hecha"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-preterito-perfecto-5",
+						"text": "Esta mañana he visto a tu hermano en el metro.",
+						"translation": "Сегодня утром я видел твоего брата в метро.",
+						"focus": "visto",
+						"distractors": [
+							"vido",
+							"veído",
+							"vista"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-preterito-perfecto-6",
+						"text": "Mi hijo no se ha levantado todavía.",
+						"translation": "Мой сын ещё не встал.",
+						"focus": "no se ha levantado",
+						"distractors": [
+							"no ha se levantado",
+							"se no ha levantado",
+							"no ha levantado se"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-preterito-perfecto-7",
+						"text": "¿Qué has dicho?",
+						"translation": "Что ты сказал?",
+						"focus": "dicho",
+						"distractors": [
+							"decido",
+							"dicido",
+							"dichado"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"haber"
+				]
+			}
+		}
+	]
+}

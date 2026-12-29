@@ -1,0 +1,2377 @@
+{
+	"level": {
+		"id": "b1"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "Subjonctif présent: формы",
+			"lesson": {
+				"id": "b1-subjonctif-forms",
+				"level": "b1",
+				"title": "Subjonctif présent: формы",
+				"summary": "Subjonctif présent (que je parle, qu'il finisse, que nous prenions) образуется от формы ils настоящего времени: отбросьте -ent и добавьте -e, -es, -e, -ions, -iez, -ent. Семь частых глаголов неправильные: être, avoir, aller, faire, pouvoir, savoir, vouloir.",
+				"pattern": [
+					"ils finissent → que je finisse, que tu finisses, qu'il finisse, qu'ils finissent",
+					"nous и vous — как в imparfait: que nous prenions, que vous veniez",
+					"que je sois, que j'aie, que j'aille, que je fasse, que je puisse, que je sache, que je veuille"
+				],
+				"body": [
+					"Subjonctif — это наклонение, которое французский язык употребляет после определённых глаголов и союзов с que; какие именно, покажут следующие уроки. Сначала формы: они гораздо правильнее, чем кажется. Возьмите форму ils настоящего времени, отбросьте -ent и добавьте -e, -es, -e, -ions, -iez, -ent. Finir: ils finissent, значит que je finisse, que tu finisses, qu'il finisse, que nous finissions, que vous finissiez, qu'ils finissent. Partir: ils partent, que je parte. Attendre: ils attendent, que j'attende. Écrire: ils écrivent, que j'écrive. Connaître: que je connaisse. В грамматиках эти формы всегда приводятся с que впереди, и так их лучше всего и запоминать.",
+					"Глаголы с двумя основами в настоящем времени сохраняют их и здесь. Je, tu, il и ils берут основу формы ils, а nous и vous — основу формы nous, и эти формы полностью совпадают с imparfait. Venir: qu'ils viennent, que je vienne, но que nous venions, que vous veniez. Prendre: que je prenne, que nous prenions. Boire: que je boive, que nous buvions. Так же ведут себя devoir (doive, devions), recevoir (reçoive, recevions), voir (voie, voyions) и croire (croie, croyions). Окончания -ions и -iez в формах nous и vous — признак subjonctif у всех глаголов, кроме être и avoir.",
+					"Семь глаголов нужно выучить наизусть. Être: que je sois, tu sois, il soit, nous soyons, vous soyez, ils soient. Avoir: que j'aie, tu aies, il ait, nous ayons, vous ayez, ils aient. Aller: que j'aille, nous allions, ils aillent. Faire: que je fasse, nous fassions. Pouvoir: que je puisse, nous puissions. Savoir: que je sache, nous sachions. Vouloir: que je veuille, nous voulions, ils veuillent. Добавьте к ним безличные qu'il faille (falloir) и qu'il pleuve (pleuvoir). Обратите внимание на написание: в soyons и ayons после y нет i; частая ошибка — soyions.",
+					"У глаголов на -er формы единственного числа и форма ils звучат и пишутся так же, как в настоящем времени: que je parle — это просто je parle. Разница видна у остальных глаголов, где слышен конечный согласный: il part /paʁ/, но qu'il parte /paʁt/; il attend, но qu'il attende; il finit, но qu'il finisse. По смыслу subjonctif часто соответствует русскому «чтобы» с прошедшим временем (нужно, чтобы ты закончил — il faut que tu finisses). Но в русском «чтобы» просто присоединяется к обычной форме глагола, а во французском меняется сама форма. Поэтому после que нужно каждый раз сознательно выбирать форму subjonctif, а не настоящее время."
+				],
+				"examples": [
+					{
+						"id": "b1-subjonctif-forms-1",
+						"text": "Il faut que tu finisses tes devoirs avant le dîner.",
+						"translation": "Тебе нужно доделать уроки до ужина.",
+						"focus": "finisses",
+						"distractors": [
+							"finis",
+							"finiras",
+							"finissais"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjonctif-forms-2",
+						"text": "Je veux que vous soyez à l'heure demain.",
+						"translation": "Я хочу, чтобы завтра вы были вовремя.",
+						"focus": "soyez",
+						"distractors": [
+							"êtes",
+							"serez",
+							"soyiez"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjonctif-forms-3",
+						"text": "Il faut que j'aille à la banque ce matin.",
+						"translation": "Мне нужно сходить в банк сегодня утром.",
+						"focus": "aille",
+						"distractors": [
+							"vais",
+							"alle",
+							"irai"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjonctif-forms-4",
+						"text": "Il est possible qu'elle ait raison.",
+						"translation": "Возможно, она права.",
+						"focus": "ait",
+						"distractors": [
+							"a",
+							"aie",
+							"est"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjonctif-forms-5",
+						"text": "Il faut que nous prenions une décision rapidement.",
+						"translation": "Нам нужно быстро принять решение.",
+						"focus": "prenions",
+						"distractors": [
+							"prenons",
+							"prennions",
+							"prenne"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjonctif-forms-6",
+						"text": "Mes parents aimeraient que je fasse des études de médecine.",
+						"translation": "Мои родители хотели бы, чтобы я учился на врача.",
+						"focus": "fasse",
+						"distractors": [
+							"fais",
+							"ferai",
+							"faisse"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjonctif-forms-7",
+						"text": "Il faut que vous veniez avec nous.",
+						"translation": "Вам нужно пойти с нами.",
+						"focus": "veniez",
+						"distractors": [
+							"venez",
+							"vienniez",
+							"viendrez"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjonctif-forms-8",
+						"text": "Bien que je sache la réponse, je préfère me taire.",
+						"translation": "Хотя я знаю ответ, я предпочитаю промолчать.",
+						"focus": "sache",
+						"distractors": [
+							"sais",
+							"saches",
+							"saurai"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"falloir",
+					"vouloir",
+					"être",
+					"avoir",
+					"aller",
+					"faire",
+					"pouvoir",
+					"savoir",
+					"venir",
+					"prendre",
+					"finir"
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "Subjonctif после il faut que, vouloir que, желаний и чувств",
+			"lesson": {
+				"id": "b1-subjonctif-uses",
+				"level": "b1",
+				"title": "Subjonctif после il faut que, vouloir que, желаний и чувств",
+				"summary": "Subjonctif ставится после que, когда речь идёт о необходимости (il faut que), воле и желании (je veux que, je souhaite que, j'aimerais que) и чувствах (je suis content que, j'ai peur que, c'est dommage que). При одном подлежащем в обеих частях нужен инфинитив, с de или без.",
+				"pattern": [
+					"il faut que, il vaut mieux que, je veux que, je souhaite que + subjonctif",
+					"чувства: je suis content que, j'ai peur que, je regrette que, c'est dommage que",
+					"одно подлежащее → инфинитив: Je veux partir. Je suis content d'être là. (espérer que + indicatif)"
+				],
+				"body": [
+					"Subjonctif — наклонение придаточного, содержание которого подаётся не как факт, а через необходимость, волю или чувство. Первая группа — необходимость: il faut que, il est nécessaire que, il est important que, il vaut mieux que. Il faut que je parte значит «мне нужно уйти» и говорится о конкретном человеке; для общего правила французский использует инфинитив: il faut partir — «надо идти». Вторая группа — воля: vouloir, souhaiter, aimer (j'aimerais que), préférer, demander, exiger, accepter, refuser, attendre que. Je voudrais que tu m'aides; le directeur exige que tout soit prêt lundi. Здесь французский очень похож на русский: где по-русски говорят «хочу, чтобы», «требует, чтобы», «нужно, чтобы», по-французски почти всегда будет que + subjonctif.",
+					"Третья группа — чувства, причём любые: être content, heureux, ravi, triste, désolé, surpris que; avoir peur que; regretter que; c'est dommage que; ça m'étonne que. Je suis désolé que tu sois malade. Здесь русский язык не помогает: «мне жаль, что ты болеешь», «я рад, что вы пришли» — обычное «что» с изъявительным наклонением, поэтому русскоязычные учащиеся часто ставят после этих выражений indicatif. Факт может быть вполне реальным (ты действительно болеешь), но он подаётся через реакцию говорящего, и этого достаточно. После avoir peur que и craindre que в тщательной письменной речи добавляется ne, которое ничего не отрицает: j'ai peur qu'il ne pleuve. Похожее «не» без отрицательного смысла есть и в русском: «боюсь, как бы не пошёл дождь». Это ne достаточно узнавать; в устной речи его опускают.",
+					"Для subjonctif нужны два разных подлежащих. Если тот, кто хочет или чувствует, и тот, кто действует, — одно лицо, французский, как и русский («хочу уйти», а не «хочу, чтобы я ушёл»), использует инфинитив: je veux partir (никогда не je veux que je parte), je suis content d'être ici, j'ai peur de me tromper, je regrette de ne pas être venu. Выражения чувств требуют de перед инфинитивом (content de, avoir peur de, regretter de); vouloir, aimer, préférer и souhaiter присоединяют инфинитив без предлога. Осторожно с espérer: после него идёт изъявительное наклонение, обычно будущее время: j'espère que tu viendras, j'espère qu'il fera beau. Это совпадает с русским «надеюсь, что ты придёшь».",
+					"Самая частая ошибка учащихся — забыть subjonctif после il faut que, которое любой француз произносит много раз в день. Русскую конструкцию с дательным падежом и инфинитивом («тебе нужно уйти», «мне надо позвонить») не стоит переносить дословно: если необходимость относится к конкретному человеку, обычно говорят il faut que tu partes, il faut que je téléphone. То же с просьбами и ожиданиями: «я жду, чтобы они ответили» — j'attends qu'ils répondent."
+				],
+				"examples": [
+					{
+						"id": "b1-subjonctif-uses-1",
+						"text": "Je voudrais que tu m'aides à déménager samedi.",
+						"translation": "Я бы хотел, чтобы ты помог мне переехать в субботу.",
+						"focus": "aides",
+						"distractors": [
+							"aider",
+							"aideras",
+							"aidais"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjonctif-uses-2",
+						"text": "Mes parents sont contents que nous venions pour Noël.",
+						"translation": "Мои родители рады, что мы приедем на Рождество.",
+						"focus": "venions",
+						"distractors": [
+							"venons",
+							"viendrons",
+							"venir"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjonctif-uses-3",
+						"text": "J'espère qu'il fera beau demain.",
+						"translation": "Надеюсь, завтра будет хорошая погода.",
+						"focus": "fera",
+						"distractors": [
+							"fasse",
+							"faire",
+							"faisse"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjonctif-uses-4",
+						"text": "C'est dommage que Julie ne puisse pas venir ce soir.",
+						"translation": "Жаль, что Жюли не сможет прийти сегодня вечером.",
+						"focus": "puisse",
+						"distractors": [
+							"peut",
+							"pourra",
+							"puisses"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjonctif-uses-5",
+						"text": "Je suis content d'être enfin en vacances.",
+						"translation": "Я рад, что наконец-то в отпуске.",
+						"focus": "d'être",
+						"distractors": [
+							"que je sois",
+							"que je suis",
+							"être"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjonctif-uses-6",
+						"text": "Le médecin veut que je fasse plus de sport.",
+						"translation": "Врач хочет, чтобы я больше занимался спортом.",
+						"focus": "fasse",
+						"distractors": [
+							"fais",
+							"faire",
+							"ferai"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjonctif-uses-7",
+						"text": "J'ai peur qu'il soit déjà trop tard.",
+						"translation": "Боюсь, что уже слишком поздно.",
+						"focus": "soit",
+						"distractors": [
+							"est",
+							"être",
+							"sois"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjonctif-uses-8",
+						"text": "Il vaut mieux que vous partiez avant les bouchons.",
+						"translation": "Вам лучше уехать до пробок.",
+						"focus": "partiez",
+						"distractors": [
+							"partez",
+							"partirez",
+							"partir"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"falloir",
+					"vouloir",
+					"souhaiter",
+					"aimer",
+					"préférer",
+					"demander",
+					"content",
+					"peur",
+					"dommage",
+					"regretter",
+					"espérer"
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "Subjonctif или indicatif после мнений (je pense que / je ne pense pas que)",
+			"lesson": {
+				"id": "b1-subjonctif-opinion",
+				"level": "b1",
+				"title": "Subjonctif или indicatif после мнений (je pense que / je ne pense pas que)",
+				"summary": "После je pense que, je crois que, je trouve que и je suis sûr que нужен indicatif: вы сообщаете то, что считаете верным. С отрицанием или в вопросе с инверсией (je ne pense pas que, crois-tu que...?) обычно нужен subjonctif. После сомнения и возможности (je doute que, il est possible que) — всегда.",
+				"pattern": [
+					"Je pense qu'il a raison. (indicatif: то, что вы считаете верным)",
+					"Je ne pense pas qu'il ait raison. Penses-tu qu'il ait raison ? (сомнение: subjonctif)",
+					"je doute que, il est possible que, il se peut que + subjonctif; il est probable que + indicatif"
+				],
+				"body": [
+					"Глаголы мнения и уверенности в утвердительной форме требуют изъявительного наклонения (indicatif): penser, croire, trouver, être sûr, être certain, il me semble que, il est clair, évident, vrai, probable que. Je crois qu'elle est partie; je trouve que ce film est trop long; il est probable qu'il pleuvra demain. Говорящий подаёт содержание как истину или хотя бы как то, во что он верит, поэтому подходит наклонение фактов. Здесь всё как в русском: «думаю, что она ушла». Учащийся, который только что выучил subjonctif, склонен ставить его после любого que; je pense qu'il soit — типичная ошибка.",
+					"Как только мнение отрицается, содержание больше не подаётся как истина, и французский обычно переходит на subjonctif: je ne pense pas qu'il ait raison, je ne crois pas que ce soit une bonne idée, je ne suis pas sûr qu'elle puisse venir. То же происходит в вопросе с инверсией, который относится к тщательной речи: Crois-tu qu'il soit trop tard ? В обычных вопросах с интонацией нормально изъявительное наклонение: Tu crois qu'il est trop tard ? В разговорной речи изъявительное можно услышать и после отрицания, когда говорящий уверен в факте или говорит о будущем (je ne pense pas qu'il viendra); subjonctif — надёжный выбор, и именно его используют на письме.",
+					"Выражения сомнения, возможности и невозможности требуют subjonctif и в утвердительной форме: je doute que, il est possible que, il est impossible que, il se peut que, il semble que. Il se peut qu'il y ait du monde. Обратите внимание на похожие пары: il est possible que + subjonctif, но il est probable que + indicatif; il semble que обычно + subjonctif, но il me semble que + indicatif. Уверенность — indicatif, возможность — subjonctif; вероятность считается почти уверенностью.",
+					"В обычной русской речи наклонение здесь не меняется: «не думаю, что он прав», «сомневаюсь, что они успеют». Правда, в книжном русском встречается «не думаю, чтобы это была хорошая идея», «сомневаюсь, чтобы он пришёл», и это хорошая подсказка: где по-русски можно поставить «чтобы», по-французски нужен subjonctif. И всё же переход надо выработать как рефлекс: утвердительное мнение — indicatif, отрицаемое мнение или сомнение — subjonctif. Помогает простая проверка: если после придаточного можно добавить c'est vrai, не противореча себе, ставьте indicatif."
+				],
+				"examples": [
+					{
+						"id": "b1-subjonctif-opinion-1",
+						"text": "Je pense que ce film est un peu trop long.",
+						"translation": "Я думаю, что этот фильм немного длинноват.",
+						"focus": "est",
+						"distractors": [
+							"soit",
+							"être",
+							"sois"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjonctif-opinion-2",
+						"text": "Je ne pense pas que ce film soit trop long.",
+						"translation": "Я не думаю, что этот фильм слишком длинный.",
+						"focus": "soit",
+						"distractors": [
+							"sois",
+							"être",
+							"soient"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjonctif-opinion-3",
+						"text": "Je doute qu'ils puissent arriver à l'heure avec cette neige.",
+						"translation": "Сомневаюсь, что они смогут приехать вовремя в такой снег.",
+						"focus": "puissent",
+						"distractors": [
+							"peuvent",
+							"pouvoir",
+							"puisse"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjonctif-opinion-4",
+						"text": "Crois-tu qu'elle soit vraiment malade ?",
+						"translation": "Ты думаешь, она действительно больна?",
+						"focus": "soit",
+						"distractors": [
+							"sois",
+							"être",
+							"soient"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjonctif-opinion-5",
+						"text": "Je suis sûr que tu vas réussir ton examen.",
+						"translation": "Я уверен, что ты сдашь экзамен.",
+						"focus": "vas",
+						"distractors": [
+							"ailles",
+							"aller",
+							"vais"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjonctif-opinion-6",
+						"text": "Il est possible que le train ait du retard ce soir.",
+						"translation": "Возможно, сегодня вечером поезд опоздает.",
+						"focus": "ait",
+						"distractors": [
+							"a",
+							"aie",
+							"avoir"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjonctif-opinion-7",
+						"text": "Je trouve que ton frère a changé.",
+						"translation": "По-моему, твой брат изменился.",
+						"focus": "a changé",
+						"distractors": [
+							"ait changé",
+							"aie changé",
+							"avoir changé"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjonctif-opinion-8",
+						"text": "Je ne suis pas sûr qu'il comprenne la question.",
+						"translation": "Я не уверен, что он понимает вопрос.",
+						"focus": "comprenne",
+						"distractors": [
+							"comprendre",
+							"comprennes"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"penser",
+					"croire",
+					"trouver",
+					"douter",
+					"sûr",
+					"possible",
+					"probable",
+					"sembler"
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "Conditionnel présent: предположения",
+			"lesson": {
+				"id": "b1-conditionnel",
+				"level": "b1",
+				"title": "Conditionnel présent: предположения",
+				"summary": "Conditionnel présent (je voudrais, tu pourrais, nous irions) — это основа futur плюс окончания imparfait. Он выражает то, что произошло бы, вежливые просьбы, советы и желания, ещё не подтверждённые сведения и будущее с точки зрения прошлого.",
+				"pattern": [
+					"основа futur + -ais, -ais, -ait, -ions, -iez, -aient: parler → je parlerais",
+					"те же неправильные основы, что у futur: je serais, j'aurais, j'irais, je ferais, je pourrais",
+					"Je voudrais un café. Tu devrais te reposer. Pourriez-vous m'aider ?"
+				],
+				"body": [
+					"Conditionnel строится как futur, только вместо окончаний futur берутся окончания imparfait. Возьмите инфинитив (у глаголов на -re без конечного e) и добавьте -ais, -ais, -ait, -ions, -iez, -aient: je parlerais, tu finirais, il prendrait, nous parlerions, vous finiriez, ils prendraient. Неправильные глаголы используют основу futur: être ser-, avoir aur-, aller ir-, faire fer-, pouvoir pourr-, vouloir voudr-, devoir devr-, savoir saur-, venir viendr-, voir verr-, falloir faudr-. Отсюда je serais, j'irais, il faudrait, nous viendrions. Многие произносят je parlerai и je parlerais одинаково, так что различие держится на написании и контексте.",
+					"Сначала самые частые употребления. Вежливость: je voudrais, j'aimerais, pourriez-vous, auriez-vous, ça vous dérangerait de... ? Здесь помогает русское «бы»: «я бы хотел», «не могли бы вы». Совет: tu devrais, vous pourriez, à ta place je + conditionnel («на твоём месте я бы...»). Желание: j'aimerais bien vivre au bord de la mer; on irait bien au restaurant ce soir. Воображаемая ситуация: avec plus d'argent, nous achèterions une maison. Полному условному предложению si + imparfait + conditionnel посвящён следующий урок; уже сейчас запомните, что conditionnel никогда не стоит после si в условии, хотя по-русски «бы» стоит и после «если».",
+					"Два употребления менее очевидны. В новостях conditionnel обозначает сведения, которые передаются, но не подтверждены: selon la presse, le ministre serait sur le point de démissionner («по сообщениям прессы, министр якобы собирается уйти в отставку»). Русские слова «якобы», «по некоторым данным», «как сообщается» французский передаёт одной формой глагола. А после глагола в прошедшем времени conditionnel служит будущим в прошедшем: elle dit qu'elle viendra превращается в elle a dit qu'elle viendrait. По-русски здесь остаётся будущее время («она сказала, что придёт»), поэтому русскоязычные часто ошибочно оставляют viendra.",
+					"Привычное повторяющееся действие в прошлом передаётся не conditionnel, а imparfait, как русский несовершенный вид в прошедшем времени: quand j'étais petit, je jouais au foot tous les jours («в детстве я каждый день играл в футбол»). Для неподтверждённого прошлого события используется conditionnel passé: le ministre aurait démissionné («министр, по имеющимся данным, ушёл в отставку»)."
+				],
+				"examples": [
+					{
+						"id": "b1-conditionnel-1",
+						"text": "Je voudrais un café et un croissant, s'il vous plaît.",
+						"translation": "Я бы хотел кофе и круассан, пожалуйста.",
+						"focus": "voudrais",
+						"distractors": [
+							"voudrai",
+							"vouloir",
+							"voudrait"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditionnel-2",
+						"text": "Tu devrais te coucher plus tôt.",
+						"translation": "Тебе следовало бы ложиться спать пораньше.",
+						"focus": "devrais",
+						"distractors": [
+							"devrai",
+							"devrait",
+							"devoir"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditionnel-3",
+						"text": "Pourriez-vous fermer la fenêtre, s'il vous plaît ?",
+						"translation": "Не могли бы вы закрыть окно, пожалуйста?",
+						"focus": "Pourriez",
+						"distractors": [
+							"Pourrais",
+							"Pourrions",
+							"Pouvoir"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditionnel-4",
+						"text": "Avec plus de temps, nous voyagerions davantage.",
+						"translation": "Будь у нас больше времени, мы бы больше путешествовали.",
+						"focus": "voyagerions",
+						"distractors": [
+							"voyagerait",
+							"voyager",
+							"voyagez"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditionnel-5",
+						"text": "Selon la presse, le ministre serait sur le point de démissionner.",
+						"translation": "По сообщениям прессы, министр якобы вот-вот подаст в отставку.",
+						"focus": "serait",
+						"distractors": [
+							"serais",
+							"soit",
+							"être"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditionnel-6",
+						"text": "Elle m'a dit qu'elle viendrait demain.",
+						"translation": "Она сказала мне, что придёт завтра.",
+						"focus": "viendrait",
+						"distractors": [
+							"viendrais",
+							"vienne",
+							"venir"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditionnel-7",
+						"text": "À ta place, j'accepterais ce travail.",
+						"translation": "На твоём месте я бы согласился на эту работу.",
+						"focus": "accepterais",
+						"distractors": [
+							"accepterai",
+							"accepterait",
+							"accepter"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditionnel-8",
+						"text": "Quand j'étais petit, je jouais au foot tous les jours.",
+						"translation": "Когда я был маленьким, я каждый день играл в футбол.",
+						"focus": "jouais",
+						"distractors": [
+							"jouerais",
+							"jouerai",
+							"jouer"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"vouloir",
+					"pouvoir",
+					"devoir",
+					"aimer",
+					"être",
+					"avoir",
+					"aller",
+					"faire",
+					"place",
+					"selon"
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "Si + imparfait, conditionnel",
+			"lesson": {
+				"id": "b1-si-imparfait",
+				"level": "b1",
+				"title": "Si + imparfait, conditionnel",
+				"summary": "Для нереального или маловероятного условия в настоящем или будущем французский ставит imparfait после si, а conditionnel — в другой части: Si j'avais le temps, je t'aiderais. Conditionnel никогда не стоит сразу после si.",
+				"pattern": [
+					"si + imparfait, conditionnel: Si j'avais le temps, je t'aiderais.",
+					"части можно поменять местами: Je t'aiderais si j'avais le temps.",
+					"никогда si + conditionnel (si j'aurais — ошибка); s'il, s'ils, но si elle, si on"
+				],
+				"body": [
+					"Во французском три типа условных предложений с si. Si + présent с présent или futur — реальная возможность (si tu viens, on ira au cinéma; уровень A2). Si + imparfait с conditionnel présent, тема этого урока, — воображаемая ситуация: нереальная сейчас (si j'étais riche, j'achèterais une maison) или менее вероятная в будущем (si tu venais demain, on irait au cinéma). Si + plus-que-parfait с conditionnel passé — нереальное прошлое, ему посвящён урок через один. Выбор между si tu viens и si tu venais зависит от говорящего: второй вариант звучит более гипотетически.",
+					"Главное правило: conditionnel стоит в главной части, никогда после si. Французские школьники запоминают его фразой les si n'aiment pas les -rais. Русскоязычным здесь особенно легко ошибиться: в русском «бы» стоит в обеих частях («если бы я знал, я бы пришёл»), а во французском после si нужен imparfait. Si j'aurais su — известная ошибка просторечия, которую используют для комического эффекта. Части могут идти в любом порядке, с запятой, если si стоит первым: si j'avais une voiture, je viendrais / je viendrais si j'avais une voiture. Si сокращается только перед il и ils: s'il faisait beau, s'ils venaient, но si elle, si on, si un jour.",
+					"Некоторые устойчивые обороты стоит выучить целиком. Совет: si j'étais toi, si j'étais à ta place, je + conditionnel («на твоём месте я бы...»). Предложение: si + imparfait само по себе, в виде вопроса, значит «а не...?», «давай...?»: Si on allait au cinéma ? Si on commandait une pizza ? Желание и сожаление: si seulement j'avais plus de temps ! («если бы только...»). Imparfait после si здесь вовсе не говорит о прошлом: si j'avais le temps относится к настоящему. Не путайте это si с si в косвенных вопросах (je me demandais si elle viendrait): там оно значит «ли» и допускает futur и conditionnel.",
+					"Русское «если бы» с прошедшим временем не различает настоящее и прошлое: «если бы у меня было время» может относиться и к сегодняшнему дню, и ко вчерашнему. Французский их разделяет: si j'avais le temps — сейчас или в будущем, si j'avais eu le temps — в прошлом (об этом урок о conditionnel passé). Поэтому, переводя с русского, сначала решите, о каком времени идёт речь."
+				],
+				"examples": [
+					{
+						"id": "b1-si-imparfait-1",
+						"text": "Si j'avais plus de temps, j'apprendrais le piano.",
+						"translation": "Если бы у меня было больше времени, я бы научился играть на пианино.",
+						"focus": "avais",
+						"distractors": [
+							"aurais",
+							"ai",
+							"aurai"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-si-imparfait-2",
+						"text": "Si j'étais toi, je ne dirais rien.",
+						"translation": "На твоём месте я бы ничего не говорил.",
+						"focus": "dirais",
+						"distractors": [
+							"dirai",
+							"dis",
+							"dirait"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-si-imparfait-3",
+						"text": "Nous irions à la plage s'il faisait beau.",
+						"translation": "Мы бы пошли на пляж, если бы была хорошая погода.",
+						"focus": "faisait",
+						"distractors": [
+							"ferait",
+							"fait",
+							"fasse"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-si-imparfait-4",
+						"text": "Que ferais-tu si tu gagnais au loto ?",
+						"translation": "Что бы ты сделал, если бы выиграл в лотерею?",
+						"focus": "gagnais",
+						"distractors": [
+							"gagnerais",
+							"gagnes",
+							"gagnerai"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-si-imparfait-5",
+						"text": "Si elle parlait français, elle trouverait du travail plus facilement.",
+						"translation": "Если бы она говорила по-французски, она бы легче нашла работу.",
+						"focus": "trouverait",
+						"distractors": [
+							"trouverais",
+							"trouvera",
+							"trouve"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-si-imparfait-6",
+						"text": "Si on allait au cinéma ce soir ?",
+						"translation": "А не сходить ли нам сегодня вечером в кино?",
+						"focus": "allait",
+						"distractors": [
+							"irait",
+							"aille",
+							"aller"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-si-imparfait-7",
+						"text": "S'il pleuvait demain, le match serait annulé.",
+						"translation": "Если бы завтра пошёл дождь, матч бы отменили.",
+						"focus": "pleuvait",
+						"distractors": [
+							"pleuvrait",
+							"pleut",
+							"pleuve"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-si-imparfait-8",
+						"text": "Je serais ravie si vous pouviez venir.",
+						"translation": "Я была бы очень рада, если бы вы смогли прийти.",
+						"focus": "pouviez",
+						"distractors": [
+							"pourriez",
+							"pouvez",
+							"puissiez"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"si",
+					"être",
+					"avoir",
+					"faire",
+					"aller",
+					"pouvoir",
+					"gagner",
+					"place"
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "Plus-que-parfait",
+			"lesson": {
+				"id": "b1-plus-que-parfait",
+				"level": "b1",
+				"title": "Plus-que-parfait",
+				"summary": "Plus-que-parfait (j'avais fini, elle était partie) показывает, что одно прошедшее событие произошло раньше другого: quand nous sommes arrivés, le film avait déjà commencé. Он строится как passé composé, но вспомогательный глагол стоит в imparfait.",
+				"pattern": [
+					"imparfait от avoir или être + причастие: j'avais fini, tu étais parti, nous nous étions levés",
+					"Quand je suis arrivé, elle était déjà partie. (сначала partie, потом arrivé)",
+					"déjà, jamais, pas encore между двумя частями: je n'avais jamais vu la mer"
+				],
+				"body": [
+					"Plus-que-parfait — это passé composé, сдвинутый на шаг назад. Возьмите тот вспомогательный глагол, который нужен в passé composé, поставьте его в imparfait и добавьте причастие: j'avais, tu avais, il avait, nous avions, vous aviez, ils avaient + fini; j'étais, tu étais, il était, nous étions, vous étiez, ils étaient + parti. Правила passé composé продолжают действовать. Глаголы вроде aller, venir, partir, arriver, rester, naître и все возвратные глаголы спрягаются с être, и причастие согласуется с подлежащим: elles étaient sorties, je m'étais trompée. С avoir причастие согласуется с прямым дополнением, если оно стоит перед глаголом: la lettre qu'il avait écrite.",
+					"Употребляйте его для события, которое уже завершилось к тому моменту в прошлом, о котором идёт речь. Quand nous sommes arrivés, le film avait déjà commencé: сначала начался фильм, потом пришли мы. Сравните: quand nous sommes arrivés, le film a commencé — фильм начинается, как только мы пришли. Plus-que-parfait также объясняет причину прошлой ситуации (j'étais épuisée parce que je n'avais pas dormi), передаёт «в первый раз» (je n'avais jamais vu la mer avant ce voyage), чужие слова о более раннем событии (il m'a dit qu'il avait perdu ses clés) и сожаление с si seulement: si seulement j'avais su !",
+					"Короткие наречия стоят между вспомогательным глаголом и причастием, как в passé composé: j'avais déjà mangé, il n'était pas encore rentré, je n'avais jamais entendu ça, elle avait bien dormi. Местоимения стоят перед вспомогательным глаголом: je l'avais déjà vu, nous y étions allés l'année précédente. В романах встречается также passé antérieur, il eut fini, elle fut partie, после quand, lorsque, dès que и après que рядом с passé simple; его достаточно узнавать.",
+					"В русском одно прошедшее время, и порядок событий передаётся видом и словами вроде «уже», «до этого»: «я понял, что забыл кошелёк». Совершенный вид не равен plus-que-parfait: французский требует отдельную форму, и если остаться в passé composé, порядок событий размывается: je me suis rendu compte que j'avais oublié mon portefeuille. Следите и за вспомогательным глаголом: j'avais nagé, j'avais couru, но j'étais parti. Выбирайте его так же, как для passé composé."
+				],
+				"examples": [
+					{
+						"id": "b1-plus-que-parfait-1",
+						"text": "Quand nous sommes arrivés à la gare, le train était déjà parti.",
+						"translation": "Когда мы приехали на вокзал, поезд уже ушёл.",
+						"focus": "était",
+						"distractors": [
+							"avait",
+							"est",
+							"soit"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-plus-que-parfait-2",
+						"text": "J'étais épuisée parce que je n'avais pas dormi la nuit précédente.",
+						"translation": "Я была измотана, потому что не спала предыдущую ночь.",
+						"focus": "dormi",
+						"distractors": [
+							"dormie",
+							"dormir",
+							"dormé"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-plus-que-parfait-3",
+						"text": "Marc m'a dit qu'il avait perdu ses clés.",
+						"translation": "Марк сказал мне, что потерял ключи.",
+						"focus": "avait perdu",
+						"distractors": [
+							"était perdu",
+							"avait perdre",
+							"avais perdu"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-plus-que-parfait-4",
+						"text": "Je n'avais jamais vu la mer avant ce voyage.",
+						"translation": "До этой поездки я никогда не видел моря.",
+						"focus": "jamais",
+						"distractors": [
+							"personne",
+							"aucun",
+							"rien"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-plus-que-parfait-5",
+						"text": "Les filles étaient déjà sorties quand j'ai appelé.",
+						"translation": "Девочки уже ушли, когда я позвонил.",
+						"focus": "sorties",
+						"distractors": [
+							"sorti",
+							"sortie",
+							"sortis"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-plus-que-parfait-6",
+						"text": "Je me suis rendu compte que j'avais oublié mon portefeuille.",
+						"translation": "Я понял, что забыл кошелёк.",
+						"focus": "avais oublié",
+						"distractors": [
+							"étais oublié",
+							"avais oubliée",
+							"avais oublier"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-plus-que-parfait-7",
+						"text": "J'avais déjà lu ce livre, donc je ne l'ai pas acheté.",
+						"translation": "Я уже читал эту книгу, поэтому не стал её покупать.",
+						"focus": "avais",
+						"distractors": [
+							"étais",
+							"aie",
+							"aurais"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-plus-que-parfait-8",
+						"text": "La lettre qu'il avait écrite est arrivée trop tard.",
+						"translation": "Письмо, которое он написал, пришло слишком поздно.",
+						"focus": "écrite",
+						"distractors": [
+							"écrit",
+							"écrits",
+							"écrites"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"avoir",
+					"être",
+					"déjà",
+					"jamais",
+					"encore",
+					"partir",
+					"perdre",
+					"oublier"
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "Conditionnel passé и si + plus-que-parfait",
+			"lesson": {
+				"id": "b1-conditionnel-passe",
+				"level": "b1",
+				"title": "Conditionnel passé и si + plus-que-parfait",
+				"summary": "Conditionnel passé (j'aurais aimé, elle serait venue) говорит о том, что произошло бы. С si + plus-que-parfait он образует нереальное прошлое: si j'avais su, je serais venu. Он выражает также сожаление и упрёк (j'aurais dû, tu aurais pu) и неподтверждённые сведения о прошлом.",
+				"pattern": [
+					"conditionnel от avoir или être + причастие: j'aurais fini, elle serait partie",
+					"si + plus-que-parfait, conditionnel passé: Si tu m'avais appelé, je serais venu.",
+					"сожаление и упрёк: J'aurais dû partir plus tôt. Tu aurais pu me le dire !"
+				],
+				"body": [
+					"Conditionnel passé — это conditionnel вспомогательного глагола плюс причастие: j'aurais, tu aurais, il aurait, nous aurions, vous auriez, ils auraient + fini; je serais, tu serais, il serait, nous serions, vous seriez, ils seraient + venu. Выбор вспомогательного глагола и согласование — как в passé composé: elle serait partie, nous nous serions perdus. Эта форма описывает то, что произошло бы, но не произошло: sans toi, je ne serais jamais arrivé à l'heure.",
+					"В нереальном прошлом после si стоит plus-que-parfait, а в главной части — conditionnel passé: si j'avais su, je serais venu plus tôt; si tu m'avais prévenu, je t'aurais attendu. Как всегда, conditionnel никогда не стоит после si. Времена можно смешивать, если у прошлого условия есть результат в настоящем: si j'avais pris le train de huit heures, je serais déjà à Paris (условие в прошлом, результат сейчас, conditionnel présent). Возможно и обратное: si j'étais plus organisé, j'aurais fini hier.",
+					"Чаще всего эта форма выражает сожаление и упрёк. J'aurais aimé, j'aurais voulu, j'aurais préféré передают сожаление: j'aurais aimé te voir avant ton départ. С devoir и pouvoir: j'aurais dû prendre un parapluie («мне следовало взять зонт»), tu aurais pu me le dire ! («мог бы и сказать!»). В новостях она сообщает о неподтверждённом прошлом событии, как conditionnel présent о настоящем: selon les témoins, l'incendie aurait commencé vers minuit.",
+					"Русское «бы» не различает настоящее и прошлое: «я бы пришёл» может значить и je viendrais, и je serais venu. Во французском нужно выбрать: о прошлом — conditionnel passé. Сожаление «надо было», «я должен был» передаётся через j'aurais dû + простой инфинитив, а не через passé composé: j'ai dû prendre un parapluie значит «мне пришлось взять зонт» или «я, должно быть, взял зонт». Не годится и je devrais avoir pris: эта форма выражает только ожидание (il devrait avoir fini maintenant, «он уже должен был закончить»). Наконец, выбирайте между aurais и serais так же, как в passé composé: je serais venu, а не j'aurais venu."
+				],
+				"examples": [
+					{
+						"id": "b1-conditionnel-passe-1",
+						"text": "Si j'avais su, je serais venu plus tôt.",
+						"translation": "Если бы я знал, я бы пришёл раньше.",
+						"focus": "serais venu",
+						"distractors": [
+							"aurais venu",
+							"serai venu",
+							"étais venu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditionnel-passe-2",
+						"text": "Si tu m'avais prévenu, je t'aurais attendu.",
+						"translation": "Если бы ты меня предупредил, я бы тебя подождал.",
+						"focus": "avais prévenu",
+						"distractors": [
+							"aurais prévenu",
+							"as prévenu",
+							"avais prévenir"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditionnel-passe-3",
+						"text": "J'aurais dû prendre un parapluie.",
+						"translation": "Мне следовало взять зонт.",
+						"focus": "aurais dû",
+						"distractors": [
+							"aurais devoir",
+							"aurais devu",
+							"serais dû"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditionnel-passe-4",
+						"text": "Tu aurais pu me le dire !",
+						"translation": "Ты мог бы мне сказать!",
+						"focus": "aurais pu",
+						"distractors": [
+							"pourrais avoir",
+							"aurais pouvoir",
+							"serais pu"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditionnel-passe-5",
+						"text": "Nous serions partis en vacances si nous avions eu assez d'argent.",
+						"translation": "Мы бы поехали в отпуск, если бы у нас было достаточно денег.",
+						"focus": "serions partis",
+						"distractors": [
+							"aurions partis",
+							"serions parti",
+							"sommes partis"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditionnel-passe-6",
+						"text": "Selon les témoins, l'incendie aurait commencé vers minuit.",
+						"translation": "По словам свидетелей, пожар, предположительно, начался около полуночи.",
+						"focus": "aurait commencé",
+						"distractors": [
+							"aurait commencée",
+							"aurait commencer",
+							"aurais commencé"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditionnel-passe-7",
+						"text": "Si j'avais pris le train de huit heures, je serais déjà à Paris.",
+						"translation": "Если бы я сел на восьмичасовой поезд, я бы уже был в Париже.",
+						"focus": "serais",
+						"distractors": [
+							"aurais",
+							"serait",
+							"serai"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditionnel-passe-8",
+						"text": "J'aurais aimé te voir avant ton départ.",
+						"translation": "Мне бы хотелось увидеться с тобой до твоего отъезда.",
+						"focus": "aurais aimé",
+						"distractors": [
+							"serais aimé",
+							"aurais aimer",
+							"aurai aimé"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"devoir",
+					"pouvoir",
+					"aimer",
+					"savoir",
+					"si",
+					"avoir",
+					"être",
+					"regretter"
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "Futur antérieur",
+			"lesson": {
+				"id": "b1-futur-anterieur",
+				"level": "b1",
+				"title": "Futur antérieur",
+				"summary": "Futur antérieur (j'aurai fini, elle sera partie) обозначает будущее действие, которое завершится раньше другого момента в будущем: quand tu rentreras, j'aurai fini. Он также выражает догадку о прошлом: il n'est pas là ? Il aura oublié.",
+				"pattern": [
+					"futur от avoir или être + причастие: j'aurai fini, nous serons arrivés",
+					"quand, lorsque, dès que, une fois que + futur antérieur: Dès que j'aurai fini, je t'appellerai.",
+					"срок и догадка: D'ici lundi, j'aurai terminé. Il n'est pas là ? Il aura oublié."
+				],
+				"body": [
+					"Futur antérieur — это futur вспомогательного глагола плюс причастие: j'aurai, tu auras, il aura, nous aurons, vous aurez, ils auront + fini; je serai, tu seras, il sera, nous serons, vous serez, ils seront + parti. Вспомогательный глагол и согласование — как в passé composé: elles seront rentrées, nous nous serons couchés. Не путайте j'aurai fini /ʒɔʁe fini/ и conditionnel passé j'aurais fini /ʒɔʁɛ fini/: одна буква s превращает «закончу (к тому времени)» в «закончил бы».",
+					"Главное употребление — в придаточных времени, относящихся к будущему. После quand, lorsque, dès que, aussitôt que, une fois que и après que французский ставит будущее время, так же как русский после «когда» и «как только»: «когда закончу, позвоню тебе» — quand j'aurai fini, je t'appellerai. Futur antérieur в придаточном показывает, что это действие произойдёт первым. Если оба действия происходят одновременно, достаточно простого futur: quand tu seras à Paris, appelle-moi.",
+					"Он также обозначает то, что будет сделано к определённому сроку, с d'ici, avant или dans: d'ici vendredi, nous aurons terminé les travaux; dans une heure, les invités seront partis. И он выражает догадку о прошлом, вероятное объяснение: Paul n'est pas encore là ; il aura raté son bus («наверное, он опоздал на автобус»). В этом значении он равен il a dû rater son bus, только чуть более книжный.",
+					"Русскоязычным здесь проще, чем многим: будущее время после «когда» и «как только» им привычно, и ошибка dès que je suis arrivé, je t'appellerai (с настоящим или прошедшим временем) встречается у них реже. Но русское «приеду», «закончу» передаёт и простое будущее, и завершённость до другого действия; французский различает их, и когда действие придаточного должно закончиться раньше, выбирают futur antérieur: dès que je serai arrivé. Для догадки о прошлом русский добавляет к прошедшему времени «наверное», «должно быть», а французскому достаточно одной формы: il aura raté son bus."
+				],
+				"examples": [
+					{
+						"id": "b1-futur-anterieur-1",
+						"text": "Quand tu rentreras, j'aurai fini le ménage.",
+						"translation": "Когда ты вернёшься домой, я уже закончу уборку.",
+						"focus": "aurai fini",
+						"distractors": [
+							"aurais fini",
+							"ai fini",
+							"avais fini"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-futur-anterieur-2",
+						"text": "Je t'appellerai dès que je serai arrivé.",
+						"translation": "Я позвоню тебе, как только приеду.",
+						"focus": "serai arrivé",
+						"distractors": [
+							"suis arrivé",
+							"aurai arrivé",
+							"serais arrivé"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-futur-anterieur-3",
+						"text": "D'ici vendredi, nous aurons terminé les travaux.",
+						"translation": "К пятнице мы закончим ремонт.",
+						"focus": "aurons",
+						"distractors": [
+							"serons",
+							"avons",
+							"aurions"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-futur-anterieur-4",
+						"text": "Paul n'est pas encore là : il aura raté son bus.",
+						"translation": "Поля ещё нет: наверное, он опоздал на автобус.",
+						"focus": "aura raté",
+						"distractors": [
+							"sera raté",
+							"aura rater",
+							"aurai raté"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-futur-anterieur-5",
+						"text": "Une fois que vous aurez lu le contrat, vous pourrez le signer.",
+						"translation": "Когда вы прочтёте договор, вы сможете его подписать.",
+						"focus": "aurez lu",
+						"distractors": [
+							"aurez lire",
+							"serez lu",
+							"auriez lu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-futur-anterieur-6",
+						"text": "Dans une heure, les invités seront partis.",
+						"translation": "Через час гости уже разойдутся.",
+						"focus": "seront partis",
+						"distractors": [
+							"auront partis",
+							"seront parti",
+							"étaient partis"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-futur-anterieur-7",
+						"text": "Elle pourra sortir quand elle aura fait ses devoirs.",
+						"translation": "Она сможет пойти гулять, когда сделает уроки.",
+						"focus": "aura fait",
+						"distractors": [
+							"aura faite",
+							"sera fait",
+							"aurait fait"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-futur-anterieur-8",
+						"text": "Tu verras, dans dix ans, tout aura changé.",
+						"translation": "Вот увидишь, через десять лет всё изменится.",
+						"focus": "aura changé",
+						"distractors": [
+							"aurait changé",
+							"aura changer",
+							"aurai changé"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"avoir",
+					"être",
+					"quand",
+					"lorsque",
+					"dès",
+					"finir",
+					"terminer",
+					"arriver"
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "Gérondif: en + -ant",
+			"lesson": {
+				"id": "b1-gerondif",
+				"level": "b1",
+				"title": "Gérondif: en + -ant",
+				"summary": "Gérondif (en + причастие настоящего времени: en marchant, en faisant) добавляет к основному глаголу действие того же подлежащего. Он значит «одновременно» (je chante en cuisinant), «способом» (il a appris l'anglais en regardant des séries) или «если» (en partant tôt, tu éviteras les bouchons).",
+				"pattern": [
+					"en + основа nous + -ant: nous parlons → en parlant, nous finissons → en finissant",
+					"три неправильных: en étant, en ayant, en sachant",
+					"одновременность, способ, условие: Il s'est blessé en jouant. Tout en souriant, elle a refusé."
+				],
+				"body": [
+					"Причастие настоящего времени образуется от формы nous настоящего времени: отбросьте -ons и добавьте -ant. Parler: nous parlons, parlant; finir: nous finissons, finissant; faire: nous faisons, faisant; prendre: nous prenons, prenant; voir: nous voyons, voyant. Изменения в написании сохраняются: nous mangeons, mangeant; nous commençons, commençant. Неправильных глаголов всего три: être étant, avoir ayant, savoir sachant. Gérondif — это en + это причастие, и он никогда не изменяется: en parlant, en faisant, en étant.",
+					"Gérondif описывает действие подлежащего главного глагола, сопровождающее основное действие, и по роли очень похож на русское деепричастие («готовя», «смотря»). Он может обозначать одновременность (je chante souvent en cuisinant; ne téléphone pas en conduisant), способ или средство (il a appris l'anglais en regardant des séries; c'est en forgeant qu'on devient forgeron, «навык приходит с практикой»), условие (en prenant le métro, tu arriveras plus vite) или причину случившегося (elle s'est fait mal en tombant). Tout en добавляет оттенок одновременности или противопоставления: tout en étant fatigué, il a terminé son travail — «хотя он устал».",
+					"Подлежащее gérondif должно совпадать с подлежащим главного глагола — то же правило, что для русского деепричастия (вспомните чеховское «Подъезжая к сей станции... у меня слетела шляпа»). En sortant du cinéma, il pleuvait в тщательной речи неправильно, ведь из кино выходил не дождь; скажите quand nous sommes sortis du cinéma, il pleuvait. Gérondif может стоять до или после главного предложения, и его можно отрицать: en ne disant rien, tu as évité une dispute. После sans французский ставит инфинитив, а не причастие: il est parti sans dire au revoir. Это частый перевод русского деепричастия с «не»: «ушёл, не попрощавшись».",
+					"Не всякое русское «-я», «-в» передаётся через gérondif, и не всякий инфинитив можно заменить формой на -ant. После глаголов французский, как и русский, ставит инфинитив: j'aime lire («люблю читать»), je pense partir («думаю уехать»). Для действия, которое происходит прямо сейчас, нужен présent или être en train de: je lis, je suis en train de lire («я (сейчас) читаю»). Оставьте en + -ant для одновременности, способа и условия."
+				],
+				"examples": [
+					{
+						"id": "b1-gerondif-1",
+						"text": "Je chante souvent en cuisinant.",
+						"translation": "Я часто пою, когда готовлю.",
+						"focus": "en cuisinant",
+						"distractors": [
+							"en cuisiner",
+							"cuisinant",
+							"à cuisinant"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerondif-2",
+						"text": "Il a appris l'anglais en regardant des séries.",
+						"translation": "Он выучил английский, смотря сериалы.",
+						"focus": "regardant",
+						"distractors": [
+							"regarder",
+							"regardé",
+							"regardent"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerondif-3",
+						"text": "Ne téléphone pas en conduisant !",
+						"translation": "Не говори по телефону за рулём!",
+						"focus": "conduisant",
+						"distractors": [
+							"conduire",
+							"conduisent",
+							"conduitant"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerondif-4",
+						"text": "En prenant le métro, tu arriveras plus vite.",
+						"translation": "Если поедешь на метро, доберёшься быстрее.",
+						"focus": "prenant",
+						"distractors": [
+							"prendant",
+							"prendre",
+							"prenons"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerondif-5",
+						"text": "Elle s'est fait mal au dos en faisant du jardinage.",
+						"translation": "Она повредила спину, работая в саду.",
+						"focus": "faisant",
+						"distractors": [
+							"fesant",
+							"faire",
+							"fait"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerondif-6",
+						"text": "Tout en étant très fatigué, il a terminé son travail.",
+						"translation": "Хотя он очень устал, он закончил свою работу.",
+						"focus": "étant",
+						"distractors": [
+							"ayant",
+							"être",
+							"été"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerondif-7",
+						"text": "J'aime lire dans le train.",
+						"translation": "Я люблю читать в поезде.",
+						"focus": "lire",
+						"distractors": [
+							"en lisant",
+							"lisant",
+							"lis"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerondif-8",
+						"text": "Il est parti sans dire au revoir.",
+						"translation": "Он ушёл, не попрощавшись.",
+						"focus": "dire",
+						"distractors": [
+							"disant",
+							"en disant",
+							"dit"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"en",
+					"tout",
+					"sans",
+					"faire",
+					"être",
+					"avoir",
+					"savoir"
+				]
+			}
+		},
+		{
+			"row": 10,
+			"label": "Причастие и отглагольное прилагательное",
+			"lesson": {
+				"id": "b1-participe-present",
+				"level": "b1",
+				"title": "Причастие настоящего времени и отглагольное прилагательное",
+				"summary": "Participe présent без en (parlant, ayant) — форма письменной речи: заменяет придаточное с qui (des étudiants parlant italien), называет причину (étant malade, il est resté chez lui) и не изменяется. Отглагольное прилагательное (une soirée amusante) согласуется, порой с иным написанием: fatigant.",
+				"pattern": [
+					"причастие = qui + глагол, не изменяется: Nous cherchons un vendeur parlant anglais.",
+					"причина, письменный стиль: Étant en retard, j'ai pris un taxi. Ayant fini, il est sorti.",
+					"отглагольное прилагательное согласуется: des films amusants; написание: fatigant, convaincant, différent"
+				],
+				"body": [
+					"Причастие настоящего времени (participe présent) имеет ту же форму, что вы видели в gérondif (parlant, finissant, étant, ayant, sachant), но без en. Оно встречается в основном в письменной и официальной речи. Оно может заменять придаточное с qui: nous cherchons un vendeur parlant anglais (qui parle anglais), les voyageurs ayant un billet électronique peuvent monter directement. Им полны объявления о работе, уведомления и инструкции. Оно также может называть причину или обстоятельство: étant malade, Sophie n'est pas venue; ne sachant pas quoi répondre, je me suis tu. В устной речи говорят comme elle était malade, parce que je ne savais pas quoi répondre.",
+					"Сложная форма, ayant или étant + причастие прошедшего времени, значит «сделав»: ayant fini son travail, il est rentré chez lui («закончив работу»); étant arrivés en avance, nous avons pris un café. С étant причастие прошедшего времени согласуется, как в passé composé (étant arrivée, elle...). Само причастие настоящего времени никогда не согласуется: des enfants jouant dans la rue, une femme parlant trois langues. Здесь русскоязычным нужно быть внимательными: русское причастие («играющие», «говорящая») изменяется по родам, числам и падежам, а французское participe présent — нет.",
+					"Отглагольное прилагательное (adjectif verbal) похоже на причастие, но это обычное прилагательное: оно описывает постоянное качество и согласуется с существительным. Une soirée amusante, des enfants obéissants, une couleur brillante. Проверка такая: причастие выполняет роль глагола, часто с дополнением (des enfants obéissant à leurs parents), а прилагательное просто описывает. Небольшая группа отглагольных прилагательных пишется иначе, чем причастие: fatigant (причастие fatiguant), convaincant (convainquant), provocant (provoquant), communicant (communiquant), négligent (négligeant), différent (différant), précédent (précédant), excellent (excellant). Ce voyage était fatigant, но en fatiguant ses élèves.",
+					"Французское причастие — форма более редкая и книжная, чем кажется; никогда не используйте его для действия в процессе («я читаю» — je lis). Там, где по-русски можно сказать «смеющиеся дети», французы в живой речи обычно предпочитают придаточное: des enfants qui rient («дети, которые смеются»). Étant и ayant + причастие по смыслу близки к русским деепричастиям «будучи», «закончив». Отглагольное прилагательное согласуется и после être: la soirée était passionnante."
+				],
+				"examples": [
+					{
+						"id": "b1-participe-present-1",
+						"text": "Nous cherchons un vendeur parlant anglais et espagnol.",
+						"translation": "Мы ищем продавца, говорящего по-английски и по-испански.",
+						"focus": "parlant",
+						"distractors": [
+							"parlante",
+							"parlants",
+							"parlé"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-participe-present-2",
+						"text": "Étant malade, Sophie n'est pas venue au cours.",
+						"translation": "Так как Софи болела, она не пришла на занятие.",
+						"focus": "Étant",
+						"distractors": [
+							"Été",
+							"Être",
+							"Ayant"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-participe-present-3",
+						"text": "Ayant fini son travail, il est rentré chez lui.",
+						"translation": "Закончив работу, он вернулся домой.",
+						"focus": "Ayant",
+						"distractors": [
+							"Étant",
+							"Avant",
+							"Avoir"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-participe-present-4",
+						"text": "C'était une soirée vraiment amusante.",
+						"translation": "Это был по-настоящему весёлый вечер.",
+						"focus": "amusante",
+						"distractors": [
+							"amusant",
+							"amusantes",
+							"amusants"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-participe-present-5",
+						"text": "Ce voyage en bus était très fatigant.",
+						"translation": "Эта поездка на автобусе была очень утомительной.",
+						"focus": "fatigant",
+						"distractors": [
+							"fatiguant",
+							"fatigants",
+							"fatigante"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-participe-present-6",
+						"text": "Il m'a donné un argument convaincant.",
+						"translation": "Он привёл мне убедительный довод.",
+						"focus": "convaincant",
+						"distractors": [
+							"convainquant",
+							"convaincante",
+							"convaincu"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-participe-present-7",
+						"text": "Les voyageurs ayant un billet électronique peuvent monter directement.",
+						"translation": "Пассажиры с электронным билетом могут сразу проходить на посадку.",
+						"focus": "ayant",
+						"distractors": [
+							"ayants",
+							"étant",
+							"avant"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-participe-present-8",
+						"text": "Ne sachant pas quoi répondre, je me suis tu.",
+						"translation": "Не зная, что ответить, я промолчал.",
+						"focus": "sachant",
+						"distractors": [
+							"savant",
+							"savoir",
+							"sachants"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"être",
+					"avoir",
+					"savoir",
+					"parler",
+					"amusant",
+					"fatigant",
+					"convaincant",
+					"intéressant"
+				]
+			}
+		},
+		{
+			"row": 11,
+			"label": "Страдательный залог (être + причастие, par/de); on вместо пассива",
+			"lesson": {
+				"id": "b1-passive",
+				"level": "b1",
+				"title": "Страдательный залог (être + причастие, par/de); on вместо пассива",
+				"summary": "Страдательный залог — это être + причастие прошедшего времени, согласованное с подлежащим: la maison a été construite en 1920. Деятеля вводит par, а после глаголов чувства и описания — de (respecté de tous, couvert de neige). В устной речи чаще используют on: on m'a volé mon vélo.",
+				"pattern": [
+					"être в любом времени + причастие (согласуется): Les lettres ont été envoyées hier.",
+					"деятель с par (действия) или de (чувства, состояния): Il est respecté de tous.",
+					"в речи: on + действительный залог: On m'a volé mon portefeuille. On m'a demandé de venir."
+				],
+				"body": [
+					"Страдательный залог образуется из être в нужном времени и причастия прошедшего времени, которое согласуется с подлежащим: le musée est fermé le lundi, l'église a été construite au douzième siècle, les résultats seront publiés lundi, la route était bloquée. Время передаёт être: a été construite — событие в прошлом, sera construite — в будущем. Это очень похоже на русское «была построена», «будут опубликованы», только в настоящем времени французский не опускает глагол: «музей закрыт» — le musée est fermé. Пассив можно образовать только от глагола с прямым дополнением: on a arrêté le voleur превращается в le voleur a été arrêté.",
+					"Деятеля, то есть того, кто совершает действие, вводит предлог par; по-русски здесь стоит творительный падеж: le voleur a été arrêté par la police («арестован полицией»). После глаголов чувства и описания обычно ставится de: il est aimé de tous, respecté de ses élèves, connu de tout le monde; le sommet était couvert de neige, la maison est entourée d'arbres, il était accompagné de sa femme. С этими глаголами возможен и par, особенно для конкретного однократного действия. В большинстве пассивных предложений деятель вообще не назван, и часто именно поэтому выбирают пассив.",
+					"Устный французский пользуется пассивом реже, чем письменный. Самая частая замена — on с глаголом в действительном залоге: on a volé mon vélo, on parle français ici, on a annulé la réunion. Русскоязычным это привычно: так работают неопределённо-личные предложения («у меня украли велосипед», «здесь говорят по-французски», «собрание отменили»). Возвратный глагол тоже может иметь страдательное значение, как русские глаголы на -ся (ça se vend bien — «это хорошо продаётся», ce mot ne se dit plus — «так больше не говорят»; см. урок о возвратных глаголах), а se faire + инфинитив описывает то, что случается с подлежащим: il s'est fait renverser par une voiture.",
+					"Пассив нельзя образовать от косвенного дополнения. Русские «меня попросили», «ему дали премию», «нам сказали подождать» переводятся через on: on m'a demandé de remplir ce formulaire, on lui a donné un prix, on nous a dit d'attendre. Осторожно: в «меня попросили» стоит винительный падеж, но во французском demander, donner и dire присоединяют человека через à, то есть как косвенное дополнение, поэтому j'ai été demandé невозможно. Être служит и для действия, и для состояния, а различает их время: la porte a été fermée à minuit («дверь закрыли в полночь»), la porte est fermée («дверь закрыта»)."
+				],
+				"examples": [
+					{
+						"id": "b1-passive-1",
+						"text": "Cette église a été construite au douzième siècle.",
+						"translation": "Эта церковь была построена в двенадцатом веке.",
+						"focus": "construite",
+						"distractors": [
+							"construit",
+							"construites",
+							"construits"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-2",
+						"text": "Le voleur a été arrêté par la police.",
+						"translation": "Вор был арестован полицией.",
+						"focus": "par",
+						"distractors": [
+							"de",
+							"pour",
+							"avec"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-3",
+						"text": "Ce professeur est respecté de tous ses élèves.",
+						"translation": "Этого учителя уважают все его ученики.",
+						"focus": "de",
+						"distractors": [
+							"pour",
+							"à",
+							"avec"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-4",
+						"text": "Hier soir, on m'a volé mon vélo.",
+						"translation": "Вчера вечером у меня украли велосипед.",
+						"focus": "m'a volé",
+						"distractors": [
+							"j'ai été volé",
+							"suis volé",
+							"m'est volé"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-5",
+						"text": "Les résultats seront publiés la semaine prochaine.",
+						"translation": "Результаты будут опубликованы на следующей неделе.",
+						"focus": "seront publiés",
+						"distractors": [
+							"seront publié",
+							"auront publiés",
+							"seront publiées"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-6",
+						"text": "Le sommet de la montagne était couvert de neige.",
+						"translation": "Вершина горы была покрыта снегом.",
+						"focus": "couvert",
+						"distractors": [
+							"couverte",
+							"couverts",
+							"couvrir"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-7",
+						"text": "La réunion a été annulée à cause de la grève.",
+						"translation": "Собрание было отменено из-за забастовки.",
+						"focus": "a été annulée",
+						"distractors": [
+							"a annulée",
+							"est été annulée",
+							"a été annulé"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-8",
+						"text": "Le blessé a été transporté à l'hôpital.",
+						"translation": "Пострадавший был доставлен в больницу.",
+						"focus": "transporté",
+						"distractors": [
+							"transportée",
+							"transporter",
+							"transportés"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"être",
+					"par",
+					"de",
+					"on",
+					"construire",
+					"arrêter",
+					"respecter",
+					"couvrir",
+					"voler"
+				]
+			}
+		},
+		{
+			"row": 12,
+			"label": "Косвенная речь: утверждения и согласование времён",
+			"lesson": {
+				"id": "b1-reported-speech",
+				"level": "b1",
+				"title": "Косвенная речь: утверждения и согласование времён",
+				"summary": "Косвенная речь превращает Il dit : « Je suis fatigué » в il dit qu'il est fatigué. Если глагол речи стоит в прошедшем времени, времена сдвигаются назад: présent → imparfait, passé composé → plus-que-parfait, futur → conditionnel. Повелительное наклонение становится de + инфинитив.",
+				"pattern": [
+					"Elle dit qu'elle est fatiguée. (глагол речи в настоящем времени: без сдвига)",
+					"Elle a dit qu'elle était fatiguée, qu'elle avait fini, qu'elle viendrait.",
+					"повелительное → de + инфинитив: Il m'a dit de l'attendre. que никогда не опускается"
+				],
+				"body": [
+					"Косвенная речь (le discours indirect) передаёт чужие слова в придаточном с que. Местоимения и притяжательные слова меняются в зависимости от нового говорящего: « Je suis prête » превращается в elle dit qu'elle est prête; « C'est mon livre » — в il dit que c'est son livre. Que обязателен, как и русское «что»: «он говорит, что устал» — il dit qu'il est fatigué. Обычные глаголы речи: dire, répondre, expliquer, annoncer, affirmer, ajouter, promettre, raconter. Если глагол речи стоит в настоящем или будущем времени, времена остаются прежними: ma sœur dit qu'elle n'aime pas le poisson.",
+					"Если глагол речи стоит в прошедшем времени, времена сдвигаются на шаг назад. Présent становится imparfait: « Je suis fatiguée » → elle a dit qu'elle était fatiguée. Passé composé становится plus-que-parfait: « J'ai vu ce film » → il a dit qu'il avait vu ce film. Futur становится conditionnel présent: « Je vous appellerai » → elle a promis qu'elle nous appellerait; futur antérieur становится conditionnel passé. Imparfait, plus-que-parfait, conditionnel и subjonctif не меняются. Если содержание верно и сегодня, в разговорной речи часто сохраняют настоящее время: il m'a dit qu'il habite à Lyon.",
+					"Слова времени и места меняются вместе с точкой зрения, как и в русском: aujourd'hui становится ce jour-là («в тот день»), demain — le lendemain («на следующий день»), hier — la veille («накануне»), la semaine prochaine — la semaine suivante, ici — là. « Je partirai demain » → il a dit qu'il partirait le lendemain. Приказ или просьба в повелительном наклонении становится de + инфинитив: « Restez ensemble ! » → le guide nous a demandé de rester ensemble; « Ne m'attends pas » → elle m'a dit de ne pas l'attendre. Русская конструкция «сказал, чтобы я подождал» сюда не переносится: не que, а de + инфинитив (il m'a dit d'attendre).",
+					"Главная ловушка для русскоязычных — именно сдвиг времён. В русском время в придаточном остаётся таким, каким было в прямой речи: «он сказал, что живёт в Лионе», «она сказала, что придёт», «он сказал, что видел этот фильм». Во французском после глагола речи в прошедшем времени сдвиг — норма: il a dit qu'il habitait à Lyon, elle a dit qu'elle viendrait, il a dit qu'il avait vu ce film. Особого наклонения для косвенной речи во французском нет, есть только сдвиг времён в изъявительном наклонении, и que всегда остаётся: il a dit qu'il était fatigué."
+				],
+				"examples": [
+					{
+						"id": "b1-reported-speech-1",
+						"text": "Il m'a dit qu'il avait vu ce film la veille.",
+						"translation": "Он сказал мне, что смотрел этот фильм накануне.",
+						"focus": "avait vu",
+						"distractors": [
+							"avait vue",
+							"avais vu",
+							"avait voir"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-2",
+						"text": "Elle a promis qu'elle nous appellerait le lendemain.",
+						"translation": "Она пообещала, что позвонит нам на следующий день.",
+						"focus": "appellerait",
+						"distractors": [
+							"appellera",
+							"appellerais",
+							"appeler"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-3",
+						"text": "Paul a expliqué qu'il ne pouvait pas venir ce jour-là.",
+						"translation": "Поль объяснил, что не может прийти в тот день.",
+						"focus": "pouvait",
+						"distractors": [
+							"peut",
+							"puisse",
+							"pouvoir"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-4",
+						"text": "Le guide nous a demandé de rester ensemble.",
+						"translation": "Гид попросил нас держаться вместе.",
+						"focus": "de rester",
+						"distractors": [
+							"que rester",
+							"rester",
+							"à rester"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-5",
+						"text": "Ma sœur dit qu'elle n'aime pas le poisson.",
+						"translation": "Моя сестра говорит, что не любит рыбу.",
+						"focus": "aime",
+						"distractors": [
+							"aimer",
+							"aimes"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-6",
+						"text": "Il a annoncé qu'il partirait à la retraite en juin.",
+						"translation": "Он объявил, что в июне уйдёт на пенсию.",
+						"focus": "partirait",
+						"distractors": [
+							"partirais",
+							"partir",
+							"parte"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-7",
+						"text": "Tu m'as dit que tu avais déjà réservé l'hôtel.",
+						"translation": "Ты сказал мне, что уже забронировал гостиницу.",
+						"focus": "avais",
+						"distractors": [
+							"étais",
+							"avait",
+							"aies"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-8",
+						"text": "Il a répondu que ce n'était pas sa faute.",
+						"translation": "Он ответил, что это не его вина.",
+						"focus": "sa",
+						"distractors": [
+							"son",
+							"mon",
+							"ses"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"dire",
+					"répondre",
+					"expliquer",
+					"demander",
+					"promettre",
+					"annoncer",
+					"lendemain",
+					"veille"
+				]
+			}
+		},
+		{
+			"row": 13,
+			"label": "Косвенные вопросы (si, ce que, ce qui)",
+			"lesson": {
+				"id": "b1-reported-questions",
+				"level": "b1",
+				"title": "Косвенные вопросы (si, ce que, ce qui)",
+				"summary": "В косвенном вопросе нет инверсии и est-ce que. Общий вопрос вводится через si (il me demande si je viens); вопросительные слова сохраняются (où, quand, pourquoi); qu'est-ce que превращается в ce que, а qu'est-ce qui — в ce qui.",
+				"pattern": [
+					"Tu viens ? → Il me demande si je viens. (s'il, но si elle)",
+					"Qu'est-ce que tu veux ? → ce que tu veux; Qu'est-ce qui se passe ? → ce qui se passe",
+					"Où vas-tu ? → Il me demande où je vais. Сдвиг времён — как в косвенной речи"
+				],
+				"body": [
+					"Косвенный вопрос (l'interrogation indirecte) стоит после глаголов вроде demander, se demander, vouloir savoir, ne pas savoir, dire (dis-moi...), expliquer. В нём обычный порядок слов «подлежащее + глагол», без инверсии, без est-ce que и без вопросительного знака, если только всё предложение не вопрос. Общий вопрос (да или нет) вводится через si, которое соответствует русскому «ли» и сокращается только перед il и ils: « Tu as faim ? » → elle m'a demandé si j'avais faim («спросила, голоден ли я»); je me demande s'il va pleuvoir. Обратите внимание: «ли» стоит после слова, к которому относится, а si всегда в начале придаточного.",
+					"Вопросительные слова сохраняются, как и в русском: où, quand, comment, pourquoi, combien, qui, quel, lequel. « Où habite-t-il ? » → je ne sais pas où il habite; « Pourquoi êtes-vous en retard ? » → le professeur nous a demandé pourquoi nous étions en retard. Если подлежащее — существительное, короткий глагол может стоять перед ним: je ne sais pas où habite Paul — правильно, но с местоимением так нельзя никогда (où habite-t-il — только прямой вопрос).",
+					"Формы с qu'est-ce меняются. Qu'est-ce que («что» в роли дополнения) превращается в ce que: « Qu'est-ce qu'il veut dire ? » → je me demande ce qu'il veut dire. Qu'est-ce qui («что» в роли подлежащего) превращается в ce qui: « Qu'est-ce qui ne va pas ? » → dis-moi ce qui ne va pas. Русское «что» покрывает оба случая, поэтому определяйте его роль по падежу: «что» в именительном падеже, подлежащее следующего глагола («что случилось»), — ce qui; «что» в винительном, дополнение («что он хочет»), — ce que. Перед инфинитивом французский использует quoi, а в тщательной речи que: je ne sais pas quoi faire («не знаю, что делать»), je ne savais plus que dire. Если главный глагол стоит в прошедшем времени, действует сдвиг времён, как в косвенной речи: il voulait savoir quand le magasin ouvrait.",
+					"Сдвиг времён и здесь непривычен русскоязычным: «спросила, голоден ли я» — с настоящим временем, а по-французски elle m'a demandé si j'avais faim. Учащиеся часто сохраняют внутри предложения прямую форму: je me demande qu'est-ce qu'il veut можно услышать в непринуждённой речи, но это не норма. Si в косвенных вопросах значит «ли», поэтому после него, в отличие от si в условиях, возможны futur и conditionnel: je me demande s'il viendra («интересно, придёт ли он»)."
+				],
+				"examples": [
+					{
+						"id": "b1-reported-questions-1",
+						"text": "Elle m'a demandé si j'avais faim.",
+						"translation": "Она спросила меня, голоден ли я.",
+						"focus": "si",
+						"distractors": [
+							"que",
+							"est-ce que",
+							"ce que"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-questions-2",
+						"text": "Je me demande ce qu'il veut dire.",
+						"translation": "Интересно, что он хочет этим сказать.",
+						"focus": "ce qu'il",
+						"distractors": [
+							"qu'est-ce qu'il",
+							"quoi il",
+							"qu'il"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-questions-3",
+						"text": "Dis-moi ce qui ne va pas.",
+						"translation": "Скажи мне, что не так.",
+						"focus": "ce qui",
+						"distractors": [
+							"qu'est-ce qui",
+							"ce que",
+							"quoi"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-questions-4",
+						"text": "Je ne sais pas où il habite.",
+						"translation": "Я не знаю, где он живёт.",
+						"focus": "il habite",
+						"distractors": [
+							"habite-t-il",
+							"est-ce qu'il habite"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-questions-5",
+						"text": "Le client voulait savoir quand le magasin ouvrait.",
+						"translation": "Клиент хотел узнать, когда открывается магазин.",
+						"focus": "ouvrait",
+						"distractors": [
+							"ouvert",
+							"ouvrir",
+							"ouvrais"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-questions-6",
+						"text": "Ils se demandent s'il va pleuvoir demain.",
+						"translation": "Они гадают, пойдёт ли завтра дождь.",
+						"focus": "s'il",
+						"distractors": [
+							"si il",
+							"qu'il",
+							"s'ils"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-questions-7",
+						"text": "Je ne sais pas quoi faire ce week-end.",
+						"translation": "Я не знаю, чем заняться в эти выходные.",
+						"focus": "quoi",
+						"distractors": [
+							"ce que",
+							"qu'est-ce que",
+							"quel"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-questions-8",
+						"text": "Le professeur nous a demandé pourquoi nous étions en retard.",
+						"translation": "Учитель спросил нас, почему мы опоздали.",
+						"focus": "nous étions",
+						"distractors": [
+							"étions-nous",
+							"est-ce que nous étions"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"demander",
+					"savoir",
+					"si",
+					"ce",
+					"quoi",
+					"où",
+					"pourquoi",
+					"comment"
+				]
+			}
+		},
+		{
+			"row": 14,
+			"label": "Относительные местоимения lequel, auquel, duquel",
+			"lesson": {
+				"id": "b1-relative-lequel",
+				"level": "b1",
+				"title": "Относительные местоимения lequel, auquel, duquel",
+				"summary": "После предлога относительное местоимение для предмета — lequel, laquelle, lesquels, lesquelles: la raison pour laquelle. С à оно сливается в auquel, auxquels, auxquelles (à laquelle не сливается), с de — в duquel, которое ставится после оборотов вроде près de или à côté de.",
+				"pattern": [
+					"предлог + lequel (согласуется): le stylo avec lequel j'écris, la raison pour laquelle",
+					"à + lequel → auquel, auxquels, auxquelles (но à laquelle): le projet auquel je pense",
+					"de + lequel → duquel после près de, à côté de: le parc près duquel nous habitons"
+				],
+				"body": [
+					"Если относительное придаточное начинается с предлога (avec, pour, dans, sur, sans, chez, entre...), местоимение для предмета — lequel, и оно согласуется с существительным, которое заменяет: lequel (мужской род, единственное число), laquelle (женский род, единственное число), lesquels, lesquelles. Le stylo avec lequel j'ai signé, la raison pour laquelle je suis parti, les outils sans lesquels on ne peut rien faire, la maison dans laquelle j'ai grandi. После dans в значении места часто используют и où: la maison où j'ai grandi. Русскоязычным это знакомо: lequel работает как «который» с предлогом («ручка, которой я подписал», «причина, по которой я ушёл», «дом, в котором я вырос»), согласуется так же и тоже стоит после предлога.",
+					"С à формы мужского рода и множественного числа сливаются, как артикль: auquel, auxquels, auxquelles; только à laquelle пишется в два слова. Они нужны с глаголами и оборотами, которые требуют à: penser à, participer à, assister à, s'intéresser à, répondre à. Le concours auquel j'ai participé, les questions auxquelles tu dois répondre, la conférence à laquelle j'ai assisté. С de получаются формы duquel, desquels, desquelles (de laquelle не сливается); они ставятся после предложных оборотов, оканчивающихся на de: près de, à côté de, au milieu de, en face de, au bord de, à cause de. Le parc près duquel nous habitons, la rivière au bord de laquelle on a pique-niqué. Предлог выбирается по французскому глаголу, а не по русскому: «конкурс, в котором я участвовал», но participer à, поэтому auquel.",
+					"Для людей после предлога французский предпочитает qui: la collègue avec qui je travaille, l'ami à qui j'ai prêté ma voiture; lequel тоже возможно (avec laquelle) и обязательно после parmi и entre: les candidats parmi lesquels... После простого de используйте dont, а не duquel: le livre dont je parle, l'ami dont je t'ai parlé. Но dont никогда не ставится после оборота вроде près de: нельзя le parc près dont, нужно le parc près duquel.",
+					"Русское «который» покрывает все эти случаи, а французский выбирает между qui, lequel и dont, поэтому каждый раз проверяйте, есть ли предлог и какой. Ещё одна ловушка — род: lequel согласуется с французским существительным, а он может не совпадать с русским. Le stylo мужского рода, хотя «ручка» — женского: le stylo avec lequel j'ai signé, а не avec laquelle. Как и в русском, предлог никогда не отрывается от местоимения и стоит перед ним."
+				],
+				"examples": [
+					{
+						"id": "b1-relative-lequel-1",
+						"text": "Voici la raison pour laquelle je suis parti.",
+						"translation": "Вот причина, по которой я ушёл.",
+						"focus": "laquelle",
+						"distractors": [
+							"lequel",
+							"que",
+							"quoi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-lequel-2",
+						"text": "C'est le stylo avec lequel j'ai signé le contrat.",
+						"translation": "Это ручка, которой я подписал договор.",
+						"focus": "lequel",
+						"distractors": [
+							"laquelle",
+							"que",
+							"qui"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-lequel-3",
+						"text": "Le concours auquel j'ai participé était très difficile.",
+						"translation": "Конкурс, в котором я участвовал, был очень трудным.",
+						"focus": "auquel",
+						"distractors": [
+							"à lequel",
+							"duquel",
+							"que"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-lequel-4",
+						"text": "Les questions auxquelles tu dois répondre sont au verso.",
+						"translation": "Вопросы, на которые тебе нужно ответить, на обороте.",
+						"focus": "auxquelles",
+						"distractors": [
+							"auxquels",
+							"à lesquelles",
+							"desquelles"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-lequel-5",
+						"text": "La conférence à laquelle j'ai assisté était passionnante.",
+						"translation": "Лекция, на которой я был, оказалась очень интересной.",
+						"focus": "à laquelle",
+						"distractors": [
+							"auquelle",
+							"à lequel",
+							"à quoi"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-lequel-6",
+						"text": "Le parc près duquel nous habitons est très calme.",
+						"translation": "Парк, рядом с которым мы живём, очень тихий.",
+						"focus": "duquel",
+						"distractors": [
+							"dont",
+							"lequel",
+							"auquel"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-lequel-7",
+						"text": "C'est une collègue avec qui je m'entends très bien.",
+						"translation": "Это коллега, с которой я очень хорошо лажу.",
+						"focus": "qui",
+						"distractors": [
+							"que",
+							"dont",
+							"lequel"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-lequel-8",
+						"text": "La maison dans laquelle j'ai grandi a été vendue.",
+						"translation": "Дом, в котором я вырос, продали.",
+						"focus": "laquelle",
+						"distractors": [
+							"lequel",
+							"quoi",
+							"que"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"lequel",
+					"auquel",
+					"duquel",
+					"qui",
+					"dont",
+					"raison",
+					"près",
+					"côté"
+				]
+			}
+		}
+	]
+}

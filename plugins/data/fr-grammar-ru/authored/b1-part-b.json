@@ -1,0 +1,2311 @@
+{
+	"level": {
+		"id": "b1"
+	},
+	"rows": [
+		{
+			"row": 15,
+			"label": "Ce qui, ce que, ce dont",
+			"lesson": {
+				"id": "b1-ce-qui-ce-que",
+				"level": "b1",
+				"title": "Ce qui, ce que, ce dont: «то, что»",
+				"summary": "Когда «что» значит «то, что», французский использует ce + относительное местоимение: ce qui, если это подлежащее следующего глагола, ce que, если дополнение, ce dont, если глагол требует de (avoir besoin de, parler de).",
+				"pattern": [
+					"ce qui + глагол: Ce qui compte, c'est la santé. (подлежащее)",
+					"ce que + подлежащее + глагол: Je fais ce que je veux. (дополнение)",
+					"ce dont + глагол с de: ce dont j'ai besoin, ce dont on parle"
+				],
+				"body": [
+					"В предложениях «Я знаю, чего ты хочешь» или «Важно то, что...» русское «то, что» состоит из указательного «то» и относительного «что». Французский устроен похоже: ce («то») плюс относительное местоимение, которого требует следующая часть; вопросительные quoi и qu'est-ce que здесь не используются. Выбор такой же, как у qui, que и dont после существительного (la chose qui, la chose que, la chose dont): ce qui — подлежащее следующего глагола (ce qui m'intéresse: «это» меня интересует), ce que — его прямое дополнение, и после него идёт своё подлежащее (ce que tu dis: ты это говоришь), а ce dont заменяет de + предмет при глаголах и выражениях с de (avoir besoin de, parler de, se souvenir de, avoir envie de). Que перед гласной превращается в qu': ce qu'il veut, ce qu'elle pense. Русское «что» тоже меняет роль и форму («то, что нравится», «то, что говоришь», «то, о чём говорят»), а французский выражает эту роль выбором слова.",
+					"Эти формы очень часто стоят в начале предложения, чтобы выделить мысль: Ce qui me plaît, c'est le calme. Ce que je ne comprends pas, c'est pourquoi il est parti. Обратите внимание на запятую и на c'est, которое подхватывает мысль, как в русском «Что мне нравится, так это тишина». После tout они значат «всё, что», «что угодно»: tout ce qui brille, tout ce que tu veux. А после запятой ce qui и ce que могут подытоживать всё предыдущее предложение, как русское «что» в «Он ушёл, ничего не сказав, что меня удивило»: Il est parti sans rien dire, ce qui m'a surpris. Простое qui относилось бы к одному существительному, поэтому здесь ce обязательно.",
+					"В речи ce qu'il и ce qui звучат почти одинаково (/skil/ и /ski/), поэтому ориентируйтесь на подлежащее: ce qu'il veut (он этого хочет), но ce qui va arriver (это случится). Учащиеся часто ставят здесь quoi или qu'est-ce que: Je ne sais pas quoi tu veux и Dis-moi qu'est-ce que tu veux встречаются в непринуждённой речи, но нормой не считаются; пишите ce que. Одному русскому «то, что» во французском соответствуют три формы — ce qui, ce que и ce dont, — в зависимости от роли в предложении."
+				],
+				"examples": [
+					{
+						"id": "b1-ce-qui-ce-que-1",
+						"text": "Ce qui m'intéresse, c'est l'histoire.",
+						"translation": "Что меня интересует, так это история.",
+						"focus": "Ce qui",
+						"distractors": [
+							"Ce que",
+							"Ce dont",
+							"Qu'est-ce qui"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ce-qui-ce-que-2",
+						"text": "Je ne comprends pas ce que tu dis.",
+						"translation": "Я не понимаю, что ты говоришь.",
+						"focus": "ce que",
+						"distractors": [
+							"ce qui",
+							"ce dont",
+							"quoi"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ce-qui-ce-que-3",
+						"text": "Dis-moi ce dont tu as besoin.",
+						"translation": "Скажи мне, что тебе нужно.",
+						"focus": "ce dont",
+						"distractors": [
+							"ce que",
+							"ce qui",
+							"dont"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ce-qui-ce-que-4",
+						"text": "Tout ce qui brille n'est pas or.",
+						"translation": "Не всё то золото, что блестит.",
+						"focus": "ce qui",
+						"distractors": [
+							"ce que",
+							"ce dont",
+							"qui"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ce-qui-ce-que-5",
+						"text": "Prends tout ce que tu veux.",
+						"translation": "Бери всё, что хочешь.",
+						"focus": "ce que",
+						"distractors": [
+							"ce qui",
+							"ce dont",
+							"que"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ce-qui-ce-que-6",
+						"text": "Il est parti sans prévenir, ce qui m'a beaucoup surpris.",
+						"translation": "Он ушёл, не предупредив, что меня очень удивило.",
+						"focus": "ce qui",
+						"distractors": [
+							"qui",
+							"ce que",
+							"lequel"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ce-qui-ce-que-7",
+						"text": "Ce dont je me souviens, c'est son sourire.",
+						"translation": "Что я помню, так это её улыбку.",
+						"focus": "Ce dont",
+						"distractors": [
+							"Ce que",
+							"Ce qui"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ce-qui-ce-que-8",
+						"text": "Je sais exactement ce qu'il veut.",
+						"translation": "Я точно знаю, чего он хочет.",
+						"focus": "ce qu'il",
+						"distractors": [
+							"ce qui",
+							"qu'il",
+							"ce dont il"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"ce",
+					"qui",
+					"que",
+					"dont",
+					"tout",
+					"besoin",
+					"souvenir"
+				]
+			}
+		},
+		{
+			"row": 16,
+			"label": "Местоимённые глаголы: взаимное и пассивное значение",
+			"lesson": {
+				"id": "b1-pronominal-verbs",
+				"level": "b1",
+				"title": "Местоимённые глаголы: ils se parlent, ça se dit",
+				"summary": "Местоимённый глагол не всегда возвратный. При подлежащем во множественном числе se может значить «друг друга» (ils se parlent), а при подлежащем-предмете часто имеет пассивный смысл: ça se dit, ce vin se boit frais, les billets se vendent en ligne.",
+				"pattern": [
+					"взаимное: nous nous voyons, ils s'écrivent, elles se sont rencontrées",
+					"пассивный смысл: Ça se dit. Ce plat se mange chaud. Ça ne se fait pas.",
+					"passé composé с être; согласование, только если se — прямое дополнение"
+				],
+				"body": [
+					"Возвратные глаголы вроде se laver и se lever, где действие возвращается к подлежащему, вам уже знакомы. При подлежащем во множественном числе та же форма может обозначать действие, которое люди совершают друг над другом: Ils se téléphonent tous les soirs (они созваниваются), Nous nous voyons le samedi, Marc et Julie s'aiment. Здесь французский похож на русский: «видеться», «переписываться», «созваниваться» тоже выражают взаимность через -ся, без слов «друг друга». Если смысл может быть неясен, французский добавляет l'un l'autre или mutuellement: Ils se regardent l'un l'autre. Так можно употреблять многие глаголы, которые принимают дополнение-лицо, прямо или через à: s'aider, se comprendre, se quitter, se rencontrer, se téléphoner. Но русское -ся совпадает не всегда: s'aider — «помогать друг другу», s'aimer — «любить друг друга».",
+					"С подлежащим-предметом местоимённая форма часто работает как страдательный залог без указания деятеля — для того, что принято делать или что верно вообще: Ce mot ne se dit plus (так больше не говорят), Ce vin se boit frais, Les billets se vendent en ligne, Ça ne se fait pas (так не поступают). Это соответствует русскому страдательному -ся («это слово больше не употребляется», «билеты продаются онлайн»), так что здесь можно опираться на родной язык. Такой пассив очень част в инструкциях, правилах и описаниях привычек и нередко звучит естественнее, чем être + причастие (Ce vin est bu frais звучит странно). Глагол согласуется с предметом: les billets se vendent, а не se vend.",
+					"В passé composé все местоимённые глаголы спрягаются с être: Nous nous sommes rencontrés à Lyon, но никогда nous nous avons rencontrés. Причастие согласуется с se, только если se — прямое дополнение. Se rencontrer, se voir, s'aimer имеют прямое дополнение (rencontrer quelqu'un), поэтому: elles se sont rencontrées, ils se sont vus. А écrire, parler, téléphoner, dire требуют à + лицо, значит, se здесь косвенное дополнение, и согласования нет: Elles se sont écrit, Ils se sont parlé, Nous nous sommes téléphoné. Русский падеж часто подсказывает («встретить кого?» — согласование есть, «писать кому?» — нет), но проверяйте по французскому глаголу: aider quelqu'un — прямое дополнение, хотя по-русски «помогать кому», поэтому ils se sont aidés."
+				],
+				"examples": [
+					{
+						"id": "b1-pronominal-verbs-1",
+						"text": "Ils se téléphonent tous les soirs.",
+						"translation": "Они созваниваются каждый вечер.",
+						"focus": "se téléphonent",
+						"distractors": [
+							"se téléphone",
+							"se téléphonons",
+							"nous téléphonent"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-pronominal-verbs-2",
+						"text": "Nous nous sommes rencontrés à Lyon.",
+						"translation": "Мы познакомились в Лионе.",
+						"focus": "sommes rencontrés",
+						"distractors": [
+							"avons rencontrés",
+							"avons rencontré"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-pronominal-verbs-3",
+						"text": "Ce mot ne se dit plus.",
+						"translation": "Это слово больше не употребляется.",
+						"focus": "se dit",
+						"distractors": [
+							"se disent",
+							"se dis"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-pronominal-verbs-4",
+						"text": "Ce vin se boit frais.",
+						"translation": "Это вино пьют охлаждённым.",
+						"focus": "se boit",
+						"distractors": [
+							"se boivent",
+							"boit",
+							"se bois"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-pronominal-verbs-5",
+						"text": "Les billets se vendent en ligne.",
+						"translation": "Билеты продаются онлайн.",
+						"focus": "se vendent",
+						"distractors": [
+							"se vend",
+							"vendent",
+							"se vendant"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-pronominal-verbs-6",
+						"text": "Ça ne se fait pas !",
+						"translation": "Так не делают!",
+						"focus": "se fait",
+						"distractors": [
+							"se font",
+							"se faire"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-pronominal-verbs-7",
+						"text": "Elles se sont écrit pendant toute la guerre.",
+						"translation": "Они переписывались всю войну.",
+						"focus": "écrit",
+						"distractors": [
+							"écrites",
+							"écrite"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-pronominal-verbs-8",
+						"text": "Marc et Julie s'aiment depuis le lycée.",
+						"translation": "Марк и Жюли любят друг друга со старших классов школы.",
+						"focus": "s'aiment",
+						"distractors": [
+							"s'aime",
+							"se aiment",
+							"aiment"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"se",
+					"parler",
+					"téléphoner",
+					"rencontrer",
+					"écrire",
+					"dire",
+					"vendre",
+					"boire",
+					"aimer"
+				]
+			}
+		},
+		{
+			"row": 17,
+			"label": "Связки причины и следствия",
+			"lesson": {
+				"id": "b1-cause-consequence",
+				"level": "b1",
+				"title": "Причина и следствие: car, puisque, comme, grâce à, donc",
+				"summary": "Причину перед придаточным вводят parce que, car, puisque и comme, перед существительным — grâce à и à cause de. Следствие вводят donc, alors и c'est pourquoi. Comme стоит в начале предложения, car — никогда.",
+				"pattern": [
+					"причина + придаточное: parce que, car (письм.), puisque (известное), Comme... (в начале)",
+					"причина + существительное: grâce à (хороший итог), à cause de (плохой итог)",
+					"следствие: donc, alors, c'est pourquoi"
+				],
+				"body": [
+					"Parce que — обычный ответ на pourquoi, и, как русское «потому что», оно может стоять отдельно: Pourquoi tu ris ? – Parce que c'est drôle. Car значит то же самое, но принадлежит письменной и тщательной речи; оно всегда стоит после главного предложения, после запятой, и не может начинать предложение или служить ответом на вопрос: Je prends un parapluie, car il va pleuvoir. Puisque вводит причину, которую собеседник уже знает или не может отрицать, как русское «раз уж»: Puisque tu es là, aide-moi. Comme тоже значит «так как, поскольку», но стоит в начале, перед главным предложением: Comme il pleuvait, nous sommes restés à la maison. Car на этом месте невозможно, а parce que в начале встречается реже и сильно подчёркивает причину. Que и puisque перед гласной теряют e: parce qu'il, puisqu'elle.",
+					"Перед существительным или местоимением нужен предлог, а не союз: grâce à — для причины с хорошим результатом (Grâce à toi, j'ai réussi), à cause de — с плохим (Le match a été annulé à cause de la pluie). Распределение то же, что у русских «благодаря» и «из-за». Не забывайте о слиянии с артиклем: à cause du bruit, grâce au soleil, à cause des grèves. Grâce à для чего-то плохого звучит иронично, а à cause de для хорошего — как жалоба. Parce que + существительное (parce que la pluie) — ошибка, даже если по-русски можно сказать «потому что дождь»; говорите à cause de la pluie.",
+					"Для следствия donc нейтрально и стоит после запятой или после глагола (Il était malade, donc il n'est pas venu; Il n'est donc pas venu; Je pense, donc je suis). Alors — любимое слово устной речи («так что», «ну и»): J'avais faim, alors j'ai mangé une pomme. C'est pourquoi («поэтому», «вот почему») чуть официальнее и хорошо подходит для письма. Не путайте направления: car вводит причину, donc — следствие, и если их поменять местами, смысл фразы перевернётся. Ориентиры: car — «так как» в середине фразы (никогда в начале ответа), parce que — «потому что», comme — «так как, поскольку» в начале фразы, donc — «значит, поэтому»."
+				],
+				"examples": [
+					{
+						"id": "b1-cause-consequence-1",
+						"text": "Comme il pleuvait, nous sommes restés à la maison.",
+						"translation": "Так как шёл дождь, мы остались дома.",
+						"focus": "Comme",
+						"distractors": [
+							"Car",
+							"Donc",
+							"Alors"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-cause-consequence-2",
+						"text": "Je prends un parapluie, car il va pleuvoir.",
+						"translation": "Я беру зонт, так как будет дождь.",
+						"focus": "car",
+						"distractors": [
+							"à cause",
+							"grâce",
+							"pourquoi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-cause-consequence-3",
+						"text": "Puisque tu es là, aide-moi un peu.",
+						"translation": "Раз уж ты здесь, помоги мне немного.",
+						"focus": "Puisque",
+						"distractors": [
+							"Car",
+							"À cause",
+							"Grâce"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-cause-consequence-4",
+						"text": "Grâce à toi, j'ai réussi mon examen.",
+						"translation": "Благодаря тебе я сдал экзамен.",
+						"focus": "Grâce à",
+						"distractors": [
+							"Car",
+							"Puisque",
+							"Parce que"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-cause-consequence-5",
+						"text": "Le match a été annulé à cause de la pluie.",
+						"translation": "Матч отменили из-за дождя.",
+						"focus": "à cause de",
+						"distractors": [
+							"car",
+							"parce que",
+							"puisque"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-cause-consequence-6",
+						"text": "Il était malade, donc il n'est pas venu.",
+						"translation": "Он был болен, поэтому не пришёл.",
+						"focus": "donc",
+						"distractors": [
+							"à cause",
+							"grâce",
+							"comme"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-cause-consequence-7",
+						"text": "Le train avait du retard, c'est pourquoi je suis arrivé tard.",
+						"translation": "Поезд опоздал, поэтому я пришёл поздно.",
+						"focus": "pourquoi",
+						"distractors": [
+							"pour",
+							"parce",
+							"car"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-cause-consequence-8",
+						"text": "J'avais faim, alors j'ai mangé une pomme.",
+						"translation": "Я был голоден, так что съел яблоко.",
+						"focus": "alors",
+						"distractors": [
+							"à cause",
+							"parce",
+							"grâce"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"parce que",
+					"car",
+					"puisque",
+					"comme",
+					"grâce",
+					"cause",
+					"donc",
+					"alors",
+					"pourquoi"
+				]
+			}
+		},
+		{
+			"row": 18,
+			"label": "Связки противопоставления и уступки",
+			"lesson": {
+				"id": "b1-contrast",
+				"level": "b1",
+				"title": "Противопоставление и уступка: pourtant, cependant, bien que, même si",
+				"summary": "Pourtant и cependant («однако, тем не менее») связывают два предложения. Bien que («хотя») требует subjonctif, même si («даже если») — индикатива, alors que («тогда как») противопоставляет два факта, а malgré («несмотря на») стоит перед существительным.",
+				"pattern": [
+					"..., pourtant / cependant + предложение (однако, тем не менее)",
+					"bien que + subjonctif · même si + indicatif (после si не бывает futur и conditionnel)",
+					"alors que + indicatif (тогда как) · malgré + существительное (несмотря на)"
+				],
+				"body": [
+					"Pourtant и cependant — наречия: они присоединяют второе утверждение к первому и показывают, что оно неожиданно после первого. Pourtant — обиходное слово (Il a beaucoup travaillé, pourtant il a raté son examen), cependant официальнее и часто стоит после точки с запятой или точки, выделенное запятыми: Le projet est intéressant ; cependant, il coûte trop cher. Mais — самая простая связка («но»); pourtant добавляет оттенок «и всё же». Alors que ставит два факта рядом как контраст, как русское «тогда как» или «а»: Elle adore la mer, alors que son mari préfère la montagne. После него идёт индикатив. Alors que может значить и «в то время как, как раз когда»: Il est arrivé alors que je partais.",
+					"Bien que (и более официальное quoique) значит «хотя» и требует subjonctif: Bien qu'il soit fatigué, il continue. Bien que nous ayons réservé, il n'y avait plus de table. Même si значит «даже если, хотя и» и требует индикатива с теми же правилами времён, что и si: настоящее время для будущего (Même s'il pleut, nous sortirons), никогда futur или conditionnel сразу после si. По-русски мы говорим «даже если пойдёт дождь» с будущим временем, а по-французски здесь возможно только настоящее. По смыслу bien que и même si близки, поэтому ловушка — наклонение: и bien qu'il est fatigué, и même s'il soit fatigué ошибочны.",
+					"Перед существительным ничего из этого не подходит; используйте malgré — «несмотря на»: Malgré la pluie, nous sommes allés à la plage. Malgré que + subjonctif встречается в речи, но в тщательном французском до сих пор не одобряется; лучше bien que. Итак: pourtant — «однако, всё же», bien que — «хотя», même si — «даже если», malgré — «несмотря на». После русского «хотя» стоит обычный глагол, а bien que обязательно требует subjonctif, так что здесь удобно тренировать soit, ait, fasse, puisse."
+				],
+				"examples": [
+					{
+						"id": "b1-contrast-1",
+						"text": "Bien qu'il soit fatigué, il continue à travailler.",
+						"translation": "Хотя он устал, он продолжает работать.",
+						"focus": "soit",
+						"distractors": [
+							"est",
+							"était",
+							"serait"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-contrast-2",
+						"text": "Même s'il pleut, nous sortirons.",
+						"translation": "Даже если пойдёт дождь, мы пойдём гулять.",
+						"focus": "pleut",
+						"distractors": [
+							"pleuve",
+							"pleuvra"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-contrast-3",
+						"text": "Il a beaucoup travaillé, pourtant il a raté son examen.",
+						"translation": "Он много работал, и всё же провалил экзамен.",
+						"focus": "pourtant",
+						"distractors": [
+							"malgré",
+							"à cause",
+							"bien que"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-contrast-4",
+						"text": "Le projet est intéressant ; cependant, il coûte trop cher.",
+						"translation": "Проект интересный; однако он слишком дорогой.",
+						"focus": "cependant",
+						"distractors": [
+							"malgré",
+							"bien que",
+							"puisque"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-contrast-5",
+						"text": "Elle adore la mer, alors que son mari préfère la montagne.",
+						"translation": "Она обожает море, тогда как её муж предпочитает горы.",
+						"focus": "alors que",
+						"distractors": [
+							"malgré",
+							"pourtant que",
+							"donc que"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-contrast-6",
+						"text": "Malgré la pluie, nous sommes allés à la plage.",
+						"translation": "Несмотря на дождь, мы пошли на пляж.",
+						"focus": "Malgré",
+						"distractors": [
+							"Bien que",
+							"Même si",
+							"Pourtant"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-contrast-7",
+						"text": "Nous partirons demain, même si le temps est mauvais.",
+						"translation": "Мы уедем завтра, даже если будет плохая погода.",
+						"focus": "même si",
+						"distractors": [
+							"bien que",
+							"malgré",
+							"quoique"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-contrast-8",
+						"text": "Bien que nous ayons réservé, il n'y avait plus de table.",
+						"translation": "Хотя мы бронировали заранее, свободных столиков уже не было.",
+						"focus": "ayons",
+						"distractors": [
+							"avons",
+							"avions",
+							"aurions"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"pourtant",
+					"cependant",
+					"bien que",
+					"même",
+					"si",
+					"alors que",
+					"malgré",
+					"quoique"
+				]
+			}
+		},
+		{
+			"row": 19,
+			"label": "Цель: pour, afin de, pour que, afin que",
+			"lesson": {
+				"id": "b1-purpose",
+				"level": "b1",
+				"title": "Цель: pour + инфинитив, pour que + subjonctif",
+				"summary": "Чтобы сказать, зачем кто-то что-то делает, используйте pour или afin de + инфинитив, если подлежащее то же (Je travaille pour gagner ma vie), и pour que или afin que + subjonctif, если оно меняется (Je t'explique pour que tu comprennes).",
+				"pattern": [
+					"то же подлежащее: pour / afin de + infinitif (pour ne pas + infinitif)",
+					"новое подлежащее: pour que / afin que + subjonctif",
+					"Je parle fort pour que tu m'entendes. · Je me dépêche pour arriver à l'heure."
+				],
+				"body": [
+					"Французский выражает цель двумя способами, и выбор зависит от того, кто совершает второе действие. Это похоже на русский: «чтобы + инфинитив», когда лицо то же самое, и «чтобы + прошедшее время», когда лицо другое. Если это то же лицо, что и в главном предложении, используйте pour + инфинитив: Je travaille pour gagner ma vie, Je me dépêche pour arriver à l'heure. Afin de значит то же самое и звучит официальнее: Elle économise afin de partir en voyage (перед гласной afin d'). Отрицание — pour ne pas + инфинитив, обе части отрицания стоят перед инфинитивом: pour ne pas avoir froid, afin de ne pas déranger. Не пропускайте pour после глаголов, которые не присоединяют инфинитив напрямую: Je travaille pour gagner, а не Je travaille gagner.",
+					"Если второе действие совершает кто-то другой, нужно полное придаточное с pour que или afin que, и глагол в нём всегда стоит в subjonctif, потому что цель ещё не стала фактом: Je t'explique pour que tu comprennes, Parle plus fort pour que tout le monde t'entende, Je te prête ma voiture pour que tu puisses venir. Русское «чтобы» в этом случае требует прошедшего времени («чтобы ты понял»), французский — subjonctif; логика та же: действие ещё не реально. Que перед il, elle, on превращается в qu': pour qu'il m'appelle. У многих глаголов на -er формы индикатива и subjonctif совпадают (qu'il appelle, qu'il réveille), поэтому тренируйтесь на глаголах, где они различаются: comprennes, puisses, fasse, aille, soit.",
+					"Не используйте pour que, если подлежащее то же: Je me dépêche pour que j'arrive à l'heure — ошибка; говорите pour arriver. И не используйте pour + инфинитив для действия другого человека: Je t'explique pour comprendre значит, что понять хочу я сам. В официальных текстах встретятся также de peur que и de crainte que («из боязни, что», «как бы не»), с subjonctif и часто с ne, которое не является отрицанием: de peur qu'il ne se perde. Это ne похоже на русское «как бы он не заблудился», где «не» тоже ничего не отрицает. Итак, pour (+ инфинитив) — для того же подлежащего, pour que (+ subjonctif) — для нового: pour partir, pour qu'il parte."
+				],
+				"examples": [
+					{
+						"id": "b1-purpose-1",
+						"text": "Nous avons fermé la fenêtre pour ne pas avoir froid.",
+						"translation": "Мы закрыли окно, чтобы не замёрзнуть.",
+						"focus": "ne pas avoir",
+						"distractors": [
+							"n'avons pas",
+							"ne avoir pas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-purpose-2",
+						"text": "Je t'explique pour que tu comprennes.",
+						"translation": "Я объясняю, чтобы ты понял.",
+						"focus": "comprennes",
+						"distractors": [
+							"comprends",
+							"comprendras",
+							"comprendre"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-purpose-3",
+						"text": "Parle plus fort pour que tout le monde t'entende.",
+						"translation": "Говори громче, чтобы все тебя слышали.",
+						"focus": "entende",
+						"distractors": [
+							"entend",
+							"entendra",
+							"entendre"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-purpose-4",
+						"text": "Elle économise afin de partir en voyage.",
+						"translation": "Она копит деньги, чтобы поехать путешествовать.",
+						"focus": "afin de",
+						"distractors": [
+							"afin que",
+							"pour que",
+							"afin"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-purpose-5",
+						"text": "Nous parlons bas afin que le bébé ne se réveille pas.",
+						"translation": "Мы говорим тихо, чтобы ребёнок не проснулся.",
+						"focus": "afin que",
+						"distractors": [
+							"afin de",
+							"pour",
+							"de peur"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-purpose-6",
+						"text": "Je te prête ma voiture pour que tu puisses venir.",
+						"translation": "Я одалживаю тебе машину, чтобы ты смог приехать.",
+						"focus": "puisses",
+						"distractors": [
+							"peux",
+							"pourras",
+							"pouvoir"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-purpose-7",
+						"text": "Je me dépêche pour arriver à l'heure.",
+						"translation": "Я тороплюсь, чтобы прийти вовремя.",
+						"focus": "pour",
+						"distractors": [
+							"pour que",
+							"afin que",
+							"afin"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-purpose-8",
+						"text": "Je lui ai donné mon numéro pour qu'il m'appelle.",
+						"translation": "Я дал ему свой номер, чтобы он мне позвонил.",
+						"focus": "pour qu'il",
+						"distractors": [
+							"pour il",
+							"pour lui",
+							"afin d'il"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"pour",
+					"afin",
+					"que",
+					"comprendre",
+					"pouvoir",
+					"entendre",
+					"gagner"
+				]
+			}
+		},
+		{
+			"row": 20,
+			"label": "Придаточные времени: quand, lorsque, dès que, avant que, après que",
+			"lesson": {
+				"id": "b1-time-clauses",
+				"level": "b1",
+				"title": "Придаточные времени: quand, dès que, avant que, après que",
+				"summary": "Quand, lorsque и dès que требуют futur, если действие относится к будущему (Quand tu arriveras, appelle-moi). Avant que и jusqu'à ce que требуют subjonctif, après que — индикатива. При одном подлежащем используйте avant de и après + инфинитив.",
+				"pattern": [
+					"quand / lorsque / dès que / aussitôt que + futur для будущего",
+					"avant que, jusqu'à ce que, en attendant que + subjonctif",
+					"après que + indicatif · avant de + infinitif · après avoir / être + participe"
+				],
+				"body": [
+					"Quand и lorsque (официальнее) значат «когда», dès que и aussitôt que — «как только». Главное здесь — время: если действие относится к будущему, в придаточном тоже ставится будущее время: Quand tu arriveras, appelle-moi, Je t'écrirai dès que j'aurai des nouvelles. В этом французский совпадает с русским («когда приедешь», «как только будут новости»), так что можно опираться на родной язык; в разговоре часто слышно quand tu arrives, но на письме правило — будущее время. Если одно будущее действие завершится раньше другого, используется futur antérieur: Dès que j'aurai fini, je t'appellerai (по-русски здесь совершенный вид: «как только закончу»). В прошлом lorsque и quand требуют passé composé для события и imparfait для фона: Lorsque nous sommes entrés, tout le monde s'est tu.",
+					"Avant que («до того как, прежде чем»), jusqu'à ce que («пока не, до тех пор пока») и en attendant que («пока, в ожидании того, что») смотрят вперёд, на то, что ещё не произошло, поэтому требуют subjonctif: Rentrons avant qu'il ne pleuve, Attendez jusqu'à ce que le feu soit vert, Lis un livre en attendant que je revienne. После avant que в тщательном французском часто добавляется ne, которое не является отрицанием (ne explétif): avant qu'il ne pleuve значит «до того как пойдёт дождь». Оно напоминает русское «пока не» («подождите, пока не загорится зелёный»), где «не» тоже ничего не отрицает, но jusqu'à ce que обходится без ne. Après que («после того как») смотрит назад, на факт, и поэтому требует индикатива: Après qu'il est parti, nous avons rangé la cuisine. Après qu'il soit parti очень распространено в речи по аналогии с avant que, но грамматики по-прежнему считают это ошибкой.",
+					"Если подлежащее в обеих частях одно, французский предпочитает инфинитив: avant de partir (а не avant que je parte, когда je — подлежащее и главного предложения), après avoir mangé, après être sortis. После après нужен инфинитив прошедшего времени (avoir или être + причастие), а не простой инфинитив: Après avoir mangé, ils sont sortis. Так французский передаёт то, что по-русски часто выражает деепричастие совершенного вида: «поев, они вышли». Pendant que значит «пока, в то время как» и требует индикатива: pendant que tu dors."
+				],
+				"examples": [
+					{
+						"id": "b1-time-clauses-1",
+						"text": "Quand tu arriveras, appelle-moi.",
+						"translation": "Когда приедешь, позвони мне.",
+						"focus": "arriveras",
+						"distractors": [
+							"arriverais",
+							"arrivais",
+							"arriverez"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-time-clauses-2",
+						"text": "Lorsque nous sommes entrés, tout le monde s'est tu.",
+						"translation": "Когда мы вошли, все замолчали.",
+						"focus": "Lorsque",
+						"distractors": [
+							"Pendant",
+							"Dès",
+							"Avant"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-time-clauses-3",
+						"text": "Je t'écrirai dès que j'aurai des nouvelles.",
+						"translation": "Я напишу тебе, как только у меня будут новости.",
+						"focus": "aurai",
+						"distractors": [
+							"aurais",
+							"aie",
+							"avais"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-time-clauses-4",
+						"text": "Rentrons avant qu'il ne pleuve.",
+						"translation": "Пойдём домой, пока не начался дождь.",
+						"focus": "pleuve",
+						"distractors": [
+							"pleut",
+							"pleuvra",
+							"pleuvait"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-time-clauses-5",
+						"text": "Après qu'il est parti, nous avons rangé la cuisine.",
+						"translation": "После того как он ушёл, мы прибрались на кухне.",
+						"focus": "est",
+						"distractors": [
+							"a",
+							"sera"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-time-clauses-6",
+						"text": "Lis un livre en attendant que je revienne.",
+						"translation": "Почитай книгу, пока я не вернусь.",
+						"focus": "revienne",
+						"distractors": [
+							"reviens",
+							"reviendrai",
+							"revenir"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-time-clauses-7",
+						"text": "Après avoir mangé, ils sont sortis.",
+						"translation": "Поев, они вышли.",
+						"focus": "avoir mangé",
+						"distractors": [
+							"mangeant",
+							"avoir manger",
+							"mangé"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-time-clauses-8",
+						"text": "Attendez jusqu'à ce que le feu soit vert.",
+						"translation": "Подождите, пока не загорится зелёный.",
+						"focus": "soit",
+						"distractors": [
+							"est",
+							"sera"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"quand",
+					"lorsque",
+					"dès",
+					"avant",
+					"après",
+					"attendre",
+					"jusque",
+					"pendant"
+				]
+			}
+		},
+		{
+			"row": 21,
+			"label": "Faire + инфинитив: каузатив",
+			"lesson": {
+				"id": "b1-faire-causatif",
+				"level": "b1",
+				"title": "Faire + инфинитив: je fais réparer ma voiture",
+				"summary": "Faire + инфинитив значит «поручить кому-то сделать что-то» или «заставить кого-то что-то сделать»: Je fais réparer ma voiture (мне чинят машину), Ce film m'a fait pleurer. Инфинитив стоит сразу после faire, а fait в passé composé не согласуется.",
+				"pattern": [
+					"faire + infinitif: Je fais réparer ma voiture. Il fait lire les élèves.",
+					"se faire + infinitif: Elle s'est fait couper les cheveux.",
+					"местоимения перед faire: Je les fais entrer. Je leur ai fait visiter la ville."
+				],
+				"body": [
+					"Там, где по-русски говорят «я отдал машину в ремонт», «мне чинят машину» или «мы строим дом» (хотя строим не сами), французский прямо показывает, что действие выполняет кто-то другой, с помощью faire + инфинитив: Je fais réparer ma voiture. Nous allons faire construire une maison, Tu devrais faire vérifier tes freins. Та же конструкция значит «заставлять, вызывать»: Ce film m'a fait pleurer («этот фильм заставил меня плакать»), Le professeur fait lire les élèves. Faire и инфинитив стоят вместе одним блоком, а существительное идёт после обоих: je fais réparer ma voiture, но никогда je fais ma voiture réparer. Faire faire совершенно правильно: Je fais faire une robe («мне шьют платье»).",
+					"Если что-то делают с вами самими, используйте se faire: Elle s'est fait couper les cheveux («она подстриглась», то есть её подстригли), Je me suis fait voler mon portable («у меня украли телефон»). Русское «она подстриглась» не говорит, кто стриг, а французский различает: elle s'est coupé les cheveux — сама, elle s'est fait couper les cheveux — у парикмахера. Местоимения-дополнения стоят перед faire, а не перед инфинитивом: Je les fais entrer, Je l'ai fait réparer. Если у инфинитива уже есть своё дополнение, исполнитель действия становится косвенным дополнением, с à или с местоимением lui или leur: J'ai fait visiter la ville à mes parents → Je leur ai fait visiter la ville.",
+					"Причастие fait, за которым идёт инфинитив, никогда не согласуется: elle s'est fait couper, les fleurs que j'ai fait pousser, je les ai fait entrer. Это частая письменная ошибка даже у носителей (s'est faite couper). Laisser + инфинитив строится так же и значит «позволять, давать»: Laisse-moi parler, Je les ai laissé partir (в отличие от fait, laissé здесь может и согласоваться: laissés — традиционное написание, laissé рекомендуется с 1990 года). По-русски эти значения передаются разными словами: faire — «заставлять» или «отдавать сделать», laisser — «давать, позволять»: Ce film m'a fait pleurer («этот фильм заставил меня плакать»), Laisse-moi parler («дай мне сказать»)."
+				],
+				"examples": [
+					{
+						"id": "b1-faire-causatif-1",
+						"text": "Je fais réparer ma voiture.",
+						"translation": "Я отдаю машину в ремонт.",
+						"focus": "réparer",
+						"distractors": [
+							"réparé",
+							"réparée",
+							"répare"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-faire-causatif-2",
+						"text": "Elle s'est fait couper les cheveux.",
+						"translation": "Она подстриглась.",
+						"focus": "fait",
+						"distractors": [
+							"faite",
+							"faits"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-faire-causatif-3",
+						"text": "Le professeur fait lire les élèves.",
+						"translation": "Учитель велит ученикам читать.",
+						"focus": "lire",
+						"distractors": [
+							"lu",
+							"lisent",
+							"lit"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-faire-causatif-4",
+						"text": "Je les ai fait entrer.",
+						"translation": "Я пригласил их войти.",
+						"focus": "les",
+						"distractors": [
+							"leur",
+							"lui"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-faire-causatif-5",
+						"text": "Je leur ai fait visiter la ville.",
+						"translation": "Я показал им город.",
+						"focus": "leur",
+						"distractors": [
+							"les",
+							"leurs"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-faire-causatif-6",
+						"text": "Ce film m'a fait pleurer.",
+						"translation": "Этот фильм довёл меня до слёз.",
+						"focus": "pleurer",
+						"distractors": [
+							"pleuré",
+							"pleure",
+							"pleurant"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-faire-causatif-7",
+						"text": "Tu devrais faire vérifier tes freins.",
+						"translation": "Тебе стоило бы отдать тормоза на проверку.",
+						"focus": "faire vérifier",
+						"distractors": [
+							"faire vérifié",
+							"fais vérifier",
+							"faire vérifiés"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-faire-causatif-8",
+						"text": "Nous allons faire construire une maison.",
+						"translation": "Мы собираемся заказать строительство дома.",
+						"focus": "construire",
+						"distractors": [
+							"construite",
+							"construit"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"faire",
+					"laisser",
+					"réparer",
+					"couper",
+					"entrer",
+					"visiter",
+					"pleurer",
+					"construire",
+					"vérifier"
+				]
+			}
+		},
+		{
+			"row": 22,
+			"label": "Выделение: c'est... qui, c'est... que; вынос",
+			"lesson": {
+				"id": "b1-mise-en-relief",
+				"level": "b1",
+				"title": "Выделение: c'est moi qui..., moi, je...",
+				"summary": "Французский выделяет слово не голосом, а строением фразы: c'est... qui для подлежащего (C'est moi qui ai payé), c'est... que для всего остального (C'est demain que je pars) или выносом в начало или конец с повтором местоимением (Ce film, je l'ai vu).",
+				"pattern": [
+					"c'est + подлежащее + qui + глагол, согласованный с ним: C'est nous qui avons gagné.",
+					"c'est + другой член предложения + que: C'est à Paris qu'ils se sont rencontrés.",
+					"вынос: Moi, je... · Ce film, je l'ai déjà vu. · Je l'ai vu, ce film."
+				],
+				"body": [
+					"По-русски слово можно выделить голосом или порядком слов: «Заплатил я». Во французском ударение всегда падает на конец ритмической группы, а порядок слов почти фиксирован, поэтому меняют строение фразы. Конструкция c'est... qui выделяет подлежащее: C'est moi qui ai payé («это я заплатил»), очень близко к русскому «это я...». Глагол после qui согласуется с выделенным лицом, а не с c'est: c'est moi qui ai, c'est toi qui as, c'est nous qui avons, c'est vous qui êtes. С eux и elles в тщательном французском используется ce sont: Ce sont eux qui ont raison (c'est eux нормально в речи).",
+					"Всё, что не является подлежащим, выделяется с помощью c'est... que: дополнение (C'est ce livre que je veux), время (C'est demain que je pars), место (C'est à Paris qu'ils se sont rencontrés), причина (C'est pour toi que je le fais). Предлог остаётся в выделенной части. Où после места или времени (c'est demain où...) встречается в речи, но нормой не считается; пишите que, даже если по-русски хочется сказать «где» или «когда». Похожую работу в начале фразы выполняют ce qui и ce que: Ce qui me plaît, c'est le calme.",
+					"Вынос (dislocation) — второй важный приём, особенно в речи: элемент ставится в начало или в конец, а внутри предложения повторяется местоимением. Moi, je préfère le thé. Lui, il ne dit jamais rien. Ce film, je l'ai déjà vu. Je l'ai déjà vu, ce film. Ударные местоимения — moi, toi, lui, elle, nous, vous, eux, elles; je, il и le самостоятельно стоять не могут. Вынос — не небрежность: он естествен в разговоре и в неофициальных текстах. По-русски тему тоже можно поставить вперёд («Этот фильм я уже видел»), но без повтора; во французском местоимение l' обязательно."
+				],
+				"examples": [
+					{
+						"id": "b1-mise-en-relief-1",
+						"text": "C'est moi qui ai payé.",
+						"translation": "Это я заплатил.",
+						"focus": "ai",
+						"distractors": [
+							"a",
+							"as"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-mise-en-relief-2",
+						"text": "C'est nous qui avons gagné.",
+						"translation": "Это мы выиграли.",
+						"focus": "avons",
+						"distractors": [
+							"ont",
+							"a"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-mise-en-relief-3",
+						"text": "C'est demain que je pars.",
+						"translation": "Уезжаю я именно завтра.",
+						"focus": "que",
+						"distractors": [
+							"qui",
+							"dont"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-mise-en-relief-4",
+						"text": "C'est à Paris qu'ils se sont rencontrés.",
+						"translation": "Познакомились они именно в Париже.",
+						"focus": "qu'ils",
+						"distractors": [
+							"qui",
+							"dont ils"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-mise-en-relief-5",
+						"text": "Moi, je préfère le thé.",
+						"translation": "Я лично предпочитаю чай.",
+						"focus": "Moi",
+						"distractors": [
+							"Je",
+							"Me"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-mise-en-relief-6",
+						"text": "Ce film, je l'ai déjà vu.",
+						"translation": "Этот фильм я уже видел.",
+						"focus": "l'ai",
+						"distractors": [
+							"ai",
+							"lui ai"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-mise-en-relief-7",
+						"text": "Ce qui me plaît, c'est le calme.",
+						"translation": "Что мне нравится, так это тишина и покой.",
+						"focus": "c'est",
+						"distractors": [
+							"il est",
+							"elle est"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-mise-en-relief-8",
+						"text": "Lui, il ne dit jamais rien.",
+						"translation": "А он никогда ничего не говорит.",
+						"focus": "Lui",
+						"distractors": [
+							"Il",
+							"Le"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"ce",
+					"être",
+					"qui",
+					"que",
+					"moi",
+					"toi",
+					"lui",
+					"eux"
+				]
+			}
+		},
+		{
+			"row": 23,
+			"label": "Passé simple: узнавать в письменном повествовании",
+			"lesson": {
+				"id": "b1-passe-simple",
+				"level": "b1",
+				"title": "Passé simple: il fut, elle vint, ils prirent",
+				"summary": "Passé simple — прошедшее время письменного повествования: романов, сказок, учебников истории. Его нужно узнавать, а не употреблять в речи, где его заменяет passé composé. Чаще всего встречаются формы третьего лица: il parla, elle vint, ils prirent.",
+				"pattern": [
+					"-er: il parla, ils parlèrent · -ir / -re: il finit, il prit, ils prirent",
+					"être: il fut, ils furent · avoir: il eut, ils eurent · faire: il fit",
+					"venir: il vint, ils vinrent · voir: il vit · mourir: il mourut"
+				],
+				"body": [
+					"Откройте французский роман или учебник истории: события рассказаны в passé simple, а фон — в imparfait: Il faisait nuit. Elle ouvrit la porte et sortit. В разговоре и в письмах то же событие стояло бы в passé composé (elle a ouvert la porte). В русском нет отдельного книжного прошедшего времени, поэтому просто запомните: passé simple — это рассказ, passé composé — речь. На уровне B1 задача — узнавать формы и понимать, от какого глагола они образованы; писать их вам придётся редко. Поскольку повествование чаще всего идёт о «нём», «ней» и «них», важнее всего формы третьего лица: il, elle -a / -it / -ut / -int и ils, elles -èrent / -irent / -urent / -inrent. Формы nous и vous (nous eûmes, vous fûtes) редки и сегодня звучат книжно или комично.",
+					"Есть три основных типа. Глаголы на -er, включая aller, имеют -a в единственном числе и -èrent во множественном: il parla, il alla, ils arrivèrent. Большинство глаголов на -ir и -re имеют -it, -irent: il finit, il sortit, il prit, il fit, il dit, ils prirent; к ним относится и voir: il vit. Многие глаголы с причастием на -u имеют -ut, -urent: il eut (avoir), il put, il voulut, il lut; в эту группу входят также être и mourir: il fut, il mourut. У venir и tenir и их производных свой тип: il vint, ils vinrent, il tint, il devint. Запомните: fut — это être, а eut — avoir; их часто путают, потому что эти формы похожи, хотя причастия été и eu совсем разные.",
+					"Некоторые формы passé simple похожи на другие времена. Il finit и il dit — это также настоящее время; что имеется в виду, подскажет контекст рассказа о прошлом. С циркумфлексом fût, eût, vînt, fît — это imparfait du subjonctif, книжная форма после que: «до того как он пришёл» в классических текстах звучит как avant qu'il vînt. Без этого значка перед вами passé simple."
+				],
+				"examples": [
+					{
+						"id": "b1-passe-simple-1",
+						"text": "Le roi mourut en 1715.",
+						"translation": "Король умер в 1715 году.",
+						"focus": "mourut",
+						"distractors": [
+							"mourit",
+							"mourrut",
+							"mourat"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passe-simple-2",
+						"text": "Elle ouvrit la porte et sortit.",
+						"translation": "Она открыла дверь и вышла.",
+						"focus": "ouvrit",
+						"distractors": [
+							"ouvra",
+							"ouvrut"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passe-simple-3",
+						"text": "Ils arrivèrent au village à la tombée de la nuit.",
+						"translation": "Они добрались до деревни с наступлением темноты.",
+						"focus": "arrivèrent",
+						"distractors": [
+							"arrivirent",
+							"arrivâmes",
+							"arriva"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passe-simple-4",
+						"text": "Il fut très surpris.",
+						"translation": "Он был очень удивлён.",
+						"focus": "fut",
+						"distractors": [
+							"eut",
+							"fit",
+							"fût"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passe-simple-5",
+						"text": "Nous eûmes peur.",
+						"translation": "Нам стало страшно.",
+						"focus": "eûmes",
+						"distractors": [
+							"fûmes",
+							"avâmes",
+							"eurent"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passe-simple-6",
+						"text": "Il fit un grand sourire.",
+						"translation": "Он широко улыбнулся.",
+						"focus": "fit",
+						"distractors": [
+							"faisa",
+							"fut",
+							"fît"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passe-simple-7",
+						"text": "Elle vint me voir le lendemain.",
+						"translation": "Она пришла ко мне на следующий день.",
+						"focus": "vint",
+						"distractors": [
+							"venit",
+							"vina",
+							"vînt"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passe-simple-8",
+						"text": "Ils prirent le premier train.",
+						"translation": "Они сели на первый поезд.",
+						"focus": "prirent",
+						"distractors": [
+							"prenèrent",
+							"prendirent",
+							"prit"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"être",
+					"avoir",
+					"faire",
+					"venir",
+					"prendre",
+					"ouvrir",
+					"arriver",
+					"mourir"
+				]
+			}
+		},
+		{
+			"row": 24,
+			"label": "Особые формы женского рода и множественного числа",
+			"lesson": {
+				"id": "b1-irregular-forms",
+				"level": "b1",
+				"title": "Особые формы: gentille, blanche, vieil, journaux, yeux",
+				"summary": "Помимо простого добавления -e и -s, женский род и множественное число образуются по образцам: gentil → gentille, blanc → blanche, actif → active, acteur → actrice; journal → journaux, но festival → festivals; œil → yeux. У beau, nouveau, vieux есть форма перед гласной: un vieil ami.",
+				"pattern": [
+					"ж. р.: -el → -elle, gentil → gentille, -f → -ve, -c → -che, -teur → -trice, -eux → -euse",
+					"мн. ч.: -al → -aux (но festivals, bals, carnavals), -eau → -eaux, œil → yeux",
+					"перед гласной: un bel homme, un nouvel ami, un vieil ami"
+				],
+				"body": [
+					"В женском роде прилагательные часто удваивают конечную согласную: gentil → gentille, bon → bonne, cruel → cruelle, ancien → ancienne, gros → grosse. Некоторые меняют её: actif → active, neuf → neuve, heureux → heureuse, blanc → blanche, frais → fraîche, long → longue. Многие существительные на -teur переходят в -trice (acteur → actrice, directeur → directrice), но другие получают -euse, как большинство существительных на -eur (chanteur → chanteuse, vendeur → vendeuse). Эти изменения часто слышны: gentil /ʒɑ̃ti/, но gentille /ʒɑ̃tij/, actif /aktif/, но active /aktiv/, blanc /blɑ̃/, но blanche /blɑ̃ʃ/.",
+					"Большинство существительных и прилагательных на -al образуют множественное число на -aux: un journal, des journaux; un animal, des animaux; social, sociaux. Несколько частых слов сохраняют -als: festivals, bals, carnavals, récitals, а также прилагательные banals, fatals, navals. Слова на -eau и -eu получают -x: des bateaux, de beaux jeux, des cheveux (но pneus, bleus). Семь существительных на -ou получают -x (bijoux, cailloux, choux, genoux, hiboux, joujoux, poux). У un œil неправильное множественное число des yeux, которое произносится /jø/, со связыванием: les‿yeux /lez‿jø/.",
+					"У beau, nouveau и vieux есть вторая форма мужского рода — bel, nouvel и vieil; она стоит перед существительным мужского рода единственного числа, начинающимся с гласной или немого h: un bel homme, un nouvel appartement, un vieil ami. Она звучит точно как форма женского рода (vieil и vieille — оба /vjɛj/), так что un vieux ami — ошибка, хотя и естественная оговорка. Во множественном числе возвращаются обычные формы: de vieux amis, de beaux arbres."
+				],
+				"examples": [
+					{
+						"id": "b1-irregular-forms-1",
+						"text": "Ma voisine est très gentille.",
+						"translation": "Моя соседка очень милая.",
+						"focus": "gentille",
+						"distractors": [
+							"gentile",
+							"gentil"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-irregular-forms-2",
+						"text": "Elle porte une robe blanche.",
+						"translation": "На ней белое платье.",
+						"focus": "blanche",
+						"distractors": [
+							"blanc",
+							"blance",
+							"blanque"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-irregular-forms-3",
+						"text": "Je dîne ce soir avec un vieil ami.",
+						"translation": "Сегодня вечером я ужинаю со старым другом.",
+						"focus": "vieil",
+						"distractors": [
+							"vieux",
+							"vieille"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-irregular-forms-4",
+						"text": "Les journaux parlent de cette affaire.",
+						"translation": "Газеты пишут об этом деле.",
+						"focus": "journaux",
+						"distractors": [
+							"journals",
+							"journeaux"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-irregular-forms-5",
+						"text": "Il a de beaux yeux bleus.",
+						"translation": "У него красивые голубые глаза.",
+						"focus": "yeux",
+						"distractors": [
+							"œils",
+							"yeuxs"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-irregular-forms-6",
+						"text": "Les festivals d'été attirent beaucoup de monde.",
+						"translation": "Летние фестивали привлекают множество людей.",
+						"focus": "festivals",
+						"distractors": [
+							"festivaux",
+							"festivales"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-irregular-forms-7",
+						"text": "C'est une nouvelle actrice.",
+						"translation": "Это новая актриса.",
+						"focus": "actrice",
+						"distractors": [
+							"acteuse",
+							"actrise",
+							"acteure"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-irregular-forms-8",
+						"text": "Ma grand-mère est encore très active.",
+						"translation": "Моя бабушка всё ещё очень активна.",
+						"focus": "active",
+						"distractors": [
+							"actif",
+							"actife"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"gentil",
+					"blanc",
+					"vieux",
+					"journal",
+					"œil",
+					"festival",
+					"acteur",
+					"actif",
+					"beau",
+					"nouveau"
+				]
+			}
+		},
+		{
+			"row": 25,
+			"label": "Aucun, nul, n'importe qui/quoi/où",
+			"lesson": {
+				"id": "b1-indefinites-more",
+				"level": "b1",
+				"title": "Aucun, nul, n'importe qui, n'importe quoi",
+				"summary": "Aucun(e) значит «ни один, никакой» и употребляется с ne: Je n'ai aucune idée. Nul — его книжный родственник: Nul ne sait. N'importe qui, quoi, où, quand, comment значат «кто угодно, что угодно, где угодно, когда угодно, как попало» с оттенком «неважно какой».",
+				"pattern": [
+					"ne... aucun(e) + существительное: Je n'ai aucune idée. · Aucun élève n'a répondu.",
+					"nul ne + глагол (книжн.) · ne... nulle part (нигде)",
+					"n'importe qui / quoi / où / quand / comment / lequel"
+				],
+				"body": [
+					"Aucun — более сильное «никакой, ни один»; обычно оно стоит в единственном числе и согласуется со своим существительным: Je n'ai aucune idée, Il n'y a aucun problème. Как personne и rien, оно требует ne перед глаголом и заменяет pas: никогда ne... pas aucun. Русскому уху двойное отрицание привычно («у меня нет никакой идеи»), но во французском pas при этом исчезает. В роли подлежащего aucun стоит в начале, по-прежнему с ne: Aucun élève n'a répondu («ни один ученик не ответил»). Без существительного оно может быть самостоятельным местоимением: Aucun de mes amis n'est venu. – Tu as des questions ? – Aucune. Множественное aucuns ограничено немногими существительными, которые употребляются только во множественном числе (aucuns frais), так что оно вам почти не понадобится.",
+					"Nul значит то же, что aucun, но звучит официально или книжно: nul ne sait («никто не знает»), sans nul doute. В обиходной речи nul — прилагательное со значением «никудышный, никакой»: Ce film est nul, Je suis nul en maths. Nulle part значит «нигде, никуда» и тоже требует ne: Je ne l'ai vu nulle part. В разговорном французском ne пропадает (J'ai aucune idée), но на письме оно обязательно, и его пропуск в экзаменационном тексте считается ошибкой.",
+					"N'importe + вопросительное слово значит «какой угодно, неважно какой»: n'importe qui («кто угодно»), n'importe quoi («что угодно»), n'importe où («где угодно, куда угодно»), n'importe quand («когда угодно»), n'importe comment («как попало»), n'importe lequel («любой из них»). Часто они несут оценку, как русские «кто попало», «что попало»: Il dit n'importe quoi («он несёт чушь»), Ne parle pas à n'importe qui («не разговаривай с кем попало»), C'est fait n'importe comment («сделано кое-как»). Употребляйте их без ne: это не отрицания."
+				],
+				"examples": [
+					{
+						"id": "b1-indefinites-more-1",
+						"text": "Je n'ai aucune idée.",
+						"translation": "Понятия не имею.",
+						"focus": "aucune",
+						"distractors": [
+							"aucun",
+							"aucunes",
+							"rien"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indefinites-more-2",
+						"text": "Aucun élève n'a répondu.",
+						"translation": "Ни один ученик не ответил.",
+						"focus": "n'a",
+						"distractors": [
+							"n'a pas",
+							"n'ont"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indefinites-more-3",
+						"text": "Tu peux m'appeler n'importe quand.",
+						"translation": "Можешь звонить мне когда угодно.",
+						"focus": "n'importe quand",
+						"distractors": [
+							"importe quand",
+							"n'importe qui"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indefinites-more-4",
+						"text": "Il dit n'importe quoi.",
+						"translation": "Он несёт чушь.",
+						"focus": "n'importe quoi",
+						"distractors": [
+							"n'importe qui",
+							"n'importe où"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indefinites-more-5",
+						"text": "Ne parle pas à n'importe qui.",
+						"translation": "Не разговаривай с кем попало.",
+						"focus": "n'importe qui",
+						"distractors": [
+							"n'importe où",
+							"n'importe quand"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indefinites-more-6",
+						"text": "On peut s'asseoir n'importe où.",
+						"translation": "Можно сесть где угодно.",
+						"focus": "n'importe où",
+						"distractors": [
+							"n'importe qui",
+							"n'importe quoi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indefinites-more-7",
+						"text": "Nul ne sait ce qui va se passer.",
+						"translation": "Никто не знает, что произойдёт.",
+						"focus": "Nul",
+						"distractors": [
+							"Non",
+							"Pas",
+							"Jamais"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indefinites-more-8",
+						"text": "Je ne l'ai vu nulle part.",
+						"translation": "Я его нигде не видел.",
+						"focus": "nulle part",
+						"distractors": [
+							"nul part",
+							"nulles parts",
+							"n'importe où"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"aucun",
+					"nul",
+					"importer",
+					"qui",
+					"quoi",
+					"où",
+					"quand",
+					"part"
+				]
+			}
+		},
+		{
+			"row": 26,
+			"label": "Наречия и наречные выражения",
+			"lesson": {
+				"id": "b1-adverbs-nuance",
+				"level": "b1",
+				"title": "Слова-оттенки: tout à fait, plutôt, à peine, d'ailleurs",
+				"summary": "Маленькие наречия задают тон фразы: tout à fait (совершенно, вполне), plutôt (скорее, довольно), à peine (едва), d'ailleurs (к тому же), quand même (всё-таки), en fait (на самом деле). Не путайте plutôt с plus tôt, а en fait с actuellement.",
+				"pattern": [
+					"tout à fait (совершенно; pas tout à fait = не совсем) · plutôt (скорее) ≠ plus tôt (раньше)",
+					"à peine (едва; à peine... que = едва... как) · d'ailleurs (к тому же, кстати)",
+					"quand même (всё-таки, всё равно) · en fait (на самом деле) ≠ actuellement (сейчас)"
+				],
+				"body": [
+					"Tout à fait значит «совершенно, вполне» и служит также вежливым твёрдым «да»: Vous avez tout à fait raison. – Tout à fait. С отрицанием оно смягчает: Ce n'est pas tout à fait fini («не совсем закончено»). Plutôt значит «скорее, довольно» (Il fait plutôt froid) или «лучше, вместо этого» (Prends plutôt le train); plutôt que — «скорее чем, вместо того чтобы». Оно произносится точно так же, как plus tôt — «раньше» (/plyto/), так что различает их только написание: Je préfère partir plus tôt. Простая проверка: если можно сказать plus tard («позже»), пишите plus tôt.",
+					"À peine значит «едва, еле»: Il parle à peine français. С прошедшим временем и que оно значит «едва... как»: J'avais à peine fermé les yeux que le téléphone a sonné. Строится это так же, как русское «Едва я закрыл глаза, как зазвонил телефон», только вместо «как» стоит que. D'ailleurs добавляет ещё один довод, «к тому же, впрочем»: Je n'ai pas envie de sortir ; d'ailleurs, il pleut. Par ailleurs официальнее: «кроме того, в остальном». Ailleurs само по себе значит «в другом месте». Quand même значит «всё-таки, всё равно»: Il était malade, mais il est venu quand même. Оно выражает и удивление или возмущение, как русское «ну это уж слишком»: Tu exagères quand même ! Написание comme même — частая ошибка.",
+					"En fait (/ɑ̃ fɛt/, t произносится) значит «на самом деле, вообще-то» и поправляет или дополняет сказанное: En fait, je ne suis pas d'accord. Осторожно с ложным другом actuellement: несмотря на сходство с русским «актуально» (и с английским actually), оно значит только «в настоящее время, сейчас»: Actuellement, il vit à Lyon. «На самом деле» — это en fait или en réalité, но никогда не actuellement. Эти словечки в сложных временах обычно стоят после спрягаемого глагола (j'ai à peine dormi, il est quand même venu) или в начале фразы; quand même очень часто стоит и в конце (il est venu quand même)."
+				],
+				"examples": [
+					{
+						"id": "b1-adverbs-nuance-1",
+						"text": "Vous avez tout à fait raison.",
+						"translation": "Вы совершенно правы.",
+						"focus": "tout à fait",
+						"distractors": [
+							"tout fait",
+							"toute à fait",
+							"à tout fait"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-adverbs-nuance-2",
+						"text": "Il fait plutôt froid aujourd'hui.",
+						"translation": "Сегодня довольно холодно.",
+						"focus": "plutôt",
+						"distractors": [
+							"plus tôt",
+							"plu tôt"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-adverbs-nuance-3",
+						"text": "J'avais à peine fermé les yeux que le téléphone a sonné.",
+						"translation": "Едва я закрыл глаза, как зазвонил телефон.",
+						"focus": "à peine",
+						"distractors": [
+							"à pein",
+							"de peine",
+							"peine"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-adverbs-nuance-4",
+						"text": "Il parle à peine français.",
+						"translation": "Он едва говорит по-французски.",
+						"focus": "à peine",
+						"distractors": [
+							"de peine",
+							"en peine"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-adverbs-nuance-5",
+						"text": "Je n'ai pas envie de sortir ; d'ailleurs, il pleut.",
+						"translation": "Мне не хочется выходить; к тому же идёт дождь.",
+						"focus": "d'ailleurs",
+						"distractors": [
+							"à ailleurs",
+							"de ailleurs",
+							"d'ailleur"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-adverbs-nuance-6",
+						"text": "Il était malade, mais il est venu quand même.",
+						"translation": "Он был болен, но всё-таки пришёл.",
+						"focus": "quand même",
+						"distractors": [
+							"comme même",
+							"même quand",
+							"quand"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-adverbs-nuance-7",
+						"text": "En fait, je ne suis pas d'accord.",
+						"translation": "Вообще-то я не согласен.",
+						"focus": "En fait",
+						"distractors": [
+							"En fais",
+							"En faite"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-adverbs-nuance-8",
+						"text": "Ce n'est pas tout à fait fini.",
+						"translation": "Это ещё не совсем закончено.",
+						"focus": "tout à fait",
+						"distractors": [
+							"tout fait",
+							"toute à fait"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"tout",
+					"fait",
+					"plutôt",
+					"peine",
+					"ailleurs",
+					"quand",
+					"même",
+					"actuellement"
+				]
+			}
+		},
+		{
+			"row": 27,
+			"label": "Предлоги при глаголах и прилагательных",
+			"lesson": {
+				"id": "b1-prepositions-verbs",
+				"level": "b1",
+				"title": "Глаголы и прилагательные с à или de: penser à, content de",
+				"summary": "Многие глаголы и прилагательные требуют à или de перед существительным или инфинитивом, и выбор нужно учить вместе со словом: penser à (думать о), penser de (мнение о), content de, prêt à, décider de, réussir à, oublier de, se souvenir de.",
+				"pattern": [
+					"penser à qqn / qqch (думать о) · penser qqch de (мнение): Qu'est-ce que tu penses de... ?",
+					"+ à: prêt à, réussir à, commencer à, s'intéresser à, ressembler à",
+					"+ de: content de, décider de, oublier de, essayer de, se souvenir de, avoir besoin de"
+				],
+				"body": [
+					"Как русский глагол требует определённого падежа или предлога («думать о ком», «нуждаться в чём»), так и французский требует à или de, причём с русским они совпадают редко. Поэтому учите каждый глагол вместе с предлогом, одним блоком: penser à, décider de, réussir à. У penser два значения. Penser à значит «думать о, иметь в виду»: Je pense souvent à mes grands-parents, Pense à acheter du pain («не забудь купить»). Penser de используется только для того, чтобы спросить или высказать мнение: Qu'est-ce que tu penses de ce film ? – J'en pense du bien. Penser sur в этом смысле не существует; «я думаю об этом» — j'y pense, а «что ты об этом думаешь?» — qu'est-ce que tu en penses ?",
+					"С инфинитивом многие глаголы требуют de: décider de, essayer de, oublier de, refuser de, finir de, arrêter de, avoir envie de. Другие требуют à: réussir à, commencer à, apprendre à, hésiter à, s'habituer à, continuer à. По-русски после «решить», «забыть», «начать» инфинитив присоединяется напрямую, а во французском предлог обязателен. С прилагательными то же самое: content de, fier de, triste de, sûr de, но prêt à, habitué à, difficile à (c'est difficile à dire, но il est difficile de dire la vérité). De и à сливаются с артиклем как обычно (content du résultat, penser aux vacances), а de перед гласной теряет e: N'oublie pas d'acheter du pain.",
+					"От предлога зависит, какое местоимение использовать: à + предмет превращается в y (J'y pense), de + предмет — в en (Je m'en souviens, J'en ai besoin), а à + лицо обычно превращается в lui или leur (Il lui ressemble), но после penser остаётся à lui, à elle (Je pense à elle). Se souvenir de и se rappeler значат одно и то же («помнить, вспоминать»), но se rappeler в нормативном французском требует прямого дополнения: Je me souviens de cette soirée, Je me rappelle cette soirée."
+				],
+				"examples": [
+					{
+						"id": "b1-prepositions-verbs-1",
+						"text": "Je pense souvent à mes grands-parents.",
+						"translation": "Я часто думаю о бабушке и дедушке.",
+						"focus": "à",
+						"distractors": [
+							"de",
+							"sur"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-prepositions-verbs-2",
+						"text": "Qu'est-ce que tu penses de ce film ?",
+						"translation": "Что ты думаешь об этом фильме?",
+						"focus": "de",
+						"distractors": [
+							"à",
+							"sur"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-prepositions-verbs-3",
+						"text": "Je suis très content de te voir.",
+						"translation": "Я очень рад тебя видеть.",
+						"focus": "de",
+						"distractors": [
+							"à",
+							"pour"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-prepositions-verbs-4",
+						"text": "Nous sommes prêts à partir.",
+						"translation": "Мы готовы ехать.",
+						"focus": "à",
+						"distractors": [
+							"de",
+							"en"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-prepositions-verbs-5",
+						"text": "Elle a décidé de changer de travail.",
+						"translation": "Она решила сменить работу.",
+						"focus": "décidé de",
+						"distractors": [
+							"décidé à",
+							"décidé"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-prepositions-verbs-6",
+						"text": "J'ai réussi à trouver un appartement.",
+						"translation": "Мне удалось найти квартиру.",
+						"focus": "à",
+						"distractors": [
+							"de",
+							"pour"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-prepositions-verbs-7",
+						"text": "N'oublie pas d'acheter du pain.",
+						"translation": "Не забудь купить хлеба.",
+						"focus": "d'acheter",
+						"distractors": [
+							"à acheter",
+							"acheter"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-prepositions-verbs-8",
+						"text": "Je me souviens de cette soirée.",
+						"translation": "Я помню тот вечер.",
+						"focus": "de",
+						"distractors": [
+							"à",
+							"sur"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"penser",
+					"content",
+					"prêt",
+					"décider",
+					"réussir",
+					"oublier",
+					"souvenir",
+					"de",
+					"à"
+				]
+			}
+		},
+		{
+			"row": 28,
+			"label": "Регистр: устный и письменный французский",
+			"lesson": {
+				"id": "b1-register",
+				"level": "b1",
+				"title": "Регистр: on вместо nous, выпадение ne, tu и vous, ça и cela",
+				"summary": "Устный французский отличается от письменного несколькими регулярными чертами: on заменяет nous (on va), ne выпадает (je sais pas), ça заменяет cela, а вопросы задаются интонацией, а не инверсией. Tu и vous отражают отношения. Знайте оба регистра и не смешивайте их.",
+				"pattern": [
+					"речь: on va, je sais pas, ça, Tu viens ?",
+					"письмо / тщательная речь: nous allons, je ne sais pas, cela, Venez-vous ?",
+					"tu (семья, друзья, дети) · vous (незнакомые, работа, вежливость, мн. ч.)"
+				],
+				"body": [
+					"В разговоре on почти всегда заменяет nous: On va au cinéma ce soir ? On est allés au marché. Глагол стоит в третьем лице единственного числа (on va, on est), но прилагательные и причастия обычно согласуются с реальными людьми (on est allés, on est contentes). На письме ожидается nous, хотя в неофициальной переписке on вполне уместно. Ne в отрицании в речи очень часто выпадает: je sais pas, c'est pas grave, il y a pas de problème, а нередко и ещё короче: j'sais pas /ʃepa/ и y a pas. Это нормально и не является жаргоном, но на письме и в официальной речи ne обязательно: Je ne sais pas où il habite.",
+					"Ça — устная форма cela (и ceci): Ça me paraît difficile в речи, Cela me paraît difficile на письме. С вопросами то же разделение. В обиходной речи используют интонацию (Tu viens avec nous ?), как и в русском, где вопрос часто выражается только голосом, или est-ce que (Est-ce que tu viens ?), а инверсия (Viens-tu ? Avez-vous réservé une table ?) звучит письменно или официально; с il и elle после гласной вставляется -t-: A-t-il compris ? Parle-t-elle anglais ? В речи ударные местоимения сочетаются с on: Nous, on préfère rester ici.",
+					"Tu и vous — вопрос отношений, а не только грамматики, и здесь можно опираться на русские «ты» и «вы»: распределение очень похоже. Tu говорят родным, друзьям, детям и обычно ровесникам в неформальной обстановке; vous — незнакомым, на работе (пока вам не предложат перейти на tu), пожилым людям и в магазинах. Vous — это также всегда множественное число. Будьте последовательны: с vous говорите s'il vous plaît, с tu — s'il te plaît. Переход с vous на tu часто предлагают прямо, как русское «давай на ты?»: On se tutoie ?"
+				],
+				"examples": [
+					{
+						"id": "b1-register-1",
+						"text": "On va au cinéma ce soir ?",
+						"translation": "Сходим сегодня вечером в кино?",
+						"focus": "va",
+						"distractors": [
+							"allons",
+							"vont"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-register-2",
+						"text": "On est allés au marché ce matin.",
+						"translation": "Мы сегодня утром ходили на рынок.",
+						"focus": "est",
+						"distractors": [
+							"sommes",
+							"a"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-register-3",
+						"text": "Je ne sais pas où il habite.",
+						"translation": "Я не знаю, где он живёт.",
+						"focus": "ne",
+						"distractors": [
+							"pas",
+							"non"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-register-4",
+						"text": "Vous pouvez m'aider, s'il vous plaît ?",
+						"translation": "Вы не могли бы мне помочь, пожалуйста?",
+						"focus": "s'il vous plaît",
+						"distractors": [
+							"s'il te plaît",
+							"s'il vous plaisez"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-register-5",
+						"text": "Cela me paraît difficile.",
+						"translation": "Это кажется мне трудным.",
+						"focus": "Cela",
+						"distractors": [
+							"Celle",
+							"Ce"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-register-6",
+						"text": "Avez-vous réservé une table ?",
+						"translation": "Вы забронировали столик?",
+						"focus": "Avez-vous",
+						"distractors": [
+							"Avez-tu",
+							"Vous-avez"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-register-7",
+						"text": "A-t-il compris ?",
+						"translation": "Он понял?",
+						"focus": "A-t-il",
+						"distractors": [
+							"A-il",
+							"Il a-t-il"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-register-8",
+						"text": "Nous, on préfère rester ici.",
+						"translation": "Мы лучше останемся здесь.",
+						"focus": "on",
+						"distractors": [
+							"nous",
+							"ils"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"on",
+					"nous",
+					"ne",
+					"ça",
+					"cela",
+					"tu",
+					"vous",
+					"tutoyer",
+					"vouvoyer"
+				]
+			}
+		}
+	]
+}

@@ -1,0 +1,1754 @@
+{
+	"level": {
+		"id": "sounds"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "Пять гласных",
+			"lesson": {
+				"id": "sounds-vowels",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Пять гласных: /a e i o u/",
+				"summary": "В испанском пять гласных, и каждая всегда сохраняет своё звучание: краткое, ясное и чистое — под ударением и без него. Все они звучат полностью в casa, mesa, piso, todo и luna и в каждом слоге слова chocolate.",
+				"pattern": [
+					"a /a/: casa; e /e/: mesa; i /i/: piso; o /o/: todo; u /u/: luna",
+					"каждая гласная краткая и чистая, без скольжения; согласный перед e, i не смягчается: mesa, piso",
+					"безударные гласные звучат полностью, без «аканья»: chocolate, Barcelona, noche"
+				],
+				"body": [
+					"В испанском всего пять гласных звуков, и каждой гласной букве соответствует один из них. Чтения в этом приложении передают произношение Мадрида в МФА между косыми чертами, а знак ˈ стоит перед ударным слогом. /a/ — открытое а, как русское ударное а в слове «сад»: casa (дом) /ˈkasa/. /e/ похоже на русское э в слове «это», но немного более закрытое: mesa (стол) /ˈmesa/. /i/ — как русское и в слове «мир»: piso (квартира) /ˈpiso/. /o/ похоже на русское ударное о в слове «дом», но без призвука у в начале и с менее округлёнными губами: todo (всё) /ˈtoðo/ (/ð/ — это мягкое d из урока о b, v и d). /u/ — как русское у, но губы вытянуты меньше: luna (луна) /ˈluna/. Вот и вся система: ни долгих и кратких пар, ни гласных, которые меняются, когда смещается ударение.",
+					"Русскоговорящим нужно отучиться от двух привычек. Первая — ослабление безударных гласных. По-русски «молоко» звучит как «малако», а «весна» — почти как «висна»; в испанском так не бывает никогда. Chocolate — это /t͡ʃokoˈlate/ с четырьмя полными гласными, а не «чакалате», а в Barcelona /baɾθeˈlona/ безударные a, e и a звучат так же ясно, как ударное o. Каждый слог занимает примерно одинаковое время, отсюда ровный, быстрый ритм испанской речи. Вторая привычка — смягчение согласного перед e и i. По-русски в словах «мел» и «пила» согласный мягкий, а в испанском он перед e и i остаётся твёрдым: mesa звучит скорее как «мэса», чем как «меса» с мягким м, и e не начинается с призвука й.",
+					"Испанская гласная остаётся краткой и под ударением: piso — не «пииисо». Губы при o и u округляются лишь немного. Конечная гласная — тоже полный звук: noche (ночь) /ˈnot͡ʃe/ и nombre (имя) /ˈnombɾe/ заканчиваются ясным /e/, а todo — ясным /o/, а не «тода».",
+					"Одно правило действует для всех: каждая написанная гласная произносится, в том числе в конце слова. Немых гласных в испанском нет. Nube (облако) — два слога, nu-be, и calle (улица) — тоже два. Если слово кажется длинным, произнесите каждую гласную, быстро и ясно, — и оно прозвучит правильно."
+				],
+				"examples": [
+					{
+						"id": "sounds-vowels-1",
+						"text": "la mesa",
+						"reading": "/la ˈmesa/",
+						"translation": "стол",
+						"focus": "mesa",
+						"distractors": [
+							"meisa",
+							"meesa"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-2",
+						"text": "el piso",
+						"reading": "/el ˈpiso/",
+						"translation": "квартира",
+						"focus": "piso",
+						"distractors": [
+							"piiso",
+							"pisu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-3",
+						"text": "todo bien",
+						"reading": "/ˈtoðo βjen/",
+						"translation": "всё хорошо",
+						"focus": "todo",
+						"distractors": [
+							"toudo",
+							"todu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-4",
+						"text": "la luna",
+						"reading": "/la ˈluna/",
+						"translation": "луна",
+						"focus": "luna",
+						"distractors": [
+							"loona",
+							"lunah"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-5",
+						"text": "el chocolate",
+						"reading": "/el t͡ʃokoˈlate/",
+						"translation": "шоколад",
+						"focus": "chocolate",
+						"distractors": [
+							"chocolat",
+							"chocolete"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-6",
+						"text": "Barcelona",
+						"reading": "/baɾθeˈlona/",
+						"translation": "Барселона",
+						"focus": "Barcelona",
+						"distractors": [
+							"Barcelone",
+							"Barcilona"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-7",
+						"text": "la noche",
+						"reading": "/la ˈnot͡ʃe/",
+						"translation": "ночь",
+						"focus": "noche",
+						"distractors": [
+							"noch",
+							"nochi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "Ударение и знак ударения",
+			"lesson": {
+				"id": "sounds-stress-accent",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Куда падает ударение и как его обозначают на письме",
+				"summary": "Два простых правила говорят, какой слог испанского слова ударный, а знак ударения (tilde) стоит в каждом слове, которое их нарушает: café, árbol, música, canción. Он же различает короткие слова вроде tú и tu.",
+				"pattern": [
+					"оканчивается на гласную, n или s → ударение на предпоследнем слоге: casa, hablan, libros",
+					"оканчивается на другой согласный → ударение на последнем слоге: hotel, Madrid, hablar",
+					"знак ударения отмечает ударение вопреки этим правилам: café, árbol, música, canción"
+				],
+				"body": [
+					"В каждом испанском слове из двух и более слогов один слог ударный: он звучит чуть громче и длиннее. Какой именно, подсказывает написание. Слово, которое оканчивается на гласную, на n или на s, имеет ударение на предпоследнем слоге: casa (дом) /ˈkasa/, hablan (они говорят) /ˈaβlan/, libros (книги) /ˈliβɾos/. Слово, которое оканчивается на любой другой согласный, имеет ударение на последнем слоге: hotel /oˈtel/, Madrid /maˈðɾið/, hablar (говорить) /aˈβlaɾ/. В чтениях знак ˈ стоит прямо перед ударным слогом.",
+					"Если слово нарушает эти правила, над его ударной гласной ставится знак ударения, tilde (´). Café (кофе) /kaˈfe/ и canción (песня) /kanˈθjon/ оканчиваются на гласную и на n, но ударение у них на конце; árbol (дерево) /ˈaɾβol/ и lápiz (карандаш) /ˈlapiθ/ оканчиваются на другие согласные, но ударение у них на предпоследнем слоге. Слово с ударением на третьем слоге от конца всегда пишется со знаком: música /ˈmusika/, teléfono /teˈlefono/, sábado (суббота) /ˈsaβaðo/. Поскольку правила смотрят на последнюю букву, во множественном числе знак может исчезнуть или появиться: canción, но canciones; joven (молодой), но jóvenes. Благодаря знаку ударения любое слово можно правильно прочитать вслух с первого раза.",
+					"Знак ударения может менять смысл — русскоговорящим это знакомо по парам вроде «за́мок» и «замо́к». El papa (римский папа) /ˈpapa/ — не papá (папа, отец) /paˈpa/; hablo (я говорю) /ˈaβlo/ — не habló (он или она сказал(а)) /aˈβlo/; esta (эта) — не está (находится). В нескольких коротких словах знак различает два одинаково написанных слова: слово со знаком ударное, а без знака — безударное и примыкает к следующему слову. Tú (ты) и tu (твой), él (он) и el (артикль), sí (да) и si (если), más (больше) и mas (но, только в книжном языке): tú tienes, tu coche; sí, quiero, si quieres. По современной орфографии solo (только) и este (этот) пишутся без знака.",
+					"В русском ударение свободное и на письме не обозначается, поэтому русскоговорящие легко пропускают знак и ставят ударение так, как в похожем русском слове. Música совпадает с русским «му́зыка», а вот teléfono часто произносят «телефо́но» по образцу «телефо́н»; правильно /teˈlefono/. Так же Panamá — /panaˈma/, с ударением на конце, хотя по-русски «Пана́ма». Ищите знак ударения, прежде чем произнести слово: он никогда не бывает украшением, и пропустить его на письме — орфографическая ошибка."
+				],
+				"examples": [
+					{
+						"id": "sounds-stress-accent-1",
+						"text": "el café",
+						"reading": "/el kaˈfe/",
+						"translation": "кофе",
+						"focus": "café",
+						"distractors": [
+							"cafe",
+							"cáfe"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-accent-2",
+						"text": "el árbol",
+						"reading": "/el ˈaɾβol/",
+						"translation": "дерево",
+						"focus": "árbol",
+						"distractors": [
+							"arbol",
+							"arból"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-accent-3",
+						"text": "la música",
+						"reading": "/la ˈmusika/",
+						"translation": "музыка",
+						"focus": "música",
+						"distractors": [
+							"musica",
+							"musíca"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-accent-4",
+						"text": "la canción",
+						"reading": "/la kanˈθjon/",
+						"translation": "песня",
+						"focus": "canción",
+						"distractors": [
+							"cancion",
+							"cánción"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-accent-5",
+						"text": "el teléfono",
+						"reading": "/el teˈlefono/",
+						"translation": "телефон",
+						"focus": "teléfono",
+						"distractors": [
+							"telefono",
+							"télefono"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-accent-6",
+						"text": "Mi papá trabaja mucho.",
+						"reading": "/mi paˈpa tɾaˈβaxa ˈmut͡ʃo/",
+						"translation": "Мой папа много работает.",
+						"focus": "papá",
+						"distractors": [
+							"papa",
+							"pápa"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-accent-7",
+						"text": "Ella habló con Ana.",
+						"reading": "/ˈeʝa aˈβlo kon ˈana/",
+						"translation": "Она поговорила с Аной.",
+						"focus": "habló",
+						"distractors": [
+							"hablo",
+							"háblo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-accent-8",
+						"text": "¿Tú tienes coche?",
+						"reading": "/tu ˈtjenes ˈkot͡ʃe/",
+						"translation": "У тебя есть машина?",
+						"focus": "Tú",
+						"distractors": [
+							"Tu",
+							"Te"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "b и v, d: один звук, мягкий между гласными",
+			"lesson": {
+				"id": "sounds-b-v-d",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "b и v, а также d: твёрдые после паузы, мягкие между гласными",
+				"summary": "В Испании b и v — один и тот же звук. После паузы и после m и n это полное б, а между гласными — мягкий звук, при котором губы почти смыкаются. Буква d ведёт себя так же, а в конце слова, как в Madrid, она слабая или совсем не слышна.",
+				"pattern": [
+					"b и v → /b/ после паузы и после m, n: vino, ambos, un vaso; мягкое /β/ в других случаях: la vaca, uva, el vino",
+					"d → /d/ после паузы, n или l: donde, falda, el dedo; мягкое /ð/ в других случаях: cada, nada, todo",
+					"конечное d → очень слабое, в Мадриде часто не слышно: Madrid, usted, verdad"
+				],
+				"body": [
+					"В испанском один звук пишется двумя буквами: b и v звучат совершенно одинаково. Baca (багажник на крыше машины) и vaca (корова) произносятся одинаково, и какую букву пишет слово, приходится запоминать слово за словом. У этого звука два варианта. После паузы и после m или n это полное б с сомкнутыми губами, как русское б: vino (вино) /ˈbino/, ambos (оба) /ˈambos/, un vaso (стакан) /um ˈbaso/ (n перед ним превращается в m). Во всех остальных случаях, и прежде всего между гласными, губы сближаются, но не смыкаются, и воздух продолжает проходить: uva (виноград) /ˈuβa/, Cuba /ˈkuβa/, la vaca /la ˈβaka/, el vino /el ˈβino/. В русском такого звука нет: это нечто среднее между б и в, но без участия зубов, одними губами. В уроках о звуках он записывается /β/.",
+					"Буква d подчиняется той же схеме. После паузы, после n и после l это полное д, которое, как и русское д, произносится кончиком языка у задней стороны верхних зубов, а не у бугорков за ними: donde (где) /ˈdonde/, falda (юбка) /ˈfalda/, el dedo (палец) /el ˈdeðo/. В остальных случаях d мягкое, /ð/: кончик языка лишь слегка касается края верхних зубов, не перекрывая воздух, и слышен лёгкий звонкий шум. В русском такого звука нет; кто знает английский, узнает в нём th в слове this: cada (каждый) /ˈkaða/, nada (ничего) /ˈnaða/, todo /ˈtoðo/. В конце слова d ещё слабее. В Мадриде его часто почти не слышно или нет совсем, а некоторые мадридцы произносят лёгкое /θ/: Madrid /maˈðɾið/, usted (вы, вежливое обращение) /usˈteð/, verdad (правда) /beɾˈðað/. В непринуждённой речи вы услышите и cansao вместо cansado (усталый); понимайте это, но говорите и пишите cansado.",
+					"Русскоговорящие часто читают v как русское в, касаясь верхними зубами нижней губы. В испанском этого звука нет вовсе, поэтому vino начинается так же, как русское слово «бинт». Вторая привычка — делать полную смычку между гласными: uva и cada с русскими б и д звучат тяжело и медленно, почти как «уба» и «када». И не оглушайте конечное d по-русски: Madrid — не «Мадрит», usted — не «устет»; конечное d либо очень слабое и звонкое, либо почти пропадает. Расслабьте губы для /β/ и язык для /ð/."
+				],
+				"examples": [
+					{
+						"id": "sounds-b-v-d-1",
+						"text": "el vino",
+						"reading": "/el ˈβino/",
+						"translation": "вино",
+						"focus": "vino",
+						"distractors": [
+							"bino",
+							"wino"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-b-v-d-2",
+						"text": "un vaso de agua",
+						"reading": "/um ˈbaso ðe ˈaɣwa/",
+						"translation": "стакан воды",
+						"focus": "vaso",
+						"distractors": [
+							"baso",
+							"fasso"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-b-v-d-3",
+						"text": "la uva",
+						"reading": "/la ˈuβa/",
+						"translation": "виноград",
+						"focus": "uva",
+						"distractors": [
+							"uba",
+							"ufa"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-b-v-d-4",
+						"text": "¿Dónde está?",
+						"reading": "/ˈdonde esˈta/",
+						"translation": "Где это?",
+						"focus": "Dónde",
+						"distractors": [
+							"Donde",
+							"Tónde"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-b-v-d-5",
+						"text": "cada día",
+						"reading": "/ˈkaða ˈðia/",
+						"translation": "каждый день",
+						"focus": "cada",
+						"distractors": [
+							"cara",
+							"kada"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-b-v-d-6",
+						"text": "¿Es usted de Madrid?",
+						"reading": "/es usˈteð ðe maˈðɾið/",
+						"translation": "Вы из Мадрида?",
+						"focus": "usted",
+						"distractors": [
+							"ustedd",
+							"ustet"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-b-v-d-7",
+						"text": "el dedo",
+						"reading": "/el ˈdeðo/",
+						"translation": "палец",
+						"focus": "dedo",
+						"distractors": [
+							"dedho",
+							"deddo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-b-v-d-8",
+						"text": "la verdad",
+						"reading": "/la βeɾˈðað/",
+						"translation": "правда",
+						"focus": "verdad",
+						"distractors": [
+							"verdat",
+							"berdad"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "c, z, s и qu: distinción",
+			"lesson": {
+				"id": "sounds-c-z-s",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "c, z, s и qu: испанская distinción",
+				"summary": "В Испании z, а также c перед e или i, произносятся как межзубный звук /θ/ (английское th в think), а s — всегда с. Поэтому casa и caza, coser и cocer — разные слова. Здесь же вы узнаете, как пишется звук /k/ и почему lápiz превращается в lápices.",
+				"pattern": [
+					"z, а также c перед e или i → межзубное /θ/ (th в think): zapato, cine, cerveza, gracias",
+					"s → /s/, никогда не з: casa, mesa, rosa; поэтому casa ≠ caza, coser ≠ cocer",
+					"/k/ → ca, que, qui, co, cu: casa, queso, aquí, cosa, cuna; z → c перед e: lápiz, lápices"
+				],
+				"body": [
+					"В большей части Испании различают звуки, которые непривычны учащимся: z, а также c перед e или i, произносятся как глухой межзубный /θ/. В русском такого звука нет. Кончик языка выдвигается между зубами или прижимается к краю верхних зубов, и воздух проходит с шумом, как при с; кто знает английский, узнает th в слове think. Это не ф, не с и не ц: zapato (ботинок) /θaˈpato/, cine (кино) /ˈθine/, cerveza (пиво) /θeɾˈβeθa/, gracias (спасибо) /ˈɡɾaθjas/. Буква s — это /s/. В центральной и северной Испании её произносят, подняв кончик языка к бугоркам за верхними зубами (апикальное s), поэтому на слух она немного отдаёт в ш; не преувеличивайте это до настоящего ш. Русское с образуется ближе к зубам, но и с ним вас поймут. Поскольку /θ/ и /s/ — разные звуки, casa (дом) /ˈkasa/ и caza (охота) /ˈkaθa/ — разные слова, как и coser (шить) /koˈseɾ/ и cocer (варить) /koˈθeɾ/.",
+					"Это различение называется distinción. В большей части Андалусии, на Канарских островах и во всей Латинской Америке распространён seseo: z и c перед e или i произносятся как /s/, и casa и caza звучат одинаково. Seseo — совершенно правильный испанский, но в этом приложении образцом служит distinción центральной Испании. Не путайте звуки в обратную сторону: s, произнесённое как /θ/, за пределами нескольких районов Андалусии звучит как шепелявость.",
+					"Звук /k/ пишется буквой c перед a, o и u и сочетанием qu перед e и i, где u не произносится: casa, cosa (вещь), cuna (колыбель), queso (сыр) /ˈkeso/, aquí (здесь) /aˈki/; буква k встречается лишь в немногих заимствованиях, например kilo. Звук /θ/ пишется буквой z перед a, o и u и буквой c перед e и i: zapato, azúcar (сахар), cena (ужин), cine. Поэтому, когда к слову на z прибавляется -es, z меняется на c: lápiz (карандаш), lápices; vez (раз), veces; luz (свет), luces.",
+					"Русскоговорящие обычно читают латинскую z как з, и тогда zapato превращается в «запато», а cerveza — в «сербеза». Букву c перед e и i не читайте как ц (cine — не «цине»), а /θ/ не заменяйте на ф или с. Испанское s перед гласной всегда глухое: casa — «каса», а не «каза», и rosa (роза) — «роса», а не «роза», как по-русски. Оставьте /θ/ для z, ce и ci, а чёткое глухое /s/ — для s."
+				],
+				"examples": [
+					{
+						"id": "sounds-c-z-s-1",
+						"text": "el zapato",
+						"reading": "/el θaˈpato/",
+						"translation": "ботинок",
+						"focus": "zapato",
+						"distractors": [
+							"sapato",
+							"tsapato"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-z-s-2",
+						"text": "el cine",
+						"reading": "/el ˈθine/",
+						"translation": "кино",
+						"focus": "cine",
+						"distractors": [
+							"sine",
+							"zine"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-z-s-3",
+						"text": "una cerveza",
+						"reading": "/ˈuna θeɾˈβeθa/",
+						"translation": "пиво",
+						"focus": "cerveza",
+						"distractors": [
+							"serveza",
+							"cervesa"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-z-s-4",
+						"text": "Muchas gracias.",
+						"reading": "/ˈmut͡ʃas ˈɣɾaθjas/",
+						"translation": "Большое спасибо.",
+						"focus": "gracias",
+						"distractors": [
+							"grasias",
+							"grazias"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-z-s-5",
+						"text": "Vivo en una casa.",
+						"reading": "/ˈbiβo en ˈuna ˈkasa/",
+						"translation": "Я живу в доме.",
+						"focus": "casa",
+						"distractors": [
+							"caza",
+							"cassa"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-z-s-6",
+						"text": "Tengo que coser un botón.",
+						"reading": "/ˈtenɡo ke koˈseɾ um boˈton/",
+						"translation": "Мне нужно пришить пуговицу.",
+						"focus": "coser",
+						"distractors": [
+							"cocer",
+							"cozer"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-z-s-7",
+						"text": "el queso",
+						"reading": "/el ˈkeso/",
+						"translation": "сыр",
+						"focus": "queso",
+						"distractors": [
+							"keso",
+							"cueso"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-z-s-8",
+						"text": "dos lápices",
+						"reading": "/dos ˈlapiθes/",
+						"translation": "два карандаша",
+						"focus": "lápices",
+						"distractors": [
+							"lápizes",
+							"lapices"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "g, j, gu и gü",
+			"lesson": {
+				"id": "sounds-g-j",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "g и j: jota, мягкое g, gu и gü",
+				"summary": "Буква j, а также g перед e или i, — это jota: сильный звук из глубины рта, близкий к русскому х, но ещё глубже и шумнее. В остальных случаях g — это г, твёрдое после паузы или n и мягкое между гласными. Написания gue, gui и güe, güi показывают, произносится ли u.",
+				"pattern": [
+					"j, а также g перед e или i → /x/ (сильное твёрдое х): jamón, joven, gente, página",
+					"g + a, o, u или согласный → /ɡ/ после паузы или n: gato, tengo; мягкое /ɣ/ в других случаях: agua, lago",
+					"gue, gui: u не произносится (guerra, guitarra); güe, güi: u произносится (pingüino, vergüenza)"
+				],
+				"body": [
+					"Буква j, а также g перед e или i, обозначают jota, в записи /x/: jamón (хамон) /xaˈmon/, joven (молодой) /ˈxoβen/, gente (люди) /ˈxente/, página (страница) /ˈpaxina/. Это близкий родственник русского х, и здесь можно опереться на свой язык. Но в Испании jota образуется ещё глубже, у самого заднего края нёба, с отчётливым, почти хриплым шумом, — сильнее, чем обычное русское х. На Канарах, в части Андалусии и в большей части Латинской Америки этот звук мягче, ближе к простому выдоху, но приложение следует сильной jota центральной Испании. Перед a, o и u этот звук пишется только буквой j (jamón, joven, jugar); перед e и i используются обе буквы, и их приходится запоминать слово за словом: jefe (начальник), но gente; jirafa (жираф), но girar (поворачивать).",
+					"Перед a, o, u и перед согласным g — это г. После паузы и после n это твёрдое /ɡ/, как русское г: gato (кот) /ˈɡato/, tengo (у меня есть) /ˈtenɡo/ (n перед ним произносится задней частью языка, там же, где г; в чтениях оно пишется n). Во всех остальных случаях, и прежде всего между гласными, задняя часть языка лишь приближается к нёбу, не смыкаясь с ним, и получается мягкое /ɣ/: agua (вода) /ˈaɣwa/, lago (озеро) /ˈlaɣo/, algo (что-то) /ˈalɣo/, el gato /el ˈɣato/. В литературном русском такого звука нет, но он знаком по южнорусскому и украинскому г и по междометию «ага»: это звонкая пара к х.",
+					"Чтобы записать твёрдое г перед e или i, испанский ставит после g немое u: guerra (война) /ˈɡera/, guitarra (гитара) /ɡiˈtara/, Miguel. Если u нужно произнести, над ней ставят две точки, diéresis: pingüino (пингвин) /pinˈɡwino/, vergüenza (стыд, неловкость) /beɾˈɣwenθa/. Итак, gui — это /ɡi/, а güi — /ɡwi/.",
+					"Русскоговорящие часто читают g перед e и i как г: gente превращается в «генте», página — в «пагина». Помните: ge и gi — это та же jota, что и в jamón. Второй риск — смягчение: русское х перед e и i становится мягким, как в слове «хитрый», а испанская jota в gente и página остаётся такой же твёрдой и глубокой, как в jamón. Не делайте и полное г между гласными: agua с твёрдым г звучит натянуто, расслабьте язык для /ɣ/. И не читайте gu перед e и i как «гу»: guitarra начинается как русское слово «гитара», а не «гуитара»."
+				],
+				"examples": [
+					{
+						"id": "sounds-g-j-1",
+						"text": "el jamón",
+						"reading": "/el xaˈmon/",
+						"translation": "хамон",
+						"focus": "jamón",
+						"distractors": [
+							"hamón",
+							"yamón"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-g-j-2",
+						"text": "la gente",
+						"reading": "/la ˈxente/",
+						"translation": "люди",
+						"focus": "gente",
+						"distractors": [
+							"jente",
+							"guente"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-g-j-3",
+						"text": "la página",
+						"reading": "/la ˈpaxina/",
+						"translation": "страница",
+						"focus": "página",
+						"distractors": [
+							"pájina",
+							"páguina"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-g-j-4",
+						"text": "el agua",
+						"reading": "/el ˈaɣwa/",
+						"translation": "вода",
+						"focus": "agua",
+						"distractors": [
+							"agwa",
+							"ahua"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-g-j-5",
+						"text": "Tengo un gato.",
+						"reading": "/ˈtenɡo un ˈɡato/",
+						"translation": "У меня есть кот.",
+						"focus": "gato",
+						"distractors": [
+							"gatto",
+							"jato"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-g-j-6",
+						"text": "la guitarra",
+						"reading": "/la ɣiˈtara/",
+						"translation": "гитара",
+						"focus": "guitarra",
+						"distractors": [
+							"gitarra",
+							"güitarra"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-g-j-7",
+						"text": "el pingüino",
+						"reading": "/el pinˈɡwino/",
+						"translation": "пингвин",
+						"focus": "pingüino",
+						"distractors": [
+							"pinguino",
+							"pingüíno"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-g-j-8",
+						"text": "la guerra",
+						"reading": "/la ˈɣera/",
+						"translation": "война",
+						"focus": "guerra",
+						"distractors": [
+							"gerra",
+							"güerra"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "ll и y: yeísmo",
+			"lesson": {
+				"id": "sounds-ll-y",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "ll и y: один звук (yeísmo)",
+				"summary": "В большей части Испании ll и y сегодня звучат одинаково — как русское й, но с чуть более заметным шумом: calle, llamar, yo, playa. Отдельное слово y («и») — это гласная i (tú y yo), а в конце слова y — краткое й, которым заканчивается дифтонг: hoy, muy.",
+				"pattern": [
+					"ll, а также y перед гласной → один звук /ʝ/ (yeísmo): calle, llamar, yo, playa",
+					"после n или l и при выделении голосом /ʝ/ может звучать почти как дж: cónyuge, el yate, ¡yo!",
+					"y в значении «и» → гласная /i/: tú y yo; y в конце слова → краткое /j/ (й): hoy, rey, muy"
+				],
+				"body": [
+					"Большинство говорящих в Испании сегодня произносят ll и y перед гласной одинаково. Это называется yeísmo, а в чтениях этот звук пишется /ʝ/: calle (улица) /ˈkaʝe/, llamar (звать, звонить) /ʝaˈmaɾ/, me llamo (меня зовут) /me ˈʝamo/, yo (я) /ʝo/, playa (пляж) /ˈplaʝa/. Он похож на русское й в начале слов «я» и «ёлка», но средняя часть языка прижимается к нёбу плотнее, и слышен лёгкий шум. Поскольку обе буквы звучат одинаково, pollo (курица) и poyo (каменная скамья) произносятся одинаково, и написание приходится запоминать слово за словом.",
+					"Между гласными звук мягкий. После n или l, а также когда слово выделяют голосом, он становится сильнее и может звучать почти как дж в слове «джем»: cónyuge (супруг, супруга) /ˈkonʝuxe/, el yate (яхта) /el ˈʝate/, выразительное ¡Yo! В чтениях всюду пишется /ʝ/. В Аргентине и Уругвае эти буквы звучат как ш или ж, так что llamo звучит как «шамо»; это латиноамериканское произношение, и образцом здесь оно не служит. Старый звук ll, /ʎ/, похожий на мягкое русское ль в слове «льёт», ещё сохраняется у части говорящих в сельских районах севера Испании и в некоторых областях Южной Америки, но приложение использует yeísmo.",
+					"Слово y («и») — просто гласная /i/, как и русское «и»: tú y yo (ты и я) /tu i ʝo/. В конце слова y тоже гласная: это краткое i, которым кончается дифтонг, как русское й в словах «мой» и «чай»; в чтениях оно пишется /j/: hoy (сегодня) /oj/ — почти как русское «ой», rey (король) /rej/, muy (очень) /muj/, estoy (я нахожусь) /esˈtoj/.",
+					"Русскоговорящим этот звук даётся легко: русское й близко к нему, нужно лишь чуть плотнее прижать язык к нёбу. Главная ловушка — написание. Не читайте ll как ль или как л с й: calle звучит примерно как «кайе», а не «калле» и не «калье», в нём нет никакого л. Особенно коварна paella: по-русски говорят «паэлья», но по-испански это /paˈeʝa/, без л."
+				],
+				"examples": [
+					{
+						"id": "sounds-ll-y-1",
+						"text": "la calle",
+						"reading": "/la ˈkaʝe/",
+						"translation": "улица",
+						"focus": "calle",
+						"distractors": [
+							"caye",
+							"calye"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ll-y-2",
+						"text": "Me llamo Ana.",
+						"reading": "/me ˈʝamo ˈana/",
+						"translation": "Меня зовут Ана.",
+						"focus": "llamo",
+						"distractors": [
+							"yamo",
+							"lamo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ll-y-3",
+						"text": "la playa",
+						"reading": "/la ˈplaʝa/",
+						"translation": "пляж",
+						"focus": "playa",
+						"distractors": [
+							"plaia",
+							"plalla"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ll-y-4",
+						"text": "Yo soy de Madrid.",
+						"reading": "/ʝo soj ðe maˈðɾið/",
+						"translation": "Я из Мадрида.",
+						"focus": "Yo",
+						"distractors": [
+							"Llo",
+							"Io"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ll-y-5",
+						"text": "café y té",
+						"reading": "/kaˈfe i te/",
+						"translation": "кофе и чай",
+						"focus": "y",
+						"distractors": [
+							"i",
+							"e"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ll-y-6",
+						"text": "muy bien",
+						"reading": "/muj βjen/",
+						"translation": "очень хорошо",
+						"focus": "muy",
+						"distractors": [
+							"mui",
+							"muí"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ll-y-7",
+						"text": "el rey",
+						"reading": "/el rej/",
+						"translation": "король",
+						"focus": "rey",
+						"distractors": [
+							"rei",
+							"rell"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ll-y-8",
+						"text": "la paella",
+						"reading": "/la paˈeʝa/",
+						"translation": "паэлья",
+						"focus": "paella",
+						"distractors": [
+							"paela",
+							"paeya"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "r и rr: одноударное и раскатистое",
+			"lesson": {
+				"id": "sounds-r-rr",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "r и rr: одноударное r и раскатистое rr",
+				"summary": "В испанском два звука r: одно быстрое касание, как в pero и caro, и раскатистое многоударное r, как в perro, carro и rosa. Разница меняет слово, поэтому pero (но) и perro (собака) не должны звучать одинаково.",
+				"pattern": [
+					"одно r между гласными, после согласного в том же слоге или в конце → одноударное /ɾ/: pero, caro, tres, hablar",
+					"rr, а также r в начале слова или после n, l, s → раскатистое /r/: perro, rosa, Enrique, alrededor",
+					"pero ≠ perro, caro ≠ carro, coro ≠ corro: одноударное или раскатистое r меняет слово"
+				],
+				"body": [
+					"Одноударное r, в записи /ɾ/, — одно очень быстрое касание кончиком языка бугорков сразу за верхними зубами. Русское р между гласными, как в словах «пора» и «гора», часто так и звучит, одним ударом, и на это можно опереться. Одно r между гласными, после согласного в том же слоге (tres, otro, libro) и в конце слова — одноударное: pero (но) /ˈpeɾo/, caro (дорогой) /ˈkaɾo/, tres (три) /tɾes/, hablar (говорить) /aˈβlaɾ/. Конечное r произносится всегда.",
+					"Раскатистое r, в записи /r/, — кончик языка дрожит у бугорков за зубами два, три раза или больше, заметно дольше и энергичнее, чем обычное русское р. Между гласными оно пишется rr: perro (собака) /ˈpero/, carro (тележка) /ˈkaro/. Одно r в начале слова или после n, l или s тоже раскатистое: rosa (роза) /ˈrosa/, la rosa /la ˈrosa/, Enrique /enˈrike/, alrededor (вокруг) /alreðeˈðoɾ/, Israel /israˈel/. Двойное rr никогда не пишется после согласного или в начале слова.",
+					"Поскольку два звука различают слова, стоит потренироваться на парах: pero (но) и perro (собака), caro (дорогой) и carro (тележка; машина в Испании — el coche), coro (хор) и corro (круг людей). Скажите Es caro, pero me gusta (Дорого, но мне нравится) с двумя быстрыми касаниями, а El perro come (Собака ест) — с долгим раскатом.",
+					"Для русскоговорящих r — один из самых лёгких испанских звуков: русское р образуется там же, кончиком языка, и раскат вам знаком. Риски другие. Первый — произносить все r одинаково, средней длины, и тогда pero и perro сливаются: держите /ɾ/ предельно коротким, одним касанием, а /r/ — заметно длинным. Второй — смягчение: перед e и i русское р становится мягким, как в слове «река», а испанское остаётся твёрдым, поэтому pero звучит скорее как «пэро», чем как русское «перо». Не проглатывайте конечное r: без него hablar звучит как habla (он или она говорит). Тем, кто картавит и произносит р задней частью языка, нужно знать, что такое r звучит по-испански чуждо и может быть принято за jota: rojo (красный) тогда звучит почти как «хохо». Чтобы найти раскат, начните с tr или dr, как в tres, и растяните его. Пока раскат не получается, сильное одноударное r лучше горлового."
+				],
+				"examples": [
+					{
+						"id": "sounds-r-rr-1",
+						"text": "Es caro, pero me gusta.",
+						"reading": "/es ˈkaɾo ˈpeɾo me ˈɣusta/",
+						"translation": "Дорого, но мне нравится.",
+						"focus": "pero",
+						"distractors": [
+							"perro",
+							"pelo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-r-rr-2",
+						"text": "El perro come.",
+						"reading": "/el ˈpero ˈkome/",
+						"translation": "Собака ест.",
+						"focus": "perro",
+						"distractors": [
+							"pero",
+							"perru"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-r-rr-3",
+						"text": "tres",
+						"reading": "/tɾes/",
+						"translation": "три",
+						"focus": "tres",
+						"distractors": [
+							"tress",
+							"trez"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-r-rr-4",
+						"text": "la rosa",
+						"reading": "/la ˈrosa/",
+						"translation": "роза",
+						"focus": "rosa",
+						"distractors": [
+							"rrosa",
+							"hrosa"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-r-rr-5",
+						"text": "Enrique",
+						"reading": "/enˈrike/",
+						"translation": "Энрике (мужское имя)",
+						"focus": "Enrique",
+						"distractors": [
+							"Enrrique",
+							"Enrike"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-r-rr-6",
+						"text": "Quiero hablar.",
+						"reading": "/ˈkjeɾo aˈβlaɾ/",
+						"translation": "Я хочу поговорить.",
+						"focus": "hablar",
+						"distractors": [
+							"habla",
+							"hablarr"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-r-rr-7",
+						"text": "Este coche es muy caro.",
+						"reading": "/ˈeste ˈkot͡ʃe es muj ˈkaɾo/",
+						"translation": "Эта машина очень дорогая.",
+						"focus": "caro",
+						"distractors": [
+							"carro",
+							"karo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "ch, ñ, h и x",
+			"lesson": {
+				"id": "sounds-ch-n-h",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "ch, ñ, h и x",
+				"summary": "ch — всегда один звук, близкий к русскому ч, ñ — один звук, похожий на русское нь, а h никогда не произносится. Буква x обычно читается /ks/, перед согласным часто просто /s/, а в México — как jota.",
+				"pattern": [
+					"ch → /t͡ʃ/ (близко к ч): chico, coche, mucho; ñ → /ɲ/ (близко к нь): año, España, mañana",
+					"h всегда немая: hola, hay, ahora, zanahoria (значима только в ch; заимствованное hámster — с jota)",
+					"x → /ks/ между гласными: taxi, examen; перед согласным часто /s/: extranjero; /x/ в México"
+				],
+				"body": [
+					"Сочетание ch — один звук, /t͡ʃ/: chico (мальчик) /ˈt͡ʃiko/, coche (машина) /ˈkot͡ʃe/, mucho (много) /ˈmut͡ʃo/. Он очень похож на русское ч, только немного твёрже: русское ч всегда мягкое, испанское звучит чуть грубее. Это никогда не ш и не х. Буква ñ — тоже один звук, /ɲ/: средняя часть языка прижимается к нёбу, почти как в русском нь в словах «няня» и «осень», одним коротким движением, а не н с долгим й после него: año (год) /ˈaɲo/, España /esˈpaɲa/, mañana (завтра; утро) /maˈɲana/. Не теряйте значок над n: без него año превращается в совсем другое слово, которое вы вряд ли хотите произнести.",
+					"Буква h никогда не произносится: hola (привет) /ˈola/, hay (есть, имеется) /aj/, ahora (сейчас) /aˈoɾa/, zanahoria (морковь) /θanaˈoɾja/, hablar /aˈβlaɾ/. Она значима только в составе ch, а несколько заимствований, например hámster, произносятся с jota. Поскольку h немая, hola и ola (волна) звучат одинаково, так же как hay и ay (ой).",
+					"Буква x между гласными читается /ks/: taxi /ˈtaksi/, examen (экзамен) /ekˈsamen/. Перед согласным большинство людей в Испании в обычной речи произносят просто /s/: extranjero (иностранный; заграница) /estɾanˈxeɾo/, explicar (объяснять) /espliˈkaɾ/; в тщательной речи сохраняют /ks/, и оба варианта правильны. В México, Texas, Oaxaca и некоторых старых названиях x — старое написание звука jota: México /ˈmexiko/, mexicano.",
+					"Русскоговорящие часто произносят h как х или г, по привычке к заимствованиям вроде «хобби» или «Гамбург»: hola превращается в «хола», hablar — в «хаблар», hoy (сегодня) — в «хой». В испанском такие слова начинаются прямо с гласной: hola — «ола». Звук х по-испански пишется j или g, но никогда h. Второй риск — читать ñ как простое н, и тогда España превращается в «Эспана», а año — в то самое другое слово."
+				],
+				"examples": [
+					{
+						"id": "sounds-ch-n-h-1",
+						"text": "el coche",
+						"reading": "/el ˈkot͡ʃe/",
+						"translation": "машина",
+						"focus": "coche",
+						"distractors": [
+							"coce",
+							"cotche"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ch-n-h-2",
+						"text": "el año",
+						"reading": "/el ˈaɲo/",
+						"translation": "год",
+						"focus": "año",
+						"distractors": [
+							"anio",
+							"anyo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ch-n-h-3",
+						"text": "España",
+						"reading": "/esˈpaɲa/",
+						"translation": "Испания",
+						"focus": "España",
+						"distractors": [
+							"Espana",
+							"Españia"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ch-n-h-4",
+						"text": "Hola, ¿qué tal?",
+						"reading": "/ˈola ke tal/",
+						"translation": "Привет, как дела?",
+						"focus": "Hola",
+						"distractors": [
+							"Ola",
+							"Jola"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ch-n-h-5",
+						"text": "Ahora no.",
+						"reading": "/aˈoɾa no/",
+						"translation": "Не сейчас.",
+						"focus": "Ahora",
+						"distractors": [
+							"Aora",
+							"Ajora"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ch-n-h-6",
+						"text": "el taxi",
+						"reading": "/el ˈtaksi/",
+						"translation": "такси",
+						"focus": "taxi",
+						"distractors": [
+							"tasi",
+							"taksi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ch-n-h-7",
+						"text": "Vivo en el extranjero.",
+						"reading": "/ˈbiβo en el estɾanˈxeɾo/",
+						"translation": "Я живу за границей.",
+						"focus": "extranjero",
+						"distractors": [
+							"estranjero",
+							"extrangero"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ch-n-h-8",
+						"text": "México",
+						"reading": "/ˈmexiko/",
+						"translation": "Мексика",
+						"focus": "México",
+						"distractors": [
+							"Mexico",
+							"Méksico"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "Дифтонги и зияние",
+			"lesson": {
+				"id": "sounds-diphthongs",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Дифтонги и зияние: один слог или два",
+				"summary": "Слабые гласные i и u сливаются с сильной гласной в один слог, как в bueno, tiene и aire. Две сильные гласные остаются в разных слогах, как в leer, а знак ударения над i или u тоже разделяет пару: día, país, Raúl.",
+				"pattern": [
+					"i или u рядом с a, e, o, а также i и u вместе → один слог: bueno, tiene, aire, ciudad, hoy",
+					"две сильные гласные (a, e, o) → два слога: le-er, ma-es-tro, pa-se-o",
+					"знак ударения над i или u разделяет пару: dí-a, pa-ís, rí-o, ba-úl; Ra-úl, но cau-sa"
+				],
+				"body": [
+					"В испанском три сильные гласные, a, e и o, и две слабые, i и u. Когда слабая гласная стоит рядом с сильной или i и u стоят вместе, они сливаются в один слог — дифтонг. Слабая гласная превращается в короткий призвук, который в чтениях пишется /j/ (как русское й) и /w/ (очень краткое неслоговое у, губы сразу переходят к следующей гласной): bueno (хороший) /ˈbweno/, tiene (у него, у неё есть) /ˈtjene/, aire (воздух) /ˈajɾe/, ciudad (город) /θjuˈðað/, causa (причина) /ˈkawsa/, seis (шесть) /sejs/, euro /ˈewɾo/, hoy (сегодня) /oj/. Для правил ударения дифтонг считается одним слогом: в bueno два слога, bue-no. В некоторых глагольных формах в один слог входят даже три гласные, например estudiáis (вы учитесь, при обращении к нескольким людям на «ты») /estuˈðjajs/.",
+					"Внутри слова, в тщательной речи, две сильные гласные не сливаются: каждая образует свой слог и звучит полностью (в быстрой речи и на стыке слов они могут слиться, как показывает урок о слиянии слов). Leer (читать) — le-er /leˈeɾ/, maestro (учитель) — ma-es-tro /maˈestɾo/, paseo (прогулка) — pa-se-o /paˈseo/, teatro (театр) — te-a-tro.",
+					"Знак ударения над слабой гласной разрушает дифтонг: i или u становится полной ударной гласной в отдельном слоге. Día (день) — dí-a /ˈdia/, país (страна) — pa-ís /paˈis/, río (река) /ˈrio/, frío (холодный; холод) /ˈfɾio/, baúl (сундук) /baˈul/, tenía (у меня было; у него было) — te-ní-a /teˈnia/. Этот знак пишется даже там, где обычные правила его не требуют, потому что он показывает, что гласные разделены. Сравните Raúl, два слога с ударением на u /raˈul/, и causa, где au — один слог /ˈkawsa/.",
+					"Русскоговорящие нередко растягивают ue на два слога, и bueno звучит как «бу-э-но», или, наоборот, сжимают его в «боно»; на самом деле это один быстрый переход, /ˈbweno/. Особая ловушка — eu: русское слово «евро» подсказывает «евро», но испанское euro — это /ˈewɾo/, ясное e и краткое u, примерно «эуро». Так же seis начинается с чистого e, «сэйс», а aire звучит как «айре». В ie согласный перед дифтонгом не превращайте в русский мягкий: tiene — это т и краткое й, а не «тене». И наоборот, при зиянии не вставляйте й между гласными: día — /ˈdia/, а не «дийа», а país — два слога, pa-ís, как в русском слове «поэт»."
+				],
+				"examples": [
+					{
+						"id": "sounds-diphthongs-1",
+						"text": "muy bueno",
+						"reading": "/muj ˈβweno/",
+						"translation": "очень хороший",
+						"focus": "bueno",
+						"distractors": [
+							"bweno",
+							"buweno"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-diphthongs-2",
+						"text": "Tiene seis años.",
+						"reading": "/ˈtjene sejs ˈaɲos/",
+						"translation": "Ему шесть лет.",
+						"focus": "seis",
+						"distractors": [
+							"sais",
+							"seys"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-diphthongs-3",
+						"text": "el euro",
+						"reading": "/el ˈewɾo/",
+						"translation": "евро",
+						"focus": "euro",
+						"distractors": [
+							"oiro",
+							"euró"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-diphthongs-4",
+						"text": "el día",
+						"reading": "/el ˈdia/",
+						"translation": "день",
+						"focus": "día",
+						"distractors": [
+							"dia",
+							"diá"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-diphthongs-5",
+						"text": "el país",
+						"reading": "/el paˈis/",
+						"translation": "страна",
+						"focus": "país",
+						"distractors": [
+							"pais",
+							"páis"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-diphthongs-6",
+						"text": "la ciudad",
+						"reading": "/la θjuˈðað/",
+						"translation": "город",
+						"focus": "ciudad",
+						"distractors": [
+							"siudad",
+							"ciudád"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-diphthongs-7",
+						"text": "Raúl",
+						"reading": "/raˈul/",
+						"translation": "Рауль (мужское имя)",
+						"focus": "Raúl",
+						"distractors": [
+							"Raul",
+							"Rául"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-diphthongs-8",
+						"text": "Quiero leer.",
+						"reading": "/ˈkjeɾo leˈeɾ/",
+						"translation": "Я хочу почитать.",
+						"focus": "leer",
+						"distractors": [
+							"ler",
+							"lér"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 10,
+			"label": "Слияние слов в речи",
+			"lesson": {
+				"id": "sounds-linking",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Слияние слов в речи",
+				"summary": "В испанском слова одной фразы звучат слитно. Конечный согласный присоединяется к следующей гласной, гласные на стыке слов сливаются или переходят одна в другую, n перед b, p и m превращается в m, а мягкие b, d и g появляются и на стыке слов.",
+				"pattern": [
+					"конечный согласный + гласная → один слог: los amigos (lo-sa-mi-gos), el agua, un euro",
+					"одинаковые гласные сливаются, разные переходят одна в другую: la amiga, de España; mi amigo, todo el día",
+					"n → /m/ перед b, v, p, m: un poco, en Barcelona; мягкие /β ð ɣ/ после гласной: la boca, mi dedo"
+				],
+				"body": [
+					"В испанском слова одной фразы перетекают друг в друга без перерыва, словно фраза — одно длинное слово. Согласный в конце слова присоединяется к гласной в начале следующего: los amigos (друзья) /los‿aˈmiɣos/ звучит как lo-sa-mi-gos, el agua — как e-la-gua, un euro — как u-neu-ro. В чтениях связь отмечена знаком ‿. Нечто подобное есть и в русском: предлог читается вместе со следующим словом, и «в окне» звучит как «вокне». В испанском так сливается вся фраза. Не отделяйте слово, которое начинается с гласной, паузой или толчком в горле: речь от этого становится рубленой и звучит по-иностранному. Пусть согласный сразу переходит в гласную.",
+					"Гласные тоже связываются. Две одинаковые гласные на стыке слов сливаются в одну, чуть более долгую: la amiga (подруга) /la‿aˈmiɣa/ звучит почти как «ламига», а de España /de‿esˈpaɲa/ — как «дэс-па-нья». Две разные гласные переходят одна в другую в одном слоге, примерно как в дифтонге: mi amigo (мой друг) /mi‿aˈmiɣo/, todo el día (весь день) /ˈtoðo‿el ˈdia/ звучит как to-doel-dí-a.",
+					"Правила для b, v, d и g действуют на стыке слов так же, как внутри слова. После гласной эти звуки мягкие: la boca (рот) /la ˈβoka/, mi dedo (мой палец) /mi ˈðeðo/, la gata (кошка) /la ˈɣata/. После n они твёрдые, а d твёрдое и после l: un dedo /un ˈdeðo/, el dedo /el ˈdeðo/, un gato /un ˈɡato/.",
+					"Звук n тоже меняется в зависимости от следующего звука. Перед b, v, p и m он становится /m/, хотя в написании остаётся n: un poco (немного) /um ˈpoko/, en Barcelona /em baɾθeˈlona/, un vaso /um ˈbaso/, con Pedro (с Педро) /kom ˈpeðɾo/. Перед /k/ в ca, co, cu и qu, а также перед g и j он произносится задней частью языка, там же, где к и г: tengo (у меня есть), cinco (пять), un gato; в чтениях он пишется n. В русском н так не меняется, поэтому на эти изменения стоит обратить внимание; но они происходят сами собой, когда вы говорите плавно, так что не сопротивляйтесь им."
+				],
+				"examples": [
+					{
+						"id": "sounds-linking-1",
+						"text": "los amigos",
+						"reading": "/los‿aˈmiɣos/",
+						"translation": "друзья",
+						"focus": "amigos",
+						"distractors": [
+							"amigo",
+							"hamigos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-linking-2",
+						"text": "Soy de España.",
+						"reading": "/soj ðe‿esˈpaɲa/",
+						"translation": "Я из Испании.",
+						"focus": "de",
+						"distractors": [
+							"del",
+							"d'"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-linking-3",
+						"text": "mi amigo",
+						"reading": "/mi‿aˈmiɣo/",
+						"translation": "мой друг",
+						"focus": "amigo",
+						"distractors": [
+							"amigos",
+							"hamigo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-linking-4",
+						"text": "todo el día",
+						"reading": "/ˈtoðo‿el ˈdia/",
+						"translation": "весь день",
+						"focus": "día",
+						"distractors": [
+							"dia",
+							"días"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-linking-5",
+						"text": "un poco",
+						"reading": "/um ˈpoko/",
+						"translation": "немного",
+						"focus": "un",
+						"distractors": [
+							"um",
+							"uno"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-linking-6",
+						"text": "Vivo en Barcelona.",
+						"reading": "/ˈbiβo em baɾθeˈlona/",
+						"translation": "Я живу в Барселоне.",
+						"focus": "en",
+						"distractors": [
+							"em",
+							"a"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-linking-7",
+						"text": "Me duele el dedo.",
+						"reading": "/me ˈðwele‿el ˈdeðo/",
+						"translation": "У меня болит палец.",
+						"focus": "dedo",
+						"distractors": [
+							"dedos",
+							"deddo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-linking-8",
+						"text": "la boca",
+						"reading": "/la ˈβoka/",
+						"translation": "рот",
+						"focus": "boca",
+						"distractors": [
+							"voca",
+							"boka"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 11,
+			"label": "Интонация утверждений и вопросов",
+			"lesson": {
+				"id": "sounds-intonation",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Интонация: утверждения и вопросы",
+				"summary": "Утверждения и вопросы с вопросительным словом понижаются к концу; вопросы «да или нет» повышаются и часто состоят из тех же слов, что и утверждение. На письме вопрос открывается знаком ¿, восклицание — знаком ¡, а в Испании многие фразы заканчиваются на ¿verdad?, ¿no? или ¿vale?",
+				"pattern": [
+					"утверждения и вопросы с вопросительным словом понижаются к концу: Tienes hambre. ¿Dónde vives?",
+					"вопросы «да или нет» повышаются к концу, порядок слов часто тот же: ¿Tienes hambre?",
+					"¿ ? и ¡ ! открывают и закрывают; ¿verdad?, ¿no? повышаются; ¿vale? почти не повышается или понижается"
+				],
+				"body": [
+					"В испанском утверждении голос к концу понижается: Tienes hambre (Ты голоден), голос идёт вниз на ham-bre. Вопрос с вопросительным словом тоже понижается: ¿Dónde vives? (Где ты живёшь?), ¿Cómo te llamas? (Как тебя зовут?). Самый высокий тон приходится на вопросительное слово, и оттуда голос идёт вниз. Здесь испанский похож на русский: в вопросе «Где ты живёшь?» голос тоже понижается после вопросительного слова, и на это можно опереться. Если же поднять голос в конце такого вопроса, он прозвучит удивлённо или как переспрос.",
+					"Вопрос «да или нет» часто состоит из тех же слов, что и утверждение, и вопросом его делает только мелодия: голос немного опускается на последнем ударном слоге, а затем поднимается до конца фразы. Tienes hambre понижается; ¿Tienes hambre? (Ты голоден?) идёт низко на ham- и вверх на -bre. Как и в русском, не нужно ни вспомогательного глагола, ни перестановки слов: ¿Vives en Madrid? (Ты живёшь в Мадриде?) — это утверждение Vives en Madrid с повышением. Мелодия, однако, другая. В русском вопросе голос резко поднимается на ударном слоге главного слова и сразу падает: «Ты живёшь в Мадри́де?». В испанском подъём продолжается до самого конца фразы, и русская мелодия с падением после подъёма звучит здесь непривычно. Грамматика вопросительных слов — в уроке уровня A1 о вопросах.",
+					"На письме вопрос открывается знаком ¿ и закрывается знаком ?, а восклицание открывается знаком ¡ и закрывается знаком !: ¡Qué bien! (Как здорово!). В русском перевёрнутых знаков нет, поэтому их легко забыть. Открывающий знак ставится там, где начинается вопрос или восклицание, даже в середине предложения: Y tú, ¿de dónde eres? (А ты откуда?).",
+					"В Испании к утверждению часто добавляют короткие вопросы-хвостики. ¿Verdad? и ¿no?, как русские «правда?» и «да?», просят собеседника подтвердить сказанное, и голос на них повышается: Eres de Madrid, ¿verdad? (Ты из Мадрида, правда?), Hace frío, ¿no? (Холодно, да?). ¿Vale? (Ладно? Договорились?) завершает предложение что-то сделать или указание; поскольку ответ ожидается утвердительный, голос на нём повышается лишь немного или даже понижается, в отличие от настоящего вопроса: Quedamos a las ocho, ¿vale? (Встречаемся в восемь, ладно?). Ответ, просто Vale, звучит с понижением. Vale очень типично для Испании; в Латинской Америке его говорят редко, а вместо него используют ¿está bien? или ¿ok?"
+				],
+				"examples": [
+					{
+						"id": "sounds-intonation-1",
+						"text": "¿Dónde vives?",
+						"reading": "/ˈdonde ˈβiβes/",
+						"translation": "Где ты живёшь?",
+						"focus": "Dónde",
+						"distractors": [
+							"Donde",
+							"Adónde"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-intonation-2",
+						"text": "¿Tienes hambre?",
+						"reading": "/ˈtjenes ˈambɾe/",
+						"translation": "Ты голоден?",
+						"focus": "hambre",
+						"distractors": [
+							"hambres",
+							"ambre"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-intonation-3",
+						"text": "Tienes hambre.",
+						"reading": "/ˈtjenes ˈambɾe/",
+						"translation": "Ты голоден.",
+						"focus": "hambre",
+						"distractors": [
+							"hanbre",
+							"hambres"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-intonation-4",
+						"text": "¿Vives en Madrid?",
+						"reading": "/ˈbiβes em maˈðɾið/",
+						"translation": "Ты живёшь в Мадриде?",
+						"focus": "Vives",
+						"distractors": [
+							"Bives",
+							"Vivis"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-intonation-5",
+						"text": "Eres de Madrid, ¿verdad?",
+						"reading": "/ˈeɾes ðe maˈðɾið beɾˈðað/",
+						"translation": "Ты из Мадрида, правда?",
+						"focus": "verdad",
+						"distractors": [
+							"verdat",
+							"berdad"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-intonation-6",
+						"text": "Hace frío, ¿no?",
+						"reading": "/ˈaθe ˈfɾio no/",
+						"translation": "Холодно, да?",
+						"focus": "no",
+						"distractors": [
+							"ni",
+							"non"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-intonation-7",
+						"text": "Quedamos a las ocho, ¿vale?",
+						"reading": "/keˈðamos a las ˈot͡ʃo ˈbale/",
+						"translation": "Встречаемся в восемь, ладно?",
+						"focus": "vale",
+						"distractors": [
+							"bale",
+							"valle"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-intonation-8",
+						"text": "¡Qué bien!",
+						"reading": "/ke βjen/",
+						"translation": "Как здорово!",
+						"focus": "bien",
+						"distractors": [
+							"vien",
+							"bién"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		}
+	]
+}

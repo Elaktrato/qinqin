@@ -1,0 +1,2682 @@
+{
+	"level": {
+		"id": "a1"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "Личные местоимения: tu и Lei; когда их опускают",
+			"lesson": {
+				"id": "a1-subject-pronouns",
+				"level": "a1",
+				"title": "Личные местоимения: io, tu, lui, lei, Lei и когда их опускают",
+				"summary": "У каждого лица в итальянском своё местоимение, а к одному человеку можно обратиться двумя способами: tu (на «ты») и Lei (на «вы», с глаголом как у lei). К нескольким людям обращаются на voi. Окончание глагола уже показывает лицо, поэтому местоимение обычно опускают: sono di Roma.",
+				"pattern": [
+					"io, tu, lui / lei / Lei, noi, voi, loro",
+					"один собеседник: tu (на «ты»), Lei (на «вы», глагол как у lui / lei); несколько: voi",
+					"Sono inglese (а не Io sono inglese, если io не выделяется)"
+				],
+				"body": [
+					"Личные местоимения: io (я), tu (ты), lui (он), lei (она), noi (мы), voi (вы, когда обращаются к нескольким людям) и loro (они). Io пишется со строчной буквы, как и русское «я». Loro, как и русское «они», одно для мужчин, женщин и смешанных групп: Anna e Marco? Loro sono a casa. Местоимения «оно» или «это» в роли подлежащего в таких фразах нет, подлежащее просто не называют: «Это красиво» — È bello, «Идёт дождь» — Piove. В старых книгах и в официальных текстах встречаются egli и ella (он, она) и esso, essa, essi, esse для предметов; в живой речи и в обычных текстах сегодня говорят lui, lei и loro.",
+					"К одному человеку обращаются на tu или на Lei, и выбор в целом такой же, как между «ты» и «вы» по-русски. Tu — для родных, друзей, детей, молодых людей вашего возраста, однокурсников и во многих коллективах для коллег. Lei — для незнакомых взрослых, продавцов, чиновников, врача, пожилого соседа, преподавателя в университете. Главное отличие от русского: Lei — то же слово, что lei (она), и глагол при нём стоит в 3-м лице единственного числа, кто бы ни был собеседник: Come stai? (tu), но Come sta? (Lei), и мужчине тоже: Signor Rossi, Lei è di Milano? В письмах его часто пишут с прописной L. Итальянцы говорят dare del tu и dare del Lei (обращаться на «ты», на «вы»), и перейти на «ты» обычно предлагает старший или начальник: Ci diamo del tu? К нескольким людям, даже официально, обращаются на voi: Buongiorno, signori, che cosa prendete? Вежливое Loro во множественном числе сохранилось только в очень церемонном обслуживании. Русское «вы» тянет сказать voi одному человеку; на юге Италии пожилые люди так действительно говорят из вежливости, но это региональная форма, и перенимать её не стоит: одному человеку на «вы» говорят Lei.",
+					"Окончание глагола показывает лицо, поэтому местоимение обычно опускают: Sono inglese. Parlo un po' di italiano. В русском местоимение чаще остаётся («я говорю»), и русскоязычные учащиеся ставят io перед каждым глаголом; по-итальянски это звучит настойчиво, словно вы каждый раз подчёркиваете «именно я». Местоимение нужно для противопоставления (Io sono di Roma, lui è di Napoli), для выделения, в ответе из одного слова (Chi parla tedesco? Io!), после e в коротком вопросе (E tu?), после anche (anch'io, я тоже) и после глагола, когда подчёркивают, кто действует: Pago io (плачу я). «Это я» по-итальянски Sono io, глагол согласуется с io; È io и È me неправильны, хотя русское «это» подталкивает к ним."
+				],
+				"examples": [
+					{
+						"id": "a1-subject-pronouns-1",
+						"text": "Ciao, Marco! Io sto bene. E tu, come stai?",
+						"translation": "Привет, Марко! У меня всё хорошо. А у тебя как дела?",
+						"focus": "tu",
+						"distractors": [
+							"ti",
+							"voi",
+							"Lei"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-2",
+						"text": "Buongiorno, signora Bianchi. Lei come sta?",
+						"translation": "Здравствуйте, синьора Бьянки. Как вы поживаете?",
+						"focus": "Lei",
+						"distractors": [
+							"tu",
+							"voi",
+							"loro"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-3",
+						"text": "Sono inglese, ma abito a Firenze.",
+						"translation": "Я англичанин, но живу во Флоренции.",
+						"focus": "Sono",
+						"distractors": [
+							"Sei",
+							"Siamo",
+							"Siete"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-4",
+						"text": "— Chi parla tedesco? — Io!",
+						"translation": "— Кто говорит по-немецки? — Я!",
+						"focus": "Io",
+						"distractors": [
+							"Me",
+							"Mi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-5",
+						"text": "Io sono di Roma. E Marco? Lui è di Napoli.",
+						"translation": "Я из Рима. А Марко? Он из Неаполя.",
+						"focus": "Lui",
+						"distractors": [
+							"Lei",
+							"Loro",
+							"Lo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-6",
+						"text": "Ragazzi, voi siete di qui?",
+						"translation": "Ребята, вы местные?",
+						"focus": "voi",
+						"distractors": [
+							"loro",
+							"tu",
+							"Lei"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-7",
+						"text": "— Chi è? — Sono io, Paolo!",
+						"translation": "— Кто там? — Это я, Паоло!",
+						"focus": "io",
+						"distractors": [
+							"me",
+							"mi",
+							"lui"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-8",
+						"text": "Anna e Luca? Loro abitano a Torino.",
+						"translation": "Анна и Лука? Они живут в Турине.",
+						"focus": "Loro",
+						"distractors": [
+							"Voi",
+							"Lui",
+							"Gli"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "Essere: кто вы и где вы",
+			"lesson": {
+				"id": "a1-essere",
+				"level": "a1",
+				"title": "Essere: кто вы и где вы (sono, sei, è, siamo, siete, sono)",
+				"summary": "Essere (быть) говорит, кто вы, откуда вы и какой вы: Sono Anna, sono di Torino, sono italiana. В отличие от русского, в настоящем времени этот глагол не опускают. Национальность пишут со строчной буквы и согласуют с человеком. È (есть) пишется с ударением, e без него значит «и».",
+				"pattern": [
+					"io sono, tu sei, lui / lei / Lei è, noi siamo, voi siete, loro sono",
+					"Sono di Bristol. Sono inglese. Sono insegnante. Sono a casa.",
+					"è (есть) с ударением, e (и) без него: Luca è alto e simpatico."
+				],
+				"body": [
+					"Essere — неправильный глагол: sono (я есть), sei (ты есть), è (он, она, оно есть; а также Lei è, вы есть), siamo (мы), siete (вы, к нескольким людям), sono (они). Sono значит и «я есть», и «они есть»; какое лицо имеется в виду, видно из контекста или из подлежащего: Sono stanco (я устал), I bambini sono stanchi (дети устали). Самое важное для русскоязычных: в русском настоящем времени связку «есть» опускают («Я из Москвы», «Дом большой»), а в итальянском глагол обязателен: Sono di Mosca, La casa è grande, а не Io di Mosca. È обязательно пишется со знаком ударения, потому что e без него значит «и». Прописная форма — È, а не E' с апострофом, которое встречается в небрежных текстах и которое не стоит копировать.",
+					"С essere говорят, кто вы и откуда. О городе — essere di: Sono di Manchester, Siamo di Vienna. О стране обычно называют национальность — прилагательное, которое согласуется с говорящим: мужчина говорит Sono italiano, tedesco, americano, spagnolo, женщина — Sono italiana, tedesca, americana, spagnola. У национальностей на -e одна форма для обоих: inglese, francese, cinese, giapponese. Национальности и языки пишутся со строчной буквы, как и в русском: un ragazzo inglese, parlo inglese. О профессии обычно говорят без артикля: Sono insegnante, Marta è medico; но если есть прилагательное, артикль нужен: È un bravo medico. Essere описывает и людей, и предметы: La casa è grande, Gli esercizi sono facili.",
+					"Essere говорит и о том, где кто-то или что-то находится: Sono a casa, Marco è in ufficio, Dove sei? Возраст выражают глаголом avere (Ho trent'anni, но никогда не Sono trenta), а о самочувствии спрашивают глаголом stare: Come stai? Вопрос Come sei? значит «какой ты (по характеру)?», а не «как ты себя чувствуешь?». Как обычно, местоимение опускают (Sono di Bari), кроме случаев противопоставления: Lei è di Bari, io sono di Lecce."
+				],
+				"examples": [
+					{
+						"id": "a1-essere-1",
+						"text": "Mi chiamo Giulia e sono di Perugia.",
+						"translation": "Меня зовут Джулия, я из Перуджи.",
+						"focus": "sono",
+						"distractors": [
+							"sei",
+							"è",
+							"siamo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-essere-2",
+						"text": "Sarah è inglese.",
+						"translation": "Сара — англичанка.",
+						"focus": "è",
+						"distractors": [
+							"e",
+							"sei",
+							"ha"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-essere-3",
+						"text": "Voi siete di Milano, ragazzi?",
+						"translation": "Ребята, вы из Милана?",
+						"focus": "siete",
+						"distractors": [
+							"sono",
+							"siamo",
+							"sei"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-essere-4",
+						"text": "Noi siamo americani, di Boston.",
+						"translation": "Мы американцы, из Бостона.",
+						"focus": "siamo",
+						"distractors": [
+							"sono",
+							"siete",
+							"è"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-essere-5",
+						"text": "— Dove sei? — Sono in ufficio.",
+						"translation": "— Ты где? — Я в офисе.",
+						"focus": "Sono",
+						"distractors": [
+							"Sei",
+							"È",
+							"Ho"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-essere-6",
+						"text": "Lei è di qui, signora?",
+						"translation": "Вы здешняя, синьора?",
+						"focus": "è",
+						"distractors": [
+							"sei",
+							"sono",
+							"e"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-essere-7",
+						"text": "Paolo e Marta sono medici.",
+						"translation": "Паоло и Марта — врачи.",
+						"focus": "sono",
+						"distractors": [
+							"è",
+							"siamo",
+							"siete"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-essere-8",
+						"text": "È tardi, andiamo!",
+						"translation": "Уже поздно, пошли!",
+						"focus": "È",
+						"distractors": [
+							"E'",
+							"Sei",
+							"Ha"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"essere"
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "Род существительных: -o, -a, -e и исключения",
+			"lesson": {
+				"id": "a1-gender-nouns",
+				"level": "a1",
+				"title": "Род существительных: мужской на -o, женский на -a, оба на -e и исключения (la mano, il problema)",
+				"summary": "Каждое итальянское существительное мужского или женского рода; среднего рода нет. Большинство слов на -o мужского рода, на -a женского, а слова на -e бывают обоих родов, поэтому учите каждое слово с артиклем: il pane, la notte. Некоторые частые слова нарушают правило: la mano, il problema.",
+				"pattern": [
+					"il libro, il ragazzo (-o: мужской род); la casa, la ragazza (-a: женский род)",
+					"-e: il pane, il fiore (мужской род); la notte, la chiave (женский род)",
+					"исключения: la mano, la foto, la radio; il problema, il programma, il cinema"
+				],
+				"body": [
+					"В итальянском два рода, мужской и женский, и род есть у каждого существительного, в том числе у предметов и понятий. Среднего рода нет, так что русские слова среднего рода по-итальянски становятся мужскими или женскими: il sole (солнце), il vino (вино), la mela (яблоко). Обычно род подсказывает окончание: слова на -o мужского рода (il libro, il tavolo, il vino), слова на -a женского (la casa, la pizza, la lingua). Слова на -e бывают обоих родов: il pane (хлеб), il mare, il fiore (цветок), il nome, но la notte (ночь), la chiave (ключ), la classe, la gente (люди; по-итальянски это слово единственного числа). Их учите вместе с артиклем. Помогают некоторые суффиксы: слова на -ione почти всегда женского рода (la stazione, la lezione, la televisione), слова на -ore мужского (il colore, il dottore, l'errore), слова на -tà и -tù женского (la città, l'università, la virtù).",
+					"Некоторые очень частые слова нарушают правило. La mano (рука, кисть) женского рода, хотя оканчивается на -o. La foto, la moto и l'auto — сокращения от la fotografia, la motocicletta и l'automobile, поэтому остаются женского рода; la radio тоже женского рода. Многие слова на -a греческого происхождения мужского рода: il problema, il programma, il sistema, il tema, il clima. Здесь русскоязычных подводит родной язык: «проблема», «программа», «система», «тема» по-русски женского рода, а по-итальянски это il problema, il programma, il sistema, il tema. Il cinema — сокращение от il cinematografo, а il papà (папа) мужского рода по понятной причине, как и русские «папа», «дядя». Заимствованные слова в основном мужского рода: il bar, lo sport, il computer, il weekend, il film.",
+					"У названий людей окончание часто соответствует полу: il ragazzo, la ragazza; l'amico, l'amica; il signore, la signora. У некоторых слов одна форма, меняется только артикль: il cantante, la cantante; il turista, la turista (так ведут себя все слова на -ista); у других есть своя форма женского рода: lo studente, la studentessa; il dottore, la dottoressa. Не определяйте род по значению или по русскому переводу: род у il sole, la luna, la ragazza и il tavolo нужно запомнить вместе с артиклем. Прилагательное согласуется с существительным, поэтому род виден во всём предложении: la mano fredda, il problema nuovo."
+				],
+				"examples": [
+					{
+						"id": "a1-gender-nouns-1",
+						"text": "Il libro è sul tavolo.",
+						"translation": "Книга на столе.",
+						"focus": "Il",
+						"distractors": [
+							"La",
+							"Lo",
+							"Le"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-nouns-2",
+						"text": "La stazione è nuova.",
+						"translation": "Вокзал новый.",
+						"focus": "La",
+						"distractors": [
+							"Il",
+							"Lo",
+							"Gli"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-nouns-3",
+						"text": "Il problema è difficile.",
+						"translation": "Задача сложная.",
+						"focus": "Il",
+						"distractors": [
+							"La",
+							"Lo",
+							"Le"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-nouns-4",
+						"text": "Mi fa male la mano destra.",
+						"translation": "У меня болит правая рука.",
+						"focus": "destra",
+						"distractors": [
+							"destro",
+							"destri"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-nouns-5",
+						"text": "Il pane è buono.",
+						"translation": "Хлеб вкусный.",
+						"focus": "buono",
+						"distractors": [
+							"buona",
+							"buoni"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-nouns-6",
+						"text": "La chiave è nella borsa.",
+						"translation": "Ключ в сумке.",
+						"focus": "La",
+						"distractors": [
+							"Il",
+							"Lo",
+							"Gli"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-nouns-7",
+						"text": "Roma è una città molto bella.",
+						"translation": "Рим — очень красивый город.",
+						"focus": "bella",
+						"distractors": [
+							"bello",
+							"belli"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-nouns-8",
+						"text": "Il cinema è chiuso oggi.",
+						"translation": "Кинотеатр сегодня закрыт.",
+						"focus": "chiuso",
+						"distractors": [
+							"chiusa",
+							"chiusi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "Определённые артикли: il, lo, l', la, i, gli, le",
+			"lesson": {
+				"id": "a1-definite-articles",
+				"level": "a1",
+				"title": "Определённые артикли: il, lo, l', la, i, gli, le",
+				"summary": "В русском артиклей нет, а в итальянском у определённого артикля семь форм: il, lo и l' для мужского рода, la и l' для женского, i, gli, le во множественном числе. Форма зависит от звука, который идёт следом: il libro, lo studente, l'amico. Артикль нужен и там, где его не ждёшь: il vino italiano.",
+				"pattern": [
+					"мужской род: il libro, lo studente, lo zaino, l'amico; мн. ч. i libri, gli studenti, gli amici",
+					"женский род: la casa, l'amica; мн. ч. le case, le amiche",
+					"lo / gli перед s + согласный, z, gn, ps, y; l' перед гласным"
+				],
+				"body": [
+					"С существительными мужского рода обычная форма — il (il libro, il treno, il caffè), во множественном числе i (i libri, i treni). Lo ставится перед s с согласной после неё (lo studente, lo sport, lo zucchero), перед z (lo zaino, lo zio) и перед более редкими gn, ps и y (lo gnocco, lo psicologo, lo yogurt). Перед гласной lo превращается в l' (l'amico, l'albero). Множественное число и у lo, и у l' — gli: gli studenti, gli zii, gli amici. С существительными женского рода перед согласной ставится la (la casa, la scuola), перед гласной l' (l'amica, l'acqua); во множественном числе всегда le, без апострофа: le case, le amiche.",
+					"Артикль выбирают по звуку слова, которое стоит сразу после него, а не по самому существительному. Поэтому lo zio, но il vecchio zio; gli amici, но i miei amici; l'altro giorno, но il giorno. Апостроф пишется без пробела после него: l'acqua, l'italiano. В русском артиклей нет вовсе, и у русскоязычных учащихся две типичные ошибки: артикль пропускают (Libro è sul tavolo вместо Il libro è sul tavolo) или ставят не ту форму. Учите каждое существительное сразу с артиклем, тогда нужная форма будет приходить сама.",
+					"Итальянский ставит определённый артикль во многих случаях, где по смыслу ничего «определённого» нет. О предметах и людях вообще: Il vino italiano è famoso (итальянское вино знаменито), Gli italiani mangiano tardi. С титулами и обращениями «синьор», «доктор», когда говорят о человеке: Il signor Rossi abita qui, La dottoressa Neri è in ufficio; но не когда обращаются к нему: Buongiorno, signor Rossi. С названиями стран и областей: l'Italia, la Germania, la Toscana. С другими такими случаями вы встретитесь позже, у притяжательных местоимений (il mio libro) и при обозначении времени (sono le tre)."
+				],
+				"examples": [
+					{
+						"id": "a1-definite-articles-1",
+						"text": "Lo studente è in classe.",
+						"translation": "Студент в классе.",
+						"focus": "Lo",
+						"distractors": [
+							"Il",
+							"La",
+							"Gli"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-definite-articles-2",
+						"text": "Gli amici di Marco sono simpatici.",
+						"translation": "Друзья Марко симпатичные.",
+						"focus": "Gli",
+						"distractors": [
+							"I",
+							"Le",
+							"Li"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-definite-articles-3",
+						"text": "L'acqua è fredda.",
+						"translation": "Вода холодная.",
+						"focus": "L'acqua",
+						"distractors": [
+							"La acqua",
+							"Lo acqua",
+							"Il acqua"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-definite-articles-4",
+						"text": "Dove sono gli zaini?",
+						"translation": "Где рюкзаки?",
+						"focus": "gli",
+						"distractors": [
+							"i",
+							"le",
+							"li"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-definite-articles-5",
+						"text": "Il vino italiano è famoso nel mondo.",
+						"translation": "Итальянское вино знаменито на весь мир.",
+						"focus": "Il",
+						"distractors": [
+							"Lo",
+							"La",
+							"I"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-definite-articles-6",
+						"text": "Le ragazze sono al bar.",
+						"translation": "Девушки в баре.",
+						"focus": "Le",
+						"distractors": [
+							"La",
+							"Gli",
+							"I"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-definite-articles-7",
+						"text": "I libri sono sul tavolo.",
+						"translation": "Книги на столе.",
+						"focus": "I",
+						"distractors": [
+							"Gli",
+							"Le",
+							"Li"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-definite-articles-8",
+						"text": "Gli spaghetti sono pronti!",
+						"translation": "Спагетти готовы!",
+						"focus": "Gli",
+						"distractors": [
+							"I",
+							"Lo",
+							"Li"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "Неопределённые артикли: un, uno, una, un'",
+			"lesson": {
+				"id": "a1-indefinite-articles",
+				"level": "a1",
+				"title": "Неопределённые артикли: un, uno, una, un'",
+				"summary": "Неопределённый артикль (по смыслу «какой-то, один») — un или uno с мужским родом и una или un' с женским. Uno ставится там же, где lo (uno studente, uno zaino). Апостроф только у женского рода: un amico, но un'amica.",
+				"pattern": [
+					"мужской род: un libro, un amico; uno studente, uno zaino, uno psicologo",
+					"женский род: una casa, una ragazza; un'amica, un'ora",
+					"un amico (без апострофа), un'amica (с апострофом)"
+				],
+				"body": [
+					"С существительными мужского рода неопределённый артикль — un: un libro, un caffè, и перед гласной тоже: un amico, un albero. Uno ставится перед теми же звуками, что и lo: перед s с согласной после неё (uno studente, uno spritz), перед z (uno zaino, uno zio), перед gn, ps и y (uno psicologo, uno yogurt). С существительными женского рода перед согласной ставится una (una casa, una birra), перед гласной un' (un'amica, un'ora, un'arancia). Артикль нужен каждый раз, когда предмет или человек упоминается впервые или как один из многих, даже если по-русски вы бы ничего не сказали: Ho un amico a Napoli (у меня есть друг в Неаполе).",
+					"Апостроф — классическая ловушка, в ней путаются и сами итальянцы. Un — полноценное слово мужского рода, апострофа у него никогда не бывает: un amico, un uomo, un albero. Un' — это una без конечного a, поэтому оно встречается только с женским родом: un'amica, un'idea. Если вы видите un' перед существительным, значит, оно женского рода: un'insegnante — учительница, un insegnante — учитель. Как и у определённого артикля, решает следующее слово: uno zaino, но un grande zaino.",
+					"Un, uno и una — это ещё и числительное «один», поэтому un caffè значит и «кофе», и «один кофе»: Un caffè e due cornetti, per favore. Без существительного числительное звучит uno: Quanti? Uno. Множественного числа у un нет: в значении «несколько, какие-то» итальянский использует dei, degli, delle, о которых вы узнаете позже, или ничего: Ho amici a Roma (у меня есть друзья в Риме). Обратите внимание: в восклицаниях с che артикля нет (Che bella giornata! — какой прекрасный день!), и обычно его нет после essere с названием профессии: Sono insegnante."
+				],
+				"examples": [
+					{
+						"id": "a1-indefinite-articles-1",
+						"text": "Ho un amico a Napoli.",
+						"translation": "У меня есть друг в Неаполе.",
+						"focus": "un",
+						"distractors": [
+							"uno",
+							"una",
+							"un'"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-indefinite-articles-2",
+						"text": "Lavoro con un'amica.",
+						"translation": "Я работаю с подругой.",
+						"focus": "un'amica",
+						"distractors": [
+							"un amica",
+							"uno amica"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-indefinite-articles-3",
+						"text": "Prendo uno spritz e un panino.",
+						"translation": "Мне спритц и бутерброд.",
+						"focus": "uno",
+						"distractors": [
+							"un",
+							"una"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-indefinite-articles-4",
+						"text": "Mia sorella ha una casa al mare.",
+						"translation": "У моей сестры есть дом у моря.",
+						"focus": "una",
+						"distractors": [
+							"un",
+							"uno",
+							"un'"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-indefinite-articles-5",
+						"text": "Vorrei un'informazione, per favore.",
+						"translation": "Подскажите, пожалуйста, я хотел бы кое-что узнать.",
+						"focus": "un'informazione",
+						"distractors": [
+							"un informazione",
+							"uno informazione"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-indefinite-articles-6",
+						"text": "Aspetta un attimo!",
+						"translation": "Подожди минутку!",
+						"focus": "un",
+						"distractors": [
+							"uno",
+							"un'",
+							"una"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-indefinite-articles-7",
+						"text": "Un caffè e un'aranciata, per favore.",
+						"translation": "Кофе и апельсиновую газировку, пожалуйста.",
+						"focus": "Un",
+						"distractors": [
+							"Uno",
+							"Una",
+							"Un'"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-indefinite-articles-8",
+						"text": "Abbiamo uno zio in America.",
+						"translation": "У нас есть дядя в Америке.",
+						"focus": "uno",
+						"distractors": [
+							"un",
+							"una"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "Множественное число существительных",
+			"lesson": {
+				"id": "a1-plural-nouns",
+				"level": "a1",
+				"title": "Множественное число существительных: -o на -i, -a на -e, -e на -i и неизменяемые слова (città, caffè, film)",
+				"summary": "Множественное число образуется заменой последней гласной: libro, libri; casa, case; chiave, chiavi. Слова на ударную гласную или на согласную, а также сокращённые слова не меняются, как русские «кафе», «кино»: la città, le città; il film, i film; la foto, le foto.",
+				"pattern": [
+					"il libro, i libri; la casa, le case; il fiore, i fiori; la chiave, le chiavi",
+					"мужской род на -a: il problema, i problemi",
+					"без изменений: la città, le città; il caffè, i caffè; il film, i film; la foto, le foto"
+				],
+				"body": [
+					"Множественное число в итальянском образуется заменой конечной гласной. Слова на -o получают -i (il libro, i libri), слова женского рода на -a получают -e (la casa, le case), слова на -e получают -i, будь они мужского или женского рода (il fiore, i fiori; la chiave, le chiavi). Слова мужского рода на -a получают -i: il problema, i problemi; il turista, i turisti, но la turista, le turiste. Артикль меняется вместе с существительным: il на i, lo и l' на gli, la и l' на le.",
+					"Некоторые слова не меняются вовсе, и множественное число показывает только артикль, как в русском «одно кафе — два кафе». Это слова с ударением на последней гласной (la città, le città; il caffè, i caffè; l'università, le università), односложные слова (il re, i re), сокращённые слова (la foto, le foto; la moto, le moto; il cinema, i cinema), слова на -i (la crisi, le crisi) и заимствования на согласную (il film, i film; il bar, i bar; lo sport, gli sport; il computer, i computer). Русское «фильмы», «компьютеры» подталкивает добавить окончание, но i filmi или i computeri по-итальянски неправильно.",
+					"Написание следует за произношением. Слова женского рода на -ca и -ga сохраняют твёрдый звук (к или г) и добавляют h: l'amica, le amiche; la collega, le colleghe. Слова мужского рода на -co и -go часто делают то же (il gioco, i giochi; il lago, i laghi), но многие нет, и их нужно запомнить: l'amico, gli amici; il medico, i medici. Несколько частых слов неправильные: l'uomo, gli uomini; la mano, le mani; l'uovo, le uova (во множественном числе женского рода); il dito, le dita."
+				],
+				"examples": [
+					{
+						"id": "a1-plural-nouns-1",
+						"text": "Ho due fratelli e una sorella.",
+						"translation": "У меня два брата и сестра.",
+						"focus": "fratelli",
+						"distractors": [
+							"fratello",
+							"fratelle"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-nouns-2",
+						"text": "Le chiavi sono sul tavolo.",
+						"translation": "Ключи на столе.",
+						"focus": "chiavi",
+						"distractors": [
+							"chiave",
+							"chiavie"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-nouns-3",
+						"text": "Le città italiane sono bellissime.",
+						"translation": "Итальянские города очень красивые.",
+						"focus": "città",
+						"distractors": [
+							"citte",
+							"cittàs"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-nouns-4",
+						"text": "Stasera guardiamo due film.",
+						"translation": "Сегодня вечером мы смотрим два фильма.",
+						"focus": "film",
+						"distractors": [
+							"films",
+							"filmi"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-nouns-5",
+						"text": "Abbiamo due problemi.",
+						"translation": "У нас две проблемы.",
+						"focus": "problemi",
+						"distractors": [
+							"probleme",
+							"problema"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-nouns-6",
+						"text": "Le mie amiche sono di Bari.",
+						"translation": "Мои подруги из Бари.",
+						"focus": "amiche",
+						"distractors": [
+							"amice",
+							"amica",
+							"amici"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-nouns-7",
+						"text": "Gli amici di Luca sono simpatici.",
+						"translation": "Друзья Луки симпатичные.",
+						"focus": "amici",
+						"distractors": [
+							"amichi",
+							"amico",
+							"amiche"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-nouns-8",
+						"text": "Ho le mani fredde.",
+						"translation": "У меня холодные руки.",
+						"focus": "mani",
+						"distractors": [
+							"mane",
+							"mano"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "Прилагательные: согласование и место",
+			"lesson": {
+				"id": "a1-adjectives",
+				"level": "a1",
+				"title": "Прилагательные: согласование и место (rosso, rossa, rossi, rosse; grande, grandi)",
+				"summary": "Прилагательное согласуется с существительным в роде и числе, как в русском, и после essere тоже: la casa è piccola. У прилагательных на -o четыре формы, у прилагательных на -e две. В отличие от русского, большинство прилагательных стоит после существительного: una macchina rossa.",
+				"pattern": [
+					"rosso, rossa, rossi, rosse: un vestito rosso, una macchina rossa, i vestiti rossi, le macchine rosse",
+					"grande, grandi: un uomo grande, una casa grande, le case grandi",
+					"после существительного: un film italiano; часто перед: un bel film, una piccola casa"
+				],
+				"body": [
+					"Прилагательное согласуется с существительным в роде и числе; здесь итальянский работает так же, как русский, только падежей нет. У прилагательных на -o четыре формы: rosso, rossa, rossi, rosse (un libro rosso, una borsa rossa, i libri rossi, le borse rosse). У прилагательных на -e две формы, для единственного и для множественного числа: grande, grandi (un parco grande, una piazza grande, i parchi grandi, le piazze grandi). Поэтому окончания прилагательного и существительного совпадают не всегда: una casa grande, le chiavi nuove, il problema serio. Если прилагательное относится к смешанной группе, оно ставится в мужском роде множественного числа: Marco e Anna sono stanchi. В русском у множественного числа прилагательных рода нет, а в итальянском есть, так что следите и за ним: stanchi (мужчины или смешанная группа), stanche (только женщины). Прилагательные на -co и -go ведут себя как существительные: tedesco, tedeschi; simpatico, simpatici.",
+					"Согласование действует и после essere, как в русском «дом маленький», «она устала»: Le case sono piccole, женщина говорит Sono stanca, мужчина — Sono stanco. Названия национальностей и цветов — такие же прилагательные: due ragazze inglesi, gli occhi verdi.",
+					"Большинство прилагательных стоит после существительного, то есть наоборот по сравнению с русским: una macchina rossa (красная машина), un ragazzo inglese, un esercizio difficile. Цвета, национальности и формы всегда идут после существительного, как правило, и длинные прилагательные тоже. Несколько коротких очень частых прилагательных нередко ставятся перед существительным: bello, buono, brutto, grande, piccolo, nuovo, vecchio, bravo (una bella giornata, un piccolo problema, un bravo insegnante). Перед существительным buono сокращается до buon (un buon vino), а bello меняется, как артикль (un bel film, un bell'albero, dei bei posti). Некоторые прилагательные меняют значение в зависимости от места: un vecchio amico — давний друг, un amico vecchio — пожилой друг; un grande uomo — великий человек, un uomo grande — крупный человек. Если сомневаетесь, ставьте прилагательное после существительного."
+				],
+				"examples": [
+					{
+						"id": "a1-adjectives-1",
+						"text": "Abito in una casa piccola.",
+						"translation": "Я живу в маленьком доме.",
+						"focus": "piccola",
+						"distractors": [
+							"piccolo",
+							"piccole",
+							"piccoli"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjectives-2",
+						"text": "Ho una macchina rossa.",
+						"translation": "У меня красная машина.",
+						"focus": "rossa",
+						"distractors": [
+							"rosso",
+							"rosse",
+							"rossi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjectives-3",
+						"text": "Le ragazze sono inglesi.",
+						"translation": "Девушки — англичанки.",
+						"focus": "inglesi",
+						"distractors": [
+							"inglese",
+							"inglesa",
+							"ingleses"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjectives-4",
+						"text": "Marco e Anna sono stanchi.",
+						"translation": "Марко и Анна устали.",
+						"focus": "stanchi",
+						"distractors": [
+							"stanche",
+							"stanco",
+							"stanca"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjectives-5",
+						"text": "È un film molto bello.",
+						"translation": "Это очень хороший фильм.",
+						"focus": "bello",
+						"distractors": [
+							"bella",
+							"belli",
+							"bel"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjectives-6",
+						"text": "Mio nonno ha gli occhi verdi.",
+						"translation": "У моего дедушки зелёные глаза.",
+						"focus": "verdi",
+						"distractors": [
+							"verde",
+							"verdes",
+							"verdo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjectives-7",
+						"text": "Questo è un buon vino.",
+						"translation": "Это хорошее вино.",
+						"focus": "buon",
+						"distractors": [
+							"buono",
+							"buona",
+							"bene"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjectives-8",
+						"text": "Ho molti amici tedeschi.",
+						"translation": "У меня много друзей-немцев.",
+						"focus": "tedeschi",
+						"distractors": [
+							"tedesci",
+							"tedesche",
+							"tedesco"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "Avere: иметь, возраст, голод и холод",
+			"lesson": {
+				"id": "a1-avere",
+				"level": "a1",
+				"title": "Avere: иметь, возраст и avere fame, sete, freddo (ho, hai, ha, abbiamo, avete, hanno)",
+				"summary": "Avere (иметь) говорит о том, что у вас есть, а также о возрасте и самочувствии: Ho trent'anni, ho fame, ho freddo. Где по-русски «мне 30 лет» или «мне холодно», по-итальянски «я имею». H в ho, hai, ha, hanno не читается и только отличает их от o, ai, a, anno.",
+				"pattern": [
+					"io ho, tu hai, lui / lei / Lei ha, noi abbiamo, voi avete, loro hanno",
+					"Quanti anni hai? Ho venticinque anni. (а не Sono venticinque)",
+					"avere fame, sete, freddo, caldo, sonno, paura, fretta, ragione"
+				],
+				"body": [
+					"Avere — неправильный глагол: ho (я имею), hai (ты имеешь), ha (он, она имеет; Lei ha — вы имеете), abbiamo, avete, hanno. H никогда не произносится: ho звучит как o (или), hai как ai (предлог с артиклем), ha как a (предлог «в, к»), hanno как anno (год). Она нужна только чтобы различать эти слова на письме, так что не забывайте её. Avere употребляют там, где по-русски чаще говорят «у меня есть»: Ho una sorella (у меня есть сестра), Hai una penna?, Abbiamo una casa in campagna.",
+					"Возраст по-итальянски «имеют»: Quanti anni hai? (сколько тебе лет?), Ho trent'anni (мне тридцать лет), Mia figlia ha sei anni. Русскоязычные иногда говорят Sono trenta или строят фразу по образцу «мне тридцать», но правильно только с avere, и слово anni обычно произносят. На письме venti anni и trenta anni обычно сливают с апострофом: vent'anni, trent'anni.",
+					"Многие ощущения и состояния, которые по-русски выражаются словами «мне холодно», «я голоден», «мне страшно», по-итальянски — существительные с avere: avere fame (хотеть есть), sete (хотеть пить), freddo (мёрзнуть), caldo (испытывать жару), sonno (хотеть спать), paura (бояться), fretta (торопиться), ragione (быть правым), torto (быть неправым). Раз fame, sete и paura — существительные, их усиливают словом molta, а не molto: Ho molta fame. Freddo и caldo остаются в мужском роде, кто бы ни говорил: женщина говорит Ho freddo, а не Ho fredda. Различайте три фразы, как в русском: Ho freddo (мне холодно), Fa freddo (на улице холодно) и È freddo (о предмете: Il caffè è freddo, кофе холодный)."
+				],
+				"examples": [
+					{
+						"id": "a1-avere-1",
+						"text": "Quanti anni hai?",
+						"translation": "Сколько тебе лет?",
+						"focus": "hai",
+						"distractors": [
+							"ai",
+							"sei",
+							"è"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-avere-2",
+						"text": "Ho ventotto anni.",
+						"translation": "Мне двадцать восемь лет.",
+						"focus": "Ho",
+						"distractors": [
+							"Sono",
+							"O"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-avere-3",
+						"text": "Ho fame! Quando mangiamo?",
+						"translation": "Я есть хочу! Когда будем обедать?",
+						"focus": "Ho",
+						"distractors": [
+							"Sono",
+							"Mi",
+							"O"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-avere-4",
+						"text": "Chiudo la finestra? Hai freddo?",
+						"translation": "Закрыть окно? Тебе холодно?",
+						"focus": "freddo",
+						"distractors": [
+							"fredda",
+							"freddi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-avere-5",
+						"text": "Io e mia moglie abbiamo una casa in campagna.",
+						"translation": "У нас с женой есть дом за городом.",
+						"focus": "abbiamo",
+						"distractors": [
+							"avete",
+							"hanno",
+							"ho"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-avere-6",
+						"text": "I ragazzi hanno sonno.",
+						"translation": "Мальчики хотят спать.",
+						"focus": "hanno",
+						"distractors": [
+							"anno",
+							"ha",
+							"avete"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-avere-7",
+						"text": "Signora, ha un documento, per favore?",
+						"translation": "Синьора, у вас есть документ, пожалуйста?",
+						"focus": "ha",
+						"distractors": [
+							"hai",
+							"a",
+							"ho"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-avere-8",
+						"text": "Avete ragione, ragazzi.",
+						"translation": "Вы правы, ребята.",
+						"focus": "Avete",
+						"distractors": [
+							"Siete",
+							"Hai",
+							"Avere"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"avere"
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "Настоящее время: глаголы на -are",
+			"lesson": {
+				"id": "a1-present-are",
+				"level": "a1",
+				"title": "Настоящее время: глаголы на -are (parlo, parli, parla, parliamo, parlate, parlano)",
+				"summary": "У глаголов на -are, самой большой группы, отбрасывают -are и добавляют -o, -i, -a, -iamo, -ate, -ano: parlo, parli, parla. Настоящее время значит «говорю» и «говорю сейчас», а часто и запланированное будущее. В parlano ударение там же, где в parlo: PAR-la-no.",
+				"pattern": [
+					"parlare: parlo, parli, parla, parliamo, parlate, parlano",
+					"cercare: cerco, cerchi, cerchiamo; mangiare: mangio, mangi, mangiamo",
+					"Che cosa fai? Guardo la TV. (я смотрю сейчас)"
+				],
+				"body": [
+					"Большинство итальянских глаголов оканчивается на -are: parlare (говорить), abitare (жить), lavorare, studiare, mangiare, guardare, ascoltare, aspettare, cercare, pagare, comprare, cominciare. Отбросьте -are и добавьте окончания: parlo, parli, parla, parliamo, parlate, parlano. Спряжение по лицам вам знакомо по русскому, только окончаний для запоминания меньше. Третье лицо множественного числа сохраняет ударение первого лица: PAR-lo, PAR-la-no, A-bi-to, A-bi-ta-no. Произношение parLAno — самая частая ошибка учащихся. Окончание показывает лицо, поэтому подлежащее-местоимение обычно опускают: Lavoro in banca, Abitiamo a Pisa.",
+					"Два правила орфографии сохраняют звучание основы. Глаголы на -care и -gare добавляют h перед i, чтобы c и g остались твёрдыми (к и г): cerco, cerchi, cerchiamo; pago, paghi, paghiamo. Глаголы на -iare не удваивают i: studio, studi, studiamo (а не studii, studiiamo); mangio, mangi, mangiamo; comincio, cominci, cominciamo. Обе i сохраняются в форме tu только у немногих глаголов с ударением на i: sciare, scio, scii; inviare, invio, invii.",
+					"Итальянское настоящее время, как и русское, описывает и то, что происходит обычно (Lavoro a Milano, я работаю в Милане), и то, что происходит прямо сейчас: Che cosa fai? Guardo un film (что делаешь? — смотрю фильм). Оно же описывает запланированное будущее, как русское «завтра я работаю допоздна»: Domani lavoro fino a tardi. Aspettare (ждать), ascoltare (слушать) и cercare (искать) присоединяют дополнение без предлога, как и их русские соответствия: Aspetto l'autobus, Ascolto la radio, Cerco le chiavi. Guardare тоже идёт без предлога, хотя по-русски «смотреть на»: Guardo il mare (смотрю на море)."
+				],
+				"examples": [
+					{
+						"id": "a1-present-are-1",
+						"text": "Io parlo italiano e un po' di tedesco.",
+						"translation": "Я говорю по-итальянски и немного по-немецки.",
+						"focus": "parlo",
+						"distractors": [
+							"parla",
+							"parli",
+							"parlano"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-are-2",
+						"text": "Voi dove abitate?",
+						"translation": "А вы где живёте?",
+						"focus": "abitate",
+						"distractors": [
+							"abitano",
+							"abitiamo",
+							"abiti"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-are-3",
+						"text": "Marta lavora in banca.",
+						"translation": "Марта работает в банке.",
+						"focus": "lavora",
+						"distractors": [
+							"lavori",
+							"lavoro",
+							"lavorano"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-are-4",
+						"text": "Tu che cosa cerchi?",
+						"translation": "А ты что ищешь?",
+						"focus": "cerchi",
+						"distractors": [
+							"cerci",
+							"cerca",
+							"cerchii"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-are-5",
+						"text": "Noi mangiamo sempre alle otto.",
+						"translation": "Мы всегда едим в восемь.",
+						"focus": "mangiamo",
+						"distractors": [
+							"mangiiamo",
+							"mangiate",
+							"mangiano"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-are-6",
+						"text": "I ragazzi ascoltano la musica.",
+						"translation": "Ребята слушают музыку.",
+						"focus": "ascoltano",
+						"distractors": [
+							"ascoltono",
+							"ascolta",
+							"ascoltate"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-are-7",
+						"text": "Signor Neri, Lei fuma?",
+						"translation": "Синьор Нери, вы курите?",
+						"focus": "fuma",
+						"distractors": [
+							"fumi",
+							"fumo",
+							"fumate"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-are-8",
+						"text": "Domani io e Paolo lavoriamo fino a tardi.",
+						"translation": "Завтра мы с Паоло работаем допоздна.",
+						"focus": "lavoriamo",
+						"distractors": [
+							"lavorano",
+							"lavorate",
+							"lavoramo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 10,
+			"label": "Настоящее время: глаголы на -ere и -ire",
+			"lesson": {
+				"id": "a1-present-ere-ire",
+				"level": "a1",
+				"title": "Настоящее время: глаголы на -ere и -ire (prendo, prendi, prende; dormo, dormi, dorme)",
+				"summary": "Глаголы на -ere и -ire получают окончания -o, -i, -e, -iamo, затем -ete или -ite и -ono: prendo, prendete, prendono; dormo, dormite, dormono. Группы различаются только формой voi. Написание основы не меняется, даже когда меняется её звучание: leggo, leggi.",
+				"pattern": [
+					"prendere: prendo, prendi, prende, prendiamo, prendete, prendono",
+					"dormire: dormo, dormi, dorme, dormiamo, dormite, dormono",
+					"leggo (твёрдое g), leggi (мягкое g); conosco (ск), conosci (ш)"
+				],
+				"body": [
+					"Глаголы на -ere и -ire почти полностью совпадают по окончаниям. Prendere (брать): prendo, prendi, prende, prendiamo, prendete, prendono. Dormire (спать): dormo, dormi, dorme, dormiamo, dormite, dormono. Различает группы только voi: prendete, но dormite. Сравните с глаголами на -are: lui parla, но lui prende; loro parlano, но loro prendono. Частые глаголы на -ere: vedere, leggere, scrivere, vivere, chiedere, chiudere, mettere, rispondere, credere, vendere; частые глаголы на -ire этого типа: partire, aprire, sentire, offrire, seguire.",
+					"Как и у глаголов на -are, в третьем лице множественного числа ударение то же, что в первом лице единственного: PREN-do, PREN-do-no; DOR-mo, DOR-mo-no; SCRI-vo, SCRI-vo-no. У многих инфинитивов на -ere ударение тоже падает на основу: PREN-de-re, LEG-ge-re, SCRI-ve-re, но ve-DE-re. Написание основы не меняется никогда, а вот звучание меняется: c и g твёрдые перед o и мягкие перед i и e. В leggo звучит g как в gatto (русское г), в leggi и legge — g как в gelato (примерно дж); в conosco — ск, в conosci и conosce — звук sc из scena, похожий на русское ш, но мягче; так же vinco и vinci (к и ч).",
+					"Prendere — очень полезный глагол: prendere un caffè (выпить кофе), prendere l'autobus (сесть на автобус), prendere il sole (загорать). Sentire значит и «слышать», и «чувствовать»: Senti la musica?, Non mi sento bene (я плохо себя чувствую). Partire — «уезжать, отправляться»: Il treno parte alle nove. Как и любой глагол, настоящее время описывает и то, что происходит сейчас, и запланированное будущее: Che cosa leggi? (что ты читаешь?), Partiamo domani (мы уезжаем завтра)."
+				],
+				"examples": [
+					{
+						"id": "a1-present-ere-ire-1",
+						"text": "Io prendo un caffè, e tu?",
+						"translation": "Я возьму кофе, а ты?",
+						"focus": "prendo",
+						"distractors": [
+							"prende",
+							"prendi",
+							"prendono"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-ere-ire-2",
+						"text": "Voi leggete il giornale?",
+						"translation": "Вы читаете газету?",
+						"focus": "leggete",
+						"distractors": [
+							"leggite",
+							"leggono",
+							"leggiete"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-ere-ire-3",
+						"text": "Il treno parte alle nove.",
+						"translation": "Поезд отправляется в девять.",
+						"focus": "parte",
+						"distractors": [
+							"parti",
+							"partono",
+							"parto"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-ere-ire-4",
+						"text": "I bambini dormono già.",
+						"translation": "Дети уже спят.",
+						"focus": "dormono",
+						"distractors": [
+							"dormeno",
+							"dorme",
+							"dormite"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-ere-ire-5",
+						"text": "Voi quando partite?",
+						"translation": "Вы когда уезжаете?",
+						"focus": "partite",
+						"distractors": [
+							"partete",
+							"partono",
+							"parti"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-ere-ire-6",
+						"text": "Mia madre scrive molte email.",
+						"translation": "Моя мама пишет много писем по электронной почте.",
+						"focus": "scrive",
+						"distractors": [
+							"scrivi",
+							"scrivo",
+							"scrivono"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-ere-ire-7",
+						"text": "Tu senti la musica?",
+						"translation": "Ты слышишь музыку?",
+						"focus": "senti",
+						"distractors": [
+							"sente",
+							"sento",
+							"sentite"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-ere-ire-8",
+						"text": "Noi viviamo a Genova.",
+						"translation": "Мы живём в Генуе.",
+						"focus": "viviamo",
+						"distractors": [
+							"vivemo",
+							"vivete",
+							"vivono"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 11,
+			"label": "Глаголы на -ire с -isc-",
+			"lesson": {
+				"id": "a1-present-isc",
+				"level": "a1",
+				"title": "Глаголы на -ire с -isc- (capisco, finisci, preferisce)",
+				"summary": "Многие глаголы на -ire в четырёх формах вставляют -isc- перед окончанием: capisco, capisci, capisce, capiscono, но capiamo и capite. Так спрягаются capire, finire, preferire и pulire, а dormire и partire нет. Правила нет: какие глаголы берут -isc-, нужно запоминать.",
+				"pattern": [
+					"capire: capisco, capisci, capisce, capiamo, capite, capiscono",
+					"так же: finire, preferire, pulire, spedire; но dormire: dormo, partire: parto",
+					"capisco, capiscono (ск); capisci, capisce (ш)"
+				],
+				"body": [
+					"Большая группа глаголов на -ire вставляет -isc- между основой и окончанием в единственном числе и в третьем лице множественного: capisco (я понимаю), capisci, capisce, capiscono. У noi и voi -isc- нет: capiamo, capite, точно как dormiamo, dormite. Если записать шесть форм в два столбца, формы с -isc- образуют фигуру в виде сапога. К этим глаголам относятся capire, finire, preferire, pulire (убирать, чистить), spedire (отправлять), costruire (строить) и suggerire (советовать). По инфинитиву этого не узнать: partire даёт parto, dormire — dormo, а finire — finisco. Хорошие словари отмечают глаголы с -isc-; запоминайте их по мере знакомства.",
+					"Сочетание sc читается как ск перед o и как звук, похожий на мягкое русское ш, перед i и e, поэтому произношение внутри одного глагола меняется: capisco и capiscono со ск, capisci и capisce с тем же звуком, что в pesce. Ударение падает на i в -isc-: ca-PI-sco, ca-PI-sco-no, а не ca-pi-SCO-no.",
+					"Это повседневные слова. Non capisco (я не понимаю) — первая фраза, которая нужна многим учащимся; на «вы» переспросите: Scusi, può ripetere? A che ora finisci? — вопрос, когда кто-то заканчивает, а finire di + инфинитив значит «закончить что-то делать»: Finisco di lavorare alle sei. После preferire стоит существительное или инфинитив: Preferisco il mare, Preferisco restare a casa. По привычке хочется добавить io (Io non capisco), но, как обычно, нормой будет глагол без местоимения, а io подчёркивает «именно я»."
+				],
+				"examples": [
+					{
+						"id": "a1-present-isc-1",
+						"text": "Scusi, non capisco.",
+						"translation": "Извините, я не понимаю.",
+						"focus": "capisco",
+						"distractors": [
+							"capo",
+							"capio",
+							"capiscio"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-isc-2",
+						"text": "Tu a che ora finisci di lavorare?",
+						"translation": "А ты во сколько заканчиваешь работу?",
+						"focus": "finisci",
+						"distractors": [
+							"finisce",
+							"fini",
+							"finisco"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-isc-3",
+						"text": "Noi preferiamo il mare alla montagna.",
+						"translation": "Мы предпочитаем море горам.",
+						"focus": "preferiamo",
+						"distractors": [
+							"preferisciamo",
+							"preferiscono",
+							"preferite"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-isc-4",
+						"text": "I turisti non capiscono l'italiano.",
+						"translation": "Туристы не понимают по-итальянски.",
+						"focus": "capiscono",
+						"distractors": [
+							"capono",
+							"capisce",
+							"capite"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-isc-5",
+						"text": "Voi capite tutto?",
+						"translation": "Вам всё понятно?",
+						"focus": "capite",
+						"distractors": [
+							"capiscete",
+							"capiscite",
+							"capiscono"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-isc-6",
+						"text": "Carla pulisce la cucina.",
+						"translation": "Карла убирает кухню.",
+						"focus": "pulisce",
+						"distractors": [
+							"pule",
+							"pulisci",
+							"puliscono"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-isc-7",
+						"text": "Il film finisce alle undici.",
+						"translation": "Фильм заканчивается в одиннадцать.",
+						"focus": "finisce",
+						"distractors": [
+							"fine",
+							"finisci",
+							"finiscono"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-isc-8",
+						"text": "Signora, preferisce un tè o un caffè?",
+						"translation": "Синьора, вы будете чай или кофе?",
+						"focus": "preferisce",
+						"distractors": [
+							"preferisci",
+							"prefere",
+							"preferiscono"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"capire",
+					"finire",
+					"preferire"
+				]
+			}
+		},
+		{
+			"row": 12,
+			"label": "Вопросы и вопросительные слова",
+			"lesson": {
+				"id": "a1-questions",
+				"level": "a1",
+				"title": "Вопросы и вопросительные слова (che cosa, chi, dove, quando, come, quanto, perché)",
+				"summary": "Общий вопрос строится, как в русском: порядок слов утвердительного предложения и повышение голоса: Parli inglese? Вопросительное слово стоит первым, глагол сразу за ним: Dove abita Marco? Предлог ставится перед вопросительным словом: Di dove sei?",
+				"pattern": [
+					"Parli inglese? Marco è a casa? (повышение голоса, тот же порядок слов)",
+					"che cosa / che / cosa, chi, dove, quando, come, quanto / quanta / quanti / quante, perché, quale",
+					"вопр. слово + глагол + подлежащее: Dove abita Marco? Di dove sei? Con chi esci?"
+				],
+				"body": [
+					"Общий вопрос (с ответом «да» или «нет») итальянский образует одной интонацией: Parli inglese? — это утверждение Parli inglese с повышением голоса в конце. Так же устроен русский вопрос «Ты говоришь по-английски?», так что здесь можно опираться на родной язык. Подлежащее часто уходит в конец вопроса (È a casa Marco?) или остаётся впереди как тема (Marco è a casa?). Оба варианта нормальны.",
+					"Вопросительные слова: che cosa, che или cosa (что; все три нормативны), chi (кто), dove (где, куда), quando (когда), come (как), quanto (сколько), perché (почему, зачем) и quale (какой, который). Quanto, в отличие от русского «сколько», согласуется с существительным: Quanto costa?, Quanta pasta?, Quanti anni hai?, Quante persone? Перед è quale становится qual, без апострофа: Qual è il tuo numero? Dove перед è становится dov': Dov'è la stazione? Perché значит ещё и «потому что», так что в ответе его можно повторить: Perché studi l'italiano? Perché lavoro a Roma. Пишется оно с острым ударением: perché, а не perchè. Come — это ещё и переспрос: Come? (Что-что?). Вопрос об имени, Come ti chiami?, буквально значит «как ты себя называешь?», и come здесь то же, что в русском «как тебя зовут?»; глагол возвратный, поэтому ti обязателен.",
+					"После вопросительного слова идёт глагол, а подлежащее — за глаголом: Dove abita Marco?, Che cosa fa tuo fratello?, а не Dove Marco abita? В русском «Где Марко живёт?» звучит естественно, поэтому за этим порядком нужно следить. Исключение — perché: после него подлежащее может стоять перед глаголом, так что Perché Marco non viene? вполне нормально. Предлог всегда стоит перед вопросительным словом, как и в русском: Di dove sei? (откуда ты?), Con chi esci stasera? (с кем ты сегодня идёшь гулять?), A che ora parte il treno?"
+				],
+				"examples": [
+					{
+						"id": "a1-questions-1",
+						"text": "— Di dove sei? — Sono di Lecce.",
+						"translation": "— Ты откуда? — Я из Лечче.",
+						"focus": "dove",
+						"distractors": [
+							"quando",
+							"cosa",
+							"come"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-questions-2",
+						"text": "Come ti chiami?",
+						"translation": "Как тебя зовут?",
+						"focus": "Come",
+						"distractors": [
+							"Cosa",
+							"Chi",
+							"Che"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-questions-3",
+						"text": "Quanti anni ha tua sorella?",
+						"translation": "Сколько лет твоей сестре?",
+						"focus": "Quanti",
+						"distractors": [
+							"Quanto",
+							"Quante",
+							"Quanta"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-questions-4",
+						"text": "Che cosa fai stasera?",
+						"translation": "Что ты делаешь сегодня вечером?",
+						"focus": "Che cosa",
+						"distractors": [
+							"Chi",
+							"Dove",
+							"Quando"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-questions-5",
+						"text": "Dove abita Marco?",
+						"translation": "Где живёт Марко?",
+						"focus": "Dove",
+						"distractors": [
+							"Chi",
+							"Che",
+							"Quale"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-questions-6",
+						"text": "— Perché studi l'italiano? — Per lavoro.",
+						"translation": "— Почему ты учишь итальянский? — Для работы.",
+						"focus": "Perché",
+						"distractors": [
+							"Per che",
+							"Perchè",
+							"Chi"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-questions-7",
+						"text": "Quanto costa questa borsa?",
+						"translation": "Сколько стоит эта сумка?",
+						"focus": "Quanto",
+						"distractors": [
+							"Quanta",
+							"Quale",
+							"Come"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-questions-8",
+						"text": "Qual è il tuo numero di telefono?",
+						"translation": "Какой у тебя номер телефона?",
+						"focus": "Qual",
+						"distractors": [
+							"Quali",
+							"Chi",
+							"Quanto"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 13,
+			"label": "Отрицание: non, non... mai, niente, nessuno",
+			"lesson": {
+				"id": "a1-negation",
+				"level": "a1",
+				"title": "Отрицание: non и non... mai, non... niente, non... nessuno",
+				"summary": "Чтобы построить отрицание, поставьте non прямо перед глаголом, как русское «не»: Non parlo tedesco. No — только ответ «нет». С mai, niente и nessuno после глагола non тоже остаётся, как в русском: Non mangio mai carne. Но если отрицательное слово стоит перед глаголом, non не нужно.",
+				"pattern": [
+					"non + глагол: Non parlo tedesco. Non lo so.",
+					"non + глагол + mai / niente / nessuno / più: Non c'è niente. Non vedo nessuno.",
+					"отрицательное слово впереди, без non: Nessuno parla inglese qui."
+				],
+				"body": [
+					"Non ставится прямо перед глаголом: Non parlo tedesco, Marco non lavora oggi. Местоимения-дополнения стоят между non и глаголом: Non lo so (я не знаю), Non mi piace. Non и no различаются так же, как русские «не» и «нет»: no — это ответ на вопрос (No, grazie), и перед глаголом оно не ставится никогда, так что No parlo неправильно. Вспомогательного слова для отрицания, как английское do, в итальянском нет, как нет его и в русском: Non capisco — «я не понимаю».",
+					"С отрицательными словами mai (никогда), niente или nulla (ничего), nessuno (никто) и più (больше не) итальянский ставит non перед глаголом, а отрицательное слово после него: Non mangio mai carne (я никогда не ем мяса), Non c'è niente nel frigo, Non conosco nessuno, Paolo non lavora più qui. Это то же двойное отрицание, что в русском «я никого не знаю», так что здесь можно опираться на родной язык: Mangio mai carne без non неправильно.",
+					"Главное отличие от русского: когда отрицательное слово стоит перед глаголом, non не ставится. По-русски «никто здесь не говорит по-английски», а по-итальянски Nessuno parla inglese qui, без non; так же Niente è impossibile. Nessuno non parla — типичная ошибка русскоязычных. Перед существительным nessuno выступает как прилагательное, множественного числа не имеет и меняется, как артикль un: nessun problema, nessuno studente, nessuna idea, например Non ho nessuna idea (понятия не имею). Mai, niente и nessuno могут быть и отдельным ответом: Mai! Niente. Nessuno."
+				],
+				"examples": [
+					{
+						"id": "a1-negation-1",
+						"text": "Non parlo tedesco.",
+						"translation": "Я не говорю по-немецки.",
+						"focus": "Non",
+						"distractors": [
+							"No",
+							"Nessuno"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-2",
+						"text": "Non mangio mai carne.",
+						"translation": "Я никогда не ем мяса.",
+						"focus": "mai",
+						"distractors": [
+							"no",
+							"nessuno"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-3",
+						"text": "Non c'è niente nel frigo.",
+						"translation": "В холодильнике ничего нет.",
+						"focus": "niente",
+						"distractors": [
+							"nessun",
+							"no"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-4",
+						"text": "Nessuno parla inglese qui.",
+						"translation": "Здесь никто не говорит по-английски.",
+						"focus": "Nessuno",
+						"distractors": [
+							"Non nessuno",
+							"Niente"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-5",
+						"text": "Non conosco nessuno a Milano.",
+						"translation": "Я никого не знаю в Милане.",
+						"focus": "nessuno",
+						"distractors": [
+							"no",
+							"nessun"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-6",
+						"text": "Non lo so.",
+						"translation": "Не знаю.",
+						"focus": "Non lo",
+						"distractors": [
+							"Lo non",
+							"No lo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-7",
+						"text": "Paolo non lavora più qui.",
+						"translation": "Паоло здесь больше не работает.",
+						"focus": "non",
+						"distractors": [
+							"no",
+							"né"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-8",
+						"text": "Nessun problema!",
+						"translation": "Без проблем!",
+						"focus": "Nessun",
+						"distractors": [
+							"Nessuno",
+							"Niente",
+							"Non"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 14,
+			"label": "Числа от 0 до 100 и дальше",
+			"lesson": {
+				"id": "a1-numbers",
+				"level": "a1",
+				"title": "Числа: от 0 до 100 и дальше (ventuno, ventotto; cento, mille, duemila)",
+				"summary": "Как и в русском, десятки идут перед единицами: ventidue (22). Venti, trenta и другие десятки теряют последнюю гласную перед uno и otto: ventuno, ventotto. Mille во множественном числе становится -mila (duemila), а длинные числа, в отличие от русского, пишутся одним словом.",
+				"pattern": [
+					"venti, ventuno, ventidue, ventitré... ventotto, ventinove, trenta",
+					"cento, duecento; mille, duemila; un milione, due milioni di",
+					"1.500 (millecinquecento), 2,5 (due virgola cinque), 3,50 € (tre euro e cinquanta)"
+				],
+				"body": [
+					"От нуля до двадцати: zero, uno, due, tre, quattro, cinque, sei, sette, otto, nove, dieci, undici, dodici, tredici, quattordici, quindici, sedici, diciassette, diciotto, diciannove, venti. Десятки: venti, trenta, quaranta, cinquanta, sessanta, settanta, ottanta, novanta, cento. Между ними сначала идёт десяток, а единицы присоединяются к нему, как в русском «двадцать два»: ventidue, trentacinque, quarantasette. Единицы стоят в конце: ventidue, никогда не dueventi. Перед uno и otto, которые начинаются с гласной, десяток теряет последнюю гласную: ventuno, ventotto, trentuno, trentotto, novantotto. Составные числа на -tre пишутся с острым ударением: ventitré, trentatré.",
+					"Cento (100) и mille (1000) употребляются без un, как русские «сто» и «тысяча» без «одна»: cento euro, mille persone. Cento не меняется (duecento, trecento), а mille во множественном числе становится mila: duemila, tremila. Milione — существительное, поэтому у него есть множественное число, а перед существительным нужен предлог di, примерно как русский родительный падеж: un milione di abitanti, tre milioni di euro. В отличие от русского, числа пишутся одним словом, какими бы длинными они ни были: centocinquanta, duemilaventicinque (2025), centotré (103).",
+					"На письме итальянский отделяет тысячи точкой, а не пробелом, как в русском; десятичные дроби, как и у нас, отделяются запятой: 1.500 — millecinquecento, 2,5 — due virgola cinque. Euro во множественном числе не меняется, как и русское «евро»: un euro, tre euro. Цены называют с e: 3,50 € — tre euro e cinquanta. Перед существительным uno и составные числа с ним меняются, как артикль: un caffè, una birra, ventun anni или ventuno anni. Номера телефонов обычно читают по одной цифре или парами."
+				],
+				"examples": [
+					{
+						"id": "a1-numbers-1",
+						"text": "Mio nonno ha novantadue anni.",
+						"translation": "Моему дедушке девяносто два года.",
+						"focus": "novantadue",
+						"distractors": [
+							"duenovanta",
+							"novanta due"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-2",
+						"text": "Mia sorella ha ventotto anni.",
+						"translation": "Моей сестре двадцать восемь лет.",
+						"focus": "ventotto",
+						"distractors": [
+							"ventiotto",
+							"venti otto"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-3",
+						"text": "Il biglietto costa cento euro.",
+						"translation": "Билет стоит сто евро.",
+						"focus": "cento",
+						"distractors": [
+							"un cento",
+							"centi"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-4",
+						"text": "In questa scuola ci sono mille studenti.",
+						"translation": "В этой школе тысяча учеников.",
+						"focus": "mille",
+						"distractors": [
+							"un mille",
+							"mila",
+							"milli"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-5",
+						"text": "Roma ha quasi tre milioni di abitanti.",
+						"translation": "В Риме почти три миллиона жителей.",
+						"focus": "milioni",
+						"distractors": [
+							"milione",
+							"mila"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-6",
+						"text": "Sono tre euro e cinquanta.",
+						"translation": "С вас три евро пятьдесят.",
+						"focus": "euro",
+						"distractors": [
+							"euri",
+							"euros"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-7",
+						"text": "Abito al numero trentuno.",
+						"translation": "Я живу в доме номер тридцать один.",
+						"focus": "trentuno",
+						"distractors": [
+							"trentauno",
+							"trenta uno"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-8",
+						"text": "L'appartamento costa duemila euro al mese.",
+						"translation": "Квартира стоит две тысячи евро в месяц.",
+						"focus": "duemila",
+						"distractors": [
+							"duemille",
+							"due mille"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 15,
+			"label": "C'è и ci sono",
+			"lesson": {
+				"id": "a1-ce-ci-sono",
+				"level": "a1",
+				"title": "C'è и ci sono: «есть, имеется»",
+				"summary": "C'è (есть, имеется) ставится с существительным в единственном числе, ci sono — во множественном: C'è un bar, Ci sono due bar. Они сообщают, что что-то существует или находится где-то. Чтобы сказать, где находится уже известный предмет, нужен essere: Il bagno è in fondo.",
+				"pattern": [
+					"c'è + ед. ч.: C'è una farmacia qui vicino?",
+					"ci sono + мн. ч.: Ci sono molti turisti. Non ci sono problemi.",
+					"C'è un bagno? (а он есть?) / Dov'è il bagno? Il bagno è lì. (где он?)"
+				],
+				"body": [
+					"C'è — это ci + è с выпавшим i; ci sono остаётся двумя словами, без апострофа. C'è ставится с подлежащим в единственном числе (C'è un bar qui vicino), ci sono — во множественном (Ci sono due bar). Для вопроса достаточно повысить голос: C'è un bancomat? Для отрицания ставят non впереди: Non c'è latte, Non ci sono problemi. В русском «есть» часто опускают («Рядом аптека», «В холодильнике два пива»), а в итальянском c'è и ci sono обязательны: C'è una farmacia qui vicino, а не Qui vicino è una farmacia.",
+					"C'è и ci sono вводят что-то новое: сообщают, что оно существует или находится здесь, поэтому обычно идут с un, una, числами, molti или вовсе без артикля: C'è una farmacia?, Ci sono tre camere, Oggi non c'è lezione. Когда предмет уже известен и вы говорите, где он, используется essere с определённым артиклем: Dov'è la farmacia? La farmacia è in piazza. В русском ту же разницу передаёт порядок слов: «На первом этаже есть туалет?» и «Туалет в конце коридора направо». Сравните: C'è un bagno al piano terra? и Il bagno è in fondo a destra.",
+					"C'è говорят и о людях, которые находятся на месте: C'è Giulia? — вопрос, здесь ли Джулия (по телефону или в дверях); ответ может быть No, non c'è (нет, её нет). Chi c'è? значит «кто там?», а Che cosa c'è? — «что случилось?» или «в чём дело?». Чтобы на что-то указать, итальянцы говорят ecco, а не c'è, как русское «вот»: Ecco il bagno (вот туалет). В разговорной речи во многих регионах вы услышите c'ho вместо ho (у меня есть); это просторечие, и в стандартном письменном итальянском так не пишут."
+				],
+				"examples": [
+					{
+						"id": "a1-ce-ci-sono-1",
+						"text": "Scusi, c'è una farmacia qui vicino?",
+						"translation": "Извините, здесь поблизости есть аптека?",
+						"focus": "c'è",
+						"distractors": [
+							"è",
+							"ci sono",
+							"ci è"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ce-ci-sono-2",
+						"text": "Nel frigo ci sono due birre.",
+						"translation": "В холодильнике две бутылки пива.",
+						"focus": "ci sono",
+						"distractors": [
+							"c'è",
+							"c'sono",
+							"ce sono"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ce-ci-sono-3",
+						"text": "Il bagno è in fondo a destra.",
+						"translation": "Туалет в конце коридора направо.",
+						"focus": "è",
+						"distractors": [
+							"c'è",
+							"ci sono",
+							"ce"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ce-ci-sono-4",
+						"text": "Oggi non c'è lezione.",
+						"translation": "Сегодня занятий нет.",
+						"focus": "c'è",
+						"distractors": [
+							"ci sono",
+							"è",
+							"ce"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ce-ci-sono-5",
+						"text": "Ci sono molti turisti a Venezia.",
+						"translation": "В Венеции много туристов.",
+						"focus": "Ci sono",
+						"distractors": [
+							"C'è",
+							"Ce sono"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ce-ci-sono-6",
+						"text": "Pronto, c'è Giulia?",
+						"translation": "Алло, Джулия дома?",
+						"focus": "c'è",
+						"distractors": [
+							"ci sono",
+							"ce",
+							"ci è"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ce-ci-sono-7",
+						"text": "Quante persone ci sono in classe?",
+						"translation": "Сколько человек в классе?",
+						"focus": "ci sono",
+						"distractors": [
+							"c'è",
+							"ci è",
+							"ce"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ce-ci-sono-8",
+						"text": "Non ci sono problemi.",
+						"translation": "Никаких проблем.",
+						"focus": "ci sono",
+						"distractors": [
+							"c'è",
+							"c'sono",
+							"ce"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 16,
+			"label": "Неправильные глаголы: andare, fare, stare, dare",
+			"lesson": {
+				"id": "a1-irregular-present-1",
+				"level": "a1",
+				"title": "Неправильные глаголы в настоящем времени: andare, fare, stare, dare (vado, faccio, sto, do)",
+				"summary": "Четыре очень частых глагола на -are неправильные: andare (vado, vai, va), fare (faccio, fai, fa), stare (sto, stai, sta) и dare (do, dai, dà). Ударение пишется только в dà (даёт), чтобы отличать его от da (из, от). С fare говорят о погоде и профессии, со stare — о самочувствии.",
+				"pattern": [
+					"andare: vado, vai, va, andiamo, andate, vanno; fare: faccio, fai, fa, facciamo, fate, fanno",
+					"stare: sto, stai, sta, stiamo, state, stanno; dare: do, dai, dà, diamo, date, danno",
+					"Come stai? Sto bene. Che lavoro fai? Fa freddo."
+				],
+				"body": [
+					"Andare (идти, ехать): vado, vai, va, andiamo, andate, vanno. Fare (делать): faccio, fai, fa, facciamo, fate, fanno. Stare (находиться, оставаться): sto, stai, sta, stiamo, state, stanno. Dare (давать): do, dai, dà, diamo, date, danno. Формы noi и voi у andare правильные, что удивляет учащихся: andiamo, andate. Знак ударения есть только у dà, потому что da — предлог «из, от»; у do, va, fa и sta его нет, так что fà и stà — орфографические ошибки. В Тоскане вы услышите vo вместо vado; это региональная форма.",
+					"Andare присоединяет a с названиями городов и с инфинитивом (Vado a Roma, Vado a dormire) и in со странами и многими местами (Vado in Italia, in centro, in banca, in ufficio). Ездят in treno, in macchina, in bici, но ходят a piedi (пешком). Andare охватывает и русское «идти», и «ехать». Fare встречается повсюду: Che lavoro fai? (кем ты работаешь?; ответ Faccio l'insegnante, с артиклем, или Sono insegnante), fare colazione (завтракать), fare la spesa (ходить за продуктами), fare una doccia, fare una domanda (задать вопрос) и о погоде: Fa caldo, Fa freddo, Fa bel tempo.",
+					"Stare значит «оставаться, находиться» (Stasera sto a casa) и служит для разговора о самочувствии: Come stai? Sto bene, grazie; на «вы» — Come sta? Русское «как ты?» подталкивает сказать Come sei?, но это вопрос о том, какой человек, а не как у него дела. Come va? (как дела?) — дружеский вариант. Dare — «давать» (Ti do il mio numero), он встречается в полезных выражениях: dare una mano (помочь), dare un esame (сдавать экзамен), dare del tu (обращаться на «ты»). Со stare строится и sto mangiando (я сейчас ем), об этом будет отдельный урок."
+				],
+				"examples": [
+					{
+						"id": "a1-irregular-present-1-1",
+						"text": "Stasera io vado al cinema, e tu?",
+						"translation": "Сегодня вечером я иду в кино, а ты?",
+						"focus": "vado",
+						"distractors": [
+							"ando",
+							"vai",
+							"va"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-present-1-2",
+						"text": "Tu che lavoro fai?",
+						"translation": "А ты кем работаешь?",
+						"focus": "fai",
+						"distractors": [
+							"fa",
+							"faci",
+							"fate"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-present-1-3",
+						"text": "Ciao Luca, come stai?",
+						"translation": "Привет, Лука, как дела?",
+						"focus": "stai",
+						"distractors": [
+							"stei",
+							"stà"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-present-1-4",
+						"text": "Oggi fa molto freddo.",
+						"translation": "Сегодня очень холодно.",
+						"focus": "fa",
+						"distractors": [
+							"ha",
+							"fà",
+							"sta"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-present-1-5",
+						"text": "Noi facciamo colazione al bar.",
+						"translation": "Мы завтракаем в баре.",
+						"focus": "facciamo",
+						"distractors": [
+							"faciamo",
+							"fammo",
+							"fanno"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-present-1-6",
+						"text": "Mi dai il tuo numero?",
+						"translation": "Дашь мне свой номер?",
+						"focus": "dai",
+						"distractors": [
+							"da",
+							"dari",
+							"do"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-present-1-7",
+						"text": "Il professore dà un libro a ogni studente.",
+						"translation": "Преподаватель даёт каждому студенту книгу.",
+						"focus": "dà",
+						"distractors": [
+							"da",
+							"dai",
+							"danno"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-present-1-8",
+						"text": "Dove vanno i ragazzi?",
+						"translation": "Куда идут ребята?",
+						"focus": "vanno",
+						"distractors": [
+							"vano",
+							"andano",
+							"va"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"andare",
+					"fare",
+					"stare",
+					"dare"
+				]
+			}
+		},
+		{
+			"row": 17,
+			"label": "Неправильные глаголы: venire, uscire, dire, bere",
+			"lesson": {
+				"id": "a1-irregular-present-2",
+				"level": "a1",
+				"title": "Неправильные глаголы в настоящем времени: venire, uscire, dire, bere (vengo, esco, dico, bevo)",
+				"summary": "Venire (vengo, vieni, viene), uscire (esco, esci, esce), dire (dico, dici, dice) и bere (bevo, bevi, beve) неправильные, но подчиняются закономерностям. Venire — движение к говорящему или к собеседнику: Vieni con noi? Uscire — «выходить», dire — «сказать».",
+				"pattern": [
+					"venire: vengo, vieni, viene, veniamo, venite, vengono; uscire: esco, esci, esce, usciamo, uscite, escono",
+					"dire: dico, dici, dice, diciamo, dite, dicono; bere: bevo, bevi, beve, beviamo, bevete, bevono",
+					"Vieni con noi? Vengo da Londra. Esco con gli amici."
+				],
+				"body": [
+					"Venire (приходить): vengo, vieni, viene, veniamo, venite, vengono; g появляется перед o (vengo, vengono), а ie — в vieni и viene. Uscire (выходить): esco, esci, esce, usciamo, uscite, escono; u превращается в e везде, где основа под ударением, поэтому u инфинитива сохраняют только noi и voi. Dire (говорить, сказать): dico, dici, dice, diciamo, dite, dicono, на основе старой формы dicere, с dite в voi. Bere (пить): bevo, bevi, beve, beviamo, bevete, bevono, это правильный глагол на -ere с основой bev- от старого bevere. Следите за звуками: dico и dicono с твёрдым c (к), dici и dice с мягким (ч); esco и escono со ск, esci и esce с мягким ш.",
+					"Venire — движение туда, где находится говорящий или собеседник, или присоединение к ним: Vieni al cinema con noi? (пойдёшь с нами в кино?), Vengo anch'io! Здесь русскоязычные часто ошибаются: по-русски «пойдёшь с нами?», а по-итальянски нужен venire, не andare. Andare — движение куда-то ещё: Vado al cinema. Чтобы присоединиться к кому-то (con noi, con me), берите venire. Venire da говорит о происхождении: Vengo da Londra (я из Лондона), Da dove vieni? Uscire — «выходить»: и провести вечер вне дома, и выйти из здания: Il sabato esco con gli amici, Esco di casa alle otto (обратите внимание на di casa), Esco dall'ufficio alle sei.",
+					"Русское «говорить» по-итальянски — два разных глагола. Dire — «сказать, говорить что-то»; то, что говорят, — прямое дополнение: Che cosa dici? (что ты говоришь?), Come si dice «window» in italiano? (как по-итальянски будет «window»?). Говорить на языке или разговаривать с кем-то — parlare: Parlo inglese, Parlo con Marco. Bere — «пить» вообще (Non bevo alcol); когда заказывают, итальянцы часто говорят prendere: Prendo un'acqua frizzante. Типичные формы учащихся вроде veno, usco, dicete и beo неправильны; выучите шесть форм каждого глагола, как маленькую песенку."
+				],
+				"examples": [
+					{
+						"id": "a1-irregular-present-2-1",
+						"text": "Stasera usciamo, vieni con noi?",
+						"translation": "Сегодня вечером мы идём гулять, пойдёшь с нами?",
+						"focus": "vieni",
+						"distractors": [
+							"veni",
+							"vengi",
+							"vai"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-present-2-2",
+						"text": "Io vengo da Manchester, e tu?",
+						"translation": "Я из Манчестера, а ты?",
+						"focus": "vengo",
+						"distractors": [
+							"veno",
+							"vado",
+							"vieno"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-present-2-3",
+						"text": "Il sabato esco con gli amici.",
+						"translation": "По субботам я гуляю с друзьями.",
+						"focus": "esco",
+						"distractors": [
+							"usco",
+							"uscio",
+							"escio"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-present-2-4",
+						"text": "Voi a che ora uscite dall'ufficio?",
+						"translation": "А вы во сколько уходите с работы?",
+						"focus": "uscite",
+						"distractors": [
+							"escite",
+							"escono",
+							"uscete"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-present-2-5",
+						"text": "Come si dice «window» in italiano?",
+						"translation": "Как по-итальянски будет «window»?",
+						"focus": "dice",
+						"distractors": [
+							"dici",
+							"dire",
+							"dichi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-present-2-6",
+						"text": "Che cosa dite, ragazzi?",
+						"translation": "Что вы говорите, ребята?",
+						"focus": "dite",
+						"distractors": [
+							"dicete",
+							"dicite"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-present-2-7",
+						"text": "Mio padre non beve vino.",
+						"translation": "Мой отец не пьёт вино.",
+						"focus": "beve",
+						"distractors": [
+							"bere",
+							"bevi",
+							"bevono"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-present-2-8",
+						"text": "— Che cosa bevete? — Due birre, grazie.",
+						"translation": "— Что будете пить? — Два пива, спасибо.",
+						"focus": "bevete",
+						"distractors": [
+							"bevite",
+							"beete",
+							"beviete"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"venire",
+					"uscire",
+					"dire",
+					"bere"
+				]
+			}
+		}
+	]
+}

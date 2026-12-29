@@ -1,0 +1,2193 @@
+{
+	"level": {
+		"id": "b1"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "Trapassato prossimo: прошедшее до прошедшего",
+			"lesson": {
+				"id": "b1-trapassato-prossimo",
+				"level": "b1",
+				"title": "Trapassato prossimo: прошедшее до прошедшего",
+				"summary": "Trapassato prossimo (avevo finito, ero uscita) ставит одно прошлое событие раньше другого: quando siamo arrivati, il treno era già partito. Он строится как passato prossimo, только вспомогательный глагол стоит в imperfetto.",
+				"pattern": [
+					"imperfetto от avere или essere + причастие: avevo finito, eri partita, erano usciti",
+					"Quando siamo arrivati, il treno era già partito. (сначала partito, потом arrivati)",
+					"già, mai, ancora, appena между двумя частями: non avevo mai visto il mare"
+				],
+				"body": [
+					"Trapassato prossimo — это passato prossimo, сдвинутый на шаг назад. Возьмите тот же вспомогательный глагол, что и в passato prossimo, поставьте его в imperfetto и добавьте причастие: avevo, avevi, aveva, avevamo, avevate, avevano + finito; ero, eri, era, eravamo, eravate, erano + partito. Всё, что вы знаете о passato prossimo, остаётся в силе: большинство глаголов движения к цели и изменения состояния, а также все возвратные глаголы спрягаются с essere, и при essere причастие согласуется с подлежащим (le ragazze erano già uscite, mi ero addormentata). При avere причастие согласуется только с местоимением, которое стоит перед ним: l'avevo già vista.",
+					"Употребляйте его для события, которое к определённому моменту в прошлом, о котором идёт речь, уже закончилось. Quando siamo arrivati alla stazione, il treno era già partito: сначала ушёл поезд, потом пришли мы. Сравните с Quando siamo arrivati, il treno è partito: здесь поезд уходит после нашего прихода, в тот самый момент, когда мы оказываемся на месте. Trapassato также называет причину прошлой ситуации (Ero stanchissima perché la notte prima non avevo dormito), то, что случилось впервые (Non avevo mai visto il mare prima di quel viaggio), и то, что кто-то сказал или понял о более раннем событии (Marta mi ha detto che aveva perso le chiavi).",
+					"Короткие наречия стоят между вспомогательным глаголом и причастием, как и в passato prossimo: avevo già mangiato, non era ancora tornato, non l'avevo mai sentito, ero appena uscito («я только что вышел»). В романах и книгах по истории вам встретится и trapassato remoto — ebbi finito, fu partito. Он употребляется только в придаточных времени (после appena, dopo che, quando), когда в главном предложении стоит passato remoto: Dopo che ebbe finito, uscì. Его достаточно узнавать: в устной речи им никто не пользуется.",
+					"В русском языке одно прошедшее время, и порядок событий передают вид глагола и контекст: «Марта сказала, что потеряла ключи», «я понял, что забыл бумажник». Итальянский так не делает: Mi sono accorto che avevo dimenticato il portafoglio. Если остаться в passato prossimo, порядок событий становится неясным, поэтому в рассказе о прошлом проверяйте, не случилось ли одно событие ещё раньше другого. Вспомогательный глагол выбирается так же, как в passato prossimo: avevo nuotato и avevo camminato, но mi era piaciuto и era costato molto."
+				],
+				"examples": [
+					{
+						"id": "b1-trapassato-prossimo-1",
+						"text": "Quando siamo arrivati alla stazione, il treno era già partito.",
+						"translation": "Когда мы приехали на вокзал, поезд уже ушёл.",
+						"focus": "era",
+						"distractors": [
+							"aveva",
+							"ha",
+							"fosse"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-trapassato-prossimo-2",
+						"text": "Ero stanchissima perché la notte prima non avevo dormito.",
+						"translation": "Я страшно устала, потому что предыдущую ночь не спала.",
+						"focus": "avevo dormito",
+						"distractors": [
+							"ero dormita",
+							"avevo dormita",
+							"avevo dormire"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-trapassato-prossimo-3",
+						"text": "Marta mi ha detto che aveva perso le chiavi di casa.",
+						"translation": "Марта сказала мне, что потеряла ключи от дома.",
+						"focus": "aveva perso",
+						"distractors": [
+							"era persa",
+							"aveva perdere",
+							"avevo persa"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-trapassato-prossimo-4",
+						"text": "Non avevo mai visto il mare prima di quel viaggio.",
+						"reading": "/non aˈvevo ˈmai ˈvisto il ˈmare ˈprima di kwel ˈvjadd͡ʒo/",
+						"translation": "До той поездки я никогда не видел моря.",
+						"focus": "avevo",
+						"distractors": [
+							"ero",
+							"abbia",
+							"avuto"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-trapassato-prossimo-5",
+						"text": "Le ragazze erano già uscite quando ho chiamato.",
+						"translation": "Девушки уже ушли, когда я позвонил.",
+						"focus": "uscite",
+						"distractors": [
+							"uscito",
+							"uscita",
+							"usciti"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-trapassato-prossimo-6",
+						"text": "Mi sono accorto che avevo dimenticato il portafoglio a casa.",
+						"translation": "Я понял, что забыл бумажник дома.",
+						"focus": "avevo dimenticato",
+						"distractors": [
+							"ero dimenticato",
+							"avevo dimenticata",
+							"avevo dimenticare"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-trapassato-prossimo-7",
+						"text": "Avevo già letto quel libro, quindi non l'ho comprato.",
+						"translation": "Я уже читал эту книгу, поэтому не стал её покупать.",
+						"focus": "già",
+						"distractors": [
+							"mai",
+							"ancora",
+							"niente"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "Passato remoto: как его узнавать и кто им пользуется",
+			"lesson": {
+				"id": "b1-passato-remoto",
+				"level": "b1",
+				"title": "Passato remoto: узнаём его в книгах и на юге",
+				"summary": "Passato remoto (parlò, fu, nacque) рассказывает о завершённых событиях в истории, романах и сказках. В повседневной речи большинство итальянцев пользуется passato prossimo; на юге passato remoto звучит и в устной речи.",
+				"pattern": [
+					"-are: parlai, parlasti, parlò, parlammo, parlaste, parlarono",
+					"-ere: credei (credetti), credé (credette), crederono (credettero) / -ire: partii, partì, partirono",
+					"неправильные в 1, 3 и 6 лице: ebbi, ebbe, ebbero; feci, fece, fecero; nacqui, nacque, nacquero"
+				],
+				"body": [
+					"Passato remoto — время письменного повествования. Правильные глаголы получают окончания -ai, -asti, -ò, -ammo, -aste, -arono (-are), -ei, -esti, -é, -emmo, -este, -erono (-ere; у многих также -etti, -ette, -ettero: credetti, credette) и -ii, -isti, -ì, -immo, -iste, -irono (-ire). Многие частые глаголы неправильные, но почти всегда в одних и тех же трёх лицах — io, lui/lei и loro, а остальные лица правильные: ebbi, avesti, ebbe, avemmo, aveste, ebbero. Выучите форму io, и остальное из неё следует: feci (fece, fecero), dissi (disse, dissero), vidi, venni, volli, presi, misi, scrissi, lessi, scelsi, nacqui, diedi, stetti. Essere неправильный во всех формах: fui, fosti, fu, fummo, foste, furono.",
+					"Где он встречается: в истории (Dante nacque a Firenze nel 1265; Nel 1946 gli italiani scelsero la repubblica), в биографиях, в газетных рассказах о прошлом, в любом романе и любой сказке (C'era una volta un re... Il principe salì sul cavallo e partì). Обратите внимание: imperfetto сохраняет свою роль фона и описания — C'era una volta, era un periodo difficile. Время меняют только события.",
+					"В устной речи картина зависит от региона. На севере passato remoto из разговора практически исчез: ieri ho visto un film. В Тоскане употребляют оба времени, оставляя passato remoto для событий, которые ощущаются далёкими. На большей части юга — на Сицилии, в Калабрии, в Апулии — многие говорят passato remoto о любом завершённом событии, даже со словом ieri: Ieri andai al mare. Это региональное употребление. Изучающим язык лучше рассказывать о повседневном в passato prossimo, а passato remoto оставить для письма, истории и чтения.",
+					"Следите за ударением. В правильной форме loro оно падает на гласный перед -rono: parlàrono, arrivàrono, finìrono, credérono, — в отличие от настоящего времени pàrlano. В неправильных формах loro ударение на основе: èbbero, fécero, dìssero. Формы на -ò, -é, -ì пишутся со знаком ударения, который меняет смысл: parlo — «я говорю», parlò — «он сказал, заговорил». Неправильные формы вроде fu (essere), fece (fare) или ebbe (avere) легко не узнать, поэтому учите их как отдельные слова. В разговоре русскому «был», «имел», «сделал» соответствуют ero, avevo, sono stato, ho fatto, а не fui и ebbi."
+				],
+				"examples": [
+					{
+						"id": "b1-passato-remoto-1",
+						"text": "Dante nacque a Firenze nel 1265.",
+						"translation": "Данте родился во Флоренции в 1265 году.",
+						"focus": "nacque",
+						"distractors": [
+							"naque",
+							"nascè",
+							"nascì"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passato-remoto-2",
+						"text": "Il principe salì sul cavallo e partì.",
+						"translation": "Принц сел на коня и уехал.",
+						"focus": "partì",
+						"distractors": [
+							"partò",
+							"partiò",
+							"partette"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passato-remoto-3",
+						"text": "Quando lo vide, capì subito che qualcosa non andava.",
+						"translation": "Когда он его увидел, он сразу понял, что что-то не так.",
+						"focus": "vide",
+						"distractors": [
+							"vedì",
+							"vise",
+							"vedò"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passato-remoto-4",
+						"text": "Gli invitati arrivarono tardi e mangiarono in silenzio.",
+						"reading": "/ʎi inviˈtati arriˈvarono ˈtardi e manˈd͡ʒarono in siˈlɛnt͡sjo/",
+						"translation": "Гости пришли поздно и ели молча.",
+						"focus": "arrivarono",
+						"distractors": [
+							"arrivorono",
+							"arrivarano",
+							"arrivettero"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passato-remoto-5",
+						"text": "Nel 1946 gli italiani scelsero la repubblica.",
+						"translation": "В 1946 году итальянцы выбрали республику.",
+						"focus": "scelsero",
+						"distractors": [
+							"scegliettero",
+							"scelserono",
+							"sceglirono"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passato-remoto-6",
+						"text": "Ieri sera ho visto un film bellissimo.",
+						"translation": "Вчера вечером я посмотрел прекрасный фильм.",
+						"focus": "ho visto",
+						"distractors": [
+							"ho vista",
+							"ho vedere",
+							"sono visto"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passato-remoto-7",
+						"text": "Fu un periodo difficile, ma ebbero il coraggio di ricominciare.",
+						"translation": "Это было трудное время, но у них хватило мужества начать всё заново.",
+						"focus": "ebbero",
+						"distractors": [
+							"ebberono",
+							"averono",
+							"abbero"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passato-remoto-8",
+						"text": "Mi dissero che era tutto pronto.",
+						"translation": "Мне сказали, что всё готово.",
+						"focus": "dissero",
+						"distractors": [
+							"dicerono",
+							"disserono",
+							"dicettero"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "Gerundio: stare + gerundio в прошлом, gerundio как деепричастие",
+			"lesson": {
+				"id": "b1-gerund-periphrases",
+				"level": "b1",
+				"title": "Gerundio: stavo facendo, stavo per и sbagliando s'impara",
+				"summary": "Stavo facendo — действие, которое шло в прошлом и было прервано другим; stavo per fare — «вот-вот, собирался». Сам по себе gerundio говорит, каким образом, когда или почему: sbagliando s'impara, essendo stanco.",
+				"pattern": [
+					"imperfetto от stare + gerundio: stavo uscendo quando ha squillato il telefono",
+					"stare per + инфинитив: stavamo per partire (мы уже собирались уходить)",
+					"gerundio сам по себе, то же подлежащее: imparo guardando film / tornando a casa, ho incontrato Luca"
+				],
+				"body": [
+					"Gerundio оканчивается на -ando у глаголов на -are и на -endo у остальных: parlando, leggendo, partendo, finendo. Некоторые берут старую основу, ту же, что в imperfetto: facendo, dicendo, bevendo. Sto facendo для того, что происходит сейчас, вы уже знаете. В прошлом та же конструкция стоит в imperfetto и обозначает действие, которое шло, когда случилось что-то другое: Stavo uscendo di casa quando ha squillato il telefono. В passato prossimo её поставить нельзя: для законченного отрезка времени итальянский берёт простой passato prossimo — Ieri ho studiato tutto il pomeriggio, и никогда sono stato studiando. Русское «я весь день занимался», хотя глагол несовершенного вида, — это тоже ho studiato. Глаголы состояния, такие как sapere, avere или essere, с stare + gerundio вообще не употребляются.",
+					"Stare per + инфинитив значит «вот-вот, собираться что-то сделать»: Stavamo per partire quando ha cominciato a piovere; Sto per uscire, ti richiamo dopo. В Риме и в значительной части Центральной Италии для действия в процессе можно услышать stare a + инфинитив: sto a mangià вместо sto mangiando. Это региональная форма, держитесь stare + gerundio.",
+					"Сам по себе gerundio заменяет целое придаточное, и его подлежащее совпадает с подлежащим главного глагола — так же, как у русского деепричастия. Он говорит, каким образом что-то делается: Ho imparato l'italiano guardando film in lingua originale («смотря фильмы»), и пословица Sbagliando s'impara («на ошибках учатся»). Он говорит, когда: Tornando a casa, ho incontrato Luca («возвращаясь домой»). И он называет причину: Essendo stanco, sono rimasto a casa. Местоимения присоединяются к концу: Ascoltandolo parlare, ho capito che era nervoso; со stare они могут стоять впереди или в конце: lo stavo guardando или stavo guardandolo.",
+					"Правило одного подлежащего вам знакомо по русскому: «Подъезжая к станции, у меня слетела шляпа» — ошибка в обоих языках. L'ho visto uscendo значит «я видел его, когда (сам) выходил», а не «когда выходил он». Не ставьте gerundio туда, где итальянский требует инфинитива: mi piace nuotare («люблю плавать»), prima di partire («перед отъездом»), grazie di essere venuto («спасибо, что пришёл»). Sto andando не выражает и будущего: «я завтра еду» — vado domani. Союз перед gerundio не нужен: Sbagliando s'impara."
+				],
+				"examples": [
+					{
+						"id": "b1-gerund-periphrases-1",
+						"text": "Stavo uscendo di casa quando ha squillato il telefono.",
+						"translation": "Я выходил из дома, когда зазвонил телефон.",
+						"focus": "Stavo uscendo",
+						"distractors": [
+							"Sono stato uscendo",
+							"Stavo uscito",
+							"Sto uscendo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerund-periphrases-2",
+						"text": "Sbagliando s'impara.",
+						"translation": "На ошибках учатся.",
+						"focus": "Sbagliando",
+						"distractors": [
+							"Sbagliato",
+							"Sbagliare",
+							"Sbaglando"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerund-periphrases-3",
+						"text": "Ho imparato l'italiano guardando film in lingua originale.",
+						"translation": "Я выучил итальянский, смотря фильмы на языке оригинала.",
+						"focus": "guardando",
+						"distractors": [
+							"guardare",
+							"guardato",
+							"guardendo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerund-periphrases-4",
+						"text": "Ieri ho studiato tutto il pomeriggio.",
+						"translation": "Вчера я занимался всю вторую половину дня.",
+						"focus": "ho studiato",
+						"distractors": [
+							"sono stato studiando",
+							"stavo studiato",
+							"ho stato studiando"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerund-periphrases-5",
+						"text": "Essendo stanco, sono rimasto a casa.",
+						"translation": "Так как я устал, я остался дома.",
+						"focus": "Essendo",
+						"distractors": [
+							"Essente",
+							"Essere",
+							"Essuto"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerund-periphrases-6",
+						"text": "Tornando a casa, ho incontrato Luca.",
+						"reading": "/torˈnando a ˈkasa ɔ iŋkonˈtrato ˈluka/",
+						"translation": "Возвращаясь домой, я встретил Луку.",
+						"focus": "Tornando",
+						"distractors": [
+							"Tornare",
+							"Tornendo",
+							"Tornante"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerund-periphrases-7",
+						"text": "Stavamo per partire quando ha cominciato a piovere.",
+						"translation": "Мы уже собирались уходить, когда начался дождь.",
+						"focus": "per",
+						"distractors": [
+							"di",
+							"da",
+							"che"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerund-periphrases-8",
+						"text": "Ascoltandolo parlare, ho capito che era nervoso.",
+						"translation": "Слушая, как он говорит, я понял, что он нервничает.",
+						"focus": "Ascoltandolo",
+						"distractors": [
+							"Lo ascoltando",
+							"Ascoltandogli"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "Futuro anteriore: «когда сделаешь» и догадка о прошлом",
+			"lesson": {
+				"id": "b1-futuro-anteriore",
+				"level": "b1",
+				"title": "Futuro anteriore: quando avrai finito и sarà uscito",
+				"summary": "Futuro anteriore (avrò finito, sarà uscito) обозначает будущее действие, которое закончится раньше другого, — quando avrai finito, — и догадку о прошлом: non risponde, sarà già uscito.",
+				"pattern": [
+					"futuro от avere или essere + причастие: avrò finito, sarai arrivata, saranno usciti",
+					"quando, appena, dopo che + futuro anteriore, затем futuro: appena sarò arrivata, ti scriverò",
+					"догадка: sarà a casa (сейчас) / sarà uscito (в прошлом) / avrà avuto ottant'anni"
+				],
+				"body": [
+					"Futuro anteriore строится как passato prossimo, только вспомогательный глагол стоит в futuro: avrò, avrai, avrà, avremo, avrete, avranno + finito; sarò, sarai, sarà, saremo, sarete, saranno + partito, с согласованием, знакомым вам по essere. Его первая задача — будущее действие, которое завершится раньше другого будущего, обычно после quando, appena («как только») и dopo che: Quando avrai finito i compiti, potrai uscire; Appena sarò arrivata a Roma, ti scriverò. С entro («к, не позднее») он обозначает срок: Entro venerdì avremo finito il lavoro.",
+					"В непринуждённой речи многие итальянцы упрощают и говорят quando finisci, chiamami или appena arrivo, ti scrivo, с настоящим временем. Это нормально и правильно; futuro anteriore — более тщательный вариант, и именно его вы будете встречать в текстах. Можно услышать и passato prossimo: quando hai finito, chiamami; в речи это распространено, но на письме держитесь futuro anteriore.",
+					"Вторая задача очень частая в разговоре: догадка о прошлом. Как futuro выражает догадку о настоящем (Sarà a casa, a quest'ora — «в такой час он, наверное, дома»), так futuro anteriore — догадку о том, что уже случилось: Non risponde al telefono: sarà già uscito («наверное, уже ушёл»); Quando l'ho conosciuto, avrà avuto più di ottant'anni. Так итальянцы и размышляют вслух: Dove avrò messo gli occhiali? («Куда же я дел очки?») Почти то же значит Deve essere uscito, и в речи употребительны оба варианта.",
+					"В русском языке нет отдельного предбудущего времени: «когда закончишь», «как только приеду» — это будущее совершенного вида, и вид сам показывает, что одно действие завершится раньше другого. В итальянском эту работу делает futuro anteriore: на письме и в тщательной речи — quando avrai finito; разговорные варианты с настоящим временем вы видели выше. Для догадки русский говорит «наверное», «должно быть», и рука тянется к dovere; но sarà uscito встречается по меньшей мере так же часто, как deve essere uscito, так что не избегайте его. В обоих случаях вспомогательный глагол тот же, что в passato prossimo: sarà uscito, avrà mangiato."
+				],
+				"examples": [
+					{
+						"id": "b1-futuro-anteriore-1",
+						"text": "Quando avrai finito i compiti, potrai uscire.",
+						"translation": "Когда сделаешь уроки, сможешь пойти погулять.",
+						"focus": "avrai finito",
+						"distractors": [
+							"sarai finito",
+							"avrai finita",
+							"avrai finire"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-futuro-anteriore-2",
+						"text": "Non risponde al telefono: sarà già uscito.",
+						"translation": "Он не отвечает на звонки: наверное, уже ушёл.",
+						"focus": "sarà",
+						"distractors": [
+							"avrà",
+							"sia",
+							"è stato"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-futuro-anteriore-3",
+						"text": "Dove avrò messo gli occhiali?",
+						"translation": "Куда же я дел очки?",
+						"focus": "avrò messo",
+						"distractors": [
+							"sarò messo",
+							"avrò mettuto",
+							"avrò messi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-futuro-anteriore-4",
+						"text": "Appena sarò arrivata a Roma, ti scriverò.",
+						"translation": "Как только приеду в Рим, я тебе напишу.",
+						"focus": "sarò arrivata",
+						"distractors": [
+							"avrò arrivata",
+							"avrò arrivato",
+							"sarò arrivare"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-futuro-anteriore-5",
+						"text": "Sarà a casa, a quest'ora.",
+						"reading": "/saˈra a ˈkasa a kwesˈtora/",
+						"translation": "В такой час он, наверное, дома.",
+						"focus": "Sarà",
+						"distractors": [
+							"Sia",
+							"Sarrà",
+							"Avrà"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-futuro-anteriore-6",
+						"text": "Quando l'ho conosciuto, avrà avuto più di ottant'anni.",
+						"translation": "Когда я с ним познакомился, ему было, наверное, за восемьдесят.",
+						"focus": "avrà avuto",
+						"distractors": [
+							"sarà avuto",
+							"avrà stato",
+							"avrà avere"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-futuro-anteriore-7",
+						"text": "Entro venerdì avremo finito il lavoro.",
+						"translation": "К пятнице мы закончим работу.",
+						"focus": "avremo finito",
+						"distractors": [
+							"saremo finiti",
+							"avremo finire",
+							"avessimo finito"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "Condizionale passato: сожаление и будущее в прошедшем",
+			"lesson": {
+				"id": "b1-condizionale-passato",
+				"level": "b1",
+				"title": "Condizionale passato: avrei voluto и ha detto che sarebbe venuto",
+				"summary": "Condizionale passato (avrei fatto, sarei venuto) говорит о том, что случилось бы или должно было случиться. Ещё им выражают будущее с точки зрения прошлого: ha detto che sarebbe venuto, где по-русски «сказал, что придёт».",
+				"pattern": [
+					"condizionale от avere или essere + причастие: avrei voluto, saresti venuta, avrebbero vinto",
+					"сожаление и упрёк: avrei voluto, avrei potuto, avresti dovuto dirmelo",
+					"будущее в прошедшем: Marco ha detto che sarebbe venuto (не verrebbe)"
+				],
+				"body": [
+					"Поставьте вспомогательный глагол в condizionale и добавьте причастие: avrei, avresti, avrebbe, avremmo, avreste, avrebbero + fatto; sarei, saresti, sarebbe, saremmo, sareste, sarebbero + venuto, с обычным согласованием. Эта форма говорит о том, что могло бы произойти, но не произошло: Al tuo posto, avrei accettato subito; Sarei venuto volentieri, ma avevo la febbre. Русское «я бы согласился» может относиться и к настоящему, и к прошлому; итальянский для прошлого требует отдельной формы. С модальными глаголами она выражает сожаление и упрёк: Avrei voluto studiare medicina («мне хотелось бы, я хотел»); Avrei potuto aiutarti («я мог бы тебе помочь»); Avresti dovuto dirmelo prima! («тебе следовало сказать мне»).",
+					"Вторая задача удивляет всех, кто учит итальянский: это будущее с точки зрения прошлого момента. Marco ha detto che sarebbe venuto alla festa; Ero sicura che avrebbero vinto loro. По-русски здесь простое будущее («сказал, что придёт», «была уверена, что выиграют они»), а нормативный итальянский берёт condizionale passato, даже если праздник ещё не наступил: Ieri mi ha detto che domani sarebbe passato. В речи можно услышать и imperfetto — ha detto che veniva; это разговорно, но распространено.",
+					"Газеты пользуются этой формой, чтобы передать неподтверждённые сведения: Secondo i giornali, il ladro sarebbe fuggito in Svizzera («вор якобы бежал в Швейцарию»). Сам глагол отделяет журналиста от утверждения; по-русски для этого добавляют «якобы» или «по некоторым данным». Условные предложения, которые сочетаются с этой формой (se avessi saputo, sarei venuto), будут позже, вместе с congiuntivo trapassato.",
+					"Не стройте упрёк как dovresti avere detto: по-итальянски это только предположение (dovresti averlo già ricevuto — «ты уже должен был его получить»). Для упрёка в прошедшее ставится сам модальный глагол: avresti dovuto dire, avrei potuto fare. Вспомогательный глагол обычно берётся от инфинитива: avrei dovuto studiare, но sarei dovuto partire. Самая частая ошибка всех изучающих — ha detto che verrebbe: повторяйте sarebbe venuto, пока форма не начнёт приходить сама. Avere или essere выбирайте так же, как в passato prossimo: avrei camminato, но mi sarebbe piaciuto."
+				],
+				"examples": [
+					{
+						"id": "b1-condizionale-passato-1",
+						"text": "Avrei voluto studiare medicina, ma non ho superato il test d'ingresso.",
+						"translation": "Мне хотелось изучать медицину, но я не прошёл вступительный тест.",
+						"focus": "Avrei voluto",
+						"distractors": [
+							"Vorrei avuto",
+							"Avrei volere",
+							"Sarei voluto"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-condizionale-passato-2",
+						"text": "Avresti dovuto dirmelo prima!",
+						"translation": "Тебе следовало сказать мне раньше!",
+						"focus": "Avresti dovuto",
+						"distractors": [
+							"Dovresti avere",
+							"Avresti dovere",
+							"Saresti dovuto"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-condizionale-passato-3",
+						"text": "Sarei venuto volentieri, ma avevo la febbre.",
+						"translation": "Я бы с удовольствием пришёл, но у меня была температура.",
+						"focus": "Sarei venuto",
+						"distractors": [
+							"Avrei venuto",
+							"Verrei stato",
+							"Sarei venire"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-condizionale-passato-4",
+						"text": "Marco ha detto che sarebbe venuto alla festa.",
+						"reading": "/ˈmarko a ˈdetto ke saˈrɛbbe veˈnuto alla ˈfɛsta/",
+						"translation": "Марко сказал, что придёт на праздник.",
+						"focus": "sarebbe venuto",
+						"distractors": [
+							"verrebbe",
+							"avrebbe venuto",
+							"sarebbe venire"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-condizionale-passato-5",
+						"text": "Ero sicura che avrebbero vinto loro.",
+						"translation": "Я была уверена, что выиграют они.",
+						"focus": "avrebbero vinto",
+						"distractors": [
+							"vincerebbero",
+							"sarebbero vinti",
+							"avrebbero vincere"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-condizionale-passato-6",
+						"text": "Al tuo posto, avrei accettato subito.",
+						"translation": "На твоём месте я бы сразу согласился.",
+						"focus": "avrei accettato",
+						"distractors": [
+							"avrei accettare",
+							"sarei accettato",
+							"accetterei avuto"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-condizionale-passato-7",
+						"text": "Secondo i giornali, il ladro sarebbe fuggito in Svizzera.",
+						"translation": "Если верить газетам, вор бежал в Швейцарию.",
+						"focus": "sarebbe fuggito",
+						"distractors": [
+							"avrebbe fuggito",
+							"sarebbe fuggire",
+							"sarebbe fuggita"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "Congiuntivo presente: формы",
+			"lesson": {
+				"id": "b1-subjunctive-present-forms",
+				"level": "b1",
+				"title": "Congiuntivo presente: формы",
+				"summary": "В congiuntivo presente гласные меняются местами: глаголы на -are получают -i (parli), на -ere и -ire — -a (prenda, parta, finisca). Неправильные глаголы строят его от формы io настоящего времени: faccio, faccia; vengo, venga.",
+				"pattern": [
+					"parlare: parli, parli, parli, parliamo, parliate, parlino",
+					"prendere: prenda, prenda, prenda, prendiamo, prendiate, prendano / finire: finisca, finiscano",
+					"essere sia, avere abbia, andare vada, fare faccia, stare stia, dare dia, sapere sappia"
+				],
+				"body": [
+					"Congiuntivo — наклонение (в русских учебниках его часто называют сослагательным), которое итальянский употребляет после глаголов мнения, желания и чувства и после некоторых союзов; где именно, покажут следующие уроки. Сначала формы. У правильных глаголов возьмите основу и поменяйте гласный настоящего времени: глаголы на -are получают -i, остальные — -a. Parlare: che io parli, che tu parli, che lui parli, che noi parliamo, che voi parliate, che loro parlino. Prendere: prenda, prenda, prenda, prendiamo, prendiate, prendano. Partire: parta, partiamo, partiate, partano. Глаголы с -isc- сохраняют -isc- там же, где оно есть в настоящем времени: finisca, finiamo, finiate, finiscano.",
+					"Три вещи упрощают дело. Три лица единственного числа совпадают, поэтому, если неясно, о ком речь, добавляйте подлежащее: è meglio che tu prenda un taxi. Форма noi та же, что в настоящем времени (che andiamo, che parliamo). Форма voi всегда оканчивается на -iate. Написание следует за произношением: cercare даёт cerchi, pagare — paghi, paghino; mangiare даёт mangi, а studiare — studi, с одним i.",
+					"Большинство неправильных глаголов строят congiuntivo от формы io настоящего времени: faccio — che faccia; vengo — venga; dico — dica; esco — esca; bevo — beva; posso — possa; voglio — voglia; devo — debba; piaccio — piaccia; rimango — rimanga. Формы noi и voi образуются от основы формы noi настоящего времени: facciamo, facciate; veniamo, veniate. Шесть глаголов нужно просто выучить: essere (sia, siamo, siate, siano), avere (abbia, abbiamo, abbiate, abbiano), andare (vada, andiamo, andiate, vadano), stare (stia), dare (dia) и sapere (sappia).",
+					"Не смущайтесь, если услышите от итальянцев che io vadi, che lui abbi или che tu venghi: эти просторечные формы в литературном итальянском неправильны, и учителя их исправляют. По-русски после «думаю, что» стоит обычное изъявительное наклонение, поэтому русскоязычные склонны оставлять indicativo и там, где нужен congiuntivo (penso che parla). Учите формы вместе с che, единым блоком: che io sia, che tu abbia."
+				],
+				"examples": [
+					{
+						"id": "b1-subjunctive-present-forms-1",
+						"text": "Penso che Luca parli bene il tedesco.",
+						"translation": "Думаю, Лука хорошо говорит по-немецки.",
+						"focus": "parli",
+						"distractors": [
+							"parle",
+							"parlia",
+							"parlo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-present-forms-2",
+						"text": "È meglio che tu prenda un taxi.",
+						"translation": "Тебе лучше взять такси.",
+						"focus": "prenda",
+						"distractors": [
+							"prende",
+							"prendia",
+							"prendessi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-present-forms-3",
+						"text": "Voglio che i bambini finiscano i compiti prima di cena.",
+						"translation": "Я хочу, чтобы дети сделали уроки до ужина.",
+						"focus": "finiscano",
+						"distractors": [
+							"finino",
+							"finiscono",
+							"finischino"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-present-forms-4",
+						"text": "Spero che tu abbia ragione.",
+						"reading": "/ˈspɛro ke tu ˈabbja raˈd͡ʒone/",
+						"translation": "Надеюсь, ты прав.",
+						"focus": "abbia",
+						"distractors": [
+							"abbi",
+							"avi",
+							"abbii"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-present-forms-5",
+						"text": "Bisogna che andiamo subito.",
+						"translation": "Нам надо сейчас же идти.",
+						"focus": "andiamo",
+						"distractors": [
+							"vadiamo",
+							"andiammo",
+							"andassimo"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-present-forms-6",
+						"text": "Non credo che sia una buona idea.",
+						"translation": "Не думаю, что это хорошая идея.",
+						"focus": "sia",
+						"distractors": [
+							"sii",
+							"sie",
+							"esse"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-present-forms-7",
+						"text": "Il professore vuole che facciate attenzione.",
+						"translation": "Преподаватель хочет, чтобы вы были внимательны.",
+						"focus": "facciate",
+						"distractors": [
+							"faciate",
+							"facete",
+							"faccete"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-present-forms-8",
+						"text": "Mi sembra strano che non paghino mai il conto.",
+						"translation": "Мне кажется странным, что они никогда не платят по счёту.",
+						"focus": "paghino",
+						"distractors": [
+							"pagino",
+							"paghano",
+							"pagini"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "Congiuntivo: мнение и убеждение",
+			"lesson": {
+				"id": "b1-subjunctive-opinion",
+				"level": "b1",
+				"title": "Congiuntivo после выражений мнения: penso che, credo che, mi sembra che",
+				"summary": "Глаголы мнения и убеждения требуют congiuntivo: penso che abbia ragione, mi sembra che sia tardi. После secondo me стоит indicativo, а при одном и том же подлежащем итальянский предпочитает penso di + инфинитив.",
+				"pattern": [
+					"penso, credo, immagino, suppongo che + congiuntivo: credo che sia vero",
+					"mi sembra, mi pare, ho l'impressione, non sono sicuro che + congiuntivo",
+					"secondo me, per me + indicativo / одно подлежащее: penso di avere ragione"
+				],
+				"body": [
+					"Когда вы подаёте что-то как своё мнение, убеждение или впечатление, а не как факт, итальянский ставит глагол после che в congiuntivo: Penso che Giulia abbia ragione; Credo che sia una buona idea; Mi sembra che il treno sia in ritardo; Immagino che siate stanchi dopo il viaggio; Ho l'impressione che non ci dica la verità. То же в вопросах о чужом мнении, Credi che domani piova?, и при сомнении: Non sono sicuro che Paolo venga stasera; Dubito che sia vero.",
+					"Secondo me и per me («по-моему») тоже выражают мнение, но это не глаголы, и они не вводят che: глагол стоит в indicativo. Secondo me, questo ristorante è troppo caro. Если же вы начали с penso che, переходите на congiuntivo: Penso che questo ristorante sia troppo caro. Для будущего события после penso che и credo che нормативен и futuro: Credo che domani pioverà так же правильно, как Credo che domani piova.",
+					"Когда подлежащее в обеих частях одно и то же, итальянский предпочитает di + инфинитив: Penso di avere ragione («думаю, что я прав»), Credo di aver capito, Mi sembra di conoscerlo. Русский здесь спокойно повторяет «что я...», а Penso che io abbia ragione звучит тяжело и необычно. Mi sembra di + инфинитив работает, когда лицо, выраженное mi, и есть подлежащее второго глагола: mi sembra di sognare.",
+					"По-русски после «думаю, что», «мне кажется, что» стоит изъявительное наклонение: «думаю, он прав». Поэтому учащиеся пишут penso che ha ragione. Так говорят и в небрежной речи, но на письме, на работе и на любом экзамене это считается ошибкой; урок об indicativo и congiuntivo ещё вернётся к этому. Не менее частая обратная ошибка: узнав правило, учащиеся ставят congiuntivo после secondo me и sono sicuro che. Помните: congiuntivo вызывает глагол мнения, а не сама мысль о мнении."
+				],
+				"examples": [
+					{
+						"id": "b1-subjunctive-opinion-1",
+						"text": "Penso che Giulia abbia ragione.",
+						"translation": "Думаю, Джулия права.",
+						"focus": "abbia",
+						"distractors": [
+							"abbi",
+							"avia",
+							"abbiamo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-opinion-2",
+						"text": "Secondo me, questo ristorante è troppo caro.",
+						"translation": "По-моему, этот ресторан слишком дорогой.",
+						"focus": "è",
+						"distractors": [
+							"sia",
+							"essere",
+							"sii"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-opinion-3",
+						"text": "Mi sembra che il treno sia in ritardo.",
+						"translation": "Кажется, поезд опаздывает.",
+						"focus": "sia",
+						"distractors": [
+							"sii",
+							"sie",
+							"siano"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-opinion-4",
+						"text": "Credi che domani piova?",
+						"reading": "/ˈkredi ke doˈmani ˈpjɔva/",
+						"translation": "Думаешь, завтра будет дождь?",
+						"focus": "piova",
+						"distractors": [
+							"piovi",
+							"piovia"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-opinion-5",
+						"text": "Non sono sicuro che Paolo venga stasera.",
+						"translation": "Я не уверен, что Паоло придёт сегодня вечером.",
+						"focus": "venga",
+						"distractors": [
+							"vienga",
+							"venghi",
+							"vena"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-opinion-6",
+						"text": "Penso di avere ragione.",
+						"translation": "Думаю, я прав.",
+						"focus": "di",
+						"distractors": [
+							"che",
+							"per",
+							"da"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-opinion-7",
+						"text": "Immagino che siate stanchi dopo il viaggio.",
+						"translation": "Полагаю, вы устали с дороги.",
+						"focus": "siate",
+						"distractors": [
+							"sieste",
+							"sate",
+							"siato"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-opinion-8",
+						"text": "Ho l'impressione che non ci dica la verità.",
+						"translation": "У меня такое чувство, что он говорит нам неправду.",
+						"focus": "dica",
+						"distractors": [
+							"dichi",
+							"dicia",
+							"disca"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "Congiuntivo: желания, просьбы и чувства",
+			"lesson": {
+				"id": "b1-subjunctive-will-emotion",
+				"level": "b1",
+				"title": "Congiuntivo после желаний и чувств: voglio che, spero che, sono contento che",
+				"summary": "После глаголов желания, надежды, страха и чувства второе подлежащее требует che + congiuntivo: voglio che tu venga, sono contenta che tu sia qui. При одном подлежащем итальянский берёт инфинитив: voglio venire, spero di vederti.",
+				"pattern": [
+					"voglio, preferisco, spero, ho paura che + congiuntivo: voglio che tu venga",
+					"sono contento, mi dispiace, mi fa piacere, non vedo l'ora che + congiuntivo",
+					"одно подлежащее: voglio venire, spero di vederti, sono contento di essere qui"
+				],
+				"body": [
+					"Глаголы желания и предпочтения требуют che + congiuntivo, когда тот, кто хочет, и тот, кто действует, — разные люди: Voglio che tu venga con me; I miei genitori preferiscono che io torni a casa prima di mezzanotte; Il professore vuole che facciate attenzione. То же относится к надежде и страху (Spero che vi piaccia la torta; Ho paura che il negozio chiuda prima delle sette) и к чувствам по поводу того, что делает кто-то другой или что происходит: Sono contenta che tu sia qui; Mi dispiace che tu non possa venire alla festa; Mi fa piacere che ti trovi bene; Non vedo l'ora che arrivi l'estate.",
+					"Когда подлежащее одно и то же, нет ни che, ни congiuntivo, только инфинитив. Volere, preferire и desiderare присоединяют его напрямую: Voglio venire con te; Preferisco restare a casa. Sperare, avere paura и глаголы чувства требуют di: Spero di vederti presto; Ho paura di sbagliare; Sono contento di essere qui; Mi dispiace di non poter venire. Как и по-русски («хочу прийти», а не «хочу, чтобы я пришёл»), Voglio che io venga по-итальянски не говорят.",
+					"Просьба или указание кому-то что-то сделать обычно строится через a + лицо + di + инфинитив: Ti chiedo di aspettare; Gli ho detto di stare zitto. Chiedere che + congiuntivo существует, но относится к официальным просьбам: Chiedo che la riunione sia rinviata. После spero che для явно будущего события можно употребить и futuro: Spero che domani farà bel tempo.",
+					"Здесь русский вам помогает: «хочу, чтобы ты пришёл» — тоже особое придаточное, с «чтобы» и формой прошедшего времени, а не «хочу, что ты придёшь». Итальянский делает то же по-своему: Voglio che tu venga. Опасность в том, что che привычно переводят как «что», а после «что» в русском стоит изъявительное наклонение, и получается voglio che vieni; глагол должен стоять в congiuntivo. Не забывайте и di после sperare: spero di vederti, а не spero vederti."
+				],
+				"examples": [
+					{
+						"id": "b1-subjunctive-will-emotion-1",
+						"text": "Voglio che tu venga con me.",
+						"translation": "Я хочу, чтобы ты пошёл со мной.",
+						"focus": "venga",
+						"distractors": [
+							"venghi",
+							"vienga",
+							"venire"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-will-emotion-2",
+						"text": "Voglio venire con te.",
+						"translation": "Я хочу пойти с тобой.",
+						"focus": "venire",
+						"distractors": [
+							"vengo",
+							"venuto",
+							"di venire"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-will-emotion-3",
+						"text": "Spero che vi piaccia la torta.",
+						"reading": "/ˈspɛro ke vi ˈpjatt͡ʃa la ˈtorta/",
+						"translation": "Надеюсь, вам понравится торт.",
+						"focus": "piaccia",
+						"distractors": [
+							"piacia",
+							"piaccie",
+							"piacca"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-will-emotion-4",
+						"text": "Sono contenta che tu sia qui.",
+						"translation": "Я рада, что ты здесь.",
+						"focus": "sia",
+						"distractors": [
+							"sii",
+							"sie",
+							"essa"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-will-emotion-5",
+						"text": "Mi dispiace che tu non possa venire alla festa.",
+						"translation": "Жаль, что ты не можешь прийти на праздник.",
+						"focus": "possa",
+						"distractors": [
+							"potia",
+							"posse",
+							"possi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-will-emotion-6",
+						"text": "Ho paura che il negozio chiuda prima delle sette.",
+						"translation": "Боюсь, магазин закроется до семи.",
+						"focus": "chiuda",
+						"distractors": [
+							"chiudi",
+							"chiudia",
+							"chiusa"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-will-emotion-7",
+						"text": "Spero di vederti presto.",
+						"translation": "Надеюсь скоро тебя увидеть.",
+						"focus": "di",
+						"distractors": [
+							"che",
+							"a",
+							"da"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-will-emotion-8",
+						"text": "I miei genitori preferiscono che io torni a casa prima di mezzanotte.",
+						"translation": "Родители хотят, чтобы я возвращался домой до полуночи.",
+						"focus": "torni",
+						"distractors": [
+							"torna",
+							"tornia",
+							"tornare"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "Congiuntivo после безличных выражений",
+			"lesson": {
+				"id": "b1-subjunctive-impersonal",
+				"level": "b1",
+				"title": "Congiuntivo после bisogna che, è importante che, è meglio che",
+				"summary": "Безличные выражения необходимости, важности, возможности и оценки требуют che + congiuntivo, если названо, к кому они относятся: bisogna che tu dorma di più. Без подлежащего за ними идёт простой инфинитив: è importante dormire.",
+				"pattern": [
+					"bisogna, occorre, è necessario, è importante, è meglio che + congiuntivo",
+					"è possibile, è probabile, può darsi, è un peccato, è strano, basta che + congiuntivo",
+					"без подлежащего: è importante dormire (без di) / уверенность: è vero che + indicativo"
+				],
+				"body": [
+					"Многие предложения начинаются с безличного выражения: bisogna («нужно»), occorre, è necessario, è importante, è meglio, è possibile, è probabile, può darsi («может быть»), è un peccato («жаль»), è strano, è normale, basta («лишь бы»). Когда они относятся к конкретному лицу, за ними следует che + congiuntivo: Bisogna che tu dorma di più; È meglio che partiate presto, c'è traffico; È possibile che stasera nevichi; Può darsi che abbia ragione tu; È un peccato che non restiate a cena; Basta che tu mi avvisi prima.",
+					"Когда предложение общее и никого не называет, употребляйте инфинитив, причём у этих выражений перед ним нет предлога: È importante dormire bene prima di un esame; Bisogna studiare; È meglio partire presto. Это устроено так же, как русское «важно выспаться»; È importante di dormire — ошибка. С è + прилагательное можно также назвать лицо косвенным местоимением и оставить инфинитив (Mi è impossibile venire), но в обиходе выбирают che + congiuntivo.",
+					"Выражения уверенности работают наоборот и требуют indicativo, потому что подают факт: è vero che, è chiaro che, è evidente che, è certo che. È vero che Marco si è trasferito a Milano. Если их отрицают или ставят под сомнение, они переходят на congiuntivo: Non è vero che sia partito. В уроке об indicativo и congiuntivo таких пар больше.",
+					"По-русски здесь говорят либо с дательным и инфинитивом («тебе нужно больше спать»), либо через «важно, чтобы ты...». Вариант с «чтобы» подсказывает верный путь: È importante che tu dorma. А вот «важно, что» сбивает: è importante che dormi — неверно, правильно è importante che tu dorma. Особого внимания заслуживает bisogna che: он значит «нужно, необходимо», и после него стоит congiuntivo даже в быстрой речи, где indicativo звучит для итальянцев явно неправильно."
+				],
+				"examples": [
+					{
+						"id": "b1-subjunctive-impersonal-1",
+						"text": "Bisogna che tu dorma di più.",
+						"translation": "Тебе нужно больше спать.",
+						"focus": "dorma",
+						"distractors": [
+							"dormi",
+							"dormisca",
+							"dormia"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-impersonal-2",
+						"text": "È importante dormire bene prima di un esame.",
+						"translation": "Перед экзаменом важно хорошо выспаться.",
+						"focus": "dormire",
+						"distractors": [
+							"di dormire",
+							"che dormire",
+							"dormendo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-impersonal-3",
+						"text": "È meglio che partiate presto, c'è traffico.",
+						"translation": "Вам лучше выехать пораньше, на дорогах пробки.",
+						"focus": "partiate",
+						"distractors": [
+							"partite",
+							"partiste",
+							"partiscate"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-impersonal-4",
+						"text": "È possibile che stasera nevichi.",
+						"reading": "/ɛ posˈsibile ke staˈsera ˈneviki/",
+						"translation": "Возможно, сегодня вечером пойдёт снег.",
+						"focus": "nevichi",
+						"distractors": [
+							"nevica",
+							"nevicchi",
+							"neva"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-impersonal-5",
+						"text": "Basta che tu mi avvisi prima.",
+						"translation": "Лишь бы ты предупредил меня заранее.",
+						"focus": "avvisi",
+						"distractors": [
+							"avvisa",
+							"avvisassi",
+							"avvischi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-impersonal-6",
+						"text": "È vero che Marco si è trasferito a Milano.",
+						"translation": "Это правда, что Марко переехал в Милан.",
+						"focus": "si è trasferito",
+						"distractors": [
+							"si sia trasferito",
+							"si fosse trasferito",
+							"si ha trasferito"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-impersonal-7",
+						"text": "Può darsi che abbia ragione tu.",
+						"translation": "Может быть, ты и прав.",
+						"focus": "abbia",
+						"distractors": [
+							"abbi",
+							"avia",
+							"abbiano"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-impersonal-8",
+						"text": "È un peccato che non restiate a cena.",
+						"translation": "Жаль, что вы не останетесь на ужин.",
+						"focus": "restiate",
+						"distractors": [
+							"restate",
+							"restiete",
+							"restaste"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 10,
+			"label": "Congiuntivo после союзов",
+			"lesson": {
+				"id": "b1-subjunctive-conjunctions",
+				"level": "b1",
+				"title": "Congiuntivo после союзов: benché, affinché, prima che, senza che, a patto che",
+				"summary": "Ряд союзов всегда требует congiuntivo: benché и sebbene («хотя»), affinché («чтобы»), prima che, senza che, a patto che и purché («при условии, что»), a meno che («если только не»). Anche se требует indicativo.",
+				"pattern": [
+					"benché, sebbene, nonostante + congiuntivo / anche se + indicativo",
+					"affinché, prima che, senza che, a patto che, purché, a meno che non + congiuntivo",
+					"одно подлежащее: prima di partire, senza dire niente (инфинитив)"
+				],
+				"body": [
+					"Некоторые союзы приносят congiuntivo с собой, каким бы ни был главный глагол. Уступка: benché, sebbene, nonostante («хотя, несмотря на то что»): Benché sia stanca, stasera esco con le amiche. Цель: affinché, а также perché в значении «чтобы»: Te lo ripeto affinché tu lo capisca bene. Предшествование: prima che («прежде чем, пока не»): Torniamo a casa prima che cominci a piovere. Отсутствие: senza che («так, что... не»): Esco di casa senza che i miei genitori se ne accorgano. Условие: a patto che, a condizione che, purché («при условии, что»): Ti presto la macchina a patto che tu me la riporti stasera. И a meno che («если только не»), обычно с добавочным non, которое ничего не отрицает: Domani vengo, a meno che non ci sia uno sciopero dei treni.",
+					"Anche se («даже если, хотя») — обиходная замена benché, и после него стоит indicativo: Anche se piove, andiamo al mare. Путать их — классическая ошибка: и benché è, и anche se sia неправильны. Perché — два слова в одном: с indicativo оно значит «потому что» (Resto a casa perché sono stanco), с congiuntivo — «чтобы» (Parlo piano perché il bambino dorma). Dopo che и quando требуют indicativo.",
+					"Для prima che и senza che нужны два разных подлежащих. Если подлежащее одно, употребляйте prima di и senza + инфинитив: Prima di partire, chiudi bene le finestre; È uscito senza dire niente. Prima che tu parta возможно, только если главное действие совершает кто-то другой: Ti chiamo prima che tu parta.",
+					"Русский здесь помогает лишь отчасти: после «чтобы» вы и так меняете форму глагола (affinché tu lo capisca — «чтобы ты понял»). Но после «хотя», «прежде чем», «при условии, что», «если только не» по-русски стоит обычная форма, и именно здесь congiuntivo забывают: «хотя идёт дождь» — benché piova. Учите каждый союз вместе с глаголом: prima che cominci, a patto che tu riporti. Ещё одна частая ошибка — prima che partire вместо prima di partire. Подсказка: эти союзы говорят о том, что ещё не стало реальностью, чего хотят, или о том, что происходит вопреки фактам."
+				],
+				"examples": [
+					{
+						"id": "b1-subjunctive-conjunctions-1",
+						"text": "Benché sia stanca, stasera esco con le amiche.",
+						"translation": "Хотя я устала, сегодня вечером я иду гулять с подругами.",
+						"focus": "sia",
+						"distractors": [
+							"sono",
+							"sii",
+							"essere"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-conjunctions-2",
+						"text": "Anche se piove, andiamo al mare.",
+						"translation": "Даже если пойдёт дождь, мы поедем на море.",
+						"focus": "piove",
+						"distractors": [
+							"piova",
+							"piovi",
+							"piovere"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-conjunctions-3",
+						"text": "Te lo ripeto affinché tu lo capisca bene.",
+						"translation": "Я повторяю это, чтобы ты как следует понял.",
+						"focus": "capisca",
+						"distractors": [
+							"capisci",
+							"capia",
+							"capiscia"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-conjunctions-4",
+						"text": "Torniamo a casa prima che cominci a piovere.",
+						"reading": "/torˈnjamo a ˈkasa ˈprima ke koˈmint͡ʃi a ˈpjɔvere/",
+						"translation": "Пойдём домой, пока не начался дождь.",
+						"focus": "cominci",
+						"distractors": [
+							"comincia",
+							"cominca",
+							"cominciasse"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-conjunctions-5",
+						"text": "Prima di partire, spegni la luce.",
+						"translation": "Перед уходом выключи свет.",
+						"focus": "di",
+						"distractors": [
+							"che",
+							"a",
+							"per"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-conjunctions-6",
+						"text": "Esco di casa senza che i miei genitori se ne accorgano.",
+						"translation": "Я выхожу из дома так, что родители этого не замечают.",
+						"focus": "accorgano",
+						"distractors": [
+							"accorgono",
+							"accorgino",
+							"accorghino"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-conjunctions-7",
+						"text": "Ti presto la macchina a patto che tu me la riporti stasera.",
+						"translation": "Я одолжу тебе машину при условии, что ты вернёшь её сегодня вечером.",
+						"focus": "riporti",
+						"distractors": [
+							"riporta",
+							"riportassi",
+							"riportare"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-conjunctions-8",
+						"text": "Domani vengo, a meno che non ci sia uno sciopero dei treni.",
+						"translation": "Завтра я приеду, если только не будет забастовки на железной дороге.",
+						"focus": "sia",
+						"distractors": [
+							"sii",
+							"essere",
+							"sarebbe"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 11,
+			"label": "Congiuntivo passato",
+			"lesson": {
+				"id": "b1-subjunctive-passato",
+				"level": "b1",
+				"title": "Congiuntivo passato: penso che sia partito",
+				"summary": "Congiuntivo passato (abbia fatto, sia partito) — это congiuntivo того, что уже произошло: penso che sia partito ieri, sono contenta che tu sia venuto. При одном подлежащем: penso di aver sbagliato.",
+				"pattern": [
+					"congiuntivo от avere или essere + причастие: abbia capito, sia partita, siano entrati",
+					"раньше: penso che sia partito ieri / одновременно или позже: penso che parta domani",
+					"одно подлежащее: penso di aver sbagliato, sono contento di essere venuto"
+				],
+				"body": [
+					"Congiuntivo passato строится как passato prossimo, только вспомогательный глагол стоит в congiuntivo presente: abbia, abbia, abbia, abbiamo, abbiate, abbiano + capito; sia, sia, sia, siamo, siate, siano + partito. Выбор вспомогательного глагола и согласование те же, что в passato prossimo: sia partita, siano entrati, abbiamo visto.",
+					"Употребляйте его после тех же слов, что и congiuntivo presente, когда главный глагол стоит в настоящем времени, а событие в придаточном с che произошло раньше. Сравните Penso che Anna arrivi domani (позже) и Penso che Luca sia partito ieri sera (раньше). То же с чувствами и сомнениями: Sono contenta che tu sia venuto; Mi dispiace che non abbiate potuto venire; Non credo che abbiano capito la domanda; Sembra che i ladri siano entrati dalla finestra.",
+					"Он встречается и после превосходной степени, а также после il primo, l'unico, которые в тщательной речи требуют congiuntivo: È il film più bello che io abbia mai visto; Sei l'unica persona che mi abbia capito. Если подлежащее в обеих частях одно, употребляйте di + прошедший инфинитив, aver или essere + причастие: Penso di aver sbagliato strada; Sono contento di essere venuto; Mi sembra di averlo già visto. Aver перед причастием часто теряет конечное e.",
+					"«Думаю, что он уехал» — по-русски обычное прошедшее время, и учащиеся переводят его через passato prossimo (penso che è partito); придаточному с che нужно sia partito. Время выбирайте по смыслу: если событие произошло раньше момента, когда вы думаете, — passato; если одновременно или позже — presente. Просторечные формы вроде che abbino capito в литературном языке неправильны: форма loro — abbiano. Congiuntivo после главного глагола в прошедшем времени, pensavo che fosse partito, — следующий шаг, с congiuntivo imperfetto и trapassato."
+				],
+				"examples": [
+					{
+						"id": "b1-subjunctive-passato-1",
+						"text": "Penso che Luca sia partito ieri sera.",
+						"translation": "Думаю, Лука уехал вчера вечером.",
+						"focus": "sia partito",
+						"distractors": [
+							"abbia partito",
+							"sia partire",
+							"parta stato"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-passato-2",
+						"text": "Sono contenta che tu sia venuto.",
+						"translation": "Я рада, что ты пришёл.",
+						"focus": "sia venuto",
+						"distractors": [
+							"abbia venuto",
+							"sia venire",
+							"sii venuto"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-passato-3",
+						"text": "È il film più bello che io abbia mai visto.",
+						"reading": "/ɛ il ˈfilm ˈpju ˈbɛllo ke ˈio ˈabbja ˈmai ˈvisto/",
+						"translation": "Это самый лучший фильм, который я когда-либо видел.",
+						"focus": "abbia",
+						"distractors": [
+							"sia",
+							"abbi",
+							"abbiamo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-passato-4",
+						"text": "Penso che Anna arrivi domani.",
+						"translation": "Думаю, Анна приедет завтра.",
+						"focus": "arrivi",
+						"distractors": [
+							"sia arrivata",
+							"abbia arrivato",
+							"arrivasse"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-passato-5",
+						"text": "Non credo che abbiano capito la domanda.",
+						"translation": "Не думаю, что они поняли вопрос.",
+						"focus": "abbiano capito",
+						"distractors": [
+							"siano capiti",
+							"abbiano capita",
+							"abbino capito"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-passato-6",
+						"text": "Mi dispiace che non abbiate potuto venire.",
+						"translation": "Жаль, что вы не смогли прийти.",
+						"focus": "abbiate",
+						"distractors": [
+							"abbiete",
+							"avate",
+							"abbiati"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-passato-7",
+						"text": "Penso di aver sbagliato strada.",
+						"translation": "Кажется, я поехал не той дорогой.",
+						"focus": "di",
+						"distractors": [
+							"che",
+							"a",
+							"da"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-passato-8",
+						"text": "Sembra che i ladri siano entrati dalla finestra.",
+						"translation": "Похоже, воры проникли через окно.",
+						"focus": "siano entrati",
+						"distractors": [
+							"abbiano entrato",
+							"siano entrato",
+							"siano entrare"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 12,
+			"label": "Indicativo или congiuntivo? (so che, è vero che; разговорная речь)",
+			"lesson": {
+				"id": "b1-indicative-or-subjunctive",
+				"level": "b1",
+				"title": "Indicativo или congiuntivo? So che hai ragione, penso che tu abbia ragione",
+				"summary": "Факты и уверенность требуют indicativo (so che, sono sicuro che, è vero che, siccome); мнения, сомнения, желания и чувства — congiuntivo. В непринуждённой речи после penso che часто звучит indicativo, но литературная норма этого не допускает.",
+				"pattern": [
+					"уверенность + indicativo: so che hai ragione, sono sicura che farà bel tempo",
+					"мнение или сомнение + congiuntivo: penso che tu abbia ragione, non è vero che sia così",
+					"non so se + indicativo или congiuntivo: non so se è / sia arrivata"
+				],
+				"body": [
+					"Выбор зависит от того, как вы подаёте содержание: как факт или как нечто неопределённое, желаемое или переживаемое. Глаголы и выражения знания и уверенности требуют indicativo: so che, sono sicuro che, è vero che, è chiaro che, vedo che, ho saputo che, ho sentito che. So che hai ragione, но Penso che tu abbia ragione. Sono sicura che domani farà bel tempo; È chiaro che non vuole parlarne; Ho saputo che vi siete sposati! Союзы причины и времени тоже требуют indicativo: siccome, perché («потому что»), quando, dopo che: Siccome è tardi, ti accompagno a casa.",
+					"Отрицание и сомнение превращают уверенность в неуверенность, и за ними следует congiuntivo: Non è vero che gli italiani mangino pasta tutti i giorni; Non sono sicuro che sia così. Косвенные вопросы с se, dove или come допускают оба наклонения: Non so se Marta è già arrivata — обычный итальянский, Non so se Marta sia già arrivata — более тщательный. Dire требует indicativo, когда передаёт факт (Dice che è stanco), и congiuntivo или di + инфинитив, когда передаёт распоряжение (Digli di aspettare), — как русское «говорит, что устал» и «скажи ему, чтобы подождал».",
+					"В непринуждённом разговоре по всей Италии после глаголов мнения можно услышать indicativo: penso che è giusto, credo che ha ragione. Многие итальянцы делают это не замечая, но такая речь считается небрежной: на письме, на экзамене, на собеседовании или в официальном письме употребляйте congiuntivo. После volere che, bisogna che, benché и prima che indicativo считается явной ошибкой даже в устной речи. И congiuntivo вовсе не способ звучать вежливее: после so che или siccome это просто ошибка.",
+					"Изучающие любой язык, открыв для себя congiuntivo, начинают перебарщивать: so che abbia ragione, secondo me sia vero, anche se piova. Задайте себе простой вопрос: говорящий сообщает факт или выражает мнение, сомнение, желание, чувство? Грубый ориентир: где по-русски можно добавить «наверное» или «вряд ли», итальянский, скорее всего, захочет congiuntivo; где звучит «я знаю», — indicativo. Как и в русском, indicativo — вариант по умолчанию, а то, что вызывает congiuntivo, лучше выучить списком."
+				],
+				"examples": [
+					{
+						"id": "b1-indicative-or-subjunctive-1",
+						"text": "So che hai ragione.",
+						"translation": "Я знаю, что ты прав.",
+						"focus": "hai",
+						"distractors": [
+							"abbia",
+							"avessi",
+							"abbi"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indicative-or-subjunctive-2",
+						"text": "Penso che tu abbia ragione.",
+						"translation": "Думаю, ты прав.",
+						"focus": "abbia",
+						"distractors": [
+							"abbi",
+							"avi",
+							"avia"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indicative-or-subjunctive-3",
+						"text": "Sono sicura che domani farà bel tempo.",
+						"translation": "Я уверена, что завтра будет хорошая погода.",
+						"focus": "farà",
+						"distractors": [
+							"farei",
+							"facesse",
+							"fosse"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indicative-or-subjunctive-4",
+						"text": "Non è vero che gli italiani mangino pasta tutti i giorni.",
+						"translation": "Неправда, что итальянцы едят пасту каждый день.",
+						"focus": "mangino",
+						"distractors": [
+							"mangiono",
+							"mangiino",
+							"mangiare"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indicative-or-subjunctive-5",
+						"text": "È chiaro che non vuole parlarne.",
+						"translation": "Ясно, что он не хочет об этом говорить.",
+						"focus": "vuole",
+						"distractors": [
+							"voglia",
+							"volesse",
+							"vuoli"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indicative-or-subjunctive-6",
+						"text": "Non so se Marta sia già arrivata.",
+						"translation": "Не знаю, приехала ли уже Марта.",
+						"focus": "sia",
+						"distractors": [
+							"sii",
+							"abbia",
+							"sei"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indicative-or-subjunctive-7",
+						"text": "Siccome è tardi, ti accompagno a casa.",
+						"reading": "/sikˈkome ɛ ˈtardi ti akkomˈpaɲɲo a ˈkasa/",
+						"translation": "Раз уже поздно, я провожу тебя домой.",
+						"focus": "è",
+						"distractors": [
+							"sia",
+							"fosse",
+							"essere"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indicative-or-subjunctive-8",
+						"text": "Ho saputo che vi siete sposati!",
+						"translation": "Я слышал, вы поженились!",
+						"focus": "siete",
+						"distractors": [
+							"siate",
+							"foste",
+							"abbiate"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 13,
+			"label": "Относительные слова: il quale, chi, quello che, ciò che",
+			"lesson": {
+				"id": "b1-relative-extended",
+				"level": "b1",
+				"title": "Относительные слова: il quale, chi, quello che и ciò che",
+				"summary": "Il quale (la quale, i quali, le quali) заменяет che и cui в книжном стиле и после предлогов. Chi значит «тот, кто; кто бы ни» и требует глагола в единственном числе. Quello che и ciò che значат «то, что».",
+				"pattern": [
+					"il quale, la quale, i quali, le quali: la ditta per la quale lavoro",
+					"chi + глагол в ед. ч. = тот, кто; те, кто: chi trova un amico trova un tesoro",
+					"quello che, ciò che, tutto quello che = то, что; всё, что"
+				],
+				"body": [
+					"Il quale — относительное местоимение, которое, как русское «который», показывает род и число; перед ним стоит артикль: il quale, la quale, i quali, le quali. После предлога оно заменяет cui, и артикль сливается с di, a, da, in и su (del quale, alla quale): la ditta per la quale lavoro (per cui lavoro), i ragazzi con i quali vai in vacanza, il libro del quale ti ho parlato. В роли подлежащего оно может заменить che, в основном на письме, и полезно там, где che было бы двусмысленным: La sorella di Marco, la quale vive a Londra, viene a trovarci a Natale ясно показывает, что в Лондоне живёт сестра. В повседневной речи естественнее che и cui.",
+					"Chi значит «тот, кто», «всякий, кто», «кто бы ни». Слово «тот» уже заключено в нём, поэтому существительного перед ним нет, а глагол всегда стоит в единственном числе, даже если речь идёт о многих людях, — как в русском «кто хочет, тот...»: Chi trova un amico trova un tesoro; Chi vuole venire in gita deve iscriversi entro venerdì; Chi ha finito può uscire. Не путайте его с вопросительным словом: Chi è? спрашивает «кто?», а здесь chi связывает два глагола.",
+					"Для «то, что» употребляйте quello che, а на письме ciò che: Non ho capito quello che hai detto; Ciò che conta è la salute. С tutto: tutto quello che, tutto ciò che: Puoi prendere tutto quello che vuoi. В косвенных вопросах годятся и che cosa, и cosa (non so cosa vuoi), но в роли подлежащего или дополнения возможны только quello che и ciò che: Quello che mi piace è il mare.",
+					"Русское «то, что» подсказывает правильную конструкцию: «то, что ты сказал» — quello che hai detto, «всё, что хочешь» — tutto quello che vuoi. Ошибка возникает, когда «то» выпадает, как в разговорном «бери что хочешь»: тогда получается che hai detto или tutto che vuoi, а итальянскому нужны quello che и tutto quello che. С chi учащиеся иногда следуют смыслу множественного числа («те, кто хотят») и пишут chi vogliono; глагол остаётся в единственном числе. Il quale в речи употребляйте умеренно: там, где хватило бы che, оно звучит официально, почти канцелярски."
+				],
+				"examples": [
+					{
+						"id": "b1-relative-extended-1",
+						"text": "Chi trova un amico trova un tesoro.",
+						"translation": "Кто нашёл друга, тот нашёл сокровище.",
+						"focus": "Chi",
+						"distractors": [
+							"Che",
+							"Cui",
+							"Il quale"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-extended-2",
+						"text": "Ciò che conta è la salute.",
+						"reading": "/ˈt͡ʃɔ ke ˈkonta ɛ la saˈlute/",
+						"translation": "Главное — это здоровье.",
+						"focus": "Ciò",
+						"distractors": [
+							"Che",
+							"Cui",
+							"Quale"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-extended-3",
+						"text": "Non ho capito quello che hai detto.",
+						"translation": "Я не понял, что ты сказал.",
+						"focus": "quello",
+						"distractors": [
+							"quale",
+							"cui",
+							"chi"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-extended-4",
+						"text": "La sorella di Marco, la quale vive a Londra, viene a trovarci a Natale.",
+						"translation": "Сестра Марко, которая живёт в Лондоне, приедет к нам в гости на Рождество.",
+						"focus": "la quale",
+						"distractors": [
+							"le quali",
+							"cui",
+							"quale"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-extended-5",
+						"text": "Questa è la ditta per la quale lavoro da dieci anni.",
+						"translation": "Это фирма, на которую я работаю уже десять лет.",
+						"focus": "la quale",
+						"distractors": [
+							"che",
+							"il quale",
+							"chi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-extended-6",
+						"text": "Chi vuole venire in gita deve iscriversi entro venerdì.",
+						"translation": "Кто хочет поехать на экскурсию, должен записаться до пятницы.",
+						"focus": "vuole",
+						"distractors": [
+							"vogliono",
+							"volete",
+							"vuoi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-extended-7",
+						"text": "Puoi prendere tutto quello che vuoi.",
+						"translation": "Можешь взять всё, что хочешь.",
+						"focus": "quello",
+						"distractors": [
+							"che",
+							"cui",
+							"quale"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-extended-8",
+						"text": "Ho conosciuto i ragazzi con i quali vai in vacanza.",
+						"translation": "Я познакомился с ребятами, с которыми ты едешь в отпуск.",
+						"focus": "i quali",
+						"distractors": [
+							"le quali",
+							"il quale",
+							"che"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 14,
+			"label": "Ne и ci в passato prossimo; andarsene, farcela, metterci, volerci",
+			"lesson": {
+				"id": "b1-ne-ci-advanced",
+				"level": "b1",
+				"title": "Ne и ci в сложных временах; andarsene, farcela, metterci, volerci",
+				"summary": "При ne причастие согласуется с тем, что заменяет ne: ne ho fatte cento. Ci стоит перед вспомогательным глаголом: ci sono stato. Четыре повседневных глагола содержат эти местоимения: me ne vado, ce l'ho fatta, ci metto un'ora, ci vuole un'ora.",
+				"pattern": [
+					"ne + согласованное причастие: ne ho fatte cento / ci sono stato due volte",
+					"andarsene: me ne vado, se n'è andato / farcela: ce la faccio, ce l'ho fatta",
+					"metterci (лицо): ci metto mezz'ora / volerci (вещь): ci vuole un'ora, ci vogliono due ore"
+				],
+				"body": [
+					"В passato prossimo ne и ci, как и другие местоимения, стоят перед вспомогательным глаголом. Когда ne обозначает количество, причастие согласуется с существительным, которое оно заменяет: Quante foto hai fatto? Ne ho fatte più di cento; Di pizza ne ho mangiata solo una fetta. Можно услышать и ne ho fatto, но согласованная форма — тщательный вариант. Ci в значении места ничего не меняет в причастии, кроме обычного согласования при essere: Sei mai stato a Napoli? Sì, ci sono stato due volte.",
+					"Andarsene значит «уходить, уезжать»: me ne vado, te ne vai, se ne va, ce ne andiamo, ve ne andate, se ne vanno. Возвратное местоимение перед ne меняется на me, te, se, ce, ve. В passato prossimo этот глагол спрягается с essere: me ne sono andata, se n'è andato senza salutare. Farcela значит «справиться, суметь, успеть» и сохраняет la: ce la faccio, ce la fai; в прошедшем причастие согласуется с этим la — ce l'ho fatta, никогда не ce l'ho fatto.",
+					"Metterci и volerci оба соответствуют русскому «уходит (время)», «требуется», и сами итальянцы различают их по подлежащему. У metterci подлежащее — лицо (или транспорт: il treno ci mette tre ore), и глагол согласуется с ним: Ci metto mezz'ora per andare al lavoro; Quanto ci mettete? У volerci подлежащее — время или то, что нужно, поэтому глагол стоит в единственном или множественном числе вместе с ним: Ci vuole un'ora; Per fare il ragù ci vogliono almeno tre ore; ci vuole pazienza. В прошедшем volerci спрягается с essere и согласуется: Ci sono voluti due anni per finire la casa; Ci è voluta un'ora.",
+					"Русское «у меня уходит полчаса» тянет к конструкции с mi и volerci: mi ci vuole mezz'ora существует, но обычный ответ — ci metto mezz'ora. Не забывайте и про множественное число: ci vuole tre ore — ошибка, которую итальянцы замечают; правильно ci vogliono tre ore, как и по-русски «нужны три часа». Маленькие местоимения русскоязычные часто пропускают, потому что в русском на их месте ничего нет: vado — «я иду», а me ne vado — «я ухожу»; faccio — «я делаю», а ce la faccio — «я справлюсь»."
+				],
+				"examples": [
+					{
+						"id": "b1-ne-ci-advanced-1",
+						"text": "Quante foto hai fatto? Ne ho fatte più di cento.",
+						"translation": "Сколько фотографий ты сделал? Больше ста.",
+						"focus": "fatte",
+						"distractors": [
+							"fatta",
+							"fatti",
+							"fare"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ne-ci-advanced-2",
+						"text": "Sei mai stato a Napoli? Sì, ci sono stato due volte.",
+						"translation": "Ты когда-нибудь был в Неаполе? Да, я был там два раза.",
+						"focus": "ci",
+						"distractors": [
+							"ne",
+							"si",
+							"gli"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ne-ci-advanced-3",
+						"text": "È tardi, me ne vado.",
+						"reading": "/ɛ ˈtardi me ne ˈvado/",
+						"translation": "Уже поздно, я пошёл.",
+						"focus": "me ne vado",
+						"distractors": [
+							"mi ne vado",
+							"me ne va",
+							"ne me vado"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ne-ci-advanced-4",
+						"text": "Ieri sera Luca se n'è andato senza salutare.",
+						"translation": "Вчера вечером Лука ушёл, не попрощавшись.",
+						"focus": "se n'è andato",
+						"distractors": [
+							"se n'ha andato",
+							"si ne è andato",
+							"se ne andato"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ne-ci-advanced-5",
+						"text": "Ce l'ho fatta: ho passato l'esame!",
+						"translation": "У меня получилось: я сдал экзамен!",
+						"focus": "Ce l'ho fatta",
+						"distractors": [
+							"Ce l'ho fatto",
+							"Ci l'ho fatta",
+							"La ce ho fatta"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ne-ci-advanced-6",
+						"text": "Quanto ci metti per andare al lavoro? Ci metto mezz'ora.",
+						"translation": "Сколько у тебя уходит на дорогу до работы? Полчаса.",
+						"focus": "metto",
+						"distractors": [
+							"voglio",
+							"vuoi"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ne-ci-advanced-7",
+						"text": "Per fare il ragù ci vogliono almeno tre ore.",
+						"translation": "Чтобы приготовить рагу, нужно как минимум три часа.",
+						"focus": "vogliono",
+						"distractors": [
+							"vuole",
+							"voglio",
+							"vogliamo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ne-ci-advanced-8",
+						"text": "Ci sono voluti due anni per finire la casa.",
+						"translation": "На то, чтобы достроить дом, ушло два года.",
+						"focus": "voluti",
+						"distractors": [
+							"voluto",
+							"volute",
+							"voluta"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		}
+	]
+}

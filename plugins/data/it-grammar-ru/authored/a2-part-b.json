@@ -1,0 +1,2398 @@
+{
+	"level": {
+		"id": "a2"
+	},
+	"rows": [
+		{
+			"row": 16,
+			"label": "Futuro semplice: формы",
+			"lesson": {
+				"id": "a2-future",
+				"level": "a2",
+				"title": "Futuro semplice: правильные и неправильные формы",
+				"summary": "Futuro semplice говорит о том, что будет: domani partirò, l'anno prossimo andremo in Sicilia. Правильные глаголы добавляют -ò, -ai, -à, -emo, -ete, -anno к инфинитиву без конечного -e (a в -are переходит в e); у частых глаголов основа сокращается: andrò, sarò, avrò, verrò.",
+				"pattern": [
+					"parlare: parlerò, parlerai, parlerà, parleremo, parlerete, parleranno",
+					"prendere: prenderò; dormire: dormirò; pagare: pagherò; cominciare: comincerò",
+					"sarò, avrò, andrò, potrò, dovrò, vedrò, saprò · verrò, vorrò, berrò, rimarrò, terrò"
+				],
+				"body": [
+					"Будущее время строится от инфинитива. Отбросьте конечное -e и добавьте окончания, одинаковые для всех глаголов: -ò, -ai, -à, -emo, -ete, -anno. Так, prendere даёт prenderò, prenderai, prenderà, prenderemo, prenderete, prenderanno, а dormire даёт dormirò, dormirai, dormirà. У глаголов на -are гласная a инфинитива переходит в e: parlare даёт parlerò, а не parlarò, и так у всех правильных глаголов на -are (lavorerò, comprerò, arriverò). Формы io и lui/lei имеют ударение на последнем слоге и на письме всегда пишутся с тупым знаком ударения: parlerò, parlerà. Два правила орфографии сохраняют звучание основы: глаголы на -care и -gare добавляют h (cercherò, pagherò, giocherò), а глаголы на -ciare и -giare теряют i, которое больше не нужно (comincerò, mangerò, viaggerò). Короткие глаголы fare, dare и stare сохраняют a: farò, darò, starò.",
+					"Многие повседневные глаголы сокращают основу, но окончания не меняются никогда. В одной группе просто выпадает гласная перед r: andare даёт andrò, avere avrò, dovere dovrò, potere potrò, sapere saprò, vedere vedrò, vivere vivrò, cadere cadrò. В другой группе r удваивается: venire даёт verrò, volere vorrò, bere berrò, tenere terrò, rimanere rimarrò. У essere своя основа: sarò, sarai, sarà, saremo, sarete, saranno. Зная форму io, вы знаете всё время целиком: verrò, verrai, verrà, verremo, verrete, verranno.",
+					"Будущее время употребляется для того, что произойдёт, для планов, до которых ещё далеко, для прогнозов и обещаний: Domani pioverà; L'anno prossimo andremo in Sicilia. После quando и appena, если речь идёт о будущем, итальянский обычно ставит будущее время в обеих частях предложения, как и русский: Quando arriverò a Roma, ti chiamerò (Когда приеду в Рим, позвоню тебе). Здесь можно смело опираться на родной язык. В непринуждённой речи вы услышите и настоящее время в обеих частях (quando arrivo, ti chiamo), это тоже правильно. В следующем уроке вы увидите, когда итальянцы предпочитают настоящее время для будущего и как будущее время выражает предположение.",
+					"В русском языке два способа выразить будущее: «сделаю» (совершенный вид) и «буду делать» (несовершенный вид). В итальянском форма одна, и вспомогательного слова вроде «буду» нет: всё выражает окончание, так что «буду говорить» тоже parlerò. Типичные ошибки: -arò вместо -erò (parlarò), правильная основа вместо сокращённой (andarò, vederò, venirò) и забытый знак ударения (parlero). Смесь quando arrivo, ti chiamerò часто встречается и допустима в речи, но будущее время в обеих частях считается более аккуратным вариантом. Запомните также: parleremo (мы будем говорить) пишется с одной m, а parleremmo, с двумя, это условное наклонение (мы говорили бы)."
+				],
+				"examples": [
+					{
+						"id": "a2-future-1",
+						"text": "Domani mattina partirò presto per Milano.",
+						"reading": "/doˈmani matˈtina partiˈrɔ ˈprɛsto per miˈlano/",
+						"translation": "Завтра утром я рано уеду в Милан.",
+						"focus": "partirò",
+						"distractors": [
+							"partirè",
+							"partirrò",
+							"partarò"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-future-2",
+						"text": "L'anno prossimo parleremo meglio l'italiano.",
+						"translation": "В следующем году мы будем лучше говорить по-итальянски.",
+						"focus": "parleremo",
+						"distractors": [
+							"parlaremo",
+							"parliremo",
+							"parlerammo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-future-3",
+						"text": "La prossima volta ti pagherò io il caffè.",
+						"translation": "В следующий раз кофе за мной.",
+						"focus": "pagherò",
+						"distractors": [
+							"pagerò",
+							"pagarò",
+							"pagherrò"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-future-4",
+						"text": "Stasera saremo a casa dopo le otto.",
+						"translation": "Сегодня вечером мы будем дома после восьми.",
+						"focus": "saremo",
+						"distractors": [
+							"esseremo",
+							"sarremo",
+							"saramo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-future-5",
+						"text": "Quando andrai in Italia, vedrai tanti posti bellissimi.",
+						"translation": "Когда поедешь в Италию, увидишь много прекрасных мест.",
+						"focus": "andrai",
+						"distractors": [
+							"andarai",
+							"anderai",
+							"andrari"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-future-6",
+						"text": "I miei genitori verranno a trovarci a Natale.",
+						"translation": "Мои родители приедут к нам в гости на Рождество.",
+						"focus": "verranno",
+						"distractors": [
+							"veniranno",
+							"venirano",
+							"verrano"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-future-7",
+						"text": "Non so ancora se potrò venire alla tua festa.",
+						"translation": "Я ещё не знаю, смогу ли прийти на твой праздник.",
+						"focus": "potrò",
+						"distractors": [
+							"poterò",
+							"potrerò",
+							"puoterò"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-future-8",
+						"text": "Comincerete il corso a settembre?",
+						"translation": "Вы начнёте курс в сентябре?",
+						"focus": "Comincerete",
+						"distractors": [
+							"Cominciarete",
+							"Comincierete",
+							"Comincerette"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 17,
+			"label": "Будущее: планы и предположения",
+			"lesson": {
+				"id": "a2-future-uses",
+				"level": "a2",
+				"title": "Будущее время для планов и предположений; настоящее время о ближайшем будущем",
+				"summary": "О ближайшем будущем итальянцы часто говорят в настоящем времени: domani vado al mare. Futuro нужен для более далёких планов, прогнозов и обещаний, а также для предположений о настоящем: sarà vero? (неужели правда?), saranno le dieci (наверное, около десяти).",
+				"pattern": [
+					"близко и решено: настоящее время + слово времени (stasera esco, domani lavoro, il treno parte alle otto)",
+					"далёкие планы, прогнозы, обещания: futuro (un giorno vivrò al mare, domani pioverà)",
+					"предположение о настоящем: futuro (sarà a casa, avrà trent'anni, che ore saranno?)"
+				],
+				"body": [
+					"В разговорном итальянском о ближайшем будущем обычно говорят в настоящем времени, если слово времени или ситуация делают смысл ясным: Stasera esco con Marco; Domani lavoro fino alle sei; Il treno parte alle otto e mezza; Sabato andiamo al mare? Это хорошо знакомо по русскому: «Вечером я иду с Марко гулять», «Завтра работаю до шести», «Поезд отправляется в половине девятого». Будущее время здесь не ошибка, но звучит отстранённее или официальнее, чем итальянцы обычно говорят о своих планах.",
+					"Futuro естественно для планов, которые дальше или менее определённы (Un giorno comprerò una casa al mare; Dopo la laurea lavorerò all'estero), для прогнозов (Domani pioverà al nord; Vedrai che andrà tutto bene), для обещаний и решений (Te lo prometto: non lo farò più) и, как вы видели в прошлом уроке, после quando и appena. Его часто используют в объявлениях, официальных расписаниях и прогнозах погоды.",
+					"Будущее время выражает и предположение о настоящем, и это очень частое употребление в повседневном разговоре. Dov'è Luca? — Sarà ancora in ufficio (Наверное, он ещё в офисе). Che ore sono? — Saranno le dieci (Сейчас, должно быть, около десяти). Quanti anni ha? — Avrà trent'anni (Ему, наверное, лет тридцать). В вопросе оно означает «интересно, ...»: Sarà vero? (Неужели это правда?); Chi sarà a quest'ora? (Кто бы это мог быть в такой час?). Оно может и признавать что-то перед «но»: Sarà anche simpatico, ma non mi fido (Может, он и симпатичный, но я ему не доверяю). Русскому для всего этого нужны слова «наверное», «должно быть», «интересно»; итальянскому достаточно окончания.",
+					"Русские учащиеся тоже часто говорят о планах на вечер или на завтра в будущем времени, хотя итальянцы здесь предпочитают настоящее. Vado a studiare medicina значит «я иду (куда-то) изучать медицину», а не «собираюсь изучать»; для плана скажите Studierò medicina или Ho intenzione di studiare medicina. Будущее предположения учащиеся используют редко и говорят Forse è a casa: это правильно, но менее естественно, чем Sarà a casa. Услышав Sarà a casa, по контексту определите, значит ли это «он будет дома» или «он, наверное, сейчас дома»."
+				],
+				"examples": [
+					{
+						"id": "a2-future-uses-1",
+						"text": "Stasera esco con i colleghi.",
+						"translation": "Сегодня вечером я иду гулять с коллегами.",
+						"focus": "esco",
+						"distractors": [
+							"escio",
+							"usco",
+							"uscirrò"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-future-uses-2",
+						"text": "Domani lavoro fino alle sei.",
+						"translation": "Завтра я работаю до шести.",
+						"focus": "lavoro",
+						"distractors": [
+							"lavorò",
+							"lavorai",
+							"lavorato"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-future-uses-3",
+						"text": "Un giorno vivrò in una casa vicino al mare.",
+						"translation": "Однажды я буду жить в доме у моря.",
+						"focus": "vivrò",
+						"distractors": [
+							"viverò",
+							"vivarò",
+							"vivrrò"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-future-uses-4",
+						"text": "Non preoccuparti: vedrai che andrà tutto bene.",
+						"translation": "Не волнуйся: вот увидишь, всё будет хорошо.",
+						"focus": "andrà",
+						"distractors": [
+							"anderà",
+							"andarà",
+							"vadrà"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-future-uses-5",
+						"text": "Dov'è Luca? Sarà ancora in ufficio.",
+						"translation": "Где Лука? Наверное, он ещё в офисе.",
+						"focus": "Sarà",
+						"distractors": [
+							"Esserà",
+							"Sarrà",
+							"Serà"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-future-uses-6",
+						"text": "Che ore sono? Saranno le dieci.",
+						"reading": "/ke ˈore ˈsono saˈranno le ˈdjɛt͡ʃi/",
+						"translation": "Который час? Должно быть, около десяти.",
+						"focus": "Saranno",
+						"distractors": [
+							"Sarano",
+							"Esseranno",
+							"Sarranno"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-future-uses-7",
+						"text": "Non lo conosco bene, ma avrà più o meno trent'anni.",
+						"translation": "Я его плохо знаю, но ему, наверное, лет тридцать.",
+						"focus": "avrà",
+						"distractors": [
+							"averà",
+							"avrrà",
+							"averrà"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-future-uses-8",
+						"text": "Te lo prometto: non lo farò più.",
+						"translation": "Обещаю тебе: больше так не буду.",
+						"focus": "farò",
+						"distractors": [
+							"farrò",
+							"facerò",
+							"fairò"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 18,
+			"label": "Условное наклонение: просьбы, желания, советы",
+			"lesson": {
+				"id": "a2-conditional",
+				"level": "a2",
+				"title": "Condizionale presente: вежливые просьбы, желания и советы",
+				"summary": "Condizionale presente смягчает сказанное: вежливые просьбы (vorrei un caffè, potrebbe aiutarmi?), желания (mi piacerebbe vedere Napoli) и советы (dovresti dormire di più). Он строится на основе будущего времени с окончаниями -ei, -esti, -ebbe, -emmo, -este, -ebbero.",
+				"pattern": [
+					"parlare: parlerei, parleresti, parlerebbe, parleremmo, parlereste, parlerebbero",
+					"та же основа, что у будущего: sarei, avrei, farei, andrei, potrei, dovrei, vorrei, verrei",
+					"vorrei + существительное или инфинитив · potresti/potrebbe + инфинитив? · dovresti + инфинитив"
+				],
+				"body": [
+					"Условное наклонение строится точно так же, как будущее время, на той же основе, но со своими окончаниями: -ei, -esti, -ebbe, -emmo, -este, -ebbero. Parlare даёт parlerei, parleresti, parlerebbe, parleremmo, parlereste, parlerebbero; prendere даёт prenderei; dormire dormirei. Всё, что неправильно в будущем, неправильно и здесь, причём так же: andrò и andrei, sarò и sarei, verrò и verrei, vorrò и vorrei, potrò и potrei. Правила орфографии те же: pagherei, cercherei, comincerei, mangerei. Следите за формой noi: в parleremmo (мы говорили бы) долгое mm хорошо слышно, а parleremo с одной m это будущее время (мы будем говорить).",
+					"Его первая задача в повседневной жизни это вежливость. Vorrei un caffè, per favore — стандартный способ что-то заказать или попросить, как русское «я бы хотел»; voglio за пределами семьи звучит требовательно, как «я хочу». Просьбы становятся мягче с potresti (ты) или potrebbe (Lei): Potresti chiudere la finestra? Scusi, potrebbe ripetere? Mi daresti una mano? Avrei bisogno di un'informazione. Желания выражают vorrei или mi piacerebbe с инфинитивом без предлога: Vorrei imparare il giapponese; Mi piacerebbe vivere a Firenze. Советы дают с dovresti и похожими формами или с al posto tuo (на твоём месте): Dovresti dormire di più; Al posto tuo non lo farei; Sarebbe meglio partire presto.",
+					"Условное наклонение встречается и в новостях, чтобы сообщить неподтверждённые сведения (secondo i giornali, il ministro sarebbe malato: министр якобы болен), и в предложениях с se (если), которые требуют congiuntivo и изучаются на уровне B1. Пока используйте его в главных предложениях, чтобы просьбы, желания и советы звучали так же вежливо, как русские «бы», «не могли бы вы» и «тебе стоило бы».",
+					"В русском условное наклонение образуется частицей «бы» и формой прошедшего времени («хотел бы», «мог бы»); в итальянском никакой частицы нет, всё делает окончание (vorrei, potrebbe). Русская форма с «бы» не различает время, а condizionale presente говорит о настоящем или будущем; для прошлого есть отдельная форма, которую вы изучите позже. Прошлая привычка тоже не условное наклонение: «в детстве я каждый день играл во дворе» по-итальянски выражается через imperfetto, giocavo, а не giocherei. Прошлая возможность тоже не условное наклонение: «вчера я не смог прийти» это Ieri non sono potuto venire. Не добавляйте di после mi piacerebbe или vorrei. На письме учащиеся часто путают -emo и -emmo."
+				],
+				"examples": [
+					{
+						"id": "a2-conditional-1",
+						"text": "Vorrei un cappuccino e un cornetto, per favore.",
+						"reading": "/vorˈrɛi uŋ kapputˈt͡ʃino e uŋ korˈnetto per faˈvore/",
+						"translation": "Я бы хотел капучино и круассан, пожалуйста.",
+						"focus": "Vorrei",
+						"distractors": [
+							"Volerei",
+							"Vorrebbi",
+							"Vorei"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-conditional-2",
+						"text": "Scusi, potrebbe ripetere più lentamente?",
+						"translation": "Извините, не могли бы вы повторить помедленнее?",
+						"focus": "potrebbe",
+						"distractors": [
+							"poterebbe",
+							"potrebbi",
+							"potrebe"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-conditional-3",
+						"text": "Mi piacerebbe vivere qualche anno a Firenze.",
+						"translation": "Мне бы хотелось пожить несколько лет во Флоренции.",
+						"focus": "piacerebbe",
+						"distractors": [
+							"piacerei",
+							"piacerebbi",
+							"piacrebbe"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-conditional-4",
+						"text": "Sei stanco: dovresti dormire di più.",
+						"translation": "Ты устал: тебе стоило бы больше спать.",
+						"focus": "dovresti",
+						"distractors": [
+							"doveresti",
+							"dovressi",
+							"dovrebbi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-conditional-5",
+						"text": "Potresti chiudere la finestra? Fa freddo.",
+						"translation": "Ты не мог бы закрыть окно? Холодно.",
+						"focus": "Potresti",
+						"distractors": [
+							"Poteresti",
+							"Potrestu",
+							"Potressi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-conditional-6",
+						"text": "Al posto tuo, non lo farei.",
+						"translation": "На твоём месте я бы этого не делал.",
+						"focus": "farei",
+						"distractors": [
+							"facerei",
+							"farrei",
+							"farebbi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-conditional-7",
+						"text": "Noi verremmo volentieri, ma abbiamo già un impegno.",
+						"translation": "Мы бы с удовольствием пришли, но у нас уже есть планы.",
+						"focus": "verremmo",
+						"distractors": [
+							"veniremmo",
+							"verremo",
+							"verebbemo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-conditional-8",
+						"text": "Da bambino giocavo sempre in cortile.",
+						"translation": "В детстве я всегда играл во дворе.",
+						"focus": "giocavo",
+						"distractors": [
+							"giocherei",
+							"giocerei",
+							"giocarei"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 19,
+			"label": "Повелительное наклонение: tu, noi, voi",
+			"lesson": {
+				"id": "a2-imperative-tu-voi",
+				"level": "a2",
+				"title": "Повелительное наклонение: tu, noi и voi (parla, prendi, finite; non parlare)",
+				"summary": "Повелительное наклонение выражает приказы, инструкции и советы. Для tu глаголы на -are оканчиваются на -a (parla!), остальные на -i (prendi!, dormi!, finisci!); формы noi и voi совпадают с настоящим временем (andiamo!, finite!). Отрицание для tu: non + инфинитив: non parlare!",
+				"pattern": [
+					"tu: parla, prendi, dormi, finisci · noi: parliamo, prendiamo · voi: parlate, prendete, finite",
+					"неправильные для tu: va'/vai, fa'/fai, da'/dai, sta'/stai, di' · essere: sii, siate · avere: abbi, abbiate",
+					"отрицание: tu non + инфинитив (non parlare!) · noi, voi: non + форма (non parlate!)"
+				],
+				"body": [
+					"Для tu глаголы на -are оканчиваются на -a: parla, guarda, aspetta, mangia. Глаголы на -ere и -ire оканчиваются на -i: prendi, scrivi, dormi, senti, apri; глаголы с -isc- сохраняют его: finisci, pulisci, capisci. Глаголы, неправильные в настоящем времени, сохраняют эту основу: vieni, esci, tieni, bevi, scegli. Формы noi и voi совпадают с настоящим временем (кроме essere, avere и sapere: siate, abbiate, sappiate): parliamo!, andiamo!, parlate!, prendete!, finite!, venite! Форма noi значит «давай(те)»: Andiamo! (Пойдём!); Mangiamo fuori stasera (Давай сегодня поужинаем не дома).",
+					"У пяти частых глаголов есть короткая форма для tu с апострофом: andare va', fare fa', dare da', stare sta', dire di'. Рядом с первыми четырьмя так же часто встречаются vai, fai, dai и stai, и оба варианта правильны; у dire есть только di'. У essere и avere свои формы: sii, siate (Sii gentile!, Siate puntuali!) и abbi, abbiate (Abbi pazienza!, Abbiate fiducia!). Dai само по себе ещё и повседневное «ну давай!».",
+					"Отрицательное повелительное наклонение для tu строится как non + инфинитив: Non parlare!, Non toccare!, Non correre! Non parla! вовсе не приказ, а утверждение («он/она не говорит»). Для noi и voi просто поставьте non перед формой: Non parliamo di lavoro; Non correte nel corridoio! Среди друзей и в семье повелительное наклонение не грубо; итальянцы смягчают его словами pure (Entra pure! Заходи, пожалуйста!), dai или un po' (Senti un po'..., Послушай-ка...).",
+					"Русскому «не говори» соответствует не non parla, а non parlare: это самая частая ошибка, потому что в русском отрицание просто ставится перед повелительной формой. Учащиеся также берут для tu форму настоящего времени (parli!) или форму Lei (prenda!), которая относится к следующему уроку; запомните: tu parla, prendi. Ещё одна ошибка: форма lui/lei у глаголов на -ere и -ire (prende!, viene! вместо prendi!, vieni!) и забытые формы sii и abbi. Обратите внимание: va' и fa' с апострофом это повелительное наклонение, а va и fa без него это настоящее время (он идёт, он делает; fa значит ещё и «тому назад»)."
+				],
+				"examples": [
+					{
+						"id": "a2-imperative-tu-voi-1",
+						"text": "Marco, parla più piano: il bambino dorme!",
+						"translation": "Марко, говори потише: ребёнок спит!",
+						"focus": "parla",
+						"distractors": [
+							"parle",
+							"parlare",
+							"parlà"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-tu-voi-2",
+						"text": "Giulia, prendi l'ombrello: sta per piovere.",
+						"translation": "Джулия, возьми зонтик: сейчас пойдёт дождь.",
+						"focus": "prendi",
+						"distractors": [
+							"prende",
+							"prendere",
+							"prendà"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-tu-voi-3",
+						"text": "Ragazzi, finite i compiti prima di uscire!",
+						"translation": "Ребята, доделайте уроки, прежде чем уходить!",
+						"focus": "finite",
+						"distractors": [
+							"finiscete",
+							"finisceti",
+							"finita"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-tu-voi-4",
+						"text": "Dai, andiamo a mangiare una pizza!",
+						"translation": "Давай, пойдём съедим пиццу!",
+						"focus": "andiamo",
+						"distractors": [
+							"andamo",
+							"vadiamo",
+							"andiammo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-tu-voi-5",
+						"text": "Luca, non parlare con la bocca piena!",
+						"translation": "Лука, не разговаривай с набитым ртом!",
+						"focus": "parlare",
+						"distractors": [
+							"parla",
+							"parlate",
+							"parlando"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-tu-voi-6",
+						"text": "Ragazzi, non correte nel corridoio!",
+						"translation": "Ребята, не бегайте по коридору!",
+						"focus": "correte",
+						"distractors": [
+							"corrite",
+							"corrette",
+							"corra"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-tu-voi-7",
+						"text": "Sii gentile con tua sorella!",
+						"translation": "Будь добрее к сестре!",
+						"focus": "Sii",
+						"distractors": [
+							"Essi",
+							"Siate",
+							"Essere"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-tu-voi-8",
+						"text": "Vai sempre dritto e poi gira a destra.",
+						"translation": "Иди всё время прямо, а потом поверни направо.",
+						"focus": "gira",
+						"distractors": [
+							"girate",
+							"gire",
+							"girare"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 20,
+			"label": "Повелительное наклонение с Lei",
+			"lesson": {
+				"id": "a2-imperative-lei",
+				"level": "a2",
+				"title": "Повелительное наклонение с Lei: scusi, prenda, venga",
+				"summary": "Для вежливых просьб к тому, к кому вы обращаетесь на Lei, итальянский использует формы настоящего времени сослагательного наклонения: глаголы на -are оканчиваются на -i (scusi, guardi), на -ere и -ire на -a (prenda, senta). Неправильные глаголы строятся от формы io: vengo → venga, faccio → faccia.",
+				"pattern": [
+					"-are: scusi, parli, guardi, aspetti · -ere/-ire: prenda, scriva, senta, finisca",
+					"от формы io: vengo > venga, faccio > faccia, dico > dica, esco > esca, vado > vada",
+					"sia, abbia, dia, stia, sappia · местоимения впереди: si accomodi, mi dica · отрицание: non + форма"
+				],
+				"body": [
+					"Когда вы обращаетесь к человеку на Lei, например к незнакомому, к клиенту, к пожилому человеку или к малознакомому коллеге, повелительное наклонение берёт формы настоящего времени сослагательного наклонения (congiuntivo, его подробно изучают на уровне B1). Гласные меняются местами по сравнению с формой tu: глаголы на -are оканчиваются на -i (parli, scusi, guardi, aspetti), глаголы на -ere и -ire на -a (prenda, scriva, senta, apra, finisca). Отрицание просто добавляет non: non si preoccupi, non tocchi, non parli. Глаголы на -care и -gare добавляют h: cerchi, paghi.",
+					"Неправильные глаголы даются легко, если исходить из формы io настоящего времени: отбросьте -o и добавьте -a. Vengo даёт venga, faccio faccia, dico dica, esco esca, vado vada, bevo beva, tengo tenga, rimango rimanga, scelgo scelga. Пять глаголов нужно выучить отдельно: essere sia, avere abbia, dare dia, stare stia, sapere sappia. С Lei местоимения стоят перед глаголом: Si accomodi, Mi dica, Lo prenda pure, Non si preoccupi.",
+					"Многие из этих форм это устойчивые фразы повседневной жизни. Scusi! (Извините!), Senta! (чтобы привлечь внимание, как «Простите!» или «Будьте добры!»), Prego, si accomodi (Пожалуйста, присаживайтесь), Mi dica (Слушаю вас, у стойки или в магазине), Guardi, ... (Смотрите, ... перед объяснением), Venga pure (Проходите, пожалуйста), Abbia pazienza (Потерпите, пожалуйста). К нескольким людям современный итальянский обращается на voi даже в вежливых ситуациях: Accomodatevi! Форма Loro (si accomodino) сохранилась только в очень официальном обслуживании; её полезно узнавать, но не употреблять.",
+					"Главная ловушка для русскоговорящих: вежливое «вы» к одному человеку по-итальянски не voi, а Lei, то есть форма третьего лица единственного числа. «Скажите!» одному незнакомцу это mi dica, а не ditemi; «Извините!» это scusi, а не scusate (и не scusa, которое говорят на «ты»). Не смешивайте формы tu и Lei в одной фразе. Смена гласных кажется перевёрнутой, и prendi или parla, сказанные клиенту, частая ошибка. Venghi и dichi, которые иногда можно услышать, региональные и не нормативные: говорите venga и dica. Местоимение Lei добавляют только для выделения или противопоставления (Prenda Lei); обычно глагол стоит один. И местоимения с Lei всегда стоят впереди: не dicami, а mi dica."
+				],
+				"examples": [
+					{
+						"id": "a2-imperative-lei-1",
+						"text": "Scusi, sa dov'è la stazione?",
+						"translation": "Извините, вы не знаете, где вокзал?",
+						"focus": "Scusi",
+						"distractors": [
+							"Scusa",
+							"Scuse",
+							"Scusate"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-lei-2",
+						"text": "Signora, prenda la seconda a sinistra e poi vada sempre dritto.",
+						"translation": "Синьора, поверните на вторую улицу налево, а потом идите всё время прямо.",
+						"focus": "prenda",
+						"distractors": [
+							"prendi",
+							"prendete",
+							"prendà"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-lei-3",
+						"text": "Prego, si accomodi: il dottore arriva subito.",
+						"translation": "Пожалуйста, присаживайтесь: доктор сейчас подойдёт.",
+						"focus": "accomodi",
+						"distractors": [
+							"accomoda",
+							"accomodo",
+							"accomodate"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-lei-4",
+						"text": "Buongiorno, mi dica: che cosa desidera?",
+						"translation": "Здравствуйте, слушаю вас: что вы желаете?",
+						"focus": "dica",
+						"distractors": [
+							"dici",
+							"dire",
+							"dichi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-lei-5",
+						"text": "Signor Rossi, venga pure avanti!",
+						"translation": "Синьор Росси, проходите, пожалуйста!",
+						"focus": "venga",
+						"distractors": [
+							"venghi",
+							"vena",
+							"venisca"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-lei-6",
+						"text": "Non si preoccupi, è tutto a posto.",
+						"translation": "Не волнуйтесь, всё в порядке.",
+						"focus": "preoccupi",
+						"distractors": [
+							"preoccupo",
+							"preoccupare",
+							"preoccupe"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-lei-7",
+						"text": "Signora, abbia pazienza ancora un momento.",
+						"translation": "Синьора, потерпите, пожалуйста, ещё минутку.",
+						"focus": "abbia",
+						"distractors": [
+							"abbie",
+							"avi",
+							"abbiasse"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-lei-8",
+						"text": "Signore, faccia attenzione: il pavimento è bagnato.",
+						"translation": "Синьор, осторожно: пол мокрый.",
+						"focus": "faccia",
+						"distractors": [
+							"faci",
+							"facca",
+							"facia"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 21,
+			"label": "Повелительное наклонение с местоимениями",
+			"lesson": {
+				"id": "a2-imperative-pronouns",
+				"level": "a2",
+				"title": "Повелительное наклонение с местоимениями: dimmi, fammi, dallo; non dirlo / non lo dire",
+				"summary": "В повелительном наклонении tu, noi и voi местоимения присоединяются к концу глагола: guardalo, prendetene, andiamoci. После va', fa', da', sta', di' согласная удваивается: dimmi, fammi, dallo (но dagli). С Lei они стоят впереди: me lo dia, si sieda.",
+				"pattern": [
+					"tu, noi, voi: глагол + местоимение(я) одним словом: scrivimi, mangiatelo, parliamone",
+					"va', fa', da', sta', di' + местоимение: двойная согласная: vacci, fammi, dallo, dimmi (но dagli)",
+					"отрицание с tu: non dirlo или non lo dire · Lei: местоимение впереди: mi dica, lo prenda"
+				],
+				"body": [
+					"В утвердительном повелительном наклонении tu, noi и voi безударные местоимения (mi, ti, lo, la, ci, vi, li, le, gli, ne и сочетания me lo, te la, glielo...) присоединяются к концу глагола и пишутся с ним одним словом: Aspettami! (Подожди меня!); Chiamala stasera; Prendine due; Diteglielo; Mettiamoci qui. Ударение не сдвигается, слово просто растёт вправо: aspetta, aspettami; racconta, raccontamelo. В русском нечто похожее есть только у частицы «-ка» (подожди-ка), но в итальянском так ведут себя все безударные местоимения.",
+					"Пять коротких форм tu, va', fa', da', sta' и di', теряют апостроф и удваивают первую согласную местоимения: di' + mi даёт dimmi (скажи мне), fa' + mi fammi (дай мне, позволь мне), da' + lo dallo (дай его), da' + me + lo dammelo, va' + ci vacci (сходи туда), sta' + mi stammi bene (береги себя). Единственное исключение gli, которое никогда не удваивается: digli, dagli, fagli. С этими глаголами используйте короткую форму, а не vai, fai, dai: dammi, никогда не daimi.",
+					"В отрицательном повелительном наклонении tu (non + инфинитив) местоимение можно присоединить к инфинитиву, который теряет конечное -e, или поставить перед ним, и оба варианта нормативны: Non dirlo! или Non lo dire!; Non preoccuparti или Non ti preoccupare. С noi и voi выбор тот же: Non ditelo или Non lo dite. С Lei местоимение всегда стоит перед глаголом, и в утвердительной форме тоже: Me lo dia, Si sieda, Mi scusi, Non lo tocchi.",
+					"В русском местоимение может стоять где угодно («мне скажи», «скажи мне»), поэтому учащиеся оставляют его впереди, как в настоящем времени: Mi dici la verità? это вопрос (Скажешь мне правду?), а не приказ; приказ звучит Dimmi la verità. Одна согласная вместо двух (dimi, fami, dalo) самая частая орфографическая ошибка, и на слух это тоже ошибка, потому что двойная согласная произносится долго. По образцу «дай его мне» учащиеся иногда строят da lo a me: говорите dallo a me. С Lei формы dicami и siedasi неправильны или очень устарели: говорите mi dica, si sieda."
+				],
+				"examples": [
+					{
+						"id": "a2-imperative-pronouns-1",
+						"text": "Dimmi la verità, per favore.",
+						"translation": "Скажи мне правду, пожалуйста.",
+						"focus": "Dimmi",
+						"distractors": [
+							"Dimi",
+							"Dicimi",
+							"Dirmi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-pronouns-2",
+						"text": "Fammi vedere le foto delle vacanze!",
+						"translation": "Покажи мне фотографии с отпуска!",
+						"focus": "Fammi",
+						"distractors": [
+							"Fami",
+							"Faimi",
+							"Facimi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-pronouns-3",
+						"text": "Se ti piace questo libro, prendilo pure.",
+						"translation": "Если тебе нравится эта книга, бери её, не стесняйся.",
+						"focus": "prendilo",
+						"distractors": [
+							"prendelo",
+							"prendila",
+							"prendigli"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-pronouns-4",
+						"text": "Il libro è mio: dallo a me, non a lui!",
+						"translation": "Книга моя: дай её мне, а не ему!",
+						"focus": "dallo",
+						"distractors": [
+							"dalo",
+							"dailo",
+							"dalla"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-pronouns-5",
+						"text": "Non dirlo a nessuno, è un segreto.",
+						"translation": "Никому не говори, это секрет.",
+						"focus": "dirlo",
+						"distractors": [
+							"dillo",
+							"dirlò",
+							"dicerlo"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-pronouns-6",
+						"text": "Ragazzi, scriveteci quando arrivate a Roma!",
+						"translation": "Ребята, напишите нам, когда приедете в Рим!",
+						"focus": "scriveteci",
+						"distractors": [
+							"scrivetici",
+							"scrivteci",
+							"scrivetecci"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-pronouns-7",
+						"text": "Signora, si sieda qui, prego.",
+						"translation": "Синьора, садитесь сюда, пожалуйста.",
+						"focus": "si sieda",
+						"distractors": [
+							"siedasi",
+							"si siedi",
+							"si siede"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-pronouns-8",
+						"text": "Non ti preoccupare, ci penso io.",
+						"translation": "Не волнуйся, я этим займусь.",
+						"focus": "preoccupare",
+						"distractors": [
+							"preoccupi",
+							"preoccupa",
+							"preoccuparti"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 22,
+			"label": "Ci и ne: другие значения",
+			"lesson": {
+				"id": "a2-ci-ne-more",
+				"level": "a2",
+				"title": "Другие значения ci и ne: ci penso, ne parliamo, ce l'ho, non ne posso più",
+				"summary": "Ci заменяет a + предмет или мысль (pensare a, credere a, riuscire a): ci penso io. Ne заменяет di + предмет (parlare di, avere bisogno di): ne parliamo domani. Ce l'ho (у меня есть) и non ne posso più (больше не могу) звучат в итальянском на каждом шагу.",
+				"pattern": [
+					"ci = a (in, su) + предмет или мысль: penso al lavoro > ci penso · credi ai fantasmi? > ci credi?",
+					"ne = di + предмет: parliamo del viaggio > ne parliamo · ho bisogno di aiuto > ne ho bisogno",
+					"ce l'ho, ce le ho, ce la faccio, non ne posso più, che ne pensi?, ci vuole un'ora"
+				],
+				"body": [
+					"Вы уже используете ci для мест (ci vado) и ne для количества (ne voglio due). Ci заменяет также a + предмет или мысль после таких глаголов, как pensare a, credere a, riuscire a, provare a и tenere a: Pensi alle vacanze? Sì, ci penso spesso. Ci credi? (Ты в это веришь?) Ho provato ad aprire la porta, ma non ci riesco. Для людей нормативный итальянский использует a lui или a lei: Penso a Maria превращается в Penso a lei (ci о человеке встречается в непринуждённой речи, но лучше его избегать). Ci входит и в некоторые очень частые глаголы: Ci vuole un'ora, ci vogliono due ore (Нужен час, нужно два часа); Ci metto dieci minuti (У меня на это уходит десять минут); Che c'entra? (При чём тут это?).",
+					"Ne заменяет также di + предмет после таких глаголов и выражений, как parlare di, avere bisogno di, avere voglia di, avere paura di, essere sicuro di, а также pensare di, когда спрашивают мнение: Ne parliamo domani (Поговорим об этом завтра); Hai bisogno della macchina? No, non ne ho bisogno; Sei sicuro? Sì, ne sono sicuro; Che ne pensi? (Что ты об этом думаешь?). Как и ci, оно стоит перед спрягаемым глаголом и присоединяется к инфинитиву или повелительной форме: Vorrei parlarne con te; Parliamone!",
+					"В разговорной речи avere с lo, la, li, le почти всегда берёт ci, которое перед местоимением превращается в ce: Hai la patente? Sì, ce l'ho. Hai le chiavi? No, non ce le ho. Lo и la теряют гласную перед ho, hai, ha, hanno (ce l'ho, ce l'hai), а li и le нет (ce li ho, ce le ho). Некоторые выражения устойчивы, и их стоит учить целиком: Ce la faccio (Я справлюсь), Non ce la faccio più (Я больше не могу, нет сил), Non ne posso più (Я больше не могу, с меня хватит), Ne vale la pena (Оно того стоит).",
+					"В русском ci и ne нет: там говорят «об этом», «в это», «его», а часто вовсе ничего не добавляют («Думаешь о каникулах? Да, часто думаю»). Поэтому учащиеся пропускают ci и ne, а в итальянском это ошибка: Sì, penso неполный ответ («да, думаю об этом» это Sì, ci penso; «думаю, что да» это Penso di sì). Одно Ho не может быть ответом на «У тебя есть?» (говорите Ce l'ho). Учащиеся также злоупотребляют ci для людей (ci penso о человеке, где в аккуратной речи говорят penso a lui или a lei) и пишут c'e l'ho или ce lo ho: нормативное написание ce l'ho."
+				],
+				"examples": [
+					{
+						"id": "a2-ci-ne-more-1",
+						"text": "Non preoccuparti per la cena, ci penso io.",
+						"translation": "Не волнуйся насчёт ужина, я этим займусь.",
+						"focus": "ci",
+						"distractors": [
+							"ne",
+							"gli",
+							"si"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ci-ne-more-2",
+						"text": "Hai bisogno della macchina? No, non ne ho bisogno.",
+						"translation": "Тебе нужна машина? Нет, не нужна.",
+						"focus": "ne",
+						"distractors": [
+							"ci",
+							"lo",
+							"la"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ci-ne-more-3",
+						"text": "È una storia lunga: ne parliamo domani.",
+						"translation": "Это долгая история: поговорим об этом завтра.",
+						"focus": "ne",
+						"distractors": [
+							"la",
+							"lo",
+							"li"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ci-ne-more-4",
+						"text": "Hai le chiavi di casa? Sì, ce le ho.",
+						"translation": "У тебя есть ключи от дома? Да, есть.",
+						"focus": "ce",
+						"distractors": [
+							"ci",
+							"se",
+							"ne"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ci-ne-more-5",
+						"text": "Hai la patente? Sì, ce l'ho da due anni.",
+						"translation": "У тебя есть права? Да, уже два года.",
+						"focus": "l'ho",
+						"distractors": [
+							"la ho",
+							"lo ho",
+							"l'hai"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ci-ne-more-6",
+						"text": "Ho provato ad aprire la finestra, ma non ci riesco.",
+						"translation": "Я пытался открыть окно, но у меня не получается.",
+						"focus": "ci",
+						"distractors": [
+							"ne",
+							"lo",
+							"gli"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ci-ne-more-7",
+						"text": "Che ne pensi del nuovo ristorante in piazza?",
+						"translation": "Что ты думаешь о новом ресторане на площади?",
+						"focus": "ne",
+						"distractors": [
+							"ci",
+							"lo",
+							"la"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ci-ne-more-8",
+						"text": "Basta, sono stanchissimo: non ne posso più!",
+						"reading": "/ˈbasta ˈsono staŋkisˈsimo non ne ˈpɔsso ˈpju/",
+						"translation": "Всё, я страшно устал: больше не могу!",
+						"focus": "ne",
+						"distractors": [
+							"ci",
+							"lo",
+							"mi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 23,
+			"label": "Относительные местоимения: che и cui",
+			"lesson": {
+				"id": "a2-relative-che-cui",
+				"level": "a2",
+				"title": "Относительные местоимения: che и cui (la città in cui vivo)",
+				"summary": "Che вводит придаточное о человеке или предмете, когда он подлежащее или прямое дополнение: il ragazzo che parla, il libro che leggo. После предлога используйте cui: la città in cui vivo, l'amico con cui esco. Оба не изменяются, и ни одно из них нельзя опустить.",
+				"pattern": [
+					"подлежащее или дополнение: che (la donna che lavora qui; il film che abbiamo visto)",
+					"после предлога: cui (la casa in cui abito, la persona a cui ho scritto, di cui ti ho parlato)",
+					"место: in cui или dove (la città dove vivo) · время: il giorno in cui (в речи и che)"
+				],
+				"body": [
+					"Che это относительное местоимение для людей и предметов, будь оно подлежащим или прямым дополнением придаточного: Il ragazzo che parla con Anna è mio fratello (подлежащее); Il libro che sto leggendo è bellissimo (дополнение). В отличие от русского «который», оно не меняется ни по роду, ни по числу, ни по падежу: la ragazza che, i libri che, le case che. В этом употреблении оно не вопросительное слово и никогда не заменяется на chi: chi значит «кто?» в вопросах или «тот, кто» (Chi trova un amico trova un tesoro).",
+					"После предлога используется cui, тоже неизменяемое: la città in cui vivo, l'amica con cui vado in palestra, il motivo per cui ti chiamo, il collega a cui ho mandato la mail, il libro di cui ti ho parlato, il negozio da cui compro il pane. Предлог тот, которого требует глагол (vivere in, parlare di, scrivere a), и он всегда стоит перед cui, как в русском «в котором», «с которой». Для мест частая альтернатива in cui это dove: la città dove vivo. В официальной письменной речи вы встретите также cui без предлога вместо a cui (la persona cui ho scritto) и более длинное il quale, la quale, это тема уровня B1.",
+					"О времени итальянцы говорят il giorno in cui ci siamo conosciuti; в непринуждённой речи часто звучит и допустимо il giorno che ci siamo conosciuti. Сравните: la casa che ho comprato (che прямое дополнение глагола comprare) и la casa in cui abito (abitare in). Если существительное в простом предложении стоит после предлога (abito in una casa), нужен предлог + cui.",
+					"Здесь русский язык хорошая опора: как и в русском, относительное слово нельзя опустить, а предлог стоит перед ним («книга, которую я читаю», «друг, с которым я гуляю»): il libro che sto leggendo, l'amico con cui esco. Ошибки русскоговорящих другие: они ищут формы, которые меняются, как «который, которая, которого», а в итальянском есть только che и cui. Не забывайте предлог: la città che vivo или la ragazza che ho parlato неправильно, нужно in cui и con cui. Иногда учащиеся используют quale без артикля (il libro quale leggo), и это ошибка: относительное quale всегда стоит с артиклем, а в роли прямого дополнения возможно только che (il libro che leggo)."
+				],
+				"examples": [
+					{
+						"id": "a2-relative-che-cui-1",
+						"text": "Il ragazzo che parla con Anna è mio fratello.",
+						"translation": "Парень, который разговаривает с Анной, мой брат.",
+						"focus": "che",
+						"distractors": [
+							"chi",
+							"cui",
+							"quale"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relative-che-cui-2",
+						"text": "Il libro che sto leggendo è molto divertente.",
+						"translation": "Книга, которую я читаю, очень смешная.",
+						"focus": "che",
+						"distractors": [
+							"cui",
+							"chi",
+							"quale"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relative-che-cui-3",
+						"text": "Questa è la città in cui sono nato.",
+						"translation": "Это город, в котором я родился.",
+						"focus": "cui",
+						"distractors": [
+							"che",
+							"quale",
+							"dove"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relative-che-cui-4",
+						"text": "Ti presento l'amica con cui vado in palestra.",
+						"translation": "Познакомься с подругой, с которой я хожу в спортзал.",
+						"focus": "cui",
+						"distractors": [
+							"che",
+							"chi",
+							"quale"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relative-che-cui-5",
+						"text": "È il film di cui ti ho parlato ieri.",
+						"translation": "Это тот фильм, о котором я тебе вчера рассказывал.",
+						"focus": "di",
+						"distractors": [
+							"a",
+							"in",
+							"con"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relative-che-cui-6",
+						"text": "Non capisco il motivo per cui è arrabbiato.",
+						"translation": "Я не понимаю, почему он злится.",
+						"focus": "per",
+						"distractors": [
+							"di",
+							"a",
+							"da"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relative-che-cui-7",
+						"text": "La signora a cui ho scritto non mi ha ancora risposto.",
+						"translation": "Синьора, которой я написал, мне ещё не ответила.",
+						"focus": "cui",
+						"distractors": [
+							"che",
+							"chi",
+							"quale"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relative-che-cui-8",
+						"text": "Ricordi il giorno in cui ci siamo conosciuti?",
+						"translation": "Помнишь день, когда мы познакомились?",
+						"focus": "cui",
+						"distractors": [
+							"quale",
+							"chi",
+							"quando"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 24,
+			"label": "Безличное si",
+			"lesson": {
+				"id": "a2-si-impersonale",
+				"level": "a2",
+				"title": "Безличное si: in Italia si mangia bene, si parla italiano",
+				"summary": "Si + форма lui/lei глагола говорит о том, что делают люди вообще: in Italia si mangia bene. С существительным во множественном числе глагол тоже во множественном: si vendono case. Возвратные глаголы используют ci si: ci si alza presto. По-русски так звучат «едят», «говорят», «продаются».",
+				"pattern": [
+					"si + 3-е лицо ед. ч.: si mangia, si dorme, come si dice...?, qui non si fuma",
+					"si + 3-е лицо мн. ч. с существительным во мн. ч.: si vendono biciclette, si parlano tre lingue",
+					"возвратные глаголы: ci si (ci si diverte) · si è + прилагательное во мн. ч. (quando si è stanchi)"
+				],
+				"body": [
+					"Чтобы сказать, что делают люди вообще, итальянский использует si с третьим лицом единственного числа глагола: In Italia si mangia bene (В Италии хорошо едят); Come si dice «вилка» in italiano? (Как по-итальянски «вилка»?); Qui non si fuma (Здесь не курят); Come si arriva alla stazione? У si нет собственного подлежащего: оно обозначает «люди», «все», «мы», «ты» в обобщённом смысле. По-русски здесь обычно стоят неопределённо-личные или безличные обороты: «едят», «не курят», «как пройти». Модальные глаголы ведут себя так же: Qui non si può parcheggiare; Si deve prenotare.",
+					"Если у глагола есть дополнение-существительное, глагол согласуется с ним: si parla italiano, но si parlano molte lingue; si vende una casa, но si vendono case; In questo ristorante si mangiano ottime lasagne. В грамматиках это называют si passivante, потому что существительное на самом деле подлежащее (по смыслу: лазанья съедается). Это похоже на русские возвратные глаголы со значением страдательного залога, которые тоже согласуются с подлежащим: «продаётся дом», «продаются дома». В непринуждённой речи можно услышать si vende case, но нормативный итальянский требует глагола во множественном числе, как на вывесках: Si vendono biciclette usate.",
+					"У возвратного глагола уже есть si, а два si подряд невозможны, поэтому первое превращается в ci: Ci si alza presto in campagna (В деревне встают рано); Ci si diverte molto qui. После essere, diventare и похожих глаголов прилагательное ставится в мужской род множественного числа, потому что si значит «люди»: Quando si è stanchi, si lavora male; Si diventa vecchi senza accorgersene. В passato prossimo безличное si берёт essere (si è mangiato bene, мы хорошо поели), это вы отработаете позже.",
+					"Обобщённое «ты» не переводите дословно: In Italia tu mangi bene звучит так, будто речь лично о собеседнике. «Человек» в обобщённом смысле в непринуждённой речи передаётся словом uno (Uno non sa mai cosa dire), но обычный выбор это si. Учащиеся забывают множественное число глагола с существительным во множественном числе (si vende biglietti вместо si vendono biglietti), пишут si si alza у возвратных глаголов или ставят прилагательное в единственное число (quando si è stanco): правильно ci si alza, quando si è stanchi."
+				],
+				"examples": [
+					{
+						"id": "a2-si-impersonale-1",
+						"text": "In Italia si mangia molto bene.",
+						"reading": "/in iˈtalja si ˈmand͡ʒa ˈmolto ˈbɛne/",
+						"translation": "В Италии очень хорошо едят.",
+						"focus": "si",
+						"distractors": [
+							"ce",
+							"se",
+							"gli"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-si-impersonale-2",
+						"text": "Scusi, come si arriva alla stazione?",
+						"translation": "Извините, как пройти к вокзалу?",
+						"focus": "arriva",
+						"distractors": [
+							"arrivano",
+							"arrivi",
+							"arrivare"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-si-impersonale-3",
+						"text": "In questo negozio si vendono biciclette usate.",
+						"translation": "В этом магазине продаются подержанные велосипеды.",
+						"focus": "vendono",
+						"distractors": [
+							"vende",
+							"vendano",
+							"vendiamo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-si-impersonale-4",
+						"text": "In Svizzera si parlano quattro lingue.",
+						"translation": "В Швейцарии говорят на четырёх языках.",
+						"focus": "parlano",
+						"distractors": [
+							"parla",
+							"parlino",
+							"parlate"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-si-impersonale-5",
+						"text": "In campagna ci si alza presto.",
+						"translation": "В деревне встают рано.",
+						"focus": "ci",
+						"distractors": [
+							"si",
+							"se",
+							"ne"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-si-impersonale-6",
+						"text": "Quando si è stanchi, si lavora male.",
+						"translation": "Когда устаёшь, работаешь плохо.",
+						"focus": "stanchi",
+						"distractors": [
+							"stanco",
+							"stanca",
+							"stanchezza"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-si-impersonale-7",
+						"text": "Qui non si può parcheggiare.",
+						"translation": "Здесь нельзя парковаться.",
+						"focus": "può",
+						"distractors": [
+							"possono",
+							"puoi",
+							"potere"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-si-impersonale-8",
+						"text": "In quella trattoria si spende poco e si mangia bene.",
+						"translation": "В этой траттории тратишь мало, а ешь хорошо.",
+						"focus": "spende",
+						"distractors": [
+							"spendono",
+							"spenda",
+							"spendi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 25,
+			"label": "Возвратные глаголы в прошедшем и взаимные глаголы",
+			"lesson": {
+				"id": "a2-reflexive-reciprocal",
+				"level": "a2",
+				"title": "Возвратные глаголы в passato prossimo; взаимные глаголы (ci siamo conosciuti)",
+				"summary": "Возвратные глаголы в passato prossimo всегда берут essere, а причастие согласуется с подлежащим: mi sono alzato, Anna si è alzata. Формы множественного числа могут значить и «друг друга»: ci siamo conosciuti a Roma (мы познакомились в Риме), si scrivono ogni giorno.",
+				"pattern": [
+					"местоимение + essere + согласованное причастие: mi sono svegliato/a, si è vestita, ci siamo divertiti",
+					"друг друга: ci, vi, si + глагол во мн. ч. (si amano, vi conoscete?, ci siamo visti ieri)",
+					"с модальным глаголом: mi sono dovuto alzare или ho dovuto alzarmi"
+				],
+				"body": [
+					"Каждый возвратный глагол образует passato prossimo с essere, и местоимение стоит перед вспомогательным глаголом: mi sono alzato, ti sei lavato, si è seduto, ci siamo riposati, vi siete divertiti, si sono addormentati. Причастие согласуется с подлежащим, как у всех глаголов с essere: Giulia si è svegliata tardi; Le ragazze si sono divertite; Marco e Sara si sono seduti. Здесь помогает русский: прошедшее время в русском тоже меняется по роду и числу («Джулия проснулась», «Марко и Сара сели»). В отрицании non ставится перед местоимением: Non mi sono alzato presto.",
+					"При подлежащем во множественном числе ci, vi и si могут значить «друг друга»: Marco e Sara si amano (любят друг друга); Ci vediamo domani (Увидимся завтра); Vi conoscete? (Вы знакомы?). Частые взаимные глаголы: conoscersi, incontrarsi, vedersi, sentirsi (быть на связи: Ci sentiamo! = Созвонимся!), salutarsi, abbracciarsi, baciarsi, sposarsi и lasciarsi (расстаться). Многие из них и по-русски имеют -ся: познакомиться, встретиться, увидеться, обняться, целоваться. В passato prossimo они ведут себя как возвратные глаголы: Ci siamo conosciuti all'università (Мы познакомились в университете); Si sono sposati nel 2010; Le due amiche si sono salutate. Conoscersi в прошедшем времени значит «познакомиться», то есть встретиться впервые.",
+					"С dovere, potere и volere есть два нормативных варианта. Если местоимение присоединено к инфинитиву, вспомогательный глагол avere: Ho dovuto alzarmi presto. Если оно стоит перед модальным глаголом, вспомогательный глагол essere и причастие согласуется: Mi sono dovuto alzare presto; Laura si è dovuta alzare presto. Значение одинаковое.",
+					"Возвратность в русском и итальянском совпадает не всегда: alzarsi это просто «вставать», без -ся, а sposarsi («пожениться», «жениться», «выйти замуж») обязательно возвратный; abbiamo sposato значит, что мы кого-то поженили, как это делает священник. «Мы встретились» это ci siamo incontrati или ci siamo conosciuti, но не abbiamo incontrato само по себе, которому нужно дополнение. Учащиеся переносят сюда avere (mi ho lavato): правильно mi sono lavato. И не забывайте согласование с подлежащим женского рода или во множественном числе: не Anna si è alzato, а Anna si è alzata."
+				],
+				"examples": [
+					{
+						"id": "a2-reflexive-reciprocal-1",
+						"text": "Stamattina mi sono svegliato alle sei.",
+						"translation": "Сегодня утром я проснулся в шесть.",
+						"focus": "sono",
+						"distractors": [
+							"ho",
+							"è",
+							"sei"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-reflexive-reciprocal-2",
+						"text": "Giulia si è alzata tardi perché era stanca.",
+						"translation": "Джулия встала поздно, потому что устала.",
+						"focus": "alzata",
+						"distractors": [
+							"alzato",
+							"alzate",
+							"alzati"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-reflexive-reciprocal-3",
+						"text": "Ieri sera ci siamo divertiti moltissimo alla festa.",
+						"translation": "Вчера вечером мы отлично повеселились на празднике.",
+						"focus": "divertiti",
+						"distractors": [
+							"divertito",
+							"divertuti",
+							"divertiamo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-reflexive-reciprocal-4",
+						"text": "Marco e Sara si sono conosciuti in vacanza.",
+						"translation": "Марко и Сара познакомились в отпуске.",
+						"focus": "conosciuti",
+						"distractors": [
+							"conosciuto",
+							"conosciute",
+							"conoscuti"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-reflexive-reciprocal-5",
+						"text": "Ci vediamo domani davanti alla scuola?",
+						"translation": "Увидимся завтра перед школой?",
+						"focus": "Ci",
+						"distractors": [
+							"Si",
+							"Se",
+							"Ne"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-reflexive-reciprocal-6",
+						"text": "I miei genitori si sono sposati nel 1985.",
+						"translation": "Мои родители поженились в 1985 году.",
+						"focus": "sono",
+						"distractors": [
+							"hanno",
+							"è",
+							"siamo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-reflexive-reciprocal-7",
+						"text": "Le due sorelle si scrivono ogni settimana.",
+						"translation": "Две сестры пишут друг другу каждую неделю.",
+						"focus": "scrivono",
+						"distractors": [
+							"scrive",
+							"scriviamo",
+							"scrivete"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-reflexive-reciprocal-8",
+						"text": "Laura si è dovuta alzare presto per prendere il treno.",
+						"translation": "Лауре пришлось рано встать, чтобы успеть на поезд.",
+						"focus": "dovuta",
+						"distractors": [
+							"dovuto",
+							"dovute",
+							"doputa"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 26,
+			"label": "Предлоги и глаголы с a/di",
+			"lesson": {
+				"id": "a2-prepositions-more",
+				"level": "a2",
+				"title": "Предлоги di, a, da, in, con, su, per, tra/fra; глаголы с a или di + инфинитив",
+				"summary": "Обзор частых значений простых предлогов (di для владельца и материала, da для «у кого-то», «с какого времени» и назначения, per для длительности, tra/fra для «между» и «через» + время) и глаголов, которые требуют a или di перед инфинитивом: comincio a capire, ho deciso di partire.",
+				"pattern": [
+					"di: di Marco, di legno, di sera · da: da Luca, da due anni, da Roma, occhiali da sole",
+					"con: con gli amici · su: sul tavolo, un libro su Roma · per: per te, per tre anni · tra/fra: tra un'ora",
+					"a + инф.: cominciare, imparare, aiutare, riuscire · di + инф.: decidere, finire, cercare, sperare"
+				],
+				"body": [
+					"Di обозначает владельца (la macchina di Paolo), материал (un tavolo di legno), происхождение с essere (sono di Firenze) и части суток (di mattina, di sera). Da значит «у кого-то», «к кому-то» (дома или на работе: vado da Luca, dal medico, как русское «к Луке», «к врачу»), «откуда» (arrivo da Roma), «с какого времени» или «уже сколько» с настоящим временем (abito qui da tre anni), назначение предмета (occhiali da sole, scarpe da ginnastica) и «в детстве» (da bambino). A используется с городами (a Milano), временем по часам (alle otto) и для способа (a piedi, fatto a mano). In используется со странами, регионами и большими островами (in Italia, in Toscana, in Sicilia), с транспортом (in treno, in macchina) и со многими комнатами и магазинами (in cucina, in farmacia).",
+					"Con значит «с» (con gli amici), а с артиклем обозначает и транспорт (con il treno, как in treno). Su значит «на» (sul tavolo), «о» (un libro su Leonardo), а с числами «примерно» (sui trent'anni). Per значит «для» и «чтобы» (per te, per lavoro, per imparare), отрезок времени, который не доходит до настоящего момента (ho vissuto a Londra per due anni, resto qui per una settimana), и направление поезда или автобуса (il treno per Napoli). Tra и fra значат одно и то же, выбор делают по звучанию (fra tre giorni лучше, чем tra tre giorni, tra fratelli лучше, чем fra fratelli). Они значат «между» или «среди» (tra la banca e il bar) и «через» о времени от настоящего момента: tra dieci minuti (через десять минут).",
+					"Перед инфинитивом одни глаголы требуют a, другие di, и надёжного правила нет: учите глагол вместе с предлогом. С a: cominciare a, iniziare a, continuare a, imparare a, insegnare a, aiutare a, riuscire a, provare a, а также andare или venire a для цели (vado a dormire). С di: decidere di, finire di, smettere di, cercare di (пытаться), sperare di, pensare di (собираться), dimenticare di, ricordarsi di, avere paura di, avere voglia di. Модальные глаголы и такие глаголы, как preferire, sapere, desiderare и piacere, присоединяют инфинитив напрямую: voglio partire, preferisco restare, so nuotare, mi piace ballare.",
+					"Многое здесь совпадает с русским, и на это можно опираться: «через десять минут» это tra dieci minuti, а «за десять минут» (в пределах этого срока) это in dieci minuti; «я живу здесь три года» с настоящим временем это abito qui da tre anni, тоже с настоящим временем, но с da, а не с per; «у Луки» это da Luca (не a Luca). Главная ловушка в другом: в русском инфинитив присоединяется к глаголу без предлога («решил уехать», «начал понимать»), поэтому учащиеся пропускают его: ho deciso partire, comincio capire. Правильно ho deciso di partire, comincio a capire. Не путайте и предлоги: cominciare a, а не cominciare di; «пытаться» это cercare di."
+				],
+				"examples": [
+					{
+						"id": "a2-prepositions-more-1",
+						"text": "Stasera ceniamo da Luca: porta tu il vino.",
+						"translation": "Сегодня вечером ужинаем у Луки: вино принесёшь ты.",
+						"focus": "da",
+						"distractors": [
+							"a",
+							"in",
+							"di"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositions-more-2",
+						"text": "Abito a Bologna da cinque anni.",
+						"translation": "Я живу в Болонье уже пять лет.",
+						"focus": "da",
+						"distractors": [
+							"per",
+							"in",
+							"di"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositions-more-3",
+						"text": "Il treno parte tra dieci minuti.",
+						"translation": "Поезд отправляется через десять минут.",
+						"focus": "tra",
+						"distractors": [
+							"in",
+							"per",
+							"da"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositions-more-4",
+						"text": "Mi sono comprato degli occhiali da sole nuovi.",
+						"translation": "Я купил себе новые солнечные очки.",
+						"focus": "da",
+						"distractors": [
+							"di",
+							"per",
+							"a"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositions-more-5",
+						"text": "Ho vissuto a Londra per due anni, poi sono tornata in Italia.",
+						"translation": "Я два года прожила в Лондоне, а потом вернулась в Италию.",
+						"focus": "per",
+						"distractors": [
+							"da",
+							"tra",
+							"in"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositions-more-6",
+						"text": "Abbiamo deciso di passare l'estate in Sardegna.",
+						"translation": "Мы решили провести лето на Сардинии.",
+						"focus": "di",
+						"distractors": [
+							"a",
+							"da",
+							"per"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositions-more-7",
+						"text": "Mio figlio sta imparando a nuotare.",
+						"translation": "Мой сын учится плавать.",
+						"focus": "a nuotare",
+						"distractors": [
+							"di nuotare",
+							"nuotare",
+							"da nuotare"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositions-more-8",
+						"text": "Cerca di arrivare in orario, per favore.",
+						"translation": "Постарайся прийти вовремя, пожалуйста.",
+						"focus": "di",
+						"distractors": [
+							"a",
+							"da",
+							"in"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 27,
+			"label": "Глагольные обороты: начать, продолжать, перестать",
+			"lesson": {
+				"id": "a2-periphrases",
+				"level": "a2",
+				"title": "Глагольные обороты: cominciare a, finire di, smettere di, continuare a, stare per",
+				"summary": "Некоторые глаголы + инфинитив показывают фазу действия: оно начинается (cominciare a, mettersi a), продолжается (continuare a), заканчивается (finire di, smettere di) или вот-вот произойдёт (stare per). Предлог принадлежит глаголу, а второй глагол всегда в инфинитиве.",
+				"pattern": [
+					"начало: cominciare a, iniziare a, mettersi a + инфинитив (ha cominciato a piovere)",
+					"продолжение: continuare a · конец: finire di (закончить), smettere di (перестать, бросить)",
+					"вот-вот: stare per + инфинитив (sto per uscire, stavo per chiamarti)"
+				],
+				"body": [
+					"Чтобы сказать, что что-то начинается, используйте cominciare a или iniziare a + инфинитив: Ho cominciato a studiare l'italiano due anni fa; Inizia a fare freddo. Mettersi a значит «вдруг начать» или «взяться за что-то»: Si è messo a ridere (Он расхохотался); Mi metto a lavorare dopo pranzo. Когда что-то начинает человек, cominciare в passato prossimo берёт avere (ho cominciato a lavorare); о погоде можно услышать и ha cominciato a piovere, и è cominciato a piovere, и avere здесь более надёжный выбор.",
+					"Continuare a значит «продолжать»: Continua a piovere; Perché continui a ridere? Finire di значит «закончить», довести до конца: Quando finisci di mangiare, lava i piatti. Smettere di значит «перестать» или «бросить»: Ho smesso di fumare (Я бросил курить); Smetti di lamentarti! Smettila! (Прекрати!). Его причастие неправильное: smesso. Ricominciare a или tornare a значат «снова начать»: È tornato a piovere.",
+					"Stare per + инфинитив значит «вот-вот», «как раз собираться»: Sto per uscire, ti richiamo dopo (Я как раз выхожу, перезвоню тебе потом); Il film sta per cominciare. В прошлом оно употребляется в imperfetto, никогда в passato prossimo: Stavo per chiamarti quando mi hai scritto. Сравните три оборота со stare и appena: sto per mangiare (я сейчас буду есть), sto mangiando (я сейчас ем), ho appena mangiato (я только что поел). В центральной Италии вы услышите sta a piovere вместо sta piovendo: это региональный вариант, а нормативный итальянский использует stare + герундий.",
+					"Как и в русском («начал читать», «продолжает играть», «бросил курить»), после этих глаголов стоит инфинитив, но в итальянском между ними обязательно нужен предлог, которого в русском нет: ho smesso di fumare, continuo a studiare, а не ho smesso fumare, continuo studiare. Finire di и smettere di не одно и то же, как «докурить» и «бросить курить»: Ho finito di fumare значит «я докурил», Ho smesso di fumare значит «я бросил курить». По аналогии со smettere di учащиеся говорят cominciare di: правильно cominciare a. Для «вот-вот», «сейчас как раз» используйте stare per: sto per uscire."
+				],
+				"examples": [
+					{
+						"id": "a2-periphrases-1",
+						"text": "Ha cominciato a piovere proprio quando siamo usciti.",
+						"translation": "Дождь пошёл как раз тогда, когда мы вышли.",
+						"focus": "a piovere",
+						"distractors": [
+							"di piovere",
+							"piovere",
+							"per piovere"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-periphrases-2",
+						"text": "Mio padre ha smesso di fumare dieci anni fa.",
+						"translation": "Мой отец бросил курить десять лет назад.",
+						"focus": "smesso",
+						"distractors": [
+							"smettuto",
+							"smettito",
+							"smise"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-periphrases-3",
+						"text": "Quando finisci di mangiare, lava i piatti, per favore.",
+						"translation": "Когда доешь, помой, пожалуйста, посуду.",
+						"focus": "di",
+						"distractors": [
+							"a",
+							"da",
+							"con"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-periphrases-4",
+						"text": "Nonostante la pioggia, i bambini continuano a giocare in giardino.",
+						"translation": "Несмотря на дождь, дети продолжают играть в саду.",
+						"focus": "a giocare",
+						"distractors": [
+							"di giocare",
+							"giocare",
+							"da giocare"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-periphrases-5",
+						"text": "Sbrigati, il film sta per cominciare!",
+						"translation": "Поторопись, фильм вот-вот начнётся!",
+						"focus": "per",
+						"distractors": [
+							"di",
+							"da",
+							"con"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-periphrases-6",
+						"text": "Quando Anna ha sentito la notizia, si è messa a piangere.",
+						"translation": "Когда Анна услышала новость, она расплакалась.",
+						"focus": "messa",
+						"distractors": [
+							"messo",
+							"mettuta",
+							"mesa"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-periphrases-7",
+						"text": "Ho appena finito di lavorare: ci vediamo tra mezz'ora?",
+						"translation": "Я только что закончил работу: встретимся через полчаса?",
+						"focus": "finito",
+						"distractors": [
+							"finuto",
+							"finisciuto",
+							"finisco"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-periphrases-8",
+						"text": "Stavo per chiamarti quando mi hai scritto.",
+						"translation": "Я как раз собирался тебе позвонить, когда ты мне написал.",
+						"focus": "Stavo",
+						"distractors": [
+							"Sono stato",
+							"Stato",
+							"Stando"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 28,
+			"label": "Sapere или conoscere; potere или riuscire",
+			"lesson": {
+				"id": "a2-sapere-conoscere",
+				"level": "a2",
+				"title": "Sapere или conoscere; potere или riuscire",
+				"summary": "Sapere значит знать факты и уметь что-то делать (so dove abita, so nuotare); conoscere значит знать людей, места и вещи по опыту (conosco Marco, conosci Roma?). Potere это «можно» и «могу», riuscire a это «суметь», «получиться» (non riesco a dormire).",
+				"pattern": [
+					"sapere + che, dove, come, se... или + инфинитив для умения: so che è vero, sai guidare?",
+					"conoscere + человек, место, вещь; в passato prossimo = познакомиться: l'ho conosciuta ieri",
+					"potere = можно, могу (разрешение, возможность) · riuscire a = суметь (non riesco a dormire)"
+				],
+				"body": [
+					"Sapere (so, sai, sa, sappiamo, sapete, sanno) значит знать факты и сведения. После него стоят che, dove, come, quando, se и другие вопросительные слова (So che hai ragione; Sai dove abita Paolo?), существительное, которое обозначает сведения (Sai il numero di Anna? So la risposta), или lo: Non lo so (Не знаю). С инфинитивом он значит «уметь», то есть навык, которому научились: So nuotare; Sai guidare? (Ты умеешь водить?); Mia figlia sa già leggere.",
+					"Conoscere значит знать людей, места и вещи по опыту, быть с ними знакомым: Conosci Marco?; Conosco bene Napoli; Conosci un buon ristorante qui vicino?; Conosce la cucina giapponese? В passato prossimo он значит «познакомиться», то есть встретить кого-то впервые: Ho conosciuto Giulia a una festa. Sapere в passato prossimo значит «узнать», «услышать»: Ho saputo che ti sposi! В imperfetto оба значат просто «знал»: sapevo, conoscevo.",
+					"Potere говорит о разрешении и возможности: Posso entrare?; Qui non si può fumare; Domani posso venire, sono libero. Riuscire a (riesco, riesci, riesce, riusciamo, riuscite, riescono; passato prossimo с essere: sono riuscito) говорит о том, что удаётся что-то сделать, часто с усилием: Non riesco ad aprire la porta; Sei riuscito a trovare casa? Для навыка итальянский использует sapere, а не potere: So suonare la chitarra (Я умею играть на гитаре). Non posso suonare значит, что вам что-то мешает: Oggi non posso suonare, mi fa male la mano.",
+					"Русское «знать» охватывает и sapere, и conoscere, поэтому учащиеся говорят so Marco вместо conosco Marco и conosco che... вместо so che... Зато русское «уметь» точно соответствует sapere + инфинитив: «умею плавать» это so nuotare, а не posso nuotare. Осторожнее с «не могу»: «не могу уснуть», когда пытаетесь и не получается, это non riesco a dormire, а non posso dormire значит, что спать нельзя или что-то мешает. «Я говорю по-итальянски» это Parlo italiano или So l'italiano. В прошедшем времени помните: «я познакомился» это ho conosciuto, «я узнал» это ho saputo, а riuscire берёт essere: sono riuscito, а не ho riuscito."
+				],
+				"examples": [
+					{
+						"id": "a2-sapere-conoscere-1",
+						"text": "Sai dove abita Paolo?",
+						"reading": "/ˈsai ˈdove ˈabita ˈpaolo/",
+						"translation": "Ты знаешь, где живёт Паоло?",
+						"focus": "Sai",
+						"distractors": [
+							"Conosci",
+							"Puoi",
+							"Sapi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-sapere-conoscere-2",
+						"text": "Conosci mia sorella Chiara?",
+						"translation": "Ты знаком с моей сестрой Кьярой?",
+						"focus": "Conosci",
+						"distractors": [
+							"Sai",
+							"Sapi",
+							"Conoschi"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-sapere-conoscere-3",
+						"text": "Mia figlia ha sei anni e sa già nuotare.",
+						"translation": "Моей дочери шесть лет, и она уже умеет плавать.",
+						"focus": "sa",
+						"distractors": [
+							"conosce",
+							"sape",
+							"sai"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-sapere-conoscere-4",
+						"text": "Ho conosciuto Giulia a una festa l'anno scorso.",
+						"translation": "Я познакомился с Джулией на вечеринке в прошлом году.",
+						"focus": "conosciuto",
+						"distractors": [
+							"saputo",
+							"conosco",
+							"conoscito"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-sapere-conoscere-5",
+						"text": "So che hai ragione, ma sono ancora arrabbiato.",
+						"translation": "Я знаю, что ты прав, но я всё ещё злюсь.",
+						"focus": "So",
+						"distractors": [
+							"Conosco",
+							"Posso",
+							"Sapo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-sapere-conoscere-6",
+						"text": "C'è troppo rumore, non riesco a dormire.",
+						"translation": "Слишком шумно, я не могу уснуть.",
+						"focus": "riesco",
+						"distractors": [
+							"riusco",
+							"riuscio",
+							"risco"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-sapere-conoscere-7",
+						"text": "Scusi, posso aprire la finestra?",
+						"translation": "Извините, можно открыть окно?",
+						"focus": "posso",
+						"distractors": [
+							"riesco",
+							"poto",
+							"possi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-sapere-conoscere-8",
+						"text": "Finalmente siamo riusciti a trovare un appartamento.",
+						"translation": "Нам наконец удалось найти квартиру.",
+						"focus": "siamo",
+						"distractors": [
+							"abbiamo",
+							"avete",
+							"hanno"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 29,
+			"label": "Наречия на -mente и место наречия",
+			"lesson": {
+				"id": "a2-adverbs-mente",
+				"level": "a2",
+				"title": "Наречия на -mente и место наречий (bene, già, sempre)",
+				"summary": "Многие наречия образуются от женского рода прилагательного с -mente: lento → lentamente, facile → facilmente. Короткие наречия стоят после глагола (parla bene, mangio sempre a casa), а в сложных временах già, sempre, mai, ancora стоят между вспомогательным глаголом и причастием: ho già mangiato.",
+				"pattern": [
+					"прилагательные на -o: женский род + mente: lenta > lentamente, sicura > sicuramente",
+					"на -e: + mente (veloce > velocemente); -le, -re теряют e: facile > facilmente",
+					"глагол + наречие (parla bene) · вспомогательный глагол + già, sempre, mai, ancora + причастие (ho già visto)"
+				],
+				"body": [
+					"Наречия образа действия образуются добавлением -mente к форме женского рода единственного числа прилагательного: lenta даёт lentamente, vera veramente, tranquilla tranquillamente, sicura sicuramente. Прилагательные на -e просто добавляют его: veloce даёт velocemente, forte fortemente. Прилагательные на -le или -re после гласной теряют -e: facile даёт facilmente, gentile gentilmente, probabile probabilmente, regolare regolarmente, particolare particolarmente. Есть особые случаи: buono даёт bene, cattivo male, а leggero leggermente. Ударение в наречиях на -mente падает на men: lentaMENte. Русский образует наречия похожим образом, только суффиксом -о (медленно, легко, спокойно).",
+					"Многие частые наречия не оканчиваются на -mente: bene, male, presto, tardi, già, ancora, sempre, mai, spesso, subito, piano, forte, molto, poco. Некоторые прилагательные в повседневном итальянском используются как наречия без изменений: parla piano (говори тихо), va' forte (едет быстро), lavora sodo (работает усердно), vedere chiaro (видеть ясно).",
+					"Наречие обычно стоит сразу после глагола: Parli molto bene l'italiano; Mangio sempre a casa; Vado spesso al cinema. В сложных временах короткие наречия già, sempre, mai, ancora, appena, più и anche обычно стоят между вспомогательным глаголом и причастием: Ho già mangiato; Non sono mai stato a Venezia; Hai sempre lavorato qui? Bene, male, presto, tardi и наречия на -mente обычно стоят после причастия: Ho dormito bene; Ha risposto gentilmente. Наречия, которые оценивают всё предложение, такие как probabilmente, sicuramente, fortunatamente и purtroppo, могут его начинать: Probabilmente arriva domani; Fortunatamente nessuno si è fatto male.",
+					"В русском наречие обычно стоит перед глаголом («я всегда ем дома», «я уже поел», «хорошо говоришь»), и учащиеся переносят этот порядок в итальянский: io sempre mangio a casa неправильно, говорите mangio sempre a casa. Точно так же не ho mangiato già и не già ho mangiato, а ho già mangiato. Не путайте прилагательное и наречие: как «хороший» и «хорошо», buono и bene разные слова, и Parli buono l'italiano неправильно, нужно parli bene. Там, где итальянский требует -mente или другого слова, не оставляйте прилагательное без изменений: guida lentamente, parla bene, а не parla buono. Следите и за написанием прилагательных на -le: facilmente, а не facilemente."
+				],
+				"examples": [
+					{
+						"id": "a2-adverbs-mente-1",
+						"text": "Guida lentamente, la strada è bagnata.",
+						"translation": "Езжай медленно, дорога мокрая.",
+						"focus": "lentamente",
+						"distractors": [
+							"lentomente",
+							"lentemente",
+							"lentammente"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adverbs-mente-2",
+						"text": "Ho trovato la casa facilmente.",
+						"translation": "Я легко нашёл дом.",
+						"focus": "facilmente",
+						"distractors": [
+							"facilemente",
+							"facilmento",
+							"facilimente"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adverbs-mente-3",
+						"text": "Parli molto bene l'italiano!",
+						"translation": "Ты очень хорошо говоришь по-итальянски!",
+						"focus": "bene",
+						"distractors": [
+							"buono",
+							"bena",
+							"buonamente"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adverbs-mente-4",
+						"text": "Ho già mangiato, grazie.",
+						"translation": "Я уже поел, спасибо.",
+						"focus": "già",
+						"distractors": [
+							"giù",
+							"mai",
+							"dopo"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adverbs-mente-5",
+						"text": "Non sono mai stato a Venezia.",
+						"translation": "Я никогда не был в Венеции.",
+						"focus": "mai",
+						"distractors": [
+							"già",
+							"nessuno",
+							"niente"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adverbs-mente-6",
+						"text": "Probabilmente Marta arriva domani sera.",
+						"translation": "Марта, наверное, приедет завтра вечером.",
+						"focus": "Probabilmente",
+						"distractors": [
+							"Probabilemente",
+							"Probabilmento",
+							"Probabile"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adverbs-mente-7",
+						"text": "Mio nonno va sempre a letto presto.",
+						"translation": "Мой дедушка всегда рано ложится спать.",
+						"focus": "sempre",
+						"distractors": [
+							"mai",
+							"sempremente",
+							"semprè"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adverbs-mente-8",
+						"text": "Fortunatamente nessuno si è fatto male.",
+						"translation": "К счастью, никто не пострадал.",
+						"focus": "Fortunatamente",
+						"distractors": [
+							"Fortunatemente",
+							"Fortunatomente",
+							"Fortunamente"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 30,
+			"label": "Связки для рассказа",
+			"lesson": {
+				"id": "a2-narrative-connectors",
+				"level": "a2",
+				"title": "Связки для рассказа: prima, poi, dopo, alla fine, mentre, quando, allora",
+				"summary": "Чтобы рассказать историю по порядку, итальянский связывает события словами prima, poi, dopo, a un certo punto и alla fine; mentre и quando связывают два действия во времени (mentre cucinavo, è arrivato Luca), а allora, così или quindi вводят результат.",
+				"pattern": [
+					"порядок: prima, poi, dopo, a un certo punto, all'improvviso, alla fine",
+					"время: quando + passato prossimo или imperfetto · mentre + imperfetto · prima di + инфинитив",
+					"результат: allora, così, quindi · после действия: dopo aver mangiato, dopo essere arrivato"
+				],
+				"body": [
+					"Чтобы рассказать о событиях по порядку, начните с prima (сначала), продолжите poi или dopo (потом, затем) и закончите alla fine (в конце, в итоге): Prima siamo andati al museo, poi abbiamo pranzato in trattoria e alla fine siamo tornati in albergo. Poi обычное слово внутри последовательности, а e poi очень часто звучит в речи; dopo подчёркивает, что что-то произошло позже. A un certo punto (в какой-то момент) и all'improvviso (вдруг) вводят событие, которое меняет ход истории. Finalmente значит «наконец-то», после ожидания, и это не слово для последнего пункта перечисления: для него есть alla fine или, в более официальном стиле, infine.",
+					"Quando (когда) употребляется с passato prossimo для однократного события (Quando ho aperto la porta, ho visto il gatto) и с imperfetto для фона или привычки (Quando ero piccolo, vivevo a Bari). Mentre (пока, в то время как) почти всегда требует imperfetto для действия, которое длилось: Mentre cucinavo, è arrivato Luca; Mentre leggevo, ha suonato il telefono. Здесь во многом помогает русский вид: длящееся действие («готовил», «читал», несовершенный вид) обычно соответствует imperfetto, а однократное событие («пришёл», «зазвонил», совершенный вид) passato prossimo, хотя полного совпадения нет. Prima di + инфинитив значит «перед тем как»: Prima di uscire, ho chiuso le finestre. «После того как» выражается через dopo + aver или essere + причастие: Dopo aver mangiato, abbiamo fatto una passeggiata; Dopo essere arrivati, ci siamo riposati.",
+					"Чтобы ввести результат, используйте allora (так что, тогда: очень частое в речи, в том числе в начале фразы в значении «итак», «ну»: Allora, ...), così (так что, поэтому) или quindi (поэтому, следовательно, чуть официальнее): Era tardi, così abbiamo preso un taxi; Pioveva, allora siamo rimasti a casa; Il museo era chiuso, quindi siamo andati al parco. Allora может значить и «в то время», «тогда»: allora non c'erano i cellulari.",
+					"Русское «наконец» означает и «наконец-то», и последний пункт перечисления («и, наконец, ...»), поэтому учащиеся заканчивают список словом finalmente, и звучит это так, будто они долго и нетерпеливо ждали. Для последнего пункта говорите alla fine или infine. Русские деепричастия («выходя», «поев») подталкивают к герундию: prima di andando, dopo mangiando неправильно, нужно prima di andare и dopo aver mangiato. Учащиеся часто ставят после mentre passato prossimo (mentre ho letto): для длящегося действия итальянский требует imperfetto, mentre leggevo. «Перед тем как выйти» при одном и том же подлежащем это prima di + инфинитив: prima di uscire, а не prima che esco."
+				],
+				"examples": [
+					{
+						"id": "a2-narrative-connectors-1",
+						"text": "Prima siamo andati al museo, poi abbiamo pranzato in trattoria.",
+						"translation": "Сначала мы сходили в музей, потом пообедали в траттории.",
+						"focus": "poi",
+						"distractors": [
+							"mentre",
+							"durante",
+							"quando"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-narrative-connectors-2",
+						"text": "Mentre cucinavo, è arrivato Luca con i suoi amici.",
+						"translation": "Пока я готовил, пришёл Лука со своими друзьями.",
+						"focus": "Mentre",
+						"distractors": [
+							"Durante",
+							"Poi",
+							"Dopo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-narrative-connectors-3",
+						"text": "Mentre leggevo, ha suonato il telefono.",
+						"translation": "Пока я читал, зазвонил телефон.",
+						"focus": "leggevo",
+						"distractors": [
+							"ho letto",
+							"leggendo",
+							"leggerei"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-narrative-connectors-4",
+						"text": "A un certo punto è andata via la luce.",
+						"translation": "В какой-то момент пропал свет.",
+						"focus": "certo",
+						"distractors": [
+							"sicuro",
+							"giusto",
+							"corto"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-narrative-connectors-5",
+						"text": "Abbiamo aspettato due ore e alla fine il treno è partito.",
+						"translation": "Мы ждали два часа, и в конце концов поезд отправился.",
+						"focus": "fine",
+						"distractors": [
+							"finale",
+							"finalmente",
+							"ultimo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-narrative-connectors-6",
+						"text": "Finalmente sei arrivato! Ti aspettavo da un'ora.",
+						"translation": "Наконец-то ты пришёл! Я жду тебя уже целый час.",
+						"focus": "Finalmente",
+						"distractors": [
+							"Finale",
+							"Finamente",
+							"Finalemente"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-narrative-connectors-7",
+						"text": "Prima di uscire, ho chiuso tutte le finestre.",
+						"translation": "Перед тем как выйти, я закрыл все окна.",
+						"focus": "uscire",
+						"distractors": [
+							"uscendo",
+							"esco",
+							"uscito"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-narrative-connectors-8",
+						"text": "Pioveva molto, così siamo rimasti a casa.",
+						"translation": "Шёл сильный дождь, так что мы остались дома.",
+						"focus": "così",
+						"distractors": [
+							"durante",
+							"senza",
+							"prima di"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		}
+	]
+}

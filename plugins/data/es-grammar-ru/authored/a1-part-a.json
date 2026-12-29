@@ -1,0 +1,2560 @@
+{
+	"level": {
+		"id": "a1"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "Личные местоимения: tú, vosotros, usted, ustedes",
+			"lesson": {
+				"id": "a1-subject-pronouns-address",
+				"level": "a1",
+				"title": "Личные местоимения: yo, tú, vosotros, usted и четыре способа сказать «ты» и «вы»",
+				"summary": "В испанском есть местоимение для каждого лица и четыре способа обратиться к собеседнику: tú и vosotros (неформально, к одному или к нескольким), usted и ustedes (вежливо). В Испании неформальные формы — повседневная норма, а местоимения обычно опускают.",
+				"pattern": [
+					"yo, tú, él / ella / usted, nosotros / nosotras, vosotros / vosotras, ellos / ellas / ustedes",
+					"к одному: tú (неформально), usted (вежливо); к нескольким: vosotros (неформально), ustedes (вежливо)",
+					"usted требует формы глагола, как él: ¿Cómo estás? (tú) / ¿Cómo está usted? (usted)"
+				],
+				"body": [
+					"Личные местоимения: yo (я), tú (ты), él (он), ella (она), nosotros (мы), vosotros (вы, к нескольким друзьям), ellos и ellas (они), а также вежливые usted и ustedes (вы). Yo, как и русское «я», пишется со строчной буквы. Tú и él пишутся со знаком ударения, который отличает их от tu (твой) и el (определённый артикль). У nosotros, vosotros и ellos есть формы женского рода — nosotras, vosotras и ellas; их используют, только если вся группа состоит из женщин. Смешанная группа получает мужской род: Ana и Pedro — это ellos, и группа из девяти женщин и одного мужчины — тоже ellos. В русском «мы», «вы», «они» по родам не различаются, так что за этим нужно следить. На письме usted и ustedes часто сокращают до Ud. и Uds. или Vd. и Vds.",
+					"В Испании четыре способа обратиться к собеседнику. Tú — к одному человеку, которого вы знаете или считаете равным: друзьям, родственникам, коллегам, однокурсникам, официанту в баре и на практике к большинству людей моложе пятидесяти. Vosotros (vosotras для группы женщин) — это множественное число от tú: так обращаются к компании друзей, к родителям, к коллегам. Usted (к одному) и ustedes (к нескольким) — вежливые формы: для пожилого незнакомого человека, очень официальной ситуации или официального письма. Различие похоже на русское «ты» и «вы», но граница проходит иначе: в Испании usted звучит гораздо реже, чем русское «вы», и к молодому человеку или коллеге оно звучит холодно, даже слегка иронично. Типичная ошибка русскоязычных — говорить usted там, где в России сказали бы «вы»: коллеге, продавцу, малознакомому ровеснику; в Испании им обычно говорят tú. Если сомневаетесь, начните с usted в разговоре с человеком постарше и следуйте за ним: если он обращается к вам на tú, делайте так же. В Латинской Америке vosotros не употребляется: ustedes — множественное число для всех, в том числе для друзей, а в некоторых странах вместо tú говорят vos. В Испании без vosotros не обойтись, и вы будете слышать его постоянно.",
+					"Usted и ustedes происходят от старинного титула vuestra merced (ваша милость), поэтому они требуют формы глагола третьего лица, как él и ellos, а не формы tú и vosotros. Здесь русская привычка подводит: русское вежливое «вы» требует глагола во втором лице множественного числа («как вы поживаете?»), а испанское usted — в третьем лице единственного. Другу вы говорите ¿Cómo estás? (Как дела?), пожилому незнакомцу — ¿Cómo está usted?; компании друзей — ¿Cómo estáis?, группе незнакомых людей — ¿Cómo están ustedes? Точно так же ¿Cómo te llamas? (tú), но ¿Cómo se llama usted? (Как вас зовут?). Формы глаголов вы будете изучать постепенно в следующих уроках; пока запомните, что usted употребляется с той же формой, что él и ella.",
+					"Испанский глагол меняет окончание по лицам, поэтому окончание уже показывает, кто действует, и местоимение обычно опускают. В русском окончания тоже показывают лицо, но местоимение всё равно чаще ставят («я работаю»); если переносить эту привычку в испанский и ставить yo перед каждым глаголом, речь звучит настойчиво, словно вы всё время подчёркиваете «именно я». Местоимение нужно для противопоставления или выделения, в коротком ответе (¿Quién? Yo. — Кто? Я.), после y в коротком вопросе (Bien, ¿y tú? — Хорошо, а ты?) и с usted, которое часто сохраняют из вежливости и чтобы не спутать с él и ella."
+				],
+				"examples": [
+					{
+						"id": "a1-subject-pronouns-address-1",
+						"text": "Bien, gracias. ¿Y tú?",
+						"translation": "Хорошо, спасибо. А ты?",
+						"focus": "tú",
+						"distractors": [
+							"tu",
+							"ti",
+							"te"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-address-2",
+						"text": "Buenos días, señora Martín. ¿Cómo está usted?",
+						"translation": "Доброе утро, сеньора Мартин. Как вы поживаете?",
+						"focus": "usted",
+						"distractors": [
+							"tú",
+							"vosotros"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-address-3",
+						"text": "Muy bien. ¿Y vosotros, chicos?",
+						"translation": "Очень хорошо. А вы, ребята?",
+						"focus": "vosotros",
+						"distractors": [
+							"vosotras",
+							"os",
+							"ti"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-address-4",
+						"text": "—¿Quién? ¿Marta y Juan? —Sí, ellos.",
+						"translation": "— Кто? Марта и Хуан? — Да, они.",
+						"focus": "ellos",
+						"distractors": [
+							"ellas",
+							"él",
+							"nosotros"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-address-5",
+						"text": "Y tú, ¿cómo te llamas?",
+						"translation": "А тебя как зовут?",
+						"focus": "tú",
+						"distractors": [
+							"usted",
+							"ti",
+							"yo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-address-6",
+						"text": "Y usted, ¿cómo se llama?",
+						"translation": "А вас как зовут?",
+						"focus": "usted",
+						"distractors": [
+							"tú",
+							"vosotros",
+							"ti"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-address-7",
+						"text": "Buenas tardes, señores. ¿Cómo están ustedes?",
+						"translation": "Добрый день, господа. Как вы поживаете?",
+						"focus": "ustedes",
+						"distractors": [
+							"vosotros",
+							"usted",
+							"tú"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "Ser: кто вы и откуда",
+			"lesson": {
+				"id": "a1-ser",
+				"level": "a1",
+				"title": "Ser: кто вы и откуда (soy, eres, es, somos, sois, son)",
+				"summary": "Ser (быть) говорит о том, кто вы: имя, откуда вы, национальность и профессия, причём профессия идёт без артикля (soy profesora). Ser также описывает, каковы люди и вещи. Местоимение обычно опускают: soy de Valencia.",
+				"pattern": [
+					"yo soy, tú eres, él / ella / usted es, nosotros somos, vosotros sois, ellos / ellas / ustedes son",
+					"Soy Ana. Soy de Valencia. Soy española. Soy profesora.",
+					"профессия без артикля: Laura es médica (а не es una médica)"
+				],
+				"body": [
+					"Ser — неправильный глагол: soy (я есть), eres (ты есть), es (он, она, оно есть, а также usted es — вы есть), somos (мы есть), sois (вы есть, к нескольким друзьям), son (они есть, а также ustedes son). Sois употребляется с vosotros и в Испании звучит постоянно: ¿Sois de aquí? (Вы здешние? — компании друзей). В Латинской Америке вместо этого сказали бы ustedes son. Вспомните прошлый урок: usted требует третьего лица: Usted es el señor García, ¿verdad? (Вы ведь сеньор Гарсия?). Главное отличие от русского: в русском настоящем времени глагол «быть» опускают («Я Анна», «Лаура — учительница»), а в испанском глагол обязателен. Laura profesora без es — ошибка.",
+					"Ser нужен, чтобы представиться и представить других. Имя: Soy Ana (Я Ана); так же часто говорят Me llamo Ana (Меня зовут Ана). Откуда вы: ser + de: Soy de Valencia (Я из Валенсии), Somos de Londres (Мы из Лондона). Национальность выражается прилагательным, которое согласуется с говорящим: мужчина говорит Soy inglés, soy alemán, soy español, женщина — Soy inglesa, soy alemana, soy española. В русском это существительные («я англичанин», «я англичанка»), в испанском — прилагательные. Профессия: ser + название профессии без артикля: Soy profesora (Я учительница), Luis es camarero (Луис — официант). В русском артиклей нет, так что сама конструкция вам привычна; но, начав учить артикли, не ставьте их сюда: soy una profesora звучит неправильно, когда вы просто называете свою профессию. Названия профессий тоже меняются по родам: profesor, profesora; médico, médica; camarero, camarera. Ser описывает и то, каков человек или предмет: Las chicas son simpáticas (Девушки симпатичные), La casa es grande (Дом большой).",
+					"Поскольку окончание показывает лицо, местоимение обычно опускают: нормально сказать Soy de Bilbao; Yo soy de Bilbao не ошибка, но так вы подчёркиваете «я». Ставьте местоимение только для противопоставления: Ella es de Sevilla, pero yo soy de Bilbao (Она из Севильи, а я из Бильбао). Так как es может значить «он есть», «она есть», «оно есть» или «вы есть» (usted), добавьте имя или местоимение, если из контекста не ясно, о ком речь. Если вы говорите о двух людях, включая себя, глагол стоит в форме nosotros: Mark y yo somos de Londres (Марк и я из Лондона)."
+				],
+				"examples": [
+					{
+						"id": "a1-ser-1",
+						"text": "Me llamo Carmen y soy de Valencia.",
+						"translation": "Меня зовут Кармен, я из Валенсии.",
+						"focus": "soy",
+						"distractors": [
+							"eres",
+							"es",
+							"sois"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-2",
+						"text": "¿Vosotros sois de Madrid?",
+						"translation": "Вы из Мадрида? (к нескольким друзьям)",
+						"focus": "sois",
+						"distractors": [
+							"son",
+							"somos",
+							"eres"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-3",
+						"text": "Laura es profesora.",
+						"translation": "Лаура — учительница.",
+						"focus": "es profesora",
+						"distractors": [
+							"es profesor",
+							"son profesora",
+							"somos profesora"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-4",
+						"text": "¿Eres inglesa, Sarah?",
+						"translation": "Ты англичанка, Сара?",
+						"focus": "Eres",
+						"distractors": [
+							"Sois",
+							"Somos",
+							"Son"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-5",
+						"text": "Mark y yo somos de Londres.",
+						"translation": "Марк и я из Лондона.",
+						"focus": "somos",
+						"distractors": [
+							"son",
+							"sois",
+							"soy"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-6",
+						"text": "Ella es de Sevilla, pero yo soy de Bilbao.",
+						"translation": "Она из Севильи, а я из Бильбао.",
+						"focus": "yo soy",
+						"distractors": [
+							"yo es",
+							"yo eres",
+							"me soy"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-7",
+						"text": "Usted es el señor García, ¿verdad?",
+						"translation": "Вы ведь сеньор Гарсия?",
+						"focus": "es",
+						"distractors": [
+							"eres",
+							"sois",
+							"soy"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-8",
+						"text": "Las chicas son simpáticas.",
+						"translation": "Девушки симпатичные.",
+						"focus": "son",
+						"distractors": [
+							"es",
+							"eres",
+							"soy"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"ser"
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "Род и артикли",
+			"lesson": {
+				"id": "a1-gender-articles",
+				"level": "a1",
+				"title": "Род и артикли: el, la, un, una",
+				"summary": "Каждое испанское существительное мужского или женского рода, даже названия предметов. Окончание часто подсказывает род (-o — мужской; -a, -ción, -dad — женский), но есть исключения, поэтому учите слово сразу с артиклем: el coche, la casa, un día, una mano.",
+				"pattern": [
+					"el + существительное мужского рода: el coche, el libro, el día; un coche, un día",
+					"la + существительное женского рода: la casa, la canción, la ciudad; una casa, una mano",
+					"el перед ударным a-: el agua, el aula (но слова остаются женского рода)"
+				],
+				"body": [
+					"Каждое испанское существительное мужского или женского рода, включая предметы и понятия, и артикль показывает, какого именно. В русском артиклей нет, поэтому это главная новость урока: перед существительным почти всегда нужно маленькое служебное слово. Определённый артикль (указывает на известный предмет) — el для мужского рода и la для женского: el libro (книга), la mesa (стол). Неопределённый артикль (какой-то, один из) — un для мужского рода и una для женского: un libro, una mesa. Артикль согласуется с существительным, как русское прилагательное: не забывайте его и не путайте el и la. Среднего рода в испанском нет, так что третьего артикля для предметов не существует: русские слова среднего рода в испанском становятся мужскими или женскими.",
+					"Окончание — хорошая подсказка. Большинство слов на -o мужского рода (el libro, el piso, el vaso), большинство слов на -a — женского (la casa, la mesa, la playa). Слова на -ción, -sión и -dad женского рода: la canción (песня), la estación (станция, вокзал), la televisión, la ciudad (город), la universidad. Слова на -e или на согласный подсказки не дают, их просто запоминают: el coche (машина), el café, el hotel, la calle (улица), la noche (ночь), la luz (свет). Некоторые очень частые слова нарушают правило. El día (день), el mapa (карта), el problema, el programa, el idioma (язык) и el sistema оканчиваются на -a, но мужского рода. Для русскоязычных это ловушка: «проблема», «программа», «система», «карта» в русском женского рода, а в испанском — мужского. La mano (рука, кисть) оканчивается на -o, но женского рода, как и la foto и la moto, сокращения от la fotografía и la motocicleta. Поэтому говорят el problema es el precio и la foto es de Toledo.",
+					"Существительное женского рода, которое начинается с ударного a-, получает el вместо la, только чтобы избежать стечения двух звуков a: el agua (вода), el aula (класс, аудитория); обычно и un вместо una (un águila — орёл; una águila тоже правильно). Само слово остаётся женского рода, поэтому прилагательное после него стоит в женском роде: el agua fría (холодная вода). Русский род тоже не поможет, потому что часто не совпадает: el sol мужского рода, а «солнце» — среднего; la luna женского рода, как «луна», а el coche мужского рода, хотя «машина» — женского. Привыкайте запоминать каждое существительное вместе с артиклем: не coche, а el coche, не mano, а la mano. Множественное число — в следующем уроке."
+				],
+				"examples": [
+					{
+						"id": "a1-gender-articles-1",
+						"text": "El coche es nuevo.",
+						"translation": "Машина новая.",
+						"focus": "El coche",
+						"distractors": [
+							"La coche",
+							"Lo coche"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-articles-2",
+						"text": "La canción es preciosa.",
+						"translation": "Песня прекрасная.",
+						"focus": "La canción",
+						"distractors": [
+							"El canción",
+							"Lo canción"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-articles-3",
+						"text": "El problema es el precio.",
+						"translation": "Проблема в цене.",
+						"focus": "El problema",
+						"distractors": [
+							"La problema",
+							"Lo problema"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-articles-4",
+						"text": "La foto es de Toledo.",
+						"translation": "Фотография сделана в Толедо.",
+						"focus": "La foto",
+						"distractors": [
+							"El foto",
+							"Lo foto"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-articles-5",
+						"text": "La ciudad es bonita.",
+						"translation": "Город красивый.",
+						"focus": "La ciudad",
+						"distractors": [
+							"El ciudad",
+							"Lo ciudad"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-articles-6",
+						"text": "Es un mapa de Madrid.",
+						"translation": "Это карта Мадрида.",
+						"focus": "un mapa",
+						"distractors": [
+							"una mapa",
+							"uno mapa"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-articles-7",
+						"text": "El agua de Madrid es buena.",
+						"reading": "/el ˈaɣwa ðe maˈðɾið es ˈβwena/",
+						"translation": "Вода в Мадриде хорошая.",
+						"focus": "El agua",
+						"distractors": [
+							"La agua",
+							"Lo agua"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-articles-8",
+						"text": "Es una universidad.",
+						"translation": "Это университет.",
+						"focus": "una universidad",
+						"distractors": [
+							"un universidad",
+							"uno universidad"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "Множественное число существительных и артиклей",
+			"lesson": {
+				"id": "a1-plural",
+				"level": "a1",
+				"title": "Множественное число существительных и артиклей: los, las, unos, unas",
+				"summary": "Существительные на гласный получают -s (casas, cafés), на согласный — -es (ciudades, canciones). Артикли тоже ставятся во множественное число: los, las, unos, unas. Смешанная группа получает мужской род: los padres.",
+				"pattern": [
+					"гласный + s: la casa, las casas; el café, los cafés",
+					"согласный + es: la ciudad, las ciudades; la canción, las canciones; la luz, las luces",
+					"el, la, un, una → los, las, unos, unas"
+				],
+				"body": [
+					"Существительное на гласный получает -s: la casa, las casas (дома); el libro, los libros; el café, los cafés; la calle, las calles. Существительное на согласный получает -es: la ciudad, las ciudades (города); el mes, los meses (месяцы); el hotel, los hoteles; el color, los colores. В отличие от русского, где окончаний множественного числа много и они зависят от склонения, в испанском правило почти всегда одно и то же, и падежей нет. Конечное z перед -es превращается в c: la luz, las luces (огни, лампы); el lápiz, los lápices. Слова на -ción и -sión во множественном числе теряют знак ударения, потому что ударение остаётся на том же слоге, а этот слог уже не последний: la canción, las canciones; la estación, las estaciones.",
+					"Артикли тоже меняются: el становится los, la — las, un — unos, una — unas: los coches, las casas, unos amigos, unas amigas. Русскоязычные, у которых нет артиклей, часто ставят во множественное число только существительное и забывают про артикль (la casas): артикль всегда согласуется с существительным. Unos и unas значат «какие-то», «несколько»: Son unos amigos de Ana (Это какие-то друзья Аны). Перед числом они значат «около», «примерно»: Son unos veinte euros (Это примерно двадцать евро).",
+					"Если в группе есть и мужчины, и женщины, в испанском используется мужской род множественного числа. Los padres — это родители (отец и мать), los hermanos — братья или братья и сёстры, а mis tíos (мои дяди) — это ещё и мои дядя и тётя. В русском для таких пар нужны отдельные слова («родители», «братья и сёстры»), а в испанском хватает мужского рода. Поэтому вопрос ¿Tienes hermanos? спрашивает и о братьях, и о сёстрах. Las madres — только матери, las hermanas — только сёстры."
+				],
+				"examples": [
+					{
+						"id": "a1-plural-1",
+						"text": "Las casas son grandes.",
+						"translation": "Дома большие.",
+						"focus": "Las casas",
+						"distractors": [
+							"La casas",
+							"Los casas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-2",
+						"text": "Los cafés son baratos.",
+						"translation": "Кофе стоит дёшево.",
+						"focus": "cafés",
+						"distractors": [
+							"cafées",
+							"café"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-3",
+						"text": "Madrid y Barcelona son ciudades grandes.",
+						"translation": "Мадрид и Барселона — большие города.",
+						"focus": "ciudades",
+						"distractors": [
+							"ciudads",
+							"ciudadas",
+							"ciudad"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-4",
+						"text": "Las canciones son preciosas.",
+						"translation": "Песни прекрасные.",
+						"focus": "canciones",
+						"distractors": [
+							"canciónes",
+							"cancións",
+							"canción"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-5",
+						"text": "Las luces son nuevas.",
+						"translation": "Лампы новые.",
+						"focus": "luces",
+						"distractors": [
+							"luzes",
+							"luzs",
+							"luz"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-6",
+						"text": "Los padres de Ana son de Cádiz.",
+						"translation": "Родители Аны из Кадиса.",
+						"focus": "Los padres",
+						"distractors": [
+							"Las padres",
+							"Los padre"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-7",
+						"text": "Son unos veinte euros.",
+						"translation": "Это примерно двадцать евро.",
+						"focus": "unos",
+						"distractors": [
+							"unas",
+							"uno",
+							"un"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "Прилагательные: согласование и место",
+			"lesson": {
+				"id": "a1-adjective-agreement",
+				"level": "a1",
+				"title": "Прилагательные: согласование и место (un piso pequeño, una casa pequeña)",
+				"summary": "Прилагательное согласуется с существительным в роде и числе и обычно стоит после него: un piso pequeño, unas casas pequeñas. Прилагательные на -e или на согласный имеют одну форму для обоих родов: grande, azul, joven.",
+				"pattern": [
+					"прилагательные на -o: pequeño, pequeña, pequeños, pequeñas",
+					"на -e или согласный: grande, grandes; azul, azules; joven, jóvenes",
+					"национальность: español, española; alemán, alemana; inglés, inglesa"
+				],
+				"body": [
+					"Испанские прилагательные согласуются с существительным в роде и числе, как и русские, так что сам принцип вам знаком. Прилагательные на -o имеют четыре формы: un piso pequeño (маленькая квартира), una casa pequeña, unos pisos pequeños, unas casas pequeñas. Прилагательные на -e или на согласный имеют одну форму для мужского и женского рода и во множественном числе получают только -s или -es: un coche grande, una casa grande, unas casas grandes; un coche azul, unas camisetas azules; un chico joven, unas chicas jóvenes (в jóvenes нужен знак ударения, чтобы ударение осталось на jo-). Обычно прилагательное стоит после существительного: un coche rojo (красная машина), una ciudad bonita (красивый город), unos amigos simpáticos (симпатичные друзья). В русском прилагательное стоит перед существительным, поэтому русскоязычные говорят un rojo coche, а это неправильно. Некоторые прилагательные могут стоять и перед существительным с лёгким изменением оттенка, но пока ставьте их после.",
+					"Согласование сохраняется и после ser, вдали от существительного. Здесь можно опираться на русский: «дом маленький», «квартиры дорогие» — и в испанском прилагательное тоже согласуется: La casa es pequeña, а не la casa es pequeño; Los pisos son caros. Цвета ведут себя как обычные прилагательные: rojo, roja, rojos, rojas (красный); blanco (белый); negro (чёрный); amarillo (жёлтый); но azul (синий, голубой), verde (зелёный) и gris (серый) имеют одну форму для обоих родов. Другие частые прилагательные для людей и мест: alto и bajo (высокий, невысокий), simpático (симпатичный, приятный в общении), antiguo (старинный, о зданиях), moderno, bonito (красивый), feo (некрасивый), caro и barato (дорогой, дешёвый), grande, pequeño, nuevo и viejo (старый).",
+					"Прилагательные национальности на согласный устроены иначе: в женском роде они получают -a. Español, española (испанский); alemán, alemana (немецкий); inglés, inglesa (английский); francés, francesa (французский). Знак ударения в alemán, inglés и francés исчезает в женском роде и во множественном числе, потому что ударение уже не падает на последний слог: Emma es inglesa, los chicos son ingleses. Названия национальностей и языков пишутся со строчной буквы, как и в русском."
+				],
+				"examples": [
+					{
+						"id": "a1-adjective-agreement-1",
+						"text": "Es un piso pequeño.",
+						"translation": "Это маленькая квартира.",
+						"focus": "pequeño",
+						"distractors": [
+							"pequeña",
+							"pequeños"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-agreement-2",
+						"text": "Son unas casas pequeñas.",
+						"translation": "Это маленькие дома.",
+						"focus": "pequeñas",
+						"distractors": [
+							"pequeños",
+							"pequeña",
+							"pequeñes"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-agreement-3",
+						"text": "La casa es pequeña.",
+						"translation": "Дом маленький.",
+						"focus": "pequeña",
+						"distractors": [
+							"pequeño",
+							"pequeños"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-agreement-4",
+						"text": "Es un coche azul.",
+						"translation": "Это синяя машина.",
+						"focus": "azul",
+						"distractors": [
+							"azula",
+							"azulo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-agreement-5",
+						"text": "Las chicas son jóvenes.",
+						"translation": "Девушки молодые.",
+						"focus": "jóvenes",
+						"distractors": [
+							"jóvenas",
+							"joven",
+							"jovenes"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-agreement-6",
+						"text": "Anna es alemana.",
+						"translation": "Анна — немка.",
+						"focus": "alemana",
+						"distractors": [
+							"alemán",
+							"alemána",
+							"alemanes"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-agreement-7",
+						"text": "Emma es inglesa y Tom es inglés.",
+						"translation": "Эмма англичанка, и Том тоже англичанин.",
+						"focus": "inglesa",
+						"distractors": [
+							"inglés",
+							"inglésa",
+							"ingleses"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-agreement-8",
+						"text": "Es una mesa grande.",
+						"translation": "Это большой стол.",
+						"focus": "grande",
+						"distractors": [
+							"granda",
+							"grando"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "Вопросы и вопросительные слова",
+			"lesson": {
+				"id": "a1-question-words",
+				"level": "a1",
+				"title": "Вопросы и вопросительные слова: qué, quién, dónde, cómo, cuál, cuánto",
+				"summary": "Общий вопрос строится из тех же слов, что и утверждение, с повышением голоса. Вопросительные слова всегда пишутся со знаком ударения, и глагол стоит сразу после них: ¿De dónde eres? С ser используйте cuál, а не qué: ¿Cuál es tu número?",
+				"pattern": [
+					"общий вопрос: ¿Eres de Madrid? (голос повышается)",
+					"вопросительное слово + глагол: ¿De dónde eres? ¿Quiénes son? ¿Cuántas personas sois?",
+					"¿Cuál es tu número? но ¿Qué día es hoy? / ¿Por qué? Porque..."
+				],
+				"body": [
+					"На письме испанский вопрос открывается знаком ¿ и закрывается знаком ?. Общий вопрос (на него отвечают «да» или «нет») обычно состоит из тех же слов, что и утверждение, а голос в конце повышается, как в русском: Eres de Madrid (Ты из Мадрида) превращается в ¿Eres de Madrid? (Ты из Мадрида?). Вопросительные слова: qué (что, какой), quién и quiénes (кто), dónde (где), de dónde (откуда), cómo (как), cuál и cuáles (какой, который), cuánto, cuánta, cuántos, cuántas (сколько), cuándo (когда) и por qué (почему). В вопросе они всегда пишутся со знаком ударения. Глагол стоит сразу после вопросительного слова, а подлежащее, если оно есть, — после глагола: ¿De dónde es Lucía? (Откуда Лусия?). В русском порядок слов свободнее («Откуда Лусия?», «Лусия откуда?»), а в испанском вопросительное слово всегда идёт первым. Предлог стоит перед вопросительным словом и не отрывается от него: ¿De dónde eres?, а не ¿Dónde eres de? ¿Cómo te llamas? (Как тебя зовут?) — устойчивое выражение: выучите его целиком.",
+					"Cuánto согласуется с существительным, о котором спрашивают: ¿Cuántas personas sois? (Сколько вас?), ¿Cuántos años...? (Сколько лет...?). Quién превращается в quiénes, если речь о нескольких людях: ¿Quiénes son Pedro y Lola? Qué и cuál оба могут соответствовать русскому «какой». Перед существительным употребляйте qué: ¿Qué día es hoy? (Какой сегодня день?), ¿Qué número? В Латинской Америке перед существительным можно услышать cuál, но в Испании говорят qué. С ser, когда вы спрашиваете о конкретной информации, нужен cuál: ¿Cuál es tu número de móvil? (Какой у тебя номер мобильного?), ¿Cuál es la capital de Australia? (Какая столица у Австралии?). Русское «какой» здесь легко подталкивает к qué, но Qué es tu número звучит неправильно; ¿Qué es? спрашивает определение, как в ¿Qué es un pincho? (Что такое пинчо?).",
+					"Вопрос «почему» и ответ «потому что» звучат похоже, но пишутся по-разному. Вопрос — por qué, два слова со знаком ударения: ¿Por qué es tan caro? (Почему это так дорого?). Ответ — porque, одно слово без знака ударения: Porque es nuevo (Потому что это новое). В устной речи они различаются ударением: в por qué ударение падает на qué, в porque — на por."
+				],
+				"examples": [
+					{
+						"id": "a1-question-words-1",
+						"text": "¿De dónde eres?",
+						"translation": "Откуда ты?",
+						"focus": "De dónde",
+						"distractors": [
+							"Dónde",
+							"De donde",
+							"Dónde de"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-2",
+						"text": "¿Cómo te llamas?",
+						"translation": "Как тебя зовут?",
+						"focus": "Cómo",
+						"distractors": [
+							"Qué",
+							"Cuál",
+							"Como"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-3",
+						"text": "¿Cuál es tu número de móvil?",
+						"translation": "Какой у тебя номер мобильного?",
+						"focus": "Cuál",
+						"distractors": [
+							"Qué",
+							"Cuáles",
+							"Quién"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-4",
+						"text": "¿Qué día es hoy?",
+						"translation": "Какой сегодня день?",
+						"focus": "Qué",
+						"distractors": [
+							"Cuál",
+							"Quién",
+							"Cómo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-5",
+						"text": "¿Quiénes son Pedro y Lola?",
+						"translation": "Кто такие Педро и Лола?",
+						"focus": "Quiénes",
+						"distractors": [
+							"Quién",
+							"Cuál",
+							"Dónde"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-6",
+						"text": "¿Cuántas personas sois?",
+						"translation": "Сколько вас?",
+						"focus": "Cuántas",
+						"distractors": [
+							"Cuántos",
+							"Cuánta",
+							"Cuánto"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-7",
+						"text": "—¿Por qué es tan caro? —Porque es nuevo.",
+						"reading": "/poɾ ˈke es tan ˈkaɾo ˈpoɾke es ˈnweβo/",
+						"translation": "— Почему это так дорого? — Потому что это новое.",
+						"focus": "Por qué",
+						"distractors": [
+							"Porque",
+							"Por que",
+							"Porqué"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-8",
+						"text": "¿Cuándo es tu cumpleaños?",
+						"translation": "Когда у тебя день рождения?",
+						"focus": "Cuándo",
+						"distractors": [
+							"Cuando",
+							"Quién",
+							"Quiénes"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "Настоящее время: глаголы на -ar",
+			"lesson": {
+				"id": "a1-present-ar",
+				"level": "a1",
+				"title": "Настоящее время: правильные глаголы на -ar (hablo, hablas, habla, hablamos, habláis, hablan)",
+				"summary": "Правильные глаголы на -ar теряют -ar и получают окончания -o, -as, -a, -amos, -áis, -an. Отрицание — no перед глаголом: no hablo alemán. Настоящее время передаёт также привычки и планы: mañana trabajo.",
+				"pattern": [
+					"hablar: hablo, hablas, habla, hablamos, habláis, hablan",
+					"no + глагол: No hablo alemán. (как русское «не»)",
+					"привычки и планы: Trabajo en un banco. Mañana Lucía trabaja en casa."
+				],
+				"body": [
+					"Большинство испанских глаголов в инфинитиве оканчиваются на -ar: hablar (говорить), trabajar (работать), estudiar (учиться, изучать), comprar (покупать), tomar (брать; пить, заказывать напиток), llegar (прибывать, приходить). Отбросьте -ar и добавьте окончания: hablo (я говорю), hablas (ты говоришь), habla (он, она говорит; usted habla), hablamos (мы говорим), habláis (вы говорите, к нескольким друзьям), hablan (они говорят; ustedes hablan). Как и в русском спряжении, у каждого лица своё окончание. В форме vosotros habláis знак ударения стоит на á, и его часто забывают: ударение падает на -áis, /aˈβlajs/. Как вы видели на примере ser, окончание показывает лицо, поэтому местоимение обычно опускают: Me llamo Tom y trabajo en un banco (Меня зовут Том, я работаю в банке). Me llamo пока считайте готовым выражением. Yo ставьте только для противопоставления: Yo tomo un café con leche, ¿y tú? (Я возьму кофе с молоком, а ты?).",
+					"Чтобы сказать «не», поставьте no прямо перед глаголом: No hablo alemán (Я не говорю по-немецки), Lucía no trabaja hoy (Лусия сегодня не работает). Это устроено так же, как в русском, никаких вспомогательных глаголов не нужно. Вопрос тоже строится без вспомогательных слов, одной интонацией: ¿Hablas inglés? (Ты говоришь по-английски?).",
+					"Испанское настоящее время, как и русское, охватывает не только факты и привычки, Estudiamos inglés los lunes (Мы учим английский по понедельникам), но и то, что происходит сейчас, ¿Qué compras? (Что ты покупаешь?), и намеченные планы на ближайшее будущее, часто со словом, обозначающим время: Mañana trabajo en casa (Завтра я работаю из дома). Здесь можно смело опираться на русский. У некоторых очень частых глаголов на -ar меняется основа, а многие глаголы возвратные; и то и другое — в следующих уроках."
+				],
+				"examples": [
+					{
+						"id": "a1-present-ar-1",
+						"text": "Me llamo Tom y trabajo en un banco.",
+						"translation": "Меня зовут Том, я работаю в банке.",
+						"focus": "trabajo",
+						"distractors": [
+							"trabajas",
+							"trabajáis",
+							"trabajan"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-ar-2",
+						"text": "¿Vosotros habláis inglés?",
+						"reading": "/boˈsotɾos aˈβlajs inˈɡles/",
+						"translation": "Вы говорите по-английски? (к нескольким друзьям)",
+						"focus": "habláis",
+						"distractors": [
+							"hablais",
+							"hablan",
+							"hablamos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-ar-3",
+						"text": "No hablo alemán.",
+						"translation": "Я не говорю по-немецки.",
+						"focus": "No hablo",
+						"distractors": [
+							"Hablo no",
+							"No hago hablar"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-ar-4",
+						"text": "Mañana Lucía trabaja en casa.",
+						"translation": "Завтра Лусия работает из дома.",
+						"focus": "trabaja",
+						"distractors": [
+							"trabajas",
+							"trabajo",
+							"trabajan"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-ar-5",
+						"text": "Pablo y yo estudiamos inglés.",
+						"translation": "Пабло и я учим английский.",
+						"focus": "estudiamos",
+						"distractors": [
+							"estudian",
+							"estudiáis",
+							"estudio"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-ar-6",
+						"text": "Ana y Marta compran fruta en el mercado.",
+						"translation": "Ана и Марта покупают фрукты на рынке.",
+						"focus": "compran",
+						"distractors": [
+							"compra",
+							"compráis",
+							"compramos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-ar-7",
+						"text": "Yo tomo un café con leche, ¿y tú?",
+						"translation": "Я возьму кофе с молоком, а ты?",
+						"focus": "tomo",
+						"distractors": [
+							"toma",
+							"tomas",
+							"tomamos"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "Настоящее время: глаголы на -er и -ir",
+			"lesson": {
+				"id": "a1-present-er-ir",
+				"level": "a1",
+				"title": "Настоящее время: правильные глаголы на -er и -ir (como, comes; vivo, vives)",
+				"summary": "Правильные глаголы на -er имеют окончания -o, -es, -e, -emos, -éis, -en; у глаголов на -ir те же окончания, кроме форм nosotros и vosotros: vivimos, vivís. Итак: coméis, но vivís.",
+				"pattern": [
+					"comer: como, comes, come, comemos, coméis, comen",
+					"vivir: vivo, vives, vive, vivimos, vivís, viven",
+					"различаются только nosotros и vosotros: comemos, coméis / vivimos, vivís"
+				],
+				"body": [
+					"Вторая группа глаголов оканчивается на -er: comer (есть), beber (пить), leer (читать), aprender (учить, учиться), comprender (понимать). Отбросьте -er и добавьте -o, -es, -e, -emos, -éis, -en: como (я ем), comes, come, comemos, coméis, comen. Третья группа оканчивается на -ir: vivir (жить), escribir (писать), abrir (открывать). В четырёх лицах окончания такие же, как у глаголов на -er: vivo, vives, vive, viven. Различаются только nosotros и vosotros, и они сохраняют i инфинитива: vivimos (мы живём), vivís (вы живёте, к нескольким друзьям).",
+					"Именно в формах vosotros учащиеся ошибаются. У глаголов на -er окончание -éis: coméis, bebéis, leéis, aprendéis. У глаголов на -ir — -ís: vivís, escribís, abrís. Форм vivéis и escribéis не существует; компании друзей говорят ¿Dónde vivís? (Где вы живёте?). Оба окончания пишутся со знаком ударения, потому что ударение падает на последний слог: /koˈmejs/, /biˈβis/. В Латинской Америке вместо vosotros vivís говорят ustedes viven, но в Испании эти формы понадобятся вам каждый день.",
+					"Третье лицо единственного числа у глаголов на -er и -ir оканчивается на -e, без -s: Lucía lee el periódico (Лусия читает газету), а не lees — это форма tú. Не путайте их: окончание -s в испанском указывает на «ты», а не на «он» или «она». Отрицание и вопрос строятся так же, как у глаголов на -ar: Marta no bebe café (Марта не пьёт кофе), ¿Vosotros coméis en casa? (Вы едите дома?). Многие частые глаголы на -er и -ir неправильные; они будут позже."
+				],
+				"examples": [
+					{
+						"id": "a1-present-er-ir-1",
+						"text": "¿Vosotros vivís en Madrid?",
+						"reading": "/boˈsotɾos βiˈβis em maˈðɾið/",
+						"translation": "Вы живёте в Мадриде? (к нескольким друзьям)",
+						"focus": "vivís",
+						"distractors": [
+							"vivéis",
+							"viven",
+							"vivimos"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-er-ir-2",
+						"text": "¿Vosotros coméis en casa?",
+						"translation": "Вы едите дома? (к нескольким друзьям)",
+						"focus": "coméis",
+						"distractors": [
+							"comís",
+							"comen",
+							"comeis"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-er-ir-3",
+						"text": "Yo vivo en Madrid y mis padres viven en Toledo.",
+						"translation": "Я живу в Мадриде, а мои родители живут в Толедо.",
+						"focus": "viven",
+						"distractors": [
+							"vive",
+							"vivís",
+							"vivimos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-er-ir-4",
+						"text": "Lucía lee el periódico.",
+						"translation": "Лусия читает газету.",
+						"focus": "lee",
+						"distractors": [
+							"lees",
+							"leen",
+							"leo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-er-ir-5",
+						"text": "Nosotros comemos a las dos.",
+						"translation": "Мы обедаем в два.",
+						"focus": "comemos",
+						"distractors": [
+							"comen",
+							"coméis",
+							"como"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-er-ir-6",
+						"text": "Mis amigos y yo escribimos en español.",
+						"translation": "Мы с друзьями пишем по-испански.",
+						"focus": "escribimos",
+						"distractors": [
+							"escribemos",
+							"escriben",
+							"escribís"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-er-ir-7",
+						"text": "Marta no bebe café.",
+						"translation": "Марта не пьёт кофе.",
+						"focus": "bebe",
+						"distractors": [
+							"bebes",
+							"beben",
+							"bebo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-er-ir-8",
+						"text": "Las tiendas abren a las diez.",
+						"translation": "Магазины открываются в десять.",
+						"focus": "abren",
+						"distractors": [
+							"abre",
+							"abrís",
+							"abrimos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "Числа 0–100",
+			"lesson": {
+				"id": "a1-numbers-0-100",
+				"level": "a1",
+				"title": "Числа от 0 до 100",
+				"summary": "Числа до тридцати пишутся одним словом (dieciséis, veintidós); начиная с тридцати одного десятки и единицы соединяются союзом y: treinta y uno, cuarenta y cinco. Uno перед существительным мужского рода превращается в un, перед существительным женского рода — в una.",
+				"pattern": [
+					"0–15: cero, uno, dos, tres, cuatro, cinco, seis, siete, ocho, nueve, diez, once, doce, trece, catorce, quince",
+					"16–29 одним словом: dieciséis, diecisiete, veinte, veintiuno, veintidós, veintitrés",
+					"30–100: treinta y uno, cuarenta y cinco, cincuenta, sesenta, setenta, ochenta, noventa, cien"
+				],
+				"body": [
+					"От cero до quince у каждого числа своё слово: cero, uno, dos, tres, cuatro, cinco, seis, siete, ocho, nueve, diez, once, doce, trece, catorce, quince. С 16 до 29 числа пишутся одним словом: dieciséis, diecisiete, dieciocho, diecinueve, veinte, veintiuno, veintidós, veintitrés, veinticuatro, veinticinco, veintiséis, veintisiete, veintiocho, veintinueve. Dieciséis, veintidós, veintitrés и veintiséis пишутся со знаком ударения на последнем слоге: /djeθiˈsejs/, /bejntiˈðos/. Написание veinte y dos тремя словами устарело: пишите veintidós.",
+					"Десятки: treinta, cuarenta, cincuenta, sesenta, setenta, ochenta, noventa, а 100 — cien. Начиная с 31 единицы идут после десятков, как в русском, но соединяются союзом y (и): treinta y uno, cuarenta y cinco, noventa y nueve. В русском говорят «сорок пять» без всякого «и», поэтому русскоязычные часто пропускают y и говорят cuarenta cinco: это ошибка. Cien — просто cien, без un перед ним, как русское «сто»: Son cien euros (Это сто евро). Числа больше ста будут в уроке о датах.",
+					"Uno, как и любое число, оканчивающееся на uno, меняется перед существительным: перед мужским родом оно становится un, перед женским — una. Это похоже на русское «один, одна»: Veintiún euros (двадцать один евро), treinta y un años (тридцать один год), но veintiuna personas (двадцать один человек). Без существительного остаётся uno: ¿Cuántos? Veintiuno. Числа нужны для цен, Son treinta y cinco euros (Это тридцать пять евро), и возраста, Mi abuela tiene noventa y un años (Моей бабушке девяносто один год). В Испании номера телефонов обычно читают парами: 645 28 19 07 — это seis, cuarenta y cinco, veintiocho, diecinueve, cero siete (некоторые читают первую группу как seiscientos cuarenta y cinco)."
+				],
+				"examples": [
+					{
+						"id": "a1-numbers-0-100-1",
+						"text": "Son veintidós euros.",
+						"translation": "Это двадцать два евро.",
+						"focus": "veintidós",
+						"distractors": [
+							"veinte dos",
+							"veintedós",
+							"veintidos"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-0-100-2",
+						"text": "Somos dieciséis en clase.",
+						"reading": "/ˈsomos ðjeθiˈsejs en ˈklase/",
+						"translation": "Нас в классе шестнадцать человек.",
+						"focus": "dieciséis",
+						"distractors": [
+							"diesiséis",
+							"dieciseis",
+							"dieceséis"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-0-100-3",
+						"text": "Son treinta y cinco euros.",
+						"translation": "Это тридцать пять евро.",
+						"focus": "treinta y cinco",
+						"distractors": [
+							"treinta cinco",
+							"cinco y treinta",
+							"treintecinco"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-0-100-4",
+						"text": "Son veintiún euros.",
+						"reading": "/son bejnˈtjun ˈewɾos/",
+						"translation": "Это двадцать один евро.",
+						"focus": "veintiún",
+						"distractors": [
+							"veintiuno",
+							"veintiuna",
+							"veintiunos"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-0-100-5",
+						"text": "Somos veintiuna personas.",
+						"translation": "Нас двадцать один человек.",
+						"focus": "veintiuna",
+						"distractors": [
+							"veintiuno",
+							"veintiunas",
+							"veinte una"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-0-100-6",
+						"text": "Es el seis, cuarenta y cinco, veintiocho, diecinueve, cero siete.",
+						"translation": "Номер: 645 28 19 07.",
+						"focus": "cuarenta y cinco",
+						"distractors": [
+							"cinco y cuarenta",
+							"cuarenta cinco",
+							"cuarentaycinco"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-0-100-7",
+						"text": "Mi abuela tiene noventa y un años.",
+						"translation": "Моей бабушке девяносто один год.",
+						"focus": "noventa y un",
+						"distractors": [
+							"noventa y uno",
+							"noventa y una",
+							"uno y noventa"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-0-100-8",
+						"text": "Son cien euros.",
+						"translation": "Это сто евро.",
+						"focus": "cien",
+						"distractors": [
+							"ciento",
+							"un cien",
+							"un ciento"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 10,
+			"label": "Tener: обладание, возраст и состояния",
+			"lesson": {
+				"id": "a1-tener",
+				"level": "a1",
+				"title": "Tener: обладание, возраст и самочувствие (tengo, tienes, tiene)",
+				"summary": "Tener (иметь) — неправильный глагол: tengo, tienes, tiene, tenemos, tenéis, tienen. С ним говорят о возрасте, tengo treinta años, а также о голоде, жажде, холоде, жаре и многом другом: tengo hambre, tengo frío.",
+				"pattern": [
+					"tengo, tienes, tiene, tenemos, tenéis, tienen",
+					"возраст: Tengo treinta años. ¿Cuántos años tienes? (никогда не soy treinta)",
+					"tener hambre, sed, frío, calor, sueño, prisa, miedo; tengo mucha hambre"
+				],
+				"body": [
+					"Tener (иметь) — неправильный глагол. Форма yo — tengo, а в формах с ударением на основе e превращается в ie: tienes, tiene, tienen. Tenemos и tenéis сохраняют e инфинитива: tengo (у меня есть), tienes (у тебя есть), tiene (у него, у неё есть; usted tiene), tenemos (у нас есть), tenéis (у вас есть, к нескольким друзьям), tienen (у них есть; ustedes tienen). Где в русском говорят «у меня есть», в испанском просто «я имею»: подлежащее — тот, кто владеет. Tener употребляют для того, чем человек владеет, и для семьи: Mis padres tienen una casa en el pueblo (У моих родителей есть дом в деревне), ¿Vosotros tenéis coche? (У вас есть машина?), Tengo dos hermanos (У меня два брата или брат и сестра).",
+					"Возраст в испанском «имеют»: Tengo treinta años (Мне тридцать лет, буквально «я имею тридцать лет»), ¿Cuántos años tienes? (Сколько тебе лет?). Русское «мне тридцать» подталкивает к дословному переводу, а «я — тридцатилетний» к soy treinta или estoy treinta: всё это неправильно. Всегда добавляйте años, если число не ясно уже из вопроса.",
+					"Многие физические ощущения тоже выражаются через tener и существительное, где в русском говорят «мне холодно», «я голоден», «хочу пить» или «хочу спать»: tener hambre (быть голодным), tener sed (хотеть пить), tener frío (мёрзнуть), tener calor (испытывать жару), tener sueño (хотеть спать), tener prisa (спешить), tener miedo (бояться). Итак, Tengo frío, а не estoy frío; Lo siento, tengo prisa (Извините, я спешу); Los niños tienen sueño (Дети хотят спать). Estoy hambriento существует, но звучит драматично, как «умираю с голоду»: в обычной речи говорят tengo hambre. Поскольку это существительные, «очень» здесь — не muy, а mucho, согласованное с существительным: tengo mucho frío, tengo mucho calor, а с существительными женского рода hambre и sed — tengo mucha hambre, tengo mucha sed. Tener que (быть должным, приходиться) — тема отдельного урока."
+				],
+				"examples": [
+					{
+						"id": "a1-tener-1",
+						"text": "Tengo treinta años.",
+						"translation": "Мне тридцать лет.",
+						"focus": "Tengo",
+						"distractors": [
+							"Soy",
+							"Estoy",
+							"Hay"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-tener-2",
+						"text": "¿Cuántos años tienes?",
+						"translation": "Сколько тебе лет?",
+						"focus": "tienes",
+						"distractors": [
+							"eres",
+							"estás"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-tener-3",
+						"text": "¿Vosotros tenéis coche?",
+						"translation": "У вас есть машина? (к нескольким друзьям)",
+						"focus": "tenéis",
+						"distractors": [
+							"tienéis",
+							"tienes",
+							"tenemos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-tener-4",
+						"text": "Tengo mucha hambre.",
+						"translation": "Я очень голоден.",
+						"focus": "mucha hambre",
+						"distractors": [
+							"mucho hambre",
+							"muy hambre"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-tener-5",
+						"text": "Mis padres tienen una casa en el pueblo.",
+						"translation": "У моих родителей есть дом в деревне.",
+						"focus": "tienen",
+						"distractors": [
+							"tiene",
+							"tenen",
+							"tienéis"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-tener-6",
+						"text": "—¿Tienes frío? —No, tengo calor.",
+						"translation": "— Тебе холодно? — Нет, мне жарко.",
+						"focus": "tengo calor",
+						"distractors": [
+							"estoy calor",
+							"soy calor",
+							"tengo caliente"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-tener-7",
+						"text": "Lo siento, tengo prisa.",
+						"translation": "Извините, я спешу.",
+						"focus": "tengo prisa",
+						"distractors": [
+							"estoy prisa",
+							"soy prisa"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-tener-8",
+						"text": "Los niños tienen sueño.",
+						"translation": "Дети хотят спать.",
+						"focus": "tienen sueño",
+						"distractors": [
+							"están sueño",
+							"son sueño"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"tener"
+				]
+			}
+		},
+		{
+			"row": 11,
+			"label": "Estar: где что находится и как дела",
+			"lesson": {
+				"id": "a1-estar",
+				"level": "a1",
+				"title": "Estar: где что находится и как вы себя чувствуете (estoy, estás, está)",
+				"summary": "Estar — второй глагол со значением «быть». Он говорит, где кто-то или что-то находится, Madrid está en el centro, и как кто-то себя чувствует в данный момент: estoy cansado, ¿cómo estás?",
+				"pattern": [
+					"estoy, estás, está, estamos, estáis, están",
+					"местонахождение: Madrid está en el centro. ¿Dónde estás? Estoy en el trabajo.",
+					"состояния: Estoy cansado. Elena está cansada. ¿Cómo estás? Estoy bien."
+				],
+				"body": [
+					"Estar (быть, находиться) неправилен в форме yo и в ударении: estoy (я есть, нахожусь), estás (ты), está (он, она, оно; usted está), estamos (мы), estáis (вы, к нескольким друзьям), están (они; ustedes están). Está, están и estás пишутся со знаком ударения на последнем слоге. Без него esta и estas — другие слова (эта, эти), так что знак ударения важен.",
+					"Первое употребление estar — местонахождение: где находится человек, предмет или место. Madrid está en el centro de España (Мадрид находится в центре Испании), Mis padres están en Sevilla (Мои родители в Севилье), ¿Dónde estás? Estoy en el trabajo (Где ты? Я на работе). В русском глагол здесь обычно опускают («Родители в Севилье»), поэтому русскоязычные говорят Mis padres en Sevilla без глагола, а это ошибка. Если же глагол не забыт, его легко спутать с ser и сказать es en la calle: для местонахождения нужен estar.",
+					"Второе употребление — состояния и чувства, то, как человек себя чувствует сейчас: Estoy cansado (Я устал), Elena está enfadada (Елена сердится), Estamos contentos (Мы довольны). Приветствие ¿Cómo estás? (Как дела? Как ты?) спрашивает именно об этом, и отвечают Estoy bien, gracias или просто Bien. Прилагательное согласуется с человеком: мужчина говорит estoy cansado, женщина — estoy cansada, группа — estamos cansados. Bien и mal не меняются, потому что это наречия: estamos bien. Когда для описания людей нужен ser, а когда estar, — тема отдельного урока, совсем скоро."
+				],
+				"examples": [
+					{
+						"id": "a1-estar-1",
+						"text": "Madrid está en el centro de España.",
+						"translation": "Мадрид находится в центре Испании.",
+						"focus": "está",
+						"distractors": [
+							"es",
+							"esta",
+							"hay"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-estar-2",
+						"text": "—¿Cómo estás? —Muy bien, gracias.",
+						"translation": "— Как дела? — Очень хорошо, спасибо.",
+						"focus": "estás",
+						"distractors": [
+							"eres",
+							"estas"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-estar-3",
+						"text": "Hoy Elena está cansada.",
+						"translation": "Сегодня Елена устала.",
+						"focus": "está cansada",
+						"distractors": [
+							"es cansada",
+							"está cansado",
+							"está cansados"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-estar-4",
+						"text": "Mis padres están en Sevilla.",
+						"translation": "Мои родители в Севилье.",
+						"focus": "están",
+						"distractors": [
+							"son",
+							"estan",
+							"estáis"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-estar-5",
+						"text": "¿Vosotros estáis bien?",
+						"translation": "У вас всё в порядке? (к нескольким друзьям)",
+						"focus": "estáis",
+						"distractors": [
+							"estás",
+							"estan",
+							"sois"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-estar-6",
+						"text": "Marta y Luis están enfadados.",
+						"translation": "Марта и Луис сердятся.",
+						"focus": "enfadados",
+						"distractors": [
+							"enfadado",
+							"enfadadas",
+							"enfadada"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-estar-7",
+						"text": "—Ana, ¿dónde estás? —Estoy en el trabajo.",
+						"translation": "— Ана, ты где? — Я на работе.",
+						"focus": "Estoy",
+						"distractors": [
+							"Soy",
+							"Estás",
+							"Es"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"estar"
+				]
+			}
+		},
+		{
+			"row": 12,
+			"label": "Hay или estar",
+			"lesson": {
+				"id": "a1-hay",
+				"level": "a1",
+				"title": "Hay или estar: «есть, имеется» и где что находится",
+				"summary": "Hay значит «есть, имеется» и имеет одну форму для единственного и множественного числа. Употребляйте его для того, о чём ещё не говорили (hay un bar, no hay leche), а estar — для того, где находится известный, конкретный предмет (el bar está en la plaza).",
+				"pattern": [
+					"hay + un / una / unos / число / без артикля: Hay un bar. Hay dos farmacias. No hay leche.",
+					"el / la / имя + estar: El bar está en la plaza. El Museo del Prado está en Madrid.",
+					"¿Hay un cajero por aquí? / ¿Dónde está el cajero?"
+				],
+				"body": [
+					"Hay значит «есть, имеется» и для одного предмета, и для нескольких; эта форма никогда не меняется: Hay un bar en la plaza (На площади есть бар), Hay dos farmacias en la calle Mayor (На улице Майор две аптеки). Отрицание — no hay: No hay leche (Молока нет). Обратите внимание: после no hay в испанском нет никакого особого падежа, как в русском «нет молока»; существительное остаётся тем же. Вопрос — просто ¿Hay...?: ¿Hay un cajero por aquí? (Здесь поблизости есть банкомат?). Hay происходит от глагола haber, но пока вам нужна только эта форма. Не ищите у hay множественного числа и не говорите están dos bancos: hay — одна форма для обоих чисел, и подлежащего перед ним нет.",
+					"Hay вводит что-то новое: то, о чём спрашивают или что упоминают впервые. Estar говорит, где находится что-то конкретное, уже известное: с el, la, los, las, с именем или с mi и tu. Сравните Hay un bar en la plaza (На площади есть бар: я сообщаю, что он существует) и El bar está en la plaza (Бар на площади: вы знаете, о каком баре речь, я говорю, где он). Русский язык разводит эти случаи порядком слов: новое ставится в конец («На площади есть бар»), известное — в начало («Бар — на площади»); в испанском это различие выражает выбор глагола. Правило почти всегда работает: после hay идут un, una, unos, unas, число, mucho или существительное без артикля; перед estar стоят el, la, los, las или имя. Поэтому говорят Hay un museo, но El Museo del Prado está en el paseo del Prado. Hay el museo и están dos bancos — типичные ошибки.",
+					"Поэтому меняется и вопрос. ¿Hay una farmacia por aquí? спрашивает, есть ли поблизости аптека вообще; ¿Dónde está la farmacia? спрашивает, где находится определённая аптека. Другие времена haber будут гораздо позже."
+				],
+				"examples": [
+					{
+						"id": "a1-hay-1",
+						"text": "Hay un bar en la plaza.",
+						"translation": "На площади есть бар.",
+						"focus": "Hay",
+						"distractors": [
+							"Está",
+							"Ha",
+							"Están"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-hay-2",
+						"text": "El bar está en la plaza.",
+						"translation": "Бар находится на площади.",
+						"focus": "está",
+						"distractors": [
+							"hay",
+							"es",
+							"están"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-hay-3",
+						"text": "Hay dos farmacias en la calle Mayor.",
+						"translation": "На улице Майор есть две аптеки.",
+						"focus": "Hay",
+						"distractors": [
+							"Están",
+							"Hayan",
+							"Ha"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-hay-4",
+						"text": "No hay leche.",
+						"translation": "Молока нет.",
+						"focus": "hay",
+						"distractors": [
+							"está",
+							"están",
+							"hayan"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-hay-5",
+						"text": "¿Hay un cajero por aquí?",
+						"translation": "Здесь поблизости есть банкомат?",
+						"focus": "Hay",
+						"distractors": [
+							"Está",
+							"Es",
+							"Están"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-hay-6",
+						"text": "El Museo del Prado está en el paseo del Prado.",
+						"translation": "Музей Прадо находится на бульваре Прадо.",
+						"focus": "está",
+						"distractors": [
+							"hay",
+							"es",
+							"están"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-hay-7",
+						"text": "Hay muchos turistas en Madrid.",
+						"translation": "В Мадриде много туристов.",
+						"focus": "Hay",
+						"distractors": [
+							"Es",
+							"Ha",
+							"Hayan"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 13,
+			"label": "Ser или estar: основное различие",
+			"lesson": {
+				"id": "a1-ser-estar-basics",
+				"level": "a1",
+				"title": "Ser или estar: основное различие",
+				"summary": "Ser говорит, что представляет собой человек или предмет: кто это, откуда, профессия, характер, материал, время. Estar говорит, где что-то находится и каково оно в данный момент: Carlos es guapo, но hoy Carlos está muy guapo.",
+				"pattern": [
+					"ser: кто это, происхождение, профессия, свойства, материал, время: Es de Granada. Son las tres.",
+					"estar: местонахождение и состояния: Estamos en Toledo. Estoy enfadada.",
+					"es guapo (всегда) / está guapo hoy (сегодня хорошо выглядит)"
+				],
+				"body": [
+					"В испанском два глагола со значением «быть», и выбрать между ними переводом нельзя, потому что в русском ему соответствует одно «быть», да и то в настоящем времени обычно опускается. Ser описывает, что представляет собой человек или предмет. Он называет, кто это, Soy Ana; происхождение, Lucía es de Granada; профессию, Marta y yo somos profesoras; свойства, которые определяют человека или предмет, Carlos es alto, La casa es grande; материал, La mesa es de madera (Стол деревянный); и время, Son las tres (Сейчас три часа).",
+					"Estar описывает, где что-то находится и в каком состоянии оно сейчас. Он называет местонахождение, Marta y yo estamos en Toledo (Мы с Мартой в Толедо), и состояния и чувства, которые могут меняться, Hoy estoy enfadada con Luis (Сегодня я сержусь на Луиса), El café está frío (Кофе холодный, то есть остыл). Русскоязычные часто говорят soy cansado или es en Madrid: усталость — это состояние, а Мадрид — место, поэтому в обоих случаях нужен estar.",
+					"С некоторыми прилагательными возможны оба глагола, и глагол меняет смысл. Carlos es guapo значит «Карлос красивый»: это его описание. ¡Hoy estás muy guapa! значит «Ты сегодня отлично выглядишь!»: речь о том, как ты выглядишь сейчас. Точно так же La película es aburrida (Фильм скучный) описывает фильм, а Estoy aburrido (Мне скучно) — то, что вы чувствуете. Полезно спросить себя: я говорю, каков этот человек или предмет, или каков он сейчас? Некоторые прилагательные с ser и estar полностью меняют значение; они будут на уровне A2."
+				],
+				"examples": [
+					{
+						"id": "a1-ser-estar-basics-1",
+						"text": "¡Hoy estás muy guapa!",
+						"translation": "Ты сегодня отлично выглядишь!",
+						"focus": "estás",
+						"distractors": [
+							"eres",
+							"estáis"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-estar-basics-2",
+						"text": "Lucía es de Granada.",
+						"translation": "Лусия из Гранады.",
+						"focus": "es",
+						"distractors": [
+							"está",
+							"hay"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-estar-basics-3",
+						"text": "Hoy estoy enfadada con Luis.",
+						"translation": "Сегодня я сержусь на Луиса.",
+						"focus": "estoy",
+						"distractors": [
+							"soy",
+							"es"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-estar-basics-4",
+						"text": "¡Uf! El café está frío.",
+						"translation": "Фу! Кофе остыл.",
+						"focus": "está",
+						"distractors": [
+							"es",
+							"hay"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-estar-basics-5",
+						"text": "La mesa es de madera.",
+						"translation": "Стол деревянный.",
+						"focus": "es de madera",
+						"distractors": [
+							"está de madera",
+							"hay de madera"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-estar-basics-6",
+						"text": "Son las tres.",
+						"translation": "Сейчас три часа.",
+						"focus": "Son",
+						"distractors": [
+							"Están",
+							"Hay",
+							"Es"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-estar-basics-7",
+						"text": "Marta y yo somos profesoras.",
+						"translation": "Мы с Мартой учительницы.",
+						"focus": "somos",
+						"distractors": [
+							"estamos",
+							"son",
+							"sois"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-estar-basics-8",
+						"text": "Marta y yo estamos en Toledo.",
+						"translation": "Мы с Мартой в Толедо.",
+						"focus": "estamos",
+						"distractors": [
+							"somos",
+							"son",
+							"están"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 14,
+			"label": "Этот и тот: este, ese, aquel",
+			"lesson": {
+				"id": "a1-demonstratives",
+				"level": "a1",
+				"title": "Этот и тот: este, ese, aquel и esto, eso, aquello",
+				"summary": "В испанском три указательных слова: este (этот, рядом со мной), ese (тот, рядом с вами или недалеко) и aquel (тот, вон там). Каждое согласуется с существительным. Для неизвестного предмета — esto, eso, aquello: ¿Qué es esto?",
+				"pattern": [
+					"este, esta, estos, estas (aquí: рядом со мной)",
+					"ese, esa, esos, esas (ahí: рядом с вами) / aquel, aquella, aquellos, aquellas (allí: далеко)",
+					"esto, eso, aquello для неизвестного предмета или мысли: ¿Qué es esto?"
+				],
+				"body": [
+					"В русском два указательных слова, «этот» и «тот», а в испанском три. Este (этот) — для того, что рядом с говорящим, связан с aquí (здесь): Este libro es muy bueno (Эта книга очень хорошая). Ese (этот, тот) — для того, что рядом с собеседником или не очень далеко, связан с ahí (там, у тебя): Esas gafas son de Ana (Эти очки — Аны). Aquel (тот, вон тот) — для того, что далеко от вас обоих, связан с allí (вон там): Aquella casa de allí es de mis abuelos (Вон тот дом принадлежит моим бабушке и дедушке). Каждое из них согласуется с существительным: este, esta, estos, estas; ese, esa, esos, esas; aquel, aquella, aquellos, aquellas. Обратите внимание: формы мужского рода este и ese оканчиваются на -e, а множественное число мужского рода — estos и esos. Как и русские «этот, эта, эти», испанские указательные слова согласуются в роде и числе.",
+					"В повседневной речи в Испании ese очень распространён, и многие употребляют его там, где возможно и aquel. Его используют и для времени, для уже упомянутого момента: Ese día no trabajo (В тот день я не работаю). Тем, у кого в родном языке только «этот» и «тот», хочется совсем обходиться без aquel; он нужен нечасто, но употребляйте его для того, что явно далеко: aquellas montañas (вон те горы).",
+					"Когда вы не знаете, что это за предмет, или имеете в виду ситуацию или мысль, согласовывать не с чем, и в испанском употребляются формы среднего рода esto, eso и aquello, которые никогда не меняются: ¿Qué es esto? (Что это?), ¿Qué es aquello de allí? (Что это вон там?), Eso es (Именно так). Это похоже на русское неизменяемое «это» в «Что это?»: здесь можно опираться на русский. Но не говорите ¿Qué es este? о предмете, который не можете назвать: este требует существительного мужского рода, а для неизвестного предмета нужно esto. Раньше указательные слова без существительного писались со знаком ударения (éste); по современным правилам Королевской академии испанского языка (RAE) их пишут без него: Este es mi hermano (Это мой брат)."
+				],
+				"examples": [
+					{
+						"id": "a1-demonstratives-1",
+						"text": "¿Qué es esto?",
+						"translation": "Что это?",
+						"focus": "esto",
+						"distractors": [
+							"estos",
+							"estas",
+							"ésto"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-demonstratives-2",
+						"text": "Este libro es muy bueno.",
+						"translation": "Эта книга очень хорошая.",
+						"focus": "Este",
+						"distractors": [
+							"Esto",
+							"Esta",
+							"Estos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-demonstratives-3",
+						"text": "Esas gafas son de Ana.",
+						"translation": "Эти очки — Аны.",
+						"focus": "Esas",
+						"distractors": [
+							"Esos",
+							"Esa",
+							"Eso"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-demonstratives-4",
+						"text": "Aquella casa de allí es de mis abuelos.",
+						"translation": "Вон тот дом принадлежит моим бабушке и дедушке.",
+						"focus": "Aquella",
+						"distractors": [
+							"Aquel",
+							"Aquello",
+							"Aquellas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-demonstratives-5",
+						"text": "Ese día no trabajo.",
+						"translation": "В тот день я не работаю.",
+						"focus": "Ese",
+						"distractors": [
+							"Esa",
+							"Eso",
+							"Esos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-demonstratives-6",
+						"text": "¿Qué es aquello de allí?",
+						"translation": "Что это вон там?",
+						"focus": "aquello",
+						"distractors": [
+							"aquellos",
+							"aquellas",
+							"aquéllo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-demonstratives-7",
+						"text": "Estos zapatos son nuevos.",
+						"translation": "Эти туфли новые.",
+						"focus": "Estos",
+						"distractors": [
+							"Estas",
+							"Este",
+							"Estes"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 15,
+			"label": "Притяжательные: mi, tu, su, vuestro",
+			"lesson": {
+				"id": "a1-possessives",
+				"level": "a1",
+				"title": "Притяжательные местоимения: mi, tu, su, nuestro, vuestro",
+				"summary": "Притяжательное местоимение согласуется с тем, чем владеют, а не с владельцем: mis amigos, nuestras casas, vuestro piso. Su может значить «его», «её», «их» или «ваш» (usted, ustedes); если неясно, добавьте de + лицо.",
+				"pattern": [
+					"mi / mis, tu / tus, su / sus (согласуются только в числе)",
+					"nuestro, nuestra, nuestros, nuestras; vuestro, vuestra, vuestros, vuestras",
+					"su casa = la casa de él, de ella, de usted, de ellos, de ustedes"
+				],
+				"body": [
+					"Притяжательные местоимения стоят перед существительным: mi (мой), tu (твой), su (его, её; ваш при usted), nuestro (наш), vuestro (ваш, к нескольким друзьям) и снова su (их; ваш при ustedes). Mi, tu и su только получают -s перед существительным во множественном числе: mi amigo, mis amigos; tu llave, tus llaves (твои ключи). У nuestro и vuestro четыре формы: nuestro piso, nuestra casa, nuestros amigos, nuestras casas. Притяжательное tu пишется без знака ударения; tú со знаком ударения — это местоимение «ты».",
+					"Притяжательное местоимение согласуется с тем, чем владеют, а не с владельцем. С «мой», «твой», «наш» в русском так же («наша машина», «мои друзья»), и здесь можно опираться на русский. Трудность в другом: русские «его», «её», «их» не меняются и указывают на владельца, а испанское su согласуется в числе с тем, чем владеют. Ana vive con sus padres (Ана живёт со своими родителями): sus стоит во множественном числе, потому что padres во множественном числе, а не из-за Аны. Nuestra casa (наш дом) женского рода, потому что casa женского рода, даже если все мы мужчины. Отдельного слова, как русское «свой», в испанском нет: его роль играют mi, tu, su и другие.",
+					"Поскольку su может значить так много, когда контекста недостаточно, в испанском добавляют de + лицо: Es su coche может значить «его», «её», «их» или «ваша машина», поэтому можно сказать el coche de él, el coche de ella, el coche de usted. С usted su — обычное слово для «ваш»: ¿Este es su coche, señor Martín? (Это ваша машина, сеньор Мартин?). К компании друзей притяжательное местоимение — vuestro, пара к vosotros: Chicos, ¿dónde están vuestras mochilas? (Ребята, где ваши рюкзаки?), ¿Vuestro piso es grande? В Латинской Америке здесь говорят su и sus, потому что vosotros там не употребляется, но в Испании нормальная форма — vuestro. Формы mío и el mío будут на уровне A2."
+				],
+				"examples": [
+					{
+						"id": "a1-possessives-1",
+						"text": "Nuestra casa es pequeña.",
+						"translation": "Наш дом маленький.",
+						"focus": "Nuestra",
+						"distractors": [
+							"Nuestro",
+							"Nuestras",
+							"Nuestros"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-2",
+						"text": "¿Vuestro piso es grande?",
+						"translation": "Ваша квартира большая? (к нескольким друзьям)",
+						"focus": "Vuestro",
+						"distractors": [
+							"Vuestra",
+							"Vuestros",
+							"Vosotros"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-3",
+						"text": "Mis amigos son de Bilbao.",
+						"translation": "Мои друзья из Бильбао.",
+						"focus": "Mis",
+						"distractors": [
+							"Mi",
+							"Míos",
+							"Mías"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-4",
+						"text": "Ana vive con sus padres.",
+						"translation": "Ана живёт со своими родителями.",
+						"focus": "sus",
+						"distractors": [
+							"su",
+							"suyos",
+							"ses"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-5",
+						"text": "¿Este es su coche, señor Martín?",
+						"translation": "Это ваша машина, сеньор Мартин?",
+						"focus": "su",
+						"distractors": [
+							"sus",
+							"suyo",
+							"vuestro"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-6",
+						"text": "Tus llaves están en la mesa.",
+						"translation": "Твои ключи на столе.",
+						"focus": "Tus",
+						"distractors": [
+							"Tu",
+							"Tús",
+							"Tuyas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-7",
+						"text": "Chicos, ¿dónde están vuestras mochilas?",
+						"translation": "Ребята, где ваши рюкзаки?",
+						"focus": "vuestras",
+						"distractors": [
+							"vuestros",
+							"vuestra",
+							"vosotras"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 16,
+			"label": "Muy или mucho",
+			"lesson": {
+				"id": "a1-muy-mucho",
+				"level": "a1",
+				"title": "Muy или mucho: «очень» и «много»",
+				"summary": "Muy (очень) стоит перед прилагательным или наречием: muy grande, muy bien. Mucho стоит после глагола (trabaja mucho) и согласуется перед существительным (mucha gente, muchos amigos). Никогда не говорите muy mucho.",
+				"pattern": [
+					"muy + прилагательное или наречие: muy grande, muy bien, muy cerca",
+					"глагол + mucho: Trabaja mucho. / mucho, mucha, muchos, muchas + существительное: mucha gente",
+					"так же poco и bastante: poca leche, pocos amigos, bastante grande"
+				],
+				"body": [
+					"Muy значит «очень» и стоит только перед прилагательным или наречием: Madrid es muy grande (Мадрид очень большой), Estoy muy bien (У меня всё очень хорошо), Vivimos muy cerca del centro (Мы живём очень близко к центру). Его форма никогда не меняется.",
+					"У mucho две роли. После глагола оно значит «много», «очень», «сильно» и не меняется: Mi padre trabaja mucho (Мой отец много работает), Lees mucho (Ты много читаешь). Русское «очень» сочетается и с прилагательными, и с глаголами («очень устал», «очень люблю»), а испанское muy — только с прилагательными и наречиями; после глагола нужен mucho, а не muy. Перед существительным mucho значит «много» и согласуется с ним: mucho dinero (много денег), mucha gente (много людей; gente женского рода и единственного числа), muchos amigos (много друзей), muchas casas. Mucho может стоять и отдельно как ответ: —¿Estás cansado? —Sí, mucho («Ты устал?» — «Да, очень»). Muy отдельно стоять не может: sí, muy — ошибка.",
+					"Русскоязычные говорят muy hambre, думая «очень голоден». Но в tengo hambre слово hambre — существительное, поэтому нужно mucha: Tengo mucha hambre (Я очень голоден), Tengo mucho trabajo (У меня много работы). Русское «очень много» тоже не переводится как muy mucho; по-испански это просто mucho: Trabaja mucho. Poco (мало, немного) работает точно так же, как mucho: Como poco (Я ем мало), poca leche, pocos amigos. Bastante (довольно, достаточно) стоит перед прилагательными, как muy, La casa es bastante grande (Дом довольно большой), а перед существительными согласуется только в числе: bastantes bares. Суффикс -ísimo (grandísimo) будет позже."
+				],
+				"examples": [
+					{
+						"id": "a1-muy-mucho-1",
+						"text": "Madrid es muy grande.",
+						"translation": "Мадрид очень большой.",
+						"focus": "muy",
+						"distractors": [
+							"mucho",
+							"mucha",
+							"muchos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-muy-mucho-2",
+						"text": "Mi padre trabaja mucho.",
+						"translation": "Мой отец много работает.",
+						"focus": "mucho",
+						"distractors": [
+							"muy",
+							"mucha",
+							"muchos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-muy-mucho-3",
+						"text": "Hay mucha gente en la plaza.",
+						"translation": "На площади много людей.",
+						"focus": "mucha",
+						"distractors": [
+							"mucho",
+							"muy",
+							"muchas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-muy-mucho-4",
+						"text": "Tengo muchos amigos en Sevilla.",
+						"translation": "У меня много друзей в Севилье.",
+						"focus": "muchos",
+						"distractors": [
+							"muy",
+							"mucho",
+							"muchas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-muy-mucho-5",
+						"text": "Tengo mucho trabajo.",
+						"translation": "У меня много работы.",
+						"focus": "mucho",
+						"distractors": [
+							"muy",
+							"mucha"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-muy-mucho-6",
+						"text": "—¿Estás cansado? —Sí, mucho.",
+						"translation": "— Ты устал? — Да, очень.",
+						"focus": "mucho",
+						"distractors": [
+							"muy",
+							"mucha"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-muy-mucho-7",
+						"text": "La casa es bastante grande.",
+						"translation": "Дом довольно большой.",
+						"focus": "bastante",
+						"distractors": [
+							"bastantes",
+							"mucho",
+							"mucha"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-muy-mucho-8",
+						"text": "Vivimos muy cerca del centro.",
+						"translation": "Мы живём очень близко к центру.",
+						"focus": "muy",
+						"distractors": [
+							"mucho",
+							"mucha"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 17,
+			"label": "Который час",
+			"lesson": {
+				"id": "a1-telling-time",
+				"level": "a1",
+				"title": "Который час: ¿Qué hora es? Son las dos y media",
+				"summary": "¿Qué hora es? Es la una; son las dos, las tres... Добавьте y cuarto, y media, menos cuarto или минуты. ¿A qué hora...? A las ocho. В Испании la tarde длится примерно с двух до девяти вечера.",
+				"pattern": [
+					"¿Qué hora es? Es la una. Son las dos. Son las tres y cuarto / y media / menos cuarto.",
+					"¿A qué hora...? A la una, a las ocho, a las 17:30",
+					"de la mañana, de la tarde (примерно до 21:00), de la noche"
+				],
+				"body": [
+					"Чтобы спросить время, говорят ¿Qué hora es? (Который час?). В ответе нужны ser и артикль la или las, потому что подразумевается слово hora (час), а оно женского рода: Es la una (Час), с es и la, потому что один — это единственное число, а для всех остальных часов — son las: Son las dos, son las diez. Артикль обязателен: son dos — ошибка. Минуты после часа прибавляются с помощью y (и): Son las dos y cinco, y cuarto (четверть), y veinte, y media (половина). Минуты до часа вычитаются с помощью menos (минус): Son las ocho menos cuarto (Без четверти восемь), Son las ocho menos diez (Без десяти восемь). Здесь испанский совпадает с русским «без четверти восемь».",
+					"Осторожно с половиной. Son las dos y media — это 2:30, буквально «два и половина». По-русски это «половина третьего», и русскоязычные по привычке говорят son las tres y media, а это 3:30. То же с минутами после часа: «пять минут третьего» — это Son las dos y cinco, а не las tres. В испанском время всегда отсчитывают от уже прошедшего часа. Чтобы спросить, когда что-то происходит, говорят ¿A qué hora...? (Во сколько...?), а отвечают с a la или a las: El autobús llega a las ocho (Автобус приходит в восемь), a la una. В расписаниях, магазинах и по радио используется 24-часовой формат: El autobús llega a las 17:30, произносится a las diecisiete treinta.",
+					"В речи добавляют de la mañana (утра), de la tarde (дня или вечера) или de la noche (ночи). В Испании день делится по-своему: la mañana длится до обеда, примерно до двух; mediodía — время обеда, около двух; la tarde продолжается примерно до девяти, так что las ocho de la tarde — это восемь вечера; а после этого начинается la noche. В русском «вечер» начинается раньше, поэтому не удивляйтесь, что восемь вечера по-испански — de la tarde. После указания часа говорят de la tarde. Без указания часа говорят por: Trabajo por la mañana (Я работаю по утрам), Por la tarde estudio (в Латинской Америке здесь можно услышать и en la tarde). Испанцы едят поздно: En España comemos a las dos (В Испании мы обедаем в два), а ужин часто в девять или десять. ¿A qué hora cenáis? (Во сколько вы ужинаете?) — обычный вопрос друзьям."
+				],
+				"examples": [
+					{
+						"id": "a1-telling-time-1",
+						"text": "—¿Qué hora es? —Es la una.",
+						"translation": "— Который час? — Час.",
+						"focus": "Es la una",
+						"distractors": [
+							"Son la una",
+							"Es una",
+							"Son las una"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-telling-time-2",
+						"text": "Son las dos y cuarto.",
+						"translation": "Четверть третьего.",
+						"focus": "Son las",
+						"distractors": [
+							"Es las",
+							"Son",
+							"Están las"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-telling-time-3",
+						"text": "Son las dos y media.",
+						"translation": "Половина третьего.",
+						"focus": "las dos y media",
+						"distractors": [
+							"las media tres",
+							"las dos media",
+							"la media dos"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-telling-time-4",
+						"text": "Son las ocho menos cuarto.",
+						"translation": "Без четверти восемь.",
+						"focus": "menos cuarto",
+						"distractors": [
+							"menos de cuarto",
+							"cuarto menos",
+							"antes cuarto"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-telling-time-5",
+						"text": "El autobús llega a las 17:30.",
+						"translation": "Автобус приходит в 17:30.",
+						"focus": "a las",
+						"distractors": [
+							"en las",
+							"a la",
+							"las"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-telling-time-6",
+						"text": "En España comemos a las dos.",
+						"translation": "В Испании мы обедаем в два.",
+						"focus": "a las dos",
+						"distractors": [
+							"en las dos",
+							"a dos",
+							"las dos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-telling-time-7",
+						"text": "Lucía trabaja hasta las ocho de la tarde.",
+						"translation": "Лусия работает до восьми вечера.",
+						"focus": "de la tarde",
+						"distractors": [
+							"de las tarde",
+							"en la tarde",
+							"a la tarde"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-telling-time-8",
+						"text": "¿A qué hora cenáis?",
+						"translation": "Во сколько вы ужинаете? (к нескольким друзьям)",
+						"focus": "A qué hora",
+						"distractors": [
+							"Qué hora",
+							"En qué hora",
+							"A cuál hora"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		}
+	]
+}
