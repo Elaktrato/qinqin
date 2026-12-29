@@ -64,6 +64,10 @@ func TestRealChineseSentences(t *testing.T) {
 		{"他还没来。", "他(tā)｜还(hái)｜没(méi)｜来(lái)"},
 		{"我都知道了。", "我(wǒ)｜都(dōu)｜知道(zhī dào)｜了(le)*"},
 		{"他坐在地上。", "他(tā)｜坐(zuò)｜在(zài)｜地上(dì shang)"},
+		// splitWords: 中的 (zhòng dì "to hit the target") and 去国 ("to leave one's country") are, in running text, 中
+		// before 的 and 去 before 国外 (learner test 2026-12-29: example sentences read zhòngdì and qùguó wài).
+		{"我想去国外旅游。", "我(wǒ)｜想(xiǎng)｜去(qù)｜国(guó)｜外(wài)｜旅游(lǚ yóu)"},
+		{"这是生活中的问题。", "这(zhè)｜是(shì)｜生活(shēng huó)｜中(zhōng)｜的(de)*｜问题(wèn tí)"},
 	}
 	var texts []string
 	for _, c := range cases {
