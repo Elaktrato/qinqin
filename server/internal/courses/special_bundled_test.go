@@ -114,7 +114,7 @@ func TestBundledSpecialCourses(t *testing.T) {
 						t.Errorf("unit %s lists no words", u.ID)
 					}
 					if u.Text == nil || u.Text.Translation[textLanguage(b.language)] == "" {
-						t.Errorf("unit %s: no reading text with an English translation", u.ID)
+						t.Errorf("unit %s: no reading text with a translation into %s", u.ID, textLanguage(b.language))
 					} else if nonLatin[b.language] && strings.ContainsFunc(u.Text.Body+u.Text.Title, func(r rune) bool { return r < 0x80 && unicode.IsLetter(r) }) {
 						t.Errorf("unit %s: the text has Latin letters", u.ID)
 					}

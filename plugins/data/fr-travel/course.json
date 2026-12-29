@@ -96,8 +96,8 @@
         },
         {
          "body": {
-          "en": "Then you collect your luggage at the belt, le tapis à bagages; the screens show which tapis has your vol (flight). If your valise does not come, go to the lost-luggage desk before you leave the hall.\n\nIl y a asks if something exists at all: Il y a des toilettes ici? (Is there a toilet here?) Où est…? asks where a known thing is: Où est la sortie? Toilettes is plural in French, so it is les toilettes, and où sont les toilettes?",
-          "de": "Dann holst du dein Gepäck am Band, le tapis à bagages; die Bildschirme zeigen, auf welchem tapis dein vol (Flug) ankommt. Kommt deine valise (Koffer) nicht, geh zum Schalter für verlorenes Gepäck, bevor du die Halle verlässt.\n\nMit Il y a fragst du, ob es etwas überhaupt gibt: Il y a des toilettes ici? (Gibt es hier eine Toilette?) Mit Où est…? fragst du, wo etwas Bestimmtes ist: Où est la sortie? Toilettes steht im Französischen in der Mehrzahl, also les toilettes und où sont les toilettes?"
+          "en": "Then you collect your luggage at the belt, le tapis à bagages; the screens show which tapis has your vol (flight). If your valise does not come, go to the lost-luggage desk before you leave the hall.\n\nIl y a asks if something exists at all: Il y a des toilettes ici ? (Is there a toilet here?) Où est… ? asks where a known thing is: Où est la sortie ? Toilettes is plural in French, so it is les toilettes, and où sont les toilettes ?",
+          "de": "Dann holst du dein Gepäck am Band, le tapis à bagages; die Bildschirme zeigen, auf welchem tapis dein vol (Flug) ankommt. Kommt deine valise (Koffer) nicht, geh zum Schalter für verlorenes Gepäck, bevor du die Halle verlässt.\n\nMit Il y a fragst du, ob es etwas überhaupt gibt: Il y a des toilettes ici ? (Gibt es hier eine Toilette?) Mit Où est…? fragst du, wo etwas Bestimmtes ist: Où est la sortie ? Toilettes steht im Französischen in der Mehrzahl, also les toilettes und où sont les toilettes ?"
          },
          "examples": [
           {
@@ -312,8 +312,7 @@
         "Où",
         "est",
         "la",
-        "sortie",
-        "?"
+        "sortie ?"
        ],
        "reading": "",
        "translation": {
@@ -328,8 +327,7 @@
         "a",
         "des",
         "toilettes",
-        "ici",
-        "?"
+        "ici ?"
        ],
        "reading": "",
        "translation": {
@@ -388,8 +386,7 @@
         "part",
         "de",
         "quelle",
-        "porte",
-        "?"
+        "porte ?"
        ],
        "reading": "",
        "translation": {
@@ -516,8 +513,8 @@
         },
         {
          "body": {
-          "en": "Times: à quelle heure? asks when; the answer is à + the hour + heures: à huit heures, à midi, à dix heures et demie. Timetables (horaires) and announcements use the 24-hour clock: le train de 17 h 40 is dix-sept heures quarante.\n\nThe platform is le quai and the track la voie. In big stations the voie is shown only about twenty minutes before departure: wait in front of the big board until it appears. Your carriage (voiture) and seat (place) are printed on a TGV ticket.\n\nLocal tip: an e-ticket or a ticket for a given train needs no stamping; the contrôleur checks it on board. Old-style paper tickets without a fixed train must still be stamped (composter) in a few regions: if you see a yellow machine before the platforms, use it. A ticket that should have been stamped and was not can cost you an amende (fine).",
-          "de": "Uhrzeiten: à quelle heure? fragt, wann; die Antwort ist à + Stunde + heures: à huit heures, à midi, à dix heures et demie. Fahrpläne (horaires) und Durchsagen benutzen 24 Stunden: le train de 17 h 40 ist dix-sept heures quarante.\n\nDer Bahnsteig ist le quai, das Gleis la voie. In großen Bahnhöfen wird die voie erst etwa zwanzig Minuten vor der Abfahrt angezeigt: Warte vor der großen Anzeigetafel, bis sie erscheint. Wagen (voiture) und Platz (place) stehen auf einer TGV-Fahrkarte.\n\nTipp: Ein Online-Ticket oder eine Fahrkarte für einen bestimmten Zug musst du nicht entwerten; der contrôleur (Schaffner) prüft sie im Zug. Alte Papierfahrkarten ohne festen Zug muss man in einigen Regionen noch entwerten (composter): Siehst du vor den Bahnsteigen einen gelben Automaten, benutze ihn. Eine Fahrkarte, die nicht entwertet wurde, obwohl sie es musste, kann dich eine amende (Strafe) kosten."
+          "en": "Times: à quelle heure ? asks when; the answer is à + the hour + heures: à huit heures, à midi, à dix heures et demie. Timetables (horaires) and announcements use the 24-hour clock: le train de 17 h 40 is dix-sept heures quarante.\n\nThe platform is le quai and the track la voie. In big stations the voie is shown only about twenty minutes before departure: wait in front of the big board until it appears. Your carriage (voiture) and seat (place) are printed on a TGV ticket.\n\nLocal tip: an e-ticket or a ticket for a given train needs no stamping; the contrôleur checks it on board. Old-style paper tickets without a fixed train must still be stamped (composter) in a few regions: if you see a yellow machine before the platforms, use it. A ticket that should have been stamped and was not can cost you an amende (fine).",
+          "de": "Uhrzeiten: à quelle heure ? fragt, wann; die Antwort ist à + Stunde + heures: à huit heures, à midi, à dix heures et demie. Fahrpläne (horaires) und Durchsagen benutzen 24 Stunden: le train de 17 h 40 ist dix-sept heures quarante.\n\nDer Bahnsteig ist le quai, das Gleis la voie. In großen Bahnhöfen wird die voie erst etwa zwanzig Minuten vor der Abfahrt angezeigt: Warte vor der großen Anzeigetafel, bis sie erscheint. Wagen (voiture) und Platz (place) stehen auf einer TGV-Fahrkarte.\n\nTipp: Ein Online-Ticket oder eine Fahrkarte für einen bestimmten Zug musst du nicht entwerten; der contrôleur (Schaffner) prüft sie im Zug. Alte Papierfahrkarten ohne festen Zug muss man in einigen Regionen noch entwerten (composter): Siehst du vor den Bahnsteigen einen gelben Automaten, benutze ihn. Eine Fahrkarte, die nicht entwertet wurde, obwohl sie es musste, kann dich eine amende (Strafe) kosten."
          },
          "examples": [
           {
@@ -751,8 +748,7 @@
         "part",
         "à",
         "quelle",
-        "heure",
-        "?"
+        "heure ?"
        ],
        "reading": "",
        "translation": {
@@ -783,8 +779,7 @@
         "part",
         "de",
         "quelle",
-        "voie",
-        "?"
+        "voie ?"
        ],
        "reading": "",
        "translation": {
@@ -800,8 +795,7 @@
         "ligne",
         "pour",
         "la",
-        "gare",
-        "?"
+        "gare ?"
        ],
        "reading": "",
        "translation": {
@@ -817,8 +811,7 @@
         "à",
         "la",
         "gare",
-        "routière",
-        "?"
+        "routière ?"
        ],
        "reading": "",
        "translation": {
@@ -939,8 +932,8 @@
        "pages": [
         {
          "body": {
-          "en": "Stop someone with Excusez-moi, madame or Pardon, monsieur, then ask: Où est la gare? (Where is the station?) or, more politely, Vous pouvez me dire où est la gare? If you do not know whether there is one at all, use il y a: Il y a une pharmacie près d'ici? (Is there a pharmacy near here?)\n\nTo ask how far: C'est loin? (Is it far?) The answer is often in minutes: C'est à dix minutes à pied (It's ten minutes on foot). Près d'ici means near here, à côté (de) next to, au coin (de la rue) on the corner.",
-          "de": "Sprich jemanden mit Excusez-moi, madame oder Pardon, monsieur an und frag dann: Où est la gare? (Wo ist der Bahnhof?) oder, höflicher, Vous pouvez me dire où est la gare? Weißt du nicht, ob es so etwas überhaupt gibt, nimm il y a: Il y a une pharmacie près d'ici? (Gibt es hier in der Nähe eine Apotheke?)\n\nNach der Entfernung fragst du mit C'est loin? (Ist es weit?) Die Antwort kommt oft in Minuten: C'est à dix minutes à pied (Zu Fuß zehn Minuten). Près d'ici heißt hier in der Nähe, à côté (de) neben, au coin (de la rue) an der Ecke."
+          "en": "Stop someone with Excusez-moi, madame or Pardon, monsieur, then ask: Où est la gare ? (Where is the station?) or, more politely, Vous pouvez me dire où est la gare ? If you do not know whether there is one at all, use il y a: Il y a une pharmacie près d'ici ? (Is there a pharmacy near here?)\n\nTo ask how far: C'est loin ? (Is it far?) The answer is often in minutes: C'est à dix minutes à pied (It's ten minutes on foot). Près d'ici means near here, à côté (de) next to, au coin (de la rue) on the corner.",
+          "de": "Sprich jemanden mit Excusez-moi, madame oder Pardon, monsieur an und frag dann: Où est la gare ? (Wo ist der Bahnhof?) oder, höflicher, Vous pouvez me dire où est la gare ? Weißt du nicht, ob es so etwas überhaupt gibt, nimm il y a: Il y a une pharmacie près d'ici ? (Gibt es hier in der Nähe eine Apotheke?)\n\nNach der Entfernung fragst du mit C'est loin ? (Ist es weit?) Die Antwort kommt oft in Minuten: C'est à dix minutes à pied (Zu Fuß zehn Minuten). Près d'ici heißt hier in der Nähe, à côté (de) neben, au coin (de la rue) an der Ecke."
          },
          "examples": [
           {
@@ -971,8 +964,8 @@
         },
         {
          "body": {
-          "en": "If you are lost, say Je suis perdu (a woman: perdue). Show your plan (map) or your phone: Vous pouvez me montrer sur le plan? (Can you show me on the map?) If the answer was too fast, ask: Vous pouvez répéter plus lentement, s'il vous plaît?\n\nLocal tip: in Paris an address tells you its arrondissement (district) by the postcode: 75006 is the 6th. Odd numbers are on the left, even numbers on the right as the numbers go up; on a street running away from the Seine they start at the river end, on a street running along it they start upstream, in the east, and follow the river's flow.",
-          "de": "Hast du dich verlaufen, sag Je suis perdu (als Frau: perdue). Zeig deinen plan (Stadtplan) oder dein Handy: Vous pouvez me montrer sur le plan? (Können Sie es mir auf dem Plan zeigen?) War die Antwort zu schnell, frag: Vous pouvez répéter plus lentement, s'il vous plaît?\n\nTipp: In Paris verrät die Postleitzahl einer Adresse ihr arrondissement (Bezirk): 75006 ist das 6. Ungerade Nummern liegen links, gerade rechts, in Richtung steigender Nummern; in Straßen, die von der Seine wegführen, beginnt die Zählung am Fluss, in Straßen entlang der Seine flussaufwärts, im Osten, und folgt der Fließrichtung."
+          "en": "If you are lost, say Je suis perdu (a woman: perdue). Show your plan (map) or your phone: Vous pouvez me montrer sur le plan ? (Can you show me on the map?) If the answer was too fast, ask: Vous pouvez répéter plus lentement, s'il vous plaît ?\n\nLocal tip: in Paris an address tells you its arrondissement (district) by the postcode: 75006 is the 6th. Odd numbers are on the left, even numbers on the right as the numbers go up; on a street running away from the Seine they start at the river end, on a street running along it they start upstream, in the east, and follow the river's flow.",
+          "de": "Hast du dich verlaufen, sag Je suis perdu (als Frau: perdue). Zeig deinen plan (Stadtplan) oder dein Handy: Vous pouvez me montrer sur le plan ? (Können Sie es mir auf dem Plan zeigen?) War die Antwort zu schnell, frag: Vous pouvez répéter plus lentement, s'il vous plaît ?\n\nTipp: In Paris verrät die Postleitzahl einer Adresse ihr arrondissement (Bezirk): 75006 ist das 6. Ungerade Nummern liegen links, gerade rechts, in Richtung steigender Nummern; in Straßen, die von der Seine wegführen, beginnt die Zählung am Fluss, in Straßen entlang der Seine flussaufwärts, im Osten, und folgt der Fließrichtung."
          },
          "examples": [
           {
@@ -1188,8 +1181,7 @@
         "où",
         "est",
         "la",
-        "gare",
-        "?"
+        "gare ?"
        ],
        "reading": "",
        "translation": {
@@ -1205,8 +1197,7 @@
         "une",
         "pharmacie",
         "près",
-        "d'ici",
-        "?"
+        "d'ici ?"
        ],
        "reading": "",
        "translation": {
@@ -1265,8 +1256,7 @@
         "montrer",
         "sur",
         "le",
-        "plan",
-        "?"
+        "plan ?"
        ],
        "reading": "",
        "translation": {
@@ -1370,8 +1360,8 @@
        "pages": [
         {
          "body": {
-          "en": "At the réception (front desk) you say: Bonjour, j'ai une réservation au nom de Weber (I have a booking in the name of Weber). If you have no booking: Vous avez une chambre pour ce soir? (Do you have a room for tonight?) A single room is une chambre simple, a double une chambre double.\n\nAsk about breakfast: Le petit déjeuner est compris? (Is breakfast included?) In France it is often extra and simple: coffee, bread, croissants, jam. A local tax, la taxe de séjour, is added per person and per night and is often paid at the hotel, even if you booked online.",
-          "de": "An der réception (Rezeption) sagst du: Bonjour, j'ai une réservation au nom de Weber (Ich habe eine Reservierung auf den Namen Weber). Ohne Reservierung: Vous avez une chambre pour ce soir? (Haben Sie ein Zimmer für heute Nacht?) Ein Einzelzimmer ist une chambre simple, ein Doppelzimmer une chambre double.\n\nFrag nach dem Frühstück: Le petit déjeuner est compris? (Ist das Frühstück inbegriffen?) In Frankreich kostet es oft extra und ist schlicht: Kaffee, Brot, Croissants, Marmelade. Dazu kommt eine örtliche Kurtaxe, la taxe de séjour, pro Person und Nacht; sie wird oft im Hotel bezahlt, auch wenn du online gebucht hast."
+          "en": "At the réception (front desk) you say: Bonjour, j'ai une réservation au nom de Weber (I have a booking in the name of Weber). If you have no booking: Vous avez une chambre pour ce soir ? (Do you have a room for tonight?) A single room is une chambre simple, a double une chambre double.\n\nAsk about breakfast: Le petit déjeuner est compris ? (Is breakfast included?) In France it is often extra and simple: coffee, bread, croissants, jam. A local tax, la taxe de séjour, is added per person and per night and is often paid at the hotel, even if you booked online.",
+          "de": "An der réception (Rezeption) sagst du: Bonjour, j'ai une réservation au nom de Weber (Ich habe eine Reservierung auf den Namen Weber). Ohne Reservierung: Vous avez une chambre pour ce soir ? (Haben Sie ein Zimmer für heute Nacht?) Ein Einzelzimmer ist une chambre simple, ein Doppelzimmer une chambre double.\n\nFrag nach dem Frühstück: Le petit déjeuner est compris ? (Ist das Frühstück inbegriffen?) In Frankreich kostet es oft extra und ist schlicht: Kaffee, Brot, Croissants, Marmelade. Dazu kommt eine örtliche Kurtaxe, la taxe de séjour, pro Person und Nacht; sie wird oft im Hotel bezahlt, auch wenn du online gebucht hast."
          },
          "examples": [
           {
@@ -1402,8 +1392,8 @@
         },
         {
          "body": {
-          "en": "Floors: the ground floor is le rez-de-chaussée; le premier étage is the first floor above it, as in Germany and Britain. Votre chambre est au troisième étage: your room is on the third floor. Old Paris hotels often have a tiny ascenseur (lift), sometimes for two people and one suitcase.\n\nYou get une clé (key) or a card. Ask the times: On peut arriver à partir de quelle heure? (From what time can I check in?) Rooms are usually ready from about 3 p.m. and must be left by about 11 a.m. Most hotels keep your bags for the day if you ask: Je peux laisser ma valise ici?",
-          "de": "Stockwerke: Das Erdgeschoss ist le rez-de-chaussée; le premier étage ist der erste Stock darüber, wie in Deutschland. Votre chambre est au troisième étage: Ihr Zimmer ist im dritten Stock. Alte Pariser Hotels haben oft einen winzigen ascenseur (Aufzug), manchmal für zwei Personen und einen Koffer.\n\nDu bekommst une clé (Schlüssel) oder eine Karte. Frag nach den Zeiten: On peut arriver à partir de quelle heure? (Ab wann kann ich einchecken?) Zimmer sind meist ab etwa 15 Uhr fertig und müssen bis etwa 11 Uhr geräumt sein. Die meisten Hotels bewahren dein Gepäck auf, wenn du fragst: Je peux laisser ma valise ici?"
+          "en": "Floors: the ground floor is le rez-de-chaussée; le premier étage is the first floor above it, as in Germany and Britain. Votre chambre est au troisième étage: your room is on the third floor. Old Paris hotels often have a tiny ascenseur (lift), sometimes for two people and one suitcase.\n\nYou get une clé (key) or a card. Ask the times: On peut arriver à partir de quelle heure ? (From what time can I check in?) Rooms are usually ready from about 3 p.m. and must be left by about 11 a.m. Most hotels keep your bags for the day if you ask: Je peux laisser ma valise ici ?",
+          "de": "Stockwerke: Das Erdgeschoss ist le rez-de-chaussée; le premier étage ist der erste Stock darüber, wie in Deutschland. Votre chambre est au troisième étage: Ihr Zimmer ist im dritten Stock. Alte Pariser Hotels haben oft einen winzigen ascenseur (Aufzug), manchmal für zwei Personen und einen Koffer.\n\nDu bekommst une clé (Schlüssel) oder eine Karte. Frag nach den Zeiten: On peut arriver à partir de quelle heure ? (Ab wann kann ich einchecken?) Zimmer sind meist ab etwa 15 Uhr fertig und müssen bis etwa 11 Uhr geräumt sein. Die meisten Hotels bewahren dein Gepäck auf, wenn du fragst: Je peux laisser ma valise ici ?"
          },
          "examples": [
           {
@@ -1545,8 +1535,8 @@
         },
         {
          "body": {
-          "en": "Noise: La chambre est très bruyante, there is a lot of bruit (noise) from the street. You can ask for another room: Est-ce que je peux changer de chambre? Côté cour (on the courtyard side) is quieter than côté rue (on the street side).\n\nA rented flat: the owner often meets you or leaves the key in a key box with a code. Ask what you need to know: Où sont les poubelles? (Where are the bins?) Le wifi, c'est quel code? Many flats have no lit fait (made bed) or towels unless the listing says so: check before you go.",
-          "de": "Lärm: La chambre est très bruyante, es gibt viel bruit (Lärm) von der Straße. Du kannst um ein anderes Zimmer bitten: Est-ce que je peux changer de chambre? Côté cour (zum Hof) ist ruhiger als côté rue (zur Straße).\n\nEine Ferienwohnung: Der Vermieter trifft dich oft oder hinterlegt den Schlüssel in einem Schlüsselkasten mit Code. Frag, was du wissen musst: Où sont les poubelles? (Wo sind die Mülltonnen?) Le wifi, c'est quel code? Viele Wohnungen haben kein bezogenes Bett (lit fait) und keine Handtücher, wenn es nicht in der Anzeige steht: Prüfe das vorher."
+          "en": "Noise: La chambre est très bruyante, there is a lot of bruit (noise) from the street. You can ask for another room: Est-ce que je peux changer de chambre ? Côté cour (on the courtyard side) is quieter than côté rue (on the street side).\n\nA rented flat: the owner often meets you or leaves the key in a key box with a code. Ask what you need to know: Où sont les poubelles ? (Where are the bins?) Le wifi, c'est quel code ? Many flats have no lit fait (made bed) or towels unless the listing says so: check before you go.",
+          "de": "Lärm: La chambre est très bruyante, es gibt viel bruit (Lärm) von der Straße. Du kannst um ein anderes Zimmer bitten: Est-ce que je peux changer de chambre ? Côté cour (zum Hof) ist ruhiger als côté rue (zur Straße).\n\nEine Ferienwohnung: Der Vermieter trifft dich oft oder hinterlegt den Schlüssel in einem Schlüsselkasten mit Code. Frag, was du wissen musst: Où sont les poubelles ? (Wo sind die Mülltonnen?) Le wifi, c'est quel code ? Viele Wohnungen haben kein bezogenes Bett (lit fait) und keine Handtücher, wenn es nicht in der Anzeige steht: Prüfe das vorher."
          },
          "examples": [
           {
@@ -1645,8 +1635,7 @@
         "chambre",
         "pour",
         "ce",
-        "soir",
-        "?"
+        "soir ?"
        ],
        "reading": "",
        "translation": {
@@ -1660,8 +1649,7 @@
         "petit",
         "déjeuner",
         "est",
-        "compris",
-        "?"
+        "compris ?"
        ],
        "reading": "",
        "translation": {
@@ -1706,8 +1694,7 @@
         "peux",
         "changer",
         "de",
-        "chambre",
-        "?"
+        "chambre ?"
        ],
        "reading": "",
        "translation": {
@@ -1814,7 +1801,7 @@
        "pages": [
         {
          "body": {
-          "en": "In a restaurant you wait to be shown to a table: Bonjour, une table pour deux, s'il vous plaît. In a café you just sit down, inside or en terrasse (outside); drinks at the bar (au comptoir) are often cheaper than at a table.\n\nThe most useful polite form is je voudrais (I would like), the conditional of vouloir: Je voudrais un café. Also: Je vais prendre le plat du jour (I'll have the dish of the day), and, to the waiter, Vous pourriez m'apporter…? (Could you bring me…?). Call the serveur with Excusez-moi or S'il vous plaît, never by snapping your fingers or calling garçon.",
+          "en": "In a restaurant you wait to be shown to a table: Bonjour, une table pour deux, s'il vous plaît. In a café you just sit down, inside or en terrasse (outside); drinks at the bar (au comptoir) are often cheaper than at a table.\n\nThe most useful polite form is je voudrais (I would like), the conditional of vouloir: Je voudrais un café. Also: Je vais prendre le plat du jour (I'll have the dish of the day), and, to the waiter, Vous pourriez m'apporter… ? (Could you bring me…?). Call the serveur with Excusez-moi or S'il vous plaît, never by snapping your fingers or calling garçon.",
           "de": "Im Restaurant wartest du, bis man dir einen Tisch zeigt: Bonjour, une table pour deux, s'il vous plaît. Im Café setzt du dich einfach hin, drinnen oder en terrasse (draußen); an der Theke (au comptoir) sind Getränke oft billiger als am Tisch.\n\nDie nützlichste höfliche Form ist je voudrais (ich hätte gern), der Konditional von vouloir: Je voudrais un café. Außerdem: Je vais prendre le plat du jour (Ich nehme das Tagesgericht) und zum Kellner Vous pourriez m'apporter…? (Könnten Sie mir … bringen?). Den serveur rufst du mit Excusez-moi oder S'il vous plaît, nie mit Fingerschnipsen oder garçon."
          },
          "examples": [
@@ -1846,8 +1833,8 @@
         },
         {
          "body": {
-          "en": "Words on the menu: la carte is the whole menu; le menu or la formule is a set meal at a fixed price (entrée + plat or plat + dessert). Careful: the entrée is the starter, not the main course, which is le plat. Meat is cooked saignant (rare), à point (medium) or bien cuit (well done); the waiter asks Quelle cuisson? French meat is cooked rarer than at home: à point is still pink inside, so if in doubt, say bien cuit.\n\nUn café is a small black espresso; un crème is a coffee with frothy milk (un grand crème: a large one). Tap water is free: ask for une carafe d'eau (de l'eau du robinet) with your meal. Lunch is about 12 to 2 and dinner from about 7.30; between them many kitchens are closed.\n\nIn Belgium, Switzerland and Quebec the meals have other names: le déjeuner is breakfast there, le dîner lunch and le souper dinner. In France it is petit déjeuner, déjeuner, dîner.",
-          "de": "Wörter auf der Karte: la carte ist die ganze Speisekarte; le menu oder la formule ist ein Menü zum festen Preis (entrée + plat oder plat + dessert). Vorsicht: Die entrée ist die Vorspeise, nicht das Hauptgericht, das ist le plat. Fleisch gibt es saignant (blutig), à point (medium) oder bien cuit (durchgebraten); der Kellner fragt Quelle cuisson? In Frankreich wird Fleisch weniger durchgebraten: à point ist innen noch rosa, im Zweifel sag also bien cuit.\n\nUn café ist ein kleiner schwarzer Espresso, un crème ein Kaffee mit Milchschaum (un grand crème: ein großer). Leitungswasser ist gratis: Bestell zum Essen une carafe d'eau (de l'eau du robinet). Mittagessen gibt es etwa von 12 bis 14 Uhr, Abendessen ab etwa 19.30 Uhr; dazwischen ist die Küche oft zu.\n\nIn Belgien, der Schweiz und Québec heißen die Mahlzeiten anders: le déjeuner ist dort das Frühstück, le dîner das Mittagessen und le souper das Abendessen. In Frankreich heißt es petit déjeuner, déjeuner, dîner."
+          "en": "Words on the menu: la carte is the whole menu; le menu or la formule is a set meal at a fixed price (entrée + plat or plat + dessert). Careful: the entrée is the starter, not the main course, which is le plat. Meat is cooked saignant (rare), à point (medium) or bien cuit (well done); the waiter asks Quelle cuisson ? French meat is cooked rarer than at home: à point is still pink inside, so if in doubt, say bien cuit.\n\nUn café is a small black espresso; un crème is a coffee with frothy milk (un grand crème: a large one). Tap water is free: ask for une carafe d'eau (de l'eau du robinet) with your meal. Lunch is about 12 to 2 and dinner from about 7.30; between them many kitchens are closed.\n\nIn Belgium, Switzerland and Quebec the meals have other names: le déjeuner is breakfast there, le dîner lunch and le souper dinner. In France it is petit déjeuner, déjeuner, dîner.",
+          "de": "Wörter auf der Karte: la carte ist die ganze Speisekarte; le menu oder la formule ist ein Menü zum festen Preis (entrée + plat oder plat + dessert). Vorsicht: Die entrée ist die Vorspeise, nicht das Hauptgericht, das ist le plat. Fleisch gibt es saignant (blutig), à point (medium) oder bien cuit (durchgebraten); der Kellner fragt Quelle cuisson ? In Frankreich wird Fleisch weniger durchgebraten: à point ist innen noch rosa, im Zweifel sag also bien cuit.\n\nUn café ist ein kleiner schwarzer Espresso, un crème ein Kaffee mit Milchschaum (un grand crème: ein großer). Leitungswasser ist gratis: Bestell zum Essen une carafe d'eau (de l'eau du robinet). Mittagessen gibt es etwa von 12 bis 14 Uhr, Abendessen ab etwa 19.30 Uhr; dazwischen ist die Küche oft zu.\n\nIn Belgien, der Schweiz und Québec heißen die Mahlzeiten anders: le déjeuner ist dort das Frühstück, le dîner das Mittagessen und le souper das Abendessen. In Frankreich heißt es petit déjeuner, déjeuner, dîner."
          },
          "examples": [
           {
@@ -1957,8 +1944,8 @@
        "pages": [
         {
          "body": {
-          "en": "Allergies and diets: Je suis allergique aux fruits à coque (I'm allergic to nuts; noix are walnuts first of all, and a waiter may understand only those), aux arachides (to peanuts), Je suis végétarien (a woman: végétarienne), Il y a du gluten dans ce plat? Say it when you order, and ask: Qu'est-ce que vous me conseillez? (What do you recommend?)\n\nOrdering with the conditional is polite and soft: Nous voudrions commander (we'd like to order), Est-ce que vous auriez une table en terrasse? (Would you have a table outside?)",
-          "de": "Allergien und Ernährung: Je suis allergique aux fruits à coque (Ich bin allergisch gegen Nüsse; noix sind vor allem Walnüsse, und ein Kellner versteht vielleicht nur die), aux arachides (gegen Erdnüsse), Je suis végétarien (als Frau: végétarienne), Il y a du gluten dans ce plat? Sag es bei der Bestellung und frag: Qu'est-ce que vous me conseillez? (Was empfehlen Sie mir?)\n\nMit dem Konditional bestellst du höflich und weich: Nous voudrions commander (Wir würden gern bestellen), Est-ce que vous auriez une table en terrasse? (Hätten Sie einen Tisch draußen?)"
+          "en": "Allergies and diets: Je suis allergique aux fruits à coque (I'm allergic to nuts; noix are walnuts first of all, and a waiter may understand only those), aux arachides (to peanuts), Je suis végétarien (a woman: végétarienne), Il y a du gluten dans ce plat ? Say it when you order, and ask: Qu'est-ce que vous me conseillez ? (What do you recommend?)\n\nOrdering with the conditional is polite and soft: Nous voudrions commander (we'd like to order), Est-ce que vous auriez une table en terrasse ? (Would you have a table outside?)",
+          "de": "Allergien und Ernährung: Je suis allergique aux fruits à coque (Ich bin allergisch gegen Nüsse; noix sind vor allem Walnüsse, und ein Kellner versteht vielleicht nur die), aux arachides (gegen Erdnüsse), Je suis végétarien (als Frau: végétarienne), Il y a du gluten dans ce plat ? Sag es bei der Bestellung und frag: Qu'est-ce que vous me conseillez ? (Was empfehlen Sie mir?)\n\nMit dem Konditional bestellst du höflich und weich: Nous voudrions commander (Wir würden gern bestellen), Est-ce que vous auriez une table en terrasse ? (Hätten Sie einen Tisch draußen?)"
          },
          "examples": [
           {
@@ -2136,8 +2123,7 @@
         "apporter",
         "une",
         "carafe",
-        "d'eau",
-        "?"
+        "d'eau ?"
        ],
        "reading": "",
        "translation": {
@@ -2164,8 +2150,7 @@
         "peux",
         "payer",
         "par",
-        "carte",
-        "?"
+        "carte ?"
        ],
        "reading": "",
        "translation": {
@@ -2269,8 +2254,8 @@
        "pages": [
         {
          "body": {
-          "en": "Say Bonjour, madame or Bonjour, monsieur when you walk into a small shop, and Merci, au revoir, bonne journée when you leave. It matters more in France than in Germany: without it you seem rude, and the service is cooler.\n\nPointing at things is easy with ce, cet, cette, ces (this, these): ce pull (masculine), cet anorak (masculine before a vowel), cette robe (feminine), ces chaussures (plural). To ask the price (le prix): Combien coûte ce sac?, Quel est le prix de ce sac? or simply C'est combien? If it is too much: C'est un peu cher.",
-          "de": "Sag Bonjour, madame oder Bonjour, monsieur, wenn du ein kleines Geschäft betrittst, und Merci, au revoir, bonne journée, wenn du gehst. In Frankreich ist das wichtiger als in Deutschland: Ohne Gruß wirkst du unhöflich, und die Bedienung ist kühler.\n\nAuf Dinge zeigst du leicht mit ce, cet, cette, ces (dieser, diese): ce pull (männlich), cet anorak (männlich vor Vokal), cette robe (weiblich), ces chaussures (Mehrzahl). Nach dem Preis (le prix) fragst du mit Combien coûte ce sac?, Quel est le prix de ce sac? oder einfach C'est combien? Ist es zu viel: C'est un peu cher."
+          "en": "Say Bonjour, madame or Bonjour, monsieur when you walk into a small shop, and Merci, au revoir, bonne journée when you leave. It matters more in France than in Germany: without it you seem rude, and the service is cooler.\n\nPointing at things is easy with ce, cet, cette, ces (this, these): ce pull (masculine), cet anorak (masculine before a vowel), cette robe (feminine), ces chaussures (plural). To ask the price (le prix): Combien coûte ce sac ?, Quel est le prix de ce sac ? or simply C'est combien ? If it is too much: C'est un peu cher.",
+          "de": "Sag Bonjour, madame oder Bonjour, monsieur, wenn du ein kleines Geschäft betrittst, und Merci, au revoir, bonne journée, wenn du gehst. In Frankreich ist das wichtiger als in Deutschland: Ohne Gruß wirkst du unhöflich, und die Bedienung ist kühler.\n\nAuf Dinge zeigst du leicht mit ce, cet, cette, ces (dieser, diese): ce pull (männlich), cet anorak (männlich vor Vokal), cette robe (weiblich), ces chaussures (Mehrzahl). Nach dem Preis (le prix) fragst du mit Combien coûte ce sac ?, Quel est le prix de ce sac ? oder einfach C'est combien ? Ist es zu viel: C'est un peu cher."
          },
          "examples": [
           {
@@ -2301,8 +2286,8 @@
         },
         {
          "body": {
-          "en": "Clothes: Je peux essayer ce pantalon? (Can I try on these trousers?) The fitting room is la cabine d'essayage. Clothes size is la taille, shoe size la pointure. French women's sizes are usually one step above German ones (a German 38 is a French 40); shoe sizes are the same.\n\nOpening hours: many shops close on Sunday and some at lunchtime in small towns; supermarkets often open on Sunday morning, and the boulangerie (bakery) is open on Sunday morning almost everywhere. The sales (les soldes) happen twice a year, in winter and in summer, on dates fixed by the state.",
-          "de": "Kleidung: Je peux essayer ce pantalon? (Kann ich diese Hose anprobieren?) Die Umkleide heißt la cabine d'essayage. Die Kleidergröße ist la taille, die Schuhgröße la pointure. Französische Damengrößen liegen meist eine Stufe über den deutschen (eine deutsche 38 ist eine französische 40); Schuhgrößen sind gleich.\n\nÖffnungszeiten: Viele Geschäfte schließen sonntags, in kleinen Orten manche auch mittags; Supermärkte haben oft sonntagvormittags offen, und die boulangerie (Bäckerei) fast überall am Sonntagmorgen. Schlussverkauf (les soldes) ist zweimal im Jahr, im Winter und im Sommer, zu vom Staat festgelegten Terminen."
+          "en": "Clothes: Je peux essayer ce pantalon ? (Can I try on these trousers?) The fitting room is la cabine d'essayage. Clothes size is la taille, shoe size la pointure. French women's sizes are usually one step above German ones (a German 38 is a French 40); shoe sizes are the same.\n\nOpening hours: many shops close on Sunday and some at lunchtime in small towns; supermarkets often open on Sunday morning, and the boulangerie (bakery) is open on Sunday morning almost everywhere. The sales (les soldes) happen twice a year, in winter and in summer, on dates fixed by the state.",
+          "de": "Kleidung: Je peux essayer ce pantalon ? (Kann ich diese Hose anprobieren?) Die Umkleide heißt la cabine d'essayage. Die Kleidergröße ist la taille, die Schuhgröße la pointure. Französische Damengrößen liegen meist eine Stufe über den deutschen (eine deutsche 38 ist eine französische 40); Schuhgrößen sind gleich.\n\nÖffnungszeiten: Viele Geschäfte schließen sonntags, in kleinen Orten manche auch mittags; Supermärkte haben oft sonntagvormittags offen, und die boulangerie (Bäckerei) fast überall am Sonntagmorgen. Schlussverkauf (les soldes) ist zweimal im Jahr, im Winter und im Sommer, zu vom Staat festgelegten Terminen."
          },
          "examples": [
           {
@@ -2404,8 +2389,8 @@
        "pages": [
         {
          "body": {
-          "en": "Cards (la carte bancaire) are taken almost everywhere, and contactless (sans contact) works up to 50 euros; above that you type your code. Some small shops and cafés ask for a minimum amount by card. Cash is en espèces or, in speech, en liquide; the cash machine is un distributeur. At the caisse (till) you are asked: Vous payez comment? Vous avez la carte de fidélité? (a loyalty card)\n\nIf you pay cash, the cashier may ask Vous avez de la monnaie? (Do you have change, small coins?) Since 2023 shops print a receipt only if you want one, so you hear Vous voulez le ticket? Ask for one with Je peux avoir le ticket de caisse? or, for a bill with your name, une facture.",
-          "de": "Karten (la carte bancaire) werden fast überall angenommen, und kontaktlos (sans contact) geht bis 50 Euro; darüber gibst du deine PIN ein. Manche kleinen Läden und Cafés verlangen einen Mindestbetrag für Kartenzahlung. Bar heißt en espèces oder umgangssprachlich en liquide; der Geldautomat ist un distributeur. An der caisse (Kasse) fragt man: Vous payez comment? Vous avez la carte de fidélité? (Kundenkarte)\n\nZahlst du bar, fragt die Kassiererin vielleicht Vous avez de la monnaie? (Haben Sie Kleingeld?) Seit 2023 drucken Geschäfte den Kassenbon nur noch auf Wunsch, deshalb hörst du Vous voulez le ticket? Einen verlangst du mit Je peux avoir le ticket de caisse?, eine Rechnung auf deinen Namen heißt une facture."
+          "en": "Cards (la carte bancaire) are taken almost everywhere, and contactless (sans contact) works up to 50 euros; above that you type your code. Some small shops and cafés ask for a minimum amount by card. Cash is en espèces or, in speech, en liquide; the cash machine is un distributeur. At the caisse (till) you are asked: Vous payez comment ? Vous avez la carte de fidélité ? (a loyalty card)\n\nIf you pay cash, the cashier may ask Vous avez de la monnaie ? (Do you have change, small coins?) Since 2023 shops print a receipt only if you want one, so you hear Vous voulez le ticket ? Ask for one with Je peux avoir le ticket de caisse ? or, for a bill with your name, une facture.",
+          "de": "Karten (la carte bancaire) werden fast überall angenommen, und kontaktlos (sans contact) geht bis 50 Euro; darüber gibst du deine PIN ein. Manche kleinen Läden und Cafés verlangen einen Mindestbetrag für Kartenzahlung. Bar heißt en espèces oder umgangssprachlich en liquide; der Geldautomat ist un distributeur. An der caisse (Kasse) fragt man: Vous payez comment ? Vous avez la carte de fidélité ? (Kundenkarte)\n\nZahlst du bar, fragt die Kassiererin vielleicht Vous avez de la monnaie? (Haben Sie Kleingeld?) Seit 2023 drucken Geschäfte den Kassenbon nur noch auf Wunsch, deshalb hörst du Vous voulez le ticket? Einen verlangst du mit Je peux avoir le ticket de caisse ?, eine Rechnung auf deinen Namen heißt une facture."
          },
          "examples": [
           {
@@ -2444,8 +2429,8 @@
         },
         {
          "body": {
-          "en": "At the marché (market) you buy by weight or by piece: Un kilo de tomates, s'il vous plaît; Je voudrais ces deux melons. The seller often asks Avec ceci? (Anything else?) or Et avec ça? You answer Ce sera tout, merci (That's all). Don't touch the fruit yourself unless it is self-service.\n\nTax-free (la détaxe) is only for people who live outside the EU (the UK, the US, Canada…): you must spend more than 100 euros in the same shop on the same day and show your passport; the shop fills in a form, and you scan it at a PABLO kiosk at the airport before you check in your bags. Residents of an EU country such as Germany or Austria cannot claim it.",
-          "de": "Auf dem marché (Markt) kaufst du nach Gewicht oder Stück: Un kilo de tomates, s'il vous plaît; Je voudrais ces deux melons. Der Verkäufer fragt oft Avec ceci? oder Et avec ça? (Sonst noch etwas?) Du antwortest Ce sera tout, merci (Das ist alles). Fass das Obst nicht selbst an, außer es ist Selbstbedienung.\n\nDie Mehrwertsteuer-Erstattung (la détaxe) gilt nur für Leute mit Wohnsitz außerhalb der EU (Großbritannien, USA, Kanada …): Du musst am selben Tag im selben Geschäft mehr als 100 Euro ausgeben und deinen Pass zeigen; das Geschäft füllt ein Formular aus, und du scannst es am Flughafen an einem PABLO-Terminal, bevor du dein Gepäck aufgibst. Wer in einem EU-Land wie Deutschland oder Österreich wohnt, kann sie nicht beantragen."
+          "en": "At the marché (market) you buy by weight or by piece: Un kilo de tomates, s'il vous plaît; Je voudrais ces deux melons. The seller often asks Avec ceci? (Anything else?) or Et avec ça ? You answer Ce sera tout, merci (That's all). Don't touch the fruit yourself unless it is self-service.\n\nTax-free (la détaxe) is only for people who live outside the EU (the UK, the US, Canada…): you must spend more than 100 euros in the same shop on the same day and show your passport; the shop fills in a form, and you scan it at a PABLO kiosk at the airport before you check in your bags. Residents of an EU country such as Germany or Austria cannot claim it.",
+          "de": "Auf dem marché (Markt) kaufst du nach Gewicht oder Stück: Un kilo de tomates, s'il vous plaît; Je voudrais ces deux melons. Der Verkäufer fragt oft Avec ceci? oder Et avec ça ? (Sonst noch etwas?) Du antwortest Ce sera tout, merci (Das ist alles). Fass das Obst nicht selbst an, außer es ist Selbstbedienung.\n\nDie Mehrwertsteuer-Erstattung (la détaxe) gilt nur für Leute mit Wohnsitz außerhalb der EU (Großbritannien, USA, Kanada …): Du musst am selben Tag im selben Geschäft mehr als 100 Euro ausgeben und deinen Pass zeigen; das Geschäft füllt ein Formular aus, und du scannst es am Flughafen an einem PABLO-Terminal, bevor du dein Gepäck aufgibst. Wer in einem EU-Land wie Deutschland oder Österreich wohnt, kann sie nicht beantragen."
          },
          "examples": [
           {
@@ -2478,8 +2463,8 @@
        "checks": [
         {
          "prompt": {
-          "en": "The seller asks: Et avec ça? You want nothing more. You say…",
-          "de": "Der Verkäufer fragt: Et avec ça? Du willst nichts mehr. Du sagst…"
+          "en": "The seller asks: Et avec ça ? You want nothing more. You say…",
+          "de": "Der Verkäufer fragt: Et avec ça ? Du willst nichts mehr. Du sagst…"
          },
          "answer": {
           "en": "Ce sera tout, merci.",
@@ -2545,8 +2530,7 @@
         "Combien",
         "coûte",
         "ce",
-        "sac",
-        "?"
+        "sac ?"
        ],
        "reading": "",
        "translation": {
@@ -2560,8 +2544,7 @@
         "peux",
         "essayer",
         "cette",
-        "veste",
-        "?"
+        "veste ?"
        ],
        "reading": "",
        "translation": {
@@ -2576,8 +2559,7 @@
         "ces",
         "chaussures",
         "en",
-        "39",
-        "?"
+        "39 ?"
        ],
        "reading": "",
        "translation": {
@@ -2604,8 +2586,7 @@
         "peux",
         "payer",
         "en",
-        "espèces",
-        "?"
+        "espèces ?"
        ],
        "reading": "",
        "translation": {
@@ -2740,8 +2721,8 @@
        "pages": [
         {
          "body": {
-          "en": "Before you go, check the days: many museums close one day a week, often Monday or Tuesday (the Louvre is closed on Tuesday, the Musée d'Orsay on Monday). Ask: Le musée est ouvert le lundi? À quelle heure est la fermeture? (When does it close?) The last entry is often 45 minutes before closing.\n\nFor the big Paris museums, book a time slot online, or the file d'attente (queue) can take hours. At the desk ask for un billet; un tarif réduit is a reduced price for students or children, and c'est gratuit means it's free. National museums are free for EU citizens and residents under 26: show your ID. Some big museums, such as the Louvre, now charge visitors from outside the EU, Iceland, Liechtenstein and Norway more (so also visitors from the UK and Switzerland).",
-          "de": "Prüfe vorher die Tage: Viele Museen haben einen Ruhetag, oft Montag oder Dienstag (der Louvre ist dienstags geschlossen, das Musée d'Orsay montags). Frag: Le musée est ouvert le lundi? À quelle heure est la fermeture? (Wann schließt es?) Der letzte Einlass ist oft 45 Minuten vor Schluss.\n\nFür die großen Pariser Museen buchst du online ein Zeitfenster, sonst dauert die file d'attente (Warteschlange) Stunden. An der Kasse verlangst du un billet; un tarif réduit ist ein ermäßigter Preis für Studenten oder Kinder, und c'est gratuit heißt, es ist kostenlos. Die Nationalmuseen sind für EU-Bürger und Leute mit Wohnsitz in der EU unter 26 frei: Zeig deinen Ausweis. Manche großen Museen, etwa der Louvre, verlangen inzwischen mehr von Besuchern von außerhalb der EU, Islands, Liechtensteins und Norwegens (also auch aus Großbritannien und der Schweiz)."
+          "en": "Before you go, check the days: many museums close one day a week, often Monday or Tuesday (the Louvre is closed on Tuesday, the Musée d'Orsay on Monday). Ask: Le musée est ouvert le lundi ? À quelle heure est la fermeture ? (When does it close?) The last entry is often 45 minutes before closing.\n\nFor the big Paris museums, book a time slot online, or the file d'attente (queue) can take hours. At the desk ask for un billet; un tarif réduit is a reduced price for students or children, and c'est gratuit means it's free. National museums are free for EU citizens and residents under 26: show your ID. Some big museums, such as the Louvre, now charge visitors from outside the EU, Iceland, Liechtenstein and Norway more (so also visitors from the UK and Switzerland).",
+          "de": "Prüfe vorher die Tage: Viele Museen haben einen Ruhetag, oft Montag oder Dienstag (der Louvre ist dienstags geschlossen, das Musée d'Orsay montags). Frag: Le musée est ouvert le lundi ? À quelle heure est la fermeture ? (Wann schließt es?) Der letzte Einlass ist oft 45 Minuten vor Schluss.\n\nFür die großen Pariser Museen buchst du online ein Zeitfenster, sonst dauert die file d'attente (Warteschlange) Stunden. An der Kasse verlangst du un billet; un tarif réduit ist ein ermäßigter Preis für Studenten oder Kinder, und c'est gratuit heißt, es ist kostenlos. Die Nationalmuseen sind für EU-Bürger und Leute mit Wohnsitz in der EU unter 26 frei: Zeig deinen Ausweis. Manche großen Museen, etwa der Louvre, verlangen inzwischen mehr von Besuchern von außerhalb der EU, Islands, Liechtensteins und Norwegens (also auch aus Großbritannien und der Schweiz)."
          },
          "examples": [
           {
@@ -2780,8 +2761,8 @@
         },
         {
          "body": {
-          "en": "Pouvoir (can) and vouloir (want) carry most questions here, followed by an infinitive: On peut prendre des photos? (Can we take photos?) Je peux laisser mon sac au vestiaire? Nous voudrions faire une visite guidée (the polite conditional of vouloir). Devoir is must: Vous devez laisser votre sac ici.\n\nPhotos are usually allowed without flash (sans flash); some exhibitions forbid them, shown by a crossed-out camera. Big bags often go to the vestiaire (cloakroom).",
-          "de": "Mit pouvoir (können) und vouloir (wollen) plus Infinitiv stellst du hier die meisten Fragen: On peut prendre des photos? (Darf man fotografieren?) Je peux laisser mon sac au vestiaire? Nous voudrions faire une visite guidée (der höfliche Konditional von vouloir). Devoir heißt müssen: Vous devez laisser votre sac ici.\n\nFotos sind meist ohne Blitz (sans flash) erlaubt; manche Ausstellungen verbieten sie, dann siehst du eine durchgestrichene Kamera. Große Taschen kommen oft in den vestiaire (Garderobe)."
+          "en": "Pouvoir (can) and vouloir (want) carry most questions here, followed by an infinitive: On peut prendre des photos ? (Can we take photos?) Je peux laisser mon sac au vestiaire ? Nous voudrions faire une visite guidée (the polite conditional of vouloir). Devoir is must: Vous devez laisser votre sac ici.\n\nPhotos are usually allowed without flash (sans flash); some exhibitions forbid them, shown by a crossed-out camera. Big bags often go to the vestiaire (cloakroom).",
+          "de": "Mit pouvoir (können) und vouloir (wollen) plus Infinitiv stellst du hier die meisten Fragen: On peut prendre des photos ? (Darf man fotografieren?) Je peux laisser mon sac au vestiaire ? Nous voudrions faire une visite guidée (der höfliche Konditional von vouloir). Devoir heißt müssen: Vous devez laisser votre sac ici.\n\nFotos sind meist ohne Blitz (sans flash) erlaubt; manche Ausstellungen verbieten sie, dann siehst du eine durchgestrichene Kamera. Große Taschen kommen oft in den vestiaire (Garderobe)."
          },
          "examples": [
           {
@@ -2883,8 +2864,8 @@
        "pages": [
         {
          "body": {
-          "en": "The office de tourisme in every town gives you a free plan, the opening hours and the visites guidées (guided tours), sometimes in German or English: Il y a une visite guidée en allemand? Many museums and châteaux also rent an audioguide in several languages.\n\nAsking for a photo: Excusez-moi, vous pourriez nous prendre en photo? (Could you take a photo of us?) Then: Merci, c'est très gentil!",
-          "de": "Das office de tourisme gibt es in jeder Stadt: Dort bekommst du einen kostenlosen plan, die Öffnungszeiten und die visites guidées (Führungen), manchmal auf Deutsch oder Englisch: Il y a une visite guidée en allemand? Viele Museen und châteaux verleihen auch einen audioguide in mehreren Sprachen.\n\nUm ein Foto bitten: Excusez-moi, vous pourriez nous prendre en photo? (Könnten Sie ein Foto von uns machen?) Danach: Merci, c'est très gentil!"
+          "en": "The office de tourisme in every town gives you a free plan, the opening hours and the visites guidées (guided tours), sometimes in German or English: Il y a une visite guidée en allemand ? Many museums and châteaux also rent an audioguide in several languages.\n\nAsking for a photo: Excusez-moi, vous pourriez nous prendre en photo ? (Could you take a photo of us?) Then: Merci, c'est très gentil !",
+          "de": "Das office de tourisme gibt es in jeder Stadt: Dort bekommst du einen kostenlosen plan, die Öffnungszeiten und die visites guidées (Führungen), manchmal auf Deutsch oder Englisch: Il y a une visite guidée en allemand ? Viele Museen und châteaux verleihen auch einen audioguide in mehreren Sprachen.\n\nUm ein Foto bitten: Excusez-moi, vous pourriez nous prendre en photo ? (Könnten Sie ein Foto von uns machen?) Danach: Merci, c'est très gentil !"
          },
          "examples": [
           {
@@ -3006,8 +2987,7 @@
         "est",
         "ouvert",
         "le",
-        "lundi",
-        "?"
+        "lundi ?"
        ],
        "reading": "",
        "translation": {
@@ -3035,8 +3015,7 @@
         "peut",
         "prendre",
         "des",
-        "photos",
-        "?"
+        "photos ?"
        ],
        "reading": "",
        "translation": {
@@ -3053,8 +3032,7 @@
         "visite",
         "guidée",
         "en",
-        "allemand",
-        "?"
+        "allemand ?"
        ],
        "reading": "",
        "translation": {
@@ -3069,8 +3047,7 @@
         "heure",
         "ferme",
         "le",
-        "château",
-        "?"
+        "château ?"
        ],
        "reading": "",
        "translation": {
@@ -3085,8 +3062,7 @@
         "nous",
         "prendre",
         "en",
-        "photo",
-        "?"
+        "photo ?"
        ],
        "reading": "",
        "translation": {
@@ -3178,8 +3154,8 @@
        "pages": [
         {
          "body": {
-          "en": "A conversation often starts with Vous êtes d'où? or Vous venez d'où? (Where are you from?). You answer Je suis allemand (a woman: allemande), Je viens d'Allemagne, J'habite à Hambourg. Countries (pays) take en for feminine ones (en Allemagne, en Autriche, en Suisse, en Angleterre, en Irlande), au for masculine ones (au Canada, au Royaume-Uni) and aux for plural ones (aux États-Unis). From: d'Allemagne, du Canada, des États-Unis.\n\nMeeting someone: Enchanté (a woman: enchantée), nice to meet you. With strangers you shake hands and say vous; la bise (a kiss on each cheek) is for friends and family, and you let the French person start it. Young people and friends switch quickly to tu: On se tutoie? (Shall we say tu?)",
-          "de": "Ein Gespräch beginnt oft mit Vous êtes d'où? oder Vous venez d'où? (Woher kommen Sie?). Du antwortest Je suis allemand (als Frau: allemande), Je viens d'Allemagne, J'habite à Hambourg. Weibliche Länder (pays) stehen mit en (en Allemagne, en Autriche, en Suisse, en Angleterre, en Irlande), männliche mit au (au Canada, au Royaume-Uni), Länder im Plural mit aux (aux États-Unis). Aus: d'Allemagne, du Canada, des États-Unis.\n\nBeim Kennenlernen: Enchanté (als Frau: enchantée), freut mich. Fremden gibt man die Hand und sagt vous; la bise (ein Kuss auf jede Wange) ist für Freunde und Familie, und du lässt den Franzosen damit anfangen. Junge Leute und Freunde gehen schnell zum tu über: On se tutoie? (Wollen wir uns duzen?)"
+          "en": "A conversation often starts with Vous êtes d'où ? or Vous venez d'où ? (Where are you from?). You answer Je suis allemand (a woman: allemande), Je viens d'Allemagne, J'habite à Hambourg. Countries (pays) take en for feminine ones (en Allemagne, en Autriche, en Suisse, en Angleterre, en Irlande), au for masculine ones (au Canada, au Royaume-Uni) and aux for plural ones (aux États-Unis). From: d'Allemagne, du Canada, des États-Unis.\n\nMeeting someone: Enchanté (a woman: enchantée), nice to meet you. With strangers you shake hands and say vous; la bise (a kiss on each cheek) is for friends and family, and you let the French person start it. Young people and friends switch quickly to tu: On se tutoie? (Shall we say tu?)",
+          "de": "Ein Gespräch beginnt oft mit Vous êtes d'où ? oder Vous venez d'où ? (Woher kommen Sie?). Du antwortest Je suis allemand (als Frau: allemande), Je viens d'Allemagne, J'habite à Hambourg. Weibliche Länder (pays) stehen mit en (en Allemagne, en Autriche, en Suisse, en Angleterre, en Irlande), männliche mit au (au Canada, au Royaume-Uni), Länder im Plural mit aux (aux États-Unis). Aus: d'Allemagne, du Canada, des États-Unis.\n\nBeim Kennenlernen: Enchanté (als Frau: enchantée), freut mich. Fremden gibt man die Hand und sagt vous; la bise (ein Kuss auf jede Wange) ist für Freunde und Familie, und du lässt den Franzosen damit anfangen. Junge Leute und Freunde gehen schnell zum tu über: On se tutoie? (Wollen wir uns duzen?)"
          },
          "examples": [
           {
@@ -3226,8 +3202,8 @@
         },
         {
          "body": {
-          "en": "Then come the usual questions: Qu'est-ce que vous faites dans la vie? or Quel est votre métier? (What do you do for a living?) Vous êtes ici en vacances? C'est votre première fois en France? Money and politics are not small talk; food, the région and holidays are.\n\nSwiss and Belgian French: there seventy is septante and ninety nonante (in parts of Switzerland eighty is huitante), while France says soixante-dix, quatre-vingts and quatre-vingt-dix.",
-          "de": "Dann kommen die üblichen Fragen: Qu'est-ce que vous faites dans la vie? oder Quel est votre métier? (Was machen Sie beruflich?) Vous êtes ici en vacances? C'est votre première fois en France? Geld und Politik sind kein Smalltalk; Essen, die région und der Urlaub schon.\n\nFranzösisch in der Schweiz und Belgien: Dort heißt siebzig septante und neunzig nonante (in Teilen der Schweiz achtzig huitante), Frankreich sagt soixante-dix, quatre-vingts und quatre-vingt-dix."
+          "en": "Then come the usual questions: Qu'est-ce que vous faites dans la vie ? or Quel est votre métier ? (What do you do for a living?) Vous êtes ici en vacances ? C'est votre première fois en France ? Money and politics are not small talk; food, the région and holidays are.\n\nSwiss and Belgian French: there seventy is septante and ninety nonante (in parts of Switzerland eighty is huitante), while France says soixante-dix, quatre-vingts and quatre-vingt-dix.",
+          "de": "Dann kommen die üblichen Fragen: Qu'est-ce que vous faites dans la vie ? oder Quel est votre métier ? (Was machen Sie beruflich?) Vous êtes ici en vacances ? C'est votre première fois en France ? Geld und Politik sind kein Smalltalk; Essen, die région und der Urlaub schon.\n\nFranzösisch in der Schweiz und Belgien: Dort heißt siebzig septante und neunzig nonante (in Teilen der Schweiz achtzig huitante), Frankreich sagt soixante-dix, quatre-vingts und quatre-vingt-dix."
          },
          "examples": [
           {
@@ -3329,8 +3305,8 @@
        "pages": [
         {
          "body": {
-          "en": "The weather uses il fait: Il fait beau (it's nice), il fait chaud (hot), il fait froid (cold). Rain and sun: il pleut (it's raining), il y a du soleil. Quel temps! (What weather!) is a good start with anyone at a bus stop.\n\nCompliments open hearts: C'est magnifique! La ville est très belle. Les gens sont très sympas. If you are asked Ça vous plaît? (Do you like it?), say Oui, beaucoup!",
-          "de": "Das Wetter beschreibt man mit il fait: Il fait beau (es ist schön), il fait chaud (heiß), il fait froid (kalt). Regen und Sonne: il pleut (es regnet), il y a du soleil. Quel temps! (Was für ein Wetter!) ist ein guter Anfang mit jedem an der Bushaltestelle.\n\nKomplimente öffnen Herzen: C'est magnifique! La ville est très belle. Les gens sont très sympas. Fragt man dich Ça vous plaît? (Gefällt es Ihnen?), sag Oui, beaucoup!"
+          "en": "The weather uses il fait: Il fait beau (it's nice), il fait chaud (hot), il fait froid (cold). Rain and sun: il pleut (it's raining), il y a du soleil. Quel temps ! (What weather!) is a good start with anyone at a bus stop.\n\nCompliments open hearts: C'est magnifique ! La ville est très belle. Les gens sont très sympas. If you are asked Ça vous plaît? (Do you like it?), say Oui, beaucoup !",
+          "de": "Das Wetter beschreibt man mit il fait: Il fait beau (es ist schön), il fait chaud (heiß), il fait froid (kalt). Regen und Sonne: il pleut (es regnet), il y a du soleil. Quel temps ! (Was für ein Wetter!) ist ein guter Anfang mit jedem an der Bushaltestelle.\n\nKomplimente öffnen Herzen: C'est magnifique ! La ville est très belle. Les gens sont très sympas. Fragt man dich Ça vous plaît? (Gefällt es Ihnen?), sag Oui, beaucoup !"
          },
          "examples": [
           {
@@ -3369,8 +3345,8 @@
         },
         {
          "body": {
-          "en": "What you like: aimer, adorer and préférer are followed by the article: J'aime le fromage, j'adore la cuisine française, je préfère le vin rouge. With a verb, add the infinitive: J'aime marcher, j'adore nager. Not at all: Je n'aime pas du tout le café.\n\nAsking back keeps the talk going: Et vous? Qu'est-ce que vous aimez faire ici? Vous me conseillez quoi dans la région?",
-          "de": "Was dir gefällt: Nach aimer, adorer und préférer steht der Artikel: J'aime le fromage, j'adore la cuisine française, je préfère le vin rouge. Mit einem Verb folgt der Infinitiv: J'aime marcher, j'adore nager. Gar nicht: Je n'aime pas du tout le café.\n\nMit einer Gegenfrage bleibt das Gespräch im Gang: Et vous? Qu'est-ce que vous aimez faire ici? Vous me conseillez quoi dans la région?"
+          "en": "What you like: aimer, adorer and préférer are followed by the article: J'aime le fromage, j'adore la cuisine française, je préfère le vin rouge. With a verb, add the infinitive: J'aime marcher, j'adore nager. Not at all: Je n'aime pas du tout le café.\n\nAsking back keeps the talk going: Et vous ? Qu'est-ce que vous aimez faire ici ? Vous me conseillez quoi dans la région ?",
+          "de": "Was dir gefällt: Nach aimer, adorer und préférer steht der Artikel: J'aime le fromage, j'adore la cuisine française, je préfère le vin rouge. Mit einem Verb folgt der Infinitiv: J'aime marcher, j'adore nager. Gar nicht: Je n'aime pas du tout le café.\n\nMit einer Gegenfrage bleibt das Gespräch im Gang: Et vous ? Qu'est-ce que vous aimez faire ici ? Vous me conseillez quoi dans la région ?"
          },
          "examples": [
           {
@@ -3449,8 +3425,7 @@
        "tiles": [
         "Vous",
         "êtes",
-        "d'où",
-        "?"
+        "d'où ?"
        ],
        "reading": "",
        "translation": {
@@ -3521,8 +3496,7 @@
         "vous",
         "aimez",
         "faire",
-        "ici",
-        "?"
+        "ici ?"
        ],
        "reading": "",
        "translation": {
@@ -3905,8 +3879,7 @@
         "chose",
         "contre",
         "le",
-        "rhume",
-        "?"
+        "rhume ?"
        ],
        "reading": "",
        "translation": {
@@ -3919,8 +3892,7 @@
         "Il",
         "faut",
         "une",
-        "ordonnance",
-        "?"
+        "ordonnance ?"
        ],
        "reading": "",
        "translation": {
@@ -3951,8 +3923,7 @@
         "la",
         "pharmacie",
         "de",
-        "garde",
-        "?"
+        "garde ?"
        ],
        "reading": "",
        "translation": {
@@ -4043,8 +4014,8 @@
        "pages": [
         {
          "body": {
-          "en": "Learn these before you travel. 112 is the European number: it is free and works from any mobile with a SIM card, even with no credit left, from a locked phone or when your own network has no signal (in France a phone with no SIM card at all cannot call it). France also has its own short numbers: 15 for the SAMU (medical emergencies), 17 for the police (police or gendarmerie), 18 for the pompiers (fire brigade, who also come to accidents and many medical emergencies). 114 is for people who cannot speak or hear, by text message or app.\n\nShout Au secours! (Help!) if you need people around you. Au voleur! (Stop thief!) if someone snatches your bag.",
-          "de": "Lern sie vor der Reise. Die 112 ist die europäische Nummer: Sie ist kostenlos und funktioniert von jedem Handy mit SIM-Karte, auch ohne Guthaben, bei gesperrtem Handy oder wenn dein eigenes Netz keinen Empfang hat (in Frankreich kann ein Handy ganz ohne SIM-Karte sie nicht anrufen). Frankreich hat außerdem eigene Kurznummern: 15 für den SAMU (medizinischer Notdienst), 17 für die Polizei (police oder gendarmerie), 18 für die pompiers (Feuerwehr, die auch bei Unfällen und vielen medizinischen Notfällen kommt). Die 114 ist für Menschen, die nicht sprechen oder hören können, per SMS oder App.\n\nRuf Au secours! (Hilfe!), wenn du Leute in der Nähe brauchst, und Au voleur! (Haltet den Dieb!), wenn dir jemand die Tasche entreißt."
+          "en": "Learn these before you travel. 112 is the European number: it is free and works from any mobile with a SIM card, even with no credit left, from a locked phone or when your own network has no signal (in France a phone with no SIM card at all cannot call it). France also has its own short numbers: 15 for the SAMU (medical emergencies), 17 for the police (police or gendarmerie), 18 for the pompiers (fire brigade, who also come to accidents and many medical emergencies). 114 is for people who cannot speak or hear, by text message or app.\n\nShout Au secours ! (Help!) if you need people around you. Au voleur ! (Stop thief!) if someone snatches your bag.",
+          "de": "Lern sie vor der Reise. Die 112 ist die europäische Nummer: Sie ist kostenlos und funktioniert von jedem Handy mit SIM-Karte, auch ohne Guthaben, bei gesperrtem Handy oder wenn dein eigenes Netz keinen Empfang hat (in Frankreich kann ein Handy ganz ohne SIM-Karte sie nicht anrufen). Frankreich hat außerdem eigene Kurznummern: 15 für den SAMU (medizinischer Notdienst), 17 für die Polizei (police oder gendarmerie), 18 für die pompiers (Feuerwehr, die auch bei Unfällen und vielen medizinischen Notfällen kommt). Die 114 ist für Menschen, die nicht sprechen oder hören können, per SMS oder App.\n\nRuf Au secours ! (Hilfe!), wenn du Leute in der Nähe brauchst, und Au voleur ! (Haltet den Dieb!), wenn dir jemand die Tasche entreißt."
          },
          "examples": [
           {
@@ -4305,12 +4276,10 @@
       {
        "tiles": [
         "Au",
-        "secours",
-        "!",
+        "secours !",
         "Appelez",
         "les",
-        "pompiers",
-        "!"
+        "pompiers !"
        ],
        "reading": "",
        "translation": {
@@ -4366,8 +4335,7 @@
         "commissariat",
         "le",
         "plus",
-        "proche",
-        "?"
+        "proche ?"
        ],
        "reading": "",
        "translation": {
@@ -4487,8 +4455,8 @@
        "pages": [
         {
          "body": {
-          "en": "With a German or other EU SIM card you use your phone in France at home prices (roaming in the EU costs nothing extra), so most EU travellers need nothing new. A UK SIM is no longer covered by the EU roaming rules: check your plan before you go. From outside the EU, buy a French carte SIM or an eSIM with a forfait (plan) of données (data) from Orange, SFR, Bouygues Telecom or Free. In a shop you must show your passport: a SIM card is registered to a name in France.\n\nQuestion words help you here: Combien coûte ce forfait? (How much is this plan?) Comment ça marche? (How does it work?) Quand est-ce que la carte est active? Où est-ce que je peux recharger?",
-          "de": "Mit einer deutschen oder anderen EU-SIM-Karte telefonierst du in Frankreich zu Inlandspreisen (Roaming in der EU kostet nichts extra), die meisten EU-Reisenden brauchen also nichts Neues. Eine britische SIM-Karte fällt nicht mehr unter die EU-Roaming-Regeln: Prüf deinen Tarif vor der Reise. Von außerhalb der EU kaufst du eine französische carte SIM oder eine eSIM mit einem forfait (Tarif) mit données (Daten) bei Orange, SFR, Bouygues Telecom oder Free. Im Laden musst du deinen Pass zeigen: Eine SIM-Karte wird in Frankreich auf einen Namen registriert.\n\nFragewörter helfen hier: Combien coûte ce forfait? (Wie viel kostet dieser Tarif?) Comment ça marche? (Wie funktioniert das?) Quand est-ce que la carte est active? Où est-ce que je peux recharger?"
+          "en": "With a German or other EU SIM card you use your phone in France at home prices (roaming in the EU costs nothing extra), so most EU travellers need nothing new. A UK SIM is no longer covered by the EU roaming rules: check your plan before you go. From outside the EU, buy a French carte SIM or an eSIM with a forfait (plan) of données (data) from Orange, SFR, Bouygues Telecom or Free. In a shop you must show your passport: a SIM card is registered to a name in France.\n\nQuestion words help you here: Combien coûte ce forfait ? (How much is this plan?) Comment ça marche ? (How does it work?) Quand est-ce que la carte est active ? Où est-ce que je peux recharger ?",
+          "de": "Mit einer deutschen oder anderen EU-SIM-Karte telefonierst du in Frankreich zu Inlandspreisen (Roaming in der EU kostet nichts extra), die meisten EU-Reisenden brauchen also nichts Neues. Eine britische SIM-Karte fällt nicht mehr unter die EU-Roaming-Regeln: Prüf deinen Tarif vor der Reise. Von außerhalb der EU kaufst du eine französische carte SIM oder eine eSIM mit einem forfait (Tarif) mit données (Daten) bei Orange, SFR, Bouygues Telecom oder Free. Im Laden musst du deinen Pass zeigen: Eine SIM-Karte wird in Frankreich auf einen Namen registriert.\n\nFragewörter helfen hier: Combien coûte ce forfait ? (Wie viel kostet dieser Tarif?) Comment ça marche ? (Wie funktioniert das?) Quand est-ce que la carte est active ? Où est-ce que je peux recharger ?"
          },
          "examples": [
           {
@@ -4519,8 +4487,8 @@
         },
         {
          "body": {
-          "en": "Wi-Fi is pronounced wifi (wee-fee) and is free in most hotels, cafés and many stations. Ask: Vous avez le wifi? Quel est le mot de passe? (What is the password?) In a café the code is often on the receipt.\n\nCharging: Je peux recharger mon téléphone ici? Where is the socket (la prise)? French sockets fit the round two-pin plugs used in Germany and Austria, so you usually need no adaptateur; from the UK or Switzerland, bring one. Your battery is la batterie: Je n'ai presque plus de batterie (my battery is almost flat).",
-          "de": "WLAN heißt wifi (gesprochen wiefi) und ist in den meisten Hotels, Cafés und vielen Bahnhöfen gratis. Frag: Vous avez le wifi? Quel est le mot de passe? (Wie ist das Passwort?) Im Café steht der Code oft auf dem Kassenbon.\n\nAufladen: Je peux recharger mon téléphone ici? Wo ist die Steckdose (la prise)? Französische Steckdosen passen zu den runden zweipoligen Steckern aus Deutschland und Österreich, du brauchst also meist keinen adaptateur; aus Großbritannien oder der Schweiz bring einen mit. Der Akku ist la batterie: Je n'ai presque plus de batterie (Mein Akku ist fast leer)."
+          "en": "Wi-Fi is pronounced wifi (wee-fee) and is free in most hotels, cafés and many stations. Ask: Vous avez le wifi ? Quel est le mot de passe ? (What is the password?) In a café the code is often on the receipt.\n\nCharging: Je peux recharger mon téléphone ici ? Where is the socket (la prise) ? French sockets fit the round two-pin plugs used in Germany and Austria, so you usually need no adaptateur; from the UK or Switzerland, bring one. Your battery is la batterie: Je n'ai presque plus de batterie (my battery is almost flat).",
+          "de": "WLAN heißt wifi (gesprochen wiefi) und ist in den meisten Hotels, Cafés und vielen Bahnhöfen gratis. Frag: Vous avez le wifi ? Quel est le mot de passe ? (Wie ist das Passwort?) Im Café steht der Code oft auf dem Kassenbon.\n\nAufladen: Je peux recharger mon téléphone ici ? Wo ist die Steckdose (la prise) ? Französische Steckdosen passen zu den runden zweipoligen Steckern aus Deutschland und Österreich, du brauchst also meist keinen adaptateur; aus Großbritannien oder der Schweiz bring einen mit. Der Akku ist la batterie: Je n'ai presque plus de batterie (Mein Akku ist fast leer)."
          },
          "examples": [
           {
@@ -4622,8 +4590,8 @@
        "pages": [
         {
          "body": {
-          "en": "On the phone you start with Allô, bonjour, then say who you are: C'est Madame Weber, de la chambre 12. If you didn't understand, ask Vous pouvez répéter, s'il vous plaît? or Vous pouvez parler plus lentement? To spell your name, French letters help: W is double vé, Y is i grec.\n\nNumbers: French phone numbers have ten digits, read in pairs: 06 12 34 56 78 is zéro six, douze, trente-quatre, cinquante-six, soixante-dix-huit. Mobile numbers start with 06 or 07. From abroad you dial +33 and leave out the first 0.",
-          "de": "Am Telefon beginnst du mit Allô, bonjour und sagst dann, wer du bist: C'est Madame Weber, de la chambre 12. Hast du nichts verstanden, frag Vous pouvez répéter, s'il vous plaît? oder Vous pouvez parler plus lentement? Beim Buchstabieren helfen die französischen Buchstaben: W ist double vé, Y ist i grec.\n\nNummern: Französische Telefonnummern haben zehn Ziffern und werden paarweise gelesen: 06 12 34 56 78 ist zéro six, douze, trente-quatre, cinquante-six, soixante-dix-huit. Handynummern beginnen mit 06 oder 07. Aus dem Ausland wählst du +33 und lässt die erste 0 weg."
+          "en": "On the phone you start with Allô, bonjour, then say who you are: C'est Madame Weber, de la chambre 12. If you didn't understand, ask Vous pouvez répéter, s'il vous plaît ? or Vous pouvez parler plus lentement ? To spell your name, French letters help: W is double vé, Y is i grec.\n\nNumbers: French phone numbers have ten digits, read in pairs: 06 12 34 56 78 is zéro six, douze, trente-quatre, cinquante-six, soixante-dix-huit. Mobile numbers start with 06 or 07. From abroad you dial +33 and leave out the first 0.",
+          "de": "Am Telefon beginnst du mit Allô, bonjour und sagst dann, wer du bist: C'est Madame Weber, de la chambre 12. Hast du nichts verstanden, frag Vous pouvez répéter, s'il vous plaît ? oder Vous pouvez parler plus lentement ? Beim Buchstabieren helfen die französischen Buchstaben: W ist double vé, Y ist i grec.\n\nNummern: Französische Telefonnummern haben zehn Ziffern und werden paarweise gelesen: 06 12 34 56 78 ist zéro six, douze, trente-quatre, cinquante-six, soixante-dix-huit. Handynummern beginnen mit 06 oder 07. Aus dem Ausland wählst du +33 und lässt die erste 0 weg."
          },
          "examples": [
           {
@@ -4654,8 +4622,8 @@
         },
         {
          "body": {
-          "en": "If nobody answers, leave a short message: Bonjour, c'est Jonas Weber. Je vous appelle pour la réservation de demain. Vous pouvez me rappeler au 06…? Merci, au revoir.\n\nMany hotels and taxis also answer an SMS (un SMS, in speech un texto) or a message in an app. A taxi in Paris or at the airports: take one from the official rank (station de taxis), or order one in an app; from the Paris airports to the city taxis charge a fixed price.",
-          "de": "Geht niemand ran, hinterlass eine kurze Nachricht: Bonjour, c'est Jonas Weber. Je vous appelle pour la réservation de demain. Vous pouvez me rappeler au 06…? Merci, au revoir.\n\nViele Hotels und Taxis antworten auch auf eine SMS (un SMS, umgangssprachlich un texto) oder eine Nachricht in einer App. Ein Taxi in Paris oder an den Flughäfen: Nimm eins am offiziellen Taxistand (station de taxis) oder bestell eins per App; von den Pariser Flughäfen in die Stadt verlangen Taxis einen Festpreis."
+          "en": "If nobody answers, leave a short message: Bonjour, c'est Jonas Weber. Je vous appelle pour la réservation de demain. Vous pouvez me rappeler au 06… ? Merci, au revoir.\n\nMany hotels and taxis also answer an SMS (un SMS, in speech un texto) or a message in an app. A taxi in Paris or at the airports: take one from the official rank (station de taxis), or order one in an app; from the Paris airports to the city taxis charge a fixed price.",
+          "de": "Geht niemand ran, hinterlass eine kurze Nachricht: Bonjour, c'est Jonas Weber. Je vous appelle pour la réservation de demain. Vous pouvez me rappeler au 06… ? Merci, au revoir.\n\nViele Hotels und Taxis antworten auch auf eine SMS (un SMS, umgangssprachlich un texto) oder eine Nachricht in einer App. Ein Taxi in Paris oder an den Flughäfen: Nimm eins am offiziellen Taxistand (station de taxis) oder bestell eins per App; von den Pariser Flughäfen in die Stadt verlangen Taxis einen Festpreis."
          },
          "examples": [
           {
@@ -4737,8 +4705,7 @@
         "le",
         "mot",
         "de",
-        "passe",
-        "?"
+        "passe ?"
        ],
        "reading": "",
        "translation": {
@@ -4753,8 +4720,7 @@
         "recharger",
         "mon",
         "téléphone",
-        "ici",
-        "?"
+        "ici ?"
        ],
        "reading": "",
        "translation": {
@@ -4767,8 +4733,7 @@
         "Combien",
         "coûte",
         "ce",
-        "forfait",
-        "?"
+        "forfait ?"
        ],
        "reading": "",
        "translation": {
@@ -4798,8 +4763,7 @@
         "rappeler,",
         "s'il",
         "vous",
-        "plaît",
-        "?"
+        "plaît ?"
        ],
        "reading": "",
        "translation": {
@@ -4817,8 +4781,7 @@
         "acheter",
         "une",
         "carte",
-        "SIM",
-        "?"
+        "SIM ?"
        ],
        "reading": "",
        "translation": {
@@ -4937,8 +4900,8 @@
        "pages": [
         {
          "body": {
-          "en": "On the board and in announcements: retard (delay), Le train est en retard de vingt minutes, supprimé (cancelled, for a train), annulé (cancelled, for a flight or an event). French transport strikes (une grève) are announced a few days ahead in the news and in the apps: check before you travel. The SNCF often runs only some trains then. Announcements rarely say grève: they say en raison d'un mouvement social (because of industrial action).\n\nAsk: Le train de 14 h 10 est annulé? Il y a un autre train? Je peux prendre le suivant avec ce billet? (Can I take the next one with this ticket?)",
-          "de": "Auf der Anzeige und in Durchsagen: retard (Verspätung), Le train est en retard de vingt minutes, supprimé (gestrichen, bei einem Zug), annulé (abgesagt, bei einem Flug oder einer Veranstaltung). Streiks im französischen Verkehr (une grève) werden ein paar Tage vorher in den Nachrichten und den Apps angekündigt: Prüf das vor der Reise. Die SNCF fährt dann oft nur einen Teil der Züge. Durchsagen sagen selten grève, sondern en raison d'un mouvement social (wegen eines Streiks).\n\nFrag: Le train de 14 h 10 est annulé? Il y a un autre train? Je peux prendre le suivant avec ce billet? (Kann ich mit dieser Fahrkarte den nächsten nehmen?)"
+          "en": "On the board and in announcements: retard (delay), Le train est en retard de vingt minutes, supprimé (cancelled, for a train), annulé (cancelled, for a flight or an event). French transport strikes (une grève) are announced a few days ahead in the news and in the apps: check before you travel. The SNCF often runs only some trains then. Announcements rarely say grève: they say en raison d'un mouvement social (because of industrial action).\n\nAsk: Le train de 14 h 10 est annulé ? Il y a un autre train ? Je peux prendre le suivant avec ce billet ? (Can I take the next one with this ticket?)",
+          "de": "Auf der Anzeige und in Durchsagen: retard (Verspätung), Le train est en retard de vingt minutes, supprimé (gestrichen, bei einem Zug), annulé (abgesagt, bei einem Flug oder einer Veranstaltung). Streiks im französischen Verkehr (une grève) werden ein paar Tage vorher in den Nachrichten und den Apps angekündigt: Prüf das vor der Reise. Die SNCF fährt dann oft nur einen Teil der Züge. Durchsagen sagen selten grève, sondern en raison d'un mouvement social (wegen eines Streiks).\n\nFrag: Le train de 14 h 10 est annulé ? Il y a un autre train ? Je peux prendre le suivant avec ce billet ? (Kann ich mit dieser Fahrkarte den nächsten nehmen?)"
          },
          "examples": [
           {
@@ -5112,8 +5075,8 @@
         },
         {
          "body": {
-          "en": "In a shop: Je voudrais échanger ce pull, il est trop petit (I'd like to exchange this jumper, it's too small). Bring the ticket de caisse. Shops in France do not have to take back goods that are not faulty; many do anyway, often for a voucher (un avoir) rather than money.\n\nSomething broken: La machine est en panne (out of order), on a door or a lift you read Hors service. Ask Vous pouvez le remplacer? or Vous pouvez me rembourser? A written complaint is une réclamation; a supplément is an extra charge you may want to question.",
-          "de": "Im Geschäft: Je voudrais échanger ce pull, il est trop petit (Ich möchte diesen Pullover umtauschen, er ist zu klein). Bring den ticket de caisse mit. Geschäfte in Frankreich müssen Ware ohne Mangel nicht zurücknehmen; viele tun es trotzdem, oft gegen einen Gutschein (un avoir) statt Geld.\n\nEtwas ist kaputt: La machine est en panne (außer Betrieb), an einer Tür oder einem Aufzug liest du Hors service. Frag Vous pouvez le remplacer? oder Vous pouvez me rembourser? Eine schriftliche Beschwerde ist une réclamation; ein supplément ist ein Aufpreis, den du vielleicht hinterfragen willst."
+          "en": "In a shop: Je voudrais échanger ce pull, il est trop petit (I'd like to exchange this jumper, it's too small). Bring the ticket de caisse. Shops in France do not have to take back goods that are not faulty; many do anyway, often for a voucher (un avoir) rather than money.\n\nSomething broken: La machine est en panne (out of order), on a door or a lift you read Hors service. Ask Vous pouvez le remplacer? or Vous pouvez me rembourser ? A written complaint is une réclamation; a supplément is an extra charge you may want to question.",
+          "de": "Im Geschäft: Je voudrais échanger ce pull, il est trop petit (Ich möchte diesen Pullover umtauschen, er ist zu klein). Bring den ticket de caisse mit. Geschäfte in Frankreich müssen Ware ohne Mangel nicht zurücknehmen; viele tun es trotzdem, oft gegen einen Gutschein (un avoir) statt Geld.\n\nEtwas ist kaputt: La machine est en panne (außer Betrieb), an einer Tür oder einem Aufzug liest du Hors service. Frag Vous pouvez le remplacer? oder Vous pouvez me rembourser ? Eine schriftliche Beschwerde ist une réclamation; ein supplément ist ein Aufpreis, den du vielleicht hinterfragen willst."
          },
          "examples": [
           {
