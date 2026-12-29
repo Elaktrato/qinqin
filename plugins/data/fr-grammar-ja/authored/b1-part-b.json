@@ -185,7 +185,7 @@
 				"body": [
 					"se laver, se lever のように、行為が主語自身に返ってくる再帰的な代名動詞はもう知っていますね。主語が複数なら、同じ形で「お互いに〜する」を表せます：Ils se téléphonent tous les soirs（毎晩電話をかけ合う）、Nous nous voyons le samedi, Marc et Julie s'aiment。意味があいまいになりそうなときは l'un l'autre や mutuellement を添えます：Ils se regardent l'un l'autre。日本語の「〜合う」（助け合う、話し合う）にあたるものを、フランス語は代名詞だけで表すわけです。人を直接、または à を介して目的語にとる動詞の多くがこの使い方をします：s'aider, se comprendre, se quitter, se rencontrer, se téléphoner。",
 					"主語がものの場合、代名動詞は動作主を言わない受動のように働き、一般にそうされること、そうであることを表します：Ce mot ne se dit plus（もう言わない）、Ce vin se boit frais, Les billets se vendent en ligne, Ça ne se fait pas（それはしてはいけないことだ）。日本語なら「このワインは冷やして飲むものだ」「チケットはネットで売られている」のように言うところです。この受動的用法は説明書、規則、習慣の説明でとてもよく使われ、être＋過去分詞より自然なことが多いです（Ce vin est bu frais は不自然に聞こえます）。動詞はものの方に一致します：les billets se vendent であって、se vend ではありません。",
-					"複合過去では、代名動詞はすべて être をとります：Nous nous sommes rencontrés à Lyon。nous nous avons rencontrés とは言いません。過去分詞が se に一致するのは、se が直接目的補語のときだけです。se rencontrer, se voir, s'aimer は直接目的補語をとる動詞（rencontrer quelqu'un）なので、elles se sont rencontrées, ils se sont vus となります。一方 écrire, parler, téléphoner, dire は à＋人をとるので se は間接目的補語で、一致しません：Elles se sont écrit, Ils se sont parlé, Nous nous sommes téléphoné。受動的な意味の場合、日本語では受け身や「〜ものだ」で訳すとよいでしょう（ça ne se dit pas：そうは言わない）。"
+					"複合過去では、代名動詞はすべて être をとります：Nous nous sommes rencontrés à Lyon。nous nous avons rencontrés とは言いません。過去分詞が se に一致するのは、se が直接目的補語のときだけです。se rencontrer, se voir, s'aimer は直接目的補語をとる動詞（rencontrer quelqu'un）なので、elles se sont rencontrées, ils se sont vus となります。一方 écrire, parler, téléphoner, dire は à＋人をとるので se は間接目的補語で、一致しません：Elles se sont écrit, Ils se sont parlé, Nous nous sommes téléphoné。受動的な意味の場合、日本語では受け身や「〜ものだ」で訳すとよいでしょう（ça ne se dit pas：そうは言わないものだ）。"
 				],
 				"examples": [
 					{
@@ -2162,7 +2162,7 @@
 				"body": [
 					"会話では on がほとんどいつも nous の代わりに使われます：On va au cinéma ce soir ? On est allés au marché。動詞は三人称単数ですが（on va, on est）、形容詞や過去分詞はふつう実際の人に一致します（on est allés, on est contentes）。書き言葉では nous が期待されますが、くだけたメールなら on でもかまいません。否定の ne は話し言葉ではとてもよく落ちます：je sais pas, c'est pas grave, il y a pas de problème。さらに縮まって j'sais pas /ʃepa/ や y a pas になることもよくあります。これはスラングではなく普通のことですが、書き言葉や改まった話し言葉では ne が必要です：Je ne sais pas où il habite。",
 					"ça は cela（と ceci）の話し言葉の形です。話すときは Ça me paraît difficile、書くときは Cela me paraît difficile です。疑問文も同じように分かれます。日常の話し言葉では上昇調（Tu viens avec nous ?）か est-ce que（Est-ce que tu viens ?）を使い、倒置（Viens-tu ? Avez-vous réservé une table ?）は書き言葉的、または改まった感じに聞こえます。母音で終わる動詞の後に il, elle が来ると -t- が入ります：A-t-il compris ? Parle-t-elle anglais ? 話し言葉では強勢形の代名詞を on と組み合わせます：Nous, on préfère rester ici。",
-					"tu と vous は文法だけでなく、相手との関係の問題です。tu は家族、友人、子ども、またくだけた場での同年代の人に使います。vous は初対面の人、職場（tu で話そうと言われない限り）、年上の人、お店で使います。vous は常に複数形でもあります。日本語のタメ口と「です・ます」の使い分けと少し似ていますが、フランス語では相手を指す代名詞そのものが tu か vous かで変わり、動詞の活用もそれに合わせて変わります。また、どちらかに決めたら一貫させる必要があります。vous なら s'il vous plaît、tu なら s'il te plaît です。vous から tu への切り替えは、はっきり提案されることがよくあります：On se tutoie ?"
+					"tu と vous は文法だけでなく、相手との関係の問題です。tu は家族、友人、子ども、またくだけた場での同年代の人に使います。vous は初対面の人、職場（tu で話そうと言われない限り）、年上の人、お店で使います。複数の相手には、関係にかかわらず常に vous を使います。日本語のタメ口と「です・ます」の使い分けと少し似ていますが、フランス語では相手を指す代名詞そのものが tu か vous かで変わり、動詞の活用もそれに合わせて変わります。また、どちらかに決めたら一貫させる必要があります。vous なら s'il vous plaît、tu なら s'il te plaît です。vous から tu への切り替えは、はっきり提案されることがよくあります：On se tutoie ?"
 				],
 				"examples": [
 					{

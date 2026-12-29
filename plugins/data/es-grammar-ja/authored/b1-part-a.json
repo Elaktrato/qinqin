@@ -913,7 +913,7 @@
 					{
 						"id": "b1-relatives-extended-2",
 						"text": "El chico con el que sale mi hermana es médico.",
-						"translation": "姉が付き合っている男の子は医者だ。",
+						"translation": "姉が付き合っている人は医者だ。",
 						"focus": "con el que",
 						"distractors": [
 							"con la que",
@@ -1031,7 +1031,7 @@
 				"body": [
 					"スペイン語には現在形がもう一組あります。接続法と呼ばれ、特定の動詞や表現の後で使います。使い方は次の課から始めるので、まず形を覚えましょう。思っているより多くの形をもう知っています。usted に対する命令（hable, tenga, vaya）と否定命令（no hables, no comáis）は、すべて接続法現在です。規則は「反対の母音」です：-ar 動詞は -e（hable, hables, hable, hablemos, habléis, hablen）、-er 動詞と -ir 動詞は -a（coma, comas, coma, comamos, comáis, coman; viva, vivas, viva, vivamos, viváis, vivan）になります。",
 					"不規則動詞は、直説法現在の yo の形から -o を取り、語尾をつけます：tengo → tenga, hago → haga, digo → diga, salgo → salga, pongo → ponga, conozco → conozca, veo → vea. この規則に従わない六つの動詞は個別に覚える必要があります：ser → sea, ir → vaya, estar → esté, dar → dé, saber → sepa, haber → haya.",
-					"語幹母音が変わる動詞は、直説法現在と同じ形、つまり活用表にするとブーツ型になる単数の三つと3人称複数で変化します：quiera, quieras, quiera, queramos, queráis, quieran; pueda, podamos. -ir 動詞は nosotros と vosotros でも e → i、o → u と変わります：pedir → pida, pidamos, pidáis; dormir → duerma, durmamos, durmáis; sentir → sienta, sintamos, sintáis. つづりの変化は子音の発音を保つためのものです：buscar → busque, llegar → llegue, empezar → empiece, coger → coja.",
+					"語幹母音が変わる動詞は、直説法現在と同じ人称、つまり活用表にするとブーツ型になる単数の三つと3人称複数で語幹が変化します：quiera, quieras, quiera, queramos, queráis, quieran; pueda, podamos. -ir 動詞は nosotros と vosotros でも e → i、o → u と変わります：pedir → pida, pidamos, pidáis; dormir → duerma, durmamos, durmáis; sentir → sienta, sintamos, sintáis. つづりの変化は子音の発音を保つためのものです：buscar → busque, llegar → llegue, empezar → empiece, coger → coja.",
 					"日本語には接続法にあたる動詞の形がないので、つい直説法で済ませてしまいがちです。しかしスペイン語では、直説法と接続法の選び分けで文の意味が変わることがあります。まずは知っている命令形を通して形を練習しましょう。いつ使うかは次の課から見ていきます。"
 				],
 				"examples": [
@@ -1987,7 +1987,7 @@
 				"body": [
 					"cuando がまだ起きていないことを導くとき、動詞は接続法現在になり、主節は未来形、命令形、または未来の意味の現在形になります：Cuando tenga tiempo, te llamaré（時間ができたら電話するね）、Cuando llegues a casa, avísame. cuando の後に未来形は使いません。cuando tendré tiempo は誤りです。疑問詞の cuándo は別の語で、ふつうに未来形をとります：¿Cuándo vendrás?",
 					"cuando が習慣や過去のことを述べるときは、出来事はすでにわかっていることなので、動詞は直説法になります：Normalmente, cuando tengo tiempo, leo en el parque（習慣、現在）、Cuando llegué a Madrid, no conocía a nadie（過去）。その出来事はまだ未来のことか。それなら接続法。習慣か過去のことか。それなら直説法、と考えましょう。",
-					"hasta que（〜まで）、en cuanto（〜するとすぐに）、mientras（〜する間、〜するかぎり）も同じ規則に従います。después de que（〜した後で）は未来のことなら接続法をとり（después de que cenemos）、過去のことでも接続法とともによく使われます。これは後で見ます。Espera aquí hasta que vuelva tu padre, Te mandaré un mensaje en cuanto sepa algo, Mientras estéis en Madrid, podéis quedaros en mi piso. antes de que（〜する前に）は例外で、前に来ることはまだ事実ではないので、常に接続法をとります：Recoged la cocina antes de que lleguen los invitados.",
+					"hasta que（〜まで）、en cuanto（〜するとすぐに）、mientras（〜する間、〜するかぎり）も同じ規則に従います。después de que（〜した後で）は未来のことなら接続法をとり（después de que cenemos）、過去のことでも接続法とともによく使われます。これは後で見ます。Espera aquí hasta que vuelva tu padre, Te mandaré un mensaje en cuanto sepa algo, Mientras estéis en Madrid, podéis quedaros en mi piso. antes de que（〜する前に）は例外で、antes de que の後に述べる出来事はその時点ではまだ起きておらず、事実ではないので、常に接続法をとります：Recoged la cocina antes de que lleguen los invitados.",
 					"日本語の「時間があるとき」「時間ができたら」は、未来のことでも形が変わりません。そのため日本語話者はつい直説法現在で cuando tengo tiempo, te llamaré と言ってしまいます。未来形を使う cuando tendré tiempo も同じく誤りです。未来の出来事には cuando tenga tiempo と言いましょう。過去の文脈での接続法過去（dijo que me llamaría cuando llegara）は後の課で扱います。"
 				],
 				"examples": [

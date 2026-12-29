@@ -110,7 +110,7 @@
 					{
 						"id": "a2-direct-pronouns-6",
 						"text": "A Inês? Eu conheço-a da escola.",
-						"translation": "イネスですか。彼女とは学校からの知り合いです。",
+						"translation": "イネスですか。彼女は学校の知り合いです。",
 						"focus": "conheço-a",
 						"distractors": [
 							"conheço ela",
@@ -816,7 +816,7 @@
 				"body": [
 					"不完全過去（pretérito imperfeito）は、作り方がいちばん簡単な過去時制です。-ar 動詞は -ar を取って -ava をつけます：falava, falavas, falava, falávamos, falavam。-er 動詞と -ir 動詞は -er, -ir を取って -ia をつけます：comia, comias, comia, comíamos, comiam、partia, partias, partia, partíamos, partiam。nós の形にはアクセント記号がつきます：falávamos, comíamos。eu と ele の形は同じなので（eu falava, ele falava）、分かりにくいときは主語を加えます。ir はここでは規則的です：ia, ias, ia, íamos, iam。不規則なのは四つの動詞と、それをもとにした動詞（manter → mantinha）だけです：ser（era, eras, era, éramos, eram）、ter（tinha, tinhas, tinha, tínhamos, tinham）、pôr（punha, punhas, punha, púnhamos, punham）、vir（vinha, vinhas, vinha, vínhamos, vinham）。",
 					"不完全過去は、何が起きたかを語るよりも、過去を描写するために使います。まず習慣です：Quando era pequena, ia à praia todos os dias（小さいころは毎日海に行っていました。男性なら pequeno）。人、場所、天気の描写にも使います：A casa era grande（家は大きかった）、Estava frio（寒かった）。年齢や時刻も表します：Tinha dez anos（私は10歳でした）、Eram cinco horas（5時でした）。そして estar a + 不定詞で、進行中だったことを表します：Estava a ler（本を読んでいました）。日本語の「よく〜したものだ」や、進行中や習慣の意味の「〜していた」は、たいてい不完全過去になります。ブラジル（およびポルトガル南部やアソーレス諸島の一部の方言）では estava lendo と言いますが、標準的なヨーロッパポルトガル語では estava a ler を使います。",
-					"時刻を言うときは、現在形と同じく ser が時間の数に一致します。Eram cinco horas（5時でした）は5時間なので複数形です。単数形になるのは uma（1）、meio-dia、meia-noite をもとにした時刻だけです：Era uma hora, Era uma e meia, Era meio-dia, Era meia-noite。ですから Eram cinco horas quando o Rui chegou で era を使うのは誤りです。二つの過去時制がどう役割を分けているかにも注目してください。時刻は背景なので不完全過去（eram）、起きたことは完全過去（chegou）です。"
+					"時刻を言うときは、現在形と同じく ser が時刻の数に一致します。Eram cinco horas（5時でした）は horas が複数なので複数形です。単数形になるのは uma（1）、meio-dia、meia-noite をもとにした時刻だけです：Era uma hora, Era uma e meia, Era meio-dia, Era meia-noite。ですから Eram cinco horas quando o Rui chegou で era を使うのは誤りです。二つの過去時制がどう役割を分けているかにも注目してください。時刻は背景なので不完全過去（eram）、起きたことは完全過去（chegou）です。"
 				],
 				"examples": [
 					{
@@ -1623,7 +1623,7 @@
 				],
 				"body": [
 					"ポルトガルのカフェや店では、Quero（〜が欲しい）より Queria（〜をお願いしたいのですが）と言うのがふつうです。queria は querer の不完全過去ですが、ここでは過去のことを言っているのではなく、頼み方をやわらかくしています。日本語でも「〜をお願いしたいのですが」「〜していただけますか」と言い方を和らげますが、ポルトガル語ではそれを動詞の時制で表すわけです。poder と gostar も同じです：Podia ajudar-me?（手伝っていただけますか）、Gostava de reservar uma mesa（テーブルを予約したいのですが）。eu でも o senhor, a senhora, você でも形は同じです：queria, podia, gostava。tu には -s をつけます：Podias abrir a porta?（ドアを開けてくれる？）。Quero は間違いではありませんが、頼みごとではぶっきらぼうに聞こえることがあります。",
-					"queria の後には名詞か不定詞が来ます：Queria um galão（galão は背の高いグラスで出すミルクたっぷりのコーヒー）、Queria pagar。podia の後には不定詞が来ます。gostava de の後にも不定詞が来ます（Gostava de reservar uma mesa）。物を頼むには Queria を使い、二人以上の分を注文するときは Queríamos を使います：Queríamos uma mesa perto da janela, se faz favor。por favor や se faz favor（どちらも「お願いします」）を加えます。ふつうは最後に言いますが、最初に言うこともあります：Por favor, queria a conta。poder の直説法現在も丁寧で、とてもよく使われます：Pode ajudar-me?。カフェでは、ser の不完全過去 era を使った Era um galão, se faz favor もよく耳にします。店員を呼んだり、カウンターで人の注意を引いたりするときは Faz favor! と言います。知らない人に話しかけるときは Desculpe（すみません）で始めます：Desculpe, sabe onde é a farmácia?。過去未来（gostaria, poderia）も耳にします。正しく丁寧な形ですが、ポルトガルでは改まった感じや書き言葉の感じがし、ブラジルではずっとよく使われます。日常のヨーロッパポルトガル語では、queria, podia, gostava を使うのがふつうです。",
+					"queria の後には名詞か不定詞が来ます：Queria um galão（galão は背の高いグラスで出すミルクたっぷりのコーヒー）、Queria pagar。podia の後には不定詞が来ます。gostava de の後にも不定詞が来ます（Gostava de reservar uma mesa）。物を頼むには Queria を使い、二人以上の分を注文するときは Queríamos を使います：Queríamos uma mesa perto da janela, se faz favor。por favor や se faz favor（どちらも「お願いします」）を加えます。ふつうは最後に言いますが、最初に言うこともあります：Por favor, queria a conta。poder の直説法現在も丁寧で、とてもよく使われます：Pode ajudar-me?　カフェでは、ser の不完全過去 era を使った Era um galão, se faz favor もよく耳にします。店員を呼んだり、カウンターで人の注意を引いたりするときは Faz favor! と言います。知らない人に話しかけるときは Desculpe（すみません）で始めます：Desculpe, sabe onde é a farmácia?　過去未来（gostaria, poderia）も耳にします。正しく丁寧な形ですが、ポルトガルでは改まった感じや書き言葉の感じがし、ブラジルではずっとよく使われます。日常のヨーロッパポルトガル語では、queria, podia, gostava を使うのがふつうです。",
 					"これらは本物の不完全過去の形なので、ふつうの過去の意味になることもあります。Quando era pequena, a Rita queria ser médica は「小さいころ、リタは医者になりたかった」という意味です。ここでの queria は、過去のある期間にだれかが望んでいたことを表し、丁寧な依頼ではありません。gostava も同じです：Quando era pequeno, o Rui gostava de futebol は「小さいころ、ルイはサッカーが好きだった」です。どちらの意味かは文脈で分かります。quando era pequena や ontem のような過去の時の表現があれば過去の意味です。目の前の相手への頼みごとで、よく por favor を伴うものは丁寧な用法です。"
 				],
 				"examples": [
@@ -1904,7 +1904,7 @@
 				"id": "a2-imperative-tu",
 				"level": "a2",
 				"title": "tu への命令：fala, come, abre",
-				"summary": "tu で話す相手に何かをするように言うときは、直説法現在の ele の形を使い、代名詞はハイフンで後ろにつけます：Fala!, Abre!, Senta-te!。否定の命令は別の形を使い、代名詞を前に置きます：Não fales, Não te sentes。",
+				"summary": "tu で話す相手に何かをするように言うときは、直説法現在の ele の形を使い、代名詞はハイフンで後ろにつけます：Fala!, Abre!, Senta-te!　否定の命令は別の形を使い、代名詞を前に置きます：Não fales, Não te sentes。",
 				"pattern": [
 					"fala, come, abre = 直説法現在の ele の形",
 					"faz, diz, traz, vai, vem, tem, põe, dá, vê。ただし ser → sê",
@@ -2070,7 +2070,7 @@
 				],
 				"body": [
 					"o senhor, a senhora, você で話す相手や、vocês で話す複数の相手に対しては、命令に独自の形があります。一人には fale, coma, abra、複数には falem, comam, abram です。こつは母音の入れ替えです。-ar 動詞は e を、-er 動詞と -ir 動詞は a を取ります。ほとんどの形は直説法現在の eu の形から作ります：falo → fale, faço → faça, digo → diga, trago → traga, venho → venha, tenho → tenha, ponho → ponha, vejo → veja。音を保つためにつづりが変わる動詞もあります：ficar → fique, pagar → pague, chegar → chegue, começar → comece。いくつかはそのまま覚えるしかありません：ir → vá（vão）、ser → seja、estar → esteja、dar → dê（deem）。これらは後で学ぶ接続法の形ですが、ここでは命令法として働いています。",
-					"店や病院で、道案内や説明書などで使います。ポルトガルでは vocês は友人にも知らない人にも使う、ふつうの複数の「あなたたち」です：Meninos, abram os livros。店や役所などの改まった場面では、同じ動詞の形で os senhores や as senhoras も耳にします：Os senhores façam favor de entrar。一人の相手には、ポルトガルではふつう você を省いて動詞の形だけを使うか、o senhor や a senhora と言います。知らない人に você と言うと失礼に聞こえることがあります。日本語で目上の人に「あなた」と言うのを避けるのと少し似ています。代名詞は動詞の後ろにハイフンでつけます：Sente-se（お座りください）、Diga-me（教えてください）。não の後では動詞の前に置きます：Não se preocupe（ご心配なく）、Não me diga!（まさか！）。tu の場合と違い、não があっても動詞の形は変わりません：Fale! と Não fale!。Faça favor はどこでも耳にします。「どうぞ（お先に）」「はい、どうぞ」という意味で、Faça favor de entrar は「どうぞお入りください」です。Faça favor は、ウェイターや店員が客によく言う言葉です。店員を呼ぶときや、頼みごとに添えて「お願いします」の意味で言う Faz favor や Se faz favor と混同しないでください。こちらの faz は você に対する直説法現在で（se faz favor は直訳すると「もしご好意をいただけるなら」）、tu への命令ではないので、だれに対しても使える決まった丁寧な表現です。カウンターや電話に出たときの Diga!（はい、ご用件は？）もよく耳にします。",
+					"店や病院で、道案内や説明書などで使います。ポルトガルでは vocês は友人にも知らない人にも使う、ふつうの複数の「あなたたち」です：Meninos, abram os livros。店や役所などの改まった場面では、同じ動詞の形で os senhores や as senhoras も耳にします：Os senhores façam favor de entrar。一人の相手には、ポルトガルではふつう você を省いて動詞の形だけを使うか、o senhor や a senhora と言います。知らない人に você と言うと失礼に聞こえることがあります。日本語で目上の人に「あなた」と言うのを避けるのと少し似ています。代名詞は動詞の後ろにハイフンでつけます：Sente-se（お座りください）、Diga-me（教えてください）。não の後では動詞の前に置きます：Não se preocupe（ご心配なく）、Não me diga!（まさか！）。tu の場合と違い、não があっても動詞の形は変わりません：Fale! と Não fale!　Faça favor はどこでも耳にします。「どうぞ（お先に）」「はい、どうぞ」という意味で、Faça favor de entrar は「どうぞお入りください」です。Faça favor は、ウェイターや店員が客によく言う言葉です。店員を呼ぶときや、頼みごとに添えて「お願いします」の意味で言う Faz favor や Se faz favor と混同しないでください。こちらの faz は você に対する直説法現在で（se faz favor は直訳すると「もしご好意をいただけるなら」）、tu への命令ではないので、だれに対しても使える決まった丁寧な表現です。カウンターや電話に出たときの Diga!（はい、ご用件は？）もよく耳にします。",
 					"不定詞の母音をそのまま残してしまう間違いがよくあります。Fala mais devagar は友だちには問題ありませんが、知らない人への命令なら fale が必要です。（命令ではなく頼むなら poder を使います：Pode falar mais devagar, por favor?）Desculpe 自体がこの形なので、二つの形がそろいます：Desculpe, fale mais devagar, por favor。同じように、丁寧な「お座りください」は Sente-se で、Senta-se ではありません。Senta-se は直説法現在で、「彼／彼女は座る」、または平叙文として言う「あなたは座る」の意味であり、命令ではありません。注意：sente-se は sentir-se（〜と感じる）の直説法現在でもあります：Ele sente-se cansado（彼は疲れを感じています）。どちらの意味かは文脈で分かります。覚えておきましょう。-ar 動詞は e、-er 動詞と -ir 動詞は a です。"
 				],
 				"examples": [

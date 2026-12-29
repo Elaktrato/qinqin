@@ -291,7 +291,7 @@
 				"id": "b1-relatives-2",
 				"level": "b1",
 				"title": "関係詞：o qual, a qual, cujo",
-				"summary": "a, de, em, com 以外の前置詞（para, por, sem, sobre）のあとでは、物にはふつう o qual, a qual, os quais, as quais を、人にはふつう quem を使います。cujo（その〜が…する）は所有される物に一致します。場所には em que か onde を使います。",
+				"summary": "a, de, em, com 以外の前置詞（para, por, sem, sobre）のあとでは、物にはふつう o qual, a qual, os quais, as quais を使います。前置詞のあとの人にはふつう quem を使います。cujo（その〜が…する）は所有される物に一致します。場所には em que か onde を使います。",
 				"pattern": [
 					"前置詞 + o qual, a qual, os quais, as quais：a empresa para a qual trabalho",
 					"cujo, cuja, cujos, cujas + 所有される名詞：o senhor cuja filha conheço",
@@ -694,7 +694,7 @@
 					"vir a + 不定詞（やがて〜する）：Veio a ser médica. / chegar a + 不定詞（〜までする）：Cheguei a pensar nisso."
 				],
 				"body": [
-					"これらの言い方は estar a とまったく同じ作り方で、最初の動詞を活用させ、a と不定詞を続けます。andar a は、ここ数日や数週間に続いていること、しばしばときどき繰り返していることを表します：Ando a estudar alemão（最近ドイツ語を勉強している）、A Rita anda a dormir mal（リタは最近よく眠れていない）。ここでの andar は「歩く」とは関係ありません。ultimamente や nos últimos tempos（最近）とよく合います。疑問文では軽い非難に聞こえることがあります：Andas a fumar outra vez?（またたばこを吸ってるの？）ficar a + 不定詞は、ほかの人が帰ったあとや何かが終わったあとに、残って何かをし続けたことを表します：Ficámos a conversar até tarde（遅くまで残っておしゃべりした）。何かのために残る、という意味にもなります：Ficas a jantar?（夕食を食べていく？）とてもよく使う決まった言い方 ficar a saber（知る、わかる）にも注意しましょう：Fiquei a saber que ela vai casar（彼女が結婚すると知った）。",
+					"これらの言い方は estar a とまったく同じ作り方で、最初の動詞を活用させ、a と不定詞を続けます。andar a は、ここ数日や数週間に続いていること、しばしばときどき繰り返していることを表します：Ando a estudar alemão（最近ドイツ語を勉強している）、A Rita anda a dormir mal（リタは最近よく眠れていない）。ここでの andar は「歩く」とは関係ありません。ultimamente や nos últimos tempos（最近）とよく合います。疑問文では軽い非難に聞こえることがあります：Andas a fumar outra vez?（またたばこを吸ってるの？）ficar a + 不定詞は、残って何かをし続けたことを表します。ほかの人が帰ったあとや何かが終わったあとのことが多いです：Ficámos a conversar até tarde（遅くまで残っておしゃべりした）。何かのために残る、という意味にもなります：Ficas a jantar?（夕食を食べていく？）とてもよく使う決まった言い方 ficar a saber（知る、わかる）にも注意しましょう：Fiquei a saber que ela vai casar（彼女が結婚すると知った）。",
 					"pôr-se a は、何かをし始める、取りかかることを表し、急に、または何かへの反応としてということがとても多いです：O bebé pôs-se a chorar（赤ちゃんが急に泣き出した）。ふつうの平叙文では、代名詞は動詞のあとにハイフンでつなぎます：pus-me, pôs-se, pusemo-nos（nos の前で -mos の -s が落ちます）。ヨーロッパポルトガル語ではいつものとおり、não, nunca, já, também, só, ainda などのあと、todos, ninguém, alguém のような主語のあと、quando, que, se, porque などで始まる節の中では、代名詞が動詞の前に来ます：Não se pôs a chorar. Nunca me pus a pensar nisso. Todos se puseram a rir. Quando se pôs a rir, todos olharam para ela. 一方、a Sofia や ela のようなふつうの主語のあと、e や mas のあと、quando の節に続く主節では、代名詞は動詞のあとのままです：A Sofia pôs-se a rir（A Sofia se pôs a rir はブラジルの語順です）。Olhou para mim e pôs-se a rir. Quando chegou a casa, pôs-se a cozinhar.",
 					"vir a + 不定詞は、のちに何かをするに至ることを表します。少し硬い言い方で、物語るときによく使います：Ela veio a ser médica（彼女はのちに医者になった）。これから起こりうることにもとてもよく使います：Isso ainda pode vir a acontecer（それはいつか起こるかもしれない）。日常の「結局〜することになる」には acabar por を使います：Acabei por ficar em casa（結局家にいることになった）。chegar a は、実際に何かをするところまで行くことを表します：Cheguei a pensar em mudar de casa（引っ越そうかとまで考えた）。não や nunca と一緒だと、実際にはそこまでしなかったという意味になります：Não cheguei a ver o jogo（結局試合は見られなかった）、Nunca cheguei a ver esse filme（その映画はとうとう見ずじまいだった）。",
 					"注意点が二つあります。一つ目に、andar a は estar a とは違います。estar a は今この瞬間やこの期間に起きていることを表し、andar a は、今まさに最中にある一回の動作ではなく、繰り返されることや一定の期間に広がることを強調します。日本語ではどちらも「〜している」になるので、区別が必要です。Estou a estudar alemão も Ando a estudar alemão も正しい文です（後者は「最近」を強調します）が、今すぐ何かができない理由を説明するときは Estou a conduzir と言い、Ando a conduzir とは言いません。二つ目に、標準的なヨーロッパポルトガル語では、andar a と ficar a は（estar a と同じく）a + 不定詞をとります。ブラジルや、ポルトガル南部の一部とアソーレス諸島の地方の話し言葉では、代わりに現在分詞（ando estudando, ficamos conversando）を聞きますが、ここで学ぶ規範ではありません。vir a, chegar a, pôr-se a はどこでも a + 不定詞をとります。"

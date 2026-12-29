@@ -1306,7 +1306,7 @@
 				"pattern": [
 					"名詞 + que + 動詞：o livro que li, a senhora que trabalha aqui",
 					"前置詞 + quem（人）：a pessoa com quem falei · 場所 + onde：a cidade onde nasci",
-					"o que =「〜こと、〜もの」：Não sei o que queres. · Chegou tarde, o que é normal."
+					"o que =「〜こと、〜もの」／前の文全体を受ける：Não sei o que queres. · Chegou tarde, o que é normal."
 				],
 				"body": [
 					"関係詞は、同じ人やものについての二つの内容をつなぎます。いちばんよく使うのは que で、人にもものにも、性や数に関係なく使えます：o homem que mora aqui（ここに住んでいる男性）、a casa que comprámos（私たちが買った家）、os livros que li（私が読んだ本）。日本語では「ここに住んでいる」のような説明が名詞の前に来ますが、ポルトガル語では名詞が先に来て、そのあとに que と説明が続きます。que は主語にも（o homem que mora aqui）目的語にも（o livro que li）なれます。人であっても、名詞のすぐあとには quem ではなく que を使います：o homem que mora aqui が正しく、o homem quem mora aqui とは言いません。名詞のあとの quem は前置詞のあとにだけ来ます（次の段落を参照）。ポルトガル語では que を省略することはありません。「君がくれた本」はいつも o livro que me deste です。また、代名詞の位置の課で見たように、que があると目的格代名詞が動詞の前に移ることにも注意しましょう：que me deste、que te disse。",
@@ -1620,7 +1620,7 @@
 					{
 						"id": "a2-ficar-4",
 						"text": "Obrigado, pode ficar com o troco.",
-						"translation": "ありがとうございます。おつりは取っておいてください。",
+						"translation": "ありがとうございます。おつりは取っておいていただいてかまいません。",
 						"focus": "com",
 						"distractors": [
 							"para",

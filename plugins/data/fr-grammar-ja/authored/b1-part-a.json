@@ -2144,7 +2144,7 @@
 					{
 						"id": "b1-reported-questions-6",
 						"text": "Ils se demandent s'il va pleuvoir demain.",
-						"translation": "彼らは、明日雨が降るだろうかと気にしている。",
+						"translation": "彼らは、明日は雨が降るのだろうかと思っている。",
 						"focus": "s'il",
 						"distractors": [
 							"si il",

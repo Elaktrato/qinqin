@@ -758,7 +758,7 @@
 				"id": "b1-subjunctive-present-forms",
 				"level": "b1",
 				"title": "Congiuntivo presente（接続法現在）：活用形",
-				"summary": "接続法現在は母音を入れ替えて作ります。-are 動詞は -i（parli）、-ere 動詞と -ire 動詞は -a（prenda, parta, finisca）。不規則動詞は直説法現在の io の形から作ります：faccio, faccia; vengo, venga。",
+				"summary": "接続法現在は母音を入れ替えて作ります。-are 動詞は -i（parli）、-ere 動詞と -ire 動詞は -a（prenda, parta, finisca）になります。不規則動詞は直説法現在の io の形から作ります：faccio, faccia; vengo, venga。",
 				"pattern": [
 					"parlare：parli, parli, parli, parliamo, parliate, parlino",
 					"prendere：prenda, prenda, prenda, prendiamo, prendiate, prendano / finire：finisca, finiscano",
@@ -1945,7 +1945,7 @@
 					{
 						"id": "b1-relative-extended-4",
 						"text": "La sorella di Marco, la quale vive a Londra, viene a trovarci a Natale.",
-						"translation": "マルコの姉は、ロンドンに住んでいるのだが、クリスマスに私たちに会いに来る。",
+						"translation": "ロンドンに住んでいるマルコの姉が、クリスマスに私たちに会いに来る。",
 						"focus": "la quale",
 						"distractors": [
 							"le quali",
