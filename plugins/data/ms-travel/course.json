@@ -24,6 +24,7 @@
  "grammarLanguages": {
   "ms-grammar": {
    "de": "ms-grammar-de",
+   "es": "ms-grammar-es",
    "hr": "ms-grammar-hr",
    "zh": "ms-grammar-zh"
   }
