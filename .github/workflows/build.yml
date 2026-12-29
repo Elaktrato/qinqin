@@ -228,7 +228,7 @@ jobs:
     runs-on: ubuntu-latest
     # The unsharded suite took 23 to 30 minutes by 2026-12-09 (446 tests), so its limit was 45 minutes. A shard runs a
     # quarter of it plus the two builds. The limit only stops a hung run; it checks nothing.
-    timeout-minutes: 30
+    timeout-minutes: 45
     permissions:
       contents: read
     strategy:
