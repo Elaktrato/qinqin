@@ -43,3 +43,10 @@ speech uses it, and regional forms (meno quarto, ha cominciato for a film) stay 
 them as regional.
 
 The review logs are kept with the project's working files, not in the repository.
+
+
+## Version 1.1
+
+The explanations no longer compare Italian with German (German sounds, "both groups" of English and German speakers):
+the pack is explained in English, so a learner may not know German. Where a comparison helps, it uses an English sound
+or English grammar instead. The German-explained twin (it-grammar-de) keeps its German comparisons.
