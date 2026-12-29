@@ -76,6 +76,18 @@
       }
     },
     {
+      "name": "two names of different interface languages are a word and its meaning, not a header",
+      "input": "слово;Wort\nсобака;Hund\n",
+      "expect": {
+        "html": false,
+        "fields": ["Field 1", "Field 2"],
+        "notes": [
+          { "fields": ["слово", "Wort"], "deck": "", "tags": [], "guid": "" },
+          { "fields": ["собака", "Hund"], "deck": "", "tags": [], "guid": "" }
+        ]
+      }
+    },
+    {
       "name": "a language name as a first note's meaning stays a note",
       "input": "德语\tGerman\n法语\tFrench\n",
       "expect": {

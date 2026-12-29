@@ -30,22 +30,47 @@ var separators = map[string]rune{"tab": '\t', "comma": ',', "semicolon": ';', "s
 // names, is enough.
 var headerNames = []string{"meaning", "meanings", "back", "english", "definition", "translation", "tags", "deck", "decks", "guid"}
 
-// localNames are names in the other interface languages: meaning words and
-// language names, and the written and reading names text.go added for them.
-// Many are everyday words a deck may start with ("Wort", "Deutsch",
-// "makna"), so they make a header only when every cell of the first row is a
-// known name and there are at least two cells.
-var localNames = []string{
-	"rückseite", "bedeutung", "übersetzung", "značenje", "prijevod", "significado", "traducción", "sens", "signification",
-	"traduction", "significato", "traduzione", "tradução", "значение", "перевод", "뜻", "의미", "reikšmė", "vertimas",
-	"makna", "maksud", "terjemahan", "englisch", "german", "deutsch", "croatian", "kroatisch", "hrvatski", "spanish",
-	"spanisch", "español", "french", "französisch", "français", "italian", "italienisch", "italiano", "portuguese",
-	"portugiesisch", "português", "russian", "russisch", "русский", "korean", "koreanisch", "한국어", "lithuanian",
-	"litauisch", "lietuvių", "malay", "malaiisch", "melayu",
-	"vorderseite", "wort", "begriff", "vokabel", "riječ", "palabra", "mot", "parola", "palavra", "слово", "단어", "žodis",
-	"perkataan",
-	"aussprache", "izgovor", "pronunciación", "prononciation", "pronuncia", "pronúncia", "произношение", "발음", "tarimas",
-	"sebutan", "ipa",
+// localNames are names in the other interface languages, by language:
+// meaning words, language names and the written and reading names text.go
+// added for them ("" for a name of every language). Many are everyday words
+// a deck may start with ("Wort", "Deutsch", "makna") or pair as a note
+// ("слово;Wort", "Deutsch;German"), so they make a header only when the
+// first row has two non-empty cells or more, each a name of one same language.
+var localNames = map[string][]string{
+	"de": {"vorderseite", "rückseite", "wort", "begriff", "vokabel", "bedeutung", "übersetzung", "aussprache", "deutsch",
+		"englisch", "kroatisch", "spanisch", "französisch", "italienisch", "portugiesisch", "russisch", "koreanisch",
+		"litauisch", "malaiisch"},
+	"en": {"german", "croatian", "spanish", "french", "italian", "portuguese", "russian", "korean", "lithuanian", "malay"},
+	"hr": {"riječ", "značenje", "prijevod", "izgovor", "hrvatski"},
+	"es": {"palabra", "significado", "traducción", "pronunciación", "español"},
+	"fr": {"mot", "sens", "signification", "traduction", "prononciation", "français"},
+	"it": {"parola", "significato", "traduzione", "pronuncia", "italiano"},
+	"pt": {"palavra", "significado", "tradução", "pronúncia", "português"},
+	"ru": {"слово", "значение", "перевод", "произношение", "русский"},
+	"ko": {"단어", "뜻", "의미", "발음", "한국어"},
+	"lt": {"žodis", "reikšmė", "vertimas", "tarimas", "lietuvių"},
+	"ms": {"perkataan", "makna", "maksud", "terjemahan", "sebutan", "melayu"},
+	"":   {"ipa"},
+}
+
+// localLanguages are the languages of a local name (nil: not one; every
+// language for a name of every language).
+func localLanguages(k string) map[string]bool {
+	var out map[string]bool
+	for code, names := range localNames {
+		if slices.Contains(names, k) {
+			if out == nil {
+				out = map[string]bool{}
+			}
+			if code == "" {
+				for c := range localNames {
+					out[c] = true
+				}
+			}
+			out[code] = true
+		}
+	}
+	return out
 }
 
 // ReadText reads a text file (csv.json): Anki's "Notes in Plain Text"
@@ -273,21 +298,32 @@ func (h *textHeader) read(line string) {
 }
 
 func isHeaderRow(rec []string) bool {
-	known, cells := 0, 0
+	var common map[string]bool
+	cells, unknown := 0, false
 	for _, c := range rec {
 		k := fieldKey(c)
 		if k == "" {
 			continue
 		}
 		cells++
-		named := slices.Contains(writtenNames, k) || slices.Contains(readingNames, k) || slices.Contains(headerNames, k) ||
-			k == "card_id"
-		if named && !slices.Contains(localNames, k) {
-			return true
+		langs := localLanguages(k)
+		if langs == nil {
+			if slices.Contains(writtenNames, k) || slices.Contains(readingNames, k) || slices.Contains(headerNames, k) ||
+				k == "card_id" {
+				return true
+			}
+			unknown = true
+			continue
 		}
-		if named || slices.Contains(localNames, k) {
-			known++
+		if common == nil {
+			common = langs
+			continue
+		}
+		for l := range common {
+			if !langs[l] {
+				delete(common, l)
+			}
 		}
 	}
-	return cells >= 2 && known == cells
+	return cells >= 2 && !unknown && len(common) > 0
 }

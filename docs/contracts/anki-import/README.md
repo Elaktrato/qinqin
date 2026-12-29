@@ -77,8 +77,8 @@ a written form.
   `,`, else `,`. Without `columns`, a first row that names a known field (a written or reading name, `meaning`,
   `back`, `english`, `definition`, `translation`, `tags`, `deck`, `decks`, `guid`, `card_id`) is the header; a name in
   another interface language (a written, reading or meaning word or a language name: `Wort`, `Bedeutung`, `Deutsch`;
-  `localNames` in `csvread.go`) makes it the header only when there are two cells or more and every one is a known
-  name, and its
+  `localNames` in `csvread.go`) makes it the header only when it has two non-empty cells or more and each is a name of one
+  same language (`Wort;Bedeutung`, `Deutsch;Kroatisch`; `слово;Wort` is a note), and its
   `deck`/`decks`, `tags` and `guid` columns are read as such (`decks`: the first name before `;`). Blank rows are
   skipped, short rows padded, invalid UTF-8 replaced. A text file's fields are HTML only with `#html:true`; it has
   one note type `csv`, every row one new card and no review history.
