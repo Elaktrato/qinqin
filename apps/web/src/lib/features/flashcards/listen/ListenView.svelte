@@ -260,7 +260,7 @@
 			<p class="hint" data-testid="listen-new-note">{t('flashcards.listen.newNote', { count: planned.fresh })}</p>
 		{/if}
 		<p class="hint">{t('flashcards.listen.screenNote')}</p>
-		<Button onclick={start} disabled={planned.list.length === 0} data-testid="listen-start">
+		<Button variant="primary" wide onclick={start} disabled={planned.list.length === 0} data-testid="listen-start">
 			{t('flashcards.listen.start', { count: planned.count })}
 		</Button>
 	{:else if runner.status === 'done'}

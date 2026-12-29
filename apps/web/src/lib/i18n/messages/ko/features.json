@@ -20,5 +20,7 @@
 	"features.stats.switchedOff": "통계가 꺼져 있어요",
 	"features.stats.title": "통계",
 	"features.switchedOff.loadFailed": "설정을 불러올 수 없어요. 페이지를 새로고침해서 다시 시도해 주세요.",
-	"features.switchedOff.text": "이 기능은 꺼져 있어요. <link>‘설정 → 기능’</link>에서 다시 켤 수 있어요."
+	"features.switchedOff.text": "이 기능은 꺼져 있어요. <link>‘설정 → 기능’</link>에서 다시 켤 수 있어요.",
+	"features.switchedOff.turnOn": "설정에서 켜기",
+	"features.switchedOff.why": "아무것도 삭제되지 않았어요. 언제든 다시 켤 수 있어요."
 }

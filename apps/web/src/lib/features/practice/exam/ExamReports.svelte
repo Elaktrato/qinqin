@@ -39,7 +39,7 @@
 	const first = $derived(both[both.length - 1]?.s.total ?? null);
 </script>
 
-<div class="page-body">
+<div class="exam-page">
 	<PageHead
 		title={t('practice.exam.reports.title')}
 		back={practiceHref({ view: 'exam' })}

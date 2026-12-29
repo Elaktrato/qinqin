@@ -262,8 +262,6 @@
 	"study.notebook.tab.all": "Alle · {count}",
 	"study.notebook.tabs": "Art des Fehlers",
 	"study.notebook.title": "Fehlerheft",
-	"study.notebook.wrong.again": "Mit „Nochmal“ bewertet",
-	"study.notebook.wrong.drill": "Falsch beantwortet",
 	"study.notebook.wrong.notPassed": "Nicht bestanden: {score} von {total} richtig",
 	"study.notebook.wrong.score": "{score} von {total} richtig",
 	"study.offline.companion": "Zusatzkarten kommen zurück, sobald du online bist.",

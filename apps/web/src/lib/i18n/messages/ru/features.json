@@ -20,5 +20,7 @@
 	"features.stats.switchedOff": "Статистика выключена",
 	"features.stats.title": "Статистика",
 	"features.switchedOff.loadFailed": "Не удалось загрузить ваши настройки. Перезагрузите страницу, чтобы попробовать ещё раз.",
-	"features.switchedOff.text": "Для вас это выключено. Снова включить можно в разделе <link>«Настройки → Функции»</link>."
+	"features.switchedOff.text": "Для вас это выключено. Снова включить можно в разделе <link>«Настройки → Функции»</link>.",
+	"features.switchedOff.turnOn": "Включить в настройках",
+	"features.switchedOff.why": "Ничего не удалено: включить снова можно в любой момент."
 }

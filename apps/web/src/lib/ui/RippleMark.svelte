@@ -1,7 +1,8 @@
 <script lang="ts">
 	// Ripples on a day (v0.11.0 design §7, Main board): a small water drop in the accent with up to three rings
-	// around it — one for a light day, two from a half, three for a full one; a vacation day is one dashed ring. With
-	// `animate` the drop falls (0.55 s) and the rings spread from the middle out, 1.6 s each with a soft ease, after
+	// around it — one for a light day, two from a half, three for a full one; a vacation day is one dashed ring. The
+	// drop is always drawn at once (a grid of drops that each waited for its own random start filled in hole by hole
+	// and read as flicker); with `animate` the rings spread from the middle out, 1.6 s each with a soft ease, after
 	// `delay` (Home gives each day a random start within 3.2 s, lib/ui/water.ts rippleDelays); without it the rings
 	// are still. Reduced motion: never animated, the rings drawn faintly. Decorative unless it has a label.
 	//
@@ -87,10 +88,6 @@
 	.vacation .rip {
 		stroke: var(--muted);
 	}
-	.play .drop {
-		animation: water-drop 0.55s ease-out both;
-		animation-delay: var(--d);
-	}
 	.play .rip {
 		animation: water-ripple 1.6s cubic-bezier(0.1, 0.6, 0.3, 1) both;
 	}
@@ -111,19 +108,7 @@
 			transform: scale(1);
 		}
 	}
-	@keyframes water-drop {
-		0% {
-			transform: scale(0);
-		}
-		60% {
-			transform: scale(1.35);
-		}
-		100% {
-			transform: scale(1);
-		}
-	}
 	@media (prefers-reduced-motion: reduce) {
-		.play .drop,
 		.play .rip {
 			animation: none;
 		}

@@ -1,6 +1,5 @@
 {
 	"weekly.badge.allVacation": "De vacaciones toda la semana",
-	"weekly.badge.inProgress": "En curso",
 	"weekly.coach.days": "{count, plural, one {Proponte # día de estudio la próxima semana (esta semana: {active}).} many {Proponte # de días de estudio la próxima semana (esta semana: {active}).} other {Proponte # días de estudio la próxima semana (esta semana: {active}).}}",
 	"weekly.coach.daysEvery": "Sigue estudiando todos los días.",
 	"weekly.coach.intro": "Un plan a partir de tu semana: tu ritmo, tarjetas difíciles, cuaderno de errores y diario.",

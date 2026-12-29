@@ -7,7 +7,6 @@
 	import { GENERAL_DECK_ID } from '#lib/studycore/types.ts';
 	import { getStudyData, hasCard } from '#lib/studycore/data.ts';
 	import type { Deck, StudyCard } from '#lib/studycore/types.ts';
-	import Button from '#lib/ui/Button.svelte';
 	import IconButton from '#lib/ui/IconButton.svelte';
 	import Tag from '#lib/ui/Tag.svelte';
 	import Icon from '#lib/ui/Icon.svelte';
@@ -159,25 +158,23 @@
 <div class="add-to-study">
 	<div class="actions">
 		{#if inDeck === true}
+			<!-- One status tag and one toggle (design review 2026-12-29): the tag says where the word stands, the pause
+			     icon suspends or brings it back, so the row fits the word's other icons on a phone. -->
 			<span class="in-study">
-				<Tag tone="accent"><Icon name="check" size="s" />{t('entry.study.inDeck')}</Tag>
-			</span>
-			{#if wordCards.length > 0}
 				{#if suspended}
 					<Tag>{t('entry.study.suspended')}</Tag>
-					<Button variant="plain" disabled={suspending} onclick={() => void setSuspended(false)}>
-						{t('entry.study.unsuspend')}
-					</Button>
 				{:else}
-					<Button
-						variant="plain"
-						disabled={suspending}
-						aria-label={t('entry.study.suspendLabel')}
-						onclick={() => void setSuspended(true)}
-					>
-						{t('entry.study.suspend')}
-					</Button>
+					<Tag tone="accent"><Icon name="check" size="s" />{t('entry.study.inDeck')}</Tag>
 				{/if}
+			</span>
+			{#if wordCards.length > 0}
+				<IconButton
+					icon="pause"
+					label={t('entry.study.suspendLabel')}
+					pressed={suspended}
+					disabled={suspending}
+					onclick={() => void setSuspended(!suspended)}
+				/>
 			{/if}
 		{:else}
 			<!-- An icon, not a worded button (owner request, 2026-12-09): the entry's action row fits on a phone. Drawn in
@@ -226,11 +223,29 @@
 		gap: var(--space-1);
 	}
 
+	.add-to-study {
+		min-width: 0;
+	}
+
 	.actions {
 		display: flex;
-		flex-wrap: wrap;
 		align-items: center;
-		gap: var(--space-2);
+		gap: var(--space-1);
+		min-width: 0;
+	}
+
+	/* A long label (other interface languages) ends in an ellipsis rather than pushing the icons onto a second line. */
+	.in-study {
+		display: flex;
+		min-width: 0;
+		margin-inline-end: var(--space-1);
+	}
+
+	/* The tick sits on the label's line: an Icon is a block, which inside the tag broke it onto a line of its own. */
+	.in-study :global(.icon) {
+		display: inline-block;
+		vertical-align: -0.1875em;
+		margin-inline-end: var(--space-1);
 	}
 
 	.note,

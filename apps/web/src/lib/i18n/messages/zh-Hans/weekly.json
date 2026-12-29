@@ -1,6 +1,5 @@
 {
 	"weekly.badge.allVacation": "整周休假",
-	"weekly.badge.inProgress": "进行中",
 	"weekly.coach.days": "{count, plural, other {下周争取学习 # 天（本周：{active} 天）。}}",
 	"weekly.coach.daysEvery": "继续每天学习。",
 	"weekly.coach.intro": "根据你这周的学习制定的计划：进度、难记卡片、错题本和日记。",

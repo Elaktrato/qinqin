@@ -37,11 +37,11 @@ describe('FeaturePage', () => {
 		expect(await screen.findByTestId('stub')).toBeTruthy();
 	});
 
-	it('says the feature is switched off, with a link to Settings -> Features, and renders nothing of it', async () => {
+	it('says the feature is switched off, with a way to Settings -> Features, and renders nothing of it', async () => {
 		ctx.session.features.set({ list: [{ id: FLASHCARDS_ID, enabled: false }], status: 'ready' });
 		render(FeaturePage, { props: { feature, page: FeatureStub, rest: 'deck/general' }, context: ctx.context });
 		expect(screen.getByRole('heading', { name: 'Flashcards are switched off' })).toBeTruthy();
-		const link = screen.getByRole('link', { name: 'Settings → Features' });
+		const link = screen.getByRole('link', { name: 'Turn it on in Settings' });
 		expect(link.getAttribute('href')).toBe('/settings?tab=features');
 		expect(screen.queryByTestId('stub')).toBeNull();
 		// a notice, not an action: no primary button competes with the sentence
@@ -49,7 +49,7 @@ describe('FeaturePage', () => {
 	});
 
 	it('the switched-off state is the library StateNote: muted text with a recognisable text link (#106, #355)', () => {
-		expect(source).toMatch(/<StateNote kind="off"/);
+		expect(source).toMatch(/<StateNote\s+kind="off"/);
 		const css = stateSource.slice(stateSource.indexOf('<style>'));
 		expect(css).toMatch(/\.text\s*\{[^}]*color:\s*var\(--readable-muted\)/);
 		expect(css).toMatch(/\.text :global\(a\)\s*\{[^}]*text-decoration:\s*underline/);

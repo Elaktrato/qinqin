@@ -241,7 +241,6 @@
 	"entry.stats.valueStage": "A meter row's value: a percentage and the stage name (\"88% · Mature\").",
 	"entry.stats.words": "Section heading: the words you study that contain the character {char}.",
 	"entry.strokes.offline": "In place of the stroke player when the server cannot be reached and no stroke file kept on the device has the character (#455). A calm note, not an error: no Try again follows; worded like entry.offline.text (\"need a connection\").",
-	"entry.study.suspend": "Entry page button (#302): suspend every card of this word (it leaves the review sessions until unsuspended; nothing is deleted).",
 	"entry.tags.label": "Accessible name of the entry's tag list (level, frequency, word or character, your decks).",
 	"entry.word.animate": "A Russian noun that names a person or an animal: its accusative is like its genitive.",
 	"entry.word.aspect.biaspectual": "A Russian verb that is both (жени́ться, испо́льзовать).",

@@ -1,3 +1,4 @@
 {
-	"features.switchedOff.text": "<link> wraps the link to Settings → Features; keep the arrow or use the language's own menu path notation."
+	"features.switchedOff.text": "<link> wraps the link to Settings → Features; keep the arrow or use the language's own menu path notation.",
+	"features.switchedOff.turnOn": "The action of a switched-off page: it opens Settings → Features."
 }

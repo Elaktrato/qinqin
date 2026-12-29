@@ -262,8 +262,6 @@
 	"study.notebook.tab.all": "Sve · {count}",
 	"study.notebook.tabs": "Vrsta pogreške",
 	"study.notebook.title": "Bilježnica pogrešaka",
-	"study.notebook.wrong.again": "Ocjena: Ponovno",
-	"study.notebook.wrong.drill": "Netočan odgovor",
 	"study.notebook.wrong.notPassed": "Nije položeno: točno {score} od {total}",
 	"study.notebook.wrong.score": "Točno {score} od {total}",
 	"study.offline.companion": "Prateće kartice vraćaju se kad se ponovno povežeš.",

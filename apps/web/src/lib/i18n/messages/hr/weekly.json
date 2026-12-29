@@ -1,6 +1,5 @@
 {
 	"weekly.badge.allVacation": "Cijeli tjedan na odmoru",
-	"weekly.badge.inProgress": "U tijeku",
 	"weekly.coach.days": "{count, plural, one {Cilj za sljedeći tjedan: # dan učenja (ovaj tjedan: {active}).} few {Cilj za sljedeći tjedan: # dana učenja (ovaj tjedan: {active}).} other {Cilj za sljedeći tjedan: # dana učenja (ovaj tjedan: {active}).}}",
 	"weekly.coach.daysEvery": "Nastavi učiti svaki dan.",
 	"weekly.coach.intro": "Plan na temelju tvog tjedna: tempo, problematične kartice, bilježnica pogrešaka i dnevnik.",

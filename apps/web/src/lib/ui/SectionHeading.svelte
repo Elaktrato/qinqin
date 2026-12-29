@@ -1,6 +1,6 @@
 <script lang="ts">
 	// The section heading (v0.11.0 design §5, §9; restyled in the settings clean-up): sentence case in the text colour,
-	// 17px weight 800 at level 2, 16px weight 700 at level 3 and 16px weight 600 at level 4, with a 1px --line rule under it. It
+	// 17px weight 800 at level 2, 16px weight 700 at level 3 and 16px weight 600 at level 4, with a 1px --hair rule under it (--line, the fields' edge, is a strong blue in dark themes and read as "selected"). It
 	// stays clearly larger and heavier than a field's label (14px, 600) and the field itself is a filled box, so a
 	// heading, a label and an input never look alike.
 	//
@@ -41,7 +41,7 @@
 		margin-top: var(--space-5);
 		margin-bottom: var(--space-4);
 		padding-bottom: var(--space-2);
-		border-bottom: 1px solid var(--line);
+		border-bottom: 1px solid var(--hair);
 	}
 	.text {
 		min-width: 0;

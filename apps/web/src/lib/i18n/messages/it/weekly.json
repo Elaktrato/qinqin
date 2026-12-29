@@ -1,6 +1,5 @@
 {
 	"weekly.badge.allVacation": "In vacanza tutta la settimana",
-	"weekly.badge.inProgress": "In corso",
 	"weekly.coach.days": "{count, plural, one {Punta a # giorno di studio la prossima settimana (questa settimana: {active}).} many {Punta a # di giorni di studio la prossima settimana (questa settimana: {active}).} other {Punta a # giorni di studio la prossima settimana (questa settimana: {active}).}}",
 	"weekly.coach.daysEvery": "Continua a studiare ogni giorno.",
 	"weekly.coach.intro": "Un piano basato sulla tua settimana: ritmo, schede problematiche, quaderno degli errori e diario.",

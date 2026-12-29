@@ -131,6 +131,10 @@
 		gap: var(--space-1);
 		max-width: 100%;
 	}
+	/* The heading's rule spans the column, as every other section's does. */
+	.word-map > :global(.section-heading) {
+		justify-self: stretch;
+	}
 	.map {
 		max-width: 100%;
 	}

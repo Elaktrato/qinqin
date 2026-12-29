@@ -50,6 +50,17 @@ export const sectionLabel = (s: Section): string => t(SECTION_KEYS[s]);
 
 export const typeLabel = (type: string): string => (Object.hasOwn(TYPE_KEYS, type) ? t(TYPE_KEYS[type]) : type);
 
+/** The level's place from the easiest: JLPT counts down (N5 first), HSK, TOPIK and CEFR count up. */
+export function levelRank(level: string): number {
+	const l = level.toLowerCase();
+	const jlpt = /^n(\d)$/.exec(l);
+	if (jlpt) return 10 - Number(jlpt[1]);
+	const cefr = /^([abc])([12])$/.exec(l);
+	if (cefr) return (cefr[1].charCodeAt(0) - 96) * 2 + Number(cefr[2]);
+	const n = /(\d+)/.exec(l);
+	return n ? Number(n[1]) : 0;
+}
+
 /** The level as the paper names it: "n1" is N1, "hsk3" is HSK 3, "topik1" is TOPIK I. */
 export const levelLabel = (level: string): string =>
 	level

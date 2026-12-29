@@ -1,6 +1,5 @@
 {
 	"weekly.badge.allVacation": "Visą savaitę atostogos",
-	"weekly.badge.inProgress": "Vyksta",
 	"weekly.coach.days": "{count, plural, one {Kitą savaitę siekite mokytis # dieną (šią savaitę: {active}).} few {Kitą savaitę siekite mokytis # dienas (šią savaitę: {active}).} many {Kitą savaitę siekite mokytis # dienos (šią savaitę: {active}).} other {Kitą savaitę siekite mokytis # dienų (šią savaitę: {active}).}}",
 	"weekly.coach.daysEvery": "Toliau mokykitės kasdien.",
 	"weekly.coach.intro": "Planas pagal jūsų savaitę: tempas, „dėlės“, klaidų sąsiuvinis ir dienoraštis.",

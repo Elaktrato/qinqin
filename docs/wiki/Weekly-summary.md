@@ -72,7 +72,7 @@ leave the page.
 
 ## The home widget
 
-**This week** shows the current week so far: reviews, new cards, study time (cards, course lessons and reading together), days active with the day strip and the streak, each compared with last week up to the same weekday. Offline its study time leaves reading out, marked "(without reading)". New accounts have it on the home page after the daily goal; an existing home layout is not changed (add it with **Edit home page** at the end of the home page, see [Editing the home page](Finding-your-way#editing-the-home-page)).
+**This week** shows the current week so far: reviews, new cards, study time (cards, course lessons and reading together), and days active with the day strip (the home page shows the streak in its head already), each compared with last week up to the same weekday. Offline its study time leaves reading out, marked "(without reading)". New accounts have it on the home page after the daily goal; an existing home layout is not changed (add it with **Edit home page** at the end of the home page, see [Editing the home page](Finding-your-way#editing-the-home-page)).
 
 ## Related
 

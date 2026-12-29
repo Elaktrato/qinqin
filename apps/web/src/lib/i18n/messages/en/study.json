@@ -262,8 +262,6 @@
 	"study.notebook.tab.all": "All · {count}",
 	"study.notebook.tabs": "Kind of mistake",
 	"study.notebook.title": "Mistake notebook",
-	"study.notebook.wrong.again": "Answered Again",
-	"study.notebook.wrong.drill": "Answered wrong",
 	"study.notebook.wrong.notPassed": "Not passed: {score} of {total} right",
 	"study.notebook.wrong.score": "{score} of {total} right",
 	"study.offline.companion": "Companion cards return when you are online.",

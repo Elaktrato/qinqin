@@ -20,5 +20,7 @@
 	"features.stats.switchedOff": "As estatísticas estão desativadas",
 	"features.stats.title": "Estatísticas",
 	"features.switchedOff.loadFailed": "Não foi possível carregar as suas definições. Recarregue a página para tentar novamente.",
-	"features.switchedOff.text": "Isto está desativado para si. Volte a ativar em <link>«Definições → Funcionalidades»</link>."
+	"features.switchedOff.text": "Isto está desativado para si. Volte a ativar em <link>«Definições → Funcionalidades»</link>.",
+	"features.switchedOff.turnOn": "Ativar nas Definições",
+	"features.switchedOff.why": "Nada foi eliminado: pode voltar a ativar a qualquer momento."
 }

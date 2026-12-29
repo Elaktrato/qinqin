@@ -262,8 +262,6 @@
 	"study.notebook.tab.all": "Tutti · {count}",
 	"study.notebook.tabs": "Tipo di errore",
 	"study.notebook.title": "Quaderno degli errori",
-	"study.notebook.wrong.again": "Risposta: Ripeti",
-	"study.notebook.wrong.drill": "Risposta sbagliata",
 	"study.notebook.wrong.notPassed": "Non superato: {score} giuste su {total}",
 	"study.notebook.wrong.score": "{score} giuste su {total}",
 	"study.offline.companion": "Le schede abbinate tornano quando sei online.",

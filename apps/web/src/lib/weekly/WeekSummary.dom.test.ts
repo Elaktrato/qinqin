@@ -62,7 +62,7 @@ afterEach(() => cleanup());
 describe('WeekSummary on Home', () => {
 	it('keeps the rows, the trend arrows and the strip', () => {
 		const { container } = render(WeekSummary, { view: view() });
-		expect(labels(container, 'dl dt')).toEqual(['Reviews', 'New cards', 'Study time', 'Days active', 'Streak']);
+		expect(labels(container, 'dl dt')).toEqual(['Reviews', 'New cards', 'Study time', 'Days active']);
 		expect(container.querySelectorAll('ol > li')).toHaveLength(7);
 		expect(container.querySelector('.stats')).toBeNull();
 		expect(container.querySelector('.week-bars')).toBeNull();

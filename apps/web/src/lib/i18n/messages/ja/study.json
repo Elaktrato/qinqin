@@ -262,8 +262,6 @@
 	"study.notebook.tab.all": "すべて（{count}）",
 	"study.notebook.tabs": "間違いの種類",
 	"study.notebook.title": "間違いノート",
-	"study.notebook.wrong.again": "「もう一度」と評価",
-	"study.notebook.wrong.drill": "不正解",
 	"study.notebook.wrong.notPassed": "不合格：{total}問中{score}問正解",
 	"study.notebook.wrong.score": "{total}問中{score}問正解",
 	"study.offline.companion": "関連カードはオンラインになると戻ります。",

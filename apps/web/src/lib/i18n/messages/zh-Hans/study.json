@@ -262,8 +262,6 @@
 	"study.notebook.tab.all": "全部 · {count}",
 	"study.notebook.tabs": "错题类型",
 	"study.notebook.title": "错题本",
-	"study.notebook.wrong.again": "评为“重来”",
-	"study.notebook.wrong.drill": "答错",
 	"study.notebook.wrong.notPassed": "未通过：答对 {score} / {total}",
 	"study.notebook.wrong.score": "答对 {score} / {total}",
 	"study.offline.companion": "联网后会恢复配套卡片。",
