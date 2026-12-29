@@ -5,6 +5,12 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## French and Italian sayings after an elided word (contract 344)
+
+- **`sayings/search.json`**, **`sayings/README.md`** ("An entry's sayings"): a word of a saying with an apostrophe is
+  also its part after the last apostrophe when that has two letters or more, so *enclume* finds *être entre le
+  marteau et l'enclume* and *occhio* finds *tenere d'occhio*. New French and Italian packs and cases in the fixture.
+
 ## Grammar lessons in many more explanation languages, up to 16 per course (contract 342)
 
 - **`courses/README.md`**: `grammarLanguages` holds at most 16 packs with 16 languages each (was 8), so a course can

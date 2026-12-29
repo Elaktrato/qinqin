@@ -57,8 +57,10 @@ Chinese and Japanese the word is any run of characters of the text or a variant 
 sayings. In Korean the word starts a word of the text or a variant, as particles and endings are written onto it (*말*
 finds *말이 씨가 된다*). Elsewhere it is a whole word of the text or a variant, lower-cased with `ё` as `е` and typographic apostrophes and
 dashes as ASCII but accents kept (*Kind* finds *das
-Kind mit dem Bade ausschütten*, not *Kindergarten*; punctuation splits words). The saying that is the entry itself is
-left out.
+Kind mit dem Bade ausschütten*, not *Kindergarten*; punctuation splits words). A word with an apostrophe also counts
+as its part after the last apostrophe when that has two letters or more, for French and Italian elision (*enclume*
+finds *être entre le marteau et l'enclume*, *occhio* finds *tenere d'occhio*; English *don't* gives no *t*). The saying
+that is the entry itself is left out.
 
 ## The answer
 

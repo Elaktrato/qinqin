@@ -14,6 +14,7 @@ import (
 	"path/filepath"
 	"strings"
 	"unicode"
+	"unicode/utf8"
 
 	"qinqin/internal/dbx"
 	"qinqin/internal/lang"
@@ -177,6 +178,10 @@ func boolInt(b bool) int {
 
 // wordsOf is the words of a saying's spellings, by Key, each between
 // spaces: " das kind mit dem bade ausschütten ". Punctuation splits words.
+// A word with an apostrophe is also written as its part after the last
+// one when that has two letters or more, so the French and Italian elided
+// "l'enclume" and "d'occhio" are found by enclume and occhio (English
+// "don't" adds no "t").
 func wordsOf(s Saying) string {
 	var b strings.Builder
 	b.WriteString(" ")
@@ -185,6 +190,9 @@ func wordsOf(s Saying) string {
 			return !unicode.IsLetter(r) && !unicode.IsNumber(r) && !unicode.Is(unicode.Mn, r) && r != '\'' && r != '-'
 		}) {
 			b.WriteString(w + " ")
+			if i := strings.LastIndexByte(w, '\''); i >= 0 && utf8.RuneCountInString(w[i+1:]) >= 2 {
+				b.WriteString(w[i+1:] + " ")
+			}
 		}
 	}
 	return b.String()
