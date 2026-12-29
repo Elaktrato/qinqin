@@ -356,6 +356,7 @@ func TestCommittedPackNotices(t *testing.T) {
 		"dewiktionary-en-de":      {"[English Wiktionary](https://en.wiktionary.org)", "[German Wiktionary](https://de.wiktionary.org)", "CC BY-SA 4.0"},
 		"enwiktionary-en-hr":      {"[English Wiktionary](https://en.wiktionary.org)", "Serbo-Croatian", "CC BY-SA 4.0"},
 		"en-forms":                {"[English Wiktionary](https://en.wiktionary.org)", "CC BY-SA 4.0", "went: go"},
+		"de-forms":                {"[English Wiktionary](https://en.wiktionary.org)", "[kaikki.org](https://kaikki.org/dictionary/German/)", "CC BY-SA 4.0", "war: sein"},
 		"en-frequency":            {"[FrequencyWords](https://github.com/hermitdave/FrequencyWords)", "CC BY-SA 4.0", "counts of every form", "color to colour"},
 		"en-hr-ai":                {"AI model", "nobody has checked them", "CC BY-SA 4.0"},
 		"en-sentences-tatoeba-de": {"[Tatoeba](https://tatoeba.org)", "CC BY 2.0 FR", "credits.tsv", "British or American"},
