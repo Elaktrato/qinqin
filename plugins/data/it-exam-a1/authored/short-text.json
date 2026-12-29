@@ -1,0 +1,1570 @@
+[
+	{
+		"id": "a1-short-text-0001",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Ciao mamma,\nsono ancora all'università con Sara. La lezione finisce alle 19. Poi mangiamo una pizza in piazza Garibaldi. Torno a casa alle 22.\nUn bacio,\nGiulia"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0001-1",
+				"stem": "A che ora torna a casa Giulia?",
+				"choices": [
+					"alle 19",
+					"alle 22",
+					"alle 20"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Giulia writes: \"Torno a casa alle 22.\" At 19 only the lesson ends.",
+					"de": "Giulia schreibt: „Torno a casa alle 22.“ Um 19 Uhr endet nur der Unterricht."
+				}
+			},
+			{
+				"id": "a1-short-text-0001-2",
+				"stem": "Dove mangia Giulia stasera?",
+				"choices": [
+					"all'università",
+					"a casa con la mamma",
+					"in piazza Garibaldi"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Poi mangiamo una pizza in piazza Garibaldi\": after the lesson she eats in the square, not at the university.",
+					"de": "„Poi mangiamo una pizza in piazza Garibaldi“: Nach dem Unterricht isst sie auf dem Platz, nicht an der Universität."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0002",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Kevin,\noggi torno tardi dal lavoro. Nel frigorifero c'è la zuppa per la cena. Per favore, compra il pane e il latte al supermercato. Il cane deve uscire alle sette.\nGrazie!\nPapà"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0002-1",
+				"stem": "Che cosa deve comprare Kevin?",
+				"choices": [
+					"il pane e il latte",
+					"il latte e la carne",
+					"la zuppa e il pane"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The note says: \"compra il pane e il latte\". The soup is already in the fridge.",
+					"de": "Auf dem Zettel steht: „compra il pane e il latte“. Die Suppe ist schon im Kühlschrank."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0003",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Farmacia Moretti\nOrario:\nlunedì–venerdì 8.30–13.00 e 15.30–19.30\nsabato 9.00–12.30\ndomenica chiuso\nLa domenica è aperta la Farmacia Centrale, via Roma 14."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0003-1",
+				"stem": "Il sabato la Farmacia Moretti è aperta…",
+				"choices": [
+					"la mattina e il pomeriggio",
+					"solo la mattina",
+					"solo il pomeriggio"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "On Saturday it is open \"9.00–12.30\", so only in the morning. Morning and afternoon is only Monday to Friday.",
+					"de": "Am Samstag ist sie „9.00–12.30“ geöffnet, also nur vormittags. Vormittags und nachmittags nur von Montag bis Freitag."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0004",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Buongiorno signor Hoxha, sono Paola dello studio del dottor Ferri. L'appuntamento di giovedì 12 marzo alle 10 non è possibile: il dottore è in vacanza. Può venire lunedì 16 marzo alle 11? Per favore, ci chiami allo 0521 334890. Grazie, arrivederci."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0004-1",
+				"stem": "Quando può andare dal dottore il signor Hoxha?",
+				"choices": [
+					"lunedì alle 10",
+					"giovedì alle 10",
+					"lunedì alle 11"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Paola asks: \"Può venire lunedì 16 marzo alle 11?\" Thursday at 10 is the old appointment.",
+					"de": "Paola fragt: „Può venire lunedì 16 marzo alle 11?“ Donnerstag um 10 ist der alte Termin."
+				}
+			},
+			{
+				"id": "a1-short-text-0004-2",
+				"stem": "Perché l'appuntamento di giovedì non è possibile?",
+				"choices": [
+					"Il signor Hoxha è in vacanza.",
+					"Il dottore è in vacanza.",
+					"Il dottore è malato."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The message says: \"il dottore è in vacanza\". It is the doctor who is away, not Mr Hoxha, and nobody is ill.",
+					"de": "In der Nachricht heißt es: „il dottore è in vacanza“. Der Arzt ist weg, nicht Herr Hoxha, und niemand ist krank."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0005",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Ciao a tutti,\nla riunione di domani non è alle 9 ma alle 14.30, nella stanza 12. Portate il computer, per favore. Dopo la riunione beviamo un caffè insieme per il compleanno di Marta!\nRoberto"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0005-1",
+				"stem": "A che ora è la riunione di domani?",
+				"choices": [
+					"alle 9",
+					"alle 14.30",
+					"alle 12"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Non è alle 9 ma alle 14.30\": the meeting has moved to 14.30. 12 is the room number.",
+					"de": "„Non è alle 9 ma alle 14.30“: Die Besprechung ist jetzt um 14.30 Uhr. 12 ist die Zimmernummer."
+				}
+			},
+			{
+				"id": "a1-short-text-0005-2",
+				"stem": "Che cosa devono portare tutti?",
+				"choices": [
+					"un caffè",
+					"un regalo per Marta",
+					"il computer"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Roberto writes: \"Portate il computer, per favore.\" The coffee is for after the meeting; nobody asks for a present.",
+					"de": "Roberto schreibt: „Portate il computer, per favore.“ Der Kaffee kommt nach der Besprechung; ein Geschenk wird nicht verlangt."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0006",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Cerco una persona per portare fuori il mio cane, Brontolo, dal lunedì al venerdì alle 13, per mezz'ora. Pago 8 euro al giorno. Zona Bologna centro. Chiamate Corrado la sera, dopo le 18: 347 551 2093."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0006-1",
+				"stem": "Quanto paga Corrado?",
+				"choices": [
+					"18 euro al giorno",
+					"8 euro al giorno",
+					"13 euro al giorno"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Corrado writes: \"Pago 8 euro al giorno.\" 13 is the time of the walk and 18 the time after which you can call.",
+					"de": "Corrado schreibt: „Pago 8 euro al giorno.“ 13 ist die Uhrzeit des Spaziergangs, ab 18 Uhr kann man anrufen."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0007",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Gentili genitori,\nda lunedì 9 febbraio la lezione di sport della classe 2A non è in palestra ma al parco. I bambini portano scarpe comode e una maglietta. La lezione comincia alle 10.15 e finisce alle 11.30.\nLa maestra Lucia"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0007-1",
+				"stem": "Dove fanno sport i bambini da lunedì 9 febbraio?",
+				"choices": [
+					"in palestra",
+					"al parco",
+					"in classe"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The teacher writes that the sports lesson \"non è in palestra ma al parco\".",
+					"de": "Die Lehrerin schreibt, dass die Sportstunde „non è in palestra ma al parco“ ist, also nicht mehr in der Turnhalle."
+				}
+			},
+			{
+				"id": "a1-short-text-0007-2",
+				"stem": "A che ora finisce la lezione?",
+				"choices": [
+					"alle 10.15",
+					"alle 12.30",
+					"alle 11.30"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"La lezione comincia alle 10.15 e finisce alle 11.30.\" At 10.15 the lesson begins.",
+					"de": "„La lezione comincia alle 10.15 e finisce alle 11.30.“ Um 10.15 Uhr beginnt die Stunde."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0008",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Ciao Wei, sono Li. Il film al cinema Odeon comincia alle 21, non alle 20.30. Ci vediamo davanti al cinema alle 20.45? Io compro i biglietti online stasera. Tu compri i popcorn, va bene?"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0008-1",
+				"stem": "Chi compra i biglietti?",
+				"choices": [
+					"Li",
+					"il cinema Odeon",
+					"Wei"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Li writes: \"Io compro i biglietti online\", and Li is the sender. Wei buys the popcorn.",
+					"de": "Li schreibt: „Io compro i biglietti online“, und Li schreibt die Nachricht. Wei kauft das Popcorn."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0009",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Gentili ospiti,\nla colazione è nella sala vicino al bar, dalle 7.00 alle 10.00. La domenica fino alle 10.30. Il bar dell'hotel è aperto dalle 17 a mezzanotte. Per un taxi chiamate la reception al numero 9."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0009-1",
+				"stem": "Fino a che ora c'è la colazione la domenica?",
+				"choices": [
+					"fino alle 17.00",
+					"fino alle 10.30",
+					"fino alle 10.00"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"La domenica fino alle 10.30.\" On the other days breakfast ends at 10.00.",
+					"de": "„La domenica fino alle 10.30.“ An den anderen Tagen endet das Frühstück um 10.00 Uhr."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0010",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Ciao Ana,\nstasera vengono a cena i miei genitori. Puoi lavare i piatti di ieri, per favore? Io cucino la pasta e compro il vino. Tu prepari l'insalata? Mangiamo alle otto.\nBaci, Ilaria"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0010-1",
+				"stem": "Che cosa prepara Ana per la cena?",
+				"choices": [
+					"la pasta",
+					"l'insalata",
+					"il dolce"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Ilaria asks: \"Tu prepari l'insalata?\" Ilaria herself cooks the pasta.",
+					"de": "Ilaria fragt: „Tu prepari l'insalata?“ Die Nudeln kocht Ilaria selbst."
+				}
+			},
+			{
+				"id": "a1-short-text-0010-2",
+				"stem": "Chi viene a cena stasera?",
+				"choices": [
+					"gli amici di Ilaria",
+					"i genitori di Ana",
+					"i genitori di Ilaria"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Ilaria writes \"vengono a cena i miei genitori\": her own parents, not Ana's.",
+					"de": "Ilaria schreibt „vengono a cena i miei genitori“: ihre eigenen Eltern, nicht Anas."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0011",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Biblioteca comunale\nDal 3 al 22 agosto la biblioteca è chiusa per le vacanze. Apriamo di nuovo lunedì 24 agosto alle 9. In agosto potete leggere i giornali al bar Il Portico, in piazza Dante."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0011-1",
+				"stem": "Quando apre di nuovo la biblioteca?",
+				"choices": [
+					"il 22 agosto",
+					"il 24 agosto",
+					"il 3 agosto"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Apriamo di nuovo lunedì 24 agosto.\" From 3 to 22 August it is closed.",
+					"de": "„Apriamo di nuovo lunedì 24 agosto.“ Vom 3. bis 22. August ist sie geschlossen."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0012",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Ciao Marco, sono Ahmed. Domani non posso giocare a calcio, devo lavorare fino alle sei. Giochiamo sabato mattina? Sabato pomeriggio invece studio per l'esame di inglese. Io porto l'acqua per tutti. Chiamami stasera dopo cena. Ciao!"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0012-1",
+				"stem": "Perché Ahmed domani non gioca a calcio?",
+				"choices": [
+					"Deve studiare per un esame.",
+					"Va a cena con amici.",
+					"Deve lavorare."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Ahmed says: \"devo lavorare fino alle sei\". He studies for his exam on Saturday afternoon, and dinner is only the time for Marco's call.",
+					"de": "Ahmed sagt: „devo lavorare fino alle sei“. Für die Prüfung lernt er am Samstagnachmittag, und nach dem Abendessen soll Marco nur anrufen."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0013",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Autobus linea 7\nDa lunedì 11 maggio a venerdì 15 maggio la fermata di via Mazzini è chiusa. Prendete l'autobus alla fermata di piazza Cavour, 200 metri più avanti. Grazie e scusate."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0013-1",
+				"stem": "Dove si prende l'autobus dall'11 al 15 maggio?",
+				"choices": [
+					"in piazza Cavour",
+					"in via Mazzini",
+					"alla stazione"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The stop in via Mazzini is closed; the notice says: \"Prendete l'autobus alla fermata di piazza Cavour.\"",
+					"de": "Die Haltestelle in der Via Mazzini ist geschlossen; der Aushang sagt: „Prendete l'autobus alla fermata di piazza Cavour.“"
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0014",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Cara Rosa,\nil corso di italiano comincia martedì 6 ottobre. Le lezioni sono il martedì e il giovedì, dalle 18 alle 19.30, nella stanza 4. Il libro costa 25 euro e lo puoi comprare il primo giorno.\nSegreteria Scuola Lingua Viva"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0014-1",
+				"stem": "Quando sono le lezioni?",
+				"choices": [
+					"il lunedì e il giovedì",
+					"solo il martedì",
+					"il martedì e il giovedì"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The email says: \"Le lezioni sono il martedì e il giovedì.\" The course starts on a Tuesday, but there are two days a week.",
+					"de": "In der E-Mail steht: „Le lezioni sono il martedì e il giovedì.“ Der Kurs beginnt an einem Dienstag, hat aber zwei Tage pro Woche."
+				}
+			},
+			{
+				"id": "a1-short-text-0014-2",
+				"stem": "Quanto costa il libro?",
+				"choices": [
+					"25 euro",
+					"19 euro",
+					"18 euro"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Il libro costa 25 euro.\" 18 and 19.30 are the times of the lessons.",
+					"de": "„Il libro costa 25 euro.“ 18 und 19.30 sind die Uhrzeiten des Unterrichts."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0015",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Cari vicini,\nsono Ilinca dell'appartamento 5. Studio musica e a giugno ho un esame, quindi devo suonare il piano dal lunedì al venerdì, dalle 16 alle 19. Il sabato e la domenica non suono. Scusate!\nIlinca"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0015-1",
+				"stem": "Perché Ilinca suona così tanto?",
+				"choices": [
+					"per una festa",
+					"per un esame",
+					"per i vicini"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Ilinca writes: \"a giugno ho un esame, quindi devo suonare il piano dal lunedì al venerdì\".",
+					"de": "Ilinca schreibt: „a giugno ho un esame, quindi devo suonare il piano dal lunedì al venerdì“ – sie übt für eine Prüfung."
+				}
+			},
+			{
+				"id": "a1-short-text-0015-2",
+				"stem": "Quando non suona Ilinca?",
+				"choices": [
+					"dalle 16 alle 19",
+					"il lunedì",
+					"il sabato e la domenica"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Il sabato e la domenica non suono.\" From 16 to 19 is when she plays, from Monday to Friday.",
+					"de": "„Il sabato e la domenica non suono.“ Von 16 bis 19 Uhr spielt sie, von Montag bis Freitag."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0016",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Trattoria Da Nino\nOggi menù del giorno: 14 euro\nprimo, secondo, acqua e caffè\nIl vino costa 3 euro al bicchiere.\nIl lunedì siamo chiusi."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0016-1",
+				"stem": "Nel menù del giorno, con il primo e il secondo, ci sono anche…",
+				"choices": [
+					"l'acqua e il caffè",
+					"il vino e il caffè",
+					"l'acqua e il dolce"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The sign lists \"primo, secondo, acqua e caffè\". The wine costs extra, 3 euro a glass.",
+					"de": "Auf dem Schild steht „primo, secondo, acqua e caffè“. Der Wein kostet extra, 3 Euro pro Glas."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0017",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Ciao Rodel,\ndomani io e mio marito non siamo a casa. Le chiavi sono dalla vicina, la signora Russo, al primo piano. Per favore, pulisci la cucina e il bagno e lava le tazze del caffè. Grazie mille!\nElena Bianchi"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0017-1",
+				"stem": "Dove sono le chiavi?",
+				"choices": [
+					"dalla signora Russo",
+					"dalla signora Bianchi",
+					"sotto la porta"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Le chiavi sono dalla vicina, la signora Russo.\" Mrs Bianchi is the one who is away.",
+					"de": "„Le chiavi sono dalla vicina, la signora Russo.“ Frau Bianchi ist diejenige, die weg ist."
+				}
+			},
+			{
+				"id": "a1-short-text-0017-2",
+				"stem": "Che cosa deve pulire Rodel?",
+				"choices": [
+					"la cucina e il bagno",
+					"la cucina e la camera",
+					"il bagno e il soggiorno"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Elena writes: \"pulisci la cucina e il bagno\".",
+					"de": "Elena schreibt: „pulisci la cucina e il bagno“."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0018",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Corso di tennis per bambini\nCircolo Tennis Pescara\nOgni sabato dalle 10 alle 11, per bambini da 5 a 9 anni.\n10 lezioni: 70 euro.\nInformazioni al circolo o allo 085 412377."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0018-1",
+				"stem": "Per chi è il corso?",
+				"choices": [
+					"per bambini di 10 o 11 anni",
+					"per bambini da 5 a 9 anni",
+					"per bambini e genitori"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The ad says: \"per bambini da 5 a 9 anni\". 10 and 11 are the times, and parents are not mentioned.",
+					"de": "In der Anzeige steht: „per bambini da 5 a 9 anni“. 10 und 11 sind die Uhrzeiten; Eltern werden nicht genannt."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0019",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Supermercato Il Girasole\nDal 1° dicembre siamo aperti anche la domenica, dalle 9 alle 13.\nDal lunedì al sabato: 8–20.\nIl 25 e il 26 dicembre il supermercato è chiuso."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0019-1",
+				"stem": "Da dicembre, la domenica il supermercato è aperto…",
+				"choices": [
+					"tutto il giorno",
+					"la mattina",
+					"il pomeriggio"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "On Sunday it is open \"dalle 9 alle 13\", so in the morning. From 8 to 20 is Monday to Saturday.",
+					"de": "Sonntags ist er „dalle 9 alle 13“ geöffnet, also vormittags. Von 8 bis 20 Uhr gilt von Montag bis Samstag."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0020",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Ciao papà!\nSono a Londra. L'albergo è piccolo ma vicino alla stazione. Domani visito il museo con Chiara. Qui fa freddo e piove tutti i giorni. Ti chiamo domenica sera.\nBaci, Sofia"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0020-1",
+				"stem": "Com'è il tempo a Londra?",
+				"choices": [
+					"Fa freddo e nevica.",
+					"Fa freddo e piove.",
+					"Fa caldo e piove."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Sofia writes: \"Qui fa freddo e piove tutti i giorni.\"",
+					"de": "Sofia schreibt: „Qui fa freddo e piove tutti i giorni.“"
+				}
+			},
+			{
+				"id": "a1-short-text-0020-2",
+				"stem": "Quando telefona Sofia al papà?",
+				"choices": [
+					"domani sera",
+					"sabato sera",
+					"domenica sera"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Ti chiamo domenica sera.\" Tomorrow she visits the museum.",
+					"de": "„Ti chiamo domenica sera.“ Morgen besucht sie das Museum."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0021",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Gentile cliente,\noggi abbiamo portato un pacco per Lei, ma a casa non abbiamo trovato nessuno. Può prendere il pacco da domani all'ufficio postale di via Verdi 3, dalle 8.30 alle 13.30. Porti un documento, per favore."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0021-1",
+				"stem": "Dove può prendere il pacco il cliente?",
+				"choices": [
+					"a casa sua",
+					"all'ufficio postale di via Verdi",
+					"all'ufficio postale di piazza Verdi"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The note says: \"Può prendere il pacco … all'ufficio postale di via Verdi 3\". It is a street, not a square.",
+					"de": "In der Nachricht steht: „Può prendere il pacco … all'ufficio postale di via Verdi 3“. Es ist eine Straße, kein Platz."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0022",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Ciao Karim,\noggi sono malata e non vengo in ufficio. Puoi chiamare il signor Galli? Il suo numero è sul mio tavolo. Lui deve venire da noi giovedì, non mercoledì. Grazie mille!\nSerena"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0022-1",
+				"stem": "Quando deve venire il signor Galli?",
+				"choices": [
+					"oggi",
+					"mercoledì",
+					"giovedì"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Serena writes: \"Lui deve venire da noi giovedì, non mercoledì.\"",
+					"de": "Serena schreibt: „Lui deve venire da noi giovedì, non mercoledì.“"
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0023",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Affitto camera singola in un appartamento con una signora di 60 anni, vicino all'ospedale di Padova. 320 euro al mese, con internet. Solo per donne che lavorano. La camera è libera da settembre. Scrivete a Martina: martina.p@email.it"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0023-1",
+				"stem": "Quanto costa la camera?",
+				"choices": [
+					"320 euro al mese",
+					"300 euro al mese",
+					"320 euro alla settimana"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The ad says: \"320 euro al mese\".",
+					"de": "In der Anzeige steht: „320 euro al mese“ – pro Monat."
+				}
+			},
+			{
+				"id": "a1-short-text-0023-2",
+				"stem": "Per chi è la camera?",
+				"choices": [
+					"per uno studente",
+					"per una signora di 60 anni",
+					"per una donna che lavora"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Solo per donne che lavorano\": the room is for a woman with a job. The 60-year-old lady already lives in the flat.",
+					"de": "„Solo per donne che lavorano“: Das Zimmer ist für eine berufstätige Frau. Die 60-jährige Dame wohnt schon in der Wohnung."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0024",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Per gli studenti\nL'esame di inglese di mercoledì 10 giugno è nell'aula 2, non nell'aula 5. Comincia alle 9 in punto. Portate una penna nera e la carta d'identità."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0024-1",
+				"stem": "Che cosa devono portare gli studenti?",
+				"choices": [
+					"una penna blu e la carta d'identità",
+					"una penna nera e il libro di inglese",
+					"una penna nera e la carta d'identità"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The notice says: \"Portate una penna nera e la carta d'identità.\" A blue pen or a book is not mentioned.",
+					"de": "Auf dem Aushang steht: „Portate una penna nera e la carta d'identità.“ Ein blauer Stift oder ein Buch wird nicht genannt."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0025",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Ciao Gloria, sono Daniela, la mamma di Pietro. Puoi stare con Pietro venerdì sera, dalle 19 alle 23? Lui mangia alle 19.30 e va a letto alle 21. Pago 10 euro all'ora. Grazie!"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0025-1",
+				"stem": "A che ora va a letto Pietro?",
+				"choices": [
+					"alle 23",
+					"alle 19.30",
+					"alle 21"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Va a letto alle 21.\" At 19.30 he eats, and at 23 Gloria can go home.",
+					"de": "„Va a letto alle 21.“ Um 19.30 Uhr isst er, und um 23 Uhr ist Gloria fertig."
+				}
+			},
+			{
+				"id": "a1-short-text-0025-2",
+				"stem": "Quanto paga Daniela?",
+				"choices": [
+					"10 euro all'ora",
+					"10 euro per tutta la sera",
+					"19 euro all'ora"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Daniela writes: \"Pago 10 euro all'ora\", so per hour, not for the whole evening.",
+					"de": "Daniela schreibt: „Pago 10 euro all'ora“, also pro Stunde, nicht für den ganzen Abend."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0026",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Negozio di scarpe Rinaldi\nSono in banca qui vicino, poi vado all'ufficio postale. Torno alle 11.15. Oggi pomeriggio siamo aperti come sempre.\nPer informazioni telefonate al 333 870 4512.\nGrazie e scusate!\nFranco"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0026-1",
+				"stem": "Dov'è Franco adesso?",
+				"choices": [
+					"in negozio",
+					"all'ufficio postale",
+					"in banca"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Franco writes: \"Sono in banca qui vicino.\" He goes to the post office only after the bank.",
+					"de": "Franco schreibt: „Sono in banca qui vicino.“ Zur Post geht er erst danach."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0027",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Ciao a tutti,\nmi chiamo Joana e da oggi lavoro con voi, nella stanza 8, vicino a Paolo. Sono portoghese, ma abito a Torino da tre anni. Oggi offro io il caffè e venerdì porto un dolce per tutti!\nA presto,\nJoana"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0027-1",
+				"stem": "Joana è…",
+				"choices": [
+					"spagnola",
+					"portoghese",
+					"di Torino"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Sono portoghese\": Joana only lives in Turin, she is not from there.",
+					"de": "„Sono portoghese“: Joana wohnt nur in Turin, sie kommt nicht von dort."
+				}
+			},
+			{
+				"id": "a1-short-text-0027-2",
+				"stem": "Che cosa porta Joana venerdì?",
+				"choices": [
+					"un dolce",
+					"il caffè",
+					"la pizza"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Venerdì porto un dolce per tutti\"; the coffee is today.",
+					"de": "„Venerdì porto un dolce per tutti“ – sie bringt etwas Süßes mit. Den Kaffee gibt sie heute aus."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0028",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Studio medico dott.ssa Amato\nSolo con appuntamento.\nPer un appuntamento telefonate dal lunedì al venerdì, dalle 8 alle 10.\nIl mercoledì pomeriggio lo studio è chiuso."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0028-1",
+				"stem": "Quando si può telefonare per un appuntamento?",
+				"choices": [
+					"dalle 8 alle 10",
+					"il mercoledì pomeriggio",
+					"il sabato mattina"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The sign says: \"telefonate dal lunedì al venerdì, dalle 8 alle 10\". On Wednesday afternoon the surgery is closed.",
+					"de": "Auf dem Schild steht: „telefonate dal lunedì al venerdì, dalle 8 alle 10“. Am Mittwochnachmittag ist die Praxis geschlossen."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0029",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Lorenzo,\nieri ho fatto la spesa al mercato: frutta, verdura e formaggio. Ho pagato 32 euro. Tu mi dai 16 euro, va bene? Il formaggio è nel frigorifero, la frutta è sul tavolo.\nAlba"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0029-1",
+				"stem": "Quanto deve dare Lorenzo ad Alba?",
+				"choices": [
+					"23 euro",
+					"16 euro",
+					"32 euro"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Alba paid 32 euro and writes: \"Tu mi dai 16 euro\".",
+					"de": "Alba hat 32 Euro bezahlt und schreibt: „Tu mi dai 16 euro“."
+				}
+			},
+			{
+				"id": "a1-short-text-0029-2",
+				"stem": "Dove ha fatto la spesa Alba?",
+				"choices": [
+					"al negozio sotto casa",
+					"al supermercato",
+					"al mercato"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Ieri ho fatto la spesa al mercato.\"",
+					"de": "„Ieri ho fatto la spesa al mercato.“ – auf dem Markt."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0030",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Domenica 19 aprile non ci sono treni tra Firenze e Pisa dalle 10 alle 16. In queste ore ci sono autobus davanti alla stazione. Il biglietto del treno va bene anche per l'autobus."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0030-1",
+				"stem": "Domenica 19 aprile, alle 12, da Firenze a Pisa si va…",
+				"choices": [
+					"in treno",
+					"in taxi",
+					"in autobus"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "From 10 to 16 there are no trains: \"In queste ore ci sono autobus davanti alla stazione.\"",
+					"de": "Von 10 bis 16 Uhr fahren keine Züge: „In queste ore ci sono autobus davanti alla stazione.“"
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0031",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Gentile professoressa Conti,\nmio figlio Davide oggi non viene a scuola perché ha la febbre. Può dare i compiti della settimana alla sua amica Elisa? Lei abita vicino a noi e può portare i compiti a casa. Venerdì Davide esce prima, alle 11, perché va dal dentista.\nGrazie, Mirela Popescu"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0031-1",
+				"stem": "Perché Davide non va a scuola oggi?",
+				"choices": [
+					"Ha la febbre.",
+					"Va dal dentista.",
+					"È in vacanza."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "His mother writes: \"non viene a scuola perché ha la febbre\". He goes to the dentist on Friday, not today.",
+					"de": "Seine Mutter schreibt: „non viene a scuola perché ha la febbre“ – er hat Fieber. Zum Zahnarzt geht er erst am Freitag."
+				}
+			},
+			{
+				"id": "a1-short-text-0031-2",
+				"stem": "Chi porta i compiti a Davide?",
+				"choices": [
+					"Elisa",
+					"la mamma di Davide",
+					"la professoressa"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Può dare i compiti … alla sua amica Elisa? Lei … può portare i compiti a casa.\"",
+					"de": "„Può dare i compiti … alla sua amica Elisa? Lei … può portare i compiti a casa.“ Elisa bringt sie also."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0032",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Cinema Lux\nStasera: Il mare d'inverno\nore 18.00 e 21.15\nBiglietto: 8 euro, studenti 6 euro.\nIl martedì tutti i biglietti costano 5 euro."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0032-1",
+				"stem": "Quanto costa un biglietto il martedì?",
+				"choices": [
+					"6 euro",
+					"8 euro",
+					"5 euro"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Il martedì tutti i biglietti costano 5 euro.\" 8 and 6 euro are the normal prices.",
+					"de": "„Il martedì tutti i biglietti costano 5 euro.“ 8 und 6 Euro sind die normalen Preise."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0033",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Gentili cittadini,\nmartedì 21 luglio, dalle 9 alle 12, in via Leopardi e in via Foscolo non c'è acqua. Per favore, prendete un po' d'acqua prima delle 9. Ci scusiamo e grazie.\nComune di Lecco"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0033-1",
+				"stem": "Quando non c'è acqua in via Leopardi?",
+				"choices": [
+					"martedì mattina",
+					"tutto il giorno martedì",
+					"martedì pomeriggio"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The notice says: \"dalle 9 alle 12 … non c'è acqua\", so only on Tuesday morning.",
+					"de": "In der Mitteilung steht: „dalle 9 alle 12 … non c'è acqua“, also nur am Dienstagvormittag."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0034",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Ciao Mei,\nsono ancora in ufficio, ho tanto lavoro. Puoi andare tu a prendere Luca alla scuola di musica alle 18? Io torno alle 20.30 e porto le pizze per cena.\nBaci, Jun"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0034-1",
+				"stem": "Chi va a prendere Luca alle 18?",
+				"choices": [
+					"il papà di Mei",
+					"Jun",
+					"Mei"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Jun asks Mei: \"Puoi andare tu a prendere Luca … alle 18?\" Jun comes home only at 20.30.",
+					"de": "Jun fragt Mei: „Puoi andare tu a prendere Luca … alle 18?“ Jun kommt erst um 20.30 Uhr nach Hause."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0035",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Ti piace giocare a carte?\nIl nostro gruppo gioca ogni lunedì sera, dalle 21 alle 23, al bar Roma di Como. Non è importante giocare bene. La prima sera è gratis, poi 15 euro al mese.\nScrivi a Ornella: 339 210 5578"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0035-1",
+				"stem": "Quanto costa la prima sera?",
+				"choices": [
+					"15 euro",
+					"23 euro",
+					"niente"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"La prima sera è gratis\": it costs nothing. 15 euro is the price per month after that.",
+					"de": "„La prima sera è gratis“: Sie kostet nichts. 15 Euro ist danach der Monatspreis."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0036",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Gentile signor Lombardi,\nla Sua macchina è pronta. Può venire a prendere la macchina da oggi alle 15. Siamo aperti fino alle 19. Il conto è di 180 euro.\nOfficina Bassi, via Emilia 40"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0036-1",
+				"stem": "Da quando può prendere la macchina il signor Lombardi?",
+				"choices": [
+					"da domani alle 15",
+					"da oggi alle 15",
+					"da oggi alle 19"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Può venire a prendere la macchina da oggi alle 15.\" At 19 the workshop closes.",
+					"de": "„Può venire a prendere la macchina da oggi alle 15.“ Um 19 Uhr schließt die Werkstatt."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0037",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Ciao Ilenia!\nSabato 14 marzo il nostro gruppo di yoga fa una cena per salutare Pilar, la nostra insegnante: ad aprile torna in Spagna. Ci vediamo alle 20 al ristorante La Lanterna, in via Garibaldi 8. Puoi rispondere prima di mercoledì? Così prenoto il tavolo.\nTarik"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0037-1",
+				"stem": "Quando deve rispondere Ilenia?",
+				"choices": [
+					"prima di sabato",
+					"prima di venerdì",
+					"prima di mercoledì"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Tarik asks: \"Puoi rispondere prima di mercoledì?\" Saturday is the day of the dinner.",
+					"de": "Tarik fragt: „Puoi rispondere prima di mercoledì?“ Samstag ist der Tag des Abendessens."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0038",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Ottica Sole\nGentile signora Mendoza, i Suoi occhiali sono pronti. Può venire in negozio dal martedì al sabato, dalle 9 alle 12.30 e dalle 15.30 alle 19.30. Il lunedì siamo chiusi."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0038-1",
+				"stem": "Quando è chiuso il negozio?",
+				"choices": [
+					"il martedì",
+					"il lunedì",
+					"il sabato"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Il lunedì siamo chiusi.\" From Tuesday to Saturday the shop is open.",
+					"de": "„Il lunedì siamo chiusi.“ Von Dienstag bis Samstag ist das Geschäft geöffnet."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0039",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Parco comunale di Cremona\nAperto tutti i giorni: d'estate dalle 7 alle 22, d'inverno dalle 8 alle 18.\nI cani possono entrare, ma non nel parco giochi dei bambini.\nNel parco non si può andare in bicicletta."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0039-1",
+				"stem": "Che cosa non si può fare nel parco?",
+				"choices": [
+					"giocare con i bambini",
+					"andare in bicicletta",
+					"entrare con il cane"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The sign says: \"Nel parco non si può andare in bicicletta.\" Dogs may come in, only not into the children's playground.",
+					"de": "Auf dem Schild steht: „Nel parco non si può andare in bicicletta.“ Hunde dürfen hinein, nur nicht auf den Spielplatz."
+				}
+			},
+			{
+				"id": "a1-short-text-0039-2",
+				"stem": "A che ora chiude il parco d'inverno?",
+				"choices": [
+					"alle 22",
+					"alle 8",
+					"alle 18"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"D'inverno dalle 8 alle 18.\" 22 is the closing time in summer.",
+					"de": "„D'inverno dalle 8 alle 18.“ 22 Uhr ist die Schließzeit im Sommer."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0040",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Ciao Andrea,\nla lezione di matematica di domani non è all'università: è online. Il professore manda il link alle 8.45. La lezione comincia alle 9 e finisce alle 11.\nCiao, Beatrice"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0040-1",
+				"stem": "Dov'è la lezione di domani?",
+				"choices": [
+					"online",
+					"all'università",
+					"a casa del professore"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Beatrice writes: \"non è all'università: è online\".",
+					"de": "Beatrice schreibt: „non è all'università: è online“ – der Unterricht ist online."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0041",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Bar Centrale – piazza Duomo, Lecce\nCerchiamo un cameriere o una cameriera per il fine settimana: venerdì e sabato, dalle 19 alle 24. Va bene anche per studenti. Venite al bar lunedì mattina e parlate con Gianni."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0041-1",
+				"stem": "Quando si lavora al Bar Centrale?",
+				"choices": [
+					"il lunedì mattina",
+					"il venerdì e il sabato sera",
+					"il sabato e la domenica"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The job is \"venerdì e sabato, dalle 19 alle 24\". Monday morning is when you go and talk to Gianni.",
+					"de": "Die Arbeit ist „venerdì e sabato, dalle 19 alle 24“. Am Montagmorgen geht man nur zu Gianni zum Gespräch."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0042",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Ciao Matteo, sono Rania del quarto piano. Da sabato a martedì sono a Napoli dai miei genitori. Lunedì mattina puliscono la strada e la mia macchina non può stare davanti al palazzo. Puoi mettere la macchina in via Dante? Ti porto la chiave stasera alle 21. Grazie!"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0042-1",
+				"stem": "Dove va Rania?",
+				"choices": [
+					"al quarto piano",
+					"a Napoli",
+					"dai genitori di Matteo"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Da sabato a martedì sono a Napoli dai miei genitori.\" The fourth floor is where she lives.",
+					"de": "„Da sabato a martedì sono a Napoli dai miei genitori.“ Im vierten Stock wohnt sie."
+				}
+			},
+			{
+				"id": "a1-short-text-0042-2",
+				"stem": "Quando porta la chiave a Matteo?",
+				"choices": [
+					"sabato",
+					"stasera",
+					"martedì"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Ti porto la chiave stasera alle 21.\" Saturday she leaves, Tuesday she comes back.",
+					"de": "„Ti porto la chiave stasera alle 21.“ Am Samstag fährt sie weg, am Dienstag kommt sie zurück."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0043",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Museo civico di Ascoli Piceno\nAperto dal martedì alla domenica, 10–18.\nBiglietto: 7 euro\nBambini e ragazzi fino a 18 anni: 4 euro\nLa prima domenica del mese l'entrata è gratis."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0043-1",
+				"stem": "Un sabato, quanto paga una ragazza di 15 anni?",
+				"choices": [
+					"4 euro",
+					"7 euro",
+					"5 euro"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Bambini e ragazzi fino a 18 anni: 4 euro.\" Free entry is only on the first Sunday, not on a Saturday.",
+					"de": "„Bambini e ragazzi fino a 18 anni: 4 euro.“ Freier Eintritt gilt nur am ersten Sonntag, nicht am Samstag."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0044",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Ciao a tutti!\nQuesta settimana la lezione di ballo non è mercoledì ma giovedì, alla stessa ora, alle 19.30. Venerdì non c'è lezione. Ci vediamo giovedì!\nCarmen"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0044-1",
+				"stem": "Quando è la lezione di ballo questa settimana?",
+				"choices": [
+					"giovedì alle 19.30",
+					"mercoledì alle 19.30",
+					"venerdì alle 19.30"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Non è mercoledì ma giovedì, alla stessa ora\". On Friday there is no lesson.",
+					"de": "„Non è mercoledì ma giovedì, alla stessa ora“. Am Freitag gibt es keinen Unterricht."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0045",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Ristorante Il Gabbiano, La Spezia\nGentile signor Morales, il Suo tavolo per quattro persone è per sabato 20 giugno alle 20.30. Se non potete venire, per favore chiamate lo 0187 902115. Grazie!"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0045-1",
+				"stem": "Per quante persone è il tavolo?",
+				"choices": [
+					"due",
+					"quattro",
+					"venti"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Il Suo tavolo per quattro persone\". 20 is the date.",
+					"de": "„Il Suo tavolo per quattro persone“. 20 ist das Datum."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0046",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Ciao a tutti!\nVenerdì pomeriggio pulisco il frigorifero dell'ufficio. Per favore, prendete il vostro cibo prima di venerdì alle 14. Dopo le 14 butto via tutto!\nGrazie, Hana"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0046-1",
+				"stem": "Fino a quando si può prendere il cibo?",
+				"choices": [
+					"venerdì alle 14",
+					"venerdì sera",
+					"giovedì alle 14"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Prendete il vostro cibo prima di venerdì alle 14.\" After that Hana throws everything away.",
+					"de": "„Prendete il vostro cibo prima di venerdì alle 14.“ Danach wirft Hana alles weg."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0047",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Mercato del martedì\nMartedì 3 novembre il mercato non è in piazza Matteotti ma in via Carducci, perché in piazza c'è la festa del cioccolato. Gli orari sono come sempre: dalle 8 alle 13."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0047-1",
+				"stem": "Dov'è il mercato martedì 3 novembre?",
+				"choices": [
+					"in via Carducci",
+					"in piazza Carducci",
+					"in piazza Matteotti"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Il mercato non è in piazza Matteotti ma in via Carducci.\" The square has the chocolate festival.",
+					"de": "„Il mercato non è in piazza Matteotti ma in via Carducci.“ Auf dem Platz ist das Schokoladenfest."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0048",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Ciao Nour, sono Valentina! La mia casa nuova è in via Manzoni 21, vicino alla farmacia. Prendi l'autobus 12 e scendi alla terza fermata. Il mio appartamento è al secondo piano. Ci vediamo alle quattro!"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0048-1",
+				"stem": "Quale autobus prende Nour?",
+				"choices": [
+					"il 3",
+					"il 21",
+					"il 12"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Prendi l'autobus 12.\" 21 is the house number and 3 is the stop where she gets off.",
+					"de": "„Prendi l'autobus 12.“ 21 ist die Hausnummer, und an der dritten Haltestelle steigt sie aus."
+				}
+			}
+		]
+	}
+]

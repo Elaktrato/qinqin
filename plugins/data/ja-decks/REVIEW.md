@@ -25,3 +25,10 @@ agents acting as native-speaker teachers, not yet by a person**. Licence: CC BY-
   なおす "put away", かしこい "well-behaved") have a standard first sense in JMdict, so they cannot be cards here
   without misleading; the deck notes point to the Kansai-ben course, whose cards carry their own meanings. A
   `meaning` member for deck entries (a contract change to `deck-packs/`) would let the decks carry them too.
+
+## Second teacher review (2026-12-29)
+
+A fresh agent acting as a native-speaker teacher read every item again, as part of the second review of all
+Chinese, Japanese and Korean content; a second teacher then checked those fixes and went through the suggestions:
+1 fix in round 1 and 3 suggestions applied in round 2. Every change and skipped suggestion is listed in [`ja/decks-ja.md`](../../../docs/superpowers/reviews/2026-12-29-cjk-second-review/ja/decks-ja.md) and
+[`round2/ja/kansai-decks.md`](../../../docs/superpowers/reviews/2026-12-29-cjk-second-review/round2/ja/kansai-decks.md). Still not reviewed by a person.

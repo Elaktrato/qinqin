@@ -1,0 +1,1426 @@
+[
+	{
+		"id": "b2-long-text-0001",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "A fridge that belongs to everyone\n\nOn a narrow side street behind Kidderminster's bus station stands an ordinary white fridge with a handwritten sign on the door: 'Take what you need, leave what you can.' Inside, on a Tuesday morning, there are three loaves of bread, a bag of carrots, several yoghurts and a tray of sandwiches that a nearby bakery could not sell the day before. By lunchtime almost all of it has gone.\n\nThe community fridge was set up eighteen months ago by Lorraine Hepburn, a retired school cook who was shocked by how much good food was being thrown away. 'I used to watch whole trays of pasta go in the bin at the end of the school day,' she says. 'It always seemed wrong to me, especially when you knew that some families were struggling to fill their cupboards.'\n\nThe idea is simple. Shops, cafés and ordinary households bring food that is still safe to eat but would otherwise be wasted, and anyone can help themselves. Nobody has to give a name or explain why they are there. Lorraine believes this is the most important rule. 'Some people would never go to a food bank because they feel embarrassed,' she explains. 'Here, a student, a pensioner and a businessman might all open the door within ten minutes, and nobody asks any questions.'\n\nThat does not mean there are no rules at all. A team of twenty-two volunteers checks the fridge twice a day, writes down what has been added and removes anything that has passed its use-by date. Raw meat, fish, home-cooked meals and opened packets are not accepted, because the volunteers cannot be sure how they have been stored. Lorraine admits that the paperwork was the part she had underestimated. 'We had to complete a food hygiene course and register with the council before we could even plug the thing in,' she laughs.\n\nOne of the regular donors is Faisal Qureshi, who runs a greengrocer's on the high street. Before the fridge opened, he used to give his leftover fruit to a local farmer for his pigs. Now he drops off a box every evening. 'Of course a bruised apple doesn't look very attractive in a shop window,' he says, 'but it's perfectly good in a crumble. I'd rather people ate it.'\n\nAccording to the volunteers' records, around 300 kilograms of food passes through the fridge each month. Lorraine is pleased with that figure, but she insists that the fridge is not only about numbers. Several of the volunteers first came as users and later offered to help, and a small group now meets on Thursday afternoons to swap recipes for food that is often left over. 'People come in for a pint of milk,' she says, 'and leave having had a chat with somebody. I hadn't expected that at all.'"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-long-text-0001-1",
+				"stem": "Why did Lorraine Hepburn start the community fridge?",
+				"choices": [
+					"In her old job she had seen a lot of edible food wasted.",
+					"A local bakery asked her to help it sell all of its leftovers.",
+					"She wanted to offer an alternative to the town's café."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Lorraine was a school cook who watched “whole trays of pasta go in the bin”, which seemed wrong to her. The bakery only gives its leftovers to the fridge.",
+					"de": "Lorraine war Schulköchin und sah „whole trays of pasta go in the bin“; das fand sie falsch. Die Bäckerei gibt ihre Reste nur an den Kühlschrank.",
+					"hr": "Lorraine je bila školska kuharica i gledala je kako „whole trays of pasta go in the bin“, što joj se činilo pogrešnim. Pekara samo daje svoje ostatke hladnjaku."
+				}
+			},
+			{
+				"id": "b2-long-text-0001-2",
+				"stem": "What does Lorraine consider the most important rule?",
+				"choices": [
+					"Users never have to say who they are or why they need food.",
+					"The fridge must be checked carefully by volunteers twice every day.",
+					"Food from the fridge must be cheaper than at a food bank."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Right after “Nobody has to give a name or explain why they are there” she says “this is the most important rule”. The twice-daily checks are a rule too, but not the one she calls most important.",
+					"de": "Direkt nach dem Satz „Nobody has to give a name or explain why they are there“ heißt es, das sei für sie „the most important rule“. Die Kontrollen zweimal am Tag sind auch eine Regel, aber nicht die wichtigste.",
+					"hr": "Odmah nakon rečenice „Nobody has to give a name or explain why they are there“ piše da je to za nju „the most important rule“. Provjere dvaput dnevno također su pravilo, ali ne ono koje naziva najvažnijim."
+				}
+			},
+			{
+				"id": "b2-long-text-0001-3",
+				"stem": "What turned out to be harder than Lorraine had expected?",
+				"choices": [
+					"finding enough volunteers to look after the fridge",
+					"the official steps needed before the fridge could open",
+					"deciding which kinds of food the fridge could accept"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "She says she had “underestimated” the paperwork: a food hygiene course and registering with the council “before we could even plug the thing in”.",
+					"de": "Sie sagt, sie habe den Papierkram unterschätzt („underestimated“): einen Hygienekurs und die Anmeldung bei der Stadt, und zwar „before we could even plug the thing in“.",
+					"hr": "Kaže da je papirologiju podcijenila („underestimated“): trebali su tečaj higijene hrane i prijavu gradskom vijeću, i to „before we could even plug the thing in“."
+				}
+			},
+			{
+				"id": "b2-long-text-0001-4",
+				"stem": "What is Faisal Qureshi's view of fruit that doesn't look perfect?",
+				"choices": [
+					"It is still worth eating, even if it won't sell.",
+					"It is more useful as food for a farmer's pigs.",
+					"It should be sold more cheaply in the shop window."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "He says a bruised apple is “perfectly good in a crumble” and he would “rather people ate it”. Giving fruit to the pigs is what he did before.",
+					"de": "Er sagt, ein angeschlagener Apfel sei „perfectly good in a crumble“, und: „I'd rather people ate it.“ Das Obst an die Schweine zu geben, hat er früher gemacht.",
+					"hr": "Kaže da je nagnječena jabuka „perfectly good in a crumble“ i dodaje: „I'd rather people ate it.“ Voće je svinjama davao prije."
+				}
+			},
+			{
+				"id": "b2-long-text-0001-5",
+				"stem": "What has surprised Lorraine about the fridge?",
+				"choices": [
+					"Much more food passes through it than she had planned for.",
+					"Shops in the town have been so willing to give food to it.",
+					"It has become a place where people make social contact."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "She says people come for milk and “leave having had a chat with somebody. I hadn't expected that at all.” She is pleased with the 300 kilograms, but not surprised by it.",
+					"de": "Die Leute kommen wegen Milch und gehen „having had a chat with somebody“; dazu sagt sie: „I hadn't expected that at all.“ Über die 300 Kilogramm freut sie sich, überrascht haben sie sie aber nicht.",
+					"hr": "Ljudi dođu po mlijeko, a odu „having had a chat with somebody“, i ona kaže: „I hadn't expected that at all.“ Zadovoljna je s 300 kilograma, ali je to ne iznenađuje."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-long-text-0002",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Books on the water\n\nFor the past four years, Imelda Brannigan has lived and worked on a narrowboat called The Wandering Heron, which she has turned into a second-hand bookshop. She spends most of the year travelling slowly along the Leeds and Liverpool Canal, stopping for a few days at a time in towns and villages. We met her while she was moored near Gargrave.\n\nHow did the bookshop start?\nAlmost by accident. I'd been a librarian in Liverpool for nearly twenty years, and when the library service was reorganised, I was offered early retirement. I'd always dreamed of living on a boat, so I bought one. The trouble was that I owned about two thousand books and had nowhere else to keep them. A friend joked that I should sell them through the window, and I thought: why not?\n\nIsn't it difficult to run a shop in such a small space?\nIt certainly makes you choose carefully. I can only carry around eight hundred books at a time, so I've stopped buying anything I wouldn't happily read myself. Customers seem to like that. They often tell me it feels more like looking along a friend's shelves than shopping.\n\nDo you make a living from it?\nNot really, and I never expected to. My pension pays for the basics. What the shop earns covers the costs of the boat, such as fuel and the licence, and in a good summer there's a little left over. Winter is quiet. The canal can freeze, and some sections close for repairs, so I usually stay in one place from December to February and sell online instead.\n\nWhat do you enjoy most?\nThe conversations. People who would never walk into a bookshop in town will stop on the towpath because they're curious about the boat. Last month a man who said he hadn't read a novel since school bought a detective story. He came back three days later for the next one in the series. Moments like that make me very happy.\n\nAnd the hardest part?\nProbably the weather, and the fact that everything takes longer than you plan. You can't hurry on a canal. The speed limit is four miles an hour, and a single flight of locks can take a whole afternoon. At first that drove me mad, but now I think it's done me good. I used to rush everywhere.\n\nWhat advice would you give someone thinking of doing something similar?\nTry living on a boat for a few months before you spend any money on one. It's a wonderful life, but it isn't for everyone. It's cold, there's very little storage, and you have to fill up the water tank and empty the toilet yourself. If you can cope with all that and you still love it, go ahead."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-long-text-0002-1",
+				"stem": "Why did Imelda first decide to sell books?",
+				"choices": [
+					"Her old library gave her books it no longer needed.",
+					"She needed money after she had lost her job.",
+					"She had more books than she was able to store."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "She owned “about two thousand books” and had “nowhere else to keep them”, so she followed a friend's joke. She retired early; she did not lose her job.",
+					"de": "Sie besaß „about two thousand books“ und hatte „nowhere else to keep them“; deshalb nahm sie den Scherz eines Freundes ernst. Sie ging früher in Rente, ihre Stelle hat sie nicht verloren.",
+					"hr": "Imala je „about two thousand books“ i „nowhere else to keep them“, pa je prihvatila savjet koji joj je netko od prijatelja dao u šali. Otišla je u prijevremenu mirovinu, a posao nije izgubila."
+				}
+			},
+			{
+				"id": "b2-long-text-0002-2",
+				"stem": "What does Imelda say about the books she sells?",
+				"choices": [
+					"She lends some of them to customers like a library.",
+					"She only buys ones she would enjoy reading herself.",
+					"She buys about eight hundred new ones every year."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "She says she has “stopped buying anything I wouldn't happily read myself”. Eight hundred is how many books fit on the boat, not how many she buys.",
+					"de": "Sie sagt: „I've stopped buying anything I wouldn't happily read myself.“ Achthundert ist die Zahl der Bücher, die aufs Boot passen, nicht die Zahl, die sie kauft.",
+					"hr": "Kaže: „I've stopped buying anything I wouldn't happily read myself.“ Osamsto je broj knjiga koje stanu na brod, a ne broj knjiga koje kupuje."
+				}
+			},
+			{
+				"id": "b2-long-text-0002-3",
+				"stem": "What do we learn about Imelda's money?",
+				"choices": [
+					"She depends on the shop to pay for all her daily needs.",
+					"She earns most in winter, when she sells online.",
+					"The shop pays for running the boat but not much more."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The shop's income “covers the costs of the boat”, with “a little left over” in a good summer; her pension pays for the basics, and winter is quiet.",
+					"de": "Was der Laden einnimmt, deckt die Bootskosten („covers the costs of the boat“), und in einem guten Sommer gibt es „a little left over“. Das Nötigste bezahlt ihre Rente („My pension pays for the basics“), und der Winter ist ruhig.",
+					"hr": "Zarada knjižare pokriva troškove broda („covers the costs of the boat“), a u dobrom ljetu ostane „a little left over“. Osnovne troškove plaća mirovina („My pension pays for the basics“), a zima je mirna."
+				}
+			},
+			{
+				"id": "b2-long-text-0002-4",
+				"stem": "Imelda tells the story of the man who bought a detective story to show that …",
+				"choices": [
+					"detective stories are what most of her customers want.",
+					"the boat attracts people who do not usually read much.",
+					"most of her customers are people who live on boats."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "She enjoys meeting “people who would never walk into a bookshop in town”, and the man “hadn't read a novel since school”. Nothing says most customers want detective stories.",
+					"de": "Sie freut sich über „people who would never walk into a bookshop in town“, und der Mann „hadn't read a novel since school“. Dass die meisten Kunden Krimis wollen, steht nirgends.",
+					"hr": "Veseli je kad svrate „people who would never walk into a bookshop in town“, a taj čovjek „hadn't read a novel since school“. Nigdje ne piše da većina kupaca želi kriminalističke romane."
+				}
+			},
+			{
+				"id": "b2-long-text-0002-5",
+				"stem": "How does Imelda feel now about how slowly she travels?",
+				"choices": [
+					"It has changed her habits for the better.",
+					"It still makes her impatient and annoyed.",
+					"It is the main reason she stops in winter."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "At first it “drove me mad”, but now she thinks “it's done me good” because she used to rush everywhere. She stops in winter because of ice and repairs.",
+					"de": "Sie sagt: „At first that drove me mad, but now I think it's done me good.“ Früher war sie immer in Eile. Im Winter bleibt sie wegen Eis und Reparaturen an einem Ort.",
+					"hr": "Kaže: „At first that drove me mad, but now I think it's done me good.“ Prije je stalno žurila. Zimi ostaje na jednom mjestu zbog leda i popravaka."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-long-text-0003",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Why I still write letters\nby Ebele Nwachukwu\n\nLast month, out of curiosity, I counted the messages I had received on my phone in a single week. There were 1,247 of them, spread across four apps. When I tried to remember what they said, I could recall perhaps a dozen. In the same week a single letter arrived, from my old university friend Tanvi, who moved to Thurso two years ago. I have read it at least five times, and it is now stuck to my fridge.\n\nI am not against technology. I work in online marketing, I order my shopping through an app and I belong to a family group chat that never sleeps. But over the past few years I have become convinced that something important is lost when every conversation happens at the speed of a thumb.\n\nThe first thing a letter demands is time. You cannot write one while you are waiting for the kettle to boil. You have to sit down, decide what you actually want to say and put it in some kind of order. That effort is exactly the point. When Tanvi tells me in a letter that she is enjoying her new job, I know she has thought about it, rather than typing the first words that came into her head.\n\nThe second thing is patience. A letter from the north of Scotland takes two or three days to reach me in Ilkley, and my reply takes just as long. Some people find this ridiculous. I find it calming. There is no little symbol telling me that my message has been read, and no pressure to answer within minutes. I write back when I have something worth saying.\n\nCritics will say that letter writing is a hobby for people with too much free time, or a way of feeling superior to everyone else. I can see why it might look like that, but I would argue the opposite. I write one letter a week, usually on a Sunday morning, and it takes me less than an hour – far less than I used to spend scrolling through other people's photos.\n\nOf course, there are practical problems. Stamps have become expensive, and posting a first-class letter now costs nearly as much as a cup of tea. Many young people have never written an address on an envelope. And letters are useless for anything urgent: nobody should send a letter to say they are running late.\n\nSo I am not suggesting that we all throw away our phones. My suggestion is much smaller. Choose one person you care about and write to them – properly, on paper – once a month. Don't worry about your handwriting or your spelling. I suspect that, like me, you will find that it is the letters you keep, not the messages."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-long-text-0003-1",
+				"stem": "Why does the writer mention the number of messages she received?",
+				"choices": [
+					"to show how much of her working day she spends on apps",
+					"to show that her friends prefer messages to letters",
+					"to show how few of them she could remember afterwards"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Of 1,247 messages she “could recall perhaps a dozen”, while she has read Tanvi's one letter five times.",
+					"de": "Von 1.247 Nachrichten blieben ihr nur wenige im Kopf: „I could recall perhaps a dozen.“ Tanvis einzigen Brief hat sie dagegen fünfmal gelesen.",
+					"hr": "Od 1247 poruka sjećala se tek nekolicine: „I could recall perhaps a dozen.“ Tanvino jedino pismo pročitala je pet puta."
+				}
+			},
+			{
+				"id": "b2-long-text-0003-2",
+				"stem": "What does the writer say about her own use of technology?",
+				"choices": [
+					"She depends on it at work as well as at home.",
+					"She has deleted most of the apps on her phone.",
+					"She avoids using it with her family."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "She says “I am not against technology”: she works in online marketing, shops through an app and is in a busy family group chat.",
+					"de": "Sie schreibt: „I am not against technology“ – sie arbeitet im Online-Marketing, kauft per App ein und ist in einem Familienchat, der „never sleeps“.",
+					"hr": "Piše: „I am not against technology“ – radi u internetskom marketingu, kupuje putem aplikacije i član je obiteljskog chata koji „never sleeps“."
+				}
+			},
+			{
+				"id": "b2-long-text-0003-3",
+				"stem": "Why does the writer value the time a letter takes?",
+				"choices": [
+					"It makes people use a more formal style of English.",
+					"It shows that the person has thought about what they say.",
+					"It gives people a good chance to improve their handwriting."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Because of the effort, she knows Tanvi “has thought about it, rather than typing the first words that came into her head”. She later says handwriting doesn't matter.",
+					"de": "Wegen der Mühe weiß sie: „she has thought about it, rather than typing the first words that came into her head“. Die Handschrift ist ihr später ausdrücklich egal („Don't worry about your handwriting“).",
+					"hr": "Zbog tog truda zna: „she has thought about it, rather than typing the first words that came into her head“. Poslije piše da rukopis nije važan („Don't worry about your handwriting“)."
+				}
+			},
+			{
+				"id": "b2-long-text-0003-4",
+				"stem": "How does the writer answer people who criticise letter writing?",
+				"choices": [
+					"She says it takes up less of her time than her phone used to.",
+					"She agrees that it is mainly for people with a lot of free time.",
+					"She admits that it makes her feel better than other people."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "She argues “the opposite”: one letter a week takes “less than an hour – far less than I used to spend scrolling”.",
+					"de": "Sie behauptet „the opposite“: Ein Brief pro Woche dauert „less than an hour – far less than I used to spend scrolling“.",
+					"hr": "Tvrdi „the opposite“: jedno pismo tjedno traje „less than an hour – far less than I used to spend scrolling“."
+				}
+			},
+			{
+				"id": "b2-long-text-0003-5",
+				"stem": "What does the writer suggest at the end?",
+				"choices": [
+					"sending a letter instead of a message when something is urgent",
+					"writing to one person regularly while still using a phone",
+					"writing every week, but only to friends who live far away"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "She is “not suggesting that we all throw away our phones”; she suggests writing to “one person you care about” once a month. She says letters are useless for urgent things.",
+					"de": "Sie schreibt: „I am not suggesting that we all throw away our phones.“ Sie schlägt vor, einmal im Monat an „one person you care about“ zu schreiben. Für Dringendes seien Briefe „useless“.",
+					"hr": "Piše: „I am not suggesting that we all throw away our phones.“ Predlaže da jednom mjesečno pišemo osobi do koje nam je stalo („one person you care about“). Za hitne stvari pisma su „useless“."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-long-text-0004",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hazelmere Allotment Association, Kettering\nInformation and rules for new plot holders\n\nWelcome to Hazelmere! Our site on Wadcroft Lane has 64 plots of different sizes, a shared tool shed and a small shop that opens on Saturday mornings. Please read this leaflet carefully and keep it somewhere safe. If anything is unclear, ask a member of the committee.\n\nYour tenancy\nTenancies run from 1 October to 30 September. The yearly rent is £38 for a full plot and £21 for a half plot, payable by 31 October. Members aged over 65 and students in full-time education receive a 25% discount. If you join during the year, you pay only for the months that remain.\n\nLooking after your plot\nWe know that everyone has busy periods, but plots must be kept in a reasonable condition. In practice this means that at least three quarters of the area should be dug, planted or prepared for planting between April and September. The committee walks round the site on the first Sunday of every month. If a plot appears to be neglected, the holder will first receive a friendly letter. If there is no improvement within six weeks, the plot may be offered to someone on the waiting list. Please tell us if illness or family reasons are stopping you from working on your plot; we are always happy to be flexible.\n\nSheds, ponds and animals\nYou may put up one shed or greenhouse per plot, but please speak to the committee before you buy one, as there are size limits. Small wildlife ponds are welcome, but they must be covered with a strong net if children visit the site. Hens may be kept on full plots only, with written permission. Cockerels are not allowed, because they have led to complaints from the houses next to the site in the past. Dogs must be kept on a lead at all times.\n\nWater\nThere are six water troughs around the site. To save water, hoses may be used only to fill watering cans, not to water plots directly. The supply is turned off from November to March to protect the pipes from frost.\n\nBonfires and waste\nBonfires are allowed only between 1 November and 28 February, and only before 10 am, when fewer neighbours have their washing out. Please compost garden waste wherever possible. Carpets, old tyres and building materials must never be brought onto the site, as they are expensive for the association to remove.\n\nGetting involved\nThe association is run entirely by volunteers. We hold two work mornings a year, in March and September, when members help to repair paths and fences. New members are especially encouraged to come along – it is the best way to meet the people on the plots around you and to pick up advice from members who have been growing vegetables here for decades."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-long-text-0004-1",
+				"stem": "A person who takes a plot in April …",
+				"choices": [
+					"receives a discount of a quarter.",
+					"pays for the whole year in advance.",
+					"pays less than the full yearly rent."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“If you join during the year, you pay only for the months that remain.” The 25% discount is for members over 65 and full-time students.",
+					"de": "Im Text steht: „If you join during the year, you pay only for the months that remain.“ Die 25 % Ermäßigung gilt für Mitglieder über 65 und Vollzeitstudierende.",
+					"hr": "U tekstu piše: „If you join during the year, you pay only for the months that remain.“ Popust od 25 % vrijedi za članove starije od 65 godina i redovite studente."
+				}
+			},
+			{
+				"id": "b2-long-text-0004-2",
+				"stem": "What happens when a plot looks neglected?",
+				"choices": [
+					"The holder is contacted and given time to improve it.",
+					"The holder loses the plot at the very next monthly walk.",
+					"The holder has to pay extra rent for six weeks."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The holder “will first receive a friendly letter”; only if there is no improvement “within six weeks” may the plot go to someone else.",
+					"de": "Zuerst kommt „a friendly letter“; erst wenn es „no improvement within six weeks“ gibt, kann die Parzelle an jemand anderen gehen.",
+					"hr": "Najprije stiže „a friendly letter“; tek ako nema poboljšanja „within six weeks“, parcela može pripasti nekom drugom."
+				}
+			},
+			{
+				"id": "b2-long-text-0004-3",
+				"stem": "What does the leaflet say about keeping hens?",
+				"choices": [
+					"They may be kept on any plot as long as it has a shed.",
+					"They need written permission and may only be kept on full plots.",
+					"They must be kept in a covered area when children visit."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“Hens may be kept on full plots only, with written permission.” Sheds are a separate rule, and the net for children is about covering ponds.",
+					"de": "Hühner sind nur auf ganzen Parzellen und mit schriftlicher Erlaubnis erlaubt („on full plots only, with written permission“). Die Regel mit den Kindern betrifft das Abdecken von Teichen.",
+					"hr": "Kokoši se smiju držati samo na cijelim parcelama i uz pisanu dozvolu („on full plots only, with written permission“). Pravilo o djeci odnosi se na pokrivanje jezeraca."
+				}
+			},
+			{
+				"id": "b2-long-text-0004-4",
+				"stem": "What does the leaflet say about water?",
+				"choices": [
+					"Each plot has its own water trough.",
+					"Water is only available on Saturdays.",
+					"Plots cannot be watered with a hose."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Hoses may be used “only to fill watering cans, not to water plots directly”. There are six troughs for 64 plots, and Saturday is when the shop opens.",
+					"de": "Schläuche dürfen nur so benutzt werden: „only to fill watering cans, not to water plots directly“. Es gibt sechs Tröge für 64 Parzellen, und samstags vormittags öffnet der Laden – mit dem Wasser hat das nichts zu tun.",
+					"hr": "Crijeva se smiju koristiti „only to fill watering cans, not to water plots directly“. Za 64 parcele postoji šest korita, a subotom ujutro otvorena je trgovina, što nema veze s vodom."
+				}
+			},
+			{
+				"id": "b2-long-text-0004-5",
+				"stem": "Why may bonfires only be lit early in the day?",
+				"choices": [
+					"so that fewer neighbours drying washing outside are affected",
+					"because the water supply is turned off in the afternoons",
+					"so that the smoke does not spoil the work mornings"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Bonfires are allowed only before 10 am, “when fewer neighbours have their washing out”. The water is turned off for the winter months, not in the afternoons.",
+					"de": "Gartenfeuer sind nur vor 10 Uhr erlaubt, also zu einer Zeit, „when fewer neighbours have their washing out“. Das Wasser wird in den Wintermonaten abgestellt, nicht nachmittags.",
+					"hr": "Loženje vatre dopušteno je samo prije 10 sati, „when fewer neighbours have their washing out“. Voda se isključuje zimi, a ne poslijepodne."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-long-text-0005",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Never too late to play\n\nWhen Clifford Thewlis retired from his job as a surveyor at the age of 63, his family expected him to spend more time on the golf course. Instead, he bought a second-hand piano, had it carried up two flights of stairs to his flat in Shrewsbury and booked his first lesson. 'My grandchildren thought it was hilarious,' he says. 'Grandad doing scales! But I'd wanted to play since I was eight, and I'd always found a reason not to.'\n\nClifford is far from unusual. Music teachers across the country report that adults now make up a growing share of their pupils. Dorota Kaczmarek, who has taught piano in Shrewsbury for fifteen years, says that when she started, almost all her students were children preparing for exams. Today, eleven of her twenty-six regular pupils are over forty. 'The pandemic made a lot of people think about what they really wanted to do with their time,' she says. 'Some had played as children and given up; others had never touched a keyboard.'\n\nTeaching adults, she has found, is quite different from teaching children. Adults tend to practise more regularly, because nobody is forcing them, and they ask far more questions. On the other hand, they are often much harder on themselves. 'A ten-year-old makes a mistake and just carries on,' Dorota says. 'An adult stops, apologises and wants to start again from the beginning. A lot of my job is convincing them that mistakes are part of learning, not a sign that they're too old.'\n\nScientists, too, have become interested in older learners. Several studies suggest that learning an instrument later in life may help to keep the brain active, although researchers point out that it is hard to separate the effect of the music from the effect of simply doing something new and sociable. Dorota is cautious about such claims. 'I don't promise anyone a better memory,' she says. 'I promise them that they'll be able to play something they love. That's enough.'\n\nCost can be a barrier. A forty-five-minute lesson with Dorota costs £32, and a good digital piano can cost several hundred pounds. To make lessons more affordable, she now runs a group class for beginners on Wednesday mornings, where six students share the cost and take turns at three keyboards. The group has an extra advantage, she says: students encourage one another and are less embarrassed when they play wrong notes.\n\nClifford, now in his third year of lessons, plays in a small concert for friends and family every December. He admits that his hands still shake. 'But last year my granddaughter asked me to teach her a tune,' he says, smiling. 'Nobody's laughing now.'"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-long-text-0005-1",
+				"stem": "Why did Clifford Thewlis start piano lessons?",
+				"choices": [
+					"His grandchildren persuaded him to try it.",
+					"He had wanted to learn since he was a child.",
+					"He had become bored with playing golf."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "He says “I'd wanted to play since I was eight”. His grandchildren laughed at the idea, and it was his family who expected him to play golf.",
+					"de": "Er sagt: „I'd wanted to play since I was eight.“ Seine Enkel fanden die Idee lustig, und Golf hatte seine Familie von ihm erwartet.",
+					"hr": "Kaže: „I'd wanted to play since I was eight.“ Unucima je ideja bila smiješna, a golf je od njega očekivala obitelj."
+				}
+			},
+			{
+				"id": "b2-long-text-0005-2",
+				"stem": "What has changed in Dorota Kaczmarek's teaching?",
+				"choices": [
+					"Most of her pupils are now preparing for exams.",
+					"She now teaches only people who played as children.",
+					"A much larger share of her pupils are now adults."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "When she started, almost all her pupils were children; “today, eleven of her twenty-six regular pupils are over forty”.",
+					"de": "Anfangs waren fast alle, die bei ihr lernten, Kinder; heute gilt: „eleven of her twenty-six regular pupils are over forty“.",
+					"hr": "Kad je počela, gotovo su svi njezini učenici bili djeca; danas vrijedi: „eleven of her twenty-six regular pupils are over forty“."
+				}
+			},
+			{
+				"id": "b2-long-text-0005-3",
+				"stem": "According to Dorota, adult pupils often …",
+				"choices": [
+					"practise less often than children do.",
+					"are too shy to ask her any questions.",
+					"judge their own playing too strictly."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Adults are “much harder on themselves”: they stop and apologise after a mistake. She says they practise more and ask far more questions.",
+					"de": "Erwachsene sind „much harder on themselves“: Nach einem Fehler hören sie auf und entschuldigen sich. Laut Dorota üben sie mehr und stellen „far more questions“.",
+					"hr": "Odrasli su „much harder on themselves“: nakon pogreške stanu i ispričaju se. Prema Doroti vježbaju više i postavljaju „far more questions“."
+				}
+			},
+			{
+				"id": "b2-long-text-0005-4",
+				"stem": "What is Dorota's attitude to research on music and the brain?",
+				"choices": [
+					"She avoids promising pupils any health benefits.",
+					"She thinks music helps memory more than other hobbies.",
+					"She uses it to persuade older people to take lessons."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "She is “cautious about such claims”: “I don't promise anyone a better memory.” It is the researchers who say the effect of music is hard to separate.",
+					"de": "Sie ist „cautious about such claims“ und sagt: „I don't promise anyone a better memory.“ Dass sich die Wirkung der Musik schwer trennen lässt, sagt die Forschung.",
+					"hr": "Prema takvim je tvrdnjama oprezna („cautious about such claims“) i kaže: „I don't promise anyone a better memory.“ Da se učinak glazbe teško odvaja, kažu istraživači."
+				}
+			},
+			{
+				"id": "b2-long-text-0005-5",
+				"stem": "What does the text say about the group class?",
+				"choices": [
+					"It is cheaper per person, and pupils support each other.",
+					"It is meant for pupils who own a digital piano at home.",
+					"It takes place on Wednesday evenings for a group of six beginners."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "In the group “six students share the cost” and “encourage one another”. It is on Wednesday mornings, and nothing says pupils need their own piano.",
+					"de": "In der Gruppe gilt: „six students share the cost“, und sie „encourage one another“. Der Kurs ist mittwochs vormittags, und ein eigenes Klavier braucht man laut Text nicht.",
+					"hr": "U grupi „six students share the cost“ i „encourage one another“. Održava se srijedom ujutro i nigdje ne piše da treba vlastiti klavir."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-long-text-0006",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Selling the night sky\n\nFor most of his life, Emyr Prosser saw the darkness over his family's sheep farm in mid-Wales as a nuisance. 'It meant torches, muddy boots and walking into gates,' he says. Today he sees it differently. Three nights a week, between October and March, Emyr leads groups of visitors up the hill behind the farmhouse, hands out blankets and flasks of hot chocolate, and points out planets, star clusters and, if they are lucky, the faint band of the Milky Way.\n\nThe valley of Cwm Elerydd, where the Prosser family has farmed for four generations, lies more than twenty miles from the nearest large town. With no street lights and only a handful of houses, it has some of the darkest skies in Britain. That has become valuable. Across the country, more and more people are travelling to remote areas specifically to see the stars, and so-called 'dark sky tourism' now brings business to places that tourists used to visit only in summer.\n\nFor farmers like Emyr, the timing could hardly be better. Income from sheep has fallen in recent years, and the winter months, when the best stargazing is possible, are traditionally the quietest time on the farm. 'In January there isn't much I can do outside during the day,' he explains. 'But at night, this is the best place to be.' Last winter around 900 people joined his tours, paying £18 each, and the family has turned an old barn into two holiday cottages.\n\nNot everyone in the valley was enthusiastic at first. Some neighbours worried about cars on the narrow lanes late at night. Emyr responded by asking visitors to share lifts and by collecting larger groups from the village car park in a minibus. He has also persuaded several neighbours to change their outside lights so that they point downwards, a small change that, he says, has made a noticeable difference.\n\nWhat surprises visitors most, Emyr finds, is not the number of stars but how long it takes to see them. Eyes need about twenty minutes to adjust fully to the dark, and a single glance at a mobile phone screen can undo the process. He therefore asks every group to switch their phones off at the start, which some people find harder than climbing the hill. 'You'd think I'd asked them to hand over their car keys,' he laughs.\n\nEmyr has no plans to give up sheep farming. He describes the tours as 'a second crop' rather than a replacement. But he hopes the visitors take something home with them. 'Most of them live in cities where they can see maybe twenty stars,' he says. 'If they go home and notice how much light we waste, that's a good night's work.'"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-long-text-0006-1",
+				"stem": "How did Emyr use to think of the darkness on his farm?",
+				"choices": [
+					"as something that frightened him as a boy",
+					"as something that made everyday jobs awkward",
+					"as something that was good for his sheep"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "He saw it as “a nuisance”: it meant “torches, muddy boots and walking into gates”. Nothing is said about fear or about the sheep.",
+					"de": "Er sah sie als „a nuisance“: Sie bedeutete „torches, muddy boots and walking into gates“. Von Angst oder den Schafen ist keine Rede.",
+					"hr": "Smatrao ju je smetnjom („a nuisance“): značila je „torches, muddy boots and walking into gates“. O strahu ili ovcama nema ni riječi."
+				}
+			},
+			{
+				"id": "b2-long-text-0006-2",
+				"stem": "Why is dark sky tourism so useful for farmers like Emyr?",
+				"choices": [
+					"It earns money when there is little work on the farm.",
+					"It allows them to keep more sheep through the winter.",
+					"It brings in most of its visitors during the summer."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The best stargazing is in winter, “traditionally the quietest time on the farm”, and income from sheep has fallen. Summer was when tourists used to come.",
+					"de": "Am besten sieht man die Sterne im Winter, „traditionally the quietest time on the farm“, und die Einnahmen aus den Schafen sind gesunken. Im Sommer kamen früher die Touristen.",
+					"hr": "Zvijezde se najbolje vide zimi, a to je „traditionally the quietest time on the farm“; prihodi od ovaca su pali. Ljeti su turisti dolazili i prije."
+				}
+			},
+			{
+				"id": "b2-long-text-0006-3",
+				"stem": "How did Emyr respond to his neighbours' worries?",
+				"choices": [
+					"He moved his tours to an earlier time in the evening.",
+					"He paid his neighbours to change their outside lights.",
+					"He cut down the traffic that his tours bring into the valley."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "He asked visitors “to share lifts” and collected larger groups “in a minibus”. He persuaded neighbours to change their lights; he did not pay them.",
+					"de": "Er bat die Besucher, „to share lifts“, und holte größere Gruppen „in a minibus“ ab. Die Nachbarn hat er überredet („persuaded“), ihre Lampen zu ändern; bezahlt hat er sie nicht.",
+					"hr": "Zamolio je posjetitelje „to share lifts“, a veće grupe vozi „in a minibus“. Susjede je nagovorio („persuaded“) da promijene svjetla, nije im platio."
+				}
+			},
+			{
+				"id": "b2-long-text-0006-4",
+				"stem": "What surprises visitors most on Emyr's tours?",
+				"choices": [
+					"how long it takes before they can see the stars properly",
+					"how many stars can be seen from the valley",
+					"how hard it is to climb the hill in the dark"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Emyr says what surprises them is “not the number of stars but how long it takes to see them”: eyes need about twenty minutes to adjust.",
+					"de": "Laut Emyr überrascht sie „not the number of stars but how long it takes to see them“: Die Augen brauchen etwa zwanzig Minuten.",
+					"hr": "Prema Emyru, iznenadi ih „not the number of stars but how long it takes to see them“: očima treba dvadesetak minuta da se priviknu."
+				}
+			},
+			{
+				"id": "b2-long-text-0006-5",
+				"stem": "What does Emyr hope his visitors will do?",
+				"choices": [
+					"come back and stay in the cottages every winter",
+					"pay more attention to unnecessary lighting at home",
+					"help him make the tours his main source of income"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "He hopes they “notice how much light we waste” when they go home. He calls the tours “a second crop”, not a replacement for farming.",
+					"de": "Er hofft, dass sie zu Hause merken, „how much light we waste“. Die Führungen nennt er „a second crop“, keinen Ersatz für die Landwirtschaft.",
+					"hr": "Nada se da će kod kuće primijetiti „how much light we waste“. Ture naziva „a second crop“, a ne zamjenom za poljoprivredu."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-long-text-0007",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hands on stage: an interview with Keisha Palmer\n\nKeisha Palmer is a British Sign Language interpreter based in Northampton. As well as working in hospitals, schools and offices, she interprets around forty theatre performances a year for deaf audience members. We asked her about her work.\n\nHow did you become an interpreter?\nMy younger brother was born deaf, so I grew up signing at home. I didn't think of it as a skill – it was just how we talked at the dinner table. It was only when a teacher at college told me that interpreters were badly needed that I realised I could make a career of it. Even then, it took me six years of training and practice to qualify.\n\nWhat does interpreting a play involve?\nMuch more preparation than people imagine. For a two-hour show I might spend thirty or forty hours getting ready. I read the script several times, watch rehearsals and sometimes meet the director to understand what each scene is trying to say. The words are only half of it. If a character is being sarcastic, or is secretly in love with someone, the audience needs to see that in my face and body as well as my hands.\n\nWhere do you stand during a performance?\nUsually at the side of the stage, with a light on me so that I can be seen. It's a strange position, because I have to be visible without stealing attention from the actors. Some theatres now place interpreters right inside the action, moving around with the cast. I love that when it works, but it needs a lot of planning with the company, and not every production has the time or money.\n\nWhat's the most difficult kind of show?\nComedy, without doubt. Jokes often depend on a play on words that simply doesn't exist in sign language, so I have to find another way to make it funny – quickly, and without changing the timing. If the hearing audience laughs and the deaf audience is still waiting for the joke, I've failed. Musicals are tiring, too, because I'm interpreting songs as well as dialogue for nearly three hours.\n\nHas anything changed since you started?\nDefinitely. Fifteen years ago, a theatre in a town like ours might offer one interpreted performance a year, often on a weekday afternoon. Now most offer at least one for every major production, and deaf people are increasingly involved in planning them. That matters to me. Deaf audiences should be asked what they want, not just given what hearing people think they need.\n\nWhat do you enjoy most?\nThe moment after a show when deaf audience members come to the front and start chatting to me about the plot, as if we've all been to a party together. That makes the forty hours worthwhile."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-long-text-0007-1",
+				"stem": "How did Keisha realise that she could become an interpreter?",
+				"choices": [
+					"Someone told her that her ability was badly needed.",
+					"Her brother suggested that she should train for it.",
+					"She discovered signing on a course at her college."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "A college teacher “told me that interpreters were badly needed”. She had learnt to sign at home, not at college.",
+					"de": "Sie erzählt, eine Lehrkraft am College habe ihr gesagt, „that interpreters were badly needed“. Gebärden hatte sie zu Hause gelernt, nicht am College.",
+					"hr": "Kaže da joj je netko od nastavnika na koledžu rekao „that interpreters were badly needed“. Znakovni jezik naučila je kod kuće, a ne na koledžu."
+				}
+			},
+			{
+				"id": "b2-long-text-0007-2",
+				"stem": "What does Keisha say a theatre interpreter has to do?",
+				"choices": [
+					"learn the whole script by heart before rehearsals",
+					"show what characters feel, not only what they say",
+					"meet the director before every single performance"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“The words are only half of it”: sarcasm or secret love must show “in my face and body as well as my hands”. She meets the director only “sometimes”.",
+					"de": "„The words are only half of it“: Sarkasmus oder heimliche Liebe muss man „in my face and body as well as my hands“ sehen. Mit der Regie trifft sie sich nur „sometimes“.",
+					"hr": "„The words are only half of it“: sarkazam ili tajna ljubav moraju se vidjeti „in my face and body as well as my hands“. S redateljem ili redateljicom sastaje se samo „sometimes“."
+				}
+			},
+			{
+				"id": "b2-long-text-0007-3",
+				"stem": "What is Keisha's opinion of interpreters moving around with the actors?",
+				"choices": [
+					"It takes far too much attention away from the actors on stage.",
+					"It can work very well but takes a lot of organising.",
+					"It is now the usual position in most theatres."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "She says “I love that when it works, but it needs a lot of planning”. Only “some theatres” do it; usually she stands at the side.",
+					"de": "Sie sagt: „I love that when it works, but it needs a lot of planning.“ Das machen nur manche Theater („some theatres“); meist steht sie am Bühnenrand.",
+					"hr": "Kaže: „I love that when it works, but it needs a lot of planning.“ To rade samo neka kazališta („some theatres“), a ona obično stoji sa strane pozornice."
+				}
+			},
+			{
+				"id": "b2-long-text-0007-4",
+				"stem": "Why does Keisha find comedy especially hard?",
+				"choices": [
+					"Some jokes cannot simply be translated into signs.",
+					"Deaf audiences rarely enjoy comedies as much as dramas.",
+					"Comedies are longer than most other shows."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Jokes often depend on “a play on words that simply doesn't exist in sign language”. It is musicals that last nearly three hours.",
+					"de": "Witze beruhen oft auf „a play on words that simply doesn't exist in sign language“. Fast drei Stunden dauern die Musicals.",
+					"hr": "Šale se često temelje na igri riječi, „a play on words that simply doesn't exist in sign language“. Gotovo tri sata traju mjuzikli."
+				}
+			},
+			{
+				"id": "b2-long-text-0007-5",
+				"stem": "Which change matters most to Keisha?",
+				"choices": [
+					"Interpreted shows are now held on weekday afternoons.",
+					"Theatres have started paying for her preparation time.",
+					"Deaf people now have more say in planning performances."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“Deaf people are increasingly involved in planning them. That matters to me.” Weekday afternoons were typical fifteen years ago.",
+					"de": "„Deaf people are increasingly involved in planning them. That matters to me.“ Nachmittage unter der Woche waren vor fünfzehn Jahren üblich.",
+					"hr": "„Deaf people are increasingly involved in planning them. That matters to me.“ Poslijepodneva radnim danom bila su uobičajena prije petnaest godina."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-long-text-0008",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "On air at lunchtime\n\nEvery weekday at 12.40, the corridors of Penhallow Academy in Helston fill with music, news and the occasional terrible joke. The sound comes from Penhallow FM, a radio station run almost entirely by students aged 12 to 17 from a converted storeroom next to the library. Two years after its first broadcast, the station has more than forty student volunteers and a waiting list of others who want to join.\n\nThe idea came from Duncan Rennie, who teaches English and media studies. He had noticed that many students who rarely spoke in class were confident and funny when they made videos at home. 'I wanted to give them a way to use their voices that didn't feel like a lesson,' he says. The school's parents' association raised £4,200 for microphones, a mixing desk and soundproofing, and a presenter from a local radio station spent two days training the first group of students.\n\nThe station broadcasts for forty minutes every lunchtime through speakers in the canteen and common rooms, and online so that families can listen at home. Each day has a different focus: Monday is school news, Wednesday has interviews with staff and visitors, and on Fridays students choose the music, as long as it passes the 'grandmother test' – nothing they would be embarrassed to play to their gran.\n\nMr Rennie insists that the students are in charge. A team of four older students decides what goes on air, organises the rota and trains new volunteers. Adults step in only if there is a problem. 'We've had a few mistakes, of course,' he admits. 'Someone once read out the wrong lunch menu for a whole week. But they learn far more from sorting out their own mistakes than from being told what to do.'\n\nTeachers say the benefits go beyond radio. Jago Pryce, 15, joined because he enjoyed music but was, in his own words, 'too shy to order a pizza on the phone'. He now presents the Friday show. 'The first time, my hands were shaking so much I couldn't press the buttons,' he says. 'Now I actually look forward to it.' Others have discovered an interest in the technical side: Hafsa Haque, 16, has taught herself to edit sound and is planning to study audio engineering at college.\n\nThere are challenges. Exams mean that many older students have to step back in May and June, and the station sometimes struggles to fill its forty minutes. This year the team plans to solve the problem by recording programmes in advance during the spring. Mr Rennie is also looking for a local business willing to sponsor new equipment, as some of the original microphones are already wearing out."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-long-text-0008-1",
+				"stem": "Why did Duncan Rennie set up the radio station?",
+				"choices": [
+					"to teach his media studies students how to make good videos",
+					"to let quiet students speak up somewhere other than in lessons",
+					"because a presenter from a local radio station suggested it"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Students who “rarely spoke in class” were confident in their own videos, and he wanted a way to use their voices “that didn't feel like a lesson”. The presenter only trained the first group.",
+					"de": "Schüler, die im Unterricht kaum sprachen („rarely spoke in class“), waren in ihren Videos selbstbewusst; er wollte ihnen etwas geben, „that didn't feel like a lesson“. Die Person vom Lokalradio hat nur die erste Gruppe geschult.",
+					"hr": "Neki učenici gotovo nisu govorili na satu („rarely spoke in class“), a u svojim su videima bili samouvjereni; htio im je dati nešto „that didn't feel like a lesson“. Osoba s lokalnog radija samo je obučila prvu skupinu."
+				}
+			},
+			{
+				"id": "b2-long-text-0008-2",
+				"stem": "What is the rule for the music on Fridays?",
+				"choices": [
+					"Songs must be old ones that grandparents will know.",
+					"Songs must be agreed with one of the teachers before the show.",
+					"Songs must be fine to play in front of an older relative."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The “grandmother test” means “nothing they would be embarrassed to play to their gran”. It is not about old songs, and teachers do not choose.",
+					"de": "Der „grandmother test“ bedeutet: „nothing they would be embarrassed to play to their gran“. Es geht nicht um alte Lieder, und die Lehrkräfte wählen nicht aus.",
+					"hr": "„Grandmother test“ znači: „nothing they would be embarrassed to play to their gran“. Ne radi se o starim pjesmama, a nastavnici ne biraju."
+				}
+			},
+			{
+				"id": "b2-long-text-0008-3",
+				"stem": "What does Mr Rennie think about the students' mistakes?",
+				"choices": [
+					"Adults should check each programme before it is broadcast.",
+					"Students gain more by correcting them on their own.",
+					"They have made the station less popular with listeners."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "He says they “learn far more from sorting out their own mistakes than from being told what to do”. Adults step in “only if there is a problem”.",
+					"de": "Er sagt: „they learn far more from sorting out their own mistakes than from being told what to do“. Erwachsene greifen „only if there is a problem“ ein.",
+					"hr": "Kaže: „they learn far more from sorting out their own mistakes than from being told what to do“. Odrasli se uključuju „only if there is a problem“."
+				}
+			},
+			{
+				"id": "b2-long-text-0008-4",
+				"stem": "What do we learn about Jago Pryce?",
+				"choices": [
+					"He mostly works on the technical side of the station.",
+					"He joined because he wanted to read the school news.",
+					"Presenting has helped him to overcome his shyness."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "He was “too shy to order a pizza on the phone” but now presents the Friday show and looks forward to it. Hafsa is the one interested in the technical side.",
+					"de": "Er war „too shy to order a pizza on the phone“, moderiert jetzt aber die Freitagssendung und freut sich darauf. Für die Technik interessiert sich Hafsa.",
+					"hr": "Bio je „too shy to order a pizza on the phone“, a sada vodi petkovu emisiju i veseli joj se. Tehnika zanima Hafsu."
+				}
+			},
+			{
+				"id": "b2-long-text-0008-5",
+				"stem": "How does the team plan to deal with the exam period?",
+				"choices": [
+					"by asking a business to pay for extra presenters",
+					"by letting younger students broadcast shorter shows",
+					"by making some of the programmes before it begins"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The team plans “recording programmes in advance during the spring”. A sponsor is wanted for new equipment, not presenters.",
+					"de": "Das Team plant „recording programmes in advance during the spring“. Ein Sponsor wird für neue Geräte gesucht, nicht für die Moderation.",
+					"hr": "Tim planira „recording programmes in advance during the spring“. Sponzor se traži za novu opremu, a ne za voditelje."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-long-text-0009",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Fellside Paths Trust\nSummer path repair weeks 2026: what you need to know\n\nThank you for your interest in our summer volunteer weeks. Every year, thousands of walkers and heavy rain damage the paths in the valleys around Keswick. Around 120 volunteers help us repair the damage between June and September, and we could not do the work without them. Please read this before you apply.\n\nWho can volunteer?\nPath volunteers must be at least 18 on the first day of their week. Volunteers aged 16 and 17 may join our tree-planting team, as long as a parent or guardian is also volunteering in the same week. No previous experience is needed, but you must attend one of our two online safety sessions, on Wednesday 13 May or Saturday 23 May.\n\nWhat will I do?\nVolunteers clear channels so that rain runs off the paths, move stones, build steps and plant trees. Teams of eight work in Borrowdale, Newlands and St John's in the Vale. We try to give everyone the valley they ask for, but we cannot promise it, and we may need to move you if the weather or the state of the paths changes during the week.\n\nHow much will I work?\nEach week runs from Sunday evening to Saturday morning, with five working days of about seven hours. Places are given out in April, and you will be able to see your week on the volunteer website. Swaps with other volunteers are possible until 1 June; after that, changes can only be made in an emergency. The evenings are free.\n\nWhat do I get?\nIn return, you receive a bed in our bunkhouse at Rosthwaite, with hot showers, three meals a day and the loan of boots, gloves and waterproofs. Every volunteer also gets a year's free membership of the Trust (normally £45). We do not pay travel costs, but our free minibus collects volunteers from Penrith railway station on Sunday afternoon and takes them back on Saturday.\n\nThe deposit\nWe ask every volunteer for a deposit of £60 when their place is confirmed. This is because in past years a number of people booked a free week and then did not turn up. The deposit is returned in full within two weeks of the end of your week. If you cannot come because of illness, please let us know as early as possible and send us a short note from a doctor: your deposit will still be returned.\n\nSafety\nHard hats and boots must be worn at all times on site, and anyone who ignores a team leader's safety instructions will be sent home and will lose their deposit.\n\nApplications open on Monday 2 March and close when all places have been filled, which in recent years has happened within a month."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-long-text-0009-1",
+				"stem": "Someone aged 17 can volunteer at the festival …",
+				"choices": [
+					"in one team only, with a parent or guardian there too.",
+					"on a path team, as long as they are 18 by the end of the summer.",
+					"after they have attended both online safety sessions."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Volunteers aged 16 and 17 may join “our tree-planting team, as long as a parent or guardian is also volunteering in the same week”. Path volunteers must be 18 “on the first day of their week”, and one safety session is enough.",
+					"de": "Mit 16 und 17 kann man im Baumpflanz-Team mithelfen („our tree-planting team“), „as long as a parent or guardian is also volunteering in the same week“. Für die Wegeteams gilt „at least 18 on the first day of their week“, und eine Sicherheitsschulung genügt.",
+					"hr": "S 16 i 17 godina može se raditi u timu za sadnju drveća („our tree-planting team“), „as long as a parent or guardian is also volunteering in the same week“. Za rad na stazama vrijedi „at least 18 on the first day of their week“, a dovoljna je jedna obuka o sigurnosti."
+				}
+			},
+			{
+				"id": "b2-long-text-0009-2",
+				"stem": "What does the text say about where volunteers work?",
+				"choices": [
+					"Volunteers may not get the valley they have asked for.",
+					"Each team stays in one valley for the whole week.",
+					"Experienced volunteers always work on the highest paths."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“We try to give everyone the valley they ask for, but we cannot promise it”, and people may be moved during the week.",
+					"de": "„We try to give everyone the valley they ask for, but we cannot promise it“, und man kann während der Woche umgesetzt werden.",
+					"hr": "„We try to give everyone the valley they ask for, but we cannot promise it“, a tijekom tjedna ljude se može premjestiti."
+				}
+			},
+			{
+				"id": "b2-long-text-0009-3",
+				"stem": "After 1 June, volunteers can …",
+				"choices": [
+					"still swap weeks on the volunteer website.",
+					"ask to be moved to a different valley instead.",
+					"change their week only for a serious reason."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Swaps are possible “until 1 June; after that, changes can only be made in an emergency”.",
+					"de": "Tauschen ist möglich „until 1 June; after that, changes can only be made in an emergency“.",
+					"hr": "Zamjene su moguće „until 1 June; after that, changes can only be made in an emergency“."
+				}
+			},
+			{
+				"id": "b2-long-text-0009-4",
+				"stem": "Why does the festival ask for a deposit?",
+				"choices": [
+					"Some earlier volunteers did not come for the week they chose.",
+					"It helps to pay for the meals and the beds that volunteers get.",
+					"It covers the cost of the minibus from the railway station."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "In past years “a number of people booked a free week and then did not turn up”. The minibus is free.",
+					"de": "Im Text steht: „in past years a number of people booked a free week and then did not turn up“. Der Kleinbus ist kostenlos.",
+					"hr": "U tekstu piše: „in past years a number of people booked a free week and then did not turn up“. Kombi od kolodvora je besplatan."
+				}
+			},
+			{
+				"id": "b2-long-text-0009-5",
+				"stem": "A volunteer who cannot come because they are ill …",
+				"choices": [
+					"will lose the deposit but may book another week.",
+					"will have to work an extra week another year.",
+					"will get the money back if they can show proof."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "They should tell the Trust early and “send us a short note from a doctor: your deposit will still be returned”.",
+					"de": "Man soll früh Bescheid geben und ein Attest schicken: „send us a short note from a doctor: your deposit will still be returned“.",
+					"hr": "Treba se javiti što prije i poslati liječničku potvrdu: „send us a short note from a doctor: your deposit will still be returned“."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-long-text-0010",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Adventure between five and nine\n\nRadosław Nowicki has a demanding job, two young children and, like most people, very little free time. Yet once a month, after a full day at the office, he packs a sleeping bag, a small stove and a waterproof cover into a rucksack, takes a bus out of Matlock and spends the night on a hillside in the Peak District. By nine the next morning he is back at his desk.\n\n'People think adventure has to mean a month in the mountains or crossing a desert,' he says. 'I can't do that, and honestly, I don't need to. One night under the sky does something to my head that a week on a beach doesn't.'\n\nRadosław is one of a growing number of people taking what have become known as 'microadventures': short, cheap, simple trips that fit around ordinary working lives. The idea is not new – people have always gone camping – but it has become far more popular in recent years, helped by social media, where photos of sunrises seen from sleeping bags attract thousands of likes. Outdoor shops report rising sales of lightweight camping equipment, and several books on the subject have become bestsellers.\n\nSupporters say the attraction lies in the contrast. Spending a single night in a wild place, after a day of emails and meetings, makes the experience feel bigger than it really is. 'Your normal life is still there, an hour away,' says Radosław. 'That's what makes it exciting. You're doing something unusual without giving anything up.'\n\nNot everyone is pleased. Rangers in several national parks have complained about people leaving rubbish, lighting fires on dry ground and parking in passing places on narrow roads. It is also important to know the law. In most of England and Wales, camping without the landowner's permission is not allowed, apart from a few areas such as parts of Dartmoor. Scotland has different rules, which allow wild camping on most unenclosed land as long as people behave responsibly. Radosław always asks a farmer he knows before he camps on her land, and he never lights a fire.\n\nExperts also warn beginners not to underestimate the weather. Even in summer, temperatures on high ground can fall close to freezing at night, and mist can come down quickly. Radosław admits that his first trip was a disaster. 'I took a summer sleeping bag in October and didn't sleep at all,' he laughs. 'I spent the whole night doing exercises to keep warm.'\n\nHe has since persuaded two colleagues to join him, and his six-year-old daughter is already asking when she can come. 'That's my next project,' he says. 'Maybe in the garden first.'"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-long-text-0010-1",
+				"stem": "What does Radosław say about long, ambitious adventures?",
+				"choices": [
+					"He would choose them if he had more free time.",
+					"He can get the benefits of the outdoors without them.",
+					"He enjoyed them much more before his two children were born."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "About a month in the mountains he says “I can't do that, and honestly, I don't need to”: one night outside does him more good than a week on a beach.",
+					"de": "Über einen Monat in den Bergen sagt er: „I can't do that, and honestly, I don't need to.“ Eine Nacht draußen bringt ihm mehr als eine Woche am Strand.",
+					"hr": "O mjesecu u planinama kaže: „I can't do that, and honestly, I don't need to.“ Jedna noć vani bolje mu djeluje nego tjedan na plaži."
+				}
+			},
+			{
+				"id": "b2-long-text-0010-2",
+				"stem": "According to the text, microadventures have become more popular partly because …",
+				"choices": [
+					"people share pictures of them online.",
+					"camping equipment has become cheaper.",
+					"national parks have started to promote them."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Their popularity has been “helped by social media, where photos of sunrises … attract thousands of likes”. The text says sales of equipment are rising, not prices falling.",
+					"de": "Im Text steht „helped by social media, where photos of sunrises seen from sleeping bags attract thousands of likes“. Die Verkäufe steigen („rising sales“); dass die Preise sinken, steht dort nicht.",
+					"hr": "U tekstu piše „helped by social media, where photos of sunrises seen from sleeping bags attract thousands of likes“. Prodaja raste („rising sales“), a nigdje ne piše da je oprema jeftinija."
+				}
+			},
+			{
+				"id": "b2-long-text-0010-3",
+				"stem": "Why does Radosław find these trips exciting?",
+				"choices": [
+					"He gets the chance to travel a long way from his home and job.",
+					"He has a brief break from routine without losing anything.",
+					"He can spend several days without looking at emails."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“Your normal life is still there, an hour away … You're doing something unusual without giving anything up.”",
+					"de": "Er sagt: „Your normal life is still there, an hour away … You're doing something unusual without giving anything up.“",
+					"hr": "Kaže: „Your normal life is still there, an hour away … You're doing something unusual without giving anything up.“"
+				}
+			},
+			{
+				"id": "b2-long-text-0010-4",
+				"stem": "What does the text say about camping in England and Wales?",
+				"choices": [
+					"Campers usually need the landowner to agree.",
+					"It is allowed on most land if people are careful.",
+					"It has recently been banned in all national parks."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“In most of England and Wales, camping without the landowner's permission is not allowed.” Camping on most land with responsible behaviour describes Scotland.",
+					"de": "Im Text steht: „In most of England and Wales, camping without the landowner's permission is not allowed.“ Zelten auf dem meisten Land bei verantwortungsvollem Verhalten gilt für Schottland.",
+					"hr": "U tekstu piše: „In most of England and Wales, camping without the landowner's permission is not allowed.“ Kampiranje na većini zemljišta uz odgovorno ponašanje odnosi se na Škotsku."
+				}
+			},
+			{
+				"id": "b2-long-text-0010-5",
+				"stem": "What went wrong on Radosław's first trip?",
+				"choices": [
+					"He got lost when mist came down on the hill.",
+					"His fire went out and he couldn't cook.",
+					"His equipment was wrong for the time of year."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "He “took a summer sleeping bag in October” and was too cold to sleep. He never lights a fire, and the mist is a general warning.",
+					"de": "Er sagt: „I took a summer sleeping bag in October and didn't sleep at all.“ Feuer macht er nie, und der Nebel ist nur eine allgemeine Warnung.",
+					"hr": "Kaže: „I took a summer sleeping bag in October and didn't sleep at all.“ Vatru nikad ne pali, a magla je samo opće upozorenje."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-long-text-0011",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Why I unplugged my smart home\nby Heledd Rowlands\n\nWhen my partner Iolo and I moved into our house in Machynlleth three years ago, he was determined to make it 'smart'. Within six months we had a speaker in the kitchen that answered questions, light bulbs that changed colour from an app, a thermostat that learnt our routines and a doorbell with a camera. I was sceptical, but I have to admit that some of it was fun at first. Turning the lights off from bed without getting up felt like living in the future.\n\nThe problems started slowly. One evening the internet went down during a storm, and we discovered that we couldn't switch on half the lights in the house. Another time, the thermostat decided we were on holiday and turned the heating off on a freezing Saturday in February, simply because it hadn't noticed us moving around. Each time, Iolo patiently spent an hour fixing it. Each time, I wondered what exactly we had gained.\n\nThen there was the question of privacy. I am not someone who thinks companies are listening to every word I say. But when I looked at the settings of the kitchen speaker, I found that it had saved recordings of hundreds of our questions, going back more than a year. I deleted them, of course, but the feeling that something in my kitchen was keeping a diary of our lives didn't go away.\n\nWhat finally convinced me, though, was neither the breakdowns nor the recordings. It was the way the gadgets changed our habits. We had stopped thinking about simple things. Neither of us knew what temperature the house was set to. Iolo had forgotten how to set an alarm on an ordinary clock. And our eight-year-old nephew, visiting at Easter, stood in the bathroom asking a light switch to turn itself on.\n\nSo last autumn we made a deal. We kept the things that genuinely make life easier – the doorbell camera is useful when we are out and a parcel arrives – and replaced the rest with ordinary versions: normal bulbs, a thermostat with a dial, and a radio in the kitchen instead of a speaker that talks back. It cost us about £90 in total.\n\nI am not telling anybody else what to do. Many people, particularly those who find it difficult to move around their homes, find these devices enormously helpful, and I would never suggest otherwise. My point is simply that 'smart' should not automatically mean 'better'. Before you buy the next clever gadget, ask yourself what problem it actually solves. In our house, the honest answer was often: none."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-long-text-0011-1",
+				"stem": "How did the writer feel about the smart devices at the beginning?",
+				"choices": [
+					"She was keener on them than her partner was.",
+					"She had doubts, but she enjoyed some of them.",
+					"She found all of them useless from the start."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“I was sceptical, but I have to admit that some of it was fun at first.” It was Iolo who was determined to buy them.",
+					"de": "Sie schreibt: „I was sceptical, but I have to admit that some of it was fun at first.“ Iolo war derjenige, der das Haus unbedingt ‚smart‘ machen wollte.",
+					"hr": "Piše: „I was sceptical, but I have to admit that some of it was fun at first.“ Iolo je bio taj koji je kuću odlučno htio učiniti ‚smart‘."
+				}
+			},
+			{
+				"id": "b2-long-text-0011-2",
+				"stem": "What did the writer think when the devices went wrong?",
+				"choices": [
+					"She was not sure they were worth all the trouble.",
+					"She was annoyed that Iolo could not repair them.",
+					"She was worried about how much repairs would cost."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Iolo fixed them each time, but she “wondered what exactly we had gained”. Nothing is said about repair costs.",
+					"de": "Iolo hat sie jedes Mal repariert, aber sie fragte sich, „what exactly we had gained“. Von Reparaturkosten ist nicht die Rede.",
+					"hr": "Iolo ih je svaki put popravio, ali ona se pitala „what exactly we had gained“. O troškovima popravka nema ni riječi."
+				}
+			},
+			{
+				"id": "b2-long-text-0011-3",
+				"stem": "How did the writer react to the recordings on the speaker?",
+				"choices": [
+					"She still felt uneasy after she had deleted them.",
+					"She became certain that the company was listening.",
+					"She asked Iolo to throw the speaker away that day."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "She deleted them, “but the feeling that something in my kitchen was keeping a diary of our lives didn't go away”. She says she does not think companies listen to every word.",
+					"de": "Sie löschte sie, „but the feeling that something in my kitchen was keeping a diary of our lives didn't go away“. Dass Firmen jedes Wort mithören, glaubt sie nicht.",
+					"hr": "Izbrisala ih je, „but the feeling that something in my kitchen was keeping a diary of our lives didn't go away“. Ne misli da tvrtke slušaju svaku riječ."
+				}
+			},
+			{
+				"id": "b2-long-text-0011-4",
+				"stem": "What was the main reason the writer got rid of most of the devices?",
+				"choices": [
+					"They stopped working when the internet was down.",
+					"They had both forgotten some simple everyday skills.",
+					"Their young nephew had been frightened by the smart lights."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“What finally convinced me … was neither the breakdowns nor the recordings. It was the way the gadgets changed our habits.”",
+					"de": "Sie schreibt: „What finally convinced me, though, was neither the breakdowns nor the recordings. It was the way the gadgets changed our habits.“",
+					"hr": "Piše: „What finally convinced me, though, was neither the breakdowns nor the recordings. It was the way the gadgets changed our habits.“"
+				}
+			},
+			{
+				"id": "b2-long-text-0011-5",
+				"stem": "What is the writer's main message?",
+				"choices": [
+					"Smart devices are only useful for people with health problems.",
+					"Everybody should replace smart devices with ordinary ones.",
+					"Think about what a gadget is really for before buying it."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Her point is that “'smart' should not automatically mean 'better'” and that we should ask “what problem it actually solves”. She says she is “not telling anybody else what to do”.",
+					"de": "Sie meint: „‚smart‘ should not automatically mean ‚better‘“, und man solle fragen, „what problem it actually solves“. Außerdem sagt sie: „I am not telling anybody else what to do.“",
+					"hr": "Poruka joj je: „‚smart‘ should not automatically mean ‚better‘“, i da se zapitamo „what problem it actually solves“. Kaže i: „I am not telling anybody else what to do.“"
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-long-text-0012",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "From code to curds\n\nFive years ago, Fionnuala McCusker spent her days writing software for a bank in Belfast. Today she gets up at half past five to milk forty goats on a small farm near Downpatrick, in County Down, and spends her mornings turning their milk into cheese. 'People ask if I miss the office,' she says. 'I miss the coffee machine. That's about it.'\n\nThe change was not as sudden as it sounds. Fionnuala grew up on the farm, which her parents ran mainly for sheep, and she had always helped at weekends. When her father began to talk about retiring, nobody in the family wanted to take on the sheep, and it looked as if the farm would have to be sold. Fionnuala had read that goat's cheese was becoming more popular in Irish restaurants, so she spent a year taking evening classes in cheesemaking while still working full-time. 'My first attempts were terrible,' she admits. 'One batch was so hard we used it as a doorstop.'\n\nToday her business, Slievebrack Dairy, produces around 120 kilograms of cheese a week, from a soft fresh cheese to a firmer one that is left to mature for three months. Most of it is sold at farmers' markets in Belfast and Newry and to about a dozen restaurants, but Fionnuala has recently started selling online as well.\n\nShe believes her years in IT have helped more than people might expect. 'Cheesemaking is all about controlling conditions – temperature, time, acidity,' she says. 'I record everything, just as I used to when I was testing software. When something goes wrong, I can usually work out why.' She has also built her own website and an ordering system for restaurants, which saves her hours every week.\n\nThat said, she does not want to give the impression that the life is easy. Goats need milking twice a day, every day, and Fionnuala has taken only four days' holiday in the past two years. Her income is lower than it was at the bank, and it varies a lot: a wet summer, when fewer people go to markets, can be a difficult time. 'You have to really love it,' she says. 'If you're doing it because it looks lovely on social media, you won't last a winter.'\n\nHer parents, who still live in the farmhouse, are now her biggest supporters, although her father was doubtful at first. 'He told me goats were more trouble than they were worth,' she laughs. 'Now he talks to them more than he talks to me.' Next year she hopes to employ her first full-time member of staff and, finally, to take a proper holiday."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-long-text-0012-1",
+				"stem": "Why did Fionnuala decide to change her career?",
+				"choices": [
+					"She had become very unhappy with office work.",
+					"Otherwise the family might have had to sell the farm.",
+					"Her father asked her to take over the sheep."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Nobody wanted to take on the sheep, “and it looked as if the farm would have to be sold”. She never says she was unhappy at the office.",
+					"de": "Niemand wollte die Schafe übernehmen, „and it looked as if the farm would have to be sold“. Dass sie im Büro unglücklich war, sagt sie nicht.",
+					"hr": "Nitko nije htio preuzeti ovce, „and it looked as if the farm would have to be sold“. Ne kaže da je u uredu bila nesretna."
+				}
+			},
+			{
+				"id": "b2-long-text-0012-2",
+				"stem": "How did Fionnuala prepare for her new work?",
+				"choices": [
+					"She spent a year working in an Irish restaurant.",
+					"She sold her very first cheeses at a market in Belfast.",
+					"She learnt the skill while she still had her old job."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "She “spent a year taking evening classes in cheesemaking while still working full-time”. Her first cheeses were “terrible”.",
+					"de": "Sie besuchte ein Jahr lang Abendkurse im Käsemachen, „while still working full-time“. Ihre ersten Versuche waren „terrible“.",
+					"hr": "Godinu dana pohađala je večernji tečaj izrade sira, „while still working full-time“. Prvi pokušaji bili su joj „terrible“."
+				}
+			},
+			{
+				"id": "b2-long-text-0012-3",
+				"stem": "Why does she think her years in IT are useful now?",
+				"choices": [
+					"They mean she is now able to sell most of her cheese over the internet.",
+					"They helped her to borrow money from the bank to start the dairy.",
+					"They taught her to keep careful notes and find the causes of faults."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“I record everything, just as I used to when I was testing software. When something goes wrong, I can usually work out why.” Most cheese is still sold at markets and to restaurants.",
+					"de": "Sie sagt: „I record everything, just as I used to when I was testing software. When something goes wrong, I can usually work out why.“ Der meiste Käse wird noch auf Märkten und an Restaurants verkauft.",
+					"hr": "Kaže: „I record everything, just as I used to when I was testing software. When something goes wrong, I can usually work out why.“ Većina sira i dalje se prodaje na tržnicama i restoranima."
+				}
+			},
+			{
+				"id": "b2-long-text-0012-4",
+				"stem": "What does she say about the difficult side of her work?",
+				"choices": [
+					"Restaurants are often slow to pay for their orders.",
+					"She earns less, and her income is not regular.",
+					"Winter is the time when she sells the least cheese."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“Her income is lower than it was at the bank, and it varies a lot.” A wet summer, not winter, can be a difficult time.",
+					"de": "Im Text steht: „Her income is lower than it was at the bank, and it varies a lot.“ Schwierig kann „a wet summer“ sein, nicht der Winter.",
+					"hr": "U tekstu piše: „Her income is lower than it was at the bank, and it varies a lot.“ Teško može biti „a wet summer“, a ne zima."
+				}
+			},
+			{
+				"id": "b2-long-text-0012-5",
+				"stem": "How has her father's attitude changed?",
+				"choices": [
+					"He still believes goats are too much trouble to keep.",
+					"He now seems to have grown very fond of the goats.",
+					"He would now like the farm to go back to sheep."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "He once said goats “were more trouble than they were worth”, but “now he talks to them more than he talks to me”.",
+					"de": "Früher sagte er, Ziegen seien „more trouble than they were worth“, aber: „Now he talks to them more than he talks to me.“",
+					"hr": "Nekad je govorio da su koze „more trouble than they were worth“, a sada: „Now he talks to them more than he talks to me.“"
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-long-text-0013",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Four days, same pay: one firm's experiment\n\nLast spring, Copperline Design, a company of nineteen people in Spalding that designs packaging for food producers, tried something its managing director had been thinking about for years. For six months, every member of staff worked four days a week instead of five, for the same salary. The only condition was that the amount of work completed should not fall.\n\n'I was nervous,' admits Rukhsana Mirza, who started the business in 2014. 'Our clients expect quick answers, and I was worried they would feel we had become less reliable. But I kept reading that tired people make more mistakes, and I could see that happening in our own office.'\n\nTo make the plan work, the team had to look carefully at how they spent their time. They discovered that the average designer was spending almost nine hours a week in meetings, many of which, in Rukhsana's words, 'could have been an email'. Meetings were limited to thirty minutes, and Tuesday and Thursday mornings became 'quiet time', when nobody was allowed to send messages or ask colleagues questions unless something was urgent. To make sure clients could always reach someone, staff were divided into two groups: half took Mondays off, the other half Fridays.\n\nThe results surprised even the most sceptical members of the team. According to the company's figures, the number of projects finished on time went up slightly, and the number of days lost to illness fell by almost half. In an anonymous survey at the end of the trial, seventeen of the nineteen employees said they felt less stressed. Several said they used their extra day for hobbies, sport or family, while others simply did their shopping and housework so that the weekend was really free.\n\nNot everything went smoothly. Senior designer Lyndon Ellwood found the first weeks exhausting. 'Fitting five days into four meant I had no time to chat or take a proper break,' he says. 'It took me a while to understand that working faster isn't the same as working more cleverly.' One client also complained in the second month that a designer was not available on a Friday, and the company had to improve the way information was passed between the two groups.\n\nAt the end of the trial, every member of staff voted to keep the four-day week, and Rukhsana agreed. She is careful, however, not to present it as a solution for every business. 'It works for us because our work can be measured by results, not by hours,' she says. 'A hospital or a bus company would face very different problems. But I'd encourage any manager at least to question whether five days is really necessary.'"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-long-text-0013-1",
+				"stem": "What was Rukhsana Mirza's main worry before the trial?",
+				"choices": [
+					"Clients might start to see the company as less dependable.",
+					"Her staff would make many more mistakes than they usually did.",
+					"She would have to reduce the salaries of her employees."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "She “was worried they would feel we had become less reliable”. Mistakes by tired people were a reason for the trial, not a worry about it.",
+					"de": "Sie sagt: „I was worried they would feel we had become less reliable.“ Fehler müder Menschen waren ein Grund für den Versuch, keine Sorge.",
+					"hr": "Kaže: „I was worried they would feel we had become less reliable.“ Pogreške umornih ljudi bile su razlog za pokus, a ne briga."
+				}
+			},
+			{
+				"id": "b2-long-text-0013-2",
+				"stem": "What did the team discover about meetings?",
+				"choices": [
+					"Designers did not have enough of them.",
+					"Most of them took place in quiet time.",
+					"A lot of them were not really necessary."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Many meetings “could have been an email”, so they were limited to thirty minutes. Quiet time was when nobody was to disturb colleagues.",
+					"de": "Viele Besprechungen, sagt Rukhsana, „could have been an email“; deshalb wurden sie auf dreißig Minuten begrenzt. In der „quiet time“ durfte man Kollegen gerade nicht stören.",
+					"hr": "Za mnoge sastanke Rukhsana kaže da „could have been an email“, pa su ograničeni na trideset minuta. U „quiet time“ upravo se nije smjelo ometati kolege."
+				}
+			},
+			{
+				"id": "b2-long-text-0013-3",
+				"stem": "Why were the staff divided into two groups?",
+				"choices": [
+					"so that one half could work longer hours than the other",
+					"so that the meetings would have fewer people in them",
+					"so that clients could contact somebody every weekday"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Staff were divided “to make sure clients could always reach someone”: half had Mondays off, half Fridays.",
+					"de": "Die Belegschaft wurde geteilt, „to make sure clients could always reach someone“: Die eine Hälfte hatte montags frei, die andere freitags.",
+					"hr": "Zaposlenici su podijeljeni „to make sure clients could always reach someone“: pola je imalo slobodan ponedjeljak, pola petak."
+				}
+			},
+			{
+				"id": "b2-long-text-0013-4",
+				"stem": "What did Lyndon Ellwood learn during the trial?",
+				"choices": [
+					"that speed alone did not make him more productive",
+					"that he would much rather go back to a five-day week",
+					"that he needed more time to chat with colleagues"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "He had to understand “that working faster isn't the same as working more cleverly”. At the end, all staff voted to keep the four-day week.",
+					"de": "Er musste erst verstehen, „that working faster isn't the same as working more cleverly“. Am Ende stimmten alle für die Vier-Tage-Woche.",
+					"hr": "Morao je shvatiti „that working faster isn't the same as working more cleverly“. Na kraju su svi glasali za četverodnevni tjedan."
+				}
+			},
+			{
+				"id": "b2-long-text-0013-5",
+				"stem": "What does Rukhsana think about other businesses?",
+				"choices": [
+					"Every company should introduce a four-day week soon.",
+					"The idea may not suit every type of work.",
+					"A four-day week would work best in hospitals."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "She is “careful … not to present it as a solution for every business”: a hospital or a bus company “would face very different problems”.",
+					"de": "Sie achtet darauf, es nicht als Lösung für alle darzustellen („not to present it as a solution for every business“): „A hospital or a bus company would face very different problems.“",
+					"hr": "Pazi da to ne predstavi kao rješenje za sve („not to present it as a solution for every business“): „A hospital or a bus company would face very different problems.“"
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-long-text-0014",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Carrick Reach Sailing School, Falmouth\nBooking conditions for dinghy courses 2026\n\nBy paying a deposit, you agree to these conditions.\n\n1. Booking and payment\nA place is reserved once we receive a deposit of 30% of the course fee. The rest must be paid no later than four weeks before the course starts. If you book less than four weeks in advance, the full fee is due when you book. Prices include the use of a boat, a wetsuit, a buoyancy aid and all teaching materials, but not lunch.\n\n2. Who can take part\nAdult courses are open to anyone aged 16 or over. Young people aged 12 to 15 may join an adult course only if they are accompanied by a parent or another adult who is also taking part. You do not need to be a strong swimmer, but you must be able to swim 50 metres in light clothing and feel comfortable in deep water. Please tell us about any medical condition when you book; this will normally not stop you from sailing, but our instructors need to know.\n\n3. Weather\nSailing depends on the weather, and safety always comes first. If the wind is too strong or too light for teaching on the water, instructors will run sessions on land, covering subjects such as knots, the rules for avoiding other boats and how to read weather forecasts. These sessions are part of the course, and no refund is given for them. If more than half of the course cannot take place for reasons of weather, you will be offered a free place on another course in the same year.\n\n4. If you cancel\nIf you cancel more than four weeks before the start of the course, we will return your payment, apart from a £25 administration fee. If you cancel less than four weeks before, we cannot give a refund, but you may transfer your place to a friend of a similar level free of charge.\n\n5. If we cancel\nVery occasionally, we may have to cancel a course, for example if too few people have booked. In this case, you can choose between a full refund and a place on another date. We are not responsible for other costs, such as accommodation or train tickets, so please check that your course is confirmed before you book these.\n\n6. What to bring\nBring warm layers, a waterproof jacket, shoes that can get wet (bare feet are not allowed in the boats) and a towel. Spare clothes are a good idea, as most beginners end up in the water at least once – this is quite normal.\n\n7. Certificates\nAt the end of the course, students who have reached the required standard receive a certificate. This is decided by the instructors; attending every session does not on its own guarantee a certificate."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-long-text-0014-1",
+				"stem": "Someone who books a course three weeks before it begins must …",
+				"choices": [
+					"pay 30% of the fee at the time of booking.",
+					"pay the whole fee straight away.",
+					"pay the rest of the fee a week later."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“If you book less than four weeks in advance, the full fee is due when you book.” The 30% deposit is for earlier bookings.",
+					"de": "Im Text steht: „If you book less than four weeks in advance, the full fee is due when you book.“ Die 30 % Anzahlung gilt für frühere Buchungen.",
+					"hr": "U tekstu piše: „If you book less than four weeks in advance, the full fee is due when you book.“ Polog od 30 % vrijedi za ranije rezervacije."
+				}
+			},
+			{
+				"id": "b2-long-text-0014-2",
+				"stem": "What is true about young people under 16?",
+				"choices": [
+					"They need an adult with them who is also a student on the course.",
+					"They are not allowed to take part in adult courses at all.",
+					"They have to bring a note from their doctor when they book a place."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Those aged 12 to 15 may join “only if they are accompanied by a parent or another adult who is also taking part”. Medical conditions must be mentioned by everyone, without a note.",
+					"de": "12- bis 15-Jährige dürfen nur mitmachen, „if they are accompanied by a parent or another adult who is also taking part“. Ein ärztliches Attest wird nicht verlangt.",
+					"hr": "Mladi od 12 do 15 godina smiju sudjelovati samo „if they are accompanied by a parent or another adult who is also taking part“. Liječnička potvrda ne traži se."
+				}
+			},
+			{
+				"id": "b2-long-text-0014-3",
+				"stem": "What happens if the wind is not suitable for sailing lessons?",
+				"choices": [
+					"Students are taught other skills on land.",
+					"Students get part of their money back.",
+					"The whole course is moved to another date."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Instructors “will run sessions on land” on knots, rules and forecasts, and “no refund is given for them”. Another course is offered only if more than half is lost.",
+					"de": "Dann gibt es „sessions on land“ (Knoten, Regeln, Wetterberichte), und „no refund is given for them“. Einen anderen Kurs gibt es nur, wenn mehr als die Hälfte ausfällt.",
+					"hr": "Tada se održava nastava na kopnu („sessions on land“: čvorovi, pravila, prognoze), a za nju vrijedi „no refund is given for them“. Drugi tečaj nudi se samo ako otpadne više od pola."
+				}
+			},
+			{
+				"id": "b2-long-text-0014-4",
+				"stem": "A student who cancels two weeks before the course …",
+				"choices": [
+					"gets back everything except the £25 fee.",
+					"can let a friend take the place at no extra cost.",
+					"loses the deposit but gets the rest back."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Within four weeks “we cannot give a refund, but you may transfer your place to a friend … free of charge”. The £25 fee applies to earlier cancellations.",
+					"de": "Bei einer Absage innerhalb von vier Wochen gilt: „we cannot give a refund, but you may transfer your place to a friend … free of charge“. Die 25 £ gelten bei früherer Absage.",
+					"hr": "Za otkazivanje unutar četiri tjedna vrijedi: „we cannot give a refund, but you may transfer your place to a friend … free of charge“. Naknada od 25 £ vrijedi za ranije otkazivanje."
+				}
+			},
+			{
+				"id": "b2-long-text-0014-5",
+				"stem": "Students receive a certificate if …",
+				"choices": [
+					"they have been present at every single session of the course.",
+					"the instructors decide that their sailing is good enough.",
+					"they manage to finish the course without falling in."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Certificates go to students “who have reached the required standard”, decided “by the instructors”; attending every session “does not on its own guarantee” one.",
+					"de": "Ein Zertifikat bekommen „students who have reached the required standard“, und das entscheiden „the instructors“. Die Teilnahme an allen Einheiten „does not on its own guarantee a certificate“.",
+					"hr": "Potvrdu dobivaju „students who have reached the required standard“, a o tome odlučuju „the instructors“. Prisutnost na svim satima „does not on its own guarantee a certificate“."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-long-text-0015",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "The man who makes footsteps: an interview with Nikhil Bhattacharya\n\nWhen you watch a film and hear a coat rustle, a cup being put down or footsteps crossing a wooden floor, there is a good chance that none of those sounds were recorded while the scene was being filmed. They were added later by a foley artist – someone who performs sounds in a studio while watching the pictures on a screen. Nikhil Bhattacharya has done the job for twelve years in a studio in Ealing, west London.\n\nWhy aren't the original sounds good enough?\nOn a film set, the microphones are pointed at the actors' faces, because the most important thing is to record the dialogue clearly. Everything else is either too quiet or mixed with noise from the crew, traffic or the weather. Also, when a film is sold abroad, the dialogue is often replaced with another language, so all the other sounds need to exist separately.\n\nHow did you get into it?\nBy chance. I studied music technology and wanted to be a recording engineer for bands. During my last year at university I helped out for a week at a sound studio, and they needed someone to walk in high heels for a scene. I was the only person who was willing to do it. I loved it immediately.\n\nWhat does a typical day look like?\nWe usually work on about ten minutes of film a day. First we do the footsteps for each character, then the 'moves' – the sound of clothes as people move – and finally the specific sounds, like keys, doors or food. A lot of it is surprisingly physical. By the end of a day I've often walked several miles without leaving the room.\n\nWhat objects do you use?\nAlmost anything. Our storeroom is full of shoes, chains, umbrellas and boxes of gravel. Many sounds aren't made with the object you see on screen. A bag of frozen peas makes a good sound for walking on snow, and an old leather glove flapped in the air sounds more like a bird's wings than a real bird does.\n\nIs it difficult to get the timing right?\nThat's the hardest part. Each footstep has to happen at exactly the same moment as on screen, and the character's mood has to be in it. An angry person walks differently from someone who is tired or nervous. Beginners usually concentrate on the sound and forget the acting.\n\nWill computers replace you?\nThere are huge sound libraries now, and they're useful for things like car engines. But a library can't watch an actor and react to them. If a footstep sounds even slightly wrong, the audience notices that something is false, even if they can't say what. I think there will be work for people like me for a long time yet."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-long-text-0015-1",
+				"stem": "Why are the sounds recorded during filming often not used?",
+				"choices": [
+					"Everyday noises are louder on set than the dialogue.",
+					"Every film is filmed again when it is sold abroad.",
+					"The recording is focused mainly on what the actors say."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "On set “the microphones are pointed at the actors' faces” to record the dialogue; other sounds are “too quiet or mixed with noise”.",
+					"de": "Am Set gilt: „the microphones are pointed at the actors' faces“, damit der Dialog klar ist; alles andere ist „either too quiet or mixed with noise“.",
+					"hr": "Na snimanju vrijedi: „the microphones are pointed at the actors' faces“, da se dijalog jasno snimi; sve ostalo je „either too quiet or mixed with noise“."
+				}
+			},
+			{
+				"id": "b2-long-text-0015-2",
+				"stem": "How did Nikhil start working as a foley artist?",
+				"choices": [
+					"He studied the job as one part of his university degree.",
+					"A band that he recorded recommended him to a studio.",
+					"He agreed to do a task that nobody else wanted to do."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The studio needed someone to walk in high heels, and “I was the only person who was willing to do it”. He studied music technology, not foley.",
+					"de": "Das Studio brauchte jemanden, der in Stöckelschuhen läuft, und er sagt: „I was the only person who was willing to do it.“ Studiert hat er „music technology“, nicht Geräuschemachen.",
+					"hr": "Studiju je trebao netko tko će hodati u visokim petama, a on kaže: „I was the only person who was willing to do it.“ Studirao je „music technology“, a ne foley."
+				}
+			},
+			{
+				"id": "b2-long-text-0015-3",
+				"stem": "What does Nikhil say about a normal working day?",
+				"choices": [
+					"He makes all the sounds for a whole film.",
+					"It keeps him on his feet and moving a lot.",
+					"He always starts with the sounds of objects."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“A lot of it is surprisingly physical” – he often walks “several miles without leaving the room”. They do about ten minutes of film a day, starting with footsteps.",
+					"de": "Er sagt: „A lot of it is surprisingly physical“; am Ende des Tages ist er oft „several miles without leaving the room“ gelaufen. Sie schaffen etwa zehn Filmminuten am Tag und beginnen mit den Schritten.",
+					"hr": "Kaže: „A lot of it is surprisingly physical“; do kraja dana često prehoda „several miles without leaving the room“. Dnevno obrade desetak minuta filma, počevši od koraka."
+				}
+			},
+			{
+				"id": "b2-long-text-0015-4",
+				"stem": "According to Nikhil, what do beginners often forget?",
+				"choices": [
+					"to choose a different object from the one on screen",
+					"to make each footstep quieter than the dialogue",
+					"to show in the sound how a character is feeling"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“Beginners usually concentrate on the sound and forget the acting”; a character's mood “has to be in” every footstep.",
+					"de": "„Beginners usually concentrate on the sound and forget the acting“; die Stimmung der Figur muss in jedem Schritt stecken („the character's mood has to be in it“).",
+					"hr": "„Beginners usually concentrate on the sound and forget the acting“; raspoloženje lika mora biti u svakom koraku („the character's mood has to be in it“)."
+				}
+			},
+			{
+				"id": "b2-long-text-0015-5",
+				"stem": "What does Nikhil think about sound libraries?",
+				"choices": [
+					"They are of no use for any kind of film sound.",
+					"They will soon do most of the work he does now.",
+					"They cannot respond to an actor's performance."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“A library can't watch an actor and react to them”, though they are useful for things like car engines. He expects work for people like him “for a long time yet”.",
+					"de": "„A library can't watch an actor and react to them“, für Dinge wie Automotoren sind solche Geräuscharchive aber nützlich. Er rechnet mit Arbeit „for a long time yet“.",
+					"hr": "„A library can't watch an actor and react to them“, iako su zbirke zvukova korisne za motore automobila. Očekuje posao „for a long time yet“."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-long-text-0016",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Room to grow\n\nFor more than forty years, Maureen Tilley grew all her own vegetables in the long garden behind her house in Hereford. But at 79, with two painful knees, she found the digging too much, and the beds at the bottom of the garden slowly disappeared under weeds. 'It broke my heart a bit,' she says. 'All that good soil and nothing in it.'\n\nTwo miles away, Chinedu Okolie, a nurse who lives in a second-floor flat with his wife and two children, had been on the waiting list for a council allotment for three years. 'I grew up helping my grandmother with her vegetables,' he says. 'I wanted my kids to know where food comes from, but we have a balcony the size of a doormat.'\n\nThe two were brought together last year by Spare Soil, a scheme run by volunteers that matches people who have gardens they can't look after with people who want somewhere to grow food. The idea is spreading: similar projects now exist in dozens of towns across Britain, and the Hereford scheme alone has made more than sixty matches since it began in 2023.\n\nThe rules are simple, but they are written down. Before anyone starts digging, the owner and the grower meet, walk round the garden together and sign a short agreement. It sets out which areas the grower may use, when they can visit and how the harvest will be shared. Many agreements also include practical details: whether the grower can use the owner's tools and water, and where they should leave their bike. 'People sometimes think that's too formal,' says the scheme's organiser, Pauline Lathbury. 'But it's much easier to agree things at the start than to argue about them later.'\n\nFor Maureen and Chinedu, the arrangement is that he can come on any evening and on Saturday mornings, and that a third of the vegetables go to her. In practice, she says, she gets far more than that. 'He leaves bags of beans on the doorstep. I've started giving them to the neighbours.'\n\nBoth say the best part has nothing to do with vegetables. Chinedu's children, who are seven and nine, now spend many Saturday mornings in Maureen's kitchen, where she has taught them to make jam. Maureen, who lives alone, says the visits have made a real difference. 'Some weeks, they're the only people I talk to properly,' she says.\n\nNot every match works so well. Pauline admits that some growers lose interest after the first summer, and that owners occasionally find it harder than expected to have someone else in their garden. For that reason, every agreement ends after one year, when both sides can decide whether to continue. Maureen and Chinedu signed their second agreement in March. 'I told him he isn't allowed to stop,' she laughs. 'The neighbours have got used to the beans.'"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-long-text-0016-1",
+				"stem": "Why did Maureen stop growing vegetables?",
+				"choices": [
+					"Her health made the hard work impossible.",
+					"She no longer had time to look after it.",
+					"The soil in her garden had become poor."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "At 79, “with two painful knees, she found the digging too much”. She says the soil is good: “All that good soil and nothing in it.”",
+					"de": "Mit 79 und „two painful knees“ wurde ihr das Umgraben zu viel. Die Erde ist gut: „All that good soil and nothing in it.“",
+					"hr": "S 79 godina i „two painful knees“ kopanje joj je postalo previše. Zemlja je dobra: „All that good soil and nothing in it.“"
+				}
+			},
+			{
+				"id": "b2-long-text-0016-2",
+				"stem": "Why did Chinedu want a place to grow food?",
+				"choices": [
+					"He wanted to spend less money on the family's weekly shopping.",
+					"He wanted his children to learn how food is produced.",
+					"His grandmother had asked him to carry on her work."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“I wanted my kids to know where food comes from.” He only mentions his grandmother as the person he helped as a boy.",
+					"de": "„I wanted my kids to know where food comes from.“ Die Großmutter erwähnt er nur, weil er ihr als Kind geholfen hat.",
+					"hr": "„I wanted my kids to know where food comes from.“ Baku spominje samo kao osobu kojoj je pomagao kao dijete."
+				}
+			},
+			{
+				"id": "b2-long-text-0016-3",
+				"stem": "Why does Pauline Lathbury think written agreements are useful?",
+				"choices": [
+					"They make arguments later on less likely.",
+					"They are something the council asks for.",
+					"They protect owners if tools get broken."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“It's much easier to agree things at the start than to argue about them later.” Nothing is said about the council requiring them.",
+					"de": "„It's much easier to agree things at the start than to argue about them later.“ Dass die Stadt das verlangt, steht nirgends.",
+					"hr": "„It's much easier to agree things at the start than to argue about them later.“ Nigdje ne piše da to traži gradsko vijeće."
+				}
+			},
+			{
+				"id": "b2-long-text-0016-4",
+				"stem": "What does Maureen say about her share of the vegetables?",
+				"choices": [
+					"She keeps a third of them for making jam.",
+					"She sells part of them to her neighbours.",
+					"She ends up with more than she can use herself."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "She “gets far more than that” and has “started giving them to the neighbours” – giving, not selling. A third is only what the agreement says.",
+					"de": "Sie bekommt „far more than that“ und sagt: „I've started giving them to the neighbours.“ Sie verschenkt das Gemüse also, statt es zu verkaufen. Ein Drittel steht nur in der Vereinbarung.",
+					"hr": "Dobiva „far more than that“ i kaže: „I've started giving them to the neighbours.“ Dakle, povrće poklanja, a ne prodaje. Trećina je samo ono što piše u dogovoru."
+				}
+			},
+			{
+				"id": "b2-long-text-0016-5",
+				"stem": "Why does every agreement end after one year?",
+				"choices": [
+					"Most growers manage to get an allotment within a year.",
+					"Not every arrangement turns out to suit both sides.",
+					"Too many growers are waiting for a garden."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Some growers “lose interest” and some owners find it “harder than expected”; “for that reason” agreements last one year.",
+					"de": "Manche Gärtner verlieren das Interesse („lose interest“), und manchen Besitzern fällt es „harder than expected“; „for that reason“ endet jede Vereinbarung nach einem Jahr.",
+					"hr": "Neki uzgajivači izgube interes („lose interest“), a nekim vlasnicima bude „harder than expected“; „for that reason“ svaki dogovor završava nakon godinu dana."
+				}
+			}
+		]
+	}
+]

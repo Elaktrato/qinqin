@@ -287,7 +287,7 @@
         ],
         "body": [
           "ようだ attaches to the plain form of verbs and い-adjectives (来たようだ, 寒いようだ), to nouns with の (風邪のようだ) and to な-adjectives with な (静かなようだ). みたいだ means the same but is casual and attaches more simply: plain verbs and い-adjectives as before, and nouns and な-adjective stems directly, with no の or な (留守みたいだ, 静かみたいだ).",
-          "Both express the speaker’s own conclusion from evidence: 外は寒いようです because people come in shivering. Both also compare: 日本人のように話す (speaks like a Japanese person), 姉みたいな先生 (a teacher like my sister). Before a noun use ような or みたいな, before a verb ように or みたいに. Use ようです in polite or written Japanese and みたいだ in conversation.",
+          "Both express the speaker’s own conclusion from evidence: 外は寒いようです because people come in shivering. Both also compare: 日本人のように話す (speaks like a Japanese person), 姉みたいな先生 (a teacher like my sister). Before a noun use ような or みたいな, before a verb ように or みたいに. Use ようだ in writing and formal speech, and みたいだ (polite みたいです) in conversation.",
           "The contrast example uses the appearance そうだ with a verb stem (落ちそう), which says that something looks about to happen right now. ようだ and みたいだ draw a conclusion; they do not attach to the ます stem.",
           "A common mistake is to mix the two attachment patterns: ×風邪ようです and ×留守のみたいです are both wrong; say 風邪のようです and 留守みたいです."
         ],
@@ -560,7 +560,7 @@
         "body": [
           "かもしれない attaches to the plain form of verbs and い-adjectives (遅れるかもしれない, 忘れたかもしれない, 寒いかもしれない) and directly to nouns and な-adjective stems, without だ (雨かもしれない, 暇かもしれない). The polite form is かもしれません. In casual speech it is often cut to かも.",
           "It says something is possible but not certain; you are about half sure. It often goes with もしかしたら (perhaps). It is weaker than でしょう / だろう, which says you think something is probably true.",
-          "The contrast example uses でしょう, which states a probable fact with more confidence, like a weather forecast. Both attach the same way, but でしょう does not go with もしかしたら.",
+          "The contrast example uses でしょう, which states a probable fact with more confidence, like a weather forecast. Both attach the same way, but in a statement でしょう does not go with もしかしたら.",
           "A common mistake is to put だ or a polite verb before it (×雨だかもしれません, ×忘れましたかもしれません); say 雨かもしれません and 忘れたかもしれません."
         ],
         "examples": [
@@ -1568,7 +1568,7 @@
             "id": "n4-yasui-nikui-6",
             "text": "いつか日本で働きたいです。",
             "reading": "いつかにほんではたらきたいです。",
-            "translation": "I'd like to work in Japan someday.",
+            "translation": "I’d like to work in Japan someday.",
             "focus": "働きたい",
             "distractors": [
               "働くたい",
@@ -2018,7 +2018,7 @@
         "body": [
           "う-verbs change the final u to the a-row and add れる: 書く → 書かれる, 踏む → 踏まれる, 読む → 読まれる, 歌う → 歌われる (う becomes わ). る-verbs add られる: ほめる → ほめられる, 建てる → 建てられる. する becomes される and 来る becomes 来られる. The passive is a る-verb: られます, られました, られて.",
           "In the direct passive the affected person or thing is the subject and the doer takes に: 弟は先生にほめられました. Japanese also has a passive with an object, for things that happen to your body or belongings: 足を踏まれました, 母に日記を読まれました. A third kind, the suffering passive, works even with intransitive verbs and shows the speaker was troubled: 雨に降られました (I got caught in the rain). Buildings and works often take the passive without a doer: この寺は六百年前に建てられました.",
-          "The contrast example uses the potential form 食べられる (can eat), which for る-verbs looks the same as the passive. The potential marks the object with が and the subject is the one who can do it; the meaning tells them apart.",
+          "The contrast example uses the potential form 食べられる (can eat), which for る-verbs looks the same as the passive. The potential usually marks the object with が (を is also heard) and the subject is the one who can do it; the meaning tells them apart.",
           "A common mistake is to mark the doer with が or で (×先生がほめられました for was praised by the teacher); in the passive the doer takes に."
         ],
         "examples": [
@@ -2159,7 +2159,7 @@
         ],
         "body": [
           "う-verbs change the final u to the a-row and add せる: 待つ → 待たせる, 立つ → 立たせる, 行く → 行かせる. る-verbs add させる: 食べる → 食べさせる. する becomes させる and 来る becomes 来させる. The causative is a る-verb: させます, させました, させて.",
-          "The causer is the topic or subject. When the verb has no object, the person made to act takes を: 先生は学生を立たせました. When the verb already has an object with を, the person takes に so that を is not used twice: 母は弟に野菜を食べさせました. Whether it means make or let depends on context: 子どもには好きなことをさせたい (I want to let my child do what she likes). 待たせる (keep someone waiting) is very common: お待たせしました.",
+          "The causer is the topic or subject. When the verb has no object, the person made to act takes を (に is also used, often for let): 先生は学生を立たせました. When the verb already has an object with を, the person takes に so that を is not used twice: 母は弟に野菜を食べさせました. Whether it means make or let depends on context: 子どもには好きなことをさせたい (I want to let my child do what she likes). 待たせる (keep someone waiting) is very common: お待たせしました.",
           "The contrast example uses the passive 笑われる (be laughed at), which has a similar shape but the opposite direction: the subject receives the action. Causative せる, passive れる.",
           "A common mistake is to use を twice (×娘を犬の散歩をさせる); when there is already an object, the person takes に."
         ],
@@ -2542,7 +2542,7 @@
         ],
         "body": [
           "ところ (point, moment) follows a plain verb, and the verb form chooses the moment: 出かけるところです (I am about to go out), 料理をしているところです (she is in the middle of cooking), 着いたところです (I have just arrived). The past ところでした often means I was just about to: 電話するところでした.",
-          "Time words make the moment clear: これから and もうすぐ go with the dictionary form, たった今 and ちょうど今 with the た form. ところだ is about the moment in the action, so it is used for things happening right now or a moment ago.",
+          "Time words make the moment clear: これから and もうすぐ go with the dictionary form, たった今 with the た form, and ちょうど今 (right now) fits any of the three (ちょうど今電話するところでした). ところだ is about the moment in the action, so it is used for things happening right now or a moment ago.",
           "The contrast example uses たばかり (just did), which can cover a longer time felt as recent: 先月引っ越したばかりです. With 先月, ところ is wrong, because たところ only means a moment ago.",
           "A common mistake is to use the wrong verb form for the moment (×これから出かけたところです); about to takes the dictionary form."
         ],

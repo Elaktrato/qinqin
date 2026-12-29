@@ -558,5 +558,1237 @@
     }
    }
   ]
+ },
+ {
+  "id": "topik2-info-search-0021",
+  "section": "reading",
+  "type": "info-search",
+  "passage": {
+   "texts": [
+    {
+     "text": "방치 자전거 정리 안내\n아파트 자전거 보관소에 오랫동안 세워 둔 자전거를 정리합니다.\n■ 대상: 바퀴에 바람이 빠졌거나 녹이 슬어 오래 타지 않은 것으로 보이는 자전거\n■ 표시 기간: 2026년 4월 13일(월)~4월 24일(금) (대상 자전거에 노란 종이를 붙입니다)\n■ 기간 안에 주인이 종이를 떼지 않으면 5월 2일(토)에 수거합니다.\n■ 수거한 자전거는 고쳐서 지역 아동 센터에 기부할 예정입니다.\n관리사무소"
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-info-search-0021-1",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "노란 종이는 보관소의 모든 자전거에 붙인다.",
+     "수거한 자전거는 고물상에 판다.",
+     "주인이 종이를 떼면 자전거를 가져가지 않는다.",
+     "자전거 수거는 평일에 한다."
+    ],
+    "answer": 2,
+    "explanation": {
+     "en": "Bikes are taken only if the owner does not remove the yellow slip, so removing it keeps the bike. Collected bikes are repaired and donated, slips go only on neglected bikes, and collection is on Saturday 2 May."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-info-search-0022",
+  "section": "reading",
+  "type": "info-search",
+  "passage": {
+   "texts": [
+    {
+     "text": "1인 가구의 한 달 생활비 쓰임 (한 조사)\n| 항목 | 비율 |\n| 주거비 | 34% |\n| 식비 | 28% |\n| 교통·통신비 | 15% |\n| 여가·문화 | 13% |\n| 기타 | 10% |"
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-info-search-0022-1",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "주거비는 전체 생활비의 40%를 넘는다.",
+     "교통·통신비가 두 번째로 큰 비중을 차지한다.",
+     "여가·문화에 쓰는 돈이 식비보다 많다.",
+     "주거비와 식비를 합하면 절반이 넘는다."
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "Housing (34%) and food (28%) together make 62%, more than half. Leisure (13%) is below food, food (not transport) is second, and housing is under 40%."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-info-search-0023",
+  "section": "reading",
+  "type": "info-search",
+  "passage": {
+   "texts": [
+    {
+     "text": "제5회 우리 동네 사진 공모전\n'내가 사랑하는 골목 풍경'\n■ 응모 기간: 2026년 8월 3일(월)~8월 28일(금)\n■ 응모 자격: 한빛구에 살거나 한빛구에서 일하는 사람\n■ 응모 방법: 1인 2점까지, 구청 홈페이지에 사진 파일 올리기\n■ 시상: 대상 1명(상금 50만 원), 우수상 5명(상금 20만 원)\n※ 수상작은 9월 한 달 동안 구청 1층 로비에 전시됩니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-info-search-0023-1",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "사진은 한 사람이 한 점만 낼 수 있다.",
+     "한빛구의 회사에 다니는 사람도 응모할 수 있다.",
+     "수상작은 구청 홈페이지에서만 볼 수 있다.",
+     "응모할 사진은 구청 민원실에 직접 가지고 가서 내야 한다."
+    ],
+    "answer": 1,
+    "explanation": {
+     "en": "People who work in 한빛구 may enter as well as residents. Each person may send two photos, entries are uploaded online, and the winners are shown in the district office lobby."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-info-search-0024",
+  "section": "reading",
+  "type": "info-search",
+  "passage": {
+   "texts": [
+    {
+     "text": "새솔구 보건소 독감 예방 접종 안내\n■ 대상: 65세 이상 어르신, 생후 6개월~13세 어린이\n■ 기간: 2026년 10월 13일(화)~11월 30일(월)\n■ 장소: 보건소 1층 접종실 및 지정 병원\n■ 비용: 무료 (대상이 아닌 분은 1회 2만 원)\n※ 신분증을 꼭 가지고 오시고, 열이 있는 날에는 접종을 미뤄 주십시오."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-info-search-0024-1",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "접종은 보건소에서만 받을 수 있다.",
+     "30대 직장인도 신분증만 있으면 무료로 접종을 받을 수 있다.",
+     "열이 나더라도 정해진 날에 접종을 받아야 한다.",
+     "대상이 아니어도 돈을 내면 접종받을 수 있다."
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "People outside the target groups can get the shot for 20,000 won. Designated hospitals also give it, a fever means postponing, and only seniors and children get it free."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-info-search-0025",
+  "section": "reading",
+  "type": "info-search",
+  "passage": {
+   "texts": [
+    {
+     "text": "연령대별 한 달 평균 독서량 (단위: 권)\n| 연령대 | 2021년 | 2026년 |\n| 10대 | 2.4 | 1.8 |\n| 20대 | 1.6 | 1.9 |\n| 40대 | 1.2 | 0.9 |\n| 60대 이상 | 0.8 | 1.1 |"
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-info-search-0025-1",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "40대의 독서량은 5년 사이에 늘었다.",
+     "2026년에 책을 가장 많이 읽은 연령대는 10대이다.",
+     "20대와 60대 이상은 5년 전보다 더 많이 읽었다.",
+     "2021년 60대 이상의 독서량은 한 달에 1권을 넘었다."
+    ],
+    "answer": 2,
+    "explanation": {
+     "en": "Only the 20s (1.6 to 1.9) and the 60-plus group (0.8 to 1.1) read more than in 2021. In 2026 the 20s (1.9) top the 10s (1.8), the 40s fell, and the 60-plus read 0.8 books in 2021."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-info-search-0026",
+  "section": "reading",
+  "type": "info-search",
+  "passage": {
+   "texts": [
+    {
+     "text": "큰 생활 쓰레기 버리는 방법이 바뀝니다\n2026년 4월 1일(수)부터 가구, 가전제품 등 큰 쓰레기는 다음과 같이 버려 주십시오.\n■ 신고: 구청 홈페이지나 전화로 미리 신고 (주민센터 방문 신고는 받지 않음)\n■ 수수료: 신고할 때 바로 결제 (스티커를 따로 사지 않아도 됨)\n■ 배출: 수거 날짜 전날 저녁 7시 이후에 집 앞에 내놓기\n※ 냉장고와 세탁기는 무료로 가져갑니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-info-search-0026-1",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "냉장고를 버릴 때는 돈이 들지 않는다.",
+     "주민센터에 직접 가서 신고할 수 있다.",
+     "수수료를 내려면 스티커를 사서 붙여야 한다.",
+     "쓰레기는 수거 당일 아침에 내놓아야 한다."
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "Fridges and washing machines are collected free of charge. Reports are online or by phone only, the fee is paid when reporting instead of with a sticker, and items go out the evening before."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-info-search-0027",
+  "section": "reading",
+  "type": "info-search",
+  "passage": {
+   "texts": [
+    {
+     "text": "초등학생이 꿈꾸는 직업 순위 (한 조사)\n| 순위 | 2016년 | 2026년 |\n| 1위 | 교사 | 운동선수 |\n| 2위 | 의사 | 크리에이터 |\n| 3위 | 운동선수 | 교사 |\n| 4위 | 경찰관 | 프로게이머 |\n| 5위 | 요리사 | 의사 |"
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-info-search-0027-1",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "크리에이터는 2016년에도 이미 5위 안에 들어 있었다.",
+     "교사는 10년 사이에 순위가 두 계단 내려갔다.",
+     "의사는 두 해 모두 같은 순위를 차지했다.",
+     "운동선수는 두 해 모두 1위를 차지했다."
+    ],
+    "answer": 1,
+    "explanation": {
+     "en": "교사 fell from 1st to 3rd, two places down. 크리에이터 is not in the 2016 list, 의사 dropped from 2nd to 5th, and 운동선수 was 3rd in 2016."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-info-search-0028",
+  "section": "reading",
+  "type": "info-search",
+  "passage": {
+   "texts": [
+    {
+     "text": "겨울 방학 어린이 코딩 캠프\n로봇을 직접 만들고 움직여 봐요!\n■ 기간: 2026년 1월 6일(화)~1월 8일(목) 오전 10시~12시\n■ 대상: 초등학교 4~6학년 20명\n■ 참가비: 3만 원 (재료비 포함, 만든 로봇은 가지고 갈 수 있음)\n■ 신청: 과학관 홈페이지 (선착순 마감)\n※ 노트북은 과학관에서 빌려 드립니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-info-search-0028-1",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "재료비는 참가비와 따로 내야 한다.",
+     "노트북은 각자 준비해 가야 한다.",
+     "1학년도 이 캠프에 참가할 수 있다.",
+     "캠프에서 만든 로봇은 집에 가져갈 수 있다."
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "Children may take the robot they built home. Materials are included in the fee, the science centre lends laptops, and only grades 4 to 6 may join."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-info-search-0029",
+  "section": "reading",
+  "type": "info-search",
+  "passage": {
+   "texts": [
+    {
+     "text": "제7회 별빛동 주민 노래자랑\n■ 일시: 2026년 5월 16일(토) 오후 3시\n■ 장소: 별빛 근린공원 야외 무대\n■ 참가 자격: 별빛동 주민 누구나 (가족이나 친구와 함께 팀으로 참가 가능)\n■ 신청: 5월 8일(금)까지 주민센터에 신청서 제출 (선착순 20팀)\n■ 상품: 1등 전통 시장 상품권 30만 원\n※ 비가 오면 주민센터 3층 강당에서 열립니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-info-search-0029-1",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "여러 사람이 한 팀으로 나갈 수도 있다.",
+     "신청한 사람은 모두 무대에 오를 수 있다.",
+     "비가 오면 노래자랑은 취소된다.",
+     "1등을 하면 현금 30만 원을 받는다."
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "Residents may enter as a team with family or friends. Only the first 20 teams take part, rain moves the event indoors, and the prize is a market voucher, not cash."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-info-search-0030",
+  "section": "reading",
+  "type": "info-search",
+  "passage": {
+   "texts": [
+    {
+     "text": "하루 평균 스마트폰 사용 시간 (단위: 시간)\n| 연령대 | 평일 | 주말 |\n| 10대 | 4.5 | 6.5 |\n| 30대 | 3.5 | 4.0 |\n| 50대 | 2.5 | 3.5 |\n| 70대 | 1.5 | 1.5 |"
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-info-search-0030-1",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "10대의 주말 사용 시간은 평일보다 3시간 많다.",
+     "70대만 평일과 주말의 사용 시간이 같다.",
+     "50대는 주말에 4시간 넘게 사용한다.",
+     "30대는 주말보다 평일에 더 오래 사용한다."
+    ],
+    "answer": 1,
+    "explanation": {
+     "en": "Only the 70s use the phone equally (1.5 hours) on weekdays and weekends. The 30s use it more at weekends, the 10s' gap is 2 hours, and the 50s use it 3.5 hours at weekends."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-info-search-0031",
+  "section": "reading",
+  "type": "info-search",
+  "passage": {
+   "texts": [
+    {
+     "text": "가을 국화 전시회\n■ 기간: 2026년 10월 23일(금)~11월 8일(일)\n■ 장소: 햇살 수목원 야외 정원\n■ 관람 시간: 오전 9시~오후 6시 (입장은 오후 5시까지)\n■ 입장료: 어른 3,000원, 어린이 1,000원\n■ 휴관: 전시 기간 중 매주 월요일\n※ 국화 화분 만들기 체험(1만 원)은 주말에만 운영합니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-info-search-0031-1",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "오후 5시 이후에는 입장할 수 없다.",
+     "전시회는 실내 온실에서 열린다.",
+     "전시 기간에는 하루도 쉬지 않는다.",
+     "화분 만들기 체험은 평일에도 할 수 있다."
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "Entry closes at 5 p.m., though visitors already inside may stay until 6. The show is in the outdoor garden, it closes on Mondays, and the pot workshop runs only at weekends."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-info-search-0032",
+  "section": "reading",
+  "type": "info-search",
+  "passage": {
+   "texts": [
+    {
+     "text": "한 가구의 계절별 월평균 전기 사용량 (단위: kWh)\n| 계절 | 2016년 | 2026년 |\n| 봄 | 280 | 300 |\n| 여름 | 420 | 510 |\n| 가을 | 270 | 290 |\n| 겨울 | 350 | 330 |"
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-info-search-0032-1",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "10년 전보다 사용량이 줄어든 계절은 겨울뿐이다.",
+     "2016년에는 봄보다 가을에 전기를 더 많이 썼다.",
+     "2026년에는 겨울에 전기를 가장 많이 썼다.",
+     "여름 사용량은 10년 사이에 100kWh 넘게 늘었다."
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "Winter is the only season that fell (350 to 330). Summer is highest in 2026, it rose by 90, not over 100, and in 2016 autumn (270) was below spring (280)."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-info-search-0033",
+  "section": "reading",
+  "type": "info-search",
+  "passage": {
+   "texts": [
+    {
+     "text": "개인 정보 보호를 위한 '서류 무료 파쇄의 날'\n집에 쌓인 택배 송장, 오래된 영수증, 통장 사본을 안전하게 없애 드립니다.\n■ 일시: 2026년 3월 18일(수) 오전 10시~오후 4시\n■ 장소: 구청 앞 광장 (파쇄 차량에서 바로 처리)\n■ 한 사람당 상자 2개까지 가져올 수 있습니다.\n■ 서류가 잘리는 모습을 직접 보실 수 있습니다.\n※ 플라스틱 카드와 CD는 처리할 수 없습니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-info-search-0033-1",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "플라스틱 카드도 함께 없앨 수 있다.",
+     "가져올 수 있는 서류의 양에는 제한이 없다.",
+     "서류를 맡겨 두면 며칠 뒤에 처리해 준다.",
+     "서류가 처리되는 것을 직접 볼 수 있다."
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "Visitors can watch their papers being shredded. Papers are shredded on the spot in the truck, plastic cards are not accepted, and each person may bring two boxes."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-info-search-0034",
+  "section": "reading",
+  "type": "info-search",
+  "passage": {
+   "texts": [
+    {
+     "text": "달빛동 주민센터 저녁 요가 교실 수강생 모집\n■ 수업: 매주 화·목요일 저녁 7시 30분~8시 30분\n■ 기간: 2026년 3월 3일(화)~5월 21일(목) (12주)\n■ 대상: 달빛동 주민 25명 (처음 하는 분도 환영)\n■ 수강료: 한 달 2만 원\n■ 신청: 2월 23일(월)부터 주민센터 방문 신청 (전화 신청 불가)\n※ 요가 매트는 각자 준비해 오셔야 합니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-info-search-0034-1",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "요가가 처음인 사람도 신청할 수 있다.",
+     "전화로도 수강 신청을 할 수 있다.",
+     "요가 매트는 따로 준비하지 않아도 주민센터에서 빌려준다.",
+     "수업은 일주일에 한 번 있다."
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "Beginners are welcome (처음 하는 분도 환영). Classes are twice a week, sign-up is in person only, and people bring their own mats."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-info-search-0035",
+  "section": "reading",
+  "type": "info-search",
+  "passage": {
+   "texts": [
+    {
+     "text": "연령대별 하루 평균 걸음 수 (한 조사, 단위: 걸음)\n| 연령대 | 남성 | 여성 |\n| 20대 | 7,800 | 7,200 |\n| 40대 | 6,100 | 6,500 |\n| 60대 | 6,900 | 7,400 |"
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-info-search-0035-1",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "60대 여성은 20대 여성보다 적게 걷는다.",
+     "40대 남성은 7,000걸음 넘게 걷는다.",
+     "40대와 60대는 여성이 남성보다 많이 걷는다.",
+     "모든 연령대에서 남성이 여성보다 많이 걷는다."
+    ],
+    "answer": 2,
+    "explanation": {
+     "en": "Women walk more than men in their 40s (6,500 vs 6,100) and 60s (7,400 vs 6,900). Men lead only in the 20s, women in their 60s walk more than those in their 20s, and men in their 40s walk 6,100 steps."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-info-search-0036",
+  "section": "reading",
+  "type": "info-search",
+  "passage": {
+   "texts": [
+    {
+     "text": "제10회 외국인 주민 한국어 말하기 대회\n'한국에서 만난 나의 이웃'\n■ 일시: 2026년 9월 19일(토) 오후 2시\n■ 장소: 시민회관 소공연장\n■ 참가 자격: 이 시에 사는 외국인 주민 (한국 국적을 가진 사람은 참가할 수 없음)\n■ 신청: 9월 4일(금)까지 3분 길이의 말하기 영상을 이메일로 보내기\n※ 예선을 통과한 12명이 본선 무대에 섭니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-info-search-0036-1",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "대회는 평일 저녁에 열린다.",
+     "한국 국적을 가진 사람도 참가할 수 있다.",
+     "참가하려면 먼저 영상을 보내야 한다.",
+     "신청한 사람은 모두 본선 무대에 선다."
+    ],
+    "answer": 2,
+    "explanation": {
+     "en": "Applicants first e-mail a three-minute video. Only 12 who pass the first round go on stage, Korean nationals cannot take part, and the contest is on a Saturday afternoon."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-info-search-0037",
+  "section": "reading",
+  "type": "info-search",
+  "passage": {
+   "texts": [
+    {
+     "text": "도시가스 안전 점검 방문 안내\n■ 점검 기간: 2026년 5월 11일(월)~5월 22일(금) 오전 9시~오후 6시\n■ 점검 내용: 가스가 새는 곳 확인, 가스레인지·보일러 연결 상태 확인\n■ 점검은 무료이며, 점검원은 회사 신분증을 목에 걸고 방문합니다.\n■ 점검 날 집에 계시지 않는 분은 고객 센터로 전화하시면 원하는 날짜로 바꿀 수 있습니다.\n※ 점검원이 돈을 요구하거나 물건을 팔면 바로 신고해 주십시오."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-info-search-0037-1",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "점검원은 신분증 없이 방문한다.",
+     "집에 없으면 전화로 점검 날을 바꿀 수 있다.",
+     "점검원은 저녁 늦은 시간에도 집을 찾아와 점검한다.",
+     "점검을 받으려면 요금을 내야 한다."
+    ],
+    "answer": 1,
+    "explanation": {
+     "en": "A customer can phone to move the visit to another day. The check is free, visits are only from 9 a.m. to 6 p.m., and inspectors wear their company ID."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-info-search-0038",
+  "section": "reading",
+  "type": "info-search",
+  "passage": {
+   "texts": [
+    {
+     "text": "신입 사원이 회사를 고를 때 가장 중요하게 생각하는 것 (한 조사)\n| 항목 | 비율 |\n| 연봉 | 30% |\n| 일과 생활의 균형 | 28% |\n| 회사의 안정성 | 20% |\n| 성장 가능성 | 13% |\n| 회사 위치 | 9% |"
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-info-search-0038-1",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "연봉과 일과 생활의 균형을 합해도 절반이 안 된다.",
+     "성장 가능성은 회사 위치보다 낮은 비율을 차지했다.",
+     "일과 생활의 균형을 고른 사람이 가장 많다.",
+     "안정성을 고른 비율은 위치의 두 배가 넘는다."
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "Stability (20%) is more than twice location (9%). Salary (30%) is top, growth (13%) is above location, and salary plus balance make 58%."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-info-search-0039",
+  "section": "reading",
+  "type": "info-search",
+  "passage": {
+   "texts": [
+    {
+     "text": "주말 숲 체험 교실\n숲 해설가와 함께 나무와 곤충을 관찰해요.\n■ 일시: 2026년 7월 4일(토)부터 매주 토요일 오전 10시~11시 30분\n■ 장소: 솔숲 공원 입구에서 모임\n■ 대상: 7세 이상 어린이와 가족 (한 회에 15가족)\n■ 참가비: 무료\n※ 비가 많이 오는 날은 공원 안 생태관에서 실내 수업으로 바꾸어 진행합니다.\n※ 긴 바지와 운동화를 착용해 주십시오."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-info-search-0039-1",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "어린이는 가족 없이 혼자 참가해야 한다.",
+     "비가 많이 와도 수업은 열린다.",
+     "체험 교실은 일요일마다 열린다.",
+     "체험 교실에 참가하려면 돈을 내야 한다."
+    ],
+    "answer": 1,
+    "explanation": {
+     "en": "On heavy-rain days the class moves indoors instead of being cancelled. It is on Saturdays, it is free, and children come with their families."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-info-search-0040",
+  "section": "reading",
+  "type": "info-search",
+  "passage": {
+   "texts": [
+    {
+     "text": "인터넷 뱅킹 서비스 일시 중단 안내\n보다 안전한 서비스를 위해 전산 시스템을 점검합니다.\n■ 중단 일시: 2026년 8월 15일(토) 밤 11시~16일(일) 오전 6시\n■ 중단 서비스: 인터넷 뱅킹, 휴대폰 뱅킹, 현금 인출기(ATM)\n■ 점검 시간에도 체크카드로 물건값을 내는 것은 가능합니다.\n※ 급하게 돈을 보내야 하는 분은 점검 시간 전에 미리 처리해 주십시오."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-info-search-0040-1",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "휴대폰 뱅킹은 점검 중에도 이용할 수 있다.",
+     "시스템 점검은 평일 낮에 이루어진다.",
+     "점검 중에도 체크카드로 계산할 수 있다.",
+     "점검 중에도 현금 인출기에서 돈을 찾을 수 있다."
+    ],
+    "answer": 2,
+    "explanation": {
+     "en": "Paying for goods with a debit card still works during the check. ATMs and mobile banking stop, and the check is on a Saturday night."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-info-search-0041",
+  "section": "reading",
+  "type": "info-search",
+  "passage": {
+   "texts": [
+    {
+     "text": "뉴스를 가장 많이 보는 방법 (연령대별, 단위: %)\n| 방법 | 20대 | 40대 | 60대 이상 |\n| 텔레비전 | 12 | 35 | 64 |\n| 인터넷 포털 | 38 | 40 | 18 |\n| 동영상 사이트 | 44 | 18 | 10 |\n| 신문·라디오 | 6 | 7 | 8 |"
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-info-search-0041-1",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "20대는 텔레비전으로 뉴스를 가장 많이 본다.",
+     "60대 이상에서 텔레비전을 고른 비율은 절반이 안 된다.",
+     "신문·라디오의 비율은 나이가 많을수록 낮아진다.",
+     "40대는 텔레비전보다 포털로 뉴스를 더 많이 본다."
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "In their 40s people use portals most (40% vs 35% for TV). The 20s mostly use video sites, 64% of the 60-plus choose TV, and newspapers and radio rise slightly with age (6, 7, 8%)."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-info-search-0042",
+  "section": "reading",
+  "type": "info-search",
+  "passage": {
+   "texts": [
+    {
+     "text": "가람 시민 대학 봄 강좌 '우리 동네 옛이야기'\n■ 기간: 2026년 3월 25일(수)부터 6주 동안 매주 수요일 저녁 7시\n■ 장소: 시청 별관 2층 대강의실\n■ 내용: 사라진 옛 장터와 우물, 골목에 얽힌 이야기\n■ 마지막 주에는 강사와 함께 옛 장터 자리를 걸어서 둘러봅니다.\n■ 수강료: 무료 (교재비 5,000원 별도)\n■ 신청: 시청 홈페이지 (선착순 60명)"
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-info-search-0042-1",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "이 강좌는 매주 주말에 열린다.",
+     "교재는 따로 돈을 내고 사야 한다.",
+     "수강할 수 있는 인원에는 제한이 없다.",
+     "모든 수업은 강의실 안에서만 진행된다."
+    ],
+    "answer": 1,
+    "explanation": {
+     "en": "The course is free but the textbook costs 5,000 won. The last week is a walk to the old market site, classes are on Wednesday evenings, and places are limited to 60."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-info-search-0043",
+  "section": "reading",
+  "type": "info-search",
+  "passage": {
+   "texts": [
+    {
+     "text": "○○군의 한 하천에 20년 만에 반딧불이가 다시 나타났다. 주민들이 5년 동안 하천에 버려진 쓰레기를 치우고 논밭의 농약 사용을 줄여 온 결과이다. 반딧불이는 물이 깨끗한 곳에서만 사는 곤충이어서 하천 환경이 좋아졌다는 증거로 여겨진다. 군은 불빛이 반딧불이를 방해하지 않도록 하천 산책로에 조명을 달지 않기로 했다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-info-search-0043-1",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "하천의 쓰레기는 군청 직원들이 모두 치웠다.",
+     "하천 산책로에는 밤에도 밝은 조명이 설치될 예정이다.",
+     "농약 사용이 줄어든 것도 반딧불이가 돌아온 이유이다.",
+     "반딧불이는 20년 동안 해마다 이 하천에 나타났다."
+    ],
+    "answer": 2,
+    "explanation": {
+     "en": "The fireflies came back after residents cleaned the stream and cut pesticide use, so less pesticide is one reason. Residents, not officials, cleared the rubbish, the fireflies had been gone for 20 years, and no lights will be put up."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-info-search-0044",
+  "section": "reading",
+  "type": "info-search",
+  "passage": {
+   "texts": [
+    {
+     "text": "○○초등학교가 이번 학기부터 아침 7시에 '아침 돌봄 교실'을 열고 있다. 부모가 일찍 출근해서 수업이 시작되기 전까지 갈 곳이 없는 학생들이 많았기 때문이다. 돌봄 교실에서는 학부모 자원봉사자들이 돌아가며 학생들을 돌본다. 학교는 아침을 거르고 오는 학생들을 위해 우유와 빵도 무료로 나누어 준다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-info-search-0044-1",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "아침에 학생들을 돌보는 사람들은 돈을 받지 않는다.",
+     "이 학교는 지난해부터 아침 돌봄 교실을 열었다.",
+     "아침에 주는 빵과 우유는 돈을 내고 사 먹어야 한다.",
+     "돌봄 교실은 오전 수업이 끝난 뒤에 문을 연다."
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "Parents take turns looking after the pupils as volunteers (자원봉사자), so they are not paid. The morning class began this term, the milk and bread are free, and it opens at 7 a.m., before lessons."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-info-search-0045",
+  "section": "reading",
+  "type": "info-search",
+  "passage": {
+   "texts": [
+    {
+     "text": "○○시가 시내 공원의 나무 2,000그루에 QR 코드가 찍힌 이름표를 달았다. 스마트폰으로 코드를 찍으면 나무의 이름과 특징, 꽃이 피는 시기 등을 볼 수 있다. 시각 장애인을 위해 설명을 소리로 들려주는 기능도 들어 있다. 시는 이용자들의 의견을 받아 계절마다 내용을 새로 바꿀 예정이다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-info-search-0045-1",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "나무에 대한 설명을 귀로 들을 수도 있다.",
+     "이름표는 시내의 모든 나무에 달렸다.",
+     "이름표의 내용은 한번 정하면 바뀌지 않는다.",
+     "코드를 찍으면 나무의 사진만 볼 수 있다."
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "The explanation can also be played as sound for blind visitors. The tags are on 2,000 park trees, they show names, features and flowering times, and the content will change each season."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-info-search-0046",
+  "section": "reading",
+  "type": "info-search",
+  "passage": {
+   "texts": [
+    {
+     "text": "한 소프트웨어 회사가 직원들이 반려견을 데리고 출근할 수 있도록 허용했다. 집에 혼자 남은 개가 걱정돼 야근을 피하거나 일찍 퇴근하는 직원이 많았기 때문이다. 회사는 사무실 한쪽에 개들이 쉴 공간을 따로 만들었고, 개를 싫어하는 직원을 위해 반려견이 들어갈 수 없는 층도 정했다. 시행 석 달 만에 직원들의 회사 만족도가 크게 높아졌다고 한다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-info-search-0046-1",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "반려견은 직원의 책상 옆에서만 지내야 한다.",
+     "이 제도는 시행된 지 1년이 넘었다.",
+     "회사 안에는 개가 들어가지 못하는 곳도 있다.",
+     "제도 시행 뒤 만족도가 떨어졌다."
+    ],
+    "answer": 2,
+    "explanation": {
+     "en": "Some floors are closed to dogs for staff who dislike them. Dogs also have their own rest area, satisfaction rose, and the scheme is three months old."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-info-search-0047",
+  "section": "reading",
+  "type": "info-search",
+  "passage": {
+   "texts": [
+    {
+     "text": "한 철도 회사가 다음 달부터 일부 고속 열차에 어린 자녀와 함께 타는 가족을 위한 전용 칸을 운영한다. 아이가 울거나 떠들 때 다른 승객의 눈치를 보느라 기차 여행을 꺼리는 부모가 많다는 점을 고려한 것이다. 전용 칸에는 기저귀를 갈 수 있는 곳과 작은 놀이 공간이 마련된다. 요금은 일반 칸과 같다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-info-search-0047-1",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "이 전용 칸은 이미 운영되고 있다.",
+     "전용 칸은 아이가 없는 승객을 위한 조용한 칸이다.",
+     "전용 칸은 모든 열차에 마련된다.",
+     "전용 칸을 이용해도 요금을 더 내지 않는다."
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "The fare is the same as in an ordinary carriage, so no extra charge. Only some trains get it, it starts next month, and it is for families with small children."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-info-search-0048",
+  "section": "reading",
+  "type": "info-search",
+  "passage": {
+   "texts": [
+    {
+     "text": "○○군의 한 마을에서 70~80대 할머니 아홉 명이 마을의 옛 음식을 담은 요리책을 펴냈다. 할머니들은 3년 전 마을 회관에서 열린 한글 교실에서 처음 글을 배웠는데, 책에 실린 요리법도 모두 직접 손으로 썼다. 책에는 명절 음식과 제철 나물 반찬 등 50여 가지 음식이 할머니들이 그린 그림과 함께 실렸다. 책을 판 돈은 마을 아이들의 장학금으로 쓰일 예정이다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-info-search-0048-1",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "책을 판 돈은 할머니들이 나누어 가진다.",
+     "이 요리책은 할머니 한 사람이 쓴 것이다.",
+     "책에 실린 그림은 화가가 따로 그렸다.",
+     "할머니들이 글을 익힌 것은 3년 전이다."
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "They first learned to read and write three years ago at a class in the village hall. Nine women wrote the book together, they drew the pictures themselves, and the money goes to children's scholarships."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-info-search-0049",
+  "section": "reading",
+  "type": "info-search",
+  "passage": {
+   "texts": [
+    {
+     "text": "○○ 국립공원이 내년 봄부터 인기 탐방로 두 곳에 예약제를 도입한다. 주말마다 등산객이 한꺼번에 몰리면서 길이 넓어지고 나무뿌리가 드러나는 일이 잦아졌기 때문이다. 하루 입장 인원은 탐방로마다 1,000명으로 제한되며, 예약은 한 달 전부터 홈페이지에서 할 수 있다. 예약하지 않은 사람은 이 두 탐방로에 들어갈 수 없다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-info-search-0049-1",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "등산객이 몰려 길이 망가진 것이 도입 이유이다.",
+     "예약제는 국립공원의 모든 탐방로에 적용된다.",
+     "예약은 탐방 당일에 공원 입구에서 한다.",
+     "한 탐방로에 하루 1만 명까지 들어갈 수 있다."
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "Crowds widened the trails and exposed tree roots, which led to the booking system. It covers only two trails, booking is online a month ahead, and the daily cap is 1,000."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-info-search-0050",
+  "section": "reading",
+  "type": "info-search",
+  "passage": {
+   "texts": [
+    {
+     "text": "○○구가 다 쓴 건전지를 모아 오면 새 건전지로 바꿔 주는 행사를 연다. 건전지를 일반 쓰레기와 함께 버리면 안에 든 중금속이 흙과 물을 오염시킬 수 있기 때문이다. 다 쓴 건전지 10개를 주민센터에 가져오면 새 건전지 2개를 받을 수 있으며, 한 사람이 한 번에 100개까지 가져올 수 있다. 모인 건전지는 재활용 업체로 보내져 그 안의 금속을 다시 뽑아 쓰는 데 이용된다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-info-search-0050-1",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "건전지는 한 번에 몇 개든 가져올 수 있다.",
+     "건전지를 많이 가져갈수록 새 건전지를 더 받는다.",
+     "모은 건전지는 땅에 묻어서 처리한다.",
+     "다 쓴 건전지 한 개를 내면 새 건전지 한 개를 준다."
+    ],
+    "answer": 1,
+    "explanation": {
+     "en": "Ten used batteries bring two new ones, up to 100 at a time, so more batteries bring more new ones. The limit is 100, the exchange is ten for two, and the collected batteries are recycled for their metal, not buried."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-info-search-0051",
+  "section": "reading",
+  "type": "info-search",
+  "passage": {
+   "texts": [
+    {
+     "text": "○○고등학교 2학년 학생이 시각 장애인을 위한 지팡이를 발명해 전국 청소년 발명 대회에서 대상을 받았다. 이 지팡이는 앞에 장애물이 있으면 손잡이가 떨려서 위험을 알려 준다. 학생은 등굣길에 지팡이를 짚고 걷던 이웃이 전봇대에 부딪히는 모습을 보고 이 발명을 생각해 냈다고 한다. 한 업체는 이 지팡이를 제품으로 만들겠다고 나섰다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-info-search-0051-1",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "이 지팡이는 소리를 내서 장애물을 알려 준다.",
+     "학생은 직접 본 일을 계기로 발명을 했다.",
+     "이 지팡이는 이미 가게에서 팔리고 있다.",
+     "이 학생은 대회에서 두 번째로 큰 상을 받았다."
+    ],
+    "answer": 1,
+    "explanation": {
+     "en": "The idea came from seeing a neighbour with a cane hit a pole. The handle vibrates rather than beeps, the student won the top prize, and a company only plans to make it."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-info-search-0052",
+  "section": "reading",
+  "type": "info-search",
+  "passage": {
+   "texts": [
+    {
+     "text": "○○시가 해수욕장 운영 종료일을 8월 23일에서 8월 31일로 늦추기로 했다. 8월 말까지 늦더위가 이어질 것이라는 예보가 나오자 내린 결정이다. 늘어난 기간에도 안전 요원은 그대로 근무하지만, 샤워장과 탈의실은 오후 6시까지만 문을 연다. 시에 따르면 지난해 같은 시기에도 하루 평균 2만 명이 해수욕장을 찾았다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-info-search-0052-1",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "지난해 같은 시기에는 해수욕장을 찾는 사람이 거의 없었다.",
+     "늘어난 기간에는 샤워장을 이용할 수 없다.",
+     "운영이 연장된 기간에도 안전 요원이 바다를 지킨다.",
+     "해수욕장은 예정보다 일찍 문을 닫는다."
+    ],
+    "answer": 2,
+    "explanation": {
+     "en": "Lifeguards keep working in the extra days. The beach closes later, not earlier, showers open until 6 p.m., and last year about 20,000 people a day came in that period."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-info-search-0053",
+  "section": "reading",
+  "type": "info-search",
+  "passage": {
+   "texts": [
+    {
+     "text": "○○시가 새들이 유리창에 부딪혀 죽는 것을 막기 위해 공공건물과 버스 정류장의 유리에 점무늬 스티커를 붙였다. 새들은 투명한 유리를 알아보지 못하고 그대로 날아가 부딪히는 경우가 많다. 점 사이의 간격을 좁게 하면 새들이 그 사이를 지나갈 수 없는 벽으로 여긴다고 한다. 스티커를 붙인 뒤 정류장 주변에서 발견되는 죽은 새가 크게 줄었다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-info-search-0053-1",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "스티커는 일반 가정집 유리창에만 붙였다.",
+     "스티커는 새가 많이 다니는 봄에만 붙여 둔다.",
+     "점을 촘촘하게 찍으면 새가 유리를 피해 간다.",
+     "스티커를 붙여도 죽은 새는 비슷했다."
+    ],
+    "answer": 2,
+    "explanation": {
+     "en": "Closely spaced dots make birds see the glass as a wall they cannot pass, so they avoid it. The stickers are on public buildings and bus stops, dead birds fell sharply, and nothing limits the stickers to spring."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-info-search-0054",
+  "section": "reading",
+  "type": "info-search",
+  "passage": {
+   "texts": [
+    {
+     "text": "○○대학교가 겨울 방학 동안 비어 있는 기숙사를 지역 축제를 찾는 관광객에게 숙소로 빌려준다. 축제 기간마다 근처 숙박 시설이 부족해 관광객들이 먼 도시에서 묵어야 했기 때문이다. 하룻밤 요금은 1인 2만 원으로 주변 숙소의 절반 수준이며, 수익은 학생 장학금으로 쓰인다. 대학은 방학에도 남아 있는 학생들을 위해 관광객이 사용할 건물을 따로 정했다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-info-search-0054-1",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "축제 기간에는 근처에 숙소가 남아돈다.",
+     "기숙사 숙박비는 근처 숙소보다 싸다.",
+     "관광객과 학생이 같은 건물을 함께 쓴다.",
+     "숙박비로 번 돈은 기숙사를 고치는 데 쓰인다."
+    ],
+    "answer": 1,
+    "explanation": {
+     "en": "At 20,000 won a night the dorm costs about half of nearby lodging. Tourists get separate buildings, local rooms run short during the festival, and the income funds scholarships."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-info-search-0055",
+  "section": "reading",
+  "type": "info-search",
+  "passage": {
+   "texts": [
+    {
+     "text": "○○시가 도로에 움푹 팬 구멍을 찾아 신고하는 시민에게 상품권을 준다. 비가 많이 온 뒤에는 아스팔트가 깨져 구멍이 생기기 쉬운데, 이를 피하려다 사고가 나는 경우가 적지 않다. 시민이 스마트폰 앱으로 사진과 위치를 보내면 시는 24시간 안에 구멍을 메운다. 신고 내용이 사실로 확인되면 한 건에 5천 원짜리 상품권을 받을 수 있으며, 한 사람이 한 달에 3만 원까지 받을 수 있다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-info-search-0055-1",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "신고만 하면 확인 없이 상품권을 받는다.",
+     "신고된 구멍은 하루 안에 수리된다.",
+     "신고는 시청에 전화로만 할 수 있다.",
+     "한 달에 받을 수 있는 상품권에는 제한이 없다."
+    ],
+    "answer": 1,
+    "explanation": {
+     "en": "The city fills a reported hole within 24 hours. Reports go through an app, a voucher needs the report to be confirmed, and there is a monthly cap of 30,000 won."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-info-search-0056",
+  "section": "reading",
+  "type": "info-search",
+  "passage": {
+   "texts": [
+    {
+     "text": "○○도가 내년부터 초·중·고등학교 급식에 쓰는 쌀과 채소의 70% 이상을 도내 농가에서 사들이기로 했다. 먼 곳에서 오는 재료보다 신선하고 지역 농민들의 소득도 늘릴 수 있다는 판단에서다. 이를 위해 도는 학교와 농가를 이어 주는 급식 지원 센터를 새로 연다. 농산물값 때문에 비용이 늘어나는 학교에는 도가 그만큼을 지원한다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-info-search-0056-1",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "늘어난 급식 비용은 도가 지원한다.",
+     "도는 지역 농산물이 덜 신선하다고 보았다.",
+     "급식 재료는 모두 다른 지역에서 사 온다.",
+     "이 정책은 올해부터 이미 시행되었다."
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "The province covers the extra cost for schools that pay more. At least 70% will come from local farms, the plan starts next year, and local produce is judged fresher."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-info-search-0057",
+  "section": "reading",
+  "type": "info-search",
+  "passage": {
+   "texts": [
+    {
+     "text": "○○공항이 가방 속 노트북이나 액체를 꺼내지 않아도 되는 새 보안 검색 장비를 들여왔다. 지금까지는 승객들이 검색대 앞에서 물건을 일일이 꺼내느라 줄이 길어지곤 했다. 새 장비를 쓰면 한 사람이 검색을 받는 데 걸리는 시간이 평균 2분에서 1분 이하로 줄어든다. 공항은 우선 국제선 검색대 네 곳에 장비를 설치하고 내년에 국내선으로 넓힌다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-info-search-0057-1",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "새 장비는 국내선 검색대에 먼저 설치된다.",
+     "예전에는 검색대 앞의 줄이 짧은 편이었다.",
+     "새 장비를 써도 노트북은 꺼내야 한다.",
+     "새 장비로 검색 시간이 절반 이하로 줄어든다."
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "Search time drops from two minutes to one or less, so to half or under. Laptops can stay in the bag, international lanes come first, and queues used to be long."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-info-search-0058",
+  "section": "reading",
+  "type": "info-search",
+  "passage": {
+   "texts": [
+    {
+     "text": "○○시가 조선 시대에 쌓은 성곽을 따라 걷는 야간 탐방 프로그램을 시작했다. 문화 해설사가 함께 걸으며 성곽에 얽힌 이야기를 들려주고, 성벽에는 은은한 조명이 비친다. 프로그램은 4월부터 10월까지 매주 토요일 저녁에 운영되며 한 번에 20명까지 참여할 수 있다. 참가비는 없지만 시 홈페이지에서 미리 신청해야 한다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-info-search-0058-1",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "이 프로그램은 일 년 내내 운영된다.",
+     "참가자들은 해설 없이 성곽을 걷는다.",
+     "탐방에 참여하려면 돈을 내야 한다.",
+     "참여하려면 먼저 신청해 두어야 한다."
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "Places must be booked in advance on the city website, so walking in on the day does not work. It runs April to October, a guide tells stories along the way, and it is free."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-info-search-0059",
+  "section": "reading",
+  "type": "info-search",
+  "passage": {
+   "texts": [
+    {
+     "text": "지난해 화재로 문을 닫았던 ○○ 수산 시장이 1년 만에 다시 문을 열었다. 새 시장 건물에는 불이 나면 자동으로 물을 뿌리는 장치가 모든 점포에 설치되었다. 예전 상인 120명 가운데 100명이 돌아와 장사를 다시 시작했고, 남은 자리에 들어올 새로운 상인을 모집하고 있다. 시장 측은 다시 문을 연 것을 기념해 이번 주말까지 모든 수산물을 10% 싸게 판다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-info-search-0059-1",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "예전 상인이 모두 돌아온 것은 아니다.",
+     "물을 뿌리는 장치는 일부 점포에만 있다.",
+     "시장은 화재가 난 지 몇 달 만에 다시 열렸다.",
+     "할인 행사는 한 달 동안 계속된다."
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "Only 100 of the 120 former traders came back. The market reopened after a year, every stall has sprinklers, and the sale lasts only until this weekend."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-info-search-0060",
+  "section": "reading",
+  "type": "info-search",
+  "passage": {
+   "texts": [
+    {
+     "text": "한 화장품 회사가 올해부터 직원들에게 생일에 하루 유급 휴가를 주고 있다. 생일이 주말이나 공휴일이면 그 주 안에 원하는 날을 골라 쉴 수 있다. 회사는 휴가와 함께 케이크 쿠폰도 보낸다. 최근 직원 설문 조사에서 이 생일 휴가는 가장 마음에 드는 복지 제도로 뽑혔다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-info-search-0060-1",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "이 제도는 몇 년 전부터 운영되어 왔다.",
+     "생일 휴가를 쓰면 그날 월급이 깎인다.",
+     "생일이 일요일이어도 휴가를 쓸 수 있다.",
+     "직원들은 이 제도를 별로 좋아하지 않는다."
+    ],
+    "answer": 2,
+    "explanation": {
+     "en": "Staff whose birthday falls on a weekend pick another day that week. The leave is paid, it was voted the favourite benefit, and it started this year."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-info-search-0061",
+  "section": "reading",
+  "type": "info-search",
+  "passage": {
+   "texts": [
+    {
+     "text": "○○시가 스마트폰 앱을 쓰기 어려운 노인들을 위해 전화로 택시를 부를 수 있는 서비스를 시작했다. 최근 대부분의 택시가 앱으로만 손님을 받으면서 길에서 택시를 잡기 힘들어졌다는 불만이 많았다. 65세 이상 시민이 콜센터에 전화하면 상담원이 가까운 택시를 대신 불러 준다. 요금은 일반 택시와 같으며 호출 비용은 받지 않는다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-info-search-0061-1",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "이 서비스는 나이와 상관없이 누구나 쓸 수 있다.",
+     "65세 이상이면 앱이 없어도 택시를 호출할 수 있다.",
+     "택시를 부를 때 따로 돈을 내야 한다.",
+     "요즘에는 길에서 택시를 잡기가 더 쉬워졌다."
+    ],
+    "answer": 1,
+    "explanation": {
+     "en": "A phone call to the call centre gets a taxi without an app. It is for people 65 and over, there is no call fee, and hailing on the street has become harder."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-info-search-0062",
+  "section": "reading",
+  "type": "info-search",
+  "passage": {
+   "texts": [
+    {
+     "text": "○○시 가을 음악 축제에서 어린이 관람객에게 보호자의 전화번호를 적은 팔찌를 나누어 주었다. 지난해 축제에서 사람들 사이에서 아이를 잃어버렸다는 신고가 잇따랐기 때문이다. 사흘 동안 팔찌 8천 개가 배부되었으며, 길을 잃은 어린이 40명은 모두 30분 안에 보호자를 다시 만났다. 시는 내년 봄꽃 축제에도 이 팔찌를 나누어 줄 계획이다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-info-search-0062-1",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "길을 잃었던 아이들은 모두 보호자에게 돌아갔다.",
+     "올해 축제에서는 길을 잃은 아이가 한 명도 없었다.",
+     "팔찌에는 아이의 이름만 적혀 있었다.",
+     "이 팔찌는 지난해 봄꽃 축제에서 처음 쓰였다."
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "All 40 lost children were back with their guardians within 30 minutes. The band carried the guardian's phone number, 40 children did get lost, and the spring festival will use it only next year."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-info-search-0063",
+  "section": "reading",
+  "type": "info-search",
+  "passage": {
+   "texts": [
+    {
+     "text": "○○시가 지하철 임산부 배려석 옆에 작은 단말기를 달아 시범 운영한다. 배려석에 다른 승객이 앉아 있어 정작 임산부가 앉지 못하는 일이 많다는 지적이 이어졌기 때문이다. 임산부가 보건소에 등록한 교통카드를 단말기에 대면 좌석 위의 분홍색 등이 깜박여, 앉아 있던 승객이 자리를 비켜 줄 수 있다. 시는 석 달 동안 2호선에서 운영해 본 뒤 다른 노선으로 넓힐지 결정한다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-info-search-0063-1",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "이 장치는 모든 노선에서 이미 쓰이고 있다.",
+     "임산부가 다가오면 좌석에서 안내 방송이 나온다.",
+     "배려석은 늘 비어 있는 편이었다.",
+     "이 장치는 임산부가 카드를 대야 작동한다."
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "The light blinks when a pregnant woman touches the device with her registered transit card. There is no announcement, the seats were often taken by others, and it is tested only on Line 2."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-info-search-0064",
+  "section": "reading",
+  "type": "info-search",
+  "passage": {
+   "texts": [
+    {
+     "text": "겨울마다 열리던 ○○군 얼음 낚시 축제가 올해는 열리지 않는다. 따뜻한 날씨가 이어져 강물이 충분히 두껍게 얼지 않았기 때문이다. 축제를 열려면 얼음 두께가 20cm 이상이어야 하는데 현재는 10cm에도 못 미친다. 군은 이미 표를 산 사람들에게 요금을 모두 돌려주고, 대신 실내 낚시 체험장을 운영하기로 했다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-info-search-0064-1",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "올해는 낚시를 할 곳이 전혀 없다.",
+     "지금 강의 얼음은 20cm가 넘는다.",
+     "표를 산 사람은 요금을 모두 돌려받는다.",
+     "축제는 날짜를 바꾸어 다음 달에 열린다."
+    ],
+    "answer": 2,
+    "explanation": {
+     "en": "Ticket holders get a full refund. The ice is under 10 cm, the festival is cancelled rather than moved, and an indoor fishing area opens instead."
+    }
+   }
+  ]
  }
 ]

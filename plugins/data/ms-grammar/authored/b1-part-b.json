@@ -308,7 +308,7 @@
 							"rumahlah",
 							"rumahkah"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": true,
 						"kinds": [
 							"similar",
@@ -797,7 +797,7 @@
 					"satu per tiga (1/3), dua per lima (2/5), separuh (half), suku (quarter), tiga suku (3/4)"
 				],
 				"body": [
-					"Big numbers build on ribu (thousand), juta (million), bilion (billion) and trilion (trillion). Malaysia uses the short scale, as in English: satu bilion is a thousand juta, and RM1 bilion is the same as RM1,000 juta. For one thousand and one million use se- (one): seribu, sejuta; for bilion and trilion people usually say satu: satu bilion. Numbers stack from largest to smallest: 2,500 is dua ribu lima ratus, 1,250,000 is satu juta dua ratus lima puluh ribu (or sejuta ...). Doubled forms mean thousands of, millions of: beribu-ribu orang (thousands of people), berjuta-juta ringgit.",
+					"Big numbers build on ribu (thousand), juta (million), bilion (billion) and trilion (trillion). Malaysia uses the short scale, as in English: satu bilion is a thousand juta, and RM1 bilion is the same as RM1,000 juta. For one thousand use se- (one): seribu; for one million both sejuta and satu juta are common; for bilion and trilion people usually say satu: satu bilion. Numbers stack from largest to smallest: 2,500 is dua ribu lima ratus, 1,250,000 is satu juta dua ratus lima puluh ribu (or sejuta ...). Doubled forms mean thousands of, millions of: beribu-ribu orang (thousands of people), berjuta-juta ringgit.",
 					"Malaysia writes numbers the English way: a comma between thousands and a point for decimals (1,500.75). The point is titik, and in careful speech and in news a decimal is read with perpuluhan (decimal), the digits after it one by one: 3.75 is tiga perpuluhan tujuh lima, RM2.5 bilion is dua perpuluhan lima bilion ringgit. In casual speech you will also hear tiga titik tujuh lima. Indonesian writes a comma and says koma; do not use that here. Percent is peratus: lima belas peratus (15 percent); the noun percentage is peratusan. Persen is Indonesian.",
 					"Fractions (pecahan) are read with per: satu per tiga (one third), dua per lima (two fifths). Half of something is separuh: separuh daripada pelajar itu (half of the students), with daripada (of, from); in times and measures you also hear setengah: sejam setengah (an hour and a half). A quarter is suku, three quarters tiga suku: suku tahun pertama (the first quarter of the year).",
 					"Money is said with the unit after the number: RM50 is lima puluh ringgit, RM3.50 is tiga ringgit lima puluh sen. Years are read as full numbers in standard Malay: 1957 is seribu sembilan ratus lima puluh tujuh, 2025 is dua ribu dua puluh lima. Watch the scale in headlines: RM1.2 bilion is RM1,200 juta (1.2 billion ringgit); do not read bilion as juta."
@@ -921,7 +921,7 @@
 						"translation": "Independence was achieved in 1957.",
 						"focus": "seribu",
 						"distractors": [
-							"satu ribu",
+							"beribu",
 							"sejuta"
 						],
 						"noOrder": true,
@@ -1270,7 +1270,7 @@
 				"body": [
 					"With ber- or meN-, a doubled root describes action done casually, without a fixed aim, or over and over: berjalan-jalan (go out, stroll around) from jalan (walk), bermain-main (play around, not be serious) from main (play), berlari-lari (run about) from lari (run), melompat-lompat (jump up and down). The prefix goes on the first half only: ber + lari-lari gives berlari-lari. Compare berjalan (walk, travel) with berjalan-jalan (go out for fun): Kami berjalan-jalan di Melaka (We went around Melaka). Jangan bermain-main! means Stop fooling around!",
 					"Ke-...-an around a doubled adjective or noun means -ish, tinged with, or rather like: kemerah-merahan (reddish) from merah (red), kebiru-biruan (bluish), keputih-putihan (whitish). With nouns it often means behaving like, sometimes with a critical tone: kebarat-baratan (westernised) from barat (west), kebudak-budakan (childish) from budak (child). Langit kemerah-merahan means the sky is reddish, not fully red.",
-					"In the pattern root plus meN- root, two or more people do something to each other: tolong-menolong (help one another) from tolong (help), hormat-menghormati (respect each other), kunjung-mengunjungi (visit each other). Only the second half takes the prefix, and the nasal follows the usual rules (tolong gives menolong, hormat gives menghormati). Some have become nouns for an activity: surat-menyurat (correspondence) from surat (letter).",
+					"In the pattern root plus meN- root, two or more people do something to each other: tolong-menolong (help one another) from tolong (help), hormat-menghormati (respect each other), kunjung-mengunjungi (visit each other). Only the second half takes the prefix, and the nasal follows the usual rules (tolong gives menolong; hormat gives menghormat-, which here also takes -i: menghormati). Some have become nouns for an activity: surat-menyurat (correspondence) from surat (letter).",
 					"Se- plus a doubled adjective plus -nya means as ... as possible, to the greatest degree: sebesar-besarnya (as much as possible, to the fullest) from besar (big), secepat-cepatnya (as fast as possible), sebaik-baiknya (as well as possible). Several are fixed and common in instructions and notices: selewat-lewatnya (at the latest) from lewat (late), sekurang-kurangnya (at least), selama-lamanya (forever). Sila hantar borang ini selewat-lewatnya pada hari Jumaat means Please send this form by Friday at the latest."
 				],
 				"examples": [
@@ -1521,7 +1521,7 @@
 						"translation": "I'm hopeless at football, so I just keep goal.",
 						"focus": "bangku",
 						"distractors": [
-							"ayam",
+							"kerusi",
 							"meja"
 						],
 						"noOrder": false,

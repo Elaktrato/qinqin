@@ -63,8 +63,8 @@
 						"focus": "Sono",
 						"distractors": [
 							"Sei",
-							"È",
-							"Siamo"
+							"Siamo",
+							"Siete"
 						],
 						"noOrder": true,
 						"contrast": false,
@@ -291,7 +291,7 @@
 							"siamo",
 							"siete"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": false,
 						"kinds": [
 							"similar",
@@ -1019,7 +1019,7 @@
 							"stanco",
 							"stanca"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": true,
 						"kinds": [
 							"similar",
@@ -1159,7 +1159,7 @@
 							"Mi",
 							"O"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": true,
 						"kinds": [
 							"similar",
@@ -1285,7 +1285,7 @@
 							"parli",
 							"parlano"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": false,
 						"kinds": [
 							"similar",
@@ -1751,7 +1751,7 @@
 				"body": [
 					"Eine Ja-Nein-Frage bildet das Italienische allein mit der Intonation: Parli inglese? ist der Aussagesatz Parli inglese, nur mit steigender Stimme am Ende. Subjekt und Verb müssen nicht die Plätze tauschen wie im Deutschen. Ein Subjekt rückt oft ans Ende der Frage: È a casa Marco?, oder bleibt als Thema vorn: Marco è a casa? Beides ist normal.",
 					"Die Fragewörter sind che cosa, che oder cosa (was: alle drei sind korrekt), chi (wer), dove (wo), quando (wann), come (wie), quanto (wie viel, wie viele), perché (warum) und quale (welcher). Quanto richtet sich nach seinem Nomen: Quanto costa?, Quanta pasta?, Quanti anni hai?, Quante persone? Quale wird vor è zu qual, ohne Apostroph: Qual è il tuo numero? Dove wird vor è zu dov': Dov'è la stazione? Perché heißt auch weil, deshalb kann die Antwort es wiederholen: Perché studi l'italiano? Perché lavoro a Roma. Es wird mit einem Akut geschrieben, perché, nicht perchè. Mit Come? (Wie bitte?) bittest du auch darum, etwas zu wiederholen. Nach dem Namen fragst du Come ti chiami?, wörtlich Wie nennst du dich?, passend zum deutschen Wie heißt du?; Cosa ti chiami? ist falsch.",
-					"Nach einem Fragewort kommt das Verb, und ein Subjekt folgt dem Verb: Dove abita Marco?, Che cosa fa tuo fratello?, nicht Dove Marco abita? Eine Präposition steht immer vor dem Fragewort, wie im Deutschen (Mit wem?): Di dove sei? (Woher kommst du?), Con chi esci stasera? (Mit wem gehst du heute Abend aus?), A che ora parte il treno? (Um wie viel Uhr fährt der Zug?). Verwechsle nicht wer (chi) und wo (dove) und auch nicht was (che cosa) und welcher (quale)."
+					"Nach einem Fragewort kommt das Verb, und ein Subjekt folgt dem Verb: Dove abita Marco?, Che cosa fa tuo fratello?, nicht Dove Marco abita? Eine Ausnahme ist perché: Hier darf das Subjekt vor dem Verb stehen, Perché Marco non viene? ist also normal. Eine Präposition steht immer vor dem Fragewort, wie im Deutschen (Mit wem?): Di dove sei? (Woher kommst du?), Con chi esci stasera? (Mit wem gehst du heute Abend aus?), A che ora parte il treno? (Um wie viel Uhr fährt der Zug?). Verwechsle nicht wer (chi) und wo (dove) und auch nicht was (che cosa) und welcher (quale)."
 				],
 				"examples": [
 					{

@@ -163,7 +163,7 @@
           "Das Portugiesische unterscheidet beim Zeigen nach der Entfernung drei Stufen. Mit este zeigst du auf etwas bei dir selbst, also bei der Person, die spricht: este livro (dieses Buch). Mit esse zeigst du auf etwas bei der Person, mit der du sprichst: esse livro (das Buch da bei dir). Mit aquele zeigst du auf etwas, das von euch beiden weit weg ist: aquele livro (das Buch dort drüben). Die drei passen zu aqui (hier), aí (da, beim Gegenüber) und ali (dort drüben): este livro aqui, esse livro aí, aquele livro ali. Jedes dieser Wörter richtet sich nach seinem Nomen: esta casa, estes livros, essas chaves, aquelas raparigas (rapariga ist in Portugal das normale Wort für „Mädchen“ oder „junge Frau“; in Brasilien ist es vielerorts ein Schimpfwort, dort sagt man moça oder menina). Es steht direkt vor dem Nomen, ohne Artikel: este livro, nicht o este livro. Du kannst die Wörter auch ohne Nomen benutzen, wenn klar ist, worum es geht: Este é o meu, e aquele é do Rui. (Der hier ist meiner, und der dort gehört Rui.) Achte auf die Aussprache: Die männlichen Formen haben ein geschlossenes e, die weiblichen ein offenes: este /ˈeʃtɨ/, esta /ˈɛʃtɐ/; esse /ˈesɨ/, essa /ˈɛsɐ/; aquele /ɐˈkelɨ/, aquela /ɐˈkɛlɐ/. Verwechsle esta (diese) nicht mit está (ist), das auf der letzten Silbe betont wird: /ɨʃˈta/. Esta casa está limpa. (Dieses Haus ist sauber.)",
           "Isto, isso und aquilo zeigen auf etwas, das du nicht benennst, oft weil du nicht weißt, was es ist: O que é isto? (Was ist das hier?) Sie folgen denselben drei Stufen (isto hier, isso da, aquilo dort drüben), ändern aber nie ihre Endung und stehen nie vor einem Nomen: isto livro ist falsch, sag este livro. Sie entsprechen dem deutschen „das“ in „Was ist das?“. Aber Vorsicht bei „Das ist …“ mit einer Person: Dann nimmst du die Form, die sich nach der Person richtet: Esta é a minha irmã. (Das ist meine Schwester.) Este é o Pedro. (Das ist Pedro.) Isto é a minha irmã ist falsch. Isso hörst du ständig: Isso é ótimo! (Das ist toll!) und einfach Isso! (Genau! Richtig!).",
           "De und em verschmelzen mit all diesen Wörtern, genau wie mit dem Artikel: de + este = deste, de + aquele = daquele, de + isso = disso; em + este = neste, em + essa = nessa, em + aquele = naquele, em + isso = nisso. Du sagst also Moramos naquele prédio (Wir wohnen in dem Haus dort drüben), neste momento (im Moment) und Gosto disso (Das gefällt mir), nicht em aquele, em este oder de isso. Auch a verschmilzt mit aquele, aquela und aquilo: àquele, àquela, àquilo. A + este und a + esse bleiben dagegen getrennt: a este, a esse.",
-          "Im Deutschen sagst du meist einfach „das“ oder „der da“ und unterscheidest höchstens zwischen „hier“ und „dort“. Deshalb nehmen Deutschsprachige gern isto für alles Nahe und aquilo für alles andere. Denk an die Person, mit der du sprichst: Was sie in der Hand hält oder was neben ihr liegt, ist esse oder isso. Im Alltag ist die Grenze zwischen este und esse zwar etwas fließend (esse verweist auch auf etwas gerade Gesagtes), aber wenn der Satz sagt, dass die Sache bei der anderen Person ist, nimm esse oder isso. Im Kontrastbeispiel O que é isso que tens aí na mão? (Was ist das, was du da in der Hand hast?) ist die Sache nah bei der anderen Person, also ist isso richtig. Mit isto wäre die Sache bei dir selbst, mit aquilo weit weg von euch beiden. Esse passt auch nicht: Es braucht ein Nomen, das im Satz steht oder für euch beide klar ist (esse livro; Esse é o meu, wenn klar ist, welches Buch gemeint ist). In O que é …? fragst du nach einer Sache, die du nicht benennst, und dafür nimmst du das unveränderliche isso."
+          "Im Deutschen sagst du meist einfach „das“ oder „der da“ und unterscheidest höchstens zwischen „hier“ und „dort“. Deshalb nehmen Deutschsprachige gern isto für alles Nahe und aquilo für alles andere. Denk an die Person, mit der du sprichst: Was sie in der Hand hält oder was neben ihr liegt, ist esse oder isso. Im Alltag ist die Grenze zwischen este und esse zwar etwas fließend (esse verweist auch auf etwas gerade Gesagtes), aber wenn der Satz sagt, dass die Sache bei der anderen Person ist, nimm esse oder isso. Im Kontrastbeispiel O que é isso que tens na mão? (Was ist das, was du in der Hand hast?) ist die Sache nah bei der anderen Person, also ist isso richtig. Mit isto wäre die Sache bei dir selbst, mit aquilo weit weg von euch beiden. Esses passt auch nicht: Es ist Plural und braucht wie esse ein Nomen, das im Satz steht oder für euch beide klar ist (esses livros; Quero esses, ich möchte die da). In O que é …? fragst du nach einer Sache, die du nicht benennst, und dafür nimmst du das unveränderliche isso."
         ],
         "examples": [
           {
@@ -240,9 +240,8 @@
             "translation": "Was ist das hier?",
             "focus": "isto",
             "distractors": [
-              "este",
-              "esta",
-              "estes"
+              "estes",
+              "estas"
             ],
             "noOrder": false,
             "contrast": false,
@@ -287,13 +286,13 @@
           },
           {
             "id": "a1-demonstratives-7",
-            "text": "O que é isso que tens aí na mão?",
-            "translation": "Was ist das, was du da in der Hand hast?",
+            "text": "O que é isso que tens na mão?",
+            "translation": "Was ist das, was du in der Hand hast?",
             "focus": "isso",
             "distractors": [
               "isto",
-              "esse",
-              "aquilo"
+              "aquilo",
+              "esses"
             ],
             "noOrder": false,
             "contrast": true,
@@ -883,7 +882,7 @@
         "body": [
           "Um zu sagen, was gerade passiert, verwendet das europäische Portugiesisch estar (estou, estás, está, estamos, estão), dann a, dann den Infinitiv: Estou a trabalhar (ich arbeite gerade), Estamos a jantar (wir essen gerade zu Abend). Nur estar richtet sich nach der Person; a und der Infinitiv bleiben unverändert: o Rui está a dormir, os miúdos estão a brincar. Das kleine a ist unbetont, /ɐ/, und geht beim schnellen Sprechen leicht unter, aber du brauchst es immer. Eine gute Eselsbrücke ist die umgangssprachliche deutsche Verlaufsform „ich bin am Arbeiten“: Auch dort steht ein kleines Wort zwischen „sein“ und dem Verb.",
           "Im Deutschen sagst du einfach „ich arbeite“, egal ob gerade jetzt oder allgemein. Im Portugiesischen verwendest du estar a für eine Handlung, die in diesem Moment abläuft oder zurzeit andauert: Estou a aprender português (ich lerne gerade Portugiesisch). Was du regelmäßig oder allgemein tust, steht dagegen im einfachen presente (Präsens): Trabalho num banco (ich arbeite bei einer Bank), Ao sábado janto em casa dos meus pais (samstags esse ich bei meinen Eltern zu Abend). Fragst du, was jemand gerade tut, nimmst du estar a, und auch die Antwort steht in dieser Form: O que estás a fazer? Estou a ler o jornal. (Was machst du gerade? Ich lese Zeitung.) Nicht jedes Verb braucht diese Form. Bei ir ist das einfache presente auch für das, was gerade passiert, ganz normal: Onde vais? Vou ao supermercado. (Wohin gehst du? Ich gehe zum Supermarkt.) Zustandsverben wie querer, saber, conhecer und ter (im Sinn von „haben, besitzen“) bleiben normalerweise im einfachen presente: Quero um café (ich möchte einen Kaffee), Não sei (ich weiß nicht), Tenho um carro (ich habe ein Auto). Das gilt auch für gostar, wenn du allgemein sagst, was du magst: Gosto de café (ich mag Kaffee). Gefällt dir etwas aber gerade jetzt, sagst du estar a gostar: Estás a gostar do filme? (Gefällt dir der Film?) In Brasilien sagt man estou trabalhando, mit der Form auf -ndo (dem Gerundium). Das hörst du auch in Teilen des Alentejo und der Algarve, aber in Lissabon und im europäischen Standardportugiesisch heißt es estar a + Infinitiv.",
-          "Für feste Pläne mit Zeitangabe kannst du, genau wie im Deutschen, das einfache presente nehmen: Eu amanhã janto com a Ana (morgen esse ich mit Ana zu Abend). Noch häufiger ist ir + Infinitiv; das lernst du in der nächsten Lektion. Estar a passt für Pläne normalerweise nicht. Für die Zukunft nimmst du estar a nur, wenn du sagen willst, dass zu einem bestimmten Zeitpunkt etwas im Gange sein wird: Amanhã não posso, estou a trabalhar (morgen kann ich nicht, da arbeite ich). Und denk daran: Das „sein“ aus der Eselsbrücke „ich bin am Arbeiten“ ist immer estar, nie ser. Es heißt A Rita está a ler, nicht é a ler."
+          "Für feste Pläne mit Zeitangabe kannst du, genau wie im Deutschen, das einfache presente nehmen: Amanhã eu janto com a Ana (morgen esse ich mit Ana zu Abend). Noch häufiger ist ir + Infinitiv; das lernst du in der nächsten Lektion. Estar a passt für Pläne normalerweise nicht. Für die Zukunft nimmst du estar a nur, wenn du sagen willst, dass zu einem bestimmten Zeitpunkt etwas im Gange sein wird: Amanhã não posso, estou a trabalhar (morgen kann ich nicht, da arbeite ich). Und denk daran: Das „sein“ aus der Eselsbrücke „ich bin am Arbeiten“ ist immer estar, nie ser. Es heißt A Rita está a ler, nicht é a ler."
         ],
         "examples": [
           {
@@ -973,7 +972,7 @@
           },
           {
             "id": "a1-estar-a-6",
-            "text": "Eu amanhã janto com a Ana.",
+            "text": "Amanhã eu janto com a Ana.",
             "translation": "Morgen esse ich mit Ana zu Abend.",
             "focus": "janto",
             "distractors": [
@@ -1464,7 +1463,7 @@
           {
             "id": "a1-numbers-3",
             "text": "A Rita mora no número vinte e três.",
-            "translation": "Rita wohnt in der Nummer dreiundzwanzig.",
+            "translation": "Rita wohnt in Nummer dreiundzwanzig.",
             "focus": "vinte e três",
             "distractors": [
               "vinte três",
@@ -2109,20 +2108,20 @@
           "Eu também. (Ich auch.) · Eu também não. / Nem eu. (Ich auch nicht.)"
         ],
         "body": [
-          "Drei kurze Wörter verbinden Gedanken wie im Deutschen: e (und), mas (aber) und ou (oder). O João e a Rita moram no Porto. Gosto de peixe, mas não gosto de carne. Queres chá ou café? Das Wort e (und) wird /i/ ausgesprochen, wie ein deutsches i. Verwechsle es nicht mit é (ist), gesprochen /ɛ/, offen wie das e in „Bett“: A Rita é de Braga. Então (also) nennt eine Folge: Estou cansado, então vou para casa. Por isso (deshalb, darum) ist in Portugal genauso häufig und in geschriebenen Texten die übliche Wahl: Estou cansado, por isso vou para casa. Nach „deshalb“ oder „also“ folgt im Deutschen direkt das Verb („deshalb geht Ana nach Hause“); im Portugiesischen steht das Subjekt dagegen wie gewohnt vor dem Verb: por isso a Ana vai para casa. Vor mas, então und por isso setzt du ein Komma, vor e und ou meist nicht.",
+          "Drei kurze Wörter verbinden Gedanken wie im Deutschen: e (und), mas (aber) und ou (oder). O João e a Rita moram em Braga. Gosto de peixe, mas não gosto de carne. Queres chá ou café? Das Wort e (und) wird /i/ ausgesprochen, wie ein deutsches i. Verwechsle es nicht mit é (ist), gesprochen /ɛ/, offen wie das e in „Bett“: A Rita é de Braga. Então (also) nennt eine Folge: Estou cansado, então vou para casa. Por isso (deshalb, darum) ist in Portugal genauso häufig und in geschriebenen Texten die übliche Wahl: Estou cansado, por isso vou para casa. Nach „deshalb“ oder „also“ folgt im Deutschen direkt das Verb („deshalb geht Ana nach Hause“); im Portugiesischen steht das Subjekt dagegen wie gewohnt vor dem Verb: por isso a Ana vai para casa. Vor mas, então und por isso setzt du ein Komma, vor e und ou meist nicht.",
           "Porque (weil, denn; in einem Wort geschrieben) nennt einen Grund: Não vou à praia porque está a chover. Anders als nach „weil“ wandert das Verb nicht ans Ende: porque está a chover. Vor porque steht meist kein Komma, anders als vor „weil“. In Portugal leitet dasselbe Wort auch eine Frage ein, meist mit é que: Porque é que estás triste? (Warum bist du traurig?), kürzer auch Porque estás triste? Am Ende einer Frage oder wenn es allein steht, bekommt das Wort einen Akzent, und die Betonung rückt nach hinten: porquê /puɾˈke/. Estás triste porquê? Porquê? In Brasilien schreibt man das Fragewort getrennt (por que, por quê), in Portugal nicht. Mit também (auch) stimmst du einem bejahten Satz zu: Gosto de café. Eu também. Einem verneinten Satz stimmst du mit também não oder nem zu: Não gosto de futebol. Eu também não. Nem eu.",
           "Die Kontrastbeispiele zeigen zwei Fallen. Porque und porquê sehen fast gleich aus, stehen aber an verschiedenen Stellen. Porque /ˈpuɾkɨ/ heißt „weil“ oder „denn“; am Anfang einer Frage (Porque é que …?) heißt es „warum“. Porquê, betont auf der letzten Silbe, steht am Ende einer Frage oder allein. Estás triste porquê? braucht also den Akzent. Bei também não hilft dir das Deutsche: Wie bei „ich auch nicht“ steht não nach também, zum Beispiel in O Rui não come carne e a Inês também não. Halte diese Reihenfolge ein: não também ist falsch."
         ],
         "examples": [
           {
             "id": "a1-conjunctions-1",
-            "text": "O João e a Rita moram no Porto.",
-            "reading": "/u ʒuˈɐ̃w̃ i ɐ ˈʁitɐ ˈmɔɾɐ̃w̃ nu ˈpoɾtu/",
-            "translation": "João und Rita wohnen in Porto.",
-            "focus": "e",
+            "text": "O João e a Rita moram em Braga.",
+            "reading": "/u ʒuˈɐ̃w̃ i ɐ ˈʁitɐ ˈmɔɾɐ̃w̃ ɐ̃j̃ ˈbɾaɡɐ/",
+            "translation": "João und Rita wohnen in Braga.",
+            "focus": "e a Rita",
             "distractors": [
-              "mas",
-              "porque"
+              "mas a Rita",
+              "porque a Rita"
             ],
             "noOrder": true,
             "contrast": false,

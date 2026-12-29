@@ -85,7 +85,7 @@
             "èté",
             "ete"
           ],
-          "noOrder": true
+          "noOrder": false
         },
         {
           "id": "sounds-vowels-5",
@@ -165,7 +165,7 @@
       "body": [
         "Das Französische hat Nasalvokale: Der Vokal wird mit gesenktem Gaumensegel gesprochen, sodass die Luft gleichzeitig durch Nase und Mund entweicht, und es folgt kein n- oder m-Laut. Das n oder m in der Schreibung markiert nur den Nasal. /ɑ̃/, geschrieben an, am, en oder em, ist ein dunkles a durch die Nase: enfant (Kind) /ɑ̃fɑ̃/, chambre (Schlafzimmer) /ʃɑ̃bʁ/, temps /tɑ̃/. /ɔ̃/, geschrieben on oder om, ist ein gerundetes o durch die Nase: bon (gut) /bɔ̃/, nom /nɔ̃/. /ɛ̃/, geschrieben in, im, ain, aim, ein oder yn, ist ein offenes e durch die Nase: vin (Wein) /vɛ̃/, pain (Brot) /pɛ̃/, plein /plɛ̃/. Die Endung -ien ist /jɛ̃/ (bien, chien) und -éen ist /eɛ̃/ (européen); auch in einigen anderen Wörtern ist en /ɛ̃/ (examen /ɛɡzamɛ̃/).",
         "Der vierte Nasal, /œ̃/, geschrieben un oder um, ist ein gerundetes /ɛ̃/: un /œ̃/, brun, parfum. Die Wörterbücher führen ihn noch, und die Lautschrift hier schreibt ihn, aber die meisten Sprecher in Frankreich sagen heute /ɛ̃/ an seiner Stelle, sodass brin und brun gleich klingen; im Süden und in Belgien wird der Unterschied noch gemacht. Für dich zählt vor allem, die anderen drei auseinanderzuhalten: vent /vɑ̃/ (Wind), vont /vɔ̃/ (sie gehen) und vin /vɛ̃/ (Wein) sind drei verschiedene Wörter. Aus Lehnwörtern wie Restaurant, Chance oder Parfum kennst du die Nasale vielleicht schon, doch im Deutschen spricht man sie oft mit einem ng (Restorang); genau das ist der typische Fehler. Hör mit dem Laut auf, bevor die Zunge den Gaumen berührt.",
-        "Ein Vokal ist nur nasal, wenn das n oder m in derselben Silbe steht, also vor einem weiteren Konsonanten oder am Wortende. Folgt auf das n oder m ein Vokal oder ist es verdoppelt, ist der Vokal oral und das n wird gesprochen: bon /bɔ̃/, aber bonne /bɔn/, an /ɑ̃/, aber âne /ɑn/, fin /fɛ̃/, aber fine /fin/, un /œ̃/, aber une /yn/. Ausnahmen sind einige Wörter mit emm- oder enn- am Anfang, die den Nasal behalten: emmener /ɑ̃mne/, ennui /ɑ̃nɥi/. Deshalb verlieren viele weibliche Formen den Nasal: italien /italjɛ̃/, italienne /italjɛn/. Beachte auch: französisch bon klingt ganz anders als die Stadt Bonn. Vor p und b schreibt man m statt n: chambre, impossible, nombre, ensemble. In der Liaison hört man das n, und der Vokal bleibt meist nasal: un‿ami /œ̃n‿ami/, mon‿enfant /mɔ̃n‿ɑ̃fɑ̃/; einige Adjektive verlieren ihn, wie in der weiblichen Form: bon‿ami /bɔn‿ami/, prochain‿arrêt /pʁɔʃɛn‿aʁɛ/."
+        "Ein Vokal ist nur nasal, wenn das n oder m in derselben Silbe steht, also vor einem weiteren Konsonanten oder am Wortende. Folgt auf das n oder m ein Vokal oder ist es verdoppelt, ist der Vokal oral und das n wird gesprochen: bon /bɔ̃/, aber bonne /bɔn/, an /ɑ̃/, aber âne /ɑn/, fin /fɛ̃/, aber fine /fin/, un /œ̃/, aber une /yn/. Ausnahmen sind einige Wörter mit emm- oder enn- am Anfang, die den Nasal behalten: emmener /ɑ̃mne/, ennui /ɑ̃nɥi/. Deshalb verlieren viele weibliche Formen den Nasal: italien /italjɛ̃/, italienne /italjɛn/. Beachte auch: Die Stadt Bonn klingt wie bonne, nicht wie bon /bɔ̃/. Vor p und b schreibt man m statt n: chambre, impossible, nombre, ensemble. In der Liaison hört man das n, und der Vokal bleibt meist nasal: un‿ami /œ̃n‿ami/, mon‿enfant /mɔ̃n‿ɑ̃fɑ̃/; einige Adjektive verlieren ihn, wie in der weiblichen Form: bon‿ami /bɔn‿ami/, prochain‿arrêt /pʁɔʃɛn‿aʁɛ/."
       ],
       "examples": [
         {
@@ -589,7 +589,7 @@
             "mangons",
             "mangeont"
           ],
-          "noOrder": true
+          "noOrder": false
         },
         {
           "id": "sounds-c-g-4",
@@ -601,7 +601,7 @@
             "commencons",
             "commenssons"
           ],
-          "noOrder": true
+          "noOrder": false
         },
         {
           "id": "sounds-c-g-5",
@@ -991,7 +991,7 @@
             "si il",
             "sil"
           ],
-          "noOrder": true
+          "noOrder": false
         },
         {
           "id": "sounds-elision-5",
@@ -1003,7 +1003,7 @@
             "S'elle",
             "Si'elle"
           ],
-          "noOrder": true
+          "noOrder": false
         },
         {
           "id": "sounds-elision-6",
@@ -1071,7 +1071,7 @@
       "body": [
         "Das Französische verbindet Wörter stärker als das Deutsche. Beim enchaînement rückt ein Konsonant, der am Wortende immer gesprochen wird, an den Anfang der nächsten Silbe, wenn ein Vokal folgt: elle arrive (sie kommt an) wird /ɛ.la.ʁiv/ gesprochen, e-la-rive, und une amie ist /y.na.mi/. In dieser Lektion markieren einige Lautschriften die Silben mit einem Punkt, um das zu zeigen. Anders als bei der Liaison kommt nichts Stummes zurück; ein Laut wechselt nur seinen Platz. Darum enden französische Silben meist auf einen Vokal, und man hört einen Strom statt einzelner Wörter; deshalb wirkt gesprochenes Französisch anfangs so schnell.",
         "Das stumme e (/ə/) wird oft nicht gesprochen. Im Wortinneren nach einem einzelnen Konsonanten fällt es meist weg: samedi /samdi/, appartement /apaʁtmɑ̃/, maintenant, tellement. In einer Kette kleiner Wörter fällt jedes zweite weg: je ne sais pas ist in normaler Rede /ʒən sɛ pa/, je te le dis /ʒət lə di/. Als Faustregel bleibt es, wenn sonst drei Konsonanten zusammenstoßen würden (vendredi /vɑ̃dʁədi/, une petite table), und zwei hintereinander fallen nie weg. In schneller, lockerer Rede fällt noch mehr weg (/ʃɛ pa/ für je sais pas, wobei auch das ne entfällt). Die Lautschrift in dieser Lektion zeigt die üblichen Auslassungen im Alltag; das geschriebene Französisch behält jedes e.",
-        "Das Französische hat keine Wortbetonung im deutschen Sinn. Alle Silben sind etwa gleich lang und gleich stark, und nur die letzte volle Silbe einer Rhythmusgruppe, also einiger zusammengehöriger Wörter, ist etwas länger und höher: un pro-blème, mon ap-par-te-ment, mon ap-par-te-ment est pe-tit. Die Betonung eines Wortes wandert also mit seiner Gruppe: In petit ist die zweite Silbe lang, in petit-déjeuner nicht. Betone nicht nach deutscher Gewohnheit die erste Silbe (nicht SAmedi, nicht CAfé wie in Kaffee), und verkürze die unbetonten Silben nicht: Gib jeder Silbe ihren vollen Vokal und halte den Takt gleichmäßig wie eine Schreibmaschine; dann dehne die letzte."
+        "Das Französische hat keine Wortbetonung im deutschen Sinn. Alle Silben sind etwa gleich lang und gleich stark, und nur die letzte volle Silbe einer Rhythmusgruppe, also einiger zusammengehöriger Wörter, ist etwas länger und trägt das Steigen oder Fallen der Melodie: un pro-blème, mon ap-par-te-ment, mon ap-par-te-ment est pe-tit. Die Betonung eines Wortes wandert also mit seiner Gruppe: In petit ist die zweite Silbe lang, in petit-déjeuner nicht. Betone nicht nach deutscher Gewohnheit die erste Silbe (nicht SAmedi, nicht CAfé wie in Kaffee), und verkürze die unbetonten Silben nicht: Gib jeder Silbe ihren vollen Vokal und halte den Takt gleichmäßig wie eine Schreibmaschine; dann dehne die letzte."
       ],
       "examples": [
         {
@@ -1084,7 +1084,7 @@
             "arive",
             "arrivent"
           ],
-          "noOrder": true
+          "noOrder": false
         },
         {
           "id": "sounds-rhythm-2",
@@ -1096,7 +1096,7 @@
             "samdi",
             "samedie"
           ],
-          "noOrder": true
+          "noOrder": false
         },
         {
           "id": "sounds-rhythm-3",
@@ -1212,7 +1212,7 @@
             "vient",
             "venir"
           ],
-          "noOrder": true
+          "noOrder": false
         },
         {
           "id": "sounds-intonation-2",
@@ -1224,7 +1224,7 @@
             "vient",
             "venir"
           ],
-          "noOrder": true
+          "noOrder": false
         },
         {
           "id": "sounds-intonation-3",
@@ -1376,7 +1376,7 @@
             "Le",
             "Ils"
           ],
-          "noOrder": false
+          "noOrder": true
         },
         {
           "id": "a1-subject-pronouns-5",
@@ -1388,7 +1388,7 @@
             "La",
             "Elles"
           ],
-          "noOrder": false
+          "noOrder": true
         },
         {
           "id": "a1-subject-pronouns-6",
@@ -1412,7 +1412,7 @@
             "Elle",
             "Les"
           ],
-          "noOrder": false
+          "noOrder": true
         },
         {
           "id": "a1-subject-pronouns-8",
@@ -1424,7 +1424,7 @@
             "Il",
             "Les"
           ],
-          "noOrder": false
+          "noOrder": true
         }
       ],
       "words": [
@@ -2152,7 +2152,7 @@
         {
           "id": "a1-adjective-position-1",
           "text": "J'habite dans un petit appartement.",
-          "translation": "Ich wohne in einem kleinen Appartement.",
+          "translation": "Ich wohne in einer kleinen Wohnung.",
           "focus": "petit",
           "distractors": [
             "petite",
@@ -2185,7 +2185,7 @@
         {
           "id": "a1-adjective-position-4",
           "text": "Il a un bel appartement.",
-          "translation": "Er hat ein schönes Appartement.",
+          "translation": "Er hat eine schöne Wohnung.",
           "focus": "bel",
           "distractors": [
             "beau",
@@ -2263,7 +2263,7 @@
       "body": [
         "Avoir ist unregelmäßig: j'ai /ʒe/, tu as, il a, nous avons, vous avez, ils ont. Tu as und il a klingen beide /a/. Nous avons und vous avez haben eine Bindung: /nuz‿avɔ̃/, /vuz‿ave/. Das wichtigste Paar fürs Hören ist ils ont /ilz‿ɔ̃/ (sie haben) gegenüber ils sont /il sɔ̃/ (sie sind, von être): Der z-Laut der Bindung macht den ganzen Unterschied. Verwechsle il a (er hat) nicht mit il y a (es gibt).",
         "Avoir bedeutet haben: J'ai deux frères. Tu as un stylo? Elle a une grande maison. In der Verneinung werden un, une und des zu de: Je n'ai pas de voiture. Avoir nennt das Alter, immer mit ans: Quel âge as-tu? J'ai trente ans. Das Deutsche sagt Ich bin dreißig, deshalb ist je suis trente ein typischer Fehler; auch ans darf nicht fehlen.",
-        "Viele körperliche und seelische Zustände sind avoir + ein Nomen ohne Artikel: avoir faim (Hunger haben), avoir soif (Durst haben), avoir chaud (jemandem ist warm), avoir froid (jemandem ist kalt), avoir peur (Angst haben), avoir sommeil (müde, schläfrig sein), avoir raison (recht haben), avoir tort (unrecht haben), avoir besoin de (brauchen), avoir mal à (Schmerzen haben in): J'ai mal à la tête. Da faim und soif Nomen sind, heißt sehr hier très: j'ai très faim, nicht beaucoup. Hunger, Durst und Angst haben kennst du aus dem Deutschen, bei der Kälte sagst du aber mir ist kalt: Im Französischen heißt es j'ai froid.",
+        "Viele körperliche und seelische Zustände sind avoir + ein Nomen ohne Artikel: avoir faim (Hunger haben), avoir soif (Durst haben), avoir chaud (jemandem ist warm), avoir froid (jemandem ist kalt), avoir peur (Angst haben), avoir sommeil (müde, schläfrig sein), avoir raison (recht haben), avoir tort (unrecht haben), avoir besoin de (brauchen), avoir mal à (Schmerzen haben in): J'ai mal à la tête. Obwohl faim und soif Nomen sind, heißt sehr hier très: j'ai très faim, nicht beaucoup. Hunger, Durst und Angst haben kennst du aus dem Deutschen, bei der Kälte sagst du aber mir ist kalt: Im Französischen heißt es j'ai froid.",
         "Avoir chaud und avoir froid beschreiben, wie sich ein Mensch fühlt. Für das Wetter nimmst du faire (il fait froid), für eine Sache être (la soupe est froide). Avoir ist außerdem das Hilfsverb der meisten Verben im passé composé: j'ai mangé (siehe diese Lektion)."
       ],
       "examples": [
@@ -2397,7 +2397,7 @@
             "parles",
             "parlons"
           ],
-          "noOrder": false
+          "noOrder": true
         },
         {
           "id": "a1-present-er-2",
@@ -2610,7 +2610,7 @@
         "Tu ne viens pas ? — Si ! (doch, auf eine verneinte Frage)"
       ],
       "body": [
-        "Die einfachste Frage behält die Wortstellung des Aussagesatzes, und die Stimme steigt am Ende: Tu parles anglais? Vous avez une chambre? Das ist die übliche Frage im Gespräch, in Textnachrichten und in lockeren E-Mails. Gerade das klingt für Deutschsprachige ungewohnt, weil das Deutsche Ja/Nein-Fragen fast immer mit dem Verb beginnt. Geschrieben setzt das Französische vor das Fragezeichen ein Leerzeichen, das Deutsche nicht.",
+        "Die einfachste Frage behält die Wortstellung des Aussagesatzes, und die Stimme steigt am Ende: Tu parles anglais? Vous avez une chambre? Das ist die übliche Frage im Gespräch, in Textnachrichten und in lockeren E-Mails. Gerade das klingt für Deutschsprachige ungewohnt, weil das Deutsche Ja/Nein-Fragen meist mit dem Verb beginnt. Geschrieben setzt das Französische vor das Fragezeichen ein Leerzeichen, das Deutsche nicht.",
         "Est-ce que (wörtlich ist es, dass, gesprochen /ɛskə/) wird vor einen Aussagesatz gestellt, sonst ändert sich nichts: Est-ce que tu parles anglais? Vor einem Vokal wird es zu est-ce qu': Est-ce qu'il pleut? Est-ce qu'elle travaille? Es passt in jede Situation, vom Markt bis zum Büro, und ist für Lernende die sicherste Wahl.",
         "Die Inversion stellt das Subjektpronomen hinter das Verb, verbunden durch einen Bindestrich: Parlez-vous français? Avez-vous une chambre? Endet das Verb auf einen Vokal und ist das Pronomen il, elle oder on, wird des Klanges wegen ein -t- eingefügt: Parle-t-il anglais? A-t-elle des enfants? Bei einem Nomen als Subjekt bleibt das Nomen vorn, und hinter dem Verb kommt ein Pronomen dazu: Marie est-elle à la maison? Die deutsche Gewohnheit (Ist Marie zu Hause?) führt hier leicht zu einem falschen Est Marie à la maison? Je wird selten umgestellt. Obwohl sie dem Deutschen ähnelt, ist die Inversion im Französischen förmlich und schriftlich; sie lebt aber in festen Alltagswendungen weiter: Comment allez-vous? Quelle heure est-il?",
         "Die Antworten sind oui und non, aber um einer verneinten Frage zu widersprechen, sagst du si: Tu n'as pas faim? Si, un peu (Doch, ein bisschen). Das ist das deutsche doch. Um dir etwas bestätigen zu lassen, hängst du n'est-ce pas? an (Tu aimes le jazz, n'est-ce pas?), wie nicht wahr?; gesprochen sagt man öfter non? oder hein?, ähnlich wie oder? und ne?"
@@ -2815,7 +2815,7 @@
             "Que",
             "Quoi"
           ],
-          "noOrder": false
+          "noOrder": true
         }
       ],
       "words": [
@@ -3255,7 +3255,7 @@
         {
           "id": "a1-faire-7",
           "text": "Il fait vingt-cinq degrés à Nice.",
-          "translation": "In Nizza haben wir fünfundzwanzig Grad.",
+          "translation": "In Nizza sind es fünfundzwanzig Grad.",
           "focus": "fait",
           "distractors": [
             "est",
@@ -3583,7 +3583,7 @@
             "voules",
             "veux de"
           ],
-          "noOrder": false
+          "noOrder": true
         },
         {
           "id": "a1-modal-verbs-4",
@@ -3667,7 +3667,7 @@
       "body": [
         "Die Präpositionen à (zu, nach, an, in) und de (von, aus) können nicht vor den Artikeln le und les stehen: Sie verschmelzen mit ihnen. Aus à + le wird au, aus à + les wird aux, aus de + le wird du und aus de + les wird des. Also Je vais au cinéma (ins Kino), Elle parle aux enfants (mit den Kindern), le livre du professeur (das Buch des Lehrers), le prix des billets (der Preis der Fahrkarten). Die Formen à le, à les, de le und de les sind vor einem Nomen immer falsch.",
         "Das feminine la und das apostrophierte l' verschmelzen nie: à la gare, à la plage, de la poste; à l'école, à l'hôpital, de l'aéroport. L' steht vor Vokal oder stummem h, egal welches Geschlecht das Nomen hat, deshalb bekommen auch die maskulinen hôtel und hôpital à l': au hôpital ist falsch. Im Plural gibt es keinen Unterschied zwischen den Geschlechtern: aux enfants, aux filles, des garçons, des villes. Aux und des werden vor Vokal mit Bindung (liaison) gesprochen: aux‿enfants /oz‿ɑ̃fɑ̃/.",
-        "Diese Verschmelzungen begegnen dir ständig: jouer au tennis, jouer aux cartes, aller au marché, revenir du travail, la fin du film, les clés de la voiture. Beachte, dass des im Französischen zwei Aufgaben hat: Es ist die Verschmelzung von de + les (le prix des billets) und außerdem der unbestimmte Artikel im Plural (j'ai des amis, ich habe Freunde). Das Prinzip kennst du von zum, zur, im und vom, aber im Französischen ist die Verschmelzung Pflicht: Im Deutschen kannst du zu dem sagen, im Französischen nie à le.",
+        "Diese Verschmelzungen begegnen dir ständig: jouer au tennis, jouer aux cartes, aller au marché, revenir du travail, la fin du film, les clés de la voiture. Beachte, dass des im Französischen zwei Aufgaben hat: Es ist die Verschmelzung von de + les (le prix des billets) und außerdem der unbestimmte Artikel im Plural (j'ai des amis, ich habe Freunde). Das Prinzip kennst du von zum, zur, im und vom, aber im Französischen ist die Verschmelzung Pflicht: Im Deutschen kannst du zu dem sagen, im Französischen vor einem Nomen nie à le.",
         "Viele vergessen die Verschmelzung, weil sie Präposition und Artikel als zwei getrennte Wörter denken. Prüf zuerst Geschlecht und Zahl des Nomens und wähl dann au, à la, à l' oder aux (bzw. du, de la, de l', des). Richte dich dabei nach dem französischen Geschlecht, nicht nach dem deutschen: der Bahnhof, aber la gare, also de la gare. Die Kontrastbeispiele zeigen, dass la und l' getrennt bleiben: Il revient de la gare, Nous allons à l'hôpital."
       ],
       "examples": [
@@ -4035,7 +4035,7 @@
       ],
       "body": [
         "Der französische Demonstrativbegleiter deckt dieser und der da ab. Ce steht vor einem maskulinen Nomen im Singular: ce livre (dieses Buch, das Buch da), ce garçon. Cette steht vor einem femininen Nomen im Singular: cette robe, cette ville. Ces steht vor jedem Plural, maskulin oder feminin: ces chaussures, ces gens. Richte dich nach dem französischen Geschlecht: das Buch, aber le livre, also ce livre. Ce soir heißt heute Abend, cette semaine diese Woche und cette année dieses Jahr; sie brauchen keine Präposition: Qu'est-ce que tu fais ce soir ?",
-        "Vor einem maskulinen Nomen mit Vokal oder stummem h am Anfang wird ce zu cet, damit nicht zwei Vokale aufeinandertreffen: cet homme, cet hôtel, cet ami, cet été. Cet wird genau wie cette ausgesprochen, /sɛt/, gesprochen hörst du also nur, ob das Nomen im Plural steht: cet ami und cette amie klingen gleich. Ce homme und ce hôtel sind falsch. Steht ein Adjektiv vor dem Nomen, entscheidet der erste Laut des Adjektivs: cet autre livre, aber ce grand hôtel.",
+        "Vor einem maskulinen Nomen mit Vokal oder stummem h am Anfang wird ce zu cet, damit nicht zwei Vokale aufeinandertreffen: cet homme, cet hôtel, cet ami, cet été. Cet wird genau wie cette ausgesprochen, /sɛt/, vor Vokal hörst du also nicht, ob das Nomen maskulin oder feminin ist: cet ami und cette amie klingen gleich. Ce homme und ce hôtel sind falsch. Steht ein Adjektiv vor dem Nomen, entscheidet der erste Laut des Adjektivs: cet autre livre, aber ce grand hôtel.",
         "Um hier und dort zu unterscheiden, hängst du -ci (hier) oder -là (da, dort) mit Bindestrich an das Nomen: ce pull-ci (dieser Pullover hier), ce pull-là (der Pullover da). In der Alltagssprache ist -là viel häufiger und heißt oft einfach dieser hier: Je préfère cette table-là. Du kannst an dieser und jener denken, aber jener ist selten und -ci auch: In den meisten Sätzen reicht ce, cet, cette, ces allein.",
         "Verwechsle den Begleiter ce nicht mit ce in c'est (das ist, es ist) oder mit se (sich): ce livre, aber c'est un livre und il se lève. Die Kontrastbeispiele zeigen cet vor einem maskulinen Nomen mit Vokal oder stummem h: Cet homme est mon voisin, Nous dormons dans cet hôtel."
       ],
@@ -4103,7 +4103,7 @@
         {
           "id": "a1-demonstratives-6",
           "text": "Nous dormons dans cet hôtel.",
-          "translation": "Wir schlafen in diesem Hotel.",
+          "translation": "Wir übernachten in diesem Hotel.",
           "focus": "cet",
           "distractors": [
             "ce",
@@ -4287,7 +4287,7 @@
         {
           "id": "a1-time-1",
           "text": "Il est trois heures et demie.",
-          "translation": "Es ist drei Uhr dreißig.",
+          "translation": "Es ist halb vier.",
           "focus": "Il est trois heures",
           "distractors": [
             "Il est trois",
@@ -4997,7 +4997,7 @@
             "les",
             "leur"
           ],
-          "noOrder": false
+          "noOrder": true
         }
       ],
       "words": [
@@ -5820,7 +5820,7 @@
             "vous attendez",
             "leur attendons"
           ],
-          "noOrder": false
+          "noOrder": true
         }
       ],
       "words": [
@@ -6135,7 +6135,7 @@
             "lui",
             "à le"
           ],
-          "noOrder": false
+          "noOrder": true
         },
         {
           "id": "a2-pronoun-y-5",
@@ -6152,7 +6152,7 @@
         {
           "id": "a2-pronoun-y-6",
           "text": "Ce matin, j'ai reçu sa lettre et j'y ai répondu tout de suite.",
-          "translation": "Heute Morgen habe ich ihren Brief bekommen und gleich darauf geantwortet.",
+          "translation": "Heute Morgen habe ich ihren Brief bekommen und ihn sofort beantwortet.",
           "focus": "j'y ai répondu",
           "distractors": [
             "j'en ai répondu",
@@ -6216,7 +6216,7 @@
         {
           "id": "a2-pronoun-en-2",
           "text": "Tu as des frères et sœurs ? Oui, j'en ai deux.",
-          "translation": "Hast du Geschwister? Ja, davon habe ich zwei.",
+          "translation": "Hast du Geschwister? Ja, ich habe zwei.",
           "focus": "j'en ai",
           "distractors": [
             "je les ai",
@@ -6295,7 +6295,7 @@
             "lui",
             "de le"
           ],
-          "noOrder": false
+          "noOrder": true
         }
       ],
       "words": [
@@ -6352,7 +6352,7 @@
         },
         {
           "id": "a2-futur-simple-3",
-          "text": "Demain, il fera beau dans le sud.",
+          "text": "Demain, il fera beau dans le Sud.",
           "translation": "Morgen wird das Wetter im Süden schön.",
           "focus": "fera",
           "distractors": [
@@ -6664,7 +6664,7 @@
         "Das Französische bildet Adverbien der Art und Weise aus Adjektiven mit der Endung -ment. Ausgangspunkt ist die feminine Form: lent → lente → lentement (langsam), doux → douce → doucement, heureux → heureuse → heureusement, sérieux → sérieusement, dernier → dernière → dernièrement. Endet das maskuline Adjektiv auf einen Vokal, wird die Endung an die maskuline Form gehängt: vrai → vraiment, poli → poliment, absolu → absolument, facile → facilement.",
         "Bei Adjektiven auf -ant und -ent wird diese Endung durch -amment und -emment ersetzt, beide ausgesprochen /amɑ̃/: courant → couramment, constant → constamment, évident → évidemment, récent → récemment. Lent ist eine Ausnahme und ergibt lentement. Einige Adverbien enden auf -ément: précis → précisément, énorme → énormément, profond → profondément. Gentil ergibt gentiment, bref ergibt brièvement, und die Adverbien zu bon und mauvais heißen bien und mal, nicht bonnement und mauvaisement.",
         "Das Adverb steht nach dem konjugierten Verb: elle parle couramment trois langues, je regarde rarement la télévision. Im passé composé stehen kurze, sehr häufige Adverbien zwischen Hilfsverb und Partizip (j'ai bien dormi, j'ai vraiment aimé, il a beaucoup travaillé, j'ai déjà mangé), längere Adverbien der Art und Weise meist nach dem Partizip: il a répondu poliment, elle a conduit prudemment. Adverbien, die den ganzen Satz kommentieren, wie heureusement, malheureusement, évidemment und finalement, stehen oft am Anfang, gefolgt von einem Komma.",
-        "Im Deutschen dient das Adjektiv unverändert als Adverb (er fährt langsam, sie singt schön), das Französische braucht dagegen die Adverbform: il roule lentement, elle chante bien, nie il roule lent. Das ist der häufigste Fehler Deutschsprachiger. Achte auch auf die Stellung: Zwischen Subjekt und Verb steht das Adverb nie. Je vraiment aime ist falsch, es heißt j'aime vraiment, je vais souvent, il a répondu rapidement."
+        "Im Deutschen dient das Adjektiv unverändert als Adverb (er fährt langsam, sie singt schön), das Französische braucht dagegen die Adverbform: il roule lentement, elle chante bien, nicht il roule lent. Das ist der häufigste Fehler Deutschsprachiger. Nur einige feste Wendungen verwenden ein maskulines Adjektiv als Adverb, und die lernst du als Ganzes: ça coûte cher, parler fort, travailler dur, sentir bon. Achte auch auf die Stellung: Zwischen Subjekt und Verb steht das Adverb nie. Je vraiment aime ist falsch, es heißt j'aime vraiment, je vais souvent, il a répondu rapidement."
       ],
       "examples": [
         {
@@ -6892,7 +6892,7 @@
         {
           "id": "a2-relative-ou-dont-1",
           "text": "C'est la ville où je suis né.",
-          "translation": "Das ist die Stadt, wo ich geboren bin.",
+          "translation": "Das ist die Stadt, in der ich geboren bin.",
           "focus": "où",
           "distractors": [
             "que",
@@ -7118,7 +7118,7 @@
       "body": [
         "Depuis heißt seit, wenn eine Handlung in der Vergangenheit begonnen hat und noch andauert. Das Französische nimmt dann wie das Deutsche das Präsens, weil die Handlung jetzt noch gilt: J'habite à Paris depuis trois ans (Ich wohne seit drei Jahren in Paris); Il pleut depuis lundi (Es regnet seit Montag). Depuis steht wie seit sowohl mit einer Zeitdauer (depuis trois ans) als auch mit einem Anfangspunkt (depuis lundi, depuis 2020). Willst du die Dauer an den Anfang stellen, sagst du Ça fait trois ans que j'habite à Paris oder Il y a trois ans que j'habite à Paris. Gefragt wird mit Depuis combien de temps... ? (wie lange schon) oder Depuis quand... ? (seit wann).",
         "Il y a mit einer Zeitdauer heißt vor und steht mit einer Vergangenheitsform: Je suis arrivé il y a trois ans (Ich bin vor drei Jahren angekommen); Elle a téléphoné il y a une heure. Pendant nennt die Dauer einer abgeschlossenen oder geplanten Handlung und betrachtet sie als Ganzes: J'ai dormi pendant dix heures; Nous allons rester pendant une semaine. Bei einer Zeitdauer fällt pendant oft weg: J'ai attendu deux heures. Bei partir, venir und aller steht für einen geplanten Aufenthalt pour: Je pars pour deux semaines.",
-        "Für die Zukunft heißt dans in, von jetzt an gerechnet: Le film commence dans dix minutes; Je reviens dans une heure. En sagt, wie lange man für etwas braucht: J'ai lu ce livre en deux jours; On peut aller à Lyon en deux heures. Vergleiche Je fais le trajet en vingt minutes (ich brauche zwanzig Minuten für den Weg) mit Je pars dans vingt minutes (ich gehe in zwanzig Minuten los). En steht auch bei Monaten, Jahren und Jahreszeiten (en mai, en 2025, en été); das behandelt eine spätere Lektion dieser Stufe.",
+        "Für die Zukunft heißt dans in, von jetzt an gerechnet: Le film commence dans dix minutes; Je reviens dans une heure. En sagt, wie lange man für etwas braucht: J'ai lu ce livre en deux jours; On peut aller à Lyon en deux heures. Vergleiche Je fais le trajet en vingt minutes (ich brauche zwanzig Minuten für den Weg) mit Je pars dans vingt minutes (ich gehe in zwanzig Minuten los). En steht auch bei Monaten, Jahren und den meisten Jahreszeiten (en mai, en 2025, en été); das behandelt eine spätere Lektion dieser Stufe.",
         "Deutschsprachige haben es hier leicht, denn auch das Deutsche nimmt nach seit das Präsens: seit drei Jahren ist depuis trois ans, in zehn Minuten dans dix minutes, und während oder lang entspricht pendant. Setz also nach depuis kein passé composé: j'ai habité ici depuis trois ans sagt nichts, was ein Franzose sagen würde. Vor drei Jahren heißt il y a trois ans, nicht avant trois ans; avant ist vor nur im Sinne von früher als (avant lundi). Die eigentliche Falle ist das deutsche in mit seinen zwei Bedeutungen: in zehn Minuten (von jetzt an) ist dans dix minutes, in zwei Tagen gelesen (Dauer) ist en deux jours; nimm für in zehn Minuten also nie en. Und für (für zwei Wochen) heißt nur nach partir, venir und aller pour."
       ],
       "examples": [
@@ -7359,7 +7359,7 @@
       ],
       "body": [
         "Quel fragt nach einem Nomen (welcher, was für ein) und richtet sich in Geschlecht und Zahl nach ihm: quel train, quelle heure, quels films, quelles chaussures. Alle vier Formen klingen gleich, /kɛl/, außer bei der Bindung (liaison) vor Vokal im Plural: quels amis /kɛlz‿ami/. Quel kann am Satzanfang stehen (Quel film tu veux voir ?), in lockerer Sprache hinter dem Verb bleiben (Tu veux voir quel film ?) oder mit Inversion stehen (Quel film veux-tu voir ?). Mit Präposition steht die Präposition davor: À quelle heure ? De quel côté ? Dans quelle ville ?",
-        "Vor être steht quel allein und richtet sich nach dem folgenden Nomen: Quel est ton numéro ? Quelle est la date aujourd'hui ? Quels sont tes horaires ? So fragt das Französische nach Adresse, Name oder Problem, wo das Deutsche was ist... oder wie ist... sagt: Quelle est ton adresse ? (nie qu'est ton adresse). Quel leitet auch Ausrufe ein, und zwar ohne Artikel: Quel dommage ! (Wie schade!), Quelle chance ! (Was für ein Glück!), Quelle belle journée ! (Was für ein schöner Tag!).",
+        "Vor être steht quel allein und richtet sich nach dem folgenden Nomen: Quel est ton numéro ? Quelle est la date d'aujourd'hui ? Quels sont tes horaires ? So fragt das Französische nach Adresse, Name oder Problem, wo das Deutsche was ist... oder wie ist... sagt: Quelle est ton adresse ? (nie qu'est ton adresse). Quel leitet auch Ausrufe ein, und zwar ohne Artikel: Quel dommage ! (Wie schade!), Quelle chance ! (Was für ein Glück!), Quelle belle journée ! (Was für ein schöner Tag!).",
         "Lequel ersetzt quel + Nomen, wenn das Nomen schon bekannt ist: welcher (davon). Es besteht aus le, la, les und quel, und beide Teile richten sich nach dem Nomen: lequel, laquelle, lesquels, lesquelles. J'ai deux vélos. Lequel veux-tu ? Parmi ces robes, laquelle préfères-tu ? Nach à und de verschmilzt der Artikel wie gewohnt: auquel, auxquels, auxquelles (aber à laquelle), duquel, desquels, desquelles (aber de laquelle): Il y a trois musées. Auquel veux-tu aller ?",
         "Das Deutsche hat für beides ein Wort: welcher mit Nomen (Welches Fahrrad?) und welcher allein (Welches willst du?). Das Französische trennt das in quel und lequel, und genau hier liegt der typische Fehler: Quel veux-tu ? muss Lequel veux-tu ? heißen. Bei der Frage nach Name, Adresse oder Telefonnummer verleitet das deutsche Was ist...? oder Wie ist...? zu qu'est-ce que est ton nom oder comment est ton adresse; richtig ist Quel est ton nom ? oder natürlicher Comment tu t'appelles ? In Ausrufen steht quel, wo das Deutsche was für ein sagt, aber ohne den unbestimmten Artikel: Quelle surprise !, nicht quelle une surprise."
       ],
@@ -9410,7 +9410,7 @@
         {
           "id": "b1-si-imparfait-7",
           "text": "S'il pleuvait demain, le match serait annulé.",
-          "translation": "Wenn es morgen regnete, würde das Spiel abgesagt.",
+          "translation": "Wenn es morgen regnete, würde das Spiel abgesagt werden.",
           "focus": "pleuvait",
           "distractors": [
             "pleuvrait",
@@ -10698,9 +10698,9 @@
         "passé composé mit être; Angleichung nur, wenn se direktes Objekt ist"
       ],
       "body": [
-        "Reflexive Verben wie se laver und se lever kennst du schon: Die Handlung fällt auf das Subjekt zurück. Bei einem Subjekt im Plural kann dieselbe Form eine Handlung beschreiben, die Menschen gegenseitig tun: Ils se téléphonent tous les soirs (sie telefonieren jeden Abend miteinander), Nous nous voyons le samedi, Marc et Julie s'aiment. Wenn die Bedeutung unklar sein könnte, fügt das Französische l'un l'autre oder mutuellement hinzu: Ils se regardent l'un l'autre. Das Deutsche macht es genauso: sie lieben sich, und wenn es eindeutig sein soll, einander oder gegenseitig. Jedes Verb, das eine Person als Objekt nimmt, lässt sich so verwenden: s'aider, se comprendre, se disputer, se quitter, se rencontrer.",
+        "Reflexive Verben wie se laver und se lever kennst du schon: Die Handlung fällt auf das Subjekt zurück. Bei einem Subjekt im Plural kann dieselbe Form eine Handlung beschreiben, die Menschen gegenseitig tun: Ils se téléphonent tous les soirs (sie telefonieren jeden Abend miteinander), Nous nous voyons le samedi, Marc et Julie s'aiment. Wenn die Bedeutung unklar sein könnte, fügt das Französische l'un l'autre oder mutuellement hinzu: Ils se regardent l'un l'autre. Das Deutsche macht es genauso: sie lieben sich, und wenn es eindeutig sein soll, einander oder gegenseitig. Viele Verben, die eine Person als direktes Objekt oder mit à haben, lassen sich so verwenden: s'aider, se comprendre, se quitter, se rencontrer, se téléphoner.",
         "Bei einer Sache als Subjekt wirkt die pronominale Form oft wie ein Passiv ohne Handelnden, für etwas, das allgemein getan wird oder gilt: Ce mot ne se dit plus (wird nicht mehr gesagt), Ce vin se boit frais, Les billets se vendent en ligne, Ça ne se fait pas (das tut man nicht). Das Deutsche sagt hier „wird getrunken“ oder meist man: diesen Wein trinkt man gekühlt; manchmal hat es sogar dieselbe Form mit sich (das Buch verkauft sich gut). Dieses passivische Pronominalverb ist in Anleitungen, Regeln und Beschreibungen von Gewohnheiten sehr häufig und oft natürlicher als être + Partizip (Ce vin est bu frais klingt seltsam). Das Verb richtet sich nach der Sache: les billets se vendent, nicht se vend.",
-        "Im passé composé nehmen alle pronominalen Verben être: Nous nous sommes rencontrés à Lyon, nie nous avons rencontré. Genau hier liegt die Falle für Deutschsprachige, denn das Deutsche sagt wir haben uns getroffen, mit haben. Das Partizip richtet sich nur dann nach se, wenn se direktes Objekt ist. Se rencontrer, se voir, s'aimer haben ein direktes Objekt (rencontrer quelqu'un), also: elles se sont rencontrées, ils se sont vus. Écrire, parler, téléphoner, dire stehen dagegen mit à + Person, se ist also indirekt, und es gibt keine Angleichung: Elles se sont écrit, Ils se sont parlé, Nous nous sommes téléphoné."
+        "Im passé composé nehmen alle pronominalen Verben être: Nous nous sommes rencontrés à Lyon, nie nous nous avons rencontrés. Genau hier liegt die Falle für Deutschsprachige, denn das Deutsche sagt wir haben uns getroffen, mit haben. Das Partizip richtet sich nur dann nach se, wenn se direktes Objekt ist. Se rencontrer, se voir, s'aimer haben ein direktes Objekt (rencontrer quelqu'un), also: elles se sont rencontrées, ils se sont vus. Écrire, parler, téléphoner, dire stehen dagegen mit à + Person, se ist also indirekt, und es gibt keine Angleichung: Elles se sont écrit, Ils se sont parlé, Nous nous sommes téléphoné."
       ],
       "examples": [
         {
@@ -10894,7 +10894,7 @@
             "grâce",
             "comme"
           ],
-          "noOrder": false
+          "noOrder": true
         },
         {
           "id": "b1-cause-consequence-7",
@@ -10918,7 +10918,7 @@
             "parce",
             "grâce"
           ],
-          "noOrder": false
+          "noOrder": true
         }
       ],
       "words": [
@@ -10982,7 +10982,7 @@
             "à cause",
             "bien que"
           ],
-          "noOrder": false
+          "noOrder": true
         },
         {
           "id": "b1-contrast-4",
@@ -11035,7 +11035,7 @@
         {
           "id": "b1-contrast-8",
           "text": "Bien que nous ayons réservé, il n'y avait plus de table.",
-          "translation": "Obwohl wir reserviert haben, war kein Tisch mehr frei.",
+          "translation": "Obwohl wir reserviert hatten, war kein Tisch mehr frei.",
           "focus": "ayons",
           "distractors": [
             "avons",
@@ -11517,7 +11517,7 @@
         {
           "id": "b1-mise-en-relief-8",
           "text": "Lui, il ne dit jamais rien.",
-          "translation": "Er für seinen Teil sagt nie etwas.",
+          "translation": "Der sagt nie etwas.",
           "focus": "Lui",
           "distractors": [
             "Il",
@@ -11549,7 +11549,7 @@
       ],
       "body": [
         "Schlag einen französischen Roman oder ein Geschichtsbuch auf, und die Ereignisse werden im passé simple erzählt, mit dem imparfait für den Hintergrund: Il faisait nuit. Elle ouvrit la porte et sortit. Im Gespräch und in Briefen stünde dasselbe Ereignis im passé composé (elle a ouvert la porte). Auf B1 geht es darum, die Formen zu erkennen und zu wissen, von welchem Verb sie kommen; schreiben musst du sie selten. Weil Erzählungen meist von er, sie und sie (Plural) handeln, sind die Formen der dritten Person am wichtigsten: il, elle -a / -it / -ut / -int und ils, elles -èrent / -irent / -urent / -inrent. Die Formen für nous und vous (nous eûmes, vous fûtes) sind selten und klingen heute literarisch oder komisch.",
-        "Es gibt drei Haupttypen. Verben auf -er, auch aller, haben -a im Singular und -èrent im Plural: il parla, il alla, ils arrivèrent. Die meisten Verben auf -ir und -re haben -it, -irent: il finit, il sortit, il prit, il fit, il vit, il dit, ils prirent. Viele Verben, deren Partizip auf -u endet, haben -ut, -urent: il eut (avoir), il put, il voulut, il lut; auch être und mourir gehören zu dieser Gruppe: il fut, il mourut. Venir und tenir und ihre Ableitungen haben einen eigenen Typ: il vint, ils vinrent, il tint, il devint. Merk dir, dass fut zu être und eut zu avoir gehört; Lernende verwechseln die beiden oft, weil sich die Formen ähneln, die Partizipien été und eu aber nicht.",
+        "Es gibt drei Haupttypen. Verben auf -er, auch aller, haben -a im Singular und -èrent im Plural: il parla, il alla, ils arrivèrent. Die meisten Verben auf -ir und -re haben -it, -irent: il finit, il sortit, il prit, il fit, il dit, ils prirent; auch voir gehört dazu: il vit. Viele Verben, deren Partizip auf -u endet, haben -ut, -urent: il eut (avoir), il put, il voulut, il lut; auch être und mourir gehören zu dieser Gruppe: il fut, il mourut. Venir und tenir und ihre Ableitungen haben einen eigenen Typ: il vint, ils vinrent, il tint, il devint. Merk dir, dass fut zu être und eut zu avoir gehört; Lernende verwechseln die beiden oft, weil sich die Formen ähneln, die Partizipien été und eu aber nicht.",
         "Manche Formen des passé simple sehen aus wie andere Zeiten. Il finit und il dit sind auch Präsens; der Zusammenhang einer Erzählung in der Vergangenheit zeigt dir, was gemeint ist. Mit Zirkumflex sind fût, eût, vînt, fît Formen des subjonctif imparfait, einer literarischen Form nach que: bevor er kam heißt in klassischen Texten avant qu'il vînt. Ohne Akzent sind es Formen des passé simple. Als Deutschsprachiger hast du es hier leicht: Das Präteritum (er kam, er nahm) spielt in der schriftlichen Erzählung eine ähnliche Rolle, während im Gespräch das Perfekt üblich ist, so wie das Französische dort den passé composé verwendet."
       ],
       "examples": [
@@ -11673,7 +11673,7 @@
       "body": [
         "Weibliche Adjektive verdoppeln oft den Endkonsonanten: gentil → gentille, bon → bonne, cruel → cruelle, ancien → ancienne, gros → grosse. Manche verändern ihn: actif → active, neuf → neuve, heureux → heureuse, blanc → blanche, frais → fraîche, long → longue. Viele Nomen auf -teur werden zu -trice (acteur → actrice, directeur → directrice), andere aber nehmen -euse, wie die meisten Nomen auf -eur (chanteur → chanteuse, vendeur → vendeuse). Diese Änderungen hört man oft: gentil /ʒɑ̃ti/, aber gentille /ʒɑ̃tij/, actif /aktif/, aber active /aktiv/, blanc /blɑ̃/, aber blanche /blɑ̃ʃ/.",
         "Die meisten Nomen und Adjektive auf -al haben den Plural auf -aux: un journal, des journaux; un animal, des animaux; social, sociaux. Einige häufige Wörter behalten -als: festivals, bals, carnavals, récitals, und die Adjektive banals, fatals, navals. Wörter auf -eau und -eu nehmen -x: des bateaux, de beaux jeux, des cheveux (aber pneus, bleus). Sieben Nomen auf -ou nehmen -x (bijoux, cailloux, choux, genoux, hiboux, joujoux, poux). Un œil hat den unregelmäßigen Plural des yeux, gesprochen /jø/, mit Liaison: les‿yeux /lez‿jø/.",
-        "Beau, nouveau und vieux haben eine zweite männliche Form, bel, nouvel und vieil, die vor einem männlichen Nomen im Singular steht, das mit Vokal oder stummem h beginnt: un bel homme, un nouvel appartement, un vieil ami. Sie klingt genau wie die weibliche Form (vieil und vieille sind beide /vjɛj/), deshalb ist un vieux ami falsch, aber ein naheliegender Ausrutscher. Im Plural kehren die normalen Formen zurück: de vieux amis, de beaux arbres. Verschiedene Pluralbildungen kennst du aus dem Deutschen gut (Auge → Augen, Haus → Häuser); im Französischen spielen sie vor allem in der Schrift eine Rolle, weil das End-s und das End-x stumm sind. Die Endung des Adjektivs richtet sich dabei nach dem französischen Genus, das oft vom deutschen abweicht: der Tisch, aber la table."
+        "Beau, nouveau und vieux haben eine zweite männliche Form, bel, nouvel und vieil, die vor einem männlichen Nomen im Singular steht, das mit Vokal oder stummem h beginnt: un bel homme, un nouvel appartement, un vieil ami. Sie klingt genau wie die weibliche Form (vieil und vieille sind beide /vjɛj/), deshalb ist un vieux ami falsch, aber ein naheliegender Ausrutscher. Im Plural kehren die normalen Formen zurück: de vieux amis, de beaux arbres. Verschiedene Pluralbildungen kennst du aus dem Deutschen gut (Auge → Augen, Haus → Häuser); im Französischen hört man sie oft nicht, weil das End-s und das End-x stumm sind (livre und livres klingen gleich); journaux und yeux hört man dagegen deutlich. Die Endung des Adjektivs richtet sich dabei nach dem französischen Genus, das oft vom deutschen abweicht: der Tisch, aber la table."
       ],
       "examples": [
         {
@@ -11713,7 +11713,7 @@
         {
           "id": "b1-irregular-forms-4",
           "text": "Les journaux parlent de cette affaire.",
-          "translation": "Die Zeitungen berichten über diese Affäre.",
+          "translation": "Die Zeitungen berichten über diesen Fall.",
           "focus": "journaux",
           "distractors": [
             "journals",
@@ -11814,7 +11814,7 @@
           "translation": "Kein Schüler hat geantwortet.",
           "focus": "n'a",
           "distractors": [
-            "a",
+            "n'a pas",
             "n'ont"
           ],
           "noOrder": false
@@ -12149,7 +12149,7 @@
       "body": [
         "Im Gespräch ersetzt on fast immer nous: On va au cinéma ce soir ? On est allés au marché. Das Verb steht in der dritten Person Singular (on va, on est), aber Adjektive und Partizipien richten sich meist nach den tatsächlichen Personen (on est allés, on est contentes). Anders als das deutsche man bedeutet on hier also „wir“. In der Schrift wird nous erwartet, in lockeren E-Mails ist on aber in Ordnung. Das ne der Verneinung fällt im Gesprochenen sehr oft weg: je sais pas, c'est pas grave, il y a pas de problème, oft noch weiter verkürzt zu j'sais pas /ʃepa/ und y a pas. Das ist normale Umgangssprache, nicht salopp, aber in der Schrift und in förmlicher Rede ist ne Pflicht: Je ne sais pas où il habite.",
         "Ça ist die gesprochene Form von cela (und ceci): Ça me paraît difficile im Gespräch, Cela me paraît difficile in der Schrift. Bei Fragen verläuft dieselbe Grenze. Die Alltagssprache nutzt die Satzmelodie (Tu viens avec nous ?) oder est-ce que (Est-ce que tu viens ?), während die Inversion (Viens-tu ? Avez-vous réservé une table ?) schriftlich oder förmlich klingt; bei il und elle nach einem Vokal wird ein -t- eingeschoben: A-t-il compris ? Parle-t-elle anglais ? Deutschsprachige greifen gern zur Inversion, weil das Deutsche Fragen so bildet (Kommst du?), im Gespräch klingt sie aber steif. Betonte Pronomen verbinden sich im Gesprochenen mit on: Nous, on préfère rester ici.",
-        "Tu und vous sind eine Frage der Beziehung, nicht nur der Grammatik. Tu sagst du zu Familie, Freunden, Kindern und meist zu Gleichaltrigen in lockerer Umgebung; vous zu Fremden, bei der Arbeit, solange dir niemand das tu anbietet, zu älteren Menschen und in Geschäften. Vous ist außerdem immer der Plural und entspricht damit auch dem deutschen ihr. Bleib konsequent: Zu vous gehört s'il vous plaît, zu tu s'il te plaît. Der Wechsel von vous zu tu wird oft ausdrücklich angeboten: On se tutoie ? Das kennst du von du und Sie, und die Regeln sind ähnlich, auch wenn junge Erwachsene in Frankreich schneller zum tu wechseln."
+        "Tu und vous sind eine Frage der Beziehung, nicht nur der Grammatik. Tu verwendest du für Familie, Freunde, Kinder und meist für Gleichaltrige in lockerer Umgebung; vous für Fremde, bei der Arbeit, solange dir niemand das tu anbietet, für ältere Menschen und in Geschäften. Vous ist außerdem immer der Plural und entspricht damit auch dem deutschen ihr. Bleib konsequent: Zu vous gehört s'il vous plaît, zu tu s'il te plaît. Der Wechsel von vous zu tu wird oft ausdrücklich angeboten: On se tutoie ? Das kennst du von du und Sie, und die Regeln sind ähnlich, auch wenn junge Erwachsene in Frankreich schneller zum tu wechseln."
       ],
       "examples": [
         {

@@ -1,0 +1,1570 @@
+[
+	{
+		"id": "b1-short-text-0001",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hola, Nerea:\nTe escribo desde el aeropuerto de Santiago. Han cancelado mi vuelo por la niebla y no llego a Madrid hasta mañana por la noche. ¿Podrías presentar tú el proyecto en la reunión del martes con los clientes de Zaragoza? Las diapositivas están en la carpeta compartida. Usa la versión que terminé el jueves, no la del viernes. Si tienes dudas, llámame esta tarde a partir de las cinco.\nGracias,\nBreixo"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0001-1",
+				"stem": "¿Qué le pide Breixo a Nerea?",
+				"choices": [
+					"que presente el proyecto el martes",
+					"que cambie la fecha de la reunión",
+					"que termine las diapositivas"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Breixo asks: \"¿Podrías presentar tú el proyecto en la reunión del martes?\" The slides are already finished and the meeting date stays the same.",
+					"de": "Breixo fragt: „¿Podrías presentar tú el proyecto en la reunión del martes?“ Die Folien sind schon fertig, und der Termin bleibt gleich."
+				}
+			},
+			{
+				"id": "b1-short-text-0001-2",
+				"stem": "¿Qué diapositivas tiene que usar Nerea?",
+				"choices": [
+					"las que Breixo guardó el viernes",
+					"las que Breixo terminó el jueves",
+					"las que le mandaron los clientes"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "He writes: \"Usa la versión que terminé el jueves, no la del viernes.\"",
+					"de": "Er schreibt: „Usa la versión que terminé el jueves, no la del viernes.“ Die Version vom Freitag soll sie also nicht nehmen."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0002",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Lucas:\nHe llevado a Garbanzo a la peluquería canina de la calle Hileras. Estará listo a las seis, pero yo salgo de trabajar a las siete. ¿Puedes ir tú a buscarlo? Ya está pagado, así que no tienes que dar dinero. Llévate la correa azul, porque la roja está rota. Y no le des de comer antes de las ocho: hoy ha desayunado muy tarde.\nUn beso,\nmamá"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0002-1",
+				"stem": "Lucas tiene que…",
+				"choices": [
+					"pagar la peluquería",
+					"recoger al perro",
+					"comprar una correa nueva"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "His mother asks: \"¿Puedes ir tú a buscarlo?\" The groomer is already paid (\"Ya está pagado\").",
+					"de": "Die Mutter fragt: „¿Puedes ir tú a buscarlo?“ Bezahlt ist schon („Ya está pagado“)."
+				}
+			},
+			{
+				"id": "b1-short-text-0002-2",
+				"stem": "¿Por qué no debe comer el perro antes de las ocho?",
+				"choices": [
+					"Porque ha desayunado tarde.",
+					"Porque en la peluquería le dan comida.",
+					"Porque la madre vuelve a las ocho."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The note says: \"hoy ha desayunado muy tarde\". The mother only says she finishes work at seven.",
+					"de": "Auf dem Zettel steht: „hoy ha desayunado muy tarde“. Von der Mutter heißt es nur, dass sie um sieben mit der Arbeit fertig ist."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0003",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "ZAPATERÍA REMENDOS\nNos hemos trasladado. Desde el 2 de marzo nos encontraréis en la calle San Lorenzo, 18, a dos minutos de aquí, al lado de la farmacia.\nSi dejasteis zapatos para arreglar antes del cambio, podéis recogerlos en la nueva tienda con vuestro tique.\nNuevo horario: de lunes a viernes, de 9:30 a 13:30 y de 17:00 a 20:00. Los sábados ya no abrimos.\n¡Gracias por vuestra confianza!"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0003-1",
+				"stem": "¿Qué cambia en el horario de la zapatería?",
+				"choices": [
+					"Ahora abre los sábados por la mañana.",
+					"Ya no cierra al mediodía.",
+					"Ahora no abre los sábados."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The sign says: \"Los sábados ya no abrimos.\" It still closes from 13:30 to 17:00.",
+					"de": "Auf dem Schild steht: „Los sábados ya no abrimos.“ Mittags schließt der Laden weiterhin von 13:30 bis 17:00 Uhr."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0004",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "OFICINA DE TURISMO DE RONDA\nHorario de invierno (del 1 de noviembre al 31 de marzo):\nde lunes a viernes, de 10:00 a 18:00\nsábados, de 10:00 a 17:00\ndomingos y festivos, de 10:00 a 14:30\nVisitas guiadas gratuitas por el casco antiguo: sábados a las 11:00. Hay que reservar plaza en esta oficina o por teléfono, como muy tarde el día anterior. Grupos de más de diez personas: consulten precios."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0004-1",
+				"stem": "Para hacer la visita guiada del sábado hay que…",
+				"choices": [
+					"pagar la entrada en la oficina",
+					"reservar como muy tarde el viernes",
+					"estar en la oficina a las diez"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "You must book \"como muy tarde el día anterior\", so by Friday. The tour is free (\"gratuitas\") for small groups.",
+					"de": "Man muss „como muy tarde el día anterior“ reservieren, also bis Freitag. Für kleine Gruppen ist die Führung kostenlos („gratuitas“)."
+				}
+			},
+			{
+				"id": "b1-short-text-0004-2",
+				"stem": "Un domingo de enero, la oficina cierra…",
+				"choices": [
+					"a las 14:30",
+					"a las 17:00",
+					"a las 18:00"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "January is in the winter timetable, and on Sundays it opens \"de 10:00 a 14:30\". 17:00 is Saturday's closing time.",
+					"de": "Januar fällt unter die Winteröffnungszeiten, und sonntags ist „de 10:00 a 14:30“ geöffnet. 17:00 Uhr gilt für Samstag."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0005",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Buenas tardes, le llamo de Foto Estudio Albaicín, en Granada. Es para Marisol Cortés. Su álbum con las fotos del viaje a Japón ya está impreso, pero hay un problema con tres fotos: tienen muy poca calidad y en tamaño grande no quedan bien. Le propongo imprimirlas más pequeñas, sin cambiar el precio. Si le parece bien, no hace falta que me llame. Si prefiere otra solución, llámeme antes del jueves, por favor. Gracias."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0005-1",
+				"stem": "¿Qué propone la tienda?",
+				"choices": [
+					"bajar el precio del álbum",
+					"cambiar tres fotos por otras",
+					"imprimir tres fotos más pequeñas"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The shop says: \"Le propongo imprimirlas más pequeñas, sin cambiar el precio.\" The price stays the same.",
+					"de": "Das Geschäft sagt: „Le propongo imprimirlas más pequeñas, sin cambiar el precio.“ Der Preis bleibt gleich."
+				}
+			},
+			{
+				"id": "b1-short-text-0005-2",
+				"stem": "¿Cuándo tiene que llamar Marisol?",
+				"choices": [
+					"solo si no está de acuerdo",
+					"antes del jueves en cualquier caso",
+					"cuando el álbum esté listo"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Si le parece bien, no hace falta que me llame\": she only calls if she wants another solution.",
+					"de": "„Si le parece bien, no hace falta que me llame“: Sie ruft nur an, wenn sie eine andere Lösung möchte."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0006",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "SE VENDE MÁQUINA DE COSER\nMarca Alfa, de 2019. Funciona perfectamente; la he usado poco porque me han regalado una más moderna. Incluye las instrucciones en español y una caja con hilos de varios colores. Precio: 90 €, no negociable. Solo la entrego en mano en Teruel, no la envío. Si te interesa, mándame un mensaje (no llamadas, por favor) al 611 482 907. Pregunta por Amparo."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0006-1",
+				"stem": "¿Cómo hay que ponerse en contacto con Amparo?",
+				"choices": [
+					"por teléfono, con una llamada",
+					"con un mensaje al móvil",
+					"en una tienda de Teruel"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The ad says: \"mándame un mensaje (no llamadas, por favor)\".",
+					"de": "In der Anzeige steht: „mándame un mensaje (no llamadas, por favor)“. Anrufe möchte sie nicht."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0007",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Eléctrica Bidasoa: Hola, Unai. Este mes no podremos ir a leer su contador. Para recibir una factura con su consumo real, envíenos una foto del contador antes del 20 de abril desde nuestra aplicación o por correo electrónico a lecturas@bidasoa.es. Si no recibimos la foto, calcularemos la factura con el consumo del mismo mes del año pasado."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0007-1",
+				"stem": "¿Qué pasa si Unai no envía la foto?",
+				"choices": [
+					"Un técnico irá a su casa.",
+					"Pagará según su consumo de hace un año.",
+					"Recibirá la factura después del 20 de abril."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The message says they will calculate the bill \"con el consumo del mismo mes del año pasado\". Nobody will come to read the meter.",
+					"de": "In der Nachricht steht, die Rechnung wird „con el consumo del mismo mes del año pasado“ berechnet. Es kommt niemand zum Ablesen."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0008",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Asunto: Intercambio con Burdeos\nEstimadas familias:\nLos alumnos franceses llegan el lunes 9 de marzo y se quedan hasta el viernes 13. El miércoles 25 de febrero, a las 18:30, haremos una reunión en la biblioteca del instituto para explicar el programa. Es importante que venga al menos una persona de cada familia que va a recibir a un alumno. Si no podéis asistir, escribidme y os enviaré la información por correo.\nUn saludo,\nIrati Garmendia, profesora de francés"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0008-1",
+				"stem": "¿Para qué es la reunión del 25 de febrero?",
+				"choices": [
+					"para conocer a los alumnos franceses",
+					"para preparar el viaje a Burdeos",
+					"para explicar el programa del intercambio"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The meeting is held \"para explicar el programa\". The French pupils only arrive on 9 March.",
+					"de": "Das Treffen findet statt, „para explicar el programa“. Die französischen Schüler kommen erst am 9. März."
+				}
+			},
+			{
+				"id": "b1-short-text-0008-2",
+				"stem": "¿Qué deben hacer las familias que no pueden ir a la reunión?",
+				"choices": [
+					"escribir a la profesora",
+					"mandar a otra persona de la familia",
+					"ir a la biblioteca otro día"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The teacher writes: \"Si no podéis asistir, escribidme\", and she will send the information by e-mail.",
+					"de": "Die Lehrerin schreibt: „Si no podéis asistir, escribidme“, dann schickt sie die Informationen per E-Mail."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0009",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "¡Hola a todos!\nAl final el club de lectura de este jueves no puede ser en el bar Lúpulo, porque lo han cerrado por obras hasta finales de mes. Lo hacemos en mi casa, a la misma hora (las 19:30). Vivo en la calle Mayor, 25, 3.º B. El timbre no funciona, así que mandadme un mensaje cuando estéis abajo. Yo pongo el café; si alguien quiere traer algo dulce, perfecto. Recordad que hablamos de los capítulos 1 a 8.\nBesos,\nRocío"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0009-1",
+				"stem": "¿Por qué cambia el lugar del club de lectura?",
+				"choices": [
+					"porque el timbre del bar no funciona",
+					"porque Rocío prefiere su casa",
+					"porque el bar está cerrado por obras"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Rocío writes that the bar has been closed \"por obras hasta finales de mes\". It is her own doorbell that doesn't work.",
+					"de": "Rocío schreibt, dass die Bar „por obras hasta finales de mes“ geschlossen ist. Bei ihr zu Hause funktioniert die Klingel nicht."
+				}
+			},
+			{
+				"id": "b1-short-text-0009-2",
+				"stem": "¿Qué tienen que hacer los demás al llegar?",
+				"choices": [
+					"llamar al timbre",
+					"enviar un mensaje a Rocío",
+					"subir al tercer piso sin avisar"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Because the doorbell is broken, she says: \"mandadme un mensaje cuando estéis abajo\".",
+					"de": "Weil die Klingel kaputt ist, schreibt sie: „mandadme un mensaje cuando estéis abajo“."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0010",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "POLIDEPORTIVO MUNICIPAL DE TORRELAVEGA\nReserva de pistas de pádel\nDesde el 1 de octubre, las pistas solo se pueden reservar con la aplicación «Deporte Torrelavega», ya no por teléfono. Cada reserva dura una hora y media y se puede hacer como máximo con siete días de antelación. Si no vais a usar la pista, anulad la reserva al menos 12 horas antes. Si no lo hacéis, no podréis reservar durante dos semanas."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0010-1",
+				"stem": "¿Cómo se reservan ahora las pistas?",
+				"choices": [
+					"por teléfono",
+					"en la recepción del polideportivo",
+					"con una aplicación"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The notice says the courts can only be booked \"con la aplicación\", \"ya no por teléfono\".",
+					"de": "In der Mitteilung steht, man kann nur noch „con la aplicación“ reservieren, „ya no por teléfono“."
+				}
+			},
+			{
+				"id": "b1-short-text-0010-2",
+				"stem": "Si alguien no anula su reserva a tiempo…",
+				"choices": [
+					"no puede reservar durante dos semanas",
+					"tiene que pagar una hora y media",
+					"solo puede reservar siete días después"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "If you don't cancel at least 12 hours before, \"no podréis reservar durante dos semanas\". Seven days is how far ahead you can book.",
+					"de": "Wer nicht mindestens 12 Stunden vorher absagt, „no podréis reservar durante dos semanas“. Sieben Tage ist die Frist für die Reservierung im Voraus."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0011",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "COMUNIDAD DE VECINOS – AVENIDA DE CANTABRIA, 40\nDesde el lunes 11 de mayo, el cuarto de las bicicletas del sótano tiene una puerta nueva con código. El código es el mismo que el del portal, no el de la puerta del garaje. Dentro solo se pueden dejar bicicletas y patinetes, no cajas ni muebles. Las bicicletas sin nombre que sigan allí el 31 de mayo se llevarán a la oficina de objetos perdidos del Ayuntamiento."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0011-1",
+				"stem": "¿Qué código abre la puerta nueva del cuarto de las bicicletas?",
+				"choices": [
+					"el de la puerta del garaje",
+					"el mismo que el del portal",
+					"uno nuevo que da el Ayuntamiento"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The notice says: \"El código es el mismo que el del portal, no el de la puerta del garaje.\"",
+					"de": "Im Aushang steht: „El código es el mismo que el del portal, no el de la puerta del garaje.“"
+				}
+			},
+			{
+				"id": "b1-short-text-0011-2",
+				"stem": "¿Qué pasará con las bicicletas sin nombre que sigan en el cuarto el 31 de mayo?",
+				"choices": [
+					"irán a la oficina de objetos perdidos",
+					"se tirarán a la basura",
+					"se dejarán en el garaje"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Bikes without a name \"se llevarán a la oficina de objetos perdidos del Ayuntamiento\".",
+					"de": "Fahrräder ohne Namen „se llevarán a la oficina de objetos perdidos del Ayuntamiento“, also ins Fundbüro."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0012",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "SUPERMERCADOS ALDAMA – SERVICIO A DOMICILIO\nHaz tu compra en la tienda y te la llevamos a casa. Si pagas antes de las 13:00, la recibes esa misma tarde; si pagas más tarde, al día siguiente por la mañana. El servicio es gratis para compras de más de 50 €; si no, cuesta 3,50 €. Solo repartimos en el barrio de Delicias y en el centro. No llevamos productos congelados."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0012-1",
+				"stem": "Si una clienta paga a las 15:00, recibe la compra…",
+				"choices": [
+					"esa misma tarde",
+					"al día siguiente por la tarde",
+					"al día siguiente por la mañana"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "After 13:00 the shopping arrives \"al día siguiente por la mañana\". Only payment before 13:00 means delivery the same afternoon.",
+					"de": "Nach 13:00 Uhr kommt der Einkauf „al día siguiente por la mañana“. Nur wer vor 13:00 Uhr zahlt, bekommt ihn am selben Nachmittag."
+				}
+			},
+			{
+				"id": "b1-short-text-0012-2",
+				"stem": "¿Cuánto cuesta el servicio para una compra de 35 €?",
+				"choices": [
+					"nada",
+					"3,50 €",
+					"50 €"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "It is free only for purchases \"de más de 50 €\"; otherwise \"cuesta 3,50 €\".",
+					"de": "Kostenlos ist es nur „para compras de más de 50 €“; sonst „cuesta 3,50 €“."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0013",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hola, buenos días. Le llama Radu, de la recepción del Hotel Marejada, en Conil. Es para el señor Ferreira. Después de su salida, el personal de limpieza encontró en su habitación un cargador de ordenador. Podemos enviárselo por correo a su casa de Oporto, pero el envío lo tiene que pagar usted: son 12 euros. Si está de acuerdo, mándenos un correo electrónico con su dirección y le explicaremos cómo pagar."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0013-1",
+				"stem": "¿Qué tiene que hacer el señor Ferreira si quiere recibir el cargador?",
+				"choices": [
+					"volver al hotel a buscarlo",
+					"escribir un correo con su dirección",
+					"llamar otra vez a la recepción"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Radu asks him to \"mándenos un correo electrónico con su dirección\"; then the hotel will explain how to pay.",
+					"de": "Radu bittet ihn: „mándenos un correo electrónico con su dirección“; danach erklärt das Hotel, wie er bezahlt."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0014",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Asunto: Certificado de notas\nHola, Shirin:\nTu certificado académico ya está preparado. Puedes recogerlo en la Secretaría de la Facultad de Filología, en la planta baja, de lunes a jueves de 9:00 a 14:00. Tienes que traer tu DNI o tu pasaporte. Si no puedes venir tú, otra persona puede recogerlo con una autorización firmada por ti y una copia de tu documento.\nUn saludo,\nSecretaría de Filología"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0014-1",
+				"stem": "Shirin puede recoger el certificado…",
+				"choices": [
+					"los viernes por la mañana",
+					"de lunes a viernes por la tarde",
+					"de lunes a jueves por la mañana"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The office is open for this \"de lunes a jueves de 9:00 a 14:00\", so not on Friday and not in the afternoon.",
+					"de": "Das Büro ist dafür „de lunes a jueves de 9:00 a 14:00“ geöffnet, also nicht freitags und nicht nachmittags."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0015",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hola, vecinos:\nSoy Mihaela, del 4.º D. Mañana, viernes, nos mudamos y a las ocho de la mañana llega un camión grande. Necesitaríamos el sitio que hay delante del portal. Si tenéis el coche aparcado ahí, ¿podríais moverlo esta noche? Además, el ascensor estará ocupado más o menos de 8:00 a 11:00. Perdonad las molestias y muchas gracias por estos años.\nMihaela"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0015-1",
+				"stem": "¿Qué les pide Mihaela a los vecinos?",
+				"choices": [
+					"que la ayuden con la mudanza",
+					"que no usen el ascensor por la noche",
+					"que quiten el coche de delante del portal"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "She asks those who park in front of the door: \"¿podríais moverlo esta noche?\"",
+					"de": "Sie bittet alle, die vor dem Eingang parken: „¿podríais moverlo esta noche?“"
+				}
+			},
+			{
+				"id": "b1-short-text-0015-2",
+				"stem": "¿Cuándo estará ocupado el ascensor?",
+				"choices": [
+					"esta noche",
+					"mañana por la mañana",
+					"el viernes por la tarde"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The lift will be busy \"de 8:00 a 11:00\" on Friday, which is tomorrow morning.",
+					"de": "Der Aufzug ist am Freitag „de 8:00 a 11:00“ belegt, also morgen Vormittag."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0016",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Trenes de Cercanías: Por obras en la vía, el sábado 7 y el domingo 8 de noviembre no habrá trenes entre Gavà y Castelldefels. Entre estas dos estaciones habrá autobuses gratuitos cada 15 minutos, que salen de la puerta principal de cada estación. Calcule unos 20 minutos más de viaje. Disculpe las molestias."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0016-1",
+				"stem": "¿Qué deben hacer ese fin de semana los viajeros entre Gavà y Castelldefels?",
+				"choices": [
+					"tomar un autobús gratis",
+					"esperar el tren 15 minutos",
+					"comprar un billete de autobús"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "There are no trains, but \"autobuses gratuitos cada 15 minutos\". The buses are free, so no ticket is needed.",
+					"de": "Es fahren keine Züge, aber „autobuses gratuitos cada 15 minutos“. Die Busse sind kostenlos."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0017",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "CENTRO DE SALUD EL ARRABAL\nCampaña de vacunación de la gripe\nDel 13 de octubre al 30 de noviembre, para mayores de 60 años, embarazadas y personas con enfermedades crónicas.\nNo se puede venir sin cita. Pide tu cita en la aplicación del servicio de salud o en el mostrador de la entrada, no por teléfono.\nLas vacunas se ponen por la tarde, de 15:30 a 19:00, en la sala 6 de la primera planta."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0017-1",
+				"stem": "¿Cómo se puede pedir la cita para la vacuna?",
+				"choices": [
+					"por teléfono o en el mostrador",
+					"en la aplicación o en el mostrador",
+					"directamente en la sala 6"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The notice says: \"Pide tu cita en la aplicación del servicio de salud o en el mostrador de la entrada, no por teléfono.\"",
+					"de": "In der Mitteilung steht: „Pide tu cita en la aplicación del servicio de salud o en el mostrador de la entrada, no por teléfono.“"
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0018",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Asunto: Viernes sin calefacción\nHola a todos:\nEl viernes 23 de enero cambian la caldera del edificio y no habrá calefacción en todo el día. Por eso, ese día podéis trabajar desde casa. Quien necesite venir a la oficina, por ejemplo para atender a clientes, puede usar la sala de reuniones de la planta baja, donde pondremos dos calefactores. Si vais a venir, avisad a Montse antes del miércoles.\nGracias,\nJordi (Recursos Humanos)"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0018-1",
+				"stem": "¿Por qué no habrá calefacción el viernes?",
+				"choices": [
+					"porque cambian la caldera",
+					"porque la oficina estará cerrada",
+					"porque todos trabajan desde casa"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Jordi writes: \"cambian la caldera del edificio\". Working from home is the consequence, not the reason.",
+					"de": "Jordi schreibt: „cambian la caldera del edificio“. Das Arbeiten von zu Hause ist die Folge, nicht der Grund."
+				}
+			},
+			{
+				"id": "b1-short-text-0018-2",
+				"stem": "Las personas que vayan a la oficina ese día tienen que…",
+				"choices": [
+					"traer un calefactor de casa",
+					"avisar a Montse antes del miércoles",
+					"trabajar en la primera planta"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The e-mail says: \"Si vais a venir, avisad a Montse antes del miércoles.\" The heaters will be in the meeting room on the ground floor.",
+					"de": "In der E-Mail steht: „Si vais a venir, avisad a Montse antes del miércoles.“ Die Heizgeräte stehen im Besprechungsraum im Erdgeschoss."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0019",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "VUELVO EN 20 MINUTOS\nHe ido un momento al banco.\nSi venís a recoger un paquete, preguntad en el quiosco de al lado: Hamid os lo dará.\nSi queréis enviar un paquete, tendréis que esperar a que vuelva, porque Hamid no puede pesarlo ni cobrarlo. Las fotocopias tampoco se pueden hacer hasta que yo esté aquí.\nPerdonad las molestias.\nElvira – Papelería Los Lápices"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0019-1",
+				"stem": "Si quieres recoger un paquete, ¿qué tienes que hacer?",
+				"choices": [
+					"preguntar en el quiosco de al lado",
+					"esperar a que Elvira vuelva del banco",
+					"buscar a Elvira en el banco"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The note says: \"Si venís a recoger un paquete, preguntad en el quiosco de al lado\". Only people who want to send a parcel have to wait.",
+					"de": "Auf dem Zettel steht: „Si venís a recoger un paquete, preguntad en el quiosco de al lado“. Warten muss nur, wer ein Paket verschicken will."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0020",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Asunto: Examen oral – Nivel B1\nHola, Kwame:\nTe recordamos que tu examen oral es el sábado 13 de junio a las 10:40, en el aula 5. Ven 15 minutos antes, porque tienes que preparar el tema con tu compañero de examen. No puedes usar el diccionario ni el móvil. Los resultados estarán en nuestra página web a partir del 3 de julio.\nAcademia Lingua, Castellón"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0020-1",
+				"stem": "¿Por qué tiene que llegar antes Kwame?",
+				"choices": [
+					"para dejar el móvil en la recepción",
+					"para buscar el aula 5",
+					"para preparar el tema con un compañero"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "He must come 15 minutes early \"porque tienes que preparar el tema con tu compañero de examen\".",
+					"de": "Er soll 15 Minuten früher kommen, „porque tienes que preparar el tema con tu compañero de examen“."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0021",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "¡Hola, Iker!\nEste año las fiestas del pueblo son del 14 al 17 de agosto. ¿Os animáis a venir tus padres y tú? Podéis dormir en casa de la abuela, que tiene una habitación libre. El sábado hay comida popular en la plaza y hace falta apuntarse antes del día 10 en el bar de Ángel. Traed sandalias, que vamos a bañarnos al río casi todos los días.\nUn abrazo,\ntía Begoña"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0021-1",
+				"stem": "¿Qué hay que hacer para ir a la comida del sábado?",
+				"choices": [
+					"llevar comida a la plaza",
+					"llamar a la abuela antes del día 10",
+					"apuntarse en el bar de Ángel"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Begoña writes that you must sign up \"antes del día 10 en el bar de Ángel\".",
+					"de": "Begoña schreibt, man muss sich „antes del día 10 en el bar de Ángel“ anmelden."
+				}
+			},
+			{
+				"id": "b1-short-text-0021-2",
+				"stem": "¿Dónde pueden dormir Iker y sus padres?",
+				"choices": [
+					"en casa de la tía Begoña",
+					"en casa de la abuela",
+					"en una habitación del bar"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The aunt writes: \"Podéis dormir en casa de la abuela, que tiene una habitación libre.\"",
+					"de": "Die Tante schreibt: „Podéis dormir en casa de la abuela, que tiene una habitación libre.“"
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0022",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hola, familias del infantil femenino:\nEl sábado 21 de marzo jugamos el torneo en Huesca. El autobús sale a las 7:15 de la puerta del polideportivo; por favor, sed puntuales, porque no podemos esperar. Las chicas tienen que llevar las dos camisetas, la blanca y la verde, y comida para el mediodía. Volvemos sobre las 19:00. El viaje cuesta 8 €; podéis pagárselo a Yeray en el entrenamiento del jueves.\nSaludos,\nYeray, entrenador"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0022-1",
+				"stem": "¿Qué tienen que llevar las jugadoras?",
+				"choices": [
+					"solo la camiseta blanca",
+					"las dos camisetas y la comida",
+					"la camiseta verde y 8 €"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The coach writes: \"tienen que llevar las dos camisetas, la blanca y la verde, y comida para el mediodía\".",
+					"de": "Der Trainer schreibt: „tienen que llevar las dos camisetas, la blanca y la verde, y comida para el mediodía“."
+				}
+			},
+			{
+				"id": "b1-short-text-0022-2",
+				"stem": "¿Cuándo se paga el viaje?",
+				"choices": [
+					"el jueves, en el entrenamiento",
+					"el sábado, en el autobús",
+					"en Huesca, después del torneo"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Parents pay \"a Yeray en el entrenamiento del jueves\".",
+					"de": "Die Eltern zahlen „a Yeray en el entrenamiento del jueves“."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0023",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hola, Paula:\nEl lunes me voy diez días a Lisboa por trabajo y mi coche se queda en la calle. El martes y el jueves por la mañana limpian la calle y está prohibido aparcar. ¿Podrías moverlo el lunes por la noche a mi plaza del garaje? La llave la tiene el portero. Si no te va bien, no te preocupes: se lo pido a mi hermano.\nGracias,\nLisandro"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0023-1",
+				"stem": "¿Por qué necesita Lisandro la ayuda de Paula?",
+				"choices": [
+					"porque van a limpiar la calle donde está su coche",
+					"porque su hermano está de viaje en Lisboa",
+					"porque su plaza de garaje está ocupada"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Lisandro's car is in the street, and \"limpian la calle y está prohibido aparcar\". It is Lisandro who travels; his brother is only his second option.",
+					"de": "Lisandros Auto steht auf der Straße, und „limpian la calle y está prohibido aparcar“. Lisandro selbst verreist; sein Bruder ist nur seine zweite Möglichkeit."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0024",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "BUSCAMOS BATERÍA\nSomos Los Lunes, un grupo de rock de Vitoria. Tocamos canciones propias y versiones de los años ochenta. Ensayamos los martes de 20:00 a 22:00 en un local del barrio de Zaramaga. Buscamos a alguien con un poco de experiencia; no hace falta ser profesional y no importa la edad. Si te interesa, mándanos un vídeo corto tocando a loslunesrock@correo.es y te escribiremos para hacer una prueba."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0024-1",
+				"stem": "¿Qué tiene que enviar la persona interesada?",
+				"choices": [
+					"una lista de canciones propias",
+					"su experiencia como profesional",
+					"un vídeo corto tocando"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The band asks: \"mándanos un vídeo corto tocando\". Being a professional is not necessary.",
+					"de": "Die Band bittet: „mándanos un vídeo corto tocando“. Profi muss man nicht sein."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0025",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Asunto: Confirmación de su reserva\nEstimada señora Navarro:\nSu coche estará listo el jueves 2 de julio a partir de las 12:00 en nuestro mostrador de la estación de tren Valencia Joaquín Sorolla. Recuerde traer el carné de conducir y la tarjeta de crédito con la que hizo la reserva. El coche se entrega con el depósito lleno y hay que devolverlo igual. Si no, le cobraremos la gasolina y 20 € más por el servicio.\nAlquileres Turia"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0025-1",
+				"stem": "¿Qué pasa si la señora Navarro devuelve el coche sin llenar el depósito?",
+				"choices": [
+					"Tiene que pagar solo 20 €.",
+					"Tiene que pagar la gasolina y 20 € más.",
+					"No puede volver a alquilar un coche."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The e-mail says: \"le cobraremos la gasolina y 20 € más por el servicio\", so she pays both, not only 20 €.",
+					"de": "In der E-Mail steht: „le cobraremos la gasolina y 20 € más por el servicio“; sie zahlt also beides, nicht nur 20 €."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0026",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hola, Carmela, soy Rubén, de la pastelería Hojaldre. Te llamo por la tarta para la fiesta de graduación de tu hija. Ya la tenemos casi lista, pero nos hemos quedado sin fresas, así que te propongo hacerla con frambuesas. El precio es el mismo. Puedes recogerla el viernes a partir de las once. Si prefieres otra fruta, dímelo hoy antes de las ocho, porque mañana temprano la terminamos."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0026-1",
+				"stem": "¿Qué problema tiene la pastelería?",
+				"choices": [
+					"La tarta va a costar más.",
+					"No puede tener la tarta el viernes.",
+					"Se ha quedado sin fresas."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Rubén says: \"nos hemos quedado sin fresas\". The price stays the same and the cake is ready on Friday.",
+					"de": "Rubén sagt: „nos hemos quedado sin fresas“. Der Preis bleibt gleich, und die Torte ist am Freitag fertig."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0027",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Asunto: Cambio de contraseña obligatorio\nHola:\nPor seguridad, todos los empleados tenéis que cambiar la contraseña del ordenador antes del jueves 16 de abril. La nueva contraseña debe tener al menos 12 caracteres, con números y letras, y no puede ser igual a ninguna de las tres anteriores. Si no la cambiáis a tiempo, el viernes no podréis entrar en el sistema y tendréis que llamar a la extensión 480.\nDepartamento de Informática"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0027-1",
+				"stem": "¿Qué pasa si alguien no cambia la contraseña antes del jueves?",
+				"choices": [
+					"El viernes no podrá entrar en el sistema.",
+					"Informática la cambiará por él.",
+					"Podrá usar una de las tres anteriores."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The e-mail says: \"el viernes no podréis entrar en el sistema\"; then you have to call extension 480.",
+					"de": "In der E-Mail steht: „el viernes no podréis entrar en el sistema“; dann muss man die Durchwahl 480 anrufen."
+				}
+			},
+			{
+				"id": "b1-short-text-0027-2",
+				"stem": "La nueva contraseña…",
+				"choices": [
+					"puede ser igual que la anterior",
+					"tiene que tener números y letras",
+					"debe tener 12 caracteres como máximo"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "It must have \"al menos 12 caracteres, con números y letras\" and cannot repeat any of the last three. \"Al menos\" means at least, not at most.",
+					"de": "Es braucht „al menos 12 caracteres, con números y letras“ und darf keinem der letzten drei gleichen. „Al menos“ heißt mindestens, nicht höchstens."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0028",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Fisioterapia Elcano: Hola, Gorka. Te recordamos tu primera sesión, el martes 3 de febrero a las 18:15. Ven con ropa cómoda y trae el informe de tu médico. Si no puedes venir, avísanos como mínimo con 24 horas de antelación; si no, tendrás que pagar la sesión (35 €). Para cambiar la cita, responde a este mensaje."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0028-1",
+				"stem": "¿Qué tiene que llevar Gorka a la sesión?",
+				"choices": [
+					"35 € para pagar la sesión",
+					"el informe de su médico",
+					"el mensaje de la cita impreso"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The message says: \"trae el informe de tu médico\". He only pays 35 € if he doesn't cancel in time.",
+					"de": "In der Nachricht steht: „trae el informe de tu médico“. 35 € zahlt er nur, wenn er nicht rechtzeitig absagt."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0029",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "PARQUE DE LA GRANJA – NORMAS PARA PERROS\nLos perros pueden ir sueltos solo en la zona vallada que hay junto a la fuente, de 7:00 a 10:00 y de 19:00 a 22:00. En el resto del parque y a otras horas tienen que ir con correa. Está prohibido entrar con perros en la zona de juegos infantiles. Recoged siempre las cacas: hay bolsas gratis en la entrada norte. Multa: hasta 300 €."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0029-1",
+				"stem": "¿Cuándo y dónde pueden ir los perros sin correa?",
+				"choices": [
+					"en todo el parque, de 19:00 a 22:00",
+					"en la zona vallada, de 10:00 a 19:00",
+					"en la zona vallada, de 7:00 a 10:00"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Dogs may run free \"solo en la zona vallada\", \"de 7:00 a 10:00 y de 19:00 a 22:00\". Everywhere else they need a lead.",
+					"de": "Hunde dürfen „solo en la zona vallada“ frei laufen, „de 7:00 a 10:00 y de 19:00 a 22:00“. Sonst müssen sie an die Leine."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0030",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "PUNTO LIMPIO MUNICIPAL DE ALCOBENDAS\nAquí puedes dejar gratis aceite de cocina usado, pilas, pinturas, aparatos eléctricos pequeños y muebles.\nHorario: de martes a sábado, de 9:00 a 14:00 y de 16:00 a 19:30. Domingos, de 9:00 a 14:00. Lunes, cerrado.\nPara dejar muebles, hay que enseñar el DNI o un recibo que demuestre que vives en el municipio."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0030-1",
+				"stem": "¿Qué hay que enseñar para dejar muebles?",
+				"choices": [
+					"el DNI o un recibo",
+					"la factura del mueble",
+					"una tarjeta del punto limpio"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The sign says you must show \"el DNI o un recibo que demuestre que vives en el municipio\".",
+					"de": "Auf dem Schild steht, man muss „el DNI o un recibo que demuestre que vives en el municipio“ zeigen."
+				}
+			},
+			{
+				"id": "b1-short-text-0030-2",
+				"stem": "Los lunes, el punto limpio…",
+				"choices": [
+					"está cerrado",
+					"abre solo por la mañana",
+					"abre hasta las 19:30"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The timetable says: \"Lunes, cerrado.\" Only on Sundays is it open just in the morning.",
+					"de": "Im Zeitplan steht: „Lunes, cerrado.“ Nur am Sonntag ist ausschließlich vormittags geöffnet."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0031",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Asunto: Comedor escolar – nuevo menú\nQueridas familias:\nA partir del lunes 5 de octubre, el comedor tendrá un menú nuevo con más verdura y pescado. Lo podéis consultar en la página web del colegio. Si vuestro hijo o hija tiene alguna alergia, tenéis que rellenar otra vez el formulario de alergias, aunque ya lo hicierais el año pasado, y entregarlo con un informe médico en Secretaría antes del 30 de septiembre.\nCEIP Miguel Hernández, Elche"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0031-1",
+				"stem": "¿Qué tienen que hacer las familias de niños con alergias?",
+				"choices": [
+					"consultar el menú en Secretaría",
+					"rellenar de nuevo el formulario",
+					"nada, si lo hicieron el año pasado"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The school writes: \"tenéis que rellenar otra vez el formulario de alergias, aunque ya lo hicierais el año pasado\".",
+					"de": "Die Schule schreibt: „tenéis que rellenar otra vez el formulario de alergias, aunque ya lo hicierais el año pasado“."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0032",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hola, compis:\nComo sabéis, Adela se jubila el 30 de junio después de 25 años con nosotros. Hemos pensado regalarle una cámara de fotos, porque quiere viajar mucho. Si queréis participar, dadle 10 € a Samuel, en recepción, antes del viernes. También hay una tarjeta para firmar en mi mesa. ¡Ojo! Es una sorpresa, así que no le digáis nada a Adela.\nGracias,\nLeire"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0032-1",
+				"stem": "¿Qué tienen que hacer los compañeros que quieran participar?",
+				"choices": [
+					"comprar una cámara de fotos",
+					"hablar con Adela antes del viernes",
+					"darle 10 € a Samuel"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Leire writes: \"dadle 10 € a Samuel, en recepción, antes del viernes\". Adela must not know anything, because it is a surprise.",
+					"de": "Leire schreibt: „dadle 10 € a Samuel, en recepción, antes del viernes“. Adela darf nichts erfahren, es ist eine Überraschung."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0033",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Cita previa DNI: Hola, Yolanda Ferrer. Su cita para renovar el DNI es el miércoles 9 de septiembre a las 9:20 en la comisaría de la calle Ramón y Cajal, en Huelva. Traiga su DNI antiguo y una foto reciente en color con fondo blanco. La tasa (12 €) se paga allí mismo, solo en efectivo. Si llega más de diez minutos tarde, tendrá que pedir otra cita."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0033-1",
+				"stem": "¿Cómo tiene que pagar Yolanda?",
+				"choices": [
+					"con tarjeta, en la comisaría",
+					"en efectivo, el día de la cita",
+					"por internet, antes de la cita"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The fee is paid \"allí mismo, solo en efectivo\", so in cash at the appointment.",
+					"de": "Die Gebühr zahlt man „allí mismo, solo en efectivo“, also bar beim Termin."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0034",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "COCINA – AVISO IMPORTANTE\nEste viernes, a las 15:00, vaciamos y limpiamos la nevera. Todo lo que no tenga nombre y fecha irá a la basura. Si queréis conservar algo, ponedle una etiqueta (hay etiquetas y bolígrafos encima del microondas). Los táperes sin nombre los dejaremos en el armario de la izquierda hasta el lunes.\nGracias por colaborar.\nEquipo de limpieza"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0034-1",
+				"stem": "¿Qué pasará con los táperes sin nombre?",
+				"choices": [
+					"Se quedarán en un armario hasta el lunes.",
+					"Irán a la basura el viernes.",
+					"Los pondrán encima del microondas."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The notice says: \"Los táperes sin nombre los dejaremos en el armario de la izquierda hasta el lunes.\" Only the food without a label is thrown away.",
+					"de": "Auf dem Zettel steht: „Los táperes sin nombre los dejaremos en el armario de la izquierda hasta el lunes.“ Weggeworfen wird nur das Essen ohne Etikett."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0035",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hola, Ana:\n¡Qué ganas de verte! Cuando llegues a Barajas, no cojas un taxi, que es muy caro. Coge el metro, la línea 8, hasta Nuevos Ministerios, y allí cambia a la línea 10 en dirección Puerta del Sur. Bájate en Lago. Yo salgo del trabajo a las seis, así que, si llegas antes, espérame en la cafetería que hay justo a la salida del metro.\nBesos,\nDelia"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0035-1",
+				"stem": "¿En qué estación tiene que bajarse Ana al final?",
+				"choices": [
+					"en Nuevos Ministerios",
+					"en Puerta del Sur",
+					"en Lago"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Delia writes: \"Bájate en Lago.\" At Nuevos Ministerios Ana only changes lines, and Puerta del Sur is the direction of the train.",
+					"de": "Delia schreibt: „Bájate en Lago.“ In Nuevos Ministerios steigt Ana nur um, und Puerta del Sur ist die Fahrtrichtung."
+				}
+			},
+			{
+				"id": "b1-short-text-0035-2",
+				"stem": "Si Ana llega antes de las seis, …",
+				"choices": [
+					"debe esperar en una cafetería",
+					"tiene que coger un taxi",
+					"puede ir al trabajo de Delia"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Delia writes: \"si llegas antes, espérame en la cafetería que hay justo a la salida del metro\".",
+					"de": "Delia schreibt: „si llegas antes, espérame en la cafetería que hay justo a la salida del metro“."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0036",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Bienvenidos a Casa Rural La Xana (Cangas de Onís)\n· La contraseña del wifi está detrás de la puerta de la cocina.\n· La leña para la chimenea está en el cobertizo del jardín. Si se acaba, llamad a Pelayo (650 318 224).\n· La basura se deja en los contenedores de la entrada del pueblo, no delante de la casa, porque vienen animales.\n· El día de salida, dejad las llaves en el buzón antes de las 12:00."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0036-1",
+				"stem": "¿Dónde hay que dejar la basura?",
+				"choices": [
+					"delante de la casa",
+					"en el cobertizo del jardín",
+					"a la entrada del pueblo"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The rubbish goes \"en los contenedores de la entrada del pueblo, no delante de la casa\". The shed is where the firewood is.",
+					"de": "Der Müll kommt „en los contenedores de la entrada del pueblo, no delante de la casa“. Im Schuppen liegt das Brennholz."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0037",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "TALLER DE TEATRO PARA ADULTOS\nCentro Cultural La Alhóndiga\nDe octubre a mayo, los miércoles de 19:30 a 21:30. No hace falta experiencia. Al final del curso haremos una obra en el salón de actos. Plazas: 16. Precio: 25 € al mes (empadronados en Segovia: 18 €). Inscripciones solo en la recepción del centro, del 7 al 18 de septiembre. ¡No se admiten inscripciones por correo!"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0037-1",
+				"stem": "¿Quién paga menos por el taller?",
+				"choices": [
+					"los empadronados en Segovia",
+					"quienes se apuntan pronto",
+					"quienes ya tienen experiencia"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The price is 25 € a month, but \"empadronados en Segovia: 18 €\". Nothing is said about cheaper early sign-up.",
+					"de": "Der Preis ist 25 € im Monat, aber „empadronados en Segovia: 18 €“. Von einem Rabatt für frühe Anmeldung steht nichts im Text."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0038",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Asunto: Plataforma cerrada el domingo\nHola a todos:\nEl domingo 22 de noviembre, de 8:00 a 20:00, la plataforma del curso no funcionará por trabajos de mantenimiento. Por eso, la fecha para entregar la tarea 4 cambia: en lugar del domingo, podéis subirla hasta el martes 24 a las 23:59. Las demás fechas no cambian. Si tenéis algún problema, escribidme a mí directamente, no a Secretaría.\nUn saludo,\nAlberto Ruiz, tutor"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0038-1",
+				"stem": "¿Hasta cuándo se puede entregar la tarea 4?",
+				"choices": [
+					"hasta el domingo 22 a las 20:00",
+					"hasta el martes 24 por la noche",
+					"hasta el domingo 22 a las 8:00"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The tutor writes: \"podéis subirla hasta el martes 24 a las 23:59\". On Sunday the platform is closed.",
+					"de": "Der Tutor schreibt: „podéis subirla hasta el martes 24 a las 23:59“. Am Sonntag ist die Plattform geschlossen."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0039",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "AVISO\nDel 1 de junio al 31 de julio, por obras en esta calle, la parada de taxis se traslada a la plaza de Galicia, delante de la oficina de Correos (a 200 metros, siguiendo esta acera hacia el río). Los autobuses de la línea 3 siguen parando aquí con normalidad.\nAyuntamiento de Pontevedra"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0039-1",
+				"stem": "Durante las obras, ¿dónde se pueden coger taxis?",
+				"choices": [
+					"en la plaza de Galicia",
+					"en la parada del autobús 3",
+					"al lado del río"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The taxi rank \"se traslada a la plaza de Galicia\". The river is only the direction to walk; the bus stop stays where it is.",
+					"de": "Der Taxistand „se traslada a la plaza de Galicia“. Der Fluss gibt nur die Richtung an; die Bushaltestelle bleibt, wo sie ist."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0040",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "MóvilSur: Hola. Ya has usado el 80 % de tus datos de este mes. Te quedan 2 GB hasta el día 1. Si los gastas todos, podrás seguir navegando, pero mucho más despacio. Para tener 5 GB más este mes por 3 €, responde a este mensaje con la palabra MÁS. Las llamadas siguen siendo gratis."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0040-1",
+				"stem": "¿Qué pasa si se gastan todos los datos?",
+				"choices": [
+					"No se podrá navegar hasta el día 1.",
+					"Las llamadas costarán 3 €.",
+					"Se podrá navegar, pero más despacio."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The message says: \"podrás seguir navegando, pero mucho más despacio\". 3 € is the price of 5 GB more, and calls stay free.",
+					"de": "In der Nachricht steht: „podrás seguir navegando, pero mucho más despacio“. 3 € kosten 5 GB mehr, und Anrufe bleiben kostenlos."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0041",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "¡Hola, gente!\nPara la comida del domingo en el embalse de San Juan ya tenemos casi todo. Marcos lleva la tortilla y yo, la ensalada y el pan. Faltan las bebidas y algo de postre: ¿quién se encarga? Quedamos a las 11:30 en el aparcamiento del polideportivo y vamos en dos coches. Si alguien quiere bañarse, que traiga toalla; dicen que el agua todavía está fría.\nIsmael"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0041-1",
+				"stem": "¿Qué falta todavía para la comida del domingo?",
+				"choices": [
+					"la tortilla y el pan",
+					"las bebidas y el postre",
+					"la ensalada y las toallas"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Ismael writes: \"Faltan las bebidas y algo de postre\". Marcos brings the tortilla, and Ismael the salad and the bread.",
+					"de": "Ismael schreibt: „Faltan las bebidas y algo de postre“. Marcos bringt die Tortilla, Ismael den Salat und das Brot."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0042",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "OBSERVACIÓN DE AVES EN LA PLAYA DE LA ZURRIOLA\nDomingo 19 de abril, de 10:00 a 13:00\n¿Quieres conocer las aves que pasan la primavera en nuestra costa? Nos vemos junto a la caseta de los socorristas. Trae prismáticos y una botella de agua; las guías de aves las ponemos nosotros. Pueden participar niños a partir de 8 años, siempre con un adulto. Al terminar, os invitamos a almorzar en el bar Itsasoa.\nGrupo de Aves Txoriak – Donostia"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0042-1",
+				"stem": "¿Qué tienen que llevar los participantes?",
+				"choices": [
+					"guías de aves",
+					"algo para almorzar",
+					"prismáticos y agua"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The notice says: \"Trae prismáticos y una botella de agua; las guías de aves las ponemos nosotros.\" The meal afterwards is offered by the group.",
+					"de": "In der Anzeige steht: „Trae prismáticos y una botella de agua; las guías de aves las ponemos nosotros.“ Zum Essen danach lädt die Gruppe ein."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0043",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Club Ciclista Pedal Baiona – Salida del sábado\nHola, socios:\nEl sábado 17 de octubre vamos a subir en bici al monte Santa Tecla. Salimos a las 8:30 desde la puerta del club. Son 45 kilómetros, ida y vuelta, con una subida dura al final. Traed casco, agua y algo de comer, porque arriba no hay bar. Si llueve, la salida pasa al sábado siguiente.\nBreixo"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0043-1",
+				"stem": "¿Qué pasa si llueve el sábado 17?",
+				"choices": [
+					"Salen igual del club a las 8:30.",
+					"Hacen una ruta más corta.",
+					"La salida se hace el sábado siguiente."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Breixo writes: \"Si llueve, la salida pasa al sábado siguiente.\"",
+					"de": "Breixo schreibt: „Si llueve, la salida pasa al sábado siguiente.“ Der Ausflug wird also um eine Woche verschoben."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0044",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hola, Yasmín:\nTe escribo para decirte que el martes 10 de noviembre empiezan a pintar la fachada del edificio. Las obras durarán dos semanas y pondrán un andamio delante de las ventanas. Durante ese tiempo, por favor, quita las macetas del balcón y no tiendas la ropa fuera. Si quieres usar mientras tanto el trastero del sótano para guardar cosas, dímelo antes del domingo y te dejo la llave.\nUn saludo,\nBenigno (el propietario)"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0044-1",
+				"stem": "¿Qué tiene que decirle Yasmín a Benigno antes del domingo?",
+				"choices": [
+					"cuándo empiezan a pintar",
+					"si quiere usar el trastero",
+					"dónde va a tender la ropa"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Benigno offers the storage room in the basement and writes: \"dímelo antes del domingo y te dejo la llave\". He already says when the painting starts.",
+					"de": "Benigno bietet den Abstellraum im Keller an und schreibt: „dímelo antes del domingo y te dejo la llave“. Wann die Malerarbeiten beginnen, sagt er selbst."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0045",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Buenos días, le llamo de la Oficina de Atención al Ciudadano del Ayuntamiento de Jaén. Es para Răzvan Popa. Hemos revisado su solicitud para empadronarse, pero falta el contrato de alquiler del piso. Puede traerlo en persona cualquier mañana, sin cita, o subirlo a la página web del Ayuntamiento con su número de solicitud. Mientras no lo tengamos, no podemos terminar el trámite. Gracias."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0045-1",
+				"stem": "¿Qué documento falta en la solicitud de Răzvan?",
+				"choices": [
+					"su pasaporte rumano",
+					"el número de solicitud",
+					"el contrato de alquiler"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The caller says: \"falta el contrato de alquiler del piso\". Răzvan needs the application number to upload it online.",
+					"de": "Die Anruferin sagt: „falta el contrato de alquiler del piso“. Die Antragsnummer braucht Răzvan nur zum Hochladen."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0046",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "CINES BAHÍA – SANTANDER\nLos miércoles, todas las películas en versión original con subtítulos en español. Entrada: 5,50 € (el resto de la semana, 8 €). Con la Tarjeta Bahía, que es gratuita, la quinta entrada te sale gratis. Pídela en la taquilla o en nuestra página web. No se permite entrar en las salas con comida o bebida comprada fuera."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0046-1",
+				"stem": "¿Qué se consigue con la Tarjeta Bahía?",
+				"choices": [
+					"una entrada gratis de cada cinco",
+					"entradas a 5,50 € todos los días",
+					"películas con subtítulos los miércoles"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "With the card \"la quinta entrada te sale gratis\". The 5,50 € price and the subtitles are for every Wednesday visitor.",
+					"de": "Mit der Karte gilt: „la quinta entrada te sale gratis“. Der Preis von 5,50 € und die Untertitel gelten mittwochs für alle."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0047",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "CLASES PARTICULARES DE QUÍMICA Y BIOLOGÍA\nSoy Rayan, estudiante de último curso de Farmacia en la Universidad de Oviedo. Doy clases a alumnos de ESO y Bachillerato, en su casa o por videollamada. 18 € la hora; si sois dos hermanos o amigos juntos, 12 € cada uno. Tengo libres las tardes de lunes a jueves. La primera clase es de prueba y no se paga.\nTeléfono: 684 205 113"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0047-1",
+				"stem": "¿Cuándo puede dar clase Rayan?",
+				"choices": [
+					"de lunes a jueves por la tarde",
+					"los fines de semana por la mañana",
+					"de lunes a viernes por la mañana"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Rayan writes: \"Tengo libres las tardes de lunes a jueves.\"",
+					"de": "Rayan schreibt: „Tengo libres las tardes de lunes a jueves.“ Also nur nachmittags und nicht freitags."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0048",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "ROCÓDROMO VERTICAL – NORMAS\nAntes de escalar por primera vez, todos tenéis que hacer una sesión de introducción de 30 minutos con un monitor (es gratis y se reserva en recepción). Los menores de 16 años solo pueden escalar con un adulto. Es obligatorio usar zapatillas de escalada; si no tenéis, os las alquilamos por 3 €. No se puede entrar con mochilas en la zona de escalada: dejadlas en las taquillas."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0048-1",
+				"stem": "¿Qué tiene que hacer alguien que escala por primera vez?",
+				"choices": [
+					"hacer una sesión con un monitor",
+					"pagar 3 € por la primera sesión",
+					"dejar la mochila en recepción"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The rules say: \"Antes de escalar por primera vez, todos tenéis que hacer una sesión de introducción [...] con un monitor\". The session is free; 3 € is for renting shoes.",
+					"de": "In den Regeln steht: „Antes de escalar por primera vez, todos tenéis que hacer una sesión de introducción [...] con un monitor“. Die Sitzung ist kostenlos; 3 € kostet das Ausleihen der Schuhe."
+				}
+			}
+		]
+	}
+]

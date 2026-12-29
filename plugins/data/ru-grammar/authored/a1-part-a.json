@@ -204,7 +204,7 @@
             "translation": "This is my brother. He's a student.",
             "focus": "Это",
             "distractors": [
-              "Этот",
+              "Эта",
               "Эти"
             ],
             "noOrder": true,
@@ -954,7 +954,7 @@
         "body": [
           "Many Russian verbs with an infinitive in -ать or -ять, like чита́ть, form the present tense in the same way. Drop the -ть and add the personal endings: я чита́ю, ты чита́ешь, он or она́ чита́ет, мы чита́ем, вы чита́ете, они́ чита́ют. With these verbs the stress stays where it is in the infinitive. Not every verb in -ать works like this (писа́ть gives я пишу́, ты пи́шешь; спать gives я сплю, ты спишь), so always learn the я and ты forms of a new verb. Many everyday verbs follow the чита́ть model exactly: знать (to know), де́лать (to do, to make), рабо́тать (to work), понима́ть (to understand), слу́шать (to listen to), гуля́ть (to go for a walk). For example: Я рабо́таю, а ты? (I work, what about you?)",
           "Russian has only one present tense. Я чита́ю can mean 'I read', 'I'm reading' or 'I do read', depending on the situation, so you never need a helper word like 'am' or 'do'. Questions are made with intonation or a question word: Что ты де́лаешь? (What are you doing?) Вы понима́ете? (Do you understand?) The ending already shows who is doing the action, but in the present tense you normally still say the pronoun: Я зна́ю (I know).",
-          "Two things trip English speakers up. First, вы always takes the -ете ending, even when you speak politely to one person: О́льга Ива́новна, вы понима́ете? (Do you understand, Olga Ivanovna?) Don't switch to -ешь just because there is only one listener: -ешь belongs to ты alone. Second, keep the singular он and она́ (-ет) apart from the plural они́ (-ют): он чита́ет (he reads), but они́ чита́ют (they read)."
+          "Two things trip English speakers up. First, вы always takes the -ете ending, even when you speak politely to one person: О́льга Ива́новна, Вы понима́ете? (Do you understand, Olga Ivanovna?) Don't switch to -ешь just because there is only one listener: -ешь belongs to ты alone. Second, keep the singular он and она́ (-ет) apart from the plural они́ (-ют): он чита́ет (he reads), but они́ чита́ют (they read)."
         ],
         "examples": [
           {
@@ -1049,8 +1049,8 @@
           },
           {
             "id": "a1-present-1-6",
-            "text": "Ольга Ивановна, вы понимаете?",
-            "reading": "О́льга Ива́новна, вы понима́ете?",
+            "text": "Ольга Ивановна, Вы понимаете?",
+            "reading": "О́льга Ива́новна, Вы понима́ете?",
             "translation": "Do you understand, Olga Ivanovna?",
             "focus": "понимаете",
             "distractors": [
@@ -1507,7 +1507,7 @@
           "сад — в саду́ · лес — в лесу́ · пол — на полу́"
         ],
         "body": [
-          "To say where someone or something is, answering Где? (where?), you put the place after в (in) or на (on, at) and give it the prepositional case. For most nouns that simply means the ending -е. Masculine nouns that end in a consonant add it: парк — в па́рке, го́род — в го́роде. A few lose the о or е of their last syllable: ры́нок — на ры́нке (at the market). Feminine nouns in -а or -я and neuter nouns in -о swap their last letter for it: Москва́ — в Москве́, рабо́та — на рабо́те, окно́ — в окне́. Masculine nouns in -й or -ь do the same (except those in -ий, see below): музе́й — в музе́е, слова́рь — в словаре́ (in the dictionary). Neuter nouns in -е usually keep it: мо́ре — на мо́ре (at the seaside). Which places take в and which take на is the subject of the next lesson; for now, learn each place together with its preposition, like на рабо́те (at work).",
+          "To say where someone or something is, answering Где? (where?), you put the place after в (in) or на (on, at) and give it the prepositional case. For most nouns that simply means the ending -е. Masculine nouns that end in a consonant add it: парк — в па́рке, го́род — в го́роде. A few lose the о or е of their last syllable: ры́нок — на ры́нке (at the market). Feminine nouns in -а or -я (except those in -ия, see below) and neuter nouns in -о swap their last letter for it: Москва́ — в Москве́, рабо́та — на рабо́те, окно́ — в окне́. Masculine nouns in -й or -ь do the same (except those in -ий, see below): музе́й — в музе́е, слова́рь — в словаре́ (in the dictionary). Neuter nouns in -е keep it (except those in -ие, see below): мо́ре — на мо́ре (at the seaside). Which places take в and which take на is the subject of the next lesson; for now, learn each place together with its preposition, like на рабо́те (at work).",
           "Three groups need a different ending. Nouns that end in -я, -е or -й right after и change that last letter to -и: Росси́я — в Росси́и, зда́ние — в зда́нии (in the building), санато́рий — в санато́рии (in the sanatorium). Feminine nouns ending in -ь also take -и: тетра́дь — в тетра́ди (in the notebook), пло́щадь — на пло́щади (in the square). And a short list of masculine nouns, mostly of one syllable, take a stressed у after в and на: сад — в саду́, лес — в лесу́, пол — на полу́, шкаф — в шкафу́ (in the wardrobe), аэропо́рт — в аэропорту́ (at the airport). There are only a few dozen of these, so learn them one at a time as you meet them.",
           "The stressed у is easy to miss, because the usual rule would give you -е. With these nouns, after в and на, it is always у, and the stress moves onto it: Мы гуля́ем в лесу́ (We're walking in the forest), Ко́шка лежи́т на полу́ (The cat is lying on the floor). A form with -е sounds wrong to a Russian ear here. Only after о (about) do these nouns take the ordinary -е: о ле́се, о са́де. So when you learn сад, лес or пол, learn в саду́, в лесу́ and на полу́ with them."
         ],
@@ -1915,7 +1915,7 @@
         ],
         "body": [
           "In Я чита́ю кни́гу (I'm reading a book), кни́гу is the direct object: the thing that the action is done to. Russian puts the direct object in the accusative case, which for things answers the question что? (what?). Many everyday verbs take a direct object: чита́ть (to read), ви́деть (to see), люби́ть (to love, to like), покупа́ть (to buy), знать (to know), писа́ть (to write), слу́шать (to listen to), смотре́ть (to watch). Notice that слу́шать and смотре́ть need no preposition: слу́шать му́зыку is 'to listen to music', смотре́ть фильм is 'to watch a film'.",
-          "For things, only one group of nouns changes. Feminine nouns in -а change it to -у, and those in -я change it to -ю: кни́га → кни́гу, газе́та → газе́ту, ры́ба → ры́бу, пе́сня → пе́сню. Masculine and neuter things keep exactly the nominative form: Я покупа́ю хлеб (I'm buying bread), Он пи́шет письмо́ (He's writing a letter), Мы смо́трим фильм (We're watching a film). Feminine nouns in -ь do not change either: Она́ покупа́ет тетра́дь (She's buying a notebook). и́мя (name) and вре́мя (time) end in -я, but they are neuter, so they do not change: Я зна́ю его́ и́мя (I know his name). Things in the plural also keep the nominative form: Я люблю́ цветы́ (I love flowers). People and animals work differently in the masculine singular and in the plural (Я ви́жу бра́та, I see my brother); that is a separate lesson.",
+          "For things, only one group of nouns changes. Feminine nouns in -а change it to -у, and those in -я change it to -ю: кни́га → кни́гу, газе́та → газе́ту, ры́ба → ры́бу, пе́сня → пе́сню. Masculine and neuter things keep exactly the nominative form: Я покупа́ю хлеб (I'm buying bread), Он пи́шет письмо́ (He's writing a letter), Мы смо́трим фильм (We're watching a film). Feminine nouns in -ь do not change either: Она́ покупа́ет тетра́дь (She's buying a notebook). The words и́мя (name) and вре́мя (time) end in -я, but they are neuter, so they do not change: Я зна́ю его́ и́мя (I know his name). Things in the plural also keep the nominative form: Я люблю́ цветы́ (I love flowers). People and animals work differently in the masculine singular and in the plural (Я ви́жу бра́та, I see my brother); that is a separate lesson.",
           "The accusative marks the object, never the subject; its other use, for direction (в шко́лу), comes in another lesson. When the same noun is the subject of the sentence, or comes after э́то (this is), it stays in the nominative: Э́то но́вая газе́та (This is a new newspaper), but Я чита́ю газе́ту (I'm reading the newspaper). That is the contrast example. Learners who have just met -у often change every -а noun they see; instead, ask yourself whether the word is the thing that receives the action. If it is the subject, or comes after э́то, keep the dictionary form. Be careful with нра́вится and есть: in Мне нра́вится кни́га (I like the book) and У меня́ есть кни́га (I have a book), кни́га is the subject, so it stays in the nominative."
         ],
         "examples": [

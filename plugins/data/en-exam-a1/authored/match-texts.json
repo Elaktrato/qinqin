@@ -1,0 +1,1058 @@
+[
+	{
+		"id": "a1-match-texts-0001",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"French for beginners\nMonday evenings, 7–8.30 pm\nCity College, Room 12\n£60 for ten weeks\nYou don't need any books.",
+			"Pizza and pasta class\nSaturday morning, 10 am–1 pm\nCook with chef Marco and eat your food!\n£25 a person\nPlease bring a bag.",
+			"Spanish conversation\nThursday evenings, 6–7.30 pm\nTalk about food, travel and family in Spanish.\nCity College, Room 4\n£70 for ten weeks",
+			"Painting for adults\nWednesday afternoons, 2–4 pm\nWe paint flowers, trees and the sea.\nNew students welcome.\nArts Centre, £5 a class",
+			"Swimming lessons for children\nAges 5 to 9\nSunday mornings, 9–10 am\nNorth Road Swimming Pool\n£40 for eight lessons",
+			"Learn to swim – adults only\nTuesday evenings, 8–9 pm\nSmall groups and a friendly teacher\nNorth Road Swimming Pool\n£45 for eight lessons",
+			"Photography for everyone\nTake better photos with your mobile phone!\nFriday mornings, 10–11.30 am\nCentral Library, Room 2\n£4 a class"
+		],
+		"questions": [
+			{
+				"id": "a1-match-texts-0001-1",
+				"stem": "You are 40 and you can't swim. You want to learn in the evening.",
+				"answer": 5,
+				"explanation": {
+					"en": "“Learn to swim – adults only” is on Tuesday evenings. The other swimming lessons are for children aged 5 to 9.",
+					"de": "„Learn to swim – adults only“ ist am Dienstagabend. Der andere Schwimmkurs ist für Kinder von 5 bis 9 Jahren.",
+					"hr": "„Learn to swim – adults only“ je utorkom navečer. Drugi tečaj plivanja je za djecu od 5 do 9 godina."
+				}
+			},
+			{
+				"id": "a1-match-texts-0001-2",
+				"stem": "You want to practise speaking Spanish.",
+				"answer": 2,
+				"explanation": {
+					"en": "In “Spanish conversation” you “talk about food, travel and family in Spanish”. The Monday class is French.",
+					"de": "In „Spanish conversation“ spricht man Spanisch („talk about food, travel and family in Spanish“). Der Kurs am Montag ist Französisch.",
+					"hr": "Na „Spanish conversation“ razgovara se na španjolskom („talk about food, travel and family in Spanish“). Tečaj ponedjeljkom je francuski."
+				}
+			},
+			{
+				"id": "a1-match-texts-0001-3",
+				"stem": "You want to take better pictures with your phone.",
+				"answer": 6,
+				"explanation": {
+					"en": "“Photography for everyone” says: “Take better photos with your mobile phone!”",
+					"de": "„Photography for everyone“: „Take better photos with your mobile phone!“ – man lernt, mit dem Handy bessere Fotos zu machen.",
+					"hr": "„Photography for everyone“: „Take better photos with your mobile phone!“ – uči se snimati bolje fotografije mobitelom."
+				}
+			},
+			{
+				"id": "a1-match-texts-0001-4",
+				"stem": "You work from Monday to Friday. You want to learn to make pizza.",
+				"answer": 1,
+				"explanation": {
+					"en": "The “Pizza and pasta class” is on “Saturday morning”, so you can go after your work week.",
+					"de": "Der „Pizza and pasta class“ ist am Samstagvormittag („Saturday morning“), also nicht an einem Arbeitstag.",
+					"hr": "„Pizza and pasta class“ je u subotu ujutro („Saturday morning“), dakle ne na radni dan."
+				}
+			},
+			{
+				"id": "a1-match-texts-0001-5",
+				"stem": "Your daughter is seven. She wants to learn to swim.",
+				"answer": 4,
+				"explanation": {
+					"en": "“Swimming lessons for children” are for “ages 5 to 9”. The other swimming lessons are for adults only.",
+					"de": "„Swimming lessons for children“ ist für Kinder von 5 bis 9 Jahren („ages 5 to 9“). Der andere Schwimmkurs ist nur für Erwachsene.",
+					"hr": "„Swimming lessons for children“ je za djecu od 5 do 9 godina („ages 5 to 9“). Drugi tečaj plivanja samo je za odrasle."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-match-texts-0002",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Flat to rent – Leeds city centre\nOne bedroom, small kitchen\nThird floor, no lift\n£650 a month\nNo pets, please.\nCall Priya: 07700 900412",
+			"Big house near Roundhay Park\nFour bedrooms, two bathrooms and a garden\nGood for a big family\n£1,400 a month\nCall Mr Hughes: 0113 496 0218",
+			"Room in a shared flat\nWe are three students. Quiet street, ten minutes from the university.\n£420 a month with bills\nEmail Tom: tom.flat@example.com",
+			"Two-bedroom flat, ground floor\nSmall garden – cats and dogs are OK!\nHeadingley, near the bus station\n£850 a month\nPhone 07700 900733",
+			"Studio flat by the river\nOne room with a kitchen and a shower\nFirst floor, big windows\n£550 a month\nFree from 1 June\nPhone 07700 900921",
+			"Two-bedroom flat, fifth floor\nThere is a lift.\nNew kitchen, near the shops\nNo pets, please.\n£800 a month\nCall Sandra: 07700 900156",
+			"Holiday flat in Scarborough\nFor four people, near the beach\n£90 a night, July and August only\nEmail: seaview@example.com"
+		],
+		"questions": [
+			{
+				"id": "a1-match-texts-0002-1",
+				"stem": "You are a student. You want to live with other young people.",
+				"answer": 2,
+				"explanation": {
+					"en": "The “Room in a shared flat” is in a flat with “three students”, ten minutes from the university.",
+					"de": "Das Zimmer („Room in a shared flat“) ist in einer Wohnung mit drei Studenten („We are three students“).",
+					"hr": "Soba („Room in a shared flat“) je u stanu s troje studenata („We are three students“)."
+				}
+			},
+			{
+				"id": "a1-match-texts-0002-2",
+				"stem": "You have got a dog. You need a flat with two bedrooms.",
+				"answer": 3,
+				"explanation": {
+					"en": "The ground-floor flat has two bedrooms and says “cats and dogs are OK!”. The fifth-floor flat says “No pets”.",
+					"de": "Die Wohnung im Erdgeschoss hat zwei Schlafzimmer, und „cats and dogs are OK!“. Die Wohnung im fünften Stock: „No pets“.",
+					"hr": "Stan u prizemlju ima dvije spavaće sobe i „cats and dogs are OK!“. Stan na petom katu: „No pets“ (bez kućnih ljubimaca)."
+				}
+			},
+			{
+				"id": "a1-match-texts-0002-3",
+				"stem": "There are six people in your family. You need four bedrooms.",
+				"answer": 1,
+				"explanation": {
+					"en": "Only the “Big house near Roundhay Park” has “four bedrooms”.",
+					"de": "Nur das Haus am Roundhay Park („Big house“) hat vier Schlafzimmer („four bedrooms“).",
+					"hr": "Samo kuća kod parka Roundhay („Big house“) ima četiri spavaće sobe („four bedrooms“)."
+				}
+			},
+			{
+				"id": "a1-match-texts-0002-4",
+				"stem": "You want a two-bedroom flat high up, and you need a lift.",
+				"answer": 5,
+				"explanation": {
+					"en": "The two-bedroom flat on the “fifth floor” has a lift. The other two-bedroom flat is on the ground floor.",
+					"de": "Die Wohnung mit zwei Schlafzimmern im fünften Stock („fifth floor“) hat einen Aufzug („lift“). Die andere ist im Erdgeschoss.",
+					"hr": "Stan s dvije spavaće sobe na petom katu („fifth floor“) ima dizalo („lift“). Drugi je u prizemlju."
+				}
+			},
+			{
+				"id": "a1-match-texts-0002-5",
+				"stem": "You want a flat near the sea for a week in August.",
+				"answer": 6,
+				"explanation": {
+					"en": "The “Holiday flat in Scarborough” is “near the beach” and you can stay there in July and August.",
+					"de": "Die Ferienwohnung in Scarborough ist am Strand („near the beach“) und im Juli und August frei.",
+					"hr": "Stan za odmor u Scarboroughu je blizu plaže („near the beach“) i može se unajmiti u srpnju i kolovozu."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-match-texts-0003",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Washing machine for sale\nOnly six months old\nWe are moving to a smaller flat.\n£150\nPhone Mrs Begum, mornings only: 07700 900803",
+			"Children's football boots\nSize 2, black and white\nWorn only five times\n£10\nText Callum after 6 pm: 07700 900281",
+			"Kitchen table and four chairs\nWhite, nearly new\n£80 for the table and chairs\nCall Anna in the evening: 07700 900590",
+			"Armchair for sale\nGreen, very comfortable\n£60\nYou must collect it – we can't bring it to you.\nAsk at 14 Mill Lane",
+			"Laptop for sale\nTwo years old, works well\nGood for students\n£200 with a bag\nEmail Liam: liam.sale@example.com",
+			"Free! Old children's books\nStories and school books for ages 4 to 10\nThey are in a box outside 22 Park Street on Saturday and Sunday.",
+			"Men's bike, black\nGood for town and country\n£90\nI can bring it to your house.\nText Kwame: 07700 900647"
+		],
+		"questions": [
+			{
+				"id": "a1-match-texts-0003-1",
+				"stem": "Your son plays football. He needs new shoes for it.",
+				"answer": 1,
+				"explanation": {
+					"en": "The notice sells “Children's football boots”, size 2, for £10.",
+					"de": "Hier werden Fußballschuhe für Kinder verkauft („Children's football boots“).",
+					"hr": "Ovdje se prodaju dječje kopačke („Children's football boots“)."
+				}
+			},
+			{
+				"id": "a1-match-texts-0003-2",
+				"stem": "You need a table for your new kitchen.",
+				"answer": 2,
+				"explanation": {
+					"en": "Anna sells a “Kitchen table and four chairs” for £80.",
+					"de": "Anna verkauft einen Küchentisch mit vier Stühlen („Kitchen table and four chairs“).",
+					"hr": "Anna prodaje kuhinjski stol i četiri stolice („Kitchen table and four chairs“)."
+				}
+			},
+			{
+				"id": "a1-match-texts-0003-3",
+				"stem": "Your children love reading, but you don't want to pay any money.",
+				"answer": 5,
+				"explanation": {
+					"en": "The children's books are “Free!”.",
+					"de": "Die Kinderbücher sind kostenlos („Free!“).",
+					"hr": "Dječje knjige su besplatne („Free!“)."
+				}
+			},
+			{
+				"id": "a1-match-texts-0003-4",
+				"stem": "You want a bike, but you can't go and get it.",
+				"answer": 6,
+				"explanation": {
+					"en": "Kwame sells a bike and writes: “I can bring it to your house.”",
+					"de": "Kwame verkauft ein Fahrrad und schreibt: „I can bring it to your house.“ – er bringt es zu Ihnen.",
+					"hr": "Kwame prodaje bicikl i piše: „I can bring it to your house.“ – donijet će ga kući."
+				}
+			},
+			{
+				"id": "a1-match-texts-0003-5",
+				"stem": "You are at university and you need a computer.",
+				"answer": 4,
+				"explanation": {
+					"en": "The laptop is “Good for students”.",
+					"de": "Der Laptop ist gut für Studenten („Good for students“).",
+					"hr": "Prijenosno računalo je dobro za studente („Good for students“)."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-match-texts-0004",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"The Green Leaf Café\nVegetarian food only – no meat, no fish\nBreakfast and lunch, 8 am–3 pm\nClosed on Mondays\n5 Queen Street, Bath",
+			"Rose Tea Room\nTea, coffee and cakes\nOpen every day, 10 am–5 pm\nSit in our garden when it is sunny!\nNear the station",
+			"Spice of India\nIndian food\nOpen every evening, 5.30–11 pm\nLunch on Saturday and Sunday, 12–2.30 pm\nEat here or take away",
+			"Bella Napoli\nItalian food – pizza and pasta\nOpen every day, 12–10 pm\nChildren's menu £5\nHigh chairs for babies\n8 High Street",
+			"Golden Dragon\nChinese restaurant\nOpen 5–11 pm, Tuesday to Sunday\nWe bring food to your home – free in Bath!\nPhone 01225 496 033",
+			"Mario's Pizza To Go\nPizza only – we have no tables.\nTake it home or to the park!\nOpen 4–9 pm\nBig pizza £8",
+			"The Fisherman's Table\nFresh fish every day\nDinner only, 6–10 pm\nBy the river\nPlease book a table: 01225 496 870"
+		],
+		"questions": [
+			{
+				"id": "a1-match-texts-0004-1",
+				"stem": "You don't eat meat or fish. You want breakfast on Saturday.",
+				"answer": 0,
+				"explanation": {
+					"en": "The Green Leaf Café has “Vegetarian food only” and breakfast from 8 am; it is closed only on Mondays.",
+					"de": "Das Green Leaf Café hat nur vegetarisches Essen („Vegetarian food only“) und Frühstück ab 8 Uhr; nur montags ist es geschlossen.",
+					"hr": "Green Leaf Café ima samo vegetarijansku hranu („Vegetarian food only“) i doručak od 8 sati; zatvoren je samo ponedjeljkom."
+				}
+			},
+			{
+				"id": "a1-match-texts-0004-2",
+				"stem": "You want to eat Chinese food at home this evening.",
+				"answer": 4,
+				"explanation": {
+					"en": "Golden Dragon is a Chinese restaurant, and “We bring food to your home”.",
+					"de": "Golden Dragon ist ein chinesisches Restaurant und bringt das Essen nach Hause („We bring food to your home“).",
+					"hr": "Golden Dragon je kineski restoran i dostavlja hranu kući („We bring food to your home“)."
+				}
+			},
+			{
+				"id": "a1-match-texts-0004-3",
+				"stem": "You want Indian food for lunch on Sunday.",
+				"answer": 2,
+				"explanation": {
+					"en": "Spice of India has “Lunch on Saturday and Sunday, 12–2.30 pm”.",
+					"de": "Spice of India hat am Samstag und Sonntag Mittagessen („Lunch on Saturday and Sunday“).",
+					"hr": "Spice of India ima ručak subotom i nedjeljom („Lunch on Saturday and Sunday“)."
+				}
+			},
+			{
+				"id": "a1-match-texts-0004-4",
+				"stem": "You want to sit in a restaurant and eat pizza with your children.",
+				"answer": 3,
+				"explanation": {
+					"en": "Bella Napoli has pizza and a “Children's menu”. Mario's Pizza To Go has “no tables”.",
+					"de": "Bella Napoli hat Pizza und ein Kindermenü („Children's menu“). Bei Mario's Pizza To Go gibt es keine Tische („no tables“).",
+					"hr": "Bella Napoli ima pizzu i dječji meni („Children's menu“). Mario's Pizza To Go nema stolova („no tables“)."
+				}
+			},
+			{
+				"id": "a1-match-texts-0004-5",
+				"stem": "You love fish. You want to have dinner by the river.",
+				"answer": 6,
+				"explanation": {
+					"en": "The Fisherman's Table has “Fresh fish every day” and is “By the river”.",
+					"de": "The Fisherman's Table hat jeden Tag frischen Fisch („Fresh fish every day“) und liegt am Fluss („By the river“).",
+					"hr": "The Fisherman's Table ima svježu ribu svaki dan („Fresh fish every day“) i nalazi se uz rijeku („By the river“)."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-match-texts-0005",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Cardiff Running Club\nWe run in Bute Park every Tuesday and Thursday at 6.30 pm.\nFor everyone over 16\nYour first week is free!",
+			"Table tennis for adults\nWednesday evenings, 7–10 pm\nThe Red Lion, upstairs room\nGood and new players welcome\n£3 a night",
+			"Book club\nWe read one book every month and talk about it over a cup of coffee.\nFirst Wednesday of the month, 7 pm\nThe Corner Café",
+			"Choir – new singers welcome!\nWe sing in Welsh and English.\nMonday evenings, 7.30–9 pm\nSt John's Hall\nIt's free!",
+			"Walking group for over-60s\nEasy walks of about 5 km\nEvery Friday morning at 10 am\nMeet at the park gate on Castle Road.",
+			"Table tennis for children\nAges 7 to 14\nSaturday mornings, 10 am–12 pm\nRoath Library\n£2 a week – please bring a drink.",
+			"Girls' football team\nAges 10 to 13\nTraining on Wednesdays, 5–6.30 pm\nMatches on Saturdays\nCall Rhian: 07700 900374"
+		],
+		"questions": [
+			{
+				"id": "a1-match-texts-0005-1",
+				"stem": "Your son is nine. He wants to play table tennis.",
+				"answer": 5,
+				"explanation": {
+					"en": "The “Table tennis for children” is for “Ages 7 to 14”. The other table tennis group is for adults.",
+					"de": "Der „Table tennis for children“ ist für Kinder von 7 bis 14 Jahren („Ages 7 to 14“). Die andere Tischtennisgruppe ist für Erwachsene.",
+					"hr": "„Table tennis for children“ je za djecu od 7 do 14 godina („Ages 7 to 14“). Druga grupa za stolni tenis je za odrasle."
+				}
+			},
+			{
+				"id": "a1-match-texts-0005-2",
+				"stem": "You love singing, and you don't want to pay any money.",
+				"answer": 3,
+				"explanation": {
+					"en": "The choir wants new singers, and “It's free!”.",
+					"de": "Der Chor sucht neue Sänger, und er kostet nichts („It's free!“).",
+					"hr": "Zbor traži nove pjevače i besplatan je („It's free!“)."
+				}
+			},
+			{
+				"id": "a1-match-texts-0005-3",
+				"stem": "Your grandfather is 68. He likes walking with other people.",
+				"answer": 4,
+				"explanation": {
+					"en": "The “Walking group for over-60s” has easy walks every Friday.",
+					"de": "Die Wandergruppe ist für Menschen über 60 („Walking group for over-60s“), jeden Freitag.",
+					"hr": "Grupa za šetnju je za osobe starije od 60 godina („Walking group for over-60s“), svakog petka."
+				}
+			},
+			{
+				"id": "a1-match-texts-0005-4",
+				"stem": "You are 25. You want to go running after work.",
+				"answer": 0,
+				"explanation": {
+					"en": "Cardiff Running Club runs on Tuesdays and Thursdays at 6.30 pm and is “For everyone over 16”.",
+					"de": "Der Cardiff Running Club läuft dienstags und donnerstags um 18.30 Uhr und ist für alle über 16 („For everyone over 16“).",
+					"hr": "Cardiff Running Club trči utorkom i četvrtkom u 18.30 i za sve je starije od 16 godina („For everyone over 16“)."
+				}
+			},
+			{
+				"id": "a1-match-texts-0005-5",
+				"stem": "You love reading. You want to talk about books with other people.",
+				"answer": 2,
+				"explanation": {
+					"en": "In the book club “We read one book every month and talk about it”.",
+					"de": "Im Buchclub liest man jeden Monat ein Buch und spricht darüber („We read one book every month and talk about it“).",
+					"hr": "U klubu čitatelja svaki mjesec čitaju jednu knjigu i razgovaraju o njoj („We read one book every month and talk about it“)."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-match-texts-0006",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Dr Kaur – family doctor\nMonday to Friday, 8 am–6 pm\nNew patients welcome\nPhone 0141 496 0321 to make an appointment.",
+			"Dr Okafor – children's doctor\nFor babies and children up to 16\nMonday to Thursday, 9 am–5 pm\nPark Road Surgery, Glasgow",
+			"Dr Wilson – dentist\nMonday to Friday, 9 am–5 pm\nSorry, we can't take new patients at the moment.\nHigh Street, Glasgow",
+			"City Eye Centre\nEye tests and glasses\nOpen every day, but not on Sunday\nFree eye tests for children\n12 Argyle Street",
+			"Westend Vets – a doctor for your animals\nDogs, cats, rabbits and birds\nMonday to Friday, 8 am–7 pm\nPhone 0141 496 0559",
+			"Evening doctor\nIs your surgery closed? Come to Queen Street Health Centre.\nEvery evening, 6–10 pm\nYou don't need an appointment.",
+			"Smile Dental\nMonday to Friday, 8 am–6 pm\nSaturday 9 am–1 pm\nWe are kind to people who are afraid of the dentist!\nCall 0141 496 0877"
+		],
+		"questions": [
+			{
+				"id": "a1-match-texts-0006-1",
+				"stem": "Your tooth hurts. You can only go on Saturday.",
+				"answer": 6,
+				"explanation": {
+					"en": "Smile Dental is open on “Saturday 9 am–1 pm”. Dr Wilson is open only from Monday to Friday.",
+					"de": "Smile Dental hat am Samstag offen („Saturday 9 am–1 pm“). Dr Wilson hat nur von Montag bis Freitag offen.",
+					"hr": "Smile Dental radi subotom („Saturday 9 am–1 pm“). Dr Wilson radi samo od ponedjeljka do petka."
+				}
+			},
+			{
+				"id": "a1-match-texts-0006-2",
+				"stem": "Your cat is ill.",
+				"answer": 4,
+				"explanation": {
+					"en": "Westend Vets is “a doctor for your animals”: dogs, cats, rabbits and birds.",
+					"de": "Westend Vets ist ein Tierarzt („a doctor for your animals“) für Hunde, Katzen, Kaninchen und Vögel.",
+					"hr": "Westend Vets je veterinar („a doctor for your animals“) za pse, mačke, kuniće i ptice."
+				}
+			},
+			{
+				"id": "a1-match-texts-0006-3",
+				"stem": "You need new glasses.",
+				"answer": 3,
+				"explanation": {
+					"en": "City Eye Centre has “Eye tests and glasses”.",
+					"de": "Das City Eye Centre macht Sehtests und hat Brillen („Eye tests and glasses“).",
+					"hr": "City Eye Centre radi preglede vida i prodaje naočale („Eye tests and glasses“)."
+				}
+			},
+			{
+				"id": "a1-match-texts-0006-4",
+				"stem": "Your little son is ill. You want to see a children's doctor on Tuesday.",
+				"answer": 1,
+				"explanation": {
+					"en": "Dr Okafor is a “children's doctor” and works from Monday to Thursday.",
+					"de": "Dr Okafor ist Kinderarzt („children's doctor“) und arbeitet von Montag bis Donnerstag.",
+					"hr": "Dr Okafor je dječji liječnik („children's doctor“) i radi od ponedjeljka do četvrtka."
+				}
+			},
+			{
+				"id": "a1-match-texts-0006-5",
+				"stem": "You feel ill at eight o'clock in the evening.",
+				"answer": 5,
+				"explanation": {
+					"en": "The “Evening doctor” is open “Every evening, 6–10 pm”. Dr Kaur closes at 6 pm.",
+					"de": "Der „Evening doctor“ hat jeden Abend von 18 bis 22 Uhr offen. Dr Kaur schließt um 18 Uhr.",
+					"hr": "„Evening doctor“ radi svake večeri od 18 do 22 sata. Dr Kaur zatvara u 18 sati."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-match-texts-0007",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Day trip to York\nSaturday 13 June\nThe bus leaves Piccadilly at 8 am and comes back at 7 pm.\nAdults £25, children £15",
+			"Boat trip on Lake Windermere\nEvery Sunday in July\nTwo hours on the water with lunch on the boat\n£40 a person",
+			"Walk in the Peak District\nSunday 14 June, 9 am–4 pm\n15 km – only for good walkers\nBring lunch and good shoes.\n£10 with the bus",
+			"Easy walk by the canal\nSunday 14 June, 10 am–12 pm\nOnly 4 km – good for families and older people\nFree, meet at the station",
+			"Shopping day in Liverpool\nSaturday 20 June\nThe train leaves Manchester at 9 am.\nFree time in the city centre\n£18 a person",
+			"Weekend in Edinburgh\nFriday 3 July to Sunday 5 July\nTwo nights in a hotel and the train ticket\n£190 a person",
+			"Football museum and stadium visit\nWednesday afternoons, 1–4 pm\nFor children and adults\n£12, children under 5 free"
+		],
+		"questions": [
+			{
+				"id": "a1-match-texts-0007-1",
+				"stem": "You want to walk a long way on Sunday 14 June.",
+				"answer": 2,
+				"explanation": {
+					"en": "The Peak District walk is “15 km – only for good walkers”. The canal walk is “Only 4 km”.",
+					"de": "Die Wanderung im Peak District ist 15 km lang („15 km – only for good walkers“). Der Weg am Kanal ist nur 4 km.",
+					"hr": "Šetnja u Peak Districtu duga je 15 km („15 km – only for good walkers“). Šetnja uz kanal ima samo 4 km."
+				}
+			},
+			{
+				"id": "a1-match-texts-0007-2",
+				"stem": "You want to spend two nights in Scotland.",
+				"answer": 5,
+				"explanation": {
+					"en": "The “Weekend in Edinburgh” has “Two nights in a hotel”.",
+					"de": "Das Wochenende in Edinburgh hat zwei Nächte im Hotel („Two nights in a hotel“).",
+					"hr": "Vikend u Edinburghu uključuje dvije noći u hotelu („Two nights in a hotel“)."
+				}
+			},
+			{
+				"id": "a1-match-texts-0007-3",
+				"stem": "You want to have lunch on a boat.",
+				"answer": 1,
+				"explanation": {
+					"en": "The boat trip on Lake Windermere has “lunch on the boat”.",
+					"de": "Bei der Bootsfahrt auf dem Lake Windermere gibt es Mittagessen auf dem Boot („lunch on the boat“).",
+					"hr": "Na izletu brodom po jezeru Windermere ima ručak na brodu („lunch on the boat“)."
+				}
+			},
+			{
+				"id": "a1-match-texts-0007-4",
+				"stem": "You want to visit York with your two children.",
+				"answer": 0,
+				"explanation": {
+					"en": "The “Day trip to York” is on Saturday 13 June, with prices for adults and children.",
+					"de": "Der Tagesausflug nach York („Day trip to York“) ist am Samstag, 13. Juni, und hat auch Preise für Kinder.",
+					"hr": "Jednodnevni izlet u York („Day trip to York“) je u subotu 13. lipnja i ima cijene i za djecu."
+				}
+			},
+			{
+				"id": "a1-match-texts-0007-5",
+				"stem": "Your grandmother can't walk far. She wants to go out with the family on Sunday 14 June.",
+				"answer": 3,
+				"explanation": {
+					"en": "The canal walk is on Sunday 14 June, “Only 4 km – good for families and older people”. The other walk is 15 km.",
+					"de": "Der Spaziergang am Kanal ist am 14. Juni, nur 4 km und gut für Familien und ältere Menschen („good for families and older people“).",
+					"hr": "Šetnja uz kanal je 14. lipnja, samo 4 km i dobra je za obitelji i starije osobe („good for families and older people“)."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-match-texts-0008",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Patel's Corner Shop\nBread, milk, newspapers and much more\nOpen every day, 6 am–11 pm\n45 Oak Road, Norwich",
+			"Green's Bakery\nFresh bread and cakes\nTuesday to Saturday, 7 am–4 pm\nBirthday cakes: please order two days before.",
+			"Second Chance – charity shop\nCheap clothes, old books and toys\nMonday to Saturday, 9.30 am–5 pm\nCome and see!",
+			"Kids' World\nClothes and shoes for babies and children up to 14\nMonday to Saturday, 9 am–6 pm\nSunday, 10 am–4 pm",
+			"Fresh Fish – Market Stall 12\nFish from the sea every morning\nWednesday, Friday and Saturday only, 8 am–2 pm\nNorwich Market",
+			"Big Shoe Shop\nShoes for men and women\nThis week all shoes are only £20!\nOpen every day, 9 am–8 pm\nRiverside Centre",
+			"Flower Corner\nFlowers for birthdays and weddings\nWe take them to the door – free in Norwich!\nMonday to Saturday, 8 am–5 pm"
+		],
+		"questions": [
+			{
+				"id": "a1-match-texts-0008-1",
+				"stem": "You need milk at ten o'clock at night.",
+				"answer": 0,
+				"explanation": {
+					"en": "Patel's Corner Shop has milk and is open until 11 pm every day.",
+					"de": "Patel's Corner Shop hat Milch und ist jeden Tag bis 23 Uhr offen („6 am–11 pm“).",
+					"hr": "Patel's Corner Shop ima mlijeko i otvoren je svaki dan do 23 sata („6 am–11 pm“)."
+				}
+			},
+			{
+				"id": "a1-match-texts-0008-2",
+				"stem": "You want a cake for your son's birthday party on Saturday.",
+				"answer": 1,
+				"explanation": {
+					"en": "Green's Bakery makes “Birthday cakes” and is open on Saturday.",
+					"de": "Green's Bakery macht Geburtstagskuchen („Birthday cakes“) und ist am Samstag offen.",
+					"hr": "Green's Bakery radi rođendanske torte („Birthday cakes“) i otvorena je subotom."
+				}
+			},
+			{
+				"id": "a1-match-texts-0008-3",
+				"stem": "You want to send flowers to your friend's house.",
+				"answer": 6,
+				"explanation": {
+					"en": "Flower Corner writes: “We take them to the door”.",
+					"de": "Flower Corner bringt die Blumen bis an die Tür („We take them to the door“).",
+					"hr": "Flower Corner dostavlja cvijeće do vrata („We take them to the door“)."
+				}
+			},
+			{
+				"id": "a1-match-texts-0008-4",
+				"stem": "Your daughter is six. You want to buy shoes for her on Sunday.",
+				"answer": 3,
+				"explanation": {
+					"en": "Kids' World has shoes for children and is open on Sunday. Big Shoe Shop has shoes only for men and women.",
+					"de": "Kids' World hat Kinderschuhe und ist am Sonntag offen. Big Shoe Shop hat nur Schuhe für Männer und Frauen.",
+					"hr": "Kids' World ima dječje cipele i radi nedjeljom. Big Shoe Shop ima samo cipele za muškarce i žene."
+				}
+			},
+			{
+				"id": "a1-match-texts-0008-5",
+				"stem": "You want to buy some cheap old books.",
+				"answer": 2,
+				"explanation": {
+					"en": "The charity shop sells “Cheap clothes, old books and toys”.",
+					"de": "Der Secondhandladen verkauft billige Kleidung, alte Bücher und Spielzeug („Cheap clothes, old books and toys“).",
+					"hr": "Dobrotvorna trgovina prodaje jeftinu odjeću, stare knjige i igračke („Cheap clothes, old books and toys“)."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-match-texts-0009",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Waiter or waitress wanted\nCafé Rio, Princes Street\nSaturday and Sunday, 9 am–3 pm\n£11 an hour\nYou must speak English and one other language.",
+			"Help in our shop\nMonday to Friday, 4–7 pm\nBook and card shop near the university\n£10.50 an hour\nEmail: jobs@pageturner.example.com",
+			"Food delivery by bike\nTake food to people's homes.\nYou need your own bike.\nWork when you want!\n£12 an hour\nwww.fastfood-bikes.example.com",
+			"English teacher for my son\nHe is 12 and needs help with his homework.\nTwo hours a week\n£20 an hour\nText Mr Zhang: 07700 900665",
+			"Kitchen helper – evenings\nHotel Lomond, Tuesday to Saturday, 6–11 pm\nWash plates and help the cooks.\n£11.50 an hour",
+			"Summer job at a children's camp\nJuly and August, Monday to Friday, 9 am–4 pm\nYou must be 18 or older.\n£400 a week",
+			"Can you walk my dogs?\nTwo friendly dogs, one hour every morning, 7–8 am\n£12 an hour\nCall Mrs Campbell: 07700 900218"
+		],
+		"questions": [
+			{
+				"id": "a1-match-texts-0009-1",
+				"stem": "You love animals, and you are free early in the morning.",
+				"answer": 6,
+				"explanation": {
+					"en": "Mrs Campbell needs someone to walk her dogs “every morning, 7–8 am”.",
+					"de": "Frau Campbell sucht jemanden für ihre Hunde („Can you walk my dogs?“), und zwar jeden Morgen von 7 bis 8 Uhr.",
+					"hr": "Gospođa Campbell traži nekoga tko će šetati njezine pse („Can you walk my dogs?“), svako jutro od 7 do 8 sati."
+				}
+			},
+			{
+				"id": "a1-match-texts-0009-2",
+				"stem": "You speak English and Polish. You can only work at the weekend.",
+				"answer": 0,
+				"explanation": {
+					"en": "Café Rio needs someone on “Saturday and Sunday” who speaks “English and one other language”.",
+					"de": "Das Café Rio sucht jemanden für Samstag und Sonntag, der Englisch und eine andere Sprache spricht („English and one other language“).",
+					"hr": "Café Rio traži nekoga za subotu i nedjelju tko govori engleski i još jedan jezik („English and one other language“)."
+				}
+			},
+			{
+				"id": "a1-match-texts-0009-3",
+				"stem": "You want to work with children in the summer holidays.",
+				"answer": 5,
+				"explanation": {
+					"en": "The “Summer job at a children's camp” is in July and August.",
+					"de": "Der Sommerjob im Kindercamp („Summer job at a children's camp“) ist im Juli und August.",
+					"hr": "Ljetni posao u dječjem kampu („Summer job at a children's camp“) je u srpnju i kolovozu."
+				}
+			},
+			{
+				"id": "a1-match-texts-0009-4",
+				"stem": "You want to work in a kitchen in the evening.",
+				"answer": 4,
+				"explanation": {
+					"en": "The “Kitchen helper – evenings” works from 6 to 11 pm at Hotel Lomond.",
+					"de": "Die Küchenhilfe („Kitchen helper – evenings“) arbeitet im Hotel Lomond von 18 bis 23 Uhr.",
+					"hr": "Pomoćnik u kuhinji („Kitchen helper – evenings“) radi u hotelu Lomond od 18 do 23 sata."
+				}
+			},
+			{
+				"id": "a1-match-texts-0009-5",
+				"stem": "You like books. You want to work after your classes from Monday to Friday.",
+				"answer": 1,
+				"explanation": {
+					"en": "The book and card shop near the university needs help “Monday to Friday, 4–7 pm”.",
+					"de": "Der Buch- und Kartenladen an der Universität sucht Hilfe von Montag bis Freitag, 16–19 Uhr („Monday to Friday, 4–7 pm“).",
+					"hr": "Trgovina knjiga i čestitki kod sveučilišta traži pomoć od ponedjeljka do petka, 16–19 sati („Monday to Friday, 4–7 pm“)."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-match-texts-0010",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Football: Bristol Girls v Bath Girls\nSunday 19 July, 3 pm\nCity Sports Ground\nTickets £4, children £2\nCome and watch!",
+			"Late film: “Night in Paris”\nFriday 17 July, 9.30 pm\nAdults only – you must be 18 or older.\nTickets £9\nWatershed Cinema",
+			"Food festival\nFood from 30 countries!\nSaturday 25 July and Sunday 26 July, 11 am–6 pm\nHarbourside\n£5, children free",
+			"Summer music in the park\nSaturday 18 July, 2–8 pm\nFive bands, food and drink\nIt's free for everyone!\nCastle Park",
+			"Children's film morning: “The Little Train”\nSunday 19 July, 10.30 am\nFor ages 3 to 7\nTickets £3\nWatershed Cinema",
+			"Theatre for families\n“The Big Red Bus” – a funny play\nSaturday 25 July, 2 pm and 5 pm\nTickets £10, children £6\nOld Vic",
+			"Dance evening\nLearn salsa and dance all night!\nFriday 24 July, 8 pm–midnight\nThe Old Hall\n£8 – you don't need a partner."
+		],
+		"questions": [
+			{
+				"id": "a1-match-texts-0010-1",
+				"stem": "You want to listen to music outside, but you haven't got much money.",
+				"answer": 3,
+				"explanation": {
+					"en": "“Summer music in the park” is in Castle Park and “It's free for everyone!”.",
+					"de": "„Summer music in the park“ ist draußen im Castle Park und kostet nichts („It's free for everyone!“).",
+					"hr": "„Summer music in the park“ je vani u parku Castle i besplatan je („It's free for everyone!“)."
+				}
+			},
+			{
+				"id": "a1-match-texts-0010-2",
+				"stem": "Your daughter is five. She wants to see a film.",
+				"answer": 4,
+				"explanation": {
+					"en": "The children's film is “For ages 3 to 7”. The late film is for adults only.",
+					"de": "Der Kinderfilm ist für Kinder von 3 bis 7 Jahren („For ages 3 to 7“). Der späte Film ist nur für Erwachsene.",
+					"hr": "Dječji film je za djecu od 3 do 7 godina („For ages 3 to 7“). Kasni film je samo za odrasle."
+				}
+			},
+			{
+				"id": "a1-match-texts-0010-3",
+				"stem": "You want to try food from other countries.",
+				"answer": 2,
+				"explanation": {
+					"en": "The food festival has “Food from 30 countries!”.",
+					"de": "Das Food-Festival hat Essen aus 30 Ländern („Food from 30 countries!“).",
+					"hr": "Festival hrane ima hranu iz 30 zemalja („Food from 30 countries!“)."
+				}
+			},
+			{
+				"id": "a1-match-texts-0010-4",
+				"stem": "You want to learn to dance, but you don't have a partner.",
+				"answer": 6,
+				"explanation": {
+					"en": "At the dance evening you learn salsa, and “you don't need a partner”.",
+					"de": "Beim Tanzabend lernt man Salsa, und man braucht keinen Partner („you don't need a partner“).",
+					"hr": "Na plesnoj večeri uči se salsa i ne treba partner („you don't need a partner“)."
+				}
+			},
+			{
+				"id": "a1-match-texts-0010-5",
+				"stem": "You want to watch a sport on Sunday afternoon.",
+				"answer": 0,
+				"explanation": {
+					"en": "The football match is on “Sunday 19 July, 3 pm”.",
+					"de": "Das Fußballspiel ist am Sonntag, 19. Juli, um 15 Uhr („Sunday 19 July, 3 pm“).",
+					"hr": "Nogometna utakmica je u nedjelju 19. srpnja u 15 sati („Sunday 19 July, 3 pm“)."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-match-texts-0011",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Little Stars Nursery\nFor children from 1 to 4 years old\nMonday to Friday, 7.30 am–6 pm\nHot lunch every day\nPhone 01865 496 120",
+			"Babysitter – evenings and weekends\nI'm Joanna, 24, and I'm a nurse.\nI love children and I can come to your home.\n£12 an hour\n07700 900432",
+			"Childminder in Headington\nI look after children aged 0 to 5 in my home.\nMonday to Wednesday only, 8 am–5 pm\nCall Fatima: 07700 900287",
+			"Holiday club\nFor ages 6 to 12\nIn the summer holidays, 9 am–4 pm\nSport, art and trips\n£25 a day\nOxford Sports Centre",
+			"Baby music group\nFor babies up to 18 months – and their mums and dads!\nWe sing songs together.\nThursday mornings, 10–11 am\nCommunity Centre, £3",
+			"After-school club\nFor children aged 5 to 11\nMonday to Friday, 3.15–6 pm\nGames, help with homework and a snack\nSt Peter's School",
+			"Saturday drama club\nFor children aged 8 to 14\nSaturday mornings, 10 am–12 pm\nActing, singing and lots of fun\n£6 a week"
+		],
+		"questions": [
+			{
+				"id": "a1-match-texts-0011-1",
+				"stem": "You and your partner want to go to the cinema on Friday evening. Your children are 3 and 6.",
+				"answer": 1,
+				"explanation": {
+					"en": "Joanna is a babysitter for “evenings and weekends” and can come to your home.",
+					"de": "Joanna ist Babysitterin für Abende und Wochenenden („evenings and weekends“) und kommt zu Ihnen nach Hause.",
+					"hr": "Joanna čuva djecu navečer i vikendom („evenings and weekends“) i može doći k vama kući."
+				}
+			},
+			{
+				"id": "a1-match-texts-0011-2",
+				"stem": "Your son is 9. School finishes at 3 pm, but you finish work at 5.30 pm.",
+				"answer": 5,
+				"explanation": {
+					"en": "The after-school club is for ages 5 to 11 and is open until 6 pm.",
+					"de": "Der Nachmittagsclub („After-school club“) ist für Kinder von 5 bis 11 Jahren und hat bis 18 Uhr offen.",
+					"hr": "Klub nakon nastave („After-school club“) je za djecu od 5 do 11 godina i radi do 18 sati."
+				}
+			},
+			{
+				"id": "a1-match-texts-0011-3",
+				"stem": "Your daughter is two. You work all week, from Monday to Friday.",
+				"answer": 0,
+				"explanation": {
+					"en": "Little Stars Nursery is for children from 1 to 4 and is open “Monday to Friday”. Fatima works “Monday to Wednesday only”.",
+					"de": "Little Stars ist für Kinder von 1 bis 4 Jahren und von Montag bis Freitag offen. Fatima arbeitet nur von Montag bis Mittwoch („Monday to Wednesday only“).",
+					"hr": "Vrtić Little Stars je za djecu od 1 do 4 godine i radi od ponedjeljka do petka. Fatima radi samo od ponedjeljka do srijede („Monday to Wednesday only“)."
+				}
+			},
+			{
+				"id": "a1-match-texts-0011-4",
+				"stem": "You want to sing songs with your baby. She is six months old.",
+				"answer": 4,
+				"explanation": {
+					"en": "The baby music group is for babies up to 18 months and their parents: “We sing songs together.”",
+					"de": "Die Musikgruppe ist für Babys bis 18 Monate und ihre Eltern: „We sing songs together.“",
+					"hr": "Glazbena grupa je za bebe do 18 mjeseci i njihove roditelje: „We sing songs together.“"
+				}
+			},
+			{
+				"id": "a1-match-texts-0011-5",
+				"stem": "Your children are 7 and 10. You need help with them in August.",
+				"answer": 3,
+				"explanation": {
+					"en": "The holiday club is for ages 6 to 12 “In the summer holidays”.",
+					"de": "Der Ferienclub ist für Kinder von 6 bis 12 Jahren in den Sommerferien („In the summer holidays“).",
+					"hr": "Klub za praznike je za djecu od 6 do 12 godina tijekom ljetnih praznika („In the summer holidays“)."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-match-texts-0012",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Quick Fix Phones\nIs your phone broken? We repair phones in one hour!\nFrom £40\nMonday to Saturday, 9 am–6 pm\nBull Street",
+			"Bike repairs\nWe repair all bikes – children's bikes too.\nTuesday to Saturday, 10 am–5 pm\nWe check your bike for free!\nCanal Side",
+			"Shoe repairs\nAre your shoes old? We can make them like new.\nMonday to Friday, 8 am–5.30 pm\nNew Street Station",
+			"Computer help at home\nIs your computer very slow? I can come to your house.\nEvenings and weekends\n£30 an hour\nCall Arjun: 07700 900541",
+			"Plumber – day and night\nWater on the floor? A problem in your bathroom or kitchen?\nWe come quickly, 24 hours a day.\nPhone 0121 496 0712",
+			"Clothes repairs\nWe make trousers and dresses shorter and put on new buttons.\nReady in two days\nMonday to Saturday\nCorporation Street",
+			"Car repairs\nWe repair cars and vans.\nMonday to Friday, 8 am–6 pm\nFree coffee while you wait!\nHagley Road Garage"
+		],
+		"questions": [
+			{
+				"id": "a1-match-texts-0012-1",
+				"stem": "You dropped your phone, and now it doesn't work.",
+				"answer": 0,
+				"explanation": {
+					"en": "Quick Fix Phones repairs broken phones “in one hour”.",
+					"de": "Quick Fix Phones repariert kaputte Handys in einer Stunde („in one hour“).",
+					"hr": "Quick Fix Phones popravlja pokvarene mobitele za sat vremena („in one hour“)."
+				}
+			},
+			{
+				"id": "a1-match-texts-0012-2",
+				"stem": "Your new trousers are too long.",
+				"answer": 5,
+				"explanation": {
+					"en": "The clothes repair shop makes “trousers and dresses shorter”.",
+					"de": "Die Änderungsschneiderei macht Hosen und Kleider kürzer („trousers and dresses shorter“).",
+					"hr": "Krojačka radionica skraćuje hlače i haljine („trousers and dresses shorter“)."
+				}
+			},
+			{
+				"id": "a1-match-texts-0012-3",
+				"stem": "It is two o'clock at night, and there is water on your kitchen floor.",
+				"answer": 4,
+				"explanation": {
+					"en": "The plumber comes “24 hours a day” when there is “Water on the floor”.",
+					"de": "Der Klempner kommt rund um die Uhr („24 hours a day“), wenn Wasser auf dem Boden ist.",
+					"hr": "Vodoinstalater dolazi 24 sata dnevno („24 hours a day“) kad je voda na podu."
+				}
+			},
+			{
+				"id": "a1-match-texts-0012-4",
+				"stem": "Your favourite shoes are old, and you want to wear them again.",
+				"answer": 2,
+				"explanation": {
+					"en": "The shoe repair shop says: “We can make them like new.”",
+					"de": "Die Schuhreparatur macht alte Schuhe wieder wie neu („We can make them like new.“).",
+					"hr": "Postolar stare cipele čini kao novima („We can make them like new.“)."
+				}
+			},
+			{
+				"id": "a1-match-texts-0012-5",
+				"stem": "Your computer is very slow. You want someone to help you at home.",
+				"answer": 3,
+				"explanation": {
+					"en": "Arjun gives “Computer help at home” and writes: “I can come to your house.”",
+					"de": "Arjun hilft mit dem Computer zu Hause („Computer help at home“): „I can come to your house.“",
+					"hr": "Arjun pomaže s računalom kod kuće („Computer help at home“): „I can come to your house.“"
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-match-texts-0013",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Toy Museum\nOld toys from 1850 to today\nTuesday to Sunday, 10 am–5 pm\nAdults £8, children £4\nCafé on the first floor",
+			"Discovery Centre for kids\nTouch, play and learn!\nFor children aged 4 to 12\nOpen every day, 9 am–6 pm\nFree for everyone",
+			"Riverside Art Gallery\nPictures by young British artists\nOpen every day, 10 am–6 pm\nOn Fridays we close at 9 pm.\nFree",
+			"Bus and Train Museum\nOld buses, trains and taxis – you can sit in them!\nOpen every day, 10 am–6 pm\nTickets £15, under 17s free",
+			"Fashion Museum\nDresses, coats and hats from the last 200 years\nWednesday to Sunday, 11 am–5 pm\n£10\nNo photos, please.",
+			"Garden Museum\nFlowers and plants from all over the world\nOpen every day, 9 am–5 pm\nWalk around our big garden.\n£7",
+			"Music Museum\nSee old pianos and guitars and listen to music from 1900 to today.\nMonday to Friday only, 10 am–4 pm\n£6"
+		],
+		"questions": [
+			{
+				"id": "a1-match-texts-0013-1",
+				"stem": "You want to look at pictures on Friday evening after work.",
+				"answer": 2,
+				"explanation": {
+					"en": "Riverside Art Gallery has pictures, and “On Fridays we close at 9 pm”.",
+					"de": "Die Riverside Art Gallery hat Bilder und ist freitags bis 21 Uhr offen („On Fridays we close at 9 pm“).",
+					"hr": "Riverside Art Gallery ima slike i petkom radi do 21 sat („On Fridays we close at 9 pm“)."
+				}
+			},
+			{
+				"id": "a1-match-texts-0013-2",
+				"stem": "Your son loves old trains.",
+				"answer": 3,
+				"explanation": {
+					"en": "The Bus and Train Museum has “Old buses, trains and taxis”.",
+					"de": "Das Bus and Train Museum hat alte Busse, Züge und Taxis („Old buses, trains and taxis“).",
+					"hr": "Bus and Train Museum ima stare autobuse, vlakove i taksije („Old buses, trains and taxis“)."
+				}
+			},
+			{
+				"id": "a1-match-texts-0013-3",
+				"stem": "You love old pianos. You can only go on a Monday.",
+				"answer": 6,
+				"explanation": {
+					"en": "The Music Museum has old pianos and is open “Monday to Friday”.",
+					"de": "Das Music Museum hat alte Klaviere und ist von Montag bis Freitag offen („Monday to Friday only“).",
+					"hr": "Music Museum ima stare klavire i radi od ponedjeljka do petka („Monday to Friday only“)."
+				}
+			},
+			{
+				"id": "a1-match-texts-0013-4",
+				"stem": "Your children are 5 and 8. They want to play and learn, and you don't want to pay.",
+				"answer": 1,
+				"explanation": {
+					"en": "The Discovery Centre is for children aged 4 to 12, and it is “Free for everyone”.",
+					"de": "Das Discovery Centre ist für Kinder von 4 bis 12 Jahren und kostenlos („Free for everyone“).",
+					"hr": "Discovery Centre je za djecu od 4 do 12 godina i besplatan je („Free for everyone“)."
+				}
+			},
+			{
+				"id": "a1-match-texts-0013-5",
+				"stem": "You want to see old dresses and hats.",
+				"answer": 4,
+				"explanation": {
+					"en": "The Fashion Museum has “Dresses, coats and hats from the last 200 years”.",
+					"de": "Das Fashion Museum zeigt Kleider, Mäntel und Hüte aus 200 Jahren („Dresses, coats and hats“).",
+					"hr": "Fashion Museum pokazuje haljine, kapute i šešire iz posljednjih 200 godina („Dresses, coats and hats“)."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-match-texts-0014",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Seaview Hotel, Brighton\nYou can see the sea from all our rooms.\nBreakfast included\nSorry, no children under 12.\n£120 a night",
+			"Station Hotel, York\nOne minute from the train station\nSmall rooms, free wi-fi\nOpen 24 hours\n£75 a night, breakfast £10",
+			"Family Inn, Cornwall\nBig family rooms for four or five people\nSwimming pool and playground\n£150 a night",
+			"Oak Tree Bed and Breakfast, Keswick\nOnly three rooms – quiet and friendly\nDogs welcome!\n£80 a night with breakfast",
+			"City Hostel, Glasgow\nBeds in rooms for six people\nThere is a kitchen for guests.\nOnly £25 a night\nNear the bus station",
+			"Grand Park Hotel, London\nBig rooms, a restaurant and a gym\nNear Hyde Park\n£250 a night\nBreakfast £20",
+			"Farm Holiday House, Wales\nStay on a farm with cows and sheep.\nFor 2–6 people, with a kitchen\nThree nights or more\n£95 a night"
+		],
+		"questions": [
+			{
+				"id": "a1-match-texts-0014-1",
+				"stem": "You are going on holiday with your dog.",
+				"answer": 3,
+				"explanation": {
+					"en": "Oak Tree Bed and Breakfast says “Dogs welcome!”.",
+					"de": "Im Oak Tree Bed and Breakfast sind Hunde willkommen („Dogs welcome!“).",
+					"hr": "U Oak Tree Bed and Breakfastu psi su dobrodošli („Dogs welcome!“)."
+				}
+			},
+			{
+				"id": "a1-match-texts-0014-2",
+				"stem": "You have three children, and they love swimming.",
+				"answer": 2,
+				"explanation": {
+					"en": "Family Inn has “Big family rooms” and a “Swimming pool”. Seaview Hotel takes no children under 12.",
+					"de": "Das Family Inn hat große Familienzimmer und ein Schwimmbad („Swimming pool“). Das Seaview Hotel nimmt keine Kinder unter 12.",
+					"hr": "Family Inn ima velike obiteljske sobe i bazen („Swimming pool“). Seaview Hotel ne prima djecu mlađu od 12 godina."
+				}
+			},
+			{
+				"id": "a1-match-texts-0014-3",
+				"stem": "You are a student and you haven't got much money. You want to cook your own food.",
+				"answer": 4,
+				"explanation": {
+					"en": "City Hostel costs “Only £25 a night” and “There is a kitchen for guests”.",
+					"de": "Das City Hostel kostet nur 25 Pfund pro Nacht und hat eine Küche für Gäste („There is a kitchen for guests“).",
+					"hr": "City Hostel stoji samo 25 funti po noći i ima kuhinju za goste („There is a kitchen for guests“)."
+				}
+			},
+			{
+				"id": "a1-match-texts-0014-4",
+				"stem": "Your train gets to York very late in the evening.",
+				"answer": 1,
+				"explanation": {
+					"en": "The Station Hotel in York is “One minute from the train station” and “Open 24 hours”.",
+					"de": "Das Station Hotel in York ist eine Minute vom Bahnhof entfernt und rund um die Uhr offen („Open 24 hours“).",
+					"hr": "Station Hotel u Yorku je minutu od kolodvora i otvoren je 24 sata („Open 24 hours“)."
+				}
+			},
+			{
+				"id": "a1-match-texts-0014-5",
+				"stem": "You and your partner want to see the sea from your room.",
+				"answer": 0,
+				"explanation": {
+					"en": "At Seaview Hotel “You can see the sea from all our rooms.”",
+					"de": "Im Seaview Hotel haben alle Zimmer Meerblick („You can see the sea from all our rooms.“).",
+					"hr": "U hotelu Seaview iz svih se soba vidi more („You can see the sea from all our rooms.“)."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-match-texts-0015",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Library cards\nIt's free to join! Bring a letter with your name and address.\nYou can take home ten books for three weeks.",
+			"Story time for little ones\nStories and songs for children under 5\nEvery Tuesday, 10.30 am\nChildren's Room, ground floor",
+			"Computers\nUse our computers for free – one hour a day for every person.\nPrinting costs 10p a page.\nFirst floor",
+			"English conversation group\nPractise your English with friendly people.\nEvery Thursday, 6–7.30 pm\nMeeting Room 2\nIt's free – just come!",
+			"Homework club\nFor children aged 8 to 14\nMonday to Thursday, 3.30–5.30 pm\nOur teachers can help with maths and English.",
+			"Books in other languages\nWe have books in Polish, Chinese, Arabic, Irish and many more languages.\nSecond floor, next to the lift",
+			"Books at home\nYou can't come to the library? We bring books to your door every two weeks.\nFor older people and people who are ill.\nCall 028 9049 6123"
+		],
+		"questions": [
+			{
+				"id": "a1-match-texts-0015-1",
+				"stem": "You need a computer for an hour, but you haven't got one at home.",
+				"answer": 2,
+				"explanation": {
+					"en": "At the library you can “Use our computers for free – one hour a day”.",
+					"de": "In der Bibliothek kann man die Computer eine Stunde am Tag kostenlos benutzen („one hour a day“).",
+					"hr": "U knjižnici se računala mogu besplatno koristiti sat vremena dnevno („one hour a day“)."
+				}
+			},
+			{
+				"id": "a1-match-texts-0015-2",
+				"stem": "Your grandfather is 85 and he can't leave his house. He loves reading.",
+				"answer": 6,
+				"explanation": {
+					"en": "“Books at home”: “We bring books to your door” for older people.",
+					"de": "„Books at home“: Die Bibliothek bringt älteren Menschen Bücher bis an die Tür („We bring books to your door“).",
+					"hr": "„Books at home“: knjižnica starijim osobama donosi knjige do vrata („We bring books to your door“)."
+				}
+			},
+			{
+				"id": "a1-match-texts-0015-3",
+				"stem": "You want to read books in Polish.",
+				"answer": 5,
+				"explanation": {
+					"en": "The library has “books in Polish, Chinese, Arabic, Irish and many more languages”.",
+					"de": "Die Bibliothek hat Bücher auf Polnisch und in vielen anderen Sprachen („books in Polish …“).",
+					"hr": "Knjižnica ima knjige na poljskom i na mnogim drugim jezicima („books in Polish …“)."
+				}
+			},
+			{
+				"id": "a1-match-texts-0015-4",
+				"stem": "You are new in Belfast. You want to speak English with other people.",
+				"answer": 3,
+				"explanation": {
+					"en": "In the “English conversation group” you can “Practise your English with friendly people”.",
+					"de": "In der „English conversation group“ übt man Englisch mit netten Leuten („Practise your English with friendly people“).",
+					"hr": "U „English conversation group“ vježba se engleski s ljubaznim ljudima („Practise your English with friendly people“)."
+				}
+			},
+			{
+				"id": "a1-match-texts-0015-5",
+				"stem": "Your son is three. He loves listening to stories.",
+				"answer": 1,
+				"explanation": {
+					"en": "“Story time for little ones” has stories for “children under 5”. The homework club is for ages 8 to 14.",
+					"de": "„Story time for little ones“ hat Geschichten für Kinder unter 5 („children under 5“). Der Hausaufgabenclub ist für 8- bis 14-Jährige.",
+					"hr": "„Story time for little ones“ ima priče za djecu mlađu od 5 godina („children under 5“). Klub za zadaću je za djecu od 8 do 14 godina."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-match-texts-0016",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Help at the animal home\nWalk dogs, play with cats and clean.\nSaturday or Sunday mornings\nYou must be 16 or older.\nCall Siân: 07700 900315",
+			"Read with children\nHelp children aged 6 to 8 with their reading.\nOne hour a week, Monday to Friday, 2–3 pm\nGreenbank Primary School",
+			"Football teacher for children\nHelp us with our team of 10-year-olds.\nWednesday evenings, 6–7 pm\nYou must play football well!",
+			"Tea and coffee helpers\nMake drinks for older people at our Friday lunch club.\n12–2 pm\nHope Street Community Centre",
+			"Help in the park\nPlant trees and flowers with us!\nFirst Saturday of every month, 10 am–1 pm\nSefton Park – meet at the café.",
+			"Hospital shop\nHelp in our small shop: sell newspapers, drinks and sweets.\nMonday to Friday, 9 am–1 pm\nCity Hospital, ground floor",
+			"Phone a friend\nCall an older person once a week and talk for half an hour.\nYou can do it from home, at any time!"
+		],
+		"questions": [
+			{
+				"id": "a1-match-texts-0016-1",
+				"stem": "You love animals, and you are free at the weekend. You are 19.",
+				"answer": 0,
+				"explanation": {
+					"en": "The animal home needs help on “Saturday or Sunday mornings”, and you must be 16 or older.",
+					"de": "Das Tierheim sucht Hilfe am Samstag- oder Sonntagvormittag („Saturday or Sunday mornings“), ab 16 Jahren.",
+					"hr": "Sklonište za životinje traži pomoć subotom ili nedjeljom ujutro („Saturday or Sunday mornings“), od 16 godina."
+				}
+			},
+			{
+				"id": "a1-match-texts-0016-2",
+				"stem": "You want to help children with books in the afternoon.",
+				"answer": 1,
+				"explanation": {
+					"en": "In “Read with children” you help children aged 6 to 8 “with their reading”, from 2 to 3 pm.",
+					"de": "Bei „Read with children“ hilft man Kindern von 6 bis 8 Jahren beim Lesen, von 14 bis 15 Uhr.",
+					"hr": "Kod „Read with children“ pomaže se djeci od 6 do 8 godina s čitanjem, od 14 do 15 sati."
+				}
+			},
+			{
+				"id": "a1-match-texts-0016-3",
+				"stem": "You like working outside with plants.",
+				"answer": 4,
+				"explanation": {
+					"en": "“Help in the park”: “Plant trees and flowers with us!”",
+					"de": "„Help in the park“: Man pflanzt Bäume und Blumen („Plant trees and flowers with us!“).",
+					"hr": "„Help in the park“: sadi se drveće i cvijeće („Plant trees and flowers with us!“)."
+				}
+			},
+			{
+				"id": "a1-match-texts-0016-4",
+				"stem": "You can't often leave your house, but you want to help someone.",
+				"answer": 6,
+				"explanation": {
+					"en": "In “Phone a friend” you call an older person, and “You can do it from home”.",
+					"de": "Bei „Phone a friend“ ruft man einen älteren Menschen an, und das geht von zu Hause („You can do it from home“).",
+					"hr": "Kod „Phone a friend“ zove se starija osoba, a to se može raditi od kuće („You can do it from home“)."
+				}
+			},
+			{
+				"id": "a1-match-texts-0016-5",
+				"stem": "You want to help in a shop in the mornings.",
+				"answer": 5,
+				"explanation": {
+					"en": "The “Hospital shop” needs help “Monday to Friday, 9 am–1 pm”.",
+					"de": "Der Krankenhausladen („Hospital shop“) sucht Hilfe von Montag bis Freitag, 9–13 Uhr.",
+					"hr": "Bolnička trgovina („Hospital shop“) traži pomoć od ponedjeljka do petka, od 9 do 13 sati."
+				}
+			}
+		]
+	}
+]

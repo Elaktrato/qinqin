@@ -301,9 +301,9 @@
           },
           {
             "id": "a2-aspect-future-2",
-            "text": "Вечером я буду смотреть телевизор.",
-            "reading": "Ве́чером я бу́ду смотре́ть телеви́зор.",
-            "translation": "Heute Abend werde ich fernsehen.",
+            "text": "Вечером я буду смотреть фильм.",
+            "reading": "Ве́чером я бу́ду смотре́ть фильм.",
+            "translation": "Heute Abend werde ich einen Film sehen.",
             "focus": "смотреть",
             "distractors": [
               "посмотреть",
@@ -503,14 +503,14 @@
           },
           {
             "id": "a2-aspect-pairs-5",
-            "text": "Вчера я купил новый телефон.",
-            "reading": "Вчера́ я купи́л но́вый телефо́н.",
-            "translation": "Gestern habe ich ein neues Handy gekauft.",
-            "focus": "купил",
+            "text": "Я хочу купить новый телефон.",
+            "reading": "Я хочу́ купи́ть но́вый телефо́н.",
+            "translation": "Ich möchte ein neues Handy kaufen.",
+            "focus": "купить",
             "distractors": [
-              "купить",
               "куплю",
-              "покупаю"
+              "покупаю",
+              "купил"
             ],
             "noOrder": true,
             "contrast": false,
@@ -711,13 +711,13 @@
         "examples": [
           {
             "id": "a2-idti-hodit-1",
-            "text": "Ты где? — Я иду домой.",
-            "reading": "Ты где? — Я иду́ домо́й.",
-            "translation": "Wo bist du? – Ich bin auf dem Weg nach Hause.",
+            "text": "Не могу говорить, я иду на работу.",
+            "reading": "Не могу́ говори́ть, я иду́ на рабо́ту.",
+            "translation": "Ich kann gerade nicht reden, ich bin auf dem Weg zur Arbeit.",
             "focus": "иду",
             "distractors": [
               "хожу",
-              "идёшь",
+              "идёт",
               "идти"
             ],
             "noOrder": true,
@@ -2098,11 +2098,11 @@
             "text": "Я работаю с девяти до пяти.",
             "reading": "Я рабо́таю с девяти́ до пяти́.",
             "translation": "Ich arbeite von neun bis fünf.",
-            "focus": "девяти до пяти",
+            "focus": "девяти",
             "distractors": [
-              "девять до пять",
-              "девятью до пятью",
-              "девятом до пятом"
+              "девять",
+              "девятью",
+              "девятом"
             ],
             "noOrder": true,
             "contrast": false,

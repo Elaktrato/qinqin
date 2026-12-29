@@ -146,7 +146,7 @@
 	"app.setup.modes.customise": "Odaberi pojedinačno",
 	"app.setup.modes.goal.listening": "Slušaj i govori",
 	"app.setup.modes.goal.listeningSub": "Kartice po sluhu i naglas, vježbe tonova i tonskog naglaska, diktat, razgovor s AI sugovornikom",
-	"app.setup.modes.goal.reading": "Čitaj prave tekstove",
+	"app.setup.modes.goal.reading": "Čitanje i gramatika",
 	"app.setup.modes.goal.readingSub": "Čitač i feedovi vijesti, gramatika, rečenice s prazninom, prijevod, konjugacija",
 	"app.setup.modes.goal.words": "Uči riječi",
 	"app.setup.modes.goal.wordsSub": "Tvoji špilovi s obrnutim karticama, lekcije redom, klasifikatori",

@@ -110,3 +110,11 @@ an explanation page (start units have no reading texts).
 - **Stroke order** (#572): the strokes page says that Taiwan's order differs for a few characters (必) and that the
   app shows the mainland's. Showing Taiwan's order needs stroke data with an open licence, which the project does not
   have.
+
+## Second teacher review (2026-12-29)
+
+A fresh round of agents acting as native-speaker teachers (one per file, not the earlier reviewers) read every item
+again, as part of a second review of all Chinese, Japanese and Korean content. They fixed only clear errors (wrong
+answers that were also right, false "always/never" claims, wrong readings or translations, wrong facts) and left
+matters of taste and larger changes as suggestions for the owner: 4 fixes applied, 8 suggestions not applied.
+Every change and suggestion is listed in [`zh/course-zh-course.md`](../../../docs/superpowers/reviews/2026-12-29-cjk-second-review/zh/course-zh-course.md). Still not reviewed by a person.

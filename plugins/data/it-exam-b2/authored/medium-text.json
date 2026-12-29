@@ -1,0 +1,1122 @@
+[
+	{
+		"id": "b2-medium-text-0001",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Gruppo Astrofili Orione – Saluzzo\nNotizie per i soci, ottobre 2026\n\nCare socie e cari soci,\nl'estate ci ha regalato cieli limpidi e serate affollate: alle quattro osservazioni pubbliche di luglio e agosto sono venute più di seicento persone, quasi il doppio rispetto all'anno scorso. Un successo del genere non sarebbe stato possibile senza i volontari che hanno accolto il pubblico e spiegato le costellazioni anche ai più piccoli. Grazie di cuore!\n\nIl nuovo telescopio\nCome sapete, a maggio l'assemblea aveva deciso di sostituire il vecchio telescopio della cupola, che aveva ormai più di trent'anni. Il nuovo strumento è stato consegnato a settembre e verrà montato entro la fine del mese. Per usarlo, però, bisognerà seguire un breve corso: due incontri serali, martedì 10 e martedì 17 novembre, tenuti da Costanza Giraudo. Chi non avrà partecipato al corso potrà comunque assistere alle osservazioni, ma non potrà manovrare lo strumento da solo.\n\nLe quote\nDal 1° gennaio la quota annuale passerà da 40 a 45 euro. Sappiamo che nessuno ama gli aumenti, ma le spese per l'elettricità della sede sono cresciute molto e non vogliamo rinunciare alle serate gratuite per le scuole. Gli studenti sotto i 25 anni continueranno a pagare 20 euro.\n\nCercasi idee\nIl consiglio direttivo vorrebbe organizzare in primavera una gita a un osservatorio professionale. Abbiamo già ricevuto due proposte, ma prima di decidere ci piacerebbe sapere che cosa ne pensate. Scriveteci entro il 30 novembre: la meta verrà scelta durante la cena sociale di dicembre.\n\nCieli sereni a tutti!\nErmanno Bersani, presidente"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-medium-text-0001-1",
+				"stem": "Che cosa è successo durante l'estate?",
+				"choices": [
+					"I volontari hanno organizzato quattro serate solo per i bambini.",
+					"Le serate pubbliche hanno avuto molti più visitatori del solito.",
+					"Il gruppo ha avuto quasi il doppio dei soci dell'anno scorso."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The text says more than six hundred people came, “almost double” last year's number (“quasi il doppio rispetto all'anno scorso”); they were visitors, not new members.",
+					"de": "Laut Text kamen über sechshundert Personen, „fast doppelt so viele“ wie im Vorjahr („quasi il doppio rispetto all'anno scorso“); es waren Besucher, keine neuen Mitglieder."
+				}
+			},
+			{
+				"id": "b2-medium-text-0001-2",
+				"stem": "Chi non avrà seguito il corso sul nuovo telescopio…",
+				"choices": [
+					"non potrà più partecipare alle osservazioni nella cupola.",
+					"dovrà pagare una quota in più per usare lo strumento.",
+					"potrà guardare il cielo, ma non usare lo strumento da solo."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Without the course you can still attend (“potrà comunque assistere”) but may not operate the telescope alone.",
+					"de": "Ohne Kurs darf man weiterhin dabei sein („potrà comunque assistere“), das Teleskop aber nicht allein bedienen."
+				}
+			},
+			{
+				"id": "b2-medium-text-0001-3",
+				"stem": "Perché aumenta la quota annuale?",
+				"choices": [
+					"Perché costa di più l'energia elettrica della sede.",
+					"Perché il nuovo telescopio è costato più del previsto.",
+					"Perché il gruppo vuole offrire più serate gratuite."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The reason given is that “le spese per l'elettricità della sede sono cresciute”; the free school evenings are only kept, not increased.",
+					"de": "Als Grund wird genannt, dass „le spese per l'elettricità della sede sono cresciute“; die kostenlosen Schulabende werden nur beibehalten, nicht vermehrt."
+				}
+			},
+			{
+				"id": "b2-medium-text-0001-4",
+				"stem": "Che cosa chiede il presidente ai soci?",
+				"choices": [
+					"Di votare la meta della gita durante la cena di novembre.",
+					"Di dire che cosa pensano della gita prima della scelta.",
+					"Di prenotare entro novembre un posto per la cena sociale."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "There are already two proposals and the board wants to know “che cosa ne pensate” by 30 November; the choice is made at the December dinner.",
+					"de": "Es gibt schon zwei Vorschläge, und der Vorstand möchte bis 30. November wissen, „che cosa ne pensate“; entschieden wird beim Abendessen im Dezember."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-medium-text-0002",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Liceo «Valle Cervo» – Biella\nBiella, 14 gennaio 2026\n\nOggetto: stage estivi per le classi terze\n\nGentili genitori,\ncome ogni anno, gli studenti delle classi terze svolgeranno un periodo di formazione presso aziende, enti e associazioni del territorio. Quest'anno, però, ci sono alcune novità che vorremmo spiegarvi.\n\nFinora gli stage si svolgevano a febbraio, durante le lezioni. Molti di voi ci avevano fatto notare che i ragazzi perdevano due settimane di scuola proprio prima delle verifiche più importanti. Per questo il collegio dei docenti ha deciso che gli stage si faranno dal 15 al 26 giugno, cioè subito dopo la fine delle lezioni.\n\nGli studenti potranno scegliere tra tre settori: servizi sociali (asili, centri per anziani), turismo e cultura (musei, uffici turistici) e comunicazione (giornali locali, radio). Chi desidera fare lo stage in un ente che non è nella nostra lista può proporlo, purché l'ente si trovi in provincia di Biella e accetti di firmare la convenzione con la scuola entro il 31 marzo.\n\nLe preferenze andranno indicate sul registro elettronico entro venerdì 6 febbraio. Le assegnazioni saranno comunicate a fine marzo; terremo conto, quando possibile, della distanza da casa, perché gli spostamenti sono a carico delle famiglie. Gli studenti che abitano in valle e non hanno mezzi pubblici comodi possono segnalarlo alla professoressa Ombretta Botta, che cercherà una soluzione insieme a voi.\n\nAl termine dello stage ogni studente dovrà scrivere una breve relazione, che sarà discussa in classe a settembre e contribuirà al voto di educazione civica.\n\nRestiamo a disposizione per qualsiasi domanda.\nCordiali saluti\n\nLa dirigente scolastica\nprof.ssa Clelia Rosazza"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-medium-text-0002-1",
+				"stem": "Perché gli stage sono stati spostati a giugno?",
+				"choices": [
+					"Perché a febbraio le aziende del territorio hanno troppo lavoro.",
+					"Perché il collegio dei docenti voleva stage di due settimane.",
+					"Perché i ragazzi perdevano lezioni prima di verifiche importanti."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Parents had pointed out that students missed two weeks of school “proprio prima delle verifiche più importanti”; the internships already lasted two weeks before.",
+					"de": "Eltern hatten bemängelt, dass die Schüler zwei Wochen Unterricht „proprio prima delle verifiche più importanti“ verpassten; zwei Wochen dauerten die Praktika schon vorher."
+				}
+			},
+			{
+				"id": "b2-medium-text-0002-2",
+				"stem": "Uno studente può fare lo stage in un ente che non è nella lista se…",
+				"choices": [
+					"lo indica sul registro elettronico entro venerdì 6 febbraio.",
+					"l'ente è in provincia e firma l'accordo entro fine marzo.",
+					"l'ente lavora nel turismo oppure nei servizi sociali."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Such a place is allowed “purché l'ente si trovi in provincia di Biella e accetti di firmare la convenzione” by 31 March; the 6 February deadline is for the preferences.",
+					"de": "Das ist möglich, „purché l'ente si trovi in provincia di Biella e accetti di firmare la convenzione“ bis zum 31. März; die Frist 6. Februar gilt für die Wünsche."
+				}
+			},
+			{
+				"id": "b2-medium-text-0002-3",
+				"stem": "Che cosa dice la lettera sugli spostamenti?",
+				"choices": [
+					"Gli studenti devono fare lo stage vicino alla scuola.",
+					"Il viaggio fino al luogo dello stage è pagato dalle famiglie.",
+					"La scuola organizza un pulmino per chi abita in valle."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The letter says “gli spostamenti sono a carico delle famiglie”; for students in the valley a teacher will look for a solution, but no bus is promised.",
+					"de": "Im Brief steht „gli spostamenti sono a carico delle famiglie“; für Schüler aus dem Tal sucht eine Lehrerin eine Lösung, ein Bus wird nicht versprochen."
+				}
+			},
+			{
+				"id": "b2-medium-text-0002-4",
+				"stem": "La relazione finale…",
+				"choices": [
+					"sarà letta dalle aziende alla fine di giugno.",
+					"dovrà essere consegnata ai professori entro il 31 marzo.",
+					"verrà discussa a settembre e conterà per un voto."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The report “sarà discussa in classe a settembre e contribuirà al voto di educazione civica”.",
+					"de": "Der Bericht „sarà discussa in classe a settembre e contribuirà al voto di educazione civica“, wird also im September besprochen und zählt für eine Note."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-medium-text-0003",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Studio Ghiringhelli – Amministrazione condomini, Varese\nVarese, 21 settembre 2026\n\nAi condòmini di via dei Mille 19\n\nGentili condòmini,\ncome forse ricorderete, durante l'assemblea di aprile alcuni di voi avevano chiesto di valutare l'installazione di pannelli solari sul tetto. Nel frattempo abbiamo fatto controllare il tetto da un tecnico e abbiamo ricevuto tre preventivi, che troverete allegati a questa lettera.\n\nSecondo il tecnico, il tetto è adatto, ma la parte sopra la scala B dovrebbe prima essere riparata, perché in alcuni punti l'acqua entra quando piove forte. Questo lavoro andrebbe fatto in ogni caso, anche se l'impianto non venisse approvato, e costerebbe circa 9.000 euro in totale.\n\nI pannelli produrrebbero l'energia per le parti comuni: l'ascensore, le luci delle scale e la pompa del giardino. In base ai consumi degli ultimi due anni, il condominio risparmierebbe circa 2.000 euro all'anno. Il preventivo più basso è di 24.000 euro; una parte della spesa potrebbe essere recuperata con le detrazioni fiscali, ma solo se i lavori iniziassero entro la primavera prossima.\n\nPer decidere è stata convocata un'assemblea straordinaria per giovedì 15 ottobre alle 20.30, nella sala riunioni del centro civico di via Como. Ricordo che, perché la decisione sia valida, deve essere presente almeno la metà dei proprietari. Chi non potesse venire può delegare un vicino, compilando il modulo allegato.\n\nIl tecnico, l'ingegner Anselmo Lamberti, sarà presente all'assemblea e risponderà alle vostre domande. Se volete vedere il tetto prima della riunione, potete farlo sabato 10 ottobre dalle 10 alle 12, accompagnati dal portiere.\n\nCordiali saluti\nGianluigi Ghiringhelli"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-medium-text-0003-1",
+				"stem": "Che cosa dice la lettera sulla riparazione sopra la scala B?",
+				"choices": [
+					"Serve soltanto se i pannelli vengono approvati.",
+					"Va fatta anche se i condòmini rifiutano i pannelli.",
+					"È compresa nel preventivo più basso dei tre."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The repair “andrebbe fatto in ogni caso, anche se l'impianto non venisse approvato”, so it is needed either way.",
+					"de": "Die Reparatur „andrebbe fatto in ogni caso, anche se l'impianto non venisse approvato“, ist also auf jeden Fall nötig."
+				}
+			},
+			{
+				"id": "b2-medium-text-0003-2",
+				"stem": "A che cosa servirebbe l'energia dei pannelli?",
+				"choices": [
+					"Agli impianti che servono a tutti gli abitanti del palazzo.",
+					"A ridurre le bollette di ogni singolo appartamento.",
+					"A riscaldare l'acqua delle docce di tutto il palazzo."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The panels would power “le parti comuni: l'ascensore, le luci delle scale e la pompa del giardino”, not the private flats.",
+					"de": "Die Anlage würde „le parti comuni“ versorgen: Aufzug, Treppenlicht und Gartenpumpe, nicht die einzelnen Wohnungen."
+				}
+			},
+			{
+				"id": "b2-medium-text-0003-3",
+				"stem": "Il condominio potrebbe recuperare una parte della spesa…",
+				"choices": [
+					"se i lavori cominciassero entro la prossima primavera.",
+					"se risparmiasse 2.000 euro già nel primo anno.",
+					"se scegliesse il preventivo più basso fra i tre ricevuti."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Tax deductions are possible “solo se i lavori iniziassero entro la primavera prossima”.",
+					"de": "Steuerabzüge gibt es „solo se i lavori iniziassero entro la primavera prossima“, also nur bei Baubeginn bis zum nächsten Frühjahr."
+				}
+			},
+			{
+				"id": "b2-medium-text-0003-4",
+				"stem": "Chi non può partecipare all'assemblea…",
+				"choices": [
+					"può vedere il tetto sabato 10 ottobre con l'ingegnere.",
+					"deve avvisare l'amministratore entro il 15 ottobre.",
+					"può far votare un vicino al suo posto con un modulo."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Whoever cannot come “può delegare un vicino, compilando il modulo allegato”; on 10 October the roof visit is with the caretaker, not the engineer.",
+					"de": "Wer nicht kommen kann, „può delegare un vicino, compilando il modulo allegato“; die Dachbesichtigung am 10. Oktober findet mit dem Hausmeister statt, nicht mit dem Ingenieur."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-medium-text-0004",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Trasporti Padani Logistica – Piacenza\nNotizie interne, marzo 2026\n\nAndare al lavoro in un altro modo\n\nCare colleghe e cari colleghi,\nil questionario sugli spostamenti casa-lavoro che avete compilato a gennaio ha dato risultati chiari: otto dipendenti su dieci vengono in magazzino in macchina, quasi sempre da soli, e più della metà abita a meno di quindici chilometri. Molti di voi hanno anche scritto che cambierebbero volentieri abitudini, se ci fossero alternative comode. Abbiamo quindi preparato un piano in tre punti, che partirà lunedì 13 aprile.\n\nPrimo: l'azienda pagherà metà dell'abbonamento annuale all'autobus a chi lo richiederà entro il 31 marzo. Abbiamo inoltre chiesto all'azienda dei trasporti di aggiungere una fermata davanti al cancello nord; la risposta dovrebbe arrivare entro l'estate.\n\nSecondo: chi viene al lavoro in macchina con almeno un collega avrà un posto riservato nel parcheggio coperto, quello più vicino agli spogliatoi. Per trovare compagni di viaggio potete usare la bacheca della mensa, divisa per turni e per paese di partenza.\n\nTerzo: per chi sceglie la bicicletta installeremo una tettoia con trenta posti e delle docce nuove. Chi arriverà in bici almeno tre giorni alla settimana riceverà ogni mese un buono di 20 euro da spendere in mensa.\n\nSappiamo che chi lavora nel turno di notte ha esigenze diverse, perché a quell'ora gli autobus non passano. Per questo gruppo stiamo valutando una navetta dalla stazione: ne parleremo in una riunione apposita giovedì 26 marzo alle 22, prima dell'inizio del turno.\n\nPer domande potete rivolgervi a Graziana Bergonzi, dell'ufficio del personale.\n\nBuon lavoro a tutti!\nLa direzione"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-medium-text-0004-1",
+				"stem": "Dal questionario risulta che la maggior parte dei dipendenti…",
+				"choices": [
+					"non vuole rinunciare alla macchina per nessun motivo.",
+					"arriva in auto senza nessun altro a bordo.",
+					"abita a più di quindici chilometri dal magazzino."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Eight out of ten come by car, “quasi sempre da soli”; more than half live less than fifteen kilometres away, and many would change their habits.",
+					"de": "Acht von zehn kommen mit dem Auto, „quasi sempre da soli“; mehr als die Hälfte wohnt weniger als fünfzehn Kilometer entfernt, und viele würden umsteigen."
+				}
+			},
+			{
+				"id": "b2-medium-text-0004-2",
+				"stem": "Chi va al lavoro in macchina con un collega…",
+				"choices": [
+					"riceve un buono da spendere in mensa.",
+					"può parcheggiare in un posto coperto.",
+					"paga metà dell'abbonamento al parcheggio."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Car-sharers get “un posto riservato nel parcheggio coperto”; the canteen voucher is for cyclists.",
+					"de": "Fahrgemeinschaften bekommen „un posto riservato nel parcheggio coperto“; der Gutschein für die Kantine ist für Radfahrer."
+				}
+			},
+			{
+				"id": "b2-medium-text-0004-3",
+				"stem": "Il buono di 20 euro è per chi…",
+				"choices": [
+					"chiede l'abbonamento all'autobus entro il 31 marzo.",
+					"usa le docce nuove dopo il turno di notte.",
+					"va in bici al lavoro almeno tre giorni a settimana."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The voucher goes to whoever arrives “in bici almeno tre giorni alla settimana”.",
+					"de": "Den Gutschein bekommt, wer „in bici almeno tre giorni alla settimana“ kommt."
+				}
+			},
+			{
+				"id": "b2-medium-text-0004-4",
+				"stem": "Perché ci sarà una riunione per chi lavora di notte?",
+				"choices": [
+					"Perché la nuova fermata al cancello nord non è sicura.",
+					"Perché a quell'ora i mezzi pubblici non circolano.",
+					"Perché la navetta dalla stazione è già stata approvata."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Night-shift workers have different needs “perché a quell'ora gli autobus non passano”; the shuttle is still only being considered (“stiamo valutando”).",
+					"de": "Die Nachtschicht hat andere Bedürfnisse, „perché a quell'ora gli autobus non passano“; der Shuttle wird erst geprüft („stiamo valutando“)."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-medium-text-0005",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Comune di Bagnacavallo – Ufficio Mobilità\nNasce il Bicibus della scuola primaria «Aurelio Saffi»\n\nGentili famiglie,\nda lunedì 12 ottobre i bambini della scuola primaria «Aurelio Saffi» potranno andare a scuola in bicicletta tutti insieme, con il Bicibus. Funziona come uno scuolabus, ma su due ruote: un gruppo di bambini pedala lungo un percorso fisso, con fermate e orari precisi, accompagnato da due adulti volontari, uno in testa e uno in fondo alla fila.\n\nPer il momento le linee sono due. La linea Rossa parte alle 7.40 dai giardini della Rotonda, la linea Verde alle 7.45 dalla piazzetta della Pieve; tutte e due arrivano davanti alla scuola alle 8.05. Il servizio funziona dal lunedì al venerdì, solo all'andata, e non parte quando piove: in quel caso le famiglie riceveranno un messaggio entro le 7.\n\nPossono partecipare i bambini dalla terza alla quinta che sanno già andare in bicicletta senza aiuto. Prima di cominciare, ogni bambino dovrà fare una prova di guida nel cortile della scuola con i vigili urbani, sabato 3 ottobre dalle 9 alle 12. La bicicletta deve avere freni funzionanti, luci e campanello; il casco è obbligatorio, mentre il gilet giallo verrà regalato dal Comune.\n\nIl servizio è gratuito, ma bisogna iscriversi online entro mercoledì 30 settembre. I posti sono quindici per linea: se le domande saranno di più, avranno la precedenza i bambini che abitano più lontano dalla scuola.\n\nIl Bicibus esiste grazie ai volontari: genitori, nonni o altri adulti che accompagnano i bambini almeno un giorno alla settimana. Chi vuole diventare accompagnatore deve partecipare a un incontro di un'ora con la polizia locale, giovedì 1° ottobre alle 18, nella sala del consiglio comunale.\n\nPer informazioni: Ufficio Mobilità, tel. 0545 280 417, dal lunedì al venerdì dalle 9 alle 12."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-medium-text-0005-1",
+				"stem": "Chi accompagna i bambini lungo il percorso?",
+				"choices": [
+					"Un genitore per ogni bambino iscritto.",
+					"I vigili urbani, che fermano il traffico.",
+					"Due adulti volontari, davanti e dietro al gruppo."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The children ride “accompagnato da due adulti volontari, uno in testa e uno in fondo alla fila”. The traffic wardens only run the riding test.",
+					"de": "Die Kinder fahren „accompagnato da due adulti volontari, uno in testa e uno in fondo alla fila“. Die Verkehrspolizei nimmt nur die Fahrprobe ab."
+				}
+			},
+			{
+				"id": "b2-medium-text-0005-2",
+				"stem": "Che cosa succede nei giorni di pioggia?",
+				"choices": [
+					"Il Bicibus non parte e le famiglie vengono avvisate.",
+					"I bambini vanno a scuola con lo scuolabus.",
+					"Le due linee partono più tardi, alle 7.45."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The service “non parte quando piove”, and families get a message by 7. A school bus is not mentioned.",
+					"de": "Der Bicibus „non parte quando piove“, und die Familien bekommen bis 7 Uhr eine Nachricht. Ein Schulbus wird nicht erwähnt."
+				}
+			},
+			{
+				"id": "b2-medium-text-0005-3",
+				"stem": "Che cosa deve fare un bambino prima di usare il Bicibus?",
+				"choices": [
+					"Comprare il gilet giallo per farsi vedere.",
+					"Fare una prova di guida con i vigili urbani.",
+					"Partecipare a un incontro di un'ora con la polizia locale."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Each child “dovrà fare una prova di guida nel cortile della scuola con i vigili urbani”. The one-hour meeting is for the adult volunteers, and the vest is a gift.",
+					"de": "Jedes Kind „dovrà fare una prova di guida nel cortile della scuola con i vigili urbani“. Das einstündige Treffen ist für die erwachsenen Begleiter, die Weste wird geschenkt."
+				}
+			},
+			{
+				"id": "b2-medium-text-0005-4",
+				"stem": "Se le domande sono più dei posti, hanno la precedenza…",
+				"choices": [
+					"i bambini delle classi quinte.",
+					"chi si iscrive online per primo.",
+					"i bambini che abitano più lontano."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "If there are too many applications, “avranno la precedenza i bambini che abitano più lontano dalla scuola”.",
+					"de": "Bei zu vielen Anmeldungen „avranno la precedenza i bambini che abitano più lontano dalla scuola“."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-medium-text-0006",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Arezzo e dintorni – Volti della città\n\nUna voce in due lingue\n\nOgni sabato mattina, dalle nove alle dieci, migliaia di persone in provincia accendono la radio per ascoltare «Puente», il programma di Rocío Huamán. Rocío, 41 anni, è nata a Cusco ed è arrivata ad Arezzo nel 2009 per raggiungere la sorella, che ci lavorava già come infermiera. All'inizio faceva le pulizie in un albergo e la sera frequentava un corso di italiano.\n\n«Quel corso mi ha cambiato la vita», racconta. «L'insegnante ci faceva leggere il giornale ad alta voce e un giorno mi disse che avevo una voce da radio. Io risi, ma quella frase mi è rimasta in testa.» Qualche anno dopo una piccola radio locale cercava volontari per un programma sulle comunità straniere. Rocío si presentò quasi per scherzo e fu presa.\n\nOggi «Puente» va in onda in italiano e in spagnolo: Rocío intervista persone che si sono trasferite in Toscana e ogni settimana invita anche un ospite aretino. «Non volevo un programma solo per i latinoamericani», spiega. «Volevo che gli italiani scoprissero le nostre storie e che noi scoprissimo le loro.» Tra gli ospiti ci sono stati un costruttore di violini, una campionessa di scherma e perfino il cuoco di una mensa scolastica.\n\nIl programma è così seguito che da gennaio è diventato un lavoro vero: Rocío è stata assunta part-time dalla radio e ha lasciato l'albergo. Il successo, però, non l'ha cambiata. Il sabato, dopo la trasmissione, va ancora al mercato con la sorella e passa un'ora al centro interculturale, dove aiuta gli adulti appena arrivati a preparare il curriculum.\n\nIl suo sogno? «Fare una puntata dal vivo in piazza Grande, davanti al pubblico. Se qualcuno me l'avesse detto quindici anni fa, non ci avrei creduto.»"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-medium-text-0006-1",
+				"stem": "Perché Rocío si è trasferita ad Arezzo?",
+				"choices": [
+					"Per stare con la sorella, che viveva già lì.",
+					"Per lavorare come infermiera in città.",
+					"Per frequentare un corso serale di italiano."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "She came “per raggiungere la sorella”, who was already working there as a nurse; Rocío herself cleaned in a hotel.",
+					"de": "Sie kam, „per raggiungere la sorella“, die dort schon als Krankenschwester arbeitete; Rocío selbst putzte in einem Hotel."
+				}
+			},
+			{
+				"id": "b2-medium-text-0006-2",
+				"stem": "Che cosa le disse un giorno l'insegnante di italiano?",
+				"choices": [
+					"Che una radio locale cercava dei volontari.",
+					"Che doveva leggere il giornale ad alta voce ogni giorno.",
+					"Che la sua voce sarebbe stata adatta alla radio."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The teacher told her “che avevo una voce da radio”; she heard about the radio looking for volunteers years later.",
+					"de": "Die Lehrerin sagte ihr, „che avevo una voce da radio“; von der Radiostation, die Freiwillige suchte, erfuhr sie erst Jahre später."
+				}
+			},
+			{
+				"id": "b2-medium-text-0006-3",
+				"stem": "Perché nel programma c'è sempre anche un ospite di Arezzo?",
+				"choices": [
+					"Perché Rocío vuole che le comunità si conoscano a vicenda.",
+					"Perché la radio vuole soprattutto ascoltatori aretini.",
+					"Perché gli ospiti stranieri sono difficili da trovare."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "She wanted Italians to discover the immigrants' stories “e che noi scoprissimo le loro”: an exchange in both directions.",
+					"de": "Sie wollte, dass die Italiener die Geschichten der Zugewanderten kennenlernen „e che noi scoprissimo le loro“: ein Austausch in beide Richtungen."
+				}
+			},
+			{
+				"id": "b2-medium-text-0006-4",
+				"stem": "Che cosa è cambiato da gennaio?",
+				"choices": [
+					"Rocío è pagata dalla radio e non lavora più in albergo.",
+					"Rocío non va più al centro interculturale il sabato.",
+					"La trasmissione va in onda dal vivo in piazza Grande."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Since January she “è stata assunta part-time dalla radio e ha lasciato l'albergo”; the live show in the square is still only a dream.",
+					"de": "Seit Januar „è stata assunta part-time dalla radio e ha lasciato l'albergo“; die Live-Sendung auf dem Platz ist noch ein Traum."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-medium-text-0007",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Fano Settimanale – Gente di mare\n\nLa maestra del vento\n\nQuando Smaranda Stoica arrivò a Fano, a undici anni, non aveva mai visto il mare. Era cresciuta a Sibiu, in Transilvania, e quella prima estate passava ore in spiaggia a guardare le barche a vela che uscivano dal porto. Un pomeriggio un istruttore del circolo nautico le chiese se volesse provare. «Non sapevo nemmeno nuotare bene», ricorda ridendo. «Gli dissi di sì lo stesso.»\n\nOggi Smaranda ha trentaquattro anni e da otto insegna vela nel circolo dove aveva cominciato. In inverno lavora come contabile in uno studio del centro; da maggio a settembre, invece, passa i pomeriggi in acqua con i suoi allievi, che hanno dai sette ai settant'anni. «Gli adulti sono i più difficili», dice. «Hanno paura di sbagliare davanti agli altri. I bambini cadono in acqua, ridono e risalgono.»\n\nDue anni fa ha avuto un'idea di cui si è parlato lungo tutta la costa: corsi di vela per persone che non vedono o vedono poco. Insieme a un ingegnere del circolo ha montato sulla barca dei piccoli segnali sonori che indicano la direzione del vento. Il primo corso aveva quattro partecipanti; quest'estate ne ha avuti diciotto, alcuni arrivati apposta da Bologna e da Perugia.\n\nIl circolo vorrebbe che Smaranda lasciasse lo studio e lavorasse a tempo pieno in barca, ma lei per ora preferisce di no. «Se la vela diventasse il mio unico lavoro, forse smetterebbe di essere la mia passione», spiega. Il prossimo progetto? Una regata a settembre in cui ogni equipaggio sarà formato da un velista esperto e da un allievo del corso."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-medium-text-0007-1",
+				"stem": "Come cominciò Smaranda ad andare in barca?",
+				"choices": [
+					"Un istruttore la vide in spiaggia e le propose di provare.",
+					"Imparò prima a nuotare e poi chiese di entrare nel circolo.",
+					"I suoi genitori la iscrissero al circolo appena arrivata."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "While she was watching the boats, an instructor “le chiese se volesse provare”, and she said yes although she could hardly swim.",
+					"de": "Während sie den Booten zusah, „le chiese se volesse provare“ ein Lehrer des Vereins, und sie sagte zu, obwohl sie kaum schwimmen konnte."
+				}
+			},
+			{
+				"id": "b2-medium-text-0007-2",
+				"stem": "Secondo Smaranda, gli allievi adulti…",
+				"choices": [
+					"cadono in acqua più spesso dei bambini.",
+					"temono di fare brutta figura davanti al gruppo.",
+					"imparano molto più in fretta degli allievi più piccoli."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "She says adults “hanno paura di sbagliare davanti agli altri”; it is the children who fall in, laugh and climb back.",
+					"de": "Sie sagt, Erwachsene „hanno paura di sbagliare davanti agli altri“; ins Wasser fallen und lachen tun die Kinder."
+				}
+			},
+			{
+				"id": "b2-medium-text-0007-3",
+				"stem": "I segnali sonori montati sulla barca servono a…",
+				"choices": [
+					"parlare con gli istruttori rimasti a terra.",
+					"far capire da dove arriva il vento.",
+					"chiamare aiuto se un allievo cade in acqua."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The signals “indicano la direzione del vento” for sailors who cannot see it.",
+					"de": "Die Signale „indicano la direzione del vento“ für Segler, die ihn nicht sehen können."
+				}
+			},
+			{
+				"id": "b2-medium-text-0007-4",
+				"stem": "Perché Smaranda non vuole insegnare vela a tempo pieno?",
+				"choices": [
+					"Il circolo non può pagarle uno stipendio intero.",
+					"Pensa che, così, la vela non le piacerebbe più come ora.",
+					"In inverno il circolo non organizza corsi e lei resterebbe senza lavoro."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "She says that if sailing became her only job, “forse smetterebbe di essere la mia passione”; the club actually wants to hire her full-time.",
+					"de": "Sie sagt, wenn Segeln ihr einziger Beruf wäre, „forse smetterebbe di essere la mia passione“; der Verein möchte sie sogar ganz einstellen."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-medium-text-0008",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Il blog di Hanane – Parole in cammino\n\nIl mio primo mese da logopedista\n\nCiao a tutti! Molti di voi mi hanno scritto per sapere com'è andato l'inizio del nuovo lavoro, quindi eccomi qui. Dal 1° ottobre lavoro come logopedista in un centro di riabilitazione a Pistoia. Mi occupo soprattutto di bambini tra i tre e i dieci anni che hanno difficoltà a pronunciare alcuni suoni o a costruire le frasi.\n\nVi confesso che i primi giorni ero agitatissima. All'università avevo fatto due tirocini, ma un conto è osservare una collega, un altro è stare da sola in una stanza con un bambino che non ha nessuna voglia di parlare con te. La mia responsabile, la dottoressa Iolanda Pacini, mi ha dato un consiglio prezioso: «Prima giocate, poi lavorate.» Aveva ragione: con i giochi giusti anche i bambini più timidi si aprono.\n\nUna cosa che non mi aspettavo è quanto conti il rapporto con i genitori. Alla fine di ogni seduta spiego loro quali esercizi fare a casa, e se non li fanno, i progressi arrivano molto più lentamente. Dato che sono cresciuta parlando arabo e italiano, mi hanno affidato anche due famiglie arrivate da poco dal Marocco: con loro posso spiegare tutto nella loro lingua, e questo le tranquillizza molto.\n\nIl lato meno piacevole? Le pratiche. Ogni seduta va registrata al computer con mille dettagli, e all'inizio ci mettevo più tempo a scrivere che a lavorare. Adesso va meglio, anche grazie a un collega che mi ha mostrato qualche trucco del programma.\n\nIl contratto per ora è di sei mesi, ma se tutto andrà bene dovrebbe essere rinnovato. Nel frattempo mi sono iscritta a un corso del sabato sulla balbuzie, che è il tema che mi interessa di più.\n\nAlla prossima!\nHanane"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-medium-text-0008-1",
+				"stem": "Che cosa ha reso difficili i primi giorni?",
+				"choices": [
+					"Avere pazienti più grandi di quanto pensasse.",
+					"Non aver mai fatto pratica durante gli studi.",
+					"Lavorare da sola, senza una collega accanto."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "During her traineeships she only watched a colleague; now she is “da sola in una stanza” with a child. She did do two traineeships.",
+					"de": "In den Praktika hat sie nur einer Kollegin zugesehen; jetzt ist sie „da sola in una stanza“ mit einem Kind. Praktika hat sie also gemacht."
+				}
+			},
+			{
+				"id": "b2-medium-text-0008-2",
+				"stem": "Che cosa ha capito Hanane sul ruolo dei genitori?",
+				"choices": [
+					"Preferiscono restare nella stanza con il figlio durante tutta la seduta.",
+					"Se non fanno gli esercizi a casa, i figli migliorano più piano.",
+					"Vogliono che lei parli con loro soprattutto in arabo."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "If the parents do not do the exercises at home, “i progressi arrivano molto più lentamente”; Arabic is used only with two families.",
+					"de": "Wenn die Eltern zu Hause nicht üben, „i progressi arrivano molto più lentamente“; Arabisch spricht sie nur mit zwei Familien."
+				}
+			},
+			{
+				"id": "b2-medium-text-0008-3",
+				"stem": "Che cosa le pesava di più all'inizio?",
+				"choices": [
+					"I giochi che le aveva consigliato la responsabile.",
+					"Le spiegazioni da dare alle famiglie marocchine.",
+					"Il tempo per registrare i dati di ogni seduta."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Recording each session on the computer took her so long that “ci mettevo più tempo a scrivere che a lavorare”.",
+					"de": "Das Erfassen jeder Sitzung am Computer dauerte so lange, dass sie sagt: „ci mettevo più tempo a scrivere che a lavorare“."
+				}
+			},
+			{
+				"id": "b2-medium-text-0008-4",
+				"stem": "Quale frase sul futuro di Hanane è giusta?",
+				"choices": [
+					"Frequenta un corso sull'argomento che le interessa di più.",
+					"Dal mese prossimo lavorerà anche il sabato con adulti.",
+					"Il suo contratto è già stato rinnovato per sei mesi."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "She has enrolled in a Saturday course on stuttering, “il tema che mi interessa di più”; the contract may be renewed, but that has not happened yet.",
+					"de": "Sie hat sich für einen Samstagskurs über Stottern angemeldet, „il tema che mi interessa di più“; der Vertrag soll erst noch verlängert werden."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-medium-text-0009",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Il blog di Gentian – Fuori porta\n\nTre giorni in canoa tra gli stagni di Oristano\n\nCiao a tutti! A metà maggio io e la mia compagna Dorina abbiamo finalmente fatto il viaggio di cui parlavamo da anni: tre giorni in canoa tra gli stagni e i canali intorno a Oristano, partendo da Cabras. Nessuno di noi due era esperto, quindi ci siamo affidati a un'associazione locale che noleggia le canoe e organizza le uscite con una guida.\n\nIl primo giorno è stato il più faticoso. La guida, un signore del posto di nome Oreste, ci aveva avvertiti che il vento del pomeriggio avrebbe reso tutto più difficile, e infatti negli ultimi chilometri remavamo senza quasi avanzare. Dorina, che in palestra è molto più allenata di me, ha preso il comando e mi ha salvato l'orgoglio.\n\nIl secondo giorno, invece, è stato magico. Siamo partiti all'alba, quando l'acqua era completamente ferma, e abbiamo visto da vicino centinaia di fenicotteri. Oreste ci ha spiegato che fino a trent'anni fa qui non se ne vedeva nessuno, mentre oggi alcuni restano anche d'inverno. Ci ha chiesto di non alzare la voce e di non avvicinarci a meno di cinquanta metri, perché a maggio molti uccelli stanno covando.\n\nPer dormire abbiamo scelto due agriturismi lungo il percorso. Il primo era semplice ma pulitissimo; nel secondo la proprietaria ci ha fatto assaggiare la bottarga di muggine, il prodotto tipico della zona, che io non avrei mai ordinato da solo e che invece mi è piaciuta moltissimo.\n\nQualche consiglio pratico: portate una crema contro le zanzare, perché la sera sono tantissime, e un sacchetto impermeabile per il telefono. Il pacchetto con guida, canoa e due notti ci è costato 230 euro a testa, cena esclusa. Lo rifarei domani, magari in autunno, quando, ci dicono, i colori sono ancora più belli."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-medium-text-0009-1",
+				"stem": "Perché Gentian e Dorina si sono rivolti a un'associazione?",
+				"choices": [
+					"Perché a Cabras non si possono noleggiare canoe da soli.",
+					"Perché volevano fare il viaggio insieme ad altri gruppi.",
+					"Perché nessuno dei due aveva molta esperienza in canoa."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "They write “nessuno di noi due era esperto”, so they relied on an association with a guide.",
+					"de": "Sie schreiben „nessuno di noi due era esperto“ und haben sich deshalb einem Verein mit Führer anvertraut."
+				}
+			},
+			{
+				"id": "b2-medium-text-0009-2",
+				"stem": "Che cosa è successo il primo giorno?",
+				"choices": [
+					"Dorina si è stancata molto prima di Gentian.",
+					"Il vento ha reso molto pesante la parte finale.",
+					"La guida ha sbagliato strada negli ultimi chilometri."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "As the guide had warned, the afternoon wind made the last kilometres hard: “remavamo senza quasi avanzare”. Dorina, the fitter one, took the lead.",
+					"de": "Wie der Führer gewarnt hatte, machte der Nachmittagswind die letzten Kilometer schwer: „remavamo senza quasi avanzare“. Dorina, die Fittere, übernahm die Führung."
+				}
+			},
+			{
+				"id": "b2-medium-text-0009-3",
+				"stem": "Che cosa ha raccontato Oreste sui fenicotteri?",
+				"choices": [
+					"Partono tutti prima che arrivi l'inverno.",
+					"Si avvicinano alle canoe se si resta in silenzio.",
+					"Trent'anni fa in questa zona non ce n'erano."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Oreste explained that “fino a trent'anni fa qui non se ne vedeva nessuno”; today some even stay in winter.",
+					"de": "Oreste erklärte, „fino a trent'anni fa qui non se ne vedeva nessuno“; heute bleiben manche sogar im Winter."
+				}
+			},
+			{
+				"id": "b2-medium-text-0009-4",
+				"stem": "Nei 230 euro a persona…",
+				"choices": [
+					"non erano compresi i pasti della sera.",
+					"era compresa anche la crema contro le zanzare.",
+					"erano comprese tre notti in agriturismo."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The package with guide, canoe and two nights cost 230 euros each, “cena esclusa”.",
+					"de": "Das Paket mit Führer, Kanu und zwei Nächten kostete 230 Euro pro Person, „cena esclusa“, also ohne Abendessen."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-medium-text-0010",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Scuola di mosaico Tessera Viva – Ravenna\nLettera agli iscritti, settembre 2026\n\nCari iscritti,\na ottobre riprendono i nostri corsi di mosaico. Quest'anno abbiamo ricevuto più richieste che mai: le persone che si sono già preiscritte sono centoquaranta, contro le novanta dell'anno scorso. Per questo abbiamo deciso di aprire un secondo corso base, che si terrà il sabato mattina, dalle 9.30 alle 12.30, oltre a quello del mercoledì sera.\n\nIl corso avanzato resterà affidato al nostro insegnante storico, Fiorenzo Baldrati; il nuovo corso del sabato sarà tenuto da Marcella Morigi, che ha appena concluso i suoi studi all'Accademia di Belle Arti e lavora da due anni nel restauro dei mosaici antichi.\n\nAlcune novità pratiche. Da quest'anno i materiali (tessere di vetro e di marmo, colla, pinze e martelline) non vanno più comprati a parte: sono compresi nella quota e restano in laboratorio. Ognuno riceverà invece un armadietto con lucchetto, dove lasciare i lavori non finiti da una lezione all'altra. Chi perderà più di quattro lezioni non riceverà l'attestato di fine corso, a meno che non recuperi le ore mancanti frequentando l'altro gruppo dello stesso livello.\n\nLa quota è di 220 euro per corso; chi si iscrive insieme a un familiare paga 190 euro a testa. Il pagamento va fatto entro venerdì 2 ottobre, anche in due rate.\n\nInfine, una richiesta: domenica 6 dicembre parteciperemo alla festa del quartiere Darsena con un banco all'aperto. Cerchiamo allievi del corso avanzato disposti a mostrare ai passanti come si taglia una tessera e come la si incolla su un piccolo disegno. Chi è interessato può scriverci all'indirizzo della scuola.\n\nA presto!\nIl direttivo"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-medium-text-0010-1",
+				"stem": "Perché quest'anno c'è un corso in più il sabato?",
+				"choices": [
+					"Perché il corso del mercoledì sera è stato cancellato.",
+					"Perché Fiorenzo Baldrati non può più insegnare la sera.",
+					"Perché le persone interessate sono molte di più."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Pre-registrations rose from ninety to one hundred and forty, so a second basic course was opened “oltre a quello del mercoledì sera”.",
+					"de": "Die Voranmeldungen stiegen von neunzig auf hundertvierzig, deshalb gibt es einen zweiten Grundkurs „oltre a quello del mercoledì sera“."
+				}
+			},
+			{
+				"id": "b2-medium-text-0010-2",
+				"stem": "Dove possono lasciare gli allievi i lavori non ancora finiti?",
+				"choices": [
+					"A casa, insieme ai materiali comprati.",
+					"In un armadietto personale chiuso a chiave.",
+					"Sul banco della festa di quartiere."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Everyone gets “un armadietto con lucchetto” for unfinished work; the materials are now included in the fee and stay in the workshop.",
+					"de": "Jeder bekommt „un armadietto con lucchetto“ für unfertige Arbeiten; das Material ist jetzt im Preis inbegriffen und bleibt in der Werkstatt."
+				}
+			},
+			{
+				"id": "b2-medium-text-0010-3",
+				"stem": "Chi ha perso più di quattro lezioni…",
+				"choices": [
+					"può recuperarle con l'altro gruppo e avere l'attestato.",
+					"deve pagare una seconda rata per continuare.",
+					"può comunque ricevere l'attestato più tardi."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Such learners get no certificate “a meno che non recuperi le ore mancanti frequentando l'altro gruppo”.",
+					"de": "Solche Teilnehmer bekommen keine Bescheinigung, „a meno che non recuperi le ore mancanti frequentando l'altro gruppo“, also nur, wenn sie in der anderen Gruppe nachholen."
+				}
+			},
+			{
+				"id": "b2-medium-text-0010-4",
+				"stem": "Che cosa chiede la scuola per il 6 dicembre?",
+				"choices": [
+					"Allievi esperti che mostrino ai passanti come si lavora.",
+					"Persone disposte a iscriversi al corso avanzato.",
+					"Familiari che accompagnino gli allievi alla festa."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "They are looking for “allievi del corso avanzato disposti a mostrare ai passanti come si taglia una tessera”.",
+					"de": "Gesucht werden „allievi del corso avanzato disposti a mostrare ai passanti come si taglia una tessera“."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-medium-text-0011",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Cantina Cooperativa Vigne del Partenio – Avellino\nNotizie per i soci, agosto 2026\n\nCari soci,\nla vendemmia si avvicina e, dopo un'estate meno calda del previsto, gli agronomi pensano che l'uva sarà di ottima qualità, anche se un po' meno abbondante dell'anno scorso. La raccolta dell'uva bianca comincerà lunedì 14 settembre; quella dell'aglianico, che matura più tardi, intorno al 5 ottobre. Le date precise saranno comunicate a ogni socio con un messaggio, almeno tre giorni prima.\n\nConsegna dell'uva\nQuest'anno il punto di raccolta non sarà più nel cortile della cantina, dove l'anno scorso si formavano lunghe code di trattori, ma nel nuovo piazzale lungo la strada provinciale. I soci verranno ricevuti per fasce orarie: ognuno riceverà la propria insieme alle date. Vi chiediamo di rispettarla, altrimenti l'uva rischia di restare troppo a lungo al sole.\n\nVolontari\nCome ogni anno, molte famiglie della zona ci chiedono di partecipare alla vendemmia. Abbiamo quindi deciso di organizzare due mattine aperte, sabato 19 e sabato 26 settembre, riservate a chi non ha mai raccolto l'uva. I volontari lavoreranno nei vigneti della cantina, non in quelli dei soci, e riceveranno in cambio il pranzo e una bottiglia del vino dell'anno scorso.\n\nL'etichetta nuova\nDalla prossima primavera il nostro bianco avrà un'etichetta nuova, disegnata dagli studenti del liceo artistico della città, che hanno vinto il concorso lanciato a gennaio. La presenteremo all'assemblea di novembre.\n\nUn ringraziamento\nInfine, un grazie di cuore ad Assunta Picariello, che dopo ventidue anni lascia l'ufficio amministrativo. Senza di lei molti di noi non avrebbero mai capito come si compilano i moduli per i contributi!\n\nBuona vendemmia a tutti\nIl presidente, Adelmo Iannaccone"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-medium-text-0011-1",
+				"stem": "Che cosa prevedono gli agronomi per l'uva di quest'anno?",
+				"choices": [
+					"Si raccoglierà tutta a partire dal 14 settembre.",
+					"Sarà molto buona, ma ce ne sarà un po' meno.",
+					"Maturerà prima del solito a causa del caldo."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The grapes should be “di ottima qualità, anche se un po' meno abbondante”; the summer was cooler than expected and the red grapes are picked later.",
+					"de": "Die Trauben sollen „di ottima qualità, anche se un po' meno abbondante“ sein; der Sommer war kühler als erwartet, und die roten Trauben werden später gelesen."
+				}
+			},
+			{
+				"id": "b2-medium-text-0011-2",
+				"stem": "Perché l'uva verrà consegnata in un posto nuovo?",
+				"choices": [
+					"Perché il cortile della cantina verrà rifatto.",
+					"Perché il vecchio cortile era lontano dalla strada.",
+					"Per evitare le file di trattori dell'anno scorso."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The old place was the courtyard “dove l'anno scorso si formavano lunghe code di trattori”.",
+					"de": "Der alte Ort war der Hof, „dove l'anno scorso si formavano lunghe code di trattori“."
+				}
+			},
+			{
+				"id": "b2-medium-text-0011-3",
+				"stem": "I volontari delle mattine aperte…",
+				"choices": [
+					"devono aver già partecipato a una vendemmia.",
+					"riceveranno una bottiglia del vino nuovo.",
+					"lavoreranno solo nelle vigne della cooperativa."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Volunteers work “nei vigneti della cantina, non in quelli dei soci”; the mornings are for people who have never picked grapes, and the bottle is last year's wine.",
+					"de": "Die Freiwilligen arbeiten „nei vigneti della cantina, non in quelli dei soci“; die Vormittage sind für Neulinge, und die Flasche ist vom Vorjahr."
+				}
+			},
+			{
+				"id": "b2-medium-text-0011-4",
+				"stem": "La nuova etichetta del vino bianco…",
+				"choices": [
+					"è stata ideata dai ragazzi di una scuola.",
+					"verrà scelta dai soci all'assemblea di novembre.",
+					"si vedrà già sulle bottiglie di quest'autunno."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "It was “disegnata dagli studenti del liceo artistico”, who won the competition; it will only be presented in November and used from next spring.",
+					"de": "Sie wurde „disegnata dagli studenti del liceo artistico“, die den Wettbewerb gewonnen haben; im November wird sie nur vorgestellt, verwendet wird sie ab dem Frühjahr."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-medium-text-0012",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Città di Ivrea – Settore Lavori pubblici\nLavori sul Ponte Vecchio: informazioni per i cittadini\n\nGentili cittadine e cittadini,\nda lunedì 6 luglio a venerdì 30 ottobre 2026 il Ponte Vecchio sulla Dora resterà chiuso al traffico per lavori di consolidamento. Un controllo eseguito lo scorso inverno ha mostrato che alcune parti sotto il ponte si sono indebolite con il tempo: oggi il ponte non è pericoloso, ma senza un intervento potrebbe diventarlo nei prossimi anni.\n\nAbbiamo scelto questi mesi perché d'estate le scuole sono chiuse e il traffico è più leggero, e soprattutto perché in questo periodo il fiume è basso, il che permette agli operai di lavorare sotto le arcate.\n\nDurante i lavori:\n– le auto dovranno usare il ponte di corso Nigra, dove i semafori saranno regolati per far passare più veicoli nelle ore di punta;\n– pedoni e ciclisti potranno attraversare il fiume su una passerella provvisoria accanto al ponte, aperta dalle 6 alle 23;\n– le linee 1 e 3 degli autobus cambieranno percorso; i nuovi orari sono già esposti alle fermate e pubblicati sul sito del Comune.\n\nI commercianti di via Palestro temono di perdere clienti. Per questo il Comune ha deciso che, per tutta la durata dei lavori, i parcheggi a pagamento della zona saranno gratuiti. Inoltre, ogni giovedì sera di luglio e di settembre la via ospiterà un mercato serale con musica dal vivo.\n\nChi è curioso di vedere come si restaura un ponte potrà visitare il cantiere sabato 19 settembre, accompagnato dagli ingegneri: la visita è gratuita, ma bisogna prenotarsi.\n\nPer segnalazioni o domande potete chiamare l'ufficio Lavori pubblici al numero 0125 410 377, dal lunedì al venerdì, dalle 8.30 alle 13."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-medium-text-0012-1",
+				"stem": "Perché è necessario intervenire sul ponte?",
+				"choices": [
+					"Perché alcune sue parti si sono indebolite col tempo.",
+					"Perché è troppo stretto per il traffico di oggi.",
+					"Perché il fiume l'ha danneggiato lo scorso inverno."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "A check last winter showed that “alcune parti sotto il ponte si sono indebolite con il tempo”; the winter was only when the check took place.",
+					"de": "Eine Kontrolle im letzten Winter zeigte, dass „alcune parti sotto il ponte si sono indebolite con il tempo“; der Winter war nur der Zeitpunkt der Kontrolle."
+				}
+			},
+			{
+				"id": "b2-medium-text-0012-2",
+				"stem": "Qual è il motivo principale per cui si lavora d'estate?",
+				"choices": [
+					"In quei mesi molti negozi del centro sono chiusi per ferie.",
+					"In estate gli autobus non passano dal ponte.",
+					"Il fiume è basso e si può lavorare sotto il ponte."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The main reason (“soprattutto”) is that the river is low, which lets the workers “lavorare sotto le arcate”.",
+					"de": "Der Hauptgrund („soprattutto“) ist der niedrige Fluss, der es den Arbeitern erlaubt, „lavorare sotto le arcate“."
+				}
+			},
+			{
+				"id": "b2-medium-text-0012-3",
+				"stem": "Durante i lavori chi va a piedi…",
+				"choices": [
+					"può usare un passaggio provvisorio vicino al ponte.",
+					"può attraversare il ponte solo di notte.",
+					"deve passare dal ponte di corso Nigra."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Pedestrians and cyclists can cross “su una passerella provvisoria accanto al ponte”; corso Nigra is for cars.",
+					"de": "Fußgänger und Radfahrer gehen „su una passerella provvisoria accanto al ponte“; über corso Nigra fahren die Autos."
+				}
+			},
+			{
+				"id": "b2-medium-text-0012-4",
+				"stem": "Per aiutare i negozi di via Palestro il Comune…",
+				"choices": [
+					"organizza un mercato ogni giovedì fino a ottobre.",
+					"ha allungato l'orario di apertura dei negozi.",
+					"non farà pagare i parcheggi della zona."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "During the works “i parcheggi a pagamento della zona saranno gratuiti”; the evening market is only on Thursdays in July and September.",
+					"de": "Während der Arbeiten „i parcheggi a pagamento della zona saranno gratuiti“; den Abendmarkt gibt es nur donnerstags im Juli und September."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-medium-text-0013",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Circolo Canottieri Lago di Paola – Sabaudia\nNotizie per i soci, febbraio 2026\n\nCari soci,\nla stagione invernale sta per finire e il lago ci aspetta. Ecco le novità dei prossimi mesi.\n\nCorsi per adulti\nIl corso di avviamento al canottaggio per adulti, che l'anno scorso era al completo dopo pochi giorni, raddoppia: ci saranno un gruppo il martedì e il giovedì alle 18.30 e uno il sabato alle 8. Il corso dura otto settimane e comincia la settimana del 6 aprile. Prima di salire in barca, ogni allievo dovrà superare una prova di nuoto in piscina: 50 metri senza fermarsi. Chi non se la sentisse può seguire prima il corso di nuoto della piscina comunale di Latina, che offre ai nostri soci uno sconto del 30%.\n\nLa barca nuova\nGrazie alla raccolta fondi di Natale, che ha superato ogni previsione, abbiamo potuto comprare una barca a quattro posti più leggera e più stabile di quelle che avevamo. Sarà usata soprattutto dagli allievi dei corsi e dai soci più anziani. Il nome lo sceglierete voi: inviate le vostre proposte entro il 15 marzo; il nome vincente sarà annunciato alla festa di primavera.\n\nGare\nLa nostra squadra juniores parteciperà ai campionati regionali di maggio. L'allenatore, Raffaele Di Giorgi, cerca soci con la patente nautica disposti ad accompagnare i ragazzi in motoscafo durante gli allenamenti del mattino.\n\nRegole per il pontile\nNegli ultimi mesi abbiamo trovato più volte barche lasciate sul pontile senza essere lavate. Ricordiamo che l'acqua del lago è salata e che le barche non sciacquate subito si rovinano in fretta. Da marzo chi non rispetterà questa regola non potrà prenotare le barche del circolo per due settimane.\n\nFesta di primavera: domenica 22 marzo, dalle 12, con pranzo in terrazza (15 euro, bambini gratis).\n\nBuona voga!\nIl consiglio direttivo"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-medium-text-0013-1",
+				"stem": "Che cosa cambia quest'anno per il corso per adulti?",
+				"choices": [
+					"Dura il doppio delle settimane dell'anno scorso.",
+					"Le lezioni si fanno in piscina invece che sul lago.",
+					"Ci sono due gruppi invece di uno solo."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The course “raddoppia”: there is now a Tuesday/Thursday group and a Saturday group.",
+					"de": "Der Kurs „raddoppia“: Es gibt jetzt eine Gruppe am Dienstag und Donnerstag und eine am Samstag."
+				}
+			},
+			{
+				"id": "b2-medium-text-0013-2",
+				"stem": "Chi non è sicuro di riuscire a nuotare 50 metri…",
+				"choices": [
+					"può salire in barca lo stesso, ma solo insieme all'allenatore.",
+					"può prima seguire un corso di nuoto a prezzo ridotto.",
+					"deve iscriversi al gruppo del sabato mattina."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "He can first take the swimming course at the Latina pool, which gives members “uno sconto del 30%”.",
+					"de": "Man kann zuerst den Schwimmkurs im Hallenbad von Latina machen, das den Mitgliedern „uno sconto del 30%“ gibt."
+				}
+			},
+			{
+				"id": "b2-medium-text-0013-3",
+				"stem": "Che cosa cerca l'allenatore?",
+				"choices": [
+					"Ragazzi che vogliano partecipare alle gare di maggio.",
+					"Soci che propongano un nome per la barca nuova.",
+					"Soci che possano guidare un motoscafo al mattino."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "He is looking for members “con la patente nautica” who can follow the juniors “in motoscafo” during morning training.",
+					"de": "Er sucht Mitglieder „con la patente nautica“, die die Junioren beim Morgentraining „in motoscafo“ begleiten."
+				}
+			},
+			{
+				"id": "b2-medium-text-0013-4",
+				"stem": "Chi lascia una barca sul pontile senza sciacquarla…",
+				"choices": [
+					"non potrà venire alla festa di primavera.",
+					"per un po' non potrà prenotare le barche.",
+					"dovrà pagare le riparazioni della barca."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "From March such members “non potrà prenotare le barche del circolo per due settimane”.",
+					"de": "Ab März gilt: Wer das tut, „non potrà prenotare le barche del circolo per due settimane“."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-medium-text-0014",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Messina Settegiorni – Storie in città\n\nIl ballo delle canne di bambù\n\nLa domenica pomeriggio, nella palestra di una scuola del centro, si sente un ritmo particolare: due lunghe canne di bambù battono sul pavimento e tra di loro saltano, senza mai farsi prendere i piedi, una dozzina di ragazzi. È il tinikling, una danza tradizionale delle Filippine, e a insegnarla è Rosalyn Dimaculangan, 52 anni, arrivata a Messina da Batangas nel 1998.\n\nRosalyn lavora da quasi trent'anni come collaboratrice familiare presso la stessa famiglia messinese, che lei chiama «la mia seconda famiglia». Il gruppo di danza è nato quasi per caso, nel 2015: la scuola di sua figlia aveva organizzato una festa dei popoli e le aveva chiesto di preparare qualcosa con i bambini filippini della classe. «Pensavo che sarebbe finita lì», racconta. «Invece il lunedì dopo altri genitori mi hanno chiesto quando avremmo fatto le prove.»\n\nOggi il gruppo, che si chiama «Bayanihan», conta ventisei ballerini tra gli otto e i diciannove anni, e da qualche anno non è più formato solo da filippini: un terzo dei ragazzi è siciliano. Le prove sono gratuite; per i costumi, che le madri cuciono a mano, il gruppo raccoglie offerte durante gli spettacoli.\n\nLa parte che Rosalyn preferisce, però, non sono gli applausi. «Molti ragazzi nati qui non parlano più il tagalog con i nonni. Durante le prove io conto i passi in tagalog e spiego le canzoni: così qualche parola torna a casa con loro.»\n\nA giugno «Bayanihan» si esibirà per la prima volta fuori dalla Sicilia, a un festival di danze popolari a Crotone. E Rosalyn ha già un'altra idea: «Se trovassimo un'insegnante di tarantella, mi piacerebbe creare un ballo che unisse le due tradizioni.»"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-medium-text-0014-1",
+				"stem": "Come è nato il gruppo di danza?",
+				"choices": [
+					"Da un'idea della famiglia per cui lavora Rosalyn.",
+					"Da un ballo preparato per una festa a scuola.",
+					"Da una richiesta dei genitori filippini nel 1998."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Her daughter's school asked her to prepare something for “una festa dei popoli” in 2015, and other parents then asked for regular rehearsals.",
+					"de": "Die Schule ihrer Tochter bat sie 2015, für „una festa dei popoli“ etwas vorzubereiten; danach wollten andere Eltern regelmäßige Proben."
+				}
+			},
+			{
+				"id": "b2-medium-text-0014-2",
+				"stem": "Che cosa dice l'articolo sui ballerini di oggi?",
+				"choices": [
+					"Pagano una piccola quota per le prove.",
+					"Hanno tutti meno di quindici anni.",
+					"Non sono tutti di origine filippina."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The group “non è più formato solo da filippini”: a third of the dancers are Sicilian. Rehearsals are free and the dancers are eight to nineteen.",
+					"de": "Die Gruppe „non è più formato solo da filippini“: Ein Drittel ist sizilianisch. Die Proben sind kostenlos, die Tänzer acht bis neunzehn Jahre alt."
+				}
+			},
+			{
+				"id": "b2-medium-text-0014-3",
+				"stem": "Che cosa è più importante per Rosalyn?",
+				"choices": [
+					"Che i ragazzi riportino a casa un po' di tagalog.",
+					"Che le madri cuciano i costumi a mano.",
+					"Che il pubblico applauda alla fine degli spettacoli."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Her favourite part is “non sono gli applausi” but that through counting and songs in Tagalog “qualche parola torna a casa con loro”.",
+					"de": "Am liebsten ist ihr nicht der Applaus („non sono gli applausi“), sondern dass „qualche parola torna a casa con loro“."
+				}
+			},
+			{
+				"id": "b2-medium-text-0014-4",
+				"stem": "Che cosa farebbe Rosalyn se trovasse un'insegnante di tarantella?",
+				"choices": [
+					"Porterebbe il gruppo a un festival fuori dalla Sicilia.",
+					"Inventerebbe una danza che mescolasse le due culture.",
+					"Le lascerebbe le prove della domenica pomeriggio."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "She would like to “creare un ballo che unisse le due tradizioni”; the festival outside Sicily is already planned for June.",
+					"de": "Sie möchte „creare un ballo che unisse le due tradizioni“; das Festival außerhalb Siziliens ist schon für Juni geplant."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-medium-text-0015",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Il blog di Xiaoyu – Zaino e taccuino\n\nDue settimane a Linosa con le tartarughe\n\nCiao a tutti! Sono appena tornata a Bologna, dove studio scienze naturali, e ho ancora la sabbia nelle scarpe. Dal 3 al 16 agosto ho fatto la volontaria in un centro che protegge le tartarughe marine a Linosa, un'isola minuscola a sud della Sicilia. Me ne aveva parlato una compagna di corso, che c'era stata l'anno prima.\n\nPer partecipare ho dovuto mandare una lettera di motivazione e seguire un corso online di tre sere. Il viaggio era a carico mio, mentre il centro offriva l'alloggio in una casetta con altri cinque volontari: due ragazze tedesche, un ragazzo di Cagliari e una coppia di pensionati di Torino. Si cucinava a turno, e vi assicuro che il signore torinese faceva una pasta al pesto migliore di qualsiasi ristorante.\n\nIl lavoro cominciava presto. Alle sei eravamo già sulla spiaggia per controllare i nidi e vedere se qualche uovo si fosse aperto durante la notte. Non si potevano toccare i piccoli, ma bisognava assicurarsi che arrivassero al mare senza essere attirati dalle luci delle case. Di pomeriggio, quando il sole era troppo forte, davamo una mano nel centro, dove si curano le tartarughe rimaste impigliate nelle reti dei pescatori.\n\nIl momento più bello è stato la notte del 12 agosto: un nido si è aperto davanti ai nostri occhi e sessantotto piccole tartarughe hanno corso verso l'acqua sotto le stelle cadenti. Non lo dimenticherò mai.\n\nSe volete partire anche voi, iscrivetevi presto: i posti per l'estate finiscono già a marzo. E portate una torcia con la luce rossa, perché quella bianca disturba le tartarughe."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-medium-text-0015-1",
+				"stem": "Come ha saputo Xiaoyu del centro di Linosa?",
+				"choices": [
+					"Gliel'avevano consigliato due ragazze tedesche.",
+					"Gliene aveva parlato una compagna di studi.",
+					"Ne aveva sentito parlare durante un corso online."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "She writes “me ne aveva parlato una compagna di corso”, who had been there the year before; the online course came afterwards, as part of the application.",
+					"de": "Sie schreibt „me ne aveva parlato una compagna di corso“, die im Vorjahr dort war; der Online-Kurs gehörte erst zur Bewerbung."
+				}
+			},
+			{
+				"id": "b2-medium-text-0015-2",
+				"stem": "Che cosa offriva il centro ai volontari?",
+				"choices": [
+					"Il viaggio fino all'isola e ritorno.",
+					"Un posto dove dormire con altre persone.",
+					"I pasti preparati da un cuoco esperto."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The centre offered “l'alloggio in una casetta con altri cinque volontari”; the trip was paid by the volunteers and they cooked in turns.",
+					"de": "Das Zentrum bot „l'alloggio in una casetta con altri cinque volontari“; die Reise zahlten die Freiwilligen selbst, und gekocht wurde abwechselnd."
+				}
+			},
+			{
+				"id": "b2-medium-text-0015-3",
+				"stem": "Al mattino presto i volontari…",
+				"choices": [
+					"controllavano che i piccoli arrivassero in acqua.",
+					"curavano le tartarughe rimaste nelle reti.",
+					"portavano con attenzione in mano i piccoli fino al mare."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "In the morning they checked the nests and made sure the hatchlings “arrivassero al mare”; touching them was not allowed, and the centre work was in the afternoon.",
+					"de": "Morgens kontrollierten sie die Nester und achteten darauf, dass die Jungen „arrivassero al mare“; anfassen war verboten, und im Zentrum half man nachmittags."
+				}
+			},
+			{
+				"id": "b2-medium-text-0015-4",
+				"stem": "Che cosa consiglia Xiaoyu a chi vuole partecipare?",
+				"choices": [
+					"Iscriversi con molto anticipo.",
+					"Partire a marzo, quando c'è meno gente.",
+					"Portare una torcia con la luce bianca."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "She says “iscrivetevi presto”, because the summer places are gone by March; white light disturbs the turtles.",
+					"de": "Sie rät „iscrivetevi presto“, weil die Sommerplätze schon im März vergeben sind; weißes Licht stört die Schildkröten."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-medium-text-0016",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Banca del Tempo «Ore Insieme» – Grosseto\nLettera ai soci, novembre 2026\n\nCari soci,\na un anno dalla nascita della nostra banca del tempo, è il momento di fare un primo bilancio. Ricordiamo a chi si è iscritto da poco come funziona: ognuno offre quello che sa fare (cucinare, sistemare una bicicletta, aiutare con i compiti, fare la spesa per un vicino) e riceve in cambio ore di servizio da altri soci. Un'ora vale sempre un'ora, qualunque sia il servizio: un'ora di lezione di inglese vale quanto un'ora passata a tagliare l'erba.\n\nIn dodici mesi i soci sono passati da 35 a 112 e sono state scambiate più di 1.400 ore. I servizi più richiesti sono stati l'aiuto con il computer e lo smartphone, le piccole riparazioni in casa e la compagnia alle persone anziane. Mancano invece persone che sappiano cucire e che possano dare passaggi in macchina: se avete queste capacità, fatevi avanti!\n\nAbbiamo notato anche un problema: alcuni soci hanno accumulato molte ore senza mai chiederne in cambio. Ci fa piacere che siate così generosi, ma lo scambio funziona solo se tutti danno e ricevono. Per questo, da gennaio, chi avrà più di trenta ore da parte riceverà una telefonata da Settimio Ceccarelli, il nostro coordinatore, che lo aiuterà a scoprire quali servizi potrebbero essergli utili.\n\nUn'altra novità: grazie all'accordo con il centro sociale di via Ugo Bassi, avremo finalmente una sede fissa, aperta il mercoledì dalle 16 alle 19. Lì potrete registrare le ore scambiate anche senza usare l'app.\n\nInfine, vi invitiamo alla festa del primo compleanno, sabato 12 dicembre alle 16, sempre al centro sociale. Ogni socio porti qualcosa di preparato in casa: l'autore del dolce più votato riceverà in regalo cinque ore.\n\nUn caro saluto\nIl comitato"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-medium-text-0016-1",
+				"stem": "Secondo le regole della banca del tempo…",
+				"choices": [
+					"le lezioni valgono più dei lavori in giardino.",
+					"ogni servizio ha lo stesso valore degli altri.",
+					"si può pagare un'ora con un piccolo contributo."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The rule is “un'ora vale sempre un'ora, qualunque sia il servizio”: an English lesson is worth as much as mowing grass.",
+					"de": "Die Regel lautet „un'ora vale sempre un'ora, qualunque sia il servizio“: Eine Englischstunde ist so viel wert wie Rasenmähen."
+				}
+			},
+			{
+				"id": "b2-medium-text-0016-2",
+				"stem": "Di quali soci ha bisogno oggi la banca del tempo?",
+				"choices": [
+					"Di chi sa cucire o può accompagnare in auto.",
+					"Di chi può fare compagnia alle persone anziane.",
+					"Di chi sa aiutare con il computer e lo smartphone."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "What is missing is “persone che sappiano cucire e che possano dare passaggi in macchina”; computer help and company for the elderly are services that were requested.",
+					"de": "Es fehlen „persone che sappiano cucire e che possano dare passaggi in macchina“; Computerhilfe und Gesellschaft für Ältere wurden dagegen viel nachgefragt."
+				}
+			},
+			{
+				"id": "b2-medium-text-0016-3",
+				"stem": "Perché Settimio Ceccarelli telefonerà ad alcuni soci?",
+				"choices": [
+					"Perché hanno dato molte ore senza riceverne.",
+					"Perché non hanno ancora scambiato nessuna ora.",
+					"Perché non hanno registrato le ore sull'app."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "He will call members with more than thirty saved hours who gave a lot “senza mai chiederne in cambio”.",
+					"de": "Er ruft Mitglieder mit über dreißig gesparten Stunden an, die viel gegeben haben, „senza mai chiederne in cambio“."
+				}
+			},
+			{
+				"id": "b2-medium-text-0016-4",
+				"stem": "Nella nuova sede si potrà…",
+				"choices": [
+					"frequentare un corso di cucito il mercoledì.",
+					"ritirare le cinque ore vinte alla festa.",
+					"segnare le ore scambiate anche senza l'app."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "At the new office “potrete registrare le ore scambiate anche senza usare l'app”.",
+					"de": "Im neuen Büro „potrete registrare le ore scambiate anche senza usare l'app“."
+				}
+			}
+		]
+	}
+]

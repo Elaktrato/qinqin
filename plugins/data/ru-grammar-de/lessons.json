@@ -739,7 +739,7 @@
       "body": [
         "Viele russische Verben mit dem Infinitiv auf -ать oder -ять bilden das Präsens wie чита́ть. Du nimmst -ть weg und hängst die Personalendungen an: я чита́ю, ты чита́ешь, он oder она́ чита́ет, мы чита́ем, вы чита́ете, они́ чита́ют. Die Betonung bleibt bei diesen Verben dort, wo sie im Infinitiv liegt. Viele Alltagsverben folgen genau dem Muster von чита́ть: знать (wissen, kennen), де́лать (machen, tun), рабо́тать (arbeiten), понима́ть (verstehen), слу́шать (zuhören; Musik oder Radio hören) und гуля́ть (spazieren gehen). Zum Beispiel: Я рабо́таю, а ты? (Ich arbeite, und du?) Знать steht für „wissen“ und für „kennen“, das Russische unterscheidet hier nicht. „Hören“ im Sinne von „wahrnehmen“ ist dagegen ein anderes Verb: слы́шать. Nicht jedes Verb auf -ать wird so konjugiert (писа́ть: я пишу́, ты пи́шешь; спать: я сплю, ты спишь). Lerne deshalb bei jedem neuen Verb die Formen für я und ты mit. Bei manchen anderen Verben ist die Endung betont. Dann schreibst du ё statt е, zum Beispiel bei жить (leben, wohnen), das auch sonst anders konjugiert wird: я живу́, ты живёшь, они́ живу́т. Bei чита́ть und den Verben dieser Lektion ist die Endung nie betont, hier bleibt es bei е.",
         "Wie im Deutschen gibt es nur ein Präsens. Я чита́ю heißt „ich lese“ oder „ich lese gerade“, je nach Situation. Anders als im Deutschen bleibt bei Ja-Nein-Fragen die Wortstellung wie im Aussagesatz. Nur die Satzmelodie zeigt, dass es eine Frage ist. Im Gegensatz zum Deutschen steigt die Stimme nicht erst am Satzende, sondern stark auf der betonten Silbe des erfragten Wortes, und danach fällt sie sofort wieder ab: Вы понима́ете? (Verstehen Sie?) Ist das Subjekt ein Substantiv, steht es in Fragen mit Fragewort oft nach dem Verb: Где рабо́тает А́нна? (Wo arbeitet Anna?) Ein Personalpronomen als Subjekt steht dagegen meist vor dem Verb, anders als im Deutschen: Что ты де́лаешь? (Was machst du?) Что де́лаешь ты? hebt das ты besonders hervor, etwa wie „Und du, was machst du?“ Die Endung zeigt schon, wer handelt, aber wie im Deutschen verwendest du im Präsens trotzdem normalerweise das Pronomen: Я зна́ю (Ich weiß).",
-        "Wie im Deutschen steht das Verb in der höflichen Anrede im Plural, aber in einer anderen Person. Das deutsche „Sie verstehen“ ist dieselbe Form wie „sie verstehen“. Im Russischen nimmst du dagegen dieselbe Form wie für „ihr“: вы понима́ете. Achtung: Das höfliche „Sie“ heißt immer вы und nie они́, auch wenn es genauso klingt wie „sie“ im Plural: Вы понима́ете? (Verstehen Sie?), aber Они́ понима́ют (sie verstehen, also mehrere andere Personen). Bei diesen Verben steht nach вы immer die Endung -ете, auch wenn du nur eine Person höflich ansprichst: О́льга Ива́новна, вы понима́ете? (Olga Iwanowna, verstehen Sie?) Wechsle also nicht zu -ешь, nur weil du mit einer einzigen Person sprichst. Die Endung -ешь gehört allein zu ты. Außerdem entspricht вы dem deutschen „ihr“, wenn du mehrere Personen ansprichst, die du duzt. Unterscheide schließlich genau zwischen он/она́ (-ет) und они́ (-ют): он чита́ет (er liest), aber они́ чита́ют (sie lesen). Das deutsche „sie“ ist mehrdeutig, das Russische nicht: она́ steht für eine Frau oder ein weibliches Substantiv im Singular, они́ für mehrere Personen oder Dinge."
+        "Wie im Deutschen steht das Verb in der höflichen Anrede im Plural, aber in einer anderen Person. Das deutsche „Sie verstehen“ ist dieselbe Form wie „sie verstehen“. Im Russischen nimmst du dagegen dieselbe Form wie für „ihr“: вы понима́ете. Achtung: Das höfliche „Sie“ heißt immer вы und nie они́, auch wenn es genauso klingt wie „sie“ im Plural: Вы понима́ете? (Verstehen Sie?), aber Они́ понима́ют (sie verstehen, also mehrere andere Personen). Bei diesen Verben steht nach вы immer die Endung -ете, auch wenn du nur eine Person höflich ansprichst: О́льга Ива́новна, Вы понима́ете? (Olga Iwanowna, verstehen Sie?) Wechsle also nicht zu -ешь, nur weil du mit einer einzigen Person sprichst. Die Endung -ешь gehört allein zu ты. Außerdem entspricht вы dem deutschen „ihr“, wenn du mehrere Personen ansprichst, die du duzt. Unterscheide schließlich genau zwischen он/она́ (-ет) und они́ (-ют): он чита́ет (er liest), aber они́ чита́ют (sie lesen). Das deutsche „sie“ ist mehrdeutig, das Russische nicht: она́ steht für eine Frau oder ein weibliches Substantiv im Singular, они́ für mehrere Personen oder Dinge."
       ],
       "examples": [
         {
@@ -809,8 +809,8 @@
         },
         {
           "id": "a1-present-1-6",
-          "text": "Ольга Ивановна, вы понимаете?",
-          "reading": "О́льга Ива́новна, вы понима́ете?",
+          "text": "Ольга Ивановна, Вы понимаете?",
+          "reading": "О́льга Ива́новна, Вы понима́ете?",
           "translation": "Olga Iwanowna, verstehen Sie?",
           "focus": "понимаете",
           "distractors": [
@@ -1872,7 +1872,7 @@
           "focus": "её",
           "distractors": [
             "неё",
-            "него"
+            "она"
           ],
           "noOrder": true
         }
@@ -2059,7 +2059,7 @@
           "focus": "её",
           "distractors": [
             "она",
-            "его"
+            "ей"
           ],
           "noOrder": true
         },
@@ -2327,7 +2327,7 @@
       "title": "Vergangenheit: чита́л, чита́ла, чита́ло, чита́ли",
       "summary": "Für die Vergangenheit streichst du -ть vom Infinitiv und hängst -л, -ла, -ло oder -ли an. Die Endung richtet sich nicht nach der Person, sondern nach dem Geschlecht des Subjekts und danach, ob es im Singular oder Plural steht: он чита́л, она́ чита́ла, они́ чита́ли.",
       "pattern": [
-        "он чита́л / она́ чита́ла / оно́ чита́ло / они́ чита́ли",
+        "он чита́л / она́ чита́ла / ра́дио рабо́тало / они́ чита́ли",
         "был / была́ / бы́ло / бы́ли",
         "я, ты: чита́л (ein Mann), чита́ла (eine Frau)"
       ],
@@ -2443,7 +2443,7 @@
       "body": [
         "Бу́ду, бу́дешь usw. sind die Zukunftsformen von быть (sein). Die Endungen sind regelmäßig: я бу́ду, ты бу́дешь, он бу́дет, мы бу́дем, вы бу́дете, они́ бу́дут. Du bildest die Zukunft fast wie im Deutschen mit „werden“ + Infinitiv: Я бу́ду рабо́тать (Ich werde arbeiten), Они́ бу́дут смотре́ть фильм (Sie werden sich einen Film ansehen; sie = они́). Der Infinitiv ändert sich nie; nur die Form von быть (бу́ду, бу́дешь …) zeigt, wer handelt. Anders als im Deutschen steht der Infinitiv aber nicht am Satzende, sondern in der Regel direkt nach бу́ду, бу́дешь usw. Das не steht vor бу́ду: Я не бу́ду рабо́тать (Ich werde nicht arbeiten).",
         "Diese Zukunft passt zu Handlungen, die du als Vorgang oder Gewohnheit siehst oder die eine Zeit lang dauern: За́втра я бу́ду рабо́тать весь день (Morgen werde ich den ganzen Tag arbeiten). Die Verben чита́ть, говори́ть, рабо́тать, смотре́ть und жить sind unvollendet und bilden ihre Zukunft so. Bei мочь und идти́ ist die Zukunft mit бу́ду selten: Für „ich werde können“ und „ich werde gehen“ sagt man meist я смогу́ und я пойду́. Das sind Formen der vollendeten Verben смочь und пойти́, die du später kennenlernst. Vollendete Verben haben eine eigene Zukunftsform und stehen nie mit бу́ду. Ohne Infinitiv bedeutet бу́ду „werde sein“. Im Präsens lässt das Russische „sein“ weg, in der Zukunft geht das nicht: За́втра я бу́ду до́ма (Morgen werde ich zu Hause sein), Ве́чером мы бу́дем в теа́тре (Am Abend werden wir im Theater sein). Im Deutschen verwendest du dafür oft einfach das Präsens: „Morgen bin ich zu Hause“. Deutschsprachige Lernende wollen hier gern „ich werde … sein“ wörtlich übersetzen. Aber бу́ду enthält das „sein“ schon: я бу́ду до́ма, nicht я бу́ду быть до́ма.",
-        "Im Präsens drückt есть aus, dass es etwas gibt oder dass jemand etwas hat: У меня́ есть маши́на (Ich habe ein Auto). In der Zukunft fällt есть weg, und бу́дет tritt an seine Stelle, wie im Kontrastbeispiel За́втра у меня́ бу́дет вре́мя (Morgen habe ich Zeit). Sag hier nicht бу́ду: Das Deutsche denkt vom Besitzer aus („ich habe“), das Russische von der Sache aus. Das Subjekt ist вре́мя, also richtet sich das Verb danach, nicht nach у меня́. Steht das Subjekt im Plural, nimmst du бу́дут: За́втра у нас бу́дут го́сти (Morgen haben wir Gäste). Setz in solchen Sätzen auch kein есть hinter бу́дет: бу́дет есть bedeutet „wird essen“. Bei „haben“ und „es gibt“ steht in der Verneinung immer не бу́дет, auch wenn mehrere Dinge oder Personen fehlen. Was fehlt, steht im Genitiv: За́втра у меня́ не бу́дет вре́мени (Morgen habe ich keine Zeit), За́втра у нас не бу́дет госте́й (Morgen haben wir keine Gäste), nicht не бу́дут го́сти. Mit einem gewöhnlichen Subjekt im Nominativ bleibt die normale Form: Они́ не бу́дут до́ма (Sie werden nicht zu Hause sein)."
+        "Im Präsens drückt есть aus, dass es etwas gibt oder dass jemand etwas hat: У меня́ есть маши́на (Ich habe ein Auto). In der Zukunft fällt есть weg, und бу́дет tritt an seine Stelle, wie im Kontrastbeispiel За́втра у меня́ бу́дет вре́мя (Morgen habe ich Zeit). Sag hier nicht бу́ду: Das Deutsche denkt vom Besitzer aus („ich habe“), das Russische von der Sache aus. Das Subjekt ist вре́мя, also richtet sich das Verb danach, nicht nach у меня́. Steht das Subjekt im Plural, nimmst du бу́дут: За́втра у нас бу́дут го́сти (Morgen haben wir Gäste). Setz in solchen Sätzen auch kein есть hinter бу́дет: бу́дет есть bedeutet „wird essen“. Bei „haben“ und „es gibt“ steht in der Verneinung immer не бу́дет, auch wenn mehrere Dinge oder Personen fehlen. Was fehlt, steht im Genitiv: За́втра у меня́ не бу́дет вре́мени (Morgen habe ich keine Zeit), За́втра у нас не бу́дет госте́й (Morgen haben wir keine Gäste), nicht не бу́дут го́сти. Mit einem gewöhnlichen Subjekt im Nominativ und einem Infinitiv bleibt die normale Form: Они́ не бу́дут рабо́тать (Sie werden nicht arbeiten)."
       ],
       "examples": [
         {
@@ -2489,7 +2489,7 @@
           "id": "a1-future-budu-4",
           "text": "Они будут жить в Москве.",
           "reading": "Они́ бу́дут жить в Москве́.",
-          "translation": "In Moskau werden sie leben.",
+          "translation": "Sie (они́) werden in Moskau leben.",
           "focus": "будут",
           "distractors": [
             "будет",
@@ -2671,14 +2671,14 @@
         },
         {
           "id": "a1-mozhno-nado-2",
-          "text": "Завтра мне надо работать.",
-          "reading": "За́втра мне на́до рабо́тать.",
-          "translation": "Morgen muss ich arbeiten.",
-          "focus": "мне",
+          "text": "Завтра надо работать.",
+          "reading": "За́втра на́до рабо́тать.",
+          "translation": "Morgen müssen wir arbeiten.",
+          "focus": "работать",
           "distractors": [
-            "я",
-            "меня",
-            "мой"
+            "работаю",
+            "работает",
+            "работаем"
           ],
           "noOrder": true
         },
@@ -2812,7 +2812,7 @@
           "id": "a1-reflexive-5",
           "text": "Они учатся в университете.",
           "reading": "Они́ у́чатся в университе́те.",
-          "translation": "An der Universität studieren sie.",
+          "translation": "Sie (они́) studieren an der Universität.",
           "focus": "учатся",
           "distractors": [
             "учится",
@@ -4457,14 +4457,15 @@
           "noOrder": true
         },
         {
-          "id": "a2-instr-means-9",
-          "text": "Ночью я сплю, а днём работаю.",
-          "reading": "Но́чью я сплю, а днём рабо́таю.",
-          "translation": "Nachts schlafe ich, und tagsüber arbeite ich.",
-          "focus": "Ночью",
+          "id": "a2-instr-means-5",
+          "text": "Зимой здесь очень холодно.",
+          "reading": "Зимо́й здесь о́чень хо́лодно.",
+          "translation": "Im Winter ist es hier sehr kalt.",
+          "focus": "Зимой",
           "distractors": [
-            "Ночь",
-            "Ночи"
+            "Зима",
+            "Зиму",
+            "В зиме"
           ],
           "noOrder": true
         },
@@ -5187,9 +5188,9 @@
         },
         {
           "id": "a2-aspect-future-2",
-          "text": "Вечером я буду смотреть телевизор.",
-          "reading": "Ве́чером я бу́ду смотре́ть телеви́зор.",
-          "translation": "Heute Abend werde ich fernsehen.",
+          "text": "Вечером я буду смотреть фильм.",
+          "reading": "Ве́чером я бу́ду смотре́ть фильм.",
+          "translation": "Heute Abend werde ich einen Film sehen.",
           "focus": "смотреть",
           "distractors": [
             "посмотреть",
@@ -5335,14 +5336,14 @@
         },
         {
           "id": "a2-aspect-pairs-5",
-          "text": "Вчера я купил новый телефон.",
-          "reading": "Вчера́ я купи́л но́вый телефо́н.",
-          "translation": "Gestern habe ich ein neues Handy gekauft.",
-          "focus": "купил",
+          "text": "Я хочу купить новый телефон.",
+          "reading": "Я хочу́ купи́ть но́вый телефо́н.",
+          "translation": "Ich möchte ein neues Handy kaufen.",
+          "focus": "купить",
           "distractors": [
-            "купить",
             "куплю",
-            "покупаю"
+            "покупаю",
+            "купил"
           ],
           "noOrder": true
         },
@@ -5490,13 +5491,13 @@
       "examples": [
         {
           "id": "a2-idti-hodit-1",
-          "text": "Ты где? — Я иду домой.",
-          "reading": "Ты где? — Я иду́ домо́й.",
-          "translation": "Wo bist du? – Ich bin auf dem Weg nach Hause.",
+          "text": "Не могу говорить, я иду на работу.",
+          "reading": "Не могу́ говори́ть, я иду́ на рабо́ту.",
+          "translation": "Ich kann gerade nicht reden, ich bin auf dem Weg zur Arbeit.",
           "focus": "иду",
           "distractors": [
             "хожу",
-            "идёшь",
+            "идёт",
             "идти"
           ],
           "noOrder": true
@@ -6521,11 +6522,11 @@
           "text": "Я работаю с девяти до пяти.",
           "reading": "Я рабо́таю с девяти́ до пяти́.",
           "translation": "Ich arbeite von neun bis fünf.",
-          "focus": "девяти до пяти",
+          "focus": "девяти",
           "distractors": [
-            "девять до пять",
-            "девятью до пятью",
-            "девятом до пятом"
+            "девять",
+            "девятью",
+            "девятом"
           ],
           "noOrder": true
         },
@@ -7591,7 +7592,7 @@
         "Ohne Präfix sind идти́ und ходи́ть beide unvollendet: Das eine bezeichnet eine Bewegung in eine Richtung, das andere die Bewegung allgemein oder einen Weg hin und zurück. Mit einem Präfix werden die beiden zu einem gewöhnlichen Aspektpaar. Das Verb auf -ходи́ть ist unvollendet, das Verb auf -йти vollendet: приходи́ть / прийти́ (kommen), уходи́ть / уйти́ (weggehen), подходи́ть / подойти́, переходи́ть / перейти́, заходи́ть / зайти́. Das gilt für при-, у-, под-, от-, пере-, про-, за-, до-, об-, в-, вы-. Bei вы- trägt das vollendete Verb die Betonung immer auf dem Präfix: вы́йти, вы́йду, вы́шел (aber выходи́ть, выхожу́). Eine Ausnahme: по- bildet kein Paar. Die Verben пойти́ und пое́хать haben keinen unvollendeten Partner, und походи́ть und пое́здить heißen „eine Weile herumgehen, herumfahren“, nicht „losgehen, losfahren“. Vorsicht auch bei с-: сходи́ть in Сходи́ в магази́н ist vollendet und heißt „hingehen und zurückkommen“ (etwa: Geh mal schnell in den Laden). Daneben gibt es ein gleich lautendes, aber anderes Verb: сходи́ть / сойти́ ist ein normales Aspektpaar mit der Bedeutung „aussteigen, hinuntergehen“. Beide Verben haben dieselben Formen, deshalb kann я схожу́ zweierlei heißen: Я схожу́ в магази́н (Ich gehe mal schnell in den Laden; vollendet, Zukunft), Я схожу́ на сле́дующей (Ich steige an der nächsten aus; unvollendet, Präsens). Für „aussteigen“ sagt man im Alltag meist выходи́ть: Вы выхо́дите на сле́дующей? (Steigen Sie an der nächsten aus?)",
         "Bei е́хать (mit einem Fahrzeug) wird das unvollendete Verb nicht aus е́здить gebildet; es endet auf -езжа́ть und gehört zur e-Konjugation: приезжа́ть / прие́хать, уезжа́ть / уе́хать, заезжа́ть / зае́хать. Zur Schreibung: Nach под-, от-, об- und в- behält das Verb auf -езжа́ть das Härtezeichen (подъезжа́ть, отъезжа́ть, объезжа́ть, въезжа́ть); das zusätzliche о steht dagegen nur im Verb auf -йти: подходи́ть / подойти́, отходи́ть / отойти́, обходи́ть / обойти́, входи́ть / войти́. Präsens (unvollendeter Aspekt): я прихожу́, ты прихо́дишь, они́ прихо́дят; я приезжа́ю, ты приезжа́ешь, они́ приезжа́ют. Zukunft (vollendeter Aspekt): я приду́, ты придёшь, они́ приду́т; я прие́ду, ты прие́дешь, они́ прие́дут.",
         "Jetzt gelten die normalen Aspektregeln. Das Deutsche kennt keinen Aspekt, du sagst immer „kommen“ oder „wegfahren“; im Russischen musst du wählen. Den unvollendeten Aspekt nimmst du für Gewohnheiten und wiederholte Wege: Ка́ждый день я ухожу́ в во́семь. Он ча́сто прихо́дит к нам. Ebenso für einen Vorgang, der gerade läuft: Я уже́ ухожу́ (Ich gehe jetzt, ich bin schon auf dem Sprung). Auch bei Einladungen steht der Imperativ des unvollendeten Verbs: Приходи́те к нам в го́сти! (Besuchen Sie uns doch!) Заходи́те! (Kommen Sie herein!) Den vollendeten Aspekt nimmst du für ein einzelnes, abgeschlossenes Ankommen oder Weggehen mit Ergebnis und für ein einzelnes Ereignis in der Zukunft: Он пришёл (Er ist gekommen, er ist jetzt da), Ма́ма прие́дет за́втра (Mama kommt morgen). Bei einer geplanten, festen Ankunft oder Abreise steht wie im Deutschen oft auch das Präsens, und zwar das Präsens des unvollendeten Verbs: За́втра ма́ма приезжа́ет (Morgen kommt Mama). Я уезжа́ю в пя́тницу (Ich fahre am Freitag weg). Anders im Nebensatz mit когда́, der sich auf ein einzelnes künftiges Ereignis bezieht: Dort steht das vollendete Futur, wo das Deutsche das Präsens hat: Когда́ ма́ма прие́дет, мы пойдём в парк (Wenn Mama da ist, gehen wir in den Park). Das Präfix behält in beiden Verben seine Bedeutung: прихо́дит heißt „kommt“, nicht „geht umher“. Ein Verb auf -ходи́ть mit Präfix verhält sich also nicht wie ходи́ть (Bewegung allgemein). In der Vergangenheit kann приходи́л allerdings „kam und ging wieder“ bedeuten; siehe unten.",
-        "Achte auf die Vergangenheit. Ива́н пришёл (vollendet) bedeutet ohne weiteren Zusammenhang: Er ist gekommen, und das Ergebnis besteht noch – Ivan ist jetzt bei uns. Deshalb kannst du sagen: Ива́н пришёл и ждёт тебя́ на ку́хне. In einer Erzählung reiht пришёл dagegen einfach Ereignisse aneinander: Он пришёл, поу́жинал и ушёл (Er kam, aß zu Abend und ging). Die Vergangenheit des unvollendeten Verbs bezeichnet oft einen Besuch, der schon vorbei ist. Вчера́ к тебе́ приходи́л Ива́н (Gestern war Ivan bei dir) heißt: Ivan war da und ist wieder gegangen, ähnlich wie bei был. Darum passt приходи́л nicht zu „und wartet auf dich“: Er ist nicht mehr da. Genauso bedeutet Ле́том к нам приезжа́ла сестра́: Im Sommer hat uns meine Schwester besucht und ist dann wieder nach Hause gefahren."
+        "Achte auf die Vergangenheit. Ива́н пришёл (vollendet) bedeutet ohne weiteren Zusammenhang: Er ist gekommen, und das Ergebnis besteht noch – Iwan ist jetzt bei uns. Deshalb kannst du sagen: Ива́н пришёл и ждёт тебя́ на ку́хне. In einer Erzählung reiht пришёл dagegen einfach Ereignisse aneinander: Он пришёл, поу́жинал и ушёл (Er kam, aß zu Abend und ging). Die Vergangenheit des unvollendeten Verbs bezeichnet oft einen Besuch, der schon vorbei ist. Вчера́ к тебе́ приходи́л Ива́н (Gestern war Iwan bei dir) heißt: Iwan war da und ist wieder gegangen, ähnlich wie bei был. Darum passt приходи́л nicht zu „und wartet auf dich“: Er ist nicht mehr da. Genauso bedeutet Ле́том к нам приезжа́ла сестра́: Im Sommer hat uns meine Schwester besucht und ist dann wieder nach Hause gefahren."
       ],
       "examples": [
         {
@@ -7624,7 +7625,7 @@
           "id": "b1-motion-pairs-3",
           "text": "Иван пришёл и ждёт тебя на кухне.",
           "reading": "Ива́н пришёл и ждёт тебя́ на ку́хне.",
-          "translation": "Ivan ist gekommen und wartet in der Küche auf dich.",
+          "translation": "Iwan ist gekommen und wartet in der Küche auf dich.",
           "focus": "пришёл",
           "distractors": [
             "приходил",
@@ -7697,7 +7698,7 @@
       "body": [
         "Das Pronomen себя́ weist immer auf die Person zurück, die die Handlung ausführt, meist auf das Subjekt desselben Satzes. Im Deutschen gibt es „sich“ nur in der 3. Person und bei „Sie“; in der 1. und 2. Person sagst du mich, mir, dich, dir, uns, euch: Ich sehe mich im Spiegel. Im Russischen steht in allen Personen себя́: Я ви́жу себя́ в зе́ркале, Они́ ви́дят себя́ в зе́ркале. Es ändert sich also nicht nach Person, Geschlecht oder Zahl, nur nach dem Fall. Einen Nominativ gibt es nicht, denn себя́ kann nie Subjekt sein. Die Formen: себя́ im Genitiv und Akkusativ (кого́?), себе́ im Dativ und Präpositiv (кому́? о ком?), собо́й im Instrumental (с кем?). Bei einem Infinitiv oder Imperativ weist себя́ auf die Person zurück, die diese Handlung ausführt: Ма́ма попроси́ла сы́на взять с собо́й зонт (Die Mutter hat ihren Sohn gebeten, einen Schirm mitzunehmen; с собо́й meint den Sohn). Расскажи́те о себе́ (Erzählen Sie etwas über sich).",
         "Setze себя́ meist dort, wo das Deutsche ein Reflexivpronomen als Objekt oder nach einer Präposition hat (zu den Verben auf -ся siehe unten): Я купи́л себе́ кни́гу (Ich habe mir ein Buch gekauft), Он ду́мает то́лько о себе́ (Er denkt nur an sich). Beachte: Auf Deutsch denkt man „an“ jemanden, auf Russisch heißt es ду́мать о + Präpositiv. Einige feste Wendungen solltest du dir merken: у себя́ до́ма (bei sich zu Hause), взять с собо́й (mitnehmen), чу́вствовать себя́ (sich fühlen): Как вы себя́ чу́вствуете? (Wie fühlen Sie sich? / Wie fühlt ihr euch?) In vier Fällen steht kein себя́. Erstens: Viele Verben, deren Handlung auf das Subjekt selbst zurückwirkt, enden stattdessen auf -ся, ähnlich wie deutsche reflexive Verben: мы́ться (sich waschen), одева́ться (sich anziehen). Aber nicht jedes deutsche „sich“ wird zu -ся: „sich fühlen“ heißt чу́вствовать себя́. Zweitens: Das deutsche „mir“ bei Körperteilen fällt im Russischen meist weg: Я мо́ю ру́ки (Ich wasche mir die Hände), nicht Я мо́ю себе́ ру́ки. Drittens: „selbst“ im Sinn von „ohne Hilfe“ heißt сам, сама́, са́ми: Я сде́лал э́то сам (Ich habe das selbst gemacht); eine Frau sagt: Я сде́лала э́то сама́. Viertens: Bedeutet „sich“, „uns“ oder „euch“ so viel wie „einander“, steht nicht себя́, sondern друг дру́га oder ein Verb auf -ся: Они́ лю́бят друг дру́га (Sie lieben sich), Мы уви́димся за́втра (Wir sehen uns morgen). Они́ лю́бят себя́ hieße: Jeder liebt sich selbst.",
-        "Vergleiche себя́ mit den Personalpronomen. In der 3. Person weisen его́, ему́, её, им nicht auf die Person zurück, die die Handlung desselben Verbs ausführt (meist das Subjekt); sie meinen eine andere Person: Он ду́мает о себе́ heißt, er denkt an sich selbst; Он ду́мает о нём heißt, er denkt an einen anderen Mann. Das ist wie im Deutschen: Er denkt an sich, er denkt an ihn. Gehört das Pronomen zu einem anderen Verb, kann es dagegen das Subjekt meinen: In Ма́ма попроси́ла сы́на помо́чь ей meint ей die Mutter, denn helfen soll der Sohn. Anders als im Deutschen weisen aber auch мне, тебе́, нам normalerweise nicht auf das Subjekt zurück: Sag Я купи́ла себе́ пла́тье, nicht Я купи́ла мне пла́тье, auch wenn es auf Deutsch „Ich habe mir ein Kleid gekauft“ heißt. Ива́н купи́л себе́ часы́: Die Uhr ist für Ivan selbst; Ива́н купи́л ему́ часы́: Die Uhr ist für einen anderen Mann. In Ива́н позвони́л Макси́му и пригласи́л его́ в кино́ ist Maxim der Eingeladene, deshalb ist его́ richtig; себя́ würde heißen, dass Ivan sich selbst eingeladen hat. (Nebenbei: звони́ть verlangt den Dativ, Макси́му, anders als „jemanden anrufen“ mit Akkusativ.) Beim Mitnehmen steht immer с собо́й, ganz gleich, wer etwas mitnimmt: Возьми́ с собо́й зонт (Nimm einen Schirm mit), nicht с тобо́й."
+        "Vergleiche себя́ mit den Personalpronomen. In der 3. Person weisen его́, ему́, её, им nicht auf die Person zurück, die die Handlung desselben Verbs ausführt (meist das Subjekt); sie meinen eine andere Person: Он ду́мает о себе́ heißt, er denkt an sich selbst; Он ду́мает о нём heißt, er denkt an einen anderen Mann. Das ist wie im Deutschen: Er denkt an sich, er denkt an ihn. Gehört das Pronomen zu einem anderen Verb, kann es dagegen das Subjekt meinen: In Ма́ма попроси́ла сы́на помо́чь ей meint ей die Mutter, denn helfen soll der Sohn. Anders als im Deutschen weisen aber auch мне, тебе́, нам normalerweise nicht auf das Subjekt zurück: Sag Я купи́ла себе́ пла́тье, nicht Я купи́ла мне пла́тье, auch wenn es auf Deutsch „Ich habe mir ein Kleid gekauft“ heißt. Ива́н купи́л себе́ часы́: Die Uhr ist für Iwan selbst; Ива́н купи́л ему́ часы́: Die Uhr ist für einen anderen Mann. In Ива́н позвони́л Макси́му и пригласи́л его́ в кино́ ist Maxim der Eingeladene, deshalb ist его́ richtig; себя́ würde heißen, dass Iwan sich selbst eingeladen hat. (Nebenbei: звони́ть verlangt den Dativ, Макси́му, anders als „jemanden anrufen“ mit Akkusativ.) Beim Mitnehmen steht immer с собо́й, ganz gleich, wer etwas mitnimmt: Возьми́ с собо́й зонт (Nimm einen Schirm mit), nicht с тобо́й."
       ],
       "examples": [
         {
@@ -7769,7 +7770,7 @@
           "id": "b1-sebya-6",
           "text": "Иван позвонил Максиму и пригласил его в кино.",
           "reading": "Ива́н позвони́л Макси́му и пригласи́л его́ в кино́.",
-          "translation": "Ivan hat Maxim angerufen und ihn ins Kino eingeladen.",
+          "translation": "Iwan hat Maxim angerufen und ihn ins Kino eingeladen.",
           "focus": "его",
           "distractors": [
             "себя",
@@ -7796,7 +7797,7 @@
       "body": [
         "Die Wendung друг дру́га heißt „einander“. Sie besteht aus zwei Formen von друг (Freund), gilt aber für alle: Eltern, Kollegen, sogar Katzen. Auch bei Frauen bleibt sie männlich: Ма́ша и А́нна лю́бят друг дру́га (nicht подру́га подру́гу). Das erste Wort ändert sich nie. Das zweite steht in dem Fall, den das Verb verlangt, wie jedes Objekt: Они́ лю́бят друг дру́га (Akkusativ, люби́ть кого́?), Мы пи́шем друг дру́гу (Dativ, писа́ть кому́?), Они́ интересу́ются друг дру́гом (Instrumental). Die Wendung ist für мы, вы und они́ gleich; sie braucht mindestens zwei Personen, daher steht das Verb meist im Plural (aber Вся семья́ помога́ет друг дру́гу: Die ganze Familie hilft sich gegenseitig). Einen Nominativ gibt es nicht: друг дру́га kann nie Subjekt sein. Wichtig für Deutschsprachige: Im Deutschen drückst du „einander“ oft mit „sich“, „uns“ oder „euch“ aus: „Sie lieben sich“, „Wir schreiben uns oft“. Mit себя́ geht das im Russischen nicht: Они́ лю́бят себя́ heißt, jeder liebt sich selbst. Für die gegenseitige Liebe brauchst du друг дру́га.",
         "Verlangt das Verb eine Präposition, steht sie in der Mitte, zwischen den beiden Wörtern: друг с дру́гом (miteinander), друг о дру́ге (übereinander), друг без дру́га (ohneeinander), друг к дру́гу (zueinander), друг на дру́га (aufeinander, etwa in смотре́ть друг на дру́га, einander ansehen). Das zweite Wort steht in dem Fall, den die Präposition verlangt. Im Deutschen steht die Präposition vorn (miteinander, voneinander), daher sagen Lernende gern с друг дру́гом. Im korrekten Russisch steht die Präposition nie vor dem ersten друг; in nachlässiger Umgangssprache hörst du с друг дру́гом oft, es ist aber ein Fehler. Beispiele: Они́ до́лго говори́ли друг с дру́гом (Sie haben lange miteinander geredet). Они́ не мо́гут жить друг без дру́га (Sie können nicht ohneeinander leben).",
-        "Bei manchen Verben drückt -ся schon „einander“ aus; sie brauchen kein друг дру́га: встреча́ться / встре́титься (sich treffen), целова́ться (sich küssen), обнима́ться (sich umarmen), знако́миться (sich kennenlernen), ссо́риться (sich streiten). Bei einigen kannst du zur Betonung друг с дру́гом hinzufügen (Они́ ча́сто ссо́рятся друг с дру́гом), meist reicht aber -ся. Мы встре́тились у метро́ в шесть heißt: Wir haben uns um sechs an der Metrostation getroffen; -ся entspricht hier dem deutschen „uns“. Vorsicht: Ohne nähere Angabe bedeutet Они́ встреча́ются oft „Sie sind ein Paar“; für ein einzelnes Treffen nennst du Ort oder Zeit. Ohne -ся braucht встре́тили ein Objekt: Мы встре́тили Ива́на (Wir sind Ivan begegnet). Ist nur eine Person Subjekt, nennst du die andere mit с + Instrumental: Я встре́тилась с подру́гой у метро́. Он поссо́рился с бра́том. Beachte den Unterschied: встре́титься с кем heißt „sich mit jemandem treffen“ (meist verabredet), встре́тить кого́ heißt „jemandem begegnen“ (oft zufällig) oder „jemanden abholen“: Я встре́тил Ива́на в магази́не (Ich bin Ivan im Laden begegnet). Мы встре́тили ма́му на вокза́ле (Wir haben Mama vom Bahnhof abgeholt). Hat ein Verb keine Form auf -ся mit der Bedeutung „einander“, wie люби́ть, писа́ть oder помога́ть, nimmst du друг дру́га im verlangten Fall (лю́бят друг дру́га, помога́ют друг дру́гу). Gibt es eine solche Form, ist sie im Alltag die übliche Wahl. Bei einigen dieser Verben ist auch die Form ohne -ся mit друг дру́га richtig, aber seltener: Они́ обня́ли друг дру́га, Они́ поцелова́ли друг дру́га. Das gilt nicht für alle: ссо́рить und знако́мить ohne -ся bedeuten etwas anderes (andere entzweien, jemanden vorstellen), also sag Они́ ссо́рятся, nicht Они́ ссо́рят друг дру́га."
+        "Bei manchen Verben drückt -ся schon „einander“ aus; sie brauchen kein друг дру́га: встреча́ться / встре́титься (sich treffen), целова́ться (sich küssen), обнима́ться (sich umarmen), знако́миться (sich kennenlernen), ссо́риться (sich streiten). Bei einigen kannst du zur Betonung друг с дру́гом hinzufügen (Они́ ча́сто ссо́рятся друг с дру́гом), meist reicht aber -ся. Мы встре́тились у метро́ в шесть heißt: Wir haben uns um sechs an der Metrostation getroffen; -ся entspricht hier dem deutschen „uns“. Vorsicht: Ohne nähere Angabe bedeutet Они́ встреча́ются oft „Sie sind ein Paar“; für ein einzelnes Treffen nennst du Ort oder Zeit. Ohne -ся braucht встре́тили ein Objekt: Мы встре́тили Ива́на (Wir sind Iwan begegnet). Ist nur eine Person Subjekt, nennst du die andere mit с + Instrumental: Я встре́тилась с подру́гой у метро́. Он поссо́рился с бра́том. Beachte den Unterschied: встре́титься с кем heißt „sich mit jemandem treffen“ (meist verabredet), встре́тить кого́ heißt „jemandem begegnen“ (oft zufällig) oder „jemanden abholen“: Я встре́тил Ива́на в магази́не (Ich bin Iwan im Laden begegnet). Мы встре́тили ма́му на вокза́ле (Wir haben Mama vom Bahnhof abgeholt). Hat ein Verb keine Form auf -ся mit der Bedeutung „einander“, wie люби́ть, писа́ть oder помога́ть, nimmst du друг дру́га im verlangten Fall (лю́бят друг дру́га, помога́ют друг дру́гу). Gibt es eine solche Form, ist sie im Alltag die übliche Wahl. Bei einigen dieser Verben ist auch die Form ohne -ся mit друг дру́га richtig, aber seltener: Они́ обня́ли друг дру́га, Они́ поцелова́ли друг дру́га. Das gilt nicht für alle: ссо́рить und знако́мить ohne -ся bedeuten etwas anderes (andere entzweien, jemanden vorstellen), also sag Они́ ссо́рятся, nicht Они́ ссо́рят друг дру́га."
       ],
       "examples": [
         {
@@ -8126,7 +8127,7 @@
       ],
       "body": [
         "Diese Wörter sehen aus wie die ни-Wörter der vorigen Lektion, beginnen aber mit не, und dieses не ist immer betont: не́кого (es gibt niemanden, den ...), не́чего (es gibt nichts zu ...), не́где (es gibt keinen Ort, wo ...), не́куда (es gibt keinen Ort, wohin ...), не́когда (es ist keine Zeit, ... zu ...). Не́кого und не́чего haben keinen Nominativ; sie werden dekliniert wie кто und что: не́кому (es gibt niemanden, dem ...), не́чем (es gibt nichts, womit ...). Mit Präposition schreibt man wie bei ни drei getrennte Wörter, aber не bleibt betont: Мне не с кем поговори́ть (ich habe niemanden zum Reden). Sprich не с кем wie ein einziges Wort mit der Betonung auf не: NE-s-kem, nicht ne-s-KEM. Eine Wendung kennst du schon: Спаси́бо! — Не за что (gern geschehen; wörtlich etwa „es gibt nichts, wofür“), gesprochen NE-sa-schto. Achte auf die Schreibung: Die Betonung liegt auf не, das Fragewort ist also unbetont und wird mit е geschrieben, nicht mit ё: Нам не о чем говори́ть (wir haben uns nichts zu sagen; gesprochen NE-o-tschem), aber ни о чём.",
-        "Diese Sätze haben kein Subjekt im Nominativ, und das eigentliche Verb steht im Infinitiv. Du nimmst eines dieser Wörter und einen Infinitiv, und die Person steht im Dativ (кому́?): Мне не́когда чита́ть (ich habe keine Zeit zum Lesen), Ему́ не́чего де́лать (er hat nichts zu tun), Нам не́куда идти́ (wir haben keinen Ort, an den wir gehen können), Ей не́кому позвони́ть (sie hat niemanden, den sie anrufen könnte). Das deutsche „ich habe“ wird hier also nicht übersetzt; der Dativ erinnert eher an „mir ist kalt“. Achte auch auf den Fall: „Anrufen“ verlangt den Akkusativ, звони́ть aber den Dativ, deshalb heißt es не́кому позвони́ть, nicht не́кого. Ist aus dem Zusammenhang klar, was gemeint ist, kann der Infinitiv wegfallen: Извини́, мне не́когда (entschuldige, ich habe keine Zeit). Für die Vergangenheit kommt бы́ло dazu, für die Zukunft бу́дет. Beide bleiben unverändert, egal wer gemeint ist (nicht был, nicht была́): Мне бы́ло не́где спать (ich hatte keinen Platz zum Schlafen), За́втра мне бу́дет не́когда обе́дать (morgen habe ich keine Zeit zum Mittagessen). Ein zweites не kommt nie dazu: Ein betontes не reicht. Не́чего mit unvollendetem Infinitiv kann auch heißen „es gibt keinen Grund dazu“ oder „das hat keinen Sinn“: Не́чего пла́кать! (hör auf zu weinen, dazu gibt es keinen Grund!)",
+        "Diese Sätze haben kein Subjekt im Nominativ, und das eigentliche Verb steht im Infinitiv. Du nimmst eines dieser Wörter und einen Infinitiv, und die Person steht im Dativ (кому́?): Мне не́когда чита́ть (ich habe keine Zeit zum Lesen), Ему́ не́чего де́лать (er hat nichts zu tun), Нам не́куда идти́ (wir können nirgendwohin gehen), Ей не́кому позвони́ть (sie hat niemanden, den sie anrufen könnte). Das deutsche „ich habe“ wird hier also nicht übersetzt; der Dativ erinnert eher an „mir ist kalt“. Achte auch auf den Fall: „Anrufen“ verlangt den Akkusativ, звони́ть aber den Dativ, deshalb heißt es не́кому позвони́ть, nicht не́кого. Ist aus dem Zusammenhang klar, was gemeint ist, kann der Infinitiv wegfallen: Извини́, мне не́когда (entschuldige, ich habe keine Zeit). Für die Vergangenheit kommt бы́ло dazu, für die Zukunft бу́дет. Beide bleiben unverändert, egal wer gemeint ist (nicht был, nicht была́): Мне бы́ло не́где спать (ich hatte keinen Platz zum Schlafen), За́втра мне бу́дет не́когда обе́дать (morgen habe ich keine Zeit zum Mittagessen). Ein zweites не kommt nie dazu: Ein betontes не reicht. Не́чего mit unvollendetem Infinitiv kann auch heißen „es gibt keinen Grund dazu“ oder „das hat keinen Sinn“: Не́чего пла́кать! (hör auf zu weinen, dazu gibt es keinen Grund!)",
         "Man verwechselt diese Wörter leicht mit den ни-Wörtern, zumal sie ähnlich klingen. Он ничего́ не де́лает ist eine einfache Aussage über ihn: Er tut nichts (vielleicht ist er faul). Ему́ не́чего де́лать heißt: Es gibt für ihn nichts zu tun; der Grund liegt nicht bei ihm, sondern in den Umständen. Der ни-Satz hier hat ein Subjekt im Nominativ (он) und ein konjugiertes Verb mit не; der Satz mit betontem не hat die Person im Dativ (ему́), einen Infinitiv und kein zweites не. Eine Hilfe ist das deutsche „zu“ mit Infinitiv: Wo du „nichts zu tun“ oder „keine Zeit zu lesen“ sagst, passt meist das Wort mit betontem не. Achte auch auf die Betonung: ничего́ ist am Ende betont, не́чего am Anfang. Bei diesen Wörtern ist das zugleich die Rechtschreibregel: Ist die Vorsilbe betont, schreibt man не (не́чего), ist sie unbetont, schreibt man ни (ничего́). Für das normale не vor dem Verb gilt das nicht: Я не зна́ю. Das Kontrastbeispiel zeigt den ни-Satz."
       ],
       "examples": [
@@ -8158,7 +8159,7 @@
           "id": "b1-nekogo-3",
           "text": "Нам некуда идти.",
           "reading": "Нам не́куда идти́.",
-          "translation": "Wir haben keinen Ort, an den wir gehen können.",
+          "translation": "Wir können nirgendwohin gehen.",
           "focus": "некуда",
           "distractors": [
             "некого",

@@ -1,0 +1,2018 @@
+[
+	{
+		"id": "b2-context-0001",
+		"section": "vocab",
+		"type": "context",
+		"stem": "El （　　） para entregar la solicitud de la beca termina el viernes 16 de enero, así que no lo dejes para el último día.",
+		"choices": [
+			"plazo",
+			"paso",
+			"puesto"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "A “plazo” is the time limit for doing something. A “paso” (step) and a “puesto” (post, stall) do not end on a date.",
+			"de": "„Plazo“ ist die Frist, bis zu der man etwas erledigen muss. „Paso“ (Schritt) und „puesto“ (Stelle, Stand) enden nicht an einem Datum."
+		},
+		"tests": {
+			"word": {
+				"form": "plazo"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0002",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Cuando llegó la （　　） de la luz de diciembre, Nerea vio que había pagado casi el doble que en verano.",
+		"choices": [
+			"factura",
+			"entrada",
+			"receta"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "The “factura de la luz” is the electricity bill. An “entrada” is a ticket or entrance, a “receta” a recipe or prescription.",
+			"de": "Die „factura de la luz“ ist die Stromrechnung. „Entrada“ ist eine Eintrittskarte, „receta“ ein Rezept."
+		},
+		"tests": {
+			"word": {
+				"form": "factura"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0003",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Antes de reformar la cocina, pedimos un （　　） a tres empresas para comparar precios.",
+		"choices": [
+			"recado",
+			"resumen",
+			"presupuesto"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "To compare prices you ask firms for a “presupuesto” (quote, estimate). A “resumen” is a summary, a “recado” an errand or message.",
+			"de": "Um Preise zu vergleichen, bittet man Firmen um einen „presupuesto“ (Kostenvoranschlag). „Resumen“ ist eine Zusammenfassung, „recado“ eine Besorgung oder Nachricht."
+		},
+		"tests": {
+			"word": {
+				"form": "presupuesto"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0004",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Con el carné de estudiante te hacen un （　　） del veinte por ciento en las entradas del teatro.",
+		"choices": [
+			"recibo",
+			"descuento",
+			"aumento"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "A student card gets you a “descuento” (discount). An “aumento” (increase) would make the tickets dearer; a “recibo” is a receipt.",
+			"de": "Mit dem Studentenausweis bekommt man einen „descuento“ (Rabatt). Ein „aumento“ (Erhöhung) würde die Karten teurer machen; „recibo“ ist eine Quittung."
+		},
+		"tests": {
+			"word": {
+				"form": "descuento"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0005",
+		"section": "vocab",
+		"type": "context",
+		"stem": "El fisioterapeuta me （　　） que caminara media hora cada día para mejorar la espalda.",
+		"choices": [
+			"aconsejó",
+			"prohibió",
+			"ocultó"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "“Aconsejó” (advised) fits: walking is meant to help the back. “Prohibió” (forbade) contradicts “para mejorar”, and “ocultó” (hid) makes no sense.",
+			"de": "„Aconsejó“ (riet) passt: Das Gehen soll dem Rücken helfen. „Prohibió“ (verbot) widerspricht „para mejorar“, „ocultó“ (verbarg) ergibt keinen Sinn."
+		},
+		"tests": {
+			"word": {
+				"form": "aconsejar"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0006",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Como el paquete llegó roto, Iker fue a la oficina de Correos a （　　） el dinero del envío.",
+		"choices": [
+			"prestar",
+			"apostar",
+			"reclamar"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "“Reclamar” means to claim or demand back, here the postage for a broken parcel. “Prestar” is to lend, “apostar” to bet.",
+			"de": "„Reclamar“ heißt zurückfordern, hier das Porto für ein kaputtes Paket. „Prestar“ ist verleihen, „apostar“ wetten."
+		},
+		"tests": {
+			"word": {
+				"form": "reclamar"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0007",
+		"section": "vocab",
+		"type": "context",
+		"stem": "El conductor tuvo que （　　） de golpe porque un perro cruzó la carretera.",
+		"choices": [
+			"frenar",
+			"aparcar",
+			"arrancar"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "When a dog crosses the road, a driver has to “frenar” (brake) suddenly. “Arrancar” is to start off, “aparcar” to park.",
+			"de": "Wenn ein Hund über die Straße läuft, muss man plötzlich „frenar“ (bremsen). „Arrancar“ ist anfahren, „aparcar“ parken."
+		},
+		"tests": {
+			"word": {
+				"form": "frenar"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0008",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Hemos comprado una mesa tan grande que no （　　） por la puerta del salón.",
+		"choices": [
+			"queda",
+			"cabe",
+			"sirve"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "“No cabe” means it does not fit through. “Servir” (to be useful) and “quedar” (to remain, to suit) are not used for fitting through a door.",
+			"de": "„No cabe“ heißt: Sie passt nicht hindurch. „Servir“ (taugen) und „quedar“ (bleiben, stehen) sagt man nicht für das Durchpassen."
+		},
+		"tests": {
+			"word": {
+				"form": "caber"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0009",
+		"section": "vocab",
+		"type": "context",
+		"stem": "La profesora tarda una semana en （　　） los exámenes porque escribe comentarios en cada uno.",
+		"choices": [
+			"corregir",
+			"copiar",
+			"ensayar"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "A teacher who writes comments on each exam is “corregir” (marking) them. “Copiar” is to copy, “ensayar” to rehearse.",
+			"de": "Eine Lehrerin, die zu jeder Prüfung Kommentare schreibt, ist am „corregir“ (Korrigieren). „Copiar“ ist abschreiben, „ensayar“ proben."
+		},
+		"tests": {
+			"word": {
+				"form": "corregir"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0010",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Para comprar el piso, Lucía y Andrei pidieron un （　　） al banco a treinta años.",
+		"choices": [
+			"préstamo",
+			"regalo",
+			"recibo"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "A bank gives a “préstamo” (loan) over thirty years. A “regalo” is a present, a “recibo” a receipt.",
+			"de": "Eine Bank gibt einen „préstamo“ (Kredit) über dreißig Jahre. „Regalo“ ist ein Geschenk, „recibo“ eine Quittung."
+		},
+		"tests": {
+			"word": {
+				"form": "préstamo"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0011",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Se me cayó el café en la （　　） del salón y ahora tiene una mancha enorme.",
+		"choices": [
+			"chimenea",
+			"ventana",
+			"alfombra"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Coffee that falls lands on the “alfombra” (rug) and leaves a stain. Coffee does not fall onto a “chimenea” (fireplace) or a “ventana” (window).",
+			"de": "Kaffee, der herunterfällt, landet auf der „alfombra“ (Teppich) und hinterlässt einen Fleck. Auf „chimenea“ (Kamin) oder „ventana“ (Fenster) fällt er nicht."
+		},
+		"tests": {
+			"word": {
+				"form": "alfombra"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0012",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Desde que trabaja desde casa, Rocío ha cambiado su （　　）: se levanta más tarde y sale a correr antes de comer.",
+		"choices": [
+			"herencia",
+			"matrícula",
+			"rutina"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Getting up later and running before lunch describe a daily “rutina” (routine). A “herencia” is an inheritance, a “matrícula” an enrolment or number plate.",
+			"de": "Später aufstehen und vor dem Essen laufen beschreiben eine „rutina“ (Tagesablauf). „Herencia“ ist ein Erbe, „matrícula“ eine Einschreibung oder ein Kennzeichen."
+		},
+		"tests": {
+			"word": {
+				"form": "rutina"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0013",
+		"section": "vocab",
+		"type": "context",
+		"stem": "El hotel ofrece a cada （　　） un desayuno gratuito y una botella de agua en la habitación.",
+		"choices": [
+			"vecino",
+			"inquilino",
+			"huésped"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "A person staying in a hotel is a “huésped” (guest). A “vecino” is a neighbour and an “inquilino” a tenant who rents a flat.",
+			"de": "Wer in einem Hotel wohnt, ist ein „huésped“ (Gast). „Vecino“ ist ein Nachbar, „inquilino“ ein Mieter einer Wohnung."
+		},
+		"tests": {
+			"word": {
+				"form": "huésped"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0014",
+		"section": "vocab",
+		"type": "context",
+		"stem": "No seas tan （　　） con el camarero; él no tiene la culpa de que la cocina vaya lenta.",
+		"choices": [
+			"grosero",
+			"tímido",
+			"generoso"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "“No seas tan grosero” (rude) fits: you should not be rude to the waiter, as the delay is not his fault. Being “generoso” or “tímido” has nothing to do with blame.",
+			"de": "„No seas tan grosero“ (unhöflich) passt: Man soll den Kellner nicht anfahren, er ist nicht schuld. „Generoso“ (großzügig) und „tímido“ (schüchtern) passen nicht zur Schuldfrage."
+		},
+		"tests": {
+			"word": {
+				"form": "grosero"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0015",
+		"section": "vocab",
+		"type": "context",
+		"stem": "La primera edición del festival fue un （　　）: vinieron solo cuarenta personas y llovió todo el fin de semana.",
+		"choices": [
+			"fracaso",
+			"triunfo",
+			"regalo"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Only forty visitors and rain all weekend make it a “fracaso” (failure). A “triunfo” is a success, the opposite.",
+			"de": "Nur vierzig Besucher und Regen das ganze Wochenende: Das ist ein „fracaso“ (Misserfolg). „Triunfo“ (Erfolg) ist das Gegenteil."
+		},
+		"tests": {
+			"word": {
+				"form": "fracaso"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0016",
+		"section": "vocab",
+		"type": "context",
+		"stem": "En la reunión, Ainhoa presentó una （　　） para que la oficina cerrara los viernes por la tarde en verano.",
+		"choices": [
+			"despedida",
+			"propuesta",
+			"sorpresa"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "In a meeting you present a “propuesta” (proposal) to change something. A “despedida” is a farewell, a “sorpresa” a surprise.",
+			"de": "In einer Besprechung legt man eine „propuesta“ (Vorschlag) vor. „Despedida“ ist ein Abschied, „sorpresa“ eine Überraschung."
+		},
+		"tests": {
+			"word": {
+				"form": "propuesta"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0017",
+		"section": "vocab",
+		"type": "context",
+		"stem": "El mensaje de la compañía era tan （　　） que ninguno de nosotros entendió si el vuelo estaba cancelado o no.",
+		"choices": [
+			"confuso",
+			"alegre",
+			"amable"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Nobody understood the message because it was “confuso” (unclear, confusing). Being “amable” (kind) or “alegre” (cheerful) does not stop you understanding it.",
+			"de": "Niemand verstand die Nachricht, weil sie „confuso“ (unklar) war. „Amable“ (freundlich) oder „alegre“ (fröhlich) verhindern das Verstehen nicht."
+		},
+		"tests": {
+			"word": {
+				"form": "confuso"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0018",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Este pan está hecho con una （　　） de harina de trigo y de centeno.",
+		"choices": [
+			"mancha",
+			"lista",
+			"mezcla"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Two kinds of flour together make a “mezcla” (mixture). A “lista” is a list, a “mancha” a stain.",
+			"de": "Zwei Mehlsorten zusammen ergeben eine „mezcla“ (Mischung). „Lista“ ist eine Liste, „mancha“ ein Fleck."
+		},
+		"tests": {
+			"word": {
+				"form": "mezcla"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0019",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Es un cliente （　　）: viene a desayunar aquí casi todos los días desde hace diez años.",
+		"choices": [
+			"habitual",
+			"ocasional",
+			"ausente"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Someone who comes almost every day is a “cliente habitual” (regular). “Ocasional” (occasional) and “ausente” (absent) say the opposite.",
+			"de": "Wer fast täglich kommt, ist ein „cliente habitual“ (Stammkunde). „Ocasional“ (gelegentlich) und „ausente“ (abwesend) sagen das Gegenteil."
+		},
+		"tests": {
+			"word": {
+				"form": "habitual"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0020",
+		"section": "vocab",
+		"type": "context",
+		"stem": "La Vuelta pasa por nuestro pueblo en la cuarta （　　）, que va de Lugo a Ourense.",
+		"choices": [
+			"salida",
+			"parada",
+			"etapa"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "A section of a cycling race from one town to another is an “etapa” (stage). A “parada” (stop) and a “salida” (start, exit) do not go from Lugo to Ourense.",
+			"de": "Ein Abschnitt eines Radrennens von Ort zu Ort ist eine „etapa“ (Etappe). „Parada“ (Haltestelle) und „salida“ (Start, Ausgang) führen nicht von Lugo nach Ourense."
+		},
+		"tests": {
+			"word": {
+				"form": "etapa"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0021",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Mi hermano no （　　） la lactosa, así que siempre compra leche de avena.",
+		"choices": [
+			"aprueba",
+			"tolera",
+			"cobra"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "“No tolera la lactosa” means his body cannot handle lactose. “Cobrar” is to charge, “aprobar” to pass or approve.",
+			"de": "„No tolera la lactosa“ heißt, er verträgt keine Laktose. „Cobrar“ ist kassieren, „aprobar“ bestehen oder genehmigen."
+		},
+		"tests": {
+			"word": {
+				"form": "tolerar"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0022",
+		"section": "vocab",
+		"type": "context",
+		"stem": "A Yasmin le costó un poco （　　） al horario español de comidas, sobre todo cenar a las diez.",
+		"choices": [
+			"apuntarse",
+			"negarse",
+			"adaptarse"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "“Adaptarse a” means to get used to new conditions, which can be hard. “Apuntarse a” (to sign up for) and “negarse a” (to refuse) do not fit a timetable you live with.",
+			"de": "„Adaptarse a“ heißt sich anpassen, was schwerfallen kann. „Apuntarse a“ (sich anmelden) und „negarse a“ (sich weigern) passen nicht zu Essenszeiten."
+		},
+		"tests": {
+			"word": {
+				"form": "adaptar"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0023",
+		"section": "vocab",
+		"type": "context",
+		"stem": "¿Puedes （　　） cuánto nos va a costar la gasolina del viaje a Cádiz?",
+		"choices": [
+			"cargar",
+			"calcular",
+			"cumplir"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "To find out how much the petrol will cost, you “calcular” (calculate) it. “Cumplir” is to fulfil, “cargar” to load or charge.",
+			"de": "Um die Benzinkosten herauszufinden, muss man „calcular“ (berechnen). „Cumplir“ ist erfüllen, „cargar“ laden."
+		},
+		"tests": {
+			"word": {
+				"form": "calcular"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0024",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Hugo pasó su （　　） en un pueblo de Teruel y todavía recuerda los veranos en el río.",
+		"choices": [
+			"herencia",
+			"infancia",
+			"distancia"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "“Pasar la infancia” means to spend one's childhood somewhere. “Distancia” (distance) and “herencia” (inheritance) cannot be spent in a village.",
+			"de": "„Pasar la infancia“ heißt, seine Kindheit irgendwo verbringen. „Distancia“ (Entfernung) und „herencia“ (Erbe) verbringt man nicht in einem Dorf."
+		},
+		"tests": {
+			"word": {
+				"form": "infancia"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0025",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Si tienes algún （　　） como tos o dolor de garganta, mejor quédate en casa y no vengas a la oficina.",
+		"choices": [
+			"síntoma",
+			"consejo",
+			"horario"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Cough and a sore throat are a “síntoma” (symptom) of illness. A “consejo” is a piece of advice, a “horario” a timetable.",
+			"de": "Husten und Halsschmerzen sind ein „síntoma“ (Symptom). „Consejo“ ist ein Rat, „horario“ ein Zeitplan."
+		},
+		"tests": {
+			"word": {
+				"form": "síntoma"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0026",
+		"section": "vocab",
+		"type": "context",
+		"stem": "A: Mamá, ¿cuándo era lo de la dentista?\nB: El jueves 12 de febrero a las nueve. Apúntalo en tu （　　）, que siempre se te olvida.",
+		"choices": [
+			"maleta",
+			"cartera",
+			"agenda"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "You write an appointment in your “agenda” (diary, planner). You do not write things in a “maleta” (suitcase) or a “cartera” (wallet).",
+			"de": "Einen Termin schreibt man in die „agenda“ (Terminkalender). In „maleta“ (Koffer) oder „cartera“ (Geldbörse) schreibt man nichts."
+		},
+		"tests": {
+			"word": {
+				"form": "agenda"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0027",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Mi abuela tiene un （　　） casero para todo: para el resfriado, por ejemplo, miel con limón.",
+		"choices": [
+			"recuerdo",
+			"recado",
+			"remedio"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Honey with lemon against a cold is a “remedio casero” (home remedy). A “recuerdo” is a memory or souvenir, a “recado” an errand.",
+			"de": "Honig mit Zitrone gegen Erkältung ist ein „remedio casero“ (Hausmittel). „Recuerdo“ ist eine Erinnerung, „recado“ eine Besorgung."
+		},
+		"tests": {
+			"word": {
+				"form": "remedio"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0028",
+		"section": "vocab",
+		"type": "context",
+		"stem": "El personal del hotel fue muy （　　）: nos subieron las maletas y nos recomendaron restaurantes del barrio.",
+		"choices": [
+			"atento",
+			"perezoso",
+			"ruidoso"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Staff who carry your bags and give tips are “atento” (attentive, helpful). “Ruidoso” (noisy) and “perezoso” (lazy) do not match what they did.",
+			"de": "Personal, das Koffer trägt und Tipps gibt, ist „atento“ (aufmerksam). „Ruidoso“ (laut) und „perezoso“ (faul) passen nicht dazu."
+		},
+		"tests": {
+			"word": {
+				"form": "atento"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0029",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Desde que tengo huerto, como de forma más （　　）: muchas verduras y poca carne.",
+		"choices": [
+			"amable",
+			"saludable",
+			"probable"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Lots of vegetables and little meat is eating in a “saludable” (healthy) way. “Probable” (likely) and “amable” (kind) do not describe a diet.",
+			"de": "Viel Gemüse und wenig Fleisch heißt „saludable“ (gesund) essen. „Probable“ (wahrscheinlich) und „amable“ (freundlich) beschreiben keine Ernährung."
+		},
+		"tests": {
+			"word": {
+				"form": "saludable"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0030",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Después de correr, es importante （　　） las piernas para evitar dolores al día siguiente.",
+		"choices": [
+			"tirar",
+			"apretar",
+			"estirar"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "After running you “estirar” (stretch) your legs. “Tirar” is to throw or pull, “apretar” to squeeze.",
+			"de": "Nach dem Laufen soll man die Beine „estirar“ (dehnen). „Tirar“ ist werfen oder ziehen, „apretar“ drücken."
+		},
+		"tests": {
+			"word": {
+				"form": "estirar"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0031",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Cierra la （　　）, por favor, que entra mucho sol y no veo bien la pantalla del ordenador.",
+		"choices": [
+			"nevera",
+			"cortina",
+			"alfombra"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "To keep the sun out you close the “cortina” (curtain). A “nevera” (fridge) and an “alfombra” (rug) do not let sun in.",
+			"de": "Gegen die Sonne zieht man die „cortina“ (Vorhang) zu. „Nevera“ (Kühlschrank) und „alfombra“ (Teppich) lassen keine Sonne herein."
+		},
+		"tests": {
+			"word": {
+				"form": "cortina"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0032",
+		"section": "vocab",
+		"type": "context",
+		"stem": "La gran （　　） de este año en la feria del libro de Albacete es una zona para leer al aire libre.",
+		"choices": [
+			"mentira",
+			"tristeza",
+			"novedad"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Something new this year is a “novedad” (novelty, new feature). A “mentira” is a lie and “tristeza” sadness.",
+			"de": "Etwas, das dieses Jahr neu ist, ist eine „novedad“ (Neuheit). „Mentira“ ist eine Lüge, „tristeza“ Traurigkeit."
+		},
+		"tests": {
+			"word": {
+				"form": "novedad"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0033",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Antes de las vacaciones tenía tanto （　　） en el trabajo que dormía mal todas las noches.",
+		"choices": [
+			"estrés",
+			"ahorro",
+			"sueño"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Too much “estrés” (stress) at work makes you sleep badly. Having a lot of “sueño” (sleepiness) would not cause bad sleep, and “ahorro” (saving) makes no sense here.",
+			"de": "Zu viel „estrés“ (Stress) bei der Arbeit lässt einen schlecht schlafen. Viel „sueño“ (Müdigkeit) führt nicht zu schlechtem Schlaf, „ahorro“ (Ersparnis) passt gar nicht."
+		},
+		"tests": {
+			"word": {
+				"form": "estrés"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0034",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Sé （　　） con esa caja, que dentro van las copas de cristal de mi madre.",
+		"choices": [
+			"curioso",
+			"gracioso",
+			"cuidadoso"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Glasses inside mean you must be “cuidadoso” (careful). “Curioso” (curious) and “gracioso” (funny) have nothing to do with fragile things.",
+			"de": "Gläser in der Kiste heißt, man muss „cuidadoso“ (vorsichtig) sein. „Curioso“ (neugierig) und „gracioso“ (witzig) passen nicht."
+		},
+		"tests": {
+			"word": {
+				"form": "cuidadoso"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0035",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Después de ver el piso, （　　） la idea de alquilarlo: era demasiado oscuro y daba a un patio.",
+		"choices": [
+			"descartamos",
+			"cumplimos",
+			"celebramos"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "“Descartamos” (we ruled out) the idea because the flat was too dark. “Cumplir” is to fulfil, and “celebrar” (celebrate) contradicts the reason given.",
+			"de": "Wegen der dunklen Wohnung „descartamos“ (verwarfen wir) die Idee. „Cumplir“ ist erfüllen, und „celebrar“ (feiern) widerspricht dem Grund."
+		},
+		"tests": {
+			"word": {
+				"form": "descartar"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0036",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Tras dos años en la empresa, Gorka pidió un （　　） de sueldo y se lo dieron.",
+		"choices": [
+			"recorte",
+			"resumen",
+			"aumento"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "After two years you ask for an “aumento de sueldo” (pay rise). Nobody asks for a “recorte” (cut), and a “resumen” is a summary.",
+			"de": "Nach zwei Jahren bittet man um einen „aumento de sueldo“ (Gehaltserhöhung). Um einen „recorte“ (Kürzung) bittet niemand, „resumen“ ist eine Zusammenfassung."
+		},
+		"tests": {
+			"word": {
+				"form": "aumento"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0037",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Llevo una hora （　　） en la M-30 porque ha habido un accidente y no se mueve ningún coche.",
+		"choices": [
+			"alojado",
+			"apuntado",
+			"atascado"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "When no car moves after an accident, you are “atascado” (stuck in traffic). “Alojado” (staying, lodged) and “apuntado” (signed up) do not fit a motorway.",
+			"de": "Wenn sich nach einem Unfall kein Auto bewegt, steckt man „atascado“ (im Stau fest). „Alojado“ (untergebracht) und „apuntado“ (angemeldet) passen nicht zur Autobahn."
+		},
+		"tests": {
+			"word": {
+				"form": "atascado"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0038",
+		"section": "vocab",
+		"type": "context",
+		"stem": "El portero del equipo no podrá jugar el domingo por una （　　） en la rodilla.",
+		"choices": [
+			"lección",
+			"sesión",
+			"lesión"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "A “lesión” is an injury, here to the knee. A “lección” is a lesson and a “sesión” a session; they look similar but are not in a knee.",
+			"de": "„Lesión“ ist eine Verletzung, hier am Knie. „Lección“ (Lektion) und „sesión“ (Sitzung) sehen ähnlich aus, passen aber nicht."
+		},
+		"tests": {
+			"word": {
+				"form": "lesión"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0039",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Para la mudanza alquilamos una （　　） donde cabían el sofá, la cama y todas las cajas.",
+		"choices": [
+			"furgoneta",
+			"bicicleta",
+			"motocicleta"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "A sofa, a bed and boxes fit into a “furgoneta” (van). They do not fit on a “motocicleta” or a “bicicleta”.",
+			"de": "Sofa, Bett und Kisten passen in eine „furgoneta“ (Transporter). Auf „motocicleta“ oder „bicicleta“ passen sie nicht."
+		},
+		"tests": {
+			"word": {
+				"form": "furgoneta"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0040",
+		"section": "vocab",
+		"type": "context",
+		"stem": "A: Estoy en tu calle, pero no encuentro tu portal.\nB: Espera, que te mando la （　　） por el móvil.",
+		"choices": [
+			"contraseña",
+			"ubicación",
+			"invitación"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "To find a door you need the “ubicación” (location) sent to your phone. An “invitación” (invitation) or a “contraseña” (password) will not show you the way.",
+			"de": "Um eine Haustür zu finden, braucht man die „ubicación“ (Standort) aufs Handy. „Invitación“ (Einladung) oder „contraseña“ (Passwort) zeigen nicht den Weg."
+		},
+		"tests": {
+			"word": {
+				"form": "ubicación"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0041",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Le regalé a Marta un libro de cocina vasca y （　　） de lleno: le encantó.",
+		"choices": [
+			"dudé",
+			"acerté",
+			"fallé"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "“Acerté de lleno” (I got it exactly right): she loved it. “Fallé” (I got it wrong) contradicts “le encantó”, and “dudar de lleno” is not said.",
+			"de": "„Acerté de lleno“ heißt, ich habe voll ins Schwarze getroffen: Es gefiel ihr. „Fallé“ (ich lag falsch) widerspricht „le encantó“, „dudar de lleno“ sagt man nicht."
+		},
+		"tests": {
+			"word": {
+				"form": "acertar"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0042",
+		"section": "vocab",
+		"type": "context",
+		"stem": "No puedo leer en el barco porque con las olas enseguida me （　　） y tengo que salir a cubierta.",
+		"choices": [
+			"mareo",
+			"peino",
+			"enfado"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Waves make you seasick: “me mareo”. “Enfadarse” (get angry) and “peinarse” (comb one's hair) are not caused by waves.",
+			"de": "Wellen machen seekrank: „me mareo“ (mir wird übel), also geht man an Deck. „Enfadarse“ (sich ärgern) und „peinarse“ (sich kämmen) haben nichts mit Wellen zu tun."
+		},
+		"tests": {
+			"word": {
+				"form": "marear"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0043",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Para el examen, intenta （　　） cada tema en una sola página con las ideas principales.",
+		"choices": [
+			"resumir",
+			"sumar",
+			"alargar"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Putting a topic on one page with the main ideas is “resumir” (to summarise). “Alargar” (lengthen) is the opposite, and “sumar” is to add up numbers.",
+			"de": "Ein Thema auf einer Seite mit den Hauptgedanken: das ist „resumir“ (zusammenfassen). „Alargar“ (verlängern) ist das Gegenteil, „sumar“ heißt addieren."
+		},
+		"tests": {
+			"word": {
+				"form": "resumir"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0044",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Si no llevas la tarjeta de embarque en el móvil, puedes （　　） una copia en las máquinas del aeropuerto.",
+		"choices": [
+			"envolver",
+			"firmar",
+			"imprimir"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "A paper copy from a machine is something you “imprimir” (print). You do not “firmar” (sign) or “envolver” (wrap) a copy at a machine.",
+			"de": "Eine Kopie am Automaten kann man „imprimir“ (ausdrucken). Man muss sie nicht „firmar“ (unterschreiben) oder „envolver“ (einpacken)."
+		},
+		"tests": {
+			"word": {
+				"form": "imprimir"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0045",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Se nos （　　） una rueda en la autopista y tuvimos que esperar a la grúa casi una hora.",
+		"choices": [
+			"secó",
+			"pinchó",
+			"apagó"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "A tyre that gets a puncture: “se nos pinchó una rueda” (we got a flat tyre). A tyre does not “apagarse” (switch off) or “secarse” (dry).",
+			"de": "Ein Reifen mit Loch: „se nos pinchó una rueda“ (wir hatten einen Platten). Ein Reifen kann nicht „apagarse“ (ausgehen) oder „secarse“ (trocknen)."
+		},
+		"tests": {
+			"word": {
+				"form": "pinchar"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0046",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ese ventilador apenas （　　） la habitación; si queremos dormir bien, necesitamos un aire acondicionado.",
+		"choices": [
+			"ilumina",
+			"calienta",
+			"refresca"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "A fan is meant to “refrescar” (cool) the room, which is why they want air conditioning. A fan does not “calentar” (heat) or “iluminar” (light up) a room.",
+			"de": "Ein Ventilator soll den Raum „refrescar“ (kühlen), deshalb wollen sie eine Klimaanlage. Er soll nicht „calentar“ (heizen) oder „iluminar“ (beleuchten)."
+		},
+		"tests": {
+			"word": {
+				"form": "refrescar"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0047",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Me pusieron una （　　） de doscientos euros por aparcar en una zona de carga y descarga.",
+		"choices": [
+			"nota",
+			"receta",
+			"multa"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Parking in the wrong place gets you a “multa” (fine). A “nota” is a note or mark, a “receta” a recipe or prescription.",
+			"de": "Falschparken bringt eine „multa“ (Strafzettel, Bußgeld). „Nota“ ist eine Notiz oder Note, „receta“ ein Rezept."
+		},
+		"tests": {
+			"word": {
+				"form": "multa"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0048",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Mañana no hay metro porque los conductores están de （　　） para pedir mejores horarios.",
+		"choices": [
+			"broma",
+			"moda",
+			"huelga"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Workers who stop working to ask for better hours are “de huelga” (on strike). “Estar de moda” (in fashion) and “estar de broma” (joking) do not stop the metro.",
+			"de": "Wer die Arbeit niederlegt, um bessere Arbeitszeiten zu fordern, ist „de huelga“ (im Streik). „De moda“ (in Mode) und „de broma“ (im Scherz) passen nicht."
+		},
+		"tests": {
+			"word": {
+				"form": "huelga"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0049",
+		"section": "vocab",
+		"type": "context",
+		"stem": "En abril vamos a la （　　） de Sevilla con unos amigos de Triana que tienen caseta.",
+		"choices": [
+			"oferta",
+			"feria",
+			"fecha"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "The “Feria de Abril” in Seville is a big fair with “casetas” (marquees). An “oferta” is a special offer and a “fecha” a date; you cannot go to them.",
+			"de": "Die „Feria“ von Sevilla ist ein großes Volksfest mit „casetas“ (Festzelten). „Oferta“ (Angebot) und „fecha“ (Datum) kann man nicht besuchen."
+		},
+		"tests": {
+			"word": {
+				"form": "feria"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0050",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Leer un rato antes de dormir es un （　　） que me relaja mucho y que no quiero perder.",
+		"choices": [
+			"defecto",
+			"hábito",
+			"permiso"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Something you do every night and want to keep is a “hábito” (habit). A “defecto” (fault) is not relaxing, and a “permiso” is a permission.",
+			"de": "Etwas, das man jeden Abend tut und behalten will, ist ein „hábito“ (Gewohnheit). Ein „defecto“ (Fehler) entspannt nicht, „permiso“ ist eine Erlaubnis."
+		},
+		"tests": {
+			"word": {
+				"form": "hábito"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0051",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Antes de meter el jersey en la lavadora, mira la （　　） para ver a qué temperatura se lava.",
+		"choices": [
+			"factura",
+			"etiqueta",
+			"manga"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Washing instructions are on the “etiqueta” (label). The “manga” (sleeve) and a “factura” (bill) do not tell you the temperature.",
+			"de": "Die Waschanleitung steht auf dem „etiqueta“ (Etikett). „Manga“ (Ärmel) und „factura“ (Rechnung) nennen keine Temperatur."
+		},
+		"tests": {
+			"word": {
+				"form": "etiqueta"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0052",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Al final de la cena, el padre de la novia levantó la copa e hizo un （　　） por la felicidad de los dos.",
+		"choices": [
+			"brindis",
+			"resumen",
+			"recado"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Raising your glass for someone's happiness is a “brindis” (toast). A “recado” is an errand, a “resumen” a summary.",
+			"de": "Das Glas für das Glück anderer heben: das ist ein „brindis“ (Trinkspruch). „Recado“ ist eine Besorgung, „resumen“ eine Zusammenfassung."
+		},
+		"tests": {
+			"word": {
+				"form": "brindis"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0053",
+		"section": "vocab",
+		"type": "context",
+		"stem": "El médico le ha puesto a mi tío Fermín una （　　） sin sal porque tiene la tensión alta.",
+		"choices": [
+			"multa",
+			"dieta",
+			"cita"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "For high blood pressure a doctor prescribes a “dieta sin sal” (salt-free diet). A “multa” (fine) and a “cita” (appointment) cannot be salt-free.",
+			"de": "Bei Bluthochdruck verordnet der Arzt eine „dieta sin sal“ (salzlose Diät). „Multa“ (Bußgeld) und „cita“ (Termin) können nicht salzlos sein."
+		},
+		"tests": {
+			"word": {
+				"form": "dieta"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0054",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Fue un （　　） saber que el tren solo llevaba diez minutos de retraso y que llegaríamos a la boda.",
+		"choices": [
+			"susto",
+			"alivio",
+			"fallo"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Good news after worrying is an “alivio” (relief). A “susto” (fright) does not fit “solo diez minutos”, and a “fallo” is a mistake.",
+			"de": "Gute Nachricht nach Sorge ist ein „alivio“ (Erleichterung). „Susto“ (Schreck) passt nicht zu „solo diez minutos“, „fallo“ ist ein Fehler."
+		},
+		"tests": {
+			"word": {
+				"form": "alivio"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0055",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ten cuidado con ese escalón, que por la noche es muy fácil （　　） con él y caerse.",
+		"choices": [
+			"soñar",
+			"tropezar",
+			"quedar"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "With a step in the dark you can “tropezar” (trip) and fall. “Soñar con” (dream of) and “quedar con” (meet up with) do not lead to a fall.",
+			"de": "An einer Stufe im Dunkeln kann man „tropezar“ (stolpern) und fallen. „Soñar con“ (träumen von) und „quedar con“ (sich verabreden) führen nicht zu einem Sturz."
+		},
+		"tests": {
+			"word": {
+				"form": "tropezar"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0056",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ana prefiere pasar el invierno en Lanzarote porque allí el clima es mucho más （　　）.",
+		"choices": [
+			"lluvioso",
+			"cálido",
+			"fresco"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "People go south in winter because the climate is “cálido” (warm). A “fresco” (cool) or “lluvioso” (rainy) climate is no reason to go there in winter.",
+			"de": "Im Winter fährt man in den Süden, weil das Klima „cálido“ (warm) ist. „Fresco“ (kühl) oder „lluvioso“ (regnerisch) wäre kein Grund dafür."
+		},
+		"tests": {
+			"word": {
+				"form": "cálido"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0057",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Dicen que tomar mucho el sol sin protección hace （　　） la piel antes de tiempo.",
+		"choices": [
+			"brillar",
+			"crecer",
+			"envejecer"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Too much sun makes the skin “envejecer” (age) early. Skin does not “crecer” (grow) or “brillar” (shine) from the sun before its time.",
+			"de": "Zu viel Sonne lässt die Haut früh „envejecer“ (altern). „Crecer“ (wachsen) und „brillar“ (glänzen) passen nicht zu „antes de tiempo“."
+		},
+		"tests": {
+			"word": {
+				"form": "envejecer"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0058",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Desde que sus hijos viven fuera, Carmen siente mucha （　　） y por eso se ha apuntado a un club de lectura.",
+		"choices": [
+			"envidia",
+			"soledad",
+			"sed"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "When your children have moved away you may feel “soledad” (loneliness), and a club helps. “Envidia” (envy) and “sed” (thirst) are not cured by a reading club.",
+			"de": "Wenn die Kinder weggezogen sind, fühlt man „soledad“ (Einsamkeit), ein Club hilft dagegen. Gegen „envidia“ (Neid) oder „sed“ (Durst) hilft er nicht."
+		},
+		"tests": {
+			"word": {
+				"form": "soledad"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0059",
+		"section": "vocab",
+		"type": "context",
+		"stem": "En la entrevista, la directora me dijo que （　　） mucho la experiencia en el extranjero.",
+		"choices": [
+			"valoraba",
+			"gastaba",
+			"olvidaba"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "An employer “valoraba” (valued, appreciated) experience abroad. You do not “gastar” (spend) experience, and “olvidar” (forget) makes no sense here.",
+			"de": "Eine Arbeitgeberin „valoraba“ (schätzte) Auslandserfahrung. Erfahrung kann man nicht „gastar“ (ausgeben), und „olvidar“ (vergessen) ergibt keinen Sinn."
+		},
+		"tests": {
+			"word": {
+				"form": "valorar"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0060",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Para la boda de su prima, Mateo eligió un traje （　　）, gris oscuro y sin adornos.",
+		"choices": [
+			"sobrio",
+			"alegre",
+			"llamativo"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Dark grey and without decoration is “sobrio” (plain, understated). “Alegre” (cheerful) and “llamativo” (eye-catching) contradict “sin adornos”.",
+			"de": "Dunkelgrau und ohne Verzierung ist „sobrio“ (schlicht). „Alegre“ (fröhlich) und „llamativo“ (auffällig) widersprechen „sin adornos“."
+		},
+		"tests": {
+			"word": {
+				"form": "sobrio"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0061",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Esta tarde voy a （　　） los apuntes de historia, que mañana tengo el examen a primera hora.",
+		"choices": [
+			"borrar",
+			"repasar",
+			"regalar"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Before an exam you “repasar” (go over, revise) your notes. You would not “borrar” (delete) or “regalar” (give away) them.",
+			"de": "Vor einer Prüfung muss man die Notizen „repasar“ (wiederholen). Man würde sie nicht „borrar“ (löschen) oder „regalar“ (verschenken)."
+		},
+		"tests": {
+			"word": {
+				"form": "repasar"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0062",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Tu artículo tiene dos mil palabras y la revista solo acepta mil; tendrás que （　　） algunos párrafos.",
+		"choices": [
+			"recortar",
+			"añadir",
+			"alargar"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "A text that is too long must be cut: “recortar” (cut down). “Añadir” (add) and “alargar” (lengthen) would make it even longer.",
+			"de": "Ein zu langer Text muss gekürzt werden: „recortar“ (kürzen). „Añadir“ (hinzufügen) und „alargar“ (verlängern) machen ihn länger."
+		},
+		"tests": {
+			"word": {
+				"form": "recortar"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0063",
+		"section": "vocab",
+		"type": "context",
+		"stem": "No estoy enfadado contigo; todo fue un （　　）: yo entendí el sábado y tú habías dicho el domingo.",
+		"choices": [
+			"encuentro",
+			"acuerdo",
+			"malentendido"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Understanding Saturday when Sunday was said is a “malentendido” (misunderstanding). An “acuerdo” is an agreement, an “encuentro” a meeting.",
+			"de": "Samstag verstehen, wo Sonntag gesagt wurde, ist ein „malentendido“ (Missverständnis). „Acuerdo“ ist eine Einigung, „encuentro“ ein Treffen."
+		},
+		"tests": {
+			"word": {
+				"form": "malentendido"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0064",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Deja （　　） el agua un par de minutos antes de echar los macarrones.",
+		"choices": [
+			"enfriar",
+			"hervir",
+			"congelar"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Pasta goes into water that is boiling: “hervir” (boil). “Enfriar” (cool) and “congelar” (freeze) are wrong for cooking pasta.",
+			"de": "Nudeln kommen in kochendes Wasser: „hervir“ (kochen). „Enfriar“ (abkühlen) und „congelar“ (einfrieren) passen nicht zum Nudelkochen."
+		},
+		"tests": {
+			"word": {
+				"form": "hervir"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0065",
+		"section": "vocab",
+		"type": "context",
+		"stem": "El lavavajillas nuevo es tan （　　） que a veces no sabes si está funcionando o no.",
+		"choices": [
+			"ruidoso",
+			"pesado",
+			"silencioso"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "If you cannot tell whether it is on, it is “silencioso” (quiet). “Ruidoso” (noisy) is the opposite, and “pesado” (heavy) has nothing to do with it.",
+			"de": "Wenn man nicht merkt, ob sie läuft, ist sie „silencioso“ (leise). „Ruidoso“ (laut) ist das Gegenteil, „pesado“ (schwer) passt nicht."
+		},
+		"tests": {
+			"word": {
+				"form": "silencioso"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0066",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Perdona el （　　）, es que todavía no he deshecho las maletas de la mudanza.",
+		"choices": [
+			"retraso",
+			"ruido",
+			"desorden"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Unpacked suitcases everywhere cause “desorden” (mess). Suitcases do not explain “ruido” (noise) or a “retraso” (delay).",
+			"de": "Nicht ausgepackte Koffer bedeuten „desorden“ (Unordnung). „Ruido“ (Lärm) oder „retraso“ (Verspätung) erklären sie nicht."
+		},
+		"tests": {
+			"word": {
+				"form": "desorden"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0067",
+		"section": "vocab",
+		"type": "context",
+		"stem": "El ambiente en la reunión estaba muy （　　） porque nadie quería trabajar el día de Navidad.",
+		"choices": [
+			"tenso",
+			"alegre",
+			"tranquilo"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "When nobody wants to work at Christmas, the mood is “tenso” (tense). “Tranquilo” (calm) and “alegre” (cheerful) do not fit the conflict.",
+			"de": "Wenn niemand an Weihnachten arbeiten will, ist die Stimmung „tenso“ (angespannt). „Tranquilo“ (ruhig) und „alegre“ (fröhlich) passen nicht zum Streit."
+		},
+		"tests": {
+			"word": {
+				"form": "tenso"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0068",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Mi madre siempre dice que hay que （　　） los problemas en lugar de esconderlos.",
+		"choices": [
+			"aumentar",
+			"afrontar",
+			"adornar"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "The opposite of hiding problems is to “afrontar” (face) them. “Adornar” (decorate) and “aumentar” (increase) are not what you do instead of hiding them.",
+			"de": "Das Gegenteil von Probleme verstecken ist, sie zu „afrontar“ (anzugehen). „Adornar“ (schmücken) und „aumentar“ (vergrößern) passen nicht."
+		},
+		"tests": {
+			"word": {
+				"form": "afrontar"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0069",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Me sacaste de un （　　） cuando me prestaste dinero para el taxi; no llevaba nada encima.",
+		"choices": [
+			"apuro",
+			"apunte",
+			"ahorro"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "“Sacar a alguien de un apuro” means to help someone out of a difficult spot. An “ahorro” is a saving and an “apunte” a note.",
+			"de": "„Sacar a alguien de un apuro“ heißt, jemandem aus der Klemme helfen. „Ahorro“ ist eine Ersparnis, „apunte“ eine Notiz."
+		},
+		"tests": {
+			"word": {
+				"form": "apuro"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0070",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Si tienes alguna （　　） para mejorar nuestra web, escríbenos un correo.",
+		"choices": [
+			"sorpresa",
+			"sugerencia",
+			"carrera"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "An idea for improving something is a “sugerencia” (suggestion). A “sorpresa” is a surprise, a “carrera” a race or degree course.",
+			"de": "Eine Idee zur Verbesserung ist eine „sugerencia“ (Vorschlag). „Sorpresa“ ist eine Überraschung, „carrera“ ein Rennen oder Studium."
+		},
+		"tests": {
+			"word": {
+				"form": "sugerencia"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0071",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Gonzalo ha perdido las llaves y tiene que llamar a alguien para que le cambie la （　　） de la puerta.",
+		"choices": [
+			"pintura",
+			"cerradura",
+			"cortina"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "After losing your keys, you change the “cerradura” (lock). Changing the “cortina” (curtain) or the “pintura” (paint) does not help.",
+			"de": "Nach dem Verlust der Schlüssel tauscht man die „cerradura“ (Schloss). „Cortina“ (Vorhang) oder „pintura“ (Farbe) helfen nicht."
+		},
+		"tests": {
+			"word": {
+				"form": "cerradura"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0072",
+		"section": "vocab",
+		"type": "context",
+		"stem": "La lavadora todavía está en （　　）, así que la reparación no nos costará nada.",
+		"choices": [
+			"garantía",
+			"oferta",
+			"venta"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "A repair that costs nothing means the machine is “en garantía” (under warranty). “En venta” (for sale) and “en oferta” (on offer) do not make repairs free.",
+			"de": "Eine kostenlose Reparatur heißt, das Gerät ist „en garantía“ (in der Garantie). „En venta“ (zu verkaufen) und „en oferta“ (im Angebot) machen Reparaturen nicht gratis."
+		},
+		"tests": {
+			"word": {
+				"form": "garantía"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0073",
+		"section": "vocab",
+		"type": "context",
+		"stem": "A: ¡Ay! ¡Qué （　　） me has dado!\nB: Perdona, Lucas, pensaba que me habías oído entrar.",
+		"choices": [
+			"susto",
+			"gusto",
+			"frío"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Someone who enters without being heard gives you a “susto” (fright). “¡Qué gusto!” expresses pleasure, and “dar frío” does not fit someone coming in.",
+			"de": "Wer unbemerkt hereinkommt, jagt einem einen „susto“ (Schreck) ein. „¡Qué gusto!“ drückt Freude aus, und „frío“ (Kälte) passt nicht zum Hereinkommen."
+		},
+		"tests": {
+			"word": {
+				"form": "susto"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0074",
+		"section": "vocab",
+		"type": "context",
+		"stem": "No oí el （　　） porque estaba en la ducha, y el repartidor se volvió a llevar el paquete.",
+		"choices": [
+			"horno",
+			"timbre",
+			"grifo"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "A delivery driver rings the “timbre” (doorbell). You do not hear a “grifo” (tap) or a “horno” (oven) when someone is at the door.",
+			"de": "Ein Paketbote drückt den „timbre“ (Klingel). „Grifo“ (Wasserhahn) und „horno“ (Ofen) hört man nicht, wenn jemand vor der Tür steht."
+		},
+		"tests": {
+			"word": {
+				"form": "timbre"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0075",
+		"section": "vocab",
+		"type": "context",
+		"stem": "El plazo de （　　） para el curso de catalán de la Escuela Oficial de Idiomas termina el 30 de septiembre.",
+		"choices": [
+			"matrícula",
+			"propina",
+			"mudanza"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Signing up for a course is the “matrícula” (enrolment). A “mudanza” is a house move and a “propina” a tip.",
+			"de": "Die Anmeldung zu einem Kurs heißt „matrícula“ (Einschreibung). „Mudanza“ ist ein Umzug, „propina“ ein Trinkgeld."
+		},
+		"tests": {
+			"word": {
+				"form": "matrícula"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0076",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Hoy （　　） los zapatos que me compré en las rebajas y ya me hacen daño en los dedos.",
+		"choices": [
+			"vendo",
+			"estreno",
+			"tiro"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "“Estreno” (from “estrenar”) means I wear them for the first time, so the new shoes can already hurt. You do not wear shoes you throw away (“tiro”) or sell (“vendo”).",
+			"de": "„Estreno“ (von „estrenar“) heißt, ich trage sie zum ersten Mal, daher drücken die neuen Schuhe schon. Schuhe, die man wegwirft („tiro“) oder verkauft („vendo“), trägt man nicht."
+		},
+		"tests": {
+			"word": {
+				"form": "estrenar"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0077",
+		"section": "vocab",
+		"type": "context",
+		"stem": "En casa de los Etxeberria tienen la （　　） de comer juntos todos los domingos en el caserío de la abuela.",
+		"choices": [
+			"costumbre",
+			"duda",
+			"culpa"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Something a family does every Sunday is a “costumbre” (custom, habit). “Culpa” (fault) and “duda” (doubt) are not things you have the habit of doing.",
+			"de": "Was eine Familie jeden Sonntag tut, ist eine „costumbre“ (Brauch, Gewohnheit). „Culpa“ (Schuld) und „duda“ (Zweifel) passen nicht."
+		},
+		"tests": {
+			"word": {
+				"form": "costumbre"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0078",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Una （　　） de vivir en el centro es que puedes ir andando a casi todas partes.",
+		"choices": [
+			"ventaja",
+			"molestia",
+			"queja"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Walking everywhere is a good point, a “ventaja” (advantage). A “queja” (complaint) and a “molestia” (nuisance) are negative.",
+			"de": "Überall zu Fuß hinkommen ist ein Pluspunkt, eine „ventaja“ (Vorteil). „Queja“ (Beschwerde) und „molestia“ (Störung) sind negativ."
+		},
+		"tests": {
+			"word": {
+				"form": "ventaja"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0079",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Si el tren a Burgos va completo, la única （　　） es ir en autobús, aunque tarda una hora más.",
+		"choices": [
+			"ventaja",
+			"novedad",
+			"alternativa"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Another way to travel when the train is full is an “alternativa” (alternative). A bus that takes longer is no “ventaja” (advantage), and it is no “novedad” (novelty).",
+			"de": "Eine andere Möglichkeit, wenn der Zug voll ist, ist eine „alternativa“ (Alternative). Ein langsamerer Bus ist kein „ventaja“ (Vorteil) und keine „novedad“ (Neuheit)."
+		},
+		"tests": {
+			"word": {
+				"form": "alternativa"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0080",
+		"section": "vocab",
+		"type": "context",
+		"stem": "La comunidad ha recibido una （　　） de los vecinos del primero por el ruido de la terraza del bar.",
+		"choices": [
+			"receta",
+			"oferta",
+			"queja"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Neighbours who are bothered by noise make a “queja” (complaint). An “oferta” (offer) and a “receta” (recipe) are not about noise.",
+			"de": "Nachbarn, die Lärm stört, reichen eine „queja“ (Beschwerde) ein. „Oferta“ (Angebot) und „receta“ (Rezept) haben nichts mit Lärm zu tun."
+		},
+		"tests": {
+			"word": {
+				"form": "queja"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0081",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Había tanta （　　） en la taquilla del cine que nos quedamos sin entradas para la sesión de las ocho.",
+		"choices": [
+			"sombra",
+			"cola",
+			"calma"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "A long “cola” (queue) at the box office means tickets run out. “Calma” (calm) and “sombra” (shade) do not make you miss tickets.",
+			"de": "Eine lange „cola“ (Schlange) an der Kasse heißt, die Karten gehen aus. „Calma“ (Ruhe) und „sombra“ (Schatten) führen nicht dazu."
+		},
+		"tests": {
+			"word": {
+				"form": "cola"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0082",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Se ha （　　） la cafetera y esta mañana he tenido que tomarme el café en el bar de abajo.",
+		"choices": [
+			"apagado",
+			"limpiado",
+			"estropeado"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "If the coffee machine “se ha estropeado” (has broken down), you have to go to the bar. If it had only been cleaned or switched off, you could still use it.",
+			"de": "Wenn die Kaffeemaschine „se ha estropeado“ (kaputtgegangen ist), muss man in die Bar. Gereinigt oder ausgeschaltet könnte man sie noch benutzen."
+		},
+		"tests": {
+			"word": {
+				"form": "estropear"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0083",
+		"section": "vocab",
+		"type": "context",
+		"stem": "El mecánico tiene que （　　） los frenos de mi bici porque no frenan bien en las bajadas.",
+		"choices": [
+			"adornar",
+			"ajustar",
+			"pintar"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Brakes that do not work well must be adjusted: “ajustar”. “Adornar” (decorate) and “pintar” (paint) will not make them brake better.",
+			"de": "Bremsen, die schlecht greifen, muss man „ajustar“ (einstellen). „Adornar“ (schmücken) und „pintar“ (streichen) verbessern das Bremsen nicht."
+		},
+		"tests": {
+			"word": {
+				"form": "ajustar"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0084",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Llévate el paraguas, que está lloviendo mucho y te vas a （　　） hasta los huesos.",
+		"choices": [
+			"mojar",
+			"quemar",
+			"secar"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "In heavy rain without an umbrella you “mojarse” (get wet) to the bone. “Secarse” (get dry) is the opposite, and “quemarse” (get burnt) is not caused by rain.",
+			"de": "Bei starkem Regen ohne Schirm heißt es „te vas a mojar“ (du wirst nass) bis auf die Knochen. „Secarse“ (trocknen) ist das Gegenteil, „quemarse“ (sich verbrennen) passt nicht zu Regen."
+		},
+		"tests": {
+			"word": {
+				"form": "mojar"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0085",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Esta crema te ayudará a （　　） el picor de las picaduras de mosquito.",
+		"choices": [
+			"aumentar",
+			"aliviar",
+			"contagiar"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "A cream for bites helps “aliviar” (relieve) the itching. It should not “aumentar” (increase) it, and itching is not something you “contagiar” (pass on).",
+			"de": "Eine Creme gegen Stiche soll den Juckreiz „aliviar“ (lindern). Sie soll ihn nicht „aumentar“ (verstärken), und Juckreiz kann man nicht „contagiar“ (anstecken)."
+		},
+		"tests": {
+			"word": {
+				"form": "aliviar"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0086",
+		"section": "vocab",
+		"type": "context",
+		"stem": "En el barrio todos （　　） mucho a Julián, porque siempre echa una mano a quien lo necesita.",
+		"choices": [
+			"critican",
+			"aprecian",
+			"evitan"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "People like someone who always helps: they “aprecian” (appreciate, value) him. “Critican” (criticise) and “evitan” (avoid) contradict the reason given.",
+			"de": "Jemanden, der immer hilft, „aprecian“ (schätzen) alle. „Critican“ (kritisieren) und „evitan“ (meiden) widersprechen dem Grund."
+		},
+		"tests": {
+			"word": {
+				"form": "apreciar"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0087",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Como el lunes empieza la huelga de trenes, hemos （　　） el viaje a Zaragoza al domingo.",
+		"choices": [
+			"retrasado",
+			"aplazado",
+			"adelantado"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "“Hemos adelantado” (we have brought forward) the trip to an earlier day, before the strike. “Retrasado” and “aplazado” (postponed) would mean travelling later, during the strike.",
+			"de": "„Hemos adelantado“ (wir haben vorverlegt): Die Reise findet früher statt, vor dem Streik. „Retrasado“ und „aplazado“ (verschoben) hießen später, also während des Streiks."
+		},
+		"tests": {
+			"word": {
+				"form": "adelantar"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0088",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Las entradas para el concierto del grupo Marea Baja se （　　） en menos de una hora.",
+		"choices": [
+			"cansaron",
+			"agotaron",
+			"perdieron"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Tickets that are all sold quickly “se agotaron” (sold out). Tickets cannot “cansarse” (get tired), and “se perdieron” (got lost) does not fit a sale.",
+			"de": "Karten, die schnell weg sind, „se agotaron“ (waren ausverkauft). Karten können nicht „cansarse“ (müde werden), und „se perdieron“ (gingen verloren) passt nicht."
+		},
+		"tests": {
+			"word": {
+				"form": "agotar"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0089",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Lo siento, la habitación doble no está （　　） ese fin de semana; solo nos quedan individuales.",
+		"choices": [
+			"disponible",
+			"amable",
+			"visible"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "A room you can book is “disponible” (available). A room is not “visible” or “amable” (kind) for a booking.",
+			"de": "Ein buchbares Zimmer ist „disponible“ (verfügbar). „Visible“ (sichtbar) und „amable“ (freundlich) passen nicht zur Buchung."
+		},
+		"tests": {
+			"word": {
+				"form": "disponible"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0090",
+		"section": "vocab",
+		"type": "context",
+		"stem": "El alquiler del piso nos parece （　　） para el barrio en el que está y para lo grande que es.",
+		"choices": [
+			"agradable",
+			"culpable",
+			"razonable"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "A rent that matches the area and the size is “razonable” (reasonable). A price is not “culpable” (guilty), and “agradable” (pleasant) does not describe a price.",
+			"de": "Eine Miete, die zu Lage und Größe passt, ist „razonable“ (angemessen). Ein Preis ist nicht „culpable“ (schuldig), „agradable“ (angenehm) passt nicht zu Preisen."
+		},
+		"tests": {
+			"word": {
+				"form": "razonable"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0091",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Este jersey es de una lana muy （　　）; lávalo a mano y con agua fría.",
+		"choices": [
+			"delicada",
+			"barata",
+			"oscura"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Wool that must be washed by hand in cold water is “delicada” (delicate). Being “barata” (cheap) or “oscura” (dark) is no reason to wash it by hand.",
+			"de": "Wolle, die man kalt von Hand wäscht, ist „delicada“ (empfindlich). „Barata“ (billig) oder „oscura“ (dunkel) ist kein Grund für Handwäsche."
+		},
+		"tests": {
+			"word": {
+				"form": "delicado"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0092",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Estoy （　　） de que el vecino de arriba ponga la música alta a las dos de la mañana.",
+		"choices": [
+			"harto",
+			"orgulloso",
+			"encantado"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Loud music at 2 a.m. makes you “harto” (fed up). “Orgulloso” (proud) and “encantado” (delighted) do not fit noise at night.",
+			"de": "Laute Musik um zwei Uhr nachts macht einen „harto“ (genervt, satt). „Orgulloso“ (stolz) und „encantado“ (begeistert) passen nicht zu nächtlichem Lärm."
+		},
+		"tests": {
+			"word": {
+				"form": "harto"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0093",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Perdona que te llame tan tarde, Itziar, pero es algo （　　） y no puede esperar a mañana.",
+		"choices": [
+			"frecuente",
+			"diferente",
+			"urgente"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Something that cannot wait until tomorrow is “urgente” (urgent). “Frecuente” (frequent) and “diferente” (different) do not explain a late call.",
+			"de": "Etwas, das nicht bis morgen warten kann, ist „urgente“ (dringend). „Frecuente“ (häufig) und „diferente“ (anders) erklären keinen späten Anruf."
+		},
+		"tests": {
+			"word": {
+				"form": "urgente"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0094",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Este mes hemos tenido muchos （　　）: el dentista, el seguro del coche y la cuota del gimnasio.",
+		"choices": [
+			"ahorros",
+			"sueldos",
+			"gastos"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "The dentist, insurance and gym fees are things you pay for: “gastos” (expenses). “Ahorros” (savings) and “sueldos” (salaries) are money you keep or get.",
+			"de": "Zahnarzt, Versicherung und Fitnessbeitrag kosten Geld: „gastos“ (Ausgaben). „Ahorros“ (Ersparnisse) und „sueldos“ (Gehälter) sind Geld, das man hat oder bekommt."
+		},
+		"tests": {
+			"word": {
+				"form": "gasto"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0095",
+		"section": "vocab",
+		"type": "context",
+		"stem": "En （　　） alta, los hoteles de la costa de Almería cuestan casi el doble.",
+		"choices": [
+			"ocasión",
+			"temporada",
+			"semana"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "“Temporada alta” is the high season, when hotels are dearer. “Ocasión alta” and “semana alta” are not Spanish expressions.",
+			"de": "„Temporada alta“ ist die Hochsaison, in der Hotels teurer sind. „Ocasión alta“ und „semana alta“ gibt es im Spanischen nicht."
+		},
+		"tests": {
+			"word": {
+				"form": "temporada"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0096",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Esta pieza del puzle no （　　） aquí, Wei; prueba en la esquina de arriba.",
+		"choices": [
+			"suena",
+			"gira",
+			"encaja"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "A puzzle piece that does not fit “no encaja”. A piece does not “girar” (turn) or “sonar” (ring, sound) in a place.",
+			"de": "Ein Puzzleteil, das nicht passt, „no encaja“. Ein Teil kann an einer Stelle nicht „girar“ (sich drehen) oder „sonar“ (klingen)."
+		},
+		"tests": {
+			"word": {
+				"form": "encajar"
+			}
+		}
+	}
+]

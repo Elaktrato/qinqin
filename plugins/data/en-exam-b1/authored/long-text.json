@@ -1,0 +1,1426 @@
+[
+	{
+		"id": "b1-long-text-0001",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Why buy a drill when you can borrow one?\n\nMost of us have things at home that we hardly ever use. Think of the drill you bought for one shelf, or the tent that has been in the cupboard since 2019. In Lancaster, a group of neighbours decided to do something about this. Two years ago they opened a 'Library of Things' in an old bank on Penny Street. It works like a normal library, but instead of books, people borrow objects: ladders, sewing machines, carpet cleaners, camping cookers and even a popcorn machine.\n\nThe idea came from Rhiannon Price, a nurse who had just moved into her first flat. 'I needed a ladder to paint the ceiling, but only for one weekend,' she says. 'A new one cost sixty pounds, and I had nowhere to keep it. I thought there must be other people with the same problem.' She asked on a local website, and within a week forty people had offered to give things they no longer needed.\n\nToday the library has about 350 objects and more than 900 members. Membership is free, but borrowing costs between one and eight pounds a week, depending on the object. The money pays for the rent and for repairs. Before anyone takes a machine home, a volunteer shows them how to use it safely. 'People are often a bit nervous with power tools,' explains volunteer Dev Malhotra, a retired engineer. 'Ten minutes of practice here saves a lot of trouble later.'\n\nNot everything has gone well. In the first year, several items came back broken or did not come back at all. Now members must show a photo ID and a bill with their address when they join, and the most expensive things can only be borrowed by people who have been members for three months.\n\nThe most popular object is a surprise: it is not a tool but a large tent for garden parties, which is booked almost every weekend from May to September. Rhiannon would now like to open a second library in Morecambe. 'We don't want everyone to stop shopping,' she says. 'We just want people to think before they buy.'"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-long-text-0001-1",
+				"stem": "Why did Rhiannon Price have the idea for the library?",
+				"choices": [
+					"She needed something for a short time and had no space for it.",
+					"She wanted to get rid of the things that she no longer needed at home.",
+					"Her neighbours wanted to find a use for an empty bank."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "She needed a ladder “only for one weekend” and “had nowhere to keep it”. The things people no longer needed came later, from other people.",
+					"de": "Sie brauchte eine Leiter „only for one weekend“ und hatte keinen Platz dafür („nowhere to keep it“). Die Dinge, die andere nicht mehr brauchten, kamen erst später.",
+					"hr": "Trebale su joj ljestve „only for one weekend“ i nije ih imala gdje držati („nowhere to keep it“). Stvari koje drugi više nisu trebali došle su tek poslije."
+				}
+			},
+			{
+				"id": "b1-long-text-0001-2",
+				"stem": "What is the money from borrowing used for?",
+				"choices": [
+					"new objects and wages for the volunteers",
+					"the rent and repairs to broken objects",
+					"safety lessons for new members"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The text says: “The money pays for the rent and for repairs.” The volunteers show members how to use the machines, but nothing says they are paid.",
+					"de": "Im Text steht: „The money pays for the rent and for repairs.“ Die Freiwilligen erklären die Geräte, aber von Lohn ist keine Rede.",
+					"hr": "U tekstu piše: „The money pays for the rent and for repairs.“ Volonteri objašnjavaju strojeve, ali nigdje ne piše da su plaćeni."
+				}
+			},
+			{
+				"id": "b1-long-text-0001-3",
+				"stem": "What does Dev Malhotra say about the short practice before borrowing?",
+				"choices": [
+					"It helps people to avoid problems when they use the tool at home.",
+					"It is only really needed for the most expensive machines in the library.",
+					"It makes most people more nervous about power tools."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "He says: “Ten minutes of practice here saves a lot of trouble later.” People are nervous before the practice, not because of it.",
+					"de": "Er sagt: „Ten minutes of practice here saves a lot of trouble later.“ Die Leute sind vor dem Üben nervös, nicht wegen des Übens.",
+					"hr": "On kaže: „Ten minutes of practice here saves a lot of trouble later.“ Ljudi su nervozni prije vježbe, a ne zbog nje."
+				}
+			},
+			{
+				"id": "b1-long-text-0001-4",
+				"stem": "What changed after the first year?",
+				"choices": [
+					"Members pay more to borrow the most popular objects.",
+					"New members have to prove who they are and where they live.",
+					"Nobody can borrow anything at all during their first three months."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Now members “must show a photo ID and a bill with their address”. The three-month rule is only for “the most expensive things”.",
+					"de": "Jetzt müssen Mitglieder „a photo ID and a bill with their address“ zeigen. Die Regel mit drei Monaten gilt nur für „the most expensive things“.",
+					"hr": "Sada članovi moraju pokazati „a photo ID and a bill with their address“. Pravilo od tri mjeseca vrijedi samo za „the most expensive things“."
+				}
+			},
+			{
+				"id": "b1-long-text-0001-5",
+				"stem": "What does Rhiannon hope for?",
+				"choices": [
+					"that people will stop buying new things in shops completely",
+					"that the library can move to a bigger building in Morecambe",
+					"that people will think carefully before they buy something"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "She says: “We just want people to think before they buy.” She does not want everyone to stop shopping, and Morecambe would be a second library, not a move.",
+					"de": "Sie sagt: „We just want people to think before they buy.“ Sie will nicht, dass alle aufhören einzukaufen, und in Morecambe soll eine zweite Bibliothek entstehen, kein Umzug.",
+					"hr": "Ona kaže: „We just want people to think before they buy.“ Ne želi da svi prestanu kupovati, a u Morecambeu bi bila druga knjižnica, a ne preseljenje."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-long-text-0002",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Honey from the office roof\n\nHarpreet Kaur, 41, works as an accountant in Leeds. But twice a week she puts on a white suit and climbs onto the roof of her office building, where she looks after six beehives. We asked her about her unusual hobby.\n\nHow did you start keeping bees?\nBy accident, really. Five years ago my uncle in Derby hurt his back, and he asked me to help him with his bees for a summer. I was afraid at first, but I soon found it relaxing. You have to move slowly and calmly, and you can't think about emails at the same time.\n\nWhy on a roof and not in a garden?\nI live in a flat, so I haven't got a garden. My manager heard about my hobby and suggested the roof. The company wanted to do something for nature, and I needed a place. It was perfect for both of us.\n\nAren't bees in the city a problem?\nPeople think so, but city bees often do better than country bees. There are flowers in parks, gardens and along the canal for most of the year, and fewer chemicals than on many farms. The roof is also high enough, so the bees fly over people's heads and don't bother anyone.\n\nWhat do your colleagues think?\nSome were worried in the beginning, especially one colleague who is allergic to bees. So we put the hives at the far end of the roof, away from the windows that open. Now lots of people want to come up and watch. Every September we have a honey day, and everyone takes a jar home.\n\nHow much honey do you get?\nIn a good year, about 120 jars. Last year was poor because of the wet summer, and we only got 40. We don't sell it. Some goes to colleagues, and the rest to a primary school nearby, where the children are learning about bees.\n\nWould you recommend beekeeping?\nYes, but don't decide too quickly. Do a course first, and spend a season helping someone with experience. Bees need you most in the summer, so if you always go away in July and August, it isn't the right hobby for you."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-long-text-0002-1",
+				"stem": "How did Harpreet start keeping bees?",
+				"choices": [
+					"She helped a relative who couldn't do the work for a while.",
+					"She did a course after her uncle gave her a hive.",
+					"Her manager asked her to look after the bees that the company owned."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Her uncle “hurt his back” and asked her “to help him with his bees for a summer”. The manager only suggested the roof later.",
+					"de": "Ihr Onkel hatte sich den Rücken verletzt („hurt his back“) und bat sie, ihm einen Sommer lang mit den Bienen zu helfen. Der Chef schlug erst später das Dach vor.",
+					"hr": "Njezin ujak ozlijedio je leđa („hurt his back“) i zamolio ju je da mu jedno ljeto pomogne s pčelama. Šef je tek poslije predložio krov."
+				}
+			},
+			{
+				"id": "b1-long-text-0002-2",
+				"stem": "Why are the bees on the roof of her office?",
+				"choices": [
+					"It suited the company, and she had nowhere else to keep them.",
+					"Her uncle's garden in Derby was too small for all six of the hives.",
+					"The bees had caused problems in the park near her flat."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "She has no garden, and “the company wanted to do something for nature”, so it was “perfect for both of us”.",
+					"de": "Sie hat keinen Garten, und „the company wanted to do something for nature“ – also war es „perfect for both of us“.",
+					"hr": "Ona nema vrt, a „the company wanted to do something for nature“, pa je to bilo „perfect for both of us“."
+				}
+			},
+			{
+				"id": "b1-long-text-0002-3",
+				"stem": "Why, according to Harpreet, do city bees often do well?",
+				"choices": [
+					"Roofs are warmer for bees than gardens are.",
+					"They can find flowers during most of the year.",
+					"Farmers in towns and cities use fewer chemicals."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "She says there are flowers in parks, gardens and by the canal “for most of the year”. The text compares city bees with farms; it does not mention farmers in towns.",
+					"de": "Sie sagt, es gibt Blumen in Parks, Gärten und am Kanal „for most of the year“. Von Bauern in der Stadt ist nicht die Rede; die Stadt wird mit Bauernhöfen verglichen.",
+					"hr": "Ona kaže da cvijeća u parkovima, vrtovima i uz kanal ima „for most of the year“. O poljoprivrednicima u gradu nema riječi; grad se uspoređuje s farmama."
+				}
+			},
+			{
+				"id": "b1-long-text-0002-4",
+				"stem": "What did they do because one colleague is allergic?",
+				"choices": [
+					"They closed all the windows on that side of the office building.",
+					"They stopped the other colleagues from going up to the roof.",
+					"They put the hives as far as possible from the windows that open."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "They “put the hives at the far end of the roof, away from the windows that open”. Today many colleagues come up to watch.",
+					"de": "Sie stellten die Bienenstöcke „at the far end of the roof, away from the windows that open“. Heute kommen viele Kollegen zum Zuschauen hinauf.",
+					"hr": "Košnice su stavili „at the far end of the roof, away from the windows that open“. Danas mnogi kolege dolaze gore gledati."
+				}
+			},
+			{
+				"id": "b1-long-text-0002-5",
+				"stem": "What advice does Harpreet give to people who want to keep bees?",
+				"choices": [
+					"Learn from an experienced beekeeper for a season.",
+					"Only start if you have a garden of your own.",
+					"Make your decision before the summer starts."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "She says: “spend a season helping someone with experience”. She keeps bees herself without a garden, and she says “don't decide too quickly”.",
+					"de": "Sie rät: „spend a season helping someone with experience“. Sie selbst hat keinen Garten, und sie sagt „don't decide too quickly“.",
+					"hr": "Ona savjetuje: „spend a season helping someone with experience“. Ni sama nema vrt, a kaže i „don't decide too quickly“."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-long-text-0003",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Fixing clothes is back in fashion\n\nTen years ago, if a shirt lost a button or a pair of jeans got a hole, many people simply threw them away and bought new ones. Clothes were cheap, and few people knew how to repair them. Now this seems to be changing. Across the country, mending classes are full, and shops that sell wool and thread say business is better than it has been for years.\n\nAt the Threadneedle Studio in Preston, teacher Bernadette Kelly runs four evening classes a week. 'When I started in 2021, I had six students, mostly retired women,' she says. 'Now I have a waiting list, and half of my students are under thirty. Last term I even had two firefighters.' In the beginners' class, students learn to sew on buttons, repair holes in socks and make trousers shorter. More advanced students learn to change a zip, which Bernadette calls 'the job that frightens everybody'.\n\nWhy are people interested again? The main reason, according to a survey by the Preston Evening News, is money: 58 per cent of readers said they repair clothes to save money. But many also mentioned the environment, and some simply enjoy it. Student Kamal Hussain, 26, says he started because his favourite jacket was torn. 'I couldn't find the same one anywhere, so I had to learn,' he laughs. 'Now I find it calming. It's like meditation, but you get something useful at the end.'\n\nSocial media has also played a part. Videos of 'visible mending', where the repair is done in bright colours so that everyone can see it, have millions of views. 'Young people aren't embarrassed by a repair any more,' says Bernadette. 'For them, a patch is a way to show their personality.'\n\nNot everyone believes the trend will last. Shopping expert Joanna Mills thinks most people will still buy cheap clothes. 'Mending takes time, and most people don't have much of it,' she says. However, she agrees that small repair shops in town centres could do well, because people are happy to pay someone else to fix a favourite coat.\n\nThe next beginners' course at Threadneedle Studio starts on Tuesday 6 October and costs £75 for six weeks."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-long-text-0003-1",
+				"stem": "How have Bernadette's classes changed since 2021?",
+				"choices": [
+					"Most of her students now are retired women.",
+					"She has more students now, and many of them are young.",
+					"Fewer people come now, but they stay on the course for longer."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "She started with “six students, mostly retired women”; now she has “a waiting list, and half of my students are under thirty”.",
+					"de": "Am Anfang hatte sie „six students, mostly retired women“; jetzt hat sie „a waiting list“, und die Hälfte ist unter dreißig.",
+					"hr": "Na početku je imala „six students, mostly retired women“; sada ima „a waiting list“, a polovica polaznika mlađa je od trideset."
+				}
+			},
+			{
+				"id": "b1-long-text-0003-2",
+				"stem": "What do students learn in the beginners' class?",
+				"choices": [
+					"how to put a new zip in a jacket",
+					"how to fix coats for other people",
+					"how to shorten trousers and repair socks"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Beginners learn to sew on buttons, “repair holes in socks and make trousers shorter”. Changing a zip is for “more advanced students”.",
+					"de": "Anfänger lernen, Knöpfe anzunähen, „repair holes in socks and make trousers shorter“. Reißverschlüsse sind für „more advanced students“.",
+					"hr": "Početnici uče prišivati gumbe, „repair holes in socks and make trousers shorter“. Mijenjanje patentnog zatvarača je za „more advanced students“."
+				}
+			},
+			{
+				"id": "b1-long-text-0003-3",
+				"stem": "What was the most common reason in the newspaper's survey?",
+				"choices": [
+					"People wanted to help the environment.",
+					"People wanted to spend less on clothes.",
+					"People found repairing clothes relaxing."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The main reason “is money: 58 per cent of readers said they repair clothes to save money”. The environment and enjoyment were mentioned less often.",
+					"de": "Der Hauptgrund „is money“: 58 Prozent sparen damit Geld. Umwelt und Spaß wurden seltener genannt.",
+					"hr": "Glavni razlog „is money“: 58 posto štedi novac. Okoliš i užitak spominjali su se rjeđe."
+				}
+			},
+			{
+				"id": "b1-long-text-0003-4",
+				"stem": "Why did Kamal Hussain start mending?",
+				"choices": [
+					"He was looking for a new way to relax in the evenings after work.",
+					"He had watched a video about visible mending.",
+					"He wanted to keep a jacket that he could not replace."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "His favourite jacket was torn and “I couldn't find the same one anywhere, so I had to learn”. He finds it calming only now.",
+					"de": "Seine Lieblingsjacke war kaputt, und „I couldn't find the same one anywhere, so I had to learn“. Beruhigend findet er es erst jetzt.",
+					"hr": "Njegova omiljena jakna bila je poderana, a „I couldn't find the same one anywhere, so I had to learn“. Tek ga sada to smiruje."
+				}
+			},
+			{
+				"id": "b1-long-text-0003-5",
+				"stem": "What does Joanna Mills think?",
+				"choices": [
+					"Young people will soon stop buying cheap clothes.",
+					"Small repair shops in town centres will have to close.",
+					"Some people may pay others to repair clothes for them."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "She thinks most people will still buy cheap clothes, but repair shops “could do well, because people are happy to pay someone else” to fix things.",
+					"de": "Sie glaubt, dass die meisten weiter billige Kleidung kaufen, aber Reparaturläden „could do well, because people are happy to pay someone else“.",
+					"hr": "Ona misli da će većina i dalje kupovati jeftinu odjeću, ali radionice za popravak „could do well, because people are happy to pay someone else“."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-long-text-0004",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "My phone goes to bed at eight\n\nLast January I made a decision that my friends still laugh about: every evening at eight o'clock, my phone goes into a drawer in the kitchen, and it stays there until the next morning. Eleven months later, I'm still doing it, and I want to explain why.\n\nIt wasn't a sudden idea. For a long time I had noticed that I was tired all the time. I was going to bed at a sensible time, but then I was lying there for an hour, reading the news or watching short videos. When I checked my screen time one Sunday, I was shocked: almost five hours a day. That's more than a whole day every week.\n\nThe first fortnight was hard. I kept walking into the kitchen to 'just check something'. My partner, Siân, had to hide the key of the drawer twice. But slowly things got easier. I started reading proper books again – I've finished nineteen this year – and I fall asleep much faster.\n\nThere have been some problems, of course. My sister lives in Canada, and because of the time difference, she usually rang in the evening. Now we have a fixed call every Sunday at five, which, to be honest, works better than lots of messages at random times. At work, a few colleagues were annoyed at first because I didn't answer group messages at night. I told them that if something is really urgent, they can phone the landline. Nobody has done it yet.\n\nI'm not saying phones are bad. I use mine for maps, banking and keeping in touch, and I couldn't do my job without it. But I think many of us use them out of habit rather than need. For me, the drawer works because it makes the habit harder. If my phone were next to me on the sofa, I'd pick it up without thinking.\n\nIf you'd like to try something similar, don't start with a whole evening. Try one hour without your phone first, and choose a place where you can't see it. And tell the people around you, so they can help – or at least laugh at you kindly.\n\nOwen Bevan, Carmarthen"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-long-text-0004-1",
+				"stem": "Why did Owen decide to put his phone away in the evenings?",
+				"choices": [
+					"He used it in bed and didn't get enough sleep.",
+					"He always went to bed much too late during the week.",
+					"His friends said he used his phone too much."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "He went to bed “at a sensible time”, but was “lying there for an hour, reading the news or watching short videos”, so he was always tired. His friends only laugh about the decision.",
+					"de": "Er ging „at a sensible time“ ins Bett, lag dann aber „for an hour“ mit dem Handy wach und war deshalb müde. Seine Freunde lachen nur über die Entscheidung.",
+					"hr": "Išao je u krevet „at a sensible time“, ali je onda „for an hour“ ležao s mobitelom, pa je stalno bio umoran. Prijatelji se samo smiju toj odluci."
+				}
+			},
+			{
+				"id": "b1-long-text-0004-2",
+				"stem": "What happened in the first two weeks?",
+				"choices": [
+					"Siân hid his phone somewhere in the kitchen.",
+					"He read more books in two weeks than ever before.",
+					"It was difficult for him not to check his phone."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "He says: “The first fortnight was hard. I kept walking into the kitchen to 'just check something'.” Siân hid the key of the drawer, not the phone.",
+					"de": "Er schreibt: „The first fortnight was hard.“ Er ging immer wieder in die Küche. Siân versteckte den Schlüssel der Schublade, nicht das Handy.",
+					"hr": "On piše: „The first fortnight was hard.“ Stalno je odlazio u kuhinju. Siân je sakrila ključ ladice, a ne mobitel."
+				}
+			},
+			{
+				"id": "b1-long-text-0004-3",
+				"stem": "How does Owen keep in touch with his sister now?",
+				"choices": [
+					"They talk at the same time every week.",
+					"She sends him messages instead of calling.",
+					"She calls the landline in the evening."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "They have “a fixed call every Sunday at five”. The landline is for urgent calls from colleagues.",
+					"de": "Sie haben „a fixed call every Sunday at five“. Das Festnetz ist für dringende Anrufe von Kollegen.",
+					"hr": "Imaju „a fixed call every Sunday at five“. Fiksni telefon je za hitne pozive kolega."
+				}
+			},
+			{
+				"id": "b1-long-text-0004-4",
+				"stem": "What does Owen think about phones?",
+				"choices": [
+					"They're useful, but people often use them without a real need.",
+					"People should only use them for maps, banking and their jobs.",
+					"They cause too many problems at work and in people's family life."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "He writes: “I'm not saying phones are bad”, but “many of us use them out of habit rather than need”.",
+					"de": "Er schreibt: „I'm not saying phones are bad“, aber „many of us use them out of habit rather than need“.",
+					"hr": "On piše: „I'm not saying phones are bad“, ali „many of us use them out of habit rather than need“."
+				}
+			},
+			{
+				"id": "b1-long-text-0004-5",
+				"stem": "What does Owen advise readers to do?",
+				"choices": [
+					"Start with a whole evening without the phone.",
+					"Tell nobody about it until they have done it for a month.",
+					"Begin with a short time and keep the phone out of sight."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "He says: “Try one hour without your phone first, and choose a place where you can't see it.” He says not to start with a whole evening.",
+					"de": "Er rät: „Try one hour without your phone first“ und einen Ort, „where you can't see it“. Mit einem ganzen Abend soll man nicht anfangen.",
+					"hr": "On savjetuje: „Try one hour without your phone first“ i mjesto „where you can't see it“. Ne treba početi s cijelom večeri."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-long-text-0005",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hollowbeck Farm Campsite – Welcome!\n\nThank you for choosing to stay with us. Hollowbeck is a working farm, three miles from Keswick, and we want everyone to have a relaxing and safe holiday. Please read this information before you put up your tent.\n\nArriving and leaving\nYou can arrive from 2 p.m., and you need to leave your pitch by 11 a.m. on your last day. If you arrive after 8 p.m., please phone us first, because the gate is locked at night. The code for the gate is in your booking email. Please drive at walking speed on the farm road: there are often children, dogs and sometimes sheep on it.\n\nYour pitch\nEach pitch has room for one tent and one car. If you have a second car, please leave it in the car park by the farmhouse. Pitches with electricity are marked with a blue post. They cost £6 a night extra and must be booked in advance.\n\nFires and barbecues\nOpen fires on the ground are not allowed anywhere on the site, because they damage the grass. You may use a barbecue if it stands at least 30 centimetres above the ground. You can borrow a fire bowl from reception for £3 a night, and we sell bags of dry wood.\n\nQuiet time\nBetween 10.30 p.m. and 7 a.m., please keep noise to a minimum. Music should only be loud enough for your own group. Remember that tent walls are thin!\n\nDogs\nDogs are welcome, but they must be on a lead at all times, because our fields are full of sheep from March to October. There is a dog-walking field behind the toilet block where dogs can run freely.\n\nRubbish\nPlease sort your rubbish into the coloured bins next to the shop. Glass goes in the green bin. We are trying to reduce waste, so the shop sells milk in glass bottles, and you get 20p back for each bottle you return.\n\nThe farm shop\nOur shop is open every day from 8 to 10 a.m. and from 5 to 7 p.m. It sells fresh bread, eggs from our own hens and ice cream made in the next village. Enjoy your stay!"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-long-text-0005-1",
+				"stem": "What should guests do if they are going to arrive at 9 p.m.?",
+				"choices": [
+					"Ask for the gate code at the farm shop.",
+					"Leave their car in the car park by the farmhouse.",
+					"Ring the campsite before they get there."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The leaflet says: “If you arrive after 8 p.m., please phone us first, because the gate is locked at night.” The code is in the booking email.",
+					"de": "Im Text steht: „If you arrive after 8 p.m., please phone us first“. Den Code findet man in der Buchungs-E-Mail.",
+					"hr": "U tekstu piše: „If you arrive after 8 p.m., please phone us first“. Šifra je u e-poruci s rezervacijom."
+				}
+			},
+			{
+				"id": "b1-long-text-0005-2",
+				"stem": "What does the leaflet say about pitches with electricity?",
+				"choices": [
+					"They are next to the car park by the farmhouse.",
+					"You have to reserve one before you come.",
+					"The extra £6 a night includes a second car."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "They “must be booked in advance”. They are marked with a blue post; the car park is for second cars.",
+					"de": "Sie „must be booked in advance“. Man erkennt sie an einem blauen Pfosten; der Parkplatz ist für zweite Autos.",
+					"hr": "Oni se „must be booked in advance“. Označeni su plavim stupićem; parkiralište je za druge automobile."
+				}
+			},
+			{
+				"id": "b1-long-text-0005-3",
+				"stem": "Which of these is allowed on the campsite?",
+				"choices": [
+					"a barbecue that stands well above the grass",
+					"a small fire on the ground with dry wood from the shop",
+					"loud music in your tent after half past ten at night"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "You may use a barbecue “if it stands at least 30 centimetres above the ground”. Fires on the ground are not allowed anywhere.",
+					"de": "Ein Grill ist erlaubt, „if it stands at least 30 centimetres above the ground“. Feuer auf dem Boden ist überall verboten.",
+					"hr": "Roštilj je dopušten „if it stands at least 30 centimetres above the ground“. Vatra na tlu nigdje nije dopuštena."
+				}
+			},
+			{
+				"id": "b1-long-text-0005-4",
+				"stem": "Where can dogs run without a lead?",
+				"choices": [
+					"in the sheep fields in winter",
+					"on the farm road in the morning",
+					"in a field behind the toilets"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "There is “a dog-walking field behind the toilet block where dogs can run freely”. Everywhere else dogs must be on a lead “at all times”.",
+					"de": "Es gibt „a dog-walking field behind the toilet block“. Sonst müssen Hunde „at all times“ an der Leine sein.",
+					"hr": "Postoji „a dog-walking field behind the toilet block“. Inače psi moraju „at all times“ biti na povodcu."
+				}
+			},
+			{
+				"id": "b1-long-text-0005-5",
+				"stem": "What does the leaflet say about the farm shop?",
+				"choices": [
+					"It sells ice cream that is made on the farm itself.",
+					"It is open all day from eight in the morning until seven.",
+					"You can get some money back for the milk bottles."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "You “get 20p back for each bottle you return”. The ice cream comes from the next village, and the shop closes between 10 a.m. and 5 p.m.",
+					"de": "Man bekommt „20p back for each bottle you return“. Das Eis kommt aus dem Nachbardorf, und zwischen 10 und 17 Uhr ist der Laden zu.",
+					"hr": "Dobiva se „20p back for each bottle you return“. Sladoled dolazi iz susjednog sela, a trgovina je zatvorena od 10 do 17 sati."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-long-text-0006",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Northbridge Adult College – Conditions for part-time courses 2026–27\n\nPlease read these conditions carefully before you enrol. By paying for a course, you agree to them.\n\nEnrolling\nYou can enrol online, by phone or at the main reception on Clifton Road. Places are given in the order in which payments arrive, so popular courses such as photography and Italian often fill up in the first week. If a course is full, you can put your name on a waiting list free of charge.\n\nFees and discounts\nThe full fee must be paid when you enrol. Students over 65 and people who receive certain benefits pay half price; please bring proof to reception. If you sign up for two courses in the same term, you get 10 per cent off the second one.\n\nIf you cannot come\nYou may cancel up to fourteen days before the start of your course and get all your money back. After that, we can only return your money if you give us a doctor's note. Instead of a refund, you can also move to another course in the same term, as long as there are places.\n\nIf we cancel a course\nA course needs at least eight students. If fewer people have enrolled one week before it starts, we may cancel it. In that case you can choose between a full refund and a place on a different course. We will contact you by email and by text message.\n\nDuring the course\nPlease arrive on time. If you miss more than three classes, you may not receive a certificate at the end. Some courses ask you to buy your own materials; the course page tells you what you need. For cookery courses there is an extra charge of £4 per class for ingredients, which is paid to the teacher in the first lesson.\n\nPhotos and videos\nTeachers sometimes take photos of students' work for our website. If you do not want your face to appear, please tell your teacher in the first class.\n\nQuestions?\nContact the student office by email or phone it on weekdays between 9 a.m. and 4 p.m. We try to answer all emails within two working days."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-long-text-0006-1",
+				"stem": "How does the college decide who gets a place on a course?",
+				"choices": [
+					"People on the waiting list are chosen first.",
+					"People who pay first get the places.",
+					"People who enrol at reception are chosen first."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The text says: “Places are given in the order in which payments arrive.” How you enrol does not matter.",
+					"de": "Im Text steht: „Places are given in the order in which payments arrive.“ Wie man sich anmeldet, spielt keine Rolle.",
+					"hr": "U tekstu piše: „Places are given in the order in which payments arrive.“ Način upisa nije važan."
+				}
+			},
+			{
+				"id": "b1-long-text-0006-2",
+				"stem": "Who can pay only half of the fee?",
+				"choices": [
+					"older students who can show proof of their age",
+					"people who take two courses in the same term",
+					"people who enrol during the first week of term"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“Students over 65 and people who receive certain benefits pay half price”, and they must “bring proof”. Two courses give only 10 per cent off the second one.",
+					"de": "„Students over 65“ und Menschen mit bestimmten Sozialleistungen zahlen die Hälfte, mit Nachweis. Bei zwei Kursen gibt es nur 10 Prozent auf den zweiten.",
+					"hr": "„Students over 65“ i primatelji određenih naknada plaćaju pola cijene, uz dokaz. Za dva tečaja dobiva se samo 10 posto popusta na drugi."
+				}
+			},
+			{
+				"id": "b1-long-text-0006-3",
+				"stem": "Lena wants to cancel her course ten days before it starts. She is not ill. What can she do?",
+				"choices": [
+					"get all of her money back without giving a reason",
+					"get half of her money back if she tells the teacher",
+					"change to another course that term if there is room"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "After the fourteen-day limit, money only comes back “if you give us a doctor's note”, but “you can also move to another course in the same term, as long as there are places”.",
+					"de": "Nach der Vierzehn-Tage-Frist gibt es Geld nur mit Attest, aber „you can also move to another course in the same term, as long as there are places“.",
+					"hr": "Nakon roka od četrnaest dana novac se vraća samo uz liječničku potvrdu, ali „you can also move to another course in the same term, as long as there are places“."
+				}
+			},
+			{
+				"id": "b1-long-text-0006-4",
+				"stem": "What happens if not enough people enrol for a course?",
+				"choices": [
+					"The students can choose their money back or another course.",
+					"The course starts one week later than it was planned to.",
+					"The students who have already enrolled must pay a higher fee."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "If there are fewer than eight students, the college may cancel the course, and “you can choose between a full refund and a place on a different course”.",
+					"de": "Bei weniger als acht Teilnehmern kann der Kurs ausfallen, und „you can choose between a full refund and a place on a different course“.",
+					"hr": "Ako je polaznika manje od osam, tečaj se može otkazati, a „you can choose between a full refund and a place on a different course“."
+				}
+			},
+			{
+				"id": "b1-long-text-0006-5",
+				"stem": "What does the text say about cookery courses?",
+				"choices": [
+					"Students must bring their own food to every single lesson.",
+					"Students pay separately for the food, at the first class.",
+					"The extra £4 is paid at reception when students enrol."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "There is “an extra charge of £4 per class for ingredients, which is paid to the teacher in the first lesson”.",
+					"de": "Es gibt „an extra charge of £4 per class for ingredients“, die man in der ersten Stunde der Lehrkraft zahlt.",
+					"hr": "Postoji „an extra charge of £4 per class for ingredients“, koja se plaća nastavniku na prvom satu."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-long-text-0007",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hollywood comes to Trevenna\n\nOn the first Friday of every month, something unusual happens in the village hall in Trevenna, a small village on the north coast of Cornwall. The tables are moved to the side, eighty chairs are put in rows, and a large screen comes down in front of the stage. For one evening, the hall becomes a cinema.\n\nThe nearest real cinema is in Truro, forty minutes away by car, and the last bus back leaves at half past eight. 'For older people and teenagers, that meant no films at all,' says Jenna Trelawny, 34, who started the Trevenna Picture Club three years ago. 'I grew up here, and I remember how boring winter evenings could be.'\n\nJenna, who works part-time as a primary school teacher, knew nothing about cinemas at first. She got help from a national charity which supports film clubs in the countryside. It lent the club a projector for the first year and helped with the licence, which you need to show films to the public. Later the club bought its own projector with money from a village fundraising day.\n\nTickets cost £5 for adults and £3 for under-sixteens, and there is a break in the middle of every film for tea and home-made cakes. The cakes are baked by a different volunteer each month, and there is a friendly competition for the best one. 'The cake is sometimes more popular than the film,' Jenna laughs.\n\nThe members choose the films themselves. Every three months they vote from a list of ten. Comedies and family films usually win, but last spring the club surprised everyone by choosing a three-hour Indian historical film. 'I was worried that people would leave in the break,' says Jenna, 'but nobody did. Some of the older members even came back to see it again when we showed it a second time.'\n\nThe club now has 140 members, and most shows are sold out. The next step, Jenna says, is a summer film evening on the beach, if the weather allows it. 'In Cornwall,' she adds, 'that's always a big if.'"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-long-text-0007-1",
+				"stem": "Why did Jenna start the film club?",
+				"choices": [
+					"Some people in the village couldn't easily get to a cinema.",
+					"The cinema in Truro had closed down a couple of years before.",
+					"She wanted to show films to the children at her school."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The cinema is in Truro and “the last bus back leaves at half past eight”, so for older people and teenagers this “meant no films at all”.",
+					"de": "Das Kino ist in Truro, und „the last bus back leaves at half past eight“ – für Ältere und Jugendliche hieß das „no films at all“.",
+					"hr": "Kino je u Truru, a „the last bus back leaves at half past eight“ – za starije i tinejdžere to je značilo „no films at all“."
+				}
+			},
+			{
+				"id": "b1-long-text-0007-2",
+				"stem": "How did the national charity help the club?",
+				"choices": [
+					"It gave the club the money to buy a projector of its own.",
+					"It taught Jenna how to work as the manager of a cinema.",
+					"It lent equipment and helped with official permission."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The charity “lent the club a projector for the first year and helped with the licence”. The club's own projector was paid for by a village fundraising day.",
+					"de": "Die Organisation „lent the club a projector“ und half mit der Lizenz. Den eigenen Projektor bezahlte ein Spendentag im Dorf.",
+					"hr": "Organizacija je klubu posudila projektor („lent the club a projector“) i pomogla s dozvolom. Vlastiti projektor plaćen je novcem s dana prikupljanja sredstava u selu."
+				}
+			},
+			{
+				"id": "b1-long-text-0007-3",
+				"stem": "What happens in the middle of each film?",
+				"choices": [
+					"The members vote for the film they want next month.",
+					"People stop for a hot drink and something to eat.",
+					"Volunteers sell tickets for the next evening."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "There is “a break in the middle of every film for tea and home-made cakes”. The members vote only every three months.",
+					"de": "Es gibt „a break in the middle of every film for tea and home-made cakes“. Abgestimmt wird nur alle drei Monate.",
+					"hr": "Postoji „a break in the middle of every film for tea and home-made cakes“. Glasa se samo svaka tri mjeseca."
+				}
+			},
+			{
+				"id": "b1-long-text-0007-4",
+				"stem": "What happened when the club showed the Indian film?",
+				"choices": [
+					"Many older members went home during the break.",
+					"Everybody stayed until the end of the film.",
+					"Most members said they wanted a comedy instead."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Jenna was worried people would leave in the break, “but nobody did”. Some older members even watched it a second time.",
+					"de": "Jenna hatte Angst, dass die Leute in der Pause gehen, „but nobody did“.",
+					"hr": "Jenna se bojala da će ljudi otići u stanci, „but nobody did“."
+				}
+			},
+			{
+				"id": "b1-long-text-0007-5",
+				"stem": "What does Jenna say about the plan for a film evening on the beach?",
+				"choices": [
+					"It will only happen if the weather is good enough.",
+					"It will take place next summer whatever the weather is.",
+					"It will replace the shows in the village hall."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The beach evening will happen “if the weather allows it”, and in Cornwall that is “always a big if”.",
+					"de": "Der Abend am Strand findet statt, „if the weather allows it“ – und in Cornwall ist das „always a big if“.",
+					"hr": "Večer na plaži bit će „if the weather allows it“, a u Cornwallu je to „always a big if“."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-long-text-0008",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "'The best office window in Scotland'\n\nMagda Zielińska, 32, drives trains between Glasgow and Oban. She moved to Scotland from Poland at nineteen and worked in a hotel before she changed career. We talked to her about her job.\n\nDid you always want to drive trains?\nNot at all! I studied tourism and worked at a hotel reception in Fort William for seven years. I liked the guests, but the hours were long and the pay wasn't great. One day I saw an advert saying that the railway company was looking for drivers, and that they especially wanted women to apply. I thought, why not? I didn't expect to get the job.\n\nWhat was the training like?\nHard! It took fourteen months. First there were classes about safety, signals and how the train works, and lots of exams. Then I drove for months with an experienced driver next to me. You also have to learn every metre of your line – every bridge, every station, every place where you must slow down.\n\nWhat do you like most about the job?\nThe view. The line to Oban goes past lochs and mountains, and in autumn the colours are amazing. I call my cab the best office window in Scotland. I also like being responsible for something important. When I bring two hundred people home safely on a dark winter evening, I feel proud.\n\nIs there anything you don't like?\nThe shifts. Sometimes I start at five in the morning, sometimes I finish after midnight, and I often work at weekends. It's not easy for my social life. My friends have learnt that I can only make plans a few weeks ahead.\n\nAre there many women drivers now?\nMore than before, but still not many. At my depot there are four of us out of about sixty drivers. Some passengers are still surprised when they see me. A little boy once asked his mum if I was 'the driver's helper'. I showed him the cab and told him he could become a driver one day too – or his sister.\n\nWhat would you say to someone who is thinking about it?\nBe ready to study, and don't worry if you have no technical background. I didn't."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-long-text-0008-1",
+				"stem": "Why did Magda leave her job at the hotel?",
+				"choices": [
+					"She no longer enjoyed working with guests.",
+					"She had just finished her studies in tourism.",
+					"She was unhappy with the hours and the pay."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "She says: “I liked the guests, but the hours were long and the pay wasn't great.”",
+					"de": "Sie sagt: „I liked the guests, but the hours were long and the pay wasn't great.“",
+					"hr": "Ona kaže: „I liked the guests, but the hours were long and the pay wasn't great.“"
+				}
+			},
+			{
+				"id": "b1-long-text-0008-2",
+				"stem": "How did Magda feel when she applied for the job?",
+				"choices": [
+					"She was sure that she was what they wanted.",
+					"She didn't think the company would choose her.",
+					"She thought the training would be fairly easy for her."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "She says: “I didn't expect to get the job.” The advert wanted women, but she was not sure of success.",
+					"de": "Sie sagt: „I didn't expect to get the job.“",
+					"hr": "Ona kaže: „I didn't expect to get the job.“"
+				}
+			},
+			{
+				"id": "b1-long-text-0008-3",
+				"stem": "What was part of Magda's training?",
+				"choices": [
+					"driving trains alone on several different lines for months",
+					"a course about safety and signals at a college in Poland",
+					"learning every detail of the route she was going to drive"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "You “have to learn every metre of your line – every bridge, every station”. The whole training took fourteen months, and she drove with an experienced driver.",
+					"de": "Man muss „every metre of your line“ lernen – jede Brücke, jeden Bahnhof. Sie fuhr mit einem erfahrenen Fahrer, nicht allein.",
+					"hr": "Treba naučiti „every metre of your line“ – svaki most, svaku stanicu. Vozila je s iskusnim strojovođom, a ne sama."
+				}
+			},
+			{
+				"id": "b1-long-text-0008-4",
+				"stem": "What makes Magda feel proud?",
+				"choices": [
+					"the wonderful colours she can see from her cab",
+					"getting many passengers home safely on a dark evening",
+					"being one of only four women drivers working at her depot"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "She says: “When I bring two hundred people home safely on a dark winter evening, I feel proud.” The view is what she likes most, but she does not say it makes her proud.",
+					"de": "Sie sagt: „When I bring two hundred people home safely on a dark winter evening, I feel proud.“ Die Aussicht gefällt ihr am besten, macht sie aber nicht stolz.",
+					"hr": "Ona kaže: „When I bring two hundred people home safely on a dark winter evening, I feel proud.“ Pogled joj se najviše sviđa, ali zbog njega nije ponosna."
+				}
+			},
+			{
+				"id": "b1-long-text-0008-5",
+				"stem": "What did Magda tell the little boy?",
+				"choices": [
+					"that she was helping the driver of the train that day",
+					"that he or his sister could drive a train in the future",
+					"that he could come and drive the train together with her"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "She “told him he could become a driver one day too – or his sister”. He had thought she was “the driver's helper”.",
+					"de": "Sie sagte ihm, „he could become a driver one day too – or his sister“. Er dachte, sie sei „the driver's helper“.",
+					"hr": "Rekla mu je da „he could become a driver one day too – or his sister“. Mislio je da je ona „the driver's helper“."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-long-text-0009",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Students and pensioners under one roof\n\nWhen Aisha Mahmood started her degree in Leicester last year, she was looking for a cheap room like every other student. She found one in a very unusual place: Oakhurst House, a home for older people on the edge of the city. Aisha is one of six students who live there. They pay only £150 a month, much less than for a normal student room. In return, each of them spends at least twenty hours a month with the residents.\n\nThe idea comes from the Netherlands, where several care homes have tried it with success. Oakhurst's manager, Gareth Lloyd, read about it in a magazine. 'Many of our residents feel lonely, even though there are people around them all day,' he explains. 'The staff are kind, but they are very busy. They don't have time to sit and chat for an hour.'\n\nThe students don't do any nursing or cleaning. Instead, they simply do what good neighbours do. Aisha plays cards with a group of residents on Monday evenings and has taught two of them to make video calls to their grandchildren. Another student, Callum Reid, who studies music, plays the piano in the dining room every Sunday afternoon. 'At first I was nervous,' says Callum. 'Now people ask for songs. Mrs Ellis always wants something from the 1960s.'\n\nFor the residents, the changes have been clear. 'The students bring the outside world in,' says 87-year-old Doreen Ellis. 'They tell us about their exams and their boyfriends and girlfriends. It's better than the television!' Staff say that residents who take part eat better and sleep better too.\n\nThe students also gain a lot. Aisha says she has become more patient and better at listening. 'And I've heard some amazing stories,' she adds. 'One man worked on ships and has been to forty countries.'\n\nOf course, it isn't for everyone. Students must be quiet after ten at night, and they cannot have parties. Last year one student left after a few weeks because he found the rules too strict. But there are now forty people on the waiting list, and two other care homes in the Midlands are planning similar schemes for next year."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-long-text-0009-1",
+				"stem": "What do the students do in return for their cheap rooms?",
+				"choices": [
+					"They help the staff with nursing and cleaning.",
+					"They work in the home's kitchen for twenty hours a week.",
+					"They spend time with the people who live in the home."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Each student “spends at least twenty hours a month with the residents”. The text says they “don't do any nursing or cleaning”.",
+					"de": "Jeder Student „spends at least twenty hours a month with the residents“. Pflege und Putzen machen sie nicht („don't do any nursing or cleaning“).",
+					"hr": "Svaki student „spends at least twenty hours a month with the residents“. Ne rade „any nursing or cleaning“."
+				}
+			},
+			{
+				"id": "b1-long-text-0009-2",
+				"stem": "Why did Gareth Lloyd like the idea?",
+				"choices": [
+					"His staff have little time to talk to the residents.",
+					"There weren't enough staff to keep the home clean.",
+					"It had already worked well in several British homes."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "He says the staff “don't have time to sit and chat for an hour”, so many residents feel lonely. The idea had worked in the Netherlands, not in Britain.",
+					"de": "Er sagt, das Personal hat keine Zeit „to sit and chat for an hour“. Die Idee hatte in den Niederlanden funktioniert, nicht in Großbritannien.",
+					"hr": "Kaže da osoblje nema vremena „to sit and chat for an hour“. Ideja je uspjela u Nizozemskoj, a ne u Britaniji."
+				}
+			},
+			{
+				"id": "b1-long-text-0009-3",
+				"stem": "What has Aisha done for some of the residents?",
+				"choices": [
+					"She has taught a group of them how to play card games.",
+					"She has shown two of them how to video-call their family.",
+					"She plays the piano for them in the dining room on Sundays."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "She “has taught two of them to make video calls to their grandchildren”. She plays cards with them, but the text does not say she taught them; Callum plays the piano.",
+					"de": "Sie „has taught two of them to make video calls to their grandchildren“. Karten spielt sie mit ihnen, aber Klavier spielt Callum.",
+					"hr": "Naučila je dvoje njih zvati unuke videopozivom („taught two of them to make video calls to their grandchildren“). S njima igra karte, a klavir svira Callum."
+				}
+			},
+			{
+				"id": "b1-long-text-0009-4",
+				"stem": "What does Doreen Ellis think of the students?",
+				"choices": [
+					"They should talk a bit less about their exams and friends.",
+					"Hearing about their lives is more fun than watching TV.",
+					"They watch too much television with the residents."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "She says they tell the residents about their lives and “It's better than the television!”",
+					"de": "Sie sagt, die Studenten erzählen von ihrem Leben, und „It's better than the television!“",
+					"hr": "Ona kaže da im studenti pričaju o svom životu i „It's better than the television!“"
+				}
+			},
+			{
+				"id": "b1-long-text-0009-5",
+				"stem": "Why did one student leave Oakhurst House?",
+				"choices": [
+					"He couldn't afford to pay the rent of £150 every month.",
+					"He had to leave after he had a party there.",
+					"He didn't like having to follow the house rules."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "He “found the rules too strict”. The text does not say that he had a party or had money problems.",
+					"de": "Er „found the rules too strict“. Von einer Party oder Geldproblemen steht nichts im Text.",
+					"hr": "Pravila su mu bila prestroga („found the rules too strict“). O zabavi ili problemima s novcem u tekstu nema ništa."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-long-text-0010",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Why I go to the office (sometimes)\n\nWhen my company told us in 2020 that we could work from home, I was delighted. No more crowded trains from Reading to London, no more expensive sandwiches, and I could wear my slippers all day. Six years later, I go into the office two days a week – by choice. Here's why.\n\nThe first thing I missed was not the work but the conversations. At home, every conversation with a colleague is planned. You book a video call, you discuss the topic, you end the call. In the office, the useful conversations often happen by accident, in the lift or while you're waiting for the kettle. Some of my best ideas started like that.\n\nThe second thing was learning. Last year our team got two new members, both straight from university. In the office, they can hear how experienced colleagues talk to difficult customers, and they can ask questions immediately. At home they would have to send a message and wait. I learnt most of what I know by listening to the people around me, and I don't think young workers should miss that.\n\nBut I wouldn't want to go back to five days a week either. On my home days I get far more done, because nobody interrupts me. I also save about £40 a week on travel, and I can take my daughter to school, which I never could before.\n\nSo in my opinion the answer isn't home or office; it's using each place for what it does best. I keep my home days for writing reports and anything that needs concentration. Office days are for meetings, training and the kind of chat that doesn't happen on a screen.\n\nThe difficult part is getting the whole team to agree. If I go in on Tuesday and everyone else stays at home, I've spent two hours on a train to sit alone at a desk. Our team now has a simple rule: everyone comes in on Wednesdays, and each person chooses their second day. It isn't perfect, but it's the best solution we've found so far.\n\nPradeep Sharma"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-long-text-0010-1",
+				"stem": "What did Pradeep miss most when he worked only from home?",
+				"choices": [
+					"the trains he used to take between Reading and London",
+					"chats with colleagues that nobody had planned",
+					"the sandwiches he used to buy for his lunch"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "He missed “the conversations”; in the office “the useful conversations often happen by accident”. He was happy to stop taking crowded trains and buying expensive sandwiches.",
+					"de": "Ihm fehlten „the conversations“, die im Büro „by accident“ entstehen. Volle Züge und teure Sandwiches vermisste er dagegen nicht.",
+					"hr": "Nedostajali su mu „the conversations“, koji se u uredu događaju „by accident“. Gužvi u vlakovima i skupim sendvičima nije se veselio."
+				}
+			},
+			{
+				"id": "b1-long-text-0010-2",
+				"stem": "Why does Pradeep think new team members should be in the office?",
+				"choices": [
+					"They make more mistakes when they work on their own.",
+					"They can learn by listening to more experienced people.",
+					"They need help with using the company's video call system."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "In the office “they can hear how experienced colleagues talk to difficult customers”, and he himself “learnt most of what I know by listening”.",
+					"de": "Im Büro „they can hear how experienced colleagues talk to difficult customers“, und er selbst hat das meiste „by listening“ gelernt.",
+					"hr": "U uredu „they can hear how experienced colleagues talk to difficult customers“, a i on je najviše naučio „by listening“."
+				}
+			},
+			{
+				"id": "b1-long-text-0010-3",
+				"stem": "What is one advantage of his days at home?",
+				"choices": [
+					"He can have more meetings with his customers.",
+					"He spends less time writing long reports.",
+					"He gets more work done because it is quieter."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "He says: “On my home days I get far more done, because nobody interrupts me.” Meetings are for office days.",
+					"de": "Er sagt: „On my home days I get far more done, because nobody interrupts me.“ Besprechungen sind für Bürotage.",
+					"hr": "On kaže: „On my home days I get far more done, because nobody interrupts me.“ Sastanci su za dane u uredu."
+				}
+			},
+			{
+				"id": "b1-long-text-0010-4",
+				"stem": "What is Pradeep's opinion?",
+				"choices": [
+					"Each place is better for different kinds of work.",
+					"Everyone should go back to the office full-time.",
+					"Young workers should stay at home more often than others."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "He writes: “the answer isn't home or office; it's using each place for what it does best”. He does not want five office days a week.",
+					"de": "Er schreibt: „the answer isn't home or office; it's using each place for what it does best“.",
+					"hr": "On piše: „the answer isn't home or office; it's using each place for what it does best“."
+				}
+			},
+			{
+				"id": "b1-long-text-0010-5",
+				"stem": "Why did Pradeep's team make a rule?",
+				"choices": [
+					"so that people don't travel in and find nobody there",
+					"so that nobody in the team works at home on Tuesdays",
+					"so that each person can choose both of their office days"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Without a rule he might spend “two hours on a train to sit alone at a desk”. Now everyone comes in on Wednesdays, and only the second day is free.",
+					"de": "Ohne Regel sitzt er nach „two hours on a train“ vielleicht allein am Schreibtisch. Jetzt kommen alle mittwochs, nur der zweite Tag ist frei.",
+					"hr": "Bez pravila bi nakon „two hours on a train“ mogao sjediti sam za stolom. Sada svi dolaze srijedom, a samo je drugi dan slobodan."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-long-text-0011",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Dice, cards and coffee\n\nOn a rainy Thursday evening, every table at The Lucky Meeple on City Road in Cardiff is full. But hardly anyone is looking at a phone. Instead, groups of friends are building railways, trading sheep for wood or trying to solve a murder mystery. The Lucky Meeple is a board-game café, one of more than a hundred that have opened in Britain in the last ten years.\n\nThe idea is simple. Customers pay £6 each for a table for the whole evening, and they can choose from a shelf of over 600 games. Food and drinks are extra. If you don't know how to play something, one of the 'game guides' – the staff – will come and explain it. 'Nobody wants to read a twenty-page rule book on a night out,' says owner Kwesi Boateng, 38. 'We can teach most games in five minutes.'\n\nKwesi opened the café in 2022 after working in banking for twelve years. 'I was spending all day in front of screens, and so were my friends,' he says. 'When we met at the weekend, we played board games at my flat, and it was the only time everyone really talked to each other.' He used his savings and a bank loan to open the café.\n\nWho are the customers? Many people imagine that board games are for children or for very serious players. But on Kwesi's busiest nights, the typical group is a mix of friends in their twenties and thirties, couples on a date and families with teenagers. 'A game is a great way to get to know someone,' says Kwesi. 'You see how they win and how they lose.'\n\nExperts say the success of board-game cafés is partly a reaction to life online. Dr Helen Marsh, a psychologist, thinks people want to spend time together without screens, but they also want a reason to meet. 'A game gives people something to do with their hands and a reason to laugh,' she says.\n\nNot all cafés survive, however. Kwesi says the most difficult thing is space: games take up a lot of room, and customers stay for hours, so each table earns less than in a normal café."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-long-text-0011-1",
+				"stem": "What does the article say about board-game cafés in Britain?",
+				"choices": [
+					"Most of them can be found on the same street in Cardiff.",
+					"A large number have opened in the last decade.",
+					"They first became popular in the 1990s."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The Lucky Meeple is “one of more than a hundred that have opened in Britain in the last ten years”.",
+					"de": "Das Café ist „one of more than a hundred that have opened in Britain in the last ten years“.",
+					"hr": "Kafić je „one of more than a hundred that have opened in Britain in the last ten years“."
+				}
+			},
+			{
+				"id": "b1-long-text-0011-2",
+				"stem": "What do the 'game guides' do?",
+				"choices": [
+					"They read the rule books aloud to customers.",
+					"They show customers how to play a game.",
+					"They choose the right game for each table."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "If you don't know a game, a game guide “will come and explain it”. The point is that nobody has to read a long rule book.",
+					"de": "Wenn man ein Spiel nicht kennt, „will come and explain it“ ein Mitarbeiter. Niemand muss ein langes Regelheft lesen.",
+					"hr": "Ako ne znaš igru, djelatnik „will come and explain it“. Nitko ne mora čitati duga pravila."
+				}
+			},
+			{
+				"id": "b1-long-text-0011-3",
+				"stem": "Why did Kwesi decide to open the café?",
+				"choices": [
+					"He saw that games got his friends really talking.",
+					"He lost his job at the bank at the start of 2022.",
+					"His flat was too small to play games with friends."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Playing at his flat was “the only time everyone really talked to each other”. The text does not say that he lost his job.",
+					"de": "Beim Spielen in seiner Wohnung war es „the only time everyone really talked to each other“. Dass er seinen Job verlor, steht nicht im Text.",
+					"hr": "Igranje u njegovu stanu bilo je „the only time everyone really talked to each other“. Da je izgubio posao, u tekstu ne piše."
+				}
+			},
+			{
+				"id": "b1-long-text-0011-4",
+				"stem": "What does Kwesi say about playing a game with someone new?",
+				"choices": [
+					"You learn something about what kind of person they are.",
+					"It gives you both a reason to laugh and relax together.",
+					"It is easier to talk to them than over dinner in a restaurant."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Kwesi says: “A game is a great way to get to know someone. You see how they win and how they lose.” The “reason to laugh” comes from Dr Marsh, not Kwesi, and nothing is compared with a restaurant dinner.",
+					"de": "Kwesi sagt: „A game is a great way to get to know someone. You see how they win and how they lose.“ Den „reason to laugh“ nennt Dr. Marsh, nicht Kwesi, und ein Vergleich mit einem Abendessen im Restaurant kommt nicht vor.",
+					"hr": "Kwesi kaže: „A game is a great way to get to know someone. You see how they win and how they lose.“ „Reason to laugh“ spominje dr. Marsh, a ne Kwesi, a usporedbe s večerom u restoranu u tekstu nema."
+				}
+			},
+			{
+				"id": "b1-long-text-0011-5",
+				"stem": "Why is it hard for board-game cafés to make money?",
+				"choices": [
+					"Guests don't want to pay extra for their food and drinks.",
+					"Guests stay a long time, and the games need lots of room.",
+					"New games are expensive and quickly get damaged."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Kwesi says “games take up a lot of room, and customers stay for hours”, so each table earns less.",
+					"de": "Kwesi sagt: „games take up a lot of room, and customers stay for hours“ – deshalb verdient jeder Tisch weniger.",
+					"hr": "Kwesi kaže: „games take up a lot of room, and customers stay for hours“ – zato svaki stol zarađuje manje."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-long-text-0012",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Renting your first flat: a short guide from Kingsway Students' Union\n\nEvery year hundreds of our students move out of university halls and into a private flat or house for the first time. It's exciting, but it can also be expensive if things go wrong. Here are the most important points to remember.\n\nBefore you sign\nNever pay any money before you have seen the property yourself, or a friend has seen it for you. Sadly, some adverts online are for flats that do not exist. Read the contract carefully and check how long it lasts. Most student contracts are for twelve months, even if you only need the flat for nine. If you are not sure what something means, bring the contract to the Advice Centre in the Union building. It's free, and on weekdays you don't need an appointment.\n\nThe deposit\nYour landlord will usually ask for a deposit of up to five weeks' rent. By law, they must put it in a government deposit scheme within thirty days and tell you which one. This protects your money: if there is a disagreement at the end, an independent person decides how much you get back.\n\nMoving in\nOn the first day, take photos of every room, including any marks on the walls, carpets or furniture. Send them to your landlord by email, so that there is a date on them. Many students lose part of their deposit for damage that was already there.\n\nBills\nAsk whether bills are included in the rent. If they are not, decide with your flatmates who will pay what before you move in, not after the first bill arrives. A shared online spreadsheet helps. Remember that full-time students do not pay council tax, but you need to send a certificate from the university to the council.\n\nProblems during the year\nIf something breaks, tell your landlord in writing, not just on the phone. Repairs to things like heating and hot water should be done quickly. If your landlord does not answer, contact us.\n\nOur Housing Fair takes place on Wednesday 4 November in the Main Hall, from 11 a.m. to 3 p.m."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-long-text-0012-1",
+				"stem": "Why does the guide say you should see a flat before you pay?",
+				"choices": [
+					"Some flats in online adverts are not real.",
+					"Landlords often want more money after you sign.",
+					"Most contracts are longer than students need."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The guide warns: “some adverts online are for flats that do not exist”. The length of contracts is a different point.",
+					"de": "Der Text warnt: „some adverts online are for flats that do not exist“. Die Vertragsdauer ist ein anderer Punkt.",
+					"hr": "Vodič upozorava: „some adverts online are for flats that do not exist“. Trajanje ugovora je druga stvar."
+				}
+			},
+			{
+				"id": "b1-long-text-0012-2",
+				"stem": "What does the Advice Centre offer?",
+				"choices": [
+					"a list of flats that are safe for students to rent",
+					"free help if you don't understand your contract",
+					"help with finding flatmates for a shared house"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "You can “bring the contract to the Advice Centre” if you are not sure what something means. “It's free.”",
+					"de": "Man kann „the contract to the Advice Centre“ bringen, wenn man etwas nicht versteht. „It's free.“",
+					"hr": "Ugovor možeš donijeti „to the Advice Centre“ ako nešto ne razumiješ. „It's free.“"
+				}
+			},
+			{
+				"id": "b1-long-text-0012-3",
+				"stem": "What must a landlord do with your deposit?",
+				"choices": [
+					"give all of it back to you within thirty days",
+					"decide alone how much of the money you get back",
+					"keep it in an official scheme that protects it"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "By law they “must put it in a government deposit scheme within thirty days”. At the end, “an independent person” decides if there is a disagreement.",
+					"de": "Gesetzlich „must put it in a government deposit scheme within thirty days“. Bei Streit entscheidet „an independent person“.",
+					"hr": "Po zakonu „must put it in a government deposit scheme within thirty days“. U sporu odlučuje „an independent person“."
+				}
+			},
+			{
+				"id": "b1-long-text-0012-4",
+				"stem": "Why should you email photos to your landlord when you move in?",
+				"choices": [
+					"to show that some damage was there before you came",
+					"so that the landlord can repair everything quickly",
+					"to show the landlord what furniture is missing"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "With a date on the photos you can show what was already there; “Many students lose part of their deposit for damage that was already there.”",
+					"de": "Mit Datum auf den Fotos kann man zeigen, was schon da war: „Many students lose part of their deposit for damage that was already there.“",
+					"hr": "S datumom na fotografijama možeš dokazati što je već postojalo: „Many students lose part of their deposit for damage that was already there.“"
+				}
+			},
+			{
+				"id": "b1-long-text-0012-5",
+				"stem": "What does the guide say about council tax?",
+				"choices": [
+					"Students pay it together with their other bills each month.",
+					"Students only pay it if bills are not included in the rent.",
+					"Students have to send the council a paper from the university."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Full-time students “do not pay council tax, but you need to send a certificate from the university to the council”.",
+					"de": "Vollzeitstudenten „do not pay council tax“, müssen aber „a certificate from the university“ an die Gemeinde schicken.",
+					"hr": "Redoviti studenti „do not pay council tax“, ali moraju poslati „a certificate from the university“ općini."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-long-text-0013",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Swap a language, make a friend\n\nEvery Tuesday at seven, the upstairs room of the Copper Kettle pub in Manchester's Northern Quarter fills with noise. But listen carefully and you'll notice something strange: the conversations keep changing language. At one table, a Spanish nurse and a local student are talking about football, first in English and then, after twenty minutes, in Spanish.\n\nThis is Tandem Tuesday, a free language exchange started four years ago by Kasia Lewandowska, a Polish translator who moved to Manchester in 2015. 'When I arrived, my English was fine for work, but I didn't have any friends here,' she remembers. 'I wanted to meet local people, and I thought many of them might want to practise a language too.'\n\nThe rules are simple. When you arrive, you write the languages you speak and the ones you want to learn on a name badge. Then the organisers help you find a partner. You speak one language for twenty minutes, then a bell rings and you change to the other. After an hour, everybody changes partners. There is no teacher and no grammar, and nobody corrects you unless you ask.\n\nAbout sixty people come each week, and they speak more than twenty languages between them. The hardest thing, Kasia says, is the balance. 'Everyone wants to practise Spanish, but we don't have enough Spanish speakers. So if you speak a less popular language, you might practise English with three different people in one evening.'\n\nRetired teacher Malcolm Doyle, 71, has been coming for two years to improve his Italian before a long holiday in Sicily. 'I tried apps, but an app can't tell you that you sound like a poet from the 19th century,' he jokes. 'Here I learn how people really talk.'\n\nFor many regulars, the language has become less important than the people. Kasia knows of at least five couples who met at Tandem Tuesday – and one of them got married last summer. 'That wasn't the plan,' she laughs, 'but I'm very happy about it.'\n\nThe pub doesn't charge for the room, but everybody is asked to buy at least one drink."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-long-text-0013-1",
+				"stem": "Why did Kasia start Tandem Tuesday?",
+				"choices": [
+					"Her English wasn't good enough for her work.",
+					"She wanted to get to know people in her new city.",
+					"She was looking for students for her translation work."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "She says: “I didn't have any friends here. I wanted to meet local people.” Her English “was fine for work”.",
+					"de": "Sie sagt: „I didn't have any friends here. I wanted to meet local people.“ Ihr Englisch war „fine for work“.",
+					"hr": "Ona kaže: „I didn't have any friends here. I wanted to meet local people.“ Engleski joj je bio „fine for work“."
+				}
+			},
+			{
+				"id": "b1-long-text-0013-2",
+				"stem": "What happens when the bell rings?",
+				"choices": [
+					"Everybody moves to sit with a new partner.",
+					"The organisers check how good people's grammar is.",
+					"The partners start speaking the other language."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“You speak one language for twenty minutes, then a bell rings and you change to the other.” People change partners only after an hour.",
+					"de": "„You speak one language for twenty minutes, then a bell rings and you change to the other.“ Die Partner wechselt man erst nach einer Stunde.",
+					"hr": "„You speak one language for twenty minutes, then a bell rings and you change to the other.“ Partneri se mijenjaju tek nakon sat vremena."
+				}
+			},
+			{
+				"id": "b1-long-text-0013-3",
+				"stem": "What does Kasia find difficult?",
+				"choices": [
+					"Too few people come who want to practise speaking English.",
+					"Some languages are wanted by more people than can speak them.",
+					"Some people refuse to change partners after the first hour."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "She says: “Everyone wants to practise Spanish, but we don't have enough Spanish speakers.”",
+					"de": "Sie sagt: „Everyone wants to practise Spanish, but we don't have enough Spanish speakers.“",
+					"hr": "Ona kaže: „Everyone wants to practise Spanish, but we don't have enough Spanish speakers.“"
+				}
+			},
+			{
+				"id": "b1-long-text-0013-4",
+				"stem": "Why does Malcolm prefer the evenings to language apps?",
+				"choices": [
+					"He hears Italian as people really use it.",
+					"Apps cost too much for someone who is retired.",
+					"Apps only teach the language of old poems."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "He says: “Here I learn how people really talk.” The joke about the poet means that an app can't tell him when his Italian sounds old-fashioned.",
+					"de": "Er sagt: „Here I learn how people really talk.“ Der Witz über den Dichter heißt: Eine App merkt nicht, wenn sein Italienisch altmodisch klingt.",
+					"hr": "On kaže: „Here I learn how people really talk.“ Šala o pjesniku znači da aplikacija ne primijeti kad mu talijanski zvuči staromodno."
+				}
+			},
+			{
+				"id": "b1-long-text-0013-5",
+				"stem": "What does the text say about the couples who met at Tandem Tuesday?",
+				"choices": [
+					"Kasia had not expected anything like that to happen.",
+					"Kasia herself met her husband at one of the evenings.",
+					"Couples are asked not to sit at the same table."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Kasia says: “That wasn't the plan, but I'm very happy about it.” The text does not say that she met her own husband there.",
+					"de": "Kasia sagt: „That wasn't the plan, but I'm very happy about it.“",
+					"hr": "Kasia kaže: „That wasn't the plan, but I'm very happy about it.“"
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-long-text-0014",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "A checkout where nobody is in a hurry\n\nAt most supermarkets, the aim is to get customers through the checkout as quickly as possible. But at Braeside Foods in Stirling, one checkout is different. Above it hangs a sign with a cup of tea and the words 'Blether Lane' – 'blether' is a Scottish word for a chat. Here, nobody minds if you take your time.\n\nThe idea came from cashier Morag Sinclair, who has worked at the store for twenty-two years. 'I noticed that some customers came in every day for just one or two things,' she says. 'Often they lived alone, and I was the only person they talked to all day. But when there was a queue behind them, they felt they had to hurry, and I could see they were embarrassed.'\n\nMorag suggested a special checkout to her manager, Ravi Chaudhry, in 2024. He was not sure at first. 'In a supermarket, time is money,' he explains. 'I was worried that the other queues would get longer.' But he agreed to try it on two mornings a week for three months. The result surprised him: customers loved it, the other checkouts were not slower, and some people who had stopped coming started shopping there again.\n\nToday Blether Lane is open every weekday from 9 a.m. to midday. It is mainly used by older people, but not only by them. 'We get young mums who haven't spoken to an adult all morning, and students far from home,' says Morag. The staff who work there are all volunteers from the shop team, and they get a short training course from a local charity which helps people who feel lonely. They learn, for example, how to notice when someone needs more help and where to send them.\n\nThere are a few rules. The checkout is not for big weekly shops, and people who just want to be fast are politely asked to use another one. Morag also has a box of free biscuits by her till, which, she admits, may be part of the success.\n\nRavi is proud. 'It started with one cashier who cared,' he says. 'That's the best kind of idea.'"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-long-text-0014-1",
+				"stem": "Why did Morag have the idea for Blether Lane?",
+				"choices": [
+					"Many customers complained that the queues were too long.",
+					"Some customers felt rushed when other people were waiting.",
+					"She was tired of chatting to customers all day long at work."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "She saw that “when there was a queue behind them, they felt they had to hurry”, and they were embarrassed.",
+					"de": "Sie sah: „when there was a queue behind them, they felt they had to hurry“, und es war ihnen peinlich.",
+					"hr": "Primijetila je: „when there was a queue behind them, they felt they had to hurry“, i bilo im je neugodno."
+				}
+			},
+			{
+				"id": "b1-long-text-0014-2",
+				"stem": "Why was Ravi unsure about the idea at first?",
+				"choices": [
+					"He thought other shoppers might have to wait longer.",
+					"He didn't believe lonely customers would really use it.",
+					"He wanted to try it only on Saturday mornings first."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "He says: “I was worried that the other queues would get longer.”",
+					"de": "Er sagt: „I was worried that the other queues would get longer.“",
+					"hr": "On kaže: „I was worried that the other queues would get longer.“"
+				}
+			},
+			{
+				"id": "b1-long-text-0014-3",
+				"stem": "What happened during the three months of the test?",
+				"choices": [
+					"Some customers who had stopped shopping there came back.",
+					"The other checkouts became slower than they were before.",
+					"The shop decided to open the checkout on Saturdays too."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“Some people who had stopped coming started shopping there again”, and the other checkouts “were not slower”.",
+					"de": "„Some people who had stopped coming started shopping there again“, und die anderen Kassen „were not slower“.",
+					"hr": "„Some people who had stopped coming started shopping there again“, a druge blagajne „were not slower“."
+				}
+			},
+			{
+				"id": "b1-long-text-0014-4",
+				"stem": "What do the Blether Lane staff learn on their course?",
+				"choices": [
+					"how to serve customers more quickly when the shop is busy",
+					"how to see that someone needs support, and who can give it",
+					"how to start a charity for the people who live on their own"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "They learn “how to notice when someone needs more help and where to send them”. The course is run by a charity; they don't start one.",
+					"de": "Sie lernen, „how to notice when someone needs more help and where to send them“. Den Kurs gibt eine Hilfsorganisation.",
+					"hr": "Uče „how to notice when someone needs more help and where to send them“. Tečaj vodi dobrotvorna udruga."
+				}
+			},
+			{
+				"id": "b1-long-text-0014-5",
+				"stem": "Who is asked not to use Blether Lane?",
+				"choices": [
+					"young parents who come in to shop during the morning",
+					"people who are buying lots of food for the week",
+					"students who are living a long way from home"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The checkout “is not for big weekly shops”. Young mums and students far from home are among the people who use it.",
+					"de": "Die Kasse „is not for big weekly shops“. Junge Mütter und Studenten gehören zu den Nutzern.",
+					"hr": "Blagajna „is not for big weekly shops“. Mlade majke i studenti daleko od kuće među onima su koji je koriste."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-long-text-0015",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "From buses to brushes\n\nFor forty years, Winston Clarke's hands were covered in oil. He repaired buses at a depot in Bristol, and his job was to make sure that hundreds of buses left every morning without problems. Today, at 68, his hands are still often dirty – but now it's paint. Next month, twelve of his paintings will be shown at a gallery in the city centre.\n\nWinston was born in Jamaica and came to Bristol with his parents when he was nine. 'At school I loved drawing, but nobody thought it could be a job,' he says. 'My father said, \"Learn something useful.\" So I became a mechanic, and I don't regret it. It was good, honest work.'\n\nHe started painting by chance. When he retired in 2018, his daughter gave him a set of paints as a present, mostly as a joke. 'She said I needed a hobby so that I wouldn't drive my wife mad,' he laughs. For the first year, he painted only at the kitchen table and showed nobody. Then his wife, Beverley, secretly sent a photo of one of his paintings to a local art competition. It won second prize.\n\nAfter that, Winston joined an evening class at a community centre. His teacher, Ruth Okonjo, remembers him well. 'He was very shy about his work, but he had a wonderful eye for colour,' she says. 'And because he'd been a mechanic, he understood how things are put together. His paintings of buses and engines are full of detail.'\n\nMost of Winston's paintings show everyday scenes from Bristol: bus drivers having tea at the depot, market traders setting up early in the morning, children playing on the harbourside. 'I paint the people nobody looks at,' he explains. 'Workers. People who keep the city running.'\n\nThe exhibition, called 'Early Shift', opens on Saturday 7 November at the Quayside Gallery and is free. Some paintings will be for sale, and Winston plans to give part of the money to the community centre where he learnt to paint. 'They gave me a second life,' he says. 'It's the least I can do.'"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-long-text-0015-1",
+				"stem": "Why didn't Winston become an artist when he was young?",
+				"choices": [
+					"He wasn't very good at drawing when he was at school.",
+					"His parents couldn't afford to pay for art lessons.",
+					"People didn't see drawing as a way to earn a living."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "He says: “At school I loved drawing, but nobody thought it could be a job,” and his father told him to learn something useful.",
+					"de": "Er sagt: „At school I loved drawing, but nobody thought it could be a job.“ Sein Vater riet ihm zu etwas Nützlichem.",
+					"hr": "On kaže: „At school I loved drawing, but nobody thought it could be a job.“ Otac mu je rekao da nauči nešto korisno."
+				}
+			},
+			{
+				"id": "b1-long-text-0015-2",
+				"stem": "Why did his daughter give him a set of paints?",
+				"choices": [
+					"She wanted him to enter a painting in a local art competition.",
+					"She thought he needed something to do after he retired.",
+					"He had asked for paints as a present for his birthday."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "She said “I needed a hobby so that I wouldn't drive my wife mad” – he had just retired. It was his wife who sent a painting to the competition.",
+					"de": "Sie meinte, „I needed a hobby“, nachdem er in Rente gegangen war. Zum Wettbewerb schickte seine Frau das Bild.",
+					"hr": "Rekla je da mu treba hobi („I needed a hobby“) nakon odlaska u mirovinu. Sliku je na natječaj poslala njegova supruga."
+				}
+			},
+			{
+				"id": "b1-long-text-0015-3",
+				"stem": "How did Winston's first success happen?",
+				"choices": [
+					"His wife entered one of his paintings without telling him.",
+					"His teacher showed some of his work to a gallery owner.",
+					"Friends saw his paintings on the kitchen table and liked them."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Beverley “secretly sent a photo of one of his paintings to a local art competition”, and it won second prize. At that time he showed his work to nobody.",
+					"de": "Beverley „secretly sent a photo of one of his paintings to a local art competition“. Damals zeigte er seine Bilder niemandem.",
+					"hr": "Beverley je potajno poslala fotografiju jedne njegove slike na natječaj („secretly sent a photo of one of his paintings to a local art competition“). Tada slike nikome nije pokazivao."
+				}
+			},
+			{
+				"id": "b1-long-text-0015-4",
+				"stem": "How did his old job help his painting, according to Ruth Okonjo?",
+				"choices": [
+					"He was used to working with oil and bright colours.",
+					"He had painted buses at the depot for many years.",
+					"He knew how machines and other things are built."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "She says: “because he'd been a mechanic, he understood how things are put together.” He repaired buses; he did not paint them.",
+					"de": "Sie sagt: „because he'd been a mechanic, he understood how things are put together.“ Busse hat er repariert, nicht bemalt.",
+					"hr": "Ona kaže: „because he'd been a mechanic, he understood how things are put together.“ Autobuse je popravljao, a ne bojio."
+				}
+			},
+			{
+				"id": "b1-long-text-0015-5",
+				"stem": "What will Winston do with some of the money from the paintings?",
+				"choices": [
+					"use it to pay the gallery for showing the exhibition",
+					"give it to the bus depot where he used to work",
+					"give it to the place where he went to art classes"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "He plans “to give part of the money to the community centre where he learnt to paint”. The exhibition itself is free.",
+					"de": "Er will „part of the money to the community centre where he learnt to paint“ geben.",
+					"hr": "On želi dati „part of the money to the community centre where he learnt to paint“."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-long-text-0016",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Granite Wall Climbing Centre, Aberdeen – Information for new climbers\n\nWelcome! Climbing is a great way to get fit, and you don't need to be strong or sporty to start. However, it's important that everyone stays safe. Please read the following before your first visit.\n\nYour first visit\nAll new climbers must do an introduction session before they climb on their own. It lasts 45 minutes and costs £12, including shoes. In the session, an instructor explains the rules and shows you how to fall safely. You can book online or at reception, but weekend sessions are usually full, so book at least a week ahead. If you have climbed at another centre, you can do a shorter check instead. It's free, but you must bring your membership card from that centre.\n\nBouldering and rope climbing\nIn our bouldering room the walls are only four metres high, and there are thick mats on the floor, so you don't need ropes. This is the best place for beginners. The main hall has walls up to fifteen metres high, which you can only climb with a rope and a partner. To climb there, you need to take our two-evening rope course (£45).\n\nChildren\nChildren under 14 must always be with an adult who has done the introduction session. On Saturday mornings from 9 to 11, we run a kids' club for ages 7 to 13 with our own instructors, so parents can go for a coffee in our café.\n\nWhat to bring and wear\nWear comfortable clothes that you can move in. You must wear climbing shoes; you can hire them for £3 or buy them in our shop. Please don't bring large bags into the climbing areas – there are free lockers by the changing rooms. Chalk helps your hands stay dry. We sell it, but we don't hire it out.\n\nOpening hours and prices\nMonday to Friday: 10 a.m. to 10 p.m. Weekends: 9 a.m. to 7 p.m. A single visit costs £11 (£8 for students). A ten-visit card costs £90 and is valid for a year.\n\nQuiet times\nMondays and Wednesdays from 10 a.m. to 2 p.m. are our quietest times – perfect if you're nervous or want to practise without many people watching."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-long-text-0016-1",
+				"stem": "What can people who have climbed at another centre do?",
+				"choices": [
+					"have a short check for free if they bring their card",
+					"climb straight away without any session or check at all",
+					"do the full introduction session but pay nothing"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "They “can do a shorter check instead. It's free, but you must bring your membership card from that centre.”",
+					"de": "Sie „can do a shorter check instead. It's free“, müssen aber ihre Mitgliedskarte mitbringen.",
+					"hr": "Oni „can do a shorter check instead. It's free“, ali moraju donijeti člansku iskaznicu."
+				}
+			},
+			{
+				"id": "b1-long-text-0016-2",
+				"stem": "What does the leaflet say about the bouldering room?",
+				"choices": [
+					"You need a partner and a rope to climb on its walls.",
+					"Its walls are up to fifteen metres high in places.",
+					"It is the most suitable area for people who are new."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "It is “the best place for beginners”. Ropes, partners and fifteen-metre walls are in the main hall.",
+					"de": "Er ist „the best place for beginners“. Seile, Partner und 15-Meter-Wände gibt es in der großen Halle.",
+					"hr": "To je „the best place for beginners“. Užad, partneri i zidovi od petnaest metara su u glavnoj dvorani."
+				}
+			},
+			{
+				"id": "b1-long-text-0016-3",
+				"stem": "What can parents do on Saturday mornings?",
+				"choices": [
+					"climb with their children in the main hall without a course",
+					"bring children under seven to the kids' club",
+					"let their children climb with staff while they relax"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The kids' club “with our own instructors” is for ages 7 to 13, “so parents can go for a coffee in our café”.",
+					"de": "Der Kinderclub mit eigenen Trainern ist für 7- bis 13-Jährige, „so parents can go for a coffee in our café“.",
+					"hr": "Dječji klub s instruktorima centra je za djecu od 7 do 13 godina, „so parents can go for a coffee in our café“."
+				}
+			},
+			{
+				"id": "b1-long-text-0016-4",
+				"stem": "What does the leaflet say about chalk?",
+				"choices": [
+					"The centre sells it but does not lend it to climbers.",
+					"It is free for everybody who hires climbing shoes.",
+					"Climbers have to bring their own, as the shop has none."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The leaflet says: “We sell it, but we don't hire it out.”",
+					"de": "Im Text steht: „We sell it, but we don't hire it out.“",
+					"hr": "U tekstu piše: „We sell it, but we don't hire it out.“"
+				}
+			},
+			{
+				"id": "b1-long-text-0016-5",
+				"stem": "Why might a nervous climber come on a Monday or Wednesday morning?",
+				"choices": [
+					"Visits cost less on those days than they do at weekends.",
+					"Instructors give free lessons for beginners then.",
+					"There are fewer people at the centre at those times."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "These are “our quietest times – perfect if you're nervous”. Nothing is said about lower prices or free lessons.",
+					"de": "Das sind „our quietest times – perfect if you're nervous“. Von Rabatten oder Gratisstunden steht nichts da.",
+					"hr": "To su „our quietest times – perfect if you're nervous“. O nižim cijenama ili besplatnim satovima nema ništa."
+				}
+			}
+		]
+	}
+]

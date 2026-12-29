@@ -118,7 +118,7 @@
   {"form": "Bahnhof", "key": "Bahnhof", "gloss": "railway station", "glossHr": "kolodvor", "picture": {"pack": "images-openmoji", "concept": "1F689", "target": "Bahnhof"}},
   {"form": "Huhn", "key": "Huhn", "gloss": "chicken", "glossHr": "kokoš", "picture": {"pack": "images-openmoji", "concept": "1F414", "target": "Huhn"}},
   {"form": "Kino", "key": "Kino", "gloss": "cinema", "glossHr": "kino", "picture": {"pack": "images-openmoji", "concept": "1F3A6", "target": "Kino"}},
-  {"form": "Koffer", "key": "Koffer", "gloss": "suitcase", "glossHr": "kofer", "picture": {"pack": "images-openmoji", "concept": "1F9F3", "target": "Koffer"}},
+  {"form": "Koffer", "key": "Koffer", "gloss": "suitcase", "glossHr": "kovčeg", "picture": {"pack": "images-openmoji", "concept": "1F9F3", "target": "Koffer"}},
   {"form": "Fernseher", "key": "Fernseher", "gloss": "television", "glossHr": "televizor", "picture": {"pack": "images-openmoji", "concept": "1F4FA", "target": "Fernseher"}},
   {"form": "Fleisch", "key": "Fleisch", "gloss": "meat", "glossHr": "meso", "picture": {"pack": "images-openmoji", "concept": "1F969", "target": "Fleisch"}},
   {"form": "Hemd", "key": "Hemd", "gloss": "shirt", "glossHr": "košulja", "picture": {"pack": "images-mulberry", "concept": "shirt", "target": "Hemd"}},

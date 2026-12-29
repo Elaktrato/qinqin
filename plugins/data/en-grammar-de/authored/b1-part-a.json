@@ -762,7 +762,7 @@
 						"translation": "Sie hätte die Prüfung vielleicht bestanden, wenn sie mehr gelernt hätte.",
 						"focus": "might have passed",
 						"distractors": [
-							"might pass",
+							"might had passed",
 							"might passed",
 							"may passed"
 						],
@@ -1185,7 +1185,7 @@
 				"body": [
 					"Im Passiv steckt die Zeitform immer in be, dahinter folgt das Partizip Perfekt. So bekommst du jede Zeit: present perfect has/have been + Partizip (Our house has been sold, unser Haus ist verkauft worden), present continuous am/is/are being + Partizip (My car is being repaired, mein Auto wird gerade repariert), Zukunft will be + Partizip (The work will be finished by Friday, die Arbeit wird bis Freitag fertig sein). Nach Modalverben steht be in der Grundform: must be signed (muss unterschrieben werden), can be seen (kann gesehen werden, ist zu sehen), should be done (sollte gemacht werden). Achte auf die feinen Formen: is being repaired mit being, has been sold mit been; is been repaired oder has being sold gibt es nicht.",
 					"Verben mit zwei Objekten wie give (geben), send (schicken), offer (anbieten), show (zeigen) und tell (sagen, erzählen) haben im Englischen eine Besonderheit: Meist wird die Person zum Subjekt des Passivsatzes. Aus They gave me a prize wird I was given a prize (mir wurde ein Preis verliehen, ich bekam einen Preis). Im deutschen werden-Passiv geht das nicht, dort bleibt es bei mir wurde (ähnlich geht es nur mit bekommen: ich bekam einen Preis verliehen); im Englischen ist I was given... ganz normal, ebenso She was offered the job (ihr wurde die Stelle angeboten). A prize was given to me ist möglich, klingt aber förmlicher.",
-					"Im gesprochenen Englisch hörst du statt be oft get, vor allem bei Unerwartetem oder Unangenehmem: My bike got stolen (mein Fahrrad ist geklaut worden), He got hurt (er hat sich verletzt). In geschriebenen Texten nimmst du lieber be. Und eine Form, die deutsche Lernende oft falsch machen: über deine eigene Geburt oder die eines Menschen sprichst du im Englischen mit dem Passiv in der Vergangenheit, I was born in 1990 (ich bin 1990 geboren). Das deutsche ich bin geboren verführt zu I am born, aber das ist falsch; die Geburt ist ein vergangenes Ereignis. Also auch Where were you born? (wo bist du geboren?)."
+					"Im gesprochenen Englisch hörst du statt be oft get, vor allem bei Unerwartetem oder Unangenehmem: My bike got stolen (mein Fahrrad ist geklaut worden), He got hurt (er hat sich verletzt). In geschriebenen Texten nimmst du lieber be. Und eine Form, die deutsche Lernende oft falsch machen: über deine eigene Geburt oder die eines anderen Menschen sprichst du im Englischen mit dem Passiv in der Vergangenheit, I was born in 1990 (ich bin 1990 geboren). Das deutsche ich bin geboren verführt zu I am born, aber das ist falsch; die Geburt ist ein vergangenes Ereignis. Also auch Where were you born? (wo bist du geboren?)."
 				],
 				"examples": [
 					{
@@ -1230,7 +1230,7 @@
 						"distractors": [
 							"will finished",
 							"will being finished",
-							"is finishing"
+							"will be finish"
 						],
 						"contrast": false,
 						"noOrder": true,

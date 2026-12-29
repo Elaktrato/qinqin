@@ -108,3 +108,9 @@ Larger additions the teachers asked for, which need new units or notes (my recom
   priority; la bise and the bakery belong in the culture course rather than here.]
 - Four words have no IPA in the dictionary (service compris, comprimé, mal de gorge, wifi). [A dictionary gap, not a
   course fix.]
+
+## Second teacher review (2026-12-29)
+
+One fresh agent acting as a native teacher of the French of France, who had not seen the material, read every item again for the owner's second review of all French, Italian, Spanish and Portuguese courses, grammar lessons and decks: the target language, the English and German explanations and translations, every check or distractor (exactly one right answer), the level and the facts. Blocking findings were fixed; minor ones were fixed where the reviewer was sure. The pack's version was raised so installed servers reimport it. The full log is kept with the project's review files (`second-review/fr-travel.md` in the project files).
+
+1 blocking fixed: the delay note said trains are *supprimés* and then modelled *Le train … est annulé ?*. 9 minor fixed: two checks with a second plausible answer (*C'est près ?*, *Où est le mot de passe du wifi ?*), *ce n'est pas un problème* after *être*, a museum closed while its exhibition was open, French spacing before ? and !, English and German wording. SNCF G30 refunds and card payment on Paris transport checked again (December 2026).

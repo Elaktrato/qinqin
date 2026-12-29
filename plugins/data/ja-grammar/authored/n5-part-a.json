@@ -268,7 +268,7 @@
         ],
         "body": [
           "A yes/no question is a statement with か at the end: 学生です becomes 学生ですか. The word order does not change, and a question mark is optional in Japanese writing. A question word sits where the answer would sit: 何 (what), 誰 (who), どこ (where), いつ (when), どれ (which one), いくら (how much).",
-          "何 is read なに before を and most words (何を), and なん before です and counters (何ですか). These questions are polite with ですか or ますか; in casual speech the か is often dropped and the voice rises.",
+          "何 is read なに before を and most words (何を), and なん before です, の and counters (何ですか, 何の本, 何時). These questions are polite with ですか or ますか; in casual speech the か is often dropped and the voice rises.",
           "The contrast example uses が after a question word that is the subject: 誰が来ましたか. A question word never takes は, so 誰は来ましたか is wrong. A common mistake is to forget か in a polite question."
         ],
         "examples": [
@@ -1333,7 +1333,7 @@
         ],
         "body": [
           "The past tense of a polite verb changes only the ending: 見ます becomes 見ました (saw), 行きます becomes 行きました (went), します becomes しました (did). The negative ません becomes ませんでした: 食べませんでした, did not eat. A question adds か: しましたか.",
-          "Past time words such as 昨日, 先週, 去年 and 今朝 go with these forms, never with ます. 何も (nothing) needs a negative verb: 何も食べませんでした.",
+          "Past time words such as 昨日, 先週, 去年 and 今朝, when they say when the action happened, go with these forms, not with ます. 何も (nothing) needs a negative verb: 何も食べませんでした.",
           "The contrast example uses でした, the past of です, which follows nouns and な-adjectives (学生でした). Verbs take ました. A common mistake is to say 行きでした or 食べないでした."
         ],
         "examples": [
@@ -2288,7 +2288,7 @@
             "id": "n5-na-adjectives-4",
             "text": "山口さんは有名な歌手です。",
             "reading": "やまぐちさんはゆうめいなかしゅです。",
-            "translation": "Ms Yamaguchi is a famous singer.",
+            "translation": "Mr Yamaguchi is a famous singer.",
             "focus": "有名な",
             "distractors": [
               "有名い",
@@ -2477,7 +2477,7 @@
         "body": [
           "In English like and understand take an object, but in Japanese the thing is marked with が: 猫が好きです, I like cats; 日本語が少し分かります, I understand a little Japanese. The person who likes or understands is the topic with は.",
           "好き (like), 嫌い (dislike), 上手 (good at) and 下手 (bad at) are な-adjectives, so they take です, じゃない and でした. 上手 praises others; about yourself, it sounds like boasting, so people say 下手です or use a different word.",
-          "The contrast example uses を with an ordinary verb (歌を歌います). Action verbs take を; these likes and skills words take が. A common mistake is to say 分かるます or 上手いです for 上手です."
+          "The contrast example uses を with an ordinary verb (歌を歌います). Action verbs take を; these likes and skills words take が. A common mistake is to say 分かるます, or to use を with these words, as in 日本語を分かります."
         ],
         "examples": [
           {
@@ -2712,7 +2712,7 @@
             "id": "n5-wa-ga-7",
             "text": "誰を呼びましたか。",
             "reading": "だれをよびましたか。",
-            "translation": "Who did you call?",
+            "translation": "Who did you call over?",
             "focus": "を",
             "distractors": [
               "は",

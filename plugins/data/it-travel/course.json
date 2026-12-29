@@ -1269,8 +1269,8 @@
         },
         {
          "prompt": {
-          "en": "You want one double bed. You ask for a camera…",
-          "de": "Du willst ein Doppelbett. Du fragst nach einer camera…"
+          "en": "You want to be sure of one double bed. You ask for a camera…",
+          "de": "Du willst sicher ein Doppelbett. Du fragst nach einer camera…"
          },
          "answer": {
           "en": "matrimoniale",
@@ -2075,8 +2075,8 @@
         },
         {
          "body": {
-          "en": "Clothes: your taglia (size) for clothes, your numero for shoes. Italian sizes are not the same as UK, US or German ones (an Italian 42 is a UK 10, a US 6, a German 36), so try things on: Posso provarlo? (Can I try it on?) The camerino is the fitting room. È troppo caro means it is too expensive; something cheaper is più economico.\n\nThe saldi (sales) run twice a year, from early January and early July; the dates are set by each region. Outside the sales a small sconto (discount) is rare in shops but normal to ask for at a market when you buy several things.",
-          "de": "Kleidung: deine taglia (Größe) für Kleidung, dein numero für Schuhe. Italienische Größen sind nicht dieselben wie deutsche (italienische 42 ist deutsche 36), also probier an: Posso provarlo? (Kann ich es anprobieren?) Der camerino ist die Umkleidekabine. È troppo caro heißt, es ist zu teuer; etwas Billigeres ist più economico.\n\nDie saldi (Schlussverkauf) gibt es zweimal im Jahr, ab Anfang Januar und Anfang Juli; die Daten legt jede Region fest. Außerhalb davon ist ein kleiner sconto (Rabatt) im Geschäft selten, auf dem Markt aber, wenn du mehrere Sachen kaufst, ganz normal zu erfragen."
+          "en": "Clothes: your taglia (size) for clothes, your numero for shoes. Italian sizes are not the same as UK, US or German ones (an Italian women's 42 is a UK 10, a US 6, a German 36), so try things on: Posso provarlo? (Can I try it on?) The camerino is the fitting room. È troppo caro means it is too expensive; something cheaper is più economico.\n\nThe saldi (sales) run twice a year, from early January and early July; the dates are set by each region. Outside the sales a small sconto (discount) is rare in shops but normal to ask for at a market when you buy several things.",
+          "de": "Kleidung: deine taglia (Größe) für Kleidung, dein numero für Schuhe. Italienische Größen sind nicht dieselben wie deutsche (bei Damengrößen ist italienische 42 deutsche 36), also probier an: Posso provarlo? (Kann ich es anprobieren?) Der camerino ist die Umkleidekabine. È troppo caro heißt, es ist zu teuer; etwas Billigeres ist più economico.\n\nDie saldi (Schlussverkauf) gibt es zweimal im Jahr, ab Anfang Januar und Anfang Juli; die Daten legt jede Region fest. Außerhalb davon ist ein kleiner sconto (Rabatt) im Geschäft selten, auf dem Markt aber, wenn du mehrere Sachen kaufst, ganz normal zu erfragen."
          },
          "examples": [
           {
@@ -3147,7 +3147,6 @@
       {
        "tiles": [
         "Sono",
-        "qui",
         "in",
         "vacanza",
         "con",
@@ -3157,8 +3156,8 @@
        ],
        "reading": "",
        "translation": {
-        "en": "I'm here on holiday with my family.",
-        "de": "Ich bin mit meiner Familie im Urlaub hier."
+        "en": "I'm on holiday with my family.",
+        "de": "Ich bin mit meiner Familie im Urlaub."
        }
       },
       {
@@ -3663,7 +3662,7 @@
         {
          "body": {
           "en": "In any emergency call 112, the European emergency number, free from every phone. In many regions of Italy it is now the single number that passes you on; the old numbers still work: 113 (police), 115 (fire brigade), 118 (ambulance). The operator may answer in Italian; say Parlo inglese or Parlo tedesco (or ask Parla inglese?) and give the place first: where you are matters most.\n\nShout Aiuto! for help. In Ticino (Switzerland) 112 works too; the Swiss numbers are 117 (police) and 144 (ambulance).",
-          "de": "Im Notfall ruf 112 an, die europäische Notrufnummer, kostenlos von jedem Telefon. In vielen Regionen Italiens ist sie inzwischen die einzige Nummer, die dich weiterverbindet; die alten Nummern gehen noch: 113 (Polizei), 115 (Feuerwehr), 118 (Rettungsdienst). Meldet man sich auf Italienisch, sag Parlo tedesco oder Parlo inglese (oder frag Parla tedesco?) und nenne zuerst den Ort: Wo du bist, ist am wichtigsten.\n\nUm Hilfe rufst du Aiuto! Im Tessin (Schweiz) gilt 112 ebenfalls; die Schweizer Nummern sind 117 (Polizei) und 144 (Rettungsdienst)."
+          "de": "Im Notfall ruf 112 an, die europäische Notrufnummer, kostenlos von jedem Telefon. In vielen Regionen Italiens ist sie inzwischen die einzige Nummer, die dich weiterverbindet; die alten Nummern gehen noch: 113 (Polizei), 115 (Feuerwehr), 118 (Rettungsdienst). Meldet sich die Zentrale auf Italienisch, sag Parlo tedesco oder Parlo inglese (oder frag Parla tedesco?) und nenne zuerst den Ort: Wo du bist, ist am wichtigsten.\n\nUm Hilfe rufst du Aiuto! Im Tessin (Schweiz) gilt 112 ebenfalls; die Schweizer Nummern sind 117 (Polizei) und 144 (Rettungsdienst)."
          },
          "examples": [
           {
@@ -3992,10 +3991,10 @@
      ],
      "text": {
       "title": "Una telefonata all'albergo",
-      "body": "Receptionist: Hotel Bellavista, buonasera.\nLisa: Buonasera, sono Lisa Braun. Ho una prenotazione per stasera.\nReceptionist: Sì, signora Braun, La aspettiamo.\nLisa: Il mio treno è in ritardo e non arrivo prima di mezzanotte. È un problema?\nReceptionist: No, nessun problema. La reception è aperta tutta la notte.\nLisa: Meno male. E un'altra domanda: c'è il wifi in camera?\nReceptionist: Sì, la password è sulla chiave. Ha bisogno di un taxi dalla stazione?\nLisa: Sì, grazie, perché il cellulare è quasi scarico e non ho il caricabatterie.\nReceptionist: Non si preoccupi. Le prenoto un taxi per mezzanotte, davanti all'uscita principale. E qui abbiamo anche un adattatore per la presa, se Le serve.\nLisa: Perfetto. Scusi, La sento male, c'è poco campo in treno. Mi può mandare un messaggio con il numero del taxi?\nReceptionist: Certo, Le mando subito un messaggio.\nLisa: Grazie mille, a stasera.",
+      "body": "Receptionist: Hotel Bellavista, buonasera.\nLisa: Buonasera, sono Lisa Braun. Ho una prenotazione per stasera.\nReceptionist: Sì, signora Braun, La aspettiamo.\nLisa: Il mio treno è in ritardo e non arrivo prima di mezzanotte. È un problema?\nReceptionist: No, nessun problema. La reception è aperta tutta la notte.\nLisa: Meno male. E un'altra domanda: c'è il wifi in camera?\nReceptionist: Sì, la password è sulla chiave. Ha bisogno di un taxi dalla stazione?\nLisa: Sì, grazie, perché il cellulare è quasi scarico e non ho il caricabatterie.\nReceptionist: Non si preoccupi. Le prenoto un taxi per mezzanotte, davanti all'uscita principale. E qui abbiamo anche un adattatore per la presa, se Le serve.\nLisa: Perfetto. Scusi, La sento male, c'è poco campo in treno. Mi può mandare un messaggio con il numero del taxi?\nReceptionist: Certo, Le mando subito un messaggio.\nLisa: Grazie mille, a più tardi.",
       "translation": {
-       "en": "Receptionist: Hotel Bellavista, good evening.\nLisa: Good evening, this is Lisa Braun. I have a booking for tonight.\nReceptionist: Yes, Ms Braun, we're expecting you.\nLisa: My train is late and I won't arrive before midnight. Is that a problem?\nReceptionist: No, no problem at all. Reception is open all night.\nLisa: Thank goodness. And another question: is there Wi-Fi in the room?\nReceptionist: Yes, the password is on the key. Do you need a taxi from the station?\nLisa: Yes, please, because my mobile is almost out of battery and I don't have a charger.\nReceptionist: Don't worry. I'll book you a taxi for midnight, outside the main exit. And we also have an adapter for the socket here, if you need one.\nLisa: Perfect. Sorry, I can't hear you well, the signal on the train is poor. Could you send me a message with the taxi's number?\nReceptionist: Of course, I'll send you a message right away.\nLisa: Thank you very much, see you tonight.",
-       "de": "Rezeptionist: Hotel Bellavista, guten Abend.\nLisa: Guten Abend, hier ist Lisa Braun. Ich habe eine Reservierung für heute Nacht.\nRezeptionist: Ja, Frau Braun, wir erwarten Sie.\nLisa: Mein Zug hat Verspätung, und ich komme nicht vor Mitternacht an. Ist das ein Problem?\nRezeptionist: Nein, überhaupt nicht. Die Rezeption ist die ganze Nacht besetzt.\nLisa: Zum Glück. Und noch eine Frage: Gibt es im Zimmer WLAN?\nRezeptionist: Ja, das Passwort steht auf dem Schlüssel. Brauchen Sie ein Taxi vom Bahnhof?\nLisa: Ja, danke, denn mein Handy hat kaum noch Akku, und ich habe kein Ladegerät dabei.\nRezeptionist: Keine Sorge. Ich bestelle Ihnen ein Taxi für Mitternacht, vor dem Hauptausgang. Und wir haben hier auch einen Adapter für die Steckdose, falls Sie einen brauchen.\nLisa: Perfekt. Entschuldigung, ich verstehe Sie schlecht, im Zug ist der Empfang schwach. Können Sie mir eine Nachricht mit der Nummer des Taxis schicken?\nRezeptionist: Natürlich, ich schicke Ihnen sofort eine Nachricht.\nLisa: Vielen Dank, bis heute Abend."
+       "en": "Receptionist: Hotel Bellavista, good evening.\nLisa: Good evening, this is Lisa Braun. I have a booking for tonight.\nReceptionist: Yes, Ms Braun, we're expecting you.\nLisa: My train is late and I won't arrive before midnight. Is that a problem?\nReceptionist: No, no problem at all. Reception is open all night.\nLisa: Thank goodness. And another question: is there Wi-Fi in the room?\nReceptionist: Yes, the password is on the key. Do you need a taxi from the station?\nLisa: Yes, please, because my mobile is almost out of battery and I don't have a charger.\nReceptionist: Don't worry. I'll book you a taxi for midnight, outside the main exit. And we also have an adapter for the socket here, if you need one.\nLisa: Perfect. Sorry, I can't hear you well, the signal on the train is poor. Could you send me a message with the taxi's number?\nReceptionist: Of course, I'll send you a message right away.\nLisa: Thank you very much, see you later.",
+       "de": "Rezeptionist: Hotel Bellavista, guten Abend.\nLisa: Guten Abend, hier ist Lisa Braun. Ich habe eine Reservierung für heute Nacht.\nRezeptionist: Ja, Frau Braun, wir erwarten Sie.\nLisa: Mein Zug hat Verspätung, und ich komme nicht vor Mitternacht an. Ist das ein Problem?\nRezeptionist: Nein, überhaupt nicht. Die Rezeption ist die ganze Nacht besetzt.\nLisa: Zum Glück. Und noch eine Frage: Gibt es im Zimmer WLAN?\nRezeptionist: Ja, das Passwort steht auf dem Schlüssel. Brauchen Sie ein Taxi vom Bahnhof?\nLisa: Ja, danke, denn mein Handy hat kaum noch Akku, und ich habe kein Ladegerät dabei.\nRezeptionist: Keine Sorge. Ich bestelle Ihnen ein Taxi für Mitternacht, vor dem Hauptausgang. Und wir haben hier auch einen Adapter für die Steckdose, falls Sie einen brauchen.\nLisa: Perfekt. Entschuldigung, ich verstehe Sie schlecht, im Zug ist der Empfang schwach. Können Sie mir eine Nachricht mit der Nummer des Taxis schicken?\nRezeptionist: Natürlich, ich schicke Ihnen sofort eine Nachricht.\nLisa: Vielen Dank, bis später."
       }
      },
      "notes": [

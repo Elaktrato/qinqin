@@ -188,3 +188,11 @@ minor findings below were applied; a code review of the branch at the same time 
     longer keeps the rest of the line in one meaning).
 
 The open points of rounds 1 and 2 stand.
+
+## Second teacher review (2026-12-29)
+
+A fresh round of agents acting as native-speaker teachers (one per file, not the earlier reviewers) read every item
+again, as part of a second review of all Chinese, Japanese and Korean content. They fixed only clear errors (wrong
+answers that were also right, false "always/never" claims, wrong readings or translations, wrong facts) and left
+matters of taste and larger changes as suggestions for the owner: 0 fixes applied, 5 suggestions not applied.
+Every change and suggestion is listed in [`ko/decks-starter-ko.md`](../../../docs/superpowers/reviews/2026-12-29-cjk-second-review/ko/decks-starter-ko.md). Still not reviewed by a person.

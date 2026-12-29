@@ -1,0 +1,1586 @@
+[
+	{
+		"id": "b1-text-grammar-0001",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Cara Giorgia,\n\ncome stai? Ti scrivo da Varazze, dove sto facendo un corso di vela di due settimane. Prima di questo corso non [1] mai salita su una barca a vela, e il primo giorno avevo un po' di paura. L'istruttore, [2] si chiama Ottavio, è molto paziente e spiega tutto con calma, anche tre volte. Ieri c'era troppo vento, [3] siamo rimasti tutto il giorno vicino al porto a fare esercizi con i nodi. Io ho sbagliato quasi tutto, ma Ottavio dice che è normale e che [4] s'impara. Nel gruppo siamo in otto: due ragazzi di Milano, una coppia di Genova e una signora di settant'anni che è più brava di tutti noi. Mi piacerebbe tanto che anche tu [5] questo corso l'anno prossimo: secondo me ti divertiresti moltissimo! Ti mando una foto del tramonto dal porto.\n\nUn abbraccio,\nFatima"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-text-grammar-0001-1",
+				"stem": "",
+				"choices": [
+					"avevo",
+					"ero",
+					"fossi"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"non ero mai salita\": trapassato prossimo of salire, which takes essere, for something that had not happened before the course. \"avevo\" is the wrong auxiliary.",
+					"de": "„non ero mai salita“: Trapassato prossimo von salire, das mit essere gebildet wird, für etwas, das vor dem Kurs nie passiert war. „avevo“ ist das falsche Hilfsverb."
+				},
+				"tests": {
+					"grammar": "it-grammar:b1-trapassato-prossimo"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0001-2",
+				"stem": "",
+				"choices": [
+					"cui",
+					"che",
+					"chi"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"che\" is the subject of the relative clause (l'istruttore si chiama Ottavio). \"cui\" needs a preposition, and \"chi\" means \"whoever\" and cannot follow a noun.",
+					"de": "„che“ ist das Subjekt des Relativsatzes (l'istruttore si chiama Ottavio). „cui“ braucht eine Präposition, und „chi“ bedeutet „wer (auch immer)“ und steht nicht nach einem Nomen."
+				},
+				"tests": {
+					"grammar": "it-grammar:b1-relative-extended"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0001-3",
+				"stem": "",
+				"choices": [
+					"invece",
+					"anzi",
+					"quindi"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The wind is the reason they stayed near the harbour, so the result connector \"quindi\" fits. \"invece\" shows a contrast and \"anzi\" a correction.",
+					"de": "Der Wind ist der Grund, warum sie am Hafen blieben, also passt „quindi“ (Folge). „invece“ drückt einen Gegensatz aus, „anzi“ eine Korrektur."
+				},
+				"tests": {
+					"grammar": "it-grammar:b1-connectors-argument"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0001-4",
+				"stem": "",
+				"choices": [
+					"sbagliato",
+					"sbagliando",
+					"sbagliare"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"sbagliando s'impara\" (you learn by making mistakes): the gerund says how something happens. The participle or the infinitive does not work here.",
+					"de": "„sbagliando s'impara“ (aus Fehlern lernt man): Das Gerundium sagt, wie etwas geschieht. Partizip oder Infinitiv passen hier nicht."
+				},
+				"tests": {
+					"grammar": "it-grammar:b1-gerund-periphrases"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0001-5",
+				"stem": "",
+				"choices": [
+					"facessi",
+					"facevi",
+					"farai"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "After a conditional wish (\"mi piacerebbe che\") Italian uses the congiuntivo imperfetto: \"facessi\". The imperfetto or the future indicative is wrong after this \"che\".",
+					"de": "Nach einem Wunsch im Konditional („mi piacerebbe che“) steht der Congiuntivo imperfetto: „facessi“. Imperfetto oder Futur im Indikativ sind nach diesem „che“ falsch."
+				},
+				"tests": {
+					"grammar": "it-grammar:b1-subjunctive-imperfect-uses"
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-text-grammar-0002",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Venerdì 16 gennaio\n\nStasera, mentre [1] la cena, è andata via la luce in tutto il palazzo. All'inizio ho pensato che fosse un problema solo di casa mia, ma poi ho sentito la signora Pagano del primo piano che chiamava tutti dalle scale. In pochi minuti eravamo tutti fuori dalle porte con le candele in mano. Il signor Conti ci ha detto che [2] già telefonato all'azienda elettrica e che il guasto [3] riparato entro due ore. Allora abbiamo deciso di cenare insieme da lui, perché ha una cucina a gas. Io ho portato la pasta, i ragazzi del terzo piano il vino e la signora Pagano una torta di mele. [4] abito in questo palazzo da sei anni, non avevo mai parlato davvero con i miei vicini. Alle undici è tornata la luce, ma nessuno voleva andare a casa. Spero che ci [5] presto un'altra serata così, magari con la luce!"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-text-grammar-0002-1",
+				"stem": "",
+				"choices": [
+					"stavo preparando",
+					"sto preparando",
+					"ho preparato"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"mentre stavo preparando\": imperfetto of stare + gerund for an action in progress in the past when something else happened. The present does not fit a past story.",
+					"de": "„mentre stavo preparando“: Imperfetto von stare + Gerundium für eine Handlung, die in der Vergangenheit gerade lief, als etwas anderes passierte. Das Präsens passt nicht in eine Erzählung in der Vergangenheit."
+				},
+				"tests": {
+					"grammar": "it-grammar:b1-gerund-periphrases"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0002-2",
+				"stem": "",
+				"choices": [
+					"avrebbe",
+					"aveva",
+					"abbia"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The phone call came before he spoke, so reported speech in the past needs the trapassato: \"aveva già telefonato\". \"abbia\" is a subjunctive, which \"ha detto che\" does not take.",
+					"de": "Der Anruf war vor seinen Worten, deshalb braucht die indirekte Rede in der Vergangenheit das Trapassato: „aveva già telefonato“. „abbia“ ist ein Konjunktiv, den „ha detto che“ nicht verlangt."
+				},
+				"tests": {
+					"grammar": "it-grammar:b1-reported-speech-past"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0002-3",
+				"stem": "",
+				"choices": [
+					"sarebbe stato",
+					"sia stato",
+					"fosse stato"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "A future event reported from the past takes the condizionale passato: \"sarebbe stato riparato\" (would be repaired). The subjunctive forms do not fit after \"ha detto che\".",
+					"de": "Ein zukünftiges Ereignis, aus der Vergangenheit berichtet, steht im Condizionale passato: „sarebbe stato riparato“ (würde repariert werden). Die Konjunktivformen passen nicht nach „ha detto che“."
+				},
+				"tests": {
+					"grammar": "it-grammar:b1-condizionale-passato"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0002-4",
+				"stem": "",
+				"choices": [
+					"Benché",
+					"Siccome",
+					"Anche se"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The verb \"abito\" is indicative, so only \"Anche se\" fits. \"Benché\" needs the congiuntivo (benché abiti), and \"Siccome\" (since) gives no sense here.",
+					"de": "Das Verb „abito“ steht im Indikativ, deshalb passt nur „Anche se“. „Benché“ verlangt den Congiuntivo (benché abiti), und „Siccome“ (da, weil) ergibt hier keinen Sinn."
+				},
+				"tests": {
+					"grammar": "it-grammar:b1-subjunctive-conjunctions"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0002-5",
+				"stem": "",
+				"choices": [
+					"sia",
+					"sarebbe",
+					"fosse"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"spero che\" in the present takes the congiuntivo presente: \"ci sia\". The conditional is wrong after \"che\", and \"fosse\" would need a past main verb.",
+					"de": "„spero che“ im Präsens verlangt den Congiuntivo presente: „ci sia“. Der Konditional ist nach „che“ falsch, und „fosse“ bräuchte ein Hauptverb in der Vergangenheit."
+				},
+				"tests": {
+					"grammar": "it-grammar:b1-subjunctive-will-emotion"
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-text-grammar-0003",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Perché ho cominciato a nuotare\n\nUn anno fa non riuscivo a fare tre piani di scale senza fermarmi. Il mio medico mi ha consigliato di [1] più sport, e così mi sono iscritto in piscina. Le prime settimane sono state difficili: dopo due vasche non ce la [2] più e dovevo fermarmi a riposare. Poi ho trovato un gruppo che si allena nella piscina comunale di Ferrara il martedì, il giovedì e il sabato mattina. Quando si [3] insieme ad altre persone, tutto diventa più facile: si chiacchiera e il tempo passa in fretta. A giugno ho fatto la mia prima traversata di un chilometro al lago e [4] ho messo quaranta minuti. Non è un tempo eccezionale, lo so, ma all'arrivo ero felicissimo. Adesso mi sto preparando per una traversata di tre chilometri a settembre. Se qualcuno di voi vuole provare, scrivetemi pure: il gruppo è aperto a tutti, basta che [5] voglia di fare un po' di fatica!\n\nNicolò"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-text-grammar-0003-1",
+				"stem": "",
+				"choices": [
+					"facendo",
+					"fare",
+					"che faccio"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "An advice or order in reported speech uses di + infinitive: \"mi ha consigliato di fare\". A gerund or a \"che\" clause does not follow \"di\".",
+					"de": "Ein Rat oder eine Aufforderung in der indirekten Rede steht mit di + Infinitiv: „mi ha consigliato di fare“. Ein Gerundium oder ein „che“-Satz kann nicht nach „di“ stehen."
+				},
+				"tests": {
+					"grammar": "it-grammar:b1-reported-speech-past"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0003-2",
+				"stem": "",
+				"choices": [
+					"facevo",
+					"facevi",
+					"faceva"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"non ce la facevo più\": farcela (to manage) in the imperfetto, first person, because the writer is talking about himself.",
+					"de": "„non ce la facevo più“ (ich konnte nicht mehr): farcela im Imperfetto, erste Person, weil der Schreiber von sich selbst spricht."
+				},
+				"tests": {
+					"grammar": "it-grammar:b1-pronominal-verbs"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0003-3",
+				"stem": "",
+				"choices": [
+					"nuota",
+					"nuotano",
+					"nuotate"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Impersonal si with a verb without an object takes the third person singular: \"quando si nuota\". \"si nuotano\" and \"si nuotate\" are not possible.",
+					"de": "Das unpersönliche si mit einem Verb ohne Objekt steht in der dritten Person Singular: „quando si nuota“. „si nuotano“ und „si nuotate“ sind nicht möglich."
+				},
+				"tests": {
+					"grammar": "it-grammar:b1-si-passivante"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0003-4",
+				"stem": "",
+				"choices": [
+					"ne",
+					"ci",
+					"lo"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"metterci\" means \"to take (time)\" for a person: \"ci ho messo quaranta minuti\". \"ne\" and \"lo\" do not form this expression.",
+					"de": "„metterci“ heißt „(Zeit) brauchen“ bei einer Person: „ci ho messo quaranta minuti“. Mit „ne“ oder „lo“ gibt es diesen Ausdruck nicht."
+				},
+				"tests": {
+					"grammar": "it-grammar:b1-ne-ci-advanced"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0003-5",
+				"stem": "",
+				"choices": [
+					"avete",
+					"abbiate",
+					"avreste"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"basta che\" (as long as) takes the congiuntivo; the writer speaks to \"voi\" (scrivetemi), so \"abbiate\". The indicative and the conditional are wrong here.",
+					"de": "„basta che“ (Hauptsache, …) verlangt den Congiuntivo; der Schreiber spricht „voi“ an (scrivetemi), also „abbiate“. Indikativ und Konditional sind hier falsch."
+				},
+				"tests": {
+					"grammar": "it-grammar:b1-subjunctive-impersonal"
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-text-grammar-0004",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Ciao Dario,\n\nti scrivo per sabato 7 marzo, quando voglio ridipingere la casa dei miei genitori a Rovigo. Con mia madre ho finalmente scelto il colore per il soggiorno, un verde chiaro: [1] ordinato ieri in un negozio vicino alla stazione e me lo portano giovedì. Le stanze sono quattro e i soffitti sono altissimi, quindi bisogna che [2] almeno in quattro per finire in un giorno. Ho chiesto aiuto anche a Ilaria e al suo ragazzo, e tutti e due mi hanno detto che [3] volentieri. I rulli e i pennelli invece [4] portati da mio cugino, che fa l'imbianchino, così non dobbiamo comprarli. Io arrivo in via Rossetti alle otto in punto, così spostiamo i mobili e mettiamo i giornali per terra prima che [5] il lavoro vero. Porta dei vestiti vecchi, perché con la pittura ci sporcheremo di sicuro! A pranzo mia madre ci prepara le lasagne per tutti!\n\nUn abbraccio,\nFabio"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-text-grammar-0004-1",
+				"stem": "",
+				"choices": [
+					"l'ho",
+					"gli ho",
+					"ne ho"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"il colore\" is a direct object, so \"lo\", elided before \"ho\": \"l'ho ordinato\". \"gli\" is an indirect object and \"ne\" means \"of it/some\".",
+					"de": "„il colore“ ist ein direktes Objekt, also „lo“, vor „ho“ apostrophiert: „l'ho ordinato“. „gli“ ist ein indirektes Objekt und „ne“ bedeutet „davon“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a2-direct-object-pronouns"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0004-2",
+				"stem": "",
+				"choices": [
+					"siamo",
+					"saremo",
+					"eravamo"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"bisogna che\" takes the congiuntivo presente, and for essere with noi it is \"siamo\". The future and the imperfetto cannot follow \"bisogna che\".",
+					"de": "„bisogna che“ verlangt den Congiuntivo presente; bei essere mit noi lautet er „siamo“. Futur und Imperfetto können nicht nach „bisogna che“ stehen."
+				},
+				"tests": {
+					"grammar": "it-grammar:b1-subjunctive-impersonal"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0004-3",
+				"stem": "",
+				"choices": [
+					"sarebbero venuto",
+					"avrebbero venuti",
+					"sarebbero venuti"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Future in the past: \"mi hanno detto che sarebbero venuti\". venire takes essere, and the participle agrees with the plural subject.",
+					"de": "Zukunft in der Vergangenheit: „mi hanno detto che sarebbero venuti“. venire wird mit essere gebildet, und das Partizip richtet sich nach dem Subjekt im Plural."
+				},
+				"tests": {
+					"grammar": "it-grammar:b1-condizionale-passato"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0004-4",
+				"stem": "",
+				"choices": [
+					"verranno",
+					"avranno",
+					"staranno"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "A passive in the future: venire + participle, \"verranno portati\" (will be brought). avere and stare do not form the passive.",
+					"de": "Ein Passiv im Futur: venire + Partizip, „verranno portati“ (werden gebracht). avere und stare bilden kein Passiv."
+				},
+				"tests": {
+					"grammar": "it-grammar:b1-passive"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0004-5",
+				"stem": "",
+				"choices": [
+					"comincia",
+					"cominciasse",
+					"cominci"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"prima che\" always takes the congiuntivo; with a present main verb (spostiamo) it is the present \"cominci\". \"comincia\" is indicative, and \"cominciasse\" would need a past main verb.",
+					"de": "„prima che“ verlangt immer den Congiuntivo; mit einem Hauptverb im Präsens (spostiamo) ist es das Präsens „cominci“. „comincia“ ist Indikativ, und „cominciasse“ bräuchte ein Hauptverb in der Vergangenheit."
+				},
+				"tests": {
+					"grammar": "it-grammar:b1-subjunctive-conjunctions"
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-text-grammar-0005",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Cara zia Rosaria,\n\neccoci a Ischia! Siamo arrivati martedì con il traghetto da Napoli e [1] qui fino a domenica. Ogni mattina andiamo alle terme: l'acqua calda fa benissimo alla schiena di papà, che ormai cammina come se [2] tornato giovane. L'albergo è piccolo ma pulitissimo, e la proprietaria, la [3] è nata proprio qui a Forio, ci prepara colazioni enormi con dolci fatti in casa. Ieri abbiamo fatto il giro dell'isola su una [4] a motore: era piccola ma comodissima, e Gennaro, il marinaio, ci ha fatto vedere delle grotte bellissime. La mamma dice che è la vacanza più rilassante della sua vita. Se [5] saputo che Ischia era così bella, saremmo venuti molto prima! Appena torniamo a Caserta, passiamo da te con il limoncello che ti piace tanto.\n\nTanti baci,\nLudovica"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-text-grammar-0005-1",
+				"stem": "",
+				"choices": [
+					"rimanessimo",
+					"rimasti",
+					"rimarremo"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The stay until Sunday is still to come, so the future \"rimarremo\" (irregular: rimanere → rimarr-). \"rimanessimo\" is a subjunctive and \"rimasti\" only a participle.",
+					"de": "Der Aufenthalt bis Sonntag liegt noch in der Zukunft, also Futur „rimarremo“ (unregelmäßig: rimanere → rimarr-). „rimanessimo“ ist ein Konjunktiv und „rimasti“ nur ein Partizip."
+				},
+				"tests": {
+					"grammar": "it-grammar:a2-future"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0005-2",
+				"stem": "",
+				"choices": [
+					"sia",
+					"fosse",
+					"era"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"come se\" is always followed by the congiuntivo imperfetto or trapassato: \"come se fosse tornato giovane\". \"sia\" and \"era\" cannot follow \"come se\".",
+					"de": "Nach „come se“ steht immer der Congiuntivo imperfetto oder trapassato: „come se fosse tornato giovane“. „sia“ und „era“ können nicht nach „come se“ stehen."
+				},
+				"tests": {
+					"grammar": "it-grammar:b1-come-se"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0005-3",
+				"stem": "",
+				"choices": [
+					"quale",
+					"che",
+					"cui"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "After the article \"la\" only \"quale\" is possible: \"la quale\" refers to la proprietaria. \"la che\" and \"la cui\" are not correct here.",
+					"de": "Nach dem Artikel „la“ ist nur „quale“ möglich: „la quale“ bezieht sich auf la proprietaria. „la che“ und „la cui“ sind hier nicht richtig."
+				},
+				"tests": {
+					"grammar": "it-grammar:b1-relative-extended"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0005-4",
+				"stem": "",
+				"choices": [
+					"barcone",
+					"barcaccia",
+					"barchetta"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The boat was small (\"era piccola\"), so the diminutive \"barchetta\". \"barcone\" is a big boat and \"barcaccia\" an ugly or bad one, which does not match \"comodissima\".",
+					"de": "Das Boot war klein („era piccola“), also die Verkleinerungsform „barchetta“. „barcone“ ist ein großes Boot und „barcaccia“ ein hässliches, schlechtes, was nicht zu „comodissima“ passt."
+				},
+				"tests": {
+					"grammar": "it-grammar:b1-suffixes"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0005-5",
+				"stem": "",
+				"choices": [
+					"avremmo",
+					"avessimo",
+					"abbiamo"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "An unreal condition in the past: se + congiuntivo trapassato (\"se avessimo saputo\"), then condizionale passato (\"saremmo venuti\"). The conditional never goes after \"se\" meaning \"if\".",
+					"de": "Eine irreale Bedingung in der Vergangenheit: se + Congiuntivo trapassato („se avessimo saputo“), dann Condizionale passato („saremmo venuti“). Nach „se“ im Sinn von „wenn, falls“ steht nie der Konditional."
+				},
+				"tests": {
+					"grammar": "it-grammar:b1-if-clauses-hypothetical"
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-text-grammar-0006",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Gentile signora Colombo,\n\nLa ringrazio tantissimo per aver ritirato il mio pacco mentre ero a Bergamo dai miei genitori. Il corriere mi aveva scritto che il pacco [1] consegnato giovedì, ma io sono tornata solo ieri sera. Dentro c'era la macchina da cucire che [2] arrivare da un negozio di Torino: è un regalo per mia figlia Bianca, che compie quindici anni a maggio e vuole fare la sarta. Il portiere mi ha raccontato che la scatola era pesantissima: mi dispiace davvero che Lei [3] portarla su per le scale da sola! Per ringraziarLa, vorrei invitarLa a cena da noi sabato sera, verso le otto. [4] preferisce un altro giorno, me lo dica pure: per noi va bene anche domenica a pranzo. E non si preoccupi per il dolce: [5] prendo io nella pasticceria sotto casa, quella con le sfogliatelle che Le piacciono tanto.\n\nCordiali saluti,\nMihaela Dumitru (interno 5)"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-text-grammar-0006-1",
+				"stem": "",
+				"choices": [
+					"sarebbe stato",
+					"avrebbe stato",
+					"sarà stato"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "A passive reported from the past: \"sarebbe stato consegnato\" (would be delivered). The passive is built with essere, never avere, and the future does not fit after \"mi aveva scritto che\".",
+					"de": "Ein Passiv, aus der Vergangenheit berichtet: „sarebbe stato consegnato“ (würde geliefert werden). Das Passiv wird mit essere gebildet, nie mit avere, und das Futur passt nicht nach „mi aveva scritto che“."
+				},
+				"tests": {
+					"grammar": "it-grammar:b1-passive"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0006-2",
+				"stem": "",
+				"choices": [
+					"sono fatta",
+					"ho fatti",
+					"ho fatto"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "fare + infinitive (to have something done): \"ho fatto arrivare\" (I had it sent). fare takes avere, and the participle does not agree with \"che\" here.",
+					"de": "fare + Infinitiv (etwas veranlassen): „ho fatto arrivare“ (ich habe sie schicken lassen). fare wird mit avere gebildet, und das Partizip richtet sich hier nicht nach „che“."
+				},
+				"tests": {
+					"grammar": "it-grammar:b1-fare-causativo"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0006-3",
+				"stem": "",
+				"choices": [
+					"sia dovuta",
+					"debba",
+					"abbia dovuto"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"mi dispiace che\" takes the congiuntivo; the effort is in the past, so the congiuntivo passato \"abbia dovuto\". dovere + a transitive verb (portarla) takes avere. \"debba\" would mean she still has to carry it, but it is already done.",
+					"de": "„mi dispiace che“ verlangt den Congiuntivo; die Mühe liegt in der Vergangenheit, also Congiuntivo passato „abbia dovuto“. dovere + transitives Verb (portarla) wird mit avere gebildet. „debba“ hieße, dass sie es noch tragen muss, es ist aber schon passiert."
+				},
+				"tests": {
+					"grammar": "it-grammar:b1-subjunctive-passato"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0006-4",
+				"stem": "",
+				"choices": [
+					"Benché",
+					"Se",
+					"Purché"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "A real condition with the present indicative: \"Se preferisce un altro giorno, me lo dica\". \"Benché\" and \"Purché\" do not make sense here and would need the congiuntivo.",
+					"de": "Eine reale Bedingung mit dem Indikativ Präsens: „Se preferisce un altro giorno, me lo dica“. „Benché“ und „Purché“ ergeben hier keinen Sinn und verlangen den Congiuntivo."
+				},
+				"tests": {
+					"grammar": "it-grammar:b1-if-clauses-real"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0006-5",
+				"stem": "",
+				"choices": [
+					"lo",
+					"la",
+					"li"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"il dolce\" is masculine singular and a direct object, so \"lo prendo io\". \"la\" is feminine and \"li\" plural.",
+					"de": "„il dolce“ ist maskulin Singular und direktes Objekt, also „lo prendo io“. „la“ ist feminin und „li“ Plural."
+				},
+				"tests": {
+					"grammar": "it-grammar:a2-direct-object-pronouns"
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-text-grammar-0007",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Ciao a tutti! Mi chiamo Rodrigo, ho ventinove anni e vengo da Cusco, in Perù. Vivo a Padova da otto mesi, perché lavoro all'università a una ricerca sulle patate di montagna. Prima di [1] qui ho studiato l'italiano solo con un'app, quindi all'inizio capivo pochissimo. Adesso va meglio, ma credo che il mio italiano [2] ancora troppo formale: i miei colleghi dicono che parlo come un libro! Per questo cerco qualcuno con [3] fare conversazione: un'ora in italiano e un'ora in spagnolo, magari una volta alla settimana, in un bar del centro o in biblioteca. Secondo me, per imparare una lingua la cosa più importante è [4] tanto e senza paura di sbagliare. Nel tempo libero suono la chitarra, cucino piatti peruviani e gioco a calcetto il giovedì sera. Se ti interessa, scrivimi un messaggio: ti risponderò appena [5] finito le lezioni del pomeriggio.\n\nRodrigo"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-text-grammar-0007-1",
+				"stem": "",
+				"choices": [
+					"arrivato",
+					"arrivando",
+					"arrivare"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "After the preposition \"prima di\" Italian uses the infinitive: \"prima di arrivare\". A participle or a gerund cannot follow a preposition.",
+					"de": "Nach der Präposition „prima di“ steht im Italienischen der Infinitiv: „prima di arrivare“. Partizip oder Gerundium können nicht nach einer Präposition stehen."
+				},
+				"tests": {
+					"grammar": "it-grammar:b1-infinitive-uses"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0007-2",
+				"stem": "",
+				"choices": [
+					"fosse",
+					"sarebbe",
+					"sia"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"credo che\" (an opinion) in the present takes the congiuntivo presente: \"sia\". \"fosse\" would need a past main verb, and the conditional does not fit.",
+					"de": "„credo che“ (eine Meinung) im Präsens verlangt den Congiuntivo presente: „sia“. „fosse“ bräuchte ein Hauptverb in der Vergangenheit, und der Konditional passt nicht."
+				},
+				"tests": {
+					"grammar": "it-grammar:b1-subjunctive-opinion"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0007-3",
+				"stem": "",
+				"choices": [
+					"che",
+					"cui",
+					"chi"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "After a preposition (con) the relative pronoun is \"cui\": \"qualcuno con cui fare conversazione\". \"che\" never follows a preposition, and \"chi\" does not refer back to \"qualcuno\".",
+					"de": "Nach einer Präposition (con) heißt das Relativpronomen „cui“: „qualcuno con cui fare conversazione“. „che“ steht nie nach einer Präposition, und „chi“ bezieht sich nicht auf „qualcuno“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a2-relative-che-cui"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0007-4",
+				"stem": "",
+				"choices": [
+					"parlando",
+					"parlato",
+					"parlare"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "After \"è\" in \"la cosa più importante è\" the infinitive works as a noun: \"è parlare tanto\". A gerund or a participle cannot be used as the subject or complement this way.",
+					"de": "Nach „è“ in „la cosa più importante è“ steht der Infinitiv wie ein Nomen: „è parlare tanto“. Gerundium oder Partizip können so nicht verwendet werden."
+				},
+				"tests": {
+					"grammar": "it-grammar:b1-infinitive-uses"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0007-5",
+				"stem": "",
+				"choices": [
+					"avrò",
+					"avrei",
+					"avessi"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"appena\" + futuro anteriore, then the future: \"ti risponderò appena avrò finito\". The conditional and the subjunctive do not fit after \"appena\" here.",
+					"de": "„appena“ + Futuro anteriore, dann Futur: „ti risponderò appena avrò finito“. Konditional und Konjunktiv passen hier nicht nach „appena“."
+				},
+				"tests": {
+					"grammar": "it-grammar:b1-futuro-anteriore"
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-text-grammar-0008",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Mia nonna e lo smartphone\n\nMia nonna Filomena ha ottantun anni e vive da sola in un paesino vicino a Potenza. Fino a dicembre non aveva mai usato un cellulare moderno, così a Natale io e mio fratello [1] abbiamo regalato uno. All'inizio non voleva nemmeno toccarlo, perché aveva paura di romperlo. Allora ogni domenica mi siedo vicino a lei e le spiego una cosa nuova: come si [2] le foto, come si manda un messaggio vocale, come si alza il volume. La cosa più difficile è stata scrivere: le lettere sono piccolissime e lei scrive molto più lentamente [3] me. Adesso però se la [4] benissimo: ordina la spesa con un messaggio e manda le foto delle sue ricette alle amiche del gruppo di cucina. Ieri mi ha mandato una foto: un piatto di orecchiette con scritto \"Pranzo pronto, chi viene?\". Si vede che adesso la nonna [5] più felice, perché si sente meno sola.\n\nGiada"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-text-grammar-0008-1",
+				"stem": "",
+				"choices": [
+					"glielo",
+					"gli ne",
+					"gliene"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"gliene abbiamo regalato uno\": le (to her) + ne (one of them, because of \"uno\") become \"gliene\". \"glielo\" would mean \"it\" and cannot go with \"uno\"; \"gli ne\" is not written this way.",
+					"de": "„gliene abbiamo regalato uno“: le (ihr) + ne (eins davon, wegen „uno“) werden zu „gliene“. „glielo“ hieße „es“ und passt nicht zu „uno“; „gli ne“ schreibt man so nicht."
+				},
+				"tests": {
+					"grammar": "it-grammar:a2-combined-pronouns"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0008-2",
+				"stem": "",
+				"choices": [
+					"fa",
+					"fanno",
+					"fate"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "With si and a plural object (le foto) the verb is plural: \"come si fanno le foto\". \"si fa\" would need a singular object.",
+					"de": "Mit si und einem Objekt im Plural (le foto) steht das Verb im Plural: „come si fanno le foto“. „si fa“ bräuchte ein Objekt im Singular."
+				},
+				"tests": {
+					"grammar": "it-grammar:b1-si-passivante"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0008-3",
+				"stem": "",
+				"choices": [
+					"che",
+					"come",
+					"di"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Comparing two people with a pronoun: \"più lentamente di me\". \"che\" is used before other words such as a preposition or an infinitive, and \"come\" is for equality.",
+					"de": "Vergleich zweier Personen mit einem Pronomen: „più lentamente di me“. „che“ steht vor anderen Wörtern wie einer Präposition oder einem Infinitiv, und „come“ drückt Gleichheit aus."
+				},
+				"tests": {
+					"grammar": "it-grammar:a2-comparatives"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0008-4",
+				"stem": "",
+				"choices": [
+					"cavi",
+					"cavata",
+					"cava"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"cavarsela\" (to manage) in the present, third person: \"se la cava\". \"cavi\" is a subjunctive or second person form, and \"cavata\" is a participle without an auxiliary.",
+					"de": "„cavarsela“ (zurechtkommen) im Präsens, dritte Person: „se la cava“. „cavi“ ist eine Konjunktiv- oder Du-Form, und „cavata“ ist ein Partizip ohne Hilfsverb."
+				},
+				"tests": {
+					"grammar": "it-grammar:b1-pronominal-verbs"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0008-5",
+				"stem": "",
+				"choices": [
+					"sia",
+					"fosse",
+					"è"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"si vede che\" states a fact, so it takes the indicative: \"è più felice\". The congiuntivo is used after opinions or doubts, not after a fact you can see.",
+					"de": "„si vede che“ stellt eine Tatsache fest und verlangt den Indikativ: „è più felice“. Der Congiuntivo steht nach Meinungen oder Zweifeln, nicht nach einer sichtbaren Tatsache."
+				},
+				"tests": {
+					"grammar": "it-grammar:b1-indicative-or-subjunctive"
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-text-grammar-0009",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Mercoledì 4 febbraio\n\nOggi è stato il mio primo pomeriggio come volontaria al doposcuola del quartiere. Avevo un po' di paura, perché prima di oggi non [1] mai insegnato niente a nessuno. La coordinatrice, Graziella, mi ha spiegato come funziona e mi ha detto [2] non dare mai le risposte ai bambini, ma di aiutarli a trovarle da soli. Ho lavorato con due gemelli di nove anni, Edoardo e Tommaso. Edoardo è bravissimo in matematica, Tommaso [3] preferisce leggere e disegnare. Abbiamo fatto un esercizio sulle frazioni per quasi un'ora: Tommaso si è lamentato tutto il tempo, ma alla fine ce l'ha [4] da solo ed era orgogliosissimo. Prima di andare via, Graziella mi ha chiesto di tornare anche venerdì, e io ho accettato subito. Sono stanca ma contenta. Spero che i gemelli [5] felici di rivedermi!\n\nAnita"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-text-grammar-0009-1",
+				"stem": "",
+				"choices": [
+					"avevo",
+					"ero",
+					"abbia"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"non avevo mai insegnato\": trapassato prossimo with avere, because insegnare takes avere. It describes what had (not) happened before that afternoon.",
+					"de": "„non avevo mai insegnato“: Trapassato prossimo mit avere, weil insegnare mit avere gebildet wird. Es beschreibt, was vor diesem Nachmittag (nie) passiert war."
+				},
+				"tests": {
+					"grammar": "it-grammar:b1-trapassato-prossimo"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0009-2",
+				"stem": "",
+				"choices": [
+					"di",
+					"che",
+					"a"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "An instruction in reported speech is di + infinitive: \"mi ha detto di non dare\", just like \"di aiutarli\" later in the sentence. \"che\" and \"a\" cannot introduce this infinitive.",
+					"de": "Eine Anweisung in der indirekten Rede steht mit di + Infinitiv: „mi ha detto di non dare“, genau wie später „di aiutarli“. „che“ und „a“ können diesen Infinitiv nicht einleiten."
+				},
+				"tests": {
+					"grammar": "it-grammar:b1-reported-speech-past"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0009-3",
+				"stem": "",
+				"choices": [
+					"quindi",
+					"infatti",
+					"invece"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The two brothers are contrasted (Edoardo likes maths, Tommaso reading), so \"invece\". \"quindi\" gives a result and \"infatti\" a confirmation, which make no sense here.",
+					"de": "Die zwei Brüder werden gegenübergestellt (Edoardo mag Mathe, Tommaso Lesen), also „invece“. „quindi“ drückt eine Folge, „infatti“ eine Bestätigung aus; beides ergibt hier keinen Sinn."
+				},
+				"tests": {
+					"grammar": "it-grammar:b1-connectors-argument"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0009-4",
+				"stem": "",
+				"choices": [
+					"fatto",
+					"fatta",
+					"fatte"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "In \"farcela\" the participle agrees with the feminine \"la\": \"ce l'ha fatta\". \"fatto\" and \"fatte\" do not agree with \"la\".",
+					"de": "Bei „farcela“ richtet sich das Partizip nach dem femininen „la“: „ce l'ha fatta“. „fatto“ und „fatte“ stimmen nicht mit „la“ überein."
+				},
+				"tests": {
+					"grammar": "it-grammar:b1-pronominal-verbs"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0009-5",
+				"stem": "",
+				"choices": [
+					"siano",
+					"fossero",
+					"sarebbero"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"spero che\" in the present takes the congiuntivo presente: \"siano felici\". \"fossero\" would need a past main verb, and the conditional is wrong after \"spero che\".",
+					"de": "„spero che“ im Präsens verlangt den Congiuntivo presente: „siano felici“. „fossero“ bräuchte ein Hauptverb in der Vergangenheit, und der Konditional ist nach „spero che“ falsch."
+				},
+				"tests": {
+					"grammar": "it-grammar:b1-subjunctive-will-emotion"
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-text-grammar-0010",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Caro Matías,\n\ncome vanno le cose a Rosario? Ti scrivo perché quest'estate tutta la famiglia passerà una settimana ad Agnone, nella vecchia casa dei nonni, dal 20 al 27 luglio. Sarebbe bellissimo se anche tu e i tuoi genitori [1] venire: i nonni parlano sempre di voi! La zia Concetta ha già preparato le camere: è la stessa casa dove nel 1976 i nonni [2] la loro prima estate da sposati, come racconta sempre la nonna. Portate una giacca, [3] la sera avrete freddo: ad Agnone, a quasi novecento metri, le notti sono fresche. Per il nonno abbiamo pensato di [4] riparare la sua vecchia radio, quella che non funziona più da anni e che lui tiene ancora in cucina. Ci serve solo un'ultima cosa da voi: una foto di quando eravate piccoli in Argentina, da appendere in salotto. Appena [5] i biglietti, scrivimi l'orario del volo e vi vengo a prendere all'aeroporto di Roma.\n\nUn abbraccio forte,\nGiulia"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-text-grammar-0010-1",
+				"stem": "",
+				"choices": [
+					"potete",
+					"potreste",
+					"poteste"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "A hypothetical condition: condizionale in the main clause (\"sarebbe bellissimo\"), se + congiuntivo imperfetto: \"se poteste\". The conditional never goes after \"se\" meaning \"if\".",
+					"de": "Eine hypothetische Bedingung: Konditional im Hauptsatz („sarebbe bellissimo“), se + Congiuntivo imperfetto: „se poteste“. Nach „se“ im Sinn von „wenn, falls“ steht nie der Konditional."
+				},
+				"tests": {
+					"grammar": "it-grammar:b1-if-clauses-hypothetical"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0010-2",
+				"stem": "",
+				"choices": [
+					"passò",
+					"passarono",
+					"passaste"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Passato remoto of passare for a distant past event: \"i nonni passarono\" (third person plural). \"passò\" is singular and \"passaste\" is the voi form.",
+					"de": "Passato remoto von passare für ein weit zurückliegendes Ereignis: „i nonni passarono“ (dritte Person Plural). „passò“ ist Singular und „passaste“ die voi-Form."
+				},
+				"tests": {
+					"grammar": "it-grammar:b1-passato-remoto"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0010-3",
+				"stem": "",
+				"choices": [
+					"invece",
+					"altrimenti",
+					"dunque"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"altrimenti\" (otherwise) says what happens if the advice is not followed: without a jacket you will be cold. \"invece\" is a contrast and \"dunque\" a result, which do not fit.",
+					"de": "„altrimenti“ (sonst) sagt, was passiert, wenn man den Rat nicht befolgt: ohne Jacke wird euch kalt. „invece“ ist ein Gegensatz und „dunque“ eine Folge; beides passt nicht."
+				},
+				"tests": {
+					"grammar": "it-grammar:b1-if-clauses-real"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0010-4",
+				"stem": "",
+				"choices": [
+					"farsi",
+					"fatto",
+					"far"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"pensare di\" + infinitive, here fare + infinitive: \"di far riparare\" (to have it repaired). \"farsi\" would mean for themselves, and a participle cannot follow \"di\".",
+					"de": "„pensare di“ + Infinitiv, hier fare + Infinitiv: „di far riparare“ (reparieren lassen). „farsi“ hieße „für sich selbst“, und ein Partizip kann nicht nach „di“ stehen."
+				},
+				"tests": {
+					"grammar": "it-grammar:b1-fare-causativo"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0010-5",
+				"stem": "",
+				"choices": [
+					"avreste comprato",
+					"avrete comprato",
+					"aveste comprato"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"appena\" + futuro anteriore for an action that will be finished first: \"appena avrete comprato i biglietti\". The conditional and the subjunctive do not fit after \"appena\".",
+					"de": "„appena“ + Futuro anteriore für eine Handlung, die zuerst abgeschlossen sein wird: „appena avrete comprato i biglietti“. Konditional und Konjunktiv passen nicht nach „appena“."
+				},
+				"tests": {
+					"grammar": "it-grammar:b1-futuro-anteriore"
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-text-grammar-0011",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Ciao Serena,\n\nscusami tantissimo per ieri sera! Ero in autostrada per venire alla tua mostra quando, vicino a Rovereto, la macchina si è fermata all'improvviso. Ho aspettato il carro attrezzi per due ore al freddo e alla fine [1] arrivato a Trento alle undici, quando la galleria era già chiusa. Il meccanico dice che bisogna cambiare un pezzo del motore e che la macchina [2] pronta solo giovedì. Insomma, una serata da dimenticare! Mi dispiace davvero, perché sapevo quanto [3] lavorato per preparare quelle foto. Marta mi ha detto che è stato un grande successo, [4] hai già venduto tre stampe: bravissima! Posso venire a vedere la mostra sabato pomeriggio? Se mi dici a che ora sei in galleria, passo verso la fine e poi ti [5] un aperitivo in piazza Duomo per farmi perdonare.\n\nUn bacio,\nAndrea"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-text-grammar-0011-1",
+				"stem": "",
+				"choices": [
+					"ho",
+					"sono",
+					"sia"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "arrivare is a verb of movement and takes essere: \"sono arrivato\". \"ho\" is the wrong auxiliary, and \"sia\" is a subjunctive, which has no reason here.",
+					"de": "arrivare ist ein Verb der Bewegung und wird mit essere gebildet: „sono arrivato“. „ho“ ist das falsche Hilfsverb, und „sia“ ist ein Konjunktiv, für den es hier keinen Grund gibt."
+				},
+				"tests": {
+					"grammar": "it-grammar:a2-avere-or-essere"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0011-2",
+				"stem": "",
+				"choices": [
+					"sarà",
+					"fosse",
+					"sia stata"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "With \"dice che\" in the present the reported future stays in the future: \"sarà pronta\". \"dice che\" is not followed by the congiuntivo.",
+					"de": "Mit „dice che“ im Präsens bleibt die berichtete Zukunft im Futur: „sarà pronta“. Nach „dice che“ steht kein Congiuntivo."
+				},
+				"tests": {
+					"grammar": "it-grammar:b1-reported-speech-present"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0011-3",
+				"stem": "",
+				"choices": [
+					"eri",
+					"fossi",
+					"avevi"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "lavorare takes avere, and the work came before \"sapevo\": trapassato \"avevi lavorato\". \"eri\" and \"fossi\" are forms of essere, the wrong auxiliary.",
+					"de": "lavorare wird mit avere gebildet, und die Arbeit lag vor „sapevo“: Trapassato „avevi lavorato“. „eri“ und „fossi“ sind Formen von essere, dem falschen Hilfsverb."
+				},
+				"tests": {
+					"grammar": "it-grammar:b1-trapassato-prossimo"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0011-4",
+				"stem": "",
+				"choices": [
+					"invece",
+					"infatti",
+					"tuttavia"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Selling three prints confirms that it was a success, so \"infatti\" (indeed). \"invece\" and \"tuttavia\" introduce a contrast.",
+					"de": "Drei verkaufte Abzüge bestätigen den Erfolg, also „infatti“ (tatsächlich). „invece“ und „tuttavia“ leiten einen Gegensatz ein."
+				},
+				"tests": {
+					"grammar": "it-grammar:b1-connectors-argument"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0011-5",
+				"stem": "",
+				"choices": [
+					"offra",
+					"offrissi",
+					"offro"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "A real condition: se + present (\"se mi dici\"), then the present in the main clause: \"ti offro\". The subjunctive forms do not belong in the main clause.",
+					"de": "Eine reale Bedingung: se + Präsens („se mi dici“), dann Präsens im Hauptsatz: „ti offro“. Die Konjunktivformen gehören nicht in den Hauptsatz."
+				},
+				"tests": {
+					"grammar": "it-grammar:b1-if-clauses-real"
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-text-grammar-0012",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "La nostra casa di pietra\n\nDue anni fa io e mia moglie Analyn abbiamo comprato una vecchia casa di pietra a Pacentro, un paese di montagna in Abruzzo. La casa [1] costruita nel 1890 da un contadino del posto, e quando l'abbiamo vista per la prima volta non aveva né acqua calda né riscaldamento. Tutti gli amici di Pescara ci dicevano che [2] matti, e anche mia madre all'inizio voleva che [3] in città. Il tetto l'ha rifatto una ditta di Sulmona, ma tutto il resto l'abbiamo fatto noi, nei fine settimana. Benché la sera [4] stanchissimi, eravamo sempre felici di vedere la casa che cambiava. Adesso viviamo qui tutto l'anno: io lavoro da casa e Analyn insegna inglese a scuola. La vita è diversa: d'inverno ci si [5] presto per accendere la stufa, ma la sera il silenzio è meraviglioso. E mia madre? Viene a trovarci ogni mese!\n\nLeonardo"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-text-grammar-0012-1",
+				"stem": "",
+				"choices": [
+					"è stata",
+					"ha stata",
+					"è stato"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The passive is essere + participle, and the participle agrees with \"la casa\": \"è stata costruita\". The passive never takes avere.",
+					"de": "Das Passiv wird mit essere + Partizip gebildet, und das Partizip richtet sich nach „la casa“: „è stata costruita“. Das Passiv wird nie mit avere gebildet."
+				},
+				"tests": {
+					"grammar": "it-grammar:b1-passive"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0012-2",
+				"stem": "",
+				"choices": [
+					"fossimo",
+					"eravamo",
+					"saremmo"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Siete matti!\" reported in the past becomes \"ci dicevano che eravamo matti\" (present → imperfetto). \"dire che\" does not take the congiuntivo, and the conditional changes the meaning.",
+					"de": "„Siete matti!“ wird in der Vergangenheit zu „ci dicevano che eravamo matti“ (Präsens → Imperfetto). „dire che“ verlangt keinen Congiuntivo, und der Konditional verändert den Sinn."
+				},
+				"tests": {
+					"grammar": "it-grammar:b1-reported-speech-past"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0012-3",
+				"stem": "",
+				"choices": [
+					"restassimo",
+					"restiamo",
+					"restavamo"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"voleva che\" (a wish in the past) takes the congiuntivo imperfetto: \"restassimo\". The present and the imperfetto indicative are wrong after \"voleva che\".",
+					"de": "„voleva che“ (ein Wunsch in der Vergangenheit) verlangt den Congiuntivo imperfetto: „restassimo“. Präsens und Imperfetto im Indikativ sind nach „voleva che“ falsch."
+				},
+				"tests": {
+					"grammar": "it-grammar:b1-subjunctive-imperfect-forms"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0012-4",
+				"stem": "",
+				"choices": [
+					"eravamo",
+					"fossimo",
+					"siamo"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"benché\" always takes the congiuntivo; in a past story it is the imperfetto \"fossimo\". \"eravamo\" would need \"anche se\".",
+					"de": "„benché“ verlangt immer den Congiuntivo; in einer Erzählung in der Vergangenheit ist es das Imperfetto „fossimo“. „eravamo“ bräuchte „anche se“."
+				},
+				"tests": {
+					"grammar": "it-grammar:b1-subjunctive-conjunctions"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0012-5",
+				"stem": "",
+				"choices": [
+					"alzano",
+					"alza",
+					"alziamo"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Reflexive verbs with impersonal si become \"ci si\" + third person singular: \"ci si alza presto\".",
+					"de": "Reflexive Verben mit unpersönlichem si werden zu „ci si“ + dritte Person Singular: „ci si alza presto“."
+				},
+				"tests": {
+					"grammar": "it-grammar:b1-si-passivante"
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-text-grammar-0013",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Cara Lorenza,\n\nindovina dove sono stata sabato? Ad Altamura, a un corso per fare il pane in un vecchio forno del centro! Me l'ha regalato mio marito per il nostro anniversario. Io pensavo che fare il pane [1] facile, ma mi sbagliavo: è difficilissimo! Il signor Vito, che fa il fornaio da trent'anni, ci ha spiegato che l'impasto [2] lasciato riposare per molte ore prima di metterlo nel forno. Le mie prime pagnotte sembravano sassi, ma dopo qualche ora ero molto più brava. Alla fine, tutti insieme, ne abbiamo [3] più di cinquanta! Ho portato a casa due pagnotte e ieri sera le abbiamo mangiate con un olio buonissimo. Mio marito continua a dire che è il pane più buono del mondo, ma credo che [4] solo gentile con me. Il prossimo corso è sabato 18 aprile: vuoi venire con me? Dimmelo presto, prima che [5] i posti!\n\nUn abbraccio da Bari,\nXu Yan"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-text-grammar-0013-1",
+				"stem": "",
+				"choices": [
+					"fosse",
+					"sia",
+					"sarà"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "An opinion in the past (\"pensavo che\") takes the congiuntivo imperfetto: \"fosse facile\". \"sia\" would need a present main verb, and the future does not fit.",
+					"de": "Eine Meinung in der Vergangenheit („pensavo che“) verlangt den Congiuntivo imperfetto: „fosse facile“. „sia“ bräuchte ein Hauptverb im Präsens, und das Futur passt nicht."
+				},
+				"tests": {
+					"grammar": "it-grammar:b1-subjunctive-imperfect-uses"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0013-2",
+				"stem": "",
+				"choices": [
+					"ha",
+					"va",
+					"sta"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "andare + participle means that something must be done: \"l'impasto va lasciato riposare\" (has to be left to rest). avere and stare do not form this passive.",
+					"de": "andare + Partizip bedeutet, dass etwas gemacht werden muss: „l'impasto va lasciato riposare“ (muss ruhen gelassen werden). avere und stare bilden dieses Passiv nicht."
+				},
+				"tests": {
+					"grammar": "it-grammar:b1-passive"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0013-3",
+				"stem": "",
+				"choices": [
+					"fatte",
+					"fatta",
+					"fatti"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "With \"ne\" the participle agrees with what ne stands for, here le pagnotte (feminine plural): \"ne abbiamo fatte\". \"fatta\" is singular and \"fatti\" masculine.",
+					"de": "Mit „ne“ richtet sich das Partizip nach dem, wofür ne steht, hier le pagnotte (feminin Plural): „ne abbiamo fatte“. „fatta“ ist Singular und „fatti“ maskulin."
+				},
+				"tests": {
+					"grammar": "it-grammar:b1-ne-ci-advanced"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0013-4",
+				"stem": "",
+				"choices": [
+					"fosse",
+					"sia",
+					"sarebbe"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"credo che\" in the present takes the congiuntivo presente: \"credo che sia solo gentile\". \"fosse\" would need a past main verb, and the conditional is wrong here.",
+					"de": "„credo che“ im Präsens verlangt den Congiuntivo presente: „credo che sia solo gentile“. „fosse“ bräuchte ein Hauptverb in der Vergangenheit, und der Konditional ist hier falsch."
+				},
+				"tests": {
+					"grammar": "it-grammar:b1-subjunctive-opinion"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0013-5",
+				"stem": "",
+				"choices": [
+					"finiscono",
+					"finissero",
+					"finiscano"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"prima che\" takes the congiuntivo; the present subjunctive of finire keeps -isc-: \"finiscano\". \"finiscono\" is indicative, and \"finissero\" would need a past main verb.",
+					"de": "„prima che“ verlangt den Congiuntivo; der Congiuntivo presente von finire behält -isc-: „finiscano“. „finiscono“ ist Indikativ, und „finissero“ bräuchte ein Hauptverb in der Vergangenheit."
+				},
+				"tests": {
+					"grammar": "it-grammar:b1-subjunctive-present-forms"
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-text-grammar-0014",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Lunedì 9 novembre\n\nChe giornata! Stamattina, [1] dall'autobus in piazza Garibaldi, mi sono accorto di non avere più il telefono. Ho pensato subito: \"Mi [2] caduto dalla tasca mentre dormivo.\" Una signora gentile mi ha prestato il suo cellulare e ho chiamato il mio numero tre volte, ma nessuno rispondeva. Allora sono andato all'ufficio oggetti smarriti dell'azienda dei trasporti, vicino alla stazione. L'impiegato mi ha chiesto [3] il telefono era nero o bianco, poi mi ha detto di tornare nel pomeriggio. Ho passato tutta la mattina all'università senza telefono, e devo dire che non è stato così terribile. Alle quattro sono tornato all'ufficio e il telefono c'era! Mi sembrava incredibile che qualcuno l'[4] portato lì in poche ore: l'aveva trovato l'autista sotto un sedile. Da oggi ho una regola nuova: chi [5] dormire sull'autobus tiene il telefono nello zaino!\n\nIlir"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-text-grammar-0014-1",
+				"stem": "",
+				"choices": [
+					"scendo",
+					"scendere",
+					"scendendo"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The gerund for something happening at the same time, with the same subject: \"scendendo dall'autobus\" (while getting off the bus). The present \"scendo\" breaks the past sentence, and the infinitive cannot stand alone here.",
+					"de": "Das Gerundium für etwas, das gleichzeitig geschieht, mit demselben Subjekt: „scendendo dall'autobus“ (beim Aussteigen aus dem Bus). Das Präsens „scendo“ passt nicht in den Satz in der Vergangenheit, und der Infinitiv kann hier nicht allein stehen."
+				},
+				"tests": {
+					"grammar": "it-grammar:b1-gerund-periphrases"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0014-2",
+				"stem": "",
+				"choices": [
+					"avrà",
+					"sarà",
+					"sarebbe"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The futuro anteriore can express a guess about the past: \"mi sarà caduto\" (it probably fell). cadere takes essere, so \"avrà\" is wrong, and the conditional is not a guess.",
+					"de": "Das Futuro anteriore kann eine Vermutung über die Vergangenheit ausdrücken: „mi sarà caduto“ (es ist wohl heruntergefallen). cadere wird mit essere gebildet, also ist „avrà“ falsch, und der Konditional drückt keine Vermutung aus."
+				},
+				"tests": {
+					"grammar": "it-grammar:b1-futuro-anteriore"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0014-3",
+				"stem": "",
+				"choices": [
+					"se",
+					"che",
+					"quale"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "A yes/no question in reported speech is introduced by \"se\": \"mi ha chiesto se il telefono era nero o bianco\". \"che\" introduces statements, and \"quale\" needs a noun.",
+					"de": "Eine Ja/Nein-Frage in der indirekten Rede wird mit „se“ eingeleitet: „mi ha chiesto se il telefono era nero o bianco“. „che“ leitet Aussagen ein, und „quale“ braucht ein Nomen."
+				},
+				"tests": {
+					"grammar": "it-grammar:b1-reported-speech-past"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0014-4",
+				"stem": "",
+				"choices": [
+					"avesse",
+					"abbia",
+					"aveva"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"mi sembrava incredibile che\" is in the past and the action came earlier, so the congiuntivo trapassato: \"l'avesse portato\". \"abbia\" would need a present main verb, and \"aveva\" is indicative.",
+					"de": "„mi sembrava incredibile che“ steht in der Vergangenheit, und die Handlung war früher, also Congiuntivo trapassato: „l'avesse portato“. „abbia“ bräuchte ein Hauptverb im Präsens, und „aveva“ ist Indikativ."
+				},
+				"tests": {
+					"grammar": "it-grammar:b1-subjunctive-imperfect-uses"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0014-5",
+				"stem": "",
+				"choices": [
+					"vuole",
+					"vogliono",
+					"volete"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"chi\" (whoever) always takes a singular verb: \"chi vuole dormire\", like \"tiene\" later in the sentence.",
+					"de": "„chi“ (wer) steht immer mit einem Verb im Singular: „chi vuole dormire“, wie später „tiene“ im selben Satz."
+				},
+				"tests": {
+					"grammar": "it-grammar:b1-relative-extended"
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-text-grammar-0015",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "In bici anche d'inverno\n\nMi chiamo Jun, sono filippino e faccio l'infermiere all'ospedale di Bolzano. Da settembre vado al lavoro in bicicletta: otto chilometri all'andata e otto al ritorno. All'inizio i colleghi pensavano che [1] dopo due settimane, e invece pedalo ancora, anche con la neve. Una mattina di dicembre, lo ammetto, [2] per rinunciare: c'era il ghiaccio e faceva meno sei gradi. Per fortuna la pista ciclabile lungo il fiume [3] pulita dal Comune ogni mattina presto, quindi alla fine sono partito. Per il freddo basta vestirsi bene: io metto un berretto sotto il casco e due paia di guanti. I vantaggi sono tanti: ho perso tre chili, dormo meglio e risparmio molto sulla benzina. Se l'[4] fatto prima, avrei risparmiato centinaia di euro! Sono sicuro che [5] in bici anche a gennaio e febbraio. E voi, come andate al lavoro?"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-text-grammar-0015-1",
+				"stem": "",
+				"choices": [
+					"avessi smesso",
+					"ho smesso",
+					"avrei smesso"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "A later event seen from the past takes the condizionale passato: \"pensavano che avrei smesso\" (they thought I would stop). \"avessi smesso\" would mean I had already stopped.",
+					"de": "Ein späteres Ereignis aus Sicht der Vergangenheit steht im Condizionale passato: „pensavano che avrei smesso“ (sie dachten, ich würde aufhören). „avessi smesso“ hieße, ich hätte schon aufgehört."
+				},
+				"tests": {
+					"grammar": "it-grammar:b1-condizionale-passato"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0015-2",
+				"stem": "",
+				"choices": [
+					"ero",
+					"sono stato",
+					"stavo"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"stare per\" + infinitive means \"to be about to\": \"stavo per rinunciare\" (I was about to give up). essere does not form this expression.",
+					"de": "„stare per“ + Infinitiv bedeutet „im Begriff sein“: „stavo per rinunciare“ (ich war kurz davor aufzugeben). Mit essere gibt es diesen Ausdruck nicht."
+				},
+				"tests": {
+					"grammar": "it-grammar:b1-gerund-periphrases"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0015-3",
+				"stem": "",
+				"choices": [
+					"viene",
+					"ha",
+					"sta"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "A passive in a simple tense can use venire + participle: \"viene pulita dal Comune\" (is cleaned by the town). avere and stare do not form the passive.",
+					"de": "Ein Passiv in einer einfachen Zeit kann mit venire + Partizip gebildet werden: „viene pulita dal Comune“ (wird von der Stadt geräumt). avere und stare bilden kein Passiv."
+				},
+				"tests": {
+					"grammar": "it-grammar:b1-passive"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0015-4",
+				"stem": "",
+				"choices": [
+					"avessi",
+					"avrei",
+					"avevo"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "An unreal condition in the past: se + congiuntivo trapassato (\"se l'avessi fatto\"), then the condizionale passato (\"avrei risparmiato\"). The conditional never goes after \"se\" meaning \"if\".",
+					"de": "Eine irreale Bedingung in der Vergangenheit: se + Congiuntivo trapassato („se l'avessi fatto“), dann Condizionale passato („avrei risparmiato“). Nach „se“ im Sinn von „wenn, falls“ steht nie der Konditional."
+				},
+				"tests": {
+					"grammar": "it-grammar:b1-if-clauses-hypothetical"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0015-5",
+				"stem": "",
+				"choices": [
+					"vada",
+					"andassi",
+					"andrò"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"sono sicuro che\" expresses certainty and takes the indicative, here the future: \"andrò\". The congiuntivo is for opinions and doubts.",
+					"de": "„sono sicuro che“ drückt Gewissheit aus und verlangt den Indikativ, hier das Futur: „andrò“. Der Congiuntivo steht bei Meinungen und Zweifeln."
+				},
+				"tests": {
+					"grammar": "it-grammar:b1-indicative-or-subjunctive"
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-text-grammar-0016",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Ciao ragazzi!\n\nAllora, per l'escursione di domenica 21 giugno sul Gran Sasso ho finalmente tutte le informazioni. Ho parlato con Pietro, che fa la guida da dieci anni, e mi ha detto che il sentiero per il Corno Grande è troppo lungo per noi e che [1] meglio fare il giro del lago Pietranzoni. Da Campo Imperatore ci [2] circa tre ore e mezza, con una pausa per il pranzo. Partiamo alle sei dal parcheggio dello stadio di Teramo: lo so, è presto, ma a mezzogiorno lassù il sole è fortissimo. È importante che tutti [3] scarpe da montagna, una giacca e almeno un litro e mezzo d'acqua. Per il pranzo ognuno porta [4] vuole; io preparo una frittata di zucchine per tutti. Ah, Leila mi ha chiesto se può portare il suo cane, Ginepro. Per me va bene, purché lo [5] al guinzaglio vicino alle mucche. Scrivetemi entro giovedì!\n\nViola"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-text-grammar-0016-1",
+				"stem": "",
+				"choices": [
+					"sarebbe",
+					"sia",
+					"avrebbe"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "In reported speech in the past an advice about later is put in the conditional: \"mi ha detto che sarebbe meglio\". \"sia\" is a subjunctive, and \"avrebbe meglio\" is not Italian.",
+					"de": "In der indirekten Rede in der Vergangenheit steht ein Rat für später im Konditional: „mi ha detto che sarebbe meglio“. „sia“ ist ein Konjunktiv, und „avrebbe meglio“ ist kein Italienisch."
+				},
+				"tests": {
+					"grammar": "it-grammar:b1-reported-speech-past"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0016-2",
+				"stem": "",
+				"choices": [
+					"vuole",
+					"vuoi",
+					"vogliono"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"volerci\" (to take, for time) agrees with the time: \"ci vogliono tre ore e mezza\" (plural). \"ci vuole\" is used with a singular, such as un'ora.",
+					"de": "„volerci“ (dauern, brauchen) richtet sich nach der Zeitangabe: „ci vogliono tre ore e mezza“ (Plural). „ci vuole“ steht bei einem Singular wie un'ora."
+				},
+				"tests": {
+					"grammar": "it-grammar:b1-ne-ci-advanced"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0016-3",
+				"stem": "",
+				"choices": [
+					"portino",
+					"portano",
+					"portassero"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"è importante che\" takes the congiuntivo presente; for -are verbs the third person plural ends in -ino: \"portino\". \"portano\" is indicative.",
+					"de": "„è importante che“ verlangt den Congiuntivo presente; bei Verben auf -are endet die dritte Person Plural auf -ino: „portino“. „portano“ ist Indikativ."
+				},
+				"tests": {
+					"grammar": "it-grammar:b1-subjunctive-present-forms"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0016-4",
+				"stem": "",
+				"choices": [
+					"che",
+					"quello che",
+					"cui"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"quello che\" means \"what, whatever\": \"ognuno porta quello che vuole\". \"che\" and \"cui\" need a noun before them.",
+					"de": "„quello che“ bedeutet „das, was“: „ognuno porta quello che vuole“. „che“ und „cui“ brauchen ein Nomen davor."
+				},
+				"tests": {
+					"grammar": "it-grammar:b1-relative-extended"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0016-5",
+				"stem": "",
+				"choices": [
+					"tiene",
+					"tenga",
+					"tenesse"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"purché\" (as long as) takes the congiuntivo; with a present main clause it is the present \"tenga\" (irregular: tenere → tenga). \"tiene\" is indicative.",
+					"de": "„purché“ (vorausgesetzt, dass) verlangt den Congiuntivo; mit einem Hauptsatz im Präsens ist es das Präsens „tenga“ (unregelmäßig: tenere → tenga). „tiene“ ist Indikativ."
+				},
+				"tests": {
+					"grammar": "it-grammar:b1-subjunctive-conjunctions"
+				}
+			}
+		]
+	}
+]

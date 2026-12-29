@@ -20,7 +20,7 @@
 	"features.stats.switchedOff": "Statistika išjungta",
 	"features.stats.title": "Statistika",
 	"features.switchedOff.loadFailed": "Nepavyko įkelti jūsų nustatymų. Įkelkite puslapį iš naujo ir bandykite dar kartą.",
-	"features.switchedOff.text": "Tai išjungėte sau. Vėl įjunkite skiltyje <link>Nustatymai → Funkcijos</link>.",
+	"features.switchedOff.text": "Tai jums išjungta. Vėl įjunkite skiltyje <link>Nustatymai → Funkcijos</link>.",
 	"features.switchedOff.turnOn": "Įjungti nustatymuose",
 	"features.switchedOff.why": "Niekas neištrinta: vėl įjungti galite bet kada."
 }

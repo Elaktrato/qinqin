@@ -1,0 +1,2018 @@
+[
+	{
+		"id": "a2-context-0001",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ты не знаешь, где здесь （　　）? Мне нужно отправить письмо в Казань.",
+		"choices": [
+			"аптека",
+			"библиотека",
+			"почта"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "You send a letter at the post office: \"почта\". \"аптека\" is a pharmacy.",
+			"de": "Einen Brief schickt man bei der Post ab: „почта“. „аптека“ ist eine Apotheke."
+		},
+		"tests": {
+			"word": {
+				"form": "почта"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0002",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Суп очень （　　）, подожди пять минут, а потом ешь.",
+		"choices": [
+			"холодный",
+			"горячий",
+			"вкусный"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "You wait before eating soup that is too hot: \"горячий\". Waiting makes no sense for cold or tasty soup.",
+			"de": "Man wartet, wenn die Suppe zu heiß ist: „горячий“. Bei kalter oder leckerer Suppe muss man nicht warten."
+		},
+		"tests": {
+			"word": {
+				"form": "горячий"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0003",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Лифт не работает, поэтому мы идём на девятый （　　） пешком.",
+		"choices": [
+			"дом",
+			"адрес",
+			"этаж"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Floors of a building are \"этаж\": \"на девятый этаж\" means to the ninth floor.",
+			"de": "Die Stockwerke eines Hauses heißen „этаж“: „на девятый этаж“ heißt in den neunten Stock."
+		},
+		"tests": {
+			"word": {
+				"form": "этаж"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0004",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Напишите, пожалуйста, ваше имя и （　　） так, как в паспорте.",
+		"choices": [
+			"профессию",
+			"музыку",
+			"фамилию"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "A passport shows your first name and surname: \"фамилию\". A profession is not in a Russian passport.",
+			"de": "Im Pass stehen Vorname und Familienname: „фамилию“. Ein Beruf steht nicht im russischen Pass."
+		},
+		"tests": {
+			"word": {
+				"form": "фамилия"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0005",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Магазин сегодня закрыт, потому что сегодня （　　）: в последний день недели он не работает.",
+		"choices": [
+			"суббота",
+			"воскресенье",
+			"понедельник"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "The last day of the week in Russia is Sunday: \"воскресенье\".",
+			"de": "Der letzte Tag der Woche ist in Russland der Sonntag: „воскресенье“."
+		},
+		"tests": {
+			"word": {
+				"form": "воскресенье"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0006",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Мой сын растёт очень быстро: эти （　　） ему уже коротки.",
+		"choices": [
+			"брюки",
+			"шапки",
+			"сумки"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Clothes that get too short for a growing child are trousers: \"брюки\". Hats and bags do not get short.",
+			"de": "Für ein wachsendes Kind wird eine Hose zu kurz: „брюки“. Mützen und Taschen werden nicht zu kurz."
+		},
+		"tests": {
+			"word": {
+				"form": "брюки"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0007",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Я долго искал ключи и наконец （　　） их под диваном.",
+		"choices": [
+			"нашёл",
+			"открыл",
+			"спросил"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "After a long search you finally find something: \"нашёл\" (found).",
+			"de": "Nach langer Suche findet man etwas endlich: „нашёл“ (fand)."
+		},
+		"tests": {
+			"word": {
+				"form": "найти"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0008",
+		"section": "vocab",
+		"type": "context",
+		"stem": "— На какой （　　） метро мы встречаемся?\n— На «Пушкинской», у выхода в город.",
+		"choices": [
+			"улице",
+			"минуте",
+			"станции"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Metro stops are stations: \"на какой станции метро\".",
+			"de": "Haltestellen der U-Bahn heißen Stationen: „на какой станции метро“."
+		},
+		"tests": {
+			"word": {
+				"form": "станция"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0009",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Мой брат （　　） пятого марта, поэтому каждый год в этот день у нас праздник.",
+		"choices": [
+			"заболел",
+			"родился",
+			"позвонил"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "A yearly celebration on the same day suggests a birthday: \"родился\" (was born).",
+			"de": "Ein Fest jedes Jahr am selben Tag deutet auf einen Geburtstag hin: „родился“ (wurde geboren)."
+		},
+		"tests": {
+			"word": {
+				"form": "родиться"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0010",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Не говори так （　　）, бабушка спит.",
+		"choices": [
+			"тихо",
+			"медленно",
+			"громко"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "When someone is sleeping, you should not speak loudly: \"громко\". \"тихо\" means quietly, which is what you want.",
+			"de": "Wenn jemand schläft, soll man nicht laut sprechen: „громко“. „тихо“ heißt leise, das wäre ja richtig."
+		},
+		"tests": {
+			"word": {
+				"form": "громко"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0011",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Карим （　　） встаёт в шесть часов, но в субботу он спит до девяти.",
+		"choices": [
+			"обычно",
+			"поздно",
+			"редко"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Saturday is the exception, so on other days he usually gets up at six: \"обычно\". \"поздно\" (late) contradicts six o'clock.",
+			"de": "Samstag ist die Ausnahme, also steht er sonst gewöhnlich um sechs auf: „обычно“. „поздно“ (spät) passt nicht zu sechs Uhr."
+		},
+		"tests": {
+			"word": {
+				"form": "обычно"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0012",
+		"section": "vocab",
+		"type": "context",
+		"stem": "У меня болит （　　）, я плохо слышу.",
+		"choices": [
+			"нос",
+			"ухо",
+			"рот"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "You hear with your ear: \"ухо\". \"нос\" is the nose, \"рот\" the mouth.",
+			"de": "Man hört mit dem Ohr: „ухо“. „нос“ ist die Nase, „рот“ der Mund."
+		},
+		"tests": {
+			"word": {
+				"form": "ухо"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0013",
+		"section": "vocab",
+		"type": "context",
+		"stem": "В воскресенье мы （　　） к дедушке в деревню на автобусе.",
+		"choices": [
+			"летали",
+			"ходили",
+			"ездили"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Going somewhere by bus is \"ездить\": \"ездили на автобусе\". \"ходили\" means on foot.",
+			"de": "Mit dem Bus fährt man: „ездили на автобусе“. „ходили“ bedeutet zu Fuß."
+		},
+		"tests": {
+			"word": {
+				"form": "ездить"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0014",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Можно мне ещё один （　　）? Наш гость тоже хочет сок.",
+		"choices": [
+			"стакан",
+			"стул",
+			"ключ"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Juice is drunk from a glass: \"стакан\".",
+			"de": "Saft trinkt man aus einem Glas: „стакан“."
+		},
+		"tests": {
+			"word": {
+				"form": "стакан"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0015",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Андрей не любит большие города, он хочет жить в （　　）, где есть лес и река.",
+		"choices": [
+			"больнице",
+			"библиотеке",
+			"деревне"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "The opposite of a big city with a forest and a river nearby is a village: \"деревне\".",
+			"de": "Das Gegenteil einer Großstadt, mit Wald und Fluss, ist ein Dorf: „деревне“."
+		},
+		"tests": {
+			"word": {
+				"form": "деревня"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0016",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Света, ты не видела мою （　　）? Я хочу записать номер телефона.",
+		"choices": [
+			"ручку",
+			"вилку",
+			"тарелку"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "To write down a number you need a pen: \"ручку\". \"вилка\" is a fork.",
+			"de": "Um eine Nummer aufzuschreiben, braucht man einen Kuli: „ручку“. „вилка“ ist eine Gabel."
+		},
+		"tests": {
+			"word": {
+				"form": "ручка"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0017",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Вокзал （　　）, поэтому мы не берём такси и идём пешком.",
+		"choices": [
+			"далеко",
+			"поздно",
+			"недалеко"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "You walk instead of taking a taxi because it is not far: \"недалеко\". \"далеко\" means far.",
+			"de": "Man geht zu Fuß statt Taxi, weil es nicht weit ist: „недалеко“. „далеко“ heißt weit."
+		},
+		"tests": {
+			"word": {
+				"form": "недалеко"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0018",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Я не ем мясо, поэтому в ресторане беру только （　　） и рыбу.",
+		"choices": [
+			"сосиски",
+			"овощи",
+			"колбасу"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Someone who eats no meat orders vegetables: \"овощи\". Sausages and salami are meat.",
+			"de": "Wer kein Fleisch isst, bestellt Gemüse: „овощи“. Würstchen und Wurst sind Fleisch."
+		},
+		"tests": {
+			"word": {
+				"form": "овощ"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0019",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Регина три раза в неделю ходит на （　　）: она хочет быть сильной и здоровой.",
+		"choices": [
+			"почту",
+			"концерт",
+			"фитнес"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "To be strong and healthy you go to fitness classes: \"фитнес\".",
+			"de": "Um stark und gesund zu sein, geht man ins Fitnessstudio: „фитнес“."
+		},
+		"tests": {
+			"word": {
+				"form": "фитнес"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0020",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Папа надел белую （　　） и галстук.",
+		"choices": [
+			"рубашку",
+			"юбку",
+			"тарелку"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "A man wears a shirt with a tie: \"рубашку\". \"юбка\" is a skirt.",
+			"de": "Zur Krawatte trägt ein Mann ein Hemd: „рубашку“. „юбка“ ist ein Rock."
+		},
+		"tests": {
+			"word": {
+				"form": "рубашка"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0021",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Пожалуйста, （　　） машину здесь, я выйду у магазина.",
+		"choices": [
+			"купите",
+			"остановите",
+			"найдите"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "To get out of a taxi you ask the driver to stop: \"остановите\".",
+			"de": "Um auszusteigen, bittet man den Fahrer anzuhalten: „остановите“."
+		},
+		"tests": {
+			"word": {
+				"form": "остановить"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0022",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Бабушка （　　） на кухне борщ и пирожки для всей семьи.",
+		"choices": [
+			"читает",
+			"готовит",
+			"моет"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Borscht and pies are cooked: \"готовит\" (cooks).",
+			"de": "Borschtsch und Piroggen werden gekocht: „готовит“ (kocht)."
+		},
+		"tests": {
+			"word": {
+				"form": "готовить"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0023",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Мы купили билеты на самолёт, теперь нам надо ехать в （　　）.",
+		"choices": [
+			"вокзал",
+			"университет",
+			"аэропорт"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Planes leave from the airport: \"аэропорт\". Trains leave from a \"вокзал\".",
+			"de": "Flugzeuge starten am Flughafen: „аэропорт“. Züge fahren vom „вокзал“ ab."
+		},
+		"tests": {
+			"word": {
+				"form": "аэропорт"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0024",
+		"section": "vocab",
+		"type": "context",
+		"stem": "— Ты будешь чай или кофе?\n— Нет, спасибо, я не хочу （　　）.",
+		"choices": [
+			"спать",
+			"гулять",
+			"пить"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Tea and coffee are drinks, so the answer is \"не хочу пить\" (I am not thirsty).",
+			"de": "Tee und Kaffee trinkt man, also: „не хочу пить“ (ich will nichts trinken)."
+		},
+		"tests": {
+			"word": {
+				"form": "пить"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0025",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Нам нужен новый （　　）: старый плохо показывает фильмы.",
+		"choices": [
+			"телевизор",
+			"холодильник",
+			"шкаф"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Films are shown on a TV: \"телевизор\".",
+			"de": "Filme zeigt der Fernseher: „телевизор“."
+		},
+		"tests": {
+			"word": {
+				"form": "телевизор"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0026",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Я не пью кофе （　　）: потом долго не могу спать.",
+		"choices": [
+			"вечером",
+			"утром",
+			"летом"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Coffee keeps you awake at night if you drink it in the evening: \"вечером\".",
+			"de": "Kaffee am Abend hält einen nachts wach: „вечером“ (abends)."
+		},
+		"tests": {
+			"word": {
+				"form": "вечер"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0027",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Мы （　　） в университете, когда учились на первом курсе, и с тех пор дружим.",
+		"choices": [
+			"заболели",
+			"познакомились",
+			"устали"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Friends since university first met there: \"познакомились\" (got to know each other).",
+			"de": "Wer seit dem Studium befreundet ist, hat sich dort kennengelernt: „познакомились“."
+		},
+		"tests": {
+			"word": {
+				"form": "познакомиться"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0028",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Мы поедем в центр на （　　） номер семь: остановка прямо у дома.",
+		"choices": [
+			"самолёте",
+			"трамвае",
+			"лифте"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "A numbered line with a stop by the house is a tram: \"трамвае\".",
+			"de": "Eine Linie mit Nummer und Haltestelle am Haus ist eine Straßenbahn: „трамвае“."
+		},
+		"tests": {
+			"word": {
+				"form": "трамвай"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0029",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Это очень （　　） кафе: мягкие диваны, тёплый свет и тихая музыка.",
+		"choices": [
+			"уютное",
+			"грязное",
+			"громкое"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Soft sofas, warm light and quiet music make a place cosy: \"уютное\". \"громкое\" (loud) contradicts the quiet music.",
+			"de": "Weiche Sofas, warmes Licht und leise Musik sind gemütlich: „уютное“. „громкое“ (laut) passt nicht zur leisen Musik."
+		},
+		"tests": {
+			"word": {
+				"form": "уютный"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0030",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ваня, вымой руки, они （　　）!",
+		"choices": [
+			"чистые",
+			"грязные",
+			"тёплые"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "You wash your hands when they are dirty: \"грязные\". \"чистые\" means clean.",
+			"de": "Man wäscht sich die Hände, wenn sie schmutzig sind: „грязные“. „чистые“ heißt sauber."
+		},
+		"tests": {
+			"word": {
+				"form": "грязный"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0031",
+		"section": "vocab",
+		"type": "context",
+		"stem": "В Сочи летом очень （　　） погода, все ходят на пляж.",
+		"choices": [
+			"холодная",
+			"жаркая",
+			"грязная"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Going to the beach suggests hot weather: \"жаркая\".",
+			"de": "Wenn alle an den Strand gehen, ist das Wetter heiß: „жаркая“."
+		},
+		"tests": {
+			"word": {
+				"form": "жаркий"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0032",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Этот текст слишком （　　）, я не понимаю половину слов.",
+		"choices": [
+			"короткий",
+			"весёлый",
+			"трудный"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "If you do not understand half the words, the text is too difficult: \"трудный\".",
+			"de": "Wenn man die Hälfte der Wörter nicht versteht, ist der Text zu schwer: „трудный“."
+		},
+		"tests": {
+			"word": {
+				"form": "трудный"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0033",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Наш （　　） Ринат Ильдарович ведёт уроки математики уже двадцать лет.",
+		"choices": [
+			"повар",
+			"официант",
+			"учитель"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "The person who gives maths lessons is a teacher: \"учитель\".",
+			"de": "Wer Mathestunden gibt, ist Lehrer: „учитель“."
+		},
+		"tests": {
+			"word": {
+				"form": "учитель"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0034",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Каждое утро я （　　） в семь часов, умываюсь и готовлю завтрак.",
+		"choices": [
+			"ложусь",
+			"встаю",
+			"сплю"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "In the morning, before washing and making breakfast, you get up: \"встаю\". \"ложусь\" means I go to bed.",
+			"de": "Morgens vor dem Waschen und Frühstück steht man auf: „встаю“. „ложусь“ heißt ich gehe ins Bett."
+		},
+		"tests": {
+			"word": {
+				"form": "вставать"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0035",
+		"section": "vocab",
+		"type": "context",
+		"stem": "В университете Тагир （　　） историю Китая и экономику.",
+		"choices": [
+			"ищет",
+			"изучает",
+			"носит"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "At university you study subjects: \"изучает\" (studies).",
+			"de": "An der Uni studiert man Fächer: „изучает“ (studiert)."
+		},
+		"tests": {
+			"word": {
+				"form": "изучать"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0036",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Учитель задал трудный （　　）, и никто не смог ответить.",
+		"choices": [
+			"вопрос",
+			"ответ",
+			"словарь"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "You answer a question: \"вопрос\". You cannot ask an \"ответ\" (answer).",
+			"de": "Man antwortet auf eine Frage: „вопрос“. Eine Antwort („ответ“) stellt man nicht."
+		},
+		"tests": {
+			"word": {
+				"form": "вопрос"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0037",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Мы не знаем, где живёт Эльмира. Ты знаешь её （　　）?",
+		"choices": [
+			"цвет",
+			"вкус",
+			"адрес"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "To know where someone lives you need their address: \"адрес\".",
+			"de": "Um zu wissen, wo jemand wohnt, braucht man die Adresse: „адрес“."
+		},
+		"tests": {
+			"word": {
+				"form": "адрес"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0038",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Мы любим отдыхать на （　　）: в лесу, у реки, далеко от города.",
+		"choices": [
+			"природе",
+			"работе",
+			"почте"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Forest and river far from the city are nature: \"на природе\" (out in nature).",
+			"de": "Wald und Fluss weit weg von der Stadt sind die Natur: „на природе“ (in der Natur)."
+		},
+		"tests": {
+			"word": {
+				"form": "природа"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0039",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Чтобы сделать омлет, мне нужны три （　　） и немного молока.",
+		"choices": [
+			"яйца",
+			"яблока",
+			"банана"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "An omelette is made from eggs: \"яйца\".",
+			"de": "Ein Omelett macht man aus Eiern: „яйца“."
+		},
+		"tests": {
+			"word": {
+				"form": "яйцо"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0040",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Когда на улице ветер, я надеваю на шею тёплый （　　）.",
+		"choices": [
+			"носок",
+			"шарф",
+			"ботинок"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "What you wear around your neck is a scarf: \"шарф\". Socks and shoes go on your feet.",
+			"de": "Um den Hals trägt man einen Schal: „шарф“. Socken und Schuhe trägt man an den Füßen."
+		},
+		"tests": {
+			"word": {
+				"form": "шарф"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0041",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Дайте, пожалуйста, （　　）: я положу туда продукты.",
+		"choices": [
+			"ключ",
+			"билет",
+			"пакет"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "You put groceries into a bag: \"пакет\".",
+			"de": "Lebensmittel packt man in eine Tüte: „пакет“."
+		},
+		"tests": {
+			"word": {
+				"form": "пакет"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0042",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Вера заказала в ресторане （　　）: огурцы, помидоры и сыр.",
+		"choices": [
+			"салат",
+			"суп",
+			"сок"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Cucumbers, tomatoes and cheese together make a salad: \"салат\".",
+			"de": "Gurken, Tomaten und Käse zusammen sind ein Salat: „салат“."
+		},
+		"tests": {
+			"word": {
+				"form": "салат"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0043",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Мы опоздали, потому что наш автобус ехал очень （　　）.",
+		"choices": [
+			"медленно",
+			"быстро",
+			"громко"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "You are late when the bus is slow: \"медленно\". A fast bus (\"быстро\") would not make you late.",
+			"de": "Man kommt zu spät, wenn der Bus langsam fährt: „медленно“. Ein schneller Bus („быстро“) macht nicht zu spät."
+		},
+		"tests": {
+			"word": {
+				"form": "медленно"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0044",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Чтобы открыть счёт, Дина пошла в （　　）.",
+		"choices": [
+			"театр",
+			"парк",
+			"банк"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "You open an account at a bank: \"банк\".",
+			"de": "Ein Konto eröffnet man bei der Bank: „банк“."
+		},
+		"tests": {
+			"word": {
+				"form": "банк"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0045",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Сегодня нет дождя, на небе светит （　　）.",
+		"choices": [
+			"дождь",
+			"солнце",
+			"ветер"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "No rain, and what shines in the sky is the sun: \"солнце\". Rain and wind do not shine.",
+			"de": "Kein Regen, und am Himmel scheint die Sonne: „солнце“. Regen und Wind scheinen nicht."
+		},
+		"tests": {
+			"word": {
+				"form": "солнце"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0046",
+		"section": "vocab",
+		"type": "context",
+		"stem": "— Где ты? Я тебя не вижу.\n— Я у окна, иди （　　）!",
+		"choices": [
+			"туда",
+			"домой",
+			"сюда"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "The speaker is at the window and calls the other person to come here: \"сюда\". \"туда\" means over there.",
+			"de": "Wer spricht, steht am Fenster und ruft den anderen her: „сюда“. „туда“ heißt dorthin."
+		},
+		"tests": {
+			"word": {
+				"form": "сюда"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0047",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Этот фильм очень （　　）, я смотрел его три раза.",
+		"choices": [
+			"скучный",
+			"плохой",
+			"интересный"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "You watch a film three times because it is interesting: \"интересный\". \"скучный\" means boring.",
+			"de": "Einen Film schaut man dreimal, wenn er interessant ist: „интересный“. „скучный“ heißt langweilig."
+		},
+		"tests": {
+			"word": {
+				"form": "интересный"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0048",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Когда я （　　）, я всегда пью горячий чай с мёдом и лимоном.",
+		"choices": [
+			"плаваю",
+			"болею",
+			"сплю"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Hot tea with honey and lemon is what you drink when you are ill: \"болею\".",
+			"de": "Heißen Tee mit Honig und Zitrone trinkt man, wenn man krank ist: „болею“."
+		},
+		"tests": {
+			"word": {
+				"form": "болеть"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0049",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Поезд идёт до Пензы почти десять （　　）, поэтому мы взяли с собой еду.",
+		"choices": [
+			"минут",
+			"секунд",
+			"часов"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Taking food along only makes sense for a long trip: ten hours, \"часов\".",
+			"de": "Essen nimmt man nur für eine lange Fahrt mit: zehn Stunden, „часов“."
+		},
+		"tests": {
+			"word": {
+				"form": "час"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0050",
+		"section": "vocab",
+		"type": "context",
+		"stem": "На этой неделе я работаю, а на （　　） неделе буду отдыхать в Анапе.",
+		"choices": [
+			"прошлой",
+			"следующей",
+			"вчерашней"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "The future tense \"буду отдыхать\" needs the next week: \"на следующей неделе\". \"прошлой\" means last.",
+			"de": "Das Futur „буду отдыхать“ verlangt die nächste Woche: „на следующей неделе“. „прошлой“ heißt letzte."
+		},
+		"tests": {
+			"word": {
+				"form": "следующий"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0051",
+		"section": "vocab",
+		"type": "context",
+		"stem": "В （　　） году мы были в Калининграде, а в этом году поедем в Псков.",
+		"choices": [
+			"прошлом",
+			"следующем",
+			"новом"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "The past tense \"были\" and the contrast with this year point to last year: \"прошлом\".",
+			"de": "Die Vergangenheit „были“ und der Gegensatz zu diesem Jahr zeigen das letzte Jahr: „прошлом“."
+		},
+		"tests": {
+			"word": {
+				"form": "прошлый"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0052",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Самир очень （　　）: он решает все задачи по математике за пять минут.",
+		"choices": [
+			"голодный",
+			"умный",
+			"грязный"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Someone who solves maths problems so fast is clever: \"умный\".",
+			"de": "Wer Matheaufgaben so schnell löst, ist klug: „умный“."
+		},
+		"tests": {
+			"word": {
+				"form": "умный"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0053",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Можно я （　　） твою ручку? Я верну её завтра.",
+		"choices": [
+			"продам",
+			"возьму",
+			"найду"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "You give back tomorrow what you take today: \"возьму\" (I will take).",
+			"de": "Zurückgeben kann man nur, was man genommen hat: „возьму“ (ich nehme)."
+		},
+		"tests": {
+			"word": {
+				"form": "взять"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0054",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Дедушка （　　） внуку сто рублей на мороженое.",
+		"choices": [
+			"дал",
+			"показал",
+			"написал"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Money for an ice cream is given: \"дал\" (gave).",
+			"de": "Geld für ein Eis gibt man: „дал“ (gab)."
+		},
+		"tests": {
+			"word": {
+				"form": "дать"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0055",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Я плохо （　　） его лицо: мы виделись только один раз, пять лет назад.",
+		"choices": [
+			"помню",
+			"слышу",
+			"читаю"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "After one meeting five years ago you hardly remember a face: \"помню\".",
+			"de": "Nach einem Treffen vor fünf Jahren erinnert man sich kaum an ein Gesicht: „помню“."
+		},
+		"tests": {
+			"word": {
+				"form": "помнить"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0056",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Мой （　　） цвет — зелёный, у меня даже телефон зелёный.",
+		"choices": [
+			"свободный",
+			"любимый",
+			"долгий"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Someone who even has a green phone has green as their favourite colour: \"любимый\".",
+			"de": "Wer sogar ein grünes Handy hat, hat Grün als Lieblingsfarbe: „любимый“."
+		},
+		"tests": {
+			"word": {
+				"form": "любимый"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0057",
+		"section": "vocab",
+		"type": "context",
+		"stem": "— Простите, это место （　　）?\n— Да, садитесь, пожалуйста.",
+		"choices": [
+			"занято",
+			"свободно",
+			"закрыто"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "The answer \"садитесь\" (sit down) means the seat is free: \"свободно\". \"занято\" means taken.",
+			"de": "Die Antwort „садитесь“ (setzen Sie sich) heißt, der Platz ist frei: „свободно“. „занято“ heißt besetzt."
+		},
+		"tests": {
+			"word": {
+				"form": "свободный"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0058",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Почему ты не берёшь трубку? Я （　　） тебе уже три раза!",
+		"choices": [
+			"звонила",
+			"читала",
+			"помогала"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Not picking up the phone fits calls: \"звонила\" (I called).",
+			"de": "Nicht abnehmen passt zu Anrufen: „звонила“ (ich habe angerufen)."
+		},
+		"tests": {
+			"word": {
+				"form": "звонить"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0059",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Дети, пора спать: уже （　　）!",
+		"choices": [
+			"рано",
+			"тепло",
+			"поздно"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "It is time for bed because it is late: \"поздно\". \"рано\" means early.",
+			"de": "Es ist Zeit fürs Bett, weil es spät ist: „поздно“. „рано“ heißt früh."
+		},
+		"tests": {
+			"word": {
+				"form": "поздно"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0060",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Я （　　） не был в Новгороде, это будет моя первая поездка туда.",
+		"choices": [
+			"никогда",
+			"давно",
+			"долго"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "A first trip means never having been there: \"никогда не был\". \"давно не был\" would mean he was there long ago.",
+			"de": "Eine erste Reise heißt, man war noch nie dort: „никогда не был“. „давно не был“ hieße, er war vor langer Zeit dort."
+		},
+		"tests": {
+			"word": {
+				"form": "никогда"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0061",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Я （　　） хожу в кино: может быть, два раза в год.",
+		"choices": [
+			"часто",
+			"редко",
+			"всегда"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Twice a year is rarely: \"редко\". \"часто\" means often.",
+			"de": "Zweimal im Jahr ist selten: „редко“. „часто“ heißt oft."
+		},
+		"tests": {
+			"word": {
+				"form": "редко"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0062",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Паша живёт один, а Гоша — （　　） с родителями.",
+		"choices": [
+			"просто",
+			"громко",
+			"вместе"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "The opposite of living alone is living together with someone: \"вместе с родителями\".",
+			"de": "Das Gegenteil von allein wohnen ist mit jemandem zusammen wohnen: „вместе с родителями“."
+		},
+		"tests": {
+			"word": {
+				"form": "вместе"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0063",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Подожди меня, пожалуйста, я буду готова через пять （　　）.",
+		"choices": [
+			"лет",
+			"минут",
+			"этажей"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Asking someone to wait fits a short time: five minutes, \"минут\".",
+			"de": "Warten lassen passt zu kurzer Zeit: fünf Minuten, „минут“."
+		},
+		"tests": {
+			"word": {
+				"form": "минута"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0064",
+		"section": "vocab",
+		"type": "context",
+		"stem": "На дереве сидит маленькая （　　） и поёт.",
+		"choices": [
+			"птица",
+			"рыба",
+			"собака"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "What sits in a tree and sings is a bird: \"птица\".",
+			"de": "Was im Baum sitzt und singt, ist ein Vogel: „птица“."
+		},
+		"tests": {
+			"word": {
+				"form": "птица"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0065",
+		"section": "vocab",
+		"type": "context",
+		"stem": "На уроке биологии мы говорили о （　　）: о кошках, собаках и лошадях.",
+		"choices": [
+			"животных",
+			"овощах",
+			"напитках"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Cats, dogs and horses are animals: \"животных\".",
+			"de": "Katzen, Hunde und Pferde sind Tiere: „животных“."
+		},
+		"tests": {
+			"word": {
+				"form": "животное"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0066",
+		"section": "vocab",
+		"type": "context",
+		"stem": "— Какой （　　） ты любишь больше всего?\n— Апельсиновый сок.",
+		"choices": [
+			"фрукт",
+			"салат",
+			"напиток"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Orange juice is a drink: \"напиток\". It is not a fruit itself.",
+			"de": "Orangensaft ist ein Getränk: „напиток“. Er ist selbst kein Obst."
+		},
+		"tests": {
+			"word": {
+				"form": "напиток"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0067",
+		"section": "vocab",
+		"type": "context",
+		"stem": "— Чем ты любишь заниматься в свободное время? Какое у тебя （　　）?\n— Я рисую.",
+		"choices": [
+			"имя",
+			"письмо",
+			"хобби"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "What you like to do in your free time is a hobby: \"хобби\".",
+			"de": "Was man gern in der Freizeit macht, ist ein Hobby: „хобби“."
+		},
+		"tests": {
+			"word": {
+				"form": "хобби"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0068",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Папа каждое утро читает （　　） за завтраком.",
+		"choices": [
+			"газету",
+			"песню",
+			"ложку"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Reading at breakfast every morning fits a newspaper: \"газету\".",
+			"de": "Jeden Morgen beim Frühstück liest man die Zeitung: „газету“."
+		},
+		"tests": {
+			"word": {
+				"form": "газета"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0069",
+		"section": "vocab",
+		"type": "context",
+		"stem": "У меня большая （　　）: родители, два брата, бабушка и дедушка.",
+		"choices": [
+			"семья",
+			"квартира",
+			"кухня"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Parents, brothers and grandparents make up a family: \"семья\".",
+			"de": "Eltern, Brüder und Großeltern sind eine Familie: „семья“."
+		},
+		"tests": {
+			"word": {
+				"form": "семья"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0070",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Эмиль, ты （　　）! Все упражнения сделаны без ошибок.",
+		"choices": [
+			"врач",
+			"молодец",
+			"турист"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Praise for work without mistakes: \"молодец\" (well done).",
+			"de": "Lob für fehlerfreie Arbeit: „молодец“ (gut gemacht)."
+		},
+		"tests": {
+			"word": {
+				"form": "молодец"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0071",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ваш ответ （　　）, ставлю вам пятёрку.",
+		"choices": [
+			"правильный",
+			"неправильный",
+			"медленный"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "The top mark goes to a correct answer: \"правильный\". \"неправильный\" means wrong.",
+			"de": "Die beste Note gibt es für eine richtige Antwort: „правильный“. „неправильный“ heißt falsch."
+		},
+		"tests": {
+			"word": {
+				"form": "правильный"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0072",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Возьми с собой （　　） свитер, в горах вечером холодно.",
+		"choices": [
+			"лёгкий",
+			"тёплый",
+			"короткий"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Against the cold you take a warm jumper: \"тёплый\".",
+			"de": "Gegen die Kälte nimmt man einen warmen Pullover mit: „тёплый“."
+		},
+		"tests": {
+			"word": {
+				"form": "тёплый"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0073",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Я долго жил в Москве и хорошо （　　） по-русски, но говорю ещё с ошибками.",
+		"choices": [
+			"сплю",
+			"понимаю",
+			"живу"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "After living in Moscow for a long time, he understands Russian well: \"понимаю\".",
+			"de": "Nach langer Zeit in Moskau versteht er gut Russisch: „понимаю“."
+		},
+		"tests": {
+			"word": {
+				"form": "понимать"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0074",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Если ты не знаешь дорогу, （　　） у людей на улице.",
+		"choices": [
+			"слушай",
+			"жди",
+			"спроси"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "When you do not know the way, you ask people in the street: \"спроси\".",
+			"de": "Wenn man den Weg nicht kennt, fragt man Leute auf der Straße: „спроси“."
+		},
+		"tests": {
+			"word": {
+				"form": "спросить"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0075",
+		"section": "vocab",
+		"type": "context",
+		"stem": "На завтрак я ем （　　） с маслом и пью чай.",
+		"choices": [
+			"сок",
+			"кофе",
+			"хлеб"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "You eat bread with butter: \"хлеб\". Juice and coffee are drunk, not eaten.",
+			"de": "Brot mit Butter isst man: „хлеб“. Saft und Kaffee trinkt man."
+		},
+		"tests": {
+			"word": {
+				"form": "хлеб"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0076",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Банк стоит между почтой и аптекой: почта слева от банка, а аптека （　　）.",
+		"choices": [
+			"справа",
+			"слева",
+			"далеко"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "The bank is between the two, and the post office is on the left, so the pharmacy is on the right: \"справа\". \"далеко\" does not fit \"между\".",
+			"de": "Die Bank steht zwischen beiden, und die Post ist links, also ist die Apotheke rechts: „справа“. „далеко“ passt nicht zu „между“."
+		},
+		"tests": {
+			"word": {
+				"form": "справа"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0077",
+		"section": "vocab",
+		"type": "context",
+		"stem": "На уроке я записываю новые слова в （　　）.",
+		"choices": [
+			"тетрадь",
+			"тарелку",
+			"кровать"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "New words are written in an exercise book: \"тетрадь\".",
+			"de": "Neue Wörter schreibt man ins Heft: „тетрадь“."
+		},
+		"tests": {
+			"word": {
+				"form": "тетрадь"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0078",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Очень （　　） познакомиться! Меня зовут Ануш.",
+		"choices": [
+			"холодно",
+			"поздно",
+			"приятно"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "The fixed greeting is \"очень приятно познакомиться\" (nice to meet you).",
+			"de": "Die feste Begrüßung lautet „очень приятно познакомиться“ (freut mich)."
+		},
+		"tests": {
+			"word": {
+				"form": "приятно"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0079",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Весной уже （　　）, можно ходить без куртки.",
+		"choices": [
+			"холодно",
+			"темно",
+			"тепло"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "You can go without a jacket when it is warm: \"тепло\". \"холодно\" means cold.",
+			"de": "Ohne Jacke geht man, wenn es warm ist: „тепло“. „холодно“ heißt kalt."
+		},
+		"tests": {
+			"word": {
+				"form": "тепло"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0080",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ты не можешь мне （　　）? Эта сумка очень тяжёлая.",
+		"choices": [
+			"позвонить",
+			"помочь",
+			"ответить"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "With a heavy bag you ask for help: \"помочь\".",
+			"de": "Bei einer schweren Tasche bittet man um Hilfe: „помочь“."
+		},
+		"tests": {
+			"word": {
+				"form": "помочь"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0081",
+		"section": "vocab",
+		"type": "context",
+		"stem": "На улице сильный дождь, поэтому мы поехали домой на （　　）.",
+		"choices": [
+			"самолёте",
+			"такси",
+			"лодке"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "To get home in the rain you take a taxi: \"такси\".",
+			"de": "Bei Regen fährt man mit dem Taxi nach Hause: „такси“."
+		},
+		"tests": {
+			"word": {
+				"form": "такси"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0082",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Мы ужинали в （　　） на берегу Волги, там очень вкусная рыба.",
+		"choices": [
+			"аптеке",
+			"почте",
+			"ресторане"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "You have dinner and tasty fish in a restaurant: \"ресторане\".",
+			"de": "Zu Abend isst man im Restaurant: „ресторане“."
+		},
+		"tests": {
+			"word": {
+				"form": "ресторан"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0083",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ахмед （　　） в Казани уже десять лет, у него там квартира и работа.",
+		"choices": [
+			"болеет",
+			"гуляет",
+			"живёт"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "A flat and a job for ten years mean he lives there: \"живёт\".",
+			"de": "Wohnung und Arbeit seit zehn Jahren heißt, er wohnt dort: „живёт“."
+		},
+		"tests": {
+			"word": {
+				"form": "жить"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0084",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Мне нужен （　　） по русскому языку для второго курса.",
+		"choices": [
+			"учебник",
+			"карандаш",
+			"магазин"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "A book for a Russian course is a textbook: \"учебник\".",
+			"de": "Ein Buch für den Russischkurs ist ein Lehrbuch: „учебник“."
+		},
+		"tests": {
+			"word": {
+				"form": "учебник"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0085",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Я люблю （　　） с молоком и сахаром, а муж пьёт его чёрный.",
+		"choices": [
+			"кофе",
+			"суп",
+			"сыр"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Something you drink black or with milk and sugar is coffee: \"кофе\".",
+			"de": "Was man schwarz oder mit Milch und Zucker trinkt, ist Kaffee: „кофе“."
+		},
+		"tests": {
+			"word": {
+				"form": "кофе"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0086",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Анна знает три （　　）: русский, английский и казахский.",
+		"choices": [
+			"урока",
+			"магазина",
+			"языка"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Russian, English and Kazakh are languages: \"языка\".",
+			"de": "Russisch, Englisch und Kasachisch sind Sprachen: „языка“."
+		},
+		"tests": {
+			"word": {
+				"form": "язык"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0087",
+		"section": "vocab",
+		"type": "context",
+		"stem": "В библиотеке （　　） громко разговаривать.",
+		"choices": [
+			"нельзя",
+			"надо",
+			"можно"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "In a library you must not talk loudly: \"нельзя\".",
+			"de": "In der Bibliothek darf man nicht laut reden: „нельзя“."
+		},
+		"tests": {
+			"word": {
+				"form": "нельзя"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0088",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Когда переходишь улицу, сначала посмотри （　　）, потом направо.",
+		"choices": [
+			"домой",
+			"громко",
+			"налево"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "The pair to \"направо\" (to the right) is \"налево\" (to the left).",
+			"de": "Das Gegenstück zu „направо“ (nach rechts) ist „налево“ (nach links)."
+		},
+		"tests": {
+			"word": {
+				"form": "налево"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0089",
+		"section": "vocab",
+		"type": "context",
+		"stem": "В этом отеле интернет работает （　　）: и в номерах, и в ресторане, и у бассейна.",
+		"choices": [
+			"везде",
+			"нигде",
+			"иногда"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Rooms, restaurant and pool together mean everywhere: \"везде\". \"нигде\" means nowhere.",
+			"de": "Zimmer, Restaurant und Pool zusammen heißt überall: „везде“. „нигде“ heißt nirgends."
+		},
+		"tests": {
+			"word": {
+				"form": "везде"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0090",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Я искала очки в сумке, в куртке, на столе — их （　　） нет!",
+		"choices": [
+			"никогда",
+			"нигде",
+			"иногда"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "After searching several places the glasses are nowhere: \"нигде нет\".",
+			"de": "Nach der Suche an mehreren Orten ist die Brille nirgends: „нигде нет“."
+		},
+		"tests": {
+			"word": {
+				"form": "нигде"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0091",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Вечером в парке никого нет, там очень （　　）.",
+		"choices": [
+			"тихо",
+			"громко",
+			"весело"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "With nobody in the park it is quiet: \"тихо\".",
+			"de": "Wenn niemand im Park ist, ist es still: „тихо“."
+		},
+		"tests": {
+			"word": {
+				"form": "тихо"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0092",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Наш поезд опаздывает, а у нас билеты в театр — это большая （　　）.",
+		"choices": [
+			"радость",
+			"проблема",
+			"игра"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "A late train before the theatre is a problem: \"проблема\". \"радость\" means joy.",
+			"de": "Ein verspäteter Zug vor dem Theater ist ein Problem: „проблема“. „радость“ heißt Freude."
+		},
+		"tests": {
+			"word": {
+				"form": "проблема"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0093",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Мы не поехали в этот отель: там всё очень （　　）, тысяча рублей за чашку кофе.",
+		"choices": [
+			"дёшево",
+			"дорого",
+			"вкусно"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "A thousand roubles for a cup of coffee is expensive: \"дорого\". \"дёшево\" means cheap.",
+			"de": "Tausend Rubel für eine Tasse Kaffee ist teuer: „дорого“. „дёшево“ heißt billig."
+		},
+		"tests": {
+			"word": {
+				"form": "дорого"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0094",
+		"section": "vocab",
+		"type": "context",
+		"stem": "— Какая у вас （　　）?\n— Я инженер.",
+		"choices": [
+			"фамилия",
+			"квартира",
+			"профессия"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"Я инженер\" names a job, so the question is about the profession: \"профессия\".",
+			"de": "„Я инженер“ nennt einen Beruf, also wird nach dem Beruf gefragt: „профессия“."
+		},
+		"tests": {
+			"word": {
+				"form": "профессия"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0095",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Каждую среду Гульнара ходит в танцевальный （　　）.",
+		"choices": [
+			"клуб",
+			"вокзал",
+			"лес"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Dancing is done in a club: \"танцевальный клуб\".",
+			"de": "Zum Tanzen geht man in einen Klub: „танцевальный клуб“."
+		},
+		"tests": {
+			"word": {
+				"form": "клуб"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0096",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Я （　　） закончила работу, осталась одна страница.",
+		"choices": [
+			"уже",
+			"почти",
+			"совсем"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "One page is still left, so she has almost finished: \"почти\". \"уже\" (already) contradicts the page left.",
+			"de": "Eine Seite fehlt noch, also ist sie fast fertig: „почти“. „уже“ (schon) passt nicht dazu."
+		},
+		"tests": {
+			"word": {
+				"form": "почти"
+			}
+		}
+	}
+]

@@ -163,7 +163,7 @@
 					"The passato remoto is the tense of written stories. Regular verbs add -ai, -asti, -ò, -ammo, -aste, -arono (-are), -ei, -esti, -é, -emmo, -este, -erono (-ere, many also -etti, -ette, -ettero: credetti, credette) and -ii, -isti, -ì, -immo, -iste, -irono (-ire). Many common verbs are irregular, but almost always in the same three persons, io, lui/lei and loro, while the other persons are regular: ebbi, avesti, ebbe, avemmo, aveste, ebbero. Learn the io form and the rest follows: feci (fece, fecero), dissi (disse, dissero), vidi, venni, volli, presi, misi, scrissi, lessi, scelsi, nacqui, diedi, stetti. Essere is irregular throughout: fui, fosti, fu, fummo, foste, furono.",
 					"Where you meet it: history (Dante nacque a Firenze nel 1265; Nel 1946 gli italiani scelsero la repubblica), biographies, newspapers telling the past, and every novel and fairy tale (C'era una volta un re... Il principe salì sul cavallo e partì). Notice that the imperfetto keeps its job of background and description: C'era una volta, era un periodo difficile. Only the events change tense.",
 					"In speech the picture is regional. In the north the passato remoto has practically disappeared from conversation: ieri ho visto un film. In Tuscany speakers use both, the passato remoto for events felt as distant. In much of the south, in Sicily, Calabria or Puglia, many people use the passato remoto for any finished event, even ieri: Ieri andai al mare. That is regional usage. Learners should tell everyday stories with the passato prossimo and keep the passato remoto for writing, for history and for reading.",
-					"Watch the stress. In the loro form it falls where it falls in the infinitive: parlàrono, arrivàrono, finìrono, not like the present pàrlano. The forms with -ò, -é, -ì carry a written accent that changes the meaning: parlo is I speak, parlò he spoke. English speakers often fail to recognise irregular forms such as fu (essere), fece (fare) or ebbe (avere), and need to learn them as vocabulary. In Italian conversation ero, avevo and sono stato do the work of the English simple past, not fui and ebbi."
+					"Watch the stress. In the regular loro form it falls on the vowel before -rono: parlàrono, arrivàrono, finìrono, credérono, not like the present pàrlano. Irregular loro forms stress the stem: èbbero, fécero, dìssero. The forms with -ò, -é, -ì carry a written accent that changes the meaning: parlo is I speak, parlò he spoke. English speakers often fail to recognise irregular forms such as fu (essere), fece (fare) or ebbe (avere), and need to learn them as vocabulary. In Italian conversation ero, avevo and sono stato do the work of the English simple past, not fui and ebbi."
 				],
 				"examples": [
 					{
@@ -1087,7 +1087,7 @@
 					"Wanting and preferring take che + congiuntivo when the person who wants and the person who acts are different: Voglio che tu venga con me; I miei genitori preferiscono che io torni a casa prima di mezzanotte; Il professore vuole che facciate attenzione. The same holds for hoping and fearing (Spero che vi piaccia la torta; Ho paura che il negozio chiuda prima delle sette) and for feelings about what someone else does or what happens: Sono contenta che tu sia qui; Mi dispiace che tu non possa venire alla festa; Mi fa piacere che ti trovi bene; Non vedo l'ora che arrivi l'estate.",
 					"When the subject is the same, there is no che and no congiuntivo, only the infinitive. Volere, preferire and desiderare take it directly: Voglio venire con te; Preferisco restare a casa. Sperare, avere paura and the feelings take di: Spero di vederti presto; Ho paura di sbagliare; Sono contento di essere qui; Mi dispiace di non poter venire. Voglio che io venga is not Italian.",
 					"Asking and telling someone to do something usually goes through a + person + di + infinitive: Ti chiedo di aspettare; Gli ho detto di stare zitto. Chiedere che + congiuntivo exists, but belongs to formal requests: Chiedo che la riunione sia rinviata. After spero che you can also use the futuro for something clearly in the future: Spero che domani farà bel tempo.",
-					"English builds I want you to come with an object and an infinitive; Italian has no such structure, so voglio te venire and voglio tu vieni are both wrong: Voglio che tu venga. English speakers translate I want you to come with an indicative and say voglio che vieni; the verb must be in the congiuntivo. Learners also forget the di after sperare: spero di vederti, not spero vederti."
+					"English builds I want you to come with an object and an infinitive; Italian has no such structure, so voglio te venire and voglio tu vieni are both wrong: Voglio che tu venga. Once they know a che clause is needed, English speakers often leave its verb in the indicative and say voglio che vieni; the verb must be in the congiuntivo. Learners also forget the di after sperare: spero di vederti, not spero vederti."
 				],
 				"examples": [
 					{
@@ -1100,7 +1100,7 @@
 							"vienga",
 							"venire"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": false,
 						"kinds": [
 							"similar",
@@ -1407,7 +1407,7 @@
 					"Some conjunctions bring the congiuntivo with them, whatever the main verb. Concession: benché, sebbene, nonostante (although, even though): Benché sia stanca, stasera esco con le amiche. Purpose: affinché, and perché when it means so that: Te lo ripeto affinché tu lo capisca bene. Time before: prima che: Torniamo a casa prima che cominci a piovere. Lack: senza che: Esco di casa senza che i miei genitori se ne accorgano. Condition: a patto che, a condizione che, purché (provided that): Ti presto la macchina a patto che tu me la riporti stasera. And a meno che (unless), usually with an extra non that does not negate: Domani vengo, a meno che non ci sia uno sciopero dei treni.",
 					"Anche se (even if, although) is the everyday alternative to benché, and it takes the indicative: Anche se piove, andiamo al mare. Mixing them up is the classic mistake: benché è and anche se sia are both wrong. Perché is two words in one: with the indicative it means because (Resto a casa perché sono stanco), with the congiuntivo so that (Parlo piano perché il bambino dorma). Dopo che and quando take the indicative.",
 					"Prima che and senza che need two different subjects. When the subject is the same, use prima di and senza + infinitive: Prima di partire, chiudi bene le finestre; È uscito senza dire niente. Prima che tu parta works only if someone else does the main action: Ti chiamo prima che tu parta.",
-					"English uses the plain indicative after all these words (before it starts raining, provided you bring it back), so English speakers forget the congiuntivo; learn each conjunction together with a verb, prima che cominci, a patto che tu riporti. Learners translate although, so that and before with indicative habits; although it is raining is benché piova. Learners say prima che partire for prima di partire. A good way to remember: these conjunctions talk about something not yet real, wanted or in spite of the facts."
+					"English uses the plain indicative after all these words (before it starts raining, provided you bring it back), so English speakers forget the congiuntivo: although it is raining is benché piova. Learn each conjunction together with a verb, prima che cominci, a patto che tu riporti. Another common slip is prima che partire for prima di partire. A good way to remember: these conjunctions talk about something not yet real, wanted or in spite of the facts."
 				],
 				"examples": [
 					{
@@ -1770,7 +1770,7 @@
 						"translation": "I'm sure the weather will be nice tomorrow.",
 						"focus": "farà",
 						"distractors": [
-							"faccia",
+							"farei",
 							"facesse",
 							"fosse"
 						],
@@ -2046,7 +2046,7 @@
 				"body": [
 					"In the passato prossimo ne and ci go in front of the auxiliary, like the other pronouns. When ne stands for a quantity, the participle agrees with the noun it replaces: Quante foto hai fatto? Ne ho fatte più di cento; Di pizza ne ho mangiata solo una fetta. You will hear ne ho fatto too, but the agreement is the careful form. Ci for a place changes nothing in the participle beyond the usual agreement with essere: Sei mai stato a Napoli? Sì, ci sono stato due volte.",
 					"Andarsene means to leave, to go away: me ne vado, te ne vai, se ne va, ce ne andiamo, ve ne andate, se ne vanno. The reflexive pronoun changes to me, te, se, ce, ve before ne. In the passato prossimo it takes essere: me ne sono andata, se n'è andato senza salutare. Farcela means to manage, to make it, and keeps the la: ce la faccio, ce la fai; in the past the participle agrees with that la, ce l'ho fatta, never ce l'ho fatto.",
-					"Metterci and volerci both translate it takes, and Italians themselves keep them apart by the subject. Metterci has a person as subject and agrees with it: Ci metto mezz'ora per andare al lavoro; Quanto ci mettete? Volerci has the time or the thing needed as subject, so it is singular or plural with it: Ci vuole un'ora; Per fare il ragù ci vogliono almeno tre ore; ci vuole pazienza. In the past volerci takes essere and agrees: Ci sono voluti due anni per finire la casa; Ci è voluta un'ora.",
+					"Metterci and volerci both translate it takes, and Italians themselves keep them apart by the subject. Metterci has a person (or a vehicle: il treno ci mette tre ore) as subject and agrees with it: Ci metto mezz'ora per andare al lavoro; Quanto ci mettete? Volerci has the time or the thing needed as subject, so it is singular or plural with it: Ci vuole un'ora; Per fare il ragù ci vogliono almeno tre ore; ci vuole pazienza. In the past volerci takes essere and agrees: Ci sono voluti due anni per finire la casa; Ci è voluta un'ora.",
 					"English speakers translate it takes me half an hour with volerci and say mi ci vuole mezz'ora, which exists, but the everyday answer is ci metto mezz'ora; then they forget the plural, ci vuole tre ore, which Italians notice. English speakers leave out the small pronouns because English has nothing there: vado is I go, me ne vado is I'm off, faccio is I do, ce la faccio is I can manage."
 				],
 				"examples": [

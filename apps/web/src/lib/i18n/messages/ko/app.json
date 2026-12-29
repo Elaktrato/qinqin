@@ -146,7 +146,7 @@
 	"app.setup.modes.customise": "하나씩 선택",
 	"app.setup.modes.goal.listening": "듣기와 말하기",
 	"app.setup.modes.goal.listeningSub": "듣고 소리 내어 말하는 카드, 성조·악센트 연습 문제, 받아쓰기, AI 대화 상대와 대화",
-	"app.setup.modes.goal.reading": "실제 텍스트 읽기",
+	"app.setup.modes.goal.reading": "읽기와 문법",
 	"app.setup.modes.goal.readingSub": "리더와 뉴스 피드, 문법, 빈칸 문장, 번역, 활용",
 	"app.setup.modes.goal.words": "단어 익히기",
 	"app.setup.modes.goal.wordsSub": "역방향 카드가 있는 내 덱, 순서대로 배우는 레슨, 양사와 조수사",

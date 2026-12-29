@@ -273,7 +273,7 @@
             "focus": "её",
             "distractors": [
               "неё",
-              "него"
+              "она"
             ],
             "noOrder": true,
             "contrast": true,
@@ -528,7 +528,7 @@
             "focus": "её",
             "distractors": [
               "она",
-              "его"
+              "ей"
             ],
             "noOrder": true,
             "contrast": false,
@@ -903,7 +903,7 @@
         "title": "Vergangenheit: чита́л, чита́ла, чита́ло, чита́ли",
         "summary": "Für die Vergangenheit streichst du -ть vom Infinitiv und hängst -л, -ла, -ло oder -ли an. Die Endung richtet sich nicht nach der Person, sondern nach dem Geschlecht des Subjekts und danach, ob es im Singular oder Plural steht: он чита́л, она́ чита́ла, они́ чита́ли.",
         "pattern": [
-          "он чита́л / она́ чита́ла / оно́ чита́ло / они́ чита́ли",
+          "он чита́л / она́ чита́ла / ра́дио рабо́тало / они́ чита́ли",
           "был / была́ / бы́ло / бы́ли",
           "я, ты: чита́л (ein Mann), чита́ла (eine Frau)"
         ],
@@ -1058,7 +1058,7 @@
         "body": [
           "Бу́ду, бу́дешь usw. sind die Zukunftsformen von быть (sein). Die Endungen sind regelmäßig: я бу́ду, ты бу́дешь, он бу́дет, мы бу́дем, вы бу́дете, они́ бу́дут. Du bildest die Zukunft fast wie im Deutschen mit „werden“ + Infinitiv: Я бу́ду рабо́тать (Ich werde arbeiten), Они́ бу́дут смотре́ть фильм (Sie werden sich einen Film ansehen; sie = они́). Der Infinitiv ändert sich nie; nur die Form von быть (бу́ду, бу́дешь …) zeigt, wer handelt. Anders als im Deutschen steht der Infinitiv aber nicht am Satzende, sondern in der Regel direkt nach бу́ду, бу́дешь usw. Das не steht vor бу́ду: Я не бу́ду рабо́тать (Ich werde nicht arbeiten).",
           "Diese Zukunft passt zu Handlungen, die du als Vorgang oder Gewohnheit siehst oder die eine Zeit lang dauern: За́втра я бу́ду рабо́тать весь день (Morgen werde ich den ganzen Tag arbeiten). Die Verben чита́ть, говори́ть, рабо́тать, смотре́ть und жить sind unvollendet und bilden ihre Zukunft so. Bei мочь und идти́ ist die Zukunft mit бу́ду selten: Für „ich werde können“ und „ich werde gehen“ sagt man meist я смогу́ und я пойду́. Das sind Formen der vollendeten Verben смочь und пойти́, die du später kennenlernst. Vollendete Verben haben eine eigene Zukunftsform und stehen nie mit бу́ду. Ohne Infinitiv bedeutet бу́ду „werde sein“. Im Präsens lässt das Russische „sein“ weg, in der Zukunft geht das nicht: За́втра я бу́ду до́ма (Morgen werde ich zu Hause sein), Ве́чером мы бу́дем в теа́тре (Am Abend werden wir im Theater sein). Im Deutschen verwendest du dafür oft einfach das Präsens: „Morgen bin ich zu Hause“. Deutschsprachige Lernende wollen hier gern „ich werde … sein“ wörtlich übersetzen. Aber бу́ду enthält das „sein“ schon: я бу́ду до́ма, nicht я бу́ду быть до́ма.",
-          "Im Präsens drückt есть aus, dass es etwas gibt oder dass jemand etwas hat: У меня́ есть маши́на (Ich habe ein Auto). In der Zukunft fällt есть weg, und бу́дет tritt an seine Stelle, wie im Kontrastbeispiel За́втра у меня́ бу́дет вре́мя (Morgen habe ich Zeit). Sag hier nicht бу́ду: Das Deutsche denkt vom Besitzer aus („ich habe“), das Russische von der Sache aus. Das Subjekt ist вре́мя, also richtet sich das Verb danach, nicht nach у меня́. Steht das Subjekt im Plural, nimmst du бу́дут: За́втра у нас бу́дут го́сти (Morgen haben wir Gäste). Setz in solchen Sätzen auch kein есть hinter бу́дет: бу́дет есть bedeutet „wird essen“. Bei „haben“ und „es gibt“ steht in der Verneinung immer не бу́дет, auch wenn mehrere Dinge oder Personen fehlen. Was fehlt, steht im Genitiv: За́втра у меня́ не бу́дет вре́мени (Morgen habe ich keine Zeit), За́втра у нас не бу́дет госте́й (Morgen haben wir keine Gäste), nicht не бу́дут го́сти. Mit einem gewöhnlichen Subjekt im Nominativ bleibt die normale Form: Они́ не бу́дут до́ма (Sie werden nicht zu Hause sein)."
+          "Im Präsens drückt есть aus, dass es etwas gibt oder dass jemand etwas hat: У меня́ есть маши́на (Ich habe ein Auto). In der Zukunft fällt есть weg, und бу́дет tritt an seine Stelle, wie im Kontrastbeispiel За́втра у меня́ бу́дет вре́мя (Morgen habe ich Zeit). Sag hier nicht бу́ду: Das Deutsche denkt vom Besitzer aus („ich habe“), das Russische von der Sache aus. Das Subjekt ist вре́мя, also richtet sich das Verb danach, nicht nach у меня́. Steht das Subjekt im Plural, nimmst du бу́дут: За́втра у нас бу́дут го́сти (Morgen haben wir Gäste). Setz in solchen Sätzen auch kein есть hinter бу́дет: бу́дет есть bedeutet „wird essen“. Bei „haben“ und „es gibt“ steht in der Verneinung immer не бу́дет, auch wenn mehrere Dinge oder Personen fehlen. Was fehlt, steht im Genitiv: За́втра у меня́ не бу́дет вре́мени (Morgen habe ich keine Zeit), За́втра у нас не бу́дет госте́й (Morgen haben wir keine Gäste), nicht не бу́дут го́сти. Mit einem gewöhnlichen Subjekt im Nominativ und einem Infinitiv bleibt die normale Form: Они́ не бу́дут рабо́тать (Sie werden nicht arbeiten)."
         ],
         "examples": [
           {
@@ -1119,7 +1119,7 @@
             "id": "a1-future-budu-4",
             "text": "Они будут жить в Москве.",
             "reading": "Они́ бу́дут жить в Москве́.",
-            "translation": "In Moskau werden sie leben.",
+            "translation": "Sie (они́) werden in Moskau leben.",
             "focus": "будут",
             "distractors": [
               "будет",
@@ -1364,14 +1364,14 @@
           },
           {
             "id": "a1-mozhno-nado-2",
-            "text": "Завтра мне надо работать.",
-            "reading": "За́втра мне на́до рабо́тать.",
-            "translation": "Morgen muss ich arbeiten.",
-            "focus": "мне",
+            "text": "Завтра надо работать.",
+            "reading": "За́втра на́до рабо́тать.",
+            "translation": "Morgen müssen wir arbeiten.",
+            "focus": "работать",
             "distractors": [
-              "я",
-              "меня",
-              "мой"
+              "работаю",
+              "работает",
+              "работаем"
             ],
             "noOrder": true,
             "contrast": false,
@@ -1554,7 +1554,7 @@
             "id": "a1-reflexive-5",
             "text": "Они учатся в университете.",
             "reading": "Они́ у́чатся в университе́те.",
-            "translation": "An der Universität studieren sie.",
+            "translation": "Sie (они́) studieren an der Universität.",
             "focus": "учатся",
             "distractors": [
               "учится",

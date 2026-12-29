@@ -186,6 +186,10 @@ describe('lists and language names', () => {
 		expect(autonym('ko')).toBe('한국어');
 		expect(autonym('lt')).toBe('Lietuvių');
 		expect(autonym('ms')).toBe('Melayu');
+		expect(autonym('fr')).toBe('Français');
+		expect(autonym('it')).toBe('Italiano');
+		expect(autonym('pt')).toBe('Português');
+		expect(autonym('ru')).toBe('Русский');
 		expect(autonym('zh-Hans')).toBe('简体中文');
 		expect(autonym('xx-broken-')).toBe('xx-broken-');
 	});

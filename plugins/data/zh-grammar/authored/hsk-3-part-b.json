@@ -782,7 +782,7 @@
             "focus": "该",
             "distractors": [
               "会",
-              "在",
+              "把",
               "很"
             ],
             "contrast": false,
@@ -834,7 +834,7 @@
             "focus": "上",
             "distractors": [
               "下",
-              "前",
+              "吗",
               "外"
             ],
             "contrast": false,
@@ -2508,7 +2508,7 @@
             "focus": "了",
             "distractors": [
               "着",
-              "过",
+              "地",
               "得"
             ],
             "contrast": false,
@@ -3529,7 +3529,7 @@
             "distractors": [
               "写在",
               "写着",
-              "写过"
+              "写了"
             ],
             "contrast": false,
             "kinds": [
@@ -3718,7 +3718,7 @@
           "或者 (huòzhě) at the start of each clause lists two possibilities: 周末我们或者去爬山，或者在家看书. When either choice is acceptable, a final 都行 or 都可以 often follows: 你或者打电话，或者发短信，都行. If the subjects differ, each comes after its 或者: 或者你去，或者我去.",
           "或者 is for statements and suggestions. In a question that asks the listener to choose, use 还是 instead (你喝茶还是喝咖啡?). The two clauses are usually interchangeable, so their order is free.",
           "The contrast example uses 还是 in a statement with 吧 (太晚了，我们还是回家吧), where it means had better, after weighing the options. It does not list choices the way 或者 does.",
-          "A common mistake is to use 还是 in a statement of choices (我们还是去爬山，还是在家看书). In statements, use 或者."
+          "A common mistake is to use 还是 in a statement of choices (我们还是去爬山，还是在家看书). In statements, use 或者; 还是 stays only when the choice is still open, as in 我还没决定去北京还是去上海."
         ],
         "examples": [
           {
@@ -4333,7 +4333,7 @@
             "focus": "就",
             "distractors": [
               "才",
-              "再",
+              "很",
               "又"
             ],
             "contrast": false,
@@ -4366,7 +4366,7 @@
             "focus": "的话",
             "distractors": [
               "吗",
-              "呢",
+              "着",
               "过"
             ],
             "contrast": false,
@@ -4494,7 +4494,7 @@
             "distractors": [
               "只有",
               "虽然",
-              "因为"
+              "但是"
             ],
             "contrast": false,
             "kinds": [

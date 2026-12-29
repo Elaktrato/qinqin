@@ -1071,7 +1071,7 @@
 				],
 				"body": [
 					"Needn't have + Partizip sagt, dass jemand etwas getan hat, das gar nicht nötig war: You needn't have brought a present (du hättest kein Geschenk mitbringen müssen), sagst du, wenn das Geschenk schon auf dem Tisch liegt. Didn't need to + Grundform sagt nur, dass etwas nicht nötig war, und meistens hat man es dann auch nicht getan: We didn't need to queue, so we went straight in (wir mussten nicht anstehen, also gingen wir gleich hinein). Das deutsche hätte nicht müssen entspricht also needn't have.",
-					"Had better, fast immer verkürzt zu 'd better, ist ein dringender Rat, oft mit einer Warnung: You'd better hurry, or you'll miss the bus (beeil dich lieber, sonst verpasst du den Bus). Es ist stärker als should (solltest) und bezieht sich auf jetzt oder gleich, obwohl had darin steckt. Danach folgt die Grundform ohne to: nicht better to hurry. Die Verneinung lautet You'd better not... Be supposed to (sollen) beschreibt, was erwartet wird oder Regel ist, und oft auch, dass es in Wirklichkeit anders läuft: We're supposed to be at the station by six (wir sollen um sechs am Bahnhof sein).",
+					"Had better, fast immer verkürzt zu 'd better, ist ein dringender Rat, oft mit einer Warnung: You'd better hurry, or you'll miss the bus (beeil dich lieber, sonst verpasst du den Bus). Es ist stärker als should (solltest) und bezieht sich auf jetzt oder gleich, obwohl had darin steckt. Danach folgt die Grundform ohne to: nicht better to hurry. Die Verneinung lautet You'd better not... Be supposed to (sollen) beschreibt, was erwartet wird oder Regel ist, und oft auch, dass es in Wirklichkeit anders läuft: We're supposed to be at the station by six (wir sollen spätestens um sechs am Bahnhof sein).",
 					"Be bound to (bestimmt, garantiert) und be likely to (wahrscheinlich) sagen, wie sicher etwas ist: It's bound to rain at the weekend (am Wochenende regnet es garantiert), She's likely to be late again (sie kommt wahrscheinlich wieder zu spät). Hier steht likely als Adjektiv mit be; probably (wahrscheinlich) ist dagegen ein Adverb und kann nicht mit to stehen: She'll probably be late.",
 					"Would rather, verkürzt 'd rather (lieber), drückt eine Vorliebe aus und hat die Grundform ohne to nach sich: I'd rather stay at home tonight (ich bleibe heute Abend lieber zu Hause). Geht es darum, was ein anderer tun soll, folgt eine Person und das past simple, obwohl die Gegenwart gemeint ist: I'd rather you didn't tell anyone (mir wäre lieber, du würdest es niemandem erzählen). Das entspricht dem deutschen Konjunktiv in mir wäre lieber, du tätest es nicht."
 				],
@@ -1113,7 +1113,7 @@
 					{
 						"id": "b2-modals-advanced-3",
 						"text": "We're supposed to be at the station by six.",
-						"translation": "Wir sollen um sechs am Bahnhof sein.",
+						"translation": "Wir sollen spätestens um sechs am Bahnhof sein.",
 						"focus": "supposed to",
 						"distractors": [
 							"suppose to",

@@ -558,5 +558,1237 @@
     }
    }
   ]
+ },
+ {
+  "id": "topik2-topic-0021",
+  "section": "reading",
+  "type": "topic",
+  "passage": {
+   "texts": [
+    {
+     "text": "칠판 글씨가 흐릿하게 보인다면?\n시력 검사부터 렌즈 맞춤까지 30분이면 끝납니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-topic-0021-1",
+    "stem": "무엇에 대한 글입니까?",
+    "choices": [
+     "시계 수리점",
+     "안경점",
+     "사진관",
+     "문구점"
+    ],
+    "answer": 1,
+    "explanation": {
+     "en": "An eye test and fitting lenses in 30 minutes for someone who cannot read the board describes an optician's shop. A photo studio or watch repair shop does not test eyesight."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-topic-0022",
+  "section": "reading",
+  "type": "topic",
+  "passage": {
+   "texts": [
+    {
+     "text": "콜록콜록, 에취! 그럴 때는 손 대신 옷소매로 입과 코를 가려 주세요.\n사람이 많은 곳에서는 마스크도 잊지 마세요."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-topic-0022-1",
+    "stem": "무엇에 대한 글입니까?",
+    "choices": [
+     "식사 예절",
+     "기침 예절",
+     "마스크 판매",
+     "감기 치료"
+    ],
+    "answer": 1,
+    "explanation": {
+     "en": "Covering the mouth and nose with a sleeve when coughing or sneezing (콜록콜록, 에취) and wearing a mask in crowds are coughing manners. The mask is something to wear, not a product for sale, and nothing is said about treating a cold."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-topic-0023",
+  "section": "reading",
+  "type": "topic",
+  "passage": {
+   "texts": [
+    {
+     "text": "냉장고부터 숟가락 하나까지 그대로 옮겨 드립니다.\n새집에 도착하면 정리까지 한 번에!"
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-topic-0023-1",
+    "stem": "무엇에 대한 글입니까?",
+    "choices": [
+     "이삿짐센터",
+     "가구점",
+     "청소 업체",
+     "택배 회사"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "Carrying everything from the fridge to a spoon to a new home and arranging it there is a removal company. A parcel service delivers packages, not a whole household to a new home."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-topic-0024",
+  "section": "reading",
+  "type": "topic",
+  "passage": {
+   "texts": [
+    {
+     "text": "당신의 한 표가 우리 동네의 4년을 결정합니다.\n투표하는 날, 신분증을 챙겨 정해진 투표소로 가세요."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-topic-0024-1",
+    "stem": "무엇에 대한 글입니까?",
+    "choices": [
+     "선거 참여",
+     "주민 모임",
+     "신분증 발급",
+     "인구 조사"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "'Your one vote decides four years of our neighbourhood' is a call to vote in an election. The ID card is something to bring, not something being issued."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-topic-0025",
+  "section": "reading",
+  "type": "topic",
+  "passage": {
+   "texts": [
+    {
+     "text": "갑자기 쏟아지는 소나기에도 걱정 없이.\n가방에 쏙 들어가는 크기, 펼치면 두 사람도 넉넉하게."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-topic-0025-1",
+    "stem": "무엇에 대한 글입니까?",
+    "choices": [
+     "장화",
+     "비옷",
+     "우산",
+     "텐트"
+    ],
+    "answer": 2,
+    "explanation": {
+     "en": "Something that fits in a bag, opens up and covers two people in a shower is an umbrella. A raincoat also protects from rain but does not open to shelter two people."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-topic-0026",
+  "section": "reading",
+  "type": "topic",
+  "passage": {
+   "texts": [
+    {
+     "text": "두 시간마다 휴게소에서 쉬어 가세요.\n눈이 감기는 3초 동안 차는 100m를 달립니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-topic-0026-1",
+    "stem": "무엇에 대한 글입니까?",
+    "choices": [
+     "과속 단속",
+     "졸음운전 예방",
+     "휴게소 이용 안내",
+     "안전띠 착용"
+    ],
+    "answer": 1,
+    "explanation": {
+     "en": "Resting every two hours and the danger of eyes closing for three seconds warn against falling asleep at the wheel. The rest area is only where to rest, so the text is not a guide to rest areas."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-topic-0027",
+  "section": "reading",
+  "type": "topic",
+  "passage": {
+   "texts": [
+    {
+     "text": "가파른 언덕길도 페달 한 번에 가볍게.\n한 번 충전하면 일주일 출퇴근도 거뜬합니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-topic-0027-1",
+    "stem": "무엇에 대한 글입니까?",
+    "choices": [
+     "전동 킥보드",
+     "오토바이",
+     "운동 기구",
+     "전기 자전거"
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "Pedals plus charging describe an electric bicycle. An electric kick scooter is charged too but has no pedals."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-topic-0028",
+  "section": "reading",
+  "type": "topic",
+  "passage": {
+   "texts": [
+    {
+     "text": "건물 입구에서 10m 안에서는 담배를 피울 수 없습니다.\n어기면 과태료 10만 원이 부과됩니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-topic-0028-1",
+    "stem": "무엇에 대한 글입니까?",
+    "choices": [
+     "건물 관리",
+     "출입 통제",
+     "금연 구역",
+     "주차 금지"
+    ],
+    "answer": 2,
+    "explanation": {
+     "en": "The notice says smoking is not allowed within 10 m of the entrance, so it is about a no-smoking area. People may still enter the building, so it is not about access control."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-topic-0029",
+  "section": "reading",
+  "type": "topic",
+  "passage": {
+   "texts": [
+    {
+     "text": "여행지 식당의 메뉴판 앞에서 당황하셨나요?\n원어민 선생님과 하루 30분, 말문이 트입니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-topic-0029-1",
+    "stem": "무엇에 대한 글입니까?",
+    "choices": [
+     "번역 회사",
+     "외국어 학원",
+     "요리 학원",
+     "여행사"
+    ],
+    "answer": 1,
+    "explanation": {
+     "en": "Lessons with a native-speaker teacher that get you speaking advertise a language school. The restaurant menu abroad is only the situation that shows the need."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-topic-0030",
+  "section": "reading",
+  "type": "topic",
+  "passage": {
+   "texts": [
+    {
+     "text": "이곳은 24시간 CCTV로 촬영되고 있습니다.\n몰래 버리고 간 봉투, 반드시 주인을 찾아냅니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-topic-0030-1",
+    "stem": "무엇에 대한 글입니까?",
+    "choices": [
+     "주차 단속",
+     "방범 순찰",
+     "쓰레기 불법 투기",
+     "택배 보관 장소 안내"
+    ],
+    "answer": 2,
+    "explanation": {
+     "en": "Bags secretly left behind and a camera that will find their owner warn against illegal rubbish dumping. The camera is not there for crime patrols or parking."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-topic-0031",
+  "section": "reading",
+  "type": "topic",
+  "passage": {
+   "texts": [
+    {
+     "text": "졸업식, 돌잔치, 가족 기념일…\n소중한 오늘을 한 장에 담아 드립니다. 여권용은 10분 완성!"
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-topic-0031-1",
+    "stem": "무엇에 대한 글입니까?",
+    "choices": [
+     "인쇄소",
+     "액자 가게",
+     "사진관",
+     "여행사"
+    ],
+    "answer": 2,
+    "explanation": {
+     "en": "Capturing special days 'in one sheet' and passport pictures ready in ten minutes describe a photo studio. A frame shop only holds pictures and does not take them."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-topic-0032",
+  "section": "reading",
+  "type": "topic",
+  "passage": {
+   "texts": [
+    {
+     "text": "지하철에 두고 내린 물건이 있으신가요?\n타신 열차와 내린 시간을 알려 주시면 찾아 드립니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-topic-0032-1",
+    "stem": "무엇에 대한 글입니까?",
+    "choices": [
+     "택배 보관",
+     "승차권 환불",
+     "노선 안내",
+     "분실물 안내"
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "The notice helps passengers find things they left on the train, so it is about lost property. It names the train only to locate the item, not to explain routes."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-topic-0033",
+  "section": "reading",
+  "type": "topic",
+  "passage": {
+   "texts": [
+    {
+     "text": "기분 전환이 필요할 때, 앞머리만 바꿔도 새사람!\n예약 없이 오셔도 바로 자르고 다듬어 드립니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-topic-0033-1",
+    "stem": "무엇에 대한 글입니까?",
+    "choices": [
+     "화장품 가게",
+     "옷 가게",
+     "미용실",
+     "신발 가게"
+    ],
+    "answer": 2,
+    "explanation": {
+     "en": "Changing your fringe and cutting and trimming without a booking describe a hair salon. Clothes and cosmetics also change how you look but are not cut and trimmed."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-topic-0034",
+  "section": "reading",
+  "type": "topic",
+  "passage": {
+   "texts": [
+    {
+     "text": "빌린 책은 2주 안에 돌려주세요.\n하루 늦을 때마다 사흘 동안 책을 빌릴 수 없습니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-topic-0034-1",
+    "stem": "무엇에 대한 글입니까?",
+    "choices": [
+     "열람실 이용",
+     "도서 반납",
+     "회원 가입",
+     "도서 구입"
+    ],
+    "answer": 1,
+    "explanation": {
+     "en": "The notice sets the deadline for returning borrowed books and the penalty for being late. Borrowing is only what stops, so the subject is returning books."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-topic-0035",
+  "section": "reading",
+  "type": "topic",
+  "passage": {
+   "texts": [
+    {
+     "text": "아침에 담은 커피가 퇴근길까지 따뜻하게.\n여름에는 얼음이 저녁까지 그대로!"
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-topic-0035-1",
+    "stem": "무엇에 대한 글입니까?",
+    "choices": [
+     "보온병",
+     "도시락",
+     "커피 머신",
+     "냉장고"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "Something you fill in the morning that keeps coffee hot and ice frozen all day while you carry it is a vacuum flask. A coffee machine makes coffee but does not keep it warm until the way home."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-topic-0036",
+  "section": "reading",
+  "type": "topic",
+  "passage": {
+   "texts": [
+    {
+     "text": "불이 나면 이 문이 모두를 살리는 길이 됩니다.\n문 앞에 자전거나 상자를 쌓아 두지 마세요."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-topic-0036-1",
+    "stem": "무엇에 대한 글입니까?",
+    "choices": [
+     "비상구 관리",
+     "자전거 보관 안내",
+     "분리배출 안내",
+     "택배 보관 안내"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "A door that becomes everyone's way out in a fire and must be kept clear is an emergency exit, so the notice is about keeping exits clear. Bicycles and boxes are only things not to leave there, not things being stored or sorted."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-topic-0037",
+  "section": "reading",
+  "type": "topic",
+  "passage": {
+   "texts": [
+    {
+     "text": "방마다 창문을 열면 바로 바다, 밤에는 마당에서 바비큐 파티!\n주말 예약은 서두르세요."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-topic-0037-1",
+    "stem": "무엇에 대한 글입니까?",
+    "choices": [
+     "수산 시장",
+     "횟집",
+     "여행 가방",
+     "펜션"
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "Rooms with a sea view, a barbecue in the yard at night and weekend bookings describe holiday lodging (a pension). A seafood restaurant may be by the sea but has no rooms to stay in."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-topic-0038",
+  "section": "reading",
+  "type": "topic",
+  "passage": {
+   "texts": [
+    {
+     "text": "배관 공사로 15일 오전 9시부터 오후 3시까지 물이 나오지 않습니다.\n필요한 물은 미리 받아 두세요."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-topic-0038-1",
+    "stem": "무엇에 대한 글입니까?",
+    "choices": [
+     "공사 소음",
+     "정전 안내",
+     "수도 요금",
+     "단수 안내"
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "Water will not come out during the pipe work, so this announces a water cut. The construction is the reason, not a warning about noise."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-topic-0039",
+  "section": "reading",
+  "type": "topic",
+  "passage": {
+   "texts": [
+    {
+     "text": "작심삼일은 이제 그만!\n전문 트레이너가 운동 계획부터 식단까지 함께합니다. 첫 달 가입비 무료."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-topic-0039-1",
+    "stem": "무엇에 대한 글입니까?",
+    "choices": [
+     "헬스장",
+     "병원",
+     "운동화",
+     "요리 학원"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "A trainer who plans your workouts and diet and a free first-month joining fee advertise a gym. The diet is part of the training, not a cooking class."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-topic-0040",
+  "section": "reading",
+  "type": "topic",
+  "passage": {
+   "texts": [
+    {
+     "text": "주말 오전 두 시간, 혼자 사시는 어르신께 도시락을 전해 드릴 분을 찾습니다.\n대가는 없지만 어르신들의 웃음이 기다립니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-topic-0040-1",
+    "stem": "무엇에 대한 글입니까?",
+    "choices": [
+     "경로당 안내",
+     "봉사자 모집",
+     "도시락 판매",
+     "아르바이트 모집"
+    ],
+    "answer": 1,
+    "explanation": {
+     "en": "People are sought to deliver lunch boxes to elderly people living alone with no pay, so this recruits volunteers. 'No pay' (대가는 없지만) rules out a part-time job."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-topic-0041",
+  "section": "reading",
+  "type": "topic",
+  "passage": {
+   "texts": [
+    {
+     "text": "갑자기 사고가 나도 당황하지 마세요.\n사고 처리부터 보상까지, 24시간 달려갑니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-topic-0041-1",
+    "stem": "무엇에 대한 글입니까?",
+    "choices": [
+     "자동차 보험",
+     "세차장",
+     "중고차 매장",
+     "자동차 정비소"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "Handling an accident and paying compensation (보상) at any hour is what car insurance offers. A repair shop fixes a damaged car but does not deal with compensation."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-topic-0042",
+  "section": "reading",
+  "type": "topic",
+  "passage": {
+   "texts": [
+    {
+     "text": "공용 컴퓨터를 쓴 뒤에는 꼭 로그아웃하세요.\n비밀번호는 가족이나 친구에게도 알려 주지 마세요."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-topic-0042-1",
+    "stem": "무엇에 대한 글입니까?",
+    "choices": [
+     "개인 정보 보호",
+     "회원 가입",
+     "인터넷 요금 안내",
+     "컴퓨터 수리"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "Logging out of shared computers and keeping passwords secret protect personal information. Nothing in the text is about fixing a computer or signing up."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-topic-0043",
+  "section": "reading",
+  "type": "topic",
+  "passage": {
+   "texts": [
+    {
+     "text": "고백하는 날, 축하하는 날, 미안한 날에도\n말 대신 한 다발에 마음을 담아 보내세요. 당일 배달 가능."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-topic-0043-1",
+    "stem": "무엇에 대한 글입니까?",
+    "choices": [
+     "제과점",
+     "꽃집",
+     "문구점",
+     "향수 가게"
+    ],
+    "answer": 1,
+    "explanation": {
+     "en": "Sending your feelings 'in one bunch' (한 다발) on special days with same-day delivery advertises a florist. A bunch is how flowers are sold, not perfume or cards."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-topic-0044",
+  "section": "reading",
+  "type": "topic",
+  "passage": {
+   "texts": [
+    {
+     "text": "해 지기 두 시간 전에는 내려오세요.\n정해진 길을 벗어나면 길을 잃기 쉽습니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-topic-0044-1",
+    "stem": "무엇에 대한 글입니까?",
+    "choices": [
+     "산책로 공사",
+     "일몰 시간",
+     "등산 안전",
+     "캠핑장 이용"
+    ],
+    "answer": 2,
+    "explanation": {
+     "en": "Coming down two hours before sunset and not leaving the marked path are safety rules for hikers. Sunset is only the time limit, so the text is not about sunset times."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-topic-0045",
+  "section": "reading",
+  "type": "topic",
+  "passage": {
+   "texts": [
+    {
+     "text": "새벽 다섯 시부터 반죽하고 굽습니다.\n갓 구워 낸 고소한 냄새에 발걸음이 멈추는 곳."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-topic-0045-1",
+    "stem": "무엇에 대한 글입니까?",
+    "choices": [
+     "떡집",
+     "카페",
+     "정육점",
+     "빵집"
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "Kneading dough and baking from 5 a.m. and the smell of freshly baked goods describe a bakery. A rice-cake shop steams its goods rather than baking them, and a butcher's has nothing to knead."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-topic-0046",
+  "section": "reading",
+  "type": "topic",
+  "passage": {
+   "texts": [
+    {
+     "text": "물에 들어가기 전에는 꼭 준비 운동을 하세요.\n구명조끼 없이 깊은 곳에 가면 위험합니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-topic-0046-1",
+    "stem": "무엇에 대한 글입니까?",
+    "choices": [
+     "수영 강습",
+     "해수욕장 개장",
+     "낚시 금지",
+     "물놀이 안전"
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "Warming up before going in and not going deep without a life jacket are water-safety rules. The text gives no lessons and does not announce a beach opening."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-topic-0047",
+  "section": "reading",
+  "type": "topic",
+  "passage": {
+   "texts": [
+    {
+     "text": "찬물만 마셔도 이가 시리다면 참지 마세요.\n아프기 전에 일 년에 두 번, 검진이 먼저입니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-topic-0047-1",
+    "stem": "무엇에 대한 글입니까?",
+    "choices": [
+     "안과",
+     "약국",
+     "치과",
+     "피부과"
+    ],
+    "answer": 2,
+    "explanation": {
+     "en": "Teeth that hurt with cold water and a check-up twice a year advertise a dentist. An eye clinic or a skin clinic also gives check-ups, but not for teeth."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-topic-0048",
+  "section": "reading",
+  "type": "topic",
+  "passage": {
+   "texts": [
+    {
+     "text": "휴대폰은 진동으로, 통화는 복도에서.\n진료를 기다리는 분들을 위해 조용히 해 주세요."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-topic-0048-1",
+    "stem": "무엇에 대한 글입니까?",
+    "choices": [
+     "진료 예약",
+     "대기실 예절",
+     "휴대폰 요금",
+     "건강 상담"
+    ],
+    "answer": 1,
+    "explanation": {
+     "en": "Phones on vibrate, calls in the corridor and quiet for people waiting to see the doctor are manners for a waiting room. The text does not say how to book an appointment, and the phone is mentioned only as something to keep quiet."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-topic-0049",
+  "section": "reading",
+  "type": "topic",
+  "passage": {
+   "texts": [
+    {
+     "text": "1kg도 안 되는 무게, 하루 종일 가는 배터리.\n화면을 열고 자판에 손을 올리면 어디든 사무실."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-topic-0049-1",
+    "stem": "무엇에 대한 글입니까?",
+    "choices": [
+     "서류 가방",
+     "휴대폰",
+     "카메라",
+     "노트북"
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "A device under 1 kg whose screen opens over a keyboard, turning any place into an office, is a laptop. A phone has a battery and screen but you do not open it and type on a keyboard."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-topic-0050",
+  "section": "reading",
+  "type": "topic",
+  "passage": {
+   "texts": [
+    {
+     "text": "빨대 없이도 충분히 맛있습니다.\n꼭 필요한 분만 직원에게 말씀해 주세요."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-topic-0050-1",
+    "stem": "무엇에 대한 글입니까?",
+    "choices": [
+     "커피 맛",
+     "음료 포장 안내",
+     "음료 할인",
+     "일회용품 줄이기"
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "Serving drinks without a straw unless a customer asks for one aims to cut down on disposables. 맛있습니다 only says the drink is fine without a straw, and nothing is said about take-away packaging or a discount."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-topic-0051",
+  "section": "reading",
+  "type": "topic",
+  "passage": {
+   "texts": [
+    {
+     "text": "난방비 걱정되는 겨울밤, 이불 속만 따끈하게.\n온도는 버튼 하나로 내 몸에 맞게."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-topic-0051-1",
+    "stem": "무엇에 대한 글입니까?",
+    "choices": [
+     "난로",
+     "에어컨",
+     "전기장판",
+     "담요"
+    ],
+    "answer": 2,
+    "explanation": {
+     "en": "Something that warms only the inside of the bed with a temperature button is an electric blanket (mat). A blanket has no button, and a heater warms the whole room."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-topic-0052",
+  "section": "reading",
+  "type": "topic",
+  "passage": {
+   "texts": [
+    {
+     "text": "이곳은 몸이 불편한 분들을 위한 자리입니다.\n표지를 붙이지 않은 차는 세울 수 없습니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-topic-0052-1",
+    "stem": "무엇에 대한 글입니까?",
+    "choices": [
+     "견인 안내",
+     "주차 요금 정산 안내",
+     "장애인 주차 구역",
+     "노약자석"
+    ],
+    "answer": 2,
+    "explanation": {
+     "en": "A place for people with disabilities where cars without the permit sticker may not stop is a disabled parking space. Seats for the elderly are on buses and trains, not for cars."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-topic-0053",
+  "section": "reading",
+  "type": "topic",
+  "passage": {
+   "texts": [
+    {
+     "text": "여행지에서 버스 기다리지 마세요.\n공항에서 바로 받고 돌려주는, 내 차처럼 편한 여행."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-topic-0053-1",
+    "stem": "무엇에 대한 글입니까?",
+    "choices": [
+     "공항버스",
+     "자동차 대여",
+     "여행사",
+     "택시"
+    ],
+    "answer": 1,
+    "explanation": {
+     "en": "Picking up and returning a car at the airport and driving it like your own describe car rental. A taxi is a car too, but you do not take it and give it back."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-topic-0054",
+  "section": "reading",
+  "type": "topic",
+  "passage": {
+   "texts": [
+    {
+     "text": "영하 10도 아래로 내려가는 밤에는 수도꼭지를 조금 틀어 두세요.\n계량기는 헌 옷으로 감싸 주세요."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-topic-0054-1",
+    "stem": "무엇에 대한 글입니까?",
+    "choices": [
+     "동파 예방",
+     "헌 옷 수거",
+     "난방비 절약",
+     "수도 요금"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "Leaving the tap running a little and wrapping the meter on freezing nights keep pipes from freezing and bursting. The old clothes are only a wrap, not something being collected."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-topic-0055",
+  "section": "reading",
+  "type": "topic",
+  "passage": {
+   "texts": [
+    {
+     "text": "다 읽은 책, 버리지 말고 가져오세요.\n한 권에 천 원씩 사 드리고, 다른 책은 반값에 드립니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-topic-0055-1",
+    "stem": "무엇에 대한 글입니까?",
+    "choices": [
+     "재활용 센터",
+     "도서관",
+     "중고 서점",
+     "인쇄소"
+    ],
+    "answer": 2,
+    "explanation": {
+     "en": "A shop that buys your read books for 1,000 won each and sells other books at half price is a second-hand bookshop. A library lends books; it does not buy or sell them."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-topic-0056",
+  "section": "reading",
+  "type": "topic",
+  "passage": {
+   "texts": [
+    {
+     "text": "2년에 한 번, 무료로 몸 상태를 확인하세요.\n올해는 짝수 해에 태어난 분이 대상입니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-topic-0056-1",
+    "stem": "무엇에 대한 글입니까?",
+    "choices": [
+     "운동 교실",
+     "보험 가입",
+     "예방 접종",
+     "건강 검진"
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "A free check of your body every two years for people born in even years is a health check-up. A vaccination prevents illness; it does not check your condition."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-topic-0057",
+  "section": "reading",
+  "type": "topic",
+  "passage": {
+   "texts": [
+    {
+     "text": "출근할 때 버튼만 누르세요.\n소파 밑, 침대 밑까지 알아서 돌아다니며 먼지를 모읍니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-topic-0057-1",
+    "stem": "무엇에 대한 글입니까?",
+    "choices": [
+     "선풍기",
+     "로봇 청소기",
+     "청소 업체",
+     "세탁기"
+    ],
+    "answer": 1,
+    "explanation": {
+     "en": "A machine that moves around by itself under the sofa and bed collecting dust is a robot vacuum. A cleaning company also removes dust, but you do not start it with a button."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-topic-0058",
+  "section": "reading",
+  "type": "topic",
+  "passage": {
+   "texts": [
+    {
+     "text": "무대 위 배우를 향한 플래시는 삼가 주세요.\n늦게 오신 분은 1막이 끝난 뒤에 입장하실 수 있습니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-topic-0058-1",
+    "stem": "무엇에 대한 글입니까?",
+    "choices": [
+     "사진 전시회 안내",
+     "배우 모집",
+     "표 예매",
+     "공연 관람 예절"
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "No flash towards the actors and late arrivals waiting until the end of Act 1 are rules for watching a performance. The actors are not being recruited, and no tickets are sold."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-topic-0059",
+  "section": "reading",
+  "type": "topic",
+  "passage": {
+   "texts": [
+    {
+     "text": "비 오는 주말, 아이들이 마음껏 뛸 곳이 필요하다면?\n미끄럼틀과 트램펄린은 아이들에게, 커피 한잔은 부모님께."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-topic-0059-1",
+    "stem": "무엇에 대한 글입니까?",
+    "choices": [
+     "놀이공원",
+     "유치원",
+     "실내 놀이터",
+     "수영장"
+    ],
+    "answer": 2,
+    "explanation": {
+     "en": "A rainy-day place with slides and trampolines for children and coffee for parents is an indoor playground. A kindergarten is for lessons on weekdays, not for weekend play."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-topic-0060",
+  "section": "reading",
+  "type": "topic",
+  "passage": {
+   "texts": [
+    {
+     "text": "쓰러진 사람 앞의 4분, 당신의 두 손이 생명을 구합니다.\n이번 주 토요일, 구민 회관에서 직접 배워 보세요."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-topic-0060-1",
+    "stem": "무엇에 대한 글입니까?",
+    "choices": [
+     "심폐 소생술 교육",
+     "체육 대회",
+     "응급실 이용 안내",
+     "의사 모집"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "Learning to save a collapsed person with your hands in the first four minutes is a CPR class. It is for ordinary people, not a job ad for doctors or a guide to the emergency room."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-topic-0061",
+  "section": "reading",
+  "type": "topic",
+  "passage": {
+   "texts": [
+    {
+     "text": "손바닥만 한 크기로 가방에 쏙, 출근길 지하철에서도 땀 걱정 끝!\n한 번 충전하면 여덟 시간 동안 시원한 바람이 나옵니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-topic-0061-1",
+    "stem": "무엇에 대한 글입니까?",
+    "choices": [
+     "보조 배터리",
+     "휴대용 선풍기",
+     "에어컨",
+     "부채"
+    ],
+    "answer": 1,
+    "explanation": {
+     "en": "A palm-sized, rechargeable device that blows cool air for eight hours is a handheld fan. A hand fan (부채) also cools you but is not charged, and a power bank is charged but blows no air."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-topic-0062",
+  "section": "reading",
+  "type": "topic",
+  "passage": {
+   "texts": [
+    {
+     "text": "몇 걸음 아끼려다 평생을 잃을 수 있습니다.\n조금 돌아가더라도 건널목으로 건너 주세요."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-topic-0062-1",
+    "stem": "무엇에 대한 글입니까?",
+    "choices": [
+     "무단 횡단 금지",
+     "운전 예절",
+     "어린이 보호 구역",
+     "도로 공사"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "Saving a few steps can cost your life, so walk the long way to the crossing: this warns against jaywalking. It speaks to walkers, not drivers."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-topic-0063",
+  "section": "reading",
+  "type": "topic",
+  "passage": {
+   "texts": [
+    {
+     "text": "겨울에 담근 그 맛 그대로, 봄까지 아삭하게.\n버튼 하나로 종류마다 알맞은 온도에 보관하세요."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-topic-0063-1",
+    "stem": "무엇에 대한 글입니까?",
+    "choices": [
+     "김치냉장고",
+     "전자레인지",
+     "식품 건조기",
+     "장독"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "Keeping what was made in winter crisp until spring at the right temperature with a button describes a kimchi refrigerator. A traditional crock stores kimchi too but has no temperature button."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-topic-0064",
+  "section": "reading",
+  "type": "topic",
+  "passage": {
+   "texts": [
+    {
+     "text": "아이가 더 이상 읽지 않는 동화책, 쓰지 않는 학용품을 모읍니다.\n보내 주신 물건은 보육원 아이들에게 전해집니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-topic-0064-1",
+    "stem": "무엇에 대한 글입니까?",
+    "choices": [
+     "어린이 도서관",
+     "중고 매장",
+     "유치원 입학",
+     "물품 기부"
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "Collecting children's books and unused school supplies to pass on to children in a care home is a donation drive. Nothing is sold, so it is not a second-hand shop, and the books are given away, not lent as in a library."
+    }
+   }
+  ]
  }
 ]

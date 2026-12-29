@@ -13,8 +13,10 @@ of `enwiktionary-ms-en` or `ms-en-ai` (no inflected forms), Malaysian usage only
 
 - survival: tak, minta maaf, baik and hendak added; bantu dropped (tolong covers it). The note now explains tak and
   nak, terima kasih and sama-sama, and how to address older people.
-- numbers: ahad, kosong, kelmarin, masa and waktu added. The note says semalam is yesterday and kelmarin the day
-  before in Malaysia, kosong is spoken zero, and pukul tiga differs from tiga jam.
+- numbers: kosong, kelmarin, masa and waktu added. ahad was added too, then dropped in the second review: the
+  dictionary packs give it only the Arabic sense 'one', not Sunday (the note still teaches hari Ahad). The note says
+  semalam is yesterday and kelmarin the day before in Malaysia, kosong is spoken zero, and pukul tiga differs from
+  tiga jam.
 - family: saudari dropped (rare in speech); lelaki, perempuan, sulung, bongsu and kanak-kanak added; Malay title
   "Keluarga dan kata sapaan".
 - food: kosong, kurang, panas, sejuk, limau, nasi goreng, lembu, kambing and bayar added; pisau dropped. The note
@@ -33,5 +35,7 @@ of `enwiktionary-ms-en` or `ms-en-ai` (no inflected forms), Malaysian usage only
 
 - Februari, Jun and Julai: no dictionary pack has them yet, so the numbers deck lists the other nine months only.
   They come back with a dictionary build that has them.
+- ahad (Sunday): the dictionary packs have ahad only as the Arabic 'one', so the numbers deck lists the other six
+  days. It comes back with a dictionary build that has the Sunday sense.
 - selamat tinggal, selamat malam, tengah malam, bapa saudara, ibu saudara, kuntum and utas: the teacher asked for
   them, but they are not headwords of the dictionary packs; the notes name the greetings instead.

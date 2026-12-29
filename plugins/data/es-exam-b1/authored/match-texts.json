@@ -1,0 +1,978 @@
+[
+	{
+		"id": "b1-match-texts-0001",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Lengua de signos española: nivel 1\nPara comunicarte con personas sordas en el trabajo o en la familia. Profesora sorda con muchos años de experiencia. Martes y jueves, de 9:30 a 11:30. 110 euros. Al final recibes un certificado.",
+			"Escritura creativa\n¿Siempre has querido escribir cuentos? Leemos, escribimos y comentamos los textos de todo el grupo. Jueves de 19:00 a 21:00, de octubre a diciembre. Necesitas un buen nivel de español. 75 euros el trimestre.",
+			"Contabilidad para autónomos\nFacturas, impuestos y gastos: aprende a organizar las cuentas de tu pequeño negocio. Curso en línea a tu ritmo: tienes tres meses para ver los vídeos y una tutoría por videollamada cada semana. 90 euros.",
+			"Primeros auxilios para padres y madres\nQué hacer si un niño pequeño se corta, se quema o no puede respirar bien. Lo enseña una enfermera del hospital Miguel Servet. Martes 6 de octubre, de 18:00 a 21:00. Gratis, pero hay que apuntarse antes.",
+			"Hablar en público sin miedo\nAprende a preparar una presentación y a controlar los nervios delante de un grupo. Grabamos tus ejercicios en vídeo. Dos sábados de octubre, de 10:00 a 14:00. Ocho personas como máximo. 60 euros.",
+			"Carpintería para principiantes\nConstruye tu propia estantería de madera en cinco tardes. Las herramientas y todo el material están incluidos en el precio. Lunes y miércoles, de 17:30 a 20:00, desde el 5 de octubre. 120 euros. Mayores de 16 años.",
+			"Primeros auxilios en la montaña\nPara senderistas: cómo actuar ante una caída o una picadura lejos de la ciudad. Teoría el viernes por la tarde y práctica el domingo en el Moncayo. 45 euros con el transporte incluido."
+		],
+		"questions": [
+			{
+				"id": "b1-match-texts-0001-1",
+				"stem": "Trabajas en una tienda y quieres poder atender a los clientes que no oyen. Solo tienes libres las mañanas.",
+				"answer": 0,
+				"explanation": {
+					"en": "The sign-language course is for talking with deaf people (\"personas sordas\") and takes place in the morning, from 9:30 to 11:30.",
+					"de": "Der Gebärdensprachkurs ist für die Verständigung mit gehörlosen Menschen („personas sordas“) und findet vormittags von 9:30 bis 11:30 statt."
+				}
+			},
+			{
+				"id": "b1-match-texts-0001-2",
+				"stem": "Tu hija de dos años se lo mete todo en la boca y te da miedo que le pase algo. No quieres gastar dinero en un curso.",
+				"answer": 3,
+				"explanation": {
+					"en": "The first-aid course for parents is about small children and is free (\"Gratis\"). The mountain first-aid course costs 45 euros and is for hikers.",
+					"de": "Der Erste-Hilfe-Kurs für Eltern behandelt kleine Kinder und ist kostenlos („Gratis“). Der Kurs für die Berge kostet 45 Euro und ist für Wanderer."
+				}
+			},
+			{
+				"id": "b1-match-texts-0001-3",
+				"stem": "Has abierto una peluquería y no entiendes bien los papeles de los impuestos. Cada semana trabajas en horarios distintos.",
+				"answer": 2,
+				"explanation": {
+					"en": "The accounting course covers taxes for small businesses and is online \"a tu ritmo\", so changing working hours are no problem.",
+					"de": "Der Buchhaltungskurs behandelt Steuern für kleine Betriebe und läuft online „a tu ritmo“, also passen wechselnde Arbeitszeiten."
+				}
+			},
+			{
+				"id": "b1-match-texts-0001-4",
+				"stem": "En tu empresa tienes que explicar proyectos delante de tus compañeros y te pones muy nervioso. Entre semana no tienes tiempo.",
+				"answer": 4,
+				"explanation": {
+					"en": "The public-speaking course helps you \"controlar los nervios delante de un grupo\" and takes place on Saturdays.",
+					"de": "Der Kurs zum Sprechen vor Publikum hilft, „controlar los nervios delante de un grupo“, und findet samstags statt."
+				}
+			},
+			{
+				"id": "b1-match-texts-0001-5",
+				"stem": "Quieres hacer algo útil de madera para tu casa, pero no tienes herramientas ni material.",
+				"answer": 5,
+				"explanation": {
+					"en": "In the carpentry course you build a wooden shelf, and \"Las herramientas y todo el material están incluidos\".",
+					"de": "Im Tischlerkurs baut man ein Holzregal, und „Las herramientas y todo el material están incluidos“."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-match-texts-0002",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Casa en Burjassot\nCuatro dormitorios, jardín y garaje para un coche. A 15 minutos del centro de Valencia en metro. 1.300 euros al mes. Libre a partir del 1 de marzo.",
+			"Piso en Patraix\nTres dormitorios, cocina nueva y un trastero en el sótano. Cuarto piso sin ascensor. 950 euros al mes. Cerca de dos colegios y de un parque muy grande. Se puede aparcar fácilmente en la calle.",
+			"Ático en Campanar\nDos dormitorios y una terraza de 30 m² con sol toda la tarde. Edificio con ascensor y piscina comunitaria abierta de junio a septiembre. 1.200 euros al mes. Contrato mínimo de un año.",
+			"Estudio junto a la estación del Norte\nPequeño pero muy luminoso y recién reformado. Perfecto para alguien que pasa poco tiempo en la ciudad. Alquiler por meses, sin contrato largo. 700 euros al mes con luz, agua e internet incluidos.",
+			"Apartamento en Russafa\nUn dormitorio, cocina americana y balcón a una calle con muchos bares, así que hay ruido las noches del fin de semana. Totalmente amueblado. 850 euros al mes, gastos de comunidad incluidos. Contrato de un año.",
+			"Planta baja en el Cabanyal\nDos dormitorios y un pequeño patio, a 300 metros de la playa. Sin escalones desde la calle: se puede entrar con silla de ruedas. 900 euros al mes. Se aceptan mascotas.",
+			"Piso en Benimaclet\nTres habitaciones y dos baños, a cinco minutos andando de la universidad. Ideal para estudiantes que quieran compartir. 1.050 euros al mes. Se piden dos meses de fianza. No se admiten animales."
+		],
+		"questions": [
+			{
+				"id": "b1-match-texts-0002-1",
+				"stem": "Tu madre usa silla de ruedas y viene a vivir contigo. A las dos os encanta pasear junto al mar.",
+				"answer": 5,
+				"explanation": {
+					"en": "The ground-floor flat has no steps (\"se puede entrar con silla de ruedas\") and is 300 metres from the beach.",
+					"de": "Die Erdgeschosswohnung hat keine Stufen („se puede entrar con silla de ruedas“) und liegt 300 Meter vom Strand entfernt."
+				}
+			},
+			{
+				"id": "b1-match-texts-0002-2",
+				"stem": "Vas a trabajar en Valencia de abril a junio y no quieres pagar facturas de luz o internet aparte.",
+				"answer": 3,
+				"explanation": {
+					"en": "The studio is rented by the month without a long contract, with \"luz, agua e internet incluidos\". The Russafa flat needs a one-year contract and only includes community fees.",
+					"de": "Das Studio wird monatsweise ohne langen Vertrag vermietet, „luz, agua e internet incluidos“. Die Wohnung in Russafa braucht einen Jahresvertrag und enthält nur die Hausgeldkosten."
+				}
+			},
+			{
+				"id": "b1-match-texts-0002-3",
+				"stem": "Tú y dos compañeros de clase buscáis un piso desde el que podáis ir andando a la facultad.",
+				"answer": 6,
+				"explanation": {
+					"en": "The flat in Benimaclet has three rooms and is \"a cinco minutos andando de la universidad\". The flat in Patraix also has three bedrooms, but it is near schools, not the university.",
+					"de": "Die Wohnung in Benimaclet hat drei Zimmer und liegt „a cinco minutos andando de la universidad“. Die Wohnung in Patraix hat auch drei Schlafzimmer, liegt aber bei Schulen, nicht bei der Universität."
+				}
+			},
+			{
+				"id": "b1-match-texts-0002-4",
+				"stem": "Sois cinco en la familia y por fin queréis un sitio cerrado para guardar el coche.",
+				"answer": 0,
+				"explanation": {
+					"en": "The house in Burjassot has four bedrooms and a \"garaje para un coche\". In Patraix you can only park in the street.",
+					"de": "Das Haus in Burjassot hat vier Schlafzimmer und eine „garaje para un coche“. In Patraix kann man nur auf der Straße parken."
+				}
+			},
+			{
+				"id": "b1-match-texts-0002-5",
+				"stem": "En verano te gusta nadar sin salir de tu edificio y tomar el sol en casa.",
+				"answer": 2,
+				"explanation": {
+					"en": "The attic flat has a sunny terrace and a \"piscina comunitaria\" in the building. The Cabanyal flat is near the beach, but that is outside the building.",
+					"de": "Die Dachwohnung hat eine sonnige Terrasse und eine „piscina comunitaria“ im Haus. Die Wohnung im Cabanyal liegt nahe am Strand, aber der ist außerhalb des Hauses."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-match-texts-0003",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Mesa de ping-pong plegable\nPara jardín o terraza: aguanta la lluvia y el sol. Con red, cuatro palas y pelotas. 150 euros. Se dobla para guardarla en poco espacio. Recogida en Lorca.",
+			"Maleta grande de cuatro ruedas\nMide 75 cm, es de color rojo y muy resistente. Tiene un pequeño golpe en una esquina, por eso solo pido 25 euros. Ideal para viajes largos. Escribir a Ainhoa.",
+			"Tabla de surf y traje de neopreno\nTabla de 7 pies, buena para aprender. El traje es de la talla M y sirve para el agua fría del invierno. 200 euros juntos; no los vendo por separado. Pregunta por Bruno.",
+			"Impresora con escáner\nImprime en color y por las dos caras de la hoja. Funciona perfectamente, pero la vendo porque ahora imprimo en la oficina. 40 euros, con un cartucho de tinta nuevo de regalo.",
+			"Cafetera de cápsulas casi nueva\nMe la regalaron, pero ya tenía una. Todavía está en su caja y tiene dos años de garantía. 45 euros. Solo entrega en mano en Cartagena, cerca de la estación de tren.",
+			"Tienda de campaña para cuatro personas\nUsada solo un verano y sin agujeros. Se monta en diez minutos. 80 euros. También vendo dos sacos de dormir a 20 euros cada uno. Envío por correo a toda España.",
+			"Vendo piano digital\n88 teclas, con banco y auriculares. Lo compré hace dos años y casi no lo he usado. 350 euros. Pesa mucho, así que tienes que venir a buscarlo en coche a Murcia. Llamar a Inmaculada por las tardes."
+		],
+		"questions": [
+			{
+				"id": "b1-match-texts-0003-1",
+				"stem": "Vives en Galicia y quieres ir de acampada con tu pareja y vuestros dos hijos.",
+				"answer": 5,
+				"explanation": {
+					"en": "The tent is for four people, and the seller sends it by post (\"Envío por correo a toda España\"), so it can reach Galicia.",
+					"de": "Das Zelt ist für vier Personen, und die Verkäuferin schickt es mit der Post („Envío por correo a toda España“), also auch nach Galicien."
+				}
+			},
+			{
+				"id": "b1-match-texts-0003-2",
+				"stem": "Tu hijo quiere aprender a tocar un instrumento, pero vivís en un piso y no podéis molestar a los vecinos.",
+				"answer": 6,
+				"explanation": {
+					"en": "The digital piano comes with headphones (\"auriculares\"), so the neighbours hear nothing.",
+					"de": "Das Digitalpiano hat Kopfhörer („auriculares“), so hören die Nachbarn nichts."
+				}
+			},
+			{
+				"id": "b1-match-texts-0003-3",
+				"stem": "Quieres empezar a hacer surf este invierno y todavía no tienes nada.",
+				"answer": 2,
+				"explanation": {
+					"en": "The board is good for beginners (\"buena para aprender\"), and the wetsuit is for cold winter water. Both are sold together.",
+					"de": "Das Brett ist gut für Anfänger („buena para aprender“), und der Neoprenanzug ist für kaltes Winterwasser. Beides gibt es nur zusammen."
+				}
+			},
+			{
+				"id": "b1-match-texts-0003-4",
+				"stem": "Tienes una terraza pequeña y buscas un juego para tus sobrinos que pueda quedarse fuera todo el año.",
+				"answer": 0,
+				"explanation": {
+					"en": "The table-tennis table \"aguanta la lluvia y el sol\" and folds up to take little space.",
+					"de": "Die Tischtennisplatte „aguanta la lluvia y el sol“ und lässt sich zusammenklappen, damit sie wenig Platz braucht."
+				}
+			},
+			{
+				"id": "b1-match-texts-0003-5",
+				"stem": "Trabajas desde casa y necesitas pasar documentos de papel al ordenador.",
+				"answer": 3,
+				"explanation": {
+					"en": "The printer has a scanner (\"con escáner\"), which turns paper documents into files on the computer.",
+					"de": "Der Drucker hat einen Scanner („con escáner“), mit dem man Papierdokumente auf den Computer bringt."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-match-texts-0004",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Taberna El Azulejo\nTapas caseras y vinos de la tierra en el barrio de Triana. La cocina está abierta hasta la una de la madrugada todos los días. No reservamos mesa, así que si sois muchos, llegad pronto.",
+			"Asador La Giralda\nCarne a la brasa y pescado fresco. Salón privado para grupos de hasta 40 personas, perfecto para cenas de empresa. Para usar el salón hay que reservar con una semana como mínimo.",
+			"Sushi Hanami\nCocina japonesa en el centro. Todos los platos se pueden preparar sin gluten si lo dices al pedir. Abierto de martes a domingo, solo por la noche. Terraza con calefacción en invierno. No se admiten animales.",
+			"Casa Macarena\nMenú del día a 11 euros con primer plato, segundo, postre y bebida. Solo a mediodía, de lunes a sábado. Si llamas antes de las 12:00, te preparamos los platos para llevar.",
+			"Pizzería Nápoles Chica\nPizzas al horno de leña, menú infantil y zona de juegos para niños. Abierto todos los días de 13:00 a 16:00 y de 20:00 a 23:30. Pedidos a domicilio solo en el barrio de Nervión.",
+			"Restaurante Verdeo\nCocina 100 % vegetal: sin carne, sin pescado, sin huevos y sin leche. Menú del día a 14 euros, de lunes a viernes de 13:00 a 16:00. Cerrado los fines de semana.",
+			"Mesón Los Arcos\nGuisos tradicionales andaluces y una gran terraza a la sombra. Los domingos, paella para compartir desde dos personas. Abierto de miércoles a domingo. Los perros son bienvenidos en la terraza."
+		],
+		"questions": [
+			{
+				"id": "b1-match-texts-0004-1",
+				"stem": "No comes ningún producto de origen animal y quieres comer cerca de tu oficina un día de trabajo.",
+				"answer": 5,
+				"explanation": {
+					"en": "Verdeo has purely plant-based food (\"sin carne, sin pescado, sin huevos y sin leche\") and a lunch menu from Monday to Friday.",
+					"de": "Verdeo kocht rein pflanzlich („sin carne, sin pescado, sin huevos y sin leche“) und hat ein Mittagsmenü von Montag bis Freitag."
+				}
+			},
+			{
+				"id": "b1-match-texts-0004-2",
+				"stem": "Tu jefa te pide organizar una cena para los 25 trabajadores del departamento, en una sala solo para vosotros.",
+				"answer": 1,
+				"explanation": {
+					"en": "The steakhouse has a \"salón privado para grupos de hasta 40 personas\". The tavern takes no reservations at all.",
+					"de": "Das Grillrestaurant hat einen „salón privado para grupos de hasta 40 personas“. Die Taverne nimmt gar keine Reservierungen an."
+				}
+			},
+			{
+				"id": "b1-match-texts-0004-3",
+				"stem": "Sales del cine a las doce y media de la noche y todavía tienes hambre.",
+				"answer": 0,
+				"explanation": {
+					"en": "Only El Azulejo serves food that late: \"hasta la una de la madrugada\". The pizzeria closes at 23:30.",
+					"de": "Nur El Azulejo hat so spät noch Essen: „hasta la una de la madrugada“. Die Pizzeria schließt um 23:30."
+				}
+			},
+			{
+				"id": "b1-match-texts-0004-4",
+				"stem": "No puedes comer gluten y quieres cenar con tu pareja un martes.",
+				"answer": 2,
+				"explanation": {
+					"en": "Sushi Hanami prepares every dish \"sin gluten\" on request and is open in the evening from Tuesday.",
+					"de": "Sushi Hanami bereitet auf Wunsch jedes Gericht „sin gluten“ zu und ist ab Dienstag abends geöffnet."
+				}
+			},
+			{
+				"id": "b1-match-texts-0004-5",
+				"stem": "Quieres comer un domingo al aire libre y llevar a tu perro.",
+				"answer": 6,
+				"explanation": {
+					"en": "Mesón Los Arcos is open on Sundays, has a terrace and \"Los perros son bienvenidos en la terraza\". Sushi Hanami also has a terrace, but \"No se admiten animales\".",
+					"de": "Der Mesón Los Arcos hat sonntags geöffnet, hat eine Terrasse, und „Los perros son bienvenidos en la terraza“. Sushi Hanami hat auch eine Terrasse, aber „No se admiten animales“."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-match-texts-0005",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Grupo de voleibol playa\nPartidos informales en la playa del Sardinero los domingos por la tarde, de mayo a septiembre. Hacemos equipos mixtos. Solo pedimos llegar a la hora. Sin cuota: cada uno trae su agua.",
+			"Club de remo Cantabria Junior\nPara chicos y chicas de 10 a 16 años. Entrenamientos los martes y jueves a las 17:30. Un monitor acompaña siempre al grupo en una lancha. 20 euros al mes.",
+			"Club de remo Bahía\nEntrenamos en el mar los sábados y domingos de 9:00 a 11:00. No hace falta experiencia, pero tienes que saber nadar. Cuota: 30 euros al mes. Edad mínima: 14 años.",
+			"Asociación de radioaficionados\nAprende a montar una pequeña radio y a hablar con personas de otros países. Nos reunimos los viernes a las 18:00. Te ayudamos a preparar el examen para conseguir la licencia. 60 euros al año.",
+			"Club de debate Argumenta\nCada quince días elegimos un tema de actualidad y lo discutimos en dos equipos. Las sesiones son en inglés para practicar el idioma. Miércoles a las 19:30 en la biblioteca central. Gratis.",
+			"Rocódromo Peña Cabarga\nEscalada en una sala cubierta: llueva o no, siempre se puede escalar. Abierto de lunes a viernes de 16:00 a 22:00. Alquilamos zapatillas y cuerdas. Clases para principiantes los martes.",
+			"Club de petanca Los Jardines\nJugamos de lunes a viernes por la mañana en el parque de Las Llamas, de 10:00 a 13:00. La mayoría de los socios están jubilados, pero puede venir cualquiera. Te prestamos las bolas. 5 euros al año."
+		],
+		"questions": [
+			{
+				"id": "b1-match-texts-0005-1",
+				"stem": "Tu hija tiene doce años y quiere practicar un deporte en el mar después del colegio.",
+				"answer": 1,
+				"explanation": {
+					"en": "The junior rowing club is for ages 10 to 16 and trains on weekday afternoons. The other rowing club only takes people from 14 (\"Edad mínima: 14 años\").",
+					"de": "Der Jugend-Ruderclub ist für 10- bis 16-Jährige und trainiert nachmittags unter der Woche. Der andere Ruderclub nimmt erst Leute ab 14 („Edad mínima: 14 años“)."
+				}
+			},
+			{
+				"id": "b1-match-texts-0005-2",
+				"stem": "Tienes 40 años, nadas bien y quieres probar un deporte nuevo, pero solo tienes libres las mañanas del fin de semana.",
+				"answer": 2,
+				"explanation": {
+					"en": "Club Bahía trains \"los sábados y domingos de 9:00 a 11:00\", needs no experience, but you must be able to swim. The pétanque club only plays from Monday to Friday.",
+					"de": "Der Club Bahía trainiert „los sábados y domingos de 9:00 a 11:00“, braucht keine Erfahrung, aber man muss schwimmen können. Der Boule-Club spielt nur von Montag bis Freitag."
+				}
+			},
+			{
+				"id": "b1-match-texts-0005-3",
+				"stem": "Quieres mejorar tu inglés hablando de temas de actualidad sin pagar nada.",
+				"answer": 4,
+				"explanation": {
+					"en": "The debate club discusses current topics in English, and it is free (\"Gratis\").",
+					"de": "Der Debattierclub diskutiert aktuelle Themen auf Englisch und ist kostenlos („Gratis“)."
+				}
+			},
+			{
+				"id": "b1-match-texts-0005-4",
+				"stem": "Acabas de jubilarte y buscas una actividad tranquila al aire libre para tus mañanas.",
+				"answer": 6,
+				"explanation": {
+					"en": "The pétanque club plays outdoors in a park \"de lunes a viernes por la mañana\", and most members are retired. Beach volleyball is on Sunday afternoons.",
+					"de": "Der Boule-Club spielt „de lunes a viernes por la mañana“ draußen im Park, und die meisten Mitglieder sind in Rente. Beachvolleyball ist nur sonntagnachmittags."
+				}
+			},
+			{
+				"id": "b1-match-texts-0005-5",
+				"stem": "Te interesa la técnica y te gustaría comunicarte con gente de todo el mundo desde casa.",
+				"answer": 3,
+				"explanation": {
+					"en": "The radio amateurs build radios and talk \"con personas de otros países\".",
+					"de": "Die Funkamateure bauen Radios und sprechen „con personas de otros países“."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-match-texts-0006",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Psicóloga Salma Bennani\n¿Estrés en el trabajo, problemas para dormir o dificultades en la pareja? Terapia individual y de pareja. Hablo español, francés y árabe. Citas de lunes a viernes, de 10:00 a 20:00.",
+			"Laboratorio de análisis Costa\nAnálisis de sangre y de orina sin cita previa, de lunes a sábado de 8:00 a 10:30. Hay que venir sin desayunar. Recibes los resultados por correo electrónico en 48 horas.",
+			"Logopeda Carmen Vílchez\nAyudo a niños que tienen dificultades para hablar o para pronunciar algunos sonidos, y también a adultos que han perdido la voz. Consulta de lunes a jueves por la tarde. Primera visita gratuita.",
+			"Dr. Rafael Monteiro, pediatra\nConsulta para bebés y niños de hasta 14 años: vacunas, revisiones y urgencias del día. De lunes a viernes, de 9:00 a 14:00 y de 16:00 a 19:00. Atendemos en español y en portugués.",
+			"Centro Auditivo Oír Bien\n¿Te cuesta seguir una conversación o pones la tele muy alta? Prueba de audición gratis en 20 minutos. Audífonos de todos los precios. Abierto también los sábados por la mañana.",
+			"Dra. Lucía Benítez, dermatóloga\nProblemas de piel, manchas y alergias. Revisiones de la piel antes del verano. Consulta de martes a sábado por la mañana. Trabajamos con la mayoría de los seguros médicos privados.",
+			"Nutricionista Ander Goikoetxea\nTe preparo un plan de comidas para tu salud, tu deporte o tu peso. Consulta en persona o por videollamada, también por la noche hasta las 22:00. 45 euros la primera visita."
+		],
+		"questions": [
+			{
+				"id": "b1-match-texts-0006-1",
+				"stem": "Tu hijo de cinco años no pronuncia bien la erre y en el colegio te han aconsejado buscar ayuda.",
+				"answer": 2,
+				"explanation": {
+					"en": "The speech therapist helps children with \"dificultades para pronunciar algunos sonidos\". The paediatrician does vaccinations and check-ups, not speech.",
+					"de": "Die Logopädin hilft Kindern mit „dificultades para pronunciar algunos sonidos“. Der Kinderarzt macht Impfungen und Untersuchungen, aber keine Sprachtherapie."
+				}
+			},
+			{
+				"id": "b1-match-texts-0006-2",
+				"stem": "Últimamente tu padre no oye bien cuando la familia habla en la mesa.",
+				"answer": 4,
+				"explanation": {
+					"en": "The hearing centre is for people who find it hard \"seguir una conversación\" and offers a free hearing test.",
+					"de": "Das Hörzentrum ist für Menschen, denen es schwerfällt, „seguir una conversación“, und bietet einen kostenlosen Hörtest an."
+				}
+			},
+			{
+				"id": "b1-match-texts-0006-3",
+				"stem": "Tu médico te ha pedido un análisis de sangre y quieres hacerlo antes de ir a trabajar, sin pedir cita.",
+				"answer": 1,
+				"explanation": {
+					"en": "The laboratory does blood tests \"sin cita previa\" early in the morning, from 8:00 to 10:30.",
+					"de": "Das Labor macht Blutuntersuchungen „sin cita previa“ früh am Morgen, von 8:00 bis 10:30."
+				}
+			},
+			{
+				"id": "b1-match-texts-0006-4",
+				"stem": "Quieres comer mejor para preparar un maratón, pero trabajas hasta las nueve de la noche.",
+				"answer": 6,
+				"explanation": {
+					"en": "The nutritionist makes meal plans for sport and has appointments \"por la noche hasta las 22:00\".",
+					"de": "Der Ernährungsberater erstellt Essenspläne für den Sport und hat Termine „por la noche hasta las 22:00“."
+				}
+			},
+			{
+				"id": "b1-match-texts-0006-5",
+				"stem": "Desde hace semanas duermes muy mal por el trabajo y prefieres hablar en francés, tu lengua materna.",
+				"answer": 0,
+				"explanation": {
+					"en": "The psychologist treats work stress and sleep problems and speaks French (\"Hablo español, francés y árabe\").",
+					"de": "Die Psychologin behandelt Stress im Beruf und Schlafprobleme und spricht Französisch („Hablo español, francés y árabe“)."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-match-texts-0007",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Paseo en barco para ver delfines\nSábado 20 de junio. Salida del puerto de Gijón a las 10:00 y vuelta a las 13:00. Si el mar está mal, cambiamos el día o te devolvemos el dinero. 40 euros; niños, 20.",
+			"Visita a la cueva de Tito Bustillo\nViernes 19 de junio. Pinturas de hace más de 20.000 años. Grupos pequeños, así que hay que reservar. Dentro hace 14 grados: lleva ropa de abrigo. 25 euros con autobús desde Oviedo.",
+			"Fin de semana en Cudillero\nDel sábado 27 al domingo 28 de junio. Noche en un hotel junto al puerto, paseo por el pueblo, cena de pescado y visita a una quesería. 140 euros por persona en habitación doble.",
+			"Ruta a pie por los Lagos de Covadonga\nDomingo 14 de junio. Seis horas de caminata de nivel alto, con subidas muy fuertes. No se recomienda para menores de 12 años. Autobús desde Gijón. 30 euros.",
+			"Senda del Oso en bicicleta\nDomingo 21 de junio. 20 km por un camino llano, sin coches, junto al río. Alquilamos bicis también para niños y sillas para bebés. 22 euros. Salida desde Oviedo a las 9:30.",
+			"Descenso del río Sella en canoa\nSábado 13 de junio. Recorrido de 15 km con guía, para mayores de 8 años. Incluye canoa, chaleco, transporte desde Oviedo y comida. 55 euros por persona. Hay que saber nadar.",
+			"Ruta del queso en Cabrales\nDomingo 28 de junio. Visitamos una quesería y una cueva donde el queso pasa meses antes de venderse, y al final hay comida típica. Para todas las edades. 50 euros con autobús desde Oviedo."
+		],
+		"questions": [
+			{
+				"id": "b1-match-texts-0007-1",
+				"stem": "Tenéis un bebé de un año y queréis hacer deporte en familia por un camino sin coches.",
+				"answer": 4,
+				"explanation": {
+					"en": "The bike route is \"sin coches\", and you can rent \"sillas para bebés\" for the bikes.",
+					"de": "Die Radtour führt über einen Weg „sin coches“, und man kann „sillas para bebés“ für die Räder mieten."
+				}
+			},
+			{
+				"id": "b1-match-texts-0007-2",
+				"stem": "Quieres ver arte muy antiguo y no te importa pasar un poco de frío.",
+				"answer": 1,
+				"explanation": {
+					"en": "The cave has paintings \"de hace más de 20.000 años\", and inside it is only 14 degrees.",
+					"de": "In der Höhle gibt es Malereien „de hace más de 20.000 años“, und drinnen sind es nur 14 Grad."
+				}
+			},
+			{
+				"id": "b1-match-texts-0007-3",
+				"stem": "Te encanta caminar por la montaña y buscas una excursión difícil para un domingo.",
+				"answer": 3,
+				"explanation": {
+					"en": "The walk at the Covadonga lakes is on a Sunday and is \"de nivel alto, con subidas muy fuertes\". The bike route is also on a Sunday, but it is flat.",
+					"de": "Die Wanderung an den Seen von Covadonga ist an einem Sonntag und „de nivel alto, con subidas muy fuertes“. Die Radtour ist auch sonntags, aber flach."
+				}
+			},
+			{
+				"id": "b1-match-texts-0007-4",
+				"stem": "Quieres ver animales del mar con tus hijos, pero te preocupa perder el dinero si hace mal tiempo.",
+				"answer": 0,
+				"explanation": {
+					"en": "On the boat trip you see dolphins, and if the sea is bad \"te devolvemos el dinero\".",
+					"de": "Bei der Bootsfahrt sieht man Delfine, und wenn das Meer zu unruhig ist, „te devolvemos el dinero“."
+				}
+			},
+			{
+				"id": "b1-match-texts-0007-5",
+				"stem": "Quieres ver cómo se hace un producto típico y probarlo, pero no quieres dormir fuera de casa.",
+				"answer": 6,
+				"explanation": {
+					"en": "The cheese route is a one-day trip with a cheese dairy and typical food. The Cudillero weekend also visits a dairy, but you stay a night in a hotel.",
+					"de": "Die Käseroute ist ein Tagesausflug mit Käserei und typischem Essen. Das Wochenende in Cudillero besucht auch eine Käserei, aber man übernachtet im Hotel."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-match-texts-0008",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Reacondicionados Sur\nOrdenadores y móviles de segunda mano revisados por nuestros técnicos, con un año de garantía. Hasta un 50 % más baratos que los nuevos. Envío gratis a toda Andalucía.",
+			"Relojería Ortega\nVenta y reparación de relojes desde 1962. Cambiamos pilas y correas en cinco minutos, sin cita. También compramos relojes antiguos. De lunes a viernes, de 10:00 a 14:00 y de 17:00 a 20:30.",
+			"Lavandería Espuma\nLavadoras y secadoras de autoservicio, también grandes para edredones y mantas. Abierto todos los días de 7:00 a 23:00. Puedes pagar con monedas o con tarjeta. El jabón está incluido.",
+			"A Granel La Despensa\nArroz, legumbres, frutos secos, aceite y productos de limpieza sin envases de plástico. Trae tus propios botes y bolsas y paga solo la cantidad que necesitas. Cerrado los lunes.",
+			"Montaña Sierra Morena\nRopa y botas para senderismo. Si solo vas a hacer una excursión, te alquilamos mochilas, bastones y tiendas de campaña por días. Abierto de martes a domingo.",
+			"Herbolario Azahar\nInfusiones, miel, cremas naturales y productos sin gluten y sin lactosa. Nuestra farmacéutica te aconseja sin coste. Abierto de lunes a sábado, solo por la mañana.",
+			"Copistería El Potro\nFotocopias, carteles grandes y encuadernación de trabajos de fin de grado. Abierto de lunes a sábado de 9:00 a 21:00. Mándanos tus archivos por correo electrónico y en una hora los tienes listos."
+		],
+		"questions": [
+			{
+				"id": "b1-match-texts-0008-1",
+				"stem": "Tienes que entregar mañana tu trabajo final de la universidad impreso y con tapas.",
+				"answer": 6,
+				"explanation": {
+					"en": "The copy shop does \"encuadernación de trabajos de fin de grado\" and has your files ready in one hour.",
+					"de": "Der Copyshop macht „encuadernación de trabajos de fin de grado“ und hat die Dateien in einer Stunde fertig."
+				}
+			},
+			{
+				"id": "b1-match-texts-0008-2",
+				"stem": "Necesitas un portátil para tus estudios. Tienes poco dinero, pero quieres que tenga garantía.",
+				"answer": 0,
+				"explanation": {
+					"en": "The shop sells cheaper second-hand computers \"con un año de garantía\".",
+					"de": "Das Geschäft verkauft günstigere gebrauchte Computer „con un año de garantía“."
+				}
+			},
+			{
+				"id": "b1-match-texts-0008-3",
+				"stem": "Tu reloj se ha parado; crees que solo le falta una pila y quieres llevarlo un lunes al mediodía.",
+				"answer": 1,
+				"explanation": {
+					"en": "The watch shop changes batteries in five minutes without an appointment and is open on Mondays from 10:00 to 14:00.",
+					"de": "Der Uhrmacher wechselt Batterien in fünf Minuten ohne Termin und hat montags von 10:00 bis 14:00 geöffnet."
+				}
+			},
+			{
+				"id": "b1-match-texts-0008-4",
+				"stem": "Quieres producir menos basura de plástico cuando haces la compra.",
+				"answer": 3,
+				"explanation": {
+					"en": "La Despensa sells food \"sin envases de plástico\", and you bring your own jars and bags.",
+					"de": "La Despensa verkauft Lebensmittel „sin envases de plástico“, und man bringt eigene Gläser und Tüten mit."
+				}
+			},
+			{
+				"id": "b1-match-texts-0008-5",
+				"stem": "Este fin de semana vas a hacer una ruta de dos días por la sierra, pero no quieres comprar el equipo.",
+				"answer": 4,
+				"explanation": {
+					"en": "The mountain shop rents out backpacks and tents \"por días\" and is open at weekends.",
+					"de": "Der Bergsportladen verleiht Rucksäcke und Zelte „por días“ und hat am Wochenende geöffnet."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-match-texts-0009",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Socorristas para la piscina municipal\nDel 15 de junio al 15 de septiembre, con turnos de mañana o de tarde. Es obligatorio tener el título de socorrista. Buen sueldo y entrada gratis a la piscina para toda tu familia.",
+			"Azafatos y azafatas para un congreso médico\nDel jueves 22 al sábado 24 de octubre, en el Palacio de Congresos. Hay que recibir a los participantes y darles información. Se pide un nivel alto de inglés y ropa formal. 90 euros al día.",
+			"Clases particulares de matemáticas\nBuscamos a un estudiante de Matemáticas o de Ingeniería para ayudar a nuestro hijo, que está en 4.º de ESO. Dos tardes por semana, en nuestra casa del Zaidín. 15 euros la hora. Llamar a Mónica.",
+			"Ayudante de laboratorio\nEl departamento de Biología busca a un estudiante de los últimos cursos para preparar materiales y ordenar el laboratorio, diez horas a la semana por la mañana. Solo para alumnos de la Universidad de Granada.",
+			"Traducción de una página web\nUna pequeña empresa de aceite de oliva busca a alguien que traduzca su web del español al alemán. Trabajo desde casa, sin horario fijo; tienes un mes para terminarlo. Se paga por página. Escribir a Yolanda.",
+			"Monitores de comedor escolar\nEl colegio Sierra Elvira busca estudiantes para cuidar a los niños durante la comida, de lunes a viernes de 13:30 a 15:30. Se valora la experiencia con niños. Contrato para todo el curso.",
+			"Guía para visitas en inglés\nAgencia de turismo busca estudiantes para enseñar el Albaicín a grupos de extranjeros los fines de semana. Nosotros te formamos sobre la historia del barrio. Se paga por visita, más las propinas."
+		],
+		"questions": [
+			{
+				"id": "b1-match-texts-0009-1",
+				"stem": "Estudias Matemáticas y te gustaría ayudar a un chico de instituto con una asignatura que le cuesta.",
+				"answer": 2,
+				"explanation": {
+					"en": "The family is looking for a maths or engineering student to help their son in \"4.º de ESO\", a secondary-school year.",
+					"de": "Die Familie sucht einen Mathematik- oder Ingenieurstudenten, der ihrem Sohn in der „4.º de ESO“, einer Klasse der Sekundarschule, hilft."
+				}
+			},
+			{
+				"id": "b1-match-texts-0009-2",
+				"stem": "Tu madre es de Múnich y hablas su idioma perfectamente. Buscas un trabajo que puedas hacer cuando quieras.",
+				"answer": 4,
+				"explanation": {
+					"en": "The olive-oil company needs a translation \"del español al alemán\", working from home \"sin horario fijo\".",
+					"de": "Die Olivenölfirma braucht eine Übersetzung „del español al alemán“, von zu Hause aus und „sin horario fijo“."
+				}
+			},
+			{
+				"id": "b1-match-texts-0009-3",
+				"stem": "Hablas muy bien inglés y quieres ganar bastante dinero en pocos días, porque a finales de octubre solo tienes libres tres días seguidos.",
+				"answer": 1,
+				"explanation": {
+					"en": "The congress job lasts three days, from 22 to 24 October, needs good English and pays \"90 euros al día\". The guide job is every weekend, not a few days.",
+					"de": "Der Kongressjob dauert drei Tage, vom 22. bis 24. Oktober, verlangt gutes Englisch und zahlt „90 euros al día“. Der Job als Führer ist jedes Wochenende, nicht nur ein paar Tage."
+				}
+			},
+			{
+				"id": "b1-match-texts-0009-4",
+				"stem": "Te encanta la historia de tu ciudad y hablas inglés, pero entre semana estudias todo el día.",
+				"answer": 6,
+				"explanation": {
+					"en": "The guide job is at weekends (\"los fines de semana\") and you show foreign groups the history of the Albaicín.",
+					"de": "Der Job als Stadtführer ist „los fines de semana“, und man zeigt ausländischen Gruppen die Geschichte des Albaicín."
+				}
+			},
+			{
+				"id": "b1-match-texts-0009-5",
+				"stem": "Tienes clase por la mañana y por la tarde, pero a mediodía estás libre. Te gusta estar con niños.",
+				"answer": 5,
+				"explanation": {
+					"en": "The school canteen job is at lunchtime, \"de 13:30 a 15:30\", and is about looking after children. The laboratory job is in the morning.",
+					"de": "Der Job in der Schulkantine ist mittags, „de 13:30 a 15:30“, und man passt auf Kinder auf. Der Laborjob ist vormittags."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-match-texts-0010",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Charla: ahorra en la factura de la luz\nJueves 12 de noviembre, a las 19:00, en el centro cívico de Deusto. Una experta explica cómo gastar menos energía en casa. Gratis. Al final regalamos bombillas que consumen poco.",
+			"Gincana por el Casco Viejo\nDomingo 15 de noviembre a las 10:30, salida desde la plaza Nueva. En equipos de cuatro, buscáis pistas por calles y plazas y descubrís la historia del barrio. Para jóvenes de 14 a 17 años. Gratis, con inscripción en la web.",
+			"Festival de cometas en la playa de Ereaga\nSábado 14 de noviembre, de 12:00 a 17:00. Concurso de cometas hechas en casa, con premios por edades. Taller para construir tu propia cometa por 3 euros. Si llueve, se pasa al sábado siguiente.",
+			"Maratón de lectura\nViernes 20 de noviembre, de 9:00 a 21:00, en la biblioteca de Bidebarrieta. Leemos en voz alta una novela entera, en castellano y en euskera. Apúntate para leer cinco minutos o ven solo a escuchar.",
+			"Exposición de coches antiguos\nDel viernes 13 al domingo 15 de noviembre, en el parque de Doña Casilda. Más de 80 coches de antes de 1980. Los niños pueden subir a algunos. Entrada: 4 euros; menores de 12 años, gratis.",
+			"Feria de empleo joven\nMartes 10 de noviembre, de 10:00 a 18:00, en el Palacio Euskalduna. Más de 50 empresas buscan trabajadores. Trae varias copias de tu currículum. Para personas de 18 a 30 años. Entrada libre.",
+			"Puertas abiertas en la bodega Ondarre\nSábado 7 de noviembre. Visita guiada a los viñedos y cata de txakoli. Autobús gratis desde Bilbao a las 11:00. Solo para mayores de 18 años. Hay pocas plazas: reserva en la web."
+		],
+		"questions": [
+			{
+				"id": "b1-match-texts-0010-1",
+				"stem": "Has terminado tus estudios, tienes 24 años y buscas tu primer trabajo.",
+				"answer": 5,
+				"explanation": {
+					"en": "At the job fair \"Más de 50 empresas buscan trabajadores\", and it is for people aged 18 to 30.",
+					"de": "Auf der Jobmesse „Más de 50 empresas buscan trabajadores“, und sie ist für Menschen von 18 bis 30 Jahren."
+				}
+			},
+			{
+				"id": "b1-match-texts-0010-2",
+				"stem": "Tienes quince años y un domingo por la mañana te gustaría conocer la parte antigua de la ciudad jugando en grupo.",
+				"answer": 1,
+				"explanation": {
+					"en": "The gincana on Sunday morning goes through the old town (\"descubrís la historia del barrio\") in teams and is \"para jóvenes de 14 a 17 años\"; the winery visit is only for over-18s.",
+					"de": "Die Gincana am Sonntagvormittag führt in Teams durch die Altstadt („descubrís la historia del barrio“) und ist „para jóvenes de 14 a 17 años“; der Weingutbesuch ist erst ab 18."
+				}
+			},
+			{
+				"id": "b1-match-texts-0010-3",
+				"stem": "Quieres pasar un día al aire libre con tus hijos y hacer algo con ellos con las manos.",
+				"answer": 2,
+				"explanation": {
+					"en": "At the kite festival on the beach there is a workshop \"para construir tu propia cometa\". At the car show children can sit in the cars, but they make nothing themselves.",
+					"de": "Beim Drachenfest am Strand gibt es eine Werkstatt, „para construir tu propia cometa“. Bei der Oldtimerschau dürfen Kinder in Autos sitzen, aber nichts selbst bauen."
+				}
+			},
+			{
+				"id": "b1-match-texts-0010-4",
+				"stem": "Te gustaría participar en una actividad en euskera, aunque solo tengas unos minutos.",
+				"answer": 3,
+				"explanation": {
+					"en": "At the reading marathon the novel is read \"en castellano y en euskera\", and you can sign up to read for five minutes.",
+					"de": "Beim Lesemarathon wird der Roman „en castellano y en euskera“ gelesen, und man kann sich für fünf Minuten zum Vorlesen anmelden."
+				}
+			},
+			{
+				"id": "b1-match-texts-0010-5",
+				"stem": "Este invierno pagas mucho de electricidad y quieres saber qué puedes cambiar en casa.",
+				"answer": 0,
+				"explanation": {
+					"en": "The talk explains \"cómo gastar menos energía en casa\" to save on the electricity bill.",
+					"de": "Der Vortrag erklärt, „cómo gastar menos energía en casa“, um bei der Stromrechnung zu sparen."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-match-texts-0011",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Campus de baloncesto en Semana Santa\nDel lunes 30 de marzo al viernes 3 de abril, de 9:00 a 14:00, para niños y niñas de 7 a 14 años. Con entrenadores del club Araba. Incluye camiseta y almuerzo. 85 euros.",
+			"Taller de teatro infantil\nLos viernes de 17:30 a 19:00, para niños de 6 a 10 años. Juegos de voz y de movimiento para perder la vergüenza. En junio hacemos una función para las familias. 25 euros al mes.",
+			"Granja escuela Los Robles\nFines de semana para niños de 8 a 12 años, del sábado por la mañana al domingo por la tarde. Duermen en la granja, cuidan animales y hacen pan. 95 euros con todas las comidas.",
+			"Aula matinal del colegio Abendaño\nPara familias que entran pronto a trabajar: cuidamos a los niños desde las 7:30 y les damos el desayuno. A las 9:00 los llevamos a su clase. 40 euros al mes.",
+			"Espacio de familias con bebés\nPara madres, padres y bebés de 0 a 18 meses. Jugamos juntos, cantamos y hablamos de sueño, de comida y de otros temas con una educadora. Martes y jueves por la mañana. Gratis.",
+			"Niñeras para bodas y celebraciones\n¿Tenéis una boda o una cena larga? Llevamos a dos o tres monitoras que cuidan y entretienen a los niños en una sala aparte mientras los adultos celebran. Precio según el número de niños.",
+			"Cuidadora para niños enfermos\nSoy enfermera y cuido en tu casa a niños con fiebre o resfriado cuando no pueden ir al colegio y tú tienes que trabajar. Llámame la noche antes o a primera hora. Leire, 645 210 873."
+		],
+		"questions": [
+			{
+				"id": "b1-match-texts-0011-1",
+				"stem": "Tu hijo tiene un resfriado y mañana no puede ir al colegio, pero tú tienes una reunión importante en la oficina.",
+				"answer": 6,
+				"explanation": {
+					"en": "The nurse looks after children \"con fiebre o resfriado\" at home while the parents work.",
+					"de": "Die Krankenpflegerin betreut Kinder „con fiebre o resfriado“ zu Hause, während die Eltern arbeiten."
+				}
+			},
+			{
+				"id": "b1-match-texts-0011-2",
+				"stem": "Empiezas a trabajar a las 8:00 y tu hija no entra en clase hasta las 9:00.",
+				"answer": 3,
+				"explanation": {
+					"en": "The early-morning care looks after children \"desde las 7:30\" and takes them to class at 9:00.",
+					"de": "Die Frühbetreuung kümmert sich „desde las 7:30“ um die Kinder und bringt sie um 9:00 in die Klasse."
+				}
+			},
+			{
+				"id": "b1-match-texts-0011-3",
+				"stem": "Tu hijo de nueve años es muy tímido y quieres que gane confianza en una actividad semanal.",
+				"answer": 1,
+				"explanation": {
+					"en": "The children's theatre workshop is every Friday and helps \"perder la vergüenza\". The farm school is for weekends away, not about shyness.",
+					"de": "Der Theaterworkshop für Kinder ist jeden Freitag und hilft, „perder la vergüenza“. Die Bauernhofschule ist ein Wochenende auswärts und hat nichts mit Schüchternheit zu tun."
+				}
+			},
+			{
+				"id": "b1-match-texts-0011-4",
+				"stem": "Vas a casarte y muchos invitados vienen con sus hijos pequeños.",
+				"answer": 5,
+				"explanation": {
+					"en": "The childminders come to weddings (\"bodas\") and look after the children in a separate room.",
+					"de": "Die Kinderbetreuerinnen kommen zu Hochzeiten („bodas“) und betreuen die Kinder in einem eigenen Raum."
+				}
+			},
+			{
+				"id": "b1-match-texts-0011-5",
+				"stem": "Tienes un bebé de seis meses y te gustaría conocer a otros padres y pedir consejo.",
+				"answer": 4,
+				"explanation": {
+					"en": "The family space is for babies from 0 to 18 months with their parents, and you talk about sleep and food with an educator.",
+					"de": "Der Familientreff ist für Babys von 0 bis 18 Monaten mit ihren Eltern, und man spricht mit einer Erzieherin über Schlaf und Essen."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-match-texts-0012",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Antenas y televisión\nInstalamos antenas para ver bien todos los canales. También colgamos la tele en la pared y la conectamos a internet. Vamos a tu casa de lunes a viernes, de 9:00 a 19:00.",
+			"Afinador de pianos\nAfino y reparo pianos de pared y de cola. Un piano debe afinarse una o dos veces al año. Voy a tu casa, en Burgos capital y en los pueblos de la provincia. Pregunta por Matías.",
+			"Tejados Hermanos Saiz\n¿Entra agua en casa cuando llueve? Arreglamos tejados y limpiamos los tubos por donde baja el agua de lluvia. Solo trabajamos en la ciudad de Burgos. Más de 30 años de experiencia.",
+			"Calderas Castilla\nRevisión y reparación de calderas de gas. ¿Te has quedado sin agua caliente o sin calefacción? Un técnico va a tu casa en menos de 24 horas, también sábados y domingos. 50 euros la visita.",
+			"Cristalería Ramos\nCambiamos cristales rotos de ventanas, puertas y mesas, y ponemos espejos a medida. Servicio urgente el mismo día si se rompe un cristal que da a la calle. De lunes a sábado.",
+			"Tapicería Arlanzón\nCambiamos la tela de sillas y sillones, con más de 200 telas para elegir. Recogemos el mueble en tu casa y te lo devolvemos en unas dos semanas. Presupuesto gratis.",
+			"Restauración de muebles antiguos\nLimpiamos, arreglamos y barnizamos muebles de madera viejos para que parezcan nuevos. Trabajamos en nuestro taller, así que tienes que traernos el mueble. Pregunta sin compromiso."
+		],
+		"questions": [
+			{
+				"id": "b1-match-texts-0012-1",
+				"stem": "Tienes un sillón viejo muy cómodo con la tela rota, pero no tienes coche para llevarlo a ningún sitio.",
+				"answer": 5,
+				"explanation": {
+					"en": "The upholsterer changes the fabric of armchairs and \"Recogemos el mueble en tu casa\". The furniture restorer only works if you bring the piece yourself.",
+					"de": "Der Polsterer erneuert den Stoff von Sesseln, und „Recogemos el mueble en tu casa“. Beim Möbelrestaurator muss man das Möbelstück selbst bringen."
+				}
+			},
+			{
+				"id": "b1-match-texts-0012-2",
+				"stem": "Es domingo y en tu casa no sale agua caliente.",
+				"answer": 3,
+				"explanation": {
+					"en": "The boiler service helps when you are \"sin agua caliente\" and also comes on \"sábados y domingos\".",
+					"de": "Der Heizungsdienst hilft, wenn man „sin agua caliente“ ist, und kommt auch „sábados y domingos“."
+				}
+			},
+			{
+				"id": "b1-match-texts-0012-3",
+				"stem": "Tu hija ha roto con una pelota el cristal de la ventana que da a la calle.",
+				"answer": 4,
+				"explanation": {
+					"en": "The glazier replaces broken windows and has an urgent same-day service for glass \"que da a la calle\".",
+					"de": "Die Glaserei ersetzt kaputte Fensterscheiben und hat einen Notdienst am selben Tag für Glas, „que da a la calle“."
+				}
+			},
+			{
+				"id": "b1-match-texts-0012-4",
+				"stem": "Vives en un pueblo cerca de Burgos y tu piano suena mal desde hace meses.",
+				"answer": 1,
+				"explanation": {
+					"en": "The piano tuner also visits \"los pueblos de la provincia\", not only the city.",
+					"de": "Der Klavierstimmer kommt auch in „los pueblos de la provincia“, nicht nur in die Stadt."
+				}
+			},
+			{
+				"id": "b1-match-texts-0012-5",
+				"stem": "Te has comprado una tele nueva y quieres colgarla en la pared un martes por la mañana.",
+				"answer": 0,
+				"explanation": {
+					"en": "The TV service hangs the TV on the wall (\"colgamos la tele en la pared\") and comes from Monday to Friday.",
+					"de": "Der Fernsehdienst hängt den Fernseher an die Wand („colgamos la tele en la pared“) und kommt von Montag bis Freitag."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-match-texts-0013",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Feria del Queso Artesano\nSábado 3 y domingo 4 de octubre, en la Rambla Nova de Tarragona. Más de 40 queserías de toda España. Puedes probar gratis antes de comprar. El sábado a las 12:00, taller para aprender a hacer queso fresco (10 euros).",
+			"Rastro de herramientas y bricolaje\nEl primer domingo de cada mes, en el centro cívico de Sant Pere i Sant Pau. Compra y vende herramientas, pintura y material de bricolaje usados. Si quieres vender tus cosas, alquila una mesa por 5 euros.",
+			"Mercado medieval\nDel viernes 9 al lunes 12 de octubre, en la Part Alta. Puestos de artesanía, música, comida y vendedores vestidos como hace siglos. Espectáculos con caballos todas las tardes a las 18:00. Entrada libre.",
+			"Feria de cerámica\nDomingo 18 de octubre, en la plaza de la Font. Platos, tazas y jarrones hechos a mano por artesanos de Cataluña y Valencia. En el taller infantil, los niños pueden hacer su propia taza.",
+			"Feria de sellos y monedas\nSábado 24 de octubre, de 9:00 a 14:00, en el Palau de Congressos. Coleccionistas de toda Europa compran, venden y cambian. Nuestros expertos te dicen gratis cuánto vale tu colección.",
+			"Mercado de bicicletas de segunda mano\nSábado 17 de octubre, en el aparcamiento del estadio. Trae tu bici vieja para venderla o compra una que ya han revisado nuestros mecánicos. Solo se puede pagar en efectivo.",
+			"Mercado de setas y productos de otoño\nDomingo 25 de octubre, en Valls. Setas, castañas, miel y embutidos de la comarca. Por la mañana, excursión con guía para aprender a reconocer setas: 15 euros con comida."
+		],
+		"questions": [
+			{
+				"id": "b1-match-texts-0013-1",
+				"stem": "Tu abuelo te ha dejado una caja con monedas antiguas y quieres saber cuánto valen.",
+				"answer": 4,
+				"explanation": {
+					"en": "At the stamp and coin fair experts tell you for free \"cuánto vale tu colección\".",
+					"de": "Auf der Briefmarken- und Münzmesse sagen Experten kostenlos, „cuánto vale tu colección“."
+				}
+			},
+			{
+				"id": "b1-match-texts-0013-2",
+				"stem": "Te gustaría aprender a preparar tú mismo un producto hecho con leche.",
+				"answer": 0,
+				"explanation": {
+					"en": "The cheese fair has a workshop \"para aprender a hacer queso fresco\" on Saturday.",
+					"de": "Die Käsemesse bietet am Samstag einen Workshop, „para aprender a hacer queso fresco“."
+				}
+			},
+			{
+				"id": "b1-match-texts-0013-3",
+				"stem": "Te mudas a un piso pequeño y quieres vender tú mismo tus herramientas viejas un domingo.",
+				"answer": 1,
+				"explanation": {
+					"en": "At the DIY flea market on the first Sunday of the month you can sell used tools yourself: \"alquila una mesa por 5 euros\". The bike market is on a Saturday and only for bikes.",
+					"de": "Auf dem Heimwerker-Flohmarkt am ersten Sonntag im Monat kann man gebrauchtes Werkzeug selbst verkaufen: „alquila una mesa por 5 euros“. Der Fahrradmarkt ist an einem Samstag und nur für Fahrräder."
+				}
+			},
+			{
+				"id": "b1-match-texts-0013-4",
+				"stem": "Quieres comprar una bicicleta usada pero en buen estado, y llevas el dinero en efectivo.",
+				"answer": 5,
+				"explanation": {
+					"en": "The second-hand bike market sells bikes checked by mechanics and only takes cash (\"en efectivo\").",
+					"de": "Der Gebrauchtfahrradmarkt verkauft von Mechanikern geprüfte Räder und nimmt nur Bargeld („en efectivo“)."
+				}
+			},
+			{
+				"id": "b1-match-texts-0013-5",
+				"stem": "Tus hijos quieren ver un espectáculo con caballos el lunes festivo de octubre.",
+				"answer": 2,
+				"explanation": {
+					"en": "The medieval market lasts until Monday 12 October and has shows with horses \"todas las tardes\".",
+					"de": "Der Mittelaltermarkt dauert bis Montag, den 12. Oktober, und hat „todas las tardes“ Vorführungen mit Pferden."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-match-texts-0014",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Museo del Agua, Alcalá de Henares\nDescubre de dónde viene el agua del grifo y cómo se limpia. Muchos juegos para tocar y experimentar, perfectos para niños de 4 a 12 años. Fines de semana de 10:00 a 14:00. Gratis.",
+			"Museo del Automóvil, Salamanca\nMás de 100 coches históricos, desde el primer coche que llegó a España. Los sábados por la tarde, taller de mecánica para adolescentes. Abierto de martes a domingo. Aparcamiento gratis.",
+			"Museo de la Radio, Madrid\nAparatos de radio desde 1920 hasta hoy. En nuestro estudio puedes grabar tu propio programa de cinco minutos y llevártelo en un archivo. Abierto todos los días de 10:00 a 20:00.",
+			"Museo del Vidrio, La Granja de San Ildefonso\nCómo se trabajaba el vidrio hace 300 años. Cada día, a las 12:00 y a las 17:00, un artesano hace una pieza delante del público. De martes a domingo. Entrada: 6 euros.",
+			"Casa-museo de Antonio Machado, Segovia\nLa pensión donde vivió el poeta, con sus muebles y sus libros. Solo visitas guiadas, en grupos de diez personas, cada media hora. Gratis los miércoles. Cerrado los lunes.",
+			"Ciudad romana de Segóbriga, Cuenca\nRestos de una ciudad romana con teatro y anfiteatro, al aire libre. Lleva calzado cómodo y agua, porque no hay sombra. Visitas nocturnas con linternas los sábados de julio y agosto.",
+			"Museo del Traje, Madrid\nRopa española desde el siglo XVIII hasta los diseñadores de hoy. Exposición temporal sobre vestidos de novia. Abierto de martes a sábado y los domingos por la mañana. Gratis para estudiantes."
+		],
+		"questions": [
+			{
+				"id": "b1-match-texts-0014-1",
+				"stem": "Te gustaría ver a un artesano trabajar en directo, delante de ti.",
+				"answer": 3,
+				"explanation": {
+					"en": "At the Glass Museum \"un artesano hace una pieza delante del público\" twice a day.",
+					"de": "Im Glasmuseum „un artesano hace una pieza delante del público“, zweimal am Tag."
+				}
+			},
+			{
+				"id": "b1-match-texts-0014-2",
+				"stem": "Te encanta hablar y quieres grabar tu voz como en un programa de radio. Solo puedes ir un lunes.",
+				"answer": 2,
+				"explanation": {
+					"en": "In the Radio Museum you can record your own programme, and it is open every day (\"todos los días\"), so also on Mondays.",
+					"de": "Im Radiomuseum kann man eine eigene Sendung aufnehmen, und es hat „todos los días“ geöffnet, also auch montags."
+				}
+			},
+			{
+				"id": "b1-match-texts-0014-3",
+				"stem": "Buscas un plan gratis para un sábado por la mañana con tu hijo de seis años, al que le encanta tocarlo todo.",
+				"answer": 0,
+				"explanation": {
+					"en": "The Water Museum has hands-on games for children aged 4 to 12, opens at weekends in the morning and is free.",
+					"de": "Das Wassermuseum hat Mitmachspiele für Kinder von 4 bis 12 Jahren, ist am Wochenende vormittags geöffnet und kostenlos."
+				}
+			},
+			{
+				"id": "b1-match-texts-0014-4",
+				"stem": "Estás preparando tu boda y buscas ideas para tu vestido.",
+				"answer": 6,
+				"explanation": {
+					"en": "The Costume Museum has a temporary exhibition \"sobre vestidos de novia\".",
+					"de": "Das Trachtenmuseum hat eine Sonderausstellung „sobre vestidos de novia“."
+				}
+			},
+			{
+				"id": "b1-match-texts-0014-5",
+				"stem": "Te interesa la historia antigua y quieres hacer una visita especial una noche de verano.",
+				"answer": 5,
+				"explanation": {
+					"en": "Segóbriga is a Roman city and offers \"visitas nocturnas\" on Saturdays in July and August.",
+					"de": "Segóbriga ist eine römische Stadt und bietet samstags im Juli und August „visitas nocturnas“ an."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-match-texts-0015",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Casa rural Borda Chuana, Hecho\nCasa entera para seis personas, con chimenea y jardín. Mínimo tres noches. Está a 4 km del pueblo por un camino de tierra, así que hace falta coche. 210 euros la noche.",
+			"Hotel Familiar Valle de Benasque\nHabitaciones para cuatro personas, piscina cubierta y club infantil para niños de 4 a 12 años por las tardes. Pensión completa: 70 euros por adulto; los niños pagan la mitad.",
+			"Hotel Monte Perdido, Torla\nA la entrada del parque nacional de Ordesa, con vistas a la montaña. Si nos lo pides la noche anterior, te preparamos bocadillos para tu excursión. Habitación doble con desayuno: 95 euros.",
+			"Hostal El Puente, Aínsa\nEn el casco antiguo, junto al castillo. Habitaciones sencillas y sin ascensor. Se admiten perros pequeños por 10 euros la noche. Habitación doble: 60 euros.",
+			"Hotel Sallent Accesible\nTodo el hotel está adaptado para personas en silla de ruedas: habitaciones, baños y restaurante. Organizamos paseos adaptados por el valle de Tena. Habitación doble con desayuno: 90 euros.",
+			"Hotel Balneario Panticosa\nPiscinas de agua termal, masajes y sauna. Solo para adultos: no se admiten menores de 16 años. Fines de semana románticos con cena incluida, desde 180 euros por pareja.",
+			"Albergue Pirineo Activo, Jaca\nHabitaciones de cuatro a ocho camas y cocina compartida. Ideal para grupos de amigos o de estudiantes. Guardamos bicis y esquís en un local cerrado con llave. 22 euros por persona y noche."
+		],
+		"questions": [
+			{
+				"id": "b1-match-texts-0015-1",
+				"stem": "Vais de vacaciones con vuestros hijos de seis y nueve años y os gustaría tener algunas tardes libres para vosotros.",
+				"answer": 1,
+				"explanation": {
+					"en": "The family hotel has a \"club infantil para niños de 4 a 12 años por las tardes\", so the parents have free afternoons.",
+					"de": "Das Familienhotel hat einen „club infantil para niños de 4 a 12 años por las tardes“, also haben die Eltern nachmittags frei."
+				}
+			},
+			{
+				"id": "b1-match-texts-0015-2",
+				"stem": "Quieres celebrar tu aniversario con tu pareja en un lugar tranquilo, sin niños alrededor.",
+				"answer": 5,
+				"explanation": {
+					"en": "The spa hotel is \"Solo para adultos\" and offers romantic weekends for couples.",
+					"de": "Das Kurhotel ist „Solo para adultos“ und bietet romantische Wochenenden für Paare an."
+				}
+			},
+			{
+				"id": "b1-match-texts-0015-3",
+				"stem": "Viajas con tu perro, que es pequeño, y no quieres gastar mucho.",
+				"answer": 3,
+				"explanation": {
+					"en": "The hostal accepts \"perros pequeños\" and is the cheapest double room, at 60 euros.",
+					"de": "Das Hostal nimmt „perros pequeños“ auf und hat mit 60 Euro das günstigste Doppelzimmer."
+				}
+			},
+			{
+				"id": "b1-match-texts-0015-4",
+				"stem": "Sois seis amigos ciclistas, vais a dormir allí solo una noche y necesitáis un sitio seguro para las bicis.",
+				"answer": 6,
+				"explanation": {
+					"en": "The hostel keeps bikes \"en un local cerrado con llave\" and takes groups. The country house is for six people, but you must stay at least three nights.",
+					"de": "Die Herberge bewahrt Fahrräder „en un local cerrado con llave“ auf und nimmt Gruppen. Das Landhaus ist für sechs Personen, aber man muss mindestens drei Nächte bleiben."
+				}
+			},
+			{
+				"id": "b1-match-texts-0015-5",
+				"stem": "Tu hermano va en silla de ruedas y queréis pasar unos días en la montaña.",
+				"answer": 4,
+				"explanation": {
+					"en": "The hotel in Sallent is fully adapted \"para personas en silla de ruedas\" and organises adapted walks.",
+					"de": "Das Hotel in Sallent ist ganz „para personas en silla de ruedas“ eingerichtet und organisiert angepasste Spaziergänge."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-match-texts-0016",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Plantamos árboles en la sierra de Tramuntana\nDomingo 15 de noviembre, de 9:00 a 14:00. Ayúdanos a plantar 500 pinos y encinas en una zona que necesita más bosque. Ponemos las herramientas y el transporte desde Palma. Trae guantes y comida.",
+			"Intérpretes voluntarios\nUna asociación que ayuda a familias recién llegadas busca personas que hablen árabe, rumano o chino para acompañarlas al médico o al colegio. Horario flexible, según tus días libres.",
+			"Web para el refugio de animales\nEl refugio Can Peludo busca a alguien que actualice su página web y sus redes sociales con fotos de los perros que buscan casa. Sábados por la mañana, en el refugio. Solo hace falta saber usar el ordenador.",
+			"Guías voluntarios en el Museo de Mallorca\nBuscamos personas que hablen inglés o alemán para informar a los turistas los domingos por la mañana. Te explicamos antes la historia de la isla. Entrada gratis a todas las exposiciones.",
+			"Lectura con niños\nLa biblioteca de Son Gotleu busca voluntarios que lean cuentos con niños de 6 a 9 años que están aprendiendo a leer. Martes y jueves de 17:00 a 18:00. Te pedimos que vengas durante todo el curso.",
+			"Banco de libros de texto\nEn agosto recogemos libros escolares usados, los revisamos y los preparamos para familias que no pueden comprarlos. Trabajamos por las mañanas en el instituto Ramon Llull. Puedes venir solo una semana.",
+			"Compañía en el hospital\nBuscamos voluntarios para acompañar a pacientes mayores que están solos en el hospital Son Espases: charlar, leerles el periódico, dar un paseo por el jardín. Dos horas por semana, por la tarde."
+		],
+		"questions": [
+			{
+				"id": "b1-match-texts-0016-1",
+				"stem": "Te gusta la naturaleza y quieres hacer algo útil al aire libre un domingo con tus amigos.",
+				"answer": 0,
+				"explanation": {
+					"en": "The tree-planting day is on Sunday 15 November in the mountains. The museum also needs help on Sundays, but indoors.",
+					"de": "Die Pflanzaktion ist am Sonntag, dem 15. November, in den Bergen. Das Museum sucht auch sonntags Hilfe, aber drinnen."
+				}
+			},
+			{
+				"id": "b1-match-texts-0016-2",
+				"stem": "Hablas rumano y te gustaría ayudar a personas de tu país cuando tienes tiempo.",
+				"answer": 1,
+				"explanation": {
+					"en": "The interpreters' group needs people who speak \"árabe, rumano o chino\", with flexible hours.",
+					"de": "Die Dolmetschergruppe sucht Menschen, die „árabe, rumano o chino“ sprechen, mit flexiblen Zeiten."
+				}
+			},
+			{
+				"id": "b1-match-texts-0016-3",
+				"stem": "Eres maestra jubilada y quieres ayudar a niños pequeños a leer por las tardes durante todo el año.",
+				"answer": 4,
+				"explanation": {
+					"en": "The library needs volunteers to read with children \"que están aprendiendo a leer\" in the afternoon for the whole school year.",
+					"de": "Die Bibliothek sucht Freiwillige, die nachmittags das ganze Schuljahr mit Kindern lesen, „que están aprendiendo a leer“."
+				}
+			},
+			{
+				"id": "b1-match-texts-0016-4",
+				"stem": "Solo tienes libre la primera semana de agosto y quieres ayudar a familias con poco dinero.",
+				"answer": 5,
+				"explanation": {
+					"en": "The textbook bank works in August for families who cannot buy books, and \"Puedes venir solo una semana\".",
+					"de": "Die Schulbuchbank arbeitet im August für Familien, die keine Bücher kaufen können, und „Puedes venir solo una semana“."
+				}
+			},
+			{
+				"id": "b1-match-texts-0016-5",
+				"stem": "Se te dan muy bien las tecnologías y solo tienes libres los sábados.",
+				"answer": 2,
+				"explanation": {
+					"en": "The animal shelter needs someone for its website and social media \"Sábados por la mañana\", and only computer skills are needed.",
+					"de": "Das Tierheim sucht jemanden für Website und soziale Netzwerke, „Sábados por la mañana“, und man braucht nur Computerkenntnisse."
+				}
+			}
+		]
+	}
+]

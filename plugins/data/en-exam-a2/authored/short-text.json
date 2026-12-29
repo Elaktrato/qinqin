@@ -1,0 +1,1634 @@
+[
+	{
+		"id": "a2-short-text-0001",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hi Niamh,\nI think I left my green umbrella at your flat on Saturday. Is it by the door in the hall? I can come and get it on Wednesday after work, at about half past six. If you're out, you can give it to Declan at the gym on Thursday morning.\nThanks! Orla"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0001-1",
+				"stem": "When does Orla want to come to Niamh's flat?",
+				"choices": [
+					"On Saturday evening",
+					"On Wednesday evening",
+					"On Thursday morning"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Orla writes: “I can come and get it on Wednesday after work, at about half past six.” Saturday is when she left the umbrella there.",
+					"de": "Orla schreibt: „I can come and get it on Wednesday after work, at about half past six.“ Am Samstag hat sie den Regenschirm dort vergessen.",
+					"hr": "Orla piše: „I can come and get it on Wednesday after work, at about half past six.“ U subotu je ondje ostavila kišobran."
+				}
+			},
+			{
+				"id": "a2-short-text-0001-2",
+				"stem": "If Niamh is out on Wednesday, she can …",
+				"choices": [
+					"leave the umbrella by the door.",
+					"take the umbrella to Orla's flat.",
+					"give the umbrella to Declan."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The text says: “If you're out, you can give it to Declan at the gym on Thursday morning.”",
+					"de": "Im Text steht: „If you're out, you can give it to Declan at the gym on Thursday morning.“",
+					"hr": "U tekstu piše: „If you're out, you can give it to Declan at the gym on Thursday morning.“"
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0002",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "To: All staff, third floor\nSubject: Coffee machine\n\nHi all,\nThe coffee machine in our kitchen isn't working. Please use the small one on the second floor until Thursday. Someone is coming to repair ours on Thursday afternoon. If you need coffee for more than ten people, for example for a meeting, please ask Carys in reception. She can order it from the café downstairs.\nThanks,\nRhodri"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0002-1",
+				"stem": "Where is the coffee machine that isn't working?",
+				"choices": [
+					"In the third-floor kitchen",
+					"On the second floor",
+					"In the café downstairs"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Rhodri writes to the third floor: “The coffee machine in our kitchen isn't working.” The small one on the second floor works.",
+					"de": "Rhodri schreibt an den dritten Stock: „The coffee machine in our kitchen isn't working.“ Die kleine Maschine im zweiten Stock funktioniert.",
+					"hr": "Rhodri piše trećem katu: „The coffee machine in our kitchen isn't working.“ Mali aparat na drugom katu radi."
+				}
+			},
+			{
+				"id": "a2-short-text-0002-2",
+				"stem": "What should you do if you need coffee for 15 people?",
+				"choices": [
+					"Use the machine on the second floor",
+					"Ask Carys in reception",
+					"Wait until Thursday afternoon"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "For more than ten people: “please ask Carys in reception. She can order it from the café downstairs.”",
+					"de": "Für mehr als zehn Personen gilt: „please ask Carys in reception. She can order it from the café downstairs.“",
+					"hr": "Za više od deset osoba: „please ask Carys in reception. She can order it from the café downstairs.“"
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0003",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Kwame,\nGrandma is coming for lunch on Sunday, so please don't eat the chocolate cake on the top shelf. It's for her! You can have the apple pie, but leave some for Dad. I've gone to the swimming pool with Efua and we'll be back at about four. Your football shirt is clean – it's on your bed.\nMum"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0003-1",
+				"stem": "What can Kwame eat?",
+				"choices": [
+					"The chocolate cake",
+					"All of the apple pie",
+					"Some of the apple pie"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Mum writes: “You can have the apple pie, but leave some for Dad.” The chocolate cake is for Grandma.",
+					"de": "Die Mutter schreibt: „You can have the apple pie, but leave some for Dad.“ Der Schokoladenkuchen ist für die Oma.",
+					"hr": "Mama piše: „You can have the apple pie, but leave some for Dad.“ Čokoladna torta je za baku."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0004",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Brightsmile Dental Surgery\n\nBuilding work: 2–27 March\nPlease do not use this door. Our entrance is round the corner in Mill Lane, next to the flower shop.\nThe waiting room is upstairs and there is no lift. If you can't use the stairs, please phone us before your visit on 01632 960418."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0004-1",
+				"stem": "From 2 to 27 March, patients must go in …",
+				"choices": [
+					"through this door.",
+					"through a door in Mill Lane.",
+					"through the flower shop."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The sign says: “Please do not use this door. Our entrance is round the corner in Mill Lane”. The flower shop is only next to it.",
+					"de": "Auf dem Schild steht: „Please do not use this door. Our entrance is round the corner in Mill Lane“. Der Blumenladen ist nur daneben.",
+					"hr": "Na natpisu piše: „Please do not use this door. Our entrance is round the corner in Mill Lane“. Cvjećarnica je samo pokraj ulaza."
+				}
+			},
+			{
+				"id": "a2-short-text-0004-2",
+				"stem": "What should people do if they can't use the stairs?",
+				"choices": [
+					"Use the lift on the left",
+					"Phone before they come",
+					"Wait downstairs"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“If you can't use the stairs, please phone us before your visit”. There is no lift.",
+					"de": "„If you can't use the stairs, please phone us before your visit“. Es gibt keinen Aufzug.",
+					"hr": "„If you can't use the stairs, please phone us before your visit“. Dizala nema."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0005",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hollins Garden Centre – Easter opening times\n\nFriday 3 April: 10 a.m. – 4 p.m.\nSaturday 4 April: 9 a.m. – 6 p.m.\nSunday 5 April: closed\nMonday 6 April: 10 a.m. – 4 p.m.\n\nOur café closes one hour before the shop. Free coffee for everyone who buys a plant on Easter Monday!"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0005-1",
+				"stem": "When does the café close on Saturday 4 April?",
+				"choices": [
+					"At 6 p.m.",
+					"At 4 p.m.",
+					"At 5 p.m."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The shop is open until 6 p.m. on Saturday, and “Our café closes one hour before the shop”, so at 5 p.m.",
+					"de": "Am Samstag ist der Laden bis 18 Uhr offen, und „Our café closes one hour before the shop“, also um 17 Uhr.",
+					"hr": "U subotu je trgovina otvorena do 18 sati, a „Our café closes one hour before the shop“, dakle u 17 sati."
+				}
+			},
+			{
+				"id": "a2-short-text-0005-2",
+				"stem": "You can get a free coffee …",
+				"choices": [
+					"on Saturday if you buy a plant.",
+					"on Monday if you buy a plant.",
+					"on Friday before 4 p.m."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The text says: “Free coffee for everyone who buys a plant on Easter Monday!”",
+					"de": "Im Text steht: „Free coffee for everyone who buys a plant on Easter Monday!“",
+					"hr": "U tekstu piše: „Free coffee for everyone who buys a plant on Easter Monday!“"
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0006",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hello, this is Priti from Clearview Opticians on Bridge Street. This message is for Mr Lewandowski. Your new glasses are ready. You can collect them any day except Sunday, between 9 and 5.30. Please bring the paper from your eye test with you, because we need to check something. You've already paid, so there's nothing more to pay. Thank you!"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0006-1",
+				"stem": "What must Mr Lewandowski take to the optician's?",
+				"choices": [
+					"The paper from his eye test",
+					"Money for the new glasses",
+					"Nothing at all"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Priti says: “Please bring the paper from your eye test with you”. He doesn't need money because “You've already paid”.",
+					"de": "Priti sagt: „Please bring the paper from your eye test with you“. Geld braucht er nicht, denn „You've already paid“.",
+					"hr": "Priti kaže: „Please bring the paper from your eye test with you“. Novac mu ne treba jer „You've already paid“."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0007",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "FOR SALE\nDishwasher, silver, four years old. It works very well, but our new kitchen already has one. £65, or £50 if you can collect it before Friday 15 May. It's heavy, so please bring a friend to help. We live on the ground floor, so there are no stairs.\nCall Grace on 07700 900321 after 6 p.m."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0007-1",
+				"stem": "How can you pay only £50?",
+				"choices": [
+					"Collect the dishwasher before 15 May",
+					"Phone Grace after 6 p.m.",
+					"Come with another person"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The ad says: “£65, or £50 if you can collect it before Friday 15 May.” You should bring a friend because it's heavy, but that doesn't change the price.",
+					"de": "In der Anzeige steht: „£65, or £50 if you can collect it before Friday 15 May.“ Einen Freund soll man mitbringen, weil sie schwer ist, aber das ändert den Preis nicht.",
+					"hr": "U oglasu piše: „£65, or £50 if you can collect it before Friday 15 May.“ Prijatelja treba povesti jer je težak, ali to ne mijenja cijenu."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0008",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Kirkby Library: Reminder\n\nDear Ms Adeyemi,\nYour two books, 'Easy Italian Cooking' and 'Walks in the Lake District', must be back on Tuesday 9 June. You can borrow them for two more weeks online or by phone, but not if another reader is waiting for them. Someone is waiting for the cooking book."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0008-1",
+				"stem": "What can Ms Adeyemi do?",
+				"choices": [
+					"Keep the walking book for longer",
+					"Keep the cooking book for longer",
+					"Keep both books for two more weeks"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "She can borrow books for longer “but not if another reader is waiting for them. Someone is waiting for the cooking book.” So only the walking book.",
+					"de": "Sie kann Bücher länger ausleihen, „but not if another reader is waiting for them. Someone is waiting for the cooking book.“ Also nur das Wanderbuch.",
+					"hr": "Knjige može posuditi dulje, „but not if another reader is waiting for them. Someone is waiting for the cooking book.“ Dakle, samo knjigu o šetnjama."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0009",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hi Imran, sorry! My meeting is going to finish late, so I can't be at the cinema at 7. The film starts at 7.20 – can you buy the tickets and get some popcorn? I'll send you the money tonight. I'll come straight from the office and meet you inside, in our seats. Back row, please! Zainab"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0009-1",
+				"stem": "What does Zainab ask Imran to buy?",
+				"choices": [
+					"Only the tickets",
+					"Tickets and popcorn",
+					"Popcorn and drinks"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Zainab asks: “can you buy the tickets and get some popcorn?” She doesn't mention drinks.",
+					"de": "Zainab fragt: „can you buy the tickets and get some popcorn?“ Von Getränken schreibt sie nichts.",
+					"hr": "Zainab pita: „can you buy the tickets and get some popcorn?“ O pićima ne piše ništa."
+				}
+			},
+			{
+				"id": "a2-short-text-0009-2",
+				"stem": "Where will Zainab meet Imran?",
+				"choices": [
+					"Outside the cinema at 7",
+					"In their seats in the cinema",
+					"At her office"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "She writes: “I'll come straight from the office and meet you inside, in our seats.”",
+					"de": "Sie schreibt: „I'll come straight from the office and meet you inside, in our seats.“",
+					"hr": "Ona piše: „I'll come straight from the office and meet you inside, in our seats.“"
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0010",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Dear colleagues,\nThere is a fire alarm test on Wednesday 21 January at 10.30 a.m. The alarm will ring for about two minutes. You don't need to leave the building. But on Friday 23 January at 2 p.m. we're practising: when the alarm rings, everyone must go out to the car park at the back.\nThanks,\nFiona Mackay, Office Manager"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0010-1",
+				"stem": "What must everyone do on Friday 23 January?",
+				"choices": [
+					"Stay inside for two minutes",
+					"Meet in the office at 10.30",
+					"Go out to the car park"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "On Friday “when the alarm rings, everyone must go out to the car park at the back.” On Wednesday people can stay inside.",
+					"de": "Am Freitag gilt: „when the alarm rings, everyone must go out to the car park at the back.“ Am Mittwoch kann man drinnen bleiben.",
+					"hr": "U petak: „when the alarm rings, everyone must go out to the car park at the back.“ U srijedu se može ostati unutra."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0011",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Dear parents of Year 4,\nSwimming lessons start on Tuesday 15 September and finish before Christmas. The bus leaves school at 1.15 p.m. Please give your child a swimming costume, a towel and a swimming cap in a bag with their name on it. They don't need any money. Children with long hair must tie it back.\nMrs Chaudhry"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0011-1",
+				"stem": "What must the children bring?",
+				"choices": [
+					"Money for the bus",
+					"Swimming things in a named bag",
+					"A towel and some money"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Mrs Chaudhry asks for “a swimming costume, a towel and a swimming cap in a bag with their name on it” and says “They don't need any money.”",
+					"de": "Frau Chaudhry bittet um „a swimming costume, a towel and a swimming cap in a bag with their name on it“ und schreibt: „They don't need any money.“",
+					"hr": "Gospođa Chaudhry traži „a swimming costume, a towel and a swimming cap in a bag with their name on it“ i piše: „They don't need any money.“"
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0012",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Speedline Parcels: Sorry we missed you today at 11.40. Your parcel is not with a neighbour. You can choose a new day for delivery on our website, or collect it from the post office on Station Road from tomorrow after 2 p.m. Please bring this message and photo ID."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0012-1",
+				"stem": "When can the person collect the parcel?",
+				"choices": [
+					"Today at 11.40",
+					"Tomorrow morning",
+					"Tomorrow after 2 p.m."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The message says: “collect it from the post office on Station Road from tomorrow after 2 p.m.” 11.40 was the time of the delivery.",
+					"de": "In der Nachricht steht: „collect it from the post office on Station Road from tomorrow after 2 p.m.“ Um 11.40 Uhr war der Zusteller da.",
+					"hr": "U poruci piše: „collect it from the post office on Station Road from tomorrow after 2 p.m.“ U 11.40 dostavljač je bio pred vratima."
+				}
+			},
+			{
+				"id": "a2-short-text-0012-2",
+				"stem": "At the post office, the person must show …",
+				"choices": [
+					"this message and photo ID.",
+					"only this message.",
+					"only photo ID."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The message says: “Please bring this message and photo ID.” One of the two is not enough.",
+					"de": "In der Nachricht steht: „Please bring this message and photo ID.“ Eins von beiden reicht nicht.",
+					"hr": "U poruci piše: „Please bring this message and photo ID.“ Samo jedno od toga nije dovoljno."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0013",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hi, it's Dev from Northgate Garage. We've checked your car and everything is fine, but the two front tyres are quite old. We can change them today for £140, or you can come back next week. The car is ready now and you can pick it up until 6. The keys are at the desk, so just ask Sophie. Bye!"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0013-1",
+				"stem": "What does Dev say about the front tyres?",
+				"choices": [
+					"They must be changed next week",
+					"They are new and fine",
+					"They can be changed today"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Dev says the tyres “are quite old. We can change them today for £140, or you can come back next week.” Next week is possible, but not a must.",
+					"de": "Dev sagt, die Reifen „are quite old. We can change them today for £140, or you can come back next week.“ Nächste Woche geht auch, ist aber kein Muss.",
+					"hr": "Dev kaže da su gume „quite old. We can change them today for £140, or you can come back next week.“ Idući tjedan je moguće, ali nije obavezno."
+				}
+			},
+			{
+				"id": "a2-short-text-0013-2",
+				"stem": "Who will give the driver the car keys?",
+				"choices": [
+					"Sophie",
+					"Dev",
+					"Nobody – they are in the car"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Dev says: “The keys are at the desk, so just ask Sophie.”",
+					"de": "Dev sagt: „The keys are at the desk, so just ask Sophie.“",
+					"hr": "Dev kaže: „The keys are at the desk, so just ask Sophie.“"
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0014",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Dear pottery students,\nThere is no class on Thursday 12 November, because I'm away on a course. Instead, we're meeting on Saturday 14 November from 2 to 5 p.m. That day we're going to work outside in the garden for the first time, so please wear old clothes and bring a warm jumper. From 19 November we're back to Thursday evenings at 7 p.m.\nBest wishes,\nHelen Pritchard"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0014-1",
+				"stem": "Why should the students wear old clothes on 14 November?",
+				"choices": [
+					"They will work outside in the garden.",
+					"Helen is away on a course.",
+					"The class is on Saturday afternoon."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Helen writes: “we're going to work outside in the garden for the first time, so please wear old clothes”. She is away on a course on 12 November, not on 14 November.",
+					"de": "Helen schreibt: „we're going to work outside in the garden for the first time, so please wear old clothes“. Auf dem Kurs ist sie am 12. November, nicht am 14. November.",
+					"hr": "Helen piše: „we're going to work outside in the garden for the first time, so please wear old clothes“. Na tečaju je 12. studenoga, a ne 14. studenoga."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0015",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hi Kasia, thanks for looking after Ruby tonight! She can watch TV until 7.30, then it's bath and bed. She can have a yoghurt, but no sweets after dinner. If she can't sleep, read her the book about the bear – it's on the table by her bed. We'll be home by 11.\nLove, Nadia"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0015-1",
+				"stem": "What can Ruby have after dinner?",
+				"choices": [
+					"Some sweets",
+					"Nothing at all",
+					"A yoghurt"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Nadia writes: “She can have a yoghurt, but no sweets after dinner.”",
+					"de": "Nadia schreibt: „She can have a yoghurt, but no sweets after dinner.“",
+					"hr": "Nadia piše: „She can have a yoghurt, but no sweets after dinner.“"
+				}
+			},
+			{
+				"id": "a2-short-text-0015-2",
+				"stem": "When must Ruby stop watching TV?",
+				"choices": [
+					"At 7.30",
+					"At 11",
+					"After her bath"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“She can watch TV until 7.30, then it's bath and bed.” At 11 her parents come home.",
+					"de": "„She can watch TV until 7.30, then it's bath and bed.“ Um 23 Uhr kommen die Eltern nach Hause.",
+					"hr": "„She can watch TV until 7.30, then it's bath and bed.“ U 23 sata roditelji dolaze kući."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0016",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hello!\nOur doorbell isn't working at the moment. Please knock loudly – we're often in the garden at the back. Delivery drivers: if nobody answers, please leave parcels in the green box under the window, not on the steps.\nThank you,\nThe Gallaghers, No. 9"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0016-1",
+				"stem": "If nobody opens the door, delivery drivers should put parcels …",
+				"choices": [
+					"in the green box.",
+					"on the steps.",
+					"in the garden at the back."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The note says: “please leave parcels in the green box under the window, not on the steps.”",
+					"de": "Auf dem Zettel steht: „please leave parcels in the green box under the window, not on the steps.“",
+					"hr": "Na poruci piše: „please leave parcels in the green box under the window, not on the steps.“"
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0017",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hi Mr Okonkwo, your table at Spice Garden for six people is booked for Saturday 7 March at 8 p.m. Please arrive ten minutes early. We keep tables for 15 minutes only. To change or cancel your booking, reply to this text before 4 p.m. on Friday. See you soon!"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0017-1",
+				"stem": "Mr Okonkwo can change the booking until …",
+				"choices": [
+					"Friday at 4 p.m.",
+					"Saturday at 8 p.m.",
+					"Saturday at 7.50 p.m."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The text says: “To change or cancel your booking, reply to this text before 4 p.m. on Friday.”",
+					"de": "In der Nachricht steht: „To change or cancel your booking, reply to this text before 4 p.m. on Friday.“",
+					"hr": "U poruci piše: „To change or cancel your booking, reply to this text before 4 p.m. on Friday.“"
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0018",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "FOUND\nA set of keys with a small red torch on it, near the bus stop on Queen's Road, on Monday morning (12 October). They are now at the newsagent's on the corner of Queen's Road and Hill Street. Please tell the shop what else is on the keyring before you take them.\nOpen every day, 6 a.m. – 8 p.m."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0018-1",
+				"stem": "What must the owner do to get the keys back?",
+				"choices": [
+					"Come to the bus stop on Monday",
+					"Say what else is on the keyring",
+					"Bring a small red torch"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The notice says: “Please tell the shop what else is on the keyring before you take them.” The torch is already on the keys.",
+					"de": "Im Aushang steht: „Please tell the shop what else is on the keyring before you take them.“ Die Taschenlampe hängt schon an den Schlüsseln.",
+					"hr": "U obavijesti piše: „Please tell the shop what else is on the keyring before you take them.“ Svjetiljka je već na ključevima."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0019",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Patel's Pharmacy\n\nMonday – Friday: 8.30 a.m. – 7 p.m.\nSaturday: 9 a.m. – 1 p.m.\nSunday: closed\n\nYou can ask us about medicine any time we are open. You don't need to book. If you bring a note from your doctor, your medicine is usually ready after two hours. On Saturdays it is ready on Monday."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0019-1",
+				"stem": "You bring a note from your doctor on Saturday at 10 a.m. When is your medicine ready?",
+				"choices": [
+					"At 12 noon",
+					"On Monday",
+					"On Sunday"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Usually it takes two hours, but “On Saturdays it is ready on Monday.” The pharmacy is closed on Sunday.",
+					"de": "Normalerweise dauert es zwei Stunden, aber „On Saturdays it is ready on Monday.“ Sonntags ist die Apotheke geschlossen.",
+					"hr": "Obično traje dva sata, ali „On Saturdays it is ready on Monday.“ Nedjeljom je ljekarna zatvorena."
+				}
+			},
+			{
+				"id": "a2-short-text-0019-2",
+				"stem": "What do you need to do before you ask about medicine?",
+				"choices": [
+					"Book a time",
+					"Nothing – you can just come in",
+					"Bring a note from your doctor"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The text says: “You can ask us about medicine any time we are open. You don't need to book.”",
+					"de": "Im Text steht: „You can ask us about medicine any time we are open. You don't need to book.“",
+					"hr": "U tekstu piše: „You can ask us about medicine any time we are open. You don't need to book.“"
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0020",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hey Ade,\n18 July is Mum and Dad's 30th wedding anniversary! Tolu and I want to buy them a weekend in a hotel in the Cotswolds. It's £240, so £80 each. Can you send me your part by Friday? Please don't tell them – it's a surprise. Call me tonight if you have a better idea.\nFunmi"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0020-1",
+				"stem": "How much money must Ade send?",
+				"choices": [
+					"£240",
+					"£30",
+					"£80"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The hotel costs £240, “so £80 each” for the three children. 30 is the number of years they have been married.",
+					"de": "Das Hotel kostet £240, „so £80 each“ für die drei Kinder. 30 ist die Zahl der Ehejahre.",
+					"hr": "Hotel stoji 240 funti, „so £80 each“ za troje djece. 30 je broj godina braka."
+				}
+			},
+			{
+				"id": "a2-short-text-0020-2",
+				"stem": "What must Ade not do?",
+				"choices": [
+					"Call Funmi tonight",
+					"Tell their parents about the present",
+					"Send the money by Friday"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Funmi writes: “Please don't tell them – it's a surprise.” She wants the money by Friday and a call tonight.",
+					"de": "Funmi schreibt: „Please don't tell them – it's a surprise.“ Das Geld will sie bis Freitag, den Anruf heute Abend.",
+					"hr": "Funmi piše: „Please don't tell them – it's a surprise.“ Novac želi do petka, a poziv večeras."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0021",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hi team,\nAs you know, Gareth is leaving us at the end of June after 25 years. We're having a lunch for him on his last day, Tuesday 30 June, at the Fox and Hounds at 12.30. Please tell me by Friday if you're coming. There's also a card for him on my desk – please sign it, but don't let him see it!\nSiobhan"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0021-1",
+				"stem": "What should Gareth's colleagues do by Friday?",
+				"choices": [
+					"Book a table at the Fox and Hounds",
+					"Give Gareth the card",
+					"Tell Siobhan if they are coming"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Siobhan writes: “Please tell me by Friday if you're coming.” Gareth must not see the card.",
+					"de": "Siobhan schreibt: „Please tell me by Friday if you're coming.“ Gareth darf die Karte nicht sehen.",
+					"hr": "Siobhan piše: „Please tell me by Friday if you're coming.“ Gareth ne smije vidjeti čestitku."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0022",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Good morning, Ms Byrne, it's Callum from Harbour Homes. You wanted to see the two-bedroom flat on Dock Street. The owner can show it to you on Thursday at 5.15 or on Saturday at 11. It's on the fourth floor and the lift is new. Please call me back on 01632 960255 to say which time is better for you."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0022-1",
+				"stem": "What does Callum want Ms Byrne to do?",
+				"choices": [
+					"Phone him and choose a time",
+					"Meet the owner on Thursday at 5.15",
+					"Go to Dock Street on Saturday at 11"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Callum gives two times and says: “Please call me back … to say which time is better for you.” Nothing is fixed yet.",
+					"de": "Callum nennt zwei Termine und sagt: „Please call me back … to say which time is better for you.“ Noch ist nichts fest.",
+					"hr": "Callum nudi dva termina i kaže: „Please call me back … to say which time is better for you.“ Još ništa nije dogovoreno."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0023",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Riverbank Vets: Hello! Your dog Marlowe needs his yearly injection this month. Please book an appointment online or call us on 01632 960777. If you book before 30 September, you get 10% off his next bag of dog food. Our new car park is behind the building."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0023-1",
+				"stem": "How can Marlowe's owner get 10% off?",
+				"choices": [
+					"By using the new car park",
+					"By buying food this month",
+					"By booking before 30 September"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The text says: “If you book before 30 September, you get 10% off his next bag of dog food.”",
+					"de": "In der Nachricht steht: „If you book before 30 September, you get 10% off his next bag of dog food.“",
+					"hr": "U poruci piše: „If you book before 30 September, you get 10% off his next bag of dog food.“"
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0024",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Message from Castleview Primary School\n\nThe heating is broken and the building is too cold today, Monday 19 January, so school is closed. We hope to open again tomorrow. We'll send you a text by 7 p.m. tonight. Children who have school dinners can have them free next week. We are sorry about this."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0024-1",
+				"stem": "When will parents hear if the school is open on Tuesday?",
+				"choices": [
+					"On Tuesday morning",
+					"Next week",
+					"By 7 p.m. on Monday"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The school writes: “We'll send you a text by 7 p.m. tonight.” Tonight is Monday 19 January.",
+					"de": "Die Schule schreibt: „We'll send you a text by 7 p.m. tonight.“ Heute ist Montag, der 19. Januar.",
+					"hr": "Škola piše: „We'll send you a text by 7 p.m. tonight.“ Danas je ponedjeljak, 19. siječnja."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0025",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Westfield Leisure Centre\n\nThe small pool is closed from Monday 9 to Sunday 15 November for cleaning. The big pool is open as usual, but from 4 to 6 p.m. it is only for swimming lessons. This week the children's lessons from the small pool are in the big pool too. Sorry for any problems."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0025-1",
+				"stem": "You want to swim on Wednesday 11 November at 5 p.m. What is true?",
+				"choices": [
+					"You can swim in the big pool.",
+					"You can swim in the small pool.",
+					"You can't swim in either pool then."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The small pool is closed all week, and the big pool “from 4 to 6 p.m. … is only for swimming lessons.”",
+					"de": "Das kleine Becken ist die ganze Woche zu, und das große ist „from 4 to 6 p.m. … only for swimming lessons.“",
+					"hr": "Mali bazen je cijeli tjedan zatvoren, a veliki je „from 4 to 6 p.m. … only for swimming lessons.“"
+				}
+			},
+			{
+				"id": "a2-short-text-0025-2",
+				"stem": "Where are the children's lessons this week?",
+				"choices": [
+					"In the big pool",
+					"In the small pool",
+					"At another leisure centre"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The notice says: “This week the children's lessons from the small pool are in the big pool too.”",
+					"de": "Im Aushang steht: „This week the children's lessons from the small pool are in the big pool too.“",
+					"hr": "U obavijesti piše: „This week the children's lessons from the small pool are in the big pool too.“"
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0026",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "CAR PARK CLOSED\n\nThe station car park is closed on Saturday 25 and Sunday 26 April for repairs. Please use the car park behind the cinema on King Street. It's a five-minute walk to the station. Parking there costs £4 for the day, but it's free if you show a train ticket for the same day."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0026-1",
+				"stem": "How can you park for free behind the cinema?",
+				"choices": [
+					"Park for less than five minutes",
+					"Come on Saturday or Sunday",
+					"Show a train ticket for that day"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Parking costs £4, “but it's free if you show a train ticket for the same day.”",
+					"de": "Parken kostet £4, „but it's free if you show a train ticket for the same day.“",
+					"hr": "Parkiranje stoji 4 funte, „but it's free if you show a train ticket for the same day.“"
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0027",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Northline Trains: On Sunday 14 June there are no trains between Hexham and Carlisle because of work on the line. Buses will take you instead. They leave from outside the station, not from the car park, and the journey takes about 30 minutes longer than by train. Bikes are not allowed on the buses."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0027-1",
+				"stem": "What is true about the buses on 14 June?",
+				"choices": [
+					"They leave from the car park.",
+					"They are slower than the train.",
+					"You can take your bike on them."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The text says the bus journey “takes about 30 minutes longer than by train.” They leave “from outside the station, not from the car park”.",
+					"de": "Laut Text dauert die Busfahrt „about 30 minutes longer than by train.“ Abfahrt ist „from outside the station, not from the car park“.",
+					"hr": "Prema tekstu vožnja autobusom traje „about 30 minutes longer than by train.“ Polaze „from outside the station, not from the car park“."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0028",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hi Gwen, are you using your tent next weekend? Liam and I want to go camping near Aberystwyth. We need a tent for two people – ours is too small, and now it's broken too. We can collect it on Thursday evening and bring it back clean on Monday. If you need it yourself, no problem!\nElin"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0028-1",
+				"stem": "Why does Elin want to borrow Gwen's tent?",
+				"choices": [
+					"Her own tent is small and broken.",
+					"She wants to go camping with Gwen.",
+					"Gwen isn't going camping next weekend."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Elin writes: “ours is too small, and now it's broken too.” She is going with Liam, and she doesn't know Gwen's plans.",
+					"de": "Elin schreibt: „ours is too small, and now it's broken too.“ Sie fährt mit Liam, und Gwens Pläne kennt sie nicht.",
+					"hr": "Elin piše: „ours is too small, and now it's broken too.“ Ide s Liamom, a Gwenine planove ne zna."
+				}
+			},
+			{
+				"id": "a2-short-text-0028-2",
+				"stem": "When will Elin give the tent back?",
+				"choices": [
+					"On Monday",
+					"On Thursday evening",
+					"Next weekend"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "She writes: “We can collect it on Thursday evening and bring it back clean on Monday.”",
+					"de": "Sie schreibt: „We can collect it on Thursday evening and bring it back clean on Monday.“",
+					"hr": "Ona piše: „We can collect it on Thursday evening and bring it back clean on Monday.“"
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0029",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Dear residents,\nThe electricity in the building will be off on Thursday 5 February from 9 a.m. to 1 p.m., because an electrician is putting new lights on the stairs. Please switch off your computers before 9. Your fridges will be fine for four hours, so don't worry about your food.\nRegards,\nPhilip Ashworth"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0029-1",
+				"stem": "What should people do before 9 a.m. on 5 February?",
+				"choices": [
+					"Take the food out of their fridges",
+					"Switch off their computers",
+					"Turn off the lights on the stairs"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Philip writes: “Please switch off your computers before 9.” The food in the fridges will be fine.",
+					"de": "Philip schreibt: „Please switch off your computers before 9.“ Das Essen im Kühlschrank bleibt in Ordnung.",
+					"hr": "Philip piše: „Please switch off your computers before 9.“ Hrana u hladnjaku bit će u redu."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0030",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Pilates for beginners\n\nEvery Tuesday, 10–11 a.m., Ashgrove Community Hall (upstairs room)\nGood for people of all ages. Bring a mat if you have one – we have ten mats you can borrow.\n£7 a class, or £60 for ten classes. Your first class is free!\nAsk for Meera: 07700 900514"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0030-1",
+				"stem": "What does the ad say about mats?",
+				"choices": [
+					"You must bring your own.",
+					"They cost £7 each.",
+					"You can borrow one at the class."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The ad says: “Bring a mat if you have one – we have ten mats you can borrow.” £7 is the price of a class.",
+					"de": "In der Anzeige steht: „Bring a mat if you have one – we have ten mats you can borrow.“ £7 kostet eine Stunde.",
+					"hr": "U oglasu piše: „Bring a mat if you have one – we have ten mats you can borrow.“ 7 funti je cijena jednog sata."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0031",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Dad,\nI've taken Rolo to the vet on Mill Road because he hurt his foot in the park. The vet is very busy, so we're waiting until about 6. We came on the bus, but Rolo hates it, so Gran is collecting us in her car at 6.30. I took £20 from the kitchen drawer to pay the vet – sorry! I'll pay you back on Saturday.\nZara"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0031-1",
+				"stem": "How will Zara get home?",
+				"choices": [
+					"On the bus.",
+					"Her dad will collect her.",
+					"Gran will drive her."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Zara writes: “Gran is collecting us in her car at 6.30.” They came on the bus, but Rolo hates it.",
+					"de": "Zara schreibt: „Gran is collecting us in her car at 6.30.“ Hin sind sie mit dem Bus gefahren, aber Rolo mag den Bus nicht.",
+					"hr": "Zara piše: „Gran is collecting us in her car at 6.30.“ Došli su autobusom, ali Rolo ga mrzi."
+				}
+			},
+			{
+				"id": "a2-short-text-0031-2",
+				"stem": "When will Zara give the £20 back?",
+				"choices": [
+					"On Saturday",
+					"At 6.30 tonight",
+					"At about 6"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "She writes: “I'll pay you back on Saturday.”",
+					"de": "Sie schreibt: „I'll pay you back on Saturday.“",
+					"hr": "Ona piše: „I'll pay you back on Saturday.“"
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0032",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hello everyone,\nOur training day for the new booking system is on Wednesday 16 September, 9.30 a.m. to 3.30 p.m., in the meeting room on the first floor. Please bring your laptop and charger. We'll give you lunch, but tell Joanna before Monday if you don't eat meat or fish.\nBest wishes,\nAndrew"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0032-1",
+				"stem": "Who should talk to Joanna before Monday?",
+				"choices": [
+					"People who don't eat meat or fish",
+					"People who haven't got a laptop",
+					"People who can't come on Wednesday"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Andrew writes: “tell Joanna before Monday if you don't eat meat or fish.”",
+					"de": "Andrew schreibt: „tell Joanna before Monday if you don't eat meat or fish.“",
+					"hr": "Andrew piše: „tell Joanna before Monday if you don't eat meat or fish.“"
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0033",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Welcome to the Lochside Hotel!\n\nBreakfast is in the Garden Room.\nMonday to Friday: 7–9.30 a.m.\nSaturday and Sunday: 8–10.30 a.m.\n\nIf you're leaving before breakfast, we can make you a breakfast bag. Please ask at reception the evening before. Breakfast in your room costs £8 extra."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0033-1",
+				"stem": "You want breakfast at 10 a.m. on Sunday. What is true?",
+				"choices": [
+					"It's too late for breakfast.",
+					"You must ask at reception the evening before.",
+					"You can have it in the Garden Room."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "At the weekend breakfast is from “8–10.30 a.m.”, so 10 a.m. is fine. Asking the evening before is only for a breakfast bag.",
+					"de": "Am Wochenende gibt es Frühstück von „8–10.30 a.m.“, 10 Uhr passt also. Am Vorabend fragt man nur wegen einer Frühstückstüte.",
+					"hr": "Vikendom je doručak od „8–10.30 a.m.“, pa je 10 sati u redu. Večer prije pita se samo za vrećicu s doručkom."
+				}
+			},
+			{
+				"id": "a2-short-text-0033-2",
+				"stem": "A guest who leaves very early can …",
+				"choices": [
+					"get a breakfast bag.",
+					"have breakfast in the room for free.",
+					"eat in the Garden Room at 6 a.m."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“If you're leaving before breakfast, we can make you a breakfast bag.” Breakfast in the room costs £8 extra.",
+					"de": "„If you're leaving before breakfast, we can make you a breakfast bag.“ Frühstück im Zimmer kostet £8 extra.",
+					"hr": "„If you're leaving before breakfast, we can make you a breakfast bag.“ Doručak u sobi stoji 8 funti više."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0034",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hi Bilal! Great news – I got two tickets for the concert in Manchester on Saturday 3 October. They were £28 each. Can you pay me back when we meet on Wednesday? The doors open at 7, and I'd like to get there early, so let's catch the 5.45 train.\nSanjay"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0034-1",
+				"stem": "When does Sanjay want Bilal to pay for his ticket?",
+				"choices": [
+					"On Saturday at the concert",
+					"At the station at 5.45",
+					"On Wednesday"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Sanjay asks: “Can you pay me back when we meet on Wednesday?”",
+					"de": "Sanjay fragt: „Can you pay me back when we meet on Wednesday?“",
+					"hr": "Sanjay pita: „Can you pay me back when we meet on Wednesday?“"
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0035",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hello, this is Mrs Evans from the office at Brookfield School. Arjun has a bad cold and he doesn't feel well, so he'd like to go home. Could you or another adult come and get him? He's waiting in the school office. If you can't come before 2 o'clock, please call us and we'll keep him here. Thank you."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0035-1",
+				"stem": "What should Arjun's parent do if they can't come before 2 o'clock?",
+				"choices": [
+					"Send another adult at 2",
+					"Come at the end of the school day",
+					"Phone the school"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Mrs Evans says: “If you can't come before 2 o'clock, please call us and we'll keep him here.”",
+					"de": "Frau Evans sagt: „If you can't come before 2 o'clock, please call us and we'll keep him here.“",
+					"hr": "Gospođa Evans kaže: „If you can't come before 2 o'clock, please call us and we'll keep him here.“"
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0036",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Willow's Corner Shop\n\nSorry – the cash machine outside our shop is broken. Inside the shop you can pay by card as usual. If you need cash, the nearest machine is at the bank on Market Square, two minutes from here. We hope our machine will work again on Friday."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0036-1",
+				"stem": "Where can you get cash this week?",
+				"choices": [
+					"At the machine outside the shop",
+					"At the bank on Market Square",
+					"At the till inside the shop"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The sign says: “If you need cash, the nearest machine is at the bank on Market Square”. The machine outside the shop is broken.",
+					"de": "Auf dem Schild steht: „If you need cash, the nearest machine is at the bank on Market Square“. Der Automat vor dem Laden ist kaputt.",
+					"hr": "Na natpisu piše: „If you need cash, the nearest machine is at the bank on Market Square“. Bankomat ispred trgovine je pokvaren."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0037",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Need a babysitter?\n\nI'm Chiara, a 20-year-old music student. I can look after children of all ages on weekday evenings and on Saturdays during the day – but not on Sundays. I've done a first aid course. £9 an hour, or £11 an hour after 11 p.m. I live near Victoria Park in Leicester.\nText me: 07700 900688"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0037-1",
+				"stem": "When can't Chiara babysit?",
+				"choices": [
+					"On weekday evenings",
+					"On Saturdays during the day",
+					"On Sundays"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Chiara writes that she can work on weekday evenings and Saturdays, “but not on Sundays.”",
+					"de": "Chiara schreibt, dass sie abends unter der Woche und samstags kann, „but not on Sundays.“",
+					"hr": "Chiara piše da može radnim danom navečer i subotom, „but not on Sundays.“"
+				}
+			},
+			{
+				"id": "a2-short-text-0037-2",
+				"stem": "How much does Chiara want for babysitting from 9 p.m. to midnight?",
+				"choices": [
+					"£27",
+					"£29",
+					"£33"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "From 9 to 11 is two hours at £9, and from 11 to 12 is one hour at £11: “£11 an hour after 11 p.m.” That makes £29.",
+					"de": "Von 21 bis 23 Uhr sind es zwei Stunden zu £9, von 23 bis 24 Uhr eine Stunde zu £11: „£11 an hour after 11 p.m.“ Das macht £29.",
+					"hr": "Od 21 do 23 sata dva su sata po 9 funti, a od 23 do 24 jedan sat po 11 funti: „£11 an hour after 11 p.m.“ Ukupno 29 funti."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0038",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hi Mr Kowalczyk, this is Abbey Dental. Your check-up with Dr Singh is on Friday 27 November at 9.10 a.m. Please reply YES to say you are coming. If you need a different time, please call us – we can't change bookings by text. If you miss your appointment, you'll pay £20."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0038-1",
+				"stem": "How can Mr Kowalczyk change the time of his check-up?",
+				"choices": [
+					"By replying YES",
+					"By phoning the dentist's",
+					"By sending a text"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The message says: “If you need a different time, please call us – we can't change bookings by text.” YES only says he is coming.",
+					"de": "In der Nachricht steht: „If you need a different time, please call us – we can't change bookings by text.“ YES heißt nur, dass er kommt.",
+					"hr": "U poruci piše: „If you need a different time, please call us – we can't change bookings by text.“ YES znači samo da dolazi."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0039",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Dear new students,\nYou can collect your student card from the Welcome Desk in the library from Monday 21 September. Please bring your passport or driving licence. If you sent us your photo online, your card is ready. If not, we'll take your photo at the desk – this takes about ten minutes.\nStudent Services"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0039-1",
+				"stem": "Students who didn't send a photo online …",
+				"choices": [
+					"must bring a photo with their passport.",
+					"can't get a card until next week.",
+					"have their photo taken at the desk."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The text says: “If not, we'll take your photo at the desk – this takes about ten minutes.”",
+					"de": "Im Text steht: „If not, we'll take your photo at the desk – this takes about ten minutes.“",
+					"hr": "U tekstu piše: „If not, we'll take your photo at the desk – this takes about ten minutes.“"
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0040",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hi neighbours,\nThe water company is changing the old pipes under our street, so on Tuesday 9 June there will be no water from 8 a.m. to 4 p.m. Please don't park on the street that day, because the workers need the space for their machines. Use the car park behind the shops. We've got lots of bottles of water, so if you need some, just knock on our door.\nRoisin and Patrick, No. 23"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0040-1",
+				"stem": "What do Roisin and Patrick ask their neighbours not to do?",
+				"choices": [
+					"Park on the street",
+					"Knock on their door",
+					"Use the car park behind the shops"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "They write: “Please don't park on the street that day”. Neighbours should use the car park behind the shops, and they can knock if they need water.",
+					"de": "Sie schreiben: „Please don't park on the street that day“. Man soll den Parkplatz hinter den Geschäften nehmen, und wer Wasser braucht, darf klopfen.",
+					"hr": "Oni pišu: „Please don't park on the street that day“. Susjedi trebaju koristiti parkiralište iza trgovina, a ako trebaju vode, mogu pokucati."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0041",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Notice for everyone at Elmtree Court\n\nThe code for the bike room changes on Monday 1 June. The new code is 4719. Please don't give it to visitors. On 15 June we will move all bikes without a name label to the back of the room, so please put a label with your name on your bike."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0041-1",
+				"stem": "What should people do with their bikes?",
+				"choices": [
+					"Move them to the back of the room",
+					"Put their name on them",
+					"Take them out before 1 June"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The notice asks: “please put a label with your name on your bike.” Only bikes without a label will be moved.",
+					"de": "Im Aushang steht: „please put a label with your name on your bike.“ Nur Räder ohne Schild werden umgestellt.",
+					"hr": "U obavijesti piše: „please put a label with your name on your bike.“ Premjestit će samo bicikle bez oznake."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0042",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hi Hannah, here's how to find our new place! Take the number 12 bus from the town centre and get off at Willow Road, opposite the petrol station. Walk past the school and take the second street on the left. We're at number 8, the house with the yellow door. Come any time after 3 on Saturday!\nIfeoma"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0042-1",
+				"stem": "Where should Hannah get off the bus?",
+				"choices": [
+					"Next to the school",
+					"Opposite the petrol station",
+					"In the town centre"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Ifeoma writes: “get off at Willow Road, opposite the petrol station.” Then Hannah walks past the school.",
+					"de": "Ifeoma schreibt: „get off at Willow Road, opposite the petrol station.“ Danach geht Hannah an der Schule vorbei.",
+					"hr": "Ifeoma piše: „get off at Willow Road, opposite the petrol station.“ Zatim Hannah prolazi pokraj škole."
+				}
+			},
+			{
+				"id": "a2-short-text-0042-2",
+				"stem": "Ifeoma's house …",
+				"choices": [
+					"is number 12.",
+					"has a yellow door.",
+					"is next to the school."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "She writes: “We're at number 8, the house with the yellow door.” 12 is the number of the bus.",
+					"de": "Sie schreibt: „We're at number 8, the house with the yellow door.“ 12 ist die Busnummer.",
+					"hr": "Ona piše: „We're at number 8, the house with the yellow door.“ 12 je broj autobusa."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0043",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hi Mohammed and Lucy,\nTuesday's meeting with the Bristol office is now online, because their train has been cancelled. It's still at 11, but it will be 30 minutes shorter. I'll send you the link on Monday afternoon. Please read the sales report before the meeting.\nThanks,\nAnita"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0043-1",
+				"stem": "What is different about Tuesday's meeting now?",
+				"choices": [
+					"It is online and shorter.",
+					"It starts at a different time.",
+					"It is in the Bristol office."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Anita writes that the meeting “is now online” and “It's still at 11, but it will be 30 minutes shorter.”",
+					"de": "Anita schreibt, das Meeting „is now online“ und „It's still at 11, but it will be 30 minutes shorter.“",
+					"hr": "Anita piše da je sastanak „now online“ i „It's still at 11, but it will be 30 minutes shorter.“"
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0044",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Saturday Kids' Club at the Regal Cinema\n\nA film for children every Saturday at 10 a.m.\nChildren: £2.50   Adults with children: £3.50\nChildren under 8 must come with an adult.\n\nThis month: 'The Lost Robot' (4 and 11 July), 'Space Pups' (18 and 25 July)"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0044-1",
+				"stem": "How much does it cost for one adult and two children?",
+				"choices": [
+					"£8.50",
+					"£6.00",
+					"£9.50"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Two children at £2.50 make £5, and one adult is “£3.50”, so it's £8.50.",
+					"de": "Zwei Kinder zu £2.50 sind £5, ein Erwachsener kostet „£3.50“, zusammen also £8.50.",
+					"hr": "Dvoje djece po 2,50 funte čini 5 funti, a jedna odrasla osoba „£3.50“, ukupno 8,50 funti."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0045",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Femi,\nCan you go to the shop after work? We need rice, onions and two tins of tomatoes for dinner tonight. Don't buy milk – I got some this morning. If they've got fresh mangoes, get four. My purse is on the table – please use the money in it, not your card.\nLove, Bisi"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0045-1",
+				"stem": "How should Femi pay for the shopping?",
+				"choices": [
+					"With his own card",
+					"With the money in Bisi's purse",
+					"With money from work"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Bisi writes: “My purse is on the table – please use the money in it, not your card.”",
+					"de": "Bisi schreibt: „My purse is on the table – please use the money in it, not your card.“",
+					"hr": "Bisi piše: „My purse is on the table – please use the money in it, not your card.“"
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0046",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hello Ryan, this is Oakwood Sports Centre. Sorry, your badminton court on Thursday 8 October at 7 p.m. is cancelled, because there is a basketball match in the hall. We've put the £9 back on your card. You can also book a free court on another day this month – just call reception."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0046-1",
+				"stem": "What can Ryan do now?",
+				"choices": [
+					"Book a free court on another day",
+					"Play at 7 p.m. in a different hall",
+					"Pay £9 for a court next month"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The message says: “You can also book a free court on another day this month – just call reception.”",
+					"de": "In der Nachricht steht: „You can also book a free court on another day this month – just call reception.“",
+					"hr": "U poruci piše: „You can also book a free court on another day this month – just call reception.“"
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0047",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hi Precious, can we change shifts next week? I've got a dentist's appointment on Tuesday morning. I can do your Saturday afternoon shift, and you do my Tuesday morning one, 7 to 1. I've asked Mr Hughes and he says it's OK if you agree. Let me know by tomorrow, please!\nThanks, Kerry-Ann"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0047-1",
+				"stem": "If Precious agrees, she will work …",
+				"choices": [
+					"on Tuesday morning.",
+					"on Saturday afternoon.",
+					"on Tuesday afternoon."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Kerry-Ann writes: “I can do your Saturday afternoon shift, and you do my Tuesday morning one”. So Precious works on Tuesday morning.",
+					"de": "Kerry-Ann schreibt: „I can do your Saturday afternoon shift, and you do my Tuesday morning one“. Precious arbeitet also Dienstagmorgen.",
+					"hr": "Kerry-Ann piše: „I can do your Saturday afternoon shift, and you do my Tuesday morning one“. Dakle, Precious radi u utorak ujutro."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0048",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Little Acorns Nursery – reminder\n\nFriday 4 December is Pyjama Day! Children can come to nursery in their pyjamas, but please bring warm clothes for playing outside. We're collecting £1 for each child for new garden toys. Please note: the nursery closes early that day, at 4 p.m., not at 6."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0048-1",
+				"stem": "The nursery is collecting money for …",
+				"choices": [
+					"new pyjamas for the children.",
+					"warm clothes for playing outside.",
+					"new toys for the garden."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The reminder says: “We're collecting £1 for each child for new garden toys.”",
+					"de": "In der Erinnerung steht: „We're collecting £1 for each child for new garden toys.“",
+					"hr": "U podsjetniku piše: „We're collecting £1 for each child for new garden toys.“"
+				}
+			}
+		]
+	}
+]

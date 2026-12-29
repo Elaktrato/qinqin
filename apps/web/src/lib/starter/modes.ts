@@ -52,7 +52,7 @@ export const GOAL_MODES: Readonly<Record<Goal, readonly string[]>> = Object.free
 		'drill:similar-words',
 		'drill:collocations'
 	],
-	// Read real texts: the reader (and its news feeds), grammar, sentences with a gap, translating, conjugating (also
+	// Reading and grammar: the reader (and its news feeds), grammar, sentences with a gap, translating, conjugating (also
 	// Portuguese's and Spanish's verb forms, Malay's verb prefixes, Korean's polite forms), putting nouns into their case
 	// and Korean's particles.
 	reading: [

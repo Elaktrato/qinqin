@@ -828,7 +828,7 @@
      "text": "Mi può dare un documento, per favore?",
      "reading": "",
      "translation": {
-      "en": "Could you give me an ID, please?",
+      "en": "Could you give me some ID, please?",
       "de": "Können Sie mir bitte einen Ausweis geben?"
      },
      "hear": true
@@ -1695,7 +1695,7 @@
      "text": "Ha un documento?",
      "reading": "",
      "translation": {
-      "en": "Do you have an ID?",
+      "en": "Do you have any ID?",
       "de": "Haben Sie einen Ausweis?"
      },
      "note": {
@@ -2535,7 +2535,7 @@
      "reading": "",
      "translation": {
       "en": "Can I get an eSIM?",
-      "de": "Kann man eine eSIM bekommen?"
+      "de": "Kann ich eine eSIM bekommen?"
      }
     },
     {
@@ -2664,7 +2664,7 @@
      "text": "Mi serve un documento.",
      "reading": "",
      "translation": {
-      "en": "I need an ID.",
+      "en": "I need some ID.",
       "de": "Ich brauche einen Ausweis."
      },
      "hear": true

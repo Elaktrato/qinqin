@@ -20,7 +20,7 @@
 	"features.stats.switchedOff": "Statistika je isključena",
 	"features.stats.title": "Statistika",
 	"features.switchedOff.loadFailed": "Nije moguće učitati tvoje postavke. Ponovno učitaj stranicu da pokušaš opet.",
-	"features.switchedOff.text": "Ovo je isključeno samo za tebe. Ponovno ga uključi u „<link>Postavke → Značajke</link>“.",
+	"features.switchedOff.text": "Ovo je isključeno za tebe. Ponovno ga uključi u „<link>Postavke → Značajke</link>“.",
 	"features.switchedOff.turnOn": "Uključi u Postavkama",
 	"features.switchedOff.why": "Ništa nije izbrisano: možeš ga ponovno uključiti kad god želiš."
 }

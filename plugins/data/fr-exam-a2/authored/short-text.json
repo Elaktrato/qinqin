@@ -1,0 +1,1570 @@
+[
+	{
+		"id": "a2-short-text-0001",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Bonjour Inès,\nIl n'y a pas de train ce matin à cause d'un problème technique et je suis encore à Chartres. Je ne serai pas au bureau pour la réunion de 9 h 30. Tu pourrais la commencer sans moi ? Les documents sont sur mon bureau, dans le dossier bleu. Je vous rejoindrai en vidéo vers 10 h.\nMerci !\nOlivier"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0001-1",
+				"stem": "Où est Olivier ce matin ?",
+				"choices": [
+					"au bureau",
+					"à Chartres",
+					"dans le train"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Olivier writes: \"je suis encore à Chartres\". There is no train this morning, so he is not on a train.",
+					"de": "Olivier schreibt: „je suis encore à Chartres“. Heute Morgen fährt kein Zug, also sitzt er nicht im Zug."
+				}
+			},
+			{
+				"id": "a2-short-text-0001-2",
+				"stem": "Olivier demande à Inès de…",
+				"choices": [
+					"commencer la réunion sans lui.",
+					"prendre le train de 10 h.",
+					"apporter le dossier bleu à Chartres."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "He asks: \"Tu pourrais la commencer sans moi ?\" (la = la réunion). At 10:00 he will join by video.",
+					"de": "Er fragt: „Tu pourrais la commencer sans moi ?“ (la = la réunion). Um 10 Uhr kommt er per Video dazu."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0002",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Mathis,\nLe lave-vaisselle ne marche plus. Un technicien vient le réparer demain entre 14 h et 16 h. Moi, je suis au travail jusqu'à 18 h, mais Mamie va lui ouvrir. Toi, demain, après tes cours, va chercher ton petit frère à la piscine à 17 h. Ce soir, on fait la vaisselle à la main : c'est ton tour !\nBisous,\nMaman"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0002-1",
+				"stem": "Demain, Mathis doit…",
+				"choices": [
+					"ouvrir au technicien.",
+					"chercher son frère à la piscine.",
+					"travailler jusqu'à 18 h."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "His mother writes: \"va chercher ton petit frère à la piscine à 17 h\". Grandma lets the technician in, and the mother works until 18:00.",
+					"de": "Die Mutter schreibt: „va chercher ton petit frère à la piscine à 17 h“. Die Oma öffnet dem Techniker, und die Mutter arbeitet bis 18 Uhr."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0003",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Cabinet dentaire du docteur Nguyen\nÀ partir du lundi 2 mars 2026, le cabinet change d'adresse. Nous serons au 14, rue Paul-Bert, au premier étage, à cinq minutes d'ici. Le numéro de téléphone ne change pas : 02 99 41 27 83.\nLe cabinet sera fermé le vendredi 27 février pour le déménagement.\nMerci de votre compréhension."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0003-1",
+				"stem": "Qu'est-ce qui change le 2 mars ?",
+				"choices": [
+					"le numéro de téléphone",
+					"l'adresse du cabinet",
+					"le nom du dentiste"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The sign says \"le cabinet change d'adresse\"; \"Le numéro de téléphone ne change pas\".",
+					"de": "Auf dem Schild steht „le cabinet change d'adresse“; „Le numéro de téléphone ne change pas“."
+				}
+			},
+			{
+				"id": "a2-short-text-0003-2",
+				"stem": "Quand le cabinet est-il fermé ?",
+				"choices": [
+					"le vendredi 27 février",
+					"le lundi 2 mars",
+					"tous les vendredis"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Le cabinet sera fermé le vendredi 27 février pour le déménagement.\" On 2 March it opens at the new address.",
+					"de": "„Le cabinet sera fermé le vendredi 27 février pour le déménagement.“ Am 2. März öffnet die Praxis an der neuen Adresse."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0004",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Laverie Bulles d'Or – 8, place du Marché, Albi\nOuverte tous les jours de 7 h à 22 h.\nLavage : 5 euros (8 kg) ou 8 euros (16 kg).\nSéchage : 1 euro les 10 minutes.\nLes machines acceptent les pièces et la carte bancaire, mais pas les billets.\nAttention : la dernière machine doit commencer avant 21 h."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0004-1",
+				"stem": "Dans cette laverie, on peut payer…",
+				"choices": [
+					"seulement avec des billets.",
+					"seulement par carte bancaire.",
+					"avec des pièces ou une carte."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The machines accept \"les pièces et la carte bancaire, mais pas les billets\".",
+					"de": "Die Maschinen nehmen „les pièces et la carte bancaire, mais pas les billets“."
+				}
+			},
+			{
+				"id": "a2-short-text-0004-2",
+				"stem": "Pour laver 16 kg de linge, on paie…",
+				"choices": [
+					"1 euro.",
+					"5 euros.",
+					"8 euros."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"8 euros (16 kg)\". 5 euros is for 8 kg, and 1 euro is for 10 minutes of drying.",
+					"de": "„8 euros (16 kg)“. 5 Euro kosten 8 kg, 1 Euro kosten 10 Minuten Trocknen."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0005",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Bonjour monsieur Le Bihan, ici le garage Kervella. Votre voiture est prête. On a changé la batterie, mais pas les pneus : ils sont encore en bon état. Ça fait 236 euros. Vous pouvez venir la chercher aujourd'hui jusqu'à 19 h ou demain matin à partir de 8 h. Bonne journée !"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0005-1",
+				"stem": "Qu'est-ce que le garage a fait ?",
+				"choices": [
+					"Il a changé les pneus.",
+					"Il a changé la batterie.",
+					"Il a changé la batterie et les pneus."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"On a changé la batterie, mais pas les pneus\": the tyres are still in good condition.",
+					"de": "„On a changé la batterie, mais pas les pneus“: Die Reifen sind noch in gutem Zustand."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0006",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Échange de services\nJe m'appelle Leonor et je vis à Toulouse depuis six mois. Je suis photographe. Je cherche quelqu'un pour m'aider avec mes papiers en français : en échange, je vous apprends à faire de belles photos avec votre téléphone, une heure par semaine. Je suis libre le mardi et le jeudi soir. On peut se retrouver dans un café près du Capitole.\nÉcrivez-moi : leonor.echange@mel.fr"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0006-1",
+				"stem": "Leonor cherche quelqu'un pour…",
+				"choices": [
+					"l'aider avec ses papiers.",
+					"lui apprendre à faire des photos.",
+					"travailler avec elle dans un café."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "She is looking for someone \"pour m'aider avec mes papiers en français\". She teaches photography in return, and the café is only the meeting place.",
+					"de": "Sie sucht jemanden „pour m'aider avec mes papiers en français“. Dafür gibt sie Fotokurse, und das Café ist nur der Treffpunkt."
+				}
+			},
+			{
+				"id": "a2-short-text-0006-2",
+				"stem": "Quand Leonor est-elle libre ?",
+				"choices": [
+					"une fois par mois",
+					"tous les soirs de la semaine",
+					"le mardi et le jeudi soir"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Je suis libre le mardi et le jeudi soir.\" She wants to meet for one hour a week, not once a month.",
+					"de": "„Je suis libre le mardi et le jeudi soir.“ Sie möchte sich eine Stunde pro Woche treffen, nicht einmal im Monat."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0007",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Mairie de Vannes\nBonjour, votre rendez-vous pour votre nouvelle carte d'identité est le jeudi 9 avril 2026 à 15 h 20, au guichet 3. Apportez une photo récente, votre ancienne carte et une facture d'électricité avec votre adresse. Si vous ne pouvez pas venir, annulez sur le site de la mairie."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0007-1",
+				"stem": "Qu'est-ce qu'il faut apporter ?",
+				"choices": [
+					"une photo, l'ancienne carte et une facture",
+					"une photo, un passeport et une facture",
+					"l'ancienne carte et un passeport"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The message says: \"Apportez une photo récente, votre ancienne carte et une facture d'électricité\". No passport is mentioned.",
+					"de": "In der Nachricht steht: „Apportez une photo récente, votre ancienne carte et une facture d'électricité“. Ein Reisepass wird nicht genannt."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0008",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Madame, Monsieur,\nLa réunion avec les professeurs de CM1 aura lieu le mardi 13 octobre 2026 à 18 h, dans la salle 4. Chaque professeur présentera le programme de l'année. Les enfants ne peuvent pas venir à la réunion, mais une garderie est ouverte à la cantine jusqu'à 19 h 30.\nCordialement,\nLa directrice, Mme Ouédraogo"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0008-1",
+				"stem": "Pendant la réunion, les enfants peuvent rester…",
+				"choices": [
+					"dans la salle 4.",
+					"à la cantine.",
+					"dans la classe de CM1."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"une garderie est ouverte à la cantine jusqu'à 19 h 30\". The meeting itself is in room 4, and children cannot come to it.",
+					"de": "„une garderie est ouverte à la cantine jusqu'à 19 h 30“. Die Versammlung selbst ist in Raum 4, und Kinder dürfen nicht dabei sein."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0009",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Bonjour à toutes et à tous,\nL'imprimante du troisième étage est en panne depuis hier. Le réparateur viendra seulement lundi prochain. En attendant, vous pouvez utiliser celle du deuxième étage, à côté de la salle de réunion. Pour imprimer en couleur, demandez le code à Karima, à l'accueil.\nBonne journée,\nPatrice, service informatique"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0009-1",
+				"stem": "Où peut-on imprimer cette semaine ?",
+				"choices": [
+					"au troisième étage",
+					"à l'accueil",
+					"au deuxième étage"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"vous pouvez utiliser celle du deuxième étage\" (celle = l'imprimante). The printer on the third floor is broken.",
+					"de": "„vous pouvez utiliser celle du deuxième étage“ (celle = l'imprimante). Der Drucker im dritten Stock ist kaputt."
+				}
+			},
+			{
+				"id": "a2-short-text-0009-2",
+				"stem": "Karima peut donner…",
+				"choices": [
+					"le code pour la couleur.",
+					"le numéro du réparateur.",
+					"la clé de la salle de réunion."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Pour imprimer en couleur, demandez le code à Karima\".",
+					"de": "„Pour imprimer en couleur, demandez le code à Karima“."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0010",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Ludothèque Le Dé Bleu – Montpellier\nMardi et vendredi : 16 h – 19 h\nMercredi : 10 h – 12 h et 14 h – 18 h\nSamedi : 10 h – 13 h\nOn peut jouer sur place gratuitement. Pour emporter des jeux à la maison, il faut une carte : 15 euros par an pour toute la famille. Trois jeux au maximum pendant deux semaines."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0010-1",
+				"stem": "Pour emporter des jeux à la maison, il faut…",
+				"choices": [
+					"payer 15 euros par jeu.",
+					"venir le samedi matin.",
+					"avoir une carte de la ludothèque."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Pour emporter des jeux à la maison, il faut une carte\". The 15 euros are per year for the family, not per game.",
+					"de": "„Pour emporter des jeux à la maison, il faut une carte“. Die 15 Euro gelten pro Jahr für die Familie, nicht pro Spiel."
+				}
+			},
+			{
+				"id": "a2-short-text-0010-2",
+				"stem": "Combien de jeux peut-on emporter en même temps ?",
+				"choices": [
+					"deux",
+					"trois",
+					"quinze"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Trois jeux au maximum pendant deux semaines\": two is the number of weeks.",
+					"de": "„Trois jeux au maximum pendant deux semaines“: Zwei ist die Zahl der Wochen."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0011",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Coucou Salomé,\nJe suis désolée, je suis partie ce matin avec tes clés dans mon sac ! Je suis au travail jusqu'à 17 h. Mais j'ai laissé un double chez Mme Rocher, la gardienne : sa loge est à droite de l'entrée. Elle est là jusqu'à midi et après 15 h.\nÀ ce soir,\nAmandine"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0011-1",
+				"stem": "Salomé peut prendre une clé…",
+				"choices": [
+					"chez Mme Rocher.",
+					"au travail d'Amandine.",
+					"à midi devant l'entrée."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Amandine left a spare key \"chez Mme Rocher, la gardienne\". Salomé's own keys are in Amandine's bag at work.",
+					"de": "Amandine hat einen Zweitschlüssel „chez Mme Rocher, la gardienne“ gelassen. Salomés eigene Schlüssel sind in Amandines Tasche bei der Arbeit."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0012",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Bonjour, c'est le livreur de Colis Rapide. Je suis passé chez vous à 11 h, mais personne n'a répondu. J'ai laissé votre colis au bureau de tabac Le Narval, 3 rue de la Mairie. Vous pouvez le prendre pendant cinq jours avec une pièce d'identité. Pour une nouvelle livraison, appelez le 09 70 52 18 44."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0012-1",
+				"stem": "Où est le colis maintenant ?",
+				"choices": [
+					"chez un voisin",
+					"au bureau de tabac",
+					"à la mairie"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"J'ai laissé votre colis au bureau de tabac Le Narval\". La Mairie is only the name of the street.",
+					"de": "„J'ai laissé votre colis au bureau de tabac Le Narval“. Mairie ist nur der Name der Straße."
+				}
+			},
+			{
+				"id": "a2-short-text-0012-2",
+				"stem": "Pour prendre le colis, il faut…",
+				"choices": [
+					"appeler le livreur.",
+					"venir avant 11 h.",
+					"montrer une pièce d'identité."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Vous pouvez le prendre pendant cinq jours avec une pièce d'identité.\" The phone number is only for a new delivery.",
+					"de": "„Vous pouvez le prendre pendant cinq jours avec une pièce d'identité.“ Die Telefonnummer ist nur für eine neue Lieferung."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0013",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Trouvé au gymnase Jean-Moulin\nLundi 16 mars, après le cours de badminton de 20 h, nous avons trouvé des lunettes de vue noires dans un étui rouge, dans le vestiaire des femmes. Elles sont maintenant à l'accueil du gymnase. Passez les chercher du lundi au vendredi entre 17 h et 21 h.\nRachid, le gardien"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0013-1",
+				"stem": "Les lunettes sont maintenant…",
+				"choices": [
+					"dans le vestiaire.",
+					"à l'accueil du gymnase.",
+					"dans la salle de badminton."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Elles sont maintenant à l'accueil du gymnase.\" They were found in the changing room.",
+					"de": "„Elles sont maintenant à l'accueil du gymnase.“ Gefunden wurden sie in der Umkleide."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0014",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Résidence Les Glycines – Information\nLe mardi 12 mai 2026, le parking souterrain sera fermé de 7 h à 19 h pour des travaux de peinture. Sortez votre voiture avant 7 h. Ce jour-là, vous pouvez la garer gratuitement sur le parking du supermarché, à côté du bâtiment A. Pour une question, appelez M. Perrin au 06 12 48 73 90.\nMerci de votre patience.\nLa gardienne, Mme Le Guen"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0014-1",
+				"stem": "Pendant les travaux, on peut garer sa voiture…",
+				"choices": [
+					"sur le parking du supermarché.",
+					"chez M. Perrin.",
+					"dans le parking souterrain."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Vous pouvez la garer gratuitement sur le parking du supermarché.\" M. Perrin only answers questions, and the underground car park is closed that day.",
+					"de": "„Vous pouvez la garer gratuitement sur le parking du supermarché.“ Herr Perrin beantwortet nur Fragen, und die Tiefgarage ist an dem Tag geschlossen."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0015",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Bonjour à tous,\nPour notre covoiturage Lyon–Grenoble de samedi, il y a un changement : on ne part pas de la gare Part-Dieu, mais du parking du métro Laurent-Bonnevay, à 8 h 15. C'est plus facile pour sortir de la ville. Le prix ne change pas : 9 euros par personne. Et n'oubliez pas : une seule valise par personne !\nÉmilien"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0015-1",
+				"stem": "D'où part la voiture samedi ?",
+				"choices": [
+					"de la gare Part-Dieu",
+					"du parking du métro",
+					"du centre de Grenoble"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"on ne part pas de la gare Part-Dieu, mais du parking du métro\".",
+					"de": "„on ne part pas de la gare Part-Dieu, mais du parking du métro“."
+				}
+			},
+			{
+				"id": "a2-short-text-0015-2",
+				"stem": "Chaque passager peut prendre…",
+				"choices": [
+					"une seule valise.",
+					"deux valises.",
+					"un sac, mais pas de valise."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"une seule valise par personne\".",
+					"de": "„une seule valise par personne“, also ein Koffer pro Person."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0016",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Énergie Ouest – Avis de passage\nMadame Kowalski,\nUn technicien passera chez vous le jeudi 4 juin 2026 entre 8 h et 12 h pour lire votre compteur d'électricité. Votre compteur est dans la cave ? Alors, merci de laisser la porte de la cave ouverte ou de donner la clé à un voisin. La visite est gratuite."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0016-1",
+				"stem": "Pourquoi le technicien vient-il ?",
+				"choices": [
+					"pour changer le compteur",
+					"pour lire le compteur",
+					"pour réparer la porte de la cave"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "He comes \"pour lire votre compteur d'électricité\", not to change it.",
+					"de": "Er kommt „pour lire votre compteur d'électricité“, nicht um ihn auszutauschen."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0017",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Patinoire municipale de Rouen\nPendant les vacances de février (du 14 février au 1er mars) :\ntous les jours de 14 h à 18 h, et le vendredi de 20 h à 23 h (soirée musique).\nEntrée : 4,50 euros. Location de patins : 3 euros.\nLes gants sont obligatoires pour tout le monde, même pour les adultes."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0017-1",
+				"stem": "Qu'est-ce qu'il faut avoir pour patiner ?",
+				"choices": [
+					"un casque",
+					"ses propres patins",
+					"des gants"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Les gants sont obligatoires pour tout le monde\". Skates can be rented for 3 euros.",
+					"de": "„Les gants sont obligatoires pour tout le monde“. Schlittschuhe kann man für 3 Euro leihen."
+				}
+			},
+			{
+				"id": "a2-short-text-0017-2",
+				"stem": "La soirée musique a lieu…",
+				"choices": [
+					"le vendredi de 20 h à 23 h.",
+					"tous les jours à 18 h.",
+					"le samedi de 14 h à 18 h."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"le vendredi de 20 h à 23 h (soirée musique)\". From 14:00 to 18:00 is the normal daily time.",
+					"de": "„le vendredi de 20 h à 23 h (soirée musique)“. Von 14 bis 18 Uhr ist die normale tägliche Öffnungszeit."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0018",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Lucas, Jade,\nMamie Odette vient déjeuner dimanche. Samedi matin, j'ai besoin de vous : Lucas, tu achètes deux baguettes et une tarte aux pommes à la boulangerie ; Jade, tu ranges le salon, et dimanche, tu mets la table à midi. Moi, je fais les courses au marché pour le poulet et les légumes.\nPapa"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0018-1",
+				"stem": "Qu'est-ce que Jade doit faire samedi ?",
+				"choices": [
+					"acheter le pain",
+					"faire les courses au marché",
+					"ranger le salon"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Father writes: \"Jade, tu ranges le salon\". Lucas buys the bread and Father goes to the market.",
+					"de": "Der Vater schreibt: „Jade, tu ranges le salon“. Lucas kauft das Brot, und der Vater geht auf den Markt."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0019",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Bonsoir Aminata,\nMerci de garder Noé ce soir ! Il a déjà mangé. Il peut regarder un dessin animé jusqu'à 20 h, puis il prend son bain. Il se couche à 20 h 45, avec son lapin bleu. S'il a soif la nuit, donnez-lui seulement de l'eau, pas de jus. Nous rentrons vers 23 h.\nClaire et Benoît"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0019-1",
+				"stem": "À quelle heure Noé va-t-il au lit ?",
+				"choices": [
+					"à 20 h",
+					"à 20 h 45",
+					"à 23 h"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Il se couche à 20 h 45\". At 20:00 he has his bath, at 23:00 the parents come home.",
+					"de": "„Il se couche à 20 h 45“. Um 20 Uhr badet er, um 23 Uhr kommen die Eltern nach Hause."
+				}
+			},
+			{
+				"id": "a2-short-text-0019-2",
+				"stem": "La nuit, Noé peut boire…",
+				"choices": [
+					"du lait.",
+					"du jus.",
+					"de l'eau."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"donnez-lui seulement de l'eau, pas de jus\".",
+					"de": "„donnez-lui seulement de l'eau, pas de jus“: nur Wasser, keinen Saft."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0020",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Information du restaurant d'entreprise\nLa cantine sera fermée du lundi 20 au vendredi 24 juillet pour des travaux dans la cuisine. Pendant cette semaine, chaque salarié recevra cinq tickets-restaurant de 9 euros. Vous pouvez les utiliser dans les restaurants et les boulangeries du quartier. La salle avec les micro-ondes reste ouverte."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0020-1",
+				"stem": "Pendant les travaux, les salariés…",
+				"choices": [
+					"peuvent manger à la cantine.",
+					"doivent aider dans la cuisine.",
+					"reçoivent des tickets-restaurant."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"chaque salarié recevra cinq tickets-restaurant de 9 euros\". The canteen is closed that week.",
+					"de": "„chaque salarié recevra cinq tickets-restaurant de 9 euros“. Die Kantine ist in dieser Woche geschlossen."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0021",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Chers parents,\nLe cross du collège aura lieu le vendredi 16 octobre 2026 au parc de la Colombière. Les élèves partiront du collège à pied à 13 h 30. Merci de donner à votre enfant des chaussures de sport, une veste de pluie et une bouteille d'eau. Les parents peuvent venir encourager les coureurs à partir de 14 h 15.\nM. Bouchard, professeur de sport"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0021-1",
+				"stem": "Comment les élèves vont-ils au parc ?",
+				"choices": [
+					"en bus",
+					"à pied",
+					"en voiture avec leurs parents"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Les élèves partiront du collège à pied\".",
+					"de": "„Les élèves partiront du collège à pied“: Sie gehen zu Fuß."
+				}
+			},
+			{
+				"id": "a2-short-text-0021-2",
+				"stem": "Les parents peuvent venir au parc…",
+				"choices": [
+					"seulement le matin.",
+					"à 13 h 30.",
+					"à partir de 14 h 15."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Les parents peuvent venir encourager les coureurs à partir de 14 h 15.\" At 13:30 the pupils leave the school.",
+					"de": "„Les parents peuvent venir encourager les coureurs à partir de 14 h 15.“ Um 13.30 Uhr gehen die Schüler von der Schule los."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0022",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Bonjour madame Haddad, c'est Lou, du salon de coiffure Ciseaux d'Argent. Je suis désolée, mais je suis malade et je ne peux pas vous coiffer demain à 10 h. Ma collègue Maëlle peut vous recevoir à la même heure, ou moi, lundi à 15 h. Rappelez-nous au 03 80 46 12 97 pour nous dire votre choix. À bientôt !"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0022-1",
+				"stem": "Demain à 10 h, madame Haddad peut aller chez…",
+				"choices": [
+					"Lou, sa coiffeuse habituelle.",
+					"Maëlle, la collègue de Lou.",
+					"Lou, mais à 15 h."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Ma collègue Maëlle peut vous recevoir à la même heure\". Lou is ill and can only offer Monday at 15:00.",
+					"de": "„Ma collègue Maëlle peut vous recevoir à la même heure“. Lou ist krank und hat erst am Montag um 15 Uhr Zeit."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0023",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Cours de cuisine polonaise à domicile\nJe m'appelle Zofia, je suis étudiante à Nancy et j'adore cuisiner. Je donne des cours pour des groupes de 2 à 6 personnes. Je viens chez vous le mercredi après-midi ou le samedi. Un cours de deux heures coûte 25 euros ; le premier cours est gratuit.\nAppelez-moi au 07 81 33 50 26."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0023-1",
+				"stem": "Le premier cours coûte…",
+				"choices": [
+					"25 euros.",
+					"rien.",
+					"6 euros."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"le premier cours est gratuit\": it costs nothing. The other lessons cost 25 euros.",
+					"de": "„le premier cours est gratuit“: Er kostet nichts. Die anderen Kurse kosten 25 Euro."
+				}
+			},
+			{
+				"id": "a2-short-text-0023-2",
+				"stem": "Où ont lieu les cours ?",
+				"choices": [
+					"à l'université",
+					"chez Zofia",
+					"chez l'élève"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Je viens chez vous\": Zofia comes to the pupil's home. She only studies at the university.",
+					"de": "„Je viens chez vous“: Zofia kommt zum Schüler nach Hause. An der Universität studiert sie nur."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0024",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Clinique vétérinaire des Deux Rives\nBonjour M. Pham, le vaccin de votre chien Gribouille est à faire avant le 30 novembre 2026. Prenez rendez-vous sur notre site ou par téléphone. Pensez à apporter son carnet de santé. Attention : le samedi, la clinique ouvre seulement le matin, de 9 h à 12 h."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0024-1",
+				"stem": "Qu'est-ce que M. Pham doit apporter ?",
+				"choices": [
+					"le carnet de santé du chien",
+					"le vaccin du chien",
+					"sa carte d'identité"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Pensez à apporter son carnet de santé\" (son = the dog's). The clinic gives the vaccine.",
+					"de": "„Pensez à apporter son carnet de santé“ (son = der des Hundes). Die Impfung macht die Klinik."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0025",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Fromagerie Saint-Jean – Chez Gaëlle et Marc\nLa boutique sera fermée du mardi 7 au samedi 18 avril pour travaux. Nous rouvrirons le mardi 21 avril avec un nouveau rayon de yaourts et de beurre de la ferme. Pendant la fermeture, vous nous trouverez au marché de la place Carnot, le mercredi et le samedi matin."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0025-1",
+				"stem": "Pendant les travaux, on peut acheter leur fromage…",
+				"choices": [
+					"au marché de la place Carnot.",
+					"dans la boutique le mardi.",
+					"à la ferme de Gaëlle et Marc."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Pendant la fermeture, vous nous trouverez au marché de la place Carnot\".",
+					"de": "„Pendant la fermeture, vous nous trouverez au marché de la place Carnot“."
+				}
+			},
+			{
+				"id": "a2-short-text-0025-2",
+				"stem": "Qu'est-ce qui sera nouveau dans la boutique ?",
+				"choices": [
+					"des yaourts et du beurre",
+					"du pain de la ferme",
+					"un marché le mercredi"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "They reopen \"avec un nouveau rayon de yaourts et de beurre de la ferme\". The Wednesday market is only during the closure.",
+					"de": "Sie öffnen wieder „avec un nouveau rayon de yaourts et de beurre de la ferme“. Der Markt am Mittwoch ist nur während der Schließung."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0026",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Info trafic TER : Bonjour, votre train Nantes–Angers de 17 h 52 a un retard d'environ 25 minutes. Il partira de la voie 7 et non de la voie 4. Nous vous prions de nous excuser. Votre billet reste valable. Plus d'informations dans l'application ou auprès des agents en gare."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0026-1",
+				"stem": "De quelle voie le train part-il ?",
+				"choices": [
+					"de la voie 4",
+					"de la voie 25",
+					"de la voie 7"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Il partira de la voie 7 et non de la voie 4.\" 25 is the delay in minutes.",
+					"de": "„Il partira de la voie 7 et non de la voie 4.“ 25 ist die Verspätung in Minuten."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0027",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Bonjour Daniela,\nBienvenue à l'école de langues Horizon ! Avant votre premier cours, vous devez passer un petit test de niveau. Il dure 40 minutes et a lieu le samedi 5 septembre à 9 h 30, salle 2. Apportez seulement un stylo. Le résultat vous sera envoyé par e-mail le lundi suivant.\nL'équipe Horizon"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0027-1",
+				"stem": "Daniela recevra le résultat du test…",
+				"choices": [
+					"après son premier cours.",
+					"le samedi 5 septembre.",
+					"le lundi après le test."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Le résultat vous sera envoyé par e-mail le lundi suivant\", the Monday after the test on Saturday 5 September.",
+					"de": "„Le résultat vous sera envoyé par e-mail le lundi suivant“, also am Montag nach dem Test vom Samstag, dem 5. September."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0028",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Salut Kévin !\nTu as toujours ta grande tente ? Avec Dounia, on part camper dans les gorges du Tarn du 10 au 14 août. Est-ce que tu pourrais nous la prêter ? Je peux passer la chercher chez toi jeudi soir, après le travail. Je te la rapporterai propre, promis ! Et je t'offre un repas à notre retour.\nYanis"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0028-1",
+				"stem": "Yanis demande à Kévin de…",
+				"choices": [
+					"lui prêter sa tente.",
+					"partir camper avec eux.",
+					"lui offrir un repas."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Est-ce que tu pourrais nous la prêter ?\" (la = la tente). Yanis will offer Kévin a meal, not the other way round.",
+					"de": "„Est-ce que tu pourrais nous la prêter ?“ (la = la tente). Yanis lädt Kévin zum Essen ein, nicht umgekehrt."
+				}
+			},
+			{
+				"id": "a2-short-text-0028-2",
+				"stem": "Quand Yanis veut-il passer chez Kévin ?",
+				"choices": [
+					"le 10 août",
+					"jeudi soir",
+					"le 14 août"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Je peux passer la chercher chez toi jeudi soir\". 10 to 14 August are the camping dates.",
+					"de": "„Je peux passer la chercher chez toi jeudi soir“. Vom 10. bis 14. August ist die Campingreise."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0029",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Collecte des poubelles – Quartier des Capucins\nPoubelle grise : le lundi et le jeudi.\nPoubelle jaune (plastique, papier, cartons) : le mercredi.\nLe verre ne va dans aucune poubelle : apportez vos bouteilles aux conteneurs verts de la place Victor-Hugo.\nSortez vos poubelles le soir avant le jour de collecte, après 19 h."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0029-1",
+				"stem": "Où faut-il mettre les bouteilles en verre ?",
+				"choices": [
+					"dans les conteneurs verts",
+					"dans la poubelle jaune",
+					"dans la poubelle grise"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"apportez vos bouteilles aux conteneurs verts\": glass goes in no bin.",
+					"de": "„apportez vos bouteilles aux conteneurs verts“: Glas kommt in keine Tonne."
+				}
+			},
+			{
+				"id": "a2-short-text-0029-2",
+				"stem": "La poubelle jaune est collectée…",
+				"choices": [
+					"le mercredi.",
+					"le lundi et le jeudi.",
+					"tous les soirs après 19 h."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Poubelle jaune … : le mercredi.\" Monday and Thursday are for the grey bin.",
+					"de": "„Poubelle jaune … : le mercredi.“ Montag und Donnerstag gelten für die graue Tonne."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0030",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Restaurant Le Petit Cèpe : Bonjour Mme Diallo, nous confirmons votre réservation pour 6 personnes le samedi 21 novembre à 20 h. Votre table est sur la terrasse couverte. Merci de nous prévenir avant vendredi midi si le nombre de personnes change. Pour annuler, répondez ANNULER à ce message."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0030-1",
+				"stem": "Mme Diallo doit prévenir le restaurant si…",
+				"choices": [
+					"elle veut manger sur la terrasse.",
+					"le groupe est plus grand ou plus petit.",
+					"elle arrive avant 20 h."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Merci de nous prévenir … si le nombre de personnes change\": the group becomes bigger or smaller. The terrace table is already booked.",
+					"de": "„Merci de nous prévenir … si le nombre de personnes change“: Die Gruppe wird größer oder kleiner. Der Tisch auf der Terrasse ist schon reserviert."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0031",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Bonjour monsieur Rahmani, ici l'opticien Vue Claire, avenue de la Libération. Vos nouvelles lunettes sont arrivées. Vous pouvez venir les essayer à partir de demain, du mardi au samedi, de 9 h 30 à 19 h. Vous avez déjà payé la moitié ; il reste 95 euros à payer. N'oubliez pas d'apporter vos anciennes lunettes."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0031-1",
+				"stem": "Combien M. Rahmani doit-il encore payer ?",
+				"choices": [
+					"la moitié de 95 euros",
+					"rien",
+					"95 euros"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"il reste 95 euros à payer\". He has already paid half of the price.",
+					"de": "„il reste 95 euros à payer“. Die Hälfte des Preises hat er schon bezahlt."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0032",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "À vendre : machine à coudre électrique, achetée en 2022. Elle marche très bien. Je la vends avec son mode d'emploi et une boîte de fils. Prix : 70 euros (90 euros avec la petite table). À prendre sur place à Besançon, quartier Battant, le soir après 18 h ou le week-end.\nContact : Mme Wiśniewska, 06 45 19 82 07"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0032-1",
+				"stem": "La machine sans la table coûte…",
+				"choices": [
+					"20 euros.",
+					"90 euros.",
+					"70 euros."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Prix : 70 euros (90 euros avec la petite table)\". 90 euros is the price with the table.",
+					"de": "„Prix : 70 euros (90 euros avec la petite table)“. 90 Euro kostet sie mit dem Tisch."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0033",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Bonjour à tous,\nAprès 32 ans dans l'entreprise, Josiane part à la retraite à la fin du mois. Nous organisons un apéritif pour elle le jeudi 25 juin à 17 h 30, dans la salle du rez-de-chaussée. Si vous voulez participer au cadeau, donnez 10 euros à Florian avant mardi.\nSylvie, service du personnel"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0033-1",
+				"stem": "Pour le cadeau, il faut donner de l'argent à…",
+				"choices": [
+					"Florian.",
+					"Josiane.",
+					"Sylvie."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"donnez 10 euros à Florian avant mardi\". The present is for Josiane, and Sylvie wrote the email.",
+					"de": "„donnez 10 euros à Florian avant mardi“. Das Geschenk ist für Josiane, und Sylvie hat die E-Mail geschrieben."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0034",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Vestiaires – Salle Énergie Club\nLes casiers sont gratuits, mais vous devez apporter votre propre cadenas. Chaque soir, à 22 h, nous ouvrons tous les casiers encore fermés et nous apportons les affaires à l'accueil. Les objets oubliés restent un mois à l'accueil.\nNe laissez pas d'argent dans les casiers."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0034-1",
+				"stem": "Pour utiliser un casier, il faut…",
+				"choices": [
+					"payer à l'accueil.",
+					"avoir son cadenas.",
+					"demander une clé."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"vous devez apporter votre propre cadenas\". The lockers are free.",
+					"de": "„vous devez apporter votre propre cadenas“. Die Schließfächer sind kostenlos."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0035",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Objet : concert du 12 mars reporté\nBonjour,\nÀ cause d'un problème technique dans la salle La Cigogne, à Colmar, le concert de Malo Kerrien du jeudi 12 mars est reporté. Il aura lieu le samedi 9 mai, à la même heure. Vos billets restent valables. Si vous ne pouvez pas venir à la nouvelle date, vous serez remboursé : écrivez-nous avant le 31 mars."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0035-1",
+				"stem": "Le concert aura lieu…",
+				"choices": [
+					"le jeudi 12 mars.",
+					"le 31 mars.",
+					"le samedi 9 mai."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Il aura lieu le samedi 9 mai\". 12 March was the old date.",
+					"de": "„Il aura lieu le samedi 9 mai“. Der 12. März war das alte Datum."
+				}
+			},
+			{
+				"id": "a2-short-text-0035-2",
+				"stem": "Pour être remboursé, il faut…",
+				"choices": [
+					"acheter un nouveau billet.",
+					"écrire avant le 31 mars.",
+					"aller à la salle le 9 mai."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"vous serez remboursé : écrivez-nous avant le 31 mars\". The old tickets are still valid, so no new ticket is needed.",
+					"de": "„vous serez remboursé : écrivez-nous avant le 31 mars“. Die alten Karten bleiben gültig, eine neue braucht man nicht."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0036",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Vide-grenier de Saint-Malo – dimanche 7 juin 2026\nVous voulez vendre vos vieux objets ? Inscrivez-vous à la mairie avant le 29 mai. Une place de 3 mètres coûte 12 euros. Les vendeurs arrivent à 6 h 30 ; les visiteurs peuvent venir à partir de 8 h. Attention : on ne vend pas de nourriture ni de boissons."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0036-1",
+				"stem": "Les vendeurs doivent s'inscrire…",
+				"choices": [
+					"avant le 29 mai.",
+					"le dimanche 7 juin.",
+					"à partir de 8 h."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Inscrivez-vous à la mairie avant le 29 mai.\" 7 June is the day of the sale.",
+					"de": "„Inscrivez-vous à la mairie avant le 29 mai.“ Der 7. Juni ist der Tag des Flohmarkts."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0037",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Chers parents,\nLe bus de la médiathèque viendra à l'école le lundi 28 septembre. Le matin, chaque classe choisira des livres avec son enseignant. L'après-midi, les parents pourront emprunter des livres pour eux. Pour cela, rendez le papier rose avant vendredi. C'est gratuit.\nL'équipe de l'école Jules-Ferry"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0037-1",
+				"stem": "L'après-midi, le bus de la médiathèque est pour…",
+				"choices": [
+					"chaque classe.",
+					"les parents.",
+					"les enseignants."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"L'après-midi, les parents pourront emprunter des livres pour eux.\" The classes and their teachers come in the morning.",
+					"de": "„L'après-midi, les parents pourront emprunter des livres pour eux.“ Die Klassen kommen mit ihren Lehrkräften am Vormittag."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0038",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Rayan,\nJe rentre tard ce soir, vers 21 h, à cause d'une réunion. Quand tu rentres, sors le linge de la machine et mets-le sur le séchoir, dans la salle de bains. Ne le mets pas sur le balcon : il va pleuvoir. Il y a des lasagnes à réchauffer pour ton dîner.\nBisous,\nMaman"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0038-1",
+				"stem": "Où Rayan doit-il mettre le linge ?",
+				"choices": [
+					"sur le balcon",
+					"dans la salle de bains",
+					"dans la machine"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"mets-le sur le séchoir, dans la salle de bains\". Not on the balcony, because it will rain.",
+					"de": "„mets-le sur le séchoir, dans la salle de bains“. Nicht auf den Balkon, weil es regnen wird."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0039",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Randonnée du club Les Pas Légers – dimanche 19 avril\nRendez-vous à 8 h devant l'office de tourisme de Foix. La balade fait 14 km et dure environ cinq heures. Apportez votre pique-nique, deux litres d'eau et de bonnes chaussures. S'il pleut beaucoup, on fera la sortie le dimanche suivant : regardez vos messages samedi soir."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0039-1",
+				"stem": "Qu'est-ce que chaque marcheur doit apporter ?",
+				"choices": [
+					"son repas de midi",
+					"un litre d'eau",
+					"un plan de Foix"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Apportez votre pique-nique\": a packed lunch. They need two litres of water, not one.",
+					"de": "„Apportez votre pique-nique“: ein Mittagessen zum Mitnehmen. Wasser braucht man zwei Liter, nicht einen."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0040",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Camping Les Oliviers – Accueil\nL'accueil est ouvert de 8 h à 12 h et de 15 h à 20 h. Le code du wifi est donné à l'accueil ; il change chaque semaine. Le pain frais se commande le jour d'avant, jusqu'à 18 h. On le prend à l'accueil à partir de 7 h 30. La piscine est ouverte de 10 h à 19 h."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0040-1",
+				"stem": "Pour avoir du pain frais le matin, il faut…",
+				"choices": [
+					"le prendre à 7 h à la boulangerie.",
+					"venir à l'accueil à 8 h pour le commander.",
+					"le commander le jour d'avant."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Le pain frais se commande le jour d'avant, jusqu'à 18 h.\" It is collected at reception from 7:30.",
+					"de": "„Le pain frais se commande le jour d'avant, jusqu'à 18 h.“ Abholen kann man es ab 7.30 Uhr an der Rezeption."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0041",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Bonjour M. Ferreira,\nAprès votre appel, un technicien viendra réparer votre box internet le mercredi 18 février 2026, entre 13 h et 17 h. Il vous téléphonera trente minutes avant d'arriver. Une personne de plus de 18 ans doit être présente. La réparation est gratuite.\nLe service clients NetDuo"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0041-1",
+				"stem": "Avant d'arriver, le technicien va…",
+				"choices": [
+					"téléphoner à M. Ferreira.",
+					"envoyer un message à 13 h.",
+					"demander de l'argent."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Il vous téléphonera trente minutes avant d'arriver.\" The repair is free.",
+					"de": "„Il vous téléphonera trente minutes avant d'arriver.“ Die Reparatur ist kostenlos."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0042",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Auto-école Rivière\nBonjour Tiphaine, ta leçon de conduite de vendredi 17 h est déplacée au samedi 8 h 30, parce que ton moniteur, Jérôme, a une formation ce jour-là. Le rendez-vous est toujours devant l'auto-école. Si l'horaire ne te va pas, appelle-nous avant jeudi soir.\nÀ samedi !"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0042-1",
+				"stem": "Pourquoi la leçon change-t-elle de jour ?",
+				"choices": [
+					"Tiphaine n'est pas libre vendredi.",
+					"L'auto-école est fermée vendredi.",
+					"Le moniteur a une formation."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The lesson moves \"parce que ton moniteur, Jérôme, a une formation ce jour-là\".",
+					"de": "Die Stunde wird verschoben, „parce que ton moniteur, Jérôme, a une formation ce jour-là“."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0043",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Yoga au parc de la Citadelle\nTout l'été, Malika vous propose une séance de yoga en plein air, chaque dimanche à 9 h, près de l'entrée principale du parc. Apportez votre tapis et une bouteille d'eau. Le cours est pour tous les niveaux. Prix libre : vous donnez ce que vous voulez. S'il pleut, il n'y a pas de cours."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0043-1",
+				"stem": "Combien coûte une séance ?",
+				"choices": [
+					"9 euros",
+					"on donne ce qu'on veut",
+					"c'est gratuit le dimanche"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Prix libre : vous donnez ce que vous voulez.\" 9 is the time of the class, not a price.",
+					"de": "„Prix libre : vous donnez ce que vous voulez.“ 9 ist die Uhrzeit, kein Preis."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0044",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Garage Bellevue – Contrôle technique\nBonjour M. Dumont, le contrôle technique de votre voiture doit être fait avant le 15 décembre 2026. Prenez rendez-vous en ligne ou au 05 56 72 30 14. Le contrôle dure environ 45 minutes et coûte 79 euros. Vous pouvez attendre dans notre salle, avec un café offert."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0044-1",
+				"stem": "Le contrôle technique coûte…",
+				"choices": [
+					"79 euros.",
+					"45 euros.",
+					"15 euros."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The check \"coûte 79 euros\". 45 is the length in minutes, and 15 December is the last day for the check.",
+					"de": "Die Prüfung „coûte 79 euros“. 45 sind die Minuten, die sie dauert, und der 15. Dezember ist der letzte Termin."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0045",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Bonjour les parents,\nLe match des moins de 11 ans de samedi n'est pas à Tarbes, mais au stade de Lourdes, à 14 h. Le rendez-vous au club est à 12 h 45. Nous avons besoin de deux parents avec une voiture pour emmener les enfants. Si vous pouvez conduire, répondez à ce message.\nSportivement,\nThibault, l'entraîneur"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0045-1",
+				"stem": "Où a lieu le match samedi ?",
+				"choices": [
+					"à Tarbes",
+					"au club",
+					"à Lourdes"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"n'est pas à Tarbes, mais au stade de Lourdes\". The club is only the meeting point.",
+					"de": "„n'est pas à Tarbes, mais au stade de Lourdes“. Der Verein ist nur der Treffpunkt."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0046",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Réservation des salles de réunion\nÀ partir du 1er octobre, il faut réserver les salles sur l'agenda en ligne, et non plus à l'accueil. Une réservation dure au maximum deux heures. Si vous n'utilisez pas la salle, annulez votre réservation. Après chaque réunion, merci d'éteindre l'écran et de laisser la salle propre.\nLe service général"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0046-1",
+				"stem": "À partir du 1er octobre, on réserve une salle…",
+				"choices": [
+					"à l'accueil.",
+					"sur l'agenda en ligne.",
+					"pour une journée entière."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"il faut réserver les salles sur l'agenda en ligne, et non plus à l'accueil\". A booking lasts at most two hours.",
+					"de": "„il faut réserver les salles sur l'agenda en ligne, et non plus à l'accueil“. Eine Reservierung dauert höchstens zwei Stunden."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0047",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Salut Margaux !\nMon avion de Lisbonne a 40 minutes de retard : j'arrive à 21 h 10 au lieu de 20 h 30. Et ce n'est pas le terminal 1, c'est le terminal 2. Attends-moi au café à côté de la sortie B, pas dans la voiture. J'ai une grosse valise, tu pourras m'aider ?\nMerci ! Lena"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0047-1",
+				"stem": "Margaux doit attendre Lena…",
+				"choices": [
+					"au café près de la sortie B.",
+					"dans la voiture.",
+					"au terminal 1."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Attends-moi au café à côté de la sortie B, pas dans la voiture.\" The plane arrives at terminal 2, not 1.",
+					"de": "„Attends-moi au café à côté de la sortie B, pas dans la voiture.“ Das Flugzeug kommt an Terminal 2 an, nicht an Terminal 1."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0048",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Pressing des Halles\nBonjour madame Lemoine, votre manteau et vos deux chemises sont prêts. La tache sur le manteau est partie, mais pas complètement. Vous pouvez venir les chercher du lundi au samedi, de 8 h 30 à 19 h. N'oubliez pas votre ticket. Total à payer : 27,50 euros."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0048-1",
+				"stem": "Pour le manteau, le pressing dit que…",
+				"choices": [
+					"la tache est partie complètement.",
+					"la tache est encore un peu là.",
+					"le manteau n'est pas encore prêt."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"La tache sur le manteau est partie, mais pas complètement\": a little of the stain is still there. The coat is ready.",
+					"de": "„La tache sur le manteau est partie, mais pas complètement“: Ein bisschen vom Fleck ist noch da. Der Mantel ist fertig."
+				}
+			}
+		]
+	}
+]

@@ -1850,10 +1850,10 @@
         "id": "hsk2-frequency-adverbs",
         "level": "hsk-2",
         "title": "常 and 经常: often",
-        "summary": "常常 and 经常 before the verb mean often; 常 is the short written form.",
+        "summary": "常常 and 经常 before the verb mean often; 常 is a shorter form, mostly before a one-syllable verb.",
         "pattern": [
           "subject + 常常 / 经常 + verb",
-          "subject + 常 + verb (written)"
+          "subject + 常 + one-syllable verb"
         ],
         "body": [
           "常常 (chángcháng) and 经常 (jīngcháng) mean often and stand before the verb: 我经常去图书馆, 他常常迟到. 常 is a shorter form, used mostly before a one-syllable verb: 常去, 常来玩儿. They describe a habit, not a single occasion.",
@@ -2827,7 +2827,7 @@
           "verb + A 跟 B"
         ],
         "body": [
-          "跟 (gēn) can join two nouns or pronouns like 和: 老师跟学生, 爸爸跟妈妈, 我跟他. It is more spoken; 和 is the general form. The two joined words can usually swap places. Do not use 跟 or 和 to join clauses; use a clause conjunction such as 但是.",
+          "跟 (gēn) can join two nouns or pronouns like 和: 老师跟学生, 爸爸跟妈妈, 我跟他. It is more spoken; 和 is the general form. The two joined words can usually swap places. Do not use 跟 or 和 to join clauses; link clauses with an adverb such as 也 or 还 (他会唱歌，也会跳舞), or with 但是 when they contrast.",
           "Do not mix it up with the preposition 跟 (跟我来): as a conjunction, the two nouns form one subject and often take 都.",
           "The contrast example uses 和: 我家有一只猫和一只狗. 和 is neutral and common in writing; like 跟 it joins nouns, not clauses."
         ],
@@ -3502,7 +3502,7 @@
             "translation": "Your Chinese is really good!",
             "focus": "啊",
             "distractors": [
-              "吗",
+              "地",
               "过",
               "着"
             ],
@@ -5772,7 +5772,7 @@
           {
             "id": "hsk2-existential-zhe-1",
             "text": "桌子上放着一本书。",
-            "reading": "zhuōzi shàng fàng zhe yì běn shū.",
+            "reading": "zhuōzi shang fàng zhe yì běn shū.",
             "translation": "There is a book on the table.",
             "focus": "着",
             "distractors": [
@@ -5789,7 +5789,7 @@
           {
             "id": "hsk2-existential-zhe-2",
             "text": "墙上挂着一幅画。",
-            "reading": "qiáng shàng guà zhe yì fú huà.",
+            "reading": "qiáng shang guà zhe yì fú huà.",
             "translation": "There is a picture on the wall.",
             "focus": "着",
             "distractors": [
@@ -6778,7 +6778,7 @@
           {
             "id": "hsk2-continuous-aspect-1",
             "text": "树上挂着很多苹果。",
-            "reading": "shù shàng guà zhe hěn duō píngguǒ.",
+            "reading": "shù shang guà zhe hěn duō píngguǒ.",
             "translation": "Many apples are hanging on the tree.",
             "focus": "着",
             "distractors": [
@@ -6812,7 +6812,7 @@
           {
             "id": "hsk2-continuous-aspect-3",
             "text": "床上躺着一只猫。",
-            "reading": "chuáng shàng tǎng zhe yì zhī māo.",
+            "reading": "chuáng shang tǎng zhe yì zhī māo.",
             "translation": "A cat is lying on the bed.",
             "focus": "着",
             "distractors": [

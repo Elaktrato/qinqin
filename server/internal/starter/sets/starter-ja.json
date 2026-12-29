@@ -135,7 +135,7 @@
   {"form": "野球", "reading": "やきゅう", "gloss": "baseball", "picture": {"pack": "images-openmoji", "concept": "26BE", "target": "j:1537300"}},
   {"form": "泳ぐ", "reading": "およぐ", "gloss": "to swim", "picture": {"pack": "images-mulberry", "concept": "swim_to", "target": "j:1174340"}},
   {"form": "音楽", "reading": "おんがく", "gloss": "music", "picture": {"pack": "images-openmoji", "concept": "1F3B5"}},
-  {"form": "聞く", "reading": "きく", "gloss": "to listen", "picture": {"pack": "images-mulberry", "concept": "hear_to", "target": "j:1591110"}},
+  {"form": "聞く", "reading": "きく", "gloss": "to hear; to listen", "picture": {"pack": "images-mulberry", "concept": "hear_to", "target": "j:1591110"}},
   {"form": "犬", "reading": "いぬ", "gloss": "dog", "picture": {"pack": "images-openmoji", "concept": "1F415"}},
   {"form": "猫", "reading": "ねこ", "gloss": "cat", "picture": {"pack": "images-openmoji", "concept": "1F408"}},
   {"form": "魚", "reading": "さかな", "gloss": "fish", "picture": {"pack": "images-openmoji", "concept": "1F41F"}},
