@@ -1,0 +1,560 @@
+{
+	"about": "The LibriVox audiobooks shelf (docs/contracts/audiobooks/README.md). Each book is a LibriVox recording and the Project Gutenberg text it was read from; prep.py cuts each section's text out of the Gutenberg file between its `start` and `end` lines (the last line equal to `start`, or containing the text after `text:`; `end` is the first such line after it), align.py times its words on the section's recording, build.py writes the book into the server.",
+	"books": [
+		{
+			"id": "de-grimm-maerchen",
+			"language": "de",
+			"level": "B1",
+			"title": "Märchen der Brüder Grimm",
+			"author": "Jacob und Wilhelm Grimm",
+			"authorDied": 1863,
+			"librivox": 445,
+			"archive": "grimm_maerchen_1_librivox",
+			"gutenberg": 77905,
+			"edition": "Deutsche Märchen gesammelt durch die Brüder Grimm, herausgegeben von M. Thilo-Luyken (1921)",
+			"sections": [
+				{
+					"n": 31,
+					"title": "Rotkäppchen",
+					"start": "Rotkäppchen",
+					"end": "Der Hund und der Sperling"
+				},
+				{
+					"n": 20,
+					"title": "Frau Holle",
+					"start": "Frau Holle",
+					"end": "Die drei Vügelkens"
+				},
+				{
+					"n": 32,
+					"title": "Rumpelstilzchen",
+					"start": "Rumpelstilzchen",
+					"end": "Schneeweißchen und Rosenrot"
+				},
+				{
+					"n": 23,
+					"title": "Jorinde und Joringel",
+					"start": "Jorinde und Joringel",
+					"end": "Die Rübe"
+				},
+				{
+					"n": 5,
+					"title": "Die Lebenszeit",
+					"start": "Die Lebenszeit",
+					"end": "Der Gevatter Tod"
+				},
+				{
+					"n": 22,
+					"title": "Hans im Glück",
+					"start": "Hans im Glück",
+					"end": "Das Wasser des Lebens"
+				}
+			]
+		},
+		{
+			"id": "de-kafka-landarzt",
+			"language": "de",
+			"level": "B2",
+			"title": "Kleine Erzählungen",
+			"author": "Franz Kafka",
+			"authorDied": 1924,
+			"librivox": 1599,
+			"archive": "landarzt_0807_librivox",
+			"gutenberg": 21989,
+			"edition": "Ein Landarzt. Kleine Erzählungen (Kurt Wolff, 1919)",
+			"sections": [
+				{
+					"n": 1,
+					"title": "Der neue Advokat",
+					"start": "Der neue Advokat.",
+					"end": "Ein Landarzt."
+				},
+				{
+					"n": 3,
+					"title": "Auf der Galerie",
+					"start": "Auf der Galerie.",
+					"end": "Ein altes Blatt."
+				},
+				{
+					"n": 5,
+					"title": "Vor dem Gesetz",
+					"start": "Vor dem Gesetz.",
+					"end": "Schakale und Araber."
+				},
+				{
+					"n": 8,
+					"title": "Das nächste Dorf",
+					"start": "Das nächste Dorf.",
+					"end": "Eine kaiserliche Botschaft."
+				},
+				{
+					"n": 9,
+					"title": "Eine kaiserliche Botschaft",
+					"start": "Eine kaiserliche Botschaft.",
+					"end": "Die Sorge des Hausvaters."
+				},
+				{
+					"n": 10,
+					"title": "Die Sorge des Hausvaters",
+					"start": "Die Sorge des Hausvaters.",
+					"end": "Elf Söhne."
+				}
+			]
+		},
+		{
+			"id": "de-busch-max-und-moritz",
+			"language": "de",
+			"level": "B1",
+			"title": "Max und Moritz",
+			"author": "Wilhelm Busch",
+			"authorDied": 1908,
+			"librivox": 539,
+			"archive": "max_und_moritz2_librivox",
+			"gutenberg": 17161,
+			"edition": "Max und Moritz, 53. Auflage (Braun und Schneider, 1906)",
+			"sections": [
+				{
+					"n": 1,
+					"title": "Max und Moritz",
+					"start": "_VORWORT._",
+					"end": "text:*** END"
+				}
+			]
+		},
+		{
+			"id": "fr-lemaitre-abc",
+			"language": "fr",
+			"level": "A2",
+			"title": "ABC : Petits contes",
+			"author": "Jules Lemaître",
+			"authorDied": 1914,
+			"librivox": 11051,
+			"archive": "abcpetitscontes_1609_librivox",
+			"gutenberg": 30117,
+			"edition": "ABC, petits contes (Mame, 1919)",
+			"sections": [
+				{
+					"n": 2,
+					"title": "Âne",
+					"start": "ANE",
+					"end": "BÉLIER"
+				},
+				{
+					"n": 3,
+					"title": "Bélier",
+					"start": "BÉLIER",
+					"end": "CANARD"
+				},
+				{
+					"n": 4,
+					"title": "Canard",
+					"start": "CANARD",
+					"end": "DEMOISELLE"
+				},
+				{
+					"n": 5,
+					"title": "Demoiselle",
+					"start": "DEMOISELLE",
+					"end": "ESCARGOT"
+				},
+				{
+					"n": 6,
+					"title": "Escargot",
+					"start": "ESCARGOT",
+					"end": "FOURMI"
+				},
+				{
+					"n": 7,
+					"title": "Fourmi",
+					"start": "FOURMI",
+					"end": "GATEAU"
+				},
+				{
+					"n": 8,
+					"title": "Gâteau",
+					"start": "GATEAU",
+					"end": "HIRONDELLE"
+				},
+				{
+					"n": 9,
+					"title": "Hirondelle",
+					"start": "HIRONDELLE",
+					"end": "IBIS"
+				},
+				{
+					"n": 10,
+					"title": "Ibis",
+					"start": "IBIS",
+					"end": "JOUETS"
+				},
+				{
+					"n": 11,
+					"title": "Jouets",
+					"start": "JOUETS",
+					"end": "KANGOUROU"
+				},
+				{
+					"n": 12,
+					"title": "Kangourou",
+					"start": "KANGOUROU",
+					"end": "LOUP"
+				},
+				{
+					"n": 13,
+					"title": "Loup",
+					"start": "LOUP",
+					"end": "MOINEAU"
+				},
+				{
+					"n": 14,
+					"title": "Moineau",
+					"start": "MOINEAU",
+					"end": "NEIGE"
+				},
+				{
+					"n": 15,
+					"title": "Neige",
+					"start": "NEIGE",
+					"end": "OREILLE"
+				},
+				{
+					"n": 16,
+					"title": "Oreille",
+					"start": "OREILLE",
+					"end": "POIS"
+				},
+				{
+					"n": 17,
+					"title": "Pois",
+					"start": "POIS",
+					"end": "QUEUE"
+				},
+				{
+					"n": 18,
+					"title": "Queue",
+					"start": "QUEUE",
+					"end": "ROSSIGNOL"
+				},
+				{
+					"n": 19,
+					"title": "Rossignol",
+					"start": "ROSSIGNOL",
+					"end": "SAPIN"
+				},
+				{
+					"n": 20,
+					"title": "Sapin",
+					"start": "SAPIN",
+					"end": "TORTUE"
+				},
+				{
+					"n": 21,
+					"title": "Tortue",
+					"start": "TORTUE",
+					"end": "UNIVERS"
+				},
+				{
+					"n": 22,
+					"title": "Univers",
+					"start": "UNIVERS",
+					"end": "VIOLETTES"
+				},
+				{
+					"n": 23,
+					"title": "Violettes",
+					"start": "VIOLETTES",
+					"end": "XAVIER"
+				},
+				{
+					"n": 24,
+					"title": "Xavier",
+					"start": "XAVIER",
+					"end": "YVONNE"
+				},
+				{
+					"n": 25,
+					"title": "Yvonne",
+					"start": "YVONNE",
+					"end": "ZÉRO"
+				},
+				{
+					"n": 26,
+					"title": "Zéro",
+					"start": "ZÉRO",
+					"end": "text:*** END"
+				}
+			]
+		},
+		{
+			"id": "fr-daudet-moulin",
+			"language": "fr",
+			"level": "B2",
+			"title": "Lettres de mon moulin (choix)",
+			"author": "Alphonse Daudet",
+			"authorDied": 1897,
+			"librivox": 2629,
+			"archive": "lettres_de_mon_moulin_naf_0901_librivox",
+			"gutenberg": 11770,
+			"edition": "Lettres de mon moulin (Fasquelle, 1869 text)",
+			"sections": [
+				{
+					"n": 1,
+					"title": "Installation",
+					"start": "INSTALLATION",
+					"end": "LA DILIGENCE DE BEAUCAIRE"
+				},
+				{
+					"n": 3,
+					"title": "Le secret de maître Cornille",
+					"start": "LE SECRET DE MAITRE CORNILLE",
+					"end": "LA CHÈVRE DE M. SEGUIN"
+				},
+				{
+					"n": 4,
+					"title": "La chèvre de monsieur Seguin",
+					"start": "LA CHÈVRE DE M. SEGUIN",
+					"end": "LES ÉTOILES"
+				},
+				{
+					"n": 5,
+					"title": "Les étoiles",
+					"start": "LES ÉTOILES",
+					"end": "L'ARLÉSIENNE"
+				},
+				{
+					"n": 11,
+					"title": "Le curé de Cucugnan",
+					"start": "LE CURÉ DE CUCUGNAN.",
+					"end": "LES VIEUX."
+				}
+			]
+		},
+		{
+			"id": "es-quiroga-cuentos",
+			"language": "es",
+			"level": "B2",
+			"title": "Cuentos de amor de locura y de muerte (selección)",
+			"author": "Horacio Quiroga",
+			"authorDied": 1937,
+			"librivox": 7613,
+			"archive": "cuentosquiroga_1312_librivox",
+			"gutenberg": 13507,
+			"edition": "Cuentos de amor de locura y de muerte (Buenos Aires, 1917)",
+			"sections": [
+				{
+					"n": 3,
+					"title": "El solitario",
+					"start": "#EL SOLITARIO#",
+					"end": "#LA MUERTE DE ISOLDA#"
+				},
+				{
+					"n": 7,
+					"title": "Los buques suicidantes",
+					"start": "#LOS BUQUES SUICIDANTES#",
+					"end": "#EL ALMOHADON DE PLUMA#"
+				},
+				{
+					"n": 8,
+					"title": "El almohadón de pluma",
+					"start": "#EL ALMOHADON DE PLUMA#",
+					"end": "#EL PERRO RABIOSO#"
+				},
+				{
+					"n": 10,
+					"title": "A la deriva",
+					"start": "#A LA DERIVA#",
+					"end": "#LA INSOLACION#"
+				}
+			]
+		},
+		{
+			"id": "es-blasco-cuentos-valencianos",
+			"language": "es",
+			"level": "B2",
+			"title": "Cuentos valencianos (selección)",
+			"author": "Vicente Blasco Ibáñez",
+			"authorDied": 1928,
+			"librivox": 20413,
+			"archive": "cuentosvalencianos_2407_librivox",
+			"gutenberg": 66514,
+			"edition": "Cuentos valencianos (F. Sempere y Compañía, Valencia)",
+			"sections": [
+				{
+					"n": 7,
+					"title": "La caperuza",
+					"start": "La caperuza",
+					"end": "Noche de bodas"
+				},
+				{
+					"n": 13,
+					"title": "En la puerta del cielo",
+					"start": "En la puerta del cielo",
+					"end": "El establo de Eva"
+				},
+				{
+					"n": 14,
+					"title": "El establo de Eva",
+					"start": "El establo de Eva",
+					"end": "La tumba de Alí-Bellús"
+				},
+				{
+					"n": 15,
+					"title": "La tumba de Alí-Bellús",
+					"start": "La tumba de Alí-Bellús",
+					"end": "El dragón del Patriarca"
+				}
+			]
+		},
+		{
+			"id": "es-becquer-leyendas",
+			"language": "es",
+			"level": "B2",
+			"title": "Leyendas (selección)",
+			"author": "Gustavo Adolfo Bécquer",
+			"authorDied": 1870,
+			"librivox": 5079,
+			"archive": "leyendas_becquer_1208_librivox",
+			"gutenberg": 10814,
+			"edition": "Legends, Tales and Poems, ed. Everett Ward Olmsted (Ginn, 1907), Spanish text",
+			"sections": [
+				{
+					"n": 20,
+					"title": "Los ojos verdes",
+					"start": "LOS OJOS VERDES",
+					"end": "LA CORZA BLANCA"
+				},
+				{
+					"n": 11,
+					"title": "La ajorca de oro",
+					"start": "LA AJORCA DEL ORO",
+					"end": "EL CRISTO DE LA CALAVERA"
+				},
+				{
+					"n": 19,
+					"title": "Las hojas secas",
+					"start": "LAS HOJAS SECAS",
+					"end": "RIMAS"
+				}
+			]
+		},
+		{
+			"id": "en-potter-tales",
+			"language": "en",
+			"level": "A2",
+			"title": "The Tale of Peter Rabbit and others",
+			"author": "Beatrix Potter",
+			"authorDied": 1943,
+			"librivox": 15229,
+			"archive": "thetaleofpeterrabbitandothers_2008_librivox",
+			"gutenberg": 14838,
+			"edition": "The first Frederick Warne editions (1902–1909), one Gutenberg book per tale",
+			"sections": [
+				{
+					"n": 1,
+					"title": "The Tale of Peter Rabbit",
+					"gutenberg": 14838,
+					"start": "text:Once upon a time there were four little Rabbits",
+					"end": "THE END"
+				},
+				{
+					"n": 2,
+					"title": "The Tale of Tom Kitten",
+					"gutenberg": 14837,
+					"start": "text:Once upon a time there were three little kittens",
+					"end": "text:End of Project Gutenberg"
+				},
+				{
+					"n": 3,
+					"title": "The Tale of Squirrel Nutkin",
+					"gutenberg": 14872,
+					"start": "text:This is a Tale about a tail",
+					"end": "THE END"
+				},
+				{
+					"n": 4,
+					"title": "The Tale of Benjamin Bunny",
+					"gutenberg": 14407,
+					"start": "text:One morning a little rabbit sat on a bank",
+					"end": "THE END"
+				},
+				{
+					"n": 6,
+					"title": "The Tale of the Flopsy Bunnies",
+					"gutenberg": 14220,
+					"start": "text:It is said that the effect of eating too much lettuce",
+					"end": "THE TALE OF THE FLOPSY BUNNIES"
+				}
+			]
+		},
+		{
+			"id": "en-wilde-happy-prince",
+			"language": "en",
+			"level": "B1",
+			"title": "The Happy Prince and other tales",
+			"author": "Oscar Wilde",
+			"authorDied": 1900,
+			"librivox": 421,
+			"archive": "hpot_librivox",
+			"gutenberg": 902,
+			"edition": "The Happy Prince and Other Tales (David Nutt, seventh impression)",
+			"sections": [
+				{
+					"n": 1,
+					"title": "The Happy Prince",
+					"start": "The Happy Prince.",
+					"end": "The Nightingale and the Rose."
+				},
+				{
+					"n": 2,
+					"title": "The Nightingale and the Rose",
+					"start": "The Nightingale and the Rose.",
+					"end": "The Selfish Giant."
+				},
+				{
+					"n": 3,
+					"title": "The Selfish Giant",
+					"start": "The Selfish Giant.",
+					"end": "The Devoted Friend."
+				}
+			]
+		},
+		{
+			"id": "en-kipling-just-so",
+			"language": "en",
+			"level": "B2",
+			"title": "Just So Stories (a choice)",
+			"author": "Rudyard Kipling",
+			"authorDied": 1936,
+			"librivox": 585,
+			"archive": "just_so_stories",
+			"gutenberg": 2781,
+			"edition": "Just So Stories (Macmillan, 1902)",
+			"sections": [
+				{
+					"n": 1,
+					"title": "How the Whale got his Throat",
+					"start": "HOW THE WHALE GOT HIS THROAT",
+					"end": "HOW THE CAMEL GOT HIS HUMP"
+				},
+				{
+					"n": 2,
+					"title": "How the Camel got his Hump",
+					"start": "HOW THE CAMEL GOT HIS HUMP",
+					"end": "HOW THE RHINOCEROS GOT HIS SKIN"
+				},
+				{
+					"n": 3,
+					"title": "How the Rhinoceros got his Skin",
+					"start": "HOW THE RHINOCEROS GOT HIS SKIN",
+					"end": "HOW THE LEOPARD GOT HIS SPOTS"
+				},
+				{
+					"n": 5,
+					"title": "The Elephant’s Child",
+					"start": "THE ELEPHANT’S CHILD",
+					"end": "THE SING-SONG OF OLD MAN KANGAROO"
+				}
+			]
+		}
+	]
+}
