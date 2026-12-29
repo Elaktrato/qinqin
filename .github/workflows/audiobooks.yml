@@ -76,15 +76,14 @@ jobs:
           if [ "${TEXTS:-false}" = "true" ]; then
             for book in $books; do
               python3 scripts/audiobooks/prep.py --book "$book" --work "$work" --texts-only
-              mkdir -p "$out/$book"
-              cp "$work/$book"/*.txt "$out/$book/"
+              cp -r "$work/$book" "$out/$book"
             done
             exit 0
           fi
           printf '## %s\n\n| Book | Section | Heard as written | Words |\n| --- | --- | --- | --- |\n' "$LANGUAGE" >> "$GITHUB_STEP_SUMMARY"
           for book in $books; do
             python3 scripts/audiobooks/prep.py --book "$book" --work "$work"
-            for txt in "$work/$book"/*.txt; do
+            for txt in "$work/$book"/[0-9][0-9].txt; do
               base="${txt%.txt}"
               "$py" scripts/audiobooks/align.py --lang "$LANGUAGE" --audio "$base.mp3" --text "$txt" --out "$base.timing.json"
             done

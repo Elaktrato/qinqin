@@ -6,7 +6,7 @@ Usage: prep.py --book de-grimm-maerchen --work /tmp/audiobooks [--texts-only]
 For each section it writes <work>/<book>/<n>.mp3 (the LibriVox 64 kbit/s MP3, from archive.org) and <n>.txt (the
 section's paragraphs, one per block, blocks split by a blank line). The text comes from the section's or the book's
 library (`gutenberg`: a Project Gutenberg book number; `aozora`: an Aozora Bunko XHTML file; `wikisource`: a Wikisource
-page; `libru`: a page of Lib.ru's classics), made into plain lines first (<work>/<book>/source-<n>.txt, kept so a maintainer can choose the markers). The
+page; `libru`: a page of Lib.ru's classics), made into plain lines first (<work>/<book>/sources/<n>.txt, kept so a maintainer can choose the markers). The
 cut keeps the lines after the `start` line up to the `end` line and cleans them: Gutenberg's [Illustration] and
 [Footnote] blocks, footnote marks such as [1], italics underscores and #headings# are dropped, "--" becomes a dash.
 The heading itself is the section's title (shelf.json) and is not part of the text. In Chinese and Japanese the lines
@@ -236,7 +236,8 @@ def main():
             get(lv["listen_url"].replace("http://", "https://"), os.path.join(out, f"{sec['n']:02d}.mp3"))
         spec = sec if any(k in sec for k in LIBRARIES) else book
         text = source(spec, args.work)
-        with open(os.path.join(out, f"source-{sec['n']:02d}.txt"), "w", encoding="utf-8") as f:
+        os.makedirs(os.path.join(out, "sources"), exist_ok=True)
+        with open(os.path.join(out, "sources", f"{sec['n']:02d}.txt"), "w", encoding="utf-8") as f:
             f.write(text)
         try:
             body = cut(text, sec["start"], sec["end"])
