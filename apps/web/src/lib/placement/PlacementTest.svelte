@@ -89,9 +89,11 @@
 			onchange={(e) => (chosen = Number((e.currentTarget as HTMLSelectElement).value))}
 		/>
 		<p class="hint" aria-live="polite">
-			{position === 0 || fresh === 0
-				? t('settings.known.nothingNew')
-				: t('settings.known.preview', { count: fresh })}
+			{position === 0
+				? t('settings.placement.nothingMarked')
+				: fresh === 0
+					? t('settings.known.nothingNew')
+					: t('settings.known.preview', { count: fresh })}
 		</p>
 		<div class="row">
 			<Button
