@@ -393,7 +393,14 @@ func (s Service) elidedParts(ctx context.Context, l Lang, runes []rune, start, e
 				if err != nil {
 					return nil, err
 				}
-				if whole := ofLength(got, e-from); len(whole) > 0 {
+				whole := ofLength(got, e-from)
+				if len(whole) == 0 && i == j {
+					// An English clitic no entry is written as (n't, 're, 'd) reads as its full word.
+					if whole, err = s.cliticResults(ctx, l, runes[from:e], kinds); err != nil {
+						return nil, err
+					}
+				}
+				if len(whole) > 0 {
 					parts = append(parts, Part{Start: from, End: e, Results: shifted(whole, from)})
 					i, found = j+1, true
 					break
@@ -445,6 +452,39 @@ func PieceOffset(code string, runes []rune, offset int) int {
 		return offset - 1
 	}
 	return offset
+}
+
+// cliticWords are the full words an English clitic stands for (n't: not;
+// 'd: would or had), read when the dictionary has no entry written as the
+// clitic itself: the clitics en-words lacks (it has 's, 'll, 'm and 've). 's
+// is not among them: it is a possessive as often as is or has.
+var cliticWords = map[string][]string{"n't": {"not"}, "'re": {"are"}, "'d": {"would", "had"}}
+
+// cliticFull is the full words of an English clitic piece (typewriter or
+// typographic apostrophe); none for another piece or language.
+func cliticFull(code string, piece []rune) []string {
+	if !contracts(code) {
+		return nil
+	}
+	return cliticWords[strings.ToLower(strings.ReplaceAll(string(piece), "’", "'"))]
+}
+
+// cliticResults looks up the full words of an English clitic piece (cliticFull)
+// whole, each result moved onto the clitic: offsets [0, len(piece)), Matched
+// the clitic as written.
+func (s Service) cliticResults(ctx context.Context, l Lang, piece []rune, kinds []string) ([]Result, error) {
+	var out []Result
+	for _, w := range cliticFull(l.Code, piece) {
+		got, err := s.lookupIn(ctx, l, w, 0, kinds, true)
+		if err != nil {
+			return nil, err
+		}
+		for _, r := range ofLength(got, len([]rune(w))) {
+			r.Start, r.End, r.Matched = 0, len(piece), string(piece)
+			out = append(out, r)
+		}
+	}
+	return out, nil
 }
 
 // enClitics are the English clitics a contraction is cut before, written
