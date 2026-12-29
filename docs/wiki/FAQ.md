@@ -2,6 +2,8 @@
 
 **Is there a cloud version?** No. qinqin is self-hosted: you or someone you trust runs the server.
 
+**Which languages can I study?** Chinese (simplified or traditional), Japanese, Korean, German, Russian, European Portuguese, Spanish (of Spain), Italian, French, Lithuanian, Malay and British English, each with dictionaries, grammar lessons, a course, ready-made decks and Starter words; any other language can have a workspace with your own decks and texts. What each one has is in [Workspaces and languages](Workspaces-and-languages#what-each-language-has). An administrator installs a language's dictionaries under Server admin → Packs ([Data packs on the server](Admin-data-packs)).
+
 **Who can see my data?** The server's administrator can read the database file and take server backups, which contain password hashes and secrets sealed with the server secret. Other users cannot see your data: your edits, sentences, books, highlights and journal are private to your account.
 
 **What leaves the server?** Nothing by itself. AI text, photos and speaking takes leave only when you press an AI button (or switch the AI voice on), to the provider you made active, or to the provider your administrator chose when your AI comes from the server. Reader imports contact Aozora Bunko or Gutenberg when you ask. Email goes through the server's own SMTP settings.
@@ -26,7 +28,7 @@
 
 **Can I downgrade?** No. Migrations are one-way. Keep a backup from before each upgrade ([Upgrading](Admin-upgrading)).
 
-**Which version should I run?** Pin a release tag such as `ghcr.io/elaktrato/qinqin:v0.13.0`; every release has notes on the repository's Releases page ([Deploying](Admin-deploying#release-images-and-versions)).
+**Which version should I run?** Pin a release tag such as `ghcr.io/elaktrato/qinqin:v0.15.0`; every release has notes on the repository's Releases page ([Deploying](Admin-deploying#release-images-and-versions)).
 
 **Can I translate the interface?** Yes: the interface speaks English, German, Spanish, Croatian, Japanese, Korean, Lithuanian, Malay and Simplified Chinese, and a new language is one catalogue folder ([Translating qinqin](Translating-qinqin)). The Simplified Chinese texts were translated and reviewed by AI agents acting as native teachers; no person has reviewed them yet, so corrections are welcome.
 
