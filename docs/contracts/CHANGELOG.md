@@ -15,6 +15,7 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   each other's language; Korean in Croatian, Japanese and Chinese; Spanish, Portuguese, French and Italian in
   Croatian and in each other; German, English, Russian, Lithuanian and Malay in more interface languages. The
   courses name them in `grammarLanguages`. No change to the routes or the lesson format.
+
 ## Audiobooks in nine languages, texts from more libraries (contract 341)
 
 - **[`audiobooks/`](audiobooks/README.md)**: a book's text may come from Project Gutenberg, Aozora Bunko or Wikisource.
