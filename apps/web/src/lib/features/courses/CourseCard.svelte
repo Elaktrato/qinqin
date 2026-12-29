@@ -1,11 +1,13 @@
 <script lang="ts">
-	// One course on the courses overview (overview.ts): its picture — or, until it has one, its mark in large type on
-	// a tinted band —, its title, its one line and where the learner is. The whole card is one link to the roadmap,
+	// One course on the courses overview (overview.ts), a compact row (design review 2026-12-29): its picture — or,
+	// until it has one, its mark on a tinted tile —, its title, its one line and where the learner is; the base course
+	// is a boxed card with its action as a button, the others a list row with a chevron. The whole card is one link to the roadmap,
 	// named by all the text it shows (the title first, a heading so a screen reader can jump between courses), so a
 	// spoken command that names any of it finds the link (WCAG 2.5.3). Until the
 	// learner's place is known (loading, or offline with nothing held) the card names no action.
 	import { formatNumber } from '#lib/i18n/format.ts';
 	import { t } from '#lib/i18n/index.ts';
+	import Icon from '#lib/ui/Icon.svelte';
 	import type { CourseCardModel } from './overview';
 
 	let { card }: { card: CourseCardModel } = $props();
@@ -47,22 +49,26 @@
 					</span>
 				</span>
 			{/if}
-			{#if action}<span class="action">{action}</span>{/if}
+			{#if action && card.kind === 'base'}<span class="action">{action}</span>{/if}
 		</span>
 	</div>
+	{#if card.kind !== 'base'}
+		<span class="chevron" aria-hidden="true"><Icon name="forward" size="s" /></span>
+		{#if action}<span class="visually-hidden">{action}</span>{/if}
+	{/if}
 </a>
 
 <style>
 	.card {
-		display: flex;
-		flex-direction: column;
+		display: grid;
+		grid-template-columns: 3.5rem minmax(0, 1fr) auto;
+		align-items: center;
+		gap: var(--space-3);
 		min-width: 0;
-		border: 1px solid var(--hair);
-		border-radius: var(--radius-large);
-		background: var(--panel);
+		padding: var(--space-3) 0;
+		border-bottom: 1px solid var(--hair);
 		color: var(--text);
 		text-decoration: none;
-		overflow: hidden;
 	}
 	.card:hover .title {
 		color: var(--accent);
@@ -71,13 +77,19 @@
 		outline: var(--focus-ring);
 		outline-offset: var(--focus-ring-offset);
 	}
+	/* The base course: one boxed card, a larger tile and its action as a button. */
 	.base {
-		border-color: var(--accent);
+		grid-template-columns: 4.5rem minmax(0, 1fr);
+		padding: var(--space-3);
+		border: 1px solid var(--accent);
+		border-radius: var(--radius-large);
+		background: var(--panel);
 	}
 	.art {
 		display: grid;
 		place-items: center;
-		aspect-ratio: 16 / 9;
+		aspect-ratio: 1;
+		border-radius: var(--radius);
 		background: color-mix(in srgb, var(--accent) 10%, var(--panel));
 		overflow: hidden;
 	}
@@ -87,18 +99,22 @@
 		object-fit: cover;
 	}
 	.mark {
-		padding: 0 var(--space-3);
-		font-size: var(--font-size-xxl);
+		padding: 0 var(--space-1);
+		font-size: var(--font-size-s);
 		font-weight: var(--weight-medium);
+		line-height: 1.15;
 		color: var(--readable-muted);
 		text-align: center;
 		overflow-wrap: anywhere;
 	}
+	.base .mark {
+		font-size: var(--font-size-m);
+	}
 	.body {
 		display: flex;
 		flex-direction: column;
-		gap: var(--space-1);
-		padding: var(--space-3);
+		gap: 0.125rem;
+		min-width: 0;
 	}
 	.more {
 		display: flex;
@@ -107,13 +123,21 @@
 	}
 	.title {
 		margin: 0;
-		font-size: var(--font-size-l);
+		font-size: var(--font-size-m);
 		font-weight: var(--weight-bold);
 	}
 	.about,
 	.units {
 		font-size: var(--font-size-s);
 		color: var(--readable-muted);
+	}
+	/* A row's line stays one line; the base card has room for its whole line. */
+	.card:not(.base) .about {
+		display: -webkit-box;
+		-webkit-line-clamp: 2;
+		line-clamp: 2;
+		-webkit-box-orient: vertical;
+		overflow: hidden;
 	}
 	.progress {
 		display: flex;
@@ -134,9 +158,18 @@
 		background: var(--accent);
 	}
 	.action {
+		justify-self: start;
+		align-self: flex-start;
 		margin-top: var(--space-2);
+		padding: var(--space-2) var(--space-4);
+		border-radius: 999px;
+		background: var(--accent);
+		color: var(--on-accent);
 		font-size: var(--font-size-s);
 		font-weight: var(--weight-bold);
-		color: var(--reading-accent);
+	}
+	.chevron {
+		display: inline-flex;
+		color: var(--readable-muted);
 	}
 </style>

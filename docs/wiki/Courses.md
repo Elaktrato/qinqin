@@ -7,7 +7,7 @@ each. A server without a course for your language says so.
 
 ## The overview
 
-**Courses** opens an overview of the courses for your workspace's language, one card each:
+**Courses** opens an overview of the courses for your workspace's language, a short list that fits one phone screen:
 
 - **Base course** first: the language's course along its levels (the courses below).
 - **Specialised courses** after it: shorter courses for one situation or use that mix words, grammar, notes and
@@ -17,9 +17,10 @@ each. A server without a course for your language says so.
   its card what it is for and when to start it.
 - **Phrasebook** last, when the language has one installed (see [The phrasebook](#the-phrasebook)).
 
-A card shows the course's picture, its title, its one line and where you are (how many units are done, or **Start**).
-Until a course has a picture, its card shows a word for it in large type (敬語, or the language's own name) on a soft
-band. Pictures are files in the web app, `static/course-art/<course id>.webp` (16:9), listed in `COURSE_PICTURES`
+The base course is a boxed card with a square tile, its title, where you are (how many units are done) and its
+**Start** or **Continue** button; every other course is a row with a smaller tile, its title, its one line and a
+chevron. The tile shows the course's picture, or until it has one a word for it (敬語, or the language's own name) on a
+soft square. Pictures are files in the web app, `static/course-art/<course id>.webp` (16:9), listed in `COURSE_PICTURES`
 (`lib/features/courses/overview.ts`). Opening a card opens that course's roadmap and makes it your workspace's course on
 this device, so **Continue course** on Home follows the course you opened last; before you open one, it is the base
 course, never a specialised one. Each course keeps its own progress, and
