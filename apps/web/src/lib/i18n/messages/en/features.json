@@ -22,5 +22,5 @@
 	"features.switchedOff.loadFailed": "Could not load your settings. Reload the page to try again.",
 	"features.switchedOff.text": "You switched this off for yourself. Turn it back on in <link>Settings → Features</link>.",
 	"features.switchedOff.turnOn": "Turn it on in Settings",
-	"features.switchedOff.why": "It is switched off for you."
+	"features.switchedOff.why": "Nothing was deleted: turn it back on at any time."
 }

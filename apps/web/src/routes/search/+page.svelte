@@ -644,7 +644,6 @@
 					{#if usesHan(lang)}<a href="/search/parts">{t('search.byParts')}</a>{/if}
 					<a href="/lookups">{t('search.lookupsLink')}</a>
 					<a href="/sayings">{t('search.sayingsLink')}</a>
-					<a href={filterHrefOf({ ...filters, kind: 'notes' })}>{t('search.ownLink')}</a>
 				</nav>
 			{/if}
 		</div>
@@ -666,8 +665,6 @@
 					backHref={searchHref(activeQuery, filters)}
 					ontitle={titled}
 				/>
-			{:else}
-				<p class="hint">{t('search.detail')}</p>
 			{/if}
 		</div>
 	</div>
@@ -752,8 +749,7 @@
 	.more-ways {
 		display: flex;
 		flex-wrap: wrap;
-		justify-content: space-between;
-		gap: 0 var(--space-4);
+		gap: var(--space-2) var(--space-5);
 		padding-top: var(--space-2);
 		border-top: 1px solid var(--hair);
 	}
@@ -766,10 +762,6 @@
 		margin: 0;
 		padding: 0;
 		list-style: none;
-	}
-	.hint {
-		margin: 0;
-		color: var(--readable-muted);
 	}
 	.back-to-results {
 		justify-self: start;

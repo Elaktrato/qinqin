@@ -98,11 +98,11 @@ afterEach(() => {
 describe('radical and part lookup page', () => {
 	it('has no primary (the board draws none: picking is the action), a secondary Add and a Field for the typed part (#369)', async () => {
 		render(Page, { context: ctx.context });
-		await screen.findByLabelText('Type a radical or part');
+		await screen.findByLabelText('Radical or part');
 		expect(primaryActions(document.body)).toHaveLength(0);
 		expect(screen.getByRole('button', { name: 'Add' }).className).toContain('secondary');
 		expect(screen.getByText('Pick the parts you can see. Results narrow as you go.')).toBeTruthy();
-		expect(screen.getByLabelText('Type a radical or part').closest('.field')).toBeTruthy();
+		expect(screen.getByLabelText('Radical or part').closest('.field')).toBeTruthy();
 	});
 
 	it('shows 17 stroke groups, the parts picker and no results before a pick', async () => {
@@ -193,7 +193,7 @@ describe('radical and part lookup page', () => {
 
 	it('a typed 氵 selects radical 85; a typed part adds it', async () => {
 		render(Page, { context: ctx.context });
-		const input = await screen.findByLabelText('Type a radical or part');
+		const input = await screen.findByLabelText('Radical or part');
 		await fireEvent.input(input, { target: { value: '氵' } });
 		await fireEvent.submit(input.closest('form')!);
 		expect(page.url.search).toBe('?r=85');
@@ -213,7 +213,7 @@ describe('radical and part lookup page', () => {
 			chars: { ...components.chars, 陽: ['⻖', '昜'], 都: ['者', '⻏'] }
 		});
 		render(Page, { context: ctx.context });
-		const input = await screen.findByLabelText('Type a radical or part');
+		const input = await screen.findByLabelText('Radical or part');
 		await fireEvent.input(input, { target: { value: '阝' } });
 		await fireEvent.submit(input.closest('form')!);
 		const which = screen.getByRole('group', { name: 'Which one?' });
