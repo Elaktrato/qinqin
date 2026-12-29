@@ -1,0 +1,12 @@
+{
+	"of": "ja",
+	"heading": "# Japanese grammar explained in German — coverage",
+	"source": "Japanese grammar explained in German, for German speakers. The JLPT publishes no grammar list. The selection and order of grammar points per level are\nqinqin’s own (docs/superpowers/specs/2026-11-21-ja-grammar-pack-design.md), not taken from JLPT\npreparation books or other published lists; the levels are estimates. Explanations, examples and\nexercises are qinqin’s own.",
+	"levels": {
+		"n5": "Stufe N5 · Erste Sätze",
+		"n4": "Stufe N4 · Alltagsjapanisch",
+		"n3": "Stufe N3 · Zusammenhängend sprechen",
+		"n2": "Stufe N2 · Nuancen und Haltung",
+		"n1": "Stufe N1 · Meisterschaft"
+	}
+}

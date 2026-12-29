@@ -2822,5 +2822,10 @@
     }
    ]
   }
- ]
+ ],
+ "grammarLanguages": {
+  "ja-grammar": {
+   "de": "ja-grammar-de"
+  }
+ }
 }

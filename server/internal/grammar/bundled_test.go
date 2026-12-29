@@ -866,6 +866,18 @@ func TestBundledFrenchGrammarPacks(t *testing.T) {
 // zh-grammar-hr (Croatian) have the same levels and lessons in the same order, none naming another as sameAs, the
 // same examples.
 func TestBundledChineseGrammarTwins(t *testing.T) {
+	checkGrammarTwins(t, "zh-grammar", "zh-grammar-de", "zh-grammar-hr")
+}
+
+// TestBundledJapaneseGrammarTwins does the same for the translations of ja-grammar: ja-grammar-de (German).
+func TestBundledJapaneseGrammarTwins(t *testing.T) {
+	checkGrammarTwins(t, "ja-grammar", "ja-grammar-de")
+}
+
+// checkGrammarTwins fails unless every twin of srcID has srcID's levels and lessons in the same order, none naming
+// another as sameAs, and the same examples.
+func checkGrammarTwins(t *testing.T, srcID string, twinIDs ...string) {
+	t.Helper()
 	read := func(id string) grammar.Data {
 		data, err := grammar.ReadData(filepath.Join("..", "..", "..", "plugins", "data", id))
 		if err != nil {
@@ -873,30 +885,30 @@ func TestBundledChineseGrammarTwins(t *testing.T) {
 		}
 		return data
 	}
-	src := read("zh-grammar")
-	for _, id := range []string{"zh-grammar-de", "zh-grammar-hr"} {
+	src := read(srcID)
+	for _, id := range twinIDs {
 		twin := read(id)
 		if len(twin.Levels) != len(src.Levels) {
-			t.Fatalf("%s: %d levels, zh-grammar %d", id, len(twin.Levels), len(src.Levels))
+			t.Fatalf("%s: %d levels, %s %d", id, len(twin.Levels), srcID, len(src.Levels))
 		}
 		for i, l := range twin.Levels {
 			if l.ID != src.Levels[i].ID {
-				t.Errorf("%s: level %d is %s, zh-grammar's %s", id, i, l.ID, src.Levels[i].ID)
+				t.Errorf("%s: level %d is %s, %s's %s", id, i, l.ID, srcID, src.Levels[i].ID)
 			}
 		}
 		if len(twin.Lessons) != len(src.Lessons) {
-			t.Fatalf("%s: %d lessons, zh-grammar %d", id, len(twin.Lessons), len(src.Lessons))
+			t.Fatalf("%s: %d lessons, %s %d", id, len(twin.Lessons), srcID, len(src.Lessons))
 		}
 		for i, l := range twin.Lessons {
 			o := src.Lessons[i]
 			if l.ID != o.ID || l.Level != o.Level {
-				t.Errorf("%s: lesson %d is %s (%s), zh-grammar's %s (%s)", id, i, l.ID, l.Level, o.ID, o.Level)
+				t.Errorf("%s: lesson %d is %s (%s), %s's %s (%s)", id, i, l.ID, l.Level, srcID, o.ID, o.Level)
 			}
 			if len(l.SameAs) != 0 {
 				t.Errorf("%s: %s names sameAs %v", id, l.ID, l.SameAs)
 			}
 		}
-		checkSameExamples(t, "zh-grammar", id)
+		checkSameExamples(t, srcID, id)
 	}
 }
 

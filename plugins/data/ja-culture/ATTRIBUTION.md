@@ -27,4 +27,4 @@ looks them up in its installed dictionary (JMdict), so a word's meanings follow 
 grammar lessons it names (`n4-to-iu`, `n3-wake-dewa-nai`, `n4-ageru-kureru-morau`, `n4-nakutemoii`, `n3-ni-totte`,
 `n3-koto-ni-natteiru`, `n4-passive`, `n3-toka`, `n4-to-conditional`, `n3-ni-yotte`, `n3-toshite`, `n4-you-ni-naru`)
 are those of the bundled `ja-grammar` pack. The source the file is generated from lives outside the repository
-(`gen.py` and its units); edit the generator, not the JSON, when it is at hand.
+(`gen.py` and its units); edit the generator, not the JSON, when it is at hand. `grammarLanguages` names `ja-grammar-de`, the same lessons explained in German, which a German interface shows when it is installed. This entry was added to the JSON by hand; add it to the generator too.

@@ -1071,3 +1071,20 @@ test('the committed Chinese twins resolve to zh-grammar with their own level nam
 		assert.match(twin.levels[0].name, first);
 	}
 });
+
+// The Japanese twin ja-grammar-de keeps ja-grammar's readings, level ids and rows, with its own level names.
+test('the committed Japanese twin resolves to ja-grammar with its own level names', async () => {
+	const { twinPack } = await import('./grammar-twins.mjs');
+	const dataDir = join(import.meta.dirname, '..', 'plugins', 'data');
+	const fail = (msg) => {
+		throw new Error(msg);
+	};
+	const twin = await twinPack(PACKS, dataDir, 'ja-grammar-de', fail);
+	assert.equal(twin.twin, 'ja-grammar');
+	assert.equal(twin.readings, true);
+	assert.deepEqual(
+		twin.levels.map((l) => [l.id, l.rows]),
+		JA_LEVELS.map((l) => [l.id, l.rows])
+	);
+	assert.match(twin.levels[0].name, /^Stufe N5/);
+});
