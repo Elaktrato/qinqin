@@ -51,7 +51,10 @@ describe('stroke data is not bundled', () => {
 							: statSync(join(dir, e.name)).size),
 				0
 			);
-		expect(size(build)).toBeLessThan(20 * 1024 * 1024);
+		// 24 MiB since the French, Italian, Portuguese and Russian interface: each interface language is its own
+		// catalogue chunk of 0.8 to 1.1 MB, loaded only by a person who uses that language, and the four together took
+		// the build just past 20 MiB.
+		expect(size(build)).toBeLessThan(24 * 1024 * 1024);
 	});
 	// The Go server sends these copies when the browser accepts them (server/internal/webdist/files.go).
 	it.skipIf(!existsSync(build))('the entry document, the worker and the scripts have br and gz copies', () => {
