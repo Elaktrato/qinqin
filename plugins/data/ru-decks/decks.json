@@ -2,7 +2,7 @@
   "version": 1,
   "language": "ru",
   "decks": [
-    {"id":"survival","note":{"de":"Die Wörter stehen in ihrer Grundform, daher erscheinen manche Alltagswendungen als Verb: извини́те (Entschuldigung!) kommt von извини́ть, помоги́те (Hilfe!) von помо́чь, я не понима́ю (ich verstehe nicht) von понима́ть und меня́ зову́т (ich heiße) von звать.","en":"Words are given in their dictionary form, so some everyday phrases appear under their verb: извини́те (excuse me) comes from извини́ть, помоги́те (help!) from помо́чь, я не понима́ю (I don't understand) from понима́ть, and меня́ зову́т (my name is) from звать."},"title":{"de":"Wichtige Wörter und Wendungen für die ersten Tage","en":"Survival words and phrases"},"entries":[
+    {"id":"survival","note":{"de":"Die Wörter stehen in ihrer Grundform, daher findet man manche Alltagswendungen unter ihrem Verb: извини́те (Entschuldigung!) kommt von извини́ть, помоги́те (Hilfe!) von помо́чь, я не понима́ю (ich verstehe nicht) von понима́ть und меня́ зову́т (ich heiße) von звать.","en":"Words are given in their dictionary form, so some everyday phrases appear under their verb: извини́те (excuse me) comes from извини́ть, помоги́те (help!) from помо́чь, я не понима́ю (I don't understand) from понима́ть, and меня́ зову́т (my name is) from звать."},"title":{"de":"Wichtige Wörter und Wendungen für die ersten Tage","en":"Survival words and phrases"},"entries":[
       {"key":"здра́вствуйте|other","form":"здравствуйте","reading":"здра́вствуйте"},
       {"key":"приве́т|noun","form":"привет","reading":"приве́т"},
       {"key":"до́брое у́тро|other","form":"доброе утро","reading":"до́брое у́тро"},
@@ -117,7 +117,7 @@
       {"key":"число́|noun","form":"число","reading":"число́"},
       {"key":"но́мер|noun","form":"номер","reading":"но́мер"}
     ]},
-    {"id":"family","note":{"de":"Der Plural von ребёнок (Kind) ist де́ти (Kinder). Ein Mann же́нится und ist dann жена́т; eine Frau выхо́дит за́муж und ist dann за́мужем.","en":"The plural of ребёнок (child) is де́ти (children). A man же́нится (gets married) and is then жена́т (married); a woman выхо́дит за́муж and is then за́мужем."},"title":{"de":"Familie","en":"Family"},"entries":[
+    {"id":"family","note":{"de":"Der Plural von ребёнок (Kind) ist де́ти (Kinder). Ein Mann же́нится (heiratet) und ist dann жена́т (verheiratet); eine Frau выхо́дит за́муж und ist dann за́мужем.","en":"The plural of ребёнок (child) is де́ти (children). A man же́нится (gets married) and is then жена́т (married); a woman выхо́дит за́муж and is then за́мужем."},"title":{"de":"Familie","en":"Family"},"entries":[
       {"key":"семья́|noun","form":"семья","reading":"семья́"},
       {"key":"роди́тели|noun","form":"родители","reading":"роди́тели"},
       {"key":"мать|noun","form":"мать","reading":"мать"},

@@ -173,7 +173,7 @@
         ],
         "body": [
           "Imperativ (zapovjedni način) služi za upute, molbe, savjete i zapovijedi. Glagol stoji na prvom mjestu, a rečenica često završava uskličnikom. Riječ bitte čini molbu ljubaznijom: Nehmen Sie bitte Platz! Kao i u hrvatskom (dođi, dođite), oblik ovisi o tome kome se obraćaš, ali njemački razlikuje tri oblika: za jednu osobu s kojom si na ti, za više takvih osoba i za persiranje.",
-          "Za du uzmi oblik prezenta bez zamjenice du i bez nastavka -st: du kommst postaje Komm!, du machst postaje Mach! Glagoli s promjenom e u i ili ie zadržavaju je: du liest, Lies!, du nimmst, Nimm!, du isst, Iss! Glagoli s promjenom a u ä nemaju je u imperativu: du fährst, ali Fahr! Za ihr imperativ je isti kao prezent, samo bez ihr: ihr kommt, Kommt! Za Sie uzmi oblik prezenta i stavi Sie iza glagola: Kommen Sie! Ako osnova završava na -t ili -d, za du se dodaje -e: Warte! Arbeite! Kod razdvojnih glagola predmetak ide na kraj: Steh auf! Glagol sein je nepravilan: Sei leise!, Seid leise!, Seien Sie leise!",
+          "Za du uzmi oblik prezenta bez zamjenice du i bez nastavka -st (ako osnova završava na -s, samo bez -t: du liest, Lies!): du kommst postaje Komm!, du machst postaje Mach! Glagoli s promjenom e u i ili ie zadržavaju je: du liest, Lies!, du nimmst, Nimm!, du isst, Iss! Glagoli s promjenom a u ä nemaju je u imperativu: du fährst, ali Fahr! Za ihr imperativ je isti kao prezent, samo bez ihr: ihr kommt, Kommt! Za Sie uzmi oblik prezenta i stavi Sie iza glagola: Kommen Sie! Ako osnova završava na -t ili -d, za du se dodaje -e: Warte! Arbeite! Kod razdvojnih glagola predmetak ide na kraj: Steh auf! Glagol sein je nepravilan: Sei leise!, Seid leise!, Seien Sie leise!",
           "Tipične pogreške hrvatskog govornika su Les! umjesto Lies!, jer se izgubi promjena e u ie, i Kommst! umjesto Komm!, jer ostane nastavak -st. Pazi i na to da u obliku za Sie zamjenica Sie mora ostati. U kontrastnom primjeru vidiš pitanje Kommst du heute mit? I tu glagol stoji na prvom mjestu, ali ima nastavak -st i zamjenicu du, jer je to pitanje, a ne imperativ."
         ],
         "examples": [
@@ -253,7 +253,7 @@
         ],
         "body": [
           "Hrvatski za vrijeme vrlo često koristi prijedlog u: u ponedjeljak, u osam sati, u svibnju. Njemački ima tri različita prijedloga i zato su ovdje pogreške vrlo česte. Am je skraćeno od an dem, a im od in dem; zasad ih nauči kao gotove oblike.",
-          "Am ide uz dane u tjednu (am Montag, am Wochenende), uz dijelove dana (am Morgen, am Vormittag, am Nachmittag, am Abend) i uz datume (am 3. Mai). Um ide uz točno vrijeme na satu: um acht Uhr, um halb neun, um Mitternacht. Im ide uz mjesece (im Mai, im August) i godišnja doba (im Sommer, im Winter). Godina stoji bez prijedloga (Ich fahre 2026 nach Wien.) ili s im Jahr (im Jahr 2026). Izraz vremena može stajati na prvom mjestu, a tada glagol ostaje na drugom: Im Winter ist es kalt.",
+          "Am ide uz dane u tjednu (am Montag, am Wochenende), uz dijelove dana (am Morgen, am Vormittag, am Nachmittag, am Abend) i uz datume (am 3. Mai). Um ide uz točno vrijeme na satu: um acht Uhr, um halb neun, um Mitternacht. Im ide uz mjesece (im Mai, im August) i godišnja doba (im Sommer, im Winter). Godina stoji bez prijedloga (Ich fahre 2026 nach Wien.) ili s im Jahr (im Jahr 2026); nikad ne reci in 2026. Izraz vremena može stajati na prvom mjestu, a tada glagol ostaje na drugom: Im Winter ist es kalt.",
           "U kontrastnom primjeru vidiš iznimku in der Nacht (noću): iako je noć dio dana, ne kaže se am Nacht. Zapamti i da uz heute, morgen i gestern ne treba nikakav prijedlog: Ich arbeite heute. Pogreška hrvatskog govornika je in Montag ili in acht Uhr, jer hrvatski u svim tim izrazima ima u."
         ],
         "examples": [
@@ -1302,7 +1302,8 @@
             "focus": "sprechen",
             "distractors": ["spricht", "sprichst", "sprecht"],
             "contrast": false,
-            "kinds": ["similar", "clearly-wrong"]
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
           },
           {
             "id": "a1-sie-sie-sie-5",
@@ -1320,7 +1321,8 @@
             "focus": "kommt",
             "distractors": ["kommen", "kommst", "komme"],
             "contrast": true,
-            "kinds": ["similar", "clearly-wrong"]
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
           }
         ],
         "words": ["sie", "Sie", "ihr"]

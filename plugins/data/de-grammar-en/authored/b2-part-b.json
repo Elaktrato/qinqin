@@ -440,7 +440,7 @@
         "body": [
           "In a German statement, the position before the verb can't be left empty, and some verbs also need an object that is actually said. When the real subject or object is a whole clause (with dass, ob or an infinitive with zu) that only comes later, es holds its place in the main clause. Es freut mich, dass du gekommen bist means I'm glad you came; es doesn't mean anything here, it just announces the clause that follows. English does much the same with it: It's important to exercise; I find it hard to ...; I think it's good that ... So the idea is familiar, and you can often map English it straight onto es. Sometimes German needs es where English has nothing: Ich kann es kaum erwarten, ... zu ... is simply I can hardly wait to ...",
           "The most common patterns are: Es ist wichtig, schön or schwer, ... zu ...; Es freut mich or Es ärgert mich, dass ...; Mir fällt es schwer, ... zu ... (I find it hard to ...); Ich finde es gut, dass ...; Ich kann es kaum erwarten, ... zu ... With finden, schaffen and satt haben, standard German needs es as the object. Es is always neuter and never changes form, whether subject or object, so don't replace it with er, ihn or ihm.",
-          "A typical mistake is a sentence with nothing in first position: Ist wichtig, dass ... or Freut mich, dass ... In conversation you'll hear Freut mich! as a short reply, but a full sentence can't start with the verb: Es ist wichtig, regelmäßig Sport zu treiben. Note the difference between es and das as well: das points back to something already said, while es points forward to what is coming.",
+          "A typical mistake is a sentence with nothing in first position: Ist wichtig, dass ... or Freut mich, dass ... In conversation you'll hear Freut mich! as a short reply, but a full statement can't start with the verb: Es ist wichtig, regelmäßig Sport zu treiben. Note the difference between es and das as well: das points back to something already said, while es points forward to what is coming.",
           "In the contrast example the subordinate clause comes first: Dass du gekommen bist, freut mich sehr. Now the clause itself fills first position, so there is no es; Dass du gekommen bist, freut es mich is wrong. The same goes for an infinitive with zu: Regelmäßig Sport zu treiben ist wichtig. English behaves alike: That you came makes me very happy, not That you came, it makes me happy. Es is only a stand-in for a clause that comes later."
         ],
         "examples": [
@@ -748,7 +748,8 @@
             "contrast": false,
             "kinds": [
               "clearly-wrong"
-            ]
+            ],
+            "noOrder": true
           },
           {
             "id": "b2-concessive-4",

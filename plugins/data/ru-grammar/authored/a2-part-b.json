@@ -19,7 +19,7 @@
         "body": [
           "Almost every Russian verb is either imperfective or perfective, and most of them come in pairs with the same basic meaning: де́лать / сде́лать (to do, to make), чита́ть / прочита́ть (to read), писа́ть / написа́ть (to write), смотре́ть / посмотре́ть (to watch). Very often the perfective is just the imperfective with a prefix. Sometimes the suffix changes instead (реша́ть / реши́ть, to decide, to solve), and some very common pairs look different and simply have to be learned: покупа́ть / купи́ть (to buy), говори́ть / сказа́ть (to say, to tell; говори́ть in the sense 'to speak' has no such partner), брать / взять (to take). Dictionaries usually give the imperfective first. From now on, try to learn new verbs in pairs, because you will need both.",
           "Use the imperfective for a process (something going on), for something repeated or habitual, and for the action itself when the result does not matter: Я чита́ю (I'm reading), Ка́ждый ве́чер я смотрю́ но́вости, Я люблю́ писа́ть пи́сьма. Use the perfective for one single action that is completed and has a result: Я хочу́ прочита́ть э́ту кни́гу за неде́лю (to the end, within a week). After хоте́ть, мочь, на́до or ну́жно you choose by meaning: Мне на́до ка́ждый день чита́ть (a habit), but Мне на́до прочита́ть э́тот текст (one text, finished). After люби́ть, which is about habits and the activity itself, you use the imperfective: Я люблю́ писа́ть, not написа́ть. After начина́ть / нача́ть (to begin) and конча́ть / ко́нчить (to finish) you also always use the imperfective: Я на́чал чита́ть, not прочита́ть.",
-          "Perfective verbs have no present tense, because a finished result cannot be going on right now. When you conjugate a perfective verb, you get the future: я сде́лаю (I will do it), я напишу́ (I will write), она́ прочита́ет (she will read it). This explains the contrast example. To the question Что ты де́лаешь? (What are you doing?) you answer Я пишу́ письмо́ (I'm writing a letter), with the imperfective. Я напишу́ письмо́ means 'I will write a letter', so it does not answer the question. The same goes for an action that is still continuing: А́нна уже́ час чита́ет кни́гу needs the imperfective. The imperfective has a future too, formed with бу́ду: я бу́ду писа́ть (I will be writing, or I will write as a process or habit). Never put бу́ду before a perfective: я напишу́ or я бу́ду писа́ть, but not я бу́ду написа́ть."
+          "Perfective verbs have no present tense, because a finished result cannot be going on right now. When you conjugate a perfective verb, you get the future: я сде́лаю (I will do it), я напишу́ (I will write), она́ прочита́ет (she will read it). This explains the contrast example. To the question Что ты сейча́с де́лаешь? (What are you doing right now?) you answer Я пишу́ письмо́ (I'm writing a letter), with the imperfective. Я напишу́ письмо́ means 'I will write a letter', so it does not answer the question. The same goes for an action that is still continuing: А́нна уже́ час чита́ет кни́гу needs the imperfective. The imperfective has a future too, formed with бу́ду: я бу́ду писа́ть (I will be writing, or I will write as a process or habit). Never put бу́ду before a perfective: я напишу́ or я бу́ду писа́ть, but not я бу́ду написа́ть."
         ],
         "examples": [
           {
@@ -101,9 +101,9 @@
             "translation": "I'll write to you tomorrow.",
             "focus": "напишу",
             "distractors": [
+              "буду написать",
               "написал",
-              "написать",
-              "напишет"
+              "написать"
             ],
             "noOrder": true,
             "contrast": false,
@@ -114,9 +114,9 @@
           },
           {
             "id": "a2-aspect-6",
-            "text": "— Что ты делаешь? — Я пишу письмо.",
-            "reading": "— Что ты де́лаешь? — Я пишу́ письмо́.",
-            "translation": "— What are you doing? — I'm writing a letter.",
+            "text": "— Что ты сейчас делаешь? — Я пишу письмо.",
+            "reading": "— Что ты сейча́с де́лаешь? — Я пишу́ письмо́.",
+            "translation": "— What are you doing right now? — I'm writing a letter.",
             "focus": "пишу",
             "distractors": [
               "напишу",
@@ -426,7 +426,7 @@
         "body": [
           "An aspect pair is two verbs with one meaning: the imperfective for a process or a repeated action, the perfective for one complete action. The most common way to make a perfective is to add a prefix: писа́ть — написа́ть (to write), чита́ть — прочита́ть (to read), де́лать — сде́лать (to do, to make), смотре́ть — посмотре́ть (to watch), звони́ть — позвони́ть (to call), гото́вить — пригото́вить (to cook). There is no rule that tells you which prefix a verb takes, so learn the two verbs together, as one dictionary entry. But not every prefix just makes a perfective: переписа́ть means 'to rewrite' and подписа́ть 'to sign'; these are new verbs, not partners of писа́ть.",
           "In the second type, the two verbs differ in the part before -ть (the suffix), and the imperfective is usually the longer verb: дава́ть — дать (to give), встава́ть — встать (to get up), расска́зывать — рассказа́ть (to tell), пока́зывать — показа́ть (to show). In the present, дава́ть and встава́ть lose -ва-: я даю́, ты даёшь, они́ даю́т; я встаю́, ты встаёшь, они́ встаю́т. Often the perfective is the verb with и: реша́ть — реши́ть (to decide, to solve), отвеча́ть — отве́тить (to answer). Покупа́ть — купи́ть (to buy) is irregular. Careful: покупа́ть starts with по-, like посмотре́ть, but here по- is not a perfective prefix; покупа́ть is the imperfective, and its perfective is купи́ть. A few pairs are simply two different verbs: брать — взять (to take), говори́ть — сказа́ть (to say, to tell; говори́ть in the sense 'to speak, to talk' does not pair with сказа́ть), класть — положи́ть (to put). Some perfectives have forms of their own: дать gives я дам, ты дашь; взять gives я возьму́, ты возьмёшь.",
-          "Watch the stress, which can move inside a pair: расска́зывать but рассказа́ть, пока́зывать but показа́ть, отвеча́ть but отве́тить. Then watch which member you pick: the two verbs of a pair are not interchangeable, and with обы́чно, ча́сто or ка́ждый день you need the imperfective: Обы́чно я покупа́ю проду́кты в суббо́ту (I usually buy groceries on Saturday). English speakers often reach for the shorter verb here, but куплю́ is a perfective future, 'I will buy', and does not fit a habit. After начина́ть / нача́ть (to begin), зака́нчивать / зако́нчить (to finish) and перестава́ть / переста́ть (to stop) you also need the imperfective infinitive: Я на́чал писа́ть письмо́ (I started writing the letter), never на́чал написа́ть; Я зако́нчил рабо́тать в шесть (I finished work at six)."
+          "Watch the stress, which can move inside a pair: расска́зывать but рассказа́ть, пока́зывать but показа́ть, отвеча́ть but отве́тить. Then watch which member you pick: the two verbs of a pair are not interchangeable, and with обы́чно, ча́сто or ка́ждый день you need the imperfective: Обы́чно я покупа́ю проду́кты по суббо́там (I usually buy groceries on Saturdays). English speakers often reach for the shorter verb here, but куплю́ is a perfective future, 'I will buy', and does not fit a habit. After начина́ть / нача́ть (to begin), зака́нчивать / зако́нчить (to finish) and перестава́ть / переста́ть (to stop) you also need the imperfective infinitive: Я на́чал писа́ть письмо́ (I started writing the letter), never на́чал написа́ть; Я зако́нчил рабо́тать в шесть (I finished work at six)."
         ],
         "examples": [
           {
@@ -539,9 +539,9 @@
           },
           {
             "id": "a2-aspect-pairs-7",
-            "text": "Обычно я покупаю продукты в субботу.",
-            "reading": "Обы́чно я покупа́ю проду́кты в суббо́ту.",
-            "translation": "I usually buy groceries on Saturday.",
+            "text": "Обычно я покупаю продукты по субботам.",
+            "reading": "Обы́чно я покупа́ю проду́кты по суббо́там.",
+            "translation": "I usually buy groceries on Saturdays.",
             "focus": "покупаю",
             "distractors": [
               "куплю",
@@ -1581,8 +1581,8 @@
         ],
         "body": [
           "The easiest way to make a superlative is to put са́мый (the most) in front of an ordinary adjective. Са́мый is itself an adjective with the same endings as но́вый, so it agrees with the noun just like the second adjective does: са́мый большо́й го́род (the biggest city), са́мая краси́вая у́лица (the most beautiful street), са́мое ста́рое зда́ние (the oldest building), са́мые интере́сные кни́ги (the most interesting books). The adjective itself keeps its normal long form. There is no special ending here, just two adjectives side by side in the same gender, number and case (the spelling of the ending can differ, as in са́мый большо́й).",
-          "The two words also change case together, so you will meet са́мый in every case: Мы живём в са́мом ста́ром до́ме (We live in the oldest house), Я покажу́ тебе́ са́мую краси́вую у́лицу (I'll show you the most beautiful street). To say where something is the biggest, the best and so on, add в or на + prepositional: в ми́ре (in the world), в го́роде (in the city), в Росси́и (in Russia), в на́шей семье́ (in our family), на у́лице (on the street). For example: Байка́л — са́мое глубо́кое о́зеро в ми́ре. To pick one out of a group, you can also use из + genitive: са́мый высо́кий из нас (the tallest of us). The adjective лу́чший already means \"best\" on its own: мой лу́чший друг (my best friend). In everyday speech you will also hear са́мый лу́чший друг. Don't confuse лу́чший (best, an ordinary adjective) with the comparative лу́чше (better): \"са́мый лу́чше\" is wrong.",
-          "Don't mix the superlative with the comparative. When you compare two things, use the comparative and чем: Мой дом бо́льше, чем твой (My house is bigger than yours). When one thing stands out in a whole group, use са́мый: Мой дом са́мый большо́й на у́лице (My house is the biggest on the street). So са́мый never goes with чем, and it never goes with a comparative either: \"са́мый бо́льше\" is wrong. Са́мый also goes only with adjectives, never with a verb or an adverb. To say that someone does something best of all, use a comparative + всех (than everyone) or всего́ (than anything): Она́ поёт лу́чше всех (She sings best of all), Я бо́льше всего́ люблю́ чай (I like tea most of all)."
+          "The two words also change case together, so you will meet са́мый in every case: Мы живём в са́мом ста́ром до́ме (We live in the oldest house), Я покажу́ тебе́ са́мую краси́вую у́лицу (I'll show you the most beautiful street). To say where something is the biggest, the best and so on, add в or на + prepositional: в ми́ре (in the world), в го́роде (in the city), в Росси́и (in Russia), в на́шей семье́ (in our family), на на́шей у́лице (on our street). For example: Байка́л — са́мое глубо́кое о́зеро в ми́ре. To pick one out of a group, you can also use из + genitive: са́мый высо́кий из нас (the tallest of us). The adjective лу́чший already means \"best\" on its own: мой лу́чший друг (my best friend). In everyday speech you will also hear са́мый лу́чший друг. Don't confuse лу́чший (best, an ordinary adjective) with the comparative лу́чше (better): \"са́мый лу́чше\" is wrong.",
+          "Don't mix the superlative with the comparative. When you compare two things, use the comparative and чем: Мой дом бо́льше, чем твой (My house is bigger than yours). When one thing stands out in a whole group, use са́мый: Мой дом са́мый большо́й на на́шей у́лице (My house is the biggest on our street). So са́мый never goes with чем, and it never goes with a comparative either: \"са́мый бо́льше\" is wrong. Са́мый also goes only with adjectives, never with a verb or an adverb. To say that someone does something best of all, use a comparative + всех (than everyone) or всего́ (than anything): Она́ поёт лу́чше всех (She sings best of all), Я бо́льше всего́ люблю́ чай (I like tea most of all)."
         ],
         "examples": [
           {
@@ -1641,9 +1641,9 @@
           },
           {
             "id": "a2-superlative-4",
-            "text": "Мы живём в самом старом доме на улице.",
-            "reading": "Мы живём в са́мом ста́ром до́ме на у́лице.",
-            "translation": "We live in the oldest house on the street.",
+            "text": "Мы живём в самом старом доме на нашей улице.",
+            "reading": "Мы живём в са́мом ста́ром до́ме на на́шей у́лице.",
+            "translation": "We live in the oldest house on our street.",
             "focus": "самом",
             "distractors": [
               "самый",

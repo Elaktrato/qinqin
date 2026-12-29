@@ -172,7 +172,7 @@
 				"summary": "To say whose something is, or what it belongs to, put the owner in the genitive in front of the noun: brolio knyga (my brother's book), Lietuvos sostinė (the capital of Lithuania). The question is kieno? (whose).",
 				"pattern": [
 					"owner in the genitive + noun: brolio knyga, mamos rankinė",
-					"-as → -o, -is/-ys → -io, -us → -aus, -a → -os, -ė → -ės",
+					"-as → -o, masculine -is/-ys → -io, -us → -aus, -a → -os, -ė → -ės",
 					"Kieno tai knyga? Petro."
 				],
 				"body": [
@@ -507,7 +507,7 @@
 					"uncountable: daug laiko, šiek tiek cukraus"
 				],
 				"body": [
-					"The genitive plural is the friendliest form in Lithuanian: every noun ends in -ų. Masculine -as nouns add it to the stem: vaikas (child) gives vaikų and miestas (town) gives miestų. Feminine -a nouns do the same: knyga (book) gives knygų. Nouns in -is, -ys and -ė keep an i before it: brolis (brother) gives brolių, obuolys (apple) gives obuolių, upė (river) gives upių. When that i follows t or d, they turn into č and dž, as they do in other forms: katė (cat) gives kačių, medis (tree) gives medžių, kėdė (chair) gives kėdžių. Some common irregular plurals are worth learning at once: žmogus (person) has the plural žmonės and the genitive žmonių; pinigai (money) is plural only and gives pinigų.",
+					"The genitive plural is the friendliest form in Lithuanian: every noun ends in -ų. Masculine -as nouns add it to the stem: vaikas (child) gives vaikų and miestas (town) gives miestų. Feminine -a nouns do the same: knyga (book) gives knygų. Most nouns in -is, -ys and -ė keep an i before it: brolis (brother) gives brolių, obuolys (apple) gives obuolių, upė (river) gives upių; a few feminine -is nouns do not, such as naktis (night), naktų. When that i follows t or d, they turn into č and dž, as they do in other forms: katė (cat) gives kačių, medis (tree) gives medžių, kėdė (chair) gives kėdžių. Some common irregular plurals are worth learning at once: žmogus (person) has the plural žmonės and the genitive žmonių; pinigai (money) is plural only and gives pinigų.",
 					"Words of amount take the genitive: daug (a lot of, many, much), mažai (little, few), nedaug (not many), kiek (how many, how much), keletas (a few, several), šiek tiek (a little), dauguma (most). With a countable noun the genitive is plural: daug vaikų (many children), mažai pinigų (little money), Kiek knygų perskaitei? (How many books have you read?), keletas žodžių (a few words). The amount word itself does not change, and the verb with keletas or daug as subject is in the third person, which is the same form for singular and plural anyway: Parke auga keletas medžių (A few trees grow in the park).",
 					"A noun that you cannot count, such as laikas (time), cukrus (sugar), vanduo (water) or pienas (milk), stays in the genitive singular: daug laiko (a lot of time), šiek tiek cukraus (a little sugar), mažai pieno (not much milk). English makes the same split with many and much, so if you would say much in English, the Lithuanian noun is usually singular.",
 					"Do not confuse keletas with keli and kelios, which also mean a few or several. Keletas is a noun and takes the genitive plural, but keli (masculine) and kelios (feminine) are adjective-like and agree with their noun in case: keli vaikai (a few children), Turiu kelis klausimus (I have a few questions), kelios knygos. Both are common and mean nearly the same."
@@ -2301,9 +2301,9 @@
 						"translation": "Go home, it's late.",
 						"focus": "Eik",
 						"distractors": [
-							"Ėjai",
-							"Ėjote",
-							"Ėjo"
+							"Eitk",
+							"Eikis",
+							"Eitas"
 						],
 						"noOrder": true,
 						"contrast": false,

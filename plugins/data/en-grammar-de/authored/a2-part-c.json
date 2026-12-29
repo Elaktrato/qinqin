@@ -691,7 +691,7 @@
 						"distractors": [
 							"to",
 							"on",
-							"into"
+							"onto"
 						],
 						"contrast": false,
 						"noOrder": false,
@@ -796,7 +796,7 @@
 				"body": [
 					"Every und all heißen beide so viel wie jeder oder alle, stehen aber mit verschiedenen Formen. Every steht mit einem Nomen im Singular und einem Verb im Singular (nur mit Zahlen wie every two weeks, alle zwei Wochen, folgt ein Plural): Every child in the class has got a tablet (Jedes Kind in der Klasse hat ein Tablet). All steht mit einem Nomen im Plural oder einem unzählbaren Nomen: All the shops are closed on Sunday (Alle Geschäfte haben sonntags zu). Every children oder all child gibt es nicht. Vorsicht bei Zeitangaben: every day heißt jeden Tag, all day heißt den ganzen Tag: Yesterday I was in bed all day with a cold (Gestern lag ich mit einer Erkältung den ganzen Tag im Bett). Ebenso all morning (den ganzen Vormittag), all week (die ganze Woche).",
 					"Each (jeder einzelne) ähnelt every, betont aber die einzelnen Mitglieder einer Gruppe, oft einer kleinen: Each room has its own bathroom (Jedes Zimmer hat ein eigenes Bad). Auch each steht mit dem Singular. Vor the, my, these oder einem Pronomen brauchst du of: each of the students, each of them (jeder von ihnen). Every kann so nicht stehen; every of them ist falsch, du sagst every one of them oder einfach each of them.",
-					"Both heißt beide und bezieht sich immer auf genau zwei: I've got two sisters, and both of them live in Leeds (Ich habe zwei Schwestern, und beide wohnen in Leeds). Both of steht vor them, us, the und my, wobei of vor the und my auch fehlen kann: both my sisters. Für mehr als zwei nimmst du all. All und both können auch nach dem Subjekt stehen. Dann kommen sie nach be und vor dem Hauptverb: They are all here (Sie sind alle da), We both like jazz (Wir mögen beide Jazz). Deutschsprachige sagen gern We like both jazz, weil im Deutschen beide nach dem Verb steht; im Englischen steht both vor like."
+					"Both heißt beide und bezieht sich immer auf genau zwei: I've got two sisters, and both of them live in Leeds (Ich habe zwei Schwestern, und beide wohnen in Leeds). Both of steht vor them, us, the und my, wobei of vor the und my auch fehlen kann: both my sisters. Für mehr als zwei nimmst du all. All und both können auch nach dem Subjekt stehen. Dann kommen sie nach be und nach Hilfsverben, aber vor dem Hauptverb: They are all here (Sie sind alle da), We both like jazz (Wir mögen beide Jazz). Deutschsprachige sagen gern We like both jazz, weil im Deutschen beide nach dem Verb steht; im Englischen steht both vor like."
 				],
 				"examples": [
 					{
@@ -1105,7 +1105,7 @@
 				],
 				"body": [
 					"Few und little bedeuten beide eine kleine Menge. Few steht mit zählbaren Nomen im Plural, little mit unzählbaren Nomen: a few questions (ein paar Fragen), a few minutes (ein paar Minuten), aber a little milk (ein bisschen Milch), a little time (ein bisschen Zeit). Es ist dieselbe Unterscheidung wie bei many und much. Im Deutschen sagst du ein paar und ein bisschen, und das hilft: Wo du ein paar sagen würdest, ist es meist a few; wo du ein bisschen sagen würdest, a little.",
-					"Der kleine Artikel a ändert die Bedeutung. A few und a little sind positiv: Es gibt etwas, und das reicht. Don't worry, we've still got a few minutes (Keine Sorge, wir haben noch ein paar Minuten). Few und little ohne a sind negativ: fast nichts, nicht genug, wie das deutsche wenig. Very few people came to the party (Es kamen nur sehr wenige Leute zur Party), We've got very little time, so let's hurry (Wir haben sehr wenig Zeit, also beeilen wir uns). Few und little allein klingen etwas förmlich; im Gespräch stehen sie meist mit very oder man sagt not many und not much.",
+					"Der kleine Artikel a ändert die Bedeutung. A few und a little sind positiv: Es gibt etwas, nicht viel, aber immerhin. Don't worry, we've still got a few minutes (Keine Sorge, wir haben noch ein paar Minuten). Few und little ohne a sind negativ: fast nichts, nicht genug, wie das deutsche wenig. Very few people came to the party (Es kamen nur sehr wenige Leute zur Party), We've got very little time, so let's hurry (Wir haben sehr wenig Zeit, also beeilen wir uns). Few und little allein klingen etwas förmlich; im Gespräch stehen sie meist mit very oder man sagt not many und not much.",
 					"In der gesprochenen Sprache sagen Briten statt a little sehr oft a bit of: I speak a bit of Spanish (Ich spreche ein bisschen Spanisch), Can I have a bit of cake? (Kann ich ein bisschen Kuchen haben?) Das of ist dabei nötig, a bit Spanish ist falsch. Quite a few bedeutet, anders als man denken könnte, ziemlich viele: There are quite a few good restaurants near here (Hier in der Nähe gibt es ziemlich viele gute Restaurants)."
 				],
 				"examples": [
@@ -1267,7 +1267,7 @@
 							"brown them"
 						],
 						"contrast": false,
-						"noOrder": false,
+						"noOrder": true,
 						"kinds": [
 							"similar",
 							"clearly-wrong"
@@ -1317,7 +1317,7 @@
 							"than red ones"
 						],
 						"contrast": true,
-						"noOrder": false,
+						"noOrder": true,
 						"kinds": [
 							"similar",
 							"clearly-wrong"
@@ -1351,7 +1351,7 @@
 							"that it"
 						],
 						"contrast": false,
-						"noOrder": false,
+						"noOrder": true,
 						"kinds": [
 							"similar",
 							"clearly-wrong"

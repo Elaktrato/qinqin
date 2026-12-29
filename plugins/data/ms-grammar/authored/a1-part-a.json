@@ -511,7 +511,7 @@
 						"focus": "baik sangat",
 						"distractors": [
 							"ialah baik sangat",
-							"adalah baik sangat"
+							"ada baik sangat"
 						],
 						"contrast": true,
 						"noOrder": false,
@@ -775,7 +775,7 @@
 						"translation": "Was it him who phoned me yesterday?",
 						"focus": "Diakah",
 						"distractors": [
-							"Adakah",
+							"Bilakah",
 							"Apakah"
 						],
 						"contrast": false,

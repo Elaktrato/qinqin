@@ -1334,7 +1334,7 @@
        "pages": [
         {
          "body": {
-          "en": "Many people eat more than three times a day, little and often, and much of it outside the home. A normal day might look like this:\n\n- Sarapan (breakfast): nasi lemak, roti canai or toast with kaya (coconut jam) and soft-boiled eggs at a kopitiam.\n- Makan tengah hari (lunch): nasi campur (mixed rice; \"economy rice\" in Singapore English), a plate of rice with lauk you choose at a stall, or noodles.\n- Minum petang (afternoon tea): tea or coffee with kuih or banana fritters (goreng pisang).\n- Makan malam (dinner): at home with the family, or at a hawker centre.\n- Supper: late at night, friends meet at a mamak for teh tarik and roti, often while watching football.\n\nFood is everywhere and cheap, so many families in cities cook less than their parents did."
+          "en": "Many people eat more than three times a day, little and often, and much of it outside the home. A normal day might look like this:\n\n- Sarapan (breakfast): nasi lemak, roti canai or toast with kaya (coconut jam) and soft-boiled eggs at a kopitiam.\n- Makan tengah hari (lunch): nasi campur (mixed rice; \"economy rice\" in Malaysian and Singapore English), a plate of rice with lauk you choose at a stall, or noodles.\n- Minum petang (afternoon tea): tea or coffee with kuih or banana fritters (goreng pisang).\n- Makan malam (dinner): at home with the family, or at a hawker centre.\n- Supper: late at night, friends meet at a mamak for teh tarik and roti, often while watching football.\n\nFood is everywhere and cheap, so many families in cities cook less than their parents did."
          },
          "examples": [
           {
@@ -1955,7 +1955,7 @@
        "pages": [
         {
          "body": {
-          "en": "Children often go to tadika (kindergarten) from about four or five, then start sekolah rendah (primary school), traditionally in the year they turn seven; from 2027 parents may also choose to start at six, and at the time of writing the ministry plans to decide later whether six becomes the normal age. Primary school has six years, Tahun 1 to Tahun 6 (older people still say darjah). Sekolah menengah (secondary school) has five, Tingkatan 1 to 5 (Form 1 to 5). At the end of Form 5, at about seventeen (sixteen for those who started at six), pupils sit the SPM, the big national exam (peperiksaan) whose results decide what comes next: Form 6, matriculation (a one-year course), a college, a diploma or a university place, sometimes with a biasiswa (scholarship). The primary and lower secondary national exams were dropped a few years ago, so the SPM is now the first big one.\n\nAt primary level parents can choose a national school, where lessons are in Malay, or a Chinese or Tamil school, where most lessons are in Mandarin or Tamil and Malay and English are compulsory subjects. Many Malaysian children grow up with three languages."
+          "en": "Children often go to tadika (kindergarten) from about four or five, then start sekolah rendah (primary school), traditionally in the year they turn seven; from 2027 parents may also choose to start at six, and at the time of writing the ministry plans to decide later whether six becomes the normal age. Primary school has six years, Tahun 1 to Tahun 6 (older people still say darjah). Sekolah menengah (secondary school) has five, Tingkatan 1 to 5 (Form 1 to 5). At the end of Form 5, at about seventeen (sixteen for those who started at six), pupils sit the SPM, the big national exam (peperiksaan) whose results decide what comes next: Form 6, matriculation (a one-year course), a college, a diploma or a university place, sometimes with a biasiswa (scholarship). The old primary and lower secondary exams, the UPSR and the PT3, were dropped in 2021 and 2022; the newer tests in Year 4 and Form 3 only check progress, so the SPM is still the first exam that decides what comes next.\n\nAt primary level parents can choose a national school, where lessons are in Malay, or a Chinese or Tamil school, where most lessons are in Mandarin or Tamil and Malay and English are compulsory subjects. Many Malaysian children grow up with three languages."
          },
          "examples": [
           {
@@ -2369,7 +2369,7 @@
        "checks": [
         {
          "prompt": {
-          "en": "How do many Malaysians point at something?"
+          "en": "How do many Malays point at something?"
          },
          "answer": {
           "en": "with the right thumb"
@@ -3499,7 +3499,7 @@
       "title": "E-mel dari Sabah",
       "body": "Hai Marta,\n\nApa khabar? Saya sekarang di Kota Kinabalu. Sudah dua minggu saya mengembara di Malaysia, dan setiap negeri rasa macam negara lain!\n\nMula-mula saya di Kelantan. Di sana, saya tidak faham apa-apa. Loghat Kelantan sangat lain. Pak cik di pasar bercakap dengan saya, dan saya hanya senyum! Tetapi orangnya sangat baik. Saya dibawa oleh seorang nelayan ke kampungnya, dan isterinya mengajar saya membuat batik.\n\nKemudian saya terbang ke Sabah. Di sini lebih senang. Ramai orang Sabah suka menambah \"bah\" di hujung ayat. \"Okey bah!\" \"Jom bah!\" Saya pun sudah mula guna perkataan itu. Kawan baru saya, Jenny, orang Kadazan, membawa saya ke tamu, pasar terbuka pada hari Ahad.\n\nEsok saya akan mendaki Gunung Kinabalu. Gunung ini didaki oleh ramai pelancong setiap tahun, tetapi tempatnya terhad, jadi saya tempah awal. Selepas itu saya akan ke Sarawak untuk tinggal satu malam di rumah panjang.\n\nSatu perkara yang saya belajar: Malaysia bukan satu tempat sahaja. Setiap kaum dan setiap negeri ada cerita sendiri.\n\nJumpa lagi,\nHana",
       "translation": {
-       "en": "Hi Marta,\n\nHow are you? I'm in Kota Kinabalu now. I've been travelling in Malaysia for two weeks, and every state feels like another country!\n\nFirst I was in Kelantan. There I didn't understand anything. The Kelantan dialect is very different. An old man at the market talked to me, and I just smiled! But the people are very kind. A fisherman took me to his village, and his wife taught me to make batik.\n\nThen I flew to Sabah. It's easier here. Many Sabahans like to add \"bah\" at the end of a sentence. \"OK bah!\" \"Let's go bah!\" I've started using the word myself. My new friend Jenny, who is Kadazan, took me to the tamu, the open-air market, on Sunday.\n\nTomorrow I'm going to climb Mount Kinabalu. The mountain is climbed by many tourists every year, but places are limited, so I booked early. After that I'm going to Sarawak to stay a night in a longhouse.\n\nOne thing I've learned: Malaysia isn't just one place. Every community and every state has its own story.\n\nSee you,\nHana"
+       "en": "Hi Marta,\n\nHow are you? I'm in Kota Kinabalu now. I've been travelling in Malaysia for two weeks, and every state feels like another country!\n\nFirst I was in Kelantan. There I didn't understand anything. The Kelantan dialect is very different. An old man at the market talked to me, and I just smiled! But the people are very kind. A fisherman took me to his village, and his wife taught me to make batik.\n\nThen I flew to Sabah. It's easier here. Many Sabahans like to add \"bah\" at the end of a sentence. \"OK bah!\" \"Let's go bah!\" I've started using the word myself. My new friend Jenny, who is Kadazan, took me to the tamu, the open-air market held on Sundays.\n\nTomorrow I'm going to climb Mount Kinabalu. The mountain is climbed by many tourists every year, but places are limited, so I booked early. After that I'm going to Sarawak to stay a night in a longhouse.\n\nOne thing I've learned: Malaysia isn't just one place. Every community and every state has its own story.\n\nSee you,\nHana"
       }
      },
      "notes": [
@@ -3546,7 +3546,7 @@
         },
         {
          "body": {
-          "en": "Sabah is known for Mount Kinabalu, the highest mountain (gunung) in the country, for islands and diving, and for its many peoples, such as the Kadazan-Dusun, the Bajau and the Murut. Sarawak, the largest state, has wide rivers and hutan (forest), and the Iban, Bidayuh, Melanau, Orang Ulu and other peoples, alongside large Malay and Chinese communities. Food is how people talk about a state: Sarawak is known for Sarawak laksa and kolo mee in Kuching and manok pansoh (chicken cooked in bamboo), Sabah for hinava (raw fish with lime) and Tuaran mee. In Sarawak some families still live in a rumah panjang (longhouse), a long house on stilts where many families share a covered veranda.\n\nIn the peninsula the Orang Asli, the first peoples, include groups such as the Semai, Temiar and Jakun. Every kaum (community) of Malaysia has its own food, festivals and languages, and the mix is different in each state: Kelantan is mostly Malay, Penang has a large Chinese community, and Sabah and Sarawak have no single majority."
+          "en": "Sabah is known for Mount Kinabalu, the highest mountain (gunung) in the country, for islands and diving, and for its many peoples, such as the Kadazandusun, the Bajau and the Murut. Sarawak, the largest state, has wide rivers and hutan (forest), and the Iban, Bidayuh, Melanau, Orang Ulu and other peoples, alongside large Malay and Chinese communities. Food is how people talk about a state: Sarawak is known for Sarawak laksa and kolo mee in Kuching and manok pansoh (chicken cooked in bamboo), Sabah for hinava (raw fish with lime) and Tuaran mee. In Sarawak some families still live in a rumah panjang (longhouse), a long house on stilts where many families share a covered veranda.\n\nIn the peninsula the Orang Asli, the first peoples, include groups such as the Semai, Temiar and Jakun. Every kaum (community) of Malaysia has its own food, festivals and languages, and the mix is different in each state: Kelantan is mostly Malay, Penang has a large Chinese community, and Sabah and Sarawak have no single majority."
          },
          "examples": [
           {
@@ -3889,9 +3889,9 @@
      ],
      "text": {
       "title": "Kuiz kecil tentang Malaysia",
-      "body": "Berapa banyak yang anda tahu tentang Malaysia? Cuba jawab lima soalan ini.\n\nSatu: Bangunan apakah yang paling terkenal di Kuala Lumpur? Jawapannya Menara Berkembar Petronas. Pada waktu malam, menara ini bercahaya seperti perak.\n\nDua: Siapakah Sang Kancil? Dia seekor kancil yang kecil tetapi bijak. Dalam cerita rakyat, dia selalu dapat mengalahkan buaya dan harimau kerana akalnya.\n\nTiga: Apakah wau? Wau ialah layang-layang tradisional. Wau bulan dari Kelantan sangat cantik dan besar.\n\nEmpat: Siapakah P. Ramlee? Beliau seorang seniman agung. Lagu-lagunya masih didengar dan filem-filemnya masih ditonton hingga hari ini, walaupun dibuat lebih daripada enam puluh tahun dahulu.\n\nLima: Apakah maksud \"katak di bawah tempurung\"? Ia peribahasa untuk orang yang tidak tahu tentang dunia luar. Kalau anda sudah menjawab semua soalan ini, anda bukan katak di bawah tempurung!\n\nMarkah anda? Kalau dapat lima, tahniah! Kalau dapat satu atau dua, jangan risau. Ingat pepatah Melayu: sedikit-sedikit, lama-lama jadi bukit.",
+      "body": "Berapa banyak yang anda tahu tentang Malaysia? Cuba jawab lima soalan ini.\n\nSatu: Bangunan apakah yang paling terkenal di Kuala Lumpur? Jawapannya Menara Berkembar Petronas. Pada waktu malam, menara ini bercahaya seperti perak.\n\nDua: Siapakah Sang Kancil? Dia seekor kancil yang kecil tetapi bijak. Dalam cerita rakyat, dia selalu dapat mengalahkan buaya dan harimau kerana akalnya.\n\nTiga: Apakah wau? Wau ialah layang-layang tradisional. Wau bulan dari Kelantan sangat cantik dan besar.\n\nEmpat: Siapakah P. Ramlee? Beliau seorang seniman agung. Lagu-lagunya masih didengar dan filem-filemnya masih ditonton hingga hari ini, walaupun dibuat lebih daripada lima puluh tahun dahulu.\n\nLima: Apakah maksud \"katak di bawah tempurung\"? Ia peribahasa untuk orang yang tidak tahu tentang dunia luar. Kalau anda sudah menjawab semua soalan ini, anda bukan katak di bawah tempurung!\n\nMarkah anda? Kalau dapat lima, tahniah! Kalau dapat satu atau dua, jangan risau. Ingat pepatah Melayu: sedikit-sedikit, lama-lama jadi bukit.",
       "translation": {
-       "en": "How much do you know about Malaysia? Try to answer these five questions.\n\nOne: Which building is the most famous in Kuala Lumpur? The answer is the Petronas Twin Towers. At night the towers shine like silver.\n\nTwo: Who is Sang Kancil? He is a mouse deer, small but clever. In folk tales he always wins against the crocodile and the tiger because of his wits.\n\nThree: What is a wau? A wau is a traditional kite. The moon kite from Kelantan is very beautiful and big.\n\nFour: Who is P. Ramlee? He was a great artist. His songs are still listened to and his films still watched today, even though they were made more than sixty years ago.\n\nFive: What does \"a frog under a coconut shell\" mean? It's a proverb for someone who knows nothing about the world outside. If you've answered all these questions, you're no frog under a coconut shell!\n\nYour score? If you got five, congratulations! If you got one or two, don't worry. Remember the Malay saying: little by little, in time it becomes a hill."
+       "en": "How much do you know about Malaysia? Try to answer these five questions.\n\nOne: Which building is the most famous in Kuala Lumpur? The answer is the Petronas Twin Towers. At night the towers shine like silver.\n\nTwo: Who is Sang Kancil? He is a mouse deer, small but clever. In folk tales he always wins against the crocodile and the tiger because of his wits.\n\nThree: What is a wau? A wau is a traditional kite. The moon kite from Kelantan is very beautiful and big.\n\nFour: Who is P. Ramlee? He was a great artist. His songs are still listened to and his films still watched today, even though they were made more than fifty years ago.\n\nFive: What does \"a frog under a coconut shell\" mean? It's a proverb for someone who knows nothing about the world outside. If you've answered all these questions, you're no frog under a coconut shell!\n\nYour score? If you got five, congratulations! If you got one or two, don't worry. Remember the Malay saying: little by little, in time it becomes a hill."
       }
      },
      "notes": [
@@ -3931,7 +3931,7 @@
         },
         {
          "body": {
-          "en": "Crafts that everyone recognises: batik, cloth with wax-painted patterns, which many offices wear on fixed days of the week; songket, cloth woven with gold thread for weddings; the keris, the wavy Malay dagger, now a symbol of heritage; and the wau, the big moon kite of Kelantan.\n\nStories and people: Sang Kancil, the clever mouse deer, is the hero of many cerita rakyat (folk tales) that children learn; Hang Tuah is the legenda (legend) of a loyal warrior of old Melaka. P. Ramlee, actor, singer and director of the 1950s and 60s, is still loved by all generations. Sport has its pahlawan (heroes): Lee Chong Wei in badminton and Nicol David in squash, both former world number ones, and Pandelela Rinong, a Bidayuh diver from Sarawak, who became the first Malaysian woman to win an Olympic medal (London 2012). The actress Michelle Yeoh, born in Ipoh, won an Oscar in 2023."
+          "en": "Crafts that everyone recognises: batik, cloth with wax-painted patterns, which many office workers wear on set days of the week; songket, cloth woven with gold thread for weddings; the keris, the wavy Malay dagger, now a symbol of heritage; and the wau, the big moon kite of Kelantan.\n\nStories and people: Sang Kancil, the clever mouse deer, is the hero of many cerita rakyat (folk tales) that children learn; Hang Tuah is the legenda (legend) of a loyal warrior of old Melaka. P. Ramlee, actor, singer and director of the 1950s and 60s, is still loved by all generations. Sport has its pahlawan (heroes): Lee Chong Wei in badminton and Nicol David in squash, both former world number ones, and Pandelela Rinong, a Bidayuh diver from Sarawak, who became the first Malaysian woman to win an Olympic medal (London 2012). The actress Michelle Yeoh, born in Ipoh, won an Oscar in 2023."
          },
          "examples": [
           {
@@ -4266,7 +4266,7 @@
            }
           },
           {
-           "text": "Harga rumah di Kuala Lumpur sangat mahal.",
+           "text": "Harga rumah di Kuala Lumpur sangat tinggi.",
            "reading": "",
            "translation": {
             "en": "House prices in Kuala Lumpur are very high."
@@ -4504,7 +4504,7 @@
         "di",
         "bandar",
         "sangat",
-        "mahal."
+        "tinggi."
        ],
        "reading": "",
        "translation": {

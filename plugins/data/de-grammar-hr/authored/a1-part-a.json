@@ -63,7 +63,7 @@
         "pattern": ["ich habe / du hast / er, sie, es hat", "wir haben / ihr habt / sie, Sie haben"],
         "body": [
           "Glagol haben znači imati. Većina oblika je pravilna (ich habe, wir haben, ihr habt, sie haben, Sie haben), ali u drugom i trećem licu jednine nestaje b: du hast, er, sie, es hat. Uz haben stoji ono što netko ima, i to u akuzativu: Ich habe einen Bruder (Imam brata). Haben je i pomoćni glagol za perfekt, koji ćeš učiti kasnije.",
-          "Pazi na izraze u kojima njemački koristi haben, a hrvatski biti ili neki drugi glagol: Ich habe Hunger (Gladan sam), Ich habe Durst (Žedan sam), Ich habe Angst (Bojim se), Ich habe Zeit (Imam vremena), Ich habe heute Geburtstag (Danas mi je rođendan). Tipična greška je doslovan prijevod s glagolom sein, na primjer Ich bin Hunger. To je pogrešno: Hunger je imenica, pa je imaš.",
+          "Pazi na izraze u kojima njemački koristi haben, a hrvatski biti ili neki drugi glagol: Ich habe Hunger (Gladan sam), Ich habe Durst (Žedan sam), Ich habe Angst (Bojim se), Ich habe heute Geburtstag (Danas mi je rođendan). Tipična greška je doslovan prijevod s glagolom sein, na primjer Ich bin Hunger. To je pogrešno: Hunger je imenica, pa je imaš.",
           "U kontrastnom primjeru vidiš obrnuti slučaj: za godine hrvatski kaže imati (Imam dvadeset godina), a njemački koristi sein: Ich bin zwanzig Jahre alt. Doslovno to znači Star sam dvadeset godina. Zato nikad ne reci Ich habe zwanzig Jahre."
         ],
         "examples": [
@@ -199,7 +199,7 @@
           { "id": "a1-indefinite-4", "text": "Dort wohnt eine Familie aus Kroatien.", "translation": "Tamo živi jedna obitelj iz Hrvatske.", "focus": "eine", "distractors": ["ein", "einen"], "contrast": false, "kinds": ["similar", "clearly-wrong"] },
           { "id": "a1-indefinite-5", "text": "Dort ist ein Supermarkt.", "translation": "Tamo je supermarket.", "focus": "ein", "distractors": ["eine", "einen"], "contrast": false, "kinds": ["similar", "clearly-wrong"] },
           { "id": "a1-indefinite-6", "text": "Wo ist hier eine Bank?", "translation": "Gdje je ovdje banka?", "focus": "eine", "distractors": ["ein", "einen"], "contrast": false, "kinds": ["similar", "clearly-wrong"] },
-          { "id": "a1-indefinite-7", "text": "Das ist ein Hund. Der Hund heißt Rex.", "translation": "To je pas. Zove se Rex.", "focus": "Der", "distractors": ["Die", "Das", "Eine"], "contrast": true, "kinds": ["similar", "clearly-wrong"], "noOrder": true }
+          { "id": "a1-indefinite-7", "text": "Das ist ein Hund. Der Hund heißt Rex.", "translation": "To je pas. Pas se zove Rex.", "focus": "Der", "distractors": ["Die", "Das", "Eine"], "contrast": true, "kinds": ["similar", "clearly-wrong"], "noOrder": true }
         ],
         "words": ["ein"]
       }
@@ -398,7 +398,7 @@
         "pattern": ["Subjekt + Modalverb (2. mjesto) + ... + Infinitiv (kraj)", "können: ich kann, du kannst, er kann, wir können, ihr könnt", "müssen: ich muss, du musst / wollen: ich will, du willst"],
         "body": [
           "Modalni glagoli izražavaju mogućnost, obvezu ili želju: können (moći, znati), müssen (morati), wollen (htjeti). U jednini su nepravilni i mijenjaju samoglasnik: ich kann, du kannst, er kann; ich muss, du musst, er muss; ich will, du willst, er will. Pazi da ich i er imaju isti oblik, bez nastavka. Množina je pravilna: wir können, ihr könnt, sie können; wir müssen, ihr müsst; wir wollen, ihr wollt.",
-          "Najvažnije je mjesto glagola. Modalni glagol s nastavkom stoji na drugom mjestu, a glavni glagol u infinitivu ide na sam kraj rečenice. Ta dva glagola čine okvir rečenice (Satzklammer), a sve ostalo stoji između njih: Ich muss heute lange arbeiten. U hrvatskom infinitiv može stajati na različitim mjestima (Moram raditi danas, Danas moram raditi), pa Hrvati često kažu Ich muss arbeiten heute. To je pogrešno: infinitiv uvijek ide na kraj. U pitanju modalni glagol ide na prvo mjesto, a infinitiv ostaje na kraju: Kannst du heute kommen? Pazi i na lažnog prijatelja: ich will znači hoću, želim, a ne englesku budućnost.",
+          "Najvažnije je mjesto glagola. Modalni glagol s nastavkom stoji na drugom mjestu, a glavni glagol u infinitivu ide na sam kraj rečenice. Ta dva glagola čine okvir rečenice (Satzklammer), a sve ostalo stoji između njih: Ich muss heute lange arbeiten. U hrvatskom infinitiv može stajati na različitim mjestima (Moram raditi danas, Danas moram raditi), pa Hrvati često kažu Ich muss arbeiten heute. To je pogrešno: infinitiv uvijek ide na kraj. U pitanju da ili ne modalni glagol ide na prvo mjesto (u pitanju s upitnom riječi na drugo, iza upitne riječi), a infinitiv ostaje na kraju: Kannst du heute kommen? Pazi i na lažnog prijatelja: ich will znači hoću, želim, a ne englesku budućnost.",
           "U kontrastnom primjeru vidiš nicht müssen: Morgen muss ich nicht arbeiten. To znači sutra ne moram raditi, dakle nije potrebno, a ne da je zabranjeno. Usporedi i red riječi: rečenica počinje s Morgen, pa modalni glagol ostaje na drugom mjestu, subjekt ide iza njega, nicht stoji ispred infinitiva, a infinitiv je i dalje na kraju."
         ],
         "examples": [

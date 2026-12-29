@@ -11,7 +11,7 @@
         "summary": "Pasiv stanja (Zustandspassiv) gradi se sa sein i participom II i opisuje rezultat radnje. Pasiv radnje s werden opisuje sam proces.",
         "pattern": ["Subjekt + sein + ... + Partizip II", "Die Tür ist geöffnet. / Die Tür wird geöffnet."],
         "body": [
-          "Njemački razlikuje dvije vrste pasiva. Pasiv radnje (Vorgangspassiv) gradi se s werden i opisuje proces: Die Tür wird geöffnet znači da netko upravo otvara vrata. Pasiv stanja (Zustandspassiv) gradi se sa sein i participom II: Die Tür ist geöffnet znači da su vrata otvorena, a to je rezultat neke ranije radnje. Oblik glagola sein stoji na drugom mjestu, a particip na kraju rečenice, kao u svakom okviru rečenice.",
+          "Njemački razlikuje dvije vrste pasiva. Pasiv radnje (Vorgangspassiv) gradi se s werden i opisuje proces: Die Tür wird geöffnet znači da netko upravo otvara vrata. Pasiv stanja (Zustandspassiv) gradi se sa sein i participom II: Die Tür ist geöffnet znači da su vrata otvorena, a to je rezultat neke ranije radnje. Oblik glagola sein stoji na drugom mjestu, a particip na kraju rečenice, kao u svakoj rečenici s glagolom od dva dijela (okvir rečenice).",
           "Pasiv stanja koristi se uglavnom u dva vremena: u prezentu (ist geöffnet) i u preteritu (war geöffnet). Izrazi kao schon, noch ili seit acht Uhr tipični su za stanje. Pasiv stanja moguć je samo s glagolima čija radnja ostavlja trajan rezultat: öffnen, schließen, reparieren, reservieren, putzen, kochen. Particip se ovdje ne sklanja jer je dio predikata, isto kao pridjev u rečenici Die Tür ist offen.",
           "Hrvatski trpni pridjev s biti (vrata su otvorena) najčešće također opisuje stanje, pa ti pasiv stanja neće biti težak. Teži je pasiv s werden, koji na hrvatski obično prevodiš glagolom sa se (vrata se otvaraju) ili aktivnom rečenicom. Pitaj se: opisujem li proces ili rezultat? Ako se nešto upravo događa, koristi werden. I vršitelj radnje s von gotovo uvijek ide uz pasiv radnje, kao u kontrastnom primjeru Die Straße wird von einer Baufirma repariert: radovi su u tijeku.",
           "U drugom kontrastnom primjeru, Das Auto ist gestern repariert worden, riječ je o pasivu radnje u perfektu: ist ... repariert worden. Tu ist pripada perfektu, a worden pokazuje da se radi o procesu koji se dogodio jučer. Bez worden rečenica bi opisivala samo stanje. Pazi: u pasivu se piše worden, a ne geworden."
@@ -47,7 +47,7 @@
           {
             "id": "b2-zustandspassiv-4",
             "text": "Die Straße wird von einer Baufirma repariert.",
-            "translation": "Cestu popravlja jedna građevinska tvrtka.",
+            "translation": "Cestu popravlja građevinska tvrtka.",
             "focus": "wird",
             "distractors": ["werden", "hat", "wirst"],
             "contrast": true,
@@ -247,7 +247,7 @@
         "pattern": ["Artikel + Infinitiv + d + Endung + Nomen (das schlafende Kind)", "Artikel + Partizip II + Endung + Nomen (das gekochte Ei)"],
         "body": [
           "Particip I (Partizip I) gradi se od infinitiva i nastavka -d: schlafen, schlafend; lachen, lachend. Ima aktivno značenje i opisuje radnju koja traje u isto vrijeme: das schlafende Kind je dijete koje spava. Na hrvatski ga obično prevodiš odnosnom rečenicom (dijete koje spava) ili pridjevom na -ći (rastuće cijene), ali u njemačkom je to običan pridjev s nastavcima.",
-          "Particip II (Partizip II) kao pridjev obično ima pasivno i prošlo značenje: das gekochte Ei je jaje koje je skuhano, das gestohlene Fahrrad bicikl koji je ukraden. Odgovara hrvatskom trpnom pridjevu: kuhano jaje, ukradeni bicikl. Kod glagola koji u perfektu idu sa sein i označuju promjenu stanja ili završenu radnju particip II ima aktivno značenje: der angekommene Zug je vlak koji je stigao.",
+          "Particip II (Partizip II) kao pridjev obično ima pasivno i prošlo značenje: das gekochte Ei je jaje koje je skuhano, das gestohlene Fahrrad bicikl koji je ukraden. Odgovara hrvatskom trpnom pridjevu: kuhano jaje, ukradeni bicikl. Kod glagola koji u perfektu idu sa sein i označuju promjenu stanja ili završeno kretanje particip II ima aktivno značenje: der angekommene Zug je vlak koji je stigao.",
           "Kad particip stoji ispred imenice, sklanja se kao svaki pridjev: das schlafende Kind, ein schlafendes Kind, mit dem schlafenden Kind, die steigenden Preise. Najčešća greška je zaboraviti nastavak ili staviti pogrešan. Pazi i na to da particip I uvijek ima d: schlafende, a ne schlafene.",
           "U kontrastnom primjeru Das Ei ist schon gekocht particip stoji iza glagola sein kao dio predikata. Tada nema nastavka, kao ni pridjev u rečenici Das Ei ist weich. Nastavak dobiva samo particip ispred imenice: das gekochte Ei."
         ],
@@ -320,7 +320,7 @@
         "pattern": ["Artikel + (Ergänzungen) + Partizip + Endung + Nomen", "der seit Jahren geplante Bau = der Bau, der seit Jahren geplant ist"],
         "body": [
           "U pisanom njemačkom, osobito u novinama i stručnim tekstovima, ispred imenice može stajati cijela skupina riječi koja tu imenicu opisuje: der seit Jahren geplante Bau. To je prošireni participski atribut (erweitertes Partizipialattribut). Između člana i imenice stoje dodaci, a na kraju, neposredno ispred imenice, particip s pridjevskim nastavkom.",
-          "Takvu skupinu najlakše razumiješ ako je pretvoriš u odnosnu rečenicu: der seit Jahren geplante Bau znači der Bau, der seit Jahren geplant ist. Particip II daje pasivno značenje (die von der Regierung beschlossenen Maßnahmen, mjere koje je donijela vlada), a particip I aktivno (der seit einer Stunde wartende Kunde, kupac koji čeka već sat vremena). Kod čitanja pomaže pravilo: kad iza člana ne slijedi odmah imenica, potraži particip i imenicu dalje u rečenici i najprije spoji njih s članom.",
+          "Takvu skupinu najlakše razumiješ ako je pretvoriš u odnosnu rečenicu: der seit Jahren geplante Bau znači der Bau, der seit Jahren geplant ist. Particip II obično daje pasivno značenje (die von der Regierung beschlossenen Maßnahmen, mjere koje je donijela vlada), a particip I aktivno (der seit einer Stunde wartende Kunde, kupac koji čeka već sat vremena). Kod čitanja pomaže pravilo: kad iza člana ne slijedi odmah imenica, potraži particip i imenicu dalje u rečenici i najprije spoji njih s članom.",
           "Hrvatski ima sličnu konstrukciju (godinama planirana gradnja), ali rijetko tako dugu, pa se njemački atribut obično prevodi odnosnom rečenicom. Pazi na nastavak participa: on ovisi o članu, padežu i broju, točno kao kod pridjeva: der geplante Bau, mit dem wartenden Kunden, die beschlossenen Maßnahmen.",
           "U kontrastnom primjeru isti sadržaj izražen je odnosnom rečenicom: Der Bau, der seit Jahren geplant ist, beginnt im Mai. U odnosnoj rečenici particip stoji uz glagol sein kao dio predikata i nema nastavka. U govoru je odnosna rečenica mnogo češća, a prošireni atribut tipičan je za pisani jezik."
         ],
@@ -544,7 +544,7 @@
         "summary": "Modalnim glagolima govornik može izraziti koliko je siguran (muss, dürfte, kann) ili prenijeti tuđu tvrdnju (soll, will).",
         "pattern": ["muss / dürfte / kann / könnte + ... + Infinitiv", "soll / will + ... + Infinitiv (tvrdnja)", "muss + ... + Partizip II + haben/sein (prošlost)"],
         "body": [
-          "Modalni glagoli osim osnovnog (objektivnog) značenja imaju i subjektivno značenje: govornik njima pokazuje koliko je siguran u nešto ili prenosi tuđu tvrdnju. Er muss krank sein ne znači da on mora biti bolestan, nego sigurno je bolestan. Oblik je isti kao inače: modalni glagol stoji na drugom mjestu, a infinitiv na kraju.",
+          "Modalni glagoli osim osnovnog (objektivnog) značenja imaju i subjektivno značenje: govornik njima pokazuje koliko je siguran u nešto ili prenosi tuđu tvrdnju. Er muss krank sein ne znači da on mora biti bolestan, nego da je sigurno bolestan. Oblik je isti kao inače: modalni glagol stoji na drugom mjestu, a infinitiv na kraju.",
           "Stupnjevi sigurnosti su: muss (gotovo sam siguran), dürfte (vjerojatno; oblik konjunktiva II), kann (moguće je), kann nicht (nemoguće je: Das kann nicht stimmen) i könnte (možda). Sollen i wollen prenose tvrdnje: Sie soll reich sein znači kažu da je bogata, a Der Minister will nichts gewusst haben znači da ministar tvrdi da nije ništa znao, ali govornik mu ne vjeruje posve. Kod wollen tvrdnju iznosi sam subjekt, a kod sollen netko drugi.",
           "Za pretpostavku o prošlosti iza modalnog glagola dolazi infinitiv perfekta, to jest particip II i haben ili sein: Petra muss den Schlüssel verloren haben, Petra je sigurno izgubila ključ. Pazi: modalni glagol ostaje u prezentu jer je pretpostavka sadašnja, a prošlost je izražena infinitivom. Hrvatski to izražava prilozima (sigurno, navodno, vjerojatno), pa je ovo za tebe nov način izražavanja.",
           "U kontrastnom primjeru Ich muss heute länger arbeiten glagol müssen ima objektivno značenje: to je obveza, a ne pretpostavka. Razliku vidiš iz konteksta. Subjektivno značenje često dolazi uz glagol sein i uz infinitiv perfekta, a objektivno uz radnje koje netko treba, smije ili želi obaviti."
@@ -712,8 +712,8 @@
         "pattern": ["aufgrund / innerhalb / außerhalb + Genitiv", "statt / anhand / bezüglich + Genitiv", "außer + Dativ"],
         "body": [
           "Osim wegen, trotz i während postoji još niz prijedloga s genitivom, tipičnih za pisani i službeni jezik. Aufgrund znači zbog, na temelju (aufgrund des Regens). Innerhalb i außerhalb znače unutar i izvan, za mjesto i za vrijeme (innerhalb einer Woche, außerhalb der Stadt). Statt ili anstatt znači umjesto, anhand znači pomoću, na temelju (anhand der Daten), a bezüglich znači u vezi s, što se tiče (bezüglich Ihrer Anfrage).",
-          "Iza ovih prijedloga član i pridjev stoje u genitivu: des starken Regens, einer Woche, der Stadt, eines Autos. Imenice muškog i srednjeg roda u jednini dobivaju -s ili -es: des Regens, eines Autos. Hrvatski također ima genitiv iza prijedloga (zbog kiše, izvan grada, umjesto auta), pa je logika ista, samo moraš znati njemačke nastavke.",
-          "U razgovornom jeziku Nijemci iza nekih od ovih prijedloga, osobito iza statt i wegen, ponekad koriste dativ, ali u pisanom jeziku pravilan je genitiv. Ako se genitiv u množini ne vidi jer nema člana ni pridjeva, koristi se von s dativom: innerhalb von zwei Wochen.",
+          "Iza ovih prijedloga član i pridjev stoje u genitivu: des starken Regens, einer Woche, der Stadt, eines Autos. Većina imenica muškog i srednjeg roda u jednini dobiva -s ili -es: des Regens, eines Autos. Hrvatski također ima genitiv iza prijedloga (zbog kiše, izvan grada, umjesto auta), pa je logika ista, samo moraš znati njemačke nastavke.",
+          "U razgovornom jeziku Nijemci iza nekih prijedloga s genitivom, osobito iza statt i wegen, ponekad koriste dativ, ali u pisanom jeziku pravilan je genitiv. Ako se genitiv u množini ne vidi jer nema člana ni pridjeva, koristi se von s dativom: innerhalb von zwei Wochen.",
           "U kontrastnom primjeru Außer meinem Bruder waren alle da vidiš prijedlog außer. On znači osim i traži dativ, iako izgleda slično kao außerhalb. Außerhalb (izvan) ide s genitivom: außerhalb der Stadt, a außer s dativom: außer meinem Bruder."
         ],
         "examples": [
@@ -729,7 +729,7 @@
           {
             "id": "b2-genitive-prepositions-2",
             "text": "Bitte bezahlen Sie die Rechnung innerhalb einer Woche.",
-            "translation": "Molimo, platite račun u roku od tjedan dana.",
+            "translation": "Molimo Vas da račun platite u roku od tjedan dana.",
             "focus": "einer Woche",
             "distractors": ["eine Woche", "einem Woche", "einen Woche"],
             "contrast": false,

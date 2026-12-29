@@ -1352,7 +1352,7 @@
               "субботе",
               "субботах",
               "суббота",
-              "субботу"
+              "субботами"
             ],
             "noOrder": true,
             "contrast": true,
@@ -2200,7 +2200,7 @@
         "body": [
           "свой means 'one's own'. It points back to the doer of the action, usually the subject of the sentence: whoever does the action is also the owner. It changes like мой and agrees with the thing owned, not with the owner: свой, своя́, своё, свои́ in the nominative; свою́ in the feminine accusative; своего́, своему́, свои́м, о своём for masculine and neuter (in the masculine accusative, свой for things and своего́ for people and animals: Он ви́дит свой дом, Он ви́дит своего́ бра́та); свое́й for the other feminine cases; and in the plural свои́х, свои́м, свои́ми, о свои́х (in the accusative, свои́ for things and свои́х for people). So you say Ма́ша чита́ет свою́ кни́гу and Макси́м чита́ет свою́ кни́гу: the ending depends on кни́га, not on who is reading it.",
           "With он, она́ and они́ the choice changes the meaning, and English 'his' or 'her' cannot show the difference. Ива́н лю́бит свою́ жену́ means he loves his own wife. Ива́н лю́бит его́ жену́ means he loves another man's wife, for example his friend's. In the same way, Она́ звони́т свое́й ма́ме is her own mother, and Она́ звони́т её ма́ме is someone else's. Remember that его́, её and их never change their form, and as possessives they never take н- after a preposition: с его́ жено́й, у её ма́мы. With я, ты, мы and вы both words are possible and the meaning is the same: Я ищу́ свои́ ключи́ and Я ищу́ мои́ ключи́. In everyday speech свой is more usual here.",
-          "свой points back to the person who does the action, so it is normally not used in the subject itself: there is no other doer there for it to point back to. The contrast example shows this: Его́ жена́ — врач (His wife is a doctor). Here жена́ is the subject, so you must use его́, and свой would be wrong. Learners who have just met свой sometimes put it everywhere. Ask yourself: is the owner the person who does the action in this sentence, and is the thing owned something else in the sentence? If yes, use свой (with он, она́ and они́ you must; with я, ты, мы and вы it is the usual choice). The doer is usually the subject, but not always: Мне на́до позвони́ть свое́й ма́ме (I need to call my mum). One more use you will soon meet: У меня́ своя́ ко́мната (I have my own room). Here свой simply means 'own, separate'."
+          "свой points back to the person who does the action, so it is normally not used in the subject itself: there is no other doer there for it to point back to. The contrast examples show this: Его́ жена́ — врач (His wife is a doctor). Here жена́ is the subject, so you must use его́, and свой would be wrong. The same goes for Э́то Ива́н, а э́то его́ жена́: in the second half Ivan does nothing, so there is no doer for свой to point back to, and you need его́. Learners who have just met свой sometimes put it everywhere. Ask yourself: is the owner the person who does the action in this sentence, and is the thing owned something else in the sentence? If yes, use свой (with он, она́ and они́ you must; with я, ты, мы and вы it is the usual choice). The doer is usually the subject, but not always: Мне на́до позвони́ть свое́й ма́ме (I need to call my mum). One more use you will soon meet: У меня́ своя́ ко́мната (I have my own room). Here свой simply means 'own, separate'."
         ],
         "examples": [
           {
@@ -2321,7 +2321,7 @@
               "свою"
             ],
             "noOrder": true,
-            "contrast": false,
+            "contrast": true,
             "kinds": [
               "similar",
               "clearly-wrong"

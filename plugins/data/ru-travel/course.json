@@ -1640,12 +1640,12 @@
      ],
      "text": {
       "title": "В кафе",
-      "body": "Официант: Добрый день! Вот меню.\nСара: Спасибо. Что вы посоветуете?\nОфициант: Сегодня у нас очень вкусный борщ.\nСара: Отлично, тогда я буду борщ. А пельмени у вас есть?\nОфициант: Есть, с мясом и с грибами.\nСара: Я не ем мясо. Пельмени с грибами, пожалуйста. Они не острые?\nОфициант: Нет, совсем не острые. Что будете пить?\nСара: Чёрный чай с лимоном. И стакан воды, пожалуйста.\nОфициант: Хорошо. Приятного аппетита!\nПосле обеда.\nСара: Извините, счёт, пожалуйста. Можно картой?\nОфициант: К сожалению, иностранные карты у нас не работают.\nСара: Ничего, я заплачу наличными. Вот, сдачи не надо.\nОфициант: Спасибо! Приходите ещё!",
+      "body": "Официант: Добрый день! Вот меню.\nСара: Спасибо. Что вы посоветуете?\nОфициант: Сегодня у нас очень вкусный борщ.\nСара: Отлично, тогда я буду борщ. А пельмени у вас есть?\nОфициант: Есть, с мясом и с грибами.\nСара: Я не ем мясо. Пельмени с грибами, пожалуйста. Они не острые?\nОфициант: Нет, совсем не острые. Что будете пить?\nСара: Чёрный чай с лимоном. И стакан воды, пожалуйста.\nОфициант: Хорошо, сейчас принесу.\nПосле обеда.\nСара: Извините, счёт, пожалуйста. Можно картой?\nОфициант: К сожалению, иностранные карты у нас не работают.\nСара: Ничего, я заплачу наличными. Вот, сдачи не надо.\nОфициант: Спасибо! Приходите ещё!",
       "translation": {
-       "en": "Waiter: Good afternoon! Here's the menu.\nSarah: Thank you. What would you recommend?\nWaiter: Today we have a very tasty borscht.\nSarah: Great, then I'll have the borscht. And do you have pelmeni?\nWaiter: Yes, with meat and with mushrooms.\nSarah: I don't eat meat. Pelmeni with mushrooms, please. They aren't spicy?\nWaiter: No, not spicy at all. What would you like to drink?\nSarah: Black tea with lemon. And a glass of water, please.\nWaiter: Fine. Enjoy your meal!\nAfter the meal.\nSarah: Excuse me, the bill, please. Can I pay by card?\nWaiter: I'm sorry, foreign cards don't work here.\nSarah: No problem, I'll pay cash. Here you are, keep the change.\nWaiter: Thank you! Come again!",
-       "de": "Kellner: Guten Tag! Hier ist die Speisekarte.\nSarah: Danke. Was empfehlen Sie?\nKellner: Heute haben wir einen sehr leckeren Borschtsch.\nSarah: Prima, dann nehme ich den Borschtsch. Und haben Sie Pelmeni?\nKellner: Ja, mit Fleisch und mit Pilzen.\nSarah: Ich esse kein Fleisch. Pelmeni mit Pilzen, bitte. Sind die nicht scharf?\nKellner: Nein, überhaupt nicht scharf. Was möchten Sie trinken?\nSarah: Schwarzen Tee mit Zitrone. Und ein Glas Wasser, bitte.\nKellner: Gut. Guten Appetit!\nNach dem Essen.\nSarah: Entschuldigung, die Rechnung, bitte. Kann ich mit Karte zahlen?\nKellner: Leider funktionieren ausländische Karten bei uns nicht.\nSarah: Kein Problem, ich zahle bar. Bitte, stimmt so.\nKellner: Danke! Kommen Sie wieder!"
+       "en": "Waiter: Good afternoon! Here's the menu.\nSarah: Thank you. What would you recommend?\nWaiter: Today we have a very tasty borscht.\nSarah: Great, then I'll have the borscht. And do you have pelmeni?\nWaiter: Yes, with meat and with mushrooms.\nSarah: I don't eat meat. Pelmeni with mushrooms, please. They aren't spicy?\nWaiter: No, not spicy at all. What would you like to drink?\nSarah: Black tea with lemon. And a glass of water, please.\nWaiter: Fine, I'll bring it right away.\nAfter the meal.\nSarah: Excuse me, the bill, please. Can I pay by card?\nWaiter: I'm sorry, foreign cards don't work here.\nSarah: No problem, I'll pay cash. Here you are, keep the change.\nWaiter: Thank you! Come again!",
+       "de": "Kellner: Guten Tag! Hier ist die Speisekarte.\nSarah: Danke. Was empfehlen Sie?\nKellner: Heute haben wir einen sehr leckeren Borschtsch.\nSarah: Prima, dann nehme ich den Borschtsch. Und haben Sie Pelmeni?\nKellner: Ja, mit Fleisch und mit Pilzen.\nSarah: Ich esse kein Fleisch. Pelmeni mit Pilzen, bitte. Sind die nicht scharf?\nKellner: Nein, überhaupt nicht scharf. Was möchten Sie trinken?\nSarah: Schwarzen Tee mit Zitrone. Und ein Glas Wasser, bitte.\nKellner: Gut, kommt sofort.\nNach dem Essen.\nSarah: Entschuldigung, die Rechnung, bitte. Kann ich mit Karte zahlen?\nKellner: Leider funktionieren ausländische Karten bei uns nicht.\nSarah: Kein Problem, ich zahle bar. Bitte, stimmt so.\nKellner: Danke! Kommen Sie wieder!"
       },
-      "reading": "Официа́нт: До́брый день! Вот меню́.\nСа́ра: Спаси́бо. Что вы посове́туете?\nОфициа́нт: Сего́дня у нас о́чень вку́сный борщ.\nСа́ра: Отли́чно, тогда́ я бу́ду борщ. А пельме́ни у вас есть?\nОфициа́нт: Есть, с мя́сом и с гриба́ми.\nСа́ра: Я не ем мя́со. Пельме́ни с гриба́ми, пожа́луйста. Они́ не о́стрые?\nОфициа́нт: Нет, совсе́м не о́стрые. Что бу́дете пить?\nСа́ра: Чёрный чай с лимо́ном. И стака́н воды́, пожа́луйста.\nОфициа́нт: Хорошо́. Прия́тного аппети́та!\nПо́сле обе́да.\nСа́ра: Извини́те, счёт, пожа́луйста. Мо́жно ка́ртой?\nОфициа́нт: К сожале́нию, иностра́нные ка́рты у нас не рабо́тают.\nСа́ра: Ничего́, я заплачу́ нали́чными. Вот, сда́чи не на́до.\nОфициа́нт: Спаси́бо! Приходи́те ещё!",
+      "reading": "Официа́нт: До́брый день! Вот меню́.\nСа́ра: Спаси́бо. Что вы посове́туете?\nОфициа́нт: Сего́дня у нас о́чень вку́сный борщ.\nСа́ра: Отли́чно, тогда́ я бу́ду борщ. А пельме́ни у вас есть?\nОфициа́нт: Есть, с мя́сом и с гриба́ми.\nСа́ра: Я не ем мя́со. Пельме́ни с гриба́ми, пожа́луйста. Они́ не о́стрые?\nОфициа́нт: Нет, совсе́м не о́стрые. Что бу́дете пить?\nСа́ра: Чёрный чай с лимо́ном. И стака́н воды́, пожа́луйста.\nОфициа́нт: Хорошо́, сейча́с принесу́.\nПо́сле обе́да.\nСа́ра: Извини́те, счёт, пожа́луйста. Мо́жно ка́ртой?\nОфициа́нт: К сожале́нию, иностра́нные ка́рты у нас не рабо́тают.\nСа́ра: Ничего́, я заплачу́ нали́чными. Вот, сда́чи не на́до.\nОфициа́нт: Спаси́бо! Приходи́те ещё!",
       "titleReading": "В кафе́"
      },
      "notes": [
@@ -3063,8 +3063,7 @@
        "tiles": [
         "Я",
         "немного",
-        "говорю",
-        "по-русски."
+        "говорю по-русски."
        ],
        "reading": "Я немно́го говорю́ по-ру́сски.",
        "translation": {
@@ -3141,7 +3140,7 @@
       "body": "Фармацевт: Здравствуйте, слушаю вас.\nКлара: Здравствуйте. У меня болит горло и немного болит голова.\nФармацевт: Температура есть?\nКлара: Да, небольшая, тридцать семь и два.\nФармацевт: А кашель есть?\nКлара: Нет, кашля нет.\nФармацевт: Это, наверное, простуда. Вот таблетки для горла, а вот это от головной боли.\nКлара: Нужен рецепт?\nФармацевт: Нет, это без рецепта. Таблетки для горла принимайте по одной три раза в день, после еды.\nКлара: Спасибо. А если мне станет хуже?\nФармацевт: Тогда надо к врачу. А если будет очень плохо, звоните сто двенадцать.\nКлара: Понятно. Сколько с меня?\nФармацевт: Шестьсот сорок рублей.",
       "translation": {
        "en": "Pharmacist: Hello, how can I help you?\nKlara: Hello. I have a sore throat and a bit of a headache.\nPharmacist: Do you have a temperature?\nKlara: Yes, a slight one, thirty-seven point two.\nPharmacist: And a cough?\nKlara: No, no cough.\nPharmacist: It's probably a cold. Here are tablets for the throat, and this is for the headache.\nKlara: Do I need a prescription?\nPharmacist: No, these are without prescription. Take one throat tablet three times a day, after meals.\nKlara: Thank you. And if I get worse?\nPharmacist: Then you should see a doctor. And if you feel very ill, call one-one-two.\nKlara: I see. How much do I owe you?\nPharmacist: Six hundred and forty roubles.",
-       "de": "Apothekerin: Guten Tag, was darf es sein?\nKlara: Guten Tag. Ich habe Halsschmerzen und ein bisschen Kopfschmerzen.\nApothekerin: Haben Sie Fieber?\nKlara: Ja, leicht, siebenunddreißig zwei.\nApothekerin: Und Husten?\nKlara: Nein, keinen Husten.\nApothekerin: Das ist wahrscheinlich eine Erkältung. Hier sind Halstabletten, und das hier ist gegen die Kopfschmerzen.\nKlara: Brauche ich ein Rezept?\nApothekerin: Nein, das ist rezeptfrei. Von den Halstabletten nehmen Sie dreimal täglich eine, nach dem Essen.\nKlara: Danke. Und wenn es schlimmer wird?\nApothekerin: Dann sollten Sie zum Arzt gehen. Und wenn es Ihnen sehr schlecht geht, rufen Sie die Hundertzwölf an.\nKlara: Verstehe. Was macht das?\nApothekerin: Sechshundertvierzig Rubel."
+       "de": "Apothekerin: Guten Tag, was darf es sein?\nKlara: Guten Tag. Ich habe Halsschmerzen und ein bisschen Kopfschmerzen.\nApothekerin: Haben Sie Fieber?\nKlara: Ja, leicht erhöhte Temperatur, siebenunddreißig Komma zwei.\nApothekerin: Und Husten?\nKlara: Nein, keinen Husten.\nApothekerin: Das ist wahrscheinlich eine Erkältung. Hier sind Halstabletten, und das hier ist gegen die Kopfschmerzen.\nKlara: Brauche ich ein Rezept?\nApothekerin: Nein, das ist rezeptfrei. Von den Halstabletten nehmen Sie dreimal täglich eine, nach dem Essen.\nKlara: Danke. Und wenn es schlimmer wird?\nApothekerin: Dann sollten Sie zum Arzt gehen. Und wenn es Ihnen sehr schlecht geht, rufen Sie die Eins-Eins-Zwei an.\nKlara: Verstehe. Was macht das?\nApothekerin: Sechshundertvierzig Rubel."
       },
       "reading": "Фармаце́вт: Здра́вствуйте, слу́шаю вас.\nКла́ра: Здра́вствуйте. У меня́ боли́т го́рло и немно́го боли́т голова́.\nФармаце́вт: Температу́ра есть?\nКла́ра: Да, небольша́я, три́дцать семь и два.\nФармаце́вт: А ка́шель есть?\nКла́ра: Нет, ка́шля нет.\nФармаце́вт: Э́то, наве́рное, просту́да. Вот табле́тки для го́рла, а вот э́то от головно́й бо́ли.\nКла́ра: Ну́жен реце́пт?\nФармаце́вт: Нет, э́то без реце́пта. Табле́тки для го́рла принима́йте по одно́й три ра́за в день, по́сле еды́.\nКла́ра: Спаси́бо. А е́сли мне ста́нет ху́же?\nФармаце́вт: Тогда́ на́до к врачу́. А е́сли бу́дет о́чень пло́хо, звони́те сто двена́дцать.\nКла́ра: Поня́тно. Ско́лько с меня́?\nФармаце́вт: Шестьсо́т со́рок рубле́й.",
       "titleReading": "В апте́ке"
@@ -3362,8 +3361,8 @@
            "en": "110"
           },
           {
-           "de": "911",
-           "en": "911"
+           "de": "555",
+           "en": "555"
           }
          ]
         },
@@ -3557,7 +3556,7 @@
            "reading": "Звони́те сто двена́дцать!",
            "translation": {
             "en": "Call one-one-two!",
-            "de": "Rufen Sie die Hundertzwölf an!"
+            "de": "Rufen Sie die Eins-Eins-Zwei an!"
            }
           },
           {
@@ -3595,8 +3594,8 @@
            "en": "100"
           },
           {
-           "de": "911",
-           "en": "911"
+           "de": "555",
+           "en": "555"
           }
          ]
         },
@@ -4533,8 +4532,7 @@
        "tiles": [
         "Я",
         "бы",
-        "хотела",
-        "поменять",
+        "хотела поменять",
         "билет."
        ],
        "reading": "Я бы хоте́ла поменя́ть биле́т.",

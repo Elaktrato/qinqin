@@ -984,7 +984,7 @@
             "distractors": [
               "Читая",
               "Прочитать",
-              "Прочитая"
+              "Прочитал"
             ],
             "noOrder": true,
             "contrast": true,
@@ -1299,8 +1299,9 @@
             "translation": "While you were sleeping, I made lunch.",
             "focus": "спал",
             "distractors": [
-              "спать",
-              "спит"
+              "спишь",
+              "будешь спать",
+              "спать"
             ],
             "noOrder": true,
             "contrast": false,
@@ -1336,7 +1337,7 @@
             "distractors": [
               "пришёл",
               "прихожу",
-              "придёт"
+              "приходил"
             ],
             "noOrder": true,
             "contrast": false,
@@ -1372,7 +1373,7 @@
             "distractors": [
               "ужинаем",
               "поужинаем",
-              "поужинал"
+              "поужинать"
             ],
             "noOrder": true,
             "contrast": false,
@@ -1390,7 +1391,7 @@
             "distractors": [
               "приезжаю",
               "приехал",
-              "приедет"
+              "приезжал"
             ],
             "noOrder": true,
             "contrast": true,
@@ -1434,15 +1435,15 @@
         "id": "b1-cause-concession",
         "level": "b1",
         "title": "Because of and although: потому́ что, из-за, благодаря́, хотя́, несмотря́ на",
-        "summary": "To give a reason, use потому́ что or так как with a clause, and из-за (a bad result) or благодаря́ (a good result) with a noun. To say although or despite, use хотя́ with a clause and несмотря́ на with a noun.",
+        "summary": "To give a reason, use потому́ что or так как with a clause, and из-за (usually a bad result) or благодаря́ (a good result) with a noun. To say although or despite, use хотя́ with a clause and несмотря́ на with a noun.",
         "pattern": [
           "потому́ что / так как / из-за того́, что / благодаря́ тому́, что + clause",
-          "из-за + genitive (bad result); благодаря́ + dative (good result)",
+          "из-за + genitive (usually a bad result); благодаря́ + dative (good result)",
           "хотя́ + clause (no но needed); несмотря́ на + accusative; несмотря́ на то что + clause"
         ],
         "body": [
           "To give a reason with a full clause, use потому́ что (because): Я не пришёл, потому́ что боле́л (I didn't come because I was ill). Так как means the same but sounds a little more formal, and unlike потому́ что it can easily start the sentence: Так как бы́ло по́здно, мы взя́ли такси́ (as it was late, we took a taxi). Поэ́тому, which you already know, goes the other way: it introduces the result, not the cause.",
-          "When the reason is just a noun, use a preposition. Из-за takes the genitive (из-за чего́?) and is used when the result is bad or unwanted: Из-за дождя́ мы оста́лись до́ма (because of the rain, we stayed at home). Благодаря́ takes the dative (благодаря́ кому́? чему́?) and is used when the result is good, like English 'thanks to': Благодаря́ дру́гу я нашёл рабо́ту (thanks to a friend, I found a job). For although, use хотя́ with a clause; for despite, use несмотря́ на with a noun in the accusative: Несмотря́ на плоху́ю пого́ду, мы пошли́ гуля́ть (despite the bad weather, we went for a walk). If a whole clause follows, use несмотря́ на то что: Несмотря́ на то что бы́ло хо́лодно, мы пошли́ гуля́ть (even though it was cold, we went for a walk). The same trick works for cause: before a whole clause say из-за того́, что or благодаря́ тому́, что, never just из-за: Мы опозда́ли из-за того́, что слома́лся авто́бус (we were late because the bus broke down).",
+          "When the reason is just a noun, use a preposition. Из-за takes the genitive (из-за чего́?) and is used mostly when the result is bad or unwanted: Из-за дождя́ мы оста́лись до́ма (because of the rain, we stayed at home). Благодаря́ takes the dative (благодаря́ кому́? чему́?) and is used when the result is good, like English 'thanks to': Благодаря́ дру́гу я нашёл рабо́ту (thanks to a friend, I found a job). For although, use хотя́ with a clause; for despite, use несмотря́ на with a noun in the accusative: Несмотря́ на плоху́ю пого́ду, мы пошли́ гуля́ть (despite the bad weather, we went for a walk). If a whole clause follows, use несмотря́ на то что: Несмотря́ на то что бы́ло хо́лодно, мы пошли́ гуля́ть (even though it was cold, we went for a walk). The same trick works for cause: before a whole clause say из-за того́, что or благодаря́ тому́, что, never just из-за: Мы опозда́ли из-за того́, что слома́лся авто́бус (we were late because the bus broke down).",
           "Two things trip learners up. First, хотя́ already means 'although', so the main clause needs no extra word: Хотя́ бы́ло хо́лодно, мы купа́лись (although it was cold, we went swimming). You will also hear хотя́…, но…: Хотя́ бы́ло хо́лодно, но мы купа́лись. This is correct Russian too, and the но adds emphasis (in books you will often meet хотя́ и…, но…). But it is never required, so you can safely leave it out. In English 'although… but' is simply wrong. Second, из-за and благодаря́ differ in case as well as in meaning: Из-за Ива́на мы опозда́ли (because of Ivan, we were late) takes the genitive and blames him, while благодаря́ Ива́ну takes the dative and thanks him."
         ],
         "examples": [
@@ -1874,7 +1875,7 @@
         "body": [
           "Sometimes a whole clause does the job of a noun, as in 'I like what you are doing' or 'the one who came first'. Russian builds this with a pointer word plus a question word: то, что (what, the thing that) and тот, кто (the one who). Мне нра́вится то, что ты де́лаешь (I like what you're doing). Тот, кто сде́лал зада́ние, мо́жет идти́ домо́й (Whoever has finished the task can go home). For several people say те, кто (those who) or все, кто (everyone who). The verb after кто is usually singular: Все, кто хо́чет, мо́гут пойти́ с на́ми (Everyone who wants to can come with us). In the past it is usually masculine, even for a group that includes women (те, кто не пришёл); only with та, кто is the feminine normal: та, кто пришла́ пе́рвой (the woman who came first). The same idea works with manner and kind: так, как means 'the way that' and тако́й, как means 'like, the same sort as'. Сде́лай так, как я сказа́л (Do it the way I told you). Она́ не така́я, как её сестра́ (She is not like her sister).",
           "The key is that each half has its own case. First ask what the main clause needs and put то or тот in that case. Then ask what the second clause needs and put что or кто in that case. Ду́мать needs о + prepositional (о чём?), so you say Я ду́маю о том, что ты сказа́л (I'm thinking about what you said). Here что is the object of сказа́л, so it stays in the accusative. Позвони́ть needs the dative (кому́?), while кто is the subject of its own clause: Я позвоню́ тем, кто не пришёл (I'll call those who didn't come). A preposition can also belong to the second clause. Then it sits on что: Мне интере́сно то, о чём ты пи́шешь (I'm interested in what you write about), because писа́ть needs о чём. The forms, in the order nominative, genitive, dative, instrumental, prepositional, are: то, того́, тому́, тем, о том; тот, того́, тому́, тем, о том; те, тех, тем, те́ми, о тех; что, чего́, чему́, чем, о чём; кто, кого́, кому́, кем, о ком. The accusative is the same as the nominative for то and что. It is the same as the genitive for кто always, and for тот and те when they mean people: Спроси́ того́, кто зна́ет (Ask someone who knows). English speakers often drop то after a preposition and say 'о что' or 'с что'. A preposition from the main clause has to sit on то: о том, что; с тем, что.",
-          "Don't mix these with three look-alikes. First, after an ordinary noun (ма́льчик, кни́га, го́род) you need кото́рый, not кто or что: Ма́льчик, кото́рый сиди́т у окна́, — мой сын (The boy sitting by the window is my son). Кто and что follow pointer words such as тот, те, все, то and всё. Second, что can be a plain linking word meaning 'that', joining a verb to a whole fact. After verbs like знать and сказа́ть there is no то: Я зна́ю, что Ива́н до́ма (I know that Ivan is at home). But many verbs that need a preposition or another case keep it on то: Он горди́тся тем, что сдал экза́мен (He is proud that he passed the exam). Я ду́маю о том, что за́втра экза́мен (I'm thinking about the fact that the exam is tomorrow), but Я ду́маю, что за́втра экза́мен means 'I think the exam is tomorrow'. Finally, after verbs of knowing, understanding and asking (знать, понима́ть, спроси́ть) a clause with что or кто can be an indirect question, and then there is no то at all, even when a preposition sits on что: Я понима́ю, что ты говори́шь (I understand what you're saying). Я не зна́ю, о чём он ду́мает (I don't know what he's thinking about). You can hear which что it is: the pronoun что (in a question, an indirect question, or after то) carries stress; the linking word что never does. So Я понима́ю, что ты говори́шь with a stressed что means 'I understand what you're saying'; compare Я зна́ю, что Ива́н до́ма (I know that Ivan is at home), where что is unstressed. In writing, only the context tells them apart. Мне интере́сно, о чём ты пи́шешь is also an indirect question: 'I wonder what you're writing about'. Compare Мне интере́сно то, о чём ты пи́шешь: 'I'm interested in what you write about'. То can also go when it would be a plain object: Я сде́лаю, что смогу́ (I'll do what I can). But when the main verb itself needs a preposition or another case, то must stay: о том, что; с тем, что."
+          "Don't mix these with three look-alikes. First, after an ordinary noun (ма́льчик, кни́га, го́род) you need кото́рый, not кто or что: Ма́льчик, кото́рый сиди́т у окна́, — мой сын (The boy sitting by the window is my son). Кто and что follow pointer words such as тот, те, все, то and всё. Second, что can be a plain linking word meaning 'that', joining a verb to a whole fact. After verbs like знать and сказа́ть there is no то: Я зна́ю, что Ива́н до́ма (I know that Ivan is at home). But many verbs that need a preposition or another case keep it on то: Он горди́тся тем, что сдал экза́мен (He is proud that he passed the exam). Я ду́маю о том, что за́втра экза́мен (I'm thinking about the fact that the exam is tomorrow), but Я ду́маю, что за́втра экза́мен means 'I think the exam is tomorrow'. Finally, after verbs of knowing, understanding and asking (знать, понима́ть, спроси́ть) a clause with что or кто can be an indirect question, and then there is no то at all, even when a preposition sits on что: Я понима́ю, что ты говори́шь (I understand what you're saying). Я не зна́ю, о чём он ду́мает (I don't know what he's thinking about). You can hear which что it is: the pronoun что in a question or an indirect question carries stress (after то it is often only lightly stressed); the linking word что never does. So Я понима́ю, что ты говори́шь with a stressed что means 'I understand what you're saying'; compare Я зна́ю, что Ива́н до́ма (I know that Ivan is at home), where что is unstressed. In writing, only the context tells them apart. Мне интере́сно, о чём ты пи́шешь is also an indirect question: 'I wonder what you're writing about'. Compare Мне интере́сно то, о чём ты пи́шешь: 'I'm interested in what you write about'. То can also go when it would be a plain object: Я сде́лаю, что смогу́ (I'll do what I can). But when the main verb itself needs a preposition or another case, то must stay: о том, что; с тем, что."
         ],
         "examples": [
           {

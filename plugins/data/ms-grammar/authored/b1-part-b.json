@@ -921,7 +921,7 @@
 						"translation": "Independence was achieved in 1957.",
 						"focus": "seribu",
 						"distractors": [
-							"satu ribu",
+							"beribu",
 							"sejuta"
 						],
 						"noOrder": true,
@@ -1521,7 +1521,7 @@
 						"translation": "I'm hopeless at football, so I just keep goal.",
 						"focus": "bangku",
 						"distractors": [
-							"ayam",
+							"kerusi",
 							"meja"
 						],
 						"noOrder": false,

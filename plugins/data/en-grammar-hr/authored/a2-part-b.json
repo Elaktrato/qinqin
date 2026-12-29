@@ -61,7 +61,7 @@
 							"nice"
 						],
 						"contrast": false,
-						"noOrder": false,
+						"noOrder": true,
 						"kinds": [
 							"similar",
 							"clearly-wrong"
@@ -245,7 +245,7 @@
 					},
 					{
 						"id": "a2-must-have-to-4",
-						"text": "In this school, students have to wear a uniform.",
+						"text": "At this school, students have to wear a uniform.",
 						"translation": "U ovoj školi učenici moraju nositi uniformu.",
 						"focus": "have to",
 						"distractors": [
@@ -347,7 +347,7 @@
 				"body": [
 					"Should odgovara hrvatskom trebao bi, trebala bi: You should see a doctor (Trebao bi otići liječniku). Sa should daješ savjet ili kažeš što je ispravno ili razumno: We should leave now, it's getting late (Trebali bismo sada krenuti, kasno je); People should be kind to animals (Ljudi bi trebali biti dobri prema životinjama). Should ima isti oblik za sva lica (he should, a ne he shoulds), a iza njega stoji osnovni oblik glagola bez to: You should go, a ne You should to go. Pazi i na subjekt: hrvatski kaže samo Trebao bi otići, a engleski uvijek treba subjekt, dakle You should go ili He should go. Niječni oblik je shouldn't (should not): You shouldn't drink so much coffee (Ne bi trebao piti toliko kave). Should je slabiji od must: must kaže da je nešto nužno, a should samo da bi to bilo dobro.",
 					"Kad tražiš savjet, should stavljaš ispred subjekta, bez do: Should I call him? (Da ga nazovem? Trebam li ga nazvati?), What should I do? (Što da radim?), Where should we park? (Gdje da parkiramo?). Hrvatsko da + prezent u takvim pitanjima nema doslovni prijevod; kad pitaš za savjet, uzmi should. Kad nešto nudiš, na primjer Da otvorim prozor?, u britanskom engleskom obično se kaže Shall I open the window? (to ćeš učiti kod ponuda).",
-					"Ought to (trebao bi) znači isto što i should, ali zvuči malo službenije i rjeđi je: You ought to apologise (Trebao bi se ispričati). Ovdje stoji to: ought to go, a ne ought go. Niječni oblik oughtn't to jedva ćeš čuti; umjesto njega uzmi shouldn't. Savjet se u engleskom rado ublažava s I think (mislim): I think you should take a break (Mislim da bi trebao uzeti stanku). Kod niječnog savjeta, međutim, radije se niječe I think nego should: I don't think you should drive (Mislim da ne bi trebao voziti, doslovno: ne mislim da bi trebao voziti). Doslovni prijevod s hrvatskog, I think you shouldn't drive, nije pogrešan, ali zvuči manje prirodno. Isto se tako kaže I don't think it will rain (Mislim da neće padati kiša)."
+					"Ought to (trebao bi) znači isto što i should, ali zvuči malo službenije i rjeđi je: You ought to apologise (Trebao bi se ispričati). Ovdje stoji to: ought to go, a ne ought go. Niječni oblik oughtn't to jedva ćeš čuti; umjesto njega uzmi shouldn't. Savjet se u engleskom rado ublažava s I think (mislim): I think you should take a break (Mislim da bi trebao napraviti stanku). Kod niječnog savjeta, međutim, radije se niječe I think nego should: I don't think you should drive (Mislim da ne bi trebao voziti, doslovno: ne mislim da bi trebao voziti). Doslovni prijevod s hrvatskog, I think you shouldn't drive, nije pogrešan, ali zvuči manje prirodno. Isto se tako kaže I don't think it will rain (Mislim da neće padati kiša)."
 				],
 				"words": [
 					"should",

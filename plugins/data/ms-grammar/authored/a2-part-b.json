@@ -529,7 +529,7 @@
       "translation": "Even a small child knows the answer.",
       "focus": "pun",
       "distractors": [
-       "juga",
+       "ataupun",
        "walaupun",
        "kerana"
       ],
@@ -580,9 +580,9 @@
       "translation": "This ticket costs only five ringgit.",
       "focus": "cuma",
       "distractors": [
-       "sahaja",
+       "lagipun",
        "walaupun",
-       "sekalipun"
+       "ataupun"
       ],
       "contrast": true,
       "noOrder": false,
@@ -1141,7 +1141,7 @@
     "body": [
      "Malay makes an adverb of manner by putting dengan (with) before an adjective: dengan cepat (quickly), dengan baik (well), dengan teliti (carefully). The phrase comes after the verb and after its object, if there is one: Dia menjawab soalan itu dengan betul (She answered the question correctly), Pelajar itu membaca arahan dengan teliti (The student read the instructions carefully). This is the safest pattern in writing. Many adjectives can also stand alone after the verb, especially in speech: Cakap kuat sikit (Speak a bit louder), Dia lari laju (He runs fast).",
      "Secara (in a ... way, by way of) describes the method or the official character of an action rather than its speed or quality. It is common in formal Malay, the news and at work: secara rasmi (officially), secara langsung (live, directly), secara percuma (free of charge), secara sukarela (voluntarily). Pameran itu dibuka secara rasmi oleh menteri (The exhibition was officially opened by the minister). As a rough guide, dengan answers how well or how fast, and secara answers in what manner or through what channel.",
-     "Doubling an adjective gives a third kind of adverb, often with a softer or more vivid feel: perlahan-lahan (slowly, gently), cepat-cepat (hurriedly), baik-baik (carefully, properly), diam-diam (quietly, secretly). Jaga diri baik-baik (Take good care of yourself). These doubled forms may also come before the verb, Dia cepat-cepat menutup pintu (She quickly shut the door), or at the start of the sentence for effect: Perlahan-lahan, dia membuka pintu (Slowly, he opened the door). Phrases with dengan and secara usually stay after the verb."
+     "Doubling an adjective gives a third kind of adverb, often with a softer or more vivid feel: perlahan-lahan (slowly, gently), cepat-cepat (hurriedly), baik-baik (carefully, properly), diam-diam (quietly, secretly). Jaga diri baik-baik (Take good care of yourself). These doubled forms may also come before the verb, Dia cepat-cepat menutup pintu (She quickly shut the door), or at the start of the sentence for effect: Perlahan-lahan, dia membuka pintu (Slowly, he opened the door). Phrases with dengan usually stay after the verb. Secara phrases mostly do too, but news writing often puts them before it: Menteri itu secara rasmi membuka pameran (The minister officially opened the exhibition)."
     ],
     "examples": [
      {
@@ -1389,7 +1389,7 @@
        "sekira-kira"
       ],
       "contrast": false,
-      "noOrder": false,
+      "noOrder": true,
       "kinds": [
        "similar",
        "clearly-wrong"

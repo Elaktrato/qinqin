@@ -762,7 +762,7 @@
 						"translation": "Sie hätte die Prüfung vielleicht bestanden, wenn sie mehr gelernt hätte.",
 						"focus": "might have passed",
 						"distractors": [
-							"might pass",
+							"might had passed",
 							"might passed",
 							"may passed"
 						],

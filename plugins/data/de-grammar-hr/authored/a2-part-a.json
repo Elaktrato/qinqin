@@ -293,7 +293,7 @@
         ],
         "body": [
           "Glagoli kao geben (dati), schenken (pokloniti), zeigen (pokazati), bringen (donijeti), erklären (objasniti) i schicken (poslati) imaju dva objekta, kao i u hrvatskom: komu dajem (dativ, osoba) i što dajem (akuzativ, stvar). Ich schenke meiner Schwester ein Buch znači Sestri poklanjam knjigu.",
-          "Za razliku od hrvatskog, gdje je red riječi slobodan, njemački ima pravila za red objekata. Kad su oba objekta imenice, obično prvo ide dativ, a zatim akuzativ: Ich gebe dem Kind den Ball. Kad je jedan objekt zamjenica, zamjenica ide ispred imenice: Kannst du mir das Foto zeigen? Kad su oba objekta zamjenice, akuzativ ide ispred dativa: Ich gebe es dir, Ich zeige ihn dir. Pitanje za osobu je wem? (komu?), za stvar was? (što?).",
+          "Za razliku od hrvatskog, gdje je red riječi slobodniji, njemački ima pravila za red objekata. Kad su oba objekta imenice, obično prvo ide dativ, a zatim akuzativ: Ich gebe dem Kind den Ball. Kad je jedan objekt zamjenica, zamjenica ide ispred imenice: Kannst du mir das Foto zeigen? Kad su oba objekta zamjenice, akuzativ ide ispred dativa: Ich gebe es dir, Ich zeige ihn dir. Pitanje za osobu je wem? (komu?), za stvar was? (što?).",
           "U kontrastnom primjeru Ich gebe es meinem Bruder stvar je zamjenica es (akuzativ), pa dolazi ispred dativa meinem Bruder. Usporedi: Ich gebe meinem Bruder das Geld (dvije imenice, dativ prvi) i Ich gebe es meinem Bruder (zamjenica u akuzativu prva). Tipična pogreška je zamjenicu staviti iza dativa, kao kad su oba objekta imenice: Ich gebe meinem Bruder es, što je pogrešno."
         ],
         "examples": [
@@ -1380,7 +1380,7 @@
           {
             "id": "a2-dass-2",
             "text": "Ich weiß, dass du recht hast.",
-            "translation": "Znam da si u pravu.",
+            "translation": "Znam da imaš pravo.",
             "focus": "hast",
             "distractors": [
               "hat",
@@ -1709,7 +1709,7 @@
           "alt → älter → am ältesten · gut → besser → am besten · viel → mehr → am meisten"
         ],
         "body": [
-          "Komparativ dobiješ tako da pridjevu dodaš -er: schnell, schneller (brži), billig, billiger (jeftiniji). Superlativ bez imenice (iza glagola) ima oblik am ... -sten: am schnellsten (najbrže), am billigsten. Ako pridjev završava na -t, -d, -s, -z ili -ß, umeće se e: alt, am ältesten, heiß, am heißesten. Iznimka je groß, am größten. Mnogi kratki pridjevi dobivaju preglas: alt, älter, lang, länger, groß, größer, jung, jünger, warm, wärmer.",
+          "Komparativ dobiješ tako da pridjevu dodaš -er: schnell, schneller (brži), billig, billiger (jeftiniji). Superlativ bez imenice (iza glagola) ima oblik am ... -sten: am schnellsten (najbrže), am billigsten. Ako kratki pridjev završava na -t, -d, -s, -sch, -z ili -ß, obično se umeće e: alt, am ältesten, heiß, am heißesten. Iznimka je groß, am größten. Mnogi kratki pridjevi dobivaju preglas: alt, älter, lang, länger, groß, größer, jung, jünger, warm, wärmer.",
           "Nepravilne oblike nauči napamet: gut, besser, am besten (dobar, bolji, najbolji), viel, mehr, am meisten, gern, lieber, am liebsten, hoch, höher, am höchsten. Gern i lieber služe za ono što radiš rado: Ich trinke lieber Tee als Kaffee (radije pijem čaj nego kavu). Uz komparativ ide als za usporedbu, o čemu govori sljedeća lekcija.",
           "U kontrastnom primjeru Ich habe mehr Zeit als du stoji mehr, komparativ od viel, koji služi samo za količinu (više vremena, više novca). Tipična pogreška je napraviti komparativ pridjeva s mehr, po uzoru na engleski more: mehr schnell. U njemačkom se i dugi pridjevi grade nastavkom: interessanter, komplizierter. Hrvatski komparativ ima nastavke (brži, stariji), pa je princip isti."
         ],

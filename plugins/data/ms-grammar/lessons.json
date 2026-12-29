@@ -276,12 +276,12 @@
       "summary": "Some pairs of letters stand for a single sound: ng /ŋ/ as in singer, ny /ɲ/ as in canyon, and kh /x/, gh /ɣ/ and sy /ʃ/ in loanwords. Learn to hear bunga, bungkus and tangga apart.",
       "pattern": [
         "ng → /ŋ/ alone, as in singer, even between vowels: bunga /ˈbuŋə/; ngg → /ŋɡ/, as in finger: tangga /ˈtaŋɡə/",
-        "nk → /ŋk/: bungkus /ˈbuŋkus/; ny → /ɲ/, as in canyon, also at the start: nyanyi /ˈɲaɲi/, banyak /ˈbaɲaʔ/",
+        "ngk → /ŋk/: bungkus /ˈbuŋkus/; ny → /ɲ/, as in canyon, also at the start: nyanyi /ˈɲaɲi/, banyak /ˈbaɲaʔ/",
         "kh → /x/: khabar /ˈxabar/; gh → /ɣ/: loghat /ˈloɣat/; sy → /ʃ/: syarikat /ʃaˈrikat/"
       ],
       "body": [
-        "The pair ng is one sound, /ŋ/, the ng of English singer, and it stays one sound in the middle of a word, with no g after it. So bunga (flower) is /ˈbuŋə/, said bu-nga, like singer and not like finger. The sound can even start a word or a syllable, which feels odd at first: try saying sing a quickly and then drop the si. When Malay wants the finger sound, /ŋɡ/, it writes ngg: tangga (stairs) /ˈtaŋɡə/, minggu (week) /ˈmiŋɡu/. Before a k the spelling is just nk, said /ŋk/ as in English bank: bungkus (wrap; take away) /ˈbuŋkus/. So bunga, bungkus and tangga show the three cases: ng alone, ng plus k, and ng plus g.",
-        "The pair ny is also one sound, /ɲ/, like the ny of canyon or the Spanish ñ. It is a single sound made with the middle of the tongue against the roof of the mouth, not an n followed by a y. It is common in the middle of words, as in banyak (many) /ˈbaɲaʔ/ and tanya (ask) /ˈtaɲə/, and it can start a word, as in nyanyi (sing) /ˈɲaɲi/ and nyamuk (mosquito) /ˈɲamuʔ/. The prefix meN- often brings it in: menyanyi (to sing) /məˈɲaɲi/.",
+        "The pair ng is one sound, /ŋ/, the ng of English singer, and it stays one sound in the middle of a word, with no g after it. So bunga (flower) is /ˈbuŋə/, said bu-nga, like singer and not like finger. The sound can even start a word or a syllable, which feels odd at first: try saying sing a quickly and then drop the si. When Malay wants the finger sound, /ŋɡ/, it writes ngg: tangga (stairs) /ˈtaŋɡə/, minggu (week) /ˈmiŋɡu/. Before a k the spelling is ngk, said /ŋk/ as in English bank, with no extra g sound: bungkus (wrap; take away) /ˈbuŋkus/. So bunga, bungkus and tangga show the three cases: ng alone, ng plus k, and ng plus g.",
+        "The pair ny is also one sound, /ɲ/, like the ny of canyon or the Spanish ñ. It is a single sound made with the middle of the tongue against the roof of the mouth, not an n followed by a y. It is common in the middle of words, as in banyak (many) /ˈbaɲaʔ/ and tanya (ask) /ˈtaɲə/, and it can start a word, as in nyanyi (sing) /ˈɲaɲi/ and nyamuk (mosquito) /ˈɲamuʔ/. The prefix meN- often brings it in, turning a first s into ny: sapu (sweep) → menyapu /məˈɲapu/; with a root that already starts with ny, it is simply me-: menyanyi (to sing) /məˈɲaɲi/.",
         "Three more pairs come mostly in words borrowed from Arabic. The pair kh is /x/, the rough sound of Scottish loch or German Bach: khabar (news) /ˈxabar/, as in the greeting Apa khabar? (how are you?), and akhir (end) /ˈaxir/. The pair gh is /ɣ/, the same sound with the voice on, a little like a gargled French r: loghat (accent, dialect) /ˈloɣat/, ghaib (vanished, unseen) /ˈɣa.ib/. In relaxed speech many Malaysians say kh like a k or an h, and gh like a g, and you will be understood either way. Indonesian often spells these words with plain k and g (kabar, logat), so keep the h when you write Malaysian Malay. Finally, sy is /ʃ/, the sh of shoe: syarikat (company) /ʃaˈrikat/, masyarakat (society) /maʃaˈrakat/."
       ],
       "examples": [
@@ -1150,7 +1150,7 @@
           "focus": "baik sangat",
           "distractors": [
             "ialah baik sangat",
-            "adalah baik sangat"
+            "ada baik sangat"
           ],
           "noOrder": false
         },
@@ -1342,7 +1342,7 @@
           "translation": "Was it him who phoned me yesterday?",
           "focus": "Diakah",
           "distractors": [
-            "Adakah",
+            "Bilakah",
             "Apakah"
           ],
           "noOrder": true
@@ -3613,7 +3613,7 @@
       "body": [
         "To say second, third and so on, put ke- before the number and the whole word after the noun: anak kedua (second child), tingkat ketiga (third floor), rumah kelima (fifth house). Yang can come before it for emphasis: rumah yang kelima (the fifth house). First is a separate word, pertama: hari pertama (the first day), anak pertama (the first child). In writing with figures, the ordinal is ke- plus a hyphen: tingkat ke-3.",
         "Kali (time, occurrence) counts how often: sekali (once), dua kali (twice), tiga kali seminggu (three times a week). The first time is kali pertama or pertama kali, the last time kali terakhir: Ini kali pertama saya ke Sabah (This is my first time going to Sabah). Do not confuse kali with jam (hour) or pukul (o'clock), which you met in the lesson on telling the time.",
-        "When ke- + number comes before a noun and is doubled, it means both or all of a group: kedua-dua anak saya (both my children), ketiga-tiga budak itu (all three of those children). So the position changes the meaning: anak kedua is the second child, but kedua-dua anak is both children. In formal writing kedua alone can come before a noun for both, as in kedua ibu bapa (both parents)."
+        "When ke- + number comes before a noun and is doubled, it means both or all of a group: kedua-dua anak saya (both my children), ketiga-tiga budak itu (all three of those children). So the position changes the meaning: anak kedua is the second child, but kedua-dua anak is both children. You will also see kedua alone before a noun for both, as in kedua ibu bapa (both parents), but school grammar (Tatabahasa Dewan) prefers kedua-dua ibu bapa, since kedua alone can be read as second."
       ],
       "examples": [
         {
@@ -4067,7 +4067,7 @@
       ],
       "body": [
         "The first job of -kan is to make something happen. Add it to an adjective or to a verb that has no object, and you get a verb meaning to make something so: bersih (clean) gives membersihkan (to clean, to make clean), hidup (alive, on) gives menghidupkan (to switch on, to start), jatuh (to fall) gives menjatuhkan (to drop, to make fall), naik (to go up) gives menaikkan (to raise). Compare Gelas itu jatuh (The glass fell) with Budak itu menjatuhkan gelas (The child dropped the glass): the first has no object, the second does, and -kan is what makes that possible. When the root ends in k, you write kk: naikkan, masukkan (put in).",
-        "The second job is benefactive: doing something for someone. The person who benefits comes straight after the verb, then the thing: Ibu membelikan adik baju baru (Mother bought my little brother a new shirt). This means the same as Ibu membeli baju baru untuk adik, with untuk (for). Without -kan, Ibu membeli adik would mean that Mother bought the child itself, so the suffix matters. Other common ones are membuatkan (to make for someone) and mengambilkan (to fetch for someone).",
+        "The second job is benefactive: doing something for someone. The person who benefits comes straight after the verb, then the thing: Ibu membelikan adik baju baharu (Mother bought my little brother a new shirt). This means the same as Ibu membeli baju baharu untuk adik, with untuk (for). Without -kan, Ibu membeli adik would mean that Mother bought the child itself, so the suffix matters. Other common ones are membuatkan (to make for someone) and mengambilkan (to fetch for someone).",
         "A -kan verb takes di- like any other: Bilik itu sudah dibersihkan (The room has been cleaned), Enjin dihidupkan (The engine was started). In commands and requests the meN- falls away and -kan stays: Bersihkan bilik awak! (Clean your room!), Tolong hidupkan kipas (Please switch on the fan). With tolong (please, literally help), -kan makes a request sound directed at the listener and friendly: Tolong bukakan pintu (Please open the door for me). Tolong buka pintu is also correct and a little plainer."
       ],
       "examples": [
@@ -4095,7 +4095,7 @@
         },
         {
           "id": "a2-kan-3",
-          "text": "Ibu membelikan adik baju baru.",
+          "text": "Ibu membelikan adik baju baharu.",
           "translation": "Mother bought my little brother a new shirt.",
           "focus": "membelikan",
           "distractors": [
@@ -4210,7 +4210,7 @@
         },
         {
           "id": "a2-i-3",
-          "text": "Semua pelajar menyukai cikgu baru itu.",
+          "text": "Semua pelajar menyukai cikgu baharu itu.",
           "translation": "All the pupils like the new teacher.",
           "focus": "menyukai",
           "distractors": [
@@ -4732,7 +4732,7 @@
       "body": [
         "If you know the meN- form of a verb, you already know its peN- form: swap meN- for peN- and the sound changes are the same. The result is the person who does it, or a tool that does it. menulis (to write) gives penulis (writer); membaca (to read) gives pembaca (reader); memandu (to drive, from pandu) gives pemandu (driver), with the p dropped just as in memandu; menyapu (to sweep, from sapu) gives penyapu (broom), with s becoming ny; mengajar (to teach, from ajar) gives pengajar (instructor, teacher). Before t, d, c, j it is pen- (pencuri, thief), before b, p it is pem-, before s it is peny-, before k, g, h and vowels it is peng-, and before l, r, m, n, w, y it is just pe- (pelukis, painter). As with meN-, a root that starts with t, p, s or k loses that sound: tulis, penulis; pandu, pemandu; sapu, penyapu; karang, pengarang (author).",
         "Wrap peN-...-an round the root and you get the process, the activity or sometimes the place: penulisan (the writing, the act of writing), pembacaan (reading, the act), pendidikan (education, from didik, to bring up), penerbangan (flight, from terbang, to fly). So penulis is the person, tulisan is the thing written, and penulisan is the activity: Penulisan laporan itu mengambil masa dua minggu (Writing the report took two weeks).",
-        "Verbs that use ber- instead of meN- make their doer with plain pe-, with no sound change: belajar (to study) gives pelajar (student), bertinju (to box) gives petinju (boxer), bekerja (to work) gives pekerja (worker), bertani (to farm) gives petani (farmer). This is why the student is pelajar but the teacher is pengajar: they come from belajar and mengajar."
+        "Verbs that use ber- instead of meN- usually make their doer with plain pe-, with no sound change: belajar (to study) gives pelajar (student), bertinju (to box) gives petinju (boxer), bekerja (to work) gives pekerja (worker), bertani (to farm) gives petani (farmer). This is why the student is pelajar but the teacher is pengajar: they come from belajar and mengajar."
       ],
       "examples": [
         {
@@ -4848,7 +4848,7 @@
       "body": [
         "Many verbs with ber- have a noun made with per-...-an: berjalan (to walk, travel) gives perjalanan (journey, trip), bertemu (to meet) gives pertemuan (meeting), berniaga (to do business) gives perniagaan (business), berkahwin (to marry) gives perkahwinan (marriage, wedding), bermain (to play) gives permainan (game), bersatu (to unite) gives persatuan (association, society). The noun names the activity or the event: Perjalanan dari Kuala Lumpur ke Ipoh mengambil masa dua jam (The trip from Kuala Lumpur to Ipoh takes two hours).",
         "ke-...-an makes abstract nouns, mostly from adjectives and other state words: bersih (clean) gives kebersihan (cleanliness), sihat (healthy) gives kesihatan (health), merdeka (free, independent) gives kemerdekaan (independence), selamat (safe) gives keselamatan (safety), and ada (there is, to exist) gives keadaan (situation, condition). Malaysia mencapai kemerdekaan pada tahun 1957 (Malaysia gained independence in 1957). In the lesson on what happens to you, ke-...-an described a misfortune; here it simply names a quality.",
-        "How do you choose? Look at the root. If the root is used as a ber- verb (berniaga, berkahwin), the noun is per-...-an. If it is an adjective or a state (sihat, merdeka), the noun is ke-...-an. If the verb takes meN- (menulis, mendidik), the noun of the process is peN-...-an, as in the previous lesson: penulisan, pendidikan. Some roots take more than one with different meanings: kebersihan is cleanliness, a quality, while pembersihan is the cleaning, an activity. When you learn a new noun, note its verb; that is the surest guide."
+        "How do you choose? Look at the root. If the root is used as a ber- verb (berniaga, berkahwin), the noun is usually per-...-an (but berjaya, to succeed, gives kejayaan, success). If it is an adjective or a state (sihat, merdeka), the noun is ke-...-an. If the verb takes meN- (menulis, mendidik), the noun of the process is peN-...-an, as in the previous lesson: penulisan, pendidikan. Some roots take more than one with different meanings: kebersihan is cleanliness, a quality, while pembersihan is the cleaning, an activity. When you learn a new noun, note its verb; that is the surest guide."
       ],
       "examples": [
         {
@@ -4860,7 +4860,7 @@
             "Kejalanan",
             "Pejalanan"
           ],
-          "noOrder": false
+          "noOrder": true
         },
         {
           "id": "a2-per-an-2",
@@ -5186,7 +5186,7 @@
       "id": "a2-when",
       "level": "a2",
       "title": "Time clauses: apabila, ketika, semasa, sebelum, selepas",
-      "summary": "Malay joins time clauses with apabila (when, whenever), ketika and semasa (when, while), sebelum (before), selepas (after), sejak (since), sehingga (until) and sambil (while doing something else). Bila is spoken apabila, and also the question word when?",
+      "summary": "Malay joins time clauses with apabila (when, whenever), ketika and semasa (when, while), sebelum (before), selepas (after), sejak (since), sehingga (until) and sambil (while doing something else). bila is the spoken form of apabila, and also the question word when?",
       "pattern": [
         "apabila / bila, ketika, semasa / sewaktu, sebelum, selepas / sesudah / setelah",
         "sejak (since), sehingga / hingga (until), sambil (while also doing)",
@@ -5689,7 +5689,7 @@
           "translation": "Even a small child knows the answer.",
           "focus": "pun",
           "distractors": [
-            "juga",
+            "ataupun",
             "walaupun",
             "kerana"
           ],
@@ -5725,9 +5725,9 @@
           "translation": "This ticket costs only five ringgit.",
           "focus": "cuma",
           "distractors": [
-            "sahaja",
+            "lagipun",
             "walaupun",
-            "sekalipun"
+            "ataupun"
           ],
           "noOrder": false
         },
@@ -6140,7 +6140,7 @@
       "body": [
         "Malay makes an adverb of manner by putting dengan (with) before an adjective: dengan cepat (quickly), dengan baik (well), dengan teliti (carefully). The phrase comes after the verb and after its object, if there is one: Dia menjawab soalan itu dengan betul (She answered the question correctly), Pelajar itu membaca arahan dengan teliti (The student read the instructions carefully). This is the safest pattern in writing. Many adjectives can also stand alone after the verb, especially in speech: Cakap kuat sikit (Speak a bit louder), Dia lari laju (He runs fast).",
         "Secara (in a ... way, by way of) describes the method or the official character of an action rather than its speed or quality. It is common in formal Malay, the news and at work: secara rasmi (officially), secara langsung (live, directly), secara percuma (free of charge), secara sukarela (voluntarily). Pameran itu dibuka secara rasmi oleh menteri (The exhibition was officially opened by the minister). As a rough guide, dengan answers how well or how fast, and secara answers in what manner or through what channel.",
-        "Doubling an adjective gives a third kind of adverb, often with a softer or more vivid feel: perlahan-lahan (slowly, gently), cepat-cepat (hurriedly), baik-baik (carefully, properly), diam-diam (quietly, secretly). Jaga diri baik-baik (Take good care of yourself). These doubled forms may also come before the verb, Dia cepat-cepat menutup pintu (She quickly shut the door), or at the start of the sentence for effect: Perlahan-lahan, dia membuka pintu (Slowly, he opened the door). Phrases with dengan and secara usually stay after the verb."
+        "Doubling an adjective gives a third kind of adverb, often with a softer or more vivid feel: perlahan-lahan (slowly, gently), cepat-cepat (hurriedly), baik-baik (carefully, properly), diam-diam (quietly, secretly). Jaga diri baik-baik (Take good care of yourself). These doubled forms may also come before the verb, Dia cepat-cepat menutup pintu (She quickly shut the door), or at the start of the sentence for effect: Perlahan-lahan, dia membuka pintu (Slowly, he opened the door). Phrases with dengan usually stay after the verb. Secara phrases mostly do too, but news writing often puts them before it: Menteri itu secara rasmi membuka pameran (The minister officially opened the exhibition)."
       ],
       "examples": [
         {
@@ -6323,7 +6323,7 @@
             "berkira",
             "sekira-kira"
           ],
-          "noOrder": false
+          "noOrder": true
         },
         {
           "id": "a2-quantity-6",
@@ -7006,8 +7006,8 @@
         },
         {
           "id": "b1-oleh-passive-4",
-          "text": "Setiap pelajar diberikan sebuah komputer riba.",
-          "translation": "Each student was given a laptop.",
+          "text": "Sebuah komputer riba diberikan kepada setiap pelajar.",
+          "translation": "A laptop was given to each student.",
           "focus": "diberikan",
           "distractors": [
             "memberikan",
@@ -7022,7 +7022,7 @@
           "focus": "ditutup",
           "distractors": [
             "menutup",
-            "bertutup"
+            "penutup"
           ],
           "noOrder": true
         },
@@ -7202,7 +7202,7 @@
       "body": [
         "Ber-...-kan on a noun means having that noun in the form of what follows. A pondok beratapkan daun nipah is a hut whose roof is nipah leaves; atap means roof. Bertemakan (with the theme of) comes from tema (theme): majlis bertemakan warna putih (an event with white as its theme). Berdasarkan (based on) from dasar (base, basis) is the most common of all: Filem itu berdasarkan kisah benar (The film is based on a true story). The word after ber-...-kan is always a noun that fills in the first noun, and you need both: you cannot stop after beratapkan.",
         "Compare plain ber-, which just means having: berbumbung (with a roof), bertema (themed). Ber-...-kan adds the material or content. You meet these forms mostly in writing and descriptions, but berdasarkan is everyday Malay in speech too.",
-        "Ber-...-an has two jobs. With verbs of motion and change, it shows many people or things doing something at once, in all directions: berlarian (running about), from lari (run), and berguguran (falling in numbers, of leaves or petals), from gugur (fall). Kanak-kanak berlarian di padang (The children were running about on the field). With other roots it shows two or more parties doing something to each other: bersalaman (shake hands with each other), from salam (greeting), berpelukan (hug each other), berpandangan (look at each other).",
+        "Ber-...-an has two jobs. With verbs of motion and change, it shows many people or things doing something at once, in all directions: berlarian (running about), from lari (run), and berguguran (falling in numbers, of leaves or petals), from gugur (fall). Kanak-kanak berlarian di padang (The children were running about on the field). With other roots it shows two or more parties doing something to each other: bersalaman (shake hands with each other), from salam (greeting), berpelukan (hug each other), berpandangan (look at each other; today it more often means to be of the view).",
         "Berdekatan (near each other, close by) comes from dekat (near) and is very common for places: Rumah kami berdekatan dengan masjid (Our house is near the mosque). A shop berdekatan is one close by. Not every ber-...-an word follows these patterns, so learn the common ones as vocabulary; the two meanings above will help you guess new ones in reading."
       ],
       "examples": [
@@ -7520,7 +7520,7 @@
       ],
       "body": [
         "To report a statement, use berkata (say) followed by bahawa (that): Menteri itu berkata bahawa harga minyak tidak akan naik (The minister said that fuel prices will not rise). Bahawa is the standard written link; in speech people say kata or cakap (say) and often leave bahawa out: Dia kata dia penat (She said she was tired). Casual speech also puts yang where bahawa would go (Dia cakap yang dia penat); that yang is spoken only, so write bahawa. After a direct quotation the verb comes after the quote: \"Saya penat,\" kata Siti (\"I'm tired,\" said Siti).",
-        "Memberitahu (tell, inform) needs the person told as its object: Dia memberitahu saya bahawa dia akan berpindah (He told me that he would move). Berkata cannot take the listener directly; with berkata the listener comes after kepada (to): berkata kepada saya. To give a source, start with menurut (according to): Menurut ramalan cuaca, esok akan hujan (According to the weather forecast, it will rain tomorrow). Mengikut (according to) is also used this way in Malaysia.",
+        "Memberitahu (tell, inform) takes the person told directly as its object: Dia memberitahu saya bahawa dia akan berpindah (He told me that he would move). Berkata cannot take the listener directly; with berkata the listener comes after kepada (to): berkata kepada saya. To give a source, start with menurut (according to): Menurut ramalan cuaca, esok akan hujan (According to the weather forecast, it will rain tomorrow). Mengikut (according to) is also used this way in Malaysia.",
         "For a yes-no question, report it with bertanya (ask) and sama ada (whether): Ibu bertanya sama ada saya sudah makan (Mum asked whether I had eaten). For a question with a question word, keep the question word and use ordinary statement order: Cikgu bertanya di mana saya tinggal (The teacher asked where I lived). Bahawa does not go with questions.",
         "English shifts tense in reported speech (will becomes would, is becomes was). Malay verbs have no tense, so nothing shifts: the original akan (will) stays akan, and tinggal (live) stays tinggal. What does change, as in English, are pronouns and time words: saya (I) becomes dia (he, she), and esok (tomorrow) in a story becomes keesokan harinya (the next day)."
       ],
@@ -7717,7 +7717,7 @@
         "adjective or noun + sekalipun = even if, even"
       ],
       "body": [
-        "Walaupun (although) is the everyday word: Walaupun hujan lebat, dia tetap datang (Although it was raining heavily, he still came). Meskipun means the same and is more common in writing; biarpun (even though) and sungguhpun (though) are more literary. The although clause can come first, followed by a comma, or after the main clause: Dia tetap ceria meskipun sedang sakit (She stays cheerful although she is ill). Tetap (still, all the same) often appears in the main clause to underline the contrast.",
+        "Walaupun (although) is the everyday word: Walaupun hujan lebat, dia tetap datang (Although it was raining heavily, he still came). Meskipun means the same but in Malaysia belongs mostly to writing (it is far more frequent in Indonesian); biarpun (even though) and sungguhpun (though) are more literary. The although clause can come first, followed by a comma, or after the main clause: Dia tetap ceria meskipun sedang sakit (She stays cheerful although she is ill). Tetap (still, all the same) often appears in the main clause to underline the contrast.",
         "Standard Malay does not add tetapi (but) to the main clause after walaupun, just as English does not say although ... but. You will hear Walaupun ..., tetapi ... in speech, but avoid it in writing.",
         "Walau bagaimanapun (however) and namun (however, yet) do a different job: they link to a whole previous sentence and usually stand at the start of a new one, with a comma. Harga rumah itu mahal. Walau bagaimanapun, kami tetap mahu membelinya (The house is expensive. However, we still want to buy it). Namun is shorter and also very common: Saya sudah berusaha. Namun, saya masih gagal (I tried hard. Yet I still failed). Namun can also join two clauses after a comma (Dia kaya, namun dia tidak sombong; He is rich, yet he is not arrogant), but walaupun can never link back to a whole previous sentence like this.",
         "Sekalipun (even if, even) usually comes after the word it concerns: Mahal sekalipun, dia tetap akan membelinya (Even if it is expensive, he will still buy it), Menteri sekalipun mesti mematuhi undang-undang (Even a minister must obey the law). It can also open a clause like walaupun, mostly in writing: Sekalipun dia kaya, dia hidup sederhana (Even though he is rich, he lives simply)."
@@ -8700,7 +8700,7 @@
           "translation": "Independence was achieved in 1957.",
           "focus": "seribu",
           "distractors": [
-            "satu ribu",
+            "beribu",
             "sejuta"
           ],
           "noOrder": true
@@ -9141,7 +9141,7 @@
           "translation": "I'm hopeless at football, so I just keep goal.",
           "focus": "bangku",
           "distractors": [
-            "ayam",
+            "kerusi",
             "meja"
           ],
           "noOrder": false

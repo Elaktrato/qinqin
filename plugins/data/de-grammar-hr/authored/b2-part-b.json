@@ -150,7 +150,7 @@
           "Modalne čestice (Modalpartikeln) su kratke riječi poput doch, ja, mal, eben, halt i wohl koje ne mijenjaju sadržaj rečenice, nego pokazuju stav govornika: iznenađenje, nestrpljenje, ljubaznost, rezignaciju ili pretpostavku. Bez njih je rečenica gramatički ispravna, ali u govoru zvuči hladno i strogo. Hrvatski ima slične riječi (pa, ma, ipak, valjda, eto, de), ali im ne odgovaraju jedna prema jednoj, pa ih treba učiti kroz tipične situacije. Čestice su nenaglašene i stoje u sredini rečenice, iza glagola i obično iza zamjenica, nikad na prvom mjestu.",
           "Doch u izjavnoj rečenici podsjeća na nešto poznato ili izražava blagi prigovor, a u imperativu pojačava poziv ili savjet: Komm doch vorbei! (Ma svrati!). Ja označava ono što oba sugovornika već znaju ili izražava čuđenje: Du weißt ja ... (Pa znaš ...). Mal ublažava molbu ili zapovijed i čini je ležernijom: Kannst du mir mal helfen? Eben i halt izražavaju da se nešto ne može promijeniti i da to treba prihvatiti; halt je češći na jugu Njemačke i u Austriji, eben na sjeveru. Wohl izražava pretpostavku, slično kao valjda ili vjerojatno: Sie wird wohl im Stau stehen.",
           "Pazi na vrstu rečenice. Ja dolazi u izjavnim rečenicama, eben i halt u izjavnim rečenicama i ponekad u zapovijedima (Dann frag halt!), mal ponajprije u molbama i zapovijedima, a doch u izjavama i zapovijedima, ali ne u običnim pitanjima. Hrvatski govornici čestice obično izostavljaju pa zvuče prestrogo. Ne miješaj ni česticu s riječju odgovora: ja na početku rečenice znači da, a Doch! kao odgovor na niječno pitanje (Hast du keinen Hunger? Doch!) znači ma da, jesam. To nisu modalne čestice.",
-          "U kontrastnom primjeru vidiš česticu denn, koja pripada pitanjima: Wo warst du denn so lange? Denn pitanje čini prirodnijim i pokazuje zanimanje ili čuđenje, otprilike kao hrvatski pa ili uopće. U pitanje zato ne možeš staviti ja, eben ni halt, a u izjavnoj rečenici denn ne dolazi kao čestica, nego samo kao veznik (jer)."
+          "U kontrastnom primjeru vidiš česticu denn, koja pripada pitanjima: Wo warst du denn so lange? Denn pitanje čini prirodnijim i pokazuje zanimanje ili čuđenje, otprilike kao hrvatski pa ili uopće. U pitanje ne možeš staviti ja, eben ni halt, a u izjavnoj rečenici denn ne dolazi kao čestica, nego samo kao veznik (jer)."
         ],
         "examples": [
           {
@@ -748,7 +748,8 @@
             "contrast": false,
             "kinds": [
               "clearly-wrong"
-            ]
+            ],
+            "noOrder": true
           },
           {
             "id": "b2-concessive-4",
@@ -817,7 +818,7 @@
         "id": "b2-causal-connectors",
         "level": "b2",
         "title": "Uzrok i posljedica: da, folglich, infolgedessen, somit, nämlich",
-        "summary": "Da je formalni veznik uzroka s glagolom na kraju. Folglich, infolgedessen i somit su prilozi posljedice koji zauzimaju prvo mjesto, a nämlich naknadno daje razlog i nikad ne stoji na početku.",
+        "summary": "Da je formalni veznik uzroka s glagolom na kraju. Folglich, infolgedessen i somit su prilozi posljedice koji mogu stajati na prvom mjestu, a nämlich naknadno daje razlog i nikad ne stoji na početku.",
         "pattern": [
           "Da + ... + Verb (na kraju), Verb + Subjekt ...",
           "..., folglich / infolgedessen / somit + Verb + Subjekt ...",
@@ -1101,7 +1102,7 @@
         "body": [
           "Je nachdem znači ovisno o tome i uvodi zavisnu rečenicu s ob, wie ili drugom upitnom riječi (wann, wo, wie viel): Je nachdem, wie das Wetter ist, fahren wir ans Meer oder bleiben zu Hause. Iza je nachdem obično dolazi zarez, a glagol zavisne rečenice ide na kraj. Ob se upotrebljava kad postoje dvije mogućnosti (da ili ne), a wie kad je riječ o načinu ili mjeri: je nachdem, ob genug Leute kommen; je nachdem, wie stark der Verkehr ist.",
           "Rečenica s je nachdem može stajati na početku, a tada glavna rečenica počinje glagolom, ili iza glavne rečenice. U razgovoru se je nachdem često upotrebljava i sam kao kratak odgovor: Kommst du morgen? Je nachdem. (Ovisi.) Ne miješaj ga s je ... desto, koje izražava razmjer (što više, to bolje), iako oba počinju s je.",
-          "Ob ... oder (nicht) izražava da je svejedno koja od mogućnosti vrijedi, slično kao hrvatski bilo ... bilo, htio ne htio ili svejedno je li: Ob du mitkommst oder nicht, wir fahren morgen los. Takva rečenica stoji ispred glavne, a glavna rečenica u pravilu zadržava običan red riječi, sa subjektom na početku. Isto vrijedi za kratke oblike bez glagola: Ob jung oder alt, alle hatten Spaß. Tipična je pogreška wenn ili falls umjesto ob, jer se na hrvatskom ovdje ponekad kaže i ako.",
+          "Ob ... oder (nicht) izražava da je svejedno koja od mogućnosti vrijedi, slično kao hrvatski bilo ... bilo, htio ne htio ili svejedno je li: Ob du mitkommst oder nicht, wir fahren morgen los. Takva rečenica obično stoji ispred glavne, a glavna rečenica u pravilu zadržava običan red riječi, sa subjektom na početku. Isto vrijedi za kratke oblike bez glagola: Ob jung oder alt, alle hatten Spaß. Tipična je pogreška wenn ili falls umjesto ob, jer se na hrvatskom ovdje ponekad kaže i ako.",
           "U kontrastnom primjeru stoji samo nachdem, bez je: Nachdem wir gegessen hatten, gingen wir spazieren. To je vremenski veznik (nakon što) iz razine B1 i nema veze s ovisnošću. Je nachdem uvijek ima oba dijela i, kad uvodi rečenicu, iza sebe ob ili upitnu riječ, a nachdem sam obično stoji uz pluskvamperfekt i govori što se dogodilo prije."
         ],
         "examples": [
@@ -1219,7 +1220,7 @@
         "id": "b2-adjective-prepositions",
         "level": "b2",
         "title": "Pridjevi sa stalnim prijedlozima: stolz auf, zufrieden mit, abhängig von",
-        "summary": "Mnogi pridjevi traže točno određeni prijedlog i padež (stolz auf + akuzativ, zufrieden mit + dativ, abhängig von + dativ). Prijedlog se ne može doslovno prevesti s hrvatskog, pa se uči zajedno s pridjevom.",
+        "summary": "Mnogi pridjevi traže točno određeni prijedlog i padež (stolz auf + akuzativ, zufrieden mit + dativ, abhängig von + dativ). Prijedlog se često ne može doslovno prevesti s hrvatskog, pa se uči zajedno s pridjevom.",
         "pattern": [
           "sein + (Präposition + Nomen) + Adjektiv",
           "stolz auf + Akk. / zufrieden mit + Dat. / abhängig von + Dat.",
