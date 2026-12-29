@@ -666,6 +666,7 @@
 	"settings.placement.know": "我认识",
 	"settings.placement.noneKnown": "你刚刚起步：尚未通过任何级别。",
 	"settings.placement.nothing": "无",
+	"settings.placement.nothingMarked": "不会标记任何熟词：你将从头开始。",
 	"settings.placement.progress": "第 {n} 题",
 	"settings.placement.promptChar": "你认识这个字吗？",
 	"settings.placement.promptWord": "你认识这个词吗？",

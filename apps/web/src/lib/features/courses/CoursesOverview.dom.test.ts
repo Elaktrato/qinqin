@@ -99,9 +99,10 @@ describe('the courses overview', () => {
 		await waitFor(() => expect(screen.getAllByText('Start')).toHaveLength(2));
 	});
 
-	it('names each card by its title, a heading, and links it to the roadmap', async () => {
+	it('names each card by the text it shows, its title (a heading) first, and links it to the roadmap', async () => {
 		render(CoursesOverview, { context: ctx.context });
-		const card = await screen.findByRole('link', { name: 'Business Chinese' });
+		// The whole visible text is the name (WCAG 2.5.3, label in name): a spoken command naming any of it finds the card.
+		const card = await screen.findByRole('link', { name: /^Business Chinese\b/ });
 		expect(card.getAttribute('href')).toBe('/courses/zh-business');
 		expect(screen.getByRole('heading', { level: 3, name: 'Business Chinese' })).toBeTruthy();
 	});
@@ -121,7 +122,7 @@ describe('the courses overview', () => {
 		]);
 		render(CoursesOverview, { context: ctx.context });
 		const section = (await screen.findByRole('heading', { name: 'Phrasebook', level: 2 })).closest('section')!;
-		const card = within(section).getByRole('link', { name: 'Phrasebook' });
+		const card = within(section).getByRole('link', { name: /^Phrasebook\b/ });
 		expect(card.getAttribute('href')).toBe('/courses/phrasebook');
 		expect(card.textContent).toContain('旅游常用语');
 		expect(listPhrasebooks).toHaveBeenCalledWith('zh');

@@ -126,7 +126,7 @@
 						<StudyDaySettings />
 					{:else if loaded?.screen === 'known'}
 						{@const [{ default: KnownSettings }, { default: LevelCheck }] = loaded.parts}
-						<KnownSettings />
+						<KnownSettings fromSetup={page.url.searchParams.get('from') === 'setup'} />
 						<LevelCheck />
 					{:else if loaded?.screen === 'timeoff'}
 						{@const { default: StudySettings } = loaded.parts}
