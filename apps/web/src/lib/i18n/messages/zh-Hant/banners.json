@@ -1,0 +1,17 @@
+{
+	"banners.appUpdate.allow": "允許",
+	"banners.appUpdate.allowNeeded": "需要在 Android 中允許 qinqin 安裝更新。",
+	"banners.appUpdate.confirm": "請在 Android 的介面中確認更新。",
+	"banners.appUpdate.downloading": "下載中… {percent}%",
+	"banners.appUpdate.heading": "{version} 版本已就緒",
+	"banners.appUpdate.later": "稍後",
+	"banners.appUpdate.page": "版本發布頁面",
+	"banners.appUpdate.update": "更新",
+	"banners.dismiss": "關閉",
+	"banners.email.add": "新增",
+	"banners.email.heading": "新增電子郵件地址",
+	"banners.next": "下一則",
+	"banners.nudge.study": "去學習",
+	"banners.place": "{n} / {total}",
+	"banners.update.heading": "新版本"
+}

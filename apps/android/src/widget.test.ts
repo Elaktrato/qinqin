@@ -32,6 +32,7 @@ const languages = {
 	de: strings('values-de'),
 	ja: strings('values-ja'),
 	'zh-Hans': strings('values-b+zh+Hans'),
+	'zh-Hant': strings('values-b+zh+Hant'),
 	es: strings('values-es'),
 	hr: strings('values-hr'),
 	ko: strings('values-ko'),
@@ -158,6 +159,7 @@ describe('the widget’s strings', () => {
 			expect([...(languages.lt.plurals.get(k)?.keys() ?? [])], k).toEqual(['one', 'few', 'many', 'other']);
 			expect([...(languages.ms.plurals.get(k)?.keys() ?? [])], k).toEqual(['other']);
 			expect([...(languages['zh-Hans'].plurals.get(k)?.keys() ?? [])], k).toEqual(['other']);
+			expect([...(languages['zh-Hant'].plurals.get(k)?.keys() ?? [])], k).toEqual(['other']);
 			const counted = [...(en.plurals.get(k)?.values() ?? [])].some((v) => v.includes('%d'));
 			for (const l of [
 				languages.de,
@@ -167,7 +169,8 @@ describe('the widget’s strings', () => {
 				languages.ko,
 				languages.lt,
 				languages.ms,
-				languages['zh-Hans']
+				languages['zh-Hans'],
+				languages['zh-Hant']
 			])
 				for (const v of l.plurals.get(k)?.values() ?? []) expect(v.includes('%d'), `${k}: ${v}`).toBe(counted);
 		}
