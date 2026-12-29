@@ -5,6 +5,14 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## Collocation and word family limits (contract 329)
+
+- **`collocations/`**: a pack with more than 1,000 phrases of one word is refused, and a lookup by key reads at most
+  1,000 phrases. `POST /api/drills/collocations/words` tries an entry's first 12 phrases for its 3 and spends a token
+  of the caller's `lookup` bucket, like `GET /api/lookup`: `429 rate_limited` without one.
+- **`families/`**: a lookup starts from at most 64 spellings of the word's key and weighs its first 24 roots by code
+  point.
+
 ## French theme decks, course and topic labels (contract 328)
 
 - **A bundled deck pack, `fr-decks`**: eight theme decks of the French of France in the `decks-json` format of

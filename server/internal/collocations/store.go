@@ -225,13 +225,15 @@ func LookupIn(ctx context.Context, sqlDB *sql.DB, all []PackInfo, language, word
 	return Found{}, false, nil
 }
 
-// rowsWhere is the pack's rows whose col (word or word_key) is val, in file order.
+// rowsWhere is the pack's rows whose col (word or word_key) is val, in file order, at most MaxWordRows (a word_key
+// may join several spellings' lists).
 func rowsWhere(ctx context.Context, sqlDB *sql.DB, packID, col, val string) ([]Row, error) {
 	if col != "word" && col != "word_key" {
 		return nil, fmt.Errorf("collocations: bad column %q", col)
 	}
 	rows, err := sqlDB.QueryContext(ctx, `
-		SELECT word, phrase, partner, reading, meaning FROM collocations WHERE pack_id = ? AND `+col+` = ? ORDER BY ord`, packID, val)
+		SELECT word, phrase, partner, reading, meaning FROM collocations WHERE pack_id = ? AND `+col+` = ? ORDER BY ord LIMIT ?`, packID, val,
+		MaxWordRows)
 	if err != nil {
 		return nil, fmt.Errorf("collocations: lookup: %w", err)
 	}
