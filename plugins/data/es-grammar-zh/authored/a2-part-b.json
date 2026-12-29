@@ -164,7 +164,7 @@
 					"可以把故事想象成一部电影。过去未完成时是布景和灯光：当时几点、天气怎样、人们在做什么、心情如何。Eran las diez, hacía un calor horrible, había mucha gente en la playa, los niños estaban jugando。这时还什么都没发生。简单过去时是情节：每个动词都把故事往前推一步。Entonces llegó Pedro con una tarta; cenamos y luego fuimos a bailar。如果在一个动词后面可以问“后来呢？”，它多半是简单过去时。汉语里，完成的事件常带“了”，背景常用“在”“着”，可以作为大致的参考，但不要把它当成一一对应的规则。",
 					"两个时态经常出现在同一个句子里：一个正在进行的动作被一个事件打断。正在进行的动作用过去未完成时，打断它的事件用简单过去时：Cuando salía de casa, me llamó mi hermana（我正要出门的时候，我姐姐给我打了电话）；Estábamos cenando cuando se fue la luz。estar + 副动词也遵守同样的规则。Estaba lloviendo 是背景（当时在下雨）；estuve + 副动词则是把一段已经结束的时间当作整体来看，通常带一个时长：Ayer estuve dos horas esperando el autobús（昨天我等公交车等了两个小时）。dos horas、toda la tarde、tres veces 这样的时长或次数给动作画上了句号，所以要用简单过去时。",
 					"给别人讲周末或假期时，两个时态要搭配使用：El sábado fuimos a Toledo. Hacía muy buen tiempo y había muchos turistas. Comimos en una terraza y luego visitamos la catedral. Estábamos muy cansados, así que volvimos pronto。最后对整件事作出评价时用简单过去时：Fue un fin de semana muy bonito；el viaje fue estupendo。",
-					"年龄和钟点永远是背景，要用过去未完成时：Cuando tenía diez años，绝不能说 cuando tuve diez años；eran las diez，绝不能说 fueron las diez。反过来的错误也很常见：把事件也放进过去未完成时，说成 Entonces llegaba Pedro 或 Ayer iba al cine，听起来像一个没有结束的场景。每个事件都要用简单过去时。还需要现在完成时和“过去的过去”的故事，到 B1 级再学。"
+					"年龄和钟点永远是背景，要用过去未完成时：Cuando tenía diez años，绝不能说 cuando tuve diez años；eran las diez，绝不能说 fueron las diez。反过来的错误也很常见：把事件也放进过去未完成时，说成 Entonces llegaba Pedro 或 Ayer iba al cine，听起来像一个没有结束的场景。每个事件都要用简单过去时。同时还要用到现在完成时和“过去的过去”（过去完成时）的故事，到 B1 级再学。"
 				],
 				"examples": [
 					{
@@ -416,7 +416,7 @@
 		},
 		{
 			"row": 19,
-			"label": "不定词：algo, alguien, algún, ningún",
+			"label": "不定代词与形容词：algo, alguien, algún, ningún",
 			"lesson": {
 				"id": "a2-indefinites",
 				"level": "a2",
@@ -630,7 +630,7 @@
 					{
 						"id": "a2-ser-estar-meaning-3",
 						"text": "Hoy los niños están aburridos: llueve y no pueden salir.",
-						"translation": "今天孩子们很无聊：下着雨，他们出不去。",
+						"translation": "今天孩子们觉得很无聊：下着雨，他们出不去。",
 						"focus": "están",
 						"distractors": [
 							"son",
@@ -1140,7 +1140,7 @@
 					{
 						"id": "a2-imperative-usted-5",
 						"text": "Haga el favor de cerrar la puerta.",
-						"translation": "劳驾您把门关上。",
+						"translation": "请您把门关上。",
 						"focus": "Haga",
 						"distractors": [
 							"Hace",
@@ -2097,7 +2097,7 @@
 					{
 						"id": "a2-se-impersonal-5",
 						"text": "En esta tienda se habla inglés.",
-						"translation": "本店可以讲英语。",
+						"translation": "本店可用英语交流。",
 						"focus": "habla",
 						"distractors": [
 							"hablan",

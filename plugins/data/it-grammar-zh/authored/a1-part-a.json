@@ -19,7 +19,7 @@
 				"body": [
 					"主语人称代词有：io（我）、tu（你）、lui（他）、lei（她）、noi（我们）、voi（你们）和 loro（他们／她们）。io 用小写，只有在句首才写成 Io。loro 不分男女，男性、女性和男女混合的群体都用它：Anna e Marco? Loro sono a casa。意大利语没有作主语的“它”：主语干脆不说，所以“这很好”是 È bello，“下雨了”是 Piove，这和汉语“下雨了”不需要主语很像。在旧书和正式的书面语中，你会看到 egli、ella（他、她）以及指物的 esso、essa、essi、esse；今天的口语和一般书面语都用 lui、lei 和 loro。",
 					"对一个人说话时，要在 tu 和 Lei 之间选择。tu 用于家人、朋友、孩子、同龄的年轻人、同学，在许多工作单位也用于同事。Lei 用于不认识的成年人、店员、公务人员、医生、年长的邻居、大学教授。这和汉语“你”与“您”的区分很相似，但有一个重要区别：Lei 和 lei（她）是同一个词，动词也用同样的第三人称单数形式，不管对方是男是女：Come stai?（tu），但 Come sta?（Lei），对男士也一样：Signor Rossi, Lei è di Milano? 在书信和电子邮件中常写成大写的 L。意大利人说 dare del tu 和 dare del Lei（用 tu／用 Lei 称呼某人），通常由年长者或上司提议改用 tu：Ci diamo del tu? 对几个人说话时，即使在正式场合也用 voi：Buongiorno, signori, che cosa prendete? 正式的复数 Loro 只在非常讲究礼仪的服务场合还能听到。南方一些地方的老年人仍把 voi 用作对一个人的敬称，这是地方用法，你不要模仿。",
-					"由于每个动词词尾都表明人称，代词通常省略：Sono inglese. Parlo un po' di italiano. 汉语习惯说“我是……”“我会说……”，如果把这个习惯带进意大利语，在每个动词前都加 io，听起来就很执拗，好像每次都在强调“我”。以下情况才用代词：对比（Io sono di Roma, lui è di Napoli）、强调、单独作回答（Chi parla tedesco? Io!）、在 e 后面构成简短问句（E tu?）、在 anche 后面（anch'io，我也是），以及放在动词后面强调由谁来做（Pago io，我来付钱）。“是我”说 Sono io，动词和 io 一致；È me 是错的。"
+					"由于每个动词词尾都表明人称，代词通常省略：Sono inglese. Parlo un po' di italiano. 汉语习惯说“我是……”“我会说……”，如果把这个习惯带进意大利语，在每个动词前都加 io，听起来就过分突出自己，好像每次都在强调“我”。以下情况才用代词：对比（Io sono di Roma, lui è di Napoli）、强调、单独作回答（Chi parla tedesco? Io!）、在 e 后面构成简短问句（E tu?）、在 anche 后面（anch'io，我也是），以及放在动词后面强调由谁来做（Pago io，我来付钱）。“是我”说 Sono io，动词和 io 一致；È me 是错的。"
 				],
 				"examples": [
 					{
@@ -167,7 +167,7 @@
 				"id": "a1-essere",
 				"level": "a1",
 				"title": "Essere：你是谁、在哪里（sono, sei, è, siamo, siete, sono）",
-				"summary": "Essere（是）用来说你是谁、从哪里来、是什么样的人：Sono Anna, sono di Torino, sono italiana。国籍用小写字母，并且要和人的性别一致。È（是）带重音符号，不带符号的 e 意思是“和”。",
+				"summary": "Essere（是）用来说你是谁、从哪里来、是什么样的人：Sono Anna, sono di Torino, sono italiana。国籍用小写字母，并且要和人的性、数一致。È（是）带重音符号，不带符号的 e 意思是“和”。",
 				"pattern": [
 					"io sono, tu sei, lui / lei / Lei è, noi siamo, voi siete, loro sono",
 					"Sono di Bristol. Sono inglese. Sono insegnante. Sono a casa.",
@@ -2210,7 +2210,7 @@
 				],
 				"body": [
 					"C'è 是 ci 加 è，省去了 i；ci sono 保持两个词，不加撇号。c'è 接单数主语（C'è un bar qui vicino），ci sono 接复数主语（Ci sono due bar）。提问时只需语调上扬：C'è un bancomat? 否定时在前面加 non：Non c'è latte, Non ci sono problemi。汉语的“有”既表示“我有”，也表示“这儿有”；意大利语把两者分开：拥有用 avere（Ho un problema），某处存在用 c'è / ci sono（C'è un problema）。",
-					"c'è 和 ci sono 引出新的东西，说它存在或者在那里，所以通常和 un、una、数字、molti 连用，或者不加冠词：C'è una farmacia?, Ci sono tre camere, Oggi non c'è lezione。如果你已经知道这个东西，要说它在哪里，就用 essere 加定冠词：Dov'è la farmacia? La farmacia è in piazza。这和汉语的区分完全一致：“这儿附近有药店吗？”用“有”，相当于 c'è；“药店在哪儿？”用“在”，相当于 essere。比较 C'è un bagno al piano terra?（一楼有洗手间吗？）和 Il bagno è in fondo a destra（洗手间在尽头右边）。",
+					"c'è 和 ci sono 引出新的东西，说它存在或者在那里，所以通常和 un、una、数字、molti 连用，或者不加冠词：C'è una farmacia?, Ci sono tre camere, Oggi non c'è lezione。如果你已经知道这个东西，要说它在哪里，就用 essere 加定冠词：Dov'è la farmacia? La farmacia è in piazza。这和汉语“有”与“在”的区分很像：“这儿附近有药店吗？”用“有”，相当于 c'è；“药店在哪儿？”用“在”，相当于 essere。比较 C'è un bagno al piano terra?（一楼有洗手间吗？）和 Il bagno è in fondo a destra（洗手间在尽头右边）。",
 					"c'è 也用来说人在不在某个地方：C'è Giulia? 是问朱莉娅在不在，打电话或在门口都可以这样问；回答可以是 No, non c'è（不在）。Chi c'è? 意思是“谁在那儿？”，Che cosa c'è? 意思是“怎么了？”或“出什么事了？”。指着东西说“……在这儿”时，意大利语用 ecco，不用 c'è：Ecco il bagno（洗手间在这儿）。在很多地区的随意口语中，你会听到用 c'ho 代替 ho（我有）；这是口语说法，标准意大利语的书面语里不这样写。"
 				],
 				"examples": [

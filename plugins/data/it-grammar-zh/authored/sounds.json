@@ -346,7 +346,7 @@
 					"字母 c 和 g 各有两个音，由后面的字母决定。在 a、o、u 前和辅音前读硬音：c 是 /k/，如 casa（房子）/ˈkasa/、cosa、classe；g 是 /ɡ/，如 gatto（猫）/ˈɡatto/、gola、grande。在 e 和 i 前读软音：c 是 /t͡ʃ/，如 cena（晚饭）/ˈt͡ʃena/ 和 cinema /ˈt͡ʃinema/；g 是 /d͡ʒ/，如 gelato /d͡ʒeˈlato/ 和 giro /ˈd͡ʒiro/。同一个词的不同形式里，同一个字母的读音可能不同：amico /aˈmiko/，复数 amici /aˈmit͡ʃi/。",
 					"有两个拼写手段可以改变这条规则。要让 c 和 g 在 e 或 i 前保持硬音，就在后面加 h：chi（谁）/ki/、che /ke/、chiave（钥匙）/ˈkjave/、ghiaccio（冰）/ˈɡjatt͡ʃo/、spaghetti /spaˈɡetti/。h 本身不发音。要让 c 和 g 在 a、o、u 前变成软音，就加一个不发音的 i：ciao /ˈt͡ʃao/、cioccolato /t͡ʃokkoˈlato/、giallo（黄色）/ˈd͡ʒallo/、giorno（天、日子）/ˈd͡ʒorno/、giugno。ciao 是两个音节，不是三个；giorno 也是两个。一般来说，只有当 i 重读时才听得到它：farmacia（药店）/farmaˈt͡ʃia/、bugia（谎言）/buˈd͡ʒia/。",
 					"说汉语的人最大的陷阱是按拼音读这些字母。意大利语的 c 不是拼音 c（“擦”的声母），ci 也不是拼音 ci（“次”）：cinema 的 ci 读 /t͡ʃi/，带一个真正的 i；ch 也不是拼音 ch，而总是 /k/：Chianti 读 /ˈkjanti/，Michele 读 /miˈkɛle/（会英语的人也别按英语 ch 读）。硬音 /k/ 不送气，接近拼音 g（“哥”的声母），而不是送气的拼音 k。/ɡ/ 是浊音，发音时声带振动，普通话没有这个音：如果把 gatto 的 g 读成拼音 g，意大利人听起来更像 c，所以要在拼音 g 的基础上让声带同时振动。软音 /t͡ʃ/ 也不送气，舌位大致在拼音 j（“鸡”）和 zh（“知”）之间，但和两者都不完全相同；它永远不读成 ts 或 s。/d͡ʒ/ 是与它对应的浊音，普通话同样没有。双写时，这些音要保持得更久：faccia（脸）/ˈfatt͡ʃa/，oggi（今天）/ˈɔdd͡ʒi/。",
-					"有两个地方特点值得了解，但不必模仿。在托斯卡纳，元音之间的 c 常常变成一个送气的擦音，la casa 听起来几乎像 la hasa；在罗马和意大利中部的大部分地区，元音之间的单个软音 c 会变成 /ʃ/：la cena 听起来像 la shena。这两种都是地方口音；标准音保持 /k/ 和 /t͡ʃ/。"
+					"有两个地方特点值得了解，但不必模仿。在托斯卡纳，元音之间的 c 常常弱化成近似 h 的擦音，la casa 听起来几乎像 la hasa；在罗马和意大利中部的大部分地区，元音之间的单个软音 c 会变成 /ʃ/：la cena 听起来像 la shena。这两种都是地方口音；标准音保持 /k/ 和 /t͡ʃ/。"
 				],
 				"examples": [
 					{
@@ -667,7 +667,7 @@
 					"双辅音前的元音短，单辅音前的元音稍长：casa，cassa"
 				],
 				"body": [
-					"大多数意大利语辅音都分单、双，双辅音真的要读长。p、t、k、b、d、g 要在阻塞的位置停留片刻再放开：sette（七）/ˈsɛtte/，舌头抵住齿龈不放，在 se 和 te 之间形成一个短短的停顿。l、m、n、r、s、f、v 则是把音延长：palla（球）/ˈpalla/、mamma、nonno（爷爷）/ˈnɔnno/、rosso、caffè。双辅音前的重读元音短，单辅音前的稍长，所以 casa（房子）和 cassa（收银台）在两方面都不同。读音标注把双辅音写成两个字母：/ˈpalla/。",
+					"大多数意大利语辅音都分单、双，双辅音真的要读长。p、t、k、b、d、g 要在阻塞的位置停留片刻再放开：sette（七）/ˈsɛtte/，舌尖抵住上齿背不放，在 se 和 te 之间形成一个短短的停顿。l、m、n、r、s、f、v 则是把音延长：palla（球）/ˈpalla/、mamma、nonno（爷爷）/ˈnɔnno/、rosso、caffè。双辅音前的重读元音短，单辅音前的稍长，所以 casa（房子）和 cassa（收银台）在两方面都不同。读音标注把双辅音写成两个字母：/ˈpalla/。",
 					"长度不是装饰，它区分词义：pala（铲子）和 palla（球），caro（亲爱的、贵）和 carro（大车），sete（渴）和 sette（七），nono（第九）和 nonno（爷爷），fato（命运）和 fatto（做了；事实），camino（壁炉）和 cammino（我走路），papa（教皇）和 pappa（婴儿糊）。有些混淆会让人难堪：anno（年）如果把 n 读短，就成了一个饭桌上不想说的词，所以问别人年龄时一定要把 n 读长。",
 					"普通话没有长辅音，拼音里也没有双写的辅音字母，所以说汉语的人往往把双辅音读成单辅音。在意大利语里，辅音本身要持续得更久，看到双写字母就要读成拖长的音。其实汉语连读时也有类似的效果：说“安娜”ān nà 时，前一个音节的 n 和后一个音节的 n 连在一起，就接近意大利语的长 n。开始时要多听，并且夸张一点：tut-ta、pal-la、non-no。有些音在两个元音之间总是长音，虽然只写一次：gli、gn、sc（figlio、bagno、pesce）和 z（azione）。北方部分地区的人把双辅音读得稍短；这是地方口音，成对词之间的区别仍然保留。"
 				],

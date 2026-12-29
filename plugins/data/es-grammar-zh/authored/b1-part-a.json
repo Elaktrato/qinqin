@@ -202,7 +202,7 @@
 					{
 						"id": "b1-pluscuamperfecto-2",
 						"text": "No fui a la cena porque había quedado con Ana.",
-						"translation": "我没去参加晚饭，因为我已经和安娜约好了。",
+						"translation": "我没去吃晚饭，因为我已经和安娜约好了。",
 						"focus": "había quedado",
 						"distractors": [
 							"he quedado",
@@ -429,7 +429,7 @@
 					{
 						"id": "b1-gerund-periphrases-7",
 						"text": "Cuando la conocí, llevaba cinco años trabajando en Londres.",
-						"translation": "我认识她的时候，她已经在伦敦工作五年了。",
+						"translation": "我认识她的时候，我已经在伦敦工作五年了。",
 						"focus": "llevaba",
 						"distractors": [
 							"llevo",

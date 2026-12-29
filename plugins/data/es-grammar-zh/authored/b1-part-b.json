@@ -392,7 +392,7 @@
 					{
 						"id": "b1-perfect-subjunctive-5",
 						"text": "Espero que lo hayáis pasado bien en Granada.",
-						"translation": "希望你们在格拉纳达玩得开心。",
+						"translation": "希望你们在格拉纳达度过了愉快的时光。",
 						"focus": "hayáis",
 						"distractors": [
 							"habéis",
@@ -1289,7 +1289,7 @@
 					{
 						"id": "b1-por-para-extended-3",
 						"text": "Hoy no puedes ir a la reunión, así que voy yo por ti.",
-						"translation": "你今天去不了会议，那我替你去。",
+						"translation": "你今天没法去开会，那我替你去。",
 						"focus": "por ti",
 						"distractors": [
 							"para ti",
@@ -1447,7 +1447,7 @@
 					{
 						"id": "b1-passive-se-extended-3",
 						"text": "Se busca a los responsables del robo.",
-						"translation": "正在搜寻这起盗窃案的责任人。",
+						"translation": "正在追查这起盗窃案的作案者。",
 						"focus": "Se busca",
 						"distractors": [
 							"Se buscan",
@@ -1845,7 +1845,7 @@
 					"lo + 形容词或副词 + que：No sabes lo cansada que estoy."
 				],
 				"body": [
-					"lo + 阳性单数形容词表示“……的方面”“……的地方”，很像汉语的“好的是”“好处是”：Lo bueno es que el piso está cerca del metro. Lo malo de vivir en Madrid es el alquiler. Lo importante es la salud. Lo mejor del viaje fue la comida; lo peor, el calor. 这里绝不用 el 或 la：el bueno 指好人，即一个人或一个阳性名词（el bueno de la película，电影里的好人），la buena 则指一位女性或一个阴性名词。也不要照“好的事情”说成 la cosa buena，西班牙语说 lo bueno。",
+					"lo + 阳性单数形容词表示“……的方面”“……的地方”，很像汉语的“好的是”“好处是”：Lo bueno es que el piso está cerca del metro. Lo malo de vivir en Madrid es el alquiler. Lo importante es la salud. Lo mejor del viaje fue la comida; lo peor, el calor. 这里绝不用 el 或 la：el bueno 指“好的那一个”，即一个人或一个阳性名词所指的事物（el bueno de la película，电影里的好人），la buena 则指一位女性或一个阴性名词所指的事物。也不要照“好的事情”说成 la cosa buena，西班牙语说 lo bueno。",
 					"lo de + 名词或副词表示“……那件事”，不必点明是什么事：¿Qué ha pasado con lo de ayer? Lo de tu hermano es increíble. lo que 表示“……的东西”“……的事”，相当于汉语名词化的“……的”：Lo que más me gusta de Madrid es la gente（马德里我最喜欢的是那里的人）。No me creo lo que me cuentas. Lo que pasa es que...（问题是……）在西班牙语对话里非常常用：Lo que pasa es que no tengo tiempo.",
 					"lo + 形容词或副词 + que 用在 saber、ver、imaginar 等动词后面或感叹句里，表示程度，相当于汉语的“有多……”：No sabes lo cansada que estoy（你不知道我有多累）。Ya verás lo bien que lo pasamos. ¡Lo caros que están los pisos! 这里 lo 不变，但形容词要与所说的人或物一致：说女性用 lo cansada，说 los pisos 用 lo caros。表示抽象的概念时一律用 lo，不能用 el（el bueno es que ✗）。作直接宾语代词的 lo（lo veo）是另一个词，前面已经学过。"
 				],

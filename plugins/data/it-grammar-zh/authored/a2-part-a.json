@@ -20,7 +20,7 @@
 					"你已经学过用 avere 构成的近过去时：ho mangiato, hai visto。还有一大类动词不用 avere，而用 essere 作助动词。这些动词大多表示从一个地方到另一个地方的移动（andare, venire, arrivare, partire, uscire, entrare, tornare, salire, scendere, cadere），表示停留在某处（restare, rimanere, stare），或者表示状态的变化（nascere, morire, diventare, crescere）。essere 本身也用 essere 作助动词，它的过去分词是 stato：sono stato a Roma（我去过罗马／我当时在罗马）。stare 的过去分词也是 stato，所以 sono stata a casa 既可以是“我当时在家”，也可以是“我待在家里了”。",
 					"用 essere 时，过去分词就像形容词一样，要和主语保持性、数一致：Luca è partito, Giulia è partita, Luca e Marco sono partiti, Giulia e Sara sono partite。男女混合的一群人用阳性复数：Giulia e Marco sono partiti。所以女性说 sono andata，男性说 sono andato；用尊称 Lei 时，词尾要看你实际在跟谁说话：Signora, è arrivata bene? 相反，用 avere 时，过去分词一般保持 -o 结尾：Giulia ha mangiato，绝不说 ha mangiata。",
 					"助动词和过去分词构成一个整体。non 放在助动词前面（non sono uscito），只有 già, appena, mai, ancora, sempre 这类短副词才能插在助动词和过去分词之间：sono già partiti, è appena arrivata, non sono mai stato a Bari。其他成分，比如时间、地点，要放在过去分词后面或句首：ieri sono andata al mare, sono andata al mare ieri。",
-					"中文的动词没有助动词，也没有性数变化，一个“了”就能表示过去，所以中国学习者最容易出两种错：一是把所有动词都配上 avere，说成 ho andato，正确的是 sono andato 或 sono andata；二是忘记配合。并不是所有你以为该用 essere 的动词都用 essere，后面几课会讲这条经验规则的例外。最普遍的错误是忘记词尾配合：女性说 sono andato 或 sono stato，每个意大利语老师都会纠正，所以每次用 essere 都要检查一下词尾。"
+					"中文没有构成过去时的助动词，动词也没有性数变化，一个“了”就能表示动作已经完成，所以中国学习者最容易出两种错：一是把所有动词都配上 avere，说成 ho andato，正确的是 sono andato 或 sono andata；二是忘记配合。并不是所有你以为该用 essere 的动词都用 essere，后面几课会讲这条经验规则的例外。最普遍的错误是忘记词尾配合：女性说 sono andato 或 sono stato，每个意大利语老师都会纠正，所以每次用 essere 都要检查一下词尾。"
 				],
 				"examples": [
 					{
@@ -270,7 +270,7 @@
 					{
 						"id": "a2-irregular-participles-7",
 						"text": "Non ho ancora scritto la mail al professore.",
-						"translation": "我还没给教授写邮件。",
+						"translation": "我还没给老师写邮件。",
 						"focus": "scritto",
 						"distractors": [
 							"scrivuto",
@@ -735,7 +735,7 @@
 				"body": [
 					"间接宾语是接受某物、听某话或收到某物的人。很多动词通过 a 带间接宾语：dare, dire, scrivere, mandare, regalare, prestare, chiedere, rispondere, telefonare, spiegare, insegnare。代词代替 a + 人：a Marco → gli（Gli scrivo una mail），a Giulia → le（Le regalo un libro），a Lei（尊称）→ Le（Le posso offrire un caffè?）。“给他们”口语里说 gli：Ho visto i ragazzi e gli ho dato le chiavi。较老的 loro 放在动词后面，仍然正确，但听起来正式或偏书面：Ho dato loro le chiavi。",
 					"位置和直接宾语代词一样：放在变位动词前面，接在不定式后面。Gli devo telefonare = Devo telefonargli。loro 是例外，它总是放在动词后面（Devo telefonare loro）。在近过去时里，过去分词不与间接宾语代词配合，le 也不省略元音：Le ho telefonato（我给她打了电话），对比 L'ho chiamata（我叫了她／给她打了电话），这里 la 是直接宾语，所以分词要配合。",
-					"难点在于记住哪些动词带 a。中文里带“给”的说法常常是个提示：“给她打电话、给他写信、给她买礼物”，意大利语也用间接宾语：le telefono, gli scrivo, le regalo。但这只是个大概的规律：telefonare a qualcuno 带间接宾语（gli telefono），chiamare qualcuno 却带直接宾语（lo chiamo），虽然中文都可以说“给他打电话”。chiedere, domandare, rispondere 是间接的（le chiedo, gli rispondo），而中文说“问她、回答他”，不用“给”，很容易选错；aiutare, ringraziare, ascoltare, aspettare 是直接的（la aiuto, lo ringrazio, li ascolto, ti aspetto），这和中文“帮她、谢谢他、听他们、等你”一致。像词典那样把每个动词和它的宾语一起记：telefonare a qualcuno, aiutare qualcuno。",
+					"难点在于记住哪些动词带 a。中文里带“给”的说法常常是个提示：“给她打电话、给他写信、给她送礼物”，意大利语也用间接宾语：le telefono, gli scrivo, le regalo。但这只是个大概的规律：telefonare a qualcuno 带间接宾语（gli telefono），chiamare qualcuno 却带直接宾语（lo chiamo），虽然中文都可以说“给他打电话”。chiedere, domandare, rispondere 是间接的（le chiedo, gli rispondo），而中文说“问她、回答他”，不用“给”，很容易选错；aiutare, ringraziare, ascoltare, aspettare 是直接的（la aiuto, lo ringrazio, li ascolto, ti aspetto），这和中文“帮她、谢谢他、听他们、等你”一致。像词典那样把每个动词和它的宾语一起记：telefonare a qualcuno, aiutare qualcuno。",
 					"中文一个“她”既可以作直接宾语也可以作间接宾语，所以要分清 la 和 le：“我叫了她”是 l'ho chiamata，而“我给她打了电话”是 le ho telefonato，“我给了她一本书”是 le ho dato un libro。还要记住，le 只表示“给她”；“给他”一律是 gli。"
 				],
 				"examples": [
@@ -872,10 +872,10 @@
 				"pattern": [
 					"me, te, ce, ve + lo, la, li, le, ne：me lo dai, te la presto, ce ne sono",
 					"gli / le / Le + lo, la, li, le, ne → glielo, gliela, glieli, gliele, gliene",
-					"不定式：posso dartelo = te lo posso dare；过去时：te l'ho detto, gliel'ho data"
+					"不定式：posso dartelo = te lo posso dare；近过去时：te l'ho detto, gliel'ho data"
 				],
 				"body": [
-					"两个代词连用时，间接宾语代词在前，并改变元音：mi, ti, ci, vi 变成 me, te, ce, ve。Mi presti la penna? Sì, te la presto（好，我借给你）。Ci mandi le foto? Ve le mando domani。自反代词 si 也一样，变成 se：Si mette il cappotto → Se lo mette（他把它穿上）。代词 ne 的组合方式和 lo 一样：Me ne dai un po'?（你给我一点儿吗？），Ce ne sono tanti（有很多）。",
+					"两个代词连用时，间接宾语代词在前，并改变元音：mi, ti, ci, vi 变成 me, te, ce, ve。Mi presti la penna? Sì, te la presto（好，我借给你）。Ci mandi le foto? Ve le mando domani。自反代词 si 也一样，变成 se：Si mette il cappotto → Se lo mette（他把它穿上）。代词 ne 的组合方式和 lo 一样：Me ne dai un po'?（能给我一点儿吗？），Ce ne sono tanti（有很多）。",
 					"gli（给他、给他们）和 le（给她、给您）都变成 glie-，并和第二个代词连成一个词：glielo, gliela, glieli, gliele, gliene。Il libro per Marco? Glielo do domani. La lettera per Sara? Gliela scrivo stasera。所以 glielo 可以表示“把它给他”“给她”“给他们”或“给您”，由上下文决定。实际使用中没有人觉得这有歧义，而且你也省去了在 gli 和 le 之间选择的麻烦。",
 					"组合代词的位置和单个代词一样：放在变位动词前面，或者接在不定式后面，连成一个词：Te lo posso dare = Posso dartelo；Voglio regalargliela。在近过去时里，lo 和 la 省略元音，过去分词与它们配合：Te l'ho già detto（我已经跟你说过了），Gliel'ho data ieri（我昨天把它，也就是 la chiave，给他了），Le foto? Te le ho mandate。一个非常常用的固定说法是 ce l'ho，“我有”：Hai la patente? Sì, ce l'ho。",
 					"学习者常常说成 lo mi dai 或 mi lo dai。意大利语的顺序永远是间接宾语代词在前，而且要变元音：me lo dai。gli lo 和 le lo 都不存在，两者都是 glielo，写成一个词。学习者想对女性保留 le，但“给她”也是 glielo 或 gliela。拼写上，me lo, te la, ce ne 放在动词前时写成两个词，而 glielo 始终是一个词；接在不定式后面时，所有部分都连成一个词：dirglielo, dartelo。"
@@ -1875,11 +1875,11 @@
 		},
 		{
 			"row": 14,
-			"label": "不定词：qualche, qualcuno, ogni, nessuno",
+			"label": "不定代词和形容词：qualche, qualcuno, ogni, nessuno",
 			"lesson": {
 				"id": "a2-indefinites",
 				"level": "a2",
-				"title": "不定词：qualche, qualcuno, qualcosa, ogni, ognuno, nessuno, alcuni",
+				"title": "不定代词和不定形容词：qualche, qualcuno, qualcosa, ogni, ognuno, nessuno, alcuni",
 				"summary": "qualche 和 ogni 后面跟单数名词，即使意思是复数：qualche giorno, ogni giorno。alcuni 和 alcune 跟复数名词。qualcuno, qualcosa, ognuno 单独使用；nessuno 可以单独用，也可以放在名词前，放在动词后时要加 non：non c'è nessuno。",
 				"pattern": [
 					"qualche / ogni + 单数名词：qualche amico, ogni settimana；alcuni / alcune + 复数：alcuni amici",

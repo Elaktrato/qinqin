@@ -692,7 +692,7 @@
 					{
 						"id": "b1-purpose-1",
 						"text": "Nous avons fermé la fenêtre pour ne pas avoir froid.",
-						"translation": "我们关上了窗户，免得着凉。",
+						"translation": "我们关上了窗户，免得受冻。",
 						"focus": "ne pas avoir",
 						"distractors": [
 							"n'avons pas",
@@ -852,7 +852,7 @@
 				"body": [
 					"quand 和 lorsque（更正式）意为“当……时”，dès que 和 aussitôt que 意为“一……就……”。关键在时态：动作发生在将来时，法语在时间从句里也用将来时。汉语动词没有时态变化，说“你到了给我打电话”，很容易照搬成现在时，但法语要说：Quand tu arriveras, appelle-moi，Je t'écrirai dès que j'aurai des nouvelles。如果一个将来的动作在另一个之前完成，就用先将来时：Dès que j'aurai fini, je t'appellerai。在过去的叙述中，lorsque 和 quand 后面用复合过去时表示事件，用未完成过去时表示背景：Lorsque nous sommes entrés, tout le monde s'est tu。",
 					"avant que（“在……之前”）、jusqu'à ce que（“直到”）和 en attendant que（“在等……的时候”）指向尚未发生的事，所以后接虚拟式：Rentrons avant qu'il ne pleuve，Attendez jusqu'à ce que le feu soit vert，Lis un livre en attendant que je revienne。在 avant que 之后，规范法语常加一个没有否定意义的 ne（赘词 ne，ne explétif）：avant qu'il ne pleuve 的意思是“在下雨之前”。après que（“在……之后”）回顾一个已成的事实，所以后接直陈式：Après qu'il est parti, nous avons rangé la cuisine。受 avant que 类推的影响，Après qu'il soit parti 在口语中极为普遍，但语法书仍把它算作错误。",
-					"两个分句主语相同时，法语倾向于用不定式：avant de partir（主语也是 je 时，不说 avant que je parte），après avoir mangé，après être sortis。après 后面要用过去不定式（avoir 或 être + 过去分词），不能用简单不定式：Après avoir mangé, ils sont sortis。再强调一次：quand 和 dès que 指将来时，从句里要用将来时，写 arriveras（口语中常听到 quand tu arrives，但书面上以将来时为准）。pendant que 意为“在……期间、当……的时候”，后接直陈式：pendant que tu dors。"
+					"两个分句主语相同时，法语倾向于用不定式：avant de partir（主语也是 je 时，不说 avant que je parte），après avoir mangé，après être sortis。après 后面要用过去不定式（avoir 或 être + 过去分词），不能用简单不定式：Après avoir mangé, ils sont sortis。再强调一次：quand 和 dès que 引出将来的动作时，从句里要用将来时，写 arriveras（口语中常听到 quand tu arrives，但书面上以将来时为准）。pendant que 意为“在……期间、当……的时候”，后接直陈式：pendant que tu dors。"
 				],
 				"examples": [
 					{
@@ -1178,7 +1178,7 @@
 				"pattern": [
 					"c'est + 主语 + qui + 与之配合的动词：C'est nous qui avons gagné.",
 					"c'est + 其他成分 + que：C'est à Paris qu'ils se sont rencontrés.",
-					"移位：Moi, je... · Ce film, je l'ai déjà vu. · Je l'ai déjà vu, ce film."
+					"移位：Moi, je... · Ce film, je l'ai déjà vu. · Je l'ai vu, ce film."
 				],
 				"body": [
 					"汉语可以靠重读来强调某个词，也可以用“是……的”句式：“是我付的钱”。法语的重音固定落在词组末尾，不能随意重读某个词，所以要改变句子结构。分裂句 c'est... qui 用来突出主语：C'est moi qui ai payé（是我付的钱）。它和汉语的“是……的”很接近，可以借此理解。qui 后面的动词与被突出的人称配合，而不是与 c'est 配合：c'est moi qui ai、c'est toi qui as、c'est nous qui avons、c'est vous qui êtes。突出 eux 和 elles 时，规范法语用 ce sont：Ce sont eux qui ont raison（口语中说 c'est eux 很正常）。",

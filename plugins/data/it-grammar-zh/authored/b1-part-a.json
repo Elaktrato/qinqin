@@ -157,7 +157,7 @@
 				"pattern": [
 					"-are：parlai, parlasti, parlò, parlammo, parlaste, parlarono",
 					"-ere：credei (credetti), credé (credette), crederono (credettero) / -ire：partii, partì, partirono",
-					"第 1、3、6 人称不规则：ebbi, ebbe, ebbero; feci, fece, fecero; nacqui, nacque, nacquero"
+					"io、lui/lei、loro 三个人称不规则：ebbi, ebbe, ebbero; feci, fece, fecero; nacqui, nacque, nacquero"
 				],
 				"body": [
 					"Passato remoto 是书面叙事的时态。规则动词的词尾是：-are 动词 -ai, -asti, -ò, -ammo, -aste, -arono；-ere 动词 -ei, -esti, -é, -emmo, -este, -erono（很多动词也可以用 -etti, -ette, -ettero：credetti, credette）；-ire 动词 -ii, -isti, -ì, -immo, -iste, -irono。很多常用动词是不规则的，但几乎总是在同样的三个人称上不规则：io、lui/lei 和 loro，其余人称是规则的：ebbi, avesti, ebbe, avemmo, aveste, ebbero。记住 io 的形式，其余的就跟着来了：feci (fece, fecero), dissi (disse, dissero), vidi, venni, volli, presi, misi, scrissi, lessi, scelsi, nacqui, diedi, stetti。Essere 全部不规则：fui, fosti, fu, fummo, foste, furono。",
@@ -475,7 +475,7 @@
 				"summary": "Futuro anteriore（avrò finito, sarà uscito）表示将来某件事在另一件事之前完成：quando avrai finito；也表示对过去的猜测：non risponde, sarà già uscito。",
 				"pattern": [
 					"avere 或 essere 的 futuro + 过去分词：avrò finito, sarai arrivata, saranno usciti",
-					"quando, appena, dopo che + 先将来时，再接 futuro：appena sarò arrivata, ti scriverò",
+					"quando, appena, dopo che + futuro anteriore，再接 futuro：appena sarò arrivata, ti scriverò",
 					"猜测：sarà a casa（现在）/ sarà uscito（过去）/ avrà avuto ottant'anni"
 				],
 				"body": [
@@ -717,7 +717,7 @@
 					{
 						"id": "b1-condizionale-passato-6",
 						"text": "Al tuo posto, avrei accettato subito.",
-						"translation": "要是我是你，我早就马上接受了。",
+						"translation": "要是我是你，我当时就马上接受了。",
 						"focus": "avrei accettato",
 						"distractors": [
 							"avrei accettare",
@@ -913,7 +913,7 @@
 		},
 		{
 			"row": 7,
-			"label": "虚拟式：看法和相信",
+			"label": "虚拟式：看法和信念",
 			"lesson": {
 				"id": "b1-subjunctive-opinion",
 				"level": "b1",
@@ -925,7 +925,7 @@
 					"secondo me, per me + 直陈式 / 主语相同：penso di avere ragione"
 				],
 				"body": [
-					"当你把某件事作为自己的看法、相信或印象，而不是作为事实提出时，意大利语把 che 后面的动词变成 congiuntivo：Penso che Giulia abbia ragione; Credo che sia una buona idea; Mi sembra che il treno sia in ritardo; Immagino che siate stanchi dopo il viaggio; Ho l'impressione che non ci dica la verità。询问别人看法的问句也一样：Credi che domani piova?；表示怀疑时也一样：Non sono sicuro che Paolo venga stasera; Dubito che sia vero。",
+					"当你把某件事作为自己的看法、信念或印象，而不是作为事实提出时，意大利语把 che 后面的动词变成 congiuntivo：Penso che Giulia abbia ragione; Credo che sia una buona idea; Mi sembra che il treno sia in ritardo; Immagino che siate stanchi dopo il viaggio; Ho l'impressione che non ci dica la verità。询问别人看法的问句也一样：Credi che domani piova?；表示怀疑时也一样：Non sono sicuro che Paolo venga stasera; Dubito che sia vero。",
 					"Secondo me 和 per me 也表示看法，但它们不是动词，后面不接 che，动词用直陈式：Secondo me, questo ristorante è troppo caro。如果你用 penso che 开头，就要换成虚拟式：Penso che questo ristorante sia troppo caro。中文的“我觉得”和“在我看来”意思几乎一样，意大利语却要区分开。对于将来的事，penso che 和 credo che 后面用 futuro 也是标准的：Credo che domani pioverà 和 Credo che domani piova 一样正确。",
 					"两部分主语相同时，意大利语更喜欢用 di + 不定式：Penso di avere ragione（我觉得我是对的）、Credo di aver capito、Mi sembra di conoscerlo。Penso che io abbia ragione 很笨重，也不常用。Mi sembra di + 不定式只在 mi 指的那个人就是第二个动词的主语时才能用：mi sembra di sognare。",
 					"中文说“我觉得他是对的”，动词没有任何变化，所以学习者会写成 penso che ha ragione。随意的口语中你也会听到这种说法，但在书面语、工作场合和任何考试中都算错误；“直陈式还是虚拟式”那一课还会再讲。相反的错误也同样常见：学会规则以后，有人把 secondo me 和 sono sicuro che 也接上虚拟式。记住：触发虚拟式的是表示看法的动词，而不是“看法”这个意思。"

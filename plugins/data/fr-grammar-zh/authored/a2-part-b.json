@@ -679,7 +679,7 @@
 					"quelque chose 意思是“某样东西”，在疑问句中相当于“什么东西”：Tu veux quelque chose ? quelqu'un 意思是“某人”，在疑问句中相当于“有人……吗”：Quelqu'un a appelé ? 两者都是阳性单数，后面接形容词时要用 de 连接：quelque chose de bon, quelque chose d'important, quelqu'un de sympathique, quelqu'un d'intelligent。它们的否定说法就是否定那一课讲的 ne... rien 和 ne... personne：Tu as vu quelqu'un ? Non, je n'ai vu personne.",
 					"chaque 意思是“每个”，放在单数名词前，形式从不变化：chaque jour, chaque semaine, chaque élève。它没有复数，chaques 这个词不存在。省略名词时，用代词 chacun，代替阴性名词时用 chacune：Chacun apporte quelque chose（每个人都带点东西）；Les chambres ont chacune une salle de bains。chacun 后面的动词用单数。",
 					"tout 与名词配合，后面接冠词：tout le temps, toute la journée, tous les jours, toutes les semaines。tous les jours 和 chaque jour 都表示“每天”；toute la journée 表示“一整天”。tout le monde 意思是“大家，所有人”，动词用单数：Tout le monde est là。tout 单独使用时意思是“一切”：J'ai tout compris。tous 和 toutes 也可以作代词，意思是“全都”：Mes amis sont tous venus。代词 tous 读作 /tus/，s 要发音；名词前的 tous 读作 /tu/：tous les jours /tu le ʒuʁ/，ils sont tous là /il sɔ̃ tus la/。",
-					"汉语说“好东西”“有意思的人”，形容词放在前面；法语的形容词放在后面，而且要用 de 连接：“有意思的东西”是 quelque chose d'intéressant，不是 quelque chose intéressant。“大家”是 tout le monde，汉语说“大家都……”听起来是复数，但法语动词要用单数（tout le monde sont 是错的）。“每天”可以说 tous les jours（名词用复数），也可以说 chaque jour（名词用单数）。"
+					"汉语说“好东西”“有意思的人”，形容词放在前面；法语的形容词则放在 quelque chose 和 quelqu'un 后面，而且要用 de 连接：“有意思的东西”是 quelque chose d'intéressant，不是 quelque chose intéressant。“大家”是 tout le monde，汉语说“大家都……”听起来是复数，但法语动词要用单数（tout le monde sont 是错的）。“每天”可以说 tous les jours（名词用复数），也可以说 chaque jour（名词用单数）。"
 				],
 				"examples": [
 					{
@@ -1679,7 +1679,7 @@
 					{
 						"id": "a2-verbs-preposition-1",
 						"text": "J'essaie de dormir un peu.",
-						"translation": "我想试着睡一会儿。",
+						"translation": "我在试着睡一会儿。",
 						"focus": "de",
 						"distractors": [
 							"à",

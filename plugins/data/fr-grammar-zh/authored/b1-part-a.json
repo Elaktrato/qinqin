@@ -1064,7 +1064,7 @@
 					{
 						"id": "b1-conditionnel-passe-2",
 						"text": "Si tu m'avais prévenu, je t'aurais attendu.",
-						"translation": "要是你事先告诉我，我就会等你。",
+						"translation": "要是你事先跟我说一声，我就等你了。",
 						"focus": "avais prévenu",
 						"distractors": [
 							"aurais prévenu",
@@ -2329,7 +2329,7 @@
 					{
 						"id": "b1-relative-lequel-7",
 						"text": "C'est une collègue avec qui je m'entends très bien.",
-						"translation": "她是我相处得很好的一位同事。",
+						"translation": "她是一位跟我相处得很好的同事。",
 						"focus": "qui",
 						"distractors": [
 							"que",

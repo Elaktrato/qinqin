@@ -5,20 +5,20 @@
 	"rows": [
 		{
 			"row": 17,
-			"label": "物主词：o meu, a minha",
+			"label": "物主代词：o meu, a minha",
 			"lesson": {
 				"id": "a1-possessives",
 				"level": "a1",
-				"title": "物主词：o meu, a minha，以及表示“他的”“她的”的 dele, dela",
-				"summary": "葡萄牙语的物主词要和被拥有的东西保持一致，而不是和拥有者一致；在葡萄牙，它前面通常要加冠词：o meu carro（我的车），a minha casa（我的房子）。“他的”“她的”用放在名词后面的 dele 和 dela，它们和拥有者一致：o carro dela（她的车）。",
+				"title": "物主代词：o meu, a minha，以及表示“他的”“她的”的 dele, dela",
+				"summary": "葡萄牙语的物主代词要和被拥有的东西保持一致，而不是和拥有者一致；在葡萄牙，它前面通常要加冠词：o meu carro（我的车），a minha casa（我的房子）。“他的”“她的”用放在名词后面的 dele 和 dela，它们和拥有者一致：o carro dela（她的车）。",
 				"pattern": [
 					"o meu, a minha, os meus, as minhas（我的）；o teu, a tua, os teus, as tuas（你的，对 tu）",
 					"o seu, a sua, os seus, as suas（您的：o senhor, a senhora, você）；o nosso, a nossa, os nossos, as nossas（我们的）",
 					"o vosso, a vossa, os vossos, as vossas（你们的：vocês）；名词后：dele, dela, deles, delas（他的、她的、他们的）"
 				],
 				"body": [
-					"物主词说明东西是谁的。汉语只要加一个“的”，“我的车”“我的房子”里的“我的”一个样子；葡萄牙语的物主词却要变化，而且是跟着被拥有的东西变阴阳性和单复数，不是跟着拥有者：o meu carro（我的车），a minha casa（我的房子），os meus livros（我的书），as minhas chaves（我的钥匙）。所以不管说话的是男的 Pedro 还是女的 Rita，都说 a minha mãe（我的妈妈）和 o meu pai（我的爸爸）。o teu, a tua, os teus, as tuas（你的，用 tu 称呼对方时）和 o nosso, a nossa, os nossos, as nossas（我们的）也是这样。还有 o vosso, a vossa, os vossos, as vossas（你们的，用 vocês 称呼几个人时）：a vossa casa（你们的房子）。在葡萄牙，这是日常口语里的正常说法；你也会听到 a casa de vocês。在巴西 vosso 很少用。",
-					"在葡萄牙，物主词前面通常要加定冠词：o meu irmão，a nossa casa。名词前不加冠词，听起来一般像巴西葡语，所以要保留冠词；例外是称呼人（Meu amor!）和固定说法（Meu Deus!）。和 um、uma 一起用时，物主词通常放在名词后面：um amigo meu（我的一个朋友），uma colega minha（我的一位女同事）。冠词照常和 de、em 缩合：a casa do meu irmão（我哥哥的房子），no meu quarto（在我的房间里）。在 ser 后面说明东西归谁时，通常不加冠词：A mala é minha.（这个包是我的。）Os livros são teus?（这些书是你的吗？）这时的用法正好相当于汉语句末的“是我的”“是你的”。加了冠词，就是从几样东西里挑出一个：别人问 Qual é a tua mala?（哪个包是你的？），你回答 Esta é a minha.（这个是我的。）",
+					"物主代词说明东西是谁的。汉语只要加一个“的”，“我的车”“我的房子”里的“我的”一个样子；葡萄牙语的物主代词却要变化，而且是跟着被拥有的东西变阴阳性和单复数，不是跟着拥有者：o meu carro（我的车），a minha casa（我的房子），os meus livros（我的书），as minhas chaves（我的钥匙）。所以不管说话的是男的 Pedro 还是女的 Rita，都说 a minha mãe（我的妈妈）和 o meu pai（我的爸爸）。o teu, a tua, os teus, as tuas（你的，用 tu 称呼对方时）和 o nosso, a nossa, os nossos, as nossas（我们的）也是这样。还有 o vosso, a vossa, os vossos, as vossas（你们的，用 vocês 称呼几个人时）：a vossa casa（你们的房子）。在葡萄牙，这是日常口语里的正常说法；你也会听到 a casa de vocês。在巴西 vosso 很少用。",
+					"在葡萄牙，物主代词前面通常要加定冠词：o meu irmão，a nossa casa。名词前不加冠词，听起来一般像巴西葡语，所以要保留冠词；例外是称呼人（Meu amor!）和固定说法（Meu Deus!）。和 um、uma 一起用时，物主代词通常放在名词后面：um amigo meu（我的一个朋友），uma colega minha（我的一位女同事）。冠词照常和 de、em 缩合：a casa do meu irmão（我哥哥的房子），no meu quarto（在我的房间里）。在 ser 后面说明东西归谁时，通常不加冠词：A mala é minha.（这个包是我的。）Os livros são teus?（这些书是你的吗？）这时的用法正好相当于汉语句末的“是我的”“是你的”。加了冠词，就是从几样东西里挑出一个：别人问 Qual é a tua mala?（哪个包是你的？），你回答 Esta é a minha.（这个是我的。）",
 					"o seu, a sua, os seus, as suas 也可以表示“他的”“她的”“他们的”，书面语里尤其常见（O Rui lava o seu carro 是正确的），但在葡萄牙的日常口语里，它们主要表示“您的”，用于称呼 o senhor、a senhora 或 você 的对象：A sua filha está em casa?（您的女儿在家吗？）在葡萄牙，礼貌的说话方式通常避免直接说 você 这个词，它可能显得太直接：要用 o senhor、a senhora 或对方的名字，比如 Bom dia, Dona Inês（Dona 是放在女性名字前的尊称）。口语里表示“他的、她的、他们的”，用放在名词后面的 dele, dela, deles, delas：o carro dele（他的车），a casa dela（她的房子），os filhos deles（他们的孩子）。如果拥有者就是主语，又不会有歧义，葡萄牙语常常只用冠词，这一点和汉语“我洗手”不说“我洗我的手”很像：Lavo as mãos（我洗手），O Rui lava o carro（Rui 洗车）。需要说清楚是谁的、或者要强调时，再加 dele 或 dela。对比例句 O Rui lava a bicicleta dele（Rui 洗他的自行车）说明了其中的陷阱：dele 跟拥有者一致（Rui 是男的），不跟东西一致（bicicleta 是阴性），所以 a bicicleta dela 是“她的自行车”（车属于一位女性），不是“他的”。dele 一定放在名词后面，而且在这个意思（他的、她的、他们的）里 de + ele 一定缩合成 dele。a dele bicicleta 和 a bicicleta de ele 都是错的，a seu bicicleta 也是错的：seu 和 sua 跟 meu、minha 一样，要和东西一致。"
 				],
 				"examples": [
@@ -159,7 +159,7 @@
 					"de + este = deste, de + aquele = daquele, em + este = neste, em + aquele = naquele, em + isso = nisso"
 				],
 				"body": [
-					"汉语只分“这”和“那”，葡萄牙语按距离分成三个。este 指靠近我（说话人）的：este livro（这本书）。esse 指靠近你（听话人）的：esse livro（那本书，你身边那本）。aquele 指离我们俩都远的：aquele livro（远处那本书）。这三个词对应 aqui（这里）、aí（你那儿）和 ali（那边）：este livro aqui，esse livro aí，aquele livro ali。每个词都要和名词一致：esta casa，estes livros，essas chaves，aquelas raparigas（rapariga 是葡萄牙表示“女孩”的日常用词；在巴西这个词可能带侮辱意味，巴西人说 menina 或 moça）。这些词直接放在名词前，不加冠词：este livro，不说 o este livro。名词很清楚时，也可以不带名词单独用：Este é o meu, e aquele é do Rui.（这个是我的，那个是 Rui 的。）esse 和 isso 还可以指刚刚说过的事：Isso é verdade.（那倒是真的。）在巴西，即使东西就在说话人身边，也常用 esse、isso 代替 este、isto；在葡萄牙，靠近说话人的要用 este、isto，靠近听话人的才用 esse、isso：O que é isso que tens na mão?（你手里那是什么？）",
+					"汉语只分“这”和“那”，葡萄牙语按距离分成三个。este 指靠近我（说话人）的：este livro（这本书）。esse 指靠近你（听话人）的：esse livro（那本书，你身边那本）。aquele 指离我们俩都远的：aquele livro（远处那本书）。这三个词对应 aqui（这里）、aí（你那儿）和 ali（那边）：este livro aqui，esse livro aí，aquele livro ali。每个词都要和名词一致：esta casa，estes livros，essas chaves，aquelas raparigas（rapariga 是葡萄牙表示“女孩”的日常用词；在巴西这个词可能带侮辱意味，巴西人说 menina 或 moça）。这些词直接放在名词前，不加冠词：este livro，不说 o este livro。名词很清楚时，也可以不带名词单独用：Este é o meu, e aquele é do Rui.（这个是我的，那个是 Rui 的。）esse 和 isso 还可以指刚刚说过的事：Isso é verdade.（那是真的。）在巴西，即使东西就在说话人身边，也常用 esse、isso 代替 este、isto；在葡萄牙，靠近说话人的要用 este、isto，靠近听话人的才用 esse、isso：O que é isso que tens na mão?（你手里那是什么？）",
 					"isto、isso 和 aquilo 指不说出名称的东西，往往是因为不知道它是什么：O que é isto?（这是什么？）它们也分同样的三种距离（isto 在这里，isso 在你那儿，aquilo 在远处），但词尾永远不变，也永远不放在名词前：isto livro 是错的，要说 este livro。isso 在口语里随处可见：Isso é ótimo!（那太好了！）单说 Isso! 就是“对！就是这样！”",
 					"de 和 em 跟这些词缩合，和跟冠词缩合一样：de + este = deste，de + aquele = daquele，de + isso = disso；em + este = neste，em + essa = nessa，em + aquele = naquele，em + isso = nisso。所以要说 Moramos naquele prédio（我们住在那栋楼里）、neste momento（此刻、目前）和 Gosto disso（我喜欢那个），不说 em aquele、em este 或 de isso。a + aquele 也缩合：àquele, àquela, àquilo；但 a + este 和 a + esse 分开写：a este, a esse。",
 					"汉语只有“这”和“那”，所以中国学习者容易把近处的东西都说成 isto，其余都说成 aquilo。要想一想听话人：在对方手里或身边的东西，用 esse 或 isso。对比例句 O que é isso que tens na mão?（你手里那是什么？）中，东西靠近对方，所以用 isso 才对。用 isto 就表示东西在说话人身边，用 aquilo 则表示离你们俩都远。esses 也不行：它是复数，而且和 esse 一样要跟名词连用，或者代替双方刚提到的名词（esses livros；Quero esses，我要那些），所以 O que é esses? 根本不能说。O que é 后面问的是还叫不出名字的东西，所以要用词形不变的 isso。"
@@ -879,7 +879,7 @@
 				],
 				"body": [
 					"要说此刻正在发生的事，欧洲葡萄牙语用 estar（estou, estás, está, estamos, estão），后面加 a，再加不定式：Estou a trabalhar（我在工作），Estamos a jantar（我们在吃晚饭）。这和汉语用“在”“正在”表示进行很像，只是葡萄牙语里只有 estar 随人称变化，a 和不定式保持不变：o Rui está a dormir，os miúdos estão a brincar。小小的 a 不重读，读 /ɐ/，人们说得快时很容易听漏，但它一定不能省。",
-					"estar a 用于此刻正在进行的动作，或这段时间正在做的事：Estou a aprender português（我在学葡萄牙语）。问和答一个动作时都用 estar a：O que estás a fazer? Estou a ler o jornal.（你在做什么？我在看报纸。）并不是每个动词都需要它。ir 表示“此刻正要去”时，用一般 presente（现在时）就很自然：Onde vais? Vou ao supermercado.（你去哪儿？我去超市。）querer、saber、conhecer 这类表示状态的动词，以及表示“拥有”的 ter，通常也只用一般现在时：Quero um café（我想要一杯咖啡），Não sei（我不知道），Tenho um carro（我有一辆车）。汉语也不说“我在知道”“我在有车”，这一点可以照搬。gostar 说一般的喜好时也用一般现在时：Gosto de café（我喜欢咖啡）；但说此刻正在享受某件事，就说 estar a gostar：Estás a gostar do filme?（这部电影你看得开心吗？）在巴西，人们说 estou trabalhando，用的是 -ndo 形式（副动词）。在阿连特茹和阿尔加维的部分地区你也会听到这种说法，但在里斯本和标准欧洲葡萄牙语里，用的是 estar a + 不定式。",
+					"estar a 用于此刻正在进行的动作，或这段时间正在做的事：Estou a aprender português（我在学葡萄牙语）。问和答一个动作时都用 estar a：O que estás a fazer? Estou a ler o jornal.（你在做什么？我在看报纸。）并不是每个动词都需要它。ir 说此刻正在去哪儿时，用一般 presente（现在时）就很自然：Onde vais? Vou ao supermercado.（你去哪儿？我去超市。）querer、saber、conhecer 这类表示状态的动词，以及表示“拥有”的 ter，通常也只用一般现在时：Quero um café（我想要一杯咖啡），Não sei（我不知道），Tenho um carro（我有一辆车）。汉语也不说“我在知道”“我在有车”，这一点可以照搬。gostar 说一般的喜好时也用一般现在时：Gosto de café（我喜欢咖啡）；但说此刻正在享受某件事，就说 estar a gostar：Estás a gostar do filme?（这部电影你看得开心吗？）在巴西，人们说 estou trabalhando，用的是 -ndo 形式（副动词）。在阿连特茹和阿尔加维的部分地区你也会听到这种说法，但在里斯本和标准欧洲葡萄牙语里，用的是 estar a + 不定式。",
 					"葡萄牙语通常不用 estar a 来说计划，就像汉语不会用“我明天在跟 Ana 吃晚饭”来说安排一样。说计划要用一般 presente，Amanhã eu janto com a Ana，或者用下一课的 ir + 不定式。estar a 留给此刻或这段时间正在发生的事，或者某个时间点上将会正在进行的活动：Amanhã não posso, estou a trabalhar（明天我不行，我要上班）。还要记住，动词永远是 estar，绝不是 ser：A Rita está a ler，不说 é a ler。"
 				],
 				"examples": [
@@ -1002,7 +1002,7 @@
 					"去某地：Vou ao cinema amanhã（不说 vou ir ao cinema）"
 				],
 				"body": [
-					"口语葡萄牙语说将来，最常用的方式是 ir 的 presente（现在时）vou, vais, vai, vamos, vão，后面加不定式，相当于汉语的“要……”“打算……”：Vou jantar（我要去吃晚饭了），Vamos sair（我们要出去）。只有 ir 变化，不定式保持原形。表示将来时，两者之间不加介词：vou jantar，不说 vou a jantar。（Vou a conduzir“我正在开车”是另一种结构，以后会学到。）这种说法用于计划和打算，不论近期还是更远的将来，也用于马上就要发生的事：A Sofia vai estudar em Coimbra（Sofia 要去科英布拉读书）。",
+					"口语葡萄牙语说将来，最常用的方式是 ir 的 presente（现在时）vou, vais, vai, vamos, vão，后面加不定式，相当于汉语的“要……”“打算……”：Vou jantar（我要吃晚饭了），Vamos sair（我们要出去）。只有 ir 变化，不定式保持原形。表示将来时，两者之间不加介词：vou jantar，不说 vou a jantar。（Vou a conduzir“我正在开车”是另一种结构，以后会学到。）这种说法用于计划和打算，不论近期还是更远的将来，也用于马上就要发生的事：A Sofia vai estudar em Coimbra（Sofia 要去科英布拉读书）。",
 					"对于确定的安排或时刻表，一般 presente 也很常用，通常带一个时间词，这和汉语“火车明天八点开”的说法相似：O comboio para Faro sai amanhã às oito（去法鲁的火车明天八点开），Amanhã trabalho（我明天上班）。vamos + 不定式也可以用来提议一起做某事：Vamos sair hoje à noite?（我们今晚出去好吗？）",
 					"如果是要去某个地方，不要说 vou ir ao cinema。汉语说“我要去电影院”，“要”和“去”两个词都有，但葡萄牙语里 ir 本身就够了，加上时间词就表示将来：Amanhã vou ao cinema（我明天去看电影）。vou ir 在巴西能听到，但在葡萄牙听起来是错的。还要记住 ir 后面的地点用 a，并和冠词缩合：ao cinema，à praia。大多数城镇名没有冠词，所以只用 a：Vou a Lisboa；少数地名有冠词：Vou ao Porto。在巴西人们常说 vou no cinema，但在葡萄牙要用 ao。回家或去某地待下来，用 para：Vou para casa（我回家）。Vou a casa 表示回家一趟再出来：Vou a casa buscar o casaco（我回家拿一下外套）。"
 				],
@@ -2092,19 +2092,19 @@
 		},
 		{
 			"row": 32,
-			"label": "连接想法：e, mas, ou, porque, também",
+			"label": "连接句子：e, mas, ou, porque, também",
 			"lesson": {
 				"id": "a1-conjunctions",
 				"level": "a1",
-				"title": "连接想法：e, mas, ou, porque, também",
-				"summary": "用 e（和）、mas（但是）、ou（或者）和 porque（因为）连接想法。porquê（为什么）放在问句末尾；também（也）、também não 和 nem 用来表示同意，então 或 por isso 表示“所以”。",
+				"title": "连接句子：e, mas, ou, porque, também",
+				"summary": "用 e（和）、mas（但是）、ou（或者）和 porque（因为）连接句子。porquê（为什么）放在问句末尾；também（也）、também não 和 nem 用来附和别人的话，então 或 por isso 表示“所以”。",
 				"pattern": [
 					"e（和）· mas（但是）· ou（或者）· porque（因为）· então / por isso（所以）",
 					"Porque é que...?（为什么……？）· ... porquê?（放在句末）· Porque...（因为……）",
 					"Eu também.（我也是。）· Eu também não. / Nem eu.（我也不。）"
 				],
 				"body": [
-					"三个短词用来连接想法：e（和），mas（但是），ou（或者）。O João e a Rita moram em Braga. Gosto de peixe, mas não gosto de carne. Queres chá ou café? 要注意，汉语的“和”一般只连接名词，葡萄牙语的 e 却也能连接两个句子，相当于汉语的“而且”或者干脆不用连接词。e 读 /i/，和汉语“衣”的元音相近。então（所以）表示结果：Estou cansado, então vou para casa。por isso（所以、因此）在葡萄牙同样常用，而且是书面语的常规选择：Estou cansado, por isso vou para casa。mas、então 和 por isso 前面要加逗号；e 和 ou 前面一般不需要。",
+					"三个短词用来连接词语和句子：e（和），mas（但是），ou（或者）。O João e a Rita moram em Braga. Gosto de peixe, mas não gosto de carne. Queres chá ou café? 要注意，汉语的“和”一般只连接名词，葡萄牙语的 e 却也能连接两个句子，相当于汉语的“而且”或者干脆不用连接词。e 读 /i/，和汉语“衣”的元音相近。então（所以）表示结果：Estou cansado, então vou para casa。por isso（所以、因此）在葡萄牙同样常用，而且是书面语的常规选择：Estou cansado, por isso vou para casa。mas、então 和 por isso 前面要加逗号；e 和 ou 前面一般不需要。",
 					"porque（因为，写成一个词）说明原因：Não vou à praia porque está a chover。汉语的“因为”和“为什么”是两个不同的词，而在葡萄牙，同一个词 porque 也用来开始一个问句：Porque é que estás triste?（你为什么难过？）。在问句末尾或单独使用时，这个词要加重音符号，重音移到词尾：porquê /puɾˈke/。Estás triste porquê? Porquê? 在巴西，疑问词分开写成两个词（por que, por quê），但葡萄牙不这样写。também（也）用来附和肯定句：Gosto de café. Eu também。附和否定句用 também não 或 nem：Não gosto de futebol. Eu também não. Nem eu。",
 					"对比例句说明了两个陷阱。porque 和 porquê 看起来几乎一样，但作用不同：porque /ˈpuɾkɨ/ 表示“因为”或用来开始问句，而重音在词尾的 porquê 是放在问句末尾的“为什么”。所以 Estás triste porquê? 必须加重音符号。另外，“我也是”“我也不”在葡萄牙语里是 também 和 também não：附和否定句时要加上 não，比如 O Rui não come carne e a Inês também não。这里的词序和汉语“也不”正好一样，先“也”后“不”，可以放心照搬：não também 是错的。"
 				],
