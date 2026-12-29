@@ -759,7 +759,12 @@ func formalLabel(gloss string) bool {
 		return false
 	}
 	label, _, ok := strings.Cut(gloss[1:], ")")
-	return ok && strings.Contains(label, "formal")
+	if !ok {
+		return false
+	}
+	// A whole word: "informal" (howdy, math) is no register that Britain shares.
+	words := strings.FieldsFunc(label, func(r rune) bool { return r == ' ' || r == ',' || r == ';' })
+	return slices.Contains(words, "formal")
 }
 
 // dictLine is one line of en-words' dictionary.json.

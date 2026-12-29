@@ -778,3 +778,22 @@ func TestDecks(t *testing.T) {
 		}
 	}
 }
+
+// TestFormalLabel: only the whole word "formal" in the opening label names a register; "informal" (howdy, math) does
+// not, and a label later in the gloss does not either.
+func TestFormalLabel(t *testing.T) {
+	for _, c := range []struct {
+		gloss string
+		want  bool
+	}{
+		{"(generally formal in US, Canada) Used as a greeting in the evening.", true},
+		{"(Canada, US, informal) Hello.", false},
+		{"(US) Mathematics.", false},
+		{"A greeting (formal in US).", false},
+		{"(formal", false},
+	} {
+		if got := formalLabel(c.gloss); got != c.want {
+			t.Errorf("formalLabel(%q) = %v, want %v", c.gloss, got, c.want)
+		}
+	}
+}
