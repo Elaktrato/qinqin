@@ -409,8 +409,13 @@ func tagFor(locale string) language.Tag {
 	return t
 }
 
-// PluralCategory is the CLDR cardinal category of n in locale.
+// PluralCategory is the CLDR cardinal category of n in locale. A bare "pt" counts
+// as pt-PT: the interface's pt catalogue is European Portuguese, and CLDR's bare
+// pt is Brazil's (0 is "one" there).
 func PluralCategory(locale string, n float64) string {
+	if strings.EqualFold(locale, "pt") {
+		locale = "pt-PT"
+	}
 	n = math.Abs(n)
 	s := strconv.FormatFloat(n, 'f', -1, 64)
 	intPart, frac, _ := strings.Cut(s, ".")
