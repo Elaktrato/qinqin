@@ -1,0 +1,2242 @@
+{
+	"level": {
+		"id": "a1"
+	},
+	"rows": [
+		{
+			"row": 17,
+			"label": "物主词：o meu, a minha",
+			"lesson": {
+				"id": "a1-possessives",
+				"level": "a1",
+				"title": "物主词：o meu, a minha，以及表示“他的”“她的”的 dele, dela",
+				"summary": "葡萄牙语的物主词要和被拥有的东西保持一致，而不是和拥有者一致；在葡萄牙，它前面通常要加冠词：o meu carro（我的车），a minha casa（我的房子）。“他的”“她的”用放在名词后面的 dele 和 dela，它们和拥有者一致：o carro dela（她的车）。",
+				"pattern": [
+					"o meu, a minha, os meus, as minhas（我的）；o teu, a tua, os teus, as tuas（你的，对 tu）",
+					"o seu, a sua, os seus, as suas（您的：o senhor, a senhora, você）；o nosso, a nossa, os nossos, as nossas（我们的）",
+					"o vosso, a vossa, os vossos, as vossas（你们的：vocês）；名词后：dele, dela, deles, delas（他的、她的、他们的）"
+				],
+				"body": [
+					"物主词说明东西是谁的。汉语只要加一个“的”，“我的车”“我的房子”里的“我的”一个样子；葡萄牙语的物主词却要变化，而且是跟着被拥有的东西变阴阳性和单复数，不是跟着拥有者：o meu carro（我的车），a minha casa（我的房子），os meus livros（我的书），as minhas chaves（我的钥匙）。所以不管说话的是男的 Pedro 还是女的 Rita，都说 a minha mãe（我的妈妈）和 o meu pai（我的爸爸）。o teu, a tua, os teus, as tuas（你的，用 tu 称呼对方时）和 o nosso, a nossa, os nossos, as nossas（我们的）也是这样。还有 o vosso, a vossa, os vossos, as vossas（你们的，用 vocês 称呼几个人时）：a vossa casa（你们的房子）。在葡萄牙，这是日常口语里的正常说法；你也会听到 a casa de vocês。在巴西 vosso 很少用。",
+					"在葡萄牙，物主词前面通常要加定冠词：o meu irmão，a nossa casa。名词前不加冠词，听起来一般像巴西葡语，所以要保留冠词；例外是称呼人（Meu amor!）和固定说法（Meu Deus!）。和 um、uma 一起用时，物主词通常放在名词后面：um amigo meu（我的一个朋友），uma colega minha（我的一位女同事）。冠词照常和 de、em 缩合：a casa do meu irmão（我哥哥的房子），no meu quarto（在我的房间里）。在 ser 后面说明东西归谁时，通常不加冠词：A mala é minha.（这个包是我的。）Os livros são teus?（这些书是你的吗？）这时的用法正好相当于汉语句末的“是我的”“是你的”。加了冠词，就是从几样东西里挑出一个：别人问 Qual é a tua mala?（哪个包是你的？），你回答 Esta é a minha.（这个是我的。）",
+					"o seu, a sua, os seus, as suas 也可以表示“他的”“她的”“他们的”，书面语里尤其常见（O Rui lava o seu carro 是正确的），但在葡萄牙的日常口语里，它们主要表示“您的”，用于称呼 o senhor、a senhora 或 você 的对象：A sua filha está em casa?（您的女儿在家吗？）在葡萄牙，礼貌的说话方式通常避免直接说 você 这个词，它可能显得太直接：要用 o senhor、a senhora 或对方的名字，比如 Bom dia, Dona Inês（Dona 是放在女性名字前的尊称）。口语里表示“他的、她的、他们的”，用放在名词后面的 dele, dela, deles, delas：o carro dele（他的车），a casa dela（她的房子），os filhos deles（他们的孩子）。如果拥有者就是主语，又不会有歧义，葡萄牙语常常只用冠词，这一点和汉语“我洗手”不说“我洗我的手”很像：Lavo as mãos（我洗手），O Rui lava o carro（Rui 洗车）。需要说清楚是谁的、或者要强调时，再加 dele 或 dela。对比例句 O Rui lava a bicicleta dele（Rui 洗他的自行车）说明了其中的陷阱：dele 跟拥有者一致（Rui 是男的），不跟东西一致（bicicleta 是阴性），所以 a bicicleta dela 是“她的自行车”（车属于一位女性），不是“他的”。dele 一定放在名词后面，而且在这个意思（他的、她的、他们的）里 de + ele 一定缩合成 dele。a dele bicicleta 和 a bicicleta de ele 都是错的，a seu bicicleta 也是错的：seu 和 sua 跟 meu、minha 一样，要和东西一致。"
+				],
+				"examples": [
+					{
+						"id": "a1-possessives-1",
+						"text": "O meu irmão mora em Lisboa.",
+						"translation": "我哥哥住在里斯本。",
+						"focus": "meu",
+						"distractors": [
+							"minha",
+							"meus",
+							"minhas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-2",
+						"text": "A minha casa é pequena.",
+						"translation": "我的房子很小。",
+						"focus": "minha",
+						"distractors": [
+							"meu",
+							"minhas",
+							"meus"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-3",
+						"text": "Onde estão as tuas chaves?",
+						"translation": "你的钥匙在哪儿？",
+						"focus": "tuas",
+						"distractors": [
+							"teus",
+							"tua",
+							"teu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-4",
+						"text": "A nossa professora é do Porto.",
+						"translation": "我们的（女）老师是波尔图人。",
+						"focus": "nossa",
+						"distractors": [
+							"nosso",
+							"nossas",
+							"nossos"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-5",
+						"text": "A mala azul é minha.",
+						"translation": "那个蓝色的包是我的。",
+						"focus": "minha",
+						"distractors": [
+							"meu",
+							"minhas",
+							"meus"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-6",
+						"text": "Bom dia, Dona Inês. A sua filha está em casa?",
+						"translation": "早上好，Inês 女士。您的女儿在家吗？",
+						"focus": "sua",
+						"distractors": [
+							"seu",
+							"suas",
+							"seus"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-7",
+						"text": "O Rui lava a bicicleta dele.",
+						"translation": "Rui 洗他的自行车。",
+						"focus": "a bicicleta dele",
+						"distractors": [
+							"a seu bicicleta",
+							"a dele bicicleta",
+							"a bicicleta de ele",
+							"o bicicleta dele"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 18,
+			"label": "这和那：este, esse, aquele; isto, isso, aquilo",
+			"lesson": {
+				"id": "a1-demonstratives",
+				"level": "a1",
+				"title": "这和那：este, esse, aquele; isto, isso, aquilo",
+				"summary": "葡萄牙语的“这”和“那”有三个词：este（靠近我），esse（靠近你），aquele（离我们俩都远）。它们要和名词一致；isto、isso、aquilo 则指不说出名称的东西：O que é isto?",
+				"pattern": [
+					"este, esta, estes, estas（靠近我）；esse, essa, esses, essas（靠近你）",
+					"aquele, aquela, aqueles, aquelas（远处那边）；isto, isso, aquilo（这个东西、那个东西）",
+					"de + este = deste, de + aquele = daquele, em + este = neste, em + aquele = naquele, em + isso = nisso"
+				],
+				"body": [
+					"汉语只分“这”和“那”，葡萄牙语按距离分成三个。este 指靠近我（说话人）的：este livro（这本书）。esse 指靠近你（听话人）的：esse livro（那本书，你身边那本）。aquele 指离我们俩都远的：aquele livro（远处那本书）。这三个词对应 aqui（这里）、aí（你那儿）和 ali（那边）：este livro aqui，esse livro aí，aquele livro ali。每个词都要和名词一致：esta casa，estes livros，essas chaves，aquelas raparigas（rapariga 是葡萄牙表示“女孩”的日常用词；在巴西这个词可能带侮辱意味，巴西人说 menina 或 moça）。这些词直接放在名词前，不加冠词：este livro，不说 o este livro。名词很清楚时，也可以不带名词单独用：Este é o meu, e aquele é do Rui.（这个是我的，那个是 Rui 的。）esse 和 isso 还可以指刚刚说过的事：Isso é verdade.（那倒是真的。）在巴西，即使东西就在说话人身边，也常用 esse、isso 代替 este、isto；在葡萄牙，靠近说话人的要用 este、isto，靠近听话人的才用 esse、isso：O que é isso que tens na mão?（你手里那是什么？）",
+					"isto、isso 和 aquilo 指不说出名称的东西，往往是因为不知道它是什么：O que é isto?（这是什么？）它们也分同样的三种距离（isto 在这里，isso 在你那儿，aquilo 在远处），但词尾永远不变，也永远不放在名词前：isto livro 是错的，要说 este livro。isso 在口语里随处可见：Isso é ótimo!（那太好了！）单说 Isso! 就是“对！就是这样！”",
+					"de 和 em 跟这些词缩合，和跟冠词缩合一样：de + este = deste，de + aquele = daquele，de + isso = disso；em + este = neste，em + essa = nessa，em + aquele = naquele，em + isso = nisso。所以要说 Moramos naquele prédio（我们住在那栋楼里）、neste momento（此刻、目前）和 Gosto disso（我喜欢那个），不说 em aquele、em este 或 de isso。a + aquele 也缩合：àquele, àquela, àquilo；但 a + este 和 a + esse 分开写：a este, a esse。",
+					"汉语只有“这”和“那”，所以中国学习者容易把近处的东西都说成 isto，其余都说成 aquilo。要想一想听话人：在对方手里或身边的东西，用 esse 或 isso。对比例句 O que é isso que tens na mão?（你手里那是什么？）中，东西靠近对方，所以用 isso 才对。用 isto 就表示东西在说话人身边，用 aquilo 则表示离你们俩都远。esses 也不行：它是复数，而且和 esse 一样要跟名词连用，或者代替双方刚提到的名词（esses livros；Quero esses，我要那些），所以 O que é esses? 根本不能说。O que é 后面问的是还叫不出名字的东西，所以要用词形不变的 isso。"
+				],
+				"examples": [
+					{
+						"id": "a1-demonstratives-1",
+						"text": "Esta casa é muito bonita.",
+						"translation": "这栋房子很漂亮。",
+						"focus": "Esta",
+						"distractors": [
+							"Este",
+							"Estas",
+							"Isto"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-demonstratives-2",
+						"text": "Estes livros são do Pedro.",
+						"translation": "这些书是 Pedro 的。",
+						"focus": "Estes",
+						"distractors": [
+							"Este",
+							"Estas",
+							"Isto"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-demonstratives-8",
+						"text": "Essa mala é tua?",
+						"translation": "那个包（你身边那个）是你的吗？",
+						"focus": "Essa",
+						"distractors": [
+							"Esse",
+							"Essas",
+							"Isso"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-demonstratives-3",
+						"text": "Aquela rapariga é a irmã da Sofia.",
+						"translation": "那边那个女孩是 Sofia 的姐姐。",
+						"focus": "Aquela",
+						"distractors": [
+							"Aquele",
+							"Aquelas",
+							"Aquilo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-demonstratives-4",
+						"text": "O que é isto?",
+						"translation": "这是什么？",
+						"focus": "isto",
+						"distractors": [
+							"estes",
+							"estas"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-demonstratives-5",
+						"text": "Moramos naquele prédio amarelo.",
+						"translation": "我们住在那栋黄色的楼里。",
+						"focus": "naquele",
+						"distractors": [
+							"em aquele",
+							"naquela",
+							"daquele"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-demonstratives-6",
+						"text": "Neste momento, a Ana está em Braga.",
+						"translation": "此刻 Ana 在布拉加。",
+						"focus": "Neste",
+						"distractors": [
+							"Nesta",
+							"Em este",
+							"Deste"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-demonstratives-7",
+						"text": "O que é isso que tens na mão?",
+						"translation": "你手里那是什么？",
+						"focus": "isso",
+						"distractors": [
+							"isto",
+							"aquilo",
+							"esses"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"este",
+					"esse",
+					"aquele",
+					"isto",
+					"isso",
+					"aquilo"
+				]
+			}
+		},
+		{
+			"row": 19,
+			"label": "Ter：拥有、年龄、ter de",
+			"lesson": {
+				"id": "a1-ter",
+				"level": "a1",
+				"title": "Ter：拥有东西、年龄和 ter de",
+				"summary": "Ter（有）是不规则动词：tenho, tens, tem, temos, têm。它用来说拥有的东西、年龄（Tenho trinta anos）、饿、渴、冷（ter fome），还可以加 de + 不定式，表示必须做的事。",
+				"pattern": [
+					"eu tenho, tu tens, ele / ela / você tem, nós temos, eles / elas / vocês têm",
+					"Tenho vinte anos. Tenho fome, sede, frio, calor, sono.",
+					"ter de + 不定式：Tenho de trabalhar.（我得工作。）"
+				],
+				"body": [
+					"Ter（有）在 presente（现在时）里不规则：eu tenho，tu tens，ele、ela 或 você tem，nós temos，eles、elas 或 vocês têm。要仔细区分 tem 和 têm：têm 上的扬抑符（^）表示复数，在讲究的里斯本口音里也听得出区别，因为鼻音出现两次：tem /ˈtɐ̃j̃/，têm /ˈtɐ̃j̃ɐ̃j̃/。说得快时 têm 往往和 tem 听起来一样，所以要靠主语来判断。和汉语的“有”一样，ter 用来说拥有的东西以及家人朋友：Tenho um carro.（我有一辆车。）Tens irmãos?（你有兄弟姐妹吗？）",
+					"汉语说“我三十岁”，不用动词；葡萄牙语却说年龄是你“有”的东西：Tenho trinta anos（我三十岁），问句是 Quantos anos tens?（你多大了？）所以不要漏掉动词，也不要用 ser 或 estar。身体的感觉也一样：ter fome（饿），ter sede（渴），ter frio（冷），ter calor（热），ter sono（困）。汉语里“饿、渴、冷”是形容词，葡萄牙语里 fome、sede 等却是名词，前面要加 ter。fome 和 sede 是阴性，所以“很饿”是 muita fome；frio、calor 和 sono 是阳性：muito frio。你也会听到 estar com：Estou com fome，Estou com frio，这也是对的。但天气不是你“有”的：Está frio 或 Faz frio（天冷）；Tem frio 的意思是“他或她觉得冷”（对 o senhor、a senhora 或 você 说时就是“您觉得冷”）。特别要注意：汉语的“有”也表示“存在”（“这附近有一家咖啡馆”），但葡萄牙的葡语表示“有、存在”用 haver，不用 ter：Há um café aqui perto（这附近有一家咖啡馆）。这个意思上说 Tem um café aqui perto 是巴西说法。",
+					"Ter de + 不定式表示“必须、得”：Tenho de sair.（我得走了。）Hoje temos de trabalhar.（今天我们得工作。）在葡萄牙的口语里，ter de 和 ter que 都经常听到；ter de 是语法书推荐的形式，写作和考试时用它最稳妥。ter que 也是巴西的常用形式。",
+					"两个对比例句说明了其中的陷阱。A minha filha tem dez anos（我女儿十岁）：年龄用 ter，所以 é dez anos 和 está dez anos 都是错的。As crianças têm fome（孩子们饿了）：饿是你“有”的东西，不是你“是”的状态，所以 são fome 和 estão fome 都是错的（estão com fome 是对的）；而且复数主语要用带扬抑符的 têm，不能用 tem。"
+				],
+				"examples": [
+					{
+						"id": "a1-ter-1",
+						"text": "Eu tenho um irmão e uma irmã.",
+						"translation": "我有一个哥哥和一个姐姐。",
+						"focus": "tenho",
+						"distractors": [
+							"tem",
+							"tens",
+							"têm"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ter-2",
+						"text": "O Pedro tem um carro novo.",
+						"translation": "Pedro 有一辆新车。",
+						"focus": "tem",
+						"distractors": [
+							"têm",
+							"tens",
+							"tenho"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ter-3",
+						"text": "Nós temos uma casa no Algarve.",
+						"translation": "我们在阿尔加维有一栋房子。",
+						"focus": "temos",
+						"distractors": [
+							"têm",
+							"tenho",
+							"tem"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ter-4",
+						"text": "A minha filha tem dez anos.",
+						"translation": "我女儿十岁。",
+						"focus": "tem",
+						"distractors": [
+							"é",
+							"está",
+							"têm"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ter-5",
+						"text": "As crianças têm fome.",
+						"reading": "/ɐʃ kɾiˈɐ̃sɐʃ ˈtɐ̃j̃ɐ̃j̃ ˈfɔmɨ/",
+						"translation": "孩子们饿了。",
+						"focus": "têm",
+						"distractors": [
+							"tem",
+							"estão",
+							"são"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ter-6",
+						"text": "Hoje tenho de trabalhar até tarde.",
+						"translation": "今天我得工作到很晚。",
+						"focus": "tenho de",
+						"distractors": [
+							"tenho a",
+							"tenho",
+							"estou de"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ter-7",
+						"text": "Quantos anos tens?",
+						"translation": "你多大了？",
+						"focus": "tens",
+						"distractors": [
+							"és",
+							"estás"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"ter"
+				]
+			}
+		},
+		{
+			"row": 20,
+			"label": "Ir：去某地",
+			"lesson": {
+				"id": "a1-ir",
+				"level": "a1",
+				"title": "Ir：去某地（vou, vais, vai, vamos, vão）",
+				"summary": "Ir（去）是不规则动词：vou, vais, vai, vamos, vão。去办事或短暂拜访用 ir a，去某地待下来或回家用 ir para；交通方式用 a pé、de carro、de comboio 等表示。",
+				"pattern": [
+					"eu vou, tu vais, ele / ela / você vai, nós vamos, eles / elas / vocês vão",
+					"ir a (ao, à, aos, às) + 地点：短暂拜访或办事；ir para + 地点：去待下来，或前往那里",
+					"a pé, de carro, de autocarro, de comboio, de metro, de avião"
+				],
+				"body": [
+					"Ir（去）在 presente（现在时）里非常不规则：eu vou，tu vais，ele、ela 或 você vai，nós vamos，eles、elas 或 vocês vão。vão 以鼻音 /ɐ̃w̃/ 结尾，和 pão 一样。主语通常省略：Vou ao Porto.（我去波尔图。）单说 vamos 就是“走吧、我们走”：Vamos! 或 Vamos embora!（走吧！我们走吧！）ir 的现在时也常常表示不久的将来，这和汉语“明天我去法鲁”用法相近：Amanhã vou a Faro.（明天我去法鲁。）",
+					"汉语说“去超市”“去海边”，“去”后面直接跟地点；葡萄牙语的 ir 后面却一定要有介词，而且有两种说法。ir a 用于短暂拜访或办事，去了、办完事就回来：Vou ao supermercado，Vamos à praia，Vou a Sintra。别忘了 a 要和冠词缩合：ao, à, aos, às。ir para 用于去某地待下来或待一段时间，比如回家、上班、上学：Vou para casa（我回家），O Miguel vai para o trabalho，Os meus pais vão para o Algarve no verão（我父母夏天去阿尔加维）。日常口语里，几乎任何行程的目的地也都可以用 para。ir 后面的 casa（家）不加冠词：Vou para casa 是回家待着，Vou a casa（a + casa，不加冠词）是回家一趟马上再出来：Vou a casa buscar o casaco（我回家拿一下外套）。大多数城镇名不加冠词（a Lisboa, a Faro, a Sintra），但有些地名要加，比如 o Porto 和 o Algarve，所以要说 ao Porto 和 para o Algarve。",
+					"交通方式用 de + 交通工具，不加冠词，相当于汉语的“坐……”“开车”：de carro（开车），de autocarro（坐公交车），de comboio（坐火车），de metro，de avião，de bicicleta。“步行”是 a pé；de pé 的意思是“站着”（Vou de pé no autocarro：我在公交车上一路站着），ao pé de 的意思是“在……旁边”（ao pé da escola：在学校旁边）。autocarro 和 comboio 是葡萄牙的用词；ônibus 和 trem 是巴西用词。",
+					"两个对比例句说明了容易出错的地方。Amanhã vou ao médico（明天我去看医生）是去一趟再回来，所以用 ao（a + o）。在葡萄牙，ir 后面不用 em 表示去处（vou no médico 是巴西口语），所以 no médico 和 em o 都是错的；à 也不能和阳性名词连用。Depois do trabalho, vou para casa（下班后我回家）是回家待着，所以用 para casa，不加冠词：à casa、na casa 和 em casa 在这里都是错的。如果说的是别人家，可以说 Vou a casa da Rita（在葡萄牙非常常用），也可以说 Vou à casa da Rita。"
+				],
+				"examples": [
+					{
+						"id": "a1-ir-1",
+						"text": "Nós vamos a Sintra de comboio.",
+						"translation": "我们坐火车去辛特拉。",
+						"focus": "vamos",
+						"distractors": [
+							"vão",
+							"vai",
+							"vou"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-2",
+						"text": "Tu vais à praia hoje?",
+						"translation": "你今天去海边吗？",
+						"focus": "vais",
+						"distractors": [
+							"vai",
+							"vou",
+							"vão"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-3",
+						"text": "Os meus pais vão para o Algarve no verão.",
+						"translation": "我父母夏天去阿尔加维。",
+						"focus": "vão",
+						"distractors": [
+							"vai",
+							"vamos",
+							"vais"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-4",
+						"text": "O Miguel vai para o trabalho de autocarro.",
+						"translation": "Miguel 坐公交车去上班。",
+						"focus": "de autocarro",
+						"distractors": [
+							"a autocarro",
+							"com autocarro",
+							"do autocarro"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-5",
+						"text": "A Rita vai a pé para a escola.",
+						"translation": "Rita 走路去上学。",
+						"focus": "a pé",
+						"distractors": [
+							"ao pé",
+							"à pé",
+							"com pé"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-6",
+						"text": "Amanhã vou ao médico.",
+						"translation": "明天我去看医生。",
+						"focus": "ao",
+						"distractors": [
+							"à",
+							"no",
+							"em o"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-7",
+						"text": "Depois do trabalho, vou para casa.",
+						"translation": "下班后我回家。",
+						"focus": "para casa",
+						"distractors": [
+							"à casa",
+							"na casa",
+							"em casa"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"ir"
+				]
+			}
+		},
+		{
+			"row": 21,
+			"label": "不规则现在时：fazer, dizer, trazer, ver, vir",
+			"lesson": {
+				"id": "a1-irregular-1",
+				"level": "a1",
+				"title": "Faço, digo, trago, vejo, venho：fazer, dizer, trazer, ver, vir 的不规则现在时",
+				"summary": "Fazer（做、制作）、dizer（说）、trazer（带来）、ver（看见）和 vir（来）都是日常动词，presente（现在时）不规则。要把 eu 的形式（faço, digo, trago, vejo, venho）和 ele 的形式（faz, diz, traz, vê, vem）背下来。",
+				"pattern": [
+					"fazer：faço, fazes, faz, fazemos, fazem（dizer：digo, diz；trazer：trago, traz）",
+					"ver：vejo, vês, vê, vemos, veem",
+					"vir：venho, vens, vem, vimos, vêm"
+				],
+				"body": [
+					"在 presente（现在时）里，fazer（做、制作）、dizer（说、告诉）和 trazer（带来）的变化规律相同。eu 的形式不规则：faço, digo, trago。ele 和 ela 的形式去掉词尾的 -e：faz, diz, traz。在短语末尾和清辅音（p, t, c, qu, f, s, ch）前，z 读 /ʃ/，所以 faz 读 /ˈfaʃ/，Faz frio 读 /ˈfaʃ ˈfɾiu/；在浊辅音（b, d, g, v, j, z, m, n, l, r）前读 /ʒ/：faz bem /ˈfaʒ ˈbɐ̃j̃/；在元音前读 /z/：faz anos（他或她过生日）。词尾的 s 也是同样的规律：os pais vêm 读 /uʃ ˈpajʒ ˈvɐ̃j̃ɐ̃j̃/。其余形式都是规则的 -er 变位：fazes, fazemos, fazem；dizes, dizemos, dizem；trazes, trazemos, trazem。所以只要记住 eu 和 ele 的形式（faço/faz, digo/diz, trago/traz），这三个动词的现在时就全会了。fazer 随处可见：Faço o jantar（我做晚饭），Faz frio（天冷），O que fazes?（你是做什么的？问职业；“你在做什么？”要说 O que estás a fazer?）。",
+					"Ver（看见）和 vir（来）是短小的动词，各有自己的形式：vejo, vês, vê, vemos, veem 和 venho, vens, vem, vimos, vêm。两个动词都要背熟；vejo、venho 和 vimos（“我们来”，不是 vemos）是学习者最容易出错的形式。注意重音符号：vês 和 vê 带扬抑符，而 veem（他们看见）自 1990 年拼写协议以后不再带符号。vir 表示朝说话人所在的地方来：A Ana vem hoje（Ana 今天来）。朝听话人那边去时，葡萄牙语用 ir，不用 vir。这一点中国学习者要特别注意：汉语里有人叫你，你会说“来了！我马上来！”，葡萄牙语却要说 Já vou!，不能说 venho。说从哪里来或怎么来，常用 de：Venho de Lisboa（我从里斯本来），Vem de autocarro（他或她坐公交车来）。说自己是哪里人，用 ser：Sou de Lisboa（我是里斯本人）。",
+					"有两组形式容易让学习者出错。vem（他或她来）和 vêm（他们来）写起来只差一个符号，但读音不同：vem 是一个音节 /ˈvɐ̃j̃/，vêm 的鼻音重复一次 /ˈvɐ̃j̃ɐ̃j̃/，和 tem、têm 一样。也不要把 vêm（他们来，/ˈvɐ̃j̃ɐ̃j̃/）和 veem（他们看见，/ˈveɐ̃j̃/）搞混。第二组是 vemos（我们看见）和 vimos（我们来）。vimos 看起来像 ver 的形式，以后你还会学到它也表示“我们看见了”，但在现在时里它属于 vir：Nós vimos sempre de comboio 的意思是“我们总是坐火车来”。"
+				],
+				"examples": [
+					{
+						"id": "a1-irregular-1-1",
+						"text": "Eu faço o jantar todos os dias.",
+						"translation": "我每天做晚饭。",
+						"focus": "faço",
+						"distractors": [
+							"fazo",
+							"faz",
+							"fazes"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-1-2",
+						"text": "O Rui diz sempre a verdade.",
+						"translation": "Rui 总是说实话。",
+						"focus": "diz",
+						"distractors": [
+							"digo",
+							"dizes",
+							"dizem"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-1-3",
+						"text": "Eu trago sempre o almoço de casa.",
+						"translation": "我总是从家里带午饭。",
+						"focus": "trago",
+						"distractors": [
+							"trazo",
+							"traz",
+							"trazes"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-1-4",
+						"text": "Os meus avós veem televisão à noite.",
+						"translation": "我的爷爷奶奶晚上看电视。",
+						"focus": "veem",
+						"distractors": [
+							"vêm",
+							"vê",
+							"vejo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-1-5",
+						"text": "O João vem de comboio e os pais vêm de carro.",
+						"reading": "/u ʒuˈɐ̃w̃ ˈvɐ̃j̃ dɨ kõˈbɔju i uʃ ˈpajʒ ˈvɐ̃j̃ɐ̃j̃ dɨ ˈkaʁu/",
+						"translation": "João 坐火车来，他父母开车来。",
+						"focus": "vêm",
+						"distractors": [
+							"vem",
+							"vens",
+							"venho"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-1-6",
+						"text": "Nós vimos sempre de comboio.",
+						"translation": "我们总是坐火车来。",
+						"focus": "vimos",
+						"distractors": [
+							"vemos",
+							"vêm",
+							"venho"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"fazer",
+					"dizer",
+					"trazer",
+					"ver",
+					"vir"
+				]
+			}
+		},
+		{
+			"row": 22,
+			"label": "不规则现在时：poder, querer, saber, dar, pôr",
+			"lesson": {
+				"id": "a1-irregular-2",
+				"level": "a1",
+				"title": "Posso, quero, sei, dou, ponho：poder, querer, saber, dar, pôr 的不规则现在时",
+				"summary": "Poder（能、可以）、querer（想要）、saber（知道、会）、dar（给）和 pôr（放）的现在时不规则，而且天天用得到：posso, sei, dou, ponho 和 quer（他或她想要）。pôr 保留扬抑符，以便和 por 区分。",
+				"pattern": [
+					"posso, podes, pode, podemos, podem；quero, queres, quer, queremos, querem",
+					"sei, sabes, sabe, sabemos, sabem；dou, dás, dá, damos, dão",
+					"ponho, pões, põe, pomos, põem（pôr“放”保留扬抑符）"
+				],
+				"body": [
+					"在 presente（现在时）里，poder（能、可以）和 querer（想要）各自只有一个形式不规则。poder 的 eu 形式是 posso，其余是 podes, pode, podemos, podem；posso、podes、pode 和 podem 里重读的 o 是开口音 /ɔ/（posso 读 /ˈpɔsu/），但在 podemos 里它不重读，读成 /u/：/puˈdemuʃ/。querer 是 quero, queres, quer, queremos, querem：ele 的形式就是 quer，词尾没有 -e。saber（知道某事、会做某事）只有 eu 的形式不规则：sei，其余都规则：sabes, sabe, sabemos, sabem。这里葡萄牙语和汉语的区分很像：学来的本领，汉语说“会”，葡萄牙语用 saber：Sei nadar（我会游泳）；汉语的“能、可以”对应 poder：Posso nadar 表示你被允许游泳，或者此刻有条件游。认识一个人或熟悉一个地方要用 conhecer：Conheço a Inês（我认识 Inês）。Não sei（我不知道）是你要学的最有用的说法之一。对 o senhor 和 a senhora 说话时，poder 能组成你最常用的礼貌请求：Pode repetir, por favor?（请您再说一遍好吗？）",
+					"Dar（给）很短，变位和 estar 一样：dou, dás, dá, damos, dão。pôr（放）有自己的形式：ponho, pões, põe, pomos, põem。pões 和 põe 带鼻音 /õj̃/（/ˈpõj̃ʃ/, /ˈpõj̃/），põem 有两个鼻音音节，/ˈpõj̃ɐ̃j̃/。“摆餐具、摆桌子”也用 pôr：pôr a mesa。",
+					"1990 年拼写协议之后，pôr 仍然保留扬抑符，为的是和 por（被、经过、为了）区分开。两者的读音也不同：pôr 读 /ˈpoɾ/，o 是闭口音；por 读 /puɾ/，元音近似 u。在 Podes pôr a mala aqui?（你能把包放在这儿吗？）里需要的是动词，所以要写符号。本课的形式中只有不定式 pôr 带扬抑符：ponho 和 pomos 不带任何符号，pões、põe 和 põem 带的是鼻音符号（~），不是扬抑符。（以后你会学到 pôs“他或她放了”，它也保留扬抑符。）"
+				],
+				"examples": [
+					{
+						"id": "a1-irregular-2-1",
+						"text": "O senhor pode repetir, por favor?",
+						"translation": "请您再说一遍好吗？",
+						"focus": "pode",
+						"distractors": [
+							"posso",
+							"podes",
+							"podem"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-2-2",
+						"text": "Eu não sei a morada da Inês.",
+						"translation": "我不知道 Inês 的地址。",
+						"focus": "sei",
+						"distractors": [
+							"sabo",
+							"sabe",
+							"sabes"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-2-3",
+						"text": "A Beatriz quer um sumo de laranja.",
+						"translation": "Beatriz 想要一杯橙汁。",
+						"focus": "quer",
+						"distractors": [
+							"quero",
+							"queres",
+							"querem"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-2-4",
+						"text": "Eu dou o livro à Sofia.",
+						"translation": "我把书给 Sofia。",
+						"focus": "dou",
+						"distractors": [
+							"do",
+							"dá",
+							"dás"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-2-5",
+						"text": "Eu ponho o leite no frigorífico.",
+						"translation": "我把牛奶放进冰箱。",
+						"focus": "ponho",
+						"distractors": [
+							"pono",
+							"põe",
+							"pões"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-2-6",
+						"text": "Podes pôr a mala aqui?",
+						"reading": "/ˈpɔdɨʃ ˈpoɾ ɐ ˈmalɐ ɐˈki/",
+						"translation": "你能把包放在这儿吗？",
+						"focus": "pôr",
+						"distractors": [
+							"por",
+							"pões",
+							"põe"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"poder",
+					"querer",
+					"saber",
+					"dar",
+					"pôr"
+				]
+			}
+		},
+		{
+			"row": 23,
+			"label": "Estar a + 不定式：正在发生的事",
+			"lesson": {
+				"id": "a1-estar-a",
+				"level": "a1",
+				"title": "Estar a + 不定式：正在发生的事",
+				"summary": "要说此刻正在发生的事，欧洲葡萄牙语用 estar a + 不定式：Estou a trabalhar，Estamos a jantar。querer、saber 这类表示状态的动词仍用一般现在时。",
+				"pattern": [
+					"estou, estás, está, estamos, estão + a + 不定式",
+					"Estou a trabalhar. A Rita está a ler. Os miúdos estão a brincar."
+				],
+				"body": [
+					"要说此刻正在发生的事，欧洲葡萄牙语用 estar（estou, estás, está, estamos, estão），后面加 a，再加不定式：Estou a trabalhar（我在工作），Estamos a jantar（我们在吃晚饭）。这和汉语用“在”“正在”表示进行很像，只是葡萄牙语里只有 estar 随人称变化，a 和不定式保持不变：o Rui está a dormir，os miúdos estão a brincar。小小的 a 不重读，读 /ɐ/，人们说得快时很容易听漏，但它一定不能省。",
+					"estar a 用于此刻正在进行的动作，或这段时间正在做的事：Estou a aprender português（我在学葡萄牙语）。问和答一个动作时都用 estar a：O que estás a fazer? Estou a ler o jornal.（你在做什么？我在看报纸。）并不是每个动词都需要它。ir 表示“此刻正要去”时，用一般 presente（现在时）就很自然：Onde vais? Vou ao supermercado.（你去哪儿？我去超市。）querer、saber、conhecer 这类表示状态的动词，以及表示“拥有”的 ter，通常也只用一般现在时：Quero um café（我想要一杯咖啡），Não sei（我不知道），Tenho um carro（我有一辆车）。汉语也不说“我在知道”“我在有车”，这一点可以照搬。gostar 说一般的喜好时也用一般现在时：Gosto de café（我喜欢咖啡）；但说此刻正在享受某件事，就说 estar a gostar：Estás a gostar do filme?（这部电影你看得开心吗？）在巴西，人们说 estou trabalhando，用的是 -ndo 形式（副动词）。在阿连特茹和阿尔加维的部分地区你也会听到这种说法，但在里斯本和标准欧洲葡萄牙语里，用的是 estar a + 不定式。",
+					"葡萄牙语通常不用 estar a 来说计划，就像汉语不会用“我明天在跟 Ana 吃晚饭”来说安排一样。说计划要用一般 presente，Amanhã eu janto com a Ana，或者用下一课的 ir + 不定式。estar a 留给此刻或这段时间正在发生的事，或者某个时间点上将会正在进行的活动：Amanhã não posso, estou a trabalhar（明天我不行，我要上班）。还要记住，动词永远是 estar，绝不是 ser：A Rita está a ler，不说 é a ler。"
+				],
+				"examples": [
+					{
+						"id": "a1-estar-a-1",
+						"text": "Estou a trabalhar agora.",
+						"translation": "我现在正在工作。",
+						"focus": "a trabalhar",
+						"distractors": [
+							"trabalhar",
+							"a trabalho",
+							"de trabalhar"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-estar-a-2",
+						"text": "Nós estamos a jantar em casa.",
+						"translation": "我们正在家里吃晚饭。",
+						"focus": "estamos",
+						"distractors": [
+							"somos",
+							"estão",
+							"estou"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-estar-a-3",
+						"text": "A Rita está a ler um livro.",
+						"translation": "Rita 正在看一本书。",
+						"focus": "está",
+						"distractors": [
+							"é",
+							"estou",
+							"estás"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-estar-a-4",
+						"text": "O que estás a fazer?",
+						"translation": "你在做什么？",
+						"focus": "a fazer",
+						"distractors": [
+							"fazer",
+							"a fazes",
+							"de fazer"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-estar-a-5",
+						"text": "Os miúdos estão a brincar no jardim.",
+						"translation": "孩子们正在花园里玩。",
+						"focus": "estão",
+						"distractors": [
+							"está",
+							"são",
+							"estamos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-estar-a-6",
+						"text": "Amanhã eu janto com a Ana.",
+						"translation": "我明天跟 Ana 一起吃晚饭。",
+						"focus": "janto",
+						"distractors": [
+							"jantar",
+							"a jantar",
+							"jantas"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 24,
+			"label": "Ir + 不定式：不久的将来",
+			"lesson": {
+				"id": "a1-ir-infinitive",
+				"level": "a1",
+				"title": "Ir + 不定式：vou jantar，不久的将来",
+				"summary": "ir 的现在时加不定式，是日常说将来的方式：Vou jantar，Vamos sair。如果只是去某个地方，直接用 ir：Vou ao cinema amanhã。",
+				"pattern": [
+					"vou, vais, vai, vamos, vão + 不定式",
+					"Vou jantar. Vamos sair. A Sofia vai estudar.",
+					"去某地：Vou ao cinema amanhã（不说 vou ir ao cinema）"
+				],
+				"body": [
+					"口语葡萄牙语说将来，最常用的方式是 ir 的 presente（现在时）vou, vais, vai, vamos, vão，后面加不定式，相当于汉语的“要……”“打算……”：Vou jantar（我要去吃晚饭了），Vamos sair（我们要出去）。只有 ir 变化，不定式保持原形。表示将来时，两者之间不加介词：vou jantar，不说 vou a jantar。（Vou a conduzir“我正在开车”是另一种结构，以后会学到。）这种说法用于计划和打算，不论近期还是更远的将来，也用于马上就要发生的事：A Sofia vai estudar em Coimbra（Sofia 要去科英布拉读书）。",
+					"对于确定的安排或时刻表，一般 presente 也很常用，通常带一个时间词，这和汉语“火车明天八点开”的说法相似：O comboio para Faro sai amanhã às oito（去法鲁的火车明天八点开），Amanhã trabalho（我明天上班）。vamos + 不定式也可以用来提议一起做某事：Vamos sair hoje à noite?（我们今晚出去好吗？）",
+					"如果是要去某个地方，不要说 vou ir ao cinema。汉语说“我要去电影院”，“要”和“去”两个词都有，但葡萄牙语里 ir 本身就够了，加上时间词就表示将来：Amanhã vou ao cinema（我明天去看电影）。vou ir 在巴西能听到，但在葡萄牙听起来是错的。还要记住 ir 后面的地点用 a，并和冠词缩合：ao cinema，à praia。大多数城镇名没有冠词，所以只用 a：Vou a Lisboa；少数地名有冠词：Vou ao Porto。在巴西人们常说 vou no cinema，但在葡萄牙要用 ao。回家或去某地待下来，用 para：Vou para casa（我回家）。Vou a casa 表示回家一趟再出来：Vou a casa buscar o casaco（我回家拿一下外套）。"
+				],
+				"examples": [
+					{
+						"id": "a1-ir-infinitive-1",
+						"text": "Eu vou jantar com a Inês.",
+						"translation": "我要和 Inês 一起吃晚饭。",
+						"focus": "vou",
+						"distractors": [
+							"vai",
+							"vais",
+							"vamos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-infinitive-2",
+						"text": "Vamos sair hoje à noite?",
+						"translation": "我们今晚出去好吗？",
+						"focus": "sair",
+						"distractors": [
+							"saímos",
+							"saem",
+							"de sair"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-infinitive-3",
+						"text": "A Sofia vai estudar em Coimbra.",
+						"translation": "Sofia 要去科英布拉读书。",
+						"focus": "vai",
+						"distractors": [
+							"vou",
+							"vão",
+							"vais"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-infinitive-4",
+						"text": "Os meus pais vão visitar o Porto.",
+						"translation": "我父母要去参观波尔图。",
+						"focus": "vão",
+						"distractors": [
+							"vai",
+							"vamos",
+							"vou"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-infinitive-5",
+						"text": "Amanhã vou ao cinema.",
+						"translation": "我明天去看电影。",
+						"focus": "ao cinema",
+						"distractors": [
+							"o cinema",
+							"no cinema",
+							"à cinema"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-infinitive-6",
+						"text": "O comboio para Faro sai amanhã às oito.",
+						"translation": "去法鲁的火车明天八点开。",
+						"focus": "sai",
+						"distractors": [
+							"sais",
+							"saio",
+							"saem"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-infinitive-7",
+						"text": "A Inês vai ao cinema com o Rui.",
+						"translation": "Inês 要和 Rui 一起去看电影。",
+						"focus": "ao",
+						"distractors": [
+							"no",
+							"o",
+							"à"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 25,
+			"label": "Gostar de：说自己喜欢什么",
+			"lesson": {
+				"id": "a1-gostar-de",
+				"level": "a1",
+				"title": "Gostar de：说自己喜欢什么（gosto do, gosto de ler）",
+				"summary": "说喜欢什么用 gostar de：de 和冠词缩合（gosto do Porto, gosto da Rita），泛指的东西不加冠词（gosto de café），动词前用不定式（gosto de ler）。adorar、detestar 和 preferir 后面不加 de。",
+				"pattern": [
+					"gostar de + 名词：Gosto do Porto. Gostas da Rita? Gosto de café（泛指咖啡）。",
+					"gostar de + 不定式：Gosto de ler. Não gosto nada de cozinhar.",
+					"adorar, detestar, preferir + 不加 de：Adoro música. Prefiro o comboio."
+				],
+				"body": [
+					"Gostar（喜欢）是规则的 -ar 动词：gosto, gostas, gosta, gostamos, gostam。汉语的“喜欢”后面直接跟宾语，葡萄牙语却不行：喜欢的东西一定放在 de 后面，绝不直接跟在动词后。名词带冠词时，de 要和冠词缩合：de + o = do，de + a = da，de + os = dos，de + as = das。所以要说 Gosto do Porto，Gostas da Rita? 和 Gostamos das praias do Algarve。gostar de 后面泛指的食物、饮料、音乐、运动等通常不加冠词，所以 de 保持不变：Gosto de café（我喜欢咖啡），Gostas de chocolate?，Não gosto de futebol。加了冠词，就是指某个具体的东西：Gosto do café daqui（我喜欢这里的咖啡）。Lisboa 没有冠词，所以就是 Gosto de Lisboa。每个地名要连同它的冠词（如果有的话）一起记：o Porto、o Algarve 和 o Brasil 有冠词，Lisboa 和 Portugal 没有（Gosto de Portugal）。在葡萄牙，人名通常也带冠词（a Rita, o Pedro），所以要说 Gosto da Rita，不说 Gosto de Rita。说喜欢做某事，就在 de 后面加不定式：Gosto de ler，A Sofia gosta de cozinhar。",
+					"要加强语气就加 muito：Gosto muito de café（我很喜欢咖啡）。要说一点也不喜欢，用 não ... nada：Não gosto nada de futebol。别人问 Gostas de...? 时，自然的简短回答是重复动词，而不是只说 sim，这和汉语回答“喜欢吗？”时说“喜欢”而不说“是”完全一样：Gostas de chocolate? Gosto. 或 Sim, gosto.（喜欢。）否定回答：Não gosto.（不喜欢。）对 o senhor 或 a senhora 说话时，问句是 Gosta de...?，回答也一样：Gosto。",
+					"并不是所有表示喜好的动词都这样用。adorar（非常喜欢）、detestar（讨厌）和 preferir（更喜欢；eu prefiro, tu preferes）直接带宾语，不加 de：A Inês adora música，Detesto acordar cedo，Prefiro o comboio ao autocarro。这几个动词即使说泛指的东西，也常常加冠词，比如 Prefiro o comboio ao autocarro 或 Detesto o frio；adorar 后面说 Adoro música 和 Adoro a música 都可以。用 preferir 比较两样东西时，第二样放在 a 后面，a 和冠词缩合：a + o = ao，a + a = à，比如上面的 ao autocarro，或 Prefiro a praia à montanha。中国学习者常常照着汉语“喜欢波尔图”漏掉 gostar 后面的 de（Gosto o Porto 是错的），学会以后又在 adorar 或 preferir 后面多加一个 de（adora de música 是错的）。只要记住：这四个动词里，只有 gostar 带 de。"
+				],
+				"examples": [
+					{
+						"id": "a1-gostar-de-1",
+						"text": "Gosto muito do Porto.",
+						"translation": "我很喜欢波尔图。",
+						"focus": "do",
+						"distractors": [
+							"de",
+							"da",
+							"o"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gostar-de-2",
+						"text": "Gostas da Rita?",
+						"translation": "你喜欢 Rita 吗？",
+						"focus": "da",
+						"distractors": [
+							"do",
+							"a",
+							"de a"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gostar-de-3",
+						"text": "O Pedro gosta de ler à noite.",
+						"translation": "Pedro 喜欢晚上看书。",
+						"focus": "de",
+						"distractors": [
+							"do",
+							"da",
+							"a"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gostar-de-4",
+						"text": "Gostas de café? Gosto.",
+						"translation": "你喜欢咖啡吗？喜欢。",
+						"focus": "Gosto",
+						"distractors": [
+							"Gostas",
+							"Gosta",
+							"Gosto de"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gostar-de-5",
+						"text": "Não gosto nada de acordar cedo.",
+						"translation": "我一点也不喜欢早起。",
+						"focus": "nada de",
+						"distractors": [
+							"nada",
+							"de nada",
+							"nada da"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gostar-de-6",
+						"text": "A Inês adora música.",
+						"translation": "Inês 非常喜欢音乐。",
+						"focus": "adora",
+						"distractors": [
+							"adora de",
+							"gosta",
+							"adora da"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gostar-de-7",
+						"text": "Prefiro o comboio ao autocarro.",
+						"translation": "比起公交车，我更喜欢火车。",
+						"focus": "Prefiro o",
+						"distractors": [
+							"Prefiro do",
+							"Prefiro de",
+							"Gosto o"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"gostar",
+					"adorar",
+					"detestar",
+					"preferir"
+				]
+			}
+		},
+		{
+			"row": 26,
+			"label": "Há：有（存在）",
+			"lesson": {
+				"id": "a1-ha",
+				"level": "a1",
+				"title": "Há：表示“有”（存在）",
+				"summary": "Há（来自 haver）表示某处“有”某物，复数时也不变：há um café，há muitos turistas。要说“没有”，就说 não há。",
+				"pattern": [
+					"há + 单数：Há um café aqui perto.",
+					"há + 复数：Há muitos turistas em Lisboa.",
+					"não há + 名词，不加冠词：Não há pão."
+				],
+				"body": [
+					"Há 表示某处“有”某物，相当于汉语表示存在的“有”（“附近有一家咖啡馆”）。它是动词 haver 的一个形式；h 不发音，所以 há 读 /a/，和 à（a + a）读音完全一样，而冠词 a 读较弱的 /ɐ/。há 不分单复数，这一点和汉语的“有”一样：Há um café aqui perto（这附近有一家咖啡馆）和 Há muitos turistas em Lisboa（里斯本有很多游客）用的是同一个词。há 后面通常是 um 或 uma、数词、muito、muita、muitos 或 muitas（Há muita gente），或者不带冠词的名词：Há leite?（有牛奶吗？）",
+					"提问时词序不变，句末语调上扬就行：Há uma farmácia aqui? 简短回答要重复动词：Há.（有。）或 Não há.（没有。）要说“一点也没有”，在前面加 não，并去掉冠词：Não há pão，Não há bilhetes。汉语的“有”既表示“拥有”也表示“存在”，所以中国学习者很容易用 tem 来说“有”。巴西确实常这样用（Tem um café aqui?），但在葡萄牙，这句话听起来像“你们这儿自己有咖啡馆吗？”，所以要用 há。你还会遇到用于时间的 há，表示“……以前”或“已经……（多久）”：há dois anos（两年前），Moro em Lisboa há dois anos（我在里斯本住了两年了）。这是同一个词，用在这里也不变复数：há três meses（三个月前）。",
+					"有两种常见错误。第一，葡萄牙语的动词一般要和主语一致，于是学习者想把 há 也变成复数：Hão muitos turistas 是错的，永远说 Há muitos turistas。第二，há 说的是某处存在某物，通常是对话里新出现的东西（um, uma, muitos）。如果已经知道说的是哪一个，带 o、a、os、as 或专有名词，就要用 estar 来说它在哪儿；在葡萄牙，说建筑物和地点也很常用 ficar。这和汉语“广场上有一家药店”与“药店在广场上”的区别正好对应：A farmácia está na praça 或 A farmácia fica na praça（药店在广场上），绝不说 A farmácia há na praça。比较：Há uma farmácia na praça? 和 Onde fica a farmácia?"
+				],
+				"examples": [
+					{
+						"id": "a1-ha-1",
+						"text": "Há um café aqui perto?",
+						"translation": "这附近有咖啡馆吗？",
+						"focus": "Há",
+						"distractors": [
+							"Hão",
+							"Haver",
+							"Estão"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ha-2",
+						"text": "Há muitos turistas em Lisboa.",
+						"translation": "里斯本有很多游客。",
+						"focus": "Há",
+						"distractors": [
+							"Hão",
+							"Haver",
+							"Hás"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ha-3",
+						"text": "Não há pão hoje.",
+						"translation": "今天没有面包。",
+						"focus": "Não há",
+						"distractors": [
+							"Não está",
+							"Não hão",
+							"Não haver"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ha-4",
+						"text": "Na mochila há um livro e uma garrafa de água.",
+						"translation": "背包里有一本书和一瓶水。",
+						"focus": "há",
+						"distractors": [
+							"hão",
+							"haver",
+							"é"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ha-5",
+						"text": "Desculpe, há casa de banho aqui?",
+						"translation": "请问，这里有洗手间吗？",
+						"focus": "há",
+						"distractors": [
+							"hão",
+							"hás",
+							"está"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ha-6",
+						"text": "A farmácia está na praça.",
+						"translation": "药店在广场上。",
+						"focus": "está",
+						"distractors": [
+							"há",
+							"hão",
+							"tem"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"haver"
+				]
+			}
+		},
+		{
+			"row": 27,
+			"label": "0 到 100 的数字",
+			"lesson": {
+				"id": "a1-numbers",
+				"level": "a1",
+				"title": "0 到 100 的数字：um, duas, dezasseis, vinte e um",
+				"summary": "学会从 0 数到 100。um 和 dois 在阴性名词前变成 uma 和 duas（duas cervejas）；16、17、19 有欧洲葡萄牙语的拼法（dezasseis, dezassete, dezanove）；十位和个位之间用 e 连接：vinte e um。",
+				"pattern": [
+					"0–10：zero, um/uma, dois/duas, três, quatro, cinco, seis, sete, oito, nove, dez",
+					"11–19：onze, doze, treze, catorze, quinze, dezasseis, dezassete, dezoito, dezanove",
+					"vinte, trinta, quarenta, cinquenta, sessenta, setenta, oitenta, noventa, cem；vinte e um, trinta e dois"
+				],
+				"body": [
+					"0 到 10 是 zero, um, dois, três, quatro, cinco, seis, sete, oito, nove, dez。11 到 19 每个数都是一个词，不像汉语那样由“十”加个位组成：onze, doze, treze, catorze, quinze, dezasseis, dezassete, dezoito, dezanove。注意欧洲葡萄牙语的拼法 dezasseis /dɨzɐˈsɐjʃ/、dezassete 和 dezanove，中间有一个 a（dezoito 没有）。巴西写作 dezesseis、dezessete 和 dezenove，在葡萄牙不要用这些形式。",
+					"整十是 vinte, trinta, quarenta, cinquenta, sessenta, setenta, oitenta, noventa，100 是 cem。从 101 起变成 cento：cento e um，cento e vinte。21 到 99 之间，十位和个位用 e（和）连接，汉语的“二十一”中间没有连接词，这里却一定要有：vinte e um（21），trinta e cinco（35），noventa e nove（99）。它们是分开写的词，不加连字符。要小心 sessenta（60）和 setenta（70），两者听起来很像：sessenta 来自 seis，setenta 来自 sete。每天都要用到数字：年龄（Tenho vinte e dois anos）、价格（Custa cinco euros）、公交车和门牌号。",
+					"大多数数字不变，但 um 和 dois 会变：在阴性名词前变成 uma 和 duas。所以点两杯啤酒要说 duas cervejas，不说 dois cervejas。较大数字的末尾也一样：vinte e dois livros，但 vinte e duas pessoas；trinta e um alunos，但 trinta e uma casas。汉语的数字没有阴阳性，只有量词的变化，所以一定要先看名词：pessoa、cerveja、casa 和 hora 都是阴性。"
+				],
+				"examples": [
+					{
+						"id": "a1-numbers-1",
+						"text": "Duas cervejas, por favor.",
+						"translation": "请来两杯啤酒。",
+						"focus": "Duas",
+						"distractors": [
+							"Dois",
+							"Um",
+							"Uma"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-2",
+						"text": "O João tem dezasseis anos.",
+						"reading": "/u ʒuˈɐ̃w̃ ˈtɐ̃j̃ dɨzɐˈsɐjz‿ˈɐnuʃ/",
+						"translation": "João 十六岁。",
+						"focus": "dezasseis",
+						"distractors": [
+							"dezesseis",
+							"dez e seis",
+							"dezaseis"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-3",
+						"text": "A Rita mora no número vinte e três.",
+						"translation": "Rita 住在二十三号。",
+						"focus": "vinte e três",
+						"distractors": [
+							"vinte três",
+							"vinte-e-três",
+							"vintetrês"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-4",
+						"text": "Há trinta e duas pessoas na sala.",
+						"translation": "房间里有三十二个人。",
+						"focus": "trinta e duas",
+						"distractors": [
+							"trinta e dois",
+							"trinta duas",
+							"trinta-e-duas"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-5",
+						"text": "O bilhete custa cem euros.",
+						"translation": "这张票一百欧元。",
+						"focus": "cem",
+						"distractors": [
+							"cento",
+							"um cem",
+							"cens"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-6",
+						"text": "Dez mais nove são dezanove.",
+						"translation": "十加九等于十九。",
+						"focus": "dezanove",
+						"distractors": [
+							"dezenove",
+							"dez e nove",
+							"noventa"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-7",
+						"text": "O autocarro setenta e oito vai para o centro.",
+						"translation": "78 路公交车去市中心。",
+						"focus": "setenta e oito",
+						"distractors": [
+							"setenta oito",
+							"sete e oito",
+							"setenta e oitenta"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 28,
+			"label": "说时间",
+			"lesson": {
+				"id": "a1-time",
+				"level": "a1",
+				"title": "说时间：Que horas são?",
+				"summary": "问时间说 Que horas são?。回答时，一点、中午十二点和午夜十二点用 é，其他钟点用 são。再加上 e um quarto、e meia 或 menos um quarto；说某事在几点发生，用 à uma 或 às duas。",
+				"pattern": [
+					"Que horas são? É uma hora. É meio-dia. São duas horas.",
+					"São três e um quarto, três e meia, quatro menos um quarto (um quarto para as quatro).",
+					"à uma, às duas, ao meio-dia；de manhã, à tarde, à noite；às quinze horas"
+				],
+				"body": [
+					"问时间说 Que horas são?（几点了？）。一点、中午十二点和午夜十二点，回答用单数：É uma hora，É meio-dia，É meia-noite。其他钟点都用复数：São duas horas，São dez horas。horas 可以省略：São duas。分钟用 e（和）加上去：São duas e dez，São duas e um quarto（两点一刻），São duas e meia（两点半）。meia 和阴性的 hora 一致，所以说 e meia，不说 e meio，即使在 meio-dia 和 meia-noite 后面也是这样：É meio-dia e meia（十二点半）。同理，钟点本身也是阴性：São duas（不说 dois），às vinte e uma，às vinte e duas。分钟（minutos）是阳性，所以说 São duas e vinte e um，不说 e vinte e uma。",
+					"过了半点以后，就用 menos（减）从下一个钟点往回数，这和汉语的“差一刻三点”“差二十分三点”思路相同：São três menos vinte（差二十分三点），São três menos um quarto（差一刻三点）。你也会听到 um quarto para as três 和 vinte para as três。问某事几点发生，说 A que horas...?：A que horas começa a aula? Às duas。回答时大多数钟点用 às（às duas, às dez e meia），但要说 ao meio-dia 和 à meia-noite。说一天中的时段：de manhã（早上、上午），à tarde（下午），à noite（晚上、夜里）。和具体钟点连用时则改用 da：às oito da manhã，às três da tarde，às dez da noite。时刻表、商店和广播常用二十四小时制：O comboio parte às quinze horas，às vinte e uma e trinta。",
+					"uma 是最需要小心的数字。因为 uma 是单数，一点钟始终用单数：É uma e meia（一点半），不说 São uma e meia，虽然它看起来和其他钟点没什么不同。同样，“在一点”是 à uma（a + a），用单数的 à，其他钟点都用 às：A aula começa à uma，但 A aula começa às duas。这个单数只用于一点钟：21:00 是复数，比如 São vinte e uma horas 和 O comboio parte às vinte e uma。还要注意读音：é 是开口的 /ɛ/，而加分钟的 e 读 /i/，和汉语“衣”的元音相近。同样，à 和 às 的 /a/ 是开口音，和冠词 a 的弱读 /ɐ/ 不同：à uma /a ˈumɐ/，às duas /aʒ ˈduɐʃ/。"
+				],
+				"examples": [
+					{
+						"id": "a1-time-1",
+						"text": "Que horas são? São duas e um quarto.",
+						"translation": "几点了？两点一刻。",
+						"focus": "São duas",
+						"distractors": [
+							"É duas",
+							"Está duas",
+							"São dois"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-time-2",
+						"text": "É meio-dia. Vamos almoçar?",
+						"translation": "中午十二点了。我们去吃午饭好吗？",
+						"focus": "É meio-dia",
+						"distractors": [
+							"São meio-dia",
+							"Está meio-dia",
+							"É meia-dia"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-time-3",
+						"text": "O comboio parte às quinze horas.",
+						"translation": "火车下午三点（十五点）出发。",
+						"focus": "às quinze",
+						"distractors": [
+							"à quinze",
+							"as quinze",
+							"nas quinze"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-time-4",
+						"text": "Janto às nove menos um quarto.",
+						"translation": "我八点四十五分吃晚饭。",
+						"focus": "menos um quarto",
+						"distractors": [
+							"menos uma quarta",
+							"menos um quarta",
+							"um quarto menos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-time-5",
+						"text": "De manhã estudo e à tarde trabalho.",
+						"translation": "我上午学习，下午工作。",
+						"focus": "à tarde",
+						"distractors": [
+							"na tarde",
+							"às tarde",
+							"a tarde"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-time-6",
+						"text": "É uma e meia.",
+						"reading": "/ˈɛ ˈumɐ i ˈmɐjɐ/",
+						"translation": "现在一点半。",
+						"focus": "É uma",
+						"distractors": [
+							"São uma",
+							"Está uma",
+							"São umas"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-time-7",
+						"text": "A aula começa à uma.",
+						"translation": "课一点开始。",
+						"focus": "à uma",
+						"distractors": [
+							"às uma",
+							"a uma",
+							"às umas"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 29,
+			"label": "星期、月份和日期",
+			"lesson": {
+				"id": "a1-days-dates",
+				"level": "a1",
+				"title": "星期、月份和日期：segunda-feira, ao sábado, a 5 de maio",
+				"summary": "葡萄牙语的星期和月份用小写字母书写。说某一天用 na 或 no（no sábado），说每周的习惯用 à 或 ao（ao sábado）；日期说成 a 5 de maio 或 no dia 5 de maio。",
+				"pattern": [
+					"segunda-feira, terça-feira, quarta-feira, quinta-feira, sexta-feira, sábado, domingo",
+					"na segunda-feira, no sábado（某一天）· à segunda-feira, ao sábado（每周）",
+					"a 5 de maio, no dia 5 de maio · em maio · a 1 de outubro (a um / a primeiro de outubro)"
+				],
+				"body": [
+					"星期一到星期五用序数表示，但是把星期日算作第一天：segunda-feira（星期一，字面意思是“第二天”），terça-feira（星期二），quarta-feira（星期三），quinta-feira（星期四），sexta-feira（星期五）。中国学习者要特别小心：汉语“星期一”的“一”对应的是 segunda（第二），数字比汉语大一，不要把 segunda-feira 当成星期二。这些词是阴性，日常口语里常省略 -feira：segunda, terça, sexta。周末是 sábado（星期六）和 domingo（星期日），都是阳性。月份也是阳性：janeiro, fevereiro, março, abril, maio, junho, julho, agosto, setembro, outubro, novembro, dezembro。葡萄牙的星期名用小写字母书写；自 1990 年拼写协议以后，月份名也用小写，日期里也一样：segunda-feira, 5 de maio。",
+					"说“在哪一天”，要在星期前面加一个小词。na segunda-feira，no sábado（在星期一，在星期六）指某一个具体的日子，即即将到来的那一天或刚过去的那一天：No sábado vou a Sintra。要说某事每周都发生，欧洲葡萄牙语用 a 加冠词：à segunda-feira，ao sábado（每周一，每周六）。你也会听到意思相同的复数形式：às segundas-feiras，aos domingos。月份用 em：em maio（在五月）。日期的顺序和汉语“5 月 5 日”正好相反：先说日，再说 de 和月份：a 5 de maio 或 no dia 5 de maio（在 5 月 5 日）。每月的第一天和其他日子一样：a 1 de outubro，读作 a um de outubro 或 a primeiro de outubro，也可以说 no dia 1（dia um）。在葡萄牙 um 和 primeiro 都很常用，节日名称则一律用 primeiro：o Primeiro de Maio，o Primeiro de Dezembro，通常写作 1.º de Maio、1.º de Dezembro（节日名称大写）。在巴西，primeiro 是标准说法。问日期说 Que dia é hoje?，回答 Hoje é dia 5。你也会听到 A quantos estamos hoje? – Estamos a 5。",
+					"汉语“我星期六上班”既可以指某一个星期六，也可以指每个星期六，所以学习者容易两种情况都用 no sábado。在葡萄牙，两者是不同的：no sábado 是日程表上的某一天，ao sábado 是习惯。对比例句 Ao sábado o Pedro trabalha, mas este sábado não（Pedro 每周六都上班，但这个星期六不上）说明了区别：ao sábado 表示每个星期六，而这一个星期六是例外。如果用 no sábado，句子就自相矛盾了，因为 no sábado 本身就是指某一个星期六。还要注意阴阳性：na 和 à 跟带 -feira 的日子连用，no 和 ao 跟 sábado、domingo 连用，所以 na sábado 或 à sábado 永远是错的。"
+				],
+				"examples": [
+					{
+						"id": "a1-days-dates-1",
+						"text": "Hoje é sexta-feira.",
+						"translation": "今天是星期五。",
+						"focus": "sexta-feira",
+						"distractors": [
+							"na sexta-feira",
+							"à sexta-feira"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-days-dates-2",
+						"text": "No sábado vou a Sintra com a Rita.",
+						"translation": "星期六我和 Rita 去辛特拉。",
+						"focus": "No sábado",
+						"distractors": [
+							"Na sábado",
+							"Em sábado",
+							"À sábado"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-days-dates-3",
+						"text": "Ao sábado o Pedro trabalha, mas este sábado não.",
+						"translation": "Pedro 每周六都上班，但这个星期六不上。",
+						"focus": "Ao sábado",
+						"distractors": [
+							"No sábado",
+							"Na sábado",
+							"À sábado"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-days-dates-4",
+						"text": "O meu aniversário é a 12 de março.",
+						"translation": "我的生日是 3 月 12 日。",
+						"focus": "a 12",
+						"distractors": [
+							"no 12",
+							"na 12",
+							"ao 12"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-days-dates-5",
+						"text": "As aulas começam em setembro.",
+						"translation": "九月开始上课。",
+						"focus": "em setembro",
+						"distractors": [
+							"no setembro",
+							"a setembro",
+							"de setembro"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-days-dates-6",
+						"text": "O curso começa no dia 1 de outubro.",
+						"translation": "课程 10 月 1 日开始。",
+						"focus": "no dia",
+						"distractors": [
+							"na dia",
+							"ao dia",
+							"em dia"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 30,
+			"label": "东西在哪儿：em, ao lado de, perto de",
+			"lesson": {
+				"id": "a1-prepositions-place",
+				"level": "a1",
+				"title": "东西在哪儿：em, ao lado de, perto de",
+				"summary": "用 em（在）以及 ao lado de、perto de、em cima de 这样的短语来说东西在哪儿。em 和 de 要和后面的冠词缩合：na mesa，ao lado do banco，perto da estação。",
+				"pattern": [
+					"em + o, a, os, as = no, na, nos, nas · em + um, uma = num, numa",
+					"em cima de, debaixo de, dentro de, ao lado de, à frente de / em frente de (em frente a), atrás de, perto de, longe de",
+					"de + o, a = do, da：ao lado do banco, perto da estação · entre o banco e o café"
+				],
+				"body": [
+					"表示地点最有用的词是 em，它的用法很像汉语的“在”：em Lisboa（在里斯本），em casa（在家）。em 在定冠词前一定要缩合：em + o = no，em + a = na，em + os = nos，em + as = nas。所以要说 no Porto，na mesa（在桌子上），na caixa（在盒子里），no trabalho（在上班、在单位）。在葡萄牙，em 也和 um、uma 缩合：num café，numa rua（在一家咖啡馆里，在一条街上）。",
+					"要说得更精确，就用以 de 结尾的短语：em cima de（在……上面），debaixo de（在……下面），dentro de（在……里面），ao lado de（在……旁边），à frente de（在……前面），em frente de（在……对面；也可表示前面），atrás de（在……后面），perto de（在……附近），longe de（离……远）。汉语把“上面、旁边”放在名词后面（“桌子上面”），葡萄牙语却把这些短语放在名词前面：em cima da mesa，字面上是“上面 + 桌子”。这个 de 也和后面的冠词缩合，跟 em 一样：em cima da mesa，debaixo do sofá，ao lado do banco，perto da estação。在葡萄牙你也常听到 em frente a（em frente ao banco, em frente à escola）和 ao pé de（就在……旁边：ao pé da porta）。entre（在……之间）不一样：它不带 de，所以说 entre o banco e o café。说东西在哪儿用 estar：As chaves estão na mesa。建筑物不会移动，葡萄牙语通常用 fica，日常口语里也用 é：A farmácia fica ao lado do banco. Onde fica a estação? 要说某处有某物，用 há：Há um supermercado em frente da escola。",
+					"学习者常常漏掉 de（perto a estação），或者不把 de 和冠词缩合（perto de a estação）：两种都是错的。不过要注意地名，就像对比例句那样。Lisboa、Coimbra、Braga、Faro 和 Sintra 不带冠词，所以 em 和 de 保持原样：em Lisboa，perto de Lisboa。o Porto 和 o Algarve 带冠词，所以要缩合：no Porto，perto do Porto。因此 O Rui mora perto de Lisboa 里用的是单纯的 de，perto da Lisboa 是错的。"
+				],
+				"examples": [
+					{
+						"id": "a1-prepositions-place-1",
+						"text": "As chaves estão em cima da mesa.",
+						"translation": "钥匙在桌子上。",
+						"focus": "em cima da",
+						"distractors": [
+							"em cima do",
+							"em cima na",
+							"em cima a"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-place-2",
+						"text": "O gato está debaixo do sofá.",
+						"translation": "猫在沙发底下。",
+						"focus": "debaixo do",
+						"distractors": [
+							"debaixo da",
+							"debaixo no",
+							"debaixo o"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-place-3",
+						"text": "A farmácia fica ao lado do banco.",
+						"translation": "药店在银行旁边。",
+						"focus": "ao lado do",
+						"distractors": [
+							"ao lado da",
+							"ao lado o",
+							"à lado do"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-place-4",
+						"text": "O João está na casa de banho.",
+						"translation": "João 在洗手间里。",
+						"focus": "na",
+						"distractors": [
+							"no",
+							"à",
+							"em a"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-place-5",
+						"text": "O café fica entre a farmácia e o banco.",
+						"translation": "咖啡馆在药店和银行之间。",
+						"focus": "entre a",
+						"distractors": [
+							"entre da",
+							"entre na",
+							"atrás a"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-place-6",
+						"text": "Há um supermercado em frente da escola.",
+						"translation": "学校对面有一家超市。",
+						"focus": "em frente da",
+						"distractors": [
+							"em frente do",
+							"em frente na",
+							"em frente o"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-place-7",
+						"text": "O Rui mora perto de Lisboa.",
+						"translation": "Rui 住在里斯本附近。",
+						"focus": "perto de",
+						"distractors": [
+							"perto da",
+							"perto a",
+							"perto em"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 31,
+			"label": "自反动词：chamar-se, levantar-se",
+			"lesson": {
+				"id": "a1-reflexive",
+				"level": "a1",
+				"title": "自反动词：chamar-se, levantar-se（Chamo-me Ana）",
+				"summary": "自反动词带一个指回主语的代词（me, te, se, nos, se）。在普通陈述句里，代词放在动词后面，用连字符连接（Levanto-me às sete）；在 não 或疑问词后面，代词放在动词前面（Não me lembro）。",
+				"pattern": [
+					"levanto-me, levantas-te, levanta-se, levantamo-nos, levantam-se",
+					"陈述句：Chamo-me Rui. · 在 não 或疑问词后：Não me lembro. Como te chamas?"
+				],
+				"body": [
+					"自反动词带一个指回主语的代词：levantar-se（起床，字面意思是“把自己抬起来”），deitar-se（上床睡觉），sentar-se（坐下），lembrar-se de（记得）和 chamar-se（名叫，字面意思是“称呼自己”）。代词随人称变化：eu levanto-me，tu levantas-te，ele、ela、o senhor 或 você levanta-se，nós levantamo-nos，eles、elas 或 vocês levantam-se。汉语说“我叫 Pedro”“我起床”“我坐下”，都没有“自己”这样的代词，所以很容易漏掉它，但葡萄牙语一定要有。",
+					"在普通陈述句里，代词放在动词后面，用连字符连接：Chamo-me Pedro. Levanto-me às sete. A Sofia deita-se cedo。用 nós 时，动词在 nos 前去掉词尾的 -s：levantamos + nos 变成 levantamo-nos（绝不写 levantamos-nos）。在 não 后面，以及在 como、onde、quando 这类疑问词后面，代词移到动词前面，不加连字符：Não me lembro. Como te chamas? 一般疑问句（用“是”或“不是”回答的问句），或者句首有主语、有 ao sábado 这样的时间短语，都不会让代词前移：Levantas-te cedo? Eu levanto-me às sete. Ao sábado levantamo-nos tarde。对称作 o senhor 或 a senhora 的人，问 Como se chama?。还有几个小词，比如 também、já 和 sempre，也会把代词拉到前面（Eu também me levanto cedo）；以后的课里会讲到。",
+					"两个对比例句说明了代词前移的情况。Como te chamas?（你叫什么名字？）以 como 开头，所以 te 放在 chamas 前面；在葡萄牙 Como chamas-te? 是错的。Não me lembro do nome（我不记得那个名字了）里有 não，所以 me 放在 lembro 前面；Não lembro-me 是学习者的典型错误。相反的错误是用代词开头。在巴西人们说 Me chamo Ana，但在葡萄牙，句子绝不以代词 me、te、se 或 nos 开头：要说 Chamo-me Ana。"
+				],
+				"examples": [
+					{
+						"id": "a1-reflexive-1",
+						"text": "Chamo-me Pedro e sou do Porto.",
+						"translation": "我叫 Pedro，是波尔图人。",
+						"focus": "Chamo-me",
+						"distractors": [
+							"Me chamo",
+							"Chamo-se",
+							"Se chamo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-reflexive-2",
+						"text": "Levanto-me às sete.",
+						"translation": "我七点起床。",
+						"focus": "Levanto-me",
+						"distractors": [
+							"Me levanto",
+							"Levanto-se",
+							"Se levanto"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-reflexive-3",
+						"text": "Ao sábado levantamo-nos tarde.",
+						"translation": "每周六我们起得很晚。",
+						"focus": "levantamo-nos",
+						"distractors": [
+							"levantamos-nos",
+							"nos levantamos",
+							"levantamo-se"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-reflexive-4",
+						"text": "A Sofia deita-se muito cedo.",
+						"translation": "Sofia 睡得很早。",
+						"focus": "deita-se",
+						"distractors": [
+							"se deita",
+							"deitas-se",
+							"deitam-se"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-reflexive-5",
+						"text": "Eles sentam-se sempre à janela.",
+						"translation": "他们总是坐在窗边。",
+						"focus": "sentam-se",
+						"distractors": [
+							"se sentam",
+							"senta-se",
+							"sentamo-se"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-reflexive-6",
+						"text": "Como te chamas?",
+						"translation": "你叫什么名字？",
+						"focus": "te chamas",
+						"distractors": [
+							"chamas-te",
+							"se chamas"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-reflexive-7",
+						"text": "Não me lembro do nome.",
+						"translation": "我不记得那个名字了。",
+						"focus": "me lembro",
+						"distractors": [
+							"lembro-me",
+							"se lembro",
+							"me lembramos"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 32,
+			"label": "连接想法：e, mas, ou, porque, também",
+			"lesson": {
+				"id": "a1-conjunctions",
+				"level": "a1",
+				"title": "连接想法：e, mas, ou, porque, também",
+				"summary": "用 e（和）、mas（但是）、ou（或者）和 porque（因为）连接想法。porquê（为什么）放在问句末尾；também（也）、também não 和 nem 用来表示同意，então 或 por isso 表示“所以”。",
+				"pattern": [
+					"e（和）· mas（但是）· ou（或者）· porque（因为）· então / por isso（所以）",
+					"Porque é que...?（为什么……？）· ... porquê?（放在句末）· Porque...（因为……）",
+					"Eu também.（我也是。）· Eu também não. / Nem eu.（我也不。）"
+				],
+				"body": [
+					"三个短词用来连接想法：e（和），mas（但是），ou（或者）。O João e a Rita moram em Braga. Gosto de peixe, mas não gosto de carne. Queres chá ou café? 要注意，汉语的“和”一般只连接名词，葡萄牙语的 e 却也能连接两个句子，相当于汉语的“而且”或者干脆不用连接词。e 读 /i/，和汉语“衣”的元音相近。então（所以）表示结果：Estou cansado, então vou para casa。por isso（所以、因此）在葡萄牙同样常用，而且是书面语的常规选择：Estou cansado, por isso vou para casa。mas、então 和 por isso 前面要加逗号；e 和 ou 前面一般不需要。",
+					"porque（因为，写成一个词）说明原因：Não vou à praia porque está a chover。汉语的“因为”和“为什么”是两个不同的词，而在葡萄牙，同一个词 porque 也用来开始一个问句：Porque é que estás triste?（你为什么难过？）。在问句末尾或单独使用时，这个词要加重音符号，重音移到词尾：porquê /puɾˈke/。Estás triste porquê? Porquê? 在巴西，疑问词分开写成两个词（por que, por quê），但葡萄牙不这样写。também（也）用来附和肯定句：Gosto de café. Eu também。附和否定句用 também não 或 nem：Não gosto de futebol. Eu também não. Nem eu。",
+					"对比例句说明了两个陷阱。porque 和 porquê 看起来几乎一样，但作用不同：porque /ˈpuɾkɨ/ 表示“因为”或用来开始问句，而重音在词尾的 porquê 是放在问句末尾的“为什么”。所以 Estás triste porquê? 必须加重音符号。另外，“我也是”“我也不”在葡萄牙语里是 também 和 também não：附和否定句时要加上 não，比如 O Rui não come carne e a Inês também não。这里的词序和汉语“也不”正好一样，先“也”后“不”，可以放心照搬：não também 是错的。"
+				],
+				"examples": [
+					{
+						"id": "a1-conjunctions-1",
+						"text": "O João e a Rita moram em Braga.",
+						"reading": "/u ʒuˈɐ̃w̃ i ɐ ˈʁitɐ ˈmɔɾɐ̃w̃ ɐ̃j̃ ˈbɾaɡɐ/",
+						"translation": "João 和 Rita 住在布拉加。",
+						"focus": "e a Rita",
+						"distractors": [
+							"mas a Rita",
+							"porque a Rita"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-conjunctions-2",
+						"text": "Gosto de peixe, mas não gosto de carne.",
+						"translation": "我喜欢吃鱼，但不喜欢吃肉。",
+						"focus": "mas",
+						"distractors": [
+							"ou",
+							"nem",
+							"porquê"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-conjunctions-3",
+						"text": "Queres chá ou café?",
+						"translation": "你想喝茶还是咖啡？",
+						"focus": "ou",
+						"distractors": [
+							"mas",
+							"porque",
+							"nem"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-conjunctions-4",
+						"text": "Não vou à praia porque está a chover.",
+						"translation": "我不去海边，因为在下雨。",
+						"focus": "porque",
+						"distractors": [
+							"porquê",
+							"por que",
+							"então"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-conjunctions-5",
+						"text": "Estás triste porquê?",
+						"reading": "/ɨʃˈtaʃ ˈtɾiʃtɨ puɾˈke/",
+						"translation": "你为什么难过？",
+						"focus": "porquê",
+						"distractors": [
+							"porque",
+							"por que"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-conjunctions-6",
+						"text": "Estou cansado, então vou para casa.",
+						"translation": "我累了，所以我回家。",
+						"focus": "então",
+						"distractors": [
+							"ou",
+							"porquê",
+							"por que"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-conjunctions-7",
+						"text": "O Rui não come carne e a Inês também não.",
+						"translation": "Rui 不吃肉，Inês 也不吃。",
+						"focus": "também não",
+						"distractors": [
+							"não também",
+							"nem também"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"e",
+					"mas",
+					"ou",
+					"porque",
+					"porquê",
+					"também",
+					"nem",
+					"então",
+					"por isso"
+				]
+			}
+		}
+	]
+}

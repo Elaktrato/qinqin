@@ -1,0 +1,2226 @@
+{
+	"level": {
+		"id": "b1"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "虚拟式现在时：变位",
+			"lesson": {
+				"id": "b1-conjuntivo-forms",
+				"level": "b1",
+				"title": "虚拟式现在时的变位（fale, coma, parta）",
+				"summary": "虚拟式现在时（presente do conjuntivo）是另一套现在时形式，用在 espero que、quero que 等说法之后。构成方法：从直陈式现在时的 eu 形式出发，换一个元音：falo → fale，como → coma，faço → faça。",
+				"pattern": [
+					"eu falo → fale，eu como → coma，eu parto → parta（去掉 -o，换上“另一个”元音）",
+					"fale (eu), fales (tu), fale (ele, você), falemos (nós), falem (eles, vocês)；coma, comas, coma, comamos, comam",
+					"七个不规则动词：seja, esteja, vá (vamos, vão), haja, saiba, queira, dê (demos, deem)"
+				],
+				"body": [
+					"虚拟式现在时（presente do conjuntivo）是葡萄牙语在 espero que（我希望……）、quero que（我想要……）、é preciso que（必须……）等说法之后使用的动词形式。什么时候用，后面几课再讲；这一课先学怎么变。方法是：取直陈式现在时的 eu 形式，去掉词尾 -o，换上“另一个”元音：-ar 动词换成 e，-er 和 -ir 动词换成 a。于是 falo 变成 fale，como 变成 coma，parto 变成 parta。然后加上你已经熟悉的人称词尾：fale, fales, fale, falemos, falem；coma, comas, coma, comamos, comam。eu 形式和 ele 形式（也用于 você 和 o senhor）永远相同：É preciso que eu fale com ela，É preciso que ele fale com ela。中文动词没有任何变化，“我得跟她谈”“他得跟她谈”里的“谈”都一样；葡萄牙语却要靠词尾表示人称，所以这两种形式相同时，要靠主语或上下文分清是谁。",
+					"因为是从 eu 形式出发，eu 形式不规则的动词会把不规则的词干保留下来：faço → faça，digo → diga，tenho → tenha，venho → venha，ponho → ponha，vejo → veja，posso → possa，durmo → durma，peço → peça，ouço → ouça，perco → perca，saio → saia。这个新词干在所有人称里都保留，nós 也不例外：façamos, tenhamos, durmamos, peçamos（绝不能说“fazamos”“dormamos”）。只有七个动词不守这个规则，直接记住就行：ser (seja)、estar (esteja)、ir (vá)、haver (haja)、saber (saiba)、querer (queira)、dar (dê)。ir 和 dar 的 nós 和 eles 形式要特别注意：vá, vás, vá, vamos, vão；dê, dês, dê, demos, deem（按 1990 年的正字法协议，deem 不再带重音符号）。haver 表示“有、存在”时只有一个形式：haja lugares，绝不能说“hajam”。好消息是，这些形式你其实已经见过：礼貌的命令式（Fale mais devagar，Venha cá）和 tu 的否定命令式（Não fales，Não venhas）用的就是虚拟式。还要注意拼写：为了保持辅音的读音，拼写会变：chegar → chegue, cheguemos；ficar → fique, fiquemos；começar → comece, comecemos。",
+					"这里有两个常见的陷阱。第一，元音对调了：在虚拟式里，-er 和 -ir 动词以 -a、-am 结尾，看起来像 -ar 动词的直陈式现在时；而 -ar 动词以 -e、-em 结尾，看起来像 -er 动词。Espero que comam bem 里用的是 comam（comer 的虚拟式），不是 comem（直陈式现在时）。两者听起来也不一样：comam /ˈkomɐ̃w̃/ 保留了 como /ˈkomu/ 里的闭口 o，词尾是 /ɐ̃w̃/；comem /ˈkɔmɐ̃j̃/ 是开口 o，词尾是 /ɐ̃j̃/。所以要先看动词属于哪一类（-ar → e；-er/-ir → a），再换元音。第二，要从 eu 形式出发，而不是从不定式出发：ter 的 eu 形式是 tenho，所以说 Espero que o Pedro tenha tempo；dizer 的 eu 形式是 digo，所以是 diga，绝不是“diza”；fazer 的 eu 形式是 faço，所以是 faças，绝不是“fazas”。"
+				],
+				"examples": [
+					{
+						"id": "b1-conjuntivo-forms-1",
+						"text": "Espero que a Ana goste da prenda.",
+						"translation": "我希望安娜喜欢这份礼物。",
+						"focus": "goste",
+						"distractors": [
+							"gosta",
+							"gostas",
+							"gostes"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-forms-2",
+						"text": "Quero que faças o jantar hoje.",
+						"translation": "我想让你今天做晚饭。",
+						"focus": "faças",
+						"distractors": [
+							"fazes",
+							"fazas",
+							"fazer"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-forms-3",
+						"text": "Espero que comam bem no Porto.",
+						"translation": "希望你们在波尔图吃得好。",
+						"focus": "comam",
+						"distractors": [
+							"comem",
+							"come",
+							"comer"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"reading": "/ɨʃˈpɛɾu kɨ ˈkomɐ̃w̃ ˈbɐ̃j̃ nu ˈpoɾtu/"
+					},
+					{
+						"id": "b1-conjuntivo-forms-4",
+						"text": "Espero que haja lugares no comboio das oito.",
+						"translation": "希望八点的火车上还有座位。",
+						"focus": "haja",
+						"distractors": [
+							"há",
+							"haje",
+							"hajam"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-forms-5",
+						"text": "É preciso que sejas paciente com os alunos.",
+						"translation": "你对学生得有耐心。",
+						"focus": "sejas",
+						"distractors": [
+							"és",
+							"sejes",
+							"seres"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-forms-6",
+						"text": "Espero que chegues a horas ao trabalho.",
+						"translation": "希望你上班准时到。",
+						"focus": "chegues",
+						"distractors": [
+							"chegas",
+							"cheges",
+							"chegar"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-forms-7",
+						"text": "Espero que o Pedro tenha tempo amanhã.",
+						"translation": "希望佩德罗明天有时间。",
+						"focus": "tenha",
+						"distractors": [
+							"tem",
+							"tena",
+							"tenhe"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "愿望和请求后的虚拟式",
+			"lesson": {
+				"id": "b1-conjuntivo-wishes",
+				"level": "b1",
+				"title": "愿望和请求后的虚拟式：quero que, espero que",
+				"summary": "想要、希望、请求或宁愿别人做某事时，第二个动词放在 que 后面，用虚拟式：Quero que venhas。如果想做和去做的是同一个人，就用不定式：Quero ir。",
+				"pattern": [
+					"querer / esperar / pedir / preferir que + 虚拟式：Quero que venhas。Oxalá + 虚拟式：Oxalá faça sol!",
+					"同一个人 → 不定式：Quero ir。（不说 Quero que eu vá）",
+					"deixar + 人 + 不定式（常用）或 deixar que + 虚拟式：Não me deixam sair."
+				],
+				"body": [
+					"当你想要、希望、请求或宁愿另一个人做某事时，葡萄牙语用 que 把两部分连起来，并把第二个动词变成虚拟式（conjuntivo）。在这类句子里，第一个动词是现在时，所以第二个动词用虚拟式现在时（presente do conjuntivo）：Quero que venhas（我想让你来），Espero que estejas bem（希望你一切都好），Prefiro que fiques em casa（我宁愿你待在家里）。这样用的动词有 querer que（想要）、esperar que（希望）、pedir que（请求）、preferir que（宁愿）和 deixar que（让、允许）。用 pedir 时，被请求的人通常放在前面，带 a：O professor pede aos alunos que desliguem os telemóveis。",
+					"中文说“我想让你来”“我希望你来”，“你”直接跟在动词后面，“来”也不用变。用 querer、esperar 和 preferir 时，葡萄牙语不能这样造句，不能说“Quero-te vir”。被希望做事的人要变成一个新从句的主语，由虚拟式的词尾表明是谁：Quero que venhas (tu)，Quero que venha (ele, ela, você, o senhor)，Quero que venham (eles, elas, vocês)。用 pedir 时，人仍然是宾语，带 a（或用 me、te、lhe），但 que 后面的动词照样用虚拟式：Peço-te que venhas。日常口语里也常听到 pedir para + 不定式：Pedi-lhe para vir。deixar 不一样：除了 deixar que + 虚拟式，它也可以把人当宾语、后面直接跟不定式，而且日常口语里一般就这么说，结构和中文“不让我出去”很像：Os meus pais não me deixam sair à noite。你还会遇到 Oxalá（但愿），这是来自阿拉伯语的古老词，后面一定跟虚拟式：Oxalá faça sol no fim de semana! 在葡萄牙经常听到；Espero que 的作用相同，语气更中性。",
+					"虚拟式需要两个不同的人：一个想，一个做。如果是同一个人，就像中文“我想去”一样，在动词后面直接用不定式：Quero ir ao cinema（我想去看电影），Espero chegar a horas（我希望准时到），Prefiro ficar em casa。“Quero que eu vá”是错的：用 querer 和 preferir 时，只要主语相同，que 和虚拟式就都不要。用 esperar 时，主语相同也通常用不定式。比较：Espero chegar a horas（我希望我准时到）和 Espero que chegues a horas（我希望你准时到）。"
+				],
+				"examples": [
+					{
+						"id": "b1-conjuntivo-wishes-1",
+						"text": "Quero que venhas jantar connosco no sábado.",
+						"translation": "我想让你星期六来和我们一起吃晚饭。",
+						"focus": "venhas",
+						"distractors": [
+							"vens",
+							"vir",
+							"vinhas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-wishes-2",
+						"text": "Espero que estejas melhor da constipação.",
+						"translation": "希望你的感冒好些了。",
+						"focus": "estejas",
+						"distractors": [
+							"estás",
+							"sejas",
+							"estares"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-wishes-3",
+						"text": "O professor pede aos alunos que desliguem os telemóveis.",
+						"translation": "老师请学生们把手机关掉。",
+						"focus": "desliguem",
+						"distractors": [
+							"desligam",
+							"desligar",
+							"desligem"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-wishes-4",
+						"text": "Prefiro que fiques em casa hoje, porque está muito frio.",
+						"translation": "今天很冷，我宁愿你待在家里。",
+						"focus": "fiques",
+						"distractors": [
+							"ficas",
+							"ficar",
+							"ficavas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-wishes-5",
+						"text": "Quero ir ao cinema contigo amanhã.",
+						"translation": "我明天想跟你去看电影。",
+						"focus": "ir",
+						"distractors": [
+							"que eu vá",
+							"vá",
+							"vou"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-wishes-6",
+						"text": "Os meus pais não querem que eu saia à noite.",
+						"translation": "我父母不想让我晚上出去。",
+						"focus": "saia",
+						"distractors": [
+							"saio",
+							"sair",
+							"sais"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-wishes-7",
+						"text": "Oxalá faça sol no fim de semana!",
+						"translation": "但愿周末是晴天！",
+						"focus": "faça",
+						"distractors": [
+							"faz",
+							"fazer",
+							"faças"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-wishes-8",
+						"text": "Os meus pais não me deixam sair à noite.",
+						"translation": "我父母不让我晚上出去。",
+						"focus": "sair",
+						"distractors": [
+							"saia",
+							"saio",
+							"saiam"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "情感和怀疑后的虚拟式",
+			"lesson": {
+				"id": "b1-conjuntivo-doubt",
+				"level": "b1",
+				"title": "情感和怀疑后的虚拟式：tenho pena que, duvido que, talvez",
+				"summary": "表示情感（Tenho pena que、Estou contente que、Lamento que）和怀疑（Duvido que、Não acho que、Talvez）的说法后面用虚拟式。Acho que 和 Penso que 表达你认为是真的事，后面用直陈式。",
+				"pattern": [
+					"Tenho pena que / Estou contente que / Lamento que / Duvido que + 虚拟式",
+					"Acho que / Penso que + 直陈式；Não acho que / Não creio que + 虚拟式",
+					"Talvez + 虚拟式：Talvez chova amanhã."
+				],
+				"body": [
+					"当你对某件事表达一种情感时，que 后面的动词用虚拟式现在时（presente do conjuntivo）。重点不在于事实本身，而在于你对它的感受：Tenho pena que não possas vir（很遗憾你来不了），Estou contente que estejas aqui（你在这儿我很高兴），Lamento que a loja esteja fechada（很抱歉店关门了）。Lamento 比 Tenho pena 稍正式一些。和表达愿望时一样，这里也需要两个不同的人。如果是同一个人，就用不定式：ter pena 和 estar contente 后面加 de 或 por（Tenho pena de não poder ir，Estou contente por estar aqui）；lamentar 后面直接跟不定式（Lamento não poder ir）。",
+					"怀疑也是同样的道理。Duvido que（我怀疑……）后面一定用虚拟式：Duvido que o Rui saiba a resposta。Talvez（也许、可能）放在动词前面时（它通常就放在这里）也要求虚拟式：Talvez chova amanhã（明天也许会下雨），Talvez o Tiago tenha razão。这里不要用直陈式（chove、vai chover）：“Talvez chove”在葡萄牙人听来是错的。中文“也许明天下雨”里的动词不变，葡萄牙语却必须换成虚拟式，这一点要特别留意。talvez 后面也不需要 ir + 不定式，因为虚拟式现在时本身就能表示将来：Talvez venham amanhã（他们也许明天来）。日常口语里还常听到 se calhar（说不定），它后面用直陈式：Se calhar chove amanhã。",
+					"表示看法的动词要多加注意。Acho que、Penso que 和 Creio que（我觉得、我认为）把你的看法当作真的提出来，所以后面用直陈式（indicativo）：Acho que a Sofia tem razão。绝不能说“Acho que tenha razão”。如果在前面加上 não，看法就变成了怀疑，动词随之换成虚拟式：Não acho que seja boa ideia sair agora，Não creio que ele venha。所以 achar 本身是否否定，决定了后面用哪种语式。中文既可以说“我不觉得这是个好主意”，也可以说“我觉得这不是个好主意”，葡萄牙语也一样有这两种说法，但语式不同。日常口语里，não 通常放在 acho que 后面，这时它只否定第二个动词，第二个动词仍用直陈式：Acho que não é boa ideia sair agora。这种说法比 Não acho que seja boa ideia 更常见。"
+				],
+				"examples": [
+					{
+						"id": "b1-conjuntivo-doubt-1",
+						"text": "Tenho pena que não possas vir à festa.",
+						"translation": "很遗憾你来不了聚会。",
+						"focus": "possas",
+						"distractors": [
+							"podes",
+							"pode",
+							"poder"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-doubt-2",
+						"text": "Estou contente que estejas aqui connosco.",
+						"translation": "你和我们一起在这儿，我很高兴。",
+						"focus": "estejas",
+						"distractors": [
+							"estás",
+							"sejas",
+							"estar"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-doubt-3",
+						"text": "Lamento que a loja esteja fechada hoje.",
+						"translation": "很抱歉，商店今天关门。",
+						"focus": "esteja",
+						"distractors": [
+							"está",
+							"estejam",
+							"estar"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-doubt-4",
+						"text": "Duvido que o Rui saiba a resposta.",
+						"translation": "我怀疑鲁伊知道答案。",
+						"focus": "saiba",
+						"distractors": [
+							"sabe",
+							"saibe",
+							"saber"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-doubt-5",
+						"text": "Acho que a Sofia tem razão.",
+						"translation": "我觉得索菲亚说得对。",
+						"focus": "tem",
+						"distractors": [
+							"tenha",
+							"tens",
+							"ter"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-doubt-6",
+						"text": "Não acho que seja boa ideia sair agora.",
+						"translation": "我不觉得现在出去是个好主意。",
+						"focus": "seja",
+						"distractors": [
+							"é",
+							"seje",
+							"ser"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-doubt-7",
+						"text": "Talvez chova amanhã à tarde.",
+						"translation": "明天下午也许会下雨。",
+						"focus": "chova",
+						"distractors": [
+							"chove",
+							"chovam",
+							"chover"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"talvez",
+					"duvidar"
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "é importante que, é preciso que 后的虚拟式",
+			"lesson": {
+				"id": "b1-conjuntivo-impersonal",
+				"level": "b1",
+				"title": "é importante que, é preciso que 后的虚拟式",
+				"summary": "表示必要、建议、可能或评价的无人称说法，如 É importante que、É preciso que、É possível que，后面用虚拟式；不指明是谁时用不定式。É verdade que 和 É claro que 陈述事实，后面用直陈式。",
+				"pattern": [
+					"É importante / melhor / preciso / possível que + 虚拟式；Convém que + 虚拟式",
+					"É verdade que / É claro que + 直陈式",
+					"不指明是谁 → 不定式：É importante dormir bem."
+				],
+				"body": [
+					"葡萄牙语有很多句子以无人称说法开头：é + 形容词 + que。如果这个说法表示必要、建议或可能，que 后面的动词就用虚拟式现在时（presente do conjuntivo）：É importante que bebas muita água（你多喝水很重要），É melhor que leves um guarda-chuva（你最好带把伞），É preciso que façamos as reservas（我们得预订一下），É possível que o voo chegue atrasado（航班可能会晚到）。Convém que（最好……，来自 convir）稍正式一些，用法相同：Convém que vás ao médico。表示评价或反应的说法也一样：É pena que não possas vir，É normal que estejas cansado。",
+					"中文说“你得……”“你最好……”“可能会……”时，人放在前面，动词不变。葡萄牙语则把人放进虚拟式的词尾里，所以要先看清是谁在做这件事，再选对应的形式：É preciso que vás（你），É preciso que vamos（我们；和直陈式现在时形式相同），É preciso que vão（他们、vocês；也和直陈式现在时相同）。否定句也一样：Não é preciso que venhas（你不必来）。É possível que 的意思和 talvez 很接近，两者都要求虚拟式。",
+					"有两种情况不用虚拟式。第一，É verdade que、É claro que 和 É certo que 把某件事当作事实提出，所以像 Acho que 一样用直陈式（indicativo）：É verdade que o Miguel vive em Braga。前面加上 não，就变成了怀疑，改用虚拟式：Não é verdade que ele viva em Braga。第二，泛泛而谈、不指明是谁时，去掉 que，直接用不定式，和中文“睡好觉很重要”的思路一样：É importante dormir bem antes de um exame，É preciso ter paciência。只有指某个具体的人时，才加 que 和虚拟式：É importante que durmas bem。你还会听到和读到意思相同的人称不定式（infinitivo pessoal），这在葡萄牙非常常见：É importante dormires bem，É melhor levares um guarda-chuva。两种说法都对；这一课练的是虚拟式。"
+				],
+				"examples": [
+					{
+						"id": "b1-conjuntivo-impersonal-1",
+						"text": "É importante que bebas muita água no verão.",
+						"translation": "夏天你多喝水很重要。",
+						"focus": "bebas",
+						"distractors": [
+							"bebes",
+							"beber",
+							"bebias"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-impersonal-2",
+						"text": "É melhor que leves um guarda-chuva.",
+						"translation": "你最好带把伞。",
+						"focus": "leves",
+						"distractors": [
+							"levas",
+							"levar",
+							"levaste"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-impersonal-3",
+						"text": "É preciso que façamos as reservas hoje.",
+						"translation": "我们今天得把预订做好。",
+						"focus": "façamos",
+						"distractors": [
+							"fazemos",
+							"fazamos",
+							"fizemos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-impersonal-4",
+						"text": "É possível que o voo chegue atrasado.",
+						"translation": "航班可能会晚到。",
+						"focus": "chegue",
+						"distractors": [
+							"chega",
+							"chegar",
+							"chegou"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-impersonal-5",
+						"text": "Convém que vás ao médico esta semana.",
+						"translation": "你这周最好去看看医生。",
+						"focus": "vás",
+						"distractors": [
+							"vais",
+							"ir",
+							"fores"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-impersonal-6",
+						"text": "É verdade que o Miguel vive em Braga.",
+						"translation": "米格尔住在布拉加，这是真的。",
+						"focus": "vive",
+						"distractors": [
+							"viva",
+							"vivas",
+							"viver"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-impersonal-7",
+						"text": "É importante dormir bem antes de um exame.",
+						"translation": "考试前睡好觉很重要。",
+						"focus": "dormir",
+						"distractors": [
+							"durmas",
+							"dormes",
+							"dorme"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "para que, embora, antes que, até que 后的虚拟式",
+			"lesson": {
+				"id": "b1-conjuntivo-conjunctions",
+				"level": "b1",
+				"title": "para que, embora, antes que：要求虚拟式的连词",
+				"summary": "para que、embora、antes que、até que、sem que 和 caso 后面用虚拟式（这里是现在时）。前后主语相同时，用 para、antes de、sem 或 até + 不定式（Estudo para aprender）；depois de 后面接动词时一律用不定式（Depois de jantar）。",
+				"pattern": [
+					"para que, embora, antes que, até que, sem que, caso + 虚拟式：Explico outra vez para que percebas.",
+					"主语相同：para, antes de, sem, até + 不定式：Estudo para aprender.",
+					"depois de + 不定式：Depois de jantar, vamos sair."
+				],
+				"body": [
+					"有些连词后面要用虚拟式。主句动词是现在时、将来时或命令式时（就像这一课的例子），用虚拟式现在时（presente do conjuntivo）；主句动词是过去时或条件式时，要用虚拟式过去未完成时（imperfeito do conjuntivo），后面会学到。最常用的有 para que（为了、以便）、embora（虽然）、antes que（在……之前）、até que（直到）、sem que（不……而）和 caso（如果、万一）。Vou falar devagar para que todos percebam（我会说慢一点，好让大家都听懂）。Caso precises de ajuda, liga-me（万一需要帮忙，就给我打电话）。注意：caso 后面用虚拟式现在时，说 caso precises。虚拟式将来时 se precisares 是和 se 搭配的，后面会学到，所以 caso precisares 是错的。embora 最容易出错：中文“虽然在下雨”说的是明摆着的事实，但葡萄牙语即使是事实，embora 后面也用虚拟式：Embora esteja a chover, vamos sair（虽然在下雨，我们还是出去）。Embora está a chover 是错的。有一个例外会在故事里遇到：até que 讲过去实际发生的事时，用直陈式：Andou, andou, até que encontrou uma casa（他走啊走，终于找到了一座房子）。",
+					"para que、antes que、sem que 和 até que 通常连接主语不同的两部分：我说，大家听懂。如果前后主语相同，葡萄牙语一般改用介词加不定式：para（为了）、antes de（在……之前；注意是 de，不是 que）、sem（不……、没有）、até（直到）。Estudo para aprender（我学习是为了学会），不说 para que eu aprenda。Saí sem dizer nada（我什么也没说就走了）。Lava as mãos antes de comer（吃饭前洗手）。Fico aqui até acabar o trabalho（我在这儿待到把活儿干完）。Depois de（在……之后）后面也跟不定式：Depois de jantar, vamos ver um filme。和 antes de 不同，它没有一个带 que + 虚拟式现在时的对应说法；主语不同时，欧洲葡萄牙语用 depois de 加人称不定式（infinitivo pessoal，见下文）。embora 和 caso 不变：即使主语相同，也照样用虚拟式。Embora esteja cansado, vou ao ginásio（虽然我累了，我还是去健身房）。Caso precises de ajuda, liga-me：需要帮忙的是你，打电话的也是你。也可以用 apesar de（尽管）+ 不定式：Apesar de estar cansado, vou ao ginásio；Apesar de estar a chover, vamos sair。主语不同时，欧洲葡萄牙语也非常常用 para、antes de、sem 和 até 加人称不定式：para todos perceberem（= para que todos percebam），até eu voltar（= até que eu volte）。用 depois de 时，这就是一般的说法：depois de eles chegarem。人称不定式会在后面一课学到。",
+					"带 para passar 和 Antes de sair 的例句正好说明了陷阱所在。学会 para que 和 antes que 之后，很容易一想到“为了”“在……之前”就用它们，何况中文“我出门之前”里也有自己的主语。可是在 A Rita estuda muito para passar no exame 里，学习的是丽塔，通过考试的也是丽塔：主语只有一个，所以用 para + 不定式。在 Antes de sair, fecho sempre as janelas 里，出门的是我，关窗的也是我：同样只有一个主语。para que 和 antes que 要留给两个不同的主语：Explico outra vez para que percebas；Fecha a janela antes que chova。（antes que 有时也会用于同一个主语，比如 Vou-me embora antes que me arrependa 或 antes que me esqueça。para que 用于同一主语的情况也有，主要出现在正式书面语中，但日常口语里请用 para + 不定式：Estudo para que eu aprenda 在葡萄牙人听来很别扭。）还要记住那个小词：antes que 后面要 que 加虚拟式，antes de 后面要 de 加不定式。Antes sair 和 antes que sair 都是错的。"
+				],
+				"examples": [
+					{
+						"id": "b1-conjuntivo-conjunctions-1",
+						"text": "Vou falar devagar para que todos percebam.",
+						"translation": "我会说慢一点，好让大家都听懂。",
+						"focus": "percebam",
+						"distractors": [
+							"percebem",
+							"perceberam",
+							"percebe"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-conjunctions-2",
+						"text": "Embora esteja a chover, vamos dar um passeio.",
+						"translation": "虽然在下雨，我们还是去散散步。",
+						"focus": "esteja",
+						"distractors": [
+							"está",
+							"estar",
+							"estava"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-conjunctions-3",
+						"text": "Caso precises de ajuda, liga-me.",
+						"translation": "万一你需要帮忙，就给我打电话。",
+						"focus": "precises",
+						"distractors": [
+							"precisas",
+							"precisares",
+							"precisa"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-conjunctions-4",
+						"text": "Espera aqui até que eu volte.",
+						"translation": "在这儿等着，直到我回来。",
+						"focus": "volte",
+						"distractors": [
+							"volto",
+							"voltava",
+							"voltei"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-conjunctions-5",
+						"text": "O Pedro sai à noite sem que os pais saibam.",
+						"translation": "佩德罗晚上瞒着父母出去。",
+						"focus": "saibam",
+						"distractors": [
+							"sabem",
+							"saber",
+							"souberam"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-conjunctions-6",
+						"text": "A Rita estuda muito para passar no exame.",
+						"translation": "丽塔为了通过考试学习很用功。",
+						"focus": "passar",
+						"distractors": [
+							"passe",
+							"passa",
+							"passou"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-conjunctions-7",
+						"text": "Antes de sair, fecho sempre as janelas.",
+						"translation": "出门前，我总是把窗户关好。",
+						"focus": "Antes de",
+						"distractors": [
+							"Antes que",
+							"Antes",
+							"Antes da"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-conjunctions-8",
+						"text": "Depois de jantar, vamos ver um filme.",
+						"translation": "吃完晚饭，我们去看部电影。",
+						"focus": "Depois de",
+						"distractors": [
+							"Depois a",
+							"Depois",
+							"Depois da"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"para que",
+					"embora",
+					"antes que",
+					"até que",
+					"sem que",
+					"caso"
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "关系从句中的虚拟式：alguém que saiba",
+			"lesson": {
+				"id": "b1-conjuntivo-relative",
+				"level": "b1",
+				"title": "Alguém que saiba：关系从句中的虚拟式",
+				"summary": "描述一个还没有确定的人或事物（只要符合条件的任何一个，或者可能根本不存在）时，que 后面的动词用虚拟式：Procuro uma casa que tenha jardim。知道它确实存在时，用直陈式：Tenho uma casa que tem jardim。",
+				"pattern": [
+					"procuro / quero / preciso de + um, uma, alguém + que + 虚拟式：uma casa que tenha jardim",
+					"Há alguém que...? / não há nada que... / não conheço ninguém que + 虚拟式",
+					"真实、已知的人或事物 + que + 直陈式：Tenho uma casa que tem jardim."
+				],
+				"body": [
+					"带 que 的关系从句你已经学过：O homem que vive aqui é médico。当这个人或事物确实存在、而且你知道是哪一个时，que 后面的动词用直陈式（indicativo）。当你描述的是正在寻找、想要或需要的人或事物，又不知道它是否存在时，动词用虚拟式现在时（presente do conjuntivo）。Procuro um apartamento que tenha varanda（我在找一套带阳台的公寓：哪一套都行，只要有阳台）。这种情况常出现在 procurar、querer、precisar de 和 preferir 后面接 um、uma、algum 或 alguém 时，前提是你指的不是某个你知道的具体对象：Procuro um livro que deixei aqui ontem 说的是一本真实存在的书，所以 deixei 仍用直陈式。在 Há alguém que fale alemão? 或 Conheces algum restaurante que abra ao domingo? 这样的问句里也一样。这类问句里你也会听到直陈式（Há alguém que fala alemão?）；用虚拟式总是对的，所以就用虚拟式。主句动词是过去时的时候，要换成虚拟式过去未完成时（imperfeito do conjuntivo）：Procurava um apartamento que tivesse varanda。这个时态后面一课会学到。",
+					"否定句也是同样的道理。说某个人或事物不存在时，que 后面的动词用虚拟式：Não conheço ninguém que viva no Algarve；Não há nada que eu possa fazer。onde 也遵守同样的规则：Quero viver numa cidade onde haja praia。还要看一看引出这个人或事物的词。um、uma、algum 和 alguém 常常指一个还无法确定的对象，所以常常带出虚拟式。o 和 a 通常指一个可以确定的对象：Procuro a rapariga que trabalha aqui 指的是一个真实的、在这儿工作的女孩，只是你一时找不到她，所以动词仍用直陈式。",
+					"比较 Tenho uma casa que tem jardim 和 Procuro uma casa que tenha jardim。你有的房子是真实的，所以用 tem；你要找的房子可能并不存在，所以用 tenha。同样，Conheço uma rapariga que fala alemão 用 fala，因为你认识她，她也确实会说德语。中文“有花园的房子”不管房子是否存在，说法都一样，所以只需问自己一个问题：我知道这个人或事物确实存在吗？知道，就用直陈式；不知道，或者你说它不存在，就用虚拟式。"
+				],
+				"examples": [
+					{
+						"id": "b1-conjuntivo-relative-1",
+						"text": "Procuro um apartamento que tenha varanda.",
+						"translation": "我在找一套带阳台的公寓。",
+						"focus": "tenha",
+						"distractors": [
+							"tenhas",
+							"tenham",
+							"ter"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-relative-2",
+						"text": "Há aqui alguém que fale alemão?",
+						"translation": "这儿有人会说德语吗？",
+						"focus": "fale",
+						"distractors": [
+							"falem",
+							"falar",
+							"falas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-relative-3",
+						"text": "Não conheço ninguém que viva no Algarve.",
+						"translation": "我不认识住在阿尔加维的人。",
+						"focus": "viva",
+						"distractors": [
+							"vive",
+							"vivam",
+							"viver"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-relative-4",
+						"text": "Não há nada que eu possa fazer.",
+						"translation": "我什么也做不了。",
+						"focus": "possa",
+						"distractors": [
+							"posso",
+							"possas",
+							"poder"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-relative-5",
+						"text": "A Inês precisa de alguém que a ajude nas mudanças.",
+						"translation": "伊内丝需要一个人帮她搬家。",
+						"focus": "ajude",
+						"distractors": [
+							"ajudem",
+							"ajudar",
+							"ajuda"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-relative-6",
+						"text": "Quero viver numa cidade onde haja praia.",
+						"translation": "我想住在一个有海滩的城市。",
+						"focus": "haja",
+						"distractors": [
+							"hajam",
+							"haver",
+							"houvesse"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-relative-7",
+						"text": "Tenho uma casa que tem jardim.",
+						"translation": "我有一座带花园的房子。",
+						"focus": "tem",
+						"distractors": [
+							"tenha",
+							"têm",
+							"tenho"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-relative-8",
+						"text": "Conheço uma rapariga que fala alemão.",
+						"translation": "我认识一个会说德语的女孩。",
+						"focus": "fala",
+						"distractors": [
+							"fale",
+							"falam",
+							"falar"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "虚拟式将来时：quando puderes, se quiseres",
+			"lesson": {
+				"id": "b1-futuro-conjuntivo",
+				"level": "b1",
+				"title": "虚拟式将来时：quando puderes, se quiseres",
+				"summary": "虚拟式将来时（futuro do conjuntivo）用在 quando、se、assim que、enquanto、como、quem 和 onde 之后，谈以后可能发生的事：Quando puderes, liga-me。它在葡萄牙非常常用；规则动词的 eu 和 ele 形式看起来和不定式一样。",
+				"pattern": [
+					"eles falaram → falar, falares, falar, falarmos, falarem",
+					"fizer, tiver, puder, quiser, for (ser/ir), vier (vir), vir (ver), disser, houver, estiver, souber, der, puser",
+					"quando / se / assim que / enquanto / como / quem / onde + 虚拟式将来时：Se quiseres, vamos."
+				],
+				"body": [
+					"虚拟式将来时（futuro do conjuntivo）很好变。取过去完成时（pretérito perfeito）的 eles 形式，去掉 -ram，加上词尾 -r、-res、-r、-rmos、-rem：falaram 变成 falar, falares, falar, falarmos, falarem；comeram 变成 comer；abriram 变成 abrir。规则动词的 eu 和 ele 形式和不定式一模一样，所以你也许早就用过而没有察觉；而且这五个形式和你在 para todos perceberem、depois de eles chegarem 里见过的人称不定式（infinitivo pessoal）完全相同。靠前面的词来区分：在 para 或 depois de 这样的介词后面是人称不定式；在 quando、se 以及本课其他词后面是虚拟式将来时。不规则动词能清楚地显示这个时态：fizeram, fizer；tiveram, tiver；puderam, puder；quiseram, quiser；vieram, vier；disseram, disser；estiveram, estiver；souberam, souber；deram, der；puseram, puser。haver 变成 houver；表示“有”时只用单数：houve problemas（不说 houveram problemas），se houver problemas（不说 se houverem problemas）。ser 和 ir 共用一个来自 foram 的形式：se eu for 既可以是“如果我是”，也可以是“如果我去”。注意 ver 和 vir：viram 变成 vir（如果你看见），vieram 变成 vier（如果你来）。不规则动词不要照搬不定式：说 quando puderes，不说 quando poderes；说 se fores，不说 se ires；说 quando estiveres，不说 quando estares。ver 和 vir 连葡萄牙人自己也会弄错：se eu vier（如果我来），不说 se eu vir，后者的意思是“如果我看见”；而“如果我看见”要说 se eu vir，不说 se eu ver。",
+					"从句谈的是将来可能发生的事时，就用这个时态：用在 quando（当……时）、se（如果）、assim que 和 logo que（一……就）、enquanto（在……期间、只要）之后，也用在表示“无论怎样、无论谁、无论什么、无论哪里”的 como、quem、o que 和 onde 之后。Quando puderes, liga-me。Se quiseres, vamos ao cinema。Quem tiver bilhete pode entrar。Faz como quiseres。另一个动词通常用现在时、将来时、ir + 不定式或命令式。中文“你有空的时候”“如果你愿意”里动词没有变化，所以学习者很容易说成 quando podes。在葡萄牙，quando puderes 时时都能听到，口语和书面语都用，所以要养成习惯。有两个陷阱：在直接或间接疑问句里，quando 后面用直陈式（Quando vens? Não sei quando ele vem）；se 表示“是否”时也一样（Não sei se ele vem）。另外，se 承接的是你已经知道或认定为真的事（你看得见，或者别人刚刚说过）时，用现在时很正常：Se estás cansado, vai deitar-te（既然你说你累了）。如果只是假设，用虚拟式将来时也对：Se estiveres cansado, vai deitar-te。",
+					"Quando chove, costumo ir de autocarro para o trabalho 用的是现在时，不是虚拟式将来时。这是习惯，每次下雨都会这样；表示习惯和普遍事实时，quando、se 和 sempre que 后面用现在时：Se chove, fico em casa。enquanto 表示“此刻”或“通常”时也一样：Enquanto o jantar está no forno, ponho a mesa。Quando chover, levo o guarda-chuva 就不同了：它说的是还没到来的某一个下雨天。规则和指示也是着眼于以后可能出现的每一种情况，所以用虚拟式将来时：Quem chegar atrasado não pode entrar；Quando a água ferver, junta o arroz。所以要问自己：我说的是通常发生的事，还是将来才会发生的事？习惯用现在时（Quando chove...，Se chove...）；将来、规则和指示用虚拟式将来时（Quando chover...，Se chover...）。"
+				],
+				"examples": [
+					{
+						"id": "b1-futuro-conjuntivo-1",
+						"text": "Quando puderes, liga-me.",
+						"translation": "你有空的时候给我打个电话。",
+						"focus": "puderes",
+						"distractors": [
+							"poderes",
+							"pudesses",
+							"podias"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-futuro-conjuntivo-2",
+						"text": "Se quiseres, vamos ao cinema no sábado.",
+						"translation": "你愿意的话，我们星期六去看电影。",
+						"focus": "quiseres",
+						"distractors": [
+							"quereres",
+							"quisesses",
+							"quererás"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-futuro-conjuntivo-3",
+						"text": "Assim que chegarmos a Lisboa, mandamos-te uma mensagem.",
+						"translation": "我们一到里斯本就给你发消息。",
+						"focus": "chegarmos",
+						"distractors": [
+							"chegaríamos",
+							"chegássemos",
+							"chegaremos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-futuro-conjuntivo-4",
+						"text": "Faz como quiseres.",
+						"translation": "你想怎么做就怎么做。",
+						"focus": "quiseres",
+						"distractors": [
+							"quereres",
+							"quisesses",
+							"quererás"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-futuro-conjuntivo-5",
+						"text": "Quem tiver bilhete pode entrar já.",
+						"translation": "有票的人现在就可以进去。",
+						"focus": "tiver",
+						"distractors": [
+							"tiveres",
+							"terá",
+							"tivesse"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-futuro-conjuntivo-6",
+						"text": "Enquanto estiveres em Faro, fica na nossa casa.",
+						"translation": "你在法鲁期间就住我们家吧。",
+						"focus": "estiveres",
+						"distractors": [
+							"estivesses",
+							"estiveste",
+							"estares"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-futuro-conjuntivo-7",
+						"text": "Se fores ao Porto, visita a Ribeira.",
+						"translation": "如果你去波尔图，去里贝拉看看。",
+						"focus": "fores",
+						"distractors": [
+							"ires",
+							"fosses",
+							"vás"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-futuro-conjuntivo-8",
+						"text": "Quando chove, costumo ir de autocarro para o trabalho.",
+						"translation": "下雨的时候，我通常坐公共汽车去上班。",
+						"focus": "chove",
+						"distractors": [
+							"chovesse",
+							"chova",
+							"choveu"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "虚拟式过去未完成时",
+			"lesson": {
+				"id": "b1-imperfeito-conjuntivo",
+				"level": "b1",
+				"title": "虚拟式过去未完成时：queria que viesses",
+				"summary": "虚拟式过去未完成时（pretérito imperfeito do conjuntivo）用在过去时或条件式的主句动词之后：Queria que viesses，Pedi-lhe que esperasse。como se 之后和 se 引导的非真实条件句里也要用它。",
+				"pattern": [
+					"eles falaram → falasse, falasses, falasse, falássemos, falassem",
+					"fizesse, tivesse, fosse, estivesse, viesse, dissesse, pudesse, quisesse, soubesse",
+					"过去时或条件式 + que + 虚拟式过去未完成时：Pedi-lhe que esperasse."
+				],
+				"body": [
+					"虚拟式过去未完成时（pretérito imperfeito do conjuntivo）也是从过去完成时（pretérito perfeito）的 eles 形式构成的：去掉 -ram，加上 -sse、-sses、-sse、-ssemos、-ssem。falaram 变成 falasse, falasses, falasse, falássemos, falassem；comeram 变成 comesse；partiram 变成 partisse；saíram 变成 saísse。nós 形式要在 -ssemos 前面的元音上加重音符号，这个符号照搬该元音在 eles 形式里的读音：falaram → falássemos，partiram → partíssemos，comeram（闭口 e）→ comêssemos（还有 lêssemos），fizeram（开口 e）→ fizéssemos（还有 tivéssemos、estivéssemos、viéssemos、déssemos），viram → víssemos，foram（闭口 o）→ fôssemos。不规则动词也遵守同一规则，所以只要会过去完成时，就会这个时态：fizesse, tivesse, estivesse, viesse, dissesse, pudesse, quisesse, soubesse。foram 变成 fosse，ser 和 ir 都用它。",
+					"它的使用场合和虚拟式现在时相同（愿望、请求、情感、怀疑、é importante que、para que、embora），只是主句动词是过去时或条件式。Quero que venhas 变成 Queria que viesses（我当时想让你来，或者礼貌地说：我想请你来）。Peço ao Rui que espere 变成 Pedi ao Rui que esperasse。Era importante que todos estivessem a horas。Gostava que me dissesses a verdade。在葡萄牙的口语里，过去未完成时（queria、gostava、ia）通常代替条件式（quereria、gostaria、iria），特别是在礼貌地表达愿望时；不管用哪一个，que 后面的动词都用虚拟式过去未完成时：Gostava que viesses，Gostaria que viesses。在 como se（好像）之后，即使说的是现在，一般也用这个时态：O Tiago fala como se fosse o chefe。它还出现在 se 引导的非真实条件句里：Se tivesse tempo, ia contigo（ia = iria），下一课会练习。",
+					"例句 A Sofia quer que eu vá com ela 说明了另一面。quer 是现在时，所以虚拟式也保持现在时：用 vá，不用 fosse。一般来说，由主句动词的时态决定。主句是现在时、将来时或命令式：用虚拟式现在时。主句是过去完成时、过去未完成时或条件式：通常用虚拟式过去未完成时。中文动词没有时态变化，“我想让你来”和“我那时想让你来”里的“来”都一样，所以中国学习者很容易混用（queria que venhas，quer que eu fosse）。选第二个动词之前，先看第一个动词。（后面还会遇到两个例外：主句是过去完成时，但目的到现在仍在前面时，可以保留虚拟式现在时：Trouxe-te este livro para que o leias；主句是现在时，而虚拟式说的是过去的状态时，可以用过去未完成时：Duvido que ele soubesse a resposta。）"
+				],
+				"examples": [
+					{
+						"id": "b1-imperfeito-conjuntivo-1",
+						"text": "Queria que viesses jantar connosco.",
+						"translation": "我想请你来和我们一起吃晚饭。",
+						"focus": "viesses",
+						"distractors": [
+							"venhas",
+							"vieste",
+							"vinhas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-imperfeito-conjuntivo-2",
+						"text": "Pedi ao Rui que esperasse uns minutos.",
+						"translation": "我请鲁伊等几分钟。",
+						"focus": "esperasse",
+						"distractors": [
+							"esperou",
+							"esperava",
+							"esperar"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-imperfeito-conjuntivo-3",
+						"text": "O Tiago fala como se fosse o chefe.",
+						"translation": "蒂亚戈说起话来好像他是老板似的。",
+						"focus": "fosse",
+						"distractors": [
+							"é",
+							"seja",
+							"foi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-imperfeito-conjuntivo-4",
+						"text": "Era importante que todos estivessem a horas.",
+						"translation": "当时重要的是大家都要准时。",
+						"focus": "estivessem",
+						"distractors": [
+							"estejam",
+							"estavam",
+							"estivesse"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-imperfeito-conjuntivo-5",
+						"text": "Gostava que me dissesses a verdade.",
+						"translation": "我希望你跟我说实话。",
+						"focus": "dissesses",
+						"distractors": [
+							"digas",
+							"disseste",
+							"dizias"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-imperfeito-conjuntivo-6",
+						"text": "Os meus pais não queriam que eu saísse sozinho.",
+						"translation": "我父母那时不想让我一个人出去。",
+						"focus": "saísse",
+						"distractors": [
+							"saia",
+							"saí",
+							"saíssem"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-imperfeito-conjuntivo-7",
+						"text": "A professora explicou tudo outra vez para que percebêssemos.",
+						"translation": "老师把一切又讲了一遍，好让我们听懂。",
+						"focus": "percebêssemos",
+						"distractors": [
+							"percebíamos",
+							"percebemos",
+							"perceberíamos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-imperfeito-conjuntivo-8",
+						"text": "A Sofia quer que eu vá com ela.",
+						"translation": "索菲亚想让我跟她一起去。",
+						"focus": "vá",
+						"distractors": [
+							"fosse",
+							"vou",
+							"ir"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "Se：真实条件和非真实条件",
+			"lesson": {
+				"id": "b1-conditions",
+				"level": "b1",
+				"title": "Se：真实条件和非真实条件（se chover, se tivesse）",
+				"summary": "真实或可能实现的将来条件用 se + 虚拟式将来时（Se chover, fico em casa）；关于现在的条件用 se + 直陈式现在时（Se estás cansada, vai deitar-te）。非真实或不太可能的条件用 se + 虚拟式过去未完成时（Se tivesse tempo, ia contigo）。",
+				"pattern": [
+					"se + 虚拟式将来时，另一半用现在时、将来时或命令式：Se chover, fico em casa.",
+					"se + 虚拟式过去未完成时，另一半用条件式（口语：过去未完成时）：Se tivesse tempo, ia contigo.",
+					"se = 是否，+ 直陈式：Não sei se ele vem."
+				],
+				"body": [
+					"se（如果）引出一个条件。条件是真实的或可能实现的、并且关乎将来时，se 后面的动词用虚拟式将来时（futuro do conjuntivo），这个时态前面一课已经学过：se chover（如果下雨），se puderes（如果你可以），se tivermos tempo（如果我们有时间）。中文“如果明天下雨”里动词不变，所以学习者常常想说明天的事却写成 se chove。在规范的欧洲葡萄牙语里，这听起来是错的。句子的另一半用现在时、将来时或命令式：Se chover, fico em casa。Se puderes, liga-me。条件关乎现在（此刻可能是真的，或者别人刚刚告诉你）时，se 后面用现在时：Se estás cansada, vai deitar-te。表示一般规律时，两种都用：Se misturas azul e amarelo, dá verde，或 Se misturares azul e amarelo, dá verde（蓝色和黄色混在一起就成了绿色）。关于过去、可能属实的条件，用直陈式的过去时：Se ele disse isso, enganou-se（如果他那么说了，那他就错了）。关于过去的非真实条件（se tivesse sabido，要是我早知道）要用复合时态，这里不讲。",
+					"条件是非真实的或不太可能的（你想象出来的：现在不是真的，或者不指望它会发生）时，用 se + 虚拟式过去未完成时（pretérito imperfeito do conjuntivo）：se tivesse, se fosse, se pudesse, se soubesse。比较 Se ganharmos a lotaria（这有可能发生）和 Se ganhássemos a lotaria（我们并不指望）。书面语里，另一半用条件式（condicional）：Se tivesse tempo, iria contigo。在葡萄牙的日常口语里，人们常常改用过去未完成时（pretérito imperfeito）：Se tivesse tempo, ia contigo。两种都对，用过去未完成时只是听起来更随意。请记住固定说法 Se eu fosse a ti（如果我是你）。在条件句里，有三种形式绝不能直接放在 se 后面：将来时（绝不说 se choverá）、条件式（绝不说 se teria）和虚拟式现在时（绝不说 se tenha）。两种句型也不要混用：se tiver 配 fico 或 ficarei，se tivesse 配 ficava 或 ficaria。",
+					"并不是每个 se 都是“如果”。在 saber、perguntar、ver 或 não ter a certeza 后面，se 的意思是“是否”，引出的是间接疑问句，而不是条件。这时动词和直接问句一样用直陈式（indicativo）。Ele vem? 变成 Não sei se ele vem（我不知道他来不来）。Pergunta-lhe se ela já chegou（问问他她到了没有）。与条件句里的 se 不同，表示“是否”的 se 后面也可以用将来时或条件式：Não sei se ele virá，Perguntei se ele viria。有个简单的检验方法：如果中文能说成“是否”或“……不……”（来不来、到没到），那就是间接疑问，用直陈式。如果只能理解为“如果”，那就是条件，按上面的规则：可能的将来用虚拟式将来时（se chover），现在为真的事用现在时（se estás cansada），真实的过去用直陈式过去时（se ele disse），想象的事用虚拟式过去未完成时（se chovesse）。"
+				],
+				"examples": [
+					{
+						"id": "b1-conditions-1",
+						"text": "Se chover amanhã, fico em casa a ler.",
+						"translation": "如果明天下雨，我就待在家里看书。",
+						"focus": "chover",
+						"distractors": [
+							"chovesse",
+							"choverá",
+							"chova"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditions-2",
+						"text": "Se puderes, liga-me logo à noite.",
+						"translation": "你方便的话，今晚给我打个电话。",
+						"focus": "puderes",
+						"distractors": [
+							"pudesses",
+							"poderes",
+							"possas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditions-3",
+						"text": "Se tivesse mais tempo, ia contigo ao Porto.",
+						"translation": "要是我有更多时间，我就跟你去波尔图了。",
+						"focus": "tivesse",
+						"distractors": [
+							"tiver",
+							"tenho",
+							"teria"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditions-4",
+						"text": "Se eu fosse a ti, falava com a diretora.",
+						"translation": "我要是你，就去跟女主任谈谈。",
+						"focus": "fosse",
+						"distractors": [
+							"for",
+							"seria",
+							"sou"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditions-5",
+						"text": "Se ganhássemos a lotaria, compraríamos uma casa no Algarve.",
+						"translation": "要是我们中了彩票，我们就在阿尔加维买一座房子。",
+						"focus": "compraríamos",
+						"distractors": [
+							"compramos",
+							"compraremos",
+							"comprássemos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditions-6",
+						"text": "Se estás cansada, vai deitar-te mais cedo.",
+						"translation": "你要是累了，就早点去睡吧。",
+						"focus": "estás",
+						"distractors": [
+							"estivesses",
+							"estejas",
+							"estarás"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditions-7",
+						"text": "Não sei se o Pedro vem ao jantar.",
+						"translation": "我不知道佩德罗来不来吃晚饭。",
+						"focus": "vem",
+						"distractors": [
+							"vier",
+							"viesse",
+							"venha"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 10,
+			"label": "人称不定式：para fazermos",
+			"lesson": {
+				"id": "b1-personal-infinitive",
+				"level": "b1",
+				"title": "人称不定式：para fazermos, antes de chegarem",
+				"summary": "葡萄牙语的不定式可以带人称词尾：falares、falarmos、falarem。不定式有自己的主语时，就用这种人称不定式（infinitivo pessoal），主要用在介词和 é melhor 之后：para tu perceberes，antes de eles chegarem，é melhor irmos。",
+				"pattern": [
+					"falar, falares, falar, falarmos, falarem（eu 和 ele/ela：不加词尾）",
+					"介词 +（主语）+ 人称不定式：para tu perceberes, antes de eles chegarem, ao chegarmos",
+					"para que percebas = para perceberes；É melhor irmos."
+				],
+				"body": [
+					"葡萄牙语有一样大多数语言都没有的东西：带人称词尾的不定式，即人称不定式（infinitivo pessoal）。构成方法：在不定式后面，tu 加 -es，nós 加 -mos，eles、elas 和 vocês 加 -em：falar, falares, falar, falarmos, falarem。eu、ele、ela、você 和 o senhor 什么也不加，所以看起来和普通不定式一样。它没有不规则形式：sermos, termos, fazermos, irem, porem。只有原形 pôr 带重音符号，所以 pores、pormos、porem 都不带。注意不要和虚拟式将来时（futuro do conjuntivo）混淆。规则动词（se falarmos）和只在现在时不规则的动词（se pedirmos、se ouvirmos）两者形式相同，但过去完成时不规则的动词（fiz、tive、fui）就不同了：para fazermos 但 se fizermos，para termos 但 se tivermos，é melhor irmos 但 se formos。特别要注意 ver 和 vir：para vermos 但 se virmos，para virmos 但 se viermos。",
+					"不定式有自己的主语时，就用人称不定式，特别是这个主语和主句动词的主语不同，或者你想说清楚是谁做这件事的时候。它最常用在 para（为了）、antes de、depois de、sem、até 和 ao（在……时）这些介词后面：para tu perceberes，antes de eles chegarem，ao chegarmos（我们一到）。它也用在 é melhor、é importante 和 é preciso 后面：É melhor irmos。它常常代替 que 加虚拟式的从句，说话人喜欢它，因为更简短：para que percebas = para perceberes，antes que eles cheguem = antes de eles chegarem。在规范的书面语里，de 不和主语的冠词缩合：antes de os alunos chegarem。口语里也能听到 antes dos alunos chegarem。",
+					"不要处处都加词尾。不定式用来补足一个动词、并且和它共用主语时，用普通不定式。这包括直接接不定式的动词（querer、poder、saber、ir）和带固定介词的动词（gostar de、ter de、começar a、acabar de）：Queremos sair cedo，绝不说 queremos sairmos；Temos de sair，绝不说 temos de sairmos。Vocês podem entrar。词尾用在不定式有自己主语的地方，主要是 para、antes de、depois de、sem 和 ao 这些介词后面，以及 é melhor 后面。在这些介词后面，如果主语和主句动词的主语相同，两种形式都可以：Lavámos as mãos antes de comer，或 antes de comermos。"
+				],
+				"examples": [
+					{
+						"id": "b1-personal-infinitive-1",
+						"text": "Vou explicar outra vez para tu perceberes melhor.",
+						"translation": "我再解释一遍，好让你更明白。",
+						"focus": "perceberes",
+						"distractors": [
+							"perceber",
+							"percebes",
+							"perceberem"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-personal-infinitive-2",
+						"text": "Temos de sair antes de eles chegarem.",
+						"translation": "我们得在他们到之前离开。",
+						"focus": "chegarem",
+						"distractors": [
+							"chegar",
+							"chegam",
+							"chegamos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-personal-infinitive-3",
+						"text": "É melhor irmos de comboio para o Porto.",
+						"translation": "我们最好坐火车去波尔图。",
+						"focus": "irmos",
+						"distractors": [
+							"vamos",
+							"iremos",
+							"formos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-personal-infinitive-4",
+						"text": "Ao chegarmos a Coimbra, ligámos à Rita.",
+						"translation": "我们一到科英布拉，就给丽塔打了电话。",
+						"focus": "chegarmos",
+						"distractors": [
+							"chegamos",
+							"chegámos",
+							"chegaremos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-personal-infinitive-5",
+						"text": "Obrigado por me ajudares com as malas.",
+						"translation": "谢谢你帮我拿行李箱。",
+						"focus": "ajudares",
+						"distractors": [
+							"ajudas",
+							"ajudaste",
+							"ajudasses"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-personal-infinitive-6",
+						"text": "Fechei a janela para as crianças não terem frio.",
+						"translation": "我关上了窗户，免得孩子们着凉。",
+						"focus": "terem",
+						"distractors": [
+							"ter",
+							"tenham",
+							"têm"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-personal-infinitive-7",
+						"text": "Nós queremos sair cedo amanhã.",
+						"translation": "我们明天想早点出发。",
+						"focus": "sair",
+						"distractors": [
+							"sairmos",
+							"saímos",
+							"sairemos"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 11,
+			"label": "两个代词连用：mo, lho",
+			"lesson": {
+				"id": "b1-clitic-contractions",
+				"level": "b1",
+				"title": "两个代词连用：mo, to, lho",
+				"summary": "间接宾语代词和直接宾语代词碰在一起时，欧洲葡萄牙语把它们合成一个词：me + o = mo，te + a = ta，lhe + os = lhos。在葡萄牙，这在书面语里是常规，日常口语里也很常见：Dá-mo。Ela deu-ma。Já lho disse。",
+				"pattern": [
+					"me + o, a, os, as = mo, ma, mos, mas；te + o, a, os, as = to, ta, tos, tas",
+					"lhe 或 lhes + o, a, os, as = lho, lha, lhos, lhas",
+					"Dá-mo. Ela deu-ma. Já lho disse."
+				],
+				"body": [
+					"有时一个动词带两个宾语代词：一个间接宾语代词（me、te、lhe、lhes）和一个直接宾语代词（o、a、os、as）。这时欧洲葡萄牙语把它们合成一个词：间接宾语代词在前，去掉它的 e，再接上直接宾语代词：me + o = mo，te + a = ta，lhe + os = lhos。这样就得到 mo, ma, mos, mas；to, ta, tos, tas；以及 lho, lha, lhos, lhas。lhes 也变成 lho，所以 Dei-lho 可以是“我把它给了他”“给了她”“给了您”或“给了他们”。后一部分和“东西”一致，而不是和“人”一致：书（o livro）用 mo，钥匙（a chave）用 ma，票（os bilhetes）用 mos。中文说“给我”时，那个东西常常干脆不说出来（“那本书是我的，给我吧”），葡萄牙语却要用 o、a、os、as 把它点出来，还要分阴阳性和单复数。和 nos、vos 连用时，s 脱落，直接宾语代词变成 lo：no-lo, vo-las。这些形式很正式，认得就行。",
+					"这对代词放在单个代词该放的位置。在普通陈述句或命令句里，它用连字符接在动词后面：Dá-mo（把它给我），Ela deu-ma（她把它给了我），Podes dar-lhos?（你能把它们给他吗？）因为 mo、to、lho 等都以辅音开头，动词在它们前面保留词尾的 r 或 s，这和单用 o、a、os、as 时（dá-los，damo-lo）不同：说 dar-lhos，不说 dá-lhos；说 damos-lho，不说 damo-lho。在 não、já、nunca、também、que、quem 等触发词后面，它移到动词前面，不加连字符：Já lho disse（我已经跟他说过了），Não ta dou（我不给你）。两个代词绝不能分开：dá-me-o 和 lhe-o 在欧洲葡萄牙语里都是错的。在巴西，这种缩合形式几乎不用；但在葡萄牙，它们在书面语里是常规，日常口语里也很常见，特别是 mo 和 lho。",
+					"只有真的有直接宾语代词时才缩合。在 dizer、perguntar 或 pedir 后面，所说的内容往往是一个带 que 的完整从句，这时只用 lhe：Disse-lhe que não podia ir（我跟他说我去不了），绝不说 disse-lho que。在随意的日常口语里，意思清楚时，人们也常常省掉直接宾语代词：Já lhe disse，Dás-me?（你给我吗？），Empresto-te。这很正常，但在规范的书面语里，缩合形式才是欧洲葡萄牙语的标准。"
+				],
+				"examples": [
+					{
+						"id": "b1-clitic-contractions-1",
+						"text": "Esse livro é meu. Dá-mo, por favor.",
+						"translation": "那本书是我的。请把它给我。",
+						"focus": "Dá-mo",
+						"distractors": [
+							"Dá-me-o",
+							"Dá-ma",
+							"Mo dá"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-clitic-contractions-2",
+						"text": "A Rita pediu-me a chave e eu dei-lha logo.",
+						"translation": "丽塔向我要钥匙，我马上就给了她。",
+						"focus": "dei-lha",
+						"distractors": [
+							"dei-lho",
+							"dei-ma",
+							"dei-lhe-a"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-clitic-contractions-3",
+						"text": "Deste o recado à Sofia? Sim, já lho dei.",
+						"translation": "你把口信转告索菲亚了吗？转告了，我已经告诉她了。",
+						"focus": "lho",
+						"distractors": [
+							"lha",
+							"mo",
+							"lhe-o"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-clitic-contractions-4",
+						"text": "Pedi a receita à avó e ela deu-ma.",
+						"translation": "我向奶奶要那个食谱，她就给了我。",
+						"focus": "deu-ma",
+						"distractors": [
+							"deu-mo",
+							"deu-me-a",
+							"ma deu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-clitic-contractions-5",
+						"text": "O Tiago precisa dos bilhetes. Podes dar-lhos?",
+						"translation": "蒂亚戈需要那些票。你能把票给他吗？",
+						"focus": "dar-lhos",
+						"distractors": [
+							"dar-lhe-os",
+							"dar-lho",
+							"dar-lha",
+							"dá-lhos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-clitic-contractions-6",
+						"text": "Se precisares do meu carro, eu empresto-to.",
+						"translation": "如果你需要我的车，我借给你。",
+						"focus": "empresto-to",
+						"distractors": [
+							"empresto-ta",
+							"empresto-te-o",
+							"to empresto"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-clitic-contractions-7",
+						"text": "Disse-lhe que não podia ir à festa.",
+						"translation": "我跟他说我去不了聚会。",
+						"focus": "Disse-lhe",
+						"distractors": [
+							"Disse-lho",
+							"Disse-o",
+							"Lhe disse"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 12,
+			"label": "动词中间的代词：dar-lhe-ei",
+			"lesson": {
+				"id": "b1-mesoclisis",
+				"level": "b1",
+				"title": "动词中间的代词：dar-lhe-ei, dir-te-ia",
+				"summary": "在将来时和条件式里，本该放在动词后面的代词要插进动词中间：dar-lhe-ei，dir-te-ia，fá-lo-ei。这属于正式的欧洲葡萄牙语书面语，要学会认；口语里说 Vou dizer-te，或者在 não 之后把代词放到动词前面。",
+				"pattern": [
+					"词干 + 代词 + 词尾：dar-lhe-ei, dir-te-ia, far-se-á",
+					"和 o, a, os, as 连用时 r 脱落：fá-lo-ei, comprá-la-ia, vê-los-emos",
+					"口语：Vou dizer-te。触发词之后：Não te direi."
+				],
+				"body": [
+					"将来时（futuro）和条件式（condicional）是在不定式的基础上构成的：dar + ei = darei，dar + ia = daria。dizer、fazer 和 trazer 用 dir-、far- 和 trar-：direi, faria, trarei。当这些动词后面要跟一个代词时，欧洲葡萄牙语把代词放进动词中间，夹在词干和词尾之间，用两个连字符隔开：dar-lhe-ei（我会给他、她或您），dir-te-ia（我会告诉你），far-se-á（会被做好），ver-nos-emos（我们会见面）。和 o、a、os、as 连用时，词干的 r 脱落，代词变成 lo、la、los、las。这时词尾的 a 加锐音符，e 加扬抑符：fá-lo-ei（我会做这件事），comprá-la-ia（我会买下它），vê-los-emos（我们会见到他们）。词尾的 o 加扬抑符：pô-lo-ei（我会把它放好）。词尾的 i 通常不加符号：di-lo-ei（我会说出来），parti-lo-ei（我会把它打破）。以 -uir 和 -air 结尾的动词是例外，因为 i 紧跟在另一个元音后面并且重读：construí-lo-emos（我们会把它建起来），incluí-la-ia（我会把它包括进去）。这叫作中位式（mesoclisis）。",
+					"中位式属于正式的欧洲葡萄牙语书面语：公函、法律、报纸、书籍和某些讲话。阅读时要认得它，但自己不必会用。日常口语里没有人说 dar-lhe-ei，而是用 ir + 不定式（Vou dizer-te，口语里也常说 Vou-te dizer）、用现在时表示将来（Amanhã dou-lhe a resposta），或者用过去未完成时代替条件式（Se pudesse, dizia-te）。绝不能把代词放在整个动词后面（darei-lhe，diria-te）：这在欧洲葡萄牙语里就是错的。把代词放在句首（Lhe darei）是巴西用法，在葡萄牙也是错的。",
+					"只有在代词本该放在动词后面的地方才会出现中位式。如果动词前面有触发词（não、nunca、já、também、que、quem 或 se），代词就放在整个动词前面，将来时或条件式保持完整：Não lhe direi nada（我什么也不会告诉他），Disse que te telefonaria（他说他会给你打电话）。动词前面的主语不是触发词：Eu dar-lhe-ei a resposta，A reunião realizar-se-á amanhã（不说 eu lhe darei，那是巴西用法）。例外是 ninguém、alguém 或 tudo 这类主语，它们是触发词：Ninguém lhe dirá nada。se 只在它自己的从句里才是触发词：Não sei se lhe direi（我不知道会不会告诉他）。跟在 se 从句后面的主句保持正常语序：Se pudesse, dir-te-ia a verdade（口语：dizia-te）。有触发词时没有什么可拆开的，所以代词的位置在口语和书面语里都一样。不过在日常口语里，人们还是更常说 Não lhe vou dizer nada 或 Não lhe digo nada。"
+				],
+				"examples": [
+					{
+						"id": "b1-mesoclisis-1",
+						"text": "Dar-lhe-ei uma resposta até sexta-feira.",
+						"translation": "我会在星期五之前给您答复。",
+						"focus": "Dar-lhe-ei",
+						"distractors": [
+							"Darei-lhe",
+							"Lhe darei",
+							"Dar-ei-lhe"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-mesoclisis-2",
+						"text": "A reunião realizar-se-á no gabinete do diretor.",
+						"translation": "会议将在主任办公室举行。",
+						"focus": "realizar-se-á",
+						"distractors": [
+							"realizará-se",
+							"realizar-se-ão",
+							"realizar-se-ei"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-mesoclisis-3",
+						"text": "Se pudesse, dir-te-ia a verdade.",
+						"translation": "要是可以的话，我会把真相告诉你。",
+						"focus": "dir-te-ia",
+						"distractors": [
+							"diria-te",
+							"dir-te-ei",
+							"dizer-te-ia"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-mesoclisis-4",
+						"text": "Quanto aos documentos, enviá-los-emos amanhã por correio.",
+						"translation": "至于那些文件，我们明天会邮寄过去。",
+						"focus": "enviá-los-emos",
+						"distractors": [
+							"enviaremo-los",
+							"enviar-os-emos",
+							"enviá-las-emos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-mesoclisis-5",
+						"text": "Esta casa agrada-me muito. Comprá-la-ia, se o preço não fosse tão elevado.",
+						"translation": "这座房子我很喜欢。要不是价格这么高，我就把它买下来了。",
+						"focus": "Comprá-la-ia",
+						"distractors": [
+							"Compraria-a",
+							"Comprar-a-ia",
+							"Comprá-lo-ia"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-mesoclisis-6",
+						"text": "Logo à noite vou dizer-te o que aconteceu.",
+						"translation": "今晚我会告诉你发生了什么。",
+						"focus": "dizer-te",
+						"distractors": [
+							"dir-te",
+							"dir-te-ei",
+							"direi-te"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-mesoclisis-7",
+						"text": "Não lhe direi nada sem falar com o advogado.",
+						"translation": "在和律师谈之前，我什么也不会告诉他。",
+						"focus": "lhe direi",
+						"distractors": [
+							"dir-lhe-ei",
+							"direi-lhe",
+							"lhe-direi"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 13,
+			"label": "再谈代词的位置",
+			"lesson": {
+				"id": "b1-clitic-placement-2",
+				"level": "b1",
+				"title": "再谈代词的位置：alguém me ligou, estou a vê-lo",
+				"summary": "alguém、ninguém、toda a gente、também、só、até 以及 Deus te ajude 这类祝愿，会把宾语代词拉到动词前面。用 estar a 时，代词放在 estar 或不定式上；在 para、de、sem 之后，放在不定式前后都行，但绝不能放在句首。",
+				"pattern": [
+					"alguém, ninguém, toda a gente, todos + 代词 + 动词：Alguém me ligou. Ninguém o viu.",
+					"também, só, até, já + 代词 + 动词：Também te vi。祝愿：Deus te ajude!",
+					"Estou a vê-lo = Estou-o a ver；para te ver = para ver-te"
+				],
+				"body": [
+					"你已经知道，在普通陈述句里，宾语代词用连字符接在动词后面（Vejo-te amanhã），而 não、nunca、疑问词和 que 会把它拉到动词前面。还有一些词也有同样的作用。主语是 alguém（有人）、ninguém（没有人）、toda a gente 或 todos（大家）、tudo（一切）或 nada（什么也没有）时，代词放在动词前面：Alguém me ligou（有人给我打了电话），Ninguém o viu（没人看见他），Toda a gente a conhece（大家都认识她）。toda a gente 是日常用来表示“大家”的说法，动词用单数（巴西葡萄牙语说 todo mundo）；todos 听起来更正式，用法相同：Todos a conhecem。用 toda a gente 和 todos 时，你也会听到代词放在动词后面，但放在前面最稳妥。放在动词前面的某些短副词也会拉动代词：também（也）、só（只）、até（甚至）、já（已经）、ainda（还）和 sempre（总是）。所以说 Eu também te vi（我也看见你了），Só nos falta o pão（我们只差面包了），Já lhe disse（我已经跟他或她说了），Sempre te disse que ele era assim（我一直跟你说他就是这样的）。só 或 até 放在名词主语前面时也是这样：Até o meu pai se riu（连我爸爸都笑了），Só a Rita me ligou（只有丽塔给我打了电话）。这里拉动代词的是 até 或 só，而不是 o meu pai 或 a Rita。其他副词，如 ontem、hoje、amanhã 或 depois，不拉动代词：Ontem vi-te na rua，Depois disse-lhe a verdade。",
+					"祝愿和感叹句前面有其他成分时，代词也放在动词前面。祝愿用虚拟式现在时（presente do conjuntivo）：Deus te ajude!（愿上帝保佑你！），Que tudo lhe corra bem!（祝他或她一切顺利！）。如果动词在最前面，比如 Valha-me Deus!（天哪！），代词就跟在动词后面。带 que 或 como 的感叹句也一样：Que bem te fica esse casaco!（这件外套你穿着真好看！）。用 estar a + 不定式时有两种选择：代词接在不定式上，Estou a vê-lo；或者接在 estar 上，Estou-o a ver。有 não 时，代词放在 estar 前面，或者留在不定式上：Não o estou a ver，Não estou a vê-lo。在葡萄牙，代词绝不能放在 a 和不定式之间，不管是 estar a，还是其他任何“动词 + a”（começar a、voltar a、aprender a）：说 Comecei a conhecer-te，Voltei a ver-te，不说 Comecei a te conhecer 或 Voltei a te ver（巴西用法）。和 estar a 一样，代词也可以放在第一个动词上：Voltei-o a ver，Nunca mais o voltei a ver。在其他介词（para、de、sem）加不定式之后，两种语序都对：para te ver 或 para ver-te，Gosto de te ouvir 或 Gosto de ouvir-te。口语里前一种更常见。",
+					"有一条规则没有例外：在欧洲葡萄牙语里，句子绝不能以非重读代词开头。Me chamo Rita 是巴西用法；在葡萄牙要说 Chamo-me Rita。还要仔细看主语：只有 alguém、ninguém、toda a gente 这类词才会拉动代词。普通主语，比如人名或名词，本身不会拉动代词。所以说 Alguém me ligou ontem à noite，但说 A Rita ligou-me ontem à noite。学习者常常学会了 Alguém me ligou，就接着写出 A Rita me ligou：换成人名并不改变什么，代词仍然放在动词后面。人称代词作主语时也一样：说 Ele ligou-me，Eu amo-te，不说 Ele me ligou，Eu te amo（巴西用法）。"
+				],
+				"examples": [
+					{
+						"id": "b1-clitic-placement-2-1",
+						"text": "Alguém me ligou enquanto eu tomava banho.",
+						"translation": "我洗澡的时候，有人给我打了电话。",
+						"focus": "me ligou",
+						"distractors": [
+							"ligou-me",
+							"me liguei"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-clitic-placement-2-2",
+						"text": "Ninguém nos disse que a reunião era hoje.",
+						"translation": "没人告诉我们会议是今天。",
+						"focus": "nos disse",
+						"distractors": [
+							"disse-nos",
+							"nos disseram"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-clitic-placement-2-3",
+						"text": "Aqui no bairro, toda a gente a conhece.",
+						"translation": "在这一带，大家都认识她。",
+						"focus": "a conhece",
+						"distractors": [
+							"lhe conhece",
+							"a conhecem"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-clitic-placement-2-4",
+						"text": "Eu também te vi na festa da Sofia.",
+						"translation": "我也在索菲亚的聚会上看见你了。",
+						"focus": "te vi",
+						"distractors": [
+							"vi-te",
+							"te viu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-clitic-placement-2-5",
+						"text": "Deus te ajude no exame de amanhã!",
+						"translation": "愿上帝保佑你明天考试顺利！",
+						"focus": "te ajude",
+						"distractors": [
+							"ajude-te",
+							"te ajudes"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-clitic-placement-2-10",
+						"text": "Estou à procura da Rita, mas não a estou a ver.",
+						"translation": "我在找丽塔，可是没看见她。",
+						"focus": "a estou",
+						"distractors": [
+							"estou-a",
+							"lhe estou"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-clitic-placement-2-9",
+						"text": "Voltei a ver-te ontem no café.",
+						"translation": "我昨天在咖啡馆又见到你了。",
+						"focus": "ver-te",
+						"distractors": [
+							"te ver",
+							"vê-te"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-clitic-placement-2-8",
+						"text": "A Rita ligou-me ontem à noite.",
+						"translation": "丽塔昨天晚上给我打了电话。",
+						"focus": "ligou-me",
+						"distractors": [
+							"me ligou",
+							"liguei-me"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 14,
+			"label": "过去先完成时：tinha feito",
+			"lesson": {
+				"id": "b1-mais-que-perfeito",
+				"level": "b1",
+				"title": "过去先完成时：tinha feito，过去的过去",
+				"summary": "tinha + 过去分词表示某件事在过去某个时刻之前就已经发生了：Quando cheguei, ele já tinha saído。单词形式（fizera、dissera）属于书面语，认得就行。",
+				"pattern": [
+					"ter 的过去未完成时 + 过去分词：eu tinha falado, tu tinhas comido, ele tinha saído",
+					"nós tínhamos feito, eles tinham visto",
+					"书面语：falara, fizera, dissera = tinha falado, tinha feito, tinha dito"
+				],
+				"body": [
+					"过去先完成时（pretérito mais-que-perfeito）表示“在那之前已经做了”。它由 ter 的过去未完成时（pretérito imperfeito）加过去分词构成：eu tinha falado, tu tinhas comido, ele tinha saído, nós tínhamos feito, eles tinham visto。在 ter 后面，过去分词永远不变：A Ana tinha saído，As raparigas tinham chegado。不规则的过去分词就是你已经学过的那些：feito, dito, visto, escrito, aberto, posto, vindo。宾语代词在普通陈述句里放在 tinha 后面（Tinha-lhe dito），在 já、não、nunca 等词后面放在 tinha 前面（Ela já o tinha comprado），但绝不能接在过去分词上：不说 Tinha dito-lhe。在正式书面语里，你还会看到用 haver 代替 ter：havia feito = tinha feito。",
+					"某件事发生在过去另一个时刻之前时，就用这个时态：Quando cheguei à estação, o comboio já tinha partido（火车先开走了，然后我才到）。中文只用“已经……了”就能表达，“我到车站的时候，火车已经开了”；葡萄牙语却必须用 tinha partido，不能用 partiu。它和 já（已经）、ainda não（还没有）、nunca（从来没有）搭配得很好：Ainda não tínhamos jantado，A Sofia nunca tinha visto o mar。比较：Quando cheguei, ele saiu 意思是我一到他就走了；Quando cheguei, ele já tinha saído 意思是我来之前他就已经走了。说话人原话用的是过去完成时（pretérito perfeito）时，转述也用这个时态：“Já li o livro”变成 O Miguel disse-me que já tinha lido o livro。在小说、报纸和正式书面语里，你还会遇到一种单词形式：fizera, dissera, chegara, falara。它来自过去完成时的 eles 形式，把 -ram 换成 -ra：fizeram, fizera；disseram, dissera。意思和 tinha feito、tinha dito 一样。注意重音：falara（那时已经说过）不是 falará（将会说）。这种形式认得就行；说话时请用 tinha + 过去分词。例外是日常口语里常用的几个固定说法，其中这个形式已经失去了“已经”的意思：Quem me dera!（但愿如此！要是……就好了！）和 Pudera!（难怪！）。",
+					"中文的“已经……了”既可以说现在，也可以说过去，葡萄牙语的 já 也能和两个时态连用。如果某件事已经完成、而且和现在有关，就用过去完成时加 já，不用 tinha。八点零五分时你说 O comboio das oito já partiu, por isso temos de apanhar o próximo（八点那班火车已经开走了）。tinha partido 需要过去的另一个时刻，比如 Quando cheguei。也不要用 tenho + 过去分词表示“已经做了”：tenho feito 即复合过去完成时（pretérito perfeito composto），表示一直重复或持续到现在的事（“最近一直在做”），比如 Tenho trabalhado muito（我最近一直工作很忙）或 Tenho estado doente（我最近一直病着）。"
+				],
+				"examples": [
+					{
+						"id": "b1-mais-que-perfeito-1",
+						"text": "Quando chegámos ao cinema, o filme já tinha começado.",
+						"translation": "我们到电影院的时候，电影已经开始了。",
+						"focus": "tinha começado",
+						"distractors": [
+							"tinha começada",
+							"tem começado",
+							"tinham começado"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-mais-que-perfeito-2",
+						"text": "A Sofia nunca tinha visto o mar antes daquela viagem.",
+						"translation": "那次旅行之前，索菲亚从来没见过大海。",
+						"focus": "tinha visto",
+						"distractors": [
+							"tinha vido",
+							"tinha vista",
+							"tenho visto"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-mais-que-perfeito-3",
+						"text": "Nós ainda não tínhamos jantado quando o João telefonou.",
+						"translation": "若昂打电话来的时候，我们还没吃晚饭。",
+						"focus": "tínhamos jantado",
+						"distractors": [
+							"tinham jantado",
+							"tínhamos jantar",
+							"temos jantado"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-mais-que-perfeito-4",
+						"text": "O Miguel disse-me que já tinha lido o livro.",
+						"translation": "米格尔跟我说，他已经读过那本书了。",
+						"focus": "tinha lido",
+						"distractors": [
+							"tinha lida",
+							"tem lido",
+							"tinha ler"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-mais-que-perfeito-5",
+						"text": "Ofereci-lhe o livro, mas ela já o tinha comprado.",
+						"translation": "我送了她那本书，可是她已经买过了。",
+						"focus": "tinha comprado",
+						"distractors": [
+							"tinha comprada",
+							"tinha comprar",
+							"tem comprado"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-mais-que-perfeito-6",
+						"text": "Ele nunca contou a ninguém o que fizera naquela noite.",
+						"translation": "他从来没跟任何人说过那天晚上他做了什么。",
+						"focus": "fizera",
+						"distractors": [
+							"fazera",
+							"fezera"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-mais-que-perfeito-7",
+						"text": "São oito e cinco: o comboio das oito já partiu, por isso temos de apanhar o próximo.",
+						"translation": "现在八点零五分了：八点那班火车已经开走了，所以我们得赶下一班。",
+						"focus": "partiu",
+						"distractors": [
+							"tinha partido",
+							"tem partido"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 15,
+			"label": "被动语态：ser + 过去分词",
+			"lesson": {
+				"id": "b1-passive",
+				"level": "b1",
+				"title": "被动语态：foi escrito, foram vendidas",
+				"summary": "用 ser + 过去分词，把重点放在事物上，而不是施动者上：O livro foi escrito em 1990。过去分词要变化一致，施动者用 por（pelo、pela）引出；estar + 过去分词描述由此产生的状态。",
+				"pattern": [
+					"ser + 过去分词（性数一致）；施动者：por + 冠词：As casas foram vendidas pela Câmara.",
+					"状态：estar + 过去分词：A porta está fechada.",
+					"日常：se + 动词：A casa já se vendeu. Vendem-se casas."
+				],
+				"body": [
+					"在被动语态里，承受动作的事物变成主语。它由 ser 加过去分词构成，过去分词像形容词一样和主语的性数一致：O livro foi escrito em 1990，A ponte foi construída nos anos sessenta，As casas foram vendidas，Os resultados serão publicados amanhã。ser 可以用任何时态：é feito, foi feito, era feito, será feito。要说出是谁做的，用 por 加冠词：pelo arquiteto，pela Câmara（市政府），pelos alunos，pelas autoridades，作用相当于中文的“被……”“由……”。在葡萄牙，熟人的名字前要加冠词：pelo Pedro，pela Rita。新闻和书籍里提到名人的全名时，通常不加冠词：escrito por José Saramago。很多时候根本不提施动者，因为没人知道或者无关紧要。只有直接宾语才能变成主语。中文可以说“我被偷了钱包”，但葡萄牙语不能这样照搬：要说 Roubaram-me a carteira。同样，“有人给了我一本书”要说 Deram-me um livro（正式书面语也可以说 Foi-me dado um livro），绝不能说 Eu fui dado um livro。",
+					"ser 构成的被动语态常见于新闻、历史、告示和正式书面语。在葡萄牙的日常对话里，人们更常用 se 加第三人称动词：A casa vendeu-se（房子卖掉了），Alugam-se quartos（房间出租）。用 se 时，动词和事物一致：Vende-se casa，Vendem-se casas。你常会看到 Vende-se apartamentos 这样的招牌，但标准形式是 Vendem-se apartamentos。另一种日常说法是不带主语的 eles 形式动词：Roubaram-me a carteira（我的钱包被偷了）。代词的一般规则照样适用：A casa vendeu-se，但 A casa já se vendeu。用 se 时不能说出施动者：要说是谁做的，就用 ser：A casa foi vendida pela Câmara，不说 A casa vendeu-se pela Câmara。中文也常常不用“被”，直接说“房子卖掉了”，这一点和 se 的用法相近。",
+					"葡萄牙语把动作和状态分得很清楚，这和中文“门被关上了”与“门关着”的区别相似。ser + 过去分词表示动作：A farmácia foi fechada pela Câmara（市政府把药店关了，也许是永久关闭）。estar + 过去分词表示由此产生的状态：Desculpe, a farmácia já está fechada（现在不开门），Quando lá cheguei, a farmácia estava fechada（当时没开门）。所以，说你看到一扇门、一家店或一扇窗户是开着还是关着，要用 estar：A janela está aberta，As lojas estão fechadas。A farmácia é fechada 的意思是有人把它关上（作为一个反复发生的动作），而不是它现在的样子。要说商店几点关门，用 fechar：A farmácia fecha às oito。"
+				],
+				"examples": [
+					{
+						"id": "b1-passive-1",
+						"text": "Este livro foi escrito por uma professora de Coimbra.",
+						"translation": "这本书是科英布拉的一位女老师写的。",
+						"focus": "foi escrito",
+						"distractors": [
+							"foi escrita",
+							"foi escrevido",
+							"foram escritos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-2",
+						"text": "As casas da aldeia foram vendidas no ano passado.",
+						"translation": "村里的房子去年被卖掉了。",
+						"focus": "foram vendidas",
+						"distractors": [
+							"foram vendidos",
+							"foi vendidas",
+							"foram vendido"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-3",
+						"text": "O jardim foi renovado pela Câmara.",
+						"translation": "公园由市政府进行了翻修。",
+						"focus": "pela Câmara",
+						"distractors": [
+							"pelo Câmara",
+							"por a Câmara",
+							"pelas Câmara"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-4",
+						"text": "Os resultados serão publicados na próxima semana.",
+						"translation": "结果将在下周公布。",
+						"focus": "serão publicados",
+						"distractors": [
+							"serão publicadas",
+							"serão publicado",
+							"estarão publicado"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-5",
+						"text": "A casa vendeu-se em menos de um mês.",
+						"translation": "房子不到一个月就卖掉了。",
+						"focus": "vendeu-se",
+						"distractors": [
+							"se vendeu",
+							"venderam-se"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-6",
+						"text": "A carta foi enviada ontem, mas ainda não chegou.",
+						"translation": "信昨天就寄出去了，可是还没到。",
+						"focus": "foi enviada",
+						"distractors": [
+							"foi enviado",
+							"está enviada",
+							"foi enviar"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-7",
+						"text": "Desculpe, a farmácia já está fechada.",
+						"translation": "对不起，药店已经关门了。",
+						"focus": "está fechada",
+						"distractors": [
+							"é fechada",
+							"está fechado"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		}
+	]
+}

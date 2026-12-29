@@ -1,0 +1,1461 @@
+{
+	"level": {
+		"id": "sounds"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "七个元音与重音符号",
+			"lesson": {
+				"id": "sounds-vowels",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "七个元音：开口与闭口的 e 和 o，以及书面重音符号",
+				"summary": "意大利语有五个元音字母，却有七个元音：e 和 o 分闭口（/e/、/o/）和开口（/ɛ/、/ɔ/），如 pésca（钓鱼）和 pèsca（桃子）。书面重音符号只加在重读的词尾元音上，分钝音符（à）和锐音符（é）：città、caffè、perché。",
+				"pattern": [
+					"a /a/，i /i/，u /u/；e：闭口 /e/（sera）或开口 /ɛ/（bene）；o：闭口 /o/（sole）或开口 /ɔ/（nove）",
+					"每个元音都纯而饱满，重读与否都一样：pomodoro /pomoˈdɔro/，不滑动，不弱化",
+					"重读词尾元音加符号：à ì ò ù，è（开口），é（闭口）：città、caffè、perché；è（是）≠ e（和）"
+				],
+				"body": [
+					"意大利语有五个元音字母、七个元音。本应用的读音用斜线内的国际音标（IPA）标注标准发音，符号 ˈ 放在重读音节前面。/a/ 是开口的 a，接近汉语“啊”的元音，但要短：casa（房子）/ˈkasa/。/i/ 接近“衣”，/u/ 接近“乌”，都不带滑音。字母 e 有两个音：闭口 /e/，接近“诶”（ei）开头的那个音，但不能滑向 i，如 sera（晚上）/ˈsera/；开口 /ɛ/，嘴张得更大，接近“耶”（ye）里的 e，如 bene（好）/ˈbɛne/。注意拼音 e（如“饿”）是另一个音，意大利语的 e 从不这样读。字母 o 也有两个音：闭口 /o/，接近“欧”（ou）开头的那个音，但不能滑向 u，如 sole（太阳）/ˈsole/；开口 /ɔ/，嘴张得更大、舌位更低，汉语里没有完全对应的音，可以从“哦”出发把嘴再张开一些，如 nove（九）/ˈnɔve/。开口与闭口的区别只存在于重读音节；非重读的 e 和 o 总是闭口。有几对词只靠这一点区分：pésca（钓鱼）/ˈpeska/ 和 pèsca（桃子）/ˈpɛska/，vénti（二十）/ˈventi/ 和 vènti（风，复数）/ˈvɛnti/。平常的拼写不标出这种区别，词典用 é/è 和 ó/ò 标注。不在词尾的重读元音如果处在开音节里，也会稍长一些（casa），读音标注不标这种长度。",
+					"标准音来自托斯卡纳，意大利中部保持得最好。在北部和南部，许多词用的是另一种 e 或 o（米兰人常把 perché 读成开口 e，把 bene 读成闭口 e），很多受过良好教育的人也是这样。这是地方口音，不算错误，也很少引起误解。常用词要连同标准元音一起记：开口的有 è、bene、sette、bello、nove、otto、buono，闭口的有 perché、sera、sole、nome、molto。一条实用的规律：在重读的二合元音 ie 和 uo 里，元音几乎总是开口：piede（脚）/ˈpjɛde/，buono（好的）/ˈbwɔno/。",
+					"说汉语的人要改掉两个习惯。第一是滑音：汉语的 ei、ou 是复元音，从一个音滑到另一个音，而意大利语 me 和 no 里的 e、o 从头到尾保持不变，不能读成 mei、nou。第二是弱化：汉语的轻声音节常常变得又短又含糊，但意大利语的每个元音都要读得清楚饱满，所以 pomodoro（番茄）/pomoˈdɔro/ 有四个清晰的元音；词尾元音还关系到语法：amico、amica、amici、amiche。不要让词尾的 e 变弱：bene 以饱满的 /e/ 结尾。另外，意大利语的元音没有声调，同一个元音读高读低不改变词义，音高只随重音和语调变化。",
+					"书面重音符号只出现在以下几种情况：两个或更多音节的词，重音落在词尾元音上时；以两个元音字母结尾、重音在第二个元音上的单音节词（può、già、più、giù；但 qui 和 qua 不加，mai、poi、lui 重音在第一个元音上，也不需要）；以及少数单音节词，用来和同形词区分：è（是）和 e（和），sì（是的）和 si，là（那里）和 la，dà（给）和 da，né 和 ne，tè（茶）和 te。在 a、i、o、u 上一律用钝音符：città、lunedì、però、virtù。在 e 上，符号表示音质：开口 e 用钝音符（è、caffè、cioè），闭口 e 用锐音符（perché、poiché、benché、né、ventitré）。把 perché 写成 perchè、把 caffè 写成 caffé 是常见错误，意大利人自己也常犯。è 的大写是 È，不是 E 加撇号。"
+				],
+				"examples": [
+					{
+						"id": "sounds-vowels-1",
+						"text": "Vado in città.",
+						"reading": "/ˈvado in t͡ʃitˈta/",
+						"translation": "我进城去。",
+						"focus": "città",
+						"distractors": [
+							"cittá",
+							"citta"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-2",
+						"text": "Perché no?",
+						"reading": "/perˈke nɔ/",
+						"translation": "为什么不呢？",
+						"focus": "Perché",
+						"distractors": [
+							"Perchè",
+							"Perche"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-3",
+						"text": "Il caffè è pronto.",
+						"reading": "/il kafˈfɛ ɛ ˈpronto/",
+						"translation": "咖啡好了。",
+						"focus": "caffè",
+						"distractors": [
+							"caffé",
+							"caffe"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-4",
+						"text": "Lei è italiana.",
+						"reading": "/lɛi ɛ itaˈljana/",
+						"translation": "她是意大利人。",
+						"focus": "è",
+						"distractors": [
+							"e",
+							"é"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-5",
+						"text": "Marco e Anna sono qui.",
+						"reading": "/ˈmarko e ˈanna ˈsono kwi/",
+						"translation": "Marco 和 Anna 在这儿。",
+						"focus": "e",
+						"distractors": [
+							"è",
+							"é"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-6",
+						"text": "Questa pesca è dolce.",
+						"reading": "/ˈkwesta ˈpɛska ɛ ˈdolt͡ʃe/",
+						"translation": "这个桃子很甜。",
+						"focus": "pesca",
+						"distractors": [
+							"pescha",
+							"pessca"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-7",
+						"text": "Mio nonno ama la pesca.",
+						"reading": "/ˈmio ˈnɔnno ˈama la ˈpeska/",
+						"translation": "我爷爷喜欢钓鱼。",
+						"focus": "pesca",
+						"distractors": [
+							"pescha",
+							"peska"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-8",
+						"text": "Sono le nove.",
+						"reading": "/ˈsono le ˈnɔve/",
+						"translation": "现在九点。",
+						"focus": "nove",
+						"distractors": [
+							"nuve",
+							"novi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "重音的位置",
+			"lesson": {
+				"id": "sounds-stress",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "重音落在哪里：parole piane、sdrucciole 和 tronche",
+				"summary": "大多数意大利语单词的重音在倒数第二个音节（parlo），不少在倒数第三个（tavolo、parlano），还有一些在最后一个，这时要写重音符号（città）。词中间的重音不写出来，所以要连同单词一起记住重音位置。",
+				"pattern": [
+					"piana，重音在倒数第二个音节（大多数词）：parlo、amico、ragazza",
+					"sdrucciola，重音在倒数第三个音节：tavolo、telefono、macchina；parla → parlano，abita → abitano",
+					"tronca，重音在最后一个音节，必须写重音符号：città、perché、lunedì；词中间不写：tavolo，不写 tàvolo"
+				],
+				"body": [
+					"意大利语的重音没有统一的规则，但有很强的倾向。大多数词是 parole piane，重音在倒数第二个音节：parlo（我说）/ˈparlo/、amico /aˈmiko/、ragazza /raˈɡatt͡sa/。很多常用词是 parole sdrucciole，重音在倒数第三个音节：tavolo（桌子）/ˈtavolo/、telefono /teˈlɛfono/、macchina（汽车）/ˈmakkina/、piccolo /ˈpikkolo/。parole tronche 的重音在最后一个音节，这类词一定要写重音符号：città /t͡ʃitˈta/、perché、caffè、lunedì /luneˈdi/。在动词里，loro（他们）的形式保持单数形式的重音位置，所以重音离词尾又远了一个音节：parla /ˈparla/，而 parlano /ˈparlano/；abita，而 abitano /ˈabitano/；telefona，而 telefonano /teˈlɛfonano/，后者的重音在倒数第四个音节。",
+					"意大利语在词中间不写重音符号（这一点和西班牙语不同）：tavolo、telefono、macchina 都不加符号，重音位置要随词记住，意大利人也是这样学的。词典会标出重音；如果上下文分不清，书写者也可以加符号区分两个词：àncora（锚）/ˈankora/ 和 ancora（再、还）/anˈkora/，prìncipi（王子们）和 princìpi（原则）。日常书写中连这些也不标。而重读词尾元音上的符号是拼写的一部分，不能省略：citta 是错的，città 才是这个词。",
+					"汉语主要靠声调区分字义，所以说汉语的人容易把意大利语的每个音节读得一样重，或者把重音放错位置。意大利语的重音要清楚、放对：telefono 读 te-LE-fo-no，Milano 读 mi-LA-no，Napoli 读 NA-po-li；会英语的人还要小心别受 telephone 这类英语词的影响。最常见的错误出在动词的 loro 形式：parlano、abitano、lavorano 的重音和 parlo、abito、lavoro 在同一个音节上，不能读成 parLAno 或 abiTAno。重音不同，词也可能不同：papa（教皇）/ˈpapa/ 和 papà（爸爸）/paˈpa/，parlo（我说）和 parlò（他说了，一种主要用于书面语的过去时），ancora 和 àncora。由于非重读元音仍然饱满，重音是靠重读元音更长、更响、更高来体现的，而不是把其他元音吞掉。也不要把重读音节读成某个固定的声调，比如像第四声那样急降：重音只是让这个音节更突出。"
+				],
+				"examples": [
+					{
+						"id": "sounds-stress-1",
+						"text": "Io parlo italiano.",
+						"reading": "/ˈio ˈparlo itaˈljano/",
+						"translation": "我说意大利语。",
+						"focus": "parlo",
+						"distractors": [
+							"parló",
+							"pàrlo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-2",
+						"text": "Il tavolo è libero.",
+						"reading": "/il ˈtavolo ɛ ˈlibero/",
+						"translation": "这张桌子没人坐。",
+						"focus": "tavolo",
+						"distractors": [
+							"tàvolo",
+							"tavólo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-3",
+						"text": "Loro parlano inglese.",
+						"reading": "/ˈloro ˈparlano iŋˈɡlese/",
+						"translation": "他们说英语。",
+						"focus": "parlano",
+						"distractors": [
+							"parlàno",
+							"parláno"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-4",
+						"text": "Vivo in una città piccola.",
+						"reading": "/ˈvivo in ˈuna t͡ʃitˈta ˈpikkola/",
+						"translation": "我住在一个小城市。",
+						"focus": "città",
+						"distractors": [
+							"citta",
+							"cittá"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-5",
+						"text": "Il telefono suona.",
+						"reading": "/il teˈlɛfono ˈswɔna/",
+						"translation": "电话在响。",
+						"focus": "telefono",
+						"distractors": [
+							"telèfono",
+							"telefóno"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-6",
+						"text": "Lunedì lavoro.",
+						"reading": "/luneˈdi laˈvoro/",
+						"translation": "我星期一上班。",
+						"focus": "Lunedì",
+						"distractors": [
+							"Lunedi",
+							"Lunédi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-7",
+						"text": "Vuoi ancora del pane?",
+						"reading": "/vwɔi anˈkora del ˈpane/",
+						"translation": "你还要点面包吗？",
+						"focus": "ancora",
+						"distractors": [
+							"àncora",
+							"ancorà"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-8",
+						"text": "Dove abitano?",
+						"reading": "/ˈdove ˈabitano/",
+						"translation": "他们住在哪儿？",
+						"focus": "abitano",
+						"distractors": [
+							"abitàno",
+							"àbitano"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "c 和 g：硬音与软音",
+			"lesson": {
+				"id": "sounds-c-g",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "c 和 g：硬音与软音，ch 和 gh，以及不发音的 i",
+				"summary": "c 和 g 在 a、o、u 前读硬音（/k/、/ɡ/），在 e、i 前读软音（/t͡ʃ/、/d͡ʒ/）：casa、cena、gatto、gelato。加 h 让它们在 e、i 前保持硬音（chi、ghiaccio）；加一个不发音的 i 让它们在 a、o、u 前变成软音（ciao、giallo）。",
+				"pattern": [
+					"c、g + a、o、u 或辅音 → 硬音 /k/、/ɡ/：casa、cuore、classe；gatto、gola、grande",
+					"c、g + e、i → 软音 /t͡ʃ/、/d͡ʒ/：cena、cinema；gelato、giro",
+					"ch、gh + e、i → 硬音：chi、che、ghiaccio；ci、gi + a、o、u → 软音，i 不发音：ciao、giallo、giorno"
+				],
+				"body": [
+					"字母 c 和 g 各有两个音，由后面的字母决定。在 a、o、u 前和辅音前读硬音：c 是 /k/，如 casa（房子）/ˈkasa/、cosa、classe；g 是 /ɡ/，如 gatto（猫）/ˈɡatto/、gola、grande。在 e 和 i 前读软音：c 是 /t͡ʃ/，如 cena（晚饭）/ˈt͡ʃena/ 和 cinema /ˈt͡ʃinema/；g 是 /d͡ʒ/，如 gelato /d͡ʒeˈlato/ 和 giro /ˈd͡ʒiro/。同一个词的不同形式里，同一个字母的读音可能不同：amico /aˈmiko/，复数 amici /aˈmit͡ʃi/。",
+					"有两个拼写手段可以改变这条规则。要让 c 和 g 在 e 或 i 前保持硬音，就在后面加 h：chi（谁）/ki/、che /ke/、chiave（钥匙）/ˈkjave/、ghiaccio（冰）/ˈɡjatt͡ʃo/、spaghetti /spaˈɡetti/。h 本身不发音。要让 c 和 g 在 a、o、u 前变成软音，就加一个不发音的 i：ciao /ˈt͡ʃao/、cioccolato /t͡ʃokkoˈlato/、giallo（黄色）/ˈd͡ʒallo/、giorno（天、日子）/ˈd͡ʒorno/、giugno。ciao 是两个音节，不是三个；giorno 也是两个。一般来说，只有当 i 重读时才听得到它：farmacia（药店）/farmaˈt͡ʃia/、bugia（谎言）/buˈd͡ʒia/。",
+					"说汉语的人最大的陷阱是按拼音读这些字母。意大利语的 c 不是拼音 c（“擦”的声母），ci 也不是拼音 ci（“次”）：cinema 的 ci 读 /t͡ʃi/，带一个真正的 i；ch 也不是拼音 ch，而总是 /k/：Chianti 读 /ˈkjanti/，Michele 读 /miˈkɛle/（会英语的人也别按英语 ch 读）。硬音 /k/ 不送气，接近拼音 g（“哥”的声母），而不是送气的拼音 k。/ɡ/ 是浊音，发音时声带振动，普通话没有这个音：如果把 gatto 的 g 读成拼音 g，意大利人听起来更像 c，所以要在拼音 g 的基础上让声带同时振动。软音 /t͡ʃ/ 也不送气，舌位大致在拼音 j（“鸡”）和 zh（“知”）之间，但和两者都不完全相同；它永远不读成 ts 或 s。/d͡ʒ/ 是与它对应的浊音，普通话同样没有。双写时，这些音要保持得更久：faccia（脸）/ˈfatt͡ʃa/，oggi（今天）/ˈɔdd͡ʒi/。",
+					"有两个地方特点值得了解，但不必模仿。在托斯卡纳，元音之间的 c 常常变成一个送气的擦音，la casa 听起来几乎像 la hasa；在罗马和意大利中部的大部分地区，元音之间的单个软音 c 会变成 /ʃ/：la cena 听起来像 la shena。这两种都是地方口音；标准音保持 /k/ 和 /t͡ʃ/。"
+				],
+				"examples": [
+					{
+						"id": "sounds-c-g-1",
+						"text": "La casa è gialla.",
+						"reading": "/la ˈkasa ɛ ˈd͡ʒalla/",
+						"translation": "房子是黄色的。",
+						"focus": "gialla",
+						"distractors": [
+							"ghialla",
+							"jalla"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-g-2",
+						"text": "La cena è pronta.",
+						"reading": "/la ˈt͡ʃena ɛ ˈpronta/",
+						"translation": "晚饭好了。",
+						"focus": "cena",
+						"distractors": [
+							"ciena",
+							"chena"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-g-3",
+						"text": "Ciao, come stai?",
+						"reading": "/ˈt͡ʃao ˈkome stai/",
+						"translation": "嗨，你好吗？",
+						"focus": "Ciao",
+						"distractors": [
+							"Cao",
+							"Chao"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-g-4",
+						"text": "Chi è?",
+						"reading": "/ki ɛ/",
+						"translation": "是谁？",
+						"focus": "Chi",
+						"distractors": [
+							"Ki",
+							"Cchi"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-g-5",
+						"text": "Il gatto dorme.",
+						"reading": "/il ˈɡatto ˈdɔrme/",
+						"translation": "猫在睡觉。",
+						"focus": "gatto",
+						"distractors": [
+							"ghatto",
+							"giatto"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-g-6",
+						"text": "Un gelato, per favore.",
+						"reading": "/un d͡ʒeˈlato per faˈvore/",
+						"translation": "请给我一个冰淇淋。",
+						"focus": "gelato",
+						"distractors": [
+							"ghelato",
+							"gielato"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-g-7",
+						"text": "Che giorno è oggi?",
+						"reading": "/ke ˈd͡ʒorno ɛ ˈɔdd͡ʒi/",
+						"translation": "今天星期几？",
+						"focus": "giorno",
+						"distractors": [
+							"gorno",
+							"ghiorno"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-g-8",
+						"text": "Il ghiaccio è freddo.",
+						"reading": "/il ˈɡjatt͡ʃo ɛ ˈfreddo/",
+						"translation": "冰很凉。",
+						"focus": "ghiaccio",
+						"distractors": [
+							"giaccio",
+							"ghiacio"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "gli、gn 和 sc",
+			"lesson": {
+				"id": "sounds-gl-gn-sc",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "gli、gn 和 sc：用字母组合表示的三个音",
+				"summary": "gli 是一个音 /ʎ/（figlio），gn 是 /ɲ/（bagno），sc 在 e 或 i 前读 /ʃ/（pesce、sciarpa）。在 a、o、u 和 h 前，sc 仍读 /sk/（scuola、schiena）。在两个元音之间，这三个音总是长音。",
+				"pattern": [
+					"gli /ʎ/：gli、figlio、famiglia；gl + a、e、o、u 读 /ɡl/：gloria、inglese",
+					"gn /ɲ/：bagno、signora、gnocchi",
+					"sc + e、i → /ʃ/：pesce、sci；sci + a、o、u → /ʃ/，i 不发音：sciarpa；sc + a、o、u、h → /sk/：scuola、schiena"
+				],
+				"body": [
+					"gli 代表一个音 /ʎ/：舌面平贴硬腭，气流从舌头两侧流出。普通话没有这个音：可以把舌尖放在下齿背后，用舌面而不是舌尖贴住硬腭发 l，听起来像把 l 和 i 合成了一个音。冠词和代词 gli /ʎi/、figlio（儿子）/ˈfiʎʎo/、famiglia（家庭）/faˈmiʎʎa/、aglio（大蒜）/ˈaʎʎo/ 里都有这个音。在另一个元音前，i 只是拼写的一部分：figlio 是两个音节，fi-glio。没有 i 时，gl 就是普通的 g 加 l：gloria /ˈɡlɔrja/、inglese /iŋˈɡlese/；少数书面词即使在 i 前也读 /ɡl/，如 glicine（紫藤）。",
+					"gn 是 /ɲ/（学过西班牙语或法语的人可以想到西班牙语的 ñ 和法语 champagne 里的 gn）。普通话没有这个声母；它有点像“你”ni 开头的 n，但要用舌面贴住硬腭，一下发出，当作一个音：bagno（浴室）/ˈbaɲɲo/、signora /siɲˈɲora/、montagna（山）/monˈtaɲɲa/、gnocchi /ˈɲɔkki/。千万不要先读 g 再读 n。sc 在 e 或 i 前是 /ʃ/，舌位大致在拼音 x（“西”）和 sh（“诗”）之间，但和两者都不完全相同：pesce（鱼）/ˈpeʃʃe/、scena /ˈʃɛna/、uscire（出去）/uʃˈʃire/。在 a、o、u 前，拼写上加一个不发音的 i：sciarpa（围巾）/ˈʃarpa/、lasciare /laʃˈʃare/。其他情况下 sc 就是 s 加 k，中间不能加元音：scuola /ˈskwɔla/、scala；在 e 和 i 前要写 h：schiena（背）/ˈskjɛna/、scherzo（玩笑）/ˈskert͡so/。",
+					"意大利语的 sch 不是 /ʃ/：schiena 以 sk 开头。菜单上常见的 bruschetta 读 /bruˈsketta/，是 sk，不是 /ʃ/。gli 和 gn 也要读成一个音：famiglia 不是 fa-mig-lia，lasagne 以 /ɲe/ 结尾。",
+					"在两个元音之间，这三个音总是长音，比其他单辅音保持得稍久一些，虽然书写时只用一组字母。读音标注把它们写成双辅音：/ˈfiʎʎo/、/ˈbaɲɲo/、/ˈpeʃʃe/。在北方部分地区，它们读得较短；这是地方口音。"
+				],
+				"examples": [
+					{
+						"id": "sounds-gl-gn-sc-1",
+						"text": "Mio figlio ha dieci anni.",
+						"reading": "/ˈmio ˈfiʎʎo a ˈdjɛt͡ʃi ˈanni/",
+						"translation": "我儿子十岁了。",
+						"focus": "figlio",
+						"distractors": [
+							"filio",
+							"figlo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-gl-gn-sc-2",
+						"text": "Gli amici arrivano.",
+						"reading": "/ʎi aˈmit͡ʃi arˈrivano/",
+						"translation": "朋友们来了。",
+						"focus": "Gli",
+						"distractors": [
+							"Li",
+							"Ghli"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-gl-gn-sc-3",
+						"text": "Il bagno è libero.",
+						"reading": "/il ˈbaɲɲo ɛ ˈlibero/",
+						"translation": "洗手间没人。",
+						"focus": "bagno",
+						"distractors": [
+							"banio",
+							"bangno"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-gl-gn-sc-4",
+						"text": "La montagna è alta.",
+						"reading": "/la monˈtaɲɲa ɛ ˈalta/",
+						"translation": "这座山很高。",
+						"focus": "montagna",
+						"distractors": [
+							"montania",
+							"montanya"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-gl-gn-sc-5",
+						"text": "Il pesce è fresco.",
+						"reading": "/il ˈpeʃʃe ɛ ˈfresko/",
+						"translation": "鱼很新鲜。",
+						"focus": "pesce",
+						"distractors": [
+							"pesche",
+							"pessce"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-gl-gn-sc-6",
+						"text": "Vado a scuola.",
+						"reading": "/ˈvado a ˈskwɔla/",
+						"translation": "我去上学。",
+						"focus": "scuola",
+						"distractors": [
+							"sciuola",
+							"shuola"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-gl-gn-sc-7",
+						"text": "Ho una sciarpa rossa.",
+						"reading": "/ɔ ˈuna ˈʃarpa ˈrossa/",
+						"translation": "我有一条红围巾。",
+						"focus": "sciarpa",
+						"distractors": [
+							"sharpa",
+							"sciarppa"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-gl-gn-sc-8",
+						"text": "Ho mal di schiena.",
+						"reading": "/ɔ mal di ˈskjɛna/",
+						"translation": "我背疼。",
+						"focus": "schiena",
+						"distractors": [
+							"sciena",
+							"skiena"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "双辅音",
+			"lesson": {
+				"id": "sounds-double-consonants",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "双辅音：读得更长，而且改变词义",
+				"summary": "双辅音要读长，而且会改变词义：caro（亲爱的）和 carro（大车），sete（渴）和 sette（七），nono（第九）和 nonno（爷爷）。把辅音保持一会儿，它前面的元音读短。",
+				"pattern": [
+					"双辅音保持得更久：sette /ˈsɛtte/，palla /ˈpalla/，nonno /ˈnɔnno/",
+					"它会改变词义：caro ≠ carro，sete ≠ sette，nono ≠ nonno，fato ≠ fatto，camino ≠ cammino",
+					"双辅音前的元音短，单辅音前的元音稍长：casa，cassa"
+				],
+				"body": [
+					"大多数意大利语辅音都分单、双，双辅音真的要读长。p、t、k、b、d、g 要在阻塞的位置停留片刻再放开：sette（七）/ˈsɛtte/，舌头抵住齿龈不放，在 se 和 te 之间形成一个短短的停顿。l、m、n、r、s、f、v 则是把音延长：palla（球）/ˈpalla/、mamma、nonno（爷爷）/ˈnɔnno/、rosso、caffè。双辅音前的重读元音短，单辅音前的稍长，所以 casa（房子）和 cassa（收银台）在两方面都不同。读音标注把双辅音写成两个字母：/ˈpalla/。",
+					"长度不是装饰，它区分词义：pala（铲子）和 palla（球），caro（亲爱的、贵）和 carro（大车），sete（渴）和 sette（七），nono（第九）和 nonno（爷爷），fato（命运）和 fatto（做了；事实），camino（壁炉）和 cammino（我走路），papa（教皇）和 pappa（婴儿糊）。有些混淆会让人难堪：anno（年）如果把 n 读短，就成了一个饭桌上不想说的词，所以问别人年龄时一定要把 n 读长。",
+					"普通话没有长辅音，拼音里也没有双写的辅音字母，所以说汉语的人往往把双辅音读成单辅音。在意大利语里，辅音本身要持续得更久，看到双写字母就要读成拖长的音。其实汉语连读时也有类似的效果：说“安娜”ān nà 时，前一个音节的 n 和后一个音节的 n 连在一起，就接近意大利语的长 n。开始时要多听，并且夸张一点：tut-ta、pal-la、non-no。有些音在两个元音之间总是长音，虽然只写一次：gli、gn、sc（figlio、bagno、pesce）和 z（azione）。北方部分地区的人把双辅音读得稍短；这是地方口音，成对词之间的区别仍然保留。"
+				],
+				"examples": [
+					{
+						"id": "sounds-double-consonants-1",
+						"text": "Mio nonno è simpatico.",
+						"reading": "/ˈmio ˈnɔnno ɛ simˈpatiko/",
+						"translation": "我爷爷人很好。",
+						"focus": "nonno",
+						"distractors": [
+							"nono",
+							"nonnno"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-double-consonants-2",
+						"text": "È il nono giorno.",
+						"reading": "/ɛ il ˈnɔno ˈd͡ʒorno/",
+						"translation": "这是第九天。",
+						"focus": "nono",
+						"distractors": [
+							"nonno",
+							"noono"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-double-consonants-3",
+						"text": "È molto caro.",
+						"reading": "/ɛ ˈmolto ˈkaro/",
+						"translation": "这个很贵。",
+						"focus": "caro",
+						"distractors": [
+							"carro",
+							"karo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-double-consonants-4",
+						"text": "Abbiamo molta sete.",
+						"reading": "/abˈbjamo ˈmolta ˈsete/",
+						"translation": "我们很渴。",
+						"focus": "sete",
+						"distractors": [
+							"sette",
+							"seete"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-double-consonants-5",
+						"text": "La settimana ha sette giorni.",
+						"reading": "/la settiˈmana a ˈsɛtte ˈd͡ʒorni/",
+						"translation": "一个星期有七天。",
+						"focus": "sette",
+						"distractors": [
+							"sete",
+							"sett"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-double-consonants-6",
+						"text": "Abbiamo fatto la spesa.",
+						"reading": "/abˈbjamo ˈfatto la ˈspesa/",
+						"translation": "我们已经买好东西了。",
+						"focus": "fatto",
+						"distractors": [
+							"fato",
+							"fatoo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-double-consonants-7",
+						"text": "Cammino ogni giorno.",
+						"reading": "/kamˈmino ˈoɲɲi ˈd͡ʒorno/",
+						"translation": "我每天走路。",
+						"focus": "Cammino",
+						"distractors": [
+							"Camino",
+							"Caminno"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-double-consonants-8",
+						"text": "Abbiamo mangiato tutta la torta.",
+						"reading": "/abˈbjamo manˈd͡ʒato ˈtutta la ˈtorta/",
+						"translation": "我们把整个蛋糕都吃了。",
+						"focus": "tutta",
+						"distractors": [
+							"tuta",
+							"tutte"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "s 和 z：清音与浊音",
+			"lesson": {
+				"id": "sounds-s-z",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "s 和 z：清音与浊音，标准音与地方音",
+				"summary": "s 读清音 /s/（sole、rosso、scuola），但在浊辅音前读 /z/（sbaglio）；在两个元音之间，各地读法不同（casa、rosa）。z 读 /t͡s/ 或 /d͡z/（zio、zero），在元音之间总是长音（pizza）。",
+				"pattern": [
+					"s /s/：词首元音前、双写时、清辅音前、辅音后：sole、rosso、scuola、penso",
+					"s /z/：在 b、d、g、l、m、n、r、v 前：sbaglio、smettere、sveglia；元音之间：casa /s/，rosa /z/，见地区差异",
+					"z /t͡s/（zio、grazie）或 /d͡z/（zero、mezzo）；元音之间总是长音：pizza /ˈpitt͡sa/"
+				],
+				"body": [
+					"字母 s 有两个音：清音 /s/，接近拼音 s（“思”的声母）；浊音 /z/，发音部位和 s 相同，但声带振动，普通话没有这个音。以下情况读清音：词首元音前（sole /ˈsole/、sera），双写时（rosso、passo），清辅音旁边（scuola、spesa、studio），以及辅音之后（penso /ˈpɛnso/、borsa /ˈborsa/）。在浊辅音 b、d、g、l、m、n、r、v 前读浊音，在词首也是如此：sbaglio（错误）/ˈzbaʎʎo/、smettere /ˈzmettere/、sveglia（闹钟）/ˈzveʎʎa/；s 和后面的辅音之间不能加元音。注意：意大利语里的 /z/ 总是写作 s，从不写作 z；字母 z 代表 /t͡s/ 或 /d͡z/。也别按拼音读 si：意大利语 si 里的 s 后面是真正的 i，不是“思”那样的元音。",
+					"单个 s 在两个元音之间时，意大利各地读法不一。传统标准来自托斯卡纳，逐词决定：casa /ˈkasa/、cosa、così、mese、naso 以及词尾 -oso 和 -ese（famoso、inglese）读清音；rosa /ˈrɔza/、chiesa、viso、musica 读浊音。在北方，这样的 s 几乎都读浊音（casa 听起来像 caza）；在中部和南部，大多读清音（rosa 读 /s/）。两种读法在全国性的电视节目里都能听到，也都被接受；本应用的读音标注依照传统标准。重要的是 s 和 ss 要分开：rosa（玫瑰）的 s 短，rossa（红色的）的 s 长。",
+					"字母 z 也有两个音：清音 /t͡s/，接近拼音 z（“资”的声母），不送气；浊音 /d͡z/，是与它对应的浊音，普通话没有。没有简单的规则可以判断，要随词记住：/t͡s/ 如 zio（叔叔）/ˈt͡sio/、zucca、grazie /ˈɡratt͡sje/、stazione 以及所有以 -zione 结尾的词；/d͡z/ 如 zero /ˈd͡zɛro/、zaino、zona、mezzo（一半）/ˈmɛdd͡zo/。在词首，今天大多数人读 /d͡z/，只有少数词例外，如 zio、zucca、zitto。zio 的 zi 读 /t͡si/，带真正的 i，不是拼音 zi（“资”）。在两个元音之间，z 总是长音，不论写成 zz 还是 z：pizza /ˈpitt͡sa/、ragazzo /raˈɡatt͡so/、azione /atˈt͡sjone/。",
+					"还有两个地方习惯：在意大利中部和南部的大部分地区，n、l、r 后面的 s 会变成 ts（penso 说成 pentso，insalata 说成 intsalata）；在北方，元音之间的 z 可能读得短。两者都是地方口音；标准音在辅音后保持 /s/，z 保持长音。"
+				],
+				"examples": [
+					{
+						"id": "sounds-s-z-1",
+						"text": "Il sole è caldo.",
+						"reading": "/il ˈsole ɛ ˈkaldo/",
+						"translation": "太阳很热。",
+						"focus": "sole",
+						"distractors": [
+							"solle",
+							"zole"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-s-z-2",
+						"text": "Una rosa rossa.",
+						"reading": "/ˈuna ˈrɔza ˈrossa/",
+						"translation": "一朵红玫瑰。",
+						"focus": "rosa",
+						"distractors": [
+							"roza",
+							"rossa"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-s-z-3",
+						"text": "Abbiamo fatto uno sbaglio.",
+						"reading": "/abˈbjamo ˈfatto ˈuno ˈzbaʎʎo/",
+						"translation": "我们犯了一个错误。",
+						"focus": "sbaglio",
+						"distractors": [
+							"zbaglio",
+							"sbalio"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-s-z-4",
+						"text": "La casa è nuova.",
+						"reading": "/la ˈkasa ɛ ˈnwɔva/",
+						"translation": "房子是新的。",
+						"focus": "casa",
+						"distractors": [
+							"caza",
+							"kasa"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-s-z-5",
+						"text": "Mio zio abita a Roma.",
+						"reading": "/ˈmio ˈt͡sio ˈabita a ˈroma/",
+						"translation": "我叔叔住在罗马。",
+						"focus": "zio",
+						"distractors": [
+							"tsio",
+							"zzio"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-s-z-6",
+						"text": "Una pizza, per favore.",
+						"reading": "/ˈuna ˈpitt͡sa per faˈvore/",
+						"translation": "请给我一份比萨。",
+						"focus": "pizza",
+						"distractors": [
+							"piza",
+							"pitsa"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-s-z-7",
+						"text": "Oggi ci sono zero gradi.",
+						"reading": "/ˈɔdd͡ʒi t͡ʃi ˈsono ˈd͡zɛro ˈɡradi/",
+						"translation": "今天零度。",
+						"focus": "zero",
+						"distractors": [
+							"sero",
+							"dzero"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-s-z-8",
+						"text": "Il ragazzo è alto.",
+						"reading": "/il raˈɡatt͡so ɛ ˈalto/",
+						"translation": "这个男孩个子很高。",
+						"focus": "ragazzo",
+						"distractors": [
+							"ragazo",
+							"ragasso"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "颤音 r",
+			"lesson": {
+				"id": "sounds-r",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "颤音 r：元音之间的 r、rr 和辅音连缀中的 r",
+				"summary": "意大利语的 r 用舌尖发出：单个 r 是一两下快速的弹击（caro），rr 是更长的颤音（carro），辅音连缀里是一下短促的弹击（treno）。r 总要读出来，在辅音前和词尾也一样：porta、per。",
+				"pattern": [
+					"单个 r：舌尖快速弹一两下：caro、mare、Roma",
+					"rr：更长的颤音，会改变词义：carro、ferro、terra；caro ≠ carro",
+					"辅音连缀中和辅音前的 r 也总要读出来：treno、tre、prendo、porta、per"
+				],
+				"body": [
+					"意大利语的 r 是舌尖颤音：舌尖轻弹上齿背后面的齿龈。单个 r 很短，只弹一两下：caro（亲爱的）/ˈkaro/、mare（海）/ˈmare/、Roma /ˈroma/。它和拼音 r（“日”的声母）完全不同：拼音 r 是舌尖翘起、不碰上腭的持续音，不弹也不颤。也不要用 l 代替 r：在意大利语里这是两个不同的音，caro 和 calo（下降）是两个词。双写的 rr 是更长的颤音，舌尖连续弹好几下：carro（大车）/ˈkarro/、ferro（铁）/ˈfɛrro/、terra（土地）/ˈtɛrra/。长度会改变词义，所以 caro 和 carro 必须读得不同。读音标注把单个 r 写作 /r/，双写的写作 /rr/。",
+					"在辅音连缀中，r 是一下快速的弹击，中间不插入元音：treno（火车）/ˈtrɛno/、tre、prendo、grazie。说汉语的人常在辅音和 r 之间加一个元音，把 treno 读成 te-re-no，把 tre 读成两个音节，要注意避免。在辅音前和词尾，r 总要读出来：porta（门）/ˈpɔrta/、parlare、per。普通话的音节只以元音或 n、ng 结尾，所以说汉语的人容易丢掉词尾的 r，或者在后面加一个元音（把 per 读成 pe-re），也有人把它读成儿化音。per 的结尾必须是舌尖的一下弹击，porta 也不能读成 po-ta。如果颤音发不出来，可以很快地连续说 d（dddd），或者反复说 tre 和 pre：t 和 p 后面的那一下弹击，往往是学习者最先掌握的。",
+					"有些意大利人在口腔后部发 r，叫 erre moscia，在皮埃蒙特部分地区、帕尔马一带以及各地的一些家庭里都能听到。这是地方性的或个人的发音，不是标准音；别人完全听得懂，但学习者应以舌尖 r 为目标。"
+				],
+				"examples": [
+					{
+						"id": "sounds-r-1",
+						"text": "Roma è bella.",
+						"reading": "/ˈroma ɛ ˈbɛlla/",
+						"translation": "罗马很美。",
+						"focus": "Roma",
+						"distractors": [
+							"Rroma",
+							"Romma"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-r-2",
+						"text": "Il treno parte.",
+						"reading": "/il ˈtrɛno ˈparte/",
+						"translation": "火车要开了。",
+						"focus": "treno",
+						"distractors": [
+							"trenno",
+							"treeno"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-r-3",
+						"text": "Il mare è calmo.",
+						"reading": "/il ˈmare ɛ ˈkalmo/",
+						"translation": "大海很平静。",
+						"focus": "mare",
+						"distractors": [
+							"marre",
+							"maree"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-r-4",
+						"text": "Questo vino è caro.",
+						"reading": "/ˈkwesto ˈvino ɛ ˈkaro/",
+						"translation": "这酒很贵。",
+						"focus": "caro",
+						"distractors": [
+							"carro",
+							"karo"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-r-5",
+						"text": "Un carro di fieno.",
+						"reading": "/un ˈkarro di ˈfjɛno/",
+						"translation": "一车干草。",
+						"focus": "carro",
+						"distractors": [
+							"caro",
+							"karro"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-r-6",
+						"text": "Grazie per tutto.",
+						"reading": "/ˈɡratt͡sje per ˈtutto/",
+						"translation": "谢谢你做的一切。",
+						"focus": "per",
+						"distractors": [
+							"pe",
+							"perr"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-r-7",
+						"text": "La porta è aperta.",
+						"reading": "/la ˈpɔrta ɛ aˈpɛrta/",
+						"translation": "门开着。",
+						"focus": "porta",
+						"distractors": [
+							"pora",
+							"porrta"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-r-8",
+						"text": "Il ferro è duro.",
+						"reading": "/il ˈfɛrro ɛ ˈduro/",
+						"translation": "铁很硬。",
+						"focus": "ferro",
+						"distractors": [
+							"fero",
+							"ferrro"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "不发音的 h；qu 和 cu",
+			"lesson": {
+				"id": "sounds-h-qu",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "不发音的 h（ho、ha、hanno）以及表示 /kw/ 的 qu、cu",
+				"summary": "h 从不发音：在 ho、hai、ha、hanno 里，它只用来把它们和 o、ai、a、anno 区分开。qu 读 /kw/（quando、quattro）；少数词把同样的音写成 cu（cuore、scuola），长音 /kkw/ 写作 cqu（acqua）。",
+				"pattern": [
+					"h 不发音：ho /ɔ/、hai、ha /a/、hanno /ˈanno/；ha（有）≠ a（到、在），hanno（他们有）≠ anno（年）",
+					"qu /kw/：quando、quattro、questo、qui；cu 读 /kw/：cuore、cuoco、scuola",
+					"长音 /kkw/ 写作 cqu：acqua、acquistare；qual è 不加撇号"
+				],
+				"body": [
+					"意大利语的字母 h 从不发音。它有三种作用。在 ch 和 gh 中，它让 c 和 g 保持硬音（chi、ghiaccio）。在动词 avere（有）的四个形式里，它在书面上区分同音词：ho（我有）/ɔ/、hai /ai/、ha /a/ 和 hanno /ˈanno/ 的读音分别与 o（或者）、ai（介词 a 与冠词 i 的缩合形式）、a（到、在）和 anno（年）相同；h 不增加任何音（在标准音里，ho 是开口 o，而 o（或者）是闭口 o）。此外，h 还出现在感叹词（ah、oh、eh、ahi）和外来词里，如 hotel /oˈtɛl/ 和 hobby，大多数意大利人在这些词里也不发 h。说汉语的人要特别注意，不要按拼音把 h 读成“喝”的声母：在 hanno 或 ho 里发出 h，立刻就带上了外国口音。ho 就是一个开口的 o。",
+					"在书写中，ha 和 a 是一个经典陷阱，意大利的小学生也常弄错。ha 是动词（Lei ha un cane，她有一条狗），a 是介词（Vado a Roma，我去罗马）。如果能换成 aveva，就写 ha；不能，就写 a。同样要区分的还有 hanno（他们有）和 anno（年），ho（我有）和 o（或者）。",
+					"q 后面总是跟着 u，qu 读 /kw/，接近“瓜”guā 开头的 gu，不送气：quando（什么时候）/ˈkwando/、quattro、questo、qui /kwi/。发 u 时嘴唇要收圆：quello，不要读成 v 音。千万不要按拼音读 qu：拼音 qu（“去”）是完全不同的音，意大利语的 qui 也不是拼音 qi。学过西班牙语或法语的人要注意，那里的 qu 常常只读 /k/（que、qui），意大利语里要把 u 读出来：qui 读 /kwi/，不是 /ki/。少数常用词用 cu 表示同样的 /kw/，大多在 uo 前：cuore（心）/ˈkwɔre/、cuoco（厨师）、scuola、cuocere。写成 quore 和 squola 是典型错误。长音 /kkw/ 写作 cqu：acqua（水）/ˈakkwa/、acquistare、nacque；只有 soqquadro 写 qq。也不要写成 aqua，那是拉丁语的拼法。",
+					"qual è 不加撇号：qual 是一种截短形式，在辅音前也可以用（qual buon vento），并不是元音省略。写成 qual'è 是意大利语书写中最常见的错误之一。"
+				],
+				"examples": [
+					{
+						"id": "sounds-h-qu-1",
+						"text": "Ho fame.",
+						"reading": "/ɔ ˈfame/",
+						"translation": "我饿了。",
+						"focus": "Ho",
+						"distractors": [
+							"O",
+							"Hò"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-h-qu-2",
+						"text": "Lei ha un cane.",
+						"reading": "/lɛi a un ˈkane/",
+						"translation": "她有一条狗。",
+						"focus": "ha",
+						"distractors": [
+							"a",
+							"à"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-h-qu-3",
+						"text": "Vado a Roma.",
+						"reading": "/ˈvado a ˈroma/",
+						"translation": "我去罗马。",
+						"focus": "a Roma",
+						"distractors": [
+							"ha Roma",
+							"à Roma"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-h-qu-4",
+						"text": "Hanno due figli.",
+						"reading": "/ˈanno ˈdue ˈfiʎʎi/",
+						"translation": "他们有两个孩子。",
+						"focus": "Hanno",
+						"distractors": [
+							"Anno",
+							"Ano"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-h-qu-5",
+						"text": "Quando arrivi?",
+						"reading": "/ˈkwando arˈrivi/",
+						"translation": "你什么时候到？",
+						"focus": "Quando",
+						"distractors": [
+							"Cuando",
+							"Qando"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-h-qu-6",
+						"text": "Il cuore batte.",
+						"reading": "/il ˈkwɔre ˈbatte/",
+						"translation": "心脏在跳动。",
+						"focus": "cuore",
+						"distractors": [
+							"quore",
+							"cuorre"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-h-qu-7",
+						"text": "Bevo molta acqua.",
+						"reading": "/ˈbevo ˈmolta ˈakkwa/",
+						"translation": "我喝很多水。",
+						"focus": "acqua",
+						"distractors": [
+							"aqua",
+							"acqa"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-h-qu-8",
+						"text": "Qual è il tuo nome?",
+						"reading": "/kwal ɛ il ˈtuo ˈnome/",
+						"translation": "你叫什么名字？",
+						"focus": "Qual",
+						"distractors": [
+							"Qual'",
+							"Cual"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "连读、省略、辅音重叠与语调",
+			"lesson": {
+				"id": "sounds-linking-intonation",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "连读与元音省略、raddoppiamento sintattico 以及疑问语调",
+				"summary": "意大利语说话时词与词连在一起：非重读元音在另一个元音前脱落（l'amico、c'è）；在 a、che、è 等词后面，下一个词的首辅音虽然写成单辅音，却读成双辅音（a casa /akˈkasa/）。是非问句和陈述句用词相同，只是句末上扬。",
+				"pattern": [
+					"元音省略：l'amico、un'amica、c'è、dov'è；截短：un po'（加撇号），qual è（不加）",
+					"raddoppiamento：在 a、da、e、è、che、chi、ma、o、tre、ho、ha 以及末音节重读的词后：a casa /akˈkasa/",
+					"是非问句 = 陈述句 + 句末上扬：Parli italiano? / Parli italiano."
+				],
+				"body": [
+					"意大利语说起来像一条流动的链子：以元音结尾的词和下一个词连在一起，中间不停顿。在元音前，许多短词会去掉自己的非重读元音，书写时用撇号表示：l'amico /laˈmiko/（不说 lo amico）、un'amica、c'è /t͡ʃɛ/、dov'è /doˈvɛ/、anch'io /aŋˈkio/。注意，拼音里的隔音符号（如 xī'ān）是把两个音节分开，意大利语的撇号正好相反，表示两个词连成一体。口语里的省略比书面语还多，但先学书面形式。un po'（一点儿）不一样：它是 poco 的截短形式，撇号表示少了一个音节，所以要写 po'，不写 pò。qual è 则完全不加撇号。",
+					"在标准发音里，某些词后面的下一个词，首辅音要读成双辅音，虽然书写时仍是单辅音：这叫 raddoppiamento sintattico（句法性辅音重叠）。它出现在 a、da、e、è、che、chi、ma、o、tre、più、sì、tu、ho、ha、va、fa、come、dove、qualche 以及所有重音在最后一个音节的词（città、perché、caffè）之后。所以 a casa 读作 /akˈkasa/，che cosa 读作 /kekˈkɔsa/，è vero 读作 /ɛvˈvero/，perché no 里的 n 是长音。有些复合词在拼写上也体现了这一点：davvero（da vero）、soprattutto、appena、chissà。这种现象属于托斯卡纳、罗马和南方；大多数北方人不这样读，这也是被接受的。本课的读音标注标出了这种重叠；其他课里则按每个词单独读的样子标注。",
+					"能用“是”或“不是”回答的问题，和陈述句用词相同、语序相同，只有语调改变。Parli italiano. 句末下降；Parli italiano? 在最后一个重读音节上扬。意大利语没有“吗”“呢”这样的疑问语气词，也不需要改变语序：Marco parla italiano? 本身就是一个问句，全靠语调表达。汉语口语里不用“吗”、只靠句末上扬来提问的说法（“你会说意大利语？”）和它很相似，可以借用这种感觉。带疑问词的问句（dove、quando、che cosa）通常开头高、结尾降。附加问句句尾上扬：Sei di Roma, vero? 问句的语调因地区而差别很大（在那不勒斯或巴里，问句可能在句末下降），意大利人凭语调就能听出说话人来自哪个地区。"
+				],
+				"examples": [
+					{
+						"id": "sounds-linking-intonation-1",
+						"text": "Conosci l'amico di Marco?",
+						"reading": "/koˈnoʃʃi laˈmiko di ˈmarko/",
+						"translation": "你认识 Marco 的朋友吗？",
+						"focus": "l'amico",
+						"distractors": [
+							"lo amico",
+							"la amico"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-linking-intonation-2",
+						"text": "C'è un problema.",
+						"reading": "/t͡ʃɛ un proˈblɛma/",
+						"translation": "有个问题。",
+						"focus": "C'è",
+						"distractors": [
+							"Cè",
+							"Ce"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-linking-intonation-3",
+						"text": "Dov'è la stazione?",
+						"reading": "/doˈvɛlla statˈt͡sjone/",
+						"translation": "火车站在哪儿？",
+						"focus": "Dov'è",
+						"distractors": [
+							"Dovè",
+							"Dov è"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-linking-intonation-4",
+						"text": "Vado a casa.",
+						"reading": "/ˈvado akˈkasa/",
+						"translation": "我回家。",
+						"focus": "casa",
+						"distractors": [
+							"cassa",
+							"kasa"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-linking-intonation-5",
+						"text": "Che cosa fai?",
+						"reading": "/kekˈkɔsa fai/",
+						"translation": "你在干什么？",
+						"focus": "cosa",
+						"distractors": [
+							"cossa",
+							"coza"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-linking-intonation-6",
+						"text": "È davvero buono.",
+						"reading": "/ɛddavˈvero ˈbwɔno/",
+						"translation": "真的很好。",
+						"focus": "davvero",
+						"distractors": [
+							"da vero",
+							"davero"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-linking-intonation-7",
+						"text": "Parli italiano?",
+						"reading": "/ˈparli itaˈljano/",
+						"translation": "你会说意大利语吗？",
+						"focus": "italiano",
+						"distractors": [
+							"Italiano",
+							"italiana"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-linking-intonation-8",
+						"text": "Parli italiano.",
+						"reading": "/ˈparli itaˈljano/",
+						"translation": "你会说意大利语。",
+						"focus": "italiano",
+						"distractors": [
+							"Italiano",
+							"italiana"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		}
+	]
+}

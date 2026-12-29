@@ -1,0 +1,1910 @@
+{
+	"level": {
+		"id": "sounds"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "本应用中的国际音标",
+			"lesson": {
+				"id": "sounds-ipa",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "读懂国际音标：你会遇到的符号",
+				"summary": "本应用的许多例子在两条斜线之间标出里斯本发音的国际音标。这里介绍十几个特殊符号，例如 /ɐ/、/ɨ/、/ʃ/、/ʎ/ 和表示鼻化的波浪号，并教你把音标和朗读按钮配合起来使用。",
+				"pattern": [
+					"弱读 a → /ɐ/：casa；弱读 e → /ɨ/：nome；弱读 o → /u/：filho；开口 e、o → /ɛ/、/ɔ/：janela、porta",
+					"ch，常见的 x → /ʃ/：chá、peixe；j，e/i 前的 g → /ʒ/：janela、gente；lh → /ʎ/：filho；nh → /ɲ/：vinho",
+					"r → /ɾ/：caro、porta；rr、词首 r、n/l/s 后的 r → /ʁ/：carro、rua、honra；ão → /ɐ̃w̃/：pão；ˈ 标重音"
+				],
+				"body": [
+					"本应用的许多例子都附有国际音标（IPA），写在两条斜线之间：o pão（面包）读作 /u ˈpɐ̃w̃/。这里的音标记录的是葡萄牙的发音，以里斯本的说法为准。欧洲葡萄牙语和大多数巴西葡萄牙语听起来差别很大：许多非重读元音会缩短，甚至消失。音节末的 s 或 z 读 /ʃ/（里约热内卢也这样读）：três（三）/ˈtɾeʃ/。在 b、d、g、j、l、m、n、r、v 或 z 前，它读成浊音 /ʒ/，例如 mesmo（同样的）/ˈmeʒmu/。下一个词以元音开头时，它读 /z/，例如 os amigos（朋友们）/uz ɐˈmiɡuʃ/。音节末的 l 仍是“暗 l”，发音时舌后部抬起，而大多数巴西人把它读成 w：Portugal /puɾtuˈɡal/。所以这里的读音不一定和巴西的词典或视频一致。音标是取自词典的参考，朗读按钮让你听到真实的读音，两者要配合使用。",
+					"许多符号就是普通字母，但你还会遇到十来个新符号。/ɐ/ 是弱读的 a，一个短而松的音，接近轻声“的”（de）里的元音，只是嘴稍微张大一点；重读的 a 如果后面紧跟一个开始下一音节的 m、n 或 nh，也写作 /ɐ/，例如 cama（床）/ˈkɐmɐ/；带波浪号的 /ɐ̃/ 则出现在 pão 里。在里斯本，lh、nh、ch 或 j 前的重读 e 也常写作 /ɐ/，例如 tenho（我有）/ˈtɐɲu/；很多人还会带出一个轻微的 i 滑音，所以你可能听到近似 /ˈtɐjɲu/ 的音。并非所有词都这样：velho（老的）读 /ˈvɛʎu/。ei 也写作 /ɐj/，例如 primeiro（第一）/pɾiˈmɐjɾu/。/ɨ/ 是弱读的 e，非常短，常常几乎听不见，例如 nome（名字）/ˈnomɨ/ 的结尾；它有点像拼音 zi、ci、si 里的 i 说得又短又轻，但普通话里没有完全相同的元音。/ɛ/ 和 /ɔ/ 是开口的 e 和 o：/ɛ/ 接近“谢”（xie）里的 e，/ɔ/ 接近“波”（bo）里的 o，但嘴张得更大，前面也不带 u 的滑音：janela（窗户）、porta（门）。/e/ 和 /o/ 是闭口的 e 和 o，纯而稳定：/e/ 像拼音 ei（黑 hei）的开头，/o/ 像拼音 ou（欧）的开头，但都不滑向 i 或 u，例如 nome 里的 o。一些看似普通的字母也要留意。/u/ 就是拼音 u（不 bu），非重读的 o 通常就读这个音，包括冠词 o 和所有词尾的 -o：o filho（儿子）/u ˈfiʎu/。/i/ 就是拼音 i（米 mi）。",
+					"其他符号也有几处要注意。/j/ 不是拼音的 j，而是像拼音 y（衣 yi 的开头）那样的滑音；/w/ 像拼音 w（蛙 wa 的开头），两者都附在另一个元音上：pai（父亲）/ˈpaj/、pão /ˈpɐ̃w̃/。/ʃ/ 写作 ch，例如 chá（茶），也常写作 x，例如 peixe（鱼）/ˈpɐjʃɨ/；它介于拼音 sh 和 x 之间：舌尖不像 sh 那样翘起，舌面也不像 x 那样紧贴上腭，双唇略向前突。/ʒ/ 是 /ʃ/ 的浊音，也就是发 /ʃ/ 时让声带振动；它有点像拼音 r（日），但舌尖不翘。它写作 j，或者写作 e、i 前的 g：janela、gente（人们）/ˈʒẽtɨ/。/z/ 是 /s/ 的浊音，普通话没有这个音：发拼音 s 时让声带振动，像蜜蜂的嗡嗡声；它绝不是拼音 z（资）那样的音。两个元音之间的单个 s 也读 /z/：casa（房子）/ˈkazɐ/。/ʎ/ 就是 lh，舌面中部贴住上腭发出的 l，好像把 l 和 i 合成一个音，例如 filho（儿子）；普通话没有这个音。/ɲ/ 就是 nh，接近快速说“你”（ni）时开头的 n，但要发成一个音：vinho（葡萄酒）。元音上的波浪号表示鼻化元音，发音时一部分气流从鼻腔出来：pão /ˈpɐ̃w̃/、mãe（母亲）/ˈmɐ̃j̃/。拼写中结束音节的 m 或 n，在音标里也用波浪号表示：campo（田野）/ˈkɐ̃pu/、bom（好）/ˈbõ/；这个 m 或 n 不作为辅音读出来。小竖线 ˈ 放在重读音节之前：/ʒɐˈnɛlɐ/。",
+					"葡萄牙语有两种 r，音标把它们分得很清楚。/ɾ/ 是舌尖在上齿龈上快速轻弹一下，有点像很快地说一个 d 或 l；普通话没有这个音，它和拼音 r 也完全不同。它写作两个元音之间的单个 r、同一音节中辅音后的 r，以及音节末的 r：caro（贵的）/ˈkaɾu/、três（三）/ˈtɾeʃ/、porta /ˈpɔɾtɐ/。/ʁ/ 在口腔后部、靠近喉咙的地方发出，有点像法语的 r；你可以从拼音 h（喝）的位置再往后靠，同时让声带振动，但两者并不相同。它写作两个元音之间的 rr，以及词首的 r 和 n、l、s 后的 r：carro（汽车）/ˈkaʁu/、rua（街道）/ˈʁuɐ/、honra（荣誉）/ˈõʁɐ/。有些人，主要是北部和乡村的老年人，用舌尖颤音来读这个 r，两种读法都正确。caro 和 carro 只差这一个音，所以要听清是轻弹还是喉音，并看音标里是 /ɾ/ 还是 /ʁ/。"
+				],
+				"examples": [
+					{
+						"id": "sounds-ipa-1",
+						"text": "a porta",
+						"reading": "/ɐ ˈpɔɾtɐ/",
+						"translation": "门",
+						"focus": "porta",
+						"distractors": [
+							"pórta",
+							"porda"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ipa-2",
+						"text": "o chá",
+						"reading": "/u ˈʃa/",
+						"translation": "茶",
+						"focus": "chá",
+						"distractors": [
+							"cha",
+							"shá"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ipa-3",
+						"text": "a janela",
+						"reading": "/ɐ ʒɐˈnɛlɐ/",
+						"translation": "窗户",
+						"focus": "janela",
+						"distractors": [
+							"janella",
+							"xanela"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ipa-4",
+						"text": "o filho",
+						"reading": "/u ˈfiʎu/",
+						"translation": "儿子",
+						"focus": "filho",
+						"distractors": [
+							"filio",
+							"fillo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ipa-5",
+						"text": "o vinho",
+						"reading": "/u ˈviɲu/",
+						"translation": "葡萄酒",
+						"focus": "vinho",
+						"distractors": [
+							"vino",
+							"vinio"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ipa-6",
+						"text": "o pão",
+						"reading": "/u ˈpɐ̃w̃/",
+						"translation": "面包",
+						"focus": "pão",
+						"distractors": [
+							"pao",
+							"pãu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ipa-7",
+						"text": "o nome",
+						"reading": "/u ˈnomɨ/",
+						"translation": "名字",
+						"focus": "nome",
+						"distractors": [
+							"nom",
+							"nomi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ipa-8",
+						"text": "o carro",
+						"reading": "/u ˈkaʁu/",
+						"translation": "汽车",
+						"focus": "carro",
+						"distractors": [
+							"caro",
+							"carru"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "重音的位置和重音符号",
+			"lesson": {
+				"id": "sounds-stress",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "重音的位置和书写的重音符号",
+				"summary": "几乎每个两个音节以上的葡萄牙语词都有一个重读音节，而拼写会告诉你是哪一个。这里学习两条基本规则，以及书写的重音符号如何标出不合规则的重音，例如 café 和 médico。",
+				"pattern": [
+					"以 -a、-e、-o（+ -s）、-am、-em、-ens 结尾 → 重音在倒数第二个音节：casa、livros、falam、homens",
+					"以 -i、-u、-im、-um、-om、-ã、-ão 或其复数结尾，或以 -r、-l、-z 结尾 → 重音在最后一个音节：falar、aqui、aviões",
+					"有重音符号 → 该元音重读，通常不合规则：café、médico、ténis；á é ó 开口（-ém 除外：também），â ê ô 闭口"
+				],
+				"body": [
+					"几乎每个两个或更多音节的葡萄牙语词都有一个重读音节，读得比其他音节更响、更长；只有少数语法小词，例如 para（为了），没有重音。中文靠声调区分字义，每个字都有自己的声调，读起来各音节的轻重比较平均；葡萄牙语没有声调，但重音非常关键。在欧洲葡萄牙语里，重音周围的元音会变弱甚至几乎消失，有点像中文的轻声，所以千万不要把每个音节都读得一样重。好消息是：拼写会告诉你重音在哪里。以 a、e 或 o 结尾（带不带 s 都一样）的词，以及以 -am、-em 或 -ens 结尾的词，重音在倒数第二个音节：casa（房子）/ˈkazɐ/、livros（书，复数）/ˈlivɾuʃ/、falam（他们说）/ˈfalɐ̃w̃/、homens（男人，复数）/ˈɔmɐ̃j̃ʃ/。注意 falam 结尾的 -am 听起来像 ão，但它不重读。",
+					"以 r、l 或 z 结尾，以 i 或 u 结尾（带不带 s 都一样），或以 -im、-um、-om、-ã、-ão 及其复数形式（如 -ins、-uns、-ons、-ãs、-ãos、-ães、-ões）结尾的词，重音在最后一个音节（上面讲的 -am、-em 和 -ens 则是不重读的鼻音词尾）：falar（说）/fɐˈlaɾ/、papel（纸）/pɐˈpɛl/、feliz（幸福的）/fɨˈliʃ/、aqui（这里）/ɐˈki/、irmã（姐妹）/iɾˈmɐ̃/、avião（飞机）/ɐviˈɐ̃w̃/、aviões（飞机，复数）/ɐviˈõj̃ʃ/。以 r 或 z 结尾的词复数加 -es，所以复数形式遵循第一条规则：flores（花，复数）/ˈfloɾɨʃ/、felizes（幸福的，复数）/fɨˈlizɨʃ/。如果一个词不合这些规则，就在重读元音上加书写的重音符号：café（咖啡）/kɐˈfɛ/、médico（医生）/ˈmɛdiku/、lâmpada（灯泡）/ˈlɐ̃pɐdɐ/，还有 ténis（网球）/ˈtɛniʃ/：它以 -is 结尾，不加符号的话重音会落在最后一个音节。凡是重音在倒数第三个音节的词都带重音符号，médico 和 lâmpada 就是例子。锐音符（á、é、ó）同时表示开口元音，扬抑符（â、ê、ô）表示闭口元音。在葡萄牙，ténis 用锐音符，因为这里的 e 是开口的；巴西则写扬抑符。",
+					"有一个常见的例外不读开口音：在词尾 -ém 和 -éns 中，锐音符只标重音，读音是鼻化的 /ɐ̃j̃/：também（也）/tɐ̃ˈbɐ̃j̃/、parabéns（祝贺）/pɐɾɐˈbɐ̃j̃ʃ/。以 a、e 或 o 结尾（带不带 s 都一样）而又重读的单音节短词也加重音符号：chá（茶）、pé（脚）、só（只）、nós（我们）、é（是）。i 或 u 上的锐音符表示它自成一个音节，不和旁边的元音组成二合元音：país（国家）/pɐˈiʃ/，而 pais（父母）/ˈpajʃ/；saúde（健康）/sɐˈudɨ/。即使重音符合规则，重音符号也可以用来标出开口元音，例如下一课的 falámos（我们说了）。波浪号表示鼻化元音。以 -ã 或 -ão 结尾的词遵循上面的规则，重音在最后一个音节，irmã 和 avião 就是这样。所以重音在第一个音节的 órfão（孤儿）和 órgão（器官）还需要加一个锐音符。",
+					"少了重音符号，可能就成了另一个词。esta（这个，阴性）没有符号，遵循规则，重音在第一个音节：/ˈɛʃtɐ/。está（在；是）带符号，因为它的重音在最后一个音节：/ɨʃˈta/，例如 o livro está aqui（书在这里）。所以对这一对词来说：听到重音在后面就写 está，落在第一个音节就写 esta。也要听元音：esta 的重读 e 是开口的 /ɛ/；está 的第一个 e 是弱读的 /ɨ/，几乎消失，所以 está 听起来可能近似 /ʃta/。"
+				],
+				"examples": [
+					{
+						"id": "sounds-stress-1",
+						"text": "Os alunos falam.",
+						"reading": "/uz ɐˈlunuʃ ˈfalɐ̃w̃/",
+						"translation": "学生们在说话。",
+						"focus": "falam",
+						"distractors": [
+							"falão",
+							"fálam"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-2",
+						"text": "falar",
+						"reading": "/fɐˈlaɾ/",
+						"translation": "说；讲",
+						"focus": "falar",
+						"distractors": [
+							"falár",
+							"falá"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-3",
+						"text": "o papel",
+						"reading": "/u pɐˈpɛl/",
+						"translation": "纸",
+						"focus": "papel",
+						"distractors": [
+							"papél",
+							"papeu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-4",
+						"text": "o café",
+						"reading": "/u kɐˈfɛ/",
+						"translation": "咖啡",
+						"focus": "café",
+						"distractors": [
+							"cafe",
+							"cafê"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-5",
+						"text": "o médico",
+						"reading": "/u ˈmɛdiku/",
+						"translation": "医生",
+						"focus": "médico",
+						"distractors": [
+							"medíco",
+							"médicu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-6",
+						"text": "o avião",
+						"reading": "/u ɐviˈɐ̃w̃/",
+						"translation": "飞机",
+						"focus": "avião",
+						"distractors": [
+							"aviao",
+							"aviãu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-7",
+						"text": "esta casa",
+						"reading": "/ˈɛʃtɐ ˈkazɐ/",
+						"translation": "这座房子",
+						"focus": "esta",
+						"distractors": [
+							"está",
+							"ésta"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "重读 a 和弱读 a：/a/ 和 /ɐ/",
+			"lesson": {
+				"id": "sounds-weak-a",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "重读 a 和弱读 a：/a/ 和 /ɐ/",
+				"summary": "重读的 a 是开口的 /a/，接近拼音 a（啊）；非重读的 a 是弱读的 /ɐ/，接近轻声“的”里的元音。casa 里两种都有；在开始下一音节的 m、n 或 nh 前，连重读的 a 也读 /ɐ/。",
+				"pattern": [
+					"重读 a → /a/：casa、batata、falar",
+					"非重读 a 和冠词 a → /ɐ/：casa、a mesa（但 almoço、ação 中读 /a/）",
+					"m、n 或 nh + 元音前的重读 a → /ɐ/：cama、ano、banho；à → /a/：à porta"
+				],
+				"body": [
+					"葡萄牙语的 a 很有规律。重读的 a 开口而清晰，接近拼音 a（啊），但短一些：/a/。不重读时，它通常变成弱读的 /ɐ/，一个短而放松的音，接近轻声“的”（de）里的元音，只是嘴稍微张大一点。初学者容易把每个 a 都读成饱满的“啊”，这样听起来太重。casa（房子）/ˈkazɐ/ 两种都有：先是开口的 a，然后是弱读的 a。batata（土豆）/bɐˈtatɐ/ 有三个 a，只有中间那个是开口的。冠词 a 总是弱读：a casa /ɐ ˈkazɐ/。少数非重读的 a 保持开口，音标会标出来：一是在结束音节的 l 前，例如 almoço（午饭）/alˈmosu/；二是在一些因 1990 年拼写改革而去掉了不发音的 c 或 p 的词里，例如 ação（行动）/aˈsɐ̃w̃/。",
+					"当 m、n 或 nh 开始下一个音节时，连重读的 a 也闭合为 /ɐ/：cama（床）/ˈkɐmɐ/、ano（年）/ˈɐnu/、banana（香蕉）/bɐˈnɐnɐ/、banho（洗澡）/ˈbɐɲu/。葡萄牙北部很多人在这里仍读开口的 /a/；本应用的读音以里斯本为准。在结束音节的 m 或 n 前，a 则变成鼻化元音：campo（田野）/ˈkɐ̃pu/。m、n 或 nh 前的重读 a 如果需要书写重音符号，就用扬抑符，因为它就是这个 /ɐ/：câmara（相机；也指市政厅）/ˈkɐmɐɾɐ/。这里出现锐音符，则表示 a 是开口的，例如下面过去时的 -ámos。à 上的钝音符标出一个不重读却保持开口的 a，它出现在介词 a（到，向）和冠词 a 合在一起的时候：à porta（在门口）/a ˈpɔɾtɐ/。如果你学过西班牙语，要小心：西班牙语的 a 在哪里都是同一个清晰的音，照搬过来会让你的葡萄牙语听起来太重。巴西葡萄牙语和西班牙语一样，重音前的非重读 a 常常保持开口；在葡萄牙它是弱读的。",
+					"这个区别能改变动词的意思。现在时 falamos（我们说）在 m 前是闭口的 /ɐ/：/fɐˈlɐmuʃ/。过去时 falámos（我们说了）是开口的 /a/：/fɐˈlamuʃ/，在葡萄牙要写锐音符来标出（巴西两者都写 falamos）。每个规则的 -ar 动词都有这样一对，例如 moramos（我们住）和 morámos（我们住过）。听中间是闭口的 /ɐ/ 还是开口的 /a/，只有开口时才加符号。葡萄牙北部很多人两种形式都读开口的 /a/，就像他们读 cama 一样；这个区别主要在里斯本和南部听得出来，但大家的拼写都一样。"
+				],
+				"examples": [
+					{
+						"id": "sounds-weak-a-1",
+						"text": "a casa",
+						"reading": "/ɐ ˈkazɐ/",
+						"translation": "房子",
+						"focus": "casa",
+						"distractors": [
+							"caza",
+							"cása"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-weak-a-2",
+						"text": "a batata",
+						"reading": "/ɐ bɐˈtatɐ/",
+						"translation": "土豆",
+						"focus": "batata",
+						"distractors": [
+							"bátata",
+							"batáta"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-weak-a-3",
+						"text": "a cama",
+						"reading": "/ɐ ˈkɐmɐ/",
+						"translation": "床",
+						"focus": "cama",
+						"distractors": [
+							"câma",
+							"cáma"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-weak-a-4",
+						"text": "o ano",
+						"reading": "/u ˈɐnu/",
+						"translation": "年",
+						"focus": "ano",
+						"distractors": [
+							"âno",
+							"anno"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-weak-a-5",
+						"text": "Estou à porta.",
+						"reading": "/ɨʃˈto a ˈpɔɾtɐ/",
+						"translation": "我在门口。",
+						"focus": "à",
+						"distractors": [
+							"a",
+							"á"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-weak-a-6",
+						"text": "Hoje em dia falamos português.",
+						"reading": "/ˈoʒɨ ɐ̃j̃ ˈdiɐ fɐˈlɐmuʃ puɾtuˈɡeʃ/",
+						"translation": "如今我们说葡萄牙语。",
+						"focus": "falamos",
+						"distractors": [
+							"falámos",
+							"falâmos"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-weak-a-7",
+						"text": "Ontem falámos muito.",
+						"reading": "/ˈõtɐ̃j̃ fɐˈlamuʒ ˈmũj̃tu/",
+						"translation": "我们昨天聊了很多。",
+						"focus": "falámos",
+						"distractors": [
+							"falâmos",
+							"fálamos"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "弱读的 e：/ɨ/ 或不发音",
+			"lesson": {
+				"id": "sounds-weak-e",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "弱读的 e：/ɨ/ 或不发音",
+				"summary": "在葡萄牙，非重读的 e 是非常短的 /ɨ/，常常几乎消失，所以 pequeno 听起来可能像 pquenu。小词 e（和）不一样：它读 /i/。",
+				"pattern": [
+					"非重读 e → /ɨ/ 或不发音：pequeno、telefone、semana、de、que；元音前 → /i/：teatro",
+					"词首弱读 e：es- → /ɨ/：estar；ex- + 辅音 → /ɐjʃ/：explicar；en-、em- + 辅音 → /ẽ/：entrar；其余 → /i/",
+					"e（和）→ /i/：pai e mãe；é（是）→ /ɛ/：a Rita é fixe"
+				],
+				"body": [
+					"正是这个音让欧洲葡萄牙语一开始很难听懂。e 不重读时，不读开口的 /ɛ/，而变成 /ɨ/：一个非常短的元音，舌头抬高、位于口腔中部，双唇展开，有点像拼音 zi、ci、si 里的 i 说得又快又轻（两者并不完全相同）。它常常几乎消失，尤其在词尾和辅音之间：pequeno（小的）/pɨˈkenu/ 常常听起来像 pquenu，telefone（电话）/tɨlɨˈfɔnɨ/ 像 tlfon。小词 de（……的；从）、que（那个；什么）和 se（如果）读 /dɨ/、/kɨ/ 和 /sɨ/，读得极轻，好像粘在后面那个词上，有点像中文的轻声字。",
+					"因为这么多元音都会缩短，葡萄牙语的词听起来往往比写出来短得多，这也是欧洲葡萄牙语和巴西葡萄牙语听感差别最大的原因。在巴西，非重读的 e 是清楚的 /i/ 或 /e/，所以 pequeno 每个元音都保留。在葡萄牙，要相信拼写：即使几乎听不见，e 也照样要写。说的时候不要补出一个饱满的元音（学过西班牙语的话，也不要用西班牙语清晰的 e），要读得又短又轻。在词首，s 前的弱读 e 是很轻的 /ɨ/：estar（是；在）/ɨʃˈtaɾ/ 听起来几乎像 /ʃtaɾ/，escola（学校）/ɨʃˈkɔlɐ/ 像 /ʃkɔlɐ/（重读的 e 保持完整的音：esta /ˈɛʃtɐ/、este /ˈeʃtɨ/）。词首是 ex 加辅音时，里斯本人读 /ɐjʃ/：explicar（解释）/ɐjʃpliˈkaɾ/。词首其他的弱读 e 都读 /i/：educado（有礼貌的）/iduˈkadu/；但在结束音节的 m 或 n 前，它是鼻化的 /ẽ/：entrar（进来）/ẽˈtɾaɾ/。在另一个元音前的弱读 e 也读 /i/：teatro（剧院）/tiˈatɾu/。还有一些因 1990 年拼写改革而去掉了不发音的 c 或 p 的词，保留开口的 /ɛ/：receção（接待处）/ʁɨsɛˈsɐ̃w̃/。",
+					"有两个短词看起来几乎一样，读音却很不同。e（和）不会缩短：和 educado 开头的弱读 e 一样，它读 /i/，就是拼音 i，但短一些：pai e mãe（父亲和母亲）/ˈpaj i ˈmɐ̃j̃/。é（是）带锐音符，是开口的重读 /ɛ/，接近“谢”（xie）里的 e：a Rita é fixe（丽塔很酷）/ɐ ˈʁitɐ ˈɛ ˈfiʃɨ/。两个词之间听到 /i/，就写 e；听到开口的 /ɛ/，就写 é。还要注意 fixe 结尾的弱读 e。"
+				],
+				"examples": [
+					{
+						"id": "sounds-weak-e-1",
+						"text": "pequeno",
+						"reading": "/pɨˈkenu/",
+						"translation": "小的",
+						"focus": "pequeno",
+						"distractors": [
+							"piqueno",
+							"pqueno"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-weak-e-2",
+						"text": "o telefone",
+						"reading": "/u tɨlɨˈfɔnɨ/",
+						"translation": "电话",
+						"focus": "telefone",
+						"distractors": [
+							"telefon",
+							"telifone"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-weak-e-3",
+						"text": "a semana",
+						"reading": "/ɐ sɨˈmɐnɐ/",
+						"translation": "星期；一周",
+						"focus": "semana",
+						"distractors": [
+							"simana",
+							"smana"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-weak-e-4",
+						"text": "Que bom!",
+						"reading": "/kɨ ˈbõ/",
+						"translation": "太好了！",
+						"focus": "Que",
+						"distractors": [
+							"Qui",
+							"Ke"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-weak-e-5",
+						"text": "estar",
+						"reading": "/ɨʃˈtaɾ/",
+						"translation": "是；在（表示状态或位置）",
+						"focus": "estar",
+						"distractors": [
+							"star",
+							"istar"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-weak-e-6",
+						"text": "pai e filho",
+						"reading": "/ˈpaj i ˈfiʎu/",
+						"translation": "父亲和儿子",
+						"focus": "e",
+						"distractors": [
+							"i",
+							"é"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-weak-e-7",
+						"text": "A Rita é fixe.",
+						"reading": "/ɐ ˈʁitɐ ˈɛ ˈfiʃɨ/",
+						"translation": "丽塔很酷。",
+						"focus": "é",
+						"distractors": [
+							"e",
+							"ê"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "非重读的 o：/u/",
+			"lesson": {
+				"id": "sounds-weak-o",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "非重读的 o：短促的 /u/",
+				"summary": "o 不重读时，通常读成短促的 /u/，接近拼音 u，但更短更轻。这个音在词尾（livro、obrigado）和冠词 o 里最常听到，但书写时始终写 o。",
+				"pattern": [
+					"词尾非重读 o → /u/：livro、gato、Porto、obrigado（词尾重读的 o 保留原音：avô、avó、só）",
+					"o、os、do、no（小词）→ /u/、/uʃ/、/du/、/nu/",
+					"词中非重读 o → 大多读 /u/：comer、bonito、dormir"
+				],
+				"body": [
+					"在欧洲葡萄牙语里，不重读的 o 通常变成短而弱的 /u/，接近拼音 u（不 bu），但更快更轻。在词尾最容易听到：livro（书）/ˈlivɾu/、gato（猫）/ˈɡatu/、Porto（波尔图）/ˈpoɾtu/。小词 o（阳性单数冠词）、os（阳性复数冠词）、do（……的；从……来，由 de 和 o 缩合而成）和 no（在……里；在……上，由 em 和 o 缩合而成）分别读 /u/、/uʃ/、/du/ 和 /nu/。os 的 s 在元音前和下一个词连读成 /z/：os amigos /uz‿ɐˈmiɡuʃ/。在 b、d、g、j、l、m、n、r、v 或 z 前读浊音 /ʒ/：os livros /uʒ ˈlivɾuʃ/。在 p、t、f 或读 /k/ 的 c 前，仍读 /ʃ/。as 的 s 以及所有词尾的 s 都是这样。如果在这里读成饱满圆润的“哦”，马上就会带上外国口音。不过书写时字母仍是 o：千万不要写成 livru 或 gatu。在巴西，词尾的 o 也读 /u/，但词中的 o 保留得更多；在葡萄牙，元音缩减得厉害得多，本应用教的是葡萄牙的发音。",
+					"词中的非重读 o 大多也读 /u/：comer（吃）/kuˈmeɾ/、bonito（漂亮的）/buˈnitu/、dormir（睡觉）/duɾˈmiɾ/。有些词即使不重读，也保留比较饱满的开口 /ɔ/（接近“波”里的 o，但嘴张得更大）。这主要出现在词的最开头，那里的非重读 o 几乎从不读 /u/：hotel（酒店）/ɔˈtɛl/（h 不发音）、ocupado（忙的）/ɔkuˈpadu/、olhar（看）/ɔˈʎaɾ/、obrigado（谢谢）。在结束音节的 l 前也常这样，例如 voltar（回来）/vɔlˈtaɾ/。在里斯本，obrigado 一般读 /ɔbɾiˈɡadu/，在快而随意的口语里第一个元音可能几乎消失。非重读的闭口 /o/ 主要出现在 ou 和 oi 这两种拼写里。ou 里是闭口的 /o/，而不是 /u/：ouvir（听）/oˈviɾ/、outubro（十月）/oˈtubɾu/；oi 里的 o 也保持闭口：oitenta（八十）/ojˈtẽtɐ/。重读的 o 可能是闭口的 /o/（avô、todo），也可能是开口的 /ɔ/（avó、porta）：下一课会讲。",
+					"“谢谢”要和说话人的性别一致。男性说 obrigado /ɔbɾiˈɡadu/；女性说 obrigada /ɔbɾiˈɡadɐ/。因为词尾的 o 读 /u/，词尾的 a 读弱读的 /ɐ/（接近轻声“的”里的元音，见讲 a 的那一课），整个区别就在最后一个元音：/u/ 还是 /ɐ/。仔细听词尾，听到 /u/ 就写 o。也要注意第一个 o：两个词都以上面讲过的开口 /ɔ/ 开头，而不是 /u/，但字母是不带符号的普通 o，所以千万不要写成 ubrigado 或 óbrigado。"
+				],
+				"examples": [
+					{
+						"id": "sounds-weak-o-1",
+						"text": "o livro",
+						"reading": "/u ˈlivɾu/",
+						"translation": "书",
+						"focus": "livro",
+						"distractors": [
+							"livru",
+							"libro"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-weak-o-2",
+						"text": "os amigos",
+						"reading": "/uz‿ɐˈmiɡuʃ/",
+						"translation": "朋友们",
+						"focus": "amigos",
+						"distractors": [
+							"amigus",
+							"amigosh"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-weak-o-3",
+						"text": "do Porto",
+						"reading": "/du ˈpoɾtu/",
+						"translation": "来自波尔图；波尔图的",
+						"focus": "Porto",
+						"distractors": [
+							"Portu",
+							"Purto"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-weak-o-4",
+						"text": "bonito",
+						"reading": "/buˈnitu/",
+						"translation": "漂亮的，好看的",
+						"focus": "bonito",
+						"distractors": [
+							"bunito",
+							"bonitu",
+							"boneeto"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-weak-o-5",
+						"text": "comer",
+						"reading": "/kuˈmeɾ/",
+						"translation": "吃",
+						"focus": "comer",
+						"distractors": [
+							"cumer",
+							"kumer"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-weak-o-8",
+						"text": "dormir",
+						"reading": "/duɾˈmiɾ/",
+						"translation": "睡觉",
+						"focus": "dormir",
+						"distractors": [
+							"durmir",
+							"dormer",
+							"dorrmir"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-weak-o-7",
+						"text": "obrigado",
+						"reading": "/ɔbɾiˈɡadu/",
+						"translation": "谢谢（男性说）",
+						"focus": "obrigado",
+						"distractors": [
+							"obrigadu",
+							"obrigada",
+							"óbrigado",
+							"ubrigado"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-weak-o-9",
+						"text": "obrigada",
+						"reading": "/ɔbɾiˈɡadɐ/",
+						"translation": "谢谢（女性说）",
+						"focus": "obrigada",
+						"distractors": [
+							"obrigado",
+							"ubrigada",
+							"obrigadã"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "开口和闭口的 e、o",
+			"lesson": {
+				"id": "sounds-open-closed",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "开口和闭口的 e、o",
+				"summary": "重读的 e 或 o 可以是开口的（/ɛ/、/ɔ/），也可以是闭口的（/e/、/o/）。锐音符（é、ó）表示开口，扬抑符（ê、ô）表示闭口，但词尾 m 或 ns 前例外（também）；没有符号时，要随词记住元音。",
+				"pattern": [
+					"é、ó → 开口 /ɛ/、/ɔ/：pé、café、avó、só（但词尾 -ém、-éns 读鼻音：também、parabéns）",
+					"ê、ô → 闭口 /e/、/o/：três、avô、pôr、português（但词尾 -êm 读鼻音：têm）",
+					"无符号 → 随词记忆：porta /ɔ/、todo /o/；novo /o/，但 nova /ɔ/"
+				],
+				"body": [
+					"在重读音节里，e 和 o 各有两个主要的音。开口音嘴张得大一些：/ɛ/ 接近“谢”（xie）里的 e，/ɔ/ 接近“波”（bo）里的 o，但嘴张得更大，双唇略圆，前面不带 u 的滑音。闭口音嘴张得小一些：/e/ 像拼音 ei（黑 hei）的开头，/o/ 像拼音 ou（欧）的开头。闭口音要保持纯正：拼音 ei 和 ou 结尾会滑向 i 或 u，葡萄牙语的 /e/ 和 /o/ 却不滑。在普通话里，这几个元音只在不同的拼音组合里出现，不用来区分字义，所以开始时你可能听不出区别，要多听多练。记住，这些都是指重读音节：非重读的 e 和 o 通常变弱（/ɨ/ 和 /u/），前两课已经讲过。还有一个里斯本的音要知道：在 lh、nh、ch 或 j 前（以及读作 ch 或 j 的 x 或 g 前），重读的闭口 e 通常读成 /ɐ/，即接近轻声“的”的那个弱元音，后面常带一个轻微的 i 滑音：tenho（我有）/ˈtɐɲu/、espelho（镜子）/ɨʃˈpɐʎu/、vejo（我看见）/ˈvɐʒu/。开口 e 保持开口：velho（老的）/ˈvɛʎu/。在北部大部分地区，包括波尔图，这些词里听到的是 /e/。",
+					"符号能帮你。锐音符（é、ó）表示重读的开口元音：pé（脚）/ˈpɛ/、café（咖啡）/kɐˈfɛ/、avó（祖母）/ɐˈvɔ/、só（只）/ˈsɔ/。扬抑符（ê、ô）表示重读的闭口元音：três（三）/ˈtɾeʃ/、avô（祖父）/ɐˈvo/、pôr（放）/ˈpoɾ/（扬抑符也把它和读 /puɾ/、意思是“由；为了”的介词 por 区分开）、português（葡萄牙语）/puɾtuˈɡeʃ/。有一个例外：在词尾的 m 或 ns 前，符号不表示开口还是闭口，因为这里的元音是鼻化二合元音。在 também 和 parabéns 里，符号只标重音；在 têm（他们有）里，扬抑符把复数和 tem（有，第三人称单数）区分开（见鼻化二合元音那一课）。大多数词没有符号，这时要随词记住元音：porta（门）/ˈpɔɾtɐ/ 和 festa（聚会）/ˈfɛʃtɐ/ 是开口的；todo（全部）/ˈtodu/ 和 mesa（桌子）/ˈmezɐ/ 是闭口的。两个词甚至可以拼写相同：sede /ˈsedɨ/（口渴）和 sede /ˈsɛdɨ/（所在地，总部）。同一个词族里元音也会变：novo（新的）/ˈnovu/ 是闭口，nova 和 novos /ˈnɔvɐ/、/ˈnɔvuʃ/ 却是开口；o olho（眼睛）/u ˈoʎu/ 是闭口，eu olho（我看）/ˈew ˈɔʎu/ 却是开口。葡萄牙和巴西有时给同一个词加不同的符号，因为这个元音在葡萄牙是开口的：ténis、género、António（巴西写 tênis、gênero、Antônio）。要写葡萄牙的形式。",
+					"要掌握的一对是 avô 和 avó。avô（祖父）/ɐˈvo/ 以闭口、圆唇的 /o/ 结尾；avó（祖母）/ɐˈvɔ/ 以开口的 /ɔ/ 结尾，嘴张得更大。可以把扬抑符想成一个盖住元音的小屋顶，把锐音符想成把它打开的一条斜线。冠词也能帮你：o avô、a avó。在正常语速下，a avó 的两个 a 会连成一个开口的 a，就像缩合形式 à 一样，所以你听到的是 /aˈvɔ/。不过复数 os avós 的意思是“祖父母”（os avôs 只指“祖父们”）。练习时听最后一个元音：紧而圆的 o 是 ô，嘴张大的 o 是 ó。"
+				],
+				"examples": [
+					{
+						"id": "sounds-open-closed-1",
+						"text": "o café",
+						"reading": "/u kɐˈfɛ/",
+						"translation": "咖啡；咖啡馆",
+						"focus": "café",
+						"distractors": [
+							"cafe",
+							"cafê",
+							"kafé"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-open-closed-2",
+						"text": "a avó",
+						"reading": "/ɐ ɐˈvɔ/",
+						"translation": "祖母（奶奶或外婆）",
+						"focus": "avó",
+						"distractors": [
+							"avô",
+							"ávo",
+							"abó"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-open-closed-3",
+						"text": "o avô",
+						"reading": "/u ɐˈvo/",
+						"translation": "祖父（爷爷或外公）",
+						"focus": "avô",
+						"distractors": [
+							"avó",
+							"avou",
+							"abô"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-open-closed-4",
+						"text": "três",
+						"reading": "/ˈtɾeʃ/",
+						"translation": "三",
+						"focus": "três",
+						"distractors": [
+							"tres",
+							"trés",
+							"tresh"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-open-closed-5",
+						"text": "a porta",
+						"reading": "/ɐ ˈpɔɾtɐ/",
+						"translation": "门",
+						"focus": "porta",
+						"distractors": [
+							"pórta",
+							"purta"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-open-closed-6",
+						"text": "a casa nova",
+						"reading": "/ɐ ˈkazɐ ˈnɔvɐ/",
+						"translation": "新房子",
+						"focus": "nova",
+						"distractors": [
+							"nóva",
+							"nouva"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-open-closed-7",
+						"text": "o português",
+						"reading": "/u puɾtuˈɡeʃ/",
+						"translation": "葡萄牙语；葡萄牙男人",
+						"focus": "português",
+						"distractors": [
+							"portugues",
+							"portugués",
+							"portuguêsh"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-open-closed-8",
+						"text": "a mesa",
+						"reading": "/ɐ ˈmezɐ/",
+						"translation": "桌子",
+						"focus": "mesa",
+						"distractors": [
+							"mésa",
+							"mêsa",
+							"meza"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "鼻化元音",
+			"lesson": {
+				"id": "sounds-nasal",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "鼻化元音：am、em、im、om、um 和 ã",
+				"summary": "m 或 n 结束一个音节时，前面的元音要从鼻腔发出，m 或 n 本身不作为完整的辅音读出：campo、tempo、sim、bom、um。ã 上的波浪号也表示鼻化元音；词尾的 -am、-em 和 -ens 另有读法（见下一课）。",
+				"pattern": [
+					"辅音前的 am、an，以及 ã → /ɐ̃/：campo、branco、irmã、lã",
+					"辅音前的 em、en → /ẽ/，im、in → /ĩ/；词尾 -im → /ĩ/：tempo、cinco、sim（词尾 -em、-ens：见下一课）",
+					"辅音前的 om、on、um、un，以及词尾 -om、-um → /õ/、/ũ/：onde、mundo、bom、um"
+				],
+				"body": [
+					"鼻化元音发音时，气流同时从鼻腔和口腔出来。普通话没有独立的鼻化元音，只有以 -n、-ng 收尾的韵母；葡萄牙语的鼻化元音却不是“元音加 n”，而是元音本身带鼻音。（如果你学过法语，会认识 bon 这样的鼻化元音，但葡萄牙语的嘴型稍闭一些。）葡萄牙语在同一音节里元音后写 m 或 n 来表示鼻化元音：campo（乡村，田野）/ˈkɐ̃pu/、tempo（天气，时间）/ˈtẽpu/、sim（是的）/ˈsĩ/、bom（好）/ˈbõ/、um（一，一个）/ˈũ/。在音标里，元音上方的小波浪（波浪号）表示鼻化：/ɐ̃ ẽ ĩ õ ũ/。拼写规则很简单：在 p 和 b 前以及词尾写 m（campo、sim），在其他辅音前写 n（branco（白色的）、cinco（五）、onde（哪里）、mundo（世界）），所以 bom 的复数是 bons，um 的复数是 uns。有两类词尾不一样：词尾的 -am、-em 或 -ens 是鼻化二合元音（falam、bem、homens），下一课再讲；词尾的鼻化 a 写作 ã，而不是 am：irmã、lã。",
+					"最重要的一点：m 或 n 不作为完整的辅音读出来。中国学习者往往把 sim 读成像“新”（xin）那样以 -n 收尾的音，把 bom 读成以 -ng 收尾的音，或者在 pensar（想）和 inverno（冬天）里读出清楚的 n，这样听起来都不对。正确的做法是：嘴保持张开，让元音进入鼻腔，舌尖不去碰上齿龈；sim 就只是一个鼻化的 /ĩ/，结尾没有 m。在 p、b、t、d 前，或在读 /k/、/ɡ/ 的 c、g 前（campo、onde、cinco），嘴移向下一个辅音时可能会带出一个极短的 m 或 n，这很正常，只要元音本身已经鼻化。还要注意 am 和 an 读 /ɐ̃/，一个从鼻腔发出的短而弱的元音，而不是开口的“啊”。带波浪号的 ã 也是这个 /ɐ̃/：irmã（姐妹）/iɾˈmɐ̃/、lã（羊毛）/ˈlɐ̃/、amanhã（明天）。不过在两个元音之间，m 和 n 开始下一个音节，是普通的辅音：cama（床）/ˈkɐmɐ/、ano（年）/ˈɐnu/。在里斯本，它们前面的重读 a 是闭口的 /ɐ/，也许略带鼻音，但后面能清楚地听到真正的 m 或 n。比较 campo /ˈkɐ̃pu/ 和 cama /ˈkɐmɐ/。有一个例外要早点知道：葡萄牙把过去时 falámos（我们说了）写上符号，读开口的 a，/fɐˈlamuʃ/，以区别于现在时 falamos（我们说）/fɐˈlɐmuʃ/。巴西两者都写 falamos。",
+					"注意词尾 a 上的小符号。lá（那里）/ˈla/ 带锐音符：开口、明亮的 a，只从口腔发出。lã（羊毛）/ˈlɐ̃/ 带波浪号：闭口、短弱的元音，从鼻腔发出。一个词以重读的 a 结尾时，听到鼻音就写 ã，听到张大嘴的清亮的 a 就写 á。在词中辅音前，鼻化的 a 一般写作 am 或 an，而不是 ã：campo、branco。复数保留波浪号：irmã → irmãs，maçã（苹果）→ maçãs。"
+				],
+				"examples": [
+					{
+						"id": "sounds-nasal-1",
+						"text": "o campo",
+						"reading": "/u ˈkɐ̃pu/",
+						"translation": "乡村；田野",
+						"focus": "campo",
+						"distractors": [
+							"canpo",
+							"campu",
+							"cãpo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-nasal-2",
+						"text": "o tempo",
+						"reading": "/u ˈtẽpu/",
+						"translation": "天气；时间",
+						"focus": "tempo",
+						"distractors": [
+							"tenpo",
+							"tempu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-nasal-3",
+						"text": "sim",
+						"reading": "/ˈsĩ/",
+						"translation": "是的",
+						"focus": "sim",
+						"distractors": [
+							"sin",
+							"cim"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-nasal-4",
+						"text": "bom dia",
+						"reading": "/bõ ˈdiɐ/",
+						"translation": "早上好",
+						"focus": "bom",
+						"distractors": [
+							"bon",
+							"bõ"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-nasal-5",
+						"text": "cinco",
+						"reading": "/ˈsĩku/",
+						"translation": "五",
+						"focus": "cinco",
+						"distractors": [
+							"cimco",
+							"sinco",
+							"cinko"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-nasal-6",
+						"text": "a irmã",
+						"reading": "/ɐ iɾˈmɐ̃/",
+						"translation": "姐妹（姐姐或妹妹）",
+						"focus": "irmã",
+						"distractors": [
+							"irman",
+							"irma"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-nasal-7",
+						"text": "a cama",
+						"reading": "/ɐ ˈkɐmɐ/",
+						"translation": "床",
+						"focus": "cama",
+						"distractors": [
+							"cãma",
+							"kama"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-nasal-8",
+						"text": "a lã",
+						"reading": "/ɐ ˈlɐ̃/",
+						"translation": "羊毛",
+						"focus": "lã",
+						"distractors": [
+							"lá",
+							"lan",
+							"la"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "鼻化二合元音：ão、ãe、õe、-em、-am",
+			"lesson": {
+				"id": "sounds-nasal-diphthongs",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "鼻化二合元音：ão、ãe、õe、-em、-am",
+				"summary": "有些鼻化元音会滑向一个短促的鼻化 w 或 y：ão 和词尾 -am 读 /ɐ̃w̃/，ãe 和词尾 -em 读 /ɐ̃j̃/，õe 读 /õj̃/。在里斯本，mãe 和 bem 押韵。",
+				"pattern": [
+					"ão、词尾 -am → /ɐ̃w̃/：pão、não、mão、falam",
+					"ãe、词尾 -em、-ém → /ɐ̃j̃/：mãe、pães、bem、também",
+					"õe → /õj̃/：põe、lições"
+				],
+				"body": [
+					"鼻化二合元音是一个鼻化元音滑向一个短促的 w 或 y，全部在一个音节里完成，全部经过鼻腔。最有名的是 ão /ɐ̃w̃/：pão（面包）/ˈpɐ̃w̃/、não（不，没有）/ˈnɐ̃w̃/、mão（手）/ˈmɐ̃w̃/。先发弱读的 /ɐ/（接近轻声“的”里的元音），让它进入鼻腔，再把双唇收圆，滑向一个轻轻的 w。它有点像把拼音 ao（熬）整个鼻化，但起点是弱的 /ɐ/，而不是开口的 a。不要读成开口的拼音 pao（抛），也不要拆成 pa-o 两个音节。同一个音在不重读时，出现在以 -am 结尾的动词里：falam（他们说）/ˈfalɐ̃w̃/、moram（他们住）/ˈmɔɾɐ̃w̃/。所以在动词里，重读的词尾写作 ão，不重读的写作 -am：falaram（他们说了）/fɐˈlaɾɐ̃w̃/，而 falarão（他们将会说）/fɐlɐˈɾɐ̃w̃/，结尾的音相同，重音和拼写却不同。少数名词有不重读的 ão，它们的重读音节总带符号：órgão（器官）、sótão（阁楼）。",
+					"ãe /ɐ̃j̃/ 则是鼻化的弱元音滑向轻轻的 y：mãe（母亲）/ˈmɐ̃j̃/、pães（面包，pão 的复数）/ˈpɐ̃j̃ʃ/。õe /õj̃/ 是鼻化的 o 滑向 y：põe（放，第三人称单数）/ˈpõj̃/、lições（课，复数）/liˈsõj̃ʃ/。注意：以 -ão 结尾的词，复数可能是 -ães、-ões 或 -ãos，要随词记住：pão → pães，lição → lições，mão → mãos /ˈmɐ̃w̃ʃ/。意外之处在这里：在里斯本，词尾的 -em 或 -ém 和 ãe 读音相同：bem（好，很）/ˈbɐ̃j̃/、também（也）/tɐ̃ˈbɐ̃j̃/、tem（有，第三人称单数）/ˈtɐ̃j̃/、homem（男人）/ˈɔmɐ̃j̃/。复数 -ens 读音相同，再加上 /ʃ/：homens /ˈɔmɐ̃j̃ʃ/。所以 mãe 和 bem 押韵。看着拼写，很容易把 bem 读成像拼音 ben（本）那样带 e 和 n 的音，这样听起来不对。在巴西和葡萄牙北部部分地区，-em 更像 /ẽj̃/，但本应用教的是里斯本的读音。注意 têm（他们有）/ˈtɐ̃j̃ɐ̃j̃/：扬抑符表示复数，在仔细清楚的发音里能听到两次二合元音（快读时常常和 tem 一样）；tem（他或她有）读 /ˈtɐ̃j̃/。有一个非常常用的词，拼写上看不出它含有鼻化二合元音：muito（很，很多）/ˈmũj̃tu/。",
+					"要掌握的一对是 mão 和 mãe。mão（手）/ˈmɐ̃w̃/ 和 mãe（母亲）/ˈmɐ̃j̃/ 开头相同，只是结尾的滑音不同。发 mão 时双唇收圆，滑向 w；发 mãe 时舌头抬向 y，双唇展开。两个词都是阴性（a mão、a mãe），所以冠词帮不上忙，要听结尾。拼写上，o 表示 w 滑音，e 表示 y 滑音。"
+				],
+				"examples": [
+					{
+						"id": "sounds-nasal-diphthongs-1",
+						"text": "o pão",
+						"reading": "/u ˈpɐ̃w̃/",
+						"translation": "面包",
+						"focus": "pão",
+						"distractors": [
+							"pao",
+							"pãu",
+							"pan"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-nasal-diphthongs-2",
+						"text": "não",
+						"reading": "/ˈnɐ̃w̃/",
+						"translation": "不；没有",
+						"focus": "não",
+						"distractors": [
+							"nao",
+							"naum",
+							"nãu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-nasal-diphthongs-3",
+						"text": "a mão",
+						"reading": "/ɐ ˈmɐ̃w̃/",
+						"translation": "手",
+						"focus": "mão",
+						"distractors": [
+							"mãe",
+							"mao",
+							"mãu"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-nasal-diphthongs-4",
+						"text": "a mãe",
+						"reading": "/ɐ ˈmɐ̃j̃/",
+						"translation": "母亲",
+						"focus": "mãe",
+						"distractors": [
+							"mão",
+							"mãi",
+							"mae"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-nasal-diphthongs-5",
+						"text": "as lições",
+						"reading": "/ɐʒ liˈsõj̃ʃ/",
+						"translation": "这些课",
+						"focus": "lições",
+						"distractors": [
+							"licões",
+							"lissões",
+							"liçoes"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-nasal-diphthongs-6",
+						"text": "também",
+						"reading": "/tɐ̃ˈbɐ̃j̃/",
+						"translation": "也",
+						"focus": "também",
+						"distractors": [
+							"tambem",
+							"tambãe",
+							"tanbém"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-nasal-diphthongs-7",
+						"text": "eles falam",
+						"reading": "/ˈelɨʃ ˈfalɐ̃w̃/",
+						"translation": "他们说",
+						"focus": "falam",
+						"distractors": [
+							"falão",
+							"falan",
+							"falaum"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "字母 s、z 和 x",
+			"lesson": {
+				"id": "sounds-s-z-x",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "字母 s、z 和 x：/s/、/z/、/ʃ/ 和 /ʒ/",
+				"summary": "在葡萄牙，字母 s 可以读 /s/、/z/、/ʃ/ 或 /ʒ/，取决于它在词中的位置。这里学习 s 和 z 的简单规则，并了解 x 大多要随词记忆。",
+				"pattern": [
+					"词首、辅音后且元音前的 s，以及 ss → /s/：sopa、pensar、passar；元音间的单个 s → /z/：casa",
+					"音节末的 s、z → /ʃ/：festa、luz；浊辅音前 → /ʒ/：mesmo；下一个词以元音开头 → /z/：os amigos",
+					"x → /ʃ/：caixa、peixe；/z/：exame；/ks/：táxi；/s/：próximo（x 要随词记）"
+				],
+				"body": [
+					"在欧洲葡萄牙语里，字母 s 有好几个音，取决于它的位置。在词首、在辅音之后且后面跟元音时，以及双写为 ss 时，s 是清楚的 /s/，和拼音 s（三 san）基本相同：sopa（汤）、pensar（想）、passar（经过）。一个常见的例外：trânsito（交通）/ˈtɾɐ̃zitu/ 以及其他 trans- 后面跟元音的词里，s 读 /z/。而当 s 在辅音后结束一个音节时，例如 constante（恒定的）/kõʃˈtɐ̃tɨ/，适用下一段的规则。两个元音之间的单个 s 读 /z/：casa（房子）、mesa（桌子）。普通话没有 /z/ 这个音，它就是拼音 s 加上声带振动；千万不要读成拼音 z（资）那样的音。字母 z 在音节开头也读 /z/：zero（零）、fazer（做）。",
+					"在音节末，s 和 z 都会变。在 p、t、c、f 这样的清辅音前，以及在一句话的末尾，读 /ʃ/（介于拼音 sh 和 x 之间的音）：festa（聚会）、gosto（我喜欢）、pais（父母）、luz（光）、três（三）。因为词尾的 s 和 z 读音相同，要随词记住拼写；复数常常能显示出来：luz、luzes；mês（月）、meses。在 b、d、g、l、m、n、r、v 这样的浊辅音前，它变成 /ʒ/：mesmo（同样的）、Lisboa（里斯本）/liʒˈboɐ/。（注意：葡萄牙语的 b、d、g 是真正的浊辅音，发音时声带振动，和拼音 b、d、g 不同。）在词与词之间也是这样：os dias（那些日子）/uʒ ˈdiɐʃ/，而 os pais（父母）/uʃ ˈpajʃ/。下一个词以元音开头时，词尾的 s 或 z 和它连读成 /z/：os amigos（朋友们）/uz‿ɐˈmiɡuʃ/。这个 /ʃ/ 音是葡萄牙口音最明显的特征之一：在巴西大部分地区，词尾的 s 是普通的 /s/，但本应用教的是葡萄牙的发音，所以 festa 要读 /ˈfɛʃtɐ/。",
+					"字母 x 没有单一的规则，要随词记。最常见的是 /ʃ/：caixa（盒子）、xadrez（国际象棋）、peixe（鱼）/ˈpɐjʃɨ/；ei 的读音在二合元音那一课讲。在 ai、ei、ou 之后，/ʃ/ 音几乎总是写作 x：caixa、peixe、baixo（低的）。在辅音前 x 也读 /ʃ/，而在里斯本，它前面的 e 读得像 peixe 里的 ei：texto（文章，文本）/ˈtɐjʃtu/。在元音前的 ex- 里，x 读 /z/：exame（考试）/iˈzɐmɨ/，其中词首的非重读 e 读 /i/。少数词里读 /ks/，例如 táxi（出租车）；还有少数读 /s/，例如 próximo（下一个）。看到 x，不要按拼音 x 去读，也不要一律读成 /ks/。",
+					"注意分辨 casa（房子）/ˈkazɐ/ 和 caça（打猎）/ˈkasɐ/。词中两个元音之间的单个 s 几乎总是读 /z/，所以当你在词中元音之间听到 /s/ 时，葡萄牙语写作 ss 或 ç（在 e 和 i 前也可以写 c），少数词写作 x，例如 próximo：passo（步）、caça。在元音之间听到 /z/ 时，写单个 s，在 fazer 这类词里写 z，少数词写 x，例如 exame。由于普通话没有 /z/，中国学习者容易把 casa 里的 s 读成清音 /s/：要记住，元音之间的一个 s 就读 /z/。如果你学过西班牙语，也要注意：casa 要读 /z/ 而不是 /s/，而西班牙语的 caza（打猎）在葡萄牙语里是 caça。"
+				],
+				"examples": [
+					{
+						"id": "sounds-s-z-x-1",
+						"text": "pensar",
+						"reading": "/pẽˈsaɾ/",
+						"translation": "想；思考",
+						"focus": "pensar",
+						"distractors": [
+							"pençar",
+							"penssar",
+							"penzar"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-s-z-x-2",
+						"text": "a casa",
+						"reading": "/ɐ ˈkazɐ/",
+						"translation": "房子",
+						"focus": "casa",
+						"distractors": [
+							"caza",
+							"cassa",
+							"caça"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-s-z-x-3",
+						"text": "a festa",
+						"reading": "/ɐ ˈfɛʃtɐ/",
+						"translation": "聚会",
+						"focus": "festa",
+						"distractors": [
+							"fexta",
+							"fechta",
+							"fezta"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-s-z-x-4",
+						"text": "a luz",
+						"reading": "/ɐ ˈluʃ/",
+						"translation": "光",
+						"focus": "luz",
+						"distractors": [
+							"lus",
+							"luch",
+							"luj"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-s-z-x-5",
+						"text": "em Lisboa",
+						"reading": "/ɐ̃j̃ liʒˈboɐ/",
+						"translation": "在里斯本",
+						"focus": "Lisboa",
+						"distractors": [
+							"Lijboa",
+							"Lizboa",
+							"Lisbôa"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-s-z-x-6",
+						"text": "os amigos",
+						"reading": "/uz‿ɐˈmiɡuʃ/",
+						"translation": "朋友们",
+						"focus": "os amigos",
+						"distractors": [
+							"oz amigos",
+							"us amigos",
+							"uz amigos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-s-z-x-7",
+						"text": "o peixe",
+						"reading": "/u ˈpɐjʃɨ/",
+						"translation": "鱼",
+						"focus": "peixe",
+						"distractors": [
+							"peiche",
+							"peishe",
+							"pexe"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-s-z-x-8",
+						"text": "o exame",
+						"reading": "/u iˈzɐmɨ/",
+						"translation": "考试",
+						"focus": "exame",
+						"distractors": [
+							"ezame",
+							"esame",
+							"exami"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 10,
+			"label": "lh、nh、ch、j 和 g",
+			"lesson": {
+				"id": "sounds-lh-nh-ch",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "lh、nh、ch、j 和 g：特殊的辅音",
+				"summary": "葡萄牙语用两个字母写某些单个的音：lh、nh 和 ch。这里还会学到 j 的读音、c 和 g 什么时候改变读音、qu、gu 和 ç 的用法，以及单独的 h 不发音。",
+				"pattern": [
+					"lh → /ʎ/：filho、trabalho；nh → /ɲ/：vinho、senhor；ch → /ʃ/：chave、chá",
+					"j，以及 e、i 前的 g → /ʒ/：janela、gente；a、o、u 前的 g → /ɡ/：gato；e、i 前的 gu → /ɡ/：guerra",
+					"e、i 前的 c 和 ç → /s/：cidade、praça；e、i 前的 qu → /k/：aqui；单独的 h 不发音：hoje、hotel"
+				],
+				"body": [
+					"有三组双字母各代表一个音。lh 是 /ʎ/：舌面中部平贴上腭发出的软 l，好像把 l 和 i 合成一个平滑的音；普通话没有这个音：filho（儿子）、olhar（看）、trabalho（工作）。nh 是 /ɲ/，接近快速说“你”（ni）时开头的 n：vinho（葡萄酒）、amanhã（明天）、senhor（先生）。学习者常常把它们读成 l 或 n 再加一个单独的 i，好像 filho 写成 filio；要尽量发成一个音。（学过西班牙语的话，nh 就是西班牙语的 ñ。）ch 是 /ʃ/，介于拼音 sh 和 x 之间，绝不是拼音 ch（吃）那样的音：chave（钥匙）、chá（茶）。",
+					"字母 j 读 /ʒ/，即 /ʃ/ 的浊音，有点像不翘舌的拼音 r：janela（窗户）、hoje（今天）。它和拼音 j（鸡）完全不同。字母 g 在 e 和 i 前也读这个音：gente（人们）、girafa（长颈鹿）、gelado（冰淇淋）。在 a、o、u 前，g 是硬音 /ɡ/：gato（猫）、gosto（我喜欢）；这个 /ɡ/ 发音时声带振动，和拼音 g 不同。为了在 e 或 i 前保持 /ɡ/ 音，葡萄牙语写 gu，u 通常不发音：guerra（战争）、guitarra（葡萄牙吉他，法朵音乐用的乐器；在葡萄牙，普通吉他通常叫 viola）。在少数词里，例如 pinguim（企鹅）和 aguentar（忍受，承受），能听到 u，要随词记住。所以在 e 和 i 前，/ʒ/ 音可以写 j 或 g（hoje、gente），而音节开头的 /ʃ/ 音在任何元音前都可以写 ch 或 x（chave、xadrez、peixe）。除了在 ai、ei、ou 之后几乎总是写 x（caixa、peixe）以外，没有规则可循，所以要随词记住拼写。学过西班牙语的话要小心：这里的 j 和 g 从来不是西班牙语那种喉音 jota。",
+					"字母 c 和 g 的规律一样：在 a、o、u 前读 /k/（casa，房子），在 e 和 i 前读 /s/（cidade，城市）。为了在 e 或 i 前保持 /k/ 音，葡萄牙语写 qu，u 通常不发音：quero（我想要）、aqui（这里）；少数词里能听到 u，例如 cinquenta（五十）。在 a 前，qu 和 gu 的 u 总是发音：quando（什么时候）/ˈkwɐ̃du/、quatro（四）、água（水）/ˈaɡwɐ/、guarda（警卫）。字母 ç 在 a、o、u 前读 /s/（praça，广场；almoço，午饭），从不写在 e 或 i 前，也不出现在词首。最后，单独的 h 总是不发音，不要读成拼音 h（喝）：hoje 读 /ˈoʒɨ/，hotel 以 o 开头。h 只在 lh、nh、ch 里才起作用。也要记住，葡萄牙语的 c 和 q 不按拼音的 c 和 q 去读。",
+					"注意分辨 sono（睡眠）/ˈsonu/ 和 sonho（梦）/ˈsoɲu/。sono 里是普通的 n，用舌尖发音；sonho 里舌面中部贴住上腭，发出 /ɲ/。同样的小变化也区分了 fila（队，排）/ˈfilɐ/ 和 filha（女儿）/ˈfiʎɐ/。听到那种柔软、平贴的音，就写 nh 或 lh。"
+				],
+				"examples": [
+					{
+						"id": "sounds-lh-nh-ch-1",
+						"text": "o filho",
+						"reading": "/u ˈfiʎu/",
+						"translation": "儿子",
+						"focus": "filho",
+						"distractors": [
+							"filio",
+							"filyo",
+							"fillo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-lh-nh-ch-2",
+						"text": "a chave",
+						"reading": "/ɐ ˈʃavɨ/",
+						"translation": "钥匙",
+						"focus": "chave",
+						"distractors": [
+							"xave",
+							"shave",
+							"chabe"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-lh-nh-ch-3",
+						"text": "hoje",
+						"reading": "/ˈoʒɨ/",
+						"translation": "今天",
+						"focus": "hoje",
+						"distractors": [
+							"oje",
+							"hoge",
+							"oge"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-lh-nh-ch-4",
+						"text": "o gelado",
+						"reading": "/u ʒɨˈladu/",
+						"translation": "冰淇淋",
+						"focus": "gelado",
+						"distractors": [
+							"jelado",
+							"guelado",
+							"helado"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-lh-nh-ch-8",
+						"text": "a guerra",
+						"reading": "/ɐ ˈɡɛʁɐ/",
+						"translation": "战争",
+						"focus": "guerra",
+						"distractors": [
+							"gerra",
+							"gherra",
+							"guera"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-lh-nh-ch-5",
+						"text": "aqui",
+						"reading": "/ɐˈki/",
+						"translation": "这里",
+						"focus": "aqui",
+						"distractors": [
+							"aki",
+							"acui",
+							"aquí"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-lh-nh-ch-6",
+						"text": "a praça",
+						"reading": "/ɐ ˈpɾasɐ/",
+						"translation": "广场",
+						"focus": "praça",
+						"distractors": [
+							"praca",
+							"prassa",
+							"prasa"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-lh-nh-ch-7",
+						"text": "o sonho",
+						"reading": "/u ˈsoɲu/",
+						"translation": "梦",
+						"focus": "sonho",
+						"distractors": [
+							"sono",
+							"sonio",
+							"sonyo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 11,
+			"label": "l 和两种 r",
+			"lesson": {
+				"id": "sounds-l-r",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "暗 l 和两种 r：/ɾ/ 和 /ʁ/",
+				"summary": "在音节末，l 是低沉的“暗 l”。字母 r 有两种读音：一种是舌尖快速轻弹，如 caro；另一种在喉咙深处发出，如 rua 和 carro。",
+				"pattern": [
+					"音节末的 l → 暗 /l/：mal、Portugal、alto",
+					"元音间的单个 r、同一音节中辅音后的 r、音节末的 r → 闪音 /ɾ/：caro、prato、porta、falar",
+					"词首的 r、n/l/s 后的 r，以及 rr → 喉音 /ʁ/：rua、carro、Henrique、honra、Israel"
+				],
+				"body": [
+					"在音节开头，l 和拼音 l（拉）差不多，只是稍微暗一点：lua（月亮）、mala（行李箱）。在音节末，它变成暗 l，发音时舌后部抬起：mal（不好地，糟糕地）、Portugal（葡萄牙）、alto（高的）、papel（纸）。普通话的 l 只出现在音节开头，所以中国学习者容易把音节末的 l 省掉，或者在它后面加一个元音，或者把它读成像 o、u 那样的元音。这里和巴西有真正的区别：巴西人把这个 l 读成 u，Portugal 听起来像“Portugau”。在葡萄牙总是保留 l，本应用教的是葡萄牙的发音。在本应用的音标里，两种 l 都写作 /l/。",
+					"葡萄牙语有两种 r，都和拼音 r 不同。第一种是闪音 /ɾ/：舌尖在上齿背后的齿龈上快速轻弹一下，有点像很快地说一个 d 或 l。普通话没有这个音，中国学习者常常把它读成 l 或拼音 r，要练出舌尖“弹”一下的感觉。它出现在两个元音之间的单个 r，以及同一音节中辅音后的 r（pr、br、tr、dr、cr、gr、fr、vr）：caro（贵的）、prato（盘子）、três（三）、livro（书）。音节末或词末的 r 也读 /ɾ/：porta（门）、Portugal、falar（说）、comer（吃）。在葡萄牙这个 r 总要读出来，很多人在一句话末尾的 r 后面还会带一个极短、极轻的元音。口语里省掉词尾的 r（如“falá”）是巴西的读法，不是欧洲的。（以后你会见到 falá-lo（说它）这样的形式，r 在 -lo 和 -la 前脱落；那是语法规则，不是发音习惯。）第二种 r 是 /ʁ/，在口腔后部发出，接近法语的 r，有点像轻轻清嗓子；可以从拼音 h（喝）的位置再往喉咙里靠，同时让声带振动，但两者并不相同。它出现在词首的 r（rua（街道）、rio（河）），元音之间的 rr（carro（汽车）、terra（土地）），以及 n、l、s 后的 r（Henrique、honra（荣誉）、melro（乌鸫）/ˈmɛlʁu/、Israel（以色列）/iʒʁɐˈɛl/）。在里斯本，这个强 r 通常在喉咙里发出，而不是用舌尖颤动；有些人，主要是老年人或乡村地区的人，用舌尖颤音，那也是正确的。",
+					"最重要的一对是 caro（贵的，亲爱的）/ˈkaɾu/ 和 carro（汽车）/ˈkaʁu/。元音之间一个 r，听到的是轻弹；rr 则是喉音 /ʁ/。把它们连起来说：O carro é caro（这辆车很贵）/u ˈkaʁu ˈɛ ˈkaɾu/。如果你想写“汽车”却写成了 caro，葡萄牙读者会读成“贵的”，所以要听清喉音，写 rr。"
+				],
+				"examples": [
+					{
+						"id": "sounds-l-r-1",
+						"text": "Portugal",
+						"reading": "/puɾtuˈɡal/",
+						"translation": "葡萄牙",
+						"focus": "Portugal",
+						"distractors": [
+							"Portugau",
+							"Purtugal",
+							"Portogal"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-l-r-2",
+						"text": "alto",
+						"reading": "/ˈaltu/",
+						"translation": "高的",
+						"focus": "alto",
+						"distractors": [
+							"autu",
+							"altu",
+							"aulto"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-l-r-3",
+						"text": "o prato",
+						"reading": "/u ˈpɾatu/",
+						"translation": "盘子",
+						"focus": "prato",
+						"distractors": [
+							"prrato",
+							"plato",
+							"pratu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-l-r-4",
+						"text": "a rua",
+						"reading": "/ɐ ˈʁuɐ/",
+						"translation": "街道",
+						"focus": "rua",
+						"distractors": [
+							"rrua",
+							"hrua",
+							"ruha"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-l-r-5",
+						"text": "o carro",
+						"reading": "/u ˈkaʁu/",
+						"translation": "汽车",
+						"focus": "carro",
+						"distractors": [
+							"caro",
+							"caru",
+							"cahro"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-l-r-6",
+						"text": "é caro",
+						"reading": "/ˈɛ ˈkaɾu/",
+						"translation": "（它）很贵",
+						"focus": "caro",
+						"distractors": [
+							"carro",
+							"caru",
+							"karo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-l-r-7",
+						"text": "falar",
+						"reading": "/fɐˈlaɾ/",
+						"translation": "说；讲",
+						"focus": "falar",
+						"distractors": [
+							"falá",
+							"fallar",
+							"falarr"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-l-r-8",
+						"text": "Henrique",
+						"reading": "/ẽˈʁikɨ/",
+						"translation": "恩里克（男子名）",
+						"focus": "Henrique",
+						"distractors": [
+							"Henrrique",
+							"Enrique",
+							"Henrike"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 12,
+			"label": "口腔二合元音：ei、ou、ai、oi、eu",
+			"lesson": {
+				"id": "sounds-diphthongs",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "口腔二合元音：ei、ou、ai、oi、eu",
+				"summary": "两个元音在一个音节里滑在一起，就构成二合元音。大多数二合元音的读法和写法一致，但在里斯本，ei 读 /ɐj/，ou 通常只读 /o/。",
+				"pattern": [
+					"ei → /ɐj/：primeiro、leite、sei；ou → /o/：pouco、ouro、falou",
+					"ai → /aj/：pai、mais；au → /aw/：mau、Paulo；oi → /oj/：oito、noite；ui → /uj/：fui；muito /ˈmũj̃tu/ 读鼻音",
+					"eu → /ew/：eu、meu；éu → /ɛw/：céu、chapéu；iu → /iw/：partiu；ói → /ɔj/：dói、herói；还有 joia、dezoito"
+				],
+				"body": [
+					"二合元音是两个元音在一个音节里滑在一起，就像拼音的 ai（爱）和 ao（奥）。有两个葡萄牙语二合元音要特别注意，因为在里斯本，它们的读音和写法对不上。ei 读 /ɐj/：从短而暗的弱元音 /ɐ/ 开始，滑向 i，有点像拼音 ai，但起点更暗、更闭：primeiro（第一）、leite（牛奶）、sei（我知道）。如果照拼音 ei（黑 hei）来读，就是 /ej/：巴西和里斯本以外的葡萄牙大部分地区是这样读的，也有人只读 /e/，但本应用教的是里斯本的读音。ou 通常只读 /o/，一个闭口的 o，像拼音 ou（欧）的开头，但后面不滑向 u：pouco（少，不多）、ouro（金子）、falou（他或她说了）。只听到一个元音，但仍写 ou。在北部你也会听到带滑音的 /ow/，近似拼音 ou。",
+					"其他二合元音的读音和写法基本一致。ai 是 /aj/，和拼音 ai（爱）差不多：pai（父亲）、mais（更多）。au 是 /aw/，和拼音 ao（奥）差不多：mau（坏的）、Paulo（保罗）。在葡萄牙，mau（坏的）/ˈmaw/ 和 mal（不好地）/ˈmal/ 读音不同，因为 l 保持为 l；在巴西两者读音相同。oi 通常是 /oj/，闭口的 o 滑向 i：oito（八）、noite（夜晚）；普通话没有这个组合，不要读成拼音 ai 或 ei。带符号的 ói 总是 /ɔj/，o 是开口的：dói（疼）、herói（英雄）；同样，éi 是 /ɛj/：papéis（纸，复数）。不过自 1990 年拼写改革以来，有些读开口 /ɔj/ 的词不再带符号，要随词记住：joia（珠宝）/ˈʒɔjɐ/、heroico（英勇的）。日常词 comboio（火车）/kõˈbɔju/ 的 o 也是开口的，却没有符号。注意 dezoito（十八）/dɨˈzɔjtu/：和 oito 不同，它的 o 是开口的。ui 是 /uj/：fui（我去了；我曾是），不要读成拼音 ui（实际读作 wei）。非常常用的 muito（很，很多）比较特别：它读鼻音 /ˈmũj̃tu/，虽然既没有波浪号，元音后也没有 m 或 n。eu 是 /ew/，闭口的 e 滑向 u：eu（我）、meu（我的）。带符号的 éu 是 /ɛw/，e 是开口的：céu（天空）、chapéu（帽子）。iu 是 /iw/，近似拼音 iu（六 liu），但中间不带 o 的音：partiu（他或她离开了）。读 eu 时要先发出清楚的 e，后面的 u 要短。",
+					"有两对词容易混淆。因为里斯本的 ei 读 /ɐj/，sei（我知道）/ˈsɐj/ 听起来和 sai（他或她出去）/ˈsaj/ 很接近；sei 的第一个元音更短、更暗、更闭，写作 e。所以 eu sei 是“我知道”，而 eu sai 是错误的（带符号的 eu saí /sɐˈi/ 是两个音节、重音在 í 上，意思是“我出去了”，是另一个词）。第二对是 céu（天空）/ˈsɛw/ 和 seu /ˈsew/：seu 意思是“您的”（对用尊称称呼的人说），也可以是“他的、她的、他们的”，不过表达这些意思时 dele 和 dela 更常用。céu 的开口 e 接近“谢”里的 e，seu 的闭口 e 更紧，é 上的锐音符告诉你是开口音。"
+				],
+				"examples": [
+					{
+						"id": "sounds-diphthongs-1",
+						"text": "o leite",
+						"reading": "/u ˈlɐjtɨ/",
+						"translation": "牛奶",
+						"focus": "leite",
+						"distractors": [
+							"laite",
+							"lete",
+							"leiti"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-diphthongs-2",
+						"text": "pouco",
+						"reading": "/ˈpoku/",
+						"translation": "少，不多",
+						"focus": "pouco",
+						"distractors": [
+							"poco",
+							"pouko",
+							"puco"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-diphthongs-3",
+						"text": "o pai",
+						"reading": "/u ˈpaj/",
+						"translation": "父亲",
+						"focus": "pai",
+						"distractors": [
+							"pay",
+							"pae",
+							"pái"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-diphthongs-4",
+						"text": "oito",
+						"reading": "/ˈojtu/",
+						"translation": "八",
+						"focus": "oito",
+						"distractors": [
+							"oyto",
+							"oitu",
+							"oto"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-diphthongs-5",
+						"text": "muito",
+						"reading": "/ˈmũj̃tu/",
+						"translation": "很多；很",
+						"focus": "muito",
+						"distractors": [
+							"muinto",
+							"munto",
+							"muyto"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-diphthongs-6",
+						"text": "o céu",
+						"reading": "/u ˈsɛw/",
+						"translation": "天空",
+						"focus": "céu",
+						"distractors": [
+							"ceu",
+							"seu",
+							"séu"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-diphthongs-7",
+						"text": "eu sei",
+						"reading": "/ˈew ˈsɐj/",
+						"translation": "我知道",
+						"focus": "sei",
+						"distractors": [
+							"sai",
+							"sey",
+							"sêi"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		}
+	]
+}

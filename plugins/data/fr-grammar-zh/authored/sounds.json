@@ -1,0 +1,1738 @@
+{
+	"level": {
+		"id": "sounds"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "口元音",
+			"lesson": {
+				"id": "sounds-vowels",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "口元音：u 和 ou、闭口 é 和开口 è、o 和 eu，以及哑音 e",
+				"summary": "法语的元音比五个元音字母多得多：u /y/ 不是 ou /u/，é /e/ 不是 è /ɛ/，o 和 eu 各有闭口和开口两种读音。每个元音都是单元音，不滑向别的音；音节末不带符号的 e 要么读短促的 /ə/，要么根本不发音。",
+				"pattern": [
+					"i /i/ lit，u /y/ tu，ou /u/ tout；é /e/ été；è、ê、ai /ɛ/ mère、tête、lait",
+					"o：闭口 /o/（mot、eau、au、ô）或开口 /ɔ/（porte）；eu、œu：/ø/（deux）或 /œ/（peur、sœur）",
+					"不带符号的 e：/ə/（le、petit）或不发音（table、porte）；不滑动：beau 读 /bo/，不读 /bou/"
+				],
+				"body": [
+					"法语常用几个字母合写一个元音。本应用的注音用国际音标（IPA）标出标准读音，写在两条斜线之间。/i/ 和汉语拼音的 i（“衣”）很接近，短而紧：lit（床）/li/。/u/ 写作 ou，接近拼音的 u（“乌”）：tout（全部）/tu/。/y/ 写作 u，相当于拼音的 ü（“鱼”的韵母）。这是中国学习者的一大优势：许多外国学习者觉得最难的这个音，你早就会了。要记住的只是拼写：法语写作 u 的读 ü，写作 ou 的才读“乌”。tu（你）/ty/ 和 tout /tu/、rue（街道）/ʁy/ 和 roue（轮子）/ʁu/、dessus（在上面）和 dessous（在下面）都只靠这一个音区分，所以一定要分清。",
+					"e 这一组最能借助拼写来判断。é 永远是闭口的 /e/，接近拼音 ei 开头的那个音，但不要滑向 i：été（夏天）/ete/，café /kafe/。è 和 ê 是开口的 /ɛ/，嘴比 /e/ 张得大，接近拼音 ye（“也”）里的 e：mère（母亲）/mɛʁ/，tête（头）/tɛt/。ai 和 ei 也读 /ɛ/（lait /lɛ/，neige /nɛʒ/），千万不要按拼音读成复元音 ai、ei；同一音节里、读出来的辅音前面的 e 也读 /ɛ/（mer /mɛʁ/，sept /sɛt/）。不定式词尾 -er 和词尾 -ez 读 /e/（parler、nez）。在法国南部和许多年轻人口中，词尾的这两种 e 常常不分（j'ai 和 j'aimais）；本应用的注音按标准读音。",
+					"o 在词尾或写作 au、eau、ô 时读闭口的 /o/：mot（词）/mo/，beau（美）/bo/，chaud（热）/ʃo/，côte /kot/。普通话里没有单独的 /o/：拼音 bo 的 o 前面带一点 u，ou（“欧”）又滑向 u；法语 /o/ 嘴唇圆而紧，从头到尾保持不动。在读出来的辅音前，o 通常读开口的 /ɔ/，嘴张得更大、舌位更低，汉语里没有完全对应的音：porte（门）/pɔʁt/，robe /ʁɔb/；但在 /z/ 音前仍读闭口：rose /ʁoz/。eu 和 œu 的规律相同：在音节末读闭口的 /ø/，就是发 /e/ 时把嘴唇撮圆（正如 /y/ 是圆唇的 /i/）：deux /dø/，bleu /blø/；在读出来的辅音前读开口的 /œ/，即发 /ɛ/ 时把嘴唇撮圆：peur /pœʁ/，sœur /sœʁ/；在 /z/ 前例外：heureuse /œʁøz/。这两个音汉语里都没有。patte /pat/ 的 a 是前 a，接近拼音 a（“啊”），舌位稍靠前；词典在 pâte /pɑt/ 等少数词里仍标后 a /ɑ/，但现在法国大多数人在这些词里也读 /a/。",
+					"不带符号的 e 叫哑音 e（e muet 或 e caduc）。在词尾它不发音：table /tabl/，porte /pɔʁt/。在词中间或 le、je、de、ce 这样的短词里，它读短促、略圆唇的 /ə/，接近 peur 里的 /œ/：petit（小）/pəti/，le /lə/；在口语中它常常脱落（节奏一课会讲什么时候脱落）。千万不要把它读成拼音的 e（“鹅”）：那是不圆唇、舌位靠后的音，和法语任何一个 e 都不同。中国学习者还要改掉两个习惯：一是把单元音读成复元音（beau 是 /bo/，不是 /bou/；café 以纯粹的 /e/ 结尾，不要读成 kafei）；二是像汉语轻声那样把某些音节读得又轻又含糊。法语除了哑音 e，每个元音都要读得清清楚楚。"
+				],
+				"examples": [
+					{
+						"id": "sounds-vowels-1",
+						"text": "La rue est calme.",
+						"reading": "/la ʁy ɛ kalm/",
+						"translation": "街上很安静。",
+						"focus": "rue",
+						"distractors": [
+							"rou",
+							"reu"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-2",
+						"text": "Je vais tout droit.",
+						"reading": "/ʒə vɛ tu dʁwa/",
+						"translation": "我一直往前走。",
+						"focus": "tout",
+						"distractors": [
+							"tut",
+							"tu"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-3",
+						"text": "J'ai vu ma mère.",
+						"reading": "/ʒe vy ma mɛʁ/",
+						"translation": "我见到了我妈妈。",
+						"focus": "mère",
+						"distractors": [
+							"mére",
+							"mere"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-4",
+						"text": "Il fait beau en été.",
+						"reading": "/il fɛ bo ɑ̃n‿ete/",
+						"translation": "夏天天气很好。",
+						"focus": "été",
+						"distractors": [
+							"èté",
+							"ete"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-5",
+						"text": "Le café est chaud.",
+						"reading": "/lə kafe ɛ ʃo/",
+						"translation": "咖啡很烫。",
+						"focus": "chaud",
+						"distractors": [
+							"cho",
+							"chôd"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-6",
+						"text": "Ferme la porte.",
+						"reading": "/fɛʁm la pɔʁt/",
+						"translation": "把门关上。",
+						"focus": "porte",
+						"distractors": [
+							"paurte",
+							"pôrte"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-7",
+						"text": "J'ai deux sœurs.",
+						"reading": "/ʒe dø sœʁ/",
+						"translation": "我有两个姐妹。",
+						"focus": "deux",
+						"distractors": [
+							"deu",
+							"doux"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-8",
+						"text": "Il a peur du noir.",
+						"reading": "/il a pœʁ dy nwaʁ/",
+						"translation": "他怕黑。",
+						"focus": "peur",
+						"distractors": [
+							"pœur",
+							"peure"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"rue",
+					"tout",
+					"mère",
+					"été",
+					"beau",
+					"chaud",
+					"porte",
+					"deux",
+					"peur",
+					"sœur"
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "鼻化元音",
+			"lesson": {
+				"id": "sounds-nasal-vowels",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "四个鼻化元音：an/en、in/ain/un、on",
+				"summary": "元音后面跟着同一音节里的 n 或 m 时，就变成鼻化元音：气流从鼻腔出来，n 本身不发音。an 和 en 读 /ɑ̃/，on 读 /ɔ̃/，in、ain、ein 读 /ɛ̃/，un 读 /œ̃/（现在多数人读 /ɛ̃/）。n 或 m 后面是元音或又一个 n、m 时不鼻化：bon /bɔ̃/，但 bonne /bɔn/。",
+				"pattern": [
+					"an、am、en、em /ɑ̃/（enfant）；on、om /ɔ̃/（bon）；in、im、ain、ein /ɛ̃/（vin、pain、plein）；un /œ̃/（brun）",
+					"只在辅音前或词尾鼻化：bon /bɔ̃/，但 bonne /bɔn/、une /yn/、fine /fin/",
+					"p、b 前写 m 不写 n：chambre、impossible、nombre；多数人把 un /œ̃/ 读成 /ɛ̃/"
+				],
+				"body": [
+					"法语有鼻化元音：发元音时软腭下垂，气流同时从口腔和鼻腔出来，后面不跟 n 或 m 的辅音。拼写里的 n 或 m 只是鼻化的标记。/ɑ̃/ 写作 an、am、en 或 em，是舌位靠后的 a 带上鼻音：enfant（孩子）/ɑ̃fɑ̃/，chambre（卧室）/ʃɑ̃bʁ/，temps /tɑ̃/。/ɔ̃/ 写作 on 或 om，是圆唇的 o 带上鼻音：bon（好）/bɔ̃/，nom /nɔ̃/。/ɛ̃/ 写作 in、im、ain、aim、ein 或 yn，是开口的 e 带上鼻音：vin（葡萄酒）/vɛ̃/，pain（面包）/pɛ̃/，plein /plɛ̃/。词尾 -ien 读 /jɛ̃/（bien、chien），-éen 读 /eɛ̃/（européen）；另有少数词里的 en 也读 /ɛ̃/（examen /ɛɡzamɛ̃/）。",
+					"第四个鼻化元音 /œ̃/ 写作 un 或 um，是圆唇的 /ɛ̃/：un /œ̃/，brun，parfum。词典保留这个音，本应用的注音也这样标，但现在法国大多数人用 /ɛ̃/ 代替它，所以 brin 和 brun 听起来一样；在法国南部和比利时，人们仍然区分这两个音。对学习者来说，关键是把另外三个分清：vent /vɑ̃/（风）、vont /vɔ̃/（他们去）和 vin /vɛ̃/（葡萄酒）是三个不同的词。汉语有 an、ang、en、eng、in、ong 等带鼻音韵尾的韵母，中国学习者容易照拼音来读：把 an 读成 an 或 ang，把 on 读成 ong，把 in 读成拼音的 in。法语的 in 是开口的 e 带鼻音，不是 i；而且这些元音后面都没有 n 或 ng：发音时舌头不碰上腭，元音带着鼻音一直延续到结束。",
+					"只有当 n 或 m 与元音在同一个音节里，也就是后面是另一个辅音或在词尾时，元音才鼻化。n 或 m 后面是元音，或者 n、m 双写时，元音是口元音，n 要读出来：bon /bɔ̃/，但 bonne /bɔn/；an /ɑ̃/，但 âne /ɑn/；fin /fɛ̃/，但 fine /fin/；un /œ̃/，但 une /yn/。例外是少数以 emm- 或 enn- 开头的词，仍保留鼻化：emmener /ɑ̃mne/，ennui /ɑ̃nɥi/。所以许多阴性形式会失去鼻化：italien /italjɛ̃/，italienne /italjɛn/。在 p 和 b 前拼写用 m 而不用 n：chambre、impossible、nombre、ensemble。联诵时 n 要读出来，元音通常仍是鼻化的：un‿ami /œ̃n‿ami/，mon‿enfant /mɔ̃n‿ɑ̃fɑ̃/；少数形容词则像阴性形式那样失去鼻化：bon‿ami /bɔn‿ami/，prochain‿arrêt /pʁɔʃɛn‿aʁɛ/。"
+				],
+				"examples": [
+					{
+						"id": "sounds-nasal-vowels-1",
+						"text": "J'ai un enfant.",
+						"reading": "/ʒe œ̃n‿ɑ̃fɑ̃/",
+						"translation": "我有一个孩子。",
+						"focus": "enfant",
+						"distractors": [
+							"anfant",
+							"enfent"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-nasal-vowels-2",
+						"text": "Le vin est bon.",
+						"reading": "/lə vɛ̃ ɛ bɔ̃/",
+						"translation": "这葡萄酒很好喝。",
+						"focus": "vin",
+						"distractors": [
+							"vun",
+							"vinn"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-nasal-vowels-3",
+						"text": "C'est une bonne idée.",
+						"reading": "/sɛt‿yn bɔn ide/",
+						"translation": "这是个好主意。",
+						"focus": "bonne",
+						"distractors": [
+							"bon",
+							"bone"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-nasal-vowels-4",
+						"text": "Le gâteau est bon.",
+						"reading": "/lə ɡɑto ɛ bɔ̃/",
+						"translation": "这蛋糕很好吃。",
+						"focus": "bon",
+						"distractors": [
+							"bonne",
+							"bonn"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-nasal-vowels-5",
+						"text": "Je prends du pain.",
+						"reading": "/ʒə pʁɑ̃ dy pɛ̃/",
+						"translation": "我要点面包。",
+						"focus": "pain",
+						"distractors": [
+							"pein",
+							"paim"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-nasal-vowels-6",
+						"text": "Ma chambre est grande.",
+						"reading": "/ma ʃɑ̃bʁ ɛ ɡʁɑ̃d/",
+						"translation": "我的卧室很大。",
+						"focus": "chambre",
+						"distractors": [
+							"chanbre",
+							"chambe"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-nasal-vowels-7",
+						"text": "C'est impossible.",
+						"reading": "/sɛt‿ɛ̃pɔsibl/",
+						"translation": "这不可能。",
+						"focus": "impossible",
+						"distractors": [
+							"inpossible",
+							"impossibe"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-nasal-vowels-8",
+						"text": "Il a un frère.",
+						"reading": "/il a œ̃ fʁɛʁ/",
+						"translation": "他有一个兄弟。",
+						"focus": "un",
+						"distractors": [
+							"une",
+							"um"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"enfant",
+					"vin",
+					"bon",
+					"pain",
+					"chambre",
+					"impossible",
+					"un",
+					"grand",
+					"temps"
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "不发音的字母",
+			"lesson": {
+				"id": "sounds-silent-letters",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "不发音的字母：词尾辅音、词尾 e 和 CaReFuL",
+				"summary": "法语词尾的辅音大多不发音：petit /pəti/、trois /tʁwa/、chez /ʃe/，复数的 -s 和动词词尾 -ent 也不发音。词尾的 c、r、f、l（CaReFuL）通常要读出来。词尾的 e 不发音，但它让前面的辅音读出来：petit /pəti/，petite /pətit/。",
+				"pattern": [
+					"词尾辅音大多不发音：petit /pəti/、grand、trois、chez；复数 -s 和动词 -ent 也一样",
+					"CaReFuL：词尾 c、r、f、l 通常发音：sac、mer、neuf、sel（-er 动词、clef、gentil 除外）",
+					"词尾 -e 不发音，但让前面的辅音读出来：petit /pəti/，petite /pətit/"
+				],
+				"body": [
+					"法语写出来的字母很多并不发音。词尾的辅音通常不读：petit（小）/pəti/，grand /ɡʁɑ̃/，trois（三）/tʁwa/，chez /ʃe/，nez /ne/，Paris /paʁi/，beaucoup /boku/。复数的 -s 和 -x 不发音，所以口语里 le livre 和 les livres 只靠冠词区分：/lə livʁ/，/le livʁ/。动词第三人称复数的词尾 -ent 同样不发音：ils parlent（他们说）和 il parle 读音完全一样，都是 /il paʁl/。把 -ent 读出来的学习者别人也听得懂，但一听就是外国口音；名词和副词的 -ent（le vent、souvent）读鼻化元音 /ɑ̃/，不受这条规则影响。",
+					"主要的例外是 c、r、f、l 这四个字母，正好是英语单词 careful 里的辅音，用它来记很方便：它们在词尾通常要读出来。sac（包）/sak/，avec /avɛk/，mer（海）/mɛʁ/，pour /puʁ/，neuf（九；新的）/nœf/，chef /ʃɛf/，sel（盐）/sɛl/，il /il/。r 有一个重要的例外：不定式词尾 -er 以及大多数以 -ier、-er 结尾的名词和形容词读 /e/：parler（说）/paʁle/，premier /pʁəmje/，boulanger；只有少数短词读 /ɛʁ/：mer、fer、hiver、cher、fier。还有少数词的 CaReFuL 字母不发音（blanc /blɑ̃/，clef /kle/，gentil /ʒɑ̃ti/），另有少数词反而读出本应不发音的辅音（bus /bys/，ouest，sept /sɛt/，os）。这些要随词记住。",
+					"词尾不带符号的 e 也不发音，但它改变了前面的读音：它前面的辅音要读出来。petit /pəti/ 变成 petite /pətit/，grand /ɡʁɑ̃/ 变成 grande /ɡʁɑ̃d/，vert /vɛʁ/ 变成 verte /vɛʁt/。大多数形容词在口语里就是这样表示阴性的，il sort /il sɔʁ/ 和 ils sortent /il sɔʁt/ 也靠这一点区分。汉语音节只以 n、ng 收尾，中国学习者常在词尾辅音后面加一个元音，把 petite 读成像“佩蒂特”那样：不要加元音，petite 就停在 /t/ 上。其他要注意的不发音字母：词首的 h 永远不读（l'homme /lɔm/），sept 的 p 和 vingt 的 g 也不读（/sɛt/，/vɛ̃/）。不发音的词尾辅音在元音前可能在联诵中重新出现，那是另一课的内容。"
+				],
+				"examples": [
+					{
+						"id": "sounds-silent-letters-1",
+						"text": "Le chat est petit.",
+						"reading": "/lə ʃa ɛ pəti/",
+						"translation": "这只猫很小。",
+						"focus": "petit",
+						"distractors": [
+							"petite",
+							"petits"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-silent-letters-2",
+						"text": "La maison est petite.",
+						"reading": "/la mɛzɔ̃ ɛ pətit/",
+						"translation": "这栋房子很小。",
+						"focus": "petite",
+						"distractors": [
+							"petit",
+							"pettite"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-silent-letters-3",
+						"text": "Ils parlent français.",
+						"reading": "/il paʁl fʁɑ̃sɛ/",
+						"translation": "他们说法语。",
+						"focus": "parlent",
+						"distractors": [
+							"parle",
+							"parlons"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-silent-letters-4",
+						"text": "J'ai perdu mon sac.",
+						"reading": "/ʒe pɛʁdy mɔ̃ sak/",
+						"translation": "我把包丢了。",
+						"focus": "sac",
+						"distractors": [
+							"saque",
+							"sak"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-silent-letters-5",
+						"text": "J'aime la mer.",
+						"reading": "/ʒɛm la mɛʁ/",
+						"translation": "我喜欢大海。",
+						"focus": "mer",
+						"distractors": [
+							"mere",
+							"merre"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-silent-letters-6",
+						"text": "Le bus est neuf.",
+						"reading": "/lə bys ɛ nœf/",
+						"translation": "这辆公交车是新的。",
+						"focus": "neuf",
+						"distractors": [
+							"neuve",
+							"neu"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-silent-letters-7",
+						"text": "Je vais parler.",
+						"reading": "/ʒə vɛ paʁle/",
+						"translation": "我要讲话了。",
+						"focus": "parler",
+						"distractors": [
+							"parlé",
+							"parlez"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-silent-letters-8",
+						"text": "Il habite à Paris.",
+						"reading": "/il abit a paʁi/",
+						"translation": "他住在巴黎。",
+						"focus": "Paris",
+						"distractors": [
+							"Pari",
+							"Parie"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"petit",
+					"grand",
+					"trois",
+					"parler",
+					"sac",
+					"mer",
+					"neuf",
+					"sel",
+					"chez",
+					"beaucoup"
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "法语的 r 和其他辅音",
+			"lesson": {
+				"id": "sounds-consonants",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "法语的 r 和其他辅音：r、j 和软 g、ch、gn、ill",
+				"summary": "法语的 r /ʁ/ 在口腔后部、小舌附近发出。j 以及 e、i 前的 g 读 /ʒ/，ch 读 /ʃ/，gn 读 /ɲ/，元音或 i 后面的 ill 通常读 /j/。h 永远不发音；qu 读 /k/，ph 读 /f/，th 读 /t/。",
+				"pattern": [
+					"r /ʁ/ 在口腔后部发出：rue、Paris、merci；j 和 ge、gi 读 /ʒ/：je、rouge、gilet",
+					"ch /ʃ/（chat，不读 tch）；gn /ɲ/（montagne）；ill /j/（fille、travailler），但 ville、mille 读 /il/",
+					"h 永远不发音：l'homme、l'hôtel；qu /k/（qui），ph /f/（photo），th /t/（thé）"
+				],
+				"body": [
+					"法语的 r 在注音里写作 /ʁ/，在口腔后部发出：舌根抬向小舌，气流从缝隙中摩擦而出，有点像轻轻地漱口。可以从拼音 h（“喝”的声母）出发：把发音部位再往喉咙方向移一点，同时让声带振动：rue（街道）/ʁy/，Paris /paʁi/，merci /mɛʁsi/。千万不要用拼音的 r（“日”）来代替，那是卷舌音，和法语 r 完全不同。在元音后和词尾，r 也要完整地读出来，不能省略，也不要卷舌：mer /mɛʁ/，pour /puʁ/，porte /pɔʁt/。有些地区和老歌里能听到舌尖颤音 r，别人听得懂，但不是标准读音。",
+					"j 读 /ʒ/，e、i、y 前的 g 也读 /ʒ/：je /ʒə/，jus（果汁）/ʒy/，rouge /ʁuʒ/，gilet /ʒilɛ/。汉语里没有完全相同的音：拼音 r（“日”）有点接近，但要卷舌；法语 /ʒ/ 舌尖不卷，嘴唇略向前突，可以先发下面的 /ʃ/，再让声带振动。最要紧的是：法语的 j 绝不是拼音的 j（“鸡”），前面也没有塞音，不读 /dʒ/。ch 读 /ʃ/，介于拼音 sh（“诗”）和 x（“西”）之间，舌尖不卷，嘴唇略向前突：chat（猫）/ʃa/，chercher /ʃɛʁʃe/。它不是拼音的 ch（“吃”），也不读 tch（这个音写作 tch，如 Tchèque）。在少数来自希腊语的词里 ch 读 /k/：chœur，orchestre。",
+					"gn 读 /ɲ/，很接近“你”（nǐ）开头的 n：发“你”时舌面贴着硬腭，就是这个位置；在法语里它是一个独立的辅音，和西班牙语的 ñ 相同：montagne（山）/mɔ̃taɲ/，champagne，Espagne。字母组合 ill 通常表示半元音 /j/，像拼音的 y（“呀”）：用在元音后（travailler /tʁavaje/，feuille；元音后的词尾 il 也一样：travail，soleil），以及 i 加 ll 时（fille /fij/，famille，juillet）。常见的例外读 /il/：ville（城市）/vil/，mille，tranquille，以及它们的派生词（village，million）。把 fille 和 ville 读混是典型的错误。",
+					"字母 h 永远不发音：homme /ɔm/，hôtel /otɛl/，thé /te/；在 ph 和 th 里它只表示这是来自希腊语的词：photo /foto/，théâtre /teatʁ/。有些以 h 开头的词会阻止省音和联诵（le héros，les haricots），联诵一课会讲到。qu 读 /k/，在普通词里后面没有 w 的音：qui /ki/，quatre /katʁ/。法语的 p、t、k 不送气，发音方式接近拼音的 b、d、g（“爸”“大”“嘎”），而不是送气的拼音 p、t、k（“怕”“他”“卡”）。说 toi 和 pas 时把手放在嘴前，应该几乎感觉不到气流。反过来，法语的 b、d、g 是浊音，发音时声带要振动，和拼音的 b、d、g 并不相同。"
+				],
+				"examples": [
+					{
+						"id": "sounds-consonants-1",
+						"text": "Merci beaucoup.",
+						"reading": "/mɛʁsi boku/",
+						"translation": "非常感谢。",
+						"focus": "Merci",
+						"distractors": [
+							"Mersi",
+							"Merçi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-consonants-2",
+						"text": "Je bois un jus d'orange.",
+						"reading": "/ʒə bwa œ̃ ʒy dɔʁɑ̃ʒ/",
+						"translation": "我在喝橙汁。",
+						"focus": "jus",
+						"distractors": [
+							"ju",
+							"jût"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-consonants-3",
+						"text": "Le chat dort.",
+						"reading": "/lə ʃa dɔʁ/",
+						"translation": "猫在睡觉。",
+						"focus": "chat",
+						"distractors": [
+							"shat",
+							"cha"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-consonants-4",
+						"text": "La montagne est belle.",
+						"reading": "/la mɔ̃taɲ ɛ bɛl/",
+						"translation": "这座山很美。",
+						"focus": "montagne",
+						"distractors": [
+							"montanye",
+							"montaigne"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-consonants-5",
+						"text": "Ma fille a dix ans.",
+						"reading": "/ma fij a diz‿ɑ̃/",
+						"translation": "我女儿十岁了。",
+						"focus": "fille",
+						"distractors": [
+							"fil",
+							"fiye"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-consonants-6",
+						"text": "La ville est grande.",
+						"reading": "/la vil ɛ ɡʁɑ̃d/",
+						"translation": "这座城市很大。",
+						"focus": "ville",
+						"distractors": [
+							"vile",
+							"viye"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-consonants-7",
+						"text": "J'ai réservé un hôtel.",
+						"reading": "/ʒe ʁezɛʁve œ̃n‿otɛl/",
+						"translation": "我订了一家酒店。",
+						"focus": "hôtel",
+						"distractors": [
+							"otel",
+							"hotêl"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-consonants-8",
+						"text": "Il travaille ici.",
+						"reading": "/il tʁavaj isi/",
+						"translation": "他在这里工作。",
+						"focus": "travaille",
+						"distractors": [
+							"travaye",
+							"travail"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"merci",
+					"rouge",
+					"jus",
+					"chat",
+					"montagne",
+					"fille",
+					"ville",
+					"travailler",
+					"hôtel",
+					"homme"
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "c 和 g：硬音和软音",
+			"lesson": {
+				"id": "sounds-c-g",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "c 和 g：硬音和软音、软音符 ç、ge 和 gu",
+				"summary": "c 在 a、o、u 和辅音前读硬音 /k/，在 e、i、y 前读软音 /s/；g 按同样的规则读硬音 /ɡ/ 或软音 /ʒ/。要在 a、o、u 前保留软音，法语写 ç 和 ge（ça、garçon、mangeons）；要在 e、i 前保留硬音 g，就写 gu（guerre、guide）。",
+				"pattern": [
+					"c 在 a、o、u 或辅音前 = /k/（café、cours、classe）；在 e、i、y 前 = /s/（ce、merci、cycle）",
+					"ç 在 a、o、u 前保留 /s/：ça、garçon、reçu；g 在 e、i、y 前 = /ʒ/（gilet），其余 = /ɡ/（gare）",
+					"ge 在 a、o 前保留 /ʒ/：mangeons；gu 在 e、i 前保留 /ɡ/：guerre、guide；qu = /k/"
+				],
+				"body": [
+					"字母 c 和 g 各有两种读音，由后面的字母决定。在 a、o、u 或辅音前读硬音：c 读 /k/（café /kafe/，cours /kuʁ/，classe /klas/），g 读 /ɡ/（gare /ɡaʁ/，goût /ɡu/，grand /ɡʁɑ̃/）。在 e、i、y 前读软音：c 读 /s/（ce /sə/，merci /mɛʁsi/，cinéma /sinema/），g 读 /ʒ/（gilet /ʒilɛ/，âge /ɑʒ/，gymnase）。法语 e、i 前的 c 永远读 /s/；它也从来不是拼音的 c（“次”）。软音 g 读 /ʒ/，不是拼音的 j，也不是 /dʒ/。",
+					"拼写有专门的手段，在后面的字母会改变读音时保住原来的音。软音符（cédille）让 c 在 a、o、u 前读 /s/：ça /sa/，garçon（男孩）/ɡaʁsɔ̃/，leçon，reçu。没有它，garcon 就会读成 /ɡaʁkɔ̃/。g 后面加一个不发音的 e，能让它在 a、o 前保持软音：nous mangeons /mɑ̃ʒɔ̃/，je mangeais，Georges /ʒɔʁʒ/。g 后面加一个不发音的 u，能让它在 e、i 前保持硬音：guerre /ɡɛʁ/，guide /ɡid/，langue /lɑ̃ɡ/。没有这个 u，gide 就会读成 /ʒid/。",
+					"这在动词里最重要，因为词尾会改变后面的元音。以 -cer 结尾的动词在 a、o 前写 ç：commencer，nous commençons，je commençais。以 -ger 结尾的动词在 a、o 前保留 e：manger，nous mangeons，il mangeait。以 -guer 结尾的动词处处保留 u：nous fatiguons。这条规则反过来也成立：cœur 这样的词里 c 读硬音，因为后面的字母是 o。qu 永远读 /k/（qui，quand），k 只出现在外来词里（kilo）；所以 e、i 前的硬音 c 写作 qu：Afrique，musique。"
+				],
+				"examples": [
+					{
+						"id": "sounds-c-g-1",
+						"text": "Le garçon est là.",
+						"reading": "/lə ɡaʁsɔ̃ ɛ la/",
+						"translation": "那个男孩在那儿。",
+						"focus": "garçon",
+						"distractors": [
+							"garcon",
+							"garsson"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-g-2",
+						"text": "Ça va bien ?",
+						"reading": "/sa va bjɛ̃/",
+						"translation": "你还好吗？",
+						"focus": "Ça",
+						"distractors": [
+							"Ca",
+							"Sa"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-g-3",
+						"text": "Nous mangeons à midi.",
+						"reading": "/nu mɑ̃ʒɔ̃ a midi/",
+						"translation": "我们中午吃饭。",
+						"focus": "mangeons",
+						"distractors": [
+							"mangons",
+							"mangeont"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-g-4",
+						"text": "Nous commençons demain.",
+						"reading": "/nu kɔmɑ̃sɔ̃ dəmɛ̃/",
+						"translation": "我们明天开始。",
+						"focus": "commençons",
+						"distractors": [
+							"commencons",
+							"commenssons"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-g-5",
+						"text": "J'ai acheté un guide.",
+						"reading": "/ʒe aʃte œ̃ ɡid/",
+						"translation": "我买了一本旅游指南。",
+						"focus": "guide",
+						"distractors": [
+							"gide",
+							"guid"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-g-6",
+						"text": "Le gilet est rouge.",
+						"reading": "/lə ʒilɛ ɛ ʁuʒ/",
+						"translation": "这件开衫是红色的。",
+						"focus": "gilet",
+						"distractors": [
+							"jilet",
+							"guilet"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-g-7",
+						"text": "Le cinéma est fermé.",
+						"reading": "/lə sinema ɛ fɛʁme/",
+						"translation": "电影院关门了。",
+						"focus": "cinéma",
+						"distractors": [
+							"sinéma",
+							"kinéma"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-g-8",
+						"text": "Le cours commence.",
+						"reading": "/lə kuʁ kɔmɑ̃s/",
+						"translation": "课开始了。",
+						"focus": "cours",
+						"distractors": [
+							"çours",
+							"kours"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"garçon",
+					"ça",
+					"manger",
+					"commencer",
+					"guide",
+					"gilet",
+					"cinéma",
+					"cours",
+					"gare",
+					"merci"
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "变音符号和软音符",
+			"lesson": {
+				"id": "sounds-accents",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "变音符号和软音符：é è ê à ù ë ï ô ç 及其作用",
+				"summary": "法语的变音符号是拼写的一部分。在 e 上，它们表示读音：é /e/，è 和 ê /ɛ/。在其他字母上，它们多半用来区分不同的词（a 和 à、ou 和 où、sur 和 sûr），或标记一个已经消失的 s（fête、hôpital）。分音符 ë、ï 让两个元音分开读；软音符让 c 读 /s/。",
+				"pattern": [
+					"é /e/（été）；è /ɛ/（mère）；ê /ɛ/（fête）；在 a、i、o、u 上，符号很少改变读音",
+					"a（有）≠ à（到、在）；ou（或者）≠ où（哪里）；la ≠ là（那里）；sur（在……上）≠ sûr（确定的）",
+					"ë、ï：两个元音分开读（Noël、maïs）；ç：c 读 /s/（français）；大写字母也保留符号：À、É"
+				],
+				"body": [
+					"法语有五种符号，没有一种表示重音，也和汉语拼音的声调符号毫无关系：é 看上去像第二声，è 像第四声，但它们表示的是元音的音质，不是声调。闭音符（accent aigu）只出现在 e 上，é 永远读闭口的 /e/：été（夏天）/ete/，café，répéter。开音符（accent grave）在 e 上表示开口的 /ɛ/：mère /mɛʁ/，père /pɛʁ/，très /tʁɛ/；辅音加哑音 e 之前的 e 就用这个符号（mère，achète）。长音符（accent circonflexe）在 e 上也表示 /ɛ/：fête /fɛt/，tête，forêt。不带符号的 e 按元音一课的规则读：在音节末读哑音 /ə/ 或不发音，在同一音节的辅音前读 /ɛ/ 或 /e/。",
+					"在 a、i、o、u 上，这些符号对读音几乎没有影响，但不能省略：少了符号就是拼写错误，有些词只靠符号区分。a（有）和 à（到、在）、ou（或者）和 où（哪里）、la（定冠词）和 là（那里）、du（部分冠词）和 dû（欠下的）、sur（在……上）和 sûr（确定的）读音相同，只在书面上区分。a 和 u 上的开音符只出现在这类词里（à，là，déjà，où）。长音符常常标记一个已经消失的 s：fête（节日）、forêt（森林）、hôpital（医院）、île（岛）在古法语里写作 feste、forest、hospital、isle；学过英语的人也能在 forest、hospital 里认出这个 s。它让 ô 读闭口的 /o/（côte /kot/，hôtel）；按词典，â 读后 a /ɑ/（pâte /pɑt/），但大多数人已经不再区分。",
+					"分音符写在两个相连元音的第二个上，表示两个元音分开读：Noël /nɔɛl/，maïs（玉米）/mais/ 与 mais（但是）/mɛ/，naïf。c 下面的软音符（ç）让它在 a、o、u 前读 /s/：ça，français，leçon。在规范的书写中，大写字母也要保留符号：À bientôt，État，Égypte；旧键盘上常常省略，但那不是标准写法。ë 和 ï 从不改变元音本身的读音，只是把它和前一个元音分开。",
+					"学单词时，要和法国孩子一样，把符号连同单词一起记住。最有用的经验规则是：词尾听到 /e/ 的 e 写作 é（或 -er、-ez）；在词尾不发音的 e 前面听到 /ɛ/ 的 e 写作 è（mère，problème），但辅音双写时不加符号（belle，terre）。带 ê 的词最好一个一个记。"
+				],
+				"examples": [
+					{
+						"id": "sounds-accents-1",
+						"text": "Il a une voiture.",
+						"reading": "/il a yn vwatyʁ/",
+						"translation": "他有一辆车。",
+						"focus": "a",
+						"distractors": [
+							"à",
+							"as"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-accents-2",
+						"text": "Je vais à Lyon.",
+						"reading": "/ʒə vɛ a ljɔ̃/",
+						"translation": "我去里昂。",
+						"focus": "à",
+						"distractors": [
+							"a",
+							"á"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-accents-3",
+						"text": "Où est la gare ?",
+						"reading": "/u ɛ la ɡaʁ/",
+						"translation": "火车站在哪里？",
+						"focus": "Où",
+						"distractors": [
+							"Ou",
+							"Oú"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-accents-4",
+						"text": "C'est une fête.",
+						"reading": "/sɛt‿yn fɛt/",
+						"translation": "这是一场聚会。",
+						"focus": "fête",
+						"distractors": [
+							"fète",
+							"fete"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-accents-5",
+						"text": "Mon père est là.",
+						"reading": "/mɔ̃ pɛʁ ɛ la/",
+						"translation": "我父亲在这儿。",
+						"focus": "père",
+						"distractors": [
+							"pére",
+							"pêre"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-accents-6",
+						"text": "Joyeux Noël !",
+						"reading": "/ʒwajø nɔɛl/",
+						"translation": "圣诞快乐！",
+						"focus": "Noël",
+						"distractors": [
+							"Noel",
+							"Noèl"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-accents-7",
+						"text": "Tu es sûr ?",
+						"reading": "/ty ɛ syʁ/",
+						"translation": "你确定吗？",
+						"focus": "sûr",
+						"distractors": [
+							"sur",
+							"sùr"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-accents-8",
+						"text": "Je parle français.",
+						"reading": "/ʒə paʁl fʁɑ̃sɛ/",
+						"translation": "我说法语。",
+						"focus": "français",
+						"distractors": [
+							"francais",
+							"fransais"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"avoir",
+					"à",
+					"où",
+					"là",
+					"fête",
+					"père",
+					"Noël",
+					"sûr",
+					"français",
+					"été"
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "联诵",
+			"lesson": {
+				"id": "sounds-liaison",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "联诵：必须联诵、禁止联诵和可以联诵",
+				"summary": "联诵时，一个平时不发音的词尾辅音在以元音或哑音 h 开头的词前读出来，并和这个词连在一起：les amis /lez‿ami/。s、x 读 /z/，d 读 /t/。有的联诵是必须的，有的是禁止的，还有很多可联可不联。",
+				"pattern": [
+					"les‿amis /lez‿ami/：不发音的词尾辅音在元音前读出；s、x 读 /z/，d 读 /t/，n 读 /n/",
+					"必须联诵：限定词 + 名词、代词 + 动词、短形容词 + 名词：un‿ami、ils‿ont、petit‿enfant",
+					"禁止联诵：et 之后、嘘音 h 之前（les héros）、单数名词之后；其他情况常可联可不联"
+				],
+				"body": [
+					"不发音的词尾辅音在元音前可以“复活”。联诵时，它被读出来，并和下一个词连在一起，就像是下一个词的开头：les amis（朋友们）读 /lez‿ami/，听起来像 le-za-mi。注音里用 ‿ 标出联诵。字母 s、x、z 读 /z/（deux‿enfants /døz‿ɑ̃fɑ̃/），t 和 d 读 /t/（petit‿hôtel /pətit‿otɛl/，grand‿homme /ɡʁɑ̃t‿ɔm/），n 读 /n/，前面的元音仍然鼻化（un‿ami /œ̃n‿ami/，mon‿enfant），f 在 neuf‿ans /nœv‿ɑ̃/ 和 neuf‿heures 里读 /v/。联诵也有语法作用：ils‿ont（他们有）/ilz‿ɔ̃/ 和 ils sont（他们是）/il sɔ̃/ 只靠一个 /z/ 区分。",
+					"在结合紧密的词组内部必须联诵：限定词之后（les、des、un、mon、ces、deux、trois：les‿enfants，mes‿amis），代词和动词之间，无论谁在前（nous‿avons，vous‿êtes，ils‿arrivent，ont-ils，allez-y），名词前的形容词之后（petit‿enfant，grand‿arbre），短副词和介词之后（très‿utile，chez‿elle，dans‿un，en‿été），以及固定短语里（tout‿à fait，de temps‿en temps，les États-Unis）。漏掉这些联诵，法国人听起来会觉得不对。",
+					"在 et 之后禁止联诵（grand et intelligent，t 绝不读出），在单数名词之后禁止联诵（un enfant intelligent 中 enfant 和 intelligent 之间不联诵），在专有名词之后也禁止联诵；在所谓嘘音 h 开头的词之前同样禁止，如 héros、haricot、huit、hors：les haricots /le aʁiko/，les héros /le eʁo/。这个 h 也不发音，但它阻止联诵和省音，词典里会标出来。在 oui、onze 和少数以 y 开头的词前也不联诵：les onze joueurs，les yaourts；但 les‿yeux /lez‿jø/ 要联诵。",
+					"其余情况都可联可不联，由语体决定。在 est、sont 以及 avoir、être 的变位形式之后，在 pas、复数名词和较长的词之后，讲究的口语和朗读中联诵较多（ils sont‿arrivés，pas‿encore），日常口语中较少。必须联诵的都做到、可选的少做一些，听起来就很自然。汉语里以元音开头的音节（如“爱”“欧”）前常带一点喉部的停顿，联诵时不要这样：让辅音直接流进后面的元音。"
+				],
+				"examples": [
+					{
+						"id": "sounds-liaison-1",
+						"text": "Les enfants jouent.",
+						"reading": "/lez‿ɑ̃fɑ̃ ʒu/",
+						"translation": "孩子们在玩。",
+						"focus": "Les",
+						"distractors": [
+							"Lez",
+							"Le"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-liaison-2",
+						"text": "Ils ont faim.",
+						"reading": "/ilz‿ɔ̃ fɛ̃/",
+						"translation": "他们饿了。",
+						"focus": "ont",
+						"distractors": [
+							"sont",
+							"on"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-liaison-3",
+						"text": "Ils sont là.",
+						"reading": "/il sɔ̃ la/",
+						"translation": "他们在这儿。",
+						"focus": "sont",
+						"distractors": [
+							"ont",
+							"son"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-liaison-4",
+						"text": "C'est un petit hôtel.",
+						"reading": "/sɛt‿œ̃ pətit‿otɛl/",
+						"translation": "这是一家小酒店。",
+						"focus": "petit",
+						"distractors": [
+							"petite",
+							"petits"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-liaison-5",
+						"text": "Nous avons deux enfants.",
+						"reading": "/nuz‿avɔ̃ døz‿ɑ̃fɑ̃/",
+						"translation": "我们有两个孩子。",
+						"focus": "deux",
+						"distractors": [
+							"deus",
+							"deu"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-liaison-6",
+						"text": "Il est grand et intelligent.",
+						"reading": "/il ɛ ɡʁɑ̃ e ɛ̃teliʒɑ̃/",
+						"translation": "他又高又聪明。",
+						"focus": "et",
+						"distractors": [
+							"est",
+							"é"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-liaison-7",
+						"text": "Les haricots sont verts.",
+						"reading": "/le aʁiko sɔ̃ vɛʁ/",
+						"translation": "这些四季豆是绿的。",
+						"focus": "haricots",
+						"distractors": [
+							"aricots",
+							"harricots"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-liaison-8",
+						"text": "Vous êtes français ?",
+						"reading": "/vuz‿ɛt fʁɑ̃sɛ/",
+						"translation": "您是法国人吗？",
+						"focus": "êtes",
+						"distractors": [
+							"etes",
+							"ête"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"les",
+					"avoir",
+					"être",
+					"petit",
+					"deux",
+					"et",
+					"haricot",
+					"enfant",
+					"nous",
+					"vous"
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "省音",
+			"lesson": {
+				"id": "sounds-elision",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "省音：l'、j'、d'、qu'、n'、s'il",
+				"summary": "在元音或哑音 h 前，le、la、je、de、ne、que 等短词省去元音，换成撇号：l'ami、j'aime、d'eau、qu'il、n'est。si 只在 il 和 ils 前变成 s'。省音在书面上是必须的，不能随意选择；嘘音 h 会阻止省音。",
+				"pattern": [
+					"le、la、je、me、te、se、de、ne、que 在元音或哑音 h 前省去元音：l'ami、j'aime、d'eau",
+					"si 只在 il、ils 前变成 s'：s'il te plaît，但 si elle；辅音前从不省音",
+					"嘘音 h、oui、onze 前不省音：le héros、le onze；tu 在书面上不省音（tu as）"
+				],
+				"body": [
+					"法语避免两个元音在短词的交界处相遇。le、la、je、me、te、se、de、ne、que 这些词，以及 être 前的 ce，在以元音或哑音 h 开头的词前省去自己的元音，用撇号表示：l'ami /lami/，l'école /lekɔl/，l'homme，j'aime /ʒɛm/，j'habite，il m'appelle，d'eau，je n'ai pas，qu'il，c'est。这不是口语里随意的缩略，而是必须遵守的规则：la école 或 je aime 无论说还是写都是错的。两个词连成一个读，中间没有停顿：l'ami 是两个音节，la-mi。",
+					"lorsque、puisque（lorsqu'il，puisqu'on）和 jusque（jusqu'à）也一样。si（如果）比较特殊：它只在 il 和 ils 前省音，所以说 s'il vous plaît，s'ils viennent，但要说 si elle vient，si on part。presque 和 quelque 只在少数固定的词里省音（presqu'île，quelqu'un）。代词 tu 写的时候不省音（tu as，tu es），虽然在随便的口语里常说成 t'as、t'es；这种写法只出现在非正式的文字里。",
+					"有两类词会阻止省音。以嘘音 h 开头的词，h 虽然不发音，却像辅音一样起作用，前面的冠词保持完整：le héros /lə eʁo/，la Hollande，le haricot，le huit。词典会标出这类词，常在 h 前加星号或撇号；常用的几个遇到时记住就行。少数以 y 开头的词以及 oui 和 onze 前也不省音：le yaourt，le oui，le onze。还要注意，命令式动词后面的代词 le 和 la 不省音（fais-le entrer）。",
+					"在法语里，省音是语法，不是随便的口语，所以检查起来很简单：只要 le、la、je、de、ne、que 出现在元音前，就必须写成 l'、j'、d'、n'、qu'。学过英语的人还要注意一点：法语的撇号从不表示所有格，“朋友的房子”是 la maison de l'ami。"
+				],
+				"examples": [
+					{
+						"id": "sounds-elision-1",
+						"text": "J'aime l'école.",
+						"reading": "/ʒɛm lekɔl/",
+						"translation": "我喜欢学校。",
+						"focus": "l'école",
+						"distractors": [
+							"la école",
+							"le école"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-elision-2",
+						"text": "J'habite à Lille.",
+						"reading": "/ʒabit a lil/",
+						"translation": "我住在里尔。",
+						"focus": "J'habite",
+						"distractors": [
+							"Je habite",
+							"Jhabite"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-elision-3",
+						"text": "Je n'ai pas faim.",
+						"reading": "/ʒə ne pa fɛ̃/",
+						"translation": "我不饿。",
+						"focus": "n'ai",
+						"distractors": [
+							"ne ai",
+							"nai"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-elision-4",
+						"text": "Un verre d'eau, s'il vous plaît.",
+						"reading": "/œ̃ vɛʁ do sil vu plɛ/",
+						"translation": "请来一杯水。",
+						"focus": "s'il",
+						"distractors": [
+							"si il",
+							"sil"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-elision-5",
+						"text": "Si elle vient, je reste.",
+						"reading": "/si ɛl vjɛ̃ ʒə ʁɛst/",
+						"translation": "如果她来，我就留下。",
+						"focus": "Si elle",
+						"distractors": [
+							"S'elle",
+							"Si'elle"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-elision-6",
+						"text": "Il dit qu'il est fatigué.",
+						"reading": "/il di kil ɛ fatiɡe/",
+						"translation": "他说他累了。",
+						"focus": "qu'il",
+						"distractors": [
+							"que il",
+							"quil"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-elision-7",
+						"text": "C'est le héros du film.",
+						"reading": "/sɛ lə eʁo dy film/",
+						"translation": "他是这部电影的主角。",
+						"focus": "le héros",
+						"distractors": [
+							"l'héros",
+							"la héros"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-elision-8",
+						"text": "Il s'appelle Marc.",
+						"reading": "/il sapɛl maʁk/",
+						"translation": "他叫马克。",
+						"focus": "s'appelle",
+						"distractors": [
+							"se appelle",
+							"sappelle"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"le",
+					"je",
+					"de",
+					"ne",
+					"que",
+					"si",
+					"école",
+					"eau",
+					"héros",
+					"habiter"
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "连音、e 的脱落和节奏",
+			"lesson": {
+				"id": "sounds-rhythm",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "连音、口语中哑音 e 的脱落和节奏",
+				"summary": "法语按意群说话，而不是一个词一个词地说：词尾辅音和下一个元音连在一起（elle arrive 读作 e-la-rive），哑音 e 常常脱落（samedi /samdi/），而且没有词重音。音节长短均匀，只有每个节奏组的最后一个音节稍长一些。",
+				"pattern": [
+					"连音：词尾读出的辅音成为下一个音节的开头：elle arrive /ɛ.la.ʁiv/",
+					"哑音 e 常脱落：samedi /samdi/，je ne sais pas /ʒən sɛ pa/；不会连续两个都脱落",
+					"没有词重音：音节均匀，每个节奏组的最后一个音节稍长：un.pro.blème"
+				],
+				"body": [
+					"法语的词与词连得很紧。连音（enchaînement）时，词尾一个本来就发音的辅音，在后面是元音时移到下一个音节的开头：elle arrive（她到了）读作 /ɛ.la.ʁiv/，即 e-la-rive，une amie 读作 /y.na.mi/。本课有些注音用圆点标出音节划分。连音和联诵不同：没有不发音的字母重新出现，只是一个音换了位置。结果是法语的音节大多以元音结尾，这一点和汉语很像；但汉语每个字都是一个清楚的音节，中国学习者习惯一个词一个词地断开读，而法语听起来是连成一串的，这也是初学时觉得法语说得快的原因。",
+					"哑音 e（/ə/）常常不读。在词中间、单个辅音后面，它通常脱落：samedi /samdi/，appartement /apaʁtmɑ̃/，maintenant，tellement。在一串小词里，每隔一个脱落一个：je ne sais pas 在正常语速下读 /ʒən sɛ pa/，je te le dis 读 /ʒət lə di/。经验规则是：如果脱落会使三个辅音连在一起，就保留它（vendredi /vɑ̃dʁədi/，une petite table），而且不会连续两个都脱落。在快速随意的口语里脱落得更多（je sais pas 说成 /ʃɛ pa/，连 ne 也省了）。本课的注音标出日常口语中常见的脱落；书面法语每个 e 都照写。e 脱落后出现的辅音连缀要直接读出来，不要在辅音之间补上元音。",
+					"法语没有英语那种词重音，也没有汉语那样的声调。所有音节的长短和力度大致相同，只有节奏组（几个意思上连在一起的词）的最后一个完整音节稍长，并承载语调的升降：un pro-blème，mon ap-par-te-ment，mon ap-par-te-ment est pe-tit。因此一个词的重音随它所在的词组移动：单说 petit 时第二个音节长，在 petit-déjeuner 里就不长了。不要给音节加上声调，不要把第一个音节读重，也不要像轻声那样把某些音节读得又轻又短：每个音节都给足元音，保持均匀的节拍，像打字机一样，最后一个音节再拉长。"
+				],
+				"examples": [
+					{
+						"id": "sounds-rhythm-1",
+						"text": "Elle arrive demain.",
+						"reading": "/ɛ.la.ʁiv də.mɛ̃/",
+						"translation": "她明天到。",
+						"focus": "arrive",
+						"distractors": [
+							"arive",
+							"arrivent"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-rhythm-2",
+						"text": "On se voit samedi.",
+						"reading": "/ɔ̃s vwa samdi/",
+						"translation": "我们星期六见。",
+						"focus": "samedi",
+						"distractors": [
+							"samdi",
+							"samedie"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-rhythm-3",
+						"text": "Je ne sais pas.",
+						"reading": "/ʒən sɛ pa/",
+						"translation": "我不知道。",
+						"focus": "sais",
+						"distractors": [
+							"sait",
+							"sai"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-rhythm-4",
+						"text": "Une amie arrive.",
+						"reading": "/y.na.mi.a.ʁiv/",
+						"translation": "一个女性朋友要到了。",
+						"focus": "amie",
+						"distractors": [
+							"ami",
+							"amis"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-rhythm-5",
+						"text": "Tu as le temps ?",
+						"reading": "/ty a l tɑ̃/",
+						"translation": "你有时间吗？",
+						"focus": "temps",
+						"distractors": [
+							"tant",
+							"temp"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-rhythm-6",
+						"text": "Mon appartement est petit.",
+						"reading": "/mɔ̃n‿apaʁtmɑ̃ ɛ pəti/",
+						"translation": "我的公寓很小。",
+						"focus": "appartement",
+						"distractors": [
+							"appartment",
+							"apartement"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-rhythm-7",
+						"text": "Je te le dis.",
+						"reading": "/ʒət lə di/",
+						"translation": "我跟你说。",
+						"focus": "dis",
+						"distractors": [
+							"dit",
+							"di"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-rhythm-8",
+						"text": "C'est un problème.",
+						"reading": "/sɛ.tœ̃.pʁɔ.blɛm/",
+						"translation": "这是个问题。",
+						"focus": "problème",
+						"distractors": [
+							"problême",
+							"probléme"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"arriver",
+					"samedi",
+					"savoir",
+					"ami",
+					"temps",
+					"appartement",
+					"dire",
+					"problème",
+					"petit"
+				]
+			}
+		},
+		{
+			"row": 10,
+			"label": "语调",
+			"lesson": {
+				"id": "sounds-intonation",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "语调：陈述句、疑问句和列举",
+				"summary": "法语的语调标示意群和句子类型。陈述句在每个意群末尾上升，在句末下降。一般疑问句可以沿用陈述句的词，只把句末语调升高：Tu viens ? 带疑问词的问句起调高，然后下降。列举时每一项都上升，直到最后一项才下降。",
+				"pattern": [
+					"陈述句：每个意群末尾上升，句末下降：Demain, je pars à Paris.",
+					"一般疑问句：词不变，句末上升（Tu viens ?）；est-ce que 和倒装也上升",
+					"疑问词问句：起调高，然后下降（Où habites-tu ?）；列举：升、升、升、降"
+				],
+				"body": [
+					"在法语里，语调承担着很多语法功能。陈述句由若干节奏组构成；除了最后一组，每组的最后一个音节声音略微上升，表示话还没说完，句子的最后一个音节则下降：Demain soir, je vais au cinéma（soir 上升，-ma 下降）。由于旋律和长度都落在意群末尾，法语在意群内部听起来很平，只在边缘才有起伏。汉语的声调落在每个音节上，法语则不然：意群内部不要让音高随音节上下变化。",
+					"一般疑问句可以完全用陈述句的词，只把句末升高：Tu viens demain ? 对比 Tu viens demain. 这是口语中最常见的问法，只靠声音来表达，不加“吗”这样的语气词，也不改变语序，有点像汉语口语里用升调说“你明天来？”。同样的问题也可以用 est-ce que 开头（Est-ce que tu viens ?），这种说法中性而常用；或者把动词和代词倒装，中间加连字符（Viens-tu ?，Parlez-vous anglais ?），这种说法比较正式，多用于书面；两者句末通常也上升。non ? 或 n'est-ce pas ? 这样的附加问句要上升：Il fait beau, non ?",
+					"带疑问词（où、quand、comment、pourquoi、qui）的问句通常在疑问词上起调高，然后降到句末：Où habites-tu ?，Quand est-ce que tu pars ? 口语里疑问词常放在句末（Tu habites où ?），语序正好和汉语的“你住哪儿？”相同，这时疑问词读高调或升调。列举时每一项都上升，最后一项下降，告诉听话人列举结束了：du pain, du lait et des œufs。陈述句的结尾一定要降下来：如果句末上升，法国人会以为你在提问或者话还没说完。"
+				],
+				"examples": [
+					{
+						"id": "sounds-intonation-1",
+						"text": "Tu viens demain ?",
+						"reading": "/ty vjɛ̃ dəmɛ̃/",
+						"translation": "你明天来吗？",
+						"focus": "viens",
+						"distractors": [
+							"vient",
+							"venir"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-intonation-2",
+						"text": "Tu viens demain.",
+						"reading": "/ty vjɛ̃ dəmɛ̃/",
+						"translation": "你明天来。",
+						"focus": "viens",
+						"distractors": [
+							"vient",
+							"venir"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-intonation-3",
+						"text": "Est-ce que tu as faim ?",
+						"reading": "/ɛs kə ty a fɛ̃/",
+						"translation": "你饿了吗？",
+						"focus": "Est-ce que",
+						"distractors": [
+							"Est-ce",
+							"Est que"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-intonation-4",
+						"text": "Parlez-vous anglais ?",
+						"reading": "/paʁle vuz‿ɑ̃ɡlɛ/",
+						"translation": "您会说英语吗？",
+						"focus": "Parlez-vous",
+						"distractors": [
+							"Parlez vous",
+							"Parlé-vous"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-intonation-5",
+						"text": "Où habites-tu ?",
+						"reading": "/u abit ty/",
+						"translation": "你住在哪里？",
+						"focus": "habites-tu",
+						"distractors": [
+							"habite-tu",
+							"habites tu"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-intonation-6",
+						"text": "J'achète du pain, du lait et des œufs.",
+						"reading": "/ʒaʃɛt dy pɛ̃ dy lɛ e dez‿ø/",
+						"translation": "我买面包、牛奶和鸡蛋。",
+						"focus": "et",
+						"distractors": [
+							"est",
+							"é"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-intonation-7",
+						"text": "Il fait beau, non ?",
+						"reading": "/il fɛ bo nɔ̃/",
+						"translation": "天气很好，不是吗？",
+						"focus": "non",
+						"distractors": [
+							"nom",
+							"no"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-intonation-8",
+						"text": "Quand est-ce que tu pars ?",
+						"reading": "/kɑ̃t‿ɛs kə ty paʁ/",
+						"translation": "你什么时候走？",
+						"focus": "Quand",
+						"distractors": [
+							"Quant",
+							"Qand"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"venir",
+					"parler",
+					"habiter",
+					"où",
+					"quand",
+					"non",
+					"et",
+					"demain"
+				]
+			}
+		}
+	]
+}

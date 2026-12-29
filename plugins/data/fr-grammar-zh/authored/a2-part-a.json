@@ -1,0 +1,2320 @@
+{
+	"level": {
+		"id": "a2"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "复合过去时：不规则过去分词",
+			"lesson": {
+				"id": "a2-passe-compose-irregular",
+				"level": "a2",
+				"title": "复合过去时：不规则过去分词（fait, pris, mis, vu, eu, été）",
+				"summary": "很多日常动词的过去分词不规则，需要逐个记住：faire → fait, prendre → pris, mettre → mis, voir → vu, avoir → eu, être → été。它们大致分成 -u、-is、-it、-ert 几类。avoir 和 être 的复合过去时都用 avoir 作助动词：j'ai eu, j'ai été。",
+				"pattern": [
+					"-u：eu, bu, lu, vu, su, pu, voulu, dû, connu, venu, reçu, vécu",
+					"-is：pris, appris, compris, mis；-it：fait, dit, écrit；-ert：ouvert, offert",
+					"avoir + 过去分词：j'ai fait, tu as pris, il a mis, nous avons vu, ils ont été"
+				],
+				"body": [
+					"在 A1 阶段，你用规则的过去分词构成复合过去时：parler → parlé, finir → fini, vendre → vendu。汉语讲过去的事只需加个“了”，法语却要改变动词的形式，而日常最常用的动词大多不守上面的规则，它们的过去分词只能一个一个记。好在它们可以归成几类。很多以 -u 结尾：avoir → eu, boire → bu, connaître → connu, croire → cru, devoir → dû, lire → lu, pouvoir → pu, savoir → su, voir → vu, vouloir → voulu, vivre → vécu, recevoir → reçu，还有表示下雨的 il pleut → il a plu。另一类以 -is 结尾：prendre → pris（以及 apprendre → appris, comprendre → compris），mettre → mis（promettre → promis）。第三类以 -it 结尾：faire → fait, dire → dit, écrire → écrit, conduire → conduit。还有一小类以 -ert 结尾：ouvrir → ouvert, offrir → offert, découvrir → découvert。",
+					"最重要的两个动词也不规则：avoir → eu，être → été。二者的复合过去时都用 avoir 作助动词：j'ai eu de la chance（我运气很好），nous avons été surpris（我们很吃惊）。这是一个经典陷阱：être 自己虽然也是助动词，它的复合过去时却永远是 j'ai été，绝不能说 je suis été（学过意大利语、习惯了 sono stato 的人尤其要小心）。过去分词 eu 的读音和字母 u 一样，是 /y/，所以 j'ai eu 读作 /ʒe y/。devoir 的过去分词 dû 只在阳性单数时保留长音符，以便和冠词 du 区分。",
+					"注意听词尾。以 -is 和 -it 结尾的过去分词，最后的辅音字母不发音：pris /pʁi/, fait /fɛ/, dit /di/。只有后面再加上词尾时，这个辅音才读出来：une décision prise /pʁiz/, la vaisselle est faite /fɛt/。过去分词需要配合时你就会用到这一点，下一课和 A2 后面的课都会讲到。在天气表达里，faire 也用它的不规则过去分词：il a fait beau hier, il a fait très froid。",
+					"最常见的错误是把不规则动词当成规则动词来变：prendu, metté, faisé, ouvri, pouvu。法国小孩也会这样说，大人每次都会纠正。和规则动词一样，简短的副词放在 avoir 和过去分词之间：j'ai déjà vu ce film, j'ai bien dormi, il a beaucoup bu。否定时 ne... pas 包住 avoir：je n'ai pas pu venir, elle n'a pas compris。每学一个新动词，就连同它的过去分词一起记，就像记名词时连同冠词一起记一样：prendre, pris。"
+				],
+				"examples": [
+					{
+						"id": "a2-passe-compose-irregular-1",
+						"text": "Hier soir, nous avons fait une longue promenade.",
+						"translation": "昨天晚上，我们散了很久的步。",
+						"focus": "fait",
+						"distractors": [
+							"faisé",
+							"faire",
+							"faité"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-passe-compose-irregular-2",
+						"text": "J'ai pris le train de huit heures.",
+						"translation": "我坐了八点的火车。",
+						"focus": "pris",
+						"distractors": [
+							"prendu",
+							"prené",
+							"prendre"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-passe-compose-irregular-3",
+						"text": "Où est-ce que tu as mis mes clés ?",
+						"translation": "你把我的钥匙放哪儿了？",
+						"focus": "mis",
+						"distractors": [
+							"metté",
+							"mettu",
+							"mettre"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-passe-compose-irregular-4",
+						"text": "Vous avez vu ce film au cinéma ?",
+						"translation": "您在电影院看过这部电影吗？",
+						"focus": "vu",
+						"distractors": [
+							"voyé",
+							"voir",
+							"vois"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-passe-compose-irregular-5",
+						"text": "Pendant les vacances, elle a eu de la chance avec la météo.",
+						"translation": "假期里，她运气不错，赶上了好天气。",
+						"focus": "eu",
+						"distractors": [
+							"avu",
+							"avé",
+							"avoir"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-passe-compose-irregular-6",
+						"text": "Nous avons été très contents de vous voir.",
+						"translation": "我们很高兴见到您。",
+						"focus": "avons été",
+						"distractors": [
+							"sommes été",
+							"avons êtu",
+							"sommes étés"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-passe-compose-irregular-7",
+						"text": "Je suis désolé, je n'ai pas pu venir à ta fête.",
+						"translation": "对不起，我没能去参加你的聚会。",
+						"focus": "pu",
+						"distractors": [
+							"pouvu",
+							"pouvé",
+							"peux"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"faire",
+					"prendre",
+					"mettre",
+					"voir",
+					"avoir",
+					"être",
+					"pouvoir",
+					"lire",
+					"dire",
+					"écrire",
+					"ouvrir",
+					"boire"
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "用 être 的复合过去时与配合",
+			"lesson": {
+				"id": "a2-passe-compose-etre",
+				"level": "a2",
+				"title": "用 être 构成的复合过去时：elle est partie, nous nous sommes levés",
+				"summary": "大约二十个表示位移或状态变化的动词，以及所有代词式动词，复合过去时都用 être 作助动词：je suis allé, elle est née, ils se sont levés。用 être 时，过去分词要像形容词一样与主语性数配合：parti, partie, partis, parties。",
+				"pattern": [
+					"je suis, tu es, il est, nous sommes, vous êtes, ils sont + 过去分词",
+					"il est parti, elle est partie, ils sont partis, elles sont parties",
+					"代词式动词：je me suis levé(e), elle s'est assise, nous nous sommes promenés"
+				],
+				"body": [
+					"有一小组动词不用 avoir，而用 être 作助动词。它们大多表示从一处到另一处的位移或状态的变化，而且常常成对出现：aller / venir, arriver / partir, entrer / sortir, monter / descendre, naître / mourir，再加上 rester, tomber, passer, retourner，以及合成动词 devenir, revenir 和 rentrer。很多学习者借助一张“être 之家”的示意图来记这些动词，你用自己顺手的方法就好。它们的过去分词都是规则的，只有 venir → venu, naître → né, mourir → mort 例外。",
+					"第二组是所有代词式动词：se lever, s'appeler, se promener, s'asseoir。自反代词留在助动词前面：je me suis levé, tu t'es trompé, elle s'est assise, nous nous sommes promenés, ils se sont couchés。否定时 ne... pas 把代词和助动词一起包住：je ne me suis pas réveillé。",
+					"用 être 时，过去分词要和主语性数配合，就像形容词一样：Paul est arrivé, Julie est arrivée, les garçons sont arrivés, les filles sont arrivées。男女混合的一组用阳性复数。女性写 je suis allée；用 vous 称呼一个人时，词尾跟着这个人走：Madame, vous êtes arrivée hier ? 说话时通常听不出区别，因为 arrivé, arrivée 和 arrivés 都读 /aʁive/；只有以辅音结尾的过去分词读音才会变：il est mort /mɔʁ/, elle est morte /mɔʁt/, elle s'est assise /asiz/。代词式动词的配合有一个例外，以后会学到：elle s'est lavé les mains 不加 -e，因为 les mains 才是直接宾语。",
+					"汉语说“我去了”“她走了”，只需加个“了”；法语却要先选对助动词，而且这些动词不能用你最先学的 avoir：“我去了”是 je suis allé，绝不能说 j'ai allé。还有一点：sortir, monter, descendre, rentrer, passer 和 retourner 带直接宾语时改用 avoir。Elle est montée 意思是“她上楼了”，而 elle a monté les valises 意思是“她把箱子搬上楼了”。"
+				],
+				"examples": [
+					{
+						"id": "a2-passe-compose-etre-1",
+						"text": "Ma sœur est partie en Espagne la semaine dernière.",
+						"translation": "我姐姐上周去西班牙了。",
+						"focus": "est partie",
+						"distractors": [
+							"a partie",
+							"est parti",
+							"a parti"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-passe-compose-etre-2",
+						"text": "Nous sommes arrivés à Paris vers minuit.",
+						"translation": "我们半夜十二点左右到了巴黎。",
+						"focus": "sommes arrivés",
+						"distractors": [
+							"avons arrivé",
+							"avons arrivés",
+							"sommes arriver"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-passe-compose-etre-3",
+						"text": "Ce matin, Claire s'est levée à six heures.",
+						"translation": "今天早上，克莱尔是六点起的床。",
+						"focus": "s'est levée",
+						"distractors": [
+							"s'a levée",
+							"s'a levé",
+							"s'est levé"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-passe-compose-etre-4",
+						"text": "Mes grands-parents sont nés en Bretagne.",
+						"translation": "我的祖父母出生在布列塔尼。",
+						"focus": "nés",
+						"distractors": [
+							"né",
+							"nées",
+							"naître"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-passe-compose-etre-5",
+						"text": "Les filles sont rentrées tard hier soir.",
+						"translation": "女孩们昨天晚上很晚才回家。",
+						"focus": "rentrées",
+						"distractors": [
+							"rentrés",
+							"rentré",
+							"rentrer"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-passe-compose-etre-6",
+						"text": "Le voisin a monté nos valises au troisième étage.",
+						"translation": "邻居把我们的箱子搬上了四楼。",
+						"focus": "a monté",
+						"distractors": [
+							"est monté",
+							"est montées",
+							"a montées"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-passe-compose-etre-7",
+						"text": "Dimanche, nous nous sommes promenés au bord de la mer.",
+						"translation": "星期天，我们在海边散了步。",
+						"focus": "sommes promenés",
+						"distractors": [
+							"avons promenés",
+							"avons promené",
+							"sommes promener"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"aller",
+					"venir",
+					"arriver",
+					"partir",
+					"entrer",
+					"sortir",
+					"monter",
+					"descendre",
+					"naître",
+					"mourir",
+					"rester",
+					"tomber"
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "未完成过去时：构成与用法",
+			"lesson": {
+				"id": "a2-imparfait",
+				"level": "a2",
+				"title": "未完成过去时：je parlais, il faisait beau（描写与习惯）",
+				"summary": "未完成过去时（imparfait）的构成方法是：取现在时的 nous 形式，去掉 -ons，再加 -ais, -ais, -ait, -ions, -iez, -aient：nous parlons → je parlais。只有 être 不规则：j'étais。它用来描写过去（天气、年龄、感受、场景），也表示过去常常发生的事。",
+				"pattern": [
+					"nous 形式去掉 -ons + -ais, -ais, -ait, -ions, -iez, -aient",
+					"parler → je parlais；finir → je finissais；prendre → je prenais；être → j'étais",
+					"描写：il faisait froid；习惯：le dimanche, nous allions chez mamie"
+				],
+				"body": [
+					"未完成过去时所有动词共用一套词尾：-ais, -ais, -ait, -ions, -iez, -aient。词干的找法是：取现在时的 nous 形式，去掉 -ons：nous parlons → je parlais, nous finissons → je finissais, nous prenons → je prenais, nous faisons → je faisais, nous avons → j'avais, nous allons → j'allais。这个方法连不规则动词也适用，唯一的例外是 être，它的词干是 ét-：j'étais, tu étais, il était, nous étions, vous étiez, ils étaient。",
+					"拼写随读音调整。以 -ger 结尾的动词在 a 和 o 前保留 e（je mangeais，但 nous mangions）；以 -cer 结尾的动词在 a 前写 ç（je commençais，但 nous commencions）。词干以 i 结尾的动词，nous 和 vous 形式要写两个 i：nous étudiions, vous riiez。口语里六个形式中有四个读音相同：parlais, parlait 和 parlaient 都读 /paʁlɛ/。只有 nous parlions /paʁljɔ̃/ 和 vous parliez /paʁlje/ 听起来不一样。",
+					"未完成过去时描写过去“是什么样子”。天气（il pleuvait）、时间（il était midi）、年龄（j'avais vingt ans）、外貌（elle avait les cheveux longs）、感受和心理状态（nous étions fatigués），以及事情发生时的场景（les enfants jouaient dans le jardin），都用这个时态。它也是表示习惯和反复动作的时态：quand j'étais petit, je passais l'été chez ma grand-mère; le samedi, on allait au marché。toujours, souvent, d'habitude, chaque été, tous les jours 这类词常和它一起出现。",
+					"汉语动词没有时态变化，要靠“以前”“那时”“常常”“正在”“着”这类词语来表达这些意思；法语则把它们放进动词的形式里。所以未完成过去时可以相当于汉语的“以前常常……”“那时正在……”，也常常只是一句普通的描写，比如“她很累”。汉语只用一种说法的地方，法语要在两种过去时之间做选择，下一课会讲。还有一个用法现在就值得知道：si + 未完成过去时可以表示友好的提议。Si on allait au cinéma ? 意思是“我们去看电影怎么样？”"
+				],
+				"examples": [
+					{
+						"id": "a2-imparfait-1",
+						"text": "Quand j'étais petit, je passais l'été chez ma grand-mère.",
+						"translation": "我小时候，夏天总是在外婆家过。",
+						"focus": "passais",
+						"distractors": [
+							"passait",
+							"passions",
+							"passer"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imparfait-2",
+						"text": "Il faisait beau et les enfants jouaient dans le jardin.",
+						"translation": "天气很好，孩子们在花园里玩。",
+						"focus": "jouaient",
+						"distractors": [
+							"jouait",
+							"jouiez",
+							"jouer"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imparfait-3",
+						"text": "À cette époque, nous habitions à Marseille.",
+						"translation": "那时候，我们住在马赛。",
+						"focus": "habitions",
+						"distractors": [
+							"habitaient",
+							"habitiez",
+							"habitais"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imparfait-4",
+						"text": "Elle était fatiguée, alors elle est restée à la maison.",
+						"translation": "她很累，所以待在家里了。",
+						"focus": "était",
+						"distractors": [
+							"étais",
+							"avait",
+							"étaient"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imparfait-5",
+						"text": "Avant, je prenais toujours le bus pour aller au travail.",
+						"translation": "以前，我总是坐公交车去上班。",
+						"focus": "prenais",
+						"distractors": [
+							"prendais",
+							"prenait",
+							"prenions"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imparfait-6",
+						"text": "Le dimanche, nous mangions souvent au restaurant.",
+						"translation": "星期天我们常常去饭店吃饭。",
+						"focus": "mangions",
+						"distractors": [
+							"mangeions",
+							"mangiions",
+							"mangeaient"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imparfait-7",
+						"text": "Il avait vingt ans quand il est arrivé en France.",
+						"translation": "他来法国的时候二十岁。",
+						"focus": "avait",
+						"distractors": [
+							"était",
+							"avais",
+							"avaient"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"être",
+					"avoir",
+					"faire",
+					"habiter",
+					"jouer",
+					"prendre",
+					"manger",
+					"avant",
+					"souvent",
+					"toujours",
+					"quand"
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "复合过去时还是未完成过去时",
+			"lesson": {
+				"id": "a2-pc-or-imparfait",
+				"level": "a2",
+				"title": "复合过去时还是未完成过去时：发生了什么，当时是什么样",
+				"summary": "叙述时，复合过去时讲一个接一个发生的事件：il a sonné, j'ai ouvert。未完成过去时描绘背景和习惯：il pleuvait, je lisais。一个用未完成过去时表示的、正在进行的动作，常常被一个用复合过去时表示的事件打断。",
+				"pattern": [
+					"已完成的事件：hier, j'ai vu Paul；il a plu pendant trois jours",
+					"背景、状态、习惯：il était minuit, il faisait froid, je lisais",
+					"打断：je lisais quand le téléphone a sonné"
+				],
+				"body": [
+					"汉语讲过去的事，动词本身不变；法语却有两种过去时，各有分工。可以把它想象成一部电影。复合过去时推动情节：它说发生了什么、做了什么，是已经完成、可以计数的事。未完成过去时是布景和灯光：地方是什么样子、天气、时间、人们的感受、当时已经在进行的事，以及过去一再发生的事。Il faisait nuit, il pleuvait et je lisais dans le salon（背景）。Tout à coup, quelqu'un a frappé à la porte（事件）。J'ai ouvert, et j'ai vu mon frère（又是两个事件）。",
+					"有些信号可以帮忙。明确的时长或次数用复合过去时，哪怕动作持续很久：j'ai habité cinq ans à Lyon, il a plu toute la journée, je l'ai appelé trois fois。soudain, tout à coup, un jour 和 ce jour-là 通常预示着一个事件。钟点、年龄、长期不变的描写，以及作为背景的天气，用未完成过去时：il était huit heures, j'avais dix ans, mon grand-père avait les yeux bleus。没有期限的反复习惯也用它：quand j'étais petite, je jouais du piano tous les jours。",
+					"同一个动词两种时态都能用，意思却不一样。Hier, j'ai été malade 说的是“我昨天病了”，一个有起止的事实。J'étais malade, alors je suis resté chez moi 则把生病当作原因和背景，引出后面的事。Je savais 意思是“我（早就）知道”，je l'ai su 意思是“我得知了这件事”。Il y avait du monde 描写场景（当时人很多），il y a eu un accident 报道一个事件（出了一场事故）。",
+					"汉语的“了”和“正在”“着”可以帮你粗略判断：“我在里昂住了五年”说的是一段已经结束的时间，所以是 j'ai habité，不是 j'habitais；描写当时的情形“她很累”，则是 elle était fatiguée，不是 elle a été fatiguée。不过这种对应并不总是成立，关键还是要问：这是推动故事的事件，还是背景和习惯？也不要按语体来选：在法语里，这两种时态在口语和书面语中都用，各司其职。"
+				],
+				"examples": [
+					{
+						"id": "a2-pc-or-imparfait-1",
+						"text": "Il était minuit quand nous sommes rentrés.",
+						"translation": "我们回到家时，已经是半夜十二点了。",
+						"focus": "était",
+						"distractors": [
+							"a été",
+							"est été",
+							"sera"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-pc-or-imparfait-2",
+						"text": "Je regardais la télé quand le téléphone a sonné.",
+						"translation": "电话响的时候，我正在看电视。",
+						"focus": "a sonné",
+						"distractors": [
+							"est sonné",
+							"ai sonné",
+							"sonnera"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-pc-or-imparfait-3",
+						"text": "J'ai habité cinq ans à Lyon avant de venir ici.",
+						"translation": "来这里之前，我在里昂住了五年。",
+						"focus": "J'ai habité",
+						"distractors": [
+							"J'habitais",
+							"Je suis habité",
+							"J'habite"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-pc-or-imparfait-4",
+						"text": "Mon grand-père avait les yeux bleus et une voix très douce.",
+						"translation": "我祖父有一双蓝眼睛，声音非常温柔。",
+						"focus": "avait",
+						"distractors": [
+							"a eu",
+							"est eu",
+							"avais"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-pc-or-imparfait-5",
+						"text": "Hier, il a plu toute la journée.",
+						"translation": "昨天下了一整天雨。",
+						"focus": "a plu",
+						"distractors": [
+							"a pleuvu",
+							"est plu",
+							"a pleut"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-pc-or-imparfait-6",
+						"text": "Quand j'étais petite, je jouais du piano tous les jours.",
+						"translation": "我小时候每天都弹钢琴。",
+						"focus": "jouais",
+						"distractors": [
+							"jouerai",
+							"joue",
+							"jouerais"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-pc-or-imparfait-7",
+						"text": "Elle est sortie parce qu'il faisait beau.",
+						"translation": "她出门了，因为天气很好。",
+						"focus": "faisait",
+						"distractors": [
+							"fera",
+							"fasait",
+							"faisé"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"quand",
+					"pendant",
+					"soudain",
+					"hier",
+					"souvent",
+					"toujours"
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "直接宾语人称代词：le, la, l', les",
+			"lesson": {
+				"id": "a2-direct-object-pronouns",
+				"level": "a2",
+				"title": "直接宾语人称代词：le, la, l', les（je le vois, je l'ai vu）",
+				"summary": "me, te, le, la, nous, vous, les 代替直接宾语：Le pain ? Je le prends。它们放在变位动词前面、不定式前面（je vais le voir），在复合过去时里放在 avoir 前面（je l'ai vu）。le 和 la 在元音前变成 l'。",
+				"pattern": [
+					"me, te, le, la, nous, vous, les + 动词：je le connais, je ne la vois pas",
+					"带不定式：je vais l'appeler, tu peux les prendre",
+					"复合过去时：je l'ai vu, je l'ai vue, je les ai vus"
+				],
+				"body": [
+					"直接宾语人称代词有：me（我）、te（你）、le（他，它）、la（她，它）、nous（我们）、vous（你们，您）、les（他们，它们）。法语没有中性的“它”：要按名词的阴阳性选 le 或 la。汉语的物品不分阴阳性，所以学名词时一定要连性一起记：Le gâteau ? Je le coupe。La voiture ? Je la prends。Les clés ? Je les ai。在元音或哑音 h 前，me, te, le, la 省去元音：je t'aime, je l'écoute, il m'attend。le 还可以代替一整件事：je le sais（我知道），je ne le savais pas（这事我以前不知道）。",
+					"代词放在变位动词前面，ne 再放在代词前面：je la connais, je ne la connais pas。动词后面跟不定式时，代词放在它所属的那个不定式前面：je vais l'appeler, tu peux les prendre, je veux le voir。复合过去时里，代词放在 avoir 前面：je l'ai vu, nous les avons invités。只有在肯定命令式中，代词才放到动词后面，并用连字符相连：Prends-le ! Regarde-moi ! 再下一课（代词的顺序）会详细讲。",
+					"复合过去时里，如果直接宾语代词放在过去分词前面，过去分词要和它配合：Tu as vu Marie ? Oui, je l'ai vue。Les chaussures ? Je les ai achetées hier。只有以辅音结尾的过去分词才听得出来（je l'ai prise, je l'ai faite），但书面上一定要写出来；A2 后面会讲完整的规则。",
+					"汉语的宾语放在动词后面（“我认识他”），所以很容易说成 je connais le。这是错的，要说 je le connais。法语里放在动词后面的只有重读人称代词 lui, elle, eux，而且只在特殊情况下。另外要注意哪些动词在法语里带直接宾语：attendre（等）、chercher（找）、écouter（听）、regarder（看）、appeler（叫，打电话给）都带直接宾语，所以说 je l'attends, je les cherche, je vais l'appeler，绝不说 je lui appelle。汉语说“给他打电话”，很容易让人想用 lui，要特别小心。"
+				],
+				"examples": [
+					{
+						"id": "a2-direct-object-pronouns-1",
+						"text": "Le gâteau ? Je le prépare ce soir.",
+						"translation": "蛋糕？我今天晚上做。",
+						"focus": "le prépare",
+						"distractors": [
+							"prépare le",
+							"la prépare",
+							"lui prépare"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-direct-object-pronouns-2",
+						"text": "Tu connais Claire ? Non, je ne la connais pas.",
+						"translation": "你认识克莱尔吗？不，我不认识她。",
+						"focus": "ne la connais",
+						"distractors": [
+							"ne le connais",
+							"ne lui connais",
+							"la ne connais"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-direct-object-pronouns-3",
+						"text": "Ces chaussures, je les ai achetées en solde.",
+						"translation": "这双鞋是我打折的时候买的。",
+						"focus": "les ai",
+						"distractors": [
+							"leur ai",
+							"l'ai",
+							"les a"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-direct-object-pronouns-4",
+						"text": "Où sont mes lunettes ? Je ne les trouve pas.",
+						"translation": "我的眼镜在哪儿？我找不到了。",
+						"focus": "les trouve",
+						"distractors": [
+							"leur trouve",
+							"la trouve",
+							"trouve les"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-direct-object-pronouns-5",
+						"text": "Ton frère ? Je vais l'appeler demain.",
+						"translation": "你哥哥？我明天给他打电话。",
+						"focus": "l'appeler",
+						"distractors": [
+							"lui appeler",
+							"le appeler",
+							"appeler le"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-direct-object-pronouns-6",
+						"text": "Cette lettre, tu l'as lue ?",
+						"translation": "这封信，你读过了吗？",
+						"focus": "l'as",
+						"distractors": [
+							"la as",
+							"lui as",
+							"le as"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-direct-object-pronouns-7",
+						"text": "Vous nous attendez ? Oui, nous vous attendons devant la gare.",
+						"translation": "你们在等我们吗？是的，我们在火车站门口等你们。",
+						"focus": "vous attendons",
+						"distractors": [
+							"attendons vous",
+							"vous attendez",
+							"leur attendons"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"le",
+					"la",
+					"les",
+					"me",
+					"te",
+					"connaître",
+					"attendre",
+					"appeler",
+					"chercher",
+					"écouter",
+					"regarder",
+					"aider"
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "间接宾语人称代词：lui, leur",
+			"lesson": {
+				"id": "a2-indirect-object-pronouns",
+				"level": "a2",
+				"title": "间接宾语人称代词：lui, leur（je lui parle, je leur écris）",
+				"summary": "lui（给他，给她）和 leur（给他们）代替 parler à, téléphoner à, donner à, dire à, écrire à, répondre à 等动词后面的“à + 人”。me, te, nous, vous 既可以作直接宾语，也可以作间接宾语。代词 leur 永远不加 -s。",
+				"pattern": [
+					"me, te, lui, nous, vous, leur + 动词：je lui parle, je leur écris",
+					"带“à + 人”的动词：parler, téléphoner, dire, donner, écrire, répondre, offrir",
+					"lui = 给他或给她；leur = 给他们（绝不写 leurs）"
+				],
+				"body": [
+					"很多动词通过 à 和人连接：parler à quelqu'un, téléphoner à, dire à, demander à, donner à, envoyer à, écrire à, répondre à, offrir à, prêter à, sourire à, plaire à。这个人可以用间接宾语人称代词来代替：me, te, lui, nous, vous, leur。J'ai téléphoné à ma mère → je lui ai téléphoné。Nous parlons à nos voisins → nous leur parlons。lui 既指“他”也指“她”：在 je lui écris 里，lui 是男是女只能从上下文判断。这一点和汉语口语里的 tā 差不多，光听是分不出性别的。",
+					"位置和直接宾语代词一样：在变位动词前面（je lui parle, je ne lui parle pas），在不定式前面（je vais lui écrire），在复合过去时的 avoir 前面（je leur ai répondu）。与直接宾语代词不同，lui 和 leur 永远不会让过去分词配合：无论 lui 指男还是女，都写 je lui ai parlé。plaire 的结构和汉语的“喜欢”正好相反：ce film me plaît 意思是“我喜欢这部电影”，字面意思是“这部电影讨我喜欢”。",
+					"不要混淆两个长得很像的词。代词 leur 放在动词前面，没有词形变化：je leur donne。限定词 leur, leurs 放在名词前面，意思是“他们的”，复数要加 -s：leurs enfants。所以在 je leur ai donné leurs cadeaux（我把他们的礼物给了他们）里，两种 leur 各有一个。",
+					"人人都会掉进的陷阱是：一个动词在法语里带直接宾语，在自己的母语里却不是这样，或者正好相反。aider, appeler, attendre, écouter, remercier 带直接宾语：je l'aide, je les remercie。汉语说“给他打电话”“向他们道谢”，法语却是 je l'appelle, je les remercie。反过来，répondre 和 téléphoner 要用 à：汉语说“回答他”，法语是 je lui réponds, je leur téléphone。最后，penser à 和其他少数几个动词要用“à + 重读人称代词”：je pense à lui，绝不说 je lui pense。"
+				],
+				"examples": [
+					{
+						"id": "a2-indirect-object-pronouns-1",
+						"text": "J'ai téléphoné à ma mère et je lui ai tout raconté.",
+						"translation": "我给妈妈打了电话，把一切都告诉了她。",
+						"focus": "lui ai",
+						"distractors": [
+							"l'ai",
+							"la ai",
+							"leur ai"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indirect-object-pronouns-2",
+						"text": "Nos voisins sont gentils, nous leur parlons souvent.",
+						"translation": "我们的邻居人很好，我们经常和他们聊天。",
+						"focus": "leur parlons",
+						"distractors": [
+							"les parlons",
+							"leurs parlons",
+							"lui parlons"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indirect-object-pronouns-3",
+						"text": "Qu'est-ce que tu offres à ton père ? Je vais lui offrir un livre.",
+						"translation": "你送你爸爸什么？我打算送他一本书。",
+						"focus": "lui offrir",
+						"distractors": [
+							"l'offrir",
+							"offrir lui",
+							"leur offrir"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indirect-object-pronouns-4",
+						"text": "Paul a des problèmes, tu peux l'aider ?",
+						"translation": "保罗遇到了一些麻烦，你能帮帮他吗？",
+						"focus": "l'aider",
+						"distractors": [
+							"lui aider",
+							"aider lui",
+							"leur aider"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indirect-object-pronouns-5",
+						"text": "Les enfants m'ont écrit une carte, je dois leur répondre.",
+						"translation": "孩子们给我写了一张卡片，我得给他们回信。",
+						"focus": "leur répondre",
+						"distractors": [
+							"les répondre",
+							"leurs répondre",
+							"répondre leur"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indirect-object-pronouns-6",
+						"text": "Ce film ne me plaît pas du tout.",
+						"translation": "我一点也不喜欢这部电影。",
+						"focus": "me plaît",
+						"distractors": [
+							"moi plaît",
+							"plaît me",
+							"mon plaît"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indirect-object-pronouns-7",
+						"text": "Tu as écrit à tes cousins ? Oui, je leur ai envoyé un message hier.",
+						"translation": "你给你的表兄弟们写信了吗？写了，我昨天给他们发了一条消息。",
+						"focus": "leur ai envoyé",
+						"distractors": [
+							"les ai envoyé",
+							"leurs ai envoyé",
+							"lui ai envoyé"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"lui",
+					"leur",
+					"parler",
+					"téléphoner",
+					"donner",
+					"dire",
+					"demander",
+					"répondre",
+					"écrire",
+					"offrir",
+					"plaire",
+					"envoyer"
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "代词的顺序和位置",
+			"lesson": {
+				"id": "a2-pronoun-order",
+				"level": "a2",
+				"title": "代词的顺序：je le lui donne, donne-le-moi",
+				"summary": "动词前有两个宾语代词时，顺序是固定的：me, te, nous, vous 在 le, la, les 前面，le, la, les 在 lui, leur 前面，然后是 y，最后是 en：il me le donne, je le lui donne。肯定命令式中，代词放在动词后面，直接宾语在前，间接宾语在后：donne-le-moi。",
+				"pattern": [
+					"me/te/nous/vous → le/la/les → lui/leur → y → en",
+					"je te le prête；je la lui donne；il nous les a envoyées；je vais le lui dire",
+					"命令式：donne-le-moi, envoie-la-leur；但 ne me le donne pas"
+				],
+				"body": [
+					"一个句子里有两个宾语代词时，它们按固定的顺序放在动词前面。先是 me, te, nous, vous（还有 se），然后是 le, la, les，再是 lui, leur，然后是 y，最后是 en。Je te le prête（我把它借给你）。Je la lui donne（我把它交给他）。Il nous les a montrées（他把它们给我们看了）。Il y en a（有一些）。me, te, nous, vous 永远不能和 lui, leur 连用，所以不能说 il me lui présente，要改用“à + 重读人称代词”：il me présente à lui。",
+					"整组代词的位置和平常一样：放在变位动词前面，夹在 ne... pas 中间：je ne le lui ai pas dit。复合过去时里放在 avoir 前面：je vous l'ai déjà donnée。动词 + 不定式时放在不定式前面：je vais te la donner, je peux le lui expliquer。在随意的口语里，lui 前面的 le 有时会被吞掉（把 je le lui ai dit 说成 je lui ai dit），但书写和学习时都要用完整的形式。",
+					"肯定命令式是唯一的例外。代词放在动词后面，用连字符相连，顺序也很简单，直接宾语在前，间接宾语在后：Donne-le-moi ! Envoie-la-leur. Montrez-les-nous. 在动词后面，me 和 te 变成 moi 和 toi：Donne-moi le sel, passe-le-moi。在否定命令式中，一切又回到动词前面的正常顺序：Ne me le donne pas. Ne le lui dis pas !",
+					"汉语用“把”和“给”来安排人和物（“把它给我”），法语的代词却只能按固定顺序排。命令式里的 donne-le-moi 是物在前、人在后，可到了动词前面，me 反而要放在最前面：il me le donne，而不是 il le me donne。最稳妥的办法是靠声音来记：把 je te le donne, je le lui donne, donne-le-moi 大声念出来，直到它们听起来像一个词。"
+				],
+				"examples": [
+					{
+						"id": "a2-pronoun-order-1",
+						"text": "Le livre de Paul ? Je le lui rends demain.",
+						"translation": "保罗的书？我明天还给他。",
+						"focus": "le lui",
+						"distractors": [
+							"lui le",
+							"le leur",
+							"la lui"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-pronoun-order-2",
+						"text": "Tu me prêtes ton vélo ? Oui, je te le prête.",
+						"translation": "你能把自行车借给我吗？可以，我借给你。",
+						"focus": "te le",
+						"distractors": [
+							"le te",
+							"te la",
+							"le toi"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-pronoun-order-3",
+						"text": "Ces photos, il nous les a envoyées hier.",
+						"translation": "那些照片，他昨天发给我们了。",
+						"focus": "nous les",
+						"distractors": [
+							"les nous",
+							"nous leur",
+							"leur les"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-pronoun-order-4",
+						"text": "Ta clé ? Je vais te la donner ce soir.",
+						"translation": "你的钥匙？我今晚给你。",
+						"focus": "te la donner",
+						"distractors": [
+							"la te donner",
+							"te donner la",
+							"donner te la"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-pronoun-order-5",
+						"text": "Le sel ? Passe-le-moi, s'il te plaît.",
+						"translation": "盐？请递给我。",
+						"focus": "Passe-le-moi",
+						"distractors": [
+							"Passes-le-moi",
+							"Passe-le-me",
+							"Me le passe"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-pronoun-order-6",
+						"text": "C'est un secret, ne le lui dis pas !",
+						"translation": "这是个秘密，别告诉他！",
+						"focus": "ne le lui dis",
+						"distractors": [
+							"ne lui le dis",
+							"ne dis-le-lui",
+							"ne le dis-lui"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-pronoun-order-7",
+						"text": "Mon adresse ? Je vous l'ai déjà donnée.",
+						"translation": "我的地址？我已经给过您了。",
+						"focus": "vous l'ai",
+						"distractors": [
+							"l'ai vous",
+							"vous lui ai",
+							"lui vous ai"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"le",
+					"lui",
+					"leur",
+					"me",
+					"te",
+					"donner",
+					"rendre",
+					"prêter",
+					"montrer",
+					"envoyer",
+					"passer",
+					"dire"
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "代词 y",
+			"lesson": {
+				"id": "a2-pronoun-y",
+				"level": "a2",
+				"title": "代词 y：j'y vais, j'y pense, on y va",
+				"summary": "y 代替前面已经提到的地点（à Paris, en France, chez moi, dans la boîte），以及 penser à, répondre à 等动词后面的“à + 物”：Tu vas à Lyon ? Oui, j'y vais。如果是人，要用“à + 重读人称代词”：je pense à lui。y 的位置和其他宾语代词一样。",
+				"pattern": [
+					"地点：Tu vas à Paris ? Oui, j'y vais. Il y habite depuis longtemps.",
+					"à + 物：Tu penses à ton examen ? Oui, j'y pense. J'y ai répondu.",
+					"固定说法：il y a, on y va, ça y est, vas-y, allez-y"
+				],
+				"body": [
+					"y 有两个用途。第一，它代替前面已经提到的地点，这个地点由 à, en, dans, chez, sur 或 sous 引出：Tu vas à la piscine ? Oui, j'y vais。Elle est chez elle ? Oui, elle y est。Nous sommes allés en Italie et nous voulons y retourner。汉语回答“你去游泳池吗？”时，只说一个“去”就够了，法语却不行：回答关于地点的问题时，法国人说 j'y vais，光说 je vais 听起来话没说完。",
+					"第二，y 代替以 à 构成的动词后面的“à + 物或想法”：penser à, réfléchir à, répondre à, s'habituer à, participer à, faire attention à。Tu as répondu à son message ? Oui, j'y ai répondu。Ton examen ? N'y pense plus。指人时不能这样用：“à + 人”要变成 lui, leur（je lui réponds），或者在 penser à 等少数动词后面用“à + 重读人称代词”：je pense à lui, je pense à elle。",
+					"y 的位置和其他宾语代词相同：在变位动词前面（j'y vais, je n'y vais pas），在不定式前面（je vais y aller），在复合过去时的助动词前面（j'y suis allé）；在肯定命令式中则放在动词后面，用连字符相连。这时以 -er 结尾的动词和 aller 的 tu 形式要把 s 加回来，以便联诵：vas-y /vaz‿i/, penses-y。在 aller 的将来时和条件式里，为了避免两个 i 音相连，y 要省掉：Tu iras ? Oui, j'irai。",
+					"有好几个常用表达里含有 y，但它已经不表示任何具体的意思了：il y a（有）、on y va（走吧）、ça y est（好了，成了）、allez-y（去吧，请开始吧）、je n'y peux rien（这事我无能为力）、je m'y connais（这方面我在行）。把它们当作整体来记。y 读作 /i/，并和前面的词联诵：on‿y va /ɔ̃n‿i va/, nous‿y allons /nuz‿i alɔ̃/。"
+				],
+				"examples": [
+					{
+						"id": "a2-pronoun-y-1",
+						"text": "Tu vas souvent à la piscine ? Oui, j'y vais le samedi.",
+						"translation": "你常去游泳池吗？常去，我每星期六去。",
+						"focus": "j'y vais",
+						"distractors": [
+							"je vais y",
+							"j'en vais",
+							"y je vais"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-pronoun-y-2",
+						"text": "Nous sommes allés en Italie l'été dernier et nous voulons y retourner.",
+						"translation": "去年夏天我们去了意大利，我们还想再去。",
+						"focus": "y retourner",
+						"distractors": [
+							"retourner y",
+							"en retourner",
+							"lui retourner"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-pronoun-y-3",
+						"text": "Ton examen ? N'y pense plus, c'est fini.",
+						"translation": "你的考试？别再想了，已经结束了。",
+						"focus": "N'y pense",
+						"distractors": [
+							"Ne lui pense",
+							"N'en pense",
+							"Ne pense y"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-pronoun-y-4",
+						"text": "Tu penses encore à ton ancien copain ? Non, je ne pense plus à lui.",
+						"translation": "你还在想你的前男友吗？不，我已经不想他了。",
+						"focus": "à lui",
+						"distractors": [
+							"y",
+							"lui",
+							"à le"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-pronoun-y-5",
+						"text": "Tout le monde est prêt ? Allez, on y va !",
+						"translation": "大家都准备好了吗？好，我们走吧！",
+						"focus": "y va",
+						"distractors": [
+							"en va",
+							"va y",
+							"lui va"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-pronoun-y-6",
+						"text": "Ce matin, j'ai reçu sa lettre et j'y ai répondu tout de suite.",
+						"translation": "今天早上我收到了她的信，马上就回了信。",
+						"focus": "j'y ai répondu",
+						"distractors": [
+							"j'en ai répondu",
+							"je l'ai répondu",
+							"j'ai y répondu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-pronoun-y-7",
+						"text": "Tu n'as pas encore vu l'exposition ? Vas-y ce week-end !",
+						"translation": "你还没看过那个展览吗？这个周末去看吧！",
+						"focus": "Vas-y",
+						"distractors": [
+							"Va-y",
+							"Y va",
+							"Vas-en"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"y",
+					"aller",
+					"penser",
+					"répondre",
+					"retourner",
+					"réfléchir",
+					"habiter"
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "代词 en",
+			"lesson": {
+				"id": "a2-pronoun-en",
+				"level": "a2",
+				"title": "代词 en：j'en veux, j'en ai deux, il n'y en a plus",
+				"summary": "en 代替“de + 名词”：可以是部分冠词引出的名词（du pain → j'en veux），可以是带数量的名词，这时数字或数量词留在句末（j'en ai deux, j'en ai beaucoup），也可以是 parler de, avoir besoin de 等动词后面的“de + 物”。如果是人，用“de + 重读人称代词”：je parle de lui。",
+				"pattern": [
+					"部分冠词：Du café ? Oui, j'en veux bien. Il n'y en a plus.",
+					"数量：J'en ai deux. Elle en a acheté un kilo. Nous en avons beaucoup.",
+					"带 de 的动词：J'en ai besoin. On en parle. 但：je parle de lui."
+				],
+				"body": [
+					"en 代替由各种形式的 de 引出的名词：部分冠词 du, de la, de l', des，以及数量词或动词后面单纯的 de。Tu veux du thé ? Oui, j'en veux。Il y a des pommes ? Oui, il y en a。代词 le 不能做这件事，因为 le 指的是某个确定的、已知的东西：Le thé que j'ai acheté ? Je le bois ce soir。而 du thé 是“一些茶”，要用 en 来代替。",
+					"和数字、数量一起用时，en 代替名词，数字或数量词留在句末：Tu as des frères ? J'en ai deux。Combien de pain ? J'en prends une baguette。Vous avez des amis ici ? Oui, j'en ai beaucoup。这个 en 不能省。汉语可以说“我有两个”，但 j'ai deux 不是正确的法语，一定要说 j'en ai deux。",
+					"en 还代替以 de 构成的动词和短语后面的“de + 物”：parler de, avoir besoin de, avoir envie de, avoir peur de, s'occuper de, se souvenir de, être content de。Tu as besoin de la voiture ? Oui, j'en ai besoin。Ton voyage ? J'en parle tout le temps。指人时，标准法语倾向于用“de + 重读人称代词”：Tu parles de ton frère ? Oui, je parle souvent de lui。",
+					"en 的位置和其他代词一样，在一组代词中永远排在最后：je n'en veux pas, je vais en acheter, il y en a, donne-m'en。复合过去时里，过去分词不和 en 配合：des pommes, j'en ai mangé trois。在肯定命令式中，-er 动词的 tu 形式在 en 前面要加 s，并联诵出 /z/：manges-en, achètes-en。en 读作 /ɑ̃/，并和后面的元音联诵：j'en‿ai /ʒɑ̃n‿e/, il y en a /iljɑ̃na/。"
+				],
+				"examples": [
+					{
+						"id": "a2-pronoun-en-1",
+						"text": "Du café ? Oui, j'en veux bien, merci.",
+						"translation": "来点咖啡吗？好的，我很想来一点，谢谢。",
+						"focus": "j'en veux",
+						"distractors": [
+							"je les veux",
+							"j'y veux",
+							"je veux en"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-pronoun-en-2",
+						"text": "Tu as des frères et sœurs ? Oui, j'en ai deux.",
+						"translation": "你有兄弟姐妹吗？有，我有两个。",
+						"focus": "j'en ai",
+						"distractors": [
+							"je les ai",
+							"j'y ai",
+							"j'ai"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-pronoun-en-3",
+						"text": "Il reste du lait ? Non, il n'y en a plus.",
+						"translation": "还有牛奶吗？没有，一点都没有了。",
+						"focus": "n'y en a",
+						"distractors": [
+							"n'en y a",
+							"n'y le a",
+							"ne y en a"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-pronoun-en-4",
+						"text": "Tu as besoin de ton ordinateur ? Oui, j'en ai besoin pour travailler.",
+						"translation": "你需要你的电脑吗？需要，我工作要用。",
+						"focus": "j'en ai besoin",
+						"distractors": [
+							"je l'ai besoin",
+							"j'y ai besoin",
+							"je lui ai besoin"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-pronoun-en-5",
+						"text": "Elle a acheté des pommes et elle en a mangé trois.",
+						"translation": "她买了些苹果，吃了三个。",
+						"focus": "en a mangé",
+						"distractors": [
+							"les a mangé",
+							"a mangé en",
+							"y a mangé"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-pronoun-en-6",
+						"text": "Ces cerises sont délicieuses, prends-en !",
+						"translation": "这些樱桃很好吃，吃一些吧！",
+						"focus": "prends-en",
+						"distractors": [
+							"prend-en",
+							"en prends",
+							"prends-y"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-pronoun-en-7",
+						"text": "Ton voyage au Maroc ? Mes parents en parlent tout le temps.",
+						"translation": "你去摩洛哥的那次旅行？我爸妈一直在说这件事。",
+						"focus": "en parlent",
+						"distractors": [
+							"le parlent",
+							"y parlent",
+							"lui parlent"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-pronoun-en-8",
+						"text": "Tu parles souvent de ton frère ? Oui, je parle souvent de lui.",
+						"translation": "你常常说起你哥哥吗？是的，我常常说起他。",
+						"focus": "de lui",
+						"distractors": [
+							"en",
+							"lui",
+							"de le"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"en",
+					"vouloir",
+					"besoin",
+					"envie",
+					"parler",
+					"prendre",
+					"combien",
+					"beaucoup"
+				]
+			}
+		},
+		{
+			"row": 10,
+			"label": "简单将来时",
+			"lesson": {
+				"id": "a2-futur-simple",
+				"level": "a2",
+				"title": "简单将来时：je parlerai, nous irons, ce sera",
+				"summary": "简单将来时在不定式后面加 -ai, -as, -a, -ons, -ez, -ont 构成（je parlerai, je finirai；prendre → je prendrai）。几个常用动词的词干不规则：être → ser-, avoir → aur-, aller → ir-, faire → fer-。quand 后面如果说的是将来的事，法语也要用将来时。",
+				"pattern": [
+					"不定式（-re 动词去掉 e）+ -ai, -as, -a, -ons, -ez, -ont",
+					"ser-, aur-, ir-, fer-, viendr-, verr-, pourr-, voudr-, devr-, saur-, faudr-",
+					"quand + 将来时：je t'appellerai quand j'arriverai"
+				],
+				"body": [
+					"简单将来时以不定式为基础，所以很好构成：parler → je parlerai, finir → je finirai, dormir → je dormirai。以 -re 结尾的动词去掉最后的 e：prendre → je prendrai, écrire → j'écrirai, boire → je boirai。词尾就是 avoir 现在时去掉 av- 剩下的部分：-ai, -as, -a, -ons, -ez, -ont。所以每个将来时形式在词尾前都有一个 r，看到这个 r 就能认出这个时态。",
+					"不规则动词的词尾不变，但词干会变，而它们恰恰是最常用的动词：être → je serai, avoir → j'aurai, aller → j'irai, faire → je ferai, venir → je viendrai, voir → je verrai, pouvoir → je pourrai, vouloir → je voudrai, devoir → je devrai, savoir → je saurai, envoyer → j'enverrai, recevoir → je recevrai，还有 il faut → il faudra, il pleut → il pleuvra。acheter 和 appeler 这类动词保留它们 je 形式的拼写变化：j'achèterai, j'appellerai。",
+					"口语里 r 前面的 e 常常被吞掉：je donnerai /ʒə dɔnəʁe/ 通常读成 /ʒə dɔnʁe/。je 形式以 /e/ 结尾（je serai），这是它和条件式 je serais /ɛ/ 的主要区别；很多人已经不再区分这两个音，所以要靠上下文判断。简单将来时用于预测（demain, il fera beau）、承诺（je t'aiderai）、比较遥远或不太确定的计划（un jour, j'habiterai à la campagne）以及指示（vous prendrez la deuxième rue à gauche）。对于马上就要发生的事，口语里更常用 A1 学过的最近将来时：je vais partir。",
+					"有一条规则要特别注意。在 quand, lorsque, dès que 和 aussitôt que 后面，如果动作发生在将来，法语要用将来时：je t'appellerai quand j'arriverai à la gare。汉语说“我到了车站就给你打电话”，动词没有时态变化，所以学习者很容易顺手用现在时说 quand j'arrive。这种说法在随意的口语里也能听到，但主句是将来时的时候，标准法语在 quand 后面用将来时。相反，在 si（如果）后面，法语用现在时，绝不用将来时：s'il pleut, je resterai à la maison，后面的课会讲到。"
+				],
+				"examples": [
+					{
+						"id": "a2-futur-simple-1",
+						"text": "L'année prochaine, nous irons au Japon.",
+						"translation": "明年我们要去日本。",
+						"focus": "irons",
+						"distractors": [
+							"allerons",
+							"irez",
+							"iront"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-futur-simple-2",
+						"text": "Je t'appellerai quand j'arriverai à la gare.",
+						"translation": "我到火车站的时候给你打电话。",
+						"focus": "arriverai",
+						"distractors": [
+							"arrivais",
+							"arriverais",
+							"arrivé"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-futur-simple-3",
+						"text": "Demain, il fera beau dans le Sud.",
+						"translation": "明天南部天气会很好。",
+						"focus": "fera",
+						"distractors": [
+							"faira",
+							"fairera",
+							"faisera"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-futur-simple-4",
+						"text": "Ne t'inquiète pas, tu verras, ce sera facile.",
+						"translation": "别担心，你等着瞧，会很容易的。",
+						"focus": "verras",
+						"distractors": [
+							"voiras",
+							"voirras",
+							"voyeras"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-futur-simple-5",
+						"text": "Est-ce que vous pourrez m'aider samedi ?",
+						"translation": "星期六您能帮我一下吗？",
+						"focus": "pourrez",
+						"distractors": [
+							"pouvrez",
+							"pourez",
+							"pouverez"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-futur-simple-6",
+						"text": "Nos amis viendront dîner chez nous dimanche.",
+						"translation": "我们的朋友星期天会来我们家吃晚饭。",
+						"focus": "viendront",
+						"distractors": [
+							"veniront",
+							"viendrent",
+							"venront"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-futur-simple-7",
+						"text": "Je prendrai le train de sept heures.",
+						"translation": "我会坐七点的火车。",
+						"focus": "prendrai",
+						"distractors": [
+							"prenderai",
+							"prenrai",
+							"prendrerai"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"être",
+					"avoir",
+					"aller",
+					"faire",
+					"venir",
+					"voir",
+					"pouvoir",
+					"vouloir",
+					"devoir",
+					"savoir",
+					"demain",
+					"prochain"
+				]
+			}
+		},
+		{
+			"row": 11,
+			"label": "比较级：plus, moins, aussi... que；meilleur, mieux",
+			"lesson": {
+				"id": "a2-comparatives",
+				"level": "a2",
+				"title": "比较级：plus... que, moins... que, aussi... que；meilleur, mieux",
+				"summary": "plus, moins 或 aussi 放在形容词或副词前面，再用 que 引出比较的对象：plus grand que, aussi vite que。和名词搭配用 plus de, moins de, autant de；和动词搭配用 plus, moins, autant。bon 的比较级是 meilleur，bien 的比较级是 mieux。",
+				"pattern": [
+					"plus / moins / aussi + 形容词或副词 + que：elle est plus grande que moi",
+					"plus de / moins de / autant de + 名词 + que；动词 + plus / moins / autant que",
+					"bon → meilleur（形容词）；bien → mieux（副词）"
+				],
+				"body": [
+					"比较两样东西时，把 plus（更）、moins（不如，较少）或 aussi（一样）放在形容词或副词前面，再用 que 引出比较的对象：Lyon est plus petit que Paris。Le train est moins cher que l'avion。Elle court aussi vite que son frère。汉语说“里昂比巴黎小”，“比巴黎”放在形容词前面；法语的顺序却是“plus + 形容词 + que + 比较对象”：plus petit que Paris。形容词照常配合：ma sœur est plus grande que moi。que 后面用重读人称代词：plus âgé que moi, aussi grand que toi, moins patient qu'eux。",
+					"和名词比较时要用 de：plus de temps, moins d'argent, autant de livres que toi。和动词比较时，plus, moins 和 autant 放在动词后面：il travaille plus que moi, je dors moins qu'avant, elle lit autant que lui。aussi 修饰形容词和副词，autant 用于名词和动词：aussi grand，但 autant de travail 和 il travaille autant。在数字前面，“多于”是 plus de，不是 plus que：il y avait plus de cent personnes。",
+					"有两个比较级不规则。bon（好的）变成 meilleur：ce gâteau est meilleur que l'autre；不能说 plus bon。bien（好地）变成 mieux：elle chante mieux que moi；不能说 plus bien。mauvais（坏的）有规则形式 plus mauvais，还有更正式的 pire，尤其用于抽象事物：la situation est pire qu'avant。moins bon 和 moins bien 是规则的：c'est moins bon qu'hier。",
+					"汉语的“更好”既能修饰名词，也能说动作（“更好的饭店”“唱得更好”），所以 meilleur 和 mieux 怎么选是难点。要看被描述的是什么：如果是名词，用 meilleur（un meilleur restaurant, ce gâteau est meilleur）；如果是动词，用 mieux（elle chante mieux）。C'est mieux（这样更好）是常见的例外，因为 ce 指的是整个情况。汉语的“比”和“和……一样”在法语里都用 que：plus grand que（比……大），aussi grand que（和……一样大）。"
+				],
+				"examples": [
+					{
+						"id": "a2-comparatives-1",
+						"text": "Paris est plus grand que Lyon.",
+						"translation": "巴黎比里昂大。",
+						"focus": "que",
+						"distractors": [
+							"comme",
+							"de",
+							"alors"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparatives-2",
+						"text": "Ce restaurant est meilleur que l'autre.",
+						"translation": "这家饭店比另一家好。",
+						"focus": "meilleur",
+						"distractors": [
+							"plus bon",
+							"meilleure",
+							"plus meilleur"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparatives-3",
+						"text": "Elle chante mieux que sa sœur.",
+						"translation": "她唱歌比她姐姐唱得好。",
+						"focus": "mieux",
+						"distractors": [
+							"meilleur",
+							"plus bien",
+							"plus bon"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparatives-4",
+						"text": "Mon frère est aussi grand que mon père.",
+						"translation": "我哥哥和我父亲一样高。",
+						"focus": "aussi",
+						"distractors": [
+							"autant",
+							"comme",
+							"tant"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparatives-5",
+						"text": "Cette semaine, j'ai moins de temps que toi.",
+						"translation": "这个星期，我的时间比你少。",
+						"focus": "moins de",
+						"distractors": [
+							"moins",
+							"moins que",
+							"moins des"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparatives-6",
+						"text": "Il travaille autant que moi.",
+						"translation": "他工作得和我一样多。",
+						"focus": "autant",
+						"distractors": [
+							"aussi",
+							"autant de",
+							"tant de"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparatives-7",
+						"text": "Le train est moins cher que l'avion.",
+						"translation": "火车比飞机便宜。",
+						"focus": "moins",
+						"distractors": [
+							"moins de",
+							"peu",
+							"mineur"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"plus",
+					"moins",
+					"aussi",
+					"autant",
+					"que",
+					"meilleur",
+					"mieux",
+					"pire"
+				]
+			}
+		},
+		{
+			"row": 12,
+			"label": "最高级：le plus, le moins, le meilleur",
+			"lesson": {
+				"id": "a2-superlatives",
+				"level": "a2",
+				"title": "最高级：le plus, le moins, le meilleur, le mieux",
+				"summary": "最高级由 le, la 或 les + plus 或 moins + 形容词构成：la plus belle ville。形容词放在名词后面时，冠词要重复：la ville la plus touristique。比较的范围用 de 引出：le plus jeune de la famille。bon 变成 le meilleur，bien 变成 le mieux。",
+				"pattern": [
+					"le / la / les + plus / moins + 形容词（+ de）：le plus jeune de la classe",
+					"放在名词后面时，冠词出现两次：la ville la plus touristique de France",
+					"le meilleur, la meilleure, les meilleurs；动词 + le mieux, le plus, le moins"
+				],
+				"body": [
+					"最高级借用比较级的 plus 和 moins，前面加上定冠词：le plus grand, la moins chère, les plus beaux。冠词和形容词都要和名词配合：la plus grande, les plus grands。比较的范围通常用 de 引出：le plus jeune de la famille, la plus haute montagne d'Europe, le meilleur restaurant du quartier。汉语说“家里最小的”“这一带最好的”，“里”的意思很容易让人想用 dans，但这里用 dans 充其量只是口语，应该用 de。",
+					"形容词保持它平常的位置。如果它平常放在名词前面，最高级也放在前面：le plus beau jour, la plus petite chambre。如果它平常放在名词后面，最高级也放在后面，而且冠词要出现两次：la ville la plus touristique, les chaussures les moins chères, l'exercice le plus difficile。漏掉第二个冠词（la ville plus touristique）是最常见的错误，而且意思会变成比较级。",
+					"bon 和 bien 和在比较级中一样不规则。bon 变成 le meilleur, la meilleure, les meilleurs, les meilleures：c'est la meilleure pizza de la ville。bien 变成 le mieux，永远不变：c'est elle qui danse le mieux。和动词搭配时，le plus 和 le moins 也不变：c'est Marc qui travaille le plus。和名词搭配时用 le plus de：c'est lui qui a le plus d'amis。",
+					"汉语只要在形容词前加个“最”就行（“最贵的”），法语在形容词前还必须有冠词：“最贵的”是 le plus cher, la plus chère，只说 plus cher 就成了比较级“更贵”。动词后面的“最多”“最好”对应 le plus 和 le mieux。另外记住 le pire（最糟的）和 le moindre（最小的，丝毫的），它们常出现在固定说法里，比如 le pire, c'est que... 和 je n'en ai pas la moindre idée。"
+				],
+				"examples": [
+					{
+						"id": "a2-superlatives-1",
+						"text": "C'est la ville la plus touristique de France.",
+						"translation": "这是法国游客最多的城市。",
+						"focus": "la plus",
+						"distractors": [
+							"plus",
+							"le plus",
+							"très"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlatives-2",
+						"text": "Paul est le plus jeune de la famille.",
+						"translation": "保罗是家里年纪最小的。",
+						"focus": "de",
+						"distractors": [
+							"à",
+							"en",
+							"que"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlatives-3",
+						"text": "C'est le meilleur restaurant du quartier.",
+						"translation": "这是这一带最好的饭店。",
+						"focus": "meilleur",
+						"distractors": [
+							"plus bon",
+							"mieux",
+							"bien"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlatives-4",
+						"text": "Dans le groupe, c'est Léa qui danse le mieux.",
+						"translation": "这群人里，跳舞跳得最好的是莱娅。",
+						"focus": "le mieux",
+						"distractors": [
+							"le meilleur",
+							"la mieux",
+							"le plus bien"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlatives-5",
+						"text": "Je prends les chaussures les moins chères.",
+						"translation": "我要最便宜的那双鞋。",
+						"focus": "les moins chères",
+						"distractors": [
+							"les moins chers",
+							"la moins chère",
+							"les moins cher"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlatives-6",
+						"text": "C'est le plus beau jour de ma vie.",
+						"translation": "这是我一生中最美好的一天。",
+						"focus": "le plus beau",
+						"distractors": [
+							"le plus belle",
+							"le beau plus",
+							"plus le beau"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlatives-7",
+						"text": "Qui travaille le plus dans votre équipe ?",
+						"translation": "你们团队里谁工作最多？",
+						"focus": "le plus",
+						"distractors": [
+							"la plus",
+							"plus le",
+							"le plus de"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"plus",
+					"moins",
+					"meilleur",
+					"mieux",
+					"pire",
+					"moindre"
+				]
+			}
+		},
+		{
+			"row": 13,
+			"label": "-ment 副词及其位置",
+			"lesson": {
+				"id": "a2-adverbs-ment",
+				"level": "a2",
+				"title": "-ment 副词及其位置：lentement, vraiment, évidemment",
+				"summary": "大多数方式副词由形容词的阴性形式加 -ment 构成：lente → lentement, heureuse → heureusement。阳性形式以元音结尾时，直接在阳性形式后面加：vrai → vraiment。-ant 和 -ent 变成 -amment 和 -emment。副词放在变位动词后面，绝不放在主语和动词之间。",
+				"pattern": [
+					"阴性 + -ment：lent → lentement, doux → doucement, heureux → heureusement",
+					"元音 + -ment：vrai → vraiment, poli → poliment；-ant → -amment, -ent → -emment",
+					"动词 + 副词：il parle lentement；j'ai vraiment aimé；il a répondu poliment"
+				],
+				"body": [
+					"法语用词尾 -ment 从形容词构成方式副词，作用有点像汉语的“……地”。规则是从阴性形式出发：lent → lente → lentement（慢慢地），doux → douce → doucement, heureux → heureuse → heureusement, sérieux → sérieusement, dernier → dernière → dernièrement。如果阳性形容词以元音结尾，就直接在阳性形式后面加词尾：vrai → vraiment, poli → poliment, absolu → absolument, facile → facilement。",
+					"以 -ant 和 -ent 结尾的形容词，把词尾换成 -amment 和 -emment，二者都读 /amɑ̃/：courant → couramment, constant → constamment, évident → évidemment, récent → récemment。lent 是例外，变成 lentement。少数副词以 -ément 结尾：précis → précisément, énorme → énormément, profond → profondément。gentil 变成 gentiment，bref 变成 brièvement；bon 和 mauvais 的副词是 bien 和 mal，而不是 bonnement 和 mauvaisement。",
+					"副词放在变位动词后面：elle parle couramment trois langues, je regarde rarement la télévision。复合过去时里，简短而常用的副词放在助动词和过去分词之间（j'ai bien dormi, j'ai vraiment aimé, il a beaucoup travaillé, j'ai déjà mangé），较长的方式副词通常放在过去分词后面：il a répondu poliment, elle a conduit prudemment。评论整个句子的副词，如 heureusement, malheureusement, évidemment 和 finalement，常常放在句首，后面加逗号。",
+					"汉语的副词放在动词前面：“我真的喜欢”“我常去”“他很快地回答”。法语正好相反，副词绝不放在主语和动词之间：j'aime vraiment, je vais souvent, il a répondu rapidement。按汉语语序说出的 je vraiment aime 是很常见的错误。也不要把形容词当副词用：要说 il roule lentement, elle chante bien，不能说 il roule lent。只有少数固定说法用阳性形容词作副词，要当作整体来记：ça coûte cher, parler fort, travailler dur, sentir bon。"
+				],
+				"examples": [
+					{
+						"id": "a2-adverbs-ment-1",
+						"text": "Parlez plus lentement, s'il vous plaît.",
+						"translation": "请您说得再慢一点。",
+						"focus": "lentement",
+						"distractors": [
+							"lent",
+							"lente",
+							"lentment"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adverbs-ment-2",
+						"text": "Heureusement, nous avons trouvé un taxi.",
+						"translation": "幸好我们找到了一辆出租车。",
+						"focus": "Heureusement",
+						"distractors": [
+							"Heureux",
+							"Heureusment",
+							"Heureuse"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adverbs-ment-3",
+						"text": "J'ai vraiment aimé ce film.",
+						"translation": "我真的很喜欢这部电影。",
+						"focus": "vraiment",
+						"distractors": [
+							"vrai",
+							"vraiement",
+							"vraie"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adverbs-ment-4",
+						"text": "Il a répondu très poliment à la cliente.",
+						"translation": "他非常有礼貌地回答了那位女顾客。",
+						"focus": "poliment",
+						"distractors": [
+							"poli",
+							"polie",
+							"poliement"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adverbs-ment-5",
+						"text": "Évidemment, il est encore en retard.",
+						"translation": "显然，他又迟到了。",
+						"focus": "Évidemment",
+						"distractors": [
+							"Évidamment",
+							"Évidentement",
+							"Évident"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adverbs-ment-6",
+						"text": "Elle parle couramment trois langues.",
+						"translation": "她能流利地说三种语言。",
+						"focus": "couramment",
+						"distractors": [
+							"courant",
+							"couremment",
+							"courantement"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adverbs-ment-7",
+						"text": "Je regarde rarement la télévision.",
+						"translation": "我很少看电视。",
+						"focus": "regarde rarement",
+						"distractors": [
+							"rarement regarde",
+							"regarde rare",
+							"rare regarde"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"lentement",
+					"heureusement",
+					"vraiment",
+					"poliment",
+					"évidemment",
+					"couramment",
+					"gentiment",
+					"rarement",
+					"bien",
+					"mal"
+				]
+			}
+		},
+		{
+			"row": 14,
+			"label": "关系代词 qui 和 que",
+			"lesson": {
+				"id": "a2-relative-qui-que",
+				"level": "a2",
+				"title": "关系代词 qui 和 que：l'ami qui habite, le livre que je lis",
+				"summary": "qui 在关系从句中作主语，后面直接跟动词：l'ami qui habite à Lyon。que 作直接宾语，后面跟主语：le livre que je lis。二者都既可以指人，也可以指物。que 在元音前变成 qu'，qui 永远不省音。",
+				"pattern": [
+					"qui + 动词（主语）：un ami qui parle chinois, le bus qui va à la gare",
+					"que + 主语 + 动词（宾语）：le film que nous avons vu, la femme qu'il aime",
+					"关系代词不能省：le livre que tu m'as prêté（你借给我的书）"
+				],
+				"body": [
+					"关系从句为名词补充信息，相当于汉语里放在名词前面、带“的”的修饰语：“住在里昂的朋友”“我正在读的书”。汉语把修饰语放在名词前面，法语则把关系从句放在名词后面，由关系代词引出。选哪个关系代词，要看它在从句中的作用，而不看名词是人还是物。qui 是后面动词的主语：j'ai un ami qui habite à Montréal（是朋友住在那里），voici le bus qui va à l'aéroport（是公交车开往机场）。que 是直接宾语，后面跟一个主语：le livre que tu m'as prêté（你借给我这本书），la femme que j'ai rencontrée（我遇见了这位女士）。",
+					"有个快速判断的办法：如果下一个词是动词（或 ne，或动词前的宾语代词），用 qui；如果下一个词是主语，比如 je, tu, on, Paul 或 les enfants，用 que。qui ne vient pas, qui me plaît, qui l'a vu 都用 qui；que je connais, que Marie adore 用 que。que 在元音前变成 qu'：l'homme qu'on voit, la ville qu'elle préfère。qui 永远不省音：要写 l'ami qui arrive，不能写 qu'arrive。",
+					"qui 后面的动词要和 qui 所代表的名词配合：c'est moi qui ai cassé le vase, c'est nous qui avons gagné, ce sont eux qui sont partis。c'est moi qui a 在口语里能听到，但在标准法语中是错的。que 后面如果是复合过去时，过去分词要和前面的名词配合：la robe que j'ai achetée, les gens qu'on a invités。A2 后面会讲完整的规则。",
+					"汉语一个“的”就能把修饰语和名词连起来，不管是人还是物，也不管名词在从句里是主语还是宾语；法语却必须在 qui 和 que 之间做出选择，而且关系代词绝不能省略：le livre que j'ai lu（我读过的书）。qui 和 que 都既可以指人，也可以指物：le livre que j'ai lu, la personne que j'ai vue, la voiture qui est garée là。"
+				],
+				"examples": [
+					{
+						"id": "a2-relative-qui-que-1",
+						"text": "J'ai un ami qui habite à Montréal.",
+						"translation": "我有一个住在蒙特利尔的朋友。",
+						"focus": "qui",
+						"distractors": [
+							"que",
+							"quoi",
+							"dont"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relative-qui-que-2",
+						"text": "Le livre que tu m'as prêté est génial.",
+						"translation": "你借给我的那本书棒极了。",
+						"focus": "que",
+						"distractors": [
+							"qui",
+							"quoi",
+							"dont"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relative-qui-que-3",
+						"text": "C'est la femme qu'on a rencontrée au marché.",
+						"translation": "这就是我们在市场上遇到的那位女士。",
+						"focus": "qu'on",
+						"distractors": [
+							"qui on",
+							"que on",
+							"dont on"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relative-qui-que-4",
+						"text": "Le film que nous avons vu hier était très long.",
+						"translation": "我们昨天看的那部电影很长。",
+						"focus": "que",
+						"distractors": [
+							"qui",
+							"où",
+							"ce"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relative-qui-que-5",
+						"text": "Voici le bus qui va à l'aéroport.",
+						"translation": "这就是去机场的公交车。",
+						"focus": "qui va",
+						"distractors": [
+							"que va",
+							"qu'il va",
+							"qui vont"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relative-qui-que-6",
+						"text": "C'est moi qui ai cassé le vase.",
+						"translation": "是我打碎了花瓶。",
+						"focus": "ai",
+						"distractors": [
+							"a",
+							"as",
+							"suis"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relative-qui-que-7",
+						"text": "Les gens que je connais ici sont très gentils.",
+						"translation": "我在这里认识的人都很好。",
+						"focus": "que",
+						"distractors": [
+							"qui",
+							"dont",
+							"où"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"qui",
+					"que"
+				]
+			}
+		},
+		{
+			"row": 15,
+			"label": "关系代词 où 和 dont",
+			"lesson": {
+				"id": "a2-relative-ou-dont",
+				"level": "a2",
+				"title": "关系代词 où 和 dont：la ville où je suis né, le livre dont je parle",
+				"summary": "où 引出地点（la ville où j'habite），也引出时间（le jour où je t'ai rencontré）。dont 代替“de + 名词”：用在带 de 的动词和形容词之后（le livre dont je parle, l'outil dont j'ai besoin），也表示所属关系（une amie dont le frère est pilote）。",
+				"pattern": [
+					"地点：la maison où ils habitent；时间：le jour où, l'année où（绝不用 quand）",
+					"dont = de + 名词：le film dont tout le monde parle, ce dont j'ai besoin",
+					"所属：un ami dont la mère est médecin（母亲是医生的那位朋友）"
+				],
+				"body": [
+					"作关系代词时，où 引出关于地点的从句：la ville où je suis né, le restaurant où nous avons dîné, la maison où ils habitent。它代替“à, en, dans 或 chez + 地点”。它也是表示时间的关系代词：le jour où nous nous sommes rencontrés, l'année où je suis arrivé en France, au moment où il est sorti。表示时间的名词后面不能用 quand，le jour quand 是错误的说法。汉语说“我们相识的那一天”，不需要任何连接词，法语却必须用 où。",
+					"dont 代替“de + 它所指的名词”。和以 de 构成的动词连用时需要它：parler de, avoir besoin de, avoir envie de, avoir peur de, se souvenir de, s'occuper de。Voici le livre dont je t'ai parlé（je t'ai parlé de ce livre）。C'est l'outil dont j'ai besoin（j'ai besoin de cet outil）。和以 de 构成的形容词连用时也用它：un projet dont elle est fière（fière de），un résultat dont nous sommes contents。",
+					"dont 还表示所属关系，相当于汉语的“他的”“她的”：j'ai une amie dont le frère est pilote（这位朋友的哥哥），c'est un écrivain dont j'adore les livres。dont 后面的名词保留定冠词，如 le frère, les livres，不再加主有形容词：dont son frère 是错的。还要注意词序：dont + 主语 + 动词 + 宾语，所以是 un écrivain dont j'adore les livres，不是 dont les livres j'adore。",
+					"最常见的错误是在动词需要 de 的地方用 que：l'outil que j'ai besoin 经常能听到，但在标准法语中是错的，因为 avoir besoin 要带 de。选择之前，先把从句还原成完整的句子：j'ai besoin de l'outil，所以用 dont；j'ai acheté l'outil，所以用 que；je travaille dans ce bureau，所以用 où。ce dont（……的东西）也遵循同样的逻辑：ce dont j'ai besoin, c'est de repos（我需要的是休息）。"
+				],
+				"examples": [
+					{
+						"id": "a2-relative-ou-dont-1",
+						"text": "C'est la ville où je suis né.",
+						"translation": "这是我出生的城市。",
+						"focus": "où",
+						"distractors": [
+							"que",
+							"dont",
+							"qui"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relative-ou-dont-2",
+						"text": "Je me souviens bien du jour où nous nous sommes rencontrés.",
+						"translation": "我清楚地记得我们相识的那一天。",
+						"focus": "où",
+						"distractors": [
+							"quand",
+							"dont",
+							"lequel"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relative-ou-dont-3",
+						"text": "Voici le livre dont je t'ai parlé.",
+						"translation": "这就是我跟你提过的那本书。",
+						"focus": "dont",
+						"distractors": [
+							"que",
+							"où",
+							"qui"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relative-ou-dont-4",
+						"text": "C'est exactement l'outil dont j'ai besoin.",
+						"translation": "这正是我需要的工具。",
+						"focus": "dont",
+						"distractors": [
+							"que",
+							"où",
+							"qui"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relative-ou-dont-5",
+						"text": "J'ai une amie dont le frère est pilote.",
+						"translation": "我有一个朋友，她哥哥是飞行员。",
+						"focus": "dont le",
+						"distractors": [
+							"dont son",
+							"qui le",
+							"que le"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relative-ou-dont-6",
+						"text": "La maison où ils habitent a un grand jardin.",
+						"translation": "他们住的房子有一个大花园。",
+						"focus": "où",
+						"distractors": [
+							"quand",
+							"dont",
+							"qui"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relative-ou-dont-7",
+						"text": "C'est un projet dont elle est très fière.",
+						"translation": "这是一个她非常引以为豪的项目。",
+						"focus": "dont",
+						"distractors": [
+							"que",
+							"où",
+							"qui"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"où",
+					"dont",
+					"parler",
+					"besoin",
+					"souvenir",
+					"fier"
+				]
+			}
+		}
+	]
+}

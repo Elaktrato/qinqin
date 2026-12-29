@@ -1,0 +1,2177 @@
+{
+	"level": {
+		"id": "a2"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "用 essere 的近过去时与性数配合",
+			"lesson": {
+				"id": "a2-passato-prossimo-essere",
+				"level": "a2",
+				"title": "用 essere 构成的近过去时：sono andata, siamo partiti",
+				"summary": "表示移动、停留和变化的动词，以及 essere 本身，用 essere 构成近过去时（passato prossimo）：sono andato, è nata, siamo rimasti。用 essere 时，过去分词要像形容词一样与主语配合：-o, -a, -i, -e。",
+				"pattern": [
+					"sono, sei, è, siamo, siete, sono + 过去分词：andato, partito, venuto, stato",
+					"Marco è andato, Anna è andata, i ragazzi sono andati, le ragazze sono andate",
+					"andare, venire, arrivare, partire, uscire, entrare, tornare, restare, nascere, morire"
+				],
+				"body": [
+					"你已经学过用 avere 构成的近过去时：ho mangiato, hai visto。还有一大类动词不用 avere，而用 essere 作助动词。这些动词大多表示从一个地方到另一个地方的移动（andare, venire, arrivare, partire, uscire, entrare, tornare, salire, scendere, cadere），表示停留在某处（restare, rimanere, stare），或者表示状态的变化（nascere, morire, diventare, crescere）。essere 本身也用 essere 作助动词，它的过去分词是 stato：sono stato a Roma（我去过罗马／我当时在罗马）。stare 的过去分词也是 stato，所以 sono stata a casa 既可以是“我当时在家”，也可以是“我待在家里了”。",
+					"用 essere 时，过去分词就像形容词一样，要和主语保持性、数一致：Luca è partito, Giulia è partita, Luca e Marco sono partiti, Giulia e Sara sono partite。男女混合的一群人用阳性复数：Giulia e Marco sono partiti。所以女性说 sono andata，男性说 sono andato；用尊称 Lei 时，词尾要看你实际在跟谁说话：Signora, è arrivata bene? 相反，用 avere 时，过去分词一般保持 -o 结尾：Giulia ha mangiato，绝不说 ha mangiata。",
+					"助动词和过去分词构成一个整体。non 放在助动词前面（non sono uscito），只有 già, appena, mai, ancora, sempre 这类短副词才能插在助动词和过去分词之间：sono già partiti, è appena arrivata, non sono mai stato a Bari。其他成分，比如时间、地点，要放在过去分词后面或句首：ieri sono andata al mare, sono andata al mare ieri。",
+					"中文的动词没有助动词，也没有性数变化，一个“了”就能表示过去，所以中国学习者最容易出两种错：一是把所有动词都配上 avere，说成 ho andato，正确的是 sono andato 或 sono andata；二是忘记配合。并不是所有你以为该用 essere 的动词都用 essere，后面几课会讲这条经验规则的例外。最普遍的错误是忘记词尾配合：女性说 sono andato 或 sono stato，每个意大利语老师都会纠正，所以每次用 essere 都要检查一下词尾。"
+				],
+				"examples": [
+					{
+						"id": "a2-passato-prossimo-essere-1",
+						"text": "Ieri sera Giulia è andata al cinema con le amiche.",
+						"translation": "昨天晚上 Giulia 和朋友们去看电影了。",
+						"focus": "è andata",
+						"distractors": [
+							"ha andata",
+							"è andato",
+							"ha andato"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-passato-prossimo-essere-2",
+						"text": "Siamo arrivati a Napoli alle dieci di sera.",
+						"translation": "我们晚上十点到了那不勒斯。",
+						"focus": "arrivati",
+						"distractors": [
+							"arrivato",
+							"arrivare",
+							"arrivando"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-passato-prossimo-essere-3",
+						"text": "Signora, è mai stata a Venezia?",
+						"translation": "女士，您去过威尼斯吗？",
+						"focus": "stata",
+						"distractors": [
+							"stato",
+							"essuta",
+							"avuta"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-passato-prossimo-essere-4",
+						"text": "Mia nonna è nata a Perugia.",
+						"translation": "我奶奶出生在佩鲁贾。",
+						"focus": "è nata",
+						"distractors": [
+							"ha nata",
+							"è nato",
+							"ha nato"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-passato-prossimo-essere-5",
+						"text": "Sono andata a piedi, ma mio marito ha preso l'autobus.",
+						"translation": "我是走着去的，可我丈夫坐了公交车。",
+						"focus": "Sono andata",
+						"distractors": [
+							"Ho andata",
+							"Ho andato",
+							"Sono andare"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-passato-prossimo-essere-6",
+						"text": "I ragazzi sono usciti alle otto e sono tornati a mezzanotte.",
+						"translation": "男孩们八点出去，半夜才回来。",
+						"focus": "sono tornati",
+						"distractors": [
+							"hanno tornato",
+							"sono tornato",
+							"sono tornate"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-passato-prossimo-essere-7",
+						"text": "Le mie sorelle sono rimaste a casa tutto il giorno.",
+						"translation": "我的姐妹们一整天都待在家里。",
+						"focus": "rimaste",
+						"distractors": [
+							"rimasti",
+							"rimasto",
+							"rimanute"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "不规则过去分词",
+			"lesson": {
+				"id": "a2-irregular-participles",
+				"level": "a2",
+				"title": "不规则过去分词：fatto, detto, preso, visto, scritto, venuto",
+				"summary": "很多常用动词，大多是 -ere 结尾的，过去分词不规则：fare → fatto, dire → detto, prendere → preso, vedere → visto, scrivere → scritto, venire → venuto。它们的用法和规则分词一样：ho fatto, è venuta。",
+				"pattern": [
+					"fare → fatto, dire → detto, leggere → letto, scrivere → scritto, rompere → rotto",
+					"prendere → preso, mettere → messo, chiudere → chiuso, decidere → deciso, spendere → speso",
+					"vedere → visto, chiedere → chiesto, rispondere → risposto, aprire → aperto, venire → venuto"
+				],
+				"body": [
+					"规则的过去分词以 -ato（parlare → parlato）、-uto（vendere → venduto）和 -ito（dormire → dormito）结尾。几乎所有 -are 动词和大多数 -ire 动词都遵循这条规则，但很多日常的 -ere 动词，特别是重音落在词干上的（prèndere, lèggere, scrìvere），过去分词不规则。按词尾可以分成几组：-tto（fatto, detto, letto, scritto, rotto，还有 tradurre 的 tradotto），-so（preso, messo, chiuso, deciso, acceso, speso, perso），-sto（visto, chiesto, risposto, rimasto）和 -rto（aperto, offerto, coperto, morto）。另外几个要单独记：bere → bevuto, vivere → vissuto, nascere → nato, scegliere → scelto, venire → venuto, essere → stato。",
+					"由另一个动词派生出来的动词，沿用原动词的过去分词：rifare → rifatto, riprendere → ripreso, promettere → promesso, permettere → permesso, descrivere → descritto, sorprendere → sorpreso, rivedere → rivisto。有几个动词有两种形式：perdere → perso 或 perduto，vedere → visto 或 veduto。两种情况下短的形式都是日常用的；perduto 听起来正式，veduto 听起来过时，所以用 perso 和 visto。",
+					"不规则分词和规则分词遵守同样的规则。用 avere 时保持 -o：Anna ha letto il libro, abbiamo preso un caffè（我们喝了杯咖啡）。用 essere 时与主语配合：Anna è venuta, i ragazzi sono rimasti, Luca è nato a Bari。注意双辅音要真正读长：fatto, detto, letto, scritto, rotto。中文里没有长辅音和短辅音的区别，所以要特别练习。只有一个 t 的 fato 是另一个词（命运），所以一定要把双 t 读出来。",
+					"学习者常常把这些动词“规则化”，说成 prenduto, chiuduto, mettuto, aprito 或 vedduto。意大利小孩也会这样说，但成年人一听就知道是错的。中文动词没有变位，帮不上忙，这主要靠记忆：把不定式和过去分词当成一对来记，大声念出来，prendere preso, mettere messo, chiedere chiesto，一直念到不用想就能说出分词为止。"
+				],
+				"examples": [
+					{
+						"id": "a2-irregular-participles-1",
+						"text": "Che cosa hai fatto domenica?",
+						"translation": "你星期天做什么了？",
+						"focus": "fatto",
+						"distractors": [
+							"fatuto",
+							"faciuto",
+							"fato"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-irregular-participles-2",
+						"text": "Ho chiesto un'informazione al vigile.",
+						"translation": "我向交警问了点事。",
+						"focus": "chiesto",
+						"distractors": [
+							"chieduto",
+							"chiedito",
+							"chiesta"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-irregular-participles-3",
+						"text": "Ieri sera abbiamo visto un film di Fellini.",
+						"translation": "昨天晚上我们看了一部费里尼的电影。",
+						"focus": "visto",
+						"distractors": [
+							"vedito",
+							"vedduto",
+							"visti"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-irregular-participles-4",
+						"text": "Chi ha aperto la finestra?",
+						"translation": "谁把窗户打开了？",
+						"focus": "aperto",
+						"distractors": [
+							"aprito",
+							"apruto",
+							"aperta"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-irregular-participles-5",
+						"text": "Luca ha preso il treno delle sette.",
+						"translation": "Luca 坐了七点的火车。",
+						"focus": "preso",
+						"distractors": [
+							"prenduto",
+							"presto",
+							"prendito"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-irregular-participles-6",
+						"text": "Mia sorella è venuta a trovarmi.",
+						"translation": "我姐姐来看我了。",
+						"focus": "venuta",
+						"distractors": [
+							"venita",
+							"venuto",
+							"vienuta"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-irregular-participles-7",
+						"text": "Non ho ancora scritto la mail al professore.",
+						"translation": "我还没给教授写邮件。",
+						"focus": "scritto",
+						"distractors": [
+							"scrivuto",
+							"scrivito",
+							"scritta"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "用 avere 还是 essere？",
+			"lesson": {
+				"id": "a2-avere-or-essere",
+				"level": "a2",
+				"title": "用 avere 还是 essere？移动、变化、自反动词和两者皆可的动词",
+				"summary": "带直接宾语的动词用 avere。大多数表示移动和变化的动词、自反动词（mi sono alzato）以及 costare, durare, bastare 用 essere。有些动词两者都可以：ho cominciato il lavoro，但 il film è cominciato。",
+				"pattern": [
+					"有宾语 → avere：ho finito il libro；主语本身变化 → essere：la lezione è finita",
+					"自反动词 → essere：mi sono alzato, ci siamo divertiti, si è vestita",
+					"两者皆可：cominciare, finire, cambiare, passare, aumentare, salire, scendere, correre"
+				],
+				"body": [
+					"有一条经验规则适用于大多数动词。带直接宾语的动词一律用 avere：ho mangiato una pizza, ho visto Marco, ho comprato il pane。很多不带宾语的动词也用 avere，特别是表示活动的：ho dormito, ho lavorato, ho camminato, ho viaggiato, ho telefonato, ho riso。essere 用于主语朝某处移动、离开某处、停留在某处或发生变化的动词（sono andato, è rimasta, è diventato），也用于以事物为主语、人只是受影响的一方的动词：è costato, è durato, è bastato, è successo, mi è piaciuto。例如：Quanto è costato?（花了多少钱？），Il concerto è durato tre ore。",
+					"自反动词和代词式动词一律用 essere，过去分词与主语配合：mi sono svegliata（女性说话），ti sei divertito?, ci siamo sposati nel 2010, si sono seduti。即使还带一个宾语也是如此：mi sono lavato le mani。代词在前，然后是 essere 的变位：mi sono，绝不能说 ho mi 或 mi ho。",
+					"有些动词两种助动词都可以用，意思不同。cominciare, iniziare, finire, cambiare, passare, aumentare, diminuire, migliorare 在有人对某事物施加动作时用 avere（Il professore ha cominciato la lezione, Ho cambiato casa），在事物本身开始、结束或变化时用 essere（La lezione è cominciata alle nove, Marco è cambiato molto）。salire, scendere, correre 表示朝某个地方移动时用 essere（Sono sceso dal treno, È corso a casa），带宾语或没有目的地时用 avere（Ho sceso le scale, Ho corso per un'ora）。天气动词两者都可以：è piovuto 和 ha piovuto 都对。",
+					"两个典型错误是 ho andato 和 mi ho alzato。有些动词每个学习者都会觉得意外：il film è cominciato, ho nuotato（没有目的地，所以用 avere）, è costato molto, mi è piaciuto。中文里“电影开始了”和“我开始工作了”用的是同一个“开始”，意大利语却要区分。对于两者皆可的动词，先问自己有没有宾语：il film è cominciato（没有宾语，用 essere），而 ho cominciato il lavoro（有宾语，用 avere）。"
+				],
+				"examples": [
+					{
+						"id": "a2-avere-or-essere-1",
+						"text": "Il film è cominciato con mezz'ora di ritardo.",
+						"translation": "电影晚了半个小时才开始。",
+						"focus": "è cominciato",
+						"distractors": [
+							"ha cominciato",
+							"è cominciata",
+							"ha cominciata"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-avere-or-essere-2",
+						"text": "Abbiamo cominciato il corso d'italiano a settembre.",
+						"translation": "我们九月开始上意大利语课。",
+						"focus": "Abbiamo cominciato",
+						"distractors": [
+							"Siamo cominciati",
+							"Abbiamo cominciati",
+							"Siamo cominciato"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-avere-or-essere-3",
+						"text": "Stamattina mi sono svegliata alle sei.",
+						"translation": "今天早上我六点就醒了。",
+						"focus": "mi sono svegliata",
+						"distractors": [
+							"mi ho svegliata",
+							"ho mi svegliato",
+							"mi ho svegliato"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-avere-or-essere-4",
+						"text": "Ieri ho camminato per tre ore.",
+						"translation": "昨天我走了三个小时。",
+						"focus": "ho camminato",
+						"distractors": [
+							"sono camminato",
+							"sono camminata",
+							"ho camminata"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-avere-or-essere-5",
+						"text": "Quanto è costato il biglietto?",
+						"translation": "票花了多少钱？",
+						"focus": "è costato",
+						"distractors": [
+							"ha costato",
+							"è costata",
+							"ha costata"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-avere-or-essere-6",
+						"text": "Siamo scesi dal treno a Firenze.",
+						"translation": "我们在佛罗伦萨下了火车。",
+						"focus": "Siamo scesi",
+						"distractors": [
+							"Abbiamo sceso",
+							"Siamo sceso",
+							"Abbiamo scesi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-avere-or-essere-7",
+						"text": "I prezzi sono aumentati molto quest'anno.",
+						"translation": "今年物价涨了很多。",
+						"focus": "sono aumentati",
+						"distractors": [
+							"hanno aumentato",
+							"sono aumentato",
+							"hanno aumentati"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "Già, ancora, non ancora, appena, mai",
+			"lesson": {
+				"id": "a2-gia-ancora",
+				"level": "a2",
+				"title": "Già, ancora, non ancora, appena, mai",
+				"summary": "già（已经）、appena（刚刚）、mai（曾经）以及 non... ancora（还没）、non... mai（从来没）放在助动词和过去分词之间：ho già mangiato, è appena arrivata, non sono ancora partiti。ancora 单独用表示“还、又、再”。",
+				"pattern": [
+					"avere / essere + già / appena / mai + 过去分词：ho già visto, è appena uscito, sei mai stato?",
+					"non + 助动词 + ancora / mai + 过去分词：non ho ancora finito, non sono mai stato a Bari",
+					"ancora = 还 / 又 / 再：abita ancora qui, hai perso ancora le chiavi?, ancora un caffè"
+				],
+				"body": [
+					"在近过去时里，这些短副词放在助动词和过去分词之间：Ho già mangiato（我已经吃过了），È appena arrivata（她刚到），Sei mai stato in Sicilia?（你去过西西里吗？）。否定句里 non 放在助动词前，ancora 或 mai 放在助动词后：Non ho ancora mangiato（我还没吃），Non sono mai stato in Sicilia（我从来没去过西西里）。这和中文“已经、刚、还没”放在动词前面的位置差不多，可以借助这种语感。意大利语的否定是双重的：non... ancora, non... mai。mai 不带 non 放在句首，只用于强调：Mai visto una cosa del genere!（从没见过这种事！）。",
+					"ancora 单独使用有三个意思：“还”（Abiti ancora a Bologna? 你还住在博洛尼亚吗？），“又”（Hai perso ancora le chiavi? 你又把钥匙弄丢了？），“再、更多”（Vuoi ancora un po' di pane? 你还要点面包吗？）。“还”的反义是 non... più，“不再”：Non abito più a Bologna。già 用在疑问句里常常表示惊讶：Sei già qui?（你已经到了？），单独一个 Già! 是常用的附和语，相当于“是啊！可不是！”。",
+					"意大利语没有专门表示“刚刚”的时态，用 appena + 近过去时就行（È appena uscito，他刚出去）。appena 放在从句开头时意思是“一……就……”：Appena arrivo, ti chiamo（我一到就给你打电话）。mai 在疑问句里表示“曾经、……过”：Hai mai mangiato il lampredotto?（你吃过 lampredotto 吗？），回答是 No, mai 或 No, non l'ho mai mangiato。",
+					"口语里你也会听到 non ho mangiato ancora，但正常的位置是中间：non ho ancora mangiato。更严重的错误是漏掉 non：中文的“从来没”本身就带否定，于是很多人以为 mai 就等于“从来没”，说成 ho mai visto Roma，这是错的；“我从来没见过罗马”要说 non ho mai visto Roma。对应关系是：già 已经，non... ancora 还没，non... mai 从来没，mai（疑问句里）曾经、……过，ancora 还、再，non... più 不再。"
+				],
+				"examples": [
+					{
+						"id": "a2-gia-ancora-1",
+						"text": "Grazie, ma ho già mangiato.",
+						"translation": "谢谢，不过我已经吃过了。",
+						"focus": "già",
+						"distractors": [
+							"mai",
+							"più",
+							"neanche"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gia-ancora-2",
+						"text": "Non ho ancora finito i compiti.",
+						"translation": "我还没做完作业。",
+						"focus": "Non ho ancora finito",
+						"distractors": [
+							"Ho ancora non finito",
+							"Non ho finito già",
+							"Ancora non finito ho"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gia-ancora-3",
+						"text": "Sei mai stata a Matera?",
+						"translation": "你去过马泰拉吗？",
+						"focus": "mai",
+						"distractors": [
+							"nessuno",
+							"niente",
+							"neanche"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gia-ancora-4",
+						"text": "Il treno è appena partito.",
+						"translation": "火车刚开走。",
+						"focus": "è appena partito",
+						"distractors": [
+							"ha appena partito",
+							"è appena partita",
+							"ha appena partita"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gia-ancora-5",
+						"text": "Non abito più a Milano, ma i miei genitori abitano ancora lì.",
+						"translation": "我已经不住在米兰了，但我父母还住在那儿。",
+						"focus": "ancora",
+						"distractors": [
+							"più",
+							"mai",
+							"non ancora"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gia-ancora-6",
+						"text": "Non sono mai stato in Puglia.",
+						"translation": "我从来没去过普利亚。",
+						"focus": "Non sono mai stato",
+						"distractors": [
+							"Sono mai stato",
+							"Mai non sono stato",
+							"Non mai sono stato"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gia-ancora-7",
+						"text": "Vuoi ancora un po' di vino?",
+						"translation": "你还要再来点葡萄酒吗？",
+						"focus": "ancora",
+						"distractors": [
+							"più",
+							"altro",
+							"mai"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"già",
+					"ancora",
+					"appena",
+					"mai"
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "直接宾语代词：lo, la, li, le",
+			"lesson": {
+				"id": "a2-direct-object-pronouns",
+				"level": "a2",
+				"title": "直接宾语代词：lo, la, li, le（以及 l'ho vista）",
+				"summary": "lo, la, li, le 代替直接宾语：Il pane? Lo compro io。它们放在变位动词前面，接在不定式后面。在近过去时里 lo 和 la 变成 l'，过去分词要配合：l'ho vista, li ho visti。",
+				"pattern": [
+					"mi, ti, lo, la, La, ci, vi, li, le + 动词：lo compro, la conosco, non li vedo",
+					"与不定式连用：voglio comprarlo = lo voglio comprare",
+					"近过去时：l'ho visto, l'ho vista, li ho visti, le ho viste"
+				],
+				"body": [
+					"直接宾语代词有：mi, ti, lo（他、它）, la（她、它）, La（您）, ci, vi, li（他们、它们，阳性或混合）和 le（她们、它们，阴性）。意大利语没有中性的“它”：要根据名词的性来选。Il libro? Lo leggo stasera. La pizza? La mangio io. I biscotti? Li compro io. Le chiavi? Le ho io. lo 还可以代替一整个想法或句子：Lo so（我知道），Non lo so（我不知道），Lo dico sempre（我一直这么说）。",
+					"代词放在变位动词前面、non 后面：Non la conosco。和不定式连用时，代词接在不定式末尾，不定式去掉最后的 -e：Devo chiamarlo。与 dovere, potere, volere, sapere 连用时，代词也可以放在整个动词组前面：Lo devo chiamare。两种说法都对，也一样常用。和其他大多数动词连用时只能用接在后面的形式：Ho deciso di comprarlo。ecco 也把代词接在后面：Eccolo!（他来了！），Eccole!（她们／它们在这儿！）。",
+					"在近过去时里，lo 和 la 在 avere 的变位前通常省略元音：l'ho visto, l'ha chiamata, l'abbiamo vista。li 和 le 从不省略：li ho visti, le ho viste。过去分词要和 lo, la, li, le 配合：Hai visto Maria? Sì, l'ho vista. I ragazzi? Li ho visti ieri. Le foto? Le ho già mandate。没有这个词尾，就分不清 l'ho visto 指的是他还是她，所以配合很重要。和 mi, ti, ci, vi 配合则可有可无：女性说话时，Mi hai visto? 和 Mi hai vista? 都对。",
+					"中文的宾语放在动词后面（“我认识他”），所以中国学习者容易说成 conosco lo。这是错的，要说 lo conosco。动词后面意大利语只用重读形式 lui, lei, loro，而且只用于对比：Vedo lui, non lei。第二个陷阱是“它”：中文的“它”不分性，学习者习惯默认用 lo，可 la porta 是阴性，所以要说 la chiudo。最后，用 li 和 le 时常常忘记配合：说钥匙时 le ho visto 是错的，le ho viste 才对。"
+				],
+				"examples": [
+					{
+						"id": "a2-direct-object-pronouns-1",
+						"text": "Il pane? Lo compro io.",
+						"translation": "面包？我来买。",
+						"focus": "Lo",
+						"distractors": [
+							"La",
+							"Li",
+							"Gli"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-direct-object-pronouns-2",
+						"text": "Conosci Chiara? No, non la conosco.",
+						"translation": "你认识 Chiara 吗？不，我不认识她。",
+						"focus": "la",
+						"distractors": [
+							"lo",
+							"le",
+							"lei"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-direct-object-pronouns-3",
+						"text": "Mia madre? Devo chiamarla stasera.",
+						"translation": "我妈妈？我今晚得给她打电话。",
+						"focus": "chiamarla",
+						"distractors": [
+							"chiamare la",
+							"chiamarlo",
+							"chiamarle"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-direct-object-pronouns-4",
+						"text": "Le chiavi? Le ho lasciate sul tavolo.",
+						"translation": "钥匙？我把它们放在桌子上了。",
+						"focus": "lasciate",
+						"distractors": [
+							"lasciato",
+							"lasciati",
+							"lasciata"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-direct-object-pronouns-5",
+						"text": "Hai visto Marco? Sì, l'ho visto al bar.",
+						"translation": "你见到 Marco 了吗？见到了，我在咖啡馆看见他了。",
+						"focus": "l'ho",
+						"distractors": [
+							"gli ho",
+							"li ho",
+							"lo sono"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-direct-object-pronouns-6",
+						"text": "Questi biscotti sono buonissimi: li ha fatti mia nonna.",
+						"translation": "这些饼干好吃极了：是我奶奶做的。",
+						"focus": "li",
+						"distractors": [
+							"le",
+							"gli",
+							"lo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-direct-object-pronouns-7",
+						"text": "Dov'è Marta? Non lo so.",
+						"translation": "Marta 在哪儿？我不知道。",
+						"focus": "lo",
+						"distractors": [
+							"gli",
+							"si",
+							"lui"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "间接宾语代词：mi, ti, gli, le",
+			"lesson": {
+				"id": "a2-indirect-object-pronouns",
+				"level": "a2",
+				"title": "间接宾语代词：mi, ti, gli, le, Le, ci, vi, gli / loro",
+				"summary": "间接宾语代词代替 a + 人：a Marco → gli，a Sara → le，a Lei → Le。mi, ti, ci, vi 和直接宾语代词形式相同。“给他们”日常说 gli；放在动词后的 loro 比较正式。过去分词从不与间接宾语代词配合。",
+				"pattern": [
+					"mi, ti, gli（给他）, le（给她）, Le（给您）, ci, vi, gli（给他们；正式：动词后用 loro）",
+					"dare, dire, scrivere, regalare, chiedere, rispondere, telefonare a：gli telefono, le scrivo",
+					"近过去时：le ho scritto, gli abbiamo risposto（不配合）"
+				],
+				"body": [
+					"间接宾语是接受某物、听某话或收到某物的人。很多动词通过 a 带间接宾语：dare, dire, scrivere, mandare, regalare, prestare, chiedere, rispondere, telefonare, spiegare, insegnare。代词代替 a + 人：a Marco → gli（Gli scrivo una mail），a Giulia → le（Le regalo un libro），a Lei（尊称）→ Le（Le posso offrire un caffè?）。“给他们”口语里说 gli：Ho visto i ragazzi e gli ho dato le chiavi。较老的 loro 放在动词后面，仍然正确，但听起来正式或偏书面：Ho dato loro le chiavi。",
+					"位置和直接宾语代词一样：放在变位动词前面，接在不定式后面。Gli devo telefonare = Devo telefonargli。loro 是例外，它总是放在动词后面（Devo telefonare loro）。在近过去时里，过去分词不与间接宾语代词配合，le 也不省略元音：Le ho telefonato（我给她打了电话），对比 L'ho chiamata（我叫了她／给她打了电话），这里 la 是直接宾语，所以分词要配合。",
+					"难点在于记住哪些动词带 a。中文里带“给”的说法常常是个提示：“给她打电话、给他写信、给她买礼物”，意大利语也用间接宾语：le telefono, gli scrivo, le regalo。但这只是个大概的规律：telefonare a qualcuno 带间接宾语（gli telefono），chiamare qualcuno 却带直接宾语（lo chiamo），虽然中文都可以说“给他打电话”。chiedere, domandare, rispondere 是间接的（le chiedo, gli rispondo），而中文说“问她、回答他”，不用“给”，很容易选错；aiutare, ringraziare, ascoltare, aspettare 是直接的（la aiuto, lo ringrazio, li ascolto, ti aspetto），这和中文“帮她、谢谢他、听他们、等你”一致。像词典那样把每个动词和它的宾语一起记：telefonare a qualcuno, aiutare qualcuno。",
+					"中文一个“她”既可以作直接宾语也可以作间接宾语，所以要分清 la 和 le：“我叫了她”是 l'ho chiamata，而“我给她打了电话”是 le ho telefonato，“我给了她一本书”是 le ho dato un libro。还要记住，le 只表示“给她”；“给他”一律是 gli。"
+				],
+				"examples": [
+					{
+						"id": "a2-indirect-object-pronouns-1",
+						"text": "Domani Sara compie gli anni: le regalo un libro.",
+						"translation": "明天是 Sara 的生日：我送她一本书。",
+						"focus": "le",
+						"distractors": [
+							"la",
+							"gli",
+							"lei"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indirect-object-pronouns-2",
+						"text": "Ho visto Paolo e gli ho dato le chiavi.",
+						"translation": "我见到了 Paolo，把钥匙给了他。",
+						"focus": "gli",
+						"distractors": [
+							"lo",
+							"le",
+							"lui"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indirect-object-pronouns-3",
+						"text": "Signor Rossi, Le posso offrire un caffè?",
+						"translation": "Rossi 先生，我可以请您喝杯咖啡吗？",
+						"focus": "Le",
+						"distractors": [
+							"La",
+							"Lei",
+							"Gli"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indirect-object-pronouns-4",
+						"text": "Giulia? L'ho chiamata ieri e le ho spiegato tutto.",
+						"translation": "Giulia？我昨天给她打了电话，把一切都跟她解释了。",
+						"focus": "le",
+						"distractors": [
+							"la",
+							"lei",
+							"lo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indirect-object-pronouns-5",
+						"text": "Il professore aspetta una risposta: devo scrivergli entro stasera.",
+						"translation": "教授在等回复：我得在今晚之前给他写信。",
+						"focus": "scrivergli",
+						"distractors": [
+							"scriverlo",
+							"scriverle",
+							"scrivere gli"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indirect-object-pronouns-6",
+						"text": "I bambini hanno fame: gli preparo un panino.",
+						"translation": "孩子们饿了：我给他们做个三明治。",
+						"focus": "gli",
+						"distractors": [
+							"li",
+							"le",
+							"loro"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indirect-object-pronouns-7",
+						"text": "Il direttore ha mandato loro una lettera di scuse.",
+						"translation": "经理给他们寄了一封道歉信。",
+						"focus": "loro",
+						"distractors": [
+							"gli",
+							"li",
+							"le"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "组合代词：me lo, glielo, ce ne",
+			"lesson": {
+				"id": "a2-combined-pronouns",
+				"level": "a2",
+				"title": "组合代词：me lo, te la, glielo, ce ne",
+				"summary": "间接宾语代词和直接宾语代词连用时，间接的在前，mi, ti, ci, vi 变成 me, te, ce, ve：me lo dai? gli 和 le 都变成 glie-，并和后面的代词连写成一个词：glielo, gliela, gliene。ne 也同样组合：ce ne。",
+				"pattern": [
+					"me, te, ce, ve + lo, la, li, le, ne：me lo dai, te la presto, ce ne sono",
+					"gli / le / Le + lo, la, li, le, ne → glielo, gliela, glieli, gliele, gliene",
+					"不定式：posso dartelo = te lo posso dare；过去时：te l'ho detto, gliel'ho data"
+				],
+				"body": [
+					"两个代词连用时，间接宾语代词在前，并改变元音：mi, ti, ci, vi 变成 me, te, ce, ve。Mi presti la penna? Sì, te la presto（好，我借给你）。Ci mandi le foto? Ve le mando domani。自反代词 si 也一样，变成 se：Si mette il cappotto → Se lo mette（他把它穿上）。代词 ne 的组合方式和 lo 一样：Me ne dai un po'?（你给我一点儿吗？），Ce ne sono tanti（有很多）。",
+					"gli（给他、给他们）和 le（给她、给您）都变成 glie-，并和第二个代词连成一个词：glielo, gliela, glieli, gliele, gliene。Il libro per Marco? Glielo do domani. La lettera per Sara? Gliela scrivo stasera。所以 glielo 可以表示“把它给他”“给她”“给他们”或“给您”，由上下文决定。实际使用中没有人觉得这有歧义，而且你也省去了在 gli 和 le 之间选择的麻烦。",
+					"组合代词的位置和单个代词一样：放在变位动词前面，或者接在不定式后面，连成一个词：Te lo posso dare = Posso dartelo；Voglio regalargliela。在近过去时里，lo 和 la 省略元音，过去分词与它们配合：Te l'ho già detto（我已经跟你说过了），Gliel'ho data ieri（我昨天把它，也就是 la chiave，给他了），Le foto? Te le ho mandate。一个非常常用的固定说法是 ce l'ho，“我有”：Hai la patente? Sì, ce l'ho。",
+					"学习者常常说成 lo mi dai 或 mi lo dai。意大利语的顺序永远是间接宾语代词在前，而且要变元音：me lo dai。gli lo 和 le lo 都不存在，两者都是 glielo，写成一个词。学习者想对女性保留 le，但“给她”也是 glielo 或 gliela。拼写上，me lo, te la, ce ne 放在动词前时写成两个词，而 glielo 始终是一个词；接在不定式后面时，所有部分都连成一个词：dirglielo, dartelo。"
+				],
+				"examples": [
+					{
+						"id": "a2-combined-pronouns-1",
+						"text": "Mi presti la bicicletta? Sì, te la presto volentieri.",
+						"translation": "你能把自行车借给我吗？好啊，我很乐意借给你。",
+						"focus": "te la",
+						"distractors": [
+							"ti la",
+							"la ti",
+							"te lo"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-combined-pronouns-2",
+						"text": "Il regalo per Marco? Glielo do stasera.",
+						"translation": "给 Marco 的礼物？我今晚给他。",
+						"focus": "Glielo",
+						"distractors": [
+							"Gli lo",
+							"Lo gli",
+							"Gliela"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-combined-pronouns-3",
+						"text": "Perché non mi hai detto niente? Te l'ho detto ieri!",
+						"translation": "你为什么什么都没跟我说？我昨天就跟你说了！",
+						"focus": "Te l'ho",
+						"distractors": [
+							"Ti l'ho",
+							"Ti ho lo",
+							"L'ho te"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-combined-pronouns-4",
+						"text": "Questa maglietta è di Anna: gliela restituisco domani.",
+						"translation": "这件T恤是 Anna 的：我明天还给她。",
+						"focus": "gliela",
+						"distractors": [
+							"le la",
+							"la le",
+							"glielo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-combined-pronouns-5",
+						"text": "Ci sono ancora biscotti? Sì, ce ne sono tanti.",
+						"translation": "还有饼干吗？有，还有很多。",
+						"focus": "ce ne",
+						"distractors": [
+							"ci ne",
+							"ne ci",
+							"ce li"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-combined-pronouns-6",
+						"text": "Posso dartelo domani, se vuoi.",
+						"translation": "如果你愿意，我明天可以把它给你。",
+						"focus": "dartelo",
+						"distractors": [
+							"darlo ti",
+							"darti lo",
+							"dartilo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-combined-pronouns-7",
+						"text": "Sara mi ha chiesto il tuo numero, ma non gliel'ho dato.",
+						"translation": "Sara 问我要你的电话号码，但我没给她。",
+						"focus": "gliel'ho",
+						"distractors": [
+							"le l'ho",
+							"l'ho le",
+							"gli lo ho"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "未完成过去时：习惯、描写、背景",
+			"lesson": {
+				"id": "a2-imperfetto",
+				"level": "a2",
+				"title": "未完成过去时（imperfetto）：习惯、描写和背景",
+				"summary": "未完成过去时（imperfetto）描写过去的情况和过去常做的事：Da bambino giocavo a calcio。词尾是 -avo, -evo, -ivo；essere 不规则（ero），fare, dire, bere 用较长的词干：facevo, dicevo, bevevo。",
+				"pattern": [
+					"parlavo, parlavi, parlava, parlavamo, parlavate, parlavano; prendevo...; dormivo...",
+					"essere：ero, eri, era, eravamo, eravate, erano",
+					"fare → facevo, dire → dicevo, bere → bevevo, tradurre → traducevo"
+				],
+				"body": [
+					"未完成过去时是意大利语里最规则的时态。把不定式去掉 -re，加上 -vo, -vi, -va, -vamo, -vate, -vano：parlavo, prendevo, dormivo, finivo（没有 -isc-）。单数各人称和第三人称复数的重音都落在同一个音节上：parlàvo, parlàva, parlàvano，只有 parlavàmo 和 parlavàte 的重音往词尾方向移一个音节。essere 是唯一真正不规则的动词：ero, eri, era, eravamo, eravate, erano。fare, dire, bere 和 -durre 结尾的动词用一个较长的古老词干：facevo, dicevo, bevevo, traducevo。",
+					"它主要有三种用法。第一，过去的习惯和反复发生的动作：Da piccola andavo al mare con i nonni（我小时候常和爷爷奶奶去海边）。第二，描写人、地点、天气、年龄、时间和感受：Era una bella giornata, Avevo dieci anni, Erano le otto, Ero stanca。第三，正在进行的动作，常常被另一件事打断：Mentre cucinavo, è suonato il telefono。da bambino, di solito, sempre, ogni estate, mentre 和 una volta（从前）这类词常和它一起出现。",
+					"中文的动词不变形，靠“以前常常……”“那时候……”“正在……”这样的词来表达这些意思。大致可以这样对应：“以前常常、那时候总是”表示习惯，用未完成过去时；“正在……的时候”表示进行中的动作，也用未完成过去时。但并不是所有“过去”都用它：一件已经结束的事，哪怕持续时间很长，也用近过去时（Ho abitato a Roma per tre anni）。要表达正在进行的动作，还可以用 stare + 副动词：stavo mangiando（我当时正在吃饭），强调那一刻动作正在进行，很像中文的“正在”。",
+					"在意大利语里，选择未完成过去时还是近过去时取决于意思，而不是文体。“我昨天去看电影了”，作为一件完成的事来讲，是 Ieri sono stato al cinema；ero al cinema 只是为另一件事铺设背景：Ero al cinema quando mi hai chiamato。学习者常写出 Quando ero bambino, ho giocato a calcio ogni giorno 这样的句子：习惯要用未完成过去时，所以应该是 giocavo a calcio ogni giorno。"
+				],
+				"examples": [
+					{
+						"id": "a2-imperfetto-1",
+						"text": "Da bambino giocavo a calcio tutti i giorni.",
+						"translation": "我小时候每天都踢足球。",
+						"focus": "giocavo",
+						"distractors": [
+							"giocevo",
+							"giocato",
+							"giochiavo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperfetto-2",
+						"text": "Quando avevo vent'anni abitavo a Bologna.",
+						"translation": "我二十岁的时候住在博洛尼亚。",
+						"focus": "avevo",
+						"distractors": [
+							"aveo",
+							"avuto",
+							"avvevo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperfetto-3",
+						"text": "Era una sera d'estate e faceva molto caldo.",
+						"translation": "那是一个夏天的晚上，天气很热。",
+						"focus": "faceva",
+						"distractors": [
+							"fava",
+							"fasceva",
+							"fareva"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperfetto-4",
+						"text": "La casa dei nonni era grande e aveva un giardino.",
+						"translation": "爷爷奶奶的房子很大，还有一个花园。",
+						"focus": "era",
+						"distractors": [
+							"essava",
+							"erava",
+							"stava"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperfetto-5",
+						"text": "Di solito dopo cena guardavamo la televisione.",
+						"translation": "我们通常晚饭后看电视。",
+						"focus": "guardavamo",
+						"distractors": [
+							"guardevamo",
+							"guardavimo",
+							"guardavammo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperfetto-6",
+						"text": "Mentre facevo la doccia, è arrivato un messaggio.",
+						"translation": "我正在洗澡的时候，来了一条消息。",
+						"focus": "facevo",
+						"distractors": [
+							"ho fatto",
+							"faccio",
+							"facivo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperfetto-7",
+						"text": "Quando ero piccola, i miei genitori dicevano sempre di no.",
+						"translation": "我小时候，我父母总是说不行。",
+						"focus": "dicevano",
+						"distractors": [
+							"dievano",
+							"dicivano",
+							"direvano"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "讲故事时用未完成过去时还是近过去时",
+			"lesson": {
+				"id": "a2-imperfetto-vs-passato",
+				"level": "a2",
+				"title": "讲故事时用未完成过去时还是近过去时",
+				"summary": "讲故事时，近过去时推动情节发展（接下来发生了什么？），未完成过去时描绘背景（当时是什么样子、正在发生什么？）。mentre + 未完成过去时，然后是用近过去时表示的事件：Mentre dormivo, è suonato il telefono。",
+				"pattern": [
+					"事件，已完成、可计数或有明确时长 → 近过去时：sono uscita, ho vissuto lì due anni",
+					"背景、描写、习惯、进行中的动作 → 未完成过去时：pioveva, ero stanca, uscivo spesso",
+					"mentre + 未完成过去时 ... 近过去时：mentre aspettavo, è arrivato Luca"
+				],
+				"body": [
+					"想象一部电影。近过去时讲述发生了什么，一件接一件：Sono uscita, ho preso l'autobus e sono arrivata in centro。未完成过去时是这些事发生时的布景和状态：Era sera, pioveva, c'era poca gente。一个快速的检验方法：如果句子回答的是“然后发生了什么？”，用近过去时；如果回答的是“当时是什么样子？”或“当时正在发生什么？”，用未完成过去时。",
+					"进行中的动作（未完成过去时）常常被一个事件（近过去时）打断：Mentre cucinavo, è andata via la luce（我正在做饭的时候，停电了）。两个同时进行的动作都用未完成过去时：Mentre io cucinavo, Luca apparecchiava la tavola。习惯用未完成过去时，单独一次用近过去时：Ogni estate andavamo in montagna, ma quell'estate siamo andati in Grecia。",
+					"一段已经结束的时间，不管多长，都用近过去时：Ho abitato a Londra per cinque anni, Ieri ho dormito dieci ore。有些动词随时态改变意思：sapevo（我知道）但 ho saputo（我得知了），conoscevo Marco（我认识 Marco）但 ho conosciuto Marco（我结识了 Marco），dovevo partire（我本来要走，也许没走成）但 sono dovuto partire（我不得不走，而且走了）。",
+					"中文动词没有时态变化，“我在伦敦住了五年”既可能已经结束，也可能还在继续，所以每次都要想清楚。如果那五年已经过去了，就用 ho abitato，不用 abitavo；“我认识她的时候正住在伦敦”是 abitavo。学习者往往对过去的一切状态都用未完成过去时，这常常是对的（Ero stanco），但“我在罗马待了两个星期”是 Sono stato due settimane a Roma：这是一段封闭的时间，所以用近过去时。"
+				],
+				"examples": [
+					{
+						"id": "a2-imperfetto-vs-passato-1",
+						"text": "Mentre aspettavo l'autobus, ho incontrato Paola.",
+						"translation": "我在等公交车的时候碰到了 Paola。",
+						"focus": "ho incontrato",
+						"distractors": [
+							"incontrando",
+							"ho incontrata",
+							"sono incontrato"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperfetto-vs-passato-2",
+						"text": "Ieri pioveva, così sono rimasta a casa.",
+						"translation": "昨天下着雨，所以我待在家里了。",
+						"focus": "pioveva",
+						"distractors": [
+							"piovevo",
+							"piova",
+							"pioviva"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperfetto-vs-passato-3",
+						"text": "Ho abitato a Londra per cinque anni.",
+						"translation": "我在伦敦住了五年。",
+						"focus": "Ho abitato",
+						"distractors": [
+							"Abitavo",
+							"Sono abitato",
+							"Abitato"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperfetto-vs-passato-4",
+						"text": "Da ragazzi andavamo in montagna ogni estate, ma quell'anno siamo andati al mare.",
+						"translation": "年轻时我们每年夏天都去山里，但那一年我们去了海边。",
+						"focus": "siamo andati",
+						"distractors": [
+							"abbiamo andato",
+							"siamo andato",
+							"andiamo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperfetto-vs-passato-5",
+						"text": "Ieri sera ero stanchissima e sono andata a letto presto.",
+						"translation": "昨天晚上我累坏了，很早就睡了。",
+						"focus": "ero",
+						"distractors": [
+							"sono",
+							"ho",
+							"avevo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperfetto-vs-passato-6",
+						"text": "Ho conosciuto mio marito a una festa.",
+						"translation": "我是在一个聚会上认识我丈夫的。",
+						"focus": "Ho conosciuto",
+						"distractors": [
+							"Conoscevo",
+							"Sono conosciuto",
+							"Ho conosciuta"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperfetto-vs-passato-7",
+						"text": "Mentre i bambini dormivano, abbiamo guardato un film.",
+						"translation": "孩子们睡觉的时候，我们看了一部电影。",
+						"focus": "dormivano",
+						"distractors": [
+							"dormevano",
+							"dormono",
+							"dormiscono"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 10,
+			"label": "时间表达：fa, da, per, durante",
+			"lesson": {
+				"id": "a2-time-past",
+				"level": "a2",
+				"title": "时间表达：fa, da, per, durante（da tre anni 用现在时）",
+				"summary": "fa 放在时间段后面，从现在往回算：due anni fa（两年前）。da + 现在时表示某事已经持续了多久：Studio italiano da tre anni。per 表示一段封闭的时长（per due ore）；durante 指某事发生的那段时期。",
+				"pattern": [
+					"时间 + fa：sono arrivato tre giorni fa",
+					"现在时 + da + 时长或日期：abito qui da due anni, lavoro qui dal 2020",
+					"per + 时长（常省略）：ho dormito (per) otto ore；durante + 名词：durante il film"
+				],
+				"body": [
+					"fa 意思是“……以前”，和中文的“前”一样，放在时间段后面：tre giorni fa（三天前），un'ora fa, molto tempo fa, poco fa（刚才）。这一点中国学习者可以放心依靠母语的语序。问句是 Quanto tempo fa?（多久以前？）。fa 永远不放在前面：fa tre giorni 是错的，学过西班牙语 hace tres días 或法语 il y a trois jours 的人常犯这个错。",
+					"da 与现在时连用，表示某事从过去开始，现在还在继续：Abito a Roma da cinque anni（我在罗马住了五年了），Ti aspetto da mezz'ora（我等你半个小时了），Da quanto tempo studi l'italiano? 和一个时间点连用时，da 表示“从……以来”：dal 2019, da lunedì, da quando ero bambino。中文这里常用“了……了”（“我在罗马住了五年了”），这个“了”很容易让人想用过去时，但意大利语用的是现在时：abito qui da cinque anni。在否定句里两种时态都对：Non lo vedo da anni 和 Non l'ho visto da anni。",
+					"per 表示一段已经结束的或计划中的时长：Ho vissuto a Londra per tre anni, Vado in Spagna per due settimane。和过去时连用时常常省略：Ho dormito dieci ore。durante（在……期间）后面跟名词，不跟数字：durante la lezione, durante l'estate, durante il viaggio；“在三年期间”要说 per tre anni。表示将来，tra 或 fra + 时间表示“……以后”：Parto tra due giorni（我两天后出发）。注意中文“两天后”的“后”在后面，而意大利语的 tra 放在前面，和 fa 正好相反。",
+					"中文的“……了”既可以表示已经结束的时长，也可以表示还在继续的时长，这是最主要的陷阱。“我学意大利语已经三年了”（现在还在学）是 Studio l'italiano da tre anni，现在时 + da；ho studiato l'italiano da tre anni 是错的，而 studio l'italiano per tre anni 听起来像是一个将来的计划。记住 da 和冠词要合并：dal 2018, dalla settimana scorsa。"
+				],
+				"examples": [
+					{
+						"id": "a2-time-past-1",
+						"text": "Sono arrivato in Italia tre mesi fa.",
+						"translation": "我三个月前来到意大利。",
+						"focus": "fa",
+						"distractors": [
+							"da",
+							"per",
+							"durante"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-time-past-2",
+						"text": "Studio l'italiano da due anni.",
+						"translation": "我学意大利语已经两年了。",
+						"focus": "Studio",
+						"distractors": [
+							"Ho studiato",
+							"Sono studiato",
+							"Studiato"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-time-past-3",
+						"text": "Abito in questa casa dal 2018.",
+						"translation": "我从 2018 年起就住在这栋房子里。",
+						"focus": "dal",
+						"distractors": [
+							"dalla",
+							"fa",
+							"nel"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-time-past-4",
+						"text": "Ieri ho dormito per dieci ore.",
+						"translation": "昨天我睡了十个小时。",
+						"focus": "per",
+						"distractors": [
+							"da",
+							"durante",
+							"fa"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-time-past-5",
+						"text": "Durante la lezione il telefono di Marco ha squillato tre volte.",
+						"translation": "上课期间，Marco 的手机响了三次。",
+						"focus": "Durante",
+						"distractors": [
+							"Per",
+							"Da",
+							"Fa"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-time-past-6",
+						"text": "Da quanto tempo aspetti?",
+						"translation": "你等了多久了？",
+						"focus": "Da",
+						"distractors": [
+							"Fa",
+							"Durante",
+							"Dal"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-time-past-7",
+						"text": "Non vedo Giorgio da molto tempo.",
+						"translation": "我很久没见到 Giorgio 了。",
+						"focus": "da",
+						"distractors": [
+							"fa",
+							"durante",
+							"dal"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"fa",
+					"da",
+					"per",
+					"durante"
+				]
+			}
+		},
+		{
+			"row": 11,
+			"label": "比较级：più... di/che, come, quanto",
+			"lesson": {
+				"id": "a2-comparatives",
+				"level": "a2",
+				"title": "比较级：più... di / che, meno, (così) come, tanto quanto",
+				"summary": "più 和 meno 用来比较：Roma è più grande di Firenze。名词和代词前用 di；两个形容词、两个动词或两个带介词的短语之间用 che。表示“一样”用 (così)... come 或 (tanto)... quanto。",
+				"pattern": [
+					"più / meno + 形容词 + di + 名词或代词：Luca è più alto di me",
+					"形容词、动词或介词短语之间用 che：più bello che utile, meglio a Roma che a Milano",
+					"(così) ... come / (tanto) ... quanto：è alta come te, lavora quanto me"
+				],
+				"body": [
+					"più（更）和 meno（不如、更少）放在形容词、副词或名词前面，比较的对象跟在 di 后面：Milano è più grande di Bologna, Marco è meno simpatico di suo fratello, Ho più tempo di te。这和中文“A 比 B 大”的思路一样，只是语序不同：中文的“比 B”在形容词前面，意大利语的 di B 在形容词后面。di 要和冠词合并：più alto del padre, più cara della mia。di 后面用重读代词：di me, di te, di lui, di lei, di noi。在数字前，“多于”是 più di：più di cento persone, meno di dieci euro。",
+					"比较两个形容词、两个动词、两个副词或两个带介词的短语，而且说的是同一个主语时，用 che 代替 di：È più bello che utile（与其说实用，不如说好看），Mi piace più leggere che guardare la TV, Si mangia meglio a Bologna che a Milano。同一个动词后面比较两个名词时也用 che：Bevo più tè che caffè, Ho più amici che parenti。",
+					"表示“一样”用 (così)... come 或 (tanto)... quanto，così 和 tanto 通常省略：Anna è (così) alta come sua madre, Lavoro (tanto) quanto te。这相当于中文的“和……一样”。buono 和 bene 有特殊形式：migliore（更好的，形容词：un lavoro migliore）和 meglio（更好地，副词：parli meglio di me）；同样还有 peggiore 和 peggio。più buono 也是对的，主要用于食物和善良的人：questa torta è più buona。maggiore 和 minore 用于兄弟姐妹时表示“年长的”和“年幼的”：mio fratello maggiore。",
+					"中文的“比”在意大利语里可能是 di，也可能是 che，学习者常常滥用 che：più alto che me 是错的，要说 più alto di me。migliore 和 meglio 本身就是“更好”，不能再加 più：più migliore 和 più meglio 都不存在，就像不能说“更更好”一样。migliore 用于名词，meglio 用于动词：Il mio italiano è migliore，但 Parlo meglio。È meglio + 不定式表示“最好……”：È meglio partire presto。"
+				],
+				"examples": [
+					{
+						"id": "a2-comparatives-1",
+						"text": "Roma è più grande di Firenze.",
+						"translation": "罗马比佛罗伦萨大。",
+						"focus": "di",
+						"distractors": [
+							"che",
+							"come",
+							"del"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparatives-2",
+						"text": "Questo telefono costa meno di cento euro.",
+						"translation": "这部手机不到一百欧元。",
+						"focus": "meno di",
+						"distractors": [
+							"meno che",
+							"più che",
+							"meno come"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparatives-3",
+						"text": "A Bologna si mangia meglio che a Milano.",
+						"translation": "在博洛尼亚吃得比在米兰好。",
+						"focus": "che",
+						"distractors": [
+							"di",
+							"come",
+							"del"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparatives-4",
+						"text": "Mi piace più leggere che guardare la televisione.",
+						"translation": "比起看电视，我更喜欢看书。",
+						"focus": "che",
+						"distractors": [
+							"di",
+							"come",
+							"quanto"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparatives-5",
+						"text": "Carla è simpatica come sua sorella.",
+						"translation": "Carla 和她姐姐一样讨人喜欢。",
+						"focus": "come",
+						"distractors": [
+							"di",
+							"che",
+							"tanto"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparatives-6",
+						"text": "Il tuo italiano è migliore del mio.",
+						"translation": "你的意大利语比我的好。",
+						"focus": "migliore",
+						"distractors": [
+							"più migliore",
+							"più meglio",
+							"migliora"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparatives-7",
+						"text": "Lavoro tanto quanto te, ma guadagno di meno.",
+						"translation": "我和你干得一样多，可我挣得少。",
+						"focus": "quanto",
+						"distractors": [
+							"di",
+							"che",
+							"quanta"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"più",
+					"meno",
+					"come",
+					"quanto"
+				]
+			}
+		},
+		{
+			"row": 12,
+			"label": "最高级：il più, -issimo, migliore",
+			"lesson": {
+				"id": "a2-superlatives",
+				"level": "a2",
+				"title": "最高级：il più, -issimo, migliore, peggiore, ottimo",
+				"summary": "相对最高级就是比较级加上定冠词：il ristorante più caro della città, la più brava della classe。词尾 -issimo 表示“非常”：buonissimo, bellissima。buono 还有 il migliore 和 ottimo，cattivo 还有 il peggiore 和 pessimo。",
+				"pattern": [
+					"冠词 + 名词 + più / meno + 形容词 + di：il ristorante più caro della città",
+					"形容词去掉最后的元音 + -issimo, -issima, -issimi, -issime：bellissimo, carissime",
+					"buono → migliore, il migliore, ottimo；cattivo → peggiore, il peggiore, pessimo"
+				],
+				"body": [
+					"相对最高级（最……、最不……）就是比较级加上定冠词，相当于中文的“最”。冠词放在名词前，名词后面不再重复：il palazzo più alto di Milano，绝不说 il palazzo il più alto。最高级后面表示范围（“在……中”）用 di，需要时加冠词：la ragazza più simpatica della classe, la città più bella d'Italia。没有名词时，冠词放在 più 前面：È la più brava di tutti（她是所有人中最棒的）。",
+					"绝对最高级表示“非常”，用 -issimo 构成，和普通形容词一样要配合：buono → buonissimo, bello → bellissima, facile → facilissimi, caro → carissime。-co 和 -go 结尾的形容词按阳性复数变化：lungo (lunghi) → lunghissimo, ricco (ricchi) → ricchissimo，但 simpatico (simpatici) → simpaticissimo。它也可以用于副词：benissimo, malissimo, prestissimo, tantissimo。molto + 形容词意思一样：molto bello = bellissimo，相当于中文的“很、非常”。口语里意大利人也会重复形容词：un caffè caldo caldo（一杯热乎乎的咖啡），有点像中文的“热热的”。",
+					"有些形容词除了规则形式还有特殊形式。buono：migliore（更好的）、il migliore（最好的）、ottimo（极好的）。cattivo：peggiore, il peggiore, pessimo（极差的）。grande：maggiore, il maggiore, massimo；piccolo：minore, il minore, minimo。规则形式 buonissimo 和 cattivissimo 也同样正确。migliore 和 peggiore 常常放在名词前：il mio migliore amico, il peggior film dell'anno。副词则有 bene → meglio, benissimo 和 male → peggio, malissimo。",
+					"中文说“意大利最美的城市”或“在意大利最美的”，学习者可能想说 in Italia；意大利语通常用 di：la città più bella d'Italia。不要在名词后重复冠词：要说 la città più bella。ottimo, pessimo, migliore, peggiore 本身已经是最高级或比较级，所以 più ottimo, più migliore 和 molto bellissimo 都是错的，就像中文不说“很最好”一样。作副词用的“最”是 di più：Questa canzone mi piace di più（我最喜欢这首歌）。"
+				],
+				"examples": [
+					{
+						"id": "a2-superlatives-1",
+						"text": "È il ristorante più caro della città.",
+						"translation": "这是城里最贵的餐馆。",
+						"focus": "della",
+						"distractors": [
+							"di la",
+							"che la",
+							"in la"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlatives-2",
+						"text": "Questa pizza è buonissima!",
+						"translation": "这个比萨太好吃了！",
+						"focus": "buonissima",
+						"distractors": [
+							"buonissimo",
+							"molto buonissima",
+							"più buonissima"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlatives-3",
+						"text": "Sara è la più brava della classe.",
+						"translation": "Sara 是班上最优秀的。",
+						"focus": "la più brava",
+						"distractors": [
+							"la più bravissima",
+							"la brava più",
+							"la più migliore"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlatives-4",
+						"text": "Marco è il mio migliore amico.",
+						"translation": "Marco 是我最好的朋友。",
+						"focus": "migliore",
+						"distractors": [
+							"meglio",
+							"più migliore",
+							"bene"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlatives-5",
+						"text": "Questo è il palazzo più alto di Milano.",
+						"translation": "这是米兰最高的楼。",
+						"focus": "il palazzo più alto",
+						"distractors": [
+							"il palazzo il più alto",
+							"il più palazzo alto",
+							"il palazzo alto più"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlatives-6",
+						"text": "Il tempo era pessimo e siamo rimasti in albergo.",
+						"translation": "天气糟透了，我们就待在旅馆里了。",
+						"focus": "pessimo",
+						"distractors": [
+							"più pessimo",
+							"pessimissimo",
+							"molto pessimo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlatives-7",
+						"text": "Oggi sto benissimo, grazie.",
+						"translation": "我今天感觉非常好，谢谢。",
+						"focus": "benissimo",
+						"distractors": [
+							"buonissimo",
+							"molto benissimo",
+							"bellissimo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"migliore",
+					"peggiore",
+					"ottimo",
+					"pessimo"
+				]
+			}
+		},
+		{
+			"row": 13,
+			"label": "物主代词：il mio, la tua, i suoi",
+			"lesson": {
+				"id": "a2-possessive-pronouns",
+				"level": "a2",
+				"title": "物主代词：il mio, la tua, i suoi",
+				"summary": "物主词加冠词可以单独使用，代替前面提到过的名词：La mia macchina è rossa, e la tua? 它与所属的东西配合，而不是与物主配合：la sua 既是“他的”也是“她的”。在 essere 后面常常省略冠词：È mio。",
+				"pattern": [
+					"il mio, la mia, i miei, le mie; il tuo...; il suo, la sua, i suoi, le sue; il nostro...; il loro",
+					"La mia casa è piccola, la tua è grande. — Di chi è? È mio.",
+					"i miei（我父母）, un mio amico（我的一个朋友）"
+				],
+				"body": [
+					"物主代词和物主形容词形式相同，只是后面不带名词：Il mio telefono è scarico, mi presti il tuo?（我手机没电了，能借我用一下你的吗？）。它们带冠词，并与所属的东西配合：Marco ha perso la sua penna, gli presto la mia。loro 永远不变：il loro, la loro, i loro, le loro。表示尊称“您的”时，可以把 Suo 的首字母大写：Questa è la Sua, signora?",
+					"在 essere 后面，单纯说明某物属于谁时，通常省略冠词：Di chi è questa borsa? È mia。这和中文“这是我的”很像。带冠词时，物主代词表示从几个中挑出一个：Qual è la tua? La mia è quella rossa（哪个是你的？我的是那个红的）。冠词照常与介词合并：Ho parlato con mio padre, e tu con il tuo? Il tuo è più vecchio del mio。",
+					"有几个固定用法非常常见。i miei, i tuoi, i suoi 表示我的、你的、他的或她的父母或家人：Vivo ancora con i miei（我还和父母住在一起），相当于中文口语里的“我爸妈”。“我的一个朋友”是 un mio amico，物主词放在不定冠词和名词之间；un amico mio 也对。举杯祝酒时说 Alla tua! 或 Alla nostra!，意思是“为你干杯！”“为我们干杯！”。",
+					"中文书面语里“他的”和“她的”按物主的性别区分，所以学习者容易对男人的东西说 il suo，对女人的东西说 la sua。在意大利语里决定词形的是名词：il suo libro 是他的或她的书，la sua casa 是他的或她的房子。中文“你的”可以单独用，不需要任何冠词，但意大利语的物主代词需要冠词（posso usare la tua?），只有在 essere 后面例外。还有，“我的一个朋友”绝不能说成 un amico di me。"
+				],
+				"examples": [
+					{
+						"id": "a2-possessive-pronouns-1",
+						"text": "La mia macchina è dal meccanico: posso usare la tua?",
+						"translation": "我的车在修车厂：我能用你的吗？",
+						"focus": "la tua",
+						"distractors": [
+							"tua",
+							"la tuo",
+							"il tuo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-possessive-pronouns-2",
+						"text": "Di chi è questo ombrello? È mio.",
+						"translation": "这把伞是谁的？是我的。",
+						"focus": "mio",
+						"distractors": [
+							"mia",
+							"il mia",
+							"me"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-possessive-pronouns-3",
+						"text": "Luca ha dimenticato il libro, ma Giulia gli presta il suo.",
+						"translation": "Luca 忘了带书，不过 Giulia 把她的借给他。",
+						"focus": "il suo",
+						"distractors": [
+							"la sua",
+							"il lui",
+							"il suoi"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-possessive-pronouns-4",
+						"text": "Le nostre camere sono al primo piano; le vostre sono al secondo.",
+						"translation": "我们的房间在二楼，你们的在三楼。",
+						"focus": "le vostre",
+						"distractors": [
+							"le vostri",
+							"i vostri",
+							"vostre"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-possessive-pronouns-5",
+						"text": "Abito ancora con i miei, ma cerco un appartamento.",
+						"translation": "我还和父母住在一起，不过我在找公寓。",
+						"focus": "i miei",
+						"distractors": [
+							"le mie",
+							"il mio",
+							"mie"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-possessive-pronouns-6",
+						"text": "Stasera viene a cena un mio collega.",
+						"translation": "今晚我的一个同事来吃饭。",
+						"focus": "un mio collega",
+						"distractors": [
+							"un collega di me",
+							"uno mio collega",
+							"un mio di collega"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-possessive-pronouns-7",
+						"text": "I miei figli vanno a scuola a piedi, e i loro?",
+						"translation": "我的孩子们走路去上学，他们的呢？",
+						"focus": "i loro",
+						"distractors": [
+							"i lori",
+							"il loro",
+							"le loro"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 14,
+			"label": "不定词：qualche, qualcuno, ogni, nessuno",
+			"lesson": {
+				"id": "a2-indefinites",
+				"level": "a2",
+				"title": "不定词：qualche, qualcuno, qualcosa, ogni, ognuno, nessuno, alcuni",
+				"summary": "qualche 和 ogni 后面跟单数名词，即使意思是复数：qualche giorno, ogni giorno。alcuni 和 alcune 跟复数名词。qualcuno, qualcosa, ognuno 单独使用；nessuno 可以单独用，也可以放在名词前，放在动词后时要加 non：non c'è nessuno。",
+				"pattern": [
+					"qualche / ogni + 单数名词：qualche amico, ogni settimana；alcuni / alcune + 复数：alcuni amici",
+					"qualcuno, qualcosa, ognuno, nessuno, niente：c'è qualcuno? ognuno paga il suo",
+					"non + 动词 + nessuno / niente；nessuno / niente + 动词，不加 non：nessuno è venuto"
+				],
+				"body": [
+					"qualche 意思是“一些、几个”，后面永远跟单数名词，本身也不变：qualche giorno fa（几天前），Ho qualche domanda（我有几个问题）。alcuni 和 alcune 意思相同，但跟复数名词：alcuni giorni, alcune domande。alcuni 也可以单独用：Alcuni sono rimasti（有些人留下了）。ogni 意思是“每、每个”，也跟单数名词：ogni giorno, ogni settimana，和数字连用：ogni tre ore（每三个小时）。这和中文“每天、每个星期”一样自然。tutti i giorni 和 ogni giorno 意思相同。",
+					"qualcuno 意思是“某人”，在疑问句里是“有人、谁”；qualcosa 意思是“某物、什么东西”：C'è qualcuno?（有人吗？），Vuoi qualcosa da bere? 形容词前加 di：qualcosa di buono（好东西、好吃的），不定式前加 da：qualcosa da mangiare（吃的东西）。ognuno 意思是“每个人、人人”，动词用单数：Ognuno ha i suoi problemi（每个人都有自己的问题）。",
+					"nessuno 意思是“没有人、没有任何”，niente 或 nulla 意思是“什么也没有”。放在动词后面时，意大利语保留 non：Non c'è nessuno, Non ho visto niente, Non ho nessun problema。放在动词前面时不加 non：Nessuno mi ha chiamato, Niente è impossibile。作形容词时，nessuno 的词尾像不定冠词 un 一样变化，而且只有单数：nessun problema, nessuno studente, nessuna idea。",
+					"因为“一些”后面的名词在中文里没有复数变化，学习者有时会受意思影响而写成 qualche giorni，这是错的：要说 qualche giorno 或 alcuni giorni。ogni giorni 也同样是错的。中文说“我谁也没看见”“我没看见任何人”，只有一个否定词，所以学习者常说 ho visto nessuno；意大利语必须说 non ho visto nessuno，两个否定词一起用。"
+				],
+				"examples": [
+					{
+						"id": "a2-indefinites-1",
+						"text": "Sono stata a Parigi qualche anno fa.",
+						"translation": "几年前我去过巴黎。",
+						"focus": "qualche anno",
+						"distractors": [
+							"qualche anni",
+							"qualchi anni",
+							"alcuni anno"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinites-2",
+						"text": "Prendo l'autobus ogni mattina alle sette.",
+						"translation": "我每天早上七点坐公交车。",
+						"focus": "ogni",
+						"distractors": [
+							"ognuno",
+							"tutti",
+							"ogne"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinites-3",
+						"text": "C'è qualcuno in casa?",
+						"translation": "家里有人吗？",
+						"focus": "qualcuno",
+						"distractors": [
+							"qualche",
+							"qualcuni",
+							"ognuno"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinites-4",
+						"text": "Non ho visto nessuno alla festa.",
+						"translation": "我在聚会上谁也没看见。",
+						"focus": "Non ho visto nessuno",
+						"distractors": [
+							"Ho visto nessuno",
+							"Non ho visto nessun",
+							"Nessuno non ho visto"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinites-5",
+						"text": "Hai qualcosa da mangiare?",
+						"translation": "你有什么吃的吗？",
+						"focus": "qualcosa",
+						"distractors": [
+							"qualche",
+							"qualcose",
+							"ogni"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinites-6",
+						"text": "Alcuni studenti sono arrivati in ritardo.",
+						"translation": "有些学生迟到了。",
+						"focus": "Alcuni",
+						"distractors": [
+							"Qualche",
+							"Alcune",
+							"Ogni"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinites-7",
+						"text": "Ognuno paga il suo caffè.",
+						"translation": "每个人付自己的咖啡钱。",
+						"focus": "Ognuno",
+						"distractors": [
+							"Ogni",
+							"Tutti",
+							"Qualche"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"qualche",
+					"qualcuno",
+					"qualcosa",
+					"ogni",
+					"ognuno",
+					"nessuno",
+					"alcuni"
+				]
+			}
+		},
+		{
+			"row": 15,
+			"label": "更多类似 piacere 的动词；mi è piaciuto",
+			"lesson": {
+				"id": "a2-piacere-type",
+				"level": "a2",
+				"title": "更多类似 piacere 的动词：mancare, servire, sembrare, bastare；mi è piaciuto",
+				"summary": "mancare, servire, sembrare, bastare, interessare 的用法和 piacere 一样：事物是主语，人是间接宾语。Mi manchi（我想你），Mi serve una penna（我需要一支笔）。过去时用 essere，并与事物配合：mi è piaciuta la festa。",
+				"pattern": [
+					"mi / ti / gli / le / ci / vi + piace, manca, serve, basta + 单数；piacciono, mancano, servono + 复数",
+					"a + 名词或重读代词：a Marco piace, a me serve, anche a te?",
+					"过去时用 essere，与事物配合：mi è piaciuto il film, mi sono piaciute le foto"
+				],
+				"body": [
+					"用 piacere 时，喜欢的东西是主语，人是间接宾语：Mi piace il gelato, Mi piacciono le olive。好几个常用动词也是这样：mancare（缺少、想念）、servire（需要）、sembrare（看起来、觉得）、bastare（足够）、interessare（使感兴趣）、dispiacere（抱歉、介意）和 restare（剩下）。Mi manca la mia famiglia（我想念我的家人；字面意思是“我的家人对我来说缺了”）。Mi manchi（我想你）。Ci servono due uova（我们需要两个鸡蛋）。Ti sembra giusto?（你觉得这公平吗？）。Basta un'ora（一个小时就够了），这一句和中文“一个小时就够了”一样，以事物为主语。",
+					"因为事物是主语，动词要和它配合：一样东西或一个不定式用单数（mi serve una penna, mi piace viaggiare），几样东西用复数（mi servono due penne）。用名词时加 a：A Paolo piace il calcio = Gli piace il calcio。两个都说，A Paolo gli piace，在口语里很常见，但书面语避免使用。表示对比时用重读代词：A me piace, e a te? Anche a me（我也是）。Neanche a me（我也不）。",
+					"这些动词的过去时用 essere，过去分词与主语，也就是与事物配合：Ti è piaciuto il film? Mi è piaciuta la cena. Ci sono piaciuti i musei. Mi è mancata molto mia madre。如果主语是不定式，过去分词用阳性单数：Mi è piaciuto viaggiare con te。Mi dispiace 是日常说“对不起、很遗憾”的说法。",
+					"中文“我想你”“我需要一支笔”“我觉得太难”都以人为主语，到了意大利语要反过来：被想念的人是主语，所以说 mi manchi，绝不能说 io manco te，那样没有意义。“我需要一支笔”是 mi serve una penna（或 ho bisogno di una penna）。注意复数：mi piace le olive 和 ci serve tre uova 是常见的口误，连意大利人也会说，但标准形式是 mi piacciono le olive 和 ci servono tre uova。过去时里，mi ha piaciuto 对谁来说都是错的：要说 mi è piaciuto。"
+				],
+				"examples": [
+					{
+						"id": "a2-piacere-type-1",
+						"text": "Mi manchi tanto, quando torni?",
+						"translation": "我好想你，你什么时候回来？",
+						"focus": "manchi",
+						"distractors": [
+							"manco",
+							"mancare",
+							"mancato"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-piacere-type-2",
+						"text": "Per la torta ci servono tre uova.",
+						"translation": "做这个蛋糕我们需要三个鸡蛋。",
+						"focus": "servono",
+						"distractors": [
+							"serve",
+							"serviamo",
+							"servite"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-piacere-type-3",
+						"text": "Ti è piaciuta la festa di ieri?",
+						"translation": "你喜欢昨天的聚会吗？",
+						"focus": "è piaciuta",
+						"distractors": [
+							"ha piaciuto",
+							"è piaciuto",
+							"hai piaciuto"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-piacere-type-4",
+						"text": "Questo esercizio mi sembra troppo difficile.",
+						"translation": "我觉得这个练习太难了。",
+						"focus": "sembra",
+						"distractors": [
+							"sembro",
+							"sembrano",
+							"sembri"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-piacere-type-5",
+						"text": "A Marco piacciono molto i film gialli.",
+						"translation": "Marco 非常喜欢看侦探片。",
+						"focus": "piacciono",
+						"distractors": [
+							"piace",
+							"piacio",
+							"piacono"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-piacere-type-6",
+						"text": "Bastano dieci minuti per arrivare in centro.",
+						"translation": "到市中心只要十分钟就够了。",
+						"focus": "Bastano",
+						"distractors": [
+							"Basta",
+							"Bastiamo",
+							"Bastate"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-piacere-type-7",
+						"text": "Ci sono piaciuti molto i musei di Firenze.",
+						"translation": "我们非常喜欢佛罗伦萨的博物馆。",
+						"focus": "sono piaciuti",
+						"distractors": [
+							"è piaciuto",
+							"abbiamo piaciuto",
+							"sono piaciute"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"piacere",
+					"mancare",
+					"servire",
+					"sembrare",
+					"bastare"
+				]
+			}
+		}
+	]
+}
