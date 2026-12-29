@@ -651,6 +651,7 @@
 	"settings.placement.know": "I know it",
 	"settings.placement.noneKnown": "You are at the start: no level passed.",
 	"settings.placement.nothing": "Nothing",
+	"settings.placement.nothingMarked": "Nothing is marked as known: you start from the beginning.",
 	"settings.placement.progress": "Question {n}",
 	"settings.placement.promptChar": "Do you know this character?",
 	"settings.placement.promptWord": "Do you know this word?",
