@@ -106,7 +106,7 @@ its own (`make help` lists them). `make quick` is the one target CI does not run
 | `make e2e` | The web build, then `npm run e2e` with `QINQIN_E2E_REUSE_BUILD=1` (below; Chromium must be installed) |
 | `make build` | The web build and the browser add-on (`node scripts/build-extension.mjs --out dist/addon`) |
 
-CI's `e2e` jobs call `make e2e E2E_ARGS="--shard=<n>/4 --grep-invert=axe.spec.ts"` (one shard each) and
+CI's `e2e` jobs call `make e2e E2E_ARGS="--shard=<n>/6 --grep-invert=axe.spec.ts"` (one shard each) and
 `make e2e E2E_ARGS=axe.spec.ts`; `E2E_ARGS` passes anything to Playwright, so
 `make e2e E2E_ARGS=study` runs one spec file. The `test` job calls `make lint-web` and the `go` job `make lint-go`; the
 nightly `race` workflow calls `make test-race` (with `QINQIN_REQUIRE_TESSERACT=1`); their other steps run directly, since they split the commands
@@ -394,14 +394,15 @@ switches.
 
 1. **test**: source and script checks (`check-sources.mjs`, `node --test scripts/*.test.mjs`), the seed archive check (`scripts/check-archives.sh`), `make lint-web` (type checks, ESLint, the Prettier check), the web tests with coverage (`vitest run --coverage`: a table by area in the job summary, no threshold, `scripts/coverage-summary.mjs`, #416), the Android first-run screen tests, the font pack script test, the web build, the browser add-on build, and the embed smoke test (`scripts/smoke-embed.sh`: the real binary with the real SPA, asserted through HTTP).
 2. **go** (beside `test`): `make lint-go` (`go mod verify`, `go vet`, `gofmt`, golangci-lint) and `go test -coverprofile ./...` with Tesseract installed and `QINQIN_REQUIRE_TESSERACT=1` (coverage by package in the job summary, no threshold, #416), the schema page check (`go run ./tools/schemadoc --check`) and the generated API types check (`go run ./tools/apitypes --check`, #458).
-3. **e2e (1/4, 2/4, 3/4, 4/4, axe)** (beside `test`, five runners): each sets up with `.github/actions/web-browser-setup` (Node, Go, `npm ci`, Chromium cached per Playwright version; its system libraries and Tesseract are installed every run from `.deb` files cached per runner image, #416, #844),
+3. **e2e (1/6 … 6/6, axe)** (beside `test`, seven runners): each sets up with `.github/actions/web-browser-setup` (Node, Go, `npm ci`, Chromium cached per Playwright version; its system libraries and Tesseract are installed every run from `.deb` files cached per runner image, #416, #844),
    builds the web app and runs its part of the browser end-to-end suite (`npm run build`, then `npm run e2e`; above):
-   the four shards run Playwright's `--shard=<n>/4` of every spec but `axe.spec.ts`
-   (`make e2e E2E_ARGS="--shard=<n>/4 --grep-invert=axe.spec.ts"`), the screenshot baselines included, and **e2e (axe)**
+   the six shards run Playwright's `--shard=<n>/6` of every spec but `axe.spec.ts`
+   (`make e2e E2E_ARGS="--shard=<n>/6 --grep-invert=axe.spec.ts"`), the screenshot baselines included, and **e2e (axe)**
    runs `axe.spec.ts` alone (`make e2e E2E_ARGS=axe.spec.ts`). `--shard` splits by test count into consecutive runs,
    and the axe spec's eleven tests (12.5 minutes, three of them about 3 minutes each) made whichever shard held them
    twice as long as the others (#477). Four shards, not three, since #819: the second of three took 20 to 22 of its
-   30 minutes, and a slow setup ran it out of time. On a failure the traces, screenshots (and the
+   30 minutes, and a slow setup ran it out of time. Six since the French, Italian, Portuguese and Russian interface
+   added four phone-width projects, which ran the second of four out of its 30 minutes. On a failure the traces, screenshots (and the
    baselines' expected, actual and diff images), videos, the HTML report and the server logs are uploaded as the
    `e2e-failure-<n>` (or `e2e-failure-axe`) artifact, kept 7 days. The **e2e** check, the one develop's ruleset
    requires, gathers the five: it passes only when all of them passed, or when **changes** skipped them on a documentation-only pull request.
