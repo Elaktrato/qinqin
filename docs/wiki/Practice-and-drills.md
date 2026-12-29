@@ -1,17 +1,28 @@
 # Practice and drills
 
 **Practice** (`/practice`) is the home of the drills: short exercises that train one thing at a time, apart from your
-flashcards. The drills of v0.9.0 are the conjugation trainer (Japanese verbs and adjectives, below), measure words
-and counters, tone pairs (Mandarin) and look-alike characters. Practice shows in the navigation once a drill applies
-to your workspace's language (today: Chinese, with tone pairs, hear the tones, measure words and look-alike characters,
-Japanese, with conjugation, counters, counter readings, hear the pitch and look-alike characters, German, with
-[der, die or das](#der-die-or-das-german), [cases, plurals, adjective endings, separable verbs and word order](#german-grammar-drills), [conjugation](#conjugation-in-german-spanish-portuguese-russian-lithuanian-italian-and-french) and translation, Russian, with
-[noun gender, aspect pairs and case endings](#russian-grammar-drills), conjugation and translation, Portuguese, with [noun gender, plurals and verb forms](#portuguese-grammar-drills), conjugation and translation, Spanish, with
-[noun gender, plurals and verb forms](#spanish-grammar-drills), conjugation and translation, Italian, with [noun gender, plurals and verb forms](#italian-grammar-drills), conjugation and translation, French, with [noun gender, plurals and verb forms](#french-grammar-drills), conjugation and translation, Lithuanian with conjugation and translation, Malay, with [verb prefixes and counting words](#malay-grammar-drills) and translation, Korean, with [particles, polite forms and numbers](#korean-drills), [conjugation](#conjugation-in-korean) and translation, and Chinese, Japanese, German, Spanish, Korean, Russian, Portuguese, Lithuanian and Malay
-with [sentence dictation](#sentence-dictation), and Korean, German, Russian, Spanish, Portuguese and Japanese with
-[sound pairs](#sound-pairs), and Chinese, Japanese, German, Spanish, Portuguese, Russian, Korean, English,
-Lithuanian and Malay with [similar words](#similar-words), and Chinese, Japanese and German with
-[words that go together](#words-that-go-together)); until then `/practice` says "No drills for this language yet".
+flashcards, and of the [practice exams](#practice-exams-japanese-chinese-german-and-korean). Practice shows in the
+navigation once a drill applies to your workspace's language; until then `/practice` says "No drills for this language
+yet". Today:
+
+| Language | Drills of its own | Shared drills |
+|---|---|---|
+| Chinese | [tone pairs](#tone-pairs-chinese), [hear the tones](#hear-the-tones-chinese-and-hear-the-pitch-japanese), [measure words](#measure-words-chinese), [look-alike characters](#look-alike-characters-chinese-and-japanese) | translation, dictation, similar words, words that go together; [practice exams](#practice-exams-japanese-chinese-german-and-korean) (HSK 1–6) |
+| Japanese | [conjugation](#the-conjugation-drill), [counters and counter readings](#counters-and-counter-readings-japanese), hear the pitch, look-alike characters | translation, dictation, sound pairs, similar words, words that go together; practice exams (JLPT N5–N1) |
+| German | [der, die or das](#der-die-or-das-german), [cases, plurals, adjective endings, separable verbs, word order](#german-grammar-drills), [conjugation](#conjugation-in-german-spanish-portuguese-russian-lithuanian-italian-and-french) | translation, dictation, sound pairs, similar words, words that go together; practice exams (A1–B2) |
+| Russian | [noun gender, aspect pairs, case endings](#russian-grammar-drills), conjugation | translation, dictation, sound pairs, similar words |
+| European Portuguese | [noun gender, plurals, verb forms](#portuguese-grammar-drills), conjugation | translation, dictation, sound pairs, similar words |
+| Spanish | [noun gender, plurals, verb forms](#spanish-grammar-drills), conjugation | translation, dictation, sound pairs, similar words |
+| Korean | [particles, polite forms, Korean numbers](#korean-drills), [conjugation](#conjugation-in-korean) | translation, dictation, sound pairs, similar words; practice exams (TOPIK I and II) |
+| Lithuanian | conjugation | translation, dictation, similar words |
+| Malay | [verb prefixes, counting words](#malay-grammar-drills) | translation, dictation, similar words |
+| Italian | [noun gender, plurals, verb forms](#italian-grammar-drills), conjugation | translation, dictation |
+| French | [noun gender, plurals, verb forms](#french-grammar-drills), conjugation | translation, dictation |
+| English | none yet | dictation, similar words |
+
+[Translation](#translation) needs an AI key; every other drill works without one. [Sentence dictation](#sentence-dictation),
+[sound pairs](#sound-pairs), [similar words](#similar-words) and [words that go together](#words-that-go-together) are
+described below.
 
 ## How it works
 
@@ -240,7 +251,7 @@ are there from the start. A traditional-Chinese workspace (zh-Hant) gets the tra
 The sets (53 Chinese, 56 Japanese) are written for qinqin (CC BY-SA 4.0) and were reviewed by agents acting as Chinese and
 Japanese teachers, not yet by a person.
 
-## Translation (Chinese, Japanese, German, Russian and Portuguese)
+## Translation
 
 **Translation** (#307) asks you to translate a sentence into the language you study and has your own AI check it
 (Settings → AI; the [journal's](Journal-and-AI) explanation language and guidance apply). Without an AI key the drill is

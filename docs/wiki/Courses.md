@@ -15,6 +15,7 @@ each. A server without a course for your language says so.
   section exams and no placement. Every unit is open from the start, so you can go straight to the one you need
   (the pharmacy unit of a travel course before a trip); inside a unit the lessons still come in order. Each says on
   its card what it is for and when to start it.
+- **Phrasebook** last, when the language has one installed (see [The phrasebook](#the-phrasebook)).
 
 A card shows the course's picture, its title, its one line and where you are (how many units are done, or **Start**).
 Until a course has a picture, its card shows a word for it in large type (敬語, or the language's own name) on a soft
@@ -24,7 +25,31 @@ this device, so **Continue course** on Home follows the course you opened last; 
 course, never a specialised one. Each course keeps its own progress, and
 a word you already have a card for gets no second one.
 
-- **Phrasebook** last, when the language has one installed (see [The phrasebook](#the-phrasebook)).
+
+## The specialised courses
+
+The server installs these beside the base courses (`<language>-<name>` packs, CC BY-SA 4.0), each written for qinqin
+and reviewed by agents acting as native teachers, not yet by a person:
+
+- **Travel** (`zh-travel`, `ja-travel`, `de-travel`, `ru-travel`, `pt-travel`, `es-travel`, `ko-travel`, `lt-travel`,
+  `ms-travel`): 12 units from the airport and tickets to the café, shopping, small talk, the pharmacy, lost things and
+  complaints, each with local tips, the words of the scene, sentences to build and a short dialogue.
+- **Culture** (A2–B1; the same nine languages): greetings and names, politeness, visiting a home, the table, family,
+  school and work, gestures and superstitions, free time, the year, regions and dialects, things everyone knows and
+  life today, each with notes, the words of the topic, sentences to build and a short reading text.
+- **Business and work** (A2–B1): **Business Chinese** (`zh-business`: meetings, WeChat and email, figures,
+  negotiating, business dinners, trade fairs, the job interview), **German for work and daily life** (`de-work`:
+  applying, the work contract, emails, being ill, the Bürgeramt, renting, money and family paperwork) and **Portuguese
+  forms of address and paperwork** (`pt-paperwork`: tu, você and o senhor, letters, the NIF, the SNS, residence
+  papers, renting, the bank and bills).
+- **Japanese:** **Keigo and business Japanese** (`ja-keigo`, with internal email and chat, 報連相 and seating order),
+  **Role language in Japanese fiction** (`ja-yakuwarigo`, 役割語, N4–N3: how professors, young ladies, samurai and
+  tough guys talk in manga, anime and games, beside what a real person says) and **Number wordplay** (`ja-goroawase`,
+  語呂合わせ: 4649 よろしく, phone numbers, pager codes and the mnemonics for history dates).
+
+They are explained in English; the Spanish, Korean, Portuguese and Russian ones also in German, the German ones also in
+Croatian. A specialised course can name the exact dictionary entry of a word and the meaning its lessons show
+(Korean 약 is medicine, not anger; Portuguese *talão* is a receipt, not a heel).
 
 ## The phrasebook
 
@@ -45,7 +70,7 @@ play with the read-aloud voices (the natural voice where the server offers it fo
 audio of its phrases on the device, so they play in that voice offline too; **Remove audio** deletes it again. The
 audio stays on the device when you sign out.
 
-There is one phrasebook per study language (`<language>-phrasebook`, CC BY-SA 4.0), written for this project from the
+There is one phrasebook for each of Chinese, Japanese, German, Russian, Portuguese, Spanish, Korean, Lithuanian and Malay (`<language>-phrasebook`, CC BY-SA 4.0), written for this project from the
 travel courses' phrases and reviewed by agents acting as native-speaker teachers. Its format is in
 [Data pack format](Data-pack-format) and `docs/contracts/phrasebooks/`.
 
