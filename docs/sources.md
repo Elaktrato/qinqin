@@ -3190,16 +3190,16 @@ pack (Settings → Data), whose review shows the measured contrast.
 
 ## Graded readers (Reader, #231)
 
-`server/internal/library/sources/graded/texts/zh.json`, `ja.json`, `de.json`, `ru.json`, `pt.json`, `ms.json`, `es.json`, `lt.json` and `ko.json` (embedded in the
+`server/internal/library/sources/graded/texts/zh.json`, `ja.json`, `de.json`, `ru.json`, `pt.json`, `ms.json`, `es.json`, `lt.json`, `fr.json`, `it.json`, `en.json` and `ko.json` (embedded in the
 server) are the Reader's graded readers: 20 Chinese texts (≈ HSK 1–4), 15 Japanese texts (≈ N5–N3) and 15 each in
-German, Russian, European Portuguese, Malay, Spanish and Lithuanian (A1–B1 of `de-levels`, `ru-levels`, `pt-levels`, `ms-levels`, `es-levels`,
-`lt-levels`) and 10 Korean texts (Beginner and Intermediate of `ko-levels`), five a level, stories, dialogues and
-informational texts, and longer stories in chapters (three each in Chinese, Japanese, German, Russian, European Portuguese, Spanish, Lithuanian and Malay and two in Korean, each chapter checked on its own), each with its proper names and the glossed words above its level (a reading and a short English
+German, Russian, European Portuguese, Malay, Spanish, Lithuanian, French, Italian and English (A1–B1 of `de-levels`, `ru-levels`, `pt-levels`, `ms-levels`, `es-levels`,
+`lt-levels`, `fr-levels`, `it-levels`, `en-levels`) and 10 Korean texts (Beginner and Intermediate of `ko-levels`), five a level, stories, dialogues and
+informational texts, and longer stories in chapters (three each in Chinese, Japanese, German, Russian, European Portuguese, Spanish, Lithuanian, Malay, French, Italian and English and two in Korean, each chapter checked on its own), each with its proper names and the glossed words above its level (a reading and a short English
 meaning). The **project wrote them** (CC BY-SA 4.0, credit "qinqin contributors, CC BY-SA 4.0"; `NOTICE`); no third-party
 text was copied. They are checked against the word level lists (`hsk-words`, `jlpt-words`, `de-levels`, `ru-levels`,
-`pt-levels`, `ms-levels`, `es-levels`, `lt-levels`, `ko-levels`) with the shipped dictionaries (CC-CEDICT, JMdict, English Wiktionary's German, OpenRussian with ru-forms,
+`pt-levels`, `ms-levels`, `es-levels`, `lt-levels`, `fr-levels`, `it-levels`, `en-levels`, `ko-levels`) with the shipped dictionaries (CC-CEDICT, JMdict, English Wiktionary's German, OpenRussian with ru-forms,
 pt-words with pt-forms, English Wiktionary's Malay and ms-en-ai with ms-forms, es-words with es-forms,
-lt-words and lt-words-ai with lt-forms and lt-forms-ai, ko-words with the ko-lemma rules), which are not part of the files. They were **reviewed by agents acting as teachers,
+lt-words and lt-words-ai with lt-forms and lt-forms-ai, fr-words with fr-forms, it-words with it-forms, en-words with en-forms, ko-words with the ko-lemma rules), which are not part of the files. They were **reviewed by agents acting as teachers,
 not yet by a person** (two teachers and an adjudicator per language, a third teacher for the German, Russian,
 Portuguese, Malay, Spanish, Lithuanian and Korean texts after the fixes; notes: `texts/REVIEW.md`); `humanReviewed` stays
 `false`. A text added to a library keeps the credit as the book's attribution and licence note; the Sources page credits

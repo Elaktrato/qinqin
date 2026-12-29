@@ -297,6 +297,53 @@ Findings for others: `lt-forms` lacks many prefixed and reflexive forms (išsinu
 `ms-levels` splits hyphenated reduplications into two words; Korean name + particle
 and -다고/-라고 quotes still split badly.
 
+## French, Italian and English (2026-12-29)
+
+`fr.json` (the French of France), `it.json` (standard Italian) and `en.json` (British English, the owner's choice for
+English), ≈ A1–B1 of `fr-levels`, `it-levels` and `en-levels`: fifteen short texts each (five a level) and three stories
+in five chapters, with three questions per text or chapter, as the other word languages have. Short texts: a bakery or
+café, a cat or a dog, the weather, a market, a chemist's or pharmacy, a flat to rent, a neighbour, a delayed train, the
+doctor, and customs of the country (French: la galette des rois, le quatorze juillet, la Fête de la musique, un
+vide-grenier; Italian: l'aperitivo, il pranzo della domenica, Ferragosto, la Befana, la riunione di condominio; English:
+fish and chips, a pub quiz, the Tube, the British queue, a village fête, Burns Night). Stories: a trip (Brittany and the
+Mont-Saint-Michel; Sicily; Cornwall, ≈ A2), a festival (la Fête des Lumières in Lyon; il Palio di Siena; a show at the
+Edinburgh Festival Fringe, ≈ B1) and a move for a new job (Lille to Bordeaux; Naples to Milan; Zagreb to Manchester,
+≈ B1).
+
+Made as the others: drafted against the level check, then **two independent teachers per language** in round 1 (French:
+an Alliance française teacher from Lyon and a Paris university FLE lecturer; Italian: a language-school teacher from
+Bologna and a Florence university lecturer of Italiano L2; English: a Manchester EFL teacher and an Edinburgh teacher
+trainer), and a **fresh teacher alone in each of rounds 2–4** (Bordeaux, Strasbourg, Nantes; Rome, Turin, Padua;
+Bristol, York, Brighton), the builder deciding every finding (`/mnt/project-files/graded-readers/fr-it-en/r*/`). Musts
+per round: French 13, 1, 2, 0; Italian 26, 0, 1, 0; English 23, 1, 1, 0.
+
+What the review changed (the main points): French: the purse is forgotten at the last stall; no subjunctive at A2; the
+cider served in bowls; 1789 ended absolute royal power; the Fourvière statue on the chapel's bell tower; a marinière;
+narrow no-break spaces before ? ! ; and inside « », a no-break space before :; est-ce que questions at A2 and inversion
+at B1; monsieur and madame lower case. Italian: bussa alla porta; ho una prenotazione; single days without the article
+(lunedì); ci si arriva; no orange salad in August; the spritz with prosecco; Antonio has his own room in a shared flat;
+the Palio's trial races run until the morning of the race; subjunctives after pensa che. English: the hotel near London
+Bridge (the Bank branch runs to Morden); the sunset watched from Sennen, not Penzance; the haggis with liver and oatmeal;
+mulled wine; Dad's late mother's recipe book; Jonas and Heike come back from Germany for the Fringe's last night; no
+fireworks claim; prices of 2026; distractors no longer guessable by length.
+
+Left as written: changes that would put a part over its level (French tradition, crème aux amandes and fruits confits in
+the galette; Italian liquore, caponata; English bagpipes, recite, swede, so "the pipes" and neeps are glossed); years
+stay in words (the format allows no digits).
+
+English questions: the format needs a meaning for each question and option; in `en.json` it is the text itself, and the
+Reader offers no "Show in English" for an English text.
+
+Findings for others: the level check now reads elided words (`words_test.go`: `elidedPieces`, `elidedForms`, French
+contractions the dictionary keeps whole such as n'est, s'il, qu'elle); `fr-forms` has no rows for sa, ses, mes, ta, tes,
+vos, tous, toutes; set phrases of the level lists (s'il vous plaît, au revoir, parce que, per favore, fine settimana)
+are read word by word; compound numbers (vingt-cinq, venticinque, twenty-two) have no level; English haven't, wasn't,
+didn't, they're and I'd split into pieces with no entry (en-words has no n't, 're or 'd), so the texts avoid them and the
+Reader looks them up badly; in Italian only the typewriter apostrophe matches (l', c'è); wrong lemmas: French cartons →
+carter, retraités → retraiter, chorales → choral; Italian gradi → gradare, fritta → frittare, benedice → benedicere,
+applaudono → applaudere; tutte, tutta, tante, tanti get no token; English tatties → tatty, pasties → pastie; it-levels'
+B1 is thin on everyday words (tradizione, regione, bandiera, abbonamento).
+
 ## Questions (stories read aloud)
 
 The `questions` of the Chinese and German texts (three per text or chapter, `docs/contracts/graded/README.md`) were

@@ -2,9 +2,9 @@
 
 Short stories, dialogues and informational texts written for qinqin at each level of a word level list: five a level,
 ≈ HSK 1–4 (`hsk-words`), ≈ N5–N3 (`jlpt-words`) and the first three levels (A1–B1) of `de-levels`, `ru-levels`,
-`pt-levels`, `ms-levels`, `es-levels` and `lt-levels`, and the first two (Beginner, Intermediate) of `ko-levels`. Plan: `docs/superpowers/plans/2026-11-28-231-graded-readers.md`.
+`pt-levels`, `ms-levels`, `es-levels`, `lt-levels`, `fr-levels`, `it-levels` and `en-levels`, and the first two (Beginner, Intermediate) of `ko-levels`. Plan: `docs/superpowers/plans/2026-11-28-231-graded-readers.md`.
 Owner code: `server/internal/library/sources/graded` (Go). The texts are embedded project data
-(`server/internal/library/sources/graded/texts/{de,es,ja,ko,lt,ms,pt,ru,zh}.json`, CC BY-SA 4.0, `NOTICE`, reviewed by agents acting as
+(`server/internal/library/sources/graded/texts/{de,en,es,fr,it,ja,ko,lt,ms,pt,ru,zh}.json`, CC BY-SA 4.0, `NOTICE`, reviewed by agents acting as
 teachers: `REVIEW.md`); no pack type (record 0008; plan Ruling 2). The library source `graded` serves them; a text is
 added to a workspace's library as a book through `POST /api/library/sources/graded/import`: a short text as one chapter, a
 story in chapters with one chapter per story chapter.
@@ -67,10 +67,10 @@ match, each run of adjacent tokens above the declared level: the segmenter can s
 an expression of known words as one unlisted entry (#223 ruling 13). A word language is read word by word and not
 read again; its dictionary and form index packs (`words_test.go`: `enwiktionary-de-en`; `ru-words` and `ru-forms`;
 `pt-words` and `pt-forms`; `enwiktionary-ms-en`, `ms-en-ai` and `ms-forms`; `es-words` and `es-forms`; `lt-words`,
-`lt-words-ai`, `lt-forms` and `lt-forms-ai`; `ko-words`, with the language's lemma rules pack) are cut down to what the texts' words reach. A word
+`lt-words-ai`, `lt-forms` and `lt-forms-ai`; `fr-words` and `fr-forms`; `it-words` and `it-forms`; `en-words` and `en-forms`; `ko-words`, with the language's lemma rules pack) are cut down to what the texts' words reach. A word
 the dictionary has a short form entry for (German `bin`, `dem`, `gegangen`: "first-person singular present of sein")
 also counts at the level of the lemma that entry names, as a learner who knows `sein` reads `bin`; a reduplicated
-word (Malay `kadang-kadang`) counts at its base word's level. A client that counts
+word (Malay `kadang-kadang`) counts at its base word's level; an elided or cut-short word or clitic the dictionary keeps as an entry of its own (French `l'`, `qu'`, `n'est`; Italian `dell'`, `bel`, `signor`; English `'s`, `n't`, `don't`) counts at the level of the full word it is cut from (`le`, `que`, `ne`; `di`, `bello`, `signore`; `be`, `not`, `do`: `elidedForms`), and the pieces of such a word (`l'` + `école`) are cut with the apostrophe kept, as the dictionary writes them. A client that counts
 a text the same way (#183) uses the segmenter's tokens as they are.
 
 ## Catalogue (`GET /api/library/graded`)
