@@ -17,7 +17,7 @@
      "noun + 이라고 / 라고: 학생이라고, 의사라고"
     ],
     "body": [
-     "Indirect speech is built from the plain style. Present verbs take -ㄴ다 after a vowel and -는다 after a consonant, adjectives and 있다/없다 take -다, and 이다 becomes -(이)라: 민수 씨가 내일 온다고 했어요 (Minsu said he would come tomorrow), 날씨가 춥다고 해요 (They say it is cold), 그 사람이 의사라고 했어요 (He said he was a doctor).",
+     "Indirect speech is built from the plain style. Present verbs take -ㄴ다 after a vowel and -는다 after a consonant (ㄹ stems drop ㄹ: 만든다고), adjectives and 있다/없다 take -다, and 이다 becomes -(이)라: 민수 씨가 내일 온다고 했어요 (Minsu said he would come tomorrow), 날씨가 춥다고 해요 (They say it is cold), 그 사람이 의사라고 했어요 (He said he was a doctor).",
      "The past is -았/었다고 and the future -(으)ㄹ 거라고: 어제 영화를 봤다고 했어요, 내일 비가 올 거라고 했어요. 하다 can be replaced by other verbs of saying: 말하다, 듣다 (to hear), 생각하다 (to think): 맛있다고 들었어요 (I heard it is delicious)."
     ],
     "examples": [
@@ -703,7 +703,7 @@
     ],
     "body": [
      "-기로 하다 is almost always in the past, because the decision has been made: 오늘부터 담배를 끊기로 했어요 (I have decided to quit smoking from today), 우리 주말에 등산하기로 했어요 (We agreed to go hiking at the weekend). It can be about yourself or about an agreement with others. In the present, -기로 해요 proposes an agreement: 우리 내일 다시 만나기로 해요 (Let's agree to meet again tomorrow).",
-     "For a negative decision, put the negative in front of -기로: 다시는 늦지 않기로 했어요 (I have decided never to be late again). 하다 can be replaced by verbs like 결정하다 (decide), 약속하다 (promise) and 결심하다 (resolve)."
+     "For a negative decision, put the negative in front of -기로: 다시는 늦지 않기로 했어요 (I have decided never to be late again). -지 말기로 하다 is also used: 늦지 말기로 했어요. 하다 can be replaced by verbs like 결정하다 (decide), 약속하다 (promise) and 결심하다 (resolve)."
     ],
     "examples": [
      {
@@ -979,7 +979,7 @@
       "focus": "길이에요",
       "distractors": [
        "길에요",
-       "길이요"
+       "길예요"
       ],
       "noOrder": true,
       "contrast": false,

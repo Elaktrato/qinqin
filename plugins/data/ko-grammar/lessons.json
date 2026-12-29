@@ -1675,7 +1675,7 @@
           "translation": "Who called?",
           "focus": "누가",
           "distractors": [
-            "누구",
+            "누구가",
             "누구를"
           ],
           "noOrder": true
@@ -2316,7 +2316,7 @@
         "= 안 + verb: 안 먹어요"
       ],
       "body": [
-        "-지 않다 attaches to any stem and conjugates like 않다 (않아요, 않았어요, 않습니다): 저는 커피를 마시지 않아요 (I do not drink coffee), 그 영화는 재미있지 않았어요 (That film was not interesting). It says the same as the short negative with 안, but is more frequent in writing, in formal speech and with long verbs and adjectives, where 안 in the middle would sound clumsy: 깨끗하지 않아요.",
+        "-지 않다 attaches to any stem and conjugates like 않다 (않아요, 않았어요, 않습니다): 저는 커피를 마시지 않아요 (I do not drink coffee), 그 영화는 재미있지 않았어요 (That film was not interesting). It says the same as the short negative with 안, but is more frequent in writing, in formal speech and with long verbs and adjectives. With noun + 하다 verbs the short form puts 안 in the middle: 공부하지 않아요 = 공부 안 해요.",
         "The pronunciation is tense: 먹지 않아요 (said 먹찌 아나요). In questions -지 않아요? asks for agreement, like English \"isn't it?\": 이거 좀 비싸지 않아요? (Isn't this a bit expensive?). For \"cannot\" the long form is -지 못하다 (next lesson), and for \"please do not\" -지 마세요."
       ],
       "examples": [
@@ -5886,7 +5886,7 @@
         "short form -다: 가다 말았어요"
       ],
       "body": [
-        "-다가 marks an action that is interrupted by or turns into another: 학교에 가다가 친구를 만났어요 (On the way to school I met a friend), 책을 읽다가 잠이 들었어요 (I fell asleep while reading). The same person does both, and the tense is on the last verb.",
+        "-다가 marks an action that is interrupted by or turns into another: 학교에 가다가 친구를 만났어요 (On the way to school I met a friend), 책을 읽다가 잠이 들었어요 (I fell asleep while reading). Usually the same person does both, and the tense is on the last verb.",
         "With -았/었다가, the first action was completed and then reversed or followed: 창문을 열었다가 닫았어요 (I opened the window and then closed it again), 편의점에 갔다가 올게요 (I will pop to the convenience store and come back). In speech 가 is often dropped: 가다 넘어졌어요."
       ],
       "examples": [
@@ -6122,7 +6122,7 @@
         "noun + 이라고 / 라고: 학생이라고, 의사라고"
       ],
       "body": [
-        "Indirect speech is built from the plain style. Present verbs take -ㄴ다 after a vowel and -는다 after a consonant, adjectives and 있다/없다 take -다, and 이다 becomes -(이)라: 민수 씨가 내일 온다고 했어요 (Minsu said he would come tomorrow), 날씨가 춥다고 해요 (They say it is cold), 그 사람이 의사라고 했어요 (He said he was a doctor).",
+        "Indirect speech is built from the plain style. Present verbs take -ㄴ다 after a vowel and -는다 after a consonant (ㄹ stems drop ㄹ: 만든다고), adjectives and 있다/없다 take -다, and 이다 becomes -(이)라: 민수 씨가 내일 온다고 했어요 (Minsu said he would come tomorrow), 날씨가 춥다고 해요 (They say it is cold), 그 사람이 의사라고 했어요 (He said he was a doctor).",
         "The past is -았/었다고 and the future -(으)ㄹ 거라고: 어제 영화를 봤다고 했어요, 내일 비가 올 거라고 했어요. 하다 can be replaced by other verbs of saying: 말하다, 듣다 (to hear), 생각하다 (to think): 맛있다고 들었어요 (I heard it is delicious)."
       ],
       "examples": [
@@ -6619,7 +6619,7 @@
       ],
       "body": [
         "-기로 하다 is almost always in the past, because the decision has been made: 오늘부터 담배를 끊기로 했어요 (I have decided to quit smoking from today), 우리 주말에 등산하기로 했어요 (We agreed to go hiking at the weekend). It can be about yourself or about an agreement with others. In the present, -기로 해요 proposes an agreement: 우리 내일 다시 만나기로 해요 (Let's agree to meet again tomorrow).",
-        "For a negative decision, put the negative in front of -기로: 다시는 늦지 않기로 했어요 (I have decided never to be late again). 하다 can be replaced by verbs like 결정하다 (decide), 약속하다 (promise) and 결심하다 (resolve)."
+        "For a negative decision, put the negative in front of -기로: 다시는 늦지 않기로 했어요 (I have decided never to be late again). -지 말기로 하다 is also used: 늦지 말기로 했어요. 하다 can be replaced by verbs like 결정하다 (decide), 약속하다 (promise) and 결심하다 (resolve)."
       ],
       "examples": [
         {
@@ -6822,7 +6822,7 @@
           "focus": "길이에요",
           "distractors": [
             "길에요",
-            "길이요"
+            "길예요"
           ],
           "noOrder": true
         },
@@ -8110,7 +8110,7 @@
       ],
       "body": [
         "-(으)ㄹ래요 expresses a personal wish or choice in the moment, typically when ordering or deciding: 저는 비빔밥 먹을래요 (I will have bibimbap), 오늘은 그냥 집에 있을래요 (I think I will just stay home today). In questions it asks the listener's preference: 같이 영화 볼래요? (Do you want to watch a film together?).",
-        "It is informal; with superiors use -(으)시겠어요? (뭐 드시겠어요?) instead. Compare -(으)ㄹ게요, which is a promise taking the listener into account (제가 할게요, I will do it for you), while -(으)ㄹ래요 is about what you want. Only first person statements and second person questions are possible."
+        "It is casual-polite; with older people and superiors use the honorific -(으)실래요? (뭐 드실래요?) or the more formal -(으)시겠어요? (뭐 드시겠어요?). Compare -(으)ㄹ게요, which is a promise taking the listener into account (제가 할게요, I will do it for you), while -(으)ㄹ래요 is about what you want. Only first person statements and second person questions are possible."
       ],
       "examples": [
         {

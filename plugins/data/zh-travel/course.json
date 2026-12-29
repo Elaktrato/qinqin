@@ -39,7 +39,7 @@
      ],
      "text": {
       "title": "入境",
-      "body": "边检：您好，请出示您的护照。\n马克：好的，这是我的护照和签证。\n边检：你是从哪儿来的？\n马克：我是从伦敦来的。\n边检：你来中国做什么？\n马克：我来旅游。\n边检：打算在中国住多长时间？\n马克：两个星期。先在北京住五天，然后去西安、成都和上海。\n边检：在北京住在哪儿？\n马克：住酒店，这是酒店的地址。\n边检：好。请看这里，把手指放在上面。\n马克：这样可以吗？\n边检：可以了。欢迎来中国！\n马克：谢谢！请问，行李在哪儿取？\n边检：往前走，下楼就是。",
+      "body": "边检：您好，请出示您的护照。\n马克：好的，这是我的护照和签证。\n边检：你是从哪儿来的？\n马克：我是从伦敦来的。\n边检：你来中国做什么？\n马克：我来旅游。\n边检：打算在中国住多长时间？\n马克：两个星期。先在北京住五天，然后去西安、成都和上海。\n边检：在北京住哪儿？\n马克：住酒店，这是酒店的地址。\n边检：好。请看这里，把手指放在上面。\n马克：这样可以吗？\n边检：可以了。欢迎来中国！\n马克：谢谢！请问，行李在哪儿取？\n边检：往前走，下楼就是。",
       "translation": {
        "en": "Officer: Hello, your passport please.\nMark: Sure, here's my passport and visa.\nOfficer: Where have you come from?\nMark: I've come from London.\nOfficer: What have you come to China for?\nMark: I'm here as a tourist.\nOfficer: How long do you plan to stay in China?\nMark: Two weeks. First five days in Beijing, then Xi'an, Chengdu and Shanghai.\nOfficer: Where are you staying in Beijing?\nMark: In a hotel, this is the hotel's address.\nOfficer: Good. Please look here and put your fingers on this.\nMark: Like this?\nOfficer: That's fine. Welcome to China!\nMark: Thank you! Excuse me, where do I collect my luggage?\nOfficer: Go straight ahead, it's just downstairs."
       }
@@ -493,7 +493,7 @@
           },
           {
            "text": "中国人用身份证买车票，外国人用护照。",
-           "reading": "Zhōngguó rén yòng shēnfènzhèng mǎi chēpiào, wàiguó rén yòng hùzhào.",
+           "reading": "Zhōngguórén yòng shēnfènzhèng mǎi chēpiào, wàiguórén yòng hùzhào.",
            "translation": {
             "en": "Chinese people buy tickets with their ID card, foreigners with their passport."
            }
@@ -3280,7 +3280,7 @@
          "examples": [
           {
            "text": "在中国看病一般去医院。",
-           "reading": "Zài Zhōngguó kàn bìng yìbān qù yīyuàn.",
+           "reading": "Zài Zhōngguó kànbìng yìbān qù yīyuàn.",
            "translation": {
             "en": "In China you usually go to a hospital to see a doctor."
            }
@@ -3293,10 +3293,10 @@
            }
           },
           {
-           "text": "晚上看病要去急诊。",
-           "reading": "Wǎnshang kànbìng yào qù jízhěn.",
+           "text": "晚上看病一般要去急诊。",
+           "reading": "Wǎnshang kànbìng yìbān yào qù jízhěn.",
            "translation": {
-            "en": "At night you go to the emergency department to see a doctor."
+            "en": "At night you usually go to the emergency department to see a doctor."
            }
           },
           {

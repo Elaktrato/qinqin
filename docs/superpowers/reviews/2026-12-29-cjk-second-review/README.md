@@ -58,3 +58,13 @@ database seeded with zh, ja and ko (same results as develop; ja-course's 55 unpl
 | zh | [grammar-hsk-7-9-part-a](zh/grammar-hsk-7-9-part-a.md) | 2 | 7 |
 | zh | [grammar-hsk-7-9-part-b](zh/grammar-hsk-7-9-part-b.md) | 5 | 6 |
 | zh | [starter-zh](zh/starter-zh.md) | 0 | 5 |
+
+## Round 2: the suggestions (2026-12-29)
+
+A second reviewer per group of logs (a different teacher persona) went through every suggestion above under
+[round2/BRIEF.md](round2/BRIEF.md) and applied only those they agreed make the lesson clearly better for a learner
+(over-strict rules made accurate, weak exercises made unambiguous, misleading notes and dated examples fixed,
+readings made consistent within a file); pure taste, disagreement, owner calls (level moves, row renumbering, new
+topics, dictionary or picture changes) and new course vocabulary were skipped, each with a reason. Applied: Chinese
+57, Japanese 41, Korean 16. An independent checker then read all 130 hunks ([round2/verify.md](round2/verify.md)):
+1 corrected, the rest OK. Logs: [round2/zh](round2/zh/), [round2/ja](round2/ja/), [round2/ko](round2/ko/).

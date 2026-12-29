@@ -16,15 +16,15 @@
           "第 + number"
         ],
         "body": [
-          "A prefix attaches to the front of a word. 小 (xiǎo) before a surname or a noun makes a friendly, often younger form: 小王, 小朋友, 小学生. 第 (dì) before a number makes an ordinal: 第一 (first), 第二 (second).",
+          "A prefix attaches to the front of a word. 小 (xiǎo) before a surname or a noun makes a friendly, often younger form: 小王, 小李, 小朋友. 第 (dì) before a number makes an ordinal: 第一 (first), 第二 (second).",
           "The contrast example uses the suffix 们, which attaches to the back of a word (同学们). Prefixes go in front, suffixes go behind; used as prefixes, they are bound to the word they attach to."
         ],
         "examples": [
           {
             "id": "hsk1-prefixes-1",
-            "text": "他是小学生。",
-            "reading": "tā shì xiǎoxuéshēng.",
-            "translation": "He is a primary-school pupil.",
+            "text": "小李是医生。",
+            "reading": "Xiǎo Lǐ shì yīshēng.",
+            "translation": "Xiao Li is a doctor.",
             "focus": "小",
             "distractors": [
               "第",
@@ -1518,7 +1518,7 @@
         ],
         "body": [
           "都 (dōu, all, both) sums up what comes before it: a plural subject (我们都去) or an object moved to the front (这些书我都看了). It stands after the subject and before the verb, never at the end.",
-          "The contrast example uses 也 (also), which adds one more rather than summing up all. With a singular subject, 都 is wrong (他都很忙 is not said); 也 is fine (他也很忙). When both appear, 也 comes first: 我们也都去."
+          "The contrast example uses 也 (also), which adds one more rather than summing up all. With a singular subject, 都 needs something else to sum up (他每天都很忙 = he is busy every day); on its own 他都很忙 is not said, but 也 is fine (他也很忙). When both appear, 也 comes first: 我们也都去."
         ],
         "examples": [
           {
@@ -1726,7 +1726,7 @@
         ],
         "body": [
           "再 (zài, again) before a verb says the action will repeat: 请再说一下, 我明天再来. It is used for future or intended repeats, not for a state that continues.",
-          "The contrast example uses 还 (still, more), which says a state continues or something is added. For still or in addition want, use 还, not 再: 我还想买一本书. 再 is for a future repeat of an action (再来, 再说一下). Do not confuse 再 with 在, which marks an action in progress."
+          "The contrast example uses 还 (still, more), which says a state continues or something is added. For \"still want\" or \"want more\", use 还, not 再: 我还想买一本书. 再 is for a future repeat of an action (再来, 再说一下). Do not confuse 再 with 在, which marks an action in progress."
         ],
         "examples": [
           {
@@ -1800,7 +1800,7 @@
             "id": "hsk1-zai-again-5",
             "text": "我还想买一本书。",
             "reading": "wǒ hái xiǎng mǎi yì běn shū.",
-            "translation": "I still want to buy a book.",
+            "translation": "I also want to buy a book.",
             "focus": "还",
             "distractors": [
               "再",
@@ -2035,7 +2035,7 @@
             "translation": "I am not going anymore.",
             "focus": "了",
             "distractors": [
-              "吗",
+              "过",
               "很",
               "在"
             ],
@@ -2745,7 +2745,7 @@
             "translation": "It has started raining.",
             "focus": "了",
             "distractors": [
-              "吗",
+              "过",
               "很",
               "在"
             ],
@@ -2762,7 +2762,7 @@
             "translation": "He can drive now.",
             "focus": "了",
             "distractors": [
-              "吗",
+              "过",
               "很",
               "在"
             ],
@@ -4659,7 +4659,7 @@
             "id": "hsk1-serial-verbs-4",
             "text": "他开车去公司。",
             "reading": "tā kāi chē qù gōngsī.",
-            "translation": "He drives to the company.",
+            "translation": "He drives to work.",
             "focus": "开",
             "distractors": [
               "吗",

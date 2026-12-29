@@ -1013,7 +1013,7 @@
           },
           {
            "text": "烦请在周五前确认，盼复。",
-           "reading": "Fánqǐng zài zhōuwǔ qián quèrèn, pàn fù.",
+           "reading": "Fánqǐng zài zhōuwǔ qián quèrèn, pànfù.",
            "translation": {
             "en": "Would you please confirm before Friday? I look forward to your reply."
            }
@@ -1750,7 +1750,7 @@
            "text": "好，这件事我们就这么决定了。",
            "reading": "Hǎo, zhè jiàn shì wǒmen jiù zhème juédìng le.",
            "translation": {
-            "en": "Right, that's what we decide on this."
+            "en": "Right, that's settled then."
            }
           }
          ]
@@ -3293,9 +3293,9 @@
      ],
      "text": {
       "title": "一次饭局",
-      "body": "昨天晚上，王总在一家有名的饭店宴请施经理。陈静提前订好了包间，还帮大家安排了座位。王总坐在对着门的位子，施经理是主宾，坐在王总的右边。\n菜上来以前，王总先站起来敬酒：“欢迎施经理来中国！为我们的合作干杯！”大家都喝了一口。\n施经理的酒量不太好，而且第二天一早要去工厂开会，所以喝了一杯白酒以后，他就说：“不好意思，我明天一早还有会，接下来以茶代酒吧。”王总笑着说：“没问题，您随意！”\n吃饭的时候，大家很少谈生意，主要聊德国的足球、中国的美食和孩子的学习。施经理觉得气氛很轻松。\n后来，施经理拿着茶杯去给王总敬酒。陈静小声提醒他：“碰杯的时候，杯子稍微低一点儿。”施经理照做了，王总很高兴。\n快结束的时候，施经理说想买单，王总马上说：“今天说什么也得我们做东！您是客人。”其实陈静早就悄悄去付了钱。\n施经理只好说：“那下次你们来德国，一定让我请客！”",
+      "body": "昨天晚上，王总在一家有名的饭店宴请施经理。陈静提前订好了包间，还帮大家安排了座位。王总坐在对着门的位子，施经理是主宾，坐在王总的右边。\n菜上来以后，王总先站起来敬酒：“欢迎施经理来中国！为我们的合作干杯！”大家都喝了一口。\n施经理的酒量不太好，而且第二天一早要去工厂开会，所以喝了一杯白酒以后，他就说：“不好意思，我明天一早还有会，接下来以茶代酒吧。”王总笑着说：“没问题，您随意！”\n吃饭的时候，大家很少谈生意，主要聊德国的足球、中国的美食和孩子的学习。施经理觉得气氛很轻松。\n后来，施经理拿着茶杯去给王总敬酒。陈静小声提醒他：“碰杯的时候，杯子稍微低一点儿。”施经理照做了，王总很高兴。\n快结束的时候，施经理说想买单，王总马上说：“今天说什么也得我们做东！您是客人。”其实陈静早就悄悄去付了钱。\n施经理只好说：“那下次你们来德国，一定让我请客！”",
       "translation": {
-       "en": "Last night Mr Wang hosted Mr Schmidt at a well-known restaurant. Chen Jing had booked a private room in advance and arranged everyone's seats. Mr Wang sat in the seat facing the door; Mr Schmidt, the guest of honour, sat on his right.\nBefore the food came, Mr Wang stood up for the first toast: 'Welcome to China, Mr Schmidt! To our cooperation!' Everyone took a sip.\nMr Schmidt can't hold his drink well, and early the next morning he had a meeting at the factory, so after one glass of baijiu he said: 'Sorry, I have a meeting first thing tomorrow; from now on I'll toast with tea.' Mr Wang laughed: 'No problem, drink as you like!'\nDuring the meal they hardly talked business; they chatted mostly about German football, Chinese food and their children's schooling. Mr Schmidt found the atmosphere relaxed.\nLater Mr Schmidt took his teacup and went to toast Mr Wang. Chen Jing reminded him quietly: 'When you clink glasses, hold yours a little lower.' He did, and Mr Wang was pleased.\nNear the end, Mr Schmidt said he wanted to pay, and Mr Wang said at once: 'Today, whatever you say, it's on us! You're our guest.' In fact Chen Jing had long since gone and paid quietly.\nMr Schmidt could only say: 'Then next time you come to Germany, it's definitely my treat!'"
+       "en": "Last night Mr Wang hosted Mr Schmidt at a well-known restaurant. Chen Jing had booked a private room in advance and arranged everyone's seats. Mr Wang sat in the seat facing the door; Mr Schmidt, the guest of honour, sat on his right.\nOnce the food came, Mr Wang stood up for the first toast: 'Welcome to China, Mr Schmidt! To our cooperation!' Everyone took a sip.\nMr Schmidt can't hold his drink well, and early the next morning he had a meeting at the factory, so after one glass of baijiu he said: 'Sorry, I have a meeting first thing tomorrow; from now on I'll toast with tea.' Mr Wang laughed: 'No problem, drink as you like!'\nDuring the meal they hardly talked business; they chatted mostly about German football, Chinese food and their children's schooling. Mr Schmidt found the atmosphere relaxed.\nLater Mr Schmidt took his teacup and went to toast Mr Wang. Chen Jing reminded him quietly: 'When you clink glasses, hold yours a little lower.' He did, and Mr Wang was pleased.\nNear the end, Mr Schmidt said he wanted to pay, and Mr Wang said at once: 'Today, whatever you say, it's on us! You're our guest.' In fact Chen Jing had long since gone and paid quietly.\nMr Schmidt could only say: 'Then next time you come to Germany, it's definitely my treat!'"
       }
      },
      "notes": [
@@ -3325,10 +3325,10 @@
            }
           },
           {
-           "text": "王总，您是主宾，请坐这边。",
-           "reading": "Wáng zǒng, nín shì zhǔbīn, qǐng zuò zhèbiān.",
+           "text": "李总，您是主宾，请坐这边。",
+           "reading": "Lǐ zǒng, nín shì zhǔbīn, qǐng zuò zhèbiān.",
            "translation": {
-            "en": "Mr Wang, you're the guest of honour; please sit here."
+            "en": "Mr Li, you're the guest of honour; please sit here."
            }
           },
           {
@@ -4622,7 +4622,7 @@
            "text": "试用期过了，我下个月转正。",
            "reading": "Shìyòngqī guò le, wǒ xià ge yuè zhuǎnzhèng.",
            "translation": {
-            "en": "My probation is over; I become a regular employee next month."
+            "en": "I've passed my probation; I become a regular employee next month."
            }
           }
          ]
@@ -4767,7 +4767,7 @@
        ],
        "reading": "Shìyòngqī guò le, wǒ xià ge yuè zhuǎnzhèng.",
        "translation": {
-        "en": "My probation is over; I become a regular employee next month."
+        "en": "I've passed my probation; I become a regular employee next month."
        }
       },
       {

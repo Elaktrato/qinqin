@@ -1129,7 +1129,7 @@
           "At HSK 2 two verbs in a row mean purpose or means (坐地铁去机场). Here the same structure carries other relations. Cause: 他有事没来开会 (he had something on, so he didn't come). Contrast: 她有车不开 (she has a car but doesn't drive it), 他借了钱不还 (he borrowed money and won't pay it back). Condition: 你有问题可以随时问我 (if you have questions, ask me), 有空来我家玩儿吧.",
           "No 因为, 但是 or 如果 is needed; the order of events and the meaning of the verbs show the relation. The first verb phrase comes first in time or logic, so the two parts cannot swap.",
           "The contrast example uses the basic serial pattern: 他坐地铁去机场. The first verb is the means and the second the purpose; there is no cause, contrast or condition.",
-          "A common mistake is to add a comma and a conjunction where the short form is natural, or to reverse the order: 他没来开会有事 is wrong."
+          "A common mistake is to reverse the order: 他没来开会有事 is wrong."
         ],
         "examples": [
           {
@@ -1776,7 +1776,7 @@
             "id": "hsk5-yidan-jiaru-2",
             "text": "这种病一旦发现，就要马上治疗。",
             "reading": "zhè zhǒng bìng yídàn fāxiàn, jiù yào mǎshàng zhìliáo.",
-            "translation": "If this illness is found, it must be treated at once.",
+            "translation": "Once this illness is detected, it must be treated at once.",
             "focus": "就",
             "distractors": [
               "才",
@@ -2433,7 +2433,7 @@
         ],
         "body": [
           "为的是 (wèi de shì) means the purpose is, it is in order to. First you say what someone does, then, after a comma, 为的是 gives the goal: 他每天早起，为的是能多学一会儿, 妈妈这么做，为的是让你少走弯路. It puts weight on the purpose, often to explain or justify an action.",
-          "为的是 is fixed: the three syllables do not change (not 为得是 or 为了是), and it always opens the second clause, after the action.",
+          "为的是 is fixed: the three syllables do not change (not 为得是 or 为了是), and it comes after the action, usually opening the second clause.",
           "The contrast example uses 为了: 为了能早点儿到，我们打了一辆车. 为了 usually comes first and gives the purpose before the action; 为的是 comes second. So 为的是 does not start a sentence.",
           "A common mistake is to use 因为是 for purpose: 因为 gives a reason (a cause), 为的是 a goal."
         ],
@@ -2493,7 +2493,7 @@
             "id": "hsk5-wei-de-shi-4",
             "text": "他拼命工作，为的是给家人更好的生活。",
             "reading": "tā pīnmìng gōngzuò, wèi de shì gěi jiārén gèng hǎo de shēnghuó.",
-            "translation": "He works himself hard to give his family a better life.",
+            "translation": "He works flat out to give his family a better life.",
             "focus": "为的是",
             "distractors": [
               "因为是",

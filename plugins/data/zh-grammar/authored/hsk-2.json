@@ -3502,7 +3502,7 @@
             "translation": "Your Chinese is really good!",
             "focus": "啊",
             "distractors": [
-              "吗",
+              "地",
               "过",
               "着"
             ],
@@ -5772,7 +5772,7 @@
           {
             "id": "hsk2-existential-zhe-1",
             "text": "桌子上放着一本书。",
-            "reading": "zhuōzi shàng fàng zhe yì běn shū.",
+            "reading": "zhuōzi shang fàng zhe yì běn shū.",
             "translation": "There is a book on the table.",
             "focus": "着",
             "distractors": [
@@ -5789,7 +5789,7 @@
           {
             "id": "hsk2-existential-zhe-2",
             "text": "墙上挂着一幅画。",
-            "reading": "qiáng shàng guà zhe yì fú huà.",
+            "reading": "qiáng shang guà zhe yì fú huà.",
             "translation": "There is a picture on the wall.",
             "focus": "着",
             "distractors": [
@@ -6778,7 +6778,7 @@
           {
             "id": "hsk2-continuous-aspect-1",
             "text": "树上挂着很多苹果。",
-            "reading": "shù shàng guà zhe hěn duō píngguǒ.",
+            "reading": "shù shang guà zhe hěn duō píngguǒ.",
             "translation": "Many apples are hanging on the tree.",
             "focus": "着",
             "distractors": [
@@ -6812,7 +6812,7 @@
           {
             "id": "hsk2-continuous-aspect-3",
             "text": "床上躺着一只猫。",
-            "reading": "chuáng shàng tǎng zhe yì zhī māo.",
+            "reading": "chuáng shang tǎng zhe yì zhī māo.",
             "translation": "A cat is lying on the bed.",
             "focus": "着",
             "distractors": [

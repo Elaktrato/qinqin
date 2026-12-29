@@ -318,7 +318,7 @@
         "body": [
           "These frames express totality, choice or doing something oneself. 无A不B is a double negative meaning every, without exception: 无话不谈 (talk about everything), 无所不知 (know everything), 无恶不作 (stop at no evil). 无A可B means there is no A that one could B: 无话可说 (have nothing to say), 无家可归 (homeless), 无路可走. The two look alike but are opposites: 无话不谈 is close friendship, 无话可说 is having nothing left to say.",
           "可A可B, often with a word and its opposite, means either way is fine, so it does not matter much: 可有可无 (dispensable), 可大可小. 连A带B joins two actions or things done or taken together: 连蹦带跳 (skipping and jumping), 连吃带喝, 连人带车. 自A自B says the person does both to or by himself: 自言自语 (talk to oneself), 自作自受 (reap what one sows), 自给自足 (self-sufficient).",
-          "The contrast example uses 自己, the ordinary word oneself (你得自己决定). The 自 of 自言自语 is a bound shell syllable and cannot replace 自己 before a verb. A common mistake is to mix up 不 and 可 in the 无 frames, which reverses the meaning."
+          "The contrast example uses 自己, the ordinary word oneself (你得自己决定). The 自 of 自言自语 is a bound syllable and cannot replace 自己 before a two-syllable verb such as 决定 (written style uses 自行决定). A common mistake is to mix up 不 and 可 in the 无 frames, which reverses the meaning."
         ],
         "examples": [
           {
@@ -1011,7 +1011,7 @@
             "id": "hsk79-marker-concession-4",
             "text": "退一步说，就算失败了，也能学到东西。",
             "reading": "tuì yí bù shuō, jiùsuàn shībài le, yě néng xuédào dōngxi.",
-            "translation": "Even supposing we fail, we'll still learn something.",
+            "translation": "At the very worst, even if we fail, we'll still learn something.",
             "focus": "退一步说",
             "distractors": [
               "下一步",
@@ -2397,7 +2397,7 @@
           "或 + A + 或 + B (或站或坐, 或大或小)"
         ],
         "body": [
-          "或……，或…… (some … others …; either … or …) is a written way to list alternatives or different cases side by side: 人们或站或坐 (some standing, some sitting). Each 或 stands directly before its verb or adjective, with no subject in between, and the sentence is a statement, not a question. 或者……，或者…… is the plainer spoken form.",
+          "或……，或…… (some … others …; either … or …) is a written way to list alternatives or different cases side by side: 人们或站或坐 (some standing, some sitting). Each 或 usually stands directly before its verb or adjective, with no subject in between, and the sentence is a statement, not a question. 或者……，或者…… is the plainer spoken form.",
           "The contrast example uses 还是 in an alternative question (你喝茶还是喝咖啡). In a question that asks the listener to choose, use 还是, not 或. A common mistake is to use 或 only once and link the second item with 和: 或站或坐, not 或站和坐."
         ],
         "examples": [
@@ -3356,7 +3356,7 @@
         ],
         "body": [
           "（因）……，故…… (because …, therefore …) is a formal, written cause-and-result frame, common in notices, letters and reports: 因天气原因，故航班推迟起飞. 因 can be left out, and 故 stands at the head of the result clause, often before a verb or a modal word: 此药有副作用，故不宜长期服用.",
-          "……，以至（于）…… (so much so that, to the point that) says a situation went so far that a further, often unexpected, result followed: 他太专心了，以至于没听见有人叫他. The first clause usually has a degree word such as 太, 很 or 得很大.",
+          "……，以至（于）…… (so much so that, to the point that) says a situation went so far that a further, often unexpected, result followed: 他太专心了，以至于没听见有人叫他. The first clause usually has a degree word such as 太 or 很, or a degree complement (下得很大).",
           "The contrast example uses 所以, the everyday result word (他病了，所以没来上课). 故 is its written counterpart, and 以至于 adds the idea of degree. A common mistake is to confuse 以至于 with 以便 (so that, in order to) or 以免 (so as to avoid), which state purposes, not results."
         ],
         "examples": [
@@ -3605,7 +3605,7 @@
         "id": "hsk79-geng-buyong-shuo",
         "level": "hsk-7-9",
         "title": "Even …, let alone …: 连……都……，更不用说……了 and ……尚且……，更何况……",
-        "summary": "Argue from a stronger case to a weaker one: if even the first fails, the second certainly does; 尚且……何况 is the written form.",
+        "summary": "Argue from an easier case to a harder one: if even the first fails, the second certainly does; 尚且……何况 is the written form.",
         "pattern": [
           "连 + A + 都 + ……，更不用说 + B + 了",
           "A + 尚且 + ……，（更）何况 + B（呢）"

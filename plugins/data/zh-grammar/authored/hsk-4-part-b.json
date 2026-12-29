@@ -515,7 +515,7 @@
         "body": [
           "能 + verb + 一X是一X says every little bit counts, so do as much as you can: 钱不多，能省一块是一块. (没)有什么(好) + verb + 的 says there is nothing worth doing it about: 这有什么好哭的 (what is there to cry about), 这种小事没什么好说的.",
           "X是X，Y是Y keeps two things apart: 生意是生意，朋友是朋友 (business and friendship are different matters). X是X on its own repeats a noun to say it is what it is: 孩子到底是孩子 (kids are kids). X就是了 at the end of a sentence means just do X, that is all, and often reassures: 你别生气，我去就是了; 有问题你问我就是了.",
-          "The contrast example uses 好 + verb meaning easy to: 这个问题很好回答. In 有什么好V的, 好 means worth; in 很好回答 it means easy. A common mistake is leaving out 的 at the end of 有什么好V的 (有什么好哭 sounds unfinished)."
+          "The contrast example uses 好 + verb meaning easy to: 这个问题很好回答. In 有什么好V的, 好 means worth; in 很好回答 it means easy. A common mistake is leaving out 的 at the end of 有什么好V的 (有什么好哭 sounds less natural)."
         ],
         "examples": [
           {
@@ -980,7 +980,7 @@
         "body": [
           "了 read liǎo after 得 or 不 is a potential complement. V不了 says something cannot happen: 明天的会他来不了了, 这件事我永远忘不了. With eating and drinking it also means there is too much to finish: 这么多菜，我们吃不了. 外面雨这么大，飞机起飞得了吗 asks whether it can happen at all. V得了 is the positive form, common in questions and answers: 你一个人搬得了这张桌子吗; 这点儿小事我做得了.",
           "Read the complement liǎo, not le: 来不了 (lái bu liǎo). A final 了 (le) can still follow, as in 他来不了了.",
-          "The contrast example uses the result complement 完 in its potential form: 作业太多，今天写不完. 写不完 says there is too much to finish; 写不了 would say the writing cannot happen at all (no pen, no time). A common mistake is putting 不 before the verb (不来了 means will not come, a decision, not cannot come)."
+          "The contrast example uses the result complement 完 in its potential form: 作业太多，今天写不完. 写不完 says there is too much to finish; 写不了 says more generally that it cannot be done. A common mistake is putting 不 before the verb (不来了 means will not come, a decision, not cannot come)."
         ],
         "examples": [
           {
@@ -1150,7 +1150,7 @@
             "id": "hsk4-rhetorical-nandao-2",
             "text": "他难道没告诉你吗？",
             "reading": "tā nándào méi gàosu nǐ ma?",
-            "translation": "Don't tell me he didn't tell you?",
+            "translation": "You mean he didn't tell you?",
             "focus": "吗",
             "distractors": [
               "了",
@@ -1580,7 +1580,7 @@
           {
             "id": "hsk4-ba-measure-adverbial-4",
             "text": "你把门轻轻地关上。",
-            "reading": "nǐ bǎ mén qīngqīng de guān shàng.",
+            "reading": "nǐ bǎ mén qīngqīng de guān shang.",
             "translation": "Close the door gently.",
             "focus": "地",
             "distractors": [
@@ -1614,7 +1614,7 @@
           {
             "id": "hsk4-ba-measure-adverbial-6",
             "text": "他把书往桌子上一放，就走了。",
-            "reading": "tā bǎ shū wǎng zhuōzi shàng yí fàng, jiù zǒu le.",
+            "reading": "tā bǎ shū wǎng zhuōzi shang yí fàng, jiù zǒu le.",
             "translation": "He dropped the book on the table and left.",
             "focus": "往",
             "distractors": [
@@ -1721,7 +1721,7 @@
           {
             "id": "hsk4-passive-jiao-rang-4",
             "text": "我的手机让妹妹拿去玩了。",
-            "reading": "wǒ de shǒujī ràng mèimei ná qù wánr le.",
+            "reading": "wǒ de shǒujī ràng mèimei ná qu wánr le.",
             "translation": "My phone was taken by my little sister to play with.",
             "focus": "让",
             "distractors": [
@@ -3592,7 +3592,7 @@
             "translation": "Go to bed early so you can get up early tomorrow.",
             "focus": "好",
             "distractors": [
-              "很",
+              "被",
               "真",
               "比"
             ],
@@ -4067,7 +4067,7 @@
         "body": [
           "A decimal is read with 点 (diǎn), and the digits after it one by one: 十二点五 (12.5), 零点五 (0.5). A fraction names the whole first: 三分之一 is one third (three parts, one of them). A percentage is a fraction of a hundred: 百分之六十 (60%).",
           "倍 (bèi) counts multiples: 今年的收入是去年的两倍 (twice as much). 增加了一倍 means increased by one times, that is, doubled.",
-          "The contrast example uses 半: 这部电影有两个半小时. 半 is half, said directly after the measure word; 二分之一 is the written fraction form. A common mistake is reversing a fraction (一分之三 for one third): the bottom number always comes first."
+          "The contrast example uses 半: 这部电影有两个半小时. 半 is half: after a whole number it follows the measure word (两个半小时), on its own it comes before it (半个小时); 二分之一 is the written fraction form. A common mistake is reversing a fraction (一分之三 for one third): the bottom number always comes first."
         ],
         "examples": [
           {
