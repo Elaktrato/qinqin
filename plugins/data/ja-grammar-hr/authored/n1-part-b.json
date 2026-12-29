@@ -1,0 +1,4010 @@
+{
+ "level": {
+  "id": "n1"
+ },
+ "rows": [
+  {
+   "row": 31,
+   "label": "ところを (at a time when; despite the situation)",
+   "lesson": {
+    "id": "n1-tokoro-wo",
+    "level": "n1",
+    "title": "ところを: u trenutku kad je netko u nekoj situaciji",
+    "summary": "ところを označava situaciju u kojoj se netko nalazi dok drugi djeluje na njega: kad se ispričavaš što nekoga ometaš, zahvaljuješ mu što je došao ili kad je netko baš tada uhvaćen ili spašen.",
+    "pattern": [
+     "V-ている / V-rječnički oblik / A ところを + glagol koji djeluje na tu osobu",
+     "N の ところを (お忙しいところを, お休みのところを)"
+    ],
+    "body": [
+     "ところを dolazi iza rečenice u običnom obliku ili iza N の. Imenuje situaciju u kojoj se netko nalazi, a glagol koji slijedi u tom trenutku djeluje na tu osobu: netko je uhvaćen (見つかる), spašen (助ける) ili prekinut, ili mu se, u ustaljenim uljudnim izrazima お忙しいところを i お休みのところを, stvara neprilika unatoč njegovim okolnostima, čime počinje isprika ili zahvala. Česta je i formalna uporaba べきところを: ono što je trebalo učiniti, nakon čega priznaješ da si se poslužio slabijim rješenjem (trebao bih Vas posjetiti, a umjesto toga pišem).",
+     "Registar je uljudan i pisani; u poslovnom govoru を se često izostavlja (お忙しいところ、ありがとうございます). Rečenica opisuje okolnosti druge osobe, pa radnja koja slijedi djeluje ili kao smetnja ili kao pomoć u pravi čas.",
+     "U kontrastnom primjeru stoji ところに: nešto stiže ili se događa u trenutku neke situacije (出かけようとしたところに電話がかかってきた); ところへ se koristi na isti način. Uz obično zbivanje poput telefonskog poziva ところを većini govornika zvuči pogrešno jer ništa ne djeluje na osobu; ところを pristaje kad glagol koji slijedi nekoga hvata, pomaže mu, stvara mu neprilike ili ga prekida. Česta je pogreška ところを uz takvo zbivanje (出かけようとしたところを電話がかかってきた)."
+    ],
+    "examples": [
+     {
+      "id": "n1-tokoro-wo-1",
+      "text": "お忙しいところをお越しいただき、ありがとうございます。",
+      "reading": "おいそがしいところをおこしいただき、ありがとうございます。",
+      "translation": "Hvala Vam što ste došli iako ste tako zauzeti.",
+      "focus": "ところを",
+      "distractors": [
+       "とたんに",
+       "ばかりに",
+       "あげく"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-tokoro-wo-2",
+      "text": "万引きしているところを店員に見つかった。",
+      "reading": "まんびきしているところをてんいんにみつかった。",
+      "translation": "Prodavač ga je uhvatio dok je krao u trgovini.",
+      "focus": "ところを",
+      "distractors": [
+       "とたんに",
+       "ばかりに",
+       "ものの"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-tokoro-wo-3",
+      "text": "危ないところを通りがかりの人に助けられた。",
+      "reading": "あぶないところをとおりがかりのひとにたすけられた。",
+      "translation": "Kad sam bio u opasnosti, spasio me slučajni prolaznik.",
+      "focus": "ところを",
+      "distractors": [
+       "とたんに",
+       "あまり",
+       "くせに"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-tokoro-wo-4",
+      "text": "お休みのところを申し訳ございません。",
+      "reading": "おやすみのところをもうしわけございません。",
+      "translation": "Oprostite što Vas ometam na Vaš slobodni dan.",
+      "focus": "ところを",
+      "distractors": [
+       "くせに",
+       "ついでに",
+       "あまり"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-tokoro-wo-5",
+      "text": "本来なら直接伺うべきところを、メールで失礼いたします。",
+      "reading": "ほんらいならちょくせつうかがうべきところを、メールでしつれいいたします。",
+      "translation": "Zapravo bih Vas trebao posjetiti osobno; oprostite što Vam se javljam e-poštom.",
+      "focus": "ところを",
+      "distractors": [
+       "ばかりに",
+       "とたんに",
+       "ものなら"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-tokoro-wo-6",
+      "text": "出かけようとしたところに電話がかかってきた。",
+      "reading": "でかけようとしたところにでんわがかかってきた。",
+      "translation": "Baš kad sam htio izaći, zazvonio je telefon.",
+      "focus": "ところに",
+      "distractors": [
+       "ところを",
+       "くせに",
+       "あまり"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "ところを"
+    ]
+   }
+  },
+  {
+   "row": 32,
+   "label": "とはいえ (although, that said)",
+   "lesson": {
+    "id": "n1-towaie",
+    "level": "n1",
+    "title": "とはいえ: iako je to istina, ipak",
+    "summary": "とはいえ priznaje činjenicu, a zatim kaže da očekivana posljedica ne slijedi u potpunosti: iako je proljeće, još je hladno.",
+    "pattern": [
+     "N / obični oblik + とはいえ、…",
+     "Rečenica. とはいえ、… (na početku rečenice)"
+    ],
+    "body": [
+     "とはいえ se izravno veže uz imenicu ili uz obični oblik glagola ili pridjeva (春とはいえ, 勝ったとはいえ, 便利になったとはいえ). Može i otvoriti novu rečenicu kao veznik: 締め切りは延びた。とはいえ、油断はできない. Prvi se dio prihvaća kao istinit; drugi ograničava ili ispravlja ono što bi se iz njega očekivalo.",
+     "Pripada pisanom i formalno-neutralnom jeziku, čest je u esejima, vijestima i pažljivom govoru. といえども (točka 27) je ukočeniji i radije se koristi za krajnje slučajeve; けれども je obična svakodnevna inačica.",
+     "U kontrastnom primjeru stoji ものの (資格は取ったものの、生かせる仕事がない). I ものの znači „iako“, ali dolazi samo iza glagola i pridjeva (ili N である), nikada iza same imenice, i ne može započeti rečenicu. Česta je pogreška upotrijebiti とはいえ za čisti razlog („jer je proljeće“): とはいえ uvijek uvodi ogradu."
+    ],
+    "examples": [
+     {
+      "id": "n1-towaie-1",
+      "text": "春とはいえ、朝晩はまだ冷える。",
+      "reading": "はるとはいえ、あさばんはまだひえる。",
+      "translation": "Iako je proljeće, ujutro i navečer još je hladno.",
+      "focus": "とはいえ",
+      "distractors": [
+       "とあって",
+       "ならでは",
+       "ばかりか"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "n1-towaie-2",
+      "text": "冗談とはいえ、言っていいことと悪いことがある。",
+      "reading": "じょうだんとはいえ、いっていいこととわるいことがある。",
+      "translation": "Iako je to šala, ima stvari koje se ne smiju reći.",
+      "focus": "とはいえ",
+      "distractors": [
+       "とあって",
+       "だけあって",
+       "ゆえに"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-towaie-3",
+      "text": "勝ったとはいえ、内容には課題が残る試合だった。",
+      "reading": "かったとはいえ、ないようにはかだいがのこるしあいだった。",
+      "translation": "Pobijedili smo, ali u samoj igri ostalo je još dosta nedostataka.",
+      "focus": "とはいえ",
+      "distractors": [
+       "からこそ",
+       "とあって",
+       "あげく"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-towaie-4",
+      "text": "便利になったとはいえ、手作業がなくなったわけではない。",
+      "reading": "べんりになったとはいえ、てさぎょうがなくなったわけではない。",
+      "translation": "Iako je sve postalo praktičnije, to ne znači da je ručni rad nestao.",
+      "focus": "とはいえ",
+      "distractors": [
+       "ゆえに",
+       "ばかりに",
+       "ならでは"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-towaie-5",
+      "text": "新人とはいえ、お客様から見ればプロだ。",
+      "reading": "しんじんとはいえ、おきゃくさまからみればプロだ。",
+      "translation": "Možda si novak, ali u očima kupaca ti si profesionalac.",
+      "focus": "とはいえ",
+      "distractors": [
+       "ならでは",
+       "とあって",
+       "ばかりか"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-towaie-6",
+      "text": "資格は取ったものの、それを生かせる仕事がない。",
+      "reading": "しかくはとったものの、それをいかせるしごとがない。",
+      "translation": "Stekao sam kvalifikaciju, ali nema posla u kojem bih je mogao iskoristiti.",
+      "focus": "ものの",
+      "distractors": [
+       "ものを",
+       "ものなら",
+       "ばかりか"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "とはいえ"
+    ]
+   }
+  },
+  {
+   "row": 33,
+   "label": "とばかりに / んばかり (as if to say; as if about to)",
+   "lesson": {
+    "id": "n1-tobakarini",
+    "level": "n1",
+    "title": "とばかりに i んばかり: kao da želi reći, kao da će upravo",
+    "summary": "とばかりに opisuje radnju koja kao da izgovara navedene riječi; V-ない osnova + んばかり opisuje stanje toliko snažno da se čini kao da će se nešto upravo dogoditi.",
+    "pattern": [
+     "「citat」/ obični oblik + とばかりに + radnja",
+     "V-ない osnova + んばかりに / んばかりの N / んばかりだ (する → せんばかり)"
+    ],
+    "body": [
+     "とばかりに dolazi iza citata, sa 「」 ili bez njih, često iza neformalne zapovijedi ili molbe (早くしろ, 遊んでくれ), i opisuje tuđu kretnju koja to nijemo poručuje: kao da želi reći. Govornik značenje iščitava iz ponašanja, pa se izraz ne koristi za vlastite postupke.",
+     "んばかり je stari voljni ん (klasični む) iza ない osnove (泣き出さ, 割れ, 怒鳴ら; する postaje せ): stanje je toliko snažno da se čini kao da će se radnja upravo dogoditi. Ispred imenice dobiva の (割れんばかりの拍手), ispred glagola に, a na kraju rečenice だ. Oba su izraza pisana i književna; česti su ustaljeni izrazi kao あふれんばかりの i 割れんばかりの.",
+     "U kontrastnom primjeru stoji ばかりに („samo zato što“, s lošim ishodom: 一言多かったばかりに、怒らせてしまった). Dolazi iza uzročne rečenice u običnom obliku i nema nikakvo značenje „kao da“. Česta je pogreška staviti rječnički oblik ispred んばかり (割れるんばかり): potrebna je ない osnova."
+    ],
+    "examples": [
+     {
+      "id": "n1-tobakarini-1",
+      "text": "「待ってました」とばかりに、観客から拍手が起こった。",
+      "reading": "「まってました」とばかりに、かんきゃくからはくしゅがおこった。",
+      "translation": "Publika je zapljeskala kao da želi reći: „Ovo smo čekali!“",
+      "focus": "とばかりに",
+      "distractors": [
+       "とあって",
+       "どころか",
+       "ものの"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-tobakarini-2",
+      "text": "早くしろとばかりに、後ろから舌打ちされた。",
+      "reading": "はやくしろとばかりに、うしろからしたうちされた。",
+      "translation": "Netko iza mene coknuo je jezikom kao da želi reći: „Požuri!“",
+      "focus": "とばかりに",
+      "distractors": [
+       "とあれば",
+       "とはいえ",
+       "ながらも"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-tobakarini-3",
+      "text": "泣き出さんばかりの顔で謝られた。",
+      "reading": "なきださんばかりのかおであやまられた。",
+      "translation": "Ispričao mi se s izrazom lica kao da će svaki čas briznuti u plač.",
+      "focus": "んばかり",
+      "distractors": [
+       "んがため",
+       "ずくめ",
+       "まじき"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-tobakarini-4",
+      "text": "割れんばかりの拍手が会場に響いた。",
+      "reading": "われんばかりのはくしゅがかいじょうにひびいた。",
+      "translation": "Dvoranom je odjeknuo gromoglasan pljesak.",
+      "focus": "割れんばかり",
+      "distractors": [
+       "割れがち",
+       "割れまじき",
+       "割れずくめ"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-tobakarini-5",
+      "text": "母は今にも怒鳴らんばかりの勢いだった。",
+      "reading": "はははいまにもどならんばかりのいきおいだった。",
+      "translation": "Majka je izgledala kao da će svaki čas početi vikati.",
+      "focus": "んばかり",
+      "distractors": [
+       "ないまでも",
+       "かたがた",
+       "んがため"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-tobakarini-6",
+      "text": "犬は遊んでくれとばかりにボールをくわえてきた。",
+      "reading": "いぬはあそんでくれとばかりにボールをくわえてきた。",
+      "translation": "Pas je došao s loptom u ustima kao da želi reći: „Igraj se sa mnom!“",
+      "focus": "とばかりに",
+      "distractors": [
+       "とあって",
+       "ともなると",
+       "とはいえ"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "n1-tobakarini-7",
+      "text": "一言多かったばかりに、彼女を怒らせてしまった。",
+      "reading": "ひとことおおかったばかりに、かのじょをおこらせてしまった。",
+      "translation": "Samo zato što sam rekao jednu riječ previše, naljutio sam je.",
+      "focus": "ばかりに",
+      "distractors": [
+       "とばかりに",
+       "んばかりに",
+       "ものを"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 34,
+   "label": "ともなると / ともなれば (when it comes to, once one is)",
+   "lesson": {
+    "id": "n1-tomonaruto",
+    "level": "n1",
+    "title": "ともなると i ともなれば: kad je riječ o, na toj razini",
+    "summary": "N + ともなると / ともなれば kaže da se od osobe, vremena ili događaja, kad dosegne određenu višu razinu, prirodno očekuje ono što slijedi.",
+    "pattern": [
+     "N + ともなると / ともなれば、(prirodna posljedica)",
+     "V-rječnički oblik + ともなると (留学するともなると)"
+    ],
+    "body": [
+     "ともなると i ともなれば dolaze iza imenice (ili glagola u rječničkom obliku) koja imenuje položaj, dob, godišnje doba ili prigodu koja se izdvaja: 社長, 大学生, プロ, 十二月, 結婚式. Glavna rečenica kaže što je na toj razini samo po sebi tako. Dva su oblika zamjenjiva; ともなれば zvuči malo više pogodbeno.",
+     "Rečenica je opće zapažanje, pa je glavna rečenica obično u neprošlom vremenu (自由な時間はほとんどない), a ne opis jednog prošlog događaja. Izraz je formalan, ali se koristi i u pažljivom govoru; となると je njegova jednostavnija inačica.",
+     "U kontrastnom primjeru stoji とあって (久しぶりの晴天とあって、公園は家族連れでにぎわっていた): budući da je riječ o X, doista je nastala određena situacija. とあって izvješćuje o stvarnom, često prošlom događaju; ともなると izriče opće očekivanje vezano uz neku razinu. Česta je pogreška ともなると iza obične imenice koja ne označava nikakvu posebnu razinu (水曜日ともなると)."
+    ],
+    "examples": [
+     {
+      "id": "n1-tomonaruto-1",
+      "text": "社長ともなると、自由な時間はほとんどない。",
+      "reading": "しゃちょうともなると、じゆうなじかんはほとんどない。",
+      "translation": "Kad si direktor tvrtke, slobodnog vremena gotovo da i nemaš.",
+      "focus": "ともなると",
+      "distractors": [
+       "ならでは",
+       "たりとも",
+       "をおいて"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-tomonaruto-2",
+      "text": "十二月ともなれば、街はどこもにぎやかになる。",
+      "reading": "じゅうにがつともなれば、まちはどこもにぎやかになる。",
+      "translation": "Kad dođe prosinac, grad posvuda oživi.",
+      "focus": "ともなれば",
+      "distractors": [
+       "ともあれ",
+       "をおいて",
+       "ずくめ"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "n1-tomonaruto-3",
+      "text": "プロともなれば、道具選びにも妥協しない。",
+      "reading": "プロともなれば、どうぐえらびにもだきょうしない。",
+      "translation": "Kad si profesionalac, ne pristaješ na kompromise ni pri odabiru alata.",
+      "focus": "ともなれば",
+      "distractors": [
+       "ならでは",
+       "たる",
+       "までもなく"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-tomonaruto-4",
+      "text": "大学生ともなると、親に頼ってばかりはいられない。",
+      "reading": "だいがくせいともなると、おやにたよってばかりはいられない。",
+      "translation": "Kad si student, više se ne možeš stalno oslanjati na roditelje.",
+      "focus": "ともなると",
+      "distractors": [
+       "ならでは",
+       "ずくめ",
+       "ごとき"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-tomonaruto-5",
+      "text": "結婚式ともなれば、普段着というわけにはいかない。",
+      "reading": "けっこんしきともなれば、ふだんぎというわけにはいかない。",
+      "translation": "Kad je riječ o vjenčanju, ne možeš doći u svakodnevnoj odjeći.",
+      "focus": "ともなれば",
+      "distractors": [
+       "をおいて",
+       "ならでは",
+       "たりとも"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-tomonaruto-6",
+      "text": "久しぶりの晴天とあって、公園は家族連れでにぎわっていた。",
+      "reading": "ひさしぶりのせいてんとあって、こうえんはかぞくづれでにぎわっていた。",
+      "translation": "Budući da je nakon dugo vremena bilo sunčano, park je bio pun obitelji s djecom.",
+      "focus": "とあって",
+      "distractors": [
+       "ならでは",
+       "までもなく",
+       "たりとも"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     }
+    ]
+   }
+  },
+  {
+   "row": 35,
+   "label": "ないまでも (even if not as far as)",
+   "lesson": {
+    "id": "n1-naimademo",
+    "level": "n1",
+    "title": "ないまでも: ako već ne X, onda barem Y",
+    "summary": "V-ない + までも imenuje visoku mjeru koja se ne očekuje, a zatim nižu razinu koju bi trebalo barem dosegnuti: ne svaki dan, ali barem jednom tjedno.",
+    "pattern": [
+     "V-ない + までも、(niža razina) は / くらいは …",
+     "N とは言わないまでも / N とはいかないまでも"
+    ],
+    "body": [
+     "ないまでも dolazi iza ない oblika glagola. Prvi je dio visoka razina koju govornik ne traži ili ne očekuje (満点は取れない, 毎日とは言わない); drugi je niža razina koja se ipak želi, pa često završava s たい, ほしい ili べきだ ili je označena s は ili くらいは. Ustaljeni okviri su とは言わないまでも i とはいかないまでも.",
+     "Izraz je formalno-neutralan i čest u pisanom jeziku i pažljivom govoru. Značenje je klizna ljestvica, a ne suprotnost dviju krajnosti.",
+     "U kontrastnom primjeru stoji までもない (改めて説明するまでもない): nema potrebe ići tako daleko da se nešto učini. Dolazi iza rječničkog oblika i iza njega ne slijedi niža razina. Česta je pogreška pomiješati ta dva izraza i staviti までも iza rječničkog oblika (言うまでも、…) kad se misli na ないまでも."
+    ],
+    "examples": [
+     {
+      "id": "n1-naimademo-1",
+      "text": "毎日とは言わないまでも、週に一度は連絡してほしい。",
+      "reading": "まいにちとはいわないまでも、しゅうにいちどはれんらくしてほしい。",
+      "translation": "Ne kažem svaki dan, ali volio bih da mi se javiš barem jednom tjedno.",
+      "focus": "ないまでも",
+      "distractors": [
+       "ないことには",
+       "までもなく",
+       "ないばかりか"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-naimademo-2",
+      "text": "満点は取れないまでも、平均点は超えたい。",
+      "reading": "まんてんはとれないまでも、へいきんてんはこえたい。",
+      "translation": "Ako već ne mogu dobiti sve bodove, želim barem biti iznad prosjeka.",
+      "focus": "ないまでも",
+      "distractors": [
+       "ないことには",
+       "ずくめで",
+       "ないばかりか"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-naimademo-3",
+      "text": "優勝とはいかないまでも、上位に入れば十分だ。",
+      "reading": "ゆうしょうとはいかないまでも、じょういにはいればじゅうぶんだ。",
+      "translation": "Ako već ne pobijedimo, dovoljno je da budemo među najboljima.",
+      "focus": "ないまでも",
+      "distractors": [
+       "ないことには",
+       "ないばかりか",
+       "ないかぎり"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-naimademo-4",
+      "text": "プロ並みとは言えないまでも、なかなかの腕前だ。",
+      "reading": "プロなみとはいえないまでも、なかなかのうでまえだ。",
+      "translation": "Možda nije profesionalna razina, ali vještina je zavidna.",
+      "focus": "までも",
+      "distractors": [
+       "ことには",
+       "ばかりか",
+       "かぎり"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-naimademo-5",
+      "text": "謝罪はしないまでも、説明くらいはするべきだ。",
+      "reading": "しゃざいはしないまでも、せつめいくらいはするべきだ。",
+      "translation": "Ako se već neće ispričati, trebali bi barem nešto objasniti.",
+      "focus": "しないまでも",
+      "distractors": [
+       "しないことには",
+       "しないばかりか",
+       "せずにはおかない"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-naimademo-6",
+      "text": "彼の実力は改めて説明するまでもない。",
+      "reading": "かれのじつりょくはあらためてせつめいするまでもない。",
+      "translation": "Njegove sposobnosti nije potrebno ponovno objašnjavati.",
+      "focus": "までもない",
+      "distractors": [
+       "ないまでも",
+       "ずくめだ",
+       "がてらだ"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 36,
+   "label": "ながらも (although, while)",
+   "lesson": {
+    "id": "n1-nagaramo",
+    "level": "n1",
+    "title": "ながらも: iako, premda",
+    "summary": "ながらも povezuje dvije činjenice koje se baš ne slažu: soba je mala, ali sunčana; gunđao je cijelo vrijeme, ali je ipak pomogao.",
+    "pattern": [
+     "V-ます osnova / い-A / な-A osnova / N + ながらも、…",
+     "わずかながらも / 残念ながら (ustaljeni izrazi)"
+    ],
+    "body": [
+     "ながらも se veže uz ます osnovu glagola (言いながらも, 抱えながらも), rječnički oblik い-pridjeva (狭いながらも), osnovu な-pridjeva (わずかながらも) ili imenicu (子どもながらも). Prvi je dio činjenica, a drugi nešto što se iz nje ne bi očekivalo. Uz glagole oba dijela imaju isti subjekt.",
+     "Pripada pisanom jeziku ili pažljivom govoru. I sam ながら može biti dopusni (知っていながら), a も dopusnost čini izričitom.",
+     "U kontrastnom primjeru stoji obični ながら za dvije istodobne radnje (ラジオを聞きながら運転する). Taj ながら dolazi samo uz glagole radnje i nema značenje „iako“. Česta je pogreška svaki ながら iza glagola stanja ili pridjeva shvatiti kao istodobnost: 狭いながらも ne može značiti „dok je usko“ u vremenskom smislu."
+    ],
+    "examples": [
+     {
+      "id": "n1-nagaramo-1",
+      "text": "狭いながらも、日当たりのいい部屋だ。",
+      "reading": "せまいながらも、ひあたりのいいへやだ。",
+      "translation": "Iako je mala, soba ima puno sunca.",
+      "focus": "ながらも",
+      "distractors": [
+       "ばかりか",
+       "とあって",
+       "かたわら"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-nagaramo-2",
+      "text": "文句を言いながらも、最後まで手伝ってくれた。",
+      "reading": "もんくをいいながらも、さいごまでてつだってくれた。",
+      "translation": "Iako je gunđao, pomagao mi je do samoga kraja.",
+      "focus": "ながらも",
+      "distractors": [
+       "ついでに",
+       "かたがた",
+       "そばから"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-nagaramo-3",
+      "text": "子どもながらも、彼女の演奏には説得力があった。",
+      "reading": "こどもながらも、かのじょのえんそうにはせっとくりょくがあった。",
+      "translation": "Iako je bila dijete, njezino je sviranje bilo uvjerljivo.",
+      "focus": "ながらも",
+      "distractors": [
+       "がてら",
+       "ならでは",
+       "ともなると"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "n1-nagaramo-4",
+      "text": "わずかながらも、売り上げは回復しつつある。",
+      "reading": "わずかながらも、うりあげはかいふくしつつある。",
+      "translation": "Prodaja se oporavlja, iako tek malo.",
+      "focus": "ながらも",
+      "distractors": [
+       "ばかりか",
+       "とあって",
+       "ならでは"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "n1-nagaramo-5",
+      "text": "不安を抱えながらも、新しい道を選んだ。",
+      "reading": "ふあんをかかえながらも、あたらしいみちをえらんだ。",
+      "translation": "Iako me mučila nesigurnost, odabrao sam novi put.",
+      "focus": "ながらも",
+      "distractors": [
+       "がてら",
+       "そばから",
+       "かたがた"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-nagaramo-6",
+      "text": "ラジオを聞きながら運転するのが習慣だ。",
+      "reading": "ラジオをききながらうんてんするのがしゅうかんだ。",
+      "translation": "Navika mi je slušati radio dok vozim.",
+      "focus": "ながら",
+      "distractors": [
+       "そばから",
+       "かたわら",
+       "ずくめ"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "ながらも"
+    ]
+   }
+  },
+  {
+   "row": 37,
+   "label": "ならでは (unique to, only X could)",
+   "lesson": {
+    "id": "n1-naradewa",
+    "level": "n1",
+    "title": "ならでは: ono što ima ili može samo X",
+    "summary": "N + ならではの N hvali osobinu koja pripada samo X: vještina kakvu ima samo majstor, okus kakav nađeš samo u tom kraju.",
+    "pattern": [
+     "N + ならではの + N",
+     "N + ならではだ (na kraju rečenice)"
+    ],
+    "body": [
+     "ならでは dolazi iza imenice i gotovo uvijek iza njega slijede の i druga imenica (職人ならではの技, 地元ならではの味); na kraju rečenice dobiva だ ili です. Značenje je pozitivno: nešto je tipično za X i ne može se naći drugdje. Čest je u reklamama, recenzijama i pisanim komentarima.",
+     "Budući da izražava pohvalu, neprirodan je uz izrazito negativne osobine. Stariji obrazac Nならでは〜ない (samo X može) sačuvan je u ustaljenim pisanim izrazima.",
+     "U kontrastnom primjeru stoji らしい u značenju „tipičan za“ (夏らしい天気). らしい je pridjev koji se veže izravno uz imenicu i kaže da nešto ima uobičajena obilježja X; ならでは kaže da to ima samo X. Česta je pogreška izostaviti の: 職人ならでは技 je pogrešno."
+    ],
+    "examples": [
+     {
+      "id": "n1-naradewa-1",
+      "text": "これは職人ならではの技だ。",
+      "reading": "これはしょくにんならではのわざだ。",
+      "translation": "Ovo je vještina kakvu ima samo pravi majstor.",
+      "focus": "ならでは",
+      "distractors": [
+       "ずくめ",
+       "たりとも",
+       "をおいて"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-naradewa-2",
+      "text": "地元ならではの味を楽しんでください。",
+      "reading": "じもとならではのあじをたのしんでください。",
+      "translation": "Uživajte u okusima kakve možete naći samo ovdje.",
+      "focus": "ならではの",
+      "distractors": [
+       "ずくめの",
+       "ともなると",
+       "とはいえ"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-naradewa-3",
+      "text": "子どもならではの自由な発想に驚かされた。",
+      "reading": "こどもならではのじゆうなはっそうにおどろかされた。",
+      "translation": "Zadivila me slobodna mašta kakvu imaju samo djeca.",
+      "focus": "ならではの",
+      "distractors": [
+       "ながらも",
+       "までもない",
+       "ともなれば"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-naradewa-4",
+      "text": "雪国ならではの暮らしの知恵がある。",
+      "reading": "ゆきぐにならではのくらしのちえがある。",
+      "translation": "Postoji životna mudrost kakvu poznaju samo snježni krajevi.",
+      "focus": "ならでは",
+      "distractors": [
+       "たる",
+       "がてら",
+       "をおいて"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-naradewa-5",
+      "text": "少人数ならではのきめ細かい指導が魅力だ。",
+      "reading": "しょうにんずうならではのきめこまかいしどうがみりょくだ。",
+      "translation": "Prednost je pomna poduka kakvu omogućuju samo male skupine.",
+      "focus": "ならではの",
+      "distractors": [
+       "ずくめの",
+       "ともなると",
+       "をものともせず"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-naradewa-6",
+      "text": "今日は夏らしい天気だ。",
+      "reading": "きょうはなつらしいてんきだ。",
+      "translation": "Danas je pravo ljetno vrijeme.",
+      "focus": "らしい",
+      "distractors": [
+       "ならでは",
+       "ずくめ",
+       "がてら"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "ならでは"
+    ]
+   }
+  },
+  {
+   "row": 38,
+   "label": "なり (as soon as)",
+   "lesson": {
+    "id": "n1-nari",
+    "level": "n1",
+    "title": "なり: čim, i odmah",
+    "summary": "V-rječnički oblik + なり kaže da je netko, u istom trenutku kad je izvršio prvu radnju, učinio nešto neočekivano: čim je došao kući, zatvorio se u sobu.",
+    "pattern": [
+     "V-rječnički oblik + なり、(neočekivana radnja, prošlo vrijeme)"
+    ],
+    "body": [
+     "なり dolazi iza rječničkog oblika glagola. Obje radnje pripadaju istoj osobi, druga slijedi odmah i obično je iznenađujuća ili nagla (泣き出した, 飛び出した, 顔をしかめた). Glavna je rečenica u prošlom vremenu i opisuje što je učinio netko drugi; izraz se ne koristi za govornikove planove, molbe ili zapovijedi.",
+     "Ton je pisani i pripovjedni. Slični su obrasci や否や i が早いか (točka 7); za razliku od なり, oni dopuštaju i drugi subjekt u drugoj rečenici.",
+     "U kontrastnom primjeru stoji や否や (幕が開くや否や、客席から歓声が上がった), gdje zastor i klicanje imaju različite subjekte. なり traži isti subjekt za obje radnje, pa 幕が開くなり、歓声が上がった većini govornika zvuči pogrešno. Još je jedna česta pogreška なり iza た oblika: 出かけたなり znači „otišao je i nije se vratio“, a to je drugi obrazac."
+    ],
+    "examples": [
+     {
+      "id": "n1-nari-1",
+      "text": "店に入るなり、メニューも見ずに注文した。",
+      "reading": "みせにはいるなり、メニューもみずにちゅうもんした。",
+      "translation": "Čim je ušao u restoran, naručio je, a da nije ni pogledao jelovnik.",
+      "focus": "なり",
+      "distractors": [
+       "そばから",
+       "なりに",
+       "ながらも"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-nari-2",
+      "text": "娘は私の顔を見るなり、泣き出した。",
+      "reading": "むすめはわたしのかおをみるなり、なきだした。",
+      "translation": "Čim je kći ugledala moje lice, briznula je u plač.",
+      "focus": "なり",
+      "distractors": [
+       "なりに",
+       "かたわら",
+       "がてら"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "n1-nari-3",
+      "text": "席に着くなり、資料を読み始めた。",
+      "reading": "せきにつくなり、しりょうをよみはじめた。",
+      "translation": "Čim je sjeo, počeo je čitati dokumente.",
+      "focus": "着くなり",
+      "distractors": [
+       "着くなりに",
+       "着くとあって",
+       "着くともなると"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-nari-4",
+      "text": "電話を切るなり、家を飛び出していった。",
+      "reading": "でんわをきるなり、いえをとびだしていった。",
+      "translation": "Čim je spustila slušalicu, izjurila je iz kuće.",
+      "focus": "なり",
+      "distractors": [
+       "なりに",
+       "かたわら",
+       "ないまでも"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-nari-5",
+      "text": "一口食べるなり、父は顔をしかめた。",
+      "reading": "ひとくちたべるなり、ちちはかおをしかめた。",
+      "translation": "Otac se namrštio čim je probao prvi zalogaj.",
+      "focus": "なり",
+      "distractors": [
+       "なりに",
+       "がてら",
+       "ずくめで"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "n1-nari-6",
+      "text": "幕が開くや否や、客席から歓声が上がった。",
+      "reading": "まくがあくやいなや、きゃくせきからかんせいがあがった。",
+      "translation": "Čim se podigao zastor, iz gledališta se prolomilo klicanje.",
+      "focus": "や否や",
+      "distractors": [
+       "がてら",
+       "かたわら",
+       "ながらも"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "なり"
+    ]
+   }
+  },
+  {
+   "row": 39,
+   "label": "なりに (in one's own way)",
+   "lesson": {
+    "id": "n1-narini",
+    "level": "n1",
+    "title": "なりに: na svoj način, koliko X dopušta",
+    "summary": "N + なりに / なりの kaže da netko čini što može u granicama svojih mogućnosti ili svog položaja: razmislio sam o tome na svoj način.",
+    "pattern": [
+     "N / A + なりに + glagol",
+     "N / A + なりの + N",
+     "X は X なりに"
+    ],
+    "body": [
+     "なりに dolazi iza imenice ili pridjeva (私なりに, 下手なりに, 安い店なりの) i znači „u granicama ili u skladu s naravi X“. Priznaje da X nije idealan, ali mu odaje priznanje za ono što čini. Ispred imenice postaje なりの. Udvostručeni okvir X は X なりに (子どもは子どもなりに) je čest: i djeca, na svoj način.",
+     "Izraz je neutralan i koristi se i u govoru i u pisanju. Kad govoriš o sebi, zvuči skromno; kad govoriš o drugima, može zvučati pomalo pokroviteljski.",
+     "U kontrastnom primjeru stoji なり u značenju „čim“ (姉は封筒を開けるなり、飛び上がって喜んだ). Taj なり dolazi iza glagola u rječničkom obliku i nema veze sa značenjem „na svoj način“; なりに dolazi iza imenica i pridjeva. Česta je pogreška zamijeniti なりに s ならでは: ならでは hvali nešto što ima samo X, a なりに priznaje ograničenja."
+    ],
+    "examples": [
+     {
+      "id": "n1-narini-1",
+      "text": "私なりに考えて出した結論です。",
+      "reading": "わたしなりにかんがえてだしたけつろんです。",
+      "translation": "To je zaključak do kojeg sam došao nakon što sam o svemu razmislio na svoj način.",
+      "focus": "なりに",
+      "distractors": [
+       "ならでは",
+       "ずくめに",
+       "たりとも"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-narini-2",
+      "text": "子どもは子どもなりに悩みを抱えている。",
+      "reading": "こどもはこどもなりになやみをかかえている。",
+      "translation": "I djeca na svoj način imaju svoje brige.",
+      "focus": "なりに",
+      "distractors": [
+       "ならでは",
+       "ずくめで",
+       "をおいて"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-narini-3",
+      "text": "安い店には安い店なりの工夫がある。",
+      "reading": "やすいみせにはやすいみせなりのくふうがある。",
+      "translation": "I jeftine trgovine imaju svoje domišljate načine poslovanja.",
+      "focus": "なりの",
+      "distractors": [
+       "ずくめの",
+       "をおいての",
+       "までもない"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-narini-4",
+      "text": "下手なりに精一杯練習を重ねてきた。",
+      "reading": "へたなりにせいいっぱいれんしゅうをかさねてきた。",
+      "translation": "Iako mi ne ide baš najbolje, uporno sam vježbao koliko sam god mogao.",
+      "focus": "なりに",
+      "distractors": [
+       "ならでは",
+       "ずくめに",
+       "がてら"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-narini-5",
+      "text": "初心者なりの視点が、意外に役立つこともある。",
+      "reading": "しょしんしゃなりのしてんが、いがいにやくだつこともある。",
+      "translation": "Početnički pogled na stvari ponekad zna biti iznenađujuće koristan.",
+      "focus": "なりの",
+      "distractors": [
+       "ずくめの",
+       "かたがたの",
+       "までもない"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-narini-6",
+      "text": "姉は封筒を開けるなり、飛び上がって喜んだ。",
+      "reading": "あねはふうとうをあけるなり、とびあがってよろこんだ。",
+      "translation": "Čim je starija sestra otvorila omotnicu, poskočila je od sreće.",
+      "focus": "なり",
+      "distractors": [
+       "なりに",
+       "かたわら",
+       "がてら"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     }
+    ],
+    "words": [
+     "なりに"
+    ]
+   }
+  },
+  {
+   "row": 40,
+   "label": "にあって (in, at a time of)",
+   "lesson": {
+    "id": "n1-niatte",
+    "level": "n1",
+    "title": "にあって: u nekoj situaciji, na nekom položaju",
+    "summary": "N + にあって smješta radnju ili stav u posebnu situaciju, razdoblje ili položaj: čak i u recesiji neke tvrtke rastu.",
+    "pattern": [
+     "N (situacija / položaj / razdoblje) + にあって(は / も)、…"
+    ],
+    "body": [
+     "にあって dolazi iza imenice koja imenuje situaciju, doba ili položaj: 不況, 極限状態, 情報化社会, 戦時下, 大臣という立場. にあっては znači „u takvoj situaciji“ (općenito), a にあっても „čak i u takvoj situaciji“. To je formalan pisani izraz, ukočenija inačica izraza にいて ili の中で.",
+     "Imenica je okolnost kroz koju netko prolazi ili uloga koju netko ima, a ne samo mjesto na kojem se nešto događa.",
+     "U kontrastnom primjeru stoji において (会議は本社において行われる): において označava mjesto ili područje na kojem se odvija neki događaj. にあって ne može označavati mjesto održavanja događaja; koristi se za osobu ili skupinu koja živi u nekoj situaciji. Česta je pogreška にあって iza običnog imena mjesta (東京にあって会議を開く)."
+    ],
+    "examples": [
+     {
+      "id": "n1-niatte-1",
+      "text": "不況にあって、売り上げを伸ばす企業もある。",
+      "reading": "ふきょうにあって、うりあげをのばすきぎょうもある。",
+      "translation": "Čak i u recesiji ima tvrtki kojima raste prodaja.",
+      "focus": "にあって",
+      "distractors": [
+       "を皮切りに",
+       "をおいて",
+       "にたえない"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-niatte-2",
+      "text": "極限状態にあっても冷静さを失わないのが、彼の強みだ。",
+      "reading": "きょくげんじょうたいにあってもれいせいさをうしなわないのが、かれのつよみだ。",
+      "translation": "Njegova je snaga u tome što ni u krajnjim uvjetima ne gubi prisebnost.",
+      "focus": "にあっても",
+      "distractors": [
+       "にかこつけても",
+       "に足りても",
+       "をおいても"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-niatte-3",
+      "text": "情報化社会にあって、正確な判断力がますます求められている。",
+      "reading": "じょうほうかしゃかいにあって、せいかくなはんだんりょくがますますもとめられている。",
+      "translation": "U informacijskom društvu sve je potrebnija sposobnost točne prosudbe.",
+      "focus": "にあって",
+      "distractors": [
+       "にかこつけて",
+       "にたえない",
+       "をものともせず"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "n1-niatte-4",
+      "text": "戦時下にあって、人々は互いに支え合って生きた。",
+      "reading": "せんじかにあって、ひとびとはたがいにささえあっていきた。",
+      "translation": "U ratno vrijeme ljudi su preživljavali pomažući jedni drugima.",
+      "focus": "にあって",
+      "distractors": [
+       "にかこつけて",
+       "にたえず",
+       "をおいて"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "n1-niatte-5",
+      "text": "大臣という重い立場にあって、軽率な発言は許されない。",
+      "reading": "だいじんというおもいたちばにあって、けいそつなはつげんはゆるされない。",
+      "translation": "Onome tko je na tako odgovornom položaju kao što je ministarski, nepromišljene izjave nisu dopuštene.",
+      "focus": "にあって",
+      "distractors": [
+       "にかこつけて",
+       "を皮切りに",
+       "をおいて"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-niatte-6",
+      "text": "会議は本社において行われる。",
+      "reading": "かいぎはほんしゃにおいておこなわれる。",
+      "translation": "Sastanak će se održati u sjedištu tvrtke.",
+      "focus": "において",
+      "distractors": [
+       "にあって",
+       "にかこつけて",
+       "をおいて"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "にあって"
+    ]
+   }
+  },
+  {
+   "row": 41,
+   "label": "に至って / に至るまで (only when it came to; right down to)",
+   "lesson": {
+    "id": "n1-niitatte",
+    "level": "n1",
+    "title": "に至って i に至るまで: tek kad je došlo do; sve do",
+    "summary": "に至って kaže da se nešto dogodilo tek kad su stvari dosegnule krajnju fazu; に至っては izdvaja krajnji slučaj; から〜に至るまで naglašava koliko je raspon širok.",
+    "pattern": [
+     "V-rječnički oblik / N + に至って(はじめて / ようやく)…",
+     "N + に至っては (krajnji slučaj)",
+     "N1 から N2 に至るまで"
+    ],
+    "body": [
+     "に至って dolazi iza glagola u rječničkom obliku ili imenice koja imenuje ozbiljnu fazu (死者が出る, ここ). Glavna rečenica, često s ようやく ili はじめて, izvješćuje o reakciji koja je uslijedila tek tada, uz prizvuk da je zakasnila. に至っては izdvaja najkrajnjeg člana skupine (弟に至っては): što se tiče X, tu je još i gore. Iza ここ ili druge faze zadržava značenje faze: ここに至っては, sad kad je došlo do ovoga.",
+     "から〜に至るまで navodi dva kraja raspona, pri čemu je drugi obično najneočekivaniji ili najsitniji (服装から言葉遣いに至るまで). Jači je od から〜まで i formalan.",
+     "U kontrastnom primjeru stoji にわたって (工事は三か月にわたって続いた): izriče vremenski ili prostorni opseg kroz koji nešto traje. に至るまで navodi krajeve raspona stavki kako bi naglasio temeljitost, a に至って označava dosegnutu fazu. Česta je pogreška に至るまで uz običnu duljinu trajanja (三か月に至るまで続いた)."
+    ],
+    "examples": [
+     {
+      "id": "n1-niitatte-1",
+      "text": "死者が出るに至って、ようやく対策が講じられた。",
+      "reading": "ししゃがでるにいたって、ようやくたいさくがこうじられた。",
+      "translation": "Tek kad je bilo mrtvih, napokon su poduzete mjere.",
+      "focus": "に至って",
+      "distractors": [
+       "に至るまで",
+       "にかこつけて",
+       "をおいて"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "n1-niitatte-2",
+      "text": "事態がここに至っては、もう隠すことはできない。",
+      "reading": "じたいがここにいたっては、もうかくすことはできない。",
+      "translation": "Sad kad je došlo do ovoga, to se više ne može skrivati.",
+      "focus": "に至っては",
+      "distractors": [
+       "に至るまで",
+       "にひきかえ",
+       "に即しては"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-niitatte-3",
+      "text": "服装から言葉遣いに至るまで、厳しく指導された。",
+      "reading": "ふくそうからことばづかいにいたるまで、きびしくしどうされた。",
+      "translation": "Strogo su nas podučavali o svemu, od odijevanja do načina govora.",
+      "focus": "に至るまで",
+      "distractors": [
+       "に至って",
+       "にあって",
+       "をおいて"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-niitatte-4",
+      "text": "子どもから高齢者に至るまで、幅広い層に愛されている。",
+      "reading": "こどもからこうれいしゃにいたるまで、はばひろいそうにあいされている。",
+      "translation": "Voli ga širok krug ljudi, od djece do starijih osoba.",
+      "focus": "に至るまで",
+      "distractors": [
+       "に至って",
+       "にひきかえ",
+       "にもまして"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-niitatte-5",
+      "text": "弟に至っては、一度も宿題を出したことがない。",
+      "reading": "おとうとにいたっては、いちどもしゅくだいをだしたことがない。",
+      "translation": "A moj mlađi brat nijedanput nije predao zadaću.",
+      "focus": "に至っては",
+      "distractors": [
+       "にかこつけては",
+       "にたえては",
+       "に即しては"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-niitatte-6",
+      "text": "工事は三か月にわたって続いた。",
+      "reading": "こうじはさんかげつにわたってつづいた。",
+      "translation": "Radovi su trajali tri mjeseca.",
+      "focus": "にわたって",
+      "distractors": [
+       "に至って",
+       "をおいて",
+       "にあって"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     }
+    ]
+   }
+  },
+  {
+   "row": 42,
+   "label": "にかこつけて (using as a pretext)",
+   "lesson": {
+    "id": "n1-nikakotsukete",
+    "level": "n1",
+    "title": "にかこつけて: pod izlikom",
+    "summary": "N + にかこつけて kaže da netko koristi neku situaciju kao izliku da učini ono što zapravo želi: razgledavanje pod izlikom službenog puta.",
+    "pattern": [
+     "N + にかこつけて、(ono što netko zapravo želi učiniti)",
+     "N + にかこつけた + N"
+    ],
+    "body": [
+     "にかこつけて dolazi iza imenice koja imenuje službeni ili uvjerljiv razlog (出張, 仕事, 雨, 誕生日, 受験勉強). Glavna rečenica kaže što osoba zapravo želi: razgledavati, nešto izbjeći, izmamiti poklon, izvući se od kućanskih poslova. Pravi uzrok i navedeni razlog ne podudaraju se, a govornik to obično ne odobrava.",
+     "Pripada pisanom jeziku ili kritičkom govoru; za sebe ga rijetko koristiš, osim u šali. Ispred imenice postaje にかこつけた.",
+     "U kontrastnom primjeru stoji をきっかけに (留学をきっかけに、環境問題に関心を持った): događaj koji je doista potaknuo promjenu. をきっかけに je neutralan i iskren; にかこつけて implicira da je razlog samo izlika. Česta je pogreška upotrijebiti にかこつけて za stvarni uzrok, zbog čega rečenica zvuči kao optužba."
+    ],
+    "examples": [
+     {
+      "id": "n1-nikakotsukete-1",
+      "text": "出張にかこつけて観光ばかりするのは問題だ。",
+      "reading": "しゅっちょうにかこつけてかんこうばかりするのはもんだいだ。",
+      "translation": "Problem je kad se pod izlikom službenog puta samo razgledava.",
+      "focus": "にかこつけて",
+      "distractors": [
+       "に即して",
+       "に足る",
+       "をおいて"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-nikakotsukete-2",
+      "text": "仕事にかこつけて、同窓会を欠席した。",
+      "reading": "しごとにかこつけて、どうそうかいをけっせきした。",
+      "translation": "Izgovorio se poslom i nije došao na okupljanje bivših školskih kolega.",
+      "focus": "にかこつけて",
+      "distractors": [
+       "にあって",
+       "にもまして",
+       "に足りて"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-nikakotsukete-3",
+      "text": "雨にかこつけて、練習を休む部員がいる。",
+      "reading": "あめにかこつけて、れんしゅうをやすむぶいんがいる。",
+      "translation": "Neki članovi kluba izgovaraju se kišom i izostaju s treninga.",
+      "focus": "にかこつけて",
+      "distractors": [
+       "にあって",
+       "を皮切りに",
+       "にたえず"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-nikakotsukete-4",
+      "text": "誕生日にかこつけて、娘に高い鞄をねだられた。",
+      "reading": "たんじょうびにかこつけて、むすめにたかいかばんをねだられた。",
+      "translation": "Pod izlikom rođendana kći me salijetala da joj kupim skupu torbu.",
+      "focus": "かこつけて",
+      "distractors": [
+       "即して",
+       "至って",
+       "たえて"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-nikakotsukete-5",
+      "text": "受験勉強にかこつけて家事を一切手伝わない弟に、母はあきれている。",
+      "reading": "じゅけんべんきょうにかこつけてかじをいっさいてつだわないおとうとに、はははあきれている。",
+      "translation": "Majka je ozlojeđena na mog mlađeg brata, koji se izgovara učenjem za prijemni ispit i ne pomaže ni u kakvim kućanskim poslovima.",
+      "focus": "にかこつけて",
+      "distractors": [
+       "にあって",
+       "をおいて",
+       "にもまして"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-nikakotsukete-6",
+      "text": "留学をきっかけに、環境問題に関心を持った。",
+      "reading": "りゅうがくをきっかけに、かんきょうもんだいにかんしんをもった。",
+      "translation": "Studij u inozemstvu potaknuo me da se zainteresiram za ekološke probleme.",
+      "focus": "をきっかけに",
+      "distractors": [
+       "にかこつけて",
+       "をおいて",
+       "にたえず"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 43,
+   "label": "に即して (in line with, based on)",
+   "lesson": {
+    "id": "n1-nisokushite",
+    "level": "n1",
+    "title": "に即して: u skladu s činjenicama, pravilima ili stvarnošću",
+    "summary": "N + に即して znači postupati u tijesnom skladu s činjenicama, zakonima, stvarnošću ili konkretnom situacijom, ne odstupajući od njih.",
+    "pattern": [
+     "N (事実 / 実態 / 法律 / 状況) + に即して + V",
+     "N + に即した + N"
+    ],
+    "body": [
+     "に即して dolazi iza imenice koja predstavlja mjerilo stvarnosti: 事実, 実態, 現実, 法律, 時代, 状況. Kaže da izvješće, prosudba ili mjera pomno slijede to mjerilo. Ispred imenice postaje に即した (実態に即した対策). To je formalan pisani izraz, čest u službenim i znanstvenim tekstovima.",
+     "Blizak je izrazima に基づいて („na temelju“) i に応じて („ovisno o“), ali naglašava prilagođenost stvarnom slučaju, a ne polazak od njega ili mijenjanje zajedno s njim.",
+     "U kontrastnom primjeru stoji に沿って (川に沿って桜並木が続いている). に沿って može značiti „uzduž“ neke fizičke crte, ali i „slijedeći plan“; に即して nikada nije fizički. Česta je pogreška に即して uz cestu ili rijeku."
+    ],
+    "examples": [
+     {
+      "id": "n1-nisokushite-1",
+      "text": "事実に即して報告してください。",
+      "reading": "じじつにそくしてほうこくしてください。",
+      "translation": "Molim Vas da izvijestite točno prema činjenicama.",
+      "focus": "に即して",
+      "distractors": [
+       "にかこつけて",
+       "に至って",
+       "をおいて"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-nisokushite-2",
+      "text": "現場の実態に即した対策が求められている。",
+      "reading": "げんばのじったいにそくしたたいさくがもとめられている。",
+      "translation": "Potrebne su mjere prilagođene stvarnom stanju na terenu.",
+      "focus": "即した",
+      "distractors": [
+       "至った",
+       "かこつけた",
+       "足りた"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-nisokushite-3",
+      "text": "法律に即して、公正に判断しなければならない。",
+      "reading": "ほうりつにそくして、こうせいにはんだんしなければならない。",
+      "translation": "Moramo prosuđivati pravedno, u skladu sa zakonom.",
+      "focus": "に即して",
+      "distractors": [
+       "にかこつけて",
+       "にひきかえ",
+       "を皮切りに"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-nisokushite-4",
+      "text": "時代に即した教育のあり方を考える。",
+      "reading": "じだいにそくしたきょういくのありかたをかんがえる。",
+      "translation": "Razmišljamo o tome kakvo obrazovanje odgovara današnjem vremenu.",
+      "focus": "に即した",
+      "distractors": [
+       "にあっての",
+       "に足る",
+       "をおいた"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-nisokushite-5",
+      "text": "個々の状況に即して、柔軟に対応する。",
+      "reading": "ここのじょうきょうにそくして、じゅうなんにたいおうする。",
+      "translation": "Reagiramo fleksibilno, u skladu sa svakom pojedinom situacijom.",
+      "focus": "に即して",
+      "distractors": [
+       "にかこつけて",
+       "をものともせず",
+       "にたえず"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-nisokushite-6",
+      "text": "川に沿って桜並木が続いている。",
+      "reading": "かわにそってさくらなみきがつづいている。",
+      "translation": "Uz rijeku se proteže drvored trešanja.",
+      "focus": "に沿って",
+      "distractors": [
+       "に即して",
+       "にかこつけて",
+       "にあって"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     }
+    ]
+   }
+  },
+  {
+   "row": 44,
+   "label": "にたえない / にたえる (cannot bear; is worth)",
+   "lesson": {
+    "id": "n1-nitaenai",
+    "level": "n1",
+    "title": "にたえない i にたえる: nepodnošljivo; duboko; vrijedno",
+    "summary": "V-rječnički oblik + にたえない znači da je nešto toliko loše da se ne može gledati ili slušati; imenica osjećaja + にたえない znači da se taj osjećaj duboko osjeća; N / V-rječnički oblik + にたえる znači da je nešto dovoljno dobro da izdrži ocjenu ili da je vrijedno.",
+    "pattern": [
+     "見る / 聞く + にたえない (nepodnošljivo)",
+     "感謝 / 憂慮 + にたえない (duboko)",
+     "N / V-rječnički oblik + にたえる (vrijedno, izdrži)"
+    ],
+    "body": [
+     "にたえない ima dvije uporabe. Iza 見る, 聞く ili 読む kaže da je nešto toliko loše da ga ne možeš podnijeti gledati, slušati ili čitati (聞くにたえない演説). Iza imenice osjećaja kao što su 感謝, 憂慮 ili 感激 formalno je pojačalo: 感謝にたえません znači „duboko sam zahvalan“. Druga uporaba pripada govorima i pismima.",
+     "にたえる, potvrdni oblik, kaže da je nešto dovoljno dobro da izdrži prosudbu: 大人の鑑賞にたえる作品 je djelo vrijedno pozornosti odraslih. Izraz je pisani i vrednujući. たえる je ovdje 堪える i obično se piše kanom.",
+     "U kontrastnom primjeru stoji に足りない (恐れるに足りない): nije vrijedno toga jer je premalo. に足る i njegov niječni oblik prosuđuju zaslužuje li nešto neku radnju; にたえない kaže da je nešto nepodnošljivo. Česta je pogreška にたえない iza bilo kojeg glagola: spaja se samo s nekoliko glagola opažanja."
+    ],
+    "examples": [
+     {
+      "id": "n1-nitaenai-1",
+      "text": "暴言ばかりで、聞くにたえない演説だった。",
+      "reading": "ぼうげんばかりで、きくにたえないえんぜつだった。",
+      "translation": "Bio je to govor pun uvreda, nepodnošljiv za slušanje.",
+      "focus": "にたえない",
+      "distractors": [
+       "にかこつけた",
+       "そばからの",
+       "がてらの"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-nitaenai-2",
+      "text": "皆様のご支援には感謝にたえません。",
+      "reading": "みなさまのごしえんにはかんしゃにたえません。",
+      "translation": "Duboko sam zahvalan svima na podršci.",
+      "focus": "にたえません",
+      "distractors": [
+       "に足りません",
+       "をおきません",
+       "までもありません"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-nitaenai-3",
+      "text": "彼の作品は専門家の批評にもたえる完成度だ。",
+      "reading": "かれのさくひんはせんもんかのひひょうにもたえるかんせいどだ。",
+      "translation": "Njegovo je djelo toliko dotjerano da izdrži čak i kritiku stručnjaka.",
+      "focus": "たえる",
+      "distractors": [
+       "即する",
+       "至る",
+       "かこつける"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-nitaenai-4",
+      "text": "この映画は大人の鑑賞にたえる作品だ。",
+      "reading": "このえいがはおとなのかんしょうにたえるさくひんだ。",
+      "translation": "Ovaj je film djelo vrijedno gledanja i za odrasle.",
+      "focus": "にたえる",
+      "distractors": [
+       "にかこつける",
+       "をおいて",
+       "に至って"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-nitaenai-5",
+      "text": "このような事件が続くのは、憂慮にたえない。",
+      "reading": "このようなじけんがつづくのは、ゆうりょにたえない。",
+      "translation": "Krajnje je zabrinjavajuće što se ovakvi incidenti nastavljaju.",
+      "focus": "にたえない",
+      "distractors": [
+       "を余儀なくされない",
+       "にかこつけない",
+       "をおかない"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-nitaenai-6",
+      "text": "この程度の失敗は、恐れるに足りない。",
+      "reading": "このていどのしっぱいは、おそれるにたりない。",
+      "translation": "Neuspjeha ovih razmjera ne treba se bojati.",
+      "focus": "に足りない",
+      "distractors": [
+       "にたえない",
+       "にかこつけない",
+       "をおかない"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 45,
+   "label": "に足る (worthy of, enough to)",
+   "lesson": {
+    "id": "n1-nitaru",
+    "level": "n1",
+    "title": "に足る: vrijedan, zaslužuje",
+    "summary": "V-rječnički oblik / N + に足る kaže da nešto ima dovoljno vrijednosti da zasluži neku radnju: osoba vrijedna povjerenja; 取るに足らない znači „beznačajan“.",
+    "pattern": [
+     "V-rječnički oblik / N + に足る + N",
+     "V-rječnički oblik + に足らない / に足りない (nije vrijedno)"
+    ],
+    "body": [
+     "に足る dolazi iza glagola u rječničkom obliku ili imenice vrednovanja (信頼, 注目, 評価する, 納得させる) i kaže da je nešto dovoljno dobro ili važno da to zasluži. Najčešće stoji ispred imenice (信頼に足る人物) ili završava s ものだ. Niječni oblik に足らない / に足りない kaže da nije vrijedno; 取るに足らない je ustaljeni izraz za nešto beznačajno.",
+     "To je formalan pisani izraz. に値する („zaslužuje“) vrlo mu je blizak i također formalan, obično s imenicom pohvale.",
+     "U kontrastnom primjeru stoji に値する (この本は一読に値する). に値する obično dolazi iza imenice kao što su 一読, 称賛 ili 注目 i gotovo je uvijek pozitivan; に足る uzima glagol ili imenicu vrednovanja (信頼に足る) i često se pojavljuje u niječnom obliku. Česta je pogreška ない oblik glagola ispred njega (信頼しないに足る): pristaju samo rječnički oblik ili imenica."
+    ],
+    "examples": [
+     {
+      "id": "n1-nitaru-1",
+      "text": "彼は信頼に足る人物だ。",
+      "reading": "かれはしんらいにたるじんぶつだ。",
+      "translation": "On je osoba vrijedna povjerenja.",
+      "focus": "に足る",
+      "distractors": [
+       "にかこつけた",
+       "をおいた",
+       "ずくめの"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-nitaru-2",
+      "text": "論文として評価するに足る内容ではない。",
+      "reading": "ろんぶんとしてひょうかするにたるないようではない。",
+      "translation": "Sadržaj nije vrijedan toga da ga se ocjenjuje kao znanstveni rad.",
+      "focus": "に足る",
+      "distractors": [
+       "にかこつけた",
+       "そばからの",
+       "をおいた"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-nitaru-3",
+      "text": "取るに足らない問題で悩む必要はない。",
+      "reading": "とるにたらないもんだいでなやむひつようはない。",
+      "translation": "Nema potrebe opterećivati se beznačajnim problemom.",
+      "focus": "足らない",
+      "distractors": [
+       "たえない",
+       "かこつけない",
+       "即さない"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-nitaru-4",
+      "text": "彼の説明は、私たちを納得させるに足るものだった。",
+      "reading": "かれのせつめいは、わたしたちをなっとくさせるにたるものだった。",
+      "translation": "Njegovo je objašnjenje bilo dovoljno da nas uvjeri.",
+      "focus": "に足る",
+      "distractors": [
+       "にたえない",
+       "がてらの",
+       "をおいた"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-nitaru-5",
+      "text": "これは注目するに足る研究成果だ。",
+      "reading": "これはちゅうもくするにたるけんきゅうせいかだ。",
+      "translation": "Ovo je istraživački rezultat vrijedan pozornosti.",
+      "focus": "に足る",
+      "distractors": [
+       "にたえない",
+       "ずくめの",
+       "がてらの"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-nitaru-6",
+      "text": "この本は一読に値する。",
+      "reading": "このほんはいちどくにあたいする。",
+      "translation": "Ovu knjigu vrijedi pročitati.",
+      "focus": "値する",
+      "distractors": [
+       "かこつける",
+       "即する",
+       "至る"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 46,
+   "label": "にひきかえ (in contrast to)",
+   "lesson": {
+    "id": "n1-nihikikae",
+    "level": "n1",
+    "title": "にひきかえ: za razliku od, nasuprot",
+    "summary": "N + にひきかえ suprotstavlja dvije osobe ili stvari koje su posve suprotne, obično uz prosudbu da je jedna bolja: za razliku od brata, on je marljiv.",
+    "pattern": [
+     "N / (obični oblik + の) + にひきかえ、(suprotnost)"
+    ],
+    "body": [
+     "にひきかえ dolazi iza imenice ili iza rečenice koja je s の pretvorena u imenicu (練習しているのにひきかえ). Postavlja jednu uz drugu dvije stvari iste vrste, brata i sestru, prošlo i ovo ljeto, i kaže da je druga suprotna prvoj. Rečenica nosi govornikovu ocjenu, često pohvalu jednoga i kritiku drugoga.",
+     "Pripada pisanom jeziku ili pažljivom govoru. に比べて je neutralna usporedba stupnja; にひきかえ naglašava suprotne osobine.",
+     "U kontrastnom primjeru stoji に反して (予想に反して、試験は簡単だった): suprotno očekivanju, želji ili pravilu. に反して uspoređuje ishod s onim što se očekivalo; にひきかえ uspoređuje dvije stvarne stvari. Česta je pogreška にひきかえ uz očekivanje (予想にひきかえ)."
+    ],
+    "examples": [
+     {
+      "id": "n1-nihikikae-1",
+      "text": "兄にひきかえ、弟はまじめで努力家だ。",
+      "reading": "あににひきかえ、おとうとはまじめでどりょくかだ。",
+      "translation": "Za razliku od starijeg brata, mlađi je ozbiljan i marljiv.",
+      "focus": "にひきかえ",
+      "distractors": [
+       "にかこつけて",
+       "に即して",
+       "をおいて"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-nihikikae-2",
+      "text": "去年の猛暑にひきかえ、今年の夏は過ごしやすい。",
+      "reading": "きょねんのもうしょにひきかえ、ことしのなつはすごしやすい。",
+      "translation": "Za razliku od prošlogodišnjeg toplinskog vala, ovo je ljeto ugodno.",
+      "focus": "にひきかえ",
+      "distractors": [
+       "にかこつけて",
+       "に至って",
+       "に足りて"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-nihikikae-3",
+      "text": "前の担当者にひきかえ、新しい人は対応が丁寧だ。",
+      "reading": "まえのたんとうしゃにひきかえ、あたらしいひとはたいおうがていねいだ。",
+      "translation": "Za razliku od prethodnog djelatnika zaduženog za nas, novi s nama postupa uljudno.",
+      "focus": "にひきかえ",
+      "distractors": [
+       "を皮切りに",
+       "にかこつけて",
+       "にあって"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-nihikikae-4",
+      "text": "活発だった姉にひきかえ、私は内気な子どもだった。",
+      "reading": "かっぱつだったあねにひきかえ、わたしはうちきなこどもだった。",
+      "translation": "Za razliku od svoje živahne starije sestre, ja sam bio sramežljivo dijete.",
+      "focus": "にひきかえ",
+      "distractors": [
+       "を皮切りに",
+       "をおいて",
+       "にかこつけて"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-nihikikae-5",
+      "text": "彼女が毎日練習しているのにひきかえ、私は何もしていない。",
+      "reading": "かのじょがまいにちれんしゅうしているのにひきかえ、わたしはなにもしていない。",
+      "translation": "Ona vježba svaki dan, a ja, nasuprot tome, ne radim baš ništa.",
+      "focus": "にひきかえ",
+      "distractors": [
+       "にもまして",
+       "にかこつけて",
+       "を皮切りに"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-nihikikae-6",
+      "text": "予想に反して、試験は簡単だった。",
+      "reading": "よそうにはんして、しけんはかんたんだった。",
+      "translation": "Suprotno mojim očekivanjima, ispit je bio lagan.",
+      "focus": "に反して",
+      "distractors": [
+       "にひきかえ",
+       "にかこつけて",
+       "に即して"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     }
+    ]
+   }
+  },
+  {
+   "row": 47,
+   "label": "にもまして (even more than)",
+   "lesson": {
+    "id": "n1-nimomashite",
+    "level": "n1",
+    "title": "にもまして: još više nego, iznad svega",
+    "summary": "N + にもまして kaže da je nešto još veće od nečega što je već i samo bilo znatno: još toplije nego prijašnjih godina; 何にもまして znači „iznad svega“.",
+    "pattern": [
+     "N + にもまして + A / V",
+     "何にもまして / 誰にもまして (iznad svega, više od ikoga)"
+    ],
+    "body": [
+     "にもまして dolazi iza imenice: vremena (例年, 以前, 前回, かつて) ili nečega što je već na visokoj razini. Kaže da sadašnji slučaj to nadmašuje. S upitnom riječi znači „iznad svega“: 何にもまして大切なのは… ili 誰にもまして. Izraz je formalan i pisani; u govoru se kaže よりもっと.",
+     "も implicira da je ono s čime se uspoređuje već na visokoj razini: 例年にもまして暑い znači da su i uobičajene godine vruće, a ova je još toplija.",
+     "U kontrastnom primjeru stoji obični より (思ったより早く片付いた). より uspoređuje bilo koje dvije stvari ili rečenicu; にもまして traži imenicu i implicira da je polazište već visoko. Česta je pogreška にもまして iza glagolske rečenice (思ったにもまして)."
+    ],
+    "examples": [
+     {
+      "id": "n1-nimomashite-1",
+      "text": "例年にもまして暑い夏になった。",
+      "reading": "れいねんにもましてあついなつになった。",
+      "translation": "Ovo je ljeto bilo još toplije nego prijašnjih godina.",
+      "focus": "にもまして",
+      "distractors": [
+       "にかこつけて",
+       "に即して",
+       "をおいて"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-nimomashite-2",
+      "text": "仕事は以前にもまして忙しくなった。",
+      "reading": "しごとはいぜんにもましていそがしくなった。",
+      "translation": "Na poslu je još užurbanije nego prije.",
+      "focus": "にもまして",
+      "distractors": [
+       "にかこつけて",
+       "に至って",
+       "にあって"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "n1-nimomashite-3",
+      "text": "何にもまして大切なのは、家族の健康だ。",
+      "reading": "なににもましてたいせつなのは、かぞくのけんこうだ。",
+      "translation": "Iznad svega je važno zdravlje moje obitelji.",
+      "focus": "にもまして",
+      "distractors": [
+       "をおいて",
+       "にひきかえ",
+       "にかこつけて"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-nimomashite-4",
+      "text": "前回にもまして素晴らしい演奏だった。",
+      "reading": "ぜんかいにもましてすばらしいえんそうだった。",
+      "translation": "Izvedba je bila još bolja nego prošli put.",
+      "focus": "にもまして",
+      "distractors": [
+       "にかこつけて",
+       "に即して",
+       "に足りて"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-nimomashite-5",
+      "text": "防災への関心は、かつてにもまして高まっている。",
+      "reading": "ぼうさいへのかんしんは、かつてにもましてたかまっている。",
+      "translation": "Zanimanje za zaštitu od katastrofa veće je nego ikada.",
+      "focus": "にもまして",
+      "distractors": [
+       "にかこつけて",
+       "にあって",
+       "を皮切りに"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "n1-nimomashite-6",
+      "text": "思ったより早く仕事が片付いた。",
+      "reading": "おもったよりはやくしごとがかたづいた。",
+      "translation": "Posao je bio gotov brže nego što sam mislio.",
+      "focus": "より",
+      "distractors": [
+       "にもまして",
+       "にひきかえ",
+       "ゆえ"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     }
+    ]
+   }
+  },
+  {
+   "row": 48,
+   "label": "の至り / の極み (the height of)",
+   "lesson": {
+    "id": "n1-no-itari",
+    "level": "n1",
+    "title": "の至り i の極み: vrhunac, najviši stupanj",
+    "summary": "N + の至り i N + の極み izražavaju najviši stupanj nekog osjećaja ili stanja: 光栄の至り (velika čast), 贅沢の極み (vrhunac luksuza).",
+    "pattern": [
+     "N (光栄 / 恐縮 / 若気) + の至り",
+     "N (感激 / 贅沢 / 疲労) + の極み"
+    ],
+    "body": [
+     "の至り dolazi iza malog skupa imenica, ponajprije 光栄, 恐縮 i 感激, i koristi se u svečanim govorima i pismima: 光栄の至りです znači „to mi je najveća čast“. 若気の至り je ustaljeni izraz za mladenačku ludost i služi kao opravdanje za pogreške iz prošlosti.",
+     "の極み je širi: dolazi iza imenica osjećaja ili stanja, pozitivnih ili negativnih (感激, 贅沢, 疲労, 無責任), i također je formalan. Oba se izraza vežu uz imenicu s の i obično završavaju s だ / です ili dobivaju に / で. Preklapaju se uz 光栄 i 感激; inače nisu zamjenjivi.",
+     "U kontrastnom primjeru stoji のあまり (驚きのあまり、声も出なかった): osjećaj toliko snažan da je nešto izazvao. Iza のあまり slijedi posljedica; の至り i の極み samo imenuju vrhunac i zaokružuju misao. Česta je pogreška の至り iza bilo koje imenice (疲労の至り): imenice uz koje dolazi malobrojne su i ustaljene."
+    ],
+    "examples": [
+     {
+      "id": "n1-no-itari-1",
+      "text": "このような賞をいただき、光栄の至りです。",
+      "reading": "このようなしょうをいただき、こうえいのいたりです。",
+      "translation": "Velika mi je čast primiti ovakvu nagradu.",
+      "focus": "の至り",
+      "distractors": [
+       "のずくめ",
+       "のあまり",
+       "のごとき"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-no-itari-2",
+      "text": "若気の至りで、無茶なことをしたものだ。",
+      "reading": "わかげのいたりで、むちゃなことをしたものだ。",
+      "translation": "Iz mladenačke ludosti radio sam svakakve nepromišljenosti.",
+      "focus": "の至り",
+      "distractors": [
+       "の極み",
+       "のゆえ",
+       "ずくめ"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-no-itari-3",
+      "text": "世界的な指揮者と共演でき、感激の極みだ。",
+      "reading": "せかいてきなしきしゃときょうえんでき、かんげきのきわみだ。",
+      "translation": "Nastupiti sa svjetski poznatim dirigentom za mene je vrhunac ushićenja.",
+      "focus": "の極み",
+      "distractors": [
+       "のあまり",
+       "のごとき",
+       "までもない"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-no-itari-4",
+      "text": "露天風呂から海を眺めるとは、贅沢の極みだ。",
+      "reading": "ろてんぶろからうみをながめるとは、ぜいたくのきわみだ。",
+      "translation": "Gledati more iz vanjske termalne kupke pravi je vrhunac luksuza.",
+      "focus": "の極み",
+      "distractors": [
+       "のかたわら",
+       "のあまり",
+       "のごとき"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-no-itari-5",
+      "text": "疲労の極みに達し、その場に倒れ込んでしまった。",
+      "reading": "ひろうのきわみにたっし、そのばにたおれこんでしまった。",
+      "translation": "Potpuno iscrpljen, srušio sam se na mjestu.",
+      "focus": "の極み",
+      "distractors": [
+       "の至り",
+       "のあまり",
+       "ずくめ"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-no-itari-6",
+      "text": "驚きのあまり、声も出なかった。",
+      "reading": "おどろきのあまり、こえもでなかった。",
+      "translation": "Bio sam toliko iznenađen da nisam mogao izustiti ni riječ.",
+      "focus": "のあまり",
+      "distractors": [
+       "の至り",
+       "ずくめ",
+       "のごとき"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 49,
+   "label": "はおろか (let alone)",
+   "lesson": {
+    "id": "n1-waoroka",
+    "level": "n1",
+    "title": "はおろか: a kamoli, da i ne govorim o",
+    "summary": "N + はおろか、M も / さえ … navodi očit slučaj, a zatim još osnovniji, obično u niječnoj rečenici: ne znam čitati ni hiraganu, a kamoli kanji znakove.",
+    "pattern": [
+     "N1 + はおろか、N2 も / さえ / まで + (niječni predikat)",
+     "V-rječnički oblik こと + はおろか"
+    ],
+    "body": [
+     "はおろか dolazi iza imenice ili iza V-rječničkog oblika + こと. Prva je stavka zahtjevniji slučaj, pa je samo po sebi jasno da otpada; druga, označena s も, さえ ili まで, osnovniji je slučaj, a rečenica kaže da ni on nije ostvaren. Predikat je najčešće niječan (読めない, ない, 行ったことがない), a ton izražava iznenađenje ili pritužbu. Pazi na redoslijed: u hrvatskom zahtjevniji slučaj dolazi na kraj (ni hiraganu, a kamoli kanji), a u japanskom stoji prvi, ispred はおろか.",
+     "Izraz je pisani i formalno-neutralan. Glavna rečenica je izjava o činjenici, a ne molba, želja ili zapovijed.",
+     "U kontrastnom primjeru stoji どころか (雨はやむどころか、ますます強くなった): ne samo da X nije tako, nego se dogodilo suprotno. どころか može izravno slijediti glagol i uvodi preokret; はおろか navodi dva slučaja na istoj ljestvici. Česta je pogreška はおろか u pozitivnoj rečenici pohvale, gdje je prirodno もちろん."
+    ],
+    "examples": [
+     {
+      "id": "n1-waoroka-1",
+      "text": "漢字はおろか、ひらがなもまだ読めない。",
+      "reading": "かんじはおろか、ひらがなもまだよめない。",
+      "translation": "Još ne znam čitati ni hiraganu, a kamoli kanji znakove.",
+      "focus": "はおろか",
+      "distractors": [
+       "をおいて",
+       "にひきかえ",
+       "ならでは"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "n1-waoroka-2",
+      "text": "海外はおろか、隣の県にも行ったことがない。",
+      "reading": "かいがいはおろか、となりのけんにもいったことがない。",
+      "translation": "Nikad nisam bio ni u susjednoj prefekturi, a kamoli u inozemstvu.",
+      "focus": "はおろか",
+      "distractors": [
+       "に至って",
+       "にもまして",
+       "をものともせず"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-waoroka-3",
+      "text": "忙しくて、休日はおろか睡眠時間さえない。",
+      "reading": "いそがしくて、きゅうじつはおろかすいみんじかんさえない。",
+      "translation": "Toliko sam zauzet da nemam vremena ni za spavanje, a kamoli za slobodne dane.",
+      "focus": "はおろか",
+      "distractors": [
+       "にひきかえ",
+       "をおいて",
+       "ならでは"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-waoroka-4",
+      "text": "骨折して、走ることはおろか歩くこともできない。",
+      "reading": "こっせつして、はしることはおろかあるくこともできない。",
+      "translation": "Slomio sam kost i ne mogu ni hodati, a kamoli trčati.",
+      "focus": "はおろか",
+      "distractors": [
+       "にもまして",
+       "をおいて",
+       "にかこつけて"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-waoroka-5",
+      "text": "その村には病院はおろか、コンビニさえない。",
+      "reading": "そのむらにはびょういんはおろか、コンビニさえない。",
+      "translation": "U tom selu nema čak ni male trgovine, a kamoli bolnice.",
+      "focus": "はおろか",
+      "distractors": [
+       "にひきかえ",
+       "ならでは",
+       "とあって"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-waoroka-6",
+      "text": "雨はやむどころか、ますます強くなった。",
+      "reading": "あめはやむどころか、ますますつよくなった。",
+      "translation": "Kiša ne samo da nije prestala, nego je postajala sve jača.",
+      "focus": "どころか",
+      "distractors": [
+       "はおろか",
+       "ばかりか",
+       "にひきかえ"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 50,
+   "label": "べからず (must not)",
+   "lesson": {
+    "id": "n1-bekarazu",
+    "level": "n1",
+    "title": "べからず: ne smije se, zabranjeno je",
+    "summary": "V-rječnički oblik + べからず je pisana zabrana koja se nalazi na natpisima i u izrekama: 芝生に入るべからず (zabranjeno gaziti travu); ispred imenice postaje べからざる.",
+    "pattern": [
+     "V-rječnički oblik + べからず (する → するべからず / すべからず)",
+     "V-rječnički oblik + べからざる + N (koji se ne smije …)"
+    ],
+    "body": [
+     "べからず dolazi iza rječničkog oblika glagola (する može biti するべからず ili すべからず) i zabranjuje radnju. Oblikom je klasičan i pojavljuje se na obavijestima i u pravilima; koriste ga i stare izreke kao 初心忘るべからず (nikad ne zaboravi duh s kojim si počeo). Njegov oblik koji stoji ispred imenice je べからざる: 忘れるべからざる功績 je zasluga koja se ne smije zaboraviti.",
+     "Budući da je to zapovijed svima, ne obraća se određenoj osobi i ne koristi se u razgovoru, osim u šali.",
+     "U kontrastnom primjeru stoji べきだ (謝るべきだと思う), koji izriče što bi trebalo učiniti i pripada običnom pisanom i govornom japanskom. べからず je njegov stari niječni oblik koji služi kao zabrana; ne može dobiti だ. Česta je pogreška napisati べからずだ ili staviti べからず ispred imenice umjesto べからざる."
+    ],
+    "examples": [
+     {
+      "id": "n1-bekarazu-1",
+      "text": "芝生に入るべからず。",
+      "reading": "しばふにはいるべからず。",
+      "translation": "Zabranjeno gaziti travu.",
+      "focus": "べからず",
+      "distractors": [
+       "まじき",
+       "べく",
+       "ずくめ"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-bekarazu-2",
+      "text": "関係者以外、立ち入るべからず。",
+      "reading": "かんけいしゃいがい、たちいるべからず。",
+      "translation": "Neovlaštenima ulaz zabranjen.",
+      "focus": "べからず",
+      "distractors": [
+       "べく",
+       "まじき",
+       "べきで"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-bekarazu-3",
+      "text": "展示品に手を触れるべからず。",
+      "reading": "てんじひんにてをふれるべからず。",
+      "translation": "Ne dirati izloške.",
+      "focus": "べからず",
+      "distractors": [
+       "べく",
+       "まじき",
+       "ずくめ"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-bekarazu-4",
+      "text": "許可なく撮影すべからず。",
+      "reading": "きょかなくさつえいすべからず。",
+      "translation": "Snimanje bez dopuštenja zabranjeno.",
+      "focus": "べからず",
+      "distractors": [
+       "べく",
+       "まじき",
+       "がてら"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-bekarazu-5",
+      "text": "彼の功績は、決して忘れるべからざるものだ。",
+      "reading": "かれのこうせきは、けっしてわすれるべからざるものだ。",
+      "translation": "Njegove su zasluge nešto što se nikada ne smije zaboraviti.",
+      "focus": "べからざる",
+      "distractors": [
+       "べからず",
+       "べく",
+       "まじく"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-bekarazu-6",
+      "text": "君は彼に謝るべきだと思う。",
+      "reading": "きみはかれにあやまるべきだとおもう。",
+      "translation": "Mislim da bi mu se trebao ispričati.",
+      "focus": "べきだ",
+      "distractors": [
+       "べからずだ",
+       "べくだ",
+       "まじきだ"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "べからず"
+    ]
+   }
+  },
+  {
+   "row": 50,
+   "label": "べく (in order to)",
+   "lesson": {
+    "id": "n1-beku",
+    "level": "n1",
+    "title": "べく: kako bi, s ciljem da",
+    "summary": "V-rječnički oblik + べく u formalnom pisanom jeziku izriče svrhu namjerne radnje: sam je otišao u Ameriku kako bi ostvario svoj san.",
+    "pattern": [
+     "V-rječnički oblik + べく、(namjerna radnja) (する → するべく / すべく)",
+     "V-rječnički oblik + べくして + V-た (moralo se dogoditi)"
+    ],
+    "body": [
+     "べく dolazi iza rječničkog oblika glagola; する obično postaje すべく. Izriče svrhu namjernog, često ozbiljnog nastojanja subjekta (渡米した, 調査委員会が設置された, 全力を尽くします). Pripada vijestima, izvješćima i svečanim govorima. Glavna rečenica ne može biti molba ni zapovijed (べく…してください je pogrešno).",
+     "Ustaljeni izraz V べくして V-た (起こるべくして起こった) znači da se nešto dogodilo kako se i moralo dogoditi.",
+     "U kontrastnom primjeru stoji ために (家を買うために、毎月貯金している), svakodnevni način izricanja svrhe. べく znači isto, ali je formalan i književan i dolazi samo iza glagola. Česta je pogreška zamijeniti べく s べからず: べく izriče cilj, a べからず zabranjuje."
+    ],
+    "examples": [
+     {
+      "id": "n1-beku-1",
+      "text": "夢を実現すべく、単身で渡米した。",
+      "reading": "ゆめをじつげんすべく、たんしんでとべいした。",
+      "translation": "Kako bi ostvario svoj san, sam je otišao u Ameriku.",
+      "focus": "すべく",
+      "distractors": [
+       "すべからず",
+       "すべき",
+       "するまじき"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-beku-2",
+      "text": "事故の原因を究明すべく、調査委員会が設置された。",
+      "reading": "じこのげんいんをきゅうめいすべく、ちょうさいいんかいがせっちされた。",
+      "translation": "Kako bi se utvrdio uzrok nesreće, osnovano je istražno povjerenstvo.",
+      "focus": "べく",
+      "distractors": [
+       "べからず",
+       "べき",
+       "まじき"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-beku-3",
+      "text": "期待に応えるべく、全力を尽くします。",
+      "reading": "きたいにこたえるべく、ぜんりょくをつくします。",
+      "translation": "Dat ću sve od sebe kako bih opravdao Vaša očekivanja.",
+      "focus": "べく",
+      "distractors": [
+       "べからず",
+       "まじく",
+       "ばかりに"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-beku-4",
+      "text": "彼に会うべく駅で待ったが、ついに現れなかった。",
+      "reading": "かれにあうべくえきでまったが、ついにあらわれなかった。",
+      "translation": "Čekao sam ga na kolodvoru kako bih se s njim sastao, ali se na kraju nije pojavio.",
+      "focus": "べく",
+      "distractors": [
+       "べからず",
+       "まじく",
+       "がてら"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-beku-5",
+      "text": "起こるべくして起こった事故だ。",
+      "reading": "おこるべくしておこったじこだ。",
+      "translation": "To je nesreća koja se morala dogoditi.",
+      "focus": "べくして",
+      "distractors": [
+       "べからずして",
+       "まじくして",
+       "ばかりにして"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-beku-6",
+      "text": "家を買うために、毎月貯金している。",
+      "reading": "いえをかうために、まいつきちょきんしている。",
+      "translation": "Svaki mjesec štedim kako bih kupio kuću.",
+      "focus": "ために",
+      "distractors": [
+       "べからず",
+       "まじき",
+       "そばから"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "べく"
+    ]
+   }
+  },
+  {
+   "row": 51,
+   "label": "まじき (unacceptable for)",
+   "lesson": {
+    "id": "n1-majiki",
+    "level": "n1",
+    "title": "まじき: ponašanje nedopustivo za nekoga",
+    "summary": "N にあるまじき + N osuđuje ponašanje koje netko u određenoj ulozi nikada ne smije pokazati: ponašanje nedostojno učitelja.",
+    "pattern": [
+     "N(uloga) + にあるまじき + N (行為 / 発言 / 態度)",
+     "N として + V-rječnički oblik + まじき + N"
+    ],
+    "body": [
+     "まじき je atributni oblik klasičnog まじ („ne smije“). Dolazi iza rječničkog oblika glagola i stoji ispred imenice. Najčešći je okvir N にあるまじき N: 教師にあるまじき行為, 政治家にあるまじき暴言. Uz として mogući su i drugi glagoli: 公務員として言うまじき発言. 許すまじき znači „neoprostiv“.",
+     "To je snažna pisana osuda koja se koristi u vijestima, uvodnicima i službenoj kritici; nikada se ne koristi za sebe u pohvalnom smislu.",
+     "U kontrastnom primjeru stoji たる (裁判官たる者): N たる N označava onoga tko je dostojan biti N i koristi se kad se kaže kakva bi takva osoba trebala biti. たる postavlja ideal; まじき imenuje ponašanje koje ga izdaje. Česta je pogreška završiti rečenicu s まじき: mora stajati ispred imenice."
+    ],
+    "examples": [
+     {
+      "id": "n1-majiki-1",
+      "text": "教師にあるまじき行為だ。",
+      "reading": "きょうしにあるまじきこういだ。",
+      "translation": "To je ponašanje nedostojno učitelja.",
+      "focus": "まじき",
+      "distractors": [
+       "べからず",
+       "べく",
+       "まい"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-majiki-2",
+      "text": "患者の情報を漏らすとは、医師としてあるまじきことだ。",
+      "reading": "かんじゃのじょうほうをもらすとは、いしとしてあるまじきことだ。",
+      "translation": "Odavati podatke o pacijentima nedopustivo je za liječnika.",
+      "focus": "あるまじき",
+      "distractors": [
+       "あるべく",
+       "あるべからず",
+       "あるならでは"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-majiki-3",
+      "text": "政治家にあるまじき暴言が批判を浴びた。",
+      "reading": "せいじかにあるまじきぼうげんがひはんをあびた。",
+      "translation": "Ispad nedostojan političara izazvao je oštre kritike.",
+      "focus": "まじき",
+      "distractors": [
+       "べからず",
+       "べく",
+       "たる"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-majiki-4",
+      "text": "許すまじき裏切り行為だ。",
+      "reading": "ゆるすまじきうらぎりこういだ。",
+      "translation": "To je neoprostiva izdaja.",
+      "focus": "まじき",
+      "distractors": [
+       "べからず",
+       "べく",
+       "んばかりの"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-majiki-5",
+      "text": "公務員として言うまじき発言だった。",
+      "reading": "こうむいんとしていうまじきはつげんだった。",
+      "translation": "Bila je to izjava kakvu državni službenik nikada ne bi smio dati.",
+      "focus": "まじき",
+      "distractors": [
+       "べからず",
+       "べく",
+       "がてらの"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-majiki-6",
+      "text": "裁判官たる者、私情を挟むべきではない。",
+      "reading": "さいばんかんたるもの、しじょうをはさむべきではない。",
+      "translation": "Sudac ne bi smio dopustiti da se u njegov rad miješaju osobni osjećaji.",
+      "focus": "たる",
+      "distractors": [
+       "まじき",
+       "ならでは",
+       "ずくめの"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "まじき"
+    ]
+   }
+  },
+  {
+   "row": 52,
+   "label": "までもない / までだ (no need to; will simply)",
+   "lesson": {
+    "id": "n1-mademonai",
+    "level": "n1",
+    "title": "までもない i までだ: nema potrebe; jednostavno ću, samo sam",
+    "summary": "V-rječnički oblik + までもない kaže da je radnja nepotrebna jer je stvar očita ili sitna; V-rječnički oblik + までだ kaže da ćeš jednostavno krenuti jedinim preostalim putem; V-た + までだ kaže da si nešto samo učinio i ništa više.",
+    "pattern": [
+     "V-rječnički oblik + までもない / までもなく",
+     "V-rječnički oblik + までだ (odlučnost: jednostavno ću …)",
+     "V-た + までだ (samo sam …)"
+    ],
+    "body": [
+     "までもない dolazi iza rječničkog oblika: radnja nije potrebna jer je stvar jasna ili nevažna (病院に行くまでもない). 言うまでもない i 言うまでもなく („suvišno je reći“) najčešći su oblici; までもなく se povezuje sa sljedećom rečenicom.",
+     "までだ iza rječničkog oblika pokazuje odlučnost: ako ništa drugo ne uspije, jednostavno ću učiniti ovo (一から挑戦するまでだ), često nakon ても ili なら. Iza た oblika umanjuje vlastitu radnju: samo sam to učinio, ništa više (事実を述べたまでです). Oba su formalno-neutralna.",
+     "U kontrastnom primjeru stoji しかない (歩いて帰るしかない): nema drugog izbora, rečeno s rezignacijom. までだ dijeli to značenje, ali dodaje mirnu odlučnost. Česta je pogreška staviti ない oblik ispred までもない (言わないまでもない): to pripada drugom obrascu, ないまでも."
+    ],
+    "examples": [
+     {
+      "id": "n1-mademonai-1",
+      "text": "わざわざ言うまでもないが、遅刻は厳禁だ。",
+      "reading": "わざわざいうまでもないが、ちこくはげんきんだ。",
+      "translation": "Suvišno je i reći, ali kašnjenje je strogo zabranjeno.",
+      "focus": "までもない",
+      "distractors": [
+       "ないまでも",
+       "がてらだ",
+       "ずくめだ"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-mademonai-2",
+      "text": "この程度の傷なら、病院に行くまでもない。",
+      "reading": "このていどのきずなら、びょういんにいくまでもない。",
+      "translation": "Zbog ovako male ozljede nema potrebe ići u bolnicu.",
+      "focus": "までもない",
+      "distractors": [
+       "ないまでも",
+       "ずくめだ",
+       "かたわらだ"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-mademonai-3",
+      "text": "確認するまでもなく、答えは明らかだった。",
+      "reading": "かくにんするまでもなく、こたえはあきらかだった。",
+      "translation": "Odgovor je bio očit i bez provjere.",
+      "focus": "までもなく",
+      "distractors": [
+       "ないまでも",
+       "がてら",
+       "そばから"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-mademonai-4",
+      "text": "反対されても、自分の道を進むまでだ。",
+      "reading": "はんたいされても、じぶんのみちをすすむまでだ。",
+      "translation": "Čak i ako mi se budu protivili, jednostavno ću ići svojim putem.",
+      "focus": "までだ",
+      "distractors": [
+       "ないまでも",
+       "ずくめだ",
+       "がてらだ"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-mademonai-5",
+      "text": "だめなら、また一から挑戦するまでだ。",
+      "reading": "だめなら、またいちからちょうせんするまでだ。",
+      "translation": "Ako ne uspije, jednostavno ću pokušati ispočetka.",
+      "focus": "までだ",
+      "distractors": [
+       "ないまでも",
+       "かたわらだ",
+       "ずくめだ"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-mademonai-6",
+      "text": "私は事実を述べたまでです。",
+      "reading": "わたしはじじつをのべたまでです。",
+      "translation": "Samo sam iznio činjenice.",
+      "focus": "までです",
+      "distractors": [
+       "までもないです",
+       "ずくめです",
+       "がてらです"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-mademonai-7",
+      "text": "終電を逃したので、歩いて帰るしかない。",
+      "reading": "しゅうでんをのがしたので、あるいてかえるしかない。",
+      "translation": "Propustio sam zadnji vlak, pa mi ne preostaje ništa drugo nego vratiti se kući pješice.",
+      "focus": "しかない",
+      "distractors": [
+       "ないまでも",
+       "かたわらだ",
+       "ずくめだ"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 53,
+   "label": "もさることながら (not only, but also)",
+   "lesson": {
+    "id": "n1-mosarukotonagara",
+    "level": "n1",
+    "title": "もさることながら: X, naravno, ali još više Y",
+    "summary": "N1 + もさることながら、N2 + も / が … priznaje da je N1 važan, a zatim još više ističe N2: hrana je, naravno, dobra, ali i ugođaj je divan.",
+    "pattern": [
+     "N1 + もさることながら、N2 + も / が + (ocjena)"
+    ],
+    "body": [
+     "もさることながら dolazi iza imenice. Prva se stavka priznaje kao dobra ili važna; druga je ona koju govornik zapravo želi istaknuti, a označava se s も ili s が. Obje se stavke odnose na isto što se ocjenjuje (okus i ugođaj restorana, sposobnost i karakter kandidata).",
+     "Izraz je pisani i formalno-neutralan, uobičajen u recenzijama, govorima i esejima, a ton je obično pozitivan ili vrednujući, a ne puko nabrajanje činjenica.",
+     "U kontrastnom primjeru stoji はもちろん (週末はもちろん、平日も混んでいる): X se podrazumijeva, a tu je i Y. はもちろん je neutralno dodavanje i pristaje uz obične činjenice; もさることながら važe dvije osobine i stavlja težište na drugu. Česta je pogreška zamijeniti ga s はおろか, koji najčešće dolazi ispred niječnog predikata i naglašava kako je malo toga istinito."
+    ],
+    "examples": [
+     {
+      "id": "n1-mosarukotonagara-1",
+      "text": "味もさることながら、店の雰囲気も素晴らしい。",
+      "reading": "あじもさることながら、みせのふんいきもすばらしい。",
+      "translation": "Hrana je, naravno, dobra, ali i ugođaj u restoranu je divan.",
+      "focus": "もさることながら",
+      "distractors": [
+       "をよそに",
+       "にひきかえ",
+       "ならでは"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-mosarukotonagara-2",
+      "text": "能力もさることながら、彼の人柄が評価された。",
+      "reading": "のうりょくもさることながら、かれのひとがらがひょうかされた。",
+      "translation": "Važna je bila i njegova sposobnost, ali najviše su cijenili njegov karakter.",
+      "focus": "もさることながら",
+      "distractors": [
+       "をよそに",
+       "にかこつけて",
+       "をおいて"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-mosarukotonagara-3",
+      "text": "デザインもさることながら、使いやすさにこだわった。",
+      "reading": "デザインもさることながら、つかいやすさにこだわった。",
+      "translation": "Dizajn je, naravno, bio važan, ali posebnu smo pozornost posvetili jednostavnosti uporabe.",
+      "focus": "もさることながら",
+      "distractors": [
+       "をよそに",
+       "にひきかえ",
+       "とばかりに"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-mosarukotonagara-4",
+      "text": "成績もさることながら、日々の努力を大切にしてほしい。",
+      "reading": "せいせきもさることながら、ひびのどりょくをたいせつにしてほしい。",
+      "translation": "Ocjene su važne, ali volio bih da još više cijeniš svoj svakodnevni trud.",
+      "focus": "もさることながら",
+      "distractors": [
+       "をよそに",
+       "をおいて",
+       "ならでは"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-mosarukotonagara-5",
+      "text": "選手の努力もさることながら、監督の采配が光った試合だった。",
+      "reading": "せんしゅのどりょくもさることながら、かんとくのさいはいがひかったしあいだった。",
+      "translation": "Igrači su se trudili, ali u ovoj je utakmici najviše zablistala trenerova taktika.",
+      "focus": "もさることながら",
+      "distractors": [
+       "をよそに",
+       "をおいて",
+       "ならでは"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-mosarukotonagara-6",
+      "text": "この店は週末はもちろん、平日も混んでいる。",
+      "reading": "このみせはしゅうまつはもちろん、へいじつもこんでいる。",
+      "translation": "U ovoj je trgovini gužva ne samo vikendom nego i radnim danima.",
+      "focus": "はもちろん",
+      "distractors": [
+       "をよそに",
+       "にひきかえ",
+       "をおいて"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "もさることながら"
+    ]
+   }
+  },
+  {
+   "row": 54,
+   "label": "ものを (if only; and yet)",
+   "lesson": {
+    "id": "n1-monowo",
+    "level": "n1",
+    "title": "ものを: da je barem, bilo bi dovoljno …, a ipak",
+    "summary": "Obični oblik + ものを izražava žaljenje ili prijekor što nešto lako nije učinjeno: da si me barem pitao; isprika bi sve riješila, a on je i dalje tvrdoglavo ustrajao.",
+    "pattern": [
+     "V-ば / V-たら + よかった / 済んだ + ものを。",
+     "obični oblik + ものを、(ono što se zapravo dogodilo)"
+    ],
+    "body": [
+     "ものを dolazi iza običnog oblika, najčešće iza nestvarne pogodbe s ば (相談してくれればよかった, 謝れば済んだ, 言ってくれれば手伝った). Kaže da je bolji ishod bio nadohvat ruke, a govornik je frustriran ili žali što se nije ostvario. Može završiti rečenicu, pa prigovor ostaje neizrečen, ili uvesti ono što se zapravo dogodilo.",
+     "Izraz je književan i emotivan; u govoru je svakodnevna inačica のに (相談してくれればよかったのに).",
+     "U kontrastnom primjeru stoji ものの (大学には入ったものの、授業についていけない): iako je neka stvarna činjenica istinita, očekivani ishod ne slijedi. ものの priznaje činjenicu; ものを žali ili prigovara, obično zbog boljeg ishoda koji je bio nadohvat ruke. Česta je pogreška ものを u neutralnoj rečenici s „iako“, bez žaljenja ili prijekora."
+    ],
+    "examples": [
+     {
+      "id": "n1-monowo-1",
+      "text": "一言相談してくれればよかったものを。",
+      "reading": "ひとことそうだんしてくれればよかったものを。",
+      "translation": "Da si mi barem rekao koju riječ i pitao me za savjet.",
+      "focus": "ものを",
+      "distractors": [
+       "ものの",
+       "ものなら",
+       "ところを"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-monowo-2",
+      "text": "謝れば済んだものを、意地を張り続けた。",
+      "reading": "あやまればすんだものを、いじをはりつづけた。",
+      "translation": "Isprika bi sve riješila, a on je i dalje tvrdoglavo ustrajao.",
+      "focus": "ものを",
+      "distractors": [
+       "ものなら",
+       "ばかりに",
+       "とたんに"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-monowo-3",
+      "text": "黙っていればいいものを、余計なことを言ってしまった。",
+      "reading": "だまっていればいいものを、よけいなことをいってしまった。",
+      "translation": "Trebao sam samo šutjeti, a ja sam izlanuo nešto suvišno.",
+      "focus": "ものを",
+      "distractors": [
+       "ものなら",
+       "ばかりに",
+       "そばから"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-monowo-4",
+      "text": "もっと早く病院に行っていれば、すぐに治ったものを。",
+      "reading": "もっとはやくびょういんにいっていれば、すぐになおったものを。",
+      "translation": "Da je ranije otišao liječniku, brzo bi ozdravio.",
+      "focus": "ものを",
+      "distractors": [
+       "ものの",
+       "ものなら",
+       "ばかりに"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-monowo-5",
+      "text": "少し待てば安く買えたものを、焦って買ってしまった。",
+      "reading": "すこしまてばやすくかえたものを、あせってかってしまった。",
+      "translation": "Da sam malo pričekao, mogao sam to kupiti jeftinije, ali sam se zaletio i kupio.",
+      "focus": "ものを",
+      "distractors": [
+       "ものなら",
+       "とたんに",
+       "ばかりか"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-monowo-6",
+      "text": "大学には入ったものの、授業についていけない。",
+      "reading": "だいがくにはいったものの、じゅぎょうについていけない。",
+      "translation": "Upisao sam fakultet, ali ne mogu pratiti nastavu.",
+      "focus": "ものの",
+      "distractors": [
+       "ものを",
+       "ものなら",
+       "ばかりか"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "ものを"
+    ]
+   }
+  },
+  {
+   "row": 55,
+   "label": "ゆえ(に) (because of, due to)",
+   "lesson": {
+    "id": "n1-yueni",
+    "level": "n1",
+    "title": "ゆえ(に): zbog, uslijed",
+    "summary": "N / obični oblik + ゆえ(に) izriče razlog u formalnom pisanom stilu; ゆえの + N imenuje nešto što je iz toga proizašlo: pogreška koju je skrivila mladost.",
+    "pattern": [
+     "N + ゆえ(に)、… / N + ゆえの + N",
+     "obični oblik (な-A / N である) + が + ゆえに"
+    ],
+    "body": [
+     "ゆえ dolazi izravno iza imenice (若さゆえ, 貧しさゆえに, 経験不足ゆえに) ili iza rečenice u običnom obliku, često s が između (立場であるがゆえに, 愛するがゆえに). ゆえに se povezuje sa sljedećom rečenicom, a ゆえの s imenicom. Samostalno, na početku rečenice, pojavljuje se i u značenju „dakle“ u logici i matematici.",
+     "Izraz je staromodan i formalan, koristi se u esejima, govorima i književnom jeziku. がゆえに naglašava „upravo zato što“.",
+     "U kontrastnom primjeru stoji ため (大雪のため、列車が運休した), uobičajen pisani način izricanja uzroka, čest u obavijestima. ため iza imenice traži の; ゆえ se veže izravno uz imenicu. Česta je pogreška ゆえ u neformalnom govoru, gdje zvuči teatralno."
+    ],
+    "examples": [
+     {
+      "id": "n1-yueni-1",
+      "text": "若さゆえの過ちだった。",
+      "reading": "わかさゆえのあやまちだった。",
+      "translation": "Bila je to pogreška koju je skrivila mladost.",
+      "focus": "ゆえの",
+      "distractors": [
+       "ながらの",
+       "ずくめの",
+       "とあっての"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-yueni-2",
+      "text": "経験不足ゆえに、判断を誤ってしまった。",
+      "reading": "けいけんぶそくゆえに、はんだんをあやまってしまった。",
+      "translation": "Zbog nedostatka iskustva donio sam pogrešnu odluku.",
+      "focus": "ゆえに",
+      "distractors": [
+       "かたわら",
+       "にひきかえ",
+       "ならでは"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-yueni-3",
+      "text": "貧しさゆえに、進学をあきらめた。",
+      "reading": "まずしさゆえに、しんがくをあきらめた。",
+      "translation": "Zbog siromaštva odustao je od daljnjeg školovanja.",
+      "focus": "ゆえに",
+      "distractors": [
+       "ながらも",
+       "はおろか",
+       "ならでは"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-yueni-4",
+      "text": "責任ある立場であるがゆえに、発言には慎重さが求められる。",
+      "reading": "せきにんあるたちばであるがゆえに、はつげんにはしんちょうさがもとめられる。",
+      "translation": "Upravo zato što je riječ o odgovornom položaju, u izjavama je potrebna opreznost.",
+      "focus": "がゆえに",
+      "distractors": [
+       "がてらに",
+       "がゆえの",
+       "とばかりに"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-yueni-5",
+      "text": "愛するがゆえに、あえて厳しく接した。",
+      "reading": "あいするがゆえに、あえてきびしくせっした。",
+      "translation": "Upravo zato što sam ih volio, namjerno sam bio strog prema njima.",
+      "focus": "がゆえに",
+      "distractors": [
+       "がてら",
+       "そばから",
+       "かたわら"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-yueni-6",
+      "text": "大雪のため、列車が運休した。",
+      "reading": "おおゆきのため、れっしゃがうんきゅうした。",
+      "translation": "Zbog obilnog snijega vlakovi nisu prometovali.",
+      "focus": "のため",
+      "distractors": [
+       "ならでは",
+       "をおいて",
+       "がてら"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     }
+    ],
+    "words": [
+     "ゆえ"
+    ]
+   }
+  },
+  {
+   "row": 56,
+   "label": "をおいて (other than, no one but)",
+   "lesson": {
+    "id": "n1-wooite",
+    "level": "n1",
+    "title": "をおいて: osim X nema nikoga drugoga",
+    "summary": "N + をおいてほかに〜ない kaže da je X jedini mogući izbor: tu ulogu nitko osim njega ne može preuzeti.",
+    "pattern": [
+     "N + をおいて(ほかに) + (いない / ない)",
+     "何をおいても (prije svega ostalog)"
+    ],
+    "body": [
+     "をおいて dolazi iza imenice, obično osobe, mjesta ili trenutka koji se visoko cijeni, a iza njega najčešće slijede ほかに i niječni glagol postojanja (ほかにいない, ほかにない) ili retoričko pitanje (彼をおいてほかに誰がいるだろうか). Značenje je da je X jedini. Izraz je formalan i vrednujući, služi za pohvalu ili za isticanje jedinstvene prilike (今をおいて、チャンスはない).",
+     "Frazem 何をおいても znači „ostavivši sve ostalo po strani, prije svega“.",
+     "U kontrastnom primjeru stoji を除いて (日曜を除いて、毎日営業しています): izuzima X iz skupine, što je neutralna izjava o iznimci. をおいて čini suprotno: izdvaja X kao jedini mogući izbor. Česta je pogreška upotrijebiti をおいて za običnu iznimku (日曜をおいて毎日営業), gdje treba を除いて ili 以外."
+    ],
+    "examples": [
+     {
+      "id": "n1-wooite-1",
+      "text": "この役を任せられるのは、彼をおいてほかにいない。",
+      "reading": "このやくをまかせられるのは、かれをおいてほかにいない。",
+      "translation": "Ovu ulogu ne možemo povjeriti nikome osim njemu.",
+      "focus": "をおいて",
+      "distractors": [
+       "を皮切りに",
+       "をものともせず",
+       "にひきかえ"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-wooite-2",
+      "text": "日本の伝統文化を学ぶなら、京都をおいてほかにない。",
+      "reading": "にほんのでんとうぶんかをまなぶなら、きょうとをおいてほかにない。",
+      "translation": "Ako želiš učiti tradicionalnu japansku kulturu, Kyoto je jedino pravo mjesto.",
+      "focus": "をおいて",
+      "distractors": [
+       "を皮切りに",
+       "にかこつけて",
+       "ならでは"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-wooite-3",
+      "text": "今をおいて、改革のチャンスはない。",
+      "reading": "いまをおいて、かいかくのチャンスはない。",
+      "translation": "Ako ne sada, prilike za reformu više neće biti.",
+      "focus": "をおいて",
+      "distractors": [
+       "を皮切りに",
+       "をものともせず",
+       "にかこつけて"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "n1-wooite-4",
+      "text": "何をおいても、まず家族の安全を確認した。",
+      "reading": "なにをおいても、まずかぞくのあんぜんをかくにんした。",
+      "translation": "Prije svega ostalog provjerio sam je li mi obitelj na sigurnom.",
+      "focus": "をおいても",
+      "distractors": [
+       "を皮切りにも",
+       "にかこつけても",
+       "をものともせず"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-wooite-5",
+      "text": "日曜を除いて、毎日営業しています。",
+      "reading": "にちようをのぞいて、まいにちえいぎょうしています。",
+      "translation": "Radimo svaki dan osim nedjelje.",
+      "focus": "を除いて",
+      "distractors": [
+       "をおいて",
+       "にひきかえ",
+       "をものともせず"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "をおいて"
+    ]
+   }
+  },
+  {
+   "row": 57,
+   "label": "を皮切りに (starting with)",
+   "lesson": {
+    "id": "n1-wokawakirini",
+    "level": "n1",
+    "title": "を皮切りに: počevši od, za početak",
+    "summary": "N + を皮切りに imenuje prvi u nizu događaja koji se zatim šire ili nastavljaju: turneja po cijeloj zemlji počinje u Tokiju.",
+    "pattern": [
+     "N + を皮切りに(して)、(niz događaja)",
+     "N + を皮切りとして"
+    ],
+    "body": [
+     "を皮切りに dolazi iza imenice koja imenuje prvi događaj, mjesto ili čin u nizu (東京公演, 彼の発言, 大阪店の開店, 沖縄). Glavna rečenica opisuje kako se niz nastavlja ili širi, često s 次々と, 各地で ili 全国. Izraz je formalno-neutralan i čest u vijestima i poslovnom jeziku.",
+     "Niz je obično nešto živo ili nešto što se širi: turneje, otvaranja, izjave, izdanja.",
+     "U kontrastnom primjeru stoji をきっかけに (入院したのをきっかけに、たばこをやめた): događaj koji je potaknuo jednu promjenu. をきっかけに ne traži niz; を皮切りに označava prvi od mnogih. Česta je pogreška を皮切りに za jednu osobnu promjenu, gdje zvuči čudno."
+    ],
+    "examples": [
+     {
+      "id": "n1-wokawakirini-1",
+      "text": "東京公演を皮切りに、全国ツアーが始まる。",
+      "reading": "とうきょうこうえんをかわきりに、ぜんこくツアーがはじまる。",
+      "translation": "Turneja po cijeloj zemlji počinje koncertom u Tokiju.",
+      "focus": "を皮切りに",
+      "distractors": [
+       "をおいて",
+       "にかこつけて",
+       "をものともせず"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-wokawakirini-2",
+      "text": "彼の発言を皮切りに、次々と反対意見が出た。",
+      "reading": "かれのはつげんをかわきりに、つぎつぎとはんたいいけんがでた。",
+      "translation": "Počevši od njegove izjave, prigovori su se nizali jedan za drugim.",
+      "focus": "を皮切りに",
+      "distractors": [
+       "をおいて",
+       "にひきかえ",
+       "に即して"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "n1-wokawakirini-3",
+      "text": "大阪店の開店を皮切りに、海外にも出店する予定だ。",
+      "reading": "おおさかてんのかいてんをかわきりに、かいがいにもしゅってんするよていだ。",
+      "translation": "Počevši od otvaranja trgovine u Osaki, planiraju otvarati trgovine i u inozemstvu.",
+      "focus": "を皮切りに",
+      "distractors": [
+       "をおいて",
+       "にあって",
+       "にたえず"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-wokawakirini-4",
+      "text": "この作品を皮切りに、ヒット作が次々と生まれた。",
+      "reading": "このさくひんをかわきりに、ヒットさくがつぎつぎとうまれた。",
+      "translation": "Počevši od ovog djela, nastajao je hit za hitom.",
+      "focus": "を皮切りに",
+      "distractors": [
+       "をおいて",
+       "にもまして",
+       "に足る"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "n1-wokawakirini-5",
+      "text": "沖縄を皮切りに、各地で梅雨入りが発表された。",
+      "reading": "おきなわをかわきりに、かくちでつゆいりがはっぴょうされた。",
+      "translation": "Počevši od Okinawe, početak kišne sezone objavljivan je redom u raznim krajevima.",
+      "focus": "を皮切りに",
+      "distractors": [
+       "をおいて",
+       "にかこつけて",
+       "に至って"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-wokawakirini-6",
+      "text": "入院したのをきっかけに、たばこをやめた。",
+      "reading": "にゅういんしたのをきっかけに、たばこをやめた。",
+      "translation": "Boravak u bolnici bio je povod da prestanem pušiti.",
+      "focus": "をきっかけに",
+      "distractors": [
+       "を皮切りに",
+       "をおいて",
+       "にひきかえ"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 58,
+   "label": "を禁じ得ない (cannot help feeling)",
+   "lesson": {
+    "id": "n1-wokinjienai",
+    "level": "n1",
+    "title": "を禁じ得ない: ne moći suspregnuti osjećaj",
+    "summary": "Imenica osjećaja + を禁じ得ない u formalnom pisanom stilu kaže da govornik ne može zadržati osjećaj kao što su suze, ljutnja, iznenađenje ili suosjećanje.",
+    "pattern": [
+     "N (涙 / 怒り / 驚き / 同情) + を禁じ得ない"
+    ],
+    "body": [
+     "を禁じ得ない dolazi iza imenice osjećaja (涙, 怒り, 驚き, 同情, 寂しさ) i doslovno znači „ne mogu zabraniti“. Uzrok se obično navodi prije, s に ili には (彼の対応には, 突然の訃報に). Prošli oblik je 禁じ得なかった. Koristi se za govornikove vlastite osjećaje, u govorima, uvodnicima i formalnim tekstovima.",
+     "得る se ovdje čita え (禁じ得ない, きんじえない). Oblik pripada pisanom stilu; u govoru se kaže つい泣いてしまった ili 怒らずにはいられない.",
+     "U kontrastnom primjeru stoji ずにはいられない (抗議せずにはいられなかった): dolazi iza ない osnove glagola i znači da se ne možeš suzdržati od neke radnje. を禁じ得ない traži imenicu osjećaja s を. Česta je pogreška vezati を禁じ得ない uz glagol (笑うを禁じ得ない)."
+    ],
+    "examples": [
+     {
+      "id": "n1-wokinjienai-1",
+      "text": "被害者の話を聞き、涙を禁じ得なかった。",
+      "reading": "ひがいしゃのはなしをきき、なみだをきんじえなかった。",
+      "translation": "Slušajući priču žrtve, nisam mogao zadržati suze.",
+      "focus": "を禁じ得なかった",
+      "distractors": [
+       "を余儀なくされた",
+       "をものともしなかった",
+       "にたえなかった"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-wokinjienai-2",
+      "text": "彼の無責任な対応には、怒りを禁じ得ない。",
+      "reading": "かれのむせきにんなたいおうには、いかりをきんじえない。",
+      "translation": "Ne mogu se oteti ljutnji zbog njegova neodgovornog postupanja.",
+      "focus": "禁じ得ない",
+      "distractors": [
+       "余儀なくされない",
+       "ものともしない",
+       "皮切りにしない"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-wokinjienai-3",
+      "text": "突然の訃報に、驚きを禁じ得ない。",
+      "reading": "とつぜんのふほうに、おどろきをきんじえない。",
+      "translation": "Ne mogu sakriti zaprepaštenje zbog iznenadne vijesti o njegovoj smrti.",
+      "focus": "を禁じ得ない",
+      "distractors": [
+       "を余儀なくされる",
+       "をおいてない",
+       "にたえる"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-wokinjienai-4",
+      "text": "地方の衰退ぶりには、一抹の寂しさを禁じ得ない。",
+      "reading": "ちほうのすいたいぶりには、いちまつのさびしさをきんじえない。",
+      "translation": "Ne mogu se oteti blagoj tuzi kad vidim kako zamiru krajevi izvan velikih gradova.",
+      "focus": "得ない",
+      "distractors": [
+       "得る",
+       "かねない",
+       "がてら"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-wokinjienai-5",
+      "text": "家族を失った彼の境遇には、同情を禁じ得ない。",
+      "reading": "かぞくをうしなったかれのきょうぐうには、どうじょうをきんじえない。",
+      "translation": "Ne mogu a da ne suosjećam s njim, čovjekom koji je izgubio obitelj.",
+      "focus": "を禁じ得ない",
+      "distractors": [
+       "を余儀なくされる",
+       "をものともせず",
+       "を皮切りに"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-wokinjienai-6",
+      "text": "あまりの理不尽さに、抗議せずにはいられなかった。",
+      "reading": "あまりのりふじんさに、こうぎせずにはいられなかった。",
+      "translation": "Bilo je toliko nepravedno da nisam mogao a da ne prosvjedujem.",
+      "focus": "ずにはいられなかった",
+      "distractors": [
+       "を禁じ得なかった",
+       "ずくめだった",
+       "ないまでもなかった"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 59,
+   "label": "を余儀なくされる (be forced to)",
+   "lesson": {
+    "id": "n1-woyoginakusareru",
+    "level": "n1",
+    "title": "を余儀なくされる: biti prisiljen, nemati izbora",
+    "summary": "Imenica radnje + を余儀なくされる kaže da su okolnosti izvan nečije kontrole nekoga prisilile na nešto neželjeno: natjecanje je moralo biti otkazano.",
+    "pattern": [
+     "N (中止 / 引退 / 避難生活) + を余儀なくされる",
+     "uzrok + が + N + を余儀なくさせる (prisiljava nekoga na)"
+    ],
+    "body": [
+     "を余儀なくされる dolazi iza imenice radnje, često glagolske imenice (中止, 閉鎖, 引退, 変更, 避難生活), ili iza V-rječničkog oblika + こと. Uzrok je izvan subjektove kontrole i obično se navodi s で, により ili のため: tajfun, kriza, ozljeda. Aktivni oblik を余儀なくさせる uzima uzrok kao subjekt: 資金難が見直しを余儀なくさせた.",
+     "Izraz je formalan i čest u vijestima; ton je suzdržan, ali implicira žaljenje.",
+     "U kontrastnom primjeru stoji ざるを得ない (外出は控えざるを得ない): dolazi iza ない osnove glagola i izriče govornikovu vlastitu prosudbu da nema drugog načina. を余儀なくされる uzima imenicu i izvješćuje o nečemu što je nametnuto izvana. Česta je pogreška upotrijebiti を余儀なくされる za slobodnu odluku koju je netko jednostavno donio."
+    ],
+    "examples": [
+     {
+      "id": "n1-woyoginakusareru-1",
+      "text": "台風の影響で、大会の中止を余儀なくされた。",
+      "reading": "たいふうのえいきょうで、たいかいのちゅうしをよぎなくされた。",
+      "translation": "Zbog tajfuna bili su prisiljeni otkazati natjecanje.",
+      "focus": "を余儀なくされた",
+      "distractors": [
+       "を禁じ得なかった",
+       "をものともしなかった",
+       "を皮切りにした"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-woyoginakusareru-2",
+      "text": "資金難が、計画の見直しを余儀なくさせた。",
+      "reading": "しきんなんが、けいかくのみなおしをよぎなくさせた。",
+      "translation": "Financijske poteškoće prisilile su na reviziju plana.",
+      "focus": "させた",
+      "distractors": [
+       "された",
+       "させられた",
+       "なった"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-woyoginakusareru-3",
+      "text": "度重なるけがで、引退を余儀なくされた。",
+      "reading": "たびかさなるけがで、いんたいをよぎなくされた。",
+      "translation": "Zbog opetovanih ozljeda bio je prisiljen povući se.",
+      "focus": "余儀なくされた",
+      "distractors": [
+       "禁じ得なかった",
+       "ものともしなかった",
+       "おいてなかった"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-woyoginakusareru-4",
+      "text": "住民たちは長期間の避難生活を余儀なくされている。",
+      "reading": "じゅうみんたちはちょうきかんのひなんせいかつをよぎなくされている。",
+      "translation": "Stanovnici su već dugo prisiljeni živjeti izvan svojih domova kao evakuirani.",
+      "focus": "を余儀なくされている",
+      "distractors": [
+       "を禁じ得ない",
+       "を皮切りにしている",
+       "をおいてない"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-woyoginakusareru-5",
+      "text": "吹雪のため、車内で一夜を明かすことを余儀なくされた。",
+      "reading": "ふぶきのため、しゃないでいちやをあかすことをよぎなくされた。",
+      "translation": "Zbog mećave bili smo prisiljeni prenoćiti u vozilu.",
+      "focus": "余儀なく",
+      "distractors": [
+       "禁じ得ず",
+       "ものともせず",
+       "皮切りに"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-woyoginakusareru-6",
+      "text": "雨がひどいので、外出は控えざるを得ない。",
+      "reading": "あめがひどいので、がいしゅつはひかえざるをえない。",
+      "translation": "Kiša je tako jaka da mi ne preostaje ništa drugo nego ostati kod kuće.",
+      "focus": "ざるを得ない",
+      "distractors": [
+       "を余儀なくされる",
+       "ずにはおかない",
+       "ずくめだ"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 60,
+   "label": "をものともせず (undaunted by)",
+   "lesson": {
+    "id": "n1-womonotomosezu",
+    "level": "n1",
+    "title": "をものともせず: ne mareći za, usprkos",
+    "summary": "N + をものともせず hvali nekoga tko ide naprijed unatoč ozbiljnoj prepreci kao što su ozljeda, oluja ili protivljenje, a da ga ona ne obeshrabri.",
+    "pattern": [
+     "N (prepreka) + をものともせず(に)、(hrabra radnja)"
+    ],
+    "body": [
+     "をものともせず dolazi iza imenice koja imenuje teškoću ili prepreku: 大けが, 激しい雨, 周囲の反対, 危険. Glavna rečenica opisuje odlučnu radnju koja uspijeva ili izaziva divljenje. Govornik opisuje tuđu hrabrost, pa se izraz obično ne koristi za sebe.",
+     "Izraz je pisani, pripovjedni i pun divljenja, čest u sportskim izvješćima i vijestima.",
+     "U kontrastnom primjeru stoji にもかかわらず (体調が悪いにもかかわらず、出勤した): „unatoč“, neutralno dopuštanje koje dolazi iza imenica ili rečenica i ne nosi pohvalu. をものともせず dolazi samo iza imenice koja označava prepreku i izražava divljenje prema osobi. Česta je pogreška をものともせず za manju neugodnost ili za vlastite postupke."
+    ],
+    "examples": [
+     {
+      "id": "n1-womonotomosezu-1",
+      "text": "大けがをものともせず、最後まで試合に出続けた。",
+      "reading": "おおけがをものともせず、さいごまでしあいにでつづけた。",
+      "translation": "Ne obazirući se na tešku ozljedu, igrao je do samoga kraja.",
+      "focus": "をものともせず",
+      "distractors": [
+       "を余儀なくされ",
+       "をおいて",
+       "を禁じ得ず"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-womonotomosezu-2",
+      "text": "激しい雨をものともせず、ゴールまで走り抜いた。",
+      "reading": "はげしいあめをものともせず、ゴールまではしりぬいた。",
+      "translation": "Unatoč pljusku, istrčala je utrku sve do cilja.",
+      "focus": "をものともせず",
+      "distractors": [
+       "を皮切りに",
+       "をおいて",
+       "にかこつけて"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-womonotomosezu-3",
+      "text": "周囲の反対をものともせず、起業に踏み切った。",
+      "reading": "しゅういのはんたいをものともせず、きぎょうにふみきった。",
+      "translation": "Ne mareći za protivljenje okoline, odvažila se pokrenuti vlastiti posao.",
+      "focus": "をものともせず",
+      "distractors": [
+       "をおいて",
+       "に即して",
+       "を余儀なくされ"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-womonotomosezu-4",
+      "text": "救助隊は危険をものともせず、現場へ向かった。",
+      "reading": "きゅうじょたいはきけんをものともせず、げんばへむかった。",
+      "translation": "Spasilačka je ekipa, ne obazirući se na opasnost, krenula na mjesto nesreće.",
+      "focus": "をものともせず",
+      "distractors": [
+       "を禁じ得ず",
+       "を皮切りに",
+       "に足らず"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "n1-womonotomosezu-5",
+      "text": "体調が悪いにもかかわらず、出勤した。",
+      "reading": "たいちょうがわるいにもかかわらず、しゅっきんした。",
+      "translation": "Otišao sam na posao iako mi nije bilo dobro.",
+      "focus": "にもかかわらず",
+      "distractors": [
+       "をものともせず",
+       "をおいて",
+       "にひきかえ"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 60,
+   "label": "んがため (in order to)",
+   "lesson": {
+    "id": "n1-ngatame",
+    "level": "n1",
+    "title": "んがため: kako bi, isključivo s ciljem da",
+    "summary": "V-ない osnova + んがため(に) u književnom stilu izriče snažnu, isključivu svrhu: da bi pobijedio, nije birao sredstva.",
+    "pattern": [
+     "V-ない osnova + んがため(に) (する → せんがため)",
+     "V-ない osnova + んがための + N"
+    ],
+    "body": [
+     "んがため je stari voljni ん s が i ため. Dolazi iza ない osnove glagola (勝た, 養わ, 集め); する postaje せ (明らかにせんがため, 合格せんがため). Naglašava snažan cilj za koji subjekt ulaže velik ili krajnji napor. Ispred imenice postaje んがための, što često zvuči kritično (注目を集めんがための発言).",
+     "Izraz je književan i u govoru rijedak; ために je svakodnevni oblik, a べく formalni.",
+     "U kontrastnom primjeru stoji んばかり (あふれんばかりの笑顔): ista ない osnova i isti ん, ali u značenju „kao da će se preliti“, dakle opis jačine, a ne svrha. Česta je pogreška staviti rječnički oblik ispred んがため (勝つんがため)."
+    ],
+    "examples": [
+     {
+      "id": "n1-ngatame-1",
+      "text": "勝たんがため、手段を選ばなかった。",
+      "reading": "かたんがため、しゅだんをえらばなかった。",
+      "translation": "Da bi pobijedio, nije birao sredstva.",
+      "focus": "んがため",
+      "distractors": [
+       "んばかり",
+       "ずくめ",
+       "まじき"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-ngatame-2",
+      "text": "家族を養わんがために、昼も夜も働いた。",
+      "reading": "かぞくをやしなわんがために、ひるもよるもはたらいた。",
+      "translation": "Da bi prehranio obitelj, radio je danju i noću.",
+      "focus": "んがために",
+      "distractors": [
+       "んばかりに",
+       "まじく",
+       "べからず"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-ngatame-3",
+      "text": "真実を明らかにせんがため、証言台に立った。",
+      "reading": "しんじつをあきらかにせんがため、しょうげんだいにたった。",
+      "translation": "Svjedočila je na sudu kako bi istina izašla na vidjelo.",
+      "focus": "せんがため",
+      "distractors": [
+       "しんがため",
+       "せんばかり",
+       "すまじき"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-ngatame-4",
+      "text": "合格せんがために、睡眠時間を削って勉強した。",
+      "reading": "ごうかくせんがために、すいみんじかんをけずってべんきょうした。",
+      "translation": "Kako bih položio ispit, učio sam zakidajući si san.",
+      "focus": "がために",
+      "distractors": [
+       "ばかりに",
+       "がてら",
+       "そばから"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-ngatame-5",
+      "text": "注目を集めんがための発言としか思えない。",
+      "reading": "ちゅうもくをあつめんがためのはつげんとしかおもえない。",
+      "translation": "Ne mogu to shvatiti drukčije nego kao izjavu kojom se želi privući pozornost.",
+      "focus": "んがための",
+      "distractors": [
+       "まじき",
+       "ずくめの",
+       "べからず"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n1-ngatame-6",
+      "text": "あふれんばかりの笑顔で迎えてくれた。",
+      "reading": "あふれんばかりのえがおでむかえてくれた。",
+      "translation": "Dočekali su nas sa širokim, blistavim osmijehom.",
+      "focus": "んばかり",
+      "distractors": [
+       "んがため",
+       "ずくめ",
+       "まじき"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "んがため"
+    ]
+   }
+  }
+ ]
+}

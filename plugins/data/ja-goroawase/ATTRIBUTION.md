@@ -28,4 +28,4 @@ for the card, `将軍`: shogun); each server looks them up in its installed dict
 follow that dictionary's licence. The grammar lessons it names (`n5-counters`, `n3-tte`, `n4-to-iu`,
 `n4-you-ni-purpose`, `n4-sou-hearsay`, `n4-passive`, `n4-yasui-nikui`, `n3-ba-ii`) are those of the bundled
 `ja-grammar` pack. The source the file is generated from lives outside the repository (`gen.py` and its units);
-edit the generator, not the JSON, when it is at hand. `grammarLanguages` names `ja-grammar-de`, the same lessons explained in German, which a German interface shows when it is installed. This entry was added to the JSON by hand; add it to the generator too.
+edit the generator, not the JSON, when it is at hand. `grammarLanguages` names `ja-grammar-de` and `ja-grammar-hr`, the same lessons explained in German and in Croatian, which a German or Croatian interface shows when it is installed. This entry was added to the JSON by hand; add it to the generator too.

@@ -4799,7 +4799,8 @@
  ],
  "grammarLanguages": {
   "ja-grammar": {
-   "de": "ja-grammar-de"
+   "de": "ja-grammar-de",
+   "hr": "ja-grammar-hr"
   }
  }
 }

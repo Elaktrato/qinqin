@@ -32,6 +32,7 @@ func TestCommittedPackNotices(t *testing.T) {
 		"zh-grammar-hr":   {"CC BY-SA 4.0", "AI model", "not by a person", "Croatian-speaking teachers", "estimates", "Croatian", "zh-grammar"},
 		"ja-grammar":      {"CC BY-SA 4.0", "no grammar list", "not been reviewed by a native speaker"},
 		"ja-grammar-de":   {"CC BY-SA 4.0", "AI model", "not by a person", "German-speaking teachers", "estimates", "German", "ja-grammar"},
+		"ja-grammar-hr":   {"CC BY-SA 4.0", "AI model", "not by a person", "Croatian-speaking teachers", "estimates", "Croatian", "ja-grammar"},
 		"ja-exam-n1":      {"CC BY-SA 4.0", "not connected with them", "none is taken from a JLPT paper", "not been reviewed by a native speaker"},
 		"ja-exam-n2":      {"CC BY-SA 4.0", "not connected with them", "none is taken from a JLPT paper", "not been reviewed by a native speaker"},
 		"ja-exam-n3":      {"CC BY-SA 4.0", "not connected with them", "none is taken from a JLPT paper", "not been reviewed by a native speaker"},

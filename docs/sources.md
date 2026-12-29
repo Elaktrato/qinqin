@@ -139,11 +139,12 @@ unverified facts marked unverified) must stay the same in both places.
   Its N5 lessons carry one **grammar diagram** each (#276; `authored/diagrams.json`),
   the sentence's parts and their roles, also CC BY-SA 4.0, reviewed by agents acting as
   Japanese teachers (`DIAGRAMS-REVIEW.md`), not yet by a person.
-  **Japanische Grammatik auf Deutsch** (`ja-grammar-de`) (type `grammar`; bundled; #766): the same lessons, Japanese
-  examples, readings and diagrams explained in German for German speakers (`translationOf` `ja-grammar`,
-  `plugins/data/ja-grammar-de`, with `LICENSE`, `ATTRIBUTION.md` and `REVIEW.md`), the German text **written by an AI
-  model and reviewed in three rounds by agents acting as German-speaking teachers of Japanese, not by a person**;
-  CC BY-SA 4.0, same credit.
+  **Japanische Grammatik auf Deutsch** (`ja-grammar-de`) and **Japanska gramatika na hrvatskom** (`ja-grammar-hr`)
+  (type `grammar`; bundled; #766): the same lessons, Japanese examples, readings and diagrams explained in German and in
+  Croatian for their speakers (`translationOf` `ja-grammar`, `plugins/data/ja-grammar-de` and `ja-grammar-hr`, each with
+  `LICENSE`, `ATTRIBUTION.md` and `REVIEW.md`), the German and Croatian text **written by an AI model and reviewed in
+  three (German) and five (Croatian) rounds by agents acting as German- or Croatian-speaking teachers of Japanese, not
+  by a person**; CC BY-SA 4.0, same credit.
 - **Japanese practice exam (≈ JLPT N1)** (`ja-exam-n1`, type `exam`; bundled): practice-exam questions for
   vocabulary, grammar and reading at about JLPT N1 (#659), each tagged with its question type and the word or
   grammar lesson it tests, and the exam's layout (`paper.json`), **written for qinqin by the project and released

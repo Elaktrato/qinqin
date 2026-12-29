@@ -77,3 +77,5 @@ From round 3 on, change the text ONLY for a real error: something wrong about th
 changed against the source, a wrong example translation, ungrammatical or misspelled target language, a wrong
 grammar term, a broken house rule or pack-wide decision. Wording that is correct but could be smoother is a
 suggestion: list it, do not apply it. FIXES counts only real errors.
+- Chinese explanations (ko-zh, ja-zh): Korean person names stay in the Latin script of the source (Minsu, Minji, Jimin, Kim Minsu); do not invent hanzi for them (change 金民秀 back to Kim Minsu). Western names may be in Chinese characters (玛丽亚). 동생 is written 弟弟（妹妹） everywhere. 반말 is 半语, explained once per lesson where it appears.
+- Japanese explanations (ko-ja, zh-ja): the Korean style names stay in Hangul (해요체, 합니다체, 반말 with パンマル). 동생 is 弟（妹）.

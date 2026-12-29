@@ -1,0 +1,12 @@
+{
+	"of": "ja",
+	"heading": "# Japanese grammar explained in Croatian — coverage",
+	"source": "Japanese grammar explained in Croatian, for Croatian speakers. The JLPT publishes no grammar list. The selection and order of grammar points per level are\nqinqin’s own (docs/superpowers/specs/2026-11-21-ja-grammar-pack-design.md), not taken from JLPT\npreparation books or other published lists; the levels are estimates. Explanations, examples and\nexercises are qinqin’s own.",
+	"levels": {
+		"n5": "Razina N5 · Prve rečenice",
+		"n4": "Razina N4 · Japanski u svakodnevici",
+		"n3": "Razina N3 · Povezani govor",
+		"n2": "Razina N2 · Nijanse i stav",
+		"n1": "Razina N1 · Majstorstvo"
+	}
+}

@@ -869,9 +869,10 @@ func TestBundledChineseGrammarTwins(t *testing.T) {
 	checkGrammarTwins(t, "zh-grammar", "zh-grammar-de", "zh-grammar-hr")
 }
 
-// TestBundledJapaneseGrammarTwins does the same for the translations of ja-grammar: ja-grammar-de (German).
+// TestBundledJapaneseGrammarTwins does the same for the translations of ja-grammar: ja-grammar-de (German) and
+// ja-grammar-hr (Croatian).
 func TestBundledJapaneseGrammarTwins(t *testing.T) {
-	checkGrammarTwins(t, "ja-grammar", "ja-grammar-de")
+	checkGrammarTwins(t, "ja-grammar", "ja-grammar-de", "ja-grammar-hr")
 }
 
 // checkGrammarTwins fails unless every twin of srcID has srcID's levels and lessons in the same order, none naming
