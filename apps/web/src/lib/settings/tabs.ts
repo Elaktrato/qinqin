@@ -292,6 +292,24 @@ export function searchSettings(query: string, admin: boolean): SettingsScreen[] 
 	return hits.sort((a, b) => a.rank - b.rank).map((h) => h.screen);
 }
 
+/**
+ * searchAdmin: the server admin places (the admin home's rows) whose name or line has a word starting with every word
+ * of `query`, names that match first, so an admin's "smtp" or "budget" opens the place itself (the designer review:
+ * search found no admin section). Empty for an empty query.
+ */
+export function searchAdmin(query: string): AdminTileId[] {
+	const words = fold(query).split(/\s+/).filter(Boolean);
+	if (words.length === 0) return [];
+	const hits: { id: AdminTileId; rank: number }[] = [];
+	for (const id of ADMIN_GROUPS.flatMap((g) => g.tiles)) {
+		const name = fold(ADMIN_SECTION_LABELS[id]);
+		const text = `${name} ${fold(adminSectionSub(id))}`;
+		if (!words.every((w) => matches(text, w))) continue;
+		hits.push({ id, rank: words.every((w) => matches(name, w)) ? 0 : 1 });
+	}
+	return hits.sort((a, b) => a.rank - b.rank).map((h) => h.id);
+}
+
 /** screenParentLabel: the name of the screen a screen sits under (a search result's line), or undefined at the top. */
 export function screenParentLabel(screen: SettingsScreen): string | undefined {
 	const parent = PARENT[screen];
@@ -334,7 +352,14 @@ export {
 	parseAdminSection,
 	type AdminSection
 } from '#lib/admin/sections.ts';
-import { adminTitleParts, parseAdminSection } from '#lib/admin/sections.ts';
+import {
+	ADMIN_GROUPS,
+	ADMIN_SECTION_LABELS,
+	adminSectionSub,
+	adminTitleParts,
+	parseAdminSection,
+	type AdminTileId
+} from '#lib/admin/sections.ts';
 
 /**
  * settingsTitleParts is the document title of a Settings view, most specific first: "Users · Server admin ·

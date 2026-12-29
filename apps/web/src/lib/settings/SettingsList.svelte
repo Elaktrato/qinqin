@@ -20,10 +20,12 @@
 		screenLabel,
 		screenParentLabel,
 		screenSub,
+		searchAdmin,
 		searchSettings,
 		settingsHref,
 		type SettingsScreen
 	} from './tabs';
+	import { ADMIN_SECTION_LABELS, adminSectionHref } from '#lib/admin/sections.ts';
 
 	let { current = null, heading = 1 }: { current?: SettingsScreen | null; heading?: 1 | 2 } = $props();
 
@@ -36,11 +38,14 @@
 	let query = $state('');
 	const searching = $derived(query.trim() !== '');
 	const found = $derived(searchSettings(query, admin));
+	// An admin's search also finds the places of Server admin (smtp, budget, sign-up).
+	const foundAdmin = $derived(admin ? searchAdmin(query) : []);
+	const total = $derived(found.length + foundAdmin.length);
 	const status = $derived(
 		!searching
 			? ''
-			: found.length > 0
-				? t('settings.search.results', { count: found.length })
+			: total > 0
+				? t('settings.search.results', { count: total })
 				: t('settings.search.none', { query: query.trim() })
 	);
 
@@ -66,11 +71,11 @@
 		<SearchField label={t('settings.search.label')} placeholder={t('settings.search.label')} bind:value={query} />
 	</div>
 	<!-- One live line: the count for a screen reader while results show, the "nothing found" line itself otherwise. -->
-	<p class:visually-hidden={!searching || found.length > 0} class:none={searching && found.length === 0} role="status">
+	<p class:visually-hidden={!searching || total > 0} class:none={searching && total === 0} role="status">
 		{status}
 	</p>
 	{#if searching}
-		{#if found.length > 0}
+		{#if total > 0}
 			<div class="results">
 				{#each found as screen (screen)}
 					<Row
@@ -78,6 +83,13 @@
 						sub={screenParentLabel(screen) ?? screenSub(screen)}
 						href={settingsHref(screen)}
 						current={current === screen}
+					/>
+				{/each}
+				{#each foundAdmin as place (place)}
+					<Row
+						label={ADMIN_SECTION_LABELS[place]}
+						sub={ADMIN_SECTION_LABELS.home}
+						href={adminSectionHref(place)}
 					/>
 				{/each}
 			</div>

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
 	screenSub,
+	searchAdmin,
 	searchSettings,
 	ADMIN_SECTIONS,
 	adminSectionHref,
@@ -130,7 +131,16 @@ describe('hrefs and the way back', () => {
 			expect(screenParentHref(s)).toBe('/settings?tab=account');
 		expect(screenParentHref('access')).toBe('/settings?tab=appearance');
 		// The designer review: these are rows of the list itself now.
-		for (const s of ['known', 'timeoff', 'scheduling', 'studymore', 'tokens', 'yourdata', 'privacy', 'report'] as const)
+		for (const s of [
+			'known',
+			'timeoff',
+			'scheduling',
+			'studymore',
+			'tokens',
+			'yourdata',
+			'privacy',
+			'report'
+		] as const)
 			expect(screenParentHref(s)).toBe('/settings');
 		expect(
 			[
@@ -203,6 +213,17 @@ describe('the list lines and Search settings (the settings clean-up)', () => {
 		expect(searchSettings('interface language', false)).toContain('language');
 		expect(searchSettings('dark mode', false)).toContain('appearance');
 		expect(searchSettings('zzzz-nothing', false)).toEqual([]);
+		// The designer review's misses: download, furigana, community.
+		expect(searchSettings('download', false)).toContain('yourdata');
+		expect(searchSettings('furigana', false)).toContain('display');
+		expect(searchSettings('community', false)).toContain('features');
+	});
+
+	it('finds the places of Server admin by their name or line', () => {
+		expect(searchAdmin('smtp')).toEqual(['email']);
+		expect(searchAdmin('budget')).toEqual(['ai']);
+		expect(searchAdmin('invite')[0]).toBe('signups');
+		expect(searchAdmin('')).toEqual([]);
 	});
 
 	it('needs every word; Server admin only for an administrator; never a dictionary page (it needs an id)', () => {

@@ -33,16 +33,25 @@ describe('AdminHome', () => {
 		const totals = await screen.findByRole('region', { name: 'Server totals' });
 		expect(await within(totals).findByText('14')).toBeTruthy();
 		expect(within(totals).getByText('active this week')).toBeTruthy();
-		for (const group of ['People', 'Server', 'Content'])
+		for (const group of [
+			'People',
+			'Sign-in and security',
+			'Learning content',
+			'Server',
+			'Community and feedback',
+			'Maintenance'
+		])
 			expect(screen.getByRole('heading', { name: group })).toBeTruthy();
-		expect(screen.getByRole('link', { name: /^Sign-up/ }).textContent).toContain('2');
-		expect(screen.getByRole('link', { name: /^Moderation/ }).getAttribute('href')).toBe(
+		// Each place says what its page holds (the designer review).
+		expect(screen.getByRole('link', { name: /^Email/ }).textContent).toContain('SMTP');
+		expect(screen.getByRole('link', { name: /^Sign-up and invites/ }).textContent).toContain('2');
+		expect(screen.getByRole('link', { name: /^Reports about people/ }).getAttribute('href')).toBe(
 			'/settings?tab=admin&section=reports'
 		);
 		expect(screen.getByRole('link', { name: /^Packs/ }).getAttribute('href')).toBe(
 			'/settings?tab=admin&section=packs'
 		);
-		expect(screen.getByRole('link', { name: 'Log' }).getAttribute('href')).toBe(
+		expect(screen.getByRole('link', { name: /^Activity log/ }).getAttribute('href')).toBe(
 			'/settings?tab=admin&section=audit'
 		);
 	});
@@ -60,10 +69,10 @@ describe('AdminHome', () => {
 		expect(dashboardHealth).toHaveBeenCalledTimes(1);
 	});
 
-	it('keeps the grid when the totals cannot be loaded', async () => {
+	it('keeps the list when the totals cannot be loaded', async () => {
 		vi.mocked(getDashboard).mockRejectedValue(new Error('down'));
 		render(AdminHome, { context: testContext().context });
 		expect(await screen.findByText('The totals can’t be loaded right now.')).toBeTruthy();
-		expect(screen.getByRole('link', { name: 'Accounts' })).toBeTruthy();
+		expect(screen.getByRole('link', { name: /^Accounts/ })).toBeTruthy();
 	});
 });

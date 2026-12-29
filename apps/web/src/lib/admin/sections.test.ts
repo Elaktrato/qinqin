@@ -6,6 +6,7 @@ import {
 	ADMIN_SECTION_LABELS,
 	adminHomeHref,
 	adminSectionHref,
+	adminSectionSub,
 	adminTiles,
 	adminUserHref,
 	parseAdminSection
@@ -37,32 +38,18 @@ describe('admin sections (#367)', () => {
 		for (const s of ADMIN_SECTIONS) expect(ADMIN_SECTION_LABELS[s]).not.toBe('');
 	});
 
-	it('lays the grid out in three groups, every section tile at most once', () => {
-		expect(ADMIN_GROUPS.map((g) => g.id)).toEqual(['people', 'server', 'content']);
+	it('lays the home out in six groups, every place at most once (the designer review)', () => {
+		expect(ADMIN_GROUPS.map((g) => [g.id, g.tiles])).toEqual([
+			['people', ['users', 'signups', 'groups', 'roles', 'overview']],
+			['security', ['security', 'signin']],
+			['content', ['languages', 'packs', 'speech', 'defaults']],
+			['server', ['email', 'ai', 'branding', 'storage', 'inactivity']],
+			['community', ['reports', 'problems', 'announcements']],
+			['maintenance', ['health', 'backup', 'updates', 'audit', 'dashboard']]
+		]);
 		const ids = ADMIN_GROUPS.flatMap((g) => g.tiles);
 		expect(new Set(ids).size).toBe(ids.length);
-		expect(ADMIN_GROUPS[0].tiles).toEqual(['users', 'overview', 'roles', 'groups', 'signups']);
-		expect(ADMIN_GROUPS[1].tiles).toEqual([
-			'security',
-			'signin',
-			'packs',
-			'languages',
-			'ai',
-			'speech',
-			'email',
-			'backup',
-			'updates',
-			'health'
-		]);
-		expect(ADMIN_GROUPS[2].tiles).toEqual([
-			'defaults',
-			'storage',
-			'reports',
-			'problems',
-			'announcements',
-			'inactivity',
-			'branding'
-		]);
+		for (const id of ids) expect(adminSectionSub(id), id).not.toBe('');
 	});
 
 	it('gives tiles their badges from the server totals only', () => {
