@@ -72,6 +72,31 @@ func open(dir string) (io.ReadCloser, error) {
 	return os.Open(filepath.Join(dir, File))
 }
 
+// CheckPack validates the family pack p as Import does (the manifest, then the whole data file, ParseLinks) without
+// writing: an upload is checked before its licence review. Errors are pack.ErrInvalidPack.
+func CheckPack(p pack.Pack) ([]Link, error) {
+	m := p.Manifest
+	if err := m.Validate(); err != nil {
+		return nil, fmt.Errorf("%w: %v", pack.ErrInvalidPack, err)
+	}
+	if m.Type != Type {
+		return nil, fmt.Errorf("%w: %q is a %s pack, not a family pack", pack.ErrInvalidPack, m.ID, m.Type)
+	}
+	if m.Format != Format {
+		return nil, fmt.Errorf("%w: family pack %s: format %q is not %s", pack.ErrInvalidPack, m.ID, m.Format, Format)
+	}
+	f, err := open(p.Dir)
+	if err != nil {
+		return nil, fmt.Errorf("%w: family pack %s: %v", pack.ErrInvalidPack, m.ID, err)
+	}
+	defer f.Close()
+	links, err := ParseLinks(f)
+	if err != nil {
+		return nil, fmt.Errorf("%w: family pack %s: %v", pack.ErrInvalidPack, m.ID, err)
+	}
+	return links, nil
+}
+
 // Import installs the family pack p (type families, format families-tsv):
 // the data file is parsed completely (ParseLinks), then ONE transaction
 // upserts the family_packs row (clearing an uninstall) and, when it
@@ -80,23 +105,9 @@ func open(dir string) (io.ReadCloser, error) {
 // nothing behind.
 func Import(ctx context.Context, sqlDB *sql.DB, p pack.Pack) (Result, error) {
 	m := p.Manifest
-	if err := m.Validate(); err != nil {
-		return Result{}, fmt.Errorf("%w: %v", pack.ErrInvalidPack, err)
-	}
-	if m.Type != Type {
-		return Result{}, fmt.Errorf("%w: %q is a %s pack, not a family pack", pack.ErrInvalidPack, m.ID, m.Type)
-	}
-	if m.Format != Format {
-		return Result{}, fmt.Errorf("%w: family pack %s: format %q is not %s", pack.ErrInvalidPack, m.ID, m.Format, Format)
-	}
-	f, err := open(p.Dir)
+	links, err := CheckPack(p)
 	if err != nil {
-		return Result{}, fmt.Errorf("%w: family pack %s: %v", pack.ErrInvalidPack, m.ID, err)
-	}
-	links, err := ParseLinks(f)
-	f.Close()
-	if err != nil {
-		return Result{}, fmt.Errorf("%w: family pack %s: %v", pack.ErrInvalidPack, m.ID, err)
+		return Result{}, err
 	}
 	h := sha256.New()
 	for _, l := range links {

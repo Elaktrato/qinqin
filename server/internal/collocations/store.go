@@ -57,29 +57,40 @@ func open(dir string) (io.ReadCloser, error) {
 	return os.Open(filepath.Join(dir, File))
 }
 
+// CheckPack validates the collocation pack p as Import does (the manifest, then the whole data file, ParseRows) without
+// writing: an upload is checked before its licence review. Errors are pack.ErrInvalidPack.
+func CheckPack(p pack.Pack) ([]Row, error) {
+	m := p.Manifest
+	if err := m.Validate(); err != nil {
+		return nil, fmt.Errorf("%w: %v", pack.ErrInvalidPack, err)
+	}
+	if m.Type != Type {
+		return nil, fmt.Errorf("%w: %q is a %s pack, not a collocation pack", pack.ErrInvalidPack, m.ID, m.Type)
+	}
+	if m.Format != Format {
+		return nil, fmt.Errorf("%w: collocation pack %s: format %q is not %s", pack.ErrInvalidPack, m.ID, m.Format, Format)
+	}
+	f, err := open(p.Dir)
+	if err != nil {
+		return nil, fmt.Errorf("%w: collocation pack %s: %v", pack.ErrInvalidPack, m.ID, err)
+	}
+	defer f.Close()
+	rows, err := ParseRows(f)
+	if err != nil {
+		return nil, fmt.Errorf("%w: collocation pack %s: %v", pack.ErrInvalidPack, m.ID, err)
+	}
+	return rows, nil
+}
+
 // Import installs the collocation pack p (type collocations, format collocations-tsv): the data file is parsed
 // completely (ParseRows), then ONE transaction upserts the collocation_packs row (clearing an uninstall) and, when it
 // changed, replaces the pack's rows. The language is stored as its primary subtag. A malformed pack is
 // pack.ErrInvalidPack and leaves nothing behind.
 func Import(ctx context.Context, sqlDB *sql.DB, p pack.Pack) (Result, error) {
 	m := p.Manifest
-	if err := m.Validate(); err != nil {
-		return Result{}, fmt.Errorf("%w: %v", pack.ErrInvalidPack, err)
-	}
-	if m.Type != Type {
-		return Result{}, fmt.Errorf("%w: %q is a %s pack, not a collocation pack", pack.ErrInvalidPack, m.ID, m.Type)
-	}
-	if m.Format != Format {
-		return Result{}, fmt.Errorf("%w: collocation pack %s: format %q is not %s", pack.ErrInvalidPack, m.ID, m.Format, Format)
-	}
-	f, err := open(p.Dir)
+	rows, err := CheckPack(p)
 	if err != nil {
-		return Result{}, fmt.Errorf("%w: collocation pack %s: %v", pack.ErrInvalidPack, m.ID, err)
-	}
-	rows, err := ParseRows(f)
-	f.Close()
-	if err != nil {
-		return Result{}, fmt.Errorf("%w: collocation pack %s: %v", pack.ErrInvalidPack, m.ID, err)
+		return Result{}, err
 	}
 	h := sha256.New()
 	for _, r := range rows {

@@ -74,6 +74,31 @@ func open(dir string) (io.ReadCloser, error) {
 	return os.Open(filepath.Join(dir, File))
 }
 
+// CheckPack validates the saying pack p as Import does (the manifest, then the whole data file, Parse) without
+// writing: an upload is checked before its licence review. Errors are pack.ErrInvalidPack.
+func CheckPack(p pack.Pack) ([]Saying, error) {
+	m := p.Manifest
+	if err := m.Validate(); err != nil {
+		return nil, fmt.Errorf("%w: %v", pack.ErrInvalidPack, err)
+	}
+	if m.Type != Type {
+		return nil, fmt.Errorf("%w: %q is a %s pack, not a saying pack", pack.ErrInvalidPack, m.ID, m.Type)
+	}
+	if m.Format != Format {
+		return nil, fmt.Errorf("%w: saying pack %s: format %q is not %s", pack.ErrInvalidPack, m.ID, m.Format, Format)
+	}
+	f, err := open(p.Dir)
+	if err != nil {
+		return nil, fmt.Errorf("%w: saying pack %s: %v", pack.ErrInvalidPack, m.ID, err)
+	}
+	defer f.Close()
+	list, err := Parse(f)
+	if err != nil {
+		return nil, fmt.Errorf("%w: saying pack %s: %v", pack.ErrInvalidPack, m.ID, err)
+	}
+	return list, nil
+}
+
 // Import installs the saying pack p (type sayings, format sayings-jsonl):
 // the data file is parsed completely (Parse), then ONE transaction upserts
 // the saying_packs row (clearing an uninstall) and, when it changed,
@@ -81,23 +106,9 @@ func open(dir string) (io.ReadCloser, error) {
 // subtag. A malformed pack is pack.ErrInvalidPack and leaves nothing behind.
 func Import(ctx context.Context, sqlDB *sql.DB, p pack.Pack) (Result, error) {
 	m := p.Manifest
-	if err := m.Validate(); err != nil {
-		return Result{}, fmt.Errorf("%w: %v", pack.ErrInvalidPack, err)
-	}
-	if m.Type != Type {
-		return Result{}, fmt.Errorf("%w: %q is a %s pack, not a saying pack", pack.ErrInvalidPack, m.ID, m.Type)
-	}
-	if m.Format != Format {
-		return Result{}, fmt.Errorf("%w: saying pack %s: format %q is not %s", pack.ErrInvalidPack, m.ID, m.Format, Format)
-	}
-	f, err := open(p.Dir)
+	list, err := CheckPack(p)
 	if err != nil {
-		return Result{}, fmt.Errorf("%w: saying pack %s: %v", pack.ErrInvalidPack, m.ID, err)
-	}
-	list, err := Parse(f)
-	f.Close()
-	if err != nil {
-		return Result{}, fmt.Errorf("%w: saying pack %s: %v", pack.ErrInvalidPack, m.ID, err)
+		return Result{}, err
 	}
 	h := sha256.New()
 	enc := json.NewEncoder(h)

@@ -55,10 +55,13 @@ const (
 	NameSentences  = "sentences"
 	NameBookmarks  = "library/bookmarks"
 	NameHighlights = "library/highlights"
+	// NameExplanations: the saved "Explain this sentence" answers, for
+	// information only (a restore keeps this server's).
+	NameExplanations = "explanations"
 )
 
 // Families lists every JSONL family.
-var Families = []string{FamEvents, NameRows, NameOverlays, NameSentences, NameBookmarks, NameHighlights}
+var Families = []string{FamEvents, NameRows, NameOverlays, NameSentences, NameBookmarks, NameHighlights, NameExplanations}
 
 // Kinds of a known archive entry name.
 const (
@@ -73,7 +76,7 @@ var (
 		NameManifest: true, NameAccount: true, NameRefEntries: true, NameRefDicts: true,
 		NameRefSentences: true, NameWorkspaces: true, NameBooks: true, NameAvatar: true,
 	}
-	partName = regexp.MustCompile(`^(events|rows|overlays|sentences|library/bookmarks|library/highlights)/\d{6}\.jsonl$`)
+	partName = regexp.MustCompile(`^(events|rows|overlays|sentences|library/bookmarks|library/highlights|explanations)/\d{6}\.jsonl$`)
 )
 
 // KnownName classifies an archive entry name. Only the names of format v1
@@ -416,6 +419,19 @@ type Highlight struct {
 	Note      string `json:"note"`
 	CreatedAt string `json:"createdAt"`
 	UpdatedAt string `json:"updatedAt"`
+}
+
+// Explanation is one saved "Explain this sentence" answer (explain/README.md):
+// the sentence, its language and explanation language, the answer as saved
+// (JSON: translation, words, grammar), and what wrote it when.
+type Explanation struct {
+	Language            string          `json:"language"`
+	ExplanationLanguage string          `json:"explanationLanguage"`
+	Sentence            string          `json:"sentence"`
+	Answer              json.RawMessage `json:"answer"`
+	Provider            string          `json:"provider"`
+	Model               string          `json:"model"`
+	CreatedAt           string          `json:"createdAt"`
 }
 
 // AppVersion is written to manifests; informational only. The binary sets it
