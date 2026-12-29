@@ -1675,7 +1675,7 @@
           "translation": "Wer hat angerufen?",
           "focus": "누가",
           "distractors": [
-            "누구",
+            "누구가",
             "누구를"
           ],
           "noOrder": true
@@ -2316,7 +2316,7 @@
         "= 안 + Verb: 안 먹어요"
       ],
       "body": [
-        "-지 않다 hängt an jeden Stamm und wird wie 않다 konjugiert (않아요, 않았어요, 않습니다): 저는 커피를 마시지 않아요 (ich trinke keinen Kaffee), 그 영화는 재미있지 않았어요 (der Film war nicht interessant). Es sagt dasselbe wie die kurze Verneinung mit 안, ist aber häufiger in Schrift, in förmlicher Rede und bei langen Verben und Adjektiven, wo 안 in der Mitte ungeschickt klänge: 깨끗하지 않아요.",
+        "-지 않다 hängt an jeden Stamm und wird wie 않다 konjugiert (않아요, 않았어요, 않습니다): 저는 커피를 마시지 않아요 (ich trinke keinen Kaffee), 그 영화는 재미있지 않았어요 (der Film war nicht interessant). Es sagt dasselbe wie die kurze Verneinung mit 안, ist aber häufiger in Schrift, in förmlicher Rede und bei langen Verben und Adjektiven. Bei Nomen + 하다-Verben steht 안 in der kurzen Form in der Mitte: 공부하지 않아요 = 공부 안 해요.",
         "Die Aussprache ist gespannt: 먹지 않아요 (gesprochen 먹찌 아나요). In Fragen bittet -지 않아요? um Zustimmung wie „nicht wahr?“: 이거 좀 비싸지 않아요? (Ist das nicht ein bisschen teuer?). Für „nicht können“ heißt die lange Form -지 못하다 (nächste Lektion), für „bitte nicht“ -지 마세요."
       ],
       "examples": [
@@ -4750,7 +4750,7 @@
           "id": "l3-eul-3",
           "text": "먹을 음식을 샀어요.",
           "reading": "머글 음시글 사써요.",
-          "translation": "Ich habe Essen gekauft, das wir essen werden.",
+          "translation": "Ich habe etwas zu essen gekauft.",
           "focus": "먹을",
           "distractors": [
             "먹기",
@@ -5886,7 +5886,7 @@
         "kurz -다: 가다 말았어요"
       ],
       "body": [
-        "-다가 bezeichnet eine Handlung, die von einer anderen unterbrochen wird oder in sie übergeht: 학교에 가다가 친구를 만났어요 (auf dem Weg zur Schule habe ich einen Freund getroffen), 책을 읽다가 잠이 들었어요 (beim Lesen bin ich eingeschlafen). Dieselbe Person tut beides, und die Zeitform steht am letzten Verb.",
+        "-다가 bezeichnet eine Handlung, die von einer anderen unterbrochen wird oder in sie übergeht: 학교에 가다가 친구를 만났어요 (auf dem Weg zur Schule habe ich einen Freund getroffen), 책을 읽다가 잠이 들었어요 (beim Lesen bin ich eingeschlafen). Meist tut dieselbe Person beides, und die Zeitform steht am letzten Verb.",
         "Mit -았/었다가 war die erste Handlung abgeschlossen und wurde dann umgekehrt oder fortgesetzt: 창문을 열었다가 닫았어요 (ich habe das Fenster aufgemacht und dann wieder zugemacht), 편의점에 갔다가 올게요 (ich gehe kurz in den Laden und komme wieder). Gesprochen fällt 가 oft weg: 가다 넘어졌어요."
       ],
       "examples": [
@@ -6122,7 +6122,7 @@
         "Nomen + 이라고 / 라고: 학생이라고, 의사라고"
       ],
       "body": [
-        "Die indirekte Rede baut auf der schlichten Stilebene auf. Verben im Präsens nehmen -ㄴ다 nach Vokal und -는다 nach Konsonant, Adjektive und 있다/없다 nehmen -다, und 이다 wird zu -(이)라: 민수 씨가 내일 온다고 했어요 (Minsu sagte, er komme morgen), 날씨가 춥다고 해요 (man sagt, es sei kalt), 그 사람이 의사라고 했어요 (er sagte, er sei Arzt).",
+        "Die indirekte Rede baut auf der schlichten Stilebene auf. Verben im Präsens nehmen -ㄴ다 nach Vokal und -는다 nach Konsonant (ㄹ-Stämme verlieren das ㄹ: 만든다고), Adjektive und 있다/없다 nehmen -다, und 이다 wird zu -(이)라: 민수 씨가 내일 온다고 했어요 (Minsu sagte, er komme morgen), 날씨가 춥다고 해요 (man sagt, es sei kalt), 그 사람이 의사라고 했어요 (er sagte, er sei Arzt).",
         "Die Vergangenheit ist -았/었다고 und die Zukunft -(으)ㄹ 거라고: 어제 영화를 봤다고 했어요, 내일 비가 올 거라고 했어요. 하다 kann durch andere Verben des Sagens ersetzt werden: 말하다, 듣다 (hören), 생각하다 (denken): 맛있다고 들었어요 (ich habe gehört, es sei lecker)."
       ],
       "examples": [
@@ -6619,7 +6619,7 @@
       ],
       "body": [
         "-기로 하다 steht fast immer in der Vergangenheit, weil die Entscheidung gefallen ist: 오늘부터 담배를 끊기로 했어요 (ich habe beschlossen, ab heute nicht mehr zu rauchen), 우리 주말에 등산하기로 했어요 (wir haben vereinbart, am Wochenende wandern zu gehen). Es kann um einen selbst oder um eine Abmachung mit anderen gehen. Im Präsens schlägt -기로 해요 eine Abmachung vor: 우리 내일 다시 만나기로 해요 (lass uns ausmachen, dass wir uns morgen wieder treffen).",
-        "Bei einer verneinten Entscheidung steht die Verneinung vor -기로: 다시는 늦지 않기로 했어요 (ich habe beschlossen, nie wieder zu spät zu kommen). 하다 kann durch Verben wie 결정하다 (entscheiden), 약속하다 (versprechen) und 결심하다 (sich vornehmen) ersetzt werden."
+        "Bei einer verneinten Entscheidung steht die Verneinung vor -기로: 다시는 늦지 않기로 했어요 (ich habe beschlossen, nie wieder zu spät zu kommen). Auch -지 말기로 하다 ist üblich: 늦지 말기로 했어요. 하다 kann durch Verben wie 결정하다 (entscheiden), 약속하다 (versprechen) und 결심하다 (sich vornehmen) ersetzt werden."
       ],
       "examples": [
         {
@@ -6822,7 +6822,7 @@
           "focus": "길이에요",
           "distractors": [
             "길에요",
-            "길이요"
+            "길예요"
           ],
           "noOrder": true
         },
@@ -8110,7 +8110,7 @@
       ],
       "body": [
         "-(으)ㄹ래요 drückt einen persönlichen Wunsch oder eine spontane Wahl aus, typisch beim Bestellen oder Entscheiden: 저는 비빔밥 먹을래요 (ich nehme Bibimbap), 오늘은 그냥 집에 있을래요 (heute bleibe ich, glaube ich, einfach zu Hause). In Fragen erkundigt es sich nach dem Wunsch des Gegenübers: 같이 영화 볼래요? (Willst du mit mir einen Film sehen?).",
-        "Es ist informell; gegenüber Höhergestellten nimmt man -(으)시겠어요? (뭐 드시겠어요?). Vergleiche -(으)ㄹ게요, ein Versprechen mit Rücksicht auf das Gegenüber (제가 할게요, ich mache das für Sie), während -(으)ㄹ래요 um den eigenen Wunsch geht. Möglich sind nur Aussagen in der ersten Person und Fragen in der zweiten."
+        "Es ist locker-höflich; gegenüber Älteren und Höhergestellten nimmt man das honorative -(으)실래요? (뭐 드실래요?) oder das förmlichere -(으)시겠어요? (뭐 드시겠어요?). Vergleiche -(으)ㄹ게요, ein Versprechen mit Rücksicht auf das Gegenüber (제가 할게요, ich mache das für Sie), während -(으)ㄹ래요 um den eigenen Wunsch geht. Möglich sind nur Aussagen in der ersten Person und Fragen in der zweiten."
       ],
       "examples": [
         {

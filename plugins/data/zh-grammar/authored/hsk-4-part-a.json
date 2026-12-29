@@ -679,7 +679,7 @@
           "多么 + Adj + 啊！"
         ],
         "body": [
-          "十分 (shífēn) is a written-style very: 十分高兴. 更加 (gèngjiā) is a fuller form of 更, even more, often in comparisons over time: 空气更加新鲜了. 稍 (shāo) and 稍微 (shāowēi) mean slightly; they rarely stand alone and usually take 一点儿, 一下 or 有点儿: 稍等一下, 稍微有点儿大.",
+          "十分 (shífēn) is a more formal very than 很: 十分高兴. 更加 (gèngjiā) is a fuller form of 更, even more, often in comparisons over time: 空气更加新鲜了. 稍 (shāo) and 稍微 (shāowēi) mean slightly; they rarely stand alone and usually take 一点儿, 一下 or 有点儿: 稍等一下, 稍微有点儿大.",
           "尤其 (yóuqí) picks out one item from a group: 我喜欢运动，尤其是游泳. 多么 (duōme) makes an exclamation and normally ends with 啊: 多么美啊！. It does not go in a plain statement.",
           "The contrast example uses 有点儿 (a bit, usually for something unwelcome), from HSK 2: 今天有点儿冷. It goes before the adjective; 一点儿 goes after it (冷一点儿), so 今天一点儿冷 is wrong.",
           "Common mistake: 多么 in a plain statement, as in 这里多么美. Make it an exclamation with 啊 (这里多么美啊！), or use 十分 for a statement."
@@ -2156,7 +2156,7 @@
           "确实 / 只好 / 差（一）点儿 + V"
         ],
         "body": [
-          "正好 (zhènghǎo) says the timing or amount is just right, often by luck: 你来得正好, 我正好有空. 千万 (qiānwàn) strongly urges or warns and comes before 要, 别 or 不要: 你千万别告诉他. 确实 (quèshí) confirms that something really is so: 他说的确实是真的.",
+          "正好 (zhènghǎo) says the timing or amount is just right, often by luck: 你来得正好, 我正好有空. 千万 (qiānwàn) strongly urges or warns and usually comes before 要, 别 or 不要: 你千万别告诉他. A few verbs such as 小心 and 注意 can follow it directly: 千万小心. 确实 (quèshí) confirms that something really is so: 他说的确实是真的.",
           "只好 (zhǐhǎo) says there was no better choice: 没有车了，我们只好走回家. 差点儿 (chàdiǎnr), also 差一点儿, says something almost happened but did not: 我差点儿迟到了, 我差一点儿忘了你的生日.",
           "The contrast example uses 一定 (surely, must), from HSK 2: 他一定是生病了. 一定 can make a confident guess in a statement; 千万 only urges or warns, so 他千万是生病了 is wrong.",
           "Common mistake: 千万去 with nothing between. Keep 要 or 别: 你千万要去."
@@ -2434,7 +2434,7 @@
           {
             "id": "hsk4-prep-zi-dang-suizhe-7",
             "text": "他从小就喜欢画画。",
-            "reading": "tā cóng xiǎo jiù xǐhuan huà huà.",
+            "reading": "tā cóngxiǎo jiù xǐhuan huà huà.",
             "translation": "He has loved drawing since he was little.",
             "focus": "从",
             "distractors": [

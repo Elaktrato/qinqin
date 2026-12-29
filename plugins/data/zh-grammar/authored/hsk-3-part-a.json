@@ -2588,7 +2588,7 @@
         "id": "hsk3-yibian",
         "level": "hsk-3",
         "title": "一边……一边……: doing two things at once",
-        "summary": "一边 before each of two verbs says one person does both actions at the same time.",
+        "summary": "一边 before each of two verbs says two actions happen at the same time, usually done by one person.",
         "pattern": [
           "A + 一边 + V1 (+ O)，一边 + V2 (+ O)",
           "A + 边 + V1 + 边 + V2"
@@ -4133,7 +4133,7 @@
             "id": "hsk3-budan-erqie-keshi-ranhou-1",
             "text": "我哥哥不但会做饭，而且做得很好吃。",
             "reading": "wǒ gēge búdàn huì zuò fàn, érqiě zuò de hěn hǎochī.",
-            "translation": "My elder brother not only can cook, his cooking is delicious.",
+            "translation": "Not only can my elder brother cook, but his cooking is also delicious.",
             "focus": "不但",
             "distractors": [
               "虽然",
@@ -4401,7 +4401,7 @@
           "一 + M + 一 + M (+ 地) + V"
         ],
         "body": [
-          "In an appositive phrase two parts name the same people or thing: 我们俩, 你们两个, 他们大家, 首都北京, 我的朋友小王. 俩 (liǎ) already means two people, so it never takes 个.",
+          "In an appositive phrase two parts name the same people or thing: 我们俩, 你们两个, 他们大家, 首都北京, 我的朋友小王. 俩 (liǎ) already means 两个, so it never takes 个.",
           "Verb-complement phrases at this level put 得 or 不 between the verb and its complement to say can or cannot (听得懂, 听不懂), or put 得 before a description of how the action turned out (说得太快, 写得很漂亮). A doubled number + measure means one after another, step by step: 一个一个进来, 一口一口地喝, 一天一天长大.",
           "The contrast example uses 个个 (row 11): 这些苹果个个都很甜. A doubled measure without a number means every one, all of them; 一个一个 with the number describes the manner, one at a time. Common mistake: 我们俩个. Say 我们俩 or 我们两个."
         ],

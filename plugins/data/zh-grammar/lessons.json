@@ -82,15 +82,15 @@
         "第 + number"
       ],
       "body": [
-        "A prefix attaches to the front of a word. 小 (xiǎo) before a surname or a noun makes a friendly, often younger form: 小王, 小朋友, 小学生. 第 (dì) before a number makes an ordinal: 第一 (first), 第二 (second).",
+        "A prefix attaches to the front of a word. 小 (xiǎo) before a surname or a noun makes a friendly, often younger form: 小王, 小李, 小朋友. 第 (dì) before a number makes an ordinal: 第一 (first), 第二 (second).",
         "The contrast example uses the suffix 们, which attaches to the back of a word (同学们). Prefixes go in front, suffixes go behind; used as prefixes, they are bound to the word they attach to."
       ],
       "examples": [
         {
           "id": "hsk1-prefixes-1",
-          "text": "他是小学生。",
-          "reading": "tā shì xiǎoxuéshēng.",
-          "translation": "He is a primary-school pupil.",
+          "text": "小李是医生。",
+          "reading": "Xiǎo Lǐ shì yīshēng.",
+          "translation": "Xiao Li is a doctor.",
           "focus": "小",
           "distractors": [
             "第",
@@ -1393,7 +1393,7 @@
       ],
       "body": [
         "都 (dōu, all, both) sums up what comes before it: a plural subject (我们都去) or an object moved to the front (这些书我都看了). It stands after the subject and before the verb, never at the end.",
-        "The contrast example uses 也 (also), which adds one more rather than summing up all. With a singular subject, 都 is wrong (他都很忙 is not said); 也 is fine (他也很忙). When both appear, 也 comes first: 我们也都去."
+        "The contrast example uses 也 (also), which adds one more rather than summing up all. With a singular subject, 都 needs something else to sum up (他每天都很忙 = he is busy every day); on its own 他都很忙 is not said, but 也 is fine (他也很忙). When both appear, 也 comes first: 我们也都去."
       ],
       "examples": [
         {
@@ -1587,7 +1587,7 @@
       ],
       "body": [
         "再 (zài, again) before a verb says the action will repeat: 请再说一下, 我明天再来. It is used for future or intended repeats, not for a state that continues.",
-        "The contrast example uses 还 (still, more), which says a state continues or something is added. For still or in addition want, use 还, not 再: 我还想买一本书. 再 is for a future repeat of an action (再来, 再说一下). Do not confuse 再 with 在, which marks an action in progress."
+        "The contrast example uses 还 (still, more), which says a state continues or something is added. For \"still want\" or \"want more\", use 还, not 再: 我还想买一本书. 再 is for a future repeat of an action (再来, 再说一下). Do not confuse 再 with 在, which marks an action in progress."
       ],
       "examples": [
         {
@@ -1661,7 +1661,7 @@
           "id": "hsk1-zai-again-5",
           "text": "我还想买一本书。",
           "reading": "wǒ hái xiǎng mǎi yì běn shū.",
-          "translation": "I still want to buy a book.",
+          "translation": "I also want to buy a book.",
           "focus": "还",
           "distractors": [
             "再",
@@ -1878,7 +1878,7 @@
           "translation": "I am not going anymore.",
           "focus": "了",
           "distractors": [
-            "吗",
+            "过",
             "很",
             "在"
           ]
@@ -2535,7 +2535,7 @@
           "translation": "It has started raining.",
           "focus": "了",
           "distractors": [
-            "吗",
+            "过",
             "很",
             "在"
           ]
@@ -2547,7 +2547,7 @@
           "translation": "He can drive now.",
           "focus": "了",
           "distractors": [
-            "吗",
+            "过",
             "很",
             "在"
           ],
@@ -4295,7 +4295,7 @@
           "id": "hsk1-serial-verbs-4",
           "text": "他开车去公司。",
           "reading": "tā kāi chē qù gōngsī.",
-          "translation": "He drives to the company.",
+          "translation": "He drives to work.",
           "focus": "开",
           "distractors": [
             "吗",
@@ -7604,7 +7604,7 @@
           "translation": "Your Chinese is really good!",
           "focus": "啊",
           "distractors": [
-            "吗",
+            "地",
             "过",
             "着"
           ]
@@ -9308,7 +9308,7 @@
         {
           "id": "hsk2-existential-zhe-1",
           "text": "桌子上放着一本书。",
-          "reading": "zhuōzi shàng fàng zhe yì běn shū.",
+          "reading": "zhuōzi shang fàng zhe yì běn shū.",
           "translation": "There is a book on the table.",
           "focus": "着",
           "distractors": [
@@ -9320,7 +9320,7 @@
         {
           "id": "hsk2-existential-zhe-2",
           "text": "墙上挂着一幅画。",
-          "reading": "qiáng shàng guà zhe yì fú huà.",
+          "reading": "qiáng shang guà zhe yì fú huà.",
           "translation": "There is a picture on the wall.",
           "focus": "着",
           "distractors": [
@@ -10061,7 +10061,7 @@
         {
           "id": "hsk2-continuous-aspect-1",
           "text": "树上挂着很多苹果。",
-          "reading": "shù shàng guà zhe hěn duō píngguǒ.",
+          "reading": "shù shang guà zhe hěn duō píngguǒ.",
           "translation": "Many apples are hanging on the tree.",
           "focus": "着",
           "distractors": [
@@ -10085,7 +10085,7 @@
         {
           "id": "hsk2-continuous-aspect-3",
           "text": "床上躺着一只猫。",
-          "reading": "chuáng shàng tǎng zhe yì zhī māo.",
+          "reading": "chuáng shang tǎng zhe yì zhī māo.",
           "translation": "A cat is lying on the bed.",
           "focus": "着",
           "distractors": [
@@ -12274,7 +12274,7 @@
       "id": "hsk3-yibian",
       "level": "hsk-3",
       "title": "一边……一边……: doing two things at once",
-      "summary": "一边 before each of two verbs says one person does both actions at the same time.",
+      "summary": "一边 before each of two verbs says two actions happen at the same time, usually done by one person.",
       "pattern": [
         "A + 一边 + V1 (+ O)，一边 + V2 (+ O)",
         "A + 边 + V1 + 边 + V2"
@@ -13417,7 +13417,7 @@
           "id": "hsk3-budan-erqie-keshi-ranhou-1",
           "text": "我哥哥不但会做饭，而且做得很好吃。",
           "reading": "wǒ gēge búdàn huì zuò fàn, érqiě zuò de hěn hǎochī.",
-          "translation": "My elder brother not only can cook, his cooking is delicious.",
+          "translation": "Not only can my elder brother cook, but his cooking is also delicious.",
           "focus": "不但",
           "distractors": [
             "虽然",
@@ -13612,7 +13612,7 @@
         "一 + M + 一 + M (+ 地) + V"
       ],
       "body": [
-        "In an appositive phrase two parts name the same people or thing: 我们俩, 你们两个, 他们大家, 首都北京, 我的朋友小王. 俩 (liǎ) already means two people, so it never takes 个.",
+        "In an appositive phrase two parts name the same people or thing: 我们俩, 你们两个, 他们大家, 首都北京, 我的朋友小王. 俩 (liǎ) already means 两个, so it never takes 个.",
         "Verb-complement phrases at this level put 得 or 不 between the verb and its complement to say can or cannot (听得懂, 听不懂), or put 得 before a description of how the action turned out (说得太快, 写得很漂亮). A doubled number + measure means one after another, step by step: 一个一个进来, 一口一口地喝, 一天一天长大.",
         "The contrast example uses 个个 (row 11): 这些苹果个个都很甜. A doubled measure without a number means every one, all of them; 一个一个 with the number describes the manner, one at a time. Common mistake: 我们俩个. Say 我们俩 or 我们两个."
       ],
@@ -14296,7 +14296,7 @@
           "focus": "该",
           "distractors": [
             "会",
-            "在",
+            "把",
             "很"
           ]
         },
@@ -14333,7 +14333,7 @@
           "focus": "上",
           "distractors": [
             "下",
-            "前",
+            "吗",
             "外"
           ],
           "noOrder": true
@@ -16306,7 +16306,7 @@
           "distractors": [
             "写在",
             "写着",
-            "写过"
+            "写了"
           ]
         },
         {
@@ -16444,7 +16444,7 @@
         "或者 (huòzhě) at the start of each clause lists two possibilities: 周末我们或者去爬山，或者在家看书. When either choice is acceptable, a final 都行 or 都可以 often follows: 你或者打电话，或者发短信，都行. If the subjects differ, each comes after its 或者: 或者你去，或者我去.",
         "或者 is for statements and suggestions. In a question that asks the listener to choose, use 还是 instead (你喝茶还是喝咖啡?). The two clauses are usually interchangeable, so their order is free.",
         "The contrast example uses 还是 in a statement with 吧 (太晚了，我们还是回家吧), where it means had better, after weighing the options. It does not list choices the way 或者 does.",
-        "A common mistake is to use 还是 in a statement of choices (我们还是去爬山，还是在家看书). In statements, use 或者."
+        "A common mistake is to use 还是 in a statement of choices (我们还是去爬山，还是在家看书). In statements, use 或者; 还是 stays only when the choice is still open, as in 我还没决定去北京还是去上海."
       ],
       "examples": [
         {
@@ -17851,7 +17851,7 @@
         "多么 + Adj + 啊！"
       ],
       "body": [
-        "十分 (shífēn) is a written-style very: 十分高兴. 更加 (gèngjiā) is a fuller form of 更, even more, often in comparisons over time: 空气更加新鲜了. 稍 (shāo) and 稍微 (shāowēi) mean slightly; they rarely stand alone and usually take 一点儿, 一下 or 有点儿: 稍等一下, 稍微有点儿大.",
+        "十分 (shífēn) is a more formal very than 很: 十分高兴. 更加 (gèngjiā) is a fuller form of 更, even more, often in comparisons over time: 空气更加新鲜了. 稍 (shāo) and 稍微 (shāowēi) mean slightly; they rarely stand alone and usually take 一点儿, 一下 or 有点儿: 稍等一下, 稍微有点儿大.",
         "尤其 (yóuqí) picks out one item from a group: 我喜欢运动，尤其是游泳. 多么 (duōme) makes an exclamation and normally ends with 啊: 多么美啊！. It does not go in a plain statement.",
         "The contrast example uses 有点儿 (a bit, usually for something unwelcome), from HSK 2: 今天有点儿冷. It goes before the adjective; 一点儿 goes after it (冷一点儿), so 今天一点儿冷 is wrong.",
         "Common mistake: 多么 in a plain statement, as in 这里多么美. Make it an exclamation with 啊 (这里多么美啊！), or use 十分 for a statement."
@@ -18945,7 +18945,7 @@
         "确实 / 只好 / 差（一）点儿 + V"
       ],
       "body": [
-        "正好 (zhènghǎo) says the timing or amount is just right, often by luck: 你来得正好, 我正好有空. 千万 (qiānwàn) strongly urges or warns and comes before 要, 别 or 不要: 你千万别告诉他. 确实 (quèshí) confirms that something really is so: 他说的确实是真的.",
+        "正好 (zhènghǎo) says the timing or amount is just right, often by luck: 你来得正好, 我正好有空. 千万 (qiānwàn) strongly urges or warns and usually comes before 要, 别 or 不要: 你千万别告诉他. A few verbs such as 小心 and 注意 can follow it directly: 千万小心. 确实 (quèshí) confirms that something really is so: 他说的确实是真的.",
         "只好 (zhǐhǎo) says there was no better choice: 没有车了，我们只好走回家. 差点儿 (chàdiǎnr), also 差一点儿, says something almost happened but did not: 我差点儿迟到了, 我差一点儿忘了你的生日.",
         "The contrast example uses 一定 (surely, must), from HSK 2: 他一定是生病了. 一定 can make a confident guess in a statement; 千万 only urges or warns, so 他千万是生病了 is wrong.",
         "Common mistake: 千万去 with nothing between. Keep 要 or 别: 你千万要去."
@@ -19149,7 +19149,7 @@
         {
           "id": "hsk4-prep-zi-dang-suizhe-7",
           "text": "他从小就喜欢画画。",
-          "reading": "tā cóng xiǎo jiù xǐhuan huà huà.",
+          "reading": "tā cóngxiǎo jiù xǐhuan huà huà.",
           "translation": "He has loved drawing since he was little.",
           "focus": "从",
           "distractors": [
@@ -20700,7 +20700,7 @@
       "body": [
         "能 + verb + 一X是一X says every little bit counts, so do as much as you can: 钱不多，能省一块是一块. (没)有什么(好) + verb + 的 says there is nothing worth doing it about: 这有什么好哭的 (what is there to cry about), 这种小事没什么好说的.",
         "X是X，Y是Y keeps two things apart: 生意是生意，朋友是朋友 (business and friendship are different matters). X是X on its own repeats a noun to say it is what it is: 孩子到底是孩子 (kids are kids). X就是了 at the end of a sentence means just do X, that is all, and often reassures: 你别生气，我去就是了; 有问题你问我就是了.",
-        "The contrast example uses 好 + verb meaning easy to: 这个问题很好回答. In 有什么好V的, 好 means worth; in 很好回答 it means easy. A common mistake is leaving out 的 at the end of 有什么好V的 (有什么好哭 sounds unfinished)."
+        "The contrast example uses 好 + verb meaning easy to: 这个问题很好回答. In 有什么好V的, 好 means worth; in 很好回答 it means easy. A common mistake is leaving out 的 at the end of 有什么好V的 (有什么好哭 sounds less natural)."
       ],
       "examples": [
         {
@@ -21038,7 +21038,7 @@
       "body": [
         "了 read liǎo after 得 or 不 is a potential complement. V不了 says something cannot happen: 明天的会他来不了了, 这件事我永远忘不了. With eating and drinking it also means there is too much to finish: 这么多菜，我们吃不了. 外面雨这么大，飞机起飞得了吗 asks whether it can happen at all. V得了 is the positive form, common in questions and answers: 你一个人搬得了这张桌子吗; 这点儿小事我做得了.",
         "Read the complement liǎo, not le: 来不了 (lái bu liǎo). A final 了 (le) can still follow, as in 他来不了了.",
-        "The contrast example uses the result complement 完 in its potential form: 作业太多，今天写不完. 写不完 says there is too much to finish; 写不了 would say the writing cannot happen at all (no pen, no time). A common mistake is putting 不 before the verb (不来了 means will not come, a decision, not cannot come)."
+        "The contrast example uses the result complement 完 in its potential form: 作业太多，今天写不完. 写不完 says there is too much to finish; 写不了 says more generally that it cannot be done. A common mistake is putting 不 before the verb (不来了 means will not come, a decision, not cannot come)."
       ],
       "examples": [
         {
@@ -21164,7 +21164,7 @@
           "id": "hsk4-rhetorical-nandao-2",
           "text": "他难道没告诉你吗？",
           "reading": "tā nándào méi gàosu nǐ ma?",
-          "translation": "Don't tell me he didn't tell you?",
+          "translation": "You mean he didn't tell you?",
           "focus": "吗",
           "distractors": [
             "了",
@@ -21477,7 +21477,7 @@
         {
           "id": "hsk4-ba-measure-adverbial-4",
           "text": "你把门轻轻地关上。",
-          "reading": "nǐ bǎ mén qīngqīng de guān shàng.",
+          "reading": "nǐ bǎ mén qīngqīng de guān shang.",
           "translation": "Close the door gently.",
           "focus": "地",
           "distractors": [
@@ -21501,7 +21501,7 @@
         {
           "id": "hsk4-ba-measure-adverbial-6",
           "text": "他把书往桌子上一放，就走了。",
-          "reading": "tā bǎ shū wǎng zhuōzi shàng yí fàng, jiù zǒu le.",
+          "reading": "tā bǎ shū wǎng zhuōzi shang yí fàng, jiù zǒu le.",
           "translation": "He dropped the book on the table and left.",
           "focus": "往",
           "distractors": [
@@ -21579,7 +21579,7 @@
         {
           "id": "hsk4-passive-jiao-rang-4",
           "text": "我的手机让妹妹拿去玩了。",
-          "reading": "wǒ de shǒujī ràng mèimei ná qù wánr le.",
+          "reading": "wǒ de shǒujī ràng mèimei ná qu wánr le.",
           "translation": "My phone was taken by my little sister to play with.",
           "focus": "让",
           "distractors": [
@@ -22955,7 +22955,7 @@
           "translation": "Go to bed early so you can get up early tomorrow.",
           "focus": "好",
           "distractors": [
-            "很",
+            "被",
             "真",
             "比"
           ]
@@ -23301,7 +23301,7 @@
       "body": [
         "A decimal is read with 点 (diǎn), and the digits after it one by one: 十二点五 (12.5), 零点五 (0.5). A fraction names the whole first: 三分之一 is one third (three parts, one of them). A percentage is a fraction of a hundred: 百分之六十 (60%).",
         "倍 (bèi) counts multiples: 今年的收入是去年的两倍 (twice as much). 增加了一倍 means increased by one times, that is, doubled.",
-        "The contrast example uses 半: 这部电影有两个半小时. 半 is half, said directly after the measure word; 二分之一 is the written fraction form. A common mistake is reversing a fraction (一分之三 for one third): the bottom number always comes first."
+        "The contrast example uses 半: 这部电影有两个半小时. 半 is half: after a whole number it follows the measure word (两个半小时), on its own it comes before it (半个小时); 二分之一 is the written fraction form. A common mistake is reversing a fraction (一分之三 for one third): the bottom number always comes first."
       ],
       "examples": [
         {
@@ -23920,7 +23920,7 @@
         "可 + Adj + 了！"
       ],
       "body": [
-        "相当 (xiāngdāng) is quite or rather: 相当流利, 相当不错. 格外 (géwài) is especially, more than usual in that situation: 下过雨以后，空气格外新鲜. 极其 (jíqí) is extremely and formal, usually before a two-syllable word: 极其重要. 过于 (guòyú) is excessively, a polite way to say too much: 不要过于紧张. 较 (jiào) is comparatively, mostly written: 较简单, 较低. 可 (kě) in speech makes an exclamation and needs 了 or 呢 at the end: 这儿的冬天可冷了！",
+        "相当 (xiāngdāng) is quite or rather: 相当流利, 相当不错. 格外 (géwài) is especially, more than usual in that situation: 下过雨以后，空气格外新鲜. 极其 (jíqí) is extremely and formal, usually before a two-syllable word: 极其重要. 过于 (guòyú) is excessively, a formal way to say too much: 不要过于紧张. 较 (jiào) is comparatively, mostly written: 较简单, 较低. 可 (kě) in speech makes an exclamation and needs 了 or 呢 at the end: 这儿的冬天可冷了！",
         "The contrast example uses 极了, which looks like 极其 but is a complement after the adjective: 美极了. 极其 goes before the adjective and 极了 after it; the same holds for 得很. A common mistake is to drop the final 了 after 可: say 这儿可冷了, not 这儿可冷."
       ],
       "examples": [
@@ -24615,7 +24615,7 @@
           "translation": "Such a hard problem, and he finished it in ten minutes!",
           "focus": "居然",
           "distractors": [
-            "反而",
+            "简直",
             "白",
             "把"
           ]
@@ -24713,7 +24713,7 @@
         "根本 + 不 / 没 + V; 可 + 别 / 没 + V"
       ],
       "body": [
-        "毕竟 (bìjìng) points to the fact that settles the matter: 他毕竟还是个孩子. 反正 (fǎnzhèng) means anyway, whatever happens: 反正我已经知道了. 根本 (gēnběn) means at all and nearly always goes with 不 or 没: 他根本就没来过这儿. 绝对 (juéduì) is absolutely: 我绝对不会告诉别人. 的确 (díquè) is indeed, confirming what was said: 菜的确不错. 可 (kě) in speech stresses a warning or a denial: 你可别忘了, 我可没说过.",
+        "毕竟 (bìjìng) points to the fact that settles the matter: 他毕竟还是个孩子. 反正 (fǎnzhèng) means anyway, whatever happens: 反正我已经知道了. 根本 (gēnběn) means at all and nearly always goes with 不 or 没: 他根本就没来过这儿; the main exception is 根本就是 (simply is): 他根本就是个孩子. 绝对 (juéduì) is absolutely: 我绝对不会告诉别人. 的确 (díquè) is indeed, confirming what was said: 菜的确不错. 可 (kě) in speech stresses a warning or a denial: 你可别忘了, 我可没说过.",
         "The contrast example uses 究竟 (exactly, in the end), which belongs in questions: 你究竟想要什么？ 毕竟 looks similar but makes statements, so it cannot replace 究竟 in a question. A common mistake is to use 根本 with a plain positive verb: 我根本知道 is wrong; say 我根本不知道."
       ],
       "examples": [
@@ -26884,7 +26884,7 @@
         "At HSK 2 two verbs in a row mean purpose or means (坐地铁去机场). Here the same structure carries other relations. Cause: 他有事没来开会 (he had something on, so he didn't come). Contrast: 她有车不开 (she has a car but doesn't drive it), 他借了钱不还 (he borrowed money and won't pay it back). Condition: 你有问题可以随时问我 (if you have questions, ask me), 有空来我家玩儿吧.",
         "No 因为, 但是 or 如果 is needed; the order of events and the meaning of the verbs show the relation. The first verb phrase comes first in time or logic, so the two parts cannot swap.",
         "The contrast example uses the basic serial pattern: 他坐地铁去机场. The first verb is the means and the second the purpose; there is no cause, contrast or condition.",
-        "A common mistake is to add a comma and a conjunction where the short form is natural, or to reverse the order: 他没来开会有事 is wrong."
+        "A common mistake is to reverse the order: 他没来开会有事 is wrong."
       ],
       "examples": [
         {
@@ -27361,7 +27361,7 @@
           "id": "hsk5-yidan-jiaru-2",
           "text": "这种病一旦发现，就要马上治疗。",
           "reading": "zhè zhǒng bìng yídàn fāxiàn, jiù yào mǎshàng zhìliáo.",
-          "translation": "If this illness is found, it must be treated at once.",
+          "translation": "Once this illness is detected, it must be treated at once.",
           "focus": "就",
           "distractors": [
             "才",
@@ -27843,7 +27843,7 @@
       ],
       "body": [
         "为的是 (wèi de shì) means the purpose is, it is in order to. First you say what someone does, then, after a comma, 为的是 gives the goal: 他每天早起，为的是能多学一会儿, 妈妈这么做，为的是让你少走弯路. It puts weight on the purpose, often to explain or justify an action.",
-        "为的是 is fixed: the three syllables do not change (not 为得是 or 为了是), and it always opens the second clause, after the action.",
+        "为的是 is fixed: the three syllables do not change (not 为得是 or 为了是), and it comes after the action, usually opening the second clause.",
         "The contrast example uses 为了: 为了能早点儿到，我们打了一辆车. 为了 usually comes first and gives the purpose before the action; 为的是 comes second. So 为的是 does not start a sentence.",
         "A common mistake is to use 因为是 for purpose: 因为 gives a reason (a cause), 为的是 a goal."
       ],
@@ -27888,7 +27888,7 @@
           "id": "hsk5-wei-de-shi-4",
           "text": "他拼命工作，为的是给家人更好的生活。",
           "reading": "tā pīnmìng gōngzuò, wèi de shì gěi jiārén gèng hǎo de shēnghuó.",
-          "translation": "He works himself hard to give his family a better life.",
+          "translation": "He works flat out to give his family a better life.",
           "focus": "为的是",
           "distractors": [
             "因为是",
@@ -28467,7 +28467,7 @@
       "body": [
         "番 (fān) is a verbal measure word for one round of an action that takes some effort or time: 打扫了一番, 讨论了一番, 打量了我一番. It nearly always appears as 一番, and it sounds a little formal and thorough. 一番 also goes before abstract nouns: 一番努力, 一番话, 一番心意.",
         "With a pronoun object the order is V + 了 + pronoun + 一番 (打量了我一番); with 把 the object moves forward (把房间打扫了一番).",
-        "The contrast example uses 遍, which counts complete run-throughs and takes any number: 读了好几遍, 看了三遍. 番 does not count repetitions like this, so 看了三番 is wrong. A common mistake is to use 番 with a quick one-off action such as 看一番 for a glance; use 看一眼."
+        "The contrast example uses 遍, which counts complete run-throughs and takes any number: 读了好几遍, 看了三遍. 番 does not count repetitions like this, so 看了三番 is wrong; only set phrases such as 三番五次 (again and again) and 几番 keep a number. A common mistake is to use 番 with a quick one-off action such as 看一番 for a glance; use 看一眼."
       ],
       "examples": [
         {
@@ -30927,7 +30927,7 @@
         "一时 + V1, 一时 (又) + V2"
       ],
       "body": [
-        "一时……一时…… (yìshí ... yìshí ...) describes something that changes back and forth unpredictably. A and B are usually opposites: 一时冷一时热, 一时好一时坏, 一时哭一时笑, 一时亮一时暗. With longer verb phrases a comma and 又 may be added: 一时说要去，一时又改主意了. The tone is often a mild complaint.",
+        "一时……一时…… (yìshí ... yìshí ...) describes something that changes back and forth unpredictably. A and B are usually opposites: 一时冷一时热, 一时好一时坏, 一时哭一时笑, 一时亮一时暗. With longer verb phrases a comma and 又 may be added: 一时说要去，一时又改主意了. The tone is often a mild complaint. In everyday speech 一会儿……一会儿…… is far more common (一会儿冷一会儿热); 一时……一时…… sounds more literary.",
         "The two halves can usually swap places without changing the meaning, but the two 一时 must match; do not mix it with another adverb.",
         "The first contrast example uses 一边……一边…… (一边走路一边打电话), which is about two actions at the same time, not alternating states. The second contrast example uses a single 一时, for a moment (一时没听清楚), the adverb from the time-adverb lesson. A common mistake is to use 一边……一边…… for states that alternate: 天气一边冷一边热 is wrong."
       ],
@@ -31703,7 +31703,7 @@
       ],
       "body": [
         "Each suffix adds a fixed meaning to many words. 观 (guān) is an outlook: 价值观, 人生观, 世界观. 鬼 (guǐ) labels a person by a bad habit, mostly in speech: 胆小鬼 (coward), 酒鬼 (drunkard), 小气鬼 (miser). 界 (jiè) is a professional or public circle: 教育界, 新闻界, 商界. 坛 (tán) is a field of art or sport: 文坛 (the literary world), 影坛, 体坛.",
-        "然 (rán) forms words of manner: 显然 (obviously), 果然, 偶然. 为 (wéi) joins a one-syllable adverb to make a written degree adverb used before a two-syllable word: 极为, 广为, 深为, 尤为. 制 (zhì) names a system: 会员制 (membership system), 责任制, 八小时工作制.",
+        "然 (rán) forms words of manner: 显然 (obviously), 果然, 偶然. 为 (wéi) joins a one-syllable adverb to make a written adverb of degree or extent used before a two-syllable word: 极为, 广为, 深为, 尤为. 制 (zhì) names a system: 会员制 (membership system), 责任制, 八小时工作制.",
         "The contrast example uses 化 (huà), the suffix for a process of becoming: 城市化 (urbanisation). 化 turns a noun into a change; 制 names a fixed system. A common mistake is to use 界 for any group of people: 界 is for professions and public fields (教育界), not for a family or a class of pupils."
       ],
       "examples": [
@@ -32141,7 +32141,7 @@
           "id": "hsk79-pronoun-wo-7",
           "text": "欢迎贵公司派代表参加。",
           "reading": "huānyíng guì gōngsī pài dàibiǎo cānjiā.",
-          "translation": "We welcome your company to send a representative.",
+          "translation": "We would welcome a representative from your company to attend.",
           "focus": "贵",
           "distractors": [
             "尊",
@@ -32385,7 +32385,7 @@
           "translation": "The company plans to hire a number of technical staff.",
           "focus": "若干",
           "distractors": [
-            "多少",
+            "众多",
             "一些",
             "每"
           ]
@@ -34734,7 +34734,7 @@
           "id": "hsk79-modal-rhetorical-7",
           "text": "她情愿自己吃苦，也要让孩子上好学校。",
           "reading": "tā qíngyuàn zìjǐ chīkǔ, yě yào ràng háizi shàng hǎo xuéxiào.",
-          "translation": "She would rather go through hardship herself, as long as her child gets into a good school.",
+          "translation": "She would rather go through hardship herself, so that her child can go to a good school.",
           "focus": "情愿",
           "distractors": [
             "何必",
@@ -34950,7 +34950,7 @@
       "body": [
         "当着 (dāngzhe) means 'in front of, in the presence of', usually with 的面: 当着大家的面道歉, 别当着孩子的面吵架. It stresses that others see or hear the action.",
         "就 (jiù) as a preposition means 'on, concerning' and introduces the topic of a discussion or statement before the verb: 双方就合作问题进行了讨论, 专家就这一现象发表了看法. 就……来看 means 'judging by': 就目前情况来看.",
-        "The contrast example uses 关于 (guānyú), 'about', which can also form a modifier with 的 before a noun: 一本关于中国历史的书. Prepositional 就 only introduces a topic before the verb and cannot form such a 的 phrase. A common mistake is to confuse 当着 with 对着: 对着 means 'facing, aimed at' (对着镜子), 当着 means 'in the presence of'."
+        "The contrast example uses 关于 (guānyú), 'about', which can also form a modifier with 的 before a noun: 一本关于中国历史的书. Prepositional 就 introduces a topic before the verb and rarely forms such a 的 phrase. A common mistake is to confuse 当着 with 对着: 对着 means 'facing, aimed at' (对着镜子), 当着 means 'in the presence of'."
       ],
       "examples": [
         {
@@ -35686,7 +35686,7 @@
       "body": [
         "These frames express totality, choice or doing something oneself. 无A不B is a double negative meaning every, without exception: 无话不谈 (talk about everything), 无所不知 (know everything), 无恶不作 (stop at no evil). 无A可B means there is no A that one could B: 无话可说 (have nothing to say), 无家可归 (homeless), 无路可走. The two look alike but are opposites: 无话不谈 is close friendship, 无话可说 is having nothing left to say.",
         "可A可B, often with a word and its opposite, means either way is fine, so it does not matter much: 可有可无 (dispensable), 可大可小. 连A带B joins two actions or things done or taken together: 连蹦带跳 (skipping and jumping), 连吃带喝, 连人带车. 自A自B says the person does both to or by himself: 自言自语 (talk to oneself), 自作自受 (reap what one sows), 自给自足 (self-sufficient).",
-        "The contrast example uses 自己, the ordinary word oneself (你得自己决定). The 自 of 自言自语 is a bound shell syllable and cannot replace 自己 before a verb. A common mistake is to mix up 不 and 可 in the 无 frames, which reverses the meaning."
+        "The contrast example uses 自己, the ordinary word oneself (你得自己决定). The 自 of 自言自语 is a bound syllable and cannot replace 自己 before a two-syllable verb such as 决定 (written style uses 自行决定). A common mistake is to mix up 不 and 可 in the 无 frames, which reverses the meaning."
       ],
       "examples": [
         {
@@ -36193,7 +36193,7 @@
           "id": "hsk79-marker-concession-4",
           "text": "退一步说，就算失败了，也能学到东西。",
           "reading": "tuì yí bù shuō, jiùsuàn shībài le, yě néng xuédào dōngxi.",
-          "translation": "Even supposing we fail, we'll still learn something.",
+          "translation": "At the very worst, even if we fail, we'll still learn something.",
           "focus": "退一步说",
           "distractors": [
             "下一步",
@@ -37204,7 +37204,7 @@
         "或 + A + 或 + B (或站或坐, 或大或小)"
       ],
       "body": [
-        "或……，或…… (some … others …; either … or …) is a written way to list alternatives or different cases side by side: 人们或站或坐 (some standing, some sitting). Each 或 stands directly before its verb or adjective, with no subject in between, and the sentence is a statement, not a question. 或者……，或者…… is the plainer spoken form.",
+        "或……，或…… (some … others …; either … or …) is a written way to list alternatives or different cases side by side: 人们或站或坐 (some standing, some sitting). Each 或 usually stands directly before its verb or adjective, with no subject in between, and the sentence is a statement, not a question. 或者……，或者…… is the plainer spoken form.",
         "The contrast example uses 还是 in an alternative question (你喝茶还是喝咖啡). In a question that asks the listener to choose, use 还是, not 或. A common mistake is to use 或 only once and link the second item with 和: 或站或坐, not 或站和坐."
       ],
       "examples": [
@@ -37911,7 +37911,7 @@
       ],
       "body": [
         "（因）……，故…… (because …, therefore …) is a formal, written cause-and-result frame, common in notices, letters and reports: 因天气原因，故航班推迟起飞. 因 can be left out, and 故 stands at the head of the result clause, often before a verb or a modal word: 此药有副作用，故不宜长期服用.",
-        "……，以至（于）…… (so much so that, to the point that) says a situation went so far that a further, often unexpected, result followed: 他太专心了，以至于没听见有人叫他. The first clause usually has a degree word such as 太, 很 or 得很大.",
+        "……，以至（于）…… (so much so that, to the point that) says a situation went so far that a further, often unexpected, result followed: 他太专心了，以至于没听见有人叫他. The first clause usually has a degree word such as 太 or 很, or a degree complement (下得很大).",
         "The contrast example uses 所以, the everyday result word (他病了，所以没来上课). 故 is its written counterpart, and 以至于 adds the idea of degree. A common mistake is to confuse 以至于 with 以便 (so that, in order to) or 以免 (so as to avoid), which state purposes, not results."
       ],
       "examples": [
@@ -38092,7 +38092,7 @@
       "id": "hsk79-geng-buyong-shuo",
       "level": "hsk-7-9",
       "title": "Even …, let alone …: 连……都……，更不用说……了 and ……尚且……，更何况……",
-      "summary": "Argue from a stronger case to a weaker one: if even the first fails, the second certainly does; 尚且……何况 is the written form.",
+      "summary": "Argue from an easier case to a harder one: if even the first fails, the second certainly does; 尚且……何况 is the written form.",
       "pattern": [
         "连 + A + 都 + ……，更不用说 + B + 了",
         "A + 尚且 + ……，（更）何况 + B（呢）"

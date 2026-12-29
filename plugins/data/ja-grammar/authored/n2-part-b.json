@@ -738,7 +738,7 @@
             "id": "n2-nai-koto-wa-nai-6",
             "text": "まだ時間があるから、急ぐことはないよ。",
             "reading": "まだじかんがあるから、いそぐことはないよ。",
-            "translation": "There's still time, so there's no need to hurry.",
+            "translation": "There’s still time, so there’s no need to hurry.",
             "focus": "ことはない",
             "distractors": [
               "ないことはない",
@@ -3188,7 +3188,7 @@
             "distractors": [
               "をはじめ",
               "を中心に",
-              "ほど"
+              "だけに"
             ],
             "contrast": true,
             "noOrder": true,

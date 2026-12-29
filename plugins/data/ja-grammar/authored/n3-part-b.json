@@ -2740,9 +2740,9 @@
           },
           {
             "id": "n3-ni-chigai-nai-5",
-            "text": "山口さんは今ごろ、空港に着いたに違いない。",
-            "reading": "やまぐちさんはいまごろ、くうこうについたにちがいない。",
-            "translation": "Yamaguchi must have reached the airport by now.",
+            "text": "山口さんはもう空港に着いたに違いない。",
+            "reading": "やまぐちさんはもうくうこうについたにちがいない。",
+            "translation": "Yamaguchi must have already reached the airport.",
             "focus": "着いた",
             "distractors": [
               "着いて",

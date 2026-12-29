@@ -745,8 +745,8 @@
          },
          "wrong": [
           {
-           "en": "서울역부터 가 주세요.",
-           "de": "서울역부터 가 주세요."
+           "en": "서울역에서 가 주세요.",
+           "de": "서울역에서 가 주세요."
           },
           {
            "en": "서울역에 있어요.",
@@ -3551,7 +3551,7 @@
            }
           },
           {
-           "text": "보험 서류로 영수증하고 진료비 세부 내역서 주세요.",
+           "text": "보험 청구용으로 영수증하고 진료비 세부 내역서 주세요.",
            "reading": "",
            "translation": {
             "en": "For my insurance, please give me the receipt and the itemised bill.",
