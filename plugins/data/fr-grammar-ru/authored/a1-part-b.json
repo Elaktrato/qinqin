@@ -357,7 +357,7 @@
 					"Все три модальных глагола неправильные, поэтому учите их блоками. Pouvoir: je peux, tu peux, il peut, nous pouvons, vous pouvez, ils peuvent. Vouloir: je veux, tu veux, il veut, nous voulons, vous voulez, ils veulent. Devoir: je dois, tu dois, il doit, nous devons, vous devez, ils doivent. Формы единственного числа оканчиваются на -x, -x, -t (у devoir на -s, -s, -t), а в форме ils меняется гласный: peuvent, veulent, doivent. Как и в русском («могу открыть», «хочу есть»), после всех трёх сразу идёт инфинитив, без предлога: Je peux ouvrir la fenêtre ? Nous voulons apprendre l'allemand. Je veux de manger и je dois à partir — ошибки.",
 					"Pouvoir передаёт и возможность, и разрешение, как русское «мочь»: Je ne peux pas venir ce soir (я не могу прийти сегодня вечером), Je peux entrer ? (можно войти?). Vouloir может управлять и существительным: Je veux un café. В магазине, в кафе или с незнакомыми людьми je veux звучит резко; французы говорят je voudrais (я хотел бы), это условное наклонение глагола vouloir: Je voudrais un verre d'eau, s'il vous plaît. Пока запомните je voudrais как готовую фразу, само условное наклонение будет на уровне A2. Devoir значит «быть должным, надо, нужно»: Je dois travailler demain. Русскому «мне надо», «я должен» обычно соответствует devoir; оборот avoir à + инфинитив тоже существует, но встречается реже и звучит официальнее.",
 					"Для приобретённого умения — плавать, водить машину, читать, играть на инструменте — французский, как и русский со своим «уметь», использует savoir, а не pouvoir: Je sais nager (я умею плавать), Ma fille sait déjà lire (моя дочь уже умеет читать). Je peux nager значит, что сейчас вам ничего не мешает: бассейн открыт или врач разрешил. Не путайте savoir и connaître: connaître значит «знать» человека или место и никогда не употребляется с инфинитивом: je connais nager — ошибка.",
-					"В вопросах разговорный французский просто повышает интонацию, как и русский: Tu peux m'aider ? Vous pouvez répéter ? Форма с инверсией Pouvez-vous répéter ? звучит официальнее, а очень вежливое Puis-je entrer ? использует старую форму je peux, которая сохранилась только в таком вопросе с инверсией. Контрастные примеры показывают savoir для умения (Ma fille sait déjà nager) и вежливое je voudrais вместо je veux."
+					"В вопросах разговорный французский просто повышает интонацию, как и русский: Tu peux m'aider ? Vous pouvez répéter ? Форма с инверсией Pouvez-vous répéter ? звучит официальнее, а очень вежливое Puis-je entrer ? использует старую форму вместо je peux, которая сохранилась только в таком вопросе с инверсией. Контрастные примеры показывают savoir для умения (Ma fille sait déjà nager) и вежливое je voudrais вместо je veux."
 				],
 				"examples": [
 					{
@@ -679,7 +679,7 @@
 			"lesson": {
 				"id": "a1-prepositions-place",
 				"level": "a1",
-				"title": "À Paris, en France, au Japon, chez Paul: «в», «куда» и «у кого»",
+				"title": "À Paris, en France, au Japon, chez Paul: «где», «куда» и «у кого»",
 				"summary": "С городами — à: à Paris. Со странами женского рода (большинство оканчивается на -e) — en: en France, en Italie; мужского рода — au: au Japon; во множественном числе — aux: aux États-Unis. «Откуда»: de Paris, de France, du Japon. «У кого» — chez: chez Paul.",
 				"pattern": [
 					"à + город: à Paris, à Lyon, à Berlin; en + страна женского рода или на гласную: en France, en Iran",
@@ -1014,7 +1014,7 @@
 				"id": "a1-demonstratives",
 				"level": "a1",
 				"title": "Ce, cet, cette, ces: этот и тот",
-				"summary": "Ce — перед существительным мужского рода (ce livre), cet — перед мужским родом на гласную или немое h (cet homme), cette — перед женским родом (cette robe), ces — перед любым множественным числом (ces gens). Для «этот» или «тот» к существительному добавляют -ci или -là.",
+				"summary": "Ce — перед существительным мужского рода (ce livre), cet — перед мужским родом на гласную или немое h (cet homme), cette — перед женским родом (cette robe), ces — перед любым множественным числом (ces gens). Чтобы подчеркнуть «этот» или «тот», к существительному добавляют -ci или -là.",
 				"pattern": [
 					"ce + мужской род: ce livre, ce soir; cet + мужской род на гласную или немое h: cet homme, cet hôtel",
 					"cette + женский род: cette robe, cette année; ces + множественное число: ces chaussures, ces enfants",
@@ -1024,7 +1024,7 @@
 					"Французское указательное слово передаёт и «этот», и «тот». Ce стоит перед существительным мужского рода единственного числа: ce livre (эта книга, та книга), ce garçon. Cette — перед существительным женского рода единственного числа: cette robe, cette ville. Ces — перед любым существительным во множественном числе, мужского или женского рода: ces chaussures, ces gens. Ce soir значит «сегодня вечером», cette semaine — «на этой неделе», cette année — «в этом году»; предлог, в отличие от русского, не нужен: Qu'est-ce que tu fais ce soir ?",
 					"Перед существительным мужского рода на гласную или немое h ce превращается в cet, чтобы не сталкивались две гласные: cet homme, cet hôtel, cet ami, cet été. Cet произносится точно так же, как cette, /sɛt/, поэтому перед гласной род на слух не различить: cet ami и cette amie звучат одинаково. Ce homme и ce hôtel — ошибки. Если перед существительным стоит прилагательное, решает первый звук прилагательного: cet autre livre, но ce grand hôtel.",
 					"Чтобы подчеркнуть разницу между «этот» и «тот», к существительному через дефис добавляют -ci (здесь) или -là (там): ce pull-ci (этот свитер), ce pull-là (тот свитер). В повседневной речи -là встречается гораздо чаще и часто значит просто «вот этот»: Je préfère cette table-là. Формы с -ci и -là нужны для противопоставления; в большинстве предложений достаточно одного ce, cet, cette, ces.",
-					"Не путайте указательное прилагательное ce с ce в c'est (это есть) или с se (себя, -ся): ce livre, но c'est un livre и il se lève. Контрастные примеры показывают cet перед существительным мужского рода на гласную или немое h: Cet homme est mon voisin, Nous dormons dans cet hôtel."
+					"Не путайте указательное прилагательное ce с ce в c'est (это) или с se (себя, -ся): ce livre, но c'est un livre и il se lève. Контрастные примеры показывают cet перед существительным мужского рода на гласную или немое h: Cet homme est mon voisin, Nous dormons dans cet hôtel."
 				],
 				"examples": [
 					{
@@ -1356,7 +1356,7 @@
 					"Чтобы спросить, который час, скажите Quelle heure est-il ? В непринуждённой речи слышно и Il est quelle heure ? Ответ всегда начинается с il est в единственном числе, каким бы ни было число: Il est trois heures, il est onze heures. Слово heures никогда не опускается, хотя по-русски можно сказать просто «три»: il est trois — ошибка. Час — это une heure, женского рода и в единственном числе: il est une heure. Полдень и полночь употребляются без heures и без артикля: il est midi, il est minuit. На письме час часто обозначают буквой h: 9 h, 15 h 40.",
 					"Минуты просто добавляются после heures: il est trois heures dix (десять минут четвёртого, дословно «три часа десять»), il est sept heures vingt. Будьте внимательны: французский называет текущий час, а не следующий, как русское «десять минут четвёртого». Четверть после часа — et quart, половина — et demie, без четверти — moins le quart, без стольких-то минут — moins + число: il est huit heures moins le quart (без четверти восемь), il est six heures moins dix. После heures слово demie получает -e, потому что heure женского рода: trois heures et demie; после midi и minuit пишут et demi: midi et demi. Et demie всегда означает половину после названного часа, поэтому 3.30 — это trois heures et demie, а не quatre heures et demie, как может подсказать русское «половина четвёртого».",
 					"«В такое-то время» — à: Le film commence à neuf heures, à midi, à minuit. Спрашивают À quelle heure... ? Чтобы при 12-часовом счёте уточнить утро, день или вечер, добавляют du matin, de l'après-midi или du soir: à six heures du matin, à quatre heures de l'après-midi, à dix heures du soir. В расписаниях, по радио, в магазинах и учреждениях используется 24-часовой формат, и тогда et quart и moins le quart не употребляются: le train part à 15 h 40, читается quinze heures quarante.",
-					"Русскоязычные учащиеся склонны опускать heures или строить ответ с c'est по образцу русского «сейчас три». Всегда говорите il est и не опускайте heures. Контрастные примеры показывают множественное число heures после числа (Il est trois heures et demie) и единственное une heure."
+					"Учащиеся нередко опускают heures или начинают ответ с c'est. Всегда говорите il est и не опускайте heures. Контрастные примеры показывают множественное число heures после числа (Il est trois heures et demie) и единственное une heure."
 				],
 				"examples": [
 					{

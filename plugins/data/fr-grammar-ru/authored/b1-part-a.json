@@ -177,11 +177,11 @@
 		},
 		{
 			"row": 2,
-			"label": "Subjonctif после il faut que, vouloir que, желаний и чувств",
+			"label": "Subjonctif после il faut que, vouloir que, выражений желания и чувства",
 			"lesson": {
 				"id": "b1-subjonctif-uses",
 				"level": "b1",
-				"title": "Subjonctif после il faut que, vouloir que, желаний и чувств",
+				"title": "Subjonctif после il faut que, vouloir que, выражений желания и чувства",
 				"summary": "Subjonctif ставится после que, когда речь идёт о необходимости (il faut que), воле и желании (je veux que, je souhaite que, j'aimerais que) и чувствах (je suis content que, j'ai peur que, c'est dommage que). При одном подлежащем в обеих частях нужен инфинитив, с de или без.",
 				"pattern": [
 					"il faut que, il vaut mieux que, je veux que, je souhaite que + subjonctif",
@@ -349,11 +349,11 @@
 		},
 		{
 			"row": 3,
-			"label": "Subjonctif или indicatif после мнений (je pense que / je ne pense pas que)",
+			"label": "Subjonctif или indicatif после глаголов мнения (je pense que / je ne pense pas que)",
 			"lesson": {
 				"id": "b1-subjonctif-opinion",
 				"level": "b1",
-				"title": "Subjonctif или indicatif после мнений (je pense que / je ne pense pas que)",
+				"title": "Subjonctif или indicatif после глаголов мнения (je pense que / je ne pense pas que)",
 				"summary": "После je pense que, je crois que, je trouve que и je suis sûr que нужен indicatif: вы сообщаете то, что считаете верным. С отрицанием или в вопросе с инверсией (je ne pense pas que, crois-tu que...?) обычно нужен subjonctif. После сомнения и возможности (je doute que, il est possible que) — всегда.",
 				"pattern": [
 					"Je pense qu'il a raison. (indicatif: то, что вы считаете верным)",

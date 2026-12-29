@@ -514,7 +514,7 @@
 					{
 						"id": "a1-definite-articles-2",
 						"text": "Gli amici di Marco sono simpatici.",
-						"translation": "Друзья Марко симпатичные.",
+						"translation": "Друзья Марко — приятные люди.",
 						"focus": "Gli",
 						"distractors": [
 							"I",
@@ -803,7 +803,7 @@
 				"body": [
 					"Множественное число в итальянском образуется заменой конечной гласной. Слова на -o получают -i (il libro, i libri), слова женского рода на -a получают -e (la casa, le case), слова на -e получают -i, будь они мужского или женского рода (il fiore, i fiori; la chiave, le chiavi). Слова мужского рода на -a получают -i: il problema, i problemi; il turista, i turisti, но la turista, le turiste. Артикль меняется вместе с существительным: il на i, lo и l' на gli, la и l' на le.",
 					"Некоторые слова не меняются вовсе, и множественное число показывает только артикль, как в русском «одно кафе — два кафе». Это слова с ударением на последней гласной (la città, le città; il caffè, i caffè; l'università, le università), односложные слова (il re, i re), сокращённые слова (la foto, le foto; la moto, le moto; il cinema, i cinema), слова на -i (la crisi, le crisi) и заимствования на согласную (il film, i film; il bar, i bar; lo sport, gli sport; il computer, i computer). Русское «фильмы», «компьютеры» подталкивает добавить окончание, но i filmi или i computeri по-итальянски неправильно.",
-					"Написание следует за произношением. Слова женского рода на -ca и -ga сохраняют твёрдый звук (к или г) и добавляют h: l'amica, le amiche; la collega, le colleghe. Слова мужского рода на -co и -go часто делают то же (il gioco, i giochi; il lago, i laghi), но многие нет, и их нужно запомнить: l'amico, gli amici; il medico, i medici. Несколько частых слов неправильные: l'uomo, gli uomini; la mano, le mani; l'uovo, le uova (во множественном числе женского рода); il dito, le dita."
+					"Написание следует за произношением. Слова женского рода на -ca и -ga сохраняют звучание к или г и добавляют h: l'amica, le amiche; la collega, le colleghe. Слова мужского рода на -co и -go часто делают то же (il gioco, i giochi; il lago, i laghi), но многие нет, и их нужно запомнить: l'amico, gli amici; il medico, i medici. Несколько частых слов неправильные: l'uomo, gli uomini; la mano, le mani; l'uovo, le uova (во множественном числе женского рода); il dito, le dita."
 				],
 				"examples": [
 					{
@@ -906,7 +906,7 @@
 					{
 						"id": "a1-plural-nouns-7",
 						"text": "Gli amici di Luca sono simpatici.",
-						"translation": "Друзья Луки симпатичные.",
+						"translation": "Друзья Луки — приятные люди.",
 						"focus": "amici",
 						"distractors": [
 							"amichi",
@@ -1271,7 +1271,7 @@
 				],
 				"body": [
 					"Большинство итальянских глаголов оканчивается на -are: parlare (говорить), abitare (жить), lavorare, studiare, mangiare, guardare, ascoltare, aspettare, cercare, pagare, comprare, cominciare. Отбросьте -are и добавьте окончания: parlo, parli, parla, parliamo, parlate, parlano. Спряжение по лицам вам знакомо по русскому, только окончаний для запоминания меньше. Третье лицо множественного числа сохраняет ударение первого лица: PAR-lo, PAR-la-no, A-bi-to, A-bi-ta-no. Произношение parLAno — самая частая ошибка учащихся. Окончание показывает лицо, поэтому подлежащее-местоимение обычно опускают: Lavoro in banca, Abitiamo a Pisa.",
-					"Два правила орфографии сохраняют звучание основы. Глаголы на -care и -gare добавляют h перед i, чтобы c и g остались твёрдыми (к и г): cerco, cerchi, cerchiamo; pago, paghi, paghiamo. Глаголы на -iare не удваивают i: studio, studi, studiamo (а не studii, studiiamo); mangio, mangi, mangiamo; comincio, cominci, cominciamo. Обе i сохраняются в форме tu только у немногих глаголов с ударением на i: sciare, scio, scii; inviare, invio, invii.",
+					"Два правила орфографии сохраняют звучание основы. Глаголы на -care и -gare добавляют h перед i, чтобы c и g по-прежнему читались как к и г: cerco, cerchi, cerchiamo; pago, paghi, paghiamo. Глаголы на -iare не удваивают i: studio, studi, studiamo (а не studii, studiiamo); mangio, mangi, mangiamo; comincio, cominci, cominciamo. Обе i сохраняются в форме tu только у немногих глаголов с ударением на i: sciare, scio, scii; inviare, invio, invii.",
 					"Итальянское настоящее время, как и русское, описывает и то, что происходит обычно (Lavoro a Milano, я работаю в Милане), и то, что происходит прямо сейчас: Che cosa fai? Guardo un film (что делаешь? — смотрю фильм). Оно же описывает запланированное будущее, как русское «завтра я работаю допоздна»: Domani lavoro fino a tardi. Aspettare (ждать), ascoltare (слушать) и cercare (искать) присоединяют дополнение без предлога, как и их русские соответствия: Aspetto l'autobus, Ascolto la radio, Cerco le chiavi. Guardare тоже идёт без предлога, хотя по-русски «смотреть на»: Guardo il mare (смотрю на море)."
 				],
 				"examples": [
@@ -1425,11 +1425,11 @@
 				"pattern": [
 					"prendere: prendo, prendi, prende, prendiamo, prendete, prendono",
 					"dormire: dormo, dormi, dorme, dormiamo, dormite, dormono",
-					"leggo (твёрдое g), leggi (мягкое g); conosco (ск), conosci (ш)"
+					"leggo (g как г), leggi (g как дж); conosco (ск), conosci (ш)"
 				],
 				"body": [
 					"Глаголы на -ere и -ire почти полностью совпадают по окончаниям. Prendere (брать): prendo, prendi, prende, prendiamo, prendete, prendono. Dormire (спать): dormo, dormi, dorme, dormiamo, dormite, dormono. Различает группы только voi: prendete, но dormite. Сравните с глаголами на -are: lui parla, но lui prende; loro parlano, но loro prendono. Частые глаголы на -ere: vedere, leggere, scrivere, vivere, chiedere, chiudere, mettere, rispondere, credere, vendere; частые глаголы на -ire этого типа: partire, aprire, sentire, offrire, seguire.",
-					"Как и у глаголов на -are, в третьем лице множественного числа ударение то же, что в первом лице единственного: PREN-do, PREN-do-no; DOR-mo, DOR-mo-no; SCRI-vo, SCRI-vo-no. У многих инфинитивов на -ere ударение тоже падает на основу: PREN-de-re, LEG-ge-re, SCRI-ve-re, но ve-DE-re. Написание основы не меняется никогда, а вот звучание меняется: c и g твёрдые перед o и мягкие перед i и e. В leggo звучит g как в gatto (русское г), в leggi и legge — g как в gelato (примерно дж); в conosco — ск, в conosci и conosce — звук sc из scena, похожий на русское ш, но мягче; так же vinco и vinci (к и ч).",
+					"Как и у глаголов на -are, в третьем лице множественного числа ударение то же, что в первом лице единственного: PREN-do, PREN-do-no; DOR-mo, DOR-mo-no; SCRI-vo, SCRI-vo-no. У многих инфинитивов на -ere ударение тоже падает на основу: PREN-de-re, LEG-ge-re, SCRI-ve-re, но ve-DE-re. Написание основы не меняется никогда, а вот звучание меняется: перед o буквы c и g читаются как к и г, а перед i и e — как ч и дж. В leggo звучит g как в gatto (русское г), в leggi и legge — g как в gelato (примерно дж); в conosco — ск, в conosci и conosce — звук sc из scena, похожий на русское ш, но мягче; так же vinco и vinci (к и ч).",
 					"Prendere — очень полезный глагол: prendere un caffè (выпить кофе), prendere l'autobus (сесть на автобус), prendere il sole (загорать). Sentire значит и «слышать», и «чувствовать»: Senti la musica?, Non mi sento bene (я плохо себя чувствую). Partire — «уезжать, отправляться»: Il treno parte alle nove. Как и у любого глагола, настоящее время здесь описывает и то, что происходит сейчас, и запланированное будущее: Che cosa leggi? (что ты читаешь?), Partiamo domani (мы уезжаем завтра)."
 				],
 				"examples": [
@@ -2206,7 +2206,7 @@
 				"pattern": [
 					"c'è + ед. ч.: C'è una farmacia qui vicino?",
 					"ci sono + мн. ч.: Ci sono molti turisti. Non ci sono problemi.",
-					"C'è un bagno? (а он есть?) / Dov'è il bagno? Il bagno è lì. (где он?)"
+					"C'è un bagno? (здесь есть туалет?) / Dov'è il bagno? Il bagno è lì. (где он?)"
 				],
 				"body": [
 					"C'è — это ci + è с выпавшим i; ci sono остаётся двумя словами, без апострофа. C'è ставится с подлежащим в единственном числе (C'è un bar qui vicino), ci sono — во множественном (Ci sono due bar). Для вопроса достаточно повысить голос: C'è un bancomat? Для отрицания ставят non впереди: Non c'è latte, Non ci sono problemi. В русском «есть» часто опускают («Рядом аптека», «В холодильнике два пива»), а в итальянском c'è и ci sono обязательны: C'è una farmacia qui vicino, а не Qui vicino è una farmacia.",
@@ -2529,7 +2529,7 @@
 					"Vieni con noi? Vengo da Londra. Esco con gli amici."
 				],
 				"body": [
-					"Venire (приходить): vengo, vieni, viene, veniamo, venite, vengono; g появляется перед o (vengo, vengono), а ie — в vieni и viene. Uscire (выходить): esco, esci, esce, usciamo, uscite, escono; u превращается в e везде, где основа под ударением, поэтому u инфинитива сохраняют только noi и voi. Dire (говорить, сказать): dico, dici, dice, diciamo, dite, dicono, на основе старой формы dicere, с dite в voi. Bere (пить): bevo, bevi, beve, beviamo, bevete, bevono, это правильный глагол на -ere с основой bev- от старого bevere. Следите за звуками: dico и dicono с твёрдым c (к), dici и dice с мягким (ч); esco и escono со ск, esci и esce с мягким ш.",
+					"Venire (приходить): vengo, vieni, viene, veniamo, venite, vengono; g появляется перед o (vengo, vengono), а ie — в vieni и viene. Uscire (выходить): esco, esci, esce, usciamo, uscite, escono; u превращается в e везде, где основа под ударением, поэтому u инфинитива сохраняют только noi и voi. Dire (говорить, сказать): dico, dici, dice, diciamo, dite, dicono, на основе старой формы dicere, с dite в voi. Bere (пить): bevo, bevi, beve, beviamo, bevete, bevono, это правильный глагол на -ere с основой bev- от старого bevere. Следите за звуками: в dico и dicono c читается как к, в dici и dice — как ч; esco и escono со ск, esci и esce с мягким ш.",
 					"Venire — движение туда, где находится говорящий или собеседник, или присоединение к ним: Vieni al cinema con noi? (пойдёшь с нами в кино?), Vengo anch'io! Здесь русскоязычные часто ошибаются: по-русски «пойдёшь с нами?», а по-итальянски нужен venire, не andare. Andare — движение куда-то ещё: Vado al cinema. Чтобы присоединиться к кому-то (con noi, con me), берите venire. Venire da говорит о происхождении: Vengo da Londra (я из Лондона), Da dove vieni? Uscire — «выходить»: и провести вечер вне дома, и выйти из здания: Il sabato esco con gli amici, Esco di casa alle otto (обратите внимание на di casa), Esco dall'ufficio alle sei.",
 					"Русское «говорить» по-итальянски — два разных глагола. Dire — «сказать, говорить что-то»; то, что говорят, — прямое дополнение: Che cosa dici? (что ты говоришь?), Come si dice «window» in italiano? (как по-итальянски будет «window»?). Говорить на языке или разговаривать с кем-то — parlare: Parlo inglese, Parlo con Marco. Bere — «пить» вообще (Non bevo alcol); когда заказывают, итальянцы часто говорят prendere: Prendo un'acqua frizzante. Типичные формы учащихся вроде veno, usco, dicete и beo неправильны; выучите шесть форм каждого глагола, как маленькую песенку."
 				],
