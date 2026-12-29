@@ -6,6 +6,7 @@
 import type { Page } from '@playwright/test';
 import { expect, test } from '../support/fixtures';
 import { addCards } from '../support/study';
+import { oldHomeLayout } from '../support/home';
 
 const PHONE = { width: 360, height: 740 };
 test.use({ viewport: PHONE, hasTouch: true, isMobile: true });
@@ -25,6 +26,7 @@ async function widgetsShown(page: Page): Promise<void> {
 }
 
 test('Home revisited shows its widgets at once and refreshes them behind', async ({ page, learner }) => {
+	await oldHomeLayout(learner);
 	await addCards(
 		learner,
 		'ja',

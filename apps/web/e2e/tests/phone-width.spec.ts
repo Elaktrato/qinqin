@@ -26,6 +26,7 @@ import { interfaceLang, msg, msgPattern, startButton } from '../support/messages
 import { fakeVoice } from '../support/voice';
 import { ADMIN } from '../support/build';
 import { russianWorkspace } from '../support/russian';
+import { oldHomeLayout } from '../support/home';
 
 test.use({ viewport: PHONE, hasTouch: true, isMobile: true });
 // Many pages per test: a longer hang backstop than the suite's 60 s.
@@ -693,6 +694,7 @@ test('the practice choices and a cram session fit a 360 px phone (#303)', async 
 });
 
 test('the focus choices, a focus session and the entry on Home fit a 360 px phone (#76)', async ({ page, learner }) => {
+	await oldHomeLayout(learner);
 	await addCards(learner, 'ja', [
 		{ kind: 'vocab', written: '学校', reviewedDaysAgo: 1 },
 		{ kind: 'vocab', written: '水' }
@@ -1451,6 +1453,7 @@ test('five daily goals fit a 360 px phone: the list on Home, the forms in Settin
 	page,
 	learner
 }) => {
+	await oldHomeLayout(learner);
 	const ws = learner.workspaces.zh;
 	await page.addInitScript((id) => localStorage.setItem('qinqin.workspace', String(id)), ws);
 	const slot = (id: string, metric: string, target: number) => ({
