@@ -84,7 +84,7 @@
 							"Le",
 							"Ils"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": false,
 						"kinds": [
 							"similar",
@@ -101,7 +101,7 @@
 							"La",
 							"Elles"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": false,
 						"kinds": [
 							"similar",
@@ -135,7 +135,7 @@
 							"Elle",
 							"Les"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": false,
 						"kinds": [
 							"similar",
@@ -152,7 +152,7 @@
 							"Il",
 							"Les"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": false,
 						"kinds": [
 							"similar",
@@ -1308,7 +1308,7 @@
 				"body": [
 					"Avoir is irregular: j'ai /ʒe/, tu as, il a, nous avons, vous avez, ils ont. Tu as and il a both sound /a/. Nous avons and vous avez have a liaison: /nuz‿avɔ̃/, /vuz‿ave/. The most important pair to hear is ils ont /ilz‿ɔ̃/ (they have) against ils sont /il sɔ̃/ (they are, from être): the z sound of the liaison is the whole difference. Do not confuse il a (he has) with il y a (there is).",
 					"Avoir means to have: J'ai deux frères. Tu as un stylo? Elle a une grande maison. In the negative, un, une and des become de: Je n'ai pas de voiture. Avoir gives age, always with ans: Quel âge as-tu? J'ai trente ans. English uses be (I'm thirty), so je suis trente is a typical mistake; ans cannot be left out either.",
-					"Many physical and mental states are avoir + a noun without an article: avoir faim (to be hungry), avoir soif (thirsty), avoir chaud (hot), avoir froid (cold), avoir peur (afraid), avoir sommeil (sleepy), avoir raison (right), avoir tort (wrong), avoir besoin de (to need), avoir mal à (to have a pain in): J'ai mal à la tête. Since faim and soif are nouns, very is très: j'ai très faim, not beaucoup.",
+					"Many physical and mental states are avoir + a noun without an article: avoir faim (to be hungry), avoir soif (thirsty), avoir chaud (hot), avoir froid (cold), avoir peur (afraid), avoir sommeil (sleepy), avoir raison (right), avoir tort (wrong), avoir besoin de (to need), avoir mal à (to have a pain in): J'ai mal à la tête. Although faim and soif are nouns, very is très: j'ai très faim, not beaucoup.",
 					"Avoir chaud and avoir froid are about how a person feels. For the weather, use faire (il fait froid); for a thing, use être (la soupe est froide). Avoir is also the helper verb of most verbs in the passé composé: j'ai mangé (see that lesson)."
 				],
 				"examples": [
@@ -1486,7 +1486,7 @@
 							"parles",
 							"parlons"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": false,
 						"kinds": [
 							"similar",
@@ -2071,7 +2071,7 @@
 							"Que",
 							"Quoi"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": false,
 						"kinds": [
 							"similar",

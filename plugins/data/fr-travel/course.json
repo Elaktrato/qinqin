@@ -97,7 +97,7 @@
         {
          "body": {
           "en": "Then you collect your luggage at the belt, le tapis à bagages; the screens show which tapis has your vol (flight). If your valise does not come, go to the lost-luggage desk before you leave the hall.\n\nIl y a asks if something exists at all: Il y a des toilettes ici ? (Is there a toilet here?) Où est… ? asks where a known thing is: Où est la sortie ? Toilettes is plural in French, so it is les toilettes, and où sont les toilettes ?",
-          "de": "Dann holst du dein Gepäck am Band, le tapis à bagages; die Bildschirme zeigen, auf welchem tapis dein vol (Flug) ankommt. Kommt deine valise (Koffer) nicht, geh zum Schalter für verlorenes Gepäck, bevor du die Halle verlässt.\n\nMit Il y a fragst du, ob es etwas überhaupt gibt: Il y a des toilettes ici ? (Gibt es hier eine Toilette?) Mit Où est…? fragst du, wo etwas Bestimmtes ist: Où est la sortie ? Toilettes steht im Französischen in der Mehrzahl, also les toilettes und où sont les toilettes ?"
+          "de": "Dann holst du dein Gepäck am Band, le tapis à bagages; die Bildschirme zeigen, auf welchem tapis dein vol (Flug) ankommt. Kommt deine valise (Koffer) nicht, geh zum Schalter für verlorenes Gepäck, bevor du die Halle verlässt.\n\nMit Il y a fragst du, ob es etwas überhaupt gibt: Il y a des toilettes ici ? (Gibt es hier eine Toilette?) Mit Où est… ? fragst du, wo etwas Bestimmtes ist: Où est la sortie ? Toilettes steht im Französischen in der Mehrzahl, also les toilettes und où sont les toilettes ?"
          },
          "examples": [
           {
@@ -1011,8 +1011,8 @@
            "de": "C'est long ?"
           },
           {
-           "en": "C'est près ?",
-           "de": "C'est près ?"
+           "en": "C'est tard ?",
+           "de": "C'est tard ?"
           }
          ]
         },
@@ -1495,8 +1495,8 @@
        "pages": [
         {
          "body": {
-          "en": "To say something does not work, French uses marcher (literally to walk): La climatisation (in speech la clim) ne marche pas (the air conditioning isn't working). The negation goes around the verb: ne… pas, and ne becomes n' before a vowel: Il n'y a pas de serviettes (there are no towels). After pas, un, une, des and du, de la, de l' become de: Il n'y a pas d'eau chaude (there's no hot water).\n\nStart politely and keep it short: Excusez-moi, il y a un problème dans la chambre 304.",
-          "de": "Um zu sagen, dass etwas nicht funktioniert, benutzt man marcher (wörtlich gehen): La climatisation (umgangssprachlich la clim) ne marche pas (Die Klimaanlage funktioniert nicht). Die Verneinung umschließt das Verb: ne… pas, und vor einem Vokal wird ne zu n': Il n'y a pas de serviettes (Es gibt keine Handtücher). Nach pas werden un, une, des und du, de la, de l' zu de: Il n'y a pas d'eau chaude (Es gibt kein warmes Wasser).\n\nFang höflich an und fass dich kurz: Excusez-moi, il y a un problème dans la chambre 304."
+          "en": "To say something does not work, French uses marcher (literally to walk): La climatisation (in speech la clim) ne marche pas (the air conditioning isn't working). The negation goes around the verb: ne… pas, and ne becomes n' before a vowel: Il n'y a pas de serviettes (there are no towels). After pas, un, une, des and du, de la, de l' become de: Il n'y a pas d'eau chaude (there's no hot water). After être they stay: Ce n'est pas un problème.\n\nStart politely and keep it short: Excusez-moi, il y a un problème dans la chambre 304.",
+          "de": "Um zu sagen, dass etwas nicht funktioniert, benutzt man marcher (wörtlich gehen): La climatisation (umgangssprachlich la clim) ne marche pas (Die Klimaanlage funktioniert nicht). Die Verneinung umschließt das Verb: ne… pas, und vor einem Vokal wird ne zu n': Il n'y a pas de serviettes (Es gibt keine Handtücher). Nach pas werden un, une, des und du, de la, de l' zu de: Il n'y a pas d'eau chaude (Es gibt kein warmes Wasser). Nach être bleiben sie: Ce n'est pas un problème.\n\nFang höflich an und fass dich kurz: Excusez-moi, il y a un problème dans la chambre 304."
          },
          "examples": [
           {
@@ -1787,7 +1787,7 @@
       "title": "Au restaurant",
       "body": "Serveur : Bonsoir, messieurs-dames. Vous êtes combien ?\nPaul : Bonsoir. Nous sommes deux. Est-ce que vous auriez une table en terrasse ?\nServeur : Oui, suivez-moi. Voici la carte.\n(Quelques minutes plus tard.)\nServeur : Vous avez choisi ?\nPaul : Oui. Je voudrais la formule : la soupe à l'oignon en entrée, et le steak-frites.\nServeur : Le steak, vous le voulez comment ?\nPaul : À point, s'il vous plaît.\nAnna : Pour moi, le plat du jour. Mais je suis allergique aux fruits à coque. Il y en a dans la sauce ?\nServeur : Non, madame, il n'y en a pas. C'est un poisson avec des légumes.\nAnna : Parfait. Et vous pourriez nous apporter une carafe d'eau ?\nServeur : Bien sûr.\n(Après le repas.)\nPaul : Excusez-moi ! L'addition, s'il vous plaît.\nServeur : Tout de suite. Vous payez par carte ?\nPaul : Oui. C'était délicieux, merci !\nServeur : Merci à vous. Bonne soirée !",
       "translation": {
-       "en": "Waiter: Good evening. How many are you?\nPaul: Good evening. There are two of us. Would you have a table outside?\nWaiter: Yes, follow me. Here's the menu.\n(A few minutes later.)\nWaiter: Have you decided?\nPaul: Yes. I'd like the set menu: onion soup as a starter, and steak and chips.\nWaiter: How would you like the steak?\nPaul: Medium, please.\nAnna: For me, the dish of the day. But I'm allergic to nuts. Are there any in the sauce?\nWaiter: No, madam, there aren't any. It's fish with vegetables.\nAnna: Perfect. And could you bring us a jug of water?\nWaiter: Of course.\n(After the meal.)\nPaul: Excuse me! The bill, please.\nWaiter: Right away. Are you paying by card?\nPaul: Yes. It was delicious, thank you!\nWaiter: Thank you. Have a good evening!",
+       "en": "Waiter: Good evening. How many of you are there?\nPaul: Good evening. There are two of us. Would you have a table outside?\nWaiter: Yes, follow me. Here's the menu.\n(A few minutes later.)\nWaiter: Have you decided?\nPaul: Yes. I'd like the set menu: onion soup as a starter, and steak and chips.\nWaiter: How would you like the steak?\nPaul: Medium, please.\nAnna: For me, the dish of the day. But I'm allergic to nuts. Are there any in the sauce?\nWaiter: No, madam, there aren't any. It's fish with vegetables.\nAnna: Perfect. And could you bring us a jug of water?\nWaiter: Of course.\n(After the meal.)\nPaul: Excuse me! The bill, please.\nWaiter: Right away. Are you paying by card?\nPaul: Yes. It was delicious, thank you!\nWaiter: Thank you. Have a good evening!",
        "de": "Kellner: Guten Abend. Wie viele Personen?\nPaul: Guten Abend. Wir sind zu zweit. Hätten Sie einen Tisch auf der Terrasse?\nKellner: Ja, folgen Sie mir. Hier ist die Karte.\n(Ein paar Minuten später.)\nKellner: Haben Sie gewählt?\nPaul: Ja. Ich hätte gern das Menü: Zwiebelsuppe als Vorspeise und Steak mit Pommes.\nKellner: Wie möchten Sie das Steak?\nPaul: Medium, bitte.\nAnna: Für mich das Tagesgericht. Aber ich bin allergisch gegen Nüsse. Ist da etwas davon in der Soße?\nKellner: Nein, da ist nichts davon drin. Es ist Fisch mit Gemüse.\nAnna: Perfekt. Und könnten Sie uns eine Karaffe Wasser bringen?\nKellner: Natürlich.\n(Nach dem Essen.)\nPaul: Entschuldigung! Die Rechnung, bitte.\nKellner: Sofort. Zahlen Sie mit Karte?\nPaul: Ja. Es war köstlich, danke!\nKellner: Ich danke Ihnen. Schönen Abend noch!"
       }
      },
@@ -1802,7 +1802,7 @@
         {
          "body": {
           "en": "In a restaurant you wait to be shown to a table: Bonjour, une table pour deux, s'il vous plaît. In a café you just sit down, inside or en terrasse (outside); drinks at the bar (au comptoir) are often cheaper than at a table.\n\nThe most useful polite form is je voudrais (I would like), the conditional of vouloir: Je voudrais un café. Also: Je vais prendre le plat du jour (I'll have the dish of the day), and, to the waiter, Vous pourriez m'apporter… ? (Could you bring me…?). Call the serveur with Excusez-moi or S'il vous plaît, never by snapping your fingers or calling garçon.",
-          "de": "Im Restaurant wartest du, bis man dir einen Tisch zeigt: Bonjour, une table pour deux, s'il vous plaît. Im Café setzt du dich einfach hin, drinnen oder en terrasse (draußen); an der Theke (au comptoir) sind Getränke oft billiger als am Tisch.\n\nDie nützlichste höfliche Form ist je voudrais (ich hätte gern), der Konditional von vouloir: Je voudrais un café. Außerdem: Je vais prendre le plat du jour (Ich nehme das Tagesgericht) und zum Kellner Vous pourriez m'apporter…? (Könnten Sie mir … bringen?). Den serveur rufst du mit Excusez-moi oder S'il vous plaît, nie mit Fingerschnipsen oder garçon."
+          "de": "Im Restaurant wartest du, bis man dir einen Tisch zeigt: Bonjour, une table pour deux, s'il vous plaît. Im Café setzt du dich einfach hin, drinnen oder en terrasse (draußen); an der Theke (au comptoir) sind Getränke oft billiger als am Tisch.\n\nDie nützlichste höfliche Form ist je voudrais (ich hätte gern), der Konditional von vouloir: Je voudrais un café. Außerdem: Je vais prendre le plat du jour (Ich nehme das Tagesgericht) und zum Kellner Vous pourriez m'apporter… ? (Könnten Sie mir … bringen?). Den serveur rufst du mit Excusez-moi oder S'il vous plaît, nie mit Fingerschnipsen oder garçon."
          },
          "examples": [
           {
@@ -1850,7 +1850,7 @@
            "reading": "",
            "translation": {
             "en": "How would you like the meat cooked?",
-            "de": "Wie möchten Sie das Fleisch gebraten?"
+            "de": "Wie möchten Sie das Fleisch gebraten haben?"
            }
           },
           {
@@ -2390,7 +2390,7 @@
         {
          "body": {
           "en": "Cards (la carte bancaire) are taken almost everywhere, and contactless (sans contact) works up to 50 euros; above that you type your code. Some small shops and cafés ask for a minimum amount by card. Cash is en espèces or, in speech, en liquide; the cash machine is un distributeur. At the caisse (till) you are asked: Vous payez comment ? Vous avez la carte de fidélité ? (a loyalty card)\n\nIf you pay cash, the cashier may ask Vous avez de la monnaie ? (Do you have change, small coins?) Since 2023 shops print a receipt only if you want one, so you hear Vous voulez le ticket ? Ask for one with Je peux avoir le ticket de caisse ? or, for a bill with your name, une facture.",
-          "de": "Karten (la carte bancaire) werden fast überall angenommen, und kontaktlos (sans contact) geht bis 50 Euro; darüber gibst du deine PIN ein. Manche kleinen Läden und Cafés verlangen einen Mindestbetrag für Kartenzahlung. Bar heißt en espèces oder umgangssprachlich en liquide; der Geldautomat ist un distributeur. An der caisse (Kasse) fragt man: Vous payez comment ? Vous avez la carte de fidélité ? (Kundenkarte)\n\nZahlst du bar, fragt die Kassiererin vielleicht Vous avez de la monnaie? (Haben Sie Kleingeld?) Seit 2023 drucken Geschäfte den Kassenbon nur noch auf Wunsch, deshalb hörst du Vous voulez le ticket? Einen verlangst du mit Je peux avoir le ticket de caisse ?, eine Rechnung auf deinen Namen heißt une facture."
+          "de": "Karten (la carte bancaire) werden fast überall angenommen, und kontaktlos (sans contact) geht bis 50 Euro; darüber gibst du deine PIN ein. Manche kleinen Läden und Cafés verlangen einen Mindestbetrag für Kartenzahlung. Bar heißt en espèces oder umgangssprachlich en liquide; der Geldautomat ist un distributeur. An der caisse (Kasse) fragt man: Vous payez comment ? Vous avez la carte de fidélité ? (Kundenkarte)\n\nZahlst du bar, fragt die Kassiererin vielleicht Vous avez de la monnaie ? (Haben Sie Kleingeld?) Seit 2023 drucken Geschäfte den Kassenbon nur noch auf Wunsch, deshalb hörst du Vous voulez le ticket ? Einen verlangst du mit Je peux avoir le ticket de caisse ?, eine Rechnung auf deinen Namen heißt une facture."
          },
          "examples": [
           {
@@ -2429,8 +2429,8 @@
         },
         {
          "body": {
-          "en": "At the marché (market) you buy by weight or by piece: Un kilo de tomates, s'il vous plaît; Je voudrais ces deux melons. The seller often asks Avec ceci? (Anything else?) or Et avec ça ? You answer Ce sera tout, merci (That's all). Don't touch the fruit yourself unless it is self-service.\n\nTax-free (la détaxe) is only for people who live outside the EU (the UK, the US, Canada…): you must spend more than 100 euros in the same shop on the same day and show your passport; the shop fills in a form, and you scan it at a PABLO kiosk at the airport before you check in your bags. Residents of an EU country such as Germany or Austria cannot claim it.",
-          "de": "Auf dem marché (Markt) kaufst du nach Gewicht oder Stück: Un kilo de tomates, s'il vous plaît; Je voudrais ces deux melons. Der Verkäufer fragt oft Avec ceci? oder Et avec ça ? (Sonst noch etwas?) Du antwortest Ce sera tout, merci (Das ist alles). Fass das Obst nicht selbst an, außer es ist Selbstbedienung.\n\nDie Mehrwertsteuer-Erstattung (la détaxe) gilt nur für Leute mit Wohnsitz außerhalb der EU (Großbritannien, USA, Kanada …): Du musst am selben Tag im selben Geschäft mehr als 100 Euro ausgeben und deinen Pass zeigen; das Geschäft füllt ein Formular aus, und du scannst es am Flughafen an einem PABLO-Terminal, bevor du dein Gepäck aufgibst. Wer in einem EU-Land wie Deutschland oder Österreich wohnt, kann sie nicht beantragen."
+          "en": "At the marché (market) you buy by weight or by piece: Un kilo de tomates, s'il vous plaît; Je voudrais ces deux melons. The seller often asks Avec ceci ? (Anything else?) or Et avec ça ? You answer Ce sera tout, merci (That's all). Don't touch the fruit yourself unless it is self-service.\n\nTax-free (la détaxe) is only for people who live outside the EU (the UK, the US, Canada…): you must spend more than 100 euros in the same shop on the same day and show your passport; the shop fills in a form, and you scan it at a PABLO kiosk at the airport before you check in your bags. Residents of an EU country such as Germany or Austria cannot claim it.",
+          "de": "Auf dem marché (Markt) kaufst du nach Gewicht oder Stück: Un kilo de tomates, s'il vous plaît; Je voudrais ces deux melons. Der Verkäufer fragt oft Avec ceci ? oder Et avec ça ? (Sonst noch etwas?) Du antwortest Ce sera tout, merci (Das ist alles). Fass das Obst nicht selbst an, außer es ist Selbstbedienung.\n\nDie Mehrwertsteuer-Erstattung (la détaxe) gilt nur für Leute mit Wohnsitz außerhalb der EU (Großbritannien, USA, Kanada …): Du musst am selben Tag im selben Geschäft mehr als 100 Euro ausgeben und deinen Pass zeigen; das Geschäft füllt ein Formular aus, und du scannst es am Flughafen an einem PABLO-Terminal, bevor du dein Gepäck aufgibst. Wer in einem EU-Land wie Deutschland oder Österreich wohnt, kann sie nicht beantragen."
          },
          "examples": [
           {
@@ -2750,11 +2750,11 @@
            }
           },
           {
-           "text": "Le musée est fermé le mardi, mais l'exposition est ouverte.",
+           "text": "Le musée est fermé le mardi. L'exposition est ouverte jusqu'en mars.",
            "reading": "",
            "translation": {
-            "en": "The museum is closed on Tuesdays, but the exhibition is open.",
-            "de": "Das Museum ist dienstags geschlossen, aber die Ausstellung ist geöffnet."
+            "en": "The museum is closed on Tuesdays. The exhibition is on until March.",
+            "de": "Das Museum ist dienstags geschlossen. Die Ausstellung läuft bis März."
            }
           }
          ]
@@ -3154,8 +3154,8 @@
        "pages": [
         {
          "body": {
-          "en": "A conversation often starts with Vous êtes d'où ? or Vous venez d'où ? (Where are you from?). You answer Je suis allemand (a woman: allemande), Je viens d'Allemagne, J'habite à Hambourg. Countries (pays) take en for feminine ones (en Allemagne, en Autriche, en Suisse, en Angleterre, en Irlande), au for masculine ones (au Canada, au Royaume-Uni) and aux for plural ones (aux États-Unis). From: d'Allemagne, du Canada, des États-Unis.\n\nMeeting someone: Enchanté (a woman: enchantée), nice to meet you. With strangers you shake hands and say vous; la bise (a kiss on each cheek) is for friends and family, and you let the French person start it. Young people and friends switch quickly to tu: On se tutoie? (Shall we say tu?)",
-          "de": "Ein Gespräch beginnt oft mit Vous êtes d'où ? oder Vous venez d'où ? (Woher kommen Sie?). Du antwortest Je suis allemand (als Frau: allemande), Je viens d'Allemagne, J'habite à Hambourg. Weibliche Länder (pays) stehen mit en (en Allemagne, en Autriche, en Suisse, en Angleterre, en Irlande), männliche mit au (au Canada, au Royaume-Uni), Länder im Plural mit aux (aux États-Unis). Aus: d'Allemagne, du Canada, des États-Unis.\n\nBeim Kennenlernen: Enchanté (als Frau: enchantée), freut mich. Fremden gibt man die Hand und sagt vous; la bise (ein Kuss auf jede Wange) ist für Freunde und Familie, und du lässt den Franzosen damit anfangen. Junge Leute und Freunde gehen schnell zum tu über: On se tutoie? (Wollen wir uns duzen?)"
+          "en": "A conversation often starts with Vous êtes d'où ? or Vous venez d'où ? (Where are you from?). You answer Je suis allemand (a woman: allemande), Je viens d'Allemagne, J'habite à Hambourg. Countries (pays) take en for feminine ones (en Allemagne, en Autriche, en Suisse, en Angleterre, en Irlande), au for masculine ones (au Canada, au Royaume-Uni) and aux for plural ones (aux États-Unis). From: d'Allemagne, du Canada, des États-Unis.\n\nMeeting someone: Enchanté (a woman: enchantée), nice to meet you. With strangers you shake hands and say vous; la bise (a kiss on each cheek) is for friends and family, and you let the French person start it. Young people and friends switch quickly to tu: On se tutoie ? (Shall we say tu?)",
+          "de": "Ein Gespräch beginnt oft mit Vous êtes d'où ? oder Vous venez d'où ? (Woher kommen Sie?). Du antwortest Je suis allemand (als Frau: allemande), Je viens d'Allemagne, J'habite à Hambourg. Weibliche Länder (pays) stehen mit en (en Allemagne, en Autriche, en Suisse, en Angleterre, en Irlande), männliche mit au (au Canada, au Royaume-Uni), Länder im Plural mit aux (aux États-Unis). Aus: d'Allemagne, du Canada, des États-Unis.\n\nBeim Kennenlernen: Enchanté (als Frau: enchantée), freut mich. Fremden gibt man die Hand und sagt vous; la bise (ein Kuss auf jede Wange) ist für Freunde und Familie, und du lässt den Franzosen damit anfangen. Junge Leute und Freunde gehen schnell zum tu über: On se tutoie ? (Wollen wir uns duzen?)"
          },
          "examples": [
           {
@@ -3305,8 +3305,8 @@
        "pages": [
         {
          "body": {
-          "en": "The weather uses il fait: Il fait beau (it's nice), il fait chaud (hot), il fait froid (cold). Rain and sun: il pleut (it's raining), il y a du soleil. Quel temps ! (What weather!) is a good start with anyone at a bus stop.\n\nCompliments open hearts: C'est magnifique ! La ville est très belle. Les gens sont très sympas. If you are asked Ça vous plaît? (Do you like it?), say Oui, beaucoup !",
-          "de": "Das Wetter beschreibt man mit il fait: Il fait beau (es ist schön), il fait chaud (heiß), il fait froid (kalt). Regen und Sonne: il pleut (es regnet), il y a du soleil. Quel temps ! (Was für ein Wetter!) ist ein guter Anfang mit jedem an der Bushaltestelle.\n\nKomplimente öffnen Herzen: C'est magnifique ! La ville est très belle. Les gens sont très sympas. Fragt man dich Ça vous plaît? (Gefällt es Ihnen?), sag Oui, beaucoup !"
+          "en": "The weather uses il fait: Il fait beau (it's nice), il fait chaud (hot), il fait froid (cold). Rain and sun: il pleut (it's raining), il y a du soleil. Quel temps ! (What weather!) is a good start with anyone at a bus stop.\n\nCompliments open hearts: C'est magnifique ! La ville est très belle. Les gens sont très sympas. If you are asked Ça vous plaît ? (Do you like it?), say Oui, beaucoup !",
+          "de": "Das Wetter beschreibt man mit il fait: Il fait beau (es ist schön), il fait chaud (heiß), il fait froid (kalt). Regen und Sonne: il pleut (es regnet), il y a du soleil. Quel temps ! (Was für ein Wetter!) ist ein guter Anfang mit jedem an der Bushaltestelle.\n\nKomplimente öffnen Herzen: C'est magnifique ! La ville est très belle. Les gens sont très sympas. Fragt man dich Ça vous plaît ? (Gefällt es Ihnen?), sag Oui, beaucoup !"
          },
          "examples": [
           {
@@ -3555,8 +3555,8 @@
       {
        "word": "plaire",
        "meaning": {
-        "en": "to please (ça vous plaît? do you like it?)",
-        "de": "gefallen (ça vous plaît? gefällt es Ihnen?)"
+        "en": "to please (ça vous plaît ? do you like it?)",
+        "de": "gefallen (ça vous plaît ? gefällt es Ihnen?)"
        }
       },
       {
@@ -3774,7 +3774,7 @@
         },
         {
          "body": {
-          "en": "In an emergency call 15 (the SAMU, medical emergencies) or 112, which works everywhere in the EU and from any mobile with a SIM card. The hospital emergency department is les urgences: on signs, Urgences. Expect to wait there if it is not serious. In some areas, especially at night, hospitals ask you to call 15 before you come.\n\nPhrases for the call: C'est une urgence. Il y a un blessé (someone is injured). Il a une forte douleur à la poitrine (he has a strong pain in the chest). Then give the address and stay on the line.",
+          "en": "In an emergency call 15 (the SAMU, medical emergencies) or 112, which works everywhere in the EU and from any mobile with a SIM card. The hospital emergency department is les urgences: on signs, Urgences. Expect to wait there if it is not serious. In some areas, especially at night, hospitals ask you to call 15 before you come.\n\nPhrases for the call: C'est une urgence. Il y a un blessé (someone is injured). Il a une forte douleur à la poitrine (he has a bad pain in his chest). Then give the address and stay on the line.",
           "de": "Im Notfall ruf die 15 (den SAMU, medizinischer Notdienst) oder die 112 an, die in der ganzen EU und von jedem Handy mit SIM-Karte aus funktioniert. Die Notaufnahme im Krankenhaus heißt les urgences, auf Schildern Urgences. Ist es nicht schlimm, musst du dort mit Wartezeit rechnen. In manchen Gegenden, vor allem nachts, bitten die Krankenhäuser, vorher die 15 anzurufen.\n\nSätze für den Anruf: C'est une urgence. Il y a un blessé (Jemand ist verletzt). Il a une forte douleur à la poitrine (Er hat starke Schmerzen in der Brust). Dann gib die Adresse an und bleib am Apparat."
          },
          "examples": [
@@ -3782,7 +3782,7 @@
            "text": "Allô, c'est une urgence. Mon ami a une forte douleur à la poitrine.",
            "reading": "",
            "translation": {
-            "en": "Hello, it's an emergency. My friend has a strong pain in his chest.",
+            "en": "Hello, it's an emergency. My friend has a bad pain in his chest.",
             "de": "Hallo, es ist ein Notfall. Mein Freund hat starke Schmerzen in der Brust."
            }
           },
@@ -4550,8 +4550,8 @@
          },
          "wrong": [
           {
-           "en": "Où est le mot de passe du wifi ?",
-           "de": "Où est le mot de passe du wifi ?"
+           "en": "Qui est le mot de passe du wifi ?",
+           "de": "Qui est le mot de passe du wifi ?"
           },
           {
            "en": "Combien est le mot de passe du wifi ?",
@@ -4900,8 +4900,8 @@
        "pages": [
         {
          "body": {
-          "en": "On the board and in announcements: retard (delay), Le train est en retard de vingt minutes, supprimé (cancelled, for a train), annulé (cancelled, for a flight or an event). French transport strikes (une grève) are announced a few days ahead in the news and in the apps: check before you travel. The SNCF often runs only some trains then. Announcements rarely say grève: they say en raison d'un mouvement social (because of industrial action).\n\nAsk: Le train de 14 h 10 est annulé ? Il y a un autre train ? Je peux prendre le suivant avec ce billet ? (Can I take the next one with this ticket?)",
-          "de": "Auf der Anzeige und in Durchsagen: retard (Verspätung), Le train est en retard de vingt minutes, supprimé (gestrichen, bei einem Zug), annulé (abgesagt, bei einem Flug oder einer Veranstaltung). Streiks im französischen Verkehr (une grève) werden ein paar Tage vorher in den Nachrichten und den Apps angekündigt: Prüf das vor der Reise. Die SNCF fährt dann oft nur einen Teil der Züge. Durchsagen sagen selten grève, sondern en raison d'un mouvement social (wegen eines Streiks).\n\nFrag: Le train de 14 h 10 est annulé ? Il y a un autre train ? Je peux prendre le suivant avec ce billet ? (Kann ich mit dieser Fahrkarte den nächsten nehmen?)"
+          "en": "On the board and in announcements: retard (delay), Le train est en retard de vingt minutes, supprimé (cancelled, for a train), annulé (cancelled, for a flight or an event). French transport strikes (une grève) are announced a few days ahead in the news and in the apps: check before you travel. The SNCF often runs only some trains then. Announcements rarely say grève: they say en raison d'un mouvement social (because of industrial action).\n\nAsk: Le train de 14 h 10 est supprimé ? Il y a un autre train ? Je peux prendre le suivant avec ce billet ? (Can I take the next one with this ticket?)",
+          "de": "Auf der Anzeige und in Durchsagen: retard (Verspätung), Le train est en retard de vingt minutes, supprimé (gestrichen, bei einem Zug), annulé (abgesagt, bei einem Flug oder einer Veranstaltung). Streiks im französischen Verkehr (une grève) werden ein paar Tage vorher in den Nachrichten und den Apps angekündigt: Prüf das vor der Reise. Die SNCF fährt dann oft nur einen Teil der Züge. Durchsagen sagen selten grève, sondern en raison d'un mouvement social (wegen eines Streiks).\n\nFrag: Le train de 14 h 10 est supprimé ? Il y a un autre train ? Je peux prendre le suivant avec ce billet ? (Kann ich mit dieser Fahrkarte den nächsten nehmen?)"
          },
          "examples": [
           {
@@ -5075,8 +5075,8 @@
         },
         {
          "body": {
-          "en": "In a shop: Je voudrais échanger ce pull, il est trop petit (I'd like to exchange this jumper, it's too small). Bring the ticket de caisse. Shops in France do not have to take back goods that are not faulty; many do anyway, often for a voucher (un avoir) rather than money.\n\nSomething broken: La machine est en panne (out of order), on a door or a lift you read Hors service. Ask Vous pouvez le remplacer? or Vous pouvez me rembourser ? A written complaint is une réclamation; a supplément is an extra charge you may want to question.",
-          "de": "Im Geschäft: Je voudrais échanger ce pull, il est trop petit (Ich möchte diesen Pullover umtauschen, er ist zu klein). Bring den ticket de caisse mit. Geschäfte in Frankreich müssen Ware ohne Mangel nicht zurücknehmen; viele tun es trotzdem, oft gegen einen Gutschein (un avoir) statt Geld.\n\nEtwas ist kaputt: La machine est en panne (außer Betrieb), an einer Tür oder einem Aufzug liest du Hors service. Frag Vous pouvez le remplacer? oder Vous pouvez me rembourser ? Eine schriftliche Beschwerde ist une réclamation; ein supplément ist ein Aufpreis, den du vielleicht hinterfragen willst."
+          "en": "In a shop: Je voudrais échanger ce pull, il est trop petit (I'd like to exchange this jumper, it's too small). Bring the ticket de caisse. Shops in France do not have to take back goods that are not faulty; many do anyway, often for a voucher (un avoir) rather than money.\n\nSomething broken: La machine est en panne (out of order), on a door or a lift you read Hors service. Ask Vous pouvez le remplacer ? or Vous pouvez me rembourser ? A written complaint is une réclamation; a supplément is an extra charge you may want to question.",
+          "de": "Im Geschäft: Je voudrais échanger ce pull, il est trop petit (Ich möchte diesen Pullover umtauschen, er ist zu klein). Bring den ticket de caisse mit. Geschäfte in Frankreich müssen Ware ohne Mangel nicht zurücknehmen; viele tun es trotzdem, oft gegen einen Gutschein (un avoir) statt Geld.\n\nEtwas ist kaputt: La machine est en panne (außer Betrieb), an einer Tür oder einem Aufzug liest du Hors service. Frag Vous pouvez le remplacer ? oder Vous pouvez me rembourser ? Eine schriftliche Beschwerde ist une réclamation; ein supplément ist ein Aufpreis, den du vielleicht hinterfragen willst."
          },
          "examples": [
           {

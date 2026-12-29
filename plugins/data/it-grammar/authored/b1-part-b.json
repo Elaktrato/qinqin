@@ -334,7 +334,7 @@
 				],
 				"body": [
 					"The periodo ipotetico della realtà talks about conditions that may well be true or come true. The verb after se is in the indicative. For general truths and for the near future, use the present in both parts: Se piove, resto a casa. Se hai fame, c'è della pasta in frigo. The second part can also be an imperative: Se finisci presto, chiamami. The se-clause can come first or second: Resto a casa se piove. For something in the past that may be true, use a past tense after se: Se avete già mangiato, possiamo partire. Se hai finito, puoi andare. For habits in the past, use the imperfetto in both parts: Quando ero piccolo, se pioveva restavamo a casa.",
-					"Unlike English, Italian can put the future after se when both parts are about the future: Se domani farà bel tempo, andremo al mare (literally: if tomorrow it will be fine, we will go). This is correct and quite usual, especially in writing; in speech the present is more common in both parts (Se domani fa bel tempo, andiamo al mare). If the se-part is in the future, the other part is in the future too; after a present, the other part can be present or future (Se domani piove, resto a casa or resterò a casa). To say otherwise (or else), use altrimenti or se no: Sbrigati, altrimenti perdi il treno. Mangia qualcosa, se no ti viene fame.",
+					"Unlike English, Italian can put the future after se when both parts are about the future: Se domani farà bel tempo, andremo al mare (literally: if tomorrow it will be fine, we will go). This is correct and quite usual, especially in writing; in speech the present is more common in both parts (Se domani fa bel tempo, andiamo al mare). If the se-part is in the future, the other part is in the future too (or an imperative: Se verrai a Roma, chiamami); after a present, the other part can be present or future (Se domani piove, resto a casa or resterò a casa). To say otherwise (or else), use altrimenti or se no: Sbrigati, altrimenti perdi il treno. Mangia qualcosa, se no ti viene fame.",
 					"The most frequent mistake of English speakers is to put a conditional or a subjunctive into a real condition (se pioverebbe, se piova). In a real condition, se is always followed by the indicative. For something that will certainly happen, Italian uses quando, not se: Quando arrivo a casa, ti scrivo (I will get home), but Se arrivo in tempo, ti chiamo (I may not). Unlikely or impossible conditions (se avessi tempo, se avessi saputo) are the next lesson."
 				],
 				"examples": [
@@ -906,7 +906,7 @@
 							"lei",
 							"li"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": true,
 						"kinds": [
 							"similar",
@@ -1438,7 +1438,7 @@
 					"with an object, the person takes a: Ho fatto vedere le foto a Maria. → Gliele ho fatte vedere."
 				],
 				"body": [
-					"Fare followed directly by an infinitive, with no preposition, means to have something done by someone else or to make someone do something: Domani faccio riparare la macchina (the mechanic will do it); Ho fatto venire l'idraulico; Il film mi ha fatto ridere. Fare and the infinitive form a block: nothing goes between them except a pronoun attached to fare (farmi sapere). Before an infinitive, fare often loses its final e: far vedere, far sapere. When you have something done for yourself, use the reflexive farsi, with essere in compound tenses: Mi faccio tagliare i capelli; Mi sono fatta tagliare i capelli; Si è fatto fare un vestito.",
+					"Fare followed directly by an infinitive, with no preposition, means to have something done by someone else or to make someone do something: Domani faccio riparare la macchina (the mechanic will do it); Ho fatto venire l'idraulico; Il film mi ha fatto ridere. Fare and the infinitive form a block: the objects come after the infinitive, never between the two verbs (only a short adverb can stand there: mi fa sempre ridere), and pronouns go with fare (farmi sapere). Before an infinitive, fare often loses its final e: far vedere, far sapere. When you have something done for yourself, use the reflexive farsi, with essere in compound tenses: Mi faccio tagliare i capelli; Mi sono fatta tagliare i capelli; Si è fatto fare un vestito.",
 					"The person who does the action is a direct object when the infinitive has no object of its own (L'ho fatto venire; Li faccio entrare), but an indirect object, with a, when there is one: Ho fatto vedere le foto a Maria → Le ho fatto vedere le foto. Object pronouns go before fare, or are attached to it in the infinitive and the imperative, never to the second verb: Glielo faccio vedere subito; Puoi farmi sapere quando arrivi? Fammi vedere! Lasciare + infinitive means to let or allow, not to cause: Non mi lasciano uscire la sera; Lasciami dormire!",
 					"English speakers translate I had my hair cut word for word, or say ho avuto i capelli tagliati, which is not Italian: the standard form is mi sono fatto (or fatta) tagliare i capelli. In everyday speech mi sono tagliato (or tagliata) i capelli is also very common for a visit to the hairdresser. English keeps the two apart too: have the car repaired is faccio riparare la macchina (causing), let me sleep is lasciami dormire (allowing). English speakers tend to attach the pronoun to the infinitive (faccio vederlo ✗); it goes with fare: lo faccio vedere."
 				],
@@ -1504,7 +1504,7 @@
 							"fatto riso",
 							"fare ridere"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": false,
 						"kinds": [
 							"similar",
@@ -1598,7 +1598,7 @@
 				"body": [
 					"The infinitive can be the subject of a sentence, where English uses a form in -ing: Fumare fa male alla salute (smoking is bad for you); Viaggiare apre la mente. With the article it becomes a real noun: il mangiare (food, eating), il bere, il sapere (knowledge), il dovere (duty), il piacere (pleasure); some of these are fixed words in the dictionary. After prepositions, Italian always uses the infinitive: prima di uscire (before going out), senza salutare nessuno, invece di lamentarti, per imparare. For something completed before, use the past infinitive, avere or essere + participle: dopo aver mangiato, dopo essere arrivati. Avere often loses its final e: aver mangiato.",
 					"The negative imperative of tu is non + infinitive: Non toccare, è caldo! Non preoccuparti! (or non ti preoccupare). For Lei and voi, non goes before the normal imperative: non tocchi, non toccate. Instructions for anyone, as on signs, in recipes and in manuals, are also given in the infinitive: Non fumare; Agitare prima dell'uso; Tagliare le cipolle e farle rosolare nell'olio. Many verbs are followed by an infinitive with di (decidere di, finire di, cercare di), with a (cominciare a, imparare a, riuscire a) or with no preposition (dovere, potere, volere, piacere): Ho deciso di cambiare lavoro; Ho cominciato a studiare; Devo partire.",
-					"English speakers translate -ing with the gerund and say fumando fa male or prima di uscendo; after a preposition and as a subject, Italian uses the infinitive, never the gerund. They also tend to say non tocca! for don't touch!, which is the third person; for tu it is non toccare. English speakers look for one preposition like to; in Italian the verb decides: decidere di, cominciare a, volere with none. An English -ing noun (smoking) usually becomes a bare infinitive in Italian: Fumare fa male, not Il fumare fa male, which sounds bookish."
+					"English speakers translate -ing with the gerund and say fumando fa male or prima di uscendo; after a preposition and as a subject, Italian uses the infinitive, never the gerund. They also tend to say non tocca! for don't touch!, putting non before the positive imperative tocca!; for tu the negative is non toccare. English speakers look for one preposition like to; in Italian the verb decides: decidere di, cominciare a, volere with none. An English -ing noun (smoking) usually becomes a bare infinitive in Italian: Fumare fa male, not Il fumare fa male, which sounds bookish."
 				],
 				"examples": [
 					{

@@ -85,7 +85,7 @@
             "èté",
             "ete"
           ],
-          "noOrder": true
+          "noOrder": false
         },
         {
           "id": "sounds-vowels-5",
@@ -589,7 +589,7 @@
             "mangons",
             "mangeont"
           ],
-          "noOrder": true
+          "noOrder": false
         },
         {
           "id": "sounds-c-g-4",
@@ -601,7 +601,7 @@
             "commencons",
             "commenssons"
           ],
-          "noOrder": true
+          "noOrder": false
         },
         {
           "id": "sounds-c-g-5",
@@ -991,7 +991,7 @@
             "si il",
             "sil"
           ],
-          "noOrder": true
+          "noOrder": false
         },
         {
           "id": "sounds-elision-5",
@@ -1003,7 +1003,7 @@
             "S'elle",
             "Si'elle"
           ],
-          "noOrder": true
+          "noOrder": false
         },
         {
           "id": "sounds-elision-6",
@@ -1071,7 +1071,7 @@
       "body": [
         "French joins words more than English. In enchaînement, a consonant that is always said at the end of a word moves to the start of the next syllable when a vowel follows: elle arrive (she's arriving) is said /ɛ.la.ʁiv/, e-la-rive, and une amie is /y.na.mi/. In this lesson some readings mark the syllables with a dot to show it. Unlike liaison, nothing silent comes back; a sound simply changes its place. The result is that French syllables mostly end in a vowel, and a listener hears a stream rather than separate words, which is why spoken French seems fast at first.",
         "The mute e (/ə/) is often not said. Inside a word after a single consonant it usually drops: samedi /samdi/, appartement /apaʁtmɑ̃/, maintenant, tellement. In a chain of small words, every second one drops: je ne sais pas is /ʒən sɛ pa/ in normal speech, je te le dis /ʒət lə di/. The rule of thumb is that it stays when dropping it would bring three consonants together (vendredi /vɑ̃dʁədi/, une petite table) and that two in a row never drop. In fast casual speech still more goes (/ʃɛ pa/ for je sais pas, with the ne dropped too). The readings in this lesson show the usual everyday drops; written French keeps every e.",
-        "French has no word stress in the English sense. All syllables have about the same length and force, and only the last full syllable of a rhythm group, a few words that belong together, is a little longer and higher: un pro-blème, mon ap-par-te-ment, mon ap-par-te-ment est pe-tit. So the stress of a word moves with its group: in petit the second syllable is long, in petit-déjeuner it is not. English speakers should not stress the first syllable (not SAmedi, not CAfé) and should not shorten the unstressed ones: give each syllable its full vowel and keep the beat even, like a typewriter, then lengthen the last."
+        "French has no word stress in the English sense. All syllables have about the same length and force, and only the last full syllable of a rhythm group, a few words that belong together, is a little longer and carries the rise or fall of the melody: un pro-blème, mon ap-par-te-ment, mon ap-par-te-ment est pe-tit. So the stress of a word moves with its group: in petit the second syllable is long, in petit-déjeuner it is not. English speakers should not stress the first syllable (not SAmedi, not CAfé) and should not shorten the unstressed ones: give each syllable its full vowel and keep the beat even, like a typewriter, then lengthen the last."
       ],
       "examples": [
         {
@@ -1084,7 +1084,7 @@
             "arive",
             "arrivent"
           ],
-          "noOrder": true
+          "noOrder": false
         },
         {
           "id": "sounds-rhythm-2",
@@ -1096,7 +1096,7 @@
             "samdi",
             "samedie"
           ],
-          "noOrder": true
+          "noOrder": false
         },
         {
           "id": "sounds-rhythm-3",
@@ -1212,7 +1212,7 @@
             "vient",
             "venir"
           ],
-          "noOrder": true
+          "noOrder": false
         },
         {
           "id": "sounds-intonation-2",
@@ -1224,7 +1224,7 @@
             "vient",
             "venir"
           ],
-          "noOrder": true
+          "noOrder": false
         },
         {
           "id": "sounds-intonation-3",
@@ -1376,7 +1376,7 @@
             "Le",
             "Ils"
           ],
-          "noOrder": false
+          "noOrder": true
         },
         {
           "id": "a1-subject-pronouns-5",
@@ -1388,7 +1388,7 @@
             "La",
             "Elles"
           ],
-          "noOrder": false
+          "noOrder": true
         },
         {
           "id": "a1-subject-pronouns-6",
@@ -1412,7 +1412,7 @@
             "Elle",
             "Les"
           ],
-          "noOrder": false
+          "noOrder": true
         },
         {
           "id": "a1-subject-pronouns-8",
@@ -1424,7 +1424,7 @@
             "Il",
             "Les"
           ],
-          "noOrder": false
+          "noOrder": true
         }
       ],
       "words": [
@@ -2263,7 +2263,7 @@
       "body": [
         "Avoir is irregular: j'ai /ʒe/, tu as, il a, nous avons, vous avez, ils ont. Tu as and il a both sound /a/. Nous avons and vous avez have a liaison: /nuz‿avɔ̃/, /vuz‿ave/. The most important pair to hear is ils ont /ilz‿ɔ̃/ (they have) against ils sont /il sɔ̃/ (they are, from être): the z sound of the liaison is the whole difference. Do not confuse il a (he has) with il y a (there is).",
         "Avoir means to have: J'ai deux frères. Tu as un stylo? Elle a une grande maison. In the negative, un, une and des become de: Je n'ai pas de voiture. Avoir gives age, always with ans: Quel âge as-tu? J'ai trente ans. English uses be (I'm thirty), so je suis trente is a typical mistake; ans cannot be left out either.",
-        "Many physical and mental states are avoir + a noun without an article: avoir faim (to be hungry), avoir soif (thirsty), avoir chaud (hot), avoir froid (cold), avoir peur (afraid), avoir sommeil (sleepy), avoir raison (right), avoir tort (wrong), avoir besoin de (to need), avoir mal à (to have a pain in): J'ai mal à la tête. Since faim and soif are nouns, very is très: j'ai très faim, not beaucoup.",
+        "Many physical and mental states are avoir + a noun without an article: avoir faim (to be hungry), avoir soif (thirsty), avoir chaud (hot), avoir froid (cold), avoir peur (afraid), avoir sommeil (sleepy), avoir raison (right), avoir tort (wrong), avoir besoin de (to need), avoir mal à (to have a pain in): J'ai mal à la tête. Although faim and soif are nouns, very is très: j'ai très faim, not beaucoup.",
         "Avoir chaud and avoir froid are about how a person feels. For the weather, use faire (il fait froid); for a thing, use être (la soupe est froide). Avoir is also the helper verb of most verbs in the passé composé: j'ai mangé (see that lesson)."
       ],
       "examples": [
@@ -2397,7 +2397,7 @@
             "parles",
             "parlons"
           ],
-          "noOrder": false
+          "noOrder": true
         },
         {
           "id": "a1-present-er-2",
@@ -2815,7 +2815,7 @@
             "Que",
             "Quoi"
           ],
-          "noOrder": false
+          "noOrder": true
         }
       ],
       "words": [
@@ -3583,7 +3583,7 @@
             "voules",
             "veux de"
           ],
-          "noOrder": false
+          "noOrder": true
         },
         {
           "id": "a1-modal-verbs-4",
@@ -3667,7 +3667,7 @@
       "body": [
         "The prepositions à (to, at, in) and de (of, from) cannot stand before the articles le and les: they fuse with them. À + le becomes au, à + les becomes aux, de + le becomes du and de + les becomes des. So Je vais au cinéma (to the cinema), Elle parle aux enfants (to the children), le livre du professeur (the teacher's book), le prix des billets (the price of the tickets). The forms à le, à les, de le and de les are always wrong before a noun.",
         "The feminine la and the elided l' never fuse: à la gare, à la plage, de la poste; à l'école, à l'hôpital, de l'aéroport. L' is used before a vowel or a mute h, whatever the gender, so the masculine hôtel and hôpital take à l' too: au hôpital is wrong. In the plural there is no difference of gender: aux enfants, aux filles, des garçons, des villes. Aux and des before a vowel are pronounced with liaison: aux‿enfants /oz‿ɑ̃fɑ̃/.",
-        "These contractions turn up constantly: jouer au tennis, jouer aux cartes, aller au marché, revenir du travail, la fin du film, les clés de la voiture. Note that des has two jobs in French: it is the contraction of de + les (le prix des billets), and it is also the plural indefinite article (j'ai des amis, I have friends). The fusion is not optional: you can never say à le in French.",
+        "These contractions turn up constantly: jouer au tennis, jouer aux cartes, aller au marché, revenir du travail, la fin du film, les clés de la voiture. Note that des has two jobs in French: it is the contraction of de + les (le prix des billets), and it is also the plural indefinite article (j'ai des amis, I have friends). The fusion is not optional: you can never say à le before a noun in French.",
         "English speakers often forget the fusion because they think of the preposition and the article as two separate words. Check the gender and number of the noun first, then pick au, à la, à l' or aux (or du, de la, de l', des). The contrast examples show that la and l' stay apart: Il revient de la gare, Nous allons à l'hôpital."
       ],
       "examples": [
@@ -4035,7 +4035,7 @@
       ],
       "body": [
         "The French demonstrative covers both this and that. Ce comes before a masculine singular noun: ce livre (this book, that book), ce garçon. Cette comes before a feminine singular noun: cette robe, cette ville. Ces comes before any plural, masculine or feminine: ces chaussures, ces gens. Ce soir means this evening or tonight, cette semaine this week and cette année this year; they need no preposition: Qu'est-ce que tu fais ce soir ?",
-        "Before a masculine noun starting with a vowel or a mute h, ce becomes cet, so that two vowels do not meet: cet homme, cet hôtel, cet ami, cet été. Cet is pronounced exactly like cette, /sɛt/, so in speech you cannot hear the gender: cet ami and cette amie sound the same. Ce homme and ce hôtel are wrong. When an adjective stands before the noun, the first sound of the adjective decides: cet autre livre, but ce grand hôtel.",
+        "Before a masculine noun starting with a vowel or a mute h, ce becomes cet, so that two vowels do not meet: cet homme, cet hôtel, cet ami, cet été. Cet is pronounced exactly like cette, /sɛt/, so before a vowel you cannot hear the gender in speech: cet ami and cette amie sound the same. Ce homme and ce hôtel are wrong. When an adjective stands before the noun, the first sound of the adjective decides: cet autre livre, but ce grand hôtel.",
         "To stress the difference between this and that, add -ci (here) or -là (there) to the noun, with a hyphen: ce pull-ci (this jumper), ce pull-là (that jumper). In everyday speech -là is far more common and often means simply this one: Je préfère cette table-là. The -ci and -là forms are for contrast; in most sentences, ce, cet, cette, ces alone is enough.",
         "Do not confuse the determiner ce with ce in c'est (it is) or with se (oneself): ce livre, but c'est un livre and il se lève. The contrast examples show cet before a masculine noun with a vowel or a mute h: Cet homme est mon voisin, Nous dormons dans cet hôtel."
       ],
@@ -4103,7 +4103,7 @@
         {
           "id": "a1-demonstratives-6",
           "text": "Nous dormons dans cet hôtel.",
-          "translation": "We're sleeping in this hotel.",
+          "translation": "We're staying in this hotel.",
           "focus": "cet",
           "distractors": [
             "ce",
@@ -4404,7 +4404,7 @@
       "body": [
         "The days of the week are lundi, mardi, mercredi, jeudi, vendredi, samedi and dimanche; the months are janvier, février, mars, avril, mai, juin, juillet, août, septembre, octobre, novembre and décembre. All of them are masculine and written with a small letter, unlike in English: le lundi, en août. Août is pronounced /ut/ or /u/.",
         "With days, the article changes the meaning. Without an article, a day means the next one or the last one: On se voit samedi ? (See you on Saturday?). With le, it means every week: Je travaille le lundi (I work on Mondays), Le dimanche, nous allons chez mes parents. English on is never translated: en samedi and au samedi are wrong. To ask the day, say Quel jour sommes-nous ? or, more casually, On est quel jour ? The answer is Nous sommes mardi or On est mardi.",
-        "Dates use le + a cardinal number + the month: le trois mai, le quatorze juillet, le vingt-cinq décembre. The only exception is the first day of the month, which takes the ordinal premier: le premier mai, written le 1er mai. Le troisième mai is wrong. A full date is le samedi 14 juillet. For a month or a year, use en: en août, en mai, en 2027 (en deux mille vingt-sept). You can also say au mois d'août. French writes no dot after the day: le 3 mai.",
+        "Dates use le + a cardinal number + the month: le trois mai, le quatorze juillet, le vingt-cinq décembre. The only exception is the first day of the month, which takes the ordinal premier: le premier mai, written le 1er mai. Le troisième mai is wrong. A full date is le samedi 14 juillet. For a month or a year, use en: en août, en mai, en 2027 (en deux mille vingt-sept). You can also say au mois d'août. In figures, the day is written without an ending such as English -rd or -th: le 3 mai.",
         "The seasons are masculine too: le printemps, l'été, l'automne, l'hiver. Three of them start with a vowel and take en: en été, en automne, en hiver. Le printemps starts with a consonant and takes au: au printemps. The contrast examples show le lundi for a habit and le premier for the first day of the month."
       ],
       "examples": [
@@ -4997,7 +4997,7 @@
             "les",
             "leur"
           ],
-          "noOrder": false
+          "noOrder": true
         }
       ],
       "words": [
@@ -5820,7 +5820,7 @@
             "vous attendez",
             "leur attendons"
           ],
-          "noOrder": false
+          "noOrder": true
         }
       ],
       "words": [
@@ -6135,7 +6135,7 @@
             "lui",
             "à le"
           ],
-          "noOrder": false
+          "noOrder": true
         },
         {
           "id": "a2-pronoun-y-5",
@@ -6295,7 +6295,7 @@
             "lui",
             "de le"
           ],
-          "noOrder": false
+          "noOrder": true
         }
       ],
       "words": [
@@ -6352,7 +6352,7 @@
         },
         {
           "id": "a2-futur-simple-3",
-          "text": "Demain, il fera beau dans le sud.",
+          "text": "Demain, il fera beau dans le Sud.",
           "translation": "Tomorrow the weather will be nice in the south.",
           "focus": "fera",
           "distractors": [
@@ -6550,7 +6550,7 @@
         "le meilleur, la meilleure, les meilleurs; verb + le mieux, le plus, le moins"
       ],
       "body": [
-        "The superlative uses the comparative words plus and moins with the definite article: le plus grand, la moins chère, les plus beaux. The article and the adjective agree with the noun: la plus grande, les plus grands. The group you compare with is normally introduced by de: le plus jeune de la famille, la plus haute montagne d'Europe, le meilleur restaurant du quartier. English in tempts learners into dans, which is at best colloquial here: use de.",
+        "The superlative uses the comparative words plus and moins with the definite article: le plus grand, la moins chère, les plus beaux. The article and the adjective agree with the noun: la plus grande, les plus grands. The group you compare with is normally introduced by de: le plus jeune de la famille, la plus haute montagne d'Europe, le meilleur restaurant du quartier. English in (the youngest in the family) tempts learners into dans, which is at best colloquial here: use de.",
         "The adjective keeps its usual place. If it normally goes before the noun, so does the superlative: le plus beau jour, la plus petite chambre. If it normally follows, the superlative follows too, and the article appears twice: la ville la plus touristique, les chaussures les moins chères, l'exercice le plus difficile. Forgetting the second article (la ville plus touristique) is the commonest mistake, and it changes the meaning to a comparative.",
         "Bon and bien are irregular, as in the comparative. Bon gives le meilleur, la meilleure, les meilleurs, les meilleures: c'est la meilleure pizza de la ville. Bien gives le mieux, which never changes: c'est elle qui danse le mieux. With a verb, le plus and le moins are invariable too: c'est Marc qui travaille le plus. With a noun, use le plus de: c'est lui qui a le plus d'amis.",
         "English most and best match le plus and le mieux after a verb, but before an adjective French needs the article: the most expensive is le plus cher, la plus chère. Note also le pire (the worst) and le moindre (the slightest), which you will meet in fixed phrases such as le pire, c'est que... and je n'en ai pas la moindre idée."
@@ -6664,7 +6664,7 @@
         "French makes adverbs of manner from adjectives with the ending -ment, like English -ly. The rule is to start from the feminine form: lent → lente → lentement (slowly), doux → douce → doucement, heureux → heureuse → heureusement, sérieux → sérieusement, dernier → dernière → dernièrement. When the masculine adjective ends in a vowel, the ending is added to the masculine: vrai → vraiment, poli → poliment, absolu → absolument, facile → facilement.",
         "Adjectives in -ant and -ent replace that ending with -amment and -emment, both pronounced /amɑ̃/: courant → couramment, constant → constamment, évident → évidemment, récent → récemment. Lent is an exception and gives lentement. A few adverbs take -ément: précis → précisément, énorme → énormément, profond → profondément. Gentil gives gentiment, bref gives brièvement, and the adverbs of bon and mauvais are bien and mal, not bonnement and mauvaisement.",
         "The adverb goes after the conjugated verb: elle parle couramment trois langues, je regarde rarement la télévision. In the passé composé, short and very common adverbs go between the auxiliary and the participle (j'ai bien dormi, j'ai vraiment aimé, il a beaucoup travaillé, j'ai déjà mangé), while longer adverbs of manner usually follow the participle: il a répondu poliment, elle a conduit prudemment. Adverbs that comment on the whole sentence, such as heureusement, malheureusement, évidemment and finalement, often go first, followed by a comma.",
-        "English often puts an adverb between subject and verb: I really like, I often go, he quickly answered. French never does: j'aime vraiment, je vais souvent, il a répondu rapidement. Je vraiment aime is the most frequent mistake of English speakers. Never use the adjective as an adverb: il roule lentement, elle chante bien, never il roule lent."
+        "English often puts an adverb between subject and verb: I really like, I often go, he quickly answered. French never does: j'aime vraiment, je vais souvent, il a répondu rapidement. Je vraiment aime is the most frequent mistake of English speakers. Do not use the adjective as an adverb: il roule lentement, elle chante bien, not il roule lent. Only a few fixed phrases use a masculine adjective as an adverb, and you learn them as phrases: ça coûte cher, parler fort, travailler dur, sentir bon."
       ],
       "examples": [
         {
@@ -7118,7 +7118,7 @@
       "body": [
         "Depuis means since or for when an action began in the past and is still going on. French then uses the present, because the action is still true now: J'habite à Paris depuis trois ans (I have been living in Paris for three years); Il pleut depuis lundi (It has been raining since Monday). Depuis takes both a length of time (depuis trois ans) and a starting point (depuis lundi, depuis 2020). To put the length first, say Ça fait trois ans que j'habite à Paris or Il y a trois ans que j'habite à Paris. The question is Depuis combien de temps... ? (for how long) or Depuis quand... ? (since when).",
         "Il y a followed by a length of time means ago and goes with a past tense: Je suis arrivé il y a trois ans (I arrived three years ago); Elle a téléphoné il y a une heure. Pendant gives the length of an action that is finished, or that is planned, and looks at it as a whole: J'ai dormi pendant dix heures; Nous allons rester pendant une semaine. With a length of time pendant is often left out: J'ai attendu deux heures. With partir, venir and aller, a planned stay takes pour: Je pars pour deux semaines.",
-        "For the future, dans means in, from now: Le film commence dans dix minutes; Je reviens dans une heure. En says how long something takes to do: J'ai lu ce livre en deux jours; On peut aller à Lyon en deux heures. Compare Je fais le trajet en vingt minutes (it takes me twenty minutes) with Je pars dans vingt minutes (I'm leaving twenty minutes from now). En is also used with months, years and seasons (en mai, en 2025, en été), which a later lesson of this level covers.",
+        "For the future, dans means in, from now: Le film commence dans dix minutes; Je reviens dans une heure. En says how long something takes to do: J'ai lu ce livre en deux jours; On peut aller à Lyon en deux heures. Compare Je fais le trajet en vingt minutes (it takes me twenty minutes) with Je pars dans vingt minutes (I'm leaving twenty minutes from now). En is also used with months, years and most seasons (en mai, en 2025, en été), which a later lesson of this level covers.",
         "The typical English slip is the present perfect with depuis: I have lived here for three years is J'habite ici depuis trois ans, not j'ai habité ici depuis trois ans, which says nothing that a French speaker would say. Do not translate for with pour except after partir, venir and aller, and do not use en for in ten minutes from now: dans dix minutes."
       ],
       "examples": [
@@ -7359,7 +7359,7 @@
       ],
       "body": [
         "Quel asks which or what about a noun and agrees with it in gender and number: quel train, quelle heure, quels films, quelles chaussures. All four forms sound the same, /kɛl/, except for the liaison before a vowel in the plural: quels amis /kɛlz‿ami/. Quel can come first (Quel film tu veux voir ?), stay after the verb in relaxed speech (Tu veux voir quel film ?) or go with inversion (Quel film veux-tu voir ?). With a preposition, the preposition comes first: À quelle heure ? De quel côté ? Dans quelle ville ?",
-        "Before être, quel stands alone and agrees with the noun that follows: Quel est ton numéro ? Quelle est la date aujourd'hui ? Quels sont tes horaires ? This is how French asks what is your address, your name, the problem: Quelle est ton adresse ? (never qu'est ton adresse). Quel also opens exclamations, without the article that English needs: Quel dommage ! (What a pity!), Quelle chance ! (How lucky!), Quelle belle journée ! (What a beautiful day!).",
+        "Before être, quel stands alone and agrees with the noun that follows: Quel est ton numéro ? Quelle est la date d'aujourd'hui ? Quels sont tes horaires ? This is how French asks what is your address, your name, the problem: Quelle est ton adresse ? (never qu'est ton adresse). Quel also opens exclamations, without the article that English needs: Quel dommage ! (What a pity!), Quelle chance ! (How lucky!), Quelle belle journée ! (What a beautiful day!).",
         "Lequel replaces quel + noun when the noun is already known: which one. It is le, la, les joined to quel, and both parts agree: lequel, laquelle, lesquels, lesquelles. J'ai deux vélos. Lequel veux-tu ? Parmi ces robes, laquelle préfères-tu ? After à and de the article contracts as usual: auquel, auxquels, auxquelles (but à laquelle), duquel, desquels, desquelles (but de laquelle): Il y a trois musées. Auquel veux-tu aller ?",
         "English speakers say What is... with que: qu'est-ce que est ton nom is wrong; use Quel est ton nom ? or, more naturally, Comment tu t'appelles ? Do not use quel without a noun when you mean which one: Quel veux-tu ? must be Lequel veux-tu ? And leave out the article in exclamations: Quelle surprise !, not quelle une surprise."
       ],
@@ -7725,7 +7725,7 @@
         "Celui and its forms replace a noun that is already known, to avoid repeating it, and agree with it: celui for a masculine singular, celle for a feminine singular, ceux for a masculine plural, celles for a feminine plural. Ceux is said /sø/. Unlike English the one, they cannot stand alone at the end of a sentence: they always need something after them, -ci or -là, de, or a relative pronoun.",
         "With -ci and -là they mean this one and that one: Quelle veste préfères-tu ? Celle-ci ou celle-là ? Strictly, -ci is closer and -là further away, but in everyday speech -là is used for both, and -ci appears mainly when two things are contrasted. With de they say whose something is, where English uses 's: Ce n'est pas mon livre, c'est celui de Marc (it's Marc's). They also say which: Je préfère le train de huit heures à celui de dix heures.",
         "Before qui, que, où and dont, they mean the one who, the one that, those who: Ceux qui veulent venir peuvent s'inscrire; C'est celle que j'écoute tout le temps; Parmi les chambres, celle qui donne sur la mer est la plus chère. For a thing or an idea that has no noun, French uses ça in speech and cela in writing: Ça ne me plaît pas; Cela dépend. Ceci (this) is rare and mostly written. Ça never replaces a person or a named noun when you mean the one.",
-        "English speakers say c'est le de Marc or c'est Marc's: French needs celui de Marc. They also leave celui alone, as in je préfère celui, which needs -ci or -là. Do not use ça for a noun already mentioned when you mean this one: Tu veux quelle pomme ? Celle-ci (not ça). English says the one here, the one there, Marc's, the one who; ceux qui is those who. The pronoun takes the gender of the noun it replaces."
+        "English speakers say c'est le de Marc or c'est Marc's: French needs celui de Marc. They also leave celui alone, as in je préfère celui, which needs -ci or -là. Do not use ça for a noun already mentioned when you mean this one: Tu veux quelle pomme ? Celle-ci (not ça). Celui-ci, celui-là, celui de Marc and celui qui stand for this one, that one, Marc's and the one who; ceux qui is those who. The pronoun takes the gender of the noun it replaces."
       ],
       "examples": [
         {
@@ -8210,7 +8210,7 @@
         "In French, the verb that follows another verb is in the infinitive, but the link between them depends on the first verb. A first group takes the infinitive directly: aimer, adorer, préférer, vouloir, pouvoir, devoir, savoir, aller, venir, espérer, détester. Elle préfère rester à la maison; Nous espérons venir. A second group adds à: commencer à, apprendre à, continuer à, réussir à, hésiter à, penser à, s'habituer à. Les enfants apprennent à nager. A third, larger group adds de: essayer de, décider de, finir de, oublier de, arrêter de, accepter de, refuser de, choisir de, avoir envie de.",
         "De becomes d' before a vowel or a mute h (Il a décidé d'acheter, Elle a refusé d'habiter là), while à never elides. Object pronouns go between the preposition and the infinitive: J'ai oublié de le faire; Il commence à la comprendre. In the negative of the infinitive, ne pas comes together before it: J'ai décidé de ne pas partir. A few verbs accept both: continuer à and continuer de are both common, while commencer de is rare and literary beside the usual commencer à.",
         "Many verbs that tell someone else to do something take à before the person and de before the infinitive: demander à quelqu'un de faire, dire à quelqu'un de faire, conseiller à quelqu'un de faire, permettre à quelqu'un de faire. J'ai demandé à Léa de m'aider; Le médecin m'a conseillé d'arrêter de fumer. Aider is the opposite: aider quelqu'un à faire, with the person as a direct object: J'aide ma mère à préparer le repas.",
-        "There is no rule that tells you the preposition, so learn each verb with it, as a dictionary gives it: essayer de, commencer à. English to does not help: try to is essayer de, start to is commencer à, and want to is vouloir with nothing at all, so je veux de partir is wrong. English to does not help either, and verbs with no to in English can still need a preposition in French: j'apprends à nager (I'm learning to swim), J'essaie de dormir (I'm trying to sleep)."
+        "There is no rule that tells you the preposition, so learn each verb with it, as a dictionary gives it: essayer de, commencer à. English to does not help: try to is essayer de, start to is commencer à, and want to is vouloir with nothing at all, so je veux de partir is wrong. And verbs with no to in English can still need a preposition in French: Il a arrêté de fumer (He stopped smoking); J'ai fini de manger (I've finished eating)."
       ],
       "examples": [
         {
@@ -8953,7 +8953,7 @@
         "The subjonctif is the mood of a clause that is not stated as a fact but seen through a need, a will or a feeling. The first group is necessity: il faut que, il est nécessaire que, il est important que, il vaut mieux que. Il faut que je parte means I must leave, said of a particular person; for a general rule French uses the infinitive: il faut partir, we have to go. The second group is will: vouloir, souhaiter, aimer (j'aimerais que), préférer, demander, exiger, accepter, refuser, attendre que. Je voudrais que tu m'aides; le directeur exige que tout soit prêt lundi.",
         "The third group is feelings, whatever the feeling: être content, heureux, ravi, triste, désolé, surpris que; avoir peur que; regretter que; c'est dommage que; ça m'étonne que. Je suis désolé que tu sois malade. The fact may be perfectly real (you are ill), but it is presented through the speaker's reaction, and that is enough. After avoir peur que and craindre que, careful written French adds a ne that does not negate anything: j'ai peur qu'il ne pleuve. You only need to recognise it; in speech it is left out.",
         "The subjonctif needs two different subjects. When the person who wants or feels is the same as the person who acts, French uses the infinitive: je veux partir (never je veux que je parte), je suis content d'être ici, j'ai peur de me tromper, je regrette de ne pas être venu. Expressions of feeling take de before the infinitive (content de, avoir peur de, regretter de); vouloir, aimer, préférer and souhaiter take the bare infinitive. Watch espérer: it takes the indicative, usually the future: j'espère que tu viendras, j'espère qu'il fera beau.",
-        "English often says I want you to come, with an object and an infinitive; French cannot copy this (never je veux toi venir) and needs que + subjonctif: je veux que tu viennes. The same goes for I'd like you to, I need him to, I'm waiting for them to. English says I want you to come; French uses a que-clause, and the verb goes into the subjonctif. The commonest mistake of learners is to forget it after il faut que, which every French speaker uses many times a day."
+        "English often says I want you to come, with an object and an infinitive; French cannot copy this (never je veux toi venir) and needs que + subjonctif: je veux que tu viennes. The same goes for I'd like you to, I need him to, I'm waiting for them to. The commonest mistake of learners is to forget it after il faut que, which every French speaker uses many times a day."
       ],
       "examples": [
         {
@@ -9259,7 +9259,7 @@
         {
           "id": "b1-conditionnel-5",
           "text": "Selon la presse, le ministre serait sur le point de démissionner.",
-          "translation": "According to the press, the minister is reportedly about to resign.",
+          "translation": "According to the press, the minister is said to be about to resign.",
           "focus": "serait",
           "distractors": [
             "serais",
@@ -9582,7 +9582,7 @@
         "The conditionnel passé is the conditionnel of the auxiliary plus the participle: j'aurais, tu aurais, il aurait, nous aurions, vous auriez, ils auraient + fini; je serais, tu serais, il serait, nous serions, vous seriez, ils seraient + venu. The auxiliary and the agreement follow the passé composé: elle serait partie, nous nous serions perdus. It describes something that would have happened but did not: sans toi, je ne serais jamais arrivé à l'heure.",
         "The unreal past puts the plus-que-parfait after si and the conditionnel passé in the result: si j'avais su, je serais venu plus tôt; si tu m'avais prévenu, je t'aurais attendu. As always, the conditionnel never follows si. The tenses can be mixed when a past condition has a present result: si j'avais pris le train de huit heures, je serais déjà à Paris (past condition, present result, conditionnel présent). The reverse works too: si j'étais plus organisé, j'aurais fini hier.",
         "Regret and reproach are its most frequent uses. J'aurais aimé, j'aurais voulu, j'aurais préféré express a regret: j'aurais aimé te voir avant ton départ. With devoir and pouvoir: j'aurais dû prendre un parapluie (I should have), tu aurais pu me le dire ! (you could have). In the news it reports an unconfirmed past event, like the conditionnel présent for the present: selon les témoins, l'incendie aurait commencé vers minuit.",
-        "English puts the past into the infinitive: should have taken, could have told. French puts it into the modal and keeps a plain infinitive: j'aurais dû prendre, tu aurais pu dire. For a regret, never je devrais avoir pris, a word-for-word copy of the English; that form only states an expectation (il devrait avoir fini maintenant, he should have finished by now). English works like French here, with the past in the modal: I should have come, you could have told me; the main choice is between aurais and serais as for the passé composé: je serais venu, not j'aurais venu."
+        "English puts the past into the infinitive: should have taken, could have told. French puts it into the modal and keeps a plain infinitive: j'aurais dû prendre, tu aurais pu dire. For a regret, never je devrais avoir pris, a word-for-word copy of the English; that form only states an expectation (il devrait avoir fini maintenant, he should have finished by now). The other choice to watch is between aurais and serais, made as for the passé composé: je serais venu, not j'aurais venu."
       ],
       "examples": [
         {
@@ -9648,7 +9648,7 @@
         {
           "id": "b1-conditionnel-passe-6",
           "text": "Selon les témoins, l'incendie aurait commencé vers minuit.",
-          "translation": "According to witnesses, the fire reportedly started around midnight.",
+          "translation": "According to witnesses, the fire is thought to have started around midnight.",
           "focus": "aurait commencé",
           "distractors": [
             "aurait commencée",
@@ -10331,7 +10331,7 @@
         "A reported question (l'interrogation indirecte) follows verbs like demander, se demander, vouloir savoir, ne pas savoir, dire (dis-moi...), expliquer. It keeps the normal order subject + verb, with no inversion, no est-ce que and no question mark unless the whole sentence is a question. A yes/no question is introduced by si, which elides only before il and ils: « Tu as faim ? » → elle m'a demandé si j'avais faim; je me demande s'il va pleuvoir.",
         "Question words stay as they are: où, quand, comment, pourquoi, combien, qui, quel, lequel. « Où habite-t-il ? » → je ne sais pas où il habite; « Pourquoi êtes-vous en retard ? » → le professeur nous a demandé pourquoi nous étions en retard. With a noun subject, a short verb may come before it: je ne sais pas où habite Paul is correct, but never with a pronoun (où habite-t-il is a direct question only).",
         "The forms with qu'est-ce change. Qu'est-ce que (what, as object) becomes ce que: « Qu'est-ce qu'il veut dire ? » → je me demande ce qu'il veut dire. Qu'est-ce qui (what, as subject) becomes ce qui: « Qu'est-ce qui ne va pas ? » → dis-moi ce qui ne va pas. Before an infinitive French uses quoi, or que in careful style: je ne sais pas quoi faire, je ne savais plus que dire. The tense shift of reported statements applies when the main verb is in the past: il voulait savoir quand le magasin ouvrait.",
-        "English also drops the inversion (I wonder where he lives), but English what covers both ce que and ce qui; choose ce qui when what is the subject of the next verb. Learners often keep the direct form inside the sentence: je me demande qu'est-ce qu'il veut is heard in casual speech, but it is not standard. English has whether for si and what for ce que and ce qui: je me demande s'il pleut, I wonder whether it is raining. The si of reported questions means whether, so it may take the futur or the conditionnel, unlike the si of conditions: je me demande s'il viendra."
+        "English also drops the inversion (I wonder where he lives). English has whether or if for si, and what for both ce que and ce qui; choose ce qui when what is the subject of the next verb. Learners often keep the direct form inside the sentence: je me demande qu'est-ce qu'il veut is heard in casual speech, but it is not standard. The si of reported questions means whether, so it may take the futur or the conditionnel, unlike the si of conditions: je me demande s'il viendra."
       ],
       "examples": [
         {
@@ -10578,7 +10578,7 @@
       "body": [
         "English 'what' in 'I know what you want' or 'What matters is health' is not a question word, and French does not use quoi or qu'est-ce que there. It uses ce, 'the thing', followed by the relative pronoun the next clause needs. The choice works exactly like qui, que and dont after a noun (la chose qui, la chose que, la chose dont): ce qui is the subject of the following verb (ce qui m'intéresse: the thing interests me), ce que is its object and is followed by its own subject (ce que tu dis: you say it), and ce dont replaces de + thing with verbs and expressions built with de (avoir besoin de, parler de, se souvenir de, avoir envie de). Que becomes qu' before a vowel: ce qu'il veut, ce qu'elle pense.",
         "These forms are very common at the start of a sentence to put something in the spotlight: Ce qui me plaît, c'est le calme. Ce que je ne comprends pas, c'est pourquoi il est parti. Notice the comma and the c'est that picks up the idea. After tout they mean 'everything that', 'whatever': tout ce qui brille, tout ce que tu veux. And after a comma, ce qui and ce que can sum up a whole previous clause, where English says 'which': Il est parti sans rien dire, ce qui m'a surpris. A plain qui would refer to a single noun, so here ce is required.",
-        "In speech ce qu'il and ce qui sound almost alike (/skil/ and /ski/), so listen for the subject: ce qu'il veut (he wants it) but ce qui va arriver (it is going to happen). Learners often put quoi or qu'est-ce que in these places: Je ne sais pas quoi tu veux and Dis-moi qu'est-ce que tu veux are heard in casual speech but are not standard; write ce que. English uses what in I know what you want and everything that glitters: French splits it into ce qui, ce que and ce dont according to its role."
+        "In speech ce qu'il and ce qui sound almost alike (/skil/ and /ski/), so listen for the subject: ce qu'il veut (he wants it) but ce qui va arriver (it is going to happen). Learners often put quoi or qu'est-ce que in these places: Je ne sais pas quoi tu veux and Dis-moi qu'est-ce que tu veux are heard in casual speech but are not standard; write ce que. English uses what in I know what you want and What matters is health: French splits it into ce qui, ce que and ce dont according to its role."
       ],
       "examples": [
         {
@@ -10698,9 +10698,9 @@
         "passé composé with être; agreement only if se is a direct object"
       ],
       "body": [
-        "You already know reflexive verbs such as se laver and se lever, where the action comes back to the subject. With a plural subject the same form can describe an action people do to each other: Ils se téléphonent tous les soirs (they phone each other), Nous nous voyons le samedi, Marc et Julie s'aiment. If the meaning could be unclear, French adds l'un l'autre or mutuellement: Ils se regardent l'un l'autre. English needs 'each other'; French does it with the pronoun alone. Any verb that takes a person as its object can be used this way: s'aider, se comprendre, se disputer, se quitter, se rencontrer.",
+        "You already know reflexive verbs such as se laver and se lever, where the action comes back to the subject. With a plural subject the same form can describe an action people do to each other: Ils se téléphonent tous les soirs (they phone each other), Nous nous voyons le samedi, Marc et Julie s'aiment. If the meaning could be unclear, French adds l'un l'autre or mutuellement: Ils se regardent l'un l'autre. English needs 'each other'; French does it with the pronoun alone. Many verbs that take a person as their object, directly or with à, can be used this way: s'aider, se comprendre, se quitter, se rencontrer, se téléphoner.",
         "With a thing as subject the pronominal form often works like a passive with no agent, for something that is generally done or true: Ce mot ne se dit plus (is no longer said), Ce vin se boit frais, Les billets se vendent en ligne, Ça ne se fait pas (that is not done). English uses 'is said', 'is drunk', 'is sold' or 'you': 'you drink this wine chilled'. This passive pronominal is very frequent in instructions, rules and descriptions of habits, and it is often more natural than être + participle (Ce vin est bu frais sounds odd). The verb agrees with the thing: les billets se vendent, not se vend.",
-        "In the passé composé all pronominal verbs take être: Nous nous sommes rencontrés à Lyon, never nous avons rencontré. The participle agrees with se only when se is the direct object. Se rencontrer, se voir, s'aimer take a direct object (rencontrer quelqu'un), so: elles se sont rencontrées, ils se sont vus. But écrire, parler, téléphoner, dire take à + person, so se is indirect and there is no agreement: Elles se sont écrit, Ils se sont parlé, Nous nous sommes téléphoné. For the passive sense English usually uses a passive or one (that isn't said = ça ne se dit pas)."
+        "In the passé composé all pronominal verbs take être: Nous nous sommes rencontrés à Lyon, never nous nous avons rencontrés. The participle agrees with se only when se is the direct object. Se rencontrer, se voir, s'aimer take a direct object (rencontrer quelqu'un), so: elles se sont rencontrées, ils se sont vus. But écrire, parler, téléphoner, dire take à + person, so se is indirect and there is no agreement: Elles se sont écrit, Ils se sont parlé, Nous nous sommes téléphoné. For the passive sense English usually uses a passive or one (that isn't said = ça ne se dit pas)."
       ],
       "examples": [
         {
@@ -10894,7 +10894,7 @@
             "grâce",
             "comme"
           ],
-          "noOrder": false
+          "noOrder": true
         },
         {
           "id": "b1-cause-consequence-7",
@@ -10918,7 +10918,7 @@
             "parce",
             "grâce"
           ],
-          "noOrder": false
+          "noOrder": true
         }
       ],
       "words": [
@@ -10946,7 +10946,7 @@
       "body": [
         "Pourtant and cependant are adverbs: they link a second statement to the first and say it is surprising given the first. Pourtant is the everyday word (Il a beaucoup travaillé, pourtant il a raté son examen), cependant is more formal and often stands after a semicolon or a full stop, set off by commas: Le projet est intéressant ; cependant, il coûte trop cher. Mais is the simplest link of all; pourtant adds 'and yet'. Alors que sets two facts side by side as a contrast, like 'whereas, while': Elle adore la mer, alors que son mari préfère la montagne. It takes the indicative. Alors que can also mean 'while, just as' in time: Il est arrivé alors que je partais.",
         "Bien que (also quoique, more formal) means 'although' and is followed by the subjunctive: Bien qu'il soit fatigué, il continue. Bien que nous ayons réservé, il n'y avait plus de table. Même si means 'even if, even though' and is followed by the indicative, with the same tense rules as si: present for the future (Même s'il pleut, nous sortirons), never the future or the conditional right after si. The two are close in meaning, so the trap is the mood: bien qu'il est fatigué and même s'il soit fatigué are both wrong.",
-        "Before a noun none of these work; use malgré, 'despite, in spite of': Malgré la pluie, nous sommes allés à la plage. Malgré que + subjunctive exists in speech but is still frowned on in careful French; prefer bien que. Pourtant is however or yet, bien que although, même si even if and malgré despite. Unlike obwohl, which takes the indicative, bien que requires the subjunctive, so this is the place to practise soit, ait, fasse, puisse."
+        "Before a noun none of these work; use malgré, 'despite, in spite of': Malgré la pluie, nous sommes allés à la plage. Malgré que + subjunctive exists in speech but is still frowned on in careful French; prefer bien que. Pourtant is however or yet, bien que although, même si even if and malgré despite. English although is followed by an ordinary verb, but bien que requires the subjunctive, so this is the place to practise soit, ait, fasse, puisse."
       ],
       "examples": [
         {
@@ -10982,7 +10982,7 @@
             "à cause",
             "bien que"
           ],
-          "noOrder": false
+          "noOrder": true
         },
         {
           "id": "b1-contrast-4",
@@ -11313,7 +11313,7 @@
       "body": [
         "English 'I'm having my car repaired' uses a past participle; French uses faire + infinitive: Je fais réparer ma voiture. Nous allons faire construire une maison, Tu devrais faire vérifier tes freins. The same structure means 'make someone do': Ce film m'a fait pleurer, Le professeur fait lire les élèves. Faire and the infinitive stay together as a block, and the noun comes after both: je fais réparer ma voiture, never je fais ma voiture réparer. Faire faire is perfectly correct: Je fais faire une robe (I'm having a dress made).",
         "For something done to yourself, use se faire: Elle s'est fait couper les cheveux (she had her hair cut), Je me suis fait voler mon portable (I had my phone stolen). Object pronouns go before faire, not before the infinitive: Je les fais entrer, Je l'ai fait réparer. If the infinitive already has its own object, the person who does the action becomes indirect, with à or a pronoun like lui or leur: J'ai fait visiter la ville à mes parents → Je leur ai fait visiter la ville.",
-        "The participle fait followed by an infinitive never agrees: elle s'est fait couper, les fleurs que j'ai fait pousser, je les ai fait entrer. This is a common written mistake even among natives (s'est faite couper). Laisser + infinitive is built in the same way for 'let': Laisse-moi parler, Je les ai laissé partir (unlike fait, laissé may also agree here: laissés is the traditional spelling, laissé the one recommended since 1990). English has make and let, which match faire and laisser: Je fais réparer ma voiture (I have my car repaired), Laisse-moi parler (Let me speak)."
+        "The participle fait followed by an infinitive never agrees: elle s'est fait couper, les fleurs que j'ai fait pousser, je les ai fait entrer. This is a common written mistake even among natives (s'est faite couper). Laisser + infinitive is built in the same way for 'let': Laisse-moi parler, Je les ai laissé partir (unlike fait, laissé may also agree here: laissés is the traditional spelling, laissé the one recommended since 1990). English shares this ground out between make or have (faire) and let (laisser): Ce film m'a fait pleurer (That film made me cry), Je fais réparer ma voiture (I'm having my car repaired), Laisse-moi parler (Let me speak)."
       ],
       "examples": [
         {
@@ -11549,7 +11549,7 @@
       ],
       "body": [
         "Open a French novel or a history book and the events are told in the passé simple, with the imparfait for the background: Il faisait nuit. Elle ouvrit la porte et sortit. In conversation and in letters the same event would be in the passé composé (elle a ouvert la porte). At B1 the aim is to recognise the forms and know which verb they come from; you will rarely need to write them. Because narration is mostly about he, she and they, the third person forms matter most: il, elle -a / -it / -ut / -int and ils, elles -èrent / -irent / -urent / -inrent. The nous and vous forms (nous eûmes, vous fûtes) are rare and sound literary or comic today.",
-        "There are three main types. -er verbs, including aller, take -a in the singular and -èrent in the plural: il parla, il alla, ils arrivèrent. Most -ir and -re verbs take -it, -irent: il finit, il sortit, il prit, il fit, il vit, il dit, ils prirent. Many verbs whose participle ends in -u take -ut, -urent: il eut (avoir), il put, il voulut, il lut; être and mourir join this group too: il fut, il mourut. Venir and tenir and their compounds have their own type: il vint, ils vinrent, il tint, il devint. Note that fut is être and eut is avoir, which learners often mix up because the two forms look alike while their participles été and eu do not.",
+        "There are three main types. -er verbs, including aller, take -a in the singular and -èrent in the plural: il parla, il alla, ils arrivèrent. Most -ir and -re verbs take -it, -irent: il finit, il sortit, il prit, il fit, il dit, ils prirent; voir does too: il vit. Many verbs whose participle ends in -u take -ut, -urent: il eut (avoir), il put, il voulut, il lut; être and mourir join this group too: il fut, il mourut. Venir and tenir and their compounds have their own type: il vint, ils vinrent, il tint, il devint. Note that fut is être and eut is avoir, which learners often mix up because the two forms look alike while their participles été and eu do not.",
         "Some passé simple forms look like other tenses. Il finit and il dit are also the present; the context of a past narrative tells you which. With a circumflex accent, fût, eût, vînt, fît are imperfect subjunctive, a literary form after que: before he came is avant qu'il vînt in classic texts. Without the accent they are passé simple. English speakers may think of the narrative past of novels: the passé simple plays that role in written French, while speech uses the passé composé."
       ],
       "examples": [
@@ -11713,7 +11713,7 @@
         {
           "id": "b1-irregular-forms-4",
           "text": "Les journaux parlent de cette affaire.",
-          "translation": "The newspapers are writing about this affair.",
+          "translation": "The newspapers are covering this case.",
           "focus": "journaux",
           "distractors": [
             "journals",
@@ -11814,7 +11814,7 @@
           "translation": "No pupil answered.",
           "focus": "n'a",
           "distractors": [
-            "a",
+            "n'a pas",
             "n'ont"
           ],
           "noOrder": false
@@ -11911,7 +11911,7 @@
       ],
       "body": [
         "Tout à fait means 'completely, absolutely' and is also a polite strong yes: Vous avez tout à fait raison. – Tout à fait. In the negative it softens: Ce n'est pas tout à fait fini (not quite finished). Plutôt means 'rather, fairly' (Il fait plutôt froid) or 'instead' (Prends plutôt le train); plutôt que means 'rather than'. It is pronounced exactly like plus tôt, 'earlier' (/plyto/), so the spelling tells them apart: Je préfère partir plus tôt. A quick test: if you can say plus tard instead, write plus tôt.",
-        "À peine means 'barely, hardly': Il parle à peine français. With a past tense and que it means 'no sooner... than': J'avais à peine fermé les yeux que le téléphone a sonné. D'ailleurs adds a further argument, 'besides, anyway': Je n'ai pas envie de sortir ; d'ailleurs, il pleut. Par ailleurs is more formal, 'moreover, otherwise'. Ailleurs alone means 'elsewhere'. Quand même means 'all the same, still, even so': Il était malade, mais il est venu quand même. It also expresses surprise or indignation: Tu exagères quand même ! The spelling comme même is a common mistake.",
+        "À peine means 'barely, hardly': Il parle à peine français. With a past tense and que it means 'no sooner... than': J'avais à peine fermé les yeux que le téléphone a sonné. D'ailleurs adds a further argument, 'besides, anyway': Je n'ai pas envie de sortir ; d'ailleurs, il pleut. Par ailleurs is more formal, 'moreover, in other respects'. Ailleurs alone means 'elsewhere'. Quand même means 'all the same, still, even so': Il était malade, mais il est venu quand même. It also expresses surprise or indignation: Tu exagères quand même ! The spelling comme même is a common mistake.",
         "En fait (/ɑ̃ fɛt/, with the t pronounced) means 'actually, in fact' and corrects or adds something: En fait, je ne suis pas d'accord. Beware the false friend actuellement, which means 'currently, at the moment': Actuellement, il vit à Lyon. English 'actually' is en fait or en réalité, never actuellement. Watch the false friends: actuellement is currently, not actually, and actually is en fait. These little words usually sit after the conjugated verb in a compound tense (j'ai à peine dormi, il est quand même venu) or at the start of the sentence; quand même is also very common at the end (il est venu quand même)."
       ],
       "examples": [
