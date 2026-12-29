@@ -364,7 +364,7 @@
 						"focus": "membelikan",
 						"distractors": [
 							"membeli",
-							"dibelikan"
+							"dibeli"
 						],
 						"noOrder": false,
 						"contrast": false,
@@ -523,7 +523,7 @@
 						"focus": "menyukai",
 						"distractors": [
 							"menyuka",
-							"disukai"
+							"bersuka"
 						],
 						"noOrder": false,
 						"contrast": false,
@@ -586,7 +586,7 @@
 						"translation": "We greatly respect our grandfather.",
 						"focus": "menghormati",
 						"distractors": [
-							"dihormati",
+							"berhormat",
 							"kehormatan"
 						],
 						"noOrder": false,
@@ -1231,7 +1231,7 @@
 				"id": "a2-pen",
 				"level": "a2",
 				"title": "peN- and peN-...-an: doers and processes",
-				"summary": "peN- makes a person or a tool from a verb, with the same sound changes as meN-: penulis (writer), pembaca (reader), pemandu (driver), penyapu (broom). peN-...-an makes the process or the field: pendidikan (education). Verbs with ber- take pe-: pelajar (student), petinju (boxer).",
+				"summary": "peN- makes a person or a tool from a verb, with the same sound changes as meN-: penulis (writer), pembaca (reader), pemandu (driver), penyapu (broom). peN-...-an makes the process or the field: pendidikan (education). Verbs with ber- usually take pe-: pelajar (student), petinju (boxer).",
 				"pattern": [
 					"menulis / penulis, memandu / pemandu, menyapu / penyapu, mengajar / pengajar",
 					"peN- + root + -an: penulisan, pembacaan, pendidikan",
@@ -1399,7 +1399,7 @@
 				],
 				"body": [
 					"Many verbs with ber- have a noun made with per-...-an: berjalan (to walk, travel) gives perjalanan (journey, trip), bertemu (to meet) gives pertemuan (meeting), berniaga (to do business) gives perniagaan (business), berkahwin (to marry) gives perkahwinan (marriage, wedding), bermain (to play) gives permainan (game), bersatu (to unite) gives persatuan (association, society). The noun names the activity or the event: Perjalanan dari Kuala Lumpur ke Ipoh mengambil masa dua jam (The trip from Kuala Lumpur to Ipoh takes two hours).",
-					"ke-...-an makes abstract nouns, mostly from adjectives and other state words: bersih (clean) gives kebersihan (cleanliness), sihat (healthy) gives kesihatan (health), merdeka (free, independent) gives kemerdekaan (independence), selamat (safe) gives keselamatan (safety), and ada (there is, to exist) gives keadaan (situation, condition). Malaysia mencapai kemerdekaan pada tahun 1957 (Malaysia gained independence in 1957). In the lesson on what happens to you, ke-...-an described a misfortune; here it simply names a quality.",
+					"ke-...-an makes abstract nouns, mostly from adjectives and other state words: bersih (clean) gives kebersihan (cleanliness), sihat (healthy) gives kesihatan (health), merdeka (free, independent) gives kemerdekaan (independence), selamat (safe) gives keselamatan (safety), and ada (there is, to exist) gives keadaan (situation, condition). Tanah Melayu mencapai kemerdekaan pada tahun 1957 (Malaya gained independence in 1957). In the lesson on what happens to you, ke-...-an described a misfortune; here it simply names a quality.",
 					"How do you choose? Look at the root. If the root is used as a ber- verb (berniaga, berkahwin), the noun is usually per-...-an (but berjaya, to succeed, gives kejayaan, success). If it is an adjective or a state (sihat, merdeka), the noun is ke-...-an. If the verb takes meN- (menulis, mendidik), the noun of the process is peN-...-an, as in the previous lesson: penulisan, pendidikan. Some roots take more than one with different meanings: kebersihan is cleanliness, a quality, while pembersihan is the cleaning, an activity. When you learn a new noun, note its verb; that is the surest guide."
 				],
 				"examples": [
@@ -1485,8 +1485,8 @@
 					},
 					{
 						"id": "a2-per-an-6",
-						"text": "Malaysia mencapai kemerdekaan pada tahun 1957.",
-						"translation": "Malaysia gained independence in 1957.",
+						"text": "Tanah Melayu mencapai kemerdekaan pada tahun 1957.",
+						"translation": "Malaya gained independence in 1957.",
 						"focus": "kemerdekaan",
 						"distractors": [
 							"permerdekaan",

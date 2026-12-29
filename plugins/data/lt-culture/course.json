@@ -665,14 +665,14 @@
      "build": [
       {
        "tiles": [
-        "Ar",
+        "Atsiprašau,",
+        "ar",
         "galėtumėte",
-        "man",
         "padėti?"
        ],
        "reading": "",
        "translation": {
-        "en": "Could you help me?"
+        "en": "Excuse me, could you help me?"
        }
       },
       {
@@ -1729,9 +1729,8 @@
       },
       {
        "tiles": [
-        "Tėvai",
+        "Jaunuosius",
         "pasitiko",
-        "jaunuosius",
         "su",
         "duona",
         "ir",
@@ -1739,7 +1738,7 @@
        ],
        "reading": "",
        "translation": {
-        "en": "The parents welcomed the couple with bread and salt."
+        "en": "The couple were welcomed with bread and salt."
        }
       }
      ],
@@ -2051,15 +2050,14 @@
       },
       {
        "tiles": [
-        "Liepą",
-        "turėsiu",
+        "Turėsiu",
         "dvi",
         "savaites",
         "atostogų."
        ],
        "reading": "",
        "translation": {
-        "en": "In July I'll have two weeks off."
+        "en": "I'll have two weeks off."
        }
       },
       {
@@ -2721,15 +2719,13 @@
       {
        "tiles": [
         "Krepšinis",
-        "man",
-        "patinka",
-        "labiau",
+        "populiaresnis",
         "negu",
         "futbolas."
        ],
        "reading": "",
        "translation": {
-        "en": "I like basketball more than football."
+        "en": "Basketball is more popular than football."
        }
       },
       {
@@ -3388,13 +3384,12 @@
        "tiles": [
         "Vilnius",
         "–",
-        "didžiausias",
         "Lietuvos",
-        "miestas."
+        "sostinė."
        ],
        "reading": "",
        "translation": {
-        "en": "Vilnius is the largest city in Lithuania."
+        "en": "Vilnius is the capital of Lithuania."
        }
       },
       {
@@ -4065,12 +4060,11 @@
        "tiles": [
         "Pervesiu",
         "tau",
-        "pinigus",
-        "vakare."
+        "pinigus."
        ],
        "reading": "",
        "translation": {
-        "en": "I'll send you the money this evening."
+        "en": "I'll send you the money."
        }
       },
       {

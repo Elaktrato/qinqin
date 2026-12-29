@@ -1326,7 +1326,7 @@
 						"distractors": [
 							"vairuotoją",
 							"vairuotojo",
-							"vairuotojui"
+							"vairuotojas"
 						],
 						"noOrder": true,
 						"contrast": false,
@@ -1342,8 +1342,8 @@
 						"focus": "slaugytoja",
 						"distractors": [
 							"slaugytoją",
-							"slaugytojos",
-							"slaugytojai"
+							"slaugytojas",
+							"slaugytojoje"
 						],
 						"noOrder": true,
 						"contrast": false,
@@ -1394,7 +1394,7 @@
 						"distractors": [
 							"padavėją",
 							"padavėjas",
-							"padavėjo"
+							"padavėje"
 						],
 						"noOrder": true,
 						"contrast": false,
@@ -1999,7 +1999,7 @@
 						"distractors": [
 							"broliai",
 							"broliams",
-							"brolių"
+							"broliais"
 						],
 						"noOrder": true,
 						"contrast": false,

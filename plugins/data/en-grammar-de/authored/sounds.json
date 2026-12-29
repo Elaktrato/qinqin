@@ -1014,7 +1014,7 @@
 					"pronunciation"
 				],
 				"title": "Betonung, Schwa und schwache Formen",
-				"summary": "Jedes englische Wort hat eine betonte Silbe (ˈphotograph, phoˈtography), und unbetonte Vokale werden oft zum Schwa /ə/. Kleine Wörter wie a, the, to, of, and, can, for, was haben im Satz schwache Formen (/tə/, /əv/, /ən/, /kən/); die starke Form steht nur betont oder am Satzende.",
+				"summary": "Jedes mehrsilbige englische Wort hat eine Hauptbetonung (ˈphotograph, phoˈtography), und unbetonte Vokale werden oft zum Schwa /ə/. Kleine Wörter wie a, the, to, of, and, can, for, was haben im Satz schwache Formen (/tə/, /əv/, /ən/, /kən/); die starke Form steht nur betont oder am Satzende.",
 				"pattern": [
 					"eine betonte Silbe pro Wort: ˈphotograph /ˈfəʊtəˌɡɹɑːf/, phoˈtography /fəˈtɒɡɹəfi/",
 					"unbetont oft /ə/; schwach: to /tə/, of /əv/, and /ən/, can /kən/, for /fə/, was /wəz/",

@@ -733,7 +733,8 @@
             "focus": "einer Woche",
             "distractors": ["eine Woche", "einem Woche", "einen Woche"],
             "contrast": false,
-            "kinds": ["similar", "clearly-wrong"]
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
           },
           {
             "id": "b2-genitive-prepositions-3",

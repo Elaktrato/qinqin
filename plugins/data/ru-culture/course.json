@@ -779,16 +779,17 @@
       },
       {
        "tiles": [
-        "Я",
-        "бы",
-        "хотела",
-        "задать",
-        "вопрос."
+        "Да",
+        "что",
+        "вы,",
+        "оно",
+        "уже",
+        "старое!"
        ],
-       "reading": "Я бы хоте́ла зада́ть вопро́с.",
+       "reading": "Да что вы, оно́ уже́ ста́рое!",
        "translation": {
-        "en": "I would like to ask a question.",
-        "de": "Ich würde gern eine Frage stellen."
+        "en": "Oh, come on, it's old!",
+        "de": "Ach was, das ist alt!"
        }
       },
       {
@@ -1890,15 +1891,15 @@
        "tiles": [
         "Брат",
         "старше",
-        "меня",
+        "сестры",
         "на",
         "три",
         "года."
        ],
-       "reading": "Брат ста́рше меня́ на три го́да.",
+       "reading": "Брат ста́рше сестры́ на три го́да.",
        "translation": {
-        "en": "My brother is three years older than me.",
-        "de": "Mein Bruder ist drei Jahre älter als ich."
+        "en": "My brother is three years older than my sister.",
+        "de": "Mein Bruder ist drei Jahre älter als meine Schwester."
        }
       },
       {
@@ -2684,14 +2685,13 @@
        "tiles": [
         "Я",
         "купил",
-        "ей",
         "пять",
         "роз."
        ],
-       "reading": "Я купи́л ей пять роз.",
+       "reading": "Я купи́л пять роз.",
        "translation": {
-        "en": "I bought her five roses.",
-        "de": "Ich habe ihr fünf Rosen gekauft."
+        "en": "I bought five roses.",
+        "de": "Ich habe fünf Rosen gekauft."
        }
       },
       {
@@ -3819,16 +3819,15 @@
       {
        "tiles": [
         "В",
-        "июне",
-        "в",
-        "Петербурге",
-        "белые",
-        "ночи."
+        "России",
+        "одиннадцать",
+        "часовых",
+        "поясов."
        ],
-       "reading": "В ию́не в Петербу́рге бе́лые но́чи.",
+       "reading": "В Росси́и оди́ннадцать часовы́х поясо́в.",
        "translation": {
-        "en": "In June St Petersburg has white nights.",
-        "de": "Im Juni gibt es in Petersburg weiße Nächte."
+        "en": "Russia has eleven time zones.",
+        "de": "Russland hat elf Zeitzonen."
        }
       },
       {
@@ -4206,13 +4205,13 @@
       },
       {
        "tiles": [
-        "Я",
-        "знаю",
-        "эти",
+        "Эти",
         "стихи",
+        "я",
+        "знаю",
         "наизусть."
        ],
-       "reading": "Я зна́ю э́ти стихи́ наизу́сть.",
+       "reading": "Э́ти стихи́ я зна́ю наизу́сть.",
        "translation": {
         "en": "I know these verses by heart.",
         "de": "Ich kenne diese Verse auswendig."

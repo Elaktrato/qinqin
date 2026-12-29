@@ -77,7 +77,7 @@
 						"translation": "She studied the history of Melaka for three years.",
 						"focus": "mempelajari",
 						"distractors": [
-							"mempelajarkan",
+							"mempelajar",
 							"memperajari"
 						],
 						"contrast": false,
@@ -969,7 +969,7 @@
 							"supaya"
 						],
 						"contrast": true,
-						"noOrder": false,
+						"noOrder": true,
 						"kinds": [
 							"similar",
 							"clearly-wrong"
@@ -1014,7 +1014,7 @@
 						"focus": "kata",
 						"distractors": [
 							"bahawa",
-							"menurut"
+							"sama ada"
 						],
 						"contrast": false,
 						"noOrder": false,
@@ -1398,7 +1398,7 @@
 							"Justeru"
 						],
 						"contrast": false,
-						"noOrder": false,
+						"noOrder": true,
 						"kinds": [
 							"similar",
 							"clearly-wrong"
@@ -1414,7 +1414,7 @@
 							"selain itu"
 						],
 						"contrast": false,
-						"noOrder": false,
+						"noOrder": true,
 						"kinds": [
 							"similar",
 							"clearly-wrong"
@@ -1543,7 +1543,7 @@
 							"dengan siapa"
 						],
 						"contrast": true,
-						"noOrder": false,
+						"noOrder": true,
 						"kinds": [
 							"similar",
 							"clearly-wrong"

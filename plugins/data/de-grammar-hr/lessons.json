@@ -870,7 +870,7 @@
       "body": [
         "Kein je niječni član: znači nijedan, nikakav, a u hrvatskom ga najčešće prevodiš samo s ne ili nema: Ich habe kein Auto (Nemam auto), Wir haben keine Zeit (Nemamo vremena). Koristiš ga umjesto neodređenog člana ein i kod imenica koje inače stoje bez člana (Zeit, Geld, Hunger, množina). Tipična greška Hrvata je Ich habe nicht Auto ili Ich habe nicht Zeit, jer hrvatski ne razlikuje dvije vrste negacije.",
         "Kein ima iste nastavke kao ein: kein za muški i srednji rod (kein Bruder, kein Auto), keine za ženski rod (keine Idee). Za razliku od ein, kein ima i množinu: keine Kinder. U akuzativu muškog roda dobiva -en: Er hat keinen Bruder. Ostali oblici u akuzativu jednaki su nominativu (o akuzativu više u lekciji o padežima).",
-        "U kontrastnom primjeru vidiš nicht. Imenicu s određenim članom (den Schlüssel), imenom ili posvojnim članom ne niječeš s kein, nego s nicht na kraju rečenice: Ich finde den Schlüssel nicht. Usporedi: Ich habe keinen Schlüssel (Nemam nikakav ključ) i Ich finde den Schlüssel nicht (Ne mogu naći taj, određeni ključ)."
+        "U kontrastnom primjeru vidiš nicht. Imenicu s određenim članom (den Schlüssel), imenom ili posvojnim članom ne niječeš s kein, nego s nicht: Ich finde den Schlüssel nicht, Das ist nicht mein Schlüssel. Usporedi: Ich habe keinen Schlüssel (Nemam nikakav ključ) i Ich finde den Schlüssel nicht (Ne mogu naći taj, određeni ključ)."
       ],
       "examples": [
         {
@@ -4392,7 +4392,8 @@
             "guter",
             "am besten",
             "güter"
-          ]
+          ],
+          "noOrder": true
         },
         {
           "id": "a2-comparative-7",
@@ -6742,7 +6743,8 @@
             "sie hilft",
             "hilft",
             "sie"
-          ]
+          ],
+          "noOrder": true
         },
         {
           "id": "b1-obwohl-4",
@@ -6820,7 +6822,8 @@
             "als",
             "wann",
             "ob"
-          ]
+          ],
+          "noOrder": true
         },
         {
           "id": "b1-als-wenn-past-3",
@@ -6933,7 +6936,8 @@
             "Vor",
             "Bis",
             "Nach"
-          ]
+          ],
+          "noOrder": true
         },
         {
           "id": "b1-bevor-nachdem-5",
@@ -9282,7 +9286,8 @@
             "eine Woche",
             "einem Woche",
             "einen Woche"
-          ]
+          ],
+          "noOrder": true
         },
         {
           "id": "b2-genitive-prepositions-3",
@@ -9958,7 +9963,7 @@
         "Subjekt + Verb + zwar ..., aber ..."
       ],
       "body": [
-        "Dopusne (koncesivne) rečenice kažu da nešto vrijedi unatoč nekoj okolnosti. Iz razine B1 poznaješ obwohl. Auch wenn i selbst wenn znače i ako, čak i ako: Auch wenn es regnet, gehen wir spazieren. Uvode zavisnu rečenicu s glagolom na kraju. Za razliku od obwohl, koji govori o stvarnoj činjenici, auch wenn i selbst wenn često govore o mogućoj ili zamišljenoj situaciji, pa uz njih može doći i konjunktiv II: Selbst wenn ich Zeit hätte, würde ich nicht mitkommen. Selbst wenn je jače od auch wenn, kao hrvatski čak i kad bi.",
+        "Dopusne (koncesivne) rečenice kažu da nešto vrijedi unatoč nekoj okolnosti. Iz razine B1 poznaješ obwohl. Auch wenn i selbst wenn znače i ako, čak i ako: Auch wenn es regnet, gehen wir spazieren. Uvode zavisnu rečenicu s glagolom na kraju. Za razliku od obwohl, koji govori o stvarnoj činjenici, auch wenn i selbst wenn često govore o mogućoj ili zamišljenoj situaciji, pa uz njih može doći i konjunktiv II: Selbst wenn ich Zeit hätte, würde ich nicht mitkommen. Selbst wenn je nešto jače od auch wenn.",
         "Kad dopusna rečenica stoji ispred glavne, glavna rečenica obično počinje glagolom (gehen wir spazieren). Kod auch wenn i selbst wenn dopušten je i običan red riječi u glavnoj rečenici, jer se ona osjeća kao samostalna: Auch wenn es regnet, wir gehen spazieren. Wenn auch je formalnije i često skraćuje dopusni dio na nekoliko riječi bez glagola: Er hat die Stelle bekommen, wenn auch mit etwas Glück (iako uz malo sreće). Pazi na redoslijed: auch wenn uvodi cijelu rečenicu, a wenn auch obično stoji iza glavne rečenice i dodaje ograničenje.",
         "Zwar ... aber je dvodijelni veznik: zwar u prvom dijelu priznaje jednu činjenicu, a aber (ili doch) u drugom donosi suprotnost: Das Hotel war zwar teuer, aber sehr schön (Hotel je doduše bio skup, ali vrlo lijep). Zwar je prilog i ne mijenja red riječi: stoji iza glagola ili na prvom mjestu, a tada glagol dolazi odmah iza njega (Zwar spricht sie gut Deutsch, ...). Hrvatski doduše ... ali odgovara gotovo savršeno. Tipična je pogreška umjesto aber upotrijebiti sondern, koji dolazi samo nakon nijekanja.",
         "U kontrastnom primjeru stoji obwohl: Obwohl es geregnet hat, sind wir spazieren gegangen. Obwohl uvodi stvarnu, poznatu činjenicu (kiša je doista padala), a glavna rečenica ima obrnuti red riječi. Trotz je prijedlog s genitivom (trotz des Regens), a trotzdem prilog u glavnoj rečenici, pa nijedan od njih ne može uvesti zavisnu rečenicu."

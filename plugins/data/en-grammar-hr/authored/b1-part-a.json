@@ -1230,7 +1230,7 @@
 						"distractors": [
 							"will finished",
 							"will being finished",
-							"is finishing"
+							"will be finish"
 						],
 						"contrast": false,
 						"noOrder": true,

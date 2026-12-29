@@ -925,7 +925,7 @@
             "Mereka",
             "Kami"
           ],
-          "noOrder": false
+          "noOrder": true
         },
         {
           "id": "a1-pronouns-4",
@@ -4100,7 +4100,7 @@
           "focus": "membelikan",
           "distractors": [
             "membeli",
-            "dibelikan"
+            "dibeli"
           ],
           "noOrder": false
         },
@@ -4215,7 +4215,7 @@
           "focus": "menyukai",
           "distractors": [
             "menyuka",
-            "disukai"
+            "bersuka"
           ],
           "noOrder": false
         },
@@ -4258,7 +4258,7 @@
           "translation": "We greatly respect our grandfather.",
           "focus": "menghormati",
           "distractors": [
-            "dihormati",
+            "berhormat",
             "kehormatan"
           ],
           "noOrder": false
@@ -4723,7 +4723,7 @@
       "id": "a2-pen",
       "level": "a2",
       "title": "peN- and peN-...-an: doers and processes",
-      "summary": "peN- makes a person or a tool from a verb, with the same sound changes as meN-: penulis (writer), pembaca (reader), pemandu (driver), penyapu (broom). peN-...-an makes the process or the field: pendidikan (education). Verbs with ber- take pe-: pelajar (student), petinju (boxer).",
+      "summary": "peN- makes a person or a tool from a verb, with the same sound changes as meN-: penulis (writer), pembaca (reader), pemandu (driver), penyapu (broom). peN-...-an makes the process or the field: pendidikan (education). Verbs with ber- usually take pe-: pelajar (student), petinju (boxer).",
       "pattern": [
         "menulis / penulis, memandu / pemandu, menyapu / penyapu, mengajar / pengajar",
         "peN- + root + -an: penulisan, pembacaan, pendidikan",
@@ -4847,7 +4847,7 @@
       ],
       "body": [
         "Many verbs with ber- have a noun made with per-...-an: berjalan (to walk, travel) gives perjalanan (journey, trip), bertemu (to meet) gives pertemuan (meeting), berniaga (to do business) gives perniagaan (business), berkahwin (to marry) gives perkahwinan (marriage, wedding), bermain (to play) gives permainan (game), bersatu (to unite) gives persatuan (association, society). The noun names the activity or the event: Perjalanan dari Kuala Lumpur ke Ipoh mengambil masa dua jam (The trip from Kuala Lumpur to Ipoh takes two hours).",
-        "ke-...-an makes abstract nouns, mostly from adjectives and other state words: bersih (clean) gives kebersihan (cleanliness), sihat (healthy) gives kesihatan (health), merdeka (free, independent) gives kemerdekaan (independence), selamat (safe) gives keselamatan (safety), and ada (there is, to exist) gives keadaan (situation, condition). Malaysia mencapai kemerdekaan pada tahun 1957 (Malaysia gained independence in 1957). In the lesson on what happens to you, ke-...-an described a misfortune; here it simply names a quality.",
+        "ke-...-an makes abstract nouns, mostly from adjectives and other state words: bersih (clean) gives kebersihan (cleanliness), sihat (healthy) gives kesihatan (health), merdeka (free, independent) gives kemerdekaan (independence), selamat (safe) gives keselamatan (safety), and ada (there is, to exist) gives keadaan (situation, condition). Tanah Melayu mencapai kemerdekaan pada tahun 1957 (Malaya gained independence in 1957). In the lesson on what happens to you, ke-...-an described a misfortune; here it simply names a quality.",
         "How do you choose? Look at the root. If the root is used as a ber- verb (berniaga, berkahwin), the noun is usually per-...-an (but berjaya, to succeed, gives kejayaan, success). If it is an adjective or a state (sihat, merdeka), the noun is ke-...-an. If the verb takes meN- (menulis, mendidik), the noun of the process is peN-...-an, as in the previous lesson: penulisan, pendidikan. Some roots take more than one with different meanings: kebersihan is cleanliness, a quality, while pembersihan is the cleaning, an activity. When you learn a new noun, note its verb; that is the surest guide."
       ],
       "examples": [
@@ -4908,8 +4908,8 @@
         },
         {
           "id": "a2-per-an-6",
-          "text": "Malaysia mencapai kemerdekaan pada tahun 1957.",
-          "translation": "Malaysia gained independence in 1957.",
+          "text": "Tanah Melayu mencapai kemerdekaan pada tahun 1957.",
+          "translation": "Malaya gained independence in 1957.",
           "focus": "kemerdekaan",
           "distractors": [
             "permerdekaan",
@@ -5667,7 +5667,7 @@
       ],
       "body": [
         "Juga (also, too) goes right after the word it adds to: Adik saya juga suka bermain badminton (My younger brother likes playing badminton too, as well as someone else). Moving it moves the meaning: At the end of the sentence, Saya suka nasi lemak juga usually puts the addition on nasi lemak (I like nasi lemak too, as well as other food). After a verb, juga can also mean after all or anyway: Dia datang juga (He came after all).",
-        "Pun (too, also, even) also follows its word, but it is livelier than juga and common in speech: Saya pun nak ikut (I want to come along too). Its second meaning is even: Budak kecil pun tahu (Even a small child knows). In a negative sentence, a small amount with pun means not even: Dia tidak makan sesuap pun (He didn't eat even a mouthful), Satu sen pun saya tidak ada (I haven't got a single cent). Pun is written as a separate word, except in a small set of fixed linking words where it is joined: walaupun and meskipun (although), sekalipun (even if), ataupun (or), lagipun (besides), bagaimanapun (however) and the literary adapun (as for), which you will meet in formal texts.",
+        "Pun (too, also, even) also follows its word, but it is livelier than juga and common in speech: Saya pun nak ikut (I want to come along too). Its second meaning is even: Budak kecil pun tahu (Even a small child knows). In a negative sentence, a small amount with pun means not even: Dia tidak makan sesuap pun (He didn't eat even a mouthful), Satu sen pun saya tidak ada (I haven't got a single cent). Pun is written as a separate word, except in a fixed set of linking words where it is joined. The ones you will meet most are walaupun and meskipun (although), sekalipun (even if), ataupun (or), mahupun (or, nor), lagipun (besides), bagaimanapun (however) and the literary adapun (as for), which you will meet in formal texts.",
         "For only, Malay has words on both sides. Hanya (only) and its everyday partner cuma (only, just) go before the word they limit: Harganya cuma lima ringgit (It's only five ringgit). Sahaja (only, just) goes after it: Saya ada sepuluh ringgit sahaja (I've only got ten ringgit). In speech sahaja becomes saja, and in casual talk je: Air kosong je (Just plain water). You will often hear hanya and sahaja together, Hanya dia sahaja yang datang (Only he came); it is common in speech, but school grammar and Dewan Bahasa dan Pustaka treat it as redundant, so in writing use only one of them. What you cannot do is swap the positions: sahaja never comes before the word, and hanya never after it."
       ],
       "examples": [
@@ -6904,7 +6904,7 @@
           "translation": "She studied the history of Melaka for three years.",
           "focus": "mempelajari",
           "distractors": [
-            "mempelajarkan",
+            "mempelajar",
             "memperajari"
           ],
           "noOrder": true
@@ -7556,7 +7556,7 @@
             "bahawa",
             "supaya"
           ],
-          "noOrder": false
+          "noOrder": true
         },
         {
           "id": "b1-reported-4",
@@ -7587,7 +7587,7 @@
           "focus": "kata",
           "distractors": [
             "bahawa",
-            "menurut"
+            "sama ada"
           ],
           "noOrder": false
         }
@@ -7868,7 +7868,7 @@
             "Malah",
             "Justeru"
           ],
-          "noOrder": false
+          "noOrder": true
         },
         {
           "id": "b1-connectors-5",
@@ -7879,7 +7879,7 @@
             "tambahan pula",
             "selain itu"
           ],
-          "noOrder": false
+          "noOrder": true
         },
         {
           "id": "b1-connectors-6",
@@ -7974,7 +7974,7 @@
             "siapa",
             "dengan siapa"
           ],
-          "noOrder": false
+          "noOrder": true
         },
         {
           "id": "b1-yang-more-5",
@@ -8252,7 +8252,7 @@
             "rumahlah",
             "rumahkah"
           ],
-          "noOrder": false
+          "noOrder": true
         }
       ],
       "words": [

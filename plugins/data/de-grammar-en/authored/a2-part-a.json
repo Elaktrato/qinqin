@@ -1810,7 +1810,8 @@
             "kinds": [
               "similar",
               "clearly-wrong"
-            ]
+            ],
+            "noOrder": true
           },
           {
             "id": "a2-comparative-7",

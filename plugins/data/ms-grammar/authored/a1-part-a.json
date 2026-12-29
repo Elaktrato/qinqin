@@ -207,7 +207,7 @@
 							"Kami"
 						],
 						"contrast": false,
-						"noOrder": false,
+						"noOrder": true,
 						"kinds": [
 							"clearly-wrong"
 						]

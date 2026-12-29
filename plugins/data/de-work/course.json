@@ -375,14 +375,13 @@
         "eine",
         "Person,",
         "die",
-        "gut",
         "Deutsch",
         "spricht."
        ],
        "reading": "",
        "translation": {
-        "en": "We are looking for a person who speaks good German.",
-        "hr": "Tražimo osobu koja dobro govori njemački."
+        "en": "We are looking for a person who speaks German.",
+        "hr": "Tražimo osobu koja govori njemački."
        }
       },
       {
@@ -1605,16 +1604,15 @@
       },
       {
        "tiles": [
-        "Wir",
-        "duzen",
+        "Sollen",
+        "wir",
         "uns",
-        "hier",
-        "alle."
+        "duzen?"
        ],
        "reading": "",
        "translation": {
-        "en": "We all say du to each other here.",
-        "hr": "Ovdje si svi govorimo ti."
+        "en": "Shall we say du to each other?",
+        "hr": "Hoćemo li si govoriti ti?"
        }
       },
       {
@@ -3306,21 +3304,19 @@
       },
       {
        "tiles": [
-        "Wir",
+        "Am",
+        "Tag",
         "dürfen",
-        "nicht",
-        "mehr",
-        "als",
+        "wir",
+        "höchstens",
         "zehn",
         "Stunden",
-        "am",
-        "Tag",
         "arbeiten."
        ],
        "reading": "",
        "translation": {
-        "en": "We are not allowed to work more than ten hours a day.",
-        "hr": "Ne smijemo raditi više od deset sati dnevno."
+        "en": "We may work ten hours a day at most.",
+        "hr": "Smijemo raditi najviše deset sati dnevno."
        }
       },
       {
@@ -4222,10 +4218,10 @@
       },
       {
        "tiles": [
-        "Lassen",
+        "Bitte",
+        "lassen",
         "Sie",
         "mich",
-        "bitte",
         "den",
         "Vertrag",
         "lesen."

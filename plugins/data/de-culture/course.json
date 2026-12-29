@@ -2705,12 +2705,12 @@
       },
       {
        "tiles": [
-        "Man",
-        "soll",
-        "nicht",
-        "vor",
+        "Vor",
         "dem",
         "Geburtstag",
+        "soll",
+        "man",
+        "nicht",
         "gratulieren."
        ],
        "reading": "",
@@ -2764,15 +2764,14 @@
        "tiles": [
         "Soll",
         "ich",
-        "das",
-        "Geschenk",
+        "es",
         "gleich",
         "aufmachen?"
        ],
        "reading": "",
        "translation": {
-        "en": "Should I open the present right away?",
-        "hr": "Trebam li odmah otvoriti dar?"
+        "en": "Should I open it right away?",
+        "hr": "Trebam li ga odmah otvoriti?"
        }
       }
      ],
@@ -3460,21 +3459,18 @@
       },
       {
        "tiles": [
-        "In",
-        "vielen",
-        "Familien",
+        "Am",
+        "24.",
+        "Dezember",
         "wird",
         "der",
         "Baum",
-        "am",
-        "24.",
-        "Dezember",
         "geschmückt."
        ],
        "reading": "",
        "translation": {
-        "en": "In many families the tree is decorated on 24 December.",
-        "hr": "U mnogim se obiteljima bor kiti 24. prosinca."
+        "en": "On 24 December the tree is decorated.",
+        "hr": "Dvadeset četvrtog prosinca kiti se bor."
        }
       },
       {

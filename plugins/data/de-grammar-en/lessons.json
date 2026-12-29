@@ -871,7 +871,7 @@
       "body": [
         "Kein is the negative article. It means 'no' or 'not a, not any': Ich habe kein Auto (I don't have a car, I have no car), Wir haben keine Zeit (We don't have any time). You use it instead of ein, and also with nouns that normally have no article at all (Zeit, Geld, Hunger, plurals). English speakers often build the sentence with nicht, as in 'I don't have a car': Ich habe nicht ein Auto or Ich habe nicht Zeit. Both are wrong; German uses kein here.",
         "Kein has the same endings as ein: kein for masculine and neuter nouns (kein Bruder, kein Auto), keine for feminine nouns (keine Idee). Unlike ein, kein also has a plural: keine Kinder (no children). In the masculine accusative, the form for the object of the verb, it adds -en: Er hat keinen Bruder. All the other accusative forms look the same as the basic forms (more on the accusative in its own lesson).",
-        "The contrast example uses nicht. A noun with the definite article (den Schlüssel), a name or a possessive like mein is not negated with kein but with nicht at the end of the sentence: Ich finde den Schlüssel nicht. Compare Ich habe keinen Schlüssel (I haven't got a key, any key at all) with Ich finde den Schlüssel nicht (I can't find the key, a particular one)."
+        "The contrast example uses nicht. A noun with the definite article (den Schlüssel), a name or a possessive like mein is not negated with kein but with nicht: Ich finde den Schlüssel nicht, Das ist nicht mein Schlüssel. Compare Ich habe keinen Schlüssel (I haven't got a key, any key at all) with Ich finde den Schlüssel nicht (I can't find the key, a particular one)."
       ],
       "examples": [
         {
@@ -1156,7 +1156,7 @@
       ],
       "body": [
         "English has object pronouns too: I becomes me, he becomes him, we becomes us. German works the same way, with the accusative forms mich (me), dich (you), ihn (him), uns (us) and euch (you, plural): Ich liebe dich (I love you), Siehst du mich? (Can you see me?). The forms sie (her, them), es (it) and the polite Sie are the same as in the nominative.",
-        "The accusative pronoun usually comes straight after the verb, or after the subject when the subject follows the verb: Ich besuche ihn morgen, Morgen besuche ich ihn. It also comes before a time word such as morgen (not Ich besuche morgen ihn), and never before the conjugated verb (not Ich ihn besuche). Ihn does not only refer to people. Where English says 'it' for any thing, German uses the pronoun that matches the gender of the noun, so a masculine thing is ihn: Wo ist der Schlüssel? Ich finde ihn nicht (I can't find it). In the same way a feminine thing is sie and a neuter one is es.",
+        "The accusative pronoun usually comes straight after the verb, or after the subject when the subject follows the verb: Ich besuche ihn morgen, Morgen besuche ich ihn. It also comes before a time word such as morgen (not Ich besuche morgen ihn), and never between the subject and the conjugated verb (not Ich ihn besuche). Ihn does not only refer to people. Where English says 'it' for any thing, German uses the pronoun that matches the gender of the noun, so a masculine thing is ihn: Wo ist der Schlüssel? Ich finde ihn nicht (I can't find it). In the same way a feminine thing is sie and a neuter one is es.",
         "The contrast example shows er in the nominative: Kennst du Marko? Ja, er ist nett. In the second sentence Marko is the subject (who is nice?), so the form is er, not ihn. Ask yourself, just as you would choose between 'he' and 'him' in English, whether the person is the subject or the object: er sieht mich (he sees me), but ich sehe ihn (I see him)."
       ],
       "examples": [
@@ -4423,7 +4423,8 @@
             "guter",
             "am besten",
             "güter"
-          ]
+          ],
+          "noOrder": true
         },
         {
           "id": "a2-comparative-7",
@@ -6775,7 +6776,7 @@
             "hilft",
             "sie"
           ],
-          "noOrder": false
+          "noOrder": true
         },
         {
           "id": "b1-obwohl-4",
@@ -6853,7 +6854,8 @@
             "als",
             "wann",
             "ob"
-          ]
+          ],
+          "noOrder": true
         },
         {
           "id": "b1-als-wenn-past-3",
@@ -6967,7 +6969,7 @@
             "Bis",
             "Nach"
           ],
-          "noOrder": false
+          "noOrder": true
         },
         {
           "id": "b1-bevor-nachdem-5",
@@ -9316,7 +9318,8 @@
             "eine Woche",
             "einem Woche",
             "einen Woche"
-          ]
+          ],
+          "noOrder": true
         },
         {
           "id": "b2-genitive-prepositions-3",

@@ -696,7 +696,7 @@
             "distractors": ["sie hilft", "hilft", "sie"],
             "contrast": false,
             "kinds": ["similar", "clearly-wrong"],
-            "noOrder": false
+            "noOrder": true
           },
           {
             "id": "b1-obwohl-4",
@@ -762,7 +762,8 @@
             "focus": "wenn",
             "distractors": ["als", "wann", "ob"],
             "contrast": false,
-            "kinds": ["similar", "clearly-wrong"]
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
           },
           {
             "id": "b1-als-wenn-past-3",
@@ -856,7 +857,7 @@
             "distractors": ["Vor", "Bis", "Nach"],
             "contrast": false,
             "kinds": ["clearly-wrong"],
-            "noOrder": false
+            "noOrder": true
           },
           {
             "id": "b1-bevor-nachdem-5",

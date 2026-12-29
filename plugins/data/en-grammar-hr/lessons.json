@@ -1117,7 +1117,7 @@
             "she",
             "hers"
           ],
-          "noOrder": false
+          "noOrder": true
         }
       ],
       "words": [
@@ -6041,7 +6041,7 @@
       ],
       "body": [
         "Neki glagoli imaju dva objekta, kao u hrvatskom dati, poslati ili pokazati: osobu koja nešto dobiva (u hrvatskom dativ, komu?) i stvar (akuzativ, što?). Hrvatski to pokazuje padežnim nastavcima, pa je red riječi slobodan: Dao sam mami cvijeće i Cvijeće sam dao mami znače isto. Engleske imenice nemaju padežnih nastavaka, pa to pokazuju red riječi ili prijedlog to. Postoje dva reda. Ili osoba prva, bez prijedloga: She gave me a present (Dala mi je poklon). Ili stvar prva, a osoba s to: She gave a present to me. Tako se ponašaju give (dati), send (poslati), show (pokazati), tell (reći, ispričati), bring (donijeti), lend (posuditi nekome), pay (platiti), offer (ponuditi) i write (napisati): Can you lend me your pen? ili Can you lend your pen to me? (Možeš li mi posuditi olovku?). Kod buy (kupiti), get (nabaviti), make (napraviti) i cook (skuhati) stoji for umjesto to: He bought me a coffee ili He bought a coffee for me (Kupio mi je kavu). Drugi red biraš osobito kad je osoba naglašena ili duga: I sent the photos to everyone in the family (Poslao sam fotografije cijeloj obitelji).",
-        "Ako je stvar zamjenica, dakle it ili them, u britanskom standardnom engleskom stoji odmah iza glagola, a osoba dolazi iza nje s to: Give it to me (Daj mi to), I'll send them to you tomorrow (Poslat ću ti ih sutra). Give me it čut ćeš u nekim krajevima Engleske, ali u standardnom jeziku i na ispitima kažeš give it to me. Usporedi: Can you give me the keys? (Možeš li mi dati ključeve?), ali Can you give them to me? (Možeš li mi ih dati?). Pazi i na lend: hrvatsko posuditi ima dva značenja, a engleski za njih ima dvije riječi. Lend je posuditi nekome (Can you lend me your umbrella?), a borrow posuditi od nekoga (Can I borrow your umbrella?).",
+        "Ako je stvar zamjenica, dakle it ili them, u britanskom standardnom engleskom stoji odmah iza glagola, a osoba dolazi iza nje s to (kod buy, get, make i cook s for: Buy it for me): Give it to me (Daj mi to), I'll send them to you tomorrow (Poslat ću ti ih sutra). Give me it čut ćeš u nekim krajevima Engleske, ali u standardnom jeziku i na ispitima kažeš give it to me. Usporedi: Can you give me the keys? (Možeš li mi dati ključeve?), ali Can you give them to me? (Možeš li mi ih dati?). Pazi i na lend: hrvatsko posuditi ima dva značenja, a engleski za njih ima dvije riječi. Lend je posuditi nekome (Can you lend me your umbrella?), a borrow posuditi od nekoga (Can I borrow your umbrella?).",
         "Neki glagoli dopuštaju samo red s to, iako ih hrvatski upotrebljava kao dati: explain (objasniti), describe (opisati), say (reći) i suggest (predložiti). Can you explain the rule to me? (Možeš li mi objasniti pravilo?), a ne Can you explain me the rule; Explain it to me, a ne Explain me it. Hrvatsko objasni mi lako navodi na explain me, pa je to jedna od najčešćih pogrešaka. Važna je i razlika između tell i say, koji oba znače reći. Tell ima osobu izravno kao objekt: She told me the news (Rekla mi je novost), Tell me your name (Reci mi kako se zoveš). Say kao objekt ima ono što je rečeno, a osobu, ako je uopće ima, s to: She said hello to me (Pozdravila me, doslovno rekla mi je bok), What did he say? (Što je rekao?). Dakle ne She said me, nego She told me ili She said to me."
       ],
       "examples": [
@@ -8763,7 +8763,7 @@
           "distractors": [
             "will finished",
             "will being finished",
-            "is finishing"
+            "will be finish"
           ],
           "noOrder": true
         },
@@ -9202,7 +9202,7 @@
         "posebni slučajevi: I'm late, aren't I? Let's go, shall we?"
       ],
       "body": [
-        "Gdje u hrvatskom samo dodaš zar ne?, je li? ili ne?, engleski koristi question tag (upitni dodatak), i to vrlo često, osobito u britanskom engleskom. To nije stalna formula, nego se svaki put gradi iz rečenice: uzmeš pomoćni glagol rečenice (be, have, can, will, should...) i odgovarajuću zamjenicu. Ako je rečenica potvrdna, tag je niječan: You're coming tomorrow, aren't you? (Dolaziš sutra, zar ne?), You can swim, can't you? (Znaš plivati, je li?), You've got a car, haven't you? (Imaš auto, zar ne?). Ako je rečenica niječna, tag je potvrdan: She doesn't eat meat, does she? (Ona ne jede meso, zar ne?), Tom isn't here yet, is he? (Tom još nije ovdje, je li?). Tipična pogreška hrvatskih govornika jest jedan dodatak za sve, kao isn't it? ili no?, po uzoru na naše zar ne?; u engleskom to zvuči pogrešno. Zamjenica u tagu mora odgovarati subjektu: za stvari je to it, za ljude he, she ili they.",
+        "Gdje u hrvatskom samo dodaš zar ne?, je li? ili ne?, engleski koristi question tag (upitni dodatak), i to vrlo često, osobito u britanskom engleskom. To nije stalna formula, nego se svaki put gradi iz rečenice: uzmeš pomoćni glagol rečenice (be, have, can, will, should...) i odgovarajuću zamjenicu. Ako je rečenica potvrdna, tag je niječan: You're coming tomorrow, aren't you? (Dolaziš sutra, zar ne?), You can swim, can't you? (Znaš plivati, je li?), You've got a car, haven't you? (Imaš auto, zar ne?). Ako je rečenica niječna, tag je potvrdan: She doesn't eat meat, does she? (Ona ne jede meso, zar ne?), Tom isn't here yet, is he? (Tom još nije ovdje, je li?). Tipična pogreška hrvatskih govornika jest jedan dodatak za sve, kao isn't it? ili no?, po uzoru na naše zar ne?; u engleskom to zvuči pogrešno. Zamjenica u tagu mora odgovarati subjektu: za stvari je to it, a za ljude osobna zamjenica koja odgovara subjektu (I, you, he, she, we, they).",
         "Ako rečenica nema pomoćni glagol, dakle kod punoznačnih glagola u present simpleu i past simpleu, uzimaš do, does ili did: You live near here, don't you? (Živiš blizu, zar ne?), They went to Spain last summer, didn't they? (Prošlog su ljeta išli u Španjolsku, zar ne?). Dva posebna slučaja moraš zapamtiti. Uz I am ide aren't I, a ne am not I: I'm late, aren't I? (Kasnim, zar ne?). A nakon Let's (hajdemo) stoji shall we: Let's go for a walk, shall we? (Hajdemo u šetnju, može?).",
         "Intonacija odlučuje što misliš. Sa silaznom intonacijom očekuješ slaganje; to zapravo nije pitanje, nego poziv na razgovor: It's cold today, isn't it? (Danas je hladno, zar ne?) Tom rečenicom Britanci rado započinju razgovor o vremenu, a očekivani odgovor je Yes, it's freezing (Da, ledeno je). S uzlaznom intonacijom stvarno pitaš jer nisi siguran: You've got a car, haven't you? s uzlaznim tonom znači otprilike Ti imaš auto, ili se varam? Na tag odgovaraš kratkim odgovorom: Yes, I have (Da, imam) ili No, I haven't (Ne, nemam)."
       ],
@@ -12156,7 +12156,7 @@
             "always",
             "once"
           ],
-          "noOrder": false
+          "noOrder": true
         },
         {
           "id": "b2-emphasis-8",
@@ -13088,7 +13088,7 @@
             "It's",
             "He's"
           ],
-          "noOrder": false
+          "noOrder": true
         },
         {
           "id": "b2-collective-nouns-5",

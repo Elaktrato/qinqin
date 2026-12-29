@@ -687,7 +687,6 @@
         "Ar",
         "šis",
         "autobusas",
-        "važiuoja",
         "į",
         "centrą?"
        ],
@@ -2264,13 +2263,12 @@
       {
        "tiles": [
         "Ar",
-        "čia",
         "galima",
         "fotografuoti?"
        ],
        "reading": "",
        "translation": {
-        "en": "May I take photos here?"
+        "en": "May I take photos?"
        }
       },
       {
@@ -2287,26 +2285,24 @@
       {
        "tiles": [
         "Ar",
-        "yra",
         "ekskursija",
         "anglų",
         "kalba?"
        ],
        "reading": "",
        "translation": {
-        "en": "Is there a tour in English?"
+        "en": "Is the tour in English?"
        }
       },
       {
        "tiles": [
-        "Ar",
-        "galite",
-        "mus",
-        "nufotografuoti?"
+        "Nufotografuokite",
+        "mus,",
+        "prašom."
        ],
        "reading": "",
        "translation": {
-        "en": "Could you take a photo of us?"
+        "en": "Please take a photo of us."
        }
       },
       {
@@ -2579,7 +2575,6 @@
        "tiles": [
         "Iš",
         "kur",
-        "Jūs",
         "esate?"
        ],
        "reading": "",
@@ -2612,7 +2607,6 @@
       },
       {
        "tiles": [
-        "Ar",
         "Jums",
         "patinka",
         "Lietuva?"
@@ -2942,16 +2936,14 @@
       },
       {
        "tiles": [
-        "Ar",
+        "Ką",
         "turite",
-        "ką",
-        "nors",
         "nuo",
         "kosulio?"
        ],
        "reading": "",
        "translation": {
-        "en": "Do you have something for a cough?"
+        "en": "What do you have for a cough?"
        }
       },
       {
@@ -3577,13 +3569,12 @@
        "tiles": [
         "Ar",
         "galiu",
-        "čia",
         "pasikrauti",
         "telefoną?"
        ],
        "reading": "",
        "translation": {
-        "en": "Can I charge my phone here?"
+        "en": "Can I charge my phone?"
        }
       },
       {
