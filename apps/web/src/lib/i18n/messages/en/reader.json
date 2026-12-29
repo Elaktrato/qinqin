@@ -89,7 +89,7 @@
 	"reader.aloud.turning": "On to the next chapter…",
 	"reader.aloud.yourTurn": "Your turn: say the sentence.",
 	"reader.audiobooks.contents": "Chapters",
-	"reader.audiobooks.credits": "Recordings: LibriVox, in the public domain. Texts: Project Gutenberg. The text was matched to the recording by a speech model, so a sentence's mark can be a little early or late.",
+	"reader.audiobooks.credits": "Recordings: LibriVox, in the public domain. Texts: Project Gutenberg, Aozora Bunko, Lib.ru. The text was matched to the recording by a speech model, so a sentence's mark can be a little early or late.",
 	"reader.audiobooks.intro": "Books read by LibriVox volunteers, with the text they read from. Read aloud plays the recording and marks each sentence as it is read; tap a word to look it up as usual.",
 	"reader.audiobooks.listen": "Listen",
 	"reader.audiobooks.loading": "Loading the audiobooks…",

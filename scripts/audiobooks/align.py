@@ -10,15 +10,22 @@ letters with edlib (an edit-distance alignment that leaves the recording's extra
 LibriVox announcement before the text and the closing words after it), and every word of the text takes the frames
 of its matched letters. A word with no matched letter takes the time between its neighbours.
 
+Chinese and Japanese have no spaces and the models write characters, which a reader may voice in more than one way.
+Both sides are matched as romanised sound instead: Chinese as toneless pinyin (pypinyin, with phrase context), each
+Han character a word; Japanese as Hepburn romaji (pykakasi), each of its segments a word, a heard segment's letters
+spread over the frames of its characters.
+
 The output is {durationMs, matched, words: [[paragraph, start, end, startMs, endMs], ...]} with the word's place as
 code-point offsets in its paragraph (the Reader's offsets) and `matched` the share of the text's letters the model
 heard as written. Nothing here is used at run time: the timings are committed with the text.
 
-Needs ffmpeg, torch, transformers, numpy and edlib (scripts/audiobooks/requirements.txt).
+Needs ffmpeg, torch, transformers, numpy and edlib, and pypinyin or pykakasi for Chinese and Japanese
+(scripts/audiobooks/requirements.txt).
 """
 
 import argparse
 import json
+import re
 import subprocess
 import sys
 import unicodedata
@@ -33,6 +40,11 @@ MODELS = {
     "en": "jonatasgrosman/wav2vec2-large-xlsr-53-english",
     "es": "jonatasgrosman/wav2vec2-large-xlsr-53-spanish",
     "fr": "jonatasgrosman/wav2vec2-large-xlsr-53-french",
+    "it": "jonatasgrosman/wav2vec2-large-xlsr-53-italian",
+    "ja": "jonatasgrosman/wav2vec2-large-xlsr-53-japanese",
+    "pt": "jonatasgrosman/wav2vec2-large-xlsr-53-portuguese",
+    "ru": "jonatasgrosman/wav2vec2-large-xlsr-53-russian",
+    "zh": "jonatasgrosman/wav2vec2-large-xlsr-53-chinese-zh-cn",
 }
 # The models' revisions, so a rebuild hears with the same weights.
 REVISIONS = {
@@ -40,7 +52,16 @@ REVISIONS = {
     "en": "569a6236e92bd5f7652a0420bfe9bb94c5664080",
     "es": "96d7e9b4e4a78af515a3c6d3cee7c0826045d276",
     "fr": "7c79e105a6525d38e1e69f640b974b4a679723cc",
+    "it": "dab04a3e00d8326052f3fb22a6ff276b822f6131",
+    "ja": "cf031e020336460d15a417eba710bbc5bb43be9a",
+    "pt": "634ac655299bcdc46c83bc01da9bab52d2987e4f",
+    "ru": "2329100508896c6d9b157019803ab5601e6f3406",
+    "zh": "99ccb2737be22b8bb50dcfcc39ad4d567fb90cfd",
 }
+# Languages matched as romanised sound (see the module's comment).
+SOUNDED = ("ja", "zh")
+LATIN = set("abcdefghijklmnopqrstuvwxyz")
+HAN = re.compile(r"[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]+")
 
 RATE = 16000
 FRAME_MS = 20
@@ -121,7 +142,91 @@ def letters_of(paragraphs, alphabet):
     return "".join(out), owner, words
 
 
-def heard(lp, vocab):
+def pinyin_of(run):
+    """Toneless pinyin of a run of Han characters, one syllable per character, read with the run's context."""
+    from pypinyin import lazy_pinyin
+
+    out = lazy_pinyin(run, v_to_u=False)
+    if len(out) != len(run):
+        out = [lazy_pinyin(c, v_to_u=False)[0] for c in run]
+    return ["".join(c for c in x.lower() if c in LATIN) for x in out]
+
+
+_kakasi = None
+
+
+def romaji_of(text):
+    """Japanese text as segments: (start, end, letters), the offsets in text and the segment's Hepburn letters."""
+    global _kakasi
+    if _kakasi is None:
+        import pykakasi
+
+        _kakasi = pykakasi.kakasi()
+    out = []
+    at = 0
+    for seg in _kakasi.convert(text):
+        orig = seg["orig"]
+        k = text.find(orig, at) if orig else -1
+        if k < 0:
+            continue
+        letters = "".join(c for c in seg["hepburn"].lower() if c in LATIN)
+        out.append((k, k + len(orig), letters))
+        at = k + len(orig)
+    return out
+
+
+def sounded_letters(paragraphs, lang):
+    """letters_of for Chinese and Japanese: the text as romanised sound, words split by one space."""
+    out = []
+    owner = []
+    words = []
+    for p, text in enumerate(paragraphs):
+        if lang == "zh":
+            units = []
+            for m in HAN.finditer(text):
+                for i, py in enumerate(pinyin_of(m.group(0))):
+                    units.append((m.start() + i, m.start() + i + 1, py))
+        else:
+            units = romaji_of(text)
+        for s, e, letters in units:
+            if not letters:
+                continue
+            if out:
+                out.append(" ")
+                owner.append(-1)
+            w = len(words)
+            for c in letters:
+                out.append(c)
+                owner.append(w)
+            words.append((p, s, e))
+    return "".join(out), owner, words
+
+
+def sounded_heard(chars, frames, lang):
+    """The model's characters as romanised sound, each letter with a frame of the character it came from."""
+    text = "".join(chars)
+    out = []
+    at = []
+    if lang == "zh":
+        units = []
+        for m in HAN.finditer(text):
+            for i, py in enumerate(pinyin_of(m.group(0))):
+                units.append((m.start() + i, m.start() + i + 1, py))
+    else:
+        units = romaji_of(text)
+    for s, e, letters in units:
+        if not letters:
+            continue
+        if out:
+            out.append(" ")
+            at.append(frames[s])
+        for i, c in enumerate(letters):
+            out.append(c)
+            at.append(frames[s + (i * (e - s)) // len(letters)])
+    return "".join(out), at
+
+
+def heard(lp, vocab, lang=None):
     """The model's best guess: letters (words split by one space) and the frame each letter was heard in."""
     best = lp.argmax(axis=-1)
     blank = vocab.get("<pad>", 0)
@@ -147,13 +252,19 @@ def heard(lp, vocab):
             continue
         chars.append(c)
         at.append(f)
+    if lang in SOUNDED:
+        kept = [(c, f) for c, f in zip(chars, at) if c != " "]
+        return sounded_heard([c for c, _ in kept], [f for _, f in kept], lang)
     return "".join(chars), at
 
 
-def align(paragraphs, lp, vocab):
-    alphabet = {k for k in vocab if len(k) == 1 and k.isalpha()}
-    text, owner, words = letters_of(paragraphs, alphabet)
-    hyp, at = heard(lp, vocab)
+def align(paragraphs, lp, vocab, lang=None):
+    if lang in SOUNDED:
+        text, owner, words = sounded_letters(paragraphs, lang)
+    else:
+        alphabet = {k for k in vocab if len(k) == 1 and k.isalpha()}
+        text, owner, words = letters_of(paragraphs, alphabet)
+    hyp, at = heard(lp, vocab, lang)
     if not text or not hyp:
         return [], 0.0
     res = edlib.align(text, hyp, mode="HW", task="path")
@@ -231,7 +342,7 @@ def main():
     audio = load_audio(args.audio)
     lp = emissions(model, processor, audio)
     paragraphs = paragraphs_of(args.text)
-    words, matched = align(paragraphs, lp, processor.tokenizer.get_vocab())
+    words, matched = align(paragraphs, lp, processor.tokenizer.get_vocab(), args.lang)
     result = {"durationMs": int(len(audio) * 1000 / RATE), "matched": round(matched, 4), "words": words}
     with open(args.out, "w", encoding="utf-8") as f:
         json.dump(result, f, ensure_ascii=False, separators=(",", ":"))

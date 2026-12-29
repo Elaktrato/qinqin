@@ -16,6 +16,21 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 
+def text_of(spec):
+    """The library a book's or section's text is from: {library, url} (docs/contracts/audiobooks/README.md)."""
+    if "aozora" in spec:
+        return {"library": "Aozora Bunko", "url": spec["aozora"]}
+    if "wikisource" in spec:
+        return {"library": "Wikisource", "url": spec["wikisource"]}
+    if "libru" in spec:
+        return {"library": "Lib.ru", "url": spec["libru"]}
+    return {"library": "Project Gutenberg", "url": f"https://www.gutenberg.org/ebooks/{spec['gutenberg']}"}
+
+
+def has_text(spec):
+    return any(k in spec for k in ("gutenberg", "aozora", "wikisource", "libru"))
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--book", required=True)
@@ -40,7 +55,7 @@ def main():
         chapters.append(
             {
                 "title": sec["title"],
-                "gutenberg": sec.get("gutenberg", book["gutenberg"]),
+                "textUrl": text_of(sec if has_text(sec) else book)["url"],
                 "readers": readers,
                 "file": s["listen_url"].rsplit("/", 1)[-1],
                 "durationMs": timing["durationMs"],
@@ -59,7 +74,7 @@ def main():
         "authorDied": book["authorDied"],
         "edition": book["edition"],
         "librivox": {"id": book["librivox"], "url": lv["url_librivox"], "archive": book["archive"]},
-        "gutenberg": {"id": book["gutenberg"], "url": f"https://www.gutenberg.org/ebooks/{book['gutenberg']}"},
+        "text": text_of(book),
         "chapters": chapters,
     }
     os.makedirs(args.out, exist_ok=True)

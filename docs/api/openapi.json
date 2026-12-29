@@ -1499,7 +1499,10 @@
 					"librivoxUrl": {
 						"type": "string"
 					},
-					"gutenbergUrl": {
+					"textLibrary": {
+						"type": "string"
+					},
+					"textUrl": {
 						"type": "string"
 					}
 				},
@@ -1513,7 +1516,8 @@
 					"durationMs",
 					"chapters",
 					"librivoxUrl",
-					"gutenbergUrl"
+					"textLibrary",
+					"textUrl"
 				],
 				"type": "object"
 			},
