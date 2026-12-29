@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { addDays } from '#lib/time/studyDay.ts';
 	import { onMount } from 'svelte';
 	import { t } from '#lib/i18n/index.ts';
 	import { deleteVacation, saveVacation } from '#lib/studycore/commands/keyed.ts';
@@ -126,9 +127,7 @@
 
 	/** The last day off of a preset: a week (or two) of days from the first one, that one included. */
 	function presetEnd(from: string, days: number): string {
-		const d = new Date(`${from}T00:00:00Z`);
-		d.setUTCDate(d.getUTCDate() + days - 1);
-		return d.toISOString().slice(0, 10);
+		return addDays(from, days - 1);
 	}
 
 	async function create(): Promise<void> {
