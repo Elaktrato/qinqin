@@ -1,6 +1,6 @@
 # qinqin wiki
 
-qinqin (勤勤, pronounced qínqín) is a self-hosted platform for studying languages, Chinese and Japanese in the most depth, German, Russian and European Portuguese too ([what each language has](Workspaces-and-languages#what-each-language-has)): dictionary lookup, character readings and stroke order, flashcards scheduled with FSRS, a Reader for books, short grammar lessons, a Journal with optional AI review, courses, statistics, friends and groups on the same server, and themes of your choice. The interface speaks English, German, Spanish, Croatian, Japanese, Korean, Lithuanian, Malay and Simplified Chinese. It is one small Docker stack: a Go server with a SQLite database and an embedded web app.
+qinqin (勤勤, pronounced qínqín) is a self-hosted platform for studying languages, Chinese and Japanese in the most depth, and Korean, German, Russian, European Portuguese, Spanish, Italian, French, Lithuanian, Malay and British English ([what each language has](Workspaces-and-languages#what-each-language-has)): dictionary lookup, character readings and stroke order, flashcards scheduled with FSRS, a Reader for books, short grammar lessons, courses and a phrasebook, drills and practice exams, a Journal with optional AI review, statistics, friends and groups on the same server, and themes of your choice. The interface speaks English, German, Spanish, Croatian, Japanese, Korean, Lithuanian, Malay and Simplified Chinese. It is one small Docker stack: a Go server with a SQLite database and an embedded web app.
 
 This wiki has five parts. Pick the one that matches why you are here.
 
@@ -12,8 +12,8 @@ This wiki has five parts. Pick the one that matches why you are here.
 - [Searching and entries](Searching-and-entries): search, radical and part lookup, entries, notes, lookup history.
 - [Flashcards: study sessions](Flashcards-study-sessions), [Decks, limits and vacation](Flashcards-decks-limits-vacation), [Daily goals](Daily-goals), [Study plan](Study-plan), [Reminders](Reminders), [Scheduling and the FSRS optimizer](Scheduling-and-FSRS)
 - [Reader](Reader), [Video with subtitles](Video), [Grammar lessons](Grammar-lessons) and [Scripts: kana, Hangul, Cyrillic](Scripts-trainer)
-- [Courses](Courses): guided units with lessons, unit tests and section exams.
-- [Practice and drills](Practice-and-drills) and the [mistake notebook](Mistake-notebook)
+- [Courses](Courses): guided units with lessons, unit tests and section exams, the specialised courses and the phrasebook.
+- [Practice and drills](Practice-and-drills), with the practice exams, and the [mistake notebook](Mistake-notebook)
 - [Journal and AI providers](Journal-and-AI)
 - [Stats and the activity heatmap](Stats-and-heatmap), [Weekly summary](Weekly-summary), [Milestones](Milestones)
 - Together with others on your server (the Community place): [Friends and profiles](Friends), [Notifications](Notifications), [Groups](Groups), [Group challenges](Group-challenges), [Journal sharing](Journal-sharing), [Shared library](Shared-library), [Classes and assignments](Classes), [Group activity feed](Group-activity-feed), [Shared mnemonics](Shared-mnemonics) and [Dictionary corrections](Dictionary-corrections).
