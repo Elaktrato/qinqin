@@ -740,10 +740,11 @@ func senseOf(o meanings, sense string) ([]enSense, []kTranslation) {
 }
 
 // usOnly: every sense is labelled for North America and none for Britain (sidewalk, apartment's "flat" sense alone is
-// not enough: the word has others).
+// not enough: the word has others). A region beside "formal" names the register there, not a word only America
+// uses: "(formal in US, Canada)" good evening and good afternoon are everyday British greetings.
 func usOnly(ss []enSense) bool {
 	for _, s := range ss {
-		if !hasAny(s.tags, usTags) || hasAny(s.tags, ukTags) {
+		if !hasAny(s.tags, usTags) || hasAny(s.tags, ukTags) || slices.Contains(s.tags, "formal") {
 			return false
 		}
 	}
