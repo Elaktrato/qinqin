@@ -165,7 +165,9 @@ describe('Continue course on Home (#225)', () => {
 
 	it('a learner who knows the first level from their cards may start at the next one, or at the beginning', async () => {
 		vi.mocked(loadStudyHistory).mockResolvedValue(history({ known: [101, 102, 103] }));
-		vi.spyOn(ctx.session.outbox, 'recordEvent').mockImplementation(async (event) => ({ ...event, seq: 1 }) as never);
+		vi.spyOn(ctx.session.outbox, 'recordEvent').mockImplementation(
+			async (event) => ({ ...event, seq: 1 }) as never
+		);
 		render(CourseWidget, { context: ctx.context });
 		await screen.findByText('Your cards already know 3 of the 3 words before Level 2.');
 		expect(screen.getByRole('link', { name: 'Start at the beginning' }).getAttribute('href')).toBe(
