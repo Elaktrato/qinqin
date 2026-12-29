@@ -24,4 +24,4 @@ looks them up in its installed dictionary (JMdict), so a word's meanings follow 
 grammar lessons it names (`n5-ni-arimasu-position`, `n5-kara-made`, `n5-te-linking`, `n5-temoii`, `n5-counters`,
 `n5-kore-kono`, `n5-kotogadekiru`, `n5-ga-suki`, `n4-hougaii`, `n4-te-shimau`, `n4-potential`, `n4-node`) are those
 of the bundled `ja-grammar` pack. The source the file is generated from lives outside the repository (`gen.py` and
-its units); edit the generator, not the JSON, when it is at hand. `grammarLanguages` names `ja-grammar-de` and `ja-grammar-hr`, the same lessons explained in German and in Croatian, which a German or Croatian interface shows when it is installed. This entry was added to the JSON by hand; add it to the generator too.
+its units); edit the generator, not the JSON, when it is at hand. `grammarLanguages` names `ja-grammar-de`, `ja-grammar-hr` and `ja-grammar-zh`, the same lessons explained in German, in Croatian and in Chinese, which a German, Croatian or Chinese interface shows when it is installed. This entry was added to the JSON by hand; add it to the generator too.

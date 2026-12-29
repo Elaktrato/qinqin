@@ -146,6 +146,10 @@ unverified facts marked unverified) must stay the same in both places.
   `LICENSE`, `ATTRIBUTION.md` and `REVIEW.md`), the German and Croatian text **written by an AI model and reviewed in
   three (German) and five (Croatian) rounds by agents acting as German- or Croatian-speaking teachers of Japanese, not
   by a person**; CC BY-SA 4.0, same credit.
+  **日语语法（中文讲解·N5至N1）** (`ja-grammar-zh`) (type `grammar`; bundled; #766): the same lessons explained in
+  Chinese (Simplified characters) for Chinese speakers (`translationOf` `ja-grammar`, `plugins/data/ja-grammar-zh`, with
+  `LICENSE`, `ATTRIBUTION.md` and `REVIEW.md`), the Chinese text **written by an AI model and reviewed in five rounds by
+  agents acting as Chinese-speaking teachers of Japanese, not by a person**; CC BY-SA 4.0, same credit.
 - **Japanese practice exam (≈ JLPT N1)** (`ja-exam-n1`, type `exam`; bundled): practice-exam questions for
   vocabulary, grammar and reading at about JLPT N1 (#659), each tagged with its question type and the word or
   grammar lesson it tests, and the exam's layout (`paper.json`), **written for qinqin by the project and released

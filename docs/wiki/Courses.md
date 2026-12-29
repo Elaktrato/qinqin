@@ -92,7 +92,8 @@ qinqin ships twelve courses, installed with the other bundled packs (`zh-course`
   whether to keep showing romaji), the first kanji with on and kun readings and stroke order, days, dates and time,
   counters and first sentences (42 kanji); then ≈ N5 (14 units),
   ≈ N4 (20) and ≈ N3 (36). The words come from the estimated JLPT word list. A German interface opens the German
-  grammar lessons (`ja-grammar-de`), a Croatian one the Croatian lessons (`ja-grammar-hr`), when they are installed; so
+  grammar lessons (`ja-grammar-de`), a Croatian one the Croatian lessons (`ja-grammar-hr`), a Chinese one the
+  Chinese lessons (`ja-grammar-zh`), when they are installed; so
   do the specialised Japanese courses.
 - **Russian (≈ A1–B1):** a start section "Before the words": the Cyrillic letters in five groups (familiar letters,
   false friends, new shapes, new sounds, я ё ю and the signs ь ъ), each with practice in the Cyrillic trainer

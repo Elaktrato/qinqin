@@ -2826,7 +2826,8 @@
  "grammarLanguages": {
   "ja-grammar": {
    "de": "ja-grammar-de",
-   "hr": "ja-grammar-hr"
+   "hr": "ja-grammar-hr",
+   "zh": "ja-grammar-zh"
   }
  }
 }

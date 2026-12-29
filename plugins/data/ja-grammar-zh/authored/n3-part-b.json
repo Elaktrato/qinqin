@@ -1,0 +1,3771 @@
+{
+ "level": {
+  "id": "n3"
+ },
+ "rows": [
+  {
+   "row": 29,
+   "label": "ばかり (nothing but)",
+   "lesson": {
+    "id": "n3-bakari",
+    "level": "n3",
+    "title": "ばかり：净是、光是",
+    "summary": "N + ばかり 表示某样东西全是同一类，或者某人只做一件事，常带有批评的语气。",
+    "pattern": [
+     "N ばかり V",
+     "N ばかり だ"
+    ],
+    "body": [
+     "ばかり 接在名词后面，意思是“净是、光是、全是”。它可以代替 を 或 が（甘いものばかり食べる），后面也可以再接其他助词（猫にばかり話しかける）。句末加 だ，表示一群人或东西全是同一类：このクラスは女の子ばかりだ。说话人通常觉得数量太多或太偏，所以 ばかり 听起来常常像是在抱怨。",
+     "对比例句用的是 だけ，表示中性的限定，相当于“只有、仅仅”：参加したのは私だけだった（参加的只有我一个人）。这里不能用 ばかり，因为 ばかり 描述的是同一种东西数量很多，而不是限定到一个。",
+     "常见错误是把 しか 和肯定形式的动词连用。しか 后面必须接否定（甘いものしか食べない）；ばかり 则接肯定（甘いものばかり食べる）。"
+    ],
+    "examples": [
+     {
+      "id": "n3-bakari-1",
+      "text": "弟は甘いものばかり食べている。",
+      "reading": "おとうとはあまいものばかりたべている。",
+      "translation": "我弟弟光吃甜食。",
+      "focus": "ばかり",
+      "distractors": [
+       "しか",
+       "ので",
+       "より"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-bakari-2",
+      "text": "このクラスは女の子ばかりだ。",
+      "reading": "このクラスはおんなのこばかりだ。",
+      "translation": "这个班全是女生。",
+      "focus": "ばかり",
+      "distractors": [
+       "しか",
+       "ずつ",
+       "ほど"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-bakari-3",
+      "text": "最近は雨の日ばかりで、洗濯ができない。",
+      "reading": "さいきんはあめのひばかりで、せんたくができない。",
+      "translation": "最近净是下雨天，没法洗衣服。",
+      "focus": "ばかり",
+      "distractors": [
+       "しか",
+       "ずつ",
+       "さえ"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-bakari-4",
+      "text": "彼はいつも文句ばかり言う。",
+      "reading": "かれはいつももんくばかりいう。",
+      "translation": "他老是净发牢骚。",
+      "focus": "ばかり",
+      "distractors": [
+       "しか",
+       "ずつ",
+       "ほど"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "n3-bakari-5",
+      "text": "彼女は自分のことばかり話す。",
+      "reading": "かのじょはじぶんのことばかりはなす。",
+      "translation": "她光说自己的事。",
+      "focus": "ばかり",
+      "distractors": [
+       "しか",
+       "ずつ",
+       "より"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-bakari-6",
+      "text": "参加したのは私だけだった。",
+      "reading": "さんかしたのはわたしだけだった。",
+      "translation": "参加的只有我一个人。",
+      "focus": "だけ",
+      "distractors": [
+       "ばかり",
+       "しか",
+       "ほど"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "ばかり"
+    ]
+   }
+  },
+  {
+   "row": 30,
+   "label": "てばかりいる (always doing)",
+   "lesson": {
+    "id": "n3-te-bakari-iru",
+    "level": "n3",
+    "title": "てばかりいる：光顾着做……",
+    "summary": "V-て + ばかりいる 表示某人一直在做同一件事，通常带有批评的语气。",
+    "pattern": [
+     "V-て ばかり いる",
+     "V-て ばかり だ"
+    ],
+    "body": [
+     "把 ばかりいる 接在动词的て形后面：寝てばかりいる，遊んでばかりいる。いる 照常变化（ばかりいた，ばかりいないで），简体口语中也说 ばかりだ。句子的意思是这个人只做这件事，反复地做，而说话人对此不满。",
+     "对比例句用的是 たばかり（刚刚做完），它接在た形后面：来たばかり（刚来）。两者看起来很像，意思却不同：来たばかり 说的是时间，寝てばかりいる 说的是反复。",
+     "常见错误是把 ばかりいる 接在た形或辞书形后面。泣いたばかりいた 和 泣くばかりいた 都是错的，必须说 泣いてばかりいた。"
+    ],
+    "examples": [
+     {
+      "id": "n3-te-bakari-iru-1",
+      "text": "兄は毎日ゲームをしてばかりいる。",
+      "reading": "あにはまいにちゲームをしてばかりいる。",
+      "translation": "我哥哥每天光打游戏。",
+      "focus": "ばかり",
+      "distractors": [
+       "しか",
+       "ほど",
+       "から"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "n3-te-bakari-iru-2",
+      "text": "寝てばかりいないで、少し手伝って。",
+      "reading": "ねてばかりいないで、すこしてつだって。",
+      "translation": "别光顾着睡觉，帮点忙吧。",
+      "focus": "ばかり",
+      "distractors": [
+       "しか",
+       "ほど",
+       "まま"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-te-bakari-iru-3",
+      "text": "彼女は泣いてばかりいた。",
+      "reading": "かのじょはないてばかりいた。",
+      "translation": "她一直在哭。",
+      "focus": "泣いて",
+      "distractors": [
+       "泣いた",
+       "泣く",
+       "泣き"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-te-bakari-iru-4",
+      "text": "遊んでばかりだと、試験に落ちるよ。",
+      "reading": "あそんでばかりだと、しけんにおちるよ。",
+      "translation": "光顾着玩的话，考试会不及格的哦。",
+      "focus": "ばかり",
+      "distractors": [
+       "しか",
+       "ほど",
+       "まで"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-te-bakari-iru-5",
+      "text": "山口さんは会議中、スマホを見てばかりいた。",
+      "reading": "やまぐちさんはかいぎちゅう、スマホをみてばかりいた。",
+      "translation": "山口开会时一直在看手机。",
+      "focus": "ばかりいた",
+      "distractors": [
+       "ばかりした",
+       "しかいた",
+       "ほどいた"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "n3-te-bakari-iru-6",
+      "text": "日本に来たばかりで、まだ友達がいない。",
+      "reading": "にほんにきたばかりで、まだともだちがいない。",
+      "translation": "我刚来日本，还没有朋友。",
+      "focus": "来た",
+      "distractors": [
+       "来て",
+       "来る",
+       "来"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 31,
+   "label": "まま (unchanged state)",
+   "lesson": {
+    "id": "n3-mama",
+    "level": "n3",
+    "title": "まま：保持原样、就那样……",
+    "summary": "まま 表示某种状态保持不变，同时发生了别的事：开着窗、穿着鞋、生的。",
+    "pattern": [
+     "V-た / V-ない まま",
+     "N の まま",
+     "い-A まま / な-A な まま"
+    ],
+    "body": [
+     "まま 接在た形（開けたまま）、ない形（言わないまま）、名词加 の（生のまま）或形容词（熱いまま，きれいなまま）后面。它描述在主要动作进行时，某种状态被原样保留下来，常用于这种情况不寻常或出乎意料的时候：窓を開けたまま寝てしまった。ままにする 表示让某物保持那种状态。",
+     "对比例句用的是 ながら，表示同一个人同时做两个动作（歌を歌いながら料理をする）。まま 讲的是持续的状态，而不是第二个动作，而且不接在ます形词干后面。",
+     "常见错误是用て形或辞书形：靴をはいてまま 和 靴をはくまま 都是错的，要说 靴をはいたまま。"
+    ],
+    "examples": [
+     {
+      "id": "n3-mama-1",
+      "text": "窓を開けたまま寝てしまった。",
+      "reading": "まどをあけたままねてしまった。",
+      "translation": "我开着窗户就睡着了。",
+      "focus": "まま",
+      "distractors": [
+       "ながら",
+       "ばかり",
+       "ほど"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-mama-2",
+      "text": "靴をはいたまま部屋に入らないでください。",
+      "reading": "くつをはいたままへやにはいらないでください。",
+      "translation": "请不要穿着鞋进房间。",
+      "focus": "はいた",
+      "distractors": [
+       "はいて",
+       "はく",
+       "はき"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-mama-3",
+      "text": "野菜は生のまま食べてもおいしい。",
+      "reading": "やさいはなまのままたべてもおいしい。",
+      "translation": "蔬菜生吃也很好吃。",
+      "focus": "のまま",
+      "distractors": [
+       "なまま",
+       "でまま",
+       "にまま"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-mama-4",
+      "text": "部屋はきれいなままにしておいてね。",
+      "reading": "へやはきれいなままにしておいてね。",
+      "translation": "房间要一直保持干净哦。",
+      "focus": "なまま",
+      "distractors": [
+       "だまま",
+       "でまま",
+       "いまま"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-mama-5",
+      "text": "彼は何も言わないまま帰っていった。",
+      "reading": "かれはなにもいわないままかえっていった。",
+      "translation": "他什么也没说就回去了。",
+      "focus": "まま",
+      "distractors": [
+       "ながら",
+       "ばかり",
+       "しか"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-mama-6",
+      "text": "歌を歌いながら料理をする。",
+      "reading": "うたをうたいながらりょうりをする。",
+      "translation": "我边唱歌边做饭。",
+      "focus": "ながら",
+      "distractors": [
+       "まま",
+       "ばかり",
+       "たまま"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "まま"
+    ]
+   }
+  },
+  {
+   "row": 32,
+   "label": "ずに and ないで (without doing)",
+   "lesson": {
+    "id": "n3-zuni-naide",
+    "level": "n3",
+    "title": "ずに 和 ないで：不做……就……",
+    "summary": "V-ない形去掉ない + ずに 和 V-ない + で 都表示“不做……（而做……）”；ずに 稍偏书面，只有 ないで 能用来提请求。",
+    "pattern": [
+     "V-ない形去掉ない + ずに（する → せずに）",
+     "V-ない + で"
+    ],
+    "body": [
+     "取ない形，去掉 ない，加上 ずに：食べない → 食べずに，使わない → 使わずに。唯一的例外是 する，要变成 せずに。ないで 则是ない形加 で：持たないで。两者都表示没有做前一件事就做了主要动作：朝ご飯を食べずに家を出た。ずに 听起来稍微书面、正式一些；ないで 是日常口语。只有 ないで 能用来提请求：吸わないでください。",
+     "对比例句用的是 なくて，表示原因或接下来的状态，也可以接在形容词后面：難しくなくて、安心した。ずに 和 ないで 不能接形容词，它们的意思是“不做……”，而不是“因为不……”。",
+     "常见错误是把 する 说成 しずに。正确形式是 せずに：宿題をせずに寝た。"
+    ],
+    "examples": [
+     {
+      "id": "n3-zuni-naide-1",
+      "text": "朝ご飯を食べずに家を出た。",
+      "reading": "あさごはんをたべずにいえをでた。",
+      "translation": "我没吃早饭就出门了。",
+      "focus": "ずに",
+      "distractors": [
+       "ないに",
+       "ずで",
+       "ばかり"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-zuni-naide-2",
+      "text": "辞書を使わずに読んでみてください。",
+      "reading": "じしょをつかわずによんでみてください。",
+      "translation": "请试着不查词典读一读。",
+      "focus": "使わず",
+      "distractors": [
+       "使いず",
+       "使わなず",
+       "使うず"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-zuni-naide-3",
+      "text": "宿題をせずに寝てしまった。",
+      "reading": "しゅくだいをせずにねてしまった。",
+      "translation": "我没写作业就睡着了。",
+      "focus": "せずに",
+      "distractors": [
+       "しずに",
+       "さずに",
+       "すずに"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-zuni-naide-4",
+      "text": "傘を持たないで出かけた。",
+      "reading": "かさをもたないででかけた。",
+      "translation": "我没带伞就出门了。",
+      "focus": "ないで",
+      "distractors": [
+       "ないに",
+       "なくで",
+       "ずで"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-zuni-naide-5",
+      "text": "ここで大きな声を出さないでください。",
+      "reading": "ここでおおきなこえをださないでください。",
+      "translation": "请不要在这里大声喧哗。",
+      "focus": "ないで",
+      "distractors": [
+       "ずに",
+       "なくて",
+       "ずで"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-zuni-naide-6",
+      "text": "テストは難しくなくて、安心した。",
+      "reading": "テストはむずかしくなくて、あんしんした。",
+      "translation": "考试不难，我就放心了。",
+      "focus": "なくて",
+      "distractors": [
+       "ずに",
+       "なくで",
+       "ないに"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "ずに",
+     "ないで"
+    ]
+   }
+  },
+  {
+   "row": 33,
+   "label": "代わりに (instead of)",
+   "lesson": {
+    "id": "n3-kawari-ni",
+    "level": "n3",
+    "title": "代わりに：代替、作为交换",
+    "summary": "代わりに 表示一个东西或一个人取代另一个，或者一件事被另一件事抵消。",
+    "pattern": [
+     "N の 代わりに",
+     "V-辞书形 / A 代わりに"
+    ],
+    "body": [
+     "名词后面用 の代わりに：部長の代わりに（代替部门经理），米の代わりに（代替米饭）。接在简体的动词或形容词后面时，代わりに 表示“不做……而……”（電話する代わりに、メールを送った）或“作为交换”（英語を教える代わりに、日本語を教えてもらった）。接形容词时，常常用一个好处来抵消一个坏处：駅から遠い代わりに、家賃が安い。",
+     "对比例句用的是 ために，表示目的：試験に合格するために、毎晩勉強している。ために 说的是为了什么；代わりに 说的是代替什么。",
+     "常见错误是漏掉名词后面的 の。部長代わりに 不是通常的说法，要说 部長の代わりに。"
+    ],
+    "examples": [
+     {
+      "id": "n3-kawari-ni-1",
+      "text": "部長の代わりに私が会議に出ます。",
+      "reading": "ぶちょうのかわりにわたしがかいぎにでます。",
+      "translation": "我代替部门经理去开会。",
+      "focus": "代わりに",
+      "distractors": [
+       "ついでに",
+       "とおりに",
+       "くせに"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "n3-kawari-ni-2",
+      "text": "米の代わりにパンを食べた。",
+      "reading": "こめのかわりにパンをたべた。",
+      "translation": "我没吃米饭，吃了面包。",
+      "focus": "代わりに",
+      "distractors": [
+       "とおりに",
+       "ついでに",
+       "うちに"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-kawari-ni-3",
+      "text": "英語を教える代わりに、日本語を教えてもらった。",
+      "reading": "えいごをおしえるかわりに、にほんごをおしえてもらった。",
+      "translation": "我教对方英语，作为交换，对方教我日语。",
+      "focus": "教える",
+      "distractors": [
+       "教えて",
+       "教え",
+       "教えに"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-kawari-ni-4",
+      "text": "このアパートは駅から遠い代わりに、家賃が安い。",
+      "reading": "このアパートはえきからとおいかわりに、やちんがやすい。",
+      "translation": "这套公寓离车站远，不过房租便宜。",
+      "focus": "代わりに",
+      "distractors": [
+       "ついでに",
+       "とおりに",
+       "までに"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-kawari-ni-5",
+      "text": "電話する代わりに、メールを送った。",
+      "reading": "でんわするかわりに、メールをおくった。",
+      "translation": "我没打电话，而是发了邮件。",
+      "focus": "代わりに",
+      "distractors": [
+       "とおりに",
+       "くせに",
+       "ばかりに"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-kawari-ni-6",
+      "text": "試験に合格するために、毎晩勉強している。",
+      "reading": "しけんにごうかくするために、まいばんべんきょうしている。",
+      "translation": "为了通过考试，我每天晚上都在学习。",
+      "focus": "ために",
+      "distractors": [
+       "ついでに",
+       "とおりに",
+       "ばかりに"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "代わりに"
+    ]
+   }
+  },
+  {
+   "row": 34,
+   "label": "ついでに (while at it)",
+   "lesson": {
+    "id": "n3-tsuideni",
+    "level": "n3",
+    "title": "ついでに：顺便",
+    "summary": "ついでに 表示借着做一件事的机会，顺便把另一件事也做了。",
+    "pattern": [
+     "V-辞书形 / V-た ついでに",
+     "N の ついでに"
+    ],
+    "body": [
+     "ついでに 接在动词辞书形或た形后面（駅へ行くついでに，散歩したついでに），或接在名词加 の 后面（買い物のついでに）。前半部分是主要的活动；后半部分是因为正好在做前一件事而顺便做的事：買い物のついでに、郵便局に寄った。它在请求中很常见：行くついでに、これを出してくれる。",
+     "对比例句用的是 ながら，表示两个动作完全同时进行（テレビを見ながらご飯を食べる）。ついでに 讲的是利用机会，两个动作通常是一前一后发生的。",
+     "常见错误是漏掉名词后面的 の：買い物ついでに 作为固定说法是存在的，但在一般句型中要说 買い物のついでに。ついでに 绝不能接在ます形词干后面：見ついでに 是错的。"
+    ],
+    "examples": [
+     {
+      "id": "n3-tsuideni-1",
+      "text": "買い物のついでに、郵便局に寄った。",
+      "reading": "かいもののついでに、ゆうびんきょくによった。",
+      "translation": "买东西的时候，我顺便去了趟邮局。",
+      "focus": "ついでに",
+      "distractors": [
+       "ながら",
+       "まま",
+       "ばかり"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-tsuideni-2",
+      "text": "駅へ行くついでに、この手紙を出してくれる？",
+      "reading": "えきへいくついでに、このてがみをだしてくれる？",
+      "translation": "你去车站的话，顺便帮我把这封信寄了好吗？",
+      "focus": "行く",
+      "distractors": [
+       "行き",
+       "行って",
+       "行こう"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-tsuideni-3",
+      "text": "散歩したついでに、パンを買ってきた。",
+      "reading": "さんぽしたついでに、パンをかってきた。",
+      "translation": "我散步的时候顺便买了面包回来。",
+      "focus": "した",
+      "distractors": [
+       "して",
+       "しよう",
+       "し"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-tsuideni-4",
+      "text": "京都旅行のついでに、大阪にも行った。",
+      "reading": "きょうとりょこうのついでに、おおさかにもいった。",
+      "translation": "去京都旅行时，顺便也去了大阪。",
+      "focus": "の",
+      "distractors": [
+       "な",
+       "に",
+       "を"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-tsuideni-5",
+      "text": "掃除のついでに、窓もふいた。",
+      "reading": "そうじのついでに、まどもふいた。",
+      "translation": "打扫卫生时，顺便把窗户也擦了。",
+      "focus": "ついでに",
+      "distractors": [
+       "ながら",
+       "うちに",
+       "ままに"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-tsuideni-6",
+      "text": "テレビを見ながらご飯を食べる。",
+      "reading": "テレビをみながらごはんをたべる。",
+      "translation": "我边看电视边吃饭。",
+      "focus": "ながら",
+      "distractors": [
+       "ついでに",
+       "まま",
+       "ばかり"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "ついでに"
+    ]
+   }
+  },
+  {
+   "row": 35,
+   "label": "とおり(に) (as, in the way)",
+   "lesson": {
+    "id": "n3-toori-ni",
+    "level": "n3",
+    "title": "とおり(に)：按照、正如",
+    "summary": "とおり(に) 表示某事完全按照所说、所写、所计划或所想的那样去做或发生。",
+    "pattern": [
+     "V-辞书形 / V-た とおり(に)",
+     "N の とおり(に)",
+     "N どおり(に)"
+    ],
+    "body": [
+     "とおり 接在动词辞书形或た形后面（書いてあるとおりに，言ったとおり），或接在名词加 の 后面（地図のとおりに）。直接接在名词后面时，变成 どおり：計画どおり，予定どおり。加 に 时描述动作的方式（説明書のとおりに組み立てる）；加 だ 时确认结果与之相符（先生の言ったとおりだった）。放在句首时，思ったとおり 表示“果然不出我所料”。",
+     "对比例句用的是表示目的的 ように：遅れないように、早く出た。ように 也可以表示“正如”（言ったように），但只有 ように 能表示“为了、以便”；とおりに 永远是“完全按照那样”的意思。",
+     "常见错误是不加 の 说成 計画とおり。直接接名词时要变音：計画どおり，或者说 計画のとおり。"
+    ],
+    "examples": [
+     {
+      "id": "n3-toori-ni-1",
+      "text": "説明書に書いてあるとおりに組み立てた。",
+      "reading": "せつめいしょにかいてあるとおりにくみたてた。",
+      "translation": "我完全按照说明书上写的组装好了。",
+      "focus": "とおりに",
+      "distractors": [
+       "ついでに",
+       "代わりに",
+       "までに"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-toori-ni-2",
+      "text": "先生の言ったとおりだった。",
+      "reading": "せんせいのいったとおりだった。",
+      "translation": "果然和老师说的一样。",
+      "focus": "とおり",
+      "distractors": [
+       "ついで",
+       "代わり",
+       "うち"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-toori-ni-3",
+      "text": "地図のとおりに行けば、すぐ着きます。",
+      "reading": "ちずのとおりにいけば、すぐつきます。",
+      "translation": "按照地图走的话，很快就到了。",
+      "focus": "の",
+      "distractors": [
+       "な",
+       "が",
+       "で"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-toori-ni-4",
+      "text": "計画どおりに進んでいる。",
+      "reading": "けいかくどおりにすすんでいる。",
+      "translation": "一切都在按计划进行。",
+      "focus": "どおり",
+      "distractors": [
+       "とおり",
+       "ばかり",
+       "しか"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-toori-ni-5",
+      "text": "思ったとおり、彼は来なかった。",
+      "reading": "おもったとおり、かれはこなかった。",
+      "translation": "果然不出我所料，他没来。",
+      "focus": "思った",
+      "distractors": [
+       "思って",
+       "思わ",
+       "思おう"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-toori-ni-6",
+      "text": "遅れないように、早く出た。",
+      "reading": "おくれないように、はやくでた。",
+      "translation": "为了不迟到，我早早出了门。",
+      "focus": "ように",
+      "distractors": [
+       "とおりに",
+       "ついでに",
+       "最中に"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 36,
+   "label": "っけ (asking to recall)",
+   "lesson": {
+    "id": "n3-kke",
+    "level": "n3",
+    "title": "っけ：……来着？",
+    "summary": "っけ 用在随意的句子末尾，请对方确认自己忘了的事情，也可以带着怀念回忆过去。",
+    "pattern": [
+     "简体（だ / だった）+ っけ",
+     "V-た っけ",
+     "〜でしたっけ（敬体）"
+    ],
+    "body": [
+     "把 っけ 加在简体句后面，通常接在 だ、だった 或た形后面：何時からだっけ，何だったっけ，どこに置いたっけ。敬体中用 でしたっけ 或 ましたっけ。它的意思是“我本来知道，但忘了，你能提醒我一下吗”，相当于汉语的“……来着？”，只用于口语，不用于书面。用过去式动词而不是提问时，也可以表示怀念：よくこの公園で遊んだっけ。",
+     "对比例句用的是 かな，表示对未知的事情感到疑惑，常用于将来的事：明日は晴れるかな。っけ 只用于自己曾经知道但忘了的事实；对于从来不知道的事，要用 かな。",
+     "常见错误是把 っけ 加在 だろう 或 でしょう 这类推测后面。何だろうっけ 是错的，要说 何だっけ 或 何でしたっけ。"
+    ],
+    "examples": [
+     {
+      "id": "n3-kke-1",
+      "text": "会議は何時からだっけ？",
+      "reading": "かいぎはなんじからだっけ？",
+      "translation": "会议是几点开始来着？",
+      "focus": "っけ",
+      "distractors": [
+       "ぞ",
+       "わけ",
+       "さ"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-kke-2",
+      "text": "あの人、名前は何だったっけ？",
+      "reading": "あのひと、なまえはなんだったっけ？",
+      "translation": "那个人叫什么名字来着？",
+      "focus": "だった",
+      "distractors": [
+       "だろう",
+       "でしょう",
+       "なの"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-kke-3",
+      "text": "山口さんも来るんでしたっけ？",
+      "reading": "やまぐちさんもくるんでしたっけ？",
+      "translation": "山口也来，是吧？我记不清了。",
+      "focus": "っけ",
+      "distractors": [
+       "ぞ",
+       "さ",
+       "ほど"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-kke-4",
+      "text": "子どもの頃、よくこの公園で遊んだっけ。",
+      "reading": "こどものころ、よくこのこうえんであそんだっけ。",
+      "translation": "小时候，我常在这个公园里玩呢。",
+      "focus": "遊んだ",
+      "distractors": [
+       "遊ぶ",
+       "遊ぼう",
+       "遊んで"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-kke-5",
+      "text": "宿題、どこに置いたっけ。",
+      "reading": "しゅくだい、どこにおいたっけ。",
+      "translation": "我的作业放哪儿来着？",
+      "focus": "っけ",
+      "distractors": [
+       "ぞ",
+       "さ",
+       "わけ"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-kke-6",
+      "text": "明日は晴れるかな。",
+      "reading": "あしたははれるかな。",
+      "translation": "明天会不会是晴天呢？",
+      "focus": "かな",
+      "distractors": [
+       "だっけ",
+       "だろうっけ",
+       "ほど"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "っけ"
+    ]
+   }
+  },
+  {
+   "row": 37,
+   "label": "って (quoting and topic in speech)",
+   "lesson": {
+    "id": "n3-tte",
+    "level": "n3",
+    "title": "って：听说、说是；说到……",
+    "summary": "在随意的口语中，って 代替 と 用来引用（休むって＝他说要请假），也代替 は 或 というのは 提出话题。",
+    "pattern": [
+     "简体 + って（言っていた）",
+     "N って 〜（话题）"
+    ],
+    "body": [
+     "作为引用标记，って 接在简体句后面，相当于 と 或 と言っていた：明日は雨が降るって言ってたよ。放在句末时，表示转述别人说的话：山口さん、今日は休むって。作为话题标记，って 接在名词后面，意思是“说到……”或“……是什么”：日本の夏って、本当に暑いね，「ハンコ」って何ですか。在 中島さんって人 中，它的意思是“一个叫中岛的人”。",
+     "对比例句用的是 と，这是书面语和礼貌说法中中性的引用标记：部長は明日来ると言いました。って 意思相同，但比较随意，所以在正式书面语中要避免使用。",
+     "常见错误是在正式报告或作文中用 って。那种场合要用 と 或 というのは。"
+    ],
+    "examples": [
+     {
+      "id": "n3-tte-1",
+      "text": "山口さん、今日は休むって。",
+      "reading": "やまぐちさん、きょうはやすむって。",
+      "translation": "山口说他今天请假。",
+      "focus": "って",
+      "distractors": [
+       "ほど",
+       "ばかり",
+       "まま"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-tte-2",
+      "text": "明日は雨が降るって言ってたよ。",
+      "reading": "あしたはあめがふるっていってたよ。",
+      "translation": "听说明天要下雨哦。",
+      "focus": "降るって",
+      "distractors": [
+       "降るを",
+       "降るが",
+       "降るに"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-tte-3",
+      "text": "「ハンコ」って何ですか？",
+      "reading": "「ハンコ」ってなんですか？",
+      "translation": "“ハンコ”是什么？",
+      "focus": "って",
+      "distractors": [
+       "を",
+       "に",
+       "で"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-tte-4",
+      "text": "日本の夏って、本当に暑いね。",
+      "reading": "にほんのなつって、ほんとうにあついね。",
+      "translation": "日本的夏天真热啊。",
+      "focus": "って",
+      "distractors": [
+       "を",
+       "の",
+       "と"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-tte-5",
+      "text": "中島さんって人から電話があったよ。",
+      "reading": "なかじまさんってひとからでんわがあったよ。",
+      "translation": "有个叫中岛的人给你打过电话。",
+      "focus": "って",
+      "distractors": [
+       "を",
+       "が",
+       "で"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-tte-6",
+      "text": "部長は明日来ると言いました。",
+      "reading": "ぶちょうはあしたくるといいました。",
+      "translation": "部门经理说他明天来。",
+      "focus": "と",
+      "distractors": [
+       "を",
+       "が",
+       "に"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "って"
+    ]
+   }
+  },
+  {
+   "row": 38,
+   "label": "とか (listing examples)",
+   "lesson": {
+    "id": "n3-toka",
+    "level": "n3",
+    "title": "とか：……之类的、什么的",
+    "summary": "とか 在随意的口语中从众多事物里举出一个或几个例子；放在句末时，还可以转述听来的消息。",
+    "pattern": [
+     "N とか（N とか）",
+     "V-辞书形 とか V-辞书形 とか する",
+     "简体 + とか（听说）"
+    ],
+    "body": [
+     "とか 接在名词后面（野菜とか果物とか），也可以接在简体动词后面（お風呂に入るとか、早く寝るとか），这一点 や 做不到。它表示这些只是例子，还有其他的。最后一个 とか 常常保留，后面再接助词或 する。放在句末时，简体 + とか 表示“听说好像……”：来月結婚するとか。",
+     "对比例句用的是 や，它在书面语和中性的说法中列举名词：本やノートがある。や 只能连接名词；とか 更随意，还能连接动词和引用的话。",
+     "常见错误是在正式作文中用 とか。书面语中，名词用 や，动作用 たり。"
+    ],
+    "examples": [
+     {
+      "id": "n3-toka-1",
+      "text": "休みの日は映画とか見ています。",
+      "reading": "やすみのひはえいがとかみています。",
+      "translation": "休息的日子我会看看电影什么的。",
+      "focus": "とか",
+      "distractors": [
+       "ほど",
+       "ずつ",
+       "の"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-toka-2",
+      "text": "野菜とか果物とか、もっと食べたほうがいいよ。",
+      "reading": "やさいとかくだものとか、もっとたべたほうがいいよ。",
+      "translation": "蔬菜啊水果啊，你最好多吃点。",
+      "focus": "果物とか",
+      "distractors": [
+       "果物ほど",
+       "果物まま",
+       "果物ずつ"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "n3-toka-3",
+      "text": "疲れたときは、お風呂に入るとか、早く寝るとかしたら？",
+      "reading": "つかれたときは、おふろにはいるとか、はやくねるとかしたら？",
+      "translation": "累了的时候，泡个澡啊，早点睡啊什么的，怎么样？",
+      "focus": "寝るとか",
+      "distractors": [
+       "寝ても",
+       "寝るほど",
+       "寝るまで"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "n3-toka-4",
+      "text": "青木さん、来月結婚するとか。",
+      "reading": "あおきさん、らいげつけっこんするとか。",
+      "translation": "听说青木下个月要结婚了。",
+      "focus": "とか",
+      "distractors": [
+       "ほど",
+       "ずつ",
+       "ながら"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-toka-5",
+      "text": "「すみません」とか言えばいいのに。",
+      "reading": "「すみません」とかいえばいいのに。",
+      "translation": "说句“对不起”之类的不就好了嘛。",
+      "focus": "とか",
+      "distractors": [
+       "ほど",
+       "ずつ",
+       "まま"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-toka-6",
+      "text": "机の上に本やノートがある。",
+      "reading": "つくえのうえにほんやノートがある。",
+      "translation": "桌子上有书和本子等。",
+      "focus": "や",
+      "distractors": [
+       "を",
+       "で",
+       "が"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     }
+    ],
+    "words": [
+     "とか"
+    ]
+   }
+  },
+  {
+   "row": 39,
+   "label": "わりに (considering)",
+   "lesson": {
+    "id": "n3-wari-ni",
+    "level": "n3",
+    "title": "わりに：虽然……但相对来说、按……来说",
+    "summary": "わりに 表示结果和根据某种程度所预想的不一样：就价格来说很好吃，就年龄来说很硬朗。",
+    "pattern": [
+     "简体 + わりに",
+     "N の わりに / な-A な わりに"
+    ],
+    "body": [
+     "わりに（或 わりには）接在简体的动词或い形容词后面（勉強したわりに，細いわりに），接在名词加 の 后面（値段のわりに，年のわりに），或接在な形容词加 な 后面（丈夫なわりに）。前半部分提出一个程度或数量，后半部分比按这个程度所预想的要好或差。它可以用来夸奖（値段のわりにおいしい），也可以用来抱怨（勉強したわりに点数が悪かった）。",
+     "对比例句用的是 のに，表示单纯的“虽然……却……”，带有意外或遗憾：約束したのに、彼は来なかった。のに 可以用于任何事实；わりに 则需要一个能拿来和结果比较的程度。",
+     "常见错误是漏掉名词后面的 の：年わりに 是错的，要说 年のわりに。"
+    ],
+    "examples": [
+     {
+      "id": "n3-wari-ni-1",
+      "text": "この店は値段のわりにおいしい。",
+      "reading": "このみせはねだんのわりにおいしい。",
+      "translation": "这家店就价格来说挺好吃的。",
+      "focus": "わりに",
+      "distractors": [
+       "ついでに",
+       "代わりに",
+       "とおりに"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-wari-ni-2",
+      "text": "祖父は年のわりに元気だ。",
+      "reading": "そふはとしのわりにげんきだ。",
+      "translation": "我爷爷年纪大了，身体却挺硬朗。",
+      "focus": "の",
+      "distractors": [
+       "な",
+       "が",
+       "で"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-wari-ni-3",
+      "text": "よく勉強したわりに、点数が悪かった。",
+      "reading": "よくべんきょうしたわりに、てんすうがわるかった。",
+      "translation": "书倒是没少念，分数却很差。",
+      "focus": "わりに",
+      "distractors": [
+       "代わりに",
+       "とおりに",
+       "ついでに"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-wari-ni-4",
+      "text": "彼は細いわりに、よく食べる。",
+      "reading": "かれはほそいわりに、よくたべる。",
+      "translation": "他看着挺瘦，饭量却很大。",
+      "focus": "細い",
+      "distractors": [
+       "細く",
+       "細くて",
+       "細さ"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-wari-ni-5",
+      "text": "このかばんは丈夫なわりに軽い。",
+      "reading": "このかばんはじょうぶなわりにかるい。",
+      "translation": "这个包挺结实的，却很轻。",
+      "focus": "なわりに",
+      "distractors": [
+       "のわりに",
+       "でわりに",
+       "だわりに"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-wari-ni-6",
+      "text": "約束したのに、彼は来なかった。",
+      "reading": "やくそくしたのに、かれはこなかった。",
+      "translation": "他明明答应了，却没来。",
+      "focus": "のに",
+      "distractors": [
+       "ついでに",
+       "うちに",
+       "最中に"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 40,
+   "label": "一方だ (keeps on …ing)",
+   "lesson": {
+    "id": "n3-ippou-da",
+    "level": "n3",
+    "title": "一方だ：越来越……、一直在……",
+    "summary": "V-辞书形 + 一方だ 表示变化一直朝一个方向发展、停不下来，通常是往坏的方向变化。",
+    "pattern": [
+     "V-辞书形 一方だ",
+     "〜くなる / 〜になる 一方だ"
+    ],
+    "body": [
+     "一方だ 接在表示变化的动词辞书形后面：増える，減る，上がる，悪くなる，強くなる。它表示变化只朝一个方向发展，没有停止的迹象：物の値段は上がる一方だ。它常用于各种问题（压力、物价、疾病），后面也可以接 なのに 或 なので。",
+     "对比例句用的是 ようになる，表示能力或习惯的变化：自転車に乗れるようになった。ようになる 报告的是达到了一个新的状态；一方だ 描述的是仍在持续的趋势。",
+     "常见错误是把 一方だ 接在过去式或て形后面：増えた一方 和 増えて一方 都是错的，要说 増える一方だ。"
+    ],
+    "examples": [
+     {
+      "id": "n3-ippou-da-1",
+      "text": "物の値段は上がる一方だ。",
+      "reading": "もののねだんはあがるいっぽうだ。",
+      "translation": "物价一个劲儿地往上涨。",
+      "focus": "一方",
+      "distractors": [
+       "まま",
+       "ほど",
+       "うち"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-ippou-da-2",
+      "text": "東京の人口は増える一方です。",
+      "reading": "とうきょうのじんこうはふえるいっぽうです。",
+      "translation": "东京的人口一直在增加。",
+      "focus": "増える",
+      "distractors": [
+       "増えた",
+       "増えて",
+       "増え"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-ippou-da-3",
+      "text": "彼の病気は悪くなる一方だった。",
+      "reading": "かれのびょうきはわるくなるいっぽうだった。",
+      "translation": "他的病越来越重了。",
+      "focus": "なる一方",
+      "distractors": [
+       "なった一方",
+       "なって一方",
+       "なり一方"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-ippou-da-4",
+      "text": "最近、ストレスがたまる一方だ。",
+      "reading": "さいきん、ストレスがたまるいっぽうだ。",
+      "translation": "最近压力越积越多。",
+      "focus": "一方だ",
+      "distractors": [
+       "ままだ",
+       "うちだ",
+       "ほどだ"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "n3-ippou-da-5",
+      "text": "雨が強くなる一方なので、早く帰ろう。",
+      "reading": "あめがつよくなるいっぽうなので、はやくかえろう。",
+      "translation": "雨越下越大，我们早点回去吧。",
+      "focus": "一方",
+      "distractors": [
+       "まま",
+       "うち",
+       "ほど"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-ippou-da-6",
+      "text": "やっと自転車に乗れるようになった。",
+      "reading": "やっとじてんしゃにのれるようになった。",
+      "translation": "我终于学会骑自行车了。",
+      "focus": "ように",
+      "distractors": [
+       "一方に",
+       "ままに",
+       "とおりに"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 41,
+   "label": "ことはない (no need to)",
+   "lesson": {
+    "id": "n3-koto-wa-nai",
+    "level": "n3",
+    "title": "ことはない：用不着、没必要",
+    "summary": "V-辞书形 + ことはない 告诉对方没有必要做某事，常用来安慰对方。",
+    "pattern": [
+     "V-辞书形 ことはない",
+     "V-辞书形 ことはなかった（当时没必要）"
+    ],
+    "body": [
+     "ことはない 接在辞书形后面：心配することはない，急ぐことはない。它比 してはいけない 柔和，是安慰或建议，而不是禁止。用过去式 ことはなかった 时，表示“本来没必要”，常带有一点埋怨：わざわざ来ることはなかったのに。",
+     "对比例句用的是 たことがない（从来没做过），它接在た形后面：富士山に登ったことがない。两者形式不同（辞书形与た形），意思也不同（没必要与没经历过）。",
+     "想说“没必要”时，常见错误是用た形：急いだことはない 的意思是“我从来没着急过”，而不是“没必要着急”。"
+    ],
+    "examples": [
+     {
+      "id": "n3-koto-wa-nai-1",
+      "text": "そんなに心配することはないよ。",
+      "reading": "そんなにしんぱいすることはないよ。",
+      "translation": "用不着那么担心啦。",
+      "focus": "ことは",
+      "distractors": [
+       "ものは",
+       "ためは",
+       "ままは"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-koto-wa-nai-2",
+      "text": "時間はあるから、急ぐことはない。",
+      "reading": "じかんはあるから、いそぐことはない。",
+      "translation": "时间还够，没必要着急。",
+      "focus": "急ぐ",
+      "distractors": [
+       "急いで",
+       "急ぎ",
+       "急ご"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-koto-wa-nai-3",
+      "text": "わざわざ来ることはなかったのに。",
+      "reading": "わざわざくることはなかったのに。",
+      "translation": "你其实用不着特意跑一趟的。",
+      "focus": "来る",
+      "distractors": [
+       "来て",
+       "来よう",
+       "来い"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-koto-wa-nai-4",
+      "text": "一回失敗しても、あきらめることはない。",
+      "reading": "いっかいしっぱいしても、あきらめることはない。",
+      "translation": "就算失败一次，也没必要放弃。",
+      "focus": "ことはない",
+      "distractors": [
+       "ためはない",
+       "ままはない",
+       "ものはない"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-koto-wa-nai-5",
+      "text": "君が謝ることはないよ。",
+      "reading": "きみがあやまることはないよ。",
+      "translation": "你用不着道歉啦。",
+      "focus": "ことは",
+      "distractors": [
+       "ものは",
+       "ためは",
+       "ままは"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-koto-wa-nai-6",
+      "text": "私は富士山に登ったことがない。",
+      "reading": "わたしはふじさんにのぼったことがない。",
+      "translation": "我从来没爬过富士山。",
+      "focus": "ことが",
+      "distractors": [
+       "ものが",
+       "ほどが",
+       "ためが"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "ことはない"
+    ]
+   }
+  },
+  {
+   "row": 42,
+   "label": "しかない (no choice but)",
+   "lesson": {
+    "id": "n3-shika-nai",
+    "level": "n3",
+    "title": "しかない：只好、只能",
+    "summary": "V-辞书形 + しかない 表示只剩下一件事可做，所以不得不去做。",
+    "pattern": [
+     "V-辞书形 しかない",
+     "V-辞书形 しかなかった"
+    ],
+    "body": [
+     "しかない 接在动词辞书形后面：歩いて帰るしかない，謝るしかない。它表示没有别的选择。语气常常是无可奈何，但也可以表示下定决心（頑張るしかない）。用过去式 しかなかった 表示“当时只能……”。",
+     "对比例句用的是 N しか 加否定动词：朝はコーヒーしか飲まない（我早上只喝咖啡）。这个句型限定的是名词；V-辞书形 しかない 限定的是可选的行动，而且其中的 ない 是单独出现的。",
+     "常见错误是在 しかない 前面用别的形式：決めたしかない 和 決めてしかない 都是错的，要说 決めるしかない。"
+    ],
+    "examples": [
+     {
+      "id": "n3-shika-nai-1",
+      "text": "電車がないから、歩いて帰るしかない。",
+      "reading": "でんしゃがないから、あるいてかえるしかない。",
+      "translation": "没有电车了，只好走回家。",
+      "focus": "しか",
+      "distractors": [
+       "だけ",
+       "ばかり",
+       "ほど"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-shika-nai-2",
+      "text": "自分で決めるしかないよ。",
+      "reading": "じぶんできめるしかないよ。",
+      "translation": "只能你自己决定了。",
+      "focus": "決める",
+      "distractors": [
+       "決めて",
+       "決め",
+       "決めた"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-shika-nai-3",
+      "text": "誰も手伝ってくれないなら、一人でやるしかない。",
+      "reading": "だれもてつだってくれないなら、ひとりでやるしかない。",
+      "translation": "要是没人帮忙，我就只能一个人干了。",
+      "focus": "しかない",
+      "distractors": [
+       "しかある",
+       "だけない",
+       "ほどない"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-shika-nai-4",
+      "text": "こうなったら、謝るしかない。",
+      "reading": "こうなったら、あやまるしかない。",
+      "translation": "事到如今，只能道歉了。",
+      "focus": "しか",
+      "distractors": [
+       "だけ",
+       "ほど",
+       "ばかり"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-shika-nai-5",
+      "text": "薬を飲んで寝るしかなかった。",
+      "reading": "くすりをのんでねるしかなかった。",
+      "translation": "当时我只能吃了药睡觉。",
+      "focus": "しかなかった",
+      "distractors": [
+       "しかあった",
+       "だけなかった",
+       "ままなかった"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-shika-nai-6",
+      "text": "朝はコーヒーしか飲まない。",
+      "reading": "あさはコーヒーしかのまない。",
+      "translation": "我早上只喝咖啡。",
+      "focus": "しか",
+      "distractors": [
+       "ので",
+       "ずつ",
+       "の"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 43,
+   "label": "べきだ and べきではない (should)",
+   "lesson": {
+    "id": "n3-beki-da",
+    "level": "n3",
+    "title": "べきだ / べきではない：应该、不应该",
+    "summary": "V-辞书形 + べきだ 表示按道理应该做的事；べきではない 表示不应该做的事。",
+    "pattern": [
+     "V-辞书形 べきだ（する → すべき / するべき）",
+     "V-辞书形 べきではない",
+     "N / な-A であるべきだ"
+    ],
+    "body": [
+     "べき 接在辞书形后面：守るべきだ，行くべきだった（当时应该去）。する 既可以说 するべき，也可以说 すべき。接在名词或な形容词后面时，用 であるべきだ：公平であるべきだ。否定形式是 べきではない，绝不能说 べきない。べきだ 是关于义务或道理的强硬说法，所以直接给别人提建议时，可能听起来像在说教。",
+     "对比例句用的是 ほうがいい，表示友好、实际的建议：夜遅いから、タクシーで帰ったほうがいい。ほうがいい 通常接在た形后面；べきだ 绝不接在た形后面。",
+     "常见错误是把 する 说成 しべき。正确形式是 すべき 或 するべき。"
+    ],
+    "examples": [
+     {
+      "id": "n3-beki-da-1",
+      "text": "約束は守るべきだ。",
+      "reading": "やくそくはまもるべきだ。",
+      "translation": "答应的事就应该做到。",
+      "focus": "べき",
+      "distractors": [
+       "まま",
+       "うち",
+       "ついで"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-beki-da-2",
+      "text": "困ったときは、先生に相談すべきだ。",
+      "reading": "こまったときは、せんせいにそうだんすべきだ。",
+      "translation": "遇到困难时，应该找老师商量。",
+      "focus": "すべき",
+      "distractors": [
+       "しべき",
+       "さべき",
+       "すれべき"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-beki-da-3",
+      "text": "人の悪口を言うべきではない。",
+      "reading": "ひとのわるぐちをいうべきではない。",
+      "translation": "不应该说别人的坏话。",
+      "focus": "べきではない",
+      "distractors": [
+       "べきくない",
+       "べきない",
+       "べくない"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-beki-da-4",
+      "text": "もっと早く病院に行くべきだった。",
+      "reading": "もっとはやくびょういんにいくべきだった。",
+      "translation": "我应该早点去医院的。",
+      "focus": "行く",
+      "distractors": [
+       "行った",
+       "行って",
+       "行か"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-beki-da-5",
+      "text": "リーダーは公平であるべきだ。",
+      "reading": "リーダーはこうへいであるべきだ。",
+      "translation": "领导者应该公正。",
+      "focus": "である",
+      "distractors": [
+       "だ",
+       "な",
+       "の"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-beki-da-6",
+      "text": "夜遅いから、タクシーで帰ったほうがいい。",
+      "reading": "よるおそいから、タクシーでかえったほうがいい。",
+      "translation": "天很晚了，你最好打车回去。",
+      "focus": "ほうが",
+      "distractors": [
+       "べきが",
+       "はずが",
+       "ためが"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 44,
+   "label": "ようとする and ようとしない (try to, refuse to)",
+   "lesson": {
+    "id": "n3-you-to-suru",
+    "level": "n3",
+    "title": "ようとする / ようとしない：想要、正要、不肯",
+    "summary": "意志形 + とする 表示“想要做、试图做”或“正要做”；ようとしない 表示某人不肯做、拒绝做。",
+    "pattern": [
+     "V-意志形 とする",
+     "V-意志形 としない",
+     "V-意志形 としたとき（正要……时）"
+    ],
+    "body": [
+     "用意志形（食べよう，話そう，しよう）加 とする。表示努力时，意思是“想要、试图”（寝ようとしたが、眠れなかった）；与 ときに 或 とした瞬間 连用时，意思是“正要……”（家を出ようとしたとき、電話が鳴った）。ようとして 描述的是一次尝试导致了某种结果（持ち上げようとして、腰を痛めた）。ようとしない 描述别人的拒绝：弟は野菜を食べようとしない。",
+     "对比例句用的是 てみる（试着做一做，看看是什么样）：新しいパン屋のパンを食べてみた。てみる 讲的是尝试一种体验；ようとする 讲的是可能失败的尝试，或即将开始的动作。",
+     "常见错误是五段动词的意志形用错：話よう 和 話しよう 都是错的，正确形式是 話そう。"
+    ],
+    "examples": [
+     {
+      "id": "n3-you-to-suru-1",
+      "text": "家を出ようとしたとき、電話が鳴った。",
+      "reading": "いえをでようとしたとき、でんわがなった。",
+      "translation": "我正要出门的时候，电话响了。",
+      "focus": "よう",
+      "distractors": [
+       "ます",
+       "ろう",
+       "て"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-you-to-suru-2",
+      "text": "弟は野菜を食べようとしない。",
+      "reading": "おとうとはやさいをたべようとしない。",
+      "translation": "我弟弟就是不肯吃蔬菜。",
+      "focus": "としない",
+      "distractors": [
+       "としなく",
+       "にしない",
+       "をしない"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-you-to-suru-3",
+      "text": "寝ようとしたが、なかなか眠れなかった。",
+      "reading": "ねようとしたが、なかなかねむれなかった。",
+      "translation": "我想睡，可怎么也睡不着。",
+      "focus": "寝よう",
+      "distractors": [
+       "寝る",
+       "寝て",
+       "寝た"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-you-to-suru-4",
+      "text": "彼は何度聞いても、理由を話そうとしなかった。",
+      "reading": "かれはなんどきいても、りゆうをはなそうとしなかった。",
+      "translation": "不管我问了多少次，他都不肯说出理由。",
+      "focus": "話そう",
+      "distractors": [
+       "話よう",
+       "話しよう",
+       "話すよう"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "n3-you-to-suru-5",
+      "text": "重い荷物を持ち上げようとして、腰を痛めた。",
+      "reading": "おもいにもつをもちあげようとして、こしをいためた。",
+      "translation": "我想把很重的行李抬起来，结果扭伤了腰。",
+      "focus": "として",
+      "distractors": [
+       "にして",
+       "とみて",
+       "をして"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-you-to-suru-6",
+      "text": "新しいパン屋のパンを食べてみた。",
+      "reading": "あたらしいパンやのパンをたべてみた。",
+      "translation": "我尝了尝新开的面包店的面包。",
+      "focus": "みた",
+      "distractors": [
+       "とした",
+       "ようとした",
+       "みった"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 45,
+   "label": "かける and かけの (half-done)",
+   "lesson": {
+    "id": "n3-kakeru",
+    "level": "n3",
+    "title": "かける / かけの：做到一半、差点",
+    "summary": "V-ます形词干 + かける 表示开始做某事但没做完，或者差点发生某事；かけの + N 表示做了一半的东西。",
+    "pattern": [
+     "V-ます形词干 + かける",
+     "V-ます形词干 + かけの N / かけた N"
+    ],
+    "body": [
+     "把 かける 接在ます形词干（去掉ます后的部分）后面：読みかける，言いかける，死にかける。它表示动作已经开始但还没有完成（宿題をやりかけたまま），或者某事差点发生（死にかけた）。它按一段动词变化：かけて，かけた。放在名词前时，用 かけの 或 かけた 表示东西只完成了一半：読みかけの本，食べかけのケーキ。",
+     "对比例句用的是 ところだ，表示某事即将发生：これから晩ご飯を作るところです。ところだ 接在完整的辞书形后面，讲的是时间点；かける 接在词干后面，讲的是没有完成的动作。",
+     "常见错误是把 かける 接在辞书形或て形后面：食べるかけ 和 食べてかけ 都是错的，要说 食べかけ。"
+    ],
+    "examples": [
+     {
+      "id": "n3-kakeru-1",
+      "text": "読みかけの本が机の上にある。",
+      "reading": "よみかけのほんがつくえのうえにある。",
+      "translation": "桌子上有一本看了一半的书。",
+      "focus": "かけの",
+      "distractors": [
+       "かけな",
+       "かけて",
+       "かけに"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "n3-kakeru-2",
+      "text": "彼は何か言いかけて、やめた。",
+      "reading": "かれはなにかいいかけて、やめた。",
+      "translation": "他刚想说什么，又不说了。",
+      "focus": "かけて",
+      "distractors": [
+       "かけの",
+       "かけな",
+       "かけに"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-kakeru-3",
+      "text": "食べかけのケーキを冷蔵庫に入れた。",
+      "reading": "たべかけのケーキをれいぞうこにいれた。",
+      "translation": "我把吃了一半的蛋糕放进了冰箱。",
+      "focus": "食べ",
+      "distractors": [
+       "食べる",
+       "食べて",
+       "食べた"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-kakeru-4",
+      "text": "事故で死にかけたことがある。",
+      "reading": "じこでしにかけたことがある。",
+      "translation": "我曾经出车祸差点死了。",
+      "focus": "かけた",
+      "distractors": [
+       "かけの",
+       "かけな",
+       "かけて"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-kakeru-5",
+      "text": "宿題をやりかけたまま、寝てしまった。",
+      "reading": "しゅくだいをやりかけたまま、ねてしまった。",
+      "translation": "作业写了一半，我就睡着了。",
+      "focus": "やり",
+      "distractors": [
+       "やる",
+       "やって",
+       "やった"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-kakeru-6",
+      "text": "これから晩ご飯を作るところです。",
+      "reading": "これからばんごはんをつくるところです。",
+      "translation": "我现在正要做晚饭。",
+      "focus": "ところ",
+      "distractors": [
+       "かけ",
+       "まま",
+       "うち"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 46,
+   "label": "きる and きれない (completely, cannot finish)",
+   "lesson": {
+    "id": "n3-kiru",
+    "level": "n3",
+    "title": "きる / きれない：……完、……不完",
+    "summary": "V-ます形词干 + きる 表示把某事彻底做完；きれない 表示因为太多而做不完。",
+    "pattern": [
+     "V-ます形词干 + きる",
+     "V-ます形词干 + きれない / きれる"
+    ],
+    "body": [
+     "把 きる 接在ます形词干后面：読みきる（读完），疲れきる（累坏了），言いきる（断言）。它按五段动词变化：きった，きって。可能形 きれる / きれない 表示能不能全部做完：一人では食べきれない，星が多すぎて数えきれない。きれない 非常常用，表示太多、多到……不完，相当于汉语的“……不完”。",
+     "对比例句用的是 てしまう，接在て形后面表示完成或遗憾：傘を電車に忘れてしまった。てしまう 表示某事已经做了（常常是不小心的）；きる 表示彻底做完、做到底。",
+     "常见错误是把 きる 接在て形或辞书形后面：食べてきれない 和 食べるきれない 都是错的，要说 食べきれない。"
+    ],
+    "examples": [
+     {
+      "id": "n3-kiru-1",
+      "text": "一晩でこの本を読みきった。",
+      "reading": "ひとばんでこのほんをよみきった。",
+      "translation": "我一个晚上就把这本书读完了。",
+      "focus": "きった",
+      "distractors": [
+       "きりた",
+       "きり",
+       "きいた"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "n3-kiru-2",
+      "text": "こんなにたくさん、一人では食べきれない。",
+      "reading": "こんなにたくさん、ひとりではたべきれない。",
+      "translation": "这么多，我一个人吃不完。",
+      "focus": "きれない",
+      "distractors": [
+       "かけない",
+       "きて",
+       "きりない"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-kiru-3",
+      "text": "マラソンの後、疲れきって動けなかった。",
+      "reading": "マラソンのあと、つかれきってうごけなかった。",
+      "translation": "跑完马拉松后，我累得筋疲力尽，动都动不了。",
+      "focus": "疲れ",
+      "distractors": [
+       "疲れて",
+       "疲れる",
+       "疲れた"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-kiru-4",
+      "text": "星が多すぎて、数えきれない。",
+      "reading": "ほしがおおすぎて、かぞえきれない。",
+      "translation": "星星太多了，数也数不清。",
+      "focus": "きれない",
+      "distractors": [
+       "きない",
+       "きれる",
+       "きらず"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-kiru-5",
+      "text": "彼は「絶対に勝つ」と言いきった。",
+      "reading": "かれは「ぜったいにかつ」といいきった。",
+      "translation": "他斩钉截铁地说：“一定会赢。”",
+      "focus": "言い",
+      "distractors": [
+       "言う",
+       "言って",
+       "言った"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-kiru-6",
+      "text": "傘を電車に忘れてしまった。",
+      "reading": "かさをでんしゃにわすれてしまった。",
+      "translation": "我把伞忘在电车上了。",
+      "focus": "しまった",
+      "distractors": [
+       "きった",
+       "かけた",
+       "きれた"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "きれない"
+    ]
+   }
+  },
+  {
+   "row": 47,
+   "label": "出す, 始める, 続ける, 終わる (compound verbs of phase)",
+   "lesson": {
+    "id": "n3-phase-verbs",
+    "level": "n3",
+    "title": "出す、始める、続ける、終わる：开始、继续、结束",
+    "summary": "这四个动词接在ます形词干后面，表示动作所处的阶段：出す（突然开始）、始める（开始）、続ける（继续）、終わる（结束）。",
+    "pattern": [
+     "V-ます形词干 + 出す / 始める",
+     "V-ます形词干 + 続ける",
+     "V-ます形词干 + 終わる"
+    ],
+    "body": [
+     "这四个动词都接在ます形词干后面：降り出す，書き始める，話し続ける，読み終わる。始める 是中性的“开始”；出す 表示突然的、不受控制的开始，所以常和 急に 一起用（急に雨が降り出した，笑い出した）。続ける 表示继续做下去，也可以指很长一段时间（十年間通い続けている）。終わる（或 終える）表示做完。",
+     "在这类复合动词中，即使主语是雨或某种情绪，也要用他动词 始める 和 続ける：要说 書き始めた，不说 書き始まった；要说 話し続けた，不说 話し続いた。有一个例外：表示自然现象时，用 続く 也是标准的说法：雨が降り続いている 和 降り続けている 一样常用。",
+     "对比例句用的是 ている，表示正在持续的状态：朝からずっと雨が降っている。ている 接在て形后面，只是说动作正在进行；続ける 接在词干后面，强调动作一直持续下去。"
+    ],
+    "examples": [
+     {
+      "id": "n3-phase-verbs-1",
+      "text": "急に雨が降り出した。",
+      "reading": "きゅうにあめがふりだした。",
+      "translation": "突然下起雨来了。",
+      "focus": "出した",
+      "distractors": [
+       "出る",
+       "出った",
+       "出かけた"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-phase-verbs-2",
+      "text": "去年から日記を書き始めた。",
+      "reading": "きょねんからにっきをかきはじめた。",
+      "translation": "我从去年开始写日记。",
+      "focus": "始めた",
+      "distractors": [
+       "始まった",
+       "出た",
+       "始めって"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-phase-verbs-3",
+      "text": "彼は三時間も話し続けた。",
+      "reading": "かれはさんじかんもはなしつづけた。",
+      "translation": "他一口气说了足足三个小时。",
+      "focus": "続けた",
+      "distractors": [
+       "続いた",
+       "始まった",
+       "出た"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-phase-verbs-4",
+      "text": "その本、読み終わったら貸してね。",
+      "reading": "そのほん、よみおわったらかしてね。",
+      "translation": "那本书你看完了借我看看哦。",
+      "focus": "終わった",
+      "distractors": [
+       "終えった",
+       "終わして",
+       "始まった"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-phase-verbs-5",
+      "text": "映画の途中で、隣の人が笑い出した。",
+      "reading": "えいがのとちゅうで、となりのひとがわらいだした。",
+      "translation": "电影放到一半，旁边的人突然笑了起来。",
+      "focus": "笑い",
+      "distractors": [
+       "笑って",
+       "笑う",
+       "笑った"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-phase-verbs-6",
+      "text": "十年間、同じ店に通い続けている。",
+      "reading": "じゅうねんかん、おなじみせにかよいつづけている。",
+      "translation": "十年来，我一直去同一家店。",
+      "focus": "通い",
+      "distractors": [
+       "通って",
+       "通う",
+       "通った"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "n3-phase-verbs-7",
+      "text": "朝からずっと雨が降っている。",
+      "reading": "あさからずっとあめがふっている。",
+      "translation": "从早上开始就一直在下雨。",
+      "focus": "いる",
+      "distractors": [
+       "続ける",
+       "出す",
+       "始める"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 48,
+   "label": "たとたん(に) (the moment)",
+   "lesson": {
+    "id": "n3-totan-ni",
+    "level": "n3",
+    "title": "たとたん(に)：刚一……就……",
+    "summary": "V-た + とたん(に) 表示就在某个动作发生的那一刻，出乎意料地发生了另一件事。",
+    "pattern": [
+     "V-た とたん(に)"
+    ],
+    "body": [
+     "とたん 总是接在た形后面：立ち上がったとたん，窓を開けたとたんに。に 可加可不加。后半部分是马上发生、并非事先计划的事，常常令人意外：バスを降りたとたん、財布がないことに気づいた。因为第二件事是意外，所以它不是说话人自己有意做的，句子也用过去式。",
+     "对比例句用的是 たら + すぐ，表示在另一个动作之后马上有意去做某事：家に帰ったら、すぐお風呂に入りなさい。命令、请求和计划要用 たら 或 てすぐ；とたん 不能用于这些场合。",
+     "常见错误是用辞书形：開けるとたん 是错的，要说 開けたとたん。"
+    ],
+    "examples": [
+     {
+      "id": "n3-totan-ni-1",
+      "text": "立ち上がったとたん、めまいがした。",
+      "reading": "たちあがったとたん、めまいがした。",
+      "translation": "我刚一站起来，就觉得头晕。",
+      "focus": "とたん",
+      "distractors": [
+       "ついでに",
+       "うちに",
+       "わりに"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-totan-ni-2",
+      "text": "窓を開けたとたんに、虫が入ってきた。",
+      "reading": "まどをあけたとたんに、むしがはいってきた。",
+      "translation": "我刚一打开窗户，就有虫子飞了进来。",
+      "focus": "開けた",
+      "distractors": [
+       "開ける",
+       "開けて",
+       "開け"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-totan-ni-3",
+      "text": "バスを降りたとたん、財布がないことに気づいた。",
+      "reading": "バスをおりたとたん、さいふがないことにきづいた。",
+      "translation": "刚一下公交车，我就发现钱包不见了。",
+      "focus": "とたん",
+      "distractors": [
+       "ばかり",
+       "ほど",
+       "くせ"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-totan-ni-4",
+      "text": "彼女は僕の顔を見たとたんに、泣き出した。",
+      "reading": "かのじょはぼくのかおをみたとたんに、なきだした。",
+      "translation": "她一看到我的脸，就哭了起来。",
+      "focus": "とたんに",
+      "distractors": [
+       "うちに",
+       "ついでに",
+       "とおりに"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-totan-ni-5",
+      "text": "有名になったとたん、友達が増えた。",
+      "reading": "ゆうめいになったとたん、ともだちがふえた。",
+      "translation": "他刚一出名，朋友一下子就多了起来。",
+      "focus": "なった",
+      "distractors": [
+       "なる",
+       "なって",
+       "なり"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-totan-ni-6",
+      "text": "家に帰ったら、すぐお風呂に入りなさい。",
+      "reading": "いえにかえったら、すぐおふろにはいりなさい。",
+      "translation": "回到家就马上去洗澡。",
+      "focus": "たら",
+      "distractors": [
+       "たとたん",
+       "たうちに",
+       "たまま"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 49,
+   "label": "てからでないと (not until)",
+   "lesson": {
+    "id": "n3-te-kara-de-nai-to",
+    "level": "n3",
+    "title": "てからでないと：不先……就不能……",
+    "summary": "V-て + からでないと / からでなければ 表示不先做完另一件事，某事就无法实现。",
+    "pattern": [
+     "V-て からでないと 〜ない",
+     "V-て からでなければ 〜ない"
+    ],
+    "body": [
+     "把 からでないと 或 からでなければ 接在て形后面：相談してからでないと，見てからでなければ。后半部分是否定或表示困难的说法：決められません，入れない，だめだ，何とも言えない。句子的意思是“先做A，然后才可能B”，相当于汉语的“只有先……才能……”。からでなければ 稍微正式一些。",
+     "对比例句用的是单独的 てから，只是排列两个动作的先后顺序：宿題をしてから遊びに行く。てから 说明哪件事先做；てからでないと 则进一步表示没有前者，后者就不可能。",
+     "常见错误是用肯定的谓语结尾：払ってからでないと、入れます 是错的。句末必须是否定，或表示“不可能”的意思。"
+    ],
+    "examples": [
+     {
+      "id": "n3-te-kara-de-nai-to-1",
+      "text": "親と相談してからでないと、決められません。",
+      "reading": "おやとそうだんしてからでないと、きめられません。",
+      "translation": "我不跟父母商量一下，就没法决定。",
+      "focus": "からでないと",
+      "distractors": [
+       "からないと",
+       "ばかりでないと",
+       "まででないと"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-te-kara-de-nai-to-2",
+      "text": "お金を払ってからでないと、入れません。",
+      "reading": "おかねをはらってからでないと、はいれません。",
+      "translation": "不先付钱就不能进去。",
+      "focus": "払って",
+      "distractors": [
+       "払う",
+       "払った",
+       "払い"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-te-kara-de-nai-to-3",
+      "text": "実際に見てからでなければ、何とも言えない。",
+      "reading": "じっさいにみてからでなければ、なんともいえない。",
+      "translation": "不亲眼看看，我什么也说不好。",
+      "focus": "でなければ",
+      "distractors": [
+       "ないと",
+       "でなくて",
+       "でなけれ"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-te-kara-de-nai-to-4",
+      "text": "手を洗ってからでないと、おやつはだめよ。",
+      "reading": "てをあらってからでないと、おやつはだめよ。",
+      "translation": "不洗手就不许吃零食哦。",
+      "focus": "から",
+      "distractors": [
+       "まで",
+       "ばかり",
+       "まま"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-te-kara-de-nai-to-5",
+      "text": "熱が下がってからでないと、学校に行ってはいけない。",
+      "reading": "ねつがさがってからでないと、がっこうにいってはいけない。",
+      "translation": "烧没退之前，不能去上学。",
+      "focus": "下がって",
+      "distractors": [
+       "下がる",
+       "下がった",
+       "下がり"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-te-kara-de-nai-to-6",
+      "text": "宿題をしてから遊びに行く。",
+      "reading": "しゅくだいをしてからあそびにいく。",
+      "translation": "我写完作业再出去玩。",
+      "focus": "てから",
+      "distractors": [
+       "てからでないと",
+       "てばかり",
+       "てまま"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 50,
+   "label": "に違いない (must be)",
+   "lesson": {
+    "id": "n3-ni-chigai-nai",
+    "level": "n3",
+    "title": "に違いない：一定、肯定",
+    "summary": "简体 + に違いない 表示说话人根据证据或强烈的感觉，确信某事。",
+    "pattern": [
+     "简体 + に違いない",
+     "N / な-A + に違いない（不加 だ）"
+    ],
+    "body": [
+     "に違いない 接在动词和い形容词的简体后面（いるに違いない，おいしいに違いない，高かったに違いない）。接在名词或な形容词后面时，去掉 だ：犯人に違いない，元気に違いない。它表示强烈的确信，比 だろう 更肯定，接近 きっと。这个说法略偏书面；口语中人们常说 きっと〜だ。",
+     "对比例句用的是 かもしれない（也许），这是不太有把握的推测：もしかしたら、明日は雪が降るかもしれない。和 もしかしたら 搭配时只能用 かもしれない，因为 に違いない 表示的是确信。",
+     "常见错误是在名词后面保留 だ：犯人だに違いない 是错的，要说 犯人に違いない。"
+    ],
+    "examples": [
+     {
+      "id": "n3-ni-chigai-nai-1",
+      "text": "電気がついているから、彼は家にいるに違いない。",
+      "reading": "でんきがついているから、かれはいえにいるにちがいない。",
+      "translation": "灯亮着，他一定在家。",
+      "focus": "違いない",
+      "distractors": [
+       "違わない",
+       "違う",
+       "ちがえない"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-ni-chigai-nai-2",
+      "text": "あの人は犯人に違いない。",
+      "reading": "あのひとははんにんにちがいない。",
+      "translation": "那个人肯定就是罪犯。",
+      "focus": "に",
+      "distractors": [
+       "だに",
+       "なに",
+       "のに"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-ni-chigai-nai-3",
+      "text": "彼女の料理だから、おいしいに違いない。",
+      "reading": "かのじょのりょうりだから、おいしいにちがいない。",
+      "translation": "是她做的菜，一定很好吃。",
+      "focus": "おいしい",
+      "distractors": [
+       "おいしく",
+       "おいしくて",
+       "おいしさ"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-ni-chigai-nai-4",
+      "text": "このかばんは高かったに違いない。",
+      "reading": "このかばんはたかかったにちがいない。",
+      "translation": "这个包肯定很贵。",
+      "focus": "高かった",
+      "distractors": [
+       "高く",
+       "高くて",
+       "高かっ"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-ni-chigai-nai-5",
+      "text": "山口さんはもう空港に着いたに違いない。",
+      "reading": "やまぐちさんはもうくうこうについたにちがいない。",
+      "translation": "山口肯定已经到机场了。",
+      "focus": "着いた",
+      "distractors": [
+       "着いて",
+       "着き",
+       "着こう"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "n3-ni-chigai-nai-6",
+      "text": "もしかしたら、明日は雪が降るかもしれない。",
+      "reading": "もしかしたら、あしたはゆきがふるかもしれない。",
+      "translation": "说不定明天会下雪。",
+      "focus": "かもしれない",
+      "distractors": [
+       "に違いない",
+       "はずがない",
+       "わけだ"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     }
+    ]
+   }
+  },
+  {
+   "row": 51,
+   "label": "とは限らない (not necessarily)",
+   "lesson": {
+    "id": "n3-towa-kagiranai",
+    "level": "n3",
+    "title": "とは限らない：不一定、未必",
+    "summary": "简体 + とは限らない 表示某事并不总是如此，哪怕人们以为会是那样。",
+    "pattern": [
+     "简体 + とは限らない",
+     "必ずしも / いつも 〜 とは限らない"
+    ],
+    "body": [
+     "とは限らない 接在简体句后面：いい物とは限らない，当たるとは限らない，好きだとは限らない。它否定一种普遍的预期：并不是说A总是成立。必ずしも、いつも、必ず、みんな 等词常出现在句子前面，让意思更清楚。",
+     "对比例句用的是 はずがない（不可能），它完全否定某事：あんなに練習したのだから、負けるはずがない。とは限らない 留有例外的余地；はずがない 不允许任何例外。",
+     "常见错误是在 とは限らない 前面用 決して 或 全然 这类和否定呼应的副词。要用 必ずしも、いつも 或 必ず。"
+    ],
+    "examples": [
+     {
+      "id": "n3-towa-kagiranai-1",
+      "text": "高い物がいい物とは限らない。",
+      "reading": "たかいものがいいものとはかぎらない。",
+      "translation": "贵的东西不一定是好东西。",
+      "focus": "とは",
+      "distractors": [
+       "では",
+       "がは",
+       "をは"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-towa-kagiranai-2",
+      "text": "若い人がみんなスマホに詳しいとは限らない。",
+      "reading": "わかいひとがみんなスマホにくわしいとはかぎらない。",
+      "translation": "并不是所有年轻人都精通智能手机。",
+      "focus": "限らない",
+      "distractors": [
+       "限る",
+       "限れない",
+       "限らず"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-towa-kagiranai-3",
+      "text": "天気予報が必ず当たるとは限らない。",
+      "reading": "てんきよほうがかならずあたるとはかぎらない。",
+      "translation": "天气预报未必总是准的。",
+      "focus": "必ず",
+      "distractors": [
+       "決して",
+       "全然",
+       "少しも"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-towa-kagiranai-4",
+      "text": "先生の言うことがいつも正しいとは限らない。",
+      "reading": "せんせいのいうことがいつもただしいとはかぎらない。",
+      "translation": "老师说的话不一定总是对的。",
+      "focus": "正しい",
+      "distractors": [
+       "正しく",
+       "正しくて",
+       "正しさ"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "n3-towa-kagiranai-5",
+      "text": "毎日練習しても、勝てるとは限らない。",
+      "reading": "まいにちれんしゅうしても、かてるとはかぎらない。",
+      "translation": "就算每天练习，也不一定能赢。",
+      "focus": "勝てる",
+      "distractors": [
+       "勝て",
+       "勝って",
+       "勝てて"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-towa-kagiranai-6",
+      "text": "あんなに練習したのだから、負けるはずがない。",
+      "reading": "あんなにれんしゅうしたのだから、まけるはずがない。",
+      "translation": "练了那么多，我们不可能输。",
+      "focus": "はず",
+      "distractors": [
+       "ため",
+       "まま",
+       "ほど"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 52,
+   "label": "くせに (even though, with blame)",
+   "lesson": {
+    "id": "n3-kuse-ni",
+    "level": "n3",
+    "title": "くせに：明明……却……（带责备）",
+    "summary": "简体 + くせに 表示“明明……却……”，同时因为A和B之间的反差而责备或看不起对方。",
+    "pattern": [
+     "简体 + くせに",
+     "N の くせに / な-A な くせに"
+    ],
+    "body": [
+     "くせに 接在简体的动词或い形容词后面（知っているくせに，大きいくせに），接在名词加 の 后面（子どものくせに），或接在な形容词加 な 后面（下手なくせに）。前后两部分说的是同一个人，说话人在批评或感到不满：你明明知道，却不肯告诉我。这个说法带有感情色彩，比较随意，所以可能显得不礼貌；一般不用来平静地叙述自己的事。",
+     "对比例句用的是 のに，这是中性的“虽然……却……”，也可以用于事物和其他主语：雨が降っているのに、試合は続いた。くせに 需要一个可以责备的人，所以不适合用于下雨或比赛。",
+     "常见错误是在对上级的礼貌或正式场合中用 くせに。那种场合要用 のに。"
+    ],
+    "examples": [
+     {
+      "id": "n3-kuse-ni-1",
+      "text": "知っているくせに、教えてくれない。",
+      "reading": "しっているくせに、おしえてくれない。",
+      "translation": "他明明知道，却不告诉我。",
+      "focus": "くせに",
+      "distractors": [
+       "ついでに",
+       "代わりに",
+       "最中に"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-kuse-ni-2",
+      "text": "子どものくせに、生意気なことを言うな。",
+      "reading": "こどものくせに、なまいきなことをいうな。",
+      "translation": "一个小孩子，说话别那么没大没小。",
+      "focus": "のくせに",
+      "distractors": [
+       "なくせに",
+       "だくせに",
+       "でくせに"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-kuse-ni-3",
+      "text": "下手なくせに、いつも歌いたがる。",
+      "reading": "へたなくせに、いつもうたいたがる。",
+      "translation": "他唱得那么差，却总想唱。",
+      "focus": "な",
+      "distractors": [
+       "だ",
+       "で",
+       "に"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-kuse-ni-4",
+      "text": "自分でやるって言ったくせに、何もしていない。",
+      "reading": "じぶんでやるっていったくせに、なにもしていない。",
+      "translation": "你明明说了要自己做，结果什么都没干。",
+      "focus": "言った",
+      "distractors": [
+       "言って",
+       "言い",
+       "言おう"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-kuse-ni-5",
+      "text": "弟は体が大きいくせに、虫が怖い。",
+      "reading": "おとうとはからだがおおきいくせに、むしがこわい。",
+      "translation": "我弟弟个子明明那么大，却怕虫子。",
+      "focus": "くせに",
+      "distractors": [
+       "ついでに",
+       "とおりに",
+       "最中に"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-kuse-ni-6",
+      "text": "雨が降っているのに、試合は続いた。",
+      "reading": "あめがふっているのに、しあいはつづいた。",
+      "translation": "尽管在下雨，比赛还是继续进行了。",
+      "focus": "のに",
+      "distractors": [
+       "くせに",
+       "とおりに",
+       "ついでに"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "くせに"
+    ]
+   }
+  },
+  {
+   "row": 53,
+   "label": "ほど〜ない (not as … as)",
+   "lesson": {
+    "id": "n3-hodo-nai",
+    "level": "n3",
+    "title": "ほど〜ない：没有……那么……",
+    "summary": "A は B ほど〜ない 表示A达不到B的程度：今年夏天没有去年那么热。",
+    "pattern": [
+     "A は B ほど 〜ない",
+     "V-辞书形 / V-た ほど 〜ない"
+    ],
+    "body": [
+     "ほど 接在比较的对象后面（去年ほど，父ほど），或接在小句后面（思ったほど，店の人が言うほど），谓语必须是否定形式：暑くない，難しくなかった，見ない。意思是A不如B，相当于汉语的“A没有B那么……”。思ったほど〜ない 是非常常用的说法，表示“没有想象的那么……”。",
+     "对比例句用的是 より 加肯定的谓语：今日は昨日より寒い。より 两个方向的比较都可以用；而这个句型中的 ほど 必须接否定。",
+     "常见错误是把 ほど 和肯定的形容词连用，想表达“比……更……”：昨日ほど寒い 并不是“比昨天冷”的意思。表达这个意思要用 より。"
+    ],
+    "examples": [
+     {
+      "id": "n3-hodo-nai-1",
+      "text": "今年の夏は去年ほど暑くない。",
+      "reading": "ことしのなつはきょねんほどあつくない。",
+      "translation": "今年夏天没有去年那么热。",
+      "focus": "ほど",
+      "distractors": [
+       "まで",
+       "しか",
+       "ばかり"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-hodo-nai-2",
+      "text": "試験は思ったほど難しくなかった。",
+      "reading": "しけんはおもったほどむずかしくなかった。",
+      "translation": "考试没有我想的那么难。",
+      "focus": "思った",
+      "distractors": [
+       "思って",
+       "思い",
+       "思おう"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-hodo-nai-3",
+      "text": "兄は父ほど背が高くない。",
+      "reading": "あにはちちほどせがたかくない。",
+      "translation": "我哥哥没有我爸爸那么高。",
+      "focus": "父ほど",
+      "distractors": [
+       "父しか",
+       "父ずつ",
+       "父まで"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "n3-hodo-nai-4",
+      "text": "このラーメンは、店の人が言うほど辛くない。",
+      "reading": "このラーメンは、みせのひとがいうほどからくない。",
+      "translation": "这碗拉面没有店员说的那么辣。",
+      "focus": "ほど",
+      "distractors": [
+       "まで",
+       "しか",
+       "ずつ"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "n3-hodo-nai-5",
+      "text": "最近は前ほどテレビを見ない。",
+      "reading": "さいきんはまえほどテレビをみない。",
+      "translation": "最近我不像以前那样常看电视了。",
+      "focus": "見ない",
+      "distractors": [
+       "見る",
+       "見た",
+       "見て"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "n3-hodo-nai-6",
+      "text": "今日は昨日より寒い。",
+      "reading": "きょうはきのうよりさむい。",
+      "translation": "今天比昨天冷。",
+      "focus": "より",
+      "distractors": [
+       "ほど",
+       "まで",
+       "しか"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "ほど"
+    ]
+   }
+  },
+  {
+   "row": 54,
+   "label": "っぽい and らしい (-ish, typical of)",
+   "lesson": {
+    "id": "n3-ppoi-rashii",
+    "level": "n3",
+    "title": "っぽい / らしい：有点像……、有……的样子",
+    "summary": "っぽい 表示“带有……的感觉”或“容易……”（白っぽい，忘れっぽい，子どもっぽい）；N + らしい 表示具有N应有的典型特征（春らしい，君らしい）。",
+    "pattern": [
+     "N / V-ます形词干 / A词干 + っぽい",
+     "N らしい / らしくない"
+    ],
+    "body": [
+     "っぽい 可以接在名词后面（子どもっぽい，白っぽい），也可以接在少数动词的ます形词干后面（忘れっぽい，怒りっぽい），并按い形容词变化（忘れっぽくなった）。它比较随意，常带有负面色彩：看起来或感觉像是不该像的东西，或者某人容易做某事。N + らしい 表示某物具有人们对N所期待的特征，通常是夸奖：春らしい暖かい日；らしくない 则表示不像平时的样子：君らしくない。",
+     "对比例句用的是接在形容词词干后面、表示样态的 そうだ：このケーキはおいしそうだ。そうだ 是根据眼前的样子作出的推测；っぽい 和 らしい 描述的是一种特征或倾向。",
+     "常见错误是把 子どもっぽい（孩子气，批评大人）和 子どもらしい（有孩子样，夸奖孩子）弄混。"
+    ],
+    "examples": [
+     {
+      "id": "n3-ppoi-rashii-1",
+      "text": "最近、忘れっぽくなった。",
+      "reading": "さいきん、わすれっぽくなった。",
+      "translation": "我最近变得爱忘事了。",
+      "focus": "っぽく",
+      "distractors": [
+       "らしく",
+       "みたいに",
+       "っぽい"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-ppoi-rashii-2",
+      "text": "彼は三十歳なのに、考え方が子どもっぽい。",
+      "reading": "かれはさんじゅっさいなのに、かんがえかたがこどもっぽい。",
+      "translation": "他都三十岁了，想法却很孩子气。",
+      "focus": "っぽい",
+      "distractors": [
+       "っぽく",
+       "そう",
+       "やすい"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-ppoi-rashii-3",
+      "text": "白っぽいシャツを着ている人が山口さんです。",
+      "reading": "しろっぽいシャツをきているひとがやまぐちさんです。",
+      "translation": "穿着偏白色衬衫的那个人就是山口先生。",
+      "focus": "っぽい",
+      "distractors": [
+       "らしい",
+       "そうな",
+       "やすい"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-ppoi-rashii-4",
+      "text": "今日は春らしい暖かい日だ。",
+      "reading": "きょうははるらしいあたたかいひだ。",
+      "translation": "今天是个暖洋洋、很有春天气息的日子。",
+      "focus": "らしい",
+      "distractors": [
+       "そうな",
+       "やすい",
+       "ような"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-ppoi-rashii-5",
+      "text": "文句を言うなんて、君らしくないね。",
+      "reading": "もんくをいうなんて、きみらしくないね。",
+      "translation": "居然抱怨，这可不像你啊。",
+      "focus": "らしく",
+      "distractors": [
+       "そうで",
+       "やすく",
+       "ように"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-ppoi-rashii-6",
+      "text": "このケーキはおいしそうだ。",
+      "reading": "このケーキはおいしそうだ。",
+      "translation": "这个蛋糕看起来很好吃。",
+      "focus": "そう",
+      "distractors": [
+       "っぽい",
+       "らしい",
+       "やすい"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "っぽい",
+     "らしい"
+    ]
+   }
+  },
+  {
+   "row": 55,
+   "label": "気がする and 感じがする (feel that)",
+   "lesson": {
+    "id": "n3-ki-ga-suru",
+    "level": "n3",
+    "title": "気がする / 感じがする：觉得、感觉",
+    "summary": "简体 + 気がする 表示“我有一种……的感觉”；感じがする 表示某物给人某种印象。",
+    "pattern": [
+     "简体 + 気がする / 気がしない",
+     "简体 / N の / な-A な + 感じがする"
+    ],
+    "body": [
+     "気がする 接在简体句后面：見られている気がする，聞いたことがある気がする。它表示没有明确依据的模糊感觉，比 と思う 更委婉。否定形式 気がしない 表示“感觉不像……”：初めて会った気がしない。感じがする 描述一个东西、地方或人给人的印象：明るい感じがする，高級な感じがする。在 感じ 前面，な形容词保留 な，名词加 の。",
+     "对比例句用的是 気になる（放在心上、担心）：テストの結果が気になる。気がする 用 が 和 する；気になる 用 に 和 なる，表示某事让你挂心。",
+     "常见错误是用 気にする 代替 気がする：見られている気にする 是错的。"
+    ],
+    "examples": [
+     {
+      "id": "n3-ki-ga-suru-1",
+      "text": "誰かに見られている気がする。",
+      "reading": "だれかにみられているきがする。",
+      "translation": "我总觉得有人在看我。",
+      "focus": "気が",
+      "distractors": [
+       "気に",
+       "気を",
+       "気で"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-ki-ga-suru-2",
+      "text": "この曲、どこかで聞いたことがある気がする。",
+      "reading": "このきょく、どこかできいたことがあるきがする。",
+      "translation": "这首歌，我觉得好像在哪儿听过。",
+      "focus": "ある",
+      "distractors": [
+       "あって",
+       "あり",
+       "あろう"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-ki-ga-suru-3",
+      "text": "彼とは初めて会った気がしない。",
+      "reading": "かれとははじめてあったきがしない。",
+      "translation": "我感觉不像是第一次和他见面。",
+      "focus": "しない",
+      "distractors": [
+       "しなく",
+       "させない",
+       "されない"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-ki-ga-suru-4",
+      "text": "この部屋は明るい感じがする。",
+      "reading": "このへやはあかるいかんじがする。",
+      "translation": "这个房间给人感觉很明亮。",
+      "focus": "感じ",
+      "distractors": [
+       "感じる",
+       "感じて",
+       "感じた"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-ki-ga-suru-5",
+      "text": "あの店は高級な感じがして、入りにくい。",
+      "reading": "あのみせはこうきゅうなかんじがして、はいりにくい。",
+      "translation": "那家店感觉很高档，不好意思进去。",
+      "focus": "な",
+      "distractors": [
+       "だ",
+       "で",
+       "に"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-ki-ga-suru-6",
+      "text": "テストの結果が気になる。",
+      "reading": "テストのけっかがきになる。",
+      "translation": "我很在意考试的结果。",
+      "focus": "気に",
+      "distractors": [
+       "気が",
+       "気を",
+       "気で"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 56,
+   "label": "まるで〜ようだ (as if, just like)",
+   "lesson": {
+    "id": "n3-marude-you-da",
+    "level": "n3",
+    "title": "まるで〜ようだ：简直像……一样",
+    "summary": "まるで + 简体 + ようだ / みたいだ 把某物比作它实际上并不是的东西：冷得像冰，像做梦一样。",
+    "pattern": [
+     "まるで N の ようだ / N みたいだ",
+     "まるで 简体 + ようだ",
+     "ような N / ように V"
+    ],
+    "body": [
+     "ようだ 接在名词加 の 后面（氷のようだ）或简体动词后面（知らないようだ）；みたいだ 是随意的说法，直接接在名词后面（夏みたいだ）。放在名词前用 ような / みたいな（知らないような顔），放在动词或形容词前用 ように / みたいに（氷のように冷たかった）。句首加上 まるで，就能清楚地表明这是比喻而不是推测：它像X，但其实并不是X。",
+     "对比例句用的是接在动词词干后面的 そうだ：今にも雨が降りそうだ。そうだ 是根据外表对即将发生的事所作的推测；まるで〜ようだ 是一种形象的比喻。",
+     "常见错误是漏掉 ようだ 前面的 の：氷ように 是错的，要说 氷のように，或者 氷みたいに。"
+    ],
+    "examples": [
+     {
+      "id": "n3-marude-you-da-1",
+      "text": "彼女の手は、まるで氷のように冷たかった。",
+      "reading": "かのじょのては、まるでこおりのようにつめたかった。",
+      "translation": "她的手冷得像冰一样。",
+      "focus": "のように",
+      "distractors": [
+       "なように",
+       "そうに",
+       "らしく"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-marude-you-da-2",
+      "text": "今日はまるで夏みたいだ。",
+      "reading": "きょうはまるでなつみたいだ。",
+      "translation": "今天简直跟夏天一样。",
+      "focus": "みたい",
+      "distractors": [
+       "そう",
+       "よう",
+       "ほど"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-marude-you-da-3",
+      "text": "彼は、まるで何も知らないような顔をしていた。",
+      "reading": "かれは、まるでなにもしらないようなかおをしていた。",
+      "translation": "他一副好像什么都不知道的样子。",
+      "focus": "ような",
+      "distractors": [
+       "ように",
+       "ようだ",
+       "そうな"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-marude-you-da-4",
+      "text": "夢を見ているみたいで、信じられない。",
+      "reading": "ゆめをみているみたいで、しんじられない。",
+      "translation": "就像在做梦一样，简直不敢相信。",
+      "focus": "みたいで",
+      "distractors": [
+       "みたいな",
+       "らしいで",
+       "みたいの"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-marude-you-da-5",
+      "text": "まるで子どものように、はしゃいでいた。",
+      "reading": "まるでこどものように、はしゃいでいた。",
+      "translation": "他简直像个孩子似的，玩得很欢。",
+      "focus": "まるで",
+      "distractors": [
+       "決して",
+       "全然",
+       "少しも"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-marude-you-da-6",
+      "text": "今にも雨が降りそうだ。",
+      "reading": "いまにもあめがふりそうだ。",
+      "translation": "眼看就要下雨了。",
+      "focus": "そう",
+      "distractors": [
+       "よう",
+       "みたい",
+       "らしい"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "まるで"
+    ]
+   }
+  },
+  {
+   "row": 57,
+   "label": "ことか (how …!)",
+   "lesson": {
+    "id": "n3-koto-ka",
+    "level": "n3",
+    "title": "ことか：多么……啊！",
+    "summary": "疑问词 + 简体 + ことか 是一种表达强烈感情的感叹：我是多么高兴啊，我打了多少次电话啊。",
+    "pattern": [
+     "どんなに / なんと / どれだけ + 简体 + ことか",
+     "何度 V-た ことか"
+    ],
+    "body": [
+     "ことか 接在简体的动词或い形容词后面（長いことか，うれしかったことか）；な形容词要加 な 或 である。它几乎总是和 どんなに、なんと、どれだけ、どれほど、何度 等表示程度的词搭配使用。它并不是真正的疑问，而是表示感情强烈到无法用语言表达，相当于汉语的“多么……啊”。语气略偏书面或带有戏剧性。",
+     "对比例句用的是 ことがある（有时会……）：たまに朝ご飯を食べないことがある。两者都用了名词 こと，但 ことがある 只是陈述某事偶尔发生，不带感情。",
+     "常见错误是省略表示程度的词。只说 うれしかったことか 听起来不完整，要说 どんなにうれしかったことか。"
+    ],
+    "examples": [
+     {
+      "id": "n3-koto-ka-1",
+      "text": "合格の知らせを聞いて、どんなにうれしかったことか。",
+      "reading": "ごうかくのしらせをきいて、どんなにうれしかったことか。",
+      "translation": "听到考试合格的消息，我是多么高兴啊！",
+      "focus": "ことか",
+      "distractors": [
+       "ことが",
+       "わけか",
+       "ことに"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-koto-ka-2",
+      "text": "一人で過ごす夜は、なんと長いことか。",
+      "reading": "ひとりですごすよるは、なんとながいことか。",
+      "translation": "一个人度过的夜晚是多么漫长啊！",
+      "focus": "長い",
+      "distractors": [
+       "長く",
+       "長さ",
+       "長くて"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-koto-ka-3",
+      "text": "何度電話したことか。",
+      "reading": "なんどでんわしたことか。",
+      "translation": "我都不知道打了多少次电话！",
+      "focus": "何度",
+      "distractors": [
+       "一度",
+       "少し",
+       "全然"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-koto-ka-4",
+      "text": "家族の笑顔に、どれだけ助けられたことか。",
+      "reading": "かぞくのえがおに、どれだけたすけられたことか。",
+      "translation": "家人的笑容给了我多大的帮助啊！",
+      "focus": "どれだけ",
+      "distractors": [
+       "少しも",
+       "決して",
+       "まったく"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "n3-koto-ka-5",
+      "text": "たまに朝ご飯を食べないことがある。",
+      "reading": "たまにあさごはんをたべないことがある。",
+      "translation": "我有时会不吃早饭。",
+      "focus": "ことが",
+      "distractors": [
+       "ことか",
+       "ものか",
+       "わけか"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 57,
+   "label": "ものか (no way!)",
+   "lesson": {
+    "id": "n3-mono-ka",
+    "level": "n3",
+    "title": "ものか：才不……呢、怎么可能……",
+    "summary": "V-辞书形 / 简体 + ものか（随意的说法是 もんか，礼貌的说法是 ものですか）是一种强烈的否定：我绝不……，才不会呢！",
+    "pattern": [
+     "V-辞书形 ものか / もんか",
+     "简体 + ものですか（礼貌）",
+     "誰が 〜 ものか"
+    ],
+    "body": [
+     "ものか 接在动词或い形容词的简体后面（行くものか，信じるものか）；名词或な形容词要加 な（平気なものか）。它看起来像疑问句，实际上表示强烈的否定，类似汉语的反问“怎么可能……”：二度と行くものか 的意思是“我再也不去了”。もんか 更随意；ものですか（常说成 もんですか）是礼貌的说法，但仍带有感情。和 誰が 一起用时，表示“谁会……呢”：誰がそんなことをするものですか。接在形容词的否定说法后面时，要加 ある：寂しくなんかあるものか。",
+     "对比例句用的是放在随意句子末尾的 もの，用来找借口或说明理由，常和 だって 一起用：だって、知らなかったんだもの。不加 か 时，もの 是在解释；加了 か，就是否定。",
+     "常见错误是在 ものか 前面用意志形或て形：信じようものか 是错的，要说 信じるものか。"
+    ],
+    "examples": [
+     {
+      "id": "n3-mono-ka-1",
+      "text": "あんな店、二度と行くものか。",
+      "reading": "あんなみせ、にどといくものか。",
+      "translation": "那种店，我再也不去了！",
+      "focus": "ものか",
+      "distractors": [
+       "ことか",
+       "わけか",
+       "ものが"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-mono-ka-2",
+      "text": "あんなやつに、負けるもんか。",
+      "reading": "あんなやつに、まけるもんか。",
+      "translation": "我怎么可能输给那种家伙！",
+      "focus": "もんか",
+      "distractors": [
+       "もんが",
+       "ことか",
+       "もんに"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-mono-ka-3",
+      "text": "彼の言うことなんか、信じるものか。",
+      "reading": "かれのいうことなんか、しんじるものか。",
+      "translation": "他说的话，我才不信呢！",
+      "focus": "信じる",
+      "distractors": [
+       "信じて",
+       "信じ",
+       "信じよう"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-mono-ka-4",
+      "text": "寂しくなんかあるものか。",
+      "reading": "さびしくなんかあるものか。",
+      "translation": "寂寞？才不寂寞呢！",
+      "focus": "ある",
+      "distractors": [
+       "いる",
+       "です",
+       "だ"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-mono-ka-5",
+      "text": "誰がそんなことをするものですか。",
+      "reading": "だれがそんなことをするものですか。",
+      "translation": "谁会做那种事啊？",
+      "focus": "ものですか",
+      "distractors": [
+       "ことですか",
+       "ものがですか",
+       "ものにですか"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n3-mono-ka-6",
+      "text": "だって、知らなかったんだもの。",
+      "reading": "だって、しらなかったんだもの。",
+      "translation": "可是，我不知道嘛！",
+      "focus": "もの",
+      "distractors": [
+       "こと",
+       "わけ",
+       "はず"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "ものか"
+    ]
+   }
+  }
+ ]
+}

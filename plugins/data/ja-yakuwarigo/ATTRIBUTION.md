@@ -29,4 +29,4 @@ the dictionary entry and the meaning a card shows); each server looks them up in
 so a word's meanings follow that dictionary's licence. The grammar lessons it names (`n3-ppoi-rashii`,
 `n3-ni-taishite`, `n5-teiru`, `n4-o-ninaru-o-suru`, `n3-kenjougo`, `n3-mono-ka`, `n3-ni-yotte`, `n4-you-mitai`) are
 those of the bundled `ja-grammar` pack. The source the file is generated from lives outside the repository
-(`gen.py` and its units); edit the generator, not the JSON, when it is at hand. `grammarLanguages` names `ja-grammar-de` and `ja-grammar-hr`, the same lessons explained in German and in Croatian, which a German or Croatian interface shows when it is installed. This entry was added to the JSON by hand; add it to the generator too.
+(`gen.py` and its units); edit the generator, not the JSON, when it is at hand. `grammarLanguages` names `ja-grammar-de`, `ja-grammar-hr` and `ja-grammar-zh`, the same lessons explained in German, in Croatian and in Chinese, which a German, Croatian or Chinese interface shows when it is installed. This entry was added to the JSON by hand; add it to the generator too.

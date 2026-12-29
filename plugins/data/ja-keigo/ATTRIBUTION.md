@@ -23,4 +23,4 @@ business email, refusing politely, serving customers and common mistakes. Format
 looks them up in its installed dictionary (JMdict), so a word's meanings follow that dictionary's licence. The
 grammar lessons it names (`n4-o-ninaru-o-suru`, `n3-sonkeigo`, `n3-kenjougo`, `n3-sasete-kudasai`, `n2-kaneru`) are
 those of the bundled `ja-grammar` pack. The source the file is generated from lives outside the repository
-(`gen.py` and its units); edit the generator, not the JSON, when it is at hand. `grammarLanguages` names `ja-grammar-de` and `ja-grammar-hr`, the same lessons explained in German and in Croatian, which a German or Croatian interface shows when it is installed. This entry was added to the JSON by hand; add it to the generator too.
+(`gen.py` and its units); edit the generator, not the JSON, when it is at hand. `grammarLanguages` names `ja-grammar-de`, `ja-grammar-hr` and `ja-grammar-zh`, the same lessons explained in German, in Croatian and in Chinese, which a German, Croatian or Chinese interface shows when it is installed. This entry was added to the JSON by hand; add it to the generator too.

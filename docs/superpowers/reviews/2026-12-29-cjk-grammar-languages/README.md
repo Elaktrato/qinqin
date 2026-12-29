@@ -17,3 +17,4 @@ errors count as fixes; wording is a suggestion. No person has reviewed these pac
 | ko-grammar-ja | 4 | 18, 8, 10, 0 | [ko-ja](ko-ja/) |
 | ko-grammar-zh | 4 | 47, 29, 1, 0 | [ko-zh](ko-zh/) |
 | zh-grammar-ja | 4 | 44, 29, 1, 0 | [zh-ja](zh-ja/) |
+| ja-grammar-zh | 5 | 53, 50, 7, 3, 0 | [ja-zh](ja-zh/) |
