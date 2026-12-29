@@ -5,6 +5,18 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## Kansai-ben: dialect tags, course and decks (contract 329)
+
+- **`senses/`** (`README.md`, "Dialect tags"): the JMdict import tags each sense with its `<dial>` entities as
+  `dial:<code>` (`dial:ksb` Kansai, `dial:kyb` Kyoto, `dial:osb` Osaka…), after the misc, reading and antonym tags; a
+  client shows each as a dialect label in the interface language ("Kansai dialect") on the word page and in the
+  lookup popup, never as a raw chip. A database imported before has none until JMdict is imported again.
+- **A bundled `ja-kansai` course** (`kind: "special"`, #1041): ten units on Kansai-ben, its words named by JMdict
+  entry key with course meanings. The course format is unchanged.
+- **A bundled deck pack, `ja-decks`**: two theme decks (Kansai-ben everyday words, Kyoto speech) in the `decks-json`
+  format of `deck-packs/`, each word a JMdict entry key (`j:<ent_seq>`) whose first sense JMdict tags as Kansai,
+  Osaka or Kyoto dialect. No change to the routes or the format.
+
 ## French theme decks, course and topic labels (contract 328)
 
 - **A bundled deck pack, `fr-decks`**: eight theme decks of the French of France in the `decks-json` format of

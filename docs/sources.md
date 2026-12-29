@@ -502,7 +502,7 @@ unverified facts marked unverified) must stay the same in both places.
   Kansai clips and left for later (its files are on a host this project's tooling does not reach). **Reviewed by
   agents acting as native-speaker teachers, not yet by a person**.
 - **Japanese theme decks** (`ja-decks`, type `decks`; bundled): two ready-made decks (Kansai-ben everyday words, 109
-  entries; Kyoto speech, 15) of JMdict entries by key (`j:<ent_seq>`), each an entry whose first meaning JMdict tags
+  entries; Kyoto speech, 14) of JMdict entries by key (`j:<ent_seq>`), each an entry whose first meaning JMdict tags
   with the dialect code `ksb`, `osb` or `kyb` (#1041). The choice, order, titles and notes (English and German) are
   **written for qinqin and released under CC BY-SA 4.0** (`plugins/data/ja-decks` with `LICENSE`, `ATTRIBUTION.md`
   and `REVIEW.md`); the words, readings and meanings a learner sees come from the installed JMdict (EDRDG, CC BY-SA
