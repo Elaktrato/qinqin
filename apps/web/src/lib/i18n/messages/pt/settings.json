@@ -651,6 +651,7 @@
 	"settings.placement.know": "Conheço",
 	"settings.placement.noneKnown": "Está no início: nenhum nível concluído.",
 	"settings.placement.nothing": "Nada",
+	"settings.placement.nothingMarked": "Nada fica marcado como conhecido: começa desde o início.",
 	"settings.placement.progress": "Pergunta {n}",
 	"settings.placement.promptChar": "Conhece este carácter?",
 	"settings.placement.promptWord": "Conhece esta palavra?",

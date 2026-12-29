@@ -651,6 +651,7 @@
 	"settings.placement.know": "Je connais",
 	"settings.placement.noneKnown": "Vous êtes au début : aucun niveau validé.",
 	"settings.placement.nothing": "Rien",
+	"settings.placement.nothingMarked": "Rien n’est marqué comme connu : vous commencez depuis le début.",
 	"settings.placement.progress": "Question {n}",
 	"settings.placement.promptChar": "Connaissez-vous ce caractère ?",
 	"settings.placement.promptWord": "Connaissez-vous ce mot ?",

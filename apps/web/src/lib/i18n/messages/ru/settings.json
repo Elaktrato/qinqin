@@ -651,6 +651,7 @@
 	"settings.placement.know": "Знаю",
 	"settings.placement.noneKnown": "Вы в самом начале: ни один уровень не пройден.",
 	"settings.placement.nothing": "Ничего",
+	"settings.placement.nothingMarked": "Ничего не отмечено как известное: вы начинаете с самого начала.",
 	"settings.placement.progress": "Вопрос {n}",
 	"settings.placement.promptChar": "Вы знаете этот иероглиф?",
 	"settings.placement.promptWord": "Вы знаете это слово?",
