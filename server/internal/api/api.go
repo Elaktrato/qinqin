@@ -68,7 +68,8 @@ type server struct {
 	sweepCtx   context.Context
 	sweepEvery time.Duration
 	// inactivityEvery: the inactive account policy's run (#341, WithInactivity).
-	inactivityEvery time.Duration
+	inactivityEvery    time.Duration
+	healthRefreshEvery time.Duration // the slow health checks' background refresh (0: none)
 	// warmCourses: fill every course once in the background at start (WithCourseWarmUp).
 	warmCourses bool
 
@@ -198,6 +199,14 @@ func WithInactivity(every time.Duration) Option {
 // WithCourseWarmUp fills every installed course once in the background when the server starts (with
 // WithStageSweeper's context), so the first Home after a start shows its course at once.
 func WithCourseWarmUp() Option { return func(s *server) { s.warmCourses = true } }
+
+// WithHealthRefresh refreshes the kept findings of the slow health checks
+// (handlers_admin_health.go) in the background, looking every `every` (with
+// WithStageSweeper's context), so the Health page seldom waits for them;
+// 0 never refreshes them.
+func WithHealthRefresh(every time.Duration) Option {
+	return func(s *server) { s.healthRefreshEvery = every }
+}
 
 // goBackground runs fn in its own goroutine, in the background group when
 // there is one; a closed group (shutdown) refuses it (false).
@@ -335,6 +344,9 @@ func newServer(sqlDB *sql.DB, dataDir string, srcs []sources.Source, opts ...Opt
 	}
 	if s.sweepCtx != nil && s.warmCourses {
 		s.goBackground(func() { s.studyArea.courses.Warm(s.bg, sqlDB) })
+	}
+	if s.sweepCtx != nil && s.healthRefreshEvery > 0 {
+		s.goBackground(s.adminArea.runHealthRefresh)
 	}
 	if s.sweepCtx != nil && s.inactivityEvery > 0 {
 		// Maintenance mode (#340) pauses it, like the reminders and the

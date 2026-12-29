@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { t } from '#lib/i18n/index.ts';
+	import { formatNumber } from '#lib/i18n/format.ts';
 	import { getSchemes } from '#lib/api/schemes.ts';
 	import { errorText } from '#lib/api/apiErrors.ts';
 	import { flashcardsHref } from '../route';
@@ -75,7 +76,7 @@
 		if (loaded === undefined) return { sub: t('common.loading'), tone: 'muted' };
 		const owned = loaded.filter((entry) => ownedEntryIds.has(entry.id)).length;
 		return {
-			sub: `${countOf(deck, loaded)} · ${t('flashcards.system.inYourDecks', { count: owned })}`,
+			sub: `${countOf(deck, loaded)} · ${t('flashcards.system.inYourDecks', { count: formatNumber(owned) })}`,
 			value: loaded.length === 0 ? undefined : formatPercent(owned / loaded.length, { maximumFractionDigits: 0 }),
 			tone: loaded.length > 0 && owned === loaded.length ? 'good' : 'muted'
 		};

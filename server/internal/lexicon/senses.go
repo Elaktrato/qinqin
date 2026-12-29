@@ -33,6 +33,11 @@ const TagReading = "reading:"
 // the word map). A client shows it nowhere as a chip.
 const TagAntonym = "ant:"
 
+// TagDialect prefixes a sense tag naming the dialect a sense belongs to (a
+// JMdict <dial> entity name, #1041): "dial:ksb" for Kansai-ben. A client
+// shows it as a dialect label ("Kansai"), not as a raw chip.
+const TagDialect = "dial:"
+
 // TagShort marks a short sense (#373): one line of short meanings, most
 // important first, from a glosses-json dictionary. It keeps its place in the
 // dictionary order (#503) and is the one gloss of a list (DisplayGloss); a

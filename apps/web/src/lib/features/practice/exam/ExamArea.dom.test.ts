@@ -74,7 +74,7 @@ beforeEach(() => {
 	vi.setSystemTime(NOW);
 	ctx = testContext();
 	recorded = [];
-	vi.mocked(loadStudyHistory).mockResolvedValue({ examEvents: [] } as never);
+	vi.mocked(loadStudyHistory).mockResolvedValue({ examEvents: [], reviews: [], decks: [], cards: [] } as never);
 	vi.mocked(getStudyData).mockResolvedValue({ decks: [], cards: [], known: [] } as never);
 	vi.mocked(resolveExamWords).mockImplementation(async (_l, words) => words.map(() => null));
 	vi.mocked(listExamPacks).mockResolvedValue([]);
@@ -175,7 +175,10 @@ describe('the practice exam area', () => {
 		const button = await screen.findByRole('button', { name: 'Hand in' });
 		await waitFor(() => expect(vi.mocked(loadStudyHistory)).toHaveBeenCalledTimes(1));
 		vi.mocked(loadStudyHistory).mockImplementationOnce(
-			() => new Promise((done) => (release = () => done({ examEvents: [] } as never)))
+			() =>
+				new Promise(
+					(done) => (release = () => done({ examEvents: [], reviews: [], decks: [], cards: [] } as never))
+				)
 		);
 		await fireEvent.click(button);
 		await waitFor(() => expect(recorded).toHaveLength(1));
@@ -322,7 +325,10 @@ describe('the practice exam area', () => {
 						type: 'exam',
 						payload: { ...rest, seconds: 60, items, answers: { 'n1-context-0001': 2 }, ...extra }
 					}
-				]
+				],
+				reviews: [],
+				decks: [],
+				cards: []
 			} as never);
 		};
 		const open = async () => {
@@ -361,7 +367,10 @@ describe('the practice exam area', () => {
 						type: 'exam',
 						payload: { ...rest, seconds: 60, items, answers: {} }
 					}
-				]
+				],
+				reviews: [],
+				decks: [],
+				cards: []
 			} as never);
 			vi.mocked(resolveExamWords).mockResolvedValue([
 				{ id: 11, written: '漢字', reading: 'かんじ', gloss: 'kanji' },

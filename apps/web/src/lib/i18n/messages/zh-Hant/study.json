@@ -670,6 +670,7 @@
 	"study.store.unreadableRow": "此項目由更新版本的 qinqin 儲存，無法在這裡更改。請更新應用程式後再更改。",
 	"study.store.updateFailed": "無法更新詞語。",
 	"study.store.writeFailed": "無法寫入卡片。",
+	"study.store.writeOffline": "無法儲存卡片：這需要連線到你的伺服器。請在連上網路後再試一次。",
 	"study.summary.cardsIn": "{count, plural, other {張卡片，來自}}",
 	"study.summary.companions": "新卡片中最多 {count} 張是首次學習時產生的連詞成句、手寫或聲調卡片；屆時沒有例句、筆順資料或拼音的詞語會被跳過。",
 	"study.summary.decksDot": "{count, plural, other {個牌組 ·}}",

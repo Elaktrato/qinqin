@@ -1,5 +1,5 @@
 // The labels of a grade button's next interval (#101): `<1m`, `6m`, `3h`,
-// `1d`, `2 mths`, `1.4y` in English, the locale's own unit letters elsewhere,
+// `1d`, `1.6 mths`, `1.4y` in English, the locale's own unit letters elsewhere,
 // and the long form for screen readers ("in 6 minutes"). The buckets are a
 // contract (docs/contracts/scheduler/README.md, "Interval text"; fixture
 // interval-text.json); the text is the format locale's.
@@ -25,7 +25,9 @@ export function intervalParts(ms: number): IntervalParts {
 	if (ms < DAY) return { unit: 'hour', value: Math.round(ms / HOUR) };
 	const days = ms / DAY;
 	if (days < 30) return { unit: 'day', value: Math.round(days) };
-	if (days < 365) return { unit: 'month', value: Math.max(1, Math.round(days / 30)) };
+	// One decimal, like years: months are where an intermediate learner's Hard, Good and Easy fall, and whole months
+	// gave them one label (learner test 2026-12-29: Hard 2 mths, Good 2 mths for 48 and 59 days).
+	if (days < 365) return { unit: 'month', value: Math.max(1, Math.round((days / 30) * 10) / 10) };
 	return { unit: 'year', value: Math.round((days / 365) * 10) / 10 };
 }
 

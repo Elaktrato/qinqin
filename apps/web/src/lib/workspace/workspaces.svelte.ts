@@ -68,6 +68,8 @@ export class Workspaces {
 	#loadSeq = 0;
 	// Counts order changes: a read that started before one never overwrites it.
 	#orderSeq = 0;
+	// Asked before a switch to another workspace (onSwitch): true when the page reloads into it instead.
+	#beforeSwitch: ((target: Workspace) => boolean) | null = null;
 
 	constructor(deps: WorkspacesDeps) {
 		this.#deps = deps;
@@ -257,11 +259,29 @@ export class Workspaces {
 		}
 	}
 
-	/** select switches the current workspace and persists the choice. */
+	/**
+	 * select switches the current workspace and persists the choice. When the switch hook says the page reloads for
+	 * it (the workspace's interface language has another catalogue), only the choice is persisted: the page keeps
+	 * showing the workspace it leaves until the reload replaces it, rather than drawing the new workspace in the old
+	 * language for a moment first.
+	 */
 	select(id: number): void {
 		const current = this.#state.list.find((workspace) => workspace.id === id) ?? null;
 		if (current) this.#persistSelection(current.id);
+		if (current !== null && current.id !== this.#state.current?.id && this.#beforeSwitch?.(current) === true)
+			return;
 		this.#state = { ...this.#state, current };
+	}
+
+	/**
+	 * onSwitch installs the hook select asks before it switches to another workspace: true means the page reloads
+	 * into that workspace (the shell's interface-language follow). Returns what removes it.
+	 */
+	onSwitch(hook: (target: Workspace) => boolean): () => void {
+		this.#beforeSwitch = hook;
+		return () => {
+			if (this.#beforeSwitch === hook) this.#beforeSwitch = null;
+		};
 	}
 
 	/**

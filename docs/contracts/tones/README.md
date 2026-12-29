@@ -68,7 +68,8 @@ new pairs are introduced (`pairs`). The item is always the **citation** pair, al
 
 - **Which word practises which pair** (`words`): a word whose written form is exactly two Han characters, with at
   least one clean two-syllable pinyin reading (letters only, as the tone card's `cleanReadings`; a lone `r` folds
-  into the syllable before it; a reading the server could not convert, such as CC-CEDICT's `r5`, is not clean),
+  into the syllable before it, and the server sends CC-CEDICT's erhua `r5` joined to it: `na3 r5` is `nǎr`; a reading
+  the server could not convert is not clean),
   whose clean two-syllable readings all have the same citation tones, the first not neutral. Any other word is left
   out (polyphones whose readings differ in pattern, erhua, other lengths, mixed scripts). Readings of other lengths
   do not count against the pair.

@@ -15,5 +15,7 @@
 </svelte:head>
 
 {#if isLegalKind(kind)}
-	{#key kind}<LegalPageView {kind} />{/key}
+	<div class="page-body">
+		{#key kind}<LegalPageView {kind} />{/key}
+	</div>
 {/if}

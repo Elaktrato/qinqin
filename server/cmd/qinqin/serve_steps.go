@@ -358,6 +358,7 @@ func (in *instance) apiOptions() []api.Option {
 		api.WithOIDCPolicy(oidcPolicy(cfg.OIDCAllowPrivate, log.Printf)),
 		api.WithInactivity(inactivity.DefaultEvery),
 		api.WithCourseWarmUp(),
+		api.WithHealthRefresh(time.Hour),
 		api.WithBackgroundGroup(&in.apiJobs),
 		api.WithTrustedProxies(cfg.TrustedProxies),
 		api.WithExtensionOrigins(cfg.ExtensionOrigins),

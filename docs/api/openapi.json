@@ -1464,6 +1464,136 @@
 				],
 				"type": "object"
 			},
+			"Audiobook": {
+				"properties": {
+					"id": {
+						"type": "string"
+					},
+					"language": {
+						"type": "string"
+					},
+					"level": {
+						"type": "string"
+					},
+					"title": {
+						"type": "string"
+					},
+					"author": {
+						"type": "string"
+					},
+					"readers": {
+						"items": {
+							"type": "string"
+						},
+						"type": "array"
+					},
+					"durationMs": {
+						"type": "number"
+					},
+					"chapters": {
+						"items": {
+							"$ref": "#/components/schemas/AudiobookChapter"
+						},
+						"type": "array"
+					},
+					"librivoxUrl": {
+						"type": "string"
+					},
+					"gutenbergUrl": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"id",
+					"language",
+					"level",
+					"title",
+					"author",
+					"readers",
+					"durationMs",
+					"chapters",
+					"librivoxUrl",
+					"gutenbergUrl"
+				],
+				"type": "object"
+			},
+			"AudiobookChapter": {
+				"properties": {
+					"title": {
+						"type": "string"
+					},
+					"readers": {
+						"items": {
+							"type": "string"
+						},
+						"type": "array"
+					},
+					"durationMs": {
+						"type": "number"
+					}
+				},
+				"required": [
+					"title",
+					"readers",
+					"durationMs"
+				],
+				"type": "object"
+			},
+			"AudiobookChapterTiming": {
+				"properties": {
+					"durationMs": {
+						"type": "number"
+					},
+					"words": {
+						"items": {
+							"maxItems": 5,
+							"minItems": 5,
+							"prefixItems": [
+								{
+									"type": "number"
+								},
+								{
+									"type": "number"
+								},
+								{
+									"type": "number"
+								},
+								{
+									"type": "number"
+								},
+								{
+									"type": "number"
+								}
+							],
+							"type": "array"
+						},
+						"type": "array"
+					}
+				},
+				"required": [
+					"durationMs",
+					"words"
+				],
+				"type": "object"
+			},
+			"AudiobookTiming": {
+				"properties": {
+					"id": {
+						"type": "string"
+					},
+					"chapters": {
+						"items": {
+							"$ref": "#/components/schemas/AudiobookChapterTiming"
+						},
+						"type": "array"
+					}
+				},
+				"required": [
+					"id",
+					"chapters"
+				],
+				"type": "object"
+			},
 			"AuditEntry": {
 				"properties": {
 					"id": {
@@ -4697,6 +4827,9 @@
 					},
 					"groupName": {
 						"type": "string"
+					},
+					"defaultRank": {
+						"type": "number"
 					}
 				},
 				"required": [
@@ -22163,6 +22296,64 @@
 				"x-qinqin-owner": "admin"
 			}
 		},
+		"/api/admin/dictionaries/default-order": {
+			"put": {
+				"description": "Serves PUT /api/admin/dictionaries/default-order: {language, order} sets the default dictionary order of one study language (order: its installed server dictionaries' ids, first answers first; empty clears it). People without an order of their own see it; theirs always wins. The answer is GET /api/dictionaries'.",
+				"operationId": "put_api_admin_dictionaries_default_order",
+				"requestBody": {
+					"content": {
+						"application/json": {
+							"schema": {
+								"properties": {
+									"language": {
+										"type": "string"
+									},
+									"order": {
+										"items": {
+											"type": "number"
+										},
+										"type": "array"
+									}
+								},
+								"type": "object"
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"items": {
+										"$ref": "#/components/schemas/DictionaryBody"
+									},
+									"type": "array"
+								}
+							}
+						},
+						"description": "OK"
+					},
+					"4XX": {
+						"$ref": "#/components/responses/Error"
+					},
+					"5XX": {
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [
+					{
+						"session": []
+					}
+				],
+				"summary": "Sets the default dictionary order of one study language…",
+				"tags": [
+					"admin"
+				],
+				"x-qinqin-access": "admin",
+				"x-qinqin-owner": "admin"
+			}
+		},
 		"/api/admin/dictionaries/scoped": {
 			"get": {
 				"description": "Serves GET /api/admin/dictionaries/scoped: every group and personal dictionary on the server (#318), largest first, metadata only (owner, language, size), never their content.",
@@ -22998,12 +23189,19 @@
 		},
 		"/api/admin/health": {
 			"get": {
-				"description": "Serves GET /api/admin/health (and ?fast=1): the quick checks, run now with this request's view (docs/contracts/health/), and the repairs still running; with fast=1 all but the slow checks, which pending names (a page shows that at once and asks again without fast). Administrators only (anonymous 401, others 403), no tokens.",
+				"description": "Serves GET /api/admin/health (and ?fast=1, ?fresh=1): the quick checks, run now with this request's view (docs/contracts/health/), and the repairs still running; with fast=1 all but the slow checks, which pending names (a page shows that at once and asks again without fast). Without fast, the slow checks' findings of a run in the last slowChecksFresh are shown again unless fresh=1; slowCheckedAt says when they ran. Administrators only (anonymous 401, others 403), no tokens.",
 				"operationId": "get_api_admin_health",
 				"parameters": [
 					{
 						"in": "query",
 						"name": "fast",
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "fresh",
 						"schema": {
 							"type": "string"
 						}
@@ -23029,12 +23227,16 @@
 												"type": "string"
 											},
 											"type": "array"
+										},
+										"slowCheckedAt": {
+											"type": "string"
 										}
 									},
 									"required": [
 										"report",
 										"repairing",
-										"pending"
+										"pending",
+										"slowCheckedAt"
 									],
 									"type": "object"
 								}
@@ -32855,7 +33057,7 @@
 		},
 		"/api/dictionaries": {
 			"get": {
-				"description": "Serves GET /api/dictionaries with every installed dictionary the caller may see (#318: the server's, their own and their groups'), in install order.",
+				"description": "Serves GET /api/dictionaries with every installed dictionary the caller may see (#318: the server's, their own and their groups'): those the administrator placed in a language's default order first (defaultRank), then the rest in install order.",
 				"operationId": "get_api_dictionaries",
 				"responses": {
 					"200": {
@@ -32934,7 +33136,7 @@
 		},
 		"/api/drills/collocations/words": {
 			"post": {
-				"description": "Serves POST /api/drills/collocations/words {\"ids\":[...]}: the words of the collocation drill among 1 to 500 entries: each entry whose headword a collocation pack of its language lists, with its first 3 phrases, each with the partner and three wrong choices (partners of other words of the pack on the same side of their word, the most alike first; collocations.Choices). A phrase with fewer than four choices is left out, an entry with no phrase left too. Unknown ids are skipped.",
+				"description": "Serves POST /api/drills/collocations/words {\"ids\":[...]}: the words of the collocation drill among 1 to 500 entries: each entry whose headword a collocation pack of its language lists, with its first 3 phrases, each with the partner and three wrong choices (partners of other words of the pack on the same side of their word, the most alike first; collocations.Choices). A phrase with fewer than four choices is left out (only the entry's first 12 phrases are tried), an entry with no phrase left too. Unknown ids are skipped. A request spends a token of the caller's \"lookup\" bucket, as GET /api/lookup does: 429 rate_limited without one.",
 				"operationId": "post_api_drills_collocations_words",
 				"requestBody": {
 					"content": {
@@ -35995,7 +36197,7 @@
 		},
 		"/api/grammar": {
 			"get": {
-				"description": "Serves GET /api/grammar?language=<code>: the installed grammar packs of the language (every language when omitted) with credits, levels and lesson summaries. Public, like GET /api/schemes.",
+				"description": "Serves GET /api/grammar?language=<code>&lessons=0: the installed grammar packs of the language (every language when omitted) with credits, levels and lesson summaries; lessons=0 leaves the summaries out (the Sources page lists only the credits). Public, like GET /api/schemes.\n\nThe body is gzip-compressed when Accept-Encoding allows and carries a weak ETag with `Cache-Control: private, max-age=0, must-revalidate`, as GET /api/characters: a revalidation over unchanged packs gets a bodyless 304.",
 				"operationId": "get_api_grammar",
 				"parameters": [
 					{
@@ -36004,21 +36206,18 @@
 						"schema": {
 							"type": "string"
 						}
+					},
+					{
+						"in": "query",
+						"name": "lessons",
+						"schema": {
+							"type": "string"
+						}
 					}
 				],
 				"responses": {
 					"200": {
-						"content": {
-							"application/json": {
-								"schema": {
-									"items": {
-										"$ref": "#/components/schemas/PackInfo"
-									},
-									"type": "array"
-								}
-							}
-						},
-						"description": "OK"
+						"description": "Not JSON the generator can type: a file, bytes, a stream, a redirect or JSON written ahead of time (see the description)."
 					},
 					"4XX": {
 						"$ref": "#/components/responses/Error"
@@ -41985,6 +42184,152 @@
 					"lemma-packs"
 				],
 				"x-qinqin-access": "public",
+				"x-qinqin-owner": "server"
+			}
+		},
+		"/api/library/audiobooks": {
+			"get": {
+				"description": "Serves GET /api/library/audiobooks?language=: the audiobooks shelf (docs/contracts/audiobooks/README.md), every language or one: each LibriVox book with its level, readers, length and chapters, without text or timings. A language without books is an empty list.",
+				"operationId": "get_api_library_audiobooks",
+				"parameters": [
+					{
+						"in": "query",
+						"name": "language",
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"properties": {
+										"books": {
+											"items": {
+												"$ref": "#/components/schemas/Audiobook"
+											},
+											"type": "array"
+										}
+									},
+									"required": [
+										"books"
+									],
+									"type": "object"
+								}
+							}
+						},
+						"description": "OK"
+					},
+					"4XX": {
+						"$ref": "#/components/responses/Error"
+					},
+					"5XX": {
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [
+					{
+						"session": []
+					}
+				],
+				"summary": "The audiobooks shelf (docs/contracts/audiobooks/README.md), every language or one: each LibriVox…",
+				"tags": [
+					"library"
+				],
+				"x-qinqin-access": "user",
+				"x-qinqin-owner": "server"
+			}
+		},
+		"/api/library/audiobooks/{id}/chapters/{n}/audio": {
+			"get": {
+				"description": "Serves GET /api/library/audiobooks/{id}/chapters/{n}/audio: chapter n's LibriVox recording (MP3, range-capable), fetched from archive.org on its first request and served from the server's cache after. An unknown book or chapter is 404; archive.org failing or too slow is 502 source_unavailable.",
+				"operationId": "get_api_library_audiobooks_id_chapters_n_audio",
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "path",
+						"name": "n",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Not JSON the generator can type: a file, bytes, a stream, a redirect or JSON written ahead of time (see the description)."
+					},
+					"4XX": {
+						"$ref": "#/components/responses/Error"
+					},
+					"5XX": {
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [
+					{
+						"session": []
+					}
+				],
+				"summary": "Chapter n's LibriVox recording (MP3, range-capable), fetched from archive.org on its first request…",
+				"tags": [
+					"library"
+				],
+				"x-qinqin-access": "user",
+				"x-qinqin-owner": "server"
+			}
+		},
+		"/api/library/audiobooks/{id}/timing": {
+			"get": {
+				"description": "Serves GET /api/library/audiobooks/{id}/timing: the time of every word of a shelf book on its recordings, a list per chapter of [paragraph, start, end, startMs, endMs] (offsets in code points of the paragraph as the library stores it). An unknown book is 404.",
+				"operationId": "get_api_library_audiobooks_id_timing",
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AudiobookTiming"
+								}
+							}
+						},
+						"description": "OK"
+					},
+					"4XX": {
+						"$ref": "#/components/responses/Error"
+					},
+					"5XX": {
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [
+					{
+						"session": []
+					}
+				],
+				"summary": "The time of every word of a shelf book on its recordings, a list per chapter of…",
+				"tags": [
+					"library"
+				],
+				"x-qinqin-access": "user",
 				"x-qinqin-owner": "server"
 			}
 		},

@@ -670,6 +670,7 @@
 	"study.store.unreadableRow": "この項目は新しいバージョンのqinqinで保存されたため、ここでは変更できません。変更するにはアプリを更新してください。",
 	"study.store.updateFailed": "単語を更新できませんでした。",
 	"study.store.writeFailed": "カードを書き込めませんでした。",
+	"study.store.writeOffline": "カードを保存できませんでした。サーバーへの接続が必要です。オンラインになってからもう一度お試しください。",
 	"study.summary.cardsIn": "{count, plural, other {枚のカード（デッキ}}",
 	"study.summary.companions": "新規カードのうち最大{count}枚は、初めて学習するときに作られる並べ替え・手書き・声調のカードです。その際、例文・筆順データ・ピンインのない単語はスキップされます。",
 	"study.summary.decksDot": "{count, plural, other {個）・}}",

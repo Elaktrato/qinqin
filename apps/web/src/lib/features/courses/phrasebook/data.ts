@@ -147,6 +147,15 @@ export function textIn(t: Texts, language: string): string {
 	return t.en ?? Object.values(t)[0] ?? '';
 }
 
+/**
+ * translationIn is a phrase's translation for the interface language, or '' where it is the phrase itself (an English
+ * phrasebook read in English gives each phrase as its own English translation).
+ */
+export function translationIn(p: Phrase, language: string): string {
+	const tr = textIn(p.translation, language);
+	return tr === p.text ? '' : tr;
+}
+
 /** sayAndHear splits a situation's phrases into those the learner says and those it hears, in order. */
 export function sayAndHear(s: Situation): { say: Phrase[]; hear: Phrase[] } {
 	return { say: s.phrases.filter((p) => !p.hear), hear: s.phrases.filter((p) => p.hear) };

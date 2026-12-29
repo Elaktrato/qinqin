@@ -227,8 +227,8 @@ jobs:
     if: ${{ !cancelled() && needs.changes.outputs.app != 'false' }}
     runs-on: ubuntu-latest
     # The unsharded suite took 23 to 30 minutes by 2026-12-09 (446 tests), so its limit was 45 minutes. A shard runs a
-    # quarter of it plus the two builds. The limit only stops a hung run; it checks nothing. 45 since 2026-12-29: with
-    # many runs queued at once the shards' setup slowed down and ran them out of 30 minutes.
+    # quarter of it plus the two builds. The limit only stops a hung run; it checks nothing. Shard 2/4 reached 30
+    # minutes on 2026-12-29 (338 tests passing when the limit stopped it), so the limit is 45 again.
     timeout-minutes: 45
     permissions:
       contents: read

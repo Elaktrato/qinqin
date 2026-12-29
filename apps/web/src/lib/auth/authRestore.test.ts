@@ -49,8 +49,10 @@ describe('Auth.restore (#485)', () => {
 		expect(a.user?.username).toBe('ada');
 		expect(a.token).toBe(KEY);
 		expect(api).not.toHaveBeenCalled();
+		expect(a.restored).toBe(true);
 		await a.loadMe();
 		expect(a.user?.username).toBe('ada (fresh)');
+		expect(a.restored).toBe(false);
 	});
 
 	it('takes nothing without a copy, a session, or with a copy that is not a user', async () => {

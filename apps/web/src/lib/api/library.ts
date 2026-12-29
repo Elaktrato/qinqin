@@ -1,5 +1,7 @@
-import { ApiError, api } from './client';
+import { ApiError, api, apiBlob } from './client';
 import type {
+	Audiobook,
+	AudiobookTiming,
 	Book,
 	BookVideo,
 	Bookmark,
@@ -315,6 +317,25 @@ export async function gradedCatalogue(language?: string): Promise<GradedText[]> 
 	const query = language ? `?${new URLSearchParams({ language })}` : '';
 	const res = await api<{ texts: GradedText[] }, 'GET /api/library/graded'>(`/api/library/graded${query}`);
 	return res.texts;
+}
+
+/** audiobooks lists the audiobooks shelf of a language (every language without one). */
+export async function audiobooks(language?: string): Promise<Audiobook[]> {
+	const query = language ? `?${new URLSearchParams({ language })}` : '';
+	const res = await api<{ books: Audiobook[] }, 'GET /api/library/audiobooks'>(`/api/library/audiobooks${query}`);
+	return res.books;
+}
+
+/** audiobookTiming fetches the time of every word of a shelf book on its recordings. */
+export function audiobookTiming(id: string): Promise<AudiobookTiming> {
+	return api<AudiobookTiming, 'GET /api/library/audiobooks/{id}/timing'>(
+		`/api/library/audiobooks/${encodeURIComponent(id)}/timing`
+	);
+}
+
+/** audiobookAudio fetches a shelf book chapter's recording (an MP3; the server fetches it from archive.org first). */
+export function audiobookAudio(id: string, chapter: number): Promise<Blob> {
+	return apiBlob(`/api/library/audiobooks/${encodeURIComponent(id)}/chapters/${chapter}/audio`);
 }
 
 /** suggestedFeeds lists the feeds the reader suggests for a language, easiest first. */

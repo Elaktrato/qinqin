@@ -6,7 +6,7 @@
 
 import type { SegmentMatch } from '#lib/api/types.ts';
 import { familiarity, type KnownIndex } from '#lib/studycore/known.ts';
-import { MASTERY_THRESHOLD } from '#lib/studycore/mastery.ts';
+import { KNOWN_THRESHOLD } from '#lib/studycore/mastery.ts';
 
 /** The most code points a translation keeps (the contract's limits.translationRunes). */
 export const MAX_TRANSLATION_RUNES = 400;
@@ -69,7 +69,7 @@ export interface ReadWord {
 export function unknownWords(
 	matches: readonly SegmentMatch[],
 	index: KnownIndex,
-	threshold: number = MASTERY_THRESHOLD
+	threshold: number = KNOWN_THRESHOLD
 ): ReadWord[] {
 	const seen = new Set<number>();
 	const out: ReadWord[] = [];

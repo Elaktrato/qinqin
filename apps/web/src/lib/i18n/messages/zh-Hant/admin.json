@@ -564,6 +564,7 @@
 	"admin.health.repairStarted": "已開始。修復在背景執行，請稍後再檢查。",
 	"admin.health.run": "重新檢查",
 	"admin.health.slowFailed": "{count, plural, other {有 # 項較慢的檢查未能執行。請再檢查一次。}}",
+	"admin.health.slowKept": "較慢的資料庫檢查執行於{when}。點「重新檢查」立即再執行。",
 	"admin.health.slowPending": "{count, plural, other {還有 # 項較慢的檢查正在執行…}}",
 	"admin.health.summary": "{passed}，{warnings}，{problems}",
 	"admin.health.title": "健康檢查",

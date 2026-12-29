@@ -106,10 +106,28 @@
       "note": "60 days"
     },
     {
+      "ms": 3888000000,
+      "unit": "month",
+      "value": 1.5,
+      "note": "45 days: one decimal"
+    },
+    {
+      "ms": 4147200000,
+      "unit": "month",
+      "value": 1.6,
+      "note": "48 days: 1.6 (whole months read 2, like 59 days)"
+    },
+    {
+      "ms": 5097600000,
+      "unit": "month",
+      "value": 2,
+      "note": "59 days: 1.966... rounds to 2.0"
+    },
+    {
       "ms": 31535999999,
       "unit": "month",
-      "value": 12,
-      "note": "just under 365 days: 364.99.../30 rounds to 12"
+      "value": 12.2,
+      "note": "just under 365 days: 364.99.../30 = 12.166... rounds to 12.2"
     },
     {
       "ms": 31536000000,

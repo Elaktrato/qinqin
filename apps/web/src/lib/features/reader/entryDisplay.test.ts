@@ -377,6 +377,10 @@ describe('senseChips', () => {
 		expect(senseChips(sense({ pos: ['adj-i'], tags: ['ant:寒い', 'col'] }))).toEqual(['adj-i', 'col']);
 	});
 
+	it('shows a dialect tag as its label (#1041)', () => {
+		expect(senseChips(sense({ pos: ['conj'], tags: ['dial:ksb'] }))).toEqual(['conj', 'Kansai dialect']);
+	});
+
 	it('leaves out the tags a mark chip says (#345)', () => {
 		expect(
 			senseChips(sense({ pos: ['n'], tags: ['sl', 'uk', 'derog', 'vulg', 'net-sl', 'm-sl', 'arch'] }))

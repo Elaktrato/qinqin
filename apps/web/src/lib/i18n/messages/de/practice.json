@@ -38,7 +38,7 @@
 	"practice.classifiers.gap": "Lücke",
 	"practice.classifiers.title": "Zählwörter",
 	"practice.collocations.choicesLabel": "Wähle das Wort für die Lücke",
-	"practice.collocations.description": "Typische Wendungen deiner Lernwörter, ein Wort fehlt.",
+	"practice.collocations.description": "Typische Wendungen deiner Lernwörter, ein Wort fehlt: {example}?",
 	"practice.collocations.gap": "Lücke",
 	"practice.collocations.title": "Wortverbindungen",
 	"practice.conjugation.accepted": "Richtig. Die Standardform ist {answer}.",

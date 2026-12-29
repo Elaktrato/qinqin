@@ -29,7 +29,7 @@
 	"practice.classifiers.gap": "空格",
 	"practice.classifiers.title": "量詞",
 	"practice.collocations.choicesLabel": "選擇填入空格的詞",
-	"practice.collocations.description": "你所學詞語的常用搭配，缺了一個詞。",
+	"practice.collocations.description": "你所學詞語的常用搭配，缺了一個詞：{example}？",
 	"practice.collocations.gap": "空格",
 	"practice.collocations.title": "常用搭配",
 	"practice.conjugation.accepted": "正確。標準形式是{answer}。",

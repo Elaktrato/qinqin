@@ -40,7 +40,7 @@ export class InstalledDictionaries {
 		this.#deps = deps;
 	}
 
-	/** The installed dictionaries (id, language, gloss language), in the server's order; empty until loaded. */
+	/** The installed dictionaries (id, language, gloss language, default rank), in the server's order; empty until loaded. */
 	get list(): readonly InstalledDictionary[] {
 		return this.#list;
 	}
@@ -62,7 +62,12 @@ export class InstalledDictionaries {
 
 	/** set replaces the list (a test, or the answer of a load). */
 	set(list: readonly (GlossDictionary & { language?: string })[]): void {
-		this.#list = list.map((d) => ({ id: d.id, language: d.language ?? '', glossLanguage: glossLanguageOf(d) }));
+		this.#list = list.map((d) => ({
+			id: d.id,
+			language: d.language ?? '',
+			glossLanguage: glossLanguageOf(d),
+			...(d.defaultRank ? { defaultRank: d.defaultRank } : {})
+		}));
 		this.#loaded = true;
 	}
 

@@ -29,6 +29,7 @@ import { sendPush } from '#lib/sync/push.ts';
 import { clearRecentSent, rememberSent } from '#lib/studycore/recentSent.ts';
 import { forgetHomeCopies } from '#lib/widgets/homeData.ts';
 import { forgetCourseCopies } from '#lib/features/courses/courseData.ts';
+import { forgetRunningExams } from '#lib/features/practice/exam/running.ts';
 import { StudySetups } from '#lib/features/flashcards/setup/setupStore.svelte.ts';
 import { StudyModalState } from '#lib/features/flashcards/setup/studyModal.svelte.ts';
 import {
@@ -304,6 +305,8 @@ export class Session {
 				forgetHomeCopies(local());
 				forgetKeptEligibility(local());
 				forgetCourseCopies(local());
+				// A running exam holds the learner's answers and maybe an unsent hand-in.
+				forgetRunningExams(local());
 				this.setups.forget();
 				// Kept speaking takes never outlive an explicit sign-out on this device (#136).
 				void this.recordings.forget();

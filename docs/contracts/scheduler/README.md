@@ -165,7 +165,8 @@ interval.
 The short label of an interval `ms` (hand-written cases on both sides of every edge): `ms <= 60 000` →
 `lessThanMinute` (`<1m`, also for 0 and negative values: Anki shows the 1 minute step so); `< 60 min` →
 `minute`, `round(ms / 60 000)`, at least 1; `< 24 h` → `hour`, rounded; `< 30 days` → `day`, rounded;
-`< 365 days` → `month`, `round(days / 30)`, at least 1; else `year`, `days / 365` rounded to one decimal.
+`< 365 days` → `month`, `days / 30` rounded to one decimal, at least 1 (whole months until 2026-12-29 gave Hard
+and Good one label: 48 and 59 days both read `2 mths`); else `year`, `days / 365` rounded to one decimal.
 Rounding is half up. The text is the locale's narrow unit (`Intl.NumberFormat` `style: "unit"`, `unitDisplay:
 "narrow"`: English `6m`, `3h`, `1d`, `1.4y`; a locale whose narrow month reads like its narrow minute, as
 English `2m`, writes the month short: `2 mths`; `<1m` is the catalogue key `study.interval.under` with the

@@ -234,8 +234,16 @@ func Get(ctx context.Context, sqlDB *sql.DB, k Key) (Saved, bool, error) {
 	return s, true, nil
 }
 
+// MaxSavedPerUser is how many saved answers one user keeps: past it, Save
+// drops the oldest (a generous bound on what a user's key can store).
+const MaxSavedPerUser = 10000
+
+// maxSaved is MaxSavedPerUser; a test lowers it.
+var maxSaved = MaxSavedPerUser
+
 // Save keeps a as k's answer (replacing an older one), written by provider
-// and model now, and answers it as saved.
+// and model now, drops the user's oldest answers past MaxSavedPerUser, and
+// answers it as saved.
 func Save(ctx context.Context, sqlDB *sql.DB, k Key, a Answer, provider, model string, now time.Time) (Saved, error) {
 	raw, err := json.Marshal(a)
 	if err != nil {
@@ -250,6 +258,11 @@ func Save(ctx context.Context, sqlDB *sql.DB, k Key, a Answer, provider, model s
 		k.UserID, k.Language, k.ExplanationLanguage, k.Sentence, string(raw), provider, model, s.CreatedAt)
 	if err != nil {
 		return Saved{}, fmt.Errorf("explain: save: %w", err)
+	}
+	if _, err := sqlDB.ExecContext(ctx, `DELETE FROM sentence_explanations WHERE user_id = ?1 AND id NOT IN (
+		SELECT id FROM sentence_explanations WHERE user_id = ?1 ORDER BY created_at DESC, id DESC LIMIT ?2)`,
+		k.UserID, maxSaved); err != nil {
+		return Saved{}, fmt.Errorf("explain: trim: %w", err)
 	}
 	return s, nil
 }

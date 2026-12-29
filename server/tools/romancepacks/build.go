@@ -255,8 +255,8 @@ func buildReport(c buildConfig, lx *lexicon, enSrc, deSrc source, enSt, deSt rea
 
 	b.WriteString("\n## " + lg.idWords() + "\n\n")
 	fmt.Fprintf(&b, "- entries: %d (%s); keys over 100 characters left out: %d\n", len(lx.lemmas), varietyCounts(lx), st.keysTooLong)
-	fmt.Fprintf(&b, "- IPA of %s: %d entries; only a regional pronunciation (none written): %d; none: %d\n",
-		lg.TaughtName, st.ipa.taught, st.ipa.otherOnly, st.ipa.none)
+	fmt.Fprintf(&b, "- IPA of %s: %d entries; only a regional pronunciation (none written): %d; none: %d; "+
+		"pronominal verbs given their base verb's: %d\n", lg.TaughtName, st.ipa.taught, st.ipa.otherOnly, st.ipa.none, st.ipa.reflexive)
 	t := st.tables
 	fmt.Fprintf(&b, "- grammar: %d; conjugations: %d (with their auxiliary: %d)\n", t.grammars, t.conjugations, t.auxiliaries)
 	fmt.Fprintf(&b, "- tenses with fewer than six persons (kept, the cells empty): %d; regional forms left out of the tables: %d; "+
