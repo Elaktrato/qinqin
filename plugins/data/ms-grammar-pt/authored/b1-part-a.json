@@ -155,7 +155,7 @@
         "id": "b1-oleh-passive",
         "level": "b1",
         "title": "A passiva nas notícias e na escrita: di- ... oleh",
-        "summary": "A imprensa malaia usa a passiva com di- muito mais do que a portuguesa: di- + verbo, com o agente depois de oleh ou sem agente. Mantém -kan e -i (diberikan, ditemui), aceita telah e akan à frente e encadeia passivas nos títulos.",
+        "summary": "A imprensa em malaio usa a passiva com di- muito mais do que a portuguesa: di- + verbo, com o agente depois de oleh ou sem agente. Mantém -kan e -i (diberikan, ditemui), aceita telah e akan à frente e encadeia passivas nos títulos.",
         "pattern": [
           "X + verbo com di- + (oleh + agente): Jambatan itu dirasmikan oleh Perdana Menteri.",
           "telah / akan + di-: telah ditutup, akan diumumkan",
@@ -881,7 +881,7 @@
           {
             "id": "b1-infixes-6",
             "text": "Tepi daun pokok itu bergerigi.",
-            "translation": "As bordas das folhas daquela árvore são serrilhados.",
+            "translation": "As bordas das folhas daquela árvore são serrilhadas.",
             "focus": "bergerigi",
             "distractors": [
               "bergegigi",
@@ -1337,7 +1337,7 @@
           "Malah (aliás, até, mais do que isso) acrescenta um ponto mais forte ao que veio antes: Dia bukan sahaja pandai, malah sangat rajin (Ela não só é inteligente, como também é muito trabalhadora). Bahkan (até, inclusive) é parecido e um pouco mais formal: Ramai orang datang, bahkan menteri pun (até) hadir (Veio muita gente; até o ministro esteve presente). Malah também pode corrigir uma expectativa errada, como o português «antes pelo contrário».",
           "Para acrescentar um ponto com o mesmo peso, começa uma frase nova com Selain itu (além disso, para além disso) ou Tambahan pula (além do mais, ainda por cima): Rumah itu dekat dengan stesen LRT. Selain itu, sewanya murah (A casa fica perto da estação do LRT. Além disso, a renda é barata). Sebaliknya (em vez disso, pelo contrário) introduz o contrário do que se esperava ou do que se negou: Dia tidak marah; sebaliknya, dia ketawa (Ele não se zangou; em vez disso, riu-se). Namun (contudo) marca um simples contraste, como na lição sobre embora.",
           "Sementara itu (entretanto) passa para algo que acontece ao mesmo tempo: Ibu memasak di dapur. Sementara itu, ayah membasuh kereta (A mãe estava a cozinhar. Entretanto, o pai estava a lavar o carro). Padahal (quando na verdade, ao passo que) mostra que a verdade vai contra o que foi dito ou esperado; é a grafia do Kamus Dewan, mas também se vê escrito em duas palavras, pada hal: Dia kata dia sibuk, padahal dia sedang menonton televisyen (Ele disse que estava ocupado, quando na verdade estava a ver televisão).",
-          "Justeru, no malaio da Malásia, significa por isso, portanto, e é muito frequente na escrita formal e nos discursos: Pencemaran semakin teruk. Justeru, kerajaan memperkenalkan undang-undang baharu (A poluição está cada vez pior. Por isso, o Governo está a introduzir novas leis). O sentido mais antigo, precisamente, ainda registado no Kamus Dewan, é raro no uso corrente da Malásia; em indonésio, justru significa precisamente ou pelo contrário, por isso não leves esse sentido para o malaio da Malásia. Atenção ao parecido português «justamente»: tem esse sentido antigo (precisamente), que não é o de justeru na Malásia."
+          "Justeru, no malaio da Malásia, significa por isso, portanto, e é muito frequente na escrita formal e nos discursos: Pencemaran semakin teruk. Justeru, kerajaan memperkenalkan undang-undang baharu (A poluição está cada vez pior. Por isso, o Governo está a introduzir novas leis). O sentido mais antigo, «precisamente», ainda registado no Kamus Dewan, é raro no uso corrente da Malásia; em indonésio, justru significa precisamente ou pelo contrário, por isso não leves esse sentido para o malaio da Malásia. Atenção ao parecido português «justamente»: tem esse sentido antigo (precisamente), que não é o de justeru na Malásia."
         ],
         "examples": [
           {
@@ -1472,7 +1472,7 @@
         "id": "b1-yang-more",
         "level": "b1",
         "title": "Mais sobre yang: cujo, com quem, títulos e «o que»",
-        "summary": "O malaio diz cujo com yang + nome + -nya (orang yang rumahnya besar), e normalmente transforma com quem em yang ... dengan. Tempat liga um lugar. Yang também abre títulos reais e oficiais e forma grupos nominais: yang penting, yang merah.",
+        "summary": "O malaio diz cujo com yang + nome + -nya (orang yang rumahnya besar), e normalmente transforma com quem em yang ... dengan. Para lugares, a ligação é tempat (kedai tempat saya bekerja). Yang também abre títulos reais e oficiais e forma grupos nominais: yang penting, yang merah.",
         "pattern": [
           "orang yang rumahnya besar = a pessoa cuja casa é grande",
           "wanita yang bercakap dengan saya; kedai tempat saya bekerja",

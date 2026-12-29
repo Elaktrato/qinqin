@@ -110,7 +110,7 @@
           {
             "id": "a2-reason-result-6",
             "text": "Oleh sebab harga minyak naik, tambang bas juga dinaikkan.",
-            "translation": "Como o preço do combustível subiu, o preço dos bilhetes de autocarro também foi aumentado.",
+            "translation": "Como o preço do combustível subiu, as tarifas dos autocarros também foram aumentadas.",
             "focus": "Oleh sebab",
             "distractors": [
               "Oleh itu",
@@ -543,7 +543,7 @@
           {
             "id": "a2-juga-pun-3",
             "text": "Dia tidak makan sesuap pun sejak pagi.",
-            "translation": "Desde manhã que ele não come nem uma garfada.",
+            "translation": "Desde esta manhã que ele não come nem uma garfada.",
             "focus": "pun",
             "distractors": [
               "juga",
@@ -1645,7 +1645,7 @@
         ],
         "body": [
           "Para perguntar quanto tempo, usa-se berapa lama (quanto tempo; à letra, quão longo): Berapa lama awak tinggal di Kuching? (Quanto tempo viveste em Kuching?). Selama (durante) + uma duração dá a resposta: selama dua jam (durante duas horas), selama seminggu (durante uma semana). Serve tanto para o passado como para o presente e para os planos, porque os verbos malaios não têm tempos.",
-          "Sejak (desde) precisa de um ponto no tempo, não de uma duração: sejak tahun 2020 (desde 2020), sejak kecil (desde pequeno), sejak pagi (desde manhã). Junta-se muitas vezes a sudah (já): Dia sudah bekerja di syarikat itu sejak tahun 2020 (Ela trabalha naquela empresa desde 2020). O português usa aqui o presente, «trabalha»; o malaio não marca o tempo de todo. Sejak tiga tahun está errado, porque três anos é uma duração; o correto é selama tiga tahun ou sejak tiga tahun yang lalu.",
+          "Sejak (desde) precisa de um ponto no tempo, não de uma duração: sejak tahun 2020 (desde 2020), sejak kecil (desde pequeno), sejak pagi (desde a manhã). Junta-se muitas vezes a sudah (já): Dia sudah bekerja di syarikat itu sejak tahun 2020 (Ela trabalha naquela empresa desde 2020). O português usa aqui o presente, «trabalha»; o malaio não marca o tempo de todo. Sejak tiga tahun está errado, porque três anos é uma duração; o correto é selama tiga tahun ou sejak tiga tahun yang lalu.",
           "Para dizer há quanto tempo uma coisa dura, o malaio usa sudah + a duração, antes ou depois do verbo: Saya sudah lima tahun belajar bahasa Jepun ou Saya sudah belajar bahasa Jepun selama lima tahun (Ando a aprender japonês há cinco anos). Sudah lama (há muito tempo) é a versão vaga: Saya sudah lama tinggal di sini (Vivo aqui há muito tempo). Atenção: o português usa «há» tanto para o que ainda dura («vivo aqui há cinco anos») como para o que já acabou («mudei-me há três anos»), mas o malaio separa os dois casos: sudah + duração para o primeiro, ... yang lalu para o segundo.",
           "Para situar um acontecimento no futuro, usa lagi (mais, ainda falta) com a duração, antes ou depois dela: Lagi dua hari ou Dua hari lagi (Daqui a dois dias). Para o passado, junta yang lalu (há, atrás) depois da duração: tiga tahun yang lalu (há três anos). Na fala é comum lepas (depois, passado), dua hari lepas (há dois dias), e minggu lalu ou minggu lepas quer dizer a semana passada."
         ],
@@ -1779,7 +1779,7 @@
           "rupanya, nampaknya, sebenarnya, biasanya / Apa namanya?"
         ],
         "body": [
-          "A terminação -nya é uma forma ligada de dia (ele, ela), e o seu primeiro uso é a posse: bukunya (o livro dele ou dela), rumahnya (a casa dele ou dela). Usa-se também para coisas e animais: Kucing itu, ekornya panjang (Aquele gato tem a cauda comprida; à letra, aquele gato, a cauda dele é comprida). Tal como o «seu» português, -nya não diz se o dono é homem ou mulher; o contexto diz de quem se trata, e na fala buku dia (o livro dela) é igualmente comum quando se quer ser claro, como quando o português troca «o seu livro» por «o livro dela».",
+          "A terminação -nya é uma forma ligada de dia (ele, ela), e o seu primeiro uso é a posse: bukunya (o livro dele ou dela), rumahnya (a casa dele ou dela). Usa-se também para coisas e animais: Kucing itu, ekornya panjang (Aquele gato tem a cauda comprida; à letra, aquele gato, a cauda dele é comprida). Tal como o «seu» português, -nya não diz se o dono é homem ou mulher; é o contexto que diz de quem se trata. Na fala, buku dia (o livro dele ou dela) é igualmente comum quando se quer ser claro, porque bukunya também pode querer dizer apenas «o livro» (ver o segundo uso). Repara que dia também não mostra o género: buku dia tanto pode ser o livro dele como o dela.",
           "O segundo uso aproxima-se do artigo definido português. -nya num nome pode apontar para algo de que já se falou: Baju itu cantik, tetapi harganya mahal (A camisa é bonita, mas o preço é alto). Nas perguntas está em todo o lado: Berapa harganya? (Quanto custa?), Apa namanya? (Como se chama?, ou Qual é o nome dele?). Num adjetivo, na fala, forma uma exclamação: Comelnya! (Que giro!).",
           "Em terceiro lugar, -nya representa ele, ela ou isso como complemento. Junta-se a um verbo, Saya melihatnya (Vi-o), ou a uma preposição: untuknya (para ela), kepadanya (a ele), dengannya (com isso). Ao contrário do português «vi-o», escreve-se sempre junto, sem hífen: melihatnya, nunca melihat-nya. É o equivalente escrito de saya melihat dia, que é o que a maioria das pessoas diz em voz alta. Depois das preposições di (em), ke (para) e dari (de), -nya não se usa diretamente; usa-se padanya (a ele, nele), kepadanya (a ele), daripadanya (dele) ou di dalamnya (lá dentro).",
           "Por fim, -nya forma um conjunto de advérbios de frase que vais ouvir constantemente: rupanya (afinal, pelos vistos), nampaknya (parece que), sebenarnya (na verdade), biasanya (normalmente), agaknya (se calhar, suponho). Costumam abrir a frase: Rupanya, dia orang Korea (Afinal, ela é coreana), Biasanya saya bangun pukul enam (Normalmente levanto-me às seis)."
