@@ -213,7 +213,7 @@ func TestLanguageChoice(t *testing.T) {
 		{"nl", "de", "en"},                 // a stored language without a catalogue: en, not the header
 		{"", "nl, ja;q=0.5", "ja"},         // ja has a catalogue (#145)
 		{"", "zh-CN, en;q=0.5", "zh-Hans"}, // zh-Hans has a catalogue (#146); a bare zh-CN gets its script
-		{"", "zh-TW, en;q=0.5", "en"},      // no zh-Hant catalogue
+		{"", "zh-TW, en;q=0.5", "zh-Hant"}, // zh-Hant has a catalogue (#143); zh-TW gets its script
 		{"", "es-MX, en;q=0.5", "es"},      // es has a catalogue
 		{"", "hr-HR, de;q=0.5", "hr"},      // hr has a catalogue
 		{"", "ko-KR, en;q=0.5", "ko"},      // ko has a catalogue

@@ -277,7 +277,8 @@ describe('Settings → Account: interface language', () => {
 			'한국어',
 			'Lietuvių',
 			'Melayu',
-			'简体中文'
+			'简体中文',
+			'繁體中文'
 		]);
 		expect(select.value).toBe('');
 	});
