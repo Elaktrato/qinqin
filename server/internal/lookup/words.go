@@ -141,11 +141,16 @@ func caseVariants(s string) []string {
 // buildWordProbes lists the probes of a word-mode window (the word from the
 // offset to its end): every prefix of at least MinPartRunes code points and
 // the whole window, longest first, each in its case variants, each variant
-// followed by its deinflections. Bounds as buildProbes; the longest prefixes
+// followed by its deinflections. A variant other than the text as written is
+// folded (it ranks after the rest), except at the start of a sentence
+// (sentenceStart), where the capital says nothing and the lower case is the
+// unfolded one: Dort is dort, not Dorn (Dort read as a present of dornen), Ich
+// is ich before the noun das Ich, In is in, not the letter I (learner test
+// 2026-12-29). Bounds as buildProbes; the longest prefixes
 // come first so MaxProbes drops the short ones. With wholeOnly (a language
 // whose profile reads no compounds, Portuguese: only a whole match counts,
 // Parts) only the whole window is probed, so no work goes to prefixes.
-func buildWordProbes(rules *lemma.Table, window []rune, limit int, wholeOnly, elision bool) ([]probe, int) {
+func buildWordProbes(rules *lemma.Table, window []rune, limit int, wholeOnly, elision, sentenceStart bool) ([]probe, int) {
 	var probes []probe
 	work := 0
 	deinflectMax := min(MaxWindowWork, max(0, limit))
@@ -168,8 +173,14 @@ func buildWordProbes(rules *lemma.Table, window []rune, limit int, wholeOnly, el
 		if elision {
 			text = plainApostrophes(text)
 		}
-		for i, v := range caseVariants(text) {
-			if !add(probe{term: v, form: v, length: n, folded: i > 0}) {
+		variants := caseVariants(text)
+		lowerAt := 0 // the variant that is not folded
+		if sentenceStart && len(variants) > 1 && variants[1] == strings.ToLower(text) {
+			lowerAt = 1
+		}
+		for i, v := range variants {
+			folded := i != lowerAt
+			if !add(probe{term: v, form: v, length: n, folded: folded}) {
 				return probes, work + ProbeCost*extra
 			}
 			if rules == nil || work >= deinflectMax {
@@ -179,7 +190,7 @@ func buildWordProbes(rules *lemma.Table, window []rune, limit int, wholeOnly, el
 			cs, spent := rules.DeinflectBudget(strings.ReplaceAll(v, "\u2011", "-"), min(lemma.MaxWork, deinflectMax-work))
 			work += spent
 			for _, d := range cs {
-				if !add(probe{term: d.Form, form: d.Form, length: n, reasons: d.Reasons, class: d.Class, folded: i > 0}) {
+				if !add(probe{term: d.Form, form: d.Form, length: n, reasons: d.Reasons, class: d.Class, folded: folded}) {
 					return probes, work + ProbeCost*extra
 				}
 			}
@@ -210,7 +221,10 @@ func (s Service) Parts(ctx context.Context, l Lang, runes []rune, start, end int
 	n := end - start
 	at := make([][]Result, n)
 	var err error
-	if at[0], err = s.LookupIn(ctx, l, word, 0, kinds); err != nil {
+	// The word is looked up out of its text: whether it starts a sentence is told, not read from the word.
+	whole := l
+	whole.StartKnown, whole.SentenceStart = true, atSentenceStart(runes, start)
+	if at[0], err = s.LookupIn(ctx, whole, word, 0, kinds); err != nil {
 		return nil, err
 	}
 	if whole := ofLength(at[0], n); len(whole) > 0 {
@@ -236,7 +250,9 @@ func (s Service) Parts(ctx context.Context, l Lang, runes []rune, start, end int
 		if !wordRune(runes[start+i]) || !wordRune(runes[start+i-1]) && !joiner(runes[start+i-1]) {
 			continue
 		}
-		if at[i], err = s.LookupIn(ctx, l, word, i, kinds); err != nil {
+		inner := l
+		inner.StartKnown, inner.SentenceStart = true, false
+		if at[i], err = s.LookupIn(ctx, inner, word, i, kinds); err != nil {
 			return nil, err
 		}
 	}
@@ -520,4 +536,23 @@ func shifted(results []Result, by int) []Result {
 		results[i].End += by
 	}
 	return results
+}
+
+// atSentenceStart reports whether runes[offset] starts a sentence: nothing but white space, opening quotes or
+// brackets and dashes stands between it and the start of the text, a line break or the end of a sentence (. ! ? …
+// or a colon).
+func atSentenceStart(runes []rune, offset int) bool {
+	for i := min(offset, len(runes)) - 1; i >= 0; i-- {
+		r := runes[i]
+		switch {
+		case r == '\n' || r == '\r' || r == '.' || r == '!' || r == '?' || r == '…' || r == ':':
+			return true
+		case unicode.IsSpace(r) || unicode.In(r, unicode.Pi, unicode.Pf, unicode.Ps, unicode.Pd) || r == '"' || r == '\'' ||
+			r == '¿' || r == '¡':
+			continue
+		default:
+			return false
+		}
+	}
+	return true
 }

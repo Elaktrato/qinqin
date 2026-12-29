@@ -5,14 +5,17 @@ import (
 	"database/sql"
 	"errors"
 
+	"qinqin/internal/collocations"
 	"qinqin/internal/deckpacks"
 	"qinqin/internal/exampacks"
+	"qinqin/internal/families"
 	"qinqin/internal/fonts"
 	"qinqin/internal/images"
 	"qinqin/internal/lemmaforms"
 	"qinqin/internal/lemmapack"
 	"qinqin/internal/pack"
 	"qinqin/internal/phrasebooks"
+	"qinqin/internal/sayings"
 	"qinqin/internal/themes"
 )
 
@@ -63,7 +66,8 @@ type UploadReview struct {
 // pack is refused before the admin accepts it, not after: a theme pack's
 // themes are validated and measured, a font or images pack's files checked,
 // and a lemma-rules table parsed, bounded and checked against the one live
-// pack its language may keep, and a form index read line by line. A content error wraps pack.ErrInvalidPack.
+// pack its language may keep, a form index read line by line, and an exam, phrasebook, word family, saying or
+// collocation pack's data file parsed whole. A content error wraps pack.ErrInvalidPack.
 func ReviewUpload(ctx context.Context, sqlDB *sql.DB, p pack.Pack) (UploadReview, error) {
 	var rv UploadReview
 	m := p.Manifest
@@ -107,6 +111,18 @@ func ReviewUpload(ctx context.Context, sqlDB *sql.DB, p pack.Pack) (UploadReview
 		}
 	case pack.TypePhrasebook:
 		if _, _, err := phrasebooks.CheckPack(p); err != nil {
+			return rv, err
+		}
+	case pack.TypeFamilies:
+		if _, err := families.CheckPack(p); err != nil {
+			return rv, err
+		}
+	case pack.TypeSayings:
+		if _, err := sayings.CheckPack(p); err != nil {
+			return rv, err
+		}
+	case pack.TypeCollocations:
+		if _, err := collocations.CheckPack(p); err != nil {
 			return rv, err
 		}
 	}

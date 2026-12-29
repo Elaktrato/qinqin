@@ -139,8 +139,8 @@ func streamJMdict(r io.Reader, fn func(jmdictEntry) error) error {
 // "j:<ent_seq>", kind word, every keb a form and every reb a kana
 // reading (with the language pack's derived romaji after them), one
 // sense per <sense> with glosses in the JMdict language code glossCode
-// ("eng", "spa", ...), its misc tags and its <stagr> readings as reading
-// tags; a sense with no gloss in that language is left out. Blank forms
+// ("eng", "spa", ...), its misc tags, its <stagr> readings as reading
+// tags and its <dial> dialects as dialect tags; a sense with no gloss in that language is left out. Blank forms
 // and readings are dropped; an entry with no reading, or no gloss in that
 // language (errNoGlosses), is an error naming its sequence number.
 //
@@ -203,13 +203,17 @@ func jmdictLexiconEntry(x jmdictEntry, language, glossCode string) (*lexicon.Ent
 		}
 		// Misc tags, then the sense's reading restrictions (<stagr>) as
 		// reading tags (docs/contracts/senses), then its antonyms (<ant>)
-		// as antonym tags (#276, the word map).
+		// as antonym tags (#276, the word map), then its dialects (<dial>)
+		// as dialect tags (#1041: "dial:ksb", the Kansai label).
 		tags := entityNames(s.Misc)
 		for _, r := range trimmed(s.Stagr) {
 			tags = append(tags, lexicon.TagReading+r)
 		}
 		for _, a := range trimmed(s.Ant) {
 			tags = append(tags, lexicon.TagAntonym+a)
+		}
+		for _, d := range trimmed(entityNames(s.Dial)) {
+			tags = append(tags, lexicon.TagDialect+d)
 		}
 		for _, t := range tags {
 			senseUK = senseUK || t == "uk"

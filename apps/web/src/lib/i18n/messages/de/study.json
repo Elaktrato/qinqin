@@ -670,6 +670,7 @@
 	"study.store.unreadableRow": "Dieser Eintrag wurde von einer neueren Version von qinqin gespeichert und lässt sich hier nicht ändern. Aktualisiere die App, um ihn zu ändern.",
 	"study.store.updateFailed": "Das Wort ließ sich nicht aktualisieren.",
 	"study.store.writeFailed": "Die Karten ließen sich nicht speichern.",
+	"study.store.writeOffline": "Die Karten ließen sich nicht speichern: Dafür braucht es eine Verbindung zu deinem Server. Versuch es noch einmal, wenn du online bist.",
 	"study.summary.cardsIn": "{count, plural, one {Karte in} other {Karten in}}",
 	"study.summary.companions": "Bis zu {count} der neuen Karten sind Wortsalat-, Schreib- oder Ton-Karten, die beim ersten Lernen entstehen; Wörter ohne Satz, Strichdaten oder Pinyin werden dabei übersprungen.",
 	"study.summary.decksDot": "{count, plural, one {Deck ·} other {Decks ·}}",

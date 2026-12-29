@@ -46,6 +46,60 @@
       }
     },
     {
+      "name": "a first row naming a field in another interface language is a header (German: word, meaning)",
+      "input": "Wort;Bedeutung\nHund;dog\n",
+      "expect": {
+        "html": false,
+        "fields": ["Wort", "Bedeutung"],
+        "notes": [{ "fields": ["Hund", "dog"], "deck": "", "tags": [], "guid": "" }]
+      }
+    },
+    {
+      "name": "a first row of language names is a header (German, Croatian)",
+      "input": "Deutsch\tKroatisch\nHund\tpas\n",
+      "expect": {
+        "html": false,
+        "fields": ["Deutsch", "Kroatisch"],
+        "notes": [{ "fields": ["Hund", "pas"], "deck": "", "tags": [], "guid": "" }]
+      }
+    },
+    {
+      "name": "a name of another interface language is a header only when every cell is a name: a first note stays a note",
+      "input": "Deutsch;njemački\nHund;pas\n",
+      "expect": {
+        "html": false,
+        "fields": ["Field 1", "Field 2"],
+        "notes": [
+          { "fields": ["Deutsch", "njemački"], "deck": "", "tags": [], "guid": "" },
+          { "fields": ["Hund", "pas"], "deck": "", "tags": [], "guid": "" }
+        ]
+      }
+    },
+    {
+      "name": "two names of different interface languages are a word and its meaning, not a header",
+      "input": "слово;Wort\nсобака;Hund\n",
+      "expect": {
+        "html": false,
+        "fields": ["Field 1", "Field 2"],
+        "notes": [
+          { "fields": ["слово", "Wort"], "deck": "", "tags": [], "guid": "" },
+          { "fields": ["собака", "Hund"], "deck": "", "tags": [], "guid": "" }
+        ]
+      }
+    },
+    {
+      "name": "a language name as a first note's meaning stays a note",
+      "input": "德语\tGerman\n法语\tFrench\n",
+      "expect": {
+        "html": false,
+        "fields": ["Field 1", "Field 2"],
+        "notes": [
+          { "fields": ["德语", "German"], "deck": "", "tags": [], "guid": "" },
+          { "fields": ["法语", "French"], "deck": "", "tags": [], "guid": "" }
+        ]
+      }
+    },
+    {
       "name": "qinqin's own export: its decks and tags columns are read",
       "input": "card_id,entry_id,kind,written,reading,meaning,decks,tags\nc-vocab-1,1,vocab,水,shuǐ,water,HSK 1,hsk1 noun\n",
       "expect": {

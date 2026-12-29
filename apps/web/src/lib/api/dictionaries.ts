@@ -2,6 +2,7 @@
 // oneself (Settings → Data) or for a group (the group page), and the server admin's metadata-only list.
 import { api } from './client';
 import { uploadWithProgress, type UploadProgress } from './upload';
+import type { Dictionary } from './types';
 
 /** A group or personal dictionary as its owner's routes answer it. */
 export interface ScopedDictionary {
@@ -106,4 +107,15 @@ export async function listAdminScopedDictionaries(): Promise<AdminScopedDictiona
 		'/api/admin/dictionaries/scoped'
 	);
 	return Array.isArray(r?.dictionaries) ? r.dictionaries : [];
+}
+
+/**
+ * PUT /api/admin/dictionaries/default-order: the server's default dictionary order of one study language (its server
+ * dictionaries' ids, first answers first; empty clears it). Answers GET /api/dictionaries' list.
+ */
+export function setDictionaryDefaultOrder(language: string, order: readonly number[]): Promise<Dictionary[]> {
+	return api<Dictionary[], 'PUT /api/admin/dictionaries/default-order'>('/api/admin/dictionaries/default-order', {
+		method: 'PUT',
+		body: { language, order: [...order] }
+	});
 }

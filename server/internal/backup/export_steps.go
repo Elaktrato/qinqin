@@ -271,3 +271,17 @@ func writeLibrary(ctx context.Context, tx *sql.Tx, a *archiveWriter, dataDir str
 		})
 	return err
 }
+
+// writeExplanations writes the saved sentence explanations, oldest first.
+func writeExplanations(ctx context.Context, tx *sql.Tx, a *archiveWriter, userID int64) (int, error) {
+	return writeParts(ctx, tx, a, NameExplanations,
+		`SELECT language, explanation_language, sentence, answer, provider, model, created_at
+		 FROM sentence_explanations WHERE user_id = ? ORDER BY id`, []any{userID},
+		func(rs *sql.Rows) (any, error) {
+			var e Explanation
+			var answer string
+			err := rs.Scan(&e.Language, &e.ExplanationLanguage, &e.Sentence, &answer, &e.Provider, &e.Model, &e.CreatedAt)
+			e.Answer = json.RawMessage(answer)
+			return e, err
+		})
+}

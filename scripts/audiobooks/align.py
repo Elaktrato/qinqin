@@ -1,0 +1,242 @@
+#!/usr/bin/env python3
+"""Times every word of a LibriVox section's text on its recording (docs/contracts/audiobooks/README.md).
+
+Usage: align.py --lang de --audio section.mp3 --text section.txt --out section.timing.json
+
+The text is the section's paragraphs, one per block (blocks are split by a blank line). A speech model with a CTC
+head (MODELS, Apache-2.0 wav2vec2 models fine-tuned per language) hears the recording in 30-second windows; its
+best guess is a string of letters, each with the 20 ms frame it was heard in. That string is matched to the text's
+letters with edlib (an edit-distance alignment that leaves the recording's extra speech free at both ends: the
+LibriVox announcement before the text and the closing words after it), and every word of the text takes the frames
+of its matched letters. A word with no matched letter takes the time between its neighbours.
+
+The output is {durationMs, matched, words: [[paragraph, start, end, startMs, endMs], ...]} with the word's place as
+code-point offsets in its paragraph (the Reader's offsets) and `matched` the share of the text's letters the model
+heard as written. Nothing here is used at run time: the timings are committed with the text.
+
+Needs ffmpeg, torch, transformers, numpy and edlib (scripts/audiobooks/requirements.txt).
+"""
+
+import argparse
+import json
+import subprocess
+import sys
+import unicodedata
+
+import edlib
+import numpy as np
+import torch
+from transformers import Wav2Vec2ForCTC, Wav2Vec2Processor
+
+MODELS = {
+    "de": "jonatasgrosman/wav2vec2-large-xlsr-53-german",
+    "en": "jonatasgrosman/wav2vec2-large-xlsr-53-english",
+    "es": "jonatasgrosman/wav2vec2-large-xlsr-53-spanish",
+    "fr": "jonatasgrosman/wav2vec2-large-xlsr-53-french",
+}
+# The models' revisions, so a rebuild hears with the same weights.
+REVISIONS = {
+    "de": "4b8a02957378d0f2da2ef74091156b032c485a89",
+    "en": "569a6236e92bd5f7652a0420bfe9bb94c5664080",
+    "es": "96d7e9b4e4a78af515a3c6d3cee7c0826045d276",
+    "fr": "7c79e105a6525d38e1e69f640b974b4a679723cc",
+}
+
+RATE = 16000
+FRAME_MS = 20
+WINDOW_S = 30
+CONTEXT_S = 2
+
+
+def load_audio(path):
+    """The recording as 16 kHz mono float32 samples (ffmpeg decodes it)."""
+    raw = subprocess.run(
+        ["ffmpeg", "-nostdin", "-v", "error", "-i", path, "-ac", "1", "-ar", str(RATE), "-f", "f32le", "-"],
+        check=True,
+        capture_output=True,
+    ).stdout
+    return np.frombuffer(raw, dtype=np.float32)
+
+
+def emissions(model, processor, audio):
+    """Log-probabilities per 20 ms frame, heard in windows with context on both sides that is then dropped."""
+    win = WINDOW_S * RATE
+    ctx = CONTEXT_S * RATE
+    frames = []
+    for start in range(0, len(audio), win):
+        lo = max(0, start - ctx)
+        hi = min(len(audio), start + win + ctx)
+        piece = audio[lo:hi]
+        inputs = processor(piece, sampling_rate=RATE, return_tensors="pt")
+        with torch.inference_mode():
+            logits = model(inputs.input_values).logits[0]
+        lp = torch.log_softmax(logits, dim=-1).numpy()
+        per = len(piece) / max(1, lp.shape[0])
+        first = int(round((start - lo) / per))
+        last = int(round((min(start + win, len(audio)) - lo) / per))
+        frames.append(lp[first:last])
+    return np.concatenate(frames) if frames else np.zeros((0, 1), dtype=np.float32)
+
+
+def fold(ch, alphabet):
+    """A letter as the model writes it: lower case, a mark dropped where the model has no such letter; '' if none."""
+    c = ch.lower()
+    if c == "ß":
+        return "ss" if "ß" not in alphabet else c
+    if c in ("œ", "æ"):
+        pair = "oe" if c == "œ" else "ae"
+        return c if c in alphabet else pair
+    if c in alphabet:
+        return c
+    base = "".join(x for x in unicodedata.normalize("NFD", c) if not unicodedata.combining(x))
+    return base if base and all(x in alphabet for x in base) else ""
+
+
+def letters_of(paragraphs, alphabet):
+    """The text's letters as the model would write them, words split by one space, and each letter's word."""
+    out = []
+    owner = []
+    words = []  # (paragraph, start, end)
+    for p, text in enumerate(paragraphs):
+        i = 0
+        n = len(text)
+        while i < n:
+            if not (text[i].isalpha() or text[i].isdigit()):
+                i += 1
+                continue
+            j = i
+            while j < n and (text[j].isalpha() or text[j].isdigit() or (text[j] in "'’-" and j + 1 < n and text[j + 1].isalpha())):
+                j += 1
+            folded = "".join(fold(c, alphabet) for c in text[i:j] if c.isalpha())
+            if folded:
+                if out:
+                    out.append(" ")
+                    owner.append(-1)
+                w = len(words)
+                for c in folded:
+                    out.append(c)
+                    owner.append(w)
+                words.append((p, i, j))
+            i = j
+    return "".join(out), owner, words
+
+
+def heard(lp, vocab):
+    """The model's best guess: letters (words split by one space) and the frame each letter was heard in."""
+    best = lp.argmax(axis=-1)
+    blank = vocab.get("<pad>", 0)
+    space = vocab.get("|")
+    inv = {v: k for k, v in vocab.items()}
+    chars = []
+    at = []
+    prev = -1
+    for f, tok in enumerate(best):
+        tok = int(tok)
+        if tok == prev:
+            continue
+        prev = tok
+        if tok == blank:
+            continue
+        if tok == space:
+            if chars and chars[-1] != " ":
+                chars.append(" ")
+                at.append(f)
+            continue
+        c = inv.get(tok, "")
+        if len(c) != 1 or not c.isalpha():
+            continue
+        chars.append(c)
+        at.append(f)
+    return "".join(chars), at
+
+
+def align(paragraphs, lp, vocab):
+    alphabet = {k for k in vocab if len(k) == 1 and k.isalpha()}
+    text, owner, words = letters_of(paragraphs, alphabet)
+    hyp, at = heard(lp, vocab)
+    if not text or not hyp:
+        return [], 0.0
+    res = edlib.align(text, hyp, mode="HW", task="path")
+    cigar = res["cigar"]
+    t = 0
+    h = res["locations"][0][0]
+    first = [None] * len(words)
+    last = [None] * len(words)
+    matched = 0
+    letters = sum(1 for c in text if c != " ")
+    num = ""
+    for ch in cigar:
+        if ch.isdigit():
+            num += ch
+            continue
+        n = int(num)
+        num = ""
+        for _ in range(n):
+            if ch in "=X":
+                w = owner[t]
+                if w >= 0:
+                    if ch == "=":
+                        matched += 1
+                    f = at[h]
+                    if first[w] is None:
+                        first[w] = f
+                    last[w] = f
+                t += 1
+                h += 1
+            elif ch == "I":
+                t += 1
+            else:
+                h += 1
+    total = lp.shape[0]
+    out = []
+    starts = [None if f is None else f * FRAME_MS for f in first]
+    ends = [None if f is None else (f + 1) * FRAME_MS for f in last]
+    # A word the model missed takes the gap between its timed neighbours, shared evenly by the missed run.
+    k = 0
+    while k < len(words):
+        if starts[k] is not None:
+            k += 1
+            continue
+        j = k
+        while j < len(words) and starts[j] is None:
+            j += 1
+        lo = ends[k - 1] if k > 0 else 0
+        hi = starts[j] if j < len(words) else total * FRAME_MS
+        step = max(0, hi - lo) / (j - k)
+        for m in range(k, j):
+            starts[m] = int(lo + step * (m - k))
+            ends[m] = int(lo + step * (m - k + 1))
+        k = j
+    for (p, s, e), a, b in zip(words, starts, ends):
+        out.append([p, s, e, int(a), int(max(a, b))])
+    return out, matched / letters
+
+
+def paragraphs_of(path):
+    with open(path, encoding="utf-8") as f:
+        blocks = f.read().replace("\r\n", "\n").split("\n\n")
+    return [" ".join(b.split()) for b in blocks if b.strip()]
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--lang", required=True, choices=sorted(MODELS))
+    ap.add_argument("--audio", required=True)
+    ap.add_argument("--text", required=True)
+    ap.add_argument("--out", required=True)
+    args = ap.parse_args()
+    torch.set_num_threads(max(1, torch.get_num_threads()))
+    processor = Wav2Vec2Processor.from_pretrained(MODELS[args.lang], revision=REVISIONS[args.lang])
+    model = Wav2Vec2ForCTC.from_pretrained(MODELS[args.lang], revision=REVISIONS[args.lang]).eval()
+    audio = load_audio(args.audio)
+    lp = emissions(model, processor, audio)
+    paragraphs = paragraphs_of(args.text)
+    words, matched = align(paragraphs, lp, processor.tokenizer.get_vocab())
+    result = {"durationMs": int(len(audio) * 1000 / RATE), "matched": round(matched, 4), "words": words}
+    with open(args.out, "w", encoding="utf-8") as f:
+        json.dump(result, f, ensure_ascii=False, separators=(",", ":"))
+    print(f"{args.text}: {len(words)} words, matched {matched:.1%}", file=sys.stderr)
+
+
+if __name__ == "__main__":
+    main()

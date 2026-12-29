@@ -410,6 +410,7 @@
 	"settings.dictionaryList.off": "mati",
 	"settings.dictionaryList.position": "No. {position}",
 	"settings.dictionaryList.title": "Kamus bahasa {language}",
+	"settings.dictionaryList.useDefault": "Guna susunan lalai",
 	"settings.features.drills.hint": "Tunjukkan atau sembunyikan setiap latih tubi dalam Latihan {workspace} (sentiasa ruang kerja ini sahaja). Menyembunyikan tidak memadam apa-apa.",
 	"settings.features.drills.title": "Latih tubi dalam Latihan",
 	"settings.features.hint": "Dek, Pembaca, Jurnal, Tatabahasa, Tulisan dan Statistik ialah sebahagian daripada aplikasi. Mematikan satu menyembunyikan halamannya, pautan navigasinya dan widgetnya untuk anda; tiada apa-apa dipadam, dan ulang kaji, bacaan dan entri jurnal daripada peranti anda yang lain masih dikira dalam statistik dan sasaran anda. Dengan Statistik dimatikan, rentetan, XP, sasaran harian dan ringkasan mingguan anda kekal di tempat anda belajar.",

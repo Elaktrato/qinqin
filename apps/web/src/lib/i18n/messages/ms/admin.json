@@ -564,6 +564,7 @@
 	"admin.health.repairStarted": "Dimulakan. Pembaikan berjalan di latar belakang; semak semula sebentar lagi.",
 	"admin.health.run": "Semak semula",
 	"admin.health.slowFailed": "{count, plural, other {# semakan yang lebih perlahan tidak dapat dijalankan. Semak semula untuk mencuba lagi.}}",
+	"admin.health.slowKept": "Semakan pangkalan data yang lebih perlahan dijalankan {when}. “Semak semula” menjalankannya sekarang.",
 	"admin.health.slowPending": "{count, plural, other {# semakan yang lebih perlahan masih berjalan…}}",
 	"admin.health.summary": "{passed}, {warnings}, {problems}",
 	"admin.health.title": "Kesihatan",

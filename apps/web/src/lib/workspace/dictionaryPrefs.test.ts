@@ -192,3 +192,32 @@ describe('the default order: dictionaries in the interface language first', () =
 		expect(prefs.glossLanguages.size).toBe(0);
 	});
 });
+
+describe("the administrator's default order (defaultRank)", () => {
+	// 1 CC-CEDICT (English), 2 HanDeDict (German), 3 a Spanish one; the administrator put 2 then 1.
+	const dicts = [
+		{ id: 1, defaultRank: 2 },
+		{ id: 2, glossLanguage: 'de', defaultRank: 1 },
+		{ id: 3, glossLanguage: 'es' }
+	];
+
+	it('puts the placed dictionaries first in its order, whatever the interface language; the rest by language', () => {
+		expect(defaultDictionaryOrder(dicts, 'en')).toEqual([2, 1, 3]);
+		expect(defaultDictionaryOrder(dicts, 'es')).toEqual([2, 1, 3]);
+		expect(defaultDictionaryOrder([{ id: 4 }, { id: 5, glossLanguage: 'es' }, ...dicts], 'es')).toEqual([
+			2, 1, 5, 3, 4
+		]);
+	});
+
+	it("is the workspace's order without one of its own; its own wins", () => {
+		const view = { dictionaries: dicts, language: 'es' };
+		expect(dictionaryPrefs(ws({}), view).order).toEqual([2, 1, 3]);
+		expect(dictionaryPrefs(ws({ dictionaryOrder: [3, 1] }), view).order).toEqual([3, 1]);
+	});
+
+	it('holds on the entry for senses of dictionaries the list does not name', () => {
+		const prefs = dictionaryPrefs(ws({}), { dictionaries: dicts, language: 'en' });
+		const senses = [9, 1, 2].map((id) => ({ dictionaryId: id, dictionaryName: `d${id}`, gloss: `g${id}` }));
+		expect(entrySenses(senses, prefs).map((s) => s.dictionaryId)).toEqual([2, 1, 9]);
+	});
+});

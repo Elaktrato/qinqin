@@ -79,7 +79,7 @@ func TestTonePairsFixture(t *testing.T) {
 
 // pairOf is the fixture's rule: two Han characters, the clean (letters
 // only) two-syllable readings agree on their citation tones, the first is
-// not neutral. A lone r folds into the syllable before it.
+// not neutral. A lone r, or an erhua syllable's r (nǎr), folds into the syllable before it.
 func pairOf(t *testing.T, written string, readings []string) *string {
 	chars := []rune(written)
 	if len(chars) != 2 || !unicode.Is(unicode.Han, chars[0]) || !unicode.Is(unicode.Han, chars[1]) {
@@ -96,6 +96,9 @@ func pairOf(t *testing.T, written string, readings []string) *string {
 				continue
 			}
 			syls, err := ToNumbered(tok)
+			if err == nil && len(syls) == 2 && syls[1] == "er5" && strings.HasSuffix(tok, "r") {
+				syls = syls[:1] // an erhua syllable (nǎr): its r is no syllable of its own
+			}
 			if err != nil || len(syls) != 1 {
 				t.Errorf("ToNumbered(%q) = %v, %v", tok, syls, err)
 				return nil
