@@ -1,0 +1,2148 @@
+{
+  "level": {
+    "id": "a1"
+  },
+  "rows": [
+    {
+      "row": 1,
+      "label": "Género dos substantivos: terminações masculinas e femininas",
+      "lesson": {
+        "id": "a1-gender",
+        "level": "a1",
+        "title": "Género dos substantivos: terminações masculinas e femininas",
+        "summary": "Todos os substantivos lituanos são masculinos ou femininos, e a terminação quase sempre mostra qual: -as, -is, -ys e -us são masculinas; -a e -ė, femininas. Não há substantivos neutros. Alguns, como dėdė e naktis, fogem à regra.",
+        "pattern": [
+          "masculino: -as, -is, -ys, -us (namas, brolis, arklys, sūnus)",
+          "feminino: -a, -ė (knyga, upė)",
+          "fora da regra: dėdė (m); naktis, pilis (f)"
+        ],
+        "body": [
+          "O lituano tem dois géneros, masculino e feminino, tal como o português, e também não tem substantivos (nomes) neutros: mais tarde vais encontrar formas neutras dos adjetivos, mas nenhum substantivo é neutro. O que muitas vezes não coincide é o género de cada palavra: stalas (mesa) é masculino e knyga (livro) é feminino, ao contrário do português. Não te guies pelo género português: aprende-o com cada substantivo novo, porque os adjetivos, os pronomes e muitas outras palavras mudam para concordar com ele.",
+          "A boa notícia é que a terminação da forma do dicionário, o nominativo singular (o caso do sujeito), quase sempre mostra o género. Os masculinos acabam em -as (namas, casa; draugas, amigo), -is (brolis, irmão; peilis, faca), -ys (arklys, cavalo; obuolys, maçã) ou -us (sūnus, filho; turgus, mercado). Os femininos acabam em -a (knyga, livro; mama, mãe) ou -ė (upė, rio; gatvė, rua). O -a feminino é familiar a quem fala português; já o -s final de namas ou brolis não é marca de plural: namas é uma só casa. Os pronomes seguem o substantivo: um masculino é jis (ele) e um feminino é ji (ela), seja uma pessoa ou uma coisa. Em português, ao falar de uma coisa, normalmente omites o sujeito (é muito velha, a falar da casa); em lituano é normal dizer Jis labai senas, com jis, porque namas é masculino.",
+          "Alguns substantivos fogem à regra e convém aprendê-los à medida que aparecem, como em português aprendes o dia ou a mão. Certos substantivos em -is são femininos: naktis (noite), pilis (castelo), širdis (coração), akis (olho). Alguns em -ė que designam homens são masculinos, precisamente porque se referem a um homem: o primeiro de que vais precisar é dėdė (tio). Há ainda um pequeno grupo em -uo: šuo (cão) e vanduo (água) são masculinos, mas sesuo (irmã) é feminino. Quando uma terminação serve para os dois géneros, como -is, o dicionário indica o género. Nos exemplos, repara como jis e ji seguem o género do substantivo lituano, mesmo quando se trata de uma coisa: o castelo, pilis, é ji."
+        ],
+        "examples": [
+          {
+            "id": "a1-gender-1",
+            "text": "Čia mano namas. Jis labai senas.",
+            "translation": "Esta é a minha casa. É muito velha.",
+            "focus": "Jis",
+            "distractors": [
+              "Ji",
+              "Jie"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-gender-2",
+            "text": "Kur tavo knyga? Ji ant stalo.",
+            "translation": "Onde está o teu livro? Está em cima da mesa.",
+            "focus": "Ji",
+            "distractors": [
+              "Jis",
+              "Jos"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-gender-3",
+            "text": "Tai mano brolis. Jis gyvena Kaune.",
+            "translation": "Este é o meu irmão. Vive em Kaunas.",
+            "focus": "Jis",
+            "distractors": [
+              "Ji",
+              "Jos"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-gender-4",
+            "text": "Ten teka upė. Ji labai švari.",
+            "translation": "Ali corre um rio. É muito limpo.",
+            "focus": "Ji",
+            "distractors": [
+              "Jis",
+              "Jie"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-gender-5",
+            "text": "Mano sūnus? Jis dabar mokykloje.",
+            "translation": "O meu filho? Agora está na escola.",
+            "focus": "Jis",
+            "distractors": [
+              "Ji",
+              "Jos"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-gender-6",
+            "text": "Ten mano dėdė. Jis gydytojas.",
+            "translation": "Aquele ali é o meu tio. É médico.",
+            "focus": "Jis",
+            "distractors": [
+              "Ji",
+              "Jos"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-gender-7",
+            "text": "Ar matai tą pilį? Ji labai sena.",
+            "translation": "Estás a ver aquele castelo? É muito antigo.",
+            "focus": "Ji",
+            "distractors": [
+              "Jis",
+              "Jie"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 2,
+      "label": "Būti: esu, esi, yra",
+      "lesson": {
+        "id": "a1-buti",
+        "level": "a1",
+        "title": "Būti: esu, esi, yra",
+        "summary": "Būti (ser, estar) é irregular: esu, esi, yra, esame, esate, yra. Yra serve para ele, ela, eles e elas, e também quer dizer há. Depois de būti, o substantivo fica no nominativo: Aš esu studentas.",
+        "pattern": [
+          "aš esu, tu esi, jis, ji yra",
+          "mes esame, jūs esate, jie, jos yra",
+          "yra para dizer que algo existe: Čia yra kavinė."
+        ],
+        "body": [
+          "Būti é o verbo mais irregular do lituano e também o mais útil. Um só verbo cobre ser e estar, por isso não tens de escolher: Aš esu studentas (sou estudante) e Mano tėvai yra namie (os meus pais estão em casa) levam o mesmo verbo. O presente é aš esu (sou, estou), tu esi (és, estás), jis ou ji yra (ele ou ela é, está), mes esame (somos, estamos), jūs esate (vocês são, estão, ou o senhor é, está) e jie ou jos yra (eles ou elas são, estão). Como em todos os verbos lituanos, a terceira pessoa tem uma só forma para o singular e o plural: jis yra e jie yra, onde o português distingue é e são. Na conversa vais ouvir também as formas curtas esam e esat em vez de esame e esate; estão bem na fala, mas por escrito usa as formas completas.",
+          "Depois de būti, o substantivo ou o adjetivo que descreve o sujeito fica no nominativo, a forma do dicionário: Aš esu studentas (sou estudante, diz um homem), Aš esu studentė (diz uma mulher), Jis yra gydytojas (ele é médico). O lituano não tem artigos (nem o, nem um), por isso studentas pode ser o estudante ou um estudante, conforme a situação; nas profissões nem darás pela falta, porque em português também se diz sou estudante, sem artigo. Mais à frente vais conhecer outra maneira de dizer o que alguém é, com outro caso; tem uma lição própria.",
+          "Yra tem uma segunda função: quer dizer há. O lugar costuma vir primeiro e a coisa no fim, como em português: Čia yra kavinė (aqui há um café), Mieste yra du parkai (na cidade há dois parques). Tal como há, yra não muda no plural. Ar čia yra bankas? (há algum banco aqui?) é uma pergunta de que qualquer visitante precisa. Atenção: em português, café é o sítio e a bebida; em lituano são duas palavras, kavinė (o café onde se entra) e kava (o café que se bebe).",
+          "Pode omitir-se o verbo? Em frases curtas sobre uma terceira pessoa, yra omite-se muitas vezes na fala e nos títulos de jornal: Jis mokytojas (ele é professor), Oras šiltas (está calor). Esu e esi costumam manter-se, embora também os ouças omitidos numa conversa descontraída. As formas completas estão sempre corretas, por isso usa-as enquanto aprendes."
+        ],
+        "examples": [
+          {
+            "id": "a1-buti-1",
+            "text": "Aš esu studentas.",
+            "translation": "Sou estudante.",
+            "focus": "esu",
+            "distractors": [
+              "esi",
+              "yra",
+              "esame"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-buti-2",
+            "text": "Tu esi labai geras draugas.",
+            "translation": "És muito bom amigo.",
+            "focus": "esi",
+            "distractors": [
+              "esu",
+              "yra"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-buti-3",
+            "text": "Mes esame iš Lietuvos.",
+            "translation": "Somos da Lituânia.",
+            "focus": "esame",
+            "distractors": [
+              "esate",
+              "esu",
+              "yra"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-buti-4",
+            "text": "Ar jūs esate mokytoja?",
+            "translation": "A senhora é professora?",
+            "focus": "esate",
+            "distractors": [
+              "esame",
+              "esi"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-buti-5",
+            "text": "Jie yra broliai.",
+            "translation": "Eles são irmãos.",
+            "focus": "yra",
+            "distractors": [
+              "esame",
+              "esate"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-buti-6",
+            "text": "Ji yra gydytoja.",
+            "translation": "Ela é médica.",
+            "focus": "yra",
+            "distractors": [
+              "esi",
+              "esu"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-buti-7",
+            "text": "Čia yra gera kavinė.",
+            "translation": "Aqui há um bom café.",
+            "focus": "yra",
+            "distractors": [
+              "esu",
+              "esi"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-buti-8",
+            "text": "Mano tėvai yra namie.",
+            "translation": "Os meus pais estão em casa.",
+            "focus": "yra",
+            "distractors": [
+              "esame",
+              "esate"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "būti"
+        ]
+      }
+    },
+    {
+      "row": 3,
+      "label": "Pronomes pessoais: aš, tu, jis, ji, mes, jūs, jie, jos; tu e Jūs",
+      "lesson": {
+        "id": "a1-pronouns",
+        "level": "a1",
+        "title": "Pronomes pessoais: aš, tu, jis, ji, mes, jūs, jie, jos; tu e Jūs",
+        "summary": "Os pronomes sujeito são aš, tu, jis, ji, mes, jūs, jie e jos. No plural há duas formas, como em português: jie para homens ou grupos mistos, jos só para mulheres. Usa tu com os amigos e Jūs para falar com cortesia.",
+        "pattern": [
+          "aš, tu, jis, ji: eu, tu, ele, ela",
+          "mes, jūs, jie, jos: plural (jie para homens ou grupo misto, jos para mulheres)",
+          "tu = trato familiar; Jūs = cortesia, com o verbo no plural"
+        ],
+        "body": [
+          "Os pronomes pessoais no nominativo, o caso do sujeito, são aš (eu), tu (tu, a uma pessoa com quem tens confiança), jis (ele), ji (ela), mes (nós), jūs (vocês, ou uma só pessoa com cortesia), jie (eles, homens ou grupo misto) e jos (elas). Aš escreve-se com minúscula, como eu. Como todos os substantivos têm género, jis e ji também servem para coisas: uma casa, namas, é jis, e uma rua, gatvė, é ji.",
+          "No plural, o lituano faz a mesma escolha que o português entre eles e elas. Jie usa-se para um grupo de homens ou de substantivos masculinos e para qualquer grupo misto; jos, só quando são todas mulheres ou substantivos femininos. Jonas ir Rūta (o Jonas e a Rūta) são jie, Rūta ir Ona são jos, e basta um homem num grupo de mulheres para ser jie. Já mes e jūs não mudam, tal como nós e vocês.",
+          "Tu é para a família, os amigos, as crianças e as pessoas da tua idade num ambiente descontraído. Jūs é para desconhecidos, pessoas mais velhas, colegas que não conheces bem, empregados de loja e funcionários. Há uma diferença importante em relação a o senhor ou a senhora, que em português levam o verbo na terceira pessoa do singular: o Jūs de cortesia leva a segunda pessoa do plural, a mesma forma que se usa para vários, mesmo quando falas com uma só pessoa: Ar Jūs esate iš Vilniaus? (o senhor é de Vílnius?). Em cartas, e-mails e mensagens a uma pessoa, o Jūs de cortesia e as suas formas escrevem-se com maiúscula, em sinal de respeito; quando jūs quer dizer várias pessoas, escreve-se com minúscula. Os lituanos que querem passar a tu costumam propô-lo; até lá, Jūs é a escolha segura.",
+          "Como a terminação do verbo já mostra a pessoa, os lituanos omitem muitas vezes aš, tu, mes e jūs, tal como fazes em português: Dirbu banke (trabalho num banco), Kur gyveni? (onde vives?). Pôr o pronome nunca está errado e dá-lhe algum peso, também como em português: Aš dirbu, o jis ne (eu trabalho, e ele não). Jis, ji, jie e jos mantêm-se mais vezes, porque uma forma como dirba (trabalha, trabalham) não mostra de quem se fala, nem sequer se é um ou são vários."
+        ],
+        "examples": [
+          {
+            "id": "a1-pronouns-1",
+            "text": "Marija ir Ona dirba mokykloje. Jos mokytojos.",
+            "translation": "A Marija e a Ona trabalham numa escola. São professoras.",
+            "focus": "Jos",
+            "distractors": [
+              "Jie",
+              "Ji"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-pronouns-2",
+            "text": "Ten Jonas ir Rūta. Jie mano draugai.",
+            "translation": "Aqueles ali são o Jonas e a Rūta. São meus amigos.",
+            "focus": "Jie",
+            "distractors": [
+              "Jos",
+              "Ji"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-pronouns-3",
+            "text": "Petras? Jis dabar darbe.",
+            "translation": "O Petras? Agora está no trabalho.",
+            "focus": "Jis",
+            "distractors": [
+              "Ji",
+              "Jie"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-pronouns-4",
+            "text": "Mes gyvename Kaune.",
+            "translation": "Nós vivemos em Kaunas.",
+            "focus": "Mes",
+            "distractors": [
+              "Jūs",
+              "Aš"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-pronouns-5",
+            "text": "Ar Jūs kalbate angliškai?",
+            "translation": "Fala inglês?",
+            "focus": "Jūs",
+            "distractors": [
+              "Tu",
+              "Jis"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-pronouns-6",
+            "text": "Tu labai gerai dainuoji.",
+            "translation": "Tu cantas muito bem.",
+            "focus": "Tu",
+            "distractors": [
+              "Jūs",
+              "Aš"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-pronouns-7",
+            "text": "Kur mano rankinė? Ji ant kėdės.",
+            "translation": "Onde está a minha mala? Está em cima da cadeira.",
+            "focus": "Ji",
+            "distractors": [
+              "Jis",
+              "Jie"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-pronouns-8",
+            "text": "Aš dirbu banke.",
+            "translation": "Eu trabalho num banco.",
+            "focus": "Aš",
+            "distractors": [
+              "Tu",
+              "Jis"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 4,
+      "label": "Perguntas: ar e as palavras interrogativas",
+      "lesson": {
+        "id": "a1-questions",
+        "level": "a1",
+        "title": "Perguntas: ar e as palavras interrogativas",
+        "summary": "Uma pergunta de sim ou não começa por ar: Ar tu kalbi lietuviškai? As outras começam por uma palavra interrogativa, como kas, kur, kada, kodėl, kaip, kiek, koks ou kuris, e o resto mantém a ordem da frase afirmativa.",
+        "pattern": [
+          "Ar + frase afirmativa? Ar tu dirbi?",
+          "palavra interrogativa + o resto: Kur tu gyveni? Kiek kainuoja?",
+          "koks, kokia (que, que tipo de); kuris, kuri (qual) concordam com o substantivo"
+        ],
+        "body": [
+          "Para transformar uma afirmação numa pergunta de sim ou não, põe ar à frente e sobe a voz no fim: Tu kalbi lietuviškai (falas lituano) passa a Ar tu kalbi lietuviškai? (falas lituano?). Ar não se traduz: só marca a pergunta. Nada mais muda: o sujeito e o verbo não trocam de lugar. Na fala descontraída, ar omite-se muitas vezes e só a entoação mostra a pergunta, exatamente como em português: Kalbi lietuviškai? A resposta é taip (sim) ou ne (não).",
+          "As outras perguntas começam por uma palavra interrogativa: kas (quem, o quê), kur (onde), kada (quando), kodėl (porquê, porque), kaip (como), kiek (quanto, quantos). Kas serve para quem e para o quê: Kas tai? (quem é? ou o que é isto?), Kas čia gyvena? (quem vive aqui?). Depois da palavra interrogativa, o resto da frase mantém a ordem habitual, e o pronome omite-se muitas vezes: Kur tu gyveni? ou Kur gyveni? (onde vives?). Duas expressões feitas para aprender já: Kiek kainuoja? (quanto custa?) e Kaip sekasi? (como vai isso?).",
+          "Duas palavras interrogativas mudam como os adjetivos, para concordar com o substantivo sobre o qual perguntam, e não só em número, como qual e quais, mas também em género. Koks (que, que tipo de) pergunta por uma qualidade ou uma identidade: Koks tavo vardas? (como te chamas?, à letra qual é o teu nome?), Kokia šiandien diena? (que dia é hoje?); os plurais são kokie e kokios. Kuris (qual) escolhe um entre vários: Kuris autobusas važiuoja į centrą? (qual é o autocarro que vai para o centro?), Kuri tavo kuprinė? (qual é a tua mochila?). Usa koks e kuris com substantivos masculinos e kokia e kuri com femininos: diena (dia) é feminino em lituano, por isso Kokia."
+        ],
+        "examples": [
+          {
+            "id": "a1-questions-1",
+            "text": "Ar tu kalbi lietuviškai?",
+            "translation": "Falas lituano?",
+            "focus": "Ar",
+            "distractors": [
+              "Kas",
+              "Koks"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-questions-2",
+            "text": "Kur tu gyveni? Vilniuje.",
+            "translation": "Onde vives? Em Vílnius.",
+            "focus": "Kur",
+            "distractors": [
+              "Kada",
+              "Kas"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-questions-3",
+            "text": "Kada prasideda pamoka? Rytoj rytą.",
+            "translation": "Quando começa a aula? Amanhã de manhã.",
+            "focus": "Kada",
+            "distractors": [
+              "Kur",
+              "Kas"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-questions-4",
+            "text": "Kodėl tu nevalgai? Aš nealkanas.",
+            "translation": "Porque é que não comes? Não tenho fome.",
+            "focus": "Kodėl",
+            "distractors": [
+              "Kiek",
+              "Kas"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-questions-5",
+            "text": "Kaip sekasi? Ačiū, gerai.",
+            "translation": "Como vai isso? Bem, obrigado.",
+            "focus": "Kaip",
+            "distractors": [
+              "Kas",
+              "Kur"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-questions-6",
+            "text": "Kiek kainuoja kava? Du eurus.",
+            "translation": "Quanto custa o café? Dois euros.",
+            "focus": "Kiek",
+            "distractors": [
+              "Kas",
+              "Koks"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-questions-7",
+            "text": "Kokia šiandien diena? Pirmadienis.",
+            "translation": "Que dia é hoje? Segunda-feira.",
+            "focus": "Kokia",
+            "distractors": [
+              "Koks",
+              "Kokie"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-questions-8",
+            "text": "Kuris autobusas važiuoja į centrą?",
+            "translation": "Qual é o autocarro que vai para o centro?",
+            "focus": "Kuris",
+            "distractors": [
+              "Kuri",
+              "Kas"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "ar",
+          "kas",
+          "kur",
+          "kada",
+          "kodėl",
+          "kaip",
+          "kiek",
+          "koks",
+          "kuris"
+        ]
+      }
+    },
+    {
+      "row": 5,
+      "label": "Dizer que não: ne junto ao verbo, nėra",
+      "lesson": {
+        "id": "a1-negation",
+        "level": "a1",
+        "title": "Dizer que não: ne junto ao verbo, nėra",
+        "summary": "Para negar um verbo, junta ne ao início numa só palavra: dirbu, nedirbu; esu, nesu. Ne e yra fundem-se em nėra. Antes de pronomes e de palavras como mano e čia, e nos contrastes, ne escreve-se separado: ne aš, ne čia, ne mano. A maioria dos adjetivos e advérbios leva-o junto: nealkanas, netoli.",
+        "pattern": [
+          "ne + verbo, numa palavra: nedirbu, nežinau, nesu",
+          "ne + yra = nėra: Jis nėra gydytojas.",
+          "ne separado antes de pronomes e em contrastes: ne aš, ne mano; junto aos adjetivos: nealkanas"
+        ],
+        "body": [
+          "Em lituano, ne (não) junta-se ao verbo e escreve-se com ele numa só palavra: dirbu (trabalho) passa a nedirbu (não trabalho), žinau (sei) passa a nežinau (não sei), kalbame (falamos) passa a nekalbame (não falamos). O lugar é o mesmo do não português, logo antes do verbo; a diferença está na escrita, e o erro típico de quem fala português é escrever ne dirbu, separado. O verbo negativo é simplesmente o positivo com ne- à frente, e a terminação fica igual. Funciona assim em todos os tempos que vais aprender.",
+          "Būti segue a regra: nesu (não sou), nesi (não és), nesame (não somos), nesate (vocês não são). A única forma especial é a terceira pessoa, em que ne e yra se fundem em nėra (não é, não são): Jis nėra gydytojas (ele não é médico). Ne yra nunca se escreve. Nėra também nega o sentido de há: Čia nėra kavinės (aqui não há nenhum café). Nesse uso, a coisa que falta vai para outro caso, o genitivo, que tem uma lição própria.",
+          "Antes de pronomes, possessivos e palavras como čia (aqui) e šiandien (hoje), ne escreve-se separado: ne aš (não eu), ne čia (não aqui), ne mano (não meu), ne šiandien (não hoje). Os adjetivos e os advérbios são diferentes: quando ne simplesmente os transforma no contrário, junta-se a eles numa palavra, como no verbo: nealkanas (sem fome), negerai (mal), netoli (não longe, perto). Só levam ne separado num contraste: ne geras, o puikus (não bom, mas excelente). É assim que se corrige um pormenor: Kaune gyvena ne aš, o mano brolis (quem vive em Kaunas não sou eu, é o meu irmão).",
+          "Sozinho, ne é a resposta não: Ar tu dirbi? Ne, nedirbu (trabalhas? Não, não trabalho). É igual ao português, com dois nãos: o primeiro responde, o segundo nega o verbo, e entre eles vai uma vírgula, como em «Não, não sei». Com palavras como niekas (ninguém), o lituano mantém sempre ne- no verbo: Niekas nežino (ninguém sabe), onde o português, com ninguém antes do verbo, não põe não."
+        ],
+        "examples": [
+          {
+            "id": "a1-negation-1",
+            "text": "Aš šiandien nedirbu.",
+            "translation": "Hoje não trabalho.",
+            "focus": "nedirbu",
+            "distractors": [
+              "ne dirbu",
+              "nedirba",
+              "nedirbi"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-negation-2",
+            "text": "Aš nesu studentas.",
+            "translation": "Não sou estudante.",
+            "focus": "nesu",
+            "distractors": [
+              "ne esu",
+              "nėra",
+              "nesi"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-negation-3",
+            "text": "Jis nėra gydytojas.",
+            "translation": "Ele não é médico.",
+            "focus": "nėra",
+            "distractors": [
+              "ne yra",
+              "nera",
+              "nesu"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-negation-4",
+            "text": "Mes nekalbame vokiškai.",
+            "translation": "Não falamos alemão.",
+            "focus": "nekalbame",
+            "distractors": [
+              "ne kalbame",
+              "nekalbate"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-negation-5",
+            "text": "Kaune gyvena ne aš, o mano brolis.",
+            "translation": "Quem vive em Kaunas não sou eu, é o meu irmão.",
+            "focus": "ne aš",
+            "distractors": [
+              "neaš",
+              "nesu aš"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-negation-6",
+            "text": "Ar tu žinai? Ne, nežinau.",
+            "translation": "Sabes? Não, não sei.",
+            "focus": "nežinau",
+            "distractors": [
+              "ne žinau",
+              "nežinoti"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-negation-7",
+            "text": "Čia ne mano knyga.",
+            "translation": "Este não é o meu livro.",
+            "focus": "ne mano",
+            "distractors": [
+              "nemano",
+              "nesu mano"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-negation-8",
+            "text": "Jie nerūko.",
+            "translation": "Eles não fumam.",
+            "focus": "nerūko",
+            "distractors": [
+              "ne rūko",
+              "nerūkai"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "ne",
+          "nėra"
+        ]
+      }
+    },
+    {
+      "row": 6,
+      "label": "Nominativo plural dos substantivos",
+      "lesson": {
+        "id": "a1-plural",
+        "level": "a1",
+        "title": "Nominativo plural dos substantivos",
+        "summary": "O plural do sujeito depende da terminação do singular: -as passa a -ai, -ys e a maioria dos -is passam a -iai, -us passa a -ūs, -a passa a -os e -ė passa a -ės. Alguns substantivos, como žmogus, žmonės, são irregulares.",
+        "pattern": [
+          "m: vaikas, vaikai; brolis, broliai; arklys, arkliai; sūnus, sūnūs",
+          "f: knyga, knygos; upė, upės; naktis, naktys",
+          "t e d antes de -iai passam a č e dž: medis, medžiai"
+        ],
+        "body": [
+          "O nominativo plural é a forma de um sujeito no plural. Em português, quase todos os plurais se fazem com -s; em lituano, cada terminação do singular tem a sua terminação do plural, por isso aprende-as aos pares. E cuidado com o reflexo português: o -s de vaikas é do singular, e o plural vaikai já não tem -s. Os masculinos em -as levam -ai: vaikas (criança), vaikai; namas (casa), namai. Os em -is e -ys levam -iai, em que o i só amacia a consoante anterior: brolis (irmão), broliai; arklys (cavalo), arkliai. Os em -us levam um -ūs longo: sūnus (filho), sūnūs; turgus (mercado), turgūs.",
+          "Os femininos em -a levam -os: knyga (livro), knygos; mama (mãe), mamos. Os em -ė levam -ės: upė (rio), upės; gatvė (rua), gatvės. Os femininos em -is que viste na lição sobre o género levam -ys: naktis (noite), naktys; akis (olho), akys. Alguns masculinos em -is também levam -ys, como dantis (dente), dantys.",
+          "Com a terminação -iai vêm duas mudanças de escrita: t passa a č (como tch) e d passa a dž (como dj), porque em terminações deste tipo o lituano não escreve ti nem di antes de a, o ou u. Assim, medis (árvore) tem o plural medžiai, e paukštis (pássaro) tem paukščiai. Alguns substantivos frequentes são irregulares. Žmogus (pessoa) tem o plural žmonės (pessoas), e os substantivos em -uo ganham um tema mais longo: šuo (cão), šunys; sesuo (irmã), seserys.",
+          "Lembra-te de que a terceira pessoa do verbo é igual para um e para vários, por isso em Vaikai žaidžia (as crianças estão a brincar) só o substantivo mostra que são várias. Os adjetivos e os pronomes, pelo contrário, têm formas de plural que têm de concordar: Mano vaikai jau dideli (os meus filhos já estão crescidos). O lituano também tem palavras que só existem no plural, como durys (porta) e marškiniai (camisa); é o mesmo fenómeno de as calças ou os óculos, mas com outras palavras. Aprende-as à medida que aparecem."
+        ],
+        "examples": [
+          {
+            "id": "a1-plural-1",
+            "text": "Mano vaikai jau dideli.",
+            "translation": "Os meus filhos já estão crescidos.",
+            "focus": "vaikai",
+            "distractors": [
+              "vaikas",
+              "vaikos"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-plural-2",
+            "text": "Abu mano broliai gyvena Klaipėdoje.",
+            "translation": "Os meus dois irmãos vivem em Klaipėda.",
+            "focus": "broliai",
+            "distractors": [
+              "brolis",
+              "brolai"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-plural-3",
+            "text": "Šios knygos labai įdomios.",
+            "translation": "Estes livros são muito interessantes.",
+            "focus": "knygos",
+            "distractors": [
+              "knyga",
+              "knygai"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-plural-4",
+            "text": "Upės čia labai švarios.",
+            "translation": "Aqui os rios são muito limpos.",
+            "focus": "Upės",
+            "distractors": [
+              "Upė",
+              "Upos"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-plural-5",
+            "text": "Jo sūnūs jau suaugę.",
+            "translation": "Os filhos dele já são adultos.",
+            "focus": "sūnūs",
+            "distractors": [
+              "sūnus",
+              "sūnai"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-plural-6",
+            "text": "Žmonės čia labai draugiški.",
+            "translation": "Aqui as pessoas são muito simpáticas.",
+            "focus": "Žmonės",
+            "distractors": [
+              "Žmogai",
+              "Žmogūs"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-plural-7",
+            "text": "Naktys žiemą labai ilgos.",
+            "translation": "No inverno, as noites são muito compridas.",
+            "focus": "Naktys",
+            "distractors": [
+              "Naktiai",
+              "Naktis",
+              "Naktos"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-plural-8",
+            "text": "Medžiai parke jau žali.",
+            "translation": "As árvores do parque já estão verdes.",
+            "focus": "Medžiai",
+            "distractors": [
+              "Mediai",
+              "Medis"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 7,
+      "label": "Adjetivos no nominativo: geras, gera",
+      "lesson": {
+        "id": "a1-adjectives",
+        "level": "a1",
+        "title": "Adjetivos no nominativo: geras, gera",
+        "summary": "Os adjetivos concordam com o substantivo em género e número, como em português: geras draugas, gera knyga, geri draugai, geros knygos. O tipo em -us faz gražus, graži, gražūs, gražios. O adjetivo costuma vir antes do substantivo.",
+        "pattern": [
+          "geras (m), gera (f); plural geri, geros",
+          "gražus (m), graži (f); plural gražūs, gražios",
+          "adjetivo antes do substantivo: geras draugas, graži gatvė"
+        ],
+        "body": [
+          "O adjetivo lituano muda a terminação para concordar com o substantivo em género e em número, tal como o português faz com bom, boa, bons, boas. O tipo mais comum acaba em -as com um masculino e em -a com um feminino: geras draugas (um bom amigo), gera knyga (um bom livro), naujas namas (uma casa nova), nauja mašina (um carro novo). Repara que o género segue a palavra lituana: namas é masculino, por isso naujas, e mašina é feminino, por isso nauja. No plural, -as passa a -i e -a passa a -os: geri draugai (bons amigos), geros knygos (bons livros). Atenção: o adjetivo masculino no plural acaba em -i, e não em -ai como o substantivo.",
+          "O segundo tipo acaba em -us no masculino e em -i no feminino: gražus miestas (uma cidade bonita), graži gatvė (uma rua bonita). Os plurais são gražūs, com ū longo, e gražios: gražūs miestai, gražios gatvės. Outros adjetivos correntes deste tipo são saldus (doce), brangus (caro), skanus (saboroso) e įdomus (interessante). Um terceiro tipo, mais pequeno, acaba em -is e -ė, como didelis, didelė (grande), com os plurais dideli e didelės.",
+          "Aqui o português engana: diz-se uma casa nova e um bom amigo, mas o adjetivo vem normalmente depois do substantivo. Em lituano, o adjetivo que descreve diretamente um substantivo vem antes dele: geras vyras (um homem bom), graži gatvė (uma rua bonita). O adjetivo também pode vir depois do sujeito, com ou sem būti, e continua a concordar: Kava karšta (o café está quente), Gėlės gražios (as flores são bonitas), Jonas yra aukštas (o Jonas é alto). Os adjetivos também mudam conforme os casos, tal como os substantivos; essas formas vêm mais tarde. Por agora, usa estas formas do nominativo para os sujeitos e depois de būti."
+        ],
+        "examples": [
+          {
+            "id": "a1-adjectives-1",
+            "text": "Jonas yra geras draugas.",
+            "translation": "O Jonas é um bom amigo.",
+            "focus": "geras",
+            "distractors": [
+              "gera",
+              "geri"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-adjectives-2",
+            "text": "Tai labai gera knyga.",
+            "translation": "É um livro muito bom.",
+            "focus": "gera",
+            "distractors": [
+              "geras",
+              "geros"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-adjectives-3",
+            "text": "Vilnius yra gražus miestas.",
+            "translation": "Vílnius é uma cidade bonita.",
+            "focus": "gražus",
+            "distractors": [
+              "graži",
+              "gražūs",
+              "gražas"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-adjectives-4",
+            "text": "Mano sesuo labai graži.",
+            "translation": "A minha irmã é muito bonita.",
+            "focus": "graži",
+            "distractors": [
+              "gražus",
+              "gražia"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-adjectives-5",
+            "text": "Čia gyvena geri žmonės.",
+            "translation": "Aqui vive gente boa.",
+            "focus": "geri",
+            "distractors": [
+              "geros",
+              "geras"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-adjectives-6",
+            "text": "Tavo gėlės labai gražios.",
+            "translation": "As tuas flores são muito bonitas.",
+            "focus": "gražios",
+            "distractors": [
+              "gražūs",
+              "graži"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-adjectives-7",
+            "text": "Mūsų namas didelis.",
+            "translation": "A nossa casa é grande.",
+            "focus": "didelis",
+            "distractors": [
+              "didelė",
+              "didelas"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-adjectives-8",
+            "text": "Kava šiandien karšta.",
+            "translation": "Hoje o café está quente.",
+            "focus": "karšta",
+            "distractors": [
+              "karštas",
+              "karšti"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 8,
+      "label": "Possessivos: mano, tavo, jo, jos, mūsų, jūsų, jų",
+      "lesson": {
+        "id": "a1-possessives",
+        "level": "a1",
+        "title": "Possessivos: mano, tavo, jo, jos, mūsų, jūsų, jų",
+        "summary": "Meu, teu, dele e os outros são mano, tavo, jo, jos, mūsų, jūsų e jų. Nunca mudam, seja qual for o género, o número ou o caso do substantivo: mano brolis, mano sesuo, mano draugai.",
+        "pattern": [
+          "mano, tavo, jo, jos: meu, teu, dele, dela",
+          "mūsų, jūsų, jų: nosso, vosso (ou do senhor), deles ou delas",
+          "nunca mudam: mano brolis, mano sesuo, mano knygos"
+        ],
+        "body": [
+          "As palavras para meu, teu, dele e assim por diante são mano (meu, minha), tavo (teu, tua, a quem tratas por tu), jo (dele), jos (dela), mūsų (nosso), jūsų (vosso, de vocês, ou do senhor) e jų (deles, delas). Vêm antes do substantivo e sem artigo, ao contrário do português, que diz o meu irmão: mano brolis (o meu irmão), tavo telefonas (o teu telemóvel), mūsų butas (o nosso apartamento).",
+          "O grande alívio é que estas palavras nunca mudam. Em português escolhes entre meu, minha, meus e minhas; em lituano, mano fica sempre mano, com um masculino ou um feminino, no singular e no plural, e em todos os casos: mano brolis (o meu irmão), mano sesuo (a minha irmã), mano draugai (os meus amigos), mano knygos (os meus livros). A razão é que, na verdade, são o genitivo, o caso do de, dos pronomes pessoais: mano é à letra de mim, jo de ele, jų de eles.",
+          "Por isso jo e jos funcionam exatamente como dele e dela, e não como seu e sua: escolhe-se pelo dono, não pela coisa possuída. Petras ir jo žmona (o Petras e a mulher dele), Rūta ir jos vyras (a Rūta e o marido dela). O mesmo vale para as coisas: uma casa, namas, é jis, por isso o seu telhado é jo stogas (à letra, o telhado dele), embora em português a casa seja feminina. Jų (deles, delas) serve tanto para jie como para jos. Não confundas jos no sentido de dela com jos no sentido de elas: a frase deixa claro qual é.",
+          "Um limite: quando o dono é o sujeito da mesma frase, como em leio o meu livro, o lituano usa normalmente outra palavra, savo (o próprio, o seu), em vez de mano ou jo. Savo tem uma lição própria. Os exemplos desta lição mantêm o dono fora do sujeito, ou usam tai e būti, por isso mano e os outros estão certos."
+        ],
+        "examples": [
+          {
+            "id": "a1-possessives-1",
+            "text": "Tai mano brolis.",
+            "translation": "Este é o meu irmão.",
+            "focus": "mano",
+            "distractors": [
+              "mane",
+              "manęs"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessives-2",
+            "text": "Kur tavo telefonas?",
+            "translation": "Onde está o teu telemóvel?",
+            "focus": "tavo",
+            "distractors": [
+              "tave",
+              "tu"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessives-3",
+            "text": "Petras ir jo žmona gyvena Kaune.",
+            "translation": "O Petras e a mulher dele vivem em Kaunas.",
+            "focus": "jo",
+            "distractors": [
+              "jis",
+              "jį"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessives-4",
+            "text": "Tai Rūta, o čia jos vyras.",
+            "translation": "Esta é a Rūta, e este é o marido dela.",
+            "focus": "jos",
+            "distractors": [
+              "ji",
+              "jai"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessives-5",
+            "text": "Mūsų butas mažas, bet jaukus.",
+            "translation": "O nosso apartamento é pequeno, mas acolhedor.",
+            "focus": "Mūsų",
+            "distractors": [
+              "Mes",
+              "Mūsas"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessives-6",
+            "text": "Ar tai jūsų automobilis?",
+            "translation": "Este carro é vosso?",
+            "focus": "jūsų",
+            "distractors": [
+              "jūs",
+              "jus"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessives-7",
+            "text": "Tai mūsų kaimynai, o čia jų namas.",
+            "translation": "Estes são os nossos vizinhos, e esta é a casa deles.",
+            "focus": "jų",
+            "distractors": [
+              "jie",
+              "juos"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessives-8",
+            "text": "Čia mano sesuo.",
+            "translation": "Esta é a minha irmã.",
+            "focus": "mano",
+            "distractors": [
+              "mana",
+              "manos"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "mano",
+          "tavo",
+          "mūsų",
+          "jūsų"
+        ]
+      }
+    },
+    {
+      "row": 9,
+      "label": "Este e aquele: šis, tas, toks",
+      "lesson": {
+        "id": "a1-this-that",
+        "level": "a1",
+        "title": "Este e aquele: šis, tas, toks",
+        "summary": "Šis (este) e tas (esse, aquele) concordam com o substantivo: šis namas, ši knyga, šie namai, šios knygos; tas, ta, tie, tos. Toks quer dizer assim, tal. Para apresentar algo usa-se tai, que nunca muda: Tai mano namas.",
+        "pattern": [
+          "šis, ši; plural šie, šios: este, esta, estes, estas",
+          "tas, ta; plural tie, tos: esse, aquele; toks, tokia: assim, tal",
+          "tai nunca muda: Tai mano namas. Tai mano draugai."
+        ],
+        "body": [
+          "Šis quer dizer este e tas quer dizer esse ou aquele: o lituano tem só duas palavras onde o português tem três (este, esse, aquele). Ambas concordam com o substantivo, como um adjetivo e como em português: šis namas (esta casa), ši knyga (este livro), šie namai (estas casas), šios knygos (estes livros); tas vyras (aquele homem), ta moteris (aquela mulher), tie vyrai (aqueles homens), tos moterys (aquelas mulheres). Mais uma vez, o género é o da palavra lituana: namas é masculino, por isso šis, mesmo que em português se diga esta casa. Na fala do dia a dia vais ouvir também šitas e šita, que querem dizer o mesmo que šis e ši.",
+          "Toks (assim, tal, deste tipo) funciona da mesma maneira: toks namas (uma casa assim, uma casa como essa), tokia diena (um dia assim), tokie žmonės (pessoas assim), tokios gėlės (flores assim). É a resposta natural a koks? (que tipo de?), e aparece muitas vezes com um adjetivo: toks gražus miestas (uma cidade tão bonita).",
+          "Para apresentar ou identificar algo, o lituano usa tai, uma palavra que nunca muda: Tai mano namas (esta é a minha casa), Tai mano sesuo (esta é a minha irmã), Tai mano tėvai (estes são os meus pais). Em português, o demonstrativo concorda (esta é, estes são); tai não concorda com nada, por isso fica tai antes de um feminino ou de um plural, como isto ou isso. Compara Tai mano namas, uma frase completa, com Šis namas yra mano (esta casa é minha), em que šis faz parte do sujeito. Sozinho, tai também quer dizer isso: Tai gerai (isso é bom, está bem)."
+        ],
+        "examples": [
+          {
+            "id": "a1-this-that-1",
+            "text": "Šis namas labai senas.",
+            "translation": "Esta casa é muito velha.",
+            "focus": "Šis",
+            "distractors": [
+              "Ši",
+              "Šie"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-this-that-2",
+            "text": "Ši knyga labai įdomi.",
+            "translation": "Este livro é muito interessante.",
+            "focus": "Ši",
+            "distractors": [
+              "Šis",
+              "Šios"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-this-that-3",
+            "text": "Tas vyras yra mano dėdė.",
+            "translation": "Aquele homem é o meu tio.",
+            "focus": "Tas",
+            "distractors": [
+              "Ta",
+              "Tie"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-this-that-4",
+            "text": "Tos gėlės labai gražios.",
+            "translation": "Aquelas flores são muito bonitas.",
+            "focus": "Tos",
+            "distractors": [
+              "Tie",
+              "Ta"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-this-that-5",
+            "text": "Šie obuoliai labai saldūs.",
+            "translation": "Estas maçãs são muito doces.",
+            "focus": "Šie",
+            "distractors": [
+              "Šios",
+              "Šis"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-this-that-6",
+            "text": "Tai mano tėvai.",
+            "translation": "Estes são os meus pais.",
+            "focus": "Tai",
+            "distractors": [
+              "Tas",
+              "Šis"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-this-that-7",
+            "text": "Toks namas labai brangus.",
+            "translation": "Uma casa assim é muito cara.",
+            "focus": "Toks",
+            "distractors": [
+              "Tokia",
+              "Tokie"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-this-that-8",
+            "text": "Tokios gėlės auga tik kalnuose.",
+            "translation": "Flores assim só crescem nas montanhas.",
+            "focus": "Tokios",
+            "distractors": [
+              "Tokie",
+              "Toks"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "šis",
+          "tas",
+          "toks",
+          "tai"
+        ]
+      }
+    },
+    {
+      "row": 10,
+      "label": "Presente: verbos em -a (dirbti: dirba)",
+      "lesson": {
+        "id": "a1-present-a",
+        "level": "a1",
+        "title": "Presente: verbos em -a (dirbti: dirba)",
+        "summary": "Os verbos cuja terceira pessoa acaba em -a, como dirbti (trabalhar), fazem dirbu, dirbi, dirba, dirbame, dirbate, dirba. A terceira pessoa tem uma só forma para ele, ela, eles e elas.",
+        "pattern": [
+          "aš dirbu, tu dirbi, jis, ji dirba",
+          "mes dirbame, jūs dirbate, jie, jos dirba",
+          "com i que amacia: gerti: geriu, geri, geria"
+        ],
+        "body": [
+          "No presente, os verbos lituanos dividem-se em três grupos, como os portugueses em -ar, -er e -ir; mas o grupo não se vê pelo infinitivo, e sim pela vogal da terceira pessoa: -a, -i ou -o. Esta lição trata do grupo maior, os verbos em -a, como dirbti (trabalhar), cuja terceira pessoa é dirba (trabalha). Tira o -a e fica o tema do presente, dirb-. Depois juntam-se as terminações: aš dirbu (trabalho), tu dirbi (trabalhas), jis ou ji dirba (ele ou ela trabalha), mes dirbame (trabalhamos), jūs dirbate (vocês trabalham), jie ou jos dirba (eles ou elas trabalham).",
+          "A terceira pessoa é uma só forma para o singular e o plural: jis dirba e jie dirba, onde o português diz trabalha e trabalham. É o sujeito ou o contexto que mostra de quem se fala: Mama dirba (a mãe trabalha), Tėvai dirba (os pais trabalham). Na fala, dirbame e dirbate encurtam-se muitas vezes em dirbam e dirbat; está bem na conversa, mas por escrito usa as formas completas. O presente cobre tanto trabalho como estou a trabalhar: Dabar dirbu quer dizer agora estou a trabalhar.",
+          "Muitos verbos frequentes pertencem a este grupo: gyventi (viver: gyvenu, gyveni, gyvena), kalbėti (falar: kalbu, kalbi, kalba), eiti (ir: einu, eini, eina). Alguns têm o i que amacia a consoante antes das terminações e mantêm-no em todas as formas exceto na de tu: gerti (beber: geriu, geri, geria, geriame, geriate), žaisti (jogar, brincar: žaidžiu, žaidi, žaidžia). O infinitivo não diz o grupo: kalbėti parece-se com os verbos em -i da próxima lição, mas o presente é kalba. É por isso que os dicionários dão a terceira pessoa de todos os verbos, como explica a lição sobre as três formas principais."
+        ],
+        "examples": [
+          {
+            "id": "a1-present-a-1",
+            "text": "Aš dirbu banke.",
+            "translation": "Trabalho num banco.",
+            "focus": "dirbu",
+            "distractors": [
+              "dirba",
+              "dirbi"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-a-2",
+            "text": "Tu labai gerai kalbi lietuviškai.",
+            "translation": "Falas lituano muito bem.",
+            "focus": "kalbi",
+            "distractors": [
+              "kalbu",
+              "kalba"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-a-3",
+            "text": "Mano mama dirba ligoninėje.",
+            "translation": "A minha mãe trabalha num hospital.",
+            "focus": "dirba",
+            "distractors": [
+              "dirbu",
+              "dirbame"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-a-4",
+            "text": "Mes gyvename Kaune.",
+            "translation": "Vivemos em Kaunas.",
+            "focus": "gyvename",
+            "distractors": [
+              "gyvenate",
+              "gyvena"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-a-5",
+            "text": "Ar jūs geriate kavą?",
+            "translation": "Vocês bebem café?",
+            "focus": "geriate",
+            "distractors": [
+              "geriame",
+              "gerate"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-a-6",
+            "text": "Jie dirba kartu.",
+            "translation": "Eles trabalham juntos.",
+            "focus": "dirba",
+            "distractors": [
+              "dirbate",
+              "dirbu"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-a-7",
+            "text": "Aš einu namo.",
+            "translation": "Vou para casa.",
+            "focus": "einu",
+            "distractors": [
+              "eina",
+              "eini"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-a-8",
+            "text": "Ar tu dažnai žaidi futbolą?",
+            "translation": "Jogas futebol muitas vezes?",
+            "focus": "žaidi",
+            "distractors": [
+              "žaidžia",
+              "žaidžiu"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "dirbti",
+          "gyventi",
+          "kalbėti",
+          "gerti"
+        ]
+      }
+    },
+    {
+      "row": 11,
+      "label": "Presente: verbos em -i (tikėti: tiki)",
+      "lesson": {
+        "id": "a1-present-i",
+        "level": "a1",
+        "title": "Presente: verbos em -i (tikėti: tiki)",
+        "summary": "Os verbos cuja terceira pessoa acaba em -i, como tikėti (acreditar), fazem tikiu, tiki, tiki, tikime, tikite, tiki. Neste grupo, tu e jis partilham a mesma forma: tu tiki, jis tiki.",
+        "pattern": [
+          "aš tikiu, tu tiki, jis, ji tiki",
+          "mes tikime, jūs tikite, jie, jos tiki",
+          "sobretudo verbos em -ėti: norėti, nori; mylėti, myli; žiūrėti, žiūri"
+        ],
+        "body": [
+          "O segundo grupo de verbos tem -i na terceira pessoa: tikėti (acreditar), tiki (acredita). As terminações têm i onde os verbos em -a têm a: aš tikiu (acredito), tu tiki (acreditas), jis ou ji tiki (ele ou ela acredita), mes tikime (acreditamos), jūs tikite (vocês acreditam), jie ou jos tiki (eles ou elas acreditam). A forma de aš acaba em -iu, em que o i só amacia a consoante antes do u: tikiu, noriu (quero).",
+          "Neste grupo, tu e jis partilham a forma: tu tiki e jis tiki, tu nori (queres) e ji nori (ela quer). É o sujeito ou o contexto que mostra de quem se fala, Como em todos os grupos, a terceira pessoa serve também para o plural: jis tiki, jie tiki. Uma só forma, tiki, cobre portanto tu, ele, ela e eles.",
+          "A maioria dos verbos deste grupo tem o infinitivo em -ėti: norėti (querer: noriu, nori), turėti (ter: turiu, turi), mylėti (amar: myliu, myli), žiūrėti (ver, olhar: žiūriu, žiūri), girdėti (ouvir: girdžiu, girdi), sėdėti (estar sentado: sėdžiu, sėdi). Em girdžiu e sėdžiu, o d antes do i que amacia passa a dž, a mesma mudança de medis, medžiai (árvore, árvores). Mas -ėti é só uma pista: kalbėti (falar) faz kalba e pertence aos verbos em -a, e mokėti (saber fazer) faz moka. Confirma sempre a terceira pessoa no dicionário."
+        ],
+        "examples": [
+          {
+            "id": "a1-present-i-1",
+            "text": "Aš tikiu, kad viskas bus gerai.",
+            "translation": "Acredito que tudo vai correr bem.",
+            "focus": "tikiu",
+            "distractors": [
+              "tiki",
+              "tikau",
+              "tikime"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-i-2",
+            "text": "Ar tu mane myli?",
+            "translation": "Amas-me?",
+            "focus": "myli",
+            "distractors": [
+              "myliu",
+              "mylai"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-i-3",
+            "text": "Mes norime kavos.",
+            "translation": "Queríamos um café.",
+            "focus": "norime",
+            "distractors": [
+              "norame",
+              "norite",
+              "noriu"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-i-4",
+            "text": "Ką jūs žiūrite?",
+            "translation": "O que estão a ver?",
+            "focus": "žiūrite",
+            "distractors": [
+              "žiūrate",
+              "žiūrime"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-i-5",
+            "text": "Ji sėdi prie lango.",
+            "translation": "Ela está sentada à janela.",
+            "focus": "sėdi",
+            "distractors": [
+              "sėdime",
+              "sėdžia",
+              "sėdu"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-i-6",
+            "text": "Kaimynai girdi muziką.",
+            "translation": "Os vizinhos ouvem a música.",
+            "focus": "girdi",
+            "distractors": [
+              "girdite",
+              "girdžia"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-i-7",
+            "text": "Mes kalbame lietuviškai.",
+            "translation": "Falamos lituano.",
+            "focus": "kalbame",
+            "distractors": [
+              "kalbime",
+              "kalbate"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-i-8",
+            "text": "Tu visada tyli.",
+            "translation": "Estás sempre tão calado.",
+            "focus": "tyli",
+            "distractors": [
+              "tylai",
+              "tyliu"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "tikėti",
+          "norėti",
+          "mylėti",
+          "žiūrėti"
+        ]
+      }
+    },
+    {
+      "row": 12,
+      "label": "Presente: verbos em -o (skaityti: skaito)",
+      "lesson": {
+        "id": "a1-present-o",
+        "level": "a1",
+        "title": "Presente: verbos em -o (skaityti: skaito)",
+        "summary": "Os verbos cuja terceira pessoa acaba em -o, como skaityti (ler), fazem skaitau, skaitai, skaito, skaitome, skaitote, skaito. Muitos verbos em -yti e -oti pertencem a este grupo.",
+        "pattern": [
+          "aš skaitau, tu skaitai, jis, ji skaito",
+          "mes skaitome, jūs skaitote, jie, jos skaito",
+          "muitos verbos em -yti e -oti: rašyti, rašo; žinoti, žino"
+        ],
+        "body": [
+          "O terceiro grupo tem -o na terceira pessoa: skaityti (ler), skaito (lê). As terminações são aš skaitau (leio), tu skaitai (lês), jis ou ji skaito (ele ou ela lê), mes skaitome (lemos), jūs skaitote (vocês leem), jie ou jos skaito (eles ou elas leem). As formas de aš e de tu acabam em -au e -ai, e não em -u e -i como nos outros dois grupos, o que torna este grupo fácil de reconhecer.",
+          "A maioria dos verbos deste grupo tem o infinitivo em -yti ou -oti: rašyti (escrever: rašau, rašai, rašo), valgyti (comer: valgau, valgo), daryti (fazer: darau, daro), matyti (ver: matau, mato), žinoti (saber: žinau, žino), klausyti (ouvir, escutar: klausau, klauso). Ką tu darai? (o que estás a fazer?) é uma das primeiras perguntas que vais ouvir.",
+          "Cuidado com os verbos em -uoti e -auti, que parecem semelhantes mas pertencem ao grupo em -a: dainuoti (cantar) faz dainuoju, dainuoji, dainuoja, e keliauti (viajar) faz keliauju, keliauja. Como sempre, é a vogal da terceira pessoa que decide o grupo: quando sabes rašo, sabes também rašau e rašome. Na fala, as formas de mes e jūs também se encurtam aqui: skaitom, skaitot."
+        ],
+        "examples": [
+          {
+            "id": "a1-present-o-1",
+            "text": "Aš skaitau laikraštį.",
+            "translation": "Estou a ler o jornal.",
+            "focus": "skaitau",
+            "distractors": [
+              "skaitu",
+              "skaito",
+              "skaitai"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-o-2",
+            "text": "Ką tu darai?",
+            "translation": "O que estás a fazer?",
+            "focus": "darai",
+            "distractors": [
+              "dari",
+              "darau",
+              "daro"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-o-3",
+            "text": "Jis rašo laišką.",
+            "translation": "Ele está a escrever uma carta.",
+            "focus": "rašo",
+            "distractors": [
+              "raša",
+              "rašau"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-o-4",
+            "text": "Mes valgome pietus.",
+            "translation": "Estamos a almoçar.",
+            "focus": "valgome",
+            "distractors": [
+              "valgame",
+              "valgote"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-o-5",
+            "text": "Ar jūs žinote, kur stotis?",
+            "translation": "Sabem onde fica a estação?",
+            "focus": "žinote",
+            "distractors": [
+              "žinate",
+              "žinome"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-o-6",
+            "text": "Jie klauso muzikos.",
+            "translation": "Eles estão a ouvir música.",
+            "focus": "klauso",
+            "distractors": [
+              "klausote",
+              "klausa"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-o-7",
+            "text": "Mano sesuo gražiai dainuoja.",
+            "translation": "A minha irmã canta muito bem.",
+            "focus": "dainuoja",
+            "distractors": [
+              "dainuo",
+              "dainuoji"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-o-8",
+            "text": "Ar tu matai tą namą?",
+            "translation": "Estás a ver aquela casa?",
+            "focus": "matai",
+            "distractors": [
+              "mati",
+              "matau"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "skaityti",
+          "rašyti",
+          "žinoti",
+          "daryti"
+        ]
+      }
+    },
+    {
+      "row": 13,
+      "label": "As três formas principais do verbo",
+      "lesson": {
+        "id": "a1-three-forms",
+        "level": "a1",
+        "title": "As três formas principais do verbo",
+        "summary": "Os dicionários apresentam cada verbo com três formas: o infinitivo, a terceira pessoa do presente e a terceira pessoa do pretérito, como dirbti, dirba, dirbo ou eiti, eina, ėjo. A partir destas três constroem-se todas as outras formas.",
+        "pattern": [
+          "infinitivo, 3.ª pessoa do presente, 3.ª pessoa do passado",
+          "dirbti, dirba, dirbo; tikėti, tiki, tikėjo; skaityti, skaito, skaitė",
+          "eiti, eina, ėjo: os irregulares aprendem-se em conjunto"
+        ],
+        "body": [
+          "Um dicionário ou uma lista de vocabulário lituana apresenta cada verbo com três formas: o infinitivo (dirbti, trabalhar), a terceira pessoa do presente (dirba, trabalha) e a terceira pessoa do pretérito (dirbo, trabalhou). Os dicionários portugueses dão só o infinitivo, e as conjugações tiram-se das tabelas; em lituano, aprende cada verbo novo como este conjunto de três. Juntas, as três formas dizem quase tudo sobre o comportamento do verbo.",
+          "Cada forma é a chave de uma parte do verbo. O infinitivo, que acaba em -ti, é a forma que se usa depois de verbos como noriu (quero): Noriu dirbti (quero trabalhar). É também a base do futuro e do imperativo, que vêm mais tarde. A terceira pessoa do presente diz o grupo do presente, como mostraram as três últimas lições: dirba é um verbo em -a, tiki (acredita) um verbo em -i, skaito (lê) um verbo em -o; tira a vogal e junta as terminações desse grupo. A terceira pessoa do pretérito acaba em -o ou em -ė, e essa vogal decide do mesmo modo as terminações do pretérito, que tem uma lição própria. Esse pretérito serve tanto para escreveu como para escrevia ou estava a escrever: Vakar Rūta rašė laišką mamai (ontem a Rūta estava a escrever uma carta à mãe).",
+          "Em muitos verbos, as três formas partilham o mesmo tema: dirbti, dirba, dirbo; gyventi, gyvena, gyveno (viver); rašyti, rašo, rašė (escrever). Noutros, o tema muda, e são exatamente esses os verbos que não se podem adivinhar: eiti, eina, ėjo (ir); gerti, geria, gėrė (beber); tikėti, tiki, tikėjo (acreditar). Repara também que os grupos do presente e do pretérito são independentes: skaityti, skaito, skaitė (ler) é um verbo em -o no presente, mas tem -ė no pretérito.",
+          "Quando encontras um verbo num texto, faz o caminho inverso até à forma do dicionário. Ėjo é uma forma do pretérito, e o dicionário regista-a em eiti; gėrė está em gerti. Os dicionários usam o infinitivo como entrada, por isso encontrá-lo é o primeiro passo para perceber um verbo novo."
+        ],
+        "examples": [
+          {
+            "id": "a1-three-forms-1",
+            "text": "Vakar jis dirbo iki devynių.",
+            "translation": "Ontem ele trabalhou até às nove.",
+            "focus": "dirbo",
+            "distractors": [
+              "dirba",
+              "dirbti"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-three-forms-2",
+            "text": "Dabar ji eina į darbą.",
+            "translation": "Agora ela vai para o trabalho.",
+            "focus": "eina",
+            "distractors": [
+              "ėina",
+              "eiti"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-three-forms-3",
+            "text": "Vakar vaikai ėjo į kiną.",
+            "translation": "Ontem as crianças foram ao cinema.",
+            "focus": "ėjo",
+            "distractors": [
+              "eina",
+              "eiti",
+              "ėja"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-three-forms-4",
+            "text": "Aš noriu skaityti šią knygą.",
+            "translation": "Quero ler este livro.",
+            "focus": "skaityti",
+            "distractors": [
+              "skaito",
+              "skaitė"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-three-forms-5",
+            "text": "Jonas dabar geria arbatą.",
+            "translation": "Agora o Jonas está a beber chá.",
+            "focus": "geria",
+            "distractors": [
+              "gėria",
+              "gerti"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-three-forms-6",
+            "text": "Vakar Rūta rašė laišką mamai.",
+            "translation": "Ontem a Rūta estava a escrever uma carta à mãe.",
+            "focus": "rašė",
+            "distractors": [
+              "rašo",
+              "rašyti"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-three-forms-7",
+            "text": "Anksčiau jie gyveno Kaune.",
+            "translation": "Antes, eles viviam em Kaunas.",
+            "focus": "gyveno",
+            "distractors": [
+              "gyvena",
+              "gyventi"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "dirbti",
+          "eiti",
+          "tikėti",
+          "skaityti"
+        ]
+      }
+    },
+    {
+      "row": 14,
+      "label": "O complemento direto: acusativo",
+      "lesson": {
+        "id": "a1-accusative",
+        "level": "a1",
+        "title": "O complemento direto: acusativo",
+        "summary": "O complemento direto do verbo vai para o acusativo: Skaitau knygą. As terminações do singular são simples: -ą para os substantivos em -as e -a, -į para os em -is e -ys, -ų para os em -us e -ę para os em -ė.",
+        "pattern": [
+          "-as e -a: -ą (vaikas, vaiką; knyga, knygą)",
+          "-is e -ys: -į (brolis, brolį; obuolys, obuolį)",
+          "-us: -ų (sūnus, sūnų); -ė: -ę (upė, upę)"
+        ],
+        "body": [
+          "Os substantivos lituanos mudam de terminação para mostrar a sua função na frase. Estas formas chamam-se casos, e os sete casos têm uma lição própria. O português não tem casos nos substantivos: a função vê-se pela ordem das palavras e pelas preposições, e só os pronomes guardam restos (ele, o, lhe). Depois do nominativo, o primeiro caso a aprender é o acusativo, o caso do complemento direto: a pessoa ou a coisa que sofre a ação. Em Skaitau knygą (estou a ler um livro), knyga (livro) é o complemento direto e leva a terminação de acusativo -ą. Como é a terminação que marca o complemento, a ordem é livre: Knygą skaitau quer dizer também estou a ler um livro, com um pouco mais de peso no livro.",
+          "As terminações do singular são simples e regulares. Os substantivos em -as e em -a acabam ambos em -ą: vaikas (criança) passa a vaiką, knyga passa a knygą. Os em -is e -ys acabam em -į: brolis (irmão) passa a brolį, obuolys (maçã) passa a obuolį, e o mesmo acontece aos femininos em -is: naktis (noite) passa a naktį. Os em -us acabam em -ų: sūnus (filho) passa a sūnų. Os em -ė acabam em -ę: upė (rio) passa a upę. As letras com gancho são vogais longas, como viste na lição sobre a leitura, e não vogais nasais: ą não se lê como o ã de mãe; diz simplesmente um a mais longo que o a final de knyga; nesta palavra, além disso, o acento tónico muda de lugar, como mostram os acentos na aplicação.",
+          "Os adjetivos e as palavras šis e tas levam o mesmo tipo de terminação: Perku naują knygą (estou a comprar um livro novo), Matau tą namą (vejo aquela casa). Há dois pontos que vêm mais tarde. Depois de um verbo negativo, o complemento vai para outro caso, o genitivo: Skaitau knygą, mas Neskaitau knygos (não estou a ler o livro); essa regra tem uma lição própria, e é ela que explica Aš nematau autobuso, no último exemplo. E o plural tem as suas próprias formas de acusativo, que vais aprender com os outros casos do plural."
+        ],
+        "examples": [
+          {
+            "id": "a1-accusative-1",
+            "text": "Aš skaitau knygą.",
+            "translation": "Estou a ler um livro.",
+            "focus": "knygą",
+            "distractors": [
+              "knyga",
+              "knygos"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-accusative-2",
+            "text": "Ji augina vaiką viena.",
+            "translation": "Ela está a criar o filho sozinha.",
+            "focus": "vaiką",
+            "distractors": [
+              "vaikas",
+              "vaikui"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-accusative-3",
+            "text": "Aš dažnai lankau brolį.",
+            "translation": "Visito muitas vezes o meu irmão.",
+            "focus": "brolį",
+            "distractors": [
+              "brolis",
+              "brolą"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-accusative-4",
+            "text": "Jie turi sūnų ir dukterį.",
+            "translation": "Eles têm um filho e uma filha.",
+            "focus": "sūnų",
+            "distractors": [
+              "sūną",
+              "sūnį"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-accusative-5",
+            "text": "Ar tu geri kavą?",
+            "translation": "Bebes café?",
+            "focus": "kavą",
+            "distractors": [
+              "kava",
+              "kavę"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-accusative-6",
+            "text": "Iš lango matome upę.",
+            "translation": "Da janela vemos o rio.",
+            "focus": "upę",
+            "distractors": [
+              "upė",
+              "upą"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-accusative-7",
+            "text": "Aš perku obuolį.",
+            "translation": "Estou a comprar uma maçã.",
+            "focus": "obuolį",
+            "distractors": [
+              "obuolys",
+              "obuolą"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-accusative-8",
+            "text": "Aš nematau autobuso.",
+            "translation": "Não vejo o autocarro.",
+            "focus": "autobuso",
+            "distractors": [
+              "autobusą",
+              "autobusas"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,2085 @@
+{
+  "level": {
+    "id": "b1"
+  },
+  "rows": [
+    {
+      "row": 1,
+      "label": "O condicional: norėčiau, dirbčiau",
+      "lesson": {
+        "id": "b1-conditional",
+        "level": "b1",
+        "title": "O condicional: norėčiau, dirbčiau",
+        "summary": "O condicional forma-se a partir do infinitivo: tira-se o -ti e junta-se -čiau, -tum, -tų, -tume, -tumėte. Corresponde ao condicional português e torna os pedidos educados: Norėčiau kavos (queria um café), Ar galėtumėte padėti? (poderia ajudar?)",
+        "pattern": [
+          "infinitivo sem -ti + čiau, tum, tų, tume, tumėte, tų: dirbčiau, dirbtum, dirbtų",
+          "pedido educado: Norėčiau kavos. Ar galėtumėte man padėti?",
+          "conselho: Tu turėtum daugiau ilsėtis."
+        ],
+        "body": [
+          "O modo condicional lituano corresponde ao condicional português (trabalharia, gostaria). É uma das formas mais fáceis de construir e nasce, tal como em português (trabalhar → trabalharia), do infinitivo: tira-se o -ti e juntam-se as terminações de pessoa. De dirbti (trabalhar): aš dirbčiau (eu trabalharia), tu dirbtum, jis, ji, jie e jos dirbtų, mes dirbtume, jūs dirbtumėte. Funciona da mesma maneira em todos os verbos, seja qual for o seu presente: norėti (querer) dá norėčiau, galėti (poder) dá galėčiau, būti (ser, estar) dá būčiau, važiuoti (ir de veículo) dá važiuotume, skaityti (ler) dá skaitytų. Como nos outros tempos, a terceira pessoa tem uma só forma para ele, ela, eles e elas. Para «nós» as gramáticas dão também uma forma mais longa, dirbtumėme; é correta, mas dirbtume é a que mais vais ouvir. A negação junta-se como sempre: nedirbčiau (eu não trabalharia).",
+          "O primeiro uso do dia a dia é a cortesia. Noriu (quero) está bem entre amigos, mas numa loja, num café ou com desconhecidos os lituanos suavizam-no para norėčiau (gostaria, queria): Norėčiau kavos (queria um café). Repara no genitivo kavos: norėti (querer) pede o genitivo da coisa desejada, como já viste em Noriu kavos. As perguntas ficam educadas da mesma maneira: Ar galėtumėte man padėti? (poderia ajudar-me?) Ar galėtum atidaryti langą? (poderias abrir a janela?) Ką jūs man patartumėte? (o que me aconselharia?) A forma de jūs em -tumėte é a maneira educada de falar com uma pessoa que não conheces bem, como o português «o senhor» ou «a senhora», embora jūs seja gramaticalmente uma segunda pessoa do plural.",
+          "O condicional de turėti (ter) quer dizer «dever»: Tu turėtum daugiau ilsėtis (devias descansar mais). Reikėtų (seria preciso) funciona da mesma forma, com o dativo: Tau reikėtų pailsėti (precisavas de descansar um pouco). Estas formas são mais suaves do que turi (tens de) e reikia (é preciso). O condicional também aparece sozinho, para o que aconteceria noutras circunstâncias: Jie niekada taip nepasakytų (eles nunca diriam uma coisa dessas). Būtų gerai (seria bom) é uma expressão que vais usar a toda a hora. As condições com jei (se) têm lições próprias.",
+          "Uma armadilha para quem fala português: em Portugal o imperfeito faz muitas vezes o trabalho do condicional («queria um café», «se pudesse, ia»), e o mesmo imperfeito serve para hábitos do passado («quando era pequeno, brincava no pátio»). Em lituano estes usos separam-se. O condicional nunca serve para hábitos: uma ação repetida no passado leva o passado frequentativo em -davo, que corresponde ao imperfeito habitual e tem a sua própria lição: Kai buvau mažas, dažnai žaisdavau kieme (quando era pequeno, brincava muitas vezes no pátio). E o -davo nunca serve para pedir com cortesia: aí só o condicional está certo."
+        ],
+        "examples": [
+          {
+            "id": "b1-conditional-1",
+            "text": "Aš norėčiau puodelio kavos su pienu.",
+            "translation": "Queria uma chávena de café com leite.",
+            "focus": "norėčiau",
+            "distractors": [
+              "norėtų",
+              "norėtum",
+              "norėtumėte"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-conditional-2",
+            "text": "Atsiprašau, ar jūs galėtumėte man padėti?",
+            "translation": "Desculpe, poderia ajudar-me?",
+            "focus": "galėtumėte",
+            "distractors": [
+              "galėtume",
+              "galėčiau",
+              "galėtum"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-conditional-3",
+            "text": "Mes mielai važiuotume prie jūros.",
+            "translation": "Iríamos com todo o gosto até à praia.",
+            "focus": "važiuotume",
+            "distractors": [
+              "važiuočiau",
+              "važiuotų",
+              "važiuotumėte"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-conditional-4",
+            "text": "Tu turėtum daugiau ilsėtis.",
+            "translation": "Devias descansar mais.",
+            "focus": "turėtum",
+            "distractors": [
+              "turėčiau",
+              "turėtų",
+              "turėtumėte"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-conditional-5",
+            "text": "Jie niekada taip nepasakytų.",
+            "translation": "Eles nunca diriam uma coisa dessas.",
+            "focus": "nepasakytų",
+            "distractors": [
+              "nepasakyčiau",
+              "nepasakytume",
+              "pasakytų"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-conditional-6",
+            "text": "Kokią knygą jūs man patartumėte?",
+            "translation": "Que livro me aconselharia?",
+            "focus": "patartumėte",
+            "distractors": [
+              "patartume",
+              "patarčiau",
+              "patartų"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-conditional-7",
+            "text": "Kai buvau mažas, dažnai žaisdavau kieme.",
+            "translation": "Quando era pequeno, brincava muitas vezes no pátio.",
+            "focus": "žaisdavau",
+            "distractors": [
+              "žaisčiau",
+              "žaistų",
+              "žaistum"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "norėti",
+          "galėti",
+          "turėti",
+          "būti"
+        ]
+      }
+    },
+    {
+      "row": 2,
+      "label": "Condições reais: jei, jeigu",
+      "lesson": {
+        "id": "b1-if-real",
+        "level": "b1",
+        "title": "Condições reais: jei, jeigu",
+        "summary": "Jei e jeigu (se) introduzem uma condição que pode mesmo acontecer. Uma condição futura leva o futuro depois de jei, onde o português usa o futuro do conjuntivo: Jei lis, liksime namie (se chover, ficamos em casa). As verdades gerais levam o presente.",
+        "pattern": [
+          "Jei / Jeigu + futuro, futuro: Jei lis, liksime namie.",
+          "Jei + presente, presente: Jei lyja, mes važiuojame autobusu.",
+          "Jei + presente ou passado, imperativo: Jei pavargai, pailsėk."
+        ],
+        "body": [
+          "Jei e jeigu querem ambos dizer «se» e são intercambiáveis: jei é mais curto e um pouco mais frequente na escrita, jeigu é igualmente bom na fala. Introduzem uma condição real, que pode muito bem cumprir-se. A oração com jei pode vir antes ou depois, e uma vírgula separa-a sempre da oração principal: Jei lis, liksime namie (se chover, ficamos em casa), ou Liksime namie, jei lis.",
+          "A questão está no tempo verbal, e aqui o português até ajuda. Para uma condição futura não dizes normalmente «se chove amanhã», mas «se chover amanhã», com o futuro do conjuntivo: também o português marca o futuro depois de «se». O lituano faz o mesmo, mas com o futuro comum, porque não tem conjuntivo, e o resultado vai normalmente também para o futuro. Jei rytoj lis, liksime namie (se amanhã chover, ficamos em casa): lis é o futuro de lyti (chover), liksime o futuro de likti (ficar). Jeigu tu vakare turėsi laiko, paskambink man (se tiveres tempo à noite, liga-me): turėsi é «terás», onde tu dizes «tiveres». Quem diz Jei rytoj lyja, com o presente, é compreendido, e na fala descontraída às vezes ouve-se o presente, mas a forma padrão é o futuro, e é essa que deves usar.",
+          "O presente usa-se quando a condição diz respeito ao momento atual ou ao que acontece em geral. Para um hábito ou uma verdade geral, as duas orações levam o presente: Jei lyja, mes visada važiuojame autobusu (se chove, vamos sempre de autocarro). Para algo que vale neste momento, o resultado é muitas vezes um imperativo ou uma sugestão: Jei nori, galime eiti kartu (se quiseres, podemos ir juntos); repara que o português põe aqui o conjuntivo e o lituano fica no presente nori (queres). O passado também serve quando a condição pode já ter acontecido: Jei pavargai, pailsėk (se estás cansado, descansa; literalmente «se te cansaste»). Na fala, a oração principal começa às vezes com tai (então): Jei nenori, tai neik (se não queres, então não vás).",
+          "Não confundas jei com o «se» das perguntas indiretas. Em português é a mesma palavra em «se ele vier» e em «não sei se ele vem», mas em lituano não: uma pergunta indireta de sim ou não leva ar, nunca jei. Nežinau, ar jis ateis (não sei se ele vem) pergunta se ele vem ou não; Jei jis ateis, pasakyk man (se ele vier, avisa-me) põe uma condição. As perguntas indiretas têm uma lição própria, e as condições irreais com o condicional também."
+        ],
+        "examples": [
+          {
+            "id": "b1-if-real-1",
+            "text": "Jei rytoj lis, liksime namie.",
+            "translation": "Se amanhã chover, ficamos em casa.",
+            "focus": "lis",
+            "distractors": [
+              "lyti",
+              "lijo",
+              "lytų"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-if-real-2",
+            "text": "Jeigu tu vakare turėsi laiko, paskambink man.",
+            "translation": "Se tiveres tempo à noite, liga-me.",
+            "focus": "turėsi",
+            "distractors": [
+              "turėsiu",
+              "turės",
+              "turėsite"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-if-real-3",
+            "text": "Jei lyja, mes visada važiuojame autobusu.",
+            "translation": "Se chove, vamos sempre de autocarro.",
+            "focus": "važiuojame",
+            "distractors": [
+              "važiuojate",
+              "važiuoja",
+              "važiuoti"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-if-real-4",
+            "text": "Jei pavargai, pailsėk.",
+            "translation": "Se estás cansado, descansa.",
+            "focus": "pailsėk",
+            "distractors": [
+              "pailsėti",
+              "pailsėjo",
+              "pailsėjau"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-if-real-5",
+            "text": "Jeigu per pamoką ko nors nesuprasite, paklauskite mokytojo.",
+            "translation": "Se não perceberem alguma coisa na aula, perguntem ao professor.",
+            "focus": "Jeigu",
+            "distractors": [
+              "Ar",
+              "Bei",
+              "Nors"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-if-real-6",
+            "text": "Jei bus šilta, mes eisime maudytis.",
+            "translation": "Se estiver calor, vamos nadar.",
+            "focus": "eisime",
+            "distractors": [
+              "eiti",
+              "ėjome",
+              "eisite"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-if-real-7",
+            "text": "Nežinau, ar jis ateis.",
+            "translation": "Não sei se ele vem.",
+            "focus": "ar",
+            "distractors": [
+              "jei",
+              "jeigu",
+              "kai"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "jei",
+          "jeigu"
+        ]
+      }
+    },
+    {
+      "row": 3,
+      "label": "Condições irreais: jei + condicional",
+      "lesson": {
+        "id": "b1-if-unreal",
+        "level": "b1",
+        "title": "Condições irreais: jei + condicional",
+        "summary": "Para uma condição que não é verdade ou é pouco provável, as duas orações levam o condicional: Jei turėčiau laiko, važiuočiau (se tivesse tempo, ia). Para o passado, junta-se o particípio ativo passado: būčiau žinojęs (teria sabido).",
+        "pattern": [
+          "Jei + condicional, condicional: Jei turėčiau laiko, važiuočiau.",
+          "passado: Jei būčiau žinojęs, būčiau atėjęs.",
+          "real, para comparar: Jei turėsiu laiko, važiuosiu."
+        ],
+        "body": [
+          "Quando a condição é imaginada, não verdadeira agora ou pouco provável, o lituano põe o condicional nas duas orações. Em português usas o imperfeito do conjuntivo depois de «se» e o condicional no resultado (se tivesse tempo, iria); o lituano não tem conjuntivo e usa o condicional também depois de jei: Jei turėčiau laiko, važiuočiau į kalnus (se tivesse tempo, iria para a montanha). Tanto turėčiau (teria) como važiuočiau (iria) são condicionais. O mesmo acontece em todas as pessoas: Jeigu tu mokėtum vairuoti, galėtum mane pavežti (se soubesses conduzir, podias dar-me boleia). Jei būtų šilčiau, mes sėdėtume lauke (se estivesse mais calor, ficaríamos sentados lá fora). Nunca mistures o futuro ou o presente: Jei turėčiau laiko, važiuosiu está errado.",
+          "A ordem das orações é livre, com uma vírgula entre elas: Ką tu darytum, jei laimėtum milijoną? (o que farias se ganhasses um milhão?) O português «se eu fosse a ti» diz-se Jei aš būčiau tavo vietoje, literalmente «se eu estivesse no teu lugar», ou só Aš tavo vietoje, como «eu, no teu lugar»: Jei aš būčiau tavo vietoje, nesutikčiau (se eu estivesse no teu lugar, não concordaria). A mesma estrutura vem depois de Būtų gerai (seria bom) e de expressões parecidas: Būtų gerai, jei visi ateitų laiku (seria bom se todos chegassem a horas).",
+          "Para uma condição no passado que não se cumpriu, o português diz «se tivesse sabido, teria vindo». O lituano usa o condicional de būti (ser, estar) com o particípio ativo passado, uma forma que tem a sua própria lição. O auxiliar é būti, não «ter», e o particípio, ao contrário do português depois de «ter», concorda com o sujeito em género e número: um homem diz Jei būčiau žinojęs, būčiau atėjęs anksčiau, uma mulher Jei būčiau žinojusi, būčiau atėjusi anksčiau (se tivesse sabido, teria vindo mais cedo). Na fala do dia a dia muita gente usa simplesmente o condicional simples também para o passado, e o contexto mostra o tempo: Jei žinočiau, ateičiau.",
+          "Compara com uma condição real, que fica no indicativo: Jei rytoj turėsiu laiko, užeisiu pas tave (se amanhã tiver tempo, passo por tua casa). Quem fala acha que isso pode muito bem acontecer. Com o condicional, Jei rytoj turėčiau laiko, užeičiau pas tave, quem fala duvida. A escolha depende de quão provável te parece a condição, exatamente como em português entre «se tiver» e «se tivesse»."
+        ],
+        "examples": [
+          {
+            "id": "b1-if-unreal-1",
+            "text": "Jei turėčiau daugiau laiko, važiuočiau į kalnus.",
+            "translation": "Se tivesse mais tempo, iria para a montanha.",
+            "focus": "važiuočiau",
+            "distractors": [
+              "važiuosiu",
+              "važiuoti",
+              "važiuoju"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-if-unreal-2",
+            "text": "Jei būtų šilčiau, mes sėdėtume lauke.",
+            "translation": "Se estivesse mais calor, ficaríamos sentados lá fora.",
+            "focus": "būtų",
+            "distractors": [
+              "būti",
+              "esame",
+              "būtume"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-if-unreal-3",
+            "text": "Jeigu tu mokėtum vairuoti, galėtum mane pavežti.",
+            "translation": "Se soubesses conduzir, podias dar-me boleia.",
+            "focus": "mokėtum",
+            "distractors": [
+              "mokėčiau",
+              "mokėtų",
+              "mokėtumėte"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-if-unreal-4",
+            "text": "Ką tu darytum, jei laimėtum milijoną?",
+            "translation": "O que farias se ganhasses um milhão?",
+            "focus": "darytum",
+            "distractors": [
+              "darysi",
+              "daryčiau",
+              "darytų"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-if-unreal-5",
+            "text": "Jei aš būčiau tavo vietoje, nesutikčiau.",
+            "translation": "Se eu estivesse no teu lugar, não concordaria.",
+            "focus": "nesutikčiau",
+            "distractors": [
+              "nesutinku",
+              "nesutikti",
+              "nesutiksiu"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-if-unreal-6",
+            "text": "Jei būčiau žinojusi, būčiau atėjusi anksčiau.",
+            "translation": "Se tivesse sabido, teria vindo mais cedo.",
+            "focus": "atėjusi",
+            "distractors": [
+              "atėjęs",
+              "atėjo",
+              "ateiti"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-if-unreal-7",
+            "text": "Būtų gerai, jei visi ateitų laiku.",
+            "translation": "Seria bom se todos chegassem a horas.",
+            "focus": "ateitų",
+            "distractors": [
+              "ateidami",
+              "ateiti",
+              "ateitum"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-if-unreal-8",
+            "text": "Jei rytoj turėsiu laiko, užeisiu pas tave.",
+            "translation": "Se amanhã tiver tempo, passo por tua casa.",
+            "focus": "turėsiu",
+            "distractors": [
+              "turėčiau",
+              "turėjau",
+              "turėjo"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "jei",
+          "jeigu"
+        ]
+      }
+    },
+    {
+      "row": 4,
+      "label": "Desejos e finalidade: kad + condicional",
+      "lesson": {
+        "id": "b1-kad",
+        "level": "b1",
+        "title": "Desejos e finalidade: kad + condicional",
+        "summary": "Quando queres, pedes ou precisas que outra pessoa faça algo, e quando dizes para que serve uma coisa, kad (que, para que) leva o condicional, onde o português usa o conjuntivo: Noriu, kad tu ateitum (quero que venhas); Atėjau, kad padėčiau (vim para ajudar).",
+        "pattern": [
+          "Noriu, kad tu ateitum. Prašau, kad atsakytumėte.",
+          "finalidade: Atėjau, kad padėčiau. Kalbėk lėčiau, kad visi suprastų.",
+          "mesmo sujeito: Noriu ateiti."
+        ],
+        "body": [
+          "Aqui o português ajuda muito. Tal como dizes «quero que venhas», com «que» e um modo especial, o conjuntivo, o lituano diz Noriu, kad tu ateitum į mano gimtadienį (quero que venhas à minha festa de anos), com kad (que) e o condicional, porque o lituano não tem conjuntivo. Ateitum é o condicional de ateiti (vir), «tu virias». Pensa assim: onde o português põe o conjuntivo depois de um verbo de desejo e «que», o lituano põe o condicional depois de kad. O mesmo padrão segue todos os verbos de desejo, pedido e necessidade: prašyti (pedir): Mama prašo, kad vaikai grįžtų namo iki devynių (a mãe pede aos filhos que voltem para casa até às nove); reikia (é preciso) e svarbu (é importante): Svarbu, kad visi suprastų (é importante que todos percebam). Antes de kad vem sempre uma vírgula, ao contrário do «que» português.",
+          "O condicional depois de kad também transmite um pedido ou uma ordem: Pasakyk jam, kad man paskambintų (diz-lhe que me ligue) relata a ordem Paskambink man! (liga-me!). Compara com Pasakyk jam, kad aš paskambinau (diz-lhe que eu liguei), uma simples afirmação no passado. É a mesma diferença que em português entre «que me ligue» e «que liguei». Um desejo sozinho pode começar com kad tik (oxalá, tomara que): Kad tik rytoj nelytų! (oxalá não chova amanhã!)",
+          "Kad com o condicional também exprime finalidade, «para que, para»: Kalbėk lėčiau, kad visi suprastų (fala mais devagar para que todos percebam). Mesmo quando o sujeito é o mesmo, kad com o condicional está correto, onde o português prefere «para» com infinitivo: Atėjau, kad padėčiau tau (vim para te ajudar). Depois de verbos de movimento, o lituano usa também um infinitivo simples, mais curto e muito frequente, como o português depois de «ir» e «vir»: Atėjau tau padėti (vim ajudar-te). Einu pirkti duonos (vou comprar pão).",
+          "Quando quem quer e quem age são a mesma pessoa, não há kad nenhum, só o infinitivo, como em português: Jis nori išmokti vairuoti (ele quer aprender a conduzir). Só quando outra pessoa deve agir é que precisas da oração com kad: Jis nori, kad sūnus išmoktų vairuoti (ele quer que o filho aprenda a conduzir). E depois de verbos de dizer e saber, kad é um simples «que» e leva os tempos normais, como o indicativo em português: Žinau, kad tu ateisi (sei que vais vir). O discurso indireto tem uma lição própria."
+        ],
+        "examples": [
+          {
+            "id": "b1-kad-1",
+            "text": "Noriu, kad tu ateitum į mano gimtadienį.",
+            "translation": "Quero que venhas à minha festa de anos.",
+            "focus": "ateitum",
+            "distractors": [
+              "ateisi",
+              "ateiti",
+              "ateini"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-kad-2",
+            "text": "Atėjau, kad padėčiau tau.",
+            "translation": "Vim para te ajudar.",
+            "focus": "padėčiau",
+            "distractors": [
+              "padėsiu",
+              "padėjau",
+              "padedu"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-kad-3",
+            "text": "Mama prašo, kad vaikai grįžtų namo iki devynių.",
+            "translation": "A mãe pede aos filhos que voltem para casa até às nove.",
+            "focus": "grįžtų",
+            "distractors": [
+              "grįžta",
+              "grįš",
+              "grįžtume"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-kad-4",
+            "text": "Pasakyk jam, kad man paskambintų.",
+            "translation": "Diz-lhe que me ligue.",
+            "focus": "paskambintų",
+            "distractors": [
+              "paskambinti",
+              "paskambinčiau",
+              "paskambinus"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-kad-5",
+            "text": "Kalbėk lėčiau, kad visi suprastų.",
+            "translation": "Fala mais devagar para que todos percebam.",
+            "focus": "suprastų",
+            "distractors": [
+              "supranta",
+              "suprasti",
+              "suprasiu"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-kad-6",
+            "text": "Kad tik rytoj nelytų!",
+            "translation": "Oxalá não chova amanhã!",
+            "focus": "nelytų",
+            "distractors": [
+              "nelyti",
+              "nelyjant",
+              "nelijo"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-kad-7",
+            "text": "Jis nori išmokti vairuoti.",
+            "translation": "Ele quer aprender a conduzir.",
+            "focus": "išmokti",
+            "distractors": [
+              "išmoktų",
+              "išmoks",
+              "išmoko"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "kad"
+        ]
+      }
+    },
+    {
+      "row": 5,
+      "label": "Discurso indireto com kad",
+      "lesson": {
+        "id": "b1-reported",
+        "level": "b1",
+        "title": "Discurso indireto com kad",
+        "summary": "As afirmações relatadas vêm depois de kad ou do mais livresco jog (que). O tempo fica o que a pessoa usou: Jis sakė, kad serga quer dizer «ele disse que estava doente» (ele disse: estou doente). O português recua o tempo; o lituano não.",
+        "pattern": [
+          "Jis sakė: „Sergu.“ → Jis sakė, kad serga.",
+          "Ji parašė, kad atvažiuos rytoj.",
+          "kad = jog: Jis pasakė, jog vėluos."
+        ],
+        "body": [
+          "Para relatar o que alguém disse, o lituano usa um verbo de dizer, uma vírgula e kad (que): sakyti ou pasakyti (dizer), rašyti (escrever), atsakyti (responder), pranešti (anunciar, informar). Na escrita encontras também jog, que quer dizer o mesmo que kad e soa um pouco mais formal: Jis pasakė, jog vėluos dešimt minučių (ele disse que se ia atrasar dez minutos). Tal como o «que» português, kad não se pode omitir; mas a vírgula antes dele é obrigatória, o que o português não faz.",
+          "A regra importante: o lituano mantém o tempo das palavras originais. O português recua tudo um passo, e «estou doente» passa a «ele disse que estava doente». O lituano muda apenas a pessoa: Jonas sakė: „Sergu.“ (o Jonas disse: «estou doente».) passa a Jonas sakė, kad serga (o Jonas disse que estava doente). Serga está no presente, porque no momento em que falou o Jonas estava doente. Da mesma forma o futuro fica futuro, onde o português põe o condicional ou «ia»: Ji parašė, kad atvažiuos rytoj (ela escreveu que viria amanhã, literalmente «que virá»), e o passado fica passado para algo que já tinha acontecido: Jis sakė, kad vakar sirgo (ele disse que ontem tinha estado doente).",
+          "Por isso, atenção quando traduzes do português. «Ele disse que vivia em Kaunas» é Jis sakė, kad gyvena Kaune, com o presente gyvena, se ele ainda lá vivia quando o disse. Jis sakė, kad gyveno Kaune quer dizer que antes tinha vivido lá. O mesmo com as notícias: Per radiją pranešė, kad rytoj snigs (disseram na rádio que amanhã ia nevar), literalmente «que vai nevar». Os pronomes e a pessoa mudam como em português: Aš nieko nežinau (não sei nada) passa a Jis man atsakė, kad nieko nežino (ele respondeu-me que não sabia nada). Repara na dupla negação nieko nežino, igual à portuguesa «não sabia nada».",
+          "O discurso direto escreve-se com as aspas lituanas, em baixo no início e em cima no fim, depois de dois pontos: Mokytoja pasakė: „Egzaminas bus sunkus.“ Onde em português usas «…», em lituano usa-se „…“. As ordens relatadas usam kad com o condicional (Pasakyk jam, kad paskambintų, diz-lhe que ligue), que está na lição sobre desejos; as perguntas relatadas usam ar e as palavras interrogativas, que têm uma lição própria."
+        ],
+        "examples": [
+          {
+            "id": "b1-reported-1",
+            "text": "Jonas sakė, kad serga.",
+            "translation": "O Jonas disse que estava doente.",
+            "focus": "serga",
+            "distractors": [
+              "sirgti",
+              "sergančio",
+              "sergant"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-reported-2",
+            "text": "Ji parašė, kad atvažiuos rytoj.",
+            "translation": "Ela escreveu que viria amanhã.",
+            "focus": "atvažiuos",
+            "distractors": [
+              "atvažiuoti",
+              "atvažiavo",
+              "atvažiuodama"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-reported-3",
+            "text": "Mokytoja pasakė, kad egzaminas bus sunkus.",
+            "translation": "A professora disse que o exame ia ser difícil.",
+            "focus": "bus",
+            "distractors": [
+              "būsiu",
+              "būti",
+              "būsime"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-reported-4",
+            "text": "Jis man atsakė, kad nieko nežino.",
+            "translation": "Ele respondeu-me que não sabia nada.",
+            "focus": "nežino",
+            "distractors": [
+              "žino",
+              "nežinoti",
+              "nežinodamas"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-reported-5",
+            "text": "Per radiją pranešė, kad rytoj snigs.",
+            "translation": "Disseram na rádio que amanhã ia nevar.",
+            "focus": "snigs",
+            "distractors": [
+              "snigo",
+              "sningant",
+              "snigti"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-reported-6",
+            "text": "Jis pasakė, jog vėluos dešimt minučių.",
+            "translation": "Ele disse que se ia atrasar dez minutos.",
+            "focus": "vėluos",
+            "distractors": [
+              "vėluodamas",
+              "vėluoti",
+              "vėluojant"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-reported-7",
+            "text": "Jis sakė, kad gyvena Kaune.",
+            "translation": "Ele disse que vivia em Kaunas.",
+            "focus": "gyvena",
+            "distractors": [
+              "gyventi",
+              "gyvenant",
+              "gyvendamas"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "kad",
+          "jog"
+        ]
+      }
+    },
+    {
+      "row": 6,
+      "label": "Perguntas indiretas: ar, kas, kur",
+      "lesson": {
+        "id": "b1-indirect-questions",
+        "level": "b1",
+        "title": "Perguntas indiretas: ar, kas, kur",
+        "summary": "Uma pergunta indireta de sim ou não começa com ar (se), nunca com jei. As outras perguntas indiretas mantêm a palavra interrogativa: kas, ką, kur, kada, kiek. A ordem das palavras e o tempo ficam como numa frase normal, com vírgula antes.",
+        "pattern": [
+          "Nežinau, ar jis ateis.",
+          "Paklausk, kur jis gyvena. Ar žinai, kiek kainuoja bilietas?",
+          "com infinitivo: Nežinau, ką jam padovanoti."
+        ],
+        "body": [
+          "Uma pergunta indireta é uma pergunta dentro de outra frase: «não sei se ele vem», «pergunta onde ele vive». Em lituano, uma pergunta de sim ou não passa a uma oração com ar, a mesma palavra que abre uma pergunta direta de sim ou não: Ar jis ateis? (ele vem?) passa a Nežinau, ar jis ateis (não sei se ele vem). O português usa aqui «se», a mesma palavra das condições, mas o lituano nunca usa jei (se) neste caso: jei é só para condições. Verbos frequentes antes de uma pergunta indireta são žinoti (saber), klausti e paklausti (perguntar), nesuprasti (não perceber), pasakyti (dizer), įdomu (gostava de saber, literalmente «é interessante»).",
+          "As outras perguntas mantêm a palavra interrogativa: kas (quem, o quê), kur (onde), kada (quando), kodėl (porquê), kaip (como), kiek (quanto, quantos), kuris (qual). Paklausk, kur jis gyvena (pergunta onde ele vive). Jis paklausė, kada prasideda filmas (ele perguntou quando começava o filme). Atenção: o português tem um só «quando», o lituano tem dois. Numa pergunta usa-se kada, não kai: kai é o «quando» das orações de tempo (Kai grįšiu, paskambinsiu, quando voltar, telefono). Kas muda de caso conforme a sua própria oração, coisa que «o que» não faz: Nesuprantu, ką tu nori pasakyti (não percebo o que queres dizer), com o acusativo ką como complemento direto de pasakyti (dizer).",
+          "Repara em três coisas. O tempo não recua, ao contrário do português: Jis paklausė, kada prasideda filmas quer dizer «ele perguntou quando começava o filme», com o presente prasideda, como na lição sobre o discurso indireto. A ordem das palavras é a mesma de uma pergunta direta ou de uma afirmação, por isso nunca tens de mudar nada. E, tal como em português, uma palavra interrogativa pode vir logo seguida de um infinitivo: Nežinau, ką jam padovanoti (não sei o que lhe oferecer), Nežinau, kur eiti (não sei aonde ir).",
+          "Uma vírgula separa sempre a pergunta indireta da oração principal, mesmo onde o português não a põe. A frase acaba com ponto final, a menos que a própria oração principal seja uma pergunta: Ar žinai, kiek kainuoja bilietas? (sabes quanto custa o bilhete?) Compara com a condição, onde jei está certo: Jei jis paskambins, pasakyk, kad manęs nėra (se ele ligar, diz que não estou)."
+        ],
+        "examples": [
+          {
+            "id": "b1-indirect-questions-1",
+            "text": "Nežinau, ar jis ateis.",
+            "translation": "Não sei se ele vem.",
+            "focus": "ar",
+            "distractors": [
+              "jei",
+              "jeigu",
+              "kai"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-indirect-questions-2",
+            "text": "Paklausk, kur jis gyvena.",
+            "translation": "Pergunta onde ele vive.",
+            "focus": "kur",
+            "distractors": [
+              "kas",
+              "ką",
+              "kuris"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-indirect-questions-3",
+            "text": "Ar žinai, kiek kainuoja bilietas?",
+            "translation": "Sabes quanto custa o bilhete?",
+            "focus": "kiek",
+            "distractors": [
+              "kaip",
+              "kas",
+              "kurį"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-indirect-questions-4",
+            "text": "Nesuprantu, ką tu nori pasakyti.",
+            "translation": "Não percebo o que queres dizer.",
+            "focus": "ką",
+            "distractors": [
+              "kas",
+              "kieno",
+              "kuo"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-indirect-questions-5",
+            "text": "Jis paklausė, kada prasideda filmas.",
+            "translation": "Ele perguntou quando começava o filme.",
+            "focus": "kada",
+            "distractors": [
+              "kai",
+              "ką",
+              "kas"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-indirect-questions-6",
+            "text": "Nežinau, ką jam padovanoti.",
+            "translation": "Não sei o que lhe oferecer.",
+            "focus": "ką",
+            "distractors": [
+              "kas",
+              "kam",
+              "kuo"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-indirect-questions-7",
+            "text": "Jei jis paskambins, pasakyk, kad manęs nėra.",
+            "translation": "Se ele ligar, diz que não estou.",
+            "focus": "Jei",
+            "distractors": [
+              "Ar",
+              "Kur",
+              "Kas"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "ar"
+        ]
+      }
+    },
+    {
+      "row": 7,
+      "label": "Adjetivos definidos: naujasis, baltoji",
+      "lesson": {
+        "id": "b1-definite-adj",
+        "level": "b1",
+        "title": "Adjetivos definidos: naujasis, baltoji",
+        "summary": "Os adjetivos têm uma forma longa, definida: naujas → naujasis, nauja → naujoji. Destaca um elemento conhecido ou dá nome a um tipo fixo ou a um nome próprio: Naujieji metai (Ano Novo), baltasis vynas (vinho branco), juodoji duona (pão escuro de centeio).",
+        "pattern": [
+          "naujas → naujasis, nauja → naujoji; plural naujieji, naujosios",
+          "nomes e tipos: Naujieji metai, baltasis vynas, Didžioji Britanija",
+          "depois de būti, para uma qualidade, a forma simples: Namas senas."
+        ],
+        "body": [
+          "O lituano não tem artigos, mas os adjetivos têm um segundo conjunto de formas, mais longas, chamadas definidas ou pronominais, porque um antigo pronome se fundiu com a terminação. No nominativo: naujas (novo) passa a naujasis, nauja (nova) passa a naujoji, e no plural naujieji e naujosios. Geras (bom) dá gerasis e geroji; gražus (bonito) dá gražusis e gražioji. As formas longas declinam-se em todos os casos, e a parte do pronome também muda: naujojo, naujajam, naująjį, naujuoju, naujajame no masculino, naujosios, naujajai, naująją, naująja, naujojoje no feminino; Naujųjų metų é o genitivo plural.",
+          "A forma simples é a normal: Nusipirkau naują telefoną (comprei um telemóvel novo). A forma definida dá nome a um tipo ou a uma categoria fixa, onde o português usa muitas vezes uma expressão feita: baltasis vynas (vinho branco, como tipo de vinho), juodoji duona (pão escuro de centeio, o pão típico lituano), Naujieji metai (Ano Novo, a festa). Faz parte de muitos nomes: Didžioji Britanija (Grã-Bretanha), Juodoji jūra (Mar Negro), o livro Mažasis princas («O Principezinho»). Nestes nomes a forma longa não é opcional: Laimingų Naujųjų metų! (Feliz Ano Novo!) precisa do genitivo plural de naujieji.",
+          "A forma definida também aponta para um elemento concreto que os dois falantes conhecem, muitas vezes para o distinguir de outros, um pouco como o português faz com artigo e adjetivo sem nome («o azul ou o vermelho»): Kurią suknelę pirksi, mėlynąją ar raudonąją? (que vestido vais comprar, o azul ou o vermelho?) Aqui os adjetivos estão sozinhos e o nome subentende-se; são femininos porque suknelė (vestido) é feminino em lituano. O mesmo acontece com grupos de pessoas: jaunieji (os jovens, os noivos). Os numerais ordinais usam a forma longa em datas e títulos: pirmasis (o primeiro), gruodžio dvidešimt trečioji (23 de dezembro, literalmente «o vigésimo terceiro de dezembro»).",
+          "Dois limites. Depois de būti (ser, estar), quando dizes como uma coisa é, usa-se só a forma simples: Šis namas labai senas (esta casa é muito velha), nunca senasis. E não uses a forma longa só porque o português põe o artigo «o» ou «a»: na maior parte das vezes o lituano usa o adjetivo simples, e a forma longa acrescenta a ideia de um tipo fixo ou de um contraste conhecido."
+        ],
+        "examples": [
+          {
+            "id": "b1-definite-adj-1",
+            "text": "Laimingų Naujųjų metų!",
+            "translation": "Feliz Ano Novo!",
+            "focus": "Naujųjų",
+            "distractors": [
+              "Naujajam",
+              "Naujieji",
+              "Naujuosius"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-definite-adj-2",
+            "text": "Prie žuvies tinka baltasis vynas.",
+            "translation": "O vinho branco vai bem com peixe.",
+            "focus": "baltasis",
+            "distractors": [
+              "baltoji",
+              "baltojo",
+              "baltieji"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-definite-adj-3",
+            "text": "Lietuviai labai mėgsta juodąją duoną.",
+            "translation": "Os lituanos adoram pão escuro de centeio.",
+            "focus": "juodąją",
+            "distractors": [
+              "juodoji",
+              "juodąjį",
+              "juodosios"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-definite-adj-4",
+            "text": "Mano sesuo gyvena Didžiojoje Britanijoje.",
+            "translation": "A minha irmã vive na Grã-Bretanha.",
+            "focus": "Didžiojoje",
+            "distractors": [
+              "Didžioji",
+              "Didžiąją",
+              "Didelėje"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-definite-adj-5",
+            "text": "Ar jau skaitei „Mažąjį princą“?",
+            "translation": "Já leste «O Principezinho»?",
+            "focus": "Mažąjį",
+            "distractors": [
+              "Mažasis",
+              "Mažąją",
+              "Mažojo"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-definite-adj-6",
+            "text": "Kurią suknelę pirksi, mėlynąją ar raudonąją?",
+            "translation": "Que vestido vais comprar, o azul ou o vermelho?",
+            "focus": "raudonąją",
+            "distractors": [
+              "raudonąjį",
+              "raudonoji",
+              "raudonosios"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-definite-adj-7",
+            "text": "Šis namas labai senas.",
+            "translation": "Esta casa é muito velha.",
+            "focus": "senas",
+            "distractors": [
+              "senasis",
+              "senoji",
+              "seno"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 8,
+      "label": "Particípios ativos: dirbantis, dirbęs",
+      "lesson": {
+        "id": "b1-active-participles",
+        "level": "b1",
+        "title": "Particípios ativos: dirbantis, dirbęs",
+        "summary": "Os particípios ativos descrevem uma pessoa ou coisa pelo que faz ou fez: dirbantis žmogus (uma pessoa que trabalha), pavargusi mama (uma mãe cansada). Presente -antis, -intis; passado -ęs, -usi. Concordam como os adjetivos.",
+        "pattern": [
+          "presente a partir da 3.ª pessoa: dirba → dirbantis, dirbanti; tiki → tikintis",
+          "passado a partir da 3.ª pessoa do passado: dirbo → dirbęs, dirbusi; skaitė → skaitęs, skaičiusi",
+          "Studentai, gyvenantys bendrabutyje, moka mažiau."
+        ],
+        "body": [
+          "Um particípio ativo é um verbo usado como adjetivo. O português guarda restos dele em palavras em -ante, -ente, -inte, como estudante, crente ou seguinte, mas hoje usa sobretudo uma oração com «que»: «a pessoa que trabalha». O lituano usa particípios muito mais, sobretudo na escrita, por isso neste nível o objetivo principal é reconhecê-los. O particípio presente forma-se a partir da terceira pessoa do presente. Os verbos cuja terceira pessoa acaba em -a ou -o levam -antis (masculino) e -anti (feminino): dirba (trabalha) → dirbantis, dirbanti; skaito (lê) → skaitantis, skaitanti; gyvena (vive) → gyvenantis. Os verbos em -i levam -intis, -inti: tiki (acredita) → tikintis, myli (ama) → mylintis. O plural é dirbantys (m.) e dirbančios (f.). Tikintis žmogus é, à letra, uma pessoa crente.",
+          "O particípio ativo passado forma-se a partir da terceira pessoa do passado: dirbo (trabalhou) → dirbęs (m.), dirbusi (f.); plural dirbę, dirbusios. Um passado em -ė mantém uma consoante branda no feminino: skaitė (leu) → skaitęs, skaičiusi; um passado em -o não tem essa mudança: laimėjo (ganhou) → laimėjęs, laimėjusi. Pavargęs, pavargusi vem de pavargo (cansou-se) e usa-se como um adjetivo comum, o nosso «cansado, cansada». Estas formas concordam com o nome em género, número e caso, tal como os adjetivos: Pažįstu merginą, dirbančią bibliotekoje (conheço uma rapariga que trabalha na biblioteca), com o acusativo dirbančią depois do acusativo merginą.",
+          "Um particípio pode vir antes do nome, Dirbantis žmogus neturi daug laisvo laiko (uma pessoa que trabalha não tem muito tempo livre), ou depois dele com as suas próprias palavras, entre vírgulas, onde o português usa uma oração relativa: Studentai, gyvenantys bendrabutyje, moka mažiau (os estudantes que vivem na residência pagam menos). Repara que o lituano põe as vírgulas mesmo quando o português não as põe. A expressão com particípio quer dizer o mesmo que uma oração com kuris (que, o qual): studentai, kurie gyvena bendrabutyje. Na fala é mais comum a oração com kuris, na escrita o particípio. Os verbos reflexos intercalam be- e -si-: besimokantys studentai (estudantes que estão a estudar).",
+          "O particípio ativo passado também forma tempos compostos com būti (ser, estar), sobretudo o perfeito, que diz que algo já aconteceu alguma vez: Ar esi buvęs Lietuvoje? (já estiveste na Lituânia?, dito a um homem; a uma mulher, buvusi). Não o confundas com o pretérito perfeito composto português («tenho estado»), que indica repetição até agora: esi buvęs corresponde ao simples «já estiveste». Os mesmos particípios aparecem nas condições irreais do passado (būčiau atėjęs) e no modo indireto, que têm lições próprias."
+        ],
+        "examples": [
+          {
+            "id": "b1-active-participles-1",
+            "text": "Dirbantis žmogus neturi daug laisvo laiko.",
+            "translation": "Uma pessoa que trabalha não tem muito tempo livre.",
+            "focus": "Dirbantis",
+            "distractors": [
+              "Dirbanti",
+              "Dirbančio",
+              "Dirbantys"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-active-participles-2",
+            "text": "Studentai, gyvenantys bendrabutyje, moka mažiau.",
+            "translation": "Os estudantes que vivem na residência pagam menos.",
+            "focus": "gyvenantys",
+            "distractors": [
+              "gyvenantis",
+              "gyvenančios",
+              "gyvena"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-active-participles-3",
+            "text": "Pažįstu merginą, dirbančią bibliotekoje.",
+            "translation": "Conheço uma rapariga que trabalha na biblioteca.",
+            "focus": "dirbančią",
+            "distractors": [
+              "dirbanti",
+              "dirbantį",
+              "dirbančios"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-active-participles-4",
+            "text": "Ar esi buvęs Lietuvoje?",
+            "translation": "Já estiveste na Lituânia?",
+            "focus": "buvęs",
+            "distractors": [
+              "buvo",
+              "būti",
+              "buvę"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-active-participles-5",
+            "text": "Pavargusi mama atsisėdo ant suolo.",
+            "translation": "A mãe, cansada, sentou-se num banco.",
+            "focus": "Pavargusi",
+            "distractors": [
+              "Pavargęs",
+              "Pavargusios",
+              "Pavargusią"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-active-participles-6",
+            "text": "Laimėjusi komanda gavo taurę.",
+            "translation": "A equipa vencedora recebeu a taça.",
+            "focus": "Laimėjusi",
+            "distractors": [
+              "Laimėjęs",
+              "Laimėjusią",
+              "Laimėjusios"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-active-participles-7",
+            "text": "Mačiau mergaitę, skaitančią knygą.",
+            "translation": "Vi uma rapariga a ler um livro.",
+            "focus": "skaitančią",
+            "distractors": [
+              "skaitinčią",
+              "skaitanti",
+              "skaitantį"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-active-participles-8",
+            "text": "Jis yra tikintis žmogus.",
+            "translation": "Ele é uma pessoa crente.",
+            "focus": "tikintis",
+            "distractors": [
+              "tikantis",
+              "tikėjęs",
+              "tikinti"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 9,
+      "label": "Particípios passivos: daromas, padarytas",
+      "lesson": {
+        "id": "b1-passive-participles",
+        "level": "b1",
+        "title": "Particípios passivos: daromas, padarytas",
+        "summary": "Os particípios passivos descrevem o que se faz a uma coisa. O presente em -mas, -ma (da 3.ª pessoa: daro → daromas) quer dizer que está a ser feito ou que se pode fazer; o passado em -tas, -ta (do infinitivo: padaryti → padarytas) quer dizer feito.",
+        "pattern": [
+          "presente: daro → daromas, daroma; myli → mylimas",
+          "passado: padaryti → padarytas, padaryta; virti → virtas",
+          "Parduodamas namas. Virtos bulvės. Pamesta piniginė."
+        ],
+        "body": [
+          "Os particípios passivos são adjetivos feitos a partir de verbos, que dizem o que se faz a uma coisa. O particípio passivo presente forma-se com a terceira pessoa do presente mais -mas (m.) e -ma (f.): daro (faz) → daromas, daroma; parduoda (vende) → parduodamas; skaito (lê) → skaitomas. Os verbos em -i levam -imas: myli (ama) → mylimas. Significa que algo está a ser feito agora ou se faz regularmente, onde o português diz «está a ser» ou usa o «se» passivo: Parduodamas namas su sodu (vende-se casa com jardim, literalmente «casa que está a ser vendida»), em inúmeras placas e anúncios. Šis tiltas dar statomas (esta ponte ainda está a ser construída).",
+          "Muitas vezes quer dizer «que se pode fazer» ou «que as pessoas fazem», como as palavras portuguesas em -vel: valgomas (comestível, de valgo, come): Ar šie grybai valgomi? (estes cogumelos são comestíveis?); mėgstamas (apreciado, querido, de mėgsta, gosta): Tai labai mėgstamas lietuvių patiekalas (é um prato lituano muito apreciado); mylimas (amado, preferido): mano mylimas mokytojas (o meu professor preferido).",
+          "O particípio passivo passado forma-se a partir do infinitivo: troca-se -ti por -tas (m.) e -ta (f.). Corresponde de perto ao particípio português em -ado, -ido: padaryti (fazer) → padarytas, padaryta (feito, feita); parašyti (escrever) → parašytas; virti (cozer) → virtas; pamesti (perder) → pamestas. Indica que a ação está terminada: virtos bulvės (batatas cozidas), pamesta piniginė (uma carteira perdida), ranka rašytas laiškas (uma carta escrita à mão; laiškas é masculino em lituano). Atenção ao masculino plural: acaba em -ti, por isso é igual ao infinitivo: parašyti laiškai (cartas escritas).",
+          "Os dois particípios concordam com o nome em género, número e caso, como os adjetivos comuns em -as e -a: Radau gatvėje pamestą piniginę (encontrei na rua uma carteira perdida), com o acusativo pamestą. Pietums valgėme virtas bulves (ao almoço comemos batatas cozidas). Com būti (ser) formam a voz passiva, e sem sujeito nenhum as formas neutras em -ma e -ta formam frases impessoais; ambos têm lições próprias."
+        ],
+        "examples": [
+          {
+            "id": "b1-passive-participles-1",
+            "text": "Parduodamas namas su sodu.",
+            "translation": "Vende-se casa com jardim.",
+            "focus": "Parduodamas",
+            "distractors": [
+              "Parduodama",
+              "Parduodantis",
+              "Parduodami"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-participles-2",
+            "text": "Radau gatvėje pamestą piniginę.",
+            "translation": "Encontrei na rua uma carteira perdida.",
+            "focus": "pamestą",
+            "distractors": [
+              "pamesta",
+              "pamestas",
+              "pamestos"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-participles-3",
+            "text": "Tai labai mėgstamas lietuvių patiekalas.",
+            "translation": "É um prato lituano muito apreciado.",
+            "focus": "mėgstamas",
+            "distractors": [
+              "mėgstama",
+              "mėgstantis",
+              "mėgstamą"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-participles-4",
+            "text": "Ar šie grybai valgomi?",
+            "translation": "Estes cogumelos são comestíveis?",
+            "focus": "valgomi",
+            "distractors": [
+              "valgomas",
+              "valgomos",
+              "valgantys"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-participles-5",
+            "text": "Pietums valgėme virtas bulves su grietine.",
+            "translation": "Ao almoço comemos batatas cozidas com natas azedas.",
+            "focus": "virtas",
+            "distractors": [
+              "virtos",
+              "virtus",
+              "virti"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-participles-6",
+            "text": "Šis tiltas dar statomas.",
+            "translation": "Esta ponte ainda está a ser construída.",
+            "focus": "statomas",
+            "distractors": [
+              "statoma",
+              "statantis",
+              "statomi"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-participles-7",
+            "text": "Jis buvo visų mylimas mokytojas.",
+            "translation": "Ele era um professor querido por todos.",
+            "focus": "mylimas",
+            "distractors": [
+              "mylamas",
+              "mylintis",
+              "mylima"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 10,
+      "label": "A voz passiva: yra parašytas",
+      "lesson": {
+        "id": "b1-passive",
+        "level": "b1",
+        "title": "A voz passiva: yra parašytas",
+        "summary": "A passiva é būti (ser) + um particípio passivo que concorda com o sujeito: Laiškas parašytas, knyga parašyta. O agente vai para o genitivo, sem preposição, onde o português usa «por»: Knyga parašyta žinomo rašytojo.",
+        "pattern": [
+          "būti + forma passiva em -tas: Tiltas buvo pastatytas. Parduotuvė bus uždaryta.",
+          "agente no genitivo: Knyga parašyta žinomo rašytojo.",
+          "em curso: Kelias yra remontuojamas."
+        ],
+        "body": [
+          "A voz passiva forma-se com būti (ser) e um particípio passivo que concorda com o sujeito em género e número, como em português com «ser» e o particípio: Laiškas parašytas (a carta está escrita), Knyga parašyta (o livro está escrito), Laiškai parašyti, Knygos parašytos. Repara que o género lituano nem sempre coincide com o português: laiškas (carta) é masculino, knyga (livro) é feminino. O tempo é dado por būti: Tiltas buvo pastatytas prieš šimtą metų (a ponte foi construída há cem anos), Parduotuvė bus uždaryta iki pirmadienio (a loja vai estar fechada até segunda-feira). No presente, yra (é) costuma omitir-se, sobretudo nas notícias e em placas: Visi bilietai jau parduoti (todos os bilhetes já estão vendidos).",
+          "Quem faz a ação, o agente, vai para o genitivo, sem preposição nenhuma. Onde o português diz «por um escritor famoso», o lituano diz só žinomo rašytojo: Ši knyga parašyta žinomo rašytojo (este livro foi escrito por um escritor famoso). Šis paveikslas buvo nutapytas mano senelio (este quadro foi pintado pelo meu avô). Não procures uma preposição para traduzir «por»: o genitivo chega. O agente no genitivo fica muitas vezes logo antes do particípio, como um adjetivo: žinomo rašytojo parašyta knyga (um livro escrito por um escritor famoso).",
+          "O particípio passivo passado (-tas, -ta) mostra uma ação terminada ou o estado resultante. O particípio passivo presente (-mas, -ma) mostra uma ação em curso ou repetida, onde o português diz «está a ser»: Kelias dabar yra remontuojamas (a estrada está agora a ser reparada). Compara com Kelias jau suremontuotas (a estrada já foi reparada). Os particípios em si têm uma lição própria; as formas neutras sem sujeito, como em Čia nerūkoma (aqui não se fuma), têm outra.",
+          "No dia a dia os lituanos preferem a voz ativa: Šią knygą parašė žinomas rašytojas (um escritor famoso escreveu este livro), com o escritor no nominativo como sujeito e o livro no acusativo como complemento direto. A passiva é típica das notícias, dos textos oficiais e das descrições, e das frases em que quem faz a ação é desconhecido ou pouco importante, tal como em português: Laiškai jau išsiųsti (as cartas já foram enviadas)."
+        ],
+        "examples": [
+          {
+            "id": "b1-passive-1",
+            "text": "Ši knyga parašyta žinomo rašytojo.",
+            "translation": "Este livro foi escrito por um escritor famoso.",
+            "focus": "žinomo rašytojo",
+            "distractors": [
+              "žinomas rašytojas",
+              "žinomame rašytojuje",
+              "žinomą rašytoją"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-2",
+            "text": "Laiškai jau išsiųsti.",
+            "translation": "As cartas já foram enviadas.",
+            "focus": "išsiųsti",
+            "distractors": [
+              "išsiųstas",
+              "išsiųstos",
+              "išsiuntė"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-3",
+            "text": "Parduotuvė bus uždaryta iki pirmadienio.",
+            "translation": "A loja vai estar fechada até segunda-feira.",
+            "focus": "uždaryta",
+            "distractors": [
+              "uždarytas",
+              "uždaryti",
+              "uždariusi"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-4",
+            "text": "Tiltas buvo pastatytas prieš šimtą metų.",
+            "translation": "A ponte foi construída há cem anos.",
+            "focus": "pastatytas",
+            "distractors": [
+              "pastatyta",
+              "pastatęs",
+              "pastatytą"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-5",
+            "text": "Visi bilietai jau parduoti.",
+            "translation": "Todos os bilhetes já estão vendidos.",
+            "focus": "parduoti",
+            "distractors": [
+              "parduota",
+              "parduotos",
+              "pardavė"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-6",
+            "text": "Šis paveikslas buvo nutapytas mano senelio.",
+            "translation": "Este quadro foi pintado pelo meu avô.",
+            "focus": "nutapytas",
+            "distractors": [
+              "nutapyta",
+              "nutapęs",
+              "nutapytos"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-7",
+            "text": "Kelias dabar yra remontuojamas.",
+            "translation": "A estrada está agora a ser reparada.",
+            "focus": "remontuojamas",
+            "distractors": [
+              "remontuojama",
+              "remontuojantis",
+              "remontuoti"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-8",
+            "text": "Šią knygą parašė žinomas rašytojas.",
+            "translation": "Um escritor famoso escreveu este livro.",
+            "focus": "žinomas rašytojas",
+            "distractors": [
+              "žinomo rašytojo",
+              "žinomą rašytoją",
+              "žinomame rašytojuje"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 11,
+      "label": "Particípios neutros: Čia nerūkoma, Kalbama, kad...",
+      "lesson": {
+        "id": "b1-impersonal-passive",
+        "level": "b1",
+        "title": "Particípios neutros: Čia nerūkoma, Kalbama, kad...",
+        "summary": "Sem sujeito, os particípios passivos tomam a forma neutra em -ma, -ta e formam frases impessoais, como o «se» português: Čia nerūkoma (aqui não se fuma), Kalbama, kad... (diz-se que...), Buvo nuspręsta (foi decidido).",
+        "pattern": [
+          "presente -ma: Čia nerūkoma. Kalbama, kad... Kaip tai daroma?",
+          "passado -ta: Buvo nuspręsta. Apie tai daug rašyta.",
+          "com sujeito, a forma concorda: Kur parduodami bilietai?"
+        ],
+        "body": [
+          "Os particípios passivos têm uma forma neutra, usada quando não há sujeito nenhum. O lituano não tem substantivos neutros, mas estes particípios têm: a forma é igual ao nominativo feminino, presente -ma, passado -ta. Uma frase assim diz que algo se faz, sem dizer quem, como o «se» impessoal do português. Čia nerūkoma (aqui não se fuma, literalmente «aqui não é fumado»), de rūkyti (fumar). Prašoma neliesti eksponatų (pede-se que não toquem nas peças expostas, literalmente «é pedido»). São típicas de placas, avisos e anúncios.",
+          "Kalbama, kad... (diz-se que..., consta que...) transmite rumores: Kalbama, kad jis išvažiuoja į Ameriką (diz-se que ele se vai mudar para a América). Com a forma neutra do particípio passado, muitas vezes com buvo (foi), relatam-se decisões e acontecimentos: Buvo nuspręsta mokyklą uždaryti (foi decidido fechar a escola), de nuspręsti (decidir). Apie tai jau daug rašyta (já se escreveu muito sobre isso). Pode até descrever atividades em geral: Vakarėlyje buvo daug šokta ir dainuota (na festa dançou-se e cantou-se muito).",
+          "A forma neutra usa-se também com pronomes neutros como tai (isso) e viskas (tudo): Kaip tai daroma? (como é que isso se faz?) Viskas padaryta (está tudo feito). Mas quando há um nome verdadeiro como sujeito, o particípio concorda com ele, como na voz passiva e como o verbo em português «vendem-se bilhetes»: Kur parduodami bilietai į koncertą? (onde se vendem os bilhetes para o concerto?), com o masculino plural parduodami. Com um nome feminino não se vê a diferença, porque a forma neutra e a feminina são iguais: em Kur parduodama duona? (onde se vende pão?) a forma parduodama concorda com duona (pão), um nome feminino em lituano.",
+          "As formas neutras são frequentes em lituano e aparecem a toda a hora nas notícias. O agente pode juntar-se no genitivo, como na passiva: Čia vaikų žaista (andaram aqui crianças a brincar), o que sugere uma conclusão tirada dos vestígios deixados. Na fala do dia a dia, a voz ativa com um «eles» indefinido serve igualmente bem, como o português «dizem que»: Sako, kad... (dizem que...)."
+        ],
+        "examples": [
+          {
+            "id": "b1-impersonal-passive-1",
+            "text": "Čia nerūkoma.",
+            "translation": "Aqui não se fuma.",
+            "focus": "nerūkoma",
+            "distractors": [
+              "nerūkomą",
+              "nerūkomo",
+              "nerūkantis"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-impersonal-passive-2",
+            "text": "Kalbama, kad jis išvažiuoja į Ameriką.",
+            "translation": "Diz-se que ele se vai mudar para a América.",
+            "focus": "Kalbama",
+            "distractors": [
+              "Kalbamas",
+              "Kalbantis",
+              "Kalbami"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-impersonal-passive-3",
+            "text": "Buvo nuspręsta mokyklą uždaryti.",
+            "translation": "Foi decidido fechar a escola.",
+            "focus": "nuspręsta",
+            "distractors": [
+              "nuspręstas",
+              "nuspręsti",
+              "nusprendė"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-impersonal-passive-4",
+            "text": "Kaip tai daroma?",
+            "translation": "Como é que isso se faz?",
+            "focus": "daroma",
+            "distractors": [
+              "daromas",
+              "daromi",
+              "darantis"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-impersonal-passive-5",
+            "text": "Vakarėlyje buvo daug šokta ir dainuota.",
+            "translation": "Na festa dançou-se e cantou-se muito.",
+            "focus": "šokta",
+            "distractors": [
+              "šoktas",
+              "šokti",
+              "šoko"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-impersonal-passive-6",
+            "text": "Apie tai jau daug rašyta.",
+            "translation": "Já se escreveu muito sobre isso.",
+            "focus": "rašyta",
+            "distractors": [
+              "rašytas",
+              "rašyti",
+              "rašytos"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-impersonal-passive-7",
+            "text": "Prašoma neliesti eksponatų.",
+            "translation": "Pede-se que não toquem nas peças expostas.",
+            "focus": "Prašoma",
+            "distractors": [
+              "Prašomą",
+              "Prašantis",
+              "Prašomo"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-impersonal-passive-8",
+            "text": "Kur parduodami bilietai į koncertą?",
+            "translation": "Onde se vendem os bilhetes para o concerto?",
+            "focus": "parduodami",
+            "distractors": [
+              "parduodama",
+              "parduodamas",
+              "parduodamos"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 12,
+      "label": "Enquanto e quando: eidamas e saulei tekant",
+      "lesson": {
+        "id": "b1-padalyvis",
+        "level": "b1",
+        "title": "Enquanto e quando: eidamas e saulei tekant",
+        "summary": "Eidamas (a caminhar) usa-se quando o sujeito é o mesmo do verbo principal e concorda com ele. Tekant, grįžus usam-se quando o sujeito é outro, e esse sujeito vai para o dativo: saulei tekant (ao nascer do sol).",
+        "pattern": [
+          "mesmo sujeito: Eidamas namo, Petras sutiko draugą. Mama dainuodama gamino.",
+          "outro sujeito no dativo: Saulei tekant... Man grįžus namo...",
+          "presente -ant, -int (teka → tekant); passado -us (grįžo → grįžus)"
+        ],
+        "body": [
+          "O lituano tem duas formas curtas para «enquanto faz» e «quando, depois de fazer», e a escolha depende de quem faz a ação. O português usa para os dois casos o gerúndio ou «ao» com infinitivo, sem mudar de forma; o lituano tem duas formas diferentes. Quando quem faz a ação é o sujeito do verbo principal, usa-se o pusdalyvis (meio particípio), formado a partir do infinitivo com -damas (m.), -dama (f.), -dami, -damos (plural): eiti (ir, andar) → eidamas, dainuoti (cantar) → dainuodama, skaityti (ler) → skaitydamas. Concorda com o sujeito em género e número, coisa que o gerúndio português nunca faz: Eidamas namo, Petras sutiko draugą (a caminho de casa, o Petras encontrou um amigo); Mama gamino vakarienę dainuodama (a mãe fazia o jantar a cantar). Indica sempre ações ao mesmo tempo.",
+          "Quando a ação tem outro autor, usa-se o padalyvis (gerúndio), e quem faz a ação vai para o dativo. O padalyvis presente forma-se a partir da terceira pessoa do presente: os verbos em -a e -o levam -ant, os verbos em -i levam -int: teka (nasce, corre) → tekant, skaito → skaitant, tiki → tikint. Saulei tekant, mes jau buvome kelyje (ao nascer do sol, já estávamos na estrada), com saulei, o dativo de saulė (sol), que em lituano é feminino. Os verbos de tempo atmosférico não precisam de autor nenhum: Lyjant geriau likti namie (quando chove, é melhor ficar em casa).",
+          "O padalyvis passado, formado a partir da terceira pessoa do passado com -us, quer dizer «depois de, quando algo tinha acontecido»: grįžo (voltou) → grįžus, pasibaigė (acabou) → pasibaigus. Man grįžus namo, vaikai jau miegojo (quando cheguei a casa, as crianças já dormiam): man é o dativo de aš (eu), porque a oração principal tem outro sujeito, vaikai (as crianças). Pasibaigus pamokai, visi išėjo į kiemą (quando a aula acabou, todos saíram para o pátio). O padalyvis também vem depois de verbos de ver e ouvir, como o português «vi-o a chegar»: Mačiau jį ateinant (vi-o a chegar).",
+          "Algumas expressões fixas usam o padalyvis sem autor nenhum, como o português «falando francamente»: atvirai kalbant (falando francamente), kitaip tariant (por outras palavras). Não confundas as duas formas: Einant namo, com Petras como sujeito da oração principal, é um erro frequente; foi o próprio Petras que caminhou, por isso tem de ser eidamas. Estas expressões vão muitas vezes entre vírgulas, sobretudo quando são longas."
+        ],
+        "examples": [
+          {
+            "id": "b1-padalyvis-1",
+            "text": "Eidamas namo, Petras sutiko draugą.",
+            "translation": "A caminho de casa, o Petras encontrou um amigo.",
+            "focus": "Eidamas",
+            "distractors": [
+              "Eidama",
+              "Einant",
+              "Eidami"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-padalyvis-2",
+            "text": "Mama gamino vakarienę dainuodama.",
+            "translation": "A mãe fazia o jantar a cantar.",
+            "focus": "dainuodama",
+            "distractors": [
+              "dainuodamas",
+              "dainuojant",
+              "dainuodami"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-padalyvis-3",
+            "text": "Saulei tekant, mes jau buvome kelyje.",
+            "translation": "Ao nascer do sol, já estávamos na estrada.",
+            "focus": "tekant",
+            "distractors": [
+              "tekėdama",
+              "teka",
+              "tekanti"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-padalyvis-4",
+            "text": "Lyjant geriau likti namie.",
+            "translation": "Quando chove, é melhor ficar em casa.",
+            "focus": "Lyjant",
+            "distractors": [
+              "Lydamas",
+              "Lyja",
+              "Lijo"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-padalyvis-5",
+            "text": "Man grįžus namo, vaikai jau miegojo.",
+            "translation": "Quando cheguei a casa, as crianças já dormiam.",
+            "focus": "grįžus",
+            "distractors": [
+              "grįždamas",
+              "grįžau",
+              "grįžęs"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-padalyvis-6",
+            "text": "Pasibaigus pamokai, visi išėjo į kiemą.",
+            "translation": "Quando a aula acabou, todos saíram para o pátio.",
+            "focus": "Pasibaigus",
+            "distractors": [
+              "Pasibaigdama",
+              "Pasibaigė",
+              "Pasibaigusi"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-padalyvis-7",
+            "text": "Mačiau jį ateinant.",
+            "translation": "Vi-o a chegar.",
+            "focus": "ateinant",
+            "distractors": [
+              "ateina",
+              "ateinančio",
+              "ateiti"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-padalyvis-8",
+            "text": "Atvirai kalbant, man tai nepatinka.",
+            "translation": "Falando francamente, não gosto disso.",
+            "focus": "kalbant",
+            "distractors": [
+              "kalbantis",
+              "kalbanti",
+              "kalbantį"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 13,
+      "label": "Modo indireto: jis esąs, jie dirbą (para reconhecer)",
+      "lesson": {
+        "id": "b1-reported-mood",
+        "level": "b1",
+        "title": "Modo indireto: jis esąs, jie dirbą (para reconhecer)",
+        "summary": "Para relatar algo que quem fala não garante, o lituano pode trocar o verbo por um particípio ativo: Pasak kaimynų, jis esąs turtingas (dizem que ele é rico). É frequente nas notícias, nos contos e em textos antigos; aprende a reconhecê-lo.",
+        "pattern": [
+          "presente: jis esąs, ji esanti, jie dirbą; passado: jis važiavęs, ji važiavusi",
+          "Pasak liudininkų, vairuotojas važiavęs per greitai.",
+          "o que se sabe, indicativo: Žinau, kad jis yra turtingas."
+        ],
+        "body": [
+          "O lituano tem uma forma especial para dizer «alegadamente, ao que dizem», chamada modo indireto (netiesioginė nuosaka). Em vez de um verbo normal, a frase usa um particípio ativo no nominativo, que concorda com o sujeito, e nenhum auxiliar. Compara Jis yra turtingas (ele é rico), um facto que quem fala afirma, com Pasak kaimynų, jis esąs labai turtingas (segundo os vizinhos, ele é supostamente muito rico). Esąs é um particípio presente curto de būti (ser); pasak (segundo) pede o genitivo. O português não tem um modo para isto: usa palavras como «alegadamente» ou, nos jornais, o futuro composto («o condutor terá perdido o controlo»). Encontras estas formas em notícias, textos jurídicos, contos populares e literatura antiga, raramente na conversa, por isso o objetivo aqui é reconhecê-las.",
+          "As formas do presente são os particípios presentes curtos: masculino singular dirbąs, esąs; feminino singular dirbanti, esanti; masculino plural dirbą; feminino plural dirbančios. Assim, Pasak direktoriaus, darbininkai dirbą be poilsio quer dizer «segundo o diretor, os trabalhadores (alegadamente) trabalham sem descanso». As formas do passado são os particípios ativos passados que já conheces: važiavęs, važiavusi, važiavę. As notícias usam-nos a toda a hora: Pasak liudininkų, vairuotojas važiavęs per greitai (segundo as testemunhas, o condutor ia depressa demais). O futuro acrescenta -siąs: Pasak sinoptikų, rytoj būsią šilta (segundo os meteorologistas, amanhã vai estar calor), com o neutro būsią porque não há sujeito.",
+          "Os contos populares contam-se muitas vezes neste modo, porque quem conta transmite o que ouviu: Gyvenę kartą senelis ir senelė (era uma vez um velhinho e uma velhinha). O passado comum, Gyveno kartą, é igualmente frequente no início de um conto. O plural gyvenę concorda com os dois sujeitos juntos. Ligada a tudo isto está a pequena palavra esą (supostamente, alegadamente), a forma neutra usada como partícula: Jis, esą, sirgo (ele, supostamente, esteve doente).",
+          "Quando falas de algo que sabes ou garantes, usa o indicativo normal: Aš žinau, kad jis yra turtingas (eu sei que ele é rico). Aí o modo indireto contradiria o «eu sei». Na tua própria fala, Sako, kad... (dizem que...) ou Girdėjau, kad... (ouvi dizer que...) com um verbo normal está sempre certo e soa mais natural."
+        ],
+        "examples": [
+          {
+            "id": "b1-reported-mood-1",
+            "text": "Pasak kaimynų, jis esąs labai turtingas.",
+            "translation": "Segundo os vizinhos, ele é supostamente muito rico.",
+            "focus": "esąs",
+            "distractors": [
+              "esanti",
+              "esame",
+              "esantys"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-reported-mood-2",
+            "text": "Pasak liudininkų, vairuotojas važiavęs per greitai.",
+            "translation": "Segundo as testemunhas, o condutor ia depressa demais.",
+            "focus": "važiavęs",
+            "distractors": [
+              "važiavusi",
+              "važiavę",
+              "važiavusios"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-reported-mood-3",
+            "text": "Pasak direktoriaus, darbininkai dirbą be poilsio.",
+            "translation": "Segundo o diretor, os trabalhadores trabalham sem descanso.",
+            "focus": "dirbą",
+            "distractors": [
+              "dirbąs",
+              "dirbanti",
+              "dirbančios"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-reported-mood-4",
+            "text": "Pasak sinoptikų, rytoj būsią šilta.",
+            "translation": "Segundo os meteorologistas, amanhã vai estar calor.",
+            "focus": "būsią",
+            "distractors": [
+              "būsiąs",
+              "būsianti",
+              "būsiu"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-reported-mood-5",
+            "text": "Gyvenę kartą senelis ir senelė.",
+            "translation": "Era uma vez um velhinho e uma velhinha.",
+            "focus": "Gyvenę",
+            "distractors": [
+              "Gyvenusius",
+              "Gyvenusi",
+              "Gyvenusios"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-reported-mood-6",
+            "text": "Ji, sako, jau gyvenanti Londone.",
+            "translation": "Diz-se que ela agora vive em Londres.",
+            "focus": "gyvenanti",
+            "distractors": [
+              "gyvenąs",
+              "gyvenantys",
+              "gyvenusios"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-reported-mood-7",
+            "text": "Aš žinau, kad jis yra turtingas.",
+            "translation": "Eu sei que ele é rico.",
+            "focus": "yra",
+            "distractors": [
+              "esąs",
+              "esanti",
+              "esame"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "esą",
+          "pasak"
+        ]
+      }
+    },
+    {
+      "row": 14,
+      "label": "Bėgte bėgo: a forma em -te (para reconhecer)",
+      "lesson": {
+        "id": "b1-budinys",
+        "level": "b1",
+        "title": "Bėgte bėgo: a forma em -te (para reconhecer)",
+        "summary": "O būdinys, uma forma em -te feita a partir do infinitivo, vem antes do mesmo verbo para o reforçar: bėgte bėgo (correu o mais depressa que pôde), lyte lijo (choveu a cântaros). Pertence à narrativa e ao estilo popular; aprende a reconhecê-lo.",
+        "pattern": [
+          "infinitivo -ti → -te, antes do mesmo verbo: bėgti → bėgte bėgo",
+          "lyte lijo, verkte verkė, laukte laukė, tylėte tylėjo",
+          "a forma em -te normalmente sem o prefixo: lėkte nulėkė"
+        ],
+        "body": [
+          "O lituano tem uma forma verbal rara chamada būdinys. Forma-se trocando o -ti do infinitivo por -te: bėgti (correr) → bėgte, lyti (chover) → lyte, verkti (chorar) → verkte, laukti (esperar) → laukte, tylėti (estar calado) → tylėte. Nunca muda e usa-se quase só numa construção: antes de uma forma do mesmo verbo, para tornar a ação mais intensa, mais longa ou mais completa. Vaikai bėgte bėgo namo quer dizer «as crianças correram para casa o mais depressa que puderam». Visą dieną lyte lijo (choveu a cântaros o dia todo).",
+          "O português não tem nada exatamente igual; as melhores traduções repetem o verbo, como nos contos («chorou e chorou»), ou usam uma expressão de reforço: «a cântaros», «a toda a velocidade», «sem dizer uma palavra». Mergaitė verkte verkė, kai pametė lėlę (a menina chorou e chorou quando perdeu a boneca). Jis tylėte tylėjo ir nieko neatsakė (ele ficou completamente calado e não respondeu nada). Mes laukte laukėme pavasario (esperámos e esperámos pela primavera).",
+          "Quando o verbo conjugado tem prefixo, o būdinys vem normalmente sem ele: Šuo lėkte nulėkė į mišką (o cão partiu disparado para a floresta), de lėkti (voar, correr a toda a pressa) e nulėkti (partir a correr). Nas canções e nos contos populares podes encontrar também formas diminutivas como bėgtute, que soam ternas e brincalhonas, um pouco como os diminutivos portugueses em -inho.",
+          "O būdinys pertence à narrativa, aos contos populares, às canções e à fala viva; na linguagem neutra do dia a dia diz-se simplesmente labai greitai bėgo (correu muito depressa). Não precisas de o usar, mas vais encontrá-lo na literatura e em boas histórias contadas, e ajuda saber que bėgte não é um erro por bėgti."
+        ],
+        "examples": [
+          {
+            "id": "b1-budinys-1",
+            "text": "Vaikai bėgte bėgo namo.",
+            "translation": "As crianças correram para casa o mais depressa que puderam.",
+            "focus": "bėgte",
+            "distractors": [
+              "bėgti",
+              "bėgdami",
+              "bėgę"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-budinys-2",
+            "text": "Visą dieną lyte lijo.",
+            "translation": "Choveu a cântaros o dia todo.",
+            "focus": "lyte",
+            "distractors": [
+              "lyti",
+              "lyja",
+              "lijus"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-budinys-3",
+            "text": "Mergaitė verkte verkė, kai pametė lėlę.",
+            "translation": "A menina chorou e chorou quando perdeu a boneca.",
+            "focus": "verkte",
+            "distractors": [
+              "verkti",
+              "verkia",
+              "verkiant"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-budinys-4",
+            "text": "Jis tylėte tylėjo ir nieko neatsakė.",
+            "translation": "Ele ficou completamente calado e não respondeu nada.",
+            "focus": "tylėte",
+            "distractors": [
+              "tylėti",
+              "tyli",
+              "tylus"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-budinys-5",
+            "text": "Mes laukte laukėme pavasario.",
+            "translation": "Esperámos e esperámos pela primavera.",
+            "focus": "laukte",
+            "distractors": [
+              "laukti",
+              "laukiame",
+              "lauktas"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-budinys-6",
+            "text": "Šuo lėkte nulėkė į mišką.",
+            "translation": "O cão partiu disparado para a floresta.",
+            "focus": "lėkte",
+            "distractors": [
+              "nulėkti",
+              "lėkti",
+              "lekia"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
