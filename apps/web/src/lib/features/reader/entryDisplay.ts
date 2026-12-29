@@ -11,6 +11,7 @@ import { hasInWordReadings, isBracketReading, profileOf, soundsAsWritten } from 
 import { stressedSpellings, stressedVowels } from '#lib/languages/stress.ts';
 import { MARK_TAGS, scopeLabelKey, unitsOf } from '#lib/entry/entrySenses.ts';
 import { TAG_ANTONYM, TAG_READING, TAG_LABELLED, TAG_SHORT, type SenseMark } from '#lib/entry/senseDisplay.ts';
+import { dialectLabel } from '#lib/entry/dialect.ts';
 import { SENSES_VISIBLE } from './showMore';
 
 type Sense = LookupResult['senses'][number];
@@ -225,20 +226,23 @@ export function dictionaryLabelShown(shown: readonly PopupSense[], index: number
 /**
  * senseChips are a sense's part-of-speech and other tags; "usually kana"
  * shows per entry, the vulgar, derogatory and slang tags as the unit's
- * mark chip, and reading tags (`reading:hē`), antonym tags (`ant:暑い`, the word map's) the short tag (#373) and the labelled tag (#799) not at all.
+ * mark chip, a dialect tag (`dial:ksb`, #1041) as its label ("Kansai dialect"), and reading tags (`reading:hē`),
+ * antonym tags (`ant:暑い`, the word map's) the short tag (#373) and the labelled tag (#799) not at all.
  */
 export function senseChips(s: Sense): string[] {
 	return [
 		...s.pos,
-		...s.tags.filter(
-			(t) =>
-				t !== 'uk' &&
-				t !== TAG_SHORT &&
-				t !== TAG_LABELLED &&
-				!MARK_TAGS.includes(t) &&
-				!t.startsWith(TAG_READING) &&
-				!t.startsWith(TAG_ANTONYM)
-		)
+		...s.tags
+			.filter(
+				(t) =>
+					t !== 'uk' &&
+					t !== TAG_SHORT &&
+					t !== TAG_LABELLED &&
+					!MARK_TAGS.includes(t) &&
+					!t.startsWith(TAG_READING) &&
+					!t.startsWith(TAG_ANTONYM)
+			)
+			.map((t) => dialectLabel(t) ?? t)
 	];
 }
 

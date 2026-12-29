@@ -671,6 +671,7 @@
 	"study.store.unreadableRow": "Šį elementą išsaugojo naujesnė qinqin versija, todėl čia jo pakeisti negalima. Atnaujinkite programėlę, kad galėtumėte jį pakeisti.",
 	"study.store.updateFailed": "Nepavyko atnaujinti žodžio.",
 	"study.store.writeFailed": "Nepavyko įrašyti kortelių.",
+	"study.store.writeOffline": "Nepavyko įrašyti kortelių: tam reikia ryšio su jūsų serveriu. Bandykite dar kartą, kai būsite prisijungę.",
 	"study.summary.cardsIn": "{count, plural, one {kortelė iš} few {kortelės iš} many {kortelės iš} other {kortelių iš}}",
 	"study.summary.companions": "Iki {count} naujų kortelių yra Word Salad, rašymo ar tonų kortelės, sukuriamos, kai jų mokotės pirmą kartą; žodžiai be sakinio, brūkšnių duomenų ar pinyin tada praleidžiami.",
 	"study.summary.decksDot": "{count, plural, one {kaladės ·} few {kaladžių ·} many {kaladės ·} other {kaladžių ·}}",

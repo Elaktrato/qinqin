@@ -38,7 +38,7 @@
 	"practice.classifiers.gap": "빈칸",
 	"practice.classifiers.title": "단위 명사",
 	"practice.collocations.choicesLabel": "빈칸에 들어갈 단어 고르기",
-	"practice.collocations.description": "공부하는 단어의 흔한 표현에서 한 단어가 빠져 있어요: eine Entscheidung ___?",
+	"practice.collocations.description": "공부하는 단어의 흔한 표현에서 한 단어가 빠져 있어요: {example}?",
 	"practice.collocations.gap": "빈칸",
 	"practice.collocations.title": "함께 쓰는 단어",
 	"practice.conjugation.accepted": "맞아요. 표준형: {answer}",

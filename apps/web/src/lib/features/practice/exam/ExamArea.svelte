@@ -29,7 +29,7 @@
 	import { scriptedExam } from './examScript';
 	import { clearRunning, examStorage, loadRunning, saveRunning, secondsLeft, type RunningExam } from './running';
 	import { missedQuestions } from './report';
-	import { defaultExamPack } from './level';
+	import { defaultExamPack, studiedLevels } from './level';
 	import ExamHome from './ExamHome.svelte';
 	import ExamStart from './ExamStart.svelte';
 	import ExamRun from './ExamRun.svelte';
@@ -51,6 +51,8 @@
 	// The scopes of the learner's known-mark declarations ("JLPT words (approximate) · ≈ N4"): the home opens on the
 	// level after the one declared known (./level.ts).
 	let declared = $state.raw<readonly string[]>([]);
+	// The level decks the learner works through (most cards reviewed): the home opens on the highest (./level.ts).
+	let studied = $state.raw<readonly string[]>([]);
 	let error = $state('');
 	let seq = 0;
 
@@ -60,6 +62,7 @@
 		packs = null;
 		history = null;
 		declared = [];
+		studied = [];
 		error = '';
 		handInError = '';
 		// A local, so the effect depends on the workspace only (reading `running` back would loop).
@@ -82,6 +85,9 @@
 			if (mine !== seq) return;
 			history = mergeHistory(examHistory(h.examEvents ?? []), history);
 			declared = (h.knownDeclared ?? []).map((d) => d.batch.scope);
+			const reviewed = new Set<string>();
+			for (const r of h.reviews) reviewed.add(r.payload.cardId);
+			studied = studiedLevels(h.decks, h.cards, reviewed);
 		}, failed);
 	});
 
@@ -131,7 +137,7 @@
 			? null
 			: history.exams.reduce((a, b) => (b.ts > a.ts ? b : a)).pack
 	);
-	const ownLevel = $derived(packs === null ? null : defaultExamPack(packs, { lastPack, declared }));
+	const ownLevel = $derived(packs === null ? null : defaultExamPack(packs, { lastPack, declared, studied }));
 	const homePack = $derived(
 		packs?.find((p) => p.packId === selected) ?? packs?.find((p) => p.packId === ownLevel) ?? packs?.[0] ?? null
 	);

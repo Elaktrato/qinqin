@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { t } from '#lib/i18n/index.ts';
+	import { formatNumber } from '#lib/i18n/format.ts';
 	import { getFrequencyPacks } from '#lib/api/frequency.ts';
 	import { errorText } from '#lib/api/apiErrors.ts';
 	import { noPackHint } from '../session/newOrderView';
@@ -65,7 +66,7 @@
 		const part = loaded.slice(0, deck.size);
 		const owned = part.filter((entry) => ownedEntryIds.has(entry.id)).length;
 		return {
-			sub: `${t('flashcards.system.words', { count: part.length })} · ${t('flashcards.system.inYourDecks', { count: owned })}`,
+			sub: `${t('flashcards.system.words', { count: part.length })} · ${t('flashcards.system.inYourDecks', { count: formatNumber(owned) })}`,
 			value: part.length === 0 ? undefined : formatPercent(owned / part.length, { maximumFractionDigits: 0 }),
 			tone: part.length > 0 && owned === part.length ? 'good' : 'muted'
 		};

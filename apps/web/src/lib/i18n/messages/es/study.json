@@ -671,6 +671,7 @@
 	"study.store.unreadableRow": "Este elemento se guardó con una versión más reciente de qinqin y no se puede cambiar aquí. Actualiza la app para cambiarlo.",
 	"study.store.updateFailed": "No se pudo actualizar la palabra.",
 	"study.store.writeFailed": "No se pudieron guardar las tarjetas.",
+	"study.store.writeOffline": "No se pudieron guardar las tarjetas: hace falta conexión con tu servidor. Vuelve a intentarlo cuando tengas conexión.",
 	"study.summary.cardsIn": "{count, plural, one {tarjeta en} many {tarjetas en} other {tarjetas en}}",
 	"study.summary.companions": "Hasta {count} de las tarjetas nuevas son de Ensalada de palabras, escritura o tonos, creadas la primera vez que las estudias; entonces se omiten las palabras sin oración, sin datos de trazos o sin pinyin.",
 	"study.summary.decksDot": "{count, plural, one {mazo ·} many {mazos ·} other {mazos ·}}",

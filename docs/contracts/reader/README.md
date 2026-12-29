@@ -10,14 +10,14 @@ Workspace settings key `reader` (`PUT /api/workspaces/{id}` merges `settings` by
 updates are fine):
 
 ```json
-{ "reader": { "version": 1, "bookRuby": true, "readings": "never", "smartThreshold": 80,
+{ "reader": { "version": 1, "bookRuby": true, "readings": "never", "smartThreshold": 52,
               "rubyScale": 0.55, "font": "default", "highlightWords": false, "saveSentences": false } }
 ```
 
 Parsing is per field; an invalid or missing field takes its default: `bookRuby` boolean (default: the
 client's old local furigana pref, else true), `readings` `never|always|smart` (default `never`; `always` in a
 language whose reading is written in the word, Russian stress: plan ruling 8.4, #719; a case's optional `language`),
-`smartThreshold` a number rounded and clamped to 10..100 (default 80), `rubyScale` snapped to the nearest
+`smartThreshold` a number rounded and clamped to 10..100 (default 52, `KNOWN_THRESHOLD`: the score of a Mature word, 21 days of stability), `rubyScale` snapped to the nearest
 of 0.45, 0.55, 0.65, 0.75 (default 0.55), `font` `default|sans|serif|kai` (default `default`), `highlightWords` boolean (default `false`), `saveSentences` boolean (default `false`, the automatic mode of
 "Saved sentences" below). A client
 writing the object keeps every key it does not know. `default` means the app-wide hanzi font (the `appearance` row's
@@ -74,7 +74,7 @@ entry whose reading is shown), never of a homograph further down. The shared pre
 A **function word** (a match with `function: true`, `segment/README.md`: a particle, the copula) has no state: it is
 never new or learning, whatever its entry's cards. Only vocab cards enter the scores and the carded set (a writing or reverse card alone leaves a word new).
 The reader passes its `smartThreshold` (a word is coloured known exactly when smart mode hides its reading);
-every other caller passes 80. The mark wins over every card and threshold. Level lists never make a word
+every other caller passes 52 (`KNOWN_THRESHOLD`, the score of a Mature word). The mark wins over every card and threshold. Level lists never make a word
 known or learning.
 
 The mark is the keyed row `known:<entryId>` (`keyed/`), workspace-scoped (the book's workspace),

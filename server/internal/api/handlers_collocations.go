@@ -8,12 +8,13 @@ import (
 )
 
 // Collocation answer limits (docs/contracts/collocations/README.md): the phrases an entry shows, the drill's
-// entries per request, phrases per entry and choices per question.
+// entries per request, phrases per entry, the phrases tried per entry to find them and choices per question.
 const (
 	collocationsShown       = 40
 	maxCollocationDrillBody = 16 << 10 // POST /api/drills/collocations/words: up to 500 ids
 	maxCollocationDrillIDs  = 500
 	collocationDrillPerWord = 3
+	collocationDrillTried   = 12 // each try walks the pack's drill pool (collocations.DrillPoolSize)
 	collocationDrillChoices = 4
 )
 
@@ -97,7 +98,8 @@ type collocationDrillPhrase struct {
 // collocation drill among 1 to 500 entries: each entry whose headword a collocation pack of its language lists, with
 // its first 3 phrases, each with the partner and three wrong choices (partners of other words of the pack on the same
 // side of their word, the most alike first; collocations.Choices). A phrase with fewer than four choices is left
-// out, an entry with no phrase left too. Unknown ids are skipped.
+// out (only the entry's first 12 phrases are tried), an entry with no phrase left too. Unknown ids are skipped. A
+// request spends a token of the caller's "lookup" bucket, as GET /api/lookup does: 429 rate_limited without one.
 func (s *dictAPI) handleCollocationDrillWords(w http.ResponseWriter, r *http.Request) {
 	var req struct {
 		IDs []int64 `json:"ids"`
@@ -114,6 +116,10 @@ func (s *dictAPI) handleCollocationDrillWords(w http.ResponseWriter, r *http.Req
 			writeError(w, http.StatusBadRequest, "bad_request", "ids must be 1 to 500 entry ids.")
 			return
 		}
+	}
+	// One request walks the drill pool up to 6,000 times: it spends a token of the "lookup" bucket.
+	if !s.allowLookup(w, r) {
+		return
 	}
 	ctx := r.Context()
 	entries, err := lexicon.Store{DB: s.db}.GetMany(ctx, req.IDs)
@@ -155,7 +161,7 @@ func (s *dictAPI) handleCollocationDrillWords(w http.ResponseWriter, r *http.Req
 			partners[i] = row.Partner
 		}
 		word := collocationDrillWord{ID: e.ID, Word: e.Headword(), Language: e.Language, Collocations: []collocationDrillPhrase{}}
-		for _, row := range found.Rows {
+		for _, row := range found.Rows[:min(collocationDrillTried, len(found.Rows))] {
 			if len(word.Collocations) == collocationDrillPerWord {
 				break
 			}

@@ -42,6 +42,9 @@ library/books.json       [{id, workspaceId, language, title, author, source, sou
                            attribution, licenseNote, chapterCount, position, createdAt}]
 library/books/<id>.json  the chapter array exactly as stored
 library/bookmarks/NNNNNN.jsonl, library/highlights/NNNNNN.jsonl
+explanations/NNNNNN.jsonl {language, explanationLanguage, sentence, answer, provider, model, createdAt} the saved
+                         "Explain this sentence" answers (explain/README.md; answer as saved: {translation, words,
+                         grammar}), for information only: a restore keeps this server's (manifest count `explanations`)
 
 Every JSONL collection is a FAMILY of numbered parts (NNNNNN = 000001, 000002, ...), each at most 100000 lines
 and about 32 MiB, so no entry outgrows the per-entry cap; a family without rows has no part. Readers read the

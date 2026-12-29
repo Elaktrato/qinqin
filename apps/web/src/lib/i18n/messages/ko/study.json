@@ -671,6 +671,7 @@
 	"study.store.unreadableRow": "이 항목은 더 새로운 버전의 qinqin에서 저장되어 여기서 변경할 수 없어요. 변경하려면 앱을 업데이트해 주세요.",
 	"study.store.updateFailed": "단어를 업데이트할 수 없어요.",
 	"study.store.writeFailed": "카드를 저장할 수 없어요.",
+	"study.store.writeOffline": "카드를 저장할 수 없어요. 서버에 연결되어 있어야 해요. 온라인일 때 다시 시도해 주세요.",
 	"study.summary.cardsIn": "{count, plural, other {카드 ·}}",
 	"study.summary.companions": "새 카드 중 최대 {count}장은 처음 학습할 때 만들어지는 문장 배열, 쓰기, 성조 카드예요. 이때 예문, 획순 데이터, 병음이 없는 단어는 건너뛰어요.",
 	"study.summary.decksDot": "{count, plural, other {덱 ·}}",

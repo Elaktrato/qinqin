@@ -11,6 +11,7 @@ import (
 	"database/sql"
 	"fmt"
 	"net"
+	"slices"
 	"time"
 
 	"qinqin/internal/storage"
@@ -185,6 +186,9 @@ type Env struct {
 	RootCAs *x509.CertPool
 	// Fast leaves out SlowChecks: their findings are missing from the report.
 	Fast bool
+	// SlowOnly runs only SlowChecks (the server's background refresh of
+	// them); it wins over Fast.
+	SlowOnly bool
 }
 
 // Settings are the configuration values the checks read, as the operator
@@ -292,7 +296,13 @@ func Run(ctx context.Context, env Env) *Report {
 		env.Mode = Full
 	}
 	r := &Report{Mode: env.Mode, StartedAt: env.now().Format(time.RFC3339)}
-	if env.Fast {
+	switch {
+	case env.SlowOnly:
+		r.skip = map[string]bool{}
+		for _, c := range Checks {
+			r.skip[c] = !slices.Contains(SlowChecks, c)
+		}
+	case env.Fast:
 		r.skip = map[string]bool{}
 		for _, c := range SlowChecks {
 			r.skip[c] = true
@@ -305,6 +315,14 @@ func Run(ctx context.Context, env Env) *Report {
 	checkSettings(ctx, env, r)
 	checkStorage(ctx, env, r)
 	checkSeed(ctx, env, r)
+	r.count()
+	r.DurationMs = time.Since(start).Milliseconds()
+	return r
+}
+
+// count sets Summary from Findings.
+func (r *Report) count() {
+	r.Summary = Summary{}
 	for _, f := range r.Findings {
 		switch f.Level {
 		case OK:
@@ -315,6 +333,37 @@ func Run(ctx context.Context, env Env) *Report {
 			r.Summary.Problem++
 		}
 	}
-	r.DurationMs = time.Since(start).Milliseconds()
-	return r
+}
+
+// SlowFindings returns the findings of SlowChecks in r, in report order:
+// what a server keeps to show again without reading the whole database.
+func (r *Report) SlowFindings() []Finding {
+	out := []Finding{}
+	for _, f := range r.Findings {
+		if slices.Contains(SlowChecks, f.Check) {
+			out = append(out, f)
+		}
+	}
+	return out
+}
+
+// WithSlowFindings returns a copy of r, a report without the slow checks
+// (Env.Fast), with kept findings of SlowChecks (SlowFindings of an earlier
+// run) put in their place in Checks order and the summary counted again.
+func (r *Report) WithSlowFindings(kept []Finding) *Report {
+	out := *r
+	out.Findings = make([]Finding, 0, len(r.Findings)+len(kept))
+	for _, f := range r.Findings {
+		if !slices.Contains(SlowChecks, f.Check) {
+			out.Findings = append(out.Findings, f)
+		}
+	}
+	out.Findings = append(out.Findings, kept...)
+	order := map[string]int{}
+	for i, c := range Checks {
+		order[c] = i
+	}
+	slices.SortStableFunc(out.Findings, func(a, b Finding) int { return order[a.Check] - order[b.Check] })
+	out.count()
+	return &out
 }

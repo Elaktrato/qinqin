@@ -2,7 +2,8 @@
 	// Settings → Dictionaries and packs (#366 SettingsData, #397): the dictionaries of the current workspace's language
 	// that the person can look up in (the server's, their groups', their own) in their order — drag a grip or Move up /
 	// Move down; the first answers first on the entry and in the popup (without an order of their own, the
-	// dictionaries in the interface language first). Each row names who has it and the language of its meanings, and
+	// dictionaries in the server's default order, else those in the interface language first; "Use the default order"
+	// removes one's own). Each row names who has it and the language of its meanings, and
 	// opens the dictionary's page (its name for you, on/off, the lookup switch, position, workspaces). Then "Add a dictionary" (with the permission, #318),
 	// (an administrator's packs and languages are in Server admin, #367).
 	import { api } from '#lib/api/client.ts';
@@ -19,7 +20,7 @@
 		rankDictionaries
 	} from '#lib/workspace/dictionaryPrefs.ts';
 	import WorkspaceLabel from '#lib/workspace/WorkspaceLabel.svelte';
-	import { Icon, LoadState, Row, Section, SortList, StateNote, resource } from '#lib/ui/index.ts';
+	import { Button, Icon, LoadState, Row, Section, SortList, StateNote, resource } from '#lib/ui/index.ts';
 	import { dictionaryRowSub } from './dictionaryView';
 	import KeepOffline from '#lib/pwa/KeepOffline.svelte';
 	import { settingsHref } from './tabs';
@@ -39,6 +40,12 @@
 			prefs.order,
 			session.dictionaries.language
 		);
+	}
+
+	// Back to the default order (the server's, else the interface language's first): the stored order is removed.
+	async function useDefault(): Promise<void> {
+		if (!workspace) return;
+		await session.workspaces.setSettings(workspace.id, { [DICTIONARY_ORDER_KEY]: null });
 	}
 
 	async function move(list: Dictionary[], id: number, index: number): Promise<void> {
@@ -79,6 +86,13 @@
 							/>
 						{/snippet}
 					</SortList>
+					{#if prefs.order.length > 0}
+						<div class="end">
+							<Button variant="plain" onclick={() => void useDefault()}>
+								{t('settings.dictionaryList.useDefault')}
+							</Button>
+						</div>
+					{/if}
 				{/if}
 			{/snippet}
 		</LoadState>
@@ -105,6 +119,11 @@
 	.hint {
 		margin: 0 0 var(--space-2);
 		color: var(--readable-muted);
+	}
+
+	.end {
+		display: flex;
+		justify-content: flex-end;
 	}
 
 	.add {

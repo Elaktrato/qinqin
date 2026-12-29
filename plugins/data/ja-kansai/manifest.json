@@ -1,0 +1,11 @@
+{
+  "id": "ja-kansai",
+  "name": "Kansai-ben",
+  "version": "1.0",
+  "type": "course",
+  "language": "ja",
+  "license": "CC-BY-SA-4.0",
+  "attribution": "Kansai-ben: a specialised course (notes, word selection, sentences and reading texts) written for qinqin; qinqin contributors, CC BY-SA 4.0 (https://github.com/Elaktrato/qinqin). Written by an agent acting as a Japanese teacher and reviewed by agents acting as native-speaker teachers, not yet by a person.",
+  "format": "course-json",
+  "notice": "Kansai-ben (関西弁), a specialised course beside the Japanese course on the speech of Osaka, Kyoto and Kobe, written for qinqin and released under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Credit: qinqin contributors, CC BY-SA 4.0, [the qinqin repository](https://github.com/Elaktrato/qinqin).\n\nThe course holds its own explanation notes, the words it chose for each unit with the meanings its cards show, sentences to build and short reading texts with their translations; every character and line in it is invented. The words are looked up in the dictionary installed on each server (JMdict, which marks Kansai words with its dialect tags); it copies no level list.\n\nThe course was written by an agent acting as a Japanese teacher and reviewed by agents acting as native-speaker teachers, not yet by a person; corrections are welcome."
+}

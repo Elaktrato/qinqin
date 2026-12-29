@@ -44,6 +44,7 @@ type probeKey struct {
 	window string
 	limit  int
 	words  bool // word mode (words.go)
+	start  bool // a word-mode window at the start of a sentence (atSentenceStart)
 }
 
 // probed is a window's probes and the work building them spent.

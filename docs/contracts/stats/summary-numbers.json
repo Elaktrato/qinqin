@@ -22,7 +22,7 @@
     },
     {
       "name": "nine eligible repeat reviews stay below the floor",
-      "note": "One card, ten reviews on ten days: the first review is excluded, the nine repeat reviews are all graded 3 (kept) so retention is null because 9 < 10, and base is 9.",
+      "note": "One card, ten reviews on ten days: the first review is excluded, the nine repeat reviews are all graded 3 (kept) so retention is null because 9 < 10, and base is 9. The replayed stability (default FSRS, no fuzz) is 20.8 days, score 52: the word is known.",
       "now": "2026-11-18T12:00:00Z",
       "zone": "Asia/Shanghai",
       "cards": [
@@ -44,7 +44,7 @@
       "vacation": [],
       "expect": {
         "streak": 0,
-        "wordsKnown": 0,
+        "wordsKnown": 1,
         "recall": { "share": null, "base": 9 },
         "studiedSeconds": 0,
         "reviewsPerDay": [
@@ -149,7 +149,7 @@
     },
     {
       "name": "a card at the threshold counts, one below does not",
-      "note": "Known threshold 80: stability 109 scores 80 (known), stability 108 scores 79 (not known). Entry 5 has no schedule at all and does not count.",
+      "note": "Known threshold 52 (a Mature word): stability 20 scores 52 (known), stability 19 scores 51 (not known). Entry 5 has no schedule at all and does not count.",
       "now": "2026-11-18T12:00:00Z",
       "zone": "Asia/Shanghai",
       "cards": [
@@ -161,8 +161,8 @@
       "marks": [],
       "vacation": [],
       "schedules": {
-        "c-below": { "state": 2, "stability": 108, "difficulty": 5, "due": "2027-01-01T00:00:00.000Z" },
-        "c-at": { "state": 2, "stability": 109, "difficulty": 5, "due": "2027-01-01T00:00:00.000Z" }
+        "c-below": { "state": 2, "stability": 19, "difficulty": 5, "due": "2027-01-01T00:00:00.000Z" },
+        "c-at": { "state": 2, "stability": 20, "difficulty": 5, "due": "2027-01-01T00:00:00.000Z" }
       },
       "expect": {
         "streak": 0,

@@ -343,7 +343,7 @@
 		grammarLoading = true;
 		grammarError = '';
 		try {
-			grammarPacks = await listGrammar();
+			grammarPacks = await listGrammar(undefined, { credits: true });
 		} catch (err) {
 			grammarPacks = [];
 			grammarError = message(err, t('sources.error.grammar'));

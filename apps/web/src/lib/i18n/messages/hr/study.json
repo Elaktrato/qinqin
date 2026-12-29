@@ -671,6 +671,7 @@
 	"study.store.unreadableRow": "Ovu je stavku spremila novija verzija aplikacije qinqin i ovdje se ne može mijenjati. Za izmjenu ažuriraj aplikaciju.",
 	"study.store.updateFailed": "Ažuriranje riječi nije uspjelo.",
 	"study.store.writeFailed": "Zapisivanje kartica nije uspjelo.",
+	"study.store.writeOffline": "Kartice nisu spremljene: za to je potrebna veza s tvojim poslužiteljem. Pokušaj ponovno kad budeš na mreži.",
 	"study.summary.cardsIn": "{count, plural, one {kartica u} few {kartice u} other {kartica u}}",
 	"study.summary.companions": "Neke nove kartice (najviše {count}) bit će Salata od riječi, kartice pisanja ili tonova, izrađene kad ih prvi put učiš; riječi bez rečenice, podataka o potezima ili pinyina tada se preskaču.",
 	"study.summary.decksDot": "{count, plural, one {špilu ·} few {špila ·} other {špilova ·}}",

@@ -409,6 +409,7 @@
 	"settings.dictionaryList.off": "isključen",
 	"settings.dictionaryList.position": "Br. {position}",
 	"settings.dictionaryList.title": "Rječnici – {language}",
+	"settings.dictionaryList.useDefault": "Koristi zadani redoslijed",
 	"settings.features.drills.hint": "Prikaži ili sakrij svaku vježbu u Vježbanju radnog prostora {workspace} (uvijek samo ovaj radni prostor). Skrivanje ništa ne briše.",
 	"settings.features.drills.title": "Vježbe",
 	"settings.features.hint": "Špilovi, Čitač, Dnevnik, Gramatika, Pisma i Statistika dio su aplikacije. Kad neki od njih isključiš, za tebe se skrivaju njegova stranica, poveznica u navigaciji i widgeti; ništa se ne briše, a ponavljanja, čitanje i zapisi u dnevniku s tvojih drugih uređaja i dalje se računaju u statistiku i ciljeve. Kad je Statistika isključena, tvoj niz, XP, dnevni cilj i tjedni sažetak ostaju ondje gdje učiš.",

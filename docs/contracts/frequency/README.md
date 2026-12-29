@@ -32,11 +32,12 @@ the frequency packs installed on the server (`GET /api/frequency-packs`).
 ## Known words (`known.json`)
 
 An entry is known when one of its **live vocab** cards has a schedule whose card score
-(`round(100 * log2(1 + stability) / log2(366))`, `decks/README.md`) is at least 80. Other kinds never make
+(`round(100 * log2(1 + stability) / log2(366))`, `decks/README.md`) is at least 52 (`KNOWN_THRESHOLD` in
+`studycore/mastery.ts`: the score of a Mature word, 21 days of stability; 80, about 108 days, until 2026-12-29). Other kinds never make
 an entry known; a schedule of a card that is not live does not count. The learner's manual mark (#68, a live
 `known:<entryId>` row, `reader/README.md`) makes an entry known whatever its cards: a marked word is skipped
 by starter decks. The reader passes its own `smartThreshold` to the same predicate (`reader/word-states.json`);
-starter decks always use 80.
+starter decks always use 52.
 
 ## Starter decks (`starter-deck-ids.json`, `starter-resolution.json`)
 
@@ -142,7 +143,7 @@ The answers of the three routes, as a live server gives them: `api.json` (#419; 
 
 `starter-deck-ids.json` was derived with a throwaway Python script independent of the web code (NFC,
 UTF-8, FNV-1a 32; `re.sub("[^a-z0-9-]", "-", lower)` per code point); its first three cases equal the
-spec's examples. `known.json` stabilities were chosen with the score formula (108 -> 79, 109 -> 80,
+spec's examples. `known.json` stabilities were chosen with the score formula (19 -> 51, 20 -> 52,
 150 -> 85, 200 -> 90). `new-order.json`, `deckcfg-new-order.json` and `starter-resolution.json` are
 hand-written from the rules above.
 

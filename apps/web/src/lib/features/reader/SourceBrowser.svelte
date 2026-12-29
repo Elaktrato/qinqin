@@ -12,10 +12,12 @@
 		listSources,
 		searchSource
 	} from '#lib/api/library.ts';
-	import type { Book, GradedText, SourceInfo, SourceResult } from '#lib/api/types.ts';
+	import type { Book, SourceInfo, SourceResult } from '#lib/api/types.ts';
 	import { goto } from '$app/navigation';
 	import GradedPanel from './graded/GradedPanel.svelte';
 	import { GRADED_SOURCE } from './graded/catalogue';
+	import AudiobooksPanel from './audiobooks/AudiobooksPanel.svelte';
+	import { AUDIOBOOK_SOURCE } from './audiobooks/bookRecording.svelte';
 	import WorkspaceLabel from '#lib/workspace/WorkspaceLabel.svelte';
 	import { languageLabel } from '#lib/languages/index.ts';
 	import { browseSeed, shuffleSeed } from './browse';
@@ -77,22 +79,30 @@
 	const activeSource = $derived(shown.find((s) => s.id === active) ?? null);
 	// The graded readers (#231) list their whole catalogue instead of search and suggestions.
 	const graded = $derived(active === GRADED_SOURCE);
-	// The server names its sources in English; the others are proper names, the graded readers are ours to translate.
+	// The audiobooks shelf lists its whole shelf the same way.
+	const audiobooks = $derived(active === AUDIOBOOK_SOURCE);
+	// The server names its sources in English; the others are proper names, the graded readers and the audiobooks
+	// are ours to translate.
 	const sourceName = (source: { id: string; name: string }): string =>
-		source.id === GRADED_SOURCE ? t('reader.graded.title') : source.name;
+		source.id === GRADED_SOURCE
+			? t('reader.graded.title')
+			: source.id === AUDIOBOOK_SOURCE
+				? t('reader.audiobooks.title')
+				: source.name;
+	// The books of the shown shelf (graded readers or audiobooks) in the workspace, by their id on the shelf.
 	const gradedBooks = $derived.by(() => {
 		const out: Record<string, Book | null> = {};
 		if (workspaceId === null) return out;
-		const prefix = libraryKey(workspaceId, GRADED_SOURCE, '');
+		const prefix = libraryKey(workspaceId, active, '');
 		for (const [key, book] of Object.entries(inLibrary)) {
 			if (key.startsWith(prefix)) out[key.slice(prefix.length)] = book;
 		}
 		return out;
 	});
-	// The graded text being added: GradedPanel disables Read meanwhile.
+	// The shelf text being added: the panel disables Read meanwhile.
 	const gradedBusy = $derived.by(() => {
 		if (importing === null || workspaceId === null) return null;
-		const prefix = libraryKey(workspaceId, GRADED_SOURCE, '');
+		const prefix = libraryKey(workspaceId, active, '');
 		return importing.startsWith(prefix) ? importing.slice(prefix.length) : null;
 	});
 	const servesLanguage = $derived(!!activeSource && !!language && activeSource.languages.includes(language));
@@ -172,7 +182,7 @@
 		const ticket = ++browseCounter;
 		suggestions = [];
 		browseError = '';
-		if (!source || !ok || source === GRADED_SOURCE) {
+		if (!source || !ok || source === GRADED_SOURCE || source === AUDIOBOOK_SOURCE) {
 			browsing = false;
 			return;
 		}
@@ -257,20 +267,20 @@
 	 * readGraded adds a graded text to the workspace's library and opens it; a text that is already there (409) is
 	 * looked up in the library and opened.
 	 */
-	async function readGraded(text: GradedText): Promise<void> {
+	async function readGraded(text: { id: string; title: string }, source: string = GRADED_SOURCE): Promise<void> {
 		const id = workspaceId;
 		if (importing !== null || id === null) return;
-		const key = libraryKey(id, GRADED_SOURCE, text.id);
+		const key = libraryKey(id, source, text.id);
 		importing = key;
 		importError = '';
 		importStatus = '';
 		try {
 			let book: Book | null;
 			try {
-				book = await importFromSource(GRADED_SOURCE, text.id, id);
+				book = await importFromSource(source, text.id, id);
 			} catch (err) {
 				if (!(err instanceof ApiError && err.status === 409)) throw err;
-				book = (await listBooks(id)).find((b) => b.source === GRADED_SOURCE && b.sourceId === text.id) ?? null;
+				book = (await listBooks(id)).find((b) => b.source === source && b.sourceId === text.id) ?? null;
 			}
 			inLibrary[key] = book;
 			if (book) await goto(bookHref(book.id, 0));
@@ -371,6 +381,13 @@
 					{/if}
 					{#if graded}
 						<GradedPanel {language} books={gradedBooks} busy={gradedBusy} onread={readGraded} />
+					{:else if audiobooks}
+						<AudiobooksPanel
+							{language}
+							books={gradedBooks}
+							busy={gradedBusy}
+							onread={(b) => readGraded(b, AUDIOBOOK_SOURCE)}
+						/>
 					{:else}
 						<form onsubmit={search} role="search">
 							<div class="query">

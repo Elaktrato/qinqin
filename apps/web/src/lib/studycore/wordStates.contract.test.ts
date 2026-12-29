@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import fixture from '../../../../../docs/contracts/reader/word-states.json';
 import { EMPTY_KNOWN_INDEX, familiarity, isKnownEntry, type KnownIndex } from './known';
-import { MASTERY_THRESHOLD } from './mastery';
+import { KNOWN_THRESHOLD } from './mastery';
 
 function indexOf(c: (typeof fixture.cases)[number]): KnownIndex {
 	return {
@@ -12,8 +12,8 @@ function indexOf(c: (typeof fixture.cases)[number]): KnownIndex {
 }
 
 describe('familiarity (reader/word-states.json)', () => {
-	it('uses the mastery threshold by default', () => {
-		expect(fixture.threshold).toBe(MASTERY_THRESHOLD);
+	it('uses the known threshold (a Mature word) by default', () => {
+		expect(fixture.threshold).toBe(KNOWN_THRESHOLD);
 	});
 
 	it.each(fixture.cases)('$name', (c) => {
@@ -23,11 +23,11 @@ describe('familiarity (reader/word-states.json)', () => {
 		if (first !== undefined) expect(isKnownEntry(first, indexOf(c), c.threshold)).toBe(c.expect === 'known');
 	});
 
-	it('the default threshold is 80', () => {
+	it('the default threshold is 52, the score of a Mature word', () => {
 		const index: KnownIndex = {
 			scores: new Map([
-				[1, 79],
-				[2, 80]
+				[1, 51],
+				[2, 52]
 			]),
 			carded: new Set([1, 2]),
 			marks: new Set()
