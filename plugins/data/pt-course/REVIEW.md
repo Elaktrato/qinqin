@@ -144,3 +144,8 @@ Tag der Hochzeit“, „Jackentasche“, „hatte zugesagt“ (*ficou de*) and �
 real fill still places every word; *b1-stories* now meets four new words (*Lisboa*, *muita*, *fadista*, *fado*), the
 limit.
 
+## Second teacher review (2026-12-29)
+
+One fresh agent acting as a native teacher of European Portuguese, who had not seen the material, read every item again for the owner's second review of all French, Italian, Spanish and Portuguese courses, grammar lessons and decks: the target language, the English and German explanations and translations, every check or distractor (exactly one right answer), the level and. Blocking findings were fixed; minor ones were fixed where the reviewer was sure. The pack's version was raised so installed servers reimport it. The full log is kept with the project's review files (`second-review/pt-course.md` in the project files).
+
+1 blocking fixed: the German translation of *b1-looking* left out *E o dono pede 1200 euros por mês!*, so the next sentence's „so viel“ referred to nothing.

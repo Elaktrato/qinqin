@@ -149,3 +149,9 @@ at most four new words (a1-bar now *pide*, *pincho*, *poner*).
   siguiente* as an automatic shift when the time is still ahead (the review's b1-news point).
 - **Further review**: no separate pass by agents acting as native German editors was run in round 1 (teacher 2
   checked the German); one is still worth doing, and a person has not reviewed the course (`humanReviewed` false).
+
+## Second teacher review (2026-12-29)
+
+One fresh agent acting as a native teacher of the Spanish of Spain, who had not seen the material, read every item again for the owner's second review of all French, Italian, Spanish and Portuguese courses, grammar lessons and decks: the target language, the English and German explanations and translations, every check or distractor (exactly one right answer), the level and. Blocking findings were fixed; minor ones were fixed where the reviewer was sure. The pack's version was raised so installed servers reimport it. The full log is kept with the project's review files (`second-review/es-course.md` in the project files).
+
+0 blocking, 2 minor fixed: the check “How do you write 16?” offered *diez y seis*, an old spelling the RAE still allows, so it had two right answers; the wrong option is now *dieziséis*. The English false-friends note now says *una carta* is not a card *such as a credit card* (a playing card is *una carta*).

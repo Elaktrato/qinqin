@@ -284,6 +284,23 @@
               "similar",
               "clearly-wrong"
             ]
+          },
+          {
+            "id": "b1-conjuntivo-wishes-8",
+            "text": "Os meus pais não me deixam sair à noite.",
+            "translation": "Meine Eltern lassen mich abends nicht ausgehen.",
+            "focus": "sair",
+            "distractors": [
+              "saia",
+              "saio",
+              "saiam"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
           }
         ]
       }
@@ -714,14 +731,14 @@
             ]
           },
           {
-            "id": "b1-conjuntivo-conjunctions-9",
-            "text": "Podes sair, desde que voltes cedo.",
-            "translation": "Du darfst ausgehen, sofern du früh zurückkommst.",
-            "focus": "voltes",
+            "id": "b1-conjuntivo-conjunctions-8",
+            "text": "Depois de jantar, vamos ver um filme.",
+            "translation": "Nach dem Abendessen schauen wir einen Film.",
+            "focus": "Depois de",
             "distractors": [
-              "voltas",
-              "voltares",
-              "voltaste"
+              "Depois a",
+              "Depois",
+              "Depois da"
             ],
             "noOrder": true,
             "contrast": false,
@@ -945,7 +962,7 @@
             "distractors": [
               "quereres",
               "quisesses",
-              "quiseram"
+              "quererás"
             ],
             "noOrder": true,
             "contrast": false,
@@ -960,7 +977,7 @@
             "translation": "Sobald wir in Lissabon ankommen, schicken wir dir eine Nachricht.",
             "focus": "chegarmos",
             "distractors": [
-              "chegámos",
+              "chegaríamos",
               "chegássemos",
               "chegaremos"
             ],
@@ -1184,7 +1201,7 @@
           {
             "id": "b1-imperfeito-conjuntivo-7",
             "text": "A professora explicou tudo outra vez para que percebêssemos.",
-            "translation": "Die Lehrerin hat alles noch einmal erklärt, damit wir es verstanden.",
+            "translation": "Die Lehrerin hat alles noch einmal erklärt, damit wir es verstehen.",
             "focus": "percebêssemos",
             "distractors": [
               "percebíamos",
@@ -1232,9 +1249,9 @@
           "se = ob (+ indicativo): Não sei se ele vem."
         ],
         "body": [
-          "Se (wenn, falls) leitet eine Bedingung ein. Ist die Bedingung real oder wahrscheinlich und betrifft sie die Zukunft, steht nach se das futuro do conjuntivo (Konjunktiv Futur), das du schon kennst: se chover (wenn es regnet), se puderes (wenn du kannst), se tivermos tempo (wenn wir Zeit haben). Im Deutschen steht hier das Präsens, deshalb liegt se chove nahe, obwohl es um morgen geht. Im gepflegten europäischen Portugiesisch klingt das falsch. Im Hauptsatz steht das presente (Präsens), das futuro (Futur) oder der imperativo (Imperativ): Se chover, fico em casa. Se puderes, liga-me. Geht es um die Gegenwart, also um etwas, das gerade zutreffen kann oder das man dir eben gesagt hat, steht nach se das presente: Se estás cansada, vai deitar-te. Bei allgemeinen Regeln geht beides: Se misturas azul e amarelo, dá verde, oder Se misturares azul e amarelo, dá verde (wenn man Blau und Gelb mischt, kommt Grün heraus). Ist offen, ob eine Bedingung in der Vergangenheit zugetroffen hat, steht nach se eine Vergangenheitsform des indicativo (Indikativ): Se ele disse isso, enganou-se (wenn er das gesagt hat, hat er sich geirrt). Irreale Bedingungen in der Vergangenheit (se tivesse sabido, wenn ich das gewusst hätte) brauchen zusammengesetzte Zeiten und kommen hier nicht vor. Achtung: Meint das deutsche „wenn“ einen Zeitpunkt (im Sinne von „sobald“), heißt es quando, nicht se: Quando chegares, liga-me (wenn du ankommst, ruf mich an).",
-          "Ist die Bedingung irreal oder unwahrscheinlich, also nur vorgestellt (jetzt nicht wahr oder nicht zu erwarten), steht nach se das pretérito imperfeito do conjuntivo (Konjunktiv Imperfekt): se tivesse, se fosse, se pudesse, se soubesse. Das entspricht dem deutschen Konjunktiv II: wenn ich hätte, wäre, könnte, wüsste. Vergleiche Se ganharmos a lotaria (das kann passieren) mit Se ganhássemos a lotaria (damit rechnen wir nicht). In der Schrift steht im Hauptsatz das condicional (Konditional), wie das deutsche „würde“: Se tivesse tempo, iria contigo. Gesprochen nimmt man in Portugal dort aber sehr oft das pretérito imperfeito do indicativo (Imperfekt): Se tivesse tempo, ia contigo. Beides ist richtig, das imperfeito klingt nur lockerer. Merk dir die feste Wendung Se eu fosse a ti (an deiner Stelle, sinngemäß: wenn ich du wäre). Achte auf a ti: In Portugal sagt man meist so und seltener se eu fosse tu; in Brasilien heißt es se eu fosse você. Drei Formen stehen in einer Bedingung nie direkt nach se: das futuro (nie se choverá), das condicional (nie se teria) und das presente do conjuntivo (nie se tenha). Vorsicht: Im Deutschen kann auch im wenn-Satz „würde“ stehen (wenn wir im Lotto gewinnen würden), aber im se-Satz einer Bedingung steht nie das condicional: se ganhássemos, nie se ganharíamos. Mische auch die beiden Muster nicht: se tiver passt zu fico oder ficarei, se tivesse zu ficava oder ficaria.",
-          "Nicht jedes se bedeutet „wenn“. Nach saber, perguntar, ver oder não ter a certeza heißt se „ob“ und leitet eine indirekte Frage ein, keine Bedingung. Hier hilft dir das Deutsche, denn es unterscheidet zwischen „wenn“ und „ob“, wo das Portugiesische nur se hat. Das Verb steht dann im indicativo, wie in der direkten Frage: Aus Ele vem? wird Não sei se ele vem (ich weiß nicht, ob er kommt). Pergunta-lhe se ela já chegou (frag ihn, ob sie schon angekommen ist). Anders als beim se der Bedingung kann auf das se im Sinne von „ob“ auch das futuro oder das condicional folgen: Não sei se ele virá (ich weiß nicht, ob er kommen wird), Perguntei se ele viria (ich habe gefragt, ob er kommen würde). Der Test ist also einfach: Kannst du im Deutschen „ob“ sagen, ist es eine indirekte Frage mit dem indicativo. Passt nur „wenn“ oder „falls“, ist es eine Bedingung, und es gelten die oben genannten Regeln. Für eine wahrscheinliche Zukunft nimmst du das futuro do conjuntivo (se chover), für etwas, das jetzt zutreffen kann, das presente (se estás cansada). Für eine mögliche Bedingung in der Vergangenheit nimmst du eine Vergangenheitsform des indicativo (se ele disse), für Vorgestelltes das imperfeito do conjuntivo (se chovesse)."
+          "Se (wenn, falls) leitet eine Bedingung ein. Ist die Bedingung real oder wahrscheinlich und betrifft sie die Zukunft, steht nach se der futuro do conjuntivo (Konjunktiv Futur), den du schon kennst: se chover (wenn es regnet), se puderes (wenn du kannst), se tivermos tempo (wenn wir Zeit haben). Im Deutschen steht hier das Präsens, deshalb liegt se chove nahe, obwohl es um morgen geht. Im gepflegten europäischen Portugiesisch klingt das falsch. Im Hauptsatz steht das presente (Präsens), das futuro (Futur) oder der imperativo (Imperativ): Se chover, fico em casa. Se puderes, liga-me. Geht es um die Gegenwart, also um etwas, das gerade zutreffen kann oder das man dir eben gesagt hat, steht nach se das presente: Se estás cansada, vai deitar-te. Bei allgemeinen Regeln geht beides: Se misturas azul e amarelo, dá verde, oder Se misturares azul e amarelo, dá verde (wenn man Blau und Gelb mischt, kommt Grün heraus). Ist offen, ob eine Bedingung in der Vergangenheit zugetroffen hat, steht nach se eine Vergangenheitsform des indicativo (Indikativ): Se ele disse isso, enganou-se (wenn er das gesagt hat, hat er sich geirrt). Irreale Bedingungen in der Vergangenheit (se tivesse sabido, wenn ich das gewusst hätte) brauchen zusammengesetzte Zeiten und kommen hier nicht vor. Achtung: Meint das deutsche „wenn“ einen Zeitpunkt (im Sinne von „sobald“), heißt es quando, nicht se: Quando chegares, liga-me (wenn du ankommst, ruf mich an).",
+          "Ist die Bedingung irreal oder unwahrscheinlich, also nur vorgestellt (jetzt nicht wahr oder nicht zu erwarten), steht nach se der pretérito imperfeito do conjuntivo (Konjunktiv Imperfekt): se tivesse, se fosse, se pudesse, se soubesse. Das entspricht dem deutschen Konjunktiv II: wenn ich hätte, wäre, könnte, wüsste. Vergleiche Se ganharmos a lotaria (das kann passieren) mit Se ganhássemos a lotaria (damit rechnen wir nicht). In der Schrift steht im Hauptsatz das condicional (Konditional), wie das deutsche „würde“: Se tivesse tempo, iria contigo. Gesprochen nimmt man in Portugal dort aber sehr oft das pretérito imperfeito do indicativo (Imperfekt): Se tivesse tempo, ia contigo. Beides ist richtig, das imperfeito klingt nur lockerer. Merk dir die feste Wendung Se eu fosse a ti (an deiner Stelle, sinngemäß: wenn ich du wäre). Achte auf a ti: In Portugal sagt man meist so und seltener se eu fosse tu; in Brasilien heißt es se eu fosse você. Drei Formen stehen in einer Bedingung nie direkt nach se: das futuro (nie se choverá), das condicional (nie se teria) und der presente do conjuntivo (nie se tenha). Vorsicht: Im Deutschen kann auch im wenn-Satz „würde“ stehen (wenn wir im Lotto gewinnen würden), aber im se-Satz einer Bedingung steht nie das condicional: se ganhássemos, nie se ganharíamos. Mische auch die beiden Muster nicht: se tiver passt zu fico oder ficarei, se tivesse zu ficava oder ficaria.",
+          "Nicht jedes se bedeutet „wenn“. Nach saber, perguntar, ver oder não ter a certeza heißt se „ob“ und leitet eine indirekte Frage ein, keine Bedingung. Hier hilft dir das Deutsche, denn es unterscheidet zwischen „wenn“ und „ob“, wo das Portugiesische nur se hat. Das Verb steht dann im indicativo, wie in der direkten Frage: Aus Ele vem? wird Não sei se ele vem (ich weiß nicht, ob er kommt). Pergunta-lhe se ela já chegou (frag ihn, ob sie schon angekommen ist). Anders als beim se der Bedingung kann auf das se im Sinne von „ob“ auch das futuro oder das condicional folgen: Não sei se ele virá (ich weiß nicht, ob er kommen wird), Perguntei se ele viria (ich habe gefragt, ob er kommen würde). Der Test ist also einfach: Kannst du im Deutschen „ob“ sagen, ist es eine indirekte Frage mit dem indicativo. Passt nur „wenn“ oder „falls“, ist es eine Bedingung, und es gelten die oben genannten Regeln. Für eine wahrscheinliche Zukunft nimmst du den futuro do conjuntivo (se chover), für etwas, das jetzt zutreffen kann, das presente (se estás cansada). Für eine mögliche Bedingung in der Vergangenheit nimmst du eine Vergangenheitsform des indicativo (se ele disse), für Vorgestelltes den imperfeito do conjuntivo (se chovesse)."
         ],
         "examples": [
           {
@@ -1798,7 +1815,7 @@
         ],
         "body": [
           "Du weißt schon: Im einfachen Aussagesatz steht das Objektpronomen mit Bindestrich hinter dem Verb (Vejo-te amanhã), und não, nunca, Fragewörter und que ziehen es vor das Verb. Weitere Wörter tun dasselbe. Ist das Subjekt alguém (jemand), ninguém (niemand), toda a gente bzw. todos (alle), tudo (alles) oder nada (nichts), steht das Pronomen vor dem Verb: Alguém me ligou (jemand hat mich angerufen), Ninguém o viu (niemand hat ihn gesehen), Toda a gente a conhece (jeder kennt sie). Toda a gente ist das Alltagswort für „alle“ und hat wie das deutsche „jeder“ das Verb im Singular. In Brasilien sagt man todo mundo. Todos klingt förmlicher und zieht das Pronomen ebenfalls nach vorn: Todos a conhecem. Bei toda a gente und todos hörst du das Pronomen auch nach dem Verb, aber davor bist du auf der sicheren Seite. Ninguém und nada ziehen das Pronomen auch dann nach vorn, wenn sie nicht Subjekt sind, aber vor dem Verb stehen: Nada lhe disse (ich habe ihm, ihr oder Ihnen nichts gesagt). Das klingt betont und eher schriftlich; im Alltag sagst du Não lhe disse nada. Auch einige kurze Adverbien vor dem Verb ziehen das Pronomen nach vorn: também (auch), só (nur), até (sogar), já (schon), ainda (noch) und sempre (immer). Also: Eu também te vi (ich habe dich auch gesehen), Só nos falta o pão (uns fehlt nur noch das Brot), Já lhe disse (ich habe es ihm, ihr oder Ihnen schon gesagt), Sempre te disse que ele era assim (ich habe dir immer gesagt, dass er so ist). Das gilt auch, wenn só oder até vor dem Subjekt steht: Até o meu pai se riu (sogar mein Vater hat gelacht), Só a Rita me ligou (nur Rita hat mich angerufen). Hier zieht até oder só das Pronomen nach vorn, nicht o meu pai oder a Rita. Andere Adverbien wie ontem, hoje, amanhã oder depois ziehen es nicht nach vorn: Ontem vi-te na rua (gestern habe ich dich auf der Straße gesehen), Depois disse-lhe a verdade (danach habe ich ihm, ihr oder Ihnen die Wahrheit gesagt).",
-          "Auch in Wünschen steht das Pronomen vor dem Verb, wenn das Verb nicht am Satzanfang steht, etwa weil das Subjekt davorsteht. Für Wünsche nimmst du das presente do conjuntivo (Konjunktiv Präsens), wie im Deutschen „Gott helfe dir“: Deus te ajude! (Gott helfe dir!), Que tudo lhe corra bem! (Ich wünsche ihm, ihr oder Ihnen, dass alles gut geht!). Steht das Verb am Anfang, wie in Valha-me Deus! (Gott steh mir bei!), folgt das Pronomen dem Verb. In Ausrufen ziehen que und como das Pronomen nach vorn, wie die Fragewörter: Que bem te fica esse casaco! (Wie gut dir diese Jacke steht!). Fehlt so ein Wort, bleibt das Pronomen auch im Ausruf hinter dem Verb: A Rita ligou-me! (Rita hat mich angerufen!). Bei estar a + Infinitiv hast du zwei Möglichkeiten: Das Pronomen hängt am Infinitiv (Estou a vê-lo) oder an estar (Estou-o a ver). Mit não steht es vor estar oder bleibt am Infinitiv: Não o estou a ver, Não estou a vê-lo. In Portugal steht das Pronomen nie direkt zwischen a und dem Infinitiv, weder bei estar a noch bei anderen Verben mit a (começar a, voltar a, aprender a): Comecei a conhecer-te (ich habe angefangen, dich kennenzulernen), Voltei a ver-te (ich habe dich wiedergesehen), nicht Comecei a te conhecer oder Voltei a te ver (so sagt man in Brasilien). Steht aber não beim Infinitiv, kommt das Pronomen vor den Infinitiv: Habituei-me a não te ver (ich habe mich daran gewöhnt, dich nicht zu sehen). Bei voltar a und começar a (nicht bei aprender a) kann das Pronomen wie bei estar a auch beim ersten Verb stehen, vor allem nach não oder nunca: Nunca mais o voltei a ver (ich habe ihn nie wieder gesehen), Ainda não o comecei a ler (ich habe noch nicht angefangen, es zu lesen). Nach anderen Präpositionen vor einem Infinitiv (para, de, sem) sind beide Stellungen richtig: para te ver oder para ver-te, Gosto de te ouvir oder Gosto de ouvir-te. Die Stellung vor dem Infinitiv (para te ver, de te ouvir) ist in der gesprochenen Sprache häufiger.",
+          "Auch in Wünschen steht das Pronomen vor dem Verb, wenn das Verb nicht am Satzanfang steht, etwa weil das Subjekt davorsteht. Für Wünsche nimmst du den presente do conjuntivo (Konjunktiv Präsens), wie im Deutschen „Gott helfe dir“: Deus te ajude! (Gott helfe dir!), Que tudo lhe corra bem! (Ich wünsche ihm, ihr oder Ihnen, dass alles gut geht!). Steht das Verb am Anfang, wie in Valha-me Deus! (Gott steh mir bei!), folgt das Pronomen dem Verb. In Ausrufen ziehen que und como das Pronomen nach vorn, wie die Fragewörter: Que bem te fica esse casaco! (Wie gut dir diese Jacke steht!). Fehlt so ein Wort, bleibt das Pronomen auch im Ausruf hinter dem Verb: A Rita ligou-me! (Rita hat mich angerufen!). Bei estar a + Infinitiv hast du zwei Möglichkeiten: Das Pronomen hängt am Infinitiv (Estou a vê-lo) oder an estar (Estou-o a ver). Mit não steht es vor estar oder bleibt am Infinitiv: Não o estou a ver, Não estou a vê-lo. In Portugal steht das Pronomen nie direkt zwischen a und dem Infinitiv, weder bei estar a noch bei anderen Verben mit a (começar a, voltar a, aprender a): Comecei a conhecer-te (ich habe angefangen, dich kennenzulernen), Voltei a ver-te (ich habe dich wiedergesehen), nicht Comecei a te conhecer oder Voltei a te ver (so sagt man in Brasilien). Steht aber não beim Infinitiv, kommt das Pronomen vor den Infinitiv: Habituei-me a não te ver (ich habe mich daran gewöhnt, dich nicht zu sehen). Bei voltar a und começar a (nicht bei aprender a) kann das Pronomen wie bei estar a auch beim ersten Verb stehen, vor allem nach não oder nunca: Nunca mais o voltei a ver (ich habe ihn nie wieder gesehen), Ainda não o comecei a ler (ich habe noch nicht angefangen, es zu lesen). Nach anderen Präpositionen vor einem Infinitiv (para, de, sem) sind beide Stellungen richtig: para te ver oder para ver-te, Gosto de te ouvir oder Gosto de ouvir-te. Die Stellung vor dem Infinitiv (para te ver, de te ouvir) ist in der gesprochenen Sprache häufiger.",
           "Eine Regel gilt ohne Ausnahme: Im europäischen Portugiesisch beginnt ein Satz nie mit einem unbetonten Objekt- oder Reflexivpronomen (me, te, o, a, lhe, se, nos …). Me chamo Rita ist brasilianisch; in Portugal sagst du Chamo-me Rita. Schau dir außerdem das Subjekt genau an: Wörter wie alguém, ninguém und toda a gente ziehen das Pronomen nach vorn. Ein gewöhnliches Subjekt wie ein Name oder ein Substantiv tut das allein nicht. Steht aber só oder até vor dem Subjekt, steht também vor dem Verb oder ist der Satz ein Wunsch (Deus te ajude!), kommt das Pronomen vor das Verb. Also: Alguém me ligou ontem à noite und Só a Rita me ligou, aber A Rita ligou-me ontem à noite. Viele lernen Alguém me ligou und schreiben dann fälschlich A Rita me ligou. Das Deutsche hilft hier nicht, denn in „Jemand hat mich angerufen“ und „Rita hat mich angerufen“ steht „mich“ an derselben Stelle. Auch ein Personalpronomen als Subjekt zieht das Objektpronomen nicht nach vorn: Ele ligou-me, Eu amo-te, nicht Ele me ligou, Eu te amo (brasilianisch). Übrigens ist der Artikel vor dem Vornamen (a Rita) im europäischen Portugiesisch ganz normal und nicht umgangssprachlich. Im Deutschen ist „die Rita“ dagegen umgangssprachlich oder regional, deshalb steht in den Übersetzungen nur „Rita“."
         ],
         "examples": [

@@ -470,8 +470,8 @@
        "pages": [
         {
          "body": {
-          "en": "In Spain you coger el tren, coger el autobús, coger un taxi: coger is the everyday verb for taking transport here (in much of Latin America people say tomar instead). A ticket is un billete. You ask for un billete de ida (single) or de ida y vuelta (return).\n\nLong-distance trains are run mostly by Renfe; its fast ones are the AVE and the cheaper Avlo. On the main high-speed lines (from Madrid to Barcelona, Valencia, Andalusia, Alicante) the companies Iryo and Ouigo run too, often cheaper: compare before you book. A ticket is only valid with the company that sold it. Local trains around the big cities are the Cercanías. You buy tickets at the taquilla (ticket office), at a machine or in the app; book high-speed trains early, they get cheaper.",
-          "de": "In Spanien sagt man coger el tren, coger el autobús, coger un taxi: coger ist hier das Alltagsverb für Verkehrsmittel nehmen (in weiten Teilen Lateinamerikas sagt man tomar). Eine Fahrkarte ist un billete. Du verlangst un billete de ida (einfach) oder de ida y vuelta (hin und zurück).\n\nFernzüge fährt vor allem die Renfe; ihre schnellen heißen AVE und, günstiger, Avlo. Auf den großen Schnellfahrstrecken (von Madrid nach Barcelona, Valencia, Andalusien, Alicante) fahren auch die Gesellschaften Iryo und Ouigo, oft billiger: Vergleiche vor dem Buchen. Eine Fahrkarte gilt nur bei der Gesellschaft, die sie verkauft hat. Nahverkehrszüge um die großen Städte sind die Cercanías. Fahrkarten gibt es an der taquilla (Schalter), am Automaten oder in der App; Schnellzüge bucht man früh, dann sind sie billiger."
+          "en": "In Spain you coger el tren, coger el autobús, coger un taxi: coger is the everyday verb for taking transport here (tomar is correct in Spain too, but sounds more formal; in much of Latin America tomar is the only choice). A ticket is un billete. You ask for un billete de ida (single) or de ida y vuelta (return).\n\nLong-distance trains are run mostly by Renfe; its fast ones are the AVE and the cheaper Avlo. On the main high-speed lines (from Madrid to Barcelona, Valencia, Andalusia, Alicante) the companies Iryo and Ouigo run too, often cheaper: compare before you book. A ticket is only valid with the company that sold it. Local trains around the big cities are the Cercanías. You buy tickets at the taquilla (ticket office), at a machine or in the app; book high-speed trains early, they get cheaper.",
+          "de": "In Spanien sagt man coger el tren, coger el autobús, coger un taxi: coger ist hier das Alltagsverb für Verkehrsmittel nehmen (tomar ist auch in Spanien richtig, klingt aber förmlicher; in weiten Teilen Lateinamerikas sagt man nur tomar). Eine Fahrkarte ist un billete. Du verlangst un billete de ida (einfach) oder de ida y vuelta (hin und zurück).\n\nFernzüge fährt vor allem die Renfe; ihre schnellen heißen AVE und, günstiger, Avlo. Auf den großen Schnellfahrstrecken (von Madrid nach Barcelona, Valencia, Andalusien, Alicante) fahren auch die Gesellschaften Iryo und Ouigo, oft billiger: Vergleiche vor dem Buchen. Eine Fahrkarte gilt nur bei der Gesellschaft, die sie verkauft hat. Nahverkehrszüge um die großen Städte sind die Cercanías. Fahrkarten gibt es an der taquilla (Schalter), am Automaten oder in der App; Schnellzüge bucht man früh, dann sind sie billiger."
          },
          "examples": [
           {
@@ -1047,8 +1047,8 @@
         },
         {
          "body": {
-          "en": "Landmarks: en la esquina (on the corner), al lado de (next to), enfrente de (opposite), al fondo (at the end, at the far side). People also point to shops: Al lado del banco, enfrente de la farmacia.\n\nLocal tip: in old town centres street names are on tiles on the corners of buildings, not on posts, so look up.",
-          "de": "Orientierungspunkte: en la esquina (an der Ecke), al lado de (neben), enfrente de (gegenüber), al fondo (ganz hinten, am Ende). Man zeigt auch auf Geschäfte: Al lado del banco, enfrente de la farmacia.\n\nTipp: In Altstädten stehen die Straßennamen auf Fliesen an den Hausecken, nicht an Pfosten, also nach oben schauen."
+          "en": "Landmarks: en la esquina (on the corner), al lado de (next to), enfrente de (opposite), al fondo (at the end, at the far side). People also point to shops: Al lado del banco, enfrente de la farmacia.\n\nLocal tip: in old town centres street names are on plaques or tiles on the walls at the corners of buildings, not on posts, so look up.",
+          "de": "Orientierungspunkte: en la esquina (an der Ecke), al lado de (neben), enfrente de (gegenüber), al fondo (ganz hinten, am Ende). Man zeigt auch auf Geschäfte: Al lado del banco, enfrente de la farmacia.\n\nTipp: In Altstädten stehen die Straßennamen auf Schildern oder Fliesen an den Hauswänden an der Ecke, nicht an Pfosten, also nach oben schauen."
          },
          "examples": [
           {
@@ -1377,8 +1377,8 @@
            "en": "Soy una reserva."
           },
           {
-           "de": "Hay una reserva mía.",
-           "en": "Hay una reserva mía."
+           "de": "Estoy una reserva.",
+           "en": "Estoy una reserva."
           }
          ]
         },
@@ -1743,7 +1743,7 @@
            "reading": "",
            "translation": {
             "en": "Could we have something to nibble?",
-            "de": "Bringen Sie uns eine Kleinigkeit zum Knabbern?"
+            "de": "Können Sie uns eine Kleinigkeit zum Knabbern bringen?"
            }
           }
          ]
@@ -3472,7 +3472,7 @@
            "text": "¿Qué le pasa? — Me duele el estómago desde anoche.",
            "reading": "",
            "translation": {
-            "en": "What's the matter? — My stomach has hurt since last night.",
+            "en": "What's the matter? — My stomach has been hurting since last night.",
             "de": "Was fehlt Ihnen? — Mir tut seit gestern Abend der Magen weh."
            }
           },

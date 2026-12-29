@@ -15,6 +15,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 - A course's grammar lesson names its grammar point on its start page ("The four nasal vowels: an/en, in/ain/un, on")
   instead of only "The grammar point".
 - Setup's "Use AI features" switch shows only when you have an AI key, like every other AI feature.
+- A second teacher review of the Spanish and Portuguese grammar lessons, courses and decks and of the French and
+  Italian courses and decks fixed what the first review missed: exercises with two right answers (Spanish 16 written
+  *diez y seis*, Portuguese *nem*, *falámos*), out-of-date facts (the NIF tax representative, smoking in Portuguese
+  cafés), wrong rules (Italian *il loro padre*, Portuguese *lhe* with *ao senhor*), and the Portuguese grammar
+  explained in German, whose exercises had drifted from the English pack's and are now the same.
 
 ## Upgrading
 

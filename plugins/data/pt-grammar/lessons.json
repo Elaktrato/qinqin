@@ -159,9 +159,9 @@
       "examples": [
         {
           "id": "sounds-stress-1",
-          "text": "Eles falam.",
-          "reading": "/ˈelɨʃ ˈfalɐ̃w̃/",
-          "translation": "They speak.",
+          "text": "Os alunos falam.",
+          "reading": "/uz ɐˈlunuʃ ˈfalɐ̃w̃/",
+          "translation": "The students speak.",
           "focus": "falam",
           "distractors": [
             "falão",
@@ -324,9 +324,9 @@
         },
         {
           "id": "sounds-weak-a-6",
-          "text": "Nós falamos português.",
-          "reading": "/ˈnɔʃ fɐˈlɐmuʃ puɾtuˈɡeʃ/",
-          "translation": "We speak Portuguese.",
+          "text": "Hoje em dia falamos português.",
+          "reading": "/ˈoʒɨ ɐ̃j̃ ˈdiɐ fɐˈlɐmuʃ puɾtuˈɡeʃ/",
+          "translation": "Nowadays we speak Portuguese.",
           "focus": "falamos",
           "distractors": [
             "falámos",
@@ -468,7 +468,7 @@
       ],
       "body": [
         "In European Portuguese, an o that is not stressed usually becomes a short, weak /u/, like the oo in 'book', but quicker. You hear it most clearly at the end of words: livro (book) /ˈlivɾu/, gato (cat) /ˈɡatu/, Porto /ˈpoɾtu/. The little words o (the), os (the, plural), do (of the, from the) and no (in the, on the) are said /u/, /uʃ/, /du/ and /nu/, so o livro sounds roughly like 'oo LEEV-roo'. Before a vowel, the s of os links to the next word as /z/: os amigos /uz‿ɐˈmiɡuʃ/. Before b, d, g, j, l, m, n, r, v or z it sounds /ʒ/, like the s in 'pleasure': os livros /uʒ ˈlivɾuʃ/. Before p, t, f or a c said /k/, it stays /ʃ/. The same goes for the s of as and for any s at the end of a word. English and Spanish speakers tend to say a full, round 'oh' here, and that sounds foreign at once. When you write, though, the letter stays o: never write livru or gatu. In Brazil a final o also sounds like /u/, but inside words Brazilians keep more of the o; in Portugal the vowels shrink much more, and this app teaches the sounds of Portugal.",
-        "Inside a word, an unstressed o is also /u/ most of the time: comer (to eat) /kuˈmeɾ/, bonito (pretty) /buˈnitu/, dormir (to sleep) /duɾˈmiɾ/. Some words keep a fuller, open /ɔ/ (like the o in 'hot' in British English) even without stress. This happens above all at the very start of a word, where an unstressed o is hardly ever /u/: hotel /ɔˈtɛl/ (the h is silent), ocupado (busy) /ɔkuˈpadu/, obrigado (thank you). It also often happens before an l that ends a syllable, as in voltar (to come back) /vɔlˈtaɾ/. In Lisbon, obrigado is normally /ɔbɾiˈɡadu/, and in quick, casual speech the first vowel can almost vanish. A few words that start with o have a closed /o/ instead, such as olhar (to look) /oˈʎaɾ/; you learn these one by one. In the spelling ou, an unstressed o is a closed /o/, not /u/: ouvir (to hear) /oˈviɾ/, outubro (October) /oˈtubɾu/. When the o is stressed, it can be closed /o/ (avô, todo) or open /ɔ/ (avó, porta): that comes in the next lesson.",
+        "Inside a word, an unstressed o is also /u/ most of the time: comer (to eat) /kuˈmeɾ/, bonito (pretty) /buˈnitu/, dormir (to sleep) /duɾˈmiɾ/. Some words keep a fuller, open /ɔ/ (like the o in 'hot' in British English) even without stress. This happens above all at the very start of a word, where an unstressed o is hardly ever /u/: hotel /ɔˈtɛl/ (the h is silent), ocupado (busy) /ɔkuˈpadu/, olhar (to look) /ɔˈʎaɾ/, obrigado (thank you). It also often happens before an l that ends a syllable, as in voltar (to come back) /vɔlˈtaɾ/. In Lisbon, obrigado is normally /ɔbɾiˈɡadu/, and in quick, casual speech the first vowel can almost vanish. An unstressed closed /o/ comes mainly in the spellings ou and oi. In ou it is a closed /o/, not /u/: ouvir (to hear) /oˈviɾ/, outubro (October) /oˈtubɾu/; in oi the o stays closed too: oitenta (eighty) /ojˈtẽtɐ/. When the o is stressed, it can be closed /o/ (avô, todo) or open /ɔ/ (avó, porta): that comes in the next lesson.",
         "Thank you agrees with the person who says it. A man says obrigado /ɔbɾiˈɡadu/; a woman says obrigada /ɔbɾiˈɡadɐ/. Because a final o is /u/ and a final a is the weak /ɐ/ (like the a in 'about', from the lesson on a), the whole difference is the last vowel: 'oo' or 'uh'. Listen to the end of the word, and write o for the /u/ sound. Notice the first o too: both words begin with the open /ɔ/ you met above, not /u/, but the letter is a plain o with no accent, so never write ubrigado or óbrigado."
       ],
       "examples": [
@@ -1435,7 +1435,7 @@
       "body": [
         "Every Portuguese noun is either masculine or feminine, and this is true for things and ideas as well as for people. The article shows the gender: o (the) goes with a masculine noun, a (the) with a feminine one: o livro (the book), a mesa (the table). Gender matters because the words around the noun change with it, as you will see in the next lessons. The ending is a good first clue: most nouns in -o are masculine (o carro, o comboio, o quarto) and most nouns in -a are feminine (a casa, a janela, a rapariga).",
         "Some other endings are reliable too. Nouns in -ção, -são, -dade and -gem are feminine: a estação (the station), a televisão, a cidade (the city), a viagem (the trip); the one everyday exception is o coração (the heart). Nouns in -or are masculine: o computador, o elevador, o professor (a woman is a professora: most words for people in -or add -a for a woman, but o ator, a atriz). Three common exceptions are a flor (the flower), a cor (the colour) and a dor (the pain). Most nouns in -ema are masculine: o problema, o sistema, o tema. Nouns in -e give no clue, so you simply learn them: o leite (the milk), o nome (the name), a noite (the night), a parte (the part). Many words for people in -e, and all words for people in -ista, are the same for a man and a woman, and only the article changes: o estudante, a estudante; o artista, a artista. Words around the noun show the gender too: A estudante é portuguesa, O estudante é português.",
-        "Watch out for a few common words that break the -o and -a clue. O dia (the day), o mapa (the map), o programa (the programme), o problema and o sistema end in -a but are masculine. A foto (the photo) ends in -o but is feminine, because it is short for a fotografia. Nouns in -ão that are not -ção or -são are usually masculine (o pão, o cão, o avião), but a mão (the hand) is feminine, and so are a few words for ideas, such as a opinião (the opinion) and a razão (the reason). That is why you say O problema é grande and A foto é bonita. English has no grammatical gender, so it is easy to forget: get into the habit of learning every noun with its article, not casa but a casa, not dia but o dia."
+        "Watch out for a few common words that break the -o and -a clue. O dia (the day), o mapa (the map), o programa (the programme), o problema and o sistema end in -a but are masculine. A foto (the photo) ends in -o but is feminine, because it is short for a fotografia. Nouns in -ão that are not -ção or -são are usually masculine (o pão, o cão, o avião), but a mão (the hand) is feminine, and so are a few words for ideas, such as a opinião (the opinion) and a razão (the reason). That is why you say O problema é sério and A foto é bonita. English has no grammatical gender, so it is easy to forget: get into the habit of learning every noun with its article, not casa but a casa, not dia but o dia."
       ],
       "examples": [
         {
@@ -1495,8 +1495,8 @@
         },
         {
           "id": "a1-gender-6",
-          "text": "O problema é grande.",
-          "translation": "The problem is big.",
+          "text": "O problema é sério.",
+          "translation": "The problem is serious.",
           "focus": "O problema",
           "distractors": [
             "A problema",
@@ -1676,8 +1676,8 @@
         },
         {
           "id": "a1-indefinite-5",
-          "text": "— O que é que faz? — Sou enfermeira.",
-          "translation": "— What do you do? — I'm a nurse.",
+          "text": "— O que é que faz na vida? — Sou enfermeira.",
+          "translation": "— What do you do for a living? — I'm a nurse.",
           "focus": "enfermeira",
           "distractors": [
             "uma enfermeira",
@@ -2365,6 +2365,30 @@
             "são"
           ],
           "noOrder": true
+        },
+        {
+          "id": "a1-ser-estar-9",
+          "text": "A Rita é calma, mas hoje está nervosa.",
+          "translation": "Rita is a calm person, but today she's nervous.",
+          "focus": "está",
+          "distractors": [
+            "é",
+            "estão",
+            "estou"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "a1-ser-estar-8",
+          "text": "Hoje é segunda-feira.",
+          "translation": "Today is Monday.",
+          "focus": "é",
+          "distractors": [
+            "está",
+            "estão",
+            "és"
+          ],
+          "noOrder": true
         }
       ],
       "words": [
@@ -2473,6 +2497,18 @@
             "trabalham"
           ],
           "noOrder": true
+        },
+        {
+          "id": "a1-present-ar-8",
+          "text": "A Rita gosta de café.",
+          "translation": "Rita likes coffee.",
+          "focus": "gosta de",
+          "distractors": [
+            "gosta",
+            "gosta em",
+            "gostas de"
+          ],
+          "noOrder": false
         }
       ]
     },
@@ -2542,9 +2578,9 @@
         },
         {
           "id": "a1-present-er-ir-5",
-          "text": "Eles escrevem muito bem.",
-          "reading": "/ˈelɨz‿ɨʃˈkɾɛvɐ̃j̃ ˈmũj̃tu ˈbɐ̃j̃/",
-          "translation": "They write very well.",
+          "text": "Os alunos escrevem muito bem.",
+          "reading": "/uz‿ɐˈlunuz‿ɨʃˈkɾɛvɐ̃j̃ ˈmũj̃tu ˈbɐ̃j̃/",
+          "translation": "The pupils write very well.",
           "focus": "escrevem",
           "distractors": [
             "escreve",
@@ -2819,7 +2855,7 @@
       ],
       "body": [
         "De (of, from) and em (in, on, at) join with the definite article that follows them, and the two become one word. In sentences like these this is not optional: you don't say or write de o or em a. De + o = do, de + a = da, de + os = dos, de + as = das. Em + o = no, em + a = na, em + os = nos, em + as = nas. So: Sou do Porto (I'm from Porto), as praias do Algarve (the beaches of the Algarve), O livro está na mesa (The book is on the table), Os livros estão nas malas (The books are in the suitcases). Remember that most city names have no article, so nothing joins: Sou de Lisboa, Moro em Faro. But o Porto and o Algarve have one, so you say do Porto, no Algarve. Countries vary: Sou da Alemanha, dos Estados Unidos, do Brasil, but Sou de Portugal, Moro em Inglaterra. In Portugal, Inglaterra, França and Espanha usually take no article after em and de: Moro em Espanha, Sou de França. Na Inglaterra and na França are the usual Brazilian forms. As the subject of a sentence they keep the article: A Inglaterra é bonita.",
-        "Em also joins with the indefinite article: em + um = num, em + uma = numa, and in the plural nuns, numas. In Portugal num and numa are normal in both speech and writing: Moro num apartamento pequeno (I live in a small flat), Trabalho numa escola (I work in a school). In Brazil, em um and em uma are usual in writing. De can also join with um and uma (dum, duma), but here both forms are common, in speech and in writing: de um amigo or dum amigo. De joins with ele, ela, eles and elas too: dele, dela, deles, delas. This is the clearest way to say his, her and their, and the usual one in everyday speech in Portugal. Seu and sua can also mean his or her, as in O João vendeu a sua casa (João sold his house), but they are also the possessive for você and o senhor / a senhora (your), so o seu carro can be ambiguous; o carro dele is not. Dele and dela go after the noun and match the owner, not the thing owned: a casa dela (her house), o carro dele (his car). Note the vowel: dela and delas have an open e, /ˈdɛlɐ/, while dele and deles have a closed one, /ˈdelɨ/. The article in front still matches the thing owned: a casa dele (his house).",
+        "Em also joins with the indefinite article: em + um = num, em + uma = numa, and in the plural nuns, numas. In Portugal num and numa are normal in both speech and writing: Moro num apartamento pequeno (I live in a small flat), Trabalho numa escola (I work in a school). In Brazil, em um and em uma are usual in writing. De can also join with um and uma (dum, duma). In speech de um and dum sound the same; in writing de um and de uma are the usual forms: de um amigo (of a friend). De joins with ele, ela, eles and elas too: dele, dela, deles, delas. This is the clearest way to say his, her and their, and the usual one in everyday speech in Portugal. Seu and sua can also mean his or her, as in O João vendeu a sua casa (João sold his house), but they are also the possessive for você and o senhor / a senhora (your), so o seu carro can be ambiguous; o carro dele is not. Dele and dela go after the noun and match the owner, not the thing owned: a casa dela (her house), o carro dele (his car). Note the vowel: dela and delas have an open e, /ˈdɛlɐ/, while dele and deles have a closed one, /ˈdelɨ/. The article in front still matches the thing owned: a casa dele (his house).",
         "Watch out for look-alikes. No (in the) is a short unstressed word, /nu/, while não (not, no) is nasal and stressed, /ˈnɐ̃w̃/. Both can sit side by side: Não moro no centro (I don't live in the centre). In the same way do (of the), /du/, is not dou (I give), /ˈdo/, which is a verb. A quick test: no and do come before a noun, as in no centro and do Porto, while não comes before a verb (não moro) and dou is itself a verb."
       ],
       "examples": [
@@ -3159,6 +3195,18 @@
           "noOrder": true
         },
         {
+          "id": "a1-demonstratives-8",
+          "text": "Essa mala é tua?",
+          "translation": "Is that bag yours?",
+          "focus": "Essa",
+          "distractors": [
+            "Esse",
+            "Essas",
+            "Isso"
+          ],
+          "noOrder": true
+        },
+        {
           "id": "a1-demonstratives-3",
           "text": "Aquela rapariga é a irmã da Sofia.",
           "translation": "That girl over there is Sofia's sister.",
@@ -3481,8 +3529,8 @@
         },
         {
           "id": "a1-irregular-1-3",
-          "text": "Eu trago o pão e tu trazes o vinho.",
-          "translation": "I'm bringing the bread and you're bringing the wine.",
+          "text": "Eu trago sempre o almoço de casa.",
+          "translation": "I always bring my lunch from home.",
           "focus": "trago",
           "distractors": [
             "trazo",
@@ -3736,7 +3784,7 @@
       ],
       "body": [
         "The usual way to talk about the future in spoken Portuguese is ir in the presente (the present tense), vou, vais, vai, vamos, vão, followed by an infinitive: Vou jantar (I'm going to have dinner), Vamos sair (we're going to go out). Only ir changes; the infinitive stays as it is. For the future, no preposition goes between them: vou jantar, not vou a jantar. (Vou a conduzir, 'I'm driving', is a different construction you will meet later.) You use it for plans and intentions, soon or further ahead, and for things that are about to happen: A Sofia vai estudar em Coimbra (Sofia is going to study in Coimbra).",
-        "For a fixed plan or a timetable, the simple presente is also very common, usually with a time word: O comboio para Faro sai amanhã (the train to Faro leaves tomorrow), Amanhã trabalho (I'm working tomorrow). Vamos + infinitive is also how you suggest doing something together: Vamos sair hoje à noite? (Shall we go out tonight?)",
+        "For a fixed plan or a timetable, the simple presente is also very common, usually with a time word: O comboio para Faro sai amanhã às oito (the train to Faro leaves at eight tomorrow), Amanhã trabalho (I'm working tomorrow). Vamos + infinitive is also how you suggest doing something together: Vamos sair hoje à noite? (Shall we go out tonight?)",
         "When you are going to go somewhere, don't say vou ir ao cinema. Ir already does the job, and a time word makes it future: Amanhã vou ao cinema (I'm going to the cinema tomorrow). Vou ir is heard in Brazil, but in Portugal it sounds wrong. Remember too that ir takes a for the place, joined to the article: ao cinema, à praia. Most town names have no article, so it is just a: Vou a Lisboa; a few do have one: Vou ao Porto. In Brazil, people often say vou no cinema, but in Portugal you need ao. To go home, or to go somewhere to stay, use para: Vou para casa (I'm going home). Vou a casa means going home briefly and coming back: Vou a casa buscar o casaco (I'm going home to get my coat)."
       ],
       "examples": [
@@ -3802,13 +3850,25 @@
         },
         {
           "id": "a1-ir-infinitive-6",
-          "text": "O comboio para Faro sai amanhã.",
-          "translation": "The train to Faro leaves tomorrow.",
+          "text": "O comboio para Faro sai amanhã às oito.",
+          "translation": "The train to Faro leaves at eight tomorrow.",
           "focus": "sai",
           "distractors": [
             "sais",
             "saio",
             "saem"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "a1-ir-infinitive-7",
+          "text": "A Inês vai ao cinema com o Rui.",
+          "translation": "Inês is going to the cinema with Rui.",
+          "focus": "ao",
+          "distractors": [
+            "no",
+            "o",
+            "à"
           ],
           "noOrder": true
         }
@@ -4150,11 +4210,11 @@
           "id": "a1-time-2",
           "text": "É meio-dia. Vamos almoçar?",
           "translation": "It's midday. Shall we have lunch?",
-          "focus": "meio-dia",
+          "focus": "É meio-dia",
           "distractors": [
-            "meia-dia",
-            "meio-noite",
-            "meio dia"
+            "São meio-dia",
+            "Está meio-dia",
+            "É meia-dia"
           ],
           "noOrder": true
         },
@@ -4234,7 +4294,7 @@
       "body": [
         "The days from Monday to Friday are numbered, counting Sunday as the first day: segunda-feira (Monday, the 'second day'), terça-feira (Tuesday), quarta-feira (Wednesday), quinta-feira (Thursday) and sexta-feira (Friday). They are feminine, and in everyday speech you often drop the -feira: segunda, terça, sexta. The weekend is sábado (Saturday) and domingo (Sunday), both masculine. The months are masculine too: janeiro, fevereiro, março, abril, maio, junho, julho, agosto, setembro, outubro, novembro, dezembro. Portugal writes the days of the week with a small letter, and since the 1990 spelling agreement the months too, also in dates: segunda-feira, 5 de maio.",
         "To say when, put a little word in front of the day. Na segunda-feira, no sábado (on Monday, on Saturday) means one particular day, the coming one or the last one: No sábado vou a Sintra. To say that something happens every week, European Portuguese uses a with the article: à segunda-feira, ao sábado (on Mondays, on Saturdays). You also hear the plural with the same meaning: às segundas-feiras, aos domingos. For a month use em: em maio (in May). For a date, the day comes first, then de and the month: a 5 de maio or no dia 5 de maio (on 5 May). The first day of a month works like the others: a 1 de outubro, said a um de outubro or a primeiro de outubro, or no dia 1 (dia um). Both um and primeiro are normal in Portugal, and holiday names always use primeiro: o Primeiro de Maio, o Primeiro de Dezembro, usually written 1.º de Maio, 1.º de Dezembro (names of holidays take capitals). In Brazil, primeiro is the norm. To ask the date, say Que dia é hoje? and answer Hoje é dia 5. You will also hear A quantos estamos hoje? – Estamos a 5.",
-        "English can say on Saturday both for one Saturday and for every Saturday, so learners tend to use no sábado for both. In Portugal the two are different: no sábado is one day in your diary, ao sábado is a habit. That is why the contrast example Ao sábado o Pedro costuma trabalhar uses ao: costumar (to usually do) describes a habit, so it needs ao sábado, while no sábado points to one Saturday and clashes with it. Watch the gender as well: na and à go with the -feira days, no and ao with sábado and domingo, so na sábado or à sábado are always wrong."
+        "English can say on Saturday both for one Saturday and for every Saturday, so learners tend to use no sábado for both. In Portugal the two are different: no sábado is one day in your diary, ao sábado is a habit. The contrast example Ao sábado o Pedro trabalha, mas este sábado não (Pedro works on Saturdays, but not this Saturday) shows the difference: ao sábado means every Saturday, and this one Saturday is the exception. With no sábado the sentence would contradict itself, because no sábado already means one single Saturday. Watch the gender as well: na and à go with the -feira days, no and ao with sábado and domingo, so na sábado or à sábado are always wrong."
       ],
       "examples": [
         {
@@ -4262,8 +4322,8 @@
         },
         {
           "id": "a1-days-dates-3",
-          "text": "Ao sábado o Pedro costuma trabalhar.",
-          "translation": "Pedro usually works on Saturdays.",
+          "text": "Ao sábado o Pedro trabalha, mas este sábado não.",
+          "translation": "Pedro works on Saturdays, but not this Saturday.",
           "focus": "Ao sábado",
           "distractors": [
             "No sábado",
@@ -4595,8 +4655,8 @@
           "focus": "então",
           "distractors": [
             "ou",
-            "nem",
-            "porquê"
+            "porquê",
+            "por que"
           ],
           "noOrder": true
         },
@@ -4678,8 +4738,8 @@
         },
         {
           "id": "a2-direct-pronouns-4",
-          "text": "O peixe? Comemo-lo ao jantar.",
-          "translation": "The fish? We're having it for dinner.",
+          "text": "O peixe? Comemo-lo amanhã ao jantar.",
+          "translation": "The fish? We're having it for dinner tomorrow.",
           "focus": "Comemo-lo",
           "distractors": [
             "Comemos-o",
@@ -4726,7 +4786,7 @@
       ],
       "body": [
         "The indirect object is the person who receives something or to whom something is said: in Dou o livro à Ana (I give the book to Ana), à Ana is the indirect object. As a pronoun it becomes lhe: Dou-lhe o livro (I give her the book). The forms are me (to me), te (to you, with tu), lhe (to him, to her, to you), nos (to us), vos (to you, plural: in Portugal the everyday form for vocês: Mostro-vos a casa, I'll show you the house) and lhes (to them, or to you when speaking to os senhores / as senhoras). Lhe and lhes have no gender, and lhe is also the polite you: O senhor está perdido? Eu mostro-lhe o caminho (Are you lost? I'll show you the way). Like the direct pronouns, they go after the verb with a hyphen in a plain statement.",
-        "Many everyday verbs take a person with a: dar (give), dizer (say, tell), perguntar (ask), mostrar (show), escrever (write) and telefonar (phone). Telefonar is a trap for English speakers: you call someone, but in Portuguese it is telefonar a alguém (or ligar a alguém, the everyday synonym), so the pronoun is lhe: Telefono-lhe amanhã (I'll call her tomorrow). Lhe and lhes never change the verb: the -r and the -s stay, as in Vou dar-lhe o livro (I'm going to give him the book) and Telefonamos-lhes (we phone them), unlike comprá-lo and comemo-lo. Because lhe can mean him, her or you, you can add a ele, a ela or ao senhor for clarity or emphasis: Dou-lhe o livro a ele, não a ela.",
+        "Many everyday verbs take a person with a: dar (give), dizer (say, tell), perguntar (ask), mostrar (show), escrever (write) and telefonar (phone). Telefonar is a trap for English speakers: you call someone, but in Portuguese it is telefonar a alguém (or ligar a alguém, the everyday synonym), so the pronoun is lhe: Telefono-lhe amanhã (I'll call her tomorrow). Lhe and lhes never change the verb: the -r and the -s stay, as in Vou dar-lhe o livro (I'm going to give him the book) and Telefonamos-lhes (we phone them), unlike comprá-lo and comemo-lo. Because lhe can mean him, her or you, you can add a ele or a ela for clarity or emphasis, and lhe stays: Dou-lhe o livro a ele, não a ela. With o senhor or a senhora, use either lhe or ao senhor / à senhora, not both: Dou-lhe o livro or Dou o livro ao senhor.",
         "The verb gostar needs the preposition de before the person or thing you like, so it takes neither a direct pronoun (o, a) nor lhe (as Spanish le gusta might suggest). You say Gosto dele (I like him) and Gosto dela (I like her), where dele and dela are de + ele and de + ela. Gosto-o, Gosto-lhe and Gosto ele are all wrong. Remember too that lhe is only for verbs that take a person with a. Verbs like ajudar, ver, conhecer and convidar take a direct object, so even for o senhor or a senhora you use o or a: Posso ajudá-lo? / Posso ajudá-la? (Can I help you?), not Posso ajudar-lhe?"
       ],
       "examples": [
@@ -5261,7 +5321,7 @@
           "focus": "tinha",
           "distractors": [
             "tinham",
-            "tenha",
+            "tinhas",
             "tem"
           ],
           "noOrder": true
@@ -5840,8 +5900,8 @@
         },
         {
           "id": "a2-polite-requests-4",
-          "text": "Faz favor, podia trazer a conta?",
-          "translation": "Excuse me, could you bring the bill?",
+          "text": "Faz favor, podia trazer-me a conta?",
+          "translation": "Excuse me, could you bring me the bill?",
           "focus": "podia",
           "distractors": [
             "poder",
@@ -6730,8 +6790,8 @@
         },
         {
           "id": "a2-time-expressions-6",
-          "text": "Por favor, pague a fatura dentro de trinta dias.",
-          "translation": "Please pay the invoice within thirty days.",
+          "text": "O senhor tem de pagar a fatura dentro de trinta dias.",
+          "translation": "You have to pay the invoice within thirty days.",
           "focus": "dentro de",
           "distractors": [
             "desde",
@@ -6846,12 +6906,12 @@
         },
         {
           "id": "a2-periphrases-7",
-          "text": "Que coincidência! Estava para te ligar.",
+          "text": "Que coincidência! Estava mesmo para te ligar.",
           "translation": "What a coincidence! I was just about to call you.",
-          "focus": "Estava para",
+          "focus": "para",
           "distractors": [
-            "Estava de",
-            "Estava em"
+            "de",
+            "em"
           ],
           "noOrder": true
         }
@@ -7338,12 +7398,12 @@
         },
         {
           "id": "a2-saber-conhecer-6",
-          "text": "Sei nadar, mas hoje não posso.",
-          "translation": "I can swim, but I can't today.",
-          "focus": "Sei",
+          "text": "Sei nadar, mas hoje não posso, tenho de trabalhar.",
+          "translation": "I can swim, but I can't today: I have to work.",
+          "focus": "posso",
           "distractors": [
-            "Conheço",
-            "Sabo"
+            "sei",
+            "conheço"
           ],
           "noOrder": true
         }
@@ -7726,7 +7786,7 @@
           "focus": "Ainda não",
           "distractors": [
             "Já não",
-            "Ainda sim"
+            "Não ainda"
           ],
           "noOrder": true
         },
@@ -8273,8 +8333,8 @@
         },
         {
           "id": "b1-conjuntivo-conjunctions-5",
-          "text": "O Pedro sai de casa sem que os pais saibam.",
-          "translation": "Pedro leaves the house without his parents knowing.",
+          "text": "O Pedro sai à noite sem que os pais saibam.",
+          "translation": "Pedro goes out at night without his parents knowing.",
           "focus": "saibam",
           "distractors": [
             "sabem",
@@ -8647,13 +8707,13 @@
         },
         {
           "id": "b1-imperfeito-conjuntivo-7",
-          "text": "A professora explicou tudo outra vez para que nós percebêssemos.",
+          "text": "A professora explicou tudo outra vez para que percebêssemos.",
           "translation": "The teacher explained everything again so that we would understand.",
           "focus": "percebêssemos",
           "distractors": [
             "percebíamos",
             "percebemos",
-            "percebessem"
+            "perceberíamos"
           ],
           "noOrder": true
         },
@@ -9008,7 +9068,7 @@
         },
         {
           "id": "b1-mesoclisis-2",
-          "text": "A reunião realizar-se-á na sala do diretor.",
+          "text": "A reunião realizar-se-á no gabinete do diretor.",
           "translation": "The meeting will be held in the director's office.",
           "focus": "realizar-se-á",
           "distractors": [
@@ -9169,7 +9229,7 @@
           "focus": "ver-te",
           "distractors": [
             "te ver",
-            "ver-ti"
+            "vê-te"
           ],
           "noOrder": true
         },
@@ -9199,7 +9259,7 @@
       "body": [
         "The pretérito mais-que-perfeito (the pluperfect) is the Portuguese 'had done'. You make it with the pretérito imperfeito (the imperfect) of ter and a past participle: eu tinha falado, tu tinhas comido, ele tinha saído, nós tínhamos feito, eles tinham visto. The participle never changes after ter: A Ana tinha saído, As raparigas tinham chegado. The irregular participles are the ones you already know: feito, dito, visto, escrito, aberto, posto, vindo. An object pronoun goes after tinha in a plain statement (Tinha-lhe dito) and before it after words like já, não and nunca (Ela já o tinha comprado), but never on the participle: not Tinha dito-lhe. In formal writing you will also see haver instead of ter: havia feito = tinha feito.",
         "Use it for something that happened before another moment in the past: Quando cheguei à estação, o comboio já tinha partido (the train left first, then I arrived). It goes very well with já (already), ainda não (not yet) and nunca (never before): Ainda não tínhamos jantado, A Sofia nunca tinha visto o mar. Compare: Quando cheguei, ele saiu means he left when I arrived; Quando cheguei, ele já tinha saído means he was gone before I came. It is also the tense of reported speech when the speaker's words were in the pretérito perfeito: 'Já li o livro' becomes O Miguel disse-me que já tinha lido o livro. In novels, newspapers and formal writing you will also meet a one-word form: fizera, dissera, chegara, falara. It comes from the eles form of the pretérito perfeito (the preterite), with -ram changed to -ra: fizeram, fizera; disseram, dissera. It means the same as tinha feito, tinha dito. Watch the accent: falara (had spoken) is not falará (will speak). You only need to recognise it; when you speak, use tinha + participle. The exceptions are a few fixed phrases that are common in everyday speech, where the form has lost its 'had' meaning: Quem me dera! (I wish!, if only!) and Pudera! (no wonder!).",
-        "English uses 'already' with two different tenses, and so does Portuguese. If something is finished and matters now, use the pretérito perfeito with já, not tinha: O comboio já partiu, por isso temos de apanhar o próximo (the train has already left). Tinha partido needs a second moment in the past, such as Quando cheguei. And do not use tenho + participle for 'has already done': tenho feito, the pretérito perfeito composto, is for something repeated or ongoing up to now ('have been doing'), as in Tenho trabalhado muito (I've been working a lot) or Tenho estado doente (I've been ill)."
+        "English uses 'already' with two different tenses, and so does Portuguese. If something is finished and matters now, use the pretérito perfeito with já, not tinha. At five past eight you say O comboio das oito já partiu, por isso temos de apanhar o próximo (the eight o'clock train has already left). Tinha partido needs a second moment in the past, such as Quando cheguei. And do not use tenho + participle for 'has already done': tenho feito, the pretérito perfeito composto, is for something repeated or ongoing up to now ('have been doing'), as in Tenho trabalhado muito (I've been working a lot) or Tenho estado doente (I've been ill)."
       ],
       "examples": [
         {
@@ -9275,8 +9335,8 @@
         },
         {
           "id": "b1-mais-que-perfeito-7",
-          "text": "O comboio já partiu, por isso temos de apanhar o próximo.",
-          "translation": "The train has already left, so we have to catch the next one.",
+          "text": "São oito e cinco: o comboio das oito já partiu, por isso temos de apanhar o próximo.",
+          "translation": "It's five past eight: the eight o'clock train has already left, so we have to catch the next one.",
           "focus": "partiu",
           "distractors": [
             "tinha partido",
@@ -9521,7 +9581,7 @@
           "translation": "Pedro said he was tired.",
           "focus": "estava",
           "distractors": [
-            "estiver",
+            "estivesse",
             "estavam",
             "estávamos"
           ],

@@ -374,8 +374,8 @@
           },
           {
             "id": "b1-relatives-2-5",
-            "text": "Visitámos uma aldeia cujas casas são todas brancas.",
-            "translation": "Wir haben ein Dorf besucht, dessen Häuser alle weiß sind.",
+            "text": "Visitámos uma aldeia cujas casas são brancas.",
+            "translation": "Wir haben ein Dorf besucht, dessen Häuser weiß sind.",
             "focus": "cujas",
             "distractors": [
               "cujos",
@@ -452,13 +452,13 @@
           },
           {
             "id": "b1-haver-de-2",
-            "text": "Hás de gostar deste restaurante, vais ver.",
-            "translation": "Dieses Restaurant wird dir bestimmt gefallen, du wirst sehen.",
-            "focus": "Hás de",
+            "text": "Vais ver que hás de gostar deste restaurante.",
+            "translation": "Du wirst sehen, dieses Restaurant wird dir bestimmt gefallen.",
+            "focus": "hás de",
             "distractors": [
-              "Hás",
-              "Hás a",
-              "Hás que"
+              "hás",
+              "hás a",
+              "havemos"
             ],
             "noOrder": true,
             "contrast": false,
@@ -984,8 +984,8 @@
         "examples": [
           {
             "id": "b1-connectors-1",
-            "text": "O hotel é barato. No entanto, os quartos são confortáveis.",
-            "translation": "Das Hotel ist billig. Die Zimmer sind jedoch komfortabel.",
+            "text": "O hotel é bonito. No entanto, os quartos são pequenos.",
+            "translation": "Das Hotel ist schön. Die Zimmer sind jedoch klein.",
             "focus": "No entanto",
             "distractors": [
               "Portanto",
@@ -1403,14 +1403,14 @@
             ]
           },
           {
-            "id": "b1-verb-prepositions-9",
-            "text": "De que é que gostaste mais na viagem?",
-            "translation": "Was hat dir an der Reise am besten gefallen?",
-            "focus": "De",
+            "id": "b1-verb-prepositions-8",
+            "text": "Amanhã vou ao médico às nove.",
+            "translation": "Morgen gehe ich um neun zum Arzt.",
+            "focus": "ao",
             "distractors": [
-              "Em",
-              "Com",
-              "A"
+              "no",
+              "do",
+              "à"
             ],
             "noOrder": true,
             "contrast": false,
