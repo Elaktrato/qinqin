@@ -50,7 +50,8 @@ describe('resolveInterfaceLanguage', () => {
 		expect(resolveInterfaceLanguage('en', ['fr'])).toBe('en');
 		expect(resolveInterfaceLanguage('', ['en-US'])).toBe('en');
 		// A tag no catalogue supports negotiates like any candidate (today: en).
-		expect(resolveInterfaceLanguage('zh-Hant', [])).toBe('en');
+		expect(resolveInterfaceLanguage('eo', [])).toBe('en');
+		expect(resolveInterfaceLanguage('zh-Hant', [])).toBe('zh-Hant');
 	});
 });
 

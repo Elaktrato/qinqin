@@ -124,6 +124,9 @@ export const PROJECT_PACKS = [
 	'ru-travel',
 	'lt-travel',
 	'ms-travel',
+	'fr-travel',
+	'it-travel',
+	'en-travel',
 	'ja-culture',
 	'ja-yakuwarigo',
 	'ja-goroawase',
@@ -138,6 +141,9 @@ export const PROJECT_PACKS = [
 	'ru-culture',
 	'lt-culture',
 	'ms-culture',
+	'fr-culture',
+	'it-culture',
+	'en-culture',
 	'ja-phrasebook',
 	'zh-phrasebook',
 	'es-phrasebook',
@@ -147,6 +153,9 @@ export const PROJECT_PACKS = [
 	'ru-phrasebook',
 	'lt-phrasebook',
 	'ms-phrasebook',
+	'fr-phrasebook',
+	'it-phrasebook',
+	'en-phrasebook',
 	'ja-exam-n1',
 	'ja-exam-n2',
 	'ja-exam-n3',
@@ -724,6 +733,9 @@ export const ENGLISH_PACKS = {
 	'en-sayings': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'en-decks': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'en-course': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'en-travel': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'en-culture': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'en-phrasebook': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'en-collocations': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' }
 };
 
@@ -746,6 +758,9 @@ export const FRENCH_PACKS = {
 	'fr-grammar-de': { kind: 'project', gloss: 'de', licence: 'CC BY-SA 4.0' },
 	'fr-decks': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'fr-course': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'fr-travel': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'fr-culture': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'fr-phrasebook': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'fr-collocations': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' }
 };
 
@@ -763,6 +778,9 @@ export const ITALIAN_PACKS = {
 	'it-grammar-de': { kind: 'project', gloss: 'de', licence: 'CC BY-SA 4.0' },
 	'it-decks': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'it-course': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'it-travel': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'it-culture': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'it-phrasebook': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'it-collocations': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' }
 };
 

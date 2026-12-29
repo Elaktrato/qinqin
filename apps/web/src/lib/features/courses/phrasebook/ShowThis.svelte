@@ -14,7 +14,7 @@
 	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
 	import { keepAwake } from '#lib/native/awake.ts';
 	import { readingTag } from '../uiText';
-	import { textIn, type Phrase } from './data';
+	import { translationIn, type Phrase } from './data';
 
 	let {
 		phrases,
@@ -82,7 +82,7 @@
 		</p>
 		<div class="mine">
 			{#if shownReading}<p class="reading" lang={readingTag(shownReading, language)}>{shownReading}</p>{/if}
-			<p class="translation">{textIn(phrase.translation, ui)}</p>
+			{#if translationIn(phrase, ui)}<p class="translation">{translationIn(phrase, ui)}</p>{/if}
 		</div>
 		<div class="steps">
 			<IconButton

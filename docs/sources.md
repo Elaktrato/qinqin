@@ -472,6 +472,24 @@ unverified facts marked unverified) must stay the same in both places.
   under CC BY-SA 4.0** (credit: "qinqin contributors, CC BY-SA 4.0", https://github.com/Elaktrato/qinqin;
   `plugins/data/ms-travel` with `LICENSE`, `ATTRIBUTION.md` and `REVIEW.md`). Its words are looked up in
   the installed Malay dictionary; no level list is copied. **Reviewed by agents acting as native-speaker teachers, not yet by a person**.
+- **French for travellers (France)** (`fr-travel`, type `course`, `kind: "special"`; bundled): a specialised travel course beside
+  the French course (getting there, out and about, when things go wrong, set in France): notes, quick checks, the words chosen for each unit,
+  sentences to build and short dialogues with English and German translations, **written for qinqin by the project and released
+  under CC BY-SA 4.0** (credit: "qinqin contributors, CC BY-SA 4.0", https://github.com/Elaktrato/qinqin;
+  `plugins/data/fr-travel` with `LICENSE`, `ATTRIBUTION.md` and `REVIEW.md`). Its words are looked up in
+  the installed French dictionary; no level list is copied. **Reviewed by agents acting as native-speaker teachers, not yet by a person**.
+- **Italian for travellers (Italy)** (`it-travel`, type `course`, `kind: "special"`; bundled): a specialised travel course beside
+  the Italian course (getting there, out and about, when things go wrong, set in Italy): notes, quick checks, the words chosen for each unit,
+  sentences to build and short dialogues with English and German translations, **written for qinqin by the project and released
+  under CC BY-SA 4.0** (credit: "qinqin contributors, CC BY-SA 4.0", https://github.com/Elaktrato/qinqin;
+  `plugins/data/it-travel` with `LICENSE`, `ATTRIBUTION.md` and `REVIEW.md`). Its words are looked up in
+  the installed Italian dictionary; no level list is copied. **Reviewed by agents acting as native-speaker teachers, not yet by a person**.
+- **English for travellers** (`en-travel`, type `course`, `kind: "special"`; bundled): a specialised travel course beside
+  the English course (getting there, out and about, when things go wrong, set in the United Kingdom): notes, quick checks, the words chosen for each unit,
+  sentences to build and short dialogues with German and Croatian translations, **written for qinqin by the project and released
+  under CC BY-SA 4.0** (credit: "qinqin contributors, CC BY-SA 4.0", https://github.com/Elaktrato/qinqin;
+  `plugins/data/en-travel` with `LICENSE`, `ATTRIBUTION.md` and `REVIEW.md`). Its words are looked up in
+  the installed English dictionary; no level list is copied. **Reviewed by agents acting as native-speaker teachers, not yet by a person**.
 - **Japanese culture** (`ja-culture`, type `course`, `kind: "special"`; bundled): a specialised culture course beside
   the Japanese course (people, everyday life, the country): notes, quick checks, the words chosen for each unit,
   sentences to build and short reading texts with English translations, **written for qinqin by the project and released
@@ -556,6 +574,24 @@ unverified facts marked unverified) must stay the same in both places.
   under CC BY-SA 4.0** (credit: "qinqin contributors, CC BY-SA 4.0", https://github.com/Elaktrato/qinqin;
   `plugins/data/ms-culture` with `LICENSE`, `ATTRIBUTION.md` and `REVIEW.md`). Its words are looked up in
   the installed Malay dictionary; no level list is copied. **Reviewed by agents acting as native-speaker teachers, not yet by a person**.
+- **French culture** (`fr-culture`, type `course`, `kind: "special"`; bundled): a specialised culture course beside
+  the French course (people, everyday life, the country: France): notes, quick checks, the words chosen for each unit,
+  sentences to build and short reading texts with English and German translations, **written for qinqin by the project and released
+  under CC BY-SA 4.0** (credit: "qinqin contributors, CC BY-SA 4.0", https://github.com/Elaktrato/qinqin;
+  `plugins/data/fr-culture` with `LICENSE`, `ATTRIBUTION.md` and `REVIEW.md`). Its words are looked up in
+  the installed French dictionary; no level list is copied. **Reviewed by agents acting as native-speaker teachers, not yet by a person**.
+- **Italian culture** (`it-culture`, type `course`, `kind: "special"`; bundled): a specialised culture course beside
+  the Italian course (people, everyday life, the country: Italy): notes, quick checks, the words chosen for each unit,
+  sentences to build and short reading texts with English and German translations, **written for qinqin by the project and released
+  under CC BY-SA 4.0** (credit: "qinqin contributors, CC BY-SA 4.0", https://github.com/Elaktrato/qinqin;
+  `plugins/data/it-culture` with `LICENSE`, `ATTRIBUTION.md` and `REVIEW.md`). Its words are looked up in
+  the installed Italian dictionary; no level list is copied. **Reviewed by agents acting as native-speaker teachers, not yet by a person**.
+- **British culture** (`en-culture`, type `course`, `kind: "special"`; bundled): a specialised culture course beside
+  the English course (people, everyday life, the country: the United Kingdom): notes, quick checks, the words chosen for each unit,
+  sentences to build and short reading texts with German and Croatian translations, **written for qinqin by the project and released
+  under CC BY-SA 4.0** (credit: "qinqin contributors, CC BY-SA 4.0", https://github.com/Elaktrato/qinqin;
+  `plugins/data/en-culture` with `LICENSE`, `ATTRIBUTION.md` and `REVIEW.md`). Its words are looked up in
+  the installed English dictionary; no level list is copied. **Reviewed by agents acting as native-speaker teachers, not yet by a person**.
 - **Japanese phrasebook** (`ja-phrasebook`, type `phrasebook`; bundled): useful Japanese phrases for travellers in 14 situations with
   translations into English, notes and local tips, **written for qinqin by the project and released under CC BY-SA 4.0**
   (credit: "qinqin contributors, CC BY-SA 4.0", https://github.com/Elaktrato/qinqin; `plugins/data/ja-phrasebook` with
@@ -600,6 +636,21 @@ unverified facts marked unverified) must stay the same in both places.
   translations into English, notes and local tips, **written for qinqin by the project and released under CC BY-SA 4.0**
   (credit: "qinqin contributors, CC BY-SA 4.0", https://github.com/Elaktrato/qinqin; `plugins/data/ms-phrasebook` with
   `LICENSE` and `ATTRIBUTION.md`); many phrases come from `ms-travel`. **Reviewed by agents acting as native-speaker
+  teachers, not yet by a person**.
+- **French phrasebook** (`fr-phrasebook`, type `phrasebook`; bundled): useful French phrases for travellers in 14 situations with
+  translations into English and German, notes and local tips, **written for qinqin by the project and released under CC BY-SA 4.0**
+  (credit: "qinqin contributors, CC BY-SA 4.0", https://github.com/Elaktrato/qinqin; `plugins/data/fr-phrasebook` with
+  `LICENSE` and `ATTRIBUTION.md`); many phrases come from `fr-travel`. **Reviewed by agents acting as native-speaker
+  teachers, not yet by a person**.
+- **Italian phrasebook** (`it-phrasebook`, type `phrasebook`; bundled): useful Italian phrases for travellers in 14 situations with
+  translations into English and German, notes and local tips, **written for qinqin by the project and released under CC BY-SA 4.0**
+  (credit: "qinqin contributors, CC BY-SA 4.0", https://github.com/Elaktrato/qinqin; `plugins/data/it-phrasebook` with
+  `LICENSE` and `ATTRIBUTION.md`); many phrases come from `it-travel`. **Reviewed by agents acting as native-speaker
+  teachers, not yet by a person**.
+- **English phrasebook** (`en-phrasebook`, type `phrasebook`; bundled): useful English phrases for travellers in 14 situations with
+  translations into German and Croatian, notes and local tips, **written for qinqin by the project and released under CC BY-SA 4.0**
+  (credit: "qinqin contributors, CC BY-SA 4.0", https://github.com/Elaktrato/qinqin; `plugins/data/en-phrasebook` with
+  `LICENSE` and `ATTRIBUTION.md`); many phrases come from `en-travel`. **Reviewed by agents acting as native-speaker
   teachers, not yet by a person**.
 - **Russian course (≈ A1–B1)** (`ru-course`, type `course`; bundled, #725): the course skeleton (a start section on
   reading Cyrillic, stress, reading rules, hard and soft consonants and first phrases; sections ≈ A1–B1, units,
@@ -2182,6 +2233,9 @@ and the two Tatoeba packs on the `data-2026-12-25.1` release (romance-packs run 
 | `fr-sentences-tatoeba-en`, `fr-sentences-tatoeba-de` | Tatoeba sentences with English or German translations, filed under the fr-words entries | CC BY 2.0 FR (some CC0 1.0); the filing CC BY-SA 4.0 | `server/tools/tatoeba french` |
 | `fr-decks` | eight theme decks of `fr-words` entries by key: survival words and phrases, numbers and time, family, food, the café and the restaurant, tu, vous and politeness, getting around (station, train, métro, directions), false friends for English and for German speakers; pronunciation and meanings come from the installed Wiktionary packs (bundled: `plugins/data/fr-decks`; drafted by an AI model, reviewed by agents acting as native-speaker teachers of French, not yet by a person, `REVIEW.md`; the meaning fixes in `server/tools/romancepacks/gloss-overrides-fr.tsv`, applied in the meaning packs of `data-2026-12-26`) | CC BY-SA 4.0 (qinqin contributors; the selection, titles and notes) | written for qinqin; `go run ./tools/romancepacks decks --language fr` from `server/tools/romancepacks/theme-decks-fr.json` |
 | `fr-course` | the course from the first sounds to ≈ B1 (bundled: `plugins/data/fr-course`, `REVIEW.md`): a sounds-and-spelling start that opens the ten `fr-grammar` sounds lessons, with first phrases and numbers, then 40 units in ≈ A1–B1 with themes, the `fr-grammar` lessons and a reading text set in France with English and German translations, and a skip list of 12 forms; no level-list words (each server fills the units from `fr-levels`); drafted by an AI model, reviewed by agents acting as native-speaker teachers of French, not yet by a person | CC BY-SA 4.0 (qinqin contributors) | written for qinqin |
+| `fr-travel` | a specialised travel course beside `fr-course` (bundled: `plugins/data/fr-travel`, `REVIEW.md`): 12 units from the airport to complaints, with local tips for France, its own words looked up in the installed French dictionary, sentences to build and dialogues with English and German translations; written for qinqin, reviewed by agents acting as native-speaker teachers and an adjudicator, not yet by a person | CC BY-SA 4.0 (qinqin contributors) | written for qinqin |
+| `fr-culture` | a specialised culture course beside `fr-course` (bundled: `plugins/data/fr-culture`, `REVIEW.md`): 12 units on people, everyday life and the country (France), its own words looked up in the installed French dictionary, sentences to build and reading texts with English and German translations; written for qinqin, reviewed by agents acting as native-speaker teachers and an adjudicator, not yet by a person | CC BY-SA 4.0 (qinqin contributors) | written for qinqin |
+| `fr-phrasebook` | about 300 travel phrases in 14 situations for the Phrasebook page (bundled: `plugins/data/fr-phrasebook`), each with its English and German translation, from the travel course's phrases and new ones; written for qinqin, reviewed by agents acting as native-speaker teachers, not yet by a person | CC BY-SA 4.0 (qinqin contributors) | written for qinqin |
 
 ## Italian
 
@@ -2218,6 +2272,9 @@ packs stay on `data-2026-12-25` (run 51819819933, Tatoeba exports of 2026-12-25)
 | `it-sentences-tatoeba-de` | example sentences with German (the same build) | CC BY 2.0 FR | `romance-packs` |
 | `it-decks` | eight theme decks of `it-words` entries by key: survival words and phrases, numbers and time, family, food, drink and the bar, forms of address (tu, Lei, voi), getting around (station, train, bus, tickets), false friends for English and for German speakers; pronunciation and meanings come from the installed Wiktionary packs (bundled: `plugins/data/it-decks`; drafted by an AI model, reviewed by agents acting as native-speaker teachers of Italian, not yet by a person, `REVIEW.md`; the meaning fixes in `server/tools/romancepacks/gloss-overrides-it.tsv`, applied by the Italian packs of release data-2026-12-25.2) | CC BY-SA 4.0 (qinqin contributors; the selection, titles and notes) | written for qinqin; `go run ./tools/romancepacks decks --language it` from `server/tools/romancepacks/theme-decks-it.json` |
 | `it-course` | the course from the first sounds to ≈ B1 (bundled: `plugins/data/it-course`, `REVIEW.md`): a sounds-and-spelling start that opens the `it-grammar` sounds lessons, 42 units in ≈ A1–B1 with themes, the `it-grammar` lessons and a reading text set in Italy with English and German translations, and a skip list of 27 forms; no level-list words (each server fills the units from `it-levels`); drafted by an AI model, reviewed by agents acting as native-speaker teachers of Italian and an adjudicator, not yet by a person | CC BY-SA 4.0 (qinqin contributors) | written for qinqin |
+| `it-travel` | a specialised travel course beside `it-course` (bundled: `plugins/data/it-travel`, `REVIEW.md`): 12 units from the airport to complaints, with local tips for Italy, its own words looked up in the installed Italian dictionary, sentences to build and dialogues with English and German translations; written for qinqin, reviewed by agents acting as native-speaker teachers and an adjudicator, not yet by a person | CC BY-SA 4.0 (qinqin contributors) | written for qinqin |
+| `it-culture` | a specialised culture course beside `it-course` (bundled: `plugins/data/it-culture`, `REVIEW.md`): 12 units on people, everyday life and the country (Italy), its own words looked up in the installed Italian dictionary, sentences to build and reading texts with English and German translations; written for qinqin, reviewed by agents acting as native-speaker teachers and an adjudicator, not yet by a person | CC BY-SA 4.0 (qinqin contributors) | written for qinqin |
+| `it-phrasebook` | about 300 travel phrases in 14 situations for the Phrasebook page (bundled: `plugins/data/it-phrasebook`), each with its English and German translation, from the travel course's phrases and new ones; written for qinqin, reviewed by agents acting as native-speaker teachers, not yet by a person | CC BY-SA 4.0 (qinqin contributors) | written for qinqin |
 
 ## English
 
@@ -2258,6 +2315,9 @@ kept)
 | `en-levels` (committed in `plugins/data/en-levels`) | estimated A1–B2 word levels, not an official CEFR list: 6,046 words of `en-words` placed by agents acting as teachers of English as a foreign language (British English), each level reviewed once and ordered by `en-frequency` | CC BY-SA 4.0 | `go run ./tools/englishpacks levels` (`levels-placements.tsv`) |
 | `en-decks` (committed in `plugins/data/en-decks`) | ten theme decks of `en-words` entries by key: survival, numbers and time, family and people, food and drink, home and town, everyday verbs, describing words in pairs, British and American words, false friends for German and for Croatian speakers; titles and notes in English, German and Croatian; reviewed by agents acting as teachers of British English, not yet by a person (`REVIEW.md`) | CC BY-SA 4.0 (qinqin contributors) | written for qinqin; `go run ./tools/englishpacks decks` checks it against `en-words` |
 | `en-course` (committed in `plugins/data/en-course`) | the course ≈ A1–B1 with its sounds-and-spelling start; titles and notes in English, German and Croatian, text translations in German and Croatian; no level-list words (the server fills units from `en-levels`). Written by an AI model, reviewed by agents acting as teachers of British English, not yet by a person (`REVIEW.md`) | CC BY-SA 4.0 (qinqin contributors) | written for qinqin |
+| `en-travel` | a specialised travel course beside `en-course` (bundled: `plugins/data/en-travel`, `REVIEW.md`): 12 units from the airport to complaints, with local tips for the United Kingdom, its own words looked up in the installed English dictionary, sentences to build and dialogues with German and Croatian translations; written for qinqin, reviewed by agents acting as native-speaker teachers and an adjudicator, not yet by a person | CC BY-SA 4.0 (qinqin contributors) | written for qinqin |
+| `en-culture` | a specialised culture course beside `en-course` (bundled: `plugins/data/en-culture`, `REVIEW.md`): 12 units on people, everyday life and the country (the United Kingdom), its own words looked up in the installed English dictionary, sentences to build and reading texts with German and Croatian translations; written for qinqin, reviewed by agents acting as native-speaker teachers and an adjudicator, not yet by a person | CC BY-SA 4.0 (qinqin contributors) | written for qinqin |
+| `en-phrasebook` | about 300 travel phrases in 14 situations for the Phrasebook page (bundled: `plugins/data/en-phrasebook`), each with its German and Croatian translation, from the travel course's phrases and new ones; written for qinqin, reviewed by agents acting as native-speaker teachers, not yet by a person | CC BY-SA 4.0 (qinqin contributors) | written for qinqin |
 | `en-sentences-tatoeba-de` | Tatoeba's English sentences with German translations, filed under `en-words` through `en-forms` | CC BY 2.0 FR (some CC0 1.0); the filing CC BY-SA 4.0 | `go run ./tools/tatoeba english` (the `english-packs` workflow) |
 | `en-sentences-tatoeba-hr` | Tatoeba's English sentences with Croatian translations, filed the same way | CC BY 2.0 FR (some CC0 1.0); the filing CC BY-SA 4.0 | `go run ./tools/tatoeba english` |
 | `en-grammar-de` (committed in `plugins/data/en-grammar-de`) | grammar: 113 lessons of British English explained in German, 7 sounds lessons with British IPA then ≈ A1–B2 (levels are estimates, qinqin's own selection). Written by an AI model, reviewed by agents acting as British teachers of English and native German speakers, not yet by a person (`REVIEW.md`) | CC BY-SA 4.0 (qinqin contributors) | written for qinqin; `node scripts/build-grammar-pack.mjs --pack en-de` |

@@ -1,0 +1,22 @@
+{
+	"features.ai.switchedOff": "AI 功能已關閉",
+	"features.ai.title": "AI 功能",
+	"features.courses.switchedOff": "課程已關閉",
+	"features.courses.title": "課程",
+	"features.flashcards.switchedOff": "記憶卡片已關閉",
+	"features.flashcards.title": "牌組",
+	"features.grammar.switchedOff": "文法已關閉",
+	"features.grammar.title": "文法",
+	"features.journal.switchedOff": "日記已關閉",
+	"features.journal.title": "日記",
+	"features.practice.switchedOff": "練習已關閉",
+	"features.practice.title": "練習",
+	"features.reader.switchedOff": "閱讀器已關閉",
+	"features.reader.title": "閱讀器",
+	"features.scripts.switchedOff": "文字練習已關閉",
+	"features.scripts.title": "文字",
+	"features.stats.switchedOff": "統計已關閉",
+	"features.stats.title": "統計",
+	"features.switchedOff.loadFailed": "無法載入你的設定。請重新整理頁面重試。",
+	"features.switchedOff.text": "這是你自己關閉的。可以在「<link>設定 → 功能</link>」中重新開啟。"
+}
