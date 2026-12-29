@@ -1,0 +1,3003 @@
+{
+ "version": 1,
+ "language": "fr",
+ "scheme": "fr-levels",
+ "levels": [
+  "≈ A1",
+  "≈ A2",
+  "≈ B1"
+ ],
+ "license": "CC-BY-SA-4.0",
+ "attribution": "Graded readers written for qinqin and reviewed by agents acting as teachers, not yet by a person. Credit: qinqin contributors, CC BY-SA 4.0.",
+ "humanReviewed": false,
+ "texts": [
+  {
+   "id": "fr-a1-boulangerie",
+   "level": 0,
+   "kind": "dialogue",
+   "title": "À la boulangerie",
+   "paragraphs": [
+    "— Bonjour, madame !",
+    "— Bonjour, monsieur. Vous désirez ?",
+    "— Une baguette, s’il vous plaît.",
+    "— Oui. Et avec ça ?",
+    "— Deux croissants et un pain au chocolat. Ils sont chauds ?",
+    "— Oui, très chauds. Ils sont de ce matin.",
+    "— Super ! Et un gâteau au chocolat pour ce soir. C’est l’anniversaire de mon fils.",
+    "— C’est bien ! Il a quel âge ?",
+    "— Il a six ans aujourd’hui.",
+    "— Voilà. C’est tout ?",
+    "— Oui, c’est tout. C’est combien ?",
+    "— Vingt et un euros quatre-vingt-dix.",
+    "— Voici trente euros.",
+    "— Merci. Et voilà votre monnaie. Bonne journée !",
+    "— Merci, à vous aussi !"
+   ],
+   "names": [],
+   "glosses": [
+    {
+     "word": "désirez",
+     "reading": "désirer",
+     "meaning": "to wish (Vous désirez ? What would you like?)"
+    },
+    {
+     "word": "s’il vous plaît",
+     "reading": "",
+     "meaning": "please"
+    },
+    {
+     "word": "monnaie",
+     "reading": "la monnaie",
+     "meaning": "change (money)"
+    },
+    {
+     "word": "journée",
+     "reading": "la journée",
+     "meaning": "day"
+    }
+   ],
+   "questions": [
+    {
+     "question": "Qu’est-ce que le monsieur veut d’abord ?",
+     "meaning": "What does the man want first?",
+     "options": [
+      {
+       "text": "Une baguette.",
+       "meaning": "A baguette."
+      },
+      {
+       "text": "Un croissant.",
+       "meaning": "A croissant."
+      },
+      {
+       "text": "Une tarte.",
+       "meaning": "A tart."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Pourquoi est-ce qu’il achète un gâteau ?",
+     "meaning": "Why does he buy a cake?",
+     "options": [
+      {
+       "text": "C’est l’anniversaire de son fils.",
+       "meaning": "It is his son’s birthday."
+      },
+      {
+       "text": "C’est dimanche et il a des amis.",
+       "meaning": "It is Sunday and he has friends over."
+      },
+      {
+       "text": "Sa femme adore le chocolat.",
+       "meaning": "His wife loves chocolate."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "C’est combien en tout ?",
+     "meaning": "How much is it altogether?",
+     "options": [
+      {
+       "text": "Vingt et un euros quatre-vingt-dix.",
+       "meaning": "Twenty-one euros ninety."
+      },
+      {
+       "text": "Trente et un euros quatre-vingt-dix.",
+       "meaning": "Thirty-one euros ninety."
+      },
+      {
+       "text": "Onze euros quatre-vingt-dix.",
+       "meaning": "Eleven euros ninety."
+      }
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "fr-a1-chat",
+   "level": 0,
+   "kind": "story",
+   "title": "Le chat de Léa",
+   "paragraphs": [
+    "Léa a trente ans. Elle habite à Lyon, dans un petit appartement près d’un parc. Elle travaille dans une banque.",
+    "Léa a un chat. Il s’appelle Moustache. Il est gros, noir et blanc, et il adore dormir.",
+    "Le matin, Léa boit un café et Moustache mange. Après, Léa part au travail à vélo. Moustache reste à la maison. Il dort sur le canapé, puis sur le lit, puis sur une chaise de la cuisine.",
+    "Le soir, Léa rentre à sept heures. Moustache est devant la porte.",
+    "— Bonsoir, Moustache ! Tu es fatigué ?",
+    "Le chat ne répond pas. Il regarde la cuisine. Il a très faim. Dormir, c’est un gros travail !"
+   ],
+   "names": [
+    "Moustache",
+    "Lyon",
+    "Léa"
+   ],
+   "glosses": [],
+   "questions": [
+    {
+     "question": "Où travaille Léa ?",
+     "meaning": "Where does Léa work?",
+     "options": [
+      {
+       "text": "Dans une banque.",
+       "meaning": "In a bank."
+      },
+      {
+       "text": "Dans un café.",
+       "meaning": "In a café."
+      },
+      {
+       "text": "Dans une école.",
+       "meaning": "In a school."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Comment est Moustache ?",
+     "meaning": "What is Moustache like?",
+     "options": [
+      {
+       "text": "Petit et gris.",
+       "meaning": "Small and grey."
+      },
+      {
+       "text": "Gros, noir et blanc.",
+       "meaning": "Fat, black and white."
+      },
+      {
+       "text": "Jeune et très rapide.",
+       "meaning": "Young and very fast."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Le soir, où est Moustache ?",
+     "meaning": "In the evening, where is Moustache?",
+     "options": [
+      {
+       "text": "Dans le parc.",
+       "meaning": "In the park."
+      },
+      {
+       "text": "Sur le lit.",
+       "meaning": "On the bed."
+      },
+      {
+       "text": "Devant la porte.",
+       "meaning": "In front of the door."
+      }
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "fr-a1-meteo",
+   "level": 0,
+   "kind": "info",
+   "title": "Le temps en France",
+   "paragraphs": [
+    "En France, il y a quatre saisons : le printemps, l’été, l’automne et l’hiver.",
+    "Au printemps, il ne fait pas très chaud. Il pleut souvent, mais il y a aussi du soleil.",
+    "En été, il fait chaud, surtout dans le sud. Beaucoup de Français partent en vacances en juillet ou en août. Ils vont à la mer ou à la montagne.",
+    "En automne, il pleut beaucoup et il y a du vent.",
+    "En hiver, il fait froid. À Paris, il ne neige pas souvent. Mais dans les Alpes, il neige beaucoup, et les gens vont à la montagne pour faire du ski."
+   ],
+   "names": [
+    "Français",
+    "France",
+    "Alpes",
+    "Paris"
+   ],
+   "glosses": [
+    {
+     "word": "surtout",
+     "reading": "",
+     "meaning": "especially"
+    },
+    {
+     "word": "sud",
+     "reading": "le sud",
+     "meaning": "south"
+    },
+    {
+     "word": "ski",
+     "reading": "le ski",
+     "meaning": "skiing"
+    }
+   ],
+   "questions": [
+    {
+     "question": "Combien de saisons est-ce qu’il y a en France ?",
+     "meaning": "How many seasons are there in France?",
+     "options": [
+      {
+       "text": "Trois.",
+       "meaning": "Three."
+      },
+      {
+       "text": "Quatre.",
+       "meaning": "Four."
+      },
+      {
+       "text": "Cinq.",
+       "meaning": "Five."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Quand est-ce que beaucoup de Français partent en vacances ?",
+     "meaning": "When do many French people go on holiday?",
+     "options": [
+      {
+       "text": "En mars ou en avril.",
+       "meaning": "In March or April."
+      },
+      {
+       "text": "En novembre ou en décembre.",
+       "meaning": "In November or December."
+      },
+      {
+       "text": "En juillet ou en août.",
+       "meaning": "In July or August."
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Où est-ce qu’il neige beaucoup ?",
+     "meaning": "Where does it snow a lot?",
+     "options": [
+      {
+       "text": "Dans les Alpes.",
+       "meaning": "In the Alps."
+      },
+      {
+       "text": "À Paris, en hiver.",
+       "meaning": "In Paris, in winter."
+      },
+      {
+       "text": "Au bord de la mer.",
+       "meaning": "By the sea."
+      }
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "fr-a1-cafe",
+   "level": 0,
+   "kind": "dialogue",
+   "title": "Au café",
+   "paragraphs": [
+    "— Bonjour ! Une table pour deux, s’il vous plaît.",
+    "— Bien sûr. Ici, près de la fenêtre ?",
+    "— Oui, très bien, merci.",
+    "— Qu’est-ce que vous prenez ?",
+    "— Un café, s’il vous plaît. Et toi, Marie ?",
+    "— Moi, je voudrais un chocolat chaud.",
+    "— Et pour manger ? Nous avons des croissants et un très bon gâteau au chocolat.",
+    "— Un croissant pour moi.",
+    "— Et pour moi, le gâteau ! J’adore le chocolat, dit Marie.",
+    "— Très bien. Un café, un chocolat chaud, un croissant et un gâteau.",
+    "Une heure plus tard :",
+    "— Excusez-moi, l’addition, s’il vous plaît !",
+    "— Oui, voilà. C’est neuf euros cinquante."
+   ],
+   "names": [
+    "Marie"
+   ],
+   "glosses": [
+    {
+     "word": "bien sûr",
+     "reading": "",
+     "meaning": "of course"
+    },
+    {
+     "word": "s’il vous plaît",
+     "reading": "",
+     "meaning": "please"
+    }
+   ],
+   "questions": [
+    {
+     "question": "Où est la table ?",
+     "meaning": "Where is the table?",
+     "options": [
+      {
+       "text": "Près de la porte.",
+       "meaning": "Near the door."
+      },
+      {
+       "text": "Près de la fenêtre.",
+       "meaning": "Near the window."
+      },
+      {
+       "text": "Dans le jardin.",
+       "meaning": "In the garden."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Qu’est-ce que Marie boit ?",
+     "meaning": "What does Marie drink?",
+     "options": [
+      {
+       "text": "Un café au lait.",
+       "meaning": "A white coffee."
+      },
+      {
+       "text": "Un jus d’orange.",
+       "meaning": "An orange juice."
+      },
+      {
+       "text": "Un chocolat chaud.",
+       "meaning": "A hot chocolate."
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "C’est combien ?",
+     "meaning": "How much is it?",
+     "options": [
+      {
+       "text": "Neuf euros cinquante.",
+       "meaning": "Nine euros fifty."
+      },
+      {
+       "text": "Six euros cinquante.",
+       "meaning": "Six euros fifty."
+      },
+      {
+       "text": "Dix euros cinquante.",
+       "meaning": "Ten euros fifty."
+      }
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "fr-a1-dimanche",
+   "level": 0,
+   "kind": "story",
+   "title": "Le dimanche de Paul",
+   "paragraphs": [
+    "Paul a soixante-dix ans. Il habite à Nice, près de la mer. Il n’est pas marié, mais il a beaucoup d’amis.",
+    "Le dimanche, Paul se lève tôt. Il prend son petit déjeuner : du pain, du beurre et un grand café. Après, il va au marché. Il achète des tomates, du fromage et des fruits.",
+    "À midi, il mange au restaurant avec ses amis. Ils parlent beaucoup et ils boivent un peu de vin.",
+    "L’après-midi, Paul marche sur la plage. Il regarde la mer et il lit un livre au soleil.",
+    "Le soir, il téléphone à sa sœur. Elle habite à Paris.",
+    "— Alors, Paul, ton dimanche ?",
+    "— Comme toujours : très bien !"
+   ],
+   "names": [
+    "Paul",
+    "Nice",
+    "Paris"
+   ],
+   "glosses": [],
+   "questions": [
+    {
+     "question": "Où habite Paul ?",
+     "meaning": "Where does Paul live?",
+     "options": [
+      {
+       "text": "À Paris.",
+       "meaning": "In Paris."
+      },
+      {
+       "text": "À Nice.",
+       "meaning": "In Nice."
+      },
+      {
+       "text": "À Lyon.",
+       "meaning": "In Lyon."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Qu’est-ce que Paul achète au marché ?",
+     "meaning": "What does Paul buy at the market?",
+     "options": [
+      {
+       "text": "Des tomates, du fromage et des fruits.",
+       "meaning": "Tomatoes, cheese and fruit."
+      },
+      {
+       "text": "De la viande, du poisson et du pain.",
+       "meaning": "Meat, fish and bread."
+      },
+      {
+       "text": "Du lait, des œufs et du chocolat.",
+       "meaning": "Milk, eggs and chocolate."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Le soir, à qui est-ce que Paul téléphone ?",
+     "meaning": "In the evening, who does Paul phone?",
+     "options": [
+      {
+       "text": "À son frère.",
+       "meaning": "His brother."
+      },
+      {
+       "text": "À un ami.",
+       "meaning": "A friend."
+      },
+      {
+       "text": "À sa sœur.",
+       "meaning": "His sister."
+      }
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "fr-a2-marche",
+   "level": 1,
+   "kind": "story",
+   "title": "Le marché du samedi",
+   "paragraphs": [
+    "Chaque samedi matin, Nathalie va au marché de son quartier, à Toulouse. Elle aime y aller tôt, quand il n’y a pas encore trop de monde.",
+    "D’abord, elle achète du fromage, une douzaine d’œufs et un bouquet de fleurs pour sa mère. Ensuite, elle passe chez le marchand de légumes. Monsieur Roux travaille sur ce marché depuis trente ans et il connaît tout le monde.",
+    "— Bonjour, Nathalie ! Les tomates sont magnifiques aujourd’hui. Goûtez !",
+    "— Elles sont délicieuses. J’en prends un kilo. Et des courgettes, aussi.",
+    "Elle a maintenant quatre sacs très lourds.",
+    "Elle est sur le chemin du retour quand elle entend quelqu’un crier derrière elle. C’est monsieur Roux. Il court, avec un porte-monnaie à la main.",
+    "— Nathalie ! Votre porte-monnaie ! Vous l’avez oublié sur mes tomates !",
+    "— Merci, merci ! Vous êtes un ange !",
+    "— Non, madame, je suis marchand de légumes, répond-il en riant."
+   ],
+   "names": [
+    "Roux",
+    "Nathalie",
+    "Toulouse"
+   ],
+   "glosses": [
+    {
+     "word": "bouquet",
+     "reading": "le bouquet",
+     "meaning": "bunch (of flowers)"
+    },
+    {
+     "word": "marchand",
+     "reading": "le marchand",
+     "meaning": "seller, stallholder"
+    },
+    {
+     "word": "ange",
+     "reading": "un ange",
+     "meaning": "angel"
+    }
+   ],
+   "questions": [
+    {
+     "question": "Pourquoi est-ce que Nathalie va au marché tôt ?",
+     "meaning": "Why does Nathalie go to the market early?",
+     "options": [
+      {
+       "text": "Il n’y a pas encore trop de monde.",
+       "meaning": "There aren’t too many people yet."
+      },
+      {
+       "text": "Les tomates sont moins chères.",
+       "meaning": "The tomatoes are cheaper."
+      },
+      {
+       "text": "Elle commence le travail à neuf heures.",
+       "meaning": "She starts work at nine."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Pour qui sont les fleurs ?",
+     "meaning": "Who are the flowers for?",
+     "options": [
+      {
+       "text": "Pour monsieur Roux.",
+       "meaning": "For Monsieur Roux."
+      },
+      {
+       "text": "Pour une voisine.",
+       "meaning": "For a neighbour."
+      },
+      {
+       "text": "Pour sa mère.",
+       "meaning": "For her mother."
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Qu’est-ce que Nathalie a oublié ?",
+     "meaning": "What did Nathalie forget?",
+     "options": [
+      {
+       "text": "Un sac de légumes.",
+       "meaning": "A bag of vegetables."
+      },
+      {
+       "text": "Son porte-monnaie.",
+       "meaning": "Her purse."
+      },
+      {
+       "text": "Ses fleurs.",
+       "meaning": "Her flowers."
+      }
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "fr-a2-pharmacie",
+   "level": 1,
+   "kind": "dialogue",
+   "title": "À la pharmacie",
+   "paragraphs": [
+    "— Bonjour, madame. Je peux vous aider ?",
+    "— Bonjour. J’ai mal à la gorge depuis deux jours, et je tousse beaucoup.",
+    "— Vous avez de la fièvre ?",
+    "— Un peu, hier soir. Trente-huit.",
+    "— D’accord. Je vous donne un sirop pour la toux et des pastilles pour la gorge.",
+    "— Est-ce qu’il faut une ordonnance ?",
+    "— Non, pas pour ces médicaments. Prenez le sirop trois fois par jour, après les repas. Et buvez beaucoup : de l’eau, du thé chaud avec du miel…",
+    "— Et si ça ne va pas mieux ?",
+    "— Si vous avez encore de la fièvre dans trois jours, allez voir votre médecin.",
+    "— Merci beaucoup. C’est combien ?",
+    "— Onze euros vingt. Et reposez-vous bien !"
+   ],
+   "names": [],
+   "glosses": [
+    {
+     "word": "trente-huit",
+     "reading": "",
+     "meaning": "thirty-eight"
+    },
+    {
+     "word": "sirop",
+     "reading": "le sirop",
+     "meaning": "syrup"
+    },
+    {
+     "word": "pastilles",
+     "reading": "la pastille",
+     "meaning": "throat lozenge"
+    }
+   ],
+   "questions": [
+    {
+     "question": "Depuis combien de temps est-ce que la dame a mal à la gorge ?",
+     "meaning": "How long has the woman had a sore throat?",
+     "options": [
+      {
+       "text": "Depuis une semaine.",
+       "meaning": "For a week."
+      },
+      {
+       "text": "Depuis deux jours.",
+       "meaning": "For two days."
+      },
+      {
+       "text": "Depuis ce matin.",
+       "meaning": "Since this morning."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Quand est-ce qu’elle doit prendre le sirop ?",
+     "meaning": "When should she take the syrup?",
+     "options": [
+      {
+       "text": "Après les repas.",
+       "meaning": "After meals."
+      },
+      {
+       "text": "Avant de dormir.",
+       "meaning": "Before sleeping."
+      },
+      {
+       "text": "Le matin seulement.",
+       "meaning": "Only in the morning."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Quand est-ce qu’elle doit aller chez le médecin ?",
+     "meaning": "When should she go to the doctor?",
+     "options": [
+      {
+       "text": "Ce soir, si elle a encore mal à la gorge.",
+       "meaning": "This evening, if her throat still hurts."
+      },
+      {
+       "text": "Demain matin, si elle tousse encore beaucoup.",
+       "meaning": "Tomorrow morning, if she is still coughing a lot."
+      },
+      {
+       "text": "Dans trois jours, si elle a encore de la fièvre.",
+       "meaning": "In three days, if she still has a fever."
+      }
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "fr-a2-galette",
+   "level": 1,
+   "kind": "info",
+   "title": "La galette des rois",
+   "paragraphs": [
+    "En janvier, dans toutes les boulangeries de France, on trouve un gâteau spécial : la galette des rois. On la mange pour l’Épiphanie, le six janvier ou le premier dimanche après le jour de l’An. Mais beaucoup de familles en achètent pendant tout le mois de janvier.",
+    "C’est un gâteau rond et plat, avec une délicieuse crème au milieu. Et ce gâteau cache une surprise : une fève. Avant, c’était un vrai légume sec. Aujourd’hui, c’est souvent une petite figurine : un animal, une maison ou une étoile.",
+    "Pour partager le gâteau, il y a une habitude amusante. Le plus jeune de la famille se met sous la table. Il ne voit pas le gâteau, et il dit pour qui est chaque morceau : « Pour papa ! Pour mamie ! » Comme ça, personne ne peut choisir son morceau. Les enfants adorent ce moment.",
+    "La personne qui trouve la fève devient le roi ou la reine de la journée. Elle porte une couronne en papier : la boulangerie la donne avec le gâteau. Mais attention aux dents, car la surprise est dure !",
+    "Dans le sud de la France, on préfère souvent un autre gâteau, en forme de couronne, avec des fruits de toutes les couleurs. On l’appelle le gâteau des rois."
+   ],
+   "names": [
+    "Épiphanie",
+    "France"
+   ],
+   "glosses": [
+    {
+     "word": "galette",
+     "reading": "la galette",
+     "meaning": "flat round cake (galette des rois: king cake)"
+    },
+    {
+     "word": "rois",
+     "reading": "le roi",
+     "meaning": "king"
+    },
+    {
+     "word": "fève",
+     "reading": "la fève",
+     "meaning": "small charm hidden in the cake (literally broad bean)"
+    },
+    {
+     "word": "reine",
+     "reading": "la reine",
+     "meaning": "queen"
+    },
+    {
+     "word": "couronne",
+     "reading": "la couronne",
+     "meaning": "crown"
+    },
+    {
+     "word": "figurine",
+     "reading": "la figurine",
+     "meaning": "small figure, figurine"
+    }
+   ],
+   "questions": [
+    {
+     "question": "Quand est-ce qu’on mange la galette des rois ?",
+     "meaning": "When do people eat the galette des rois?",
+     "options": [
+      {
+       "text": "En janvier, pour l’Épiphanie.",
+       "meaning": "In January, for Epiphany."
+      },
+      {
+       "text": "En décembre, pour Noël.",
+       "meaning": "In December, for Christmas."
+      },
+      {
+       "text": "Au printemps, pour Pâques.",
+       "meaning": "In spring, for Easter."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Qui se met sous la table ?",
+     "meaning": "Who goes under the table?",
+     "options": [
+      {
+       "text": "Le plus jeune de la famille.",
+       "meaning": "The youngest in the family."
+      },
+      {
+       "text": "Le père de famille.",
+       "meaning": "The father of the family."
+      },
+      {
+       "text": "La personne qui a la fève.",
+       "meaning": "The person who has the bean."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Qu’est-ce que le roi ou la reine porte ?",
+     "meaning": "What does the king or queen wear?",
+     "options": [
+      {
+       "text": "Un chapeau de fête.",
+       "meaning": "A party hat."
+      },
+      {
+       "text": "Une robe blanche.",
+       "meaning": "A white dress."
+      },
+      {
+       "text": "Une couronne en papier.",
+       "meaning": "A paper crown."
+      }
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "fr-a2-appartement",
+   "level": 1,
+   "kind": "dialogue",
+   "title": "Un appartement à louer",
+   "paragraphs": [
+    "— Allô, bonjour. J’appelle pour l’appartement de la rue Victor-Hugo. Il est encore libre ?",
+    "— Oui, toujours.",
+    "— Il fait combien de mètres carrés ?",
+    "— Quarante-cinq. Il y a une chambre, un salon, une petite cuisine et une salle de bain.",
+    "— Il est à quel étage ?",
+    "— Au cinquième, sans ascenseur. Mais la vue est magnifique !",
+    "— Et le loyer, c’est combien ?",
+    "— Sept cent cinquante euros par mois, charges comprises.",
+    "— Est-ce que je peux le visiter ?",
+    "— Bien sûr. Demain à dix-huit heures, ça vous va ?",
+    "— Parfait. Je m’appelle Karim Benali.",
+    "— Très bien, monsieur Benali. À demain. Et mettez de bonnes chaussures, pour l’escalier !"
+   ],
+   "names": [
+    "Karim Benali",
+    "Victor-Hugo",
+    "Benali"
+   ],
+   "glosses": [
+    {
+     "word": "mètres carrés",
+     "reading": "le mètre carré",
+     "meaning": "square metres"
+    },
+    {
+     "word": "quarante-cinq",
+     "reading": "",
+     "meaning": "forty-five"
+    },
+    {
+     "word": "charges",
+     "reading": "les charges",
+     "meaning": "service charges (heating, water...)"
+    }
+   ],
+   "questions": [
+    {
+     "question": "Combien de chambres est-ce qu’il y a dans l’appartement ?",
+     "meaning": "How many bedrooms does the flat have?",
+     "options": [
+      {
+       "text": "Une chambre.",
+       "meaning": "One bedroom."
+      },
+      {
+       "text": "Deux chambres.",
+       "meaning": "Two bedrooms."
+      },
+      {
+       "text": "Trois chambres.",
+       "meaning": "Three bedrooms."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Quel est le problème de l’appartement ?",
+     "meaning": "What is the problem with the flat?",
+     "options": [
+      {
+       "text": "Il est trop cher.",
+       "meaning": "It is too expensive."
+      },
+      {
+       "text": "Il n’a pas de cuisine.",
+       "meaning": "It has no kitchen."
+      },
+      {
+       "text": "Il n’y a pas d’ascenseur.",
+       "meaning": "There is no lift."
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Quand est-ce que Karim visite l’appartement ?",
+     "meaning": "When does Karim visit the flat?",
+     "options": [
+      {
+       "text": "Ce soir, à vingt heures.",
+       "meaning": "This evening at eight."
+      },
+      {
+       "text": "Demain à dix-huit heures.",
+       "meaning": "Tomorrow at six p.m."
+      },
+      {
+       "text": "Samedi matin, à dix heures.",
+       "meaning": "Saturday morning at ten."
+      }
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "fr-a2-voisine",
+   "level": 1,
+   "kind": "story",
+   "title": "La nouvelle voisine",
+   "paragraphs": [
+    "Monsieur Martin habite au troisième étage depuis vingt ans. C’est un homme calme. Il aime lire, et il déteste le bruit.",
+    "Un jour, une nouvelle voisine arrive au quatrième, juste au-dessus de chez lui. Tous les soirs, monsieur Martin entend de la musique, des voix et des rires. Il n’est pas content du tout.",
+    "Un samedi, il décide de monter pour lui parler. Il sonne. Une jeune femme ouvre la porte, avec de la farine sur les mains.",
+    "— Bonjour ! Vous êtes mon voisin du dessous ? Entrez, entrez ! Je fais des crêpes pour la Chandeleur. Vous en voulez une ?",
+    "Monsieur Martin ne sait pas quoi dire. Ça sent très bon. Il entre « juste cinq minutes ». Il reste deux heures.",
+    "Maintenant, le samedi soir, c’est lui qui monte au quatrième, avec une bouteille de cidre. Et la musique ? Il dit qu’il commence à l’aimer."
+   ],
+   "names": [
+    "Martin",
+    "Chandeleur"
+   ],
+   "glosses": [
+    {
+     "word": "dessous",
+     "reading": "le voisin du dessous",
+     "meaning": "downstairs (neighbour)"
+    },
+    {
+     "word": "cidre",
+     "reading": "le cidre",
+     "meaning": "cider"
+    }
+   ],
+   "questions": [
+    {
+     "question": "Pourquoi est-ce que monsieur Martin n’est pas content ?",
+     "meaning": "Why is Monsieur Martin unhappy?",
+     "options": [
+      {
+       "text": "Sa voisine fait du bruit le soir.",
+       "meaning": "His neighbour makes noise in the evening."
+      },
+      {
+       "text": "Son appartement est trop petit.",
+       "meaning": "His flat is too small."
+      },
+      {
+       "text": "Il n’a pas de livres.",
+       "meaning": "He has no books."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Qu’est-ce que la voisine prépare ?",
+     "meaning": "What is the neighbour making?",
+     "options": [
+      {
+       "text": "Un gâteau au chocolat.",
+       "meaning": "A chocolate cake."
+      },
+      {
+       "text": "Une soupe de légumes.",
+       "meaning": "A vegetable soup."
+      },
+      {
+       "text": "Des crêpes.",
+       "meaning": "Crêpes."
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Combien de temps est-ce qu’il reste chez elle ?",
+     "meaning": "How long does he stay at her place?",
+     "options": [
+      {
+       "text": "Cinq minutes.",
+       "meaning": "Five minutes."
+      },
+      {
+       "text": "Deux heures.",
+       "meaning": "Two hours."
+      },
+      {
+       "text": "Toute la nuit.",
+       "meaning": "All night."
+      }
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "fr-a2-bretagne",
+   "level": 1,
+   "kind": "story",
+   "title": "Voyage en Bretagne",
+   "chapters": [
+    {
+     "title": "Le départ",
+     "paragraphs": [
+      "Camille et Hugo habitent à Paris. Ils travaillent beaucoup et ils sont fatigués. En juillet, ils ont enfin une semaine de vacances.",
+      "— Cette année, on ne va pas dans le sud, dit Camille. Il fait trop chaud et il y a trop de monde. On va en Bretagne !",
+      "— En Bretagne ? Mais il pleut tout le temps, là-bas.",
+      "— Ce n’est pas vrai. Et puis, il y a la mer, les crêpes… Tu vas adorer.",
+      "Le samedi matin, ils prennent le train à la gare Montparnasse. Le voyage dure un peu plus de deux heures. Hugo dort, Camille regarde le paysage : des champs, des vaches, de petits villages.",
+      "À Saint-Malo, le ciel est bleu. Ils vont à pied jusqu’à leur chambre d’hôtes, une vieille maison en pierre près de la plage. La propriétaire, madame Le Gall, les attend devant la porte avec son chien, Biscotte.",
+      "— Bienvenue ! Vous avez fait bon voyage ? Vous voyez, il fait beau. Ici, il ne pleut pas tout le temps. Ça, c’est ce qu’on dit à Paris !",
+      "Camille regarde Hugo en souriant. Hugo ne dit rien."
+     ],
+     "glosses": [
+      {
+       "word": "paysage",
+       "reading": "le paysage",
+       "meaning": "landscape"
+      },
+      {
+       "word": "champs",
+       "reading": "le champ",
+       "meaning": "field"
+      },
+      {
+       "word": "chambre d’hôtes",
+       "reading": "la chambre d’hôtes",
+       "meaning": "bed and breakfast"
+      }
+     ],
+     "questions": [
+      {
+       "question": "Pourquoi est-ce que Camille ne veut pas aller dans le sud ?",
+       "meaning": "Why doesn’t Camille want to go to the south?",
+       "options": [
+        {
+         "text": "Les hôtels du sud sont beaucoup trop chers.",
+         "meaning": "The hotels in the south are far too expensive."
+        },
+        {
+         "text": "Il fait trop chaud et il y a trop de monde.",
+         "meaning": "It is too hot and too crowded."
+        },
+        {
+         "text": "Ils y sont déjà allés l’année dernière.",
+         "meaning": "They already went there last year."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "Comment est-ce qu’ils vont à Saint-Malo ?",
+       "meaning": "How do they get to Saint-Malo?",
+       "options": [
+        {
+         "text": "En voiture.",
+         "meaning": "By car."
+        },
+        {
+         "text": "En train.",
+         "meaning": "By train."
+        },
+        {
+         "text": "En avion.",
+         "meaning": "By plane."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "Qui est Biscotte ?",
+       "meaning": "Who is Biscotte?",
+       "options": [
+        {
+         "text": "La propriétaire de la maison.",
+         "meaning": "The owner of the house."
+        },
+        {
+         "text": "Une amie de Camille.",
+         "meaning": "A friend of Camille’s."
+        },
+        {
+         "text": "Le chien de madame Le Gall.",
+         "meaning": "Madame Le Gall’s dog."
+        }
+       ],
+       "answer": 2
+      }
+     ]
+    },
+    {
+     "title": "La mer qui part",
+     "paragraphs": [
+      "Le dimanche matin, Hugo ouvre la fenêtre et crie :",
+      "— Camille ! La mer est partie !",
+      "C’est vrai. Hier soir, l’eau arrivait jusqu’aux murs de la ville. Maintenant, il y a une très grande plage de sable, des rochers et des bateaux posés sur le côté.",
+      "Au petit déjeuner, madame Le Gall rit.",
+      "— Ce sont les marées ! Ici, la mer monte et descend deux fois par jour. Entre la marée haute et la marée basse, il y a parfois plus de dix mètres. Elle va revenir, ne vous inquiétez pas. Mais attention : elle revient vite.",
+      "Elle leur montre une petite île sur la carte.",
+      "— À marée basse, vous pouvez aller à pied jusqu’à cette île. Mais regardez bien l’heure : quand la mer monte, le chemin est sous l’eau.",
+      "Camille et Hugo marchent jusqu’à l’île. Ils font le tour de l’île, ils prennent des photos, ils mangent un sandwich au soleil. Ils oublient l’heure. Quand ils reviennent, l’eau est déjà sur le chemin.",
+      "Ils rentrent les pieds mouillés et les chaussures à la main. Biscotte les attend sur la plage. Il a l’air de bien s’amuser."
+     ],
+     "glosses": [
+      {
+       "word": "rochers",
+       "reading": "le rocher",
+       "meaning": "rock"
+      },
+      {
+       "word": "marée",
+       "reading": "la marée",
+       "meaning": "tide"
+      },
+      {
+       "word": "mouillés",
+       "reading": "mouillé",
+       "meaning": "wet"
+      }
+     ],
+     "questions": [
+      {
+       "question": "Qu’est-ce que Hugo voit le matin ?",
+       "meaning": "What does Hugo see in the morning?",
+       "options": [
+        {
+         "text": "Un grand bateau devant la maison.",
+         "meaning": "A big boat in front of the house."
+        },
+        {
+         "text": "Il pleut très fort.",
+         "meaning": "It is raining very hard."
+        },
+        {
+         "text": "La mer est partie.",
+         "meaning": "The sea has gone out."
+        }
+       ],
+       "answer": 2
+      },
+      {
+       "question": "Combien de fois par jour est-ce que la mer monte et descend ?",
+       "meaning": "How many times a day does the sea rise and fall?",
+       "options": [
+        {
+         "text": "Deux fois.",
+         "meaning": "Twice."
+        },
+        {
+         "text": "Une fois.",
+         "meaning": "Once."
+        },
+        {
+         "text": "Quatre fois.",
+         "meaning": "Four times."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "Pourquoi est-ce qu’ils ont les pieds mouillés ?",
+       "meaning": "Why are their feet wet?",
+       "options": [
+        {
+         "text": "Ils ont nagé dans la mer.",
+         "meaning": "They swam in the sea."
+        },
+        {
+         "text": "L’eau est revenue sur le chemin.",
+         "meaning": "The water came back over the path."
+        },
+        {
+         "text": "Il a plu toute la journée.",
+         "meaning": "It rained all day."
+        }
+       ],
+       "answer": 1
+      }
+     ]
+    },
+    {
+     "title": "À la crêperie",
+     "paragraphs": [
+      "Le soir, madame Le Gall leur conseille un petit restaurant de crêpes dans une rue de la vieille ville.",
+      "— Commencez par une galette, leur dit-elle. Surtout, pas une crêpe ! Et prenez du cidre.",
+      "Dans le restaurant, il n’y a que six tables. Hugo regarde la carte, un peu perdu.",
+      "— Une crêpe et une galette, ce n’est pas la même chose ?",
+      "La serveuse sourit. On lui pose souvent la question.",
+      "— Non. La galette, on la fait avec de la farine de sarrasin. Elle est plus foncée, et on la mange salée : avec du jambon, du fromage, un œuf… La crêpe, on la fait avec de la farine blanche, et on la mange sucrée, au dessert.",
+      "Ils prennent deux galettes, avec jambon, œuf et fromage, et du cidre, qu’on leur sert dans des bols.",
+      "— On boit dans des bols ? demande Hugo.",
+      "— Ici, oui. Ce sont des bolées.",
+      "Au dessert, Camille choisit une crêpe au beurre salé et au sucre. Hugo goûte, puis il en commande une autre pour lui.",
+      "— Alors, la Bretagne ? demande Camille.",
+      "— Oublie tout ce que j’ai dit sur la pluie, répond Hugo. Je reste ici."
+     ],
+     "glosses": [
+      {
+       "word": "galette",
+       "reading": "la galette",
+       "meaning": "savoury buckwheat pancake"
+      },
+      {
+       "word": "cidre",
+       "reading": "le cidre",
+       "meaning": "cider"
+      },
+      {
+       "word": "sarrasin",
+       "reading": "le sarrasin",
+       "meaning": "buckwheat"
+      },
+      {
+       "word": "bolées",
+       "reading": "la bolée",
+       "meaning": "bowl for drinking cider"
+      }
+     ],
+     "questions": [
+      {
+       "question": "Avec quelle farine est-ce qu’on fait une galette ?",
+       "meaning": "What flour is a galette made with?",
+       "options": [
+        {
+         "text": "Avec de la farine blanche.",
+         "meaning": "With white flour."
+        },
+        {
+         "text": "Avec de la farine de riz.",
+         "meaning": "With rice flour."
+        },
+        {
+         "text": "Avec de la farine de sarrasin.",
+         "meaning": "With buckwheat flour."
+        }
+       ],
+       "answer": 2
+      },
+      {
+       "question": "Dans quoi est-ce qu’on boit le cidre ?",
+       "meaning": "What is the cider drunk from?",
+       "options": [
+        {
+         "text": "Dans des bols.",
+         "meaning": "From bowls."
+        },
+        {
+         "text": "Dans des verres à vin.",
+         "meaning": "From wine glasses."
+        },
+        {
+         "text": "Dans des tasses à café.",
+         "meaning": "From coffee cups."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "Qu’est-ce que Hugo fait quand il goûte la crêpe de Camille ?",
+       "meaning": "What does Hugo do when he tastes Camille’s crêpe?",
+       "options": [
+        {
+         "text": "Il demande l’addition.",
+         "meaning": "He asks for the bill."
+        },
+        {
+         "text": "Il en commande une pour lui.",
+         "meaning": "He orders one for himself."
+        },
+        {
+         "text": "Il dit qu’il n’aime pas le caramel.",
+         "meaning": "He says he doesn’t like caramel."
+        }
+       ],
+       "answer": 1
+      }
+     ]
+    },
+    {
+     "title": "Le Mont-Saint-Michel",
+     "paragraphs": [
+      "Le mercredi, ils louent des vélos pour aller jusqu’au Mont-Saint-Michel. Ce n’est pas en Bretagne, c’est juste après, en Normandie. Mais madame Le Gall dit que c’est « presque chez nous ».",
+      "La route passe près de la mer. Au début, tout va bien. Puis le vent arrive. Il est contre eux, et il est très fort. Hugo ne parle plus. Camille chante pour oublier qu’elle a mal aux jambes.",
+      "Après trois heures, ils voient enfin le Mont, loin devant eux : une petite montagne au milieu de la mer et du sable, avec une abbaye tout en haut.",
+      "— On y est presque ! dit Camille.",
+      "Ils arrivent fatigués mais très fiers. Ils montent les petites rues, pleines de touristes et de boutiques de souvenirs, jusqu’à l’abbaye. De là-haut, la vue est magnifique.",
+      "Pour le retour, Hugo a une idée.",
+      "— Et si on rentrait en bus ?",
+      "Camille est d’accord, et très contente. Le chauffeur du bus accepte de prendre les vélos. Le soir, ils racontent leur journée à madame Le Gall. Elle rit beaucoup quand elle entend l’histoire du bus."
+     ],
+     "glosses": [
+      {
+       "word": "abbaye",
+       "reading": "une abbaye (f.)",
+       "meaning": "abbey"
+      }
+     ],
+     "questions": [
+      {
+       "question": "Comment est-ce qu’ils vont au Mont-Saint-Michel ?",
+       "meaning": "How do they go to Mont-Saint-Michel?",
+       "options": [
+        {
+         "text": "À vélo.",
+         "meaning": "By bike."
+        },
+        {
+         "text": "En bateau.",
+         "meaning": "By boat."
+        },
+        {
+         "text": "En voiture.",
+         "meaning": "By car."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "Qu’est-ce qui rend le voyage difficile ?",
+       "meaning": "What makes the trip difficult?",
+       "options": [
+        {
+         "text": "La pluie.",
+         "meaning": "The rain."
+        },
+        {
+         "text": "La chaleur.",
+         "meaning": "The heat."
+        },
+        {
+         "text": "Le vent.",
+         "meaning": "The wind."
+        }
+       ],
+       "answer": 2
+      },
+      {
+       "question": "Comment est-ce qu’ils rentrent le soir ?",
+       "meaning": "How do they get back in the evening?",
+       "options": [
+        {
+         "text": "À vélo, comme le matin.",
+         "meaning": "By bike, like in the morning."
+        },
+        {
+         "text": "En bus, avec les vélos.",
+         "meaning": "By bus, with the bikes."
+        },
+        {
+         "text": "En taxi, sans les vélos.",
+         "meaning": "By taxi, without the bikes."
+        }
+       ],
+       "answer": 1
+      }
+     ]
+    },
+    {
+     "title": "Le dernier jour",
+     "paragraphs": [
+      "Le samedi, c’est déjà la fin des vacances. Bien sûr, ce matin-là, il pleut.",
+      "— Tu vois ! dit Hugo. La Bretagne, la pluie…",
+      "— Une semaine de soleil et un jour de pluie, répond Camille. C’est très bien, non ?",
+      "Avant de partir, ils vont au marché acheter des souvenirs : des biscuits au beurre salé, du cidre, des gâteaux de la région et une marinière rayée bleu et blanc pour Hugo. Il la porte déjà dans la rue.",
+      "Madame Le Gall les accompagne à la gare avec Biscotte. Elle leur donne un paquet de biscuits faits maison.",
+      "— Pour le train. Et revenez quand vous voulez. Vous connaissez la maison, maintenant.",
+      "Dans le train, Camille regarde ses photos : la plage à marée basse, les galettes, le Mont dans le vent. Hugo, avec sa marinière, ouvre déjà son ordinateur.",
+      "— Tu travailles ? demande Camille.",
+      "— Non. Je regarde les maisons à louer en Bretagne pour l’été prochain."
+     ],
+     "glosses": [
+      {
+       "word": "cidre",
+       "reading": "le cidre",
+       "meaning": "cider"
+      },
+      {
+       "word": "marinière",
+       "reading": "la marinière",
+       "meaning": "striped sailor top"
+      },
+      {
+       "word": "rayée",
+       "reading": "rayé",
+       "meaning": "striped"
+      },
+      {
+       "word": "marée",
+       "reading": "la marée",
+       "meaning": "tide"
+      },
+      {
+       "word": "galette",
+       "reading": "la galette",
+       "meaning": "savoury buckwheat pancake"
+      }
+     ],
+     "questions": [
+      {
+       "question": "Quel temps fait-il le dernier jour ?",
+       "meaning": "What is the weather like on the last day?",
+       "options": [
+        {
+         "text": "Il fait très chaud.",
+         "meaning": "It is very hot."
+        },
+        {
+         "text": "Il pleut un peu.",
+         "meaning": "It is raining a little."
+        },
+        {
+         "text": "Il neige beaucoup.",
+         "meaning": "It is snowing a lot."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "Qu’est-ce qu’ils achètent pour Hugo ?",
+       "meaning": "What do they buy for Hugo?",
+       "options": [
+        {
+         "text": "Un chapeau.",
+         "meaning": "A hat."
+        },
+        {
+         "text": "Un parapluie.",
+         "meaning": "An umbrella."
+        },
+        {
+         "text": "Une marinière.",
+         "meaning": "A striped sailor top."
+        }
+       ],
+       "answer": 2
+      },
+      {
+       "question": "Qu’est-ce que Hugo regarde sur son ordinateur ?",
+       "meaning": "What is Hugo looking at on his computer?",
+       "options": [
+        {
+         "text": "Ses messages du travail.",
+         "meaning": "His work messages."
+        },
+        {
+         "text": "Un film sur la Bretagne.",
+         "meaning": "A film about Brittany."
+        },
+        {
+         "text": "Des maisons à louer en Bretagne.",
+         "meaning": "Houses to rent in Brittany."
+        }
+       ],
+       "answer": 2
+      }
+     ]
+    }
+   ],
+   "names": [
+    "Mont-Saint-Michel",
+    "Saint-Malo",
+    "Montparnasse",
+    "Normandie",
+    "Bretagne",
+    "Camille",
+    "Le Gall",
+    "Paris",
+    "Hugo",
+    "Biscotte",
+    "Mont"
+   ],
+   "glosses": []
+  },
+  {
+   "id": "fr-b1-quatorze-juillet",
+   "level": 2,
+   "kind": "info",
+   "title": "Le Quatorze-Juillet",
+   "paragraphs": [
+    "Le Quatorze-Juillet, c’est la fête nationale française. Ce jour-là, on se souvient de la prise de la Bastille, une vieille prison de Paris, par le peuple, en mille sept cent quatre-vingt-neuf. Pour beaucoup de Français, c’est le début de la Révolution, qui a mis fin au pouvoir absolu des rois. On se souvient aussi de la fête de la Fédération, un an plus tard, qui célébrait l’unité du pays.",
+    "Le Quatorze-Juillet est un jour férié : la plupart des gens ne travaillent pas, et les banques et beaucoup de magasins sont fermés.",
+    "Le matin, il y a un grand défilé militaire sur les Champs-Élysées, à Paris. Des soldats marchent devant le président de la République, et des avions passent dans le ciel en laissant derrière eux des fumées bleue, blanche et rouge, les couleurs du drapeau. Des millions de personnes regardent le défilé à la télévision.",
+    "Mais pour la plupart des Français, la vraie fête commence le soir. Dans presque toutes les villes et tous les villages, on organise un feu d’artifice. Les familles s’installent sur l’herbe ou au bord de l’eau et attendent la nuit.",
+    "Dans beaucoup de villes, il y a aussi les bals des pompiers, le treize ou le quatorze au soir : les pompiers ouvrent leurs portes et tout le monde vient danser jusque tard dans la nuit."
+   ],
+   "names": [
+    "Champs-Élysées",
+    "Quatorze-Juillet",
+    "Révolution",
+    "République",
+    "Fédération",
+    "Bastille",
+    "Français",
+    "Paris"
+   ],
+   "glosses": [
+    {
+     "word": "quatre-vingt-neuf",
+     "reading": "",
+     "meaning": "eighty-nine"
+    },
+    {
+     "word": "férié",
+     "reading": "un jour férié",
+     "meaning": "public holiday"
+    },
+    {
+     "word": "défilé",
+     "reading": "le défilé",
+     "meaning": "parade"
+    },
+    {
+     "word": "drapeau",
+     "reading": "le drapeau",
+     "meaning": "flag"
+    },
+    {
+     "word": "feu d’artifice",
+     "reading": "le feu d’artifice",
+     "meaning": "fireworks"
+    },
+    {
+     "word": "absolu",
+     "reading": "absolu",
+     "meaning": "absolute"
+    }
+   ],
+   "questions": [
+    {
+     "question": "De quoi se souvient-on le Quatorze-Juillet ?",
+     "meaning": "What is remembered on the fourteenth of July?",
+     "options": [
+      {
+       "text": "De la fin d’une grande guerre.",
+       "meaning": "The end of a great war."
+      },
+      {
+       "text": "De la prise de la Bastille.",
+       "meaning": "The storming of the Bastille."
+      },
+      {
+       "text": "De la naissance d’un roi.",
+       "meaning": "The birth of a king."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Que se passe-t-il le matin sur les Champs-Élysées ?",
+     "meaning": "What happens in the morning on the Champs-Élysées?",
+     "options": [
+      {
+       "text": "Un grand défilé militaire.",
+       "meaning": "A big military parade."
+      },
+      {
+       "text": "Un grand marché de Noël.",
+       "meaning": "A big Christmas market."
+      },
+      {
+       "text": "Une course à vélo célèbre.",
+       "meaning": "A famous bike race."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Où danse-t-on pendant les bals des pompiers ?",
+     "meaning": "Where do people dance at the firemen’s balls?",
+     "options": [
+      {
+       "text": "Sur la plage.",
+       "meaning": "On the beach."
+      },
+      {
+       "text": "Chez les pompiers.",
+       "meaning": "At the fire station."
+      },
+      {
+       "text": "Devant la mairie.",
+       "meaning": "In front of the town hall."
+      }
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "fr-b1-fete-musique",
+   "level": 2,
+   "kind": "info",
+   "title": "La Fête de la musique",
+   "paragraphs": [
+    "Chaque année, le vingt et un juin, la France fête la musique. Ce n’est pas un hasard : c’est le début de l’été, et le jour le plus long de l’année, ou presque.",
+    "La Fête de la musique est née en mille neuf cent quatre-vingt-deux, grâce au ministre de la Culture de l’époque, Jack Lang. L’idée était simple : ce soir-là, tout le monde peut jouer de la musique dehors, pour le plaisir, aussi bien les professionnels que les musiciens du dimanche, les groupes de rock du lycée que les chorales de grands-mères.",
+    "Ce soir-là, les villes changent complètement. On entend du jazz devant une boulangerie, du rock sur une place, de l’accordéon à la terrasse d’un café et un groupe de percussions devant la mairie. Les gens se promènent d’une rue à l’autre, s’arrêtent, écoutent, dansent, puis repartent. Tous les concerts sont gratuits.",
+    "Bien sûr, tout n’est pas parfait. Certains voisins se plaignent du bruit, et tous les musiciens ne jouent pas très bien. Mais pour beaucoup de Français, c’est une des plus belles soirées de l’année.",
+    "L’idée a eu tellement de succès qu’elle s’est exportée : aujourd’hui, on fête la musique le vingt et un juin dans plus de cent pays."
+   ],
+   "names": [
+    "Fête de la musique",
+    "Jack Lang",
+    "Culture",
+    "Français",
+    "France"
+   ],
+   "glosses": [
+    {
+     "word": "quatre-vingt-deux",
+     "reading": "",
+     "meaning": "eighty-two"
+    },
+    {
+     "word": "chorales",
+     "reading": "la chorale",
+     "meaning": "choir"
+    },
+    {
+     "word": "jazz",
+     "reading": "le jazz",
+     "meaning": "jazz"
+    },
+    {
+     "word": "accordéon",
+     "reading": "un accordéon (m.)",
+     "meaning": "accordion"
+    },
+    {
+     "word": "percussions",
+     "reading": "les percussions",
+     "meaning": "drums, percussion"
+    },
+    {
+     "word": "exportée",
+     "reading": "s’exporter",
+     "meaning": "to spread abroad (literally to be exported)"
+    }
+   ],
+   "questions": [
+    {
+     "question": "Pourquoi la fête a-t-elle lieu le vingt et un juin ?",
+     "meaning": "Why does the festival take place on the twenty-first of June?",
+     "options": [
+      {
+       "text": "C’est le jour de la fête nationale.",
+       "meaning": "It is the national holiday."
+      },
+      {
+       "text": "C’est l’anniversaire d’un musicien.",
+       "meaning": "It is a musician’s birthday."
+      },
+      {
+       "text": "C’est le début de l’été.",
+       "meaning": "It is the start of summer."
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Qui peut jouer pendant la Fête de la musique ?",
+     "meaning": "Who can play during the Fête de la musique?",
+     "options": [
+      {
+       "text": "Tout le monde, même les amateurs.",
+       "meaning": "Everyone, even amateurs."
+      },
+      {
+       "text": "Seulement les professionnels.",
+       "meaning": "Only professionals."
+      },
+      {
+       "text": "Seulement les enfants des écoles.",
+       "meaning": "Only schoolchildren."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Combien coûtent les concerts ?",
+     "meaning": "How much do the concerts cost?",
+     "options": [
+      {
+       "text": "Dix euros par concert.",
+       "meaning": "Ten euros a concert."
+      },
+      {
+       "text": "Rien, ils sont gratuits.",
+       "meaning": "Nothing, they are free."
+      },
+      {
+       "text": "Ça dépend de la ville.",
+       "meaning": "It depends on the town."
+      }
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "fr-b1-medecin",
+   "level": 2,
+   "kind": "dialogue",
+   "title": "Chez le médecin",
+   "paragraphs": [
+    "— Bonjour, monsieur Garnier. Asseyez-vous. Qu’est-ce qui vous amène ?",
+    "— Bonjour, docteur. J’ai très mal au dos depuis dimanche. Je ne peux presque plus bouger.",
+    "— Qu’est-ce que vous avez fait dimanche ?",
+    "— J’ai aidé ma fille à déménager. Son nouvel appartement est au quatrième étage, et il n’y a pas d’ascenseur…",
+    "— Je vois. Vous avez porté des cartons toute la journée ?",
+    "— Des cartons, une machine à laver, un canapé… Ma fille a beaucoup de livres, aussi.",
+    "— Bon, je vais vous examiner. Allongez-vous ici. Ça vous fait mal quand j’appuie là ?",
+    "— Là, oui ! Très mal.",
+    "— Ce n’est pas grave, c’est musculaire. Je vais vous prescrire des anti-inflammatoires pour une semaine. Et je vous fais un arrêt de travail d’une semaine.",
+    "— Une semaine ? Mais j’ai un gros déménagement jeudi !",
+    "— Vous travaillez dans quoi ?",
+    "— Je suis déménageur.",
+    "— Alors pas de discussion : une semaine de repos. Et la prochaine fois que votre fille déménage, appelez vos collègues ! Vous avez votre carte Vitale ?"
+   ],
+   "names": [
+    "Garnier",
+    "Vitale"
+   ],
+   "glosses": [
+    {
+     "word": "cartons",
+     "reading": "le carton",
+     "meaning": "cardboard box"
+    },
+    {
+     "word": "musculaire",
+     "reading": "musculaire",
+     "meaning": "muscular, of the muscles"
+    },
+    {
+     "word": "prescrire",
+     "reading": "prescrire",
+     "meaning": "to prescribe"
+    },
+    {
+     "word": "anti-inflammatoires",
+     "reading": "un anti-inflammatoire",
+     "meaning": "anti-inflammatory drug"
+    },
+    {
+     "word": "déménagement",
+     "reading": "le déménagement",
+     "meaning": "house move, removal job"
+    },
+    {
+     "word": "déménageur",
+     "reading": "le déménageur",
+     "meaning": "removal man"
+    }
+   ],
+   "questions": [
+    {
+     "question": "Pourquoi monsieur Garnier a-t-il mal au dos ?",
+     "meaning": "Why does Mr Garnier have back pain?",
+     "options": [
+      {
+       "text": "Il a aidé sa fille à déménager.",
+       "meaning": "He helped his daughter move."
+      },
+      {
+       "text": "Il a fait trop de sport.",
+       "meaning": "He did too much sport."
+      },
+      {
+       "text": "Il est tombé dans l’escalier.",
+       "meaning": "He fell down the stairs."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Que pense le médecin du problème ?",
+     "meaning": "What does the doctor think of the problem?",
+     "options": [
+      {
+       "text": "C’est très grave, il faut opérer.",
+       "meaning": "It is very serious, he needs an operation."
+      },
+      {
+       "text": "C’est musculaire, ce n’est pas grave.",
+       "meaning": "It is muscular, it isn’t serious."
+      },
+      {
+       "text": "Il faut aller tout de suite à l’hôpital.",
+       "meaning": "He must go to hospital at once."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Quel est le métier de monsieur Garnier ?",
+     "meaning": "What is Mr Garnier’s job?",
+     "options": [
+      {
+       "text": "Il est médecin.",
+       "meaning": "He is a doctor."
+      },
+      {
+       "text": "Il est professeur.",
+       "meaning": "He is a teacher."
+      },
+      {
+       "text": "Il est déménageur.",
+       "meaning": "He is a removal man."
+      }
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "fr-b1-train",
+   "level": 2,
+   "kind": "story",
+   "title": "Le train de seize heures",
+   "paragraphs": [
+    "Élodie avait tout prévu. Le mariage de sa meilleure amie commençait à dix-neuf heures à Marseille, et son TGV partait de Lyon à seize heures. Elle aurait même le temps de se changer à l’hôtel.",
+    "Mais au milieu du voyage, en pleine campagne, le train s’est arrêté. Au bout de dix minutes, une voix a annoncé : « Mesdames et messieurs, en raison d’un incident technique, notre train est arrêté pour une durée indéterminée. Nous vous prions de bien vouloir nous excuser pour la gêne occasionnée. »",
+    "Élodie a regardé sa montre, puis le sac où elle avait rangé sa robe. Autour d’elle, les passagers commençaient à s’énerver. Un homme téléphonait à son patron, une petite fille pleurait.",
+    "Puis la dame assise en face d’elle a sorti de son sac une boîte de biscuits et l’a passée à ses voisins. Un étudiant a prêté son téléphone à la petite fille pour qu’elle regarde un film. Peu à peu, tout le monde s’est mis à parler.",
+    "Quand Élodie a expliqué pourquoi elle était si nerveuse, le wagon entier a voulu l’aider. Une coiffeuse lui a fait un chignon, et la dame aux biscuits lui a prêté un collier. Elle a mis sa robe dans les toilettes du train.",
+    "Le train est reparti une heure plus tard. Élodie est arrivée au mariage juste à temps, très élégante, avec les bravos de toute la voiture sept encore dans les oreilles."
+   ],
+   "names": [
+    "Marseille",
+    "Élodie",
+    "TGV",
+    "Lyon"
+   ],
+   "glosses": [
+    {
+     "word": "indéterminée",
+     "reading": "indéterminé",
+     "meaning": "unknown, not yet fixed"
+    },
+    {
+     "word": "occasionnée",
+     "reading": "occasionné",
+     "meaning": "caused"
+    },
+    {
+     "word": "wagon",
+     "reading": "le wagon",
+     "meaning": "carriage (of a train)"
+    },
+    {
+     "word": "chignon",
+     "reading": "le chignon",
+     "meaning": "bun (hairstyle)"
+    },
+    {
+     "word": "voiture",
+     "reading": "la voiture (in a train)",
+     "meaning": "carriage, coach"
+    }
+   ],
+   "questions": [
+    {
+     "question": "Pourquoi Élodie va-t-elle à Marseille ?",
+     "meaning": "Why is Élodie going to Marseille?",
+     "options": [
+      {
+       "text": "Pour un entretien d’embauche.",
+       "meaning": "For a job interview."
+      },
+      {
+       "text": "Pour le mariage de sa meilleure amie.",
+       "meaning": "For her best friend’s wedding."
+      },
+      {
+       "text": "Pour voir sa famille.",
+       "meaning": "To see her family."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Pourquoi le train s’arrête-t-il ?",
+     "meaning": "Why does the train stop?",
+     "options": [
+      {
+       "text": "À cause d’un incident technique.",
+       "meaning": "Because of a technical incident."
+      },
+      {
+       "text": "À cause de la neige.",
+       "meaning": "Because of the snow."
+      },
+      {
+       "text": "Un passager est malade.",
+       "meaning": "A passenger is ill."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Que fait la coiffeuse pour Élodie ?",
+     "meaning": "What does the hairdresser do for Élodie?",
+     "options": [
+      {
+       "text": "Elle lui prête une robe.",
+       "meaning": "She lends her a dress."
+      },
+      {
+       "text": "Elle lui donne des biscuits.",
+       "meaning": "She gives her biscuits."
+      },
+      {
+       "text": "Elle lui fait un chignon.",
+       "meaning": "She does her hair in a bun."
+      }
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "fr-b1-vide-grenier",
+   "level": 2,
+   "kind": "story",
+   "title": "Le vide-grenier",
+   "paragraphs": [
+    "Sébastien avait enfin vidé le grenier de la maison de sa grand-mère, qui venait de partir vivre dans une résidence pour personnes âgées. Ce dimanche de mai, comme chaque année, le village organisait justement son vide-grenier sur la place de l’église.",
+    "À sept heures du matin, il avait installé sa table : des assiettes, des livres de cuisine, une vieille radio, des jouets en bois et une dizaine de tableaux un peu sombres. Il ne savait pas vraiment combien demander, alors il mettait des prix au hasard : un euro, deux euros, cinq pour les tableaux.",
+    "Vers midi, une femme d’environ soixante ans s’est arrêtée longtemps devant un petit tableau qui représentait une maison au bord d’une rivière. Elle avait les larmes aux yeux.",
+    "— C’est la maison de mes parents, a dit la femme doucement. Un peintre du village l’a peinte quand j’étais enfant. Je ne l’ai plus jamais vue depuis que mes parents l’ont vendue.",
+    "Sébastien a appelé sa grand-mère. Elle se souvenait très bien : elle avait acheté le tableau à ce peintre, plus de cinquante ans plus tôt, car elle trouvait la maison jolie.",
+    "— Donne-le-lui, a dit la grand-mère. Sa place est chez elle.",
+    "La femme n’a pas voulu le prendre sans rien donner. Le dimanche suivant, elle est allée à la résidence avec une tarte aux pommes. Depuis, elles se voient chaque semaine."
+   ],
+   "names": [
+    "Sébastien"
+   ],
+   "glosses": [
+    {
+     "word": "grenier",
+     "reading": "le grenier",
+     "meaning": "attic"
+    },
+    {
+     "word": "résidence",
+     "reading": "la résidence pour personnes âgées",
+     "meaning": "retirement home"
+    },
+    {
+     "word": "vide-grenier",
+     "reading": "le vide-grenier",
+     "meaning": "car-boot sale, village flea market"
+    },
+    {
+     "word": "peintre",
+     "reading": "le peintre",
+     "meaning": "painter"
+    }
+   ],
+   "questions": [
+    {
+     "question": "Pourquoi Sébastien a-t-il vidé le grenier ?",
+     "meaning": "Why did Sébastien empty the attic?",
+     "options": [
+      {
+       "text": "Il veut vendre la maison pour acheter un appartement.",
+       "meaning": "He wants to sell the house to buy a flat."
+      },
+      {
+       "text": "Il a besoin d’argent pour partir en vacances cet été.",
+       "meaning": "He needs money to go on holiday this summer."
+      },
+      {
+       "text": "Sa grand-mère est partie vivre dans une résidence.",
+       "meaning": "His grandmother has gone to live in a care home."
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Pourquoi la femme a-t-elle les larmes aux yeux ?",
+     "meaning": "Why does the woman have tears in her eyes?",
+     "options": [
+      {
+       "text": "Le tableau est beaucoup trop cher pour elle.",
+       "meaning": "The painting is far too expensive for her."
+      },
+      {
+       "text": "Elle a perdu son porte-monnaie au marché.",
+       "meaning": "She has lost her purse at the market."
+      },
+      {
+       "text": "Le tableau représente la maison de ses parents.",
+       "meaning": "The painting shows her parents’ house."
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Qu’apporte la femme à la grand-mère ?",
+     "meaning": "What does the woman bring the grandmother?",
+     "options": [
+      {
+       "text": "Un bouquet de fleurs.",
+       "meaning": "A bunch of flowers."
+      },
+      {
+       "text": "Une tarte aux pommes.",
+       "meaning": "An apple tart."
+      },
+      {
+       "text": "Un autre tableau.",
+       "meaning": "Another painting."
+      }
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "fr-b1-lumieres",
+   "level": 2,
+   "kind": "story",
+   "title": "La Fête des Lumières",
+   "chapters": [
+    {
+     "title": "L’invitation",
+     "paragraphs": [
+      "Sophie habite à Lyon depuis toujours, dans le même quartier que sa grand-mère. Début décembre, elle a téléphoné à son ami Antoine, qui vit à Nantes.",
+      "— Tu viens pour la Fête des Lumières cette année ? Tu me le promets depuis dix ans.",
+      "Antoine a hésité. Il avait beaucoup de travail, il n’aimait pas la foule, et il trouvait que décembre n’était pas le meilleur moment pour voyager. Mais Sophie a insisté, et il a fini par réserver un billet de train pour le sept décembre.",
+      "Quand il est arrivé à la gare, il faisait déjà nuit et il faisait froid. Sophie l’attendait sur le quai, avec un bonnet rouge et deux cafés.",
+      "— Bienvenue à Lyon ! Ce soir, c’est calme, la fête commence demain. Mais on dîne chez ma grand-mère. Elle veut absolument te raconter l’histoire de la fête.",
+      "— Ta grand-mère ? Je croyais que c’était juste un spectacle de lumières.",
+      "— Juste un spectacle ? a répété Sophie en riant. Surtout, ne dis jamais ça devant mamie Jeanne.",
+      "Ils ont pris le métro. En sortant, Antoine a vu des techniciens installer des projecteurs devant les façades, et partout, au bord des fenêtres et des balcons, de petits verres alignés.",
+      "— Qu’est-ce que c’est, ces verres ? a demandé Antoine.",
+      "— Patience. Mamie va tout t’expliquer."
+     ],
+     "glosses": [
+      {
+       "word": "techniciens",
+       "reading": "le technicien",
+       "meaning": "technician"
+      },
+      {
+       "word": "projecteurs",
+       "reading": "le projecteur",
+       "meaning": "spotlight, projector"
+      },
+      {
+       "word": "façades",
+       "reading": "la façade",
+       "meaning": "front of a building"
+      },
+      {
+       "word": "alignés",
+       "reading": "aligné",
+       "meaning": "lined up, in a row"
+      }
+     ],
+     "questions": [
+      {
+       "question": "Pourquoi Antoine a-t-il hésité à venir ?",
+       "meaning": "Why did Antoine hesitate to come?",
+       "options": [
+        {
+         "text": "Il n’avait pas envie de passer ses vacances chez Sophie.",
+         "meaning": "He didn’t want to spend his holidays at Sophie’s."
+        },
+        {
+         "text": "Il avait trop de travail et n’aimait pas la foule.",
+         "meaning": "He had too much work and didn’t like crowds."
+        },
+        {
+         "text": "Le billet de train était trop cher pour lui en décembre.",
+         "meaning": "The train ticket was too expensive for him in December."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "Où dînent-ils le premier soir ?",
+       "meaning": "Where do they have dinner on the first evening?",
+       "options": [
+        {
+         "text": "Chez la grand-mère de Sophie.",
+         "meaning": "At Sophie’s grandmother’s."
+        },
+        {
+         "text": "Dans un restaurant près de la gare.",
+         "meaning": "In a restaurant near the station."
+        },
+        {
+         "text": "Dans l’appartement de Sophie.",
+         "meaning": "In Sophie’s flat."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "Que remarque Antoine au bord des fenêtres ?",
+       "meaning": "What does Antoine notice on the window sills?",
+       "options": [
+        {
+         "text": "De petits verres.",
+         "meaning": "Little glasses."
+        },
+        {
+         "text": "De petits drapeaux.",
+         "meaning": "Little flags."
+        },
+        {
+         "text": "Des fleurs rouges.",
+         "meaning": "Red flowers."
+        }
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "title": "L’histoire de mamie Jeanne",
+     "paragraphs": [
+      "Mamie Jeanne habitait un appartement plein de livres, avec une vue sur la colline de Fourvière. Elle avait préparé un gratin de pommes de terre, et elle a servi Antoine deux fois avant de commencer son histoire.",
+      "— Tout a commencé il y a plus de cent cinquante ans, a raconté mamie Jeanne. On avait fait construire une statue de la Vierge Marie, qu’on allait placer en haut de la colline, sur le clocher de la vieille chapelle. On devait la présenter aux Lyonnais le huit décembre, avec une grande fête.",
+      "— Et il a plu, a ajouté Sophie, qui connaissait l’histoire par cœur.",
+      "— Laisse-moi raconter ! Oui, il a tellement plu qu’on a annulé la fête. Mais le soir, la pluie s’est arrêtée. Alors, d’eux-mêmes, les Lyonnais ont posé des bougies sur leurs fenêtres, et ils sont descendus dans la rue pour regarder la ville briller. Depuis, chaque huit décembre, on met des lumignons aux fenêtres.",
+      "— Les petits verres ! a compris Antoine.",
+      "— Exactement. Aujourd’hui, il y a des spectacles, des artistes du monde entier, des millions de personnes. C’est très beau. Mais pour moi, la vraie fête, ce sont les lumignons.",
+      "Elle a ouvert un placard et a sorti une boîte pleine de bougies et de verres de toutes les couleurs.",
+      "— Demain soir, c’est toi qui les allumes, a dit mamie Jeanne à Antoine. C’est un honneur, tu sais."
+     ],
+     "glosses": [
+      {
+       "word": "gratin",
+       "reading": "le gratin",
+       "meaning": "gratin (baked dish with a crust)"
+      },
+      {
+       "word": "statue",
+       "reading": "la statue",
+       "meaning": "statue"
+      },
+      {
+       "word": "clocher",
+       "reading": "le clocher",
+       "meaning": "bell tower"
+      },
+      {
+       "word": "chapelle",
+       "reading": "la chapelle",
+       "meaning": "chapel"
+      },
+      {
+       "word": "bougies",
+       "reading": "la bougie",
+       "meaning": "candle"
+      },
+      {
+       "word": "lumignons",
+       "reading": "le lumignon",
+       "meaning": "small candle in a glass"
+      }
+     ],
+     "questions": [
+      {
+       "question": "Pourquoi a-t-on annulé la fête, il y a plus de cent cinquante ans ?",
+       "meaning": "Why was the celebration cancelled, more than a hundred and fifty years ago?",
+       "options": [
+        {
+         "text": "À cause de la pluie.",
+         "meaning": "Because of the rain."
+        },
+        {
+         "text": "À cause de la neige.",
+         "meaning": "Because of the snow."
+        },
+        {
+         "text": "La statue n’était pas finie.",
+         "meaning": "The statue wasn’t finished."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "Qu’ont fait les Lyonnais le soir ?",
+       "meaning": "What did the people of Lyon do that evening?",
+       "options": [
+        {
+         "text": "Ils sont restés chez eux, au chaud.",
+         "meaning": "They stayed at home in the warm."
+        },
+        {
+         "text": "Ils ont organisé un grand concert.",
+         "meaning": "They organised a big concert."
+        },
+        {
+         "text": "Ils ont mis des bougies aux fenêtres.",
+         "meaning": "They put candles in the windows."
+        }
+       ],
+       "answer": 2
+      },
+      {
+       "question": "Que demande mamie Jeanne à Antoine ?",
+       "meaning": "What does Grandma Jeanne ask Antoine to do?",
+       "options": [
+        {
+         "text": "De préparer le dîner.",
+         "meaning": "To make dinner."
+        },
+        {
+         "text": "D’allumer les lumignons.",
+         "meaning": "To light the candles."
+        },
+        {
+         "text": "D’acheter des bougies.",
+         "meaning": "To buy candles."
+        }
+       ],
+       "answer": 1
+      }
+     ]
+    },
+    {
+     "title": "La ville qui brille",
+     "paragraphs": [
+      "Le lendemain soir, la ville avait complètement changé. Antoine et Sophie sont partis tôt, mais les rues étaient déjà pleines de monde.",
+      "Sur la place des Terreaux, la façade de l’hôtel de ville était devenue un écran géant : des images de forêts, d’océans et d’animaux se déplaçaient sur les murs, au rythme de la musique. Plus loin, des milliers de petites lampes flottaient au-dessus de la Saône comme des étoiles. Dans une cour, un artiste avait transformé de vieux vélos en sculptures de lumière.",
+      "Antoine, qui n’aimait pas la foule, avançait lentement, la tête levée, la bouche ouverte. Il prenait des photos à chaque coin de rue.",
+      "— Alors, toujours juste un spectacle de lumières ? a demandé Sophie.",
+      "— D’accord, d’accord. C’est magnifique. Je l’avoue.",
+      "Ils se sont arrêtés pour acheter du vin chaud et des marrons grillés. Puis, vers huit heures, Sophie a regardé son téléphone.",
+      "— Mamie nous attend ! On a promis d’allumer les lumignons avec elle.",
+      "Ils sont rentrés en courant. Sur le balcon de mamie Jeanne, Antoine a allumé une à une les bougies. En face, dans tous les immeubles de la rue, les fenêtres s’allumaient aussi, une petite flamme après l’autre. Mamie Jeanne lui a pris le bras sans rien dire. Antoine a pensé que c’était peut-être le plus beau spectacle de la soirée."
+     ],
+     "glosses": [
+      {
+       "word": "façade",
+       "reading": "la façade",
+       "meaning": "front of a building"
+      },
+      {
+       "word": "sculptures",
+       "reading": "la sculpture",
+       "meaning": "sculpture"
+      },
+      {
+       "word": "bougies",
+       "reading": "la bougie",
+       "meaning": "candle"
+      },
+      {
+       "word": "lumignons",
+       "reading": "le lumignon",
+       "meaning": "small candle in a glass"
+      }
+     ],
+     "questions": [
+      {
+       "question": "Que voit-on sur la façade de l’hôtel de ville ?",
+       "meaning": "What can be seen on the front of the town hall?",
+       "options": [
+        {
+         "text": "Des images qui bougent avec la musique.",
+         "meaning": "Images that move with the music."
+        },
+        {
+         "text": "Des drapeaux de tous les pays.",
+         "meaning": "Flags of every country."
+        },
+        {
+         "text": "Un grand sapin de Noël.",
+         "meaning": "A big Christmas tree."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "Qu’achètent-ils pendant la promenade ?",
+       "meaning": "What do they buy during the walk?",
+       "options": [
+        {
+         "text": "Des bougies et des verres.",
+         "meaning": "Candles and glasses."
+        },
+        {
+         "text": "Du vin chaud et des marrons grillés.",
+         "meaning": "Mulled wine and roasted chestnuts."
+        },
+        {
+         "text": "Des cartes postales.",
+         "meaning": "Postcards."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "Selon Antoine, quel est peut-être le plus beau spectacle ?",
+       "meaning": "According to Antoine, what is perhaps the most beautiful show?",
+       "options": [
+        {
+         "text": "Les images de la place des Terreaux.",
+         "meaning": "The images on the Place des Terreaux."
+        },
+        {
+         "text": "Les lampes au-dessus de la Saône.",
+         "meaning": "The lamps above the Saône."
+        },
+        {
+         "text": "Les fenêtres allumées une à une.",
+         "meaning": "The windows lit one by one."
+        }
+       ],
+       "answer": 2
+      }
+     ]
+    },
+    {
+     "title": "Perdu dans la foule",
+     "paragraphs": [
+      "Le troisième soir, ils sont sortis avec des amis de Sophie. Il y avait autant de monde que la veille : la foule avançait lentement sur les ponts du Rhône, et la police avait fermé certaines rues pour des raisons de sécurité.",
+      "Sur la place Bellecour, Antoine s’est arrêté pour filmer un spectacle. Quand il s’est retourné, Sophie et ses amis avaient disparu.",
+      "Il a essayé de l’appeler, mais le réseau ne marchait plus : avec tous ces gens qui envoyaient des vidéos en même temps, son téléphone était devenu inutile. Il a attendu dix minutes, puis il a commencé à marcher au hasard.",
+      "Il était perdu dans une ville qu’il ne connaissait pas, au milieu de centaines de milliers de personnes. Pourtant, il n’était pas inquiet. Il a suivi la foule, il a écouté un groupe de musiciens dans une petite rue, il a parlé avec un couple de retraités venus de Belgique.",
+      "Puis il a levé les yeux. En haut de la colline, la basilique de Fourvière brillait dans la nuit. Juste en dessous, il a reconnu le quartier de mamie Jeanne.",
+      "Il a marché jusqu’à son immeuble et il a sonné. Mamie Jeanne a ouvert, pas du tout surprise.",
+      "— Je savais que tu viendrais ici, a dit mamie Jeanne. Entre. Je vais laisser un message à Sophie avec mon téléphone fixe : elle l’écoutera dès que le réseau reviendra. Lui, au moins, il marche toujours."
+     ],
+     "glosses": [
+      {
+       "word": "retraités",
+       "reading": "le retraité",
+       "meaning": "retired person"
+      },
+      {
+       "word": "basilique",
+       "reading": "la basilique",
+       "meaning": "basilica"
+      }
+     ],
+     "questions": [
+      {
+       "question": "Pourquoi Antoine ne peut-il pas appeler Sophie ?",
+       "meaning": "Why can’t Antoine call Sophie?",
+       "options": [
+        {
+         "text": "Il a perdu son téléphone.",
+         "meaning": "He lost his phone."
+        },
+        {
+         "text": "Son téléphone n’a plus de batterie.",
+         "meaning": "His phone’s battery is flat."
+        },
+        {
+         "text": "Le réseau ne marche plus.",
+         "meaning": "The network isn’t working."
+        }
+       ],
+       "answer": 2
+      },
+      {
+       "question": "Comment Antoine retrouve-t-il son chemin ?",
+       "meaning": "How does Antoine find his way back?",
+       "options": [
+        {
+         "text": "Il voit la basilique de Fourvière.",
+         "meaning": "He sees the Fourvière basilica."
+        },
+        {
+         "text": "Il demande à un policier.",
+         "meaning": "He asks a police officer."
+        },
+        {
+         "text": "Il prend un taxi.",
+         "meaning": "He takes a taxi."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "Comment mamie Jeanne prévient-elle Sophie ?",
+       "meaning": "How does Grandma Jeanne let Sophie know?",
+       "options": [
+        {
+         "text": "Elle lui envoie un mail.",
+         "meaning": "She sends her an email."
+        },
+        {
+         "text": "Elle laisse un message avec son téléphone fixe.",
+         "meaning": "She leaves a message from her landline."
+        },
+        {
+         "text": "Elle descend la chercher dans la rue.",
+         "meaning": "She goes down to look for her in the street."
+        }
+       ],
+       "answer": 1
+      }
+     ]
+    },
+    {
+     "title": "Un dîner dans un bouchon",
+     "paragraphs": [
+      "Pour le dernier soir, mamie Jeanne a invité tout le monde dans un bouchon, un de ces petits restaurants de Lyon aux nappes à carreaux rouges et blancs, où l’on sert des plats très riches.",
+      "— Ici, on ne vient pas pour manger léger, a prévenu Sophie.",
+      "En effet. Il y a d’abord eu une salade avec un œuf, puis une quenelle de poisson à la sauce, et enfin un fromage blanc aux herbes que les Lyonnais appellent « cervelle de canut ». Antoine a demandé ce que voulait dire ce nom. Mamie Jeanne lui a expliqué que les canuts étaient les ouvriers de la soie, qui travaillaient il y a longtemps dans le quartier de la Croix-Rousse.",
+      "— Et la cervelle ? a demandé Antoine, un peu inquiet.",
+      "— Rassure-toi, il n’y en a pas. C’est juste une façon de parler.",
+      "À la fin du repas, Antoine a levé son verre.",
+      "— Je voudrais remercier Sophie, qui a insisté pendant dix ans, et mamie Jeanne, qui m’a appris la vraie histoire de cette fête. L’année prochaine, je reviens. Et je ne dirai plus jamais que ce n’est qu’un spectacle de lumières.",
+      "— L’année prochaine, a répondu mamie Jeanne, c’est toi qui feras la cuisine."
+     ],
+     "glosses": [
+      {
+       "word": "bouchon",
+       "reading": "le bouchon",
+       "meaning": "traditional Lyon restaurant"
+      },
+      {
+       "word": "quenelle",
+       "reading": "la quenelle",
+       "meaning": "fish or meat dumpling"
+      },
+      {
+       "word": "cervelle",
+       "reading": "la cervelle",
+       "meaning": "brains (as food)"
+      },
+      {
+       "word": "canut",
+       "reading": "le canut",
+       "meaning": "Lyon silk worker"
+      },
+      {
+       "word": "soie",
+       "reading": "la soie",
+       "meaning": "silk"
+      },
+      {
+       "word": "carreaux",
+       "reading": "à carreaux",
+       "meaning": "checked (pattern)"
+      }
+     ],
+     "questions": [
+      {
+       "question": "Qu’est-ce qu’un bouchon ?",
+       "meaning": "What is a bouchon?",
+       "options": [
+        {
+         "text": "Une vieille boulangerie du quartier.",
+         "meaning": "An old neighbourhood bakery."
+        },
+        {
+         "text": "Un spectacle de lumières sur la Saône.",
+         "meaning": "A light show over the Saône."
+        },
+        {
+         "text": "Un petit restaurant typique de Lyon.",
+         "meaning": "A small typical Lyon restaurant."
+        }
+       ],
+       "answer": 2
+      },
+      {
+       "question": "Qui étaient les canuts ?",
+       "meaning": "Who were the canuts?",
+       "options": [
+        {
+         "text": "Des cuisiniers célèbres.",
+         "meaning": "Famous cooks."
+        },
+        {
+         "text": "Des ouvriers de la soie.",
+         "meaning": "Silk workers."
+        },
+        {
+         "text": "Des artistes de la fête.",
+         "meaning": "Artists of the festival."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "Que promet Antoine à la fin du repas ?",
+       "meaning": "What does Antoine promise at the end of the meal?",
+       "options": [
+        {
+         "text": "De faire la cuisine ce soir.",
+         "meaning": "To cook tonight."
+        },
+        {
+         "text": "De ne plus jamais venir en décembre.",
+         "meaning": "Never to come in December again."
+        },
+        {
+         "text": "De revenir l’année prochaine.",
+         "meaning": "To come back next year."
+        }
+       ],
+       "answer": 2
+      }
+     ]
+    }
+   ],
+   "names": [
+    "Fête des Lumières",
+    "Vierge Marie",
+    "Croix-Rousse",
+    "Fourvière",
+    "Bellecour",
+    "Terreaux",
+    "Belgique",
+    "Lyonnais",
+    "Antoine",
+    "Jeanne",
+    "Nantes",
+    "Sophie",
+    "Lyon",
+    "Rhône",
+    "Saône"
+   ],
+   "glosses": []
+  },
+  {
+   "id": "fr-b1-bordeaux",
+   "level": 2,
+   "kind": "story",
+   "title": "Une nouvelle vie à Bordeaux",
+   "chapters": [
+    {
+     "title": "La nouvelle",
+     "paragraphs": [
+      "Julien avait un peu plus de trente ans et il travaillait depuis six ans dans une petite agence d’architectes à Lille. Il aimait son métier, ses amis et les moules-frites du dimanche, mais il commençait à s’ennuyer.",
+      "Un mardi soir, il a reçu un mail : une grande entreprise de Bordeaux lui proposait un poste de chef de projet, avec un meilleur salaire et de nouvelles responsabilités. Il avait passé l’entretien un mois plus tôt, presque sans y croire.",
+      "Il a lu le message trois fois, puis il a appelé sa sœur, Inès.",
+      "— Bordeaux ? Mais c’est à l’autre bout de la France ! Tu ne connais personne là-bas.",
+      "— Justement. Ça me fera du bien de changer.",
+      "— Et le soleil, a ajouté Inès après un silence. Tu vas avoir du soleil. Je suis jalouse.",
+      "Les semaines suivantes ont été très chargées. Julien a donné sa démission, organisé une soirée d’adieu avec ses collègues, rempli des dizaines de cartons et vendu sa vieille voiture. Le soir de son départ, ses amis lui ont offert un parapluie, « au cas où il pleuvrait aussi à Bordeaux ».",
+      "Dans le train, en regardant la campagne par la fenêtre, il s’est demandé s’il avait fait le bon choix. Puis il s’est endormi."
+     ],
+     "glosses": [
+      {
+       "word": "moules-frites",
+       "reading": "les moules-frites",
+       "meaning": "mussels and chips"
+      },
+      {
+       "word": "démission",
+       "reading": "la démission",
+       "meaning": "resignation"
+      },
+      {
+       "word": "cartons",
+       "reading": "le carton",
+       "meaning": "cardboard box"
+      }
+     ],
+     "questions": [
+      {
+       "question": "Que propose l’entreprise de Bordeaux à Julien ?",
+       "meaning": "What does the Bordeaux company offer Julien?",
+       "options": [
+        {
+         "text": "Un stage de six mois.",
+         "meaning": "A six-month internship."
+        },
+        {
+         "text": "Un poste de chef de projet.",
+         "meaning": "A project manager job."
+        },
+        {
+         "text": "Un appartement gratuit.",
+         "meaning": "A free flat."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "Que pense Inès de Bordeaux ?",
+       "meaning": "What does Inès think of Bordeaux?",
+       "options": [
+        {
+         "text": "Que c’est loin, mais qu’il y a du soleil.",
+         "meaning": "That it is far away, but there is sunshine."
+        },
+        {
+         "text": "Que c’est une ville trop chère.",
+         "meaning": "That it is too expensive a city."
+        },
+        {
+         "text": "Qu’il y pleut tout le temps.",
+         "meaning": "That it rains there all the time."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "Quel cadeau ses amis lui offrent-ils ?",
+       "meaning": "What present do his friends give him?",
+       "options": [
+        {
+         "text": "Un livre sur Bordeaux.",
+         "meaning": "A book about Bordeaux."
+        },
+        {
+         "text": "Une bouteille de vin.",
+         "meaning": "A bottle of wine."
+        },
+        {
+         "text": "Un parapluie.",
+         "meaning": "An umbrella."
+        }
+       ],
+       "answer": 2
+      }
+     ]
+    },
+    {
+     "title": "Chercher un appartement",
+     "paragraphs": [
+      "Les premières nuits, Julien a dormi dans un petit hôtel près de la gare. Il avait deux semaines avant de commencer son nouveau travail, et il voulait trouver un appartement le plus vite possible.",
+      "Il a vite compris que ce ne serait pas facile. Les annonces intéressantes disparaissaient en une heure ou deux. Pour chaque visite, il y avait dix ou quinze candidats, avec leurs dossiers complets : contrat de travail, fiches de paie, avis d’imposition et parfois même une lettre de leurs anciens propriétaires.",
+      "— Vous avez un garant ? lui a demandé une agente immobilière.",
+      "— Un garant ? J’ai plus de trente ans et un CDI.",
+      "— Oui, mais vous commencez seulement dans deux semaines, et vous serez en période d’essai. Les propriétaires préfèrent être rassurés.",
+      "Le dixième jour, très fatigué, il a visité un deux-pièces dans le quartier des Chartrons, au deuxième étage d’un vieil immeuble en pierre blonde. Le propriétaire, monsieur Lopez, un ancien professeur de musique, lui a fait visiter l’appartement en parlant de jazz pendant vingt minutes.",
+      "— Vous jouez de la musique ? a demandé monsieur Lopez à la fin.",
+      "— Un peu de guitare, a avoué Julien.",
+      "— Parfait. Les murs sont solides, et moi, j’habite en dessous. On pourra jouer ensemble.",
+      "Monsieur Lopez ne lui a même pas demandé de garant. Julien a signé le bail le lendemain."
+     ],
+     "glosses": [
+      {
+       "word": "imposition",
+       "reading": "un avis d’imposition",
+       "meaning": "tax statement"
+      },
+      {
+       "word": "immobilière",
+       "reading": "une agente immobilière",
+       "meaning": "estate agent"
+      },
+      {
+       "word": "CDI",
+       "reading": "un CDI",
+       "meaning": "permanent work contract"
+      },
+      {
+       "word": "jazz",
+       "reading": "le jazz",
+       "meaning": "jazz"
+      },
+      {
+       "word": "bail",
+       "reading": "le bail",
+       "meaning": "lease"
+      }
+     ],
+     "questions": [
+      {
+       "question": "Pourquoi est-il difficile de trouver un appartement ?",
+       "meaning": "Why is it hard to find a flat?",
+       "options": [
+        {
+         "text": "Les appartements du centre sont tous trop chers.",
+         "meaning": "The flats in the centre are all too expensive."
+        },
+        {
+         "text": "Julien n’a pas encore de contrat de travail.",
+         "meaning": "Julien does not have a work contract yet."
+        },
+        {
+         "text": "Il y a beaucoup de candidats pour chaque visite.",
+         "meaning": "There are many applicants for each viewing."
+        }
+       ],
+       "answer": 2
+      },
+      {
+       "question": "Qui est monsieur Lopez ?",
+       "meaning": "Who is Monsieur Lopez?",
+       "options": [
+        {
+         "text": "Le propriétaire de l’appartement.",
+         "meaning": "The owner of the flat."
+        },
+        {
+         "text": "Un nouveau collègue de Julien.",
+         "meaning": "A new colleague of Julien’s."
+        },
+        {
+         "text": "Un agent immobilier du quartier.",
+         "meaning": "A local estate agent."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "Qu’aime beaucoup monsieur Lopez ?",
+       "meaning": "What does Monsieur Lopez love?",
+       "options": [
+        {
+         "text": "Le football.",
+         "meaning": "Football."
+        },
+        {
+         "text": "Le jazz.",
+         "meaning": "Jazz."
+        },
+        {
+         "text": "La cuisine.",
+         "meaning": "Cooking."
+        }
+       ],
+       "answer": 1
+      }
+     ]
+    },
+    {
+     "title": "Le premier jour",
+     "paragraphs": [
+      "Le lundi matin, Julien s’est réveillé une heure avant son réveil. Il a repassé sa chemise deux fois et il est parti beaucoup trop tôt.",
+      "Les bureaux de l’entreprise se trouvaient au bord de la Garonne, dans une ancienne usine, avec de grandes fenêtres et des plantes partout. À l’entrée, une jeune femme l’attendait avec un grand sourire.",
+      "— Bonjour, vous devez être Julien ! Je m’appelle Nadia, je suis dans votre équipe. Bienvenue chez nous.",
+      "Nadia lui a fait visiter les locaux, lui a présenté vingt personnes dont il a immédiatement oublié les noms, et lui a montré la machine à café, « l’endroit le plus important de l’entreprise ».",
+      "À midi, toute l’équipe est allée déjeuner dans un petit restaurant du quartier. Julien s’attendait à des questions sur son expérience, mais on lui a surtout demandé s’il préférait le football ou le rugby, et s’il savait ce qu’était une chocolatine.",
+      "— Un pain au chocolat, a répondu Julien sans réfléchir.",
+      "Un silence a suivi. Puis Thomas, un collègue, a éclaté de rire.",
+      "— Tu as encore beaucoup de choses à apprendre. Ici, on dit chocolatine. C’est la première règle.",
+      "L’après-midi, Julien a travaillé sur son premier dossier. Le soir, en rentrant à pied le long du fleuve, il s’est rendu compte qu’il souriait tout seul."
+     ],
+     "glosses": [
+      {
+       "word": "rugby",
+       "reading": "le rugby",
+       "meaning": "rugby"
+      },
+      {
+       "word": "chocolatine",
+       "reading": "la chocolatine",
+       "meaning": "pain au chocolat (south-west word)"
+      }
+     ],
+     "questions": [
+      {
+       "question": "Où se trouvent les bureaux de l’entreprise ?",
+       "meaning": "Where are the company’s offices?",
+       "options": [
+        {
+         "text": "Au bord de la Garonne.",
+         "meaning": "On the bank of the Garonne."
+        },
+        {
+         "text": "Près de la gare.",
+         "meaning": "Near the station."
+        },
+        {
+         "text": "Dans le quartier des Chartrons.",
+         "meaning": "In the Chartrons district."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "Selon Nadia, quel est l’endroit le plus important ?",
+       "meaning": "According to Nadia, which is the most important place?",
+       "options": [
+        {
+         "text": "La salle de réunion.",
+         "meaning": "The meeting room."
+        },
+        {
+         "text": "Le bureau du directeur.",
+         "meaning": "The director’s office."
+        },
+        {
+         "text": "La machine à café.",
+         "meaning": "The coffee machine."
+        }
+       ],
+       "answer": 2
+      },
+      {
+       "question": "Pourquoi Thomas rit-il ?",
+       "meaning": "Why does Thomas laugh?",
+       "options": [
+        {
+         "text": "Julien a renversé son café.",
+         "meaning": "Julien spilled his coffee."
+        },
+        {
+         "text": "Julien dit pain au chocolat.",
+         "meaning": "Julien says pain au chocolat."
+        },
+        {
+         "text": "Julien ne connaît pas le rugby.",
+         "meaning": "Julien doesn’t know rugby."
+        }
+       ],
+       "answer": 1
+      }
+     ]
+    },
+    {
+     "title": "Le week-end",
+     "paragraphs": [
+      "Le premier samedi, Nadia et Thomas lui ont proposé de lui faire découvrir la ville.",
+      "Ils ont commencé par le marché des Capucins, où Thomas a insisté pour qu’il goûte des huîtres d’Arcachon avec un verre de vin blanc, à dix heures du matin.",
+      "— C’est la tradition du samedi, a expliqué Thomas très sérieusement.",
+      "Ensuite, ils se sont promenés dans les petites rues du centre, jusqu’à la place de la Bourse. En face, au bord des quais, se trouve le miroir d’eau, une très grande surface de pierre couverte d’un peu d’eau, où l’on voit les bâtiments comme dans un miroir. Des enfants couraient pieds nus, des touristes faisaient des photos. De temps en temps, un brouillard d’eau sortait du sol et tout le monde disparaissait dans un nuage.",
+      "L’après-midi, Nadia les a emmenés dans une pâtisserie pour lui faire goûter des canelés, de petits gâteaux bruns, croustillants à l’extérieur et moelleux à l’intérieur, avec un goût de rhum et de vanille.",
+      "— Alors, Lille ou Bordeaux ? a demandé Nadia.",
+      "— C’est une question piège, a répondu Julien. Si ma sœur l’apprend, elle ne me parlera plus jamais.",
+      "Le soir, il a quand même envoyé à Inès une photo du miroir d’eau au coucher du soleil, avec un seul mot : « Désolé »."
+     ],
+     "glosses": [
+      {
+       "word": "huîtres",
+       "reading": "une huître (f.)",
+       "meaning": "oyster"
+      },
+      {
+       "word": "canelés",
+       "reading": "le canelé",
+       "meaning": "small Bordeaux cake"
+      },
+      {
+       "word": "rhum",
+       "reading": "le rhum",
+       "meaning": "rum"
+      },
+      {
+       "word": "vanille",
+       "reading": "la vanille",
+       "meaning": "vanilla"
+      },
+      {
+       "word": "croustillants",
+       "reading": "croustillant",
+       "meaning": "crisp"
+      },
+      {
+       "word": "moelleux",
+       "reading": "moelleux",
+       "meaning": "soft, moist"
+      }
+     ],
+     "questions": [
+      {
+       "question": "Que veut Thomas que Julien goûte au marché ?",
+       "meaning": "What does Thomas want Julien to taste at the market?",
+       "options": [
+        {
+         "text": "Des huîtres.",
+         "meaning": "Oysters."
+        },
+        {
+         "text": "Des canelés.",
+         "meaning": "Canelés."
+        },
+        {
+         "text": "Du fromage.",
+         "meaning": "Cheese."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "Qu’est-ce que le miroir d’eau ?",
+       "meaning": "What is the water mirror?",
+       "options": [
+        {
+         "text": "Une piscine en plein air pour les enfants du quartier.",
+         "meaning": "An open-air pool for local children."
+        },
+        {
+         "text": "Une grande surface de pierre couverte d’un peu d’eau.",
+         "meaning": "A large stone surface covered with a little water."
+        },
+        {
+         "text": "Une grande fontaine au milieu d’un parc.",
+         "meaning": "A big fountain in the middle of a park."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "Qu’envoie Julien à Inès ?",
+       "meaning": "What does Julien send Inès?",
+       "options": [
+        {
+         "text": "Une boîte de canelés.",
+         "meaning": "A box of canelés."
+        },
+        {
+         "text": "Un long message sur sa journée.",
+         "meaning": "A long message about his day."
+        },
+        {
+         "text": "Une photo du miroir d’eau.",
+         "meaning": "A photo of the water mirror."
+        }
+       ],
+       "answer": 2
+      }
+     ]
+    },
+    {
+     "title": "La crémaillère",
+     "paragraphs": [
+      "Trois mois après son arrivée, Julien a décidé de pendre la crémaillère. Il avait enfin acheté des meubles pour le petit appartement des Chartrons, les cartons avaient disparu, et il y avait même des plantes, sur les conseils de Nadia.",
+      "Il a invité ses collègues, monsieur Lopez et deux ou trois voisins. Puis, la veille de la fête, quelqu’un a sonné : c’était Inès, avec deux amis de Lille et une énorme valise.",
+      "— Surprise ! On ne pouvait pas te laisser faire la fête sans nous.",
+      "Le samedi soir, l’appartement était plein. Les amis de Lille avaient apporté de la bière du Nord et du maroilles, un fromage à l’odeur très forte, qui a provoqué un long débat avec les Bordelais. Thomas a défendu le vin de la région pendant une heure. Inès a juré que les gaufres de Lille étaient meilleures que les gâteaux de Bordeaux, puis elle a mangé six canelés.",
+      "Vers minuit, monsieur Lopez est monté avec son saxophone, et Julien a sorti sa guitare. Ils ont joué deux ou trois morceaux, assez mal, mais tout le monde a crié bravo.",
+      "Plus tard, sur le balcon, Inès a demandé à son frère :",
+      "— Alors, tu ne regrettes pas ?",
+      "Julien a regardé ses amis du Nord et ses nouveaux amis du Sud-Ouest, qui riaient ensemble dans son salon.",
+      "— Non. J’ai juste besoin d’un plus grand appartement."
+     ],
+     "glosses": [
+      {
+       "word": "crémaillère",
+       "reading": "pendre la crémaillère",
+       "meaning": "to throw a housewarming party"
+      },
+      {
+       "word": "cartons",
+       "reading": "le carton",
+       "meaning": "cardboard box"
+      },
+      {
+       "word": "maroilles",
+       "reading": "le maroilles",
+       "meaning": "strong cheese from northern France"
+      },
+      {
+       "word": "gaufres",
+       "reading": "la gaufre",
+       "meaning": "waffle"
+      },
+      {
+       "word": "saxophone",
+       "reading": "le saxophone",
+       "meaning": "saxophone"
+      },
+      {
+       "word": "canelés",
+       "reading": "le canelé",
+       "meaning": "small Bordeaux cake"
+      }
+     ],
+     "questions": [
+      {
+       "question": "Qui arrive la veille de la fête ?",
+       "meaning": "Who arrives the day before the party?",
+       "options": [
+        {
+         "text": "Les parents de Julien.",
+         "meaning": "Julien’s parents."
+        },
+        {
+         "text": "Inès et deux amis de Lille.",
+         "meaning": "Inès and two friends from Lille."
+        },
+        {
+         "text": "Le directeur de l’entreprise.",
+         "meaning": "The company director."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "Qu’ont apporté les amis de Lille ?",
+       "meaning": "What did the friends from Lille bring?",
+       "options": [
+        {
+         "text": "Du vin de Bordeaux et des huîtres.",
+         "meaning": "Bordeaux wine and oysters."
+        },
+        {
+         "text": "Des canelés et du chocolat.",
+         "meaning": "Canelés and chocolate."
+        },
+        {
+         "text": "De la bière et du maroilles.",
+         "meaning": "Beer and Maroilles cheese."
+        }
+       ],
+       "answer": 2
+      },
+      {
+       "question": "Qui joue de la musique vers minuit ?",
+       "meaning": "Who plays music around midnight?",
+       "options": [
+        {
+         "text": "Monsieur Lopez et Julien.",
+         "meaning": "Monsieur Lopez and Julien."
+        },
+        {
+         "text": "Nadia et son collègue Thomas.",
+         "meaning": "Nadia and her colleague Thomas."
+        },
+        {
+         "text": "Inès et ses amis de Lille.",
+         "meaning": "Inès and her friends from Lille."
+        }
+       ],
+       "answer": 0
+      }
+     ]
+    }
+   ],
+   "names": [
+    "Bordelais",
+    "Chartrons",
+    "Arcachon",
+    "Capucins",
+    "Bordeaux",
+    "Garonne",
+    "France",
+    "Julien",
+    "Lopez",
+    "Lille",
+    "Nadia",
+    "Bourse",
+    "Inès",
+    "Thomas",
+    "Nord",
+    "Sud-Ouest"
+   ],
+   "glosses": []
+  }
+ ]
+}
