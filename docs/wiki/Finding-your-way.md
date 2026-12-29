@@ -22,6 +22,8 @@ Until your settings have loaded, a feature you switched off (Stats included) nev
 
 The top bar shows no page name: the page's own heading names the page.
 
+While a task runs (a study session, a course lesson, a Practice round or a practice exam) neither the top bar nor the phone's bottom bar shows: the task has the whole window, with its own **×**, its progress and its main button. Leaving it with **×** brings the bars back.
+
 ## On a phone (under 720 px)
 
 A phone shows the places either in a **bottom bar** (the default) or in a **side menu**; you choose under **Bottom bar** while you [edit the home page](#editing-the-home-page).

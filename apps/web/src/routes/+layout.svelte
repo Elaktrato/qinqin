@@ -111,7 +111,9 @@
 	// bar is in the phone-only wrapper and every rule for it is phone-only.
 	const phoneMode = $derived(app.navLayout.phone);
 	const barSections = $derived([homeSection(), ...sections]);
-	const bottomBar = $derived(signedIn && !restricted && phoneMode === 'bar' && !barHiddenOn(path));
+	// A task flow on screen (lib/frame/focusFrame.svelte.ts): no top bar and no bottom bar meanwhile.
+	const focusing = $derived(app.focusFlows > 0);
+	const bottomBar = $derived(signedIn && !restricted && phoneMode === 'bar' && !barHiddenOn(path) && !focusing);
 	$effect(() => {
 		// :root carries the switch, so the page's scroll padding (app.css) and
 		// fixed elements (--bottom-bar-space) keep clear of the bar.
@@ -292,10 +294,12 @@
 			     (frame A) at 720px and wider, the phone bar below. A CSS switch
 			     (no layout jump, follows zoom); the hidden one is display: none,
 			     so it is out of the accessibility tree and the tab order. -->
-				<header class="bar">
-					<div class="desktop" data-frame="desktop"><TopBar {sections} {current} /></div>
-					<div class="phone" data-frame="phone"><PhoneBar {sections} {current} mode={phoneMode} /></div>
-				</header>
+				{#if !focusing}
+					<header class="bar">
+						<div class="desktop" data-frame="desktop"><TopBar {sections} {current} /></div>
+						<div class="phone" data-frame="phone"><PhoneBar {sections} {current} mode={phoneMode} /></div>
+					</header>
+				{/if}
 			{:else if framed}
 				<!-- A restricted session (forced password change, MFA enrolment)
 			     and a signed-out visitor of an open page: the logo and the
