@@ -2084,6 +2084,10 @@
 		"access": "admin"
 	},
 	{
+		"pattern": "PUT /api/admin/dictionaries/default-order",
+		"access": "admin"
+	},
+	{
 		"pattern": "PUT /api/admin/groups/{id}/defaults",
 		"access": "admin"
 	},

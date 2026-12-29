@@ -219,7 +219,7 @@ func (v *entryReader) checkEvents(wsIDs map[int64]bool) (int, error) {
 }
 
 // checkLines checks the line files (rows, overlays, own sentences,
-// bookmarks, highlights) and counts them into counts.
+// bookmarks, highlights, explanations) and counts them into counts.
 func (v *entryReader) checkLines(wsIDs, bookIDs map[int64]bool, counts map[string]int) error {
 	a := v.a
 	var err error
@@ -285,11 +285,21 @@ func (v *entryReader) checkLines(wsIDs, bookIDs map[int64]bool, counts map[strin
 	}); err != nil {
 		return err
 	}
-	counts["highlights"], err = a.countLines(v.read, NameHighlights, func(b []byte) error {
+	if counts["highlights"], err = a.countLines(v.read, NameHighlights, func(b []byte) error {
 		var h Highlight
 		if err := decodeStrict(b, &h); err != nil || !bookIDs[h.BookID] || h.Chapter < 0 || h.Paragraph < 0 ||
 			h.StartCP < 0 || h.EndCP < h.StartCP || len(h.Text) > 65536 || len(h.Note) > 65536 || len(h.Color) > 32 {
 			return invalid("%s holds a malformed line", NameHighlights)
+		}
+		return nil
+	}); err != nil {
+		return err
+	}
+	// The saved explanations are read for their count only: a restore keeps this server's.
+	counts["explanations"], err = a.countLines(v.read, NameExplanations, func(b []byte) error {
+		var e Explanation
+		if err := decodeStrict(b, &e); err != nil || e.Sentence == "" || len(e.Sentence) > 4096 || len(e.Answer) > 1<<20 {
+			return invalid("%s holds a malformed line", NameExplanations)
 		}
 		return nil
 	})

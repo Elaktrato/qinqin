@@ -308,6 +308,8 @@ export interface Dictionary {
 	scope?: 'server' | 'group' | 'personal';
 	groupId?: number;
 	groupName?: string;
+	/** A server dictionary's place in the administrator's default order of its language (1 first); absent: none. */
+	defaultRank?: number;
 }
 
 // ComponentPart is one part of GET /api/components: its glyph, its stroke

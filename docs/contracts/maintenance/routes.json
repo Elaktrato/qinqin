@@ -2086,6 +2086,10 @@
 			"class": "write"
 		},
 		{
+			"pattern": "PUT /api/admin/dictionaries/default-order",
+			"class": "write"
+		},
+		{
 			"pattern": "PUT /api/admin/groups/{id}/defaults",
 			"class": "write"
 		},

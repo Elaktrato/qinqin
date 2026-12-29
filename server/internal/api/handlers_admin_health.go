@@ -24,6 +24,10 @@ type healthState struct {
 	mu        sync.Mutex
 	repairing map[string]bool
 	last      healthCounts
+	// slow are the findings of the slow checks of the last full run, shown
+	// again (with their time) instead of reading the whole database at every
+	// visit.
+	slow keptSlow
 	// gen counts the repairs that ended or began: a run that saw another
 	// generation keeps no counts (they may predate the repair).
 	gen uint64
@@ -37,6 +41,21 @@ type healthCounts struct {
 	summary doctor.Summary
 	kicks   uint64 // the package builder's Kicks when it ran
 }
+
+// keptSlow is what a full run's slow checks (doctor.SlowChecks) found and
+// when, under the repair generation and the builder's kicks it ran with.
+type keptSlow struct {
+	at         time.Time
+	findings   []doctor.Finding
+	gen, kicks uint64
+}
+
+// slowChecksFresh is how long a page shows the kept findings of the slow
+// checks instead of running them again: they read the whole database
+// (seconds on a large server, minutes with a cold cache) and what they look
+// for (a damaged page, a dangling row, pack rows without their pack) seldom
+// changes. "Run the checks" on the page asks for a fresh run (fresh=1).
+const slowChecksFresh = 24 * time.Hour
 
 // dashboardHealthFresh is how long the dashboard shows the counts of the
 // last quick run instead of running the checks again: on a server with every
@@ -54,6 +73,7 @@ func (s *adminAPI) quickHealth(r *http.Request, dial func(ctx context.Context, n
 	gen := st.gen
 	st.mu.Unlock()
 	building, kicks := s.packagesBusy(), s.packageKicks()
+	started := s.now()
 	rep := doctor.Run(r.Context(), doctor.Env{DB: s.db, DataDir: s.dataDir, Roots: s.packRoots, Settings: s.doctorSet,
 		Now: s.now, Mode: doctor.Quick, Request: view, Dial: dial})
 	// Counts taken while the package builder works (a rebuild repair returns
@@ -62,10 +82,86 @@ func (s *adminAPI) quickHealth(r *http.Request, dial func(ctx context.Context, n
 		st.mu.Lock()
 		if st.gen == gen {
 			st.last = healthCounts{at: s.now(), view: *view, summary: rep.Summary, kicks: kicks}
+			// The slow checks' time is when they began: what a page shows as their age.
+			st.slow = keptSlow{at: started, findings: rep.SlowFindings(), gen: gen, kicks: kicks}
 		}
 		st.mu.Unlock()
 	}
 	return rep
+}
+
+// keptHealth answers a full run from the fast checks, run now, and the kept
+// findings of the slow checks when they are younger than slowChecksFresh,
+// no repair ran and no pack changed since, and the builder is idle; it
+// returns the time the slow checks ran, or false when a full run is due.
+// The counts are kept for the dashboard as a full run's.
+func (s *adminAPI) keptHealth(r *http.Request, dial func(ctx context.Context, network, addr string) (net.Conn, error)) (*doctor.Report, time.Time, bool) {
+	if s.packagesBusy() {
+		return nil, time.Time{}, false
+	}
+	kicks := s.packageKicks()
+	st := &s.health
+	st.mu.Lock()
+	k, gen := st.slow, st.gen
+	st.mu.Unlock()
+	now := s.now()
+	if k.at.IsZero() || k.gen != gen || k.kicks != kicks || now.Sub(k.at) >= slowChecksFresh || now.Before(k.at) {
+		return nil, time.Time{}, false
+	}
+	view := s.requestView(r)
+	rep := doctor.Run(r.Context(), doctor.Env{DB: s.db, DataDir: s.dataDir, Roots: s.packRoots, Settings: s.doctorSet,
+		Now: s.now, Mode: doctor.Quick, Request: view, Dial: dial, Fast: true}).WithSlowFindings(k.findings)
+	if r.Context().Err() == nil && !s.packagesBusy() && s.packageKicks() == kicks {
+		st.mu.Lock()
+		if st.gen == gen {
+			st.last = healthCounts{at: s.now(), view: *view, summary: rep.Summary, kicks: kicks}
+		}
+		st.mu.Unlock()
+	}
+	return rep, k.at, true
+}
+
+// runHealthRefresh is the background refresh of the slow checks: every
+// healthRefreshEvery (the first after one interval, not at start-up) it runs
+// them when the kept findings are missing or would expire before its next
+// look, and the builder is idle and maintenance mode off.
+func (s *adminAPI) runHealthRefresh() {
+	every := s.healthRefreshEvery
+	periodic.Job{Name: "health: slow checks", Every: every, Delay: true, Pass: func(ctx context.Context) {
+		s.refreshSlowHealth(ctx, every)
+	}}.Run(s.bg)
+}
+
+// refreshSlowHealth runs the slow checks and keeps their findings when the
+// kept ones are missing or older than slowChecksFresh less two intervals of
+// `every`. It reports whether it ran them.
+func (s *adminAPI) refreshSlowHealth(ctx context.Context, every time.Duration) bool {
+	if s.packagesBusy() || (s.maint != nil && s.maint.sw.Active(ctx)) {
+		return false
+	}
+	st := &s.health
+	st.run.Lock()
+	defer st.run.Unlock()
+	st.mu.Lock()
+	k, gen := st.slow, st.gen
+	st.mu.Unlock()
+	kicks := s.packageKicks()
+	now := s.now()
+	if !k.at.IsZero() && k.gen == gen && k.kicks == kicks && now.Sub(k.at) < slowChecksFresh-2*every && !now.Before(k.at) {
+		return false
+	}
+	rep := doctor.Run(ctx, doctor.Env{DB: s.db, DataDir: s.dataDir, Roots: s.packRoots, Settings: s.doctorSet,
+		Now: s.now, Mode: doctor.Quick, SlowOnly: true})
+	if ctx.Err() != nil || s.packagesBusy() || s.packageKicks() != kicks {
+		return false
+	}
+	st.mu.Lock()
+	defer st.mu.Unlock()
+	if st.gen != gen {
+		return false
+	}
+	st.slow = keptSlow{at: now, findings: rep.SlowFindings(), gen: gen, kicks: kicks}
+	return true
 }
 
 // fastHealth runs the quick checks but the slow ones for the request r. It
@@ -106,7 +202,7 @@ func (s *adminAPI) recentCounts(view doctor.RequestView, now time.Time) (doctor.
 	return l.summary, true
 }
 
-// forget drops the kept counts, and those of a run going on now: a repair
+// forget drops the kept counts and slow findings, and those of a run going on now: a repair
 // changes what the checks find. A repair calls it when it starts and when it
 // ends.
 func (st *healthState) forget() {
@@ -117,6 +213,7 @@ func (st *healthState) forget() {
 
 func (st *healthState) forgetLocked() {
 	st.last = healthCounts{}
+	st.slow = keptSlow{}
 	st.gen++
 }
 
@@ -174,24 +271,40 @@ func (st *healthState) list() []string {
 	return out
 }
 
-// handleAdminHealth serves GET /api/admin/health (and ?fast=1): the quick
-// checks, run now with this request's view (docs/contracts/health/), and the
-// repairs still running; with fast=1 all but the slow checks, which pending
-// names (a page shows that at once and asks again without fast). Administrators
-// only (anonymous 401, others 403), no tokens.
+// handleAdminHealth serves GET /api/admin/health (and ?fast=1, ?fresh=1):
+// the quick checks, run now with this request's view
+// (docs/contracts/health/), and the repairs still running; with fast=1 all
+// but the slow checks, which pending names (a page shows that at once and
+// asks again without fast). Without fast, the slow checks' findings of a
+// run in the last slowChecksFresh are shown again unless fresh=1;
+// slowCheckedAt says when they ran. Administrators only (anonymous 401,
+// others 403), no tokens.
 func (s *adminAPI) handleAdminHealth(w http.ResponseWriter, r *http.Request) {
 	var rep *doctor.Report
 	pending := []string{}
-	if r.URL.Query().Get("fast") == "1" {
+	checkedAt := ""
+	q := r.URL.Query()
+	switch {
+	case q.Get("fast") == "1":
 		rep = s.fastHealth(r, s.test.healthDial)
 		pending = append(pending, doctor.SlowChecks...)
-	} else {
-		rep = s.quickHealth(r, s.test.healthDial)
+	default:
+		var at time.Time
+		ok := false
+		if q.Get("fresh") != "1" {
+			rep, at, ok = s.keptHealth(r, s.test.healthDial)
+		}
+		if ok {
+			checkedAt = at.UTC().Format(time.RFC3339)
+		} else {
+			rep = s.quickHealth(r, s.test.healthDial)
+			checkedAt = rep.StartedAt // the slow checks ran now
+		}
 	}
 	if r.Context().Err() != nil {
 		return
 	}
-	writeJSON(w, http.StatusOK, map[string]any{"report": *rep, "repairing": s.health.list(), "pending": pending})
+	writeJSON(w, http.StatusOK, map[string]any{"report": *rep, "repairing": s.health.list(), "pending": pending, "slowCheckedAt": checkedAt})
 }
 
 // handleAdminHealthRepair serves POST /api/admin/health/repair

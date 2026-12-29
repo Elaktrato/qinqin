@@ -204,6 +204,9 @@ func WriteUser(ctx context.Context, db *sql.DB, dataDir string, userID int64, w 
 	if err := writeLibrary(ctx, tx, a, dataDir, userID, counts); err != nil {
 		return man, err
 	}
+	if counts["explanations"], err = writeExplanations(ctx, tx, a, userID); err != nil {
+		return man, err
+	}
 	// refs (collected while streaming)
 	if err := writeRefs(ctx, tx, a, refs, userID); err != nil {
 		return man, err

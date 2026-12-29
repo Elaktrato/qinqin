@@ -4827,6 +4827,9 @@
 					},
 					"groupName": {
 						"type": "string"
+					},
+					"defaultRank": {
+						"type": "number"
 					}
 				},
 				"required": [
@@ -22293,6 +22296,64 @@
 				"x-qinqin-owner": "admin"
 			}
 		},
+		"/api/admin/dictionaries/default-order": {
+			"put": {
+				"description": "Serves PUT /api/admin/dictionaries/default-order: {language, order} sets the default dictionary order of one study language (order: its installed server dictionaries' ids, first answers first; empty clears it). People without an order of their own see it; theirs always wins. The answer is GET /api/dictionaries'.",
+				"operationId": "put_api_admin_dictionaries_default_order",
+				"requestBody": {
+					"content": {
+						"application/json": {
+							"schema": {
+								"properties": {
+									"language": {
+										"type": "string"
+									},
+									"order": {
+										"items": {
+											"type": "number"
+										},
+										"type": "array"
+									}
+								},
+								"type": "object"
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"items": {
+										"$ref": "#/components/schemas/DictionaryBody"
+									},
+									"type": "array"
+								}
+							}
+						},
+						"description": "OK"
+					},
+					"4XX": {
+						"$ref": "#/components/responses/Error"
+					},
+					"5XX": {
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [
+					{
+						"session": []
+					}
+				],
+				"summary": "Sets the default dictionary order of one study language…",
+				"tags": [
+					"admin"
+				],
+				"x-qinqin-access": "admin",
+				"x-qinqin-owner": "admin"
+			}
+		},
 		"/api/admin/dictionaries/scoped": {
 			"get": {
 				"description": "Serves GET /api/admin/dictionaries/scoped: every group and personal dictionary on the server (#318), largest first, metadata only (owner, language, size), never their content.",
@@ -23128,12 +23189,19 @@
 		},
 		"/api/admin/health": {
 			"get": {
-				"description": "Serves GET /api/admin/health (and ?fast=1): the quick checks, run now with this request's view (docs/contracts/health/), and the repairs still running; with fast=1 all but the slow checks, which pending names (a page shows that at once and asks again without fast). Administrators only (anonymous 401, others 403), no tokens.",
+				"description": "Serves GET /api/admin/health (and ?fast=1, ?fresh=1): the quick checks, run now with this request's view (docs/contracts/health/), and the repairs still running; with fast=1 all but the slow checks, which pending names (a page shows that at once and asks again without fast). Without fast, the slow checks' findings of a run in the last slowChecksFresh are shown again unless fresh=1; slowCheckedAt says when they ran. Administrators only (anonymous 401, others 403), no tokens.",
 				"operationId": "get_api_admin_health",
 				"parameters": [
 					{
 						"in": "query",
 						"name": "fast",
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "fresh",
 						"schema": {
 							"type": "string"
 						}
@@ -23159,12 +23227,16 @@
 												"type": "string"
 											},
 											"type": "array"
+										},
+										"slowCheckedAt": {
+											"type": "string"
 										}
 									},
 									"required": [
 										"report",
 										"repairing",
-										"pending"
+										"pending",
+										"slowCheckedAt"
 									],
 									"type": "object"
 								}
@@ -32985,7 +33057,7 @@
 		},
 		"/api/dictionaries": {
 			"get": {
-				"description": "Serves GET /api/dictionaries with every installed dictionary the caller may see (#318: the server's, their own and their groups'), in install order.",
+				"description": "Serves GET /api/dictionaries with every installed dictionary the caller may see (#318: the server's, their own and their groups'): those the administrator placed in a language's default order first (defaultRank), then the rest in install order.",
 				"operationId": "get_api_dictionaries",
 				"responses": {
 					"200": {
@@ -33064,7 +33136,7 @@
 		},
 		"/api/drills/collocations/words": {
 			"post": {
-				"description": "Serves POST /api/drills/collocations/words {\"ids\":[...]}: the words of the collocation drill among 1 to 500 entries: each entry whose headword a collocation pack of its language lists, with its first 3 phrases, each with the partner and three wrong choices (partners of other words of the pack on the same side of their word, the most alike first; collocations.Choices). A phrase with fewer than four choices is left out, an entry with no phrase left too. Unknown ids are skipped.",
+				"description": "Serves POST /api/drills/collocations/words {\"ids\":[...]}: the words of the collocation drill among 1 to 500 entries: each entry whose headword a collocation pack of its language lists, with its first 3 phrases, each with the partner and three wrong choices (partners of other words of the pack on the same side of their word, the most alike first; collocations.Choices). A phrase with fewer than four choices is left out (only the entry's first 12 phrases are tried), an entry with no phrase left too. Unknown ids are skipped. A request spends a token of the caller's \"lookup\" bucket, as GET /api/lookup does: 429 rate_limited without one.",
 				"operationId": "post_api_drills_collocations_words",
 				"requestBody": {
 					"content": {
@@ -36125,7 +36197,7 @@
 		},
 		"/api/grammar": {
 			"get": {
-				"description": "Serves GET /api/grammar?language=<code>: the installed grammar packs of the language (every language when omitted) with credits, levels and lesson summaries. Public, like GET /api/schemes.",
+				"description": "Serves GET /api/grammar?language=<code>&lessons=0: the installed grammar packs of the language (every language when omitted) with credits, levels and lesson summaries; lessons=0 leaves the summaries out (the Sources page lists only the credits). Public, like GET /api/schemes.\n\nThe body is gzip-compressed when Accept-Encoding allows and carries a weak ETag with `Cache-Control: private, max-age=0, must-revalidate`, as GET /api/characters: a revalidation over unchanged packs gets a bodyless 304.",
 				"operationId": "get_api_grammar",
 				"parameters": [
 					{
@@ -36134,21 +36206,18 @@
 						"schema": {
 							"type": "string"
 						}
+					},
+					{
+						"in": "query",
+						"name": "lessons",
+						"schema": {
+							"type": "string"
+						}
 					}
 				],
 				"responses": {
 					"200": {
-						"content": {
-							"application/json": {
-								"schema": {
-									"items": {
-										"$ref": "#/components/schemas/PackInfo"
-									},
-									"type": "array"
-								}
-							}
-						},
-						"description": "OK"
+						"description": "Not JSON the generator can type: a file, bytes, a stream, a redirect or JSON written ahead of time (see the description)."
 					},
 					"4XX": {
 						"$ref": "#/components/responses/Error"

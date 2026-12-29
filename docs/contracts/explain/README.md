@@ -26,8 +26,10 @@ the saved answer), the per-user AI limits of every AI call (`rate_limited`, `in_
   workspace's journal explanation language.
 - **Saved answers.** One answer is kept per user, language, explanation language (`""` counts as `en`) and sentence.
   When one is kept the route answers it with `saved: true` and calls no provider (also after the key was removed or the AI switched off: it is the learner's own); `again: true` asks the provider
-  anew and replaces it (`saved: false`). `createdAt` (RFC 3339, UTC) is when it was written. Deleting the account
-  deletes them; a personal export leaves them out (a cache).
+  anew and replaces it (`saved: false`). `createdAt` (RFC 3339, UTC) is when it was written. A user keeps at most
+  10,000: saving one more drops the oldest (by `createdAt`). They belong to the account, not a workspace: deleting a
+  workspace keeps them, deleting the account deletes them. A personal export carries them (`explanations` family,
+  `backup/README.md`); a restore leaves this server's as they are.
 - **Only the sentence is sent** to the provider, with its language, the explanation language and the titles of the
   installed grammar lessons the model may link to: no study data, no name. The lessons are one pack of each family of
   the language (the one explained in the explanation language, else the pack itself), those whose form the sentence

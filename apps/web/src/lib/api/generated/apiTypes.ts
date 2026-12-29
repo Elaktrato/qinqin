@@ -246,6 +246,7 @@ export interface ApiAnswers {
 	'PUT /api/admin/defaults': DefaultsOut;
 	'POST /api/admin/defaults/apply': ExistingResult;
 	'POST /api/admin/dictionaries': DictionaryBody;
+	'PUT /api/admin/dictionaries/default-order': DictionaryBody[];
 	'GET /api/admin/dictionaries/scoped': {
 		dictionaries: AdminScoped[];
 	};
@@ -277,6 +278,7 @@ export interface ApiAnswers {
 		report: DoctorReport;
 		repairing: string[];
 		pending: string[];
+		slowCheckedAt: string;
 	};
 	'POST /api/admin/health/repair': {
 		repair: string;
@@ -929,7 +931,6 @@ export interface ApiAnswers {
 	'PUT /api/friends/{userId}/mute': void;
 	'POST /api/friends/{userId}/nudges': void;
 	'GET /api/glyph-form-packs': GlyphFormPackBody[];
-	'GET /api/grammar': PackInfo[];
 	'GET /api/grammar/{pack}/{lesson}': LessonResponse;
 	'GET /api/groups': {
 		groups: GroupsView[];
@@ -1538,6 +1539,10 @@ export interface ApiBodies {
 	'POST /api/admin/defaults/apply': {
 		fields: string[];
 		preview: boolean;
+	};
+	'PUT /api/admin/dictionaries/default-order': {
+		language: string;
+		order: number[];
 	};
 	'DELETE /api/admin/dictionaries/{id}': AdminProof;
 	'POST /api/admin/groups': {
@@ -2281,6 +2286,7 @@ export type ApiOtherRoutes =
 	| 'GET /api/courses/{id}'
 	| 'GET /api/dictionaries/{id}/media'
 	| 'GET /api/export/cards/{ticket}'
+	| 'GET /api/grammar'
 	| 'GET /api/journal/photos/{id}'
 	| 'GET /api/library/audiobooks/{id}/chapters/{n}/audio'
 	| 'GET /api/offline/dictionaries/{id}/{revision}/{chunk}'
@@ -3579,6 +3585,7 @@ export interface DictionaryBody {
 	scope: string;
 	groupId?: number;
 	groupName?: string;
+	defaultRank?: number;
 }
 
 export interface DictionaryCheck {

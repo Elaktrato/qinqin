@@ -20,6 +20,7 @@ type dictAPI struct {
 	chars         charactersCache      // GET /api/characters payloads
 	comps         componentsPayloads   // GET /api/components payloads
 	shapes        strokeShapesPayloads // GET /api/stroke-shapes payloads
+	grammarList   grammarListPayloads  // GET /api/grammar payloads
 	freqTop       freq.TopCache        // GET /api/frequency-packs/{id}/top: resolved starter decks per pack content
 	freqTopBodies starterBodies        // and its answers per pack, size and lexicon version
 	downloads     perUserSlots         // running package downloads per user
@@ -85,6 +86,8 @@ func (s *dictAPI) routes() []route {
 		{"GET /api/components", s.handleListComponents, accUser, nil, tokReadGlobal, ownServer},
 		{"GET /api/dictionaries", s.handleListDictionaries, accPublic, nil, tokReadGlobal, ownServer},
 		{"POST /api/admin/dictionaries", s.handleInstallDictionary, accAdmin, nil, noTok, ownAdmin},
+		// The administrator's default dictionary order per study language: a person's own order wins.
+		{"PUT /api/admin/dictionaries/default-order", s.handlePutDictionaryDefaultOrder, accAdmin, nil, noTok, ownAdmin},
 		// A picture of a dictionary's structured content (#299): signed in, no tokens.
 		{"GET /api/dictionaries/{id}/media", s.handleDictionaryMedia, accUser, nil, noTok, ownServer},
 		{"DELETE /api/admin/dictionaries/{id}", s.handleUninstallDictionary, accAdmin, nil, noTok, ownAdmin},

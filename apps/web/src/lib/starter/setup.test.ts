@@ -7,6 +7,7 @@ import { describe, expect, it } from 'vitest';
 import {
 	PACES,
 	defaultGlossChoice,
+	defaultMeaning,
 	meaningStep,
 	endTarget,
 	glossChoices,
@@ -321,5 +322,30 @@ describe('the languages not picked (step 1)', () => {
 
 	it('takes nothing away while nothing is picked', () => {
 		expect(unpickedDefaults(list, [])).toEqual([]);
+	});
+});
+
+describe("Setup's meaning choice with the administrator's default order", () => {
+	// zh: 1 CC-CEDICT (English), 2 HanDeDict (German); the administrator put HanDeDict first.
+	const dicts = [
+		{ id: 1, language: 'zh' },
+		{ id: 2, language: 'zh', glossLanguage: 'de', defaultRank: 1 }
+	];
+	const ws = { language: 'zh', storedOrder: [] };
+
+	it("starts on the meaning language of the administrator's first dictionary", () => {
+		expect(defaultMeaning(dicts, 'zh', 'en')).toBe('de');
+		expect(
+			defaultMeaning(
+				dicts.map(({ id, language }) => ({ id, language })),
+				'zh',
+				'en'
+			)
+		).toBe('en');
+	});
+
+	it('keeping it writes nothing; another choice writes its order', () => {
+		expect(meaningWrite(dicts, ws, 'de', 'en')).toBeNull();
+		expect(meaningWrite(dicts, ws, 'en', 'en')).toEqual([1, 2]);
 	});
 });

@@ -490,6 +490,23 @@ unverified facts marked unverified) must stay the same in both places.
   under CC BY-SA 4.0** (credit: "qinqin contributors, CC BY-SA 4.0", https://github.com/Elaktrato/qinqin;
   `plugins/data/ja-goroawase` with `LICENSE`, `ATTRIBUTION.md` and `REVIEW.md`). Its words are looked up in
   JMdict; no level list is copied. **Reviewed by agents acting as native-speaker teachers, not yet by a person**.
+- **Kansai-ben** (`ja-kansai`, type `course`, `kind: "special"`; bundled): a specialised course beside the Japanese
+  course on the speech of Osaka, Kyoto and Kobe (#1041; sounds and pitch accent, や for だ, へん and ひん, はる, the changed
+  verb forms, everyday words, shop talk, boke and tsukkomi, Kyoto speech), every Kansai line with its standard form:
+  notes, quick checks, the words chosen for each unit with the meanings their cards show, sentences to build and
+  short invented reading texts with English translations, **written for qinqin by the project and released under
+  CC BY-SA 4.0** (credit: "qinqin contributors, CC BY-SA 4.0", https://github.com/Elaktrato/qinqin;
+  `plugins/data/ja-kansai` with `LICENSE`, `ATTRIBUTION.md` and `REVIEW.md`). Its words are looked up in JMdict by
+  entry (`j:<ent_seq>`); no level list is copied. No dialect recordings are bundled: the Crowdsourced Parallel Speech
+  Corpus of Japanese Dialects (CPJD, Takamichi et al., CC BY-SA 4.0 by its page, checked 2026-12-29) was looked at for
+  Kansai clips and left for later (its files are on a host this project's tooling does not reach). **Reviewed by
+  agents acting as native-speaker teachers, not yet by a person**.
+- **Japanese theme decks** (`ja-decks`, type `decks`; bundled): two ready-made decks (Kansai-ben everyday words, 109
+  entries; Kyoto speech, 14) of JMdict entries by key (`j:<ent_seq>`), each an entry whose first meaning JMdict tags
+  with the dialect code `ksb`, `osb` or `kyb` (#1041). The choice, order, titles and notes (English and German) are
+  **written for qinqin and released under CC BY-SA 4.0** (`plugins/data/ja-decks` with `LICENSE`, `ATTRIBUTION.md`
+  and `REVIEW.md`); the words, readings and meanings a learner sees come from the installed JMdict (EDRDG, CC BY-SA
+  4.0). **Reviewed by agents acting as native-speaker teachers, not yet by a person**.
 - **Chinese culture** (`zh-culture`, type `course`, `kind: "special"`; bundled): a specialised culture course beside
   the Chinese course (people, everyday life, the country): notes, quick checks, the words chosen for each unit,
   sentences to build and short reading texts with English translations, **written for qinqin by the project and released
