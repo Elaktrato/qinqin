@@ -9,6 +9,7 @@ import (
 	"slices"
 	"sort"
 	"strings"
+	"sync/atomic"
 
 	"qinqin/internal/dbx"
 	"qinqin/internal/pack"
@@ -215,6 +216,7 @@ func Import(ctx context.Context, sqlDB *sql.DB, pk pack.Pack) (Result, error) {
 	if err := tx.Commit(); err != nil {
 		return Result{}, fmt.Errorf("import grammar %s: %w", m.ID, err)
 	}
+	writes.Add(1)
 	return Result{Lessons: len(data.Lessons)}, nil
 }
 
@@ -257,7 +259,11 @@ func Uninstall(ctx context.Context, sqlDB *sql.DB, packID string) error {
 	if _, err := tx.ExecContext(ctx, `UPDATE grammar_packs SET deleted_at = ?, updated_at = ? WHERE id = ?`, stamp, stamp, id); err != nil {
 		return fmt.Errorf("uninstall grammar pack %s: %w", packID, err)
 	}
-	return tx.Commit()
+	if err := tx.Commit(); err != nil {
+		return err
+	}
+	writes.Add(1)
+	return nil
 }
 
 // upsertPack inserts or updates the pack row, writing only when a stored
@@ -450,6 +456,45 @@ func loadSummaries(ctx context.Context, sqlDB *sql.DB, packRowID int64, levels [
 // every language) with their lesson summaries; never nil.
 func ListPacks(ctx context.Context, sqlDB *sql.DB, language string) ([]PackInfo, error) {
 	return loadPacks(ctx, sqlDB, strings.ToLower(strings.TrimSpace(language)), "", true)
+}
+
+// ListPackCredits returns the installed grammar packs of language ("" for
+// every language) with their credits and levels but no lessons (the
+// Sources page's table); never nil.
+func ListPackCredits(ctx context.Context, sqlDB *sql.DB, language string) ([]PackInfo, error) {
+	return loadPacks(ctx, sqlDB, strings.ToLower(strings.TrimSpace(language)), "", false)
+}
+
+// writes counts this process's committed Imports and Uninstalls: the
+// stamps Version reads have a resolution of one second, so two writes
+// within the same second would otherwise look alike.
+var writes atomic.Uint64
+
+// Version names the state of the installed grammar packs and lessons: it
+// changes with every Import and Uninstall of this process (writes) and,
+// for a write by another process such as `qinqin seed`, with the stamps,
+// ids and counts the write leaves (both stamp updated_at on what they
+// touch), so a cached listing built under it stays valid while it is
+// unchanged. It reads the tables' ends and counts, not the lessons' content.
+func Version(ctx context.Context, sqlDB *sql.DB) (string, error) {
+	var (
+		packStamp, lessonStamp string
+		packID, lessonID       int64
+		packs, lessons         int64
+	)
+	err := sqlDB.QueryRowContext(ctx, `
+		SELECT
+			(SELECT COALESCE(MAX(updated_at), '') FROM grammar_packs),
+			(SELECT COALESCE(MAX(id), 0) FROM grammar_packs),
+			(SELECT COUNT(*) FROM grammar_packs WHERE deleted_at IS NULL),
+			(SELECT COALESCE(MAX(updated_at), '') FROM grammar_lessons),
+			(SELECT COALESCE(MAX(id), 0) FROM grammar_lessons),
+			(SELECT COUNT(*) FROM grammar_lessons WHERE deleted_at IS NULL)`).Scan(
+		&packStamp, &packID, &packs, &lessonStamp, &lessonID, &lessons)
+	if err != nil {
+		return "", fmt.Errorf("grammar version: %w", err)
+	}
+	return fmt.Sprintf("%d/%s/%d/%d/%s/%d/%d", writes.Load(), packStamp, packID, packs, lessonStamp, lessonID, lessons), nil
 }
 
 // LessonByID returns one lesson of an installed pack with the pack's

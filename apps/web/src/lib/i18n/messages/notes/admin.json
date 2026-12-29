@@ -269,6 +269,7 @@
 	"admin.health.readGuide": "Link text under a health finding, opens a page of the project's wiki (English) that explains the fix.",
 	"admin.health.repair.checkpoint": "Button: writes SQLite's write-ahead log back into the database (a safe repair).",
 	"admin.health.repairRunning": "{names}: the labels of the repair buttons that are still running, joined by commas.",
+	"admin.health.slowKept": "Shown on the Health page when the slow checks (integrity, foreign keys, orphaned pack rows) were kept from an earlier run. {when} is a relative time such as “3 hours ago” / “vor 3 Stunden”, already in the interface language. “Check again” quotes the button admin.health.run.",
 	"admin.health.summary": "Summary line above the findings: counts of passed checks, warnings and problems.",
 	"admin.health.title": "Heading of the admin page (Settings → Admin → Health) that runs qinqin's health checks and shows what is wrong with the server.",
 	"admin.home.badge.health": "Accessible name of the badge on the Health check tile of the server admin home; the badge shows only the number.",

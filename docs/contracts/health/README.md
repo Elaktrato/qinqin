@@ -77,6 +77,13 @@ is logged and audited as `health_repair` with `detail.scope` = the repair and `d
   `database.foreignKeys`, `packs.orphans`, which read the whole database) and names them in `pending`; its report and
   summary hold only the checks that ran, it does not wait for a full run, and the dashboard does not reuse its
   counts. A page shows it at once and asks again without `fast` for the rest.
+  Without `fast`, the slow checks' findings of a full run of the last 24 hours are shown again in the report (in their
+  place in check order, counted in `summary`) instead of reading the whole database once more, unless a repair ran or
+  a pack changed since (the package builder's kicks) or the builder is busy; `?fresh=1` always runs them.
+  `slowCheckedAt` (RFC 3339, UTC) is when they ran, `""` in a fast answer. A running server also refreshes them in the
+  background (it looks every hour and runs them when they would expire within two hours; not while the package builder
+  works or in maintenance mode). A page says how old they are and offers a
+  fresh run (contract 329).
 - `POST /api/admin/health/repair` `{"repair": "<repair>"}` → 200 `{"repair", "count", "running": false}` (checkpoint,
   at once) or 202 `{"repair", "count": 0, "running": true}` (the others, in the background); 400 `bad_request` for
   another value; 409 `repair_running` while the same repair runs.

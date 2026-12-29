@@ -78,6 +78,28 @@ describe('HealthAdmin', () => {
 		expect(screen.queryByTestId('health-pending')).toBeNull();
 	});
 
+	it('says how old the kept slow checks are, and Check again runs them anew', async () => {
+		vi.mocked(api.getHealth).mockResolvedValue({ ...answer, slowCheckedAt: '2026-12-01T07:00:00Z' });
+		render(HealthAdmin, { context: testContext().context });
+		expect(await screen.findByTestId('health-kept')).toHaveProperty(
+			'textContent',
+			'The slower database checks ran 3 hours ago. “Check again” runs them now.'
+		);
+		expect(api.getHealth).toHaveBeenLastCalledWith(false, expect.any(AbortSignal), { fresh: false });
+		await fireEvent.click(screen.getByRole('button', { name: 'Check again' }));
+		await waitFor(() =>
+			expect(api.getHealth).toHaveBeenLastCalledWith(false, expect.any(AbortSignal), { fresh: true })
+		);
+	});
+
+	it('names no kept checks for a run of their own', async () => {
+		vi.mocked(api.getHealth).mockResolvedValue(answer);
+		render(HealthAdmin, { context: testContext().context });
+		await screen.findByTestId('health-summary');
+		await waitFor(() => expect(api.getHealth).toHaveBeenCalledTimes(2));
+		expect(screen.queryByTestId('health-kept')).toBeNull();
+	});
+
 	it('says how many slow checks did not run when the full run fails after the fast one', async () => {
 		const fast: HealthAnswer = { ...answer, pending: ['database.integrity', 'database.foreignKeys'] };
 		vi.mocked(api.getHealth).mockImplementation((isFast) =>

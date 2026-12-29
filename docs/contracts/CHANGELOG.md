@@ -5,6 +5,18 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## Faster grammar list and Health page (contract 329)
+
+- **`GET /api/grammar`**: `lessons=0` leaves the lesson summaries out (the credits, levels and explanation language
+  stay), for a page that lists only who made the packs. The answer is gzip-compressed when the request allows it and
+  carries a weak `ETag` with `Cache-Control: private, max-age=0, must-revalidate`, like `GET /api/characters`: a
+  revalidation over unchanged packs gets a bodyless 304.
+- **`GET /api/admin/health`** (`health/README.md`): a full answer shows the slow checks' findings of a full run of the
+  last 24 hours again instead of reading the whole database at every visit (not after a repair or a pack change; the
+  server refreshes them in the background about once a day);
+  `?fresh=1` runs them now. The answer has a new key, `slowCheckedAt` (RFC 3339, UTC; `""` in a fast answer): when
+  the slow checks ran.
+
 ## French theme decks, course and topic labels (contract 328)
 
 - **A bundled deck pack, `fr-decks`**: eight theme decks of the French of France in the `decks-json` format of
