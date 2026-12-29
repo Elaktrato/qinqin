@@ -499,6 +499,7 @@
 						</CheckTile>
 					{/each}
 				</div>
+				<p class="hint">{t('app.setup.languages.note')}</p>
 			{/if}
 			<section aria-labelledby="setup-app-language">
 				<SectionHeading id="setup-app-language" text={t('app.setup.languages.appLanguage')} />
@@ -508,7 +509,6 @@
 					bind:value={appLanguage}
 					options={appLanguages}
 				/>
-				<p class="hint">{t('app.setup.languages.note')}</p>
 			</section>
 		{:else if step === 2}
 			{#each mine as ws (ws.id)}

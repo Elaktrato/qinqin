@@ -37,7 +37,7 @@
 	"practice.classifiers.gap": "Accessible name of the gap in the counted phrase (tiga ___ kucing).",
 	"practice.classifiers.title": "Practice drill title (Malay): choose a noun's counting word (classifier, penjodoh bilangan).",
 	"practice.collocations.choicesLabel": "Accessible label of the group of words to choose from: the word that fills the gap of the phrase.",
-	"practice.collocations.description": "Practice list description of the collocation drill: a typical phrase of a studied word with one word missing (eine Entscheidung ___), choose the word that goes there. Keep the example phrase in German as written.",
+	"practice.collocations.description": "Practice list description of the collocation drill: a typical phrase of a studied word with one word missing; choose the word that goes there. Shown in every study language, so it names no example.",
 	"practice.collocations.gap": "Accessible name of the gap in the phrase (eine Entscheidung ___).",
 	"practice.collocations.title": "Practice drill title: choose the word that goes with a studied word in a typical phrase (collocations).",
 	"practice.conjugation.answerHintStress": "Hint under the answer field of a Russian or Lithuanian conjugation question: the dictionary's stress (accent) marks need not be typed.",

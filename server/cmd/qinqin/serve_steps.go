@@ -357,6 +357,7 @@ func (in *instance) apiOptions() []api.Option {
 		api.WithStageSweeper(in.bg, 5*time.Minute),
 		api.WithOIDCPolicy(oidcPolicy(cfg.OIDCAllowPrivate, log.Printf)),
 		api.WithInactivity(inactivity.DefaultEvery),
+		api.WithCourseWarmUp(),
 		api.WithBackgroundGroup(&in.apiJobs),
 		api.WithTrustedProxies(cfg.TrustedProxies),
 		api.WithExtensionOrigins(cfg.ExtensionOrigins),

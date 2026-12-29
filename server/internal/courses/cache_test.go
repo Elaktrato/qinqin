@@ -176,3 +176,20 @@ func TestCacheFallsBackToFrequency(t *testing.T) {
 		t.Fatalf("meals: %v", got)
 	}
 }
+
+// Warm fills every installed course before any request asks for it.
+func TestCacheWarmFillsEveryCourse(t *testing.T) {
+	lang.Register(lang.Zh{})
+	ctx := context.Background()
+	sqlDB := dbtest.Open(t)
+	seedPacks(t, ctx, sqlDB, filepath.Join(samples, "zh-mini"), filepath.Join(samples, "hsk-mini"),
+		"../grammar/testdata/zh-mini", filepath.Join(samples, "zh-course-mini"))
+	var c courses.Cache
+	if c.Holds("zh-course-mini") {
+		t.Fatal("a new cache holds a fill")
+	}
+	c.Warm(ctx, sqlDB)
+	if !c.Holds("zh-course-mini") {
+		t.Fatal("after Warm the cache does not hold zh-course-mini")
+	}
+}

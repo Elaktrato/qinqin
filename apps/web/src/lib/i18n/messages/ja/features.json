@@ -18,5 +18,5 @@
 	"features.stats.switchedOff": "統計はオフになっています",
 	"features.stats.title": "統計",
 	"features.switchedOff.loadFailed": "設定を読み込めませんでした。ページを再読み込みして、もう一度お試しください。",
-	"features.switchedOff.text": "この機能はご自身でオフにしています。「<link>設定 → 機能</link>」でもう一度オンにできます。"
+	"features.switchedOff.text": "この機能はオフになっています。「<link>設定 → 機能</link>」でもう一度オンにできます。"
 }

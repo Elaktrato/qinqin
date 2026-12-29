@@ -169,7 +169,7 @@
 	"study.guide.loading": "Loading your study data…",
 	"study.guide.loadingLevel": "Loading this level…",
 	"study.guide.loadingSchemes": "Loading level schemes…",
-	"study.guide.noCards": "The selected decks have no cards yet. Open a word from search and add it from its entry page — new cards go to General unless you pick a deck there.",
+	"study.guide.noCards": "The selected decks have no cards yet. Add a ready-made deck under Decks, or add words from the dictionary or while you read.",
 	"study.guide.noSchemes": "No level schemes are installed for this workspace language.",
 	"study.guide.noWorkspace": "Choose a workspace in the header to set up a study session.",
 	"study.guide.nothingToWrite": "Nothing to write here: writing cards need stroke data and the characters of this level have none left to study. Select Vocab to practise recognition.",

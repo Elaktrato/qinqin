@@ -29,7 +29,7 @@
 	"practice.classifiers.gap": "hueco",
 	"practice.classifiers.title": "Clasificadores",
 	"practice.collocations.choicesLabel": "Elige la palabra del hueco",
-	"practice.collocations.description": "Combinaciones típicas de las palabras que estudias, con una palabra que falta: eine Entscheidung ___?",
+	"practice.collocations.description": "Combinaciones típicas de las palabras que estudias, con una palabra que falta.",
 	"practice.collocations.gap": "hueco",
 	"practice.collocations.title": "Palabras que van juntas",
 	"practice.conjugation.accepted": "Correcto. La forma estándar es {answer}.",

@@ -69,6 +69,8 @@ type server struct {
 	sweepEvery time.Duration
 	// inactivityEvery: the inactive account policy's run (#341, WithInactivity).
 	inactivityEvery time.Duration
+	// warmCourses: fill every course once in the background at start (WithCourseWarmUp).
+	warmCourses bool
 
 	forwardedOnce sync.Once       // logs the first honoured X-Forwarded-For
 	untrustedOnce sync.Once       // logs the first ignored one from a private peer while none is trusted
@@ -192,6 +194,10 @@ func WithBackgroundGroup(jobs *Jobs) Option { return func(s *server) { s.bgGroup
 func WithInactivity(every time.Duration) Option {
 	return func(s *server) { s.inactivityEvery = every }
 }
+
+// WithCourseWarmUp fills every installed course once in the background when the server starts (with
+// WithStageSweeper's context), so the first Home after a start shows its course at once.
+func WithCourseWarmUp() Option { return func(s *server) { s.warmCourses = true } }
 
 // goBackground runs fn in its own goroutine, in the background group when
 // there is one; a closed group (shutdown) refuses it (false).
@@ -326,6 +332,9 @@ func newServer(sqlDB *sql.DB, dataDir string, srcs []sources.Source, opts ...Opt
 	if s.sweepCtx != nil {
 		s.goBackground(s.drainSearchIndex)
 		s.adminArea.settleRunningUpdate() // #380: an update still under way at this start
+	}
+	if s.sweepCtx != nil && s.warmCourses {
+		s.goBackground(func() { s.studyArea.courses.Warm(s.bg, sqlDB) })
 	}
 	if s.sweepCtx != nil && s.inactivityEvery > 0 {
 		// Maintenance mode (#340) pauses it, like the reminders and the

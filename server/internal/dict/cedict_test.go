@@ -70,6 +70,27 @@ func TestCedictParseSkipsCommentsAndBlanks(t *testing.T) {
 	}
 }
 
+// HanDeDict flags lines to delete with "*** löschen (X)", often for a wrong reading (大学 [tai4 xue2]): the line is
+// dropped, not imported as a meaning, and a real meaning beside the marker stays.
+func TestCedictParseDropsWithdrawnLines(t *testing.T) {
+	es, err := dict.ParseCedict(strings.NewReader(
+		"大學 大学 [tai4 xue2] /*** löschen (X)/\n" +
+			"大學 大学 [da4 xue2] /Universität (S)/\n" +
+			"耶和華 耶和华 [ye1 he4 hua2] /** löschen (X)/Jehova (Eig)/\n"))
+	if err != nil {
+		t.Fatalf("ParseCedict: %v", err)
+	}
+	if len(es) != 2 {
+		t.Fatalf("ParseCedict parsed %d entries, want 2 (the withdrawn line dropped): %+v", len(es), es)
+	}
+	if es[0].Pinyin != "da4 xue2" {
+		t.Errorf("first entry pinyin = %q, want da4 xue2 (tai4 xue2 was withdrawn)", es[0].Pinyin)
+	}
+	if !slices.Equal(es[1].Glosses, []string{"Jehova (Eig)"}) {
+		t.Errorf("glosses beside the marker = %q, want [Jehova (Eig)]", es[1].Glosses)
+	}
+}
+
 func TestCedictParseRejectsMalformedLine(t *testing.T) {
 	for _, tc := range []struct{ name, line string }{
 		{"not an entry", "hello world"},

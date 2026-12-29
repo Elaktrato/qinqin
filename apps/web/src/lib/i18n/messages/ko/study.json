@@ -169,7 +169,7 @@
 	"study.guide.loading": "학습 데이터를 불러오는 중…",
 	"study.guide.loadingLevel": "이 급을 불러오는 중…",
 	"study.guide.loadingSchemes": "급 체계를 불러오는 중…",
-	"study.guide.noCards": "선택한 덱에 아직 카드가 없어요. 검색에서 단어를 열고 항목 페이지에서 추가해 주세요 – 그곳에서 덱을 고르지 않으면 새 카드는 ‘기본’ 덱에 들어가요.",
+	"study.guide.noCards": "선택한 덱에 아직 카드가 없어요. ‘덱’에서 미리 만든 덱을 추가하거나, 사전이나 읽기 중에 단어를 추가해 보세요.",
 	"study.guide.noSchemes": "이 워크스페이스 언어에 설치된 급 체계가 없어요.",
 	"study.guide.noWorkspace": "학습 세션을 설정하려면 상단에서 워크스페이스를 선택해 주세요.",
 	"study.guide.nothingToWrite": "여기서는 쓸 글자가 없어요. 쓰기 카드에는 획 데이터가 필요한데, 이 급에는 학습할 글자가 남아 있지 않아요. 인식을 연습하려면 ‘어휘’를 선택해 주세요.",
